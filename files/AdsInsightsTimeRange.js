@@ -4,6 +4,7 @@ __d(
     "fbt",
     "invariant",
     "AdsInsightsTimeRangeUtils",
+    "AdsManager2026H2ExperimentUtils",
     "AdsReportDatePresetType",
     "GeoDateRangePickerDefaultPresets",
     "LocalDate",
@@ -12,27 +13,33 @@ __d(
     "expectationViolation",
     "filterNulls",
     "isStringNullOrEmpty",
+    "observeRuntimeType",
   ],
   function (t, n, r, o, a, i, l, s, u) {
     "use strict";
     var e = 37,
-      c = s._(/*BTDS*/ "Today"),
-      d = s._(/*BTDS*/ "Yesterday"),
-      m = s._(/*BTDS*/ "This week"),
-      p = s._(/*BTDS*/ "Last week"),
-      _ = s._(/*BTDS*/ "Today and yesterday"),
-      f = s._(/*BTDS*/ "Last 7 days"),
-      g = s._(/*BTDS*/ "Last 14 days"),
-      h = s._(/*BTDS*/ "Last 28 days"),
-      y = s._(/*BTDS*/ "Last 30 days"),
-      C = s._(/*BTDS*/ "Last month"),
-      b = s._(/*BTDS*/ "This month"),
-      v = s._(/*BTDS*/ "This quarter"),
-      S = s._(/*BTDS*/ "Last quarter"),
-      R = s._(/*BTDS*/ "This year"),
-      L = s._(/*BTDS*/ "Last year"),
-      E = s._(/*BTDS*/ "Maximum"),
-      k = {
+      c = s._(/*BTDS*/ ""),
+      d = s._(/*BTDS*/ ""),
+      m = s._(/*BTDS*/ ""),
+      p = s._(/*BTDS*/ ""),
+      _ = s._(/*BTDS*/ ""),
+      f = s._(/*BTDS*/ ""),
+      g = s._(/*BTDS*/ ""),
+      h = s._(/*BTDS*/ ""),
+      y = s._(/*BTDS*/ ""),
+      C = s._(/*BTDS*/ ""),
+      b = s._(/*BTDS*/ ""),
+      v = s._(/*BTDS*/ ""),
+      S = s._(/*BTDS*/ ""),
+      R = s._(/*BTDS*/ ""),
+      L = s._(/*BTDS*/ ""),
+      E = s._(/*BTDS*/ ""),
+      k = s._(/*BTDS*/ ""),
+      I = s._(/*BTDS*/ ""),
+      T = s._(/*BTDS*/ ""),
+      D = s._(/*BTDS*/ ""),
+      x = s._(/*BTDS*/ ""),
+      $ = {
         TODAY: {
           calculateInterval: function (t) {
             return new (r("LocalDateInterval"))(t, t.addDays(1));
@@ -72,14 +79,14 @@ __d(
             return new (r("LocalDateInterval"))(t, n.addDays(1));
           },
           shouldRenderExplicitRangeLabel: !0,
-          text: E,
+          text: x,
           value: "maximum",
         },
         LAST_2_DAYS: {
           calculateInterval: function (t) {
-            return new (r("LocalDateInterval"))(
-              t.subtractDays(1),
-              t.addDays(1),
+            return r("observeRuntimeType")(
+              new (r("LocalDateInterval"))(t.subtractDays(1), t.addDays(1)),
+              "AdsInsightsTimeRange.DateRangePresets.LAST_2_DAYS.calculateInterval.return",
             );
           },
           shouldRenderExplicitRangeLabel: !0,
@@ -117,12 +124,26 @@ __d(
           text: y,
           value: "last_30d",
         },
+        LAST_60D: {
+          calculateInterval: function (t) {
+            return new (r("LocalDateInterval"))(t.subtractDays(60), t);
+          },
+          text: C,
+          value: "last_60d",
+        },
         LAST_90D: {
           calculateInterval: function (t) {
             return new (r("LocalDateInterval"))(t.subtractDays(90), t);
           },
-          text: s._(/*BTDS*/ "Last 30 days"),
+          text: b,
           value: "last_90d",
+        },
+        LAST_180D: {
+          calculateInterval: function (t) {
+            return new (r("LocalDateInterval"))(t.subtractDays(180), t);
+          },
+          text: v,
+          value: "last_180d",
         },
         LAST_7_DAYS: {
           calculateInterval: function (t) {
@@ -131,7 +152,7 @@ __d(
               t.addDays(1),
             );
           },
-          text: s._(/*BTDS*/ "Last 7 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_7_days",
         },
         LAST_14_DAYS: {
@@ -141,7 +162,7 @@ __d(
               t.addDays(1),
             );
           },
-          text: s._(/*BTDS*/ "Last 14 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_14_days",
         },
         LAST_28_DAYS: {
@@ -151,7 +172,7 @@ __d(
               t.addDays(1),
             );
           },
-          text: s._(/*BTDS*/ "Last 28 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_28_days",
         },
         LAST_30_DAYS: {
@@ -161,7 +182,7 @@ __d(
               t.addDays(1),
             );
           },
-          text: s._(/*BTDS*/ "Last 30 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_30_days",
         },
         LAST_90_DAYS: {
@@ -171,7 +192,7 @@ __d(
               t.addDays(1),
             );
           },
-          text: s._(/*BTDS*/ "Last 90 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_90_days",
         },
         LAST_180_DAYS: {
@@ -181,8 +202,22 @@ __d(
               t.addDays(1),
             );
           },
-          text: s._(/*BTDS*/ "Last 180 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_180_days",
+        },
+        LAST_12M: {
+          calculateInterval: function (t) {
+            return new (r("LocalDateInterval"))(t.subtractMonths(12), t);
+          },
+          text: S,
+          value: "last_12m",
+        },
+        LAST_24M: {
+          calculateInterval: function (t) {
+            return new (r("LocalDateInterval"))(t.subtractMonths(24), t);
+          },
+          text: R,
+          value: "last_24m",
         },
         LAST_MONTH: {
           calculateInterval: function (t) {
@@ -190,7 +225,7 @@ __d(
             return new (r("LocalDateInterval"))(e, t.startOfMonth());
           },
           shouldRenderExplicitRangeLabel: !0,
-          text: C,
+          text: L,
           value: "last_month",
         },
         THIS_MONTH: {
@@ -199,7 +234,7 @@ __d(
             return new (r("LocalDateInterval"))(e, t.addDays(1));
           },
           shouldRenderExplicitRangeLabel: !0,
-          text: b,
+          text: E,
           value: "this_month",
         },
         THIS_QUARTER: {
@@ -210,7 +245,7 @@ __d(
               t.addDays(1),
             );
           },
-          text: v,
+          text: k,
           value: "this_quarter",
         },
         LAST_QUARTER: {
@@ -219,8 +254,8 @@ __d(
               n = e.addMonths(-(t.month - 1) % 3);
             return new (r("LocalDateInterval"))(n.subtractMonths(3), n);
           },
-          text: S,
-          value: "last_nq_2_1",
+          text: I,
+          value: "last_quarter",
         },
         LAST_3_MONTHS: {
           calculateInterval: function (t) {
@@ -229,14 +264,14 @@ __d(
               t.startOfMonth(),
             );
           },
-          text: s._(/*BTDS*/ "Last 3 months"),
+          text: s._(/*BTDS*/ ""),
           value: "last_3_months",
         },
         THIS_YEAR: {
           calculateInterval: function (t) {
             return new (r("LocalDateInterval"))(t.startOfYear(), t.addDays(1));
           },
-          text: R,
+          text: T,
           value: "this_year",
         },
         LAST_YEAR: {
@@ -244,11 +279,11 @@ __d(
             var e = t.startOfYear();
             return new (r("LocalDateInterval"))(e.subtractYears(1), e);
           },
-          text: L,
+          text: D,
           value: "last_year",
         },
       },
-      I = {
+      P = {
         TODAY: {
           calculateInterval: function (t) {
             return new (r("LocalDateInterval"))(t, t.addDays(1));
@@ -323,7 +358,7 @@ __d(
               t.addDays(1),
             );
           },
-          text: s._(/*BTDS*/ "Last 7 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_7_days",
         },
         LAST_14_DAYS: {
@@ -333,7 +368,7 @@ __d(
               t.addDays(1),
             );
           },
-          text: s._(/*BTDS*/ "Last 14 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_14_days",
         },
         LAST_28_DAYS: {
@@ -343,7 +378,7 @@ __d(
               t.addDays(1),
             );
           },
-          text: s._(/*BTDS*/ "Last 28 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_28_days",
         },
         LAST_30_DAYS: {
@@ -353,7 +388,7 @@ __d(
               t.addDays(1),
             );
           },
-          text: s._(/*BTDS*/ "Last 30 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_30_days",
         },
         LAST_90_DAYS: {
@@ -363,15 +398,50 @@ __d(
               t.addDays(1),
             );
           },
-          text: s._(/*BTDS*/ "Last 90 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_90_days",
+        },
+        LAST_60D: {
+          calculateInterval: function (t) {
+            return new (r("LocalDateInterval"))(t.subtractDays(60), t);
+          },
+          text: C,
+          value: "last_60d",
+        },
+        LAST_90D: {
+          calculateInterval: function (t) {
+            return new (r("LocalDateInterval"))(t.subtractDays(90), t);
+          },
+          text: b,
+          value: "last_90d",
+        },
+        LAST_180D: {
+          calculateInterval: function (t) {
+            return new (r("LocalDateInterval"))(t.subtractDays(180), t);
+          },
+          text: v,
+          value: "last_180d",
+        },
+        LAST_12M: {
+          calculateInterval: function (t) {
+            return new (r("LocalDateInterval"))(t.subtractMonths(12), t);
+          },
+          text: S,
+          value: "last_12m",
+        },
+        LAST_24M: {
+          calculateInterval: function (t) {
+            return new (r("LocalDateInterval"))(t.subtractMonths(24), t);
+          },
+          text: R,
+          value: "last_24m",
         },
         LAST_MONTH: {
           calculateInterval: function (t) {
             var e = t.subtractMonths(1).startOfMonth();
             return new (r("LocalDateInterval"))(e, t.startOfMonth());
           },
-          text: C,
+          text: L,
           value: "last_month",
         },
         THIS_MONTH: {
@@ -379,7 +449,7 @@ __d(
             var e = t.startOfMonth();
             return new (r("LocalDateInterval"))(e, t.addDays(1));
           },
-          text: b,
+          text: E,
           value: "this_month",
         },
         THIS_QUARTER: {
@@ -390,7 +460,7 @@ __d(
               t.addDays(1),
             );
           },
-          text: v,
+          text: k,
           value: "this_quarter",
         },
         LAST_QUARTER: {
@@ -399,14 +469,14 @@ __d(
               n = e.addMonths(-(t.month - 1) % 3);
             return new (r("LocalDateInterval"))(n.addMonths(-3), n);
           },
-          text: S,
-          value: "last_nq_2_1",
+          text: I,
+          value: "last_quarter",
         },
         THIS_YEAR: {
           calculateInterval: function (t) {
             return new (r("LocalDateInterval"))(t.startOfYear(), t.addDays(1));
           },
-          text: R,
+          text: T,
           value: "this_year",
         },
         LAST_YEAR: {
@@ -414,7 +484,7 @@ __d(
             var e = t.startOfYear();
             return new (r("LocalDateInterval"))(e.subtractYears(1), e);
           },
-          text: L,
+          text: D,
           value: "last_year",
         },
         MAXIMUM: {
@@ -422,18 +492,24 @@ __d(
             var t = n.subtractMonths(e);
             return new (r("LocalDateInterval"))(t, n.addDays(1));
           },
-          text: E,
+          text: x,
           value: "maximum",
         },
-      },
-      T = new Set(
-        Object.keys(k)
+      };
+    (($.LAST_NQ_2_1 = babelHelpers.extends({}, $.LAST_QUARTER, {
+      value: "last_nq_2_1",
+    })),
+      (P.LAST_NQ_2_1 = babelHelpers.extends({}, P.LAST_QUARTER, {
+        value: "last_nq_2_1",
+      })));
+    var N = new Set(
+        Object.keys($)
           .map(function (e) {
-            return k[e].value;
+            return $[e].value;
           })
           .concat("lifetime"),
       ),
-      D = (function () {
+      M = (function () {
         function e(e, t) {
           ((this.interval = e),
             (this.preset =
@@ -442,7 +518,15 @@ __d(
                 : t));
         }
         ((e.preset = function (n) {
-          return new e(null, n);
+          return new e(
+            null,
+            n === "last_nq_2_1" &&
+              o(
+                "AdsManager2026H2ExperimentUtils",
+              ).getDatePresetExpansionGroupWithoutExposure() === "calendar"
+              ? "last_quarter"
+              : n,
+          );
         }),
           (e.interval = function (n) {
             return new e(n);
@@ -489,10 +573,10 @@ __d(
                 e.default);
           }),
           (e.getPresets = function () {
-            return T;
+            return N;
           }),
           (e.getAllPresetDefinitions = function () {
-            return k;
+            return $;
           }),
           (e.getLifetimePreset = function (t, n, o) {
             return {
@@ -504,14 +588,12 @@ __d(
                     .addDays(1),
                 );
               },
-              text: s._(/*BTDS*/ "Lifetime"),
+              text: s._(/*BTDS*/ ""),
               value: "lifetime",
               disableComparison: !0,
               disableComparisonMessage: {
-                content: s._(
-                  /*BTDS*/ "You can't compare date ranges when viewing lifetime results. Please change your selected date range to show comparisons.",
-                ),
-                title: s._(/*BTDS*/ "Date comparison not available"),
+                content: s._(/*BTDS*/ ""),
+                title: s._(/*BTDS*/ ""),
               },
               shouldRenderExplicitRangeLabel: !0,
             };
@@ -527,14 +609,12 @@ __d(
                 );
               },
               shouldRenderExplicitRangeLabel: !0,
-              text: E,
+              text: x,
               value: "data_maximum",
               disableComparison: !0,
               disableComparisonMessage: {
-                content: s._(
-                  /*BTDS*/ "You can't compare date ranges when viewing results over the maximum date range. Please change your selected date range to show comparisons.",
-                ),
-                title: s._(/*BTDS*/ "Date comparison not available"),
+                content: s._(/*BTDS*/ ""),
+                title: s._(/*BTDS*/ ""),
               },
             };
           }),
@@ -544,14 +624,12 @@ __d(
                 return new (r("LocalDateInterval"))(t, n.addDays(1));
               },
               shouldRenderExplicitRangeLabel: !0,
-              text: E,
+              text: x,
               value: "maximum",
               disableComparison: !0,
               disableComparisonMessage: {
-                content: s._(
-                  /*BTDS*/ "You can't compare date ranges when viewing results over the maximum date range. Please change your selected date range to show comparisons.",
-                ),
-                title: s._(/*BTDS*/ "Date comparison not available"),
+                content: s._(/*BTDS*/ ""),
+                title: s._(/*BTDS*/ ""),
               },
             };
           }),
@@ -560,88 +638,96 @@ __d(
               o === void 0 && (o = !1),
               n
                 ? [
-                    k.TODAY,
-                    k.YESTERDAY,
-                    k.LAST_7D,
-                    k.LAST_14D,
-                    k.LAST_28D,
-                    k.LAST_30D,
-                    k.THIS_WEEK,
-                    k.LAST_WEEK,
-                    k.THIS_MONTH,
-                    k.LAST_MONTH,
+                    $.TODAY,
+                    $.YESTERDAY,
+                    $.LAST_7D,
+                    $.LAST_14D,
+                    $.LAST_28D,
+                    $.LAST_30D,
+                    $.THIS_WEEK,
+                    $.LAST_WEEK,
+                    $.THIS_MONTH,
+                    $.LAST_MONTH,
                   ]
                 : t
                   ? r("filterNulls")([
-                      k.TODAY,
-                      k.YESTERDAY,
-                      k.LAST_7_DAYS,
-                      k.LAST_14_DAYS,
-                      k.LAST_28_DAYS,
-                      k.LAST_30_DAYS,
-                      k.THIS_WEEK,
-                      k.LAST_WEEK,
-                      k.THIS_MONTH,
-                      k.LAST_MONTH,
+                      $.TODAY,
+                      $.YESTERDAY,
+                      $.LAST_7_DAYS,
+                      $.LAST_14_DAYS,
+                      $.LAST_28_DAYS,
+                      $.LAST_30_DAYS,
+                      $.THIS_WEEK,
+                      $.LAST_WEEK,
+                      $.THIS_MONTH,
+                      $.LAST_MONTH,
                     ])
                   : r("filterNulls")([
-                      k.TODAY,
-                      k.YESTERDAY,
-                      k.LAST_7_DAYS,
-                      k.LAST_14_DAYS,
-                      k.LAST_28_DAYS,
-                      k.LAST_30_DAYS,
-                      o ? k.LAST_90_DAYS : null,
-                      o ? k.LAST_180_DAYS : null,
-                      k.THIS_MONTH,
-                      k.LAST_MONTH,
+                      $.TODAY,
+                      $.YESTERDAY,
+                      $.LAST_7_DAYS,
+                      $.LAST_14_DAYS,
+                      $.LAST_28_DAYS,
+                      $.LAST_30_DAYS,
+                      o ? $.LAST_90_DAYS : null,
+                      o ? $.LAST_180_DAYS : null,
+                      $.THIS_MONTH,
+                      $.LAST_MONTH,
                     ])
             );
           }),
           (e.getReportBuilderSelectablePresetDefinitions = function () {
             var t = e.getSelectablePresetDefinitions(!0, !0);
             return t.concat([
-              k.THIS_QUARTER,
-              k.LAST_QUARTER,
-              k.THIS_YEAR,
-              k.LAST_YEAR,
+              $.THIS_QUARTER,
+              o(
+                "AdsManager2026H2ExperimentUtils",
+              ).getDatePresetExpansionGroupWithoutExposure() === "calendar"
+                ? $.LAST_QUARTER
+                : $.LAST_NQ_2_1,
+              $.THIS_YEAR,
+              $.LAST_YEAR,
             ]);
           }),
           (e.getReportBuilderPageHeaderSelectablePresetDefinitions =
             function () {
               return [
-                I.LAST_7_DAYS,
-                I.LAST_14_DAYS,
-                I.LAST_30_DAYS,
-                I.LAST_90_DAYS,
-                I.THIS_MONTH,
-                I.THIS_QUARTER,
+                P.LAST_7_DAYS,
+                P.LAST_14_DAYS,
+                P.LAST_30_DAYS,
+                P.LAST_90_DAYS,
+                P.THIS_MONTH,
+                P.THIS_QUARTER,
               ];
             }),
           (e.getGeoSelectablePresetDefinitions = function () {
-            return [I.TODAY, I.YESTERDAY].concat(
+            return [P.TODAY, P.YESTERDAY].concat(
               this.getMaybeIncludesTodayInsightsSelectablePresetsWithGeo(),
               [
-                I.THIS_WEEK,
-                I.LAST_WEEK,
-                I.THIS_MONTH,
-                I.LAST_MONTH,
-                I.THIS_QUARTER,
-                I.LAST_QUARTER,
-                I.THIS_YEAR,
-                I.LAST_YEAR,
+                P.THIS_WEEK,
+                P.LAST_WEEK,
+                P.THIS_MONTH,
+                P.LAST_MONTH,
+                P.THIS_QUARTER,
+                o(
+                  "AdsManager2026H2ExperimentUtils",
+                ).getDatePresetExpansionGroupWithoutExposure() === "calendar"
+                  ? P.LAST_QUARTER
+                  : P.LAST_NQ_2_1,
+                P.THIS_YEAR,
+                P.LAST_YEAR,
               ],
             );
           }),
           (e.getIncludesTodayInsightsSelectablePresetsWithGeo = function () {
-            return [I.LAST_7_DAYS, I.LAST_14_DAYS]
-              .concat(r("filterNulls")([I.LAST_28_DAYS]))
-              .concat([I.LAST_30_DAYS]);
+            return [P.LAST_7_DAYS, P.LAST_14_DAYS]
+              .concat(r("filterNulls")([P.LAST_28_DAYS]))
+              .concat([P.LAST_30_DAYS]);
           }),
           (e.getExcludesTodayInsightsSelectablePresetsWithGeo = function () {
-            return [I.LAST_7D, I.LAST_14D]
-              .concat(r("filterNulls")([I.LAST_28D]))
-              .concat([I.LAST_30D]);
+            return [P.LAST_7D, P.LAST_14D]
+              .concat(r("filterNulls")([P.LAST_28D]))
+              .concat([P.LAST_30D]);
           }),
           (e.getMaybeIncludesTodayInsightsSelectablePresetsWithGeo =
             function () {
@@ -652,13 +738,71 @@ __d(
                 : this.getExcludesTodayInsightsSelectablePresetsWithGeo();
             }),
           (e.getInsightsSelectablePresetsWithGeo = function () {
-            return [I.TODAY, I.YESTERDAY, I.LAST_2_DAYS].concat(
+            return [P.TODAY, P.YESTERDAY, P.LAST_2_DAYS].concat(
               this.getMaybeIncludesTodayInsightsSelectablePresetsWithGeo(),
-              [I.THIS_WEEK, I.LAST_WEEK, I.THIS_MONTH, I.LAST_MONTH, I.MAXIMUM],
+              [P.THIS_WEEK, P.LAST_WEEK, P.THIS_MONTH, P.LAST_MONTH, P.MAXIMUM],
             );
           }),
-          (e.getSortedGeoDateRangePresetFromValues = function (n) {
-            var t = e.getInsightsSelectablePresetsWithGeo();
+          (e.getAdsManagerTableAdditionalPresetsWithGeo = function (t) {
+            var e = [
+                P.LAST_60D,
+                P.LAST_90D,
+                P.LAST_180D,
+                P.LAST_12M,
+                P.LAST_24M,
+              ],
+              n = [P.THIS_QUARTER, P.LAST_QUARTER, P.THIS_YEAR, P.LAST_YEAR];
+            return t === "control"
+              ? []
+              : t === "rolling"
+                ? e
+                : t === "calendar"
+                  ? n
+                  : t === void 0
+                    ? []
+                    : (function () {
+                        throw Error(
+                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                            t,
+                        );
+                      })();
+          }),
+          (e.getAdsManagerTableSelectablePresetsWithGeo = function (t) {
+            var e = this.getInsightsSelectablePresetsWithGeo().filter(
+              function (e) {
+                return e !== P.MAXIMUM;
+              },
+            );
+            return [].concat(
+              e,
+              this.getAdsManagerTableAdditionalPresetsWithGeo(t),
+              [P.MAXIMUM],
+            );
+          }),
+          (e.getAdsManagerPopularPresetsWithGeo = function (t) {
+            var e = [P.TODAY, P.YESTERDAY].concat(
+              this.getMaybeIncludesTodayInsightsSelectablePresetsWithGeo().slice(
+                0,
+                1,
+              ),
+            );
+            return t === "control"
+              ? []
+              : t === "rolling"
+                ? [].concat(e, [P.LAST_90D])
+                : t === "calendar"
+                  ? [].concat(e, [P.LAST_QUARTER])
+                  : t === void 0
+                    ? []
+                    : (function () {
+                        throw Error(
+                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                            t,
+                        );
+                      })();
+          }),
+          (e.getSortedGeoDateRangePresetFromValues = function (n, r) {
+            var t = r != null ? r : e.getInsightsSelectablePresetsWithGeo();
             return n
               .map(function (e) {
                 return t.find(function (t) {
@@ -671,7 +815,7 @@ __d(
               });
           }),
           (e.isValidPreset = function (t) {
-            return T.has(t);
+            return N.has(t);
           }),
           (e.getPresetDefinition = function (n) {
             var t = e.getSelectablePresetDefinitions(!1, !0),
@@ -706,9 +850,9 @@ __d(
           e
         );
       })();
-    ((D.default = D.preset(D.getDefaultPreset())),
-      (D.lifetime = D.preset("lifetime")),
-      (l.default = D));
+    ((M.default = M.preset(M.getDefaultPreset())),
+      (M.lifetime = M.preset("lifetime")),
+      (l.default = M));
   },
   226,
 );

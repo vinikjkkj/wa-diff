@@ -410,6 +410,10 @@ __d(
         "s2s_passback_attribution_event_missing_currency",
       S2S_PASSBACK_ATTRIBUTION_EVENT_MISSING_CURRENCY_APP:
         "s2s_passback_attribution_event_missing_currency_app",
+      S2S_PASSBACK_ATTRIBUTION_EVENT_CURRENCY_REJECTED:
+        "s2s_passback_attribution_event_currency_rejected",
+      S2S_PASSBACK_ATTRIBUTION_EVENT_CURRENCY_REJECTED_APP:
+        "s2s_passback_attribution_event_currency_rejected_app",
       S2S_PASSBACK_ATTRIBUTION_EVENT_MISSING_EVENT_ID:
         "s2s_passback_attribution_event_missing_event_id",
       S2S_PASSBACK_ATTRIBUTION_EVENT_MISSING_EVENT_ID_APP:
@@ -476,10 +480,14 @@ __d(
         "s2s_passback_attribution_event_missing_touchpoint_ts",
       S2S_PASSBACK_ATTRIBUTION_INCONSISTENT_SHARE_AND_VALUE:
         "s2s_passback_attribution_inconsistent_share_and_value",
+      S2S_PASSBACK_ATTRIBUTION_INCONSISTENT_SHARE_AND_VALUE_APP:
+        "s2s_passback_attribution_inconsistent_share_and_value_app",
       S2S_PASSBACK_ATTRIBUTION_INVALID_ATTRIBUTION_VALUE_AND_SHARE:
         "s2s_passback_attribution_invalid_attribution_value_and_share",
       S2S_PASSBACK_ATTRIBUTION_SHARE_NONZERO_VALUE_ZERO:
         "s2s_passback_attribution_share_nonzero_value_zero",
+      S2S_PASSBACK_ATTRIBUTION_SHARE_NONZERO_VALUE_ZERO_APP:
+        "s2s_passback_attribution_share_nonzero_value_zero_app",
       S2S_PASSBACK_ATTRIBUTION_MISSING_DATA_DISCARD:
         "s2s_passback_attribution_missing_data_discard",
       S2S_PASSBACK_ATTRIBUTION_MISSING_DATA_DISCARD_APP:
@@ -505,6 +513,11 @@ __d(
       S2S_PASSBACK_ATTRIBUTION_NO_MATCH_KEY_APP:
         "s2s_passback_attribution_no_match_key_app",
       S2S_INVALID_TOUCHPOINT_TS: "s2s_invalid_touchpoint_ts",
+      S2S_INVALID_TOUCHPOINT_TS_APP: "s2s_invalid_touchpoint_ts_app",
+      S2S_PASSBACK_ATTRIBUTION_MISALIGNMENT:
+        "s2s_passback_attribution_misalignment",
+      S2S_PASSBACK_ATTRIBUTION_MISALIGNMENT_APP:
+        "s2s_passback_attribution_misalignment_app",
       TEST: "test",
       TEST_2: "test_2",
       S2S_MISSING_ACTION_SOURCE: "s2s_missing_action_source",
@@ -551,6 +564,8 @@ __d(
         "s2s_messaging_event_invalid_page_id",
       S2S_MESSAGING_EVENT_MISSING_CTWA_CLID:
         "s2s_messaging_event_missing_ctwa_clid",
+      S2S_MESSAGING_EVENT_MISSING_CTWA_CLID_AND_MATCH_KEYS:
+        "s2s_messaging_event_missing_ctwa_clid_and_match_keys",
       S2S_MESSAGING_EVENT_MISMATCHING_PAGE_ID_AND_CTWA_CLID:
         "s2s_messaging_event_mismatching_page_id_and_ctwa_clid",
       S2S_MESSAGING_EVENT_MISMATCHING_WHATSAPP_BUSINESS_ACCOUNT_ID_AND_CTWA_CLID:
@@ -740,6 +755,15 @@ __d(
       APP_INVALID_DELIVERY_CATEGORY: "app_invalid_delivery_category",
       APP_SENSITIVE_DATA_IN_EVENT_NAME: "app_sensitive_data_event_name",
       APP_INVALID_PII_PARAMETER: "app_invalid_pii_parameter",
+      PIXEL_APPEND_VALUE_A2A_JOIN_KEY_EVENT_ID_MISMATCH:
+        "pixel_append_value_a2a_join_key_event_id_mismatch",
+      PIXEL_APPEND_VALUE_A2A_JOIN_KEY_ORDER_ID_MISMATCH:
+        "pixel_append_value_a2a_join_key_order_id_mismatch",
+      LJO_LOW_EVENT_MATCH_QUALITY: "ljo_low_event_match_quality",
+      LJO_LOW_MATCH_RATE: "ljo_low_match_rate",
+      LJO_LIMITED_VOLUME: "ljo_limited_volume",
+      LJO_HIGH_WRONG_ORDER_RATE: "ljo_high_wrong_order_rate",
+      UNCONFIRMED_DATA_SOURCE_CATEGORIES: "unconfirmed_data_source_categories",
     });
     i.default = e;
   },

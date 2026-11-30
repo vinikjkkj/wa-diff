@@ -56,6 +56,8 @@ __d(
           d.add(r("AdsRegionalRegulatedCategory").SPAIN_FINSERV),
         c.includes(r("AdsRegionalRegulatedCategory").GLOBAL_FINSERV) &&
           d.add(r("AdsRegionalRegulatedCategory").GLOBAL_FINSERV),
+        c.includes(r("AdsRegionalRegulatedCategory").POLAND_FINSERV) &&
+          d.add(r("AdsRegionalRegulatedCategory").POLAND_FINSERV),
         (e || (e = r("isEmpty")))(
           o("CAAPRegulationUtils").getCAAPFinservRegulations(Array.from(d)),
         ) ||

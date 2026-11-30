@@ -23,6 +23,12 @@ __d(
       },
       "AdsIntelligentComponents.STOP_TIMER",
       "laminar",
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

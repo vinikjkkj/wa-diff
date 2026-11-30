@@ -1,7 +1,7 @@
 __d(
   "setByPath",
   ["invariant"],
-  function (t, n, r, o, a, i, l) {
+  function (t, n, r, o, a, i, l, s) {
     "use strict";
     function e(e, t, n) {
       for (var r = e, o = 0; o < t.length; o++) {
@@ -15,12 +15,12 @@ __d(
             ? (r[a] = {})
             : Array.isArray(r[a]) ||
               {}.toString.call(r[a]) === "[object Object]" ||
-              l(0, 1041, r[a])
+              s(0, 1041, r[a])
           : (r[a] = {}),
           (r = r[a]));
       }
     }
-    i.default = e;
+    l.default = e;
   },
-  66,
+  98,
 );

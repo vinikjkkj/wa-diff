@@ -14,6 +14,7 @@ __d(
       OPT_IN_STATUS: "opt_in_status",
       ORGANIC_MEDIA_SOURCE: "organic_media_source",
       ORIGINAL_IMAGE_HASH: "original_image_hash",
+      ORIGINAL_POST_ID: "original_post_id",
       PLACEMENT_CUSTOMIZATIONS: "placement_customizations",
       RETRIEVER_SOURCES: "retriever_sources",
       SOURCE: "source",

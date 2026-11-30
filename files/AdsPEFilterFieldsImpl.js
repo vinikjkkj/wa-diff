@@ -116,7 +116,6 @@ __d(
         (e.CAMPAIGN_GROUP_ACTION_TYPES = { fieldType: u.STRING_SET, level: m }),
         (e.CAMPAIGN_ACTION_TYPES = { fieldType: u.STRING_SET, level: d }),
         (e.ADGROUP_ACTION_TYPES = { fieldType: u.STRING_SET, level: c }),
-        (e.SCALE_GOOD_CAMPAIGN = { fieldType: u.STRING_SET, level: m }),
         (e["product.converted_product_value:omni_purchase"] = {
           fieldType: u.NUMBER,
           level: p,
@@ -150,6 +149,7 @@ __d(
         (e.product_custom_label_2 = { fieldType: u.STRING, level: p }),
         (e.product_custom_label_3 = { fieldType: u.STRING, level: p }),
         (e.product_custom_label_4 = { fieldType: u.STRING, level: p }),
+        (e.product_vendor_id = { fieldType: u.STRING, level: p }),
         (e["product.result"] = { fieldType: u.NUMBER, level: p }),
         (e.BUDGET_STRATEGY = { fieldType: u.STRING_SET, level: m }),
         (e.CAMPAIGN_GROUP_BID_STRATEGY = { fieldType: u.STRING_SET, level: m }),
@@ -184,6 +184,8 @@ __d(
           fieldType: u.TOKENIZED_TYPEAHEAD,
           level: d,
         }),
+        (e.CAMPAIGN_GROUP_CUSTOM_LABEL = { fieldType: u.STRING_SET, level: m }),
+        (e.CAMPAIGN_CUSTOM_LABEL = { fieldType: u.STRING_SET, level: d }),
         e),
       );
     function f(e) {

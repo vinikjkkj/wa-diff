@@ -10,6 +10,7 @@ __d(
     "AdsPCAUnifiedFormatEligibilityUtils",
     "immutable",
     "isTruthy",
+    "observeRuntimeType",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -145,13 +146,13 @@ __d(
         o(
           "AdsPCAUnifiedFormatEligibilityUtils",
         ).isGKEnabledForPCAUWS2ScaledAlphaTestCell1() &&
-        o(
-          "AdsPCAUnificationUtils",
-        ).AdsIsPcaUnificationWs1ScaledAlphaGKEnabled() &&
         o("AdsPCAUnificationUtils").isPcaUnificationEnabledAndL3CatalogSelected(
           e,
         );
-      return t && !r("isTruthy")(e.collaborative_ads_partner_info);
+      return r("observeRuntimeType")(
+        t && !r("isTruthy")(e.collaborative_ads_partner_info),
+        "AdsPCAUnifiedFormatAdSetupUtils.shouldSetupAdGroupAsPcaUnifiedTestCell1.return",
+      );
     }
     function f(e) {
       var t =

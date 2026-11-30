@@ -1,6 +1,6 @@
 __d(
   "CometWarningScreenContext",
-  ["emptyFunction", "react", "react-compiler-runtime", "useStatesInMap"],
+  ["emptyFunction", "react", "useStatesInMap"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -28,144 +28,94 @@ __d(
         showOverlay: r("emptyFunction"),
       });
     function f(e) {
-      var t = o("react-compiler-runtime").c(28),
-        n = e.children,
-        a = e.identifier,
-        i = e.isOnFeedMedia,
-        l = e.overlayExists,
-        u = e.overlayShownOverride,
-        c = e.videoController,
-        d = u != null ? u : l,
-        m;
-      t[0] !== i || t[1] !== l || t[2] !== d || t[3] !== c
-        ? ((m = {
-            additionalRequiredHeight: 0,
-            isContentVisibleDespiteOverlay: null,
-            isOnFeedMedia: i,
-            overlayExists: l,
-            overlayShown: d,
-            parentRenderInstructions: "CLIP_TO_MEDIA",
-            videoController: c,
-          }),
-          (t[0] = i),
-          (t[1] = l),
-          (t[2] = d),
-          (t[3] = c),
-          (t[4] = m))
-        : (m = t[4]);
-      var p = r("useStatesInMap")(a, m),
-        f = p[0],
-        g = p[1],
-        h;
-      t[5] !== g
-        ? ((h = function (t) {
-            g(function (e) {
-              return babelHelpers.extends({}, e, { overlayShown: t });
+      var t = e.children,
+        n = e.identifier,
+        o = e.isOnFeedMedia,
+        a = e.overlayExists,
+        i = e.overlayShownOverride,
+        l = e.videoController,
+        u = r("useStatesInMap")(n, {
+          additionalRequiredHeight: 0,
+          isContentVisibleDespiteOverlay: null,
+          isOnFeedMedia: o,
+          overlayExists: a,
+          overlayShown: i != null ? i : a,
+          parentRenderInstructions: "CLIP_TO_MEDIA",
+          videoController: l,
+        }),
+        c = u[0],
+        m = u[1],
+        f = d(
+          function (e) {
+            m(function (t) {
+              return babelHelpers.extends({}, t, { overlayShown: e });
             });
-          }),
-          (t[5] = g),
-          (t[6] = h))
-        : (h = t[6]);
-      var y = h,
-        C;
-      t[7] !== g
-        ? ((C = function (t) {
-            g(function (e) {
-              return babelHelpers.extends({}, e, {
-                isContentVisibleDespiteOverlay: t,
+          },
+          [m],
+        ),
+        g = d(
+          function (e) {
+            m(function (t) {
+              return babelHelpers.extends({}, t, {
+                isContentVisibleDespiteOverlay: e,
               });
             });
-          }),
-          (t[7] = g),
-          (t[8] = C))
-        : (C = t[8]);
-      var b = C,
-        v;
-      t[9] !== g
-        ? ((v = function (t) {
-            g(function (e) {
-              return babelHelpers.extends({}, e, { overlayExists: t });
+          },
+          [m],
+        ),
+        h = d(
+          function (e) {
+            m(function (t) {
+              return babelHelpers.extends({}, t, { overlayExists: e });
             });
-          }),
-          (t[9] = g),
-          (t[10] = v))
-        : (v = t[10]);
-      var S = v,
-        R;
-      t[11] !== g
-        ? ((R = function (t) {
-            g(function (e) {
-              return babelHelpers.extends({}, e, { isOnFeedMedia: t });
+          },
+          [m],
+        ),
+        y = d(
+          function (e) {
+            m(function (t) {
+              return babelHelpers.extends({}, t, { isOnFeedMedia: e });
             });
-          }),
-          (t[11] = g),
-          (t[12] = R))
-        : (R = t[12]);
-      var L = R,
-        E;
-      t[13] !== g
-        ? ((E = function (t) {
-            g(function (e) {
-              return babelHelpers.extends({}, e, {
-                additionalRequiredHeight: t,
+          },
+          [m],
+        ),
+        C = d(
+          function (e) {
+            m(function (t) {
+              return babelHelpers.extends({}, t, {
+                additionalRequiredHeight: e,
               });
             });
-          }),
-          (t[13] = g),
-          (t[14] = E))
-        : (E = t[14]);
-      var k = E,
-        I;
-      t[15] !== g
-        ? ((I = function (t) {
-            g(function (e) {
-              return babelHelpers.extends({}, e, {
-                parentRenderInstructions: t,
+          },
+          [m],
+        ),
+        b = d(
+          function (e) {
+            m(function (t) {
+              return babelHelpers.extends({}, t, {
+                parentRenderInstructions: e,
               });
             });
-          }),
-          (t[15] = g),
-          (t[16] = I))
-        : (I = t[16]);
-      var T = I,
-        D;
-      t[17] !== b ||
-      t[18] !== f ||
-      t[19] !== k ||
-      t[20] !== L ||
-      t[21] !== S ||
-      t[22] !== T ||
-      t[23] !== y
-        ? ((D = {
-            makeContentVisibleDespiteOverlay: b,
-            overlaySettings: f,
-            setAdditionalRequiredHeight: k,
-            setIsOnFeedMedia: L,
-            setOverlayExists: S,
-            setParentRenderInstructions: T,
-            showOverlay: y,
-          }),
-          (t[17] = b),
-          (t[18] = f),
-          (t[19] = k),
-          (t[20] = L),
-          (t[21] = S),
-          (t[22] = T),
-          (t[23] = y),
-          (t[24] = D))
-        : (D = t[24]);
-      var x = D,
-        $;
-      return (
-        t[25] !== n || t[26] !== x
-          ? (($ = s.jsx(_.Provider, { value: x, children: n })),
-            (t[25] = n),
-            (t[26] = x),
-            (t[27] = $))
-          : ($ = t[27]),
-        $
-      );
+          },
+          [m],
+        ),
+        v = p(
+          function () {
+            return {
+              makeContentVisibleDespiteOverlay: g,
+              overlaySettings: c,
+              setAdditionalRequiredHeight: C,
+              setIsOnFeedMedia: y,
+              setOverlayExists: h,
+              setParentRenderInstructions: b,
+              showOverlay: f,
+            };
+          },
+          [c, C, f, g, h, b, y],
+        );
+      return s.jsx(_.Provider, { value: v, children: t });
     }
+    f.displayName = f.name + " [from " + i.id + "]";
     function g() {
       var e = m(_),
         t = e.overlaySettings;

@@ -7,219 +7,199 @@ __d(
     "AdsTargetingLocationConstants.experimental",
     "CurrentLocale",
     "SearchableEntry",
-    "getByPath",
     "gkx",
     "intlNumUtils",
     "keyMirror",
     "maybe",
-    "vulture",
+    "qex",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e,
-      u = "km",
-      c = "kilometer",
-      d = "mi",
-      m = "mile",
-      p = [1, 3, 5, 10, 15, 20, 25, 50],
-      _ = [1, 3, 5, 10, 15, 20, 25, 50, 100, 200, 500],
-      f = [1, 3, 5, 10, 20, 25, 40, 70, 160, 320, 800],
-      g = [1, 3, 5, 10, 20, 25, 40, 70],
-      h = [0, 10, 25, 50],
-      y = [0, 10, 25, 50, 100, 200, 500],
-      C = [0, 20, 40, 70],
-      b = [0, 20, 40, 70, 160, 320, 800],
-      v = [1, 3, 5, 10, 15, 25, 30, 40, 50],
-      S = [1, 3, 5, 10, 15, 25, 30, 40, 50, 100, 200, 500],
-      R = [1, 5, 8, 16, 25, 40, 48, 64, 80],
-      L = [1, 5, 8, 16, 25, 40, 48, 64, 80, 160, 320, 800],
-      E = [0, 10, 15, 20, 25, 30, 40, 50],
-      k = [0, 10, 15, 20, 25, 30, 40, 50, 100, 200, 500],
-      I = [0, 10, 15, 20, 25, 30, 35, 40, 50, 100, 200, 500],
+      u,
+      c = "km",
+      d = "kilometer",
+      m = "mi",
+      p = "mile",
+      _ = [1, 3, 5, 10, 15, 20, 25, 50],
+      f = [1, 3, 5, 10, 15, 20, 25, 50, 100, 200, 500],
+      g = [1, 3, 5, 10, 20, 25, 40, 70, 160, 320, 800],
+      h = [1, 3, 5, 10, 20, 25, 40, 70],
+      y = [0, 10, 25, 50],
+      C = [0, 10, 25, 50, 100, 200, 500],
+      b = [0, 20, 40, 70],
+      v = [0, 20, 40, 70, 160, 320, 800],
+      S = [1, 3, 5, 10, 15, 25, 30, 40, 50],
+      R = [1, 3, 5, 10, 15, 25, 30, 40, 50, 100, 200, 500],
+      L = [1, 5, 8, 16, 25, 40, 48, 64, 80],
+      E = [1, 5, 8, 16, 25, 40, 48, 64, 80, 160, 320, 800],
+      k = [0, 10, 15, 20, 25, 30, 40, 50],
+      I = [0, 10, 15, 20, 25, 30, 40, 50, 100, 200, 500],
       T = [0, 16, 25, 32, 40, 48, 64, 80],
       D = [0, 16, 25, 32, 40, 48, 64, 80, 160, 320, 800],
-      x = [0, 16, 25, 32, 40, 48, 56, 80, 160, 320, 800],
-      $ = 10,
-      P = 17,
-      N = 0.63,
+      x = 10,
+      $ = 17,
+      P = 0.63,
+      N = 1,
       M = 1,
-      w = 1,
-      A = 1.6,
-      F = 50,
-      O = 500,
-      B = 80,
-      W = 800,
-      q = 25,
-      U = 35,
-      V = 50,
-      H = 100,
-      G = 40,
-      z = 56,
-      j = 80,
-      K = 160,
-      Q = 10,
-      X = 25,
-      Y = 50,
-      J = 16,
-      Z = 40,
-      ee = 80,
-      te = 1,
-      ne = 10,
-      re = 25,
-      oe = 50,
-      ae = 2,
-      ie = 16,
-      le = 40,
-      se = 80,
-      ue = 1e3,
-      ce = 5,
-      de = 8,
-      me = 200,
-      pe = 2500,
-      _e = 250,
-      fe = 250,
-      ge = 2500,
-      he = 200,
-      ye = 200,
-      Ce = 5e4,
-      be = {
+      w = 1.6,
+      A = 50,
+      F = 500,
+      O = 80,
+      B = 800,
+      W = 25,
+      q = 50,
+      U = 40,
+      V = 80,
+      H = 10,
+      G = 16,
+      z = 1,
+      j = 25,
+      K = 2,
+      Q = 40,
+      X = 1e3,
+      Y = 5,
+      J = 8,
+      Z = 200,
+      ee = 2500,
+      te = 250,
+      ne = 1e3,
+      re = 2500,
+      oe = 200,
+      ae = 200,
+      ie = 5e4,
+      le = {
         countries: r("AdsTargetingConstraints.experimental").MAX_COUNTRIES,
-        cities: _e,
-        medium_geo_areas: fe,
-        regions: me,
-        geo_markets: pe,
-        zips: ge,
-        custom_locations: he,
-        places: ye,
-        location_cluster_ids: Ce,
+        cities: te,
+        medium_geo_areas: ne,
+        regions: Z,
+        geo_markets: ee,
+        zips: re,
+        custom_locations: oe,
+        places: ae,
+        location_cluster_ids: ie,
       },
-      ve = 0,
-      Se = 1,
-      Re = 2,
-      Le = 3,
-      Ee = 3,
-      ke = 6,
-      Ie = 8,
-      Te = 11,
-      De = "COORDINATES_UNAVAILABLE",
-      xe = "worldwide",
-      $e,
-      Pe = {
-        getSupportedRadii: function (t, n) {
-          var e = n || Pe.getLocalizedUnit(),
-            r = Pe.isRadiusImprovementEnabled();
-          return t === gt.LA_RADIUS_TYPE
-            ? r
-              ? e === m
+      se = 0,
+      ue = 1,
+      ce = 2,
+      de = 3,
+      me = 3,
+      pe = 6,
+      _e = 8,
+      fe = 11,
+      ge = "COORDINATES_UNAVAILABLE",
+      he = "worldwide",
+      ye,
+      Ce = {
+        getSupportedRadii: function (t, n, r) {
+          var e = n || Ce.getLocalizedUnit(),
+            o = r != null ? r : Ce.isRadiusImprovementEnabled();
+          return t === nt.LA_RADIUS_TYPE
+            ? o
+              ? e === p
+                ? f
+                : h
+              : e === p
                 ? _
                 : g
-              : e === m
-                ? p
-                : f
-            : r
-              ? e === m
+            : o
+              ? e === p
+                ? C
+                : v
+              : e === p
                 ? y
-                : b
-              : e === m
-                ? h
-                : C;
+                : b;
         },
         getLocalizedUnit: function () {
-          return $e || (r("CurrentLocale").get() === "en_US" ? m : c);
+          return ye || (r("CurrentLocale").get() === "en_US" ? p : d);
         },
         getLocalizedUnitFbt: function (t) {
-          return (t || Pe.getLocalizedUnit()) === m
-            ? s._(/*BTDS*/ "mi")
-            : s._(/*BTDS*/ "km");
+          return (t || Ce.getLocalizedUnit()) === p
+            ? s._(/*BTDS*/ "")
+            : s._(/*BTDS*/ "");
         },
         getCityMinRadius: function (t) {
-          var e = t || Pe.getLocalizedUnit();
-          return e === m ? $ : P;
+          var e = t || Ce.getLocalizedUnit();
+          return e === p ? x : $;
         },
         getAddressMinRadius: function (t) {
-          var e = t || Pe.getLocalizedUnit();
-          return e === m ? N : M;
+          var e = t || Ce.getLocalizedUnit();
+          return e === p ? P : N;
         },
         getMinRadius: function (t, n) {
-          return t === gt.CITIES || t === gt.CUSTOM_LOCATIONS || t === gt.PLACES
-            ? t === gt.CITIES
-              ? Pe.getCityMinRadius(n)
-              : Pe.getAddressMinRadius(n)
+          return t === nt.CITIES || t === nt.CUSTOM_LOCATIONS || t === nt.PLACES
+            ? t === nt.CITIES
+              ? Ce.getCityMinRadius(n)
+              : Ce.getAddressMinRadius(n)
             : 0;
         },
         getMaxRadius: function (t, n) {
-          var e = n || Pe.getLocalizedUnit();
+          var e = n || Ce.getLocalizedUnit();
           if (t === !0) {
-            var r = Pe.isRadiusImprovementEnabled();
-            if (r) return e === m ? O : W;
+            var r = Ce.isRecommendedSetupRadiusEnabled();
+            if (r) return e === p ? F : B;
           }
-          return e === m ? F : B;
+          return e === p ? A : O;
         },
         getCityDefaultRadius: function (t) {
-          var e = Pe.getLocalizedUnit();
-          if (t === !0) {
-            if (Pe._isAggressiveRadiusEnabled()) return e === m ? H : K;
-            if (Pe._isPerformanceRadiusEnabled()) return e === m ? V : j;
-            if (Pe._isPreferencePlusRadiusEnabled()) return e === m ? U : z;
-          }
-          return e === m ? q : G;
+          var e = Ce.getLocalizedUnit();
+          return t === !0 && Ce.isRecommendedSetupRadiusEnabled()
+            ? e === p
+              ? q
+              : V
+            : e === p
+              ? W
+              : U;
         },
         getAddressDefaultRadius: function (t, n) {
-          var e = n || Pe.getLocalizedUnit();
-          if (t === !0) {
-            if (Pe._isAggressiveRadiusEnabled()) return e === m ? Y : ee;
-            if (Pe._isPerformanceRadiusEnabled()) return e === m ? X : Z;
-          }
-          return e === m ? Q : J;
+          var e = n || Ce.getLocalizedUnit();
+          return e === p ? H : G;
         },
         getPlaceDefaultRadius: function (t) {
-          var e = Pe.getLocalizedUnit();
-          if (t === !0) {
-            if (Pe._isAggressiveRadiusEnabled()) return e === m ? oe : se;
-            if (Pe._isPerformanceRadiusEnabled()) return e === m ? re : le;
-            if (
-              Pe._isPreferenceRadiusEnabled() ||
-              Pe._isPreferencePlusRadiusEnabled()
-            )
-              return e === m ? ne : ie;
-          }
-          return e === m ? te : ae;
+          var e = Ce.getLocalizedUnit();
+          return t === !0 && Ce.isRecommendedSetupRadiusEnabled()
+            ? e === p
+              ? j
+              : Q
+            : e === p
+              ? z
+              : K;
         },
         getLocationSetDefaultRadius: function (t) {
-          var e = t || Pe.getLocalizedUnit();
-          return e === m ? gt.DEFAULT_DISTANCE_MILES : gt.DEFAULT_DISTANCE_KM;
+          var e = t || Ce.getLocalizedUnit();
+          return e === p ? nt.DEFAULT_DISTANCE_MILES : nt.DEFAULT_DISTANCE_KM;
         },
         getSupportedRadiiByLocationType: function (t, n, r, o) {
-          var e = Pe.getSupportedRadii(t, r),
-            a = Pe.getMinRadius(n),
-            i = Pe.getMaxRadius(o);
+          var e = Ce.getSupportedRadii(
+              t,
+              r,
+              Ce.isRecommendedSetupRadiusEnabled(),
+            ),
+            a = Ce.getMinRadius(n),
+            i = Ce.getMaxRadius(o);
           return e.filter(function (e) {
             return e >= a && e <= i;
           });
         },
         getBulkInputRadiusOptions: function (t, n) {
-          if (t === gt.CITIES) {
-            var e = Pe.isRadiusImprovementEnabled();
+          if (t === nt.CITIES) {
+            var e = Ce.isRecommendedSetupRadiusEnabled();
             return n === !0 && e
-              ? Pe._isPreferencePlusRadiusEnabled()
-                ? Pe.getLocalizedUnit() === m
-                  ? I
-                  : x
-                : Pe.getLocalizedUnit() === m
-                  ? k
-                  : D
-              : Pe.getLocalizedUnit() === m
-                ? E
+              ? Ce.getLocalizedUnit() === p
+                ? I
+                : D
+              : Ce.getLocalizedUnit() === p
+                ? k
                 : T;
-          } else if (t === gt.CUSTOM_LOCATIONS) {
-            var r = Pe.isRadiusImprovementEnabled();
+          } else if (t === nt.CUSTOM_LOCATIONS) {
+            var r = Ce.isRecommendedSetupRadiusEnabled();
             return n === !0 && r
-              ? Pe.getLocalizedUnit() === m
+              ? Ce.getLocalizedUnit() === p
+                ? R
+                : E
+              : Ce.getLocalizedUnit() === p
                 ? S
-                : L
-              : Pe.getLocalizedUnit() === m
-                ? v
-                : R;
+                : L;
           }
           return [];
         },
@@ -227,25 +207,29 @@ __d(
           var e,
             r =
               ((e = {}),
-              (e[gt.CITIES] = Pe.getCityDefaultRadius),
-              (e[gt.PLACES] = Pe.getPlaceDefaultRadius),
-              (e[gt.CUSTOM_LOCATIONS] = Pe.getAddressDefaultRadius),
+              (e[nt.CITIES] = Ce.getCityDefaultRadius),
+              (e[nt.PLACES] = Ce.getPlaceDefaultRadius),
+              (e[nt.CUSTOM_LOCATIONS] = Ce.getAddressDefaultRadius),
               e),
             o = r[t];
           return o != null ? o(n) : 0;
         },
         setLocalizedUnit: function (t) {
-          $e = t;
+          ye = t;
         },
         unsetLocalizedUnit: function () {
-          $e = null;
+          ye = null;
         },
-        MENU_ITEMS: r("keyMirror")({
+        MENU_ITEMS: (u = r("keyMirror"))({
           CURRENT_CITY: null,
           CITIES_IN_RADIUS: null,
           RADIUS_INPUT: null,
           SEPARATOR: null,
         }),
+        isRecommendedSetupRadiusEnabled: function () {
+          var e;
+          return (e = r("qex")._("1568")) != null ? e : !1;
+        },
         isRadiusImprovementEnabled: function () {
           return (
             r("gkx")("18019") ||
@@ -254,20 +238,8 @@ __d(
             r("gkx")("18021")
           );
         },
-        _isAggressiveRadiusEnabled: function () {
-          return r("gkx")("18019");
-        },
-        _isPerformanceRadiusEnabled: function () {
-          return r("gkx")("18020");
-        },
-        _isPreferencePlusRadiusEnabled: function () {
-          return r("gkx")("19714");
-        },
-        _isPreferenceRadiusEnabled: function () {
-          return r("gkx")("18021");
-        },
       },
-      Ne = {
+      be = {
         getMinPopulationForCountry: function () {
           return r("AdsTargetingLocationConstants.experimental")
             .minPopulationThresholdForCountries;
@@ -284,8 +256,8 @@ __d(
           return r("AdsTargetingLocationConstants.experimental")
             .populationRanges.filter(function (e) {
               return (
-                e >= Ne.getMinPopulationForCountry() &&
-                e <= Ne.getMaxPopulation()
+                e >= be.getMinPopulationForCountry() &&
+                e <= be.getMaxPopulation()
               );
             })
             .slice();
@@ -294,23 +266,23 @@ __d(
           return r("AdsTargetingLocationConstants.experimental")
             .populationRanges.filter(function (e) {
               return (
-                e >= Ne.getMinPopulationForCountryGroup() &&
-                e <= Ne.getMaxPopulation()
+                e >= be.getMinPopulationForCountryGroup() &&
+                e <= be.getMaxPopulation()
               );
             })
             .slice();
         },
         getMaxPopulationFormat: function () {
-          return s._(/*BTDS*/ "3 million+");
+          return s._(/*BTDS*/ "");
         },
         getFormattedPopulation: function (t) {
-          return t === Ne.getMaxPopulation()
-            ? Ne.getMaxPopulationFormat()
+          return t === be.getMaxPopulation()
+            ? be.getMaxPopulationFormat()
             : t % 1e6 === 0
-              ? s._(/*BTDS*/ '_j{"*":"{population count} million"}', [
+              ? s._(/*BTDS*/ "", [
                   s._param("population count", t / 1e6, [0, t / 1e6]),
                 ])
-              : s._(/*BTDS*/ '_j{"*":"{population count}"}', [
+              : s._(/*BTDS*/ "", [
                   s._param(
                     "population count",
                     r("intlNumUtils").formatNumberWithThousandDelimiters(t, 0),
@@ -318,192 +290,192 @@ __d(
                   ),
                 ]);
         },
-        MENU_ITEMS: r("keyMirror")({ POPULATION_INPUT: null }),
+        MENU_ITEMS: u({ POPULATION_INPUT: null }),
       };
-    function Me(e) {
-      return e == null || e === 0 || e < Ee
-        ? ve
-        : e < ke
-          ? Se
-          : e < Ie
-            ? Re
-            : Le;
+    function ve(e) {
+      return e == null || e === 0 || e < me
+        ? se
+        : e < pe
+          ? ue
+          : e < _e
+            ? ce
+            : de;
     }
-    var we =
+    var Se =
       ((e = {}),
-      (e[ve] = 1),
-      (e[Se] = Ee + 1),
-      (e[Re] = ke + 1),
-      (e[Le] = Ie + 1),
+      (e[se] = 1),
+      (e[ue] = me + 1),
+      (e[ce] = pe + 1),
+      (e[de] = _e + 1),
       e);
-    function Ae(e) {
+    function Re(e) {
       var t;
-      return (t = we[e]) != null ? t : Te + 1;
+      return (t = Se[e]) != null ? t : fe + 1;
     }
-    function Fe(e) {
-      return e == null || e === 0 || e < Ee
-        ? Ee + 1
-        : e < ke
-          ? ke + 1
-          : e < Ie
-            ? Ie + 1
-            : e < Te
-              ? Te + 1
+    function Le(e) {
+      return e == null || e === 0 || e < me
+        ? me + 1
+        : e < pe
+          ? pe + 1
+          : e < _e
+            ? _e + 1
+            : e < fe
+              ? fe + 1
               : e + 2;
     }
-    function Oe(e) {
+    function Ee(e) {
       var t;
-      return (t = be[e]) != null ? t : 0;
+      return (t = le[e]) != null ? t : 0;
     }
-    function Be(e) {
-      gt.DEFAULT_LOCATION_TYPES = e;
+    function ke(e) {
+      nt.DEFAULT_LOCATION_TYPES = e;
     }
-    function We(e) {
+    function Ie(e) {
       switch (e) {
-        case gt.COUNTRY_GROUP:
-          return gt.COUNTRY_GROUPS;
-        case gt.COUNTRY:
-          return gt.COUNTRIES;
-        case gt.CITY:
-          return gt.CITIES;
-        case gt.REGION:
-          return gt.REGIONS;
-        case gt.GEO_MARKET:
-          return gt.GEO_MARKETS;
-        case gt.LARGE_GEO_AREA:
-          return gt.LARGE_GEO_AREAS;
-        case gt.MEDIUM_GEO_AREA:
-          return gt.MEDIUM_GEO_AREAS;
-        case gt.SMALL_GEO_AREA:
-          return gt.SMALL_GEO_AREAS;
-        case gt.METRO_AREA:
-          return gt.METRO_AREAS;
-        case gt.SUBCITY:
-          return gt.SUBCITIES;
-        case gt.NEIGHBORHOOD:
-          return gt.NEIGHBORHOODS;
-        case gt.SUBNEIGHBORHOOD:
-          return gt.SUBNEIGHBORHOODS;
-        case gt.LOCATION_CLUSTER_ID:
-          return gt.LOCATION_CLUSTER_IDS;
-        case gt.ELECTORAL_DISTRICT:
-          return gt.ELECTORAL_DISTRICTS;
-        case gt.POLITICAL_DISTRICT:
-          return gt.POLITICAL_DISTRICTS;
-        case gt.ZIP:
-          return gt.ZIPS;
-        case gt.CUSTOM_LOCATION:
-          return gt.CUSTOM_LOCATIONS;
-        case gt.PLACE:
-          return gt.PLACES;
-        case gt.COUNTRY_GROUPS:
-        case gt.COUNTRIES:
-        case gt.CITIES:
-        case gt.REGIONS:
-        case gt.GEO_MARKETS:
-        case gt.LARGE_GEO_AREAS:
-        case gt.MEDIUM_GEO_AREAS:
-        case gt.SMALL_GEO_AREAS:
-        case gt.METRO_AREAS:
-        case gt.SUBCITIES:
-        case gt.NEIGHBORHOODS:
-        case gt.SUBNEIGHBORHOODS:
-        case gt.ELECTORAL_DISTRICTS:
-        case gt.POLITICAL_DISTRICTS:
-        case gt.ZIPS:
-        case gt.CUSTOM_LOCATIONS:
-        case gt.LOCATION_CLUSTER_IDS:
-        case gt.PLACES:
+        case nt.COUNTRY_GROUP:
+          return nt.COUNTRY_GROUPS;
+        case nt.COUNTRY:
+          return nt.COUNTRIES;
+        case nt.CITY:
+          return nt.CITIES;
+        case nt.REGION:
+          return nt.REGIONS;
+        case nt.GEO_MARKET:
+          return nt.GEO_MARKETS;
+        case nt.LARGE_GEO_AREA:
+          return nt.LARGE_GEO_AREAS;
+        case nt.MEDIUM_GEO_AREA:
+          return nt.MEDIUM_GEO_AREAS;
+        case nt.SMALL_GEO_AREA:
+          return nt.SMALL_GEO_AREAS;
+        case nt.METRO_AREA:
+          return nt.METRO_AREAS;
+        case nt.SUBCITY:
+          return nt.SUBCITIES;
+        case nt.NEIGHBORHOOD:
+          return nt.NEIGHBORHOODS;
+        case nt.SUBNEIGHBORHOOD:
+          return nt.SUBNEIGHBORHOODS;
+        case nt.LOCATION_CLUSTER_ID:
+          return nt.LOCATION_CLUSTER_IDS;
+        case nt.ELECTORAL_DISTRICT:
+          return nt.ELECTORAL_DISTRICTS;
+        case nt.POLITICAL_DISTRICT:
+          return nt.POLITICAL_DISTRICTS;
+        case nt.ZIP:
+          return nt.ZIPS;
+        case nt.CUSTOM_LOCATION:
+          return nt.CUSTOM_LOCATIONS;
+        case nt.PLACE:
+          return nt.PLACES;
+        case nt.COUNTRY_GROUPS:
+        case nt.COUNTRIES:
+        case nt.CITIES:
+        case nt.REGIONS:
+        case nt.GEO_MARKETS:
+        case nt.LARGE_GEO_AREAS:
+        case nt.MEDIUM_GEO_AREAS:
+        case nt.SMALL_GEO_AREAS:
+        case nt.METRO_AREAS:
+        case nt.SUBCITIES:
+        case nt.NEIGHBORHOODS:
+        case nt.SUBNEIGHBORHOODS:
+        case nt.ELECTORAL_DISTRICTS:
+        case nt.POLITICAL_DISTRICTS:
+        case nt.ZIPS:
+        case nt.CUSTOM_LOCATIONS:
+        case nt.LOCATION_CLUSTER_IDS:
+        case nt.PLACES:
           return e;
         default:
-          return gt.UNKNOWN;
+          return nt.UNKNOWN;
       }
     }
-    function qe(e) {
+    function Te(e) {
       switch (e) {
-        case gt.COUNTRY_GROUPS:
-          return gt.COUNTRY_GROUP;
-        case gt.COUNTRIES:
-          return gt.COUNTRY;
-        case gt.CITIES:
-          return gt.CITY;
-        case gt.REGIONS:
-          return gt.REGION;
-        case gt.GEO_MARKETS:
-          return gt.GEO_MARKET;
-        case gt.LARGE_GEO_AREAS:
-          return gt.LARGE_GEO_AREA;
-        case gt.MEDIUM_GEO_AREAS:
-          return gt.MEDIUM_GEO_AREA;
-        case gt.SMALL_GEO_AREAS:
-          return gt.SMALL_GEO_AREA;
-        case gt.METRO_AREAS:
-          return gt.METRO_AREA;
-        case gt.SUBCITIES:
-          return gt.SUBCITY;
-        case gt.NEIGHBORHOODS:
-          return gt.NEIGHBORHOOD;
-        case gt.SUBNEIGHBORHOODS:
-          return gt.SUBNEIGHBORHOOD;
-        case gt.ELECTORAL_DISTRICTS:
-          return gt.ELECTORAL_DISTRICT;
-        case gt.POLITICAL_DISTRICTS:
-          return gt.POLITICAL_DISTRICT;
-        case gt.ZIPS:
-          return gt.ZIP;
-        case gt.CUSTOM_LOCATIONS:
-          return gt.CUSTOM_LOCATION;
-        case gt.LOCATION_CLUSTER_ID:
-          return gt.LOCATION_CLUSTER_ID;
-        case gt.PLACES:
-          return gt.PLACE;
-        case gt.COUNTRY_GROUP:
-        case gt.COUNTRY:
-        case gt.CITY:
-        case gt.REGION:
-        case gt.GEO_MARKET:
-        case gt.LARGE_GEO_AREA:
-        case gt.MEDIUM_GEO_AREA:
-        case gt.SMALL_GEO_AREA:
-        case gt.METRO_AREA:
-        case gt.SUBCITY:
-        case gt.NEIGHBORHOOD:
-        case gt.SUBNEIGHBORHOOD:
-        case gt.ELECTORAL_DISTRICT:
-        case gt.POLITICAL_DISTRICT:
-        case gt.ZIP:
-        case gt.CUSTOM_LOCATION:
-        case gt.PLACE:
+        case nt.COUNTRY_GROUPS:
+          return nt.COUNTRY_GROUP;
+        case nt.COUNTRIES:
+          return nt.COUNTRY;
+        case nt.CITIES:
+          return nt.CITY;
+        case nt.REGIONS:
+          return nt.REGION;
+        case nt.GEO_MARKETS:
+          return nt.GEO_MARKET;
+        case nt.LARGE_GEO_AREAS:
+          return nt.LARGE_GEO_AREA;
+        case nt.MEDIUM_GEO_AREAS:
+          return nt.MEDIUM_GEO_AREA;
+        case nt.SMALL_GEO_AREAS:
+          return nt.SMALL_GEO_AREA;
+        case nt.METRO_AREAS:
+          return nt.METRO_AREA;
+        case nt.SUBCITIES:
+          return nt.SUBCITY;
+        case nt.NEIGHBORHOODS:
+          return nt.NEIGHBORHOOD;
+        case nt.SUBNEIGHBORHOODS:
+          return nt.SUBNEIGHBORHOOD;
+        case nt.ELECTORAL_DISTRICTS:
+          return nt.ELECTORAL_DISTRICT;
+        case nt.POLITICAL_DISTRICTS:
+          return nt.POLITICAL_DISTRICT;
+        case nt.ZIPS:
+          return nt.ZIP;
+        case nt.CUSTOM_LOCATIONS:
+          return nt.CUSTOM_LOCATION;
+        case nt.LOCATION_CLUSTER_ID:
+          return nt.LOCATION_CLUSTER_ID;
+        case nt.PLACES:
+          return nt.PLACE;
+        case nt.COUNTRY_GROUP:
+        case nt.COUNTRY:
+        case nt.CITY:
+        case nt.REGION:
+        case nt.GEO_MARKET:
+        case nt.LARGE_GEO_AREA:
+        case nt.MEDIUM_GEO_AREA:
+        case nt.SMALL_GEO_AREA:
+        case nt.METRO_AREA:
+        case nt.SUBCITY:
+        case nt.NEIGHBORHOOD:
+        case nt.SUBNEIGHBORHOOD:
+        case nt.ELECTORAL_DISTRICT:
+        case nt.POLITICAL_DISTRICT:
+        case nt.ZIP:
+        case nt.CUSTOM_LOCATION:
+        case nt.PLACE:
           return e;
         default:
-          return gt.UNKNOWN;
+          return nt.UNKNOWN;
       }
     }
-    function Ue(e) {
+    function De(e) {
       switch (e) {
-        case gt.COUNTRY_GROUPS:
-        case gt.COUNTRIES:
-        case gt.CITIES:
-        case gt.REGIONS:
-        case gt.GEO_MARKETS:
-        case gt.LARGE_GEO_AREAS:
-        case gt.MEDIUM_GEO_AREAS:
-        case gt.SMALL_GEO_AREAS:
-        case gt.METRO_AREAS:
-        case gt.SUBCITIES:
-        case gt.NEIGHBORHOODS:
-        case gt.SUBNEIGHBORHOODS:
-        case gt.ELECTORAL_DISTRICTS:
-        case gt.POLITICAL_DISTRICTS:
-        case gt.ZIPS:
-        case gt.CUSTOM_LOCATIONS:
-        case gt.LOCATION_CLUSTER_IDS:
-        case gt.PLACES:
+        case nt.COUNTRY_GROUPS:
+        case nt.COUNTRIES:
+        case nt.CITIES:
+        case nt.REGIONS:
+        case nt.GEO_MARKETS:
+        case nt.LARGE_GEO_AREAS:
+        case nt.MEDIUM_GEO_AREAS:
+        case nt.SMALL_GEO_AREAS:
+        case nt.METRO_AREAS:
+        case nt.SUBCITIES:
+        case nt.NEIGHBORHOODS:
+        case nt.SUBNEIGHBORHOODS:
+        case nt.ELECTORAL_DISTRICTS:
+        case nt.POLITICAL_DISTRICTS:
+        case nt.ZIPS:
+        case nt.CUSTOM_LOCATIONS:
+        case nt.LOCATION_CLUSTER_IDS:
+        case nt.PLACES:
           return e;
       }
       return null;
     }
-    function Ve() {
+    function xe() {
       return {
         country_groups: [],
         countries: [],
@@ -525,20 +497,10 @@ __d(
         location_cluster_ids: [],
       };
     }
-    function He() {
-      return gt.DEFAULT_LOCATION_TYPES;
+    function $e() {
+      return nt.DEFAULT_LOCATION_TYPES;
     }
-    function Ge(e) {
-      return (
-        r("vulture")("YW3zs66nPaZHIE4GXfcYdndSAVI="),
-        r("getByPath")(
-          e,
-          [gt.CUSTOM_LOCATIONS, "0", "distance_unit"],
-          Pe.getLocalizedUnit(),
-        )
-      );
-    }
-    function ze() {
+    function Pe() {
       var e;
       return [
         (e = r("AdsAPIObjectives")).APP_INSTALLS,
@@ -548,46 +510,46 @@ __d(
         e.PRODUCT_CATALOG_SALES,
       ];
     }
-    var je = "country_groups",
-      Ke = "countries",
-      Qe = "regions",
-      Xe = "geo_markets",
-      Ye = "cities",
-      Je = "electoral_districts",
-      Ze = "political_districts",
-      et = "zips",
-      tt = "custom_locations",
-      nt = "places",
-      rt = "large_geo_areas",
-      ot = "medium_geo_areas",
-      at = "small_geo_areas",
-      it = "metro_areas",
-      lt = "subcities",
-      st = "neighborhoods",
-      ut = "subneighborhoods",
-      ct = "location_cluster_ids",
-      dt = [
+    var Ne = "country_groups",
+      Me = "countries",
+      we = "regions",
+      Ae = "geo_markets",
+      Fe = "cities",
+      Oe = "electoral_districts",
+      Be = "political_districts",
+      We = "zips",
+      qe = "custom_locations",
+      Ue = "places",
+      Ve = "large_geo_areas",
+      He = "medium_geo_areas",
+      Ge = "small_geo_areas",
+      ze = "metro_areas",
+      je = "subcities",
+      Ke = "neighborhoods",
+      Qe = "subneighborhoods",
+      Xe = "location_cluster_ids",
+      Ye = [
+        Ne,
+        Me,
+        we,
+        Ae,
+        Fe,
+        Oe,
+        Be,
+        We,
+        qe,
+        Ue,
+        Ve,
+        He,
+        Ge,
+        ze,
         je,
         Ke,
         Qe,
         Xe,
-        Ye,
-        Je,
-        Ze,
-        et,
-        tt,
-        nt,
-        rt,
-        ot,
-        at,
-        it,
-        lt,
-        st,
-        ut,
-        ct,
       ],
-      mt = dt.concat(["location_types", "location_expansion"]),
-      pt = {
+      Je = Ye.concat(["location_types", "location_expansion"]),
+      Ze = {
         AGGREGATION_RADIUS: 10,
         LARGE_CLUSTER_THRESHOLD: 1e3,
         MEDIUM_CLUSTER_THRESHOLD: 500,
@@ -595,86 +557,84 @@ __d(
         MAX_LOCATIONS_SIZE: 1e3,
         MIN_ZOOM_LEVEL_FOR_FILTERING: 3,
       },
-      _t = "__NO_RESULTS_FOUND__",
-      ft = "unknown",
-      gt = {
-        Aggregation: pt,
+      et = "__NO_RESULTS_FOUND__",
+      tt = "unknown",
+      nt = {
+        Aggregation: Ze,
         LOCATION_EXPANSION: "location_expansion",
         LOCATION_EXPANSION_NOT_ALLOWED: 0,
         COUNTRY_GROUP: "country_group",
-        COUNTRY_GROUPS: je,
+        COUNTRY_GROUPS: Ne,
         COUNTRY: "country",
-        COUNTRIES: Ke,
+        COUNTRIES: Me,
         CUSTOM_LOCATION: "custom_location",
-        CUSTOM_LOCATIONS: tt,
+        CUSTOM_LOCATIONS: qe,
         DMA: "DMA",
         COMSCORE_MARKET: "COMSCORE_MARKET",
         GEO_MARKET: "geo_market",
-        GEO_MARKETS: Xe,
+        GEO_MARKETS: Ae,
         REGION: "region",
-        REGIONS: Qe,
+        REGIONS: we,
         CITY: "city",
-        CITIES: Ye,
+        CITIES: Fe,
         ELECTORAL_DISTRICT: "electoral_district",
-        ELECTORAL_DISTRICTS: Je,
+        ELECTORAL_DISTRICTS: Oe,
         POLITICAL_DISTRICT: "political_district",
-        POLITICAL_DISTRICTS: Ze,
+        POLITICAL_DISTRICTS: Be,
         ZIP: "zip",
-        ZIPS: et,
+        ZIPS: We,
         LARGE_GEO_AREA: "large_geo_area",
-        LARGE_GEO_AREAS: rt,
+        LARGE_GEO_AREAS: Ve,
         MEDIUM_GEO_AREA: "medium_geo_area",
-        MEDIUM_GEO_AREAS: ot,
+        MEDIUM_GEO_AREAS: He,
         SMALL_GEO_AREA: "small_geo_area",
-        SMALL_GEO_AREAS: at,
+        SMALL_GEO_AREAS: Ge,
         METRO_AREA: "metro_area",
-        METRO_AREAS: it,
+        METRO_AREAS: ze,
         SUBCITY: "subcity",
-        SUBCITIES: lt,
+        SUBCITIES: je,
         NEIGHBORHOOD: "neighborhood",
-        NEIGHBORHOODS: st,
+        NEIGHBORHOODS: Ke,
         SUBNEIGHBORHOOD: "subneighborhood",
-        SUBNEIGHBORHOODS: ut,
+        SUBNEIGHBORHOODS: Qe,
         PLACE: "place",
-        PLACES: nt,
+        PLACES: Ue,
         LOCATION_CLUSTER_ID: "location_cluster_id",
-        LOCATION_CLUSTER_IDS: ct,
+        LOCATION_CLUSTER_IDS: Xe,
         LA_RADIUS_TYPE: "LA_RADIUS_TYPE",
         CUSTOM_TYPE_MULTI_CITY: "multi_city",
-        locationTypes: dt,
-        locationTypesWithSource: mt,
-        UNKNOWN: ft,
-        RadiusInfo: Pe,
-        MultiCityPopulationInfo: Ne,
+        locationTypes: Ye,
+        locationTypesWithSource: Je,
+        UNKNOWN: tt,
+        RadiusInfo: Ce,
+        MultiCityPopulationInfo: be,
         SAVED_LOCATIONS: "saved_locations",
         MAX_SAVED_LOCATIONS_ALLOWED: r(
           "AdsTargetingLocationConstants.experimental",
         ).maxSavedLocationsAllowed,
-        KILOMETER_SYMBOL: u,
-        KILOMETER_UNIT: c,
-        MILE_SYMBOL: d,
-        MILE_UNIT: m,
-        BULK_INPUT_ADDRESS_RADIUS_MILES: v,
-        BULK_INPUT_ADDRESS_RADIUS_IMPROVED_MILES: S,
-        BULK_INPUT_ADDRESS_RADIUS_KILOMETERS: R,
-        BULK_INPUT_ADDRESS_RADIUS_IMPROVED_KILOMETERS: L,
-        BULK_INPUT_CITY_RADIUS_MILES: E,
-        BULK_INPUT_CITY_RADIUS_IMPROVED_MILES: k,
-        BULK_INPUT_CITY_RADIUS_PREFERENCE_PLUS_MILES: I,
+        KILOMETER_SYMBOL: c,
+        KILOMETER_UNIT: d,
+        MILE_SYMBOL: m,
+        MILE_UNIT: p,
+        BULK_INPUT_ADDRESS_RADIUS_MILES: S,
+        BULK_INPUT_ADDRESS_RADIUS_IMPROVED_MILES: R,
+        BULK_INPUT_ADDRESS_RADIUS_KILOMETERS: L,
+        BULK_INPUT_ADDRESS_RADIUS_IMPROVED_KILOMETERS: E,
+        BULK_INPUT_CITY_RADIUS_MILES: k,
+        BULK_INPUT_CITY_RADIUS_IMPROVED_MILES: I,
         BULK_INPUT_CITY_RADIUS_KILOMETERS: T,
         BULK_INPUT_CITY_RADIUS_IMPROVED_KILOMETERS: D,
-        BULK_INPUT_CITY_RADIUS_PREFERENCE_PLUS_KILOMETERS: x,
-        STORE_VISITS_MIN_AUDIENCE: ue,
-        STORE_VISITS_MIN_RADIUS_MILE: ce,
-        STORE_VISITS_MIN_RADIUS_KILOMETER: de,
-        ADDRESS_MIN_RADIUS_MILE: N,
-        ADDRESS_MIN_RADIUS_KILOMETER: M,
-        ADDRESS_MIN_RADIUS_MILE_V2: w,
-        ADDRESS_MIN_RADIUS_KILOMETER_V2: A,
-        COUNTRY_TREE_LEVEL: ve,
-        REGION_TREE_LEVEL: Se,
-        CITY_TREE_LEVEL: Re,
-        LOCATION_TREE_LEVEL: Le,
+        STORE_VISITS_MIN_AUDIENCE: X,
+        STORE_VISITS_MIN_RADIUS_MILE: Y,
+        STORE_VISITS_MIN_RADIUS_KILOMETER: J,
+        ADDRESS_MIN_RADIUS_MILE: P,
+        ADDRESS_MIN_RADIUS_KILOMETER: N,
+        ADDRESS_MIN_RADIUS_MILE_V2: M,
+        ADDRESS_MIN_RADIUS_KILOMETER_V2: w,
+        COUNTRY_TREE_LEVEL: se,
+        REGION_TREE_LEVEL: ue,
+        CITY_TREE_LEVEL: ce,
+        LOCATION_TREE_LEVEL: de,
         TYPE_ALL: "home,recent",
         TYPE_HOME: "home",
         TYPE_RECENT: "recent",
@@ -684,46 +644,43 @@ __d(
         DEFAULT_DISTANCE_KM: "18",
         DEFAULT_DISTANCE_MILES: "11",
         MAX_MILES_DISTANCE_SIZE: 50,
-        DEFAULT_LOCATION_TYPES: r("gkx")("13547")
-          ? ["home", "recent", "frequently_in"]
-          : ["home", "recent"],
+        DEFAULT_LOCATION_TYPES: ["home", "recent", "frequently_in"],
         DEFAULT_EXCLUSION_LOCATION_TYPES: ["home"],
         DEFAULT_EXCLUSION_LOCATION_TYPES_V2: ["home", "recent"],
         DEFAULT_DYNAMIC_LOCAL_AWARENESS_LOCATION_TYPES: ["recent"],
-        getDynamicLocalAwarenessDefaultLocationTypes: He,
-        setDefaultLocationTypes: Be,
-        getPluralLocationType: We,
-        getSingularLocationType: qe,
-        getAsLocationType: Ue,
-        getEmptyLocations: Ve,
-        getLocationDistanceUnit: Ge,
-        getMaxTargetLocationsCount: Oe,
-        getTreeDepthForZoomLevel: Me,
-        getZoomLevelForTreeDepth: Ae,
-        getNextZoomRangeStart: Fe,
-        getAllowedObjectivesForGlobalTargeting: ze,
+        getDynamicLocalAwarenessDefaultLocationTypes: $e,
+        setDefaultLocationTypes: ke,
+        getPluralLocationType: Ie,
+        getSingularLocationType: Te,
+        getAsLocationType: De,
+        getEmptyLocations: xe,
+        getMaxTargetLocationsCount: Ee,
+        getTreeDepthForZoomLevel: ve,
+        getZoomLevelForTreeDepth: Re,
+        getNextZoomRangeStart: Le,
+        getAllowedObjectivesForGlobalTargeting: Pe,
         CLEAR_WARNING: "clear_warning",
         INCLUDE: "include",
         EXCLUDE: "exclude",
-        WORLDWIDE: xe,
+        WORLDWIDE: he,
         MAX_COUNTRIES: r("AdsTargetingConstraints.experimental").MAX_COUNTRIES,
         MAP_DEFAULT_HEIGHT: 230,
         COUNTRIES_WITH_ZIP_TARGETING: r(
           "AdsTargetingLocationConstants.experimental",
         ).CountriesWithPostalCodeTargeting,
-        REPORT_OPTIONS: r("keyMirror")({
+        REPORT_OPTIONS: u({
           SHAPE_WRONG: null,
           SHAPE_MISSING: null,
           NAME_WRONG: null,
           OTHER: null,
         }),
-        LIST_ITEM_STATE: r("keyMirror")({
+        LIST_ITEM_STATE: u({
           MENU: null,
           HIDE: null,
           REPORT: null,
           COMPLETE: null,
         }),
-        NOTICE_TYPES: r("keyMirror")({
+        NOTICE_TYPES: u({
           hasDropPinFailed: null,
           hasNoInclusion: null,
           hasNoPolygon: null,
@@ -742,7 +699,7 @@ __d(
           isSavedLocationDeletedFailed: null,
           hasSavedLocationLoadFailed: null,
         }),
-        BULK_INPUT_VIEW_STATE: r("keyMirror")({
+        BULK_INPUT_VIEW_STATE: u({
           INPUT_VIEW: null,
           HIDE_VIEW: null,
           VALIDATING_VIEW: null,
@@ -751,26 +708,23 @@ __d(
           LOADING_LOCATION_CLUSTER_VIEW: null,
           LOCATION_CLUSTER_CREATION_ERROR_VIEW: null,
         }),
-        SAVED_LOCATION_VIEW_STATE: r("keyMirror")({
+        SAVED_LOCATION_VIEW_STATE: u({
           NAME_INPUT_VIEW: null,
           NAME_SAVING_VIEW: null,
           DELETE_VIEW: null,
           DELETE_SPINNER_VIEW: null,
           HIDE_VIEW: null,
         }),
-        BULK_INPUT_FORMAT_STATE: r("keyMirror")({
+        BULK_INPUT_FORMAT_STATE: u({
           CORRECT: null,
           ERROR_EXCEED_MAX_LOCATIONS: null,
         }),
-        BULK_INUT_REVIEW_TABLE_KEY: r("keyMirror")({
+        BULK_INUT_REVIEW_TABLE_KEY: u({
           TOTAL: null,
           VALID: null,
           INVALID: null,
         }),
-        BULK_INUT_GEO_MARKET_INPUT_FORMAT: r("keyMirror")({
-          CODE: null,
-          NAME: null,
-        }),
+        BULK_INUT_GEO_MARKET_INPUT_FORMAT: u({ CODE: null, NAME: null }),
         BULK_INUT_ROW_DATA_KEYS: [
           "valid",
           "key",
@@ -779,7 +733,7 @@ __d(
           "region",
           "country_name",
         ],
-        BULK_INPUT_DOWNLOAD_OPTIONS: r("keyMirror")({
+        BULK_INPUT_DOWNLOAD_OPTIONS: u({
           ALL: null,
           MATCHED: null,
           UNMATCHED: null,
@@ -801,19 +755,19 @@ __d(
         ).SuggestRegionsCountryThreshold,
         SUGGEST_MULTI_CITY_LOCATIONS_COUNTRIES: 3,
         SUGGEST_MULTI_CITY_LOCATIONS_COUNTRY_GROUPS: 5,
-        LOCATION_COORDINATES_UNAVAILABLE: De,
+        LOCATION_COORDINATES_UNAVAILABLE: ge,
         LOCATION_TYPES_SUPPORTED_FOR_SAVED_LOCATIONS: new Set(),
-        NO_RESULTS_ID: _t,
+        NO_RESULTS_ID: et,
         NO_RESULTS_ENTRY: new (r("SearchableEntry"))({
-          title: s._(/*BTDS*/ "No locations found"),
-          uniqueID: _t,
+          title: s._(/*BTDS*/ ""),
+          uniqueID: et,
           auxiliaryData: o("maybe").None,
         }),
       };
-    (gt.BULK_INUT_ROW_DATA_KEYS.forEach(function (e, t) {
-      gt.BULK_INUT_ROW_DATA_KEY_INDEX_MAP[e] = t;
+    (nt.BULK_INUT_ROW_DATA_KEYS.forEach(function (e, t) {
+      nt.BULK_INUT_ROW_DATA_KEY_INDEX_MAP[e] = t;
     }),
-      (gt.LOCATION_TYPES_SUPPORTED_FOR_SAVED_LOCATIONS = new Set([
+      (nt.LOCATION_TYPES_SUPPORTED_FOR_SAVED_LOCATIONS = new Set([
         "countries",
         "regions",
         "cities",
@@ -821,7 +775,7 @@ __d(
         "geo_markets",
         "custom_locations",
       ])),
-      (i.exports = gt));
+      (i.exports = nt));
   },
   162,
 );

@@ -13,6 +13,7 @@ __d(
       ACTION_CONVERTED_PRODUCT_ID: "action_converted_product_id",
       ACTION_DEVICE: "action_device",
       ACTIVITY_RECENCY: "activity_recency",
+      AD_EXTENSION_DOMAIN: "ad_extension_domain",
       AD_FORMAT_ASSET: "ad_format_asset",
       AD_IMPRESSION_VALUE: "ad_impression_value",
       ADGROUP_BID_TYPE: "adgroup_bid_type",
@@ -29,6 +30,7 @@ __d(
       AGE: "age",
       AGENCY_FEE_AMOUNT: "agency_fee_amount",
       AGENCY_FEE_MARKUP: "agency_fee_markup",
+      AGGREGATED_PLAY_TIME_PER_REACH: "aggregated_play_time_per_reach",
       ANCHOR_EVENT_ATTRIBUTION_SETTING: "anchor_event_attribution_setting",
       ANCHOR_EVENTS: "anchor_events",
       ANCHOR_EVENTS_PERFORMANCE_INDICATOR:
@@ -38,6 +40,8 @@ __d(
       ATTENTION_EVENTS_PER_IMPRESSION: "attention_events_per_impression",
       ATTRIBUTION_SETTING: "attribution_setting",
       AVERAGE_PURCHASES_CONVERSION_VALUE: "average_purchases_conversion_value",
+      BENCHMARK_VIDEO_HOLD_RATE: "benchmark_video_hold_rate",
+      BENCHMARK_VIDEO_HOOK_RATE: "benchmark_video_hook_rate",
       BILLABLE_AMOUNT_SPENT: "billable_amount_spent",
       BODY_ASSET: "body_asset",
       BODY_ASSET_VALUE: "body_asset_value",
@@ -83,10 +87,35 @@ __d(
         "configurable_attribution_actionvalue",
       CONFIGURABLE_AUDIENCE_OVERLAP_REACH:
         "configurable_audience_overlap_reach",
+      CONFIGURABLE_AUDIENCE_OVERLAP_WITH_CONV_ACTION:
+        "configurable_audience_overlap_with_conv_action",
+      CONFIGURABLE_AUDIENCE_OVERLAP_WITH_CONV_CONVERTERS:
+        "configurable_audience_overlap_with_conv_converters",
+      CONFIGURABLE_AUDIENCE_OVERLAP_WITH_CONV_EXPOSURE_COST:
+        "configurable_audience_overlap_with_conv_exposure_cost",
+      CONFIGURABLE_AUDIENCE_OVERLAP_WITH_CONV_EXPOSURE_IMPRESSIONS:
+        "configurable_audience_overlap_with_conv_exposure_impressions",
+      CONFIGURABLE_AUDIENCE_OVERLAP_WITH_CONV_EXPOSURE_REACH:
+        "configurable_audience_overlap_with_conv_exposure_reach",
+      CONFIGURABLE_CREATIVE_FORMAT_PERFORMANCE_ADSET_COUNT:
+        "configurable_creative_format_performance_adset_count",
+      CONFIGURABLE_CREATIVE_FORMAT_PERFORMANCE_CLICKS:
+        "configurable_creative_format_performance_clicks",
+      CONFIGURABLE_CREATIVE_FORMAT_PERFORMANCE_CONVERSIONS:
+        "configurable_creative_format_performance_conversions",
+      CONFIGURABLE_CREATIVE_FORMAT_PERFORMANCE_CONVERTERS:
+        "configurable_creative_format_performance_converters",
+      CONFIGURABLE_CREATIVE_FORMAT_PERFORMANCE_IMPRESSIONS:
+        "configurable_creative_format_performance_impressions",
+      CONFIGURABLE_CREATIVE_FORMAT_PERFORMANCE_SPEND:
+        "configurable_creative_format_performance_spend",
+      CONFIGURABLE_PLACEMENT_PTC_CONVERSIONS:
+        "configurable_placement_ptc_conversions",
+      CONFIGURABLE_PLACEMENT_PTC_CONVERTERS:
+        "configurable_placement_ptc_converters",
+      CONFIGURABLE_PLACEMENT_PTC_REACH: "configurable_placement_ptc_reach",
       CONFIGURABLE_REACHBYFREQUENCY_ACTION:
         "configurable_reachbyfrequency_action",
-      CONFIGURABLE_REACHBYFREQUENCY_CONVERTERS_COUNT:
-        "configurable_reachbyfrequency_converters_count",
       CONFIGURABLE_REACHBYFREQUENCY_IMPRESSIONS_COST:
         "configurable_reachbyfrequency_impressions_cost",
       CONFIGURABLE_REACHBYFREQUENCY_IMPRESSIONS_COUNT:
@@ -149,10 +178,17 @@ __d(
       COST_PER_DONATE: "cost_per_donate",
       COST_PER_FIND_LOCATION: "cost_per_find_location",
       COST_PER_MESSAGE_DELIVERED: "cost_per_message_delivered",
+      COST_PER_MMP_CREDITED_INSTALL: "cost_per_mmp_credited_install",
       COST_PER_ONE_THOUSAND_AD_IMPRESSION:
         "cost_per_one_thousand_ad_impression",
       COST_PER_OUTBOUND_CLICK: "cost_per_outbound_click",
       COST_PER_POST_CONVERSION_SIGNAL: "cost_per_post_conversion_signal",
+      COST_PER_RESULT_TEMPORAL_DELTA_RATIO:
+        "cost_per_result_temporal_delta_ratio",
+      COST_PER_RESULT_TEMPORAL_RECENT_VALUE:
+        "cost_per_result_temporal_recent_value",
+      COST_PER_RESULT_TEMPORAL_REFERENCE_VALUE:
+        "cost_per_result_temporal_reference_value",
       COST_PER_SCHEDULE: "cost_per_schedule",
       COST_PER_START_TRIAL: "cost_per_start_trial",
       COST_PER_STORE_VISIT: "cost_per_store_visit",
@@ -166,7 +202,6 @@ __d(
       CPC: "cpc",
       CPM: "cpm",
       CPP: "cpp",
-      CPR_BENCHMARK: "cpr_benchmark",
       CREATIVE_AD_IDS: "creative_ad_ids",
       CREATIVE_AUTOMATION_ASSET_ID: "creative_automation_asset_id",
       CREATIVE_DELIVERY_INFO: "creative_delivery_info",
@@ -200,7 +235,7 @@ __d(
       FIND_LOCATION_ACTIONS: "find_location_actions",
       FIND_LOCATION_VALUE: "find_location_value",
       GENDER: "gender",
-      HISTORICAL_BENCHMARK: "historical_benchmark",
+      GROSS_VIDEO_PLAYS: "gross_video_plays",
       HSID: "hsid",
       IMAGE_ASSET: "image_asset",
       IMAGE_ASSET_VALUE: "image_asset_value",
@@ -210,6 +245,7 @@ __d(
       IMPRESSION_VIEW_TIME_USER_HOUR: "impression_view_time_user_hour",
       IMPRESSIONS: "impressions",
       INDUSTRY_CREATIVE_THEMES: "industry_creative_themes",
+      INSIGHTS_CONTEXT: "insights_context",
       INSTAGRAM_UPCOMING_EVENT_REMINDER_TOGGLE_OFF:
         "instagram_upcoming_event_reminder_toggle_off",
       INSTAGRAM_UPCOMING_EVENT_REMINDER_TOGGLE_ON:
@@ -294,13 +330,16 @@ __d(
       MEDIA_CREATOR: "media_creator",
       MEDIA_DESTINATION_URL: "media_destination_url",
       MEDIA_FORMAT: "media_format",
+      MEDIA_ID: "media_id",
       MEDIA_ORIGIN_URL: "media_origin_url",
       MEDIA_TEXT_CONTENT: "media_text_content",
       MEDIA_TYPE: "media_type",
+      MEDIA_URL: "media_url",
       MEDIA_VIEWS: "media_views",
       MESSAGES_DELIVERED: "messages_delivered",
       MESSAGES_DELIVERED_CTR: "messages_delivered_ctr",
       MESSAGES_SENT: "messages_sent",
+      MMP_CREDITED_INSTALL: "mmp_credited_install",
       MOBILE_APP_PURCHASE_ROAS: "mobile_app_purchase_roas",
       MSA_SELLER_BUDGET: "msa_seller_budget",
       MSA_SELLER_ID: "msa_seller_id",
@@ -312,6 +351,8 @@ __d(
       NUM_CAMPAIGNS: "num_campaigns",
       NUM_CREATIVE_AD_IDS: "num_creative_ad_ids",
       OBJECTIVE: "objective",
+      ONSITE_CONVERSION_LEAD_SOURCE_BREAKDOWN:
+        "onsite_conversion_lead_source_breakdown",
       ONSITE_CONVERSION_MESSAGING_DETECTED_PURCHASE_DEDUPED:
         "onsite_conversion_messaging_detected_purchase_deduped",
       ONSITE_CONVERSION_MESSAGING_ORDER_CREATED_V2:
@@ -323,6 +364,7 @@ __d(
       OUTBOUND_CLICKS: "outbound_clicks",
       OUTBOUND_CLICKS_CTR: "outbound_clicks_ctr",
       PA_CREATOR_IG_HANDLE: "pa_creator_ig_handle",
+      PERF_INTEL_TRIGGER: "perf_intel_trigger",
       PERFORMANCE_INDICATOR: "performance_indicator",
       PLAYABLE_AVERAGE_GAME_LENGTH: "playable_average_game_length",
       PLAYABLE_CTA_CLICK: "playable_cta_click",
@@ -395,10 +437,12 @@ __d(
       RULE_ASSET_VALUE: "rule_asset_value",
       SCHEDULE_ACTIONS: "schedule_actions",
       SCHEDULE_VALUE: "schedule_value",
+      SHARE_OF_AUDIENCE: "share_of_audience",
       SHOP_CLICKS: "shop_clicks",
       SHOPS_ASSISTED_PURCHASES: "shops_assisted_purchases",
       SHOPS_ASSISTED_PURCHASES_CONVERSION_VALUE:
         "shops_assisted_purchases_conversion_value",
+      SIGNAL_SOURCE: "signal_source",
       SIGNAL_SOURCE_BUCKET: "signal_source_bucket",
       SKAN_CAMPAIGN_ID: "skan_campaign_id",
       SKAN_CONVERSION_ID: "skan_conversion_id",
@@ -427,6 +471,7 @@ __d(
         "unique_video_continuous_2_sec_watched_actions",
       UNIQUE_VIDEO_VIEW_10_SEC: "unique_video_view_10_sec",
       UNIQUE_VIDEO_VIEW_15_SEC: "unique_video_view_15_sec",
+      USER_PERSONA_ID: "user_persona_id",
       USER_SEGMENT_KEY: "user_segment_key",
       VIDEO_10_SEC_WATCHED_ACTIONS: "video_10_sec_watched_actions",
       VIDEO_15_SEC_WATCHED_ACTIONS: "video_15_sec_watched_actions",
@@ -500,10 +545,8 @@ __d(
       AUCTION_MAX_COMPETITOR_BID: "auction_max_competitor_bid",
       WISH_BID: "wish_bid",
       AUCTION_COMPETITIVENESS: "auction_competitiveness",
-      USER_PERSONA_ID: "user_persona_id",
       USER_PERSONA_NAME: "user_persona_name",
       AD_EXTENSION_URL: "ad_extension_url",
-      AD_EXTENSION_DOMAIN: "ad_extension_domain",
       BUDGET_GOAL: "budget_goal",
       CALL_TO_ACTION_CLICKS: "call_to_action_clicks",
       CANVAS_AVG_VIEW_PERCENT_PER_COMPONENT:
@@ -514,6 +557,9 @@ __d(
       CAROUSEL_CARD_NAME: "action_carousel_card_name",
       CLICKS: "clicks",
       CONVERSION_WINDOW: "conversion_window",
+      CTV_CPCV: "ctv_cpcv",
+      CTV_VCR: "ctv_vcr",
+      CTV_VIDEO_COMPLETION: "ctv_video_completion",
       COST_PER_DWELL_3_SEC: "cost_per_dwell_3_sec",
       COST_PER_DWELL_5_SEC: "cost_per_dwell_5_sec",
       COST_PER_DWELL_7_SEC: "cost_per_dwell_7_sec",

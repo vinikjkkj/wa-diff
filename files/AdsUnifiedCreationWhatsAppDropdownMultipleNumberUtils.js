@@ -8,7 +8,7 @@ __d(
     }
     function u(e, t, n, r) {
       return r != null
-        ? s._(/*BTDS*/ "{BSP name}", [s._param("BSP name", r)])
+        ? s._(/*BTDS*/ "", [s._param("BSP name", r)])
         : n
           ? o("ClickToMessagingStrings").CONNECTED_CLOUD_API_SUBTITLE
           : e

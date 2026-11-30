@@ -3,44 +3,33 @@ __d(
   ["fbt"],
   function (t, n, r, o, a, i, l, s) {
     var e = function () {
-        return s._(
-          /*BTDS*/ "You can use the new test experience for ad creation",
-        );
+        return s._(/*BTDS*/ "");
       },
       u = function () {
-        return s._(
-          /*BTDS*/ "With the new test experience, some settings during ad creation will be different. Ad spend up to a certain amount will be reimbursed.",
-        );
+        return s._(/*BTDS*/ "");
       },
       c = function () {
-        return s._(/*BTDS*/ "Use the new test experience");
+        return s._(/*BTDS*/ "");
       },
       d = function () {
-        return s._(/*BTDS*/ "You cannot duplicate into the test campaign");
+        return s._(/*BTDS*/ "");
       },
       m = function (t) {
-        return s._(
-          /*BTDS*/ '_j{"ad":"This campaign can\\u2019t be selected because it has a different catalog setup from your ad.","ad_set":"This campaign can\\u2019t be selected because it has a different catalog setup from your ad set."}',
-          [s._enum(t ? "ad_set" : "ad", { ad: "ad", ad_set: "ad set" })],
-        );
+        return s._(/*BTDS*/ "", [
+          s._enum(t ? "ad_set" : "ad", { ad: "ad", ad_set: "ad set" }),
+        ]);
       },
       p = function () {
-        return s._(
-          /*BTDS*/ "This campaign can\u2019t be selected because it uses a different catalog than your ad.",
-        );
+        return s._(/*BTDS*/ "");
       },
       _ = function () {
-        return s._(/*BTDS*/ "Ad creation will be different");
+        return s._(/*BTDS*/ "");
       },
       f = function () {
-        return s._(
-          /*BTDS*/ "From now on, catalog selection will only happen for your campaign and product set selection will only happen for your ad.",
-        );
+        return s._(/*BTDS*/ "");
       },
       g = function () {
-        return s._(
-          /*BTDS*/ "These ads can\u2019t be duplicated together because they use different catalog setups.",
-        );
+        return s._(/*BTDS*/ "");
       };
     ((l.adsPCAUnificationDuplicationOptInCardHeader = e),
       (l.adsPCAUnificationDuplicationOptinCardBody = u),

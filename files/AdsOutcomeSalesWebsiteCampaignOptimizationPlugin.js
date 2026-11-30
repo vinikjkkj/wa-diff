@@ -8,7 +8,6 @@ __d(
     "AdsOutcomeWebsiteCampaignOptimizationPlugin",
     "AdsPromotedObjectTypes",
     "AdsValueOptimizationUtils",
-    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -33,16 +32,16 @@ __d(
             var e,
               n,
               a,
-              i =
-                !r("justknobx")._("1436") &&
-                o("AdsValueOptimizationUtils").shouldDefaultVOOptimizationGoal(
-                  t.campaign,
-                  t.account,
-                  t.campaignGroup,
-                  !0,
-                  "web_pfr_laser_based",
-                  !1,
-                ),
+              i = o(
+                "AdsValueOptimizationUtils",
+              ).shouldDefaultVOOptimizationGoal(
+                t.campaign,
+                t.account,
+                t.campaignGroup,
+                !0,
+                "web_pfr_laser_based",
+                !1,
+              ),
               l = (e = t.account) == null ? void 0 : e.account_id,
               s = (n = t.campaignGroup) == null ? void 0 : n.objective,
               u =

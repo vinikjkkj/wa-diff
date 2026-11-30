@@ -196,7 +196,7 @@ __d(
         getCountAndNameFromObjectType: function (t, n, o) {
           return (
             o === void 0 && (o = {}),
-            s._(/*BTDS*/ "{number of objects} {object name}", [
+            s._(/*BTDS*/ "", [
               s._param("number of objects", n),
               s._param(
                 "object name",

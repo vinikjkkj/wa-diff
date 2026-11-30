@@ -77,6 +77,7 @@ __d(
       var l = [];
       return (
         r("immutable").List.isList(i) &&
+          i != null &&
           i.forEach(function (e, t) {
             var n = o("AdsAssetFeedFieldUtils").getAssetAtIndex(i, "text", t);
             if (!r("isStringNullOrEmpty")(n)) {

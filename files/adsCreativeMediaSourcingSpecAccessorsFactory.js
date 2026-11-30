@@ -5,6 +5,7 @@ __d(
     "ApiCreativeMultiTextFields",
     "MultiMediaImageSpecFields",
     "MultiMediaPlayableSpecFields",
+    "MultiMediaPostSpecFields",
     "MultiMediaVideoSpecFields",
     "adsCreativeRelatedMediaSpecAccessorsFactory",
   ],
@@ -46,6 +47,14 @@ __d(
             },
             [].concat(t, ["playables"]),
             Object.values(r("MultiMediaPlayableSpecFields")),
+          ),
+          posts: n.nonPrimitiveListFieldAccessorsFactory(
+            function (t) {
+              var n;
+              return (n = e(t)) == null ? void 0 : n.posts;
+            },
+            [].concat(t, ["posts"]),
+            Object.values(r("MultiMediaPostSpecFields")),
           ),
           bodies: n.nonPrimitiveListFieldAccessorsFactory(
             function (t) {

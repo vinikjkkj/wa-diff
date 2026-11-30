@@ -19,14 +19,16 @@ __d(
     function d() {
       return r("gkx")("12128");
     }
-    var m = [
+    function m(e) {
+      return !c(e) || r("gkx")("25308") === !0 ? !1 : r("gkx")("4571") === !0;
+    }
+    var p = [
         "Lead",
         "Contact",
         "SubmitApplication",
         "FindLocation",
         "Schedule",
       ],
-      p = 0.9,
       _ = 28,
       f = 2,
       g = 4,
@@ -41,42 +43,37 @@ __d(
         shouldShowWarningIcon: n === "BAD",
       };
     }
-    function C() {
-      return c()
-        ? s._(
-            /*BTDS*/ "This dataset isn't eligible for Maximize Number of Qualified Leads performance goal because it doesn't have an active Lead event or it doesn't have enough qualifying events. {link}",
-            [
-              s._param(
-                "link",
-                u.jsx("a", {
-                  href: "https://www.facebook.com/business/help/777099232674791?id=1205376682832142m",
-                  target: "_blank",
-                  children: "About the Facebook event setup tool for web",
-                }),
-              ),
-            ],
-          )
-        : s._(
-            /*BTDS*/ "This dataset isn't eligible for Find quality leads because it doesn't have an active Lead event or it doesn't have enough qualifying events. {link}",
-            [
-              s._param(
-                "link",
-                u.jsx("a", {
-                  href: "https://www.facebook.com/business/help/777099232674791?id=1205376682832142m",
-                  target: "_blank",
-                  children: "About the Facebook event setup tool for web",
-                }),
-              ),
-            ],
-          );
+    function C(e) {
+      var t, n, r;
+      return {
+        count: (t = e == null ? void 0 : e.a2_count) != null ? t : null,
+        cvr: (n = e == null ? void 0 : e.event_cvr) != null ? n : null,
+        medianDelayS:
+          (r = e == null ? void 0 : e.median_delay_s) != null ? r : null,
+      };
     }
-    function b(e, t, n) {
-      return (
-        t === r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS &&
-        e === o("AdsAPIObjectives").OUTCOME_LEADS &&
-        n === r("AdsPromotedObjectTypes").PIXEL &&
-        c()
-      );
+    function b() {
+      return c()
+        ? s._(/*BTDS*/ "", [
+            s._param(
+              "link",
+              u.jsx("a", {
+                href: "https://www.facebook.com/business/help/777099232674791?id=1205376682832142m",
+                target: "_blank",
+                children: "About the Facebook event setup tool for web",
+              }),
+            ),
+          ])
+        : s._(/*BTDS*/ "", [
+            s._param(
+              "link",
+              u.jsx("a", {
+                href: "https://www.facebook.com/business/help/777099232674791?id=1205376682832142m",
+                target: "_blank",
+                children: "About the Facebook event setup tool for web",
+              }),
+            ),
+          ]);
     }
     function v(e, t, n) {
       return (
@@ -86,16 +83,22 @@ __d(
         c()
       );
     }
-    function S() {
-      return s._(
-        /*BTDS*/ "Cost per result goal is not available with Maximize number of qualified leads.",
+    function S(e, t, n) {
+      return (
+        t === r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS &&
+        e === o("AdsAPIObjectives").OUTCOME_LEADS &&
+        n === r("AdsPromotedObjectTypes").PIXEL &&
+        c()
       );
     }
-    S.displayName = S.name + " [from " + i.id + "]";
-    function R(e) {
+    function R() {
+      return s._(/*BTDS*/ "");
+    }
+    R.displayName = R.name + " [from " + i.id + "]";
+    function L(e) {
       return e === "clo";
     }
-    function L(e, t, n, o, a, i, l, s, u, c) {
+    function E(e, t, n, o, a, i, l, s, u, c) {
       var d;
       r("AdsInterfacesLogger").log({
         eventName: "lead_gen_offsite_campaign_published",
@@ -114,7 +117,7 @@ __d(
           d),
       });
     }
-    function E(e, t, n, o, a) {
+    function k(e, t, n, o, a) {
       var i;
       a != null &&
         r("AdsInterfacesLogger").log({
@@ -129,8 +132,8 @@ __d(
             i),
         });
     }
-    function k(e, t, n) {}
-    function I(e, t, n, o, a, i, l, s) {
+    function I(e, t, n) {}
+    function T(e, t, n, o, a, i, l, s) {
       var u;
       r("AdsInterfacesLogger").log({
         eventName: "lead_gen_offsite_CLO_event_selected",
@@ -147,7 +150,7 @@ __d(
           u),
       });
     }
-    function T(e, t, n) {
+    function D(e, t, n) {
       var o;
       r("AdsInterfacesLogger").logOnce({
         eventName: "lead_gen_offsite_CLO_no_pixel_toast_is_visible",
@@ -159,7 +162,7 @@ __d(
           o),
       });
     }
-    function D(e, t, n, o) {
+    function x(e, t, n, o) {
       var a;
       r("AdsInterfacesLogger").log({
         eventName: "lead_gen_offsite_CLO_pixel_selected",
@@ -172,34 +175,53 @@ __d(
           a),
       });
     }
-    function x(e, t) {
-      var n;
+    function $(e) {
+      return (e == null ? void 0 : e.offsite_clo_signal_status) === 4
+        ? "defaulting"
+        : (e == null ? void 0 : e.offsite_clo_sticky_default_eligible) === !0
+          ? "sticky_defaulting"
+          : null;
+    }
+    function P(e, t, n) {
+      var o;
       r("AdsInterfacesLogger").logOnce({
         eventName: "lead_gen_offsite_CLO_default",
-        data: ((n = {}), (n.campaign_id = e), (n.accountid = t), n),
+        data:
+          ((o = {}), (o.campaign_id = e), (o.accountid = t), (o.source = n), o),
       });
+    }
+    var N = null;
+    function M(e) {
+      N = e;
+    }
+    function w(e, t, n) {
+      N == null || n !== "clo" || P(e, t, N);
     }
     ((l.canSeeOffsiteCLO = c),
       (l.canSeeOffsiteCLODisabledConversionEventsMessage = d),
-      (l.disabledConversionEvents = m),
-      (l.OFFSITE_CLO_MAX_EVENT_CVR = p),
+      (l.canSeeOffsiteCLOEventReordering = m),
+      (l.disabledConversionEvents = p),
       (l.OFFSITE_CLO_EVENTS_LOOKBACK_WINDOW_DAYS = _),
       (l.HighCvrEventGroupId = f),
       (l.VeryLowCvrEventGroupId = g),
       (l.EventMismatchGroupId = h),
       (l.getConversionEventQualityGroup = y),
-      (l.getDisabledMessageForOffsitePixels = C),
-      (l.isOffsiteCLOEligible = b),
-      (l.isOffsiteGACLOEligible = v),
-      (l.getOffsiteCLOBidDisabledHelpText = S),
-      (l.isOffsiteCLOSelected = R),
-      (l.logOffsiteCampaignPublished = L),
-      (l.logLeadAdsQualityVolumeSettingPublished = E),
-      (l.logOffsiteCLOCheckboxRendered = k),
-      (l.logOffsiteCLOEventSelected = I),
-      (l.logOffsiteCLONoPixelToastRendered = T),
-      (l.logOffsiteCLOPixelSelected = D),
-      (l.logOffsiteCLODefault = x));
+      (l.getOffsiteCLOEventSignals = C),
+      (l.getDisabledMessageForOffsitePixels = b),
+      (l.isOffsiteCLOEligible = v),
+      (l.isOffsiteGACLOEligible = S),
+      (l.getOffsiteCLOBidDisabledHelpText = R),
+      (l.isOffsiteCLOSelected = L),
+      (l.logOffsiteCampaignPublished = E),
+      (l.logLeadAdsQualityVolumeSettingPublished = k),
+      (l.logOffsiteCLOCheckboxRendered = I),
+      (l.logOffsiteCLOEventSelected = T),
+      (l.logOffsiteCLONoPixelToastRendered = D),
+      (l.logOffsiteCLOPixelSelected = x),
+      (l.getOffsiteCLOAccountDefaultSource = $),
+      (l.logOffsiteCLODefault = P),
+      (l.markCreateFlowOffsiteCLODefault = M),
+      (l.attributeCreateFlowOffsiteCLODefault = w));
   },
   226,
 );

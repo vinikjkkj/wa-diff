@@ -205,6 +205,11 @@ __d(
             },
             [].concat(t, ["omnichannel_object"]),
           ),
+          optimization_product_set_id: n.basicFieldAccessorFactory(
+            e,
+            t,
+            "optimization_product_set_id",
+          ),
           page_id: n.basicFieldAccessorFactory(e, t, "page_id"),
           pixel_aggregation_rule: n.basicFieldAccessorFactory(
             e,

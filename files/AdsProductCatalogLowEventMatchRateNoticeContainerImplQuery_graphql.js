@@ -1,0 +1,1117 @@
+__d(
+  "AdsProductCatalogLowEventMatchRateNoticeContainerImplQuery.graphql",
+  [
+    "relay-runtime/experimental",
+    "ClientAdAccount__id.graphql",
+    "ClientAdAccount-resolvers",
+    "Query-selected_ad_account-resolver",
+    "relay-runtime/experimental",
+    "ClientAdAccount____relay_model_instance.graphql",
+    "ClientAdAccount-resolvers",
+    "relay-runtime/experimental",
+    "CombinedCampaignGroup__id.graphql",
+    "CombinedCampaignGroup-resolvers",
+    "relay-runtime/experimental",
+    "ClientAdAccount____relay_model_instance.graphql",
+    "ClientAdAccount-resolvers",
+    "relay-runtime/experimental",
+    "CombinedCampaignGroup____relay_model_instance.graphql",
+    "CombinedCampaignGroup-resolvers",
+    "ClientEdgeQuery_AdsProductCatalogLowEventMatchRateNoticeContainerImplQuery_selected_ad_account_server_ref.graphql",
+    "Query-selected_ad_account-resolver",
+    "relay-runtime/experimental",
+    "CombinedCampaignGroup__id.graphql",
+    "CombinedCampaignGroup-resolvers",
+    "AdAccount-resolver",
+    "relay-runtime/experimental",
+    "CombinedCampaignGroup____relay_model_instance.graphql",
+    "CombinedCampaignGroup-resolvers",
+  ],
+  function (t, n, r, o, a, i) {
+    "use strict";
+    var e = (function () {
+      var e = [
+          {
+            defaultValue: null,
+            kind: "LocalArgument",
+            name: "campaignGroupIDs",
+          },
+          { defaultValue: null, kind: "LocalArgument", name: "campaignIDs" },
+          {
+            defaultValue: null,
+            kind: "LocalArgument",
+            name: "gk_relay_e2e_ad_account_codemod_2026_week_46",
+          },
+        ],
+        t = {
+          args: null,
+          kind: "FragmentSpread",
+          name: "ClientAdAccount____relay_model_instance",
+        },
+        r = {
+          args: null,
+          kind: "FragmentSpread",
+          name: "useAdsUEditorPreflightRecommendationHubFragment",
+        },
+        o = {
+          args: null,
+          kind: "FragmentSpread",
+          name: "CombinedCampaignGroup__id",
+        },
+        a = [
+          { kind: "Variable", name: "ids", variableName: "campaignGroupIDs" },
+        ],
+        i = {
+          args: null,
+          kind: "FragmentSpread",
+          name: "CombinedCampaignGroup____relay_model_instance",
+        },
+        l = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "id",
+          storageKey: null,
+        },
+        s = [l],
+        u = {
+          kind: "InlineFragment",
+          selections: [
+            {
+              name: "__relay_model_instance",
+              args: null,
+              fragment: {
+                kind: "InlineFragment",
+                selections: s,
+                type: "ClientAdAccount",
+                abstractKey: null,
+              },
+              kind: "RelayResolver",
+              storageKey: null,
+              isOutputType: !1,
+            },
+          ],
+          type: "ClientAdAccount",
+          abstractKey: null,
+        },
+        c = {
+          name: "combined_campaign_groups",
+          args: a,
+          fragment: u,
+          kind: "RelayResolver",
+          storageKey: null,
+          isOutputType: !1,
+        },
+        d = {
+          kind: "InlineFragment",
+          selections: [
+            {
+              name: "__relay_model_instance",
+              args: null,
+              fragment: {
+                kind: "InlineFragment",
+                selections: s,
+                type: "CombinedCampaignGroup",
+                abstractKey: null,
+              },
+              kind: "RelayResolver",
+              storageKey: null,
+              isOutputType: !1,
+            },
+          ],
+          type: "CombinedCampaignGroup",
+          abstractKey: null,
+        },
+        m = [
+          {
+            alias: null,
+            args: null,
+            kind: "ScalarField",
+            name: "__relay_model_instance",
+            storageKey: null,
+          },
+        ],
+        p = {
+          kind: "InlineFragment",
+          selections: [
+            {
+              name: "__relay_model_instance",
+              args: null,
+              fragment: {
+                kind: "InlineFragment",
+                selections: s,
+                type: "AdsPECrepeEditorStructurePackage",
+                abstractKey: null,
+              },
+              kind: "RelayResolver",
+              storageKey: null,
+              isOutputType: !1,
+            },
+          ],
+          type: "AdsPECrepeEditorStructurePackage",
+          abstractKey: null,
+        },
+        _ = {
+          name: "relay_everywhere",
+          args: null,
+          fragment: u,
+          kind: "RelayResolver",
+          storageKey: null,
+          isOutputType: !1,
+        },
+        f = {
+          name: "ad_account",
+          args: null,
+          fragment: {
+            kind: "InlineFragment",
+            selections: [
+              {
+                name: "__relay_model_instance",
+                args: null,
+                fragment: {
+                  kind: "InlineFragment",
+                  selections: s,
+                  type: "RelayEverywhere",
+                  abstractKey: null,
+                },
+                kind: "RelayResolver",
+                storageKey: null,
+                isOutputType: !1,
+              },
+            ],
+            type: "RelayEverywhere",
+            abstractKey: null,
+          },
+          kind: "RelayResolver",
+          storageKey: null,
+          isOutputType: !1,
+        },
+        g = {
+          kind: "InlineFragment",
+          selections: [
+            {
+              name: "__relay_model_instance",
+              args: null,
+              fragment: {
+                kind: "InlineFragment",
+                selections: s,
+                type: "AdAccountNamespace",
+                abstractKey: null,
+              },
+              kind: "RelayResolver",
+              storageKey: null,
+              isOutputType: !1,
+            },
+          ],
+          type: "AdAccountNamespace",
+          abstractKey: null,
+        },
+        h = {
+          name: "campaign_structure_pfr_campaign_group_ids_selector",
+          args: null,
+          fragment: g,
+          kind: "RelayResolver",
+          storageKey: null,
+          isOutputType: !0,
+        },
+        y = [{ kind: "Variable", name: "ids", variableName: "campaignIDs" }],
+        C = {
+          kind: "InlineFragment",
+          selections: [
+            {
+              name: "__relay_model_instance",
+              args: null,
+              fragment: {
+                kind: "InlineFragment",
+                selections: s,
+                type: "CombinedCampaign",
+                abstractKey: null,
+              },
+              kind: "RelayResolver",
+              storageKey: null,
+              isOutputType: !1,
+            },
+          ],
+          type: "CombinedCampaign",
+          abstractKey: null,
+        };
+      return {
+        fragment: {
+          argumentDefinitions: e,
+          kind: "Fragment",
+          metadata: { hasClientEdges: !0, throwOnFieldError: !0 },
+          name: "AdsProductCatalogLowEventMatchRateNoticeContainerImplQuery",
+          selections: [
+            {
+              condition: "gk_relay_e2e_ad_account_codemod_2026_week_46",
+              kind: "Condition",
+              passingValue: !1,
+              selections: [
+                {
+                  fragment: {
+                    kind: "InlineFragment",
+                    selections: [
+                      {
+                        kind: "ClientEdgeToClientObject",
+                        concreteType: "ClientAdAccount",
+                        modelResolvers: {
+                          ClientAdAccount: {
+                            alias: null,
+                            args: null,
+                            fragment: {
+                              args: null,
+                              kind: "FragmentSpread",
+                              name: "ClientAdAccount__id",
+                            },
+                            kind: "RelayLiveResolver",
+                            name: "__relay_model_instance",
+                            resolverModule: n(
+                              "relay-runtime/experimental",
+                            ).resolverDataInjector(
+                              n("ClientAdAccount__id.graphql"),
+                              n("ClientAdAccount-resolvers").ClientAdAccount,
+                              "id",
+                              !1,
+                            ),
+                            path: "clientAccount.selected_ad_account.__relay_model_instance",
+                          },
+                        },
+                        serverObjectOperations: null,
+                        backingField: {
+                          alias: null,
+                          args: null,
+                          fragment: null,
+                          kind: "RelayLiveResolver",
+                          name: "selected_ad_account",
+                          resolverModule: n(
+                            "Query-selected_ad_account-resolver",
+                          ).selected_ad_account,
+                          path: "clientAccount.selected_ad_account",
+                        },
+                        linkedField: {
+                          alias: null,
+                          args: null,
+                          concreteType: "ClientAdAccount",
+                          kind: "LinkedField",
+                          name: "selected_ad_account",
+                          plural: !1,
+                          selections: [
+                            {
+                              alias: null,
+                              args: null,
+                              fragment: t,
+                              kind: "RelayResolver",
+                              name: "account_id",
+                              resolverModule: n(
+                                "relay-runtime/experimental",
+                              ).resolverDataInjector(
+                                n(
+                                  "ClientAdAccount____relay_model_instance.graphql",
+                                ),
+                                n("ClientAdAccount-resolvers").account_id,
+                                "__relay_model_instance",
+                                !0,
+                              ),
+                              path: "clientAccount.selected_ad_account.account_id",
+                            },
+                            r,
+                            {
+                              kind: "ClientEdgeToClientObject",
+                              concreteType: "CombinedCampaignGroup",
+                              modelResolvers: {
+                                CombinedCampaignGroup: {
+                                  alias: null,
+                                  args: null,
+                                  fragment: o,
+                                  kind: "RelayLiveResolver",
+                                  name: "__relay_model_instance",
+                                  resolverModule: n(
+                                    "relay-runtime/experimental",
+                                  ).resolverDataInjector(
+                                    n("CombinedCampaignGroup__id.graphql"),
+                                    n("CombinedCampaignGroup-resolvers")
+                                      .CombinedCampaignGroup,
+                                    "id",
+                                    !0,
+                                  ),
+                                  path: "clientAccount.selected_ad_account.combined_campaign_groups.__relay_model_instance",
+                                },
+                              },
+                              serverObjectOperations: null,
+                              backingField: {
+                                alias: null,
+                                args: a,
+                                fragment: t,
+                                kind: "RelayResolver",
+                                name: "combined_campaign_groups",
+                                resolverModule: n(
+                                  "relay-runtime/experimental",
+                                ).resolverDataInjector(
+                                  n(
+                                    "ClientAdAccount____relay_model_instance.graphql",
+                                  ),
+                                  n("ClientAdAccount-resolvers")
+                                    .combined_campaign_groups,
+                                  "__relay_model_instance",
+                                  !0,
+                                ),
+                                path: "clientAccount.selected_ad_account.combined_campaign_groups",
+                              },
+                              linkedField: {
+                                alias: null,
+                                args: a,
+                                concreteType: "CombinedCampaignGroup",
+                                kind: "LinkedField",
+                                name: "combined_campaign_groups",
+                                plural: !0,
+                                selections: [
+                                  {
+                                    alias: null,
+                                    args: null,
+                                    fragment: i,
+                                    kind: "RelayResolver",
+                                    name: "is_pca_unified",
+                                    resolverModule: n(
+                                      "relay-runtime/experimental",
+                                    ).resolverDataInjector(
+                                      n(
+                                        "CombinedCampaignGroup____relay_model_instance.graphql",
+                                      ),
+                                      n("CombinedCampaignGroup-resolvers")
+                                        .is_pca_unified,
+                                      "__relay_model_instance",
+                                      !0,
+                                    ),
+                                    path: "clientAccount.selected_ad_account.combined_campaign_groups.is_pca_unified",
+                                  },
+                                ],
+                                storageKey: null,
+                              },
+                            },
+                          ],
+                          storageKey: null,
+                        },
+                      },
+                    ],
+                    type: null,
+                    abstractKey: null,
+                  },
+                  kind: "AliasedInlineFragmentSpread",
+                  name: "clientAccount",
+                },
+              ],
+            },
+            {
+              condition: "gk_relay_e2e_ad_account_codemod_2026_week_46",
+              kind: "Condition",
+              passingValue: !0,
+              selections: [
+                {
+                  fragment: {
+                    kind: "InlineFragment",
+                    selections: [
+                      {
+                        kind: "ClientEdgeToServerObject",
+                        operation: n(
+                          "ClientEdgeQuery_AdsProductCatalogLowEventMatchRateNoticeContainerImplQuery_selected_ad_account_server_ref.graphql",
+                        ),
+                        backingField: {
+                          alias: null,
+                          args: null,
+                          fragment: null,
+                          kind: "RelayLiveResolver",
+                          name: "selected_ad_account_server_ref",
+                          resolverModule: n(
+                            "Query-selected_ad_account-resolver",
+                          ).selected_ad_account_server_ref,
+                          path: "serverAccount.selected_ad_account_server_ref",
+                        },
+                        linkedField: {
+                          alias: null,
+                          args: null,
+                          concreteType: "AdAccountRef",
+                          kind: "LinkedField",
+                          name: "selected_ad_account_server_ref",
+                          plural: !1,
+                          selections: [
+                            {
+                              alias: null,
+                              args: null,
+                              concreteType: "AdAccount",
+                              kind: "LinkedField",
+                              name: "ad_account",
+                              plural: !1,
+                              selections: [
+                                {
+                                  kind: "CatchField",
+                                  field: {
+                                    alias: "account_id",
+                                    args: null,
+                                    kind: "ScalarField",
+                                    name: "legacy_account_id",
+                                    storageKey: null,
+                                  },
+                                  to: "NULL",
+                                },
+                                r,
+                                {
+                                  kind: "ClientEdgeToClientObject",
+                                  concreteType: "CombinedCampaignGroup",
+                                  modelResolvers: {
+                                    CombinedCampaignGroup: {
+                                      alias: null,
+                                      args: null,
+                                      fragment: o,
+                                      kind: "RelayLiveResolver",
+                                      name: "__relay_model_instance",
+                                      resolverModule: n(
+                                        "relay-runtime/experimental",
+                                      ).resolverDataInjector(
+                                        n("CombinedCampaignGroup__id.graphql"),
+                                        n("CombinedCampaignGroup-resolvers")
+                                          .CombinedCampaignGroup,
+                                        "id",
+                                        !0,
+                                      ),
+                                      path: "serverAccount.selected_ad_account_server_ref.ad_account.combined_campaign_groups.__relay_model_instance",
+                                    },
+                                  },
+                                  serverObjectOperations: null,
+                                  backingField: {
+                                    alias: null,
+                                    args: a,
+                                    fragment: {
+                                      args: null,
+                                      kind: "FragmentSpread",
+                                      name: "AdAccountResolverCombinedCampaignGroupsFragment",
+                                    },
+                                    kind: "RelayResolver",
+                                    name: "combined_campaign_groups",
+                                    resolverModule:
+                                      n("AdAccount-resolver")
+                                        .combined_campaign_groups,
+                                    path: "serverAccount.selected_ad_account_server_ref.ad_account.combined_campaign_groups",
+                                  },
+                                  linkedField: {
+                                    alias: null,
+                                    args: a,
+                                    concreteType: "CombinedCampaignGroup",
+                                    kind: "LinkedField",
+                                    name: "combined_campaign_groups",
+                                    plural: !0,
+                                    selections: [
+                                      {
+                                        alias: null,
+                                        args: null,
+                                        fragment: i,
+                                        kind: "RelayResolver",
+                                        name: "is_pca_unified",
+                                        resolverModule: n(
+                                          "relay-runtime/experimental",
+                                        ).resolverDataInjector(
+                                          n(
+                                            "CombinedCampaignGroup____relay_model_instance.graphql",
+                                          ),
+                                          n("CombinedCampaignGroup-resolvers")
+                                            .is_pca_unified,
+                                          "__relay_model_instance",
+                                          !0,
+                                        ),
+                                        path: "serverAccount.selected_ad_account_server_ref.ad_account.combined_campaign_groups.is_pca_unified",
+                                      },
+                                    ],
+                                    storageKey: null,
+                                  },
+                                },
+                              ],
+                              storageKey: null,
+                            },
+                          ],
+                          storageKey: null,
+                        },
+                      },
+                    ],
+                    type: null,
+                    abstractKey: null,
+                  },
+                  kind: "AliasedInlineFragmentSpread",
+                  name: "serverAccount",
+                },
+              ],
+            },
+          ],
+          type: "Query",
+          abstractKey: null,
+        },
+        kind: "Request",
+        operation: {
+          argumentDefinitions: e,
+          kind: "Operation",
+          name: "AdsProductCatalogLowEventMatchRateNoticeContainerImplQuery",
+          selections: [
+            {
+              condition: "gk_relay_e2e_ad_account_codemod_2026_week_46",
+              kind: "Condition",
+              passingValue: !1,
+              selections: [
+                {
+                  kind: "ClientEdgeToClientObject",
+                  backingField: {
+                    name: "selected_ad_account",
+                    args: null,
+                    fragment: null,
+                    kind: "RelayResolver",
+                    storageKey: null,
+                    isOutputType: !1,
+                  },
+                  linkedField: {
+                    alias: null,
+                    args: null,
+                    concreteType: "ClientAdAccount",
+                    kind: "LinkedField",
+                    name: "selected_ad_account",
+                    plural: !1,
+                    selections: [
+                      {
+                        name: "account_id",
+                        args: null,
+                        fragment: u,
+                        kind: "RelayResolver",
+                        storageKey: null,
+                        isOutputType: !0,
+                      },
+                      {
+                        kind: "InlineFragment",
+                        selections: [
+                          {
+                            kind: "InlineFragment",
+                            selections: [
+                              {
+                                kind: "ClientEdgeToClientObject",
+                                backingField: c,
+                                linkedField: {
+                                  alias: null,
+                                  args: a,
+                                  concreteType: "CombinedCampaignGroup",
+                                  kind: "LinkedField",
+                                  name: "combined_campaign_groups",
+                                  plural: !0,
+                                  selections: [
+                                    {
+                                      kind: "ClientEdgeToClientObject",
+                                      backingField: {
+                                        name: "ad_creation_package_config",
+                                        args: null,
+                                        fragment: d,
+                                        kind: "RelayResolver",
+                                        storageKey: null,
+                                        isOutputType: !0,
+                                      },
+                                      linkedField: {
+                                        alias: null,
+                                        args: null,
+                                        concreteType:
+                                          "CombinedAdCreationPackageConfigSpec",
+                                        kind: "LinkedField",
+                                        name: "ad_creation_package_config",
+                                        plural: !1,
+                                        selections: [
+                                          {
+                                            name: "override_id",
+                                            args: null,
+                                            fragment: {
+                                              kind: "InlineFragment",
+                                              selections: m,
+                                              type: "CombinedAdCreationPackageConfigSpec",
+                                              abstractKey: null,
+                                            },
+                                            kind: "RelayResolver",
+                                            storageKey: null,
+                                            isOutputType: !0,
+                                          },
+                                        ],
+                                        storageKey: null,
+                                      },
+                                    },
+                                    {
+                                      kind: "ClientEdgeToClientObject",
+                                      backingField: {
+                                        name: "ads_pe_crepe_editor_structure_package",
+                                        args: null,
+                                        fragment: d,
+                                        kind: "RelayResolver",
+                                        storageKey: null,
+                                        isOutputType: !1,
+                                      },
+                                      linkedField: {
+                                        alias: null,
+                                        args: null,
+                                        concreteType:
+                                          "AdsPECrepeEditorStructurePackage",
+                                        kind: "LinkedField",
+                                        name: "ads_pe_crepe_editor_structure_package",
+                                        plural: !1,
+                                        selections: [
+                                          {
+                                            name: "action_menu_config",
+                                            args: null,
+                                            fragment: p,
+                                            kind: "RelayResolver",
+                                            storageKey: null,
+                                            isOutputType: !0,
+                                          },
+                                          {
+                                            name: "editor_appearances",
+                                            args: null,
+                                            fragment: p,
+                                            kind: "RelayResolver",
+                                            storageKey: null,
+                                            isOutputType: !0,
+                                          },
+                                          {
+                                            name: "editor_levels",
+                                            args: null,
+                                            fragment: p,
+                                            kind: "RelayResolver",
+                                            storageKey: null,
+                                            isOutputType: !0,
+                                          },
+                                          l,
+                                        ],
+                                        storageKey: null,
+                                      },
+                                    },
+                                    l,
+                                  ],
+                                  storageKey: null,
+                                },
+                              },
+                              {
+                                kind: "ClientEdgeToClientObject",
+                                backingField: _,
+                                linkedField: {
+                                  alias: null,
+                                  args: null,
+                                  concreteType: "RelayEverywhere",
+                                  kind: "LinkedField",
+                                  name: "relay_everywhere",
+                                  plural: !1,
+                                  selections: [
+                                    {
+                                      kind: "ClientEdgeToClientObject",
+                                      backingField: f,
+                                      linkedField: {
+                                        alias: null,
+                                        args: null,
+                                        concreteType: "AdAccountNamespace",
+                                        kind: "LinkedField",
+                                        name: "ad_account",
+                                        plural: !1,
+                                        selections: [
+                                          {
+                                            name: "ads_mgmt_get_children_campaign_ids_for_campaign_group_ids_map_selector",
+                                            args: null,
+                                            fragment: g,
+                                            kind: "RelayResolver",
+                                            storageKey: null,
+                                            isOutputType: !0,
+                                          },
+                                          {
+                                            name: "ads_mgmt_get_children_adgroup_ids_for_campaign_ids_map_selector",
+                                            args: null,
+                                            fragment: g,
+                                            kind: "RelayResolver",
+                                            storageKey: null,
+                                            isOutputType: !0,
+                                          },
+                                          l,
+                                        ],
+                                        storageKey: null,
+                                      },
+                                    },
+                                    l,
+                                  ],
+                                  storageKey: null,
+                                },
+                              },
+                              {
+                                kind: "ClientEdgeToClientObject",
+                                backingField: c,
+                                linkedField: {
+                                  alias: null,
+                                  args: a,
+                                  concreteType: "CombinedCampaignGroup",
+                                  kind: "LinkedField",
+                                  name: "combined_campaign_groups",
+                                  plural: !0,
+                                  selections: [
+                                    {
+                                      name: "ad_object_id",
+                                      args: null,
+                                      fragment: d,
+                                      kind: "RelayResolver",
+                                      storageKey: null,
+                                      isOutputType: !0,
+                                    },
+                                    l,
+                                  ],
+                                  storageKey: null,
+                                },
+                              },
+                              {
+                                kind: "ClientEdgeToClientObject",
+                                backingField: _,
+                                linkedField: {
+                                  alias: null,
+                                  args: null,
+                                  concreteType: "RelayEverywhere",
+                                  kind: "LinkedField",
+                                  name: "relay_everywhere",
+                                  plural: !1,
+                                  selections: [
+                                    {
+                                      kind: "ClientEdgeToClientObject",
+                                      backingField: f,
+                                      linkedField: {
+                                        alias: null,
+                                        args: null,
+                                        concreteType: "AdAccountNamespace",
+                                        kind: "LinkedField",
+                                        name: "ad_account",
+                                        plural: !1,
+                                        selections: [h, l],
+                                        storageKey: null,
+                                      },
+                                    },
+                                    l,
+                                  ],
+                                  storageKey: null,
+                                },
+                              },
+                              {
+                                kind: "ClientEdgeToClientObject",
+                                backingField: _,
+                                linkedField: {
+                                  alias: null,
+                                  args: null,
+                                  concreteType: "RelayEverywhere",
+                                  kind: "LinkedField",
+                                  name: "relay_everywhere",
+                                  plural: !1,
+                                  selections: [
+                                    {
+                                      kind: "ClientEdgeToClientObject",
+                                      backingField: f,
+                                      linkedField: {
+                                        alias: null,
+                                        args: null,
+                                        concreteType: "AdAccountNamespace",
+                                        kind: "LinkedField",
+                                        name: "ad_account",
+                                        plural: !1,
+                                        selections: [
+                                          {
+                                            name: "ads_draft_fragment_groups_selector",
+                                            args: null,
+                                            fragment: g,
+                                            kind: "RelayResolver",
+                                            storageKey: null,
+                                            isOutputType: !0,
+                                          },
+                                          h,
+                                          l,
+                                        ],
+                                        storageKey: null,
+                                      },
+                                    },
+                                    l,
+                                  ],
+                                  storageKey: null,
+                                },
+                              },
+                              {
+                                kind: "ClientEdgeToClientObject",
+                                backingField: {
+                                  name: "ad_account_client_edges",
+                                  args: null,
+                                  fragment: u,
+                                  kind: "RelayResolver",
+                                  storageKey: null,
+                                  isOutputType: !1,
+                                },
+                                linkedField: {
+                                  alias: null,
+                                  args: null,
+                                  concreteType: "ClientAdAccountClientEdges",
+                                  kind: "LinkedField",
+                                  name: "ad_account_client_edges",
+                                  plural: !1,
+                                  selections: [
+                                    {
+                                      kind: "ClientEdgeToClientObject",
+                                      backingField: {
+                                        name: "ads_pe_draft_sync",
+                                        args: null,
+                                        fragment: {
+                                          kind: "InlineFragment",
+                                          selections: [
+                                            {
+                                              name: "__relay_model_instance",
+                                              args: null,
+                                              fragment: {
+                                                kind: "InlineFragment",
+                                                selections: s,
+                                                type: "ClientAdAccountClientEdges",
+                                                abstractKey: null,
+                                              },
+                                              kind: "RelayResolver",
+                                              storageKey: null,
+                                              isOutputType: !1,
+                                            },
+                                          ],
+                                          type: "ClientAdAccountClientEdges",
+                                          abstractKey: null,
+                                        },
+                                        kind: "RelayResolver",
+                                        storageKey: null,
+                                        isOutputType: !1,
+                                      },
+                                      linkedField: {
+                                        alias: null,
+                                        args: null,
+                                        concreteType: "AdsPEDraftSync",
+                                        kind: "LinkedField",
+                                        name: "ads_pe_draft_sync",
+                                        plural: !1,
+                                        selections: [
+                                          {
+                                            name: "is_syncing",
+                                            args: null,
+                                            fragment: {
+                                              kind: "InlineFragment",
+                                              selections: [
+                                                {
+                                                  name: "__relay_model_instance",
+                                                  args: null,
+                                                  fragment: {
+                                                    kind: "InlineFragment",
+                                                    selections: s,
+                                                    type: "AdsPEDraftSync",
+                                                    abstractKey: null,
+                                                  },
+                                                  kind: "RelayResolver",
+                                                  storageKey: null,
+                                                  isOutputType: !1,
+                                                },
+                                              ],
+                                              type: "AdsPEDraftSync",
+                                              abstractKey: null,
+                                            },
+                                            kind: "RelayResolver",
+                                            storageKey: null,
+                                            isOutputType: !0,
+                                          },
+                                          l,
+                                        ],
+                                        storageKey: null,
+                                      },
+                                    },
+                                    l,
+                                  ],
+                                  storageKey: null,
+                                },
+                              },
+                              {
+                                kind: "ClientEdgeToClientObject",
+                                backingField: {
+                                  name: "combined_campaigns",
+                                  args: y,
+                                  fragment: u,
+                                  kind: "RelayResolver",
+                                  storageKey: null,
+                                  isOutputType: !1,
+                                },
+                                linkedField: {
+                                  alias: null,
+                                  args: y,
+                                  concreteType: "CombinedCampaign",
+                                  kind: "LinkedField",
+                                  name: "combined_campaigns",
+                                  plural: !0,
+                                  selections: [
+                                    {
+                                      kind: "ClientEdgeToClientObject",
+                                      backingField: {
+                                        name: "targeting",
+                                        args: null,
+                                        fragment: C,
+                                        kind: "RelayResolver",
+                                        storageKey: null,
+                                        isOutputType: !0,
+                                      },
+                                      linkedField: {
+                                        alias: null,
+                                        args: null,
+                                        concreteType: "CombinedTargeting",
+                                        kind: "LinkedField",
+                                        name: "targeting",
+                                        plural: !1,
+                                        selections: [
+                                          {
+                                            name: "device_platforms",
+                                            args: null,
+                                            fragment: {
+                                              kind: "InlineFragment",
+                                              selections: m,
+                                              type: "CombinedTargeting",
+                                              abstractKey: null,
+                                            },
+                                            kind: "RelayResolver",
+                                            storageKey: null,
+                                            isOutputType: !0,
+                                          },
+                                        ],
+                                        storageKey: null,
+                                      },
+                                    },
+                                    {
+                                      kind: "ClientEdgeToClientObject",
+                                      backingField: {
+                                        name: "combined_campaign_group",
+                                        args: null,
+                                        fragment: C,
+                                        kind: "RelayResolver",
+                                        storageKey: null,
+                                        isOutputType: !1,
+                                      },
+                                      linkedField: {
+                                        alias: null,
+                                        args: null,
+                                        concreteType: "CombinedCampaignGroup",
+                                        kind: "LinkedField",
+                                        name: "combined_campaign_group",
+                                        plural: !1,
+                                        selections: [
+                                          {
+                                            name: "special_ad_categories",
+                                            args: null,
+                                            fragment: d,
+                                            kind: "RelayResolver",
+                                            storageKey: null,
+                                            isOutputType: !0,
+                                          },
+                                          l,
+                                        ],
+                                        storageKey: null,
+                                      },
+                                    },
+                                    l,
+                                  ],
+                                  storageKey: null,
+                                },
+                              },
+                              {
+                                kind: "ClientEdgeToClientObject",
+                                backingField: c,
+                                linkedField: {
+                                  alias: null,
+                                  args: a,
+                                  concreteType: "CombinedCampaignGroup",
+                                  kind: "LinkedField",
+                                  name: "combined_campaign_groups",
+                                  plural: !0,
+                                  selections: [
+                                    {
+                                      name: "buying_type",
+                                      args: null,
+                                      fragment: d,
+                                      kind: "RelayResolver",
+                                      storageKey: null,
+                                      isOutputType: !0,
+                                    },
+                                    {
+                                      name: "objective",
+                                      args: null,
+                                      fragment: d,
+                                      kind: "RelayResolver",
+                                      storageKey: null,
+                                      isOutputType: !0,
+                                    },
+                                    l,
+                                  ],
+                                  storageKey: null,
+                                },
+                              },
+                            ],
+                            type: "ClientAdAccount",
+                            abstractKey: null,
+                          },
+                        ],
+                        type: "IAdAccount",
+                        abstractKey: "__isIAdAccount",
+                      },
+                      {
+                        kind: "ClientEdgeToClientObject",
+                        backingField: c,
+                        linkedField: {
+                          alias: null,
+                          args: a,
+                          concreteType: "CombinedCampaignGroup",
+                          kind: "LinkedField",
+                          name: "combined_campaign_groups",
+                          plural: !0,
+                          selections: [
+                            {
+                              name: "is_pca_unified",
+                              args: null,
+                              fragment: d,
+                              kind: "RelayResolver",
+                              storageKey: null,
+                              isOutputType: !0,
+                            },
+                            l,
+                          ],
+                          storageKey: null,
+                        },
+                      },
+                      l,
+                    ],
+                    storageKey: null,
+                  },
+                },
+              ],
+            },
+            {
+              condition: "gk_relay_e2e_ad_account_codemod_2026_week_46",
+              kind: "Condition",
+              passingValue: !0,
+              selections: [
+                {
+                  name: "selected_ad_account_server_ref",
+                  args: null,
+                  fragment: null,
+                  kind: "RelayResolver",
+                  storageKey: null,
+                  isOutputType: !1,
+                },
+              ],
+            },
+          ],
+          clientAbstractTypes: {
+            __isIAdAccount: ["AdAccount", "ClientAdAccount"],
+          },
+        },
+        params: {
+          cacheID: "d80f082b2d2a44c088ca66780e4f4552",
+          id: null,
+          metadata: {},
+          name: "AdsProductCatalogLowEventMatchRateNoticeContainerImplQuery",
+          operationKind: "query",
+          text: null,
+        },
+      };
+    })();
+    a.exports = e;
+  },
+  null,
+);

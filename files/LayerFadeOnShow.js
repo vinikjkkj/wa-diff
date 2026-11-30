@@ -25,12 +25,14 @@ __d(
         }),
         (t.disable = function () {
           if (this._subscriptions) {
-            for (; this._subscriptions.length; )
-              this._subscriptions.pop().unsubscribe();
+            for (; this._subscriptions.length; ) {
+              var e;
+              (e = this._subscriptions.pop()) == null || e.unsubscribe();
+            }
             this._subscriptions = null;
           }
         }),
-        (t._getDuration = function () {
+        (t.getDuration = function () {
           return 100;
         }),
         (t._animate = function () {
@@ -39,7 +41,7 @@ __d(
           r("ifRequired")(
             "CSSFade",
             function (n) {
-              n.show(t, { duration: e._getDuration() });
+              n.show(t, { duration: e.getDuration() });
             },
             function () {},
           );
@@ -49,12 +51,16 @@ __d(
             function t() {
               return e.apply(this, arguments) || this;
             }
-            return (babelHelpers.inheritsLoose(t, e), t);
+            babelHelpers.inheritsLoose(t, e);
+            var r = t.prototype;
+            return (
+              (r.getDuration = function () {
+                return n;
+              }),
+              t
+            );
           })(e);
-          return (
-            (t.prototype._getDuration = r("emptyFunction").thatReturns(n)),
-            t
-          );
+          return t;
         }),
         e
       );

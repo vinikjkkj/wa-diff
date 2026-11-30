@@ -1,6 +1,7 @@
 __d(
   "AdsUserSettingsDataManager",
   [
+    "AdsAMUIQualityFixesExperiment",
     "AdsAPIUserSettingsRecord",
     "AdsGraphAPI",
     "AdsMgmtPreloadingUtils",
@@ -12,39 +13,40 @@ __d(
     "AdsUserSettingsUpdateDataAction",
     "BusinessAssetGrouping.brands",
     "DateTime",
+    "Promise",
     "immutable",
+    "justknobx",
+    "observeRuntimeType",
     "promiseDone",
+    "setTimeout",
     "vulture",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = (function () {
-        function e() {
-          this.setFocusModeDefault = function (e, t) {
-            var n;
-            o("AdsGraphAPI")
-              .get(i.id)
-              .object("settings", e)
-              .post(((n = {}), (n.focus_mode_default = t), n));
-          };
-        }
-        var t = e.prototype;
-        return (
-          (t.load = function (t) {
-            var e = this,
-              n = o("AdsGraphAPI")
+    var e,
+      s = [1e3, 2e3, 4e3];
+    function u() {
+      return !r("justknobx")._("8071");
+    }
+    var c = (function () {
+        function t() {
+          ((this.$1 = new Map()),
+            (this.$2 = 0),
+            (this.$3 = new Map()),
+            (this.setFocusModeDefault = function (e, t) {
+              var n;
+              o("AdsGraphAPI")
                 .get(i.id)
-                .object("ads_user_settings", t)
-                .preloadedBy(
-                  r("AdsUserSettingsDataManagerPreloader").preloader,
-                  o("AdsMgmtPreloadingUtils").defaultConfig,
-                )
-                .get({ fields: r("AdsUserSettingsDataFields").fields });
-            r("promiseDone")(n, function (t) {
-              (e.$1(t), e.$2(t));
-            });
+                .object("settings", e)
+                .post(((n = {}), (n.focus_mode_default = t), n));
+            }));
+        }
+        var a = t.prototype;
+        return (
+          (a.load = function (t) {
+            this.$4(t, []);
           }),
-          (t.createUserSettings = function (t) {
+          (a.createUserSettings = function (t) {
             var e = this;
             r("promiseDone")(
               o("AdsGraphAPI")
@@ -56,310 +58,316 @@ __d(
                 (r("AdsUserSettingsCreatedDataAction").dispatch(
                   { userSettingsID: t.id },
                   {
-                    line: "111",
+                    line: "142",
                     module: "AdsUserSettingsDataManager.js",
                     moduleID: i.id,
                   },
                 ),
-                  e.load(t.id));
+                  e.$4(t.id, s));
               },
             );
           }),
-          (t.setDefaultCreationMode = function (t, n) {
+          (a.setDefaultCreationMode = function (t, n) {
             var e,
               r = ((e = {}), (e.default_creation_mode = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setSaOffConvLocSeen = function (t, n) {
+          (a.setSaOffConvLocSeen = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.sa_off_conv_loc_seen = n), e));
+            this.$5(t, ((e = {}), (e.sa_off_conv_loc_seen = n), e));
           }),
-          (t.setSaOffPublishedL2ConvLocSeen = function (t, n) {
+          (a.setSaOffPublishedL2ConvLocSeen = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.saoff_published_l2_conv_loc_seen = n), e));
+            this.$5(t, ((e = {}), (e.saoff_published_l2_conv_loc_seen = n), e));
           }),
-          (t.setAdgroupNameTemplate = function (t, n) {
-            this.$4(t, n, "adgroup_name_template");
+          (a.setAdgroupNameTemplate = function (t, n) {
+            this.$6(t, n, "adgroup_name_template");
           }),
-          (t.setSaOnMigrationOnsiteCheckoutRemovedNoticeSeenStatus = function (
+          (a.setSaOnMigrationOnsiteCheckoutRemovedNoticeSeenStatus = function (
             t,
             n,
           ) {
             var e;
-            this.$3(t, ((e = {}), (e.saon_migr_l1_seen_status = n), e));
+            this.$5(t, ((e = {}), (e.saon_migr_l1_seen_status = n), e));
           }),
-          (t.setCampaignNameTemplate = function (t, n) {
-            this.$4(t, n, "campaign_name_template");
+          (a.setCampaignNameTemplate = function (t, n) {
+            this.$6(t, n, "campaign_name_template");
           }),
-          (t.setCampaignGroupNameTemplate = function (t, n) {
-            this.$4(t, n, "campaign_group_name_template");
+          (a.setCampaignGroupNameTemplate = function (t, n) {
+            this.$6(t, n, "campaign_group_name_template");
           }),
-          (t.setLastUsedPostFormat = function (t, n) {
+          (a.setLastUsedPostFormat = function (t, n) {
             var e = {};
-            ((e.last_used_post_format = n), this.$3(t, e));
+            ((e.last_used_post_format = n), this.$5(t, e));
           }),
-          (t.setLastUsedRegulatedCategory = function (t, n) {
+          (a.setLastUsedRegulatedCategory = function (t, n) {
             var e = {};
-            ((e.last_used_regulated_category = n), this.$3(t, e));
+            ((e.last_used_regulated_category = n), this.$5(t, e));
           }),
-          (t.setPagesInfo = function (t, n, r, o) {
+          (a.setPagesInfo = function (t, n, r, o) {
             var e = {};
             ((e.selected_page_id = n),
               (e.selected_page_section = r),
               (e.bookmarked_pages = o),
-              this.$3(t, e));
+              this.$5(t, e));
           }),
-          (t.setSYDCampaignTrendsMetric = function (t, n) {
+          (a.setSYDCampaignTrendsMetric = function (t, n) {
             var e,
               r = ((e = {}), (e.syd_campaign_trends_metric = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setAutoFlowLiteOptInStatus = function (t, n, r) {
+          (a.setAutoFlowLiteOptInStatus = function (t, n, r) {
             var e,
               o,
               a = babelHelpers.extends(
                 ((e = {}), (e.autoflow_lite_opt_in_status = n), e),
                 r && ((o = {}), (o.sticky_setting_after_default_on = n), o),
               );
-            this.$3(t, a);
+            this.$5(t, a);
           }),
-          (t.setAPlusCAIAgentOptInStatus = function (t, n) {
+          (a.setAPlusCAIAgentOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.aplusc_ai_agent_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setAPlusCEPAOptInStatus = function (t, n) {
+          (a.setAPlusCEPAOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.aplusc_epa_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setAPlusCCarouselCDAOptInStatus = function (t, n) {
+          (a.setAPlusCCarouselCDAOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.aplusc_carousel_cda_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setAPlusCCarouselInlineCommentOptInStatus = function (t, n) {
+          (a.setAPlusCCarouselInlineCommentOptInStatus = function (t, n) {
             var e,
               r =
                 ((e = {}),
                 (e.aplusc_carousel_inline_comment_opt_in_status = n),
                 e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setAPlusCEnhanceCTAOptInStatus = function (t, n) {
+          (a.setAPlusCEnhanceCTAOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.aplusc_enhance_cta_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setAPlusCVideoFilterOptInStatus = function (t, n) {
+          (a.setAPlusCVideoFilterOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.aplusc_videofilter_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setAPlusCVideoUncropOptInStatus = function (t, n) {
+          (a.setAPlusCVideoUncropOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.aplusc_videouncrop_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setAPlusCLocalStoreExtensionOptInStatus = function (t, n) {
+          (a.setAPlusCLocalStoreExtensionOptInStatus = function (t, n) {
             var e,
               r =
                 ((e = {}),
                 (e.aplusc_local_store_extension_opt_in_status = n),
                 e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setPacRelaxationOptInStatus = function (t, n) {
+          (a.setPacRelaxationOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.pac_relaxation_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setCreativeFlexOptInStatus = function (t, n) {
+          (a.setCreativeFlexOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.creative_flex_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setCreativeFlexOptOutCount = function (t, n) {
+          (a.setCreativeFlexOptOutCount = function (t, n) {
             var e,
               r = ((e = {}), (e.creative_flex_opt_out_count = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setPushModelOptInStatus = function (t, n) {
+          (a.setPushModelOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.push_model_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setDACreativeFlexOptInStatus = function (t, n) {
+          (a.setDACreativeFlexOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.da_creative_flex_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setShowOriginalVideosOptIn = function (t, n) {
+          (a.setShowOriginalVideosOptIn = function (t, n) {
             var e,
               r = ((e = {}), (e.show_original_videos_opt_in = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setCarouselToVideoOptInStatus = function (t, n) {
+          (a.setCarouselToVideoOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.carousel_to_video_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setProductExtensionsOptInStatus = function (t, n) {
+          (a.setProductExtensionsOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.product_extensions_opt_in = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setStaticAdProductExtensionsOptInStatus = function (t, n) {
+          (a.setStaticAdProductExtensionsOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.static_ad_product_extensions_opt_in = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setAddOverlaysOptInStatus = function (t, n) {
+          (a.setAddOverlaysOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.add_overlays_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setDAAddOverlaysOptInStatus = function (t, n) {
+          (a.setDAAddOverlaysOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.da_add_overlays_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setDAAdaptImagesOptInStatus = function (t, n) {
+          (a.setDAAdaptImagesOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.da_adapt_images_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setTextTranslationOptInStatus = function (t, n) {
+          (a.setTextTranslationOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.text_translation_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setTextUnificationOptInStatusV2 = function (t, n) {
+          (a.setTextUnificationOptInStatusV2 = function (t, n) {
             var e,
               r = ((e = {}), (e.text_unification_opt_in_status_v2 = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setImageTextTranslationOptInStatus = function (t, n) {
+          (a.setImageTextTranslationOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.image_text_translation_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setVoiceoverTranslationOptInStatus = function (t, n) {
+          (a.setVoiceoverTranslationOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.voiceover_trans_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setReplaceMediaTextOptInStatus = function (t, n) {
+          (a.setReplaceMediaTextOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.replace_media_text_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setDAHidePriceOptInStatus = function (t, n) {
+          (a.setDAHidePriceOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.da_hide_price_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setShowSummaryOptInStatus = function (t, n) {
+          (a.setShowSummaryOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.show_summary_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setAppDetailsDataOptInStatus = function (t, n) {
+          (a.setAppDetailsDataOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.app_details_data_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setDCOToMMUOptOutStatus = function (t, n) {
+          (a.setDCOToMMUOptOutStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.dco_to_mmu_opt_out_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setFFToMMUOptOutStatus = function (t, n) {
+          (a.setFFToMMUOptOutStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.ff_to_mmu_opt_out_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setMultiMediaOptOutStatus = function (t, n) {
+          (a.setMultiMediaOptOutStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.multi_media_opt_out_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setWebsiteMediaDataOptInStatus = function (t, n) {
+          (a.setWebsiteMediaDataOptInStatus = function (t, n, r) {
             var e,
-              r = ((e = {}), (e.website_media_opt_in_status = n), e);
-            this.$3(t, r);
+              o,
+              a = babelHelpers.extends(
+                ((e = {}), (e.website_media_opt_in_status = n), e),
+                r != null
+                  ? ((o = {}), (o.website_media_opt_out_ts = r), o)
+                  : {},
+              );
+            this.$5(t, a);
           }),
-          (t.setWebsiteReviewsDataOptInStatus = function (t, n) {
+          (a.setWebsiteReviewsDataOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.website_reviews_data_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setWebsiteSellingPointsDataOptInStatus = function (t, n) {
+          (a.setWebsiteSellingPointsDataOptInStatus = function (t, n) {
             var e,
               r =
                 ((e = {}),
                 (e.website_selling_points_data_opt_in_status = n),
                 e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setPlacementGroupsSquareOptInStatus = function (t, n) {
+          (a.setPlacementGroupsSquareOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.placement_group_square_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setPlacementGroupsVerticalOptInStatus = function (t, n) {
+          (a.setPlacementGroupsVerticalOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.placement_group_vertical_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setEnhanceCTATextExtractionOptInStatus = function (t, n) {
+          (a.setEnhanceCTATextExtractionOptInStatus = function (t, n) {
             var e,
               r =
                 ((e = {}),
                 (e.enhance_cta_text_extraction_opt_in_status = n),
                 e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setTextOptimizationsTextExtractionOptInStatus = function (t, n) {
+          (a.setTextOptimizationsTextExtractionOptInStatus = function (t, n) {
             var e,
               r =
                 ((e = {}),
                 (e.text_optimizations_text_extraction_opt_in_status = n),
                 e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setImageTemplatesTextExtractionOptInStatus = function (t, n) {
+          (a.setImageTemplatesTextExtractionOptInStatus = function (t, n) {
             var e,
               r =
                 ((e = {}),
                 (e.image_templates_text_extraction_opt_in_status = n),
                 e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setImageExpansionOptInStatus = function (t, n) {
+          (a.setImageExpansionOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.image_expansion_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setCreateCTAStickerOptInStatus = function (t, n) {
+          (a.setCreateCTAStickerOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.create_cta_sticker_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setMetadataBrandKitOptInStatus = function (t, n) {
+          (a.setMetadataBrandKitOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.metadata_brand_kit_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setMetadataBrandKitLastOptOutTimestamp = function (t, n) {
+          (a.setMetadataBrandKitLastOptOutTimestamp = function (t, n) {
             var e,
               r =
                 ((e = {}),
                 (e.metadata_brand_kit_last_opt_out_timestamp = n),
                 e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setReactiveControlSettings = function (t, n) {
+          (a.setReactiveControlSettings = function (t, n) {
             var e;
             if (!(n == null || n.length === 0)) {
               var o = n.map(function (e) {
@@ -375,34 +383,34 @@ __d(
                   });
                 }),
                 a = ((e = {}), (e.reactive_control_settings = o), e);
-              this.$3(t, a);
+              this.$5(t, a);
             }
           }),
-          (t.setLocalStoreExtensionOptInStatus = function (t, n) {
+          (a.setLocalStoreExtensionOptInStatus = function (t, n) {
             var e,
               r =
                 ((e = {}),
                 (e.aplusc_local_store_extension_opt_in_status = n),
                 e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setImageBackgrounGenerationOptInStatus = function (t, n) {
+          (a.setImageBackgrounGenerationOptInStatus = function (t, n) {
             var e,
               r =
                 ((e = {}),
                 (e.image_background_generation_opt_in_status = n),
                 e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setImageBrightnessAndContrastOptInStatus = function (t, n) {
+          (a.setImageBrightnessAndContrastOptInStatus = function (t, n) {
             var e,
               r =
                 ((e = {}),
                 (e.image_brightness_and_contrast_opt_in_status = n),
                 e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setConnectedSourcesCatalogOptInStatus = function (t, n) {
+          (a.setConnectedSourcesCatalogOptInStatus = function (t, n) {
             var e,
               r =
                 ((e = {}),
@@ -410,9 +418,9 @@ __d(
                   ? "OPTED_IN"
                   : "OPTED_OUT"),
                 e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setConnectedSourcesSitelinksOptInStatus = function (t, n) {
+          (a.setConnectedSourcesSitelinksOptInStatus = function (t, n) {
             var e,
               r =
                 ((e = {}),
@@ -420,9 +428,9 @@ __d(
                   ? "OPTED_IN"
                   : "OPTED_OUT"),
                 e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setConnectedSourcesDynamicSEOptInStatus = function (t, n) {
+          (a.setConnectedSourcesDynamicSEOptInStatus = function (t, n) {
             var e,
               r =
                 ((e = {}),
@@ -430,125 +438,155 @@ __d(
                   ? "OPTED_IN"
                   : "OPTED_OUT"),
                 e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setDAOptInStatus = function (t, n) {
+          (a.setDAOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.aplusc_da_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setConnectedSourcesCatalogOptOutTimestamp = function (t, n) {
+          (a.setConnectedSourcesCatalogOptOutTimestamp = function (t, n) {
             var e,
               o =
                 ((e = {}),
                 (e.ads_cs_catalog_opt_out_timestamp = r("immutable").Map(n)),
                 e);
-            this.$3(t, o);
+            this.$5(t, o);
           }),
-          (t.setConnectedSourcesSitelinksOptOutTimestamp = function (t, n) {
+          (a.setConnectedSourcesSitelinksOptOutTimestamp = function (t, n, o) {
             var e,
-              o =
-                ((e = {}),
-                (e.ads_cs_sitelinks_opt_out_timestamp = r("immutable").Map(n)),
-                e);
-            this.$3(t, o);
+              a = this;
+            if (o == null || !u()) {
+              var i;
+              this.$5(
+                t,
+                ((i = {}),
+                (i.ads_cs_sitelinks_opt_out_timestamp = r("immutable").Map(n)),
+                i),
+              );
+              return;
+            }
+            var l = this.$7(this.$8(t), n, o),
+              s = this.$9(t, l, o);
+            this.$5(
+              t,
+              ((e = {}),
+              (e.ads_cs_sitelinks_opt_out_timestamp = r("immutable").Map(l)),
+              e),
+              function (e) {
+                return a.$10(t, s, e);
+              },
+            );
           }),
-          (t.setDestinationOptimizationOptOutTimestamp = function (t, n) {
+          (a.setConnectedSourcesUGCOptOutTimestamp = function (t, n) {
+            var e;
+            this.$5(
+              t,
+              ((e = {}),
+              (e.ads_cs_ugc_opt_out_timestamp = r("immutable").Map(n)),
+              e),
+            );
+          }),
+          (a.setDestinationOptimizationOptOutTimestamp = function (t, n) {
             var e,
               o =
                 ((e = {}),
                 (e.ads_destination_optimization_opt_out_timestamp =
                   r("immutable").Map(n)),
                 e);
-            this.$3(t, o);
+            this.$5(t, o);
           }),
-          (t.setAdaptiveGeoExclusionBannerSeen = function (t, n) {
+          (a.setAdaptiveGeoExclusionBannerSeen = function (t, n) {
             var e,
               o =
                 ((e = {}),
                 (e.adaptive_geo_excl_banner_seen_ts = r("immutable").Map(n)),
                 e);
-            this.$3(t, o);
+            this.$5(t, o);
           }),
-          (t.setConnectedSourcesDynamicSEOptOutTimestamp = function (t, n) {
+          (a.setConnectedSourcesDynamicSEOptOutTimestamp = function (t, n) {
             var e,
               o =
                 ((e = {}),
                 (e.ads_cs_dynamic_se_opt_out_timestamp = r("immutable").Map(n)),
                 e);
-            this.$3(t, o);
+            this.$5(t, o);
           }),
-          (t.setTextVariationsStickyOptOut = function (t) {
+          (a.setTextVariationsStickyOptOut = function (t) {
             var e,
               n =
                 ((e = {}),
                 (e.text_variations_sticky_opt_in_status = "DEFAULT_OFF"),
                 e);
-            this.$3(t, n);
+            this.$5(t, n);
           }),
-          (t.setUrlPrefillRemovalTimestamp = function (t, n) {
+          (a.setUrlPrefillRemovalTimestamp = function (t, n) {
             var e,
               r = ((e = {}), (e.url_prefill_removal_timestamp = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setOnsiteDestinationOptimizationOptInStatus = function (t, n) {
+          (a.setOnsiteDestinationOptimizationOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.onsite_destination_optimization_opt_in = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setBlendedAdsCreationDefaultingOptInStatus = function (t, n) {
+          (a.setBlendedAdsCreationDefaultingOptInStatus = function (t, n) {
             var e,
               r =
                 ((e = {}),
                 (e.blended_ads_creation_defaulting_opt_in_status = n),
                 e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.setTextSuggestionsVisibility = function (t, n) {
+          (a.setTextSuggestionsVisibility = function (t, n) {
             var e = {};
-            ((e.text_suggestions_visibility = n), this.$3(t, e));
+            ((e.text_suggestions_visibility = n), this.$5(t, e));
           }),
-          (t.setUserPreferenceForPublishMessageOnEditorClose = function (t, n) {
+          (a.setUserPreferenceForPublishMessageOnEditorClose = function (t, n) {
             var e = {};
             ((e.should_not_show_publish_message_on_editor_close = n),
-              this.$3(t, e));
+              this.$5(t, e));
           }),
-          (t.setUserPreferenceForCBOCampaignToggleOffConfirmationMessage =
+          (a.setUserPreferenceForCBOCampaignToggleOffConfirmationMessage =
             function (t, n) {
               var e = {};
               ((e.should_not_show_cbo_campaign_toggle_off_confirmation_message =
                 n),
-                this.$3(t, e));
+                this.$5(t, e));
             }),
-          (t.setUserPreferenceForCBOMidflightEducationMessages = function (
+          (a.setUserPreferenceForCBOMidflightEducationMessages = function (
             t,
             n,
           ) {
             var e;
-            this.$3(
+            this.$5(
               t,
               ((e = {}),
               (e.muted_cbo_midflight_education_messages = n.toJS()),
               e),
             );
           }),
-          (t.setIsSERemovalGuidanceCardDismissed = function (t, n) {
+          (a.setIsSERemovalGuidanceCardDismissed = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.is_se_removal_guidance_dismissed = n), e));
+            this.$5(t, ((e = {}), (e.is_se_removal_guidance_dismissed = n), e));
           }),
-          (t.setAPlusCOptOutFriction = function (t, n) {
+          (a.setIsNegativeKeywordsDismissed = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.aplusc_opt_out_friction = n), e));
+            this.$5(t, ((e = {}), (e.is_negative_keywords_dismissed = n), e));
           }),
-          (t.setFeedbackSurveys = function (t, n) {
+          (a.setAPlusCOptOutFriction = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.feedback_surveys = n), e));
+            this.$5(t, ((e = {}), (e.aplusc_opt_out_friction = n), e));
           }),
-          (t.setPcauCatalogOptoutSurveyImpressions = function (t, n) {
+          (a.setFeedbackSurveys = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.pcau_cat_optout_survey_impr = n), e));
+            this.$5(t, ((e = {}), (e.feedback_surveys = n), e));
           }),
-          (t.incrementPcauCatalogOptoutSurveyImpressions = function (t) {
+          (a.setPcauCatalogOptoutSurveyImpressions = function (t, n) {
+            var e;
+            this.$5(t, ((e = {}), (e.pcau_cat_optout_survey_impr = n), e));
+          }),
+          (a.incrementPcauCatalogOptoutSurveyImpressions = function (t) {
             var e = this,
               n = o("AdsGraphAPI")
                 .get(i.id)
@@ -560,19 +598,20 @@ __d(
               e.setPcauCatalogOptoutSurveyImpressions(t, o + 1);
             });
           }),
-          (t.setPcauCatalogOptoutSurveyResponseTimestamp = function (t, n) {
+          (a.setPcauCatalogOptoutSurveyResponseTimestamp = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.pcau_cat_optout_survey_resp_ts = n), e));
+            this.$5(t, ((e = {}), (e.pcau_cat_optout_survey_resp_ts = n), e));
           }),
-          (t.setPeAiRelevancyOptOutTimestamp = function (t, n) {
+          (a.setPeAiRelevancyOptOutTimestamp = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.pe_ai_relevancy_opt_out_ts = n), e));
+            (this.$1.set(t, n),
+              this.$5(t, ((e = {}), (e.pe_ai_relevancy_opt_out_ts = n), e)));
           }),
-          (t.setPeShowProductsSurveyImpressions = function (t, n) {
+          (a.setPeShowProductsSurveyImpressions = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.pe_show_products_survey_impr = n), e));
+            this.$5(t, ((e = {}), (e.pe_show_products_survey_impr = n), e));
           }),
-          (t.incrementPeShowProductsSurveyImpressions = function (t) {
+          (a.incrementPeShowProductsSurveyImpressions = function (t) {
             var e = this,
               n = o("AdsGraphAPI")
                 .get(i.id)
@@ -584,15 +623,15 @@ __d(
               e.setPeShowProductsSurveyImpressions(t, o + 1);
             });
           }),
-          (t.setPeShowProductsSurveyResponseTimestamp = function (t, n) {
+          (a.setPeShowProductsSurveyResponseTimestamp = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.pe_show_products_survey_resp_ts = n), e));
+            this.$5(t, ((e = {}), (e.pe_show_products_survey_resp_ts = n), e));
           }),
-          (t.setCatalogTemplatesSurveyImpressions = function (t, n) {
+          (a.setCatalogTemplatesSurveyImpressions = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.catalog_templates_survey_impr = n), e));
+            this.$5(t, ((e = {}), (e.catalog_templates_survey_impr = n), e));
           }),
-          (t.incrementCatalogTemplatesSurveyImpressions = function (t) {
+          (a.incrementCatalogTemplatesSurveyImpressions = function (t) {
             var e = this,
               n = o("AdsGraphAPI")
                 .get(i.id)
@@ -604,35 +643,54 @@ __d(
               e.setCatalogTemplatesSurveyImpressions(t, o + 1);
             });
           }),
-          (t.setCatalogTemplatesSurveyResponseTimestamp = function (t, n) {
+          (a.setCatalogTemplatesSurveyResponseTimestamp = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.catalog_templates_survey_resp_ts = n), e));
+            this.$5(t, ((e = {}), (e.catalog_templates_survey_resp_ts = n), e));
           }),
-          (t.setCatalogTemplatesSurveyLastImpressionTimestamp = function (
+          (a.setCatalogTemplatesSurveyLastImpressionTimestamp = function (
             t,
             n,
           ) {
             var e;
-            this.$3(
+            this.$5(
               t,
               ((e = {}), (e.catalog_templates_survey_last_impr_ts = n), e),
             );
           }),
-          (t.setGenAIAlphaTestStatus = function (t, n) {
-            var e;
-            this.$3(t, ((e = {}), (e.gen_ai_alpha_test_status = n), e));
+          (a.recordSEOptOutSurveyImpression = function (t, n) {
+            var e,
+              a = this;
+            this.$5(t, ((e = {}), (e.se_optout_survey_last_impr_ts = n), e));
+            var l = o("AdsGraphAPI")
+              .get(i.id)
+              .object("ads_user_settings", t)
+              .get({ fields: ["se_optout_survey_impr"] });
+            r("promiseDone")(l, function (e) {
+              var n,
+                r,
+                o = (n = e.se_optout_survey_impr) != null ? n : 0;
+              a.$5(t, ((r = {}), (r.se_optout_survey_impr = o + 1), r));
+            });
           }),
-          (t.setTotalCouponUpsellDismissals = function (t, n) {
+          (a.setSEOptOutSurveyResponseTimestamp = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.total_coupon_upsell_dismissals = n), e));
+            this.$5(t, ((e = {}), (e.se_optout_survey_resp_ts = n), e));
           }),
-          (t.setTotalCouponSydDismissals = function (t, n) {
+          (a.setGenAIAlphaTestStatus = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.total_coupon_syd_dismissals = n), e));
+            this.$5(t, ((e = {}), (e.gen_ai_alpha_test_status = n), e));
           }),
-          (t.setExportFormatDefault = function (t, n, r, o) {
+          (a.setTotalCouponUpsellDismissals = function (t, n) {
             var e;
-            this.$3(
+            this.$5(t, ((e = {}), (e.total_coupon_upsell_dismissals = n), e));
+          }),
+          (a.setTotalCouponSydDismissals = function (t, n) {
+            var e;
+            this.$5(t, ((e = {}), (e.total_coupon_syd_dismissals = n), e));
+          }),
+          (a.setExportFormatDefault = function (t, n, r, o) {
+            var e;
+            this.$5(
               t,
               ((e = {}),
               (e.export_format_default = n),
@@ -641,7 +699,7 @@ __d(
               e),
             );
           }),
-          (t.setCreativeFeatureDefaultConfig = function (t, n) {
+          (a.setCreativeFeatureDefaultConfig = function (t, n) {
             var e,
               o,
               a,
@@ -688,9 +746,9 @@ __d(
                     (a = l.aplusc_sticky_opt_in_status_v2) != null ? a : void 0,
                 }),
                 i);
-            this.$3(t, s);
+            this.$5(t, s);
           }),
-          (t.setMusicOnReelsOptIn = function (t, n, r) {
+          (a.setMusicOnReelsOptIn = function (t, n, r) {
             var e,
               o,
               a =
@@ -698,29 +756,29 @@ __d(
                 (o.music_on_reels_opt_in =
                   ((e = {}), (e.carousel = n), (e.single_image = r), e)),
                 o);
-            this.$3(t, a);
+            this.$5(t, a);
           }),
-          (t.setPreviouslySeenRecommendations = function (t, n) {
+          (a.setPreviouslySeenRecommendations = function (t, n) {
             var e;
-            this.$3(
+            this.$5(
               t,
               ((e = {}), (e.previously_seen_recommendations = n.toJS()), e),
             );
           }),
-          (t.setIsAdsAIConsented = function (t, n) {
+          (a.setIsAdsAIConsented = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.is_ads_ai_consented = n), e));
+            this.$5(t, ((e = {}), (e.is_ads_ai_consented = n), e));
           }),
-          (t.setIsCBODefaultOn = function (t, n) {
+          (a.setIsCBODefaultOn = function (t, n) {
             var e;
             (r("vulture")("jCbCkzWAi6VZ1rUUWKe1VFjgPks="),
-              this.$3(t, ((e = {}), (e.is_cbo_default_on = n), e)));
+              this.$5(t, ((e = {}), (e.is_cbo_default_on = n), e)));
           }),
-          (t.setSelectedAccountID = function (t, n) {
+          (a.setSelectedAccountID = function (t, n) {
             var e = {};
-            ((e.selected_ad_account_id = "act_" + n), this.$3(t, e));
+            ((e.selected_ad_account_id = "act_" + n), this.$5(t, e));
           }),
-          (t.setSelectedStatRange = function (t, n, o, a, i, l) {
+          (a.setSelectedStatRange = function (t, n, o, a, i, l) {
             var e = {},
               s = {
                 range_type: r("AdsReportDatePresetTypeToPERangeType").get(n),
@@ -748,41 +806,159 @@ __d(
                       .startOfDay().instant,
                   })
                 : (e.selected_comparison_timerange = { range_type: "NONE" }),
-              this.$3(t, e));
+              this.$5(t, e));
           }),
-          (t.setSelectedMetricsCIC = function (t, n) {
+          (a.setSelectedMetricsCIC = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.selected_metrics_cic = n), e));
+            this.$5(t, ((e = {}), (e.selected_metrics_cic = n), e));
           }),
-          (t.setSelectedMetricCIC = function (t, n) {
+          (a.setSelectedMetricCIC = function (t, n) {
             var e;
-            this.$3(t, ((e = {}), (e.selected_metric_cic = n), e));
+            this.$5(t, ((e = {}), (e.selected_metric_cic = n), e));
           }),
-          (t.setGenAIAutoSelectOptInStatus = function (t, n) {
+          (a.setGenAIAutoSelectOptInStatus = function (t, n) {
             var e,
               r = ((e = {}), (e.gen_ai_auto_select_opt_in_status = n), e);
-            this.$3(t, r);
+            this.$5(t, r);
           }),
-          (t.$3 = function (t, n) {
+          (a.$11 = function (t, n) {
+            var e = this.$1.get(t);
+            if (e == null) return n;
+            var o =
+              typeof n == "string"
+                ? Math.floor(
+                    r("DateTime").fromISOString(n, 0).getUnixTimestamp() / 1e3,
+                  )
+                : Number(n != null ? n : 0);
+            return o === e ? (this.$1.delete(t), n) : e;
+          }),
+          (a.$4 = function (t, n) {
             var e = this;
-            o("AdsGraphAPI")
-              .get(i.id)
-              .object("settings", t)
-              .post(n)
-              .finally(function () {
-                return e.load(t);
+            r("promiseDone")(this.$12(t, n), function (t) {
+              (e.$13(t), e.$14(t));
+            });
+          }),
+          (a.$12 = function (a, l) {
+            var t = this,
+              s = o("AdsGraphAPI")
+                .get(i.id)
+                .object("ads_user_settings", a)
+                .preloadedBy(
+                  r("AdsUserSettingsDataManagerPreloader").preloader,
+                  o("AdsMgmtPreloadingUtils").defaultConfig,
+                )
+                .get({ fields: r("AdsUserSettingsDataFields").fields }),
+              u = l[0],
+              c = babelHelpers.arrayLikeToArray(l).slice(1);
+            return u == null
+              ? s
+              : s.catch(function (i) {
+                  if (
+                    o(
+                      "AdsAMUIQualityFixesExperiment",
+                    ).isAMUIQualityFixesTestArm("t296518881") &&
+                    r("justknobx")._("7741")
+                  )
+                    return new (e || (e = n("Promise")))(function (e) {
+                      r("setTimeout")(e, u);
+                    }).then(function () {
+                      return t.$12(a, c);
+                    });
+                  throw i;
+                });
+          }),
+          (a.$8 = function (t) {
+            var e = this.$3.get(t);
+            return (
+              e == null &&
+                ((e = { read: new Map(), writes: new Map() }),
+                this.$3.set(t, e)),
+              e
+            );
+          }),
+          (a.$7 = function (t, n, r) {
+            n === void 0 && (n = t.read);
+            var e = new Map(n);
+            return (
+              t.writes.forEach(function (t, n) {
+                if (n !== r) {
+                  var o = t[t.length - 1].stampMs;
+                  o == null ? e.delete(n) : e.set(n, o);
+                }
+              }),
+              e
+            );
+          }),
+          (a.$9 = function (t, n, r) {
+            var e,
+              o = this.$8(t),
+              a = ++this.$2,
+              i = function (t, r) {
+                var e,
+                  i = (e = n.get(t)) != null ? e : null;
+                o.writes.set(t, [].concat(r, [{ stampMs: i, writeID: a }]));
+              };
+            return (
+              o.writes.forEach(function (e, t) {
+                var o;
+                t !== r &&
+                  ((o = n.get(t)) != null ? o : null) ===
+                    e[e.length - 1].stampMs &&
+                  i(t, e);
+              }),
+              i(r, (e = o.writes.get(r)) != null ? e : []),
+              a
+            );
+          }),
+          (a.$10 = function (t, n, r) {
+            var e = this.$3.get(t);
+            e == null ||
+              e.writes.forEach(function (t, o) {
+                var a = t.findIndex(function (e) {
+                  return e.writeID === n;
+                });
+                if (a !== -1) {
+                  var i = r
+                    ? t.slice(a)
+                    : t.filter(function (e) {
+                        return e.writeID !== n;
+                      });
+                  i.length === 0 ? e.writes.delete(o) : e.writes.set(o, i);
+                }
               });
           }),
-          (t.$4 = function (t, n, r) {
+          (a.$15 = function (t, n) {
+            if (!u()) return n;
+            var e = this.$8(t);
+            return ((e.read = n), this.$7(e));
+          }),
+          (a.$5 = function (t, n, a) {
+            var e = this,
+              l = o("AdsGraphAPI").get(i.id).object("settings", t).post(n);
+            (a != null &&
+              r("promiseDone")(
+                l,
+                function () {
+                  return a(!0);
+                },
+                function () {
+                  return a(!1);
+                },
+              ),
+              l.finally(function () {
+                return e.load(t);
+              }));
+          }),
+          (a.$6 = function (t, n, r) {
             var e = {};
             ((e[r] = {
               fields: n.getFields(),
               field_separator: n.getFieldSeparator(),
               list_separator: n.getListSeparator(),
             }),
-              this.$3(t, e));
+              this.$5(t, e));
           }),
-          (t.$5 = function (t) {
+          (a.$16 = function (t) {
             var e = [];
             return (
               t &&
@@ -792,17 +968,17 @@ __d(
               e
             );
           }),
-          (t.$6 = function (t) {
+          (a.$17 = function (t) {
             return r("immutable").Map({
               fields: r("immutable").List(t.fields),
               field_separator: t.field_separator,
               list_separator: t.list_separator,
             });
           }),
-          (t.$7 = function (t) {
+          (a.$18 = function (t) {
             return { carousel: t[0].value, single_image: t[1].value };
           }),
-          (t.$8 = function (t) {
+          (a.$19 = function (t) {
             var e = new Map();
             return (
               t &&
@@ -812,7 +988,7 @@ __d(
               e
             );
           }),
-          (t.$9 = function (t) {
+          (a.$20 = function (t) {
             var e = new Map();
             return (
               t &&
@@ -822,7 +998,7 @@ __d(
               e
             );
           }),
-          (t.$10 = function (t) {
+          (a.$21 = function (t) {
             var e = new Map();
             return (
               t &&
@@ -832,10 +1008,14 @@ __d(
               e
             );
           }),
-          (t.$11 = function (t) {
+          (a.$22 = function (t) {
             return r("immutable").Set(t);
           }),
-          (t.$2 = function (t) {
+          (a.$14 = function (t) {
+            r("observeRuntimeType")(
+              t,
+              "AdsUserSettingsDataManager.#dispatchAdsPageSelectorInitDataAction.response",
+            );
             var e = null,
               n = null;
             t.selected_page &&
@@ -848,7 +1028,7 @@ __d(
                 businessID: n,
                 section: t.selected_page_section,
               },
-              l = this.$5(t.bookmarked_pages);
+              l = this.$16(t.bookmarked_pages);
             r("AdsPageSelectorInitDataAction").dispatch(
               {
                 bookmarkedPageIDs: l,
@@ -857,15 +1037,23 @@ __d(
                 section: a.section,
               },
               {
-                line: "1503",
+                line: "1786",
                 module: "AdsUserSettingsDataManager.js",
                 moduleID: i.id,
               },
             );
           }),
-          (t.$1 = function (t) {
-            var e = {},
-              n = t.id;
+          (a.$13 = function (t) {
+            r("observeRuntimeType")(
+              t,
+              "AdsUserSettingsDataManager.#dispatchAdsUserSettingsUpdateDataAction.response",
+            );
+            var e = {};
+            r("observeRuntimeType")(
+              e,
+              "AdsUserSettingsDataManager.#dispatchAdsUserSettingsUpdateDataAction.settings",
+            );
+            var n = t.id;
             ((e.default_creation_mode = t.default_creation_mode),
               (e.export_format_default = t.export_format_default),
               (e.should_export_filter_empty_cols =
@@ -884,11 +1072,11 @@ __d(
               (e.saoff_published_l2_conv_loc_seen =
                 t.saoff_published_l2_conv_loc_seen),
               t.adgroup_name_template &&
-                (e.adgroup_name_template = this.$6(t.adgroup_name_template)),
+                (e.adgroup_name_template = this.$17(t.adgroup_name_template)),
               t.campaign_name_template &&
-                (e.campaign_name_template = this.$6(t.campaign_name_template)),
+                (e.campaign_name_template = this.$17(t.campaign_name_template)),
               t.campaign_group_name_template &&
-                (e.campaign_group_name_template = this.$6(
+                (e.campaign_group_name_template = this.$17(
                   t.campaign_group_name_template,
                 )),
               (e.onboarding_config = t.onboarding_config),
@@ -898,15 +1086,15 @@ __d(
                 !!t.should_not_show_cbo_campaign_toggle_off_confirmation_message),
               (e.should_not_show_auto_bid_ud_frequent_status_change_dialog =
                 !!t.should_not_show_auto_bid_ud_frequent_status_change_dialog),
-              (e.muted_cbo_midflight_education_messages = this.$11(
+              (e.muted_cbo_midflight_education_messages = this.$22(
                 t.muted_cbo_midflight_education_messages,
               )),
-              (e.previously_seen_recommendations = this.$11(
+              (e.previously_seen_recommendations = this.$22(
                 t.previously_seen_recommendations,
               )),
               (e.syd_campaign_trends_metric = t.syd_campaign_trends_metric),
               t.music_on_reels_opt_in &&
-                (e.music_on_reels_opt_in = this.$7(t.music_on_reels_opt_in)),
+                (e.music_on_reels_opt_in = this.$18(t.music_on_reels_opt_in)),
               (e.autoflow_lite_opt_in_status = t.autoflow_lite_opt_in_status),
               (e.aplusc_ai_agent_opt_in_status =
                 t.aplusc_ai_agent_opt_in_status),
@@ -922,6 +1110,8 @@ __d(
               (e.da_creative_flex_opt_in_status =
                 t.da_creative_flex_opt_in_status),
               (e.push_model_opt_in_status = t.push_model_opt_in_status),
+              (e.maiba_r23_e2e_odax_default_mode =
+                t.maiba_r23_e2e_odax_default_mode),
               (e.sticky_setting_after_default_on =
                 t.sticky_setting_after_default_on),
               (e.show_original_videos_opt_in = t.show_original_videos_opt_in),
@@ -963,6 +1153,7 @@ __d(
               (e.ff_to_mmu_opt_out_status = t.ff_to_mmu_opt_out_status),
               (e.multi_media_opt_out_status = t.multi_media_opt_out_status),
               (e.website_media_opt_in_status = t.website_media_opt_in_status),
+              (e.website_media_opt_out_ts = t.website_media_opt_out_ts),
               (e.create_cta_sticker_opt_in_status =
                 t.create_cta_sticker_opt_in_status),
               (e.website_reviews_data_opt_in_status =
@@ -997,13 +1188,18 @@ __d(
               (e.is_cbo_default_on = !!t.is_cbo_default_on),
               (e.is_se_removal_guidance_dismissed =
                 t.is_se_removal_guidance_dismissed),
+              (e.is_negative_keywords_dismissed =
+                t.is_negative_keywords_dismissed),
               (e.a_plus_c_survey_seen = t.a_plus_c_survey_seen),
               (e.aplusc_opt_out_friction = t.aplusc_opt_out_friction),
               (e.feedback_surveys = t.feedback_surveys),
               (e.pcau_cat_optout_survey_impr = t.pcau_cat_optout_survey_impr),
               (e.pcau_cat_optout_survey_resp_ts =
                 t.pcau_cat_optout_survey_resp_ts),
-              (e.pe_ai_relevancy_opt_out_ts = t.pe_ai_relevancy_opt_out_ts),
+              (e.pe_ai_relevancy_opt_out_ts = this.$11(
+                n,
+                t.pe_ai_relevancy_opt_out_ts,
+              )),
               (e.pe_show_products_survey_impr = t.pe_show_products_survey_impr),
               (e.pe_show_products_survey_resp_ts =
                 t.pe_show_products_survey_resp_ts),
@@ -1013,6 +1209,10 @@ __d(
                 t.catalog_templates_survey_resp_ts),
               (e.catalog_templates_survey_last_impr_ts =
                 t.catalog_templates_survey_last_impr_ts),
+              (e.se_optout_survey_impr = t.se_optout_survey_impr),
+              (e.se_optout_survey_last_impr_ts =
+                t.se_optout_survey_last_impr_ts),
+              (e.se_optout_survey_resp_ts = t.se_optout_survey_resp_ts),
               (e.aplusc_enhance_cta_opt_in_status =
                 t.aplusc_enhance_cta_opt_in_status),
               (e.aplusc_videofilter_opt_in_status =
@@ -1024,19 +1224,23 @@ __d(
               (e.gen_ai_alpha_test_status = t.gen_ai_alpha_test_status),
               (e.url_prefill_removal_timestamp =
                 t.url_prefill_removal_timestamp),
-              (e.ads_cs_catalog_opt_out_timestamp = this.$8(
+              (e.ads_cs_catalog_opt_out_timestamp = this.$19(
                 t.ads_cs_catalog_opt_out_timestamp,
               )),
-              (e.ads_cs_sitelinks_opt_out_timestamp = this.$9(
-                t.ads_cs_sitelinks_opt_out_timestamp,
+              (e.ads_cs_sitelinks_opt_out_timestamp = this.$15(
+                n,
+                this.$20(t.ads_cs_sitelinks_opt_out_timestamp),
               )),
-              (e.ads_destination_optimization_opt_out_timestamp = this.$8(
+              (e.ads_cs_ugc_opt_out_timestamp = this.$20(
+                t.ads_cs_ugc_opt_out_timestamp,
+              )),
+              (e.ads_destination_optimization_opt_out_timestamp = this.$19(
                 t.ads_destination_optimization_opt_out_timestamp,
               )),
-              (e.adaptive_geo_excl_banner_seen_ts = this.$8(
+              (e.adaptive_geo_excl_banner_seen_ts = this.$19(
                 t.adaptive_geo_excl_banner_seen_ts,
               )),
-              (e.ads_cs_dynamic_se_opt_out_timestamp = this.$10(
+              (e.ads_cs_dynamic_se_opt_out_timestamp = this.$21(
                 t.ads_cs_dynamic_se_opt_out_timestamp,
               )),
               (e.total_coupon_upsell_dismissals =
@@ -1052,17 +1256,17 @@ __d(
             r("AdsUserSettingsUpdateDataAction").dispatch(
               { userSettingsID: n, settings: o },
               {
-                line: "1939",
+                line: "2259",
                 module: "AdsUserSettingsDataManager.js",
                 moduleID: i.id,
               },
             );
           }),
-          e
+          t
         );
       })(),
-      s = new e();
-    l.default = s;
+      d = new c();
+    l.default = d;
   },
   98,
 );

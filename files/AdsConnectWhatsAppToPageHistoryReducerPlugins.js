@@ -2,6 +2,7 @@ __d(
   "AdsConnectWhatsAppToPageHistoryReducerPlugins",
   [
     "AdsConnectWhatsAppToPageHistory",
+    "AdsReadonlyRecordUtils",
     "AdsWhatsAppVerificationUtils",
     "FBLogger",
   ],
@@ -9,23 +10,23 @@ __d(
     "use strict";
     function e(e, t) {
       return t === "ENTER_WHATSAPP_NUMBER"
-        ? new (r("AdsConnectWhatsAppToPageHistory"))()
+        ? o(
+            "AdsConnectWhatsAppToPageHistory",
+          ).makeAdsConnectWhatsAppToPageHistory()
         : t !== e.current
-          ? e
-              .update("previous", function (t) {
-                return t.push(e.current);
-              })
-              .set("current", t)
+          ? o("AdsReadonlyRecordUtils").updateReadonly(e, {
+              previous: e.previous.push(e.current),
+              current: t,
+            })
           : e;
     }
     function s(e) {
-      if (e.get("current") !== "ENTER_WHATSAPP_NUMBER") {
-        var t = e.get("previous").last();
-        return e
-          .update("previous", function (e) {
-            return e.pop();
-          })
-          .set("current", t);
+      if (e.current !== "ENTER_WHATSAPP_NUMBER") {
+        var t = e.previous.last();
+        return o("AdsReadonlyRecordUtils").updateReadonly(e, {
+          previous: e.previous.pop(),
+          current: t,
+        });
       }
       return e;
     }

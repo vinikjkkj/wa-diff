@@ -4,32 +4,34 @@ __d(
     "AdsInterfacesSessionConfig",
     "WaitTimeReliabilityTypedLogger",
     "WebStorage",
+    "performanceAbsoluteNow",
     "requireWeak",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s = null;
+      s,
+      u = null;
     r("requireWeak")("AdsAccountStore", function (e) {
-      s = e;
+      u = e;
     });
-    function u() {
+    function c() {
       return !!(e || (e = r("WebStorage"))).getLocalStorage();
     }
-    function c(e, t, n, o) {
+    function d(e, t, n, o) {
       new (r("WaitTimeReliabilityTypedLogger"))()
         .setEventName(e)
         .setTraceID(t)
         .setSessionID(r("AdsInterfacesSessionConfig").sessionID)
-        .setAdAccountID(s && s.getSelectedAccountID())
-        .setClientTime(Date.now())
-        .setIsLocalStorageAvailable(u())
+        .setAdAccountID(u && u.getSelectedAccountID())
+        .setClientTime((s || (s = r("performanceAbsoluteNow")))())
+        .setIsLocalStorageAvailable(c())
         .setIsUsingBanzaiStream(!1)
         .setPointCount(n)
         .setLoadingMarkerCount(o)
         .log();
     }
-    l.log = c;
+    l.log = d;
   },
   98,
 );

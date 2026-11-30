@@ -43,10 +43,16 @@ __d(
             );
           }),
           (o.get = function (t) {
-            return this.getAll([t]).get(t);
+            var e;
+            return (e = this.getAll([t]).get(t)) != null
+              ? e
+              : r("AdsCachedLoadState_LEGACY").NOT_LOADED;
           }),
           (o.getCached = function (t) {
-            return this.getAllCached([t]).get(t);
+            var e;
+            return (e = this.getAllCached([t]).get(t)) != null
+              ? e
+              : r("AdsCachedLoadState_LEGACY").NOT_LOADED;
           }),
           (o.getAll = function (t) {
             var e = u(this.$AdsBaseDataStore_LEGACY$p_1, t);

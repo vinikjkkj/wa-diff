@@ -3,10 +3,9 @@ __d(
   ["MainPageUrl"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e) {
+    function e() {
       return (
-        e === void 0 && (e = "debug"),
-        o("MainPageUrl").mainPageUrl.searchParams.get("dmllog") === e
+        o("MainPageUrl").mainPageUrl.searchParams.get("dmllog") === "debug"
       );
     }
     var s = {

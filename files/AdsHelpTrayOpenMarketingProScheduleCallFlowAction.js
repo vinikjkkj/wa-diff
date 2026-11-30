@@ -30,6 +30,13 @@ __d(
         return [];
       },
       "ADS_HELP_TRAY_OPEN_MARKETING_PRO_SCHEDULE_CALL",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

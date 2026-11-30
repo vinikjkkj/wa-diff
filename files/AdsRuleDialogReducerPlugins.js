@@ -37,8 +37,10 @@ __d(
         },
       },
       p = {
-        reduce: function () {
-          return o("AdsRuleFlowTypes").DialogState.CREATING;
+        reduce: function (t) {
+          return t === o("AdsRuleFlowTypes").DialogState.RECOMMENDED_RULES
+            ? t
+            : o("AdsRuleFlowTypes").DialogState.CREATING;
         },
       },
       _ = {
@@ -92,15 +94,19 @@ __d(
         },
       },
       L = {
-        reduce: function () {
-          return o("AdsRuleFlowTypes").DialogState.CLOSED;
+        reduce: function (t) {
+          return t === o("AdsRuleFlowTypes").DialogState.RECOMMENDED_RULES
+            ? t
+            : o("AdsRuleFlowTypes").DialogState.CLOSED;
         },
       },
       E = {
         reduce: function (t) {
-          return t === o("AdsRuleFlowTypes").DialogState.CLOSED
-            ? o("AdsRuleFlowTypes").DialogState.CLOSED
-            : o("AdsRuleFlowTypes").DialogState.CREATE_ERROR;
+          return t === o("AdsRuleFlowTypes").DialogState.RECOMMENDED_RULES
+            ? t
+            : t === o("AdsRuleFlowTypes").DialogState.CLOSED
+              ? o("AdsRuleFlowTypes").DialogState.CLOSED
+              : o("AdsRuleFlowTypes").DialogState.CREATE_ERROR;
         },
       },
       k = {
@@ -140,6 +146,11 @@ __d(
         reduce: function () {
           return o("AdsRuleFlowTypes").DialogState.RULE_TEMPLATES;
         },
+      },
+      P = {
+        reduce: function () {
+          return o("AdsRuleFlowTypes").DialogState.RECOMMENDED_RULES;
+        },
       };
     ((l.AdsRuleDialogEditActionReducerPlugin = e),
       (l.AdsRuleDialogBootloadActionReducerPlugin = s),
@@ -165,7 +176,8 @@ __d(
       (l.AdsRuleRuleEditReducerPlugin = T),
       (l.AdsRuleRuleExecuteLoadReducerPlugin = D),
       (l.AdsRuleRuleExecuteLoadErrorReducerPlugin = x),
-      (l.AdsRuleDialogOpenTemplateListReducerPlugin = $));
+      (l.AdsRuleDialogOpenTemplateListReducerPlugin = $),
+      (l.AdsRuleDialogOpenRecommendedRulesReducerPlugin = P));
   },
   98,
 );

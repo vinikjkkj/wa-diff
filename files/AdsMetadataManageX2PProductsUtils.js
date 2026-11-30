@@ -46,31 +46,30 @@ __d(
         a,
         i,
         l,
-        s,
-        u = t == null ? void 0 : t.id;
-      if (u == null) return null;
-      var c = t == null || (n = t.price) == null ? void 0 : n.amount,
-        d = c != null ? parseFloat(c) : null;
+        s = t == null ? void 0 : t.id;
+      if (s == null) return null;
+      var u = t == null || (n = t.price) == null ? void 0 : n.amount,
+        c = u != null ? parseFloat(u) : null;
       return {
         currency:
           (r = t == null || (o = t.price) == null ? void 0 : o.currency) != null
             ? r
             : e,
-        description: (a = t == null ? void 0 : t.description) != null ? a : "",
+        description: "",
         displayPrice:
-          d != null && Number.isFinite(d)
-            ? ((i = t == null || (l = t.price) == null ? void 0 : l.currency) !=
+          c != null && Number.isFinite(c)
+            ? ((a = t == null || (i = t.price) == null ? void 0 : i.currency) !=
               null
-                ? i
+                ? a
                 : e) +
               " " +
-              d
+              c
             : "",
-        id: u,
+        id: s,
         imageUrl: t == null ? void 0 : t.imageUrl,
-        price: d != null && Number.isFinite(d) ? d : null,
+        price: c != null && Number.isFinite(c) ? c : null,
         retailerID: t == null ? void 0 : t.retailerID,
-        title: (s = t == null ? void 0 : t.title) != null ? s : "",
+        title: (l = t == null ? void 0 : t.title) != null ? l : "",
       };
     }
     ((i.clearManageX2PProductsPendingState = l),

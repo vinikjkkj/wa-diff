@@ -11,6 +11,7 @@ __d(
       NONE: "none",
       RELATED_MEDIA: "related_media",
       SITE_LINKS: "site_links",
+      UGC: "ugc",
     });
     i.default = e;
   },

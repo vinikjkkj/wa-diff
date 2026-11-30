@@ -6,6 +6,7 @@ __d(
     "AdsVideoActions",
     "AdsVideoFetcher",
     "FBLogger",
+    "adsObserveRuntimeType",
     "getErrorSafe",
     "promiseDone",
   ],
@@ -69,22 +70,28 @@ __d(
             );
           }),
           (a.__getMultiple = function (n) {
-            return this.__withBatching(
-              n,
-              o("AdsGraphAPI").get(i.id).objects("video", n),
-            )
-              .get({ fields: e })
-              .catch(function (e) {
-                throw (
-                  r("FBLogger")("video_ads", "get_multiple_failed")
-                    .catching(r("getErrorSafe")(e))
-                    .warn(
-                      "AdsVideoDataManager__getMultiple failed for IDs: %s",
-                      n.join(","),
-                    ),
-                  e
-                );
-              });
+            return (
+              o("adsObserveRuntimeType").adsObserveIDKinds(
+                "any_type:video_data_manager_ids",
+                n,
+              ),
+              this.__withBatching(
+                n,
+                o("AdsGraphAPI").get(i.id).objects("video", n),
+              )
+                .get({ fields: e })
+                .catch(function (e) {
+                  throw (
+                    r("FBLogger")("video_ads", "get_multiple_failed")
+                      .catching(r("getErrorSafe")(e))
+                      .warn(
+                        "AdsVideoDataManager__getMultiple failed for IDs: %s",
+                        n.join(","),
+                      ),
+                    e
+                  );
+                })
+            );
           }),
           (a.__onBatchLoaded = function (t) {
             var e = new Map(),

@@ -21,12 +21,7 @@ __d(
             this.attach());
         }),
         (t.disable = function () {
-          if (this.$2)
-            for (; this.$2.length; ) {
-              var e;
-              (e = this.$2.pop()) == null || e.unsubscribe();
-            }
-          this.detach();
+          (this.$2 && (this.$2.release(), (this.$2 = null)), this.detach());
         }),
         (t.attach = function () {
           var e = this;

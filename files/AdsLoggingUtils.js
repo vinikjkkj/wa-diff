@@ -1,9 +1,10 @@
 __d(
   "AdsLoggingUtils",
-  ["AdsPerfTiming"],
+  ["AdsPerfTiming", "performanceAbsoluteNow"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e, t) {
+    var e;
+    function s(e, t) {
       var n;
       return (
         (e.includes("perf_scenario") &&
@@ -11,19 +12,25 @@ __d(
         ""
       );
     }
-    function s(t, n, r, a, i) {
-      n !== "action_dispatched" &&
-        ((i === !0 ? console.groupCollapsed : console.info)(
-          "LOG [" + (a || "PE") + "]",
+    function u(t, n, a, i, l) {
+      if (n !== "action_dispatched") {
+        var u = l === !0 ? "groupCollapsed" : "info";
+        (console[u](
+          "LOG [" + (i || "PE") + "]",
           "{" + (t || "") + "}",
           n,
-          "@" + (Date.now() - o("AdsPerfTiming").start) / 1e3 + "s",
-          e(n, r),
-          r,
+          "@" +
+            ((e || (e = r("performanceAbsoluteNow")))() -
+              o("AdsPerfTiming").start) /
+              1e3 +
+            "s",
+          s(n, a),
+          a,
         ),
-        i === !0 && (console.trace(), console.groupEnd()));
+          l === !0 && (console.trace(), console.groupEnd()));
+      }
     }
-    ((l.getEventSummary = e), (l.logToConsole = s));
+    ((l.getEventSummary = s), (l.logToConsole = u));
   },
   98,
 );

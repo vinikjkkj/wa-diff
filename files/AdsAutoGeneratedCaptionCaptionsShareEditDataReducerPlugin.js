@@ -11,7 +11,7 @@ __d(
               return e.id !== n.captionID
                 ? e
                 : babelHelpers.extends({}, e, {
-                    review_expire_time: parseInt(n.expireTime, 10),
+                    review_expire_time: parseInt(String(n.expireTime), 10),
                   });
             });
           return t.setIn(["captionDataByVideoID", n.videoID, "captions"], e);

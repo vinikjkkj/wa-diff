@@ -137,8 +137,14 @@ __d(
             var e = r("getByPath")(o, a);
             if (e !== void 0) {
               var i = n.$AdsDraftFragmentValueRecord$p_4(t, JSON.parse(e));
-              return ((i = n.$AdsDraftFragmentValueRecord$p_5(t, i)), i);
+              return (
+                (i = n.$AdsDraftFragmentValueRecord$p_5(t, i)),
+                n.$AdsDraftFragmentValueRecord$p_6(t, i)
+              );
             }
+          }),
+          (n.$AdsDraftFragmentValueRecord$p_6 = function (t, n) {
+            return t === "end_time" && (n === 0 || n === "0") ? null : n;
           }),
           (n.$AdsDraftFragmentValueRecord$p_5 = function (n, r) {
             if (
@@ -174,14 +180,14 @@ __d(
               a == null ||
                 (o = a.geo_locations) == null ||
                 o.electoral_districts.forEach(function (e) {
-                  n.$AdsDraftFragmentValueRecord$p_6(
+                  n.$AdsDraftFragmentValueRecord$p_7(
                     e == null ? void 0 : e.key,
                   ) && (e.deprecation_code = c);
                 }),
               a
             );
           }),
-          (n.$AdsDraftFragmentValueRecord$p_6 = function (t) {
+          (n.$AdsDraftFragmentValueRecord$p_7 = function (t) {
             var e = (t != null ? t : "").split(":");
             return e.length === 2;
           }),
@@ -261,6 +267,7 @@ __d(
         s.CREATIVE.MEDIA_SOURCING_SPEC.path,
         s.CREATIVE.MEDIA_SOURCING_SPEC.RELATED_MEDIA.path,
         s.CREATIVE.ASSET_FEED_SPEC.CALL_ADS_CONFIGURATION.path,
+        s.CREATIVE.ASSET_FEED_SPEC.INSTANT_BOOK_CONFIGURATION.path,
         u.CALLING_SETTINGS.path,
       ]),
       _ = p

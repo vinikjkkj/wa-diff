@@ -20,36 +20,25 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = n("$InternalEnum").Mirrored([
-        "ONE_DAY_VIEW",
-        "ONE_DAY_CLICK",
-        "SEVEN_DAY_CLICK",
-        "TWENTY_EIGHT_DAY_CLICK",
-        "ONE_DAY_CLICK_OR_VIEW",
-        "SEVEN_DAY_CLICK_OR_VIEW",
-        "SEVEN_DAY_CLICK_ONE_DAY_VIEW",
-        "TWENTY_EIGHT_DAY_CLICK_ONE_DAY_VIEW",
-        "SKADNETWORK",
-      ]),
-      s = n("$InternalEnum").Mirrored([
-        "NONE",
-        "ONE_DAY",
-        "SEVEN_DAYS",
-        "FOURTEEN_DAYS",
-        "TWENTY_EIGHT_DAYS",
-      ]);
-    function u(e) {
+      "NONE",
+      "ONE_DAY",
+      "SEVEN_DAYS",
+      "FOURTEEN_DAYS",
+      "TWENTY_EIGHT_DAYS",
+    ]);
+    function s(e) {
       return r("AdsAccountUtils").hasCapability(
         e,
         "CAN_USE_EXTEND_CONVERSION_WINDOW",
       );
     }
-    function c(e, t, n, a, i) {
-      var l = u(e);
+    function u(e, t, n, a, i) {
+      var l = s(e);
       if (!l) return { ctConvWindowDays: null, vtConvWindowDays: null };
-      var s =
+      var u =
           t != null ? o("AdsODAXUtils").maybeTranslateObjective(t, i, n) : t,
         c = r("AdsCampaignConversionWindowPluginResolver").resolve({
-          objective: s,
+          objective: u,
           optimizationGoal: n,
           bidStrategy: a != null ? a : void 0,
           promotedObjectType: i,
@@ -59,137 +48,141 @@ __d(
         p = c.getDefaultEngagedVideoViewWindowForRBA(e);
       return { ctConvWindowDays: d, vtConvWindowDays: m, evcWindowDays: p };
     }
-    function d(e, t, n, r, a, i, l, s, u, c) {
-      var d = o("AdsODAXUtils").maybeTranslateObjective(t, r, n),
-        p = o("AdsRBA28DAttributionWindowDeprecationUtils").getExperimentGroup(
+    function c(e, t, n, r, a, i, l, s, u, c, m) {
+      var p = o("AdsODAXUtils").maybeTranslateObjective(t, r, n),
+        _ = o("AdsRBA28DAttributionWindowDeprecationUtils").getExperimentGroup(
           e,
         );
-      return p === "vt_only"
+      return _ === "vt_only"
         ? {
-            ctConvWindowDays: m(e, d, n, r, a, i, l, s, u, c, t)
+            ctConvWindowDays: d(e, p, n, r, a, i, l, s, u, c, t, m)
               .ctConvWindowDays,
           }
-        : m(e, d, n, r, a, i, l, s, u, c, t);
+        : d(e, p, n, r, a, i, l, s, u, c, t, m);
     }
-    function m(e, t, n, a, i, l, s, u, d, m, p) {
-      var _ = c(e, t, n, i, a),
-        f = _.ctConvWindowDays,
-        g = _.vtConvWindowDays,
-        h = _.evcWindowDays;
-      if (f != null || g != null || h != null)
+    function d(e, t, n, a, i, l, s, c, d, m, p, _) {
+      var f = u(e, t, n, i, a),
+        g = f.ctConvWindowDays,
+        h = f.vtConvWindowDays,
+        y = f.evcWindowDays;
+      if (g != null || h != null || y != null)
         return {
-          ctConvWindowDays: f != null ? f : void 0,
-          vtConvWindowDays: s === !0 ? 0 : g != null ? g : void 0,
-          evcWindowDays: h != null ? h : void 0,
+          ctConvWindowDays: g != null ? g : void 0,
+          vtConvWindowDays: s === !0 ? 0 : h != null ? h : void 0,
+          evcWindowDays: y != null ? y : void 0,
         };
-      var y = r("AdsCampaignOptimizationPluginResolver").resolve({
+      var C = r("AdsCampaignOptimizationPluginResolver").resolve({
           objective: t,
           promotedObjectType: a,
           destinationType: l,
         }),
-        C = e != null;
-      if (!C) {
-        var b = o(
+        b = e != null;
+      if (!b) {
+        var v = o(
           "AdsDeliveryAttributionUtils",
-        ).getDefaultAttributionSpecForCampaignFromAccount(e, y, n);
-        if (b) {
-          var v, S;
+        ).getDefaultAttributionSpecForCampaignFromAccount(e, C, n);
+        if (v) {
+          var S, R;
           return {
-            ctConvWindowDays: (v = b.ctAttrWindowDays) != null ? v : void 0,
+            ctConvWindowDays: (S = v.ctAttrWindowDays) != null ? S : void 0,
             vtConvWindowDays:
-              s === !0 ? 0 : (S = b.vtAttrWindowDays) != null ? S : void 0,
+              s === !0 ? 0 : (R = v.vtAttrWindowDays) != null ? R : void 0,
           };
         }
       }
-      var R = o(
+      var L = o(
         "AdsEventsManagerSequencedConversionsCreationEligibilityUtils",
-      ).isSetupEligibleForSequencedEventCreation(p, a, n);
+      ).isSetupEligibleForSequencedEventCreation({
+        campaignObjective: p,
+        conversionLocation: a,
+        performanceGoal: n,
+      });
       if (
         (d ===
           r("AdCampaignConversionMultiEventProducts")
             .BANKING_AND_CREDIT_CARDS ||
           m === !0) &&
-        R !== r("AdCampaignLJORollout").NO_ACCESS
+        L !== r("AdCampaignLJORollout").NO_ACCESS
       )
         return { ctConvWindowDays: 7, vtConvWindowDays: 0, evcWindowDays: 0 };
-      var L = y.getDefaultConversionWindowLength(n, e || void 0),
-        E = y.getDefaultViewConversionWindowLength(n, e || void 0, u),
-        k = y.getDefaultEngagedVideoViewWindowLength(n, e || void 0, u, l);
+      var E = C.getDefaultConversionWindowLength(n, e || void 0, _),
+        k = C.getDefaultViewConversionWindowLength(n, e || void 0, c),
+        I = C.getDefaultEngagedVideoViewWindowLength(n, e || void 0, c, l);
       return {
-        ctConvWindowDays: L,
-        vtConvWindowDays: s === !0 ? 0 : E != null ? E : void 0,
+        ctConvWindowDays: E,
+        vtConvWindowDays: s === !0 ? 0 : k != null ? k : void 0,
         evcWindowDays:
-          k != null &&
+          I != null &&
           (a === r("AdsPromotedObjectTypes").PIXEL ||
             a === r("AdsPromotedObjectTypes").MOBILE_APP ||
             a === r("AdsPromotedObjectTypes").PRODUCT_SET ||
             a === r("AdsPromotedObjectTypes").WEB_AND_APP)
-            ? k
+            ? I
             : void 0,
       };
     }
-    function p(e, t) {
+    function m(e, t) {
       var n =
           t != null
             ? t
             : o("AdsOptimizationUtils").getDefaultAttributionWindowDays(),
         a = e.attribution_spec;
       return r("AdsCampaignRecordAccessors").attribution_spec.set(
-        g(a ? a.toJS() : [], r("AccountAttributionEvent").CLICK_THROUGH, n),
+        f(a ? a.toJS() : [], r("AccountAttributionEvent").CLICK_THROUGH, n),
         e,
       );
+    }
+    function p(e, t) {
+      var n = e.attribution_spec;
+      return t != null
+        ? r("AdsCampaignRecordAccessors").attribution_spec.set(
+            f(n ? n.toJS() : [], r("AccountAttributionEvent").VIEW_THROUGH, t),
+            e,
+          )
+        : n != null && g(n.toJS())
+          ? r("AdsCampaignRecordAccessors").attribution_spec.set(
+              f(n.toJS(), r("AccountAttributionEvent").VIEW_THROUGH, 0),
+              e,
+            )
+          : e;
     }
     function _(e, t) {
       var n = e.attribution_spec;
       return t != null
         ? r("AdsCampaignRecordAccessors").attribution_spec.set(
-            g(n ? n.toJS() : [], r("AccountAttributionEvent").VIEW_THROUGH, t),
-            e,
-          )
-        : n != null && h(n.toJS())
-          ? r("AdsCampaignRecordAccessors").attribution_spec.set(
-              g(n.toJS(), r("AccountAttributionEvent").VIEW_THROUGH, 0),
-              e,
-            )
-          : e;
-    }
-    function f(e, t) {
-      var n = e.attribution_spec;
-      return t != null
-        ? r("AdsCampaignRecordAccessors").attribution_spec.set(
-            g(
+            f(
               n ? n.toJS() : [],
               r("AccountAttributionEvent").ENGAGED_VIDEO_VIEW,
               t,
             ),
             e,
           )
-        : n != null && h(n.toJS())
+        : n != null && g(n.toJS())
           ? r("AdsCampaignRecordAccessors").attribution_spec.set(
-              g(n.toJS(), r("AccountAttributionEvent").ENGAGED_VIDEO_VIEW, 0),
+              f(n.toJS(), r("AccountAttributionEvent").ENGAGED_VIDEO_VIEW, 0),
               e,
             )
           : e;
     }
-    function g(e, t, n) {
+    function f(e, t, n) {
       switch (t) {
         case r("AccountAttributionEvent").CLICK_THROUGH:
-          return r("immutable").fromJS(y(e, n));
+          return r("immutable").fromJS(h(e, n));
         case r("AccountAttributionEvent").VIEW_THROUGH:
-          return r("immutable").fromJS(C(e, n));
+          return r("immutable").fromJS(y(e, n));
         case r("AccountAttributionEvent").ENGAGED_VIDEO_VIEW:
-          return r("immutable").fromJS(b(e, n));
+          return r("immutable").fromJS(C(e, n));
         default:
           return r("immutable").fromJS();
       }
     }
-    function h(e) {
+    function g(e) {
       var t = e.filter(function (e) {
         return e.event_type === r("AccountAttributionEvent").VIEW_THROUGH;
       });
       return t.length > 0 ? t[0].window_days : null;
     }
-    function y(e, t) {
+    function h(e, t) {
       var n = {
         event_type: r("AccountAttributionEvent").CLICK_THROUGH,
         window_days: t,
@@ -200,7 +193,7 @@ __d(
         })
         .concat([n]);
     }
-    function C(e, t) {
+    function y(e, t) {
       if (t == null)
         return e.filter(function (e) {
           return e.event_type !== r("AccountAttributionEvent").VIEW_THROUGH;
@@ -215,7 +208,7 @@ __d(
         })
         .concat([n]);
     }
-    function b(e, t) {
+    function C(e, t) {
       if (t == null)
         return e.filter(function (e) {
           return (
@@ -234,20 +227,15 @@ __d(
         })
         .concat([n]);
     }
-    ((l.DropdownOptionType = e),
-      (l.AttributionWindowDropdownOptionType = s),
-      (l.canUseRBAPhase1 = u),
-      (l.getDefaultConversionWindowExtended = c),
-      (l.getDefaultConversionWindowMaybeExtended = d),
-      (l.getDefaultConversionWindowMaybeExtendedPreExperiment = m),
-      (l.setDefaultClickConversionWindow = p),
-      (l.setDefaultViewConversionWindow = _),
-      (l.setDefaultEngagedViewConversionWindow = f),
-      (l.updateSingleAttrWindow = g),
-      (l.getViewAttrWindowFromAttrSpec = h),
-      (l.updateClickThroughAttributionWindow = y),
-      (l.updateViewThroughAttributionWindow = C),
-      (l.updateEngagedViewThroughAttributionWindow = b));
+    ((l.AttributionWindowDropdownOptionType = e),
+      (l.canUseRBAPhase1 = s),
+      (l.getDefaultConversionWindowExtended = u),
+      (l.getDefaultConversionWindowMaybeExtended = c),
+      (l.getDefaultConversionWindowMaybeExtendedPreExperiment = d),
+      (l.setDefaultClickConversionWindow = m),
+      (l.setDefaultViewConversionWindow = p),
+      (l.setDefaultEngagedViewConversionWindow = _),
+      (l.updateSingleAttrWindow = f));
   },
   98,
 );

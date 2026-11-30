@@ -6,7 +6,6 @@ __d(
     "AdsObjectTypeUtils",
     "AdsPECrepeEditorStructureTypes",
     "AdsSelectionLevelSelectors",
-    "AdsUEditorPreflightRecommendationHubLargeCampaignChannelGatingUtils",
     "AdsUEditorPreflightRecommendationHubMaxAdObjectSize",
     "AdsUEditorSelectors",
     "adsCreateSelector",
@@ -116,45 +115,15 @@ __d(
         { activeCampaigns: o, activeAdgroups: a }
       );
     }
-    function y(e, t, n) {
-      n === void 0 && (n = !1);
-      var r = e + t;
-      if (
-        r <=
+    function y(e, t) {
+      return (
+        e + t >
         o("AdsUEditorPreflightRecommendationHubMaxAdObjectSize")
           .MAX_AD_OBJECT_SIZE
-      )
-        return !1;
-      var a =
-          n &&
-          o(
-            "AdsUEditorPreflightRecommendationHubLargeCampaignChannelGatingUtils",
-          ).isPassingAdsPFRLCCFullyOptimizedQE(!0)
-            ? o("AdsUEditorPreflightRecommendationHubMaxAdObjectSize")
-                .MAX_AD_OBJECT_SIZE_FOR_LARGE_CAMPAIGN
-            : o("AdsUEditorPreflightRecommendationHubMaxAdObjectSize")
-                .MAX_AD_OBJECT_SIZE,
-        i =
-          r >
-            o("AdsUEditorPreflightRecommendationHubMaxAdObjectSize")
-              .MAX_AD_OBJECT_SIZE &&
-          r <=
-            o("AdsUEditorPreflightRecommendationHubMaxAdObjectSize")
-              .MAX_AD_OBJECT_SIZE_FOR_LARGE_CAMPAIGN;
-      return (
-        i &&
-          n &&
-          o(
-            "AdsUEditorPreflightRecommendationHubLargeCampaignChannelGatingUtils",
-          ).isPassingAdsPFRLCCFullyOptimizedQE(),
-        r > a
       );
     }
-    function C(e, t, n, o) {
-      return (
-        o === void 0 && (o = !1),
-        e && !y(t.length, n.length, o) && r("gkx")("16728")
-      );
+    function C(e, t, n) {
+      return e && !y(t.length, n.length) && r("gkx")("16728");
     }
     function b(e, t, n, o, a) {
       var i = e,
@@ -232,7 +201,7 @@ __d(
         T = r("computeIsInEditing")(n),
         D = (m = C == null ? void 0 : C.length) != null ? m : 0,
         x = R.length,
-        $ = y(D, x, T),
+        $ = y(D, x),
         P = b(C, R, k, E, $),
         N = P.hasExceededMaxAdObjectSize,
         M = P.selectedAdgroups,

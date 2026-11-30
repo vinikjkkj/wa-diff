@@ -38,8 +38,6 @@ __d(
         );
       };
     ((l.getIDs = e),
-      (l.getIDsSet = s),
-      (l.getResultsTypeIDsSet = u),
       (l.isValid = c),
       (l.getActionTypes = d),
       (l.isResultsType = m),

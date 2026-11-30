@@ -6,7 +6,7 @@ __d(
     var e = {
       argumentDefinitions: [],
       kind: "Fragment",
-      metadata: { vultureHash: "tjinqt25P-YkM19DH7kAWajiXUg=" },
+      metadata: null,
       name: "XFBApiAdCreativeCustomOverlayImageSpecCustomOverlaySpecificationResolver",
       selections: [
         {

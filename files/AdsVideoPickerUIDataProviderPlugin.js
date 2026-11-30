@@ -10,6 +10,9 @@ __d(
           recentUploadedVideoThumbnailURL: null,
           selectedTab: r("AdsVideoSelectionHeaderTabTypes").ACCOUNT,
           shouldOpenPicker: !1,
+          uploadingVideoFileName: null,
+          uploadingVideoID: null,
+          uploadingVideoUploaderKey: null,
         },
       },
       s = e;

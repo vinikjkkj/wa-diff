@@ -1,9 +1,8 @@
 __d(
   "LayerFormHooks",
   ["Event"],
-  function (t, n, r, o, a, i) {
+  function (t, n, r, o, a, i, l) {
     var e = (function () {
-      "use strict";
       function e(e) {
         ((this.$2 = null), (this.$1 = e));
       }
@@ -12,9 +11,9 @@ __d(
         (t.enable = function () {
           var e = this.$1.getRoot();
           this.$2 = [
-            n("Event").listen(e, "submit", this.$3.bind(this)),
-            n("Event").listen(e, "success", this.$4.bind(this)),
-            n("Event").listen(e, "error", this.$5.bind(this)),
+            r("Event").listen(e, "submit", this.$3.bind(this)),
+            r("Event").listen(e, "success", this.$4.bind(this)),
+            r("Event").listen(e, "error", this.$5.bind(this)),
           ];
         }),
         (t.disable = function () {
@@ -36,7 +35,7 @@ __d(
         e
       );
     })();
-    a.exports = e;
+    l.default = e;
   },
-  null,
+  98,
 );

@@ -1,17 +1,14 @@
 __d(
   "adsPETimeRangeSelector",
   [
-    "invariant",
     "AdsAccountStore",
-    "AdsInsightsTimeRange",
     "AdsPEStatRangeUIStoreSelectors",
-    "LocalDateInterval",
     "adsCreateSelector",
+    "adsPETimeRangeSelectorUtils",
     "isFalsey",
-    "isTruthy",
     "shallowEqual",
   ],
-  function (t, n, r, o, a, i, l, s) {
+  function (t, n, r, o, a, i, l) {
     "use strict";
     var e = r("adsCreateSelector")(
         [
@@ -34,25 +31,17 @@ __d(
         },
         { equal: r("shallowEqual"), name: i.id + ".dataSelector" },
       ),
-      u = r("adsCreateSelector")(
+      s = r("adsCreateSelector")(
         [e],
         function (t) {
           var e = t.rangeType,
-            n = t.statRange,
-            o;
-          if (r("isFalsey")(e) && n) {
-            var a = r("LocalDateInterval").fromStrings(n.start, n.end);
-            o = r("AdsInsightsTimeRange").interval(a);
-          } else
-            r("isTruthy")(e)
-              ? (o = r("AdsInsightsTimeRange").preset(e))
-              : s(0, 3880);
-          return o;
+            n = t.statRange;
+          return o("adsPETimeRangeSelectorUtils").adsPETimeRange(e, n);
         },
         { name: i.id + ".adsPETimeRangeSelector" },
       ),
-      c = u;
-    l.default = c;
+      u = s;
+    l.default = u;
   },
   98,
 );

@@ -319,8 +319,21 @@ __d(
         (e[s.AM_AUDIENCE_CONTROL_LOAD_MODAL] = {
           interaction: "am.audience_control.load_modal",
         }),
+        (e[s.AM_PARTNERSHIP_ADS_ORGANIC_LOAD_PLACEMENTS_MODAL] = {
+          interaction: "am.partnership_ads_organic.load_placements_modal",
+        }),
+        (e[s.AM_EDIT_ADS_SELECT_DYNAMIC_LIST_BOTTOM_SHEET] = {
+          interaction: "am.edit_ads.select_dynamic_list_bottom_sheet",
+        }),
+        (e[s.AM_ADVANCED_PREVIEW_LOAD] = {
+          interaction: "am.advanced_preview.load",
+        }),
         (e[s.AM_CRM_PARTNER_LOAD_MODAL] = {
           interaction: "am.crm_partner.load_modal",
+        }),
+        (e[s.ADS_MANAGER_ADS_CREATION_CPAS_INSTANT_ONBOARDING_MODEL_START] = {
+          interaction:
+            "ads_manager.ads_creation.cpas_instant_onboarding_model_start",
         }),
         (e[s.AM_ADVERTISING_SETTINGS_INITIAL_LOAD] = {
           interaction: "am.advertising_settings.initial_load",

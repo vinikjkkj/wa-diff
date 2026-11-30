@@ -8,11 +8,15 @@ __d(
     "AdsDayPartingInterval",
     "AdsOptimizationStrings",
     "AdsPageStore",
+    "AdsUEditorCTXBusinessHourDaypartingUtilsQuery.graphql",
+    "AdsUEditorCTXBusinessHourDaypartingUtils_page.graphql",
     "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
     "AdsUEditorCampaignDeliveryChangeCampaignScheduleAction",
     "AdsUEditorCampaignGroupToggleDayPartingAction",
     "AdsUEditorHostIDs",
     "DayPartingUtils",
+    "Promise",
+    "RelayHooks",
     "adsCampaignGetBudgetMode",
     "gkx",
     "immutable",
@@ -24,7 +28,10 @@ __d(
       u,
       c,
       d,
-      m = [
+      m,
+      p,
+      _,
+      f = [
         "sun_1_open",
         "mon_1_open",
         "tue_1_open",
@@ -33,7 +40,7 @@ __d(
         "fri_1_open",
         "sat_1_open",
       ],
-      p = [
+      g = [
         "sun_1_close",
         "mon_1_close",
         "tue_1_close",
@@ -42,7 +49,7 @@ __d(
         "fri_1_close",
         "sat_1_close",
       ],
-      _ = [
+      h = [
         "sun_2_close",
         "mon_2_close",
         "tue_2_close",
@@ -51,65 +58,39 @@ __d(
         "fri_2_close",
         "sat_2_close",
       ],
-      f = 8 * o("DayPartingUtils").MINUTES_IN_HOUR,
-      g = 21 * o("DayPartingUtils").MINUTES_IN_HOUR,
-      h = 22 * o("DayPartingUtils").MINUTES_IN_HOUR,
-      y = 4,
-      C = [
-        ((e = {}),
-        (e[(d = o("AdsApiScheduleObjectFields")).START_MINUTE] = f),
-        (e[d.END_MINUTE] = h),
-        (e[d.DAYS] = [0, 6]),
-        (e[d.TIMEZONE_TYPE] = "ADVERTISER"),
-        e),
-        ((u = {}),
-        (u[d.START_MINUTE] = f),
-        (u[d.END_MINUTE] = g),
-        (u[d.DAYS] = [1, 2, 3, 4, 5]),
-        (u[d.TIMEZONE_TYPE] = "ADVERTISER"),
-        u),
-      ],
-      b = [
+      y = 8 * o("DayPartingUtils").MINUTES_IN_HOUR,
+      C = 21 * o("DayPartingUtils").MINUTES_IN_HOUR,
+      b = 22 * o("DayPartingUtils").MINUTES_IN_HOUR,
+      v = 4,
+      S = [
         ((c = {}),
-        (c[d.START_MINUTE] = f),
-        (c[d.END_MINUTE] = g),
-        (c[d.DAYS] = [0, 1, 2, 3, 4, 5, 6]),
-        (c[d.TIMEZONE_TYPE] = "ADVERTISER"),
+        (c[(_ = o("AdsApiScheduleObjectFields")).START_MINUTE] = y),
+        (c[_.END_MINUTE] = b),
+        (c[_.DAYS] = [0, 6]),
+        (c[_.TIMEZONE_TYPE] = "ADVERTISER"),
         c),
+        ((d = {}),
+        (d[_.START_MINUTE] = y),
+        (d[_.END_MINUTE] = C),
+        (d[_.DAYS] = [1, 2, 3, 4, 5]),
+        (d[_.TIMEZONE_TYPE] = "ADVERTISER"),
+        d),
       ],
-      v = s._(/*BTDS*/ "{daypart label} is on by default", [
+      R = [
+        ((m = {}),
+        (m[_.START_MINUTE] = y),
+        (m[_.END_MINUTE] = C),
+        (m[_.DAYS] = [0, 1, 2, 3, 4, 5, 6]),
+        (m[_.TIMEZONE_TYPE] = "ADVERTISER"),
+        m),
+      ],
+      L = s._(/*BTDS*/ "", [
         s._param(
           "daypart label",
           o("AdsOptimizationStrings").getDayPartingLabel(),
         ),
       ]),
-      S = s._(
-        /*BTDS*/ "People will only see your ads during these suggested business hours.",
-      );
-    function R() {
-      var e = r("gkx")("17449"),
-        t = r("qex")._("4951");
-      return e && t === !0;
-    }
-    function L() {
-      var e = r("qex")._("3965");
-      return e === !0;
-    }
-    function E() {
-      return R()
-        ? "test:ctx_business_hour_dayparting.enable_fallback_hours"
-        : o(
-              "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
-            ).enableCTXAMBusinessHourDaypartingPipelineEligibleDefaulting(!1)
-          ? "test:ctx_business_hour_dayparting_defaulting.pipeline_eligible"
-          : o(
-                "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
-              ).enableCTXAMBusinessHourDaypartingVerticalDefaulting(!1)
-            ? "test:ctx_business_hour_dayparting_defaulting.enabled"
-            : L()
-              ? "test:ctx_business_hour_dayparting.enable_organic_hours"
-              : "null";
-    }
+      E = s._(/*BTDS*/ "");
     function k(e) {
       var t;
       return (
@@ -123,7 +104,7 @@ __d(
           "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
         ).eligibleForCTXAMBusinessHourDaypartingForL2(t, !n, a, l, s, u)
       ) {
-        var d = T(s, !0);
+        var d = T(s, "setCTXBusinessHourAdScheduleForL2SpecifiedHours");
         d != null &&
           (c != null &&
             c.length > 0 &&
@@ -135,7 +116,7 @@ __d(
                 useDayParting: !0,
               },
               {
-                line: "209",
+                line: "174",
                 module: "AdsUEditorCTXBusinessHourDaypartingUtils.js",
                 moduleID: i.id,
               },
@@ -148,7 +129,7 @@ __d(
               pacingType: ["day_parting"],
             },
             {
-              line: "216",
+              line: "181",
               module: "AdsUEditorCTXBusinessHourDaypartingUtils.js",
               moduleID: i.id,
             },
@@ -159,30 +140,36 @@ __d(
       var n = A(e),
         r = o(
           "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
-        ).enableCTXAMBusinessHourDaypartingPipelineEligibleDefaulting(t);
-      if (n == null) return r ? b : null;
+        ).enableCTXAMBusinessHourDaypartingPipelineEligibleDefaulting(!0, t);
+      if (
+        n == null &&
+        !o(
+          "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+        ).isInCTXAMBusinessHourDaypartingDefaultingSegments()
+      )
+        return r ? R : null;
       var a = o(
         "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
-      ).enableCTXAMBusinessHourDaypartingVerticalDefaulting(t);
-      return r || a ? n : null;
+      ).enableCTXAMBusinessHourDaypartingVerticalDefaulting(!0, t);
+      return r || a ? (n != null ? n : R) : null;
     }
-    function D(e, t, n) {
-      var a,
-        i = new Map(
+    function D(e, t) {
+      var n,
+        a = new Map(
           e.map(function (e) {
             return [e.campaign.id, e];
           }),
         ),
-        l = t.flatMap(function (e) {
-          var t = i.get(e);
+        i = t.flatMap(function (e) {
+          var t = a.get(e);
           return t == null ? [] : [t];
         });
-      if (l.length === 0 || l.length !== t.length) return null;
-      var s = l[0].campaign,
-        u = (a = s.promoted_object) == null ? void 0 : a.page_id,
-        c = s.pacing_type;
+      if (i.length === 0 || i.length !== t.length) return null;
+      var l = i[0].campaign,
+        s = (n = l.promoted_object) == null ? void 0 : n.page_id,
+        u = l.pacing_type;
       if (
-        l.some(function (e) {
+        i.some(function (e) {
           var t,
             n,
             a = e.campaign,
@@ -191,17 +178,17 @@ __d(
               a.daily_budget,
               a.lifetime_budget,
             ),
-            s = i.budget_strategy === "CAMPAIGN_FLEX_BUDGET";
+            c = i.budget_strategy === "CAMPAIGN_FLEX_BUDGET";
           return (
             l == null ||
             (a.adset_schedule != null && a.adset_schedule.size > 0) ||
-            !r("immutable").is(a.pacing_type, c) ||
-            ((t = a.promoted_object) == null ? void 0 : t.page_id) !== u ||
+            !r("immutable").is(a.pacing_type, u) ||
+            ((t = a.promoted_object) == null ? void 0 : t.page_id) !== s ||
             !o(
               "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
             ).eligibleForCTXAMBusinessHourDaypartingForL2(
               i.objective,
-              !s && o("AdsAPICampaignGroupRecordUtils").hasBudget_LEGACY(i),
+              !c && o("AdsAPICampaignGroupRecordUtils").hasBudget_LEGACY(i),
               l,
               o("AdsAPICampaignRecordUtils").getDestinationType(a),
               (n = a.promoted_object) == null ? void 0 : n.page_id,
@@ -211,15 +198,15 @@ __d(
         })
       )
         return null;
-      var d = T(u, n);
-      return d == null
+      var c = T(s, "getCTXBusinessHourCreationDefault");
+      return c == null
         ? null
         : {
-            adsetSchedule: d,
+            adsetSchedule: c,
             campaignIDs: Array.from(t),
             campaignGroupIDs: Array.from(
               new Set(
-                l.flatMap(function (e) {
+                i.flatMap(function (e) {
                   var t = e.campaignGroup;
                   return t.budget_strategy === "CAMPAIGN_FLEX_BUDGET"
                     ? [t.id]
@@ -238,38 +225,38 @@ __d(
           {
             campaignIDs: e,
             hostID: r("AdsUEditorHostIDs").EDITING,
-            adsetSchedule: C,
+            adsetSchedule: S,
             pacingType: ["day_parting"],
           },
           {
-            line: "347",
+            line: "317",
             module: "AdsUEditorCTXBusinessHourDaypartingUtils.js",
             moduleID: i.id,
           },
         );
     }
-    function $(e, t, n, a, l, s, u, c, d) {
+    function $(e, t, n, a, l, s, u, c) {
       if (
         o(
           "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
-        ).eligibleForCTXAMBusinessHourDaypartingForL2(t, !n, a, l, s, d)
+        ).eligibleForCTXAMBusinessHourDaypartingForL2(t, !n, a, l, s, c)
       ) {
-        var m = u != null && u.length > 0 ? u : A(s);
-        m != null &&
-          m.length > 0 &&
+        var d = A(s);
+        d != null &&
+          d.length > 0 &&
           o(
             "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
           ).enableCTXAMBusinessHourDaypartingOrganicHours(!0) &&
-          (c != null &&
+          (u != null &&
             r("AdsUEditorCampaignGroupToggleDayPartingAction").dispatch(
               {
-                campaignGroupIDs: c,
+                campaignGroupIDs: u,
                 campaignIDs: e,
                 hostID: r("AdsUEditorHostIDs").EDITING,
                 useDayParting: !0,
               },
               {
-                line: "391",
+                line: "357",
                 module: "AdsUEditorCTXBusinessHourDaypartingUtils.js",
                 moduleID: i.id,
               },
@@ -278,11 +265,11 @@ __d(
             {
               campaignIDs: e,
               hostID: r("AdsUEditorHostIDs").EDITING,
-              adsetSchedule: m,
+              adsetSchedule: d,
               pacingType: ["day_parting"],
             },
             {
-              line: "398",
+              line: "364",
               module: "AdsUEditorCTXBusinessHourDaypartingUtils.js",
               moduleID: i.id,
             },
@@ -300,9 +287,9 @@ __d(
       return u == null || u.length === 0 || i == null ? !1 : j(u, i);
     }
     function N(e, t) {
-      var n = m[e],
-        r = p[e],
-        o = _[e];
+      var n = f[e],
+        r = g[e],
+        o = h[e];
       return W(n, r, o, t);
     }
     function M(e) {
@@ -332,7 +319,7 @@ __d(
         r = n.filter(function (e) {
           return e.length > 0;
         }).length;
-      return r < y ? null : o("DayPartingUtils").mergeDays(n, "ADVERTISER");
+      return r < v ? null : o("DayPartingUtils").mergeDays(n, "ADVERTISER");
     }
     function F(e) {
       if (e == null) return null;
@@ -383,7 +370,7 @@ __d(
           "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
         ).eligibleForCTXAMBusinessHourDaypartingForL2(e, !t, n, r, a, l) &&
         i != null &&
-        j(C, i)
+        j(S, i)
       );
     }
     function G(e, t, n, r, a, i, l) {
@@ -392,7 +379,7 @@ __d(
           "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
         ).eligibleForCTXAMBusinessHourDaypartingForL2(e, !t, n, r, a, l) &&
         i != null &&
-        j(b, i)
+        j(R, i)
       );
     }
     function z(e, t) {
@@ -412,10 +399,252 @@ __d(
             return z(e, t[n]);
           });
     }
-    ((l.CTX_DAILY_PRESET_AD_SCHEDULE = b),
-      (l.AD_SCHEDULING_CTX_BUSINESS_HOUR_DAYPARTING_TITLE = v),
-      (l.AD_SCHEDULING_CTX_BUSINESS_HOUR_DAYPARTING_FALLBACK_HOURS_NOTICE = S),
-      (l.isInCTXBusinessHourDaypartingQEForAdoptionLogging = E),
+    function K() {
+      return r("gkx")("17461");
+    }
+    function Q(e) {
+      if (e == null) return null;
+      var t = w(e),
+        n = t.filter(function (e) {
+          return e.length > 0;
+        }).length;
+      return n < v ? null : o("DayPartingUtils").mergeDays(t, "ADVERTISER");
+    }
+    function X(t) {
+      if (t == null) return null;
+      var r = o("RelayHooks").readInlineData(
+          e !== void 0
+            ? e
+            : (e = n("AdsUEditorCTXBusinessHourDaypartingUtils_page.graphql")),
+          t,
+        ),
+        a = r.ads_hours;
+      return a == null
+        ? null
+        : Q({
+            sun_1_open: a.sun_1_open,
+            sun_1_close: a.sun_1_close,
+            sun_2_close: a.sun_2_close,
+            mon_1_open: a.mon_1_open,
+            mon_1_close: a.mon_1_close,
+            mon_2_close: a.mon_2_close,
+            tue_1_open: a.tue_1_open,
+            tue_1_close: a.tue_1_close,
+            tue_2_close: a.tue_2_close,
+            wed_1_open: a.wed_1_open,
+            wed_1_close: a.wed_1_close,
+            wed_2_close: a.wed_2_close,
+            thu_1_open: a.thu_1_open,
+            thu_1_close: a.thu_1_close,
+            thu_2_close: a.thu_2_close,
+            fri_1_open: a.fri_1_open,
+            fri_1_close: a.fri_1_close,
+            fri_2_close: a.fri_2_close,
+            sat_1_open: a.sat_1_open,
+            sat_1_close: a.sat_1_close,
+            sat_2_close: a.sat_2_close,
+          });
+    }
+    function Y(e, t) {
+      return e == null || t == null
+        ? (p || (p = n("Promise"))).resolve(null)
+        : o("RelayHooks")
+            .fetchQuery(
+              e,
+              u !== void 0
+                ? u
+                : (u = n(
+                    "AdsUEditorCTXBusinessHourDaypartingUtilsQuery.graphql",
+                  )),
+              { page_id: t },
+              { fetchPolicy: "store-or-network" },
+            )
+            .toPromise()
+            .then(
+              function (e) {
+                return X(e == null ? void 0 : e.page);
+              },
+              function () {
+                return null;
+              },
+            );
+    }
+    function J(e, t, n, r, a, i, l, s, u) {
+      if (
+        !o(
+          "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+        ).eligibleForCTXAMBusinessHourDaypartingForL2(e, !t, n, r, a, u)
+      )
+        return !1;
+      var c = l != null && l.length > 0 ? l : s;
+      return c == null || c.length === 0 || i == null ? !1 : j(c, i);
+    }
+    function Z(e, t, n, r, a, i, l, s) {
+      return !o(
+        "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+      ).eligibleForCTXAMBusinessHourDaypartingForL2(e, !t, n, r, a, s) ||
+        l == null ||
+        i == null
+        ? !1
+        : j(l, i);
+    }
+    function ee(e, t, n, a, l, s, u, c, d) {
+      if (
+        o(
+          "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+        ).eligibleForCTXAMBusinessHourDaypartingForL2(t, !n, a, l, s, c)
+      ) {
+        var m = te(u, "setCTXBusinessHourAdScheduleForL2SpecifiedHours");
+        m != null &&
+          (d != null &&
+            d.length > 0 &&
+            r("AdsUEditorCampaignGroupToggleDayPartingAction").dispatch(
+              {
+                campaignGroupIDs: Array.from(d),
+                campaignIDs: e,
+                hostID: r("AdsUEditorHostIDs").EDITING,
+                useDayParting: !0,
+              },
+              {
+                line: "855",
+                module: "AdsUEditorCTXBusinessHourDaypartingUtils.js",
+                moduleID: i.id,
+              },
+            ),
+          r("AdsUEditorCampaignDeliveryChangeCampaignScheduleAction").dispatch(
+            {
+              campaignIDs: e,
+              hostID: r("AdsUEditorHostIDs").EDITING,
+              adsetSchedule: m,
+              pacingType: ["day_parting"],
+            },
+            {
+              line: "862",
+              module: "AdsUEditorCTXBusinessHourDaypartingUtils.js",
+              moduleID: i.id,
+            },
+          ));
+      }
+    }
+    function te(e, t) {
+      var n = o(
+        "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+      ).enableCTXAMBusinessHourDaypartingPipelineEligibleDefaulting(!0, t);
+      if (
+        e == null &&
+        !o(
+          "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+        ).isInCTXAMBusinessHourDaypartingDefaultingSegments()
+      )
+        return n ? R : null;
+      var r = o(
+        "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+      ).enableCTXAMBusinessHourDaypartingVerticalDefaulting(!0, t);
+      return n || r ? (e != null ? e : R) : null;
+    }
+    function ne(e, t, n) {
+      var a,
+        i = new Map(
+          e.map(function (e) {
+            return [e.campaign.id, e];
+          }),
+        ),
+        l = t.flatMap(function (e) {
+          var t = i.get(e);
+          return t == null ? [] : [t];
+        });
+      if (l.length === 0 || l.length !== t.length) return null;
+      var s = l[0].campaign,
+        u = (a = s.promoted_object) == null ? void 0 : a.page_id,
+        c = s.pacing_type;
+      if (
+        l.some(function (e) {
+          var t,
+            n,
+            a = e.campaign,
+            i = e.campaignGroup,
+            l = r("adsCampaignGetBudgetMode")(
+              a.daily_budget,
+              a.lifetime_budget,
+            ),
+            s = i.budget_strategy === "CAMPAIGN_FLEX_BUDGET";
+          return (
+            l == null ||
+            (a.adset_schedule != null && a.adset_schedule.size > 0) ||
+            !r("immutable").is(a.pacing_type, c) ||
+            ((t = a.promoted_object) == null ? void 0 : t.page_id) !== u ||
+            !o(
+              "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+            ).eligibleForCTXAMBusinessHourDaypartingForL2(
+              i.objective,
+              !s && o("AdsAPICampaignGroupRecordUtils").hasBudget_LEGACY(i),
+              l,
+              o("AdsAPICampaignRecordUtils").getDestinationType(a),
+              (n = a.promoted_object) == null ? void 0 : n.page_id,
+              a.optimization_goal,
+            )
+          );
+        })
+      )
+        return null;
+      var d = te(n, "getCTXBusinessHourCreationDefault");
+      return d == null
+        ? null
+        : {
+            adsetSchedule: d,
+            campaignIDs: Array.from(t),
+            campaignGroupIDs: Array.from(
+              new Set(
+                l.flatMap(function (e) {
+                  var t = e.campaignGroup;
+                  return t.budget_strategy === "CAMPAIGN_FLEX_BUDGET"
+                    ? [t.id]
+                    : [];
+                }),
+              ),
+            ),
+          };
+    }
+    function re(e, t, n, a, l, s, u, c, d) {
+      o(
+        "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+      ).eligibleForCTXAMBusinessHourDaypartingForL2(t, !n, a, l, s, d) &&
+        u != null &&
+        u.length > 0 &&
+        o(
+          "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+        ).enableCTXAMBusinessHourDaypartingOrganicHours(!0) &&
+        (c != null &&
+          r("AdsUEditorCampaignGroupToggleDayPartingAction").dispatch(
+            {
+              campaignGroupIDs: c,
+              campaignIDs: e,
+              hostID: r("AdsUEditorHostIDs").EDITING,
+              useDayParting: !0,
+            },
+            {
+              line: "997",
+              module: "AdsUEditorCTXBusinessHourDaypartingUtils.js",
+              moduleID: i.id,
+            },
+          ),
+        r("AdsUEditorCampaignDeliveryChangeCampaignScheduleAction").dispatch(
+          {
+            campaignIDs: e,
+            hostID: r("AdsUEditorHostIDs").EDITING,
+            adsetSchedule: u,
+            pacingType: ["day_parting"],
+          },
+          {
+            line: "1004",
+            module: "AdsUEditorCTXBusinessHourDaypartingUtils.js",
+            moduleID: i.id,
+          },
+        ));
+    }
+    ((l.CTX_DAILY_PRESET_AD_SCHEDULE = R),
+      (l.AD_SCHEDULING_CTX_BUSINESS_HOUR_DAYPARTING_TITLE = L),
+      (l.AD_SCHEDULING_CTX_BUSINESS_HOUR_DAYPARTING_FALLBACK_HOURS_NOTICE = E),
       (l.enableCTXAMBusinessHourDaypartingFallbackHours = k),
       (l.setCTXBusinessHourAdScheduleForL2SpecifiedHours = I),
       (l.getCTXBusinessHourCreationDefault = D),
@@ -427,7 +656,16 @@ __d(
       (l.isDefaultedToCTXBusinessHours = V),
       (l.isDefaultedToCTXFallbackHours = H),
       (l.isDefaultedToCTXDailyPresetSchedule = G),
-      (l.compareDayPartArrays = j));
+      (l.compareDayPartArrays = j),
+      (l.isCTXBusinessHoursRelayE2EEnabled = K),
+      (l.getCTXBusinessHourAdScheduleFromPageHours = Q),
+      (l.getCTXBusinessHourAdScheduleFromPage = X),
+      (l.fetchCTXBusinessHourAdSchedule = Y),
+      (l.isDefaultedToCTXOrganicHoursWithBusinessHours = J),
+      (l.isDefaultedToCTXBusinessHoursWithBusinessHours = Z),
+      (l.setCTXBusinessHourAdScheduleForL2SpecifiedHoursWithBusinessHours = ee),
+      (l.getCTXBusinessHourCreationDefaultWithBusinessHours = ne),
+      (l.setCTXBusinessHourAdScheduleForL2OrganicHoursWithBusinessHours = re));
   },
   226,
 );

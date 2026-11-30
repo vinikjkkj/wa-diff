@@ -6,7 +6,6 @@ __d(
     "AdsDataAtom",
     "FluxStore",
     "LoadObject",
-    "abstractMethod",
     "promiseDone",
   ],
   function (t, n, r, o, a, i, l) {
@@ -47,7 +46,10 @@ __d(
               ? t(this.$AdsBaseBootloadedStore$p_1.getValueEnforcing())
               : (this.$AdsBaseBootloadedStore$p_1.isLoading() ||
                   ((this.$AdsBaseBootloadedStore$p_1 = r("LoadObject").loading({
-                    creatorModuleID: i.id,
+                    creatorModuleID:
+                      i.id +
+                      ":" +
+                      this.$AdsBaseBootloadedStore$p_2.getModuleId(),
                   })),
                   r("promiseDone")(
                     this.$AdsBaseBootloadedStore$p_2.load(),
@@ -76,10 +78,6 @@ __d(
               return;
             }
           }),
-          (a.__reduce = function (t) {
-            var e = t.$AdsBaseBootloadedStore4;
-            r("abstractMethod")("AdsBaseBootloadedStore", "__reduce");
-          }),
           (a.__loadModulePostDispatch = function (n) {
             var t = this;
             this.$AdsBaseBootloadedStore$p_3() ||
@@ -91,7 +89,7 @@ __d(
                       module: n,
                     },
                     {
-                      line: "94",
+                      line: "93",
                       module: "AdsBaseBootloadedStore.js",
                       moduleID: n.id,
                     },

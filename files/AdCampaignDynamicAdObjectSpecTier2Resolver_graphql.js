@@ -6,7 +6,7 @@ __d(
     var e = {
       argumentDefinitions: [],
       kind: "Fragment",
-      metadata: { vultureHash: "uSeaN6zS7sUY55rdMCHfzlbvD9U=" },
+      metadata: null,
       name: "AdCampaignDynamicAdObjectSpecTier2Resolver",
       selections: [
         {

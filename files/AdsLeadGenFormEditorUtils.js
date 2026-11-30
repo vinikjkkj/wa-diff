@@ -92,10 +92,21 @@ __d(
             ).isInOTPL1DefaultingTreatmentWithoutExposure();
       return !!((n && t === !0) || (n && r("gkx")("11928") === !1));
     }
-    function y(e, t) {
+    function y(e) {
+      var t =
+        e === !0
+          ? o(
+              "LeadAdsQualityFeatureGating",
+            ).isInExistingOTPDefaultingTreatmentWithExposure()
+          : o(
+              "LeadAdsQualityFeatureGating",
+            ).isInExistingOTPDefaultingTreatmentWithoutExposure();
+      return t && r("gkx")("11928") === !1;
+    }
+    function C(e, t) {
       return h(e, t);
     }
-    function C(e) {
+    function b(e) {
       var t,
         n,
         r,
@@ -117,7 +128,7 @@ __d(
         l = a > 0 ? 1 : 0;
       return ((l += i > 0 ? 1 : 0), l);
     }
-    function b(e) {
+    function v(e) {
       if (e == null) return !1;
       var t = e.toLowerCase(),
         n = ["e-book", "facebook"];
@@ -135,17 +146,17 @@ __d(
         return t.toLowerCase().includes(e);
       });
     }
-    function v(e) {
+    function S(e) {
       return e === "VIEW_WEBSITE" || e === "BOOK_ON_WEBSITE";
     }
-    function S(e) {
+    function R(e) {
       var t = new Map();
       if ((e == null ? void 0 : e.get("has_conditional_logic")) === !0) {
         var n;
         e == null ||
           (n = e.end_pages) == null ||
           n.thankYouPages.forEach(function (e, n) {
-            if (v(e.button_type)) {
+            if (S(e.button_type)) {
               var r = e.website_url;
               r != null &&
                 o("FormHooksValidators").isNonEmptyString(r) &&
@@ -154,7 +165,7 @@ __d(
           });
       } else {
         var r = e == null ? void 0 : e.get("thank_you_page");
-        if (v(r == null ? void 0 : r.button_type)) {
+        if (S(r == null ? void 0 : r.button_type)) {
           var a = e == null ? void 0 : e.follow_up_action_url;
           a != null &&
             o("FormHooksValidators").isNonEmptyString(a) &&
@@ -163,7 +174,7 @@ __d(
       }
       return t;
     }
-    function R(e, t) {
+    function L(e, t) {
       r("LeadNurturingAmActionFalcoEvent").log(function () {
         var n, r;
         return {
@@ -185,12 +196,13 @@ __d(
       (l.getQuestionsSorteableData = _),
       (l.logToPowerEditor = f),
       (l.phoneOtpEntrypointVariant = g),
-      (l.isEligibleForHighIntentOTPDefaulting = y),
-      (l.numberOfShorrtAnswerQuestionRulesEnabled = C),
-      (l.containsBookingKeywords = b),
-      (l.isWebsiteOrBookCTASelected = v),
-      (l.getWebsiteUrlsFromForm = S),
-      (l.logToLeadNurturingAmAction = R));
+      (l.isEligibleForExistingHighIntentOTPDefaulting = y),
+      (l.isEligibleForHighIntentOTPDefaulting = C),
+      (l.numberOfShorrtAnswerQuestionRulesEnabled = b),
+      (l.containsBookingKeywords = v),
+      (l.isWebsiteOrBookCTASelected = S),
+      (l.getWebsiteUrlsFromForm = R),
+      (l.logToLeadNurturingAmAction = L));
   },
   98,
 );

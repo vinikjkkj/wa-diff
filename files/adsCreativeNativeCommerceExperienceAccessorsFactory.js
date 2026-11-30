@@ -5,6 +5,7 @@ __d(
     "adCreativeAgenticCheckoutAccessorsFactory",
     "adCreativeProductBrowsingAccessorsFactory",
     "adCreativeShopAccessorsFactory",
+    "adCreativeShoppingExperienceAccessorsFactory",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -33,6 +34,15 @@ __d(
               return (n = e(t)) == null ? void 0 : n.shop;
             },
             [].concat(t, ["shop"]),
+          ),
+          shopping_experience: r(
+            "adCreativeShoppingExperienceAccessorsFactory",
+          )(
+            function (t) {
+              var n;
+              return (n = e(t)) == null ? void 0 : n.shopping_experience;
+            },
+            [].concat(t, ["shopping_experience"]),
           ),
         },
       );

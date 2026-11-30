@@ -12,7 +12,6 @@ __d(
     "adsUEditorCrepeEditorStructureDataSelector",
     "adsUEditorSelectedCampaignGroupIDsSelector",
     "gkx",
-    "react-compiler-runtime",
   ],
   function (t, n, r, o, a, i, l) {
     function e(e) {
@@ -145,41 +144,31 @@ __d(
         }
       };
     function m() {
-      var e = o("react-compiler-runtime").c(5),
-        t =
+      var e =
           o(
             "AdsUEditorHooks",
           ).useUEditorCampaignGroupContextWithFallback_ONLY_FOR_CONTEXT_MIGRATION(),
-        n = o(
+        t = o(
           "adsUEditorCrepeEditorStructureDataSelector",
         ).useGetAdsUEditorCrepeEditorStructureDataSelector(),
-        r = o("AdsFluxHooks").useAdsSelector(
+        n = o("AdsFluxHooks").useAdsSelector(
           o("adsUEditorSelectedCampaignGroupIDsSelector")
             .adsUEditorSelectedCampaignGroupIDsSelector,
-          t,
-          t,
+          e,
+          e,
         ),
-        a = o("AdsFluxHooks").useAdsSelector(
+        r = o("AdsFluxHooks").useAdsSelector(
           o("adsMgmtGetChildrenCampaignIDsForCampaignGroupIDsSelector")
             .adsMgmtGetChildrenCampaignIDsForCampaignGroupIDsMapSelector,
         ),
-        i = o("AdsFluxHooks").useAdsSelector(
+        a = o("AdsFluxHooks").useAdsSelector(
           o("adsMgmtGetChildrenAdgroupIDsForCampaignIDsSelector")
             .adsMgmtGetChildrenAdgroupIDsForCampaignIDsMapSelector,
         ),
-        l;
-      if (e[0] !== r || e[1] !== n || e[2] !== i || e[3] !== a) {
-        var s = a(r),
-          u = Array.from(s.keys()),
-          c = i(u);
-        ((l = d(n, r, s, c)),
-          (e[0] = r),
-          (e[1] = n),
-          (e[2] = i),
-          (e[3] = a),
-          (e[4] = l));
-      } else l = e[4];
-      return l;
+        i = r(n),
+        l = Array.from(i.keys()),
+        s = a(l);
+      return d(t, n, i, s);
     }
     ((l.getEditorAppearanceFromEditorSteps = e),
       (l.adsPECrepeEditorStepsSelector = c),

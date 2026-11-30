@@ -7,16 +7,12 @@ __d(
       u,
       c,
       d,
-      m = s._(
-        /*BTDS*/ "This campaign is using an objective that is no longer supported. Edit the objective or create a new campaign to continue.",
-      ),
-      p = s._(
-        /*BTDS*/ "Your selection includes one or more campaigns with an objective that is no longer supported. Edit your selection to continue.",
-      ),
-      _ = s._(
-        /*BTDS*/ "This campaign is using a feature that is no longer supported. Change the optimization for ad delivery or create a new campaign to continue.",
-      ),
-      f = new Set([
+      m = s._(/*BTDS*/ ""),
+      p = s._(/*BTDS*/ ""),
+      _ = s._(/*BTDS*/ ""),
+      f = s._(/*BTDS*/ ""),
+      g = s._(/*BTDS*/ ""),
+      h = new Set([
         (c = r("AdsAPIObjectives")).CANVAS_APP_ENGAGEMENT,
         c.CANVAS_APP_INSTALLS,
         c.LOCAL_AWARENESS,
@@ -25,16 +21,15 @@ __d(
         c.OFFER_CLAIMS,
         c.NONE,
       ]),
-      g = r("immutable").Map(
+      y = new Set([(d = r("AdsAPIOptimizationGoals")).PAGE_LIKES]),
+      C = r("immutable").Map(
         ((e = {}),
-        (e[(d = r("AdsAPIOptimizationGoals")).POST_ENGAGEMENT] = [
-          c.PAGE_LIKES,
-        ]),
+        (e[d.POST_ENGAGEMENT] = [c.PAGE_LIKES]),
         (e[d.IMPRESSIONS] = [c.APP_INSTALLS]),
         (e[d.OFFLINE_CONVERSIONS] = [c.WEBSITE_CONVERSIONS]),
         e),
       ),
-      h = r("immutable").Map(
+      b = r("immutable").Map(
         ((u = {}),
         (u[d.IMPRESSIONS] = [c.PAGE_LIKES]),
         (u[d.REACH] = [c.PRODUCT_CATALOG_SALES]),
@@ -42,21 +37,27 @@ __d(
         (u[d.OFFSITE_CONVERSIONS] = [c.LINK_CLICKS]),
         u),
       );
-    function y(e) {
-      return f.has(e);
+    function v(e) {
+      return h.has(e);
     }
-    function C(e, t) {
+    function S(e) {
+      return y.has(e);
+    }
+    function R(e, t) {
       var n, r;
       return (
-        !!((n = g.get(t)) != null && n.includes(e)) ||
-        !!((r = h.get(t)) != null && r.includes(e))
+        !!((n = C.get(t)) != null && n.includes(e)) ||
+        !!((r = b.get(t)) != null && r.includes(e))
       );
     }
     ((l.BLOCK_DUPLICATE_DEPRECATED_OBJECTIVE_TOOLTIP = m),
       (l.BLOCK_BULK_DUPLICATE_DEPRECATED_OBJECTIVE_TOOLTIP = p),
       (l.BLOCK_DUPLICATE_FOR_BOTTOM_OBJECTIVE_OPTIMIZATION_GOAL_TOOLTIP = _),
-      (l.hasDeprecatedObjective = y),
-      (l.hasDeprecatedOptimizationGoalObjectiveCombo = C));
+      (l.BLOCK_DUPLICATE_FOR_DEPRECATED_OPTIMIZATION_GOAL_TOOLTIP = f),
+      (l.BLOCK_CREATE_FOR_DEPRECATED_OPTIMIZATION_GOAL_TOOLTIP = g),
+      (l.hasDeprecatedObjective = v),
+      (l.hasDeprecatedOptimizationGoal = S),
+      (l.hasDeprecatedOptimizationGoalObjectiveCombo = R));
   },
   226,
 );

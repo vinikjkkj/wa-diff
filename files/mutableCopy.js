@@ -14,11 +14,12 @@ __d(
         var a = Object.getOwnPropertyDescriptor(e, o);
         a != null &&
           ("get" in a || "set" in a
-            ? Object.defineProperty(
-                r,
-                o,
-                babelHelpers.extends({}, a, { configurable: !0 }),
-              )
+            ? Object.defineProperty(r, o, {
+                get: a.get,
+                set: a.set,
+                enumerable: a.enumerable,
+                configurable: !0,
+              })
             : Object.defineProperty(r, o, {
                 value: a.value,
                 enumerable: a.enumerable,

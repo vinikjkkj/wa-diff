@@ -3,6 +3,7 @@ __d(
   [
     "AdsClientAdAssetFeedSpecFields",
     "AdsClientAdsAssetFeedSpecAdditionalDataFields",
+    "observeRuntimeType",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -112,8 +113,12 @@ __d(
       "is_click_to_message",
     ]);
     function d(e) {
-      return r("AdsClientAdsAssetFeedSpecAdditionalDataFields").every(
-        function (t) {
+      return (
+        r("observeRuntimeType")(
+          e,
+          "AdsUEditorAdgroupStaticAdsUsingAFSUtils.checkAdditionalData.additionalData",
+        ),
+        r("AdsClientAdsAssetFeedSpecAdditionalDataFields").every(function (t) {
           var n = e == null ? void 0 : e[t];
           return (t === "reward_info" && t in e) ||
             (t === "app_destination_metadata" && t in e) ||
@@ -129,7 +134,7 @@ __d(
             : n instanceof Array
               ? n.length === 0
               : n == null;
-        },
+        })
       );
     }
     ((l.isAdgroupUsingOnlyAssetFeedForStaticAds = e),

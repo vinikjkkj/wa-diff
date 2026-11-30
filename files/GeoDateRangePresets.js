@@ -8,49 +8,49 @@ __d(
           calculateInterval: function (t) {
             return new (r("LocalDateInterval"))(t, t.addDays(1));
           },
-          text: s._(/*BTDS*/ "Today"),
+          text: s._(/*BTDS*/ ""),
           value: "today",
         },
         YESTERDAY: {
           calculateInterval: function (t) {
             return new (r("LocalDateInterval"))(t.subtractDays(1), t);
           },
-          text: s._(/*BTDS*/ "Yesterday"),
+          text: s._(/*BTDS*/ ""),
           value: "yesterday",
         },
         LAST_7_DAYS: {
           calculateInterval: function (t) {
             return new (r("LocalDateInterval"))(t.subtractDays(7), t);
           },
-          text: s._(/*BTDS*/ "Last 7 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_7_days",
         },
         LAST_14_DAYS: {
           calculateInterval: function (t) {
             return new (r("LocalDateInterval"))(t.subtractDays(14), t);
           },
-          text: s._(/*BTDS*/ "Last 14 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_14_days",
         },
         LAST_28_DAYS: {
           calculateInterval: function (t) {
             return new (r("LocalDateInterval"))(t.subtractDays(28), t);
           },
-          text: s._(/*BTDS*/ "Last 28 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_28_days",
         },
         LAST_30_DAYS: {
           calculateInterval: function (t) {
             return new (r("LocalDateInterval"))(t.subtractDays(30), t);
           },
-          text: s._(/*BTDS*/ "Last 30 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_30_days",
         },
         LAST_90_DAYS: {
           calculateInterval: function (t) {
             return new (r("LocalDateInterval"))(t.subtractDays(90), t);
           },
-          text: s._(/*BTDS*/ "Last 90 days"),
+          text: s._(/*BTDS*/ ""),
           value: "last_90_days",
         },
         THIS_MONTH: {
@@ -58,7 +58,7 @@ __d(
             var e = t.startOfMonth();
             return new (r("LocalDateInterval"))(e, t.addDays(1));
           },
-          text: s._(/*BTDS*/ "This month"),
+          text: s._(/*BTDS*/ ""),
           value: "this_month",
         },
         THIS_QUARTER: {
@@ -69,7 +69,7 @@ __d(
               t.addDays(1),
             );
           },
-          text: s._(/*BTDS*/ "This quarter"),
+          text: s._(/*BTDS*/ ""),
           value: "this_quarter",
         },
         THIS_HALF: {
@@ -80,14 +80,14 @@ __d(
               t.addDays(1),
             );
           },
-          text: s._(/*BTDS*/ "This half"),
+          text: s._(/*BTDS*/ ""),
           value: "this_half",
         },
         THIS_YEAR: {
           calculateInterval: function (t) {
             return new (r("LocalDateInterval"))(t.startOfYear(), t.addDays(1));
           },
-          text: s._(/*BTDS*/ "This year"),
+          text: s._(/*BTDS*/ ""),
           value: "this_year",
         },
       },

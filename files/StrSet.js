@@ -16,7 +16,13 @@ __d(
           );
         }),
         (t.addAll = function (t) {
-          return (t.forEach(this.add, this), this);
+          var e = this;
+          return (
+            t.forEach(function (t) {
+              return e.add(t);
+            }),
+            this
+          );
         }),
         (t.remove = function (t) {
           return (
@@ -26,7 +32,13 @@ __d(
           );
         }),
         (t.removeAll = function (t) {
-          return (t.forEach(this.remove, this), this);
+          var e = this;
+          return (
+            t.forEach(function (t) {
+              return e.remove(t);
+            }),
+            this
+          );
         }),
         (t.toArray = function () {
           return Object.keys(this.$2);

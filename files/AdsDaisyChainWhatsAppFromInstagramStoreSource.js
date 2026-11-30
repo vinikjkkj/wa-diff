@@ -6,6 +6,7 @@ __d(
     "AdsDaisyChainWhatsAppFromInstagramStoreSourceServerQuery.graphql",
     "ReverseInteropStoreSourceBase",
     "amFetchPreloadedQuery",
+    "getErrorSafe",
     "promiseDone",
     "readClientFragment",
   ],
@@ -67,8 +68,8 @@ __d(
                     ),
                   };
                 })
-                .catch(function (r) {
-                  return e.handleFetchQueryError(t, n, r);
+                .catch(function (o) {
+                  return e.handleFetchQueryError(t, n, r("getErrorSafe")(o));
                 });
             r("promiseDone")(u, function () {
               e.notifyDataChange();

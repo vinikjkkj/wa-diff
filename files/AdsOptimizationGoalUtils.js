@@ -17,8 +17,8 @@ __d(
     "AdsPromotedObjectTypes",
     "AdsReachFrequencyGKUtils",
     "AdsVolumeROASUtils",
+    "AdvertiserSiloedValueOptimizationGoalGating",
     "FBLogger",
-    "LoadObject",
     "gkx",
     "isLeadGenNPVOEnabledForAccount",
     "isSixSecondVideoViewsEnabledForAccount",
@@ -26,15 +26,14 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = r("LoadObject").withValue([], { creatorModuleID: i.id });
-    function s(e) {
+    function e(e) {
       return (
         e == null ||
         e === r("AdsAPIBidStrategies").LOWEST_COST_WITHOUT_CAP ||
         e === r("AdsAPIBidStrategies").MAXIMIZE_VALUE
       );
     }
-    function u(e, t) {
+    function s(e, t) {
       var n = o(
         "AdsLegacyObjectivesUtils",
       ).convertToLegacyAppInstallsObjectives_HACK(e, t);
@@ -45,7 +44,7 @@ __d(
         ? Object.keys(r("AdsAPIObjectiveOptimizationGoals")[n].VALID)
         : [];
     }
-    function c(e) {
+    function u(e) {
       var t = e.destinationType,
         n = e.fullFunnelObjective,
         o = e.objective,
@@ -55,9 +54,9 @@ __d(
           promotedObjectType: a,
           destinationType: t,
         });
-      return d(i, e);
+      return c(i, e);
     }
-    function d(e, t) {
+    function c(e, t) {
       return e.getSupportedOptimizationGoals != null
         ? e.getSupportedOptimizationGoals(t)
         : (t.objective !== r("AdsAPIObjectives").NONE &&
@@ -68,9 +67,9 @@ __d(
               t.objective,
               t.promotedObjectType,
             ),
-          u(t.objective, t.promotedObjectType));
+          s(t.objective, t.promotedObjectType));
     }
-    function m(e, t, n, a) {
+    function d(e, t, n, a) {
       if (
         (t === r("AdsAPIObjectives").CONVERSIONS ||
           t === r("AdsAPIObjectives").MESSAGES) &&
@@ -92,7 +91,7 @@ __d(
         e,
       );
       if (
-        b(e, l, a) ||
+        C(e, l, a) ||
         (l === r("AdsAPIObjectives").VIDEO_VIEWS &&
           e === r("AdsAPIOptimizationGoals").IMPRESSIONS &&
           r("AdsAudienceDirectConfig").isDirectDealsUser)
@@ -105,21 +104,25 @@ __d(
       var s = r("AdsAPIObjectiveOptimizationGoals")[i];
       return !!s && !!Object.prototype.hasOwnProperty.call(s.VALID, e);
     }
-    function p(e, t) {
+    function m(e, t) {
       var n =
         t === r("AdsAPIObjectives").OUTCOME_SALES ||
         t === r("AdsAPIObjectives").PRODUCT_CATALOG_SALES ||
         t === r("AdsAPIObjectives").CONVERSIONS;
       return (
         e === r("AdsAPIOptimizationGoals").VALUE ||
+        (e === r("AdsAPIOptimizationGoals").ADVERTISER_SILOED_VALUE &&
+          o(
+            "AdvertiserSiloedValueOptimizationGoalGating",
+          ).isAdvertiserSiloedValueMinROASEnabled()) ||
         (n &&
           e === r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS &&
           o("AdsVolumeROASUtils").isVolumeROASEnabled())
       );
     }
-    function _(e, t, n, a, i, l, s, u) {
+    function p(e, t, n, a, i, l, s, u) {
       if (s === r("AdsAPIBidStrategies").LOWEST_COST_WITH_MIN_ROAS)
-        return p(n, t);
+        return m(n, t);
       if (i) {
         var c = o("AdsBiddingOptimizationUtils").canUseAveragePricePacing(
           e,
@@ -136,12 +139,12 @@ __d(
           ? o("AdsBiddingOptimizationUtils").canUseAutoBid(t, n)
           : o("AdsBiddingOptimizationUtils").canUseMaxBid(e, n);
     }
-    function f(e, t, n) {
+    function _(e, t, n) {
       return (
         o("AdsOptimizationGoalsDeprecationContent").getNotice(e, t, n) || null
       );
     }
-    function g(e, t, n, o) {
+    function f(e, t, n, o) {
       return n !== r("AdsAPIObjectives").VIDEO_VIEWS ||
         t.getValues().includes(!0) ||
         !e
@@ -153,7 +156,7 @@ __d(
                 r("AdsAPIOptimizationGoals").TWO_SECOND_CONTINUOUS_VIDEO_VIEWS,
               );
     }
-    function h(e, t, n, a, i, l, s, u, c, d) {
+    function g(e, t, n, a, i, l, s, u, c, d) {
       var m,
         p,
         _,
@@ -220,7 +223,7 @@ __d(
       });
       return E.getDefaultOptimizationGoal(babelHelpers.extends({}, b));
     }
-    function y(e, t) {
+    function h(e, t) {
       if (e.length < 1 || t == null) return null;
       var n = e
         .map(function (e) {
@@ -233,51 +236,52 @@ __d(
         ? n[0]
         : null;
     }
-    function C(e) {
+    function y(e) {
       return e === r("AdsPromotedObjectTypes").PIXEL;
     }
-    function b(e, t, n) {
+    function C(e, t, n) {
       return (
         r("isLeadGenNPVOEnabledForAccount")() &&
-        C(n) &&
+        y(n) &&
         e === r("AdsAPIOptimizationGoals").VALUE &&
         t === r("AdsAPIObjectives").CONVERSIONS
       );
     }
-    var v = 0,
-      S = 1,
-      R = 2;
-    function L(e) {
+    var b = 0,
+      v = 1,
+      S = 2;
+    function R(e) {
       switch (e) {
         case "CREATED":
         case "CAPI_DEV_INVITED":
         case "PENDING_GUIDE":
         case "VERIFYING_DATA":
-          return v;
+          return b;
         case "EVENT_RECEIVED":
         case "COUNTDOWN_STARTED":
         case "PENDING":
-          return S;
+          return v;
         case "FUNNEL_CONFIG_DONE":
         case "INTEGRATION_COMPLETE":
         case "OPTIMIZATION_READY":
         case "LEGACY":
-          return R;
+          return S;
       }
     }
-    function E() {
+    function L() {
       return (
         r("gkx")("5904") ||
-        o("AdsLeadGenLeadNurturingCLOUtil").shouldDefaultCloAndMetaSource()
+        o("AdsLeadGenLeadNurturingCLOUtil").shouldDefaultCloAndMetaSource() ||
+        o("AdsLeadGenLeadNurturingCLOUtil").hasActiveLiquidityEvents()
       );
     }
-    function k(e) {
+    function E(e) {
       e === void 0 && (e = !1);
       var t = [
         r("AdsAPIOptimizationGoals").POST_ENGAGEMENT,
         r("AdsAPIOptimizationGoals").THRUPLAY,
       ].concat(
-        r("isSixSecondVideoViewsEnabledForAccount")()
+        r("isSixSecondVideoViewsEnabledForAccount")(!0)
           ? [r("AdsAPIOptimizationGoals").SIX_SECOND_VIDEO_VIEWS]
           : [],
         [
@@ -296,26 +300,22 @@ __d(
         t
       );
     }
-    ((l.NO_INELIGIBLE_OPTIMIZATIONS = e),
-      (l.bidStrategySupportsValueOptimization = s),
-      (l.getValidForObjective = u),
-      (l.getSupportedOptimizationGoals = c),
-      (l.getSupportedOptimizationGoalsFromPlugin = d),
-      (l.isValidForObjective = m),
-      (l.isSupportedForMinROASBidStrategy = p),
-      (l.isValidForBiddingStrategy = _),
-      (l.getOptimizationGoalNotices = f),
-      (l.checkCanEditExistedCampaignVVOptimizationGoal = g),
-      (l.getDefaultOptimizationGoalFromPlugin = h),
-      (l.getUniformedDefaultOptimizationGoal = y),
-      (l.isLeadGenNPVOEnabledForPromotedObjectType = C),
-      (l.isLeadGenNPVOScenario = b),
-      (l.LeadGenQualityDataSourceOnboardingNotStarted = v),
-      (l.LeadGenQualityDataSourceOnboardingInProgress = S),
-      (l.LeadGenQualityDataSourceOnboardingFinished = R),
-      (l.getLeadGenStatusRanking = L),
-      (l.shouldDefaultToQualityLeadOptimizationGoal = E),
-      (l.getOnYourAdSupportedOptimizationGoals = k));
+    ((l.bidStrategySupportsValueOptimization = e),
+      (l.getValidForObjective = s),
+      (l.getSupportedOptimizationGoals = u),
+      (l.isValidForObjective = d),
+      (l.isSupportedForMinROASBidStrategy = m),
+      (l.isValidForBiddingStrategy = p),
+      (l.getOptimizationGoalNotices = _),
+      (l.checkCanEditExistedCampaignVVOptimizationGoal = f),
+      (l.getDefaultOptimizationGoalFromPlugin = g),
+      (l.getUniformedDefaultOptimizationGoal = h),
+      (l.LeadGenQualityDataSourceOnboardingNotStarted = b),
+      (l.LeadGenQualityDataSourceOnboardingInProgress = v),
+      (l.LeadGenQualityDataSourceOnboardingFinished = S),
+      (l.getLeadGenStatusRanking = R),
+      (l.shouldDefaultToQualityLeadOptimizationGoal = L),
+      (l.getOnYourAdSupportedOptimizationGoals = E));
   },
   98,
 );

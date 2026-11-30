@@ -17,10 +17,7 @@ __d(
         ? o("AdsCampaignGoalExpressionUtils").shouldShowVARInGoalExpression()
         : !1;
     }
-    function u(e, t) {
-      return t == null && s(e);
-    }
-    function c(e) {
+    function u(e) {
       return (
         e ===
           o("ValueRulesModalEntryPoint").ValueRulesModalEntryPoint
@@ -29,8 +26,7 @@ __d(
     }
     ((l.isGoalCardVARModalEntryPoint = e),
       (l.isGoalCardVARBehaviorEnabled = s),
-      (l.isGoalCardVARCreate = u),
-      (l.shouldFilterIncompatibleAudienceLabels = c));
+      (l.shouldFilterIncompatibleAudienceLabels = u));
   },
   98,
 );

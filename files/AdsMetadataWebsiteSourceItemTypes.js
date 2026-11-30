@@ -42,15 +42,11 @@ __d(
     function m(e, t) {
       return e === "PERCENTAGE_OFF"
         ? s
-            ._(/*BTDS*/ "{promotion amount}\u0025 off", [
-              s._param("promotion amount", Math.round(t)),
-            ])
+            ._(/*BTDS*/ "", [s._param("promotion amount", Math.round(t))])
             .toString()
         : e === "AMOUNT_OFF"
           ? s
-              ._(/*BTDS*/ "${promotion amount} off", [
-                s._param("promotion amount", Math.round(t)),
-              ])
+              ._(/*BTDS*/ "", [s._param("promotion amount", Math.round(t))])
               .toString()
           : "";
     }

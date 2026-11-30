@@ -3,6 +3,7 @@ __d(
   [
     "AdsAdObjectsAccessorUtils",
     "adsAdKeywordsAccessorsFactory",
+    "adsAutoScaleConfigFieldAccessorsFactory",
     "adsBidAdjustmentsAccessorsFactory",
     "adsBidConstraintsAccessorsFactory",
     "adsCampaignBrandSafetyConfigAccessorsFactory",
@@ -70,6 +71,13 @@ __d(
             t,
             n,
             "attribution_spec",
+          ),
+          auto_scale_config: r("adsAutoScaleConfigFieldAccessorsFactory")(
+            function (e) {
+              var n;
+              return (n = t(e)) == null ? void 0 : n.auto_scale_config;
+            },
+            [].concat(n, ["auto_scale_config"]),
           ),
           automatic_manual_state: e.basicFieldAccessorFactory(
             t,
@@ -369,6 +377,11 @@ __d(
             n,
             "messaging_structured_lead_spec",
           ),
+          messaging_structured_lead_template_id: e.basicFieldAccessorFactory(
+            t,
+            n,
+            "messaging_structured_lead_template_id",
+          ),
           metrics_metadata: {},
           min_budget_spend_percentage: e.basicFieldAccessorFactory(
             t,
@@ -571,6 +584,11 @@ __d(
             t,
             n,
             "value_rules_spec",
+          ),
+          value_volume_setting: e.basicFieldAccessorFactory(
+            t,
+            n,
+            "value_volume_setting",
           ),
           placement_soft_opt_out: e.basicListFieldAccessorFactory(
             t,

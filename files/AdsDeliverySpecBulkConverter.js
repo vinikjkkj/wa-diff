@@ -1,6 +1,6 @@
 __d(
   "AdsDeliverySpecBulkConverter",
-  ["$InternalEnum", "AdsBulkValueUtils", "immutable"],
+  ["$InternalEnum", "AdsBulkValueUtils", "immutable", "observeRuntimeType"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = n("$InternalEnum")({
@@ -37,7 +37,13 @@ __d(
         });
     }
     function m(e) {
-      return e && e.toJS ? e.toJS() : e;
+      return (
+        r("observeRuntimeType")(
+          e,
+          "AdsDeliverySpecBulkConverter.convertToJS.value",
+        ),
+        e && e.toJS ? e.toJS() : e
+      );
     }
     function p(e) {
       return e

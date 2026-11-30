@@ -50,20 +50,17 @@ __d(
         var o = t.prototype;
         return (
           (o.__getObjectTypeLabel = function () {
-            return s._(/*BTDS*/ "object");
+            return s._(/*BTDS*/ "");
           }),
           (o.__getObjectError = function (t, n) {
             var e;
             return (
               n != null && n.message != null && n.message !== ""
                 ? (e = n.message)
-                : (e = s._(
-                    /*BTDS*/ "There was an unexpected error for the {object_type} with id: {object_id}",
-                    [
-                      s._param("object_type", this.__getObjectTypeLabel()),
-                      s._param("object_id", "" + t),
-                    ],
-                  )),
+                : (e = s._(/*BTDS*/ "", [
+                    s._param("object_type", this.__getObjectTypeLabel()),
+                    s._param("object_id", "" + t),
+                  ])),
               r("AdsError").createError("object_load_error_" + t, e)
             );
           }),

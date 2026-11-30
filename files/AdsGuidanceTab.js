@@ -8,6 +8,7 @@ __d(
         "CREATIVE",
         "ACTIONS",
         "BUDGET",
+        "AUDIENCE",
       ]),
       l = e;
     i.default = l;

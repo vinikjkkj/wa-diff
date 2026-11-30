@@ -4,7 +4,14 @@ __d(
     "errorCode",
     "AdsAIUtils",
     "AdsAPIAdgroupPaths",
+    "AdsAPICampaignPaths",
+    "AdsActionableErrorCTAGatingUtils",
+    "AdsBrandedContentErrorCTAUtils",
+    "AdsBudgetUsabilityGKUtils",
+    "AdsCampaignGroupBudgetRecoveryErrorPresentation",
+    "AdsCampaignGroupBudgetRecoveryLogging",
     "AdsDraftForceDraftSyncDataAction",
+    "AdsErrorCodeToActionableCTAMap",
     "AdsErrorCodeToExtraDataMap",
     "AdsErrorsCTAStrings",
     "AdsPageStore",
@@ -12,22 +19,32 @@ __d(
     "AllowErrorCodesMAIBASitevarConfig.experimental",
     "BusinessIntegrityIGUserFeatureLimitedUtils",
     "JSResource",
+    "MAIBAPBCContextualEntrypointGatingUtil",
     "MessagePageCTAUtils",
     "UsabilityFlow63Utils",
+    "adsOpenCampaignEndDate",
+    "adsOpenCampaignGroupBudgetSection",
     "adsStorePromiseAsyncGetForSyncStore",
     "gkx",
     "immutable",
+    "isCampaignGroupBudgetRecoveryEligible",
+    "justknobx",
     "lazyLoadComponent",
+    "qex",
     "react",
   ],
   function (t, n, r, o, a, i, l, s) {
     var e,
       u = e || (e = o("react")),
       c = r("immutable").Map();
-    function d(e, t) {
+    function d(e, t, n) {
       c = c.merge(
-        e.map(function (e) {
-          return { errorDetails: e, condition: t };
+        e.map(function (e, r) {
+          return {
+            errorDetails: e,
+            condition: t,
+            fallback: n == null ? void 0 : n.get(r),
+          };
         }),
       );
     }
@@ -84,7 +101,7 @@ __d(
               r("AdsDraftForceDraftSyncDataAction").dispatch(
                 { ids: e },
                 {
-                  line: "108",
+                  line: "136",
                   module: "getAdsErrorExtraData.js",
                   moduleID: i.id,
                 },
@@ -127,6 +144,81 @@ __d(
       d(
         r("immutable").Map([
           [
+            2446149,
+            {
+              cta: r("AdsErrorsCTAStrings").EDIT_BUDGET_CTA,
+              customCTA: r("adsOpenCampaignGroupBudgetSection"),
+              customCTAType: o("AdsStackedErrorsCardUtils")
+                .AdsErrorCustomCTAType.LINK,
+              helpCenterID: "203183363050448",
+            },
+          ],
+        ]),
+        function () {
+          return r("qex")._("3935") === !0;
+        },
+      ),
+      d(
+        r("immutable").Map([
+          [
+            3867021,
+            {
+              cta: o("AdsBrandedContentErrorCTAUtils").NOTIFY_TO_SWITCH_CTA,
+              customCTAWithPromise: o(
+                "AdsBrandedContentErrorCTAUtils",
+              ).getCTAOnClick(3867021, !1, "nudge_convert_to_professional"),
+              customCTAType: o("AdsStackedErrorsCardUtils")
+                .AdsErrorCustomCTAType.ONE_CLICK,
+            },
+          ],
+          [
+            3867022,
+            {
+              cta: o("AdsBrandedContentErrorCTAUtils").NOTIFY_TO_SWITCH_CTA,
+              customCTAWithPromise: o(
+                "AdsBrandedContentErrorCTAUtils",
+              ).getCTAOnClick(3867022, !1, "nudge_convert_to_professional"),
+              customCTAType: o("AdsStackedErrorsCardUtils")
+                .AdsErrorCustomCTAType.ONE_CLICK,
+            },
+          ],
+        ]),
+        function () {
+          return r("qex")._("420") === !0;
+        },
+      ),
+      d(
+        r("immutable").Map([
+          [
+            o("AdsCampaignGroupBudgetRecoveryLogging")
+              .CAMPAIGN_GROUP_BUDGET_TOO_LOW_ERROR_KEY,
+            r("AdsCampaignGroupBudgetRecoveryErrorPresentation"),
+          ],
+        ]),
+        r("isCampaignGroupBudgetRecoveryEligible"),
+      ));
+    var p = {
+      cta: r("AdsErrorsCTAStrings").EDIT_SCHEDULE_CTA,
+      customCTA: r("adsOpenCampaignEndDate"),
+      customCTAType: o("AdsStackedErrorsCardUtils").AdsErrorCustomCTAType.LINK,
+      path: r("AdsAPICampaignPaths").END_TIME,
+    };
+    function _() {
+      return r("justknobx")._("6972");
+    }
+    (d(
+      r("immutable").Map([
+        [1487007, p],
+        [3858750, p],
+      ]),
+      _,
+      r("immutable").Map([
+        [1487007, { path: r("AdsAPICampaignPaths").END_TIME }],
+      ]),
+    ),
+      d(
+        r("immutable").Map([
+          [
             2446458,
             {
               cta: r("AdsErrorsCTAStrings").ADD_URL_CTA,
@@ -144,32 +236,91 @@ __d(
           ],
         ]),
         o("UsabilityFlow63Utils").is3COWebURLErrorImprovementsEnabled,
+      ),
+      d(
+        o("AdsErrorCodeToActionableCTAMap").AdsErrorCodeToActionableCTA,
+        o("AdsActionableErrorCTAGatingUtils").isActionableErrorCTAEnabled,
+      ),
+      d(
+        o("AdsErrorCodeToActionableCTAMap").AdsErrorCodeToOtherActionableCTA,
+        o("AdsActionableErrorCTAGatingUtils").isOtherActionableErrorCTAEnabled,
+      ),
+      d(
+        o("AdsErrorCodeToActionableCTAMap")
+          .AdsErrorCodeToBudgetScheduleActionableCTA,
+        function () {
+          return (
+            o(
+              "AdsBudgetUsabilityGKUtils",
+            ).isEligibleForBudgetFlexUsabilityFlowWithoutExposure() &&
+            o(
+              "AdsActionableErrorCTAGatingUtils",
+            ).isOtherActionableErrorCTAEnabled()
+          );
+        },
+      ),
+      d(
+        r("immutable").Map([
+          [
+            1443146,
+            {
+              cta: r("AdsErrorsCTAStrings").EDIT_DISPLAY_LINK_CTA,
+              path: r("AdsAPIAdgroupPaths").CREATIVE.OBJECT_STORY_SPEC
+                .TEMPLATE_DATA.CAPTION,
+            },
+          ],
+        ]),
+        function () {
+          return r("gkx")("11789");
+        },
       ));
-    function p(e) {
+    function f() {
+      return r("justknobx")._("6973");
+    }
+    d(
+      r("immutable").Map([
+        [1487164, { path: r("AdsAPICampaignPaths").DAILY_BUDGET }],
+      ]),
+      f,
+    );
+    function g(e) {
       var t,
-        n,
-        a,
-        i =
-          (t = r("AdsErrorCodeToExtraDataMap").get(e)) != null
+        n = c.get(e);
+      return n == null
+        ? null
+        : n.condition()
+          ? n.errorDetails
+          : (t = n.fallback) != null
             ? t
-            : (n = c.get(e)) != null && n.condition()
-              ? (a = c.get(e)) == null
-                ? void 0
-                : a.errorDetails
-              : null,
-        l =
-          (i == null ? void 0 : i.secondaryCTA) == null &&
-          typeof e == "number" &&
-          r(
-            "AllowErrorCodesMAIBASitevarConfig.experimental",
-          ).error_codes.includes(e) &&
-          o("AdsAIUtils").getIsAdsAIBetaM2AvailableOnCurrentSurface(
-            "getAdsErrorExtraData",
-          ) &&
-          r("gkx")("19379");
-      return l
-        ? babelHelpers.extends({}, i != null ? i : {}, {
+            : null;
+    }
+    function h(e) {
+      var t,
+        n = (t = r("AdsErrorCodeToExtraDataMap").get(e)) != null ? t : g(e);
+      if (
+        o(
+          "MAIBAPBCContextualEntrypointGatingUtil",
+        ).isPBCContextualEntrypointErrorCode(e) &&
+        o(
+          "MAIBAPBCContextualEntrypointGatingUtil",
+        ).isAllocatedToPBCContextualEntrypointExperiment()
+      )
+        return n;
+      var a =
+        (n == null ? void 0 : n.secondaryCTA) == null &&
+        typeof e == "number" &&
+        r(
+          "AllowErrorCodesMAIBASitevarConfig.experimental",
+        ).error_codes.includes(e) &&
+        o("AdsAIUtils").getIsAdsAIBetaM2AvailableOnCurrentSurface(
+          "getAdsErrorExtraData",
+        ) &&
+        r("gkx")("19379");
+      return a
+        ? babelHelpers.extends({}, n != null ? n : {}, {
             secondaryCTA: r("AdsErrorsCTAStrings").GET_HELP,
+            secondaryCTAType: o("AdsStackedErrorsCardUtils")
+              .AdsErrorCustomCTAType.MODAL,
             secondaryCTARenderer: function (t) {
               var e = t.accountID,
                 n = t.adgroup,
@@ -198,9 +349,9 @@ __d(
               });
             },
           })
-        : i;
+        : n;
     }
-    ((l.createConditionalMapping = d), (l.getAdsErrorExtraData = p));
+    ((l.createConditionalMapping = d), (l.getAdsErrorExtraData = h));
   },
   98,
 );

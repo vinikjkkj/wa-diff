@@ -42,6 +42,13 @@ __d(
         return [];
       },
       "ADS_CAMPAIGN_GROUP_EDITOR_TOGGLE_DAY_PARTING",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

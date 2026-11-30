@@ -6,7 +6,6 @@ __d(
     "AdsConversionsWebsiteAndAppCampaignOptimizationPlugin",
     "AdsPromotedObjectTypes",
     "AdsValueOptimizationUtils",
-    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -39,15 +38,16 @@ __d(
                 ).getDefaultViewConversionWindowLength(t, n);
           },
           getDefaultOptimizationGoal: function (t) {
-            return !r("justknobx")._("1436") &&
-              o("AdsValueOptimizationUtils").shouldDefaultVOOptimizationGoal(
-                t.campaign,
-                t.account,
-                t.campaignGroup,
-                !0,
-                "web_app_pfr_laser_based",
-                !1,
-              )
+            return o(
+              "AdsValueOptimizationUtils",
+            ).shouldDefaultVOOptimizationGoal(
+              t.campaign,
+              t.account,
+              t.campaignGroup,
+              !0,
+              "web_app_pfr_laser_based",
+              !1,
+            )
               ? r("AdsAPIOptimizationGoals").VALUE
               : r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS;
           },

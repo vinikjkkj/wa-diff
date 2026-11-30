@@ -127,7 +127,7 @@ __d(
         ? !1
         : t === r("AdsAPIObjectives").OUTCOME_LEADS
           ? o("adsEVCDefaultingExperimentUtils").isLeadsEVCDefaultingEnabled()
-          : o("adsEVCDefaultingExperimentUtils").isEVCDefaultingEnabled();
+          : !0;
     }
     var u = e;
     l.default = u;

@@ -15,19 +15,19 @@ __d(
     function c(e) {
       switch (e) {
         case o("AdsAPIObjectives").LINK_CLICKS:
-          return s._(/*BTDS*/ "traffic");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_AWARENESS:
-          return s._(/*BTDS*/ "awareness");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_LEADS:
-          return s._(/*BTDS*/ "Leads");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_SALES:
-          return s._(/*BTDS*/ "sales");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_ENGAGEMENT:
-          return s._(/*BTDS*/ "engagement");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").APP_INSTALLS:
-          return s._(/*BTDS*/ "app promotion");
+          return s._(/*BTDS*/ "");
         case o("ads-objectives").KPIObjectives.MIXED:
-          return s._(/*BTDS*/ "mixed objectives");
+          return s._(/*BTDS*/ "");
         default:
           return "";
       }
@@ -35,23 +35,19 @@ __d(
     function d(e, t, n) {
       switch ((t === void 0 && (t = !0), n === void 0 && (n = !1), e)) {
         case o("AdsAPIObjectives").LINK_CLICKS:
-          return s._(/*BTDS*/ "Traffic");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_AWARENESS:
-          return n === !0
-            ? s._(/*BTDS*/ "Awareness and Sales")
-            : s._(/*BTDS*/ "Awareness");
+          return n === !0 ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_LEADS:
-          return s._(/*BTDS*/ "Leads");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_SALES:
-          return s._(/*BTDS*/ "Sales");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_ENGAGEMENT:
-          return s._(/*BTDS*/ "Engagement");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").APP_INSTALLS:
-          return t
-            ? s._(/*BTDS*/ "App promotion")
-            : s._(/*BTDS*/ "App installs");
+          return t ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
         case o("ads-objectives").KPIObjectives.MIXED:
-          return s._(/*BTDS*/ "Mixed objectives");
+          return s._(/*BTDS*/ "");
         default:
           return "";
       }
@@ -59,17 +55,17 @@ __d(
     function m(e) {
       switch (e) {
         case o("AdsAPIObjectives").LINK_CLICKS:
-          return s._(/*BTDS*/ "Online traffic");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_AWARENESS:
-          return s._(/*BTDS*/ "Awareness of your brand or location");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_LEADS:
-          return s._(/*BTDS*/ "Leads");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_SALES:
-          return s._(/*BTDS*/ "Online sales");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_ENGAGEMENT:
-          return s._(/*BTDS*/ "Messages and engagement");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").APP_INSTALLS:
-          return s._(/*BTDS*/ "More people using your app");
+          return s._(/*BTDS*/ "");
         default:
           return "";
       }
@@ -77,17 +73,17 @@ __d(
     function p(e) {
       switch (e) {
         case o("AdsAPIObjectives").LINK_CLICKS:
-          return s._(/*BTDS*/ "Get more web traffic");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_ENGAGEMENT:
-          return s._(/*BTDS*/ "Get more messages and engagement");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_LEADS:
-          return s._(/*BTDS*/ "Get more leads");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_AWARENESS:
-          return s._(/*BTDS*/ "Drive awareness");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").OUTCOME_SALES:
-          return s._(/*BTDS*/ "Grow sales");
+          return s._(/*BTDS*/ "");
         case o("AdsAPIObjectives").APP_INSTALLS:
-          return s._(/*BTDS*/ "Promote your app");
+          return s._(/*BTDS*/ "");
         default:
           return d(e);
       }
@@ -100,39 +96,31 @@ __d(
         a
       )
         return null;
-      var i = s._(/*BTDS*/ "{=m0}", [
+      var i = s._(/*BTDS*/ "", [
           s._implicitParam(
             "=m0",
-            u.jsx("strong", {
-              children: s._(/*BTDS*/ "Meta Pixel or App Events required"),
-            }),
+            u.jsx("strong", { children: s._(/*BTDS*/ "") }),
           ),
         ]),
         l = e
-          ? s._(
-              /*BTDS*/ "To publish a sales campaign, you\u2019ll need to set up {=m1} or app events. Choose the engagement objective if your goal is to use messages to drive sales.",
-              [
-                s._implicitParam(
-                  "=m1",
-                  u.jsx(r("AHGHelpTrayLink2.react"), {
-                    helpCenterID: "742478679120153",
-                    children: s._(/*BTDS*/ "Meta Pixel"),
-                  }),
-                ),
-              ],
-            )
-          : s._(
-              /*BTDS*/ "To publish a sales campaign, you\u2019ll need to set up {=m1} or app events.",
-              [
-                s._implicitParam(
-                  "=m1",
-                  u.jsx(r("AHGHelpTrayLink2.react"), {
-                    helpCenterID: "742478679120153",
-                    children: s._(/*BTDS*/ "Meta Pixel"),
-                  }),
-                ),
-              ],
-            );
+          ? s._(/*BTDS*/ "", [
+              s._implicitParam(
+                "=m1",
+                u.jsx(r("AHGHelpTrayLink2.react"), {
+                  helpCenterID: "742478679120153",
+                  children: s._(/*BTDS*/ ""),
+                }),
+              ),
+            ])
+          : s._(/*BTDS*/ "", [
+              s._implicitParam(
+                "=m1",
+                u.jsx(r("AHGHelpTrayLink2.react"), {
+                  helpCenterID: "742478679120153",
+                  children: s._(/*BTDS*/ ""),
+                }),
+              ),
+            ]);
       return u.jsxs(u.Fragment, { children: [i, u.jsx("br", {}), l] });
     }
     ((_.displayName = _.name + " [from " + i.id + "]"),

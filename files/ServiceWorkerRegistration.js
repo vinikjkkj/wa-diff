@@ -7,35 +7,35 @@ __d(
     "Run",
     "promiseDone",
   ],
-  function (t, n, r, o, a, i) {
+  function (t, n, r, o, a, i, l) {
     var e,
-      l = !!navigator.serviceWorker,
-      s = {};
-    function u() {
+      s = !!navigator.serviceWorker,
+      u = {};
+    function c() {
       var e = navigator.serviceWorker;
-      if (!l || !e) {
+      if (!s || !e) {
         var t = new Error("serviceWorker is not supported in this browser");
         throw (t.stack, t);
       }
       return e;
     }
-    var c = {
+    var d = {
         isSupported: function () {
-          return l;
+          return s;
         },
         registerWorkerIfUnregisteredAfterDD: function (t) {
-          n("Run").onAfterLoad(function () {
-            n("promiseDone")(c.registerWorkerIfUnregistered(t));
+          o("Run").onAfterLoad(function () {
+            r("promiseDone")(d.registerWorkerIfUnregistered(t));
           });
         },
-        registerWorkerIfUnregistered: function (r) {
-          if (s[r]) return s[r];
-          var t = u(),
-            o = (s[r] = new (e || (e = n("Promise")))(function (o, a) {
-              n("promiseDone")(c.getWorkerRegistration(r), function (i) {
-                if (i) o(i);
+        registerWorkerIfUnregistered: function (o) {
+          if (u[o]) return u[o];
+          var t = c(),
+            a = (u[o] = new (e || (e = n("Promise")))(function (a, i) {
+              r("promiseDone")(d.getWorkerRegistration(o), function (l) {
+                if (l) a(l);
                 else {
-                  var l = n("EventListener").listen(
+                  var s = r("EventListener").listen(
                     window,
                     "message",
                     function (e) {
@@ -44,41 +44,41 @@ __d(
                         typeof t == "object" &&
                           (t == null ? void 0 : t.command) ===
                             "ServiceWorkerInstallError" &&
-                          a();
+                          i();
                       }
                     },
                   );
-                  n("promiseDone")(
+                  r("promiseDone")(
                     (e || (e = n("Promise"))).resolve(
-                      t.register(r, { updateViaCache: "all" }),
+                      t.register(o, { updateViaCache: "all" }),
                     ),
                     function () {
-                      (l.remove(),
-                        n("promiseDone")(
+                      (s.remove(),
+                        r("promiseDone")(
                           (e || (e = n("Promise"))).resolve(t.ready),
-                          o,
+                          a,
                         ));
                     },
                   );
                 }
               });
             }));
-          return o;
+          return a;
         },
         unregisterControllingWorker: function () {
           return new (e || (e = n("Promise")))(function (e, t) {
-            var r = new (n("ClientServiceWorkerMessage"))(
+            var n = new (r("ClientServiceWorkerMessage"))(
               "unregister",
               {},
               function () {
                 e(!0);
               },
             );
-            r.sendViaController();
+            n.sendViaController();
           });
         },
         getWorkerRegistration: function (t) {
-          var e = u();
+          var e = c();
           return e.getRegistration(t);
         },
         isAWorkerActivated: function () {
@@ -90,8 +90,8 @@ __d(
               });
         },
       },
-      d = c;
-    i.default = d;
+      m = d;
+    l.default = m;
   },
-  66,
+  98,
 );

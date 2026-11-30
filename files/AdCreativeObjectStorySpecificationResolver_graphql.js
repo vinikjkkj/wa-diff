@@ -238,9 +238,14 @@ __d(
           storageKey: null,
         };
       return {
-        argumentDefinitions: [],
+        argumentDefinitions: [
+          {
+            kind: "RootArgument",
+            name: "__relay_internal__pv__gk_ads_instagram_user_v2_double_writerelayprovider",
+          },
+        ],
         kind: "Fragment",
-        metadata: { vultureHash: "jZOWvY9OxQirhu9NADlzP444S9g=" },
+        metadata: null,
         name: "AdCreativeObjectStorySpecificationResolver",
         selections: [
           {
@@ -257,6 +262,21 @@ __d(
                 kind: "ScalarField",
                 name: "instagram_actor_id",
                 storageKey: null,
+              },
+              {
+                condition:
+                  "__relay_internal__pv__gk_ads_instagram_user_v2_double_writerelayprovider",
+                kind: "Condition",
+                passingValue: !0,
+                selections: [
+                  {
+                    alias: null,
+                    args: null,
+                    kind: "ScalarField",
+                    name: "instagram_user_id",
+                    storageKey: null,
+                  },
+                ],
               },
               {
                 alias: null,
@@ -1319,6 +1339,13 @@ __d(
                 name: "product_data",
                 plural: !0,
                 selections: [
+                  {
+                    alias: null,
+                    args: null,
+                    kind: "ScalarField",
+                    name: "product_decision",
+                    storageKey: null,
+                  },
                   {
                     alias: null,
                     args: null,

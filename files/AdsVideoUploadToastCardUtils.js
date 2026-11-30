@@ -2,6 +2,7 @@ __d(
   "AdsVideoUploadToastCardUtils",
   [
     "fbt",
+    "AdsL1UVFVideoUploadToastGK",
     "AdsLoginAs",
     "AdsToggleSource",
     "AdsVideoUploadStatus",
@@ -15,27 +16,71 @@ __d(
     "use strict";
     var e,
       u,
-      c = { toastWithBottomSheet: { bottom: "xtrxkvy", $$css: !0 } },
+      c = {
+        toastWithBottomSheet: { bottom: "xtrxkvy", $$css: !0 },
+        toastRaised: { bottom: "x11unvnq", $$css: !0 },
+      },
       d = 2e4,
       m = "videoUpload";
-    function p(e, t, n, r, a, i, l, s, u, c, d, p) {
-      if (!a) return e;
-      var _ = a.videoUploadingAdgroupIDs;
-      o("AdsVideoUploadToastLoggingUtils").logVideoUploadToastImpression(_, t);
-      var f = h(_, t, n, r, i, l, m, s, u, c, d, p);
-      return e.concat([f]);
+    function p(e, t, n, r, a, i, l, s, u, c, d, p, _) {
+      if ((_ === void 0 && (_ = !0), !a)) return e;
+      var f = a.videoUploadingAdgroupIDs;
+      o("AdsVideoUploadToastLoggingUtils").logVideoUploadToastImpression(f, t);
+      var g = h(
+        f,
+        t,
+        n,
+        r,
+        i,
+        l,
+        m,
+        _ &&
+          o(
+            "AdsL1UVFVideoUploadToastGK",
+          ).isL1UVFVideoUploadToastUpdateEnabledWithExposure(),
+        s,
+        u,
+        c,
+        d,
+        p,
+      );
+      return e.concat([g]);
     }
-    function _(e, t, n, r, o, a, i) {
-      if (!o) return e;
-      var l = o.videoUploadingAdgroupIDs,
-        s =
-          l &&
+    function _(e, t, n, r, a, i, l) {
+      if (!a) return e;
+      var s = a.videoUploadingAdgroupIDs,
+        u =
+          s &&
           e.find(function (e) {
-            return e.id === y(t, l);
+            return e.id === y(t, s);
           });
-      if (!s) return e;
-      var u = h(l, t, n, r, a, i, m);
-      return (Object.assign(s, u), [].concat(e));
+      if (!u) return e;
+      var c = h(
+        s,
+        t,
+        n,
+        r,
+        i,
+        l,
+        m,
+        o("AdsL1UVFVideoUploadToastGK").isL1UVFVideoUploadToastUpdateEnabled(),
+      );
+      return (
+        (u.id = c.id),
+        (u["data-testid"] = c["data-testid"]),
+        (u.cardType = c.cardType),
+        (u.canDismiss = c.canDismiss),
+        (u.dismissTimer = c.dismissTimer),
+        (u.header = c.header),
+        (u.bodyText = c.bodyText),
+        (u.callsToAction = c.callsToAction),
+        (u.useCase = c.useCase),
+        (u.progressBar = c.progressBar),
+        (u.error = c.error),
+        (u.onDismiss = c.onDismiss),
+        (u.xstyle = c.xstyle),
+        [].concat(e)
+      );
     }
     function f(e) {
       var t = e.filter(function (e) {
@@ -53,36 +98,36 @@ __d(
       });
       return n.length !== e.length ? n : e;
     }
-    function h(e, t, n, a, i, l, s, u, d, m, p, _) {
-      var f,
-        g,
+    function h(e, t, n, a, i, l, s, u, d, m, p, _, f) {
+      var g,
         h,
         b,
-        v = {
+        v,
+        S = {
           id: y(t, e),
-          "data-testid": p != null ? p : "ads-video-toast-card",
+          "data-testid": _ != null ? _ : "ads-video-toast-card",
           cardType: t,
-          canDismiss: (f = m == null ? void 0 : m.canDimiss) != null ? f : !0,
+          canDismiss: (g = p == null ? void 0 : p.canDimiss) != null ? g : !0,
           dismissTimer: a,
           header:
-            (g = m == null ? void 0 : m.header) != null
-              ? g
+            (h = p == null ? void 0 : p.header) != null
+              ? h
               : o("AdsVideoUploadToastContentUtils").getToastCardHeader(
                   t,
                   n,
                   l === r("AdsVideoUploadStatus").ENCODING,
                 ),
           bodyText:
-            (h = m == null ? void 0 : m.bodyText) != null
-              ? h
+            (b = p == null ? void 0 : p.bodyText) != null
+              ? b
               : o("AdsVideoUploadToastContentUtils").getToastCardBody(t),
           callsToAction:
-            (b = m == null ? void 0 : m.callToAction) != null
-              ? b
-              : C(t, e, u, d),
+            (v = p == null ? void 0 : p.callToAction) != null
+              ? v
+              : C(t, e, d, m),
           useCase: s,
           progressBar: R(l, i || 0),
-          error: _,
+          error: f,
           onDismiss:
             t === "success" || t === "error"
               ? function () {
@@ -91,9 +136,9 @@ __d(
                   ).logVideoUploadToastDismiss(e, t);
                 }
               : void 0,
-          xstyle: c.toastWithBottomSheet,
+          xstyle: u ? c.toastRaised : c.toastWithBottomSheet,
         };
-      return v;
+      return S;
     }
     function y(e, t) {
       return e.concat(t.toString());
@@ -127,7 +172,7 @@ __d(
         !o("AdsLoginAs").isEmployeeContingentOrUsingLoginAs()
         ? null
         : {
-            label: s._(/*BTDS*/ "[FB-Only] Inspect in VUI"),
+            label: s._(/*BTDS*/ ""),
             onClick: function () {
               if ((e || (e = r("ExecutionEnvironment"))).canUseDOM) {
                 var t = Math.floor(Date.now() / 1e3),
@@ -161,7 +206,7 @@ __d(
         "http://www.internalfb.com/intern/ads_interface/log_viewer/?query_type=requestID&www_request_id=" +
         n;
       return {
-        label: s._(/*BTDS*/ "[FB-Only] Inspect in adlog"),
+        label: s._(/*BTDS*/ ""),
         onClick: function () {
           (e || (e = r("ExecutionEnvironment"))).canUseDOM &&
             (u || (u = r("URI"))).goURIOnWindow(

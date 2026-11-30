@@ -27,6 +27,7 @@ __d(
     "adsCreativeFeaturedOfferingSpecAccessorsFactory",
     "adsCreativeGenerativeAssetSpecAccessorsFactory",
     "adsCreativeLiveVideoReminderSpecAccessorsFactory",
+    "adsCreativeMediaOptimizationSpecAccessorsFactory",
     "adsCreativeMediaSourcingSpecAccessorsFactory",
     "adsCreativeProductSuggestionSettingsAccessorsFactory",
     "adsCreativeSourcingSpecAccessorsFactory",
@@ -303,6 +304,15 @@ __d(
             [].concat(t, ["live_video_reminder"]),
           ),
           media_type: n.basicFieldAccessorFactory(e, t, "media_type"),
+          media_optimization_spec: r(
+            "adsCreativeMediaOptimizationSpecAccessorsFactory",
+          )(
+            function (t) {
+              var n;
+              return (n = e(t)) == null ? void 0 : n.media_optimization_spec;
+            },
+            [].concat(t, ["media_optimization_spec"]),
+          ),
           media_sourcing_spec: r(
             "adsCreativeMediaSourcingSpecAccessorsFactory",
           )(
@@ -403,6 +413,11 @@ __d(
             e,
             t,
             "source_instagram_media_id",
+          ),
+          source_threads_media_id: n.basicFieldAccessorFactory(
+            e,
+            t,
+            "source_threads_media_id",
           ),
           template_url_spec: r("adsAdgroupTemplateURLSpecAccessorsFactory")(
             function (t) {

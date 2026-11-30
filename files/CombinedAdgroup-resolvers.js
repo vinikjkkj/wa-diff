@@ -1,6 +1,7 @@
 __d(
   "CombinedAdgroup-resolvers",
   [
+    "AdAccountIDConverter",
     "AdsAdObjectRelayIDUtils",
     "AdsDML",
     "AdsDMLQueryHandler_DerivedDataBase",
@@ -10,10 +11,8 @@ __d(
     "AdsUEditorHostIDs",
     "LoadObject",
     "err",
-    "gkx",
     "ifRequired",
     "nullthrows",
-    "subscribeCombinedStoreLive",
   ],
   function (t, n, r, o, a, i, l) {
     var e = o("AdsDML")
@@ -116,9 +115,7 @@ __d(
           return d(e.vars);
         });
     function p(t) {
-      return r("gkx")("11010")
-        ? o("subscribeCombinedStoreLive").subscribeCombinedAdgroupStoreLive(t)
-        : o("AdsDML").subscribeQueryLive(e, t);
+      return o("AdsDML").subscribeQueryLive(e, t);
     }
     function _(e) {
       var t = o("AdsRelayReadInteropHostIDUtils").decodeRelayIDWithHostID(e),
@@ -156,21 +153,28 @@ __d(
       return { id: e.adgroup.account_id };
     }
     function g(e) {
-      return { id: e.adgroup.id };
+      return { id: o("AdAccountIDConverter").toActID(e.adgroup.account_id) };
     }
     function h(e) {
-      return e.adgroup;
+      return { id: e.adgroup.id };
     }
     function y(e) {
-      return e.adgroup.id;
+      var t = e.adgroup.source_ad_id;
+      return t != null ? { id: t } : null;
     }
     function C(e) {
-      return e.adgroup.adset_id;
+      return e.adgroup;
     }
     function b(e) {
-      return e.adgroup.campaign_id;
+      return e.adgroup.id;
     }
     function v(e) {
+      return e.adgroup.adset_id;
+    }
+    function S(e) {
+      return e.adgroup.campaign_id;
+    }
+    function R(e) {
       var t = e.hostID;
       return {
         id: o("AdsRelayReadInteropHostIDUtils").encodeRelayIDWithHostID(
@@ -180,7 +184,7 @@ __d(
         ),
       };
     }
-    function S(e) {
+    function L(e) {
       var t = e.hostID;
       return {
         id: o("AdsRelayReadInteropHostIDUtils").encodeRelayIDWithHostID(
@@ -190,22 +194,22 @@ __d(
         ),
       };
     }
-    function R(e) {
+    function E(e) {
       return e.adgroup.creative;
     }
-    function L(e) {
+    function k(e) {
       return e.adgroup.metadata;
     }
-    function E(e) {
+    function I(e) {
       return e.adgroup.name;
     }
-    function k(e) {
+    function T(e) {
       return e.adgroup.conversion_specs;
     }
-    function I(e) {
+    function D(e) {
       return e.adgroup.source_ad_id;
     }
-    function T(e) {
+    function x(e) {
       var t = e.adgroup.source_ad_id;
       return e == null || t == null
         ? null
@@ -217,233 +221,239 @@ __d(
             ),
           };
     }
-    function D(e) {
+    function $(e) {
       return e.adgroup.tracking_and_conversion_with_defaults;
     }
-    function x(e) {
+    function P(e) {
       return e.adgroup.updated_time;
     }
-    function $(e) {
+    function N(e) {
       return e.adgroup.creative_asset_groups_spec;
     }
-    function P(e) {
+    function M(e) {
       return e.adgroup.creative_automation_spec;
     }
-    function N(e) {
+    function w(e) {
       return e.adgroup.ad_review_feedback;
     }
-    function M(e) {
+    function A(e) {
       return e.adgroup.account_id;
     }
-    function w(e) {
+    function F(e) {
       return e.adgroup.ad_active_time;
     }
-    function A(e) {
+    function O(e) {
       return e.adgroup.ad_schedule_end_time;
     }
-    function F(e) {
+    function B(e) {
       return e.adgroup.ad_schedule_start_time;
     }
-    function O(e) {
+    function W(e) {
       return e.adgroup.adgroup_status;
     }
-    function B(e) {
+    function q(e) {
       return e.adgroup.adset;
     }
-    function W(e) {
+    function U(e) {
       return e.adgroup.bid_amount;
     }
-    function q(e) {
+    function V(e) {
       return e.adgroup.bid_info;
     }
-    function U(e) {
+    function H(e) {
       return e.adgroup.bid_type;
     }
-    function V(e) {
+    function G(e) {
       return e.adgroup.can_aggregate_social_feedback_on_edit;
     }
-    function H(e) {
+    function z(e) {
       return e.adgroup.conversion_domain;
     }
-    function G(e) {
+    function j(e) {
       return e.adgroup.created_time;
     }
-    function z(e) {
+    function K(e) {
       return e.adgroup.creative_link_url;
     }
-    function j(e) {
-      return e.adgroup.delivery_info;
-    }
-    function K(e) {
-      return e.adgroup.delivery_status;
-    }
     function Q(e) {
-      return e.adgroup.demolink_hash;
+      return e.adgroup.ctv_website_url;
     }
     function X(e) {
-      return e.adgroup.display_sequence;
+      return e.adgroup.delivery_info;
     }
     function Y(e) {
-      return e.adgroup.effective_status;
+      return e.adgroup.delivery_status;
     }
     function J(e) {
-      return e.adgroup.engagement_audience;
+      return e.adgroup.demolink_hash;
     }
     function Z(e) {
-      return e.adgroup.id;
+      return e.adgroup.display_sequence;
     }
     function ee(e) {
-      return e.adgroup.creative_delivery_push;
+      return e.adgroup.effective_status;
     }
     function te(e) {
-      return e.adgroup.creative_audience_pairing_persona;
+      return e.adgroup.engagement_audience;
     }
     function ne(e) {
-      return e.adgroup.include_in_ad_study_cell_id;
+      return e.adgroup.id;
     }
     function re(e) {
-      return e.adgroup.include_in_ad_study_id;
+      return e.adgroup.creative_delivery_push;
     }
     function oe(e) {
-      return e.adgroup.is_creative_flex_feature_aware;
+      return e.adgroup.creative_audience_pairing_persona;
     }
     function ae(e) {
-      return e.adgroup.is_organic_ad_joint_optimized === 1;
+      return e.adgroup.include_in_ad_study_cell_id;
     }
     function ie(e) {
-      return e.adgroup.is_eligible_for_message_editing;
+      return e.adgroup.include_in_ad_study_id;
     }
     function le(e) {
-      return e.adgroup.last_updated_by_app_id;
+      return e.adgroup.is_creative_flex_feature_aware;
     }
     function se(e) {
-      return e.adgroup.lightweight_split_test;
+      return e.adgroup.is_organic_ad_joint_optimized === 1;
     }
     function ue(e) {
-      return e.adgroup.lightweight_split_test_options;
+      return e.adgroup.is_eligible_for_message_editing;
     }
     function ce(e) {
-      return e.adgroup.manual_review_requested;
+      return e.adgroup.last_updated_by_app_id;
     }
     function de(e) {
-      return e.adgroup.biz_ai_enabled_state;
+      return e.adgroup.lightweight_split_test;
     }
     function me(e) {
-      return e.adgroup.meta_reward_adgroup_status;
+      return e.adgroup.lightweight_split_test_options;
     }
     function pe(e) {
-      return e.adgroup.naming_template_custom_fields;
+      return e.adgroup.manual_review_requested;
     }
     function _e(e) {
-      return e.adgroup.priority;
+      return e.adgroup.biz_ai_enabled_state;
     }
     function fe(e) {
-      return e.adgroup.review_config;
+      return e.adgroup.meta_reward_adgroup_status;
     }
     function ge(e) {
-      return e.adgroup.shops_ads_metadata_tags;
+      return e.adgroup.naming_template_custom_fields;
     }
     function he(e) {
-      return e.adgroup.source_app_id;
+      return e.adgroup.priority;
     }
     function ye(e) {
-      return e.adgroup.status;
+      return e.adgroup.review_config;
     }
     function Ce(e) {
-      return e.adgroup.targeting;
+      return e.adgroup.shops_ads_metadata_tags;
     }
     function be(e) {
-      return e.adgroup.tracking_specs;
+      return e.adgroup.source_app_id;
     }
     function ve(e) {
-      return e.adgroup.view_tags;
+      return e.adgroup.status;
     }
     function Se(e) {
+      return e.adgroup.targeting;
+    }
+    function Re(e) {
+      return e.adgroup.tracking_specs;
+    }
+    function Le(e) {
+      return e.adgroup.view_tags;
+    }
+    function Ee(e) {
       return {
         adgroup_id: e.adgroup.id,
         adObjectLevel: e.adObjectLevel,
         hostID: e.hostID,
       };
     }
-    function Re(e) {
+    function ke(e) {
       return e.adgroup.placement;
     }
-    function Le(e) {
+    function Ie(e) {
       return {
         adObjectLevel: e.adObjectLevel,
         hostID: e.hostID,
         id: e.adgroup.id,
       };
     }
-    function Ee(e) {
+    function Te(e) {
       return { id: e.id };
     }
     ((l.CombinedAdgroup = _),
       (l.ad_account = f),
-      (l.server_adgroup = g),
-      (l.self = h),
-      (l.ad_object_id = y),
-      (l.adset_id = C),
-      (l.campaign_id = b),
-      (l.combined_campaign_group = v),
-      (l.combined_campaign = S),
-      (l.creative = R),
-      (l.metadata = L),
-      (l.name = E),
-      (l.conversion_specs = k),
-      (l.source_ad_id = I),
-      (l.source_object = T),
-      (l.tracking_and_conversion_with_defaults = D),
-      (l.updated_time = x),
-      (l.creative_asset_groups_spec = $),
-      (l.creative_automation_spec = P),
-      (l.ad_review_feedback = N),
-      (l.account_id = M),
-      (l.ad_active_time = w),
-      (l.ad_schedule_end_time = A),
-      (l.ad_schedule_start_time = F),
-      (l.adgroup_status = O),
-      (l.adset = B),
-      (l.bid_amount = W),
-      (l.bid_info = q),
-      (l.bid_type = U),
-      (l.can_aggregate_social_feedback_on_edit = V),
-      (l.conversion_domain = H),
-      (l.created_time = G),
-      (l.creative_link_url = z),
-      (l.delivery_info = j),
-      (l.delivery_status = K),
-      (l.demolink_hash = Q),
-      (l.display_sequence = X),
-      (l.effective_status = Y),
-      (l.engagement_audience = J),
-      (l.adgroup_id = Z),
-      (l.creative_delivery_push = ee),
-      (l.creative_audience_pairing_persona = te),
-      (l.include_in_ad_study_cell_id = ne),
-      (l.include_in_ad_study_id = re),
-      (l.is_creative_flex_feature_aware = oe),
-      (l.is_organic_ad_joint_optimized = ae),
-      (l.is_eligible_for_message_editing = ie),
-      (l.last_updated_by_app_id = le),
-      (l.lightweight_split_test = se),
-      (l.lightweight_split_test_options = ue),
-      (l.manual_review_requested = ce),
-      (l.biz_ai_enabled_state = de),
-      (l.meta_reward_adgroup_status = me),
-      (l.naming_template_custom_fields = pe),
-      (l.priority = _e),
-      (l.review_config = fe),
-      (l.shops_ads_metadata_tags = ge),
-      (l.source_app_id = he),
-      (l.status = ye),
-      (l.targeting = Ce),
-      (l.tracking_specs = be),
-      (l.view_tags = ve),
-      (l.semantic_fields = Se),
-      (l.placement = Re),
-      (l.utils = Le),
-      (l.catalog_ui = Ee));
+      (l.server_ad_account_ref = g),
+      (l.server_adgroup = h),
+      (l.source_server_adgroup = y),
+      (l.self = C),
+      (l.ad_object_id = b),
+      (l.adset_id = v),
+      (l.campaign_id = S),
+      (l.combined_campaign_group = R),
+      (l.combined_campaign = L),
+      (l.creative = E),
+      (l.metadata = k),
+      (l.name = I),
+      (l.conversion_specs = T),
+      (l.source_ad_id = D),
+      (l.source_object = x),
+      (l.tracking_and_conversion_with_defaults = $),
+      (l.updated_time = P),
+      (l.creative_asset_groups_spec = N),
+      (l.creative_automation_spec = M),
+      (l.ad_review_feedback = w),
+      (l.account_id = A),
+      (l.ad_active_time = F),
+      (l.ad_schedule_end_time = O),
+      (l.ad_schedule_start_time = B),
+      (l.adgroup_status = W),
+      (l.adset = q),
+      (l.bid_amount = U),
+      (l.bid_info = V),
+      (l.bid_type = H),
+      (l.can_aggregate_social_feedback_on_edit = G),
+      (l.conversion_domain = z),
+      (l.created_time = j),
+      (l.creative_link_url = K),
+      (l.ctv_website_url = Q),
+      (l.delivery_info = X),
+      (l.delivery_status = Y),
+      (l.demolink_hash = J),
+      (l.display_sequence = Z),
+      (l.effective_status = ee),
+      (l.engagement_audience = te),
+      (l.adgroup_id = ne),
+      (l.creative_delivery_push = re),
+      (l.creative_audience_pairing_persona = oe),
+      (l.include_in_ad_study_cell_id = ae),
+      (l.include_in_ad_study_id = ie),
+      (l.is_creative_flex_feature_aware = le),
+      (l.is_organic_ad_joint_optimized = se),
+      (l.is_eligible_for_message_editing = ue),
+      (l.last_updated_by_app_id = ce),
+      (l.lightweight_split_test = de),
+      (l.lightweight_split_test_options = me),
+      (l.manual_review_requested = pe),
+      (l.biz_ai_enabled_state = _e),
+      (l.meta_reward_adgroup_status = fe),
+      (l.naming_template_custom_fields = ge),
+      (l.priority = he),
+      (l.review_config = ye),
+      (l.shops_ads_metadata_tags = Ce),
+      (l.source_app_id = be),
+      (l.status = ve),
+      (l.targeting = Se),
+      (l.tracking_specs = Re),
+      (l.view_tags = Le),
+      (l.semantic_fields = Ee),
+      (l.placement = ke),
+      (l.utils = Ie),
+      (l.catalog_ui = Te));
   },
   98,
 );

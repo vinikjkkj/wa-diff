@@ -4,9 +4,9 @@ __d(
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e = {
-      campaign: s._(/*BTDS*/ "campaigns"),
-      adset: s._(/*BTDS*/ "ad sets"),
-      ad: s._(/*BTDS*/ "ads"),
+      campaign: s._(/*BTDS*/ ""),
+      adset: s._(/*BTDS*/ ""),
+      ad: s._(/*BTDS*/ ""),
     };
     function u(e) {
       return (
@@ -32,15 +32,13 @@ __d(
           }),
           n.CONJUNCTIONS.OR,
         );
-      return s._(
-        /*BTDS*/ "This column does not apply to {unsupported-levels}, only {supported-levels}.",
-        [s._param("unsupported-levels", i), s._param("supported-levels", a)],
-      );
+      return s._(/*BTDS*/ "", [
+        s._param("unsupported-levels", i),
+        s._param("supported-levels", a),
+      ]);
     }
     function d() {
-      return s._(
-        /*BTDS*/ "This metric is an ad relevance diagnostic and doesn't apply to campaigns or ad sets, only ads.",
-      );
+      return s._(/*BTDS*/ "");
     }
     var m = r("enumObjectKeys")(r("AdsInsightsMetricAvailableLevels")).reduce(
         function (e, t) {

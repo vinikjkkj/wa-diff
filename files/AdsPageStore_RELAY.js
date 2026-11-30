@@ -27,6 +27,11 @@ __d(
           return (
             (n =
               t.call(this, new (r("AdsPageStoreSource"))(), e, {
+                nameDataUpdatedDispatch: function (t) {
+                  return function (n, r) {
+                    t(n, r);
+                  };
+                },
                 batchSize: o("AdsManagerBasePageSpecUtils")
                   .PAGES_QUERY_BIG_BATCH_SIZE,
               }) || this),
@@ -50,14 +55,18 @@ __d(
         var a = n.prototype;
         return (
           (a.getLoadObject = function (t) {
+            var e;
             if (this.$AdsPageStore_RELAY$p_1 != null) {
-              var e = this.$AdsPageStore_RELAY$p_1.get(t);
-              return e != null
-                ? r("LoadObject").withValue(e, { creatorModuleID: i.id })
+              var n = this.$AdsPageStore_RELAY$p_1.get(t);
+              return n != null
+                ? r("LoadObject").withValue(n, { creatorModuleID: i.id })
                 : r("LoadObject").loading({ creatorModuleID: i.id });
             }
-            var n = this.getSingleValue(t ? t.toString() : "", {});
-            return this.$AdsPageStore_RELAY$p_4(n);
+            var o = this.getSingleValue(
+              (e = t == null ? void 0 : t.toString()) != null ? e : "",
+              {},
+            );
+            return this.$AdsPageStore_RELAY$p_4(o);
           }),
           (a.$AdsPageStore_RELAY$p_4 = function (t) {
             if (t.hasError()) {
@@ -66,7 +75,9 @@ __d(
                 return r("LoadObject").withError(e, { creatorModuleID: i.id });
             }
             if (t.isLoading())
-              return r("LoadObject").loading({ creatorModuleID: i.id });
+              return r("LoadObject").loading(
+                r("LoadObject").forwardMetadata(t, i.id),
+              );
             if (t.hasValue()) {
               var n = t.getValue();
               if (n != null)
@@ -157,7 +168,7 @@ __d(
               case o("AdsPageSignLeadgenTosSuccessDataActionFlux").actionType:
                 return (this.source.updateLeadGenValueAccepted(a.pageID), {});
               case o("AdsPageSignLeadgenTosErrorDataActionFlux").actionType:
-                return (this.$AdsPageStore_RELAY$p_5(a.pageID), {});
+                return (this.$AdsPageStore_RELAY$p_5(a.error), {});
               case o(
                 "AdsWhatsAppConnectAccountDialogVerifyCodeSuccessActionFlux",
               ).actionType: {
@@ -196,7 +207,8 @@ __d(
               (this.$AdsPageStore_RELAY$p_1 = new Map());
           }),
           (a.$AdsPageStore_RELAY$p_5 = function (t) {
-            this.$AdsPageStore_RELAY$p_3 = t.message || t.toString();
+            this.$AdsPageStore_RELAY$p_3 =
+              t instanceof Error ? t.message : String(t);
           }),
           n
         );

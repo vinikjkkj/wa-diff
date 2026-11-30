@@ -11,12 +11,24 @@ __d(
         });
       });
     function s(t) {
-      return o("AdsDML").subscribeQueryLive(e, { id: t });
+      return t == null
+        ? {
+            read: function () {
+              return null;
+            },
+            subscribe: function () {
+              return function () {};
+            },
+          }
+        : o("AdsDML").subscribeQueryLive(e, { id: t });
     }
     function u(e) {
       return e;
     }
-    function c(e, t) {
+    function c(e) {
+      return { id: e.account_id };
+    }
+    function d(e, t) {
       var n = t.ids.map(function (e) {
         return { id: o("AdsAdObjectRelayIDUtils").adObjectRelayIDToString(e) };
       });
@@ -28,7 +40,7 @@ __d(
         n
       );
     }
-    function d(e, t) {
+    function m(e, t) {
       var n = t.ids.map(function (e) {
         return { id: o("AdsAdObjectRelayIDUtils").adObjectRelayIDToString(e) };
       });
@@ -40,15 +52,15 @@ __d(
         n
       );
     }
-    function m(e, t) {
+    function p(e, t) {
       return t.id == null
         ? null
         : { id: o("AdsAdObjectRelayIDUtils").adObjectRelayIDToString(t.id) };
     }
-    function p(e, t) {
+    function _(e, t) {
       return { id: o("AdsAdObjectRelayIDUtils").adObjectRelayIDToString(t.id) };
     }
-    function _(e, t) {
+    function f(e, t) {
       var n = t.ids.map(function (e) {
         return { id: o("AdsAdObjectRelayIDUtils").adObjectRelayIDToString(e) };
       });
@@ -60,7 +72,7 @@ __d(
         n
       );
     }
-    function f(e, t) {
+    function g(e, t) {
       var n = t.ids.map(function (e) {
         return { id: o("AdsAdObjectRelayIDUtils").adObjectRelayIDToString(e) };
       });
@@ -72,38 +84,35 @@ __d(
         n
       );
     }
-    function g(e) {
+    function h(e) {
       return e.account_id;
     }
-    function h(e) {
+    function y(e) {
       return e.account_currency_ratio_to_usd;
     }
-    function y(e) {
+    function C(e) {
       return e.account_status;
     }
-    function C(e) {
+    function b(e) {
       return e.adtrust_dsl;
     }
-    function b(e) {
+    function v(e) {
       return e.archived_adgroup_count;
     }
-    function v(e) {
+    function S(e) {
       return e.archived_campaign_count;
     }
-    function S(e) {
+    function R(e) {
       return e.archived_campaign_group_count;
     }
-    function R(e) {
+    function L(e) {
       return e.attr_window_deprecation_group;
     }
-    function L(e) {
+    function E(e) {
       return e.attribution_spec;
     }
-    function E(e) {
-      return e.passback_attribution_spec;
-    }
     function k(e) {
-      return e.authorized_country_for_political_ads;
+      return e.passback_attribution_spec;
     }
     function I(e) {
       return e.agency_fee_config;
@@ -169,37 +178,37 @@ __d(
       return e.currency;
     }
     function z(e) {
-      return e.disable_reason;
+      return e.currency;
     }
     function j(e) {
-      return e.default_dsa_beneficiary;
+      return e.disable_reason;
     }
     function K(e) {
-      return e.default_dsa_payor;
+      return e.default_dsa_beneficiary;
     }
     function Q(e) {
-      return e.default_unified_attribution_spec;
+      return e.default_dsa_payor;
     }
     function X(e) {
-      return e.dynamic_probation_dsl;
+      return e.default_unified_attribution_spec;
     }
     function Y(e) {
-      return e.end_advertiser_name;
+      return e.dynamic_probation_dsl;
     }
     function J(e) {
-      return e.funding_source;
+      return e.end_advertiser_name;
     }
     function Z(e) {
-      return e.flex_single_objective;
+      return e.funding_source;
     }
     function ee(e) {
-      return e.__gk_DO_NOT_USE;
+      return e.flex_single_objective;
     }
     function te(e) {
-      return e.self_resolve_uri;
+      return e.__gk_DO_NOT_USE;
     }
     function ne(e) {
-      return e.has_purchase_optimization_eligible_page;
+      return e.self_resolve_uri;
     }
     function re(e) {
       return e.has_combo_cards_on_file;
@@ -208,58 +217,58 @@ __d(
       return e.has_migrated_permissions;
     }
     function ae(e) {
-      return e.has_value_rule_set === !0;
-    }
-    function ie(e) {
       return e.preferred_value_rule_collection;
     }
-    function le(e) {
+    function ie(e) {
       return e.value_rules_placement_suggested_spec;
     }
+    function le(e) {
+      return e.engagement_hub_primary_participant_status;
+    }
     function se(e) {
-      return e.ads_manager_beta_enrollment_status === !0;
+      return e.engagement_hub_primary_participant_business_id;
     }
     function ue(e) {
-      return e.ads_manager_beta_has_opted_out === !0;
+      return e.ads_manager_beta_enrollment_status === !0;
     }
     function ce(e) {
-      return e.ads_manager_beta_ai_recap_visible === !0;
+      return e.ads_manager_beta_has_opted_out === !0;
     }
     function de(e) {
-      return e.ads_manager_beta_universal_composer_visible === !0;
+      return e.ads_manager_beta_ai_recap_visible === !0;
     }
     function me(e) {
-      return e.incremental_conversion_optimization_ad_studies;
+      return e.ads_manager_beta_monitor_agent_visible === !0;
     }
     function pe(e) {
-      return e.io_number;
+      return e.ads_manager_beta_universal_composer_visible === !0;
     }
     function _e(e) {
-      return e.is_biz_migration_eligible;
+      return e.io_number;
     }
     function fe(e) {
-      return e.is_business_allowed_to_advertise;
+      return e.is_biz_migration_eligible;
     }
     function ge(e) {
-      return e.is_business_verification_eligible;
+      return e.is_business_allowed_to_advertise;
     }
     function he(e) {
-      return e.is_ctx_advertiser;
+      return e.is_business_verification_eligible;
     }
     function ye(e) {
-      return e.is_mi_billing_info_updated;
+      return e.is_ctx_advertiser;
     }
     function Ce(e) {
-      return e.is_new_advertiser;
+      return e.is_mi_billing_info_updated;
     }
     function be(e) {
-      return e.is_pinless_debit_eligible;
+      return e.is_new_advertiser;
     }
     function ve(e) {
-      return e.is_tax_id_required;
+      return e.is_pinless_debit_eligible;
     }
     function Se(e) {
-      return e.is_closed_by_advertiser_compromise_bot;
+      return e.is_tax_id_required;
     }
     function Re(e) {
       return e.is_tier_0;
@@ -415,102 +424,87 @@ __d(
         return { id: e };
       });
     }
-    function yt(e, t) {
-      return t.ids.map(function (e) {
-        return { id: e };
-      });
-    }
-    function Ct(e, t) {
-      return t.ids.map(function (e) {
-        return { id: e };
-      });
-    }
-    function bt(e, t) {
-      return t.ids.map(function (e) {
-        return { id: e };
-      });
-    }
-    function vt(e) {
+    function yt(e) {
       return e.is_ba_skip_delayed_eligible;
     }
-    function St(e) {
+    function Ct(e) {
       return e.show_sac_campaign_group_input;
     }
-    function Rt(e) {
+    function bt(e) {
       return e.is_closed_by_advertiser_compromise_bot;
     }
-    function Lt(e) {
+    function vt(e) {
       return e.is_omnichannel_campaign_eligible;
     }
-    function Et(e) {
+    function St(e) {
       return e.is_mm_lite_api_enabled;
     }
-    function kt(e) {
+    function Rt(e) {
       return e.is_wa_lightweight_business;
     }
-    function It(e) {
+    function Lt(e) {
       return e.is_pageless_ctwa_eligible;
     }
-    function Tt(e) {
+    function Et(e) {
       return e.is_youth_ads_pao_basic_advertiser;
     }
-    function Dt(e) {
+    function kt(e) {
       return e.is_youth_ads_pao_basic_advertiser_announcement_eligible;
     }
-    function xt(e) {
+    function It(e) {
       return e.is_eligible_for_advantage_plus_creative_regulated_category;
     }
-    function $t(e) {
+    function Tt(e) {
       return e.live_video_advertiser_details;
     }
-    function Pt(e) {
+    function Dt(e) {
       return e.is_eligible_for_ads_budgets_l2_flex_upsell;
     }
-    function Nt(e) {
+    function xt(e) {
       return e.is_du_flex_defaulting_opt_out_enabled;
     }
-    function Mt(e) {
+    function $t(e) {
       return e.is_using_higher_daily_flex_rate;
     }
-    function wt(e) {
+    function Pt(e) {
       return e.if_viewer_has_permission_to_advertise;
     }
-    function At(e) {
+    function Nt(e) {
       return e.ctx_dfo_objective_defaults;
     }
-    function Ft(e) {
+    function Mt(e) {
       return e.marketing_messages_account_settings;
     }
-    function Ot(e) {
+    function wt(e) {
       return e.is_pending_numbers_exposure_flag_enabled;
     }
-    function Bt(e) {
+    function At(e) {
       return e.is_placement_soft_opt_out_enabled;
     }
-    function Wt(e, t) {
+    function Ft(e, t) {
       return t.id == null
         ? null
         : { id: o("AdsAdObjectRelayIDUtils").adObjectRelayIDToString(t.id) };
     }
     ((l.ClientAdAccount = s),
       (l.self = u),
-      (l.combined_adgroups = c),
-      (l.combined_campaign_groups = d),
-      (l.combined_campaign_group = m),
-      (l.combined_campaign = p),
-      (l.combined_campaign_groups_typed = _),
-      (l.combined_campaigns = f),
-      (l.account_id = g),
-      (l.override_account_currency_ratio_to_usd = h),
-      (l.override_account_status = y),
-      (l.override_adtrust_dsl = C),
-      (l.override_archived_adgroup_count = b),
-      (l.override_archived_campaign_count = v),
-      (l.override_archived_campaign_group_count = S),
-      (l.override_attr_window_deprecation_group = R),
-      (l.override_attribution_spec = L),
-      (l.override_passback_attribution_spec = E),
-      (l.override_authorized_country_for_political_ads = k),
+      (l.ad_account = c),
+      (l.combined_adgroups = d),
+      (l.combined_campaign_groups = m),
+      (l.combined_campaign_group = p),
+      (l.combined_campaign = _),
+      (l.combined_campaign_groups_typed = f),
+      (l.combined_campaigns = g),
+      (l.account_id = h),
+      (l.override_account_currency_ratio_to_usd = y),
+      (l.override_account_status = C),
+      (l.override_adtrust_dsl = b),
+      (l.override_archived_adgroup_count = v),
+      (l.override_archived_campaign_count = S),
+      (l.override_archived_campaign_group_count = R),
+      (l.override_attr_window_deprecation_group = L),
+      (l.override_attribution_spec = E),
+      (l.override_passback_attribution_spec = k),
       (l.agency_fee_config = I),
       (l.override_average_daily_campaign_budget = T),
       (l.override_average_lifetime_campaign_budget = D),
@@ -529,38 +523,38 @@ __d(
       (l.override_can_bypass_fs_check = U),
       (l.override_capabilities = V),
       (l.override_created_time = H),
-      (l.override_currency = G),
-      (l.override_disable_reason = z),
-      (l.override_default_dsa_beneficiary = j),
-      (l.override_default_dsa_payor = K),
-      (l.override_default_unified_attribution_spec = Q),
-      (l.override_dynamic_probation_dsl = X),
-      (l.override_end_advertiser_name = Y),
-      (l.override_funding_source = J),
-      (l.override_flex_single_objective = Z),
-      (l.override_gk_do_not_use = ee),
-      (l.override_self_resolve_uri = te),
-      (l.override_has_purchase_optimization_eligible_page = ne),
+      (l.currency = G),
+      (l.override_currency = z),
+      (l.override_disable_reason = j),
+      (l.override_default_dsa_beneficiary = K),
+      (l.override_default_dsa_payor = Q),
+      (l.override_default_unified_attribution_spec = X),
+      (l.override_dynamic_probation_dsl = Y),
+      (l.override_end_advertiser_name = J),
+      (l.override_funding_source = Z),
+      (l.override_flex_single_objective = ee),
+      (l.override_gk_do_not_use = te),
+      (l.override_self_resolve_uri = ne),
       (l.override_has_combo_cards_on_file = re),
       (l.override_has_migrated_permissions = oe),
-      (l.override_has_value_rule_set = ae),
-      (l.override_preferred_value_rule_collection = ie),
-      (l.override_value_rules_placement_suggested_spec = le),
-      (l.ads_manager_beta_enrollment_status = se),
-      (l.ads_manager_beta_has_opted_out = ue),
-      (l.ads_manager_beta_ai_recap_visible = ce),
-      (l.ads_manager_beta_universal_composer_visible = de),
-      (l.override_incremental_conversion_optimization_ad_studies = me),
-      (l.override_io_number = pe),
-      (l.override_is_biz_migration_eligible = _e),
-      (l.override_is_business_allowed_to_advertise = fe),
-      (l.override_is_business_verification_eligible = ge),
-      (l.override_is_ctx_advertiser = he),
-      (l.override_is_mi_billing_info_updated = ye),
-      (l.override_is_new_advertiser = Ce),
-      (l.override_is_pinless_debit_eligible = be),
-      (l.override_is_tax_id_required = ve),
-      (l.override_is_closed_by_advertiser_compromise_bot_required = Se),
+      (l.override_preferred_value_rule_collection = ae),
+      (l.override_value_rules_placement_suggested_spec = ie),
+      (l.engagement_hub_primary_participant_status = le),
+      (l.engagement_hub_primary_participant_business_id = se),
+      (l.ads_manager_beta_enrollment_status = ue),
+      (l.ads_manager_beta_has_opted_out = ce),
+      (l.ads_manager_beta_ai_recap_visible = de),
+      (l.ads_manager_beta_monitor_agent_visible = me),
+      (l.ads_manager_beta_universal_composer_visible = pe),
+      (l.override_io_number = _e),
+      (l.override_is_biz_migration_eligible = fe),
+      (l.override_is_business_allowed_to_advertise = ge),
+      (l.override_is_business_verification_eligible = he),
+      (l.override_is_ctx_advertiser = ye),
+      (l.override_is_mi_billing_info_updated = Ce),
+      (l.override_is_new_advertiser = be),
+      (l.override_is_pinless_debit_eligible = ve),
+      (l.override_is_tax_id_required = Se),
       (l.override_is_tier_0 = Re),
       (l.override_is_tier_0_full = Le),
       (l.override_is_tier_1 = Ee),
@@ -607,32 +601,29 @@ __d(
       (l.override_suggested_campaign_budget = mt),
       (l.override_page_authorized_country_for_political_ads = pt),
       (l.override_hasSuperRead = _t),
-      (l.bulk_edit_combined_adgroups = ft),
-      (l.editing_combined_adgroups = gt),
-      (l.editing_combined_campaigns = ht),
-      (l.bulk_edit_combined_campaign_groups = yt),
-      (l.editing_combined_campaign_groups = Ct),
-      (l.bulk_edit_combined_campaigns = bt),
-      (l.override_is_ba_skip_delayed_eligible = vt),
-      (l.show_sac_campaign_group_input = St),
-      (l.is_closed_by_advertiser_compromise_bot = Rt),
-      (l.is_omnichannel_campaign_eligible = Lt),
-      (l.is_mm_lite_api_enabled = Et),
-      (l.is_wa_lightweight_business = kt),
-      (l.is_pageless_ctwa_eligible = It),
-      (l.is_youth_ads_pao_basic_advertiser = Tt),
-      (l.is_youth_ads_pao_basic_advertiser_announcement_eligible = Dt),
-      (l.is_eligible_for_advantage_plus_creative_regulated_category = xt),
-      (l.live_video_advertiser_details = $t),
-      (l.is_eligible_for_ads_budgets_l2_flex_upsell = Pt),
-      (l.is_du_flex_defaulting_opt_out_enabled = Nt),
-      (l.is_using_higher_daily_flex_rate = Mt),
-      (l.if_viewer_has_permission_to_advertise = wt),
-      (l.ctx_dfo_objective_defaults = At),
-      (l.marketing_messages_account_settings = Ft),
-      (l.is_pending_numbers_exposure_flag_enabled = Ot),
-      (l.is_placement_soft_opt_out_enabled = Bt),
-      (l.combined_adgroup = Wt));
+      (l.editing_combined_adgroups = ft),
+      (l.editing_combined_campaigns = gt),
+      (l.editing_combined_campaign_groups = ht),
+      (l.override_is_ba_skip_delayed_eligible = yt),
+      (l.show_sac_campaign_group_input = Ct),
+      (l.is_closed_by_advertiser_compromise_bot = bt),
+      (l.is_omnichannel_campaign_eligible = vt),
+      (l.is_mm_lite_api_enabled = St),
+      (l.is_wa_lightweight_business = Rt),
+      (l.is_pageless_ctwa_eligible = Lt),
+      (l.is_youth_ads_pao_basic_advertiser = Et),
+      (l.is_youth_ads_pao_basic_advertiser_announcement_eligible = kt),
+      (l.is_eligible_for_advantage_plus_creative_regulated_category = It),
+      (l.live_video_advertiser_details = Tt),
+      (l.is_eligible_for_ads_budgets_l2_flex_upsell = Dt),
+      (l.is_du_flex_defaulting_opt_out_enabled = xt),
+      (l.is_using_higher_daily_flex_rate = $t),
+      (l.if_viewer_has_permission_to_advertise = Pt),
+      (l.ctx_dfo_objective_defaults = Nt),
+      (l.marketing_messages_account_settings = Mt),
+      (l.is_pending_numbers_exposure_flag_enabled = wt),
+      (l.is_placement_soft_opt_out_enabled = At),
+      (l.combined_adgroup = Ft));
   },
   98,
 );

@@ -6,7 +6,7 @@ __d(
     var e = {
       argumentDefinitions: [],
       kind: "Fragment",
-      metadata: { vultureHash: "cTdpYi0fvO1JRyRckl5mnDSg0z0=" },
+      metadata: null,
       name: "AdIssuesInfoAdIssuesInfoSpecResolver",
       selections: [
         {
@@ -14,6 +14,13 @@ __d(
           args: null,
           kind: "ScalarField",
           name: "additional_info",
+          storageKey: null,
+        },
+        {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "error_category",
           storageKey: null,
         },
         {

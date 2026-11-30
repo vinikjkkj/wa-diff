@@ -8,7 +8,6 @@ __d(
     "adsRelayHackPreloadersCreatePreloadingConfig",
     "adsRelayHackPreloadersMatchesIDsSubsetPreloader",
     "arrayContainsArray",
-    "gkx",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -131,7 +130,7 @@ __d(
         babelHelpers.extends(
           {
             getCustomSubscription: m,
-            ignoreCriticalErrors: r("gkx")("1355"),
+            ignoreCriticalErrors: !0,
             ignoreIfServerDidntBeatJSExecution: !1,
             isScenarioOngoing: o("AdsMgmtPreloadingUtils").isScenarioOngoing,
             raceServerPreloader: !1,
@@ -143,7 +142,7 @@ __d(
         babelHelpers.extends(
           {
             getCustomSubscription: _,
-            ignoreCriticalErrors: r("gkx")("1355"),
+            ignoreCriticalErrors: !0,
             ignoreIfServerDidntBeatJSExecution: !1,
             isScenarioOngoing: o("AdsMgmtPreloadingUtils").isScenarioOngoing,
             raceServerPreloader: !1,

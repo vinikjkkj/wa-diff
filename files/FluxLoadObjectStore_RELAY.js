@@ -7,7 +7,6 @@ __d(
     "FluxReduceStore",
     "Laminar",
     "LoadObject",
-    "abstractMethod",
     "clearImmediate",
     "clearTimeout",
     "immutable",
@@ -33,63 +32,58 @@ __d(
     }
     var m = "FluxLoadObjectStore_RELAY.DATA_UPDATED.",
       p = (function (e) {
-        function t(n, a, i) {
-          var l;
-          ((l = e.call(this, n) || this),
-            (l.$FluxLoadObjectStore_RELAY$p_6 = new Map()),
-            (l.$FluxLoadObjectStore_RELAY$p_11 = function () {
-              (r("clearTimeout")(l.$FluxLoadObjectStore_RELAY$p_8),
-                (l.$FluxLoadObjectStore_RELAY$p_8 = void 0),
-                l.__dispatchDataUpdatedAction());
+        function t(n, a, i, l) {
+          var u;
+          ((u = e.call(this, n) || this),
+            (u.$FluxLoadObjectStore_RELAY$p_6 = new Map()),
+            (u.$FluxLoadObjectStore_RELAY$p_12 = function () {
+              (r("clearTimeout")(u.$FluxLoadObjectStore_RELAY$p_9),
+                (u.$FluxLoadObjectStore_RELAY$p_9 = void 0),
+                u.__dispatchDataUpdatedAction());
             }),
-            (l.$FluxLoadObjectStore_RELAY$p_13 = function () {
-              var e = l.$FluxLoadObjectStore_RELAY$p_1;
-              ((l.$FluxLoadObjectStore_RELAY$p_1 = r("immutable").OrderedSet()),
-                r("clearImmediate")(l.$FluxLoadObjectStore_RELAY$p_2),
-                (l.$FluxLoadObjectStore_RELAY$p_2 = void 0),
-                l.__startLoading(e),
-                l.__doLoadAllImpl(e));
+            (u.$FluxLoadObjectStore_RELAY$p_14 = function () {
+              var e = u.$FluxLoadObjectStore_RELAY$p_1;
+              ((u.$FluxLoadObjectStore_RELAY$p_1 = r("immutable").OrderedSet()),
+                r("clearImmediate")(u.$FluxLoadObjectStore_RELAY$p_2),
+                (u.$FluxLoadObjectStore_RELAY$p_2 = void 0),
+                u.__startLoading(e),
+                u.__doLoadAllImpl(e));
             }),
-            (l.$FluxLoadObjectStore_RELAY$p_10 = c(
-              i || l.__moduleID || l.getDispatchToken(),
+            (u.$FluxLoadObjectStore_RELAY$p_8 = l),
+            (u.$FluxLoadObjectStore_RELAY$p_11 = c(
+              i || u.__moduleID || u.getDispatchToken(),
             )),
-            (l.$FluxLoadObjectStore_RELAY$p_7 = l.getDataUpdatedAction(i)),
-            (l.__environment = a != null ? a : r("AdsManagerRelayEnvironment")),
-            (l.$FluxLoadObjectStore_RELAY$p_1 = r("immutable").OrderedSet()),
-            (l.$FluxLoadObjectStore_RELAY$p_9 = new Set()),
-            (l.$FluxLoadObjectStore_RELAY$p_3 = new Map()),
-            (l.$FluxLoadObjectStore_RELAY$p_4 = new Map()),
-            d(l, t.prototype, "__load") ||
-              d(l, t.prototype, "__loadAll") ||
-              s(0, 88624, l.$FluxLoadObjectStore_RELAY$p_10));
-          var u = l.reduce.bind(l);
-          ((l.reduce = function (e, t) {
-            return t.action &&
-              t.action.type === l.$FluxLoadObjectStore_RELAY$p_7.actionType
-              ? {}
-              : u(e, t);
-          }),
-            (l.$FluxLoadObjectStore_RELAY$p_5 = l.__getChunkSize()),
-            l.$FluxLoadObjectStore_RELAY$p_5 != null &&
-              l.$FluxLoadObjectStore_RELAY$p_5 <= 0 &&
-              (l.$FluxLoadObjectStore_RELAY$p_5 = void 0));
-          var m = l.__getQuery(),
-            p = l.__getVariables(),
+            (u.$FluxLoadObjectStore_RELAY$p_7 = u.getDataUpdatedAction(i)),
+            (u.__environment = a != null ? a : r("AdsManagerRelayEnvironment")),
+            (u.$FluxLoadObjectStore_RELAY$p_1 = r("immutable").OrderedSet()),
+            (u.$FluxLoadObjectStore_RELAY$p_10 = new Set()),
+            (u.$FluxLoadObjectStore_RELAY$p_3 = new Map()),
+            (u.$FluxLoadObjectStore_RELAY$p_4 = new Map()),
+            d(u, t.prototype, "__load") ||
+              d(u, t.prototype, "__loadAll") ||
+              s(0, 88624, u.$FluxLoadObjectStore_RELAY$p_11),
+            (u.$FluxLoadObjectStore_RELAY$p_5 = u.__getChunkSize()),
+            u.$FluxLoadObjectStore_RELAY$p_5 != null &&
+              u.$FluxLoadObjectStore_RELAY$p_5 <= 0 &&
+              (u.$FluxLoadObjectStore_RELAY$p_5 = void 0));
+          var m = u.__getQuery(),
+            p = u.__getVariables(),
             _ = o("relay-runtime").createOperationDescriptor(
               o("relay-runtime").getRequest(m),
               p,
             ),
-            f = l.__environment.lookup(_.fragment);
+            f = u.__environment.lookup(_.fragment);
           return (
-            l.__environment.subscribe(f, function (e) {
-              for (var t of l.$FluxLoadObjectStore_RELAY$p_4) {
+            u.__environment.subscribe(f, function (e) {
+              for (var t of u.$FluxLoadObjectStore_RELAY$p_4) {
                 var n = t[0],
                   r = t[1];
                 r.dirty = !0;
               }
-              l.__queueNotify();
+              u.__queueNotify();
             }),
-            l
+            u.__environment.retain(_),
+            u
           );
         }
         babelHelpers.inheritsLoose(t, e);
@@ -117,17 +111,26 @@ __d(
                     return [];
                   },
                   m + c(t || this.__moduleID || this.getDispatchToken()),
+                  void 0,
+                  void 0,
+                  this.$FluxLoadObjectStore_RELAY$p_8,
                 )),
               this.$FluxLoadObjectStore_RELAY$p_7
             );
           }),
-          (n.reduce = function (t, n) {
-            return r("abstractMethod")("FluxLoadObjectStore_RELAY", "reduce");
+          (n.__reduceForDispatch = function (t, n) {
+            var e = typeof n == "object" ? n : null,
+              r = e == null ? void 0 : e.action;
+            return typeof r == "object" &&
+              (r == null ? void 0 : r.type) ===
+                this.$FluxLoadObjectStore_RELAY$p_7.actionType
+              ? {}
+              : this.reduce(t, n);
           }),
           (n.__queueNotify = function () {
-            this.$FluxLoadObjectStore_RELAY$p_8 == null &&
-              (this.$FluxLoadObjectStore_RELAY$p_8 = r("setTimeout")(
-                this.$FluxLoadObjectStore_RELAY$p_11,
+            this.$FluxLoadObjectStore_RELAY$p_9 == null &&
+              (this.$FluxLoadObjectStore_RELAY$p_9 = r("setTimeout")(
+                this.$FluxLoadObjectStore_RELAY$p_12,
                 0,
               ));
           }),
@@ -137,18 +140,6 @@ __d(
           }),
           (n.getRelayEnvironment = function () {
             return this.__environment;
-          }),
-          (n.__getQuery = function () {
-            return r("abstractMethod")(
-              "FluxLoadObjectStore_RELAY",
-              "__getQuery",
-            );
-          }),
-          (n.__getVariables = function () {
-            return r("abstractMethod")(
-              "FluxLoadObjectStore_RELAY",
-              "__getVariables",
-            );
           }),
           (n.__dispatchDataUpdatedAction = function () {
             this.$FluxLoadObjectStore_RELAY$p_7.dispatch({});
@@ -180,15 +171,15 @@ __d(
           }),
           (n.__isKeyLoaded = function (t) {
             var e = this.__serializeKey(t);
-            return this.$FluxLoadObjectStore_RELAY$p_9.has(e);
+            return this.$FluxLoadObjectStore_RELAY$p_10.has(e);
           }),
           (n.__clearLoadedKeys = function () {
-            this.$FluxLoadObjectStore_RELAY$p_9.clear();
+            this.$FluxLoadObjectStore_RELAY$p_10.clear();
           }),
           (n.get = function (t) {
             var e = this.__isKeyLoaded(t);
             if (!e) {
-              var n = this.getCached(t);
+              var n = this.__getCachedInternal(t);
               n.hasError() &&
                 r("FBLogger")("relay_ads_manager").warn(
                   "Not loaded key has an error",
@@ -196,9 +187,9 @@ __d(
               var o = r("immutable").List.of(t);
               this.__queueLoadAll(o);
             }
-            return this.getCached(t);
+            return this.__getCachedInternal(t);
           }),
-          (n.$FluxLoadObjectStore_RELAY$p_12 = function (t, n) {
+          (n.$FluxLoadObjectStore_RELAY$p_13 = function (t, n) {
             var e = this.__getCachedFromRelayStore(t),
               o;
             if (n != null && n.dirty) {
@@ -213,6 +204,9 @@ __d(
               o
             );
           }),
+          (n.__getCachedInternal = function (t) {
+            return this.getCached(t);
+          }),
           (n.getCached = function (t) {
             var e = this.$FluxLoadObjectStore_RELAY$p_3.get(t);
             if (e != null) return e;
@@ -220,7 +214,7 @@ __d(
             if (n != null && !n.dirty) return n.data;
             var o = this.__isKeyLoaded(t);
             return o
-              ? this.$FluxLoadObjectStore_RELAY$p_12(t, n)
+              ? this.$FluxLoadObjectStore_RELAY$p_13(t, n)
               : r("LoadObject").empty({ creatorModuleID: i.id });
           }),
           (n.markAsDirty = function (t) {
@@ -229,16 +223,10 @@ __d(
           }),
           (n.setLoadedKeys_FOR_TEST_ONLY = function (t) {
             var e = this;
-            this.$FluxLoadObjectStore_RELAY$p_9 = new Set(
+            this.$FluxLoadObjectStore_RELAY$p_10 = new Set(
               Array.from(t).map(function (t) {
                 return e.__serializeKey(t);
               }),
-            );
-          }),
-          (n.__getCachedFromRelayStore = function (t) {
-            return r("abstractMethod")(
-              "FluxLoadObjectStore_RELAY",
-              "__getCachedFromRelayStore",
             );
           }),
           (n.getAll = function (t, n) {
@@ -247,7 +235,7 @@ __d(
               t,
               n,
               function (t) {
-                return e.getCached(t);
+                return e.__getCachedInternal(t);
               },
               "getAll",
             );
@@ -268,7 +256,7 @@ __d(
               t,
               n,
               function (t) {
-                return e.getCached(t);
+                return e.__getCachedInternal(t);
               },
               "getAll",
             );
@@ -288,7 +276,7 @@ __d(
           (n.__queueLoadAll = function (t) {
             (this.$FluxLoadObjectStore_RELAY$p_2 ||
               (this.$FluxLoadObjectStore_RELAY$p_2 = r("setImmediate")(
-                this.$FluxLoadObjectStore_RELAY$p_13,
+                this.$FluxLoadObjectStore_RELAY$p_14,
               )),
               (this.$FluxLoadObjectStore_RELAY$p_1 =
                 this.$FluxLoadObjectStore_RELAY$p_1.union(t)),
@@ -296,14 +284,14 @@ __d(
                 this.$FluxLoadObjectStore_RELAY$p_5 != null &&
                 this.$FluxLoadObjectStore_RELAY$p_1.size >=
                   this.$FluxLoadObjectStore_RELAY$p_5 &&
-                this.$FluxLoadObjectStore_RELAY$p_13());
+                this.$FluxLoadObjectStore_RELAY$p_14());
           }),
           (n.__doLoadAllImpl = function (t, n) {
             n === void 0 && (n = !1);
             var e = this.$FluxLoadObjectStore_RELAY$p_5;
             for (var r of t) {
               var o = this.__serializeKey(r);
-              this.$FluxLoadObjectStore_RELAY$p_9.add(o);
+              this.$FluxLoadObjectStore_RELAY$p_10.add(o);
             }
             if ((this.__updateSoreToShowLoadingState(t), e)) {
               var a = [];

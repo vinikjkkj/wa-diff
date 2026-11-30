@@ -111,6 +111,10 @@ __d(
               n,
               r("AdsAPIDraftFragmentPaths").BUSINESS_FOLDER,
             ),
+            creatorID: r("getByPath")(
+              n,
+              r("AdsAPIDraftFragmentPaths").CREATOR_ID,
+            ),
             deleteOverride: void 0,
             draftID: r("getByPath")(
               n,
@@ -204,6 +208,7 @@ __d(
         adCreationPackageConfig: null,
         businessFolder: null,
         checkoutAction: null,
+        creatorID: null,
         deleteOverride: null,
         draftID: null,
         draftVersion: null,

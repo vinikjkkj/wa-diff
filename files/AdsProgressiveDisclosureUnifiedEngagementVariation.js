@@ -5,7 +5,6 @@ __d(
     "AdsProgressiveDisclosureUtils",
     "EngagementUnitificationGating",
     "react",
-    "react-compiler-runtime",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -23,14 +22,14 @@ __d(
             .StaticExtended
         : null;
     }
-    function c(e, t) {
-      var n = o("EngagementUnitificationGating").getEULaunch1AudienceExperiment(
-          e,
+    function c(e) {
+      var t = o("EngagementUnitificationGating").getEULaunch1AudienceExperiment(
+          !1,
         ),
-        r = o(
+        n = o(
           "EngagementUnitificationGating",
-        ).isEUCreateEditDuplicationNUXEnabled(e);
-      return n || r ? "static_extended_with_hidden_suggestion" : "none";
+        ).isEUCreateEditDuplicationNUXEnabled(!1);
+      return t || n ? "static_extended_with_hidden_suggestion" : "none";
     }
     function d(e) {
       return e !== r("AdsAPIObjectives").OUTCOME_ENGAGEMENT
@@ -46,18 +45,12 @@ __d(
             ).isEUCreateEditDuplicationNUXEnabled(!1);
     }
     function m(e) {
-      var t = o("react-compiler-runtime").c(2),
-        n;
-      e: {
-        if (e == null) {
-          n = !1;
-          break e;
-        }
-        var r;
-        (t[0] !== e ? ((r = d(e)), (t[0] = e), (t[1] = r)) : (r = t[1]),
-          (n = r));
-      }
-      return n;
+      return s(
+        function () {
+          return e == null ? !1 : d(e);
+        },
+        [e],
+      );
     }
     ((l.getProgressiveDisclosureUnifiedEngagementVariation = u),
       (l.getProgressiveDisclosureUnifiedEngagementVariationString = c),

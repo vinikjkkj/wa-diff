@@ -1,7 +1,7 @@
 __d(
   "AdsInstagramVideoUploadStartDataAction",
-  ["Laminar"],
-  function (t, n, r, o, a, i) {
+  ["Laminar", "vulture"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
     var e = n("Laminar").__createAction(
       function () {
@@ -11,8 +11,17 @@ __d(
         return [];
       },
       "INSTAGRAM_VIDEO_UPLOAD_START",
+      void 0,
+      function () {
+        return r("vulture")("wwbHBU6QQk3X1tibHwoGVT0Agl0=");
+      },
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
-    a.exports = e;
+    i.exports = e;
   },
-  null,
+  34,
 );

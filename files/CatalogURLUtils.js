@@ -15,8 +15,22 @@ __d(
         business: ["/commerce_manager", "/commerce"],
         www: ["/commerce_manager", "/commerce"],
       },
-      u = ["home", "settings"];
-    function c(t) {
+      u = ["home", "settings"],
+      c = [
+        "data_sources",
+        "events",
+        "feeds",
+        "products",
+        "sets",
+        "shops_upsell",
+        "templates",
+        "video_creator_review",
+        "video_template_hub",
+      ],
+      d = new RegExp(
+        "(?:^|/)commerce/(\\d+)/(?:" + c.join("|") + ")(?:[/?#]|$)",
+      );
+    function m(t) {
       var n,
         r,
         o = t.getPath(),
@@ -27,30 +41,40 @@ __d(
         });
       if (l) return !0;
       var c = (r = s[a]) != null ? r : [],
-        d = c.some(function (e) {
+        m = c.some(function (e) {
           return o.startsWith(e);
         });
       return (
-        d &&
-        u.some(function (e) {
+        m &&
+        (u.some(function (e) {
           return o.includes(e);
-        })
+        }) ||
+          d.test(o))
       );
     }
-    function d(e) {
+    function p(e) {
       var t = e.pathname,
         n = e.query,
         o = t,
         a = r("QueryString").encode(n);
       return a === "" ? o : o + "?" + a;
     }
-    function m(e) {
-      var t = e.match(/(?:commerce|products)\/catalogs\/(\d+)/);
-      return t != null ? t[1] : null;
+    function _(e, t) {
+      var n = r("QueryString").encode(t);
+      return n === "" ? e : "" + e + (e.includes("?") ? "&" : "?") + n;
     }
-    ((l.isCatalogRoute = c),
-      (l.convertLocationShapeToPath = d),
-      (l.getCatalogIDFromURL = m));
+    function f(e) {
+      var t,
+        n =
+          (t = e.match(/(?:commerce|products)\/catalogs\/(\d+)/)) != null
+            ? t
+            : e.match(d);
+      return n != null ? n[1] : null;
+    }
+    ((l.isCatalogRoute = m),
+      (l.convertLocationShapeToPath = p),
+      (l.appendQueryToCatalogPath = _),
+      (l.getCatalogIDFromURL = f));
   },
   98,
 );

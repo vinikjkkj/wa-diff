@@ -18,7 +18,7 @@ __d(
       m = {};
     ((m[(e = r("AdsBidTypes")).BID_TYPE_MULTI_PREMIUM] = {
       apiValue: (u = r("AdsAPIBidType")).MULTI_PREMIUM,
-      text: s._(/*BTDS*/ "Multi premium"),
+      text: s._(/*BTDS*/ ""),
       value: e.BID_TYPE_MULTI_PREMIUM,
       tabSeparated: [
         (c = r("AdsPEImportExportConstants")).Bid.MULTI_PREMIUM,
@@ -29,35 +29,35 @@ __d(
     }),
       (m[e.BID_TYPE_FCPM] = {
         apiValue: u.FIXED_CPM,
-        text: s._(/*BTDS*/ "FCPM"),
+        text: s._(/*BTDS*/ ""),
         value: e.BID_TYPE_FCPM,
         tabSeparated: [c.Bid.FIXED_CPM, "cpm_fixed"],
         bidOption: d.IMPRESSIONS,
       }),
       (m[e.BID_TYPE_CPC] = {
         apiValue: u.CPC,
-        text: s._(/*BTDS*/ "CPC"),
+        text: s._(/*BTDS*/ ""),
         value: e.BID_TYPE_CPC,
         tabSeparated: [c.Bid.CPC],
         bidOption: d.CLICKS,
       }),
       (m[e.BID_TYPE_CPM] = {
         apiValue: u.CPM,
-        text: s._(/*BTDS*/ "CPM"),
+        text: s._(/*BTDS*/ ""),
         value: e.BID_TYPE_CPM,
         tabSeparated: [c.Bid.CPM],
         bidOption: d.IMPRESSIONS,
       }),
       (m[e.BID_TYPE_MULTI_ABSOLUTE] = {
         apiValue: u.ABSOLUTE_OCPM,
-        text: s._(/*BTDS*/ "Optimized CPM"),
+        text: s._(/*BTDS*/ ""),
         value: e.BID_TYPE_MULTI_ABSOLUTE,
         tabSeparated: [c.Bid.ABSOLUTE_OCPM, "multi_absolute"],
         bidOption: d.IMPRESSIONS,
       }),
       (m[e.BID_TYPE_CPA] = {
         apiValue: u.CPA,
-        text: s._(/*BTDS*/ "CPA"),
+        text: s._(/*BTDS*/ ""),
         value: e.BID_TYPE_CPA,
         tabSeparated: [c.Bid.CPA],
         bidOption: d.OCPM_ACTIONS,
@@ -70,48 +70,47 @@ __d(
           p[e] = f;
         });
       }
-    var g = 5;
-    function h(e) {
+    function g(e) {
       switch (e) {
         case r("AdsAPIBidType").ABSOLUTE_OCPM:
-          return s._(/*BTDS*/ "Optimized CPM");
+          return s._(/*BTDS*/ "");
         case r("AdsAPIBidType").CPA:
-          return s._(/*BTDS*/ "CPA");
+          return s._(/*BTDS*/ "");
         case r("AdsAPIBidType").CPC:
-          return s._(/*BTDS*/ "CPC");
+          return s._(/*BTDS*/ "");
         case r("AdsAPIBidType").CPM:
-          return s._(/*BTDS*/ "CPM");
+          return s._(/*BTDS*/ "");
         case r("AdsAPIBidType").FIXED_CPM:
-          return s._(/*BTDS*/ "FCPM");
+          return s._(/*BTDS*/ "");
         case r("AdsAPIBidType").FIXED_PRICING:
-          return s._(/*BTDS*/ "FCPC");
+          return s._(/*BTDS*/ "");
         case r("AdsAPIBidType").MULTI_PREMIUM:
-          return s._(/*BTDS*/ "Multi");
+          return s._(/*BTDS*/ "");
         case r("AdsAPIBidType").RELATIVE_OCPM:
-          return s._(/*BTDS*/ "Optimized CPM");
+          return s._(/*BTDS*/ "");
         case r("AdsAPIBidType").RTB:
-          return s._(/*BTDS*/ "CPM RTB");
+          return s._(/*BTDS*/ "");
         default:
           return "";
       }
     }
-    function y(e) {
+    function h(e) {
       return r("AdsAPIBidInfoFieldsLabels")[e] || e;
     }
-    function C(e) {
-      var t = R(e);
+    function y(e) {
+      var t = S(e);
       return m[t];
     }
+    function C() {
+      return s._(/*BTDS*/ "");
+    }
     function b() {
-      return s._(/*BTDS*/ "Auto");
+      return s._(/*BTDS*/ "");
     }
     function v() {
-      return s._(/*BTDS*/ "Highest value");
+      return s._(/*BTDS*/ "");
     }
-    function S() {
-      return s._(/*BTDS*/ "Minimum ROAS");
-    }
-    function R(e) {
+    function S(e) {
       var t = r("AdsAPIBidType");
       if (t[e]) {
         var n = t[e];
@@ -119,14 +118,12 @@ __d(
       }
       return +e;
     }
-    ((l.RANGE_THRESHOLD = g),
-      (l.getBidTypeString = h),
-      (l.getBidInfoFieldLabel = y),
-      (l.getBidTypeInfo = C),
-      (l.getAutoLabel = b),
-      (l.getHighestValueLabel = v),
-      (l.getMinimumROASLabel = S),
-      (l.bidTypeToLegacyValue = R));
+    ((l.getBidTypeString = g),
+      (l.getBidInfoFieldLabel = h),
+      (l.getBidTypeInfo = y),
+      (l.getAutoLabel = C),
+      (l.getHighestValueLabel = b),
+      (l.getMinimumROASLabel = v));
   },
   226,
 );

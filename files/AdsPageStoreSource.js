@@ -1,14 +1,13 @@
 __d(
   "AdsPageStoreSource",
   [
-    "AdsAccountStore",
     "AdsPageStoreSourceFragment.graphql",
     "AdsPageStoreSourceLoadedQuery.graphql",
     "AdsPageStoreSourceServerQuery",
     "FBLogger",
+    "LoadObject",
     "RelayHooks",
     "ReverseInteropStoreSourceBase",
-    "justknobx",
     "promiseDone",
     "readClientFragment",
     "relay-runtime",
@@ -17,9 +16,10 @@ __d(
     "use strict";
     var e,
       s,
-      u = e !== void 0 ? e : (e = n("AdsPageStoreSourceLoadedQuery.graphql")),
-      c = s !== void 0 ? s : (s = n("AdsPageStoreSourceFragment.graphql")),
-      d = (function (e) {
+      u = r("LoadObject").withValue(null, { creatorModuleID: i.id }),
+      c = e !== void 0 ? e : (e = n("AdsPageStoreSourceLoadedQuery.graphql")),
+      d = s !== void 0 ? s : (s = n("AdsPageStoreSourceFragment.graphql")),
+      m = (function (e) {
         function t() {
           return e.apply(this, arguments) || this;
         }
@@ -27,7 +27,7 @@ __d(
         var n = t.prototype;
         return (
           (n.__getQuery = function () {
-            return u;
+            return c;
           }),
           (n.__getVariables = function () {
             return {};
@@ -36,7 +36,7 @@ __d(
             var e = this;
             (a === void 0 && (a = !1),
               t.forEach(function (e) {
-                m(e);
+                p(e);
               }));
             var i = t.map(function (e) {
                 return e == null ? void 0 : e.toString();
@@ -44,23 +44,18 @@ __d(
               l = "loaded_pages",
               s = "Page";
             this.updateRecords(i, l, s);
-            var u = { ids: i };
-            r("justknobx")._("4032") &&
-              (u = {
-                ad_account_id: r("AdsAccountStore").getSelectedAccountID(),
-                ids: i,
-              });
-            var c = o("RelayHooks")
-              .fetchQuery(
-                this.__environment,
-                r("AdsPageStoreSourceServerQuery"),
-                u,
-                { fetchPolicy: a ? "network-only" : "store-or-network" },
-              )
-              .toPromise()
-              .catch(function (r) {
-                return e.handleFetchQueryError(t, n, r);
-              });
+            var u = { ids: i },
+              c = o("RelayHooks")
+                .fetchQuery(
+                  this.__environment,
+                  r("AdsPageStoreSourceServerQuery"),
+                  u,
+                  { fetchPolicy: a ? "network-only" : "store-or-network" },
+                )
+                .toPromise()
+                .catch(function (r) {
+                  return e.handleFetchQueryError(t, n, r);
+                });
             r("promiseDone")(c);
           }),
           (n.__updateRelayCacheRecords = function (t) {
@@ -74,7 +69,7 @@ __d(
                 (Object.entries(t).forEach(function (e) {
                   var t = e[0],
                     o = e[1];
-                  m(t);
+                  p(t);
                   var a = r.get(t == null ? void 0 : t.toString());
                   (a == null ? void 0 : a.getType()) === n &&
                     Object.entries(o).forEach(function (e) {
@@ -107,7 +102,7 @@ __d(
             );
           }),
           (n.updateRelayWhatsappRecords = function (t, n) {
-            m(t);
+            p(t);
             var e = "whatsapp_numbers_info",
               r = "XFBCTWAWhatsAppNumbersInfo",
               a = t == null ? void 0 : t.toString();
@@ -147,40 +142,45 @@ __d(
           (n.__getCached = function (t, n) {
             var e = this;
             t.forEach(function (e) {
-              m(e);
+              p(e);
             });
-            var o = t.map(function (e) {
+            var a = t.map(function (e) {
                 return e == null ? void 0 : e.toString();
               }),
-              a = o.map(function (t) {
-                return {
-                  key: t,
-                  value: r("readClientFragment")(
-                    e.__environment,
-                    r("AdsPageStoreSourceServerQuery"),
-                    c,
-                    { ids: [t] },
-                    {},
-                    t,
-                    function (e) {
-                      return e == null ? void 0 : e.basepage_spec;
-                    },
-                  ),
-                };
+              i = this.__environment.getStore().getSource(),
+              l = a.map(function (t) {
+                var n = i.get(t);
+                return n != null &&
+                  o("relay-runtime").Record.getType(n) !== "Page"
+                  ? { key: t, value: u }
+                  : {
+                      key: t,
+                      value: r("readClientFragment")(
+                        e.__environment,
+                        r("AdsPageStoreSourceServerQuery"),
+                        d,
+                        { ids: [t] },
+                        {},
+                        t,
+                        function (e) {
+                          return e == null ? void 0 : e.basepage_spec;
+                        },
+                      ),
+                    };
               });
-            return a;
+            return l;
           }),
           t
         );
       })(r("ReverseInteropStoreSourceBase"));
-    function m(e) {
+    function p(e) {
       (e === null || typeof e == "number" || e === "0" || e === "") &&
         r("FBLogger")("relay_ads_manager").warn(
           "Invalid page id value, got %s",
           e,
         );
     }
-    l.default = d;
+    l.default = m;
   },
   98,
 );

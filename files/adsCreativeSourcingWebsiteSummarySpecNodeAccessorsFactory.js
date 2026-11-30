@@ -3,6 +3,7 @@ __d(
   [
     "AdsAdObjectsAccessorUtils",
     "adsCreativeSourcingActionMetadataAccessorsFactory",
+    "adsCreativeSourcingLandingPageLongformNodeAccessorsFactory",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -22,6 +23,15 @@ __d(
             e,
             t,
             "is_summary_text_available",
+          ),
+          landing_page_longform: r(
+            "adsCreativeSourcingLandingPageLongformNodeAccessorsFactory",
+          )(
+            function (t) {
+              var n;
+              return (n = e(t)) == null ? void 0 : n.landing_page_longform;
+            },
+            [].concat(t, ["landing_page_longform"]),
           ),
           page_text_signals_asset_id: n.basicFieldAccessorFactory(
             e,
@@ -56,6 +66,7 @@ __d(
             "selling_points",
           ),
           summary_text: n.basicFieldAccessorFactory(e, t, "summary_text"),
+          webu_request_id: n.basicFieldAccessorFactory(e, t, "webu_request_id"),
         },
       );
     }

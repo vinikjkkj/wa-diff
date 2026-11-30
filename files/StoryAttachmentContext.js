@@ -1,12 +1,6 @@
 __d(
   "StoryAttachmentContext",
-  [
-    "CometRelay",
-    "StoryAttachmentContext_story.graphql",
-    "react",
-    "react-compiler-runtime",
-    "uuidv4",
-  ],
+  ["CometRelay", "StoryAttachmentContext_story.graphql", "react", "uuidv4"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -22,52 +16,32 @@ __d(
         videoPlayerSessionID: null,
       });
     function _(t) {
-      var a,
-        i,
-        l,
-        s,
-        c = o("react-compiler-runtime").c(8),
-        d = t.children,
-        m = t.story,
-        _ = o("CometRelay").useFragment(
+      var a = t.children,
+        i = t.story,
+        l = o("CometRelay").useFragment(
           e !== void 0 ? e : (e = n("StoryAttachmentContext_story.graphql")),
-          m,
+          i,
         ),
-        f = (a = _ == null ? void 0 : _.post_id) != null ? a : null,
-        g =
-          (i = _ == null || (l = _.actors) == null ? void 0 : l[0]) != null
-            ? i
-            : null,
-        h = (s = _ == null ? void 0 : _.message) != null ? s : null,
-        y;
-      c[0] === Symbol.for("react.memo_cache_sentinel")
-        ? ((y = r("uuidv4")()), (c[0] = y))
-        : (y = c[0]);
-      var C;
-      c[1] !== f || c[2] !== g || c[3] !== h
-        ? ((C = {
-            postId: f,
-            storyActor: g,
-            storyMessage: h,
-            videoPlayerSessionID: y,
-          }),
-          (c[1] = f),
-          (c[2] = g),
-          (c[3] = h),
-          (c[4] = C))
-        : (C = c[4]);
-      var b = C,
-        v;
-      return (
-        c[5] !== d || c[6] !== b
-          ? ((v = u.jsx(p.Provider, { value: b, children: d })),
-            (c[5] = d),
-            (c[6] = b),
-            (c[7] = v))
-          : (v = c[7]),
-        v
-      );
+        s = m(
+          function () {
+            var e, t, n, o;
+            return {
+              postId: (e = l == null ? void 0 : l.post_id) != null ? e : null,
+              storyActor:
+                (t = l == null || (n = l.actors) == null ? void 0 : n[0]) !=
+                null
+                  ? t
+                  : null,
+              storyMessage:
+                (o = l == null ? void 0 : l.message) != null ? o : null,
+              videoPlayerSessionID: r("uuidv4")(),
+            };
+          },
+          [l],
+        );
+      return u.jsx(p.Provider, { value: s, children: a });
     }
+    _.displayName = _.name + " [from " + i.id + "]";
     function f() {
       return d(p);
     }

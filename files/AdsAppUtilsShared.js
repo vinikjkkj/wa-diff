@@ -10,46 +10,45 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e,
-      s,
-      u,
-      c = {
-        isAppInstall: function (t) {
-          return (
-            t === r("AdsAPIObjectives").APP_INSTALLS ||
-            t === r("AdsAPIObjectives").MOBILE_APP_INSTALLS ||
-            t === r("AdsAPIObjectives").CANVAS_APP_INSTALLS
-          );
-        },
-        isCanvasLink: function (t) {
-          if (t == null) return !1;
-          var e = c.safeParseURI(t);
-          return !!e && r("isCanvasAppURI")(e);
-        },
-        isGameroomURL: function (t) {
-          if (t == null) return !1;
-          var e = c.safeParseURI(t);
-          return (
-            !!e &&
-            r("isFacebookURI")(e) &&
-            e.getPath() === "/gameroom_ad_target"
-          );
-        },
-        isFacebookDesktopURL: function (t) {
-          return t == null ? !1 : c.isCanvasLink(t) || c.isGameroomURL(t);
-        },
-        safeParseURI: function (t) {
-          return typeof t == "string" ? c.tryParseURI(t) : t;
-        },
-        tryParseURI: function (n) {
-          var t = (e || (e = r("URIBase"))).tryParse(
-            n,
-            s || (s = r("PHPQuerySerializer")),
-          );
-          return t ? new (u || (u = r("URI")))(t) : null;
-        },
-      };
-    i.exports = c;
+    var e, s, u;
+    function c(e) {
+      return (
+        e === r("AdsAPIObjectives").APP_INSTALLS ||
+        e === r("AdsAPIObjectives").MOBILE_APP_INSTALLS ||
+        e === r("AdsAPIObjectives").CANVAS_APP_INSTALLS
+      );
+    }
+    function d(e) {
+      if (e == null) return !1;
+      var t = _(e);
+      return !!t && r("isCanvasAppURI")(t);
+    }
+    function m(e) {
+      if (e == null) return !1;
+      var t = _(e);
+      return (
+        !!t && r("isFacebookURI")(t) && t.getPath() === "/gameroom_ad_target"
+      );
+    }
+    function p(e) {
+      return e == null ? !1 : d(e) || m(e);
+    }
+    function _(e) {
+      return typeof e == "string" ? f(e) : e;
+    }
+    function f(t) {
+      var n = (e || (e = r("URIBase"))).tryParse(
+        t,
+        s || (s = r("PHPQuerySerializer")),
+      );
+      return n ? new (u || (u = r("URI")))(n) : null;
+    }
+    ((l.isAppInstall = c),
+      (l.isCanvasLink = d),
+      (l.isGameroomURL = m),
+      (l.isFacebookDesktopURL = p),
+      (l.safeParseURI = _),
+      (l.tryParseURI = f));
   },
-  34,
+  98,
 );

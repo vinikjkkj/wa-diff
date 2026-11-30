@@ -2,6 +2,7 @@ __d(
   "AdsCampaignGroupRecordAccessors",
   [
     "AdsAdObjectsAccessorUtils",
+    "adsAutoScaleConfigFieldAccessorsFactory",
     "adsCampaignGroupABTestConfigAccessorsFactory",
     "adsCampaignGroupAdCreationPackageConfigAccessorsFactory",
     "adsCampaignGroupAdvertiserIntentAccessorsFactory",
@@ -64,6 +65,13 @@ __d(
               return (n = t(e)) == null ? void 0 : n.agency_fee_config;
             },
             [].concat(n, ["agency_fee_config"]),
+          ),
+          auto_scale_config: r("adsAutoScaleConfigFieldAccessorsFactory")(
+            function (e) {
+              var n;
+              return (n = t(e)) == null ? void 0 : n.auto_scale_config;
+            },
+            [].concat(n, ["auto_scale_config"]),
           ),
           automation_unified_campaign_type: e.basicFieldAccessorFactory(
             t,
@@ -295,6 +303,11 @@ __d(
               return (n = t(e)) == null ? void 0 : n.promoted_object;
             },
             [].concat(n, ["promoted_object"]),
+          ),
+          rf_campaign_type: e.basicFieldAccessorFactory(
+            t,
+            n,
+            "rf_campaign_type",
           ),
           should_prorate_budget: e.basicFieldAccessorFactory(
             t,

@@ -10,17 +10,20 @@ __d(
     "AdsDaisyChainWhatsAppFromInstagramStore",
     "AdsDefaultPageDataProvider",
     "AdsLeadGenConversionValueExpressionUtils",
+    "AdsLoadStateUtils_LEGACY",
     "AdsManagerIGLoginUtils",
     "AdsMessagesDefaultDestinationUtils",
     "AdsMutators",
     "AdsPageInstagramAccountStore_RELAY",
     "AdsPageStore",
     "AdsPromotedObjectTypes",
+    "CTDSDDefaultingIGOnlyResponsiveFunnelLogger",
     "ValueAdjustmentRuleAdjustmentSignType",
     "adsCFGetPageStoreState_HACK",
     "immutable",
     "isCampaignEligibleForVAR",
     "isFalsey",
+    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -44,12 +47,21 @@ __d(
           null
       )
         return t;
-      var a = p(n);
+      var a = _(n);
       return a == null || r("isFalsey")(a.id)
         ? t
         : r("AdsCampaignRecordAccessors").promoted_object.page_id.set(a.id, t);
     }
-    function c(e, t, n, a, i, l, s, u) {
+    function c(e, t, n, a) {
+      return !o("AdsManagerIGLoginUtils").getIsIGLogin(e) ||
+        t !== r("AdsAPIObjectives").OUTCOME_LEADS ||
+        a == null ||
+        (n !== r("AdsPromotedObjectTypes").PIXEL &&
+          n !== r("AdsPromotedObjectTypes").WEBSITE_AND_INSTANT_FORM)
+        ? !1
+        : r("justknobx")._("1047");
+    }
+    function d(e, t, n, a, i, l, s, u) {
       var c;
       if (
         !o("isCampaignEligibleForVAR").isCampaignEligibleForVAR(
@@ -78,8 +90,8 @@ __d(
       }
       return l;
     }
-    function d(e, t, n) {
-      var o = p(n);
+    function m(e, t, n) {
+      var o = _(n);
       if (o == null || r("isFalsey")(o.id)) return e;
       var a = e;
       return (
@@ -88,75 +100,166 @@ __d(
         a
       );
     }
-    function m(e, t) {
+    function p(e, t) {
       var n = r("AdsAdgroupSemanticFields").pageID.get(t, e);
       if (n != null) return e;
-      var o = p();
+      var o = _();
       return o == null || r("isFalsey")(o.id)
         ? e
         : r("AdsAdgroupSemanticFields").pageID.set(t, e, o.id);
     }
-    function p(e) {
+    function _(e) {
       var t = r("adsCFGetPageStoreState_HACK")();
       return o("AdsCFFindEligiblePageStoreUtils").findEligiblePage(t, e, !0);
     }
-    function _(e, t, n, a, i, l) {
-      var s, u, c;
-      if (o("AdsManagerIGLoginUtils").getIsIGLogin(e))
-        return r("AdCampaignDestination").INSTAGRAM_DIRECT;
-      var d = e.account_id,
-        m = e.capabilities,
-        p = e.segment,
-        _ =
-          (s = r("AdsDefaultPageDataProvider")().get(d).getValue()) == null
-            ? void 0
-            : s.pageID;
-      a != null && a !== _ && (_ = a);
-      var f = r("adsCFGetPageStoreState_HACK")();
-      if (_ == null)
-        return t === r("AdsAPIObjectives").OUTCOME_ENGAGEMENT &&
+    function f(e, t, n, o, a, i) {
+      var l, s;
+      return (l =
+        (s = g(e, t, n, o, a, i)) == null ? void 0 : s.defaultDestination) !=
+        null
+        ? l
+        : r("AdCampaignDestination").UNDEFINED;
+    }
+    function g(e, t, n, a, i, l, s) {
+      var u, c, d, m, p;
+      s === void 0 && (s = !1);
+      var _ = {
+        adAccountID: e.account_id,
+        source: "odax_smart_default",
+        objective: t,
+        conversionLocation: n,
+        extraData: {
+          apply_initial_creation_default: s.toString(),
+          is_creation_package: l.toString(),
+        },
+      };
+      if (
+        (o(
+          "CTDSDDefaultingIGOnlyResponsiveFunnelLogger",
+        ).logCTDSDDefaultingIGOnlyResponsiveFunnelStep("odax_entered", _),
+        o("AdsManagerIGLoginUtils").getIsIGLogin(e))
+      )
+        return (
+          o(
+            "CTDSDDefaultingIGOnlyResponsiveFunnelLogger",
+          ).logCTDSDDefaultingIGOnlyResponsiveFunnelStep("odax_ig_login", _),
+          {
+            defaultDestination: r("AdCampaignDestination").INSTAGRAM_DIRECT,
+            factor: o("AdsMessagesDefaultDestinationUtils").DefaultingFactor
+              .PagelessAdvertiser,
+          }
+        );
+      var f = e.account_id,
+        g = e.capabilities,
+        h = e.segment,
+        y = r("AdsDefaultPageDataProvider")().get(f),
+        C = (u = y.getValue()) == null ? void 0 : u.pageID;
+      a != null && a !== C && (C = a);
+      var b = r("adsCFGetPageStoreState_HACK")();
+      if (C == null)
+        return (
+          o(
+            "CTDSDDefaultingIGOnlyResponsiveFunnelLogger",
+          ).logCTDSDDefaultingIGOnlyResponsiveFunnelStep(
+            y.isLoading()
+              ? "odax_default_page_loading"
+              : y.hasError()
+                ? "odax_default_page_error"
+                : y.hasValue()
+                  ? "odax_default_page_missing"
+                  : "odax_default_page_empty",
+            _,
+          ),
+          t === r("AdsAPIObjectives").OUTCOME_ENGAGEMENT &&
           n === r("AdsPromotedObjectTypes").MESSENGER &&
-          (!f || f.size === 0)
-          ? r("AdCampaignDestination").INSTAGRAM_DIRECT
-          : r("AdCampaignDestination").MESSENGER;
-      var g = r("AdsPageStore").getLoadObject(_).getValue();
-      if (g == null) return r("AdCampaignDestination").UNDEFINED;
-      var h = r("AdsPageInstagramAccountStore_RELAY").get(_),
-        y = o("AdsMessagesDefaultDestinationUtils").pageHasIGAccountConnected(
-          _,
-          h,
+          (!b || b.size === 0)
+            ? {
+                defaultDestination: r("AdCampaignDestination").INSTAGRAM_DIRECT,
+                factor: o("AdsMessagesDefaultDestinationUtils").DefaultingFactor
+                  .NoDefaultOrFallbackPage,
+              }
+            : {
+                defaultDestination: r("AdCampaignDestination").MESSENGER,
+                factor: o("AdsMessagesDefaultDestinationUtils").DefaultingFactor
+                  .NoDefaultOrFallbackPage,
+              }
+        );
+      var v = r("AdsPageStore").getLoadObject(C).getValue();
+      if (v == null)
+        return (
+          o(
+            "CTDSDDefaultingIGOnlyResponsiveFunnelLogger",
+          ).logCTDSDDefaultingIGOnlyResponsiveFunnelStep(
+            "odax_page_not_loaded",
+            babelHelpers.extends({}, _, { pageID: C }),
+          ),
+          null
+        );
+      var S = r("AdsPageInstagramAccountStore_RELAY").get(C),
+        R = o("AdsMessagesDefaultDestinationUtils").pageHasIGAccountConnected(
+          C,
+          S,
         ),
-        C = y.getValue() || !1,
-        b = null,
-        v = (u = e.business) == null ? void 0 : u.id;
-      (v != null &&
-        (b = r("AdsBusinessWhatsAppBusinessAccountProvider")()
-          .get(v)
+        L = R.getValue() || !1,
+        E = null,
+        k = (c = e.business) == null ? void 0 : c.id;
+      (k != null &&
+        (E = r("AdsBusinessWhatsAppBusinessAccountProvider")()
+          .get(k)
           .getValue()),
-        (b =
-          (c = b) == null
+        (E =
+          (d = E) == null
             ? void 0
-            : c.filter(function (e) {
+            : d.filter(function (e) {
                 return (
                   e.whatsAppNumberConnectionStatus === "linked".toUpperCase()
                 );
               })));
-      var S = r("AdsDaisyChainWhatsAppFromInstagramStore").get(_);
-      return o(
-        "AdsMessagesDefaultDestinationUtils",
-      ).getDefaultMessageDestinationResult(
-        { segment: p, capabilities: m },
-        g,
-        C,
-        t,
-        n,
-        i,
-        l,
-        b,
-        S,
-      ).defaultDestination;
+      var I = r("AdsDaisyChainWhatsAppFromInstagramStore").get(C),
+        T = o(
+          "AdsMessagesDefaultDestinationUtils",
+        ).getDefaultMessageDestinationResult(
+          { segment: h, capabilities: g },
+          v,
+          L,
+          t,
+          n,
+          i,
+          l,
+          E,
+          I,
+        );
+      return s
+        ? (m = o(
+            "AdsMessagesDefaultDestinationUtils",
+          ).getIGOnlyResponsiveCreationDefault(
+            T.factor,
+            v,
+            o("AdsLoadStateUtils_LEGACY").isLoaded(S) &&
+              ((p = S.instagram_accounts) == null ? void 0 : p.data.length) ===
+                1 &&
+              L,
+            t,
+            n,
+            babelHelpers.extends({}, _, {
+              extraData: babelHelpers.extends({}, _.extraData, {
+                ig_connection_loading: R.isLoading().toString(),
+                ig_connection_error: R.hasError().toString(),
+                ig_connection_has_value: R.hasValue().toString(),
+              }),
+            }),
+          )) != null
+          ? m
+          : T
+        : (o(
+            "CTDSDDefaultingIGOnlyResponsiveFunnelLogger",
+          ).logCTDSDDefaultingIGOnlyResponsiveFunnelStep(
+            "odax_initial_creation_default_skipped",
+            babelHelpers.extends({}, _, { pageID: v.id }),
+          ),
+          T);
     }
-    function f(e, t, n, a) {
+    function h(e, t, n, a) {
       if (
         e &&
         t === r("AdsAPIObjectives").OUTCOME_LEADS &&
@@ -165,14 +268,14 @@ __d(
           "AdsLeadGenConversionValueExpressionUtils",
         ).isAccountEligibleForLeadGenConversionValueExpression()
       ) {
-        var i = g(a);
+        var i = y(a);
         return i;
       }
       return r(
         "AdsCampaignRecordAccessors",
       ).conversion_value_expression_spec.delete(a);
     }
-    function g(e) {
+    function y(e) {
       var t = [];
       return (
         t.push({
@@ -194,13 +297,15 @@ __d(
       );
     }
     ((l.maybeRetainOrDefaultPageID = u),
-      (l.maybeClearValueAdjustmentRuleCollectionID = c),
-      (l.maybeSetDefaultPageLink = d),
-      (l.maybeSetDefaultPageIDOnAdgroup = m),
-      (l.getDefaultPage = p),
-      (l.getMessagesMultiDestination = _),
-      (l.maybeSetConversionValueExpressionSpec = f),
-      (l.setCampaignConversionValueExpressionSpec = g));
+      (l.shouldDefaultIABPForWebsiteLeadAds = c),
+      (l.maybeClearValueAdjustmentRuleCollectionID = d),
+      (l.maybeSetDefaultPageLink = m),
+      (l.maybeSetDefaultPageIDOnAdgroup = p),
+      (l.getDefaultPage = _),
+      (l.getMessagesMultiDestination = f),
+      (l.getMessagesMultiDestinationResult = g),
+      (l.maybeSetConversionValueExpressionSpec = h),
+      (l.setCampaignConversionValueExpressionSpec = y));
   },
   98,
 );

@@ -9,7 +9,7 @@ __d(
     "AdsInstagramProfileUtils",
     "AdsInterfacesLogger",
     "AdsManagerIGLoginUtils",
-    "AdsPlacementIneligibilityReason",
+    "AdsPlacementIneligibilityTrafficReasons",
     "AdsPromotedObjectTypes",
     "ApiDynamicCreativeOptimizationTypes",
     "UnifiedProfileVisitStrings",
@@ -52,10 +52,7 @@ __d(
       return c(e, t);
     }
     function _(e, t, n, o) {
-      if (n === r("AdCampaignDestination").FACEBOOK_PAGE) return !1;
-      var a = c(e, t) && r("gkx")("16212"),
-        i = d(e, t, o);
-      return a || i;
+      return n === r("AdCampaignDestination").FACEBOOK_PAGE ? !1 : d(e, t, o);
     }
     function f(e, t) {
       return (
@@ -115,18 +112,20 @@ __d(
       switch (e) {
         case r("AdCampaignDestination").INSTAGRAM_PROFILE:
           return o(
-            "AdsPlacementIneligibilityReason",
+            "AdsPlacementIneligibilityTrafficReasons",
           ).createIGProfileVisitTrafficReason();
         case r("AdCampaignDestination").FACEBOOK_PAGE:
           return o(
-            "AdsPlacementIneligibilityReason",
+            "AdsPlacementIneligibilityTrafficReasons",
           ).createFBPageVisitTrafficReason();
         case r("AdCampaignDestination").INSTAGRAM_PROFILE_AND_FACEBOOK_PAGE:
           return o(
-            "AdsPlacementIneligibilityReason",
+            "AdsPlacementIneligibilityTrafficReasons",
           ).createIGProfileAndFBPageVisitTrafficReason();
         default:
-          return o("AdsPlacementIneligibilityReason").createGenericReason();
+          return o(
+            "AdsPlacementIneligibilityTrafficReasons",
+          ).createGenericReason();
       }
     }
     function E(e) {

@@ -12,8 +12,8 @@ __d(
     "AdsODAXUtils",
     "AdsPromotedObjectTypes",
     "CreativeAssetGroupsFlowSafeUtils",
+    "PromoAdsMoveToL1GatingUtils",
     "ads-lib-urllib",
-    "adsConvertAdObjectRecordToPlainJS",
     "gkx",
   ],
   function (t, n, r, o, a, i, l) {
@@ -28,17 +28,12 @@ __d(
         r("AdsAPIOptimizationGoals").VALUE,
       ],
       m = [
-        "AD_OPTIMIZATION_GOAL_OFFSITE_CONVERSIONS",
-        "AD_OPTIMIZATION_GOAL_RETURN_ON_AD_SPEND",
-        "AD_OPTIMIZATION_GOAL_VALUE",
-      ],
-      p = [
         (s = r("AdsPromotedObjectTypes")).PIXEL,
         s.PRODUCT_SET,
         s.WEBSITE_AND_IN_STORE,
       ],
-      _ = [s.PIXEL, s.PRODUCT_SET, s.WEBSITE_AND_IN_STORE, s.WEB_AND_APP];
-    function f(e) {
+      p = [s.PIXEL, s.PRODUCT_SET, s.WEBSITE_AND_IN_STORE, s.WEB_AND_APP];
+    function _(e) {
       var t = e.adgroup;
       return !!(
         o("AdsCollectionsAdUtils").isCollectionsAd(t.creative) ||
@@ -47,13 +42,13 @@ __d(
         ).isFormatCreativeAssetGroupsFromAdgroupRecord(t)
       );
     }
-    function g(e) {
+    function f(e) {
       return (
         e === r("AdsPromotedObjectTypes").WEBSITE_AND_IN_STORE &&
         r("gkx")("6787") === !0
       );
     }
-    var h = [
+    var g = [
         "PURCHASE",
         "ADD_TO_CART",
         "ADD_TO_WISHLIST",
@@ -62,18 +57,13 @@ __d(
         "START_TRIAL",
         "SUBSCRIBE",
       ],
-      y = [
+      h = [
         (u = r("AdsAPIObjectives")).CONVERSIONS,
         u.OUTCOME_SALES,
         u.PRODUCT_CATALOG_SALES,
         u.WEBSITE_CONVERSIONS,
       ],
-      C = [
-        "EMAIL_CAPTURE_GENERIC_CODE",
-        "EMAIL_CAPTURE_NON_SHOPIFY",
-        "EMAIL_CAPTURE_SHOPIFY",
-      ],
-      b = [
+      y = [
         "AD_CREATIVE_DESCRIPTION",
         "AD_CREATIVE_HEADLINE",
         "AD_CREATIVE_MANUAL_COUPON_CODES",
@@ -84,7 +74,7 @@ __d(
         "PROVIDED_BY_MERCHANT",
         "PROVIDED_BY_MERCHANT_OFFER_MANAGEMENT",
       ],
-      v = (e = n("$InternalEnum"))({
+      C = (e = n("$InternalEnum"))({
         ELIGIBLE: "eligible",
         AD_ACCOUNT_LEVEL_OPT_IN: "ad_account_level_opt_in",
         AD_ACCOUNT_NOT_ELIGIBLE: "ad_account_not_eligible",
@@ -115,13 +105,13 @@ __d(
         CREATIVE_FORMAT_NOT_ELIGIBLE: "creative_format_not_eligible",
         CES_CONNECTED_SOURCES_MISMATCH: "ces_connected_sources_mismatch",
       }),
-      S = e({
+      b = e({
         ELIGIBLE_UNIQUE_CODE: "eligible_unique_code",
         ELIGIBLE_GENERIC_CODE: "eligible_generic_code",
         AD_ACCOUNT_NOT_ELIGIBLE: "ad_account_not_eligible",
         PAGE_NOT_ELIGIBLE: "page_not_eligible",
       }),
-      R = e({
+      v = e({
         AD_ACCOUNT_NOT_ELIGIBLE_FOR_INCENTIVE_ADVERTISER_EXPERIENCE:
           "ad_account_not_eligible_for_incentive_advertiser_experience",
         AD_ACCOUNT_NOT_ELIGIBLE_FOR_DEFAULT_OPT_IN:
@@ -143,7 +133,7 @@ __d(
         ADGROUP_SKIP_DEFAULT_OPT_IN_BY_LOADING_STATUS:
           "adgroup_skip_default_opt_in_by_loading_status",
       }),
-      L = e({
+      S = e({
         PAGE_NOT_ELIGIBLE_FOR_EMAIL_CAPTURE:
           "page_not_eligible_for_email_capture",
         PAGE_NOT_ELIGIBLE_FOR_EMAIL_CAPTURE_DEFAULT_OPT_IN:
@@ -154,7 +144,7 @@ __d(
           "ad_account_should_enable_email_capture_default_opt_in",
         AD_ACCOUNT_STICKY_SETTING_IS_NULL: "ad_account_sticky_setting_is_null",
       }),
-      E = e({
+      R = e({
         SHOULD_NOT_SHOW_PROMO_ADS_FIELD: "should_not_show_promo_ads_field",
         SHOULD_NOT_SHOW_EMAIL_CAPTURE_FIELD:
           "should_not_show_email_capture_field",
@@ -176,21 +166,22 @@ __d(
         ADACCOUNT_IN_BLOCKLIST: "adaccount_in_blocklist",
         ADACCOUNT_IN_COOLDOWN: "adaccount_in_cooldown",
         SUPPRESSED_DEFAULT_OPT_IN_ON_EDIT: "suppressed_default_opt_in_on_edit",
+        SENSITIVE_TIER_PARTNERSHIP_AD: "sensitive_tier_partnership_ad",
       }),
-      k = e({
+      L = e({
         UNSUPPORTED_FORMAT: "unsupported_format",
         INVALID_SETTING: "invalid_setting",
         EXPERIMENT_EXPOSURE: "experiment_exposure",
       }),
-      I = e({ ON: "on", OFF: "off" }),
-      T = e({ L1CreationPage: "l1_creation_page", CES: "ces" }),
-      D = e({
+      E = e({ ON: "on", OFF: "off" }),
+      k = e({ L1CreationPage: "l1_creation_page", CES: "ces" }),
+      I = e({
         DIRECT_CREATION: "direct_creation",
         CREATION_AFTER_ERROR: "creation_after_error",
       }),
-      x = e({ EDIT: "edit", CREATION: "creation" }),
-      $ = e({ SUCCESS: "success", FAIL: "fail" });
-    function P(e, t, n) {
+      T = e({ EDIT: "edit", CREATION: "creation" }),
+      D = e({ SUCCESS: "success", FAIL: "fail" });
+    function x(e, t, n) {
       return (
         o(
           "AdsCreativeEndStateV2Utils",
@@ -198,26 +189,24 @@ __d(
         o("AdsCreativeEndStateV2Utils").shouldRenderCESV2()
       );
     }
-    function N() {
-      return r("gkx")("20174");
-    }
-    function M(e, t) {
+    function $(e) {
       return (
-        e === r("AdsAPIObjectives").PRODUCT_CATALOG_SALES &&
-        t === r("AdsPromotedObjectTypes").PRODUCT_SET
+        e === void 0 && (e = !1),
+        r("gkx")("20174") &&
+          o("PromoAdsMoveToL1GatingUtils").isMovePromosToL1Enabled(e)
       );
     }
-    function w(e, t) {
+    function P(e, t) {
       var n = e.campaignGroup.objective,
-        a = o("AdsAPICampaignRecordUtilsShared").getPromotedObjectType(
+        r = o("AdsAPICampaignRecordUtilsShared").getPromotedObjectType(
           t,
           n,
-          r("adsConvertAdObjectRecordToPlainJS")(e.campaign),
+          e.campaign,
         ),
-        i = e.campaign.optimization_goal;
-      return [o("AdsODAXUtils").maybeTranslateObjective(n, a, i), a, i];
+        a = e.campaign.optimization_goal;
+      return [o("AdsODAXUtils").maybeTranslateObjective(n, r, a), r, a];
     }
-    function A(e) {
+    function N(e) {
       var t, n, r;
       return (
         !!(
@@ -238,7 +227,7 @@ __d(
           : r.call_destination_type) === "WEBSITE_AND_CALL"
       );
     }
-    function F(e) {
+    function M(e) {
       var t;
       return !!(
         (t = e.adgroup.creative) != null &&
@@ -246,7 +235,7 @@ __d(
         t.message_extensions
       );
     }
-    function O(e) {
+    function w(e) {
       var t;
       return !!(
         (t = e.adgroup.creative) != null &&
@@ -257,7 +246,7 @@ __d(
         t.lead_gen_form_id
       );
     }
-    function B(e, t, n, o, a, i, l) {
+    function A(e, t, n, o, a, i, l) {
       var s;
       (i === void 0 && (i = !1), l === void 0 && (l = null));
       var u =
@@ -275,10 +264,10 @@ __d(
           ? r("AdsInterfacesLogger").logOnce({ eventName: e, data: u })
           : r("AdsInterfacesLogger").log({ eventName: e, data: u }));
     }
-    function W(e) {
+    function F(e) {
       return e == null || e.length === 0;
     }
-    function q(e) {
+    function O(e) {
       if (e == null || e === "") return null;
       var t = r("ads-lib-urllib").getDomain(e);
       return t != null && t.startsWith("www.") && t.lastIndexOf(".") > 4
@@ -287,36 +276,32 @@ __d(
     }
     ((l.SUPPORTED_DEVICE_PLATFORM = c),
       (l.SUPPORTED_AD_OPTIMIZATION_GOALS = d),
-      (l.SUPPORTED_PROMO_ADS_OPTIMIZATION_GOALS_XFB = m),
-      (l.COMMON_SUPPORTED_PROMOTED_OBJECT_TYPES = p),
-      (l.PA_EXPANDED_SUPPORTED_PROMOTED_OBJECT_TYPES = _),
-      (l.isCreativeFormatBlockedForPromoAds = f),
-      (l.isOmniPromoAdExperience = g),
-      (l.SUPPORTED_CUSTOM_CONVERSION_EVENTS = h),
-      (l.SUPPORTED_AD_OBJECTIVES = y),
-      (l.EMAIL_CATPURE_SOURCES = C),
-      (l.PROMO_ADS_SOURCES = b),
-      (l.ShouldShowIncentiveAdFieldSatus = v),
-      (l.ShouldShowPromoEmailCaptureFieldSatus = S),
-      (l.ShouldEnablePromoAdToggleByDefaultStatus = R),
-      (l.ShouldEnableEmailCaptureByDefaultStatus = L),
-      (l.EmailCaptureDefaultOptInAttemptFailureReason = E),
-      (l.EmailCaptureMutateFromSettingAttemptFailureReason = k),
-      (l.PromoAdToggleStatus = I),
-      (l.EmailCaptureRenderPlace = T),
-      (l.EmailCaptureOfferCreationStatus = D),
-      (l.EmailCaptureOfferEditStatus = x),
-      (l.EmailCaptureOfferSaveEventStatus = $),
-      (l.isCreativeEndStateEligibleByExperiment = P),
-      (l.isMovingAMStaticAdsPromoModuleEnabled = N),
-      (l.isDynamicAd = M),
-      (l.getAdOptimizationGoalsObjectivePromotedObjectType = w),
-      (l.isCallAddOnEnabled = A),
-      (l.isMessageAddOnEnabled = F),
-      (l.isLeadgenInstantFormAddOnEnabled = O),
-      (l.logEvent = B),
-      (l.isArrayNullOrEmpty = W),
-      (l.getDomainFromURL = q));
+      (l.COMMON_SUPPORTED_PROMOTED_OBJECT_TYPES = m),
+      (l.PA_EXPANDED_SUPPORTED_PROMOTED_OBJECT_TYPES = p),
+      (l.isCreativeFormatBlockedForPromoAds = _),
+      (l.isOmniPromoAdExperience = f),
+      (l.SUPPORTED_CUSTOM_CONVERSION_EVENTS = g),
+      (l.SUPPORTED_AD_OBJECTIVES = h),
+      (l.PROMO_ADS_SOURCES = y),
+      (l.ShouldShowIncentiveAdFieldSatus = C),
+      (l.ShouldShowPromoEmailCaptureFieldSatus = b),
+      (l.ShouldEnablePromoAdToggleByDefaultStatus = v),
+      (l.EmailCaptureDefaultOptInAttemptFailureReason = R),
+      (l.EmailCaptureMutateFromSettingAttemptFailureReason = L),
+      (l.PromoAdToggleStatus = E),
+      (l.EmailCaptureRenderPlace = k),
+      (l.EmailCaptureOfferCreationStatus = I),
+      (l.EmailCaptureOfferEditStatus = T),
+      (l.EmailCaptureOfferSaveEventStatus = D),
+      (l.isCreativeEndStateEligibleByExperiment = x),
+      (l.isMovingAMStaticAdsPromoModuleEnabled = $),
+      (l.getAdOptimizationGoalsObjectivePromotedObjectType = P),
+      (l.isCallAddOnEnabled = N),
+      (l.isMessageAddOnEnabled = M),
+      (l.isLeadgenInstantFormAddOnEnabled = w),
+      (l.logEvent = A),
+      (l.isArrayNullOrEmpty = F),
+      (l.getDomainFromURL = O));
   },
   98,
 );

@@ -16,6 +16,7 @@ __d(
     "err",
     "gkx",
     "ifRequired",
+    "observeRuntimeType",
     "performanceAbsoluteNow",
     "safeStringify",
   ],
@@ -106,10 +107,11 @@ __d(
           return !!e && e !== "fatal" && e !== "error" && e !== "warn";
         }),
         (n.logForAnalytics = function (n, o, a) {
-          var t = this,
-            i = a != null ? a : {},
+          var t = this;
+          r("observeRuntimeType")(a, "AdsLogger.logForAnalytics.data");
+          var i = a != null ? a : {},
             l = i.vital === void 0 ? !0 : i.vital;
-          if ((delete i.vital, this.$5))
+          if ((a != null && delete a.vital, this.$5))
             if ((this.$2++, this.$2 > this.$7))
               (r("Banzai").flush(),
                 (this.$2 = 0),
@@ -129,22 +131,29 @@ __d(
           });
           if (
             (this.$10(o || "", c, r("AdsUnifiedLoggingConfig").stack_traces),
-            c.event || (c.stack_trace = r("err")("No Event.").stack || "none"),
-            m(o, n) &&
-              d.emit(
-                "error",
-                babelHelpers.extends({}, c, {
-                  loggerConfigName: this.$6,
-                  time: (e || (e = r("performanceAbsoluteNow")))(),
-                }),
-              ),
-            delete c.normalized_error,
+            !c.event)
+          ) {
+            var p = c,
+              _ = r("err")("No Event.").stack;
+            p.stack_trace = _ == null || _ === "" ? "none" : _;
+          }
+          m(o, n) &&
+            d.emit(
+              "error",
+              babelHelpers.extends({}, c, {
+                loggerConfigName: this.$6,
+                time: (e || (e = r("performanceAbsoluteNow")))(),
+              }),
+            );
+          var f = c;
+          if (
+            (delete f.normalized_error,
             ["pe", "cf", "components", "bi"].includes(this.$6))
           ) {
-            var p = function () {
+            var g = function () {
                 return { short_name: t.$6, post: c };
               },
-              _ =
+              h =
                 this.$6 === "pe"
                   ? r("AdsUlPeEventFalcoEvent")
                   : r("AdsUlEventFalcoEvent");
@@ -152,7 +161,7 @@ __d(
               r("ifRequired")("AdsALChannel", function (e) {
                 e.AdsALChannel.emit("al_pe_logger_event", c);
               }),
-              l ? _.logImmediately(p) : _.log(p));
+              l ? h.logImmediately(g) : h.log(g));
             return;
           }
           r("Banzai").post(

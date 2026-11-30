@@ -9,7 +9,19 @@ __d(
         e ? r("gkx")("16907") : r("gkx")("16906")
       );
     }
-    l.isPassingUnblockAdProcessingErrorH2Experiment = e;
+    function s(e) {
+      return e ? r("gkx")("17530") : r("gkx")("17715");
+    }
+    function u(e) {
+      return e ? r("gkx")("17741") : r("gkx")("18386");
+    }
+    function c(e) {
+      return e ? r("gkx")("18387") : r("gkx")("18828");
+    }
+    ((l.isPassingUnblockAdProcessingErrorH2Experiment = e),
+      (l.isPassingAdProcessingErrorSelfMitigationExperiment = s),
+      (l.isPassingAdProcessingErrorSelfMitigation2643028Experiment = u),
+      (l.isPassingAdProcessingErrorSelfMitigation2643069Experiment = c));
   },
   98,
 );

@@ -18,17 +18,40 @@ __d(
           alias: null,
           args: null,
           kind: "ScalarField",
-          name: "__typename",
+          name: "value",
           storageKey: null,
         },
         r = {
+          alias: null,
+          args: [
+            {
+              kind: "Literal",
+              name: "visibility",
+              value: ["ACTIVE", "SUGGESTED"],
+            },
+          ],
+          concreteType: "AdsCustomLabelValue",
+          kind: "LinkedField",
+          name: "custom_labels",
+          plural: !0,
+          selections: [e, t],
+          storageKey: 'custom_labels(visibility:["ACTIVE","SUGGESTED"])',
+        },
+        o = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "__typename",
+          storageKey: null,
+        },
+        a = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "error_code",
           storageKey: null,
         },
-        o = [
+        i = [
           {
             alias: null,
             args: null,
@@ -36,7 +59,14 @@ __d(
             name: "additional_info",
             storageKey: null,
           },
-          r,
+          {
+            alias: null,
+            args: null,
+            kind: "ScalarField",
+            name: "error_category",
+            storageKey: null,
+          },
+          a,
           {
             alias: null,
             args: null,
@@ -73,13 +103,13 @@ __d(
             storageKey: null,
           },
         ],
-        a = [
+        l = [
           {
             name: "ad_object_spec",
             args: null,
             fragment: {
               kind: "InlineFragment",
-              selections: o,
+              selections: i,
               type: "AdsAPIActiveIssuesInfoApiResultGQL",
               abstractKey: null,
             },
@@ -88,76 +118,76 @@ __d(
             isOutputType: !0,
           },
         ],
-        i = {
+        s = {
           alias: null,
           args: null,
           concreteType: "AdsAPIActiveIssuesInfoApiResultGQL",
           kind: "LinkedField",
           name: "adgroup_issues_info",
           plural: !0,
-          selections: a,
-          storageKey: null,
-        },
-        l = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "is_appeal_eligible",
-          storageKey: null,
-        },
-        s = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "policy_name",
+          selections: l,
           storageKey: null,
         },
         u = {
           alias: null,
           args: null,
           kind: "ScalarField",
-          name: "rule_name",
+          name: "is_appeal_eligible",
           storageKey: null,
         },
         c = {
           alias: null,
           args: null,
           kind: "ScalarField",
-          name: "campaign_id",
+          name: "policy_name",
           storageKey: null,
         },
         d = {
           alias: null,
           args: null,
           kind: "ScalarField",
-          name: "campaign_count",
+          name: "rule_name",
           storageKey: null,
         },
         m = {
           alias: null,
           args: null,
-          concreteType: "AdsAPIActiveIssuesInfoApiResultGQL",
-          kind: "LinkedField",
-          name: "campaign_issues_info",
-          plural: !0,
-          selections: a,
+          kind: "ScalarField",
+          name: "campaign_id",
           storageKey: null,
         },
         p = {
           alias: null,
           args: null,
           kind: "ScalarField",
-          name: "object_id",
+          name: "campaign_count",
           storageKey: null,
         },
         _ = {
+          alias: null,
+          args: null,
+          concreteType: "AdsAPIActiveIssuesInfoApiResultGQL",
+          kind: "LinkedField",
+          name: "campaign_issues_info",
+          plural: !0,
+          selections: l,
+          storageKey: null,
+        },
+        f = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "object_id",
+          storageKey: null,
+        },
+        g = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "substatuses",
           storageKey: null,
         },
-        f = [
+        h = [
           {
             alias: null,
             args: null,
@@ -187,31 +217,22 @@ __d(
             storageKey: null,
           },
         ],
-        g = {
+        y = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "status",
           storageKey: null,
         },
-        h = {
+        C = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "key",
           storageKey: null,
         },
-        y = [
-          h,
-          {
-            alias: null,
-            args: null,
-            kind: "ScalarField",
-            name: "value",
-            storageKey: null,
-          },
-        ],
-        C = [
+        b = [C, t],
+        v = [
           {
             alias: null,
             args: null,
@@ -234,8 +255,7 @@ __d(
             storageKey: null,
           },
         ],
-        b = [e],
-        v = [
+        S = [
           {
             alias: null,
             args: null,
@@ -251,43 +271,43 @@ __d(
             storageKey: null,
           },
         ],
-        S = {
+        R = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "remaining_days_until_enforcement",
           storageKey: null,
         },
-        R = {
+        L = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "data_source_id",
           storageKey: null,
         },
-        L = {
+        E = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "name",
           storageKey: null,
         },
-        E = {
+        k = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "event_name",
           storageKey: null,
         },
-        k = {
+        I = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "restriction_status",
           storageKey: null,
         },
-        I = [
-          R,
+        T = [
+          L,
           {
             alias: null,
             args: null,
@@ -295,7 +315,7 @@ __d(
             name: "event_names",
             storageKey: null,
           },
-          S,
+          R,
           {
             alias: null,
             args: null,
@@ -303,7 +323,7 @@ __d(
             kind: "LinkedField",
             name: "affected_custom_audiences",
             plural: !0,
-            selections: [L, e],
+            selections: [E, e],
             storageKey: null,
           },
           {
@@ -313,19 +333,26 @@ __d(
             kind: "LinkedField",
             name: "cen_restricted_events",
             plural: !0,
-            selections: [E, k],
+            selections: [k, I],
             storageKey: null,
           },
         ],
-        T = {
+        D = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "dataset_id",
+          storageKey: null,
+        },
+        x = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "ad_object_id",
           storageKey: null,
         },
-        D = [
-          R,
+        $ = [
+          L,
           {
             alias: null,
             args: null,
@@ -340,7 +367,7 @@ __d(
             name: "diagnostic_type",
             storageKey: null,
           },
-          E,
+          k,
           {
             alias: null,
             args: null,
@@ -356,7 +383,7 @@ __d(
             storageKey: null,
           },
         ],
-        x = [
+        P = [
           {
             alias: null,
             args: null,
@@ -398,6 +425,7 @@ __d(
                   plural: !0,
                   selections: [
                     e,
+                    { kind: "CatchField", field: r, to: "NULL" },
                     {
                       alias: null,
                       args: null,
@@ -455,13 +483,14 @@ __d(
                   plural: !0,
                   selections: [
                     e,
+                    r,
                     {
                       name: "dynamic_ad_object_spec_tier1_v2",
                       args: null,
                       fragment: {
                         kind: "InlineFragment",
                         selections: [
-                          t,
+                          o,
                           e,
                           {
                             alias: null,
@@ -518,7 +547,7 @@ __d(
                                           ],
                                           storageKey: null,
                                         },
-                                        i,
+                                        s,
                                         {
                                           alias: null,
                                           args: null,
@@ -535,7 +564,7 @@ __d(
                                           name: "age_block_partial_delivery_info",
                                           plural: !1,
                                           selections: [
-                                            l,
+                                            u,
                                             {
                                               alias: null,
                                               args: null,
@@ -543,8 +572,8 @@ __d(
                                               name: "is_product_vt",
                                               storageKey: null,
                                             },
-                                            s,
-                                            u,
+                                            c,
+                                            d,
                                           ],
                                           storageKey: null,
                                         },
@@ -556,7 +585,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "alcohol_block_partial_delivery_info",
                                           plural: !1,
-                                          selections: [l],
+                                          selections: [u],
                                           storageKey: null,
                                         },
                                         {
@@ -582,7 +611,7 @@ __d(
                                           name: "auction_overlap_info",
                                           plural: !0,
                                           selections: [
-                                            c,
+                                            m,
                                             {
                                               alias: null,
                                               args: null,
@@ -607,7 +636,7 @@ __d(
                                           name: "australia_finserv_payer_entity_status",
                                           storageKey: null,
                                         },
-                                        d,
+                                        p,
                                         {
                                           alias: null,
                                           args: null,
@@ -616,10 +645,10 @@ __d(
                                           kind: "LinkedField",
                                           name: "campaign_group_issues_info",
                                           plural: !0,
-                                          selections: a,
+                                          selections: l,
                                           storageKey: null,
                                         },
-                                        m,
+                                        _,
                                         {
                                           alias: null,
                                           args: null,
@@ -644,8 +673,8 @@ __d(
                                           name: "children_error_statuses_v2",
                                           plural: !0,
                                           selections: [
-                                            i,
-                                            m,
+                                            s,
+                                            _,
                                             {
                                               alias: null,
                                               args: null,
@@ -654,11 +683,11 @@ __d(
                                               kind: "LinkedField",
                                               name: "children",
                                               plural: !0,
-                                              selections: [i, p, _],
+                                              selections: [s, f, g],
                                               storageKey: null,
                                             },
-                                            p,
-                                            _,
+                                            f,
+                                            g,
                                           ],
                                           storageKey: null,
                                         },
@@ -671,10 +700,10 @@ __d(
                                           name: "children_warning_statuses_v2",
                                           plural: !0,
                                           selections: [
-                                            p,
+                                            f,
+                                            g,
                                             _,
-                                            m,
-                                            i,
+                                            s,
                                             {
                                               alias: null,
                                               args: null,
@@ -683,7 +712,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "children",
                                               plural: !0,
-                                              selections: [p, _, i],
+                                              selections: [f, g, s],
                                               storageKey: null,
                                             },
                                           ],
@@ -768,7 +797,7 @@ __d(
                                               name: "qe_check_required",
                                               storageKey: null,
                                             },
-                                            c,
+                                            m,
                                           ],
                                           storageKey: null,
                                         },
@@ -786,7 +815,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "da_oe_ineligible_scenario",
                                           plural: !1,
-                                          selections: f,
+                                          selections: h,
                                           storageKey: null,
                                         },
                                         {
@@ -798,7 +827,7 @@ __d(
                                           name: "dead_link",
                                           plural: !1,
                                           selections: [
-                                            g,
+                                            y,
                                             {
                                               alias: null,
                                               args: null,
@@ -821,7 +850,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "adgroup_dead_link_info_dict",
                                               plural: !0,
-                                              selections: y,
+                                              selections: b,
                                               storageKey: null,
                                             },
                                           ],
@@ -875,7 +904,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "fips_age_geo_block_partial_delivery_info",
                                           plural: !1,
-                                          selections: [l, s, u],
+                                          selections: [u, c, d],
                                           storageKey: null,
                                         },
                                         {
@@ -936,7 +965,7 @@ __d(
                                               name: "dynamic_lp_days_threshold",
                                               storageKey: null,
                                             },
-                                            g,
+                                            y,
                                             {
                                               alias: null,
                                               args: null,
@@ -959,7 +988,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "recommended_budget_prediction",
                                               plural: !1,
-                                              selections: C,
+                                              selections: v,
                                               storageKey: null,
                                             },
                                             {
@@ -970,7 +999,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "current_budget_prediction",
                                               plural: !1,
-                                              selections: C,
+                                              selections: v,
                                               storageKey: null,
                                             },
                                             {
@@ -1057,6 +1086,13 @@ __d(
                                           alias: null,
                                           args: null,
                                           kind: "ScalarField",
+                                          name: "ctx_restricted_data_entities",
+                                          storageKey: null,
+                                        },
+                                        {
+                                          alias: null,
+                                          args: null,
+                                          kind: "ScalarField",
                                           name: "mae_aemv2_ineligible_reasons",
                                           storageKey: null,
                                         },
@@ -1116,7 +1152,7 @@ __d(
                                               name: "campaign_ids_this_account",
                                               storageKey: null,
                                             },
-                                            r,
+                                            a,
                                             {
                                               alias: null,
                                               args: null,
@@ -1251,7 +1287,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "primary_adgroup",
                                               plural: !1,
-                                              selections: b,
+                                              selections: [e],
                                               storageKey: null,
                                             },
                                             {
@@ -1286,7 +1322,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "pending_review_status_info",
                                           plural: !1,
-                                          selections: v,
+                                          selections: S,
                                           storageKey: null,
                                         },
                                         {
@@ -1338,7 +1374,7 @@ __d(
                                               name: "adgroup_count",
                                               storageKey: null,
                                             },
-                                            d,
+                                            p,
                                             {
                                               alias: null,
                                               args: null,
@@ -1391,7 +1427,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "ro_mae_ineligible_scenario",
                                           plural: !1,
-                                          selections: f,
+                                          selections: h,
                                           storageKey: null,
                                         },
                                         {
@@ -1417,7 +1453,7 @@ __d(
                                               name: "restricted_targeting_data_source_ids",
                                               storageKey: null,
                                             },
-                                            S,
+                                            R,
                                             {
                                               alias: null,
                                               args: null,
@@ -1461,7 +1497,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "affected_targeting_data_sources",
                                               plural: !0,
-                                              selections: I,
+                                              selections: T,
                                               storageKey: null,
                                             },
                                             {
@@ -1472,7 +1508,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "affected_conversion_data_sources",
                                               plural: !0,
-                                              selections: I,
+                                              selections: T,
                                               storageKey: null,
                                             },
                                           ],
@@ -1496,7 +1532,7 @@ __d(
                                               name: "restricted_entities",
                                               plural: !0,
                                               selections: [
-                                                L,
+                                                E,
                                                 {
                                                   alias: null,
                                                   args: null,
@@ -1512,7 +1548,7 @@ __d(
                                                   name: "entity",
                                                   plural: !1,
                                                   selections: [
-                                                    t,
+                                                    o,
                                                     {
                                                       alias: null,
                                                       args: null,
@@ -1533,7 +1569,7 @@ __d(
                                                       kind: "LinkedField",
                                                       name: "consolidated_restriction_status",
                                                       plural: !1,
-                                                      selections: [k],
+                                                      selections: [I],
                                                       storageKey: null,
                                                     },
                                                     {
@@ -1550,16 +1586,62 @@ __d(
                                                       type: "AdCustomAudience",
                                                       abstractKey: null,
                                                     },
-                                                    {
-                                                      kind: "InlineFragment",
-                                                      selections: b,
-                                                      type: "Node",
-                                                      abstractKey: "__isNode",
-                                                    },
+                                                    e,
                                                   ],
                                                   storageKey: null,
                                                 },
+                                                {
+                                                  alias: null,
+                                                  args: null,
+                                                  concreteType: null,
+                                                  kind: "LinkedField",
+                                                  name: "restriction_source_entity",
+                                                  plural: !1,
+                                                  selections: [o, e],
+                                                  storageKey: null,
+                                                },
                                               ],
+                                              storageKey: null,
+                                            },
+                                          ],
+                                          storageKey: null,
+                                        },
+                                        {
+                                          alias: null,
+                                          args: null,
+                                          concreteType:
+                                            "AdsManagerDeliverySignalsMandatorySelfCategorizationInfo",
+                                          kind: "LinkedField",
+                                          name: "signals_mandatory_self_categorization_info",
+                                          plural: !1,
+                                          selections: [
+                                            D,
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              kind: "ScalarField",
+                                              name: "dataset_name",
+                                              storageKey: null,
+                                            },
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              kind: "ScalarField",
+                                              name: "deadline_time",
+                                              storageKey: null,
+                                            },
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              kind: "ScalarField",
+                                              name: "has_msc_added_restrictions",
+                                              storageKey: null,
+                                            },
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              kind: "ScalarField",
+                                              name: "state",
                                               storageKey: null,
                                             },
                                           ],
@@ -1573,7 +1655,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "shop_ads_disconnected_identity_info",
                                           plural: !0,
-                                          selections: [T],
+                                          selections: [x],
                                           storageKey: null,
                                         },
                                         {
@@ -1585,7 +1667,7 @@ __d(
                                           name: "shop_ads_invalid_product_info",
                                           plural: !0,
                                           selections: [
-                                            T,
+                                            x,
                                             {
                                               alias: null,
                                               args: null,
@@ -1618,7 +1700,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "signal_diagnostic_issue_info",
                                           plural: !1,
-                                          selections: D,
+                                          selections: $,
                                           storageKey: null,
                                         },
                                         {
@@ -1672,7 +1754,7 @@ __d(
                                           name: "unavailable_event_info",
                                           plural: !0,
                                           selections: [
-                                            c,
+                                            m,
                                             {
                                               alias: null,
                                               args: null,
@@ -1680,13 +1762,7 @@ __d(
                                               name: "campaign_name",
                                               storageKey: null,
                                             },
-                                            {
-                                              alias: null,
-                                              args: null,
-                                              kind: "ScalarField",
-                                              name: "dataset_id",
-                                              storageKey: null,
-                                            },
+                                            D,
                                             {
                                               alias: null,
                                               args: null,
@@ -1764,6 +1840,34 @@ __d(
                                           alias: null,
                                           args: null,
                                           kind: "ScalarField",
+                                          name: "whatsapp_onboarding_request_business_name",
+                                          storageKey: null,
+                                        },
+                                        {
+                                          alias: null,
+                                          args: null,
+                                          kind: "ScalarField",
+                                          name: "whatsapp_onboarding_request_creation_time",
+                                          storageKey: null,
+                                        },
+                                        {
+                                          alias: null,
+                                          args: null,
+                                          kind: "ScalarField",
+                                          name: "whatsapp_onboarding_request_expiration_time",
+                                          storageKey: null,
+                                        },
+                                        {
+                                          alias: null,
+                                          args: null,
+                                          kind: "ScalarField",
+                                          name: "whatsapp_onboarding_requestor_name",
+                                          storageKey: null,
+                                        },
+                                        {
+                                          alias: null,
+                                          args: null,
+                                          kind: "ScalarField",
                                           name: "whatsapp_template_rejection_reason",
                                           storageKey: null,
                                         },
@@ -1802,10 +1906,17 @@ __d(
                                           name: "whatsapp_business_account_appeal_status",
                                           storageKey: null,
                                         },
+                                        {
+                                          alias: null,
+                                          args: null,
+                                          kind: "ScalarField",
+                                          name: "youth_age_cutoff",
+                                          storageKey: null,
+                                        },
                                       ],
                                       storageKey: null,
                                     },
-                                    g,
+                                    y,
                                     {
                                       alias: null,
                                       args: null,
@@ -1850,7 +1961,7 @@ __d(
                       fragment: {
                         kind: "InlineFragment",
                         selections: [
-                          t,
+                          o,
                           e,
                           {
                             alias: null,
@@ -1923,8 +2034,8 @@ __d(
                                     name: "adset_id",
                                     storageKey: null,
                                   },
-                                  L,
-                                  g,
+                                  E,
+                                  y,
                                   {
                                     alias: null,
                                     args: null,
@@ -1941,17 +2052,17 @@ __d(
                                         name: "adgroup_id",
                                         storageKey: null,
                                       },
-                                      L,
-                                      g,
+                                      E,
+                                      y,
                                     ],
                                     storageKey: null,
                                   },
                                 ],
                                 storageKey: null,
                               },
-                              c,
-                              L,
-                              g,
+                              m,
+                              E,
+                              y,
                             ],
                             storageKey: null,
                           },
@@ -1984,7 +2095,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "ad_penalty_map",
                                 plural: !0,
-                                selections: y,
+                                selections: b,
                                 storageKey: null,
                               },
                               {
@@ -2218,7 +2329,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "pending_review_info",
                                 plural: !1,
-                                selections: v,
+                                selections: S,
                                 storageKey: null,
                               },
                               {
@@ -2242,7 +2353,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "signal_diagnostic_issue",
                                 plural: !1,
-                                selections: D,
+                                selections: $,
                                 storageKey: null,
                               },
                               {
@@ -2252,7 +2363,7 @@ __d(
                                 name: "start_time",
                                 storageKey: null,
                               },
-                              g,
+                              y,
                               {
                                 alias: null,
                                 args: null,
@@ -2277,7 +2388,7 @@ __d(
                             kind: "LinkedField",
                             name: "issues_info",
                             plural: !0,
-                            selections: o,
+                            selections: i,
                             storageKey: null,
                           },
                           {
@@ -2303,7 +2414,7 @@ __d(
                                       name: "child_metadata",
                                       plural: !0,
                                       selections: [
-                                        h,
+                                        C,
                                         {
                                           alias: null,
                                           args: null,
@@ -2312,7 +2423,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "value",
                                           plural: !1,
-                                          selections: x,
+                                          selections: P,
                                           storageKey: null,
                                         },
                                       ],
@@ -2326,7 +2437,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "metadata",
                                       plural: !1,
-                                      selections: x,
+                                      selections: P,
                                       storageKey: null,
                                     },
                                     {
@@ -2421,7 +2532,7 @@ __d(
                                     name: "is_primary",
                                     storageKey: null,
                                   },
-                                  L,
+                                  E,
                                   {
                                     alias: null,
                                     args: null,

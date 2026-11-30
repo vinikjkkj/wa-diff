@@ -142,6 +142,11 @@ __d(
             [].concat(t, ["post_click_configuration"]),
           ),
           phone_data_id: n.basicFieldAccessorFactory(e, t, "phone_data_id"),
+          preferred_image_tags: n.basicListFieldAccessorFactory(
+            e,
+            t,
+            "preferred_image_tags",
+          ),
           product_discount_id: n.basicFieldAccessorFactory(
             e,
             t,

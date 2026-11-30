@@ -234,6 +234,25 @@ __d(
       PARTNERSHIP_ADS_HUB_ONE_CLICK: "partnership_ads_hub_one_click",
       AM_BOOST_ON_FB_FOR_AA_DEEPLINK: "am_boost_on_fb_for_aa_deeplink",
       CTD_AD4AD_AM_LANDING: "ctd_ad4ad_am_landing",
+      MBS_HOME_CTX_UPSELL_AM_LANDING: "mbs_home_ctx_upsell_am_landing",
+      CTWA_FLOWS_AD4AD_AM_LANDING: "ctwa_flows_ad4ad_am_landing",
+      NCS_BRIEF_IMPORT: "ncs_brief_import",
+      FB_AD4AD_AM_LANDING: "fb_ad4ad_am_landing",
+      FACEBOOK_AND_INSTAGRAM_LIVE_FACEBOOK_AD:
+        "facebook_and_instagram_live_facebook_ad",
+      FACEBOOK_AND_INSTAGRAM_LIVE_INSTAGRAM_AD:
+        "facebook_and_instagram_live_instagram_ad",
+      CLICK_CAMPAIGN_GROUP_DUPLICATE_FROM_EDIT_FOOTER:
+        "click_campaign_group_duplicate_from_edit_footer",
+      CLICK_CAMPAIGN_DUPLICATE_FROM_EDIT_FOOTER:
+        "click_campaign_duplicate_from_edit_footer",
+      CLICK_AD_DUPLICATE_BY_VIDEOS: "click_ad_duplicate_by_videos",
+      CLICK_CAMPAIGN_GROUP_DUPLICATE_FROM_YESTERDAY_SUMMARY:
+        "click_campaign_group_duplicate_from_yesterday_summary",
+      IG_BOOST_WEB_DESKTOP: "ig_boost_web_desktop",
+      IG_BOOST_WEB_MSITE: "ig_boost_web_msite",
+      IG_BOOST_ANDROID: "ig_boost_android",
+      IG_BOOST_IOS: "ig_boost_ios",
     });
     i.default = e;
   },

@@ -1,6 +1,6 @@
 __d(
   "Rect",
-  ["invariant", "$", "FBLogger", "Vector", "react", "vulture"],
+  ["invariant", "$", "FBLogger", "Vector", "react"],
   function (t, n, r, o, a, i, l, s) {
     var e,
       u = e || (e = o("react")),
@@ -11,8 +11,9 @@ __d(
               ? t
               : t instanceof r("Vector")
                 ? new e(t.y, t.x, t.y, t.x, t.domain)
-                : (typeof t == "string" && (t = r("$")(t)),
-                  e.getElementBounds(t))
+                : typeof t == "string"
+                  ? e.getElementBounds(r("$")(t))
+                  : e.getElementBounds(t)
             : ((typeof t == "number" &&
                 typeof n == "number" &&
                 typeof o == "number" &&
@@ -56,18 +57,9 @@ __d(
             );
           }),
           (t.contains = function (n) {
-            n = new e(n).convertTo(this.domain);
-            var t = this;
-            return t.l <= n.l && t.r >= n.r && t.t <= n.t && t.b >= n.b;
-          }),
-          (t.intersection = function (n) {
-            r("vulture")("-okNV-VjjAXl100qGSihEqDI6Ps=");
-            var t = n.convertTo(this.domain),
-              o = Math.min(this.b, t.getBottom()),
-              a = Math.max(this.l, t.getLeft()),
-              i = Math.min(this.r, t.getRight()),
-              l = Math.max(this.t, t.getTop());
-            return o > l && i > a ? new e(l, i, o, a) : null;
+            var t = new e(n).convertTo(this.domain),
+              r = this;
+            return r.l <= t.l && r.r >= t.r && r.t <= t.t && r.b >= t.b;
           }),
           (t.isEqualTo = function (t) {
             return (
@@ -79,20 +71,22 @@ __d(
             );
           }),
           (t.add = function (n, o) {
-            if (arguments.length === 1)
+            if (arguments.length === 1) {
+              var t = n;
               return (
-                n instanceof e &&
-                  n.domain != "pure" &&
-                  (n = n.convertTo(this.domain)),
-                n instanceof r("Vector") ? this.add(n.x, n.y) : this
+                t instanceof e &&
+                  t.domain != "pure" &&
+                  (t = t.convertTo(this.domain)),
+                t instanceof r("Vector") ? this.add(t.x, t.y) : this
               );
-            var t = parseFloat(n),
-              a = parseFloat(o);
+            }
+            var a = parseFloat(String(n)),
+              i = parseFloat(String(o));
             return new e(
-              this.t + a,
-              this.r + t,
-              this.b + a,
-              this.l + t,
+              this.t + i,
+              this.r + a,
+              this.b + i,
+              this.l + a,
               this.domain,
             );
           }),

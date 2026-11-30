@@ -8,7 +8,7 @@ __d(
       c = [0, 1, 2, 3, 4, 5, 6],
       d = {
         MON_FRI_10_4: {
-          label: s._(/*BTDS*/ "Mon-Fri: 10 AM - 4 PM"),
+          label: s._(/*BTDS*/ ""),
           schedule: [
             {
               start_minute: 600,
@@ -19,7 +19,7 @@ __d(
           ],
         },
         MON_FRI_9_6: {
-          label: s._(/*BTDS*/ "Mon-Fri: 9 AM - 6 PM"),
+          label: s._(/*BTDS*/ ""),
           schedule: [
             {
               start_minute: 540,
@@ -30,7 +30,7 @@ __d(
           ],
         },
         MON_SAT_9_6: {
-          label: s._(/*BTDS*/ "Mon-Sat: 9 AM - 6 PM"),
+          label: s._(/*BTDS*/ ""),
           schedule: [
             {
               start_minute: 540,
@@ -41,7 +41,7 @@ __d(
           ],
         },
         ALL_WEEK_9_6: {
-          label: s._(/*BTDS*/ "All Week: 9 AM - 6 PM"),
+          label: s._(/*BTDS*/ ""),
           schedule: [
             {
               start_minute: 540,
@@ -52,7 +52,7 @@ __d(
           ],
         },
         ALL_WEEK_8_8: {
-          label: s._(/*BTDS*/ "All Week: 8 AM - 8 PM"),
+          label: s._(/*BTDS*/ ""),
           schedule: [
             {
               start_minute: 480,

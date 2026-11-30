@@ -14,7 +14,7 @@ __d(
       });
     }
     function s(e) {
-      return Object.prototype.toString.call(e) === "[object Object]";
+      return {}.toString.call(e) === "[object Object]";
     }
     i.default = e;
   },

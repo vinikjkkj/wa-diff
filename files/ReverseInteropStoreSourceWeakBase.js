@@ -1,10 +1,6 @@
 __d(
   "ReverseInteropStoreSourceWeakBase",
-  [
-    "ReverseInteropStoreSourceBase",
-    "abstractMethod",
-    "relay-runtime/store/RelayStoreUtils",
-  ],
+  ["ReverseInteropStoreSourceBase", "relay-runtime/store/RelayStoreUtils"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = (function (e) {
@@ -20,9 +16,6 @@ __d(
       babelHelpers.inheritsLoose(t, e);
       var n = t.prototype;
       return (
-        (n.__getGQLParams = function (t) {
-          return r("abstractMethod")(this.constructor.name, "__getGQLParams");
-        }),
         (n.__serializeKey = function (t) {
           return JSON.stringify(this.__getGQLParams(t));
         }),

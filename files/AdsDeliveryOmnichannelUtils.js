@@ -5,14 +5,11 @@ __d(
     "AdsCampaignRecordAccessors",
     "AdsMutators",
     "AdsUEditorDatasetSplitLightweightUtils",
-    "filterNulls",
     "immutable",
-    "isEmpty",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e;
-    function s(e, t) {
+    function e(e, t) {
       var n;
       return r(
         "AdsCampaignRecordAccessors",
@@ -25,7 +22,7 @@ __d(
         e,
       );
     }
-    function u(e, t) {
+    function s(e, t) {
       var n,
         o =
           (n = e.promoted_object) == null || (n = n.omnichannel_object) == null
@@ -44,20 +41,20 @@ __d(
         )
       );
     }
-    function c(e, t, n) {
+    function u(e, t, n) {
       return o("AdsMutators").chain(
         function (e) {
-          return h(e, t);
+          return g(e, t);
         },
         function (e) {
-          return _(e, t);
+          return p(e, t);
         },
         function (e) {
-          return d(e, n);
+          return c(e, n);
         },
       )(e);
     }
-    function d(e, t) {
+    function c(e, t) {
       return t != null
         ? r("AdsCampaignRecordAccessors").promoted_object.product_set_id.set(
             t,
@@ -65,7 +62,7 @@ __d(
           )
         : e;
     }
-    function m(e) {
+    function d(e) {
       var t;
       return (t = e.promoted_object) == null ||
         (t = t.omnichannel_object) == null ||
@@ -74,7 +71,7 @@ __d(
         ? void 0
         : t.toJS().custom_event_type;
     }
-    function p(e, t, n) {
+    function m(e, t, n) {
       var o;
       return r(
         "AdsCampaignRecordAccessors",
@@ -91,7 +88,7 @@ __d(
         e,
       );
     }
-    function _(e, t) {
+    function p(e, t) {
       var n,
         o,
         a =
@@ -108,7 +105,7 @@ __d(
             e,
           );
     }
-    function f(e, t) {
+    function _(e, t) {
       var n = r("immutable").Map();
       return t.length !== 1
         ? e
@@ -124,7 +121,7 @@ __d(
             e,
           );
     }
-    function g(e, t) {
+    function f(e, t) {
       var n = r("immutable").Map();
       return t.length !== 1
         ? e
@@ -140,7 +137,7 @@ __d(
             e,
           );
     }
-    function h(e, t) {
+    function g(e, t) {
       var n,
         o,
         a =
@@ -157,7 +154,7 @@ __d(
             e,
           );
     }
-    function y(e, t) {
+    function h(e, t) {
       var n, o;
       if (t == null) return e;
       var a =
@@ -188,7 +185,7 @@ __d(
         e,
       );
     }
-    function C(e, t, n, a) {
+    function y(e, t, n, a) {
       var i, l, s, u;
       if (t == null || n == null) return e;
       var c = a;
@@ -291,7 +288,7 @@ __d(
       }
       return C;
     }
-    function b(e, t, n) {
+    function C(e, t, n) {
       var o, a;
       if (t == null) return e;
       var i =
@@ -317,7 +314,7 @@ __d(
         "AdsCampaignRecordAccessors",
       ).promoted_object.omnichannel_object.app.set(r("immutable").List([l]), e);
     }
-    function v(e) {
+    function b(e) {
       return e.intersect(
         Object.values(r("AdsApiOmnichannelSupportedStoreConstants")).map(
           function (e) {
@@ -326,7 +323,7 @@ __d(
         ),
       );
     }
-    function S(e) {
+    function v(e) {
       var t, n, r, o, a;
       return ((t = e.promoted_object) == null
         ? void 0
@@ -354,7 +351,7 @@ __d(
               ? void 0
               : a.offline_conversion_data_set_id) != null;
     }
-    function R(e) {
+    function S(e) {
       var t, n, r;
       return (
         ((t = e.promoted_object) == null ? void 0 : t.omnichannel_object) !=
@@ -373,56 +370,29 @@ __d(
           : r.offline_conversion_data_set_id) == null
       );
     }
-    function L(t, n) {
-      var o;
-      if (t == null) return null;
-      var a = r("filterNulls")(
-        Array.from(
-          n
-            .map(function (e) {
-              return e.mini_shop_storefront;
-            })
-            .filter(function (e) {
-              var n;
-              return (
-                (e == null || (n = e.commerce_merchant_settings) == null
-                  ? void 0
-                  : n.id) === t
-              );
-            })
-            .values(),
-        ),
-      );
-      return (e || (e = r("isEmpty")))(a)
-        ? null
-        : (o = a[0]) == null || (o = o.page) == null
-          ? void 0
-          : o.id;
-    }
-    function E(e, t) {
+    function R(e, t) {
       var n = e != null ? e : "",
         r = t != null ? t : "",
         o = n !== "" && r !== "",
         a = n !== r;
       return !(o && a);
     }
-    ((l.setCommerceMerchantSettingsForOmnichannelObject = s),
-      (l.setObjectStoreUrlsForOmnichannelAppObject = u),
-      (l.setEventTypeForOmnichannelPixelAndAppObject = c),
-      (l.getEventType = m),
-      (l.setOmnichannelPixelObjectFromCustomConversion = p),
-      (l.setEventTypeForOmnichannelPixelObject = _),
-      (l.setDefaultPixelForOmnichannelOnsitePixelObject = f),
-      (l.setDefaultAppForOmnichannelOnsiteAppObject = g),
-      (l.setEventTypeForOmnichannelAppObject = h),
-      (l.setOfflineObjectForOmnichannelObject = y),
-      (l.setDatasetSplitIdsForOmnichannelObjects = C),
-      (l.setAppObjectForOmnichannelObject = b),
-      (l.filterAvailableAppPlatforms = v),
-      (l.canUseOmnichannelForWebsiteAppAndInStore = S),
-      (l.canUseOmnichannelForWebsiteAndApp = R),
-      (l.getPageConnectedToCMS = L),
-      (l.shouldShowUnifiedDeepLinkField = E));
+    ((l.setCommerceMerchantSettingsForOmnichannelObject = e),
+      (l.setObjectStoreUrlsForOmnichannelAppObject = s),
+      (l.setEventTypeForOmnichannelPixelAndAppObject = u),
+      (l.getEventType = d),
+      (l.setOmnichannelPixelObjectFromCustomConversion = m),
+      (l.setEventTypeForOmnichannelPixelObject = p),
+      (l.setDefaultPixelForOmnichannelOnsitePixelObject = _),
+      (l.setDefaultAppForOmnichannelOnsiteAppObject = f),
+      (l.setEventTypeForOmnichannelAppObject = g),
+      (l.setOfflineObjectForOmnichannelObject = h),
+      (l.setDatasetSplitIdsForOmnichannelObjects = y),
+      (l.setAppObjectForOmnichannelObject = C),
+      (l.filterAvailableAppPlatforms = b),
+      (l.canUseOmnichannelForWebsiteAppAndInStore = v),
+      (l.canUseOmnichannelForWebsiteAndApp = S),
+      (l.shouldShowUnifiedDeepLinkField = R));
   },
   98,
 );

@@ -2,6 +2,7 @@ __d(
   "AdObjectStorySpecUtil",
   [
     "AdsImageOverlayCustomTextTypes",
+    "AdsInstagramUserIdMigrationUtils",
     "ApiObjectStorySpecFormatOption",
     "BrandedContentSharedToSponsorStatus",
     "BrandedContentSponsorRelationship",
@@ -27,9 +28,11 @@ __d(
     "ShareAttachmentStyles",
     "TypeCoercionUtils",
     "VideoThumbnailSource",
+    "XFBCTMSMCProductDataDecisionUtils.facebook",
     "XFBCTMSMCProductDataSourceUtils.facebook",
     "enumUtils",
     "getJSEnumSafe",
+    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -213,11 +216,49 @@ __d(
           ),
         });
     }
-    function u(t) {
+    function u(e) {
+      var t, n, o, a, i, l, s, u, c;
+      if (e != null)
+        return {
+          branded_content_shared_to_sponsor_status:
+            (t = r("getJSEnumSafe")(
+              r("BrandedContentSharedToSponsorStatus"),
+              e == null ? void 0 : e.branded_content_shared_to_sponsor_status,
+            )) != null
+              ? t
+              : void 0,
+          branded_content_sponsor_page_id:
+            (n = e == null ? void 0 : e.branded_content_sponsor_page_id) != null
+              ? n
+              : void 0,
+          branded_content_sponsor_relationship:
+            (o = r("getJSEnumSafe")(
+              r("BrandedContentSponsorRelationship"),
+              e == null ? void 0 : e.branded_content_sponsor_relationship,
+            )) != null
+              ? o
+              : void 0,
+          call_to_action:
+            (a =
+              e == null || (i = e.call_to_action) == null
+                ? void 0
+                : i.call_to_action_spec) != null
+              ? a
+              : void 0,
+          caption: (l = e == null ? void 0 : e.caption) != null ? l : void 0,
+          image_hash:
+            (s = e == null ? void 0 : e.image_hash) != null ? s : void 0,
+          page_welcome_message:
+            (u = e == null ? void 0 : e.page_welcome_message) != null
+              ? u
+              : void 0,
+          url: (c = e == null ? void 0 : e.url) != null ? c : void 0,
+        };
+    }
+    function c(t) {
       var n,
         a,
         l,
-        u,
         c,
         d,
         m,
@@ -369,329 +410,262 @@ __d(
         Xt,
         Yt,
         Jt,
-        Zt,
-        en,
-        tn,
-        nn,
-        rn,
-        on,
-        an,
-        ln,
-        sn,
-        un,
-        cn,
-        dn,
-        mn,
-        pn = t.object_story_spec;
-      return pn != null
+        Zt = t.object_story_spec,
+        en =
+          ((n =
+            Zt == null || (a = Zt.product_data) == null ? void 0 : a.length) !=
+          null
+            ? n
+            : 0) > 0 && !r("justknobx")._("8396");
+      return Zt != null
         ? o("TypeCoercionUtils").coerceObjectToUndefined({
             instagram_actor_id:
-              (n = pn == null ? void 0 : pn.instagram_actor_id) != null
-                ? n
+              (l = Zt == null ? void 0 : Zt.instagram_actor_id) != null
+                ? l
                 : void 0,
-            link_data: s(pn == null ? void 0 : pn.link_data),
+            instagram_user_id:
+              (c = o("AdsInstagramUserIdMigrationUtils").parseIGIDV2(
+                Zt == null ? void 0 : Zt.instagram_user_id,
+              )) != null
+                ? c
+                : void 0,
+            link_data: s(Zt == null ? void 0 : Zt.link_data),
             page_id:
-              (a = pn == null || (l = pn.page) == null ? void 0 : l.node_id) !=
+              (d = Zt == null || (m = Zt.page) == null ? void 0 : m.node_id) !=
               null
-                ? a
+                ? d
                 : void 0,
-            photo_data:
-              (pn == null ? void 0 : pn.photo_data) != null
-                ? {
-                    branded_content_shared_to_sponsor_status:
-                      (u = r("getJSEnumSafe")(
-                        r("BrandedContentSharedToSponsorStatus"),
-                        pn == null || (c = pn.photo_data) == null
-                          ? void 0
-                          : c.branded_content_shared_to_sponsor_status,
-                      )) != null
-                        ? u
-                        : void 0,
-                    branded_content_sponsor_page_id:
-                      (d =
-                        pn == null || (m = pn.photo_data) == null
-                          ? void 0
-                          : m.branded_content_sponsor_page_id) != null
-                        ? d
-                        : void 0,
-                    branded_content_sponsor_relationship:
-                      (p = r("getJSEnumSafe")(
-                        r("BrandedContentSponsorRelationship"),
-                        pn == null || (_ = pn.photo_data) == null
-                          ? void 0
-                          : _.branded_content_sponsor_relationship,
-                      )) != null
-                        ? p
-                        : void 0,
-                    call_to_action:
-                      (f =
-                        pn == null ||
-                        (g = pn.photo_data) == null ||
-                        (g = g.call_to_action) == null
-                          ? void 0
-                          : g.call_to_action_spec) != null
-                        ? f
-                        : void 0,
-                    caption:
-                      (h =
-                        pn == null || (y = pn.photo_data) == null
-                          ? void 0
-                          : y.caption) != null
-                        ? h
-                        : void 0,
-                    image_hash:
-                      (C =
-                        pn == null || (b = pn.photo_data) == null
-                          ? void 0
-                          : b.image_hash) != null
-                        ? C
-                        : void 0,
-                    page_welcome_message:
-                      (v =
-                        pn == null || (S = pn.photo_data) == null
-                          ? void 0
-                          : S.page_welcome_message) != null
-                        ? v
-                        : void 0,
-                    url:
-                      (R =
-                        pn == null || (L = pn.photo_data) == null
-                          ? void 0
-                          : L.url) != null
-                        ? R
-                        : void 0,
-                  }
-                : void 0,
+            photo_data: u(Zt == null ? void 0 : Zt.photo_data),
             product_data: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-              pn != null && pn.product_data
-                ? pn.product_data.map(function (e) {
-                    var t;
-                    return {
-                      product_id: (t = e.product_id) != null ? t : "0",
-                      product_source: o(
-                        "XFBCTMSMCProductDataSourceUtils.facebook",
-                      ).toJSEnum(e.product_source),
-                    };
-                  })
-                : [],
+              ((p = Zt == null ? void 0 : Zt.product_data) != null
+                ? p
+                : []
+              ).map(function (e) {
+                var t,
+                  n = en
+                    ? o("XFBCTMSMCProductDataDecisionUtils.facebook").toJSEnum(
+                        e.product_decision,
+                      )
+                    : null;
+                return babelHelpers.extends(
+                  {},
+                  n != null ? { product_decision: n } : null,
+                  {
+                    product_id: (t = e.product_id) != null ? t : "0",
+                    product_source: o(
+                      "XFBCTMSMCProductDataSourceUtils.facebook",
+                    ).toJSEnum(e.product_source),
+                  },
+                );
+              }),
             ),
             template_data:
-              (pn == null ? void 0 : pn.template_data) != null
+              (Zt == null ? void 0 : Zt.template_data) != null
                 ? o("TypeCoercionUtils").coerceObjectToUndefined({
                     ad_context:
-                      (E =
-                        pn == null || (k = pn.template_data) == null
+                      (_ =
+                        Zt == null || (f = Zt.template_data) == null
                           ? void 0
-                          : k.ad_context) != null
-                        ? E
+                          : f.ad_context) != null
+                        ? _
                         : void 0,
                     additional_image_index:
-                      (I =
-                        pn == null || (T = pn.template_data) == null
+                      (g =
+                        Zt == null || (h = Zt.template_data) == null
                           ? void 0
-                          : T.additional_image_index) != null
-                        ? I
+                          : h.additional_image_index) != null
+                        ? g
                         : void 0,
                     attachment_style:
-                      (D = r("getJSEnumSafe")(
+                      (y = r("getJSEnumSafe")(
                         r("ShareAttachmentStyles"),
-                        pn == null || (x = pn.template_data) == null
+                        Zt == null || (C = Zt.template_data) == null
                           ? void 0
-                          : x.attachment_style,
+                          : C.attachment_style,
                       )) != null
-                        ? D
+                        ? y
                         : void 0,
                     automated_product_tags:
-                      ($ =
-                        pn == null || (P = pn.template_data) == null
+                      (b =
+                        Zt == null || (v = Zt.template_data) == null
                           ? void 0
-                          : P.automated_product_tags) != null
-                        ? $
+                          : v.automated_product_tags) != null
+                        ? b
                         : void 0,
                     boosted_product_set_id:
-                      (N =
-                        pn == null || (M = pn.template_data) == null
+                      (S =
+                        Zt == null || (R = Zt.template_data) == null
                           ? void 0
-                          : M.boosted_product_set_id) != null
-                        ? N
+                          : R.boosted_product_set_id) != null
+                        ? S
                         : void 0,
                     branded_content_shared_to_sponsor_status:
-                      (pn == null || (w = pn.template_data) == null
+                      (Zt == null || (L = Zt.template_data) == null
                         ? void 0
-                        : w.branded_content_shared_to_sponsor_status) != null
+                        : L.branded_content_shared_to_sponsor_status) != null
                         ? o("enumUtils").coerceFromKey(
-                            pn == null || (A = pn.template_data) == null
+                            Zt == null || (E = Zt.template_data) == null
                               ? void 0
-                              : A.branded_content_shared_to_sponsor_status,
+                              : E.branded_content_shared_to_sponsor_status,
                             r("BrandedContentSharedToSponsorStatus"),
                           )
                         : void 0,
                     branded_content_sponsor_page_id:
-                      (F =
-                        pn == null || (O = pn.link_data) == null
+                      (k =
+                        Zt == null || (I = Zt.link_data) == null
                           ? void 0
-                          : O.branded_content_sponsor_page_id) != null
-                        ? F
+                          : I.branded_content_sponsor_page_id) != null
+                        ? k
                         : void 0,
                     branded_content_sponsor_relationship:
-                      (pn == null || (B = pn.template_data) == null
+                      (Zt == null || (T = Zt.template_data) == null
                         ? void 0
-                        : B.branded_content_sponsor_relationship) != null
+                        : T.branded_content_sponsor_relationship) != null
                         ? o("enumUtils").coerceFromKey(
-                            pn == null || (W = pn.template_data) == null
+                            Zt == null || (D = Zt.template_data) == null
                               ? void 0
-                              : W.branded_content_sponsor_relationship,
+                              : D.branded_content_sponsor_relationship,
                             r("BrandedContentSponsorRelationship"),
                           )
                         : void 0,
                     call_to_action:
-                      (q =
-                        pn == null ||
-                        (U = pn.template_data) == null ||
-                        (U = U.call_to_action) == null
+                      (x =
+                        Zt == null ||
+                        ($ = Zt.template_data) == null ||
+                        ($ = $.call_to_action) == null
                           ? void 0
-                          : U.call_to_action_spec) != null
-                        ? q
+                          : $.call_to_action_spec) != null
+                        ? x
                         : void 0,
                     caption:
-                      (V =
-                        pn == null || (H = pn.template_data) == null
+                      (P =
+                        Zt == null || (N = Zt.template_data) == null
                           ? void 0
-                          : H.caption) != null
-                        ? V
+                          : N.caption) != null
+                        ? P
                         : void 0,
-                    child_attachments:
-                      pn != null &&
-                      (G = pn.template_data) != null &&
-                      G.child_attachments
-                        ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                            pn == null ||
-                              (z = pn.template_data) == null ||
-                              (z = z.child_attachments) == null
-                              ? void 0
-                              : z.map(function (e) {
-                                  return o(
-                                    "TypeCoercionUtils",
-                                  ).coerceNonMaybeValue(
-                                    e.child_attachment_spec,
-                                    "object_story_spec.template_data.child_attachments[].child_attachment_spec",
-                                    i.id,
-                                  );
-                                }),
-                          )
-                        : void 0,
-                    collection_thumbnails: e(
-                      pn == null || (j = pn.template_data) == null
+                    child_attachments: o(
+                      "TypeCoercionUtils",
+                    ).coerceEmptyArrayToUndefined(
+                      Zt == null ||
+                        (M = Zt.template_data) == null ||
+                        (M = M.child_attachments) == null
                         ? void 0
-                        : j.collection_thumbnails,
+                        : M.map(function (e) {
+                            return o("TypeCoercionUtils").coerceNonMaybeValue(
+                              e.child_attachment_spec,
+                              "object_story_spec.template_data.child_attachments[].child_attachment_spec",
+                              i.id,
+                            );
+                          }),
+                    ),
+                    collection_thumbnails: e(
+                      Zt == null || (w = Zt.template_data) == null
+                        ? void 0
+                        : w.collection_thumbnails,
                       "object_story_spec.template_data.collection_thumbnails[]",
                     ),
                     custom_overlay_spec:
-                      (pn == null ||
-                      (K = pn.template_data) == null ||
-                      (K = K.custom_overlay_spec) == null
+                      (Zt == null ||
+                      (A = Zt.template_data) == null ||
+                      (A = A.custom_overlay_spec) == null
                         ? void 0
-                        : K.custom_overlay_specification) != null
+                        : A.custom_overlay_specification) != null
                         ? o("TypeCoercionUtils").coerceObjectToUndefined(
-                            pn == null ||
-                              (Q = pn.template_data) == null ||
-                              (Q = Q.custom_overlay_spec) == null
+                            Zt == null ||
+                              (F = Zt.template_data) == null ||
+                              (F = F.custom_overlay_spec) == null
                               ? void 0
-                              : Q.custom_overlay_specification,
+                              : F.custom_overlay_specification,
                           )
                         : void 0,
-                    customization_rules_spec:
-                      pn != null &&
-                      (X = pn.template_data) != null &&
-                      X.customization_rules_spec
-                        ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                            pn == null ||
-                              (Y = pn.template_data) == null ||
-                              (Y = Y.customization_rules_spec) == null
-                              ? void 0
-                              : Y.map(function (e) {
-                                  return o(
-                                    "TypeCoercionUtils",
-                                  ).coerceNonMaybeValue(
-                                    e == null
-                                      ? void 0
-                                      : e.customization_rules_specification,
-                                    "object_story_spec.template_data.customization_rules_spec[].customization_rules_specification",
-                                    i.id,
-                                  );
-                                }),
-                          )
-                        : void 0,
+                    customization_rules_spec: o(
+                      "TypeCoercionUtils",
+                    ).coerceEmptyArrayToUndefined(
+                      Zt == null ||
+                        (O = Zt.template_data) == null ||
+                        (O = O.customization_rules_spec) == null
+                        ? void 0
+                        : O.map(function (e) {
+                            return o("TypeCoercionUtils").coerceNonMaybeValue(
+                              e == null
+                                ? void 0
+                                : e.customization_rules_specification,
+                              "object_story_spec.template_data.customization_rules_spec[].customization_rules_specification",
+                              i.id,
+                            );
+                          }),
+                    ),
                     description:
-                      (J =
-                        pn == null || (Z = pn.template_data) == null
+                      (B =
+                        Zt == null || (W = Zt.template_data) == null
                           ? void 0
-                          : Z.description) != null
-                        ? J
+                          : W.description) != null
+                        ? B
                         : void 0,
                     disclaimer_text:
-                      (ee =
-                        pn == null || (te = pn.template_data) == null
+                      (q =
+                        Zt == null || (U = Zt.template_data) == null
                           ? void 0
-                          : te.disclaimer_text) != null
-                        ? ee
+                          : U.disclaimer_text) != null
+                        ? q
                         : void 0,
                     event_id:
-                      (ne =
-                        pn == null || (re = pn.template_data) == null
+                      (V =
+                        Zt == null || (H = Zt.template_data) == null
                           ? void 0
-                          : re.event_id) != null
-                        ? ne
+                          : H.event_id) != null
+                        ? V
                         : void 0,
                     force_single_link:
-                      (oe =
-                        pn == null || (ae = pn.template_data) == null
+                      (G =
+                        Zt == null || (z = Zt.template_data) == null
                           ? void 0
-                          : ae.force_single_link) != null
-                        ? oe
+                          : z.force_single_link) != null
+                        ? G
                         : void 0,
                     format_option:
-                      (pn == null || (ie = pn.template_data) == null
+                      (Zt == null || (j = Zt.template_data) == null
                         ? void 0
-                        : ie.format_option) != null
+                        : j.format_option) != null
                         ? o("enumUtils").coerce(
-                            pn == null || (le = pn.template_data) == null
+                            Zt == null || (K = Zt.template_data) == null
                               ? void 0
-                              : le.format_option,
+                              : K.format_option,
                             r("ApiObjectStorySpecFormatOption"),
                           )
                         : void 0,
                     image_crops:
-                      (pn == null ||
-                      (se = pn.template_data) == null ||
-                      (se = se.image_crops_per_dimension) == null
+                      (Zt == null ||
+                      (Q = Zt.template_data) == null ||
+                      (Q = Q.image_crops_per_dimension) == null
                         ? void 0
-                        : se.ad_image_crops_per_dimension_spec) != null
+                        : Q.ad_image_crops_per_dimension_spec) != null
                         ? o("TypeCoercionUtils").coerceObjectToUndefined(
-                            pn == null ||
-                              (ue = pn.template_data) == null ||
-                              (ue = ue.image_crops_per_dimension) == null
+                            Zt == null ||
+                              (X = Zt.template_data) == null ||
+                              (X = X.image_crops_per_dimension) == null
                               ? void 0
-                              : ue.ad_image_crops_per_dimension_spec,
+                              : X.ad_image_crops_per_dimension_spec,
                           )
                         : void 0,
                     image_hash:
-                      (ce =
-                        pn == null || (de = pn.template_data) == null
+                      (Y =
+                        Zt == null || (J = Zt.template_data) == null
                           ? void 0
-                          : de.image_hash) != null
-                        ? ce
+                          : J.image_hash) != null
+                        ? Y
                         : void 0,
                     image_layer_specs:
-                      (pn == null || (me = pn.template_data) == null
+                      (Zt == null || (Z = Zt.template_data) == null
                         ? void 0
-                        : me.image_layer_specs) != null
+                        : Z.image_layer_specs) != null
                         ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                            pn == null ||
-                              (pe = pn.template_data) == null ||
-                              (pe = pe.image_layer_specs) == null
+                            Zt == null ||
+                              (ee = Zt.template_data) == null ||
+                              (ee = ee.image_layer_specs) == null
                               ? void 0
-                              : pe.map(function (e) {
+                              : ee.map(function (e) {
                                   var t,
                                     n,
                                     a,
@@ -895,352 +869,354 @@ __d(
                           )
                         : void 0,
                     image_overlay_spec:
-                      (pn == null || (_e = pn.template_data) == null
+                      (Zt == null || (te = Zt.template_data) == null
                         ? void 0
-                        : _e.image_overlay_spec) != null
+                        : te.image_overlay_spec) != null
                         ? {
                             custom_text_type:
-                              (fe = r("getJSEnumSafe")(
+                              (ne = r("getJSEnumSafe")(
                                 r("AdsImageOverlayCustomTextTypes"),
-                                pn == null ||
-                                  (ge = pn.template_data) == null ||
-                                  (ge = ge.image_overlay_spec) == null
+                                Zt == null ||
+                                  (re = Zt.template_data) == null ||
+                                  (re = re.image_overlay_spec) == null
                                   ? void 0
-                                  : ge.custom_text_type,
+                                  : re.custom_text_type,
                               )) != null
-                                ? fe
+                                ? ne
                                 : void 0,
                             float_with_margin:
-                              (he =
-                                pn == null ||
-                                (ye = pn.template_data) == null ||
-                                (ye = ye.image_overlay_spec) == null
+                              (oe =
+                                Zt == null ||
+                                (ae = Zt.template_data) == null ||
+                                (ae = ae.image_overlay_spec) == null
                                   ? void 0
-                                  : ye.float_with_margin) != null
-                                ? he
+                                  : ae.float_with_margin) != null
+                                ? oe
                                 : void 0,
                             overlay_template:
-                              (Ce = r("getJSEnumSafe")(
+                              (ie = r("getJSEnumSafe")(
                                 r("DynamicAdsImageOverlayTemplates"),
-                                pn == null ||
-                                  (be = pn.template_data) == null ||
-                                  (be = be.image_overlay_spec) == null
+                                Zt == null ||
+                                  (le = Zt.template_data) == null ||
+                                  (le = le.image_overlay_spec) == null
                                   ? void 0
-                                  : be.overlay_template,
+                                  : le.overlay_template,
                               )) != null
-                                ? Ce
+                                ? ie
                                 : void 0,
                             position:
-                              (ve = r("getJSEnumSafe")(
+                              (se = r("getJSEnumSafe")(
                                 r("DynamicAdsImageOverlayPositions"),
-                                pn == null ||
-                                  (Se = pn.template_data) == null ||
-                                  (Se = Se.image_overlay_spec) == null
+                                Zt == null ||
+                                  (ue = Zt.template_data) == null ||
+                                  (ue = ue.image_overlay_spec) == null
                                   ? void 0
-                                  : Se.position,
+                                  : ue.position,
                               )) != null
-                                ? ve
+                                ? se
                                 : void 0,
                             text_font:
-                              (Re = r("getJSEnumSafe")(
+                              (ce = r("getJSEnumSafe")(
                                 r("DynamicAdsImageOverlayTextFonts"),
-                                pn == null ||
-                                  (Le = pn.template_data) == null ||
-                                  (Le = Le.image_overlay_spec) == null
+                                Zt == null ||
+                                  (de = Zt.template_data) == null ||
+                                  (de = de.image_overlay_spec) == null
                                   ? void 0
-                                  : Le.text_font,
+                                  : de.text_font,
                               )) != null
-                                ? Re
+                                ? ce
                                 : void 0,
                             text_template_tags: o(
                               "TypeCoercionUtils",
                             ).coerceEmptyArrayToUndefined(
-                              pn == null ||
-                                (Ee = pn.template_data) == null ||
-                                (Ee = Ee.image_overlay_spec) == null
+                              Zt == null ||
+                                (me = Zt.template_data) == null ||
+                                (me = me.image_overlay_spec) == null
                                 ? void 0
-                                : Ee.text_template_tags,
+                                : me.text_template_tags,
                             ),
                             text_type:
-                              (ke = r("getJSEnumSafe")(
+                              (pe = r("getJSEnumSafe")(
                                 r("DynamicAdsImageOverlayTextTypes"),
-                                pn == null ||
-                                  (Ie = pn.template_data) == null ||
-                                  (Ie = Ie.image_overlay_spec) == null
+                                Zt == null ||
+                                  (_e = Zt.template_data) == null ||
+                                  (_e = _e.image_overlay_spec) == null
                                   ? void 0
-                                  : Ie.text_type,
+                                  : _e.text_type,
                               )) != null
-                                ? ke
+                                ? pe
                                 : void 0,
                             theme_color:
-                              (Te = r("getJSEnumSafe")(
+                              (fe = r("getJSEnumSafe")(
                                 r("DynamicAdsImageOverlayThemeColors"),
-                                pn == null ||
-                                  (De = pn.template_data) == null ||
-                                  (De = De.image_overlay_spec) == null
+                                Zt == null ||
+                                  (ge = Zt.template_data) == null ||
+                                  (ge = ge.image_overlay_spec) == null
                                   ? void 0
-                                  : De.theme_color,
+                                  : ge.theme_color,
                               )) != null
-                                ? Te
+                                ? fe
                                 : void 0,
                           }
                         : void 0,
                     is_local_expansion:
-                      (xe =
-                        pn == null || ($e = pn.template_data) == null
+                      (he =
+                        Zt == null || (ye = Zt.template_data) == null
                           ? void 0
-                          : $e.is_local_expansion) != null
-                        ? xe
+                          : ye.is_local_expansion) != null
+                        ? he
                         : void 0,
                     link:
-                      (Pe =
-                        pn == null || (Ne = pn.template_data) == null
+                      (Ce =
+                        Zt == null || (be = Zt.template_data) == null
                           ? void 0
-                          : Ne.link) != null
-                        ? Pe
+                          : be.link) != null
+                        ? Ce
                         : void 0,
                     message:
-                      (Me =
-                        pn == null || (we = pn.template_data) == null
+                      (ve =
+                        Zt == null || (Se = Zt.template_data) == null
                           ? void 0
-                          : we.message) != null
-                        ? Me
+                          : Se.message) != null
+                        ? ve
                         : void 0,
                     multi_share_end_card:
-                      (Ae =
-                        pn == null || (Fe = pn.template_data) == null
+                      (Re =
+                        Zt == null || (Le = Zt.template_data) == null
                           ? void 0
-                          : Fe.multi_share_end_card) != null
-                        ? Ae
+                          : Le.multi_share_end_card) != null
+                        ? Re
                         : void 0,
                     multi_share_optimized:
-                      (Oe =
-                        pn == null || (Be = pn.template_data) == null
+                      (Ee =
+                        Zt == null || (ke = Zt.template_data) == null
                           ? void 0
-                          : Be.multi_share_optimized) != null
-                        ? Oe
+                          : ke.multi_share_optimized) != null
+                        ? Ee
                         : void 0,
                     name:
-                      (We =
-                        pn == null || (qe = pn.template_data) == null
+                      (Ie =
+                        Zt == null || (Te = Zt.template_data) == null
                           ? void 0
-                          : qe.name) != null
-                        ? We
+                          : Te.name) != null
+                        ? Ie
                         : void 0,
                     offer_id:
-                      (Ue =
-                        pn == null || (Ve = pn.template_data) == null
+                      (De =
+                        Zt == null || (xe = Zt.template_data) == null
                           ? void 0
-                          : Ve.offer_id) != null
-                        ? Ue
+                          : xe.offer_id) != null
+                        ? De
                         : void 0,
                     page_welcome_message:
-                      (He =
-                        pn == null || (Ge = pn.template_data) == null
+                      ($e =
+                        Zt == null || (Pe = Zt.template_data) == null
                           ? void 0
-                          : Ge.page_welcome_message) != null
-                        ? He
+                          : Pe.page_welcome_message) != null
+                        ? $e
                         : void 0,
                     picture:
-                      (ze =
-                        pn == null || (je = pn.template_data) == null
+                      (Ne =
+                        Zt == null || (Me = Zt.template_data) == null
                           ? void 0
-                          : je.picture) != null
-                        ? ze
+                          : Me.picture) != null
+                        ? Ne
                         : void 0,
                     post_click_configuration:
-                      pn != null &&
-                      (Ke = pn.template_data) != null &&
-                      (Ke = Ke.post_click_configuration) != null &&
-                      Ke.post_click_configuration_specification
+                      Zt != null &&
+                      (we = Zt.template_data) != null &&
+                      (we = we.post_click_configuration) != null &&
+                      we.post_click_configuration_specification
                         ? o("TypeCoercionUtils").coerceObjectToUndefined(
-                            pn.template_data.post_click_configuration
+                            Zt.template_data.post_click_configuration
                               .post_click_configuration_specification,
                           )
                         : void 0,
                     preferred_image_tags: o(
                       "TypeCoercionUtils",
                     ).coerceEmptyArrayToUndefined(
-                      pn == null || (Qe = pn.template_data) == null
+                      Zt == null || (Ae = Zt.template_data) == null
                         ? void 0
-                        : Qe.preferred_image_tags,
+                        : Ae.preferred_image_tags,
                     ),
                     preferred_video_tags: o(
                       "TypeCoercionUtils",
                     ).coerceEmptyArrayToUndefined(
-                      pn == null || (Xe = pn.template_data) == null
+                      Zt == null || (Fe = Zt.template_data) == null
                         ? void 0
-                        : Xe.preferred_video_tags,
+                        : Fe.preferred_video_tags,
                     ),
                     product_discount_id:
-                      (Ye =
-                        pn == null || (Je = pn.template_data) == null
+                      (Oe =
+                        Zt == null || (Be = Zt.template_data) == null
                           ? void 0
-                          : Je.product_discount_id) != null
-                        ? Ye
+                          : Be.product_discount_id) != null
+                        ? Oe
                         : void 0,
                     retailer_item_ids: o(
                       "TypeCoercionUtils",
                     ).coerceEmptyArrayToUndefined(
-                      pn == null || (Ze = pn.template_data) == null
+                      Zt == null || (We = Zt.template_data) == null
                         ? void 0
-                        : Ze.retailer_item_ids,
+                        : We.retailer_item_ids,
                     ),
                     show_multiple_images:
-                      (et =
-                        pn == null || (tt = pn.template_data) == null
+                      (qe =
+                        Zt == null || (Ue = Zt.template_data) == null
                           ? void 0
-                          : tt.show_multiple_images) != null
-                        ? et
+                          : Ue.show_multiple_images) != null
+                        ? qe
                         : void 0,
                     smart_pse_enabled:
-                      (nt =
-                        pn == null || (rt = pn.template_data) == null
+                      (Ve =
+                        Zt == null || (He = Zt.template_data) == null
                           ? void 0
-                          : rt.smart_pse_enabled) != null
-                        ? nt
+                          : He.smart_pse_enabled) != null
+                        ? Ve
                         : void 0,
                     static_fallback_spec:
-                      (pn == null || (ot = pn.template_data) == null
+                      (Zt == null || (Ge = Zt.template_data) == null
                         ? void 0
-                        : ot.static_fallback_spec) != null
+                        : Ge.static_fallback_spec) != null
                         ? {
                             call_to_action:
-                              (at =
-                                pn == null ||
-                                (it = pn.template_data) == null ||
-                                (it = it.static_fallback_spec) == null ||
-                                (it = it.call_to_action) == null
+                              (ze =
+                                Zt == null ||
+                                (je = Zt.template_data) == null ||
+                                (je = je.static_fallback_spec) == null ||
+                                (je = je.call_to_action) == null
                                   ? void 0
-                                  : it.call_to_action_spec) != null
-                                ? at
+                                  : je.call_to_action_spec) != null
+                                ? ze
                                 : void 0,
                             description:
-                              (lt =
-                                pn == null || (st = pn.template_data) == null
+                              (Ke =
+                                Zt == null || (Qe = Zt.template_data) == null
                                   ? void 0
-                                  : st.description) != null
-                                ? lt
+                                  : Qe.description) != null
+                                ? Ke
                                 : void 0,
                             image_hash:
-                              (ut =
-                                pn == null || (ct = pn.template_data) == null
+                              (Xe =
+                                Zt == null || (Ye = Zt.template_data) == null
                                   ? void 0
-                                  : ct.image_hash) != null
-                                ? ut
+                                  : Ye.image_hash) != null
+                                ? Xe
                                 : void 0,
                             link:
-                              (dt =
-                                pn == null || (mt = pn.template_data) == null
+                              (Je =
+                                Zt == null || (Ze = Zt.template_data) == null
                                   ? void 0
-                                  : mt.link) != null
-                                ? dt
+                                  : Ze.link) != null
+                                ? Je
                                 : void 0,
                             message:
-                              (pt =
-                                pn == null || (_t = pn.template_data) == null
+                              (et =
+                                Zt == null || (tt = Zt.template_data) == null
                                   ? void 0
-                                  : _t.message) != null
-                                ? pt
+                                  : tt.message) != null
+                                ? et
                                 : void 0,
                             name:
-                              (ft =
-                                pn == null || (gt = pn.template_data) == null
+                              (nt =
+                                Zt == null || (rt = Zt.template_data) == null
                                   ? void 0
-                                  : gt.name) != null
-                                ? ft
+                                  : rt.name) != null
+                                ? nt
                                 : void 0,
                           }
                         : void 0,
                     use_flexible_image_aspect_ratio:
-                      (ht =
-                        pn == null || (yt = pn.template_data) == null
+                      (ot =
+                        Zt == null || (at = Zt.template_data) == null
                           ? void 0
-                          : yt.use_flexible_image_aspect_ratio) != null
-                        ? ht
+                          : at.use_flexible_image_aspect_ratio) != null
+                        ? ot
                         : void 0,
                   })
                 : void 0,
             text_data:
-              (pn == null ? void 0 : pn.text_data) != null
+              (Zt == null ? void 0 : Zt.text_data) != null
                 ? {
                     message:
-                      (Ct =
-                        pn == null || (bt = pn.text_data) == null
+                      (it =
+                        Zt == null || (lt = Zt.text_data) == null
                           ? void 0
-                          : bt.message) != null
-                        ? Ct
+                          : lt.message) != null
+                        ? it
                         : void 0,
                   }
                 : void 0,
             threads_user_id:
-              (vt = pn == null ? void 0 : pn.threads_user_id) != null
-                ? vt
+              (st = Zt == null ? void 0 : Zt.threads_user_id) != null
+                ? st
                 : void 0,
             video_data:
-              (pn == null ? void 0 : pn.video_data) != null
+              (Zt == null ? void 0 : Zt.video_data) != null
                 ? o("TypeCoercionUtils").coerceObjectToUndefined({
                     additional_image_index:
-                      (St =
-                        pn == null || (Rt = pn.video_data) == null
+                      (ut =
+                        Zt == null || (ct = Zt.video_data) == null
                           ? void 0
-                          : Rt.additional_image_index) != null
-                        ? St
+                          : ct.additional_image_index) != null
+                        ? ut
                         : void 0,
                     branded_content_shared_to_sponsor_status:
-                      (Lt =
-                        pn == null || (Et = pn.video_data) == null
+                      (dt = r("getJSEnumSafe")(
+                        r("BrandedContentSharedToSponsorStatus"),
+                        Zt == null || (mt = Zt.video_data) == null
                           ? void 0
-                          : Et.branded_content_shared_to_sponsor_status) != null
-                        ? Lt
+                          : mt.branded_content_shared_to_sponsor_status,
+                      )) != null
+                        ? dt
                         : void 0,
                     branded_content_sponsor_page_id:
-                      (kt =
-                        pn == null || (It = pn.video_data) == null
+                      (pt =
+                        Zt == null || (_t = Zt.video_data) == null
                           ? void 0
-                          : It.branded_content_sponsor_page_id) != null
-                        ? kt
+                          : _t.branded_content_sponsor_page_id) != null
+                        ? pt
                         : void 0,
                     branded_content_sponsor_relationship:
-                      (Tt = r("getJSEnumSafe")(
+                      (ft = r("getJSEnumSafe")(
                         r("BrandedContentSponsorRelationship"),
-                        pn == null || (Dt = pn.video_data) == null
+                        Zt == null || (gt = Zt.video_data) == null
                           ? void 0
-                          : Dt.branded_content_sponsor_relationship,
+                          : gt.branded_content_sponsor_relationship,
                       )) != null
-                        ? Tt
+                        ? ft
                         : void 0,
                     call_to_action:
-                      (xt =
-                        pn == null ||
-                        ($t = pn.video_data) == null ||
-                        ($t = $t.call_to_action) == null
+                      (ht =
+                        Zt == null ||
+                        (yt = Zt.video_data) == null ||
+                        (yt = yt.call_to_action) == null
                           ? void 0
-                          : $t.call_to_action_spec) != null
-                        ? xt
+                          : yt.call_to_action_spec) != null
+                        ? ht
                         : void 0,
                     caption_ids:
-                      (Pt = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                        pn == null || (Nt = pn.video_data) == null
+                      (Ct = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
+                        Zt == null || (bt = Zt.video_data) == null
                           ? void 0
-                          : Nt.caption_ids,
+                          : bt.caption_ids,
                       )) != null
-                        ? Pt
+                        ? Ct
                         : void 0,
                     collection_thumbnails: e(
-                      pn == null || (Mt = pn.video_data) == null
+                      Zt == null || (vt = Zt.video_data) == null
                         ? void 0
-                        : Mt.collection_thumbnails,
+                        : vt.collection_thumbnails,
                       "object_story_spec.video_data.collection_thumbnails[]",
                     ),
                     custom_overlay_spec:
-                      pn != null &&
-                      (wt = pn.video_data) != null &&
-                      wt.custom_overlay_spec
+                      Zt != null &&
+                      (St = Zt.video_data) != null &&
+                      St.custom_overlay_spec
                         ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                            pn == null || (At = pn.video_data) == null
+                            Zt == null || (Rt = Zt.video_data) == null
                               ? void 0
-                              : At.custom_overlay_spec.map(function (e) {
+                              : Rt.custom_overlay_spec.map(function (e) {
                                   var t, n, a, i, l, s, u, c, d, m;
                                   return o(
                                     "TypeCoercionUtils",
@@ -1293,15 +1269,15 @@ __d(
                           )
                         : void 0,
                     customization_rules_spec:
-                      pn != null &&
-                      (Ft = pn.video_data) != null &&
-                      Ft.customization_rules_spec
+                      Zt != null &&
+                      (Lt = Zt.video_data) != null &&
+                      Lt.customization_rules_spec
                         ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                            pn == null ||
-                              (Ot = pn.video_data) == null ||
-                              (Ot = Ot.customization_rules_spec) == null
+                            Zt == null ||
+                              (Et = Zt.video_data) == null ||
+                              (Et = Et.customization_rules_spec) == null
                               ? void 0
-                              : Ot.map(function (e) {
+                              : Et.map(function (e) {
                                   return o(
                                     "TypeCoercionUtils",
                                   ).coerceNonMaybeValue(
@@ -1315,122 +1291,122 @@ __d(
                           )
                         : void 0,
                     event_id:
-                      (Bt =
-                        pn == null || (Wt = pn.link_data) == null
+                      (kt =
+                        Zt == null || (It = Zt.link_data) == null
                           ? void 0
-                          : Wt.event_id) != null
-                        ? Bt
+                          : It.event_id) != null
+                        ? kt
                         : void 0,
                     image_hash:
-                      (qt =
-                        pn == null || (Ut = pn.video_data) == null
+                      (Tt =
+                        Zt == null || (Dt = Zt.video_data) == null
                           ? void 0
-                          : Ut.image_hash) != null
-                        ? qt
+                          : Dt.image_hash) != null
+                        ? Tt
                         : void 0,
                     image_url:
-                      (Vt =
-                        pn == null || (Ht = pn.video_data) == null
+                      (xt =
+                        Zt == null || ($t = Zt.video_data) == null
                           ? void 0
-                          : Ht.image_url) != null
-                        ? Vt
+                          : $t.image_url) != null
+                        ? xt
                         : void 0,
                     link_description:
-                      (Gt =
-                        pn == null || (zt = pn.video_data) == null
+                      (Pt =
+                        Zt == null || (Nt = Zt.video_data) == null
                           ? void 0
-                          : zt.link_description) != null
-                        ? Gt
+                          : Nt.link_description) != null
+                        ? Pt
                         : void 0,
                     message:
-                      (jt =
-                        pn == null || (Kt = pn.video_data) == null
+                      (Mt =
+                        Zt == null || (wt = Zt.video_data) == null
                           ? void 0
-                          : Kt.message) != null
-                        ? jt
+                          : wt.message) != null
+                        ? Mt
                         : void 0,
                     offer_id:
-                      (Qt =
-                        pn == null || (Xt = pn.video_data) == null
+                      (At =
+                        Zt == null || (Ft = Zt.video_data) == null
                           ? void 0
-                          : Xt.offer_id) != null
-                        ? Qt
+                          : Ft.offer_id) != null
+                        ? At
                         : void 0,
                     page_welcome_message:
-                      pn == null || (Yt = pn.video_data) == null
+                      Zt == null || (Ot = Zt.video_data) == null
                         ? void 0
-                        : Yt.page_welcome_message,
+                        : Ot.page_welcome_message,
                     phone_data_id:
-                      (Jt =
-                        pn == null || (Zt = pn.video_data) == null
+                      (Bt =
+                        Zt == null || (Wt = Zt.video_data) == null
                           ? void 0
-                          : Zt.phone_data_id) != null
-                        ? Jt
+                          : Wt.phone_data_id) != null
+                        ? Bt
                         : void 0,
                     post_click_configuration:
-                      pn != null &&
-                      (en = pn.video_data) != null &&
-                      (en = en.post_click_configuration) != null &&
-                      en.post_click_configuration_specification
+                      Zt != null &&
+                      (qt = Zt.video_data) != null &&
+                      (qt = qt.post_click_configuration) != null &&
+                      qt.post_click_configuration_specification
                         ? o("TypeCoercionUtils").coerceObjectToUndefined(
-                            pn.video_data.post_click_configuration
+                            Zt.video_data.post_click_configuration
                               .post_click_configuration_specification,
                           )
                         : void 0,
                     product_discount_id:
-                      (tn =
-                        pn == null || (nn = pn.video_data) == null
+                      (Ut =
+                        Zt == null || (Vt = Zt.video_data) == null
                           ? void 0
-                          : nn.product_discount_id) != null
-                        ? tn
+                          : Vt.product_discount_id) != null
+                        ? Ut
                         : void 0,
                     retailer_item_ids: o(
                       "TypeCoercionUtils",
                     ).coerceEmptyArrayToUndefined(
-                      pn == null || (rn = pn.video_data) == null
+                      Zt == null || (Ht = Zt.video_data) == null
                         ? void 0
-                        : rn.retailer_item_ids,
+                        : Ht.retailer_item_ids,
                     ),
                     title:
-                      (on =
-                        pn == null || (an = pn.video_data) == null
+                      (Gt =
+                        Zt == null || (zt = Zt.video_data) == null
                           ? void 0
-                          : an.title) != null
-                        ? on
+                          : zt.title) != null
+                        ? Gt
                         : void 0,
                     video_id:
-                      (ln =
-                        pn == null || (sn = pn.video_data) == null
+                      (jt =
+                        Zt == null || (Kt = Zt.video_data) == null
                           ? void 0
-                          : sn.video_id) != null
-                        ? ln
+                          : Kt.video_id) != null
+                        ? jt
                         : void 0,
                     video_thumbnail_source:
-                      (un = r("getJSEnumSafe")(
+                      (Qt = r("getJSEnumSafe")(
                         r("VideoThumbnailSource"),
-                        pn == null || (cn = pn.video_data) == null
+                        Zt == null || (Xt = Zt.video_data) == null
                           ? void 0
-                          : cn.video_thumbnail_source,
+                          : Xt.video_thumbnail_source,
                       )) != null
-                        ? un
+                        ? Qt
                         : void 0,
                   })
                 : void 0,
             whats_app_business_asset_id:
-              (dn = pn == null ? void 0 : pn.whats_app_business_asset_id) !=
+              (Yt = Zt == null ? void 0 : Zt.whats_app_business_asset_id) !=
               null
-                ? dn
+                ? Yt
                 : void 0,
             whats_app_business_phone_number_id:
-              (mn =
-                pn == null ? void 0 : pn.whats_app_business_phone_number_id) !=
+              (Jt =
+                Zt == null ? void 0 : Zt.whats_app_business_phone_number_id) !=
               null
-                ? mn
+                ? Jt
                 : void 0,
           })
         : void 0;
     }
-    l.coerceGraphQLSpecToGraphAPI = u;
+    l.coerceGraphQLSpecToGraphAPI = c;
   },
   98,
 );

@@ -7,6 +7,7 @@ __d(
     "AdsUEditorLayoutAutoScrollUtils",
     "FBLogger",
     "adsCrepeNavigateToCPFlow",
+    "setTimeout",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -89,7 +90,7 @@ __d(
         o != null &&
           a != null &&
           d.action(function () {
-            window.setTimeout(function () {
+            r("setTimeout")(function () {
               a.activatePath(o.toArray());
             }, 2e3);
           }),

@@ -359,6 +359,11 @@ __d(
             t,
             "audience_concepts",
           ),
+          threads_positions: n.basicListFieldAccessorFactory(
+            e,
+            t,
+            "threads_positions",
+          ),
           user_adclusters: n.basicListFieldAccessorFactory(
             e,
             t,
@@ -371,6 +376,11 @@ __d(
             e,
             t,
             "user_age_unknown",
+          ),
+          streaming_services_positions: n.basicListFieldAccessorFactory(
+            e,
+            t,
+            "streaming_services_positions",
           ),
           whatsapp_positions: n.basicListFieldAccessorFactory(
             e,

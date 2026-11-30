@@ -33,7 +33,7 @@ __d(
             ? t
             : void 0,
         creative_features_spec:
-          (n = c(e.creative_features_spec)) != null ? n : void 0,
+          (n = g(e.creative_features_spec)) != null ? n : void 0,
         degrees_of_freedom_type:
           e != null && e.degrees_of_freedom_type
             ? r("getJSEnumSafe")(
@@ -642,38 +642,115 @@ __d(
             : void 0,
       };
     }
-    function c(e) {
-      var t = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(e);
-      if (t == null) return null;
-      var n = null,
-        a = null,
-        i = null,
-        l = null,
-        s = null,
-        c = null,
-        d = null,
-        m = null,
-        p = null,
-        _ = null,
-        f = null,
-        g = null,
-        h = null,
-        y = null,
-        C = null,
-        b = null,
-        v = null,
-        S = null,
-        R = null,
-        L = null,
-        E = null,
-        k = null,
-        I = null,
-        T = null,
-        D = null,
-        x = null,
-        $ = null,
-        P = null,
-        N = null,
+    var c = new Set([
+      "image_auto_crop",
+      "image_uncrop",
+      "video_auto_crop",
+      "video_uncrop",
+    ]);
+    function d(e, t, n) {
+      e == null || !c.has(e) || (n[e] = u(t));
+    }
+    function m(e, t, n) {
+      switch (e) {
+        case "image_animation":
+          n.image_animation = u(t);
+          break;
+        case "image_background_gen":
+          n.image_background_gen = u(t);
+          break;
+        case "image_brightness_and_contrast":
+          n.image_brightness_and_contrast = u(t);
+          break;
+        case "image_enhancement":
+          n.image_enhancement = u(t);
+          break;
+        case "image_templates":
+          n.image_templates = u(t);
+          break;
+        case "image_touchups":
+          n.image_touchups = u(t);
+          break;
+      }
+    }
+    function p(e, t, n) {
+      switch (e) {
+        case "video_filtering":
+          n.video_filtering = u(t);
+          break;
+        case "video_highlight":
+          n.video_highlight = u(t);
+          break;
+        case "video_highlights":
+          n.video_highlights = u(t);
+          break;
+        case "video_to_image":
+          n.video_to_image = u(t);
+          break;
+        case "video_voiceover":
+          n.video_voiceover = u(t);
+          break;
+      }
+    }
+    function _(e, t, n) {
+      switch (e) {
+        case "text_optimizations":
+          n.text_optimizations = u(t);
+          break;
+        case "text_translation":
+          n.text_translation = u(t);
+          break;
+        case "image_text_translation":
+          n.image_text_translation = u(t);
+          break;
+      }
+    }
+    function f(e, t, n) {
+      switch (e) {
+        case "media_order":
+          n.media_order = u(t);
+          break;
+        case "media_liquidity_animated_image":
+          n.media_liquidity_animated_image = u(t);
+          break;
+        case "media_type_automation":
+          n.media_type_automation = u(t);
+          break;
+        case "carousel_to_video":
+          n.carousel_to_video = u(t);
+          break;
+        case "multi_photo_to_video":
+          n.multi_photo_to_video = u(t);
+          break;
+      }
+    }
+    function g(e) {
+      var t,
+        n,
+        a,
+        i,
+        l,
+        s,
+        c,
+        g,
+        h,
+        y,
+        C,
+        b,
+        v,
+        S,
+        R,
+        L,
+        E,
+        k,
+        I,
+        T,
+        D,
+        x,
+        $,
+        P = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(e);
+      if (P == null) return null;
+      var N = null,
         M = null,
         w = null,
         A = null,
@@ -704,255 +781,234 @@ __d(
         le = null,
         se = null,
         ue = null,
-        ce = null;
+        ce = null,
+        de = null,
+        me = null,
+        pe = null,
+        _e = null,
+        fe = null,
+        ge = {},
+        he = {
+          image_animation: null,
+          image_background_gen: null,
+          image_brightness_and_contrast: null,
+          image_enhancement: null,
+          image_templates: null,
+          image_touchups: null,
+        },
+        ye = {
+          video_filtering: null,
+          video_highlight: null,
+          video_highlights: null,
+          video_to_image: null,
+          video_voiceover: null,
+        },
+        Ce = {
+          image_text_translation: null,
+          text_optimizations: null,
+          text_translation: null,
+        },
+        be = {
+          carousel_to_video: null,
+          media_liquidity_animated_image: null,
+          media_order: null,
+          media_type_automation: null,
+          multi_photo_to_video: null,
+        };
       return (
-        t.forEach(function (e) {
+        P.forEach(function (e) {
+          var t = o("enumUtils").coerceFromKey(
+            e.name,
+            r("AdsAPICreativeFeatureName"),
+          );
           switch (
-            o("enumUtils").coerceFromKey(e.name, r("AdsAPICreativeFeatureName"))
+            (d(t, e.spec, ge),
+            m(t, e.spec, he),
+            p(t, e.spec, ye),
+            _(t, e.spec, Ce),
+            f(t, e.spec, be),
+            t)
           ) {
-            case "image_enhancement":
-              a = u(e.spec);
-              break;
-            case "media_order":
-              i = u(e.spec);
-              break;
-            case "media_liquidity_animated_image":
-              l = u(e.spec);
-              break;
-            case "video_auto_crop":
-              s = u(e.spec);
-              break;
-            case "video_uncrop":
-              c = u(e.spec);
-              break;
-            case "video_highlight":
-              d = u(e.spec);
-              break;
-            case "video_highlights":
-              m = u(e.spec);
-              break;
             case "translate_voiceover":
-              B = u(e.spec);
-              break;
-            case "video_voiceover":
-              W = u(e.spec);
-              break;
-            case "inline_comment":
-              p = u(e.spec);
-              break;
-            case "cv_transformation":
-              _ = u(e.spec);
-              break;
-            case "image_animation":
-              f = u(e.spec);
-              break;
-            case "image_auto_crop":
-              g = u(e.spec);
-              break;
-            case "ig_glados_feed":
-              h = u(e.spec);
-              break;
-            case "ig_video_native_subtitle":
-              y = u(e.spec);
-              break;
-            case "standard_enhancements":
-              C = u(e.spec);
-              break;
-            case "audio":
-              b = u(e.spec);
-              break;
-            case "dha_optimization":
-              v = u(e.spec);
-              break;
-            case "description_automation":
-              S = u(e.spec);
-              break;
-            case "hide_price":
-              R = u(e.spec);
-              break;
-            case "carousel_to_video":
-              L = u(e.spec);
-              break;
-            case "media_type_automation":
-              E = u(e.spec);
-              break;
-            case "profile_card":
-              k = u(e.spec);
-              break;
-            case "product_extensions":
-              I = u(e.spec);
-              break;
-            case "standard_enhancements_catalog":
-              T = u(e.spec);
-              break;
-            case "advantage_plus_creative":
-              D = u(e.spec);
-              break;
-            case "image_background_gen":
-              x = u(e.spec);
-              break;
-            case "image_templates":
-              P = u(e.spec);
-              break;
-            case "image_touchups":
-              N = u(e.spec);
-              break;
-            case "image_uncrop":
-              M = u(e.spec);
-              break;
-            case "text_optimizations":
-              A = u(e.spec);
-              break;
-            case "text_translation":
-              F = u(e.spec);
-              break;
-            case "image_text_translation":
-              O = u(e.spec);
-              break;
-            case "show_destination_blurbs":
-              w = u(e.spec);
-              break;
-            case "replace_media_text":
-              q = u(e.spec);
-              break;
-            case "reveal_details_over_time":
-              U = u(e.spec);
-              break;
-            case "product_browsing":
-              ce = u(e.spec);
-              break;
-            case "show_summary":
-              V = u(e.spec);
-              break;
-            case "product_metadata_automation":
-              H = u(e.spec);
-              break;
-            case "app_highlights":
-              G = u(e.spec);
-              break;
-            case "site_extensions":
-              z = u(e.spec);
-              break;
-            case "image_brightness_and_contrast":
-              $ = u(e.spec);
-              break;
-            case "feed_caption_optimization":
-              j = u(e.spec);
-              break;
-            case "ads_with_benefits":
               K = u(e.spec);
               break;
-            case "adapt_to_placement":
+            case "inline_comment":
+              M = u(e.spec);
+              break;
+            case "cv_transformation":
+              w = u(e.spec);
+              break;
+            case "ig_glados_feed":
+              A = u(e.spec);
+              break;
+            case "ig_video_native_subtitle":
+              F = u(e.spec);
+              break;
+            case "standard_enhancements":
+              O = u(e.spec);
+              break;
+            case "audio":
+              B = u(e.spec);
+              break;
+            case "dha_optimization":
+              W = u(e.spec);
+              break;
+            case "description_automation":
+              q = u(e.spec);
+              break;
+            case "hide_price":
+              U = u(e.spec);
+              break;
+            case "profile_card":
+              V = u(e.spec);
+              break;
+            case "product_extensions":
+              H = u(e.spec);
+              break;
+            case "standard_enhancements_catalog":
+              G = u(e.spec);
+              break;
+            case "advantage_plus_creative":
+              z = u(e.spec);
+              break;
+            case "show_destination_blurbs":
+              j = u(e.spec);
+              break;
+            case "replace_media_text":
               Q = u(e.spec);
               break;
-            case "video_filtering":
+            case "reveal_details_over_time":
               X = u(e.spec);
               break;
-            case "add_text_overlay":
-              n = u(e.spec);
+            case "product_browsing":
+              fe = u(e.spec);
               break;
-            case "local_store_extension":
+            case "show_summary":
               Y = u(e.spec);
               break;
-            case "enable_ncs_testimonials":
-              ue = u(e.spec);
-              break;
-            case "enhance_cta":
+            case "product_metadata_automation":
               J = u(e.spec);
               break;
-            case "dynamic_partner_content":
+            case "app_highlights":
               Z = u(e.spec);
               break;
-            case "catalog_feed_tag":
+            case "site_extensions":
               ee = u(e.spec);
               break;
-            case "pac_recomposition":
+            case "feed_caption_optimization":
               te = u(e.spec);
               break;
-            case "pac_relaxation":
+            case "ads_with_benefits":
               ne = u(e.spec);
               break;
-            case "wa_mm_image_filtering":
-              oe = u(e.spec);
-              break;
-            case "multi_photo_to_video":
+            case "adapt_to_placement":
               re = u(e.spec);
               break;
-            case "biz_ai":
+            case "add_text_overlay":
+              N = u(e.spec);
+              break;
+            case "local_store_extension":
+              oe = u(e.spec);
+              break;
+            case "enable_ncs_testimonials":
+              _e = u(e.spec);
+              break;
+            case "enhance_cta":
               ae = u(e.spec);
               break;
-            case "creative_stickers":
+            case "dynamic_partner_content":
               ie = u(e.spec);
               break;
-            case "video_to_image":
+            case "catalog_feed_tag":
               le = u(e.spec);
               break;
-            case "generate_cta":
+            case "pac_recomposition":
               se = u(e.spec);
+              break;
+            case "pac_relaxation":
+              ue = u(e.spec);
+              break;
+            case "wa_mm_image_filtering":
+              ce = u(e.spec);
+              break;
+            case "biz_ai":
+              de = u(e.spec);
+              break;
+            case "creative_stickers":
+              me = u(e.spec);
+              break;
+            case "generate_cta":
+              pe = u(e.spec);
               break;
           }
         }),
         {
-          adapt_to_placement: Q != null ? Q : void 0,
-          add_text_overlay: n != null ? n : void 0,
-          ads_with_benefits: K != null ? K : void 0,
-          advantage_plus_creative: D != null ? D : void 0,
-          app_highlights: G != null ? G : void 0,
-          audio: b != null ? b : void 0,
-          biz_ai: ae != null ? ae : void 0,
-          carousel_to_video: L != null ? L : void 0,
-          catalog_feed_tag: ee != null ? ee : void 0,
-          creative_stickers: ie != null ? ie : void 0,
-          cv_transformation: _ != null ? _ : void 0,
-          description_automation: S != null ? S : void 0,
-          dha_optimization: v != null ? v : void 0,
-          dynamic_partner_content: Z != null ? Z : void 0,
-          enable_ncs_testimonials: ue != null ? ue : void 0,
-          enhance_cta: J != null ? J : void 0,
-          feed_caption_optimization: j != null ? j : void 0,
-          generate_cta: se != null ? se : void 0,
-          hide_price: R != null ? R : void 0,
-          ig_glados_feed: h != null ? h : void 0,
-          ig_video_native_subtitle: y != null ? y : void 0,
-          image_animation: f != null ? f : void 0,
-          image_auto_crop: g != null ? g : void 0,
-          image_background_gen: x != null ? x : void 0,
-          image_brightness_and_contrast: $ != null ? $ : void 0,
-          image_enhancement: a != null ? a : void 0,
-          image_templates: P != null ? P : void 0,
-          image_text_translation: O != null ? O : void 0,
-          image_touchups: N != null ? N : void 0,
-          image_uncrop: M != null ? M : void 0,
-          inline_comment: p != null ? p : void 0,
-          local_store_extension: Y != null ? Y : void 0,
-          media_liquidity_animated_image: l != null ? l : void 0,
-          media_order: i != null ? i : void 0,
-          media_type_automation: E != null ? E : void 0,
-          multi_photo_to_video: re != null ? re : void 0,
-          pac_recomposition: te != null ? te : void 0,
-          pac_relaxation: ne != null ? ne : void 0,
-          product_browsing: ce != null ? ce : void 0,
-          product_extensions: I != null ? I : void 0,
-          product_metadata_automation: H != null ? H : void 0,
-          profile_card: k != null ? k : void 0,
-          replace_media_text: q != null ? q : void 0,
-          reveal_details_over_time: U != null ? U : void 0,
-          show_destination_blurbs: w != null ? w : void 0,
-          show_summary: V != null ? V : void 0,
-          site_extensions: z != null ? z : void 0,
-          standard_enhancements: C != null ? C : void 0,
-          standard_enhancements_catalog: T != null ? T : void 0,
-          text_optimizations: A != null ? A : void 0,
-          text_translation: F != null ? F : void 0,
-          translate_voiceover: B != null ? B : void 0,
-          video_auto_crop: s != null ? s : void 0,
-          video_filtering: X != null ? X : void 0,
-          video_highlight: d != null ? d : void 0,
-          video_highlights: m != null ? m : void 0,
-          video_to_image: le != null ? le : void 0,
-          video_uncrop: c != null ? c : void 0,
-          video_voiceover: W != null ? W : void 0,
-          wa_mm_image_filtering: oe != null ? oe : void 0,
+          adapt_to_placement: re != null ? re : void 0,
+          add_text_overlay: N != null ? N : void 0,
+          ads_with_benefits: ne != null ? ne : void 0,
+          advantage_plus_creative: z != null ? z : void 0,
+          app_highlights: Z != null ? Z : void 0,
+          audio: B != null ? B : void 0,
+          biz_ai: de != null ? de : void 0,
+          carousel_to_video: (t = be.carousel_to_video) != null ? t : void 0,
+          catalog_feed_tag: le != null ? le : void 0,
+          creative_stickers: me != null ? me : void 0,
+          cv_transformation: w != null ? w : void 0,
+          description_automation: q != null ? q : void 0,
+          dha_optimization: W != null ? W : void 0,
+          dynamic_partner_content: ie != null ? ie : void 0,
+          enable_ncs_testimonials: _e != null ? _e : void 0,
+          enhance_cta: ae != null ? ae : void 0,
+          feed_caption_optimization: te != null ? te : void 0,
+          generate_cta: pe != null ? pe : void 0,
+          hide_price: U != null ? U : void 0,
+          ig_glados_feed: A != null ? A : void 0,
+          ig_video_native_subtitle: F != null ? F : void 0,
+          image_animation: (n = he.image_animation) != null ? n : void 0,
+          image_auto_crop: (a = ge.image_auto_crop) != null ? a : void 0,
+          image_background_gen:
+            (i = he.image_background_gen) != null ? i : void 0,
+          image_brightness_and_contrast:
+            (l = he.image_brightness_and_contrast) != null ? l : void 0,
+          image_enhancement: (s = he.image_enhancement) != null ? s : void 0,
+          image_templates: (c = he.image_templates) != null ? c : void 0,
+          image_text_translation:
+            (g = Ce.image_text_translation) != null ? g : void 0,
+          image_touchups: (h = he.image_touchups) != null ? h : void 0,
+          image_uncrop: (y = ge.image_uncrop) != null ? y : void 0,
+          inline_comment: M != null ? M : void 0,
+          local_store_extension: oe != null ? oe : void 0,
+          media_liquidity_animated_image:
+            (C = be.media_liquidity_animated_image) != null ? C : void 0,
+          media_order: (b = be.media_order) != null ? b : void 0,
+          media_type_automation:
+            (v = be.media_type_automation) != null ? v : void 0,
+          multi_photo_to_video:
+            (S = be.multi_photo_to_video) != null ? S : void 0,
+          pac_recomposition: se != null ? se : void 0,
+          pac_relaxation: ue != null ? ue : void 0,
+          product_browsing: fe != null ? fe : void 0,
+          product_extensions: H != null ? H : void 0,
+          product_metadata_automation: J != null ? J : void 0,
+          profile_card: V != null ? V : void 0,
+          replace_media_text: Q != null ? Q : void 0,
+          reveal_details_over_time: X != null ? X : void 0,
+          show_destination_blurbs: j != null ? j : void 0,
+          show_summary: Y != null ? Y : void 0,
+          site_extensions: ee != null ? ee : void 0,
+          standard_enhancements: O != null ? O : void 0,
+          standard_enhancements_catalog: G != null ? G : void 0,
+          text_optimizations: (R = Ce.text_optimizations) != null ? R : void 0,
+          text_translation: (L = Ce.text_translation) != null ? L : void 0,
+          translate_voiceover: K != null ? K : void 0,
+          video_auto_crop: (E = ge.video_auto_crop) != null ? E : void 0,
+          video_filtering: (k = ye.video_filtering) != null ? k : void 0,
+          video_highlight: (I = ye.video_highlight) != null ? I : void 0,
+          video_highlights: (T = ye.video_highlights) != null ? T : void 0,
+          video_to_image: (D = ye.video_to_image) != null ? D : void 0,
+          video_uncrop: (x = ge.video_uncrop) != null ? x : void 0,
+          video_voiceover: ($ = ye.video_voiceover) != null ? $ : void 0,
+          wa_mm_image_filtering: ce != null ? ce : void 0,
         }
       );
     }

@@ -7,6 +7,7 @@ __d(
     "adsCreativeSourcingBrandNodeAccessorsFactory",
     "adsCreativeSourcingCatalogNodeAccessorsFactory",
     "adsCreativeSourcingDestinationScreenshotSpecNodeAccessorsFactory",
+    "adsCreativeSourcingDynamicDataRefreshNodeAccessorsFactory",
     "adsCreativeSourcingDynamicSiteLinksNodeAccessorsFactory",
     "adsCreativeSourcingNcsTestimonialNodeAccessorsFactory",
     "adsCreativeSourcingPcaAiRelevancySpecNodeAccessorsFactory",
@@ -96,6 +97,15 @@ __d(
             },
             [].concat(t, ["ncs_testimonial"]),
           ),
+          dynamic_data_refresh_spec: r(
+            "adsCreativeSourcingDynamicDataRefreshNodeAccessorsFactory",
+          )(
+            function (t) {
+              var n;
+              return (n = e(t)) == null ? void 0 : n.dynamic_data_refresh_spec;
+            },
+            [].concat(t, ["dynamic_data_refresh_spec"]),
+          ),
           dynamic_site_links_spec: r(
             "adsCreativeSourcingDynamicSiteLinksNodeAccessorsFactory",
           )(
@@ -172,6 +182,15 @@ __d(
               "end_date",
               "promotion_source",
             ],
+          ),
+          ugc_spec: r(
+            "adsCreativeSourcingDynamicSiteLinksNodeAccessorsFactory",
+          )(
+            function (t) {
+              var n;
+              return (n = e(t)) == null ? void 0 : n.ugc_spec;
+            },
+            [].concat(t, ["ugc_spec"]),
           ),
           website_media_spec: r(
             "adsCreativeSourcingWebsiteMediaSpecNodeAcessorsFactory",

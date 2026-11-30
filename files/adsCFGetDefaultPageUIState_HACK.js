@@ -13,6 +13,7 @@ __d(
     "adsCFGetPageStoreState_HACK",
     "adsCFGetReachFrequencyState_HACK",
     "isFalsey",
+    "observeRuntimeType",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -77,8 +78,15 @@ __d(
           },
         }),
         r("isFalsey")((i = c) == null ? void 0 : i.id)
-          ? null
-          : (r("AdsPagePostListStore").getFor(c.id), c)
+          ? r("observeRuntimeType")(
+              null,
+              "adsCFGetDefaultPageUIState_HACK.return",
+            )
+          : (r("AdsPagePostListStore").getFor(c.id),
+            r("observeRuntimeType")(
+              c,
+              "adsCFGetDefaultPageUIState_HACK.return",
+            ))
       );
     }
     l.default = u;

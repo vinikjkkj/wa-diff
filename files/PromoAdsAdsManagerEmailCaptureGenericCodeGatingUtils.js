@@ -10,13 +10,7 @@ __d(
       return r("gkx")("5233");
     }
     function u(e) {
-      if ((e === void 0 && (e = !1), e)) {
-        var t;
-        return (t = r("qex")._("596")) != null ? t : !1;
-      } else {
-        var n;
-        return (n = r("qex")._("746")) != null ? n : !1;
-      }
+      return (e === void 0 && (e = !1), !0);
     }
     function c() {
       var e;

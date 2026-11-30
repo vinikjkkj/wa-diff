@@ -44,10 +44,7 @@ __d(
             r("AdsKPIObjectivesData")[
               o("ads-objectives").KPIObjectives.APP_INSTALLS
             ],
-            {
-              name: s._(/*BTDS*/ "Advantage+ app campaigns"),
-              iconReskinV1: u("840433"),
-            },
+            { name: s._(/*BTDS*/ ""), iconReskinV1: u("840433") },
           );
         if (n === r("AdsSmartPromotion").GUIDED_CREATION)
           return babelHelpers.extends(
@@ -55,7 +52,7 @@ __d(
             r("AdsKPIObjectivesData")[
               o("ads-objectives").KPIObjectives.APP_INSTALLS
             ],
-            { name: s._(/*BTDS*/ "App Ads") },
+            { name: s._(/*BTDS*/ "") },
           );
       }
       var i = r("isTruthy")(a) ? r("AdsKPIObjectivesData")[a] : a;

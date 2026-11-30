@@ -1,73 +1,80 @@
 __d(
   "AdsHelpTrayOpenChatThreadDataActionReducerPlugin",
-  ["AdsHelpTrayNavigationHelper", "AdsOsmipChatTypeUtils", "CSS"],
+  [
+    "AdsHelpTrayNavigationHelper",
+    "AdsOsmipChatTypeUtils",
+    "CSS",
+    "ExecutionEnvironment",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = {
-        reduce: function (t, n) {
-          var e = t.navigationStack,
-            r = n.data,
-            a = r.chatInitiationArgs,
-            i = r.chatType,
-            l = r.existingThreadInfo,
-            s = r.isNewThread,
-            u = r.isThreadUpdate,
-            c = u === void 0 ? !1 : u,
-            d = r.maibaConversationId,
-            m = r.originatingAdsAIEntrypoint,
-            p = r.setIsHelpTrayOpen,
-            _ = r.threadGenerationID,
-            f = r.threadID,
-            g = o("AdsHelpTrayNavigationHelper").getCurrentNavigationState(t),
-            h = o("AdsOsmipChatTypeUtils").getOsmipChatType(g),
-            y = h != null,
-            C = {
+    var e,
+      s = {
+        reduce: function (n, a) {
+          var t = n.navigationStack,
+            i = a.data,
+            l = i.chatInitiationArgs,
+            s = i.chatType,
+            u = i.existingThreadInfo,
+            c = i.isNewThread,
+            d = i.isThreadUpdate,
+            m = d === void 0 ? !1 : d,
+            p = i.maibaConversationId,
+            _ = i.originatingAdsAIEntrypoint,
+            f = i.setIsHelpTrayOpen,
+            g = i.threadGenerationID,
+            h = i.threadID,
+            y = o("AdsHelpTrayNavigationHelper").getCurrentNavigationState(n),
+            C = o("AdsOsmipChatTypeUtils").getOsmipChatType(y),
+            b = C != null,
+            v = {
               contentType: "CHAT",
-              id: f,
-              shouldReturnToHome: g.contentType === "SUPPORT_FORM",
+              id: h,
+              shouldReturnToHome: y.contentType === "SUPPORT_FORM",
               osmipExtraData: babelHelpers.extends(
                 {
-                  chatInitiationArgs: a,
-                  existingThreadInfo: l,
-                  isAdsAIChat: o("AdsOsmipChatTypeUtils").isAIChat(i),
-                  isNewThread: s,
-                  maibaConversationId: d,
-                  originatingAdsAIEntrypoint: m,
-                  threadGenerationID: _,
+                  chatInitiationArgs: l,
+                  existingThreadInfo: u,
+                  isAdsAIChat: o("AdsOsmipChatTypeUtils").isAIChat(s),
+                  isNewThread: c,
+                  maibaConversationId: p,
+                  originatingAdsAIEntrypoint: _,
+                  threadGenerationID: g,
                 },
-                c && g.osmipExtraData,
+                m && y.osmipExtraData,
               ),
             };
-          if (o("AdsOsmipChatTypeUtils").isAIChat(i))
-            e = o("AdsHelpTrayNavigationHelper").concatToNavigationStack(e, C);
-          else if (y) {
-            var b,
-              v =
-                h === i &&
-                (_ == null
-                  ? g.id === f
-                  : ((b = g.osmipExtraData) == null
+          if (o("AdsOsmipChatTypeUtils").isAIChat(s))
+            t = o("AdsHelpTrayNavigationHelper").concatToNavigationStack(t, v);
+          else if (b) {
+            var S,
+              R =
+                C === s &&
+                (g == null
+                  ? y.id === h
+                  : ((S = y.osmipExtraData) == null
                       ? void 0
-                      : b.threadGenerationID) === _);
-            if (c ? !v : v) return t;
-            e = o("AdsHelpTrayNavigationHelper").replaceLastInNavigationStack(
-              e,
-              C,
+                      : S.threadGenerationID) === g);
+            if (m ? !R : R) return n;
+            t = o("AdsHelpTrayNavigationHelper").replaceLastInNavigationStack(
+              t,
+              v,
             );
           } else {
-            if (c) return t;
-            e = o("AdsHelpTrayNavigationHelper").concatToNavigationStack(e, C);
+            if (m) return n;
+            t = o("AdsHelpTrayNavigationHelper").concatToNavigationStack(t, v);
           }
           return (
-            document.body &&
+            (e || (e = r("ExecutionEnvironment"))).canUseDOM &&
+              document.body &&
               o("CSS").conditionClass(document.body, "has-helptray", !0),
-            p != null && p(!0),
-            babelHelpers.extends({}, t, { isTrayOpen: !0, navigationStack: e })
+            f != null && f(!0),
+            babelHelpers.extends({}, n, { isTrayOpen: !0, navigationStack: t })
           );
         },
       },
-      s = e;
-    l.default = s;
+      u = s;
+    l.default = u;
   },
   98,
 );

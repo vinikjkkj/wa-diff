@@ -13,13 +13,11 @@ __d(
     "AdsDefaultCampaignOptimizationPlugin",
     "AdsDeliveryAttributionUtils",
     "AdsFullFunnelUtils",
-    "AdsUEditorCampaignShopAdsUtils",
     "AdsUEditorMessagingDestinationUtils",
     "AdsValueOptimizationUtils",
     "AdvertiserSiloedValueOptimizationGoalGating",
     "AppAndWebLPVUtils",
     "ProductCatalogOptimizationGoalUtils",
-    "adsConvertAdObjectRecordToPlainJS",
     "gkx",
     "isStringNullOrEmpty",
     "isTruthy",
@@ -199,13 +197,7 @@ __d(
             o("AdsAPICampaignGroupRecordUtils").isUnifiedAutomatedShoppingAds(
               a,
             );
-          if (
-            o("AdsUEditorCampaignShopAdsUtils").isShopsAdsIncentiveProgram(
-              r("adsConvertAdObjectRecordToPlainJS")(n),
-            ) ||
-            s
-          )
-            return r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS;
+          if (s) return r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS;
           if (n && r("gkx")("21761")) {
             var u = n == null ? void 0 : n.optimization_goal;
             if (

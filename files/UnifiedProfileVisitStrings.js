@@ -6,45 +6,34 @@ __d(
     var e,
       u = e || (e = o("react")),
       c = "https://www.facebook.com/business/help/1174990279685960",
-      d = s._(/*BTDS*/ "Identity"),
-      m = s._(/*BTDS*/ "Choose a Facebook Page for this ad."),
-      p = s._(/*BTDS*/ "Business Portfolio"),
-      _ = s._(/*BTDS*/ "Choose a portfolio to see its available ad assets."),
-      f = s._(
-        /*BTDS*/ "Business portfolios let you manage your business assets together and securely assign other people access to them.",
-      ),
-      g = s._(/*BTDS*/ "Choosing a Facebook Page"),
-      h = s._(
-        /*BTDS*/ "You can select any Page that you manage with this ad account. Your selected Page and any connected Instagram accounts will represent your business in your ads.",
-      ),
-      y = s._(
-        /*BTDS*/ "Pages and Instagram accounts connected to your selected Page will be available for you to choose as your ad\u2019s destination. The Page admin can manage connections in Page settings.",
-      ),
-      C = s._(/*BTDS*/ "Destination"),
-      b = s._(/*BTDS*/ "Facebook Page"),
-      v = s._(/*BTDS*/ "Instagram profile"),
+      d = s._(/*BTDS*/ ""),
+      m = s._(/*BTDS*/ ""),
+      p = s._(/*BTDS*/ ""),
+      _ = s._(/*BTDS*/ ""),
+      f = s._(/*BTDS*/ ""),
+      g = s._(/*BTDS*/ ""),
+      h = s._(/*BTDS*/ ""),
+      y = s._(/*BTDS*/ ""),
+      C = s._(/*BTDS*/ ""),
+      b = s._(/*BTDS*/ ""),
+      v = s._(/*BTDS*/ ""),
       S = function () {
-        return s._(
-          /*BTDS*/ "Tell us where to send people immediately after they tap or click your ad. You can select multiple destinations to reach more people. {learn more link}",
-          [
-            s._param(
-              "learn more link",
-              u.jsx(r("GeoLink.react"), {
-                href: c,
-                target: "_blank",
-                children: "Learn more",
-              }),
-            ),
-          ],
-        );
+        return s._(/*BTDS*/ "", [
+          s._param(
+            "learn more link",
+            u.jsx(r("GeoLink.react"), {
+              href: c,
+              target: "_blank",
+              children: "Learn more",
+            }),
+          ),
+        ]);
       },
-      R = s._(/*BTDS*/ "This destination requires a Facebook Page."),
-      L = s._(
-        /*BTDS*/ "To select Instagram as your destination, connect your Instagram profile.",
-      ),
-      E = s._(/*BTDS*/ "At least one destination needs to be selected."),
-      k = s._(/*BTDS*/ "Visit Page"),
-      I = s._(/*BTDS*/ "Visit Facebook Page");
+      R = s._(/*BTDS*/ ""),
+      L = s._(/*BTDS*/ ""),
+      E = s._(/*BTDS*/ ""),
+      k = s._(/*BTDS*/ ""),
+      I = s._(/*BTDS*/ "");
     ((l.IDENTITY_SECTION_LABEL = d),
       (l.IDENTITY_SECTION_DESCRIPTION = m),
       (l.BUSINESS_PORTFOLIO_SECTION_LABEL = p),

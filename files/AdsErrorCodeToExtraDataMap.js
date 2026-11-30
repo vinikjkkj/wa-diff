@@ -27,6 +27,8 @@ __d(
     "AdsFrequencyControlEditorConstants",
     "AdsInterfacesLogger",
     "AdsPagePostUtils",
+    "AdsPredictedTeenAgeConfirmationURLs",
+    "AdsPredictedTeenConfirmAgeErrorCTA.react",
     "AdsProductSet2024H2ExperimentUtils",
     "AdsPromoAdsOfferManagementAddEditOfferAction",
     "AdsStackedErrorsCardUtils",
@@ -39,6 +41,7 @@ __d(
     "AdsUEditorAdgroupUpcomingEventConsts",
     "AdsUEditorAdgroupUpcomingEventDetailsStrings",
     "AdsUEditorCampaignAutoScrollKey",
+    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
     "AdsUEditorHostIDs",
     "AdsUEditorPartnershipAdsRemoveFeatureCTAAction",
     "AdsUpcomingEventsModalShowAction",
@@ -47,20 +50,18 @@ __d(
     "AutomatedShoppingAdsConstants",
     "BusinessIntegrityUserUncertificatedUtils",
     "CrossChannelShopsAdsStrings",
+    "EUPredictedTeenContent",
     "JSResource",
     "PromoAdsFieldStrings",
     "SpecialAdCategoryErrorGuidanceCardTuneAction",
     "URI",
     "UnblockAdProcessingErrorConstants",
     "UnblockAdProcessingErrorExperimentUtils",
-    "UnblockCustomAudienceDeletedErrorConstants",
-    "UnblockCustomAudienceResolutionExperimentUtils",
     "UnblockPostDeletedErrorConstants",
     "UnblockPostDeletedResolutionExperimentUtils",
     "UnblockUnpublishedPageErrorConstants",
     "UnpublishedPageErrorExperimentUtils",
     "XAdsAccountQualityController",
-    "cr:38297",
     "getWABABusinessSupportHomeLink",
     "getWhatsAppManagerLink",
     "gkx",
@@ -78,10 +79,45 @@ __d(
         "AdsProductSet2024H2ExperimentUtils",
       ).checkIsInProductSetDiagnosticsTest(),
       m =
-        "https://www.facebook.com/government-nonprofits/2024-brasil-elections?country=br",
+        "https://www.facebook.com/government-nonprofits/2026-brasil-elections",
       p =
-        "https://www.facebook.com/business/m/one-sheeters/us-ad-restriction-period-guidance",
+        "https://www.facebook.com/government-nonprofits/blog/2026-restriction-period-for-ads",
       _ = r("immutable").Map([
+        [
+          1899005,
+          {
+            cta: r("AdsErrorsCTAStrings").VERIFY_PAYMENT_METHOD_CTA,
+            ctaRenderer: function (t) {
+              var e = t.accountID,
+                n = t.adgroup,
+                o = t.adObjectLevel,
+                a = t.campaignGroup,
+                i = t.ctaVariant,
+                l = t.error,
+                s = t.inReviewMode,
+                u = t.onBeforeActivation,
+                d = t.pageIDs,
+                m = r("lazyLoadComponent")(
+                  r("JSResource")(
+                    "AdvertiserCompromiseCustomErrorCTA.react",
+                  ).__setRef("AdsErrorCodeToExtraDataMap"),
+                );
+              return c.jsx(m, {
+                accountID: e,
+                adObjectLevel: o,
+                adgroup: n,
+                campaignGroup: a,
+                ctaVariant: i,
+                error: l,
+                inReviewMode: s,
+                onBeforeActivation: u,
+                pageIDs: d,
+              });
+            },
+            customCTAType: o("AdsStackedErrorsCardUtils").AdsErrorCustomCTAType
+              .MODAL,
+          },
+        ],
         [
           3858013,
           {
@@ -149,6 +185,8 @@ __d(
                 pageIDs: d,
               });
             },
+            customCTAType: o("AdsStackedErrorsCardUtils").AdsErrorCustomCTAType
+              .MODAL,
           },
         ],
         [
@@ -188,7 +226,7 @@ __d(
               r("AdAccountDSAInfoChangeVerificationModalAction").dispatch(
                 { isVisible: !0, verificationErrorCode: 3858196 },
                 {
-                  line: "248",
+                  line: "289",
                   module: "AdsErrorCodeToExtraDataMap.js",
                   moduleID: i.id,
                 },
@@ -207,7 +245,7 @@ __d(
               r("AdAccountDSAInfoChangeVerificationModalAction").dispatch(
                 { isVisible: !0, verificationErrorCode: 3858197 },
                 {
-                  line: "262",
+                  line: "303",
                   module: "AdsErrorCodeToExtraDataMap.js",
                   moduleID: i.id,
                 },
@@ -407,12 +445,59 @@ __d(
               .LINK,
           },
         ],
-      ]);
-    function v() {
-      return o("AdsPagePostUtils").getSesameEnabled(
+        [
+          5015033,
+          {
+            cta: o("EUPredictedTeenContent")
+              .EU_PREDICTED_TEEN_CONFIRM_AGE_CTA_LABEL,
+            ctaRenderer: function (t) {
+              var e = t.error;
+              return c.jsx(r("AdsPredictedTeenConfirmAgeErrorCTA.react"), {
+                error: e,
+                url: o("AdsPredictedTeenAgeConfirmationURLs")
+                  .FACEBOOK_ACCOUNTS_CENTER_BIRTHDAY_URL,
+              });
+            },
+            customCTA: function () {
+              (e || (e = r("URI"))).goURIOnNewWindow(
+                o("AdsPredictedTeenAgeConfirmationURLs")
+                  .FACEBOOK_ACCOUNTS_CENTER_BIRTHDAY_URL,
+              );
+            },
+            customCTAType: o("AdsStackedErrorsCardUtils").AdsErrorCustomCTAType
+              .LINK,
+          },
+        ],
+        [
+          5015035,
+          {
+            cta: o("EUPredictedTeenContent")
+              .EU_PREDICTED_TEEN_CONFIRM_AGE_CTA_LABEL,
+            ctaRenderer: function (t) {
+              var e = t.error;
+              return c.jsx(r("AdsPredictedTeenConfirmAgeErrorCTA.react"), {
+                error: e,
+                url: o("AdsPredictedTeenAgeConfirmationURLs")
+                  .INSTAGRAM_ACCOUNTS_CENTER_BIRTHDAY_URL,
+              });
+            },
+            customCTA: function () {
+              (e || (e = r("URI"))).goURIOnNewWindow(
+                o("AdsPredictedTeenAgeConfirmationURLs")
+                  .INSTAGRAM_ACCOUNTS_CENTER_BIRTHDAY_URL,
+              );
+            },
+            customCTAType: o("AdsStackedErrorsCardUtils").AdsErrorCustomCTAType
+              .LINK,
+            path: r("AdsAPIAdgroupPaths").CREATIVE.INSTAGRAM_ACTOR_ID,
+          },
+        ],
+      ]),
+      v = o("AdsPagePostUtils").getSesameEnabled(
         !1,
-        r("AdCampaignDestination").UNDEFINED,
-      )
+        r("AdCampaignDestination").PHONE_CALL,
+      ),
+      S = v
         ? {
             cta: r("AdsErrorsCTAStrings").ADD_CTA_BUTTON,
             path: r("AdsAPIAdgroupPaths").CREATIVE.CALL_TO_ACTION.TYPE,
@@ -423,21 +508,23 @@ __d(
               r("AdsExistingPostOpenCTADialogDataAction").dispatch(
                 { isVisible: !0 },
                 {
-                  line: "457",
+                  line: "534",
                   module: "AdsErrorCodeToExtraDataMap.js",
                   moduleID: i.id,
                 },
               );
             },
-          };
-    }
-    var S = r("immutable").Map([
-        [3858720, v()],
-        [3858615, v()],
-        [2061016, v()],
-        [2061044, v()],
+          },
+      R = v
+        ? { path: r("AdsAPIAdgroupPaths").CREATIVE.CALL_TO_ACTION.TYPE }
+        : S,
+      L = r("immutable").Map([
+        [3858720, S],
+        [3858615, S],
+        [2061016, R],
+        [2061044, R],
       ]),
-      R = r("immutable").Map([
+      E = r("immutable").Map([
         [
           1870194,
           { path: r("AdsAPICampaignPaths").TARGETING.GEO_LOCATIONS.path },
@@ -462,7 +549,7 @@ __d(
           { path: r("AdsAPIAdgroupPaths").CREATIVE.OBJECT_STORY_SPEC.PAGE_ID },
         ],
       ]),
-      L = r("immutable").Map([
+      k = r("immutable").Map([
         [2446391, { path: r("AdsAPIAdgroupPaths").CREATIVE.OBJECT_STORY_ID }],
         [
           1443225,
@@ -483,7 +570,7 @@ __d(
         ],
         [1815538, { path: r("AdsAPIAdgroupPaths").CREATIVE.OBJECT_STORY_ID }],
       ]),
-      E = r("immutable").Map([
+      I = r("immutable").Map([
         [
           2909055,
           {
@@ -496,7 +583,7 @@ __d(
                 r("SpecialAdCategoryErrorGuidanceCardTuneAction").dispatch(
                   { isVisible: !0 },
                   {
-                    line: "545",
+                    line: "632",
                     module: "AdsErrorCodeToExtraDataMap.js",
                     moduleID: i.id,
                   },
@@ -507,7 +594,7 @@ __d(
           },
         ],
       ]),
-      k = r("immutable").Map([
+      T = r("immutable").Map([
         [
           3867027,
           {
@@ -521,6 +608,8 @@ __d(
             customSecondaryCTAWithPromise: o(
               "AdsBrandedContentErrorCTAUtils",
             ).getCTAOnClick(3867027, !1, "get_permission_deeplink"),
+            secondaryCTAType: o("AdsStackedErrorsCardUtils")
+              .AdsErrorCustomCTAType.LINK,
           },
         ],
         [
@@ -570,6 +659,8 @@ __d(
             ).getCTAOnClick(3867028, !0, "get_permission_deeplink"),
             customCTAType: o("AdsStackedErrorsCardUtils").AdsErrorCustomCTAType
               .ONE_CLICK,
+            secondaryCTAType: o("AdsStackedErrorsCardUtils")
+              .AdsErrorCustomCTAType.LINK,
           },
         ],
         [
@@ -617,7 +708,7 @@ __d(
                     ).PartnershipAdRemoveFeatureType.ADVANTAGE_PLUS_CREATIVE,
                   },
                   {
-                    line: "660",
+                    line: "749",
                     module: "AdsErrorCodeToExtraDataMap.js",
                     moduleID: i.id,
                   },
@@ -644,7 +735,7 @@ __d(
                     ).PartnershipAdRemoveFeatureType.PAC,
                   },
                   {
-                    line: "679",
+                    line: "768",
                     module: "AdsErrorCodeToExtraDataMap.js",
                     moduleID: i.id,
                   },
@@ -671,7 +762,7 @@ __d(
                     ).PartnershipAdRemoveFeatureType.TESTIMONIAL,
                   },
                   {
-                    line: "697",
+                    line: "786",
                     module: "AdsErrorCodeToExtraDataMap.js",
                     moduleID: i.id,
                   },
@@ -700,7 +791,7 @@ __d(
           },
         ],
       ]),
-      I = r("immutable").Map([
+      D = r("immutable").Map([
         [
           2016091,
           {
@@ -711,6 +802,14 @@ __d(
         ],
         [
           1885056,
+          {
+            cta: r("AdsErrorsCTAStrings").EDIT_SPEND_LIMIT,
+            path: o("AdsCampaignGroupBudgetValidationUtils")
+              .CAMPAIGN_SPEND_CAP_PATH,
+          },
+        ],
+        [
+          3858831,
           {
             cta: r("AdsErrorsCTAStrings").EDIT_SPEND_LIMIT,
             path: o("AdsCampaignGroupBudgetValidationUtils")
@@ -771,7 +870,7 @@ __d(
           },
         ],
       ]),
-      T = r("immutable").Map([
+      x = r("immutable").Map([
         [1487202, { path: r("AdsAPICampaignPaths").PROMOTED_OBJECT.PAGE_ID }],
         [
           3858226,
@@ -781,7 +880,7 @@ __d(
           },
         ],
       ]),
-      D = r("immutable").Map([
+      $ = r("immutable").Map([
         [
           3858527,
           {
@@ -797,7 +896,7 @@ __d(
           },
         ],
       ]);
-    function x() {
+    function P() {
       return r("immutable").Map(
         o("UnblockAdProcessingErrorConstants").UNBLOCK_AD_PROCESSING_ERRORS.map(
           function (e) {
@@ -828,7 +927,6 @@ __d(
                     accountID: e,
                     adObjectLevel: a,
                     adgroup: n,
-                    businessID: null,
                     campaignGroup: i,
                     ctaVariant: o(
                       "UnblockAdProcessingErrorExperimentUtils",
@@ -839,7 +937,6 @@ __d(
                     inReviewMode: u,
                     onBeforeActivation: d,
                     pageIDs: m,
-                    wabaID: null,
                   });
                 },
                 customCTAType: o("AdsStackedErrorsCardUtils")
@@ -850,55 +947,7 @@ __d(
         ),
       );
     }
-    function $() {
-      return o(
-        "UnblockCustomAudienceResolutionExperimentUtils",
-      ).isPassingUnblockCustomAudienceResolutionExperiment(!1)
-        ? r("immutable").Map(
-            o(
-              "UnblockCustomAudienceDeletedErrorConstants",
-            ).UNBLOCK_CUSTOM_AUDIENCE_DELETED_ERRORS.map(function (e) {
-              return [
-                e,
-                {
-                  cta: r("AdsErrorsCTAStrings").APPLY_NOW,
-                  path: r("AdsAPICampaignPaths").TARGETING.path,
-                  ctaRenderer: function (t) {
-                    var e = t.accountID,
-                      n = t.adgroup,
-                      o = t.adObjectLevel,
-                      a = t.campaignGroup,
-                      i = t.ctaVariant,
-                      l = t.error,
-                      s = t.inReviewMode,
-                      u = t.onBeforeActivation,
-                      d = t.pageIDs,
-                      m = r("lazyLoadComponent")(
-                        r("JSResource")(
-                          "AdsAdCustomAudienceDeletedResolutionCTAContainer.react",
-                        ).__setRef("AdsErrorCodeToExtraDataMap"),
-                      );
-                    return c.jsx(m, {
-                      accountID: e,
-                      adObjectLevel: o,
-                      adgroup: n,
-                      campaignGroup: a,
-                      ctaVariant: i,
-                      error: l,
-                      inReviewMode: s,
-                      onBeforeActivation: u,
-                      pageIDs: d,
-                    });
-                  },
-                  customCTAType: o("AdsStackedErrorsCardUtils")
-                    .AdsErrorCustomCTAType.ONE_CLICK,
-                },
-              ];
-            }),
-          )
-        : r("immutable").Map([]);
-    }
-    function P() {
+    function N() {
       return o(
         "UnblockPostDeletedResolutionExperimentUtils",
       ).isPassingUnblockPostDeletedResolutionExperiment(!1)
@@ -948,7 +997,7 @@ __d(
           )
         : r("immutable").Map([]);
     }
-    function N() {
+    function M() {
       return o(
         "UnpublishedPageErrorExperimentUtils",
       ).isInUnpublishedPageErrorExperiment(!1)
@@ -970,7 +1019,7 @@ __d(
           )
         : r("immutable").Map([]);
     }
-    var M = r("immutable").Map([
+    var w = r("immutable").Map([
         [
           2909035,
           {
@@ -983,7 +1032,7 @@ __d(
                 r("SpecialAdCategoryErrorGuidanceCardTuneAction").dispatch(
                   { isVisible: !0 },
                   {
-                    line: "1000",
+                    line: "1044",
                     module: "AdsErrorCodeToExtraDataMap.js",
                     moduleID: i.id,
                   },
@@ -994,7 +1043,7 @@ __d(
           },
         ],
       ]),
-      w = r("immutable").Map([
+      A = r("immutable").Map([
         [
           4017057,
           {
@@ -1029,7 +1078,7 @@ __d(
                   showWABAAppealFlowModal: !0,
                 },
                 {
-                  line: "1037",
+                  line: "1081",
                   module: "AdsErrorCodeToExtraDataMap.js",
                   moduleID: i.id,
                 },
@@ -1053,7 +1102,7 @@ __d(
                   showWABAAppealFlowModal: !0,
                 },
                 {
-                  line: "1050",
+                  line: "1094",
                   module: "AdsErrorCodeToExtraDataMap.js",
                   moduleID: i.id,
                 },
@@ -1121,7 +1170,7 @@ __d(
                   showTemplateAppealFlowModal: !0,
                 },
                 {
-                  line: "1100",
+                  line: "1144",
                   module: "AdsErrorCodeToExtraDataMap.js",
                   moduleID: i.id,
                 },
@@ -1145,7 +1194,7 @@ __d(
                   showTemplateAppealFlowModal: !0,
                 },
                 {
-                  line: "1115",
+                  line: "1159",
                   module: "AdsErrorCodeToExtraDataMap.js",
                   moduleID: i.id,
                 },
@@ -1176,7 +1225,7 @@ __d(
           },
         ],
       ]),
-      A = r("immutable")
+      F = r("immutable")
         .Map([
           [
             1359221,
@@ -1244,71 +1293,13 @@ __d(
               cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
-                      hostID: r("AdsUEditorHostIDs").EDITING,
-                      optimizationGoal: r("AdsAPIOptimizationGoals")
-                        .LINK_CLICKS,
-                      isNewCampaign: !1,
-                      defaultConversionWindowLength: 1,
-                      defaultViewConversionWindowLength: 0,
-                      defaultEngagedVideoViewWindowLength: null,
-                    },
-                    {
-                      line: "1256",
-                      module: "AdsErrorCodeToExtraDataMap.js",
-                      moduleID: i.id,
-                    },
-                  ));
-              },
-              customCTAType: o("AdsStackedErrorsCardUtils")
-                .AdsErrorCustomCTAType.ONE_CLICK,
-            },
-          ],
-          [
-            3858480,
-            {
-              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
-              customCTA: function (t) {
-                var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
-                    {
-                      campaignIDs: o,
-                      hostID: r("AdsUEditorHostIDs").EDITING,
-                      optimizationGoal: r("AdsAPIOptimizationGoals")
-                        .LINK_CLICKS,
-                      isNewCampaign: !1,
-                      defaultConversionWindowLength: 1,
-                      defaultViewConversionWindowLength: 0,
-                      defaultEngagedVideoViewWindowLength: null,
-                    },
-                    {
-                      line: "1278",
-                      module: "AdsErrorCodeToExtraDataMap.js",
-                      moduleID: i.id,
-                    },
-                  ));
-              },
-              customCTAType: o("AdsStackedErrorsCardUtils")
-                .AdsErrorCustomCTAType.ONE_CLICK,
-            },
-          ],
-          [
-            3858655,
-            {
-              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA_SENTENCE_CASE,
-              customCTA: function (t) {
-                var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
-                    {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1329,16 +1320,18 @@ __d(
             },
           ],
           [
-            3858656,
+            3858480,
             {
-              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA_SENTENCE_CASE,
+              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1359,16 +1352,18 @@ __d(
             },
           ],
           [
-            3858479,
+            3858655,
             {
-              cta: r("AdsErrorsCTAStrings").UPDATE_PERFORMANCE_GOAL_CTA,
+              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA_SENTENCE_CASE,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1389,16 +1384,18 @@ __d(
             },
           ],
           [
-            3858653,
+            3858656,
             {
-              cta: r("AdsErrorsCTAStrings").UPDATE_PERFORMANCE_GOAL_CTA,
+              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA_SENTENCE_CASE,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1419,16 +1416,18 @@ __d(
             },
           ],
           [
-            3858654,
+            3858479,
             {
               cta: r("AdsErrorsCTAStrings").UPDATE_PERFORMANCE_GOAL_CTA,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1449,16 +1448,18 @@ __d(
             },
           ],
           [
-            3858071,
+            3858653,
             {
-              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
+              cta: r("AdsErrorsCTAStrings").UPDATE_PERFORMANCE_GOAL_CTA,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1479,16 +1480,18 @@ __d(
             },
           ],
           [
-            3858477,
+            3858654,
             {
-              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
+              cta: r("AdsErrorsCTAStrings").UPDATE_PERFORMANCE_GOAL_CTA,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1509,16 +1512,18 @@ __d(
             },
           ],
           [
-            3858475,
+            3858071,
             {
               cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1539,16 +1544,18 @@ __d(
             },
           ],
           [
-            3858473,
+            3858477,
             {
               cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1569,16 +1576,18 @@ __d(
             },
           ],
           [
-            3858657,
+            3858475,
             {
-              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA_SENTENCE_CASE,
+              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1599,16 +1608,18 @@ __d(
             },
           ],
           [
-            3858658,
+            3858473,
             {
-              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA_SENTENCE_CASE,
+              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1629,16 +1640,18 @@ __d(
             },
           ],
           [
-            3858659,
+            3858657,
             {
               cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA_SENTENCE_CASE,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1659,16 +1672,18 @@ __d(
             },
           ],
           [
-            3858660,
+            3858658,
             {
               cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA_SENTENCE_CASE,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1689,16 +1704,18 @@ __d(
             },
           ],
           [
-            3858478,
+            3858659,
             {
-              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
+              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA_SENTENCE_CASE,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1719,16 +1736,18 @@ __d(
             },
           ],
           [
-            3858476,
+            3858660,
             {
-              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
+              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA_SENTENCE_CASE,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1749,16 +1768,18 @@ __d(
             },
           ],
           [
-            3858471,
+            3858478,
             {
-              cta: r("AdsErrorsCTAStrings").UPDATE_PERFORMANCE_GOAL_CTA,
+              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1779,16 +1800,18 @@ __d(
             },
           ],
           [
-            3858470,
+            3858476,
             {
               cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1809,16 +1832,18 @@ __d(
             },
           ],
           [
-            3858482,
+            3858471,
             {
-              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
+              cta: r("AdsErrorsCTAStrings").UPDATE_PERFORMANCE_GOAL_CTA,
               customCTA: function (t) {
                 var e = t.adgroup,
-                  o = [];
-                (r("isTruthy")(e) && o.push(e.adset_id),
-                  n("cr:38297").dispatch(
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
                     {
-                      campaignIDs: o,
+                      campaignIDs: n,
                       hostID: r("AdsUEditorHostIDs").EDITING,
                       optimizationGoal: r("AdsAPIOptimizationGoals")
                         .LINK_CLICKS,
@@ -1829,6 +1854,70 @@ __d(
                     },
                     {
                       line: "1674",
+                      module: "AdsErrorCodeToExtraDataMap.js",
+                      moduleID: i.id,
+                    },
+                  ));
+              },
+              customCTAType: o("AdsStackedErrorsCardUtils")
+                .AdsErrorCustomCTAType.ONE_CLICK,
+            },
+          ],
+          [
+            3858470,
+            {
+              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
+              customCTA: function (t) {
+                var e = t.adgroup,
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
+                    {
+                      campaignIDs: n,
+                      hostID: r("AdsUEditorHostIDs").EDITING,
+                      optimizationGoal: r("AdsAPIOptimizationGoals")
+                        .LINK_CLICKS,
+                      isNewCampaign: !1,
+                      defaultConversionWindowLength: 1,
+                      defaultViewConversionWindowLength: 0,
+                      defaultEngagedVideoViewWindowLength: null,
+                    },
+                    {
+                      line: "1696",
+                      module: "AdsErrorCodeToExtraDataMap.js",
+                      moduleID: i.id,
+                    },
+                  ));
+              },
+              customCTAType: o("AdsStackedErrorsCardUtils")
+                .AdsErrorCustomCTAType.ONE_CLICK,
+            },
+          ],
+          [
+            3858482,
+            {
+              cta: r("AdsErrorsCTAStrings").UPDATE_GOAL_CTA,
+              customCTA: function (t) {
+                var e = t.adgroup,
+                  n = [];
+                (r("isTruthy")(e) && n.push(e.adset_id),
+                  r(
+                    "AdsUEditorCampaignDeliveryChangeOptimizationGoalAction",
+                  ).dispatch(
+                    {
+                      campaignIDs: n,
+                      hostID: r("AdsUEditorHostIDs").EDITING,
+                      optimizationGoal: r("AdsAPIOptimizationGoals")
+                        .LINK_CLICKS,
+                      isNewCampaign: !1,
+                      defaultConversionWindowLength: 1,
+                      defaultViewConversionWindowLength: 0,
+                      defaultEngagedVideoViewWindowLength: null,
+                    },
+                    {
+                      line: "1718",
                       module: "AdsErrorCodeToExtraDataMap.js",
                       moduleID: i.id,
                     },
@@ -2183,7 +2272,6 @@ __d(
                 .VIDEO_DATA.VIDEO_ID,
             },
           ],
-          [1487007, { path: r("AdsAPICampaignPaths").END_TIME }],
           [
             2131024,
             {
@@ -2392,6 +2480,13 @@ __d(
             },
           ],
           [
+            2061051,
+            {
+              path: r("AdsAPIAdgroupPaths").CREATIVE.ASSET_FEED_SPEC
+                .INSTANT_BOOK_CONFIGURATION.BOOKING_URL,
+            },
+          ],
+          [
             1885169,
             { path: r("AdsAPICampaignPaths").PROMOTED_OBJECT.OFFER_ID },
           ],
@@ -2467,6 +2562,7 @@ __d(
           [2446658, { path: r("AdsAPICampaignPaths").OPTIMIZATION_GOAL }],
           [5024001, { path: ["creative_delivery_push.duration_in_seconds"] }],
           [5024002, { path: ["creative_delivery_push.duration_in_seconds"] }],
+          [5024011, { path: ["creative_delivery_push.duration_in_seconds"] }],
           [5024003, { path: ["creative_delivery_push.daily_budget"] }],
           [2446693, { path: r("AdsAPICampaignPaths").OPTIMIZATION_GOAL }],
           [2446694, { path: r("AdsAPICampaignPaths").OPTIMIZATION_GOAL }],
@@ -2663,7 +2759,7 @@ __d(
                 return r("AdsUpcomingEventsModalShowAction").dispatch(
                   {},
                   {
-                    line: "2710",
+                    line: "2763",
                     module: "AdsErrorCodeToExtraDataMap.js",
                     moduleID: i.id,
                   },
@@ -2697,7 +2793,7 @@ __d(
                     selectOfferUponCreation: !0,
                   },
                   {
-                    line: "2729",
+                    line: "2782",
                     module: "AdsErrorCodeToExtraDataMap.js",
                     moduleID: i.id,
                   },
@@ -2705,42 +2801,6 @@ __d(
               },
               customCTAType: o("AdsStackedErrorsCardUtils")
                 .AdsErrorCustomCTAType.MODAL,
-            },
-          ],
-          [
-            2708084,
-            {
-              path: [],
-              customCTA: function () {
-                (e || (e = r("URI"))).goURIOnNewWindow(m);
-              },
-              cta: r("AdsErrorsCTAStrings").SEE_DETAILS,
-              customCTAType: o("AdsStackedErrorsCardUtils")
-                .AdsErrorCustomCTAType.LINK,
-            },
-          ],
-          [
-            2708083,
-            {
-              path: [],
-              customCTA: function () {
-                (e || (e = r("URI"))).goURIOnNewWindow(m);
-              },
-              cta: r("AdsErrorsCTAStrings").SEE_DETAILS,
-              customCTAType: o("AdsStackedErrorsCardUtils")
-                .AdsErrorCustomCTAType.LINK,
-            },
-          ],
-          [
-            2708082,
-            {
-              path: [],
-              customCTA: function () {
-                (e || (e = r("URI"))).goURIOnNewWindow(m);
-              },
-              cta: r("AdsErrorsCTAStrings").SEE_DETAILS,
-              customCTAType: o("AdsStackedErrorsCardUtils")
-                .AdsErrorCustomCTAType.LINK,
             },
           ],
           [
@@ -2754,7 +2814,7 @@ __d(
                   r("AdsUEditorAdgroupRemoveThreadsAccountDataAction").dispatch(
                     { hostID: r("AdsUEditorHostIDs").EDITING, adgroupIDs: n },
                     {
-                      line: "2781",
+                      line: "2801",
                       module: "AdsErrorCodeToExtraDataMap.js",
                       moduleID: i.id,
                     },
@@ -2765,9 +2825,8 @@ __d(
             },
           ],
           [
-            2708085,
+            2708092,
             {
-              path: [],
               customCTA: function () {
                 (e || (e = r("URI"))).goURIOnNewWindow(p);
               },
@@ -2777,9 +2836,8 @@ __d(
             },
           ],
           [
-            2708081,
+            2708093,
             {
-              path: [],
               customCTA: function () {
                 (e || (e = r("URI"))).goURIOnNewWindow(p);
               },
@@ -2789,11 +2847,98 @@ __d(
             },
           ],
           [
-            2708080,
+            2708094,
             {
-              path: [],
               customCTA: function () {
                 (e || (e = r("URI"))).goURIOnNewWindow(p);
+              },
+              cta: r("AdsErrorsCTAStrings").SEE_DETAILS,
+              customCTAType: o("AdsStackedErrorsCardUtils")
+                .AdsErrorCustomCTAType.LINK,
+            },
+          ],
+          [
+            2708100,
+            {
+              customCTA: function () {
+                (e || (e = r("URI"))).goURIOnNewWindow(m);
+              },
+              cta: r("AdsErrorsCTAStrings").SEE_DETAILS,
+              customCTAType: o("AdsStackedErrorsCardUtils")
+                .AdsErrorCustomCTAType.LINK,
+            },
+          ],
+          [
+            2708101,
+            {
+              customCTA: function () {
+                (e || (e = r("URI"))).goURIOnNewWindow(m);
+              },
+              cta: r("AdsErrorsCTAStrings").SEE_DETAILS,
+              customCTAType: o("AdsStackedErrorsCardUtils")
+                .AdsErrorCustomCTAType.LINK,
+            },
+          ],
+          [
+            2708102,
+            {
+              customCTA: function () {
+                (e || (e = r("URI"))).goURIOnNewWindow(m);
+              },
+              cta: r("AdsErrorsCTAStrings").SEE_DETAILS,
+              customCTAType: o("AdsStackedErrorsCardUtils")
+                .AdsErrorCustomCTAType.LINK,
+            },
+          ],
+          [
+            2708106,
+            {
+              customCTA: function () {
+                (e || (e = r("URI"))).goURIOnNewWindow(m);
+              },
+              cta: r("AdsErrorsCTAStrings").SEE_DETAILS,
+              customCTAType: o("AdsStackedErrorsCardUtils")
+                .AdsErrorCustomCTAType.LINK,
+            },
+          ],
+          [
+            2708103,
+            {
+              customCTA: function () {
+                (e || (e = r("URI"))).goURIOnNewWindow(m);
+              },
+              cta: r("AdsErrorsCTAStrings").SEE_DETAILS,
+              customCTAType: o("AdsStackedErrorsCardUtils")
+                .AdsErrorCustomCTAType.LINK,
+            },
+          ],
+          [
+            2708104,
+            {
+              customCTA: function () {
+                (e || (e = r("URI"))).goURIOnNewWindow(m);
+              },
+              cta: r("AdsErrorsCTAStrings").SEE_DETAILS,
+              customCTAType: o("AdsStackedErrorsCardUtils")
+                .AdsErrorCustomCTAType.LINK,
+            },
+          ],
+          [
+            2708110,
+            {
+              customCTA: function () {
+                (e || (e = r("URI"))).goURIOnNewWindow(m);
+              },
+              cta: r("AdsErrorsCTAStrings").SEE_DETAILS,
+              customCTAType: o("AdsStackedErrorsCardUtils")
+                .AdsErrorCustomCTAType.LINK,
+            },
+          ],
+          [
+            2708105,
+            {
+              customCTA: function () {
+                (e || (e = r("URI"))).goURIOnNewWindow(m);
               },
               cta: r("AdsErrorsCTAStrings").SEE_DETAILS,
               customCTAType: o("AdsStackedErrorsCardUtils")
@@ -2801,11 +2946,11 @@ __d(
             },
           ],
         ])
-        .merge(E)
-        .merge(M)
         .merge(I)
-        .merge(L)
-        .merge(R)
+        .merge(w)
+        .merge(D)
+        .merge(k)
+        .merge(E)
         .merge(f)
         .merge(g)
         .merge(h)
@@ -2813,14 +2958,13 @@ __d(
         .merge(C)
         .merge(b)
         .merge(_)
-        .merge(k)
         .merge(T)
-        .merge(D)
-        .merge(w)
-        .merge(x())
-        .merge($())
+        .merge(x)
+        .merge($)
+        .merge(A)
         .merge(P())
         .merge(N())
+        .merge(M())
         .merge(
           o("BusinessIntegrityUserUncertificatedUtils")
             .AdsErrorCodeToCertificationNonDiscrimination,
@@ -2829,7 +2973,7 @@ __d(
           o(
             "AdsExistingPostDefaultingGatingUtils",
           ).isBoostOnAML1FBDefaultingEnabled()
-            ? S
+            ? L
             : r("immutable").Map(),
         )
         .merge(
@@ -2902,8 +3046,8 @@ __d(
               ])
             : r("immutable").Map(),
         ),
-      F = A;
-    l.default = F;
+      O = F;
+    l.default = O;
   },
   98,
 );

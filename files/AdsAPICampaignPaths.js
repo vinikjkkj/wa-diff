@@ -41,8 +41,15 @@ __d(
         IS_OPTED_IN: "is_opted_in",
         SELECTED_RETAILER_BUSINESS_ID: "selected_retailer_business_id",
       },
-      u = [
+      u = {
+        COMMENT_MODERATION_FILTER: "comment_moderation_filter",
+        FB_COMMENT_MODERATION_FILTER: "fb_comment_moderation_filter",
+        IG_COMMENT_MODERATION_FILTER: "ig_comment_moderation_filter",
+        THREADS_COMMENT_MODERATION_FILTER: "threads_comment_moderation_filter",
+      },
+      c = [
         { pathKeys: [], expandsTo: e },
+        { pathKeys: ["BRAND_SAFETY_CONFIG"], expandsTo: u },
         { pathKeys: ["RETAIL_AUDIENCE_CONFIG"], expandsTo: s },
         { pathKeys: ["CAMPAIGN"], expandsTo: r("AdsAPIAdCampaignGroupFields") },
         {
@@ -178,9 +185,9 @@ __d(
           expandsTo: r("CallingSettingsSpecField"),
         },
       ],
-      c = r("generatePaths")(u),
-      d = c;
-    l.default = d;
+      d = r("generatePaths")(c),
+      m = d;
+    l.default = m;
   },
   98,
 );

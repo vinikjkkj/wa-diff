@@ -16,21 +16,25 @@ __d(
       return null;
     }
     function c(e, t) {
-      var n;
-      for (var r of Object.keys(e)) {
-        var o;
+      if (e == null) return null;
+      for (var n of Object.keys(e)) {
+        var r,
+          o = e[n];
         if (
-          ((n = e[r]),
-          n.field.name === t ||
-            ((o = n.alternativeFieldNames) != null ? o : []).some(function (e) {
-              return e === t;
-            }))
+          o.field.name === t ||
+          ((r = o.alternativeFieldNames) != null ? r : []).some(function (e) {
+            return e === t;
+          })
         )
-          return n;
+          return o;
       }
-      s(0, 2233, t);
+      return null;
     }
     function d(e, t) {
+      var n = c(e, t);
+      return (n || s(0, 2233, t), n);
+    }
+    function m(e, t) {
       var n;
       for (var r of Object.keys(e)) {
         var o = e[r];
@@ -41,40 +45,40 @@ __d(
       }
       return (n || s(0, 2233, t), n);
     }
-    function m(e, t) {
+    function p(e, t) {
       for (var n of Object.keys(e)) {
         var r = e[n];
         if (r.field.name === t) return !0;
       }
       return !1;
     }
-    function p(e, t) {
+    function _(e, t) {
       return t
         ? t.values.some(function (t) {
             return t.field.key === e.key;
           })
         : !1;
     }
-    function _(e, t) {
+    function f(e, t) {
       for (var n of Object.keys(e)) {
         var r = e[n];
         if (r.field.name === t) return !!r.isLevelNeeded;
       }
       s(0, 2233, t);
     }
-    function f(e, t, n) {
+    function g(e, t, n) {
       var o = u(e, t);
       return !o || !o.isLevelNeeded
         ? t
         : new (r("AdsGenericFilterField"))(t.name, t.type, n);
     }
-    function g(e, t, n) {
+    function h(e, t, n) {
       n === void 0 && (n = !1);
       var r = null,
         o = 0;
       for (var a of Object.keys(e)) {
         var i = e[a],
-          l = h(i, t, n);
+          l = y(i, t, n);
         if (l) {
           var s =
             l.reduce(function (e, t) {
@@ -85,7 +89,7 @@ __d(
       }
       return r;
     }
-    function h(e, t, n) {
+    function y(e, t, n) {
       var r;
       n === void 0 && (n = !1);
       var o = (e.field && [e.field.name]) || [];
@@ -117,20 +121,21 @@ __d(
         });
       return s !== "" ? null : (c.push(l), c);
     }
-    var y = {
-        convertFilterFieldToLevel: f,
-        getConfigByDirtyFieldName: c,
+    var C = {
+        convertFilterFieldToLevel: g,
+        getConfigByDirtyFieldName: d,
+        getConfigByDirtyFieldNameOrNull: c,
         getConfigByField: e,
         getConfigByFieldOrNull: u,
-        getTypeByFieldName: d,
-        isValidFieldName: m,
-        isFieldInFilterSet: p,
-        isLevelNeeded: _,
-        parsePrefixedField: g,
-        parsePrefixesFromFieldConfig: h,
+        getTypeByFieldName: m,
+        isValidFieldName: p,
+        isFieldInFilterSet: _,
+        isLevelNeeded: f,
+        parsePrefixedField: h,
+        parsePrefixesFromFieldConfig: y,
       },
-      C = y;
-    l.default = C;
+      b = C;
+    l.default = b;
   },
   98,
 );

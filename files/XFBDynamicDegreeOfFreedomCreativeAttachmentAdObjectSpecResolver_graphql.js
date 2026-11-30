@@ -54,7 +54,7 @@ __d(
       return {
         argumentDefinitions: [],
         kind: "Fragment",
-        metadata: { vultureHash: "HKEpsqlMfFzGenfwe5QsIBl8rd4=" },
+        metadata: null,
         name: "XFBDynamicDegreeOfFreedomCreativeAttachmentAdObjectSpecResolver",
         selections: [
           {

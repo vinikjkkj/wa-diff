@@ -231,11 +231,7 @@ __d(
         }),
         n.fragmentIDToObjectType.size === 0 && (c.delete(e), _()));
     }
-    function k(e) {
-      var t = c.get(e);
-      t != null && E(e, Array.from(t.fragmentIDToObjectType.keys()));
-    }
-    function I() {
+    function k() {
       (c.clear(),
         d != null &&
           (o("AdsALChannel").AdsALChannel.removeListener(
@@ -247,8 +243,7 @@ __d(
     ((l.registerCopiedFragments = f),
       (l.logPublishSignal = L),
       (l.clearTrackedFragments = E),
-      (l.clearAllTrackedFragments = k),
-      (l.__resetForTest = I));
+      (l.__resetForTest = k));
   },
   98,
 );

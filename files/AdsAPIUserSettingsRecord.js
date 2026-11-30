@@ -57,6 +57,7 @@ __d(
       (u.ff_to_mmu_opt_out_status = void 0),
       (u.multi_media_opt_out_status = void 0),
       (u.website_media_opt_in_status = void 0),
+      (u.website_media_opt_out_ts = void 0),
       (u.create_cta_sticker_opt_in_status = void 0),
       (u.website_reviews_data_opt_in_status = void 0),
       (u.website_selling_points_data_opt_in_status = void 0),
@@ -72,6 +73,7 @@ __d(
       (u.ads_cs_dynamic_se_opt_in_status = void 0),
       (u.ads_cs_sitelinks_opt_out_timestamp = void 0),
       (u.ads_cs_dynamic_se_opt_out_timestamp = void 0),
+      (u.ads_cs_ugc_opt_out_timestamp = void 0),
       (u.text_suggestions_visibility = void 0),
       (u.syd_campaign_trends_metric = void 0),
       (u.autoflow_lite_opt_in_status = void 0),
@@ -84,6 +86,7 @@ __d(
       (u.is_ads_ai_consented = void 0),
       (u.is_cbo_default_on = void 0),
       (u.is_se_removal_guidance_dismissed = void 0),
+      (u.is_negative_keywords_dismissed = void 0),
       (u.total_coupon_upsell_dismissals = void 0),
       (u.total_coupon_syd_dismissals = void 0),
       (u.creative_feature_default_config = void 0),
@@ -104,6 +107,9 @@ __d(
       (u.catalog_templates_survey_impr = void 0),
       (u.catalog_templates_survey_resp_ts = void 0),
       (u.catalog_templates_survey_last_impr_ts = void 0),
+      (u.se_optout_survey_impr = void 0),
+      (u.se_optout_survey_last_impr_ts = void 0),
+      (u.se_optout_survey_resp_ts = void 0),
       (u.aplusc_enhance_cta_opt_in_status = void 0),
       (u.aplusc_videofilter_opt_in_status = void 0),
       (u.aplusc_videouncrop_opt_in_status = void 0),
@@ -118,7 +124,8 @@ __d(
       (u.reactive_control_settings = void 0),
       (u.ads_destination_optimization_opt_out_timestamp = void 0),
       (u.adaptive_geo_excl_banner_seen_ts = void 0),
-      (u.push_model_opt_in_status = void 0));
+      (u.push_model_opt_in_status = void 0),
+      (u.maiba_r23_e2e_odax_default_mode = void 0));
     var c = s.Record(u);
     l.default = c;
   },

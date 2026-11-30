@@ -180,16 +180,6 @@ __d(
                     storageKey: null,
                   },
                   {
-                    alias: null,
-                    args: null,
-                    concreteType: "Page",
-                    kind: "LinkedField",
-                    name: "merchant_page",
-                    plural: !1,
-                    selections: r,
-                    storageKey: null,
-                  },
-                  {
                     condition: "skip_unused_catalog_fields",
                     kind: "Condition",
                     passingValue: !1,

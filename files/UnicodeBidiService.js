@@ -11,9 +11,8 @@ __d(
     var e = (function () {
       function e(e) {
         (e
-          ? o("UnicodeBidiDirection").isStrong(e) || s(0, 3594)
-          : (e = r("UnicodeBidiGlobalDirection").getDir()),
-          (this.$1 = e),
+          ? (o("UnicodeBidiDirection").isStrong(e) || s(0, 3594), (this.$1 = e))
+          : (this.$1 = r("UnicodeBidiGlobalDirection").getDir()),
           this.reset());
       }
       var t = e.prototype;

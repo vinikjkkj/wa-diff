@@ -5,9 +5,9 @@ __d(
     "AdsAdgroupRecordAccessors",
     "FBLogger",
     "PathArrayIndex",
-    "gkx",
     "immutable",
     "justknobx",
+    "qex",
     "unsafeCast",
   ],
   function (t, n, r, o, a, i, l) {
@@ -40,7 +40,7 @@ __d(
                 'Bare string passed for call_to_action_types: "%s"',
                 t,
               ),
-              r("gkx")("23730") && (e = r("immutable").List([t]))),
+              r("qex")._("5048") === !0 && (e = r("immutable").List([t]))),
             r(
               "AdsAdgroupRecordAccessors",
             ).creative.asset_feed_spec.call_to_action_types.set(
@@ -62,7 +62,7 @@ __d(
             (r("FBLogger")("ads_asset_feed_spec")
               .blameToPreviousDirectory()
               .mustfix('Bare string passed for descriptions: "%s"', t),
-            r("justknobx")._("87") && r("gkx")("23730"))
+            r("qex")._("5048") === !0)
           ) {
             var o;
             e = r("immutable").List([
@@ -88,7 +88,7 @@ __d(
               (r("FBLogger")("ads_asset_feed_spec")
                 .blameToPreviousDirectory()
                 .mustfix('Bare string passed for titles: "%s"', t),
-              r("justknobx")._("207") && r("gkx")("23730"))
+              r("qex")._("5048") === !0)
             ) {
               var o;
               e = r("immutable").List([
@@ -115,7 +115,7 @@ __d(
               (r("FBLogger")("ads_asset_feed_spec")
                 .blameToPreviousDirectory()
                 .mustfix('Bare string passed for bodies: "%s"', t),
-              r("justknobx")._("1391") && r("gkx")("23730"))
+              r("qex")._("5048") === !0)
             ) {
               var o;
               e = r("immutable").List([
@@ -142,7 +142,7 @@ __d(
               (r("FBLogger")("ads_asset_feed_spec")
                 .blameToPreviousDirectory()
                 .mustfix('Bare string passed for link_urls: "%s"', t),
-              r("justknobx")._("1406") && r("gkx")("23730"))
+              r("qex")._("5048") === !0)
             ) {
               var o;
               e = r("immutable").List([
@@ -170,7 +170,7 @@ __d(
               (r("FBLogger")("ads_asset_feed_spec")
                 .blameToPreviousDirectory()
                 .mustfix('Bare string passed for images (%s): "%s"', t, o),
-              r("justknobx")._("1537") && r("gkx")("23730"))
+              r("qex")._("5048") === !0)
             ) {
               var i;
               n =

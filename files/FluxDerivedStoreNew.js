@@ -4,7 +4,6 @@ __d(
     "invariant",
     "FluxStore",
     "UserTimingUtils",
-    "abstractMethod",
     "filterMap",
     "immutable",
     "mapMap",
@@ -34,18 +33,6 @@ __d(
             this.getDependencyStores().some(function (e) {
               return e.hasChanged();
             }) && (this.__invalidateCache(), this.__emitChange()));
-        }),
-        (n.__getStores = function () {
-          return r("abstractMethod")(this.constructor.name, "__getStores");
-        }),
-        (n.__getData = function (t, n) {
-          return r("abstractMethod")(this.constructor.name, "__getData");
-        }),
-        (n.__getCachedData = function (t, n) {
-          return r("abstractMethod")(this.constructor.name, "__getCachedData");
-        }),
-        (n.__computeResult = function (t, n, o) {
-          return r("abstractMethod")(this.constructor.name, "__computeResult");
         }),
         (n.__areEqual = function (t, n) {
           return t === n;

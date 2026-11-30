@@ -8,16 +8,19 @@ __d(
     "AdsGenericFilterSet",
     "AdsInsightsGroupDimensionConfigTypes",
     "AdsMgmt2026H1ExperimentUtils",
+    "AdsMgmtCustomLabelsGatingUtils",
     "AdsPEAnomalyDetectionFilterUtil",
     "AdsPEFilterFieldsToAPIFieldsMap",
     "AdsRegulatedCategory",
     "DateConsts",
     "FBLogger",
     "adsMgmtDraftFilterValues",
+    "adsPECustomLabelFilterUtils",
     "customMetricFilteringUtils",
     "filterNulls",
     "getFilterFieldForLevel",
     "justknobx",
+    "observeRuntimeType",
     "requireWeak",
   ],
   function (t, n, r, o, a, i, l) {
@@ -131,9 +134,7 @@ __d(
         var n = Array.isArray(e.value) ? JSON.stringify(e.value) : e.value;
         r("FBLogger")("ads").warn("Failed to parse name filter value: %s", n);
       }
-      return typeof e.value == "string"
-        ? [babelHelpers.extends({}, e, { value: e.value })]
-        : [];
+      return [];
     }
     function y(e) {
       if (
@@ -192,6 +193,30 @@ __d(
       return babelHelpers.extends({}, e, { value: t });
     }
     function S(e) {
+      if (
+        (r("observeRuntimeType")(
+          e,
+          "AdsPEFilterSetToAPIUtil.transformUIFilters.filterObject",
+        ),
+        o("adsPECustomLabelFilterUtils").isCustomLabelFilterField(e.field))
+      ) {
+        if (
+          !o(
+            "AdsMgmtCustomLabelsGatingUtils",
+          ).getIsAccountInCustomLabelsWithoutExposure()
+        )
+          return null;
+        if (
+          o("adsPECustomLabelFilterUtils").isCustomLabelFilterFieldName(
+            e.field,
+          ) &&
+          e.operator === "EQUAL" &&
+          Array.isArray(e.value)
+        )
+          return e.value.length === 0
+            ? null
+            : babelHelpers.extends({}, e, { value: e.value.join(",") });
+      }
       e: {
         if (
           e.field === "SEARCH_BY_CAMPAIGN_GROUP_ID" ||
@@ -268,14 +293,22 @@ __d(
         : e;
     }
     function R(e) {
-      var t = r("AdsPEFilterFieldsToAPIFieldsMap"),
-        n = t[e];
-      if (!n) {
+      var t,
+        n = r("AdsPEFilterFieldsToAPIFieldsMap"),
+        a =
+          n[
+            (t = o("adsPECustomLabelFilterUtils").getCustomLabelFilterBaseType(
+              e,
+            )) != null
+              ? t
+              : e
+          ];
+      if (!a) {
         if (o("customMetricFilteringUtils").isValidCustomMetricWithLevel(e))
           return e;
         r("FBLogger")("ads").warn("Filter field %s is not supported yet", e);
       }
-      return n;
+      return a;
     }
     function L(e) {
       var t = babelHelpers.extends({}, e);
@@ -422,21 +455,10 @@ __d(
       }
       return r;
     }
-    function w(e, t) {
-      var n = e;
-      return (
-        t.forEach(function (e, r) {
-          e && (n = N(n, r, t.get(r)));
-        }),
-        n
-      );
-    }
     ((l.transformToAPISpec = u),
       (l.transformFilterToAPISpec = c),
       (l.addFilterToFilterSet = P),
-      (l.addSelectionFilter = N),
-      (l.computeChildFilterSetWithSelectedParentIDs = M),
-      (l.computeFilterSetWithSelectedParentAndChildIDs = w));
+      (l.computeChildFilterSetWithSelectedParentIDs = M));
   },
   98,
 );

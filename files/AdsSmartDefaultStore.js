@@ -12,6 +12,8 @@ __d(
       s = {
         ad_account_id: null,
         attribution_model_default: null,
+        last_used_objective: null,
+        last_used_buying_type: null,
         leads: null,
         engagement: null,
         traffic: null,
@@ -24,7 +26,14 @@ __d(
           var n,
             o = new (r("AdsSmartDefaultStoreSource"))();
           return (
-            (n = t.call(this, o, e) || this),
+            (n =
+              t.call(this, o, e, {
+                nameDataUpdatedDispatch: function (t) {
+                  return function (n, r) {
+                    t(n, r);
+                  };
+                },
+              }) || this),
             (n.fluxGetSelector = r("memoize")(function () {
               return r("adsCreateStoreThunkSelector")(c, function (e) {
                 return c.get(e);

@@ -63,7 +63,7 @@ __d(
                   r("AdsAPIOptimizationGoals").AD_RECALL_LIFT,
                   r("AdsAPIOptimizationGoals").THRUPLAY,
                 ].concat(
-                  r("isSixSecondVideoViewsEnabledForAccount")()
+                  r("isSixSecondVideoViewsEnabledForAccount")(!0)
                     ? [r("AdsAPIOptimizationGoals").SIX_SECOND_VIDEO_VIEWS]
                     : [],
                   [

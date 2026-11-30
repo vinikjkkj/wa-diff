@@ -94,6 +94,7 @@ __d(
             n,
             "creative_link_url",
           ),
+          ctv_website_url: e.basicFieldAccessorFactory(t, n, "ctv_website_url"),
           creative: r("adsAdgroupCreativeAccessorsFactory")(
             function (e) {
               var n;
@@ -138,6 +139,11 @@ __d(
             n,
             "is_eligible_for_message_editing",
           ),
+          is_f2_md_website_entry_point: e.basicFieldAccessorFactory(
+            t,
+            n,
+            "is_f2_md_website_entry_point",
+          ),
           is_organic_ad_joint_optimized: e.basicFieldAccessorFactory(
             t,
             n,
@@ -175,6 +181,7 @@ __d(
             },
             [].concat(n, ["metadata"]),
           ),
+          mrl_settings: e.basicFieldAccessorFactory(t, n, "mrl_settings"),
           name: e.basicFieldAccessorFactory(t, n, "name"),
           naming_template_custom_fields: e.basicFieldAccessorFactory(
             t,

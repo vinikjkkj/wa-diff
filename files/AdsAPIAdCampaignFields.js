@@ -13,6 +13,8 @@ __d(
       CARD_STATUS: "card_status",
       CONFIGURED_STATUS: "configured_status",
       CTA_MESSAGE_ID: "cta_message_id",
+      CUSTOM_LABELS: "custom_labels",
+      CUSTOM_LABELS_OPERATION: "custom_labels_operation",
       DELIVERY_INFO: "delivery_info",
       DELIVERY_STATUS: "delivery_status",
       DELIVERY_STATUS_STATUS: "delivery_status_status",
@@ -195,6 +197,8 @@ __d(
         "adset.cost_per_action_type:omni_tutorial_completion",
       COST_PER_OMNI_VIEW_CONTENT:
         "adset.cost_per_action_type:omni_view_content",
+      COST_PER_ONSITE_CONVERSION_ENGAGED_PAGE_VIEW:
+        "adset.cost_per_action_type:onsite_conversion.engaged_page_view",
       COST_PER_ONSITE_CONVERSION_FLOW_COMPLETE:
         "adset.cost_per_action_type:onsite_conversion.flow_complete",
       COST_PER_ONSITE_CONVERSION_MESSAGING_CONVERSATION_STARTED_7D:
@@ -415,6 +419,8 @@ __d(
       ONSITE_CONVERSION_ADD_TO_CART: "adset.onsite_conversion.add_to_cart",
       ONSITE_CONVERSION_ADD_TO_WISHLIST_VALUES:
         "adset.action_values:onsite_conversion.add_to_wishlist",
+      ONSITE_CONVERSION_ENGAGED_PAGE_VIEW:
+        "adset.actions:onsite_conversion.engaged_page_view",
       ONSITE_CONVERSION_FLOW_COMPLETE_VALUES:
         "adset.action_values:onsite_conversion.flow_complete",
       ONSITE_CONVERSION_LEAD_GROUPED_VALUES:
@@ -554,11 +560,13 @@ __d(
       ATTRIBUTION_SPEC: "attribution_spec",
       ATTRIBUTION_WINDOW_DAYS: "attribution_window_days",
       ATTRIBUTION_WINDOW_SECONDS: "attribution_window_seconds",
+      AUDIENCE_REACH_INSIGHTS: "audience_reach_insights",
       AUTOMATIC_MANUAL_STATE: "automatic_manual_state",
       BID_ADJUSTMENTS: "bid_adjustments",
       BID_AMOUNT: "bid_amount",
       BID_CONSTRAINT_SOURCE: "bid_constraint_source",
       BID_CONSTRAINTS: "bid_constraints",
+      BID_CONSTRAINTS_SPEC: "bid_constraints_spec",
       BID_INFO: "bid_info",
       BID_SCHEDULES: "bid_schedules",
       BID_STRATEGY: "bid_strategy",
@@ -600,6 +608,7 @@ __d(
       CAMPAIGN_GOAL_TYPE: "campaign_goal_type",
       CAMPAIGN_TARGETING_CONSOLIDATION: "campaign_targeting_consolidation",
       CATALOG_VERTICAL: "catalog_vertical",
+      CLIENT_IDEMPOTENCY_KEY: "client_idempotency_key",
       COMPLIANCE_SECTION: "compliance_section",
       COMPLIANCE_SECTION_INDIA: "compliance_section_india",
       CONTEXTUAL_BUNDLING_SPEC: "contextual_bundling_spec",
@@ -679,6 +688,8 @@ __d(
       MARKETING_GOAL: "marketing_goal",
       MAX_BUDGET_SPEND_PERCENTAGE: "max_budget_spend_percentage",
       MESSAGING_STRUCTURED_LEAD_SPEC: "messaging_structured_lead_spec",
+      MESSAGING_STRUCTURED_LEAD_TEMPLATE_ID:
+        "messaging_structured_lead_template_id",
       META_MOMENT_MAKER_SPEC: "meta_moment_maker_spec",
       METRICS_METADATA: "metrics_metadata",
       MIN_BUDGET_SPEND_PERCENTAGE: "min_budget_spend_percentage",
@@ -735,6 +746,7 @@ __d(
       VALUE_RULES_APPLIED: "value_rules_applied",
       VALUE_RULES_ENTRY_POINT: "value_rules_entry_point",
       VALUE_RULES_SPEC: "value_rules_spec",
+      VALUE_VOLUME_SETTING: "value_volume_setting",
       VIEW_THROUGH_ATTRIBUTION_WINDOW_DAYS:
         "view_through_attribution_window_days",
       ACCOUNT_ID: "account_id",
@@ -742,6 +754,7 @@ __d(
       AD_ID: "ad.id",
       ADSET_ID: "adset.id",
       ADSET_SCHEDULE: "adset_schedule",
+      AUTO_SCALE_CONFIG: "auto_scale_config",
       BEST_CREATIVE: "best_creative",
       BUDGET_REMAINING: "budget_remaining",
       BUDGET_SCHEDULE_SPECS: "budget_schedule_specs",

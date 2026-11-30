@@ -51,7 +51,7 @@ __d(
           ? s.jsx(s.Fragment, {})
           : s.jsx(r("Image.react"), { src: n.image.downloadable_uri });
       };
-    function p(e, t, n, o, a, i) {
+    function p(e, t, n, o, a, i, l) {
       return (
         n === void 0 && (n = "value"),
         o === void 0 && (o = "opportunity"),
@@ -95,6 +95,7 @@ __d(
               : e != null
                 ? s.jsx(r("GeoDottedUnderlineText.react"), {
                     color: o,
+                    "data-testid": void 0,
                     size: n,
                     tooltip: s.jsx(r("GeoPopover.react"), {
                       content: e,

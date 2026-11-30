@@ -194,8 +194,17 @@ __d(
                 _ = p.comparePreset,
                 f = p.comparisonTimeRange,
                 g = p.rangeType,
-                h = p.statRange;
-              this.$AdsPEStatRangeUIStore$p_6(g, h, f, _);
+                h = p.statRange,
+                y =
+                  _ == null ||
+                  _ === "NONE" ||
+                  _ === "CUSTOM" ||
+                  _ === "PREVIOUS_PERIOD" ||
+                  _ === "PREVIOUS_MONTH" ||
+                  _ === "PREVIOUS_YEAR"
+                    ? _
+                    : null;
+              this.$AdsPEStatRangeUIStore$p_6(g, h, f, y);
               break e;
             }
             if (
@@ -207,8 +216,8 @@ __d(
                   .actionType &&
               "shown" in n
             ) {
-              var y = n.shown;
-              ((this.$AdsPEStatRangeUIStore$p_5 = y), this.__emitChange());
+              var C = n.shown;
+              ((this.$AdsPEStatRangeUIStore$p_5 = C), this.__emitChange());
               break e;
             }
             break e;

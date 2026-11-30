@@ -92,7 +92,7 @@ __d(
               o(
                 "ClickToWhatsAppAdsLoggerUtils",
               ).logClickToWhatsAppAdsUnifiedEventDetails(
-                new (r("ClickToWhatsAppAdsDetails"))({
+                o("ClickToWhatsAppAdsDetails").makeClickToWhatsAppAdsDetails({
                   event: "ctwa_lead_optimization_client_check",
                   pageID: c,
                   adAccountID: e == null ? void 0 : e.account_id,

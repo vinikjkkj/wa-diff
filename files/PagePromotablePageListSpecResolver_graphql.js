@@ -6,7 +6,7 @@ __d(
     var e = {
       argumentDefinitions: [],
       kind: "Fragment",
-      metadata: { vultureHash: "qwftZM6OnQNBqiYNmjlRcx3Ek1A=" },
+      metadata: null,
       name: "PagePromotablePageListSpecResolver",
       selections: [
         {

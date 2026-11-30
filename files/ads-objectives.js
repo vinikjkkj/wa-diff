@@ -1,6 +1,6 @@
 __d(
   "ads-objectives",
-  ["AdsAPIObjectives", "AdsDestinationTypes", "keyMirror"],
+  ["$InternalEnum", "AdsAPIObjectives", "AdsDestinationTypes", "keyMirror"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -34,8 +34,8 @@ __d(
         MIXED: null,
         PROFILE_FOLLOWERS: null,
       }),
-      c = r("keyMirror")({ LARGE: null, MEDIUM: null, SMALL: null }),
-      d = r("keyMirror")({ ACTIVE: null, DEFAULT: null, HOVER: null }),
+      c = n("$InternalEnum").Mirrored(["LARGE", "MEDIUM", "SMALL"]),
+      d = n("$InternalEnum").Mirrored(["ACTIVE", "DEFAULT", "HOVER"]),
       m = {};
     ((m[(e = r("AdsDestinationTypes")).APP] = [
       u.APP_INSTALLS,

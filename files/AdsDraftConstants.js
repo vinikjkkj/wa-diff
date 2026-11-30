@@ -4,9 +4,9 @@ __d(
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e = "backgroundPublish",
-      u = s._(/*BTDS*/ "View details"),
-      c = s._(/*BTDS*/ "Learn more"),
-      d = s._(/*BTDS*/ "Publish didn't complete"),
+      u = s._(/*BTDS*/ ""),
+      c = s._(/*BTDS*/ ""),
+      d = s._(/*BTDS*/ ""),
       m = r("LoadObject")
         .loading({ creatorModuleID: i.id })
         .setValue("__EMPTY_DRAFT_PLACEHOLDER_:)");

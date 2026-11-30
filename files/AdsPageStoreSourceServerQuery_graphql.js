@@ -2,8 +2,36 @@ __d(
   "AdsPageStoreSourceServerQuery.graphql",
   [
     "Page-base_page_spec-resolver",
+    "PageIsCTMPurchaseOptimizationDCSegmentEligible.relayprovider",
+    "PageIsCTMPurchaseOptimizationRelaxedCriteriaEligible.relayprovider",
+    "PageIsCTMValueOptimizationGoalEligibleGT50RelaxedThreshold.relayprovider",
+    "PageIsCTWAPurchaseConversionsOptimizationPhase4Eligible.relayprovider",
+    "PageShouldShowPageInstagramLinkConfirmationFlow.relayprovider",
+    "PageCTXLeadsConversionLocationIntentWithMTMLV4.relayprovider",
+    "PageIsEligibleForMLWTMDefaultingWithThresholdP90.relayprovider",
+    "PageIsEligibleForCallAdsWithWhatsAppCall.relayprovider",
+    "PageIsEligibleForCallExtensionMLDefaultingForThresholdB.relayprovider",
+    "PageCTXPostFreeDefault.relayprovider",
+    "PageIsLinkedIGAccountInCTDPriorityMarket.relayprovider",
+    "PageIsEligibleForCallExtensionMLDefaultingForThresholdA.relayprovider",
+    "PageIsCTMValueOptimizationGoalEligibleRelaxedThreshold.relayprovider",
+    "PageIsCTMValueOptimizationEligibleInclDetectedValueSegment.relayprovider",
+    "PageIsCTWAPurchaseConversionsOptimizationPhase3Eligible.relayprovider",
+    "PageIsCTWAPurchaseOptimizationDFOEverywhereZeroOutcomeEligible.relayprovider",
+    "PageIsCTMValueOptimizationGoalEligible.relayprovider",
+    "PageProfileVisitExtensionPreservePreference.relayprovider",
+    "PageIsCTMPurchaseOptimizationDO3PDefaultingEligible.relayprovider",
+    "PageIsCTMPurchaseOptimizationPageExperimentCheck.relayprovider",
+    "PageIsCTWAPurchaseConversionsOptimizationPhase2Eligible.relayprovider",
+    "PageCTMPurchaseOptimizationModelBasedDefaultingPValue.relayprovider",
+    "PageCTMODAXDFOL2ModalContent.relayprovider",
+    "PageIsEligibleForLiveBoosting.relayprovider",
+    "PageCategoryName.relayprovider",
+    "PageWtwaSimilarAdvertiserBudgetRecommendation.relayprovider",
+    "PageWhatsAppPageSettingsLink.relayprovider",
     "GraphQLSkipMostFrequentWebsiteLink.relayprovider",
     "GraphQLIncludeCTWAHealthcareDefaulting.relayprovider",
+    "GraphQLIncludeCTXStructuredLeadTemplates.relayprovider",
     "relay-runtime",
   ],
   function (t, n, r, o, a, i) {
@@ -15,97 +43,98 @@ __d(
           name: "ad_account_id",
         },
         t = { defaultValue: null, kind: "LocalArgument", name: "ids" },
-        r = [{ kind: "Variable", name: "ids", variableName: "ids" }],
-        o = {
+        r = { vultureHash: "Vs48jL6wJLVFt1FcIbEXpI1jiR4=" },
+        o = [{ kind: "Variable", name: "ids", variableName: "ids" }],
+        a = {
           kind: "Variable",
           name: "ad_account_id",
           variableName: "ad_account_id",
         },
-        a = {
+        i = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "__typename",
           storageKey: null,
         },
-        i = {
+        l = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "id",
           storageKey: null,
         },
-        l = {
+        s = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "name",
           storageKey: null,
         },
-        s = [i, l],
-        u = {
+        u = [l, s],
+        c = {
           alias: null,
           args: null,
           concreteType: "AdBusiness",
           kind: "LinkedField",
           name: "business",
           plural: !1,
-          selections: s,
+          selections: u,
           storageKey: null,
         },
-        c = [o],
-        d = {
+        d = [a],
+        m = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "budget",
           storageKey: null,
         },
-        m = {
+        p = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "budget_new_model",
           storageKey: null,
         },
-        p = {
+        _ = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "budget_without_threshold",
           storageKey: null,
         },
-        _ = {
+        f = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "reported_conversion",
           storageKey: null,
         },
-        f = {
+        g = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "reported_conversions_new_model",
           storageKey: null,
         },
-        g = {
+        h = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "reported_conversions_without_threshold",
           storageKey: null,
         },
-        h = [d, m, p, _, f, g],
-        y = {
+        y = [m, p, _, f, g, h],
+        C = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "can_manage_wa_flows",
           storageKey: null,
         },
-        C = [
-          d,
+        b = [
+          m,
           {
             alias: null,
             args: null,
@@ -113,7 +142,7 @@ __d(
             name: "budget_leads",
             storageKey: null,
           },
-          m,
+          p,
           {
             alias: null,
             args: null,
@@ -128,8 +157,8 @@ __d(
             name: "budget_value",
             storageKey: null,
           },
-          p,
           _,
+          f,
           {
             alias: null,
             args: null,
@@ -151,8 +180,8 @@ __d(
             name: "reported_conversion_value",
             storageKey: null,
           },
-          f,
           g,
+          h,
           {
             alias: null,
             args: null,
@@ -182,29 +211,41 @@ __d(
             storageKey: null,
           },
         ],
-        b = {
+        v = {
+          kind: "Literal",
+          name: "destination_type",
+          value: "INSTAGRAM_DIRECT",
+        },
+        S = { kind: "Literal", name: "destination_type", value: "WHATSAPP" },
+        R = {
+          kind: "Literal",
+          name: "destination_type",
+          value: "MESSAGING_INSTAGRAM_DIRECT_MESSENGER",
+        },
+        L = { kind: "Literal", name: "is_cbo", value: !0 },
+        E = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "is_business_number",
           storageKey: null,
         },
-        v = [l, i],
-        S = {
+        k = [s, l],
+        I = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "page_whatsapp_number_id",
           storageKey: null,
         },
-        R = {
+        T = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "waba_id",
           storageKey: null,
         },
-        L = {
+        D = {
           alias: null,
           args: null,
           kind: "ScalarField",
@@ -215,12 +256,12 @@ __d(
         fragment: {
           argumentDefinitions: [e, t],
           kind: "Fragment",
-          metadata: null,
+          metadata: r,
           name: "AdsPageStoreSourceServerQuery",
           selections: [
             {
               alias: null,
-              args: r,
+              args: o,
               concreteType: null,
               kind: "LinkedField",
               name: "nodes",
@@ -234,7 +275,7 @@ __d(
                       args: [],
                       fragment: {
                         args: [
-                          o,
+                          a,
                           {
                             kind: "Literal",
                             name: "gk_nawfal_pages_page_store_overfetch_launch",
@@ -269,6 +310,141 @@ __d(
             {
               defaultValue: null,
               kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsCTMPurchaseOptimizationDCSegmentEligiblerelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsCTMPurchaseOptimizationRelaxedCriteriaEligiblerelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsCTMValueOptimizationGoalEligibleGT50RelaxedThresholdrelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsCTWAPurchaseConversionsOptimizationPhase4Eligiblerelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageShouldShowPageInstagramLinkConfirmationFlowrelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageCTXLeadsConversionLocationIntentWithMTMLV4relayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsEligibleForMLWTMDefaultingWithThresholdP90relayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsEligibleForCallAdsWithWhatsAppCallrelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsEligibleForCallExtensionMLDefaultingForThresholdBrelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageCTXPostFreeDefaultrelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsLinkedIGAccountInCTDPriorityMarketrelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsEligibleForCallExtensionMLDefaultingForThresholdArelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsCTMValueOptimizationGoalEligibleRelaxedThresholdrelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsCTMValueOptimizationEligibleInclDetectedValueSegmentrelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsCTWAPurchaseConversionsOptimizationPhase3Eligiblerelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsCTWAPurchaseOptimizationDFOEverywhereZeroOutcomeEligiblerelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsCTMValueOptimizationGoalEligiblerelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageProfileVisitExtensionPreservePreferencerelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsCTMPurchaseOptimizationDO3PDefaultingEligiblerelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsCTMPurchaseOptimizationPageExperimentCheckrelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsCTWAPurchaseConversionsOptimizationPhase2Eligiblerelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageCTMPurchaseOptimizationModelBasedDefaultingPValuerelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageCTMODAXDFOL2ModalContentrelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageIsEligibleForLiveBoostingrelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageCategoryNamerelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageWtwaSimilarAdvertiserBudgetRecommendationrelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__PageWhatsAppPageSettingsLinkrelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
               name: "__relay_internal__pv__GraphQLSkipMostFrequentWebsiteLinkrelayprovider",
             },
             {
@@ -276,19 +452,24 @@ __d(
               kind: "LocalArgument",
               name: "__relay_internal__pv__GraphQLIncludeCTWAHealthcareDefaultingrelayprovider",
             },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__GraphQLIncludeCTXStructuredLeadTemplatesrelayprovider",
+            },
           ],
           kind: "Operation",
           name: "AdsPageStoreSourceServerQuery",
           selections: [
             {
               alias: null,
-              args: r,
+              args: o,
               concreteType: null,
               kind: "LinkedField",
               name: "nodes",
               plural: !0,
               selections: [
-                a,
+                i,
                 {
                   kind: "InlineFragment",
                   selections: [
@@ -324,11 +505,19 @@ __d(
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "should_show_page_instagram_link_confirmation_flow",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageShouldShowPageInstagramLinkConfirmationFlowrelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "should_show_page_instagram_link_confirmation_flow",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
@@ -351,7 +540,7 @@ __d(
                             name: "ads_assoc_v2_linked_bizlink_instagram_account",
                             plural: !1,
                             selections: [
-                              a,
+                              i,
                               {
                                 alias: null,
                                 args: null,
@@ -368,7 +557,7 @@ __d(
                               },
                               {
                                 kind: "InlineFragment",
-                                selections: [i],
+                                selections: [l],
                                 type: "Node",
                                 abstractKey: "__isNode",
                               },
@@ -560,7 +749,7 @@ __d(
                             name: "ads_location",
                             plural: !1,
                             selections: [
-                              l,
+                              s,
                               {
                                 alias: null,
                                 args: null,
@@ -610,7 +799,7 @@ __d(
                             ],
                             storageKey: null,
                           },
-                          u,
+                          c,
                           {
                             alias: null,
                             args: null,
@@ -626,7 +815,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "nodes",
                                 plural: !0,
-                                selections: [i, l, u],
+                                selections: [l, s, c],
                                 storageKey: null,
                               },
                             ],
@@ -634,53 +823,53 @@ __d(
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "call_ads_engagement_default_ml_score",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "call_ads_leads_default_ml_score",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "call_ads_sales_default_ml_score",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "call_ads_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: h,
+                            selections: y,
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "call_ads_traffic_default_ml_score",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ctd_leads_optimization_eligibility_expansion_universe",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ctd_purchase_optimization_eligibility_expansion_universe",
                             storageKey: null,
@@ -692,7 +881,7 @@ __d(
                             name: "can_manage_page_whatsapp",
                             storageKey: null,
                           },
-                          y,
+                          C,
                           {
                             condition:
                               "__relay_internal__pv__GraphQLIncludeCTWAHealthcareDefaultingrelayprovider",
@@ -716,11 +905,19 @@ __d(
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "category_name",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageCategoryNamerelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "category_name",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
@@ -738,177 +935,208 @@ __d(
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "instagram_external_legal_budget_l28",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "external_legal_budget_l28",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctd_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: h,
+                            selections: y,
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctm_similar_advertiser_budget_recommendation_conversations",
                             plural: !1,
-                            selections: h,
+                            selections: y,
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctm_similar_advertiser_budget_recommendation_purchase_optimization",
                             plural: !1,
-                            selections: h,
+                            selections: y,
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ctd_zo_recommendation_non_cbo",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ctm_zo_recommendation_non_cbo_conversations",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
+                            kind: "ScalarField",
+                            name: "ctx_effective_value_budget_daily_anchor",
+                            storageKey: null,
+                          },
+                          {
+                            alias: null,
+                            args: d,
                             kind: "ScalarField",
                             name: "ctm_zo_recommendation_non_cbo_purchase_optimization",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ctwa_zo_recommendation_non_cbo",
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: c,
-                            concreteType: "CtmDfoOdaxModalUpsellContent",
-                            kind: "LinkedField",
-                            name: "ctm_odax_dfo_l2_modal_content",
-                            plural: !1,
+                            condition:
+                              "__relay_internal__pv__PageCTMODAXDFOL2ModalContentrelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: d,
+                                concreteType: "CtmDfoOdaxModalUpsellContent",
+                                kind: "LinkedField",
+                                name: "ctm_odax_dfo_l2_modal_content",
+                                plural: !1,
+                                selections: [
+                                  {
+                                    alias: null,
+                                    args: null,
+                                    kind: "ScalarField",
+                                    name: "body",
+                                    storageKey: null,
+                                  },
+                                  {
+                                    alias: null,
+                                    args: null,
+                                    kind: "ScalarField",
+                                    name: "created_dfo_before",
+                                    storageKey: null,
+                                  },
+                                  {
+                                    alias: null,
+                                    args: null,
+                                    kind: "ScalarField",
+                                    name: "title",
+                                    storageKey: null,
+                                  },
+                                ],
+                                storageKey: null,
+                              },
+                            ],
+                          },
+                          {
+                            condition:
+                              "__relay_internal__pv__PageCTMPurchaseOptimizationModelBasedDefaultingPValuerelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
                             selections: [
                               {
                                 alias: null,
                                 args: null,
                                 kind: "ScalarField",
-                                name: "body",
-                                storageKey: null,
-                              },
-                              {
-                                alias: null,
-                                args: null,
-                                kind: "ScalarField",
-                                name: "created_dfo_before",
-                                storageKey: null,
-                              },
-                              {
-                                alias: null,
-                                args: null,
-                                kind: "ScalarField",
-                                name: "title",
+                                name: "ctm_purchase_optimization_model_based_defaulting_pvalue",
                                 storageKey: null,
                               },
                             ],
-                            storageKey: null,
                           },
                           {
                             alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "ctm_purchase_optimization_model_based_defaulting_pvalue",
-                            storageKey: null,
-                          },
-                          {
-                            alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ctx_conversion_location_intent_with_mtml_v4",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ctx_awareness_conversion_location_intent_with_mtml_v4",
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: c,
-                            kind: "ScalarField",
-                            name: "ctx_leads_conversion_location_intent_with_mtml_v4",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageCTXLeadsConversionLocationIntentWithMTMLV4relayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: d,
+                                kind: "ScalarField",
+                                name: "ctx_leads_conversion_location_intent_with_mtml_v4",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ctx_ml_scores",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ad_account_primary_objective",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ctx_sales_conversion_location_intent_with_mtml_v4",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ctx_traffic_conversion_location_intent_with_mtml_v4",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ctx_engagement_high_intent_default_messsage_destination_with_mtml_v4",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ctx_traffic_high_intent_default_messsage_destination_with_mtml_v4",
                             storageKey: null,
@@ -947,50 +1175,58 @@ __d(
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctx_cbo_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: h,
+                            selections: y,
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctx_cbo_similar_advertiser_budget_recommendation_purchase_optimization",
                             plural: !1,
-                            selections: h,
+                            selections: y,
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ctx_cbo_zero_outcome_budget_recommendation",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ctx_cbo_zero_outcome_budget_recommendation_purchase_optimization",
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: c,
-                            kind: "ScalarField",
-                            name: "ctx_post_free_default",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageCTXPostFreeDefaultrelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: d,
+                                kind: "ScalarField",
+                                name: "ctx_post_free_default",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType: "XFBCTXDefaultOptimizationConfig",
                             kind: "LinkedField",
                             name: "ctx_default_optimization_goal_configs",
@@ -1029,144 +1265,175 @@ __d(
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctx_dfo_budget_guidance_sabr_zo",
                             plural: !1,
-                            selections: C,
+                            selections: b,
                             storageKey: null,
                           },
                           {
                             alias: "ctd_dfo_budget_guidance_sabr_zo",
-                            args: [
-                              o,
-                              {
-                                kind: "Literal",
-                                name: "destination_type",
-                                value: "INSTAGRAM_DIRECT",
-                              },
-                            ],
+                            args: [a, v],
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctx_dfo_budget_guidance_sabr_zo",
                             plural: !1,
-                            selections: C,
+                            selections: b,
                             storageKey: null,
                           },
                           {
                             alias: "ctwa_dfo_budget_guidance_sabr_zo",
-                            args: [
-                              o,
-                              {
-                                kind: "Literal",
-                                name: "destination_type",
-                                value: "WHATSAPP",
-                              },
-                            ],
+                            args: [a, S],
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctx_dfo_budget_guidance_sabr_zo",
                             plural: !1,
-                            selections: C,
+                            selections: b,
                             storageKey: null,
                           },
                           {
                             alias: "ctxmd_dfo_budget_guidance_sabr_zo",
-                            args: [
-                              o,
-                              {
-                                kind: "Literal",
-                                name: "destination_type",
-                                value: "MESSAGING_INSTAGRAM_DIRECT_MESSENGER",
-                              },
-                            ],
+                            args: [a, R],
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctx_dfo_budget_guidance_sabr_zo",
                             plural: !1,
-                            selections: C,
+                            selections: b,
+                            storageKey: null,
+                          },
+                          {
+                            alias: "ctx_dfo_budget_guidance_sabr_zo_cbo",
+                            args: [a, L],
+                            concreteType:
+                              "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
+                            kind: "LinkedField",
+                            name: "ctx_dfo_budget_guidance_sabr_zo",
+                            plural: !1,
+                            selections: b,
+                            storageKey: null,
+                          },
+                          {
+                            alias: "ctd_dfo_budget_guidance_sabr_zo_cbo",
+                            args: [a, v, L],
+                            concreteType:
+                              "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
+                            kind: "LinkedField",
+                            name: "ctx_dfo_budget_guidance_sabr_zo",
+                            plural: !1,
+                            selections: b,
+                            storageKey: null,
+                          },
+                          {
+                            alias: "ctwa_dfo_budget_guidance_sabr_zo_cbo",
+                            args: [a, S, L],
+                            concreteType:
+                              "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
+                            kind: "LinkedField",
+                            name: "ctx_dfo_budget_guidance_sabr_zo",
+                            plural: !1,
+                            selections: b,
+                            storageKey: null,
+                          },
+                          {
+                            alias: "ctxmd_dfo_budget_guidance_sabr_zo_cbo",
+                            args: [a, R, L],
+                            concreteType:
+                              "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
+                            kind: "LinkedField",
+                            name: "ctx_dfo_budget_guidance_sabr_zo",
+                            plural: !1,
+                            selections: b,
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctxmd_md_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: h,
+                            selections: y,
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctxmd_mwa_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: h,
+                            selections: y,
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctxmd_dwa_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: h,
+                            selections: y,
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctxmd_mdwa_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: h,
+                            selections: y,
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "ctwa_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: h,
+                            selections: y,
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: c,
-                            concreteType:
-                              "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
-                            kind: "LinkedField",
-                            name: "wtwa_similar_advertiser_budget_recommendation",
-                            plural: !1,
-                            selections: h,
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageWtwaSimilarAdvertiserBudgetRecommendationrelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: d,
+                                concreteType:
+                                  "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
+                                kind: "LinkedField",
+                                name: "wtwa_similar_advertiser_budget_recommendation",
+                                plural: !1,
+                                selections: y,
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType:
                               "XFBAMSimilarAdvertiserBudgetRecommendationMessage",
                             kind: "LinkedField",
                             name: "wtwa_cbo_similar_advertiser_budget_recommendation",
                             plural: !1,
-                            selections: h,
+                            selections: y,
                             storageKey: null,
                           },
                           {
@@ -1283,7 +1550,7 @@ __d(
                             name: "has_whatsapp_number_in_location_structure",
                             storageKey: null,
                           },
-                          i,
+                          l,
                           {
                             alias: null,
                             args: null,
@@ -1293,7 +1560,7 @@ __d(
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "automated_chat_default_template_id",
                             storageKey: null,
@@ -1319,62 +1586,77 @@ __d(
                             name: "is_business_calling_eligible_including_holdout",
                             storageKey: null,
                           },
-                          b,
+                          E,
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_ctd_purchase_optimization_defaulting_eligible",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_ctd_purchase_optimization_goal_eligible",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_ctd_leads_optimization_goal_eligible",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_ctxmd_lo_eligible",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_ctxmd_po_eligible",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_linked_ig_account_eligible_for_ctd_sd_defaulting_based_on_purchases",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_eligible_for_ctd_sd_defaulting_md_expansion",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: null,
+                            args: d,
                             kind: "ScalarField",
-                            name: "is_linked_ig_account_in_ctd_priority_market",
+                            name: "is_eligible_for_ctd_sd_defaulting_ig_only_responsive",
                             storageKey: null,
+                          },
+                          {
+                            condition:
+                              "__relay_internal__pv__PageIsLinkedIGAccountInCTDPriorityMarketrelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "is_linked_ig_account_in_ctd_priority_market",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
@@ -1413,38 +1695,77 @@ __d(
                           },
                           {
                             alias: null,
+                            args: d,
+                            kind: "ScalarField",
+                            name: "is_eligible_for_ctm_po_law_defaulting",
+                            storageKey: null,
+                          },
+                          {
+                            alias: null,
                             args: null,
                             kind: "ScalarField",
                             name: "is_ctm_purchase_conversions_optimization_phase2_eligible",
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "is_ctm_purchase_optimization_dc_segment_eligible",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageIsCTMPurchaseOptimizationDCSegmentEligiblerelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "is_ctm_purchase_optimization_dc_segment_eligible",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "is_ctm_purchase_optimization_do_3p_defaulting_eligible",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageIsCTMPurchaseOptimizationDO3PDefaultingEligiblerelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "is_ctm_purchase_optimization_do_3p_defaulting_eligible",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "is_ctm_purchase_optimization_page_experiment_check",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageIsCTMPurchaseOptimizationPageExperimentCheckrelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "is_ctm_purchase_optimization_page_experiment_check",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "is_ctm_purchase_optimization_relaxed_criteria_eligible",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageIsCTMPurchaseOptimizationRelaxedCriteriaEligiblerelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "is_ctm_purchase_optimization_relaxed_criteria_eligible",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
@@ -1469,38 +1790,62 @@ __d(
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_ctm_purchase_optimization_model_based_defaulting_po_outcome_eligible",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_ctm_purchase_optimization_model_based_defaulting_po_spending_eligible",
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "is_ctm_value_optimization_goal_eligible",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageIsCTMValueOptimizationGoalEligiblerelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "is_ctm_value_optimization_goal_eligible",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "is_ctm_value_optimization_goal_eligible_gt50_relaxed_threshold",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageIsCTMValueOptimizationGoalEligibleGT50RelaxedThresholdrelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "is_ctm_value_optimization_goal_eligible_gt50_relaxed_threshold",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "is_ctm_value_optimization_goal_eligible_relaxed_threshold",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageIsCTMValueOptimizationGoalEligibleRelaxedThresholdrelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "is_ctm_value_optimization_goal_eligible_relaxed_threshold",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
@@ -1529,17 +1874,39 @@ __d(
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "is_ctm_value_optimization_eligible_incl_detected_value_segment",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageIsCTMValueOptimizationEligibleInclDetectedValueSegmentrelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "is_ctm_value_optimization_eligible_incl_detected_value_segment",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
                             args: null,
                             kind: "ScalarField",
                             name: "is_ctwa_lead_optimization_goal_eligible",
+                            storageKey: null,
+                          },
+                          {
+                            alias: null,
+                            args: null,
+                            kind: "ScalarField",
+                            name: "is_ctwa_lead_optimization_goal_eligible_with_group2_important_labels_flows_one_plus",
+                            storageKey: null,
+                          },
+                          {
+                            alias: null,
+                            args: null,
+                            kind: "ScalarField",
+                            name: "is_ctwa_lead_optimization_goal_eligible_with_group2_one_plus",
                             storageKey: null,
                           },
                           {
@@ -1557,11 +1924,19 @@ __d(
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "is_ctwa_purchase_optimization_dfo_everywhere_zero_outcome_eligible",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageIsCTWAPurchaseOptimizationDFOEverywhereZeroOutcomeEligiblerelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "is_ctwa_purchase_optimization_dfo_everywhere_zero_outcome_eligible",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
@@ -1581,106 +1956,161 @@ __d(
                             alias: null,
                             args: null,
                             kind: "ScalarField",
-                            name: "is_ctwa_purchase_conversions_optimization_phase2_eligible",
+                            name: "is_ctwa_purchase_optimization_goal_eligible_with_group2_one_plus",
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "is_ctwa_purchase_conversions_optimization_phase3_eligible",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageIsCTWAPurchaseConversionsOptimizationPhase2Eligiblerelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "is_ctwa_purchase_conversions_optimization_phase2_eligible",
+                                storageKey: null,
+                              },
+                            ],
+                          },
+                          {
+                            condition:
+                              "__relay_internal__pv__PageIsCTWAPurchaseConversionsOptimizationPhase3Eligiblerelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "is_ctwa_purchase_conversions_optimization_phase3_eligible",
+                                storageKey: null,
+                              },
+                            ],
+                          },
+                          {
+                            condition:
+                              "__relay_internal__pv__PageIsCTWAPurchaseConversionsOptimizationPhase4Eligiblerelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "is_ctwa_purchase_conversions_optimization_phase4_eligible",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "is_ctwa_purchase_conversions_optimization_phase4_eligible",
-                            storageKey: null,
-                          },
-                          {
-                            alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_eligible_defaulting_to_wtwa_v3_epd_with_threshold_p75",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_eligible_defaulting_to_wtwa_v3_epd_with_threshold_p90",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_eligible_defaulting_to_wtwa_with_threshold_a",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_eligible_defaulting_to_wtwa_with_threshold_b",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_eligible_defaulting_to_wtwa_with_threshold_c",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_eligible_for_call_extension_ml_defaulting",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_eligible_for_call_extension_sticky_defaulting",
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: c,
-                            kind: "ScalarField",
-                            name: "is_eligible_for_call_extension_ml_defaulting_for_threshold_a",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageIsEligibleForCallExtensionMLDefaultingForThresholdArelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: d,
+                                kind: "ScalarField",
+                                name: "is_eligible_for_call_extension_ml_defaulting_for_threshold_a",
+                                storageKey: null,
+                              },
+                            ],
+                          },
+                          {
+                            condition:
+                              "__relay_internal__pv__PageIsEligibleForCallExtensionMLDefaultingForThresholdBrelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: d,
+                                kind: "ScalarField",
+                                name: "is_eligible_for_call_extension_ml_defaulting_for_threshold_b",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
-                            args: c,
-                            kind: "ScalarField",
-                            name: "is_eligible_for_call_extension_ml_defaulting_for_threshold_b",
-                            storageKey: null,
-                          },
-                          {
-                            alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_eligible_for_ml_wtd_defaulting",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_eligible_for_ml_wtm_defaulting",
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: c,
-                            kind: "ScalarField",
-                            name: "is_eligible_for_ml_wtm_defaulting_with_threshold_p90",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageIsEligibleForMLWTMDefaultingWithThresholdP90relayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: d,
+                                kind: "ScalarField",
+                                name: "is_eligible_for_ml_wtm_defaulting_with_threshold_p90",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
@@ -1754,11 +2184,19 @@ __d(
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "is_eligible_for_call_ads_with_whatsapp_call",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageIsEligibleForCallAdsWithWhatsAppCallrelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "is_eligible_for_call_ads_with_whatsapp_call",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
@@ -1824,11 +2262,19 @@ __d(
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "is_eligible_for_live_boosting",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageIsEligibleForLiveBoostingrelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "is_eligible_for_live_boosting",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
@@ -1909,14 +2355,14 @@ __d(
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "is_ptwa_defaulting_intent_am",
                             storageKey: null,
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "ptwa_defaulting_cas_segment_am",
                             storageKey: null,
@@ -1987,6 +2433,13 @@ __d(
                           {
                             alias: null,
                             args: null,
+                            kind: "ScalarField",
+                            name: "link_in_bio_source",
+                            storageKey: null,
+                          },
+                          {
+                            alias: null,
+                            args: null,
                             concreteType:
                               "XFBLiveProducerBoostingPageLevelExperimentInfo",
                             kind: "LinkedField",
@@ -2025,10 +2478,10 @@ __d(
                                 kind: "LinkedField",
                                 name: "user",
                                 plural: !1,
-                                selections: v,
+                                selections: k,
                                 storageKey: null,
                               },
-                              i,
+                              l,
                             ],
                             storageKey: null,
                           },
@@ -2094,7 +2547,7 @@ __d(
                             name: "marketing_messages_mapped_messenger_subscriber_pool",
                             plural: !1,
                             selections: [
-                              i,
+                              l,
                               {
                                 alias: null,
                                 args: null,
@@ -2115,6 +2568,73 @@ __d(
                               },
                             ],
                             storageKey: null,
+                          },
+                          {
+                            condition:
+                              "__relay_internal__pv__GraphQLIncludeCTXStructuredLeadTemplatesrelayprovider",
+                            kind: "Condition",
+                            passingValue: !0,
+                            selections: [
+                              {
+                                alias: null,
+                                args: [
+                                  {
+                                    kind: "Literal",
+                                    name: "first",
+                                    value: 100,
+                                  },
+                                ],
+                                concreteType:
+                                  "PageMessagingStructuredLeadTemplatesConnection",
+                                kind: "LinkedField",
+                                name: "messaging_structured_lead_templates",
+                                plural: !1,
+                                selections: [
+                                  {
+                                    alias: null,
+                                    args: null,
+                                    concreteType:
+                                      "MessagingStructuredLeadTemplate",
+                                    kind: "LinkedField",
+                                    name: "nodes",
+                                    plural: !0,
+                                    selections: [
+                                      {
+                                        alias: null,
+                                        args: null,
+                                        concreteType:
+                                          "MessagingStructuredLeadAuthoredField",
+                                        kind: "LinkedField",
+                                        name: "authored_spec",
+                                        plural: !0,
+                                        selections: [
+                                          {
+                                            alias: null,
+                                            args: null,
+                                            kind: "ScalarField",
+                                            name: "field_type",
+                                            storageKey: null,
+                                          },
+                                          {
+                                            alias: null,
+                                            args: null,
+                                            kind: "ScalarField",
+                                            name: "label",
+                                            storageKey: null,
+                                          },
+                                        ],
+                                        storageKey: null,
+                                      },
+                                      l,
+                                      s,
+                                    ],
+                                    storageKey: null,
+                                  },
+                                ],
+                                storageKey:
+                                  "messaging_structured_lead_templates(first:100)",
+                              },
+                            ],
                           },
                           {
                             alias: null,
@@ -2188,8 +2708,8 @@ __d(
                                 name: "ctd_support_only_for_ig_app",
                                 storageKey: null,
                               },
-                              i,
                               l,
+                              s,
                               {
                                 alias: null,
                                 args: null,
@@ -2230,6 +2750,20 @@ __d(
                           },
                           {
                             alias: null,
+                            args: null,
+                            kind: "ScalarField",
+                            name: "instagram_direct_response_rate",
+                            storageKey: null,
+                          },
+                          {
+                            alias: null,
+                            args: null,
+                            kind: "ScalarField",
+                            name: "messenger_response_rate",
+                            storageKey: null,
+                          },
+                          {
+                            alias: null,
                             args: [
                               {
                                 kind: "Literal",
@@ -2238,9 +2772,23 @@ __d(
                               },
                             ],
                             kind: "ScalarField",
-                            name: "passes_igd_response_rate_threshold",
+                            name: "passes_instagram_direct_response_rate_threshold",
                             storageKey:
-                              "passes_igd_response_rate_threshold(response_rate_threshold:0.5)",
+                              "passes_instagram_direct_response_rate_threshold(response_rate_threshold:0.5)",
+                          },
+                          {
+                            alias: null,
+                            args: [
+                              {
+                                kind: "Literal",
+                                name: "response_rate_threshold",
+                                value: 0.75,
+                              },
+                            ],
+                            kind: "ScalarField",
+                            name: "passes_messenger_response_rate_threshold",
+                            storageKey:
+                              "passes_messenger_response_rate_threshold(response_rate_threshold:0.75)",
                           },
                           {
                             condition:
@@ -2286,7 +2834,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "nodes",
                                 plural: !0,
-                                selections: v,
+                                selections: k,
                                 storageKey: null,
                               },
                             ],
@@ -2299,7 +2847,7 @@ __d(
                             name: "page_token",
                             storageKey: null,
                           },
-                          S,
+                          I,
                           {
                             alias: null,
                             args: null,
@@ -2309,7 +2857,7 @@ __d(
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType:
                               "XFBCTXChatBuilderWelcomeMessageFlowData",
                             kind: "LinkedField",
@@ -2349,8 +2897,8 @@ __d(
                                 name: "flow_data",
                                 plural: !0,
                                 selections: [
-                                  i,
                                   l,
+                                  s,
                                   {
                                     alias: null,
                                     args: null,
@@ -2408,7 +2956,7 @@ __d(
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "phone_number_prefill",
                             storageKey: null,
@@ -2482,7 +3030,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "nodes",
                                 plural: !0,
-                                selections: s,
+                                selections: u,
                                 storageKey: null,
                               },
                             ],
@@ -2490,7 +3038,7 @@ __d(
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType: "XFBRecommendedPostsInfo",
                             kind: "LinkedField",
                             name: "suggested_posts_v2",
@@ -2546,11 +3094,19 @@ __d(
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "profile_visit_extension_preserve_preference",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageProfileVisitExtensionPreservePreferencerelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "profile_visit_extension_preserve_preference",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
@@ -2588,7 +3144,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "subscribed_apps",
                                 plural: !0,
-                                selections: [i, l, R],
+                                selections: [l, s, T],
                                 storageKey: null,
                               },
                             ],
@@ -2601,16 +3157,16 @@ __d(
                             name: "has_whatsapp_number",
                             storageKey: null,
                           },
-                          L,
+                          D,
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             concreteType: "XFBCTWAWhatsAppNumbersInfo",
                             kind: "LinkedField",
                             name: "whatsapp_numbers_info",
                             plural: !0,
                             selections: [
-                              y,
+                              C,
                               {
                                 alias: null,
                                 args: null,
@@ -2618,9 +3174,9 @@ __d(
                                 name: "formatted_whatsapp_number",
                                 storageKey: null,
                               },
-                              b,
-                              S,
-                              R,
+                              E,
+                              I,
+                              T,
                               {
                                 alias: null,
                                 args: null,
@@ -2628,7 +3184,7 @@ __d(
                                 name: "whatsapp_number",
                                 storageKey: null,
                               },
-                              L,
+                              D,
                               {
                                 alias: null,
                                 args: null,
@@ -2654,11 +3210,19 @@ __d(
                             storageKey: null,
                           },
                           {
-                            alias: null,
-                            args: null,
-                            kind: "ScalarField",
-                            name: "whatsapp_page_settings_link",
-                            storageKey: null,
+                            condition:
+                              "__relay_internal__pv__PageWhatsAppPageSettingsLinkrelayprovider",
+                            kind: "Condition",
+                            passingValue: !1,
+                            selections: [
+                              {
+                                alias: null,
+                                args: null,
+                                kind: "ScalarField",
+                                name: "whatsapp_page_settings_link",
+                                storageKey: null,
+                              },
+                            ],
                           },
                           {
                             alias: null,
@@ -2676,7 +3240,7 @@ __d(
                           },
                           {
                             alias: null,
-                            args: c,
+                            args: d,
                             kind: "ScalarField",
                             name: "wtwa_zo_recommendation_non_cbo",
                             storageKey: null,
@@ -2693,23 +3257,114 @@ __d(
                   type: "Page",
                   abstractKey: null,
                 },
-                i,
+                l,
               ],
               storageKey: null,
             },
           ],
         },
         params: {
-          id: "38347202714893693",
-          metadata: {},
+          id: "29517861747837751",
+          metadata: r,
           name: "AdsPageStoreSourceServerQuery",
           operationKind: "query",
           text: null,
           providedVariables: {
+            __relay_internal__pv__PageIsCTMPurchaseOptimizationDCSegmentEligiblerelayprovider:
+              n("PageIsCTMPurchaseOptimizationDCSegmentEligible.relayprovider"),
+            __relay_internal__pv__PageIsCTMPurchaseOptimizationRelaxedCriteriaEligiblerelayprovider:
+              n(
+                "PageIsCTMPurchaseOptimizationRelaxedCriteriaEligible.relayprovider",
+              ),
+            __relay_internal__pv__PageIsCTMValueOptimizationGoalEligibleGT50RelaxedThresholdrelayprovider:
+              n(
+                "PageIsCTMValueOptimizationGoalEligibleGT50RelaxedThreshold.relayprovider",
+              ),
+            __relay_internal__pv__PageIsCTWAPurchaseConversionsOptimizationPhase4Eligiblerelayprovider:
+              n(
+                "PageIsCTWAPurchaseConversionsOptimizationPhase4Eligible.relayprovider",
+              ),
+            __relay_internal__pv__PageShouldShowPageInstagramLinkConfirmationFlowrelayprovider:
+              n(
+                "PageShouldShowPageInstagramLinkConfirmationFlow.relayprovider",
+              ),
+            __relay_internal__pv__PageCTXLeadsConversionLocationIntentWithMTMLV4relayprovider:
+              n("PageCTXLeadsConversionLocationIntentWithMTMLV4.relayprovider"),
+            __relay_internal__pv__PageIsEligibleForMLWTMDefaultingWithThresholdP90relayprovider:
+              n(
+                "PageIsEligibleForMLWTMDefaultingWithThresholdP90.relayprovider",
+              ),
+            __relay_internal__pv__PageIsEligibleForCallAdsWithWhatsAppCallrelayprovider:
+              n("PageIsEligibleForCallAdsWithWhatsAppCall.relayprovider"),
+            __relay_internal__pv__PageIsEligibleForCallExtensionMLDefaultingForThresholdBrelayprovider:
+              n(
+                "PageIsEligibleForCallExtensionMLDefaultingForThresholdB.relayprovider",
+              ),
+            __relay_internal__pv__PageCTXPostFreeDefaultrelayprovider: n(
+              "PageCTXPostFreeDefault.relayprovider",
+            ),
+            __relay_internal__pv__PageIsLinkedIGAccountInCTDPriorityMarketrelayprovider:
+              n("PageIsLinkedIGAccountInCTDPriorityMarket.relayprovider"),
+            __relay_internal__pv__PageIsEligibleForCallExtensionMLDefaultingForThresholdArelayprovider:
+              n(
+                "PageIsEligibleForCallExtensionMLDefaultingForThresholdA.relayprovider",
+              ),
+            __relay_internal__pv__PageIsCTMValueOptimizationGoalEligibleRelaxedThresholdrelayprovider:
+              n(
+                "PageIsCTMValueOptimizationGoalEligibleRelaxedThreshold.relayprovider",
+              ),
+            __relay_internal__pv__PageIsCTMValueOptimizationEligibleInclDetectedValueSegmentrelayprovider:
+              n(
+                "PageIsCTMValueOptimizationEligibleInclDetectedValueSegment.relayprovider",
+              ),
+            __relay_internal__pv__PageIsCTWAPurchaseConversionsOptimizationPhase3Eligiblerelayprovider:
+              n(
+                "PageIsCTWAPurchaseConversionsOptimizationPhase3Eligible.relayprovider",
+              ),
+            __relay_internal__pv__PageIsCTWAPurchaseOptimizationDFOEverywhereZeroOutcomeEligiblerelayprovider:
+              n(
+                "PageIsCTWAPurchaseOptimizationDFOEverywhereZeroOutcomeEligible.relayprovider",
+              ),
+            __relay_internal__pv__PageIsCTMValueOptimizationGoalEligiblerelayprovider:
+              n("PageIsCTMValueOptimizationGoalEligible.relayprovider"),
+            __relay_internal__pv__PageProfileVisitExtensionPreservePreferencerelayprovider:
+              n("PageProfileVisitExtensionPreservePreference.relayprovider"),
+            __relay_internal__pv__PageIsCTMPurchaseOptimizationDO3PDefaultingEligiblerelayprovider:
+              n(
+                "PageIsCTMPurchaseOptimizationDO3PDefaultingEligible.relayprovider",
+              ),
+            __relay_internal__pv__PageIsCTMPurchaseOptimizationPageExperimentCheckrelayprovider:
+              n(
+                "PageIsCTMPurchaseOptimizationPageExperimentCheck.relayprovider",
+              ),
+            __relay_internal__pv__PageIsCTWAPurchaseConversionsOptimizationPhase2Eligiblerelayprovider:
+              n(
+                "PageIsCTWAPurchaseConversionsOptimizationPhase2Eligible.relayprovider",
+              ),
+            __relay_internal__pv__PageCTMPurchaseOptimizationModelBasedDefaultingPValuerelayprovider:
+              n(
+                "PageCTMPurchaseOptimizationModelBasedDefaultingPValue.relayprovider",
+              ),
+            __relay_internal__pv__PageCTMODAXDFOL2ModalContentrelayprovider: n(
+              "PageCTMODAXDFOL2ModalContent.relayprovider",
+            ),
+            __relay_internal__pv__PageIsEligibleForLiveBoostingrelayprovider: n(
+              "PageIsEligibleForLiveBoosting.relayprovider",
+            ),
+            __relay_internal__pv__PageCategoryNamerelayprovider: n(
+              "PageCategoryName.relayprovider",
+            ),
+            __relay_internal__pv__PageWtwaSimilarAdvertiserBudgetRecommendationrelayprovider:
+              n("PageWtwaSimilarAdvertiserBudgetRecommendation.relayprovider"),
+            __relay_internal__pv__PageWhatsAppPageSettingsLinkrelayprovider: n(
+              "PageWhatsAppPageSettingsLink.relayprovider",
+            ),
             __relay_internal__pv__GraphQLSkipMostFrequentWebsiteLinkrelayprovider:
               n("GraphQLSkipMostFrequentWebsiteLink.relayprovider"),
             __relay_internal__pv__GraphQLIncludeCTWAHealthcareDefaultingrelayprovider:
               n("GraphQLIncludeCTWAHealthcareDefaulting.relayprovider"),
+            __relay_internal__pv__GraphQLIncludeCTXStructuredLeadTemplatesrelayprovider:
+              n("GraphQLIncludeCTXStructuredLeadTemplates.relayprovider"),
           },
         },
       };

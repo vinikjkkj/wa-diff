@@ -3,7 +3,11 @@ __d(
   ["AdsConnectWhatsAppToPageHistory"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = { initialState: new (r("AdsConnectWhatsAppToPageHistory"))() },
+    var e = {
+        initialState: o(
+          "AdsConnectWhatsAppToPageHistory",
+        ).makeAdsConnectWhatsAppToPageHistory(),
+      },
       s = e;
     l.default = s;
   },

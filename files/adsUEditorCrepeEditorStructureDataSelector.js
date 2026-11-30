@@ -6,7 +6,6 @@ __d(
     "adsCreateSelector",
     "adsPECrepeEditorStructurePackageConfigSelector",
     "adsUEditorSelectedPackageConfigIDSelector",
-    "react-compiler-runtime",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -24,26 +23,19 @@ __d(
         return t == null ? null : n(t);
       };
     function u() {
-      var e = o("react-compiler-runtime").c(3),
-        t =
+      var e =
           o(
             "AdsUEditorHooks",
           ).useUEditorCampaignGroupContextWithFallback_ONLY_FOR_CONTEXT_MIGRATION(),
-        n = o("AdsFluxHooks").useAdsSelector(
+        t = o("AdsFluxHooks").useAdsSelector(
           r("adsUEditorSelectedPackageConfigIDSelector"),
-          t,
-          t,
+          e,
+          e,
         ),
-        a = o("AdsFluxHooks").useAdsSelector(
+        n = o("AdsFluxHooks").useAdsSelector(
           r("adsPECrepeEditorStructurePackageConfigSelector"),
-        ),
-        i;
-      return (
-        e[0] !== a || e[1] !== n
-          ? ((i = s(n, a)), (e[0] = a), (e[1] = n), (e[2] = i))
-          : (i = e[2]),
-        i
-      );
+        );
+      return s(t, n);
     }
     ((l.adsUEditorCrepeEditorStructureDataSelector = e),
       (l.adsUEditorCrepeEditorStructureDataSelectorLogic = s),

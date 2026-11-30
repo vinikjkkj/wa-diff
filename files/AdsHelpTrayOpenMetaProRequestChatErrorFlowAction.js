@@ -4,8 +4,9 @@ __d(
     "AdsHelpTrayOpenMetaProRequestChatErrorFlowReducerPlugin",
     "AdsHelpTrayUIProvider",
     "Laminar",
+    "vulture",
   ],
-  function (t, n, r, o, a, i) {
+  function (t, n, r, o, a, i, l) {
     "use strict";
     var e = n("Laminar").__createAction(
       function () {
@@ -22,8 +23,17 @@ __d(
         return [];
       },
       "ADS_HELP_TRAY_OPEN_MAETA_PRO_REQUEST_CHAT_ERROR",
+      void 0,
+      function () {
+        return r("vulture")("wJ07X9izC79U04ll_FXwCXspUeY=");
+      },
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
-    a.exports = e;
+    i.exports = e;
   },
-  null,
+  34,
 );

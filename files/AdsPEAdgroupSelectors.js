@@ -1,6 +1,12 @@
 __d(
   "AdsPEAdgroupSelectors",
-  ["AdsAdgroupCombinedStore", "adsCreateStoreThunkSelector"],
+  [
+    "AdsAdgroupCombinedStore",
+    "AdsObjectTypes",
+    "LoadObject",
+    "adsCreateSelector",
+    "adsCreateStoreThunkSelector",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -35,10 +41,21 @@ __d(
       h = e(s, function (e, t) {
         return r("AdsAdgroupCombinedStore").getCachedByFields(e, t, i.id);
       }),
-      y = e(s, function (e, t, n) {
+      y = r("adsCreateSelector")(
+        [h],
+        function (t) {
+          return function (e, n, o) {
+            return e.fbid == null || e.type !== r("AdsObjectTypes").ADGROUP
+              ? r("LoadObject").empty({ creatorModuleID: i.id })
+              : t(e.fbid, n, o);
+          };
+        },
+        { name: i.id + ".getCachedByFieldsStrongIDSelector" },
+      ),
+      C = e(s, function (e, t, n) {
         return r("AdsAdgroupCombinedStore").getAllByFields(e, t, n);
       }),
-      C = e(s, function (e, t, n) {
+      b = e(s, function (e, t, n) {
         return r("AdsAdgroupCombinedStore").getAllCachedByFields(e, t, n);
       });
     ((l.getCachedSelector_LEGACY = u),
@@ -50,8 +67,9 @@ __d(
       (l.getAllRecordsSelector_LEGACY = f),
       (l.getByFieldsSelector = g),
       (l.getCachedByFieldsSelector = h),
-      (l.getAllByFieldsSelector = y),
-      (l.getAllCachedByFieldsSelector = C));
+      (l.getCachedByFieldsStrongIDSelector = y),
+      (l.getAllByFieldsSelector = C),
+      (l.getAllCachedByFieldsSelector = b));
   },
   98,
 );

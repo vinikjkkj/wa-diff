@@ -28,7 +28,6 @@ __d(
         "FACEBOOK_SEARCH",
         "FACEBOOK_RHC",
         "MESSENGER_STORY",
-        "MESSENGER_INBOX",
         "SUGGESTED_VIDEO",
         "WHATSAPP_CHANNEL",
         "WHATSAPP_STATUS",

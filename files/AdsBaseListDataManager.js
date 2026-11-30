@@ -8,8 +8,9 @@ __d(
         var t;
         return (
           (t = e.call(this) || this),
-          t.__getMultiple &&
-            (t.loadFor = r("adsCoalesceLoads")(t.__loadMultiple)),
+          (t.$AdsBaseListDataManager$p_1 = t.__getMultiple
+            ? r("adsCoalesceLoads")(t.__loadMultiple)
+            : null),
           t
         );
       }
@@ -17,6 +18,11 @@ __d(
       var n = t.prototype;
       return (
         (n.loadFor = function (t) {
+          var e = this.$AdsBaseListDataManager$p_1;
+          if (e != null) {
+            e(t);
+            return;
+          }
           r("abstractMethod")("AdsBaseListDataManager", "loadFor");
         }),
         t

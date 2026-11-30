@@ -7,6 +7,7 @@ __d(
     "AdsLoadStateUtils_LEGACY",
     "AdsPageStore",
     "ApiPagePaths",
+    "CurrentBusinessUser",
     "getByPath",
   ],
   function (t, n, r, o, a, i, l) {
@@ -27,23 +28,18 @@ __d(
     function u(e) {
       return r("getByPath")(e, r("ApiPagePaths").IS_PUBLISHED, !1);
     }
-    function c(e, t, n) {
-      if (!t) return !0;
-      var o = r("getByPath")(e, r("ApiPagePaths").USERPERMISSIONS.DATA, []);
-      return !!(
-        o.some(function (e) {
-          return e.business && e.business.id === t;
-        }) ||
-        (n != null &&
-          n !== t &&
-          o.some(function (e) {
-            return e.business && e.business.id === n;
-          }))
-      );
+    function c(e, t) {
+      var n = r("getByPath")(e, r("ApiPagePaths").USERPERMISSIONS.DATA, []);
+      return n.some(function (e) {
+        return e.business && e.business.id === t;
+      });
     }
     function d(e, t, n) {
+      return !!(!t || c(e, t) || (n != null && n !== t && c(e, n)));
+    }
+    function m(e, t, n) {
       var o,
-        a = r("AdsAccountStore").getSelectedBusinessID(),
+        a = r("CurrentBusinessUser").business_id,
         i =
           (o = r("AdsAccountStore").getSelectedAccount()) == null ||
           (o = o.getValue()) == null ||
@@ -51,45 +47,57 @@ __d(
             ? void 0
             : o.id,
         l = r("AdsAccountStore").getSelectedAccountID(),
-        d = Array.from(e.values()).filter(function (e) {
+        m = Array.from(e.values()).filter(function (e) {
           return u(e);
         }).length,
-        p = Array.from(e.keys()),
-        _ = "none",
-        f = null;
+        _ = Array.from(e.keys()),
+        f = "none",
+        g = null;
       if (t) {
-        var g = s(t);
-        if (!g) return null;
-        if (u(g) && (n || c(g, a, i)))
+        var h = s(t);
+        if (!h) return null;
+        if (u(h) && (n || d(h, a, i)))
           return (
-            (_ = "candidate_accepted"),
-            (f = t),
-            m(l, a, f, t, _, d, p),
-            g
+            (f = "candidate_accepted"),
+            (g = t),
+            p(l, a, g, t, f, m, _),
+            h
           );
-        _ = "candidate_rejected";
+        f = "candidate_rejected";
       }
-      var h = [];
+      var y = [];
       e.forEach(function (e) {
-        u(e) && h.push(e);
+        u(e) && y.push(e);
       });
-      var y = h.find(function (e) {
-        return c(e, a, i);
-      });
-      if (y)
-        ((_ =
-          t != null
-            ? "fallback_business_context"
-            : "first_valid_business_context"),
-          (f = y == null ? void 0 : y.id));
-      else if (h[0]) {
-        var C;
-        ((_ = "fallback_first_published"),
-          (f = (C = h[0]) == null ? void 0 : C.id));
-      }
-      return (m(l, a, f, t, _, d, p), y != null ? y : h[0]);
+      var C =
+          i != null
+            ? y.find(function (e) {
+                return c(e, i);
+              })
+            : null,
+        b =
+          C != null
+            ? C
+            : y.find(function (e) {
+                return d(e, a, i);
+              }),
+        v = y.length === 1 ? y[0] : null;
+      return (
+        b
+          ? ((f =
+              t != null
+                ? "fallback_business_context"
+                : "first_valid_business_context"),
+            (g = b == null ? void 0 : b.id))
+          : v
+            ? ((f = "fallback_first_published"),
+              (g = v == null ? void 0 : v.id))
+            : (f = "no_eligible_page"),
+        p(l, a, g, t, f, m, _),
+        b != null ? b : v
+      );
     }
-    function m(e, t, n, o, a, i, l) {
+    function p(e, t, n, o, a, i, l) {
       r("AdsInterfacesLogger").log({
         eventName: "page_defaulting_result",
         data: {
@@ -106,7 +114,7 @@ __d(
         },
       });
     }
-    ((l.getPage = s), (l.findEligiblePage = d));
+    ((l.getPage = s), (l.findEligiblePage = m));
   },
   98,
 );

@@ -7,6 +7,7 @@ __d(
     "AdsCampaignLiveVideoAdsUtils",
     "AdsLinkClicksCampaignOptimizationPlugin",
     "AdsPromotedObjectTypes",
+    "IGLVALandingPageViewsGating",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -24,6 +25,10 @@ __d(
           getSupportedOptimizationGoals: function () {
             var e = [r("AdsAPIOptimizationGoals").LINK_CLICKS];
             return (
+              o(
+                "IGLVALandingPageViewsGating",
+              ).getIsLandingPageViewsIgLvaEnabled() &&
+                e.push(r("AdsAPIOptimizationGoals").LANDING_PAGE_VIEWS),
               o(
                 "AdsCampaignLiveVideoAdsUtils",
               ).getIsRepliesOptimizationIgLvaEnabled() &&

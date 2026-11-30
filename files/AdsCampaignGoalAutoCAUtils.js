@@ -11,9 +11,7 @@ __d(
       return e != null && d.includes(e);
     }
     function p(e) {
-      return s._(/*BTDS*/ '_j{"*":"{number} days","_1":"1 day"}', [
-        s._plural(e, "number"),
-      ]);
+      return s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
     function _(e) {
       return e == null ? !1 : e >= u && e <= c;
@@ -49,10 +47,7 @@ __d(
     }
     function b(e) {
       return r("fbs")
-        ._(
-          /*BTDS*/ '_j{"*":"Customers from your conversion data ({number} days)","_1":"Customers from your conversion data (1 day)"}',
-          [r("fbs")._plural(e, "number")],
-        )
+        ._(/*BTDS*/ "", [r("fbs")._plural(e, "number")])
         .toString();
     }
     ((l.AUTO_CA_DEFAULT_RETENTION_DAYS = e),

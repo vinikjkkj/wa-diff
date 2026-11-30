@@ -7,8 +7,10 @@ __d(
     "AdsError",
     "AdsErrorsCTAStrings",
     "UsabilityFlow63Utils",
+    "adsDraftClassifyActionablePublishError",
     "emptyObject",
     "getAdsErrorExtraData",
+    "qex",
   ],
   function (t, n, r, o, a, i, l, s, u) {
     "use strict";
@@ -26,14 +28,12 @@ __d(
       );
     }
     function c(t, n) {
-      var a;
+      var a, i;
       if ((n === void 0 && (n = {}), e(t)))
         return r("AdsError").createError(
           2446458,
           u._(function (e, t) {
-            return e._(
-              /*BTDS*/ "Ad is missing a Website URL: To publish your ad, go to Destination and add a Website URL.",
-            );
+            return e._(/*BTDS*/ "");
           }, {}),
           babelHelpers.extends({}, n, {
             cta: r("AdsErrorsCTAStrings").ADD_URL_CTA,
@@ -47,29 +47,65 @@ __d(
             opesMid: t.opes_mid,
           }),
         );
-      var i = Number(t.error_code),
-        l = t.error_description || t.error_message || "?",
-        s =
-          (a = o("getAdsErrorExtraData").getAdsErrorExtraData(i)) != null
+      var l = Number(t.error_code),
+        s = t.error_description || t.error_message || "?",
+        c = t.blame_field_spec == null ? null : [t.blame_field_spec],
+        d = r("adsDraftClassifyActionablePublishError")({
+          blameFieldSpecs: c,
+          code: l,
+        }),
+        m =
+          (d == null ? void 0 : d.cause) === "WEBSITE_URL"
+            ? [].concat(d.path)
+            : null,
+        p = m != null && r("qex")._("4966") === !0,
+        _ =
+          (d == null ? void 0 : d.cause) === "POST" &&
+          r("qex")._("4970") === !0,
+        f = _
+          ? {
+              cta: r("AdsErrorsCTAStrings").CHOOSE_ANOTHER_POST_CTA,
+              path: r("AdsAPIAdgroupPaths").CREATIVE.OBJECT_STORY_ID,
+            }
+          : (a = o("getAdsErrorExtraData").getAdsErrorExtraData(l)) != null
             ? a
             : r("emptyObject"),
-        c = babelHelpers.extends({}, n, s, {
-          path: t.blame_field_spec || s.path || null,
-          helpCenterID: t.help_center_id,
+        g =
+          t.help_center_id == null &&
+          f.helpCenterID != null &&
+          r("qex")._("3935") === !0,
+        h = babelHelpers.extends({}, n, f, {
+          path: t.blame_field_spec || f.path || null,
+          helpCenterID:
+            (i = t.help_center_id) != null ? i : g ? f.helpCenterID : null,
           isServerError: !0,
           wwwRequestID: t.www_request_id,
           errorPlacementType: t.error_placement,
           opesMid: t.opes_mid,
         });
-      return t.error_severity === "warning"
-        ? r("AdsError").createNotice(t.error_code, l.toString(), c)
-        : t.error_severity === "quiet"
-          ? r("AdsError").createError(
-              t.error_code,
-              l.toString(),
-              babelHelpers.extends({}, c, { level: r("AdsError").Level.QUIET }),
-            )
-          : r("AdsError").createError(t.error_code, l.toString(), c);
+      return p
+        ? r("AdsError").createError(
+            2501341,
+            u._(function (e, t) {
+              return e._(/*BTDS*/ "");
+            }, {}),
+            babelHelpers.extends({}, h, {
+              cta: r("AdsErrorsCTAStrings").ADD_URL_CTA,
+              level: r("AdsError").Level.WARN,
+              path: m,
+            }),
+          )
+        : t.error_severity === "warning"
+          ? r("AdsError").createNotice(t.error_code, s.toString(), h)
+          : t.error_severity === "quiet"
+            ? r("AdsError").createError(
+                t.error_code,
+                s.toString(),
+                babelHelpers.extends({}, h, {
+                  level: r("AdsError").Level.QUIET,
+                }),
+              )
+            : r("AdsError").createError(t.error_code, s.toString(), h);
     }
     l.default = c;
   },

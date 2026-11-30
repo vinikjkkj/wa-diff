@@ -2,30 +2,20 @@ __d(
   "adsMgmtViewportInfoSelector",
   [
     "AdsAccountStore",
-    "AdsInsightsTableViewStore",
-    "AdsObjectTypes",
+    "AdsInsightsTableViewSelectors",
     "AdsPEAdgroupVisibleIDsSelectors",
     "AdsPECampaignGroupVisibleIDsSelectors",
     "AdsPECampaignVisibleIDsSelectors",
     "adsCreateSelector",
-    "adsCreateStoreSelector",
     "adsMgmtIsStartYourDaySelectors",
+    "adsMgmtViewportInfoSelectorUtils",
     "adsMgmtViewportSelector",
-    "gkx",
-    "isFalsey",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = r("adsCreateStoreSelector")(
-        [r("AdsInsightsTableViewStore")],
-        function () {
-          return r("AdsInsightsTableViewStore").get();
-        },
-        { name: i.id + ".viewSelector" },
-      ),
-      s = r("adsCreateSelector")(
+    var e = r("adsCreateSelector")(
         [
-          e,
+          o("AdsInsightsTableViewSelectors").viewSelector,
           r("adsMgmtViewportSelector"),
           r("AdsPECampaignGroupVisibleIDsSelectors").visibleIDsSelector,
           r("AdsPECampaignVisibleIDsSelectors").visibleIDsSelector,
@@ -34,32 +24,21 @@ __d(
           o("adsMgmtIsStartYourDaySelectors")
             .adsMgmtIsStartYourDaySectionSelector,
         ],
-        function (t, n, o, a, i, l, s) {
-          if (r("gkx")("16210") && s) return null;
-          var e = null;
-          switch (t.objectType) {
-            case r("AdsObjectTypes").ACCOUNT:
-              if (r("isFalsey")(l)) return null;
-              e = [l];
-              break;
-            case r("AdsObjectTypes").CAMPAIGN_GROUP:
-              e = o;
-              break;
-            case r("AdsObjectTypes").CAMPAIGN:
-              e = a;
-              break;
-            case r("AdsObjectTypes").ADGROUP:
-              e = i;
-              break;
-          }
-          return e == null || e.length === 0
-            ? null
-            : { view: t, viewport: n, visibleIDs: e };
+        function (t, n, r, a, i, l, s) {
+          return o("adsMgmtViewportInfoSelectorUtils").adsMgmtViewportInfo(
+            t(),
+            n,
+            r,
+            a,
+            i,
+            l,
+            s,
+          );
         },
         { name: i.id + ".adsMgmtViewportInfoSelector" },
       ),
-      u = s;
-    l.default = u;
+      s = e;
+    l.default = s;
   },
   98,
 );

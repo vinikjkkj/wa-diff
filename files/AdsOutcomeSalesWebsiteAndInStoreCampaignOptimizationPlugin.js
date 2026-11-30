@@ -32,9 +32,8 @@ __d(
           },
           supportsCustomEventTypeField: function (t) {
             return (
-              r("gkx")("20768") &&
-              (t === r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS ||
-                t === r("AdsAPIOptimizationGoals").VALUE)
+              t === r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS ||
+              t === r("AdsAPIOptimizationGoals").VALUE
             );
           },
         },

@@ -84,6 +84,7 @@ __d(
             t,
             "adex_had_impression",
           ),
+          scope: n.basicFieldAccessorFactory(e, t, "scope"),
         },
       );
     }

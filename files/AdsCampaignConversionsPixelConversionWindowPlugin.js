@@ -5,7 +5,6 @@ __d(
     "AdsDefaultConversionWindowPlugin",
     "AdsDeliveryAttributionUtils",
     "AdsPromotedObjectTypes",
-    "adsEVCDefaultingExperimentUtils",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -29,11 +28,7 @@ __d(
             : 0;
         },
         getDefaultEngagedVideoViewWindowForRBA: function () {
-          return o("adsEVCDefaultingExperimentUtils").isEVCDefaultingEnabled()
-            ? 1
-            : r(
-                "AdsDefaultConversionWindowPlugin",
-              ).getDefaultEngagedVideoViewWindowForRBA();
+          return 1;
         },
       }),
       s = e;

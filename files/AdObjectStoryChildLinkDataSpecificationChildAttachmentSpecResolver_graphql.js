@@ -41,7 +41,7 @@ __d(
       return {
         argumentDefinitions: [],
         kind: "Fragment",
-        metadata: { vultureHash: "c6sizXwPX9hG08xPk8Xl8G6L9Ec=" },
+        metadata: null,
         name: "AdObjectStoryChildLinkDataSpecificationChildAttachmentSpecResolver",
         selections: [
           {

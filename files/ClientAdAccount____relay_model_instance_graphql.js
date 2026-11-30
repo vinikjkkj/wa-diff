@@ -27,7 +27,7 @@ __d(
             n("ClientAdAccount__id.graphql"),
             n("ClientAdAccount-resolvers").ClientAdAccount,
             "id",
-            !0,
+            !1,
           ),
           path: "__relay_model_instance",
         },

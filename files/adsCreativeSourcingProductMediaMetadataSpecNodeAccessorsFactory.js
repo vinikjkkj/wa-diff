@@ -1,6 +1,9 @@
 __d(
   "adsCreativeSourcingProductMediaMetadataSpecNodeAccessorsFactory",
-  ["AdsAdObjectsAccessorUtils"],
+  [
+    "AdsAdObjectsAccessorUtils",
+    "adsCreativeImageTemplateSpecNodeAccessorsFactory",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e, t) {
@@ -20,6 +23,15 @@ __d(
             e,
             t,
             "image_template_id",
+          ),
+          image_template_spec: r(
+            "adsCreativeImageTemplateSpecNodeAccessorsFactory",
+          )(
+            function (t) {
+              var n;
+              return (n = e(t)) == null ? void 0 : n.image_template_spec;
+            },
+            [].concat(t, ["image_template_spec"]),
           ),
           description: n.basicFieldAccessorFactory(e, t, "description"),
           prioritize_video: n.basicFieldAccessorFactory(

@@ -1,10 +1,10 @@
 __d(
   "AppAndWebLPVUtils",
-  ["gkx", "qex"],
+  ["qex"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e() {
-      return r("gkx")("9701") || s();
+      return s();
     }
     function s() {
       var e;

@@ -43,25 +43,11 @@ __d(
         function (t, n, r, o) {
           return s(o, t, n, r);
         },
-        { name: i.id + ".adsMgmtSelectedAncestorIDsSelector" },
-      ),
-      c = r("adsCreateSelector")(
-        [
-          o("adsMgmtCampaignGroupSelectedIdsSelector")
-            .adsMgmtCampaignGroupSelectedIdsSelector,
-          o("adsMgmtCampaignSelectedIdsSelector")
-            .adsMgmtCampaignSelectedIdsSelector,
-          o("adsMgmtAdgroupSelectedIdsSelector")
-            .adsMgmtAdgroupSelectedIdsSelector,
-          e,
-        ],
-        function (t, n, r, o) {
-          return s(o, t, n, r);
-        },
         { name: i.id + ".adsMgmtRelevantSelectionsMapSelector" },
-      );
-    ((l.adsMgmtSelectedAncestorIDsSelector = u),
-      (l.adsMgmtRelevantSelectionsMapSelector = c));
+      ),
+      c = u;
+    ((l.adsMgmtRelevantSelectionsMapSelector = u),
+      (l.adsMgmtSelectedAncestorIDsSelector = c));
   },
   98,
 );

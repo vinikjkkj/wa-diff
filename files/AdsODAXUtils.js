@@ -163,10 +163,13 @@ __d(
         ? e
         : n === r("AdsAPIOptimizationGoals").CONVERSATIONS
           ? r("AdsAPIObjectives").MESSAGES
-          : n === r("AdsAPIOptimizationGoals").THRUPLAY
-            ? r("AdsAPIObjectives").VIDEO_VIEWS
-            : (n === r("AdsAPIOptimizationGoals").MESSAGING_PURCHASE_CONVERSION,
-              r("AdsAPIObjectives").CONVERSIONS);
+          : n === r("AdsAPIOptimizationGoals").POST_ENGAGEMENT
+            ? r("AdsAPIObjectives").POST_ENGAGEMENT
+            : n === r("AdsAPIOptimizationGoals").THRUPLAY
+              ? r("AdsAPIObjectives").VIDEO_VIEWS
+              : (n ===
+                  r("AdsAPIOptimizationGoals").MESSAGING_PURCHASE_CONVERSION,
+                r("AdsAPIObjectives").CONVERSIONS);
     }
     function T(e, t, n) {
       return t === r("AdsPromotedObjectTypes").PLACE_PAGE_SET_ID &&

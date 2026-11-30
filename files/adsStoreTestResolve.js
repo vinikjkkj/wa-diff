@@ -1,10 +1,15 @@
 __d(
   "adsStoreTestResolve",
-  ["AdsLoadState_LEGACY", "LoadObject", "adsStoreTestResolveAll"],
+  [
+    "AdsLoadState_LEGACY",
+    "LoadObject",
+    "adsStoreTestResolveAll",
+    "observeRuntimeType",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e, t) {
-      if (e)
+      if ((r("observeRuntimeType")(e, "adsStoreTestResolve.thing"), e))
         if (e.loadState) {
           if (e.loadState === r("AdsLoadState_LEGACY").LOADED) return !0;
         } else {

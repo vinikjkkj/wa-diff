@@ -4,16 +4,22 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e, t) {
+      var n;
       return babelHelpers.extends(
         {},
-        o("AdsAdObjectsAccessorUtils").baseFieldAccessorFactory(e, t),
+        (n = o("AdsAdObjectsAccessorUtils")).baseFieldAccessorFactory(e, t),
         {
-          ai_relevancy_ent_id: o(
-            "AdsAdObjectsAccessorUtils",
-          ).basicFieldAccessorFactory(e, t, "ai_relevancy_ent_id"),
-          extension_specs: o(
-            "AdsAdObjectsAccessorUtils",
-          ).basicFieldAccessorFactory(e, t, "extension_specs"),
+          ai_relevancy_ent_id: n.basicFieldAccessorFactory(
+            e,
+            t,
+            "ai_relevancy_ent_id",
+          ),
+          extension_specs: n.basicFieldAccessorFactory(e, t, "extension_specs"),
+          se_ai_relevancy_ent_id: n.basicFieldAccessorFactory(
+            e,
+            t,
+            "se_ai_relevancy_ent_id",
+          ),
         },
       );
     }

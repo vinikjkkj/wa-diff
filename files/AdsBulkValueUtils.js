@@ -21,13 +21,23 @@ __d(
     "use strict";
     var e,
       u = [],
-      c = new (r("ImmutableObject"))(),
-      d = "MIXED";
-    function m(e) {
-      var t = e.filter(M);
+      c = (function (e) {
+        function t() {
+          return e.apply(this, arguments) || this;
+        }
+        return (babelHelpers.inheritsLoose(t, e), t);
+      })(r("ImmutableObject")),
+      d = new c(),
+      m = d;
+    function p(e) {
+      return e instanceof c;
+    }
+    var _ = "MIXED";
+    function f(e) {
+      var t = e.filter(O);
       t.length === 0 || t.length === e.length || s(0, 3999);
     }
-    function p(e) {
+    function g(e) {
       var t = e.filter(function (e) {
           return e instanceof r("AdsMixedValue");
         }),
@@ -36,7 +46,7 @@ __d(
         e.getValues().length === n || s(0, 4e3);
       });
     }
-    function _(e, t) {
+    function h(e, t) {
       for (
         var n = [],
           r = t.reduce(function (e, t) {
@@ -56,22 +66,25 @@ __d(
         a++
       )
         o(a);
-      return R(n);
+      return I(n);
     }
-    function f(e, t) {
-      return R(e.getValues().map(t));
+    function y(e, t) {
+      return I(e.getValues().map(t));
     }
-    function g(e) {
+    function C(e) {
+      return b(e);
+    }
+    function b(e) {
       if (e instanceof r("AdsUniformValue")) return e.getValue();
-      if (e instanceof r("AdsMixedValue")) return c;
+      if (e instanceof r("AdsMixedValue")) return d;
       var t = new Error("Unknown value type");
       throw (t.stack, t);
     }
-    function h(e, t) {
+    function v(e, t) {
       if (!(e instanceof r("AdsEmptyValue")))
         return e instanceof r("AdsUniformValue") ? e.getValue() : t;
     }
-    function y(t, n, o) {
+    function S(t, n, o) {
       if (!(t == null || t.length === 0)) {
         var a = n(t[0]);
         for (var i of t.slice(1))
@@ -79,32 +92,32 @@ __d(
         return a;
       }
     }
-    function C(e, t) {
+    function R(e, t) {
       if (e instanceof r("AdsEmptyValue")) return t;
       if (e instanceof r("AdsUniformValue")) {
         var n;
         return (n = e.getValue()) != null ? n : t;
       } else return t;
     }
-    function b(t, n, o) {
+    function L(t, n, o) {
       if (t == null || t.length === 0) return o;
       var a = n(t[0]);
       for (var i of t.slice(1))
         if (!(e || (e = r("areEqual")))(a, n(i))) return o;
       return a != null ? a : o;
     }
-    function v(e, t) {
+    function E(e, t) {
       if (e instanceof r("AdsMixedValue")) {
         var n = e.getValues(),
           o = n[0];
         for (var a of n) if (!r("deepCompare")(o, a)) return t;
         return o;
       }
-      return C(e, t);
+      return R(e, t);
     }
-    function S(t, n, o) {
+    function k(t, n, o) {
       if (!t) return o;
-      var a = E(t, n);
+      var a = D(t, n);
       if (a.length <= 1) return a[0];
       var i = a[0];
       return a.every(function (t) {
@@ -113,7 +126,7 @@ __d(
         ? i
         : o;
     }
-    function R(e, t) {
+    function I(e, t) {
       t === void 0 && (t = r("AdsEmptyUniformMixedBulkValueTypes"));
       for (var n of t.getTypes()) {
         var o = n.create(e);
@@ -121,26 +134,26 @@ __d(
       }
       s(0, 4001);
     }
-    function L(e, t) {
-      var n = r("curry")(P, t),
-        o = D(e, n);
+    function T(e, t) {
+      var n = r("curry")(A, t),
+        o = N(e, n);
       return o;
     }
-    function E(e, t) {
+    function D(e, t) {
       for (var n = [], o = 0; o < t; ) {
         var a = {},
-          i = r("curry")(N, a, o);
-        (D(e, i), (n[o] = a), o++);
+          i = r("curry")(F, a, o);
+        (N(e, i), (n[o] = a), o++);
       }
       return n;
     }
-    function k(e) {
-      return !e.id && !q(e)
+    function x(e) {
+      return !e.id && !G(e)
         ? []
-        : (X(e.id) || s(0, 4002), E(e, e.id.getValues().length));
+        : (ee(e.id) || s(0, 4002), D(e, e.id.getValues().length));
     }
-    function I(e) {
-      var t = k(e),
+    function $(e) {
+      var t = x(e),
         n = {};
       return (
         t.forEach(function (e) {
@@ -149,7 +162,7 @@ __d(
         n
       );
     }
-    function T(e, t) {
+    function P(e, t) {
       var n = [];
       return (
         t.filter(Boolean).forEach(function (e) {
@@ -157,20 +170,20 @@ __d(
             n[t] = n[t] || e;
           });
         }),
-        R(n, e)
+        I(n, e)
       );
     }
-    function D(e, t) {
-      return x(e, t, {}, []);
+    function N(e, t) {
+      return M(e, t, {}, []);
     }
-    function x(e, t, n, o) {
+    function M(e, t, n, o) {
       if (
-        ($(e) || s(0, 4003, o.join(".")),
-        e instanceof r("AdsBulkValueTypes") || X(e))
+        (w(e) || s(0, 4003, o.join(".")),
+        e instanceof r("AdsBulkValueTypes") || ee(e))
       )
         return t(e, o);
       for (var a in e)
-        e[a] !== void 0 && (o.push(a), (n[a] = x(e[a], t, {}, o)), o.pop());
+        e[a] !== void 0 && (o.push(a), (n[a] = M(e[a], t, {}, o)), o.pop());
       return (
         o.length > 5 &&
           r("FBLogger")("bulk_value").info(
@@ -179,10 +192,10 @@ __d(
         n
       );
     }
-    function $(e) {
+    function w(e) {
       return !(!e || typeof e != "object" || Array.isArray(e));
     }
-    function P(e, t, n) {
+    function A(e, t, n) {
       var o = [],
         a = !1;
       e.forEach(function (e) {
@@ -200,46 +213,46 @@ __d(
         i
       );
     }
-    function N(e, t, n, o) {
+    function F(e, t, n, o) {
       var a = n.getValueForIndex(t);
       a !== void 0 && r("setByPath")(e, o, n.getValueForIndex(t));
     }
-    function M(e) {
+    function O(e) {
       return e == null || e instanceof r("AdsEmptyValue");
     }
-    function w(e, t) {
+    function B(e, t) {
       if (e === t) return !0;
-      var n = M(e),
-        o = M(t);
+      var n = O(e),
+        o = O(t);
       if (n || o) return n && o;
-      var a = X(e) ? e.getValues() : u,
-        i = X(t) ? t.getValues() : u;
+      var a = ee(e) ? e.getValues() : u,
+        i = ee(t) ? t.getValues() : u;
       return a.length !== i.length
         ? !1
         : !i.some(function (e, t) {
             return !r("areSpecsEqual")(e, a[t]);
           });
     }
-    function A(t, n, o) {
+    function W(t, n, o) {
       if (t === n) return !0;
-      var a = M(t),
-        i = M(n);
+      var a = O(t),
+        i = O(n);
       if (a || i) return a && i;
-      if (!B(t) || !B(n)) return (e || (e = r("areEqual")))(t, n);
+      if (!V(t) || !V(n)) return (e || (e = r("areEqual")))(t, n);
       var l = Object.keys(t).concat(Object.keys(n)),
         s = new Set(l);
       return Array.from(s).every(function (e) {
         if (o && o[e]) return !0;
         var r = t[e],
           a = n[e];
-        if (X(r) || X(a)) {
-          if (!w(r, a)) return !1;
-        } else if (!A(r, a)) return !1;
+        if (ee(r) || ee(a)) {
+          if (!B(r, a)) return !1;
+        } else if (!W(r, a)) return !1;
         return !0;
       });
     }
-    function F(e, t, n) {
-      if (M(e) || M(t)) return e;
+    function q(e, t, n) {
+      if (O(e) || O(t)) return e;
       var r = Object.keys(e).concat(Object.keys(t)),
         o = new Set(r),
         a = {};
@@ -248,14 +261,14 @@ __d(
           if (!(n && n[r])) {
             var o = t[r],
               i = e[r];
-            X(o) || X(i) ? w(o, i) || (a[r] = i) : A(o, i) || (a[r] = i);
+            ee(o) || ee(i) ? B(o, i) || (a[r] = i) : W(o, i) || (a[r] = i);
           }
         }),
         e.id && (a.id = e.id),
         a
       );
     }
-    function O(e, t) {
+    function U(e, t) {
       var n = e,
         o = t;
       if (
@@ -271,55 +284,55 @@ __d(
         Array.from(a).forEach(function (e) {
           var t = o[e],
             r = n[e];
-          if (X(t) || X(r)) w(t, r) || (i[e] = { new: r, old: t });
-          else if (B(t) || B(r)) {
-            var a = O(r, t);
-            a && !W(a) && (i[e] = a);
+          if (ee(t) || ee(r)) B(t, r) || (i[e] = { new: r, old: t });
+          else if (V(t) || V(r)) {
+            var a = U(r, t);
+            a && !H(a) && (i[e] = a);
           }
         }),
         n.id && (i.id = n.id),
         i
       );
     }
-    function B(e) {
+    function V(e) {
       return Object.prototype.toString.call(e) === "[object Object]";
     }
-    function W(e) {
+    function H(e) {
       for (var t in e) return !1;
       return !0;
     }
-    function q(e) {
+    function G(e) {
       var t, n;
       for (t in e)
         if (((n = e[t]), !(n === void 0 || n instanceof r("AdsEmptyValue")))) {
-          if (X(n)) return !0;
-          if (B(n) && n != null && typeof n == "object") {
-            if (q(n)) return !0;
+          if (ee(n)) return !0;
+          if (V(n) && n != null && typeof n == "object") {
+            if (G(n)) return !0;
             continue;
           }
           s(0, 11824, n);
         }
       return !1;
     }
-    function U(e) {
+    function z(e) {
       var t, n;
       for (t in e)
         if (((n = e[t]), n !== void 0)) {
-          if (X(n)) return !0;
-          if (B(n) && n != null && typeof n == "object") {
-            if (U(n)) return !0;
+          if (ee(n)) return !0;
+          if (V(n) && n != null && typeof n == "object") {
+            if (z(n)) return !0;
             continue;
           }
           s(0, 11824, n);
         }
       return !1;
     }
-    function V(e, t) {
+    function j(e, t) {
       var n = new (r("StrSet"))(e.getValues()),
         o = new (r("StrSet"))(t.getValues());
       return n.equals(o);
     }
-    function H(e, t) {
+    function K(e, t) {
       var n;
       return (
         t.length
@@ -331,30 +344,25 @@ __d(
           : (n = function () {
               return !1;
             }),
-        D(e, n)
+        N(e, n)
       );
     }
-    function G(e) {
-      return X(e) ? e : new (r("AdsUniformValue"))(e);
+    function Q(e) {
+      return ee(e) ? e : new (r("AdsUniformValue"))(e);
     }
-    function z(e, t) {
+    function X(e, t) {
       Object.keys(e).forEach(function (n) {
         var r = e[n];
-        X(r)
-          ? t(r)
-          : Object.prototype.toString.call(r) === "[object Object]" &&
-            r != null &&
-            typeof r == "object" &&
-            z(r, t);
+        ee(r) ? t(r) : V(r) && r != null && typeof r == "object" && X(r, t);
       });
     }
-    function j(e) {
+    function Y(e) {
       var t = {},
         n = [],
         o = function (a) {
-          X(a)
-            ? M(a) || r("setByPath")(t, n, a)
-            : B(a) &&
+          ee(a)
+            ? O(a) || r("setByPath")(t, n, a)
+            : V(a) &&
               a != null &&
               typeof a == "object" &&
               Object.keys(a).forEach(function (e) {
@@ -363,73 +371,76 @@ __d(
         };
       return (o(e), new (r("ImmutableObject"))(t));
     }
-    function K(e) {
+    function J(e) {
       function t(t) {
-        return R(t, e || r("AdsEmptyUniformMixedBulkValueTypes"));
+        return I(t, e || r("AdsEmptyUniformMixedBulkValueTypes"));
       }
       return t;
     }
-    function Q(e) {
+    function Z(e) {
       return function (t) {
-        return L(e, t);
+        return T(e, t);
       };
     }
-    function X(e) {
+    function ee(e) {
       return (
         e instanceof r("AdsMixedValue") ||
         e instanceof r("AdsUniformValue") ||
         e instanceof r("AdsEmptyValue")
       );
     }
-    function Y(e) {
+    function te(e) {
       return e instanceof r("AdsMixedValue");
     }
-    function J(e) {
+    function ne(e) {
       return e instanceof r("AdsUniformValue");
     }
-    function Z(e) {
+    function re(e) {
       return e instanceof r("AdsEmptyValue");
     }
-    function ee(e) {
-      return Z(e) || (J(e) && (e.getValue() == null || e.getValue() === ""));
+    function oe(e) {
+      return re(e) || (ne(e) && (e.getValue() == null || e.getValue() === ""));
     }
-    ((l.MIXED_VALUE = c),
-      (l.MIXED = d),
-      (l.assertAllOrNothingNull = m),
-      (l.assertAllSameLength = p),
-      (l.parallelIterator = _),
-      (l.mapBulkValue = f),
-      (l.getValueOrMixed_DEPRECATED = g),
-      (l.getUniformValue = h),
-      (l.getUniformValueFrom = y),
-      (l.getUniformValueOrDefault = C),
-      (l.getUniformValueOrDefaultFrom = b),
-      (l.getUniformValueForObject = v),
-      (l.getUniformValueDeep = S),
-      (l.aggregate = R),
-      (l.aggregateDeep = L),
-      (l.deaggregateDeep = E),
-      (l.deaggregateDeepByID = k),
-      (l.deaggregateDeepByIDToMap = I),
-      (l.mergeBulkValues = T),
-      (l.isNullValue = M),
-      (l.areValuesEqual = w),
-      (l.areObjectsEqual = A),
-      (l.getObjectDiff = F),
-      (l.getObjectDeepChanges = O),
-      (l.hasBulkValue = U),
-      (l.areBulkValuesEqual = V),
-      (l.hasValueDeep = H),
-      (l.wrapValue = G),
-      (l.traverseSpec = z),
-      (l.cleanBulkSpec = j),
-      (l.createAggregator = K),
-      (l.createDeepAggregator = Q),
-      (l.isBulkValue = X),
-      (l.isMixedValue = Y),
-      (l.isUniformValue = J),
-      (l.isEmptyValue = Z),
-      (l.isEmptyBulkString = ee));
+    ((l.TYPED_MIXED_VALUE = d),
+      (l.MIXED_VALUE = m),
+      (l.isMixedValueMarker = p),
+      (l.MIXED = _),
+      (l.assertAllOrNothingNull = f),
+      (l.assertAllSameLength = g),
+      (l.parallelIterator = h),
+      (l.mapBulkValue = y),
+      (l.getValueOrMixed_DEPRECATED = C),
+      (l.getValueOrMixed = b),
+      (l.getUniformValue = v),
+      (l.getUniformValueFrom = S),
+      (l.getUniformValueOrDefault = R),
+      (l.getUniformValueOrDefaultFrom = L),
+      (l.getUniformValueForObject = E),
+      (l.getUniformValueDeep = k),
+      (l.aggregate = I),
+      (l.aggregateDeep = T),
+      (l.deaggregateDeep = D),
+      (l.deaggregateDeepByID = x),
+      (l.deaggregateDeepByIDToMap = $),
+      (l.mergeBulkValues = P),
+      (l.isNullValue = O),
+      (l.areValuesEqual = B),
+      (l.areObjectsEqual = W),
+      (l.getObjectDiff = q),
+      (l.getObjectDeepChanges = U),
+      (l.hasBulkValue = z),
+      (l.areBulkValuesEqual = j),
+      (l.hasValueDeep = K),
+      (l.wrapValue = Q),
+      (l.traverseSpec = X),
+      (l.cleanBulkSpec = Y),
+      (l.createAggregator = J),
+      (l.createDeepAggregator = Z),
+      (l.isBulkValue = ee),
+      (l.isMixedValue = te),
+      (l.isUniformValue = ne),
+      (l.isEmptyValue = re),
+      (l.isEmptyBulkString = oe));
   },
   98,
 );

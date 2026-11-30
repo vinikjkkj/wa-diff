@@ -1,6 +1,11 @@
 __d(
   "AdsFrequencyControlCompatibilityUtils",
-  ["AdsAPIObjectives", "AdsAPIOptimizationGoals", "AdsODAXUtils"],
+  [
+    "AdsAPIObjectives",
+    "AdsAPIOptimizationGoals",
+    "AdsODAXUtils",
+    "AdsPromotedObjectTypes",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e, t, n) {
@@ -25,7 +30,8 @@ __d(
                 r("AdsAPIOptimizationGoals")
                   .TWO_SECOND_CONTINUOUS_VIDEO_VIEWS ||
               t === r("AdsAPIOptimizationGoals").SIX_SECOND_VIDEO_VIEWS) &&
-            a
+            a &&
+            n !== r("AdsPromotedObjectTypes").LIVE_VIDEO
           );
       }
       return !1;

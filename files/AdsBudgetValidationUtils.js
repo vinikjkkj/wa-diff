@@ -9,14 +9,14 @@ __d(
     "AdsCTXCampaignBudgetValidationUtils",
     "AdsCampaignBudgetConstants.experimental",
     "AdsCampaignDerivedUtils",
-    "AdsDPEMinBudgetExperiment2025H1SitevarConfig",
+    "AdsDPEMinBudgetExperiment2026H1ExpansionSitevarConfig",
+    "AdsMinBudgetExperimentCohort",
     "ClickToMessageCTDFeatureGating",
+    "Currency",
     "DateTime",
     "TypeCoercionUtils",
     "adsCampaignConvertUSDBudgetToCurrency",
-    "gkx",
     "isTruthy",
-    "qex",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
@@ -70,41 +70,45 @@ __d(
       var p = o("AdsCampaignDerivedUtils").getRemainingCampaignDurationInDays(
           a,
         ),
-        h = r.min_daily_budget,
-        y = f(r, n, s, u),
+        f = r.min_daily_budget,
+        y = g(r, n, s, u),
         C = y.isControlGroup,
-        b = y.isEligibleForLargeBusinessQE,
-        v = y.minBudgetExperimental,
-        S = y.shouldMaybeExposeQE;
-      v != null && !C && (h = v);
-      var R = o(
-        "AdsCTXCampaignBudgetValidationUtils",
-      ).getCTXCampaignDailyMinimumBudget(r, a);
-      R != null &&
-        o("ClickToMessageCTDFeatureGating").enableCTXMinBudgetAMQE(!0) &&
-        (h = R);
+        b = y.minBudgetExperimental,
+        v = y.shouldMaybeExposeQE,
+        S = b != null && !C;
+      if (b != null && !C) f = b;
+      else {
+        var R = o(
+          "AdsCTXCampaignBudgetValidationUtils",
+        ).getCTXCampaignDailyMinimumBudget(r, a);
+        R != null &&
+          o("ClickToMessageCTDFeatureGating").enableCTXMinBudgetAMQE(!0) &&
+          (f = R);
+      }
       var L = r.currency,
         E = a.bid_amount || 0,
         k = m(e, a.billing_event, l),
         I = E * k,
-        T = _(e, t, L, a.billing_event, h);
+        T = _(e, t, L, a.billing_event, f);
       I < T && (I = T);
-      var D = !h || h < I;
+      var D = !f || f < I;
       if (i === "lifetime" && p)
         if (D) {
-          var x = g(c);
+          var x = h(c);
           return {
             minBudget: I * p + x,
             minBudgetExperimental: null,
             shouldMaybeExposeQE: !1,
-            isEligibleForLargeBusinessQE: !1,
+            isMinBudgetExperimentTreatment: S,
+            durationInDays: p,
           };
         } else
           return {
-            minBudget: h * p + (d ? g(c) : 0),
-            minBudgetExperimental: v != null ? v * p : null,
-            shouldMaybeExposeQE: S,
-            isEligibleForLargeBusinessQE: b,
+            minBudget: f * p + (d ? h(c) : 0),
+            minBudgetExperimental: b != null ? b * p : null,
+            shouldMaybeExposeQE: v,
+            isMinBudgetExperimentTreatment: S,
+            durationInDays: p,
           };
       else
         return D
@@ -112,13 +116,15 @@ __d(
               minBudget: I,
               minBudgetExperimental: null,
               shouldMaybeExposeQE: !1,
-              isEligibleForLargeBusinessQE: !1,
+              isMinBudgetExperimentTreatment: S,
+              durationInDays: 0,
             }
           : {
-              minBudget: h,
-              minBudgetExperimental: v,
-              shouldMaybeExposeQE: S,
-              isEligibleForLargeBusinessQE: b,
+              minBudget: f,
+              minBudgetExperimental: b,
+              shouldMaybeExposeQE: v,
+              isMinBudgetExperimentTreatment: S,
+              durationInDays: 0,
             };
     }
     function m(e, t, n) {
@@ -155,75 +161,62 @@ __d(
           : r("AdsCampaignBudgetConstants.experimental").LOOSE_MULTIPLIER;
       return u * l;
     }
-    function f(e, t, n, o) {
-      var a,
-        i,
-        l = r("AdsDPEMinBudgetExperiment2025H1SitevarConfig"),
+    function f(e, t) {
+      var n = e.account_currency_ratio_to_usd;
+      if (n == null || n <= 0)
+        return r("adsCampaignConvertUSDBudgetToCurrency")(e.currency, t);
+      var a =
+        o("Currency").getOffset("USD") / o("Currency").getOffset(e.currency);
+      return Math.ceil(t * (n / a));
+    }
+    function g(e, t, n, a) {
+      var i,
+        l = r("AdsDPEMinBudgetExperiment2026H1ExpansionSitevarConfig"),
         s = {
           minBudgetExperimental: null,
           shouldMaybeExposeQE: !1,
           isControlGroup: !1,
-          isEligibleForLargeBusinessQE: !1,
         },
-        u = e.tax_country,
-        c = e.currency;
+        u = e.tax_country;
       if (u == null || u === "") return s;
-      if (n && o != null) {
-        var d = e.timezone_id,
-          m = r("DateTime").fromISOString(o, d).getUnixTimestampSeconds();
-        if (m < l.midflight_edit_allowance_time) return s;
+      if (n && a != null) {
+        var c,
+          d = e.timezone_id,
+          m = r("DateTime").fromISOString(a, d).getUnixTimestampSeconds();
+        if (m < ((c = l.midflight_edit_allowance_time) != null ? c : 0))
+          return s;
       }
-      var p = l.country_enabled[u] === !0 && l.country_to_currency_map[u] === c;
-      if (!p) return s;
-      var _ =
+      var p = ((i = l.country_enabled) == null ? void 0 : i[u]) === !0,
+        _ = l.country_to_min_budget_thresholds_by_cpm[u],
+        g = p && _ != null;
+      if (!g) return s;
+      var h =
           t === r("AdsAPIObjectives").OUTCOME_LEADS ||
           t === r("AdsAPIObjectives").OUTCOME_SALES,
-        f = r("gkx")("7070");
-      if (f) {
-        var g = r("gkx")("19941");
-        if (!g) return s;
-      }
-      var h = f
-          ? (a = r("qex")._("3577")) != null
-            ? a
-            : "control"
-          : (i = r("qex")._("3418")) != null
-            ? i
-            : "control",
-        y = l.country_to_min_budget_thresholds_by_cpm[u];
-      if (y == null) return s;
-      var C = _ ? y.high_cpm : y.default;
-      if (h === "control")
+        y = h ? _.high_cpm : _.default,
+        C = o("AdsMinBudgetExperimentCohort").getMinBudgetExperimentCohort(!1);
+      if (C === "control")
         return {
-          minBudgetExperimental: C.recommended,
-          shouldMaybeExposeQE: p,
-          isEligibleForLargeBusinessQE: f,
+          minBudgetExperimental: f(e, y.recommended),
+          shouldMaybeExposeQE: g,
           isControlGroup: !0,
         };
-      var b = null;
-      switch (h) {
-        case "conservative":
-          b = C.conservative;
-          break;
-        case "recommended":
-          b = C.recommended;
-          break;
-        case "aggressive":
-          b = C.aggressive;
-          break;
-        default:
-          b = null;
-          break;
-      }
+      var b = {
+          aggressive: y.aggressive,
+          conservative: y.conservative,
+          recommended: y.recommended,
+        },
+        v = C == null ? null : b[C];
+      if (v == null) return s;
+      var S = f(e, v);
       return {
-        minBudgetExperimental: b,
-        shouldMaybeExposeQE: p,
-        isEligibleForLargeBusinessQE: f,
-        isControlGroup: h === "control",
+        minBudgetExperimental: S,
+        shouldMaybeExposeQE: g,
+        isControlGroup: !1,
       };
     }
-    function g(e) {
-      return h({
+    function h(e) {
+      return y({
         budget_remaining: o("TypeCoercionUtils").coerceMaybeStringToNumber(
           e == null ? void 0 : e.budget_remaining,
         ),
@@ -231,7 +224,7 @@ __d(
         lifetime_spent: e == null ? void 0 : e.lifetime_spent,
       });
     }
-    function h(e) {
+    function y(e) {
       var t,
         n,
         r = (t = e == null ? void 0 : e.lifetime_budget) != null ? t : 0;
@@ -242,7 +235,7 @@ __d(
       var a = (n = e == null ? void 0 : e.budget_remaining) != null ? n : r;
       return r - a;
     }
-    function y(e, t) {
+    function C(e, t) {
       var n,
         r,
         o =
@@ -259,7 +252,7 @@ __d(
       (l.getMinimumBudget = u),
       (l.getMinimumBudgetByBudgetType = c),
       (l.getMinimumBudgetByBudgetTypeV2 = d),
-      (l.getCampaignOccupiedSpend = y));
+      (l.getCampaignOccupiedSpend = C));
   },
   98,
 );

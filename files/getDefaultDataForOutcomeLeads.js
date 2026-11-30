@@ -12,6 +12,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
+      o("SharedSmartDefaultVariables").setEligibleLeadsPhoneCallRollback(!1);
       var t = o("AdsLeadGenSmartDefaultUtils").getDefaultFromPfrSource();
       if (t != null) return t;
       var n = e.leads;
@@ -26,6 +27,12 @@ __d(
       if (i != null) return i;
       var l = n.find(function (e) {
         var t = e.source;
+        if (
+          t ===
+          o("AdsCallAdsPhoneCallRollbackUtils")
+            .CALL_ADS_CURRENT_ADVERTISER_SOURCE
+        )
+          return !1;
         if (t === "call_ads_source")
           return (
             o(
@@ -33,15 +40,17 @@ __d(
             ).logCTCSmartDefaultingSourceContainsCall(),
             !0
           );
-        if (t === "web_ads_source")
-          return r("qex")._("1731") && r("qex")._("1736");
+        if (t === "web_ads_source") return !1;
         if (t === "ctwa_leads_defaulting") {
           var n;
           return (n = r("qex")._("3452")) != null ? n : !1;
         }
         return !0;
       });
-      if ((l == null ? void 0 : l.source) === "call_ads_source") {
+      if (
+        (l == null ? void 0 : l.source) === "call_ads_source" &&
+        !o("AdsCallAdsPhoneCallRollbackUtils").isCurrentCallAdvertiser(n)
+      ) {
         o("SharedSmartDefaultVariables").setEligibleLeadsPhoneCallRollback(!0);
         var s = o(
           "AdsCallAdsPhoneCallRollbackUtils",

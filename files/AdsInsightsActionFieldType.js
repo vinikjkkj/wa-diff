@@ -60,6 +60,7 @@ __d(
       COST_PER_15_SEC_VIDEO_VIEW: "cost_per_15_sec_video_view",
       COST_PER_2_SEC_CONTINUOUS_VIDEO_VIEW:
         "cost_per_2_sec_continuous_video_view",
+      COST_PER_6_SEC_VIDEO_VIEW: "cost_per_6_sec_video_view",
       COST_PER_ACTION_TYPE: "cost_per_action_type",
       COST_PER_AD_CLICK: "cost_per_ad_click",
       COST_PER_COMPLETED_VIDEO_VIEW: "cost_per_completed_video_view",
@@ -77,7 +78,6 @@ __d(
       COST_PER_SUBMIT_APPLICATION: "cost_per_submit_application",
       COST_PER_SUBSCRIBE: "cost_per_subscribe",
       COST_PER_THRUPLAY: "cost_per_thruplay",
-      COST_PER_6_SEC_VIDEO_VIEW: "cost_per_6_sec_video_view",
       COST_PER_UNIQUE_ACTION_TYPE: "cost_per_unique_action_type",
       COST_PER_UNIQUE_OUTBOUND_CLICK: "cost_per_unique_outbound_click",
       CUSTOMIZE_PRODUCT_ACTIONS: "customize_product_actions",
@@ -87,6 +87,8 @@ __d(
       FIND_LOCATION_ACTIONS: "find_location_actions",
       FIND_LOCATION_VALUE: "find_location_value",
       MOBILE_APP_PURCHASE_ROAS: "mobile_app_purchase_roas",
+      ONSITE_CONVERSION_LEAD_SOURCE_BREAKDOWN:
+        "onsite_conversion_lead_source_breakdown",
       OUTBOUND_CLICKS: "outbound_clicks",
       OUTBOUND_CLICKS_CTR: "outbound_clicks_ctr",
       POST_CONVERSION_SIGNAL_RESULT: "post_conversion_signal_result",
@@ -146,6 +148,8 @@ __d(
       VIDEO_6_SEC_WATCHED_ACTIONS: "video_6_sec_watched_actions",
       VIDEO_HOOK_RATE: "video_hook_rate",
       VIDEO_HOLD_RATE: "video_hold_rate",
+      AVERAGE_AGGREGATED_VIEW_TIME: "average_aggregated_view_time",
+      AGGREGATED_PLAY_TIME_PER_REACH: "aggregated_play_time_per_reach",
       VIDEO_COMPLETED_VIEW_OR_15S_PASSED_ACTIONS:
         "video_completed_view_or_15s_passed_actions",
       CONDITIONAL_TIME_SPENT_MS_OVER_2S_ACTIONS:
@@ -182,6 +186,8 @@ __d(
         "instant_experience_element_impressions",
       INSTANT_EXPERIENCE_ELEMENT_REACH: "instant_experience_element_reach",
       CONVERSION_LEADS: "conversion_leads",
+      MMP_CREDITED_INSTALL: "mmp_credited_install",
+      COST_PER_MMP_CREDITED_INSTALL: "cost_per_mmp_credited_install",
       SOT_ACTIONS: "sot_actions",
       SOT_ACTION_VALUES: "sot_action_values",
       SOT_PURCHASE_ROAS: "sot_purchase_roas",

@@ -3,6 +3,7 @@ __d(
   [
     "Adgroup-ad_object_spec_tier1_v2-resolver",
     "gk_pe_product_pinning_enabled.relayprovider",
+    "gk_ads_instagram_user_v2_double_write.relayprovider",
     "relay-runtime",
   ],
   function (t, n, r, o, a, i) {
@@ -1899,46 +1900,64 @@ __d(
           name: "enroll_status",
           storageKey: null,
         },
-        At = [l, re, le, ue, se, ne, de, me],
-        Ft = {
+        At = {
+          alias: null,
+          args: null,
+          concreteType: "AdCreativeSourceActionMetadata",
+          kind: "LinkedField",
+          name: "action_metadata",
+          plural: !1,
+          selections: mt,
+          storageKey: null,
+        },
+        Ft = [wt, At],
+        Ot = [l, re, le, ue, se, ne, de, me],
+        Bt = {
           alias: null,
           args: null,
           concreteType: "CreativeMultiTextTitleSpec",
           kind: "LinkedField",
           name: "titles",
           plural: !0,
-          selections: At,
+          selections: Ot,
           storageKey: null,
         },
-        Ot = {
+        Wt = {
           alias: null,
           args: null,
           concreteType: "CreativeMultiTextBodySpec",
           kind: "LinkedField",
           name: "bodies",
           plural: !0,
-          selections: At,
+          selections: Ot,
           storageKey: null,
         },
-        Bt = [l],
-        Wt = {
+        qt = [l],
+        Ut = {
           alias: null,
           args: null,
           concreteType: "CreativeMultiTextDescriptionSpec",
           kind: "LinkedField",
           name: "descriptions",
           plural: !0,
-          selections: Bt,
+          selections: qt,
           storageKey: null,
         },
-        qt = {
+        Vt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "action_metadata",
           storageKey: null,
         },
-        Ut = {
+        Ht = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "variant_types",
+          storageKey: null,
+        },
+        Gt = {
           alias: null,
           args: null,
           concreteType: "MultiMediaTextCustomizationSpec",
@@ -1953,7 +1972,7 @@ __d(
               kind: "LinkedField",
               name: "titles",
               plural: !0,
-              selections: Bt,
+              selections: qt,
               storageKey: null,
             },
             {
@@ -1963,25 +1982,25 @@ __d(
               kind: "LinkedField",
               name: "bodies",
               plural: !0,
-              selections: Bt,
+              selections: qt,
               storageKey: null,
             },
-            Wt,
+            Ut,
           ],
           storageKey: null,
         },
-        Vt = [u, at],
-        Ht = {
+        zt = [u, at],
+        jt = {
           alias: null,
           args: null,
           concreteType: "MultiMediaDestinationCustomizationSpec",
           kind: "LinkedField",
           name: "destination_customizations",
           plural: !0,
-          selections: Vt,
+          selections: zt,
           storageKey: null,
         },
-        Gt = {
+        Kt = {
           alias: null,
           args: null,
           concreteType: "MultiMediaPlacementCustomizationSpec",
@@ -2006,28 +2025,35 @@ __d(
           ],
           storageKey: null,
         },
-        zt = {
+        Qt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "opt_in_status",
           storageKey: null,
         },
-        jt = {
+        Xt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "creation_source",
           storageKey: null,
         },
-        Kt = {
+        Yt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "retriever_sources",
           storageKey: null,
         },
-        Qt = {
+        Jt = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "adoption_entrypoint",
+          storageKey: null,
+        },
+        Zt = {
           alias: null,
           args: null,
           concreteType: "CreativeMediaOrganicSourceSpec",
@@ -2059,7 +2085,7 @@ __d(
           ],
           storageKey: null,
         },
-        Xt = {
+        en = {
           alias: null,
           args: null,
           concreteType: "AdsCreativeAudiencePairingPersona",
@@ -2079,228 +2105,217 @@ __d(
           ],
           storageKey: null,
         },
-        Yt = {
+        tn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "thumbnail_id",
           storageKey: null,
         },
-        Jt = {
-          alias: null,
-          args: null,
-          concreteType: "AdCreativeSourceActionMetadata",
-          kind: "LinkedField",
-          name: "action_metadata",
-          plural: !1,
-          selections: mt,
-          storageKey: null,
-        },
-        Zt = [wt, Jt],
-        en = {
+        nn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "scope",
           storageKey: null,
         },
-        tn = {
+        rn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "image_url",
           storageKey: null,
         },
-        nn = {
+        on = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "image_hash",
           storageKey: null,
         },
-        rn = {
+        an = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "description",
           storageKey: null,
         },
-        on = {
+        ln = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "background_color",
           storageKey: null,
         },
-        an = {
+        sn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "adex_had_data",
           storageKey: null,
         },
-        ln = {
+        un = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "adex_had_impression",
           storageKey: null,
         },
-        sn = {
+        cn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "feature_name",
           storageKey: null,
         },
-        un = {
+        dn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "is_checked",
           storageKey: null,
         },
-        cn = {
+        mn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "message",
           storageKey: null,
         },
-        dn = {
+        pn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "headline",
           storageKey: null,
         },
-        mn = {
+        _n = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "format_option",
           storageKey: null,
         },
-        pn = {
+        fn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "layer_type",
           storageKey: null,
         },
-        _n = {
+        gn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "blending_mode",
           storageKey: null,
         },
-        fn = {
+        hn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "auto_show_enroll_status",
           storageKey: null,
         },
-        gn = {
+        yn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "price",
           storageKey: null,
         },
-        hn = {
+        Cn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "low_price",
           storageKey: null,
         },
-        yn = {
+        bn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "high_price",
           storageKey: null,
         },
-        Cn = {
+        vn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "frame_auto_show_enroll_status",
           storageKey: null,
         },
-        bn = {
+        Sn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "frame_image_hash",
           storageKey: null,
         },
-        vn = {
+        Rn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "frame_source",
           storageKey: null,
         },
-        Sn = {
+        Ln = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "image_source",
           storageKey: null,
         },
-        Rn = {
+        En = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "opacity",
           storageKey: null,
         },
-        Ln = {
+        kn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "overlay_position",
           storageKey: null,
         },
-        En = {
+        In = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "overlay_shape",
           storageKey: null,
         },
-        kn = {
+        Tn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "scale",
           storageKey: null,
         },
-        In = {
+        Dn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "shape_color",
           storageKey: null,
         },
-        Tn = {
+        xn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "pad_image",
           storageKey: null,
         },
-        Dn = {
+        $n = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "crop_image",
           storageKey: null,
         },
-        xn = [
+        Pn = [
           {
             alias: null,
             args: null,
@@ -2308,32 +2323,39 @@ __d(
             kind: "LinkedField",
             name: "data_sources",
             plural: !0,
-            selections: [sn, wt, Jt],
+            selections: [cn, wt, At],
             storageKey: null,
           },
         ],
-        $n = {
+        Nn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "product_source",
           storageKey: null,
         },
-        Pn = {
+        Mn = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "product_decision",
+          storageKey: null,
+        },
+        wn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "status",
           storageKey: null,
         },
-        Nn = {
+        An = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "template_id",
           storageKey: null,
         },
-        Mn = {
+        Fn = {
           alias: null,
           args: null,
           concreteType: "XFBAdCreativeFeatureActionMetadataSpec",
@@ -2343,8 +2365,8 @@ __d(
           selections: mt,
           storageKey: null,
         },
-        wn = [wt, Mn],
-        An = [
+        On = [wt, Fn],
+        Bn = [
           {
             alias: null,
             args: null,
@@ -2352,18 +2374,18 @@ __d(
             kind: "LinkedField",
             name: "adapt",
             plural: !1,
-            selections: [Mn, wt],
+            selections: [Fn, wt],
             storageKey: null,
           },
         ],
-        Fn = {
+        Wn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "font_name",
           storageKey: null,
         },
-        On = [
+        qn = [
           {
             alias: null,
             args: null,
@@ -2372,7 +2394,7 @@ __d(
             storageKey: null,
           },
         ],
-        Bn = [
+        Un = [
           lt,
           {
             alias: null,
@@ -2383,15 +2405,15 @@ __d(
           },
           u,
         ],
-        Wn = {
+        Vn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "app_id",
           storageKey: null,
         },
-        qn = [
-          Wn,
+        Hn = [
+          Vn,
           {
             alias: null,
             args: null,
@@ -2400,7 +2422,7 @@ __d(
             storageKey: null,
           },
         ],
-        Un = [
+        Gn = [
           {
             alias: null,
             args: null,
@@ -2410,8 +2432,8 @@ __d(
           },
           u,
         ],
-        Vn = [Wn, lt, u],
-        Hn = {
+        zn = [Vn, lt, u],
+        jn = {
           alias: null,
           args: null,
           concreteType: "XFBDynamicAdCreativeAttacmentTemplateUrlSpec",
@@ -2427,7 +2449,7 @@ __d(
               kind: "LinkedField",
               name: "android",
               plural: !1,
-              selections: Bn,
+              selections: Un,
               storageKey: null,
             },
             {
@@ -2438,7 +2460,7 @@ __d(
               kind: "LinkedField",
               name: "config",
               plural: !1,
-              selections: qn,
+              selections: Hn,
               storageKey: null,
             },
             {
@@ -2478,7 +2500,7 @@ __d(
               kind: "LinkedField",
               name: "web",
               plural: !1,
-              selections: Un,
+              selections: Gn,
               storageKey: null,
             },
             {
@@ -2489,42 +2511,57 @@ __d(
               kind: "LinkedField",
               name: "windows_phone",
               plural: !1,
-              selections: Vn,
+              selections: zn,
               storageKey: null,
             },
           ],
-          storageKey: null,
-        },
-        Gn = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "categorization_criteria",
-          storageKey: null,
-        },
-        zn = [qt, wt],
-        jn = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "instagram_actor_id",
           storageKey: null,
         },
         Kn = {
           alias: null,
           args: null,
           kind: "ScalarField",
+          name: "categorization_criteria",
+          storageKey: null,
+        },
+        Qn = [Vt, wt],
+        Xn = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "instagram_actor_id",
+          storageKey: null,
+        },
+        Yn = {
+          condition:
+            "__relay_internal__pv__gk_ads_instagram_user_v2_double_writerelayprovider",
+          kind: "Condition",
+          passingValue: !0,
+          selections: [
+            {
+              alias: null,
+              args: null,
+              kind: "ScalarField",
+              name: "instagram_user_id",
+              storageKey: null,
+            },
+          ],
+        },
+        Jn = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
           name: "preconfigured_response",
           storageKey: null,
         },
-        Qn = {
+        Zn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "quick_reply_payload",
           storageKey: null,
         },
-        Xn = [
+        er = [
           {
             alias: null,
             args: null,
@@ -2541,62 +2578,62 @@ __d(
           },
           J,
         ],
-        Yn = {
+        tr = {
           alias: null,
           args: null,
           concreteType: "XFBMarketingMessageAppMetadataShape",
           kind: "LinkedField",
           name: "ios_app_metadata",
           plural: !1,
-          selections: Xn,
+          selections: er,
           storageKey: null,
         },
-        Jn = {
+        nr = {
           alias: null,
           args: null,
           concreteType: "XFBMarketingMessageAppMetadataShape",
           kind: "LinkedField",
           name: "android_app_metadata",
           plural: !1,
-          selections: Xn,
-          storageKey: null,
-        },
-        Zn = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "body",
-          storageKey: null,
-        },
-        er = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "additional_image_index",
-          storageKey: null,
-        },
-        tr = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "attachment_style",
-          storageKey: null,
-        },
-        nr = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "branded_content_sponsor_relationship",
+          selections: er,
           storageKey: null,
         },
         rr = {
           alias: null,
           args: null,
           kind: "ScalarField",
+          name: "body",
+          storageKey: null,
+        },
+        or = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "additional_image_index",
+          storageKey: null,
+        },
+        ar = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "attachment_style",
+          storageKey: null,
+        },
+        ir = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "branded_content_sponsor_relationship",
+          storageKey: null,
+        },
+        lr = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
           name: "picture",
           storageKey: null,
         },
-        or = [
+        sr = [
           {
             name: "child_attachment_spec",
             args: null,
@@ -2608,12 +2645,12 @@ __d(
                 Mt,
                 he,
                 It,
-                rn,
+                an,
                 qe,
-                nn,
+                on,
                 _e,
                 f,
-                rr,
+                lr,
                 {
                   alias: null,
                   args: null,
@@ -2621,7 +2658,7 @@ __d(
                   kind: "LinkedField",
                   name: "marketing_message_buttons",
                   plural: !0,
-                  selections: [Rt, pe, Kn, l, J, Wn, u, Qn, Yn, Jn],
+                  selections: [Rt, pe, Jn, l, J, Vn, u, Zn, tr, nr],
                   storageKey: null,
                 },
                 {
@@ -2631,7 +2668,7 @@ __d(
                   kind: "LinkedField",
                   name: "marketing_message_spec",
                   plural: !1,
-                  selections: [rn],
+                  selections: [an],
                   storageKey: null,
                 },
                 _t,
@@ -2673,8 +2710,8 @@ __d(
                   name: "template_video_spec",
                   plural: !1,
                   selections: [
-                    Gn,
-                    Nn,
+                    Kn,
+                    An,
                     {
                       alias: null,
                       args: null,
@@ -2698,7 +2735,7 @@ __d(
             isOutputType: !0,
           },
         ],
-        ar = {
+        ur = {
           alias: null,
           args: null,
           concreteType: "AdCreativeThumbnailInfo",
@@ -2708,21 +2745,21 @@ __d(
           selections: Be,
           storageKey: null,
         },
-        ir = {
+        cr = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "option",
           storageKey: null,
         },
-        lr = {
+        dr = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "template",
           storageKey: null,
         },
-        sr = {
+        mr = {
           alias: null,
           args: null,
           concreteType: "XFBApiAdCreativeCustomOverlayImageSpec",
@@ -2736,7 +2773,7 @@ __d(
               fragment: {
                 kind: "InlineFragment",
                 selections: [
-                  on,
+                  ln,
                   ft,
                   {
                     alias: null,
@@ -2745,7 +2782,7 @@ __d(
                     name: "font",
                     storageKey: null,
                   },
-                  ir,
+                  cr,
                   gt,
                   {
                     alias: null,
@@ -2754,7 +2791,7 @@ __d(
                     name: "render_with_icon",
                     storageKey: null,
                   },
-                  lr,
+                  dr,
                   Ye,
                 ],
                 type: "XFBApiAdCreativeCustomOverlayImageSpec",
@@ -2767,7 +2804,7 @@ __d(
           ],
           storageKey: null,
         },
-        ur = {
+        pr = {
           alias: null,
           args: null,
           concreteType: "AdCustomizationRuleSpecification",
@@ -2782,8 +2819,8 @@ __d(
                 kind: "InlineFragment",
                 selections: [
                   he,
-                  rn,
-                  nn,
+                  an,
+                  on,
                   _e,
                   {
                     alias: null,
@@ -2795,7 +2832,7 @@ __d(
                     selections: [de],
                     storageKey: null,
                   },
-                  cn,
+                  mn,
                   f,
                   Y,
                   {
@@ -2813,7 +2850,7 @@ __d(
                         kind: "LinkedField",
                         name: "android",
                         plural: !1,
-                        selections: Bn,
+                        selections: Un,
                         storageKey: null,
                       },
                       {
@@ -2823,7 +2860,7 @@ __d(
                         kind: "LinkedField",
                         name: "config",
                         plural: !1,
-                        selections: qn,
+                        selections: Hn,
                         storageKey: null,
                       },
                       {
@@ -2863,7 +2900,7 @@ __d(
                         kind: "LinkedField",
                         name: "web",
                         plural: !1,
-                        selections: Un,
+                        selections: Gn,
                         storageKey: null,
                       },
                       {
@@ -2873,7 +2910,7 @@ __d(
                         kind: "LinkedField",
                         name: "windows_phone",
                         plural: !1,
-                        selections: Vn,
+                        selections: zn,
                         storageKey: null,
                       },
                     ],
@@ -2892,7 +2929,7 @@ __d(
           ],
           storageKey: null,
         },
-        cr = {
+        _r = {
           alias: null,
           args: null,
           concreteType: "AdImageCropsPerDimensionSpec",
@@ -2902,21 +2939,21 @@ __d(
           selections: Oe,
           storageKey: null,
         },
-        dr = {
+        fr = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "offer_id",
           storageKey: null,
         },
-        mr = {
+        gr = {
           alias: "page_welcome_message",
           args: null,
           kind: "ScalarField",
           name: "page_welcome_message_string",
           storageKey: null,
         },
-        pr = {
+        hr = {
           alias: null,
           args: null,
           concreteType: "AdCreativePostClickConfigurationSpecification",
@@ -2940,28 +2977,28 @@ __d(
           ],
           storageKey: null,
         },
-        _r = {
+        yr = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "branded_content_shared_to_sponsor_status",
           storageKey: null,
         },
-        fr = {
+        Cr = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "threads_user_id",
           storageKey: null,
         },
-        gr = {
+        br = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "whats_app_business_asset_id",
           storageKey: null,
         },
-        hr = {
+        vr = {
           alias: null,
           args: null,
           kind: "ScalarField",
@@ -3035,6 +3072,11 @@ __d(
               defaultValue: null,
               kind: "LocalArgument",
               name: "__relay_internal__pv__gk_pe_product_pinning_enabledrelayprovider",
+            },
+            {
+              defaultValue: null,
+              kind: "LocalArgument",
+              name: "__relay_internal__pv__gk_ads_instagram_user_v2_double_writerelayprovider",
             },
           ],
           kind: "Operation",
@@ -3915,6 +3957,32 @@ __d(
                                                 alias: null,
                                                 args: null,
                                                 concreteType:
+                                                  "XFBAdCreativeAssetFeedInstantBookConfigurationSpecification",
+                                                kind: "LinkedField",
+                                                name: "instant_book_configuration",
+                                                plural: !1,
+                                                selections: [
+                                                  {
+                                                    alias: null,
+                                                    args: null,
+                                                    kind: "ScalarField",
+                                                    name: "booking_url",
+                                                    storageKey: null,
+                                                  },
+                                                  {
+                                                    alias: null,
+                                                    args: null,
+                                                    kind: "ScalarField",
+                                                    name: "is_enabled",
+                                                    storageKey: null,
+                                                  },
+                                                ],
+                                                storageKey: null,
+                                              },
+                                              {
+                                                alias: null,
+                                                args: null,
+                                                concreteType:
                                                   "XFBAdCreativeAssetFeedLeadGenConfigurationSpecification",
                                                 kind: "LinkedField",
                                                 name: "lead_gen_configuration",
@@ -3965,6 +4033,25 @@ __d(
                                                     args: null,
                                                     kind: "ScalarField",
                                                     name: "is_lead_capture_ai_agent_enabled",
+                                                    storageKey: null,
+                                                  },
+                                                ],
+                                                storageKey: null,
+                                              },
+                                              {
+                                                alias: null,
+                                                args: null,
+                                                concreteType:
+                                                  "XFBAdCreativeAssetFeedF2MDWebsiteEntryPointSpecification",
+                                                kind: "LinkedField",
+                                                name: "f2_md_website_entry_point",
+                                                plural: !1,
+                                                selections: [
+                                                  {
+                                                    alias: null,
+                                                    args: null,
+                                                    kind: "ScalarField",
+                                                    name: "is_l1_entry_point_enabled",
                                                     storageKey: null,
                                                   },
                                                 ],
@@ -4237,6 +4324,13 @@ __d(
                                                     args: null,
                                                     kind: "ScalarField",
                                                     name: "manual_coupon_codes",
+                                                    storageKey: null,
+                                                  },
+                                                  {
+                                                    alias: null,
+                                                    args: null,
+                                                    kind: "ScalarField",
+                                                    name: "manual_codeless_offer_ids",
                                                     storageKey: null,
                                                   },
                                                   {
@@ -4826,14 +4920,61 @@ __d(
                                     {
                                       alias: null,
                                       args: null,
+                                      concreteType:
+                                        "AdCreativeMediaOptimizationSpecData",
+                                      kind: "LinkedField",
+                                      name: "media_optimization_spec",
+                                      plural: !1,
+                                      selections: [
+                                        {
+                                          alias: null,
+                                          args: null,
+                                          concreteType:
+                                            "AdCreativeVideoOptimizationData",
+                                          kind: "LinkedField",
+                                          name: "videos",
+                                          plural: !0,
+                                          selections: [
+                                            xt,
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              concreteType:
+                                                "AdCreativeMediaOptimizationEnrollmentData",
+                                              kind: "LinkedField",
+                                              name: "ai_video_shortening",
+                                              plural: !1,
+                                              selections: Ft,
+                                              storageKey: null,
+                                            },
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              concreteType:
+                                                "AdCreativeMediaOptimizationEnrollmentData",
+                                              kind: "LinkedField",
+                                              name: "auto_video_truncation",
+                                              plural: !1,
+                                              selections: Ft,
+                                              storageKey: null,
+                                            },
+                                          ],
+                                          storageKey: null,
+                                        },
+                                      ],
+                                      storageKey: null,
+                                    },
+                                    {
+                                      alias: null,
+                                      args: null,
                                       concreteType: "MediaSourcingSpec",
                                       kind: "LinkedField",
                                       name: "media_sourcing_spec",
                                       plural: !1,
                                       selections: [
-                                        Ft,
-                                        Ot,
+                                        Bt,
                                         Wt,
+                                        Ut,
                                         {
                                           alias: null,
                                           args: null,
@@ -4850,16 +4991,17 @@ __d(
                                               name: "original_image_hash",
                                               storageKey: null,
                                             },
-                                            qt,
-                                            u,
-                                            m,
                                             {
                                               alias: null,
                                               args: null,
                                               kind: "ScalarField",
-                                              name: "variant_types",
+                                              name: "original_post_id",
                                               storageKey: null,
                                             },
+                                            Vt,
+                                            u,
+                                            m,
+                                            Ht,
                                             pt,
                                             {
                                               alias: null,
@@ -4885,14 +5027,34 @@ __d(
                                               ],
                                               storageKey: null,
                                             },
-                                            Ut,
-                                            Ht,
                                             Gt,
-                                            zt,
                                             jt,
                                             Kt,
                                             Qt,
                                             Xt,
+                                            Yt,
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              concreteType:
+                                                "GenAIImageMetadataSpec",
+                                              kind: "LinkedField",
+                                              name: "gen_ai_metadata",
+                                              plural: !1,
+                                              selections: [
+                                                Jt,
+                                                {
+                                                  alias: null,
+                                                  args: null,
+                                                  kind: "ScalarField",
+                                                  name: "user_action",
+                                                  storageKey: null,
+                                                },
+                                              ],
+                                              storageKey: null,
+                                            },
+                                            Zt,
+                                            en,
                                           ],
                                           storageKey: null,
                                         },
@@ -4912,19 +5074,75 @@ __d(
                                               name: "original_video_id",
                                               storageKey: null,
                                             },
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              kind: "ScalarField",
+                                              name: "preview_video_id",
+                                              storageKey: null,
+                                            },
+                                            Vt,
+                                            Ht,
                                             pt,
-                                            Yt,
+                                            tn,
                                             Dt,
                                             Tt,
-                                            Ut,
-                                            Ht,
                                             Gt,
-                                            zt,
                                             jt,
                                             Kt,
                                             Qt,
                                             Xt,
+                                            Yt,
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              concreteType:
+                                                "GenAIImageMetadataSpec",
+                                              kind: "LinkedField",
+                                              name: "thumbnail_gen_ai_metadata",
+                                              plural: !1,
+                                              selections: [
+                                                {
+                                                  alias: null,
+                                                  args: null,
+                                                  kind: "ScalarField",
+                                                  name: "image_variation_id",
+                                                  storageKey: null,
+                                                },
+                                                {
+                                                  alias: null,
+                                                  args: null,
+                                                  kind: "ScalarField",
+                                                  name: "recipe_name",
+                                                  storageKey: null,
+                                                },
+                                              ],
+                                              storageKey: null,
+                                            },
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              concreteType:
+                                                "GenAIVideoMetadataSpec",
+                                              kind: "LinkedField",
+                                              name: "gen_ai_metadata",
+                                              plural: !1,
+                                              selections: [Jt],
+                                              storageKey: null,
+                                            },
+                                            Zt,
+                                            en,
                                           ],
+                                          storageKey: null,
+                                        },
+                                        {
+                                          alias: null,
+                                          args: null,
+                                          concreteType: "MultiMediaPostSpec",
+                                          kind: "LinkedField",
+                                          name: "posts",
+                                          plural: !0,
+                                          selections: [vt, pt, Gt, jt, Kt],
                                           storageKey: null,
                                         },
                                         {
@@ -4948,13 +5166,13 @@ __d(
                                                 We,
                                                 u,
                                                 qe,
-                                                Ut,
-                                                Ht,
-                                                zt,
-                                                qt,
+                                                Gt,
                                                 jt,
-                                                Kt,
                                                 Qt,
+                                                Vt,
+                                                Xt,
+                                                Yt,
+                                                Zt,
                                               ],
                                               storageKey: null,
                                             },
@@ -4968,13 +5186,13 @@ __d(
                                               plural: !0,
                                               selections: [
                                                 xt,
-                                                Ut,
-                                                Ht,
-                                                zt,
-                                                qt,
+                                                Gt,
                                                 jt,
-                                                Kt,
                                                 Qt,
+                                                Vt,
+                                                Xt,
+                                                Yt,
+                                                Zt,
                                               ],
                                               storageKey: null,
                                             },
@@ -4989,7 +5207,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "destinations",
                                           plural: !0,
-                                          selections: Vt,
+                                          selections: zt,
                                           storageKey: null,
                                         },
                                         {
@@ -5078,6 +5296,13 @@ __d(
                                               ],
                                               storageKey: null,
                                             },
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              kind: "ScalarField",
+                                              name: "se_ai_relevancy_ent_id",
+                                              storageKey: null,
+                                            },
                                           ],
                                           storageKey: null,
                                         },
@@ -5112,7 +5337,7 @@ __d(
                                               storageKey: null,
                                             },
                                             wt,
-                                            Jt,
+                                            At,
                                           ],
                                           storageKey: null,
                                         },
@@ -5125,7 +5350,7 @@ __d(
                                           plural: !1,
                                           selections: [
                                             wt,
-                                            Jt,
+                                            At,
                                             {
                                               alias: null,
                                               args: null,
@@ -5172,11 +5397,45 @@ __d(
                                         {
                                           alias: null,
                                           args: null,
+                                          concreteType:
+                                            "AdCreativeDynamicDataRefreshSpecData",
+                                          kind: "LinkedField",
+                                          name: "dynamic_data_refresh_spec",
+                                          plural: !1,
+                                          selections: [
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              concreteType:
+                                                "AdCreativeDynamicDataRefreshEntryData",
+                                              kind: "LinkedField",
+                                              name: "website_images",
+                                              plural: !1,
+                                              selections: Ft,
+                                              storageKey: null,
+                                            },
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              concreteType:
+                                                "AdCreativeDynamicDataRefreshEntryData",
+                                              kind: "LinkedField",
+                                              name: "website_summary",
+                                              plural: !1,
+                                              selections: Ft,
+                                              storageKey: null,
+                                            },
+                                          ],
+                                          storageKey: null,
+                                        },
+                                        {
+                                          alias: null,
+                                          args: null,
                                           concreteType: "AdCreativeSourceData",
                                           kind: "LinkedField",
                                           name: "dynamic_site_links_spec",
                                           plural: !1,
-                                          selections: Zt,
+                                          selections: Ft,
                                           storageKey: null,
                                         },
                                         {
@@ -5186,7 +5445,17 @@ __d(
                                           kind: "LinkedField",
                                           name: "site_links_data_consented",
                                           plural: !1,
-                                          selections: [wt, Jt, en],
+                                          selections: [wt, At, nn],
+                                          storageKey: null,
+                                        },
+                                        {
+                                          alias: null,
+                                          args: null,
+                                          concreteType: "AdCreativeSourceData",
+                                          kind: "LinkedField",
+                                          name: "ugc_spec",
+                                          plural: !1,
+                                          selections: Ft,
                                           storageKey: null,
                                         },
                                         {
@@ -5199,7 +5468,7 @@ __d(
                                           plural: !1,
                                           selections: [
                                             wt,
-                                            Jt,
+                                            At,
                                             {
                                               alias: null,
                                               args: null,
@@ -5209,10 +5478,17 @@ __d(
                                               name: "media",
                                               plural: !0,
                                               selections: [
-                                                tn,
-                                                nn,
-                                                l,
                                                 rn,
+                                                on,
+                                                {
+                                                  alias: null,
+                                                  args: null,
+                                                  kind: "ScalarField",
+                                                  name: "fanout_link",
+                                                  storageKey: null,
+                                                },
+                                                l,
+                                                an,
                                                 {
                                                   alias: null,
                                                   args: null,
@@ -5339,7 +5615,7 @@ __d(
                                                   name: "product_focus",
                                                   storageKey: null,
                                                 },
-                                                on,
+                                                ln,
                                                 {
                                                   alias: null,
                                                   args: null,
@@ -5417,11 +5693,32 @@ __d(
                                                   name: "is_guardrail_pass",
                                                   storageKey: null,
                                                 },
+                                                {
+                                                  alias: null,
+                                                  args: null,
+                                                  kind: "ScalarField",
+                                                  name: "duplicate_site_link_url",
+                                                  storageKey: null,
+                                                },
+                                                {
+                                                  alias: null,
+                                                  args: null,
+                                                  kind: "ScalarField",
+                                                  name: "duplicate_site_link_title",
+                                                  storageKey: null,
+                                                },
+                                                {
+                                                  alias: null,
+                                                  args: null,
+                                                  kind: "ScalarField",
+                                                  name: "duplicate_site_link_recommendation_type",
+                                                  storageKey: null,
+                                                },
                                               ],
                                               storageKey: null,
                                             },
-                                            an,
-                                            ln,
+                                            sn,
+                                            un,
                                             {
                                               alias: null,
                                               args: null,
@@ -5462,6 +5759,7 @@ __d(
                                               ],
                                               storageKey: null,
                                             },
+                                            nn,
                                           ],
                                           storageKey: null,
                                         },
@@ -5475,7 +5773,7 @@ __d(
                                           plural: !1,
                                           selections: [
                                             wt,
-                                            Jt,
+                                            At,
                                             {
                                               alias: null,
                                               args: null,
@@ -5484,7 +5782,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "subfeatures",
                                               plural: !0,
-                                              selections: [wt, Jt, sn],
+                                              selections: [wt, At, cn],
                                               storageKey: null,
                                             },
                                             {
@@ -5518,7 +5816,7 @@ __d(
                                                   name: "category",
                                                   storageKey: null,
                                                 },
-                                                un,
+                                                dn,
                                                 {
                                                   alias: null,
                                                   args: null,
@@ -5564,6 +5862,13 @@ __d(
                                               name: "mgenai_website_entity_id",
                                               storageKey: null,
                                             },
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              kind: "ScalarField",
+                                              name: "webu_request_id",
+                                              storageKey: null,
+                                            },
                                           ],
                                           storageKey: null,
                                         },
@@ -5576,9 +5881,9 @@ __d(
                                           name: "product_media_metadata_spec",
                                           plural: !1,
                                           selections: [
-                                            cn,
-                                            dn,
-                                            rn,
+                                            mn,
+                                            pn,
+                                            an,
                                             {
                                               condition:
                                                 "__relay_internal__pv__gk_pe_product_pinning_enabledrelayprovider",
@@ -5602,7 +5907,7 @@ __d(
                                               storageKey: null,
                                             },
                                             Pe,
-                                            mn,
+                                            _n,
                                             {
                                               alias: null,
                                               args: null,
@@ -5614,13 +5919,32 @@ __d(
                                               alias: null,
                                               args: null,
                                               concreteType:
+                                                "AdCreativeImageTemplateSpecData",
+                                              kind: "LinkedField",
+                                              name: "image_template_spec",
+                                              plural: !1,
+                                              selections: [
+                                                {
+                                                  alias: null,
+                                                  args: null,
+                                                  kind: "ScalarField",
+                                                  name: "image_template_set_ids",
+                                                  storageKey: null,
+                                                },
+                                              ],
+                                              storageKey: null,
+                                            },
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              concreteType:
                                                 "DynamicImageLayerSpecification",
                                               kind: "LinkedField",
                                               name: "image_layer_specs",
                                               plural: !0,
                                               selections: [
-                                                pn,
-                                                _n,
+                                                fn,
+                                                gn,
                                                 {
                                                   alias: null,
                                                   args: null,
@@ -5631,15 +5955,13 @@ __d(
                                                   plural: !1,
                                                   selections: [
                                                     J,
-                                                    fn,
-                                                    gn,
                                                     hn,
                                                     yn,
+                                                    Cn,
+                                                    bn,
                                                   ],
                                                   storageKey: null,
                                                 },
-                                                Cn,
-                                                bn,
                                                 vn,
                                                 Sn,
                                                 Rn,
@@ -5647,10 +5969,12 @@ __d(
                                                 En,
                                                 kn,
                                                 In,
-                                                Ye,
-                                                ht,
                                                 Tn,
                                                 Dn,
+                                                Ye,
+                                                ht,
+                                                xn,
+                                                $n,
                                               ],
                                               storageKey: null,
                                             },
@@ -5667,7 +5991,7 @@ __d(
                                           plural: !1,
                                           selections: [
                                             wt,
-                                            Jt,
+                                            At,
                                             {
                                               alias: null,
                                               args: null,
@@ -5678,7 +6002,7 @@ __d(
                                               plural: !1,
                                               selections: [
                                                 wt,
-                                                Jt,
+                                                At,
                                                 {
                                                   alias: null,
                                                   args: null,
@@ -5706,7 +6030,7 @@ __d(
                                               plural: !1,
                                               selections: [
                                                 wt,
-                                                Jt,
+                                                At,
                                                 {
                                                   alias: null,
                                                   args: null,
@@ -5756,12 +6080,23 @@ __d(
                                               plural: !1,
                                               selections: [
                                                 wt,
-                                                Jt,
+                                                At,
                                                 {
                                                   alias: null,
                                                   args: null,
                                                   kind: "ScalarField",
                                                   name: "ratings",
+                                                  storageKey: null,
+                                                },
+                                                {
+                                                  alias: null,
+                                                  args: null,
+                                                  concreteType:
+                                                    "AdCreativeSourceActionMetadata",
+                                                  kind: "LinkedField",
+                                                  name: "reviews_action_metadata",
+                                                  plural: !1,
+                                                  selections: mt,
                                                   storageKey: null,
                                                 },
                                                 {
@@ -5801,7 +6136,7 @@ __d(
                                                       name: "review_text",
                                                       storageKey: null,
                                                     },
-                                                    un,
+                                                    dn,
                                                   ],
                                                   storageKey: null,
                                                 },
@@ -6023,7 +6358,7 @@ __d(
                                               name: "default_status",
                                               storageKey: null,
                                             },
-                                            Jt,
+                                            At,
                                             {
                                               alias: null,
                                               args: null,
@@ -6032,11 +6367,11 @@ __d(
                                               kind: "LinkedField",
                                               name: "media",
                                               plural: !0,
-                                              selections: [tn, nn, rn, s, u],
+                                              selections: [rn, on, an, s, u],
                                               storageKey: null,
                                             },
-                                            an,
-                                            ln,
+                                            sn,
+                                            un,
                                           ],
                                           storageKey: null,
                                         },
@@ -6068,7 +6403,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "selling_points",
                                               plural: !1,
-                                              selections: Zt,
+                                              selections: Ft,
                                               storageKey: null,
                                             },
                                           ],
@@ -6082,7 +6417,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "reveal_details",
                                           plural: !1,
-                                          selections: xn,
+                                          selections: Pn,
                                           storageKey: null,
                                         },
                                         {
@@ -6093,7 +6428,29 @@ __d(
                                           kind: "LinkedField",
                                           name: "show_spotlights",
                                           plural: !1,
-                                          selections: xn,
+                                          selections: Pn,
+                                          storageKey: null,
+                                        },
+                                        {
+                                          alias: null,
+                                          args: null,
+                                          concreteType:
+                                            "AppExperienceContainerData",
+                                          kind: "LinkedField",
+                                          name: "ad_extensions",
+                                          plural: !1,
+                                          selections: Pn,
+                                          storageKey: null,
+                                        },
+                                        {
+                                          alias: null,
+                                          args: null,
+                                          concreteType:
+                                            "AppExperienceContainerData",
+                                          kind: "LinkedField",
+                                          name: "collection",
+                                          plural: !1,
+                                          selections: Pn,
                                           storageKey: null,
                                         },
                                       ],
@@ -6116,7 +6473,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "customizations",
                                           plural: !0,
-                                          selections: [wt, f, en],
+                                          selections: [wt, f, nn],
                                           storageKey: null,
                                         },
                                         {
@@ -6143,17 +6500,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "product_data",
                                       plural: !0,
-                                      selections: [
-                                        Ke,
-                                        $n,
-                                        {
-                                          alias: null,
-                                          args: null,
-                                          kind: "ScalarField",
-                                          name: "product_decision",
-                                          storageKey: null,
-                                        },
-                                      ],
+                                      selections: [Ke, Nn, Mn],
                                       storageKey: null,
                                     },
                                     {
@@ -6190,7 +6537,7 @@ __d(
                                               name: "optimization",
                                               plural: !1,
                                               selections: [
-                                                Pn,
+                                                wn,
                                                 J,
                                                 {
                                                   alias: null,
@@ -6254,7 +6601,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "message_destination",
                                           plural: !1,
-                                          selections: [Nn],
+                                          selections: [An],
                                           storageKey: null,
                                         },
                                         {
@@ -6312,7 +6659,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "agentic_checkout",
                                               plural: !1,
-                                              selections: wn,
+                                              selections: On,
                                               storageKey: null,
                                             },
                                             {
@@ -6323,7 +6670,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "product_browsing",
                                               plural: !1,
-                                              selections: wn,
+                                              selections: On,
                                               storageKey: null,
                                             },
                                             {
@@ -6334,7 +6681,18 @@ __d(
                                               kind: "LinkedField",
                                               name: "shop",
                                               plural: !1,
-                                              selections: wn,
+                                              selections: On,
+                                              storageKey: null,
+                                            },
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              concreteType:
+                                                "NativeCommerceShoppingExperienceSpec",
+                                              kind: "LinkedField",
+                                              name: "shopping_experience",
+                                              plural: !1,
+                                              selections: On,
                                               storageKey: null,
                                             },
                                           ],
@@ -6384,7 +6742,7 @@ __d(
                                                     name: "spec",
                                                     plural: !1,
                                                     selections: [
-                                                      Mn,
+                                                      Fn,
                                                       {
                                                         alias: null,
                                                         args: null,
@@ -6411,7 +6769,7 @@ __d(
                                                                 kind: "LinkedField",
                                                                 name: "ar_4_5",
                                                                 plural: !1,
-                                                                selections: An,
+                                                                selections: Bn,
                                                                 storageKey:
                                                                   null,
                                                               },
@@ -6423,15 +6781,15 @@ __d(
                                                                 kind: "LinkedField",
                                                                 name: "ar_9_16",
                                                                 plural: !1,
-                                                                selections: An,
+                                                                selections: Bn,
                                                                 storageKey:
                                                                   null,
                                                               },
                                                             ],
                                                             storageKey: null,
                                                           },
-                                                          on,
-                                                          Fn,
+                                                          ln,
+                                                          Wn,
                                                           {
                                                             alias: null,
                                                             args: null,
@@ -6482,7 +6840,7 @@ __d(
                                                             kind: "LinkedField",
                                                             name: "text_extraction",
                                                             plural: !1,
-                                                            selections: wn,
+                                                            selections: On,
                                                             storageKey: null,
                                                           },
                                                           {
@@ -6513,7 +6871,7 @@ __d(
                                                             kind: "LinkedField",
                                                             name: "text_translation_opt_out_languages",
                                                             plural: !1,
-                                                            selections: On,
+                                                            selections: qn,
                                                             storageKey: null,
                                                           },
                                                           {
@@ -6524,7 +6882,7 @@ __d(
                                                             kind: "LinkedField",
                                                             name: "translate_voiceover_opt_out_languages",
                                                             plural: !1,
-                                                            selections: On,
+                                                            selections: qn,
                                                             storageKey: null,
                                                           },
                                                           {
@@ -6570,7 +6928,7 @@ __d(
                                                             kind: "LinkedField",
                                                             name: "pe_carousel",
                                                             plural: !1,
-                                                            selections: wn,
+                                                            selections: On,
                                                             storageKey: null,
                                                           },
                                                           {
@@ -6590,7 +6948,7 @@ __d(
                                                                 kind: "LinkedField",
                                                                 name: "vertical",
                                                                 plural: !1,
-                                                                selections: wn,
+                                                                selections: On,
                                                                 storageKey:
                                                                   null,
                                                               },
@@ -6602,7 +6960,7 @@ __d(
                                                                 kind: "LinkedField",
                                                                 name: "square",
                                                                 plural: !1,
-                                                                selections: wn,
+                                                                selections: On,
                                                                 storageKey:
                                                                   null,
                                                               },
@@ -6614,7 +6972,7 @@ __d(
                                                                 kind: "LinkedField",
                                                                 name: "horizontal",
                                                                 plural: !1,
-                                                                selections: wn,
+                                                                selections: On,
                                                                 storageKey:
                                                                   null,
                                                               },
@@ -6788,7 +7146,7 @@ __d(
                                           name: "template_url",
                                           storageKey: null,
                                         },
-                                        Hn,
+                                        jn,
                                       ],
                                       storageKey: null,
                                     },
@@ -6801,7 +7159,7 @@ __d(
                                       name: "dynamic_category_ad_attachment",
                                       plural: !1,
                                       selections: [
-                                        Gn,
+                                        Kn,
                                         {
                                           alias: null,
                                           args: null,
@@ -6872,7 +7230,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "variations",
                                               plural: !0,
-                                              selections: [qt, wt, We],
+                                              selections: [Vt, wt, We],
                                               storageKey: null,
                                             },
                                           ],
@@ -6921,9 +7279,9 @@ __d(
                                           name: "text_overlay",
                                           plural: !1,
                                           selections: [
-                                            qt,
+                                            Vt,
                                             wt,
-                                            Fn,
+                                            Wn,
                                             {
                                               alias: null,
                                               args: null,
@@ -7061,7 +7419,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "allow_generated_pills",
                                               plural: !1,
-                                              selections: zn,
+                                              selections: Qn,
                                               storageKey: null,
                                             },
                                             {
@@ -7072,7 +7430,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "prompts",
                                               plural: !1,
-                                              selections: zn,
+                                              selections: Qn,
                                               storageKey: null,
                                             },
                                             {
@@ -7083,7 +7441,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "skills",
                                               plural: !1,
-                                              selections: zn,
+                                              selections: Qn,
                                               storageKey: null,
                                             },
                                           ],
@@ -7119,8 +7477,9 @@ __d(
                                       name: "image_hash_api",
                                       storageKey: null,
                                     },
-                                    tn,
-                                    jn,
+                                    rn,
+                                    Xn,
+                                    Yn,
                                     {
                                       alias: null,
                                       args: null,
@@ -7196,7 +7555,7 @@ __d(
                                           selections: [
                                             Rt,
                                             l,
-                                            Kn,
+                                            Jn,
                                             J,
                                             u,
                                             pe,
@@ -7207,10 +7566,10 @@ __d(
                                               name: "is_derived_from_cta",
                                               storageKey: null,
                                             },
-                                            Qn,
-                                            Wn,
-                                            Yn,
-                                            Jn,
+                                            Zn,
+                                            Vn,
+                                            tr,
+                                            nr,
                                           ],
                                           storageKey: null,
                                         },
@@ -7231,10 +7590,10 @@ __d(
                                               kind: "LinkedField",
                                               name: "buttons",
                                               plural: !0,
-                                              selections: [Rt, pe, Kn, l, u, J],
+                                              selections: [Rt, pe, Jn, l, u, J],
                                               storageKey: null,
                                             },
-                                            nn,
+                                            on,
                                             {
                                               alias: null,
                                               args: null,
@@ -7351,7 +7710,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "dynamic_product_message_spec",
                                           plural: !1,
-                                          selections: [l, dn, rn],
+                                          selections: [l, pn, an],
                                           storageKey: null,
                                         },
                                         {
@@ -7362,7 +7721,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "asset_customization",
                                           plural: !1,
-                                          selections: [Zn],
+                                          selections: [rr],
                                           storageKey: null,
                                         },
                                       ],
@@ -7416,6 +7775,13 @@ __d(
                                       storageKey: null,
                                     },
                                     {
+                                      alias: null,
+                                      args: null,
+                                      kind: "ScalarField",
+                                      name: "mmu_object_story_spec_json",
+                                      storageKey: null,
+                                    },
+                                    {
                                       name: "object_story_specification",
                                       args: null,
                                       fragment: {
@@ -7430,7 +7796,8 @@ __d(
                                             name: "ad_creative_object_story_spec",
                                             plural: !1,
                                             selections: [
-                                              jn,
+                                              Xn,
+                                              Yn,
                                               {
                                                 alias: null,
                                                 args: null,
@@ -7440,10 +7807,10 @@ __d(
                                                 name: "link_data",
                                                 plural: !1,
                                                 selections: [
-                                                  er,
-                                                  tr,
+                                                  or,
+                                                  ar,
                                                   $t,
-                                                  nr,
+                                                  ir,
                                                   Mt,
                                                   he,
                                                   {
@@ -7454,23 +7821,23 @@ __d(
                                                     kind: "LinkedField",
                                                     name: "child_attachments_spec",
                                                     plural: !0,
-                                                    selections: or,
+                                                    selections: sr,
                                                     storageKey: null,
                                                   },
-                                                  ar,
-                                                  sr,
                                                   ur,
-                                                  rn,
+                                                  mr,
+                                                  pr,
+                                                  an,
                                                   ye,
-                                                  cr,
-                                                  nn,
+                                                  _r,
+                                                  on,
                                                   _e,
-                                                  cn,
+                                                  mn,
                                                   Pe,
                                                   Ne,
                                                   f,
-                                                  dr,
-                                                  mr,
+                                                  fr,
+                                                  gr,
                                                   _t,
                                                   {
                                                     alias: "picture",
@@ -7479,7 +7846,7 @@ __d(
                                                     name: "picture_string",
                                                     storageKey: null,
                                                   },
-                                                  pr,
+                                                  hr,
                                                   d,
                                                   {
                                                     alias: "retailer_item_ids",
@@ -7518,12 +7885,12 @@ __d(
                                                 name: "photo_data",
                                                 plural: !1,
                                                 selections: [
-                                                  _r,
+                                                  yr,
                                                   $t,
-                                                  nr,
+                                                  ir,
                                                   Mt,
                                                   he,
-                                                  nn,
+                                                  on,
                                                   c,
                                                   u,
                                                 ],
@@ -7545,8 +7912,8 @@ __d(
                                                     name: "ad_context",
                                                     storageKey: null,
                                                   },
-                                                  er,
-                                                  tr,
+                                                  or,
+                                                  ar,
                                                   {
                                                     alias: null,
                                                     args: null,
@@ -7575,9 +7942,9 @@ __d(
                                                     name: "boosted_product_set_id",
                                                     storageKey: null,
                                                   },
-                                                  _r,
+                                                  yr,
                                                   $t,
-                                                  nr,
+                                                  ir,
                                                   Mt,
                                                   he,
                                                   {
@@ -7588,13 +7955,13 @@ __d(
                                                     kind: "LinkedField",
                                                     name: "child_attachments",
                                                     plural: !0,
-                                                    selections: or,
+                                                    selections: sr,
                                                     storageKey: null,
                                                   },
-                                                  ar,
-                                                  sr,
                                                   ur,
-                                                  rn,
+                                                  mr,
+                                                  pr,
+                                                  an,
                                                   Lt,
                                                   ye,
                                                   {
@@ -7604,9 +7971,9 @@ __d(
                                                     name: "force_single_link",
                                                     storageKey: null,
                                                   },
-                                                  mn,
-                                                  cr,
-                                                  nn,
+                                                  _n,
+                                                  _r,
+                                                  on,
                                                   {
                                                     alias: null,
                                                     args: null,
@@ -7616,19 +7983,19 @@ __d(
                                                     name: "image_layer_specs",
                                                     plural: !0,
                                                     selections: [
-                                                      Sn,
-                                                      pn,
-                                                      Dn,
-                                                      Tn,
-                                                      _n,
-                                                      Cn,
-                                                      bn,
-                                                      vn,
-                                                      Rn,
                                                       Ln,
-                                                      kn,
+                                                      fn,
+                                                      $n,
+                                                      xn,
+                                                      gn,
+                                                      vn,
+                                                      Sn,
+                                                      Rn,
                                                       En,
+                                                      kn,
+                                                      Tn,
                                                       In,
+                                                      Dn,
                                                       Ye,
                                                       ht,
                                                       {
@@ -7640,9 +8007,9 @@ __d(
                                                         name: "content",
                                                         plural: !1,
                                                         selections: [
+                                                          bn,
+                                                          Cn,
                                                           yn,
-                                                          hn,
-                                                          gn,
                                                           J,
                                                           {
                                                             alias: null,
@@ -7651,7 +8018,7 @@ __d(
                                                             name: "types",
                                                             storageKey: null,
                                                           },
-                                                          fn,
+                                                          hn,
                                                         ],
                                                         storageKey: null,
                                                       },
@@ -7670,14 +8037,14 @@ __d(
                                                     storageKey: null,
                                                   },
                                                   _e,
-                                                  cn,
+                                                  mn,
                                                   Pe,
                                                   Ne,
                                                   f,
-                                                  dr,
-                                                  mr,
-                                                  rr,
-                                                  pr,
+                                                  fr,
+                                                  gr,
+                                                  lr,
+                                                  hr,
                                                   {
                                                     alias: null,
                                                     args: null,
@@ -7711,10 +8078,10 @@ __d(
                                                     plural: !1,
                                                     selections: [
                                                       Mt,
-                                                      rn,
-                                                      nn,
+                                                      an,
+                                                      on,
                                                       _e,
-                                                      cn,
+                                                      mn,
                                                       f,
                                                     ],
                                                     storageKey: null,
@@ -7737,10 +8104,10 @@ __d(
                                                 kind: "LinkedField",
                                                 name: "text_data",
                                                 plural: !1,
-                                                selections: [cn],
+                                                selections: [mn],
                                                 storageKey: null,
                                               },
-                                              fr,
+                                              Cr,
                                               {
                                                 alias: null,
                                                 args: null,
@@ -7750,13 +8117,13 @@ __d(
                                                 name: "video_data",
                                                 plural: !1,
                                                 selections: [
-                                                  er,
-                                                  _r,
+                                                  or,
+                                                  yr,
                                                   $t,
-                                                  nr,
+                                                  ir,
                                                   Mt,
                                                   It,
-                                                  ar,
+                                                  ur,
                                                   {
                                                     alias: null,
                                                     args: null,
@@ -7766,7 +8133,7 @@ __d(
                                                     name: "custom_overlay_spec",
                                                     plural: !0,
                                                     selections: [
-                                                      on,
+                                                      ln,
                                                       Xe,
                                                       {
                                                         alias: null,
@@ -7783,7 +8150,7 @@ __d(
                                                         name: "full_width",
                                                         storageKey: null,
                                                       },
-                                                      ir,
+                                                      cr,
                                                       gt,
                                                       {
                                                         alias: null,
@@ -7792,13 +8159,13 @@ __d(
                                                         name: "start",
                                                         storageKey: null,
                                                       },
-                                                      lr,
+                                                      dr,
                                                       Ye,
                                                     ],
                                                     storageKey: null,
                                                   },
-                                                  ur,
-                                                  nn,
+                                                  pr,
+                                                  on,
                                                   {
                                                     alias: "image_url",
                                                     args: null,
@@ -7813,11 +8180,11 @@ __d(
                                                     name: "link_description",
                                                     storageKey: null,
                                                   },
-                                                  cn,
-                                                  dr,
+                                                  mn,
+                                                  fr,
                                                   c,
                                                   _t,
-                                                  pr,
+                                                  hr,
                                                   d,
                                                   kt,
                                                   s,
@@ -7847,7 +8214,7 @@ __d(
                                                 kind: "LinkedField",
                                                 name: "product_data",
                                                 plural: !0,
-                                                selections: [Ke, $n],
+                                                selections: [Mn, Ke, Nn],
                                                 storageKey: null,
                                               },
                                               {
@@ -7857,7 +8224,7 @@ __d(
                                                 name: "whats_app_business_phone_number_id",
                                                 storageKey: null,
                                               },
-                                              gr,
+                                              br,
                                             ],
                                             storageKey: null,
                                           },
@@ -7902,7 +8269,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "instagram",
                                           plural: !1,
-                                          selections: [It, tn, nn, qe, xt],
+                                          selections: [It, rn, on, qe, xt],
                                           storageKey: null,
                                         },
                                       ],
@@ -7998,7 +8365,7 @@ __d(
                                       storageKey: null,
                                     },
                                     St,
-                                    Hn,
+                                    jn,
                                     {
                                       alias: null,
                                       args: [
@@ -8031,9 +8398,9 @@ __d(
                                       name: "existing_post_title",
                                       storageKey: null,
                                     },
-                                    hr,
+                                    vr,
                                     ae,
-                                    fr,
+                                    Cr,
                                     xt,
                                     _,
                                     {
@@ -8051,7 +8418,7 @@ __d(
                                       name: "whatsapp_mm_business_phone_number_id",
                                       storageKey: null,
                                     },
-                                    gr,
+                                    br,
                                     {
                                       alias: null,
                                       args: null,
@@ -8158,7 +8525,7 @@ __d(
                                     kind: "LinkedField",
                                     name: "videos",
                                     plural: !0,
-                                    selections: [xt, nn, tn, Yt, Dt, pt],
+                                    selections: [xt, on, rn, tn, Dt, pt],
                                     storageKey: null,
                                   },
                                   {
@@ -8168,7 +8535,7 @@ __d(
                                     kind: "LinkedField",
                                     name: "short_texts",
                                     plural: !0,
-                                    selections: Bt,
+                                    selections: qt,
                                     storageKey: null,
                                   },
                                   {
@@ -8178,7 +8545,7 @@ __d(
                                     kind: "LinkedField",
                                     name: "long_texts",
                                     plural: !0,
-                                    selections: Bt,
+                                    selections: qt,
                                     storageKey: null,
                                   },
                                   {
@@ -8198,7 +8565,7 @@ __d(
                                     kind: "LinkedField",
                                     name: "posts",
                                     plural: !0,
-                                    selections: [Ot, Zn, Mt, vt, St, s, Ft],
+                                    selections: [Wt, rr, Mt, vt, St, s, Bt],
                                     storageKey: null,
                                   },
                                 ],
@@ -8261,8 +8628,8 @@ __d(
                             name: "instagram_permalink_url",
                             storageKey: null,
                           },
-                          Pn,
-                          hr,
+                          wn,
+                          vr,
                         ],
                         type: "Adgroup",
                         abstractKey: null,
@@ -8281,7 +8648,7 @@ __d(
           ],
         },
         params: {
-          id: "28003919772592480",
+          id: "29081392681522394",
           metadata: {},
           name: "L1LiveThreeTiersReverseInteropStoreSourceTier1V2ServerQuery",
           operationKind: "query",
@@ -8290,6 +8657,8 @@ __d(
             __relay_internal__pv__gk_pe_product_pinning_enabledrelayprovider: n(
               "gk_pe_product_pinning_enabled.relayprovider",
             ),
+            __relay_internal__pv__gk_ads_instagram_user_v2_double_writerelayprovider:
+              n("gk_ads_instagram_user_v2_double_write.relayprovider"),
           },
         },
       };

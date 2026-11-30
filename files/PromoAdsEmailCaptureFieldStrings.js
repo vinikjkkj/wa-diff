@@ -6,126 +6,85 @@ __d(
     var e,
       u = e || (e = o("react")),
       c = "4.6",
-      d = s._(/*BTDS*/ "Set up an email sign-up offer"),
-      m = s._(/*BTDS*/ "Edit email sign-up offer"),
-      p = s._(
-        /*BTDS*/ "Fill out every section to improve your customer's experience.",
-      ),
-      _ = s._(
-        /*BTDS*/ "Offer a discount that can be automatically applied at checkout on your website.",
-      ),
-      f = s._(
-        /*BTDS*/ "Customers will only see the discount after signing up for marketing emails. It is your responsibility to fund this discount and accept the possibility of overlap with existing customers from your online store.",
-      );
+      d = s._(/*BTDS*/ ""),
+      m = s._(/*BTDS*/ ""),
+      p = s._(/*BTDS*/ ""),
+      _ = s._(/*BTDS*/ ""),
+      f = s._(/*BTDS*/ "");
     function g(e) {
       return e ? _ : p;
     }
-    var h = s._(/*BTDS*/ "Change email sign-up offer"),
-      y = s._(
-        /*BTDS*/ "This change will apply to all active email sign-up offer ads in this ad account.",
-      ),
-      C = s._(/*BTDS*/ "Email sign-up offer has been created"),
-      b = s._(
-        /*BTDS*/ "This offer has been created in Commerce Manager. You can manage it in Commerce Manager.",
-      ),
-      v = s._(/*BTDS*/ "Email sign-up offer has been edited"),
-      S = s._(/*BTDS*/ "Opt in to email sign-up offers"),
-      R = s._(
-        /*BTDS*/ "You could get {uplift}x more email leads by using email sign-up offers",
-        [s._param("uplift", c)],
-      ),
-      L = s._(
-        /*BTDS*/ "Collect more emails from potential customers when you offer a discount after an email sign-up.",
-      ),
-      E = s._(
-        /*BTDS*/ "This result is based on an experiment run between July 24, 2025 and Aug 7, 2025. The experiment compared the performance between ads that used email sign-up offers on Facebook's in-app browser and those that did not for 1200+ advertisers. This is provided to give you an idea of possible performance, but performance isn't guaranteed.",
-      ),
-      k = s._(/*BTDS*/ "Email sign-up offer found on your website");
+    var h = s._(/*BTDS*/ ""),
+      y = s._(/*BTDS*/ ""),
+      C = s._(/*BTDS*/ ""),
+      b = s._(/*BTDS*/ ""),
+      v = s._(/*BTDS*/ ""),
+      S = s._(/*BTDS*/ ""),
+      R = s._(/*BTDS*/ "", [s._param("uplift", c)]),
+      L = s._(/*BTDS*/ ""),
+      E = s._(/*BTDS*/ ""),
+      k = s._(/*BTDS*/ "");
     function I(e, t, n, r) {
       return e
-        ? s._(
-            /*BTDS*/ "An offer for {=m2} (Code: {=m6}) is available to use in your ads.",
-            [
-              s._implicitParam(
-                "=m2",
-                u.jsx("strong", {
-                  children: s._(/*BTDS*/ "{amount}\u0025 off", [
-                    s._param("amount", t),
-                  ]),
-                }),
-              ),
-              s._implicitParam(
-                "=m6",
-                u.jsx("strong", {
-                  children: s._(/*BTDS*/ "{promoCode}", [
-                    s._param("promoCode", r),
-                  ]),
-                }),
-              ),
-            ],
-          )
-        : s._(
-            /*BTDS*/ "An offer for {=m2} (Code: {=m6}) is available to use in your ads.",
-            [
-              s._implicitParam(
-                "=m2",
-                u.jsx("strong", {
-                  children: s._(/*BTDS*/ "{amount} off", [
-                    s._param("amount", n),
-                  ]),
-                }),
-              ),
-              s._implicitParam(
-                "=m6",
-                u.jsx("strong", {
-                  children: s._(/*BTDS*/ "{promoCode}", [
-                    s._param("promoCode", r),
-                  ]),
-                }),
-              ),
-            ],
-          );
-    }
-    function T(e, t, n) {
-      return e
-        ? s._(/*BTDS*/ "An offer for {=m2} is available to use in your ads.", [
+        ? s._(/*BTDS*/ "", [
             s._implicitParam(
               "=m2",
               u.jsx("strong", {
-                children: s._(/*BTDS*/ "{amount}\u0025 off", [
-                  s._param("amount", t),
-                ]),
+                children: s._(/*BTDS*/ "", [s._param("amount", t)]),
+              }),
+            ),
+            s._implicitParam(
+              "=m6",
+              u.jsx("strong", {
+                children: s._(/*BTDS*/ "", [s._param("promoCode", r)]),
               }),
             ),
           ])
-        : s._(/*BTDS*/ "An offer for {=m2} is available to use in your ads.", [
+        : s._(/*BTDS*/ "", [
             s._implicitParam(
               "=m2",
               u.jsx("strong", {
-                children: s._(/*BTDS*/ "{amount} off", [s._param("amount", n)]),
+                children: s._(/*BTDS*/ "", [s._param("amount", n)]),
+              }),
+            ),
+            s._implicitParam(
+              "=m6",
+              u.jsx("strong", {
+                children: s._(/*BTDS*/ "", [s._param("promoCode", r)]),
               }),
             ),
           ]);
     }
-    var D = s._(/*BTDS*/ "Apply offer"),
-      x = s._(/*BTDS*/ "Edit offer"),
-      $ = s._(/*BTDS*/ "Use email sign-up offer from your shop");
-    function P(e) {
+    function T(e, t, n) {
       return e
-        ? s._(
-            /*BTDS*/ "Your shop has an email sign-up offer set up in Shopify. Apply it to your ads to collect email leads.",
-          )
-        : s._(
-            /*BTDS*/ "Your shop has an email sign-up offer set up in Commerce Manager. Apply it to your ads to collect email leads.",
-          );
+        ? s._(/*BTDS*/ "", [
+            s._implicitParam(
+              "=m2",
+              u.jsx("strong", {
+                children: s._(/*BTDS*/ "", [s._param("amount", t)]),
+              }),
+            ),
+          ])
+        : s._(/*BTDS*/ "", [
+            s._implicitParam(
+              "=m2",
+              u.jsx("strong", {
+                children: s._(/*BTDS*/ "", [s._param("amount", n)]),
+              }),
+            ),
+          ]);
+    }
+    var D = s._(/*BTDS*/ ""),
+      x = s._(/*BTDS*/ ""),
+      $ = s._(/*BTDS*/ "");
+    function P(e) {
+      return e ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
     P.displayName = P.name + " [from " + i.id + "]";
-    var N = s._(/*BTDS*/ "Promo code failed at checkout on your website"),
-      M = s._(
-        /*BTDS*/ "We detected that your promo code failed to apply at checkout for some customers. Make sure this code works on your website, or edit the code.",
-      ),
-      w = s._(/*BTDS*/ "I've fixed the issue"),
-      A = s._(/*BTDS*/ "Edit code");
+    var N = s._(/*BTDS*/ ""),
+      M = s._(/*BTDS*/ ""),
+      w = s._(/*BTDS*/ ""),
+      A = s._(/*BTDS*/ "");
     ((l.PROMO_ADS_EMAIL_CAPTURE_UNIQUE_CODE_MODAL_ADD_OFFER_HEADER = d),
       (l.PROMO_ADS_EMAIL_CAPTURE_UNIQUE_CODE_MODAL_EDIT_HEADER = m),
       (l.PROMO_ADS_V3_EMAIL_CAPTURE_MODAL_DESCRIPTION = _),

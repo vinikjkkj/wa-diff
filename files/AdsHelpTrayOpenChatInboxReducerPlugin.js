@@ -1,51 +1,53 @@
 __d(
   "AdsHelpTrayOpenChatInboxReducerPlugin",
-  ["AdsHelpTrayNavigationHelper", "CSS"],
+  ["AdsHelpTrayNavigationHelper", "CSS", "ExecutionEnvironment"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = {
-        reduce: function (t, n) {
-          var e = t.navigationStack,
-            r = !0,
-            a = t.source,
-            i = o("AdsHelpTrayNavigationHelper").getCurrentNavigationState(t);
+    var e,
+      s = {
+        reduce: function (n, a) {
+          var t = n.navigationStack,
+            i = !0,
+            l = n.source,
+            s = o("AdsHelpTrayNavigationHelper").getCurrentNavigationState(n);
           return (
-            i.contentType !== "CHAT_INBOX"
-              ? ((e = o("AdsHelpTrayNavigationHelper").concatToNavigationStack(
-                  e,
+            s.contentType !== "CHAT_INBOX"
+              ? ((t = o("AdsHelpTrayNavigationHelper").concatToNavigationStack(
+                  t,
                   {
                     contentType: "CHAT_INBOX",
                     osmipExtraData: {
-                      chatInitiationArgs: n.chatInitiationArgs,
-                      originatingAdsAIEntrypoint: n.originatingAdsAIEntrypoint,
+                      chatInitiationArgs: a.chatInitiationArgs,
+                      originatingAdsAIEntrypoint: a.originatingAdsAIEntrypoint,
                     },
                   },
                 )),
-                n.source != null && (a = n.source))
-              : n.shouldKeepOpen === !0
-                ? (e = o(
+                a.source != null && (l = a.source))
+              : a.shouldKeepOpen === !0
+                ? (t = o(
                     "AdsHelpTrayNavigationHelper",
-                  ).replaceLastInNavigationStack(e, {
+                  ).replaceLastInNavigationStack(t, {
                     contentType: "CHAT_INBOX",
                     osmipExtraData: {
-                      chatInitiationArgs: n.chatInitiationArgs,
-                      originatingAdsAIEntrypoint: n.originatingAdsAIEntrypoint,
+                      chatInitiationArgs: a.chatInitiationArgs,
+                      originatingAdsAIEntrypoint: a.originatingAdsAIEntrypoint,
                     },
                   }))
-                : ((r = !1), (e = [])),
-            document.body &&
-              o("CSS").conditionClass(document.body, "has-helptray", r),
-            n.setIsHelpTrayOpen != null && n.setIsHelpTrayOpen(r),
-            babelHelpers.extends({}, t, {
-              isTrayOpen: r,
-              navigationStack: e,
-              source: a,
+                : ((i = !1), (t = [])),
+            (e || (e = r("ExecutionEnvironment"))).canUseDOM &&
+              document.body &&
+              o("CSS").conditionClass(document.body, "has-helptray", i),
+            a.setIsHelpTrayOpen != null && a.setIsHelpTrayOpen(i),
+            babelHelpers.extends({}, n, {
+              isTrayOpen: i,
+              navigationStack: t,
+              source: l,
             })
           );
         },
       },
-      s = e;
-    l.default = s;
+      u = s;
+    l.default = u;
   },
   98,
 );

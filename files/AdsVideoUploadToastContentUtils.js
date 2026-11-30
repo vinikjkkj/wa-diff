@@ -6,35 +6,31 @@ __d(
     function e(e) {
       switch (e) {
         case "success":
-          return s._(/*BTDS*/ "View Ad");
+          return s._(/*BTDS*/ "");
         case "error":
-          return s._(/*BTDS*/ "Try again");
+          return s._(/*BTDS*/ "");
       }
       return "";
     }
     function u(e) {
       switch (e) {
         case "success":
-          return s._(/*BTDS*/ "Review your video ad to finish and publish.");
+          return s._(/*BTDS*/ "");
         case "error":
-          return s._(/*BTDS*/ "Try again or select a new video.");
+          return s._(/*BTDS*/ "");
       }
       return null;
     }
     function c(e, t, n) {
       switch (e) {
         case "success":
-          return s._(/*BTDS*/ "Your video {title} upload is complete", [
-            s._param("title", t),
-          ]);
+          return s._(/*BTDS*/ "", [s._param("title", t)]);
         case "progress":
           return n === !0
-            ? s._(/*BTDS*/ "Processing video {title}", [s._param("title", t)])
-            : s._(/*BTDS*/ "Uploading video {title}", [s._param("title", t)]);
+            ? s._(/*BTDS*/ "", [s._param("title", t)])
+            : s._(/*BTDS*/ "", [s._param("title", t)]);
         case "error":
-          return s._(/*BTDS*/ "Unable to upload video {title}", [
-            s._param("title", t),
-          ]);
+          return s._(/*BTDS*/ "", [s._param("title", t)]);
       }
       return null;
     }

@@ -6,112 +6,273 @@ __d(
     "AdsApplicationUtils",
     "AdsIntelligentComponentsActions",
     "AdsIntelligentComponentsDataLoader",
+    "AdsIntelligentComponentsUtils",
+    "Promise",
     "URI",
-    "emptyFunction",
     "isDevelopersURI",
     "promiseDone",
-    "qex",
+    "requireDeferred",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s = "AYMTIntelligentComponentsChannel",
-      u = new Map(),
-      c = null;
-    function d(e) {
-      var t = e.messagesIDs;
-      if (t == null || t.length === 0) {
-        c = e;
-        return;
-      }
-      for (var n of t) u.set(n, e);
+      s,
+      u = r("requireDeferred")(
+        "whenAdsIntelligentComponentServerContextReady",
+      ).__setRef("AdsIntelligentComponentsDataDispatcher"),
+      c = "AYMTIntelligentComponentsChannel",
+      d = null,
+      m = !1,
+      p = null,
+      _ = new Map(),
+      f = !1;
+    function g(e) {
+      var t = babelHelpers.extends({}, e);
+      return (e.context && (t.context = e.context.toJSON()), JSON.stringify(t));
     }
-    function m(e, t) {
+    function h(e, t) {
+      _.set(g(e), { data: t, params: e });
+    }
+    function y(e, t) {
+      (h(e, t), o("AdsIntelligentComponentsActions").dispatchMessages(e, t));
+    }
+    function C() {
+      var e = r("AYMTTipsLoader").getCurrentV3DecisionKind(),
+        t = e === "pending" || e === "treatment" || e === "withheld";
+      t !== f &&
+        ((f = t),
+        _.forEach(function (e) {
+          return o("AdsIntelligentComponentsActions").dispatchMessages(
+            e.params,
+            t ? T(e.data) : e.data,
+          );
+        }));
+    }
+    var b = !1;
+    function v() {
+      b ||
+        ((b = !0),
+        r("promiseDone")((s || (s = n("Promise"))).resolve(), function () {
+          ((b = !1), L(), R(), C());
+        }));
+    }
+    function S() {
+      m || ((m = !0), r("AYMTTipsLoader").subscribeToV3Decisions(v));
+    }
+    function R() {
+      var e,
+        t = p;
+      if (t != null) {
+        if (d !== t.cycle) {
+          p = null;
+          return;
+        }
+        ((e = o(
+          "AYMTSequentialDisplayManager",
+        ).AYMTSequentialDisplayManager.getCurrentDelivery()) == null
+          ? void 0
+          : e.deliveryID) !== t.deliveryID &&
+          ((p = null),
+          o("AdsIntelligentComponentsActions").dispatchMessages(
+            t.surface.params,
+            t.surface.cards,
+          ));
+      }
+    }
+    function L() {
+      var e = d;
+      e == null ||
+        r("AYMTTipsLoader").getV3TreatmentCycleID() === e.cycleID ||
+        ((d = null),
+        e.surfaces.forEach(function (e) {
+          return o("AdsIntelligentComponentsActions").dispatchMessages(
+            e.params,
+            e.cards,
+          );
+        }));
+    }
+    function E(e) {
+      var t;
+      return (
+        ((t = e.metadata) == null ? void 0 : t.ads_guidance_bluetip_data) !=
+        null
+      );
+    }
+    function k(e, t) {
+      if (e == null) return null;
+      var n = {};
+      for (var r of Object.keys(e)) t.has(r) && (n[r] = e[r]);
+      return n;
+    }
+    function I(e, t) {
       var n,
-        r = e[0];
-      if (r == null)
-        return (
-          o("AdsIntelligentComponentsActions").dispatchMessages(t, {
+        r = e.messages;
+      if (t == null || t.length === 0 || r == null) return e;
+      var o = new Set(t);
+      return babelHelpers.extends({}, e, {
+        messages: babelHelpers.extends({}, r, {
+          aymt_tips: (n = k(r.aymt_tips, o)) != null ? n : r.aymt_tips,
+          help_articles: k(r.help_articles, o),
+          SAVED_MESSAGES_PANE: k(r.SAVED_MESSAGES_PANE, o),
+        }),
+      });
+    }
+    function T(e) {
+      var t = e.messages,
+        n = t == null ? void 0 : t.aymt_tips;
+      if (t == null || n == null) return e;
+      var r = {};
+      for (var o of Object.keys(n)) E(n[o]) || (r[o] = n[o]);
+      return babelHelpers.extends({}, e, {
+        messages: babelHelpers.extends({}, t, { aymt_tips: r }),
+      });
+    }
+    function D(e, t) {
+      return (
+        o("AdsIntelligentComponentsUtils").convertContext(e.context) ===
+        t.icContext
+      );
+    }
+    function x(e, t) {
+      var n, r, a, i, l, s;
+      if (d !== e) return !1;
+      var m = t[0];
+      if (m == null) return !0;
+      var _ = typeof m.name == "string" ? m.name : "",
+        f = e.snapshot.icNUXMessages.get(_),
+        g = e.surfaces
+          .slice()
+          .reverse()
+          .find(function (e) {
+            var t = e.params.messagesIDs;
+            return t == null || t.length === 0 || t.includes(_);
+          }),
+        h = o(
+          "AYMTSequentialDisplayManager",
+        ).AYMTSequentialDisplayManager.getCurrentDelivery();
+      if (
+        f == null ||
+        g == null ||
+        h == null ||
+        h.channelName !== c ||
+        h.tipID !== f.tipID ||
+        !(
+          (n =
+            (r = u.getModuleIfRequireable()) == null
+              ? void 0
+              : r.isNUXRenderable(_, f.message)) != null && n
+        )
+      )
+        return !1;
+      var y = g.cards;
+      return (
+        o("AdsIntelligentComponentsActions").dispatchMessages(
+          g.params,
+          babelHelpers.extends({}, y, {
             messages: {
-              aymt_tips: {},
-              help_articles: null,
-              SAVED_MESSAGES_PANE: null,
+              aymt_tips: babelHelpers.extends(
+                {},
+                (a = y.messages) == null ? void 0 : a.aymt_tips,
+                ((i = {}), (i[_] = f.message), i),
+              ),
+              help_articles:
+                (l = y.messages) == null ? void 0 : l.help_articles,
+              SAVED_MESSAGES_PANE:
+                (s = y.messages) == null ? void 0 : s.SAVED_MESSAGES_PANE,
             },
           }),
-          !0
-        );
-      var a = typeof r.name == "string" ? r.name : "",
-        i = (n = u.get(a)) != null ? n : c;
-      if (a === "" || i == null) return !1;
-      var l = {};
-      return (
-        (l[a] = r),
-        o("AdsIntelligentComponentsActions").dispatchMessages(i, {
-          messages: {
-            aymt_tips: l,
-            help_articles: null,
-            SAVED_MESSAGES_PANE: null,
-          },
-        }),
+        ),
+        (p = { cycle: e, deliveryID: h.deliveryID, surface: g }),
         !0
       );
     }
-    function p(e) {
-      var t = babelHelpers.extends({}, e),
-        n = t.high_collision_tips;
-      if (!Array.isArray(n)) return [];
-      var r = [];
-      for (var o of n) typeof o == "string" && r.push(o);
-      return r;
+    function $(e, t, n) {
+      (t === void 0 && (t = !1),
+        n === void 0 && (n = !1),
+        r("promiseDone")(
+          o("AdsIntelligentComponentsDataLoader").loadMessages(e),
+          function (a) {
+            if (!n) {
+              o("AdsIntelligentComponentsActions").dispatchMessages(e, a);
+              return;
+            }
+            var i = t ? T(a) : a;
+            h(e, i);
+            var l = r("AYMTTipsLoader").getCurrentV3DecisionKind();
+            o("AdsIntelligentComponentsActions").dispatchMessages(
+              e,
+              l === "pending" || l === "treatment" || l === "withheld"
+                ? T(i)
+                : i,
+            );
+          },
+          function (t) {
+            o("AdsIntelligentComponentsActions").messagesLoadError(e, t);
+          },
+        ));
     }
-    function _(e) {
-      o(
-        "AYMTSequentialDisplayManager",
-      ).AYMTCollisionExposureObserver.reportEligibleTips(s, p(e));
+    function P(e, t) {
+      if (e.kind !== "pending") {
+        if (e.kind === "withheld") {
+          $(t, !0, !0);
+          return;
+        }
+        var n = e.snapshot;
+        if (n == null || !D(t, n)) {
+          $(t, e.kind === "treatment", !0);
+          return;
+        }
+        var r = I(n.icResponse, t.messagesIDs);
+        if (e.kind === "native") {
+          y(t, r);
+          return;
+        }
+        var a = T(r);
+        y(t, a);
+        var i = d;
+        if (i == null || i.cycleID !== e.cycleID) {
+          var l = { cycleID: e.cycleID, snapshot: n, surfaces: [] };
+          (L(),
+            (d = l),
+            (i = l),
+            o(
+              "AYMTSequentialDisplayManager",
+            ).AYMTSequentialDisplayManager.registerChannel(
+              c,
+              e.cycleID,
+              function (e) {
+                return x(l, e);
+              },
+            ));
+        }
+        var s = g(t);
+        ((i.surfaces = i.surfaces.filter(function (e) {
+          return g(e.params) !== s;
+        })),
+          i.surfaces.push({ cards: a, params: t }));
+      }
     }
-    function f(e) {
-      var t = {};
-      return (e != null && (t.ad_account_id = String(e)), t);
-    }
-    function g(t, n) {
+    function N(t, n) {
       if (
         !o("AdsApplicationUtils").isFAME() &&
         !r("isDevelopersURI")((e || (e = r("URI"))).getRequestURI())
       ) {
-        if (r("qex")._("488") === !0 && t.placement === "aymt_tips") {
-          (d(t),
-            r("promiseDone")(
-              o("AdsIntelligentComponentsDataLoader").loadMessages(t),
-              _,
-              r("emptyFunction"),
-            ),
-            r("AYMTTipsLoader").loadTips(
-              f(n == null ? void 0 : n.account_id),
-              s,
-              {},
-              !1,
+        if (t.placement === "aymt_tips") {
+          (S(),
+            r("AYMTTipsLoader").governIntelligentComponentsLoad(
+              (n == null ? void 0 : n.account_id) == null
+                ? null
+                : String(n.account_id),
               function (e) {
-                return m(e, t);
+                return P(e, t);
               },
-            ));
+            ) || $(t, !1, !0));
           return;
         }
-        (o(
-          "AYMTSequentialDisplayManager",
-        ).AYMTCollisionExposureObserver.registerSurface(s),
-          r("promiseDone")(
-            o("AdsIntelligentComponentsDataLoader").loadMessages(t),
-            function (e) {
-              (_(e),
-                o("AdsIntelligentComponentsActions").dispatchMessages(t, e));
-            },
-            function (e) {
-              o("AdsIntelligentComponentsActions").messagesLoadError(t, e);
-            },
-          ));
+        $(t);
       }
     }
-    ((l.buildICV3Params = f), (l.loadMessages = g));
+    l.loadMessages = N;
   },
   98,
 );

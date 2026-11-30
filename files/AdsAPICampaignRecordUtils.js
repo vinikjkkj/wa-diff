@@ -9,7 +9,6 @@ __d(
     "AdsCampaignRecordAccessors",
     "AdsPCAUnificationUtils",
     "AdsPromotedObjectTypes",
-    "adsConvertAdObjectRecordToPlainJS",
     "isFalsey",
     "isTruthy",
     "justknobx",
@@ -125,7 +124,10 @@ __d(
             ? r("AdsPromotedObjectTypes").WEBSITE_AND_IN_STORE
             : s != null
               ? r("AdsPromotedObjectTypes").WEB_AND_APP
-              : (a == null ? void 0 : a.application_id) != null
+              : (a == null ? void 0 : a.application_id) != null ||
+                  (i !== r("AdsPromotedObjectTypes").MOBILE_APP &&
+                    (e == null ? void 0 : e.conversion_locations) ===
+                      r("AdsPromotedObjectTypes").MOBILE_APP)
                 ? r("AdsPromotedObjectTypes").MOBILE_APP
                 : r("AdsPromotedObjectTypes").PIXEL;
         }
@@ -133,7 +135,10 @@ __d(
           t.objective == r("AdsAPIObjectives").LINK_CLICKS &&
           i != r("AdsPromotedObjectTypes").MOBILE_APP
         )
-          return r("AdsPromotedObjectTypes").WEBSITE;
+          return (e == null ? void 0 : e.conversion_locations) ===
+            r("AdsPromotedObjectTypes").MOBILE_APP && r("justknobx")._("2728")
+            ? r("AdsPromotedObjectTypes").MOBILE_APP
+            : r("AdsPromotedObjectTypes").WEBSITE;
       }
       return i;
     }
@@ -156,15 +161,15 @@ __d(
         ? void 0
         : t.variation;
     }
-    function P(e, t, n, a) {
+    function P(e, t, n, r) {
       return (
         n === void 0 && (n = null),
         o("AdsAPICampaignRecordUtilsShared").getPromotedObjectType(
           I(),
           e,
-          t == null ? null : r("adsConvertAdObjectRecordToPlainJS")(t),
+          t,
           n,
-          a,
+          r,
         )
       );
     }

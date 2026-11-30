@@ -24,7 +24,14 @@ __d(
           var n,
             o = new (r("AdsDaisyChainWhatsAppFromInstagramStoreSource"))();
           return (
-            (n = t.call(this, o, e) || this),
+            (n =
+              t.call(this, o, e, {
+                nameDataUpdatedDispatch: function (t) {
+                  return function (n, r) {
+                    t(n, r);
+                  };
+                },
+              }) || this),
             (n.fluxGetSelector = r("memoize")(function () {
               return r("adsCreateStoreThunkSelector")(c, function (e) {
                 return c.get(e);

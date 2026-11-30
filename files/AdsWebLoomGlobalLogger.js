@@ -1,10 +1,7 @@
 __d(
   "AdsWebLoomGlobalLogger",
   [
-    "AdsAPTrackedInteractionsConfig",
-    "AdsAPTransformAPIRequest",
     "AdsDataAtomInstrumentation",
-    "AdsPEInitParams",
     "AdsPerfInteractionAddSpansUtil",
     "AdsPreloaderUtils",
     "GraphAPICore",
@@ -14,15 +11,11 @@ __d(
     "gkx",
     "ifRequired",
     "performanceNow",
-    "promiseDone",
-    "unsafeCast",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e,
-      s = new Set(),
-      u = !1;
-    function c(e) {
+    var e;
+    function s(e) {
       (r("GraphAPICore").addListener("error", function (t) {
         var n,
           r = o("AdsPerfInteractionAddSpansUtil").getCallName(t.method, t.name),
@@ -39,29 +32,12 @@ __d(
           e(a, t, null);
         }));
     }
-    function d(e) {
-      r("promiseDone")(
-        o("AdsPEInitParams")
-          .getInitParamsPromise()
-          .then(function (e) {
-            u = e.should_log_graphapi_details_for_ap;
-          }),
-      );
-      for (var t of r("AdsAPTrackedInteractionsConfig"))
-        e.addEventListener(t, "start", function (t) {
-          var n,
-            r = t.interactionID;
-          (s.add(r),
-            (n = e.getActiveInteractionTraceAPI(r)) == null ||
-              n.onCompleteSync(function () {
-                s.delete(r);
-              }));
-        });
-      var n = function (n, r, o) {
-        return p(e, n, r, o);
+    function u(e) {
+      var t = function (n, r, o) {
+        return d(e, n, r, o);
       };
-      c(n);
-      var a = function (n, o, a, i) {
+      s(t);
+      var n = function (n, o, a, i) {
         e.getInteractionIDsForGlobalLogging().forEach(function (e) {
           r("InteractionTracingMetrics").addSubspan(
             e,
@@ -73,9 +49,9 @@ __d(
           );
         });
       };
-      m(a);
+      c(n);
     }
-    function m(t) {
+    function c(t) {
       var n = {};
       o("AdsDataAtomInstrumentation").addInstrumentation({
         actionStart: function (o, a) {
@@ -91,33 +67,24 @@ __d(
         },
       });
     }
-    function p(e, t, n, a) {
-      var i = void 0,
-        l = void 0;
+    function d(e, t, n, a) {
+      var i = void 0;
       e.getInteractionIDsForGlobalLogging().forEach(function (e) {
-        var u = i != null ? i : _(n, a);
-        i = u;
-        var c = s.has(e);
-        !l && c && (l = f(n, e));
-        var d = g(e, n),
-          m = babelHelpers.extends({}, u, d),
-          p = {
-            ap_name: o("AdsPerfInteractionAddSpansUtil").replaceIDsInSpanName(
-              t,
-            ),
-          },
-          h = l != null ? l : {};
+        var l = i != null ? i : m(n, a);
+        i = l;
+        var s = p(e, n),
+          u = babelHelpers.extends({}, l, s);
         r("InteractionTracingMetrics").addSubspan(
           e,
           o("AdsPerfInteractionAddSpansUtil").replaceIDsInSpanName(t),
           "GraphAPI",
           n.start_time,
           n.start_time + n.request_time,
-          c ? babelHelpers.extends({}, m, h, p) : m,
+          u,
         );
       });
     }
-    function _(e, t) {
+    function m(e, t) {
       var n,
         a,
         i,
@@ -169,38 +136,7 @@ __d(
       }
       return C;
     }
-    function f(e, t) {
-      var n = e.clientMetadata,
-        a = e.method,
-        i = e.params,
-        l = e.path,
-        s = e.preloaded,
-        c = s === !0 || (i == null ? void 0 : i.__entryPointPreloaded) === "1",
-        d = {};
-      if (!u) return d;
-      if (a.toLowerCase() === "get" && i != null && !c) {
-        var m,
-          p = r("unsafeCast")(n == null ? void 0 : n.get("dataLineage")),
-          _ =
-            (m = o("AdsAPTransformAPIRequest").transformRequestParams(i, p)) !=
-            null
-              ? m
-              : "",
-          f = o("AdsAPTransformAPIRequest").transformRequestPath(l);
-        ((d.transformed_params = _), (d.transformed_path = f));
-        var g = o("AdsAPTransformAPIRequest").getContextDataForTraceLogging();
-        if (g != null)
-          for (var h of Object.keys(g)) d["app_context_" + h] = g[h];
-      } else if (n != null && n.has("apRequestTemplate")) {
-        var y = r("unsafeCast")(
-          n == null ? void 0 : n.get("apRequestTemplate"),
-        );
-        y != null &&
-          ((d.transformed_params = y.params), (d.transformed_path = y.path));
-      }
-      return d;
-    }
-    function g(e, t) {
+    function p(e, t) {
       return r("ifRequired")(
         "AdsManagerEntryPointRunner",
         function (n) {
@@ -225,10 +161,10 @@ __d(
         },
       );
     }
-    ((l.addGraphAPIListeners = c),
-      (l.init = d),
-      (l.addFluxActionInstrumentation = m),
-      (l.getGraphAPISubspanData = _));
+    ((l.addGraphAPIListeners = s),
+      (l.init = u),
+      (l.addFluxActionInstrumentation = c),
+      (l.getGraphAPISubspanData = m));
   },
   98,
 );

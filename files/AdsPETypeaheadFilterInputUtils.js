@@ -5,6 +5,7 @@ __d(
     "AdsGenericFilterField",
     "AdsGenericFilterFieldType",
     "AdsGenericFilterSet",
+    "adsPECustomLabelFilterUtils",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -15,12 +16,9 @@ __d(
       return e.length >= s && u.test(e);
     }
     function d(e, t) {
-      return t != null && typeof t == "string" && (!p(e) || c(t));
+      return t != null && typeof t == "string" && (!m(e) || c(t));
     }
     function m(e) {
-      return typeof e == "number" && e < 0;
-    }
-    function p(e) {
       return [
         "SEARCH_BY_CAMPAIGN_GROUP_ID",
         "SEARCH_BY_CAMPAIGN_ID",
@@ -29,17 +27,17 @@ __d(
         "PRODUCT_CATALOG_ID",
       ].includes(e.name);
     }
-    function _(e, t) {
+    function p(e, t) {
       return (
         (["campaign_id", "adset_id", "ad_id"].includes(e.name) &&
           Array.isArray(t) &&
           !t.every(function (e) {
             return c(e);
           })) ||
-        (p(e) && !d(e, t))
+        (m(e) && !d(e, t))
       );
     }
-    function f(e) {
+    function _(e) {
       var t = function (t) {
         return t == null || t === "";
       };
@@ -51,7 +49,7 @@ __d(
           }))
       );
     }
-    function g(e, t) {
+    function f(e, t) {
       switch (t) {
         case "GREATER_THAN":
         case "IN_RANGE":
@@ -62,45 +60,25 @@ __d(
       }
       return !1;
     }
-    function h(e, t) {
+    function g(e, t) {
       return (
         t != null &&
         ["IN_RANGE", "NOT_IN_RANGE"].includes(t) &&
         (e[0] < 0 || e[1] < 0)
       );
     }
-    function y(e, t) {
-      var n = function (t) {
-        var e = new RegExp(/^(?!.*\.\d{3,})/);
-        return !e.test(t.toString());
-      };
-      return typeof e == "number" ? n(e) : Array.isArray(e) ? h(e, t) : !1;
-    }
-    function C(e, t, n) {
-      var r = n.type === "CURRENCY",
-        o = n.type === "NUMBER";
-      return (
-        e == null ||
-        e === "" ||
-        (typeof e == "string" && e.trim() === "") ||
-        f(e) ||
-        _(n, e) ||
-        (r && y(e, t)) ||
-        (o && m(e))
-      );
-    }
-    function b(e, t) {
+    function h(e, t) {
       var n = function (t) {
         var e = new RegExp(/^(?!.*\.\d{3,})/);
         return !e.test(t.toString());
       };
       return typeof e == "number"
-        ? n(e) || g(e, t)
+        ? n(e) || f(e, t)
         : Array.isArray(e)
-          ? h(e, t)
+          ? g(e, t)
           : !1;
     }
-    function v(e, t) {
+    function y(e, t) {
       return (
         (typeof e == "number" && e < 0) ||
         (Array.isArray(e) &&
@@ -110,20 +88,20 @@ __d(
           (e[0] < 0 || e[1] < 0))
       );
     }
-    function S(e, t, n) {
+    function C(e, t, n) {
       var r = n.type === "CURRENCY",
         o = n.type === "NUMBER";
       return (
         e == null ||
         e === "" ||
         (typeof e == "string" && e.trim() === "") ||
-        f(e) ||
-        _(n, e) ||
-        (r && b(e, t)) ||
-        (o && v(e, t))
+        _(e) ||
+        p(n, e) ||
+        (r && h(e, t)) ||
+        (o && y(e, t))
       );
     }
-    function R(t) {
+    function b(t) {
       if (Array.isArray(t))
         return t
           .map(function (e) {
@@ -138,7 +116,9 @@ __d(
           ? r.map(function (e) {
               return String(e);
             })
-          : [String(r)];
+          : typeof r == "number"
+            ? [n]
+            : [String(r)];
       } catch (n) {
         if (t.indexOf(e) === -1) return [t];
         var o = t.trim().split(e),
@@ -152,40 +132,36 @@ __d(
         );
       }
     }
-    function L(e) {
+    function v(e) {
       return Array.isArray(e)
         ? e
             .map(function (e) {
               return String(e).trim();
             })
             .filter(Boolean)
-        : R(e);
+        : b(e);
     }
-    function E(e) {
+    function S(e) {
       return [
         "SEARCH_BY_CAMPAIGN_GROUP_NAME",
         "SEARCH_BY_CAMPAIGN_NAME",
         "SEARCH_BY_ADGROUP_NAME",
       ].includes(e);
     }
-    function k(e) {
-      return ["SEARCH_BY_LABEL"].includes(e);
+    function R(e) {
+      return (
+        ["SEARCH_BY_LABEL"].includes(e) ||
+        o("adsPECustomLabelFilterUtils").isCustomLabelFilterFieldName(e)
+      );
     }
-    function I(e) {
-      return [
-        "CAMPAIGN_GROUP_DELIVERY_STATUS",
-        "CAMPAIGN_DELIVERY_STATUS",
-        "ADGROUP_DELIVERY_STATUS",
-      ].includes(e);
-    }
-    function T(e) {
+    function L(e) {
       return [
         "ADGROUP_ACTION_CATEGORIES",
         "CAMPAIGN_ACTION_CATEGORIES",
         "CAMPAIGN_GROUP_ACTION_CATEGORIES",
       ].includes(e);
     }
-    function D(e) {
+    function E(e) {
       return [
         "ADGROUP_ACTION_CATEGORIES",
         "CAMPAIGN_ACTION_CATEGORIES",
@@ -195,7 +171,7 @@ __d(
         "CAMPAIGN_GROUP_ACTION_TYPES",
       ].includes(e);
     }
-    function x(e) {
+    function k(e) {
       return [
         "SEARCH_BY_CAMPAIGN_GROUP_ID",
         "SEARCH_BY_CAMPAIGN_ID",
@@ -204,7 +180,7 @@ __d(
         "PRODUCT_CATALOG_ID",
       ].includes(e);
     }
-    function $(e) {
+    function I(e) {
       if (Array.isArray(e))
         return e.length === 0
           ? ""
@@ -215,10 +191,10 @@ __d(
                   return String(e);
                 })
                 .join(", ");
-      var t = R(e);
+      var t = b(e);
       return t.length === 1 ? t[0] : t.length > 1 ? t.join(", ") : "";
     }
-    function P() {
+    function T() {
       var e;
       return (
         (e = {}),
@@ -227,10 +203,10 @@ __d(
         e
       );
     }
-    function N() {
+    function D() {
       return ["CONTAIN", "NOT_CONTAIN"];
     }
-    function M(e, t, n, o) {
+    function x(e, t, n, o) {
       e: {
         if (e === "CONTAIN" || e === "NOT_CONTAIN")
           return new (r("AdsGenericFilter"))(
@@ -246,7 +222,7 @@ __d(
           e === "CONTAINS_ALL" ||
           e === "NOT_CONTAINS_ANY"
         ) {
-          var a = R(n);
+          var a = b(n);
           return a.length !== 1
             ? null
             : new (r("AdsGenericFilter"))(
@@ -261,21 +237,21 @@ __d(
         return null;
       }
     }
-    function w(e) {
-      var t = N(),
-        n = P(),
+    function $(e) {
+      var t = D(),
+        n = T(),
         r = n[e.operator],
         o = e.field.name;
-      return E(o) && t.includes(e.operator) && typeof e.value == "string"
-        ? M(e.operator, o, e.value, r)
+      return S(o) && t.includes(e.operator) && typeof e.value == "string"
+        ? x(e.operator, o, e.value, r)
         : e;
     }
-    function A(e) {
+    function P(e) {
       var t = [];
       if (
         (e.forEach(function (e) {
-          if (E(e.field.name)) {
-            var n = w(e);
+          if (S(e.field.name)) {
+            var n = $(e);
             n && t.push(n);
             return;
           }
@@ -290,24 +266,20 @@ __d(
     ((l.MIN_ID_LENGTH = s),
       (l.isIDs = c),
       (l.isValidStringInput = d),
-      (l.isSearchByIDField = p),
-      (l.isInvalidNumberForCurrencyInput = g),
-      (l.isInvalidArrayForCurrencyInput = h),
-      (l.isInvalidTypeaheadFilterInput = C),
-      (l.isInvalidTypeaheadFilterInputForReplaceLegacyFilterModal = S),
-      (l.parseFilterValueTokens = R),
-      (l.parseNameFilterValues = L),
-      (l.getIsNameFilter = E),
-      (l.getIsTagsFilter = k),
-      (l.getIsDeliveryStatusFilter = I),
-      (l.getIsActionCategoriesFilter = T),
-      (l.getIsActionFilter = D),
-      (l.getIsIDFilter = x),
-      (l.getTextForNameFilterInRecentlyUsed = $),
-      (l.getSubstituteOperatorForIncompatibleOperators = P),
-      (l.getIncompatibleOperators = N),
-      (l.getFilterUsingNewOperator = M),
-      (l.removeIncompatibleNameFiltersFromFilterSetHelper = A));
+      (l.isSearchByIDField = m),
+      (l.isInvalidTypeaheadFilterInputForReplaceLegacyFilterModal = C),
+      (l.parseFilterValueTokens = b),
+      (l.parseNameFilterValues = v),
+      (l.getIsNameFilter = S),
+      (l.getIsTagsFilter = R),
+      (l.getIsActionCategoriesFilter = L),
+      (l.getIsActionFilter = E),
+      (l.getIsIDFilter = k),
+      (l.getTextForNameFilterInRecentlyUsed = I),
+      (l.getSubstituteOperatorForIncompatibleOperators = T),
+      (l.getIncompatibleOperators = D),
+      (l.getFilterUsingNewOperator = x),
+      (l.removeIncompatibleNameFiltersFromFilterSetHelper = P));
   },
   98,
 );

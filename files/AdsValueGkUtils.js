@@ -5,77 +5,106 @@ __d(
     "AdsValueAdjustmentRulePersonaAPIConstants",
     "ValueRulesModalEntryPoint",
     "gkx",
+    "justknobx",
+    "qex",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
-      return (e === void 0 && (e = !1), !0);
+      return (
+        e === void 0 && (e = !1),
+        e ? r("gkx")("7418") : r("gkx")("24781")
+      );
     }
     function s() {
       return r("gkx")("7824");
     }
     function u() {
+      return r("gkx")("29248");
+    }
+    function c() {
       return r("gkx")("1457");
     }
-    function c(e) {
+    function d(e) {
       return (
         e === void 0 && (e = !1),
-        e || u()
+        e || c()
           ? r("AdsValueAdjustmentRulePersonaAPIConstants")
               .MAX_VAR_COLLECTION_PER_ACCOUNT_FOR_API
           : r("AdsValueAdjustmentRulePersonaAPIConstants")
               .MAX_VAR_COLLECTION_PER_ACCOUNT
       );
     }
-    function d() {
-      return r("gkx")("14490");
-    }
     function m() {
       return r("gkx")("14761");
     }
-    function p() {
-      return r("gkx")("16289");
+    function p(e) {
+      return (
+        e === void 0 && (e = !0),
+        e ? r("gkx")("16289") : r("gkx")("8908")
+      );
     }
     function _() {
-      return r("gkx")("19004");
+      try {
+        return r("justknobx")._("6803");
+      } catch (e) {
+        return !1;
+      }
     }
-    function f() {
-      return r("gkx")("26266");
+    function f(e) {
+      e === void 0 && (e = !0);
+      var t = e ? r("gkx")("28387") : r("gkx")("2299");
+      if (t) return !0;
+      if (_()) return !1;
+      var n = e ? r("gkx")("28388") : r("gkx")("2484");
+      if (!n) return !1;
+      try {
+        var o = e ? r("qex")._("4601") : r("qex")._("478");
+        return o === !0;
+      } catch (e) {
+        return !1;
+      }
     }
     function g() {
-      return r("gkx")("23756");
+      try {
+        return r("justknobx")._("6077");
+      } catch (e) {
+        return !1;
+      }
     }
     function h() {
-      return r("gkx")("8381");
+      return r("gkx")("19004");
     }
     function y() {
-      return r("gkx")("10346");
+      return r("gkx")("26266");
     }
     function C() {
-      return r("gkx")("13551");
+      return r("gkx")("29148");
     }
     function b() {
-      return r("gkx")("4616");
+      return r("gkx")("23756");
     }
     function v() {
-      return r("gkx")("23126") ? !0 : r("gkx")("15609");
+      return r("gkx")("8381");
     }
     function S() {
-      return !0;
+      return r("gkx")("13551");
     }
     function R() {
       return r("gkx")("23126");
     }
-    function L(e) {
+    function L(e, t) {
       return (e ===
         o("ValueRulesModalEntryPoint").ValueRulesModalEntryPoint.L2_NCA_GOAL ||
         e ===
           o("ValueRulesModalEntryPoint").ValueRulesModalEntryPoint
             .L2_BROAD_GOAL) &&
-        (o("AdsValueAdjustmentRuleGoalCardUtils").isGoalCardVARBehaviorEnabled(
-          e,
-        ) ||
-          R())
+        (R() ||
+          (t != null
+            ? t
+            : o(
+                "AdsValueAdjustmentRuleGoalCardUtils",
+              ).isGoalCardVARBehaviorEnabled(e)))
         ? !0
         : e ===
             o("ValueRulesModalEntryPoint").ValueRulesModalEntryPoint
@@ -88,7 +117,7 @@ __d(
                 .L2_AUDIENCE;
     }
     function E() {
-      return r("gkx")("4785");
+      return r("gkx")("3250");
     }
     function k() {
       return r("gkx")("4804");
@@ -102,23 +131,21 @@ __d(
     function D() {
       return I() || T();
     }
-    ((l.isAccountEligibleForVAR = e),
+    ((l.isAdsValueRulesUsabilityH2Enabled = e),
       (l.isOmniVAREligible = s),
-      (l.areEnhancementsForBidMultipliersEnabled = u),
-      (l.getMaxNumRuleSets = c),
-      (l.isRemoveDMAEnabled = d),
+      (l.isOmniCLVREditAfterPublishEnabled = u),
+      (l.getMaxNumRuleSets = d),
       (l.isHeuristicDefaultWeightsEnabled = m),
       (l.isPVARPersonalizedWeightsEnabled = p),
-      (l.isAudienceLabelEnabledForBeta = _),
-      (l.isAudienceLabelEnabledForGA = f),
-      (l.isVAREligibleForVOAutobid = g),
-      (l.isBidMultipliersGuidedMigrationToolEnabled = h),
-      (l.isAdsValueRulesAttachDetachHistoryEnabled = y),
-      (l.isAdsValueRulesWithMinRoasEnabled = C),
-      (l.isSubRegionalGeoAreasEnabled = b),
-      (l.isAdsValueRulesUsabilityRocksEnabled = v),
-      (l.isAdsValueRulesFederatedEnabled3B = S),
-      (l.isAdsValueRulesNCAVARFederatedEnabled3B = R),
+      (l.isPVARFloorTestKillswitchEnabled = _),
+      (l.isPVARBidAdjustmentRangeRolloutEnabled = f),
+      (l.isPVARAutofilledTemplateButtonEnabled = g),
+      (l.isAudienceLabelEnabledForBeta = h),
+      (l.isAudienceLabelEnabledForGA = y),
+      (l.isAudienceLabelUIImprovementEnabled = C),
+      (l.isVAREligibleForVOAutobid = b),
+      (l.isBidMultipliersGuidedMigrationToolEnabled = v),
+      (l.isAdsValueRulesWithMinRoasEnabled = S),
       (l.isFederatedVAREntryPoint = L),
       (l.isAdsValueRulesBidPresetTiersEnabled = E),
       (l.isAdsValueRulesAudienceModalEnabled = k),

@@ -10,6 +10,7 @@ __d(
     "AdsPerfInteractionMetadataContext",
     "AdsPerfInteractionUtil",
     "Env",
+    "ExecutionEnvironment",
     "FBLogger",
     "InteractionTracingMetrics",
     "PEAppContext",
@@ -31,11 +32,7 @@ __d(
       u,
       c,
       d,
-      m = {
-        isNew: function (t) {
-          return null;
-        },
-      },
+      m,
       p = {
         isNew: function (t) {
           return null;
@@ -46,38 +43,43 @@ __d(
           return null;
         },
       },
-      f = null,
+      f = {
+        isNew: function (t) {
+          return null;
+        },
+      },
       g = null,
       h = null,
-      y = null;
-    ((d = r("requireWeak"))("AdsCampaignGroupDraftFragmentStore", function (e) {
-      m = e;
+      y = null,
+      C = null;
+    ((m = r("requireWeak"))("AdsCampaignGroupDraftFragmentStore", function (e) {
+      p = e;
     }),
-      d("AdsCampaignDraftFragmentStore", function (e) {
-        p = e;
-      }),
-      d("AdsAdgroupDraftFragmentStore", function (e) {
+      m("AdsCampaignDraftFragmentStore", function (e) {
         _ = e;
       }),
-      d("AdsUEditorSelectors", function (e) {
+      m("AdsAdgroupDraftFragmentStore", function (e) {
         f = e;
       }),
-      d("AdsCampaignGroupRecordAccessors", function (e) {
+      m("AdsUEditorSelectors", function (e) {
         g = e;
       }),
-      d("AdsCampaignRecordAccessors", function (e) {
+      m("AdsCampaignGroupRecordAccessors", function (e) {
         h = e;
       }),
-      d("adsGetUniformValueSelector", function (e) {
+      m("AdsCampaignRecordAccessors", function (e) {
         y = e;
+      }),
+      m("adsGetUniformValueSelector", function (e) {
+        C = e;
       }));
-    var C = r("immutable").Map(
-        ((e = {}), (e.L1 = _), (e.L2 = p), (e.L3 = m), e),
+    var b = r("immutable").Map(
+        ((e = {}), (e.L1 = f), (e.L2 = _), (e.L3 = p), e),
       ),
-      b = 100,
-      v = "null",
-      S = new Set(["L3", "L2", "L1"]);
-    function R(e, t) {
+      v = 100,
+      S = "null",
+      R = new Set(["L3", "L2", "L1"]);
+    function L(e, t) {
       var n,
         a,
         i =
@@ -101,10 +103,10 @@ __d(
         a
       );
     }
-    function L() {
+    function E() {
       var e,
         t = o("PEAppContext").getEventDataForLogging().at_section;
-      if (!(t != null && S.has(t))) return null;
+      if (!(t != null && R.has(t))) return null;
       var n = o("AdsPerfInteractionMetadataContext").getSelectedIdsBySection(
           "L1",
         ),
@@ -122,13 +124,13 @@ __d(
         e
       );
     }
-    function E() {
+    function k() {
       var e = o("PEAppContext").getEventDataForLogging().at_section;
-      if (!(e == null || !C.has(e))) {
+      if (!(e == null || !b.has(e))) {
         var t = o("AdsPerfInteractionMetadataContext").getEditorContext(e);
-        if (t != null && f != null && g != null && y != null) {
-          var n = y(
-            f.campaignGroup.bulkByAccessorToJS(function (e) {
+        if (t != null && g != null && h != null && C != null) {
+          var n = C(
+            g.campaignGroup.bulkByAccessorToJS(function (e) {
               return e.objective;
             }),
             r("AdsAPIObjectives").NONE,
@@ -137,13 +139,13 @@ __d(
         }
       }
     }
-    function k() {
+    function I() {
       var e = r("ifRequired")("AdsEditingCampaignEditorContext", function (e) {
         return e;
       });
-      if (e != null && f != null && h != null && y != null) {
-        var t = y(
-          f.campaign.bulkByAccessorToJS(function (e) {
+      if (e != null && g != null && y != null && C != null) {
+        var t = C(
+          g.campaign.bulkByAccessorToJS(function (e) {
             return e.destination_type;
           }),
           r("AdCampaignDestination").UNDEFINED,
@@ -151,13 +153,13 @@ __d(
         return t(e);
       }
     }
-    function I() {
+    function T() {
       var e = r("ifRequired")("AdsEditingCampaignEditorContext", function (e) {
         return e;
       });
-      if (e != null && f != null && h != null && y != null) {
-        var t = y(
-          f.campaign.bulkByAccessorToJS(function (e) {
+      if (e != null && g != null && y != null && C != null) {
+        var t = C(
+          g.campaign.bulkByAccessorToJS(function (e) {
             var t;
             return (t = e.promoted_object) == null ? void 0 : t.product_set_id;
           }),
@@ -166,13 +168,13 @@ __d(
         return t(e);
       }
     }
-    function T() {
+    function D() {
       var e = o("PEAppContext").getEventDataForLogging().at_section;
-      if (!(e == null || !C.has(e))) {
+      if (!(e == null || !b.has(e))) {
         var t = o("AdsPerfInteractionMetadataContext").getEditorContext(e);
-        if (t != null && f != null && g != null && y != null) {
-          var n = y(
-            f.campaignGroup.bulkByAccessorToJS(function (e) {
+        if (t != null && g != null && h != null && C != null) {
+          var n = C(
+            g.campaignGroup.bulkByAccessorToJS(function (e) {
               var t;
               return (t = e.promoted_object) == null
                 ? void 0
@@ -184,13 +186,13 @@ __d(
         }
       }
     }
-    function D() {
+    function x() {
       var e = o("PEAppContext").getEventDataForLogging().at_section;
-      if (!(e == null || !C.has(e))) {
+      if (!(e == null || !b.has(e))) {
         var t = o("AdsPerfInteractionMetadataContext").getEditorContext(e);
-        if (t != null && f != null && g != null && y != null) {
-          var n = y(
-            f.campaignGroup.bulkByAccessorToJS(function (e) {
+        if (t != null && g != null && h != null && C != null) {
+          var n = C(
+            g.campaignGroup.bulkByAccessorToJS(function (e) {
               return e.daily_budget;
             }),
             null,
@@ -199,14 +201,14 @@ __d(
         }
       }
     }
-    function x() {
+    function $() {
       var e = r("ifRequired")("AdsEditingCampaignEditorContext", function (e) {
         return e;
       });
-      if (e != null && f != null && h != null && y != null) {
+      if (e != null && g != null && y != null && C != null) {
         var t,
-          n = y(
-            f.campaign.bulkByAccessorToJS(function (e) {
+          n = C(
+            g.campaign.bulkByAccessorToJS(function (e) {
               return e.targeting.targeting_automation;
             }),
             null,
@@ -214,44 +216,46 @@ __d(
         return (t = n(e)) == null ? void 0 : t.advantage_audience;
       }
     }
-    function $() {
+    function P() {
       var e = o("PEAppContext").getEventDataForLogging().at_section,
         t = 0,
         n = {};
-      if (e != null && C.has(e)) {
+      if (e != null && b.has(e)) {
         var r = o("AdsPerfInteractionMetadataContext").getSelectedIdsBySection(
           e,
         );
         ((n.is_empty_editor = r == null || r.length === 0),
           r != null &&
-            ((n.campaign_objective = E()),
+            ((n.campaign_objective = k()),
             r.forEach(function (n) {
               var r;
-              return (r = C.get(e)) != null && r.isNew(n) ? ++t : null;
+              return (r = b.get(e)) != null && r.isNew(n) ? ++t : null;
             }),
-            (n = babelHelpers.extends({}, R(t, r), n))));
+            (n = babelHelpers.extends({}, L(t, r), n))));
       }
       return n;
     }
-    function P(e) {
+    function N(e) {
       var t, n;
       return babelHelpers.extends({}, e, {
         placement_format: (t = e.ad_preview_format) != null ? t : "",
         start_callsite: (n = e.creative_event_source) != null ? n : "",
       });
     }
-    function N() {
+    function M() {
       if (!r("gkx")("26573")) return {};
       var e = r("__debug").getCounts();
       return { js_modules_defined: e.numDefined, js_modules_used: e.numUsed };
     }
-    function M() {
+    function w() {
       var e = o("PEAppContext").getEventDataForLogging(),
         t = r("PEAppLoggerEventCounter").get(),
-        n = window.location.href,
-        a = r("ifRequired")("hyperionUtil", function (e) {
-          return e.ClientSessionID;
-        });
+        n = "";
+      (u || (u = r("ExecutionEnvironment"))).canUseDOM &&
+        (n = window.location.href);
+      var a = r("ifRequired")("hyperionUtil", function (e) {
+        return e.ClientSessionID;
+      });
       return babelHelpers.extends(
         {
           ad_account_id: e.ad_account_id,
@@ -263,7 +267,7 @@ __d(
           at_tool: e.at_tool,
           current_route: o("AdsPELoggerUtils").getCurrentRouteName(),
           routes: e.routes,
-          is_business_domain: r("isBusinessURI")(new (u || (u = r("URI")))(n))
+          is_business_domain: r("isBusinessURI")(new (c || (c = r("URI")))(n))
             ? "1"
             : "0",
           is_measurement_force_in: r("gkx")("14629"),
@@ -271,21 +275,26 @@ __d(
           is_from_felab: r("gkx")("21236"),
           marketing_messages_liquidity_whatsapp_ui_test: r("gkx")("23048"),
           brsid:
-            (c || (c = r("Env"))).brsid != null
-              ? "" + (c || (c = r("Env"))).brsid
+            (d || (d = r("Env"))).brsid != null
+              ? "" + (d || (d = r("Env"))).brsid
               : null,
           browser_session_id: a,
           pkg_cohort: r("SiteData").pkg_cohort,
         },
-        N(),
+        M(),
       );
     }
-    function w() {
-      var e = window.location.href,
-        t = e === document.referrer ? null : document.referrer;
-      return { uri: e, referrer: t };
+    function A() {
+      var e = "",
+        t = null;
+      return (
+        (u || (u = r("ExecutionEnvironment"))).canUseDOM &&
+          ((e = window.location.href),
+          (t = e === document.referrer ? null : document.referrer)),
+        { uri: e, referrer: t }
+      );
     }
-    function A(e, t, n) {
+    function F(e, t, n) {
       n === void 0 && (n = !1);
       var r = o("PEAppContext").getEventDataForLogging();
       return {
@@ -297,7 +306,7 @@ __d(
         is_user_flow: n,
       };
     }
-    function F(e) {
+    function O(e) {
       switch (typeof e) {
         case "number":
           return { key: "int", value: e };
@@ -315,11 +324,11 @@ __d(
           }
         : null;
     }
-    function O(e, t) {
+    function B(e, t) {
       try {
         var n = { string: {}, int: {}, bool: {}, string_array: {} };
         for (var o in e) {
-          var a = F(e[o]);
+          var a = O(e[o]);
           if (a == null || (t && !t.has(o))) {
             e[o] != null &&
               a == null &&
@@ -332,7 +341,20 @@ __d(
               );
             continue;
           }
-          n[a.key][o] = a.value;
+          switch (a.key) {
+            case "int":
+              n.int[o] = a.value;
+              break;
+            case "string":
+              n.string[o] = a.value;
+              break;
+            case "bool":
+              n.bool[o] = a.value;
+              break;
+            case "string_array":
+              n.string_array[o] = a.value;
+              break;
+          }
         }
         return n;
       } catch (e) {
@@ -342,25 +364,25 @@ __d(
           .mustfix("Error annotate Ads Manager Interactions QPL event.");
       }
     }
-    function B(e, t, n, r, a) {
-      var i = W(t, n, r);
+    function W(e, t, n, r, a) {
+      var i = q(t, n, r);
       i != null && o("AdsMgmtQPLLogger").markerAnnotate(e, i);
-      var l = O(w(), null);
+      var l = B(A(), null);
       l != null &&
         o("AdsMgmtQPLLogger").markerAnnotate(
           e,
           l,
           { instanceKey: o("AdsMgmtQPLLogger").DEFAULT_INSTANCE_KEY },
-          b,
+          v,
         );
       var s = a != null ? a : {};
       o("AdsPerfInteractionConstants").EDITOR_SCENARIOS_WWW_QPL_EVENT.has(e) &&
-        (s = babelHelpers.extends({}, $(), a));
-      var u = O(s, null);
+        (s = babelHelpers.extends({}, P(), a));
+      var u = B(s, null);
       u != null && o("AdsMgmtQPLLogger").markerAnnotate(e, u);
     }
-    function W(e, t, n) {
-      var r = M();
+    function q(e, t, n) {
+      var r = w();
       return (
         delete r.interaction_id,
         delete r.tracePolicy,
@@ -370,10 +392,10 @@ __d(
           n,
         )),
         (r.interaction_component = t),
-        O(r)
+        B(r)
       );
     }
-    function q(e, t) {
+    function U(e, t) {
       var n = ["string", "int", "bool"];
       for (var o of n)
         for (var a in t[o]) {
@@ -389,55 +411,55 @@ __d(
       };
       for (var s in t.string_array) l(s);
     }
-    function U(e, t, n, r) {
-      var o = W(e, t, r);
-      o != null && q(n, o);
-    }
     function V(e, t, n, r) {
-      var o = A(t, n, r),
-        a = O(o);
-      a != null && q(e, a);
+      var o = q(e, t, r);
+      o != null && U(n, o);
     }
-    function H(e, t) {
-      if (o("AdsPerfInteractionConstants").EDITOR_INTERACTIONS.has(t)) {
-        var n = babelHelpers.extends({}, $(), L()),
-          r = O(n);
-        r != null && q(e, r);
-      }
+    function H(e, t, n, r) {
+      var o = F(t, n, r),
+        a = B(o);
+      a != null && U(e, a);
     }
     function G(e, t) {
-      var n = O(t);
-      n != null && q(e, n);
+      if (o("AdsPerfInteractionConstants").EDITOR_INTERACTIONS.has(t)) {
+        var n = babelHelpers.extends({}, P(), E()),
+          r = B(n);
+        r != null && U(e, r);
+      }
     }
     function z(e, t) {
+      var n = B(t);
+      n != null && U(e, n);
+    }
+    function j(e, t) {
       o("AdsPerfInteractionConstants").EDITOR_INTERACTIONS_QPL_EVENT.has(
         t.interactionConfig.qplEvent,
       ) &&
-        (q(t.interactionID, { bool: { is_overlapping: !0 } }),
-        q(e, {
+        (U(t.interactionID, { bool: { is_overlapping: !0 } }),
+        U(e, {
           bool: { is_overlapping: !0 },
           string: { parenet_interaction_id: t.interactionID },
         }));
     }
-    var j =
+    var K =
       ((s = {}),
-      (s.at_section = v),
+      (s.at_section = S),
       (s.current_action_objects_total_count = 0),
-      (s.flow_instance_id = v),
-      (s.media_format = v),
-      (s.name = v),
-      (s.revisit = v),
-      (s.start_callsite = v),
-      (s.campaign_objective = v),
-      (s.ad_creation_package_config_id = v),
-      (s.browser_session_id = v),
+      (s.flow_instance_id = S),
+      (s.media_format = S),
+      (s.name = S),
+      (s.revisit = S),
+      (s.start_callsite = S),
+      (s.campaign_objective = S),
+      (s.ad_creation_package_config_id = S),
+      (s.browser_session_id = S),
       s);
-    function K(e, t) {
-      var n = babelHelpers.extends({}, j);
+    function Q(e, t) {
+      var n = babelHelpers.extends({}, K);
       n.name = String(e);
       var a = o("AdsPerfInteractionUtil").getTracePolicy();
-      ((n.at_section = M().at_section),
-        (n.browser_session_id = M().browser_session_id),
+      ((n.at_section = w().at_section),
+        (n.browser_session_id = w().browser_session_id),
         (n.revisit = String(
           o("AdsPerfInteractionUtil").getRevisitInteractionData(
             e,
@@ -498,12 +520,12 @@ __d(
       }
       return n;
     }
-    function Q(e) {
+    function X(e) {
       var t,
         n = "",
-        r = K(e.interaction, e.interactionID);
+        r = Q(e.interaction, e.interactionID);
       r.flow_instance_id =
-        (t = e.flowInstanceID) != null ? t : j.flow_instance_id;
+        (t = e.flowInstanceID) != null ? t : K.flow_instance_id;
       for (var o in r)
         if (r[o] != null) {
           var a = o + ":" + String(r[o]) + ",";
@@ -511,22 +533,22 @@ __d(
         }
       return "{" + n + "}";
     }
-    ((l.getAdsObjectSelectedIds = L),
-      (l.getCampaignObjectiveData = E),
-      (l.getMessagingDestinationData = k),
-      (l.getProductSetIdData = I),
-      (l.getCatalogIdData = T),
-      (l.getL3BudgetData = D),
-      (l.getTargetingAdventageAudienceData = x),
-      (l.getTypeObject = O),
-      (l.annotateHTInteractionBaseDataInWwwQPL = B),
-      (l.annotateHeroTracingData = q),
-      (l.addHeroTracingBaseMetadata = U),
-      (l.addHeroTracingStartMetadata = V),
-      (l.addHeroTracingEditorMetadata = H),
-      (l.addHeroTracingInteractionCustomMetadata = G),
-      (l.addHeroTracingOverlappingPreviewData = z),
-      (l.getConvertedDataToBackend = Q));
+    ((l.getAdsObjectSelectedIds = E),
+      (l.getCampaignObjectiveData = k),
+      (l.getMessagingDestinationData = I),
+      (l.getProductSetIdData = T),
+      (l.getCatalogIdData = D),
+      (l.getL3BudgetData = x),
+      (l.getTargetingAdventageAudienceData = $),
+      (l.getTypeObject = B),
+      (l.annotateHTInteractionBaseDataInWwwQPL = W),
+      (l.annotateHeroTracingData = U),
+      (l.addHeroTracingBaseMetadata = V),
+      (l.addHeroTracingStartMetadata = H),
+      (l.addHeroTracingEditorMetadata = G),
+      (l.addHeroTracingInteractionCustomMetadata = z),
+      (l.addHeroTracingOverlappingPreviewData = j),
+      (l.getConvertedDataToBackend = X));
   },
   98,
 );

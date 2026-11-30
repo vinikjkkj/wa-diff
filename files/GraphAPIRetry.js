@@ -17,15 +17,16 @@ __d(
           }),
         e().catch(function (a) {
           return new (u || (u = n("Promise")))(function (n, i) {
-            (t && --t,
+            var l = t;
+            (l && --l,
               r("FBLogger")("ads").warn(
                 "GraphAPIRetry.retryGraphAPI: %s more retries",
-                t,
+                l,
               ),
-              t === 0 || o(a) === !1
+              l === 0 || o(a) === !1
                 ? i(a)
                 : window.setTimeout(function () {
-                    n(p(e, t, o));
+                    n(p(e, l, o));
                   }, d));
           });
         })
@@ -50,16 +51,17 @@ __d(
         i === void 0 && (i = m),
         e.get(t).catch(function (l) {
           return new (u || (u = n("Promise")))(function (n, s) {
-            (o && --o,
+            var u = o;
+            (u && --u,
               r("FBLogger")("ads").warn(
                 "GraphAPIRetry.getWithCustomRetries: %s more retries, % ms delay",
-                o,
+                u,
                 a,
               ),
-              o === 0
+              u === 0
                 ? s(l)
                 : window.setTimeout(function () {
-                    n(g(e, t, o, a * i, i));
+                    n(g(e, t, u, a * i, i));
                   }, a));
           });
         })

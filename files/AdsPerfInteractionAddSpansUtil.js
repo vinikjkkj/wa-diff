@@ -3,17 +3,18 @@ __d(
   [
     "AdsMgmtPreloaderLoggerUtils",
     "AdsMgmtStartupLogger",
+    "ExecutionEnvironment",
     "InteractionTracingMetrics",
     "concatArrays",
     "performance",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e;
-    function s(e) {
+    var e, s;
+    function u(e) {
       return e.replace(/\d{2,}/g, "{ID}");
     }
-    function u(e, t) {
+    function c(e, t) {
       var n = e.eventType,
         r = e.start;
       return {
@@ -21,16 +22,16 @@ __d(
         entryPointStartBeforeInteractionStart: t - r,
       };
     }
-    function c(e, t) {
+    function d(e, t) {
       return e + ":" + t;
     }
-    function d(e, t, n, o, a) {
+    function m(e, t, n, o, a) {
       var i,
         l = n.defaultAnnotations,
-        u = n.spanEnd,
+        s = n.spanEnd,
         c = n.spanStart,
         d = l.eventType,
-        p = e.consumers,
+        m = e.consumers,
         _ = e.request,
         f = e.resultStatus,
         g = _.method,
@@ -39,7 +40,7 @@ __d(
         C = _.path,
         b = _.source,
         v = b != null ? b + " " : "",
-        S = s(h),
+        S = u(h),
         R = "[Preloader] [" + d + "] " + v + S,
         L =
           y instanceof FormData
@@ -52,19 +53,19 @@ __d(
           fields: L,
           method: g,
           resultStatus: f != null ? f : "unknown",
-          consumers: p != null ? p : [],
+          consumers: m != null ? m : [],
         };
       (r("InteractionTracingMetrics").addSubspan(
         t,
         R,
         "AdsEntryPoints",
         c,
-        u,
+        s,
         babelHelpers.extends({}, l, E),
       ),
-        m(a, { eventType: d, queryKey: o }));
+        p(a, { eventType: d, queryKey: o }));
     }
-    function m(e, t) {
+    function p(e, t) {
       var n = t.eventType,
         r = t.queryKey;
       e.forEach(function (e) {
@@ -72,7 +73,7 @@ __d(
         t.is_preloaded === !0 && t.query_key === r && (t.eventType = "AP_" + n);
       });
     }
-    function p(e, t, n) {
+    function _(e, t, n) {
       var o = n.defaultAnnotations,
         a = n.spanEnd,
         i = n.spanStart,
@@ -87,7 +88,7 @@ __d(
         babelHelpers.extends({}, o),
       );
     }
-    function _(e, t) {
+    function f(e, t) {
       var n = r("InteractionTracingMetrics").get(e);
       if (n) {
         var o = n.start,
@@ -106,24 +107,24 @@ __d(
             l = r.start,
             s = a != null ? a : l;
           if (!(s < o)) {
-            var c = {
+            var u = {
               spanStart: Math.max(l, o),
               spanEnd: s,
-              defaultAnnotations: u(r, o),
+              defaultAnnotations: c(r, o),
             };
             switch (r.type) {
               case "Preload": {
-                d(r, e, c, n, i);
+                m(r, e, u, n, i);
                 break;
               }
               case "Bootload":
-                p(r, e, c);
+                _(r, e, u);
             }
           }
         });
       }
     }
-    function f(e) {
+    function g(e) {
       var t = o("AdsMgmtStartupLogger").getLoomServerData(e);
       t != null &&
         Object.keys(t).forEach(function (n) {
@@ -143,7 +144,7 @@ __d(
             o("AdsMgmtStartupLogger").addAnnotationsToTrace(e));
         });
     }
-    function g(e) {
+    function h(e) {
       var t = function () {
         var t = n.int,
           o = n.marker,
@@ -178,7 +179,7 @@ __d(
       ))
         t();
     }
-    function h(t) {
+    function y(t) {
       var n = 0,
         o = 0;
       ((e || (e = r("performance"))) != null &&
@@ -199,146 +200,36 @@ __d(
           o,
         ));
     }
-    var y = '{"require":[["Bootloader","handlePayload"';
-    function C(e) {
-      var t = 0,
-        n = document.querySelectorAll("script[data-content-len][data-sjs]");
-      (n.forEach(function (e) {
-        var n,
-          r = (n = e.textContent) != null ? n : "";
-        if (r.startsWith(y)) {
-          var o = e.getAttribute("data-content-len");
-          if (o != null) {
-            var a = parseInt(o, 10);
-            isNaN(a) || (t += a);
-          }
-        }
-      }),
-        r("InteractionTracingMetrics").addAnnotationInt(
-          e,
-          "bootloader_payload_html_bytes",
-          t,
-        ));
-    }
+    var C = '{"require":[["Bootloader","handlePayload"';
     function b(e) {
-      var t = e.indexOf("?"),
-        n = t === -1 ? e : e.substring(0, t);
-      return (
-        n.substring(n.lastIndexOf(".") + 1) === "js" &&
-        !n.includes("rsrc-translations.php")
+      var t = 0;
+      if ((s || (s = r("ExecutionEnvironment"))).canUseDOM) {
+        var n = document.querySelectorAll("script[data-content-len][data-sjs]");
+        n.forEach(function (e) {
+          var n,
+            r = (n = e.textContent) != null ? n : "";
+          if (r.startsWith(C)) {
+            var o = e.getAttribute("data-content-len");
+            if (o != null) {
+              var a = parseInt(o, 10);
+              isNaN(a) || (t += a);
+            }
+          }
+        });
+      }
+      r("InteractionTracingMetrics").addAnnotationInt(
+        e,
+        "bootloader_payload_html_bytes",
+        t,
       );
     }
-    function v(e, t) {
-      return t === 0
-        ? e > 0
-          ? "hit"
-          : "opaque"
-        : t < e
-          ? "revalidated"
-          : "miss";
-    }
-    function S(t) {
-      if (
-        !(
-          (e || (e = r("performance"))) == null ||
-          typeof (e || (e = r("performance"))).getEntriesByType != "function"
-        )
-      ) {
-        var n = {
-          hitCount: 0,
-          missBytes: 0,
-          missCount: 0,
-          opaqueCount: 0,
-          revalidatedBytes: 0,
-          revalidatedCount: 0,
-          swCount: 0,
-          totalCount: 0,
-        };
-        ((e || (e = r("performance")))
-          .getEntriesByType("resource")
-          .forEach(function (e) {
-            if (b(e.name)) {
-              var t = e.encodedBodySize,
-                r = e.transferSize,
-                o = e.workerStart;
-              (n.totalCount++, o > 0 && n.swCount++);
-              e: {
-                var a = v(t, r);
-                if (a === "hit") {
-                  n.hitCount++;
-                  break e;
-                }
-                if (a === "opaque") {
-                  n.opaqueCount++;
-                  break e;
-                }
-                if (a === "revalidated") {
-                  (n.revalidatedCount++, (n.revalidatedBytes += r));
-                  break e;
-                }
-                if (a === "miss") {
-                  (n.missCount++, (n.missBytes += r));
-                  break e;
-                }
-                throw Error(
-                  "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                    a,
-                );
-              }
-            }
-          }),
-          r("InteractionTracingMetrics").addAnnotationInt(
-            t,
-            "js_rt_total_count",
-            n.totalCount,
-          ),
-          r("InteractionTracingMetrics").addAnnotationInt(
-            t,
-            "js_rt_hit_count",
-            n.hitCount,
-          ),
-          r("InteractionTracingMetrics").addAnnotationInt(
-            t,
-            "js_rt_opaque_count",
-            n.opaqueCount,
-          ),
-          r("InteractionTracingMetrics").addAnnotationInt(
-            t,
-            "js_rt_revalidated_count",
-            n.revalidatedCount,
-          ),
-          r("InteractionTracingMetrics").addAnnotationInt(
-            t,
-            "js_rt_miss_count",
-            n.missCount,
-          ),
-          r("InteractionTracingMetrics").addAnnotationInt(
-            t,
-            "js_rt_sw_count",
-            n.swCount,
-          ),
-          r("InteractionTracingMetrics").addAnnotationInt(
-            t,
-            "js_rt_revalidated_bytes",
-            n.revalidatedBytes,
-          ),
-          r("InteractionTracingMetrics").addAnnotationInt(
-            t,
-            "js_rt_miss_bytes",
-            n.missBytes,
-          ));
-      }
-    }
-    ((l.replaceIDsInSpanName = s),
-      (l.getCallName = c),
-      (l.addEntryPointDataToTrace = _),
-      (l.addServerDataToTrace = f),
-      (l.addPreloaderEventsToTrace = g),
-      (l.addTotalSizesDownloadedDuringLoad = h),
-      (l.addBootloaderPayloadHTMLBytesToTrace = C),
-      (l.isJSResource = b),
-      (l.getJSResourceCacheOutcome = v),
-      (l.addJSResourceCacheOutcomesToTrace = S));
+    ((l.replaceIDsInSpanName = u),
+      (l.getCallName = d),
+      (l.addEntryPointDataToTrace = f),
+      (l.addServerDataToTrace = g),
+      (l.addPreloaderEventsToTrace = h),
+      (l.addTotalSizesDownloadedDuringLoad = y),
+      (l.addBootloaderPayloadHTMLBytesToTrace = b));
   },
   98,
 );

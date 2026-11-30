@@ -42,7 +42,9 @@ __d(
       });
     }
     function p(e, t, n) {
-      return e === "daily" ? parseFloat(t) || 0 : parseFloat(n) || 0;
+      return e === "daily"
+        ? parseFloat(String(t)) || 0
+        : parseFloat(String(n)) || 0;
     }
     function _(e) {
       var t = u(e).getValues(),

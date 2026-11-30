@@ -73,6 +73,15 @@ __d(
           ),
           enroll_status: n.basicFieldAccessorFactory(e, t, "enroll_status"),
           ratings: n.basicFieldAccessorFactory(e, t, "ratings"),
+          reviews_action_metadata: r(
+            "adsCreativeSourcingActionMetadataAccessorsFactory",
+          )(
+            function (t) {
+              var n;
+              return (n = e(t)) == null ? void 0 : n.reviews_action_metadata;
+            },
+            [].concat(t, ["reviews_action_metadata"]),
+          ),
           star_reviews: n.basicListFieldAccessorFactory(e, t, "star_reviews"),
           summary_rating: n.basicFieldAccessorFactory(e, t, "summary_rating"),
           top_reviews: n.basicListFieldAccessorFactory(e, t, "top_reviews"),

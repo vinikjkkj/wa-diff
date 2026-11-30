@@ -63,14 +63,14 @@ __d(
           }
       }
     }
-    function m(e, t) {
+    function m(e, t, n) {
       (o("AdsManagerTableQPLFlowLoggingUtils").emitNonCellStatusError(
         e,
         "id_list",
       ),
         r("AdsPEFilterLoadErrorAction").dispatch(
           { error: e },
-          { line: "143", module: "AdsPEFilterActions.js", moduleID: i.id },
+          { line: "144", module: "AdsPEFilterActions.js", moduleID: i.id },
         ),
         r("JSResource").loadAll(
           [
@@ -78,8 +78,8 @@ __d(
               "AdsPEFilterActions",
             ),
           ],
-          function (n) {
-            return n.dispatchToastCard(e, t);
+          function (r) {
+            (n == null ? void 0 : n()) !== !1 && r.dispatchToastCard(e, t);
           },
         ),
         r("AdsPerfInteractionsController").annotateFailure(
@@ -99,7 +99,20 @@ __d(
           },
         ));
     }
-    function p(e) {
+    function p(e, t) {
+      r("JSResource").loadAll(
+        [
+          r("JSResource")("AdsPETableToastUtils").__setRef(
+            "AdsPEFilterActions",
+          ),
+        ],
+        function (n) {
+          (t == null ? void 0 : t()) !== !1 &&
+            n.dispatchSortCandidateCapToastCard(e);
+        },
+      );
+    }
+    function _(e) {
       if (e) {
         var t = e.values,
           n = t.some(function (e) {
@@ -122,7 +135,8 @@ __d(
       (l.clearFilterSet = c),
       (l.removeCustomMetricFilter = d),
       (l.loadFilteredIDsError = m),
-      (l.removeIncompatibleNameFiltersFromFilterSet = p));
+      (l.showSortCandidateCapToast = p),
+      (l.removeIncompatibleNameFiltersFromFilterSet = _));
   },
   98,
 );

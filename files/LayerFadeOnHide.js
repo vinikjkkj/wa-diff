@@ -5,7 +5,7 @@ __d(
     "CSSFade",
     "Layer",
     "SubscriptionsHandler",
-    "UserAgent_DEPRECATED",
+    "UserAgent",
     "clearTimeout",
     "setTimeoutAcrossTransitions",
   ],
@@ -20,7 +20,7 @@ __d(
       return (
         (t.enable = function () {
           var e = this;
-          o("UserAgent_DEPRECATED").ie() < 9 ||
+          r("UserAgent").isBrowser("IE < 9") ||
             (this.$2 = this.$1.subscribe("starthide", function () {
               return e.$4();
             }));
@@ -36,14 +36,16 @@ __d(
           var e = this,
             t = !0,
             n = r("Layer").subscribe("show", function () {
-              (n.unsubscribe(), (t = !1));
+              var e;
+              ((e = n) == null || e.unsubscribe(), (t = !1));
             }),
             o = r("setTimeoutAcrossTransitions")(function () {
-              (n.unsubscribe(), (n = null));
-              var r = function () {
+              var r;
+              ((r = n) == null || r.unsubscribe(), (n = null));
+              var o = function () {
                 e.$1.finishHide();
               };
-              t ? e.$6(r) : r();
+              t ? e.$6(o) : o();
             }, 0);
           return (
             this.$3.addSubscriptions({

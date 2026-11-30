@@ -104,6 +104,16 @@ __d(
                 {
                   alias: null,
                   args: null,
+                  concreteType: "AdBusiness",
+                  kind: "LinkedField",
+                  name: "owning_business",
+                  plural: !1,
+                  selections: [t],
+                  storageKey: null,
+                },
+                {
+                  alias: null,
+                  args: null,
                   concreteType:
                     "MarketingMessageSubscriberPoolViewerPermissions",
                   kind: "LinkedField",
@@ -137,7 +147,16 @@ __d(
               kind: "LinkedField",
               name: "whatsapp_phone_number_current_status",
               plural: !1,
-              selections: [t],
+              selections: [
+                t,
+                {
+                  alias: null,
+                  args: null,
+                  kind: "ScalarField",
+                  name: "status",
+                  storageKey: null,
+                },
+              ],
               storageKey: null,
             },
             {

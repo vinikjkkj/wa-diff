@@ -10,7 +10,6 @@ __d(
     "AdsPECreationMode",
     "AdsPromotedObjectTypes",
     "SignalsHomeStandardEventToCustomEventMap",
-    "adsConvertAdObjectRecordToPlainJS",
     "adsDuplicationHasMixedObjectivesUtil",
     "emptyArray",
     "immutable",
@@ -332,7 +331,7 @@ __d(
           return o("AdsAPICampaignRecordUtilsShared").getPromotedObjectType(
             e,
             s,
-            r("adsConvertAdObjectRecordToPlainJS")(t),
+            t,
           );
         }),
         c = u[0];

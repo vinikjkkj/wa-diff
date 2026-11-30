@@ -3,9 +3,9 @@ __d(
   ["fbt", "invariant", "LocalDate", "LocalDateInterval", "isStringNullOrEmpty"],
   function (t, n, r, o, a, i, l, s, u) {
     "use strict";
-    var e = { text: s._(/*BTDS*/ "Custom"), value: "CUSTOM" },
+    var e = { text: s._(/*BTDS*/ ""), value: "CUSTOM" },
       c = { includeToday: !1, interval: null, option: null },
-      d = s._(/*BTDS*/ "Select dates");
+      d = s._(/*BTDS*/ "");
     function m(t) {
       var n = t.value;
       if (!n) return c;
@@ -47,11 +47,8 @@ __d(
       var n = D(e.start, t),
         r = D(e.end.subtractDays(1), t);
       return n === r
-        ? s._(/*BTDS*/ "{date}", [s._param("date", n)])
-        : s._(/*BTDS*/ "{startDate} \u2013 {endDate}", [
-            s._param("startDate", n),
-            s._param("endDate", r),
-          ]);
+        ? s._(/*BTDS*/ "", [s._param("date", n)])
+        : s._(/*BTDS*/ "", [s._param("startDate", n), s._param("endDate", r)]);
     }
     function _(e) {
       var t = e.option;
@@ -172,7 +169,7 @@ __d(
       return new (r("LocalDateInterval"))(e, e.addDays(1));
     }
     function T(e, t) {
-      return s._(/*BTDS*/ "{preset}: {dateRange}", [
+      return s._(/*BTDS*/ "", [
         s._param("preset", e),
         s._param("dateRange", t),
       ]);

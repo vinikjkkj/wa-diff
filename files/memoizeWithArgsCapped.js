@@ -17,10 +17,11 @@ __d(
           var o = t.apply(void 0, arguments);
           return o;
         }
-        var s = n.apply(void 0, arguments);
-        i.has(s) || i.set(s, t.apply(void 0, arguments));
-        var u = r("nullthrows")(i.get(s));
-        return u;
+        var s = i,
+          u = n.apply(void 0, arguments);
+        s.has(u) || s.set(u, t.apply(void 0, arguments));
+        var c = r("nullthrows")(s.get(u));
+        return c;
       };
     }
     l.default = s;

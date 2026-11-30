@@ -4,6 +4,7 @@ __d(
     "AsyncRequest",
     "FetchIntelligentComponentsDataRelay",
     "XAdsCMTipQEAsyncControllerRouteBuilder",
+    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -11,7 +12,7 @@ __d(
       return o("FetchIntelligentComponentsDataRelay")
         .loadMessage(e)
         .catch(function (e) {
-          throw e.message;
+          throw r("getErrorSafe")(e).message;
         });
     }
     var s = function (t, n) {

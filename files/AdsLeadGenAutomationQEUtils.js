@@ -28,17 +28,25 @@ __d(
         ).isEligibleForAdsUXUpperFunnelHarmonyQEWithExposureLogging()
       );
     }
-    function c(t) {
+    function c(e) {
+      return (
+        s(e) &&
+        o(
+          "adsBudgetFlexGKUtils",
+        ).isEligibleForAdsUXUpperFunnelHarmonyQEWithoutExposureLogging()
+      );
+    }
+    function d(t) {
       return r("justknobx")._("4741") ? e(t) : !1;
     }
-    function d(t, n) {
+    function m(t, n) {
       return t.every(function (t) {
         var r,
           o = (r = n.get(t.id)) == null ? void 0 : r.objective;
         return e(o);
       });
     }
-    function m(t, n) {
+    function p(t, n) {
       return t.every(function (t) {
         if (!e(n)) return !1;
         var r = o(
@@ -50,9 +58,10 @@ __d(
     ((l.isLeadsObjective = e),
       (l.isUpperFunnelObjective = s),
       (l.isUpperFunnelObjectiveAndInAUUXHarmonyGK = u),
-      (l.isLeadsObjectiveAndHasLGAEnabledKS = c),
-      (l.isEveryCampaignGroupLeadsObjective = d),
-      (l.isEveryCampaignSupportedForLeadsObjective = m));
+      (l.isUpperFunnelObjectiveAndInAUUXHarmonyGKWithoutExposureLogging = c),
+      (l.isLeadsObjectiveAndHasLGAEnabledKS = d),
+      (l.isEveryCampaignGroupLeadsObjective = m),
+      (l.isEveryCampaignSupportedForLeadsObjective = p));
   },
   98,
 );

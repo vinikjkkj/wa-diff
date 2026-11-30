@@ -32,7 +32,7 @@ __d(
       return {
         argumentDefinitions: [],
         kind: "Fragment",
-        metadata: { vultureHash: "8n-hk1lTtQ5K4e-XMpEX2y8-fi8=" },
+        metadata: null,
         name: "OmnichannelLinkSpecificationAdObjectSpecResolver",
         selections: [
           {

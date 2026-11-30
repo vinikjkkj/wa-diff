@@ -8,7 +8,7 @@ __d(
           calculateInterval: function (t) {
             return t;
           },
-          text: s._(/*BTDS*/ "Custom"),
+          text: s._(/*BTDS*/ ""),
           value: "CUSTOM",
         },
         PREVIOUS_PERIOD: {
@@ -19,7 +19,7 @@ __d(
               t.start,
             );
           },
-          text: s._(/*BTDS*/ "Previous period"),
+          text: s._(/*BTDS*/ ""),
           value: "PREVIOUS_PERIOD",
         },
         PREVIOUS_MONTH: {
@@ -29,7 +29,7 @@ __d(
               t.end.subtractMonths(1),
             );
           },
-          text: s._(/*BTDS*/ "Previous month"),
+          text: s._(/*BTDS*/ ""),
           value: "PREVIOUS_MONTH",
         },
         PREVIOUS_YEAR: {
@@ -39,7 +39,7 @@ __d(
               t.end.subtractYears(1),
             );
           },
-          text: s._(/*BTDS*/ "Previous year"),
+          text: s._(/*BTDS*/ ""),
           value: "PREVIOUS_YEAR",
         },
       },

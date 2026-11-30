@@ -2,17 +2,13 @@ __d(
   "AdsCreationAndEditingScenarioLoggerUtils",
   [
     "AdsDataAtom",
-    "AdsInterfacesUserConfig",
     "AdsManagerQPLUserFlowLogger",
     "AdsMgmtEditorUtils",
     "AdsPerfInteractionsController",
-    "AdsScenariosSpinnerTrackerManager",
     "QPLSharing",
     "QPLUserFlow",
     "adsGetInferredProductTypeSelectorAnnotationUtils",
-    "adsGetOnUnloadSubscriber",
     "justknobx",
-    "promiseDone",
     "qpl",
   ],
   function (t, n, r, o, a, i, l) {
@@ -20,44 +16,15 @@ __d(
     var e,
       s,
       u = [
-        "am_editor_validation",
-        "am_editor_campaign_sidebar_reach_estimate",
-        "am_editor_draft_sync",
-        "ads_mini_previews",
-      ],
-      c = [
         (s = r("qpl"))._(270217878, "7385"),
         s._(270211726, "6025"),
         s._(270213183, "85"),
         s._(270206671, "2052"),
       ],
-      d = r("adsGetOnUnloadSubscriber")(function () {});
-    function m(e, t, n) {
-      if (r("AdsInterfacesUserConfig").is_loading_marker_enabled) {
-        var o = n();
-        return (
-          r("AdsScenariosSpinnerTrackerManager").init({
-            trackingSurface: e,
-            blocklistSurface: t,
-          }),
-          o
-        );
-      }
-    }
-    function p(e) {
-      var t = r("AdsScenariosSpinnerTrackerManager").getTracker(),
-        n = r("AdsScenariosSpinnerTrackerManager").getUnsubscribe();
-      t &&
-        n &&
-        r("promiseDone")(t.allLoaded(), function () {
-          (e(), n());
-        });
-    }
-    var _ = "am_editor",
-      f = function (t, n, o) {
-        if ((n === void 0 && (n = "UNKNOWN"), d.unsubscribe(), t)) {
+      c = function (t, n, o) {
+        if ((n === void 0 && (n = "UNKNOWN"), t)) {
           var e;
-          for (var a of c)
+          for (var a of u)
             r("QPLUserFlow").endCancel(a, {
               annotations: { string: { source: n, destination: o } },
             });
@@ -69,39 +36,29 @@ __d(
           );
         }
       };
-    function g(e, t) {
-      e === void 0 && (e = !1);
-      var n = t.initial_route,
-        a = t.selected_ad_ids,
-        i = t.selected_adset_ids,
-        l = t.selected_campaign_ids;
-      return function () {
-        f(!1);
-        var t = n == null ? void 0 : n.givenName,
-          s,
-          u = {
-            string_array: {
-              campaign_group_ids: (l != null ? l : "").split(","),
-              campaign_ids: (i != null ? i : "").split(","),
-              adgroup_ids: (a != null ? a : "").split(","),
-            },
-          };
-        switch (t) {
-          case "creation_package":
-            s = r("qpl")._(270210471, "97");
-            break;
-        }
-        (s != null &&
-          o("AdsManagerQPLUserFlowLogger").start(s, { annotations: u }),
-          e && d.subscribe());
-      };
+    function d(e) {
+      var t = e.initial_route,
+        n = e.selected_ad_ids,
+        a = e.selected_adset_ids,
+        i = e.selected_campaign_ids,
+        l = t == null ? void 0 : t.givenName,
+        s,
+        u = {
+          string_array: {
+            campaign_group_ids: (i != null ? i : "").split(","),
+            campaign_ids: (a != null ? a : "").split(","),
+            adgroup_ids: (n != null ? n : "").split(","),
+          },
+        };
+      switch (l) {
+        case "creation_package":
+          s = r("qpl")._(270210471, "97");
+          break;
+      }
+      s != null &&
+        o("AdsManagerQPLUserFlowLogger").start(s, { annotations: u });
     }
-    function h() {
-      return function () {
-        d.unsubscribe();
-      };
-    }
-    function y(e, t, n) {
+    function m(e, t, n) {
       var a,
         i =
           (a = e == null ? void 0 : e.message) != null
@@ -145,10 +102,6 @@ __d(
               ),
             },
           ));
-    }
-    function C(e) {
-      var t;
-      return (t = m([_], u, e)) != null ? t : null;
     }
     (r("QPLSharing").onSharedPoint(
       "DRAFT_SYNC",
@@ -205,7 +158,7 @@ __d(
         function (t) {
           var n = t.options;
           []
-            .concat(c, [
+            .concat(u, [
               r("qpl")._(270211786, "2230"),
               r("qpl")._(270208708, "4878"),
               r("qpl")._(270216430, "1908"),
@@ -308,13 +261,10 @@ __d(
             });
         },
       ),
-      (l.EDIT_USER_FLOWS = c),
-      (l.logScenariosEnd = p),
-      (l.ABANDON_EDITOR_LOADED = f),
-      (l.getLogLoadEditorFromUrlStart = g),
-      (l.getLogLoadEditorEnd = h),
-      (l.logLoadEditorFail = y),
-      (l.logEditorScenariosStart = C));
+      (l.EDIT_USER_FLOWS = u),
+      (l.ABANDON_EDITOR_LOADED = c),
+      (l.logLoadEditorFromUrlStart = d),
+      (l.logLoadEditorFail = m));
   },
   98,
 );

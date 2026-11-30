@@ -49,39 +49,6 @@ __d(
       };
     }
     function d(e, t) {
-      r("AdsHelpTrayOpenChatThreadAction").dispatch(
-        {
-          data: {
-            callStatus: null,
-            chatInitiationArgs: t == null ? void 0 : t.chatInitiationArgs,
-            chatType: o("AdsOsmipChatTypeUtils").OSMIPChatType.AI_MESSENGER,
-            isNewThread: !0,
-            isOsmipEntrypoint: !1,
-            originatingAdsAIEntrypoint: t == null ? void 0 : t.adsAIEntrypoint,
-            threadGenerationID: e,
-            threadID: "",
-          },
-        },
-        { line: "112", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
-      );
-    }
-    function m(e, t) {
-      r("AdsHelpTrayOpenChatThreadAction").dispatch(
-        {
-          data: {
-            callStatus: null,
-            chatType: o("AdsOsmipChatTypeUtils").OSMIPChatType.AI_MESSENGER,
-            isNewThread: !0,
-            isOsmipEntrypoint: !1,
-            isThreadUpdate: !0,
-            threadGenerationID: t,
-            threadID: e,
-          },
-        },
-        { line: "133", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
-      );
-    }
-    function p(e, t) {
       var n;
       r("AdsHelpTrayOpenChatThreadAction").dispatch(
         {
@@ -100,7 +67,40 @@ __d(
             threadID: e,
           },
         },
-        { line: "160", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
+        { line: "116", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
+      );
+    }
+    function m(e) {
+      r("AdsHelpTrayOpenChatThreadAction").dispatch(
+        {
+          data: {
+            callStatus: null,
+            chatType: o("AdsOsmipChatTypeUtils").OSMIPChatType
+              .HUMAN_AGENT_MESSENGER,
+            isNewThread: !0,
+            isOsmipEntrypoint: !1,
+            threadGenerationID: e,
+            threadID: "",
+          },
+        },
+        { line: "136", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
+      );
+    }
+    function p(e, t) {
+      r("AdsHelpTrayOpenChatThreadAction").dispatch(
+        {
+          data: {
+            callStatus: null,
+            chatType: o("AdsOsmipChatTypeUtils").OSMIPChatType
+              .HUMAN_AGENT_MESSENGER,
+            isNewThread: !0,
+            isOsmipEntrypoint: !1,
+            isThreadUpdate: !0,
+            threadGenerationID: t,
+            threadID: e,
+          },
+        },
+        { line: "155", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
       );
     }
     function _(e) {
@@ -116,7 +116,7 @@ __d(
             threadID: "",
           },
         },
-        { line: "180", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
+        { line: "172", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
       );
     }
     function f(e, t) {
@@ -133,49 +133,16 @@ __d(
             threadID: e,
           },
         },
-        { line: "199", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
+        { line: "191", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
       );
     }
-    function g(e) {
-      r("AdsHelpTrayOpenChatThreadAction").dispatch(
-        {
-          data: {
-            callStatus: null,
-            chatType: o("AdsOsmipChatTypeUtils").OSMIPChatType
-              .HUMAN_AGENT_MESSENGER,
-            isNewThread: !0,
-            isOsmipEntrypoint: !1,
-            threadGenerationID: e,
-            threadID: "",
-          },
-        },
-        { line: "216", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
-      );
-    }
-    function h(e, t) {
-      r("AdsHelpTrayOpenChatThreadAction").dispatch(
-        {
-          data: {
-            callStatus: null,
-            chatType: o("AdsOsmipChatTypeUtils").OSMIPChatType
-              .HUMAN_AGENT_MESSENGER,
-            isNewThread: !0,
-            isOsmipEntrypoint: !1,
-            isThreadUpdate: !0,
-            threadGenerationID: t,
-            threadID: e,
-          },
-        },
-        { line: "235", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
-      );
-    }
-    function y(e, t) {
+    function g(e, t) {
       r("AdsHelpTrayOpenCaseDetailsAction").dispatch(
         { data: { callerID: t, caseID: e } },
-        { line: "252", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
+        { line: "208", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
       );
     }
-    function C(t, n, o, a, l, s, u, c, d) {
+    function h(t, n, o, a, l, s, u, c, d) {
       (n === void 0 && (n = null),
         o === void 0 && (o = null),
         a === void 0 && (a = !0),
@@ -200,10 +167,10 @@ __d(
             showGuidanceCard: a,
             source: t,
           },
-          { line: "274", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
+          { line: "230", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
         ));
     }
-    function b(t) {
+    function y(t) {
       switch (t.contentType) {
         case "ARTICLE":
           u(r("nullthrows")(t.id));
@@ -216,21 +183,21 @@ __d(
               r("qpl")._(228197768, "3323"),
             ),
             r("AdsHelpTrayPushToNavigationStackAction").dispatch(t, {
-              line: "299",
+              line: "255",
               module: "AdsHelpTrayUIActions.js",
               moduleID: i.id,
             }));
           break;
         default:
           r("AdsHelpTrayPushToNavigationStackAction").dispatch(t, {
-            line: "302",
+            line: "258",
             module: "AdsHelpTrayUIActions.js",
             moduleID: i.id,
           });
           break;
       }
     }
-    function v(e, t, n, o, a, l, s, u, c, d) {
+    function C(e, t, n, o, a, l, s, u, c, d) {
       (n === void 0 && (n = !1),
         r("AdsHelpTrayOpenMarketingProScheduleCallFlowAction").dispatch(
           {
@@ -247,10 +214,10 @@ __d(
               treatmentID: d,
             },
           },
-          { line: "326", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
+          { line: "282", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
         ));
     }
-    function S(e, t, n, o) {
+    function b(e, t, n, o) {
       (n === void 0 && (n = !1),
         r("AdsHelpTrayOpenMarketingProScheduleCallFlowAction").dispatch(
           {
@@ -262,10 +229,10 @@ __d(
               surface: o,
             },
           },
-          { line: "348", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
+          { line: "304", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
         ));
     }
-    function R(e, t, n, o, a, l, s) {
+    function v(e, t, n, o, a, l, s) {
       r("AdsHelpTrayOpenMetaProRequestChatFlowAction").dispatch(
         {
           data: {
@@ -278,16 +245,16 @@ __d(
             whatsappConsentData: a,
           },
         },
-        { line: "368", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
+        { line: "324", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
       );
     }
-    function L(e, t, n) {
+    function S(e, t, n) {
       r("AdsHelpTrayOpenMetaProRequestChatConfirmationFlowAction").dispatch(
         { data: { redirectURI: e, sbgProgramName: t, sourceTracking: n } },
-        { line: "386", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
+        { line: "342", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
       );
     }
-    function E(e, t, n) {
+    function R(e, t, n) {
       r("AdsHelpTrayOpenMetaProRequestChatErrorFlowAction").dispatch(
         {
           data: {
@@ -296,24 +263,24 @@ __d(
             sourceTracking: n,
           },
         },
-        { line: "396", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
+        { line: "352", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
       );
     }
-    function k(e) {
+    function L(e) {
       r("AdsHelpTrayOpenChatInboxAction").dispatch(e != null ? e : {}, {
-        line: "412",
+        line: "368",
         module: "AdsHelpTrayUIActions.js",
         moduleID: i.id,
       });
     }
-    function I(e) {
+    function E(e) {
       r("AdsHelpTrayOpenXfacAlrChatAction").dispatch(e, {
-        line: "418",
+        line: "374",
         module: "AdsHelpTrayUIActions.js",
         moduleID: i.id,
       });
     }
-    function T(e, t, n) {
+    function k(e, t, n) {
       var o = r("AdsHelpTrayGuidedFixViolationTypeEnum.facebook").cast(t);
       (o || s(0, 79787, t),
         r("AdsHelpTrayOpenGuidedFixPolicyDetailAction").dispatch(
@@ -325,38 +292,36 @@ __d(
               violationType: o,
             },
           },
-          { line: "433", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
+          { line: "389", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
         ));
     }
-    function D(e) {
+    function I(e) {
       var t = r("AdsHelpTrayGuidedFixViolationTypeEnum.facebook").cast(e);
       (t || s(0, 79787, e),
         r("AdsHelpTrayOpenGuidedFixRestrictionInfoAction").dispatch(
           { data: { violationType: t } },
-          { line: "451", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
+          { line: "407", module: "AdsHelpTrayUIActions.js", moduleID: i.id },
         ));
     }
     ((l.pushCMSIDToHistory = u),
       (l.attachPushCMSIDOnClick = c),
-      (l.openNewAIChatThread = d),
-      (l.updateNewAIChatThread = m),
-      (l.openChatThread = p),
-      (l.openNewALRChatThread = _),
-      (l.updateNewALRChatThread = f),
-      (l.openNewLBDSupportChatThread = g),
-      (l.updateNewLBDSupportChatThread = h),
-      (l.openCaseDetails = y),
-      (l.openContactSupportForm = C),
-      (l.pushToNavigationStack = b),
-      (l.openMarketingProEmbeddedCallFlow = v),
-      (l.openMarketingProRescheduleCallFlow = S),
-      (l.openMetaProRequestChatFlow = R),
-      (l.openMetaProRequestChatConfirmationFlow = L),
-      (l.openMetaProRequestChatErrorFlow = E),
-      (l.openChatInbox = k),
-      (l.openXfacAlr = I),
-      (l.openPolicyDetail = T),
-      (l.openRestrictionInfo = D));
+      (l.openChatThread = d),
+      (l.openNewALRChatThread = m),
+      (l.updateNewALRChatThread = p),
+      (l.openNewLBDSupportChatThread = _),
+      (l.updateNewLBDSupportChatThread = f),
+      (l.openCaseDetails = g),
+      (l.openContactSupportForm = h),
+      (l.pushToNavigationStack = y),
+      (l.openMarketingProEmbeddedCallFlow = C),
+      (l.openMarketingProRescheduleCallFlow = b),
+      (l.openMetaProRequestChatFlow = v),
+      (l.openMetaProRequestChatConfirmationFlow = S),
+      (l.openMetaProRequestChatErrorFlow = R),
+      (l.openChatInbox = L),
+      (l.openXfacAlr = E),
+      (l.openPolicyDetail = k),
+      (l.openRestrictionInfo = I));
   },
   98,
 );

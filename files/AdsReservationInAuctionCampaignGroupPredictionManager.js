@@ -18,7 +18,7 @@ __d(
             var e = this;
             a === void 0 && (a = "cg_direct");
             var i = this.$1.get(t);
-            i && window.clearTimeout(i);
+            i != null && window.clearTimeout(i);
             var l = a === "campaign_data" ? u : s,
               c = window.setTimeout(function () {
                 return e.$2(t, n, r, o);

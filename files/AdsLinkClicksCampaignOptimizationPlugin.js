@@ -74,7 +74,6 @@ __d(
                       o(
                         "CTXTrafficRemoveLinkClicksUtils",
                       ).shouldRemoveLinkClicksOptimization(
-                        !0,
                         "LinkClicksPlugin_mdReachImpressions",
                       )
                       ? []
@@ -94,7 +93,6 @@ __d(
                       o(
                         "CTXTrafficRemoveLinkClicksUtils",
                       ).shouldRemoveLinkClicksOptimization(
-                        !0,
                         "LinkClicksPlugin_mdConversations",
                       )
                       ? []
@@ -123,7 +121,6 @@ __d(
                     o(
                       "CTXTrafficRemoveLinkClicksUtils",
                     ).shouldRemoveLinkClicksOptimization(
-                      !0,
                       "LinkClicksPlugin_sdLinkClicks",
                     ))
                   ? []
@@ -147,7 +144,6 @@ __d(
             o(
               "CTXTrafficRemoveLinkClicksUtils",
             ).shouldRemoveLinkClicksOptimization(
-              !0,
               "LinkClicksPlugin_defaultOptGoal",
             )
             ? r("AdsAPIOptimizationGoals").CONVERSATIONS

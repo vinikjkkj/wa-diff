@@ -66,7 +66,6 @@ __d(
       (l.getAdAccountPassesHEFAutomationUnificationGK = p),
       (l.isCampaignGroupRegulatedAndIneligibleForAutomationUnification = _),
       (l.isRegulatedCampaignGroupEligibleForAutomationUnification = f),
-      (l.getAdAccountPassesHECFBroadGeoLaunchGK = g),
       (l.isCampaignGroupRegulatedAndEligibleForBroadGeo = h));
   },
   98,

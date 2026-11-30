@@ -1,6 +1,6 @@
 __d(
   "VCECroppingUtils",
-  ["VCEConstants", "shallowEqual"],
+  ["VCEConstants", "justknobx", "shallowEqual"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
@@ -93,21 +93,6 @@ __d(
       };
     }
     function p(e, t, n) {
-      return {
-        aspect_ratio: e.aspect_ratio,
-        crop_section_top_x: Math.round(e.crop_section_relative_top_x * t),
-        crop_section_top_y: Math.round(e.crop_section_relative_top_y * n),
-        crop_section_width: Math.round(e.crop_section_relative_width * t),
-        crop_section_height: Math.round(e.crop_section_relative_height * n),
-        crop_section_relative_top_x: e.crop_section_relative_top_x,
-        crop_section_relative_top_y: e.crop_section_relative_top_y,
-        crop_section_relative_width: e.crop_section_relative_width,
-        crop_section_relative_height: e.crop_section_relative_height,
-        displayed_video_width: t,
-        displayed_video_height: n,
-      };
-    }
-    function _(e, t, n) {
       var r = Math.round(e / n.crop_section_relative_width),
         o = Math.round(t / n.crop_section_relative_height);
       return {
@@ -128,7 +113,7 @@ __d(
         displayed_video_height: o,
       };
     }
-    function f(e) {
+    function _(e) {
       if (e && e.aspect_ratio !== "ORIGINAL") {
         var t = e.crop_section_height,
           n = e.crop_section_width,
@@ -140,10 +125,23 @@ __d(
       }
       return !1;
     }
-    function g(e, t) {
+    function f(e, t) {
       return e != null && t != null ? r("shallowEqual")(e, t) : e == t;
     }
-    var h = function (t) {
+    function g(e, t) {
+      return _(e) && !f(e, t);
+    }
+    function h(e, t, n) {
+      var o = r("justknobx")._("6111");
+      if (!o) return !_(e) || !(!f(e, t) || n);
+      if (e == null || e.aspect_ratio === "ORIGINAL") return !0;
+      var a = e.crop_section_height,
+        i = e.crop_section_width,
+        l = e.displayed_video_height,
+        s = e.displayed_video_width;
+      return i > s || a > l ? !0 : !(g(e, t) || n);
+    }
+    var y = function (t) {
       return t.every(function (e) {
         return e.crops == null;
       });
@@ -154,11 +152,12 @@ __d(
       (l.deriveCenteredWindowCoordinates = c),
       (l.emptyWindowCoordinates = d),
       (l.getOriginalVideoCroppingParams = m),
-      (l.updateCroppingParamsFromOriginalVideoDimensions = p),
-      (l.estimateAbsCropParamsFromRelativeParams = _),
-      (l.isValidCroppingParams = f),
-      (l.isIdenticalCroppingParams = g),
-      (l.isCroppingChangeSetEmpty = h));
+      (l.estimateAbsCropParamsFromRelativeParams = p),
+      (l.isValidCroppingParams = _),
+      (l.isIdenticalCroppingParams = f),
+      (l.haveCroppingParamsChanged = g),
+      (l.shouldDisableCropAndTrimApply = h),
+      (l.isCroppingChangeSetEmpty = y));
   },
   98,
 );

@@ -43,45 +43,47 @@ __d(
           return ((this.$3 = !0), this);
         }),
         (n.get = function (n, a) {
+          var t;
           this.requestSpec = this.requestSpec.__setCacheInfo({
             duration: this.$2 == null ? -1 : this.$2,
             clearCache: this.$1,
             topLevelCacheKey: a,
             returnIsCached: this.$3,
           });
-          var t = d(
-            this.requestSpec.name,
-            this.requestSpec.path,
-            babelHelpers.extends({}, this.requestSpec.params, n),
-            this.$4,
-          );
+          var i = (t = this.requestSpec.params) != null ? t : {},
+            l = d(
+              this.requestSpec.name,
+              this.requestSpec.path,
+              babelHelpers.extends({}, i, n),
+              this.$4,
+            );
           if (!this.$1)
             if (p(a)) {
-              var i = r("getByPath")(u, [a, t]);
-              if (i != null) return i;
+              var c = r("getByPath")(u, [a, l]);
+              if (c != null) return c;
             } else {
-              var l = s.get(t);
-              if (l)
+              var m = s.get(l);
+              if (m)
                 return this.$3
-                  ? l.then(function (e) {
+                  ? m.then(function (e) {
                       return babelHelpers.extends({}, e, { __isCached: !0 });
                     })
-                  : l;
+                  : m;
             }
-          var c = this.requestSpec.get(n).catch(function (n) {
+          var f = this.requestSpec.get(n).catch(function (t) {
             if (p(a)) {
-              _(a, t, c);
-              var r = u[a];
+              _(a, l, f);
+              var n = u[a];
               window.setTimeout(
                 function () {
-                  delete r[t];
+                  delete n[l];
                 },
                 e * o("DateConsts").SEC_PER_MIN * o("DateConsts").MS_PER_SEC,
               );
-            } else s.set(t, c, null, e);
-            throw n;
+            } else s.set(l, f, null, e);
+            throw t;
           });
-          return (p(a) ? _(a, t, c) : s.set(t, c, null, this.$2), c);
+          return (p(a) ? _(a, l, f) : s.set(l, f, null, this.$2), f);
         }),
         t
       );

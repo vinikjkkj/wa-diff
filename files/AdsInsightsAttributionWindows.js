@@ -32,21 +32,18 @@ __d(
       return r("nullthrows")(f(e));
     }
     function f(e) {
-      return x()[e];
+      return D()[e];
     }
     function g() {
-      return ["dda"];
-    }
-    function h() {
       return r("AdsInsightsAttributionWindowConfig").defaultWindow;
     }
-    function y() {
+    function h() {
       return ["1d_ev", "1d_ev_all_conversions", "1d_ev_first_conversion"];
     }
-    function C() {
+    function y() {
       return r("AdsInsightsAttributionWindowConfig").inlineWindow;
     }
-    function b() {
+    function C() {
       return [
         "skan_click",
         "skan_click_second_postback",
@@ -56,14 +53,14 @@ __d(
         "skan_view_third_postback",
       ];
     }
-    function v() {
+    function b() {
       return [
         "incrementality",
         "incrementality_all_conversions",
         "incrementality_first_conversion",
       ];
     }
-    function S() {
+    function v() {
       return [
         "1d_click",
         "7d_click",
@@ -78,7 +75,7 @@ __d(
         "incrementality_all_conversions",
       ];
     }
-    function R() {
+    function S() {
       return [
         "1d_click_first_conversion",
         "7d_click_first_conversion",
@@ -88,37 +85,37 @@ __d(
         "incrementality_first_conversion",
       ];
     }
-    function L() {
+    function R() {
       return [
         "1d_click_all_conversions",
         "7d_click_all_conversions",
         "28d_click_all_conversions",
       ];
     }
-    function E() {
+    function L() {
       return [
         "1d_click_first_conversion",
         "7d_click_first_conversion",
         "28d_click_first_conversion",
       ];
     }
-    function k() {
+    function E() {
       var e = [r("AdsInsightsAttributionWindowConfig").defaultWindow];
       return e.sort();
     }
-    function I() {
+    function k() {
       return r("AdsInsightsAttributionWindowConfig").viewThroughWindows;
     }
-    function T() {
+    function I() {
       return ["1d_view_all_conversions"];
     }
-    function D() {
+    function T() {
       return ["1d_view_first_conversion"];
     }
-    function x() {
+    function D() {
       return r("AdsInsightsAttributionWindowConfig").windowValues;
     }
-    function $(e) {
+    function x(e) {
       switch (e.event_type) {
         case r("AccountAttributionEvent").CLICK_THROUGH:
           switch (e.window_days) {
@@ -153,7 +150,7 @@ __d(
           return null;
       }
     }
-    var P =
+    var $ =
       ((e = {}),
       (e["1d_click"] = {
         event_type: (s = r("AccountAttributionEvent")).CLICK_THROUGH,
@@ -166,139 +163,136 @@ __d(
       (e["28d_view"] = { event_type: s.VIEW_THROUGH, window_days: 28 }),
       (e["1d_ev"] = { event_type: s.ENGAGED_VIDEO_VIEW, window_days: 1 }),
       e);
-    function N(e) {
+    function P(e) {
       var t;
-      return (t = P[e]) != null ? t : null;
+      return (t = $[e]) != null ? t : null;
     }
-    function M(e) {
+    function N(e) {
       var t = [],
         n = e == null ? void 0 : e.attribution_spec;
       return (
         n != null &&
           n.forEach(function (e) {
-            var n = $(e);
+            var n = x(e);
             n && t.push(n);
           }),
         t.length === 0 ? m() : t
       );
     }
-    var w = r("adsMemoizeWithArgs")(
-      function (e) {
-        return M(e);
-      },
-      function (e) {
-        var t;
-        return (t = e == null ? void 0 : e.account_id) != null ? t : "";
-      },
-      i.id,
-    );
-    function A() {
-      return ["28d_click", "1d_view"];
-    }
-    var F = (u = r("memoizeStringOnly"))(function (e) {
+    var M = r("adsMemoizeWithArgs")(
+        function (e) {
+          return N(e);
+        },
+        function (e) {
+          var t;
+          return (t = e == null ? void 0 : e.account_id) != null ? t : "";
+        },
+        i.id,
+      ),
+      w = (u = r("memoizeStringOnly"))(function (e) {
         return d()
           .map(function (e) {
             return e;
           })
           .includes(e);
       }),
-      O = u(function (e) {
+      A = u(function (e) {
         return p()
           .map(function (e) {
             return e;
           })
           .includes(e);
       }),
-      B = u(function (e) {
-        return L()
-          .map(function (e) {
-            return e;
-          })
-          .includes(e);
-      }),
-      W = u(function (e) {
-        return E()
-          .map(function (e) {
-            return e;
-          })
-          .includes(e);
-      }),
-      q = u(function (e) {
-        return e === r("AdsInsightsAttributionWindowConfig").defaultWindow;
-      }),
-      U = u(function (e) {
-        return y()
-          .map(function (e) {
-            return e;
-          })
-          .includes(e);
-      }),
-      V = u(function (e) {
-        return S()
-          .map(function (e) {
-            return e;
-          })
-          .includes(e);
-      }),
-      H = u(function (e) {
+      F = u(function (e) {
         return R()
           .map(function (e) {
             return e;
           })
           .includes(e);
       }),
-      G = u(function (e) {
+      O = u(function (e) {
+        return L()
+          .map(function (e) {
+            return e;
+          })
+          .includes(e);
+      }),
+      B = u(function (e) {
+        return e === r("AdsInsightsAttributionWindowConfig").defaultWindow;
+      }),
+      W = u(function (e) {
+        return h()
+          .map(function (e) {
+            return e;
+          })
+          .includes(e);
+      }),
+      q = u(function (e) {
+        return v()
+          .map(function (e) {
+            return e;
+          })
+          .includes(e);
+      }),
+      U = u(function (e) {
+        return S()
+          .map(function (e) {
+            return e;
+          })
+          .includes(e);
+      }),
+      V = u(function (e) {
         return c().indexOf(e) !== -1;
       }),
-      z = u(function (e) {
+      H = u(function (e) {
+        return k()
+          .map(function (e) {
+            return e;
+          })
+          .includes(e);
+      }),
+      G = u(function (e) {
         return I()
           .map(function (e) {
             return e;
           })
           .includes(e);
       }),
-      j = u(function (e) {
+      z = u(function (e) {
         return T()
           .map(function (e) {
             return e;
           })
           .includes(e);
       }),
-      K = u(function (e) {
-        return D()
+      j = u(function (e) {
+        return C()
           .map(function (e) {
             return e;
           })
           .includes(e);
       }),
-      Q = u(function (e) {
+      K = u(function (e) {
         return b()
           .map(function (e) {
             return e;
           })
           .includes(e);
-      }),
-      X = u(function (e) {
-        return v()
-          .map(function (e) {
-            return e;
-          })
-          .includes(e);
       });
-    function Y() {
+    function Q() {
       return r("justknobx")._("5492") ? ["custom"] : ["28d_passback"];
     }
-    var J = u(function (e) {
+    var X = u(function (e) {
         return ["custom", "28d_passback"].includes(e);
       }),
-      Z = u(function (e) {
+      Y = u(function (e) {
         return e !== "dda";
       }),
-      ee = r("adsMemoizeWithArgs")(
+      J = r("adsMemoizeWithArgs")(
         function (e) {
           var t = [];
           for (var n of e) {
-            var r = $(n);
+            var r = x(n);
             r && t.push(r);
           }
           return t;
@@ -308,7 +302,7 @@ __d(
         },
         i.id,
       ),
-      te = [
+      Z = [
         "default",
         "1d_ev",
         "1d_ev_all_conversions",
@@ -340,48 +334,35 @@ __d(
     ((l.getIDs = c),
       (l.getAttentionIDs = d),
       (l.getFacebookDefaultIDs = m),
-      (l.getClickIDs = p),
       (l.getDays = _),
-      (l.getDaysOrNull = f),
-      (l.getDataDrivenIDs = g),
-      (l.getDefault = h),
-      (l.getEVC = y),
-      (l.getInline = C),
-      (l.getSkanIDs = b),
-      (l.getIncrementalityIDs = v),
-      (l.getAllConversionIDs = S),
-      (l.getFirstConversionIDs = R),
-      (l.getAllConversionClickIDs = L),
-      (l.getFirstConversionClickIDs = E),
-      (l.getDefaultWindows = k),
-      (l.getViewIDs = I),
-      (l.getAllViewIDs = T),
-      (l.getFirstViewIDs = D),
-      (l.getWindowValues = x),
-      (l.getWindowfromAttributionSpec = $),
-      (l.getAttributionSpecFromWindow = N),
-      (l.getDefaultWindowfromAccount = M),
-      (l.getDefaultWindowfromAccountCached = w),
-      (l.getSystemDefaultWindowCombination = A),
-      (l.isAttention = F),
-      (l.isClick = O),
-      (l.isAllClick = B),
-      (l.isFirstClick = W),
-      (l.isDefault = q),
-      (l.isEVC = U),
-      (l.isAllConversion = V),
-      (l.isFirstConversion = H),
-      (l.isValid = G),
-      (l.isView = z),
-      (l.isAllView = j),
-      (l.isFirstView = K),
-      (l.isSKAN = Q),
-      (l.isIncrementality = X),
-      (l.getPassbackIDs = Y),
-      (l.isPassback = J),
-      (l.isSupportedForExport = Z),
-      (l.getDefaultAttributionWindows = ee),
-      (l.SUPPORTED_ATTRIBUTION_WINDOWS = te));
+      (l.getDefault = g),
+      (l.getInline = y),
+      (l.getSkanIDs = C),
+      (l.getIncrementalityIDs = b),
+      (l.getDefaultWindows = E),
+      (l.getWindowfromAttributionSpec = x),
+      (l.getAttributionSpecFromWindow = P),
+      (l.getDefaultWindowfromAccount = N),
+      (l.getDefaultWindowfromAccountCached = M),
+      (l.isAttention = w),
+      (l.isClick = A),
+      (l.isAllClick = F),
+      (l.isFirstClick = O),
+      (l.isDefault = B),
+      (l.isEVC = W),
+      (l.isAllConversion = q),
+      (l.isFirstConversion = U),
+      (l.isValid = V),
+      (l.isView = H),
+      (l.isAllView = G),
+      (l.isFirstView = z),
+      (l.isSKAN = j),
+      (l.isIncrementality = K),
+      (l.getPassbackIDs = Q),
+      (l.isPassback = X),
+      (l.isSupportedForExport = Y),
+      (l.getDefaultAttributionWindows = J),
+      (l.SUPPORTED_ATTRIBUTION_WINDOWS = Z));
   },
   98,
 );

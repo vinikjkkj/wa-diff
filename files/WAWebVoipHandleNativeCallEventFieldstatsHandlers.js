@@ -9,7 +9,6 @@ __d(
     "WAWebCallRandomIdStore",
     "WAWebCallUserJourneyGating",
     "WAWebCallWamEvent",
-    "WAWebCoreActionsODS",
     "WAWebJoinableCallWamEvent",
     "WAWebODS",
     "WAWebPonyfillsIdleCallback",
@@ -1189,7 +1188,7 @@ __d(
               ])),
           ));
       } catch (e) {
-        (o("WAWebCoreActionsODS").logCallFieldstatsPersistenceCleanupFailed(),
+        (r("WAWebODS").incr("web.call.fieldstats.persistence_cleanup_failed"),
           o("WALogger")
             .ERROR(
               A ||

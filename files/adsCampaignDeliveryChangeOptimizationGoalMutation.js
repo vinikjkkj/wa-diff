@@ -2,11 +2,13 @@ __d(
   "adsCampaignDeliveryChangeOptimizationGoalMutation",
   [
     "AdCampaignDestination",
+    "AdsAPIBidConstraintSource",
     "AdsAPIBidConstraints",
     "AdsAPIBidStrategies",
     "AdsAPICampaignRecordUtils",
     "AdsAPIObjectives",
     "AdsAPIOptimizationGoals",
+    "AdsAppCustomConversionIdentityUtils",
     "AdsAppUtils",
     "AdsBuyingTypes",
     "AdsCampaignGroupUtils",
@@ -17,6 +19,7 @@ __d(
     "AdsCostStrategyUtils",
     "AdsDeliveryContainerUtils",
     "AdsFrequencyControlGKUtils",
+    "AdsModeBasedBiddingUtils",
     "AdsMutators",
     "AdsOptimizationUtils",
     "AdsRecommendationIaaExperimentUtils",
@@ -25,6 +28,8 @@ __d(
     "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
     "AdsValueOptimizationUtils",
     "CampaignDefaultBudgetConfig",
+    "LeadAdsQualityVolumeGoalUtils",
+    "LeadNurturingFeatureGating",
     "adsBillingEventGetDefaultDEPRECATED",
     "adsCampaignConvertUSDBudgetToCurrency",
     "adsCampaignGetBudgetMode",
@@ -32,21 +37,34 @@ __d(
     "adsTargetFrequencyInAuctionMutationUtils",
     "gkx",
     "immutable",
+    "isConsiderationPlacementLocked",
+    "isTargetFrequency",
     "shouldPreserveMinROASSettingsOnOptimizationGoalChange",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = new Date(2019, 6, 31),
-      s = function (t, n, a, i) {
+      s = {
+        audience_network_positions: [],
+        facebook_positions: [],
+        instagram_positions: [],
+        messenger_positions: [],
+        oculus_positions: [],
+        threads_positions: [],
+        whatsapp_positions: [],
+      },
+      u = function (t, n, a, i) {
         var e =
           t.bid_amount != null
             ? r("AdsCampaignRecordAccessors").bid_amount.set(null, t)
             : t;
         if (
-          e.bid_strategy !==
+          e.bid_constraint_source ===
+            r("AdsAPIBidConstraintSource").INHERITED ||
+          (e.bid_strategy !==
             r("AdsAPIBidStrategies").LOWEST_COST_WITH_BID_CAP &&
-          e.bid_strategy !== r("AdsAPIBidStrategies").TARGET_COST &&
-          e.bid_strategy !== r("AdsAPIBidStrategies").COST_CAP
+            e.bid_strategy !== r("AdsAPIBidStrategies").TARGET_COST &&
+            e.bid_strategy !== r("AdsAPIBidStrategies").COST_CAP)
         )
           return e;
         var l = r("AdsCampaignOptimizationPluginResolver")
@@ -71,7 +89,7 @@ __d(
           );
         return r("AdsCampaignRecordAccessors").bid_amount.set(s, e);
       },
-      u = function (t, n) {
+      c = function (t, n) {
         var e;
         if (t.optimization_goal !== r("AdsAPIOptimizationGoals").QUALITY_LEAD)
           return n;
@@ -81,13 +99,44 @@ __d(
           r("AdsCampaignRecordAccessors").promoted_object.page_id.set(a),
         )(n);
       },
-      c = function (t) {
+      d = [
+        r("AdsAPIOptimizationGoals").LEAD_GENERATION,
+        r("AdsAPIOptimizationGoals").QUALITY_LEAD,
+      ],
+      m = function (t, n, a, i, l) {
+        var e, s;
+        if (
+          !d.includes(t.optimization_goal) ||
+          !d.includes(a) ||
+          !o("LeadNurturingFeatureGating").shouldShowQualityVolumeDesign(
+            i,
+            o("AdsAPICampaignRecordUtils").getDestinationType(n),
+            l,
+            ((e = t.promoted_object) == null
+              ? void 0
+              : e.lead_ads_quality_volume_setting) != null,
+          )
+        )
+          return n;
+        var u = o(
+          "LeadAdsQualityVolumeGoalUtils",
+        ).getDefaultQVPSettingForOptimizationGoal(a);
+        return u ===
+          ((s = n.promoted_object) == null
+            ? void 0
+            : s.lead_ads_quality_volume_setting)
+          ? n
+          : r(
+              "AdsCampaignRecordAccessors",
+            ).promoted_object.lead_ads_quality_volume_setting.set(u, n);
+      },
+      p = function (t) {
         var e = t.bid_constraints;
         if (e == null) return t;
         var n = e.deleteIn([r("AdsAPIBidConstraints").ROAS_AVERAGE_FLOOR]);
         return r("AdsCampaignRecordAccessors").bid_constraints.set(n, t);
       },
-      d = function (t, n, a) {
+      _ = function (t, n, a) {
         var e,
           i = o("AdsCostStrategyUtils").getBidLegacyFieldsValueByBidStrategy(n),
           l = i.MappedIsAutobid,
@@ -99,7 +148,7 @@ __d(
           e.is_average_price_pacing.set(s),
         )(t);
       },
-      m = function (t) {
+      f = function (t) {
         var e = t;
         return (
           o(
@@ -111,15 +160,22 @@ __d(
           e
         );
       },
-      p = function (t, n, a, i, l, s) {
-        var e = t.optimization_goal;
+      g = function (t, n, a, i, l, s) {
+        var e,
+          u = t.optimization_goal;
         if (
-          (e === r("AdsAPIOptimizationGoals").VIDEO_VIEWS ||
-            e === r("AdsAPIOptimizationGoals").THRUPLAY) &&
+          (u === r("AdsAPIOptimizationGoals").VIDEO_VIEWS ||
+            u === r("AdsAPIOptimizationGoals").THRUPLAY ||
+            (u === r("AdsAPIOptimizationGoals").SIX_SECOND_VIDEO_VIEWS &&
+              ((e = t.frequency_control_specs) == null
+                ? void 0
+                : e.some(function (e) {
+                    return e.get("type") === "TARGET";
+                  })) !== !0)) &&
           !l
         )
           return t;
-        var u = r("AdsCampaignOptimizationPluginResolver")
+        var c = r("AdsCampaignOptimizationPluginResolver")
           .resolve({
             objective: n,
             promotedObjectType: a,
@@ -127,13 +183,13 @@ __d(
               t,
             ),
           })
-          .getDefaultFrequencyControlSpecs(e, a, i, s);
+          .getDefaultFrequencyControlSpecs(u, a, i, s);
         return r("AdsCampaignRecordAccessors").frequency_control_specs.set(
-          r("immutable").fromJS(u),
+          r("immutable").fromJS(c),
           t,
         );
       },
-      _ = function (t) {
+      h = function (t) {
         if (t.pacing_type == null) return t;
         var e = t.pacing_type.includes("day_parting")
           ? ["day_parting"]
@@ -143,7 +199,7 @@ __d(
           t,
         );
       };
-    function f(e, t, n, a, i, l, s, u) {
+    function y(e, t, n, a, i, l, s, u) {
       if (
         (o("AdsDeliveryContainerUtils").isConversionsRoasOptimization(
           t,
@@ -233,7 +289,7 @@ __d(
               .delete,
           )(e);
     }
-    function g(t, n, a, i) {
+    function C(t, n, a, i) {
       if (t.end_time != null || !i) return t;
       var l = o("AdsDeliveryContainerUtils").isEligibleForVVDeprecationChange(
         n,
@@ -246,172 +302,213 @@ __d(
       }
       return t;
     }
-    function h(e, t) {
+    function b(e, t) {
       var n = t === r("AdsBuyingTypes").AUCTION,
         o = e.rf_prediction_id != null,
         a = n && o;
       return a ? r("AdsCampaignRecordAccessors").rf_prediction_id.delete(e) : e;
     }
-    function y(e, t, n, a, i, l, y, C, b, v, S, R) {
-      var L,
-        E = e,
-        k =
-          r("adsCampaignGetBudgetMode")(E.daily_budget, E.lifetime_budget) ==
+    var v = function (t, n, a, i) {
+      var e, l, s;
+      if (!i) return t;
+      var u =
+        (e =
+          (l = r("AdsCampaignRecordAccessors").adset_schedule.get(t)) == null
+            ? void 0
+            : l.size) != null
+          ? e
+          : 0;
+      if (u <= 0) return t;
+      var c =
+        o(
+          "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+        ).enableCTXAMBusinessHourDaypartingOrganicHours(!1) &&
+        o(
+          "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+        ).eligibleForCTXAMBusinessHourDaypartingForL2(
+          n,
+          !1,
+          "lifetime",
+          o("AdsAPICampaignRecordUtils").getDestinationType(t),
+          (s = t.promoted_object) == null ? void 0 : s.page_id,
+          a,
+        );
+      return c
+        ? t
+        : o("AdsMutators").chain(
+            r("AdsCampaignRecordAccessors").adset_schedule.set(
+              r("immutable").List(),
+            ),
+            r("AdsCampaignRecordAccessors").pacing_type.set(
+              r("immutable").List(["standard"]),
+            ),
+          )(t);
+    };
+    function S(e, t, n, a, i, l, d, S, R, L, E, k) {
+      var I,
+        T,
+        D,
+        x = e,
+        $ =
+          r("adsCampaignGetBudgetMode")(x.daily_budget, x.lifetime_budget) ==
           null,
-        I = a.budget_strategy === "CAMPAIGN_FLEX_BUDGET";
-      k &&
+        P = a.budget_strategy === "CAMPAIGN_FLEX_BUDGET";
+      $ &&
         a.bid_strategy &&
         a.pacing_type &&
-        (E = d(E, a.bid_strategy, a.pacing_type));
-      var T = t;
+        (x = _(x, a.bid_strategy, a.pacing_type));
+      var N = t;
       if (
         t ===
         r("AdsAPIOptimizationGoals").MESSAGING_DEEP_CONVERSATION_AND_FOLLOW
       ) {
-        T = r("AdsAPIOptimizationGoals").REPLIES;
-        var D =
-          E.destination_type === r("AdCampaignDestination").INSTAGRAM_DIRECT;
-        E = r("AdsCampaignRecordAccessors").is_dc_follow_optimized.set(D, E);
+        N = r("AdsAPIOptimizationGoals").REPLIES;
+        var M =
+          x.destination_type === r("AdCampaignDestination").INSTAGRAM_DIRECT;
+        x = r("AdsCampaignRecordAccessors").is_dc_follow_optimized.set(M, x);
       } else
         t !== r("AdsAPIOptimizationGoals").REPLIES &&
-          (E = r("AdsCampaignRecordAccessors").is_dc_follow_optimized.set(
+          (x = r("AdsCampaignRecordAccessors").is_dc_follow_optimized.set(
             !1,
-            E,
+            x,
           ));
-      var x = r("shouldPreserveMinROASSettingsOnOptimizationGoalChange")(
-        E,
-        I,
-        T,
-      );
-      ((E = r("AdsCampaignRecordAccessors").optimization_goal.set(T, E)),
-        !k &&
-          !I &&
-          !x &&
-          ((E = r("AdsCampaignRecordAccessors").is_autobid.set(!0, E)),
-          (E = r("AdsCampaignRecordAccessors").is_average_price_pacing.set(
+      var w = r("shouldPreserveMinROASSettingsOnOptimizationGoalChange")(
+          x,
+          P,
+          N,
+        ),
+        A = o(
+          "AdsAppCustomConversionIdentityUtils",
+        ).hasAppCustomConversionRecordTarget(e);
+      (A &&
+        N !== r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS &&
+        (x = r(
+          "AdsCampaignRecordAccessors",
+        ).promoted_object.custom_conversion_id.set(null, x)),
+        (x = r("AdsCampaignRecordAccessors").optimization_goal.set(N, x)),
+        !$ &&
+          !P &&
+          !w &&
+          ((x = r("AdsCampaignRecordAccessors").is_autobid.set(!0, x)),
+          (x = r("AdsCampaignRecordAccessors").is_average_price_pacing.set(
             !1,
-            E,
+            x,
           )),
-          (E = r("AdsCampaignRecordAccessors").bid_strategy.set(
+          (x = r("AdsCampaignRecordAccessors").bid_strategy.set(
             r("AdsAPIBidStrategies").LOWEST_COST_WITHOUT_CAP,
-            E,
+            x,
           ))));
-      var $ = r("adsBillingEventGetDefaultDEPRECATED")(
+      var F = r("adsBillingEventGetDefaultDEPRECATED")(
           a.buying_type,
           a.objective,
-          E.optimization_goal,
+          x.optimization_goal,
           i,
           n,
-          E.bid_strategy,
+          x.bid_strategy,
         ),
-        P = o("AdsThruPlayDurationUtils").getCpvBillingEventForGoal(
-          E.optimization_goal,
+        O = o("AdsThruPlayDurationUtils").getCpvBillingEventForGoal(
+          x.optimization_goal,
         ),
-        N =
-          P != null &&
+        B =
+          O != null &&
           o("AdsThruPlayDurationUtils").isCpvBillingEvent(e.billing_event) &&
           r("gkx")("18778")
-            ? P
-            : $;
-      E = r("AdsCampaignRecordAccessors").billing_event.set(N, E);
-      var M = a.budget_strategy === "CAMPAIGN_FLEX_BUDGET";
+            ? O
+            : F;
+      x = r("AdsCampaignRecordAccessors").billing_event.set(B, x);
+      var W = a.budget_strategy === "CAMPAIGN_FLEX_BUDGET";
       if (
-        (M || (E = s(E, a.objective, i, n)),
-        (E = p(
-          E,
+        (W || (x = u(x, a.objective, i, n)),
+        (x = g(
+          x,
           a.objective,
           i,
           n,
           l,
-          (L = a.frequency_control_specs) == null ? void 0 : L.toJS(),
+          (I = a.frequency_control_specs) == null ? void 0 : I.toJS(),
         )),
-        (E = h(E, a.buying_type)),
-        E.bid_strategy === r("AdsAPIBidStrategies").LOWEST_COST_WITHOUT_CAP &&
-          (E = _(E)),
-        (E = o("AdsConversionWindowUtils").setDefaultClickConversionWindow(
-          E,
-          y,
+        (x = b(x, a.buying_type)),
+        x.bid_strategy === r("AdsAPIBidStrategies").LOWEST_COST_WITHOUT_CAP &&
+          (x = h(x)),
+        (x = o("AdsConversionWindowUtils").setDefaultClickConversionWindow(
+          x,
+          d,
         )),
-        (E = o("AdsConversionWindowUtils").setDefaultViewConversionWindow(
-          E,
-          C,
+        (x = o("AdsConversionWindowUtils").setDefaultViewConversionWindow(
+          x,
+          S,
         )),
-        (E = o(
+        (x = o(
           "AdsConversionWindowUtils",
-        ).setDefaultEngagedViewConversionWindow(E, b)),
-        (E = f(E, a.objective, i, v, S, R, a.bid_strategy, n)),
-        (E = g(E, a.objective, n, l)),
-        (E = u(e, E)),
+        ).setDefaultEngagedViewConversionWindow(x, R)),
+        (x =
+          A && N === r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS
+            ? x
+            : y(x, a.objective, i, L, E, k, a.bid_strategy, n)),
+        (x = C(x, a.objective, n, l)),
+        (x = c(e, x)),
+        (x = m(e, x, t, a.objective, l)),
+        r("isConsiderationPlacementLocked")(N) &&
+          r("AdsCampaignRecordAccessors").placement_soft_opt_out.get(x) !=
+            null &&
+          (x = r("AdsCampaignRecordAccessors").placement_soft_opt_out.set(
+            r("immutable").fromJS(s),
+            x,
+          )),
         a.objective === "OUTCOME_AWARENESS")
       ) {
-        var w;
-        E = o("AdsCampaignLiveVideoAdsUtils").maybeSetLiveVideoAdType(
-          E,
-          a == null || (w = a.promoted_object) == null
+        var q;
+        x = o("AdsCampaignLiveVideoAdsUtils").maybeSetLiveVideoAdType(
+          x,
+          a == null || (q = a.promoted_object) == null
             ? void 0
-            : w.live_video_destination,
+            : q.live_video_destination,
         );
       }
-      if ((x || (E = c(E)), I)) {
-        var A,
-          F,
-          O =
-            (A =
-              (F = r("AdsCampaignRecordAccessors").adset_schedule.get(E)) ==
-              null
-                ? void 0
-                : F.size) != null
-              ? A
-              : 0;
-        if (O > 0) {
-          var B,
-            W =
-              o(
-                "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
-              ).enableCTXAMBusinessHourDaypartingOrganicHours(!1) &&
-              o(
-                "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
-              ).eligibleForCTXAMBusinessHourDaypartingForL2(
-                a.objective,
-                !1,
-                "lifetime",
-                o("AdsAPICampaignRecordUtils").getDestinationType(E),
-                (B = E.promoted_object) == null ? void 0 : B.page_id,
-                T,
-              );
-          W ||
-            (E = o("AdsMutators").chain(
-              r("AdsCampaignRecordAccessors").adset_schedule.set(
-                r("immutable").List(),
-              ),
-              r("AdsCampaignRecordAccessors").pacing_type.set(
-                r("immutable").List(["standard"]),
-              ),
-            )(E));
-        }
-      }
       if (
-        !k &&
-        !I &&
-        T === r("AdsAPIOptimizationGoals").REACH &&
-        a.objective === r("AdsAPIObjectives").OUTCOME_AWARENESS &&
-        o(
-          "AdsFrequencyControlGKUtils",
-        ).isAccountEligibleForTargetFrequencyAuctionDefaulting()
+        (l &&
+        x.bid_constraint_source === r("AdsAPIBidConstraintSource").INHERITED
+          ? x.bid_constraints != null &&
+            (x = r("AdsCampaignRecordAccessors").bid_constraints.set(null, x))
+          : w || (x = p(x)),
+        (x = v(x, a.objective, N, P)),
+        !$ &&
+          !P &&
+          N === r("AdsAPIOptimizationGoals").REACH &&
+          a.objective === r("AdsAPIObjectives").OUTCOME_AWARENESS &&
+          o(
+            "AdsFrequencyControlGKUtils",
+          ).isAccountEligibleForTargetFrequencyAuctionDefaulting())
       ) {
-        var q = r("adsCampaignConvertUSDBudgetToCurrency")(
+        var U = r("adsCampaignConvertUSDBudgetToCurrency")(
           n.currency,
           r("CampaignDefaultBudgetConfig").default_budget.lifetime,
         );
-        ((E = r("AdsCampaignRecordAccessors").daily_budget.set(0, E)),
-          (E = r("AdsCampaignRecordAccessors").lifetime_budget.set(q, E)),
-          (E = o(
+        ((x = r("AdsCampaignRecordAccessors").daily_budget.set(0, x)),
+          (x = r("AdsCampaignRecordAccessors").lifetime_budget.set(U, x)),
+          (x = o(
             "adsTargetFrequencyInAuctionMutationUtils",
-          ).maybeDefaultScheduleForTargetFrequencyAuction(E, n.timezone_id)));
+          ).maybeDefaultScheduleForTargetFrequencyAuction(x, n.timezone_id)));
       }
-      return k || I ? m(E) : E;
+      var V =
+        (T = a.frequency_control_specs) == null || (T = T.toJS()) == null
+          ? void 0
+          : T.map(function (e) {
+              return e.type;
+            });
+      return (
+        r("isTargetFrequency")(V) &&
+          (x = o(
+            "adsTargetFrequencyInAuctionMutationUtils",
+          ).maybeDefaultScheduleForTargetFrequencyAuction(x, n.timezone_id)),
+        (x = o("AdsModeBasedBiddingUtils").clearIneligibleCostBiddingMode(
+          x,
+          (D = x.bid_strategy) != null ? D : a.bid_strategy,
+        )),
+        $ || P ? f(x) : x
+      );
     }
-    l.default = y;
+    l.default = S;
   },
   98,
 );

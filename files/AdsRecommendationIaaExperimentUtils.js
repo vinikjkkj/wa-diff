@@ -3,15 +3,24 @@ __d(
   ["gkx", "qex"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e) {
+    function e() {
+      return r("gkx")("22535");
+    }
+    function s(e) {
       e === void 0 && (e = !1);
       var t = r("gkx")("6288");
       return t ? !0 : e ? r("qex")._("3137") === !0 : r("qex")._("2779") === !0;
     }
-    function s(t) {
-      return (t === void 0 && (t = !1), e(t));
+    function u(e) {
+      return (e === void 0 && (e = !1), s(e));
     }
-    ((l.shouldShowIaaPfrByAccount = e), (l.shouldShowAppVoUxRevamp = s));
+    function c() {
+      return u(!0) && !r("gkx")("28601");
+    }
+    ((l.shouldEnableIaaRoasGuidance = e),
+      (l.shouldShowIaaPfrByAccount = s),
+      (l.shouldShowAppVoUxRevamp = u),
+      (l.shouldShowAppVoTwoOptionWidget = c));
   },
   98,
 );

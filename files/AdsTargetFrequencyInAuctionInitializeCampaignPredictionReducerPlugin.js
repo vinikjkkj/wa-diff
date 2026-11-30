@@ -5,6 +5,7 @@ __d(
     "AdsAPIOptimizationGoals",
     "AdsDataAtom",
     "AdsFrequencyControlEditorUtils",
+    "AdsInstagramUserIdMigrationUtils",
     "AdsTargetFrequencyInAuctionInitializeCampaignPredictionActionFlux",
     "AdsUEditorCampaignGroupAdObjectsUtils",
     "AdsUEditorCampaignReducerUtils",
@@ -89,12 +90,17 @@ __d(
                       null
                       ? c
                       : null,
-                    (m =
-                      (p = _.promoted_object) == null
-                        ? void 0
-                        : p.instagram_profile_id) != null
-                      ? m
-                      : null,
+                    o(
+                      "AdsInstagramUserIdMigrationUtils",
+                    ).convertIGIDV1FromStringToStrongType(
+                      (m =
+                        (p = _.promoted_object) == null
+                          ? void 0
+                          : p.instagram_profile_id) != null
+                        ? m
+                        : null,
+                    ),
+                    o("AdsInstagramUserIdMigrationUtils").PLACEHOLDER_IGID_V2,
                     f.objective,
                     _.optimization_goal,
                     C,

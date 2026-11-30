@@ -6,7 +6,7 @@ __d(
     var e = {
       argumentDefinitions: [],
       kind: "Fragment",
-      metadata: { vultureHash: "AbUG25Nf5SBIKZ14u7pOyGzWUAc=" },
+      metadata: null,
       name: "ConversionActionQuerySpecResolver",
       selections: [
         {

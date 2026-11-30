@@ -1,0 +1,19 @@
+__d(
+  "AdsRuleViewActiveRulesDialogProvider",
+  ["AdsRuleViewActiveRulesDialogProviderPlugin", "Laminar"],
+  function (t, n, r, o, a, i) {
+    "use strict";
+    a.exports = n("Laminar").__createProvider(
+      n("AdsRuleViewActiveRulesDialogProviderPlugin"),
+      "AdsRuleViewActiveRulesDialogProviderPlugin",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
+    );
+  },
+  null,
+);

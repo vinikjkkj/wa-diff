@@ -10,17 +10,21 @@ __d(
     "AdsMgmtCampaignGroupDynamicStoreSourceTier2Fragment.graphql",
     "AdsMgmtCampaignGroupDynamicStoreSourceTier2ServerQuery.graphql",
     "AdsMgmtCampaignGroupDynamicStoreSourceTypeCheckFragment.graphql",
+    "AdsMgmtCustomLabelTableValueArgs",
     "FBLogger",
     "LoadObject",
+    "Random",
     "RelayHooks",
     "RelayModern",
     "ReverseInteropStoreSourceBase",
     "amFetchPreloadedQuery",
+    "cr:16586",
     "err",
     "gkx",
     "isEmptyObject",
     "isFalsey",
     "isTruthy",
+    "justknobx",
     "memoizeWithArgsByKey",
     "readClientFragment",
   ],
@@ -38,8 +42,9 @@ __d(
       g = "AdCampaignGroup",
       h = r("gkx")("13203"),
       y = r("gkx")("4830"),
-      C = ["delivery_status"],
-      b = [
+      C = ["custom_labels"],
+      b = ["delivery_status"],
+      v = [
         "adset_count",
         "campaign_structure_tree",
         "creative_diversity_data",
@@ -50,63 +55,64 @@ __d(
         "issues_info",
         "optimal_delivery_growth_opportunities",
       ],
-      v =
+      S =
         e !== void 0
           ? e
           : (e = n(
               "AdsMgmtCampaignGroupDynamicStoreSourceServerLoadedQuery.graphql",
             )),
-      S =
+      R =
         s !== void 0
           ? s
           : (s = n(
               "AdsMgmtCampaignGroupDynamicStoreSourceTypeCheckFragment.graphql",
             )),
-      R =
+      L =
         u !== void 0
           ? u
           : (u = n(
               "AdsMgmtCampaignGroupDynamicStoreSourceTier1V2ServerQuery.graphql",
             )),
-      L =
+      E =
         c !== void 0
           ? c
           : (c = n(
               "AdsMgmtCampaignGroupDynamicStoreSourceFieldErrorTier1V2ServerQuery.graphql",
             )),
-      E = y ? L : R,
-      k =
+      k = y ? E : L,
+      I =
         d !== void 0
           ? d
           : (d = n(
               "AdsMgmtCampaignGroupDynamicStoreSourceTier2ServerQuery.graphql",
             )),
-      I =
+      T =
         m !== void 0
           ? m
           : (m = n(
               "AdsMgmtCampaignGroupDynamicStoreSourceTier1V2Fragment.graphql",
             )),
-      T =
+      D =
         p !== void 0
           ? p
           : (p = n(
               "AdsMgmtCampaignGroupDynamicStoreSourceFieldErrorTier1V2Fragment.graphql",
             )),
-      D =
+      x =
         _ !== void 0
           ? _
           : (_ = n(
               "AdsMgmtCampaignGroupDynamicStoreSourceTier2Fragment.graphql",
             )),
-      x = r("gkx")("19051"),
-      $ = (function (e) {
+      $ = 10,
+      P = (function (e) {
         function t() {
           for (var t, n = arguments.length, o = new Array(n), a = 0; a < n; a++)
             o[a] = arguments[a];
           return (
             (t = e.call.apply(e, [this].concat(o)) || this),
-            (t.$AdsMgmtCampaignGroupDynamicStoreSource$p_5 = r(
+            (t.$AdsMgmtCampaignGroupDynamicStoreSource$p_1 = 0),
+            (t.$AdsMgmtCampaignGroupDynamicStoreSource$p_10 = r(
               "memoizeWithArgsByKey",
             )(function () {
               for (
@@ -138,79 +144,105 @@ __d(
           );
         }
         babelHelpers.inheritsLoose(t, e);
-        var n = t.prototype;
+        var a = t.prototype;
         return (
-          (n.isTiered = function () {
+          (a.isTiered = function () {
             return !0;
           }),
-          (n.getTierFields = function (t) {
-            var e = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_1(t, C),
-              n = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_2(t),
-              r = e ? C : [],
-              o = n ? b : [];
-            return r.concat(o);
+          (a.getTierFields = function (t) {
+            var e =
+                n("cr:16586") != null &&
+                this.$AdsMgmtCampaignGroupDynamicStoreSource$p_2(t),
+              r = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_3(t, b),
+              o = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_4(t),
+              a = e ? C : [],
+              i = r ? b : [],
+              l = o ? v : [];
+            return a.concat(i, l);
           }),
-          (n.__getQuery = function () {
-            return v;
+          (a.__getQuery = function () {
+            return S;
           }),
-          (n.__getVariables = function () {
+          (a.__getVariables = function () {
             return {};
           }),
-          (n.__fetchQuery = function (t, n, a) {
+          (a.__fetchQuery = function (t, a, i) {
             var e = this;
-            a === void 0 && (a = !1);
-            var i = t.filter(function (e) {
+            i === void 0 && (i = !1);
+            var l = t.filter(function (e) {
               return r("isTruthy")(e) && e !== "null" && e !== "undefined";
             });
-            if (i.length !== 0) {
-              var l;
-              if (x) {
-                var s = t.every(function (t) {
+            if (l.length !== 0) {
+              var s = t.every(function (t) {
                   return e.hasRefetchingKey(t);
-                });
-                l = s ? "network-only" : "store-or-network";
-              } else l = "network-only";
-              this.__createLoadingRecordsInRelayStore(i);
-              var u = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_1(n, C),
-                c = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_2(n);
-              (u &&
-                r("amFetchPreloadedQuery")(
-                  this.__environment,
-                  E,
-                  { ids: i },
-                  {
-                    fetchPolicy: l,
-                    networkCacheConfig: {
-                      metadata: {
-                        preloadingConfig: o(
-                          "AdsManagerDynamicCampaignGroupQueryPreloadingConfig",
-                        ).Tier1FieldsConfig,
-                      },
-                    },
-                  },
-                ).subscribe({
-                  next: function (r) {
-                    return e.$AdsMgmtCampaignGroupDynamicStoreSource$p_3(
-                      i,
-                      n,
+                }),
+                u = s ? "network-only" : "store-or-network";
+              this.__createLoadingRecordsInRelayStore(l);
+              var c = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_2(a),
+                d = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_3(a, b),
+                m = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_4(a);
+              (c &&
+                n("cr:16586") != null &&
+                n("cr:16586").fetchCustomLabels(this.__environment, l, u, {
+                  next: function (n) {
+                    var t = n.notReturnedIDs,
+                      r = n.typeByError;
+                    return e.$AdsMgmtCampaignGroupDynamicStoreSource$p_5(
+                      l,
+                      t,
                       r,
                     );
                   },
-                  error: function (r) {
-                    return e.$AdsMgmtCampaignGroupDynamicStoreSource$p_4(
-                      i,
-                      r,
-                      n,
-                    );
+                  error: function (n) {
+                    return e.$AdsMgmtCampaignGroupDynamicStoreSource$p_6(l, n);
                   },
                 }),
-                c &&
+                d &&
                   r("amFetchPreloadedQuery")(
                     this.__environment,
                     k,
-                    { ids: i },
+                    { ids: l },
                     {
-                      fetchPolicy: l,
+                      fetchPolicy: u,
+                      networkCacheConfig: {
+                        metadata: {
+                          preloadingConfig: o(
+                            "AdsManagerDynamicCampaignGroupQueryPreloadingConfig",
+                          ).Tier1FieldsConfig,
+                        },
+                      },
+                    },
+                  ).subscribe({
+                    next: function (n) {
+                      return e.$AdsMgmtCampaignGroupDynamicStoreSource$p_7(
+                        l,
+                        b,
+                        n,
+                      );
+                    },
+                    error: function (n) {
+                      l.length > 1 &&
+                      e.$AdsMgmtCampaignGroupDynamicStoreSource$p_1 < $ &&
+                      r("justknobx")._("7590")
+                        ? l.forEach(function (t) {
+                            return e.$AdsMgmtCampaignGroupDynamicStoreSource$p_8(
+                              t,
+                            );
+                          })
+                        : e.$AdsMgmtCampaignGroupDynamicStoreSource$p_9(
+                            l,
+                            n,
+                            b,
+                          );
+                    },
+                  }),
+                m &&
+                  r("amFetchPreloadedQuery")(
+                    this.__environment,
+                    I,
+                    { ids: l },
+                    {
+                      fetchPolicy: u,
                       networkCacheConfig: {
                         metadata: {
                           preloadingConfig: o(
@@ -220,30 +252,64 @@ __d(
                       },
                     },
                   ).subscribe({
-                    next: function (r) {
-                      return e.$AdsMgmtCampaignGroupDynamicStoreSource$p_3(
-                        i,
+                    next: function (n) {
+                      return e.$AdsMgmtCampaignGroupDynamicStoreSource$p_7(
+                        l,
+                        v,
                         n,
-                        r,
                       );
                     },
-                    error: function (r) {
-                      return e.$AdsMgmtCampaignGroupDynamicStoreSource$p_4(
-                        i,
-                        r,
+                    error: function (n) {
+                      return e.$AdsMgmtCampaignGroupDynamicStoreSource$p_9(
+                        l,
                         n,
+                        v,
                       );
                     },
                   }));
             }
           }),
-          (n.__getCached = function (t, n) {
+          (a.__getCached = function (t, o) {
             var e = this,
-              o = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_1(n, C),
-              a = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_2(n),
-              l = o
+              a = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_2(o),
+              l = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_3(o, b),
+              s = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_4(o),
+              u =
+                a && n("cr:16586") != null
+                  ? t.map(function (t) {
+                      return {
+                        id: t,
+                        value: n("cr:16586")
+                          .readCustomLabels(e.__environment, t)
+                          .mapValue(function (e) {
+                            return e == null
+                              ? null
+                              : { custom_labels: e.custom_labels };
+                          }),
+                      };
+                    })
+                  : [],
+              c = l
                 ? y
                   ? t.map(function (t) {
+                      return {
+                        id: t,
+                        value: r("readClientFragment")(
+                          e.__environment,
+                          E,
+                          D,
+                          { ids: [t] },
+                          {},
+                          t,
+                          function (e) {
+                            return e == null
+                              ? void 0
+                              : e.dynamic_ad_object_spec_tier1_v2;
+                          },
+                        ),
+                      };
+                    })
+                  : t.map(function (t) {
                       return {
                         id: t,
                         value: r("readClientFragment")(
@@ -261,33 +327,15 @@ __d(
                         ),
                       };
                     })
-                  : t.map(function (t) {
-                      return {
-                        id: t,
-                        value: r("readClientFragment")(
-                          e.__environment,
-                          R,
-                          I,
-                          { ids: [t] },
-                          {},
-                          t,
-                          function (e) {
-                            return e == null
-                              ? void 0
-                              : e.dynamic_ad_object_spec_tier1_v2;
-                          },
-                        ),
-                      };
-                    })
                 : [],
-              s = a
+              d = s
                 ? t.map(function (t) {
                     return {
                       id: t,
                       value: r("readClientFragment")(
                         e.__environment,
-                        k,
-                        D,
+                        I,
+                        x,
                         { ids: [t] },
                         {},
                         t,
@@ -300,35 +348,46 @@ __d(
                     };
                   })
                 : [],
-              u = new Map();
-            (l.forEach(function (e) {
+              m = new Map();
+            (u.forEach(function (e) {
               var t = e.id,
-                n = e.value,
-                r = u.get(t);
-              u.set(t, babelHelpers.extends({}, r, { tier1V2Value: n }));
+                n = e.value;
+              m.set(t, { customLabelsValue: n });
             }),
-              s.forEach(function (e) {
+              c.forEach(function (e) {
                 var t = e.id,
                   n = e.value,
-                  r = u.get(t);
-                u.set(t, babelHelpers.extends({}, r, { tier2Value: n }));
+                  r = m.get(t);
+                m.set(t, babelHelpers.extends({}, r, { tier1V2Value: n }));
+              }),
+              d.forEach(function (e) {
+                var t = e.id,
+                  n = e.value,
+                  r = m.get(t);
+                m.set(t, babelHelpers.extends({}, r, { tier2Value: n }));
               }));
-            var c = Array.from(u.entries()).map(function (t) {
+            var p = Array.from(m.entries()).map(function (t) {
                 var n = t[0],
                   r = t[1],
-                  o = r.tier1V2Value,
-                  a = r.tier2Value,
-                  i = e.$AdsMgmtCampaignGroupDynamicStoreSource$p_5(n, o, a);
-                return { key: n, value: i };
+                  o = r.customLabelsValue,
+                  a = r.tier1V2Value,
+                  i = r.tier2Value,
+                  l = e.$AdsMgmtCampaignGroupDynamicStoreSource$p_10(
+                    n,
+                    o,
+                    a,
+                    i,
+                  );
+                return { key: n, value: l };
               }),
-              d = [],
-              m = [],
-              p = c
+              _ = [],
+              f = [],
+              g = p
                 .map(function (e) {
                   var t,
                     n = e.value;
                   return n != null && n.isEmpty()
-                    ? (d.push(e.key), null)
+                    ? (_.push(e.key), null)
                     : n != null &&
                         n.isDone() &&
                         r("isEmptyObject")(
@@ -336,75 +395,116 @@ __d(
                             ? t
                             : {},
                         )
-                      ? (m.push(e.key), null)
+                      ? (f.push(e.key), null)
                       : e;
                 })
                 .filter(Boolean);
             return (
-              d.length > 0 &&
-                P(1, function () {
+              _.length > 0 &&
+                N(1, function () {
                   r("FBLogger")("relay_ads_manager", i.id).warn(
                     "empty result in loader for ids %s",
-                    d.slice(0, 20).join(","),
+                    _.slice(0, 20).join(","),
                   );
                 }),
-              m.length > 0 &&
-                P(1, function () {
+              f.length > 0 &&
+                N(1, function () {
                   r("FBLogger")("relay_ads_manager", i.id).warn(
                     "empty result value in loader for ids %s",
-                    m.slice(0, 20).join(","),
+                    f.slice(0, 20).join(","),
                   );
                 }),
-              p
+              g
             );
           }),
-          (n.__createLoadingRecordsInRelayStore = function (t) {
+          (a.__createLoadingRecordsInRelayStore = function (t) {
             var e = t.filter(function (e) {
               return r("isTruthy")(e) && e !== "null" && e !== "undefined";
             });
             e.length !== 0 && this.updateRecords(e, f, g);
           }),
-          (n.__deleteRelayCacheRecords = function (t) {
+          (a.__deleteRelayCacheRecords = function (t) {
             var e = "delivery_status",
-              n = "incremental_conversion_optimization_config";
+              n = "incremental_conversion_optimization_config",
+              r = "custom_labels";
             o("RelayModern").commitLocalUpdate(
               this.__environment,
-              function (r) {
-                var o,
-                  a = (o = r.getRoot().getLinkedRecords(f)) != null ? o : [];
-                for (var i of t) {
-                  var l = r.get(i);
-                  if ((l == null ? void 0 : l.getType()) === g) {
-                    var s = l == null ? void 0 : l.getLinkedRecord(e);
-                    s != null && (l == null || l.setValue(void 0, e));
-                    var u = l == null ? void 0 : l.getLinkedRecord(n);
-                    u != null && (l == null || l.setValue(void 0, n));
+              function (a) {
+                var i,
+                  l = (i = a.getRoot().getLinkedRecords(f)) != null ? i : [];
+                for (var s of t) {
+                  var u = a.get(s);
+                  if ((u == null ? void 0 : u.getType()) === g) {
+                    var c = u == null ? void 0 : u.getLinkedRecord(e);
+                    c != null && (u == null || u.setValue(void 0, e));
+                    var d = u == null ? void 0 : u.getLinkedRecord(n);
+                    d != null && (u == null || u.setValue(void 0, n));
+                    var m =
+                      u == null
+                        ? void 0
+                        : u.getLinkedRecords(
+                            r,
+                            o("AdsMgmtCustomLabelTableValueArgs")
+                              .CUSTOM_LABEL_TABLE_VALUE_ARGS,
+                          );
+                    m != null &&
+                      (u == null ||
+                        u.setValue(
+                          void 0,
+                          r,
+                          o("AdsMgmtCustomLabelTableValueArgs")
+                            .CUSTOM_LABEL_TABLE_VALUE_ARGS,
+                        ));
                   }
                 }
-                r.getRoot().setLinkedRecords(a, f);
+                a.getRoot().setLinkedRecords(l, f);
               },
             );
           }),
-          (n.__shouldThrowOnFieldError = function () {
+          (a.__shouldThrowOnFieldError = function () {
             return y;
           }),
-          (n.$AdsMgmtCampaignGroupDynamicStoreSource$p_2 = function (t) {
-            return this.$AdsMgmtCampaignGroupDynamicStoreSource$p_1(t, b);
+          (a.$AdsMgmtCampaignGroupDynamicStoreSource$p_2 = function (t) {
+            return this.$AdsMgmtCampaignGroupDynamicStoreSource$p_3(t, C);
           }),
-          (n.$AdsMgmtCampaignGroupDynamicStoreSource$p_1 = function (t, n) {
+          (a.$AdsMgmtCampaignGroupDynamicStoreSource$p_4 = function (t) {
+            return this.$AdsMgmtCampaignGroupDynamicStoreSource$p_3(t, v);
+          }),
+          (a.$AdsMgmtCampaignGroupDynamicStoreSource$p_3 = function (t, n) {
             return t.some(function (e) {
               return n.includes(e);
             });
           }),
-          (n.$AdsMgmtCampaignGroupDynamicStoreSource$p_4 = function (t, n, o) {
+          (a.$AdsMgmtCampaignGroupDynamicStoreSource$p_8 = function (t) {
+            var e = this;
+            r("amFetchPreloadedQuery")(
+              this.__environment,
+              k,
+              { ids: [t] },
+              {
+                fetchPolicy: "network-only",
+                networkCacheConfig: { metadata: { retryDelays: [] } },
+              },
+            ).subscribe({
+              next: function (r) {
+                ((e.$AdsMgmtCampaignGroupDynamicStoreSource$p_1 = 0),
+                  e.$AdsMgmtCampaignGroupDynamicStoreSource$p_7([t], b, r));
+              },
+              error: function (r) {
+                (e.$AdsMgmtCampaignGroupDynamicStoreSource$p_1++,
+                  e.$AdsMgmtCampaignGroupDynamicStoreSource$p_9([t], r, b));
+              },
+            });
+          }),
+          (a.$AdsMgmtCampaignGroupDynamicStoreSource$p_9 = function (t, n, o) {
             (r("FBLogger")("relay_ads_manager").warn(
               "Received error %s",
               n.message,
             ),
               this.handleFetchQueryError(t, o, n));
           }),
-          (n.$AdsMgmtCampaignGroupDynamicStoreSource$p_3 = function (t, n, o) {
-            x && this.removeRefetchingKeys(t);
+          (a.$AdsMgmtCampaignGroupDynamicStoreSource$p_7 = function (t, n, o) {
+            this.removeRefetchingKeys(t);
             var e = o.nodes.filter(Boolean).map(function (e) {
                 return e == null ? void 0 : e.id;
               }),
@@ -413,18 +513,18 @@ __d(
               });
             if (
               a.length > 0 &&
-              (this.$AdsMgmtCampaignGroupDynamicStoreSource$p_6(a),
+              (this.$AdsMgmtCampaignGroupDynamicStoreSource$p_11(a),
               r("gkx")("8695"))
             ) {
-              var i = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_7(o, a);
+              var i = this.$AdsMgmtCampaignGroupDynamicStoreSource$p_12(o, a);
               i != null &&
-                this.$AdsMgmtCampaignGroupDynamicStoreSource$p_4(a, i, n);
+                this.$AdsMgmtCampaignGroupDynamicStoreSource$p_9(a, i, n);
             }
           }),
-          (n.$AdsMgmtCampaignGroupDynamicStoreSource$p_7 = function (t, n) {
+          (a.$AdsMgmtCampaignGroupDynamicStoreSource$p_12 = function (t, n) {
             var e = t.nodes
               .map(function (e) {
-                var t = o("RelayHooks").readInlineData(S, e);
+                var t = o("RelayHooks").readInlineData(R, e);
                 return t;
               })
               .filter(function (e) {
@@ -447,7 +547,35 @@ __d(
                   e,
                 );
           }),
-          (n.$AdsMgmtCampaignGroupDynamicStoreSource$p_6 = function (t) {
+          (a.$AdsMgmtCampaignGroupDynamicStoreSource$p_5 = function (t, n, o) {
+            if ((this.removeRefetchingKeys(t), n.length !== 0)) {
+              this.$AdsMgmtCampaignGroupDynamicStoreSource$p_11(n);
+              var e =
+                o.length > 0
+                  ? r("err")(
+                      "Correct Id/Type(s) missing from request, got Id/Type(s) %s",
+                      o,
+                    )
+                  : r("err")(
+                      "Custom Labels data missing for requested object(s)",
+                    );
+              (o.length > 0 &&
+                r("gkx")("8695") &&
+                r("FBLogger")("relay_ads_manager").warn(
+                  "Received error %s",
+                  e.message,
+                ),
+                this.handleFetchQueryError(n, C, e));
+            }
+          }),
+          (a.$AdsMgmtCampaignGroupDynamicStoreSource$p_6 = function (t, n) {
+            (r("FBLogger")("relay_ads_manager").warn(
+              "Received error %s",
+              n.message,
+            ),
+              this.handleFetchQueryError(t, C, n));
+          }),
+          (a.$AdsMgmtCampaignGroupDynamicStoreSource$p_11 = function (t) {
             o("RelayModern").commitLocalUpdate(
               this.__environment,
               function (e) {
@@ -466,10 +594,10 @@ __d(
           t
         );
       })(r("ReverseInteropStoreSourceBase"));
-    function P(e, t) {
-      h ? Math.random() < e / 100 && t() : t();
+    function N(e, t) {
+      h ? r("Random").random() < e / 100 && t() : t();
     }
-    l.default = $;
+    l.default = P;
   },
   98,
 );

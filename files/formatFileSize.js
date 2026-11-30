@@ -5,39 +5,25 @@ __d(
     "use strict";
     var e = [
         function (e) {
-          return s._(/*BTDS*/ '_j{"*":"{value} B"}', [
-            s._param("value", e, [0]),
-          ]);
+          return s._(/*BTDS*/ "", [s._param("value", e, [0])]);
         },
         function (e) {
-          return s._(/*BTDS*/ '_j{"*":"{value} KB"}', [
-            s._param("value", e, [0]),
-          ]);
+          return s._(/*BTDS*/ "", [s._param("value", e, [0])]);
         },
         function (e) {
-          return s._(/*BTDS*/ '_j{"*":"{value} MB"}', [
-            s._param("value", e, [0]),
-          ]);
+          return s._(/*BTDS*/ "", [s._param("value", e, [0])]);
         },
         function (e) {
-          return s._(/*BTDS*/ '_j{"*":"{value} GB"}', [
-            s._param("value", e, [0]),
-          ]);
+          return s._(/*BTDS*/ "", [s._param("value", e, [0])]);
         },
         function (e) {
-          return s._(/*BTDS*/ '_j{"*":"{value} TB"}', [
-            s._param("value", e, [0]),
-          ]);
+          return s._(/*BTDS*/ "", [s._param("value", e, [0])]);
         },
         function (e) {
-          return s._(/*BTDS*/ '_j{"*":"{value} PB"}', [
-            s._param("value", e, [0]),
-          ]);
+          return s._(/*BTDS*/ "", [s._param("value", e, [0])]);
         },
         function (e) {
-          return s._(/*BTDS*/ '_j{"*":"{value} EB"}', [
-            s._param("value", e, [0]),
-          ]);
+          return s._(/*BTDS*/ "", [s._param("value", e, [0])]);
         },
       ],
       u = 0;

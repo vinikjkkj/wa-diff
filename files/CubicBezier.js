@@ -18,10 +18,8 @@ __d(
             return ((this.ax * t + this.bx) * t + this.cx) * t;
           }),
           (n.solve = function (t) {
-            return (
-              (t = this.solveCurveX(t)),
-              ((this.ay * t + this.by) * t + this.cy) * t
-            );
+            var e = this.solveCurveX(t);
+            return ((this.ay * e + this.by) * e + this.cy) * e;
           }),
           (n.solveCurveX = function (n) {
             var t, r, o, a, i, l;

@@ -14,12 +14,13 @@ __d(
         "ctd_po_relaxed_eligibility_ig_boost",
       CTD_LO_EVERYWHERE: "ctd_lo_everywhere",
       CTD_LO_EVERYWHERE_BACKTEST: "ctd_lo_everywhere_backtest_universe",
-      CTD_LO_EVERYWHERE_V2_AM: "ctd_lo_everywhere_v2_am",
-      CTD_LO_EVERYWHERE_V2_IG_BOOST: "ctd_lo_everywhere_v2_ig_boost",
       CTD_LO_H126_SIGNAL_DEFAULTING_EXPANSION:
         "ctd_lo_h126_signal_defaulting_expansion",
       CTD_LO_H126_SIGNAL_ELIGIBILITY_EXPANSION:
         "ctd_lo_h126_signal_eligibility_expansion",
+      CTD_LO_H126_SIGNAL_EXPANSION_AM: "ctd_lo_h126_signal_expansion_am",
+      CTD_LO_H126_SIGNAL_EXPANSION_IG_BOOST:
+        "ctd_lo_h126_signal_expansion_ig_boost",
       CTD_LO_POST_UCD_BACKTEST: "ctd_lo_post_ucd_backtest_universe",
       CTD_LO_RELAXED_ELIGIBILITY: "ctd_lo_relaxed_eligibility",
       CTD_LO_RELAXED_DEFAULTING_AM: "ctd_lo_relaxed_defaulting_am",

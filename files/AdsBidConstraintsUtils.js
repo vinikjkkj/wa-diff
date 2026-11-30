@@ -9,6 +9,7 @@ __d(
     "AdsUniformMixedNullableBulkValueTypes",
     "AdsUniformValue",
     "AdsVolumeROASUtils",
+    "BidConstraintAppliedAdjustment.facebook",
     "immutable",
     "intlNumUtils",
     "nullthrows",
@@ -16,16 +17,15 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = 100,
-      s = 0.01,
-      u = 3,
-      c = 1e4,
-      d = 4,
-      m = 10,
-      p = 1e7;
-    function _(e, t) {
+      s = 3,
+      u = 1e4,
+      c = 4,
+      d = 10,
+      m = 1e7;
+    function p(e, t) {
       return !t && e;
     }
-    function f(e) {
+    function _(e) {
       var t;
       if (o("AdsBulkValueUtils").isNullValue(e))
         t = r("AdsEmptyValue").instance();
@@ -45,7 +45,7 @@ __d(
       }
       return t;
     }
-    function g(e) {
+    function f(e) {
       var t = !1;
       return (
         o("AdsBulkValueUtils").isNullValue(e) ||
@@ -59,7 +59,7 @@ __d(
         t
       );
     }
-    function h(e) {
+    function g(e) {
       var t = new (r("AdsUniformValue"))(r("immutable").Map());
       if (o("AdsBulkValueUtils").isNullValue(e)) return t;
       var n = [],
@@ -80,31 +80,28 @@ __d(
         t
       );
     }
-    function y() {
+    function h() {
       return e;
     }
-    function C() {
+    function y() {
       return s;
     }
-    function b() {
-      return u;
-    }
-    function v() {
-      return m;
-    }
-    function S() {
-      return p;
-    }
-    function R() {
+    function C() {
       return d;
     }
-    function L() {
+    function b() {
+      return m;
+    }
+    function v() {
+      return c;
+    }
+    function S() {
       return {
-        formattedMin: (m / c).toString(),
-        formattedMax: (p / c).toString(),
+        formattedMin: (d / u).toString(),
+        formattedMax: (m / u).toString(),
       };
     }
-    function E(e) {
+    function R(e) {
       return e.getValues().some(function (e) {
         return (
           e === r("AdsAPIOptimizationGoals").VALUE ||
@@ -112,7 +109,7 @@ __d(
         );
       });
     }
-    function k(e) {
+    function L(e) {
       return o("AdsVolumeROASUtils").isVolumeROASEnabled()
         ? e != null &&
             e.getValues().some(function (e) {
@@ -120,34 +117,70 @@ __d(
             })
         : !1;
     }
-    function I(e) {
+    function E(e, t) {
       return (
-        e != null &&
-        e.getValues().some(function (e) {
+        e.includes(r("AdsAPIBidStrategies").LOWEST_COST_WITH_MIN_ROAS) ||
+        (!e.some(function (e) {
           return e != null;
-        })
+        }) &&
+          t.some(function (e) {
+            return e != null;
+          }))
       );
     }
-    function T(e, t, n) {
-      var r = !I(t) && n != null && g(n);
-      return E(e) || k(t) || r;
+    function k(e, t) {
+      var n =
+        t != null &&
+        t.getValues().some(function (e) {
+          return e === r("AdsAPIBidStrategies").COST_CAP;
+        });
+      return (R(e) && !n) || L(t);
     }
-    function D(e, t) {
-      return T(e, t);
+    function I(e) {
+      return k(e);
     }
-    function x(e) {
+    function T(e) {
       if (e) return e.roas_average_floor;
     }
-    function $(e) {
-      return o("intlNumUtils").formatNumber(e / c, u);
+    function D(e) {
+      return o("intlNumUtils").formatNumber(e / u, s);
     }
-    function P(e) {
+    function x(e) {
       var t = e.getValues().filter(function (e) {
         return typeof e == "number";
       });
       return o("AdsBulkValueUtils").aggregate(t);
     }
-    function N(e, t, n, a) {
+    function $(e) {
+      if (e == null || !r("immutable").Map.isMap(e)) return null;
+      var t = e.get(r("AdsAPIBidConstraints").ROAS_AVERAGE_FLOOR);
+      if (t == null || !r("immutable").Map.isMap(t)) return null;
+      var n = t.get("adjustments");
+      return n == null || !r("immutable").List.isList(n)
+        ? []
+        : n
+            .toArray()
+            .map(function (e) {
+              return r("BidConstraintAppliedAdjustment.facebook").cast(e);
+            })
+            .filter(Boolean);
+    }
+    function P(e) {
+      return e.some(function (e) {
+        return (e == null ? void 0 : e.roas_average_floor) != null;
+      });
+    }
+    function N(e) {
+      return new (r("AdsUniformValue"))(
+        r("immutable")
+          .Map()
+          .set(
+            r("AdsAPIBidConstraints").ROAS_AVERAGE_FLOOR,
+            r("immutable").Map().set("adjustments", r("immutable").List(e)),
+          ),
+      );
+    }
+    function M(e, t, n, a) {
       var i = r("immutable").Map();
       return (
         a instanceof r("AdsEmptyValue") ||
@@ -160,61 +193,60 @@ __d(
           : new (r("AdsUniformValue"))(i.set(t, n))
       );
     }
-    function M(e) {
+    function w(e) {
       return Math.pow(10, e);
     }
-    function w(e, t, n) {
+    function A(e, t, n) {
       var o,
-        a = t != null ? t : R(),
-        i = (o = n != null ? n : b()) != null ? o : 0;
+        a = t != null ? t : v(),
+        i = (o = n != null ? n : y()) != null ? o : 0;
       if (a) {
-        var l = M(a),
+        var l = w(a),
           s = e / l;
         return r("intlNumUtils").formatNumberWithThousandDelimiters(s, i);
       }
       return r("intlNumUtils").formatNumberWithThousandDelimiters(e, 0);
     }
-    function A(e, t, n) {
-      var r = t != null ? t : R(),
-        o = n != null ? n : b();
-      if (e && o && r) {
-        var a = M(r),
-          i = M(o);
-        return Math.max(Math.round(e * i) * (a / i), m);
-      }
-      return Math.max(e, m);
-    }
     function F(e) {
-      return typeof e != "number" ? !1 : e >= v() && e <= S();
+      var t = v(),
+        n = y();
+      if (e && n && t) {
+        var r = w(t),
+          o = w(n);
+        return Math.max(Math.round(e * o) * (r / o), d);
+      }
+      return Math.max(e, d);
     }
-    function O() {
-      return c;
+    function O(e) {
+      return typeof e != "number" ? !1 : e >= C() && e <= b();
     }
-    ((l.MIN_ROAS_AVERAGE_FLOOR = m),
-      (l.shouldShowHighestValueBidStrategyField = _),
-      (l.getROASAverageFloorBulk = f),
-      (l.bulkBidConstraintsHaveROASAverageFloor = g),
-      (l.deleteROASAveragefloorFrombulkBidConstraints = h),
-      (l.getDefaultROASAverageFloor = y),
-      (l.getDefaultROASAverageFloorParsedValue = C),
-      (l.getDefaultROASDecimals = b),
-      (l.getMinROASAverageFloor = v),
-      (l.getMaxROASAverageFloor = S),
-      (l.getROASDefaultScale = R),
-      (l.getFormattedROASAverageFloorBounds = L),
-      (l.bulkHasValueOptimizationGoal = E),
-      (l.bulkHasMinROASBidStrategy = k),
-      (l.shouldShowROASControls = T),
-      (l.shouldUseNewBidStrategyHelpText = D),
-      (l.getMinROASInReporting = x),
-      (l.formatMinROASWithDecimals = $),
-      (l.filterNullForRoasAverageFloor = P),
-      (l.updateRoasAverageFloorInBidConstraints = N),
-      (l.getROASScaleFactor = M),
-      (l.formatROASPercentage = w),
-      (l.parseROASPercentage = A),
-      (l.isValidROASAverageFloor = F),
-      (l.getROASScaleFactorValue = O));
+    ((l.MIN_ROAS_AVERAGE_FLOOR = d),
+      (l.shouldShowHighestValueBidStrategyField = p),
+      (l.getROASAverageFloorBulk = _),
+      (l.bulkBidConstraintsHaveROASAverageFloor = f),
+      (l.deleteROASAveragefloorFrombulkBidConstraints = g),
+      (l.getDefaultROASAverageFloor = h),
+      (l.getDefaultROASDecimals = y),
+      (l.getMinROASAverageFloor = C),
+      (l.getMaxROASAverageFloor = b),
+      (l.getROASDefaultScale = v),
+      (l.getFormattedROASAverageFloorBounds = S),
+      (l.bulkHasValueOptimizationGoal = R),
+      (l.bulkHasMinROASBidStrategy = L),
+      (l.hasEffectiveROASGoal = E),
+      (l.shouldShowROASControls = k),
+      (l.shouldUseNewBidStrategyHelpText = I),
+      (l.getMinROASInReporting = T),
+      (l.formatMinROASWithDecimals = D),
+      (l.filterNullForRoasAverageFloor = x),
+      (l.getRoasAverageFloorAdjustments = $),
+      (l.hasPublishedROASGoal = P),
+      (l.buildRoasAverageFloorAdjustmentsSpec = N),
+      (l.updateRoasAverageFloorInBidConstraints = M),
+      (l.getROASScaleFactor = w),
+      (l.formatROASPercentage = A),
+      (l.parseROASPercentage = F),
+      (l.isValidROASAverageFloor = O));
   },
   98,
 );

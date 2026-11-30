@@ -9,6 +9,7 @@ __d(
         EDITING: null,
         EDITING_CREATIVE_CONTAINER: null,
         EDITING_CREATIVE_MULTI_MEDIA_CONTAINER: null,
+        EDITING_PARTNERSHIP_AD_PLACEMENTS: null,
         TEST_AND_LEARN: null,
       }),
       s = e;

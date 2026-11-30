@@ -28,18 +28,16 @@ __d(
         (r.push([t[a], (e || (e = o("I64"))).to_string(n)]), (n = p(n)));
       return r;
     }
-    function p(t, n) {
-      n === void 0 && (n = (e || (e = o("I64"))).one);
-      var r = _(t),
-        a = (e || (e = o("I64"))).and_(t, s);
-      return d(r, e.add(a, n));
+    function p(t) {
+      var n = _(t),
+        r = (e || (e = o("I64"))).and_(t, s);
+      return d(n, e.add(r, e.one));
     }
     function _(t) {
       return (e || (e = o("I64"))).to_float(e.lsr_(t, 22));
     }
     ((l.createOfflineThreadingID = u),
       (l.createForItemsInOrder = m),
-      (l.createNewFromExisting = p),
       (l.extractTimestamp = _));
   },
   98,

@@ -6,6 +6,7 @@ __d(
     var e = {
         initialState: {
           isModalVisible: !1,
+          catalogResolutionState: "resolved",
           expandedPluginKeys: null,
           scrollToPluginKey: null,
           promotionsMode: "empty",

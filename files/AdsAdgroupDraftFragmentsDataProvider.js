@@ -10,6 +10,11 @@ __d(
         return [];
       },
       ["AdsAdgroupDraftFragmentsRegistry"],
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
   },
   null,

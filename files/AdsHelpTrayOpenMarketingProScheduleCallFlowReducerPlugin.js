@@ -1,40 +1,42 @@
 __d(
   "AdsHelpTrayOpenMarketingProScheduleCallFlowReducerPlugin",
-  ["AdsHelpTrayNavigationHelper", "CSS"],
+  ["AdsHelpTrayNavigationHelper", "CSS", "ExecutionEnvironment"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = {
-        reduce: function (t, n) {
-          var e = t.navigationStack,
-            r = o("AdsHelpTrayNavigationHelper").getCurrentNavigationState(t),
-            a = r.contentType !== "SCHEDULE_MARKETING_CALL";
-          if (a) {
-            var i;
-            e = o("AdsHelpTrayNavigationHelper").concatToNavigationStack(
-              t.navigationStack,
+    var e,
+      s = {
+        reduce: function (n, a) {
+          var t = n.navigationStack,
+            i = o("AdsHelpTrayNavigationHelper").getCurrentNavigationState(n),
+            l = i.contentType !== "SCHEDULE_MARKETING_CALL";
+          if (l) {
+            var s;
+            t = o("AdsHelpTrayNavigationHelper").concatToNavigationStack(
+              n.navigationStack,
               {
                 contentType: "SCHEDULE_MARKETING_CALL",
                 osmipExtraData: {
-                  entryPoint: n.data.entryPoint,
-                  experimentData: n.data.experimentData,
-                  isLiveCallFlow: (i = n.data.isLiveCallFlow) != null ? i : !1,
-                  isRescheduleCall: n.data.isRescheduleCall || !1,
-                  leadSource: n.data.leadSource,
-                  srtJobID: n.data.srtJobID,
-                  surface: n.data.surface,
+                  entryPoint: a.data.entryPoint,
+                  experimentData: a.data.experimentData,
+                  isLiveCallFlow: (s = a.data.isLiveCallFlow) != null ? s : !1,
+                  isRescheduleCall: a.data.isRescheduleCall || !1,
+                  leadSource: a.data.leadSource,
+                  srtJobID: a.data.srtJobID,
+                  surface: a.data.surface,
                 },
               },
             );
           }
           return (
-            document.body &&
+            (e || (e = r("ExecutionEnvironment"))).canUseDOM &&
+              document.body &&
               o("CSS").conditionClass(document.body, "has-helptray", !0),
-            babelHelpers.extends({}, t, { isTrayOpen: !0, navigationStack: e })
+            babelHelpers.extends({}, n, { isTrayOpen: !0, navigationStack: t })
           );
         },
       },
-      s = e;
-    l.default = s;
+      u = s;
+    l.default = u;
   },
   98,
 );

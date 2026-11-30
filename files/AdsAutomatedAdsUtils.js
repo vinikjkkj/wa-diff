@@ -8,6 +8,7 @@ __d(
     "AdsPECrepePackages",
     "AdsSmartPromotion",
     "getByPath",
+    "observeRuntimeType",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -45,6 +46,10 @@ __d(
       );
     }
     function d(e, t, n) {
+      r("observeRuntimeType")(
+        t,
+        "AdsAutomatedAdsUtils.getNonAutomatedAdsObjectIDsFromSelectedIDs.rawDerivedAdObjectSpecs",
+      );
       var o = p(e);
       if (!o) return n;
       var a = t.filter(function (e) {
@@ -54,8 +59,14 @@ __d(
         return e.id;
       });
     }
-    function m(e, t, n, r) {
-      return e ? d(n, r, t) : t;
+    function m(e, t, n, o) {
+      return (
+        r("observeRuntimeType")(
+          o,
+          "AdsAutomatedAdsUtils.getFilteredSelectedIDs.derivedRawSpecs",
+        ),
+        e ? d(n, o, t) : t
+      );
     }
     function p(e) {
       switch (e) {

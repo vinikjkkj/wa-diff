@@ -5,22 +5,7 @@ __d(
     "use strict";
     var e,
       s,
-      u = "<<not-applicable>>",
-      c = [
-        "global_brand_page_name",
-        "has_ad_limit_setting",
-        "has_create_ads_access",
-        "has_transitioned_to_new_page_experience",
-        "has_whatsapp_business_number",
-        "has_whatsapp_number",
-        "id",
-        "name",
-        "name_with_location_descriptor",
-        "page_token",
-        "picture.type(small)",
-        "whatsapp_number",
-      ],
-      d = [
+      u = [
         "access_token",
         "business",
         "can_manage_page_whatsapp",
@@ -40,7 +25,7 @@ __d(
         "wtm_opt_outs_l28",
         "picture.type(small)",
       ],
-      m = [
+      c = [
         "call_ads_similar_advertiser_budget_recommendation",
         "category",
         "cover",
@@ -116,156 +101,152 @@ __d(
         "is_wtwa_high_intent_advertiser",
         "profile_visit_extension_preserve_preference",
       ],
-      p = (s = o("GraphAPIFieldUtils")).getFieldWithParameterizedSubfields(
+      d = (s = o("GraphAPIFieldUtils")).getFieldWithParameterizedSubfields(
         "more_than_10_messenger_page_sends_l28",
         { ad_account_id: (e = r("AdsAccountStore")).getSelectedAccountID() },
       ),
-      _ = s.getFieldWithParameterizedSubfields("messenger_sends_l28", {
+      m = s.getFieldWithParameterizedSubfields("messenger_sends_l28", {
         ad_account_id: e.getSelectedAccountID(),
       }),
-      f = s.getFieldWithParameterizedSubfields(
+      p = s.getFieldWithParameterizedSubfields(
         "ctx_cbo_zero_outcome_budget_recommendation",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      g = s.getFieldWithParameterizedSubfields("suggested_posts_v2", {
+      _ = s.getFieldWithParameterizedSubfields("suggested_posts_v2", {
         ad_account_id: e.getSelectedAccountID(),
       }),
-      h = s.getFieldWithParameterizedSubfields(
+      f = s.getFieldWithParameterizedSubfields(
         "ctx_cbo_zero_outcome_budget_recommendation_purchase_optimization",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      y = s.getFieldWithParameterizedSubfields(
+      g = s.getFieldWithParameterizedSubfields(
         "ctx_cbo_similar_advertiser_budget_recommendation",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      C = s.getFieldWithParameterizedSubfields(
+      h = s.getFieldWithParameterizedSubfields(
         "ctx_cbo_similar_advertiser_budget_recommendation_purchase_optimization",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      b = s.getFieldWithParameterizedSubfields(
+      y = s.getFieldWithParameterizedSubfields(
         "ctwa_zo_recommendation_non_cbo",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      v = s.getFieldWithParameterizedSubfields(
+      C = s.getFieldWithParameterizedSubfields(
         "wtwa_zo_recommendation_non_cbo",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      S = s.getFieldWithParameterizedSubfields(
+      b = s.getFieldWithParameterizedSubfields(
         "ctd_zo_recommendation_non_cbo",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      R = s.getFieldWithParameterizedSubfields(
+      v = s.getFieldWithParameterizedSubfields(
         "ctm_zo_recommendation_non_cbo_conversations",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      L = s.getFieldWithParameterizedSubfields(
+      S = s.getFieldWithParameterizedSubfields(
         "ctm_zo_recommendation_non_cbo_purchase_optimization",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      E = s.getFieldWithParameterizedSubfields("locations", {
-        limit: 0,
-        summary: "total_count",
-      }),
-      k = s.getFieldWithSubfields("connected_instagram_account", [
+      R = s.getFieldWithSubfields("connected_instagram_account", [
         "user_igid",
         "profile_picture",
         "username",
       ]),
-      I = s.getFieldWithParameterizedSubfields(
+      L = s.getFieldWithParameterizedSubfields(
         "automated_chat_default_template_id",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      T = s.getFieldWithParameterizedSubfields(
+      E = s.getFieldWithParameterizedSubfields(
         "is_eligible_defaulting_to_wtwa_with_threshold_a",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      D = s.getFieldWithParameterizedSubfields(
+      k = s.getFieldWithParameterizedSubfields(
         "is_eligible_defaulting_to_wtwa_with_threshold_b",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      x = s.getFieldWithParameterizedSubfields(
+      I = s.getFieldWithParameterizedSubfields(
         "is_eligible_for_ml_wtd_defaulting",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      $ = s.getFieldWithParameterizedSubfields(
+      T = s.getFieldWithParameterizedSubfields(
         "is_eligible_for_ml_wtm_defaulting",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      P = s.getFieldWithParameterizedSubfields(
+      D = s.getFieldWithParameterizedSubfields(
         "is_eligible_for_ml_wtm_defaulting_with_threshold_p90",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      N = s.getFieldWithParameterizedSubfields("ctx_ml_scores", {
+      x = s.getFieldWithParameterizedSubfields("ctx_ml_scores", {
         ad_account_id: e.getSelectedAccountID(),
       }),
-      M = s.getFieldWithParameterizedSubfields("ctx_post_free_default", {
+      $ = s.getFieldWithParameterizedSubfields("ctx_post_free_default", {
         ad_account_id: e.getSelectedAccountID(),
       }),
-      w = s.getFieldWithParameterizedSubfields(
+      P = s.getFieldWithParameterizedSubfields(
         "ctx_conversion_location_intent_with_mtml_v4",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      A = s.getFieldWithParameterizedSubfields(
+      N = s.getFieldWithParameterizedSubfields(
         "ctx_default_optimization_goal_configs",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      F = s.getFieldWithParameterizedSubfields(
+      M = s.getFieldWithParameterizedSubfields(
         "ctx_dfo_budget_guidance_sabr_zo",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      O = s.getFieldWithParameterizedSubfields(
+      w = s.getFieldWithParameterizedSubfields(
         "is_ctm_purchase_optimization_model_based_defaulting_po_outcome_eligible",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      B = s.getFieldWithParameterizedSubfields(
+      A = s.getFieldWithParameterizedSubfields(
         "is_ctm_purchase_optimization_model_based_defaulting_po_spending_eligible",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      W = s.getFieldWithParameterizedSubfields(
+      F = s.getFieldWithParameterizedSubfields(
         "is_ctd_purchase_optimization_defaulting_eligible",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      q = s.getFieldWithParameterizedSubfields(
+      O = s.getFieldWithParameterizedSubfields(
         "is_ctd_purchase_optimization_goal_eligible",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      U = s.getFieldWithParameterizedSubfields(
+      B = s.getFieldWithParameterizedSubfields(
         "ctd_purchase_optimization_eligibility_expansion_universe",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      V = s.getFieldWithParameterizedSubfields(
+      W = s.getFieldWithParameterizedSubfields(
         "ctd_leads_optimization_eligibility_expansion_universe",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      H = s.getFieldWithParameterizedSubfields(
+      q = s.getFieldWithParameterizedSubfields(
         "is_ctd_leads_optimization_goal_eligible",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      G = s.getFieldWithParameterizedSubfields(
+      U = s.getFieldWithParameterizedSubfields(
         "is_eligible_for_call_extension_sticky_defaulting",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      z = s.getFieldWithParameterizedSubfields(
+      V = s.getFieldWithParameterizedSubfields(
         "is_eligible_for_call_extension_ml_defaulting",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      j = s.getFieldWithParameterizedSubfields(
+      H = s.getFieldWithParameterizedSubfields(
         "is_eligible_for_call_extension_ml_defaulting_for_threshold_a",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      K = s.getFieldWithParameterizedSubfields(
+      G = s.getFieldWithParameterizedSubfields(
         "is_eligible_for_call_extension_ml_defaulting_for_threshold_b",
         { ad_account_id: e.getSelectedAccountID() },
       ),
-      Q = s.getFieldWithParameterizedSubfields("phone_number_prefill", {
+      z = s.getFieldWithParameterizedSubfields("phone_number_prefill", {
         ad_account_id: e.getSelectedAccountID(),
       });
-    function X() {
-      var e = J();
-      return ((e = e.concat(Z())), e);
+    function j() {
+      var e = K();
+      return ((e = e.concat(Q())), e);
     }
-    function Y() {
-      return c.concat(
+    function K() {
+      var e = u.concat(
         o("GraphAPIFieldUtils").getFieldWithSubfields(
           o("GraphAPIFieldUtils").getFieldWithParameterizedSubfields(
             "userpermissions",
@@ -273,22 +254,11 @@ __d(
           ),
           ["business", "role"],
         ),
-      );
-    }
-    function J() {
-      var e = d.concat(
-        o("GraphAPIFieldUtils").getFieldWithSubfields(
-          o("GraphAPIFieldUtils").getFieldWithParameterizedSubfields(
-            "userpermissions",
-            { user: r("CurrentUser").getID() },
-          ),
-          ["business", "role"],
-        ),
+        R,
+        E,
         k,
-        T,
-        D,
-        G,
-        z,
+        U,
+        V,
       );
       return (
         r("gkx")("32980") || (e = e.concat("has_ad_limit_setting")),
@@ -296,8 +266,8 @@ __d(
         e
       );
     }
-    function Z() {
-      var e = m.concat(
+    function Q() {
+      var e = c.concat(
         o("GraphAPIFieldUtils").getFieldWithSubfields("businessprojects", [
           "business",
           "name",
@@ -306,43 +276,43 @@ __d(
           "locations",
           { limit: 0, summary: "total_count" },
         ),
+        d,
+        m,
         p,
-        _,
         f,
-        h,
-        y,
-        j,
-        K,
-        x,
-        $,
-        P,
-        W,
-        q,
-        U,
-        V,
+        g,
         H,
+        G,
+        I,
+        T,
+        D,
+        F,
         O,
         B,
+        W,
+        q,
+        w,
+        A,
+        x,
+        $,
+        L,
+        P,
+        y,
+        C,
+        v,
+        S,
+        b,
+        h,
         N,
         M,
-        I,
-        w,
-        b,
-        v,
-        R,
-        L,
-        S,
-        C,
-        A,
-        F,
-        Q,
-        g,
+        z,
+        _,
       );
       return e;
     }
-    function ee() {
-      if (!r("gkx")("19346")) return X();
-      var e = J();
+    function X() {
+      if (!r("gkx")("19346")) return j();
+      var e = K();
       return (
         (e = e.concat(
           "global_brand_page_name",
@@ -371,30 +341,6 @@ __d(
             { limit: 0, summary: "total_count" },
           ),
         )),
-        r("gkx")("24748") &&
-          (e = e.concat(
-            "call_ads_similar_advertiser_budget_recommendation",
-            "ctd_similar_advertiser_budget_recommendation",
-            "ctm_similar_advertiser_budget_recommendation_conversations",
-            "ctm_similar_advertiser_budget_recommendation_purchase_optimization",
-            "ctwa_similar_advertiser_budget_recommendation",
-            "wtwa_similar_advertiser_budget_recommendation",
-            "wtwa_cbo_similar_advertiser_budget_recommendation",
-            "ctxmd_dwa_similar_advertiser_budget_recommendation",
-            "ctxmd_md_similar_advertiser_budget_recommendation",
-            "ctxmd_mdwa_similar_advertiser_budget_recommendation",
-            "ctxmd_mwa_similar_advertiser_budget_recommendation",
-            f,
-            h,
-            y,
-            C,
-            b,
-            v,
-            R,
-            L,
-            S,
-            F,
-          )),
         r("gkx")("24749") &&
           (e = e.concat(
             "is_ctm_leads_optimization_goal_eligible",
@@ -420,11 +366,11 @@ __d(
             "is_ctwa_lead_optimization_goal_eligible_defaulting",
             "is_ctwa_purchase_conversions_optimization_goal_eligible",
             "is_ctwa_purchase_conversions_optimization_phase2_eligible",
+            F,
+            O,
+            B,
             W,
             q,
-            U,
-            V,
-            H,
           )),
         r("gkx")("24750") &&
           (e = e.concat(
@@ -453,28 +399,18 @@ __d(
             "website",
             "is_wtwa_high_intent_advertiser",
             "profile_visit_extension_preserve_preference",
-            p,
+            d,
+            m,
+            $,
+            L,
+            N,
+            z,
             _,
-            M,
-            I,
-            A,
-            Q,
-            g,
           )),
         e
       );
     }
-    function te() {
-      return [E];
-    }
-    function ne(e) {
-      return e === u;
-    }
-    ((l.getPromotablePageFields = X),
-      (l.getAdsPageAssetSelectorPromotablePageFields = Y),
-      (l.getPromotablePageTypeFields = ee),
-      (l.onlyLocationCounts = te),
-      (l.isNotApplicable = ne));
+    ((l.getPromotablePageFields = j), (l.getPromotablePageTypeFields = X));
   },
   98,
 );

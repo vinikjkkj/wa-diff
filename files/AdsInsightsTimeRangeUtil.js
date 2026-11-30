@@ -4,6 +4,8 @@ __d(
     "fbt",
     "invariant",
     "AdsInsightsTimeRange",
+    "AdsInterfacesRouter",
+    "AdsManager2026H2ExperimentUtils",
     "AdsPEStatsUtils",
     "BUIDateRangeCompareUtils",
     "LocalDate",
@@ -28,43 +30,86 @@ __d(
       var a = t.getValidDatePresetOrNull();
       return a != null ? e(a, n, o) : r("nullthrows")(t.interval);
     }
-    function d(e) {
+    function d(t, n) {
+      var o = t.getValidDatePresetOrNull();
+      return o == null ||
+        t.isLifetime() ||
+        !r("AdsInsightsTimeRange").isValidPreset(o)
+        ? null
+        : e(o, n);
+    }
+    function m() {
+      var e;
+      return (
+        ((e = r("AdsInterfacesRouter").getOrNull()) == null
+          ? void 0
+          : e.getActiveState().tool) === "MANAGE_ADS"
+      );
+    }
+    function p() {
+      try {
+        if (!m()) return !1;
+        var e = o(
+          "AdsManager2026H2ExperimentUtils",
+        ).getDatePresetExpansionGroupWithoutExposure();
+        return e === "rolling" || e === "calendar";
+      } catch (e) {
+        return (
+          o("AdsManager2026H2ExperimentUtils").warnPrefetchReadFailureOnce(
+            e,
+            "getPresetDateIntervalInExpansionArms",
+            "am_date_preset_expansion",
+          ),
+          !1
+        );
+      }
+    }
+    function _(t, n) {
+      if (typeof t.getValidDatePresetOrNull != "function") return null;
+      var o = t.getValidDatePresetOrNull();
+      return o == null ||
+        t.isLifetime() ||
+        !r("AdsInsightsTimeRange").isValidPreset(o) ||
+        !p()
+        ? null
+        : e(o, r("LocalDate").today(n));
+    }
+    function f(e) {
       var t = e.getValidDatePresetOrNull();
       if (t != null) return { date_preset: t };
       var n = e.interval;
-      return (n || u(0, 18098), { time_range: m(n) });
+      return (n || u(0, 18098), { time_range: g(n) });
     }
-    function m(e) {
+    function g(e) {
       return {
         since: e.start.toString(),
         until: e.end.subtractDays(1).toString(),
       };
     }
-    function p(e) {
+    function h(e) {
       return e.length === 0
         ? Object.freeze({})
         : e.length === 1
-          ? { time_range: m(e[0]) }
-          : { time_ranges: e.map(m) };
+          ? { time_range: g(e[0]) }
+          : { time_ranges: e.map(g) };
     }
-    function _(e, t) {
+    function y(e, t) {
       var n = t.getValidDatePresetOrNull();
       return n != null ? babelHelpers.extends({}, e, { date_preset: n }) : e;
     }
-    function f(e, t) {
+    function C(e, t) {
       return {
         since: 1e3 * e.start.toInstant(t),
         until: 1e3 * e.end.subtractDays(1).toInstant(t),
       };
     }
-    function g(e, t) {
-      var n = c(e, t, function () {
-        return u(!1, "Lifetime cannot be be current or comparison time range");
-      });
+    function b(e, t) {
+      if (e.isLifetime()) return null;
+      var n = c(e, t);
       return r("LocalDateInterval").create(n.start, n.end.subtractDays(1));
     }
-    function h(e) {
-      if (e === "lifetime") return s._(/*BTDS*/ "Lifetime");
+    function v(e) {
+      if (e === "lifetime") return s._(/*BTDS*/ "");
       var t = r("AdsInsightsTimeRange").getAllPresetDefinitions(),
         n = Object.keys(t).map(function (e) {
           return t[e];
@@ -74,11 +119,11 @@ __d(
         });
       return (o || u(0, 2762, e), o.text);
     }
-    function y(e, t) {
+    function S(e, t) {
       var n = r("AdsInsightsTimeRange").interval(c(e, r("LocalDate").today(t)));
-      return d(n);
+      return f(n);
     }
-    function C(e, t, n) {
+    function R(e, t, n) {
       if (!t) return {};
       n == null &&
         r("expectationViolation")(
@@ -87,13 +132,13 @@ __d(
       var o = r("LocalDate").today(n == null ? 1 : n),
         a = function (t) {
           var e = c(t, o);
-          return m(e);
+          return g(e);
         };
       return {
         comparison_time_ranges: { current_range: a(e), comparison_range: a(t) },
       };
     }
-    function b(e, t, n) {
+    function L(e, t, n) {
       if (e.preset === "lifetime" || e.preset === "maximum")
         return (
           r("expectationViolation")(
@@ -106,7 +151,7 @@ __d(
         l = o("BUIDateRangeCompareUtils").getCompareInterval(i, n);
       return l === void 0 ? null : r("AdsInsightsTimeRange").interval(l);
     }
-    function v(e, t) {
+    function E(e, t) {
       var n = r("LocalDate").today(e),
         o = n.addDays(1),
         a = c(t, n, function () {
@@ -118,7 +163,7 @@ __d(
         i = !1;
       return (a.start.isAfter(n) && (i = !0), i);
     }
-    function S(t, n, a) {
+    function k(t, n, a) {
       var i = function (t) {
           var e = r("LocalDate").today(a);
           return e.isBefore(t.end)
@@ -141,18 +186,20 @@ __d(
     }
     ((l.presetToDateInterval = e),
       (l.toDateInterval = c),
-      (l.toAPIParams = d),
-      (l.intervalToAPIParams = m),
-      (l.intervalsToAPIParams = p),
-      (l.getAPIParamsWithDatePreset = _),
-      (l.toDatePicker = f),
-      (l.toComparisonColumnHeaderInterval = g),
-      (l.getPresetLabel = h),
-      (l.toAPIParamsForComparisonSort = y),
-      (l.toBenchmarkTimeRangesAPIParams = C),
-      (l.toCompareTimeRange = b),
-      (l.isTimeRangeInFuture = v),
-      (l.parseTimeRange = S));
+      (l.getPresetDateInterval = d),
+      (l.getPresetDateIntervalInExpansionArms = _),
+      (l.toAPIParams = f),
+      (l.intervalToAPIParams = g),
+      (l.intervalsToAPIParams = h),
+      (l.getAPIParamsWithDatePreset = y),
+      (l.toDatePicker = C),
+      (l.toComparisonColumnHeaderInterval = b),
+      (l.getPresetLabel = v),
+      (l.toAPIParamsForComparisonSort = S),
+      (l.toBenchmarkTimeRangesAPIParams = R),
+      (l.toCompareTimeRange = L),
+      (l.isTimeRangeInFuture = E),
+      (l.parseTimeRange = k));
   },
   226,
 );

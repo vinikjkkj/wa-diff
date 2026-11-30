@@ -80,17 +80,17 @@ __d(
       );
     }
     function C(e, t) {
+      var n = e.filter(function (e, n) {
+        return t.has(n);
+      });
       return (
-        (e = e.filter(function (e, n) {
-          return t.has(n);
-        })),
-        e.size === t.size &&
-          e.every(function (e, t) {
-            return (
-              r("AdsVideoUploadStatus").ERROR === e.status ||
-              e.recentUploadedVideoID_DO_NOT_USE != null
-            );
-          })
+        n.size === t.size &&
+        n.every(function (e, t) {
+          return (
+            r("AdsVideoUploadStatus").ERROR === e.status ||
+            e.recentUploadedVideoID_DO_NOT_USE != null
+          );
+        })
       );
     }
     function b(e, t) {

@@ -22,6 +22,7 @@ __d(
     "gkx",
     "isTruthy",
     "lazyLoadComponent",
+    "qex",
     "react",
   ],
   function (t, n, r, o, a, i, l) {
@@ -231,7 +232,9 @@ __d(
               return r("AdsAPIOptimizationGoals").APP_INSTALLS;
             var u = r("isTruthy")(i)
               ? o("AdsAPICampaignGroupRecordUtils").isSmartAppPromotion(
-                  r("adsConvertAdObjectRecordToPlainJS")(i),
+                  r("qex")._("3278") === !0
+                    ? i
+                    : r("adsConvertAdObjectRecordToPlainJS")(i),
                 )
               : !1;
             if (u) return r("AdsAPIOptimizationGoals").APP_INSTALLS;

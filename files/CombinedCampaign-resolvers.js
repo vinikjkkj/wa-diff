@@ -1,6 +1,7 @@
 __d(
   "CombinedCampaign-resolvers",
   [
+    "AdAccountIDConverter",
     "AdsAPIOptimizationGoals",
     "AdsAdObjectRelayIDUtils",
     "AdsDML",
@@ -13,7 +14,7 @@ __d(
     "gkx",
     "ifRequired",
     "nullthrows",
-    "subscribeCombinedStoreLive",
+    "qex",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -75,9 +76,7 @@ __d(
         });
       };
     function c(t) {
-      return r("gkx")("11010")
-        ? o("subscribeCombinedStoreLive").subscribeCombinedCampaignStoreLive(t)
-        : o("AdsDML").subscribeQueryLive(e, t);
+      return o("AdsDML").subscribeQueryLive(e, t);
     }
     function d(e) {
       var t = o("AdsRelayReadInteropHostIDUtils").decodeRelayIDWithHostID(e),
@@ -118,45 +117,51 @@ __d(
       return n == null ? null : { id: n };
     }
     function f(e) {
-      return { id: e.campaign.id };
+      return { id: o("AdAccountIDConverter").toActID(e.campaign.account_id) };
     }
     function g(e) {
-      return e.campaign.account_id;
+      return { id: e.campaign.id };
     }
     function h(e) {
-      return e.campaign.id;
+      return e.campaign.account_id;
     }
     function y(e) {
-      return e.campaign.attribution_count_type;
+      return e.campaign.id;
     }
     function C(e) {
-      return e.campaign.attribution_spec;
+      return e.campaign.attribution_count_type;
     }
     function b(e) {
-      return e.campaign.bid_amount;
+      return e.campaign.attribution_spec;
     }
     function v(e) {
-      return e.campaign.bid_strategy;
+      return e.campaign.bid_amount;
     }
     function S(e) {
-      return e.campaign.cost_bidding_mode;
+      return e.campaign.bid_strategy;
     }
     function R(e) {
-      return e.campaign.brand_safety_config;
+      return e.campaign.cost_bidding_mode;
     }
     function L(e) {
-      return e.campaign.retail_audience_config;
+      return e.campaign.brand_safety_config;
     }
     function E(e) {
-      return e.campaign.calling_settings;
+      return e.campaign.retail_audience_config;
     }
     function k(e) {
-      return e.campaign.messaging_structured_lead_spec;
+      return e.campaign.calling_settings;
     }
     function I(e) {
-      return e.campaign.campaign_id;
+      return e.campaign.messaging_structured_lead_spec;
     }
     function T(e) {
+      return e.campaign.messaging_structured_lead_template_id;
+    }
+    function D(e) {
+      return e.campaign.campaign_id;
+    }
+    function x(e) {
       var t = e.hostID;
       return {
         id: o("AdsRelayReadInteropHostIDUtils").encodeRelayIDWithHostID(
@@ -166,12 +171,6 @@ __d(
         ),
       };
     }
-    function D(e) {
-      return e.campaign.budget_scaling_cost_target;
-    }
-    function x(e) {
-      return e.campaign.budget_scaling_extra_budget;
-    }
     function $(e) {
       return e.campaign.budget_scaling_cost_target;
     }
@@ -179,93 +178,106 @@ __d(
       return e.campaign.budget_scaling_extra_budget;
     }
     function N(e) {
-      return e.campaign.budget_scaling_cost_target_default;
+      return e.campaign.budget_scaling_cost_target;
     }
     function M(e) {
-      return e.campaign.budget_scaling_budget_multiplier_default;
+      return e.campaign.budget_scaling_extra_budget;
     }
     function w(e) {
-      return e.campaign.daily_budget;
+      return e.campaign.budget_scaling_cost_target_default;
     }
     function A(e) {
-      return e.campaign.min_budget_spend_percentage;
+      return e.campaign.budget_scaling_budget_multiplier_default;
     }
     function F(e) {
-      return e.campaign.max_budget_spend_percentage;
+      return e.campaign.budget_scaling_is_active;
     }
     function O(e) {
-      return e.campaign.destination_type;
+      return e.campaign.daily_budget;
     }
     function B(e) {
-      return e.campaign.automatic_manual_state;
+      return e.campaign.min_budget_spend_percentage;
     }
     function W(e) {
-      return e.campaign.end_time;
+      return e.campaign.max_budget_spend_percentage;
     }
     function q(e) {
-      return e.campaign.has_active_da_aco_ad;
+      return e.campaign.destination_type;
     }
     function U(e) {
-      return e.campaign.is_ba_skip_delayed_eligible;
+      return e.campaign.automatic_manual_state;
     }
     function V(e) {
-      return e.campaign.biz_ai_enabled_state;
+      return e.campaign.end_time;
     }
     function H(e) {
-      return e.campaign.catalog_vertical;
+      return e.campaign.has_active_da_aco_ad;
     }
     function G(e) {
-      return e.campaign.is_dynamic_creative_asset_customization;
+      return e.campaign.is_ba_skip_delayed_eligible;
     }
     function z(e) {
-      return e.campaign.is_incremental_attribution_enabled;
+      return e.campaign.biz_ai_enabled_state;
     }
     function j(e) {
-      return e.campaign.is_sequenced_conversion_creation;
+      return e.campaign.catalog_vertical;
     }
     function K(e) {
-      return e.campaign.is_dynamic_creative_optimization;
+      return e.campaign.is_dynamic_creative_asset_customization;
     }
     function Q(e) {
-      return e.campaign.is_dynamic_creative;
+      return e.campaign.is_incremental_attribution_enabled;
     }
     function X(e) {
-      return e.campaign.is_eligible_for_advantage_plus_audience;
+      return e.campaign.is_sequenced_conversion_creation;
     }
     function Y(e) {
-      return e.campaign.adaptive_geo_exclusion_eligible;
+      return e.campaign.is_dynamic_creative_optimization;
     }
     function J(e) {
-      return e.campaign.is_average_price_pacing;
+      return e.campaign.is_dynamic_creative;
     }
     function Z(e) {
-      return e.campaign.is_pca_unifiable_with_catalog;
+      return e.campaign.is_eligible_for_advantage_plus_audience;
     }
     function ee(e) {
-      return e.campaign.lifetime_budget;
+      return e.campaign.adaptive_geo_exclusion_eligible;
     }
     function te(e) {
-      return e.campaign.name;
+      return e.campaign.is_average_price_pacing;
     }
     function ne(e) {
-      return e.campaign.optimization_goal;
+      return e.campaign.is_pca_unifiable_with_catalog;
     }
     function re(e) {
-      return e.campaign.pacing_type;
+      return e.campaign.lifetime_budget;
     }
     function oe(e) {
-      return e.campaign.promoted_object;
+      return e.campaign.name;
     }
-    function ae(e) {
-      return { id: e.campaign.id };
+    function ae() {
+      return r("qex")._("2057") === !0;
     }
     function ie(e) {
-      return e.campaign.saved_audience_id;
+      var t = e.campaign.optimization_goal;
+      return t == null && ae() ? r("AdsAPIOptimizationGoals").NONE : t;
     }
     function le(e) {
-      return e.campaign.source_adset_id;
+      return e.campaign.pacing_type;
     }
     function se(e) {
+      return e.campaign.promoted_object;
+    }
+    function ue(e) {
+      return { id: e.campaign.id };
+    }
+    function ce(e) {
+      return e.campaign.saved_audience_id;
+    }
+    function de(e) {
+      return e.campaign.source_adset_id;
+    }
+    function me(e) {
       return e.campaign.source_adset_id == null
         ? null
         : {
@@ -276,315 +288,324 @@ __d(
             ),
           };
     }
-    function ue(e) {
+    function pe(e) {
       return e.campaign.start_time;
     }
-    function ce(e) {
+    function _e(e) {
       return e.campaign.targeting_as_signal;
     }
-    function de(e) {
+    function fe(e) {
       return e.campaign.targeting;
     }
-    function me(e) {
+    function ge(e) {
       return e.campaign.campaign_targeting_consolidation;
     }
-    function pe(e) {
+    function he(e) {
       return e.campaign.updated_time;
     }
-    function _e(e) {
+    function ye(e) {
       return e.campaign.topline_id;
     }
-    function fe(e) {
+    function Ce(e) {
       return e.campaign.ad_count;
     }
-    function ge(e) {
+    function be(e) {
       return e.campaign.ad_keywords;
     }
-    function he(e) {
+    function ve(e) {
       return e.campaign.adset_schedule;
     }
-    function ye(e) {
+    function Se(e) {
       return e.campaign.asset_feed_id;
     }
-    function Ce(e) {
+    function Re(e) {
       return e.campaign.asset_feed_optimization_type;
     }
-    function be(e) {
+    function Le(e) {
       return e.campaign.bid_adjustments;
     }
-    function ve(e) {
+    function Ee(e) {
       return e.campaign.bid_constraints;
     }
-    function Se(e) {
-      return e.campaign.bid_info;
-    }
-    function Re(e) {
-      return e.campaign.bid_type;
-    }
-    function Le(e) {
-      return e.campaign.billing_event;
-    }
-    function Ee(e) {
-      return e.campaign.budget_remaining;
-    }
     function ke(e) {
-      return e.campaign.budget_split_metadata_id;
+      return e.campaign.bid_constraints_spec;
     }
     function Ie(e) {
-      return e.campaign.campaign_active_time;
+      return e.campaign.bid_info;
     }
     function Te(e) {
-      return e.campaign.campaign_attribution;
+      return e.campaign.bid_type;
     }
     function De(e) {
-      return e.campaign.campaign_creation_source;
+      return e.campaign.billing_event;
     }
     function xe(e) {
-      return e.campaign.conversion_goal_id;
+      return e.campaign.budget_remaining;
     }
     function $e(e) {
-      return e.campaign.conversion_location;
+      return e.campaign.budget_split_metadata_id;
     }
     function Pe(e) {
-      return e.campaign.conversion_locations;
+      return e.campaign.campaign_active_time;
     }
     function Ne(e) {
-      return e.campaign.created_time;
+      return e.campaign.campaign_attribution;
     }
     function Me(e) {
-      return e.campaign.cpr_benchmark;
+      return e.campaign.campaign_creation_source;
     }
     function we(e) {
-      return e.campaign.creative_diversity_label;
+      return e.campaign.conversion_goal_id;
     }
     function Ae(e) {
-      return e.campaign.creative_diversity_score;
+      return e.campaign.conversion_location;
     }
     function Fe(e) {
-      return e.campaign.creative_fatigue_prediction_ple;
+      return e.campaign.conversion_locations;
     }
     function Oe(e) {
-      return e.campaign.repeat_reach_state;
+      return e.campaign.created_time;
     }
     function Be(e) {
-      return e.campaign.creative_sequence;
+      return e.campaign.cpr_benchmark;
     }
     function We(e) {
-      return e.campaign.creative_sequence_repetition_pattern;
+      return e.campaign.audience_reach_insights;
     }
     function qe(e) {
-      return e.campaign.daily_imps;
+      return e.campaign.creative_diversity_label;
     }
     function Ue(e) {
-      return e.campaign.daily_min_spend_target;
+      return e.campaign.creative_diversity_score;
     }
     function Ve(e) {
-      return e.campaign.daily_spend_cap;
+      return e.campaign.creative_fatigue_prediction_ple;
     }
     function He(e) {
-      return e.campaign.delivery_info;
+      return e.campaign.repeat_reach_state;
     }
     function Ge(e) {
-      return e.campaign.delivery_status;
+      return e.campaign.creative_sequence;
     }
     function ze(e) {
-      return e.campaign.delivery_sub_status;
+      return e.campaign.creative_sequence_repetition_pattern;
     }
     function je(e) {
-      return e.campaign.dsa_beneficiary;
+      return e.campaign.daily_imps;
     }
     function Ke(e) {
-      return e.campaign.dsa_payor;
+      return e.campaign.daily_min_spend_target;
     }
     function Qe(e) {
-      return e.campaign.effective_status;
+      return e.campaign.daily_spend_cap;
     }
     function Xe(e) {
-      return e.campaign.existing_customer_budget_percentage;
+      return e.campaign.delivery_info;
     }
     function Ye(e) {
-      return e.campaign.external_bid;
+      return e.campaign.delivery_status;
     }
     function Je(e) {
-      return e.campaign.frequency_control_specs;
+      return e.campaign.delivery_sub_status;
     }
     function Ze(e) {
-      return e.campaign.full_funnel_exploration_mode;
+      return e.campaign.dsa_beneficiary;
     }
     function et(e) {
-      return e.campaign.has_active_aco_autoflow_ad;
+      return e.campaign.dsa_payor;
     }
     function tt(e) {
-      return e.campaign.has_inspiration_gallery_consent;
+      return e.campaign.effective_status;
     }
     function nt(e) {
-      return e.campaign.include_in_ad_study_cell_id;
+      return e.campaign.existing_customer_budget_percentage;
     }
     function rt(e) {
-      return e.campaign.include_in_ad_study_id;
+      return e.campaign.external_bid;
     }
     function ot(e) {
-      return e.campaign.io_number;
+      return e.campaign.frequency_control_specs;
     }
     function at(e) {
-      return e.campaign.is_autobid;
+      return e.campaign.full_funnel_exploration_mode;
     }
     function it(e) {
-      return e.campaign.is_dynamic_creative_format_automation;
+      return e.campaign.has_active_aco_autoflow_ad;
     }
     function lt(e) {
-      return e.campaign.is_message_marketing;
+      return e.campaign.has_inspiration_gallery_consent;
     }
     function st(e) {
-      return e.campaign.is_dc_follow_optimized;
+      return e.campaign.has_legacy_omni_value_rule;
     }
     function ut(e) {
-      return e.campaign.is_organic_ad_joint_optimized;
+      return e.campaign.include_in_ad_study_cell_id;
     }
     function ct(e) {
-      return e.campaign.is_pv_follow_optimized;
+      return e.campaign.include_in_ad_study_id;
     }
     function dt(e) {
-      return e.campaign.is_unified_attribution_window;
+      return e.campaign.io_number;
     }
     function mt(e) {
-      return e.campaign.is_using_target_cpa;
+      return e.campaign.is_autobid;
     }
     function pt(e) {
-      return e.campaign.lifetime_imps;
+      return e.campaign.is_dynamic_creative_format_automation;
     }
     function _t(e) {
-      return e.campaign.lifetime_min_spend_target;
+      return e.campaign.is_message_marketing;
     }
     function ft(e) {
-      return e.campaign.lifetime_reach;
+      return e.campaign.is_dc_follow_optimized;
     }
     function gt(e) {
-      return e.campaign.lifetime_spend_cap;
+      return e.campaign.is_organic_ad_joint_optimized;
     }
     function ht(e) {
-      return e.campaign.lifetime_spent;
+      return e.campaign.is_pv_follow_optimized;
     }
     function yt(e) {
-      return e.campaign.lightweight_split_test;
+      return e.campaign.is_unified_attribution_window;
     }
     function Ct(e) {
-      return e.campaign.lightweight_split_test_options;
+      return e.campaign.is_using_target_cpa;
     }
     function bt(e) {
-      return e.campaign.line_number;
+      return e.campaign.lifetime_imps;
     }
     function vt(e) {
-      return e.campaign.marketing_goal;
+      return e.campaign.lifetime_min_spend_target;
     }
     function St(e) {
-      return e.campaign.metrics_metadata;
+      return e.campaign.lifetime_reach;
     }
     function Rt(e) {
-      return e.campaign.multi_ads;
+      return e.campaign.lifetime_spend_cap;
     }
     function Lt(e) {
-      return e.campaign.multi_event_conversion_attribution_window_seconds;
+      return e.campaign.lifetime_spent;
     }
     function Et(e) {
-      return e.campaign.multi_optimization_goal_weight;
+      return e.campaign.lightweight_split_test;
     }
     function kt(e) {
-      return e.campaign.naming_template_custom_fields;
+      return e.campaign.lightweight_split_test_options;
     }
     function It(e) {
-      return e.campaign.optimization_sub_event;
+      return e.campaign.line_number;
     }
     function Tt(e) {
-      return e.campaign.placement;
+      return e.campaign.marketing_goal;
     }
     function Dt(e) {
-      return e.campaign.prorated_daily_budget;
+      return e.campaign.metrics_metadata;
     }
     function xt(e) {
-      return e.campaign.recurring_budget_semantics;
+      return e.campaign.multi_ads;
     }
     function $t(e) {
+      return e.campaign.multi_event_conversion_attribution_window_seconds;
+    }
+    function Pt(e) {
+      return e.campaign.multi_optimization_goal_weight;
+    }
+    function Nt(e) {
+      return e.campaign.naming_template_custom_fields;
+    }
+    function Mt(e) {
+      return e.campaign.optimization_sub_event;
+    }
+    function wt(e) {
+      return e.campaign.placement;
+    }
+    function At(e) {
+      return e.campaign.prorated_daily_budget;
+    }
+    function Ft(e) {
+      return e.campaign.recurring_budget_semantics;
+    }
+    function Ot(e) {
       var t;
       return (t = e.campaign) == null
         ? void 0
         : t.regional_regulated_categories;
     }
-    function Pt(e) {
+    function Bt(e) {
       var t;
       return (t = e.campaign) == null
         ? void 0
         : t.regional_regulation_identities;
     }
-    function Nt(e) {
+    function Wt(e) {
       return e.campaign.rf_prediction_id;
     }
-    function Mt(e) {
+    function qt(e) {
       var t = e.campaign.rf_prediction_id;
       return t != null ? { id: String(t) } : null;
     }
-    function wt(e) {
+    function Ut(e) {
       return e.campaign.search_themes;
     }
-    function At(e) {
+    function Vt(e) {
       return e.campaign.shops_ads_metadata_tags;
     }
-    function Ft(e) {
+    function Ht(e) {
       return e.campaign.source_adset_id;
     }
-    function Ot(e) {
+    function Gt(e) {
       return e.campaign.status;
     }
-    function Bt(e) {
+    function zt(e) {
       return e.campaign.study_ids;
     }
-    function Wt(e) {
+    function jt(e) {
       return e.campaign.time_based_ad_rotation_id_blocks;
     }
-    function qt(e) {
+    function Kt(e) {
       return e.campaign.time_based_ad_rotation_intervals;
     }
-    function Ut(e) {
+    function Qt(e) {
       return e.campaign.time_suggestion;
     }
-    function Vt(e) {
+    function Xt(e) {
       return e.campaign.conversion_value_expression_spec;
     }
-    function Ht(e) {
+    function Yt(e) {
       return { id: e.campaign.campaign_id };
     }
-    function Gt(e) {
+    function Jt(e) {
       return e.campaign.live_video_ad_campaign_config;
     }
-    function zt(e) {
+    function Zt(e) {
       return e.campaign.value_adjustment_rule_collection_id;
     }
-    function jt(e) {
+    function en(e) {
       return e.campaign.value_rule_set_id;
     }
-    function Kt(e) {
+    function tn(e) {
       return e.campaign.value_rules_entry_point;
     }
-    function Qt(e) {
+    function nn(e) {
       return e.campaign.value_rules_spec;
     }
-    function Xt(e) {
+    function rn(e) {
       return e.campaign.placement_soft_opt_out;
     }
-    function Yt(e) {
+    function on(e) {
       return {
         adObjectLevel: e.adObjectLevel,
         hostID: e.hostID,
         id: e.campaign.id,
       };
     }
-    function Jt(e) {
+    function an(e) {
       return e.campaign.sourced_content_brief_id;
     }
-    function Zt(e) {
+    function ln(e) {
       return e.campaign.campaign_goal;
     }
-    function en(e) {
+    function sn(e) {
       var t,
         n,
         o,
@@ -625,7 +646,7 @@ __d(
             ? r("gkx")("25477")
             : !1;
     }
-    function tn(e) {
+    function un(e) {
       var t = e.campaign.optimization_goal;
       return (
         t === r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS ||
@@ -636,155 +657,161 @@ __d(
       (l.self = m),
       (l.ad_account = p),
       (l.server_ad_account = _),
-      (l.server_ad_campaign = f),
-      (l.ad_account_id = g),
-      (l.ad_object_id = h),
-      (l.attribution_count_type = y),
-      (l.attribution_spec = C),
-      (l.bid_amount = b),
-      (l.bid_strategy = v),
-      (l.cost_bidding_mode = S),
-      (l.brand_safety_config = R),
-      (l.retail_audience_config = L),
-      (l.calling_settings = E),
-      (l.messaging_structured_lead_spec = k),
-      (l.campaign_id = I),
-      (l.combined_campaign_group = T),
-      (l.budget_scaling_cost_target = D),
-      (l.budget_scaling_extra_budget = x),
-      (l.budget_scaling_cost_target_safe_value_str = $),
-      (l.budget_scaling_extra_budget_safe_value_str = P),
-      (l.budget_scaling_cost_target_default = N),
-      (l.budget_scaling_budget_multiplier_default = M),
-      (l.daily_budget = w),
-      (l.min_budget_spend_percentage = A),
-      (l.max_budget_spend_percentage = F),
-      (l.destination_type = O),
-      (l.automatic_manual_state = B),
-      (l.end_time = W),
-      (l.has_active_da_aco_ad = q),
-      (l.is_ba_skip_delayed_eligible = U),
-      (l.biz_ai_enabled_state = V),
-      (l.catalog_vertical = H),
-      (l.is_dynamic_creative_asset_customization = G),
-      (l.is_incremental_attribution_enabled = z),
-      (l.is_sequenced_conversion_creation = j),
-      (l.is_dynamic_creative_optimization = K),
-      (l.is_dynamic_creative = Q),
-      (l.is_eligible_for_advantage_plus_audience = X),
-      (l.adaptive_geo_exclusion_eligible = Y),
-      (l.is_average_price_pacing = J),
-      (l.is_pca_unifiable_with_catalog = Z),
-      (l.lifetime_budget = ee),
-      (l.name = te),
-      (l.optimization_goal = ne),
-      (l.pacing_type = re),
-      (l.promoted_object = oe),
-      (l.saved_audience = ae),
-      (l.saved_audience_id = ie),
-      (l.source_ad_id = le),
-      (l.source_object = se),
-      (l.start_time = ue),
-      (l.targeting_as_signal = ce),
-      (l.targeting = de),
-      (l.campaign_targeting_consolidation = me),
-      (l.updated_time = pe),
-      (l.topline_id = _e),
-      (l.ad_count = fe),
-      (l.ad_keywords = ge),
-      (l.adset_schedule = he),
-      (l.asset_feed_id = ye),
-      (l.asset_feed_optimization_type = Ce),
-      (l.bid_adjustments = be),
-      (l.bid_constraints = ve),
-      (l.bid_info = Se),
-      (l.bid_type = Re),
-      (l.billing_event = Le),
-      (l.budget_remaining = Ee),
-      (l.budget_split_metadata_id = ke),
-      (l.campaign_active_time = Ie),
-      (l.campaign_attribution = Te),
-      (l.campaign_creation_source = De),
-      (l.conversion_goal_id = xe),
-      (l.conversion_location = $e),
-      (l.conversion_locations = Pe),
-      (l.created_time = Ne),
-      (l.cpr_benchmark = Me),
-      (l.creative_diversity_label = we),
-      (l.creative_diversity_score = Ae),
-      (l.creative_fatigue_prediction_ple = Fe),
-      (l.repeat_reach_state = Oe),
-      (l.creative_sequence = Be),
-      (l.creative_sequence_repetition_pattern = We),
-      (l.daily_imps = qe),
-      (l.daily_min_spend_target = Ue),
-      (l.daily_spend_cap = Ve),
-      (l.delivery_info = He),
-      (l.delivery_status = Ge),
-      (l.delivery_sub_status = ze),
-      (l.dsa_beneficiary = je),
-      (l.dsa_payor = Ke),
-      (l.effective_status = Qe),
-      (l.existing_customer_budget_percentage = Xe),
-      (l.external_bid = Ye),
-      (l.frequency_control_specs = Je),
-      (l.full_funnel_exploration_mode = Ze),
-      (l.has_active_aco_autoflow_ad = et),
-      (l.has_inspiration_gallery_consent = tt),
-      (l.include_in_ad_study_cell_id = nt),
-      (l.include_in_ad_study_id = rt),
-      (l.io_number = ot),
-      (l.is_autobid = at),
-      (l.is_dynamic_creative_format_automation = it),
-      (l.is_message_marketing = lt),
-      (l.is_dc_follow_optimized = st),
-      (l.is_organic_ad_joint_optimized = ut),
-      (l.is_pv_follow_optimized = ct),
-      (l.is_unified_attribution_window = dt),
-      (l.is_using_target_cpa = mt),
-      (l.lifetime_imps = pt),
-      (l.lifetime_min_spend_target = _t),
-      (l.lifetime_reach = ft),
-      (l.lifetime_spend_cap = gt),
-      (l.lifetime_spent = ht),
-      (l.lightweight_split_test = yt),
-      (l.lightweight_split_test_options = Ct),
-      (l.line_number = bt),
-      (l.marketing_goal = vt),
-      (l.metrics_metadata = St),
-      (l.multi_ads = Rt),
-      (l.multi_event_conversion_attribution_window_seconds = Lt),
-      (l.multi_optimization_goal_weight = Et),
-      (l.naming_template_custom_fields = kt),
-      (l.optimization_sub_event = It),
-      (l.placement = Tt),
-      (l.prorated_daily_budget = Dt),
-      (l.recurring_budget_semantics = xt),
-      (l.regional_regulated_categories = $t),
-      (l.regional_regulation_identities = Pt),
-      (l.rf_prediction_id = Nt),
-      (l.rf_prediction = Mt),
-      (l.search_themes = wt),
-      (l.shops_ads_metadata_tags = At),
-      (l.source_adset_id = Ft),
-      (l.status = Ot),
-      (l.study_ids = Bt),
-      (l.time_based_ad_rotation_id_blocks = Wt),
-      (l.time_based_ad_rotation_intervals = qt),
-      (l.time_suggestion = Ut),
-      (l.conversion_value_expression_spec = Vt),
-      (l.dynamic_targeting_category = Ht),
-      (l.live_video_ad_campaign_config = Gt),
-      (l.value_adjustment_rule_collection_id = zt),
-      (l.value_rule_set_id = jt),
-      (l.value_rules_entry_point = Kt),
-      (l.value_rules_spec = Qt),
-      (l.placement_soft_opt_out = Xt),
-      (l.utils = Yt),
-      (l.sourced_content_brief_id = Jt),
-      (l.campaign_goal = Zt),
-      (l.is_conversion_event_supported_for_pso = en),
-      (l.is_optimization_goal_supported_for_pso = tn));
+      (l.server_ad_account_ref = f),
+      (l.server_ad_campaign = g),
+      (l.ad_account_id = h),
+      (l.ad_object_id = y),
+      (l.attribution_count_type = C),
+      (l.attribution_spec = b),
+      (l.bid_amount = v),
+      (l.bid_strategy = S),
+      (l.cost_bidding_mode = R),
+      (l.brand_safety_config = L),
+      (l.retail_audience_config = E),
+      (l.calling_settings = k),
+      (l.messaging_structured_lead_spec = I),
+      (l.messaging_structured_lead_template_id = T),
+      (l.campaign_id = D),
+      (l.combined_campaign_group = x),
+      (l.budget_scaling_cost_target = $),
+      (l.budget_scaling_extra_budget = P),
+      (l.budget_scaling_cost_target_safe_value_str = N),
+      (l.budget_scaling_extra_budget_safe_value_str = M),
+      (l.budget_scaling_cost_target_default = w),
+      (l.budget_scaling_budget_multiplier_default = A),
+      (l.budget_scaling_is_active = F),
+      (l.daily_budget = O),
+      (l.min_budget_spend_percentage = B),
+      (l.max_budget_spend_percentage = W),
+      (l.destination_type = q),
+      (l.automatic_manual_state = U),
+      (l.end_time = V),
+      (l.has_active_da_aco_ad = H),
+      (l.is_ba_skip_delayed_eligible = G),
+      (l.biz_ai_enabled_state = z),
+      (l.catalog_vertical = j),
+      (l.is_dynamic_creative_asset_customization = K),
+      (l.is_incremental_attribution_enabled = Q),
+      (l.is_sequenced_conversion_creation = X),
+      (l.is_dynamic_creative_optimization = Y),
+      (l.is_dynamic_creative = J),
+      (l.is_eligible_for_advantage_plus_audience = Z),
+      (l.adaptive_geo_exclusion_eligible = ee),
+      (l.is_average_price_pacing = te),
+      (l.is_pca_unifiable_with_catalog = ne),
+      (l.lifetime_budget = re),
+      (l.name = oe),
+      (l.optimization_goal = ie),
+      (l.pacing_type = le),
+      (l.promoted_object = se),
+      (l.saved_audience = ue),
+      (l.saved_audience_id = ce),
+      (l.source_ad_id = de),
+      (l.source_object = me),
+      (l.start_time = pe),
+      (l.targeting_as_signal = _e),
+      (l.targeting = fe),
+      (l.campaign_targeting_consolidation = ge),
+      (l.updated_time = he),
+      (l.topline_id = ye),
+      (l.ad_count = Ce),
+      (l.ad_keywords = be),
+      (l.adset_schedule = ve),
+      (l.asset_feed_id = Se),
+      (l.asset_feed_optimization_type = Re),
+      (l.bid_adjustments = Le),
+      (l.bid_constraints = Ee),
+      (l.bid_constraints_spec = ke),
+      (l.bid_info = Ie),
+      (l.bid_type = Te),
+      (l.billing_event = De),
+      (l.budget_remaining = xe),
+      (l.budget_split_metadata_id = $e),
+      (l.campaign_active_time = Pe),
+      (l.campaign_attribution = Ne),
+      (l.campaign_creation_source = Me),
+      (l.conversion_goal_id = we),
+      (l.conversion_location = Ae),
+      (l.conversion_locations = Fe),
+      (l.created_time = Oe),
+      (l.cpr_benchmark = Be),
+      (l.audience_reach_insights = We),
+      (l.creative_diversity_label = qe),
+      (l.creative_diversity_score = Ue),
+      (l.creative_fatigue_prediction_ple = Ve),
+      (l.repeat_reach_state = He),
+      (l.creative_sequence = Ge),
+      (l.creative_sequence_repetition_pattern = ze),
+      (l.daily_imps = je),
+      (l.daily_min_spend_target = Ke),
+      (l.daily_spend_cap = Qe),
+      (l.delivery_info = Xe),
+      (l.delivery_status = Ye),
+      (l.delivery_sub_status = Je),
+      (l.dsa_beneficiary = Ze),
+      (l.dsa_payor = et),
+      (l.effective_status = tt),
+      (l.existing_customer_budget_percentage = nt),
+      (l.external_bid = rt),
+      (l.frequency_control_specs = ot),
+      (l.full_funnel_exploration_mode = at),
+      (l.has_active_aco_autoflow_ad = it),
+      (l.has_inspiration_gallery_consent = lt),
+      (l.has_legacy_omni_value_rule = st),
+      (l.include_in_ad_study_cell_id = ut),
+      (l.include_in_ad_study_id = ct),
+      (l.io_number = dt),
+      (l.is_autobid = mt),
+      (l.is_dynamic_creative_format_automation = pt),
+      (l.is_message_marketing = _t),
+      (l.is_dc_follow_optimized = ft),
+      (l.is_organic_ad_joint_optimized = gt),
+      (l.is_pv_follow_optimized = ht),
+      (l.is_unified_attribution_window = yt),
+      (l.is_using_target_cpa = Ct),
+      (l.lifetime_imps = bt),
+      (l.lifetime_min_spend_target = vt),
+      (l.lifetime_reach = St),
+      (l.lifetime_spend_cap = Rt),
+      (l.lifetime_spent = Lt),
+      (l.lightweight_split_test = Et),
+      (l.lightweight_split_test_options = kt),
+      (l.line_number = It),
+      (l.marketing_goal = Tt),
+      (l.metrics_metadata = Dt),
+      (l.multi_ads = xt),
+      (l.multi_event_conversion_attribution_window_seconds = $t),
+      (l.multi_optimization_goal_weight = Pt),
+      (l.naming_template_custom_fields = Nt),
+      (l.optimization_sub_event = Mt),
+      (l.placement = wt),
+      (l.prorated_daily_budget = At),
+      (l.recurring_budget_semantics = Ft),
+      (l.regional_regulated_categories = Ot),
+      (l.regional_regulation_identities = Bt),
+      (l.rf_prediction_id = Wt),
+      (l.rf_prediction = qt),
+      (l.search_themes = Ut),
+      (l.shops_ads_metadata_tags = Vt),
+      (l.source_adset_id = Ht),
+      (l.status = Gt),
+      (l.study_ids = zt),
+      (l.time_based_ad_rotation_id_blocks = jt),
+      (l.time_based_ad_rotation_intervals = Kt),
+      (l.time_suggestion = Qt),
+      (l.conversion_value_expression_spec = Xt),
+      (l.dynamic_targeting_category = Yt),
+      (l.live_video_ad_campaign_config = Jt),
+      (l.value_adjustment_rule_collection_id = Zt),
+      (l.value_rule_set_id = en),
+      (l.value_rules_entry_point = tn),
+      (l.value_rules_spec = nn),
+      (l.placement_soft_opt_out = rn),
+      (l.utils = on),
+      (l.sourced_content_brief_id = an),
+      (l.campaign_goal = ln),
+      (l.is_conversion_event_supported_for_pso = sn),
+      (l.is_optimization_goal_supported_for_pso = un));
   },
   98,
 );

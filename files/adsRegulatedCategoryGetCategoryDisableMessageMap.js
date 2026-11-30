@@ -25,7 +25,7 @@ __d(
           }),
           d = u.jsx(r("GeoLink.react"), {
             href: l.SIEP_DISABLE_MESSAGE_IG_LOGIN_LEARN_MORE_LINK,
-            children: s._(/*BTDS*/ "Learn more"),
+            children: s._(/*BTDS*/ ""),
           });
         i = i.set(
           r("AdsRegulatedCategory").ISSUES_ELECTIONS_POLITICS,

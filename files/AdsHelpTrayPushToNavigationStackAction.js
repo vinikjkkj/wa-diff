@@ -22,6 +22,13 @@ __d(
         return [];
       },
       "ADS_HELP_TRAY_PUSH_TO_NAVIGATION_STACK",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

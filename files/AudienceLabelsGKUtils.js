@@ -10,27 +10,31 @@ __d(
       return r("gkx")("25365");
     }
     function u() {
-      return r("qex")._("1589") === !0;
+      return r("gkx")("17027");
     }
     function c() {
-      return r("gkx")("1420") || u();
+      return r("qex")._("1589") === !0;
     }
     function d() {
-      return s() ? r("gkx")("9270") || u() : !1;
+      return r("gkx")("1420") || c();
     }
     function m() {
-      return r("gkx")("255") || u();
+      return s() ? r("gkx")("9270") || c() : !1;
     }
     function p() {
+      return r("gkx")("255") || c();
+    }
+    function _() {
       return r("gkx")("19004");
     }
     ((l.isAudienceLabelsTaxonomyExpansionGKEnabled = e),
       (l.isAudienceLabelsAdoptionGKEnabled = s),
-      (l.isNCALabelsExclusionQEEnabled = u),
-      (l.isL2CustomAudienceLabelingGKEnabled = c),
-      (l.isL2CustomAudienceLabelSelectionGKEnabled = d),
-      (l.isLabelingConfirmationModalCLSGKEnabled = m),
-      (l.isAudienceLabelsVARBetaGKEnabled = p));
+      (l.isAudienceLabelsActionableInsightsGKEnabled = u),
+      (l.isNCALabelsExclusionQEEnabled = c),
+      (l.isL2CustomAudienceLabelingGKEnabled = d),
+      (l.isL2CustomAudienceLabelSelectionGKEnabled = m),
+      (l.isLabelingConfirmationModalCLSGKEnabled = p),
+      (l.isAudienceLabelsVARBetaGKEnabled = _));
   },
   98,
 );

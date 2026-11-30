@@ -69,6 +69,20 @@ __d(
               {
                 alias: null,
                 args: null,
+                kind: "ScalarField",
+                name: "last_used_objective",
+                storageKey: null,
+              },
+              {
+                alias: null,
+                args: null,
+                kind: "ScalarField",
+                name: "last_used_buying_type",
+                storageKey: null,
+              },
+              {
+                alias: null,
+                args: null,
                 concreteType: "XFBXAdsSmartDefaultControllerDefaultData",
                 kind: "LinkedField",
                 name: "leads",
@@ -148,7 +162,7 @@ __d(
           selections: n,
         },
         params: {
-          id: "26788945787454366",
+          id: "29462856136671043",
           metadata: {},
           name: "AdsSmartDefaultStoreSourceServerQuery",
           operationKind: "query",

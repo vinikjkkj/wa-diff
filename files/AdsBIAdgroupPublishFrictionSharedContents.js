@@ -3,16 +3,12 @@ __d(
   ["fbt"],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
-    var e = s._(/*BTDS*/ "Authentication needed"),
-      u = s._(/*BTDS*/ "Start authentication"),
-      c = s._(
-        /*BTDS*/ "Due to recent activity like login location, we think someone may have tried to access your account without permission. To be safe, please complete authentication to run this ad. Then, you\u2019ll need to review and publish it.",
-      ),
-      d = s._(/*BTDS*/ "Ad review needed"),
-      m = s._(
-        /*BTDS*/ "Although you\u2019re authenticated, it\u2019s still possible that someone suspicious tried to access your account. To be safe, please review and edit your ad(s) if needed, paying close attention to the budget, URLs, and start and end dates.",
-      ),
-      p = s._(/*BTDS*/ "Review and publish");
+    var e = s._(/*BTDS*/ ""),
+      u = s._(/*BTDS*/ ""),
+      c = s._(/*BTDS*/ ""),
+      d = s._(/*BTDS*/ ""),
+      m = s._(/*BTDS*/ ""),
+      p = s._(/*BTDS*/ "");
     ((l.TITLE_AUTH_REQUIRED_FBT = e),
       (l.CTA_START_AUTH_FBT = u),
       (l.DELIVERY_CELL_AUTH_REQUIRED_EXPLANATION_FBT = c),

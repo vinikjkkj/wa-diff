@@ -18,12 +18,12 @@ __d(
           !o("AdsValueGkUtils").isVAREligibleForVOAutobid()) ||
         (e === r("AdsAPIObjectives").OUTCOME_SALES &&
           (n === "PRODUCT_SET_WEBSITE_APP_AND_INSTORE" ||
+            n === "PRODUCT_SET_AND_IN_STORE" ||
             t === r("AdsPromotedObjectTypes").WEBSITE_APP_AND_IN_STORE ||
             t === r("AdsPromotedObjectTypes").IN_STORE))
           ? !1
           : e === r("AdsAPIObjectives").OUTCOME_SALES &&
-              (t === r("AdsPromotedObjectTypes").WEBSITE_AND_IN_STORE ||
-                n === "PRODUCT_SET_AND_IN_STORE")
+              t === r("AdsPromotedObjectTypes").WEBSITE_AND_IN_STORE
             ? !!r("gkx")("11076")
             : !(
                 (e === r("AdsAPIObjectives").OUTCOME_LEADS ||

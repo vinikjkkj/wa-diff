@@ -11,6 +11,13 @@ __d(
         return [];
       },
       "ADS_VIDEO.ADS_VIDEO_CAPTION_UPLOAD_ERROR",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

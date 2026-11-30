@@ -1,0 +1,40 @@
+__d(
+  "AdsDeliveryPaths",
+  ["AdsAPICampaignPaths"],
+  function (t, n, r, o, a, i, l) {
+    "use strict";
+    var e,
+      s = [
+        (e = r("AdsAPICampaignPaths")).ADSET_SCHEDULE,
+        e.ATTRIBUTION_SPEC,
+        e.BID_AMOUNT,
+        e.BID_CONSTRAINTS,
+        e.BID_CONSTRAINTS_SPEC,
+        e.BID_STRATEGY,
+        e.BILLING_EVENT,
+        e.BUDGET_REMAINING,
+        e.COST_BIDDING_MODE,
+        e.DAILY_BUDGET,
+        e.END_TIME,
+        e.FREQUENCY_CONTROL_SPECS,
+        e.FULL_FUNNEL_EXPLORATION_MODE,
+        e.IS_AUTOBID,
+        e.IS_DC_FOLLOW_OPTIMIZED,
+        e.IS_AVERAGE_PRICE_PACING,
+        e.LIFETIME_BUDGET,
+        e.OPTIMIZATION_GOAL,
+        e.OPTIMIZATION_SUB_EVENT,
+        e.PACING_TYPE,
+        e.PROMOTED_OBJECT.CUSTOM_CONVERSION_ID,
+        e.PROMOTED_OBJECT.CUSTOM_EVENT_TYPE,
+        e.PROMOTED_OBJECT.OFFLINE_CONVERSION_DATA_SET_ID,
+        e.PROMOTED_OBJECT.PIXEL_ID,
+        e.PROMOTED_OBJECT.PIXEL_RULE,
+        e.RECURRING_BUDGET_SEMANTICS,
+        e.RF_PREDICTION_ID,
+        e.START_TIME,
+      ];
+    l.default = s;
+  },
+  98,
+);

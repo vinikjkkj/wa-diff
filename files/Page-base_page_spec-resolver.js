@@ -12,6 +12,7 @@ __d(
     "TypeCoercionUtils",
     "XFBCtmPurchaseEligibilityTagUtils.facebook",
     "XFBRecommendedPostSourceUtils.facebook",
+    "adsObserveRuntimeType",
     "getJSEnumSafe",
   ],
   function (t, n, r, o, a, i, l) {
@@ -551,12 +552,16 @@ __d(
         B,
         W,
         q,
-        U = !Object.entries(e).every(function (e) {
+        U,
+        V,
+        H,
+        G,
+        z = !Object.entries(e).every(function (e) {
           var t = e[0],
             n = e[1];
           return t === "id" || n === void 0;
         });
-      if (!U)
+      if (!z)
         return (
           r("FBLogger")("relay_ads_manager")
             .blameToPreviousFrame()
@@ -566,7 +571,12 @@ __d(
             ),
           e
         );
-      var V = {
+      o("adsObserveRuntimeType").adsObserveRuntimeType(
+        "page_base_spec_default_optimization_goal_configs",
+        "PageBasePageSpecResolver$data['ctx_default_optimization_goal_configs']",
+        e.ctx_default_optimization_goal_configs,
+      );
+      var j = {
         about: o("TypeCoercionUtils").coerceEmptyStringToUndefined(
           (t = e.about) == null ? void 0 : t.text,
         ),
@@ -640,6 +650,9 @@ __d(
             : void 0,
         cover: y(e.ads_cover),
         ctd_dfo_budget_guidance_sabr_zo: $(e.ctd_dfo_budget_guidance_sabr_zo),
+        ctd_dfo_budget_guidance_sabr_zo_cbo: $(
+          e.ctd_dfo_budget_guidance_sabr_zo_cbo,
+        ),
         ctd_leads_optimization_eligibility_expansion_universe: o(
           "TypeCoercionUtils",
         ).coerceOptionalValue(
@@ -686,13 +699,14 @@ __d(
                 );
               }),
         ),
-        ctm_purchase_optimization_model_based_defaulting_pvalue: o(
-          "TypeCoercionUtils",
-        ).coerceNonMaybeValue(
-          e.ctm_purchase_optimization_model_based_defaulting_pvalue,
-          "ctm_purchase_optimization_model_based_defaulting_pvalue",
-          i.id,
-        ),
+        ctm_purchase_optimization_model_based_defaulting_pvalue:
+          e.ctm_purchase_optimization_model_based_defaulting_pvalue === void 0
+            ? void 0
+            : o("TypeCoercionUtils").coerceNonMaybeValue(
+                e.ctm_purchase_optimization_model_based_defaulting_pvalue,
+                "ctm_purchase_optimization_model_based_defaulting_pvalue",
+                i.id,
+              ),
         ctm_similar_advertiser_budget_recommendation_conversations: x(
           e.ctm_similar_advertiser_budget_recommendation_conversations,
         ),
@@ -717,6 +731,9 @@ __d(
         ctm_zo_recommendation_non_cbo_purchase_optimization:
           e.ctm_zo_recommendation_non_cbo_purchase_optimization,
         ctwa_dfo_budget_guidance_sabr_zo: $(e.ctwa_dfo_budget_guidance_sabr_zo),
+        ctwa_dfo_budget_guidance_sabr_zo_cbo: $(
+          e.ctwa_dfo_budget_guidance_sabr_zo_cbo,
+        ),
         ctwa_flows_vertical: o("TypeCoercionUtils").coerceOptionalValue(
           e.ctwa_flows_vertical,
         ),
@@ -769,22 +786,29 @@ __d(
         ctx_default_optimization_goal_configs: o(
           "TypeCoercionUtils",
         ).coerceEmptyArrayToUndefined(
-          e.ctx_default_optimization_goal_configs.map(function (e) {
-            var t;
-            return e.destination_type != null &&
-              e.objective != null &&
-              e.optimization_goal != null
-              ? {
-                  defaulting_source:
-                    (t = e.defaulting_source) != null ? t : "unknown",
-                  destination_type: e.destination_type,
-                  objective: e.objective,
-                  optimization_goal: e.optimization_goal,
-                }
-              : null;
-          }),
+          ((D = e.ctx_default_optimization_goal_configs) != null ? D : []).map(
+            function (e) {
+              var t;
+              return e.destination_type != null &&
+                e.objective != null &&
+                e.optimization_goal != null
+                ? {
+                    defaulting_source:
+                      (t = e.defaulting_source) != null ? t : "unknown",
+                    destination_type: e.destination_type,
+                    objective: e.objective,
+                    optimization_goal: e.optimization_goal,
+                  }
+                : null;
+            },
+          ),
         ),
         ctx_dfo_budget_guidance_sabr_zo: $(e.ctx_dfo_budget_guidance_sabr_zo),
+        ctx_dfo_budget_guidance_sabr_zo_cbo: $(
+          e.ctx_dfo_budget_guidance_sabr_zo_cbo,
+        ),
+        ctx_effective_value_budget_daily_anchor:
+          e.ctx_effective_value_budget_daily_anchor,
         ctx_engagement_high_intent_default_messsage_destination_with_mtml_v4: o(
           "TypeCoercionUtils",
         ).coerceOptionalValue(
@@ -801,7 +825,7 @@ __d(
             e.ctx_leads_conversion_location_intent_with_mtml_v4,
           ),
         ),
-        ctx_ml_scores: (D = e.ctx_ml_scores) != null ? D : null,
+        ctx_ml_scores: (N = e.ctx_ml_scores) != null ? N : null,
         ctx_page_based_default_greeting_text: _(
           e.ctx_page_based_default_greeting_text,
         ),
@@ -838,6 +862,9 @@ __d(
         ctxmd_dfo_budget_guidance_sabr_zo: $(
           e.ctxmd_dfo_budget_guidance_sabr_zo,
         ),
+        ctxmd_dfo_budget_guidance_sabr_zo_cbo: $(
+          e.ctxmd_dfo_budget_guidance_sabr_zo_cbo,
+        ),
         ctxmd_dwa_similar_advertiser_budget_recommendation: x(
           e.ctxmd_dwa_similar_advertiser_budget_recommendation,
         ),
@@ -856,7 +883,7 @@ __d(
         ).coerceOptionalValue(e.does_viewer_have_page_permission_link_ig),
         engagement: o("TypeCoercionUtils").coerceObjectToUndefined({
           social_sentence: o("TypeCoercionUtils").coerceNonMaybeValue(
-            (N = e.engagement) == null ? void 0 : N.social_sentence,
+            (M = e.engagement) == null ? void 0 : M.social_sentence,
             "engagement.social_sentence",
             i.id,
           ),
@@ -867,17 +894,17 @@ __d(
         ).coerceNumbertoZeroOrNumber(e.external_legal_budget_l28),
         get_started_nullstate: o("TypeCoercionUtils").coerceObjectToUndefined({
           cta_title: o("TypeCoercionUtils").coerceOptionalValue(
-            (M = e.get_started_nullstate) == null ? void 0 : M.cta_title,
+            (w = e.get_started_nullstate) == null ? void 0 : w.cta_title,
           ),
           processed_greeting: o(
             "TypeCoercionUtils",
           ).coerceEmptyStringToUndefined(
-            (w = e.get_started_nullstate) == null
+            (A = e.get_started_nullstate) == null
               ? void 0
-              : w.processed_greeting,
+              : A.processed_greeting,
           ),
           responsiveness: o("TypeCoercionUtils").coerceOptionalValue(
-            (A = e.get_started_nullstate) == null ? void 0 : A.responsiveness,
+            (F = e.get_started_nullstate) == null ? void 0 : F.responsiveness,
           ),
         }),
         global_brand_page_name: o("TypeCoercionUtils").coerceOptionalValue(
@@ -913,6 +940,11 @@ __d(
           "has_whatsapp_number_in_location_structure",
           i.id,
         ),
+        historical_website_links_fetched: {
+          last_website_link: e.last_website_link.ok === !0,
+          most_frequent_website_link:
+            ((O = e.most_frequent_website_link) == null ? void 0 : O.ok) === !0,
+        },
         hours: I(e.ads_hours),
         id: o("TypeCoercionUtils").coerceMaybeFBIDtoZeroOrFBID(e.id),
         ig_lva_default_duration_s: o("TypeCoercionUtils").coerceOptionalValue(
@@ -923,6 +955,9 @@ __d(
             ? e.ig_lva_live_block_reason
             : void 0,
         inbox_faq_automation: h(e.inbox_faq_automation),
+        instagram_direct_response_rate: o(
+          "TypeCoercionUtils",
+        ).coerceOptionalValue(e.instagram_direct_response_rate),
         instagram_external_legal_budget_l28: o(
           "TypeCoercionUtils",
         ).coerceNumbertoZeroOrNumber(e.instagram_external_legal_budget_l28),
@@ -1040,6 +1075,15 @@ __d(
         ).coerceOptionalValue(
           e.is_ctwa_lead_optimization_goal_eligible_defaulting,
         ),
+        is_ctwa_lead_optimization_goal_eligible_with_group2_important_labels_flows_one_plus:
+          o("TypeCoercionUtils").coerceOptionalValue(
+            e.is_ctwa_lead_optimization_goal_eligible_with_group2_important_labels_flows_one_plus,
+          ),
+        is_ctwa_lead_optimization_goal_eligible_with_group2_one_plus: o(
+          "TypeCoercionUtils",
+        ).coerceOptionalValue(
+          e.is_ctwa_lead_optimization_goal_eligible_with_group2_one_plus,
+        ),
         is_ctwa_lead_optimization_goal_eligible_with_important_labels_flows: o(
           "TypeCoercionUtils",
         ).coerceOptionalValue(
@@ -1069,6 +1113,11 @@ __d(
           "TypeCoercionUtils",
         ).coerceOptionalValue(
           e.is_ctwa_purchase_optimization_dfo_everywhere_zero_outcome_eligible,
+        ),
+        is_ctwa_purchase_optimization_goal_eligible_with_group2_one_plus: o(
+          "TypeCoercionUtils",
+        ).coerceOptionalValue(
+          e.is_ctwa_purchase_optimization_goal_eligible_with_group2_one_plus,
         ),
         is_ctxmd_lo_eligible: o("TypeCoercionUtils").coerceOptionalValue(
           e.is_ctxmd_lo_eligible,
@@ -1145,20 +1194,24 @@ __d(
           "is_eligible_for_call_extension_ml_defaulting",
           i.id,
         ),
-        is_eligible_for_call_extension_ml_defaulting_for_threshold_a: o(
-          "TypeCoercionUtils",
-        ).coerceNonMaybeValue(
-          e.is_eligible_for_call_extension_ml_defaulting_for_threshold_a,
-          "is_eligible_for_call_extension_ml_defaulting_for_threshold_a",
-          i.id,
-        ),
-        is_eligible_for_call_extension_ml_defaulting_for_threshold_b: o(
-          "TypeCoercionUtils",
-        ).coerceNonMaybeValue(
-          e.is_eligible_for_call_extension_ml_defaulting_for_threshold_b,
-          "is_eligible_for_call_extension_ml_defaulting_for_threshold_b",
-          i.id,
-        ),
+        is_eligible_for_call_extension_ml_defaulting_for_threshold_a:
+          e.is_eligible_for_call_extension_ml_defaulting_for_threshold_a ===
+          void 0
+            ? void 0
+            : o("TypeCoercionUtils").coerceNonMaybeValue(
+                e.is_eligible_for_call_extension_ml_defaulting_for_threshold_a,
+                "is_eligible_for_call_extension_ml_defaulting_for_threshold_a",
+                i.id,
+              ),
+        is_eligible_for_call_extension_ml_defaulting_for_threshold_b:
+          e.is_eligible_for_call_extension_ml_defaulting_for_threshold_b ===
+          void 0
+            ? void 0
+            : o("TypeCoercionUtils").coerceNonMaybeValue(
+                e.is_eligible_for_call_extension_ml_defaulting_for_threshold_b,
+                "is_eligible_for_call_extension_ml_defaulting_for_threshold_b",
+                i.id,
+              ),
         is_eligible_for_call_extension_sticky_defaulting: o(
           "TypeCoercionUtils",
         ).coerceOptionalValue(
@@ -1184,9 +1237,17 @@ __d(
         is_eligible_for_calling_enablement_holdout: o(
           "TypeCoercionUtils",
         ).coerceOptionalValue(e.is_eligible_for_calling_enablement_holdout),
+        is_eligible_for_ctd_sd_defaulting_ig_only_responsive: o(
+          "TypeCoercionUtils",
+        ).coerceOptionalValue(
+          e.is_eligible_for_ctd_sd_defaulting_ig_only_responsive,
+        ),
         is_eligible_for_ctd_sd_defaulting_md_expansion: o(
           "TypeCoercionUtils",
         ).coerceOptionalValue(e.is_eligible_for_ctd_sd_defaulting_md_expansion),
+        is_eligible_for_ctm_po_law_defaulting: o(
+          "TypeCoercionUtils",
+        ).coerceOptionalValue(e.is_eligible_for_ctm_po_law_defaulting),
         is_eligible_for_disable_connect_ig_btn_for_non_page_admin_am_web: o(
           "TypeCoercionUtils",
         ).coerceOptionalValue(
@@ -1228,13 +1289,14 @@ __d(
           "is_eligible_for_ml_wtm_defaulting",
           i.id,
         ),
-        is_eligible_for_ml_wtm_defaulting_with_threshold_p90: o(
-          "TypeCoercionUtils",
-        ).coerceNonMaybeValue(
-          e.is_eligible_for_ml_wtm_defaulting_with_threshold_p90,
-          "is_eligible_for_ml_wtm_defaulting_with_threshold_p90",
-          i.id,
-        ),
+        is_eligible_for_ml_wtm_defaulting_with_threshold_p90:
+          e.is_eligible_for_ml_wtm_defaulting_with_threshold_p90 === void 0
+            ? void 0
+            : o("TypeCoercionUtils").coerceNonMaybeValue(
+                e.is_eligible_for_ml_wtm_defaulting_with_threshold_p90,
+                "is_eligible_for_ml_wtm_defaulting_with_threshold_p90",
+                i.id,
+              ),
         is_eligible_for_seller_rnr: o("TypeCoercionUtils").coerceOptionalValue(
           e.is_eligible_for_seller_rnr,
         ),
@@ -1328,11 +1390,21 @@ __d(
           e.last_website_extension_type,
         ),
         last_website_link: o("TypeCoercionUtils").coerceOptionalValue(
-          e.last_website_link,
+          e.last_website_link.ok === !0 ? e.last_website_link.value : void 0,
         ),
         leadgen_tos_accepted: e.lead_gen_tos !== null,
         link: o("TypeCoercionUtils").coerceNonMaybeValue(e.link, "link", i.id),
         link_in_bio: o("TypeCoercionUtils").coerceOptionalValue(e.link_in_bio),
+        link_in_bio_source:
+          e.link_in_bio_source === "PAGE_PROFILE_BIO"
+            ? "PAGE_PROFILE_BIO"
+            : e.link_in_bio_source === "INSTAGRAM_BIO"
+              ? "INSTAGRAM_BIO"
+              : e.link_in_bio_source === "NONE"
+                ? "NONE"
+                : e.link_in_bio_source === "UNAVAILABLE"
+                  ? "UNAVAILABLE"
+                  : null,
         live_shopping_page_level_experiment: P(
           e.live_shopping_page_level_experiment,
         ),
@@ -1362,12 +1434,46 @@ __d(
               },
         messaging_apps_info: g(e.messaging_apps_info),
         messaging_feature_limit: m(e.messaging_feature_limit),
+        messaging_structured_lead_templates:
+          (B = e.messaging_structured_lead_templates) == null
+            ? void 0
+            : B.nodes.map(function (e) {
+                return {
+                  id: o("TypeCoercionUtils").coerceNonMaybeValue(
+                    e.id,
+                    "messaging_structured_lead_templates.nodes[].id",
+                    i.id,
+                  ),
+                  name: o("TypeCoercionUtils").coerceNonMaybeValue(
+                    e.name,
+                    "messaging_structured_lead_templates.nodes[].name",
+                    i.id,
+                  ),
+                  spec: e.authored_spec.map(function (e) {
+                    return {
+                      field_type: o("TypeCoercionUtils").coerceNonMaybeValue(
+                        e.field_type,
+                        "messaging_structured_lead_templates.nodes[].authored_spec[].field_type",
+                        i.id,
+                      ),
+                      label: o("TypeCoercionUtils").coerceNonMaybeValue(
+                        e.label,
+                        "messaging_structured_lead_templates.nodes[].authored_spec[].label",
+                        i.id,
+                      ),
+                    };
+                  }),
+                };
+              }),
         messenger_ads_default_icebreakers: o(
           "TypeCoercionUtils",
         ).coerceEmptyArrayToUndefined(e.messenger_ads_default_icebreakers),
         messenger_ads_default_quick_replies: o(
           "TypeCoercionUtils",
         ).coerceEmptyArrayToUndefined(e.messenger_ads_default_quick_replies),
+        messenger_response_rate: o("TypeCoercionUtils").coerceOptionalValue(
+          e.messenger_response_rate,
+        ),
         messenger_sends_l28: o("TypeCoercionUtils").coerceNumbertoZeroOrNumber(
           e.messenger_sends_l28,
         ),
@@ -1386,7 +1492,9 @@ __d(
           i.id,
         ),
         most_frequent_website_link: o("TypeCoercionUtils").coerceOptionalValue(
-          e.most_frequent_website_link,
+          ((W = e.most_frequent_website_link) == null ? void 0 : W.ok) === !0
+            ? e.most_frequent_website_link.value
+            : void 0,
         ),
         name: o("TypeCoercionUtils").coerceNonMaybeValue(
           e.ads_name,
@@ -1403,7 +1511,7 @@ __d(
         page_first_vertical: o("TypeCoercionUtils").coerceOptionalValue(
           e.page_first_vertical,
         ),
-        page_token: (F = e.page_token) != null ? F : "",
+        page_token: (q = e.page_token) != null ? q : "",
         page_whatsapp_number_id: o(
           "TypeCoercionUtils",
         ).coerceEmptyStringToUndefined(e.page_whatsapp_number_id),
@@ -1416,11 +1524,18 @@ __d(
         pass_call_prompt_high_admin_qe: o(
           "TypeCoercionUtils",
         ).coerceOptionalValue(e.pass_call_prompt_high_admin_qe),
-        passes_igd_response_rate_threshold: o(
+        passes_instagram_direct_response_rate_threshold: o(
           "TypeCoercionUtils",
         ).coerceNonMaybeValue(
-          e.passes_igd_response_rate_threshold,
-          "passes_igd_response_rate_threshold",
+          e.passes_instagram_direct_response_rate_threshold,
+          "passes_instagram_direct_response_rate_threshold",
+          i.id,
+        ),
+        passes_messenger_response_rate_threshold: o(
+          "TypeCoercionUtils",
+        ).coerceNonMaybeValue(
+          e.passes_messenger_response_rate_threshold,
+          "passes_messenger_response_rate_threshold",
           i.id,
         ),
         pending_request_whatsapp_business_numbers: o(
@@ -1460,7 +1575,7 @@ __d(
         suggested_posts_v2: k(e.suggested_posts_v2),
         userpermissions: b(e),
         website:
-          (O = e.websites) != null && O[0] ? e.websites.join(", ") : void 0,
+          (U = e.websites) != null && U[0] ? e.websites.join(", ") : void 0,
         website_add_on_preserve_preference: o(
           "TypeCoercionUtils",
         ).coerceOptionalValue(e.website_add_on_preserve_preference),
@@ -1468,14 +1583,14 @@ __d(
           ? E(e.whatsapp_messaging_apps_info)
           : void 0,
         whatsapp_number: o("TypeCoercionUtils").coerceOptionalValue(
-          (B = e.whatsapp_numbers_info) == null || (B = B[0]) == null
+          (V = e.whatsapp_numbers_info) == null || (V = V[0]) == null
             ? void 0
-            : B.whatsapp_number,
+            : V.whatsapp_number,
         ),
         whatsapp_number_formatted: o("TypeCoercionUtils").coerceOptionalValue(
-          (W = e.whatsapp_numbers_info) == null || (W = W[0]) == null
+          (H = e.whatsapp_numbers_info) == null || (H = H[0]) == null
             ? void 0
-            : W.formatted_whatsapp_number,
+            : H.formatted_whatsapp_number,
         ),
         whatsapp_number_type: o("TypeCoercionUtils").coerceNonMaybeValue(
           e.whatsapp_number_type,
@@ -1519,9 +1634,9 @@ __d(
           e.whatsapp_page_settings_link,
         ),
         whatsapp_smb_device: o("TypeCoercionUtils").coerceOptionalValue(
-          (q = e.whatsapp_numbers_info) == null || (q = q[0]) == null
+          (G = e.whatsapp_numbers_info) == null || (G = G[0]) == null
             ? void 0
-            : q.whatsapp_smb_device,
+            : G.whatsapp_smb_device,
         ),
         wtm_opt_outs_l28: o("TypeCoercionUtils").coerceNumbertoZeroOrNumber(
           e.wtm_opt_outs_l28,
@@ -1534,7 +1649,7 @@ __d(
         ),
         wtwa_zo_recommendation_non_cbo: e.wtwa_zo_recommendation_non_cbo,
       };
-      return V;
+      return j;
     }
     function D(t) {
       var r = o("RelayHooks").readFragment(

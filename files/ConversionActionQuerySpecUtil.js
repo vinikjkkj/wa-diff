@@ -214,8 +214,11 @@ __d(
       return Array.isArray(e) ? e : void 0;
     }
     function u(e) {
+      return Array.isArray(e) ? e : void 0;
+    }
+    function c(e) {
       return {
-        "action.type": s(e["action.type"]),
+        "action.type": u(e["action.type"]),
         application: e.application,
         conversion_id: s(e.conversion_id),
         creative: s(e.creative),
@@ -245,7 +248,7 @@ __d(
       };
     }
     ((l.coerceGraphQLSpecToGraphAPI = e),
-      (l.coerceActionSpecDefaultFromConversionActionQuerySpec = u));
+      (l.coerceActionSpecDefaultFromConversionActionQuerySpec = c));
   },
   98,
 );

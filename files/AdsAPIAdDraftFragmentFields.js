@@ -14,6 +14,8 @@ __d(
       AD_OBJECT: "ad_object",
       ANCESTOR_AD_OBJECT_IDS: "ancestor_ad_object_ids",
       CONFLICTS: "conflicts",
+      CREATOR_ID: "creator_id",
+      CREATIVE_ENROLLMENT_OPERATIONS: "creative_enrollment_operations",
       DRAFT_VERSION: "draft_version",
       FRAGMENT_TYPE: "fragment_type",
       HAS_CONFLICTS: "has_conflicts",

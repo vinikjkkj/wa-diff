@@ -7,89 +7,96 @@ __d(
     "BUIDateRangeUtils",
     "Locale",
   ],
-  function (t, n, r, o, a, i, l) {
+  function (t, n, r, o, a, i, l, s) {
     "use strict";
-    var e = n("BUIDateRangeConsts").BUIDateRangeIntervalPositionType,
-      s = e.END,
-      u = e.START,
-      c = n("BUIDateRangeConsts").BUIDateRangeIntervalType,
-      d = c.COMPARE_INTERVAL,
-      m = c.INTERVAL,
-      p = n("BUIDateRangeUtils").CUSTOM,
-      _ = n("BUIDateRangeUtils").setIntervalEnd,
-      f = n("BUIDateRangeUtils").setIntervalStart,
-      g = 100,
-      h = {
-        COMPARE_LABEL_SINGLE_DAY_WIDTH: g,
-        calculateDateRangeOnClick: function (t) {
-          var e = t.date,
-            r = t.flags,
-            o = t.selection,
-            a = r.isOddClick,
-            i = r.shouldSetCompareInterval,
-            s = o.compareInterval,
-            u = o.comparePreset,
-            c = o.interval;
-          if (
-            ((c && s) || l(0, 3487),
-            i
-              ? ((s = a ? f(s, e) : _(s, e)), (i = a), (u = p.value))
-              : ((c = a ? f(c, e) : _(c, e)),
-                (i = !a),
-                !a && u && u !== p.value && (i = !1)),
-            u && u !== p.value)
-          ) {
-            var d = n("BUIDateRangeComparePresets")[u];
-            c && (s = d.calculateInterval(c));
-          }
-          return {
-            compareInterval: s,
-            comparePreset: u,
-            interval: c,
-            shouldSetCompareInterval: i,
-          };
-        },
-        getCompareInterval: function (t, r) {
-          var e = n("BUIDateRangeComparePresets")[r];
-          if (e) return e.calculateInterval(t);
-        },
-        getOverlap: function (t, r) {
-          return !t ||
-            !r ||
-            t.start.isAfterOrEqual(r.end.subtractDays(1)) ||
-            t.end.subtractDays(1).isBeforeOrEqual(r.start)
-            ? null
-            : t.start.isBefore(r.start)
-              ? n("BUIDateRangeUtils").createInterval(
-                  r.start,
-                  r.end.min(t.end).subtractDays(1),
-                )
-              : n("BUIDateRangeUtils").createInterval(
-                  t.start,
-                  t.end.min(r.end).subtractDays(1),
-                );
-        },
-        getBorderRadius: function (t, r) {
-          var e = t.getDayOfWeek(),
-            o = r ? "0 6px 6px 0" : "0 3px 3px 0",
-            a = r ? "6px 0 0 6px" : "3px 0 0 3px";
-          return e === 0
-            ? n("Locale").isRTL()
-              ? o
-              : a
-            : e === 6
-              ? n("Locale").isRTL()
-                ? a
-                : o
-              : null;
-        },
-        getCompareHeaderHighlightState: function (t, n, r) {
-          return !r && !n && t
-            ? null
-            : { intervalType: n ? d : m, position: t ? u : s };
-        },
+    var e = 100;
+    function u(e) {
+      var t = e.date,
+        n = e.flags,
+        a = e.selection,
+        i = n.isOddClick,
+        l = n.shouldSetCompareInterval,
+        u = a.compareInterval,
+        c = a.comparePreset,
+        d = a.interval;
+      if (
+        ((d && u) || s(0, 3487),
+        l
+          ? ((u = i
+              ? o("BUIDateRangeUtils").setIntervalStart(u, t)
+              : o("BUIDateRangeUtils").setIntervalEnd(u, t)),
+            (l = i),
+            (c = o("BUIDateRangeUtils").CUSTOM.value))
+          : ((d = i
+              ? o("BUIDateRangeUtils").setIntervalStart(d, t)
+              : o("BUIDateRangeUtils").setIntervalEnd(d, t)),
+            (l = !i),
+            !i && c && c !== o("BUIDateRangeUtils").CUSTOM.value && (l = !1)),
+        c && c !== o("BUIDateRangeUtils").CUSTOM.value)
+      ) {
+        var m = r("BUIDateRangeComparePresets")[c];
+        d && (u = m.calculateInterval(d));
+      }
+      return {
+        compareInterval: u,
+        comparePreset: c,
+        interval: d,
+        shouldSetCompareInterval: l,
       };
-    a.exports = h;
+    }
+    function c(e, t) {
+      var n = r("BUIDateRangeComparePresets")[t];
+      if (n) return n.calculateInterval(e);
+    }
+    function d(e, t) {
+      return !e ||
+        !t ||
+        e.start.isAfterOrEqual(t.end.subtractDays(1)) ||
+        e.end.subtractDays(1).isBeforeOrEqual(t.start)
+        ? null
+        : e.start.isBefore(t.start)
+          ? o("BUIDateRangeUtils").createInterval(
+              t.start,
+              t.end.min(e.end).subtractDays(1),
+            )
+          : o("BUIDateRangeUtils").createInterval(
+              e.start,
+              e.end.min(t.end).subtractDays(1),
+            );
+    }
+    function m(e, t) {
+      var n = e.getDayOfWeek(),
+        r = t ? "0 6px 6px 0" : "0 3px 3px 0",
+        a = t ? "6px 0 0 6px" : "3px 0 0 3px";
+      return n === 0
+        ? o("Locale").isRTL()
+          ? r
+          : a
+        : n === 6
+          ? o("Locale").isRTL()
+            ? a
+            : r
+          : null;
+    }
+    function p(e, t, n) {
+      return !n && !t && e
+        ? null
+        : {
+            intervalType: t
+              ? o("BUIDateRangeConsts").BUIDateRangeIntervalType
+                  .COMPARE_INTERVAL
+              : o("BUIDateRangeConsts").BUIDateRangeIntervalType.INTERVAL,
+            position: e
+              ? o("BUIDateRangeConsts").BUIDateRangeIntervalPositionType.START
+              : o("BUIDateRangeConsts").BUIDateRangeIntervalPositionType.END,
+          };
+    }
+    ((l.calculateDateRangeOnClick = u),
+      (l.getCompareInterval = c),
+      (l.getOverlap = d),
+      (l.getBorderRadius = m),
+      (l.getCompareHeaderHighlightState = p),
+      (l.COMPARE_LABEL_SINGLE_DAY_WIDTH = e));
   },
-  null,
+  98,
 );

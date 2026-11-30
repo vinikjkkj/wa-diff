@@ -120,21 +120,8 @@ __d(
           )
         ) {
           y();
-          var a = b(n),
-            i = o("AdsInteractionTriggerTracker")
-              .getCurrentInteractions()
-              .filter(function (e) {
-                return (
-                  e.info.event === r("AdsInteractionTriggerEvent").MOUSEOVER &&
-                  !(s || (s = r("areEqual")))(e.info.triggerContext, a)
-                );
-              });
-          (i.forEach(function (e) {
-            o("AdsInteractionTriggerTracker").endInteraction({
-              key: e.info.key,
-              status: "CANCEL",
-            });
-          }),
+          var o = b(n);
+          (S(o),
             (g = new _(
               e,
               function (e) {
@@ -145,13 +132,29 @@ __d(
         } else g.uiEvent = e;
     }
     function S(e) {
-      (C(), v(e));
+      o("AdsInteractionTriggerTracker")
+        .getCurrentInteractions()
+        .filter(function (t) {
+          return (
+            t.info.event === r("AdsInteractionTriggerEvent").MOUSEOVER &&
+            !(s || (s = r("areEqual")))(t.info.triggerContext, e)
+          );
+        })
+        .forEach(function (e) {
+          o("AdsInteractionTriggerTracker").endInteraction({
+            key: e.info.key,
+            status: "CANCEL",
+          });
+        });
     }
     function R(e) {
+      (C(), v(e));
+    }
+    function L(e) {
       var t = r("AdsInteractionTriggerTrackedKeysConfig")[e];
       return (t == null ? void 0 : t.delayedCacheEjection) === !0 ? m : d;
     }
-    function L(e) {
+    function E(e) {
       (y(), C());
       var t = e.target.triggerContext.key;
       t != null &&
@@ -163,16 +166,25 @@ __d(
               status: "CANCEL",
             });
           },
-          R(t),
+          L(t),
         ));
     }
-    function E(e) {
+    function k(e) {
       (y(), C(), f(r("AdsInteractionTriggerEvent").MOUSEDOWN, e));
     }
-    function k(e) {
+    function I(e) {
       (y(), C(), f(r("AdsInteractionTriggerEvent").CLICK, e));
     }
-    function I(e) {
+    function T(e) {
+      return { target: { id: JSON.stringify(e), triggerContext: e } };
+    }
+    function D(e) {
+      (C(), S(b(e)), f(r("AdsInteractionTriggerEvent").MOUSEOVER, T(e)));
+    }
+    function x(e) {
+      E(T(e));
+    }
+    function $(e) {
       var t, n;
       (g != null &&
         ((t = g) == null ? void 0 : t.uiEvent.target.triggerContext.key) ===
@@ -183,27 +195,27 @@ __d(
             e.key &&
           C());
     }
-    (o("AdsInteractionTrigger").onInteractionStart.add(I),
-      o("AdsInteractionTrigger").onInteractionEnd.add(I));
-    var T = {
-        mouseClick: k,
+    (o("AdsInteractionTrigger").onInteractionStart.add($),
+      o("AdsInteractionTrigger").onInteractionEnd.add($));
+    var P = {
+        mouseClick: I,
         MOUSE_OVER_EVENT_ACTIVATION_DELAY: c,
         MOUSE_OUT_EVENT_ACTIVATION_DELAY: d,
       },
-      D = new WeakMap();
-    function x(e, t) {
+      N = new WeakMap();
+    function M(e, t) {
       var n;
       return JSON.stringify((n = t()) != null ? n : {});
     }
-    function $(e, t) {
+    function w(e, t) {
       var n,
-        o = D.get(e),
+        o = N.get(e),
         a = !1;
       if (
         (o
-          ? ((o.id = x(e, t)), (o.triggerContextGetter = t))
-          : ((o = { id: x(e, t), triggerContextGetter: t }), (a = !0)),
-        D.set(e, o),
+          ? ((o.id = M(e, t)), (o.triggerContextGetter = t))
+          : ((o = { id: M(e, t), triggerContextGetter: t }), (a = !0)),
+        N.set(e, o),
         (n = u) == null ||
           n.setVirtualPropertyValue(e, "ignoreInteractivity", !1),
         a)
@@ -212,7 +224,7 @@ __d(
           e.addEventListener(
             o,
             function (n) {
-              var o = D.get(e);
+              var o = N.get(e);
               if (!o) {
                 var i;
                 r("FBLogger")("AdsInteractionTrigger").warn(
@@ -243,13 +255,13 @@ __d(
             { capture: !0, passive: !0 },
           );
         };
-        (i("mouseenter", S),
-          i("mouseleave", L),
-          i("mousedown", E),
-          i("click", k));
+        (i("mouseenter", R),
+          i("mouseleave", E),
+          i("mousedown", k),
+          i("click", I));
       }
     }
-    function P(t) {
+    function A(t) {
       var n,
         a = t.callsite,
         l = t.interaction,
@@ -340,11 +352,11 @@ __d(
                   ));
               }
             }
-            N({ interaction: l, tracePolicy: c, traceResult: t });
+            F({ interaction: l, tracePolicy: c, traceResult: t });
           }));
       }
     }
-    function N(e) {
+    function F(e) {
       var t = e.interaction,
         n = e.tracePolicy,
         a = e.traceResult;
@@ -359,10 +371,12 @@ __d(
       i != null &&
         o("AdsInteractionTriggerTracker").endInteraction({ key: i, status: a });
     }
-    ((l.__forTests = T),
-      (l.addElement = $),
-      (l.startRealInteraction = P),
-      (l.endRealInteraction = N));
+    ((l.startMouseOverInteraction = D),
+      (l.endMouseOverInteraction = x),
+      (l.__forTests = P),
+      (l.addElement = w),
+      (l.startRealInteraction = A),
+      (l.endRealInteraction = F));
   },
   98,
 );

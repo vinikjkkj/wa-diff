@@ -1,18 +1,18 @@
 __d(
   "AdsInterfacesCreationSectionMode",
-  ["keyMirror"],
-  function (t, n, r, o, a, i, l) {
+  ["$InternalEnum"],
+  function (t, n, r, o, a, i) {
     "use strict";
-    var e = r("keyMirror")({
-        EXISTING: null,
-        NEW: null,
-        NEW_TEST: null,
-        ODAX_MIGRATION: null,
-        SAME: null,
-        DUPLICATE: null,
-      }),
-      s = e;
-    l.default = s;
+    var e = n("$InternalEnum").Mirrored([
+        "EXISTING",
+        "NEW",
+        "NEW_TEST",
+        "ODAX_MIGRATION",
+        "SAME",
+        "DUPLICATE",
+      ]),
+      l = e;
+    i.default = l;
   },
-  98,
+  66,
 );

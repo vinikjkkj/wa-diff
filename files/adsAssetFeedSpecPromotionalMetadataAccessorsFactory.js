@@ -32,6 +32,11 @@ __d(
             },
             [].concat(t, ["coupon_codes"]),
           ),
+          manual_codeless_offer_ids: n.basicListFieldAccessorFactory(
+            e,
+            t,
+            "manual_codeless_offer_ids",
+          ),
           manual_coupon_codes: n.basicListFieldAccessorFactory(
             e,
             t,

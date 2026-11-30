@@ -1,6 +1,6 @@
 __d(
   "adsAutomatedAdSpecMutationInfiniteLoopValidation",
-  ["memoizeOneWithArgs"],
+  ["memoizeOneWithArgs", "setTimeout"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = new Map(),
@@ -8,7 +8,7 @@ __d(
       u = null;
     function c() {
       u == null &&
-        (u = window.setTimeout(function () {
+        (u = r("setTimeout")(function () {
           ((u = null), e.clear());
         }, 0));
     }

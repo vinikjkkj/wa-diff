@@ -1,6 +1,6 @@
 __d(
   "AdsGenericFilterSet",
-  ["LegacyImmutableObject"],
+  ["LegacyImmutableObject", "observeRuntimeType"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = {},
@@ -8,52 +8,53 @@ __d(
       u = ";",
       c = (function (t) {
         function n(n) {
-          var r,
-            o = [];
+          r("observeRuntimeType")(n, "AdsGenericFilterSet.constructor.filters");
+          var o,
+            a = [];
           switch (n.length) {
             case 0: {
-              var a = new Error("AdsGenericFilterSet contains no filter");
-              throw (a.stack, a);
+              var i = new Error("AdsGenericFilterSet contains no filter");
+              throw (i.stack, i);
             }
             case 1:
-              (o.push(n[0]), (r = n[0].key));
+              (a.push(n[0]), (o = n[0].key));
               break;
             default:
-              var i = {};
+              var l = {};
               ((s.length = 0),
                 n.forEach(function (e) {
                   var t = e.key;
-                  t in i || (o.push(e), (i[t] = !0), s.push(t));
+                  t in l || (a.push(e), (l[t] = !0), s.push(t));
                 }),
                 s.sort(),
-                (r = s.join(u)));
+                (o = s.join(u)));
           }
           return (
-            (e.values = o),
-            (e.key = "(" + r + ")"),
+            (e.values = a),
+            (e.key = "(" + o + ")"),
             t.call(this, e) || this
           );
         }
         babelHelpers.inheritsLoose(n, t);
-        var r = n.prototype;
+        var o = n.prototype;
         return (
-          (r.toString = function () {
+          (o.toString = function () {
             return this.key;
           }),
-          (r.toAPI = function () {
+          (o.toAPI = function () {
             for (var e = this.values, t = [], n = 0; n < e.length; n++) {
               var r = e[n].toAPI();
               r != null && t.push(r);
             }
             return t;
           }),
-          (r.getCompleteFilters = function () {
+          (o.getCompleteFilters = function () {
             var e = this.values.filter(function (e) {
               return e.isComplete();
             });
             return e.length ? new this.constructor(e) : void 0;
           }),
-          (r.getValues = function () {
+          (o.getValues = function () {
             return this.values;
           }),
           n

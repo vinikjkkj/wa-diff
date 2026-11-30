@@ -46,6 +46,13 @@ __d(
         return [];
       },
       "ADS_HELP_TRAY_OPEN_CHAT_THREAD",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

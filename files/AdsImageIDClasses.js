@@ -1,9 +1,16 @@
 __d(
   "AdsImageIDClasses",
-  ["invariant", "Cache", "ShutterstockImageUtils", "hashString", "nullthrows"],
+  [
+    "invariant",
+    "Cache",
+    "ShutterstockImageUtils",
+    "guid",
+    "hashString",
+    "nullthrows",
+  ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
-    var e = "SECRET_" + Math.random(),
+    var e = "SECRET_" + r("guid")(),
       u = (function () {
         function t(t, n) {
           (t === e || s(0, 2367), (this.$1 = n));

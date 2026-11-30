@@ -4,7 +4,9 @@ __d(
     "AdsGenericFilter",
     "AdsGenericFilterFieldType",
     "AdsGenericFilterSet",
+    "AdsMgmtCustomLabelsGatingUtils",
     "AdsPEFilterFields",
+    "adsPECustomLabelFilterUtils",
     "customMetricFilteringUtils",
     "enumUtils",
   ],
@@ -55,7 +57,15 @@ __d(
         var t = e.field;
         return (
           o("enumUtils").coerceKey(t.name, r("AdsPEFilterFields")) != null ||
-          o("customMetricFilteringUtils").isValidCustomMetricWithLevel(t.name)
+          o("customMetricFilteringUtils").isValidCustomMetricWithLevel(
+            t.name,
+          ) ||
+          (o("adsPECustomLabelFilterUtils").isCustomLabelFilterFieldName(
+            t.name,
+          ) &&
+            o(
+              "AdsMgmtCustomLabelsGatingUtils",
+            ).getIsAccountInCustomLabelsWithoutExposure())
         );
       });
       if (

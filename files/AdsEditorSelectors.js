@@ -2,6 +2,7 @@ __d(
   "AdsEditorSelectors",
   [
     "AdsAccountStore",
+    "AdsAdObjectIDUtils",
     "AdsAdObjectsSelectors",
     "AdsDMLQueryHandler_DerivedDataBase",
     "AdsEditorSelectedIDsSelector",
@@ -15,15 +16,21 @@ __d(
     "adsUEditorCrepeCurrentLevelIDsSelector",
     "adsUEditorCrepeCurrentLevelSelector",
     "adsUEditorInjectEditingCampaignGroupContext",
+    "gkx",
     "isFalsey",
     "nullthrows",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e,
-      s,
-      u,
-      c = (u = r("adsCreateStoreSelector"))(
+    var e, s, u;
+    function c(e, t) {
+      return e
+        .filter(function (e) {
+          return o("AdsAdObjectIDUtils").isStrongAdObjectIDAtLevel(e, t);
+        })
+        .map(o("AdsAdObjectIDUtils").toFBID);
+    }
+    var d = (u = r("adsCreateStoreSelector"))(
         (s = o(
           "AdsAdObjectsSelectors",
         )).getChildAdObjectIDsLoadObjectSelector.getStores(),
@@ -53,7 +60,7 @@ __d(
         },
         { name: i.id + ".getAdgroupIDsForSelection" },
       ),
-      d = u(
+      m = u(
         [].concat(
           s.getChildAdObjectIDsLoadObjectSelector.getStores(),
           s.getParentAdObjectIDsLoadObjectSelector.getStores(),
@@ -83,7 +90,7 @@ __d(
         },
         { name: i.id + ".getCampaignsIDsForSelection" },
       ),
-      m = u(
+      p = u(
         s.getParentAdObjectIDsLoadObjectSelector.getStores(),
         function (t) {
           var e = t.currentIDs,
@@ -108,12 +115,12 @@ __d(
         },
         { name: i.id + ".getCampaignGroupsIDsForSelection" },
       ),
-      p = {
+      _ = {
         adgroupIDs: r("LoadObject").loading({ creatorModuleID: i.id }),
         campaignIDs: r("LoadObject").loading({ creatorModuleID: i.id }),
         campaignGroupIDs: r("LoadObject").loading({ creatorModuleID: i.id }),
       },
-      _ = r("adsCreateSelector")(
+      f = r("adsCreateSelector")(
         [
           r("AdsAccountStore").getSelectedAccountID,
           r("adsUEditorInjectEditingCampaignGroupContext")(
@@ -124,50 +131,60 @@ __d(
           ),
         ],
         function (t, n, a) {
-          if (r("isFalsey")(t)) return p;
+          if (r("isFalsey")(t)) return _;
           var e = r("nullthrows")(o("AdsObjectTypeUtils").fromObjectLevel(n));
           return {
-            adgroupIDs: c({ accountID: t, currentIDs: a, objectType: e }),
-            campaignIDs: d({ accountID: t, currentIDs: a, objectType: e }),
-            campaignGroupIDs: m({ accountID: t, currentIDs: a, objectType: e }),
+            adgroupIDs: d({ accountID: t, currentIDs: a, objectType: e }),
+            campaignIDs: m({ accountID: t, currentIDs: a, objectType: e }),
+            campaignGroupIDs: p({ accountID: t, currentIDs: a, objectType: e }),
           };
         },
         { name: i.id + ".getAdObjectIDsForSelectionCrepeSelector" },
       ),
-      f = u(
+      g = u(
         [].concat(
           (e || (e = o("AdsSelectorUtils"))).getStores([
             o("AdsSelectionLevelSelectors").adsEditorLevelSelector,
             o("AdsEditorSelectedIDsSelector").AdsEditorSelectedIDsSelector,
-            c,
+            o("AdsEditorSelectedIDsSelector")
+              .AdsEditorSelectedStrongIDsSelector,
             d,
             m,
+            p,
           ]),
           [r("AdsAccountStore")],
         ),
         function () {
           var e = r("AdsAccountStore").getSelectedAccountID();
-          if (r("isFalsey")(e)) return p;
+          if (r("isFalsey")(e)) return _;
           var t = o("AdsSelectionLevelSelectors").adsEditorLevelSelector(),
             n = o("AdsObjectTypeUtils").getAdLevelFromObjectLevel(t),
-            a = o("AdsEditorSelectedIDsSelector").AdsEditorSelectedIDsSelector(
-              r("nullthrows")(n),
-            ),
-            i = r("nullthrows")(o("AdsObjectTypeUtils").fromObjectLevel(t));
+            a;
+          r("gkx")("14425")
+            ? (a = c(
+                o(
+                  "AdsEditorSelectedIDsSelector",
+                ).AdsEditorSelectedStrongIDsSelector(r("nullthrows")(n)),
+                t,
+              ))
+            : (a = o(
+                "AdsEditorSelectedIDsSelector",
+              ).AdsEditorSelectedIDsSelector(r("nullthrows")(n)));
+          var i = r("nullthrows")(o("AdsObjectTypeUtils").fromObjectLevel(t));
           return {
-            adgroupIDs: c({ accountID: e, currentIDs: a, objectType: i }),
-            campaignIDs: d({ accountID: e, currentIDs: a, objectType: i }),
-            campaignGroupIDs: m({ accountID: e, currentIDs: a, objectType: i }),
+            adgroupIDs: d({ accountID: e, currentIDs: a, objectType: i }),
+            campaignIDs: m({ accountID: e, currentIDs: a, objectType: i }),
+            campaignGroupIDs: p({ accountID: e, currentIDs: a, objectType: i }),
           };
         },
         { name: i.id + ".getAdObjectIDsForSelectionSelector" },
       ),
-      g = o("AdsDMLQueryHandler_DerivedDataBase").modularLoader(function (e) {
-        return f.getStores(e);
-      }, f);
-    ((l.getAdObjectIDsForSelectionCrepeSelector = _),
-      (l.getAdObjectIDsForSelectionSelector = f),
-      (l.dmlGetAdObjectIDsForSelectionSelector = g));
+      h = o("AdsDMLQueryHandler_DerivedDataBase").modularLoader(function (e) {
+        return g.getStores(e);
+      }, g);
+    ((l.getAdObjectIDsForSelectionCrepeSelector = f),
+      (l.getAdObjectIDsForSelectionSelector = g),
+      (l.dmlGetAdObjectIDsForSelectionSelector = h));
   },
   98,
 );

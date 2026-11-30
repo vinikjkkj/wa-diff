@@ -7,7 +7,6 @@ __d(
     "GraphAPIPolling",
     "ProductSetAPIClientUtils",
     "ProductSetGraphAPIFilters",
-    "asyncToGeneratorRuntime",
     "err",
     "first",
     "firstx",
@@ -50,269 +49,229 @@ __d(
         .object("product_set", e)
         .batched()
         .get({ fields: s() })
-        .then(C);
+        .then(h);
     }
-    function d(e, t, n, r, o, a, i, l, s, u, c, d, p, _, f, g, h, y) {
-      return m.apply(this, arguments);
+    async function d(e, t, n, a, i, l, s, c, d, p, _, f, g, y, C, b, v, S) {
+      (t === void 0 && (t = null),
+        n === void 0 && (n = null),
+        a === void 0 && (a = !1),
+        i === void 0 && (i = !1),
+        l === void 0 && (l = "default"),
+        s === void 0 && (s = !1),
+        c === void 0 && (c = !1),
+        d === void 0 && (d = null),
+        p === void 0 && (p = null),
+        _ === void 0 && (_ = null),
+        f === void 0 && (f = !1),
+        g === void 0 && (g = "DEFAULT"),
+        y === void 0 && (y = !1),
+        C === void 0 && (C = null),
+        b === void 0 && (b = null),
+        v === void 0 && (v = !1),
+        S === void 0 && (S = null));
+      async function R() {
+        var R,
+          L,
+          E = [
+            {
+              field: "product_set_count",
+              operator: "GREATER_THAN_OR_EQUAL",
+              value: 1,
+            },
+          ];
+        (v ||
+          E.push({
+            field: "exclude_child_catalogs",
+            operator: "EQUAL",
+            value: !0,
+          }),
+          n != null &&
+            n.length > 0 &&
+            E.push({ field: "vertical", operator: "IN", value: n }),
+          i === !0 &&
+            E.push({
+              field: "has_onsite_commerce_merchant_settings",
+              operator: "EQUAL",
+              value: !0,
+            }),
+          b === !0 &&
+            E.push({
+              field: "has_offsite_iab_commerce_merchant_settings",
+              operator: "EQUAL",
+              value: !0,
+            }),
+          s &&
+            E.push({
+              field: "include_business_catalogs_only",
+              operator: "EQUAL",
+              value: !0,
+            }),
+          t != null &&
+            E.push({
+              field: "commerce_merchant_settings_id",
+              operator: "EQUAL",
+              value: t,
+            }),
+          S != null &&
+            E.push({
+              field: "merchant_partner_business_id",
+              operator: "EQUAL",
+              value: S,
+            }),
+          a &&
+            E.push({
+              field: "capability_features",
+              operator: "EQUAL",
+              value: "amazon_buy_with_prime",
+            }));
+        var k = y === !0 ? p : null;
+        k != null &&
+          E.push({
+            field: "page_id_for_ctm_visibility",
+            operator: "EQUAL",
+            value: k,
+          });
+        var I = o("ProductSetGraphAPIFilters").getProductSetFilters(
+            a,
+            c,
+            k != null ? !1 : f,
+          ),
+          T = ".filtering(" + JSON.stringify(I) + ")",
+          D = [],
+          x;
+        if (!o("ProductSetAPIClientUtils").isA2CAPIImprovementEnabled(g)) {
+          var $;
+          ((x = await m(e, d, p, _, T, g, l, C, E)),
+            (D =
+              ($ = x) == null
+                ? void 0
+                : $.filter(function (e) {
+                    var t;
+                    return (
+                      (e == null ||
+                      (t = e.product_sets) == null ||
+                      (t = t.data) == null
+                        ? void 0
+                        : t.length) > 0
+                    );
+                  })));
+        }
+        if (
+          (((R = x) == null ? void 0 : R.length) === u &&
+            ((L = D) == null ? void 0 : L.length) === 0) ||
+          o("ProductSetAPIClientUtils").isA2CAPIImprovementEnabled(g)
+        ) {
+          var P;
+          ((x = await m(e, d, p, _, T, g, l, C, E, !0)),
+            (D =
+              (P = x) == null
+                ? void 0
+                : P.filter(function (e) {
+                    var t;
+                    return (
+                      ((t = e.product_sets) == null || (t = t.data) == null
+                        ? void 0
+                        : t.length) > 0
+                    );
+                  })));
+        }
+        var N = r("first")(D);
+        if (N == null)
+          throw new (o(
+            "ProductSetAPIClientUtils",
+          ).NoEligibleProductSetsError)();
+        return h(r("firstx")(N.product_sets.data));
+      }
+      try {
+        return await R();
+      } catch (e) {
+        throw (
+          e instanceof
+            o("ProductSetAPIClientUtils").NoEligibleProductSetsError ||
+            r("FBLogger")("dpa")
+              .catching(r("getErrorSafe")(e))
+              .warn(
+                "hit error trying to load first eligible product set from account",
+              ),
+          e
+        );
+      }
     }
-    function m() {
-      return (
-        (m = n("asyncToGeneratorRuntime").asyncToGenerator(
-          function* (e, t, a, i, l, s, c, d, m, _, f, g, h, y, b, v, S, R) {
-            (t === void 0 && (t = null),
-              a === void 0 && (a = null),
-              i === void 0 && (i = !1),
-              l === void 0 && (l = !1),
-              s === void 0 && (s = "default"),
-              c === void 0 && (c = !1),
-              d === void 0 && (d = !1),
-              m === void 0 && (m = null),
-              _ === void 0 && (_ = null),
-              f === void 0 && (f = null),
-              g === void 0 && (g = !1),
-              h === void 0 && (h = "DEFAULT"),
-              y === void 0 && (y = !1),
-              b === void 0 && (b = null),
-              v === void 0 && (v = null),
-              S === void 0 && (S = !1),
-              R === void 0 && (R = null));
-            function L() {
-              return E.apply(this, arguments);
-            }
-            function E() {
-              return (
-                (E = n("asyncToGeneratorRuntime").asyncToGenerator(
-                  function* () {
-                    var n,
-                      L,
-                      E = [
-                        {
-                          field: "product_set_count",
-                          operator: "GREATER_THAN_OR_EQUAL",
-                          value: 1,
-                        },
-                      ];
-                    (S ||
-                      E.push({
-                        field: "exclude_child_catalogs",
-                        operator: "EQUAL",
-                        value: !0,
-                      }),
-                      a != null &&
-                        a.length > 0 &&
-                        E.push({ field: "vertical", operator: "IN", value: a }),
-                      l === !0 &&
-                        E.push({
-                          field: "has_onsite_commerce_merchant_settings",
-                          operator: "EQUAL",
-                          value: !0,
-                        }),
-                      v === !0 &&
-                        E.push({
-                          field: "has_offsite_iab_commerce_merchant_settings",
-                          operator: "EQUAL",
-                          value: !0,
-                        }),
-                      c &&
-                        E.push({
-                          field: "include_business_catalogs_only",
-                          operator: "EQUAL",
-                          value: !0,
-                        }),
-                      t != null &&
-                        E.push({
-                          field: "commerce_merchant_settings_id",
-                          operator: "EQUAL",
-                          value: t,
-                        }),
-                      R != null &&
-                        E.push({
-                          field: "merchant_partner_business_id",
-                          operator: "EQUAL",
-                          value: R,
-                        }),
-                      i &&
-                        E.push({
-                          field: "capability_features",
-                          operator: "EQUAL",
-                          value: "amazon_buy_with_prime",
-                        }));
-                    var k = y === !0 ? _ : null;
-                    k != null &&
-                      E.push({
-                        field: "page_id_for_ctm_visibility",
-                        operator: "EQUAL",
-                        value: k,
-                      });
-                    var I = o("ProductSetGraphAPIFilters").getProductSetFilters(
-                        i,
-                        d,
-                        k != null ? !1 : g,
-                      ),
-                      T = ".filtering(" + JSON.stringify(I) + ")",
-                      D = [],
-                      x;
-                    if (
-                      !o("ProductSetAPIClientUtils").isA2CAPIImprovementEnabled(
-                        h,
-                      )
-                    ) {
-                      var $;
-                      ((x = yield p(e, m, _, f, T, h, s, b, E)),
-                        (D =
-                          ($ = x) == null
-                            ? void 0
-                            : $.filter(function (e) {
-                                var t;
-                                return (
-                                  (e == null ||
-                                  (t = e.product_sets) == null ||
-                                  (t = t.data) == null
-                                    ? void 0
-                                    : t.length) > 0
-                                );
-                              })));
-                    }
-                    if (
-                      (((n = x) == null ? void 0 : n.length) === u &&
-                        ((L = D) == null ? void 0 : L.length) === 0 &&
-                        r("gkx")("12761")) ||
-                      o("ProductSetAPIClientUtils").isA2CAPIImprovementEnabled(
-                        h,
-                      )
-                    ) {
-                      var P;
-                      ((x = yield p(e, m, _, f, T, h, s, b, E, !0)),
-                        (D =
-                          (P = x) == null
-                            ? void 0
-                            : P.filter(function (e) {
-                                var t;
-                                return (
-                                  ((t = e.product_sets) == null ||
-                                  (t = t.data) == null
-                                    ? void 0
-                                    : t.length) > 0
-                                );
-                              })));
-                    }
-                    var N = r("first")(D);
-                    if (N == null)
-                      throw new (o(
-                        "ProductSetAPIClientUtils",
-                      ).NoEligibleProductSetsError)();
-                    return C(r("firstx")(N.product_sets.data));
-                  },
-                )),
-                E.apply(this, arguments)
-              );
-            }
-            try {
-              return yield L();
-            } catch (e) {
-              throw (
-                e instanceof
-                  o("ProductSetAPIClientUtils").NoEligibleProductSetsError ||
-                  r("FBLogger")("dpa")
-                    .catching(r("getErrorSafe")(e))
-                    .warn(
-                      "hit error trying to load first eligible product set from account",
-                    ),
-                e
-              );
-            }
-          },
-        )),
-        m.apply(this, arguments)
-      );
-    }
-    function p(e, t, n, r, o, a, i, l, s, u) {
-      return _.apply(this, arguments);
-    }
-    function _() {
-      return (
-        (_ = n("asyncToGeneratorRuntime").asyncToGenerator(
-          function* (e, t, n, a, l, c, d, m, p, _) {
-            if (
-              (t === void 0 && (t = null),
-              n === void 0 && (n = null),
-              a === void 0 && (a = null),
-              c === void 0 && (c = "DEFAULT"),
-              d === void 0 && (d = "default"),
-              m === void 0 && (m = null),
-              p === void 0 && (p = null),
-              _ === void 0 && (_ = !1),
-              _ === !0)
-            ) {
-              var f;
-              (f = p) == null ||
-                f.push({
-                  field: "prioritize_non_empty_catalogs",
-                  operator: "EQUAL",
-                  value: !0,
+    async function m(e, t, n, a, l, c, d, m, p, _) {
+      if (
+        (t === void 0 && (t = null),
+        n === void 0 && (n = null),
+        a === void 0 && (a = null),
+        c === void 0 && (c = "DEFAULT"),
+        d === void 0 && (d = "default"),
+        m === void 0 && (m = null),
+        p === void 0 && (p = null),
+        _ === void 0 && (_ = !1),
+        _ === !0)
+      ) {
+        var f;
+        (f = p) == null ||
+          f.push({
+            field: "prioritize_non_empty_catalogs",
+            operator: "EQUAL",
+            value: !0,
+          });
+      }
+      var g = o("ProductSetAPIClientUtils").isA2CAPIImprovementEnabled(c)
+          ? o("ProductSetAPIClientUtils").isA2CLatencyLimitCutEnabled()
+            ? 2
+            : 5
+          : u,
+        h = await o("AdsGraphAPI")
+          .get(i.id)
+          .adaccount(e)
+          .edge("dpa_eligible_product_catalogs")
+          .get({
+            ad_url: t,
+            adgroup_id: m,
+            fields: "product_sets.limit(1)" + l + "{" + s().join(",") + "}",
+            filtering: p,
+            limit: g,
+            page_id: n,
+            pixel_id: a,
+            request_source: c,
+            sort_by: d,
+          }),
+        y = h == null ? void 0 : h.data;
+      if (_ === !0) {
+        var C,
+          b = y.filter(function (e) {
+            var t;
+            return (
+              ((t = e.product_sets) == null || (t = t.data) == null
+                ? void 0
+                : t.length) > 0
+            );
+          }),
+          v =
+            y == null
+              ? void 0
+              : y.map(function (e) {
+                  return e == null ? void 0 : e.id;
                 });
-            }
-            var g = o("ProductSetAPIClientUtils").isA2CAPIImprovementEnabled(c)
-                ? o("ProductSetAPIClientUtils").isA2CLatencyLimitCutEnabled()
-                  ? 2
-                  : 5
-                : u,
-              h = yield o("AdsGraphAPI")
-                .get(i.id)
-                .adaccount(e)
-                .edge("dpa_eligible_product_catalogs")
-                .get({
-                  ad_url: t,
-                  adgroup_id: m,
-                  fields:
-                    "product_sets.limit(1)" + l + "{" + s().join(",") + "}",
-                  filtering: p,
-                  limit: g,
-                  page_id: n,
-                  pixel_id: a,
-                  request_source: c,
-                  sort_by: d,
-                }),
-              y = h == null ? void 0 : h.data;
-            if (_ === !0) {
-              var C,
-                b = y.filter(function (e) {
-                  var t;
-                  return (
-                    ((t = e.product_sets) == null || (t = t.data) == null
-                      ? void 0
-                      : t.length) > 0
-                  );
-                }),
-                v =
-                  y == null
-                    ? void 0
-                    : y.map(function (e) {
-                        return e == null ? void 0 : e.id;
-                      });
-              r("CatalogBusinessEventsLoggerHelper")
-                .getAdsCreationLogger()
-                .setEvent("ads_manager_product_set_client_load")
-                .setAdAccountID(e)
-                .setActionData({
-                  adgroupID: m,
-                  catalogs:
-                    (C = v == null ? void 0 : v.join(",")) != null ? C : "",
-                  catalogs_size: b == null ? void 0 : b.length.toString(),
-                  limit: g.toString(),
-                  pageID: n,
-                  pixelID: a,
-                  request_source: c,
-                })
-                .log();
-            }
-            return y;
-          },
-        )),
-        _.apply(this, arguments)
-      );
+        r("CatalogBusinessEventsLoggerHelper")
+          .getAdsCreationLogger()
+          .setEvent("ads_manager_product_set_client_load")
+          .setAdAccountID(e)
+          .setActionData({
+            adgroupID: m,
+            catalogs: (C = v == null ? void 0 : v.join(",")) != null ? C : "",
+            catalogs_size: b == null ? void 0 : b.length.toString(),
+            limit: g.toString(),
+            pageID: n,
+            pixelID: a,
+            request_source: c,
+          })
+          .log();
+      }
+      return y;
     }
-    function f(e, t, n, a, l) {
+    function p(e, t, n, a, l) {
       (a === void 0 && (a = "DEFAULT"), l === void 0 && (l = 60 * 1e3));
       var u = null,
         c = [{ field: "product_count", operator: "GREATER_THAN", value: 0 }],
@@ -347,7 +306,7 @@ __d(
         m,
         function (e) {
           if (u == null) throw r("err")("No eligible product set found");
-          var n = C(r("firstx")(u.product_sets.data));
+          var n = h(r("firstx")(u.product_sets.data));
           t(n);
         },
         function (e) {
@@ -355,7 +314,7 @@ __d(
         },
       );
     }
-    function g(e, t, n) {
+    function _(e, t, n) {
       return (
         n === void 0 && (n = "DEFAULT"),
         o("AdsGraphAPI")
@@ -382,11 +341,11 @@ __d(
             return r("firstx")(e.product_sets.data);
           })
           .then(function (e) {
-            return C(e);
+            return h(e);
           })
       );
     }
-    function h(e, t, n) {
+    function f(e, t, n) {
       return (
         n === void 0 && (n = "DEFAULT"),
         o("AdsGraphAPI")
@@ -405,7 +364,7 @@ __d(
             request_source: n,
           })
           .then(function (e) {
-            return C(r("firstx")(e.product_sets.data));
+            return h(r("firstx")(e.product_sets.data));
           })
           .catch(function (e) {
             return (
@@ -419,7 +378,7 @@ __d(
           })
       );
     }
-    function y(e, t) {
+    function g(e, t) {
       return o("AdsGraphAPI")
         .get(i.id)
         .object("product_set", e)
@@ -428,7 +387,7 @@ __d(
           return e.product_catalog;
         });
     }
-    function C(e) {
+    function h(e) {
       var t;
       return {
         capability: e.capability,
@@ -453,21 +412,21 @@ __d(
         visible_product_count: e.visible_products_count,
       };
     }
-    function b() {
+    function y() {
       return s();
     }
-    var v = {
-        createProductSetFromResponse: C,
-        getProductSetFields: b,
+    var C = {
+        createProductSetFromResponse: h,
+        getProductSetFields: y,
         loadFirstEligibleFromAccount: d,
-        loadFirstEligibleFromAccountByVerticals: g,
-        loadFirstEligibleFromAccountWithPolling: f,
-        loadFirstEligibleFromCatalog: h,
-        loadFromCatalogWithFields: y,
+        loadFirstEligibleFromAccountByVerticals: _,
+        loadFirstEligibleFromAccountWithPolling: p,
+        loadFirstEligibleFromCatalog: f,
+        loadFromCatalogWithFields: g,
         loadRecord: c,
       },
-      S = v;
-    l.default = S;
+      b = C;
+    l.default = b;
   },
   98,
 );

@@ -17,66 +17,53 @@ __d(
       m = 0.75,
       p = 0.85,
       _ = 0.9,
-      f = 0.75,
-      g = 0.85,
-      h = 0.9,
-      y = {
+      f = {
         conversion_location: r("AdsPromotedObjectTypes").PHONE_CALL,
         source: "call_ads_ml_defaulting",
       };
-    function C(e) {
+    function g(e) {
       return (
         e === void 0 && (e = !1),
         e ? r("qex")._("5482") === !0 : r("qex")._("5483") === !0
       );
     }
-    function b() {
+    function h() {
       var t;
       return (t = r("qex")._("5484")) != null ? t : e;
     }
-    function v(e) {
-      var t = $(e);
+    function y(e) {
+      var t = k(e);
       return t == null ? void 0 : t.call_ads_traffic_default_ml_score;
     }
-    function S(e) {
+    function C(e) {
       return (
         e === void 0 && (e = !1),
         e ? r("qex")._("5485") === !0 : r("qex")._("5486") === !0
       );
     }
-    function R() {
+    function b() {
       var e;
       return (e = r("qex")._("5487")) != null ? e : u;
     }
-    function L(e) {
-      var t = $(e);
+    function v(e) {
+      var t = k(e);
       return t == null ? void 0 : t.call_ads_sales_default_ml_score;
     }
-    function E(e) {
-      return (
-        e === void 0 && (e = !1),
-        e ? r("qex")._("5488") === !0 : r("qex")._("5489") === !0
-      );
-    }
-    function k() {
-      var e;
-      return (e = r("qex")._("5490")) != null ? e : m;
-    }
-    function I(e) {
+    function S(e) {
       return (
         e === void 0 && (e = !1),
         e ? r("qex")._("5491") === !0 : r("qex")._("5492") === !0
       );
     }
-    function T() {
+    function R() {
       var e;
-      return (e = r("qex")._("5493")) != null ? e : f;
+      return (e = r("qex")._("5493")) != null ? e : m;
     }
-    function D(e) {
-      var t = $(e);
+    function L(e) {
+      var t = k(e);
       return t == null ? void 0 : t.call_ads_engagement_default_ml_score;
     }
-    function x(e, t) {
+    function E(e, t) {
       var n;
       r("AdsInterfacesLogger").logOnce({
         eventName: "call_ads_l2_defaulting_decision",
@@ -92,7 +79,7 @@ __d(
           n),
       });
     }
-    function $(e) {
+    function k(e) {
       var t,
         n,
         o =
@@ -112,25 +99,20 @@ __d(
       (l.SALES_THRESHOLD_A = u),
       (l.SALES_THRESHOLD_B = c),
       (l.SALES_THRESHOLD_C = d),
-      (l.LEADS_THRESHOLD_A = m),
-      (l.LEADS_THRESHOLD_B = p),
-      (l.LEADS_THRESHOLD_C = _),
-      (l.ENGAGEMENT_THRESHOLD_A = f),
-      (l.ENGAGEMENT_THRESHOLD_B = g),
-      (l.ENGAGEMENT_THRESHOLD_C = h),
-      (l.CALL_ADS_ML_DEFAULT_DATA = y),
-      (l.isCallAdsMLDefaultingEnabledTraffic = C),
-      (l.getCallAdsMLGroupThresholdTraffic = b),
-      (l.getCallAdsTrafficDefaultMLScore = v),
-      (l.isCallAdsMLDefaultingEnabledSales = S),
-      (l.getCallAdsMLGroupThresholdSales = R),
-      (l.getCallAdsSalesDefaultMLScore = L),
-      (l.isCallAdsMLDefaultingEnabledLeads = E),
-      (l.getCallAdsMLGroupThresholdLeads = k),
-      (l.isCallAdsMLDefaultingEnabledEngagement = I),
-      (l.getCallAdsMLGroupThresholdEngagement = T),
-      (l.getCallAdsEngagementDefaultMLScore = D),
-      (l.logCallAdsMLDefaultingDecision = x));
+      (l.ENGAGEMENT_THRESHOLD_A = m),
+      (l.ENGAGEMENT_THRESHOLD_B = p),
+      (l.ENGAGEMENT_THRESHOLD_C = _),
+      (l.CALL_ADS_ML_DEFAULT_DATA = f),
+      (l.isCallAdsMLDefaultingEnabledTraffic = g),
+      (l.getCallAdsMLGroupThresholdTraffic = h),
+      (l.getCallAdsTrafficDefaultMLScore = y),
+      (l.isCallAdsMLDefaultingEnabledSales = C),
+      (l.getCallAdsMLGroupThresholdSales = b),
+      (l.getCallAdsSalesDefaultMLScore = v),
+      (l.isCallAdsMLDefaultingEnabledEngagement = S),
+      (l.getCallAdsMLGroupThresholdEngagement = R),
+      (l.getCallAdsEngagementDefaultMLScore = L),
+      (l.logCallAdsMLDefaultingDecision = E));
   },
   98,
 );

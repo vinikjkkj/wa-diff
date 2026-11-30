@@ -14,7 +14,7 @@ __d(
     }
     ((l.isAdvertiserSiloedValueOptimizationGoalEnabled = e),
       (l.isAdvertiserSiloedValueOptimizationGoalOnSalesEnabled = s),
-      (l.isAdvertiserSiloedVOMinROASEnabled = u));
+      (l.isAdvertiserSiloedValueMinROASEnabled = u));
   },
   98,
 );

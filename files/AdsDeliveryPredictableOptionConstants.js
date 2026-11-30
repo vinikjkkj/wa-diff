@@ -7,44 +7,36 @@ __d(
       u = e || (e = o("react")),
       c = [2, 1, 7],
       d = {
-        AUTOMATIC: s._(/*BTDS*/ "Automatic"),
-        BALANCED: s._(/*BTDS*/ "Balanced"),
-        DEFAULT: s._(/*BTDS*/ "Standard"),
-        STANDARD: s._(/*BTDS*/ "Balanced (recommended)"),
-        HIGH_REACH: s._(/*BTDS*/ "Higher reach"),
-        HIGH_FREQUENCY: s._(/*BTDS*/ "Higher frequency"),
+        AUTOMATIC: s._(/*BTDS*/ ""),
+        BALANCED: s._(/*BTDS*/ ""),
+        DEFAULT: s._(/*BTDS*/ ""),
+        STANDARD: s._(/*BTDS*/ ""),
+        HIGH_REACH: s._(/*BTDS*/ ""),
+        HIGH_FREQUENCY: s._(/*BTDS*/ ""),
       },
       m = {
-        DEFAULT: s._(/*BTDS*/ "We recommend default to the specific objective"),
-        STANDARD: s._(
-          /*BTDS*/ "We recommend standard as it is a great balance of reach and frequency",
-        ),
-        HIGH_REACH: s._(
-          /*BTDS*/ "Reach more {=m2} but show ads less frequently",
-          [
-            s._implicitParam(
-              "=m2",
-              u.jsx(r("GeoLink.react"), {
-                href: o("AdsUniqueMetricsHelpID").getUniqueMetricsHelpURL(),
-                target: "_blank",
-                children: s._(/*BTDS*/ "people"),
-              }),
-            ),
-          ],
-        ),
-        HIGH_FREQUENCY: s._(
-          /*BTDS*/ "Show ads more frequently but reach fewer {=m2}",
-          [
-            s._implicitParam(
-              "=m2",
-              u.jsx(r("GeoLink.react"), {
-                href: o("AdsUniqueMetricsHelpID").getUniqueMetricsHelpURL(),
-                target: "_blank",
-                children: s._(/*BTDS*/ "people"),
-              }),
-            ),
-          ],
-        ),
+        DEFAULT: s._(/*BTDS*/ ""),
+        STANDARD: s._(/*BTDS*/ ""),
+        HIGH_REACH: s._(/*BTDS*/ "", [
+          s._implicitParam(
+            "=m2",
+            u.jsx(r("GeoLink.react"), {
+              href: o("AdsUniqueMetricsHelpID").getUniqueMetricsHelpURL(),
+              target: "_blank",
+              children: s._(/*BTDS*/ ""),
+            }),
+          ),
+        ]),
+        HIGH_FREQUENCY: s._(/*BTDS*/ "", [
+          s._implicitParam(
+            "=m2",
+            u.jsx(r("GeoLink.react"), {
+              href: o("AdsUniqueMetricsHelpID").getUniqueMetricsHelpURL(),
+              target: "_blank",
+              children: s._(/*BTDS*/ ""),
+            }),
+          ),
+        ]),
       },
       p = {
         interval: o("DateConsts").DAYS_PER_WEEK,
@@ -68,64 +60,26 @@ __d(
         isDisabled: !1,
       },
       g = [
-        babelHelpers.extends({}, p, {
-          description: s._(
-            /*BTDS*/ "- Show ads no more than 2 times every 7 days",
-          ),
-        }),
-        babelHelpers.extends({}, _, {
-          description: s._(
-            /*BTDS*/ "- Show ads no more than 1 time every 7 days",
-          ),
-        }),
-        babelHelpers.extends({}, f, {
-          description: s._(
-            /*BTDS*/ "- Show ads no more than 7 times every 7 days",
-          ),
-        }),
+        babelHelpers.extends({}, p, { description: s._(/*BTDS*/ "") }),
+        babelHelpers.extends({}, _, { description: s._(/*BTDS*/ "") }),
+        babelHelpers.extends({}, f, { description: s._(/*BTDS*/ "") }),
       ],
       h = [
-        babelHelpers.extends({}, p, {
-          description: s._(
-            /*BTDS*/ "- Show ads to get no more than 2 views every 7 days",
-          ),
-        }),
-        babelHelpers.extends({}, _, {
-          description: s._(
-            /*BTDS*/ "- Show ads to get no more than 1 view every 7 days",
-          ),
-        }),
-        babelHelpers.extends({}, f, {
-          description: s._(
-            /*BTDS*/ "- Show ads to get no more than 7 views every 7 days",
-          ),
-        }),
+        babelHelpers.extends({}, p, { description: s._(/*BTDS*/ "") }),
+        babelHelpers.extends({}, _, { description: s._(/*BTDS*/ "") }),
+        babelHelpers.extends({}, f, { description: s._(/*BTDS*/ "") }),
       ],
       y = [
-        babelHelpers.extends({}, p, {
-          description: s._(
-            /*BTDS*/ "Show ads no more than 2 times every 7 days",
-          ),
-        }),
-        babelHelpers.extends({}, _, {
-          description: s._(
-            /*BTDS*/ "Show ads no more than 1 time every 7 days",
-          ),
-        }),
-        babelHelpers.extends({}, f, {
-          description: s._(
-            /*BTDS*/ "Show ads no more than 7 times every 7 days",
-          ),
-        }),
+        babelHelpers.extends({}, p, { description: s._(/*BTDS*/ "") }),
+        babelHelpers.extends({}, _, { description: s._(/*BTDS*/ "") }),
+        babelHelpers.extends({}, f, { description: s._(/*BTDS*/ "") }),
       ],
       C = [
         {
           interval: o("DateConsts").DAYS_PER_WEEK,
           frequency: c[1],
           label: d.HIGH_REACH,
-          description: s._(
-            /*BTDS*/ "- Show ads no more than 1 time every 7 days",
-          ),
+          description: s._(/*BTDS*/ ""),
           tooltip: m.HIGH_REACH,
           isDisabled: !1,
         },
@@ -133,9 +87,7 @@ __d(
           interval: o("DateConsts").DAYS_PER_WEEK,
           frequency: c[2],
           label: d.HIGH_FREQUENCY,
-          description: s._(
-            /*BTDS*/ "- Show ads no more than 7 times every 7 days",
-          ),
+          description: s._(/*BTDS*/ ""),
           tooltip: m.HIGH_FREQUENCY,
           isDisabled: !1,
         },
@@ -143,9 +95,7 @@ __d(
           interval: o("DateConsts").DAYS_PER_WEEK,
           frequency: c[0],
           label: d.BALANCED,
-          description: s._(
-            /*BTDS*/ "- Show ads no more than 2 times every 7 days",
-          ),
+          description: s._(/*BTDS*/ ""),
           tooltip: m.STANDARD,
           isDisabled: !1,
         },

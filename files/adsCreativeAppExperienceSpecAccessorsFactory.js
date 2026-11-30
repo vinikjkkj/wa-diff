@@ -72,6 +72,20 @@ __d(
             },
             [].concat(t, ["website_summary"]),
           ),
+          ad_extensions: c(
+            function (t) {
+              var n;
+              return (n = e(t)) == null ? void 0 : n.ad_extensions;
+            },
+            [].concat(t, ["ad_extensions"]),
+          ),
+          collection: c(
+            function (t) {
+              var n;
+              return (n = e(t)) == null ? void 0 : n.collection;
+            },
+            [].concat(t, ["collection"]),
+          ),
           details_to_ad_layout: c(
             function (t) {
               var n;

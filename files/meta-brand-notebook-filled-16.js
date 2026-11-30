@@ -1,13 +1,12 @@
 __d(
   "meta-brand-notebook-filled-16",
-  ["ix", "cr:26264", "cr:30064", "fbicon"],
-  function (t, n, r, o, a, i, l, s) {
+  ["MetaBrandNotebookFilled16Icon.react"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = n("cr:26264") != null ? n("cr:26264") : n("cr:30064"),
-      u = e != null ? [e, 16] : null,
-      c = u != null ? u : o("fbicon")._(s("497064"), 16),
-      d = u != null ? u : o("fbicon")._(s("497064"), 16);
-    ((l.metaBrandNotebookNoteFilled16 = c), (l.metaBrandNotebookFilled16 = d));
+    var e = [r("MetaBrandNotebookFilled16Icon.react"), 16],
+      s = e,
+      u = e;
+    ((l.metaBrandNotebookNoteFilled16 = s), (l.metaBrandNotebookFilled16 = u));
   },
   98,
 );

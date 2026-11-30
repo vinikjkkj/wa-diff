@@ -1,6 +1,12 @@
 __d(
   "AdsInsightsFieldUtil",
-  ["fbt", "invariant", "AdsDDAStrings", "AdsInsightsAttributionWindows"],
+  [
+    "fbt",
+    "invariant",
+    "Ads3COCustomEventColumnsUtil",
+    "AdsDDAStrings",
+    "AdsInsightsAttributionWindows",
+  ],
   function (t, n, r, o, a, i, l, s, u) {
     "use strict";
     function e(e) {
@@ -13,27 +19,26 @@ __d(
       switch (t) {
         case "actions":
           r = e.isArchived
-            ? s._(/*BTDS*/ "{customConversionName} (Deleted)", [
+            ? s._(/*BTDS*/ "", [
                 s._param("customConversionName", e.customConversionName),
               ])
             : e.customConversionName;
           break;
         case "action_values":
           r = e.isArchived
-            ? s._(
-                /*BTDS*/ "{customConversionName} Conversion Value (Deleted)",
-                [s._param("customConversionName", e.customConversionName)],
-              )
-            : s._(/*BTDS*/ "{customConversionName} Conversion Value", [
+            ? s._(/*BTDS*/ "", [
+                s._param("customConversionName", e.customConversionName),
+              ])
+            : s._(/*BTDS*/ "", [
                 s._param("customConversionName", e.customConversionName),
               ]);
           break;
         case "cost_per_action_type":
           r = e.isArchived
-            ? s._(/*BTDS*/ "Cost per {customConversionName} (Deleted)", [
+            ? s._(/*BTDS*/ "", [
                 s._param("customConversionName", e.customConversionName),
               ])
-            : s._(/*BTDS*/ "Cost per {customConversionName}", [
+            : s._(/*BTDS*/ "", [
                 s._param("customConversionName", e.customConversionName),
               ]);
           break;
@@ -45,33 +50,44 @@ __d(
       );
     }
     function d(e, t, n, r) {
-      if (r != null && r.startsWith("offsite_conversion.fb_pixel_custom_pltv"))
-        return s._(/*BTDS*/ "{customEventName} pLTV", [
-          s._param("customEventName", e),
-        ]);
       var a;
+      if (r != null && r.startsWith("offsite_conversion.fb_pixel_custom_pltv"))
+        return s._(/*BTDS*/ "", [s._param("customEventName", e)]);
+      var i;
       switch (t) {
         case "conversions":
-          a = s._(/*BTDS*/ "{customEventName}", [
-            s._param("customEventName", e),
-          ]);
+          i = s._(/*BTDS*/ "", [s._param("customEventName", e)]);
           break;
         case "cost_per_conversion":
-          a = s._(/*BTDS*/ "Cost per {customEventName}", [
-            s._param("customEventName", e),
-          ]);
+          i = s._(/*BTDS*/ "", [s._param("customEventName", e)]);
           break;
         case "conversion_values":
-          a = s._(/*BTDS*/ "{customEventName} Conversion Value", [
-            s._param("customEventName", e),
-          ]);
+          i = s._(/*BTDS*/ "", [s._param("customEventName", e)]);
           break;
         default:
           u(0, 82, t);
       }
+      var l = (a = m(i, e, r)) != null ? a : i;
       return (
-        (n === "dda" && o("AdsDDAStrings").getIncrementalColumnLabel(a)) || a
+        (n === "dda" && o("AdsDDAStrings").getIncrementalColumnLabel(l)) || l
       );
+    }
+    function m(e, t, n) {
+      if (
+        !o(
+          "Ads3COCustomEventColumnsUtil",
+        ).getIsAccountIn3COCustomEventColumnsSeparation() ||
+        n == null ||
+        !o("Ads3COCustomEventColumnsUtil").isChannelAmbiguousCustomEventName(t)
+      )
+        return null;
+      var r = n.startsWith("app_custom_event."),
+        a = n.startsWith("offsite_conversion.fb_pixel_custom.");
+      return !r && !a
+        ? null
+        : r
+          ? s._(/*BTDS*/ "", [s._param("appCustomEventColumnLabel", e)])
+          : s._(/*BTDS*/ "", [s._param("webCustomEventColumnLabel", e)]);
     }
     ((l.attributionWindowsToAPIParam = e),
       (l.getCustomConversionFieldLabel = c),

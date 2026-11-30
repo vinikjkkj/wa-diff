@@ -1,26 +1,29 @@
 __d(
   "SAFRFrontendLogger",
-  ["$InternalEnum", "QuickPerformanceLogger", "qpl"],
+  ["$InternalEnum", "QuickPerformanceLogger", "observeRuntimeType", "qpl"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e, s;
-    function u(e) {
-      (s || (s = r("QuickPerformanceLogger"))).markerStart(e);
+    var e;
+    function s(t) {
+      (e || (e = r("QuickPerformanceLogger"))).markerStart(t);
     }
-    function c(e) {
-      (s || (s = r("QuickPerformanceLogger"))).markerEnd(e, 2);
+    function u(t) {
+      (e || (e = r("QuickPerformanceLogger"))).markerEnd(t, 2);
     }
-    function d(e, t, n) {
-      (s || (s = r("QuickPerformanceLogger"))).markerPoint(e, t, { data: n });
+    function c(t, n, o) {
+      (e || (e = r("QuickPerformanceLogger"))).markerPoint(t, n, { data: o });
     }
-    function m(e, t) {
-      (s || (s = r("QuickPerformanceLogger"))).markerAnnotate(e, t);
+    function d(t, n) {
+      (r("observeRuntimeType")(
+        n,
+        "SAFRFrontendLogger.addAnnotation.annotations",
+      ),
+        (e || (e = r("QuickPerformanceLogger"))).markerAnnotate(t, n));
     }
-    var p = (e = r("qpl"))._(1064570754, "5565"),
-      _ = e._(1064578973, "5580"),
-      f = e._(1064570275, "321"),
-      g = e._(1064570893, "2067"),
-      h = n("$InternalEnum")({
+    var m = r("qpl")._(1064570754, "5565"),
+      p = r("qpl")._(1064578973, "5580"),
+      _ = r("qpl")._(1064570893, "2067"),
+      f = n("$InternalEnum")({
         CLICK_AUTHORIZE_PAGE_LEARN_MORE: "click_authorize_page_learn_more",
         CLICK_DISCLAIMER_PAGE_LEARN_MORE: "click_disclaimer_page_learn_more",
         CLICK_AUDIENCE_PAGE_LEARN_MORE: "click_audience_page_learn_more",
@@ -75,8 +78,6 @@ __d(
         SAC_EDUCATION_MODAL_DISMISS: "sac_education_modal_dismiss",
         SAC_EDUCATION_MODAL_INIT_RENDERING:
           "sac_education_modal_init_rendering",
-        SAC_CATEGORYINFO_MODAL_DISMISS: "sac_categoryinfo_modal_dismiss",
-        CLICK_PEOPLE_METRICS_LINK: "click_people_metrics_link",
         CLICK_ATTACH_DISCLAIMER: "click_attach_disclaimer",
         CLICK_GET_AUTHORIZED: "click_get_authorized",
         CLICK_HELPS_PREVENT_DISCRIMINATION:
@@ -140,21 +141,15 @@ __d(
         CLICK_RADIOBOX_NO_HOUSING: "click_radiobox_no_housing",
         CLICK_RADIOBOX_YES_SIEP: "click_radiobox_yes_siep",
         CLICK_RADIOBOX_NO_SIEP: "click_radiobox_no_siep",
-        CLICK_SPECIFIC_CONSIDERATIONS: "click_specific_considerations",
-        CLICK_LEARN_MORE_DISCRIMINATORY: "click_learn_more_discriminatory",
-        CLICK_CREATIVE_CONSIDERATIONS: "click_creative_considerations",
-        CLICK_BACK_BUTTON: "click_back_button",
-        CLICK_DONE: "click_done",
       });
-    ((l.startEvent = u),
-      (l.endEvent = c),
-      (l.addPoint = d),
-      (l.addAnnotation = m),
-      (l.SAC_SECTION_EVENT = p),
-      (l.SAC_EDUCATION_MODAL_EVENT = _),
-      (l.SAC_CATEGORY_INFO_MODAL_EVENT = f),
-      (l.HELP_DECLARING_CATEGORIES_MODAL_EVENT = g),
-      (l.PointName = h));
+    ((l.startEvent = s),
+      (l.endEvent = u),
+      (l.addPoint = c),
+      (l.addAnnotation = d),
+      (l.SAC_SECTION_EVENT = m),
+      (l.SAC_EDUCATION_MODAL_EVENT = p),
+      (l.HELP_DECLARING_CATEGORIES_MODAL_EVENT = _),
+      (l.PointName = f));
   },
   98,
 );

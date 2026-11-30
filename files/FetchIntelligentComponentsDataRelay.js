@@ -44,13 +44,12 @@ __d(
               : e.xfb_andromeda_XAdsInProductGuidanceAsyncController;
         if ((n == null ? void 0 : n.ok) === !1) {
           var r,
-            o,
+            o = n == null || (r = n.errors) == null ? void 0 : r[0],
             a =
-              (r =
-                n == null || (o = n.errors) == null || (o = o[0]) == null
-                  ? void 0
-                  : o.description) != null
-                ? r
+              o != null &&
+              typeof o == "object" &&
+              typeof o.description == "string"
+                ? o.description
                 : "Unknown error",
             i = new Error(a);
           throw (i.stack, i);

@@ -114,6 +114,16 @@ __d(
                 {
                   alias: null,
                   args: null,
+                  concreteType: "AdBusiness",
+                  kind: "LinkedField",
+                  name: "owning_business",
+                  plural: !1,
+                  selections: [r],
+                  storageKey: null,
+                },
+                {
+                  alias: null,
+                  args: null,
                   concreteType:
                     "MarketingMessageSubscriberPoolViewerPermissions",
                   kind: "LinkedField",
@@ -147,7 +157,16 @@ __d(
               kind: "LinkedField",
               name: "whatsapp_phone_number_current_status",
               plural: !1,
-              selections: [r],
+              selections: [
+                r,
+                {
+                  alias: null,
+                  args: null,
+                  kind: "ScalarField",
+                  name: "status",
+                  storageKey: null,
+                },
+              ],
               storageKey: null,
             },
             {
@@ -327,7 +346,7 @@ __d(
           ],
         },
         params: {
-          id: "37933416752940923",
+          id: "27853595397675666",
           metadata: {},
           name: "AdvertiserProfileMessageMarketingDataStoreLoaderQuery",
           operationKind: "query",

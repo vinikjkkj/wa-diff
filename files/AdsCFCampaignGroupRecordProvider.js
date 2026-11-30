@@ -10,6 +10,11 @@ __d(
         return [];
       },
       ["AdsCFCampaignGroupRecordRegistry"],
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
   },
   null,

@@ -1,37 +1,23 @@
 __d(
   "AdsVolumeROASUtils",
-  ["gkx"],
+  ["AdsAPIOptimizationGoals", "AdsBiddingGuidanceUtils", "gkx"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
-      if (e === !0) {
-        var t = r("gkx")("24855"),
-          n = r("gkx")("20959");
-        return t || n;
-      }
-      return r("gkx")("2016") || r("gkx")("20994");
+      return e === !0 ? r("gkx")("20959") : r("gkx")("20994");
     }
     function s() {
-      return r("gkx")("18599");
+      return e() || o("AdsBiddingGuidanceUtils").isBiddingGuidanceEnabled();
     }
-    function u() {
-      return r("gkx")("18600");
-    }
-    function c() {
-      return r("gkx")("18607");
-    }
-    function d() {
-      return r("gkx")("19467");
-    }
-    function m() {
-      return r("gkx")("14226");
+    function u(e) {
+      return (
+        e === r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS ||
+        o("AdsBiddingGuidanceUtils").isBiddingGuidanceEnabled(!0)
+      );
     }
     ((l.isVolumeROASEnabled = e),
-      (l.isVolumeROASEnabledTest1 = s),
-      (l.isVolumeROASEnabledTest2 = u),
-      (l.isVolumeROASEnabledTest3 = c),
-      (l.isVolumeROASEnabledTest4 = d),
-      (l.isVolumeROASEnabledTest5 = m));
+      (l.showNewBidStrategyDropdownUI = s),
+      (l.isROASGuidanceEnabled = u));
   },
   98,
 );

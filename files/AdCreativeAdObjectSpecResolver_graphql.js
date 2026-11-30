@@ -62,10 +62,28 @@ __d(
           alias: null,
           args: null,
           kind: "ScalarField",
+          name: "video_id",
+          storageKey: null,
+        },
+        u = {
+          alias: null,
+          args: null,
+          concreteType: "AdCreativeSourceActionMetadata",
+          kind: "LinkedField",
+          name: "action_metadata",
+          plural: !1,
+          selections: l,
+          storageKey: null,
+        },
+        c = [a, u],
+        d = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
           name: "language",
           storageKey: null,
         },
-        u = [
+        m = [
           e,
           {
             alias: null,
@@ -102,7 +120,7 @@ __d(
             name: "action_type",
             storageKey: null,
           },
-          s,
+          d,
           {
             alias: null,
             args: null,
@@ -111,44 +129,51 @@ __d(
             storageKey: null,
           },
         ],
-        c = [e],
-        d = {
+        p = [e],
+        _ = {
           alias: null,
           args: null,
           concreteType: "CreativeMultiTextDescriptionSpec",
           kind: "LinkedField",
           name: "descriptions",
           plural: !0,
-          selections: c,
+          selections: p,
           storageKey: null,
         },
-        m = {
+        f = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "hash",
           storageKey: null,
         },
-        p = {
+        g = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "action_metadata",
           storageKey: null,
         },
-        _ = {
+        h = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "variant_types",
+          storageKey: null,
+        },
+        y = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "source",
           storageKey: null,
         },
-        f = {
+        C = {
           args: null,
           kind: "FragmentSpread",
           name: "AdImageCropsPerDimensionSpecAdObjectSpecResolver",
         },
-        g = {
+        b = {
           alias: null,
           args: null,
           concreteType: "MultiMediaTextCustomizationSpec",
@@ -163,7 +188,7 @@ __d(
               kind: "LinkedField",
               name: "titles",
               plural: !0,
-              selections: c,
+              selections: p,
               storageKey: null,
             },
             {
@@ -173,14 +198,14 @@ __d(
               kind: "LinkedField",
               name: "bodies",
               plural: !0,
-              selections: c,
+              selections: p,
               storageKey: null,
             },
-            d,
+            _,
           ],
           storageKey: null,
         },
-        h = [
+        v = [
           r,
           {
             alias: null,
@@ -190,17 +215,17 @@ __d(
             storageKey: null,
           },
         ],
-        y = {
+        S = {
           alias: null,
           args: null,
           concreteType: "MultiMediaDestinationCustomizationSpec",
           kind: "LinkedField",
           name: "destination_customizations",
           plural: !0,
-          selections: h,
+          selections: v,
           storageKey: null,
         },
-        C = {
+        R = {
           alias: null,
           args: null,
           concreteType: "MultiMediaPlacementCustomizationSpec",
@@ -225,28 +250,35 @@ __d(
           ],
           storageKey: null,
         },
-        b = {
+        L = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "opt_in_status",
           storageKey: null,
         },
-        v = {
+        E = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "creation_source",
           storageKey: null,
         },
-        S = {
+        k = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "retriever_sources",
           storageKey: null,
         },
-        R = {
+        I = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "adoption_entrypoint",
+          storageKey: null,
+        },
+        T = {
           alias: null,
           args: null,
           concreteType: "CreativeMediaOrganicSourceSpec",
@@ -278,7 +310,7 @@ __d(
           ],
           storageKey: null,
         },
-        L = {
+        D = {
           alias: null,
           args: null,
           concreteType: "AdsCreativeAudiencePairingPersona",
@@ -310,95 +342,77 @@ __d(
           ],
           storageKey: null,
         },
-        E = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "video_id",
-          storageKey: null,
-        },
-        k = {
-          alias: null,
-          args: null,
-          concreteType: "AdCreativeSourceActionMetadata",
-          kind: "LinkedField",
-          name: "action_metadata",
-          plural: !1,
-          selections: l,
-          storageKey: null,
-        },
-        I = [a, k],
-        T = {
+        x = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "scope",
           storageKey: null,
         },
-        D = {
+        $ = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "image_url",
           storageKey: null,
         },
-        x = {
+        P = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "image_hash",
           storageKey: null,
         },
-        $ = {
+        N = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "description",
           storageKey: null,
         },
-        P = {
+        M = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "adex_had_data",
           storageKey: null,
         },
-        N = {
+        w = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "adex_had_impression",
           storageKey: null,
         },
-        M = {
+        A = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "feature_name",
           storageKey: null,
         },
-        w = {
+        F = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "is_checked",
           storageKey: null,
         },
-        A = {
+        O = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "headline",
           storageKey: null,
         },
-        F = {
+        B = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "app_name",
           storageKey: null,
         },
-        O = [
+        W = [
           {
             alias: null,
             args: null,
@@ -406,11 +420,11 @@ __d(
             kind: "LinkedField",
             name: "data_sources",
             plural: !0,
-            selections: [M, a, k],
+            selections: [A, a, u],
             storageKey: null,
           },
         ],
-        B = [
+        q = [
           a,
           {
             alias: null,
@@ -423,15 +437,15 @@ __d(
             storageKey: null,
           },
         ],
-        W = {
+        U = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "app_id",
           storageKey: null,
         },
-        q = [
-          F,
+        V = [
+          B,
           {
             alias: null,
             args: null,
@@ -441,7 +455,7 @@ __d(
           },
           r,
         ],
-        U = {
+        H = {
           alias: null,
           args: null,
           concreteType: "XFBDynamicAdCreativeAttacmentTemplateUrlSpec",
@@ -458,7 +472,7 @@ __d(
               name: "android",
               plural: !1,
               selections: [
-                F,
+                B,
                 {
                   alias: null,
                   args: null,
@@ -479,7 +493,7 @@ __d(
               name: "config",
               plural: !1,
               selections: [
-                W,
+                U,
                 {
                   alias: null,
                   args: null,
@@ -497,7 +511,7 @@ __d(
               kind: "LinkedField",
               name: "ios",
               plural: !1,
-              selections: q,
+              selections: V,
               storageKey: null,
             },
             {
@@ -507,7 +521,7 @@ __d(
               kind: "LinkedField",
               name: "ipad",
               plural: !1,
-              selections: q,
+              selections: V,
               storageKey: null,
             },
             {
@@ -517,7 +531,7 @@ __d(
               kind: "LinkedField",
               name: "iphone",
               plural: !1,
-              selections: q,
+              selections: V,
               storageKey: null,
             },
             {
@@ -547,35 +561,35 @@ __d(
               kind: "LinkedField",
               name: "windows_phone",
               plural: !1,
-              selections: [W, F, r],
+              selections: [U, B, r],
               storageKey: null,
             },
           ],
           storageKey: null,
         },
-        V = [p, a],
-        H = {
+        G = [g, a],
+        z = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "coupon_code",
           storageKey: null,
         },
-        G = {
+        j = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "preconfigured_response",
           storageKey: null,
         },
-        z = {
+        K = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "phone_number",
           storageKey: null,
         },
-        j = [
+        Q = [
           {
             alias: null,
             args: null,
@@ -594,6 +608,10 @@ __d(
         ];
       return {
         argumentDefinitions: [
+          {
+            kind: "RootArgument",
+            name: "__relay_internal__pv__gk_ads_instagram_user_v2_double_writerelayprovider",
+          },
           {
             kind: "RootArgument",
             name: "__relay_internal__pv__gk_pe_product_pinning_enabledrelayprovider",
@@ -932,6 +950,49 @@ __d(
           {
             alias: null,
             args: null,
+            concreteType: "AdCreativeMediaOptimizationSpecData",
+            kind: "LinkedField",
+            name: "media_optimization_spec",
+            plural: !1,
+            selections: [
+              {
+                alias: null,
+                args: null,
+                concreteType: "AdCreativeVideoOptimizationData",
+                kind: "LinkedField",
+                name: "videos",
+                plural: !0,
+                selections: [
+                  s,
+                  {
+                    alias: null,
+                    args: null,
+                    concreteType: "AdCreativeMediaOptimizationEnrollmentData",
+                    kind: "LinkedField",
+                    name: "ai_video_shortening",
+                    plural: !1,
+                    selections: c,
+                    storageKey: null,
+                  },
+                  {
+                    alias: null,
+                    args: null,
+                    concreteType: "AdCreativeMediaOptimizationEnrollmentData",
+                    kind: "LinkedField",
+                    name: "auto_video_truncation",
+                    plural: !1,
+                    selections: c,
+                    storageKey: null,
+                  },
+                ],
+                storageKey: null,
+              },
+            ],
+            storageKey: null,
+          },
+          {
+            alias: null,
+            args: null,
             concreteType: "MediaSourcingSpec",
             kind: "LinkedField",
             name: "media_sourcing_spec",
@@ -944,7 +1005,7 @@ __d(
                 kind: "LinkedField",
                 name: "titles",
                 plural: !0,
-                selections: u,
+                selections: m,
                 storageKey: null,
               },
               {
@@ -954,10 +1015,10 @@ __d(
                 kind: "LinkedField",
                 name: "bodies",
                 plural: !0,
-                selections: u,
+                selections: m,
                 storageKey: null,
               },
-              d,
+              _,
               {
                 alias: null,
                 args: null,
@@ -966,7 +1027,7 @@ __d(
                 name: "images",
                 plural: !0,
                 selections: [
-                  m,
+                  f,
                   {
                     alias: null,
                     args: null,
@@ -974,7 +1035,14 @@ __d(
                     name: "original_image_hash",
                     storageKey: null,
                   },
-                  p,
+                  {
+                    alias: null,
+                    args: null,
+                    kind: "ScalarField",
+                    name: "original_post_id",
+                    storageKey: null,
+                  },
+                  g,
                   r,
                   {
                     alias: null,
@@ -983,14 +1051,8 @@ __d(
                     name: "group_id",
                     storageKey: null,
                   },
-                  {
-                    alias: null,
-                    args: null,
-                    kind: "ScalarField",
-                    name: "variant_types",
-                    storageKey: null,
-                  },
-                  _,
+                  h,
+                  y,
                   {
                     alias: null,
                     args: null,
@@ -1010,7 +1072,7 @@ __d(
                           {
                             alias: null,
                             args: null,
-                            fragment: f,
+                            fragment: C,
                             kind: "RelayResolver",
                             name: "ad_image_crops_per_dimension_spec",
                             resolverModule: n(
@@ -1025,14 +1087,33 @@ __d(
                     ],
                     storageKey: null,
                   },
-                  g,
-                  y,
-                  C,
                   b,
-                  v,
                   S,
                   R,
                   L,
+                  E,
+                  k,
+                  {
+                    alias: null,
+                    args: null,
+                    concreteType: "GenAIImageMetadataSpec",
+                    kind: "LinkedField",
+                    name: "gen_ai_metadata",
+                    plural: !1,
+                    selections: [
+                      I,
+                      {
+                        alias: null,
+                        args: null,
+                        kind: "ScalarField",
+                        name: "user_action",
+                        storageKey: null,
+                      },
+                    ],
+                    storageKey: null,
+                  },
+                  T,
+                  D,
                 ],
                 storageKey: null,
               },
@@ -1044,7 +1125,7 @@ __d(
                 name: "videos",
                 plural: !0,
                 selections: [
-                  E,
+                  s,
                   {
                     alias: null,
                     args: null,
@@ -1052,7 +1133,16 @@ __d(
                     name: "original_video_id",
                     storageKey: null,
                   },
-                  _,
+                  {
+                    alias: null,
+                    args: null,
+                    kind: "ScalarField",
+                    name: "preview_video_id",
+                    storageKey: null,
+                  },
+                  g,
+                  h,
+                  y,
                   {
                     alias: null,
                     args: null,
@@ -1074,14 +1164,71 @@ __d(
                     name: "thumbnail_url",
                     storageKey: null,
                   },
-                  g,
-                  y,
-                  C,
                   b,
-                  v,
                   S,
                   R,
                   L,
+                  E,
+                  k,
+                  {
+                    alias: null,
+                    args: null,
+                    concreteType: "GenAIImageMetadataSpec",
+                    kind: "LinkedField",
+                    name: "thumbnail_gen_ai_metadata",
+                    plural: !1,
+                    selections: [
+                      {
+                        alias: null,
+                        args: null,
+                        kind: "ScalarField",
+                        name: "image_variation_id",
+                        storageKey: null,
+                      },
+                      {
+                        alias: null,
+                        args: null,
+                        kind: "ScalarField",
+                        name: "recipe_name",
+                        storageKey: null,
+                      },
+                    ],
+                    storageKey: null,
+                  },
+                  {
+                    alias: null,
+                    args: null,
+                    concreteType: "GenAIVideoMetadataSpec",
+                    kind: "LinkedField",
+                    name: "gen_ai_metadata",
+                    plural: !1,
+                    selections: [I],
+                    storageKey: null,
+                  },
+                  T,
+                  D,
+                ],
+                storageKey: null,
+              },
+              {
+                alias: null,
+                args: null,
+                concreteType: "MultiMediaPostSpec",
+                kind: "LinkedField",
+                name: "posts",
+                plural: !0,
+                selections: [
+                  {
+                    alias: null,
+                    args: null,
+                    kind: "ScalarField",
+                    name: "post_id",
+                    storageKey: null,
+                  },
+                  y,
+                  b,
+                  S,
+                  R,
                 ],
                 storageKey: null,
               },
@@ -1101,7 +1248,7 @@ __d(
                     name: "images",
                     plural: !0,
                     selections: [
-                      m,
+                      f,
                       r,
                       {
                         alias: null,
@@ -1114,7 +1261,7 @@ __d(
                           {
                             alias: null,
                             args: null,
-                            fragment: f,
+                            fragment: C,
                             kind: "RelayResolver",
                             name: "ad_image_crops_per_dimension_spec",
                             resolverModule: n(
@@ -1125,13 +1272,13 @@ __d(
                         ],
                         storageKey: null,
                       },
-                      g,
-                      y,
                       b,
-                      p,
-                      v,
                       S,
-                      R,
+                      L,
+                      g,
+                      E,
+                      k,
+                      T,
                     ],
                     storageKey: null,
                   },
@@ -1142,7 +1289,7 @@ __d(
                     kind: "LinkedField",
                     name: "videos",
                     plural: !0,
-                    selections: [E, g, y, b, p, v, S, R],
+                    selections: [s, b, S, L, g, E, k, T],
                     storageKey: null,
                   },
                 ],
@@ -1155,7 +1302,7 @@ __d(
                 kind: "LinkedField",
                 name: "destinations",
                 plural: !0,
-                selections: h,
+                selections: v,
                 storageKey: null,
               },
               {
@@ -1241,6 +1388,13 @@ __d(
                     ],
                     storageKey: null,
                   },
+                  {
+                    alias: null,
+                    args: null,
+                    kind: "ScalarField",
+                    name: "se_ai_relevancy_ent_id",
+                    storageKey: null,
+                  },
                 ],
                 storageKey: null,
               },
@@ -1274,7 +1428,7 @@ __d(
                     storageKey: null,
                   },
                   a,
-                  k,
+                  u,
                 ],
                 storageKey: null,
               },
@@ -1287,7 +1441,7 @@ __d(
                 plural: !1,
                 selections: [
                   a,
-                  k,
+                  u,
                   {
                     alias: null,
                     args: null,
@@ -1333,11 +1487,42 @@ __d(
               {
                 alias: null,
                 args: null,
+                concreteType: "AdCreativeDynamicDataRefreshSpecData",
+                kind: "LinkedField",
+                name: "dynamic_data_refresh_spec",
+                plural: !1,
+                selections: [
+                  {
+                    alias: null,
+                    args: null,
+                    concreteType: "AdCreativeDynamicDataRefreshEntryData",
+                    kind: "LinkedField",
+                    name: "website_images",
+                    plural: !1,
+                    selections: c,
+                    storageKey: null,
+                  },
+                  {
+                    alias: null,
+                    args: null,
+                    concreteType: "AdCreativeDynamicDataRefreshEntryData",
+                    kind: "LinkedField",
+                    name: "website_summary",
+                    plural: !1,
+                    selections: c,
+                    storageKey: null,
+                  },
+                ],
+                storageKey: null,
+              },
+              {
+                alias: null,
+                args: null,
                 concreteType: "AdCreativeSourceData",
                 kind: "LinkedField",
                 name: "dynamic_site_links_spec",
                 plural: !1,
-                selections: I,
+                selections: c,
                 storageKey: null,
               },
               {
@@ -1347,7 +1532,17 @@ __d(
                 kind: "LinkedField",
                 name: "site_links_data_consented",
                 plural: !1,
-                selections: [a, k, T],
+                selections: [a, u, x],
+                storageKey: null,
+              },
+              {
+                alias: null,
+                args: null,
+                concreteType: "AdCreativeSourceData",
+                kind: "LinkedField",
+                name: "ugc_spec",
+                plural: !1,
+                selections: c,
                 storageKey: null,
               },
               {
@@ -1359,7 +1554,7 @@ __d(
                 plural: !1,
                 selections: [
                   a,
-                  k,
+                  u,
                   {
                     alias: null,
                     args: null,
@@ -1368,10 +1563,17 @@ __d(
                     name: "media",
                     plural: !0,
                     selections: [
-                      D,
-                      x,
-                      e,
                       $,
+                      P,
+                      {
+                        alias: null,
+                        args: null,
+                        kind: "ScalarField",
+                        name: "fanout_link",
+                        storageKey: null,
+                      },
+                      e,
+                      N,
                       {
                         alias: null,
                         args: null,
@@ -1582,11 +1784,32 @@ __d(
                         name: "is_guardrail_pass",
                         storageKey: null,
                       },
+                      {
+                        alias: null,
+                        args: null,
+                        kind: "ScalarField",
+                        name: "duplicate_site_link_url",
+                        storageKey: null,
+                      },
+                      {
+                        alias: null,
+                        args: null,
+                        kind: "ScalarField",
+                        name: "duplicate_site_link_title",
+                        storageKey: null,
+                      },
+                      {
+                        alias: null,
+                        args: null,
+                        kind: "ScalarField",
+                        name: "duplicate_site_link_recommendation_type",
+                        storageKey: null,
+                      },
                     ],
                     storageKey: null,
                   },
-                  P,
-                  N,
+                  M,
+                  w,
                   {
                     alias: null,
                     args: null,
@@ -1626,6 +1849,7 @@ __d(
                     ],
                     storageKey: null,
                   },
+                  x,
                 ],
                 storageKey: null,
               },
@@ -1638,7 +1862,7 @@ __d(
                 plural: !1,
                 selections: [
                   a,
-                  k,
+                  u,
                   {
                     alias: null,
                     args: null,
@@ -1646,7 +1870,7 @@ __d(
                     kind: "LinkedField",
                     name: "subfeatures",
                     plural: !0,
-                    selections: [a, k, M],
+                    selections: [a, u, A],
                     storageKey: null,
                   },
                   {
@@ -1679,7 +1903,7 @@ __d(
                         name: "category",
                         storageKey: null,
                       },
-                      w,
+                      F,
                       {
                         alias: null,
                         args: null,
@@ -1725,6 +1949,13 @@ __d(
                     name: "mgenai_website_entity_id",
                     storageKey: null,
                   },
+                  {
+                    alias: null,
+                    args: null,
+                    kind: "ScalarField",
+                    name: "webu_request_id",
+                    storageKey: null,
+                  },
                 ],
                 storageKey: null,
               },
@@ -1743,8 +1974,8 @@ __d(
                     name: "message",
                     storageKey: null,
                   },
-                  A,
-                  $,
+                  O,
+                  N,
                   {
                     condition:
                       "__relay_internal__pv__gk_pe_product_pinning_enabledrelayprovider",
@@ -1786,6 +2017,24 @@ __d(
                     args: null,
                     kind: "ScalarField",
                     name: "image_template_id",
+                    storageKey: null,
+                  },
+                  {
+                    alias: null,
+                    args: null,
+                    concreteType: "AdCreativeImageTemplateSpecData",
+                    kind: "LinkedField",
+                    name: "image_template_spec",
+                    plural: !1,
+                    selections: [
+                      {
+                        alias: null,
+                        args: null,
+                        kind: "ScalarField",
+                        name: "image_template_set_ids",
+                        storageKey: null,
+                      },
+                    ],
                     storageKey: null,
                   },
                   {
@@ -1956,7 +2205,7 @@ __d(
                 plural: !1,
                 selections: [
                   a,
-                  k,
+                  u,
                   {
                     alias: null,
                     args: null,
@@ -1966,7 +2215,7 @@ __d(
                     plural: !1,
                     selections: [
                       a,
-                      k,
+                      u,
                       {
                         alias: null,
                         args: null,
@@ -1993,7 +2242,7 @@ __d(
                     plural: !1,
                     selections: [
                       a,
-                      k,
+                      u,
                       {
                         alias: null,
                         args: null,
@@ -2015,7 +2264,7 @@ __d(
                         name: "app_description",
                         storageKey: null,
                       },
-                      F,
+                      B,
                       {
                         alias: null,
                         args: null,
@@ -2042,12 +2291,22 @@ __d(
                     plural: !1,
                     selections: [
                       a,
-                      k,
+                      u,
                       {
                         alias: null,
                         args: null,
                         kind: "ScalarField",
                         name: "ratings",
+                        storageKey: null,
+                      },
+                      {
+                        alias: null,
+                        args: null,
+                        concreteType: "AdCreativeSourceActionMetadata",
+                        kind: "LinkedField",
+                        name: "reviews_action_metadata",
+                        plural: !1,
+                        selections: l,
                         storageKey: null,
                       },
                       {
@@ -2086,7 +2345,7 @@ __d(
                             name: "review_text",
                             storageKey: null,
                           },
-                          w,
+                          F,
                         ],
                         storageKey: null,
                       },
@@ -2305,7 +2564,7 @@ __d(
                     name: "default_status",
                     storageKey: null,
                   },
-                  k,
+                  u,
                   {
                     alias: null,
                     args: null,
@@ -2313,11 +2572,11 @@ __d(
                     kind: "LinkedField",
                     name: "media",
                     plural: !0,
-                    selections: [D, x, $, t, r],
+                    selections: [$, P, N, t, r],
                     storageKey: null,
                   },
-                  P,
-                  N,
+                  M,
+                  w,
                 ],
                 storageKey: null,
               },
@@ -2347,7 +2606,7 @@ __d(
                     kind: "LinkedField",
                     name: "selling_points",
                     plural: !1,
-                    selections: I,
+                    selections: c,
                     storageKey: null,
                   },
                 ],
@@ -2360,7 +2619,7 @@ __d(
                 kind: "LinkedField",
                 name: "reveal_details",
                 plural: !1,
-                selections: O,
+                selections: W,
                 storageKey: null,
               },
               {
@@ -2370,7 +2629,27 @@ __d(
                 kind: "LinkedField",
                 name: "show_spotlights",
                 plural: !1,
-                selections: O,
+                selections: W,
+                storageKey: null,
+              },
+              {
+                alias: null,
+                args: null,
+                concreteType: "AppExperienceContainerData",
+                kind: "LinkedField",
+                name: "ad_extensions",
+                plural: !1,
+                selections: W,
+                storageKey: null,
+              },
+              {
+                alias: null,
+                args: null,
+                concreteType: "AppExperienceContainerData",
+                kind: "LinkedField",
+                name: "collection",
+                plural: !1,
+                selections: W,
                 storageKey: null,
               },
             ],
@@ -2401,7 +2680,7 @@ __d(
                     name: "name",
                     storageKey: null,
                   },
-                  T,
+                  x,
                 ],
                 storageKey: null,
               },
@@ -2616,7 +2895,7 @@ __d(
                     kind: "LinkedField",
                     name: "agentic_checkout",
                     plural: !1,
-                    selections: B,
+                    selections: q,
                     storageKey: null,
                   },
                   {
@@ -2626,7 +2905,7 @@ __d(
                     kind: "LinkedField",
                     name: "product_browsing",
                     plural: !1,
-                    selections: B,
+                    selections: q,
                     storageKey: null,
                   },
                   {
@@ -2636,7 +2915,17 @@ __d(
                     kind: "LinkedField",
                     name: "shop",
                     plural: !1,
-                    selections: B,
+                    selections: q,
+                    storageKey: null,
+                  },
+                  {
+                    alias: null,
+                    args: null,
+                    concreteType: "NativeCommerceShoppingExperienceSpec",
+                    kind: "LinkedField",
+                    name: "shopping_experience",
+                    plural: !1,
+                    selections: q,
                     storageKey: null,
                   },
                 ],
@@ -2736,7 +3025,7 @@ __d(
                 name: "template_url",
                 storageKey: null,
               },
-              U,
+              H,
             ],
             storageKey: null,
           },
@@ -2821,7 +3110,7 @@ __d(
                     kind: "LinkedField",
                     name: "variations",
                     plural: !0,
-                    selections: [p, a, m],
+                    selections: [g, a, f],
                     storageKey: null,
                   },
                 ],
@@ -2844,7 +3133,7 @@ __d(
                     name: "logos",
                     plural: !0,
                     selections: [
-                      m,
+                      f,
                       {
                         alias: null,
                         args: null,
@@ -2852,7 +3141,7 @@ __d(
                         name: "selected",
                         storageKey: null,
                       },
-                      _,
+                      y,
                     ],
                     storageKey: null,
                   },
@@ -2867,7 +3156,7 @@ __d(
                 name: "text_overlay",
                 plural: !1,
                 selections: [
-                  p,
+                  g,
                   a,
                   {
                     alias: null,
@@ -2890,7 +3179,7 @@ __d(
                     kind: "LinkedField",
                     name: "texts",
                     plural: !0,
-                    selections: [_, e],
+                    selections: [y, e],
                     storageKey: null,
                   },
                 ],
@@ -2956,7 +3245,7 @@ __d(
                         name: "source_hash",
                         storageKey: null,
                       },
-                      E,
+                      s,
                     ],
                     storageKey: null,
                   },
@@ -3015,7 +3304,7 @@ __d(
                     kind: "LinkedField",
                     name: "allow_generated_pills",
                     plural: !1,
-                    selections: V,
+                    selections: G,
                     storageKey: null,
                   },
                   {
@@ -3025,7 +3314,7 @@ __d(
                     kind: "LinkedField",
                     name: "prompts",
                     plural: !1,
-                    selections: V,
+                    selections: G,
                     storageKey: null,
                   },
                   {
@@ -3035,7 +3324,7 @@ __d(
                     kind: "LinkedField",
                     name: "skills",
                     plural: !1,
-                    selections: V,
+                    selections: G,
                     storageKey: null,
                   },
                 ],
@@ -3074,7 +3363,7 @@ __d(
               {
                 alias: null,
                 args: null,
-                fragment: f,
+                fragment: C,
                 kind: "RelayResolver",
                 name: "ad_image_crops_per_dimension_spec",
                 resolverModule: n(
@@ -3092,13 +3381,28 @@ __d(
             name: "image_hash_api",
             storageKey: null,
           },
-          D,
+          $,
           {
             alias: null,
             args: null,
             kind: "ScalarField",
             name: "instagram_actor_id",
             storageKey: null,
+          },
+          {
+            condition:
+              "__relay_internal__pv__gk_ads_instagram_user_v2_double_writerelayprovider",
+            kind: "Condition",
+            passingValue: !0,
+            selections: [
+              {
+                alias: null,
+                args: null,
+                kind: "ScalarField",
+                name: "instagram_user_id",
+                storageKey: null,
+              },
+            ],
           },
           {
             alias: null,
@@ -3195,12 +3499,12 @@ __d(
                 name: "buttons",
                 plural: !0,
                 selections: [
-                  H,
+                  z,
                   e,
-                  G,
+                  j,
                   i,
                   r,
-                  z,
+                  K,
                   {
                     alias: null,
                     args: null,
@@ -3215,7 +3519,7 @@ __d(
                     name: "quick_reply_payload",
                     storageKey: null,
                   },
-                  W,
+                  U,
                   {
                     alias: null,
                     args: null,
@@ -3223,7 +3527,7 @@ __d(
                     kind: "LinkedField",
                     name: "ios_app_metadata",
                     plural: !1,
-                    selections: j,
+                    selections: Q,
                     storageKey: null,
                   },
                   {
@@ -3233,7 +3537,7 @@ __d(
                     kind: "LinkedField",
                     name: "android_app_metadata",
                     plural: !1,
-                    selections: j,
+                    selections: Q,
                     storageKey: null,
                   },
                 ],
@@ -3254,10 +3558,10 @@ __d(
                     kind: "LinkedField",
                     name: "buttons",
                     plural: !0,
-                    selections: [H, z, G, e, r, i],
+                    selections: [z, K, j, e, r, i],
                     storageKey: null,
                   },
-                  x,
+                  P,
                   {
                     alias: null,
                     args: null,
@@ -3280,7 +3584,7 @@ __d(
                     storageKey: null,
                   },
                   e,
-                  E,
+                  s,
                   {
                     alias: null,
                     args: null,
@@ -3324,7 +3628,7 @@ __d(
                 ],
                 storageKey: null,
               },
-              s,
+              d,
               {
                 alias: null,
                 args: null,
@@ -3371,7 +3675,7 @@ __d(
                 kind: "LinkedField",
                 name: "dynamic_product_message_spec",
                 plural: !1,
-                selections: [e, A, $],
+                selections: [e, O, N],
                 storageKey: null,
               },
               {
@@ -3439,6 +3743,13 @@ __d(
             args: null,
             kind: "ScalarField",
             name: "effective_object_story_id",
+            storageKey: null,
+          },
+          {
+            alias: null,
+            args: null,
+            kind: "ScalarField",
+            name: "mmu_object_story_spec_json",
             storageKey: null,
           },
           {
@@ -3525,8 +3836,8 @@ __d(
                     name: "caption_ids",
                     storageKey: null,
                   },
-                  D,
-                  x,
+                  $,
+                  P,
                   {
                     alias: null,
                     args: null,
@@ -3538,7 +3849,7 @@ __d(
                       {
                         alias: null,
                         args: null,
-                        fragment: f,
+                        fragment: C,
                         kind: "RelayResolver",
                         name: "ad_image_crops_per_dimension_spec",
                         resolverModule: n(
@@ -3549,7 +3860,7 @@ __d(
                     ],
                     storageKey: null,
                   },
-                  E,
+                  s,
                 ],
                 storageKey: null,
               },
@@ -3672,7 +3983,7 @@ __d(
             name: "source_instagram_media_id",
             storageKey: null,
           },
-          U,
+          H,
           {
             alias: null,
             args: [
@@ -3726,7 +4037,7 @@ __d(
             name: "threads_user_id",
             storageKey: null,
           },
-          E,
+          s,
           {
             alias: null,
             args: null,

@@ -76,7 +76,10 @@ __d(
             (l.onload = function (t) {
               var i,
                 l = (i = t.target) == null ? void 0 : i.result,
-                s = o("VideoCaptionValidator").validateCaptions(l);
+                s =
+                  typeof l == "string"
+                    ? o("VideoCaptionValidator").validateCaptions(l)
+                    : null;
               if ((s && n(s), a.push(l), --r == 0)) {
                 var u = {
                   code: null,
@@ -120,8 +123,8 @@ __d(
         });
     }
     function h(e, t) {
-      var n = u._(/*BTDS*/ "Delete Caption"),
-        o = u._(/*BTDS*/ "Are you sure you want to delete this video caption?");
+      var n = u._(/*BTDS*/ ""),
+        o = u._(/*BTDS*/ "");
       r("imperativelyShowGeoModal")({
         body: o,
         title: n,
@@ -140,17 +143,13 @@ __d(
         n;
       switch (e.code) {
         case t.API_EC_EDIT_VIDEO_CAPTIONS_UPLOAD_INVALID_LOCALE:
-          n = u._(
-            /*BTDS*/ "You uploaded a .SRT file with an incorrect file name. Please use this format: filename.en_US.srt",
-          );
+          n = u._(/*BTDS*/ "");
           break;
         case t.API_EC_EDIT_VIDEO_CAPTIONS_UPLOAD_BAD_FILE_FORMAT:
-          n = u._(
-            /*BTDS*/ "The file format isn't supported. Please upload SubRip (.srt) files for video captions.",
-          );
+          n = u._(/*BTDS*/ "");
           break;
         case t.API_EC_EDIT_VIDEO_CAPTIONS_UPLOAD_FILE_TOO_LARGE:
-          n = u._(/*BTDS*/ "You uploaded a .SRT file that is too large.");
+          n = u._(/*BTDS*/ "");
           break;
         case 2415001:
         case 2415002:
@@ -159,19 +158,19 @@ __d(
           n = e.message;
           break;
         default:
-          n = u._(/*BTDS*/ "Caption Upload Failed.");
+          n = u._(/*BTDS*/ "");
       }
       return n;
     }
     function b(e, t) {
       (r("AdsImageImageCollectionAddToFrontDataAction").dispatch(
         { accountID: t, images: e },
-        { line: "265", module: "AdsVideoCaptionUtils.js", moduleID: i.id },
+        { line: "266", module: "AdsVideoCaptionUtils.js", moduleID: i.id },
       ),
         e.length === 1 &&
           r("AdsImageImageCollectionSetSelectedDataAction").dispatch(
             { accountID: t, images: e },
-            { line: "270", module: "AdsVideoCaptionUtils.js", moduleID: i.id },
+            { line: "271", module: "AdsVideoCaptionUtils.js", moduleID: i.id },
           ));
     }
     function v(e, t) {
@@ -189,7 +188,7 @@ __d(
           images: [n],
           imageListRecord: r("AdsImageListStoreRecord")({ accountID: t }),
         },
-        { line: "291", module: "AdsVideoCaptionUtils.js", moduleID: i.id },
+        { line: "292", module: "AdsVideoCaptionUtils.js", moduleID: i.id },
       );
     }
     ((l.upload = d),

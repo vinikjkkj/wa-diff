@@ -26,116 +26,93 @@ __d(
       g = "175683976191028",
       h = "301780226847564",
       y = {
-        name: s._(/*BTDS*/ "Link clicks"),
-        lowercaseName: s._(/*BTDS*/ "link clicks"),
-        conversionUnit: s._(/*BTDS*/ "link click"),
-        conversionUnits: s._(/*BTDS*/ "link clicks"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
+        conversionUnit: s._(/*BTDS*/ ""),
+        conversionUnits: s._(/*BTDS*/ ""),
         englishName: "Clicks to Website",
-        shortName: s._(/*BTDS*/ "Website clicks"),
+        shortName: s._(/*BTDS*/ ""),
         descConvergence: o("AdsConvergenceObjectiveTooltipsStrings")
           .CONVERGENCE_TRAFFIC_TOOLTIP,
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Increase the number of visits to a destination on or off Meta technologies.",
-          );
+          return s._(/*BTDS*/ "");
         },
         iconReskinV1: u("22397"),
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Create ads to encourage {=m2} to visit your website.",
-            [
-              s._implicitParam(
-                "=m2",
-                d.jsx(r("AHGHelpTrayLink2.react"), {
-                  helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                  children: s._(/*BTDS*/ "people"),
-                }),
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._implicitParam(
+              "=m2",
+              d.jsx(r("AHGHelpTrayLink2.react"), {
+                helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
+                children: s._(/*BTDS*/ ""),
+              }),
+            ),
+          ]);
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use the link clicks objective to send people to a destination on or off Meta technologies.",
-          );
+          return s._(/*BTDS*/ "");
         },
-        typeaheadSubtitle: s._(/*BTDS*/ "Enter a URL for a website"),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
       },
       C = babelHelpers.extends({}, y, {
-        name: s._(/*BTDS*/ "Traffic"),
-        lowercaseName: s._(/*BTDS*/ "traffic"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Traffic",
-        shortName: s._(/*BTDS*/ "Traffic"),
+        shortName: s._(/*BTDS*/ ""),
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Send more {Meta Accounts} to a destination on or off Facebook.",
-            [
-              s._param(
-                "Meta Accounts",
-                o("AdsTargetingPotentialReachConstant")
-                  .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param(
+              "Meta Accounts",
+              o("AdsTargetingPotentialReachConstant")
+                .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
+            ),
+          ]);
         },
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Send more {Meta Accounts} to a destination on or off Facebook.",
-            [
-              s._param(
-                "Meta Accounts",
-                o("AdsTargetingPotentialReachConstant")
-                  .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param(
+              "Meta Accounts",
+              o("AdsTargetingPotentialReachConstant")
+                .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
+            ),
+          ]);
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Send more {Meta Accounts} to a destination on or off Facebook.",
-            [
-              s._param(
-                "Meta Accounts",
-                o("AdsTargetingPotentialReachConstant")
-                  .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param(
+              "Meta Accounts",
+              o("AdsTargetingPotentialReachConstant")
+                .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
+            ),
+          ]);
         },
         selectorTooltipForShortName: function () {
-          return s._(
-            /*BTDS*/ "Send more {Meta Accounts} to a destination on or off Facebook.",
-            [
-              s._param(
-                "Meta Accounts",
-                o("AdsTargetingPotentialReachConstant")
-                  .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param(
+              "Meta Accounts",
+              o("AdsTargetingPotentialReachConstant")
+                .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
+            ),
+          ]);
         },
       }),
       b = function (t) {
         var e = t.AdsLearnMore;
-        return s._(
-          /*BTDS*/ "Send more people to a destination such as a website, app or Messenger conversation. {Learn more}",
-          [s._param("Learn more", d.jsx(e, { cmsID: h }))],
-        );
+        return s._(/*BTDS*/ "", [
+          s._param("Learn more", d.jsx(e, { cmsID: h })),
+        ]);
       },
       v = function () {
-        return s._(
-          /*BTDS*/ "Get more {=m1} to send messages to your business on Messenger and Instagram Direct.",
-          [
-            s._implicitParam(
-              "=m1",
-              d.jsx(r("GeoLink.react"), {
-                href: o("AdsUniqueMetricsHelpID").getUniqueMetricsHelpURL(),
-                target: "_blank",
-                children: s._(/*BTDS*/ "people"),
-              }),
-            ),
-          ],
-        );
+        return s._(/*BTDS*/ "", [
+          s._implicitParam(
+            "=m1",
+            d.jsx(r("GeoLink.react"), {
+              href: o("AdsUniqueMetricsHelpID").getUniqueMetricsHelpURL(),
+              target: "_blank",
+              children: s._(/*BTDS*/ ""),
+            }),
+          ),
+        ]);
       },
       S = babelHelpers.extends({}, C, {
         descReskinV1: b,
@@ -144,284 +121,227 @@ __d(
         selectorTooltipForShortName: b,
       }),
       R = {
-        name: s._(/*BTDS*/ "Conversions"),
-        lowercaseName: s._(/*BTDS*/ "conversions"),
-        conversionUnit: s._(/*BTDS*/ "conversion"),
-        conversionUnits: s._(/*BTDS*/ "conversions"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
+        conversionUnit: s._(/*BTDS*/ ""),
+        conversionUnits: s._(/*BTDS*/ ""),
         englishName: "Conversions",
         descConvergence: o("AdsConvergenceObjectiveTooltipsStrings")
           .CONVERGENCE_CONVERSIONS_TOOLTIP,
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Get {=m1} to take valuable actions on your website, app or in Messenger, such as adding payment info or making a purchase. Use the Meta Pixel or app events to track and measure conversions.",
-            [
-              s._implicitParam(
-                "=m1",
-                d.jsx(r("AHGHelpTrayLink2.react"), {
-                  helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                  children: s._(/*BTDS*/ "people"),
-                }),
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._implicitParam(
+              "=m1",
+              d.jsx(r("AHGHelpTrayLink2.react"), {
+                helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
+                children: s._(/*BTDS*/ ""),
+              }),
+            ),
+          ]);
         },
         iconReskinV1: u("22398"),
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Create ads that get more activity on your website or app.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use the conversions objective to increase engagement on your website or in your app.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipForShortName: function () {
-          return s._(
-            /*BTDS*/ "Drive valuable actions on your website, app or in Messenger.",
-          );
+          return s._(/*BTDS*/ "");
         },
-        typeaheadSubtitle: s._(/*BTDS*/ "Enter a URL for a website"),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
         typeaheadSubtitleForPromotedObjectType:
           ((e = {}),
-          (e[r("AdsPromotedObjectTypes").MOBILE_APP] = s._(
-            /*BTDS*/ "Enter a URL for an app",
-          )),
+          (e[r("AdsPromotedObjectTypes").MOBILE_APP] = s._(/*BTDS*/ "")),
           e),
       },
       L = babelHelpers.extends({}, R, {
         selectorTooltipForShortName: function () {
-          return s._(
-            /*BTDS*/ "Drive valuable actions on your website, on your app or offline.",
-          );
+          return s._(/*BTDS*/ "");
         },
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Get {Meta Accounts} to take valuable actions on your website, app or offline, such as making a purchase. Use the Meta Pixel, app events or offline events to track and measure conversions.",
-            [
-              s._param(
-                "Meta Accounts",
-                o("AdsTargetingPotentialReachConstant")
-                  .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param(
+              "Meta Accounts",
+              o("AdsTargetingPotentialReachConstant")
+                .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
+            ),
+          ]);
         },
       }),
       E = {
-        name: s._(/*BTDS*/ "Engagement"),
-        lowercaseName: s._(/*BTDS*/ "engagement"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Engagement",
         descConvergence: function () {
           return o("AdsConvergenceObjectiveTooltipsStrings")
             .CONVERGENCE_ENGAGEMENT_TOOLTIP;
         },
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Get more {=m1} to see and engage with your post or Page. Engagement can include comments, shares, likes, event responses and offer claims.",
-            [
-              s._implicitParam(
-                "=m1",
-                d.jsx(r("AHGHelpTrayLink2.react"), {
-                  helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                  children: s._(/*BTDS*/ "people"),
-                }),
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._implicitParam(
+              "=m1",
+              d.jsx(r("AHGHelpTrayLink2.react"), {
+                helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
+                children: s._(/*BTDS*/ ""),
+              }),
+            ),
+          ]);
         },
         iconReskinV1: u("22391"),
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Get more post engagements, Page likes, event responses or offer claims.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Get more post engagements, Page likes, event responses or offer claims.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipForShortName: function (t) {
           var e = t.AdsLearnMore;
-          return s._(
-            /*BTDS*/ "Get more post engagements, Page likes, event responses or offer claims. {Learn more}",
-            [s._param("Learn more", d.jsx(e, { cmsID: f }))],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param("Learn more", d.jsx(e, { cmsID: f })),
+          ]);
         },
-        typeaheadSubtitle: s._(/*BTDS*/ "Enter a URL for an app"),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
       },
       k = babelHelpers.extends({}, E, { iconReskinV1: u("377143") }),
       I = {
-        name: s._(/*BTDS*/ "Page post engagement"),
-        lowercaseName: s._(/*BTDS*/ "page post engagement"),
-        conversionUnit: s._(/*BTDS*/ "engagement"),
-        conversionUnits: s._(/*BTDS*/ "post engagement"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
+        conversionUnit: s._(/*BTDS*/ ""),
+        conversionUnits: s._(/*BTDS*/ ""),
         englishName: "Page Post Engagement",
-        shortName: s._(/*BTDS*/ "Post engagement"),
+        shortName: s._(/*BTDS*/ ""),
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Get more people to see and engage with your Page posts.",
-          );
+          return s._(/*BTDS*/ "");
         },
         iconReskinV1: u("22391"),
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Create ads that boost your posts and increase likes, comments, shares, video plays and photo views.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use the Page post engagement objective to boost your post.",
-          );
+          return s._(/*BTDS*/ "");
         },
-        typeaheadSubtitle: s._(/*BTDS*/ "Enter a URL for a Page or Page post"),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
       },
       T = babelHelpers.extends({}, I, {
-        name: s._(/*BTDS*/ "Post engagement"),
-        lowercaseName: s._(/*BTDS*/ "post engagement"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Post engagement",
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Get more {Meta Accounts} to see and engage with your posts.",
-            [
-              s._param(
-                "Meta Accounts",
-                o("AdsTargetingPotentialReachConstant")
-                  .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param(
+              "Meta Accounts",
+              o("AdsTargetingPotentialReachConstant")
+                .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
+            ),
+          ]);
         },
         selectorTooltipForShortName: function () {
-          return s._(
-            /*BTDS*/ "Boost your Page posts to get more engagement with your content.",
-          );
+          return s._(/*BTDS*/ "");
         },
       }),
       D = {
-        name: s._(/*BTDS*/ "Reach"),
-        lowercaseName: s._(/*BTDS*/ "reach"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Reach",
-        shortName: s._(/*BTDS*/ "Reach"),
+        shortName: s._(/*BTDS*/ ""),
         descConvergence: o("AdsConvergenceObjectiveTooltipsStrings")
           .CONVERGENCE_REACH_TOOLTIP,
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Show your ad to the maximum number of {Meta Accounts}.",
-            [
-              s._param(
-                "Meta Accounts",
-                o("AdsTargetingPotentialReachConstant")
-                  .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param(
+              "Meta Accounts",
+              o("AdsTargetingPotentialReachConstant")
+                .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
+            ),
+          ]);
         },
         iconReskinV1: u("22393"),
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Create adverts that reach many {Meta Accounts}.",
-            [
-              s._param(
-                "Meta Accounts",
-                o("AdsTargetingPotentialReachConstant")
-                  .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param(
+              "Meta Accounts",
+              o("AdsTargetingPotentialReachConstant")
+                .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
+            ),
+          ]);
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use the reach objective to show your ad to the maximum number of {Meta Accounts}.",
-            [
-              s._param(
-                "Meta Accounts",
-                o("AdsTargetingPotentialReachConstant")
-                  .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param(
+              "Meta Accounts",
+              o("AdsTargetingPotentialReachConstant")
+                .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
+            ),
+          ]);
         },
         selectorTooltipForShortName: function (t) {
           var e = t.AdsLearnMore;
-          return s._(
-            /*BTDS*/ "Show your ad to the maximum number of {Meta Accounts}. {Learn more}",
-            [
-              s._param(
-                "Meta Accounts",
-                o("AdsTargetingPotentialReachConstant")
-                  .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
-              ),
-              s._param("Learn more", d.jsx(e, { cmsID: _ })),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param(
+              "Meta Accounts",
+              o("AdsTargetingPotentialReachConstant")
+                .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
+            ),
+            s._param("Learn more", d.jsx(e, { cmsID: _ })),
+          ]);
         },
-        typeaheadSubtitle: s._(/*BTDS*/ "Enter a URL for a Page"),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
       },
       x = {
-        name: s._(/*BTDS*/ "Page likes"),
-        lowercaseName: s._(/*BTDS*/ "page likes"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Page Likes",
         descReskinV1: function () {
-          return s._(/*BTDS*/ "Connect more people with your Page.");
+          return s._(/*BTDS*/ "");
         },
         iconReskinV1: u("22390"),
         selectorTooltip: function () {
-          return s._(/*BTDS*/ "Create ads to build your audience on Facebook.");
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use the Page likes objective to promote your Facebook Page.",
-          );
+          return s._(/*BTDS*/ "");
         },
-        typeaheadSubtitle: s._(/*BTDS*/ "Enter a URL for a Page"),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
       },
       $ = {
-        name: s._(/*BTDS*/ "Profile followers"),
-        lowercaseName: s._(/*BTDS*/ "profile followers"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use the profile followers objective to promote your professional profile.",
-          );
+          return s._(/*BTDS*/ "");
         },
       },
       P = {
-        name: s._(/*BTDS*/ "app installs"),
-        lowercaseName: s._(/*BTDS*/ "app promotion"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "App Installs",
-        conversionUnit: s._(/*BTDS*/ "install"),
-        conversionUnits: s._(/*BTDS*/ "app installs"),
+        conversionUnit: s._(/*BTDS*/ ""),
+        conversionUnits: s._(/*BTDS*/ ""),
         descConvergence: o("AdsConvergenceObjectiveTooltipsStrings")
           .CONVERGENCE_APP_INSTALLS_TOOLTIP,
         descReskinV1: function (t) {
           var e = t.AdsLearnMore;
-          return s._(
-            /*BTDS*/ "Send people to the app store where they can download your app. {Learn more}",
-            [s._param("Learn more", d.jsx(e, { cmsID: m }))],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param("Learn more", d.jsx(e, { cmsID: m })),
+          ]);
         },
         iconReskinV1: u("22384"),
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Create ads to encourage people to install your app.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use the app installs objective to get {=m2} to install your app.",
-            [
-              s._implicitParam(
-                "=m2",
-                d.jsx(r("AHGHelpTrayLink2.react"), {
-                  helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                  children: s._(/*BTDS*/ "people"),
-                }),
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._implicitParam(
+              "=m2",
+              d.jsx(r("AHGHelpTrayLink2.react"), {
+                helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
+                children: s._(/*BTDS*/ ""),
+              }),
+            ),
+          ]);
         },
         selectorTooltipForShortName: function () {
-          return s._(/*BTDS*/ "Get more {Meta Accounts} to install your app.", [
+          return s._(/*BTDS*/ "", [
             s._param(
               "Meta Accounts",
               o("AdsTargetingPotentialReachConstant")
@@ -429,71 +349,58 @@ __d(
             ),
           ]);
         },
-        typeaheadSubtitle: s._(
-          /*BTDS*/ "Enter a URL for a mobile or desktop app",
-        ),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
       },
       N = {
-        name: s._(/*BTDS*/ "Desktop app installs"),
-        lowercaseName: s._(/*BTDS*/ "desktop app installs"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Desktop App Installs",
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Create ads to encourage people to install your desktop app.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use the app installs objective to get {=m1} to install your app.",
-            [
-              s._implicitParam(
-                "=m1",
-                d.jsx(r("AHGHelpTrayLink2.react"), {
-                  helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                  children: s._(/*BTDS*/ "people"),
-                }),
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._implicitParam(
+              "=m1",
+              d.jsx(r("AHGHelpTrayLink2.react"), {
+                helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
+                children: s._(/*BTDS*/ ""),
+              }),
+            ),
+          ]);
         },
-        typeaheadSubtitle: s._(/*BTDS*/ "Enter a URL for a desktop app"),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
       },
       M = {
-        name: s._(/*BTDS*/ "Mobile app installs"),
-        lowercaseName: s._(/*BTDS*/ "mobile app installs"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Mobile App Installs",
-        conversionUnit: s._(/*BTDS*/ "install"),
-        conversionUnits: s._(/*BTDS*/ "app installs"),
+        conversionUnit: s._(/*BTDS*/ ""),
+        conversionUnits: s._(/*BTDS*/ ""),
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Create ads to encourage {=m1} to install your mobile app.",
-            [
-              s._implicitParam(
-                "=m1",
-                d.jsx(r("AHGHelpTrayLink2.react"), {
-                  helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                  children: s._(/*BTDS*/ "people"),
-                }),
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._implicitParam(
+              "=m1",
+              d.jsx(r("AHGHelpTrayLink2.react"), {
+                helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
+                children: s._(/*BTDS*/ ""),
+              }),
+            ),
+          ]);
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use the app installs objective to get {=m1} to install your app.",
-            [
-              s._implicitParam(
-                "=m1",
-                d.jsx(r("AHGHelpTrayLink2.react"), {
-                  helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                  children: s._(/*BTDS*/ "people"),
-                }),
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._implicitParam(
+              "=m1",
+              d.jsx(r("AHGHelpTrayLink2.react"), {
+                helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
+                children: s._(/*BTDS*/ ""),
+              }),
+            ),
+          ]);
         },
         selectorTooltipForShortName: function () {
-          return s._(/*BTDS*/ "Get more {Meta Accounts} to install your app.", [
+          return s._(/*BTDS*/ "", [
             s._param(
               "Meta Accounts",
               o("AdsTargetingPotentialReachConstant")
@@ -501,371 +408,288 @@ __d(
             ),
           ]);
         },
-        typeaheadSubtitle: s._(/*BTDS*/ "Enter a URL for a mobile app"),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
       },
       w = {
-        name: s._(/*BTDS*/ "App engagement"),
-        lowercaseName: s._(/*BTDS*/ "app engagement"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "App Engagement",
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Get more people to use your Facebook or mobile app.",
-          );
+          return s._(/*BTDS*/ "");
         },
         iconReskinV1: u("22383"),
         selectorTooltip: function () {
-          return s._(/*BTDS*/ "Create ads that get more activity on your app.");
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use the app engagement objective to increase engagement in your app.",
-          );
+          return s._(/*BTDS*/ "");
         },
-        typeaheadSubtitle: s._(/*BTDS*/ "Enter a URL for an app"),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
       },
       A = {
-        name: s._(/*BTDS*/ "Desktop app engagement"),
-        lowercaseName: s._(/*BTDS*/ "desktop app engagement"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Desktop App Engagement",
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Create ads that get more activity on your desktop app.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use the app engagement objective to increase engagement in your app.",
-          );
+          return s._(/*BTDS*/ "");
         },
-        typeaheadSubtitle: s._(/*BTDS*/ "Enter a URL for a desktop app"),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
       },
       F = {
-        name: s._(/*BTDS*/ "In-app engagement"),
-        lowercaseName: s._(/*BTDS*/ "in-app engagement"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Mobile App Engagement",
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Create ads that get more activity on your mobile app.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use the app engagement objective to increase engagement in your app.",
-          );
+          return s._(/*BTDS*/ "");
         },
-        typeaheadSubtitle: s._(/*BTDS*/ "Enter a URL for a mobile app"),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
       },
       O = {
-        name: s._(/*BTDS*/ "Offer claims"),
-        lowercaseName: s._(/*BTDS*/ "offer claims"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Offer Claims",
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Promote timely discounts or other deals for people to claim in your store.",
-          );
+          return s._(/*BTDS*/ "");
         },
         iconReskinV1: u("22389"),
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Create ads to promote offers you created. You'll need to use an offer you've created on Meta or create a new one right here.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use the offer claims objective to promote your offer.",
-          );
+          return s._(/*BTDS*/ "");
         },
-        typeaheadSubtitle: s._(
-          /*BTDS*/ "Enter a URL for a Page or offer on Facebook",
-        ),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
       },
       B = {
-        name: s._(/*BTDS*/ "Event responses"),
-        lowercaseName: s._(/*BTDS*/ "event responses"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Event Responses",
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Promote your Facebook event to increase your attendance.",
-          );
+          return s._(/*BTDS*/ "");
         },
         iconReskinV1: u("22386"),
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Create ads to increase the attendance of your Facebook event.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use this objective to get more {=m1} to see and respond to your event.",
-            [
-              s._implicitParam(
-                "=m1",
-                d.jsx(r("AHGHelpTrayLink2.react"), {
-                  helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                  children: s._(/*BTDS*/ "people"),
-                }),
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._implicitParam(
+              "=m1",
+              d.jsx(r("AHGHelpTrayLink2.react"), {
+                helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
+                children: s._(/*BTDS*/ ""),
+              }),
+            ),
+          ]);
         },
-        typeaheadSubtitle: s._(/*BTDS*/ "Choose an event or enter the URL"),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
       },
       W = {
-        name: s._(/*BTDS*/ "Store traffic"),
-        lowercaseName: s._(/*BTDS*/ "store traffic"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Store Traffic",
-        shortName: s._(/*BTDS*/ "Store traffic"),
+        shortName: s._(/*BTDS*/ ""),
         descConvergence: o("AdsConvergenceObjectiveTooltipsStrings")
           .CONVERGENCE_STORE_TRAFFIC_TOOLTIP,
         descReskinV1: function (t) {
           var e = t.AdsLearnMore;
-          return s._(
-            /*BTDS*/ "If you have multiple stores, restaurants or other physical business locations, encourage visits and sales by showing ads to people who are nearby. {Learn more}",
-            [s._param("Learn more", d.jsx(e, { cmsID: g }))],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param("Learn more", d.jsx(e, { cmsID: g })),
+          ]);
         },
         iconReskinV1: u("22394"),
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Use the store traffic objective to promote multiple business locations to people nearby.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use the store traffic objective to promote multiple business locations to people nearby.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipForShortName: function () {
-          return s._(
-            /*BTDS*/ "Drive visits to your physical stores by showing ads to people who are nearby.",
-          );
+          return s._(/*BTDS*/ "");
         },
         typeaheadSubtitle: "",
       },
       q = {
-        name: s._(/*BTDS*/ "Video views"),
-        lowercaseName: s._(/*BTDS*/ "video views"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Video Views",
         descConvergence: o("AdsConvergenceObjectiveTooltipsStrings")
           .CONVERGENCE_VIDEO_VIEWS_TOOLTIP,
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Promote videos that show behind-the-scenes footage, product launches or customer stories to raise awareness about your brand.",
-          );
+          return s._(/*BTDS*/ "");
         },
         iconReskinV1: u("22395"),
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Create ads that get more {=m1} to view a video.",
-            [
-              s._implicitParam(
-                "=m1",
-                d.jsx(r("AHGHelpTrayLink2.react"), {
-                  helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                  children: s._(/*BTDS*/ "people"),
-                }),
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._implicitParam(
+              "=m1",
+              d.jsx(r("AHGHelpTrayLink2.react"), {
+                helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
+                children: s._(/*BTDS*/ ""),
+              }),
+            ),
+          ]);
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Use the video views objective to get people to watch your video.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipForShortName: function () {
-          return s._(/*BTDS*/ "Get more people to view your video content.");
+          return s._(/*BTDS*/ "");
         },
-        typeaheadSubtitle: s._(/*BTDS*/ "Enter a URL for a Page"),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
       },
       U = {
-        name: s._(/*BTDS*/ "Product catalog sales"),
-        lowercaseName: s._(/*BTDS*/ "product catalog sales"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Product Catalog Sales",
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Create ads that automatically show products from your catalog based on your target audience",
-          );
+          return s._(/*BTDS*/ "");
         },
         iconReskinV1: u("22392"),
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Create ads that automatically show products from your catalog based on your target audience.",
-          );
+          return s._(/*BTDS*/ "");
         },
       },
       V = babelHelpers.extends({}, U, {
-        name: s._(/*BTDS*/ "Catalog sales"),
-        lowercaseName: s._(/*BTDS*/ "catalog sales"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Catalog Sales",
         descConvergence: o("AdsConvergenceObjectiveTooltipsStrings")
           .CONVERGENCE_CATALOG_SALES_TOOLTIP,
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Create ads that automatically show products from your catalog based on your target audience.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Create ads that automatically show products from your catalog based on your target audience.",
-          );
+          return s._(/*BTDS*/ "");
         },
       }),
       H = {
-        name: s._(/*BTDS*/ "Lead generation"),
-        lowercaseName: s._(/*BTDS*/ "lead generation"),
-        conversionUnit: s._(/*BTDS*/ "lead"),
-        conversionUnits: s._(/*BTDS*/ "leads"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
+        conversionUnit: s._(/*BTDS*/ ""),
+        conversionUnits: s._(/*BTDS*/ ""),
         descConvergence: o("AdsConvergenceObjectiveTooltipsStrings")
           .CONVERGENCE_LEAD_GENERATION_TOOLTIP,
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Collect lead information from {=m1} interested in your business.",
-            [
-              s._implicitParam(
-                "=m1",
-                d.jsx(r("AHGHelpTrayLink2.react"), {
-                  helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                  children: s._(/*BTDS*/ "people"),
-                }),
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._implicitParam(
+              "=m1",
+              d.jsx(r("AHGHelpTrayLink2.react"), {
+                helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
+                children: s._(/*BTDS*/ ""),
+              }),
+            ),
+          ]);
         },
         englishName: "Lead Generation",
         iconReskinV1: u("22387"),
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Drive more sales leads, such as email addresses, from {Meta Accounts} interested in your brand or business.",
-            [
-              s._param(
-                "Meta Accounts",
-                o("AdsTargetingPotentialReachConstant")
-                  .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param(
+              "Meta Accounts",
+              o("AdsTargetingPotentialReachConstant")
+                .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
+            ),
+          ]);
         },
         selectorTooltipForShortName: function () {
-          return s._(
-            /*BTDS*/ "Drive more sales leads, such as email addresses, from {Meta Accounts} interested in your brand or business.",
-            [
-              s._param(
-                "Meta Accounts",
-                o("AdsTargetingPotentialReachConstant")
-                  .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param(
+              "Meta Accounts",
+              o("AdsTargetingPotentialReachConstant")
+                .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
+            ),
+          ]);
         },
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Collect lead information from {=m1} interested in your business.",
-            [
-              s._implicitParam(
-                "=m1",
-                d.jsx(r("AHGHelpTrayLink2.react"), {
-                  helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                  children: s._(/*BTDS*/ "people"),
-                }),
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._implicitParam(
+              "=m1",
+              d.jsx(r("AHGHelpTrayLink2.react"), {
+                helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
+                children: s._(/*BTDS*/ ""),
+              }),
+            ),
+          ]);
         },
       },
       G = {
-        name: s._(/*BTDS*/ "Brand awareness"),
-        lowercaseName: s._(/*BTDS*/ "brand awareness"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Brand Awareness",
         iconReskinV1: u("22385"),
         descConvergence: o("AdsConvergenceObjectiveTooltipsStrings")
           .CONVERGENCE_BRAND_AWARENESS_TOOLTIP,
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Reach people more likely to pay attention to your ads and increase awareness for your brand.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Create ads to reach people more likely to pay attention to them and increase awareness for your brand.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Reach people more likely to pay attention to your ads and increase awareness for your brand.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipForShortName: function (t) {
           var e = t.AdsLearnMore;
-          return s._(
-            /*BTDS*/ "Increase awareness for your brand by reaching people who are more likely to be interested in it. {Learn more}",
-            [s._param("Learn more", d.jsx(e, { cmsID: p }))],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param("Learn more", d.jsx(e, { cmsID: p })),
+          ]);
         },
-        typeaheadSubtitle: s._(/*BTDS*/ "Enter a URL for a Page"),
+        typeaheadSubtitle: s._(/*BTDS*/ ""),
       },
       z = {
-        name: s._(/*BTDS*/ "Messages"),
-        lowercaseName: s._(/*BTDS*/ "messages"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Messages",
         descConvergence: o("AdsConvergenceObjectiveTooltipsStrings")
           .CONVERGENCE_MESSAGES_TOOLTIP,
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Get more {Meta Accounts} to have conversations with your business in Messenger to complete purchases, answer questions or offer support.",
-            [
-              s._param(
-                "Meta Accounts",
-                o("AdsTargetingPotentialReachConstant")
-                  .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param(
+              "Meta Accounts",
+              o("AdsTargetingPotentialReachConstant")
+                .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
+            ),
+          ]);
         },
         iconReskinV1: u("377142"),
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Get more {Meta Accounts} to send messages to your business in Messenger.",
-            [
-              s._param(
-                "Meta Accounts",
-                o("AdsTargetingPotentialReachConstant")
-                  .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param(
+              "Meta Accounts",
+              o("AdsTargetingPotentialReachConstant")
+                .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
+            ),
+          ]);
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Get more {Meta Accounts} to send messages to your business in Messenger.",
-            [
-              s._param(
-                "Meta Accounts",
-                o("AdsTargetingPotentialReachConstant")
-                  .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
-              ),
-            ],
-          );
+          return s._(/*BTDS*/ "", [
+            s._param(
+              "Meta Accounts",
+              o("AdsTargetingPotentialReachConstant")
+                .ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE,
+            ),
+          ]);
         },
       },
       j = babelHelpers.extends({}, z, {
         descConvergence: o("AdsConvergenceObjectiveTooltipsStrings")
           .CONVERGENCE_MESSAGES_TOOLTIP,
         descReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Get more people to have conversations with your business in Messenger, WhatsApp or Instagram Direct to complete purchases, answer questions or offer support.",
-          );
+          return s._(/*BTDS*/ "");
         },
         iconReskinV1: u("377142"),
         selectorTooltip: function () {
-          return s._(
-            /*BTDS*/ "Get more people to send messages to your business in Messenger, WhatsApp or Instagram Direct.",
-          );
+          return s._(/*BTDS*/ "");
         },
         selectorTooltipReskinV1: function () {
-          return s._(
-            /*BTDS*/ "Get more people to send messages to your business in Messenger, WhatsApp or Instagram Direct.",
-          );
+          return s._(/*BTDS*/ "");
         },
       }),
       K = babelHelpers.extends({}, z, {
@@ -876,56 +700,56 @@ __d(
         selectorTooltipReskinV1: v,
       }),
       Q = {
-        name: s._(/*BTDS*/ "No objective"),
-        lowercaseName: s._(/*BTDS*/ "no objective"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "No Objective",
         selectorTooltip: function () {
-          return s._(/*BTDS*/ "No objective will be selected");
+          return s._(/*BTDS*/ "");
         },
       },
       X = {
         name: o("AdsODAXObjectiveStrings").getObjectiveName(
           r("AdsAPIObjectives").OUTCOME_LEADS,
         ),
-        lowercaseName: s._(/*BTDS*/ "leads"),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Outcome Leads",
         selectorTooltip: function () {
-          return s._(/*BTDS*/ "Leads marketing goal");
+          return s._(/*BTDS*/ "");
         },
       },
       Y = {
         name: o("AdsODAXObjectiveStrings").getObjectiveName(
           r("AdsAPIObjectives").OUTCOME_ENGAGEMENT,
         ),
-        lowercaseName: s._(/*BTDS*/ "engagement"),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Outcome Engagement",
         selectorTooltip: function () {
-          return s._(/*BTDS*/ "Engagement marketing goal");
+          return s._(/*BTDS*/ "");
         },
       },
       J = {
         name: o("AdsODAXObjectiveStrings").getObjectiveName(
           r("AdsAPIObjectives").OUTCOME_SALES,
         ),
-        lowercaseName: s._(/*BTDS*/ "sales"),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Outcome Sales",
         selectorTooltip: function () {
-          return s._(/*BTDS*/ "Sales marketing goal");
+          return s._(/*BTDS*/ "");
         },
       },
       Z = {
         name: o("AdsODAXObjectiveStrings").getObjectiveName(
           r("AdsAPIObjectives").OUTCOME_AWARENESS,
         ),
-        lowercaseName: s._(/*BTDS*/ "awareness"),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Outcome Awareness",
         selectorTooltip: function () {
-          return s._(/*BTDS*/ "Awareness marketing goal");
+          return s._(/*BTDS*/ "");
         },
       },
       ee = {
-        name: s._(/*BTDS*/ "Mixed objectives"),
-        lowercaseName: s._(/*BTDS*/ "mixed objectives"),
+        name: s._(/*BTDS*/ ""),
+        lowercaseName: s._(/*BTDS*/ ""),
         englishName: "Mixed Objectives",
       },
       te = {

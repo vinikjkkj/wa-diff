@@ -26,6 +26,8 @@ __d(
     "AdsAdObjectsAccessorUtils",
     "adsAssetFeedSpecAdditionalDataAccessorsFactory",
     "adsAssetFeedSpecCallAdsConfigurationAccessorsFactory",
+    "adsAssetFeedSpecF2MDWebsiteEntryPointAccessorsFactory",
+    "adsAssetFeedSpecInstantBookConfigurationAccessorsFactory",
     "adsAssetFeedSpecLeadGenConfigurationAccessorsFactory",
     "adsAssetFeedSpecLeadGenMultiDestinationAccessorsFactory",
     "adsAssetFeedSpecPromotionalMetadataAccessorsFactory",
@@ -103,6 +105,15 @@ __d(
             },
             [].concat(t, ["descriptions"]),
             Object.values(r("AdsAPIAdAssetFeedDescriptionsFields")),
+          ),
+          f2_md_website_entry_point: r(
+            "adsAssetFeedSpecF2MDWebsiteEntryPointAccessorsFactory",
+          )(
+            function (t) {
+              var n;
+              return (n = e(t)) == null ? void 0 : n.f2_md_website_entry_point;
+            },
+            [].concat(t, ["f2_md_website_entry_point"]),
           ),
           groups: n.nonPrimitiveListFieldAccessorsFactory(
             function (t) {
@@ -269,6 +280,15 @@ __d(
               return (n = e(t)) == null ? void 0 : n.upcoming_event_metadata;
             },
             [].concat(t, ["upcoming_event_metadata"]),
+          ),
+          instant_book_configuration: r(
+            "adsAssetFeedSpecInstantBookConfigurationAccessorsFactory",
+          )(
+            function (t) {
+              var n;
+              return (n = e(t)) == null ? void 0 : n.instant_book_configuration;
+            },
+            [].concat(t, ["instant_book_configuration"]),
           ),
           lead_gen_configuration: r(
             "adsAssetFeedSpecLeadGenConfigurationAccessorsFactory",

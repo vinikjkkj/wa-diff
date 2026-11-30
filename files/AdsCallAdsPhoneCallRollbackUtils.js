@@ -1,56 +1,79 @@
 __d(
   "AdsCallAdsPhoneCallRollbackUtils",
-  ["AdsInterfacesLogger", "AdsPromotedObjectTypes", "qex"],
+  [
+    "AdsAPIObjectives",
+    "AdsInterfacesLogger",
+    "AdsPromotedObjectTypes",
+    "SharedSmartDefaultVariables",
+    "qex",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e) {
+    var e = "call_ads_current_advertiser";
+    function s(t) {
+      return t.some(function (t) {
+        var n = t.source;
+        return n === e;
+      });
+    }
+    function u(e) {
       return (
         e === void 0 && (e = !1),
         e ? r("qex")._("1958") === !0 : r("qex")._("1959") === !0
       );
     }
-    function s(t) {
-      return (
-        t === void 0 && (t = !1),
-        e(t)
-          ? {
-              conversion_location: r("AdsPromotedObjectTypes").PIXEL,
-              source: "sales_phone_call_rollback",
-            }
-          : null
-      );
+    function c() {
+      return u(!1)
+        ? {
+            conversion_location: r("AdsPromotedObjectTypes").PIXEL,
+            source: "sales_phone_call_rollback",
+          }
+        : null;
     }
-    function u(t) {
-      return (
-        t === void 0 && (t = !1),
-        e(t)
-          ? {
-              conversion_location: r("AdsPromotedObjectTypes").ON_AD,
-              source: "leads_phone_call_rollback",
-            }
-          : null
-      );
+    function d() {
+      return u(!1)
+        ? {
+            conversion_location: r("AdsPromotedObjectTypes").ON_AD,
+            source: "leads_phone_call_rollback",
+          }
+        : null;
     }
-    function c(t, n, o, a, i) {
-      var l,
-        s = e(!0);
+    function m(e, t, n, a, i) {
+      if (
+        t === r("AdsAPIObjectives").OUTCOME_SALES &&
+        o("SharedSmartDefaultVariables").getEligibleSalesPhoneCallRollback()
+      )
+        o("SharedSmartDefaultVariables").setEligibleSalesPhoneCallRollback(!1);
+      else if (
+        t === r("AdsAPIObjectives").OUTCOME_LEADS &&
+        o("SharedSmartDefaultVariables").getEligibleLeadsPhoneCallRollback()
+      )
+        o("SharedSmartDefaultVariables").setEligibleLeadsPhoneCallRollback(!1);
+      else return;
+      p(e, t, n, a, i);
+    }
+    function p(e, t, n, o, a) {
+      var i,
+        l = u(!0);
       r("AdsInterfacesLogger").log({
         eventName: "call_ads_redefault_preflight_exposure",
         data:
-          ((l = {}),
-          (l.ad_account_id = t.account_id),
-          (l.campaign_id = i),
-          (l.objective = n),
-          (l.optimization_goal = a),
-          (l.campaign_destination_type = o),
-          (l.source = s ? "test" : "control"),
-          l),
+          ((i = {}),
+          (i.ad_account_id = e.account_id),
+          (i.campaign_id = a),
+          (i.objective = t),
+          (i.optimization_goal = o),
+          (i.campaign_destination_type = n),
+          (i.source = l ? "test" : "control"),
+          i),
       });
     }
-    ((l.isInCallAdsPhoneCallReDefaultQE = e),
-      (l.maybeApplySalesPhoneCallRollback = s),
-      (l.maybeApplyLeadsPhoneCallRollback = u),
-      (l.logCallAdsReDefaultPreflightExposure = c));
+    ((l.CALL_ADS_CURRENT_ADVERTISER_SOURCE = e),
+      (l.isCurrentCallAdvertiser = s),
+      (l.isInCallAdsPhoneCallReDefaultQE = u),
+      (l.maybeApplySalesPhoneCallRollback = c),
+      (l.maybeApplyLeadsPhoneCallRollback = d),
+      (l.maybeLogCallAdsReDefaultExposure = m));
   },
   98,
 );

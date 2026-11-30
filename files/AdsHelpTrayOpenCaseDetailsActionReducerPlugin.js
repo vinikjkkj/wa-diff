@@ -1,29 +1,31 @@
 __d(
   "AdsHelpTrayOpenCaseDetailsActionReducerPlugin",
-  ["AdsHelpTrayNavigationHelper", "CSS"],
+  ["AdsHelpTrayNavigationHelper", "CSS", "ExecutionEnvironment"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = {
-        reduce: function (t, n) {
-          var e = t.navigationStack,
-            r = n.data,
-            a = r.callerID,
-            i = r.caseID;
+    var e,
+      s = {
+        reduce: function (n, a) {
+          var t = n.navigationStack,
+            i = a.data,
+            l = i.callerID,
+            s = i.caseID;
           return (
-            (e = []),
-            (e = o("AdsHelpTrayNavigationHelper").concatToNavigationStack(e, {
+            (t = []),
+            (t = o("AdsHelpTrayNavigationHelper").concatToNavigationStack(t, {
               contentType: "SUPPORT_CASE",
-              id: i,
-              callerID: a,
+              id: s,
+              callerID: l,
             })),
-            document.body &&
+            (e || (e = r("ExecutionEnvironment"))).canUseDOM &&
+              document.body &&
               o("CSS").conditionClass(document.body, "has-helptray", !0),
-            babelHelpers.extends({}, t, { isTrayOpen: !0, navigationStack: e })
+            babelHelpers.extends({}, n, { isTrayOpen: !0, navigationStack: t })
           );
         },
       },
-      s = e;
-    l.default = s;
+      u = s;
+    l.default = u;
   },
   98,
 );

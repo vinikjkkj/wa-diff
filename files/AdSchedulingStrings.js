@@ -5,113 +5,94 @@ __d(
     "use strict";
     var e,
       u = e || (e = o("react")),
-      c = s._(/*BTDS*/ "Start date"),
-      d = s._(/*BTDS*/ "End date");
+      c = s._(/*BTDS*/ ""),
+      d = s._(/*BTDS*/ "");
     function m(e) {
       return r("gkx")("13145")
         ? e
-          ? s._(
-              /*BTDS*/ "Choose to deliver your ad and marketing messages during a specific time period.",
-            )
-          : s._(
-              /*BTDS*/ "Choose to deliver your ad during a specific time period.",
-            )
-        : s._(/*BTDS*/ "Choose to run your ad during a specific time period.");
+          ? s._(/*BTDS*/ "")
+          : s._(/*BTDS*/ "")
+        : s._(/*BTDS*/ "");
     }
-    var p = s._(/*BTDS*/ "Set an end date"),
-      _ = s._(/*BTDS*/ "Remove schedule"),
-      f = s._(/*BTDS*/ "Running on campaign schedule"),
-      g = s._(/*BTDS*/ "Running on ad set schedule"),
-      h = s._(/*BTDS*/ "Ongoing");
+    var p = s._(/*BTDS*/ ""),
+      _ = s._(/*BTDS*/ ""),
+      f = s._(/*BTDS*/ ""),
+      g = s._(/*BTDS*/ ""),
+      h = s._(/*BTDS*/ "");
     function y(e, t, n, r) {
       if (t == null && e == null) return r ? g : f;
       var o = h,
         a = h;
       return (
         e != null &&
-          (o = s._(/*BTDS*/ "{start_date}", [
+          (o = s._(/*BTDS*/ "", [
             s._param("start_date", e == null ? void 0 : e.format("M j, Y")),
           ])),
         t != null &&
-          (a = s._(/*BTDS*/ "{end_date}", [
+          (a = s._(/*BTDS*/ "", [
             s._param("end_date", t == null ? void 0 : t.format("M j, Y")),
           ])),
         e == null &&
           t != null &&
-          (o = s._(/*BTDS*/ "{start_date}", [
+          (o = s._(/*BTDS*/ "", [
             s._param("start_date", n == null ? void 0 : n.format("M j, Y")),
           ])),
-        s._(/*BTDS*/ "{start_date} - {end_date}", [
-          s._param("start_date", o),
-          s._param("end_date", a),
-        ])
+        s._(/*BTDS*/ "", [s._param("start_date", o), s._param("end_date", a)])
       );
     }
     y.displayName = y.name + " [from " + i.id + "]";
-    var C = s._(/*BTDS*/ "Edit start date"),
-      b = s._(/*BTDS*/ "Edit end date"),
-      v = s._(
-        /*BTDS*/ "You cannot edit an ad's start time after it has started running.",
-      ),
-      S = s._(/*BTDS*/ "Ad set schedules don\u2019t match"),
-      R = s._(/*BTDS*/ "Turn off ad set budget sharing"),
-      L = s._(
-        /*BTDS*/ "Lifetime budgets cannot be shared across different schedules. Turn off ad set budget sharing or update the start and end to the same calendar day across all ad sets.",
-      ),
-      E = s._(
-        /*BTDS*/ "Lifetime budgets cannot be shared across different schedules. Match all other ad sets to this schedule or turn off budget sharing.",
-      ),
-      k = s._(/*BTDS*/ "Match this schedule"),
-      I = s._(/*BTDS*/ "Updated ad set schedules to match"),
-      T = s._(/*BTDS*/ "Unselected ad set budget sharing"),
-      D = s._(/*BTDS*/ "Your changes have been applied for all ad sets");
+    var C = s._(/*BTDS*/ ""),
+      b = s._(/*BTDS*/ ""),
+      v = s._(/*BTDS*/ ""),
+      S = s._(/*BTDS*/ ""),
+      R = s._(/*BTDS*/ ""),
+      L = s._(/*BTDS*/ ""),
+      E = s._(/*BTDS*/ ""),
+      k = s._(/*BTDS*/ ""),
+      I = s._(/*BTDS*/ ""),
+      T = s._(/*BTDS*/ ""),
+      D = s._(/*BTDS*/ "");
     function x(e, t) {
       return e
-        ? s._(
-            /*BTDS*/ "Changing the ad set schedule may also change the start and end dates of ads with individual schedules. {=m1}",
-            [
-              s._implicitParam(
-                "=m1",
-                u.jsx("div", {
-                  className: "x1xmf6yo",
-                  children: s._(/*BTDS*/ "{=m1}", [
-                    s._implicitParam(
-                      "=m1",
-                      u.jsx(r("GeoLink.react"), {
-                        onClick: t,
-                        children: s._(/*BTDS*/ "Undo"),
-                      }),
-                    ),
-                  ]),
-                }),
-              ),
-            ],
-          )
-        : s._(
-            /*BTDS*/ "Changing the campaign schedule may also change the start and end dates of ads with individual schedules. {=m1}",
-            [
-              s._implicitParam(
-                "=m1",
-                u.jsx("div", {
-                  className: "x1xmf6yo",
-                  children: s._(/*BTDS*/ "{=m1}", [
-                    s._implicitParam(
-                      "=m1",
-                      u.jsx(r("GeoLink.react"), {
-                        onClick: t,
-                        children: s._(/*BTDS*/ "Undo"),
-                      }),
-                    ),
-                  ]),
-                }),
-              ),
-            ],
-          );
+        ? s._(/*BTDS*/ "", [
+            s._implicitParam(
+              "=m1",
+              u.jsx("div", {
+                className: "x1xmf6yo",
+                children: s._(/*BTDS*/ "", [
+                  s._implicitParam(
+                    "=m1",
+                    u.jsx(r("GeoLink.react"), {
+                      onClick: t,
+                      children: s._(/*BTDS*/ ""),
+                    }),
+                  ),
+                ]),
+              }),
+            ),
+          ])
+        : s._(/*BTDS*/ "", [
+            s._implicitParam(
+              "=m1",
+              u.jsx("div", {
+                className: "x1xmf6yo",
+                children: s._(/*BTDS*/ "", [
+                  s._implicitParam(
+                    "=m1",
+                    u.jsx(r("GeoLink.react"), {
+                      onClick: t,
+                      children: s._(/*BTDS*/ ""),
+                    }),
+                  ),
+                ]),
+              }),
+            ),
+          ]);
     }
     x.displayName = x.name + " [from " + i.id + "]";
-    var $ = s._(/*BTDS*/ "Edit schedule for all selected ads");
+    var $ = s._(/*BTDS*/ "");
     function P(e, t) {
-      return s._(/*BTDS*/ "{=m0} {preview text}", [
+      return s._(/*BTDS*/ "", [
         s._param("preview text", t),
         s._implicitParam(
           "=m0",
@@ -130,69 +111,54 @@ __d(
           return e != null;
         })
         .map(function (e) {
-          return s._(/*BTDS*/ "{=m0}", [
+          return s._(/*BTDS*/ "", [
             s._implicitParam(
               "=m0",
               u.jsx("div", {
-                children: s._(/*BTDS*/ "{ad name}", [s._param("ad name", e)]),
+                children: s._(/*BTDS*/ "", [s._param("ad name", e)]),
               }),
             ),
           ]);
         });
     }
-    var M = s._(/*BTDS*/ "Show more schedules"),
-      w = s._(/*BTDS*/ "Ongoing"),
-      A = s._(/*BTDS*/ "End on"),
-      F = s._(/*BTDS*/ "Select end date");
+    var M = s._(/*BTDS*/ ""),
+      w = s._(/*BTDS*/ ""),
+      A = s._(/*BTDS*/ ""),
+      F = s._(/*BTDS*/ "");
     function O(e) {
-      return s._(
-        /*BTDS*/ "{start\/end date month day year} at {start\/end date time}",
-        [
-          s._param("start/end date month day year", e.format("l, M j, Y")),
-          s._param(
-            "start/end date time",
-            e == null ? void 0 : e.format("g:ia"),
-          ),
-        ],
-      );
+      return s._(/*BTDS*/ "", [
+        s._param("start/end date month day year", e.format("l, M j, Y")),
+        s._param("start/end date time", e == null ? void 0 : e.format("g:ia")),
+      ]);
     }
     O.displayName = O.name + " [from " + i.id + "]";
-    var B = s._(
-        /*BTDS*/ "You cannot choose a new start time within the next 15 minutes because it is too close to the current start time. Choose a time more than 15 minutes from now.",
-      ),
-      W = s._(
-        /*BTDS*/ "You cannot choose an end time within the next 15 minutes because it is too close to the current end time. Choose a time more than 15 minutes from now.",
-      );
+    var B = s._(/*BTDS*/ ""),
+      W = s._(/*BTDS*/ "");
     function q(e) {
-      return s._(
-        /*BTDS*/ "This start date is later than your end date. Choose a date on or before your end date of {end date}.",
-        [s._param("end date", e == null ? void 0 : e.format("M j, Y"))],
-      );
+      return s._(/*BTDS*/ "", [
+        s._param("end date", e == null ? void 0 : e.format("M j, Y")),
+      ]);
     }
     q.displayName = q.name + " [from " + i.id + "]";
     function U(e, t) {
       return e
-        ? s._(
-            /*BTDS*/ "This start date is outside of your ad set's schedule. Choose a date on or after your ad set's start date of {end date}.",
-            [s._param("end date", t == null ? void 0 : t.format("M j, Y"))],
-          )
-        : s._(
-            /*BTDS*/ "This start date is outside of your campaign's schedule. Choose a date on or after your campaign's start date of {end date}.",
-            [s._param("end date", t == null ? void 0 : t.format("M j, Y"))],
-          );
+        ? s._(/*BTDS*/ "", [
+            s._param("end date", t == null ? void 0 : t.format("M j, Y")),
+          ])
+        : s._(/*BTDS*/ "", [
+            s._param("end date", t == null ? void 0 : t.format("M j, Y")),
+          ]);
     }
     function V(e, t) {
       return e
-        ? s._(
-            /*BTDS*/ "This end date is outside of your ad set's schedule. Choose a date on or before your ad set's end date of {end date}.",
-            [s._param("end date", t == null ? void 0 : t.format("M j, Y"))],
-          )
-        : s._(
-            /*BTDS*/ "This end date is outside of your campaign's schedule. Choose a date on or before your campaign's end date of {end date}.",
-            [s._param("end date", t == null ? void 0 : t.format("M j, Y"))],
-          );
+        ? s._(/*BTDS*/ "", [
+            s._param("end date", t == null ? void 0 : t.format("M j, Y")),
+          ])
+        : s._(/*BTDS*/ "", [
+            s._param("end date", t == null ? void 0 : t.format("M j, Y")),
+          ]);
     }
-    var H = s._(/*BTDS*/ "Your ad schedule must be 30 minutes or longer.");
+    var H = s._(/*BTDS*/ "");
     ((l.START_DATE_LABEL = c),
       (l.END_DATE_LABEL = d),
       (l.getAdsScheduleFieldDescription = m),

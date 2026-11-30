@@ -1,9 +1,12 @@
 __d(
   "AdsAMLPVDefaultStoreUtils",
   [
+    "AdCampaignDestination",
     "AdsAPIObjectives",
+    "AdsAPIOptimizationGoals",
     "AdsPromotedObjectTypes",
     "AdsSmartDefaultStore",
+    "ClickToMessageDestinationTypes",
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
@@ -24,14 +27,7 @@ __d(
     function s(t, n) {
       return e(t, n) != null;
     }
-    function u(t, n) {
-      var o;
-      return t == null
-        ? !1
-        : ((o = e(t, n)) == null ? void 0 : o.conversion_location) ===
-            r("AdsPromotedObjectTypes").WEBSITE;
-    }
-    function c(e, t, n, o, a) {
+    function u(e, t, n, o, a) {
       return (
         t === r("AdsAPIObjectives").OUTCOME_SALES &&
         e != null &&
@@ -40,15 +36,44 @@ __d(
         a(!1)
       );
     }
-    function d(e) {
+    function c(e) {
       return e !== r("AdsPromotedObjectTypes").MOBILE_APP
         ? !1
         : !r("justknobx")._("5753");
     }
+    function d(e) {
+      return (
+        e != null &&
+        o("ClickToMessageDestinationTypes").MESSAGING_APP_DESTINATION_TYPES.has(
+          e,
+        )
+      );
+    }
+    function m(e) {
+      return e.isNewCampaign === !0 &&
+        e.wasLPVDefaultApplied &&
+        e.isLPVDefaultEligible &&
+        e.objective === r("AdsAPIObjectives").OUTCOME_SALES &&
+        d(e.destinationType) &&
+        e.optimizationGoal === r("AdsAPIOptimizationGoals").LANDING_PAGE_VIEWS
+        ? r("AdsAPIOptimizationGoals").CONVERSATIONS
+        : null;
+    }
+    function p(e) {
+      return (
+        e.isLPVDefaultEligible &&
+        e.isNewCampaign !== !0 &&
+        (e.destinationType == null ||
+          e.destinationType === r("AdCampaignDestination").UNDEFINED) &&
+        e.optimizationGoal === r("AdsAPIOptimizationGoals").CONVERSATIONS
+      );
+    }
     ((l.hasAMDefaultSourceForAccount = s),
-      (l.isAMDefaultConversionLocationWebsite = u),
-      (l.isAMLPVDefaultEligible = c),
-      (l.isLPVDefaultBlockedForApp = d));
+      (l.isAMLPVDefaultEligible = u),
+      (l.isLPVDefaultBlockedForApp = c),
+      (l.isLPVDefaultBlockedForMessagingDestination = d),
+      (l.getLPVDefaultCorrectionForMessagingDestination = m),
+      (l.shouldWaitForPublishedMessagingDestination = p));
   },
   98,
 );

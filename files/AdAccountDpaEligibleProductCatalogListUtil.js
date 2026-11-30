@@ -60,9 +60,7 @@ __d(
         q,
         U,
         V,
-        H,
-        G,
-        z = o("relay-runtime").readInlineData(
+        H = o("relay-runtime").readInlineData(
           e !== void 0
             ? e
             : (e = n(
@@ -75,17 +73,17 @@ __d(
           business: o("TypeCoercionUtils").coerceNonMaybeValue(
             {
               id: o("TypeCoercionUtils").coerceEmptyStringToUndefined(
-                (a = z.business) == null ? void 0 : a.id,
+                (a = H.business) == null ? void 0 : a.id,
               ),
               name: o("TypeCoercionUtils").coerceEmptyStringToUndefined(
-                (l = z.business) == null ? void 0 : l.name,
+                (l = H.business) == null ? void 0 : l.name,
               ),
             },
             "business",
             i.id,
           ),
           capabilities: r("catalogConvertKeyValuePairsToMap")(
-            z.capabilities_with_state
+            H.capabilities_with_state
               .map(function (e) {
                 var t = e.capability,
                   n = e.state,
@@ -98,108 +96,92 @@ __d(
           capability_features: o(
             "TypeCoercionUtils",
           ).coerceEmptyArrayToUndefined(
-            z.capability_features.map(function (e) {
+            H.capability_features.map(function (e) {
               return r("getJSEnumSafe")(r("ItemCapabilityFeature"), e);
             }),
           ),
           catalog_issues_for_da:
             (s =
-              (u = z.catalog_issues_for_da) == null
+              (u = H.catalog_issues_for_da) == null
                 ? void 0
                 : u.map(function (e) {
                     return { type: e.type };
                   })) != null
               ? s
               : [],
-          catalog_item_type: z.catalog_item_type,
+          catalog_item_type: H.catalog_item_type,
           catalog_segment_filter:
-            (c = z.catalog_segment_filter) != null ? c : void 0,
+            (c = H.catalog_segment_filter) != null ? c : void 0,
           catalog_segment_type: o("TypeCoercionUtils").coerceNonMaybeValue(
-            r("getJSEnumSafe")(r("CatalogSegmentType"), z.catalog_segment_type),
+            r("getJSEnumSafe")(r("CatalogSegmentType"), H.catalog_segment_type),
             "catalog.catalog_segment_type",
             i.id,
           ),
           catalog_to_ad_account_relationship: o(
             "TypeCoercionUtils",
           ).coerceNonMaybeValue(
-            (d = z.catalog_to_ad_account_relationship) == null
+            (d = H.catalog_to_ad_account_relationship) == null
               ? void 0
               : d.toLowerCase(),
             "catalog.catalog_to_ad_account_relationship",
             i.id,
           ),
-          commerce_merchant_settings: z.commerce_merchant_settings
+          commerce_merchant_settings: H.commerce_merchant_settings
             ? o("TypeCoercionUtils").coerceNonMaybeValue(
                 {
                   application_id: o(
                     "TypeCoercionUtils",
                   ).coerceEmptyStringToUndefined(
-                    (m = z.commerce_merchant_settings) == null ||
+                    (m = H.commerce_merchant_settings) == null ||
                       (m = m.application) == null
                       ? void 0
                       : m.id,
                   ),
                   id: o("TypeCoercionUtils").coerceNonMaybeValue(
-                    (p = z.commerce_merchant_settings) == null ? void 0 : p.id,
+                    (p = H.commerce_merchant_settings) == null ? void 0 : p.id,
                     "catalog.commerce_merchant_settings.id",
                     i.id,
                   ),
-                  merchant_page: o("TypeCoercionUtils").coerceObjectToUndefined(
-                    {
-                      id: o("TypeCoercionUtils").coerceEmptyStringToUndefined(
-                        (_ = z.commerce_merchant_settings) == null ||
-                          (_ = _.merchant_page) == null
-                          ? void 0
-                          : _.id,
-                      ),
-                      name: o("TypeCoercionUtils").coerceEmptyStringToUndefined(
-                        (f = z.commerce_merchant_settings) == null ||
-                          (f = f.merchant_page) == null
-                          ? void 0
-                          : f.name,
-                      ),
-                    },
-                  ),
                   merchant_status: o("TypeCoercionUtils").coerceNonMaybeValue(
-                    (g = z.commerce_merchant_settings) == null
+                    (_ = H.commerce_merchant_settings) == null
                       ? void 0
-                      : g.merchant_status,
+                      : _.merchant_status,
                     "catalog.commerce_merchant_settings.merchant_status",
                     i.id,
                   ),
                   offsite_iab_checkout_enabled_countries:
-                    (h =
-                      (y = z.commerce_merchant_settings) == null
+                    (f =
+                      (g = H.commerce_merchant_settings) == null
                         ? void 0
-                        : y.offsite_iab_checkout_enabled_countries) != null
-                      ? h
+                        : g.offsite_iab_checkout_enabled_countries) != null
+                      ? f
                       : [],
                   onsite_checkout_enabled_countries:
-                    (C =
-                      (b = z.commerce_merchant_settings) == null
+                    (h =
+                      (y = H.commerce_merchant_settings) == null
                         ? void 0
-                        : b.onsite_checkout_enabled_countries) != null
-                      ? C
+                        : y.onsite_checkout_enabled_countries) != null
+                      ? h
                       : [],
                   onsite_checkout_enabled_for_shops_ads_supported_countries:
-                    (v =
-                      (S = z.commerce_merchant_settings) == null
+                    (C =
+                      (b = H.commerce_merchant_settings) == null
                         ? void 0
-                        : S.onsite_checkout_enabled_for_shops_ads_supported_countries) !=
+                        : b.onsite_checkout_enabled_for_shops_ads_supported_countries) !=
                     null
-                      ? v
+                      ? C
                       : !1,
                   payment_provider:
-                    ((R = z.commerce_merchant_settings) == null
+                    ((v = H.commerce_merchant_settings) == null
                       ? void 0
-                      : R.payment_provider) != null
+                      : v.payment_provider) != null
                       ? o("TypeCoercionUtils").coerceNonMaybeValue(
                           Object.keys(r("CommercePaymentProviders")).find(
                             function (e) {
                               var t;
                               return (
                                 r("CommercePaymentProviders")[e] ===
-                                ((t = z.commerce_merchant_settings) == null
+                                ((t = H.commerce_merchant_settings) == null
                                   ? void 0
                                   : t.payment_provider)
                               );
@@ -212,9 +194,9 @@ __d(
                   shop_ads_capabilities: o(
                     "TypeCoercionUtils",
                   ).coerceEmptyArrayToUndefined(
-                    (L = z.commerce_merchant_settings) == null
+                    (S = H.commerce_merchant_settings) == null
                       ? void 0
-                      : L.shop_ads_capabilities.map(function (e) {
+                      : S.shop_ads_capabilities.map(function (e) {
                           return r("getJSEnumKeySafe")(
                             r("ShopAds_Capability"),
                             e,
@@ -229,111 +211,111 @@ __d(
           cpas_ad_account_relationship: o(
             "TypeCoercionUtils",
           ).coerceNonMaybeValue(
-            (E = z.cpas_ad_account_relationship) == null
+            (R = H.cpas_ad_account_relationship) == null
               ? void 0
-              : E.toLowerCase(),
+              : R.toLowerCase(),
             "catalog.cpas_ad_account_relationship",
             i.id,
           ),
-          creation_source: z.original_creation_source
+          creation_source: H.original_creation_source
             ? o("CatalogOriginalCreationSourceUtils.facebook").toJSEnum(
-                z.original_creation_source,
+                H.original_creation_source,
               )
             : void 0,
           da_pe_spend_28d: o("TypeCoercionUtils").coerceOptionalValue(
-            z.da_pe_spend_28d,
+            H.da_pe_spend_28d,
           ),
           da_spend_28d: o("TypeCoercionUtils").coerceOptionalValue(
-            z.da_spend_28d,
+            H.da_spend_28d,
           ),
           external_event_sources: o(
             "TypeCoercionUtils",
           ).coerceObjectToUndefined({
             summary: {
               total_count: o("TypeCoercionUtils").coerceNumbertoZeroOrNumber(
-                (k = z.connected_external_event_sources) == null
+                (L = H.connected_external_event_sources) == null
                   ? void 0
-                  : k.count,
+                  : L.count,
               ),
             },
           }),
           feed_count:
-            (I = (T = z.feeds) == null ? void 0 : T.count) != null ? I : 0,
+            (E = (k = H.feeds) == null ? void 0 : k.count) != null ? E : 0,
           has_external_event_source_associated_skip_privacy:
-            (D = z.has_connected_event_sources) != null ? D : !1,
-          has_issues: (x = z.has_issues_for_da) != null ? x : !1,
+            (I = H.has_connected_event_sources) != null ? I : !1,
+          has_issues: (T = H.has_issues_for_da) != null ? T : !1,
           id: o("TypeCoercionUtils").coerceNonMaybeValue(
-            z.id,
+            H.id,
             "catalog.id",
             i.id,
           ),
           last_used_in_ad: o("TypeCoercionUtils").coerceOptionalValue(
-            z.last_used_in_ad,
+            H.last_used_in_ad,
           ),
           latest_impression_time: void 0,
           locations_page: void 0,
-          name: o("TypeCoercionUtils").coerceEmptyStringToUndefined(z.name),
+          name: o("TypeCoercionUtils").coerceEmptyStringToUndefined(H.name),
           page: o("TypeCoercionUtils").coerceObjectToUndefined({
             id: o("TypeCoercionUtils").coerceEmptyStringToUndefined(
-              ($ = z.page) == null ? void 0 : $.id,
+              (D = H.page) == null ? void 0 : D.id,
             ),
             link: o("TypeCoercionUtils").coerceEmptyStringToUndefined(
-              (P = z.page) == null ? void 0 : P.link,
+              (x = H.page) == null ? void 0 : x.link,
             ),
             name: o("TypeCoercionUtils").coerceEmptyStringToUndefined(
-              (N = z.page) == null ? void 0 : N.name,
+              ($ = H.page) == null ? void 0 : $.name,
             ),
           }),
           parent_catalog_id: o(
             "TypeCoercionUtils",
           ).coerceEmptyStringToUndefined(
-            (M = z.parent_catalog) == null ? void 0 : M.id,
+            (P = H.parent_catalog) == null ? void 0 : P.id,
           ),
           product_count: void 0,
           smart_pixel_settings: void 0,
           source_app: o("TypeCoercionUtils").coerceObjectToUndefined({
             id: o("TypeCoercionUtils").coerceEmptyStringToUndefined(
-              z.source_app_id,
+              H.source_app_id,
             ),
           }),
-          store_catalog_settings: z.store_catalog_settings
+          store_catalog_settings: H.store_catalog_settings
             ? {
                 id: o("TypeCoercionUtils").coerceNonMaybeValue(
-                  (w = z.store_catalog_settings) == null ? void 0 : w.id,
+                  (N = H.store_catalog_settings) == null ? void 0 : N.id,
                   "catalog.store_catalog_settings.id",
                   i.id,
                 ),
                 page:
-                  (A = z.store_catalog_settings) != null && A.page
+                  (M = H.store_catalog_settings) != null && M.page
                     ? {
                         id: o("TypeCoercionUtils").coerceNonMaybeValue(
-                          (F = z.store_catalog_settings) == null ||
-                            (F = F.page) == null
+                          (w = H.store_catalog_settings) == null ||
+                            (w = w.page) == null
                             ? void 0
-                            : F.id,
+                            : w.id,
                           "catalog.store_catalog_settings.page.id",
                           i.id,
                         ),
                         name: o(
                           "TypeCoercionUtils",
                         ).coerceEmptyStringToUndefined(
-                          (O = z.store_catalog_settings) == null ||
-                            (O = O.page) == null
+                          (A = H.store_catalog_settings) == null ||
+                            (A = A.page) == null
                             ? void 0
-                            : O.name,
+                            : A.name,
                         ),
                       }
                     : null,
               }
             : null,
           suggested_conversion_event:
-            (B = z.suggested_conversion_event) != null ? B : void 0,
+            (F = H.suggested_conversion_event) != null ? F : void 0,
           user_tasks: o("TypeCoercionUtils").coerceObjectToUndefined({
             data: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-              (W =
-                (q = z.user_tasks) == null
+              (O =
+                (B = H.user_tasks) == null
                   ? void 0
-                  : q.data.map(function (e) {
+                  : B.data.map(function (e) {
                       var t, n, r, a;
                       return {
                         business: {
@@ -357,30 +339,30 @@ __d(
                             : [],
                       };
                     })) != null
-                ? W
+                ? O
                 : [],
             ),
           }),
-          vertical: z.vertical,
+          vertical: H.vertical,
           website_onboarding_settings: o(
             "TypeCoercionUtils",
           ).coerceObjectToUndefined({
             quality_band:
-              (U = z.website_onboarding_settings) != null && U.quality_band
+              (W = H.website_onboarding_settings) != null && W.quality_band
                 ? r("getJSEnumSafe")(
                     r("ProductCatalogWebsiteOnboardingQualityBand"),
-                    (V = z.website_onboarding_settings) == null
+                    (q = H.website_onboarding_settings) == null
                       ? void 0
-                      : V.quality_band,
+                      : q.quality_band,
                   )
                 : void 0,
             status:
-              (H = z.website_onboarding_settings) != null && H.state
+              (U = H.website_onboarding_settings) != null && U.state
                 ? r("getJSEnumSafe")(
                     r("ProductCatalogWebsiteOnboardingStatus"),
-                    (G = z.website_onboarding_settings) == null
+                    (V = H.website_onboarding_settings) == null
                       ? void 0
-                      : G.state,
+                      : V.state,
                   )
                 : void 0,
           }),
@@ -388,7 +370,7 @@ __d(
         catalogSegmentUseCases: o(
           "TypeCoercionUtils",
         ).coerceEmptyArrayToUndefined(
-          z.catalog_segment_use_cases.map(function (e) {
+          H.catalog_segment_use_cases.map(function (e) {
             return r("getJSEnumSafe")(r("CatalogSegmentUseCase"), e);
           }),
         ),

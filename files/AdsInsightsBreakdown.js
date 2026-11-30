@@ -32,6 +32,7 @@ __d(
       DESCRIPTION_ASSET: "description_asset",
       DESCRIPTION_ASSET_VALUE: "description_asset_value",
       EXISTING_POST_ID: "existing_post_id",
+      F2MD_LANDING_DESTINATION: "f2md_landing_destination",
       FIDELITY_TYPE: "fidelity_type",
       FLEXIBLE_FORMAT_ASSET_TYPE: "flexible_format_asset_type",
       GEN_AI_ASSET_TYPE: "gen_ai_asset_type",
@@ -63,6 +64,7 @@ __d(
       MEDIA_CREATOR: "media_creator",
       MEDIA_DESTINATION_URL: "media_destination_url",
       MEDIA_FORMAT: "media_format",
+      MEDIA_ID: "media_id",
       MEDIA_ORIGIN_URL: "media_origin_url",
       MEDIA_TEXT_CONTENT: "media_text_content",
       MEDIA_TYPE: "media_type",
@@ -91,6 +93,7 @@ __d(
       REGION_ID: "region_id",
       RTA_UGC_TOPIC: "rta_ugc_topic",
       RULE_ASSET_VALUE: "rule_asset_value",
+      SIGNAL_SOURCE: "signal_source",
       SKAN_CAMPAIGN_ID: "skan_campaign_id",
       SKAN_CONVERSION_ID: "skan_conversion_id",
       SKAN_VERSION: "skan_version",
@@ -114,7 +117,10 @@ __d(
       DMA_CODE: "dma_code",
       FREQUENCY_VALUE: "frequency_value",
       OVERLAP_SEGMENT: "overlap_segment",
+      PURCHASED_BRAND: "purchased_brand",
+      PURCHASED_CATEGORY: "purchased_category",
       PLACEMENT_PATH: "placement_path",
+      CREATIVE_FORMAT_CLASSIFICATION: "creative_format_classification",
       HOURLY_STATS_AGGREGATED_BY_ADVERTISER_TIME_ZONE:
         "hourly_stats_aggregated_by_advertiser_time_zone",
       HOURLY_STATS_AGGREGATED_BY_AUDIENCE_TIME_ZONE:
@@ -142,6 +148,7 @@ __d(
       RULE_ASSET: "rule_asset",
       MARKETING_MESSAGES_BTN_NAME: "marketing_messages_btn_name",
       CREATIVE_FINGERPRINT_DETAILS: "creative_fingerprint_details",
+      CREATIVE_MEDIA_TYPE_BREAKDOWN: "creative_media_type_breakdown",
       IMPRESSION_VIEW_TIME_ADVERTISER_HOUR_V2:
         "impression_view_time_advertiser_hour_v2",
     });

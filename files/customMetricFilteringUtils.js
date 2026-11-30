@@ -24,7 +24,9 @@ __d(
     function d(e) {
       var t = e.split(":");
       return (
-        t.length === 2 && t[0] === "custom_derived_metrics" && !isNaN(t[1])
+        t.length === 2 &&
+        t[0] === "custom_derived_metrics" &&
+        !isNaN(Number(t[1]))
       );
     }
     function m(e, t) {
@@ -40,15 +42,12 @@ __d(
           n = "Ad";
           break;
       }
-      return s._(
-        /*BTDS*/ "{combination of user generated metric name and ad object level}",
-        [
-          s._param(
-            "combination of user generated metric name and ad object level",
-            t + " (" + n + ")",
-          ),
-        ],
-      );
+      return s._(/*BTDS*/ "", [
+        s._param(
+          "combination of user generated metric name and ad object level",
+          t + " (" + n + ")",
+        ),
+      ]);
     }
     ((l.adObjectLevelToApiField = e),
       (l.supportedLevelsForCustomMetricsFiltering = u),

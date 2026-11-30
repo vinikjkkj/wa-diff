@@ -5,7 +5,6 @@ __d(
     "AdsAdgroupCombinedListStore",
     "AdsAdgroupCombinedStore",
     "AdsAdgroupDraftFragmentStore",
-    "AdsAdgroupLiveStoreFieldGranularProxy",
     "AdsCampaignCombinedListStore",
     "AdsCampaignCombinedStore",
     "AdsCampaignDraftFragmentStore",
@@ -13,6 +12,7 @@ __d(
     "AdsDMLQueryHandler_DerivedDataBase",
     "AdsPECampaignGroupLiveTableStore",
     "AdsPECampaignLiveTableStore",
+    "L1LiveReverseInteropStore",
     "adsMgmtCampaignGroupSelectedIdsSelector",
   ],
   function (t, n, r, o, a, i, l) {
@@ -31,10 +31,10 @@ __d(
           ).storeByAllIdsLoader(r("AdsAdgroupCombinedStore"))),
           (t.L1AdgroupLiveAll = o(
             "AdsDMLQueryHandler_DerivedDataBase",
-          ).storeByAllIdsLoader(r("AdsAdgroupLiveStoreFieldGranularProxy"))),
+          ).storeByAllIdsLoader(r("L1LiveReverseInteropStore"))),
           (t.L1AdgroupLive = o(
             "AdsDMLQueryHandler_DerivedDataBase",
-          ).storeByIdLoader(r("AdsAdgroupLiveStoreFieldGranularProxy"))),
+          ).storeByIdLoader(r("L1LiveReverseInteropStore"))),
           (t.L1AdgroupDraftFragmentIsNew = o(
             "AdsDMLQueryHandler_DerivedDataBase",
           ).loader(

@@ -154,14 +154,13 @@ __d(
           } catch (e) {
             return (
               o("WALogger")
-                .ERROR(
+                .WARN(
                   c ||
                     (c = babelHelpers.taggedTemplateLiteralLoose([
                       "[sw] Range check failed",
                     ])),
                 )
-                .catching(r("getErrorSafe")(e))
-                .sendLogs("sw-range-check-failed"),
+                .catching(r("getErrorSafe")(e)),
               new Response("Range check failed", { status: 500 })
             );
           }

@@ -11,7 +11,7 @@ __d(
         ),
       );
     }
-    var d = u._(/*BTDS*/ "View issues on Instagram");
+    var d = u._(/*BTDS*/ "");
     function m(e) {
       return e != null && Number(e) === 2207070 && r("gkx")("25352");
     }

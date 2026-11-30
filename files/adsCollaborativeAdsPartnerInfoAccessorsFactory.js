@@ -8,6 +8,7 @@ __d(
         {},
         o("AdsAdObjectsAccessorUtils").baseFieldAccessorFactory(e, t),
         {
+          get: e,
           merchant_partner_business_id: o(
             "AdsAdObjectsAccessorUtils",
           ).basicFieldAccessorFactory(e, t, "merchant_partner_business_id"),

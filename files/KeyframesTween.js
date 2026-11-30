@@ -1,33 +1,15 @@
 __d(
   "KeyframesTween",
   ["invariant", "CubicBezier", "KeyframesPathUtils", "KeyframesSchema"],
-  function (t, n, r, o, a, i, l) {
+  function (t, n, r, o, a, i, l, s) {
     "use strict";
-    var e,
-      s = n("KeyframesPathUtils").interpolateCubic,
-      u = n("KeyframesPathUtils").interpolateLinear,
-      c = n("KeyframesPathUtils").interpolateQuad,
-      d = (e = n("KeyframesSchema")).Color,
-      m = e.ColorAnimation,
-      p = e.ColorArray,
-      _ = e.ColorArrayAnimation,
-      f = e.Command,
-      g = e.CommandType,
-      h = e.Path,
-      y = e.PathAnimation,
-      C = e.Point,
-      b = e.PointAnimation,
-      v = e.ScalarAnimation,
-      S = e.ScalarArray,
-      R = e.ScalarArrayAnimation,
-      L = e.TweenType;
-    function E(e) {
+    function e(e) {
       return e;
     }
-    function k(e) {
+    function u(e) {
       return { x: e.x(), y: e.y() };
     }
-    function I(e) {
+    function c(e) {
       return {
         red: e.red(),
         green: e.green(),
@@ -35,106 +17,106 @@ __d(
         alpha: e.alpha(),
       };
     }
-    function T(e) {
+    function d(e) {
       for (var t = e.valuesLength(), n = [], r = 0; r < t; r++)
         n.push(e.values(r));
       return n;
     }
-    function D(e) {
+    function m(e) {
       for (var t = e.colorsLength(), n = [], r = 0; r < t; r++)
-        n.push(I(e.colors(r)));
+        n.push(c(e.colors(r)));
       return n;
     }
-    function x(e) {
+    function p(e) {
       var t = e.control1(),
         n = e.control2();
       return {
         type: e.type(),
-        point: k(e.point()),
-        control1: t ? k(t) : null,
-        control2: n ? k(n) : null,
+        point: u(e.point()),
+        control1: t ? u(t) : null,
+        control2: n ? u(n) : null,
       };
     }
-    function $(e) {
+    function _(e) {
       for (var t = [], n = 0; n < e.commandsLength(); n++)
-        t.push(x(e.commands(n)));
+        t.push(p(e.commands(n)));
       return t;
     }
-    function P(e, t) {
+    function f(e, t) {
       return e >= t.keyframes(t.keyframesLength() - 1)
         ? 1
         : e < t.keyframes(0)
           ? -1
           : 0;
     }
-    function N(e, t) {
-      if (P(e, t) !== 0) return null;
+    function g(e, t) {
+      if (f(e, t) !== 0) return null;
       for (var n = 0, r = t.keyframesLength() - 1; n + 1 < r; ) {
         var o = Math.floor((r - n) / 2 + n);
         t.keyframes(o) < e ? (n = o) : (r = o);
       }
       return n;
     }
-    function M(e, t, r) {
-      var o = t.tweens(r),
-        a = o.type();
-      if (a === L.Hold) return 0;
-      var i = (e - t.keyframes(r)) / (t.keyframes(r + 1) - t.keyframes(r));
-      switch (a) {
-        case L.Linear:
-          return i;
-        case L.Bezier:
+    function h(e, t, n) {
+      var a = t.tweens(n),
+        i = a.type();
+      if (i === o("KeyframesSchema").TweenType.Hold) return 0;
+      var l = (e - t.keyframes(n)) / (t.keyframes(n + 1) - t.keyframes(n));
+      switch (i) {
+        case o("KeyframesSchema").TweenType.Linear:
+          return l;
+        case o("KeyframesSchema").TweenType.Bezier:
         default:
-          return new (n("CubicBezier"))(
-            [o.control1().x(), o.control1().y()],
-            [o.control2().x(), o.control2().y()],
-          ).solve(i);
+          return new (r("CubicBezier"))(
+            [a.control1().x(), a.control1().y()],
+            [a.control2().x(), a.control2().y()],
+          ).solve(l);
       }
     }
-    var w = function (t, n, r) {
+    var y = function (t, n, r) {
         return t * (r - n) + n;
       },
-      A = function (t, n, r) {
+      C = function (t, n, r) {
         for (var e = n.valuesLength(), o = [], a = 0; a < e; a++)
-          o.push(w(t, n.values(a), r.values(a)));
+          o.push(y(t, n.values(a), r.values(a)));
         return o;
       },
-      F = function (t, n, r) {
-        return { x: w(t, n.x(), r.x()), y: w(t, n.y(), r.y()) };
+      b = function (t, n, r) {
+        return { x: y(t, n.x(), r.x()), y: y(t, n.y(), r.y()) };
       },
-      O = function (t, n, r) {
-        return n && r ? F(t, n, r) : null;
+      v = function (t, n, r) {
+        return n && r ? b(t, n, r) : null;
       },
-      B = function (t, n, r) {
+      S = function (t, n, r) {
         return {
-          red: w(t, n.red(), r.red()),
-          green: w(t, n.green(), r.green()),
-          blue: w(t, n.blue(), r.blue()),
-          alpha: w(t, n.alpha(), r.alpha()),
+          red: y(t, n.red(), r.red()),
+          green: y(t, n.green(), r.green()),
+          blue: y(t, n.blue(), r.blue()),
+          alpha: y(t, n.alpha(), r.alpha()),
         };
       },
-      W = function (t, n, r) {
+      R = function (t, n, r) {
         for (var e = n.colorsLength(), o = [], a = 0; a < e; a++)
-          o.push(B(t, n.colors(a), r.colors(a)));
+          o.push(S(t, n.colors(a), r.colors(a)));
         return o;
       },
-      q = function (t, n, r) {
+      L = function (t, n, r) {
         for (var e = [], o = 0; o < n.commandsLength(); o++) {
           var a = n.commands(o),
             i = r.commands(o);
           e.push({
             type: a.type(),
-            point: F(t, a.point(), i.point()),
-            control1: O(t, a.control1(), i.control1()),
-            control2: O(t, a.control2(), i.control2()),
+            point: b(t, a.point(), i.point()),
+            control1: v(t, a.control1(), i.control1()),
+            control2: v(t, a.control2(), i.control2()),
           });
         }
         return e;
       };
-    function U(e, t, n, r) {
-      var o = N(n, r);
-      o != null || l(0, 2829);
-      var a = M(n, r, o);
+    function E(e, t, n, r) {
+      var o = g(n, r);
+      o != null || s(0, 2829);
+      var a = h(n, r, o);
       switch (a) {
         case 0:
           return t(r.values(o));
@@ -144,15 +126,15 @@ __d(
           return e(a, r.values(o), r.values(o + 1));
       }
     }
-    var V = U.bind(null, w, E),
-      H = U.bind(null, A, T),
-      G = U.bind(null, F, k),
-      z = U.bind(null, B, I),
-      j = U.bind(null, W, D),
-      K = U.bind(null, q, $);
-    function Q(e, t, n, r) {
+    var k = E.bind(null, y, e),
+      I = E.bind(null, C, d),
+      T = E.bind(null, b, u),
+      D = E.bind(null, S, c),
+      x = E.bind(null, R, m),
+      $ = E.bind(null, L, _);
+    function P(e, t, n, r) {
       if (t.keyframesLength())
-        switch (P(e, t)) {
+        switch (f(e, t)) {
           case -1:
             return r(t.values(0));
           case 1:
@@ -162,88 +144,106 @@ __d(
         }
       return r(t.value());
     }
-    var X = function (t, n) {
-        return Q(t, n, V, E);
+    var N = function (n, r) {
+        return P(n, r, k, e);
       },
-      Y = function (t, n) {
-        return Q(t, n, H, T);
+      M = function (t, n) {
+        return P(t, n, I, d);
       },
-      J = function (t, n) {
-        return Q(t, n, G, k);
+      w = function (t, n) {
+        return P(t, n, T, u);
       },
-      Z = function (t, n) {
-        return Q(t, n, z, I);
+      A = function (t, n) {
+        return P(t, n, D, c);
       },
-      ee = function (t, n) {
-        return Q(t, n, j, D);
+      F = function (t, n) {
+        return P(t, n, x, m);
       },
-      te = function (t, n) {
-        return Q(t, n, K, $);
+      O = function (t, n) {
+        return P(t, n, $, _);
       };
-    function ne(e, t, n) {
-      return { x: u(e, t.x, n.x), y: u(e, t.y, n.y) };
-    }
-    function re(e, t, n, r) {
-      var o = e * e,
-        a = 1 - e,
-        i = a * a;
+    function B(e, t, n) {
       return {
-        x: c(e, o, a, i, t.x, r.x, n.x),
-        y: c(e, o, a, i, t.y, r.y, n.y),
+        x: o("KeyframesPathUtils").interpolateLinear(e, t.x, n.x),
+        y: o("KeyframesPathUtils").interpolateLinear(e, t.y, n.y),
       };
     }
-    function oe(e, t, n, r, o) {
+    function W(e, t, n, r) {
       var a = e * e,
         i = 1 - e,
         l = i * i;
       return {
-        x: s(e, a, i, l, t.x, r.x, o.x, n.x),
-        y: s(e, a, i, l, t.y, r.y, o.y, n.y),
+        x: o("KeyframesPathUtils").interpolateQuad(e, a, i, l, t.x, r.x, n.x),
+        y: o("KeyframesPathUtils").interpolateQuad(e, a, i, l, t.y, r.y, n.y),
       };
     }
-    function ae(e, t, n) {
-      var r = M(e, t, n),
-        o = t.value(),
-        a = k(o.commands(n).point()),
-        i = x(o.commands(n + 1));
-      switch (i.type) {
-        case g.LineTo:
-          return ne(r, a, i.point);
-        case g.QuadTo:
-          return (i.control1 || l(0, 2830), re(r, a, i.point, i.control1));
-        case g.CubicTo:
+    function q(e, t, n, r, a) {
+      var i = e * e,
+        l = 1 - e,
+        s = l * l;
+      return {
+        x: o("KeyframesPathUtils").interpolateCubic(
+          e,
+          i,
+          l,
+          s,
+          t.x,
+          r.x,
+          a.x,
+          n.x,
+        ),
+        y: o("KeyframesPathUtils").interpolateCubic(
+          e,
+          i,
+          l,
+          s,
+          t.y,
+          r.y,
+          a.y,
+          n.y,
+        ),
+      };
+    }
+    function U(e, t, n) {
+      var r = h(e, t, n),
+        a = t.value(),
+        i = u(a.commands(n).point()),
+        l = p(a.commands(n + 1));
+      switch (l.type) {
+        case o("KeyframesSchema").CommandType.LineTo:
+          return B(r, i, l.point);
+        case o("KeyframesSchema").CommandType.QuadTo:
+          return (l.control1 || s(0, 2830), W(r, i, l.point, l.control1));
+        case o("KeyframesSchema").CommandType.CubicTo:
           return (
-            (i.control1 && i.control2) || l(0, 2831),
-            oe(r, a, i.point, i.control1, i.control2)
+            (l.control1 && l.control2) || s(0, 2831),
+            q(r, i, l.point, l.control1, l.control2)
           );
         default: {
-          var s = new Error("Unrecognized segment type " + i.type);
-          throw (s.stack, s);
+          var c = new Error("Unrecognized segment type " + l.type);
+          throw (c.stack, c);
         }
       }
     }
-    function ie(e, t) {
-      switch (P(e, t)) {
+    function V(e, t) {
+      switch (f(e, t)) {
         case -1:
-          return k(t.value().commands(0).point());
+          return u(t.value().commands(0).point());
         case 1:
           var n = t.value();
-          return k(n.commands(n.commandsLength() - 1).point());
+          return u(n.commands(n.commandsLength() - 1).point());
         default:
-          var r = N(e, t);
-          return (r != null || l(0, 2832), ae(e, t, r));
+          var r = g(e, t);
+          return (r != null || s(0, 2832), U(e, t, r));
       }
     }
-    var le = {
-      maybeTweenPoint2: J,
-      maybeTweenColor: Z,
-      maybeTweenColorArray: ee,
-      maybeTweenScalar: X,
-      maybeTweenScalarArray: Y,
-      maybeTweenPath: te,
-      tweenPointOnPath: ie,
-    };
-    a.exports = le;
+    ((l.maybeTweenPoint2 = w),
+      (l.maybeTweenColor = A),
+      (l.maybeTweenColorArray = F),
+      (l.maybeTweenScalar = N),
+      (l.maybeTweenScalarArray = M),
+      (l.maybeTweenPath = O),
+      (l.tweenPointOnPath = V));
   },
-  null,
+  98,
 );

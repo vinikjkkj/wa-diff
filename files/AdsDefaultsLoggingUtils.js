@@ -4,6 +4,7 @@ __d(
     "AdsAPICampaignGroupRecordUtils",
     "AdsAPICampaignRecordUtils",
     "AdsAPIObjectives",
+    "AdsAdgroupSpecUtils",
     "AdsAdvantageAudienceUtils",
     "AdsExperimentsBudgetUtils",
     "AdsInterfacesLogger",
@@ -118,11 +119,11 @@ __d(
             (c.new_value = f),
             (c.rf_budget_value = r("adsCampaignConvertUSDBudgetToCurrency")(
               e.account.currency,
-              parseInt(f, 10),
+              parseInt(String(f), 10),
             )),
             (c.old_value = g),
             (c.is_enabled = d),
-            (c.is_campaign_group_budget = d && parseInt(f, 10) <= 2500),
+            (c.is_campaign_group_budget = d && parseInt(String(f), 10) <= 2500),
             (c.source = s),
             (c.optimization_goal = p),
             (c.creative_object_type = m),
@@ -368,59 +369,88 @@ __d(
           .mustfix("Unexpected error");
       }
     }
-    function v(e, t, n, o, a, i, l, s, u) {
+    function v(e, t, n, a, i, l, s, u, c) {
       try {
-        var c,
-          d,
+        var d,
           m,
           p,
           _,
-          f =
-            (c =
-              (d =
-                (m = e.creative) == null ||
-                (m = m.object_story_spec) == null ||
-                (m = m.link_data) == null ||
-                (m = m.call_to_action) == null
+          f,
+          g,
+          h,
+          y,
+          C,
+          b,
+          v,
+          S =
+            (d =
+              (m =
+                (p =
+                  (_ = o("AdsAdgroupSpecUtils").getCallToActionType(e)) != null
+                    ? _
+                    : (f = e.creative) == null ||
+                        (f = f.object_story_spec) == null ||
+                        (f = f.link_data) == null ||
+                        (f = f.call_to_action) == null
+                      ? void 0
+                      : f.type) != null
+                  ? p
+                  : (g = e.creative) == null ||
+                      (g = g.object_story_spec) == null ||
+                      (g = g.video_data) == null ||
+                      (g = g.call_to_action) == null
+                    ? void 0
+                    : g.type) != null
+                ? m
+                : (h = e.creative) == null ||
+                    (h = h.asset_feed_spec) == null ||
+                    (h = h.call_to_action_types) == null
                   ? void 0
-                  : m.type) != null
-                ? d
-                : (p = e.creative) == null ||
-                    (p = p.asset_feed_spec) == null ||
-                    (p = p.call_to_action_types) == null
-                  ? void 0
-                  : p[0]) != null
-              ? c
+                  : h[0]) != null
+              ? d
               : null;
         r("AdsInterfacesLogger").log({
           eventName: "ads_sabr_cta_defaulting",
           data:
-            ((_ = {}),
-            (_.adgroup_id = t),
-            (_.campaign_id = n),
-            (_.campaign_group_id = o),
-            (_.objective = a),
-            (_.optimization_goal = i),
-            (_.creative_object_type = l),
-            (_.campaign_destination_type = s),
-            (_.message =
+            ((v = {}),
+            (v.adgroup_id = t),
+            (v.campaign_id = n),
+            (v.campaign_group_id = a),
+            (v.objective = i),
+            (v.optimization_goal = l),
+            (v.creative_object_type = s),
+            (v.campaign_destination_type = u),
+            (v.page_id = (y = c.modelPageID) != null ? y : null),
+            (v.message =
               "model_predicted_cta=" +
-              u.modelPredictedCTA +
-              ("|is_cta_eligible=" + String(u.isCTAEligible)) +
-              ("|applied_cta=" + String(f)) +
+              String(c.modelPredictedCTA) +
+              ("|is_cta_eligible=" + String(c.isCTAEligible)) +
+              ("|applied_cta=" + String(S)) +
               ("|suggested_ctas=" +
-                u.suggestions
+                c.suggestions
                   .map(function (e) {
                     return e.ctaType;
                   })
                   .join(",")) +
               ("|suggested_cta_scores=" +
-                u.suggestions
+                c.suggestions
                   .map(function (e) {
                     return e.score.toFixed(4);
                   })
-                  .join(","))),
-            _),
+                  .join(",")) +
+              ("|pre_model_cta=" + String(c.preModelCTA)) +
+              ("|pre_model_cta_origin=" + c.preModelCTAOrigin) +
+              ("|ad_page_id=" +
+                String(
+                  (C =
+                    (b = e.creative) == null ||
+                    (b = b.object_story_spec) == null
+                      ? void 0
+                      : b.page_id) != null
+                    ? C
+                    : null,
+                ))),
+            v),
         });
       } catch (e) {
         r("FBLogger")("ads_sabr_cta_defaulting_logging")

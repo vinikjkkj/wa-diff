@@ -146,7 +146,8 @@ __d(
       return Array.from(m.keys());
     }
     var P = {
-        init: M,
+        init: A,
+        isInitialized: w,
         setTriggerContext: k,
         getValue: I,
         getListValue: T,
@@ -154,7 +155,7 @@ __d(
         getKeys: x,
         getListKeys: $,
         APP_CONTEXT_KEYS: u,
-        __getTimeFromTimeRange: w,
+        __getTimeFromTimeRange: F,
         __setters: {
           setStaticValue: S,
           setStaticListValue: R,
@@ -162,15 +163,19 @@ __d(
           setDynamicListValue: E,
         },
       },
-      N = P;
-    function M() {
+      N = P,
+      M = !1;
+    function w() {
+      return M;
+    }
+    function A() {
       var e, t, n, a;
       function l(e, t) {
         var n = o("AdsObjectTypeUtils").toObjectLevel(e);
         if (n) {
           var a = r("AdsObjectLevelToFragmentStore").get(n);
           return t.filter(function (e) {
-            return !a.isNew(e);
+            return !(a != null && a.isNew(e));
           });
         }
         return t;
@@ -238,13 +243,13 @@ __d(
           t(
             [(n = r("adsPETimeRangeSelector"))],
             function (t) {
-              return w(t, "since");
+              return F(t, "since");
             },
             { name: i.id },
           ),
           function (e) {
             var t = e.timeRange;
-            return w(t, "since");
+            return F(t, "since");
           },
         ),
         L(
@@ -252,13 +257,13 @@ __d(
           t(
             [n],
             function (t) {
-              return w(t, "until");
+              return F(t, "until");
             },
             { name: i.id },
           ),
           function (e) {
             var t = e.timeRange;
-            return w(t, "until");
+            return F(t, "until");
           },
         ),
         L(
@@ -426,13 +431,14 @@ __d(
             c,
             { name: i.id },
           ),
-        ));
+        ),
+        (M = !0));
       function c(e) {
         var t = I("AD_ACCOUNT_ID");
         return t != null ? e(t.toString()).toArray() : [];
       }
     }
-    function w(e, t) {
+    function F(e, t) {
       if ((e == null ? void 0 : e.interval) == null) return null;
       var n = o("AdsInsightsTimeRangeUtil").intervalToAPIParams(e.interval);
       return n == null ? void 0 : n[t];

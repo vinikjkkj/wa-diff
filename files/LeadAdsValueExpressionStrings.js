@@ -5,21 +5,17 @@ __d(
     "use strict";
     var e,
       u = e || (e = o("react")),
-      c = s._(/*BTDS*/ "Conversion value rules"),
-      d = s._(
-        /*BTDS*/ "Adjust conversion value for different conversion destinations to indicate how much they are worth to your business. You may pay more for the conversions you value more. You may also see fewer overall conversions as we aim to get you the conversions that matter most.",
-      ),
-      m = s._(
-        /*BTDS*/ "Adjust the value of conversions from different locations based on how much they are worth to your business. This will be used to guide delivery.",
-      ),
-      p = s._(/*BTDS*/ "Increase"),
-      _ = s._(/*BTDS*/ "Decrease");
+      c = s._(/*BTDS*/ ""),
+      d = s._(/*BTDS*/ ""),
+      m = s._(/*BTDS*/ ""),
+      p = s._(/*BTDS*/ ""),
+      _ = s._(/*BTDS*/ "");
     function f(e) {
       switch (e) {
         case r("AdCampaignDestination").WEBSITE:
-          return s._(/*BTDS*/ "Website conversions");
+          return s._(/*BTDS*/ "");
         case r("AdCampaignDestination").PHONE_CALL:
-          return s._(/*BTDS*/ "Call conversions");
+          return s._(/*BTDS*/ "");
         default: {
           var t = new Error("Unsupported destination type");
           throw (t.stack, t);
@@ -27,33 +23,26 @@ __d(
       }
     }
     var g = function () {
-        return s._(
-          /*BTDS*/ "Conversions from different locations are worth the same",
-        );
+        return s._(/*BTDS*/ "");
       },
       h = function () {
-        return s._(
-          /*BTDS*/ "Conversions from different locations are worth differently",
-        );
+        return s._(/*BTDS*/ "");
       },
       y = function () {
-        return s._(
-          /*BTDS*/ "Value adjustments need to be between 20\u0025 and 1,000\u0025 for {=m2} and between 20\u0025 and 90\u0025 for {=m5}.",
-          [
-            s._implicitParam(
-              "=m2",
-              u.jsx("strong", { children: s._(/*BTDS*/ "increase") }),
-            ),
-            s._implicitParam(
-              "=m5",
-              u.jsx("strong", { children: s._(/*BTDS*/ "decrease") }),
-            ),
-          ],
-        );
+        return s._(/*BTDS*/ "", [
+          s._implicitParam(
+            "=m2",
+            u.jsx("strong", { children: s._(/*BTDS*/ "") }),
+          ),
+          s._implicitParam(
+            "=m5",
+            u.jsx("strong", { children: s._(/*BTDS*/ "") }),
+          ),
+        ]);
       },
-      C = s._(/*BTDS*/ "The minimum value is 20\u0025."),
-      b = s._(/*BTDS*/ "The maximum value is 1,000\u0025."),
-      v = s._(/*BTDS*/ "The maximum value is 90\u0025.");
+      C = s._(/*BTDS*/ ""),
+      b = s._(/*BTDS*/ ""),
+      v = s._(/*BTDS*/ "");
     ((l.VALUE_EXPRESSION_VALUE_RULES_TITLE = c),
       (l.VALUE_EXPRESSION_VALUE_RULES_HEADER_TOOLTIP = d),
       (l.VALUE_EXPRESSION_HEADER_DESCRIPTION = m),

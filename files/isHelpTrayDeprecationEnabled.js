@@ -1,10 +1,22 @@
 __d(
   "isHelpTrayDeprecationEnabled",
-  ["MAIBASurfacesUtils", "isHelpTrayDeprecationEligible", "qex"],
+  [
+    "BSHHelpTrayDeprecationUserStatus",
+    "MAIBASurfacesUtils",
+    "getHelpTrayDeprecationExperimentScope",
+    "isHelpTrayDeprecationEligible",
+    "qex",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
-      return e ? r("qex")._("2283") === !0 : r("qex")._("2386") === !0;
+      return r("BSHHelpTrayDeprecationUserStatus").is_hiva
+        ? e
+          ? r("qex")._("2761") === !0
+          : r("qex")._("2819") === !0
+        : e
+          ? r("qex")._("2820") === !0
+          : r("qex")._("3152") === !0;
     }
     function s(e) {
       return e ? r("qex")._("74") === !0 : r("qex")._("357") === !0;
@@ -15,12 +27,10 @@ __d(
     function c(t) {
       if ((t === void 0 && (t = !0), !r("isHelpTrayDeprecationEligible")()))
         return !1;
-      var n = o("MAIBASurfacesUtils").getCurrentAutoLoggingTool();
-      return n != null && o("MAIBASurfacesUtils").ADS_MANAGER_SURFACES.has(n)
-        ? s(t)
-        : n === "MBS"
-          ? u(t)
-          : e(t);
+      var n = r("getHelpTrayDeprecationExperimentScope")(
+        o("MAIBASurfacesUtils").getCurrentAutoLoggingTool(),
+      );
+      return n === "AMD" ? s(t) : n === "MBS" ? u(t) : n === "BSH" ? e(t) : !1;
     }
     l.default = c;
   },

@@ -3,8 +3,10 @@ __d(
   [],
   function (t, n, r, o, a, i) {
     var e = Object.freeze({
+      ADVERTISER_UPLOADED_VARIANT: "advertiser_uploaded_variant",
       ANIMATION: "animation",
       CATALOG_PRODUCTS: "catalog_products",
+      CLUSTERED_VARIANT: "clustered_variant",
       DCO: "dco",
       FORMAT_TRANSFORMATION: "format_transformation",
       GEN_AI: "gen_ai",

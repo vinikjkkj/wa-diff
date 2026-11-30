@@ -134,7 +134,7 @@ __d(
       return ((l[u] = !0), l);
     }
     function d(e) {
-      return !!(e && m(e.constructor));
+      return !!(e != null && typeof e == "object" && m(e.constructor));
     }
     function m(e) {
       return !!(e && e[u]);

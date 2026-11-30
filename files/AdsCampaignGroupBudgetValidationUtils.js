@@ -28,75 +28,62 @@ __d(
         bid: new (e = r("AdsError"))(
           2016046,
           u._(function (e, t) {
-            return e._(
-              /*BTDS*/ "All ad sets within this campaign must be using the same type of bidding. Automatic bid may cause spend to shift completely to these ad sets.",
-            );
+            return e._(/*BTDS*/ "");
           }, {}),
           {
             level: e.Level.WARN,
             title: (d = r("errorSummary"))._(function (e) {
-              return e._(/*BTDS*/ "Inconsistent Bid Types");
+              return e._(/*BTDS*/ "");
             }),
           },
         ),
         campaignGroupBudget: new e(
           1885650,
           u._(function (e, t) {
-            return e._(
-              /*BTDS*/ "Your budget must be at least {minimum_budget}. This minimum amount is required to account for any spending that occurs while your budget is updated, which may take up to 15 minutes.",
-              [e._param("minimum_budget", t.minimum_budget)],
-            );
+            return e._(/*BTDS*/ "", [
+              e._param("minimum_budget", t.minimum_budget),
+            ]);
           }, {}),
           {
             level: e.Level.WARN,
             title: d._(function (e) {
-              return e._(/*BTDS*/ "Budget Too Low");
+              return e._(/*BTDS*/ "");
             }),
           },
         ),
         optimizationGoal: new e(
           2016047,
           u._(function (e, t) {
-            return e._(
-              /*BTDS*/ "You are optimizing for different events between your ad sets. For best results, we recommend using manual bid to specify how much you value each event. Using Automatic bidding may cause spend to shift unexpectedly.",
-            );
+            return e._(/*BTDS*/ "");
           }, {}),
           {
             level: e.Level.NOTIFY,
             title: d._(function (e) {
-              return e._(/*BTDS*/ "Inconsistent Optimization Goals");
+              return e._(/*BTDS*/ "");
             }),
           },
         ),
         minSpend: new e(
           2016055,
           u._(function (e, t) {
-            return e._(
-              /*BTDS*/ "The ad set minimum spend limit is larger than the campaign budget. Adjust either the campaign budget or the minimum spend limit.",
-            );
+            return e._(/*BTDS*/ "");
           }, {}),
           {
             level: e.Level.RECOMMEND,
             title: d._(function (e) {
-              return e._(
-                /*BTDS*/ "Minimum Spend Limit Larger Than Campaign Budget",
-              );
+              return e._(/*BTDS*/ "");
             }),
           },
         ),
         spendCapConflict: new e(
           1885665,
           u._(function (e, t) {
-            return e._(
-              /*BTDS*/ "Your daily minimum spend limit is too high. It must be less than or equal to 90\u0025 of your campaign spending limit.",
-            );
+            return e._(/*BTDS*/ "");
           }, {}),
           {
             level: e.Level.WARN,
             title: d._(function (e) {
-              return e._(
-                /*BTDS*/ "Campaign maximum spend limit conflicting with minimum spend limit",
-              );
+              return e._(/*BTDS*/ "");
             }),
             cta: r("AdsErrorsCTAStrings").EDIT_SPEND_LIMIT,
             path: m,
@@ -105,54 +92,42 @@ __d(
         maxMinSpendLimitCoexisting: new e(
           2446299,
           u._(function (e, t) {
-            return e._(
-              /*BTDS*/ "Using minimum and maximum spend limits together limits how your budget can be distributed. It may lead to a higher cost per action, lower return on ad spend or underdelivery.",
-            );
+            return e._(/*BTDS*/ "");
           }, {}),
           {
             level: e.Level.RECOMMEND,
             title: d._(function (e) {
-              return e._(
-                /*BTDS*/ "Applying Multiple Spend Limits May Affect Performance",
-              );
+              return e._(/*BTDS*/ "");
             }),
             helpCenterID: "2325095000852187",
-            cta: c._(/*BTDS*/ "Learn more"),
+            cta: c._(/*BTDS*/ ""),
             path: m,
           },
         ),
         maxSpendLimitAndBudgetConflict: new e(
           2446317,
           u._(function (e, t) {
-            return e._(
-              /*BTDS*/ "Your ad sets' combined maximum spend limit is lower than your campaign budget. To spend your entire budget, raise your maximum limits.",
-            );
+            return e._(/*BTDS*/ "");
           }, {}),
           {
             level: e.Level.RECOMMEND,
             title: d._(function (e) {
-              return e._(
-                /*BTDS*/ "Campaign Budget Is Higher Than Maximum Spend Limit",
-              );
+              return e._(/*BTDS*/ "");
             }),
             helpCenterID: "2325095000852187",
-            cta: c._(/*BTDS*/ "Learn more"),
+            cta: c._(/*BTDS*/ ""),
             path: m,
           },
         ),
         minSpendLimitAndCampaignBudgetConflict: new e(
           1885648,
           u._(function (e, t) {
-            return e._(
-              /*BTDS*/ "Your ad sets' combined minimum spend is higher than your campaign budget. Please lower your minimum limits or increase your budget.",
-            );
+            return e._(/*BTDS*/ "");
           }, {}),
           {
             level: e.Level.WARN,
             title: d._(function (e) {
-              return e._(
-                /*BTDS*/ "Minimum Spend Limit Is Higher Than Campaign Budget",
-              );
+              return e._(/*BTDS*/ "");
             }),
             path: f,
           },
@@ -160,9 +135,7 @@ __d(
         campaignGroupSpendCapLowerThanBudgetError: new e(
           3858640,
           u._(function (e, t) {
-            return e._(
-              /*BTDS*/ "Your campaign's spending limit is lower than its daily budget. This means some of your budget won't be spent.",
-            );
+            return e._(/*BTDS*/ "");
           }, {}),
           {},
         ),
@@ -246,49 +219,62 @@ __d(
     function M(e) {
       return x(e, v);
     }
-    function w(e, t, n, a) {
-      var i = a.reduce(function (r, a) {
-          var i = o("AdsBudgetValidationUtils").getMinimumBudgetByBudgetType(
-              n.buying_type,
-              o("AdsODAXUtils").maybeTranslateObjective(
-                n.objective,
-                o("AdsAPICampaignRecordUtils").getPromotedObjectType(
-                  n.objective,
-                  a,
-                ),
-                a.optimization_goal,
-              ),
+    function w(e, t, n, r) {
+      return A(e, t, n, r).minBudget;
+    }
+    function A(e, t, n, a) {
+      var i = 0,
+        l = 0,
+        s = !1,
+        u = !1;
+      for (var c of a) {
+        var d,
+          m = o("AdsBudgetValidationUtils").getMinimumBudgetByBudgetType(
+            n.buying_type,
+            o("AdsODAXUtils").maybeTranslateObjective(
               n.objective,
-              e,
-              a,
-              t,
-              !0,
-              !1,
-              null,
-              a,
+              o("AdsAPICampaignRecordUtils").getPromotedObjectType(
+                n.objective,
+                c,
+              ),
+              c.optimization_goal,
             ),
-            l = i.minBudget,
-            s = i.shouldMaybeExposeQE;
-          return r + l;
-        }, 0),
-        l = a.reduce(function (e, n) {
-          return (
-            e +
-            (r("adsCampaignIsCampaignActive")(n)
-              ? o("AdsBudgetValidationUtils").getCampaignOccupiedSpend(n, t)
-              : 0)
+            n.objective,
+            e,
+            c,
+            t,
+            !0,
+            !1,
+            null,
+            c,
           );
-        }, 0);
+        ((i += m.minBudget),
+          (l += (d = m.minBudgetExperimental) != null ? d : m.minBudget),
+          m.minBudgetExperimental != null && (s = !0),
+          (u = u || m.shouldMaybeExposeQE));
+      }
+      var p = a.reduce(function (e, n) {
+        return (
+          e +
+          (r("adsCampaignIsCampaignActive")(n)
+            ? o("AdsBudgetValidationUtils").getCampaignOccupiedSpend(n, t)
+            : 0)
+        );
+      }, 0);
       return (
         t === "lifetime" &&
-          (l = Math.max(
-            l,
+          (p = Math.max(
+            p,
             (+n.lifetime_spent || 0) +
               r("AdsCampaignBudgetConstants.experimental")
                 .TODAY_YESTERDAY_SPEND_COEF *
                 ((+n.today_spent || 0) + (+n.yesterday_spent || 0)),
           )),
-        Math.max(i, l)
+        {
+          minBudget: Math.max(i, p),
+          minBudgetExperimental: s ? l : null,
+          shouldMaybeExposeQE: u,
+        }
       );
     }
     ((l.CAMPAIGN_SPEND_LIMIT_PATH = m),
@@ -311,6 +297,7 @@ __d(
       (l.filterMaxMinSpendCapSetupErrors = N),
       (l.filterMaxSpendCapErrors = M),
       (l.getMinRequiredBudget = w),
+      (l.getMinRequiredBudgetData = A),
       (l.getCampaignGroupBudget = r("adsGetCampaignGroupBudget")));
   },
   226,

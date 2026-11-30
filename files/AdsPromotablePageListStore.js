@@ -20,8 +20,13 @@ __d(
           var n;
           return (
             (n =
-              t.call(this, new (r("AdsPromotablePageListStoreSource"))(), e) ||
-              this),
+              t.call(this, new (r("AdsPromotablePageListStoreSource"))(), e, {
+                nameDataUpdatedDispatch: function (t) {
+                  return function (n, r) {
+                    t(n, r);
+                  };
+                },
+              }) || this),
             (n.$AdsPromotablePageListStore$p_2 = r("adsCreateStoreSelector")(
               [n],
               function () {

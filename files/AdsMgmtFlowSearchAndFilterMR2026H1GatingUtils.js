@@ -1,14 +1,6 @@
 __d(
   "AdsMgmtFlowSearchAndFilterMR2026H1GatingUtils",
-  [
-    "$InternalEnum",
-    "AMUsabilityHBTCatchAllUtils",
-    "ARXUsabilityHoldoutUtils",
-    "AdsAIUtils",
-    "gkx",
-    "justknobx",
-    "qex",
-  ],
+  ["$InternalEnum", "ARXUsabilityHoldoutUtils", "AdsAIUtils", "gkx", "qex"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = n("$InternalEnum").Mirrored([
@@ -18,86 +10,49 @@ __d(
     ]);
     function s() {
       var t;
-      if (c()) return e.MOVE_AND_FILTER_DRAFTS;
       if (!o("ARXUsabilityHoldoutUtils").shouldAccountSeeFlow11_2Pretests())
         return o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout()
           ? e.MOVE_AND_FILTER_DRAFTS
           : e.CONTROL;
-      var n = (t = r("qex")._("2253")) != null ? t : "MOVE_AND_FILTER_DRAFTS";
-      return n === "MOVE_AND_FILTER_DRAFTS"
-        ? e.MOVE_AND_FILTER_DRAFTS
-        : n === "MOVE_DRAFTS"
-          ? e.MOVE_DRAFTS
-          : e.CONTROL;
+      var n = (t = r("qex")._("5110")) != null ? t : !0;
+      return n ? e.MOVE_AND_FILTER_DRAFTS : e.CONTROL;
     }
     function u() {
       var t;
-      if (c()) return e.MOVE_AND_FILTER_DRAFTS;
       if (!o("ARXUsabilityHoldoutUtils").shouldAccountSeeFlow11_2Pretests())
         return o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout()
           ? e.MOVE_AND_FILTER_DRAFTS
           : e.CONTROL;
-      var n = (t = r("qex")._("2367")) != null ? t : "MOVE_AND_FILTER_DRAFTS";
-      return n === "MOVE_AND_FILTER_DRAFTS"
-        ? e.MOVE_AND_FILTER_DRAFTS
-        : n === "MOVE_DRAFTS"
-          ? e.MOVE_DRAFTS
-          : e.CONTROL;
+      var n = (t = r("qex")._("5111")) != null ? t : !0;
+      return n ? e.MOVE_AND_FILTER_DRAFTS : e.CONTROL;
     }
     function c() {
-      return r("gkx")("9700");
+      return r("gkx")("15591");
     }
     function d() {
-      return r("gkx")("15591");
+      var e;
+      return p()
+        ? !0
+        : o("ARXUsabilityHoldoutUtils").shouldAccountSeeFlow11_2Pretests()
+          ? (e = r("qex")._("5110")) != null
+            ? e
+            : !0
+          : !!o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout();
     }
     function m() {
       var e;
-      return _()
+      return p()
         ? !0
         : o("ARXUsabilityHoldoutUtils").shouldAccountSeeFlow11_2Pretests()
-          ? (e = r("qex")._("3582")) != null
+          ? (e = r("qex")._("5111")) != null
             ? e
             : !0
           : !!o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout();
     }
     function p() {
-      var e;
-      return _()
-        ? !0
-        : o("ARXUsabilityHoldoutUtils").shouldAccountSeeFlow11_2Pretests()
-          ? (e = r("qex")._("3629")) != null
-            ? e
-            : !0
-          : !!o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout();
-    }
-    function _() {
       return r("gkx")("13852");
     }
-    function f() {
-      var e;
-      return r("gkx")("6116") ||
-        (!o(
-          "ARXUsabilityHoldoutUtils",
-        ).isAccountIn2026H1UsabilityHBTHoldout() &&
-          o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout())
-        ? !0
-        : (e = r("qex")._("3114")) != null
-          ? e
-          : !0;
-    }
-    function g() {
-      var e;
-      return r("gkx")("6116") ||
-        (!o(
-          "ARXUsabilityHoldoutUtils",
-        ).isAccountIn2026H1UsabilityHBTHoldout() &&
-          o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout())
-        ? !0
-        : (e = r("qex")._("3155")) != null
-          ? e
-          : !0;
-    }
-    function h(e) {
+    function _(e) {
       return (
         e === void 0 && (e = !0),
         o("AdsAIUtils").getIsAdsAIBetaM2AvailableOnCurrentSurface(
@@ -106,32 +61,15 @@ __d(
         )
       );
     }
-    function y() {
-      return h()
-        ? o(
-            "ARXUsabilityHoldoutUtils",
-          ).isAccountIn2026H1UsabilityHBTHoldout() && !r("justknobx")._("4260")
-          ? (M(),
-            o(
-              "AMUsabilityHBTCatchAllUtils",
-            ).isAccountInUsabilityH1HBTCatchAllTest())
-          : !0
-        : !1;
+    function f() {
+      return _();
     }
-    function C() {
-      return h(!1)
-        ? o(
-            "ARXUsabilityHoldoutUtils",
-          ).isAccountIn2026H1UsabilityHBTHoldout() && !r("justknobx")._("4260")
-          ? o(
-              "AMUsabilityHBTCatchAllUtils",
-            ).isAccountInUsabilityH1HBTCatchAllTestWithoutExposure()
-          : !0
-        : !1;
+    function g() {
+      return _(!1);
     }
-    function b() {
+    function h() {
       var e;
-      return I()
+      return S()
         ? !0
         : o("ARXUsabilityHoldoutUtils").shouldAccountSeeFlow11_2Pretests()
           ? (e = r("qex")._("1236")) != null
@@ -139,9 +77,9 @@ __d(
             : !0
           : !!o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout();
     }
-    function v() {
+    function y() {
       var e;
-      return I()
+      return S()
         ? !0
         : o("ARXUsabilityHoldoutUtils").shouldAccountSeeFlow11_2Pretests()
           ? (e = r("qex")._("358")) != null
@@ -149,131 +87,70 @@ __d(
             : !0
           : !!o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout();
     }
-    function S() {
+    function C() {
+      return !0;
+    }
+    function b() {
       var e;
-      return I()
-        ? !0
-        : o(
-              "ARXUsabilityHoldoutUtils",
-            ).isAccountIn2026H1UsabilityHBTHoldout() &&
-            !r("justknobx")._("2016")
-          ? (R(),
-            o(
-              "AMUsabilityHBTCatchAllUtils",
-            ).isAccountInUsabilityH1HBTCatchAllTest())
-          : o("ARXUsabilityHoldoutUtils").isAccountIn2026H1UsabilityHBTHoldout()
-            ? !1
-            : (e = r("qex")._("2676")) != null
-              ? e
-              : !1;
-    }
-    function R() {
-      r("gkx")("3132");
-    }
-    function L() {
-      return k() ||
-        o("ARXUsabilityHoldoutUtils").shouldAccountSeeFlow11_2Pretests()
-        ? !0
+      return o("ARXUsabilityHoldoutUtils").shouldAccountSeeFlow11_2Pretests()
+        ? (e = r("qex")._("5110")) != null
+          ? e
+          : !0
         : !!o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout();
     }
-    function E() {
+    function v() {
       var e;
-      return k()
-        ? !0
-        : o("ARXUsabilityHoldoutUtils").shouldAccountSeeFlow11_2Pretests()
-          ? (e = r("qex")._("4030")) != null
-            ? e
-            : !0
-          : !!o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout();
+      return o("ARXUsabilityHoldoutUtils").shouldAccountSeeFlow11_2Pretests()
+        ? (e = r("qex")._("5111")) != null
+          ? e
+          : !0
+        : !!o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout();
     }
-    function k() {
-      return r("gkx")("19458");
-    }
-    function I() {
+    function S() {
       return r("gkx")("16571");
     }
-    function T() {
+    function R() {
       var e;
-      return x()
+      return E()
         ? !0
         : o("ARXUsabilityHoldoutUtils").shouldAccountSeeFlow11_2Pretests()
-          ? (e = r("qex")._("2921")) != null
+          ? (e = r("qex")._("5110")) != null
             ? e
             : !0
           : !!o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout();
     }
-    function D() {
+    function L() {
       var e;
-      return x()
+      return E()
         ? !0
         : o("ARXUsabilityHoldoutUtils").shouldAccountSeeFlow11_2Pretests()
-          ? (e = r("qex")._("2927")) != null
+          ? (e = r("qex")._("5111")) != null
             ? e
             : !0
           : !!o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout();
     }
-    function x() {
+    function E() {
       return r("gkx")("8457");
-    }
-    function $() {
-      var e;
-      return o(
-        "ARXUsabilityHoldoutUtils",
-      ).isAccountIn2026H1UsabilityHBTHoldout() && !r("justknobx")._("1802")
-        ? (N(),
-          o(
-            "AMUsabilityHBTCatchAllUtils",
-          ).isAccountInUsabilityH1HBTCatchAllTest())
-        : o("ARXUsabilityHoldoutUtils").shouldAccountSeeFlow11_2Pretests()
-          ? (e = r("qex")._("5365")) != null
-            ? e
-            : !0
-          : !!o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout();
-    }
-    function P() {
-      var e;
-      return o(
-        "ARXUsabilityHoldoutUtils",
-      ).isAccountIn2026H1UsabilityHBTHoldout() && !r("justknobx")._("1802")
-        ? o(
-            "AMUsabilityHBTCatchAllUtils",
-          ).isAccountInUsabilityH1HBTCatchAllTestWithoutExposure()
-        : o("ARXUsabilityHoldoutUtils").shouldAccountSeeFlow11_2Pretests()
-          ? (e = r("qex")._("5366")) != null
-            ? e
-            : !0
-          : !!o("ARXUsabilityHoldoutUtils").isAccountInFlow11_2Holdout();
-    }
-    function N() {
-      r("gkx")("9990");
-    }
-    function M() {
-      r("gkx")("9856");
     }
     ((l.AdsInsightsDraftBehaviorVariant = e),
       (l.getDraftBehaviorVariantForAccount = s),
       (l.getDraftBehaviorVariantForAccountWithoutExposure = u),
-      (l.getIsAccountInMoveAndFilterDraftsDogfooding = c),
-      (l.getIsAccountInDraftAgeSplit = d),
-      (l.getIsAccountInCurrencyHybridInput = m),
-      (l.getIsAccountInCurrencyHybridInputWithoutExposure = p),
-      (l.getIsAccountInCurrencyHybridInputDogfooding = _),
-      (l.getIsAccountInFuzzySearch = f),
-      (l.getIsAccountInFuzzySearchWithoutExposure = g),
-      (l.getIsAccountEligibleForAIInsightsExcludesRestrictedAccounts = h),
-      (l.getIsAccountInAIPerformanceSummaryWithExposure = y),
-      (l.getIsAccountInAIPerformanceSummaryWithoutExposure = C),
-      (l.getIsAccountInMetricTaxonomyInFilterMenuExperiment = b),
-      (l.getIsAccountInMetricTaxonomyInFilterMenuExperimentWithoutExposure = v),
-      (l.getIsAccountInFixAdsReportingMetricFilter = S),
-      (l.getIsAccountInFixBrokenFilters = L),
-      (l.getIsAccountInFixBrokenFiltersWithoutExposure = E),
-      (l.isAccountInAMDMediumRockDogfooding = I),
-      (l.getIsAccountInRemoveAutomaticAdditionalFilters = T),
-      (l.getIsAccountInRemoveAutomaticAdditionalFiltersWithoutExposure = D),
-      (l.getIsAccountInRemoveAutomaticAdditionalFiltersDogfooding = x),
-      (l.getIsAccountInSearchBarInteractionCleanup2026H1 = $),
-      (l.getIsAccountInSearchBarInteractionCleanup2026H1WithoutExposure = P));
+      (l.getIsAccountInDraftAgeSplit = c),
+      (l.getIsAccountInCurrencyHybridInput = d),
+      (l.getIsAccountInCurrencyHybridInputWithoutExposure = m),
+      (l.getIsAccountInCurrencyHybridInputDogfooding = p),
+      (l.getIsAccountEligibleForAIInsightsExcludesRestrictedAccounts = _),
+      (l.getIsAccountInAIPerformanceSummaryWithExposure = f),
+      (l.getIsAccountInAIPerformanceSummaryWithoutExposure = g),
+      (l.getIsAccountInMetricTaxonomyInFilterMenuExperiment = h),
+      (l.getIsAccountInMetricTaxonomyInFilterMenuExperimentWithoutExposure = y),
+      (l.getIsAccountInFixAdsReportingMetricFilter = C),
+      (l.getIsAccountInFixBrokenFilters = b),
+      (l.getIsAccountInFixBrokenFiltersWithoutExposure = v),
+      (l.isAccountInAMDMediumRockDogfooding = S),
+      (l.getIsAccountInRemoveAutomaticAdditionalFilters = R),
+      (l.getIsAccountInRemoveAutomaticAdditionalFiltersWithoutExposure = L),
+      (l.getIsAccountInRemoveAutomaticAdditionalFiltersDogfooding = E));
   },
   98,
 );

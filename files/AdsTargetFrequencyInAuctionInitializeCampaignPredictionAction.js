@@ -24,6 +24,13 @@ __d(
         return [];
       },
       "ADS_TARGET_FREQUENCY_IN_AUCTION_INITIALIZE_CAMPAIGN_PREDICTION",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

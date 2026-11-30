@@ -35,6 +35,7 @@ __d(
       MARKETPLACE_HOME_RENTALS: "marketplace_home_rentals",
       LDP: "ldp",
       WHATSAPP_MARKETING_MESSAGE: "whatsapp_marketing_message",
+      ORGANIC_DISCOVERY: "organic_discovery",
     });
     i.default = e;
   },

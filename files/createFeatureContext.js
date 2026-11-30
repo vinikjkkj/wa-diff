@@ -1,13 +1,6 @@
 __d(
   "createFeatureContext",
-  [
-    "emptyFunction",
-    "react",
-    "react-compiler-runtime",
-    "shallowEqual",
-    "uniqueID",
-    "useUniqueID",
-  ],
+  ["emptyFunction", "react", "shallowEqual", "uniqueID", "useUniqueID"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -42,67 +35,49 @@ __d(
         return a;
       }
       function n(e) {
-        return Object.entries(e != null ? e : {}).reduce(function (e, t) {
-          var n = t[0],
-            o = t[1];
-          return e.set(
-            n,
-            new Map(
-              o.map(function (e) {
-                return [r("uniqueID")(), e];
-              }),
-            ),
-          );
-        }, new Map());
-      }
-      function a(r) {
-        var a = o("react-compiler-runtime").c(10),
-          i;
-        a[0] !== r.initialValue
-          ? ((i = n(r.initialValue)), (a[0] = r.initialValue), (a[1] = i))
-          : (i = a[1]);
-        var l = _(t, i),
-          u = l[0],
-          c = l[1],
-          d;
-        a[2] !== u
-          ? ((d = function (t) {
-              return Array.from(new Map(u.get(t)).values());
-            }),
-            (a[2] = u),
-            (a[3] = d))
-          : (d = a[3]);
-        var m = d,
-          p;
-        a[4] === Symbol.for("react.memo_cache_sentinel")
-          ? ((p = function (t, n) {
-              return (
-                c({ id: t, features: n, remove: !1 }),
-                function () {
-                  return c({ id: t, features: n, remove: !0 });
-                }
+        return e == null
+          ? new Map()
+          : Object.entries(e).reduce(function (e, t) {
+              var n = t[0],
+                o = t[1];
+              return e.set(
+                n,
+                new Map(
+                  o.map(function (e) {
+                    return [r("uniqueID")(), e];
+                  }),
+                ),
               );
-            }),
-            (a[4] = p))
-          : (p = a[4]);
-        var f = p,
-          g;
-        a[5] !== m
-          ? ((g = { getFeature: m, pushFeatures: f }), (a[5] = m), (a[6] = g))
-          : (g = a[6]);
-        var h = g,
-          y;
-        return (
-          a[7] !== h || a[8] !== r.children
-            ? ((y = s.jsx(e.Provider, { value: h, children: r.children })),
-              (a[7] = h),
-              (a[8] = r.children),
-              (a[9] = y))
-            : (y = a[9]),
-          y
-        );
+            }, new Map());
       }
-      function i(t) {
+      function o(r) {
+        var o = _(t, n(r.initialValue)),
+          a = o[0],
+          i = o[1],
+          l = c(
+            function (e) {
+              return Array.from(new Map(a.get(e)).values());
+            },
+            [a],
+          ),
+          u = c(function (e, t) {
+            return (
+              i({ id: e, features: t, remove: !1 }),
+              function () {
+                return i({ id: e, features: t, remove: !0 });
+              }
+            );
+          }, []),
+          d = p(
+            function () {
+              return { getFeature: l, pushFeatures: u };
+            },
+            [l, u],
+          );
+        return s.jsx(e.Provider, { value: d, children: r.children });
+      }
+      o.displayName = o.name + " [from " + i.id + "]";
+      function a(t) {
         var n = r("useUniqueID")(),
           o = d(e),
           a = o.getFeature,
@@ -131,20 +106,17 @@ __d(
         );
       }
       function l(e) {
-        var t = o("react-compiler-runtime").c(3),
-          n = i(e.value),
-          r;
-        return (
-          t[0] !== n || t[1] !== e.children
-            ? ((r = e.children(n)), (t[0] = n), (t[1] = e.children), (t[2] = r))
-            : (r = t[2]),
-          r
-        );
+        var t = a(e.value);
+        return e.children(t);
       }
+      l.displayName = l.name + " [from " + i.id + "]";
       function u(e) {
-        return (i(e.value), null);
+        return (a(e.value), null);
       }
-      return { Consumer: l, Provider: a, Push: u, useFeatureContext: i };
+      return (
+        (u.displayName = u.name + " [from " + i.id + "]"),
+        { Consumer: l, Provider: o, Push: u, useFeatureContext: a }
+      );
     }
     l.default = g;
   },

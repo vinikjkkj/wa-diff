@@ -5,7 +5,7 @@ __d(
     "use strict";
     function e(e) {
       var t = Math.floor(e / 6e4),
-        n = parseInt((e % 6e4) / 1e3, 10);
+        n = parseInt(String((e % 6e4) / 1e3), 10);
       return t + ":" + (n < 10 ? "0" : "") + n;
     }
     function u(e, t) {
@@ -20,13 +20,13 @@ __d(
         i = e - r * t.SEC_PER_MIN - n * t.SEC_PER_HOUR,
         l = i;
       (i < 10 && (l = "0" + l), n && r < 10 && (a = "0" + a));
-      var u = s._(/*BTDS*/ "{minutes}:{seconds}", [
+      var u = s._(/*BTDS*/ "", [
         s._param("minutes", a),
         s._param("seconds", l),
       ]);
       return (
         n &&
-          (u = s._(/*BTDS*/ "{hours}:{minutes}:{seconds}", [
+          (u = s._(/*BTDS*/ "", [
             s._param("hours", n),
             s._param("minutes", a),
             s._param("seconds", l),

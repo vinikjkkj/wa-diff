@@ -43,24 +43,25 @@ __d(
           if (m == null || p == null) return t;
           var _ = n(t, a, d);
           return o("AdsMutators").mutateEach(_, m, function (e, n) {
-            var i = r("nullthrows")(s.get(n)),
-              l = i.objective,
-              d = t.get(n).getValue();
-            d == null &&
+            var i,
+              l = r("nullthrows")(s.get(n)),
+              d = l.objective,
+              m = (i = t.get(n)) == null ? void 0 : i.getValue();
+            m == null &&
               (r("FBLogger")("ads").mustfix(
                 "Cannot get original campaign from id %s .",
                 n,
               ),
-              (d = e));
-            var m = d;
+              (m = e));
+            var p = m;
             return o("AdsMutators").chain(
               function (e) {
-                return c(e, l);
+                return c(e, d);
               },
               function (e) {
                 return r(
                   "adsFixCustomAudienceRelationToProductAudienceReducer",
-                )(e, u.get(n), m);
+                )(e, u.get(n), p);
               },
               function (e) {
                 return a.preserveSavedAudienceID === !0

@@ -1,21 +1,23 @@
 __d(
   "AdsVideoSelectionHeaderTabTypes",
-  ["keyMirror"],
-  function (t, n, r, o, a, i, l) {
+  [],
+  function (t, n, r, o, a, i) {
     "use strict";
-    var e = r("keyMirror")({
-        ACCOUNT: null,
-        BUSINESS: null,
-        PAGE: null,
-        LIBRARY: null,
-        IMPORT: null,
-        UPLOAD: null,
-        AUTO_EXTRACT: null,
-        INSTAGRAM: null,
-        ALL: null,
+    var e = Object.freeze({
+        ACCOUNT: "ACCOUNT",
+        APPROVED_AI: "APPROVED_AI",
+        GENAI: "GENAI",
+        BUSINESS: "BUSINESS",
+        PAGE: "PAGE",
+        LIBRARY: "LIBRARY",
+        IMPORT: "IMPORT",
+        UPLOAD: "UPLOAD",
+        AUTO_EXTRACT: "AUTO_EXTRACT",
+        INSTAGRAM: "INSTAGRAM",
+        ALL: "ALL",
       }),
-      s = e;
-    l.default = s;
+      l = e;
+    i.default = l;
   },
-  98,
+  66,
 );

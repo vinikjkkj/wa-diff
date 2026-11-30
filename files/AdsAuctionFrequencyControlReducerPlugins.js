@@ -25,9 +25,15 @@ __d(
             l = n.optionsIndex,
             s = n.optimizationGoal,
             u = s === void 0 ? r("AdsAPIOptimizationGoals").NONE : s,
-            c = o(
-              "AdsFrequencyControlEditorConstants",
-            ).SUPPORTED_OPTIMIZATION_GOALS_FOR_TARGET_FREQUENCY_CONTROL.has(u);
+            c =
+              o(
+                "AdsFrequencyControlEditorConstants",
+              ).SUPPORTED_OPTIMIZATION_GOALS_FOR_TARGET_FREQUENCY_CONTROL.has(
+                u,
+              ) ||
+              o(
+                "AdsTargetFrequencyInAuctionUtils",
+              ).shouldRenderTargetFrequencyCheckbox(u);
           if (c) {
             var d = r("first")(i);
             if (d == null) return t;

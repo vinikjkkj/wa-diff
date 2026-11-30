@@ -119,6 +119,7 @@ __d(
                   name: "dpa_eligible_product_catalogs",
                   plural: !0,
                   selections: [
+                    m,
                     {
                       alias: null,
                       args: [],
@@ -193,6 +194,7 @@ __d(
                   name: "dpa_eligible_product_catalogs",
                   plural: !0,
                   selections: [
+                    m,
                     {
                       name: "product_catalog_spec",
                       args: null,
@@ -285,16 +287,6 @@ __d(
                                 args: null,
                                 kind: "ScalarField",
                                 name: "merchant_status",
-                                storageKey: null,
-                              },
-                              {
-                                alias: null,
-                                args: null,
-                                concreteType: "Page",
-                                kind: "LinkedField",
-                                name: "merchant_page",
-                                plural: !1,
-                                selections: _,
                                 storageKey: null,
                               },
                               {
@@ -598,7 +590,6 @@ __d(
                       storageKey: null,
                       isOutputType: !0,
                     },
-                    m,
                   ],
                   storageKey: null,
                 },
@@ -609,7 +600,7 @@ __d(
           ],
         },
         params: {
-          id: "27033573776301868",
+          id: "29431700313120324",
           metadata: {},
           name: "AdAccountDpaEligibleProductCatalogListStoreSourceQuery",
           operationKind: "query",

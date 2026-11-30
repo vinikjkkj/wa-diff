@@ -7,7 +7,10 @@ __d(
         reduce: function (t, n) {
           return t.set(
             "param",
-            babelHelpers.extends({}, t.param, { title: n.query }),
+            babelHelpers.extends({}, t.param, {
+              mediaLibraryTags: n.mediaLibraryTags,
+              title: n.query,
+            }),
           );
         },
       },

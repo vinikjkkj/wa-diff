@@ -6,10 +6,7 @@ __d(
     var e = {
       argumentDefinitions: [],
       kind: "Fragment",
-      metadata: {
-        throwOnFieldError: !0,
-        vultureHash: "psolYD83w3I_eQE8XaVEYgp0v0Y=",
-      },
+      metadata: { throwOnFieldError: !0 },
       name: "AdgroupDynamicAdObjectFieldErrorSpecTier1Resolver",
       selections: [
         {

@@ -12,8 +12,8 @@ __d(
     }),
       (e.set = function (t, n) {
         u(t);
-        var r = new e(t);
-        return (Object.assign(r, n), r);
+        var r = new e(babelHelpers.extends({}, t, n));
+        return r;
       }),
       (e.setField = function (t, n, r) {
         var o = {};

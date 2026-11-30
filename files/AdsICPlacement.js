@@ -6,6 +6,7 @@ __d(
     "AYMTClientSideLogging",
     "AdsICAGPExperimentFilters",
     "AdsICFilterIfFailsQE",
+    "AdsReduceImmutableCPUExperiment",
     "immutable",
     "isTruthy",
     "justknobx",
@@ -69,18 +70,20 @@ __d(
               (o && (r = o.getMessageGroup()), e.__deleteVisibleMessage(n, r));
             });
           }),
-          (n.updateVisibleMessages = function (n, o, a) {
-            (a === void 0 && (a = !0), this.__hideUnknownMessages(n));
-            var t = this.__applyAllRules(n, o);
+          (n.updateVisibleMessages = function (n, a, i) {
+            (i === void 0 && (i = !0), this.__hideUnknownMessages(n));
+            var t;
             return (
-              (t = t.sortByScore()),
+              o("AdsReduceImmutableCPUExperiment").isReduceImmutableCPUEnabled()
+                ? (t = this.$6(n, a))
+                : ((t = this.__applyAllRules(n, a)), (t = t.sortByScore())),
               (t = this.runGovernanceFiltering(t)),
               r("justknobx")._("4608") &&
                 t.getAll().size > 1 &&
                 t.hasMessage(e) &&
                 ((t = t.removeMessage(e)),
                 this.$5.set(e, "MetaProPnpEntryPointNuxNotUnique")),
-              this.__customLogicForShowingMessage(t, o, a),
+              this.__customLogicForShowingMessage(t, a, i),
               this.__visibleMessages
             );
           }),
@@ -114,10 +117,32 @@ __d(
               o
             );
           }),
+          (n.$6 = function (t, n) {
+            var e = this,
+              o = [];
+            return (
+              t.getAll().forEach(function (e, t) {
+                o.push([t, e]);
+              }),
+              this.$2.forEach(function (r) {
+                var a = o.map(function (e) {
+                    var o = e[0],
+                      a = e[1];
+                    return r.filter(a, n, t);
+                  }),
+                  i = [];
+                (o.forEach(function (t, n) {
+                  a[n] ? i.push(t) : e.__updateInvalidMessage(r, t[1]);
+                }),
+                  (o = i));
+              }),
+              t.setMessagesMap(r("immutable").OrderedMap(o)).sortByScore()
+            );
+          }),
           (n.__updateInvalidMessage = function (t, n) {
             var e = t.getInvisibleReason();
             (r("isTruthy")(e) && this.$5.set(n.getID(), e),
-              t.shouldHideMessageIfFailsRule() && this.$6(n));
+              t.shouldHideMessageIfFailsRule() && this.$7(n));
           }),
           (n.__checkQEAndShowMessage = function (t, n, r) {
             if (
@@ -163,7 +188,7 @@ __d(
               e
             );
           }),
-          (n.$6 = function (t) {
+          (n.$7 = function (t) {
             this.__visibleMessages.has(t.getID()) &&
               (o("AHGLogUtils").logCloseMessage(
                 t.getFormat(),

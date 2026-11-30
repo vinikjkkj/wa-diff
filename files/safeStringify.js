@@ -4,49 +4,48 @@ __d(
   function (t, n, r, o, a, i) {
     "use strict";
     function e(e) {
-      if (e != null && typeof e == "object")
+      var t = Reflect.apply(Object.prototype.toString, e, []);
+      return typeof t == "string" ? t : "[object Unknown]";
+    }
+    function l(t) {
+      if (t != null && typeof t == "object")
         try {
-          var t, n;
-          return typeof e.toString == "function" &&
-            e.toString() !== Object.prototype.toString()
-            ? "[object toString='" + e.toString() + "']"
-            : "[object " +
-                ((t = (n = e.constructor) == null ? void 0 : n.name) != null
-                  ? t
-                  : "Unknown") +
-                "]";
+          return typeof t.toString == "function" &&
+            t.toString() !== Object.prototype.toString()
+            ? "[object toString='" + t.toString() + "']"
+            : e(t);
         } catch (e) {
           return "Failed to stringify object";
         }
       return "Value is not an object";
     }
-    function l(t) {
-      if (t == null || typeof t != "object")
+    function s(e) {
+      if (e == null || typeof e != "object")
         return "Data is not valid to stringify";
-      var n = new Set();
+      var t = new Set();
       try {
-        var r = JSON.stringify(t, function (t, r) {
-          return typeof r == "function"
+        var n = JSON.stringify(e, function (e, n) {
+          return typeof n == "function"
             ? "[function]"
-            : typeof r == "object" && r != null
-              ? r.constructor === Array
-                ? r
-                : r.constructor === Object ||
-                    r.constructor === Set ||
-                    r.constructor === Map
-                  ? n.has(r)
-                    ? "[circular reference toString='" + e(r) + "']"
-                    : (n.add(r),
-                      r instanceof Map || r instanceof Set ? Array.from(r) : r)
-                  : e(r)
-              : r;
+            : typeof n == "object" && n != null
+              ? n.constructor === Array
+                ? n
+                : n.constructor === Object ||
+                    n.constructor === Set ||
+                    n.constructor === Map
+                  ? t.has(n)
+                    ? "[circular reference toString='" + l(n) + "']"
+                    : (t.add(n),
+                      n instanceof Map || n instanceof Set ? Array.from(n) : n)
+                  : l(n)
+              : n;
         });
-        return r;
+        return n;
       } catch (e) {
         return "Data is not valid to stringify";
       }
     }
-    i.default = l;
+    i.default = s;
   },
   66,
 );

@@ -3,9 +3,10 @@ __d(
   ["$InternalEnum"],
   function (t, n, r, o, a, i) {
     "use strict";
-    var e = n("$InternalEnum").Mirrored(["Default", "ShopsAds", "BudgetTab"]),
+    var e = n("$InternalEnum").Mirrored(["Default", "BudgetTab"]),
       l = n("$InternalEnum").Mirrored([
         "ACO",
+        "AdvertiserTrendsCard",
         "AsaReportGuidanceCard",
         "AudienceSaturationCard",
         "BudgetCapCard",
@@ -40,7 +41,6 @@ __d(
         "ShopsAdsROAS",
         "ShopsAdsCatalogIssues",
         "ShopsAdsGuidanceCard",
-        "ShopsAdsMetrics",
         "ShopsAdsWebsiteOnlyTrafficGuidanceCard",
         "ShopsAdsConversionFunnel",
         "AgeGenderMisdeliveryPerceptionGuidanceCard",

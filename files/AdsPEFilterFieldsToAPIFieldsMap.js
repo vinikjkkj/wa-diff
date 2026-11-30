@@ -12,7 +12,6 @@ __d(
       CAMPAIGN_GROUP_ACTION_TYPES: "campaign.action_types",
       CAMPAIGN_ACTION_TYPES: "adset.action_types",
       ADGROUP_ACTION_TYPES: "ad.action_types",
-      SCALE_GOOD_CAMPAIGN: "campaign.scale_good_campaign",
       OBJECTIVE: "campaign.objective",
       FUNNEL_STAGE: "campaign.objective",
       "adset.optimization_goal": "adset.optimization_goal",
@@ -1513,6 +1512,18 @@ __d(
         "adset.cost_per_action_type:omni_landing_page_view",
       "ad.cost_per_action_type:omni_landing_page_view":
         "ad.cost_per_action_type:omni_landing_page_view",
+      "campaign.actions:onsite_conversion.engaged_page_view":
+        "campaign.actions:onsite_conversion.engaged_page_view",
+      "adset.actions:onsite_conversion.engaged_page_view":
+        "adset.actions:onsite_conversion.engaged_page_view",
+      "ad.actions:onsite_conversion.engaged_page_view":
+        "ad.actions:onsite_conversion.engaged_page_view",
+      "campaign.cost_per_action_type:onsite_conversion.engaged_page_view":
+        "campaign.cost_per_action_type:onsite_conversion.engaged_page_view",
+      "adset.cost_per_action_type:onsite_conversion.engaged_page_view":
+        "adset.cost_per_action_type:onsite_conversion.engaged_page_view",
+      "ad.cost_per_action_type:onsite_conversion.engaged_page_view":
+        "ad.cost_per_action_type:onsite_conversion.engaged_page_view",
       "adset.placement.page_types": "adset.placement.page_types",
       SEARCH_BY_TOPLINE: "campaign.topline_id",
       SEARCH_BY_LABEL: "campaign.adlabel_ids",
@@ -1538,6 +1549,8 @@ __d(
       CAMPAIGN_CREATIVE_DIVERSITY: "adset.creative_diversity_label",
       CAMPAIGN_GROUP_CREATIVE_DIVERSITY: "campaign.creative_diversity_label",
       CAMPAIGN_BUDGET_POOL: "adset.budget_pool_ids",
+      CAMPAIGN_GROUP_CUSTOM_LABEL: "campaign.custom_label_value_ids",
+      CAMPAIGN_CUSTOM_LABEL: "adset.custom_label_value_ids",
       BUY_WITH_INTEGRATION_PARTNER: "campaign.buy_with_integration_partner",
       CAMPAIGN_BUDGET_SCHEDULING: "adset.is_budget_schedule_enabled",
       CAMPAIGN_GROUP_BUDGET_SCHEDULING: "campaign.is_budget_schedule_enabled",

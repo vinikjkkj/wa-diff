@@ -19,17 +19,17 @@ __d(
             o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
           );
         },
-        children: s._(/*BTDS*/ "people"),
+        children: s._(/*BTDS*/ ""),
       }),
-      d = { message: s._(/*BTDS*/ "Accounts Center accounts") },
-      m = { message: s._(/*BTDS*/ "Meta Accounts") },
+      d = { message: s._(/*BTDS*/ "") },
+      m = { message: s._(/*BTDS*/ "") },
       p = u.jsx(r("GeoLink.react"), {
         onClick: function () {
           return o("AdsHelpTrayUIActions").pushCMSIDToHistory(
             o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
           );
         },
-        children: s._(/*BTDS*/ "Accounts Center accounts"),
+        children: s._(/*BTDS*/ ""),
       }),
       _ = u.jsx(r("GeoLink.react"), {
         onClick: function () {
@@ -37,7 +37,7 @@ __d(
             o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
           );
         },
-        children: s._(/*BTDS*/ "Meta Accounts"),
+        children: s._(/*BTDS*/ ""),
       }),
       f = function () {
         return u.jsx(r("GeoLink.react"), {
@@ -59,109 +59,65 @@ __d(
           children: m.message,
         });
       },
-      h = s._(
-        /*BTDS*/ "Estimated audience size is an estimate of how many {Accounts Center accounts} may meet your targeting criteria. It is based on factors such as targeting selections, ad placements and how many Accounts Center accounts were shown ads on Meta apps and services in the past 30 days.",
-        [s._param("Accounts Center accounts", p)],
-      ),
-      y = s._(
-        /*BTDS*/ "Estimated audience size is an estimate of how many {Meta Accounts} may meet your targeting criteria. It is based on factors such as targeting selections, ad placements and how many Meta Accounts were shown ads on Meta apps and services in the past 30 days.",
-        [s._param("Meta Accounts", _)],
-      ),
-      C = s._(
-        /*BTDS*/ "Estimated audience size is an estimate of the size of the audience that's eligible to see your ad. It's based on your targeting criteria, ad placements and how many {people} were shown ads on Meta apps and services in the past 30 days.",
-        [s._param("people", c)],
-      ),
-      b = s._(
-        /*BTDS*/ "This is not an estimate of how many people will see your ad and is not designed to match population or census data.",
-      ),
-      v = s._(
-        /*BTDS*/ "This estimate is affected by the ad placements you selected:",
-      ),
-      S = s._(/*BTDS*/ "Audience definition"),
-      R = s._(/*BTDS*/ "Estimated audience size"),
-      L = s._(/*BTDS*/ "Potential audience size"),
-      E = s._(/*BTDS*/ "Potential reach"),
-      k = s._(/*BTDS*/ "Estimated audience size:"),
-      I = s._(
-        /*BTDS*/ "This is an estimate of the size of the audience that could see your ad. Campaigns with targeting criteria and placements similar to those you selected have reached audiences of this size, although their budgets may have been different from yours. This number is not a prediction of how many {=m2} your ad will reach, and it may change over time.",
-        [
-          s._implicitParam(
-            "=m2",
-            u.jsx(r("GeoLink.react"), {
-              onClick: function () {
-                return o("AdsHelpTrayUIActions").pushCMSIDToHistory(
-                  o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                );
-              },
-              children: s._(/*BTDS*/ "people"),
-            }),
-          ),
-        ],
-      ),
-      T = s._(
-        /*BTDS*/ "Estimates are based on the placements and targeting criteria you select and include factors like Facebook user behaviors, user demographics and location data. They're designed to estimate how many {=m2} in a given area could see an ad a business might run. They're not designed to match population or census estimates. Numbers may vary due to performance reasons.",
-        [
-          s._implicitParam(
-            "=m2",
-            u.jsx(r("GeoLink.react"), {
-              onClick: function () {
-                return o("AdsHelpTrayUIActions").pushCMSIDToHistory(
-                  o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                );
-              },
-              children: s._(/*BTDS*/ "people"),
-            }),
-          ),
-        ],
-      ),
-      D = s._(/*BTDS*/ "How this number is estimated"),
+      h = s._(/*BTDS*/ "", [s._param("Accounts Center accounts", p)]),
+      y = s._(/*BTDS*/ "", [s._param("Meta Accounts", _)]),
+      C = s._(/*BTDS*/ "", [s._param("people", c)]),
+      b = s._(/*BTDS*/ ""),
+      v = s._(/*BTDS*/ ""),
+      S = s._(/*BTDS*/ ""),
+      R = s._(/*BTDS*/ ""),
+      L = s._(/*BTDS*/ ""),
+      E = s._(/*BTDS*/ ""),
+      k = s._(/*BTDS*/ ""),
+      I = s._(/*BTDS*/ "", [
+        s._implicitParam(
+          "=m2",
+          u.jsx(r("GeoLink.react"), {
+            onClick: function () {
+              return o("AdsHelpTrayUIActions").pushCMSIDToHistory(
+                o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
+              );
+            },
+            children: s._(/*BTDS*/ ""),
+          }),
+        ),
+      ]),
+      T = s._(/*BTDS*/ "", [
+        s._implicitParam(
+          "=m2",
+          u.jsx(r("GeoLink.react"), {
+            onClick: function () {
+              return o("AdsHelpTrayUIActions").pushCMSIDToHistory(
+                o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
+              );
+            },
+            children: s._(/*BTDS*/ ""),
+          }),
+        ),
+      ]),
+      D = s._(/*BTDS*/ ""),
       x = n("$InternalEnum").Mirrored(["Overview", "Details"]),
       $ = [
-        { label: s._(/*BTDS*/ "Overview"), value: x.Overview },
-        { label: s._(/*BTDS*/ "Details"), value: x.Details },
+        { label: s._(/*BTDS*/ ""), value: x.Overview },
+        { label: s._(/*BTDS*/ ""), value: x.Details },
       ],
-      P = s._(/*BTDS*/ "Unavailable"),
-      N = s._(
-        /*BTDS*/ "Estimates may vary significantly over time based on your targeting selections and available data.",
-      ),
-      M = s._(
-        /*BTDS*/ "The size of the audience for your selected interests is now shown as a range. These numbers may change over time.",
-      ),
-      w = s._(
-        /*BTDS*/ "Estimates may vary significantly over time based on your targeting selections and available data and do not reflect Advantage+ audience options.",
-      ),
-      A = s._(
-        /*BTDS*/ "Your custom audience is too small which may affect the delivery of your ad.",
-      ),
-      F = s._(
-        /*BTDS*/ "Your custom audience is too small which may affect the delivery of your marketing messages.",
-      ),
-      O = s._(/*BTDS*/ "Custom audience unavailable"),
-      B = s._(
-        /*BTDS*/ "This customer list is unavailable for ads about housing, employment and financial products and services.",
-      ),
-      W = s._(
-        /*BTDS*/ "The audience definition scale is based on the audience targeting selections you are using for this ad set. When an audience is too narrow, ad delivery may be affected.",
-      ),
-      q = s._(/*BTDS*/ "About estimated audience size"),
-      U = s._(
-        /*BTDS*/ "Your estimated audience size is the number of {Accounts Center accounts} that could match your chosen audience and ad placement settings. It also takes into account how many Accounts Center accounts were shown ads on Meta technologies in the past 30 days.",
-        [s._param("Accounts Center accounts", p)],
-      ),
-      V = s._(
-        /*BTDS*/ "It's not a prediction of how many people will see your ads or a reflection of population or census data.",
-      ),
-      H = s._(/*BTDS*/ "About estimated audience size"),
-      G = s._(/*BTDS*/ "Your estimated audience size is unavailable"),
-      z = s._(
-        /*BTDS*/ "Your estimated audience size is currently unavailable because one or more of your selected audiences is being updated.",
-      ),
-      j = s._(
-        /*BTDS*/ "Potential reach estimates may not be available depending on your audience configuration.",
-      ),
-      K = s._(
-        /*BTDS*/ "Reach new people who are similar to audiences you already care about. You can create a lookalike audience based on people who like your Page, conversion pixels or any of your existing custom audiences.",
-      );
+      P = s._(/*BTDS*/ ""),
+      N = s._(/*BTDS*/ ""),
+      M = s._(/*BTDS*/ ""),
+      w = s._(/*BTDS*/ ""),
+      A = s._(/*BTDS*/ ""),
+      F = s._(/*BTDS*/ ""),
+      O = s._(/*BTDS*/ ""),
+      B = s._(/*BTDS*/ ""),
+      W = s._(/*BTDS*/ ""),
+      q = s._(/*BTDS*/ ""),
+      U = s._(/*BTDS*/ "", [s._param("Accounts Center accounts", p)]),
+      V = s._(/*BTDS*/ ""),
+      H = s._(/*BTDS*/ ""),
+      G = s._(/*BTDS*/ ""),
+      z = s._(/*BTDS*/ ""),
+      j = s._(/*BTDS*/ ""),
+      K = s._(/*BTDS*/ "");
     ((l.LINK_TO_UNIQUE_METRICS_ARTICLE = c),
       (l.ACCOUNT_CENTER_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE = p),
       (l.META_ACCOUNTS_LINK_TO_UNIQUE_METRICS_ARTICLE = _),

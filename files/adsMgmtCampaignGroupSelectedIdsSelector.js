@@ -1,6 +1,6 @@
 __d(
   "adsMgmtCampaignGroupSelectedIdsSelector",
-  ["AdsMgmtCampaignGroupSelectionProvider", "AdsTypedID", "adsCreateSelector"],
+  ["AdsMgmtCampaignGroupSelectionProvider", "adsCreateSelector"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = r("AdsMgmtCampaignGroupSelectionProvider").toFluxSelector(),
@@ -11,17 +11,8 @@ __d(
           return e;
         },
         { name: i.id + ".adsMgmtCampaignGroupSelectedIdsSelector" },
-      ),
-      u = r("adsCreateSelector")(
-        [e],
-        function (t) {
-          var e = t.cachedSelectedIDs;
-          return o("AdsTypedID").fbidArrayToCampaignGroupTypedIDArray(e);
-        },
-        { name: i.id + ".adsMgmtCampaignGroupSelectedTypedIdsSelector" },
       );
-    ((l.adsMgmtCampaignGroupSelectedIdsSelector = s),
-      (l.adsMgmtCampaignGroupSelectedTypedIdsSelector = u));
+    l.adsMgmtCampaignGroupSelectedIdsSelector = s;
   },
   98,
 );

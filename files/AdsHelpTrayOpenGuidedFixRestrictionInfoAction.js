@@ -4,8 +4,9 @@ __d(
     "AdsHelpTrayOpenGuidedFixRestrictionInfoReducerPlugin",
     "AdsHelpTrayUIProvider",
     "Laminar",
+    "vulture",
   ],
-  function (t, n, r, o, a, i) {
+  function (t, n, r, o, a, i, l) {
     "use strict";
     var e = n("Laminar").__createAction(
       function () {
@@ -22,8 +23,17 @@ __d(
         return [];
       },
       "ADS_HELP_TRAY_OPEN_GUIDED_FIX_RESTRICTION_INFO",
+      void 0,
+      function () {
+        return r("vulture")("TcKsFRoZTA57bV6uLD232QFuLB0=");
+      },
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
-    a.exports = e;
+    i.exports = e;
   },
-  null,
+  34,
 );

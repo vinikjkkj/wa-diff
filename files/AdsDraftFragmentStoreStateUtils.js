@@ -3,6 +3,7 @@ __d(
   [
     "AdsAccountStore",
     "AdsDraftFragmentRecord",
+    "AdsDraftSyncOrderMark",
     "AdsDraftSyncUtils",
     "AdsLoadState_LEGACY",
     "AdsNewIDs",
@@ -44,7 +45,7 @@ __d(
         loadState: r("AdsLoadState_LEGACY").NOT_LOADED,
         newIDs: t.Map(),
         fragments: new e(t.Map()),
-        lastSyncTime: new e(0),
+        lastSyncMark: new e(o("AdsDraftSyncOrderMark").NO_SYNC_ORDER_MARK),
       };
     }
     var u = r("immutable").Record(

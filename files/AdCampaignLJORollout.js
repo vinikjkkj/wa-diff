@@ -8,6 +8,8 @@ __d(
         PRE_BETA: 2,
         OPEN_BETA: 3,
         GA: 4,
+        COHORT_ONE: 5,
+        COHORT_TWO: 6,
       }),
       l = e;
     i.default = l;

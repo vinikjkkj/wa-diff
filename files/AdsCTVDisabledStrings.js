@@ -4,143 +4,93 @@ __d(
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     function e() {
-      return s._(/*BTDS*/ "Dynamic creative isn't available for TV campaigns.");
+      return s._(/*BTDS*/ "");
     }
     function u() {
-      return s._(
-        /*BTDS*/ "Cost per result goal isn't available for TV campaigns.",
-      );
+      return s._(/*BTDS*/ "");
     }
     function c() {
-      return s._(
-        /*BTDS*/ "This performance goal isn't available for TV campaigns.",
-      );
+      return s._(/*BTDS*/ "");
     }
     function d() {
-      return s._(
-        /*BTDS*/ "Custom attribution model is not available for TV campaigns.",
-      );
+      return s._(/*BTDS*/ "");
     }
     function m() {
-      return s._(
-        /*BTDS*/ "All conversions is the only conversion count setting available for TV campaigns.",
-      );
+      return s._(/*BTDS*/ "");
     }
     function p() {
-      return s._(
-        /*BTDS*/ "Standard is the only delivery type available for TV campaigns.",
-      );
+      return s._(/*BTDS*/ "");
     }
     function _() {
-      return s._(
-        /*BTDS*/ "Highest volume is the only campaign bid strategy available for TV campaigns.",
-      );
+      return s._(/*BTDS*/ "");
     }
     function f() {
-      return s._(
-        /*BTDS*/ "United States is the only location available for TV campaigns.",
-      );
+      return s._(/*BTDS*/ "");
     }
     function g() {
-      return s._(/*BTDS*/ "Not applicable for TV campaigns");
+      return s._(/*BTDS*/ "");
     }
     function h() {
-      return s._(
-        /*BTDS*/ "Auction is the only buying type available for TV campaigns.",
-      );
+      return s._(/*BTDS*/ "");
     }
     function y() {
-      return s._(/*BTDS*/ "TV is not available due to upstream selections.");
+      return s._(/*BTDS*/ "");
     }
-    function C() {
-      return s._(
-        /*BTDS*/ "The social issues, elections or politics category isn't available for TV campaigns.",
-      );
-    }
-    var b = {
+    var C = {
       buying_type: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for campaigns using a buying type other than auction.",
-        );
+        return s._(/*BTDS*/ "");
       },
       bid_strategy: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for campaigns using a bid strategy other than Highest volume.",
-        );
+        return s._(/*BTDS*/ "");
       },
       siep_special_ad_category: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for campaigns related to social issues, elections or politics Special Ad Category.",
-        );
+        return s._(/*BTDS*/ "");
       },
       conversion_location: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for ad sets using a conversion location other than website or app.",
-        );
+        return s._(/*BTDS*/ "");
       },
       performance_goal: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for ad sets using a performance goal other than Maximize number of conversions or Maximize value of conversions.",
-        );
+        return s._(/*BTDS*/ "");
       },
       performance_goal_awareness: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for ad sets using a performance goal other than Maximize reach of ads.",
-        );
+        return s._(/*BTDS*/ "");
       },
       advantage_catalog: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for campaigns using Advantage+ catalog ads.",
-        );
+        return s._(/*BTDS*/ "");
       },
       ab_test: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for campaigns using A\/B Testing.",
-        );
+        return s._(/*BTDS*/ "");
       },
       target_frequency: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for ad sets using target frequency. Frequency capping is supported.",
-        );
+        return s._(/*BTDS*/ "");
       },
       delivery_type: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for ad sets using accelerated delivery.",
-        );
+        return s._(/*BTDS*/ "");
       },
       attribution_model: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for ad sets using an attribution model other than Standard or Incremental.",
-        );
+        return s._(/*BTDS*/ "");
       },
       attribution_window: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for ad sets using click-through-only attribution.",
-        );
+        return s._(/*BTDS*/ "");
       },
       attribution_count_type: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for ad sets using First conversion counting.",
-        );
+        return s._(/*BTDS*/ "");
       },
       audience_segment_reporting: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for campaigns using audience segment reporting.",
-        );
+        return s._(/*BTDS*/ "");
       },
       cost_per_result: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for ad sets using a cost per result goal.",
-        );
+        return s._(/*BTDS*/ "");
+      },
+      audience_location: function () {
+        return s._(/*BTDS*/ "");
       },
       value_rules: function () {
-        return s._(
-          /*BTDS*/ "This device is unavailable for campaigns using conversion value rules.",
-        );
+        return s._(/*BTDS*/ "");
       },
     };
-    function v(e) {
-      return b[e]();
+    function b(e) {
+      return C[e]();
     }
     ((l.getDynamicCreativeDisabledForCTVTooltip = e),
       (l.getCostPerResultGoalDisabledForCTVTooltip = u),
@@ -152,9 +102,8 @@ __d(
       (l.getLocationsDisabledForCTVTooltip = f),
       (l.getAccountControlsDisabledForCTVTooltip = g),
       (l.getBuyingTypeDisabledForCTVTooltip = h),
-      (l.getCTVUpstreamSelectionsDisabledTooltip = y),
-      (l.getSIEPCategoryDisabledForCTVTooltip = C),
-      (l.getCTVUnavailableReasonTooltip = v));
+      (l.getSIEPCategoryDisabledForCTVTooltip = y),
+      (l.getCTVUnavailableReasonTooltip = b));
   },
   226,
 );

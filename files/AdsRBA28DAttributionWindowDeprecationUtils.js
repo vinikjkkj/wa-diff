@@ -1,9 +1,19 @@
 __d(
   "AdsRBA28DAttributionWindowDeprecationUtils",
-  [],
-  function (t, n, r, o, a, i) {
+  [
+    "AdsRBA28DAttributionWindowDeprecationUtils_adAccount.graphql",
+    "relay-runtime",
+  ],
+  function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e) {
+    var e,
+      s =
+        e !== void 0
+          ? e
+          : (e = n(
+              "AdsRBA28DAttributionWindowDeprecationUtils_adAccount.graphql",
+            ));
+    function u(e) {
       var t = e == null ? void 0 : e.attr_window_deprecation_group;
       return t === "c28_only_headsup"
         ? "c28_only_headsup"
@@ -21,7 +31,14 @@ __d(
                     ? "app_launch"
                     : "no_dep";
     }
-    i.getExperimentGroup = e;
+    function c(e) {
+      if (e == null) return u(null);
+      var t = o("relay-runtime").readInlineData(s, e);
+      return u({
+        attr_window_deprecation_group: t.attr_window_deprecation_group,
+      });
+    }
+    ((l.getExperimentGroup = u), (l.getExperimentGroupFromRelay = c));
   },
-  66,
+  98,
 );

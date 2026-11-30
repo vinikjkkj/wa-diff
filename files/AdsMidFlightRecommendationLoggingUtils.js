@@ -7,7 +7,6 @@ __d(
     "SYDEventTypesEnum",
     "SYDUnifiedLoggingUtils",
     "react",
-    "react-compiler-runtime",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -45,8 +44,8 @@ __d(
       };
       u(a);
     }
-    function p(e, t, n, r, o, a, i) {
-      var l = {
+    function p(e, t, n, r, o, a) {
+      var i = {
         component_name: e,
         custom_event_type: "drop_off",
         event_source: t,
@@ -54,9 +53,8 @@ __d(
         recommendation_hash_string: r,
         message_id: o,
         message: a,
-        www_request_id: i,
       };
-      u(l);
+      u(i);
     }
     function _(e, t, n, r, o) {
       var a = {
@@ -69,15 +67,11 @@ __d(
       };
       c(a);
     }
-    function f(e, t) {
-      var n = { unseen_recs: e, unseen_recs_count: e.length, non_mfr_count: t };
-      _("notifications", "ads_manager_navigation", void 0, JSON.stringify(n));
-    }
-    function g(e, t, n) {
+    function f(e, t, n) {
       var r = { hash: n };
-      C("learn_more", t, e, JSON.stringify(r));
+      y("learn_more", t, e, JSON.stringify(r));
     }
-    function h(e, t) {
+    function g(e, t) {
       var n;
       switch (t) {
         case "account_overview":
@@ -106,28 +100,30 @@ __d(
           break;
       }
     }
-    function y(e, t, n, r, o) {
-      (C(
+    function h(e, t, n, r, o, a) {
+      (y(
         "open_resolution",
         P(t, "account_row"),
         e,
         JSON.stringify({ cta_level: r, hash: n, recommendation_source: t }),
         o,
+        a,
       ),
-        h(e, t));
+        g(e, t));
     }
-    function C(e, t, n, r, o) {
-      var a = {
+    function y(e, t, n, r, o, a) {
+      var i = {
         component_name: e,
         custom_event_type: "navigation",
         event_source: t,
         message_id: n,
         message: r,
         www_request_id: o,
+        button_type: a,
       };
-      u(a);
+      u(i);
     }
-    function b(e, t, n, r) {
+    function C(e, t, n, r) {
       var o = {
         component_name: e,
         custom_event_type: "error",
@@ -137,7 +133,7 @@ __d(
       };
       c(o);
     }
-    function v(e, t, n, r, o) {
+    function b(e, t, n, r, o) {
       var a = {
         component_name: "pause_and_publish",
         custom_event_type: "resolution",
@@ -149,7 +145,7 @@ __d(
       };
       u(a);
     }
-    function S(e, t, n, r, o) {
+    function v(e, t, n, r, o) {
       var a = {
         component_name: "pause_and_publish",
         custom_event_type: "resolution",
@@ -161,7 +157,7 @@ __d(
       };
       u(a);
     }
-    function R(e, t, n, r, o) {
+    function S(e, t, n, r, o) {
       var a = {
         component_name: "pause_and_publish",
         custom_event_type: "resolution",
@@ -173,7 +169,7 @@ __d(
       };
       u(a);
     }
-    function L(e, t, n, r, o) {
+    function R(e, t, n, r, o) {
       u({
         component_name: "batch_resolution_flow",
         custom_event_type: "resolution",
@@ -184,7 +180,19 @@ __d(
         message: o,
       });
     }
-    function E(e, t, n, r, o, a) {
+    function L(e, t, n, r, o) {
+      u({
+        component_name: "modal",
+        custom_event_type: "resolution",
+        button_type: "duplicate_as_draft",
+        event_source: e,
+        recommendation_type: t,
+        recommendation_hash_string: n,
+        current_action_ads_count: r,
+        message: o,
+      });
+    }
+    function E(e, t, n, r, o, a, i) {
       c({
         component_name: "batch_resolution_flow",
         custom_event_type: "impression",
@@ -194,6 +202,7 @@ __d(
         current_action_ads_count: r,
         message: o,
         www_request_id: a,
+        view_type: i,
       });
     }
     function k(e, t, n, r) {
@@ -243,22 +252,12 @@ __d(
       });
     }
     function $(e, t, n, r) {
-      var a = o("react-compiler-runtime").c(6),
-        i,
-        l;
-      (a[0] !== e || a[1] !== t || a[2] !== r || a[3] !== n
-        ? ((i = function () {
-            _(e, t, n, r);
-          }),
-          (l = [e, t, r, n]),
-          (a[0] = e),
-          (a[1] = t),
-          (a[2] = r),
-          (a[3] = n),
-          (a[4] = i),
-          (a[5] = l))
-        : ((i = a[4]), (l = a[5])),
-        s(i, l));
+      s(
+        function () {
+          _(e, t, n, r);
+        },
+        [e, t, r, n],
+      );
     }
     function P(e, t) {
       switch (e) {
@@ -319,15 +318,15 @@ __d(
     ((l.logDropOff = m),
       (l.logDropOffWithRecommendationType = p),
       (l.logImpression = _),
-      (l.logMidFlightNotificationImpression = f),
-      (l.logLearnMoreClick = g),
-      (l.logGuidanceCardCTAClick = y),
-      (l.logNavigation = C),
-      (l.logLoadingError = b),
-      (l.logPublish = v),
-      (l.logPublishWithRecommendationType = S),
-      (l.logPublishWithAdCount = R),
-      (l.logBatchResolutionPublish = L),
+      (l.logLearnMoreClick = f),
+      (l.logGuidanceCardCTAClick = h),
+      (l.logNavigation = y),
+      (l.logLoadingError = C),
+      (l.logPublish = b),
+      (l.logPublishWithRecommendationType = v),
+      (l.logPublishWithAdCount = S),
+      (l.logBatchResolutionPublish = R),
+      (l.logBatchResolutionDuplicateAsDraft = L),
       (l.logBatchResolutionImpression = E),
       (l.logOCREditSectionClick = k),
       (l.logLineClampToggle = I),

@@ -1,12 +1,10 @@
 __d(
   "KeyframesCanvasUtils",
   ["invariant", "KeyframesSchema"],
-  function (t, n, r, o, a, i, l) {
+  function (t, n, r, o, a, i, l, s) {
     "use strict";
-    var e = n("KeyframesSchema").StrokeLineCap,
-      s = n("KeyframesSchema").CommandType,
-      u = ["miter", "round", "bevel"];
-    function c(e) {
+    var e = ["miter", "round", "bevel"];
+    function u(e) {
       return (
         "rgba(" +
         Math.floor(e.red) +
@@ -19,26 +17,26 @@ __d(
         ")"
       );
     }
-    function d(t) {
-      switch (t) {
-        case e.Square:
+    function c(e) {
+      switch (e) {
+        case o("KeyframesSchema").StrokeLineCap.Square:
           return "square";
-        case e.Round:
+        case o("KeyframesSchema").StrokeLineCap.Round:
           return "round";
-        case e.Butt:
+        case o("KeyframesSchema").StrokeLineCap.Butt:
         default:
           return "butt";
       }
     }
-    function m(e, t) {
+    function d(e, t) {
       e.beginPath();
       for (var n of t)
         switch (n.type) {
-          case s.MoveTo:
+          case o("KeyframesSchema").CommandType.MoveTo:
             e.moveTo(n.point.x, n.point.y);
             break;
-          case s.CubicTo:
-            ((n.control1 && n.control2) || l(0, 2935),
+          case o("KeyframesSchema").CommandType.CubicTo:
+            ((n.control1 && n.control2) || s(0, 2935),
               e.bezierCurveTo(
                 n.control1.x,
                 n.control1.y,
@@ -48,8 +46,8 @@ __d(
                 n.point.y,
               ));
             break;
-          case s.QuadTo:
-            (n.control1 || l(0, 2936),
+          case o("KeyframesSchema").CommandType.QuadTo:
+            (n.control1 || s(0, 2936),
               e.quadraticCurveTo(
                 n.control1.x,
                 n.control1.y,
@@ -57,7 +55,7 @@ __d(
                 n.point.y,
               ));
             break;
-          case s.LineTo:
+          case o("KeyframesSchema").CommandType.LineTo:
             e.lineTo(n.point.x, n.point.y);
             break;
           default: {
@@ -66,12 +64,10 @@ __d(
           }
         }
     }
-    a.exports = {
-      drawPath: m,
-      getCanvasStyle: c,
-      getCanvasLineCap: d,
-      LINE_JOINS: u,
-    };
+    ((l.drawPath = d),
+      (l.getCanvasStyle = u),
+      (l.getCanvasLineCap = c),
+      (l.LINE_JOINS = e));
   },
-  null,
+  98,
 );

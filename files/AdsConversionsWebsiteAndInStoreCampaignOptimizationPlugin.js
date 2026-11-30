@@ -37,6 +37,13 @@ __d(
           getDefaultOptimizationGoal: r(
             "AdsOutcomeSalesWebsiteAndInStoreCampaignOptimizationPlugin",
           ).getDefaultOptimizationGoal,
+          getDefaultViewConversionWindowLength: function (t, n, o) {
+            return t === r("AdsAPIOptimizationGoals").VALUE
+              ? 1
+              : r(
+                  "AdsConversionsCampaignOptimizationPlugin",
+                ).getDefaultViewConversionWindowLength(t, n);
+          },
         },
       ),
       s = e;

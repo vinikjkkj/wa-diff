@@ -87,9 +87,6 @@ __d(
             isNew: !r && e.isNew(t),
           };
         }),
-        (n.__createRecord = function (t) {
-          return r("abstractMethod")(this.constructor.name, "__createRecord");
-        }),
         (n.__getData = function (t, n) {
           return this.$AdsPEBaseFieldGranularCombinedTableStore$p_6(t, !0);
         }),
@@ -113,7 +110,7 @@ __d(
             var p = this.__getLiveTableStore(),
               _ = this.__getLevel();
             if (_ === "adgroup") {
-              var f = p;
+              var f = this.__getLiveFieldGranularStore();
               m = n ? f.getSingleField(o, a) : f.getCachedSingleField(o, a);
             } else {
               var g = p.getState();
@@ -139,22 +136,10 @@ __d(
           (e.prototype.__invalidateCache.call(this),
             this.$AdsPEBaseFieldGranularCombinedTableStore$p_1.clear());
         }),
-        (n.__getDraftFragmentStore = function () {
+        (n.__getLiveFieldGranularStore = function () {
           return r("abstractMethod")(
             "AdsPEBaseFieldGranularCombinedTableStore",
-            "__getDraftFragmentStore",
-          );
-        }),
-        (n.__getLiveTableStore = function () {
-          return r("abstractMethod")(
-            "AdsPEBaseFieldGranularCombinedTableStore",
-            "__getLiveTableStore",
-          );
-        }),
-        (n.__getAllLiveFields = function () {
-          return r("abstractMethod")(
-            "AdsPEBaseFieldGranularCombinedTableStore",
-            "__getAllLiveFields",
+            "__getLiveFieldGranularStore",
           );
         }),
         t

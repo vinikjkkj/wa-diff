@@ -13,6 +13,9 @@ __d(
         secondary_id: { type: "FBID" },
         experience_entrypoint: { type: "Enum", enumType: 1 },
         display_experience_modal: { type: "String" },
+        ad_reject_maiba_source: { type: "Enum", enumType: 1 },
+        maiba_ad_reject_request_review_qe_unit_id: { type: "String" },
+        maiba_ad_reject_jewel_notifi: { type: "String" },
         adgroup_ids: { type: "FBIDVector" },
         selected_adgroup_ids: { type: "FBIDVector" },
         tab: {

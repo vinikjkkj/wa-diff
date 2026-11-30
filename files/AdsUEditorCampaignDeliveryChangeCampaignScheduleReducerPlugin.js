@@ -2,6 +2,7 @@ __d(
   "AdsUEditorCampaignDeliveryChangeCampaignScheduleReducerPlugin",
   [
     "AdsCampaignRecordAccessors",
+    "AdsFrequencyControlGKUtils",
     "AdsMutators",
     "AdsUEditorCampaignDeliveryChangeCampaignScheduleActionFlux",
     "AdsUEditorCampaignReducerUtils",
@@ -19,6 +20,12 @@ __d(
               e,
               t.campaignIDs,
               function (e, n) {
+                if (
+                  t.onlyForOptimizationGoal != null &&
+                  r("AdsCampaignRecordAccessors").optimization_goal.get(e) !==
+                    t.onlyForOptimizationGoal
+                )
+                  return e;
                 var a = e.adset_schedule;
                 if (
                   t.adsetSchedule.length === 0 &&
@@ -28,7 +35,15 @@ __d(
                   t.pacingType != null &&
                   t.pacingType.some(function (e) {
                     return e === "day_parting";
-                  })
+                  }) &&
+                  !(
+                    t.isUserInitiated === !0 &&
+                    e.frequency_control_specs != null &&
+                    e.frequency_control_specs.size > 0 &&
+                    o(
+                      "AdsFrequencyControlGKUtils",
+                    ).isAccountEligibleForTargetFrequencyDaypartingFrictionMediumRock()
+                  )
                 )
                   return e;
                 var i = t.adsetSchedule,

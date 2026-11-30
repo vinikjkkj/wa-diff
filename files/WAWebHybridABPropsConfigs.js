@@ -10,6 +10,7 @@ __d(
       ai_3p_bot_creation_disabled: [44366, "bool", !1, !1],
       ai_3p_bot_product_enabled: [33090, "bool", !1, !1],
       ai_3p_bot_service_disabled: [44365, "bool", !1, !1],
+      ai_3p_bot_sunset_end_date: [44718, "int", 20270114, 20270114],
       ai_bizai_2way_integration_history_sync_pre_chatd_enabled: [
         26614,
         "bool",
@@ -248,6 +249,7 @@ __d(
       enable_new_call_link_representation: [16589, "bool", !1, !1],
       enable_new_ongoing_call_cell_ui: [11426, "bool", !1, !0],
       enable_offer_v2_upgrade: [26435, "bool", !1, !1],
+      enable_opportunistic_vod_sharpen: [44713, "bool", !1, !1],
       enable_poll_results_contact_info_entry_point: [33818, "bool", !1, !1],
       enable_poll_settings_label_improved_layout: [32778, "bool", !1, !1],
       enable_pre_warm_audio_component: [15994, "bool", !1, !1],

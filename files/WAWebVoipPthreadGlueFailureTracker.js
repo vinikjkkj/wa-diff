@@ -173,9 +173,9 @@ __d(
         ? r("WAWebODS").incr(
             "web.call.voip_init.wasm_artifact.worker_glue.pinned_load_failed_bound",
           )
-        : o(
-            "WAWebCoreActionsODS",
-          ).logCallVoipInitWasmArtifactWorkerGluePinnedLoadFailedUnattributed(),
+        : r("WAWebODS").incr(
+            "web.call.voip_init.wasm_artifact.worker_glue.pinned_load_failed_unattributed",
+          ),
         o("WALogger")
           .ERROR(
             p ||
@@ -266,9 +266,9 @@ __d(
       }
       return (
         n === "unused" &&
-          (o(
-            "WAWebCoreActionsODS",
-          ).logCallVoipInitWasmArtifactWorkerGlueStuckWorkerTerminated(),
+          (r("WAWebODS").incr(
+            "web.call.voip_init.wasm_artifact.worker_glue.stuck_worker_terminated",
+          ),
           o("WALogger").LOG(
             g ||
               (g = babelHelpers.taggedTemplateLiteralLoose([

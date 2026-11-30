@@ -1,11 +1,6 @@
 __d(
   "AdsTargetingRelaxationDTEService",
-  [
-    "AdsAPIOptimizationGoals",
-    "AdsTargetingRelaxationBAUService",
-    "AdsTargetingRelaxationService",
-    "vulture",
-  ],
+  ["AdsAPIOptimizationGoals", "AdsTargetingRelaxationService"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -22,6 +17,9 @@ __d(
           );
         }
         (babelHelpers.inheritsLoose(t, e),
+          (t.isDefaultOptedOutOptimizationGoal = function (n) {
+            return n != null && t.$AdsTargetingRelaxationDTEService$p_2.has(n);
+          }),
           (t.isEligibleForRelaxation = function (n) {
             return !!(
               t.$AdsTargetingRelaxationDTEService$p_1.has(n) ||
@@ -33,15 +31,6 @@ __d(
           (n.getMessageTypeToShow = function () {
             return this.isDteOnGoal ? "safe" : "unsafe";
           }),
-          (n.shouldShowDTEMessage = function () {
-            return (r("vulture")("H45_nUaiWyRYkJsKDTRfWS8RJPk="), !0);
-          }),
-          (n.isTransitionFromNoneToDTE = function () {
-            return (
-              r("vulture")("OxPh2j8kLh55EIgeE8jldMfZ-c4="),
-              r("AdsTargetingRelaxationBAUService").isNotRelaxed(this.objective)
-            );
-          }),
           (n.getTargetingOptimizationFieldValue = function () {
             return this.isDteOnGoal ? "expansion_all" : "none";
           }),
@@ -50,9 +39,6 @@ __d(
           }),
           (n.isDTaaS = function () {
             return !1;
-          }),
-          (n.isNotRelaxed = function () {
-            return (r("vulture")("RlJ0F_01D6O4x32RC5F1_aQTnas="), !1);
           }),
           (n.isDTEDefaultOptedIn = function () {
             return this.isDteOnGoal;

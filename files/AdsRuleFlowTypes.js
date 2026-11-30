@@ -55,6 +55,7 @@ __d(
         "EXECUTE_DIALOG",
         "EXECUTING",
         "PREVIEW",
+        "RECOMMENDED_RULES",
         "RULE_LIST_DIALOG",
         "RULE_HISTORY_DIALOG",
         "VIEW_ACTIVE_RULES_DIALOG",

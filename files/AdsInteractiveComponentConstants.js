@@ -10,10 +10,7 @@ __d(
       m,
       p,
       _,
-      f,
-      g = "1001530549444",
-      h = "1001547657418",
-      y = (p = r("immutable")).Map(
+      f = (m = r("immutable")).Map(
         ((e = {}),
         (e.question_text = "Poll Question"),
         (e.option_a_text = "option 1"),
@@ -21,7 +18,7 @@ __d(
         (e.theme_color = "FF6F9FFB"),
         e),
       ),
-      C = p.Map(
+      g = m.Map(
         ((u = {}),
         (u.question_text = "Poll Question"),
         (u.option_a_text = "option 1"),
@@ -29,15 +26,15 @@ __d(
         (u.link_display = "http://displaylink.com"),
         u),
       ),
-      b = p.Map(
+      h = m.Map(
         ((c = {}),
-        (c.question_text = P().toString()),
-        (c.option_a_text = N(!0).toString()),
-        (c.option_b_text = N(!1).toString()),
+        (c.question_text = I().toString()),
+        (c.option_a_text = T(!0).toString()),
+        (c.option_b_text = T(!1).toString()),
         (c.theme_color = "FF6F9FFB"),
         c),
       ),
-      v = p.Map(
+      y = m.Map(
         ((d = {}),
         (d.x = 0.5),
         (d.y = 0.5),
@@ -46,59 +43,45 @@ __d(
         (d.rotation = 0),
         d),
       ),
-      S = p.Map(
-        ((m = {}),
-        (m.x = 0.5),
-        (m.y = 0.5),
-        (m.width = 0.65),
-        (m.height = 0.15313236),
-        (m.rotation = 0),
-        m),
-      ),
-      R = "POLL",
-      L = "COUNTDOWN",
-      E = "CTA_STICKER",
-      k = "PRODUCT_TAG",
-      I = { value: { link: "", link_format: "VIDEO_LPP" }, type: "LEARN_MORE" },
-      T = p.List([
+      C = "POLL",
+      b = "CTA_STICKER",
+      v = "PRODUCT_TAG",
+      S = { value: { link: "", link_format: "VIDEO_LPP" }, type: "LEARN_MORE" },
+      R = m.List([
         { platform: "facebook", position: "feed" },
         { platform: "facebook", position: "story" },
       ]),
-      D = p.List([
-        (_ = r("AdsAPIObjectives")).APP_INSTALLS,
-        _.BRAND_AWARENESS,
-        _.CONVERSIONS,
-        _.LINK_CLICKS,
-        _.REACH,
+      L = m.List([
+        (p = r("AdsAPIObjectives")).APP_INSTALLS,
+        p.BRAND_AWARENESS,
+        p.CONVERSIONS,
+        p.LINK_CLICKS,
+        p.REACH,
       ]),
-      x = p.List([
-        (f = r("AdCampaignDestination")).APP,
-        f.MESSENGER,
-        f.WHATSAPP,
+      E = m.List([
+        (_ = r("AdCampaignDestination")).APP,
+        _.MESSENGER,
+        _.WHATSAPP,
       ]),
-      $ = p.List([f.WHATSAPP]);
-    function P() {
-      return s._(/*BTDS*/ "Which would you choose?");
+      k = m.List([_.WHATSAPP]);
+    function I() {
+      return s._(/*BTDS*/ "");
     }
-    function N(e) {
-      return e ? s._(/*BTDS*/ "Choice 1") : s._(/*BTDS*/ "Choice 2");
+    function T(e) {
+      return e ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
-    ((l.WATCH_AND_BROWSE_VIDEO_ID = g),
-      (l.WATCH_AND_INSTALL_VIDEO_ID = h),
-      (l.DEFAULT_POLL_SPEC = y),
-      (l.DEFAULT_POLL_SPEC_WITH_DISPLAY_LINK = C),
-      (l.DEFAULT_POLL_SPEC_PANEL_V2 = b),
-      (l.DEFAULT_POLL_POSITION_SPEC = v),
-      (l.DEFAULT_COUNTDOWN_POSITION_SPEC = S),
-      (l.INTERACTIVE_COMPONENT_POLL_TYPE = R),
-      (l.INTERACTIVE_COMPONENT_COUNTDOWN_TYPE = L),
-      (l.INTERACTIVE_CTA_STICKER = E),
-      (l.SHOPPING_PRODUCT_TAG = k),
-      (l.DEFAULT_CTA_DATA = I),
-      (l.SUPPORTED_PLACEMENTS = T),
-      (l.SUPPORTED_OBJECTIVES = D),
-      (l.UNSUPPORTED_DESTINATION_FOR_LINK_CLICKS = x),
-      (l.UNSUPPORTED_DESTINATION_FOR_CONVERSIONS = $));
+    ((l.DEFAULT_POLL_SPEC = f),
+      (l.DEFAULT_POLL_SPEC_WITH_DISPLAY_LINK = g),
+      (l.DEFAULT_POLL_SPEC_PANEL_V2 = h),
+      (l.DEFAULT_POLL_POSITION_SPEC = y),
+      (l.INTERACTIVE_COMPONENT_POLL_TYPE = C),
+      (l.INTERACTIVE_CTA_STICKER = b),
+      (l.SHOPPING_PRODUCT_TAG = v),
+      (l.DEFAULT_CTA_DATA = S),
+      (l.SUPPORTED_PLACEMENTS = R),
+      (l.SUPPORTED_OBJECTIVES = L),
+      (l.UNSUPPORTED_DESTINATION_FOR_LINK_CLICKS = E),
+      (l.UNSUPPORTED_DESTINATION_FOR_CONVERSIONS = k));
   },
   226,
 );

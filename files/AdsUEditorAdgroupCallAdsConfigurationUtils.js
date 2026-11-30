@@ -3,7 +3,6 @@ __d(
   [
     "AdsAdgroupRecordAccessors",
     "adsConvertAdObjectRecordToPlainJS",
-    "gkx",
     "immutable",
     "isEmptyObject",
   ],
@@ -50,21 +49,17 @@ __d(
       );
     }
     function d(e) {
-      var t = r(
-        "AdsAdgroupRecordAccessors",
-      ).creative.asset_feed_spec.call_ads_configuration.delete(e);
-      if (r("gkx")("4369")) {
-        var n,
-          o =
-            (n = r("adsConvertAdObjectRecordToPlainJS")(t).creative) == null
-              ? void 0
-              : n.asset_feed_spec;
-        if (o != null && r("isEmptyObject")(o))
-          return r("AdsAdgroupRecordAccessors").creative.asset_feed_spec.delete(
-            t,
-          );
-      }
-      return t;
+      var t,
+        n = r(
+          "AdsAdgroupRecordAccessors",
+        ).creative.asset_feed_spec.call_ads_configuration.delete(e),
+        o =
+          (t = r("adsConvertAdObjectRecordToPlainJS")(n).creative) == null
+            ? void 0
+            : t.asset_feed_spec;
+      return o != null && r("isEmptyObject")(o)
+        ? r("AdsAdgroupRecordAccessors").creative.asset_feed_spec.delete(n)
+        : n;
     }
     ((l.setBusinessHours = e),
       (l.clearBusinessHours = s),

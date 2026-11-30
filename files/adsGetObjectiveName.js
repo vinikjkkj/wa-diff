@@ -17,7 +17,7 @@ __d(
         i === void 0 && (i = !1),
         i === !0 && e === r("AdsAPIObjectives").OUTCOME_SALES)
       )
-        return s._(/*BTDS*/ "Awareness and Sales");
+        return s._(/*BTDS*/ "");
       if (n === !0)
         return a
           ? o("AdsODAXObjectiveStrings").getObjectiveNameLowerCase(e)

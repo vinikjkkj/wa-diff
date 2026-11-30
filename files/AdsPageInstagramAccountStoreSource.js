@@ -8,49 +8,113 @@ __d(
     "AdsPageInstagramAccountStoreSourceServerLoadedQuery.graphql",
     "AdsPageInstagramAccountStoreSourceServerQuery.graphql",
     "IGShoppingReviewStatus",
+    "Promise",
+    "RelayHooks",
     "ReverseInteropStoreSourceBase",
     "ShopStatus",
     "TypeCoercionUtils",
     "amFetchPreloadedQuery",
+    "clearTimeout",
+    "err",
+    "getErrorSafe",
     "getJSEnumSafe",
     "gkx",
     "justknobx",
     "promiseDone",
     "readClientFragment",
+    "relay-runtime",
+    "setTimeout",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
       s,
       u,
-      c =
+      c,
+      d = 5e3,
+      m =
         e !== void 0
           ? e
           : (e = n("AdsPageInstagramAccountStoreSourceServerQuery.graphql")),
-      d =
+      p =
         s !== void 0
           ? s
           : (s = n(
               "AdsPageInstagramAccountStoreSourceServerLoadedQuery.graphql",
             )),
-      m =
+      _ =
         u !== void 0
           ? u
           : (u = n("AdsPageInstagramAccountStoreSourceFragment.graphql")),
-      p = (function (e) {
+      f = (function (e) {
         function t() {
-          return e.apply(this, arguments) || this;
+          for (var t, n = arguments.length, r = new Array(n), o = 0; o < n; o++)
+            r[o] = arguments[o];
+          return (
+            (t = e.call.apply(e, [this].concat(r)) || this),
+            (t.$AdsPageInstagramAccountStoreSource$p_1 = new Map()),
+            (t.$AdsPageInstagramAccountStoreSource$p_2 = new Map()),
+            (t.$AdsPageInstagramAccountStoreSource$p_3 = new Map()),
+            (t.$AdsPageInstagramAccountStoreSource$p_4 = new Map()),
+            babelHelpers.assertThisInitialized(t) ||
+              babelHelpers.assertThisInitialized(t)
+          );
         }
         babelHelpers.inheritsLoose(t, e);
-        var n = t.prototype;
+        var a = t.prototype;
         return (
-          (n.__getQuery = function () {
-            return d;
+          (a.registerPageRefetchOutcomeWaiter = function (t) {
+            var e,
+              r,
+              o,
+              a =
+                ((e = this.$AdsPageInstagramAccountStoreSource$p_3.get(t)) !=
+                null
+                  ? e
+                  : 0) + 1;
+            (this.$AdsPageInstagramAccountStoreSource$p_3.set(t, a),
+              this.$AdsPageInstagramAccountStoreSource$p_5(t, a));
+            var i =
+              (r = this.$AdsPageInstagramAccountStoreSource$p_2.get(t)) != null
+                ? r
+                : [];
+            (i.push(a), this.$AdsPageInstagramAccountStoreSource$p_2.set(t, i));
+            var l = function () {},
+              s = new (c || (c = n("Promise")))(function (e) {
+                l = e;
+              }),
+              u =
+                (o = this.$AdsPageInstagramAccountStoreSource$p_4.get(t)) !=
+                null
+                  ? o
+                  : new Map();
+            return (
+              u.set(a, l),
+              this.$AdsPageInstagramAccountStoreSource$p_4.set(t, u),
+              { generation: a, promise: s }
+            );
           }),
-          (n.__getVariables = function () {
+          (a.failPageRefetchOutcomeWaiter = function (t, n) {
+            var e = this.$AdsPageInstagramAccountStoreSource$p_2.get(t);
+            if (e != null) {
+              var r = e.filter(function (e) {
+                return e !== n;
+              });
+              r.length > 0
+                ? this.$AdsPageInstagramAccountStoreSource$p_2.set(t, r)
+                : this.$AdsPageInstagramAccountStoreSource$p_2.delete(t);
+            }
+            this.$AdsPageInstagramAccountStoreSource$p_6(t, n, {
+              status: "failed",
+            });
+          }),
+          (a.__getQuery = function () {
+            return p;
+          }),
+          (a.__getVariables = function () {
             return { skip_ibta: !1, skip_pbta: !1 };
           }),
-          (n.__getGQLParams = function (t) {
+          (a.__getGQLParams = function (t) {
             return {
               ids: t.map(function (e) {
                 return e.toString();
@@ -59,27 +123,77 @@ __d(
               skip_pbta: !1,
             };
           }),
-          (n.__fetchQuery = function (t, n) {
+          (a.load = function (n, r, o) {
+            var t =
+              typeof o == "boolean"
+                ? o
+                : (o == null ? void 0 : o.isRefetch) === !0;
+            e.prototype.load.call(this, n, r, t);
+          }),
+          (a.__fetchQuery = function (t, n, o) {
+            o === void 0 && (o = !1);
             var e = r("justknobx")._("4280");
             if (t.length >= e && r("gkx")("23731"))
-              this.$AdsPageInstagramAccountStoreSource$p_1(t, n);
+              this.$AdsPageInstagramAccountStoreSource$p_7(t, n, o);
             else
-              for (var o of t)
-                this.$AdsPageInstagramAccountStoreSource$p_1([o], n);
+              for (var a of t)
+                this.$AdsPageInstagramAccountStoreSource$p_7([a], n, o);
           }),
-          (n.$AdsPageInstagramAccountStoreSource$p_1 = function (t, n) {
+          (a.$AdsPageInstagramAccountStoreSource$p_7 = function (t, a, l) {
             var e = this,
-              o = t.map(function (e) {
-                return e.toString();
-              }),
-              a = "loaded_pages",
-              l = "Page";
-            this.updateRecords(o, a, l);
-            var s = this.__getGQLParams(t),
-              u = r("amFetchPreloadedQuery")(this.__environment, c, s, {
-                fetchPolicy: "store-or-network",
-              })
-                .toPromise()
+              s = new Map();
+            t.forEach(function (t) {
+              var n;
+              s.set(
+                t,
+                l
+                  ? e.$AdsPageInstagramAccountStoreSource$p_8(t)
+                  : (n = e.$AdsPageInstagramAccountStoreSource$p_3.get(t)) !=
+                      null
+                    ? n
+                    : 0,
+              );
+            });
+            var u;
+            try {
+              var d = t.map(function (e) {
+                  return e.toString();
+                }),
+                p = "loaded_pages",
+                _ = "Page";
+              this.updateRecords(d, p, _);
+              var f = this.__getGQLParams(t),
+                g = function () {
+                  return (
+                    l
+                      ? o("RelayHooks").fetchQuery(e.__environment, m, f, {
+                          fetchPolicy: "network-only",
+                        })
+                      : r("amFetchPreloadedQuery")(e.__environment, m, f, {
+                          fetchPolicy: "store-or-network",
+                        })
+                  ).toPromise();
+                },
+                h =
+                  l === !0
+                    ? this.$AdsPageInstagramAccountStoreSource$p_9(f)
+                    : null,
+                y =
+                  l === !0
+                    ? this.$AdsPageInstagramAccountStoreSource$p_10(t)
+                    : [];
+              (h != null && y.push(h),
+                (u =
+                  y.length > 0
+                    ? (c || (c = n("Promise"))).all(y).then(function () {
+                        return g();
+                      })
+                    : g()));
+            } catch (e) {
+              this.$AdsPageInstagramAccountStoreSource$p_11(t, a, s, e);
+              return;
+            }
+            var C = u
                 .then(function (t) {
                   var n, r;
                   return {
@@ -88,7 +202,7 @@ __d(
                         t == null || (r = t.pages) == null
                           ? void 0
                           : r.map(function (t) {
-                              return e.$AdsPageInstagramAccountStoreSource$p_2(
+                              return e.$AdsPageInstagramAccountStoreSource$p_12(
                                 t,
                               );
                             })) != null
@@ -96,48 +210,271 @@ __d(
                         : [],
                   };
                 })
-                .catch(function (o) {
-                  var a = new Map();
-                  return (
-                    t.forEach(function (e) {
-                      a.set(e, o);
-                    }),
-                    r(
-                      "AdsInstagramAccountPageBatchLoadErrorDataAction",
-                    ).dispatch(
-                      { errors: a },
-                      {
-                        line: "458",
-                        module: "AdsPageInstagramAccountStoreSource.js",
-                        moduleID: i.id,
-                      },
+                .then(function (n) {
+                  var o = new Set(
+                      t
+                        .filter(function (t) {
+                          var n;
+                          return (
+                            ((n =
+                              e.$AdsPageInstagramAccountStoreSource$p_3.get(
+                                t,
+                              )) != null
+                              ? n
+                              : 0) === s.get(t)
+                          );
+                        })
+                        .map(function (e) {
+                          return e.toString();
+                        }),
                     ),
-                    e.handleFetchQueryError(t, n, o)
-                  );
-                });
-            r("promiseDone")(u, function (t) {
-              if (
-                (t == null ? void 0 : t.pages) != null &&
-                t.pages.length > 0
-              ) {
-                var n = new Map();
-                (t.pages.forEach(function (e) {
-                  (e == null ? void 0 : e.id) != null && n.set(e.id, e);
+                    a = new Map();
+                  if (
+                    (n == null ? void 0 : n.pages) != null &&
+                    n.pages.length > 0
+                  ) {
+                    var l = new Map();
+                    (n.pages.forEach(function (e) {
+                      (e == null ? void 0 : e.id) != null &&
+                        o.has(e.id) &&
+                        (l.set(e.id, e), a.set(e.id, e));
+                    }),
+                      l.size > 0 &&
+                        r(
+                          "AdsInstagramAccountPageBatchLoadedDataAction",
+                        ).dispatch(
+                          { specs: l },
+                          {
+                            line: "598",
+                            module: "AdsPageInstagramAccountStoreSource.js",
+                            moduleID: i.id,
+                          },
+                        ));
+                  }
+                  n != null &&
+                    t.forEach(function (t) {
+                      var n,
+                        r,
+                        o,
+                        i = s.get(t);
+                      if (i != null) {
+                        if (
+                          ((n =
+                            e.$AdsPageInstagramAccountStoreSource$p_3.get(t)) !=
+                          null
+                            ? n
+                            : 0) !== i
+                        ) {
+                          e.$AdsPageInstagramAccountStoreSource$p_6(t, i, {
+                            status: "superseded",
+                          });
+                          return;
+                        }
+                        var l = a.get(t.toString()),
+                          u = (function (e) {
+                            if (
+                              Array.isArray(e) &&
+                              e.length === 2 &&
+                              e[0] === !0
+                            )
+                              return { status: "missing_page" };
+                            if (
+                              Array.isArray(e) &&
+                              e.length === 2 &&
+                              e[0] === !1 &&
+                              e[1] === !0
+                            )
+                              return { status: "success_with_accounts" };
+                            if (
+                              Array.isArray(e) &&
+                              e.length === 2 &&
+                              e[0] === !1 &&
+                              e[1] === !1
+                            )
+                              return { status: "success_without_accounts" };
+                            throw Error(
+                              "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                                e,
+                            );
+                          })([
+                            l == null,
+                            ((r =
+                              l == null ||
+                              (o = l.instagram_accounts) == null ||
+                              (o = o.data) == null
+                                ? void 0
+                                : o.length) != null
+                              ? r
+                              : 0) > 0,
+                          ]);
+                        e.$AdsPageInstagramAccountStoreSource$p_6(t, i, u);
+                      }
+                    });
+                })
+                .catch(function (n) {
+                  e.$AdsPageInstagramAccountStoreSource$p_11(t, a, s, n);
+                })
+                .then(function () {
+                  e.notifyDataChange();
                 }),
-                  n.size > 0 &&
-                    r("AdsInstagramAccountPageBatchLoadedDataAction").dispatch(
-                      { specs: n },
-                      {
-                        line: "473",
-                        module: "AdsPageInstagramAccountStoreSource.js",
-                        moduleID: i.id,
-                      },
-                    ));
-              }
-              e.notifyDataChange();
+              b = C.then(
+                function () {},
+                function () {},
+              );
+            (this.$AdsPageInstagramAccountStoreSource$p_13(t, b),
+              r("promiseDone")(b, function () {
+                e.$AdsPageInstagramAccountStoreSource$p_14(t, b);
+              }),
+              r("promiseDone")(C));
+          }),
+          (a.$AdsPageInstagramAccountStoreSource$p_11 = function (t, n, o, a) {
+            var e = this,
+              l = r("getErrorSafe")(a),
+              s = t.filter(function (t) {
+                var n;
+                return (
+                  ((n = e.$AdsPageInstagramAccountStoreSource$p_3.get(t)) !=
+                  null
+                    ? n
+                    : 0) === o.get(t)
+                );
+              }),
+              u = new Map();
+            (s.forEach(function (t) {
+              u.set(t, l);
+              var n = o.get(t);
+              n != null && e.failPageRefetchOutcomeWaiter(t, n);
+            }),
+              u.size > 0 &&
+                (r("AdsInstagramAccountPageBatchLoadErrorDataAction").dispatch(
+                  { errors: u },
+                  {
+                    line: "665",
+                    module: "AdsPageInstagramAccountStoreSource.js",
+                    moduleID: i.id,
+                  },
+                ),
+                this.handleFetchQueryError(s, n, l)));
+          }),
+          (a.$AdsPageInstagramAccountStoreSource$p_8 = function (t) {
+            var e,
+              n = this.$AdsPageInstagramAccountStoreSource$p_2.get(t),
+              r = n == null ? void 0 : n.shift();
+            if (
+              ((n == null ? void 0 : n.length) === 0 &&
+                this.$AdsPageInstagramAccountStoreSource$p_2.delete(t),
+              r != null)
+            )
+              return r;
+            var o =
+              ((e = this.$AdsPageInstagramAccountStoreSource$p_3.get(t)) != null
+                ? e
+                : 0) + 1;
+            return (
+              this.$AdsPageInstagramAccountStoreSource$p_3.set(t, o),
+              this.$AdsPageInstagramAccountStoreSource$p_5(t, o),
+              o
+            );
+          }),
+          (a.$AdsPageInstagramAccountStoreSource$p_5 = function (t, n) {
+            var e = this,
+              r = this.$AdsPageInstagramAccountStoreSource$p_4.get(t);
+            r == null ||
+              r.forEach(function (r, o) {
+                o < n &&
+                  e.$AdsPageInstagramAccountStoreSource$p_6(t, o, {
+                    status: "superseded",
+                  });
+              });
+          }),
+          (a.$AdsPageInstagramAccountStoreSource$p_6 = function (t, n, r) {
+            var e = this.$AdsPageInstagramAccountStoreSource$p_4.get(t),
+              o = e == null ? void 0 : e.get(n);
+            o != null &&
+              (e == null || e.delete(n),
+              (e == null ? void 0 : e.size) === 0 &&
+                this.$AdsPageInstagramAccountStoreSource$p_4.delete(t),
+              o(r));
+          }),
+          (a.$AdsPageInstagramAccountStoreSource$p_10 = function (t) {
+            var e = this,
+              n = new Set();
+            return (
+              t.forEach(function (t) {
+                var r;
+                (r = e.$AdsPageInstagramAccountStoreSource$p_1.get(t)) ==
+                  null ||
+                  r.forEach(function (e) {
+                    n.add(e);
+                  });
+              }),
+              Array.from(n)
+            );
+          }),
+          (a.$AdsPageInstagramAccountStoreSource$p_13 = function (t, n) {
+            var e = this;
+            t.forEach(function (t) {
+              var r,
+                o =
+                  (r = e.$AdsPageInstagramAccountStoreSource$p_1.get(t)) != null
+                    ? r
+                    : new Set();
+              (o.add(n), e.$AdsPageInstagramAccountStoreSource$p_1.set(t, o));
             });
           }),
-          (n.__getCached = function (t, n) {
+          (a.$AdsPageInstagramAccountStoreSource$p_14 = function (t, n) {
+            var e = this;
+            t.forEach(function (t) {
+              var r = e.$AdsPageInstagramAccountStoreSource$p_1.get(t);
+              (r == null || r.delete(n),
+                (r == null ? void 0 : r.size) === 0 &&
+                  e.$AdsPageInstagramAccountStoreSource$p_1.delete(t));
+            });
+          }),
+          (a.$AdsPageInstagramAccountStoreSource$p_9 = function (t) {
+            var e = o("relay-runtime").createOperationDescriptor(
+                o("relay-runtime").getRequest(m),
+                t,
+                { force: !0 },
+              ),
+              a = o("relay-runtime").__internal.getObservableForActiveRequest(
+                this.__environment,
+                e.request,
+              );
+            return a == null
+              ? null
+              : new (c || (c = n("Promise")))(function (e, t) {
+                  var n = !1,
+                    o = null,
+                    i = function (t) {
+                      var e;
+                      n ||
+                        ((n = !0),
+                        r("clearTimeout")(l),
+                        (e = o) == null || e.unsubscribe(),
+                        t());
+                    },
+                    l = r("setTimeout")(function () {
+                      i(function () {
+                        t(
+                          r("err")(
+                            "Timed out waiting for the active Page request",
+                          ),
+                        );
+                      });
+                    }, d);
+                  ((o = a.subscribe({
+                    complete: function () {
+                      return i(e);
+                    },
+                    error: function () {
+                      return i(e);
+                    },
+                  })),
+                    n && o.unsubscribe());
+                });
+          }),
+          (a.__getCached = function (t, n) {
             var e = this,
               o = t.map(function (t) {
                 var n = e.__getGQLParams([t]);
@@ -145,20 +482,20 @@ __d(
                   key: t,
                   value: r("readClientFragment")(
                     e.__environment,
-                    c,
                     m,
+                    _,
                     n,
                     { skip_ibta: !1, skip_pbta: !1 },
                     t.toString(),
                     function (t) {
-                      return e.$AdsPageInstagramAccountStoreSource$p_2(t);
+                      return e.$AdsPageInstagramAccountStoreSource$p_12(t);
                     },
                   ),
                 };
               });
             return o;
           }),
-          (n.$AdsPageInstagramAccountStoreSource$p_2 = function (t) {
+          (a.$AdsPageInstagramAccountStoreSource$p_12 = function (t) {
             var e, n, a, l;
             if (t != null) {
               var s =
@@ -735,7 +1072,7 @@ __d(
           t
         );
       })(r("ReverseInteropStoreSourceBase"));
-    l.default = p;
+    l.default = f;
   },
   98,
 );

@@ -107,7 +107,7 @@ __d(
       return {
         argumentDefinitions: [],
         kind: "Fragment",
-        metadata: { vultureHash: "vSNf3fXOvQikGAKVjnu8NxtoZj4=" },
+        metadata: null,
         name: "XFBAdTargetGeoLocationsAdObjectSpecResolver",
         selections: [
           {

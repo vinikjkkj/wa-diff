@@ -72,11 +72,9 @@ __d(
               return this.$AdsVideoStore$p_2.message;
             switch (this.$AdsVideoStore$p_2.error_code) {
               case 200:
-                return s._(
-                  /*BTDS*/ "You may not have permission to edit this video, please upload a new one and try again.",
-                );
+                return s._(/*BTDS*/ "");
               default:
-                return s._(/*BTDS*/ "Caption Upload Failed.");
+                return s._(/*BTDS*/ "");
             }
           }),
           (n.__getActionTypes = function () {
@@ -250,25 +248,25 @@ __d(
               "AdsVideoAdsVideoCaptionChangeDefaultLocaleErrorDataAction",
             ).dispatch(
               { error: t },
-              { line: "299", module: "AdsVideoStore.js", moduleID: i.id },
+              { line: "295", module: "AdsVideoStore.js", moduleID: i.id },
             );
           }),
           (n.$AdsVideoStore$p_7 = function (t) {
             r("AdsVideoAdsVideoCaptionUploadErrorDataAction").dispatch(
               { error: t },
-              { line: "307", module: "AdsVideoStore.js", moduleID: i.id },
+              { line: "303", module: "AdsVideoStore.js", moduleID: i.id },
             );
           }),
           (n.$AdsVideoStore$p_4 = function (t) {
             r("AdsVideoAdsVideoCaptionEditSuccessDataAction").dispatch(
               { video: t, timestamp: Date.now() },
-              { line: "311", module: "AdsVideoStore.js", moduleID: i.id },
+              { line: "307", module: "AdsVideoStore.js", moduleID: i.id },
             );
           }),
           (n.$AdsVideoStore$p_6 = function (t) {
             r("AdsVideoAdsVideoCaptionRemoveErrorDataAction").dispatch(
               { error: t },
-              { line: "318", module: "AdsVideoStore.js", moduleID: i.id },
+              { line: "314", module: "AdsVideoStore.js", moduleID: i.id },
             );
           }),
           t

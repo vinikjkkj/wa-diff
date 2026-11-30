@@ -13,6 +13,8 @@ __d(
       CARD_STATUS: "card_status",
       CONFIGURED_STATUS: "configured_status",
       CTA_MESSAGE_ID: "cta_message_id",
+      CUSTOM_LABELS: "custom_labels",
+      CUSTOM_LABELS_OPERATION: "custom_labels_operation",
       DELIVERY_INFO: "delivery_info",
       DELIVERY_STATUS: "delivery_status",
       DELIVERY_STATUS_STATUS: "delivery_status_status",
@@ -131,6 +133,7 @@ __d(
       APP_SITE_VISIT: "campaign.actions:app_site_visit",
       APP_STORY: "campaign.app_story",
       APP_USE: "campaign.app_use",
+      AUTO_SCALE_CONFIG: "auto_scale_config",
       AUTOMATION_UNIFIED_CAMPAIGN_TYPE: "automation_unified_campaign_type",
       AVERAGE_PURCHASES_CONVERSION_VALUE:
         "campaign.average_purchases_conversion_value",
@@ -177,6 +180,7 @@ __d(
       CLICK_TO_CALL_NATIVE_CALL_PLACED:
         "campaign.click_to_call_native_call_placed",
       CLICKS: "campaign.clicks",
+      CLIENT_IDEMPOTENCY_KEY: "client_idempotency_key",
       COLLABORATIVE_ADS_PARTNER_INFO: "collaborative_ads_partner_info",
       COST_PER: "campaign.cost_per",
       COST_PER_2_SEC_CONTINUOUS_VIDEO_VIEW:
@@ -228,6 +232,8 @@ __d(
         "campaign.cost_per_action_type:omni_tutorial_completion",
       COST_PER_OMNI_VIEW_CONTENT:
         "campaign.cost_per_action_type:omni_view_content",
+      COST_PER_ONSITE_CONVERSION_ENGAGED_PAGE_VIEW:
+        "campaign.cost_per_action_type:onsite_conversion.engaged_page_view",
       COST_PER_ONSITE_CONVERSION_FLOW_COMPLETE:
         "campaign.cost_per_action_type:onsite_conversion.flow_complete",
       COST_PER_ONSITE_CONVERSION_MESSAGING_CONVERSATION_STARTED_7D:
@@ -335,6 +341,7 @@ __d(
       IS_DIRECT_SEND_CAMPAIGN: "is_direct_send_campaign",
       IS_DRAFT_ONLY: "is_draft_only",
       IS_FULL_FUNNEL: "is_full_funnel",
+      IS_HP1_ENABLED: "is_hp1_enabled",
       IS_JOB_OPENNING_POST: "is_job_openning_post",
       IS_META_MOMENT_MAKER_ENABLED: "is_meta_moment_maker_enabled",
       IS_ODAX_CAMPAIGN_GROUP: "is_odax_campaign_group",
@@ -489,6 +496,8 @@ __d(
       ONSITE_CONVERSION_ADD_TO_CART: "campaign.onsite_conversion.add_to_cart",
       ONSITE_CONVERSION_ADD_TO_WISHLIST_VALUES:
         "campaign.action_values:onsite_conversion.add_to_wishlist",
+      ONSITE_CONVERSION_ENGAGED_PAGE_VIEW:
+        "campaign.actions:onsite_conversion.engaged_page_view",
       ONSITE_CONVERSION_FLOW_COMPLETE_VALUES:
         "campaign.action_values:onsite_conversion.flow_complete",
       ONSITE_CONVERSION_LEAD_GROUPED_VALUES:
@@ -517,6 +526,7 @@ __d(
       RESULT: "campaign.result",
       RESULT_ROAS: "campaign.result_roas",
       RESULT_VALUES: "campaign.result_values",
+      RF_CAMPAIGN_TYPE: "rf_campaign_type",
       RF_PREDICTION_ID: "rf_prediction_id",
       RSVP: "campaign.rsvp",
       SCALE_GOOD_CAMPAIGN: "scale_good_campaign",

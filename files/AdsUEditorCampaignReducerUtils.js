@@ -1,6 +1,6 @@
 __d(
   "AdsUEditorCampaignReducerUtils",
-  ["ifRequired", "vulture"],
+  ["ifRequired"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = "flex_schedule_match_cta";
@@ -23,15 +23,9 @@ __d(
             return a;
           var o = a;
           return (
-            r("ifRequired")(
-              "AdsEditingCampaignDataReducerUtils",
-              function (n) {
-                o = n.callReduce(t, a, i, e);
-              },
-              function () {
-                r("vulture")("kV-1o4fgFgDOC2tuVYggJ4Ub_eg=");
-              },
-            ),
+            r("ifRequired")("AdsEditingCampaignDataReducerUtils", function (n) {
+              o = n.callReduce(t, a, i, e);
+            }),
             o
           );
         };

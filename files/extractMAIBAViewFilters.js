@@ -1,0 +1,108 @@
+__d(
+  "extractMAIBAViewFilters",
+  [
+    "AdsAIContextLightweightUtils",
+    "AdsAIContextPathUtils",
+    "AdsInsightsTimeRangeUtil",
+    "AdsManagerAppContext",
+    "LocalDate",
+    "LocalDateInterval",
+    "gkx",
+    "isStringNullOrEmpty",
+    "qex",
+  ],
+  function (t, n, r, o, a, i, l) {
+    "use strict";
+    function e() {
+      var e,
+        t,
+        n,
+        a = o("AdsAIContextPathUtils").getURLParams(),
+        i = a.pathname,
+        l = a.searchParams,
+        u = o("AdsAIContextLightweightUtils").determineView(i);
+      switch (u) {
+        case "ACCOUNT_OVERVIEW":
+          return ((e = { preset: "last_7d" }), { metrics_date_range: e });
+        case "TABLE":
+          if (((e = s(l)), e == null)) {
+            var c;
+            if (
+              ((t =
+                r("AdsManagerAppContext") == null ||
+                (c = r("AdsManagerAppContext").getValue("DATE_PRESET")) == null
+                  ? void 0
+                  : c.toString()),
+              t === void 0)
+            ) {
+              var d, m;
+              n = {
+                start:
+                  r("AdsManagerAppContext") == null ||
+                  (d = r("AdsManagerAppContext").getValue(
+                    "DATE_INTERVAL_START",
+                  )) == null
+                    ? void 0
+                    : d.toString(),
+                end:
+                  r("AdsManagerAppContext") == null ||
+                  (m = r("AdsManagerAppContext").getValue(
+                    "DATE_INTERVAL_END",
+                  )) == null
+                    ? void 0
+                    : m.toString(),
+              };
+            }
+            e = { interval: n, preset: t };
+          }
+          return { metrics_date_range: e };
+        case "ADS_REPORTING":
+          return { metrics_date_range: s(l) };
+      }
+      return null;
+    }
+    function s(e) {
+      var t = e.get("time_range");
+      if (
+        (t == null && (t = e.get("date")),
+        t == null && (t = e.get("insights_date")),
+        t != null)
+      ) {
+        var n = t.split(","),
+          o = n[0],
+          a = n[1];
+        if (!r("isStringNullOrEmpty")(o)) {
+          var i = o.split("_"),
+            l = i[0],
+            s = i[1],
+            c = u(l, s);
+          return c == null
+            ? r("isStringNullOrEmpty")(a)
+              ? null
+              : { preset: a }
+            : { preset: a, interval: c };
+        }
+        return { preset: a };
+      }
+      return null;
+    }
+    function u(e, t) {
+      var n = r("LocalDate").fromISOStringNullable(e),
+        a = r("LocalDate").fromISOStringNullable(t),
+        i;
+      if (r("gkx")("25503")) {
+        if (n == null || a == null || n.compare(a) > 0) return null;
+        i = r("LocalDateInterval").create(n, a);
+      } else {
+        if ((n == null || a == null) && r("qex")._("2928") === !0) return null;
+        i = r("LocalDateInterval").fromStrings(e, t);
+      }
+      var l = o("AdsInsightsTimeRangeUtil").intervalToAPIParams(i),
+        s = l.since,
+        u = l.until;
+      return { start: s, end: u };
+    }
+    l.default = e;
+  },
+  98,
+);

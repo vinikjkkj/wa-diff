@@ -236,7 +236,7 @@ __d(
       return {
         argumentDefinitions: [],
         kind: "Fragment",
-        metadata: { vultureHash: "JnGTKvOzLeknamGA_YhIzFxlAXw=" },
+        metadata: null,
         name: "AdCreativeInteractiveComponentsSpecSpecificationAdObjectSpecResolver",
         selections: [
           {

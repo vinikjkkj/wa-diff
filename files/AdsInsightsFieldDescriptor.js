@@ -4,6 +4,7 @@ __d(
     "AdsInsightsActionFieldTypes",
     "AdsInsightsAttributionWindow",
     "AdsInsightsColumn",
+    "AdsMgmtCustomLabelsStringOperations",
     "AdsMgmtCustomMetricsStringOperations",
     "AdsReportStoreVisitsFields",
     "FBLogger",
@@ -15,12 +16,11 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = new RegExp(
-        "^([\\w\\.]+?)(?:_(" +
-          r("getObjectValues")(r("AdsInsightsAttributionWindow")).join("|") +
-          "))?$",
-      ),
-      s = new Set(Object.values(r("AdsReportStoreVisitsFields")));
-    function u(t) {
+      "^([\\w\\.]+?)(?:_(" +
+        r("getObjectValues")(r("AdsInsightsAttributionWindow")).join("|") +
+        "))?$",
+    );
+    function s(t) {
       if (t == null)
         return (
           r("FBLogger")("insights_field").warn(
@@ -35,7 +35,7 @@ __d(
           ),
           {}
         );
-      var n = c(t);
+      var n = u(t);
       switch (n.length) {
         case 1:
           var a = r("nullthrows")(
@@ -44,12 +44,16 @@ __d(
             ),
             i = a[0],
             l = a[1],
-            u = a[2];
-          return u && o("AdsInsightsActionFieldTypes").isResultsType(l)
+            s = a[2];
+          return s && o("AdsInsightsActionFieldTypes").isResultsType(l)
             ? {
                 actionType: l,
                 actionFieldType: l,
-                attributionWindow: u,
+                attributionWindow: r("getObjectValues")(
+                  r("AdsInsightsAttributionWindow"),
+                ).find(function (e) {
+                  return e === s;
+                }),
                 resultsType: l,
               }
             : o("AdsInsightsActionFieldTypes").isResultsType(t)
@@ -59,8 +63,12 @@ __d(
           if (n[0] === r("AdsInsightsColumn").RELEVANCE_SCORE)
             return { relevanceScoreSubfield: n[1] };
           if (n[0] === r("AdsInsightsColumn").STORE_VISITS) {
-            var m = n[1];
-            return s.has(m) ? { storeVisitsSubfield: m } : { simpleField: t };
+            var d = r("getObjectValues")(r("AdsReportStoreVisitsFields")).find(
+              function (e) {
+                return e === n[1];
+              },
+            );
+            return d != null ? { storeVisitsSubfield: d } : { simpleField: t };
           } else {
             if (o("AdsMgmtCustomMetricsStringOperations").isCMColumnID(t))
               return {
@@ -70,26 +78,31 @@ __d(
                 ).getAttbWdwFromColumnID(t),
                 customMetricID: n[1],
               };
+            if (
+              o("AdsMgmtCustomLabelsStringOperations").isCustomLabelColumnID(t)
+            )
+              return { customLabelID: n[1] };
             if (n[0] === "conversion_annotations") {
-              var p = n[1],
-                _ = p.lastIndexOf(":"),
-                f;
+              var m = n[1],
+                p = m.lastIndexOf(":"),
+                _;
               return (
-                _ > -1 && ((p = n[1].slice(0, _)), (f = n[1].slice(_ + 1))),
+                p > -1 && ((m = n[1].slice(0, p)), (_ = n[1].slice(p + 1))),
                 {
                   actionFieldType: "conversion_annotations",
-                  annotatedField: p,
+                  annotatedField: m,
                   attributionWindow: r("getObjectValues")(
                     r("AdsInsightsAttributionWindow"),
                   ).find(function (e) {
-                    return e === f;
+                    return e === _;
                   }),
                 }
               );
             } else {
-              var g = d(n);
+              var f,
+                g = c(n);
               if (g != null) return g;
-              var h = n[0].match(e),
+              var h = (f = n[0].match(e)) != null ? f : [],
                 y = h[0],
                 C = h[1],
                 b = h[2],
@@ -106,7 +119,11 @@ __d(
               return {
                 actionFieldType: C,
                 actionType: v,
-                attributionWindow: b,
+                attributionWindow: r("getObjectValues")(
+                  r("AdsInsightsAttributionWindow"),
+                ).find(function (e) {
+                  return e === b;
+                }),
                 conversionID: L,
               };
             }
@@ -115,14 +132,14 @@ __d(
           throw r("err")("Invalid field ID: " + t);
       }
     }
-    function c(e) {
+    function u(e) {
       var t = e.split(":");
       if (e === "" || t.length === 0) return [];
       var n = t[0],
         r = t.slice(1).join(":");
       return r !== "" ? [n, r] : [n];
     }
-    function d(t) {
+    function c(t) {
       var n = r("nullthrows")(t[0].match(e)),
         o = n[0],
         a = n[1],
@@ -138,7 +155,11 @@ __d(
           return {
             actionFieldType: a,
             actionType: t[1],
-            attributionWindow: i,
+            attributionWindow: r("getObjectValues")(
+              r("AdsInsightsAttributionWindow"),
+            ).find(function (e) {
+              return e === i;
+            }),
             customEventName: l.slice(1).join("."),
           };
         var s = l.slice(0, 2).join(".");
@@ -152,15 +173,18 @@ __d(
           return {
             actionFieldType: a,
             actionType: t[1],
-            attributionWindow: i,
+            attributionWindow: r("getObjectValues")(
+              r("AdsInsightsAttributionWindow"),
+            ).find(function (e) {
+              return e === i;
+            }),
             customEventName: l.slice(2).join("."),
           };
       }
       return null;
     }
-    var m = r("memoizeStringOnly")(u),
-      p = d;
-    ((l.get = m), (l.tryGetCustomEvent = p));
+    var d = r("memoizeStringOnly")(s);
+    l.get = d;
   },
   98,
 );

@@ -17,7 +17,7 @@ __d(
         r("XAdsStandaloneCertificationController").getURIBuilder().getURI(),
       );
     }
-    var d = u._(/*BTDS*/ "Review"),
+    var d = u._(/*BTDS*/ ""),
       m = r("immutable").Map([
         [
           2859002,

@@ -4,12 +4,6 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
-      return !1;
-    }
-    function s(e) {
-      return !1;
-    }
-    function u(e) {
       var t = o("AdsODAXUtils").maybeTranslateObjective(
         e.objective,
         r("AdsPromotedObjectTypes").WEB_AND_SHOP,
@@ -22,9 +16,7 @@ __d(
           return !1;
       }
     }
-    ((l.isOmnichannelShopAutomaticCampaign = e),
-      (l.isShopsAdsIncentiveProgram = s),
-      (l.isShopsAdsIncentiveProgramEligible = u));
+    l.isShopsAdsIncentiveProgramEligible = e;
   },
   98,
 );

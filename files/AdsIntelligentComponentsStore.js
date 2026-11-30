@@ -25,23 +25,12 @@ __d(
     "use strict";
     var e,
       s = 100,
-      u = new Set();
-    function c(e) {
-      var t = e.tip_id;
-      t == null ||
-        t === "" ||
-        u.has(t) ||
-        (u.add(t),
-        r("setTimeout")(function () {
-          (u.delete(t), o("AYMTTipDismissalNotifier").notifyTipDismissal(t));
-        }, 0));
-    }
-    var d = r("immutable").Record({
+      u = r("immutable").Record({
         mountedContainers: r("immutable").Map(),
         closedMessages: r("immutable").Set(),
         resetCapCycle: 0,
       }),
-      m = (function (t) {
+      c = (function (t) {
         function n() {
           return t.call(this, e || (e = r("AdsDataAtom"))) || this;
         }
@@ -49,7 +38,7 @@ __d(
         var a = n.prototype;
         return (
           (a.getInitialState = function () {
-            return d();
+            return u();
           }),
           (a.__getActionTypes = function () {
             return [
@@ -87,7 +76,30 @@ __d(
               ? ((e = e.remove(n)), t.set("mountedContainers", e))
               : t;
           }),
-          (a.$AdsIntelligentComponentsStore$p_4 = function (t, n, o, a) {
+          (a.$AdsIntelligentComponentsStore$p_4 = function (t, n) {
+            for (var e = t, r = 0; r < n.changes.length; r++) {
+              var o = n.changes[r];
+              switch (o.type) {
+                case "mount": {
+                  e = this.$AdsIntelligentComponentsStore$p_2(
+                    e,
+                    o.messageID,
+                    o.messageFormat,
+                    o.componentName,
+                    o.messageGroup,
+                    o.validateCondition,
+                  );
+                  break;
+                }
+                case "unmount": {
+                  e = this.$AdsIntelligentComponentsStore$p_3(e, o.messageID);
+                  break;
+                }
+              }
+            }
+            return e;
+          }),
+          (a.$AdsIntelligentComponentsStore$p_5 = function (t, n, o, a) {
             a === void 0 && (a = []);
             var e = r("AdsIntelligentComponentsMessageContentStore").getAYMTTip(
               t,
@@ -131,109 +143,99 @@ __d(
                   t
                 );
               case o("AdsIntelligentComponentsMountingBatchActionFlux")
-                .actionType: {
-                for (var i = t, l = 0; l < e.changes.length; l++) {
-                  var u = e.changes[l];
-                  switch (u.type) {
-                    case "mount": {
-                      i = this.$AdsIntelligentComponentsStore$p_2(
-                        i,
-                        u.messageID,
-                        u.messageFormat,
-                        u.componentName,
-                        u.messageGroup,
-                        u.validateCondition,
-                      );
-                      break;
-                    }
-                    case "unmount": {
-                      i = this.$AdsIntelligentComponentsStore$p_3(
-                        i,
-                        u.messageID,
-                      );
-                      break;
-                    }
-                  }
-                }
-                return i;
-              }
+                .actionType:
+                return this.$AdsIntelligentComponentsStore$p_4(t, e);
               case o("AdsIntelligentComponentsClickMessageActionFlux")
                 .actionType: {
-                var d = e.messageID,
-                  m = this.$AdsIntelligentComponentsStore$p_4(
-                    d,
-                    "Failed to click message " + d + ". It is not visible.",
-                    o("AYMTClientSideLogging").logClickNew,
+                var i = e.messageID,
+                  l = this.$AdsIntelligentComponentsStore$p_5(
+                    i,
+                    "Failed to click message " + i + ". It is not visible.",
+                    function (t) {
+                      (o("AYMTClientSideLogging").logClickNew(t),
+                        e.shouldClose &&
+                          o(
+                            "AYMTTipDismissalNotifier",
+                          ).notifyTipDismissalAfterDispatch(t.tip_id));
+                    },
                   );
-                return m
+                return l
                   ? t
                   : e.shouldClose
-                    ? this.$AdsIntelligentComponentsStore$p_1(t, d)
+                    ? this.$AdsIntelligentComponentsStore$p_1(t, i)
                     : t;
               }
               case o("AdsIntelligentComponentsCloseMessageActionFlux")
                 .actionType: {
-                var p,
-                  _,
-                  f,
-                  g,
-                  h = e.messageID,
-                  y = e.step,
-                  C = this.$AdsIntelligentComponentsStore$p_4(
-                    h,
-                    "Failed to close message " + h + ". It is not visible.",
+                var u,
+                  c,
+                  d,
+                  m,
+                  p = e.messageID,
+                  _ = e.step,
+                  f = this.$AdsIntelligentComponentsStore$p_5(
+                    p,
+                    "Failed to close message " + p + ". It is not visible.",
                     function (e) {
                       (o("AYMTClientSideLogging").logXoutNew(e, void 0, !1),
-                        c(e));
+                        o(
+                          "AYMTTipDismissalNotifier",
+                        ).notifyTipDismissalAfterDispatch(e.tip_id));
                     },
                   );
-                if (C) return t;
-                var b = t.get("mountedContainers"),
-                  v =
-                    (p = e.messageFormat) != null
-                      ? p
-                      : (_ = b.get(h)) == null
+                if (f) return t;
+                var g = t.get("mountedContainers"),
+                  h =
+                    (u = e.messageFormat) != null
+                      ? u
+                      : (c = g.get(p)) == null
                         ? void 0
-                        : _.messageFormat;
+                        : c.messageFormat;
                 return (
                   o("AHGLogUtils").logXOut(
-                    v != null ? v : "",
-                    (f = (g = b.get(h)) == null ? void 0 : g.componentName) !=
-                      null
-                      ? f
-                      : "",
                     h,
+                    (d = (m = g.get(p)) == null ? void 0 : m.componentName) !=
+                      null
+                      ? d
+                      : "",
+                    p,
                     r(
                       "AdsIntelligentComponentsMessageContentStore",
-                    ).getFBJoinerKey(h),
-                    y,
+                    ).getFBJoinerKey(p),
+                    _,
                   ),
-                  this.$AdsIntelligentComponentsStore$p_1(t, h)
+                  this.$AdsIntelligentComponentsStore$p_1(t, p)
                 );
               }
               case o("AdsIntelligentComponentsCompleteTourActionFlux")
                 .actionType: {
-                var S = e.messageID,
-                  R = this.$AdsIntelligentComponentsStore$p_4(
-                    S,
-                    "Failed to complete tour " + S + ". It is not visible.",
-                    o("AYMTClientSideLogging").logTourCompleteNew,
+                var y = e.messageID,
+                  C = this.$AdsIntelligentComponentsStore$p_5(
+                    y,
+                    "Failed to complete tour " + y + ". It is not visible.",
+                    function (t) {
+                      (o("AYMTClientSideLogging").logTourCompleteNew(t),
+                        e.shouldClose &&
+                          o(
+                            "AYMTTipDismissalNotifier",
+                          ).notifyTipDismissalAfterDispatch(t.tip_id));
+                    },
                   );
-                return R
+                return C
                   ? t
                   : e.shouldClose
-                    ? this.$AdsIntelligentComponentsStore$p_1(t, S)
+                    ? this.$AdsIntelligentComponentsStore$p_1(t, y)
                     : t;
               }
               case o("AdsIntelligentComponentsTourStepActionFlux").actionType: {
-                var L = e.messageID,
-                  E = e.step;
+                var b = e.messageID,
+                  v = e.step;
                 return (
-                  this.$AdsIntelligentComponentsStore$p_4(
-                    L,
-                    "Failed to step tour " + L + ". It is not visible.",
+                  this.$AdsIntelligentComponentsStore$p_5(
+                    b,
+                    "Failed to step tour " + b + ". It is not visible.",
                     o("AYMTClientSideLogging").logTourStepImpressionNew,
-                    [E],
+                    [v],
                   ),
                   t
                 );
@@ -245,9 +247,9 @@ __d(
           n
         );
       })(r("FluxReduceStore"));
-    m.__moduleID = i.id;
-    var p = new m();
-    l.default = p;
+    c.__moduleID = i.id;
+    var d = new c();
+    l.default = d;
   },
   98,
 );

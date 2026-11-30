@@ -1,20 +1,20 @@
 __d(
   "dangerouslyBypassDispatchError",
-  [],
-  function (t, n, r, o, a, i) {
+  ["setTimeout"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
       for (
-        var t = arguments.length, n = new Array(t > 1 ? t - 1 : 0), r = 1;
-        r < t;
-        r++
+        var t = arguments.length, n = new Array(t > 1 ? t - 1 : 0), o = 1;
+        o < t;
+        o++
       )
-        n[r - 1] = arguments[r];
-      window.setTimeout(function () {
+        n[o - 1] = arguments[o];
+      r("setTimeout")(function () {
         e.apply(null, n);
       }, 0);
     }
-    i.default = e;
+    l.default = e;
   },
-  66,
+  98,
 );

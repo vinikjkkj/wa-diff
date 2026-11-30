@@ -5,6 +5,7 @@ __d(
     "AdsAPICampaignRecordUtils",
     "AdsAPIObjectives",
     "AdsAPIOptimizationGoals",
+    "AdsBulkValueUtils",
     "AdsCFFindEligiblePageStoreUtils",
     "AdsConversionsWhatsAppCampaignOptimizationPlugin",
     "AdsInterfacesLogger",
@@ -13,12 +14,29 @@ __d(
     "AdsSmartDefaultPageUtils",
     "AdsUEditorMessagingDestinationUtils",
     "AdsWhatsAppFeatureGating",
+    "AdsWhatsAppUtils",
     "CTWAAdsOptimizationStoreUtils",
     "CTXDefaultingStoreUtils",
+    "qex",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = babelHelpers.extends(
+    function e(e, t) {
+      if ((e == null ? void 0 : e.has_whatsapp_business_number) === !0)
+        return !1;
+      var n =
+        typeof t == "string"
+          ? t
+          : o("AdsBulkValueUtils").getUniformValueOrDefault(t, null);
+      return (
+        n != null &&
+        o("AdsWhatsAppUtils").getIsSelectedPageMultiNumberBusiness(n, e)
+      );
+    }
+    function s() {
+      return r("qex")._("1774") === !0;
+    }
+    var u = babelHelpers.extends(
         {},
         r("AdsConversionsWhatsAppCampaignOptimizationPlugin"),
         {
@@ -28,19 +46,20 @@ __d(
             objective: r("AdsAPIObjectives").OUTCOME_SALES,
             promotedObjectType: r("AdsPromotedObjectTypes").WHATSAPP,
           },
-          getSupportedOptimizationGoals: function (t) {
-            var e,
-              n,
-              a = o("AdsUEditorMessagingDestinationUtils").isMultiDestination(
-                t.destinationType,
+          getSupportedOptimizationGoals: function (n) {
+            var t,
+              a,
+              i,
+              l = o("AdsUEditorMessagingDestinationUtils").isMultiDestination(
+                n.destinationType,
               ),
-              i =
-                t.pageID != null
+              u =
+                n.pageID != null
                   ? o("AdsCFFindEligiblePageStoreUtils").getPage(
-                      (e = t.pageID) == null ? void 0 : e.getValues()[0],
+                      (t = n.pageID) == null ? void 0 : t.getValues()[0],
                     )
                   : null;
-            if (a)
+            if (l)
               return [
                 r("AdsAPIOptimizationGoals").CONVERSATIONS,
                 r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS,
@@ -53,27 +72,34 @@ __d(
                   r("AdsAPIOptimizationGoals").IMPRESSIONS,
                 ],
               );
-            var l = t.objective === r("AdsAPIObjectives").OUTCOME_SALES,
-              s =
+            var c = n.objective === r("AdsAPIObjectives").OUTCOME_SALES,
+              d =
                 o("AdsUEditorMessagingDestinationUtils").isWA(
-                  t.destinationType,
+                  n.destinationType,
                 ) &&
-                l &&
+                c &&
                 o(
                   "CTWAAdsOptimizationStoreUtils",
                 ).getIsCTWAPurchaseConversionsOptimizationGoalEligible(
-                  i == null ? void 0 : i.id,
+                  u == null ? void 0 : u.id,
                   !0,
                 )
                   ? [r("AdsAPIOptimizationGoals").MESSAGING_PURCHASE_CONVERSION]
                   : [],
-              u =
-                ((n = t.enableConversationsOptimizationForWhatsApp) != null
-                  ? n
+              m =
+                ((a = n.enableConversationsOptimizationForWhatsApp) != null
+                  ? a
                   : !1) &&
-                (i == null ? void 0 : i.has_whatsapp_business_number) === !0;
+                ((u == null ? void 0 : u.has_whatsapp_business_number) === !0 ||
+                  (e(
+                    u,
+                    (i = n.promotedObject) == null
+                      ? void 0
+                      : i.page_whatsapp_number_id,
+                  ) &&
+                    s()));
             return [].concat(
-              u ? [r("AdsAPIOptimizationGoals").CONVERSATIONS] : [],
+              m ? [r("AdsAPIOptimizationGoals").CONVERSATIONS] : [],
               [r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS],
               o("AdsLandingPageViewsUtils").shouldUseLPVToVisitsRebranding()
                 ? []
@@ -82,75 +108,86 @@ __d(
                 r("AdsAPIOptimizationGoals").IMPRESSIONS,
                 r("AdsAPIOptimizationGoals").REACH,
               ],
-              s,
+              d,
             );
           },
-          getDefaultOptimizationGoal: function (t) {
-            var e,
-              n,
-              a = o("AdsUEditorMessagingDestinationUtils").isMultiDestination(
-                (e = t.campaign) == null ? void 0 : e.destination_type,
+          getDefaultOptimizationGoal: function (n) {
+            var t,
+              a,
+              i,
+              l = o("AdsUEditorMessagingDestinationUtils").isMultiDestination(
+                (t = n.campaign) == null ? void 0 : t.destination_type,
               ),
-              i =
-                (n = t.campaign) == null || (n = n.promoted_object) == null
+              u =
+                (a = n.campaign) == null || (a = a.promoted_object) == null
                   ? void 0
-                  : n.page_id,
-              l =
-                i != null
-                  ? o("AdsCFFindEligiblePageStoreUtils").getPage(i)
+                  : a.page_id,
+              c =
+                u != null
+                  ? o("AdsCFFindEligiblePageStoreUtils").getPage(u)
                   : null,
-              s = t.account,
-              u = t.campaign,
-              c = t.campaignGroup,
-              d = t.pageID;
-            if (u && c) {
-              var m = o("AdsSmartDefaultPageUtils").getDefaultPageID(u, s, c),
-                p = o("AdsAPICampaignRecordUtils").getDestinationType(u),
-                _ = o("AdsAPICampaignGroupRecordUtils").getObjective(c),
-                f = o(
+              d = n.account,
+              m = n.campaign,
+              p = n.campaignGroup,
+              _ = n.pageID;
+            if (m && p) {
+              var f = o("AdsSmartDefaultPageUtils").getDefaultPageID(m, d, p),
+                g = o("AdsAPICampaignRecordUtils").getDestinationType(m),
+                h = o("AdsAPICampaignGroupRecordUtils").getObjective(p),
+                y = o(
                   "CTXDefaultingStoreUtils",
                 ).getDefaultOptimizationGoalByObjectiveAndPageID(
-                  _,
-                  p,
-                  d != null ? d : m,
+                  h,
+                  g,
+                  _ != null ? _ : f,
                   null,
                 );
-              if (f != null) {
-                var g,
-                  h = f[0],
-                  y = f[1];
+              if (y != null) {
+                var C,
+                  b = y[0],
+                  v = y[1];
                 return (
                   o("CTWAAdsOptimizationStoreUtils").logCTWADFODefaultingEvent(
-                    d,
-                    s,
                     _,
+                    d,
                     h,
-                    y,
+                    b,
+                    v,
                   ),
                   r("AdsInterfacesLogger").log({
                     eventName: "ctx_optimization_goal_defaulting",
                     data:
-                      ((g = {}),
-                      (g.caller = "plugin_default_optimization_goal"),
-                      (g.campaign_destination_type = p),
-                      (g.objective = _),
-                      (g.optimization_goal = h),
-                      (g.page_id = d != null ? d : m),
-                      (g.source = y),
-                      (g.campaign_id = u == null ? void 0 : u.id),
-                      g),
+                      ((C = {}),
+                      (C.caller = "plugin_default_optimization_goal"),
+                      (C.campaign_destination_type = g),
+                      (C.objective = h),
+                      (C.optimization_goal = b),
+                      (C.page_id = _ != null ? _ : f),
+                      (C.source = v),
+                      (C.campaign_id = m == null ? void 0 : m.id),
+                      C),
                   }),
-                  h
+                  b
                 );
               }
             }
-            return a ||
-              ((l == null ? void 0 : l.has_whatsapp_business_number) === !0 &&
+            return l ||
+              ((c == null ? void 0 : c.has_whatsapp_business_number) === !0 &&
                 o(
                   "AdsWhatsAppFeatureGating",
-                ).shouldSalesObjectiveWhatsAppDefaultConversations())
+                ).shouldSalesObjectiveWhatsAppDefaultConversations()) ||
+              (e(
+                c,
+                (i = n.campaign) == null || (i = i.promoted_object) == null
+                  ? void 0
+                  : i.page_whatsapp_number_id,
+              ) &&
+                o(
+                  "AdsWhatsAppFeatureGating",
+                ).shouldSalesObjectiveWhatsAppDefaultConversations() &&
+                s())
               ? r("AdsAPIOptimizationGoals").CONVERSATIONS
-              : i != null
+              : u != null
                 ? o("AdsLandingPageViewsUtils").shouldUseLPVToVisitsRebranding()
                   ? r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS
                   : r("AdsAPIOptimizationGoals").LINK_CLICKS
@@ -158,8 +195,8 @@ __d(
           },
         },
       ),
-      s = e;
-    l.default = s;
+      c = u;
+    l.default = c;
   },
   98,
 );

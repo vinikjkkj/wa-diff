@@ -1,6 +1,11 @@
 __d(
   "AdsReservationInAuctionPredictionManager",
-  ["AdsReservationInAuctionConstants", "ReservationInAuctionEstimatesClient"],
+  [
+    "AdsReservationInAuctionConstants",
+    "ReservationInAuctionEstimatesClient",
+    "clearTimeout",
+    "setTimeout",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = (function () {
@@ -9,14 +14,14 @@ __d(
         }
         var t = e.prototype;
         return (
-          (t.predictTargetFrequencyInAuction = function (t, n, r, a) {
+          (t.predictTargetFrequencyInAuction = function (t, n, a, i) {
             var e = this,
-              i = this.$1.get(t);
-            (i && window.clearTimeout(i),
-              (i = window.setTimeout(function () {
-                return e.$2(t, n, r, a);
+              l = this.$1.get(t);
+            (l != null && r("clearTimeout")(l),
+              (l = r("setTimeout")(function () {
+                return e.$2(t, n, a, i);
               }, o("AdsReservationInAuctionConstants").TARGET_FREQUENCY_IN_AUCTION_DELAY)),
-              this.$1.set(t, i));
+              this.$1.set(t, l));
           }),
           (t.$2 = function (t, n, r, a) {
             (this.$1.set(t, null),

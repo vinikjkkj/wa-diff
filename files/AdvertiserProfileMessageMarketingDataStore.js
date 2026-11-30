@@ -38,7 +38,19 @@ __d(
             )),
       p = (function (e) {
         function t() {
-          return e.call(this, u || (u = r("AdsDataAtom"))) || this;
+          return (
+            e.call(
+              this,
+              u || (u = r("AdsDataAtom")),
+              void 0,
+              void 0,
+              function (e) {
+                return function (n, r) {
+                  e(n, r);
+                };
+              },
+            ) || this
+          );
         }
         babelHelpers.inheritsLoose(t, e);
         var n = t.prototype;
@@ -66,7 +78,7 @@ __d(
                   "isAccountEligibleForMessengerMarketingMessages",
                 ).isAccountEligibleForMessengerMarketingMessages();
             if (!n) {
-              r("gkx")("10486") && this.__dispatchDataUpdatedAction();
+              this.__dispatchDataUpdatedAction();
               return;
             }
             c.load();

@@ -63,6 +63,20 @@ __d(
                   {
                     alias: null,
                     args: null,
+                    kind: "ScalarField",
+                    name: "last_used_objective",
+                    storageKey: null,
+                  },
+                  {
+                    alias: null,
+                    args: null,
+                    kind: "ScalarField",
+                    name: "last_used_buying_type",
+                    storageKey: null,
+                  },
+                  {
+                    alias: null,
+                    args: null,
                     concreteType: "XFBXAdsSmartDefaultControllerDefaultData",
                     kind: "LinkedField",
                     name: "leads",

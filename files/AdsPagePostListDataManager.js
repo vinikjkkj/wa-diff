@@ -12,15 +12,13 @@ __d(
     "GraphAPIPaging",
     "adsPagePostResponseShaper",
     "promiseDone",
-    "whitelistObjectKeys",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e = "U",
       u = 150,
       c = 15,
-      d = ["created_time", "id"],
-      m = (function (t) {
+      d = (function (t) {
         function n() {
           return t.apply(this, arguments) || this;
         }
@@ -62,8 +60,12 @@ __d(
                     a,
                   ),
                 ),
-              this.__handleSuccess.bind(this, ["load"], n, null),
-              this.__handleError.bind(this, ["load"], n, null),
+              function (e) {
+                return t.__handleSuccess(["load"], n, null, e);
+              },
+              function (e) {
+                return t.__handleError(["load"], n, null, e);
+              },
             );
           }),
           (a.getStopFn = function (t) {
@@ -79,13 +81,14 @@ __d(
                 return e.promotion_status !== "ineligible";
               })
               .forEach(function (t) {
-                ((t.id = t.promotable_id),
+                var n;
+                ((t.id = (n = t.promotable_id) != null ? n : t.id),
                   e.set(t.id, r("adsPagePostResponseShaper")(t)));
               }),
               r("AdsPagePostBatchLoadedDataAction").dispatch(
                 { posts: e, versions: null },
                 {
-                  line: "124",
+                  line: "128",
                   module: "AdsPagePostListDataManager.js",
                   moduleID: i.id,
                 },
@@ -96,7 +99,7 @@ __d(
               r("AdsPagePostListPartialLoadDataAction").dispatch(
                 { pageID: t, pagePosts: n },
                 {
-                  line: "133",
+                  line: "137",
                   module: "AdsPagePostListDataManager.js",
                   moduleID: i.id,
                 },
@@ -107,12 +110,12 @@ __d(
             t.forEach(function (t, n) {
               e.$AdsPagePostListDataManagerClass$p_3(t.data);
               var o = t.data.map(function (e) {
-                return r("whitelistObjectKeys")(e, d);
+                return { created_time: e.created_time, id: e.id };
               });
               r("AdsPagePostListLoadedDataAction").dispatch(
                 { pageID: n, pagePosts: o },
                 {
-                  line: "148",
+                  line: "152",
                   module: "AdsPagePostListDataManager.js",
                   moduleID: i.id,
                 },
@@ -124,7 +127,7 @@ __d(
               return r("AdsPagePostListLoadErrorDataAction").dispatch(
                 { pageID: t },
                 {
-                  line: "158",
+                  line: "161",
                   module: "AdsPagePostListDataManager.js",
                   moduleID: i.id,
                 },
@@ -132,14 +135,14 @@ __d(
             });
           }),
           (a.__getObjectTypeLabel = function () {
-            return s._(/*BTDS*/ "Page");
+            return s._(/*BTDS*/ "");
           }),
           n
         );
       })(r("AdsBaseListDataManager")),
-      p = new m(),
-      _ = p;
-    l.default = _;
+      m = new d(),
+      p = m;
+    l.default = p;
   },
   226,
 );

@@ -58,49 +58,45 @@ __d(
           "mobile_store_with_matching_application",
       },
       _ = {};
-    ((_[c.IOS] = s._(/*BTDS*/ "Apple App Store")),
-      (_[c.IPAD] = s._(/*BTDS*/ "Apple App Store for iPad")),
-      (_[c.ANDROID] = s._(/*BTDS*/ "Google Play Store")),
-      (_[c.DESKTOP_CANVAS] = s._(/*BTDS*/ "Facebook Canvas")),
-      (_[c.AMAZON] = s._(/*BTDS*/ "Amazon Appstore")),
-      (_[c.WINDOWS] = s._(/*BTDS*/ "Windows Store")),
-      (_[c.GAMEROOM] = s._(/*BTDS*/ "Facebook Gameroom")),
-      (_[c.INSTANT_GAME] = s._(/*BTDS*/ "Games")),
-      (_[c.OCULUS] = s._(/*BTDS*/ "Oculus App Store")),
-      (_[c.SAMSUNG] = s._(/*BTDS*/ "Samsung Galaxy Store")),
-      (_[c.XIAOMI] = s._(/*BTDS*/ "Xiaomi GetApps Store")),
-      (_[c.HORIZON_WORLD] = s._(/*BTDS*/ "Worlds in Meta Horizon")));
+    ((_[c.IOS] = s._(/*BTDS*/ "")),
+      (_[c.IPAD] = s._(/*BTDS*/ "")),
+      (_[c.ANDROID] = s._(/*BTDS*/ "")),
+      (_[c.DESKTOP_CANVAS] = s._(/*BTDS*/ "")),
+      (_[c.AMAZON] = s._(/*BTDS*/ "")),
+      (_[c.WINDOWS] = s._(/*BTDS*/ "")),
+      (_[c.GAMEROOM] = s._(/*BTDS*/ "")),
+      (_[c.INSTANT_GAME] = s._(/*BTDS*/ "")),
+      (_[c.OCULUS] = s._(/*BTDS*/ "")),
+      (_[c.SAMSUNG] = s._(/*BTDS*/ "")),
+      (_[c.XIAOMI] = s._(/*BTDS*/ "")),
+      (_[c.HORIZON_WORLD] = s._(/*BTDS*/ "")));
     var f = {};
-    ((f[m.ITUNES] = s._(/*BTDS*/ "Apple App Store")),
-      (f[m.ITUNES_IPAD] = s._(/*BTDS*/ "Apple App Store for iPad")),
-      (f[m.GOOGLE_PLAY] = s._(/*BTDS*/ "Google Play Store")),
-      (f[m.FB_CANVAS] = s._(/*BTDS*/ "Facebook Canvas")),
-      (f[m.AMAZON] = s._(/*BTDS*/ "Amazon Appstore")),
-      (f[m.WINDOWS_10_STORE] = s._(/*BTDS*/ "Windows Store")),
-      (f[m.FB_GAMEROOM] = s._(/*BTDS*/ "Facebook Gameroom")),
-      (f[m.INSTANT_GAME] = s._(/*BTDS*/ "Games")),
-      (f[m.OCULUS_APP_STORE] = s._(/*BTDS*/ "Oculus App Store")),
-      (f[m.GALAXY_STORE] = s._(/*BTDS*/ "Samsung Galaxy Store")),
-      (f[m.XIAOMI] = s._(/*BTDS*/ "Xiaomi GetApps Store")),
-      (f[m.NEON_ANDROID_STORE] = s._(/*BTDS*/ "Neon Android Store")),
-      (f[m.DIGITAL_TURBINE_STORE] = s._(/*BTDS*/ "Mobile App Hub")),
-      (f[m.ALL_APP_STORES_FOR_ANDROID_AND_IOS] = s._(
-        /*BTDS*/ "All app stores for Android and iOS",
-      )),
-      (f[m.HORIZON_WORLD] = s._(/*BTDS*/ "Worlds in Meta Horizon")));
+    ((f[m.ITUNES] = s._(/*BTDS*/ "")),
+      (f[m.ITUNES_IPAD] = s._(/*BTDS*/ "")),
+      (f[m.GOOGLE_PLAY] = s._(/*BTDS*/ "")),
+      (f[m.FB_CANVAS] = s._(/*BTDS*/ "")),
+      (f[m.AMAZON] = s._(/*BTDS*/ "")),
+      (f[m.WINDOWS_10_STORE] = s._(/*BTDS*/ "")),
+      (f[m.FB_GAMEROOM] = s._(/*BTDS*/ "")),
+      (f[m.INSTANT_GAME] = s._(/*BTDS*/ "")),
+      (f[m.OCULUS_APP_STORE] = s._(/*BTDS*/ "")),
+      (f[m.GALAXY_STORE] = s._(/*BTDS*/ "")),
+      (f[m.XIAOMI] = s._(/*BTDS*/ "")),
+      (f[m.NEON_ANDROID_STORE] = s._(/*BTDS*/ "")),
+      (f[m.DIGITAL_TURBINE_STORE] = s._(/*BTDS*/ "")),
+      (f[m.ALL_APP_STORES_FOR_ANDROID_AND_IOS] = s._(/*BTDS*/ "")),
+      (f[m.HORIZON_WORLD] = s._(/*BTDS*/ "")));
     var g = {};
-    ((g[d.INVALID] = s._(
-      /*BTDS*/ "The app does not support any native mobile platforms",
-    )),
-      (g[c.IPHONE] = s._(/*BTDS*/ "iPhone")),
-      (g[c.IPAD] = s._(/*BTDS*/ "iPad")),
-      (g[c.ANDROID] = s._(/*BTDS*/ "Android")),
-      (g[c.IOS] = s._(/*BTDS*/ "iOS")),
-      (g[c.CANVAS] = s._(/*BTDS*/ "Canvas")),
-      (g[c.WINDOWS] = s._(/*BTDS*/ "Windows")),
-      (g[c.AMAZON] = s._(/*BTDS*/ "Amazon")),
-      (g[c.SAMSUNG] = s._(/*BTDS*/ "Samsung")),
-      (g[c.XIAOMI] = s._(/*BTDS*/ "Xiaomi")));
+    ((g[d.INVALID] = s._(/*BTDS*/ "")),
+      (g[c.IPHONE] = s._(/*BTDS*/ "")),
+      (g[c.IPAD] = s._(/*BTDS*/ "")),
+      (g[c.ANDROID] = s._(/*BTDS*/ "")),
+      (g[c.IOS] = s._(/*BTDS*/ "")),
+      (g[c.CANVAS] = s._(/*BTDS*/ "")),
+      (g[c.WINDOWS] = s._(/*BTDS*/ "")),
+      (g[c.AMAZON] = s._(/*BTDS*/ "")),
+      (g[c.SAMSUNG] = s._(/*BTDS*/ "")),
+      (g[c.XIAOMI] = s._(/*BTDS*/ "")));
     var h = {};
     ((h[c.IPHONE] = "iPhone"),
       (h[c.IPAD] = "iPad"),
@@ -212,11 +208,7 @@ __d(
     function I(e, t) {
       return (
         t === void 0 && (t = !1),
-        k(e)
-          ? s._(/*BTDS*/ "Meta Quest App Store")
-          : E(e, t)
-            ? s._(/*BTDS*/ "Apple App Store (iOS 13.7 or earlier)")
-            : f[e] || e
+        k(e) ? s._(/*BTDS*/ "") : E(e, t) ? s._(/*BTDS*/ "") : f[e] || e
       );
     }
     function T(e) {

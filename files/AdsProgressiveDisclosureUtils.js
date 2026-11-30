@@ -14,12 +14,12 @@ __d(
     "AdsSmartPromotion",
     "EngagementUnitificationGating",
     "adsBudgetFlexGKUtils",
+    "adsObserveRuntimeType",
     "adsTargetingPGDIsIndividualSettingCampaign",
     "filterNulls",
     "first",
     "gkx",
     "react",
-    "react-compiler-runtime",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -141,43 +141,28 @@ __d(
         : !1;
     }
     function S(e, t) {
-      var n = o("react-compiler-runtime").c(3),
-        r;
-      e: {
-        if (e == null || t == null) {
-          r = !1;
-          break e;
-        }
-        var a;
-        (n[0] !== e || n[1] !== t
-          ? ((a = v(e, t)), (n[0] = e), (n[1] = t), (n[2] = a))
-          : (a = n[2]),
-          (r = a));
-      }
-      return r;
+      return s(
+        function () {
+          return e == null || t == null ? !1 : v(e, t);
+        },
+        [e, t],
+      );
     }
     function R(e) {
-      var t = o("react-compiler-runtime").c(1),
-        n;
-      e: {
-        if (!o("AdsLeadGenAutomationQEUtils").isLeadsObjective(e)) {
-          n = !1;
-          break e;
-        }
-        var r;
-        (t[0] === Symbol.for("react.memo_cache_sentinel")
-          ? ((r = o(
-              "AdsLeadGenAutomationBrandingQEUtils",
-            ).getIsPGDVariationEligibleForLeadGenAutomationBrandingExp(
-              o(
+      return s(
+        function () {
+          return o("AdsLeadGenAutomationQEUtils").isLeadsObjective(e)
+            ? o(
                 "AdsLeadGenAutomationBrandingQEUtils",
-              ).getProgressiveDisclosureLeadGenAutomationBrandingExpVariationWithoutLog(),
-            )),
-            (t[0] = r))
-          : (r = t[0]),
-          (n = r));
-      }
-      return n;
+              ).getIsPGDVariationEligibleForLeadGenAutomationBrandingExp(
+                o(
+                  "AdsLeadGenAutomationBrandingQEUtils",
+                ).getProgressiveDisclosureLeadGenAutomationBrandingExpVariationWithoutLog(),
+              )
+            : !1;
+        },
+        [e],
+      );
     }
     function L(e) {
       return C(_(e, !1));
@@ -202,7 +187,15 @@ __d(
     }
     function I(e) {
       var t = e;
-      if (o("AdsLeadGenAutomationQEUtils").isLeadsObjective(t)) {
+      if (
+        (o("adsObserveRuntimeType").adsObserveEnumValue(
+          "enum_value:automation_campaign_objective",
+          "AdsAPIObjectivesType",
+          r("AdsAPIObjectives"),
+          e,
+        ),
+        o("AdsLeadGenAutomationQEUtils").isLeadsObjective(t))
+      ) {
         var n = o(
           "AdsLeadGenAutomationBrandingQEUtils",
         ).getIsPGDVariationEligibleForLeadGenAutomationBrandingExp(
@@ -218,9 +211,11 @@ __d(
           ).isUpperFunnelObjectiveAndInAUUXHarmonyGK(t)
         )
           return E(t);
-        var r = g(f());
-        return r ||
-          o("EngagementUnitificationGating").getEULaunch1AudienceExperiment(!1)
+        var a = g(f());
+        return a ||
+          o(
+            "EngagementUnitificationGating",
+          ).isEngagementObjectiveAndEULaunch1AudienceEnabled(t)
           ? E(t)
           : null;
       }
@@ -297,9 +292,9 @@ __d(
         ).isUpperFunnelObjectiveAndInAUUXHarmonyGK(e)
       );
     }
-    function A() {
-      var e = C(f()),
-        t = o(
+    function A(e) {
+      var t = C(f()),
+        n = o(
           "AdsLeadGenAutomationBrandingQEUtils",
         ).getIsPGDVariationEligibleForLeadGenAutomationBrandingExp(
           o(
@@ -307,9 +302,11 @@ __d(
           ).getProgressiveDisclosureLeadGenAutomationBrandingExpVariationWithoutLog(),
         );
       return (
-        e ||
         t ||
-        o("EngagementUnitificationGating").getEULaunch1AudienceExperiment(!1)
+        n ||
+        o(
+          "EngagementUnitificationGating",
+        ).isEngagementObjectiveAndEULaunch1AudienceEnabled(e)
       );
     }
     ((l.progressiveDisclosureBAUPackageConfigIDByObjectiveMap = u),

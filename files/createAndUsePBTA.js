@@ -12,27 +12,28 @@ __d(
     "use strict";
     var e,
       s = e !== void 0 ? e : (e = n("createAndUsePBTAMutation.graphql"));
-    function u(e, t, n) {
+    function u(e, t, n, a, l) {
       o("RelayModern").commitMutation(r("AdsManagerRelayEnvironment"), {
         mutation: s,
         variables: { page_id: e },
-        onCompleted: function (a) {
+        onCompleted: function (s) {
           var o,
-            l =
-              a == null ||
-              (o = a.xfb_create_page_backed_threads_accounts) == null
+            u =
+              s == null ||
+              (o = s.xfb_create_page_backed_threads_accounts) == null
                 ? void 0
                 : o.th_user_id;
-          r("isTruthy")(l)
+          r("isTruthy")(u)
             ? (r("AdsUEditorAdgroupSetBackedThreadsAccountAction").dispatch(
                 {
                   hostID: t,
-                  threadsUserID: l,
+                  threadsUserID: u,
                   adgroupIDs: n,
                   instagramAccountV2ID: "",
                 },
-                { line: "49", module: "createAndUsePBTA.js", moduleID: i.id },
+                { line: "51", module: "createAndUsePBTA.js", moduleID: i.id },
               ),
+              a == null || a(),
               r("AdsInterfacesLogger").log(
                 {
                   eventName: "threads_ads_pbta_creation_success",
@@ -41,7 +42,8 @@ __d(
                 },
                 r("AdsInterfacesLogger").LOG_TYPE_PRIMARY_APP,
               ))
-            : r("AdsInterfacesLogger").log(
+            : (l == null || l(),
+              r("AdsInterfacesLogger").log(
                 {
                   eventName: "threads_ads_pbta_creation_error",
                   eventCategory: "errors",
@@ -51,17 +53,18 @@ __d(
                   },
                 },
                 r("AdsInterfacesLogger").LOG_TYPE_PRIMARY_APP,
-              );
+              ));
         },
         onError: function (n) {
-          r("AdsInterfacesLogger").log(
-            {
-              eventName: "threads_ads_pbta_creation_error",
-              eventCategory: "errors",
-              data: { page_id: e, error_name: n.message },
-            },
-            r("AdsInterfacesLogger").LOG_TYPE_PRIMARY_APP,
-          );
+          (l == null || l(),
+            r("AdsInterfacesLogger").log(
+              {
+                eventName: "threads_ads_pbta_creation_error",
+                eventCategory: "errors",
+                data: { page_id: e, error_name: n.message },
+              },
+              r("AdsInterfacesLogger").LOG_TYPE_PRIMARY_APP,
+            ));
         },
       });
     }

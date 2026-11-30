@@ -17,8 +17,8 @@ __d(
       d = e(s, function (e) {
         return r("AdsPEStatRangeUIStore").getStatRange(e);
       }),
-      m = e(s, function () {
-        return r("AdsPEStatRangeUIStore").getStatRangeString();
+      m = e(s, function (e) {
+        return r("AdsPEStatRangeUIStore").getStatRangeString(e);
       }),
       p = e(s, function () {
         return r("AdsPEStatRangeUIStore").getComparisonOrNull();

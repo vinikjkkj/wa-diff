@@ -12,6 +12,7 @@ __d(
       lead_ads_custom_event_type: null,
       lead_ads_follow_up_event: null,
       lead_ads_form_event_source_type: null,
+      ads_signal_source_type: null,
       lead_ads_offsite_conversion_type: null,
       lead_ads_quality_volume_setting: null,
       lead_ads_selected_pixel_id: null,

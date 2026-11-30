@@ -1,10 +1,10 @@
 __d(
   "AdsAdgroupDraftFragmentsDataProviderPlugin",
   [
-    "AdsAdgroupLiveStoreFieldGranularProxy",
     "AdsApplicationIDs",
     "AdsDraftFragmentStoreStateUtils",
     "AdsMgmtQPLLogger",
+    "L1LiveReverseInteropStore",
     "adsPENavStateSelector",
     "ifRequired",
     "qpl",
@@ -42,7 +42,7 @@ __d(
     var s = {
         initialState: o("AdsDraftFragmentStoreStateUtils").create(
           "ad",
-          r("AdsAdgroupLiveStoreFieldGranularProxy"),
+          r("L1LiveReverseInteropStore"),
           r("AdsApplicationIDs").ADS_POWER_EDITOR,
         ),
         legacyFluxReduce: function (n, r) {

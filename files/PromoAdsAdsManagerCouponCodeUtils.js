@@ -5,7 +5,6 @@ __d(
     "CatalogPromotionsSourcingConsts",
     "EmojiRenderer",
     "PromoAdsAdsManagerAdCreativeUtils",
-    "gkx",
     "isStringNullOrEmpty",
   ],
   function (t, n, r, o, a, i, l) {
@@ -103,8 +102,6 @@ __d(
           "promo_ads_manual_code_selector_select",
         PROMO_ADS_HIDE_PAM_WA_CAPTURE_PASSED:
           "promo_ads_hide_pam_wa_capture_passed",
-        PROMO_ADS_UPSELL_GUIDANCE_CARD_IMPRESSION:
-          "promo_ads_upsell_guidance_card_impression",
         PROMO_ADS_UPSELL_GUIDANCE_CARD_OPT_IN:
           "promo_ads_upsell_guidance_card_opt_in",
         PROMO_ADS_EMAIL_CAPTURE_INLINE_UPSELL_GUIDANCE_CARD_IMPRESSION:
@@ -113,13 +110,15 @@ __d(
         PROMO_ADS_INFO_TOOLTIP_CLOSE: "promo_ads_info_tooltip_close",
         PROMO_ADS_PRECLICK_INSTA_STORIES_PREVIEW_TOOLTIP_IMPRESSION:
           "promo_ads_preclick_insta_stories_preview_tooltip_impression",
+        PROMO_ADS_PRECLICK_FB_REELS_PREVIEW_TOOLTIP_IMPRESSION:
+          "promo_ads_preclick_fb_reels_preview_tooltip_impression",
+        PROMO_ADS_PRECLICK_FB_REELS_INFO_CHIP_PREVIEW_TOOLTIP_IMPRESSION:
+          "promo_ads_preclick_fb_reels_info_chip_preview_tooltip_impression",
+        PROMO_ADS_PRECLICK_FB_FEED_PREVIEW_TOOLTIP_IMPRESSION:
+          "promo_ads_preclick_fb_feed_preview_tooltip_impression",
         PROMO_ADS_EXCLUDED_OFFERS_CHANGE: "promo_ads_excluded_offers_change",
-        PROMO_ADS_AUTO_SOURCED_OFFER_TRANSPARENCY_IMPRESSION:
-          "promo_ads_auto_sourced_offer_transparency_impression",
         PROMO_ADS_OFFER_UNIFICATION_CATALOG_RESOLUTION:
           "promo_ads_offer_unification_catalog_resolution",
-        PROMO_ADS_CLEAR_DRAFT_CATALOGS_FAILED:
-          "promo_ads_clear_draft_catalogs_failed",
         PROMO_ADS_DETECTED_OFFER_DISABLED_GUIDANCE_IMPRESSION:
           "promo_ads_detected_offer_disabled_guidance_impression",
         PROMO_ADS_DETECTED_OFFER_UPSELL_GUIDANCE_CARD_CLICK:
@@ -134,6 +133,8 @@ __d(
           "promo_ads_always_on_duplication_toast_impression",
         PROMO_ADS_ALWAYS_ON_DUPLICATION_UPGRADE_TOAST_IMPRESSION:
           "promo_ads_always_on_duplication_upgrade_toast_impression",
+        PROMO_ADS_ALWAYS_ON_ADVANCE_NOTICE_GUIDANCE_CARD_DISMISS:
+          "promo_ads_always_on_advance_notice_guidance_card_dismiss",
         PROMO_ADS_ALWAYS_ON_GUIDANCE_CARD_IMPRESSION:
           "promo_ads_always_on_guidance_card_impression",
         PROMO_ADS_ALWAYS_ON_GUIDANCE_CARD_DISMISS:
@@ -149,15 +150,12 @@ __d(
         "MANUAL_CODE_INPUT_ADD_CODE",
         "MANUAL_CODE_CONFIRM_CODE",
         "DETECTED_OFFER_DISABLED_CONFIRM_CODE",
-      ]);
-    function u() {
-      return r("gkx")("14516");
-    }
-    var c = 20,
-      d = /^([%\x2D0-9_]*[A-Z\u017F\u212A][%\x2D0-9A-Z_\u017F\u212A]+)$/i,
-      m =
+      ]),
+      u = 20,
+      c = /^([%\x2D0-9_]*[A-Z\u017F\u212A][%\x2D0-9A-Z_\u017F\u212A]+)$/i,
+      d =
         /(?:[\0-\/:-@\[-`\{-\xBF\u0180-\u02FF\u0500-\u052F\u0700-\u08FF\u0A00-\u0DFF\u0E80-\u1AAF\u1B00-\u1DFF\u1F00-\u2FFF\u3100-\u4DFF\uA000-\uABFF\uD7B0-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])/g,
-      p = [
+      m = [
         "code",
         "c\xF3digo",
         "cupom",
@@ -180,30 +178,30 @@ __d(
         "\u0E42\u0E04\u0E49\u0E14",
         "\uCF54\uB4DC",
       ],
-      _ = ["\u6298\u6263\u7801"];
-    function f(e, t) {
+      p = ["\u6298\u6263\u7801"];
+    function _(e, t) {
       var n,
         r = e.replace(/[^\w\s%_-]/g, " "),
         o = r.match(t);
       return o && (n = o[1]) != null ? n : "";
     }
-    function g(e) {
+    function f(e) {
       if (!e) return { code: "", extractionFeatureType: null };
-      var t = R(e);
+      var t = S(e);
       if (t)
         return {
           code: t,
           extractionFeatureType: o("PromoAdsAdsManagerAdCreativeUtils")
             .PromoCodeExtractionFeatureType.REGEX,
         };
-      var n = h(e, !1);
+      var n = g(e, !1);
       if (!r("isStringNullOrEmpty")(n))
         return {
           code: n,
           extractionFeatureType: o("PromoAdsAdsManagerAdCreativeUtils")
             .PromoCodeExtractionFeatureType.REGEX,
         };
-      var a = h(e, !0);
+      var a = g(e, !0);
       return r("isStringNullOrEmpty")(a)
         ? { code: "", extractionFeatureType: null }
         : {
@@ -212,14 +210,14 @@ __d(
               .PromoCodeExtractionFeatureType.EXTENDED_REGEX,
           };
     }
-    function h(e, t) {
+    function g(e, t) {
       t === void 0 && (t = !1);
-      var n = y(e),
+      var n = h(e),
         o = n.normalize("NFKD"),
-        a = C(o, t);
-      return r("isStringNullOrEmpty")(a) ? v(o, t) : a;
+        a = y(o, t);
+      return r("isStringNullOrEmpty")(a) ? b(o, t) : a;
     }
-    function y(e) {
+    function h(e) {
       var t = o("EmojiRenderer").containsEmoji(e)
         ? o("EmojiRenderer")
             .render(e, function () {
@@ -227,14 +225,14 @@ __d(
             })
             .join("")
         : e;
-      return t.replace(m, " ");
+      return t.replace(d, " ");
+    }
+    function y(e, t) {
+      t === void 0 && (t = !1);
+      var n = L(t);
+      return C(e, n);
     }
     function C(e, t) {
-      t === void 0 && (t = !1);
-      var n = E(t);
-      return b(e, n);
-    }
-    function b(e, t) {
       var n = t
           .map(function (e) {
             return e.normalize("NFKD");
@@ -247,12 +245,12 @@ __d(
           "iu",
         ),
         o = e.match(r);
-      return o && L(o[2]) ? o[2] : "";
+      return o && R(o[2]) ? o[2] : "";
     }
-    function v(e, t) {
+    function b(e, t) {
       t === void 0 && (t = !1);
       var n = e.replace(/\r\n|\r|\n/, " "),
-        r = E(t)
+        r = L(t)
           .map(function (e) {
             return e.normalize("NFKD");
           })
@@ -267,48 +265,48 @@ __d(
         ),
         a = n.match(o);
       if (a !== null) {
-        if (a[1]) return L(a[1]) ? a[1] : "";
-        if (a.length >= 5 && a[4]) return L(a[4]) ? a[4] : "";
+        if (a[1]) return R(a[1]) ? a[1] : "";
+        if (a.length >= 5 && a[4]) return R(a[4]) ? a[4] : "";
       }
       return "";
     }
-    function S(e) {
+    function v(e) {
       return (
         e.length > 2 &&
-        e.length <= c &&
+        e.length <= u &&
         !r("CatalogPromotionsSourcingConsts").INVALID_COUPON_CODES.includes(
           e.toLowerCase(),
         )
       );
     }
-    function R(e) {
+    function S(e) {
       var t =
           /\b(SAVE5|SAVE10|SAVE15|SAVE20|SAVE25|SAVE30|SAVE35|SAVE40|SAVE45|SAVE50|WELCOME5|WELCOME10|WELCOME15|WELCOME20|WELCOME25|WELCOME30|WELCOME35|WELCOME40|WELCOME45|WELCOME50|FB5|FB10|FB15|FB20|FB25|FB30|FB35|FB40|FB45|FB50|NEW5|NEW10|NEW15|NEW20|NEW25|NEW30|NEW35|NEW40|NEW45|NEW50)\b/,
         n = e.match(t);
       return n === null ? "" : n[1];
     }
+    function R(e) {
+      return !!(e && v(e) && (e.match(/\b\w*[A-Z0-9]\w*\b/) || e.length >= 6));
+    }
     function L(e) {
-      return !!(e && S(e) && (e.match(/\b\w*[A-Z0-9]\w*\b/) || e.length >= 6));
+      return e ? m.concat(p) : m;
     }
     function E(e) {
-      return e ? p.concat(_) : p;
-    }
-    function k(e) {
       return r("isStringNullOrEmpty")(e.code)
         ? !1
         : e.extractionFeatureType !==
             o("PromoAdsAdsManagerAdCreativeUtils")
               .PromoCodeExtractionFeatureType.EXTENDED_REGEX;
     }
-    function I(e) {
+    function k(e) {
       return e == null
         ? !1
-        : k({ code: e.code, extractionFeatureType: e.extractionFeatureType });
+        : E({ code: e.code, extractionFeatureType: e.extractionFeatureType });
     }
-    function T(e) {
-      return I(e) ? e : null;
+    function I(e) {
+      return k(e) ? e : null;
     }
-    function D(e, t) {
+    function T(e, t) {
       var n;
       return (n =
         t == null
@@ -321,16 +319,14 @@ __d(
     }
     ((l.PromoAdsAdsManagerEvent = e),
       (l.PromoAdsOfferManagementReferralSurface = s),
-      (l.isDetectedOfferCmAmChangesEnabled = u),
-      (l.COUPON_CODE_MAX_LENGTH = c),
-      (l.MANUAL_COUPON_CODE_REGEX = d),
-      (l.getCouponCodeFromText = f),
-      (l.extractCouponCodeFromText = g),
-      (l.extractCouponCodeFromTextWithI18nHelper = h),
-      (l.getShouldUseExtractedCode = k),
-      (l.getShouldUseExtractedCodeFromCodeSourcePair = I),
-      (l.filterCreativeCouponCodeForEmptyCodeOrIneligibleSource = T),
-      (l.isAdCopyCodeConfirmed = D));
+      (l.COUPON_CODE_MAX_LENGTH = u),
+      (l.MANUAL_COUPON_CODE_REGEX = c),
+      (l.getCouponCodeFromText = _),
+      (l.extractCouponCodeFromText = f),
+      (l.extractCouponCodeFromTextWithI18nHelper = g),
+      (l.getShouldUseExtractedCodeFromCodeSourcePair = k),
+      (l.filterCreativeCouponCodeForEmptyCodeOrIneligibleSource = I),
+      (l.isAdCopyCodeConfirmed = T));
   },
   98,
 );

@@ -55,7 +55,9 @@ __d(
           (n.receiveEvent = function (t) {
             t === r("AdsInteractionTriggerEvent").CODE
               ? this.$4.cancel()
-              : this.$4.delay();
+              : this.info.confidence <
+                  o("AdsInteractionTriggerConstants")
+                    .REAL_INTERACTION_CONFIDENCE && this.$4.delay();
           }),
           (n.receiveVisibilityEvent = function (n) {
             if (

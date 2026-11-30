@@ -1,9 +1,12 @@
 __d(
   "isAsyncNotificationEnabled",
-  ["ALToolTab", "qex"],
+  ["ALToolTab", "justknobx", "qex"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = new Set([
+    function e() {
+      return r("justknobx")._("150");
+    }
+    var s = new Set([
       "Account Overview",
       "Ad Account Settings",
       "Ad Limits",
@@ -18,20 +21,21 @@ __d(
       "Business Support",
       "Creation Package",
       "Insights",
+      "MBS",
     ]);
-    function s(t) {
-      t === void 0 && (t = !1);
-      var n = o("ALToolTab").getCurrentToolTab(),
-        a = n.tool;
-      return a == null || !e.has(a)
+    function u(e) {
+      e === void 0 && (e = !1);
+      var t = o("ALToolTab").getCurrentToolTab(),
+        n = t.tool;
+      return n == null || !s.has(n)
         ? !1
-        : a === "Business Support" || a === "Business Help Center"
-          ? t
+        : n === "Business Support" || n === "Business Help Center"
+          ? e
             ? r("qex")._("1469") === !0
             : r("qex")._("1735") === !0
           : !0;
     }
-    l.default = s;
+    ((u.isSupportServerCompletionEnabled = e), (l.default = u));
   },
   98,
 );

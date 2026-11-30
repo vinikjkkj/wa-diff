@@ -17,9 +17,13 @@ __d(
           (o.forEach(function (t) {
             (Object.prototype.hasOwnProperty.call(i, t) ||
               s(0, 3319, o.join(",")),
-              (a = i[t]),
-              e(i[t]) || (i[t] = {}),
-              (i = i[t]));
+              (a = i[t]));
+            var n = i[t];
+            if (e(n) && !Array.isArray(n)) i = n;
+            else {
+              var r = {};
+              ((i[t] = r), (i = r));
+            }
           }),
             Array.isArray(a) || s(0, 3320, o.join(",")),
             Object.keys(r).forEach(function (e) {

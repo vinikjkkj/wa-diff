@@ -1,6 +1,6 @@
 __d(
   "WAWebVoipSctpOdsPortLogging",
-  ["WAWebCoreActionsODS", "WAWebODS"],
+  ["WAWebODS"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
@@ -83,7 +83,11 @@ __d(
     function _(e) {
       h(
         e,
-        o("WAWebCoreActionsODS").logCallSctpConnectionCleanedUpPort3478,
+        function () {
+          return r("WAWebODS").incr(
+            "web.call.sctp.connection_cleaned_up.port_3478",
+          );
+        },
         function () {
           return r("WAWebODS").incr(
             "web.call.sctp.connection_cleaned_up.port_3480",
@@ -94,8 +98,16 @@ __d(
     function f(e) {
       h(
         e,
-        o("WAWebCoreActionsODS").logCallSctpConnectionFailedPort3478,
-        o("WAWebCoreActionsODS").logCallSctpConnectionFailedPort3480,
+        function () {
+          return r("WAWebODS").incr(
+            "web.call.sctp.connection_failed.port_3478",
+          );
+        },
+        function () {
+          return r("WAWebODS").incr(
+            "web.call.sctp.connection_failed.port_3480",
+          );
+        },
       );
     }
     function g(e, t, n) {

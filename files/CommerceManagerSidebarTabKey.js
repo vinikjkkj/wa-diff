@@ -42,7 +42,6 @@ __d(
       SUPPORT: "support",
       TEMPLATES_V2: "templates_v2",
       TO_DO_LIST: "to_do_list",
-      VIDEO_GALLERY: "video_gallery",
       VIDEO_TEMPLATE_HUB: "video_template_hub",
     });
     i.default = e;

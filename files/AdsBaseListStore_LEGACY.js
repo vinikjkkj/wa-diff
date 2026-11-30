@@ -9,9 +9,9 @@ __d(
     "ListCache",
     "TreeMap",
     "TypedImmutableObject",
-    "abstractMethod",
     "adsCreateStoreThunkSelector",
     "nullthrows",
+    "observeRuntimeType",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -34,7 +34,18 @@ __d(
             (n = t.call(this, e || (e = r("AdsDataAtom"))) || this),
             (n.getAllSelector = r("adsCreateStoreThunkSelector")(
               n,
-              n.getFor.bind(n),
+              function (e, t) {
+                for (
+                  var r,
+                    o = arguments.length,
+                    a = new Array(o > 2 ? o - 2 : 0),
+                    i = 2;
+                  i < o;
+                  i++
+                )
+                  a[i - 2] = arguments[i];
+                return (r = n).getFor.apply(r, [e, t].concat(a));
+              },
             )),
             (n.$AdsBaseListStore_LEGACY$p_1 = new (r("ListCache"))(
               n.$AdsBaseListStore_LEGACY$p_6.bind(n, n.compare),
@@ -52,12 +63,6 @@ __d(
           }));
         var o = n.prototype;
         return (
-          (o.getDataManager = function () {
-            return (
-              r("abstractMethod")("AdsBaseListStore_LEGACY", "getDataManager"),
-              r("nullthrows")(null)
-            );
-          }),
           (o.getIDKey = function () {
             return "id";
           }),
@@ -112,14 +117,11 @@ __d(
                   totalCount: void 0,
                   loadedCount: void 0,
                 };
-              return (
-                this.$AdsBaseListStore_LEGACY$p_5.has(t) &&
-                  ((o.totalCount = this.$AdsBaseListStore_LEGACY$p_5.get(t)),
-                  (o.loadedCount = n.length)),
-                (o = new (r("ImmutableObject"))(o)),
-                this.$AdsBaseListStore_LEGACY$p_2.set(t, o),
-                o
-              );
+              this.$AdsBaseListStore_LEGACY$p_5.has(t) &&
+                ((o.totalCount = this.$AdsBaseListStore_LEGACY$p_5.get(t)),
+                (o.loadedCount = n.length));
+              var a = new (r("ImmutableObject"))(o);
+              return (this.$AdsBaseListStore_LEGACY$p_2.set(t, a), a);
             }
             return c;
           }),
@@ -184,8 +186,12 @@ __d(
             }
           }),
           (o.__handleDataFor = function (t, n, o) {
-            var e = this,
-              a = !1;
+            var e = this;
+            r("observeRuntimeType")(
+              n,
+              "AdsBaseListStore_LEGACY.__handleDataFor.data",
+            );
+            var a = !1;
             this.$AdsBaseListStore_LEGACY$p_1.hasList(t) ||
               this.$AdsBaseListStore_LEGACY$p_1.makeList(t);
             var i = this.$AdsBaseListStore_LEGACY$p_1.getList(t);

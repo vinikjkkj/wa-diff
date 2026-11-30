@@ -35,6 +35,13 @@ __d(
         ];
       },
       "ADS_CAMPAIGN_EDITOR_SET_TARGETING_SPEC",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

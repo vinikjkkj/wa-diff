@@ -9,7 +9,6 @@ __d(
     "AdsPELoggerUtils",
     "Artillery",
     "ArtilleryInAdsInterfaces",
-    "CurrentWaitTimeTraceID",
     "FBLogger",
     "PEAppContext",
     "PEAppLoggerEventCounter",
@@ -151,20 +150,18 @@ __d(
             (t.$PEAppLogger$p_2 = !!m),
             (t.$PEAppLogger$p_3 = m === "trace"),
             (t.logJavaScriptError = function (e, n, r, o) {
-              var a = babelHelpers.extends(
-                {
+              var a = {
                   error_message: e.message,
                   error_type: e.name,
                   stack_trace: e.stack,
                   js_error_category: n,
                   error_data: JSON.stringify(e),
                 },
-                o,
-              );
+                i = babelHelpers.extends({}, a, o);
               t.logForAnalytics(
                 "errors",
                 r != null && r !== "" ? r : "javascript_error",
-                a,
+                i,
               );
             }),
             C && C.MAX_EVENTS_PER_SECOND !== 0)
@@ -216,7 +213,6 @@ __d(
                     {
                       version: "v" + o("AdsGraphAPI").getVersion(),
                       artillery_trace_id: d,
-                      wait_time_trace_id: o("CurrentWaitTimeTraceID").get(),
                       vital: !1,
                     },
                     y,
@@ -233,7 +229,6 @@ __d(
                     (g.current_route =
                       o("AdsPELoggerUtils").getCurrentRouteName()),
                     (g.flushImmediatelyOnLargeQueue = !0),
-                    (g.semr_host_bucket = r("SiteData").semr_host_bucket),
                     (g.is_experimental_tier =
                       r("SiteData").is_experimental_tier),
                     (g.is_jit_warmed_up = r("SiteData").is_jit_warmed_up),

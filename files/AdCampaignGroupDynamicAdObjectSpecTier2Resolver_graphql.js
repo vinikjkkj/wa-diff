@@ -21,7 +21,7 @@ __d(
       return {
         argumentDefinitions: [],
         kind: "Fragment",
-        metadata: { vultureHash: "CGNbEps4PPIaV2ZMUreYHVIHT2Q=" },
+        metadata: null,
         name: "AdCampaignGroupDynamicAdObjectSpecTier2Resolver",
         selections: [
           {
@@ -545,6 +545,13 @@ __d(
                 args: null,
                 kind: "ScalarField",
                 name: "additional_info",
+                storageKey: null,
+              },
+              {
+                alias: null,
+                args: null,
+                kind: "ScalarField",
+                name: "error_category",
                 storageKey: null,
               },
               {

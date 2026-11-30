@@ -3,12 +3,9 @@ __d(
   [
     "AdsObjectTypes",
     "MarketingMessagesGKUtils",
-    "adsMgmtLogger",
     "concatArrays",
-    "debounce",
     "immutable",
     "sortBy",
-    "vulture",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -204,17 +201,27 @@ __d(
       });
       return r("immutable").List(r("concatArrays")(a.toArray()));
     }
-    function R(e, t, n) {
-      function o(e) {
-        var a = babelHelpers.extends({}, e, { isCollapsed: t.includes(e.id) });
-        return n && a.isCollapsed
-          ? [a]
-          : [a].concat(r("concatArrays")(e.children.map(o)));
+    function R(e, t, n, o) {
+      if ((o === void 0 && (o = !1), o)) {
+        var a = function (r) {
+            var e = babelHelpers.extends({}, r, {
+              isCollapsed: t.includes(r.id),
+            });
+            (i.push(e), !(n && e.isCollapsed) && r.children.forEach(a));
+          },
+          i = [];
+        return (e.forEach(a), i);
       }
-      var a = e.map(function (e) {
-        return o(e);
+      function l(e) {
+        var o = babelHelpers.extends({}, e, { isCollapsed: t.includes(e.id) });
+        return n && o.isCollapsed
+          ? [o]
+          : [o].concat(r("concatArrays")(e.children.map(l)));
+      }
+      var s = e.map(function (e) {
+        return l(e);
       });
-      return r("concatArrays")(a);
+      return r("concatArrays")(s);
     }
     function L(e) {
       var t = /^[1-9]\d*$/;
@@ -223,19 +230,7 @@ __d(
     function E(e) {
       return e == null ? "" : e.toString().toLowerCase();
     }
-    var k = r("debounce")(function (e) {
-      r("adsMgmtLogger")("left_nav_activate_edit_name", { ad_account_id: e });
-    }, 1e3);
-    function I(e) {
-      k(e);
-    }
-    var T = r("debounce")(function (e) {
-      r("adsMgmtLogger")("left_nav_finish_edit_name", { ad_account_id: e });
-    }, 2e3);
-    function D(e) {
-      T(e);
-    }
-    function x(e) {
+    function k(e) {
       var t,
         n = (t = e.at(0)) == null ? void 0 : t.objectType,
         o = 0;
@@ -265,7 +260,7 @@ __d(
       }
       return 0;
     }
-    function $(e) {
+    function I(e) {
       var t,
         n = (t = e.at(0)) == null ? void 0 : t.objectType,
         o = { adgroup: 0, campaign: 0, campaignGroup: 0 };
@@ -273,10 +268,9 @@ __d(
         if (n === r("AdsObjectTypes").CAMPAIGN_GROUP) {
           ((o.campaignGroup = e.length),
             e.forEach(function (e) {
-              (r("vulture")("JhzilVk-B1bzv_ijFDu6Hg4Mpxw="),
-                e.children.forEach(function (e) {
-                  ((o.campaign += 1), (o.adgroup += e.children.length));
-                }));
+              e.children.forEach(function (e) {
+                ((o.campaign += 1), (o.adgroup += e.children.length));
+              });
             }));
           break e;
         }
@@ -301,10 +295,8 @@ __d(
       (l.flattenNodeTree = S),
       (l.flattenNodeTreeMutable = R),
       (l.isFBID = L),
-      (l.logActivatedEditName = I),
-      (l.logFinishEditName = D),
-      (l.getNumOfAdsUnderSelection = x),
-      (l.getCountsPerObjectType = $));
+      (l.getNumOfAdsUnderSelection = k),
+      (l.getCountsPerObjectType = I));
   },
   98,
 );

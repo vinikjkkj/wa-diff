@@ -19,9 +19,7 @@ __d(
             WARN: new (c = r("AdsError"))(
               2013008,
               u._(function (e, t) {
-                return e._(
-                  /*BTDS*/ "2-Second Continuous Video Views optimization and buying is not currently supported by any of your placements, please select other eligible placements or change optimization.",
-                );
+                return e._(/*BTDS*/ "");
               }, {}),
               {
                 level: c.Level.WARN,
@@ -31,9 +29,7 @@ __d(
             RECOMMEND: new c(
               2013007,
               u._(function (e, t) {
-                return e._(
-                  /*BTDS*/ "2-Second Continuous Video Views optimization and buying is not currently supported by one or more of your placements.",
-                );
+                return e._(/*BTDS*/ "");
               }, {}),
               { level: c.Level.RECOMMEND, path: d.OPTIMIZATION_GOAL },
             ),
@@ -44,9 +40,7 @@ __d(
             WARN: new c(
               2013011,
               u._(function (e, t) {
-                return e._(
-                  /*BTDS*/ "Completed video view optimization and buying is not currently supported by any of your placements, please select other eligible placements or change optimization.",
-                );
+                return e._(/*BTDS*/ "");
               }, {}),
               { level: c.Level.WARN, path: d.OPTIMIZATION_GOAL },
             ),
@@ -57,9 +51,7 @@ __d(
             WARN: new c(
               2013014,
               u._(function (e, t) {
-                return e._(
-                  /*BTDS*/ "15-Second video view optimization and buying is not currently supported by any of your placements, please select other eligible placements or change optimization.",
-                );
+                return e._(/*BTDS*/ "");
               }, {}),
               { level: c.Level.WARN, path: d.OPTIMIZATION_GOAL },
             ),

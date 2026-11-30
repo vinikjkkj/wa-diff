@@ -70,6 +70,7 @@ __d(
       DATASET_SPLIT_SPECS: "dataset_split_specs",
       IS_CATALOG_USER_ACKNOWLEDGED: "is_catalog_user_acknowledged",
       ADS_SIGNAL_SOURCE_TYPE: "ads_signal_source_type",
+      OPTIMIZATION_PRODUCT_SET_ID: "optimization_product_set_id",
     });
     i.default = e;
   },

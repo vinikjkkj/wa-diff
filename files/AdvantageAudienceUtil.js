@@ -6,30 +6,14 @@ __d(
     function e() {
       return r("justknobx")._("3978");
     }
-    var u = s._(
-        /*BTDS*/ "This result is based on a meta-analysis run between Jan 1, 2023 and Aug 1, 2024. It looked at 236 AB studies that included advertisers across industries and regions who used lower funnel performance goals. The analysis showed that campaigns that had Advantage+ on for Audience saw a 7.2\u0025 lower median cost per result compared to those that did not. Results may vary.",
-      ),
-      c = s._(
-        /*BTDS*/ "This result is based on a meta-analysis run between Jan 1, 2023 and Aug 1, 2024. It looked at 236 AB studies that included advertisers across industries and regions who used lower funnel performance goals, but excluded advertisers who used a broad audience or Advantage+ shopping campaigns, which were the equivalent of using Advantage+ audience. The analysis showed that campaigns that used Advantage+ audience saw a 7.2\u0025 lower median cost per result compared to those that did not. Results may vary.",
-      ),
-      d = s._(
-        /*BTDS*/ "This result is based on a meta-analysis run between Jan 1, 2023 and Aug 1, 2024. It looked at 236 AB studies that included advertisers across industries and regions who used lower funnel performance goals, but excluded advertisers who used a broad audience or Advantage+ app campaigns, which were the equivalent of using Advantage+ audience. The analysis showed that campaigns that used Advantage+ audience saw a 7.2\u0025 lower median cost per result compared to those that did not. Results may vary.",
-      ),
-      m = s._(
-        /*BTDS*/ "This result is based on a meta-analysis run between Jan 1, 2023 and Aug 1, 2024. It looked at 150 AB studies that included advertisers across industries and regions who used mid-funnel performance goals. The analysis showed that campaigns that had Advantage+ on for Audience saw a 9.7\u0025 lower median cost per result compared to those that did not. Results may vary.",
-      ),
-      p = s._(
-        /*BTDS*/ "This result is based on a meta-analysis run between Jan 1, 2023 and Aug 1, 2024. It looked at 150 AB studies that included advertisers across industries and regions who used mid-funnel performance goals, but excluded advertisers who used a broad audience. The analysis showed that campaigns that used Advantage+ audience saw a 9.7\u0025 lower median cost per result compared to those that did not. Results may vary.",
-      ),
-      _ = s._(
-        /*BTDS*/ "This result is based on a meta-analysis run between Jan 1, 2023 and Aug 1, 2024. It looked at 150 AB studies that included advertisers across industries and regions who used mid-funnel performance goals, but excluded advertisers who used a broad audience. The analysis showed that campaigns that used Advantage+ audience saw a 9.7\u0025 lower median cost per result compared to those that did not. Results may vary.",
-      ),
-      f = s._(
-        /*BTDS*/ "This result is based on a meta-analysis run between Jan 1, 2023 and Aug 1, 2024. It looked at 83 AB studies that included advertisers across industries and regions who used upper funnel performance goals, but excluded advertisers who used a broad audience, which was the equivalent of using Advantage+ audience. The analysis showed that campaigns that used Advantage+ audience saw a 14.8\u0025 lower median cost per result compared to those that did not. Results may vary.",
-      ),
-      g = s._(
-        /*BTDS*/ "This result is based on an experiment run between March 2023 and June 2023. The experiment compared the results of ad sets delivered using Advantage+ audience versus the original audience for 16 advertisers. Results may vary.",
-      );
+    var u = s._(/*BTDS*/ ""),
+      c = s._(/*BTDS*/ ""),
+      d = s._(/*BTDS*/ ""),
+      m = s._(/*BTDS*/ ""),
+      p = s._(/*BTDS*/ ""),
+      _ = s._(/*BTDS*/ ""),
+      f = s._(/*BTDS*/ ""),
+      g = s._(/*BTDS*/ "");
     function h(e) {
       var t,
         n = [
@@ -97,8 +81,7 @@ __d(
     function R(e, t) {
       return t ? S(e, u, u, m, _, f, g) : S(e, c, d, p, _, f, g);
     }
-    ((l.getIsEligibleForAdvantagePlusStatUpdates = e),
-      (l.getAdvantageAudienceUpdatedStatNumber = v),
+    ((l.getAdvantageAudienceUpdatedStatNumber = v),
       (l.getAdvantageAudienceUpdatedStatDescription = S),
       (l.getAudienceMetricDetails = R));
   },

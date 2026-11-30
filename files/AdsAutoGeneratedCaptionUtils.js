@@ -19,11 +19,9 @@ __d(
         }
         return !0;
       } catch (e) {
-        var u = s._(/*BTDS*/ "Download Error");
+        var u = s._(/*BTDS*/ "");
         r("imperativelyShowGeoModal")({
-          body: s._(
-            /*BTDS*/ "Something went wrong. We're working getting this fixed as soon as we can. You may be able to try again.",
-          ),
+          body: s._(/*BTDS*/ ""),
           label: u,
           title: u,
         });

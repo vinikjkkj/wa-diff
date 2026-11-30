@@ -49,17 +49,17 @@ __d(
           (n.__onBatchLoaded = function (t) {
             r("AdsUserBatchLoadedDataAction").dispatch(
               { responses: t },
-              { line: "56", module: "AdsUserDataManager.js", moduleID: i.id },
+              { line: "55", module: "AdsUserDataManager.js", moduleID: i.id },
             );
           }),
           (n.__onBatchLoadError = function (t) {
             r("AdsUserBatchLoadErrorDataAction").dispatch(
               { errors: t },
-              { line: "61", module: "AdsUserDataManager.js", moduleID: i.id },
+              { line: "59", module: "AdsUserDataManager.js", moduleID: i.id },
             );
           }),
           (n.__getObjectTypeLabel = function () {
-            return s._(/*BTDS*/ "User");
+            return s._(/*BTDS*/ "");
           }),
           t
         );

@@ -9,75 +9,74 @@ __d(
     "err",
     "performanceAbsoluteNow",
   ],
-  function (t, n, r, o, a, i) {
-    var e, l, s, u;
-    (e || (e = n("performanceAbsoluteNow")))();
-    var c = {
+  function (t, n, r, o, a, i, l) {
+    var e, s, u, c;
+    (c || (c = r("performanceAbsoluteNow")))();
+    var d = {
         ALL: "ALL",
         ONLY_ON_CONTINUATIONS_AND_FIRST_EXEC:
           "ONLY_ON_CONTINUATIONS_AND_FIRST_EXEC",
       },
-      d = 100,
-      m = [],
-      p = (function (e) {
-        "use strict";
-        function t() {
-          return e.apply(this, arguments) || this;
+      m = 100,
+      p = [],
+      _ = (function (t) {
+        function n() {
+          return t.apply(this, arguments) || this;
         }
-        babelHelpers.inheritsLoose(t, e);
-        var r = t.prototype;
+        babelHelpers.inheritsLoose(n, t);
+        var r = n.prototype;
         return (
           (r.onNewContextCreatedWhileEnabled = function (t, n, r) {
-            return _.currentContext().getPropagatedContextForChild(
-              !!(r && r.isContinuation),
-            );
+            return f
+              .currentContext()
+              .getPropagatedContextForChild(!!(r && r.isContinuation));
           }),
           (r.onBeforeContextStartedWhileEnabled = function (t, n, r) {
             var e = r && r.propagateCounterAttribution,
               o = null;
-            if (t.executionNumber > 0 && n)
-              for (var a of Object.entries(n)) {
-                var i = a[0],
-                  l = a[1],
-                  s = l.propagationType;
-                s !== "ONLY_ON_CONTINUATIONS_AND_FIRST_EXEC" &&
-                  ((o = o || {}), (o[i] = l));
+            if (t.executionNumber > 0 && n) {
+              var a = null;
+              for (var i of Object.entries(n)) {
+                var l = i[0],
+                  s = i[1],
+                  u = s.propagationType;
+                u !== "ONLY_ON_CONTINUATIONS_AND_FIRST_EXEC" &&
+                  (a == null && (a = {}), (a[l] = s));
               }
-            else o = n;
-            var u = _.currentContext().getExecutionContext(
-                !!(r && r.isContinuation),
-                o,
-              ),
-              d = new _(!1, u, t.contextID);
+              o = a;
+            } else o = n;
+            var c = f
+                .currentContext()
+                .getExecutionContext(!!(r && r.isContinuation), o),
+              m = new f(!1, c, t.contextID);
             return (
-              e != null && d.addAttribution(e, c.ALL),
-              _.nestContext(d),
+              e != null && m.addAttribution(e, d.ALL),
+              f.nestContext(m),
               null
             );
           }),
-          (r.onAfterContextEndedWhileEnabled = function (t, r, o, a) {
-            var e = _.unnestContext();
-            t.isRoot &&
-              (l || (l = n("ProfilingCountersStore")))
+          (r.onAfterContextEndedWhileEnabled = function (n, r, a, i) {
+            var t = f.unnestContext();
+            n.isRoot &&
+              (e || (e = o("ProfilingCountersStore")))
                 .getInstance()
-                .pushElement(e);
+                .pushElement(t);
           }),
           (r.getBeforeID = function () {
-            return (s || (s = n("ExecutionContextObservers"))).beforeIDs
+            return (u || (u = o("ExecutionContextObservers"))).beforeIDs
               .PROFILING_COUNTERS;
           }),
           (r.getAfterID = function () {
-            return (s || (s = n("ExecutionContextObservers"))).afterIDs
+            return (u || (u = o("ExecutionContextObservers"))).afterIDs
               .PROFILING_COUNTERS;
           }),
           (r.onDisable = function () {
-            _.resetState();
+            f.resetState();
           }),
-          t
+          n
         );
-      })(n("OnDemandExecutionContextObserver")),
-      _ = (function () {
-        "use strict";
+      })(r("OnDemandExecutionContextObserver")),
+      f = (function () {
         function e(e, t, n) {
           ((this.isGlobal = e),
             (this.propagatedAttributions = t),
@@ -88,7 +87,7 @@ __d(
             (this.$1 = n));
         }
         ((e.getObserver = function () {
-          return (e.$2 || (e.$2 = new p()), e.$2);
+          return (e.$2 || (e.$2 = new _()), e.$2);
         }),
           (e.wrapInSingleContext = function (n) {
             var t = new e(!1, null, 0);
@@ -106,7 +105,7 @@ __d(
             return e.currentContext().getActiveCounters().stopTiming(n);
           }),
           (e.currentContext = function () {
-            return m[m.length - 1];
+            return p[p.length - 1];
           }));
         var t = e.prototype;
         return (
@@ -140,7 +139,7 @@ __d(
                 a = o[0],
                 i = o[1],
                 l = i.propagationType;
-              (l === c.ALL || n) && (t[a] = i);
+              (l === d.ALL || n) && (t[a] = i);
             }
           }),
           (t.getPropagatedContextForChild = function (n) {
@@ -154,7 +153,7 @@ __d(
                   i = a[0],
                   l = a[1];
                 if (
-                  l.propagationType === c.ONLY_ON_CONTINUATIONS_AND_FIRST_EXEC
+                  l.propagationType === d.ONLY_ON_CONTINUATIONS_AND_FIRST_EXEC
                 ) {
                   r = !1;
                   break;
@@ -177,7 +176,7 @@ __d(
           }),
           (t.getActiveCounters = function () {
             return (
-              this.active == null && (this.active = new f()),
+              this.active == null && (this.active = new g()),
               this.active
             );
           }),
@@ -188,13 +187,13 @@ __d(
             return this.active != null;
           }),
           (e.nestContext = function (t) {
-            m.push(t);
+            p.push(t);
           }),
           (e.unnestContext = function () {
-            if (m.length === 1)
-              throw n("err")("popping off the global context");
-            var t = m.pop();
-            if (t.hasActiveCounters()) var r = t.getActiveCounters();
+            if (p.length === 1)
+              throw r("err")("popping off the global context");
+            var t = p.pop();
+            if (t.hasActiveCounters()) var n = t.getActiveCounters();
             return (
               (t.hasActiveCounters() || t.processedNestedContexts != null) &&
                 e.currentContext().$3(t),
@@ -206,7 +205,7 @@ __d(
               !this.$7() &&
                 ((n &&
                   this.processedNestedContexts != null &&
-                  this.processedNestedContexts.length >= d) ||
+                  this.processedNestedContexts.length >= m) ||
                   ((this.processedNestedContexts =
                     this.processedNestedContexts || []),
                   this.processedNestedContexts.push(t))));
@@ -215,77 +214,77 @@ __d(
             return this.$1;
           }),
           (e.resetState = function () {
-            m = [new e(!0, null, 0)];
+            p = [new e(!0, null, 0)];
           }),
           (e.getHandle = function () {
-            return g;
+            return h;
           }),
           e
         );
       })();
-    _.AttributionPropagation = c;
-    var f = (function () {
-      "use strict";
-      function t() {
+    f.AttributionPropagation = d;
+    var g = (function () {
+      function e() {
         ((this.$1 = null), (this.$2 = null), (this.$3 = null));
       }
-      var r = t.prototype;
+      var t = e.prototype;
       return (
-        (r.startTiming = function (o) {
-          var r = t.$4++,
-            a = { value: 0, counter: o, id: r, lastStartTime: 0 },
-            i = this.$1 || [];
-          ((this.$2 = this.$2 || {}), (this.$2[r] = i.length), i.push(a));
-          var l = (e || (e = n("performanceAbsoluteNow")))();
-          if (((a.lastStartTime = l), i.length > 1)) {
-            var s = i[i.length - 2];
-            s.value += l - s.lastStartTime;
+        (t.startTiming = function (n) {
+          var t = e.$4++,
+            o = { value: 0, counter: n, id: t, lastStartTime: 0 },
+            a = this.$1 || [];
+          ((this.$2 = this.$2 || {}), (this.$2[t] = a.length), a.push(o));
+          var i = (c || (c = r("performanceAbsoluteNow")))();
+          if (((o.lastStartTime = i), a.length > 1)) {
+            var l = a[a.length - 2];
+            l.value += i - l.lastStartTime;
           }
-          return ((this.$1 = i), r);
+          return ((this.$1 = a), t);
         }),
-        (r.stopTiming = function (r) {
-          var t = (e || (e = n("performanceAbsoluteNow")))(),
-            o = this.$2,
-            a = this.$1;
-          if (o == null || a == null) {
-            var i = n("err")("token does not match the counter context");
-            return ((u || (u = n("ErrorPubSub"))).reportError(i), 0);
+        (t.stopTiming = function (t) {
+          var e = (c || (c = r("performanceAbsoluteNow")))(),
+            n = this.$2,
+            o = this.$1;
+          if (n == null || o == null) {
+            var a = r("err")("token does not match the counter context");
+            return ((s || (s = r("ErrorPubSub"))).reportError(a), 0);
           }
-          var l = o[r];
-          if ((delete o[r], l == null || a[l] == null)) return 0;
-          for (var s = null, c = 0; a.length - 1 > l; ) {
-            var d = a.pop();
-            ((c += d.value),
-              delete o[d.id],
-              s == null && d.lastStartTime != null && (s = d.lastStartTime));
+          var i = n[t];
+          if ((delete n[t], i == null || o[i] == null)) return 0;
+          for (var l = null, u = 0; o.length - 1 > i; ) {
+            var d = o.pop();
+            ((u += d.value),
+              delete n[d.id],
+              l == null && d.lastStartTime != null && (l = d.lastStartTime));
           }
-          var m = a.pop();
-          ((m.value += t - (s || m.lastStartTime)), (m.value += c));
-          var p = this.$3 || {};
+          var m = o.pop(),
+            p = l != null && l ? l : null;
+          ((m.value += e - (p != null ? p : m.lastStartTime)), (m.value += u));
+          var _ = this.$3 || {};
           return (
-            (p[m.counter] = p[m.counter] || 0),
-            (p[m.counter] += m.value),
-            a.length > 0 && (a[a.length - 1].lastStartTime = t),
-            (this.$1 = a),
-            (this.$3 = p),
-            (this.$2 = o),
+            (_[m.counter] = _[m.counter] || 0),
+            (_[m.counter] += m.value),
+            o.length > 0 && (o[o.length - 1].lastStartTime = e),
+            (this.$1 = o),
+            (this.$3 = _),
+            (this.$2 = n),
             m.value
           );
         }),
-        (r.getTotals = function () {
+        (t.getTotals = function () {
           return babelHelpers.extends({}, this.$3 || {});
         }),
-        (r.openCounterCount = function () {
+        (t.openCounterCount = function () {
           return this.$1 != null ? this.$1.length : 0;
         }),
-        t
+        e
       );
     })();
-    ((f.$4 = 1),
-      m.push(new _(!0, null, 0)),
-      n("TimeSlice").registerExecutionContextObserver(_.getObserver()));
-    var g = _.getObserver().expressInterest();
-    ((t.ProfilingCounters = _), (a.exports = _));
+    ((g.$4 = 1),
+      p.push(new f(!0, null, 0)),
+      r("TimeSlice").registerExecutionContextObserver(f.getObserver()));
+    var h = f.getObserver().expressInterest();
+    ((t.ProfilingCounters = f), (l.default = f));
   },
-  3,
+  99,
 );

@@ -1,6 +1,6 @@
 __d(
   "adsUEditorSelectedCampaignGroupIDsSelector",
-  ["AdsDMLQueryHandler_DerivedDataBase", "adsCreateStoreSelector"],
+  ["AdsAdObjectIDUtils", "adsCreateSelector", "adsCreateStoreSelector"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = r("adsCreateStoreSelector")(
@@ -17,11 +17,15 @@ __d(
           name: i.id + ".adsUEditorSelectedCampaignGroupIDsSelector",
         },
       ),
-      s = o("AdsDMLQueryHandler_DerivedDataBase").modularLoader(function (t) {
-        return e.getStores(t);
-      }, e);
+      s = r("adsCreateSelector")(
+        [e],
+        function (t) {
+          return t.map(o("AdsAdObjectIDUtils").fromCampaignGroupFBID);
+        },
+        { name: i.id + ".adsUEditorSelectedCampaignGroupStrongIDsSelector" },
+      );
     ((l.adsUEditorSelectedCampaignGroupIDsSelector = e),
-      (l.dmlAdsUEditorSelectedCampaignGroupIDsSelector = s));
+      (l.adsUEditorSelectedCampaignGroupStrongIDsSelector = s));
   },
   98,
 );

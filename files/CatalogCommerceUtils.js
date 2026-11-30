@@ -1,6 +1,6 @@
 __d(
   "CatalogCommerceUtils",
-  ["getByPath", "gkx"],
+  ["getByPath"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
@@ -12,7 +12,7 @@ __d(
       return e == null || (t = e.page) == null ? void 0 : t.id;
     }
     function u(e) {
-      if (e == null || !r("gkx")("22143")) return !1;
+      if (e == null) return !1;
       var t = r("getByPath")(e, [
         "commerce_merchant_settings",
         "payment_provider",

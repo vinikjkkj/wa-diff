@@ -20,13 +20,17 @@ __d(
             var n,
               a = e.campaign,
               i = e.campaignGroup,
-              l = t.get(a.id);
-            return (
-              l === r("AdsPromotedObjectTypes").LIVE_VIDEO &&
-                (i == null || (n = i.promoted_object) == null
+              l = t.get(a.id),
+              s =
+                i == null || (n = i.promoted_object) == null
                   ? void 0
-                  : n.live_video_destination) !== "INSTAGRAM" &&
-                (l = void 0),
+                  : n.live_video_destination;
+            return (
+              s === "FACEBOOK_AND_INSTAGRAM"
+                ? (l = r("AdsPromotedObjectTypes").LIVE_VIDEO)
+                : l === r("AdsPromotedObjectTypes").LIVE_VIDEO &&
+                  s !== "INSTAGRAM" &&
+                  (l = void 0),
               o("AdsAPICampaignRecordUtils").getDerivedPromotedObjectType(
                 a,
                 i,

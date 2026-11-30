@@ -17,7 +17,7 @@ __d(
               .getRootNode()
               .textContent.trim();
           if (e.name === "INSTAGRAM_MESSAGE") {
-            var o = s._(/*BTDS*/ "Send Instagram message").toString();
+            var o = s._(/*BTDS*/ "").toString();
             ((t = o), (r = o));
           }
           return {

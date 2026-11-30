@@ -8,6 +8,7 @@ __d(
         {},
         o("AdsAdObjectsAccessorUtils").baseFieldAccessorFactory(e, t),
         {
+          get: e,
           roas_average_floor: o(
             "AdsAdObjectsAccessorUtils",
           ).basicFieldAccessorFactory(e, t, "roas_average_floor"),

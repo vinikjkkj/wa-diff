@@ -8,6 +8,8 @@ __d(
     "AdsCFFindEligiblePageStoreUtils",
     "AdsDCFollowJOUtils",
     "AdsDefaultCampaignOptimizationPlugin",
+    "AdsEngagementDefaultRelevancyStoreUtils",
+    "AdsEngagementDefaultRelevancyUtils",
     "AdsMessagesCampaignOptimizationPluginUtils",
     "AdsPlacementAPISpecReaderUtils",
     "AdsSmartDefaultPageUtils",
@@ -22,6 +24,7 @@ __d(
     "ClickToMessageCTMPerformanceFeatureGating",
     "CtxDfoEngagementRemovalNoticeUtils",
     "CtxDfoOdaxUtils",
+    "adsCFCampaignIsNew",
     "gkx",
     "isFalsey",
   ],
@@ -161,14 +164,40 @@ __d(
           var s = o("AdsAPICampaignRecordUtils").getDestinationType(a),
             u = o("AdsAPICampaignGroupRecordUtils").getObjective(i),
             c = o("AdsSmartDefaultPageUtils").getDefaultPageID(a, n, i),
-            d = o("CtxDfoOdaxUtils").getIsCtmDfoOdaxPhase2Enabled(
+            d =
+              u === r("AdsAPIObjectives").OUTCOME_ENGAGEMENT &&
+              o(
+                "AdsEngagementDefaultRelevancyStoreUtils",
+              ).isUnpublishedCreation(a.id) &&
+              !o("AdsEngagementDefaultRelevancyUtils").isExcludedCreation(
+                n,
+                a,
+                i,
+              ),
+            m = !r("adsCFCampaignIsNew")(a),
+            p = function (t) {
+              var e;
+              return (e =
+                d && n != null
+                  ? o(
+                      "AdsEngagementDefaultRelevancyUtils",
+                    ).maybeOverrideEngagementGoalWithConversations(
+                      o("AdsSmartDefaultPageUtils").getDefaultData(n, i),
+                      t,
+                      m,
+                    )
+                  : null) != null
+                ? e
+                : t;
+            },
+            _ = o("CtxDfoOdaxUtils").getIsCtmDfoOdaxPhase2Enabled(
               u,
               s,
               o("CtxDfoEngagementRemovalNoticeUtils")
                 .OdaxCtxDfoRemovalQEEntrypoint.DFO_DEFAULTING_REMOVAL,
               !1,
             ),
-            m = o(
+            f = o(
               "CTXDefaultingStoreUtils",
             ).getDefaultOptimizationGoalByObjectiveAndPageID(
               u,
@@ -176,45 +205,45 @@ __d(
               l != null ? l : c,
               i == null ? void 0 : i.bid_strategy,
             );
-          if (m != null && !d) {
-            var p = m[0],
-              _ = m[1];
+          if (f != null && !_) {
+            var g = f[0],
+              h = f[1];
             return (
               o(
                 "AdsMessagesCampaignOptimizationPluginUtils",
               ).logOptimizationGoalDefaulting(
                 s,
                 u,
-                p,
+                g,
                 l != null ? l : c,
-                _,
+                h,
                 void 0,
                 a == null ? void 0 : a.id,
               ),
-              p
+              p(g)
             );
           }
-          var f =
+          var y =
               l != null
                 ? o("AdsCFFindEligiblePageStoreUtils").getPage(l)
                 : null,
-            g = o(
+            C = o(
               "AdsPlacementAPISpecReaderUtils",
             ).convertCampaignToPlacementSpec(a),
-            h =
+            b =
               r("isFalsey")(a == null ? void 0 : a.daily_budget) &&
               r("isFalsey")(a == null ? void 0 : a.lifetime_budget),
-            y = o(
+            v = o(
               "ClickToMessageCTMPerformanceFeatureGating",
             ).isEligibleForCostCapPurchaseOptimization(
               !0,
               a == null ? void 0 : a.destination_type,
               a == null ? void 0 : a.optimization_goal,
               u,
-              h,
+              b,
               i == null ? void 0 : i.bid_strategy,
             ),
-            C =
+            S =
               (e = o(
                 "AdsMessagesCampaignOptimizationPluginUtils",
               ).getPhase2PurchaseDefault(
@@ -222,8 +251,8 @@ __d(
                 s,
                 u,
                 i == null ? void 0 : i.bid_strategy,
-                y,
-                d,
+                v,
+                _,
               )) != null
                 ? e
                 : o(
@@ -233,19 +262,19 @@ __d(
                     s,
                     u,
                     i == null ? void 0 : i.bid_strategy,
-                    y,
-                    d,
+                    v,
+                    _,
                   );
-          return C != null
-            ? C
+          return S != null
+            ? p(S)
             : o("CallOptimizationGoalGating").shouldDefaultForCallOptimization(
                   n,
-                  f,
+                  y,
                   u,
                   s,
-                  [g],
+                  [C],
                 )
-              ? r("AdsAPIOptimizationGoals").MEANINGFUL_CALL_ATTEMPT
+              ? p(r("AdsAPIOptimizationGoals").MEANINGFUL_CALL_ATTEMPT)
               : r("AdsAPIOptimizationGoals").CONVERSATIONS;
         },
         getDefaultBidAmount: function (n, o, a, i, l) {

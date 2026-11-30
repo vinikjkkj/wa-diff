@@ -1,10 +1,10 @@
 __d(
   "AdsAdditionalOptionsDefaultConsts",
-  [],
-  function (t, n, r, o, a, i) {
+  ["AdsAdditionalOptionsConsts"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
     var e = "initial",
-      l = {
+      s = {
         disableEditTooltip: null,
         isAOEnabled: !1,
         isEditable: !0,
@@ -16,11 +16,12 @@ __d(
           return null;
         },
         isMixed: !1,
-        frictionLevel: "F0",
+        frictionLevel: o("AdsAdditionalOptionsConsts")
+          .AdditionalOptionsFrictionLevels.F0,
         pluginType: null,
       };
-    ((i.DEFAULT_AO_SECTION_CONFIG = e),
-      (i.EMPTY_FIELD_VALUE_WRAPPER_STATE = l));
+    ((l.DEFAULT_AO_SECTION_CONFIG = e),
+      (l.EMPTY_FIELD_VALUE_WRAPPER_STATE = s));
   },
-  66,
+  98,
 );

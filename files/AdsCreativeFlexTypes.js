@@ -16,8 +16,10 @@ __d(
         DEFAULT_ON: "default_on",
         DEFAULT: "default",
       }),
-      c = e.Mirrored([
+      c = "l1_5_preview_hub",
+      d = e.Mirrored([
         "CROP",
+        "ASPECT_RATIOS",
         "TEXT",
         "PLACEMENTS",
         "DESTINATION",
@@ -25,12 +27,15 @@ __d(
         "THUMBNAIL",
         "AUDIENCE",
         "ALT_TEXT",
+        "AUDIO_DESCRIPTION",
+        "CAPTIONS",
       ]),
-      d = e.Mirrored(["GENERAL", "ACCESSIBILITY", "AUDIENCE"]);
+      m = e.Mirrored(["GENERAL", "ACCESSIBILITY", "AUDIENCE"]);
     ((l.RelatedMediaSelection = s),
       (l.ActionCategory = u),
-      (l.AdsCreativeFlexMultiMediaModalEditorTab = c),
-      (l.AdsCreativeFlexMultiMediaModalEditorToolSection = d));
+      (l.L1_5_PREVIEW_HUB_TRIGGER_SOURCE = c),
+      (l.AdsCreativeFlexMultiMediaModalEditorTab = d),
+      (l.AdsCreativeFlexMultiMediaModalEditorToolSection = m));
   },
   98,
 );

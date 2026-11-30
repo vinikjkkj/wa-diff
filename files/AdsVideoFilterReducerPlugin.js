@@ -8,6 +8,7 @@ __d(
           return t.set(
             "param",
             babelHelpers.extends({}, n.query, {
+              mediaLibraryTags: t.param.mediaLibraryTags,
               sort: t.param.sort,
               title: t.param.title,
             }),

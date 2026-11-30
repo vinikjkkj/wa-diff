@@ -30,9 +30,8 @@ __d(
           return e.apply(this, arguments) || this;
         }
         return (babelHelpers.inheritsLoose(t, e), t);
-      })(e),
-      s = l;
-    i.default = s;
+      })(e);
+    i.default = l;
   },
   66,
 );

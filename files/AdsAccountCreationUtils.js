@@ -1,6 +1,6 @@
 __d(
   "AdsAccountCreationUtils",
-  ["errorDesc", "AdsPEPublishDisableReasons", "gkx"],
+  ["errorDesc", "AdsPEPublishDisableReasons", "gkx", "observeRuntimeType"],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e = [101, 2, 100, 3];
@@ -10,10 +10,19 @@ __d(
     }
     function c(e) {
       return r("gkx")("22018")
-        ? o("AdsPEPublishDisableReasons").IS_DIRECT_DEALS_AD_ACCOUNT.EDIT
+        ? r("observeRuntimeType")(
+            o("AdsPEPublishDisableReasons").IS_DIRECT_DEALS_AD_ACCOUNT.EDIT,
+            "AdsAccountCreationUtils.getEditDisabledReason.return",
+          )
         : e && e.account_status === 3
-          ? o("AdsPEPublishDisableReasons").ACCOUNT_UNSETTLED.EDIT
-          : null;
+          ? r("observeRuntimeType")(
+              o("AdsPEPublishDisableReasons").ACCOUNT_UNSETTLED.EDIT,
+              "AdsAccountCreationUtils.getEditDisabledReason.return",
+            )
+          : r("observeRuntimeType")(
+              null,
+              "AdsAccountCreationUtils.getEditDisabledReason.return",
+            );
     }
     function d(e) {
       return r("gkx")("22018")
@@ -32,9 +41,7 @@ __d(
           case 2:
           case 100:
             return s._(function (e, t) {
-              return e._(
-                /*BTDS*/ "Only active accounts can create or edit ads.",
-              );
+              return e._(/*BTDS*/ "");
             }, {});
           default:
             return o("AdsPEPublishDisableReasons").NO_PERMISSION;

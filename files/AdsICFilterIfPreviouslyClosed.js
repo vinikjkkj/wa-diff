@@ -14,7 +14,7 @@ __d(
           return !0;
         }),
         (t.filter = function (t, n) {
-          return !t.getIsClosed();
+          return t.getIsInjected() === !0 || !t.getIsClosed();
         }),
         e
       );

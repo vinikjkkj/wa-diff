@@ -9,10 +9,8 @@ __d(
       d = {
         getVideoViewsObjectiveDURAdCreationError: function () {
           return {
-            message: s._(
-              /*BTDS*/ "The daily unique reach optimization is no longer supported in the video views objective. Try creating a new ad, or creating a similar ad set or campaign.",
-            ),
-            title: s._(/*BTDS*/ "Can't create similar video view ads"),
+            message: s._(/*BTDS*/ ""),
+            title: s._(/*BTDS*/ ""),
             learnMoreLink: c,
             noticeCode: r("AdsAPIObjectives").VIDEO_VIEWS + "_reach",
             noticeType: "error",
@@ -20,12 +18,8 @@ __d(
         },
         getVideoViewsObjectiveDURAdsetConvertedWarning: function () {
           return {
-            message: s._(
-              /*BTDS*/ "Ad sets will now be optimized for video views instead of daily unique reach to help you get the best results. To optimize your ads for reach, create a new campaign with reach objective.",
-            ),
-            title: s._(
-              /*BTDS*/ "The video views objective now optimizes for video views only",
-            ),
+            message: s._(/*BTDS*/ ""),
+            title: s._(/*BTDS*/ ""),
             learnMoreLink: c,
             noticeCode: r("AdsAPIObjectives").VIDEO_VIEWS + "_reach",
             noticeType: "warning",
@@ -33,10 +27,8 @@ __d(
         },
         getBrandAwarenessObjectiveReachAdCreationError: function () {
           return {
-            message: s._(
-              /*BTDS*/ "Reach optimization is no longer supported in the brand awareness objective. Try creating a new ad, or creating a similar ad set or campaign.",
-            ),
-            title: s._(/*BTDS*/ "Can't create similar brand awareness ads"),
+            message: s._(/*BTDS*/ ""),
+            title: s._(/*BTDS*/ ""),
             noticeCode: r("AdsAPIObjectives").BRAND_AWARENESS + "_reach",
             noticeType: "error",
           };
@@ -44,7 +36,7 @@ __d(
         getBrandAwarenessObjectiveAdsetConvertedToAdRecallLiftInfo:
           function () {
             return {
-              message: s._(/*BTDS*/ "{messages}", [
+              message: s._(/*BTDS*/ "", [
                 s._param(
                   "messages",
                   u.jsxs("ul", {
@@ -53,23 +45,13 @@ __d(
                       listStylePosition: "inside",
                     },
                     children: [
-                      u.jsx("li", {
-                        children: s._(
-                          /*BTDS*/ "Your video ads will now reach a larger audience at a lower cost.",
-                        ),
-                      }),
-                      u.jsx("li", {
-                        children: s._(
-                          /*BTDS*/ "You can use both videos and images within the same ad set.",
-                        ),
-                      }),
+                      u.jsx("li", { children: s._(/*BTDS*/ "") }),
+                      u.jsx("li", { children: s._(/*BTDS*/ "") }),
                     ],
                   }),
                 ),
               ]),
-              title: s._(
-                /*BTDS*/ "The brand awareness objective has been updated",
-              ),
+              title: s._(/*BTDS*/ ""),
               noticeCode:
                 r("AdsAPIObjectives").BRAND_AWARENESS + "_brand_awareness",
               noticeType: "info",

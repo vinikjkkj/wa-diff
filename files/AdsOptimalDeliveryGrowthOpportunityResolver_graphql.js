@@ -30,7 +30,7 @@ __d(
       return {
         argumentDefinitions: [],
         kind: "Fragment",
-        metadata: { vultureHash: "3rHbj6b-DSmIv-2Xz_VNxQjt4Vw=" },
+        metadata: null,
         name: "AdsOptimalDeliveryGrowthOpportunityResolver",
         selections: [
           {

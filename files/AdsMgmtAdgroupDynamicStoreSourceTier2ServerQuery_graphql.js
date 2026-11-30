@@ -133,6 +133,13 @@ __d(
                                       alias: null,
                                       args: null,
                                       kind: "ScalarField",
+                                      name: "error_category",
+                                      storageKey: null,
+                                    },
+                                    {
+                                      alias: null,
+                                      args: null,
+                                      kind: "ScalarField",
                                       name: "error_code",
                                       storageKey: null,
                                     },
@@ -200,7 +207,7 @@ __d(
           ],
         },
         params: {
-          id: "25231803976489385",
+          id: "36643638431916595",
           metadata: {},
           name: "AdsMgmtAdgroupDynamicStoreSourceTier2ServerQuery",
           operationKind: "query",

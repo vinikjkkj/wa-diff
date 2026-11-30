@@ -27,18 +27,6 @@ __d(
       });
     }
     function s(e, t, n) {
-      return e.withMutations(function (e) {
-        for (var r of t) {
-          var o = e.get(r);
-          if (!(!o || !o.hasValue())) {
-            var a = o.getValueEnforcing(),
-              i = n(a, a, r);
-            a !== i && e.set(r, o.setValue(i));
-          }
-        }
-      });
-    }
-    function u(e, t, n) {
       var r = {};
       for (var o of t) {
         var a = e.get(o);
@@ -46,14 +34,13 @@ __d(
       }
       return r;
     }
-    function c(e, t, n) {
+    function u(e, t, n) {
       return t === void 0 || n.getIn(e) !== void 0 ? n : n.setIn(e, t);
     }
     ((i.chain = e),
       (i.mutateEach = l),
-      (i.mutateEachAdgroup = s),
-      (i.mapExistingValues = u),
-      (i.setIfEmpty = c));
+      (i.mapExistingValues = s),
+      (i.setIfEmpty = u));
   },
   66,
 );

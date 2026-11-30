@@ -9,12 +9,13 @@ __d(
     "AdsAccountUtils",
     "AdsAppUrlUtils",
     "AdsCampaignGroupROASUIState",
+    "AdsCampaignRecordAccessors",
     "AdsConversionGoalVOStrings",
     "AdsDeliveryOmnichannelUtils",
     "AdsDeliveryVOEligibilityStrings",
-    "AdsHelpTrayUIActions",
     "AdsInterfacesLogger",
     "AdsODAXUtils",
+    "AdsPromotedObjectTypes",
     "AdsRecommendationIaaExperimentUtils",
     "AdsRecommendationIapExperimentUtils",
     "AdsValueOptimizationUIState",
@@ -25,7 +26,6 @@ __d(
     "getErrorSafe",
     "gkx",
     "isEmpty",
-    "isFalsey",
     "isTruthy",
     "qex",
   ],
@@ -99,34 +99,28 @@ __d(
       return r("gkx")("8503");
     }
     function b() {
-      return r("qex")._("4999") === !0;
+      return r("gkx")("28089");
     }
     function v() {
-      return b()
-        ? s._(/*BTDS*/ "Maximize ROAS")
-        : s._(/*BTDS*/ "Maximize value of conversions");
+      return r("qex")._("4999") === !0;
     }
     function S() {
-      return b()
-        ? s._(/*BTDS*/ "About maximizing return on ad spend")
-        : s._(/*BTDS*/ "About maximizing for value of conversions");
+      return v() ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
-    function R(e) {
-      return (e === void 0 && (e = !1), C());
+    function R() {
+      return v() ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
     function L(e) {
+      return (e === void 0 && (e = !1), C());
+    }
+    function E(e) {
       return r("AdsAccountUtils").hasCapability(
         e,
         "CAN_DEFAULT_ROAS_CF_MIN_ROAS",
       );
     }
-    var E = "571188993373447",
-      k = "296463804090290",
-      I = function (t) {
-        (t.preventDefault(),
-          t.stopPropagation(),
-          o("AdsHelpTrayUIActions").pushCMSIDToHistory(E));
-      };
+    var k = "571188993373447",
+      I = "296463804090290";
     function T(e, t, n, a, i, l, s) {
       (l === void 0 && (l = !1), s === void 0 && (s = !1));
       var u =
@@ -189,53 +183,29 @@ __d(
     function $(e, t, n, o, a, i) {
       if (
         (i === void 0 && (i = !0),
-        (t == null || e == null || n == null) && r("gkx")("18205"))
-      ) {
+        t == null ||
+          e == null ||
+          n == null ||
+          r("isTruthy")(t.is_tier_0) ||
+          r("isTruthy")(t.is_tier_1) ||
+          !o ||
+          (n == null ? void 0 : n.bid_strategy) ===
+            r("AdsAPIBidStrategies").COST_CAP ||
+          (n == null ? void 0 : n.bid_strategy) ===
+            r("AdsAPIBidStrategies").LOWEST_COST_WITH_BID_CAP ||
+          !r("gkx")("18205"))
+      )
+        return !1;
+      try {
         var l;
         r("AdsInterfacesLogger").log({
-          eventName: "null_params_default_value_optimization_goal",
+          eventName: "default_value_optimization_goal",
           data:
             ((l = {}),
             (l.event_source = a),
             (l.campaign_id = e == null ? void 0 : e.campaign_id),
             (l.accountid = t == null ? void 0 : t.account_id),
-            (l.campaign_group_id = n == null ? void 0 : n.id),
             l),
-        });
-      }
-      if (
-        t == null ||
-        e == null ||
-        n == null ||
-        r("isTruthy")(t.is_tier_0) ||
-        r("isTruthy")(t.is_tier_1) ||
-        !o ||
-        (n == null ? void 0 : n.bid_strategy) ===
-          r("AdsAPIBidStrategies").COST_CAP ||
-        (n == null ? void 0 : n.bid_strategy) ===
-          r("AdsAPIBidStrategies").LOWEST_COST_WITH_BID_CAP
-      )
-        return !1;
-      var s = null;
-      if (
-        !r("gkx")("18205") &&
-        (i ? (s = r("qex")._("3984")) : (s = r("qex")._("282")),
-        r("isFalsey")(s))
-      )
-        return !1;
-      var u = r("isTruthy")(s)
-        ? "default_value_optimization_goal_gtm4"
-        : "default_value_optimization_goal";
-      try {
-        var c;
-        r("AdsInterfacesLogger").log({
-          eventName: u,
-          data:
-            ((c = {}),
-            (c.event_source = a),
-            (c.campaign_id = e == null ? void 0 : e.campaign_id),
-            (c.accountid = t == null ? void 0 : t.account_id),
-            c),
         });
       } catch (e) {
         r("FBLogger")("default_value_optimization_goal")
@@ -252,18 +222,11 @@ __d(
         r("AdsAPIObjectives").OUTCOME_SALES,
         r("AdsAPIObjectives").PRODUCT_CATALOG_SALES,
       ]);
-      return t.has(e)
-        ? null
-        : s._(
-            /*BTDS*/ "This campaign's objective is not eligible for the value optimization goal test.",
-          );
+      return t.has(e) ? null : s._(/*BTDS*/ "");
     }
     function M(e) {
       var t = e.featureName;
-      return s._(
-        /*BTDS*/ "We're not able to turn on {feature name} due to your campaign objective.",
-        [s._param("feature name", t)],
-      );
+      return s._(/*BTDS*/ "", [s._param("feature name", t)]);
     }
     var w = function (t) {
         var e = t.campaign;
@@ -283,65 +246,99 @@ __d(
           s,
           u,
           c,
-          d = t.campaign;
-        if ((d == null ? void 0 : d.id) != null) {
-          var m =
-              d.destination_type == null ||
-              d.destination_type === r("AdCampaignDestination").UNDEFINED,
-            p =
-              d.destination_type === r("AdCampaignDestination").WEBSITE ||
-              (m &&
-                (d.promoted_object == null ||
-                  (((e = d.promoted_object) == null
+          d,
+          m = t.campaign;
+        if ((m == null ? void 0 : m.id) != null) {
+          var p =
+              m.conversion_locations === r("AdsPromotedObjectTypes").MOBILE_APP,
+            _ =
+              m.destination_type == null ||
+              m.destination_type === r("AdCampaignDestination").UNDEFINED,
+            f =
+              m.destination_type === r("AdCampaignDestination").WEBSITE ||
+              (_ &&
+                (m.promoted_object == null ||
+                  (((e = m.promoted_object) == null
                     ? void 0
                     : e.application_id) == null &&
-                    ((n = d.promoted_object) == null
+                    ((n = m.promoted_object) == null
                       ? void 0
-                      : n.omnichannel_object) == null))),
-            _ = {
-              destination_type: d.destination_type,
-              promoted_object: d.promoted_object
+                      : n.object_store_url) == null &&
+                    ((a = m.promoted_object) == null
+                      ? void 0
+                      : a.omnichannel_object) == null))),
+            g = {
+              destination_type: m.destination_type,
+              promoted_object: m.promoted_object
                 ? {
                     application_id:
-                      (a = d.promoted_object) == null
+                      (i = m.promoted_object) == null
                         ? void 0
-                        : a.application_id,
+                        : i.application_id,
                     omnichannel_object:
-                      (i = d.promoted_object) != null && i.omnichannel_object
+                      (l = m.promoted_object) != null && l.omnichannel_object
                         ? {
                             offline:
-                              (l =
-                                (s = d.promoted_object) == null ||
-                                (s = s.omnichannel_object) == null ||
-                                (s = s.offline) == null
+                              (s =
+                                (u = m.promoted_object) == null ||
+                                (u = u.omnichannel_object) == null ||
+                                (u = u.offline) == null
                                   ? void 0
-                                  : s.toArray().map(function (e) {
+                                  : u.toArray().map(function (e) {
                                       return e.toJS();
                                     })) != null
-                                ? l
+                                ? s
                                 : null,
                             onsite:
-                              (u =
-                                (c = d.promoted_object) == null ||
-                                (c = c.omnichannel_object) == null ||
-                                (c = c.onsite) == null
+                              (c =
+                                (d = m.promoted_object) == null ||
+                                (d = d.omnichannel_object) == null ||
+                                (d = d.onsite) == null
                                   ? void 0
-                                  : c.toArray().map(function (e) {
+                                  : d.toArray().map(function (e) {
                                       return e.toJS();
                                     })) != null
-                                ? u
+                                ? c
                                 : null,
                           }
                         : null,
                   }
                 : null,
             },
-            f = o(
+            h = o(
               "AdsDeliveryOmnichannelUtils",
-            ).canUseOmnichannelForWebsiteAndApp(_);
-          if (!p && !f) return { campaignIDs: new Set([d.id]) };
+            ).canUseOmnichannelForWebsiteAndApp(g);
+          if (p || (!f && !h)) return { campaignIDs: new Set([m.id]) };
+        }
+      },
+      F = new Set(["PURCHASE", "OTHER"]),
+      O = function (t) {
+        var e,
+          n,
+          r,
+          o = t.campaign;
+        if ((o == null ? void 0 : o.id) != null) {
+          var a =
+            (e =
+              (n = o.promoted_object) == null ||
+              (n = n.omnichannel_object) == null ||
+              (n = n.pixel) == null ||
+              (n = n.get(0)) == null
+                ? void 0
+                : n.get("custom_event_type")) != null
+              ? e
+              : (r = o.promoted_object) == null
+                ? void 0
+                : r.custom_event_type;
+          if (a != null && !F.has(a)) return { campaignIDs: new Set([o.id]) };
         }
       };
+    function B(e) {
+      return e.lightweight_split_test === "VALUE_OPTIMIZATION_GOAL" &&
+        O({ campaign: e }) != null
+        ? r("AdsCampaignRecordAccessors").lightweight_split_test.delete(e)
+        : e;
+    }
     ((l.CAMPAIGN_GROUP_ROAS_SHOWING_STATES = d),
       (l.CAMPAIGN_GROUP_ROAS_DISABLED_STATES = m),
       (l.showVOBasedOnVOUIState = f),
@@ -349,16 +346,15 @@ __d(
       (l.shouldDefaultValueForMobileAppInstall = h),
       (l.shouldDefaultValueOptimizationForAppInstallsObjective = y),
       (l.isViewThroughDefaultEnabledForVO = C),
-      (l.genRenameToROASEnabled = b),
-      (l.genValuePerfGoalName = v),
-      (l.genValuePerfAboutLinkName = S),
-      (l.isViewThroughDefaultEnabledForVOQE = R),
-      (l.shouldDefaultValueForProductCatalogSales = L),
-      (l.VALUE_OPTIMIZATION_CMSID = E),
-      (l.MAXIMIZE_VALUE_OPTIMIZATION_CMSID = k),
-      (l.openLearnMoreOnMouseDown = I),
+      (l.isMidflightPublishAndPauseEnabled = b),
+      (l.genRenameToROASEnabled = v),
+      (l.genValuePerfGoalName = S),
+      (l.genValuePerfAboutLinkName = R),
+      (l.isViewThroughDefaultEnabledForVOQE = L),
+      (l.shouldDefaultValueForProductCatalogSales = E),
+      (l.VALUE_OPTIMIZATION_CMSID = k),
+      (l.MAXIMIZE_VALUE_OPTIMIZATION_CMSID = I),
       (l.getValueOptimizationDisabledMessage = T),
-      (l.getAppAdsValueOptimizationDisableTooltipContentWithQE = D),
       (l.isValueOptimizationDisabled = x),
       (l.shouldDefaultVOOptimizationGoal = $),
       (l.isVOGoalPFRPCAEnabled = P),
@@ -366,7 +362,9 @@ __d(
       (l.getObjectiveCompatibilityErrorMessageForValueOptimizationGoalABTest =
         M),
       (l.isPerformanceGoalNotEligibleForVoABTest = w),
-      (l.isConversionLocationNotEligibleForVoABTest = A));
+      (l.isConversionLocationNotEligibleForVoABTest = A),
+      (l.isConversionEventNotEligibleForVoABTest = O),
+      (l.clearVoABTestOnIneligibleConversionEvent = B));
   },
   226,
 );

@@ -3,37 +3,39 @@ __d(
   ["LoadObject"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e) {
-      var t = {};
+    var e = new Set(["campaign_id", "adset_id"]);
+    function s(t) {
+      var n = {};
       return (
-        e.values.forEach(function (e, n) {
-          t[n] = s(e);
+        t.values.forEach(function (t, r) {
+          var o = u(t);
+          n[r] = e.has(r) && typeof o == "number" ? String(o) : o;
         }),
-        t
+        n
       );
     }
-    function s(e) {
+    function u(e) {
       return e.newValue && e.newValue.toJS ? e.newValue.toJS() : e.newValue;
     }
-    function u(t, n) {
-      return t.map(function (t) {
-        if (n.isLoading())
-          return t
-            ? r("LoadObject").withValue(t, { creatorModuleID: i.id }).loading()
+    function c(e, t) {
+      return e.map(function (e) {
+        if (t.isLoading())
+          return e
+            ? r("LoadObject").withValue(e, { creatorModuleID: i.id }).loading()
             : r("LoadObject").loading({ creatorModuleID: i.id });
-        var o = n.getValue();
-        if (o == null || o.values.isEmpty())
-          return t || r("LoadObject").empty({ creatorModuleID: i.id });
-        var a = e(o);
-        return t == null
-          ? babelHelpers.extends({}, a, {
-              account_id: o.accountID,
-              id: o.objectID,
+        var n = t.getValue();
+        if (n == null || n.values.isEmpty())
+          return e || r("LoadObject").empty({ creatorModuleID: i.id });
+        var o = s(n);
+        return e == null
+          ? babelHelpers.extends({}, o, {
+              account_id: n.accountID,
+              id: n.objectID,
             })
-          : babelHelpers.extends({}, t, a);
+          : babelHelpers.extends({}, e, o);
       });
     }
-    function c(e, t, n) {
+    function d(e, t, n) {
       return e.map(function (r) {
         if (t.isLoading()) return e.loading();
         var o = t.getValue();
@@ -45,20 +47,20 @@ __d(
             case "id":
               return o.objectID;
           }
-        return d(r, o.values.get(n));
+        return m(r, o.values.get(n));
       });
     }
-    function d(e, t) {
+    function m(e, t) {
       if (t != null) {
-        var n = s(t);
+        var n = u(t);
         return n;
       }
       return e;
     }
-    ((l.getDraftValueByKey = e),
-      (l.getDraftValue = s),
-      (l.combineData = u),
-      (l.combineSingleFieldData = c));
+    ((l.getDraftValueByKey = s),
+      (l.getDraftValue = u),
+      (l.combineData = c),
+      (l.combineSingleFieldData = d));
   },
   98,
 );

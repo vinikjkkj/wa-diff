@@ -7,6 +7,7 @@ __d(
     "AdsPromotedObjectTypes",
     "CTMAdsOptimizationStoreUtils",
     "CallOptimizationGoalGating",
+    "justknobx",
     "qex",
   ],
   function (t, n, r, o, a, i, l) {
@@ -14,7 +15,11 @@ __d(
     function e(e) {
       return (
         e === void 0 && (e = !1),
-        e ? r("qex")._("134") === !0 : r("qex")._("168") === !0
+        r("justknobx")._("7208")
+          ? e
+            ? r("qex")._("134") === !0
+            : r("qex")._("168") === !0
+          : !1
       );
     }
     function s(e, t) {
@@ -35,23 +40,19 @@ __d(
         ).getIsPhase2PurchaseConversionsOptimizationEligible(t) && !s(e, t)
       );
     }
-    function c(t, n, r) {
-      return (r === void 0 && (r = !1), u(t, n) && e(r));
+    function c(t, n) {
+      return u(t, n) && e(!1);
     }
-    function d(e, t, n) {
-      return (
-        n === void 0 && (n = !1),
-        c(e, t, n)
-          ? {
-              conversion_location: r("AdsPromotedObjectTypes").PIXEL,
-              source: "sales_messenger_rollback",
-            }
-          : null
-      );
+    function d(e, t) {
+      return c(e, t)
+        ? {
+            conversion_location: r("AdsPromotedObjectTypes").PIXEL,
+            source: "sales_messenger_rollback",
+          }
+        : null;
     }
     ((l.isInSalesMessengerReDefaultQE = e),
       (l.isInSalesMessengerRollbackCohort = u),
-      (l.isSalesMessengerRollbackEligible = c),
       (l.maybeApplyMessengerRollback = d));
   },
   98,

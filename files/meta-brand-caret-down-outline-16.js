@@ -1,14 +1,13 @@
 __d(
   "meta-brand-caret-down-outline-16",
-  ["ix", "cr:22144", "cr:24749", "fbicon"],
-  function (t, n, r, o, a, i, l, s) {
+  ["MetaBrandCaretDownOutline16Icon.react"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = n("cr:24749") != null ? n("cr:24749") : n("cr:22144"),
-      u = e != null ? [e, 16] : null,
-      c = u != null ? u : o("fbicon")._(s("492466"), 16),
-      d = u != null ? u : o("fbicon")._(s("492466"), 16);
-    ((l.metaBrandCaretDownOutline16 = c),
-      (l.metaBrandCaretDownChevronDownOutline16 = d));
+    var e = [r("MetaBrandCaretDownOutline16Icon.react"), 16],
+      s = e,
+      u = e;
+    ((l.metaBrandCaretDownOutline16 = s),
+      (l.metaBrandCaretDownChevronDownOutline16 = u));
   },
   98,
 );

@@ -251,7 +251,7 @@ __d(
       ).VoipInitEventEmitter.getIsVoipInited();
       return (
         l
-          ? o("WAWebCoreActionsODS").logCallVoipInitRetrySuccess()
+          ? r("WAWebODS").incr("web.call.voip_init.retry_success")
           : (r("WAWebODS").incr("web.call.voip_init.retry_failure"),
             te() || r("WAWebODS").incr("web.call.voip_init.retry_exhausted")),
         l

@@ -1,6 +1,12 @@
 __d(
   "CTDAdsOptimizationStoreUtils",
-  ["AdsPageStore", "gkx", "qex"],
+  [
+    "AdsPageStore",
+    "CTDSDDefaultingIGOnlyResponsiveFunnelLogger",
+    "gkx",
+    "justknobx",
+    "qex",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
@@ -31,9 +37,6 @@ __d(
           case "ctd_po_post_ucd_expansion":
             r("qex")._("2599");
             break;
-          case "ctd_po_h1_26_signal_expansion":
-            r("qex")._("1659");
-            break;
           default:
             return;
         }
@@ -43,7 +46,65 @@ __d(
         ? !1
         : r("qex")._("1822") === !0;
     }
-    function c(e) {
+    function c(e, t) {
+      if (r("justknobx")._("6990"))
+        return (
+          o(
+            "CTDSDDefaultingIGOnlyResponsiveFunnelLogger",
+          ).logCTDSDDefaultingIGOnlyResponsiveFunnelStep("feature_disabled", t),
+          !1
+        );
+      var n = e.is_eligible_for_ctd_sd_defaulting_ig_only_responsive;
+      if (n !== !0)
+        return (
+          o(
+            "CTDSDDefaultingIGOnlyResponsiveFunnelLogger",
+          ).logCTDSDDefaultingIGOnlyResponsiveFunnelStep(
+            n === !1
+              ? "backend_eligibility_false"
+              : "backend_eligibility_missing",
+            t,
+          ),
+          !1
+        );
+      (o(
+        "CTDSDDefaultingIGOnlyResponsiveFunnelLogger",
+      ).logCTDSDDefaultingIGOnlyResponsiveFunnelStep(
+        "backend_eligibility_passed",
+        t,
+      ),
+        o(
+          "CTDSDDefaultingIGOnlyResponsiveFunnelLogger",
+        ).logCTDSDDefaultingIGOnlyResponsiveFunnelStep("qe_call_started", t));
+      var a;
+      try {
+        a = r("qex")._("4537");
+      } catch (e) {
+        throw (
+          o(
+            "CTDSDDefaultingIGOnlyResponsiveFunnelLogger",
+          ).logCTDSDDefaultingIGOnlyResponsiveFunnelStep(
+            "qe_call_exception",
+            t,
+          ),
+          e
+        );
+      }
+      return (
+        o(
+          "CTDSDDefaultingIGOnlyResponsiveFunnelLogger",
+        ).logCTDSDDefaultingIGOnlyResponsiveFunnelStep(
+          a === !0
+            ? "qe_call_returned_true"
+            : a === !1
+              ? "qe_call_returned_false"
+              : "qe_call_returned_missing",
+          t,
+        ),
+        a === !0
+      );
+    }
+    function d(e) {
       return (
         e.is_linked_ig_account_eligible_for_ctd_sd_defaulting_based_on_purchases ===
         !0
@@ -51,7 +112,8 @@ __d(
     }
     ((l.getIsCTDPurchaseOptimizationGoalEligible = e),
       (l.getIsEligibleForCTDSDDefaultingMDExpansion = u),
-      (l.getIsEligibleForCTDSDDefaultingBasedOnPurchases = c));
+      (l.getIsEligibleForCTDSDDefaultingIGOnlyResponsive = c),
+      (l.getIsEligibleForCTDSDDefaultingBasedOnPurchases = d));
   },
   98,
 );

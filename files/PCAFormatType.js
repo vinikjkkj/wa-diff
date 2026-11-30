@@ -11,6 +11,7 @@ __d(
       MULTI_PHOTO: 5,
       OPTIMISED_MULTI_POST_AD: 6,
       WEBSITE_HIGHLIGHTS: 7,
+      UNUSED_NOW_REUSE_LATER: 8,
     });
     i.default = e;
   },

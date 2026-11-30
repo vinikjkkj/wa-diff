@@ -85,6 +85,21 @@ __d(
             (l = r("DateTime").now(n).startOfDay()));
           break e;
         }
+        if (m === "last_60d") {
+          ((i = r("DateTime").now(n).addDays(-60).startOfDay()),
+            (l = r("DateTime").now(n).startOfDay()));
+          break e;
+        }
+        if (m === "last_90d") {
+          ((i = r("DateTime").now(n).addDays(-90).startOfDay()),
+            (l = r("DateTime").now(n).startOfDay()));
+          break e;
+        }
+        if (m === "last_180d") {
+          ((i = r("DateTime").now(n).addDays(-180).startOfDay()),
+            (l = r("DateTime").now(n).startOfDay()));
+          break e;
+        }
         if (m === "this_week" || m === "this_week_sun_today") {
           ((i = r("DateTime").now(n).startOfWeek()),
             (l = r("DateTime").now(n).addDays(1).startOfDay()));
@@ -103,6 +118,36 @@ __d(
         if (m === "this_month") {
           ((i = r("DateTime").now(n).startOfMonth()),
             (l = r("DateTime").now(n).addDays(1).startOfDay()));
+          break e;
+        }
+        if (m === "last_12m") {
+          ((i = r("DateTime").now(n).addMonths(-12).startOfDay()),
+            (l = r("DateTime").now(n).startOfDay()));
+          break e;
+        }
+        if (m === "last_24m") {
+          ((i = r("DateTime").now(n).addMonths(-24).startOfDay()),
+            (l = r("DateTime").now(n).startOfDay()));
+          break e;
+        }
+        if (m === "this_quarter") {
+          ((i = r("DateTime").now(n).startOfQuarter()),
+            (l = r("DateTime").now(n).addDays(1).startOfDay()));
+          break e;
+        }
+        if (m === "last_quarter" || m === "last_nq_2_1") {
+          ((i = r("DateTime").now(n).startOfQuarter().addMonths(-3)),
+            (l = r("DateTime").now(n).startOfQuarter()));
+          break e;
+        }
+        if (m === "this_year") {
+          ((i = r("DateTime").now(n).startOfYear()),
+            (l = r("DateTime").now(n).addDays(1).startOfDay()));
+          break e;
+        }
+        if (m === "last_year") {
+          ((i = r("DateTime").now(n).startOfYear().addYears(-1)),
+            (l = r("DateTime").now(n).startOfYear()));
           break e;
         }
         if (m == null) {

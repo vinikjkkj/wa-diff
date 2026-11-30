@@ -6,11 +6,16 @@ __d(
     "firstx",
     "isTruthy",
     "nullthrows",
+    "observeRuntimeType",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
-      if (e === null) return null;
+      if (e === null)
+        return r("observeRuntimeType")(
+          null,
+          "AdsDeliveryGrowthDuplicationContentUtils.getEventNameFromPromotedObjects.return",
+        );
       var t = Object.values(r("nullthrows")(e)),
         n = new Set(
           t
@@ -21,9 +26,21 @@ __d(
               return e;
             }),
         );
-      if (n.size !== 1) return null;
+      if (n.size !== 1)
+        return r("observeRuntimeType")(
+          null,
+          "AdsDeliveryGrowthDuplicationContentUtils.getEventNameFromPromotedObjects.return",
+        );
       var o = r("firstx")(n.values());
-      return o == null ? null : s(o);
+      return o == null
+        ? r("observeRuntimeType")(
+            null,
+            "AdsDeliveryGrowthDuplicationContentUtils.getEventNameFromPromotedObjects.return",
+          )
+        : r("observeRuntimeType")(
+            s(o),
+            "AdsDeliveryGrowthDuplicationContentUtils.getEventNameFromPromotedObjects.return",
+          );
     }
     function s(e) {
       var t = r("enumObjectKeys")(r("StandardEventsDetails")).find(

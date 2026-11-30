@@ -1,11 +1,6 @@
 __d(
   "DayPartingUtils",
-  [
-    "AdsApiScheduleObjectFields",
-    "AdsBulkValueUtils",
-    "Assert",
-    "removeFromArray",
-  ],
+  ["AdsApiScheduleObjectFields", "Assert", "removeFromArray"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = 60,
@@ -30,7 +25,7 @@ __d(
     function m(e, t) {
       r("Assert").isTrue(e.length === s);
       for (
-        var n = _(s, function () {
+        var n = p(s, function () {
             return 0;
           }),
           a = [];
@@ -46,7 +41,7 @@ __d(
         if (u === null) break;
         for (
           var m = [d(c)],
-            p =
+            _ =
               ((i = {}),
               (i[o("AdsApiScheduleObjectFields").START_MINUTE] =
                 u.start_minute),
@@ -67,9 +62,9 @@ __d(
         a.push(
           ((l = {}),
           (l[o("AdsApiScheduleObjectFields").START_MINUTE] =
-            p[o("AdsApiScheduleObjectFields").START_MINUTE]),
+            _[o("AdsApiScheduleObjectFields").START_MINUTE]),
           (l[o("AdsApiScheduleObjectFields").END_MINUTE] =
-            p[o("AdsApiScheduleObjectFields").END_MINUTE]),
+            _[o("AdsApiScheduleObjectFields").END_MINUTE]),
           (l[o("AdsApiScheduleObjectFields").DAYS] = m),
           (l[o("AdsApiScheduleObjectFields").TIMEZONE_TYPE] =
             t != null ? t : null),
@@ -78,41 +73,11 @@ __d(
       }
       return a;
     }
-    function p(e) {
-      if (!e.length) return [];
-      var t = _(s, function () {
-        return [];
-      });
-      e.forEach(function (e) {
-        if (e.days == null) return [];
-        e.days.forEach(function (n) {
-          t[n].push({ start_minute: e.start_minute, end_minute: e.end_minute });
-        });
-      });
-      for (var n = 0; n < s; n++)
-        t[n].sort(function (e, t) {
-          return e.start_minute !== t.start_minute
-            ? e.start_minute - t.start_minute
-            : e.end_minute - t.end_minute;
-        });
-      var r = _(s, function () {
-        return [];
-      });
-      for (n = 0; n < s; n++)
-        if (t[n].length > 0) {
-          for (var o = t[n][0], a = 1; a < t[n].length; a++)
-            t[n][a].start_minute <= o.end_minute
-              ? (o.end_minute = Math.max(o.end_minute, t[n][a].end_minute))
-              : (r[n].push(o), (o = t[n][a]));
-          r[n].push(o);
-        }
-      return m(r);
-    }
-    function _(e, t) {
+    function p(e, t) {
       for (var n = new Array(e), r = 0; r < e; r++) n[r] = t();
       return n;
     }
-    function f(e, t, n) {
+    function _(e, t, n) {
       return (
         r("removeFromArray")(e, "no_pacing"),
         r("removeFromArray")(e, "standard"),
@@ -125,7 +90,7 @@ __d(
         e
       );
     }
-    function g(e, t) {
+    function f(e, t) {
       return (
         r("removeFromArray")(e, "day_parting"),
         r("removeFromArray")(e, "standard"),
@@ -133,25 +98,14 @@ __d(
         e
       );
     }
-    function h(e, t) {
-      var n = [];
-      return (
-        e.getValues().forEach(function (e) {
-          n.push(g(Array.from(e), t));
-        }),
-        o("AdsBulkValueUtils").aggregate(n)
-      );
-    }
     ((l.MINUTES_IN_HOUR = e),
       (l.DAYS_IN_WEEK = s),
       (l.HOURS_IN_DAY = u),
       (l.HOURS_IN_WEEK = c),
       (l.mergeDays = m),
-      (l.normalizeDayparts = p),
-      (l.createArray = _),
-      (l.setPacingType = f),
-      (l.setDayParting = g),
-      (l.setBulkDayParting = h));
+      (l.createArray = p),
+      (l.setPacingType = _),
+      (l.setDayParting = f));
   },
   98,
 );

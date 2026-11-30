@@ -4,8 +4,9 @@ __d(
     "AdsTargetFrequencyBulkEditDeletePredictionIdReducerPlugin",
     "AdsTargetFrequencyBulkEditPredictionIdProvider",
     "Laminar",
+    "vulture",
   ],
-  function (t, n, r, o, a, i) {
+  function (t, n, r, o, a, i, l) {
     "use strict";
     var e = n("Laminar").__createAction(
       function () {
@@ -22,8 +23,17 @@ __d(
         return [];
       },
       "AdsTargetFrequencyBulkEditDeletePredictionIdActionPlugin",
+      void 0,
+      function () {
+        return r("vulture")("C_iGw9YkwIyyMnVETGRSzQTImJs=");
+      },
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
-    a.exports = e;
+    i.exports = e;
   },
-  null,
+  34,
 );

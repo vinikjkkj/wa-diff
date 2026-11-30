@@ -1,16 +1,9 @@
 __d(
   "adsMarketingMessagesHighTrustDataStoreSelector",
-  ["MarketingMessagesHighTrustDataStore", "adsCreateStoreThunkSelector"],
+  ["adsMarketingMessagesHighTrustDataStoreThunkSelector"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = r("adsCreateStoreThunkSelector")(
-        r("MarketingMessagesHighTrustDataStore"),
-        function (e) {
-          return r("MarketingMessagesHighTrustDataStore").get(e);
-        },
-      ),
-      s = e;
-    l.default = s;
+    l.default = r("adsMarketingMessagesHighTrustDataStoreThunkSelector");
   },
   98,
 );

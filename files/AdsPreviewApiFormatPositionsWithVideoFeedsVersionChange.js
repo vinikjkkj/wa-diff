@@ -49,7 +49,7 @@ __d(
         position: "biz_disco_feed",
       },
       CTV_INSTREAM_VIDEO: {
-        platform: "audience_network",
+        platform: "streaming_services",
         position: "ctv_instream_video",
       },
       DESKTOP_FEED_STANDARD: { platform: "facebook", position: "feed" },
@@ -316,6 +316,7 @@ __d(
         position: "video_feeds",
       },
       SUGGESTED_VIDEO_MOBILE: { platform: "facebook", position: "video_feeds" },
+      THREADS_PERMALINK: { platform: "threads", position: "threads_permalink" },
       THREADS_STREAM: { platform: "threads", position: "threads_stream" },
       WATCH_FEED_HOME: { platform: "facebook", position: "video_feeds" },
       WATCH_FEED_MOBILE: { platform: "facebook", position: "video_feeds" },

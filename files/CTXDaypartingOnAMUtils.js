@@ -8,8 +8,10 @@ __d(
     "AdsApiScheduleObjectFields",
     "AdsAutomatedAdSpecMutationReason",
     "AdsAutomatedAdSpecMutationUseCaseName",
-    "AdsCallAdsDaypartingPresetConstants",
+    "AdsCampaignRecordAccessors",
+    "AdsDataAtom",
     "AdsInterfacesLogger",
+    "AdsMutators",
     "AdsUEditorCTXBusinessHourDaypartingUtils",
     "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
     "AdsUEditorCampaignDeliveryChangeCampaignScheduleAction",
@@ -23,10 +25,9 @@ __d(
     "GeoLink.react",
     "URI",
     "adsAutomatedAdSpecMutation",
-    "justknobx",
+    "immutable",
     "qex",
     "react",
-    "react-compiler-runtime",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
@@ -36,94 +37,95 @@ __d(
       d,
       m,
       p,
-      _ = p || (p = o("react")),
-      f = n("$InternalEnum")({
+      _,
+      f = _ || (_ = o("react")),
+      g = n("$InternalEnum")({
         BUSINESS_HOURS: "business_hours",
         SUGGESTED_HOURS: "suggested_hours",
         MON_FRI: "mon_fri",
         MON_SAT: "mon_sat",
         DAILY: "daily",
       }),
-      g = 480,
-      h = 1260,
-      y =
+      h = 480,
+      y = 1260,
+      C =
         ((c = {}),
-        (c[f.MON_FRI] = {
-          label: s._(/*BTDS*/ "Monday-Friday {startTime}-{endTime}", [
-            s._param("startTime", b(g)),
-            s._param("endTime", b(h)),
+        (c[g.MON_FRI] = {
+          label: s._(/*BTDS*/ "", [
+            s._param("startTime", v(h)),
+            s._param("endTime", v(y)),
           ]),
           schedule: [
             ((e = {}),
-            (e[o("AdsApiScheduleObjectFields").START_MINUTE] = g),
-            (e[o("AdsApiScheduleObjectFields").END_MINUTE] = h),
+            (e[o("AdsApiScheduleObjectFields").START_MINUTE] = h),
+            (e[o("AdsApiScheduleObjectFields").END_MINUTE] = y),
             (e[o("AdsApiScheduleObjectFields").DAYS] = [1, 2, 3, 4, 5]),
             (e[o("AdsApiScheduleObjectFields").TIMEZONE_TYPE] = "ADVERTISER"),
             e),
           ],
         }),
-        (c[f.MON_SAT] = {
-          label: s._(/*BTDS*/ "Monday-Saturday {startTime}-{endTime}", [
-            s._param("startTime", b(g)),
-            s._param("endTime", b(h)),
+        (c[g.MON_SAT] = {
+          label: s._(/*BTDS*/ "", [
+            s._param("startTime", v(h)),
+            s._param("endTime", v(y)),
           ]),
           schedule: [
             ((u = {}),
-            (u[o("AdsApiScheduleObjectFields").START_MINUTE] = g),
-            (u[o("AdsApiScheduleObjectFields").END_MINUTE] = h),
+            (u[o("AdsApiScheduleObjectFields").START_MINUTE] = h),
+            (u[o("AdsApiScheduleObjectFields").END_MINUTE] = y),
             (u[o("AdsApiScheduleObjectFields").DAYS] = [1, 2, 3, 4, 5, 6]),
             (u[o("AdsApiScheduleObjectFields").TIMEZONE_TYPE] = "ADVERTISER"),
             u),
           ],
         }),
-        (c[f.DAILY] = {
-          label: s._(/*BTDS*/ "Daily {startTime}-{endTime}", [
-            s._param("startTime", b(g)),
-            s._param("endTime", b(h)),
+        (c[g.DAILY] = {
+          label: s._(/*BTDS*/ "", [
+            s._param("startTime", v(h)),
+            s._param("endTime", v(y)),
           ]),
           schedule: o("AdsUEditorCTXBusinessHourDaypartingUtils")
             .CTX_DAILY_PRESET_AD_SCHEDULE,
         }),
         c),
-      C = [
-        s._(/*BTDS*/ "Sunday"),
-        s._(/*BTDS*/ "Monday"),
-        s._(/*BTDS*/ "Tuesday"),
-        s._(/*BTDS*/ "Wednesday"),
-        s._(/*BTDS*/ "Thursday"),
-        s._(/*BTDS*/ "Friday"),
-        s._(/*BTDS*/ "Saturday"),
+      b = [
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
       ];
-    function b(e) {
+    function v(e) {
       var t = Math.floor(e / 60),
         n = t === 0 ? 12 : t > 12 ? t - 12 : t;
       return t >= 12
-        ? s._(/*BTDS*/ "{hour} PM", [s._param("hour", n)])
-        : s._(/*BTDS*/ "{hour} AM", [s._param("hour", n)]);
-    }
-    function v(e) {
-      return e === 0 ? 7 : e;
+        ? s._(/*BTDS*/ "", [s._param("hour", n)])
+        : s._(/*BTDS*/ "", [s._param("hour", n)]);
     }
     function S(e) {
-      return e.sort(function (e, t) {
-        return v(e) - v(t);
-      });
+      return e === 0 ? 7 : e;
     }
     function R(e) {
-      if (e.length === 7) return s._(/*BTDS*/ "Daily");
-      var t = e.map(v);
+      return e.sort(function (e, t) {
+        return S(e) - S(t);
+      });
+    }
+    function L(e) {
+      if (e.length === 7) return s._(/*BTDS*/ "");
+      var t = e.map(S);
       return t.length > 1 && t[t.length - 1] - t[0] === t.length - 1
-        ? s._(/*BTDS*/ "{startDay}-{endDay}", [
-            s._param("startDay", C[e[0]]),
-            s._param("endDay", C[e[e.length - 1]]),
+        ? s._(/*BTDS*/ "", [
+            s._param("startDay", b[e[0]]),
+            s._param("endDay", b[e[e.length - 1]]),
           ])
         : e
             .map(function (e) {
-              return C[e];
+              return b[e];
             })
             .join(", ");
     }
-    function L(e) {
+    function E(e) {
       if (e.length === 0) return "";
       var t = new Map();
       for (var n of e) {
@@ -139,51 +141,40 @@ __d(
       var m = [];
       return (
         t.forEach(function (e, t) {
-          var n = S(e),
+          var n = R(e),
             r = t.split("-").map(Number),
             o = r[0],
             a = r[1];
           m.push(
-            s._(/*BTDS*/ "{dayRange} from {startTime}-{endTime}", [
-              s._param("dayRange", R(n)),
-              s._param("startTime", b(o)),
-              s._param("endTime", b(a)),
+            s._(/*BTDS*/ "", [
+              s._param("dayRange", L(n)),
+              s._param("startTime", v(o)),
+              s._param("endTime", v(a)),
             ]),
           );
         }),
         m.join(", ")
       );
     }
-    function E(e) {
-      return e.length === 0
-        ? s._(/*BTDS*/ "Suggested hours")
-        : s._(/*BTDS*/ "Suggested hours: {scheduleRange}", [
-            s._param("scheduleRange", L(e)),
-          ]);
-    }
     function k(e) {
+      return e.length === 0
+        ? s._(/*BTDS*/ "")
+        : s._(/*BTDS*/ "", [s._param("scheduleRange", E(e))]);
+    }
+    function I(e) {
       return e != null && e.length > 0 ? e : null;
     }
-    var I = babelHelpers.extends(
-      {},
-      o("AdsCallAdsDaypartingPresetConstants").CTC_PRESET_SCHEDULES,
-      y,
-    );
     function T(e, t) {
       var n = [],
-        r = P(f.BUSINESS_HOURS, e);
-      r != null &&
-        n.push({
-          value: f.BUSINESS_HOURS,
-          label: s._(/*BTDS*/ "Your business hours"),
-        });
-      var o = k(t);
+        r = $(g.BUSINESS_HOURS, e);
+      r != null && n.push({ value: g.BUSINESS_HOURS, label: s._(/*BTDS*/ "") });
+      var o = I(t);
       return (
-        o != null && n.push({ value: f.SUGGESTED_HOURS, label: E(o) }),
+        o != null && n.push({ value: g.SUGGESTED_HOURS, label: k(o) }),
         n.push(
-          { value: f.MON_FRI, label: y[f.MON_FRI].label },
-          { value: f.MON_SAT, label: y[f.MON_SAT].label },
-          { value: f.DAILY, label: y[f.DAILY].label },
+          { value: g.MON_FRI, label: C[g.MON_FRI].label },
+          { value: g.MON_SAT, label: C[g.MON_SAT].label },
+          { value: g.DAILY, label: C[g.DAILY].label },
         ),
         n
       );
@@ -192,35 +183,15 @@ __d(
       return o(
         "AdsUEditorCTXBusinessHourDaypartingUtils",
       ).getCTXBusinessHourAdSchedule(e) != null
-        ? f.BUSINESS_HOURS
-        : k(t) != null
-          ? f.SUGGESTED_HOURS
-          : f.MON_SAT;
+        ? g.BUSINESS_HOURS
+        : I(t) != null
+          ? g.SUGGESTED_HOURS
+          : g.MON_SAT;
     }
-    function x(e, t) {
-      var n = [];
-      if (e === f.BUSINESS_HOURS)
-        n.push({
-          value: f.BUSINESS_HOURS,
-          label: s._(/*BTDS*/ "Your business hours"),
-        });
-      else if (e === f.SUGGESTED_HOURS) {
-        var r = k(t);
-        r != null && n.push({ value: f.SUGGESTED_HOURS, label: E(r) });
-      }
-      return (
-        n.push(
-          { value: f.MON_FRI, label: y[f.MON_FRI].label },
-          { value: f.MON_SAT, label: y[f.MON_SAT].label },
-          { value: f.DAILY, label: y[f.DAILY].label },
-        ),
-        n
-      );
-    }
-    function $(e, t, n, r) {
+    function x(e, t, n, r) {
       t === void 0 && (t = "ADVERTISER");
       var a;
-      if (e === f.BUSINESS_HOURS) {
+      if (e === g.BUSINESS_HOURS) {
         var i;
         a =
           (i = o(
@@ -228,10 +199,10 @@ __d(
           ).getCTXBusinessHourAdSchedule(n)) != null
             ? i
             : null;
-      } else if (e === f.SUGGESTED_HOURS) a = k(r);
+      } else if (e === g.SUGGESTED_HOURS) a = I(r);
       else {
         var l, s;
-        a = (l = (s = y[e]) == null ? void 0 : s.schedule) != null ? l : null;
+        a = (l = (s = C[e]) == null ? void 0 : s.schedule) != null ? l : null;
       }
       return a == null
         ? null
@@ -246,9 +217,9 @@ __d(
             );
           });
     }
-    function P(e, t, n) {
+    function $(e, t, n) {
       var r, a;
-      if (e === f.BUSINESS_HOURS) {
+      if (e === g.BUSINESS_HOURS) {
         var i;
         return (i = o(
           "AdsUEditorCTXBusinessHourDaypartingUtils",
@@ -256,28 +227,13 @@ __d(
           ? i
           : null;
       }
-      return e === f.SUGGESTED_HOURS
-        ? k(n)
-        : (r = (a = y[e]) == null ? void 0 : a.schedule) != null
+      return e === g.SUGGESTED_HOURS
+        ? I(n)
+        : (r = (a = C[e]) == null ? void 0 : a.schedule) != null
           ? r
           : null;
     }
-    function N(e, t, n, r) {
-      var a = P(e, n, r);
-      return a == null
-        ? null
-        : a.map(function (e) {
-            var n;
-            return babelHelpers.extends(
-              {},
-              e,
-              ((n = {}),
-              (n[o("AdsApiScheduleObjectFields").TIMEZONE_TYPE] = t),
-              n),
-            );
-          });
-    }
-    function M(e, t) {
+    function P(e, t) {
       if ((e === void 0 && (e = !1), t === void 0 && (t = "unknown"), e)) {
         var n,
           o = r("qex")._("3272") === !0;
@@ -296,29 +252,29 @@ __d(
       }
       return r("qex")._("3431") === !0;
     }
-    function w(e, t) {
+    function N(e, t) {
       var n =
         e === r("AdsAPIObjectives").OUTCOME_ENGAGEMENT ||
         e === r("AdsAPIObjectives").OUTCOME_SALES ||
         e === r("AdsAPIObjectives").LINK_CLICKS;
       return n && t === r("AdsAPIOptimizationGoals").CONVERSATIONS;
     }
-    function A(e, t) {
+    function M(e, t) {
       var n =
         e === r("AdsAPIObjectives").OUTCOME_ENGAGEMENT ||
         e === r("AdsAPIObjectives").OUTCOME_SALES ||
         e === r("AdsAPIObjectives").LINK_CLICKS;
       return (
-        M(!1) &&
+        P(!1) &&
         n &&
         r("qex")._("5260") === !0 &&
         t === r("AdsAPIOptimizationGoals").CONVERSATIONS
       );
     }
-    function F(e, t, n) {
-      return e !== "daily" ? !1 : t != null && n != null ? w(t, n) : !0;
+    function w(e, t, n) {
+      return e !== "daily" ? !1 : t != null && n != null ? N(t, n) : !0;
     }
-    function O(e, t, n) {
+    function A(e, t, n) {
       return e != null && e !== "unknown"
         ? { effectiveBudgetMode: e, isCBO: !1 }
         : t != null && Number(t) > 0
@@ -327,7 +283,7 @@ __d(
             ? { effectiveBudgetMode: "lifetime", isCBO: !0 }
             : { effectiveBudgetMode: e, isCBO: !1 };
     }
-    var B = [
+    var F = [
       ((d = {}),
       (d[o("AdsApiScheduleObjectFields").START_MINUTE] = 0),
       (d[o("AdsApiScheduleObjectFields").END_MINUTE] = 1440),
@@ -335,14 +291,14 @@ __d(
       (d[o("AdsApiScheduleObjectFields").TIMEZONE_TYPE] = "ADVERTISER"),
       d),
     ];
-    function W(e, t, n) {
+    function O(e, t, n) {
       if (e == null || e.length === 0) return null;
       var r = [];
       for (var a of e) a != null && r.push(a);
       if (r.length === 0) return null;
       var i = n != null ? n : "ADVERTISER";
-      for (var l of f.members()) {
-        var s = $(l, i, t);
+      for (var l of g.members()) {
+        var s = x(l, i, t);
         if (
           s != null &&
           o("AdsUEditorCTXBusinessHourDaypartingUtils").compareDayPartArrays(
@@ -354,6 +310,68 @@ __d(
       }
       return null;
     }
+    function B(e, t, n, a) {
+      var i,
+        l,
+        s =
+          (i = r("AdsCampaignRecordAccessors").adset_schedule.get(e)) == null
+            ? void 0
+            : i.toJS();
+      if (s == null || s.length === 0) return e;
+      var u = r("AdsCampaignRecordAccessors").optimization_goal.get(e),
+        c = r("AdsCampaignRecordAccessors").daily_budget.get(e),
+        d = n == null ? void 0 : n.daily_budget,
+        m = d != null && Number(d) > 0,
+        p = (c != null && Number(c) > 0) || m,
+        _ = (n == null ? void 0 : n.budget_strategy) === "CAMPAIGN_FLEX_BUDGET",
+        f = p && !q(s) && !N(t, u),
+        g =
+          _ &&
+          !(
+            o(
+              "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+            ).enableCTXAMBusinessHourDaypartingOrganicHours(!1) &&
+            o(
+              "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+            ).eligibleForCTXAMBusinessHourDaypartingForL2(
+              t,
+              !1,
+              "lifetime",
+              e.destination_type,
+              (l = e.promoted_object) == null ? void 0 : l.page_id,
+              u,
+            )
+          );
+      return !f && !g
+        ? e
+        : (W(n, e.id, a),
+          o("AdsMutators").chain(
+            r("AdsCampaignRecordAccessors").adset_schedule.set(
+              r("immutable").List(),
+            ),
+            r("AdsCampaignRecordAccessors").pacing_type.set(
+              r("immutable").List(["standard"]),
+            ),
+          )(e));
+    }
+    function W(e, t, n) {
+      var o,
+        a = e == null ? void 0 : e.id,
+        i = e == null ? void 0 : e.daily_budget,
+        l =
+          (i != null && Number(i) > 0) ||
+          (e == null ? void 0 : e.budget_strategy) === "CAMPAIGN_FLEX_BUDGET";
+      !l ||
+        a == null ||
+        t == null ||
+        n == null ||
+        (e == null || (o = e.pacing_type) == null
+          ? void 0
+          : o.includes("day_parting")) !== !0 ||
+        (m || (m = r("AdsDataAtom"))).addPostDispatchCallback(function () {
+          return V([a], [t], n, !1);
+        });
+    }
     function q(e) {
       if (e == null || e.length !== 1) return !1;
       var t = e[0];
@@ -364,92 +382,101 @@ __d(
         i = n[o("AdsApiScheduleObjectFields").DAYS];
       return r === 0 && a === 1440 && Array.isArray(i) && i.length === 7;
     }
-    function U(e, t, n, a, l) {
-      o("adsAutomatedAdSpecMutation").maybeHandleAutomatedAdSpecMutation(
-        r("justknobx")._("515"),
-        {
-          useCaseName: r("AdsAutomatedAdSpecMutationUseCaseName")
-            .ADS_CAMPAIGN_DELIVERY_CHANGE_SCHEDULE_CTX_DAYPARTING_UTILS,
-          campaignIDs: e,
-          mutationFn: function () {
-            r(
-              "AdsUEditorCampaignDeliveryChangeCampaignScheduleAction",
-            ).dispatch(
-              {
-                campaignIDs: e,
-                hostID: t,
-                adsetSchedule: n,
-                pacingType: a,
-                timezoneID: l != null ? l : null,
-              },
-              {
-                line: "685",
-                module: "CTXDaypartingOnAMUtils.js",
-                moduleID: i.id,
-              },
-            );
-          },
-          reasons: new Set([
-            r("AdsAutomatedAdSpecMutationReason").MISSING_TRIGGER,
-          ]),
+    function U(e, t, n, a, l, s) {
+      o("adsAutomatedAdSpecMutation").maybeHandleAutomatedAdSpecMutation(!0, {
+        useCaseName: r("AdsAutomatedAdSpecMutationUseCaseName")
+          .ADS_CAMPAIGN_DELIVERY_CHANGE_SCHEDULE_CTX_DAYPARTING_UTILS,
+        campaignIDs: e,
+        mutationFn: function () {
+          r("AdsUEditorCampaignDeliveryChangeCampaignScheduleAction").dispatch(
+            {
+              campaignIDs: e,
+              hostID: t,
+              adsetSchedule: n,
+              onlyForOptimizationGoal: s,
+              pacingType: a,
+              timezoneID: l != null ? l : null,
+            },
+            {
+              line: "722",
+              module: "CTXDaypartingOnAMUtils.js",
+              moduleID: i.id,
+            },
+          );
         },
-      );
+        reasons: new Set([
+          r("AdsAutomatedAdSpecMutationReason").MISSING_TRIGGER,
+        ]),
+      });
     }
     function V(e, t, n, a) {
-      o("adsAutomatedAdSpecMutation").maybeHandleAutomatedAdSpecMutation(
-        r("justknobx")._("515"),
-        {
-          useCaseName: r("AdsAutomatedAdSpecMutationUseCaseName")
-            .ADS_CAMPAIGN_GROUP_TOGGLE_DAY_PARTING_CTX_DAYPARTING_UTILS,
-          campaignGroupIDs: e,
-          campaignIDs: t,
-          mutationFn: function () {
-            r("AdsUEditorCampaignGroupToggleDayPartingAction").dispatch(
-              {
-                campaignGroupIDs: e,
-                campaignIDs: t,
-                hostID: n,
-                useDayParting: a,
-              },
-              {
-                line: "717",
-                module: "CTXDaypartingOnAMUtils.js",
-                moduleID: i.id,
-              },
-            );
-          },
-          reasons: new Set([
-            r("AdsAutomatedAdSpecMutationReason").MISSING_TRIGGER,
-          ]),
+      o("adsAutomatedAdSpecMutation").maybeHandleAutomatedAdSpecMutation(!0, {
+        useCaseName: r("AdsAutomatedAdSpecMutationUseCaseName")
+          .ADS_CAMPAIGN_GROUP_TOGGLE_DAY_PARTING_CTX_DAYPARTING_UTILS,
+        campaignGroupIDs: e,
+        campaignIDs: t,
+        mutationFn: function () {
+          r("AdsUEditorCampaignGroupToggleDayPartingAction").dispatch(
+            {
+              campaignGroupIDs: e,
+              campaignIDs: t,
+              hostID: n,
+              useDayParting: a,
+            },
+            {
+              line: "752",
+              module: "CTXDaypartingOnAMUtils.js",
+              moduleID: i.id,
+            },
+          );
         },
-      );
+        reasons: new Set([
+          r("AdsAutomatedAdSpecMutationReason").MISSING_TRIGGER,
+        ]),
+      });
     }
     function H(e, t, n, r, o) {
       o === void 0 && (o = !1);
       var a = o ? T(n)[0].value : D(n),
-        i = $(a, void 0, n);
+        i = x(a, void 0, n);
       U(e, t, i != null ? i : [], r);
     }
     function G(e, t, n, a, i, l, s) {
-      if (!F(n, t, i)) return !1;
+      if (!w(n, t, i)) return !1;
       var u = o(
           "AdsUEditorCTXBusinessHourDaypartingUtils",
         ).getCTXBusinessHourAdSchedule(a),
         c = o(
           "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
-        ).enableCTXAMBusinessHourDaypartingPipelineEligibleDefaulting(!0),
+        ).enableCTXAMBusinessHourDaypartingPipelineEligibleDefaulting(
+          !0,
+          "applyCTXBusinessHourAdScheduleForDailyBudget",
+        ),
         d =
-          u != null
+          u != null ||
+          o(
+            "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+          ).isInCTXAMBusinessHourDaypartingDefaultingSegments()
             ? o(
                 "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
-              ).enableCTXAMBusinessHourDaypartingVerticalDefaulting(!0)
+              ).enableCTXAMBusinessHourDaypartingVerticalDefaulting(
+                !0,
+                "applyCTXBusinessHourAdScheduleForDailyBudget",
+              )
             : !1;
       if (!c && !d) return !1;
-      var m = u != null ? f.BUSINESS_HOURS : f.DAILY,
-        p = $(m, void 0, a, s);
+      var m = u != null ? g.BUSINESS_HOURS : g.DAILY,
+        p = x(m, void 0, a, s);
       if (p == null) return !1;
       if (
-        (U([].concat(e), r("AdsUEditorHostIDs").EDITING, p, ["day_parting"]),
+        (U(
+          [].concat(e),
+          r("AdsUEditorHostIDs").EDITING,
+          p,
+          ["day_parting"],
+          null,
+          r("AdsAPIOptimizationGoals").CONVERSATIONS,
+        ),
         l == null)
       )
         return !0;
@@ -458,7 +485,7 @@ __d(
           U(
             [].concat(_.siblingIDsWithoutSchedule),
             r("AdsUEditorHostIDs").EDITING,
-            B,
+            F,
             ["day_parting"],
           ),
           V(
@@ -474,42 +501,43 @@ __d(
       return j(n);
     }
     function j(e) {
-      return e === f.BUSINESS_HOURS
+      return e === g.BUSINESS_HOURS
         ? "business_hours"
-        : e === f.SUGGESTED_HOURS
+        : e === g.SUGGESTED_HOURS
           ? "suggested_hours"
           : "fallback";
     }
     function K(e) {
-      return new (m || (m = r("URI")))(
+      return new (p || (p = r("URI")))(
         "/profile.php?id=" +
           String(e != null ? e : "") +
           "&sk=directory_basic_info",
       );
     }
-    function Q(e, t, n) {
-      var r = null;
+    function Q(e, t) {
+      var n = null;
       if (e === "business_hours") {
-        var a;
-        r =
-          (a = o(
+        var r;
+        n =
+          (r = o(
             "AdsUEditorCTXBusinessHourDaypartingUtils",
           ).getCTXBusinessHourAdSchedule(t)) != null
-            ? a
+            ? r
             : null;
-      } else e === "suggested_hours" && (r = k(n));
-      return r != null && r.length > 0 ? L(r) : "";
+      }
+      return n != null && n.length > 0 ? E(n) : "";
     }
     function X() {
       try {
-        return r("justknobx")._("4229") === !0;
+        return !0;
       } catch (e) {
         return !1;
       }
     }
     function Y(e, t, n) {
-      var a = new Set([0, 1, 2, 3, 4, 5, 6]),
-        i = r("DateTime")
+      var a = new Set([0, 1, 2, 3, 4, 5, 6]);
+      if (!(e > 0) || !(t > 0)) return a;
+      var i = r("DateTime")
           .fromLegacyArgs(e * o("DateConsts").MS_PER_SEC, n)
           .startOfDay(),
         l = r("DateTime")
@@ -553,7 +581,7 @@ __d(
       return t.size >= 7
         ? [].concat(e)
         : e.filter(function (e) {
-            var a = P(e.value, n, r);
+            var a = $(e.value, n, r);
             return a == null
               ? !1
               : a.some(function (e) {
@@ -568,135 +596,295 @@ __d(
           });
     }
     function ee(e) {
-      var t = o("react-compiler-runtime").c(19),
-        n = e.organicHours,
-        a = e.pageID,
-        i = e.scheduleTier,
-        l;
-      t[0] !== a ? ((l = K(a)), (t[0] = a), (t[1] = l)) : (l = t[1]);
-      var u = l,
-        c;
-      t[2] !== n || t[3] !== a || t[4] !== i
-        ? ((c = Q(i, a, n)), (t[2] = n), (t[3] = a), (t[4] = i), (t[5] = c))
-        : (c = t[5]);
-      var d = c,
-        m;
-      t[6] !== i
-        ? ((m =
-            i === "business_hours"
-              ? s._(
-                  /*BTDS*/ "People will only see your ads during your business hours",
-                )
-              : i === "suggested_hours"
-                ? s._(
-                    /*BTDS*/ "People will only see your ads during your suggested business hours",
-                  )
-                : s._(
-                    /*BTDS*/ "People will only see your ads during these hours",
-                  )),
-          (t[6] = i),
-          (t[7] = m))
-        : (m = t[7]);
-      var p = m,
-        f;
-      t[8] !== u || t[9] !== d || t[10] !== i
-        ? ((f =
-            i === "business_hours"
-              ? s._(
-                  /*BTDS*/ "Based on the business hours you set on {pageLink}, ads will run {scheduleDescription}.",
-                  [
-                    s._param(
-                      "pageLink",
-                      _.jsx(r("GeoLink.react"), {
-                        href: u,
-                        target: "_blank",
-                        children: s._(/*BTDS*/ "your Page"),
-                      }),
-                    ),
-                    s._param("scheduleDescription", d),
-                  ],
-                )
-              : i === "suggested_hours"
-                ? s._(
-                    /*BTDS*/ "Based on when you typically message customers, ads will run {scheduleDescription}. Or to use your business hours, {setHoursLink} and then refresh this page.",
-                    [
-                      s._param("scheduleDescription", d),
-                      s._param(
-                        "setHoursLink",
-                        _.jsx(r("GeoLink.react"), {
-                          href: u,
-                          target: "_blank",
-                          children: s._(/*BTDS*/ "set them on Facebook"),
-                        }),
-                      ),
-                    ],
-                  )
-                : s._(
-                    /*BTDS*/ "To use your business hours instead, {setHoursLink} and then refresh this page.",
-                    [
-                      s._param(
-                        "setHoursLink",
-                        _.jsx(r("GeoLink.react"), {
-                          href: u,
-                          target: "_blank",
-                          children: s._(/*BTDS*/ "set them on Facebook"),
-                        }),
-                      ),
-                    ],
-                  )),
-          (t[8] = u),
-          (t[9] = d),
-          (t[10] = i),
-          (t[11] = f))
-        : (f = t[11]);
-      var g = f,
-        h;
-      t[12] !== p
-        ? ((h = _.jsx(r("GeoGuidanceCardHeader.react"), { heading: p })),
-          (t[12] = p),
-          (t[13] = h))
-        : (h = t[13]);
-      var y;
-      t[14] !== g
-        ? ((y = _.jsx(r("GeoGuidanceCardContent.react"), {
-            children: _.jsx("span", { children: g }),
-          })),
-          (t[14] = g),
-          (t[15] = y))
-        : (y = t[15]);
-      var C;
+      var t = e.pageID,
+        n = e.scheduleTier,
+        o = K(t),
+        a = Q(n, t),
+        i = "active-feedback",
+        l =
+          n === "business_hours"
+            ? s._(/*BTDS*/ "")
+            : n === "suggested_hours"
+              ? s._(/*BTDS*/ "")
+              : s._(/*BTDS*/ ""),
+        u =
+          n === "business_hours"
+            ? s._(/*BTDS*/ "", [
+                s._param(
+                  "pageLink",
+                  f.jsx(r("GeoLink.react"), {
+                    href: o,
+                    target: "_blank",
+                    children: s._(/*BTDS*/ ""),
+                  }),
+                ),
+                s._param("scheduleDescription", a),
+              ])
+            : n === "suggested_hours"
+              ? s._(/*BTDS*/ "", [
+                  s._param("scheduleDescription", a),
+                  s._param(
+                    "setHoursLink",
+                    f.jsx(r("GeoLink.react"), {
+                      href: o,
+                      target: "_blank",
+                      children: s._(/*BTDS*/ ""),
+                    }),
+                  ),
+                ])
+              : s._(/*BTDS*/ "", [
+                  s._param(
+                    "setHoursLink",
+                    f.jsx(r("GeoLink.react"), {
+                      href: o,
+                      target: "_blank",
+                      children: s._(/*BTDS*/ ""),
+                    }),
+                  ),
+                ]);
+      return f.jsx(r("GeoGuidanceCard.react"), {
+        header: f.jsx(r("GeoGuidanceCardHeader.react"), { heading: l }),
+        status: i,
+        children: f.jsx(r("GeoGuidanceCardContent.react"), {
+          children: f.jsx("span", { children: u }),
+        }),
+      });
+    }
+    ee.displayName = ee.name + " [from " + i.id + "]";
+    function te(e, t) {
+      var n = [],
+        r = oe(g.BUSINESS_HOURS, e);
+      r != null && n.push({ value: g.BUSINESS_HOURS, label: s._(/*BTDS*/ "") });
+      var o = I(t);
       return (
-        t[16] !== h || t[17] !== y
-          ? ((C = _.jsx(r("GeoGuidanceCard.react"), {
-              header: h,
-              status: "active-feedback",
-              children: y,
-            })),
-            (t[16] = h),
-            (t[17] = y),
-            (t[18] = C))
-          : (C = t[18]),
-        C
+        o != null && n.push({ value: g.SUGGESTED_HOURS, label: k(o) }),
+        n.push(
+          { value: g.MON_FRI, label: C[g.MON_FRI].label },
+          { value: g.MON_SAT, label: C[g.MON_SAT].label },
+          { value: g.DAILY, label: C[g.DAILY].label },
+        ),
+        n
       );
     }
-    ((l.PresetSchedule = f),
-      (l.formatScheduleRange = L),
-      (l.getSuggestedHoursLabel = E),
-      (l.getSuggestedHoursSchedule = k),
-      (l.PRESET_SCHEDULES = I),
+    function ne(e, t) {
+      return e != null
+        ? g.BUSINESS_HOURS
+        : I(t) != null
+          ? g.SUGGESTED_HOURS
+          : g.MON_SAT;
+    }
+    function re(e, t, n, r) {
+      t === void 0 && (t = "ADVERTISER");
+      var a;
+      if (e === g.BUSINESS_HOURS) a = n != null ? n : null;
+      else if (e === g.SUGGESTED_HOURS) a = I(r);
+      else {
+        var i, l;
+        a = (i = (l = C[e]) == null ? void 0 : l.schedule) != null ? i : null;
+      }
+      return a == null
+        ? null
+        : a.map(function (e) {
+            var n;
+            return babelHelpers.extends(
+              {},
+              e,
+              ((n = {}),
+              (n[o("AdsApiScheduleObjectFields").TIMEZONE_TYPE] = t),
+              n),
+            );
+          });
+    }
+    function oe(e, t, n) {
+      var r, o;
+      return e === g.BUSINESS_HOURS
+        ? t != null
+          ? t
+          : null
+        : e === g.SUGGESTED_HOURS
+          ? I(n)
+          : (r = (o = C[e]) == null ? void 0 : o.schedule) != null
+            ? r
+            : null;
+    }
+    function ae(e, t, n) {
+      if (e == null || e.length === 0) return null;
+      var r = [];
+      for (var a of e) a != null && r.push(a);
+      if (r.length === 0) return null;
+      var i = n != null ? n : "ADVERTISER";
+      for (var l of g.members()) {
+        var s = re(l, i, t);
+        if (
+          s != null &&
+          o("AdsUEditorCTXBusinessHourDaypartingUtils").compareDayPartArrays(
+            r,
+            s,
+          )
+        )
+          return l;
+      }
+      return null;
+    }
+    function ie(e, t, n, r, o) {
+      o === void 0 && (o = !1);
+      var a = o ? te(n)[0].value : ne(n),
+        i = re(a, void 0, n);
+      U(e, t, i != null ? i : [], r);
+    }
+    function le(e, t, n, a, i, l, s) {
+      if (!w(n, t, i)) return !1;
+      var u = o(
+          "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+        ).enableCTXAMBusinessHourDaypartingPipelineEligibleDefaulting(
+          !0,
+          "applyCTXBusinessHourAdScheduleForDailyBudget",
+        ),
+        c =
+          a != null ||
+          o(
+            "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+          ).isInCTXAMBusinessHourDaypartingDefaultingSegments()
+            ? o(
+                "AdsUEditorCampaignBasicSectionCTXBusinessHourDaypartingUtils",
+              ).enableCTXAMBusinessHourDaypartingVerticalDefaulting(
+                !0,
+                "applyCTXBusinessHourAdScheduleForDailyBudget",
+              )
+            : !1;
+      if (!u && !c) return !1;
+      var d = a != null ? g.BUSINESS_HOURS : g.DAILY,
+        m = re(d, void 0, a, s);
+      if (m == null) return !1;
+      if (
+        (U(
+          [].concat(e),
+          r("AdsUEditorHostIDs").EDITING,
+          m,
+          ["day_parting"],
+          null,
+          r("AdsAPIOptimizationGoals").CONVERSATIONS,
+        ),
+        l == null)
+      )
+        return !0;
+      for (var p of l)
+        (p.siblingIDsWithoutSchedule.length > 0 &&
+          U(
+            [].concat(p.siblingIDsWithoutSchedule),
+            r("AdsUEditorHostIDs").EDITING,
+            F,
+            ["day_parting"],
+          ),
+          V(
+            [p.campaignGroupID],
+            [].concat(p.campaignIDs),
+            r("AdsUEditorHostIDs").EDITING,
+            !0,
+          ));
+      return !0;
+    }
+    function se(e, t) {
+      var n = ne(e, t);
+      return j(n);
+    }
+    function ue(e, t) {
+      var n = null;
+      return (
+        e === "business_hours" && (n = t != null ? t : null),
+        n != null && n.length > 0 ? E(n) : ""
+      );
+    }
+    function ce(e, t, n, r) {
+      return t.size >= 7
+        ? [].concat(e)
+        : e.filter(function (e) {
+            var a = oe(e.value, n, r);
+            return a == null
+              ? !1
+              : a.some(function (e) {
+                  var n = e[o("AdsApiScheduleObjectFields").DAYS];
+                  return (
+                    n != null &&
+                    n.some(function (e) {
+                      return t.has(e);
+                    })
+                  );
+                });
+          });
+    }
+    function de(e) {
+      var t = e.businessHoursSchedule,
+        n = e.pageID,
+        o = e.scheduleTier,
+        a = K(n),
+        i = ue(o, t),
+        l = "active-feedback",
+        u =
+          o === "business_hours"
+            ? s._(/*BTDS*/ "")
+            : o === "suggested_hours"
+              ? s._(/*BTDS*/ "")
+              : s._(/*BTDS*/ ""),
+        c =
+          o === "business_hours"
+            ? s._(/*BTDS*/ "", [
+                s._param(
+                  "pageLink",
+                  f.jsx(r("GeoLink.react"), {
+                    href: a,
+                    target: "_blank",
+                    children: s._(/*BTDS*/ ""),
+                  }),
+                ),
+                s._param("scheduleDescription", i),
+              ])
+            : o === "suggested_hours"
+              ? s._(/*BTDS*/ "", [
+                  s._param("scheduleDescription", i),
+                  s._param(
+                    "setHoursLink",
+                    f.jsx(r("GeoLink.react"), {
+                      href: a,
+                      target: "_blank",
+                      children: s._(/*BTDS*/ ""),
+                    }),
+                  ),
+                ])
+              : s._(/*BTDS*/ "", [
+                  s._param(
+                    "setHoursLink",
+                    f.jsx(r("GeoLink.react"), {
+                      href: a,
+                      target: "_blank",
+                      children: s._(/*BTDS*/ ""),
+                    }),
+                  ),
+                ]);
+      return f.jsx(r("GeoGuidanceCard.react"), {
+        header: f.jsx(r("GeoGuidanceCardHeader.react"), { heading: u }),
+        status: l,
+        children: f.jsx(r("GeoGuidanceCardContent.react"), {
+          children: f.jsx("span", { children: c }),
+        }),
+      });
+    }
+    ((de.displayName = de.name + " [from " + i.id + "]"),
+      (l.PresetSchedule = g),
+      (l.formatScheduleRange = E),
       (l.getCTXPresetScheduleOptions = T),
       (l.getDefaultScheduleTier = D),
-      (l.getPresetScheduleOptionsForTier = x),
-      (l.getCTXScheduleForPreset = $),
-      (l.getScheduleForPreset = P),
-      (l.getScheduleForPresetWithTimezone = N),
-      (l.isInCTXDaypartingOnAMQE = M),
-      (l.isEligibleForCTXDaypartingOnAM = w),
-      (l.shouldShowCTXDaypartingPFR = A),
-      (l.isEligibleForCampaignSchedulingDailyBudget = F),
-      (l.getEffectiveBudgetMode = O),
-      (l.FULL_DAY_SCHEDULE = B),
-      (l.matchPresetFromSchedule = W),
+      (l.getCTXScheduleForPreset = x),
+      (l.getScheduleForPreset = $),
+      (l.isInCTXDaypartingOnAMQE = P),
+      (l.isEligibleForCTXDaypartingOnAM = N),
+      (l.shouldShowCTXDaypartingPFR = M),
+      (l.isEligibleForCampaignSchedulingDailyBudget = w),
+      (l.getEffectiveBudgetMode = A),
+      (l.FULL_DAY_SCHEDULE = F),
+      (l.matchPresetFromSchedule = O),
+      (l.clearCTXDaypartingForIneligibleGoal = B),
+      (l.turnOffCampaignGroupDayPartingAfterDispatch = W),
       (l.isFullDaySchedule = q),
       (l.dispatchCampaignScheduleChange = U),
       (l.dispatchCampaignGroupToggleDayParting = V),
@@ -708,7 +896,17 @@ __d(
       (l.getCampaignDateRangeDays = Y),
       (l.trimScheduleToCampaignDays = J),
       (l.filterPresetOptionsByCampaignDays = Z),
-      (l.CTXDaypartingInfoBanner = ee));
+      (l.CTXDaypartingInfoBanner = ee),
+      (l.getCTXPresetScheduleOptionsWithBusinessHours = te),
+      (l.getDefaultScheduleTierWithBusinessHours = ne),
+      (l.getCTXScheduleForPresetWithBusinessHours = re),
+      (l.getScheduleForPresetWithBusinessHours = oe),
+      (l.matchPresetFromScheduleWithBusinessHours = ae),
+      (l.setCTXDefaultScheduleForDailyBudgetWithBusinessHours = ie),
+      (l.applyCTXBusinessHourAdScheduleForDailyBudgetWithBusinessHours = le),
+      (l.getScheduleTierWithBusinessHours = se),
+      (l.filterPresetOptionsByCampaignDaysWithBusinessHours = ce),
+      (l.CTXDaypartingInfoBannerWithBusinessHours = de));
   },
   226,
 );

@@ -6,10 +6,10 @@ __d(
       u,
       c =
         ((e = {}),
-        (e[(u = r("AdsBuyingTypes")).AUCTION] = s._(/*BTDS*/ "Auction")),
-        (e[u.FIXED_PRICE] = s._(/*BTDS*/ "Fixed price")),
-        (e[u.RESERVED] = s._(/*BTDS*/ "Reservation")),
-        (e[u.MIXED] = s._(/*BTDS*/ "Mixed")),
+        (e[(u = r("AdsBuyingTypes")).AUCTION] = s._(/*BTDS*/ "")),
+        (e[u.FIXED_PRICE] = s._(/*BTDS*/ "")),
+        (e[u.RESERVED] = s._(/*BTDS*/ "")),
+        (e[u.MIXED] = s._(/*BTDS*/ "")),
         e),
       d = c;
     l.default = d;

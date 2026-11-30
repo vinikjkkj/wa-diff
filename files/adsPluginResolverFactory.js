@@ -1,6 +1,13 @@
 __d(
   "adsPluginResolverFactory",
-  ["invariant", "adsMemoizeWithArgs", "adsMultipleKeyResolverGenerator"],
+  [
+    "invariant",
+    "AdsPluginProbes",
+    "adsLogPluginUsage",
+    "adsMemoizeWithArgs",
+    "adsMultipleKeyResolverGenerator",
+    "gkx",
+  ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     function e(e) {
@@ -13,15 +20,19 @@ __d(
       };
     }
     function u(t, n) {
-      var o = r("adsMultipleKeyResolverGenerator")(n);
+      var a = r("adsMultipleKeyResolverGenerator")(n);
       return {
         resolve: r("adsMemoizeWithArgs")(
           function (e) {
-            var n = t(),
-              r = n.reduce(o.bind(null, e), null);
+            var n = o("AdsPluginProbes").readPluginsUnprobed(t),
+              i = n.reduce(function (t, n) {
+                return a(e, t, n);
+              }, null);
             return (
-              r == null && s(0, 11834, n[0] && n[0].type, JSON.stringify(e)),
-              babelHelpers.extends({}, r, { pivots: e })
+              i == null && s(0, 11834, n[0] && n[0].type, JSON.stringify(e)),
+              o("AdsPluginProbes").firePluginProbe(i),
+              r("gkx")("20356") && o("adsLogPluginUsage").logPluginUsage(i),
+              babelHelpers.extends({}, i, { pivots: e })
             );
           },
           e(n),

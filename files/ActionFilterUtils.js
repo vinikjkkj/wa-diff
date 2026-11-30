@@ -34,16 +34,9 @@ __d(
       });
     }
     function g(e) {
-      return b(e, m, s);
+      return C(e, m, s);
     }
     function h(e) {
-      if (e == null) return !1;
-      var t = e instanceof r("AdsGenericFilterSet") ? e.toAPI() : e;
-      return t.some(function (e) {
-        return e.field === "SCALE_GOOD_CAMPAIGN";
-      });
-    }
-    function y(e) {
       if (e == null) return !1;
       var t = e instanceof r("AdsGenericFilterSet") ? e.toAPI() : e,
         n = t.some(function (e) {
@@ -51,7 +44,7 @@ __d(
         });
       return n;
     }
-    function C(t) {
+    function y(t) {
       if (e.includes(t.field)) {
         var n = t.value;
         if (Array.isArray(n)) {
@@ -64,7 +57,7 @@ __d(
       }
       return t;
     }
-    function b(e, t, n) {
+    function C(e, t, n) {
       var o;
       return e == null
         ? !1
@@ -79,16 +72,16 @@ __d(
             );
           }));
     }
-    function v(e, t) {
-      return b(e, t, u);
+    function b(e) {
+      return C(e, m, u);
     }
-    function S(e, t) {
-      return b(e, t, c);
+    function v(e) {
+      return C(e, m, c);
+    }
+    function S(e) {
+      return C(e, m, d);
     }
     function R(e, t) {
-      return b(e, t, d);
-    }
-    function L(e, t) {
       return t.reduce(function (e, t) {
         return e == null
           ? null
@@ -98,19 +91,15 @@ __d(
             );
       }, e);
     }
-    function E(t, n) {
-      var r = T(t, n);
-      return L(r, e);
+    function L(t, n) {
+      var r = k(t, n);
+      return R(r, e);
+    }
+    function E(e, t) {
+      var n = k(e, t);
+      return R(n, ["ANOMALY"]);
     }
     function k(e, t) {
-      var n = T(e, t);
-      return L(n, ["SCALE_GOOD_CAMPAIGN"]);
-    }
-    function I(e, t) {
-      var n = T(e, t);
-      return L(n, ["ANOMALY"]);
-    }
-    function T(e, t) {
       var n = e;
       return n == null
         ? null
@@ -121,20 +110,7 @@ __d(
             }),
           n);
     }
-    function D(e) {
-      return e == null
-        ? []
-        : e.toAPI().map(function (e) {
-            var t = e.field,
-              n = e.value,
-              r = null;
-            return (
-              t === "SEARCH_BY_CAMPAIGN_GROUP_IDS" && (r = "campaign_group.id"),
-              { field: r != null ? r : t, operator: "IN", value: n }
-            );
-          });
-    }
-    function x(e) {
+    function I(e) {
       return e == null
         ? []
         : e.toAPI().map(function (e) {
@@ -158,7 +134,7 @@ __d(
             };
           });
     }
-    function $(e) {
+    function T(e) {
       return e == null
         ? []
         : e.toAPI().map(function (e) {
@@ -170,12 +146,11 @@ __d(
             return { field: o, operator: n, value: r };
           });
     }
-    function P(e) {
+    function D(e) {
       var t = [
         "campaign_group.action_types",
         "campaign.action_types",
         "adgroup.action_types",
-        "campaign_group.scale_good_campaign",
         "campaign_group.anomaly_detection",
       ];
       return e.filter(function (e) {
@@ -184,23 +159,19 @@ __d(
     }
     ((l.ACTION_FILTER_TYPES_LIST = e),
       (l.RECOMMENDATION_FILTER_VALUES = m),
-      (l.DELIVERY_STATUS_FILTER_TYPES_LIST = p),
       (l.isDeliveryStatusNotInDraftsFilter = _),
       (l.isRecommendationFilter = g),
-      (l.isHighPerformingFilter = h),
-      (l.isAnomalyFilter = y),
-      (l.modifyActionValues = C),
-      (l.isCampaignGroupActionFilter = v),
-      (l.isCampaignActionFilter = S),
-      (l.isAdgroupActionFilter = R),
-      (l.excludeFilter = L),
-      (l.generateAdditionalActionFilter = E),
-      (l.generateAdditionalHighPerformingFilter = k),
-      (l.generateAdditionalAnomalyFilter = I),
-      (l.generateAdditionalHighPerformingFilterSpec = D),
-      (l.generateAdditionalActionFilterSpec = x),
-      (l.generateAdditionalAnomalyFilterSpec = $),
-      (l.generateFilterSpec = P));
+      (l.isAnomalyFilter = h),
+      (l.modifyActionValues = y),
+      (l.isCampaignGroupActionFilter = b),
+      (l.isCampaignActionFilter = v),
+      (l.isAdgroupActionFilter = S),
+      (l.excludeFilter = R),
+      (l.generateAdditionalActionFilter = L),
+      (l.generateAdditionalAnomalyFilter = E),
+      (l.generateAdditionalActionFilterSpec = I),
+      (l.generateAdditionalAnomalyFilterSpec = T),
+      (l.generateFilterSpec = D));
   },
   98,
 );

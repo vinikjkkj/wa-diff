@@ -35,7 +35,9 @@ __d(
             (t = e.call.apply(e, [this].concat(o)) || this),
             (t.getSelector = r("adsCreateStoreThunkSelector")(
               babelHelpers.assertThisInitialized(t),
-              t.get.bind(babelHelpers.assertThisInitialized(t)),
+              function (e) {
+                return t.get(e);
+              },
             )),
             babelHelpers.assertThisInitialized(t) ||
               babelHelpers.assertThisInitialized(t)
@@ -101,6 +103,9 @@ __d(
             return r("AdsAdgroupDraftFragmentStore");
           }),
           (n.__getLiveTableStore = function () {
+            return r("L1LiveReverseInteropStore");
+          }),
+          (n.__getLiveFieldGranularStore = function () {
             return r("L1LiveReverseInteropStore");
           }),
           (n.__createRecord = function (t) {

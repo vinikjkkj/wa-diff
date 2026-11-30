@@ -115,18 +115,18 @@ __d(
       return Q;
     }
     var J = !1;
-    function Z() {
-      return J;
-    }
-    function ee(e) {
+    function Z(e) {
       J = e;
     }
-    var te = !1;
-    function ne(e) {
-      te = e;
+    function ee() {
+      return J;
     }
-    function re() {
+    var te = !1;
+    function ne() {
       return te;
+    }
+    function re(e) {
+      te = e;
     }
     var oe = !1;
     function ae(e) {
@@ -141,6 +141,13 @@ __d(
     }
     function ue() {
       return le;
+    }
+    var ce = !1;
+    function de(e) {
+      ce = e;
+    }
+    function me() {
+      return ce;
     }
     ((i.getSmartDefaultLogData = l),
       (i.setSmartDefaultLogData = s),
@@ -169,18 +176,20 @@ __d(
       (i.getEligibleSalesPhoneCallRollback = U),
       (i.setEligibleLeadsPhoneCallRollback = H),
       (i.getEligibleLeadsPhoneCallRollback = G),
-      (i.setEligibleMessageCTXIntentModelSourceDefaultAwareness = j),
-      (i.getEligibleMessageCTXIntentModelSourceDefaultAwareness = K),
-      (i.setEligibleMessageCTXIntentModelSourceDefaultEngagement = X),
-      (i.getEligibleMessageCTXIntentModelSourceDefaultEngagement = Y),
-      (i.getEligibleCTXGuidanceSourceDefaultEngagement = Z),
-      (i.setEligibleCTXGuidanceSourceDefaultEngagement = ee),
-      (i.setEligibleIGLiveAdsSourceDefaultTraffic = ne),
-      (i.getEligibleIGLiveAdsSourceDefaultTraffic = re),
-      (i.setEligibleIGLiveAdsSourceDefaultEngagement = ae),
-      (i.getEligibleIGLiveAdsSourceDefaultEngagement = ie),
-      (i.setEligibleIGLiveAdsSourceDefaultSales = se),
-      (i.getEligibleIGLiveAdsSourceDefaultSales = ue));
+      (i.setEligibleSalesWebAndAppSpendersDefaulting = j),
+      (i.getEligibleSalesWebAndAppSpendersDefaulting = K),
+      (i.setEligibleMessageCTXIntentModelSourceDefaultAwareness = X),
+      (i.getEligibleMessageCTXIntentModelSourceDefaultAwareness = Y),
+      (i.setEligibleMessageCTXIntentModelSourceDefaultEngagement = Z),
+      (i.getEligibleMessageCTXIntentModelSourceDefaultEngagement = ee),
+      (i.getEligibleCTXGuidanceSourceDefaultEngagement = ne),
+      (i.setEligibleCTXGuidanceSourceDefaultEngagement = re),
+      (i.setEligibleIGLiveAdsSourceDefaultTraffic = ae),
+      (i.getEligibleIGLiveAdsSourceDefaultTraffic = ie),
+      (i.setEligibleIGLiveAdsSourceDefaultEngagement = se),
+      (i.getEligibleIGLiveAdsSourceDefaultEngagement = ue),
+      (i.setEligibleIGLiveAdsSourceDefaultSales = de),
+      (i.getEligibleIGLiveAdsSourceDefaultSales = me));
   },
   66,
 );

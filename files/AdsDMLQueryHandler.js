@@ -52,14 +52,12 @@ __d(
             for (var e = Object.create(null), a = 0; a < r.length; a++) {
               var i = r[a],
                 l = o.get(i);
-              if (l.hasError()) throw l.getError();
+              if (l != null && l.hasError()) throw l.getError();
               if (l.isLoadingOrEmpty()) {
                 ((n.isLoading = !0), (n.data = null));
                 return;
               }
-              ((t.data = l.getValue()),
-                (t.data = l.getValueEnforcing()),
-                (e[i] = this.dataGetter(t)));
+              ((t.data = l.getValueEnforcing()), (e[i] = this.dataGetter(t)));
             }
             ((n.data = e), (n.isLoading = !1));
           }),
@@ -110,7 +108,7 @@ __d(
           t
         );
       })(s);
-    ((l.QueryHandler = s), (l.StoreQueryHandler = u));
+    l.StoreQueryHandler = u;
   },
   98,
 );

@@ -197,6 +197,13 @@ __d(
             alias: null,
             args: null,
             kind: "ScalarField",
+            name: "ctv_website_url",
+            storageKey: null,
+          },
+          {
+            alias: null,
+            args: null,
+            kind: "ScalarField",
             name: "demo_link_hash",
             storageKey: null,
           },
@@ -322,6 +329,13 @@ __d(
                 storageKey: null,
               },
             ],
+            storageKey: null,
+          },
+          {
+            alias: null,
+            args: null,
+            kind: "ScalarField",
+            name: "mrl_routing_config_id",
             storageKey: null,
           },
           {

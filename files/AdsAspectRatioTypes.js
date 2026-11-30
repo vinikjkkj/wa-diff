@@ -16,6 +16,7 @@ __d(
       ORIGINAL: "ORIGINAL",
       SIXTEEN_BY_NINE: "SIXTEEN_BY_NINE",
       SQUARE: "SQUARE",
+      THREE_BY_FOUR: "THREE_BY_FOUR",
       VERTICAL: "VERTICAL",
     });
     i.default = e;

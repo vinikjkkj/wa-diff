@@ -99,7 +99,6 @@ __d(
       CAMPAIGN_GROUP_ACTION_TYPES: "CAMPAIGN_GROUP_ACTION_TYPES",
       CAMPAIGN_ACTION_TYPES: "CAMPAIGN_ACTION_TYPES",
       ADGROUP_ACTION_TYPES: "ADGROUP_ACTION_TYPES",
-      SCALE_GOOD_CAMPAIGN: "SCALE_GOOD_CAMPAIGN",
       PRODUCT_TOTAL_CARD_VIEW_METRIC: "product.total_card_view",
       PRODUCT_CONVERTED_PRODUCT_PURCHASE_VALUE_METRIC:
         "product.converted_product_value:omni_purchase",
@@ -121,6 +120,7 @@ __d(
       PRODUCT_CUSTOM_LABEL_2: "product_custom_label_2",
       PRODUCT_CUSTOM_LABEL_3: "product_custom_label_3",
       PRODUCT_CUSTOM_LABEL_4: "product_custom_label_4",
+      PRODUCT_VENDOR_ID: "product_vendor_id",
       BUDGET_STRATEGY: "BUDGET_STRATEGY",
       CAMPAIGN_GROUP_BID_STRATEGY: "CAMPAIGN_GROUP_BID_STRATEGY",
       CAMPAIGN_BID_STRATEGY: "CAMPAIGN_BID_STRATEGY",
@@ -138,6 +138,8 @@ __d(
       CAMPAIGN_ATTRIBUTION_COUNT_TYPE: "CAMPAIGN_ATTRIBUTION_COUNT_TYPE",
       CAMPAIGN_SPENDING_LIMIT_TYPE: "CAMPAIGN_SPENDING_LIMIT_TYPE",
       CAMPAIGN_BUDGET_POOL: "CAMPAIGN_BUDGET_POOL",
+      CAMPAIGN_GROUP_CUSTOM_LABEL: "CAMPAIGN_GROUP_CUSTOM_LABEL",
+      CAMPAIGN_CUSTOM_LABEL: "CAMPAIGN_CUSTOM_LABEL",
       CAMPAIGN_AVERAGE_PURCHASES_CONVERSION_VALUE_METRIC:
         "adset.average_purchases_conversion_value",
       ADGROUP_AVERAGE_PURCHASES_CONVERSION_VALUE_METRIC:
@@ -1612,6 +1614,18 @@ __d(
         "adset.cost_per_action_type:omni_landing_page_view",
       ADGROUP_COST_PER_OMNI_LANDING_PAGE_VIEW_METRIC:
         "ad.cost_per_action_type:omni_landing_page_view",
+      CAMPAIGN_GROUP_ONSITE_CONVERSION_ENGAGED_PAGE_VIEW_METRIC:
+        "campaign.actions:onsite_conversion.engaged_page_view",
+      CAMPAIGN_ONSITE_CONVERSION_ENGAGED_PAGE_VIEW_METRIC:
+        "adset.actions:onsite_conversion.engaged_page_view",
+      ADGROUP_ONSITE_CONVERSION_ENGAGED_PAGE_VIEW_METRIC:
+        "ad.actions:onsite_conversion.engaged_page_view",
+      CAMPAIGN_GROUP_COST_PER_ONSITE_CONVERSION_ENGAGED_PAGE_VIEW_METRIC:
+        "campaign.cost_per_action_type:onsite_conversion.engaged_page_view",
+      CAMPAIGN_COST_PER_ONSITE_CONVERSION_ENGAGED_PAGE_VIEW_METRIC:
+        "adset.cost_per_action_type:onsite_conversion.engaged_page_view",
+      ADGROUP_COST_PER_ONSITE_CONVERSION_ENGAGED_PAGE_VIEW_METRIC:
+        "ad.cost_per_action_type:onsite_conversion.engaged_page_view",
     });
     i.default = e;
   },

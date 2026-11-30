@@ -136,14 +136,11 @@ __d(
         }),
         (n.$10 = function (t, n) {
           var e;
-          return t.excludeActions != null && t.excludeActions.has(n)
-            ? null
-            : (t.defaultAction != null && (e = t.defaultAction),
-              t.mirrorAction != null && (e = n),
-              t.actionMap != null &&
-                t.actionMap.has(n) &&
-                (e = t.actionMap.get(n)),
-              e);
+          if (t.excludeActions != null && t.excludeActions.has(n)) return null;
+          (t.defaultAction != null && (e = t.defaultAction),
+            t.mirrorAction != null && (e = n));
+          var r = t.actionMap;
+          return (r != null && r.has(n) && (e = r.get(n)), e);
         }),
         (n.$7 = function (n, a) {
           var t = this.$1.lmStarts,

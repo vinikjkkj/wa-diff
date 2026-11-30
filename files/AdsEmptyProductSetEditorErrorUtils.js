@@ -17,11 +17,9 @@ __d(
       d = 4469006,
       m = "620275848114281",
       p = "https://business.facebook.com/commerce/",
-      _ = u._(/*BTDS*/ "Go to Commerce Manager"),
-      f = u._(/*BTDS*/ "Commerce Manager"),
-      g = u._(
-        /*BTDS*/ "Your ad stopped running because the product set associated with this ad is empty and can't be shown in your ads. To resume delivery, update your product set in Commerce Manager.",
-      );
+      _ = u._(/*BTDS*/ ""),
+      f = u._(/*BTDS*/ ""),
+      g = u._(/*BTDS*/ "");
     function h(e) {
       return (e == null ? void 0 : e.key) === d;
     }
@@ -29,19 +27,12 @@ __d(
       return g;
     }
     function C() {
-      return u._(
-        /*BTDS*/ "This product set is empty. To resume delivery, update your product set in {commerceManagerLink}.",
-        [
-          u._param(
-            "commerceManagerLink",
-            c.jsx(r("GeoLink.react"), {
-              href: p,
-              target: "_blank",
-              children: f,
-            }),
-          ),
-        ],
-      );
+      return u._(/*BTDS*/ "", [
+        u._param(
+          "commerceManagerLink",
+          c.jsx(r("GeoLink.react"), { href: p, target: "_blank", children: f }),
+        ),
+      ]);
     }
     C.displayName = C.name + " [from " + i.id + "]";
     function b() {

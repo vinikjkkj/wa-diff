@@ -7,6 +7,7 @@ __d(
       FACEBOOK_PAGE: "Facebook Page",
       IN_STORE: "In-store",
       INSTAGRAM_DIRECT: "Instagram Direct",
+      INSTAGRAM_SHORT_FORM_DRAMA: "Instagram Short Form Drama",
       INSTANT_FORMS: "Instant Forms",
       LIVE_VIDEO: "Live Video",
       MESSENGER: "Messenger",

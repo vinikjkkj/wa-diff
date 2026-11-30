@@ -2,7 +2,7 @@ __d(
   "AdsBusinessIntegrityTwoFactorModalUtils",
   [
     "DOM",
-    "ReactDOM_DEPRECATED",
+    "ReactDOM",
     "deferredLoadComponent",
     "react",
     "requireDeferredForDisplay",
@@ -22,17 +22,13 @@ __d(
         ).__setRef("AdsBusinessIntegrityTwoFactorModalUtils"),
       );
     function d(e) {
-      (e === void 0 && (e = !0),
-        o("ReactDOM_DEPRECATED").render_DEPRECATED(
-          s.jsx(c, { showSuccessModalOnComplete: e }),
-          r("DOM").create("div"),
-        ));
+      e === void 0 && (e = !0);
+      var t = o("ReactDOM").createRoot(r("DOM").create("div"));
+      t.render(s.jsx(c, { showSuccessModalOnComplete: e }));
     }
     function m() {
-      o("ReactDOM_DEPRECATED").render_DEPRECATED(
-        s.jsx(u, {}),
-        r("DOM").create("div"),
-      );
+      var e = o("ReactDOM").createRoot(r("DOM").create("div"));
+      e.render(s.jsx(u, {}));
     }
     ((l.showAdsBusinessIntegrityAuthenticationModal = d),
       (l.showAdsBusinessIntegrityPostAuthenticationModal = m));

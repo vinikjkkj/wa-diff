@@ -5,8 +5,8 @@ __d(
     "use strict";
     var e,
       u,
-      c = { text: s._(/*BTDS*/ "Custom"), value: "CUSTOM" },
-      d = { text: s._(/*BTDS*/ "Maximum"), value: "maximum" },
+      c = { text: s._(/*BTDS*/ ""), value: "CUSTOM" },
+      d = { text: s._(/*BTDS*/ ""), value: "maximum" },
       m = [
         (e = r("GeoDateRangePresets")).TODAY,
         e.YESTERDAY,

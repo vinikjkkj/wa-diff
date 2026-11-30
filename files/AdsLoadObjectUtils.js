@@ -4,6 +4,7 @@ __d(
     "AdsLoadState_LEGACY",
     "LoadObject",
     "err",
+    "gkx",
     "immutable",
     "memoizeByReference",
   ],
@@ -45,17 +46,24 @@ __d(
           case "hasOperation": {
             var d = u.getOperation();
             if (!t)
-              return r("LoadObject")
-                .empty({ creatorModuleID: i.id })
-                .setOperation(d);
+              return r("gkx")("28524") || r("gkx")("5486")
+                ? r("LoadObject")
+                    .loading(r("LoadObject").forwardMetadata(u, i.id))
+                    .set("operation", d)
+                : r("LoadObject")
+                    .empty({ creatorModuleID: i.id })
+                    .setOperation(d);
             (n.push(u.getValue()), (a = a || d));
             break;
           }
           case "error":
             if (!t)
-              return r("LoadObject").withError(c.error, {
-                creatorModuleID: i.id,
-              });
+              return r("gkx")("28524") || r("gkx")("5486")
+                ? r("LoadObject").withError(
+                    c.error,
+                    r("LoadObject").forwardMetadata(u, i.id),
+                  )
+                : r("LoadObject").withError(c.error, { creatorModuleID: i.id });
             (n.push(c.value), (l = l || c.error));
             break;
           case "empty":

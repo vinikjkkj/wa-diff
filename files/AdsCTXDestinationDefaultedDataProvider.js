@@ -6,6 +6,13 @@ __d(
     a.exports = n("Laminar").__createProvider(
       n("AdsCTXDestinationDefaultedDataProviderPlugin"),
       "AdsCTXDestinationDefaultedDataProviderPlugin",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
   },
   null,

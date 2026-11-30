@@ -1,10 +1,10 @@
 __d(
   "AdsUEditorDatasetSplitLightweightUtils",
-  ["gkx"],
+  ["gkx", "justknobx"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e() {
-      return r("gkx")("15114");
+      return r("justknobx")._("4547") && r("gkx")("15114");
     }
     function s(e) {
       var t, n;

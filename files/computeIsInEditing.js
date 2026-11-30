@@ -6,13 +6,13 @@ __d(
     function e(e) {
       var t = e.at(0);
       if (t == null) return !1;
-      var n = t.isDraft === !0,
+      var n = t.isDraft === !0 && t.isNew === !0,
         r = t.children,
         o =
           r == null
             ? void 0
             : r.every(function (e) {
-                return e.isDraft === !0;
+                return e.isDraft === !0 && e.isNew === !0;
               }),
         a = [];
       r == null ||
@@ -22,7 +22,7 @@ __d(
           });
         });
       var i = a.every(function (e) {
-        return e.isDraft === !0;
+        return e.isDraft === !0 && e.isNew === !0;
       });
       return n !== !0 || o !== !0 || i !== !0;
     }

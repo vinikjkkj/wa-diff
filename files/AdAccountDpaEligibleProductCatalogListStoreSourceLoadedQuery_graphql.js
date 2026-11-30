@@ -116,6 +116,7 @@ __d(
                       name: "dpa_eligible_product_catalogs",
                       plural: !0,
                       selections: [
+                        c,
                         {
                           alias: null,
                           args: [],
@@ -200,6 +201,7 @@ __d(
                       name: "dpa_eligible_product_catalogs",
                       plural: !0,
                       selections: [
+                        c,
                         {
                           name: "product_catalog_spec",
                           args: null,
@@ -293,16 +295,6 @@ __d(
                                     args: null,
                                     kind: "ScalarField",
                                     name: "merchant_status",
-                                    storageKey: null,
-                                  },
-                                  {
-                                    alias: null,
-                                    args: null,
-                                    concreteType: "Page",
-                                    kind: "LinkedField",
-                                    name: "merchant_page",
-                                    plural: !1,
-                                    selections: m,
                                     storageKey: null,
                                   },
                                   {
@@ -608,7 +600,6 @@ __d(
                           storageKey: null,
                           isOutputType: !0,
                         },
-                        c,
                       ],
                       storageKey: null,
                     },

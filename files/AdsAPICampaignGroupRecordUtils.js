@@ -57,7 +57,7 @@ __d(
       );
     }
     function m(e) {
-      return Z(e) === o("AdsPECrepePackages").ASA_PGD_PACKAGE_CONFIG_ID;
+      return ee(e) === o("AdsPECrepePackages").ASA_PGD_PACKAGE_CONFIG_ID;
     }
     function p(e) {
       return c(e) && !m(e) && e.ad_creation_package_config != null;
@@ -84,32 +84,35 @@ __d(
       return e.is_reels_trending_ads_enabled;
     }
     function v(e) {
-      return e.is_meta_moment_maker_enabled;
+      return e.rf_campaign_type;
     }
     function S(e) {
-      return e.frequency_control_specs;
+      return e.is_meta_moment_maker_enabled;
     }
     function R(e) {
+      return e.frequency_control_specs;
+    }
+    function L(e) {
       var t = e.spend_cap;
       return t != null ? +t : null;
     }
-    function L(e) {
-      return R(e) != null;
-    }
     function E(e) {
-      return e.name;
+      return L(e) != null;
     }
     function k(e) {
-      return I(e);
+      return e.name;
     }
     function I(e) {
+      return T(e);
+    }
+    function T(e) {
       return r("adsCampaignGroupGetBudgetType")(
         e == null ? void 0 : e.daily_budget,
         e == null ? void 0 : e.lifetime_budget,
       );
     }
-    function T(e) {
-      var t = I(e);
+    function D(e) {
+      var t = T(e);
       switch (t) {
         case "daily":
           return e.daily_budget;
@@ -119,19 +122,19 @@ __d(
           return 0;
       }
     }
-    function D(e) {
-      return r("nullthrows")(k(e));
-    }
     function x(e) {
-      return I(e) != null;
+      return r("nullthrows")(I(e));
     }
     function $(e) {
-      return I(e) != null;
+      return T(e) != null;
     }
     function P(e) {
-      return $(e) || e.budget_strategy === "CAMPAIGN_FLEX_BUDGET";
+      return T(e) != null;
     }
     function N(e) {
+      return P(e) || e.budget_strategy === "CAMPAIGN_FLEX_BUDGET";
+    }
+    function M(e) {
       return (
         r("adsCampaignGroupGetBudgetType")(
           e.daily_budget,
@@ -139,7 +142,7 @@ __d(
         ) === "lifetime"
       );
     }
-    function M(e) {
+    function w(e) {
       return (
         r("adsCampaignGroupGetBudgetType")(
           e.daily_budget,
@@ -147,53 +150,54 @@ __d(
         ) === "daily"
       );
     }
-    function w(t) {
+    function A(t) {
       var n = t.pacing_type;
-      return (
-        n && n.toJS && (n = n.toJS()),
-        x(t) && !(e || (e = r("isEmpty")))(n)
-      );
-    }
-    function A(e) {
-      return e.buying_type === r("AdsBuyingTypes").RESERVED;
+      if (n) {
+        var o;
+        n = (o = n.toJS == null ? void 0 : n.toJS()) != null ? o : n;
+      }
+      return $(t) && !(e || (e = r("isEmpty")))(n);
     }
     function F(e) {
-      var t = e.id;
-      return O(t);
+      return e.buying_type === r("AdsBuyingTypes").RESERVED;
     }
     function O(e) {
+      var t = e.id;
+      return B(t);
+    }
+    function B(e) {
       return (
         r("isFalsey")(e) || e === o("AdsCFConstants").NEW_CAMPAIGN_GROUP_ID
       );
     }
-    function B(e) {
+    function W(e) {
       var t = e.pacing_type;
       return t != null && t.includes("no_pacing");
     }
-    function W(e) {
+    function q(e) {
       var t = e.pacing_type;
       return (
         t != null && (t.includes("day_parting") || t.includes("DAY_PARTING"))
       );
     }
-    function q(e) {
+    function U(e) {
       var t;
       return (t = e.promoted_object) == null ? void 0 : t.product_catalog_id;
     }
-    function U(e) {
+    function V(e) {
       var t;
       return (t = e.promoted_object) == null ? void 0 : t.page_id;
     }
-    function V(e) {
+    function H(e) {
       var t;
       return (
         ((t = e.promoted_object) == null ? void 0 : t.application_id) != null
       );
     }
-    function H(e) {
+    function G(e) {
       return e.boosted_component_product === "boosted_automated_ads";
     }
-    function G(e) {
+    function z(e) {
       return (
         o("QE2Logger").logExposureForUser(
           "ads_lwi_restrict_actions_in_am_for_lwi_frontend_universe",
@@ -204,37 +208,47 @@ __d(
           : !1
       );
     }
-    function z(e) {
-      var t;
-      return (t = e.special_ad_categories) != null ? t : [];
-    }
     function j(e) {
-      var t;
-      return (t = e.special_ad_category_country) != null ? t : [];
+      var t,
+        n = e.special_ad_categories;
+      return Array.isArray(n)
+        ? n
+        : (t = n == null ? void 0 : n.toArray()) != null
+          ? t
+          : [];
     }
     function K(e) {
+      var t,
+        n = e.special_ad_category_country;
+      return Array.isArray(n)
+        ? n
+        : (t = n == null ? void 0 : n.toArray()) != null
+          ? t
+          : [];
+    }
+    function Q(e) {
       return (
         e.smart_promotion_type === r("AdsSmartPromotion").SMART_APP_PROMOTION
       );
     }
-    function Q(e) {
-      if (!K(e)) return !1;
-      var t = Z(e);
+    function X(e) {
+      if (!Q(e)) return !1;
+      var t = ee(e);
       return (
         t !==
         o("AdsPECrepePackages")
           .ADVANTAGE_PLUS_APP_CAMPAIGN_PGD_PACKAGE_CONFIG_ID
       );
     }
-    function X(e) {
+    function Y(e) {
       return (
         e.smart_promotion_type !== r("AdsSmartPromotion").SMART_APP_PROMOTION
       );
     }
-    function Y(e) {
+    function J(e) {
       return e.is_skadnetwork_attribution === !0;
     }
-    function J(e) {
+    function Z(e) {
       switch (e.objective) {
         case r("AdsAPIObjectives").REACH:
         case r("AdsAPIObjectives").BRAND_AWARENESS:
@@ -245,11 +259,11 @@ __d(
           return !1;
       }
     }
-    function Z(e) {
+    function ee(e) {
       var t;
       return (t = e.ad_creation_package_config) == null ? void 0 : t.id;
     }
-    function ee(e) {
+    function te(e) {
       var t;
       return (
         (e == null || (t = e.time_suggestion) == null
@@ -257,7 +271,7 @@ __d(
           : t.is_enabled) === !0
       );
     }
-    function te(e) {
+    function ne(e) {
       var t, n;
       return (t =
         e == null ||
@@ -270,7 +284,7 @@ __d(
         ? t
         : !1;
     }
-    function ne(e) {
+    function re(e) {
       switch (e.objective) {
         case r("AdsAPIObjectives").OUTCOME_SALES:
         case r("AdsAPIObjectives").APP_INSTALLS:
@@ -279,7 +293,7 @@ __d(
           return !1;
       }
     }
-    function re(e) {
+    function oe(e) {
       switch (e.objective) {
         case r("AdsAPIObjectives").OUTCOME_SALES:
         case r("AdsAPIObjectives").WEBSITE_CONVERSIONS:
@@ -289,7 +303,7 @@ __d(
           return !1;
       }
     }
-    function oe(e) {
+    function ae(e) {
       switch (e.objective) {
         case r("AdsAPIObjectives").OUTCOME_SALES:
         case r("AdsAPIObjectives").WEBSITE_CONVERSIONS:
@@ -301,10 +315,10 @@ __d(
           return !1;
       }
     }
-    function ae(e) {
-      return oe(e) && !c(e) && !K(e);
-    }
     function ie(e) {
+      return ae(e) && !c(e) && !Q(e);
+    }
+    function le(e) {
       return (
         e.mc_experience_config != null &&
         e.mc_experience_config.merchant_type != null
@@ -322,46 +336,47 @@ __d(
       (l.getIsODAXCampaignGroup = y),
       (l.getIsFullFunnel = C),
       (l.getIsReelsTrendingAdsEnabled = b),
-      (l.getIsMetaMomentMakerEnabled = v),
-      (l.getFrequencyControlSpecs = S),
-      (l.getSpendCap = R),
-      (l.hasSpendCap = L),
-      (l.getName = E),
-      (l.getBudgetType_LEGACY = k),
-      (l.getBudgetType = I),
-      (l.getBudgetValue = T),
-      (l.getBudgetTypeEnforcing = D),
-      (l.hasBudget_LEGACY = x),
-      (l.hasBudget = $),
-      (l.isBidStrategyOwnedByCampaignGroup = P),
-      (l.hasLifetimeBudget = N),
-      (l.hasDailyBudget = M),
-      (l.hasBudgetBeta = w),
-      (l.isReachFrequency = A),
-      (l.isNewCampaignGroup = F),
-      (l.isNewCampaignGroupID = O),
-      (l.getUseAcceleratedDelivery = B),
-      (l.getUseDayParting = W),
-      (l.getPromotedObjectProductCatalogID = q),
-      (l.getPromotedObjectPageID = U),
-      (l.hasPromotedObjectApplicationID = V),
-      (l.isAutomatedAd = H),
-      (l.isLWIProduct = G),
-      (l.getRegulatedCategories = z),
-      (l.getRegulatedCategoryCountries = j),
-      (l.isSmartAppPromotion = K),
-      (l.isPreUnificationSmartAppPromotion = Q),
-      (l.isNotSmartAppPromotion = X),
-      (l.isSKAdNetworkAttribution = Y),
-      (l.isCBOExcludedObjective = J),
-      (l.getPackageConfigID = Z),
-      (l.hasTimeSuggestionEnabled = ee),
-      (l.hasHighDemandPeriodsWithStudyEnabled = te),
-      (l.isAppOrSalesObjective = ne),
-      (l.isSalesObjective = re),
-      (l.isAppOrSalesODAXOrPreODAXObjective = oe),
-      (l.isManualSalesOrApp = ae),
-      (l.isMetaCheckoutAds = ie));
+      (l.getRfCampaignType = v),
+      (l.getIsMetaMomentMakerEnabled = S),
+      (l.getFrequencyControlSpecs = R),
+      (l.getSpendCap = L),
+      (l.hasSpendCap = E),
+      (l.getName = k),
+      (l.getBudgetType_LEGACY = I),
+      (l.getBudgetType = T),
+      (l.getBudgetValue = D),
+      (l.getBudgetTypeEnforcing = x),
+      (l.hasBudget_LEGACY = $),
+      (l.hasBudget = P),
+      (l.isBidStrategyOwnedByCampaignGroup = N),
+      (l.hasLifetimeBudget = M),
+      (l.hasDailyBudget = w),
+      (l.hasBudgetBeta = A),
+      (l.isReachFrequency = F),
+      (l.isNewCampaignGroup = O),
+      (l.isNewCampaignGroupID = B),
+      (l.getUseAcceleratedDelivery = W),
+      (l.getUseDayParting = q),
+      (l.getPromotedObjectProductCatalogID = U),
+      (l.getPromotedObjectPageID = V),
+      (l.hasPromotedObjectApplicationID = H),
+      (l.isAutomatedAd = G),
+      (l.isLWIProduct = z),
+      (l.getRegulatedCategories = j),
+      (l.getRegulatedCategoryCountries = K),
+      (l.isSmartAppPromotion = Q),
+      (l.isPreUnificationSmartAppPromotion = X),
+      (l.isNotSmartAppPromotion = Y),
+      (l.isSKAdNetworkAttribution = J),
+      (l.isCBOExcludedObjective = Z),
+      (l.getPackageConfigID = ee),
+      (l.hasTimeSuggestionEnabled = te),
+      (l.hasHighDemandPeriodsWithStudyEnabled = ne),
+      (l.isAppOrSalesObjective = re),
+      (l.isSalesObjective = oe),
+      (l.isAppOrSalesODAXOrPreODAXObjective = ae),
+      (l.isManualSalesOrApp = ie),
+      (l.isMetaCheckoutAds = le));
   },
   98,
 );

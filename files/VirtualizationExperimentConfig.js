@@ -11,14 +11,15 @@ __d(
       d = !1,
       m = !1,
       p = !1,
-      _ = !1,
-      f = "static",
+      _ = "static",
+      f = !1,
       g = !1,
       h = !1,
       y = !1,
-      C = new Set(["static", "dynamic"]),
-      b = new Set(["thread_view", "weave_inbox_thread"]),
-      v = {
+      C = !1,
+      b = new Set(["static", "dynamic"]),
+      v = new Set(["thread_view", "weave_inbox_thread"]),
+      S = {
         polaris_feed_story_tray_item: {
           hiding_disabled: !1,
           pin_children_on_interaction: !0,
@@ -41,7 +42,7 @@ __d(
           surface_enabled: !0,
         },
       },
-      S = {
+      R = {
         comet_feed_unit_card: {
           hiding_disabled: !1,
           pin_children_on_interaction: !0,
@@ -51,7 +52,7 @@ __d(
         },
         marketplace_item: { surface_enabled: !1 },
       },
-      R = {
+      L = {
         comet_feed_unit_card: {
           hiding_disabled: !1,
           pin_children_on_interaction: !0,
@@ -105,7 +106,7 @@ __d(
           surface_enabled: !0,
         },
       },
-      L = {
+      E = {
         comet_feed_unit_card: {
           hiding_disabled: !1,
           pin_children_on_interaction: !0,
@@ -121,19 +122,20 @@ __d(
       (i.DEFAULT_PIN_EXCLUSION_ENABLED = u),
       (i.DEFAULT_MEDIA_CONTROL_PIN_EXCLUSION = c),
       (i.DEFAULT_RESUME_FEED_VIDEO_PLAYHEAD = d),
-      (i.DEFAULT_SHARED_MARGIN_ENABLED = m),
-      (i.DEFAULT_DISABLE_HIDING = p),
-      (i.DEFAULT_ACTIVITY_MODE_ON = _),
-      (i.DEFAULT_VIRTUALIZATION_STRATEGY = f),
-      (i.DEFAULT_AT_BOTTOM_SCROLL_UP = g),
-      (i.DEFAULT_TEXT_SEARCHABLE = h),
-      (i.DEFAULT_SKIP_SCROLL_ANCHORING_CHECK = y),
-      (i.VALID_STRATEGIES = C),
-      (i.infiniteScrollUpSurfaces = b),
-      (i.ROLLOUT_CONFIG = v),
-      (i.GK_HOLDOUT_CONFIG = S),
-      (i.GK_ROLLOUT_CONFIG = R),
-      (i.FIREFOX_ROLLOUT_CONFIG = L));
+      (i.DEFAULT_DISABLE_HIDING = m),
+      (i.DEFAULT_ACTIVITY_MODE_ON = p),
+      (i.DEFAULT_VIRTUALIZATION_STRATEGY = _),
+      (i.DEFAULT_AT_BOTTOM_SCROLL_UP = f),
+      (i.DEFAULT_TEXT_SEARCHABLE = g),
+      (i.DEFAULT_SKIP_SCROLL_ANCHORING_CHECK = h),
+      (i.KEEP_SPONSORED_VIDEO_STORIES_MOUNTED = y),
+      (i.KEEP_FEED_UNIFIED_IMPRESSION_ABOVE_VIRTUALIZATION = C),
+      (i.VALID_STRATEGIES = b),
+      (i.infiniteScrollUpSurfaces = v),
+      (i.ROLLOUT_CONFIG = S),
+      (i.GK_HOLDOUT_CONFIG = R),
+      (i.GK_ROLLOUT_CONFIG = L),
+      (i.FIREFOX_ROLLOUT_CONFIG = E));
   },
   66,
 );

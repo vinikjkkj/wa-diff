@@ -3,18 +3,15 @@ __d(
   ["AdsAPIObjectives", "AdsPromotedObjectTypes", "gkx"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = "can_create_epv_ad",
-      s = new Set([r("AdsPromotedObjectTypes").WEBSITE]);
-    function u(e, t) {
-      return t === r("AdsAPIObjectives").LINK_CLICKS && c() && s.has(e);
+    var e = new Set([r("AdsPromotedObjectTypes").WEBSITE]);
+    function s(t, n) {
+      return n === r("AdsAPIObjectives").LINK_CLICKS && u() && e.has(t);
     }
-    function c() {
+    function u() {
       return r("gkx")("12510");
     }
-    ((l.EPV_GK_NAME = e),
-      (l.ValidPromotedObjectTypes = s),
-      (l.canSeeOptimizationGoalInDropdown = u),
-      (l.canSeeEngagedPageViewOptimizationGoal = c));
+    ((l.canSeeOptimizationGoalInDropdown = s),
+      (l.canSeeEngagedPageViewOptimizationGoal = u));
   },
   98,
 );

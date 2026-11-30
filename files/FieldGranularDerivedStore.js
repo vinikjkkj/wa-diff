@@ -5,7 +5,6 @@ __d(
     "AdsLoadObjectUtils",
     "FBLogger",
     "FluxDerivedStoreNew",
-    "abstractMethod",
     "immutable",
     "isValidID",
     "mapObject",
@@ -168,12 +167,6 @@ __d(
                 }),
               );
             return [n, o];
-          }),
-          (a.__getAllFields = function () {
-            return r("abstractMethod")(
-              "FieldGranularDerivedStore",
-              "__getAllFields",
-            );
           }),
           (a.__invalidateCache = function () {
             (t.prototype.__invalidateCache.call(this),

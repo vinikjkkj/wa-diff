@@ -8,7 +8,6 @@ __d(
     "AdsAPIAudienceNetworkPosition",
     "AdsAPIBidInfoFields",
     "AdsAPIBidType",
-    "AdsAPICreativeAssetGroupsSpecOrigin",
     "AdsAPICreativeAssetImageSource",
     "AdsAPICreativeAssetTextTypeSpecFields",
     "AdsAPIFacebookPosition",
@@ -17,6 +16,7 @@ __d(
     "AdsAPIOculusPosition",
     "AdsAPIThreadsPosition",
     "AdsAPIWhatsAppPosition",
+    "AdsAdgroupCreativeAssetGroupsSpecOriginMutators",
     "AdsCarouselStyleType",
     "AdsCarouselWithStaticCardType",
     "AdsEffectiveStatus",
@@ -80,14 +80,14 @@ __d(
       }
     }
     function c(t) {
-      var n, a, l, c, m, p, _, f, y, C, b, v, S;
+      var n, a, l, c, p, _, f, y, C, b, v, S, R;
       if (t.__typename !== "Adgroup")
         throw r("FBLogger")("am_frameworks").mustfixThrow(
           'Expected GraphQL object type "Adgroup", got "%s when loading id %s"',
           t.__typename,
           t.id,
         );
-      var R = t.tracking_and_conversion_with_defaults;
+      var L = t.tracking_and_conversion_with_defaults;
       return {
         account_id: o("TypeCoercionUtils").coerceNonMaybeValue(
           t.ad_account_legacy_account_id,
@@ -172,7 +172,7 @@ __d(
           )) != null
             ? c
             : void 0,
-        created_time: (m = t.created_time_with_timezone) != null ? m : void 0,
+        created_time: (p = t.created_time_with_timezone) != null ? p : void 0,
         creative: h(t),
         creative_asset_groups_spec: t.creative_asset_groups_spec
           ? o("TypeCoercionUtils").coerceObjectToUndefined({
@@ -300,20 +300,9 @@ __d(
                   };
                 }),
               ),
-              origins: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                (p = t.creative_asset_groups_spec) == null ||
-                  (p = p.origins) == null
-                  ? void 0
-                  : p.map(function (e) {
-                      var t;
-                      return (t = r("getJSEnumSafe")(
-                        r("AdsAPICreativeAssetGroupsSpecOrigin"),
-                        e,
-                      )) != null
-                        ? t
-                        : void 0;
-                    }),
-              ),
+              origins: o(
+                "AdsAdgroupCreativeAssetGroupsSpecOriginMutators",
+              ).getConvertedOrigins(t.creative_asset_groups_spec),
             })
           : void 0,
         creative_audience_pairing_persona: void 0,
@@ -331,6 +320,7 @@ __d(
           : void 0,
         creative_delivery_push: e,
         creative_link_url: (y = t.creative_link_url) != null ? y : void 0,
+        ctv_website_url: (C = t.ctv_website_url) != null ? C : void 0,
         delivery_info: null,
         delivery_status: null,
         demolink_hash: t.demo_link_hash,
@@ -346,6 +336,7 @@ __d(
         include_in_ad_study_id: t.include_in_ad_study_id,
         is_creative_flex_feature_aware: void 0,
         is_eligible_for_message_editing: t.is_eligible_for_message_editing,
+        is_f2_md_website_entry_point: void 0,
         is_organic_ad_joint_optimized: void 0,
         last_updated_by_app_id: null,
         lightweight_split_test: null,
@@ -359,7 +350,8 @@ __d(
           "meta_reward_adgroup_status",
           i.id,
         ),
-        metadata: d(t.metadata),
+        metadata: m(t.metadata),
+        mrl_settings: d(t.mrl_routing_config_id),
         name: o("TypeCoercionUtils").coerceNonMaybeValue(t.name, "name", i.id),
         naming_template_custom_fields:
           t.naming_template_custom_fields.length > 0
@@ -371,7 +363,11 @@ __d(
                       "naming_template_custom_fields[].key",
                       i.id,
                     )
-                  ] = t.value),
+                  ] = o("TypeCoercionUtils").coerceNonMaybeValue(
+                    t.value,
+                    "naming_template_custom_fields[].value",
+                    i.id,
+                  )),
                   e
                 );
               }, {})
@@ -382,27 +378,27 @@ __d(
         related_media_user_opted_out: t.related_media_user_opted_out,
         review_config: void 0,
         shops_ads_metadata_tags:
-          (C = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
+          (b = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
             t.shops_ads_metadata_tags,
           )) != null
-            ? C
+            ? b
             : void 0,
-        source_ad_id: (b = t.source_adgroup) == null ? void 0 : b.id,
-        source_app_id: (v = t.source_app) == null ? void 0 : v.id,
+        source_ad_id: (v = t.source_adgroup) == null ? void 0 : v.id,
+        source_app_id: (S = t.source_app) == null ? void 0 : S.id,
         status: o("TypeCoercionUtils").coerceNonMaybeValue(
           t.status,
           "status",
           i.id,
         ),
         targeting: null,
-        tracking_and_conversion_with_defaults: R
+        tracking_and_conversion_with_defaults: L
           ? o("TypeCoercionUtils").coerceObjectToUndefined({
               custom_conversion:
-                R != null && R.custom_conversion
+                L != null && L.custom_conversion
                   ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                      R == null
+                      L == null
                         ? void 0
-                        : R.custom_conversion.map(function (e) {
+                        : L.custom_conversion.map(function (e) {
                             return o(
                               "ConversionActionQuerySpecUtil",
                             ).coerceActionSpecDefaultFromConversionActionQuerySpec(
@@ -416,11 +412,11 @@ __d(
                     )
                   : void 0,
               custom_tracking:
-                R != null && R.custom_tracking
+                L != null && L.custom_tracking
                   ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                      R == null
+                      L == null
                         ? void 0
-                        : R.custom_tracking.map(function (e) {
+                        : L.custom_tracking.map(function (e) {
                             return o(
                               "ConversionActionQuerySpecUtil",
                             ).coerceActionSpecDefaultFromConversionActionQuerySpec(
@@ -434,11 +430,11 @@ __d(
                     )
                   : void 0,
               default_conversion:
-                R != null && R.default_conversion
+                L != null && L.default_conversion
                   ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                      R == null
+                      L == null
                         ? void 0
-                        : R.default_conversion.map(function (e) {
+                        : L.default_conversion.map(function (e) {
                             return o(
                               "ConversionActionQuerySpecUtil",
                             ).coerceActionSpecDefaultFromConversionActionQuerySpec(
@@ -452,11 +448,11 @@ __d(
                     )
                   : void 0,
               default_tracking:
-                R != null && R.default_tracking
+                L != null && L.default_tracking
                   ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                      R == null
+                      L == null
                         ? void 0
-                        : R.default_tracking.map(function (e) {
+                        : L.default_tracking.map(function (e) {
                             return o(
                               "ConversionActionQuerySpecUtil",
                             ).coerceActionSpecDefaultFromConversionActionQuerySpec(
@@ -472,7 +468,7 @@ __d(
             })
           : void 0,
         tracking_specs:
-          (S = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
+          (R = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
             t.tracking_specs.map(function (e) {
               return o("TypeCoercionUtils").coerceNonMaybeValue(
                 e.conversion_action_query_spec,
@@ -481,7 +477,7 @@ __d(
               );
             }),
           )) != null
-            ? S
+            ? R
             : void 0,
         updated_time: t.updated_time_with_timezone,
         view_tags: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
@@ -490,6 +486,9 @@ __d(
       };
     }
     function d(e) {
+      return e != null ? { mrl_config_id: e, mrl_is_enabled: !0 } : void 0;
+    }
+    function m(e) {
       var t, n, a, i, l, s;
       return e
         ? o("TypeCoercionUtils").coerceObjectToUndefined({
@@ -540,197 +539,8 @@ __d(
           })
         : void 0;
     }
-    function m(e) {
-      var t, n, a;
-      if (e.__typename !== "Adgroup")
-        throw r("FBLogger")("am_frameworks").mustfixThrow(
-          'Expected GraphQL object type "Adgroup", got "%s when loading id %s"',
-          e.__typename,
-          e.id,
-        );
-      return {
-        account_id: o("TypeCoercionUtils").coerceNonMaybeValue(
-          e.ad_account_legacy_account_id,
-          "ad_account_legacy_account_id",
-          i.id,
-        ),
-        adset_id: o("TypeCoercionUtils").coerceNonMaybeValue(
-          e.ad_campaign_id,
-          "ad_campaign_id",
-          i.id,
-        ),
-        campaign_id: o("TypeCoercionUtils").coerceNonMaybeValue(
-          e.ad_campaign_group_id,
-          "ad_campaign_group_id",
-          i.id,
-        ),
-        creative: h(e),
-        creative_asset_groups_spec: e.creative_asset_groups_spec
-          ? o("TypeCoercionUtils").coerceObjectToUndefined({
-              groups: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                e.creative_asset_groups_spec.groups.map(function (e) {
-                  var t, n, a, i;
-                  return {
-                    call_to_action:
-                      (t =
-                        (n = e.call_to_action) == null
-                          ? void 0
-                          : n.call_to_action_spec) != null
-                        ? t
-                        : void 0,
-                    group_type: (a = e.group_type) != null ? a : void 0,
-                    group_uuid: (i = e.group_uuid) != null ? i : void 0,
-                    images: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                      e.images.map(function (e) {
-                        var t, n, a, i, l, s;
-                        return {
-                          hash: (t = e.hash) != null ? t : void 0,
-                          image_crops:
-                            (n = e.image_crops) != null &&
-                            n.ad_image_crops_per_dimension_spec &&
-                            (a = o("TypeCoercionUtils").coerceObjectToUndefined(
-                              (i = e.image_crops) == null
-                                ? void 0
-                                : i.ad_image_crops_per_dimension_spec,
-                            )) != null
-                              ? a
-                              : void 0,
-                          source:
-                            (l = o("enumUtils").coerceFromKey(
-                              e.source,
-                              r("AdsAPICreativeAssetImageSource"),
-                            )) != null
-                              ? l
-                              : void 0,
-                          url: (s = e.url) != null ? s : void 0,
-                        };
-                      }),
-                    ),
-                    long_texts: o(
-                      "TypeCoercionUtils",
-                    ).coerceEmptyArrayToUndefined(
-                      e.long_texts.map(function (e) {
-                        var t;
-                        return { text: (t = e.text) != null ? t : void 0 };
-                      }),
-                    ),
-                    posts: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                      e.posts.map(function (e) {
-                        var t, n, r, o, a;
-                        return {
-                          bodies: s(e.bodies),
-                          body: (t = e.body) != null ? t : void 0,
-                          call_to_action: u(
-                            (n = e.call_to_action) == null
-                              ? void 0
-                              : n.call_to_action_spec,
-                          ),
-                          post_id: (r = e.post_id) != null ? r : void 0,
-                          source_instagram_media_id:
-                            (o = e.source_instagram_media_id) != null
-                              ? o
-                              : void 0,
-                          title: (a = e.title) != null ? a : void 0,
-                          titles: s(e.titles),
-                        };
-                      }),
-                    ),
-                    short_texts: o(
-                      "TypeCoercionUtils",
-                    ).coerceEmptyArrayToUndefined(
-                      e.short_texts.map(function (e) {
-                        var t;
-                        return { text: (t = e.text) != null ? t : void 0 };
-                      }),
-                    ),
-                    texts: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                      e.texts.map(function (e) {
-                        var t;
-                        return {
-                          text: r("isStringNullOrEmpty")(e.text)
-                            ? void 0
-                            : e.text,
-                          text_type:
-                            (t = r("getJSEnumSafe")(
-                              r("AdsAPICreativeAssetTextTypeSpecFields"),
-                              e.text_type,
-                            )) != null
-                              ? t
-                              : void 0,
-                        };
-                      }),
-                    ),
-                    videos: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                      e.videos.map(function (e) {
-                        var t, n, a, i, l, s, u;
-                        return {
-                          image_hash: (t = e.image_hash) != null ? t : void 0,
-                          image_url: (n = e.image_url) != null ? n : void 0,
-                          source:
-                            (a = o("enumUtils").coerceFromKey(
-                              e.source,
-                              r("AdsAPICreativeAssetImageSource"),
-                            )) != null
-                              ? a
-                              : void 0,
-                          thumbnail_id:
-                            (i = e.thumbnail_id) != null ? i : void 0,
-                          thumbnail_source:
-                            (l = o("enumUtils").coerceFromKey(
-                              (s = e.thumbnail_source) == null
-                                ? void 0
-                                : s.toUpperCase(),
-                              r("VideoThumbnailSource"),
-                            )) != null
-                              ? l
-                              : void 0,
-                          video_id: (u = e.video_id) != null ? u : void 0,
-                        };
-                      }),
-                    ),
-                  };
-                }),
-              ),
-              origins: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                (t = e.creative_asset_groups_spec) == null ||
-                  (t = t.origins) == null
-                  ? void 0
-                  : t.map(function (e) {
-                      var t;
-                      return (t = r("getJSEnumSafe")(
-                        r("AdsAPICreativeAssetGroupsSpecOrigin"),
-                        e,
-                      )) != null
-                        ? t
-                        : void 0;
-                    }),
-              ),
-            })
-          : void 0,
-        creative_automation_spec: e.creative_automation_spec
-          ? o("TypeCoercionUtils").coerceObjectToUndefined({
-              decision_type:
-                (n = e.creative_automation_spec.decision_type) != null
-                  ? n
-                  : void 0,
-              enrollment_status:
-                (a = e.creative_automation_spec.enrollment_status) != null
-                  ? a
-                  : void 0,
-            })
-          : void 0,
-        effective_status: e.effective_status,
-        id: o("TypeCoercionUtils").coerceNonMaybeValue(e.id, "id", i.id),
-        name: o("TypeCoercionUtils").coerceNonMaybeValue(e.name, "name", i.id),
-        status: o("TypeCoercionUtils").coerceNonMaybeValue(
-          e.status,
-          "status",
-          i.id,
-        ),
-      };
-    }
     function p(e) {
-      var t, n, a;
+      var t, n;
       if (e.__typename !== "Adgroup")
         throw r("FBLogger")("am_frameworks").mustfixThrow(
           'Expected GraphQL object type "Adgroup", got "%s when loading id %s"',
@@ -870,31 +680,20 @@ __d(
                   };
                 }),
               ),
-              origins: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                (t = e.creative_asset_groups_spec) == null ||
-                  (t = t.origins) == null
-                  ? void 0
-                  : t.map(function (e) {
-                      var t;
-                      return (t = r("getJSEnumSafe")(
-                        r("AdsAPICreativeAssetGroupsSpecOrigin"),
-                        e,
-                      )) != null
-                        ? t
-                        : void 0;
-                    }),
-              ),
+              origins: o(
+                "AdsAdgroupCreativeAssetGroupsSpecOriginMutators",
+              ).getConvertedOrigins(e.creative_asset_groups_spec),
             })
           : void 0,
         creative_automation_spec: e.creative_automation_spec
           ? o("TypeCoercionUtils").coerceObjectToUndefined({
               decision_type:
-                (n = e.creative_automation_spec.decision_type) != null
-                  ? n
+                (t = e.creative_automation_spec.decision_type) != null
+                  ? t
                   : void 0,
               enrollment_status:
-                (a = e.creative_automation_spec.enrollment_status) != null
-                  ? a
+                (n = e.creative_automation_spec.enrollment_status) != null
+                  ? n
                   : void 0,
             })
           : void 0,
@@ -915,7 +714,6 @@ __d(
         s,
         u,
         c,
-        m,
         p,
         _,
         f,
@@ -933,14 +731,16 @@ __d(
         T,
         D,
         x,
-        $;
+        $,
+        P,
+        N;
       if (e.__typename !== "Adgroup")
         throw r("FBLogger")("am_frameworks").mustfixThrow(
           'Expected GraphQL object type "Adgroup", got "%s when loading id %s"',
           e.__typename,
           e.id,
         );
-      var P = e.tracking_and_conversion_with_defaults;
+      var M = e.tracking_and_conversion_with_defaults;
       return {
         ad_active_time: o("TypeCoercionUtils").coerceMaybeNumberToString(
           e.ad_active_time,
@@ -1029,7 +829,8 @@ __d(
                 ),
               }
             : void 0,
-        creative_link_url: (m = e.creative_link_url) != null ? m : void 0,
+        creative_link_url: (p = e.creative_link_url) != null ? p : void 0,
+        ctv_website_url: (_ = e.ctv_website_url) != null ? _ : void 0,
         demolink_hash: e.demo_link_hash,
         display_sequence: o("TypeCoercionUtils").coerceNonMaybeValue(
           e.display_sequence,
@@ -1051,7 +852,8 @@ __d(
           "meta_reward_adgroup_status",
           i.id,
         ),
-        metadata: d(e.metadata),
+        metadata: m(e.metadata),
+        mrl_settings: d(e.mrl_routing_config_id),
         naming_template_custom_fields:
           e.naming_template_custom_fields.length > 0
             ? e.naming_template_custom_fields.reduce(function (e, t) {
@@ -1062,7 +864,11 @@ __d(
                       "naming_template_custom_fields[].key",
                       i.id,
                     )
-                  ] = t.value),
+                  ] = o("TypeCoercionUtils").coerceNonMaybeValue(
+                    t.value,
+                    "naming_template_custom_fields[].value",
+                    i.id,
+                  )),
                   e
                 );
               }, {})
@@ -1073,63 +879,63 @@ __d(
                 audience_network_positions: o(
                   "enumUtils",
                 ).assertIterableFromKey(
-                  (p =
-                    (_ = e.placement) == null
+                  (f =
+                    (h = e.placement) == null
                       ? void 0
-                      : _.audience_network_positions) != null
-                    ? p
+                      : h.audience_network_positions) != null
+                    ? f
                     : [],
                   r("AdsAPIAudienceNetworkPosition"),
                 ),
                 facebook_positions: o("enumUtils").assertIterableFromKey(
-                  (f =
-                    (h = e.placement) == null
+                  (y =
+                    (C = e.placement) == null
                       ? void 0
-                      : h.facebook_positions) != null
-                    ? f
+                      : C.facebook_positions) != null
+                    ? y
                     : [],
                   r("AdsAPIFacebookPosition"),
                 ),
                 instagram_positions: o("enumUtils").assertIterableFromKey(
-                  (y =
-                    (C = e.placement) == null
+                  (b =
+                    (v = e.placement) == null
                       ? void 0
-                      : C.instagram_positions) != null
-                    ? y
+                      : v.instagram_positions) != null
+                    ? b
                     : [],
                   r("AdsAPIInstagramPosition"),
                 ),
                 messenger_positions: o("enumUtils").assertIterableFromKey(
-                  (b =
-                    (v = e.placement) == null
+                  (S =
+                    (R = e.placement) == null
                       ? void 0
-                      : v.messenger_positions) != null
-                    ? b
+                      : R.messenger_positions) != null
+                    ? S
                     : [],
                   r("AdsAPIMessengerPosition"),
                 ),
                 oculus_positions: o("enumUtils").assertIterableFromKey(
-                  (S =
-                    (R = e.placement) == null ? void 0 : R.oculus_positions) !=
+                  (L =
+                    (E = e.placement) == null ? void 0 : E.oculus_positions) !=
                     null
-                    ? S
+                    ? L
                     : [],
                   r("AdsAPIOculusPosition"),
                 ),
                 threads_positions: o("enumUtils").assertIterableFromKey(
-                  (L =
-                    (E = e.placement) == null ? void 0 : E.threads_positions) !=
+                  (k =
+                    (I = e.placement) == null ? void 0 : I.threads_positions) !=
                     null
-                    ? L
+                    ? k
                     : [],
                   r("AdsAPIThreadsPosition"),
                 ),
                 whatsapp_positions: o("enumUtils").assertIterableFromKey(
-                  (k =
-                    (I = e.placement) == null
+                  (T =
+                    (D = e.placement) == null
                       ? void 0
-                      : I.whatsapp_positions) != null
-                    ? k
+                      : D.whatsapp_positions) != null
+                    ? T
                     : [],
                   r("AdsAPIWhatsAppPosition"),
                 ),
@@ -1138,21 +944,21 @@ __d(
         priority: e.priority,
         related_media_user_opted_out: e.related_media_user_opted_out,
         shops_ads_metadata_tags:
-          (T = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
+          (x = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
             e.shops_ads_metadata_tags,
           )) != null
-            ? T
+            ? x
             : void 0,
-        source_ad_id: (D = e.source_adgroup) == null ? void 0 : D.id,
-        source_app_id: (x = e.source_app) == null ? void 0 : x.id,
-        tracking_and_conversion_with_defaults: P
+        source_ad_id: ($ = e.source_adgroup) == null ? void 0 : $.id,
+        source_app_id: (P = e.source_app) == null ? void 0 : P.id,
+        tracking_and_conversion_with_defaults: M
           ? o("TypeCoercionUtils").coerceObjectToUndefined({
               custom_conversion:
-                P != null && P.custom_conversion
+                M != null && M.custom_conversion
                   ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                      P == null
+                      M == null
                         ? void 0
-                        : P.custom_conversion.map(function (e) {
+                        : M.custom_conversion.map(function (e) {
                             return o(
                               "ConversionActionQuerySpecUtil",
                             ).coerceActionSpecDefaultFromConversionActionQuerySpec(
@@ -1166,11 +972,11 @@ __d(
                     )
                   : void 0,
               custom_tracking:
-                P != null && P.custom_tracking
+                M != null && M.custom_tracking
                   ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                      P == null
+                      M == null
                         ? void 0
-                        : P.custom_tracking.map(function (e) {
+                        : M.custom_tracking.map(function (e) {
                             return o(
                               "ConversionActionQuerySpecUtil",
                             ).coerceActionSpecDefaultFromConversionActionQuerySpec(
@@ -1184,11 +990,11 @@ __d(
                     )
                   : void 0,
               default_conversion:
-                P != null && P.default_conversion
+                M != null && M.default_conversion
                   ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                      P == null
+                      M == null
                         ? void 0
-                        : P.default_conversion.map(function (e) {
+                        : M.default_conversion.map(function (e) {
                             return o(
                               "ConversionActionQuerySpecUtil",
                             ).coerceActionSpecDefaultFromConversionActionQuerySpec(
@@ -1202,11 +1008,11 @@ __d(
                     )
                   : void 0,
               default_tracking:
-                P != null && P.default_tracking
+                M != null && M.default_tracking
                   ? o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                      P == null
+                      M == null
                         ? void 0
-                        : P.default_tracking.map(function (e) {
+                        : M.default_tracking.map(function (e) {
                             return o(
                               "ConversionActionQuerySpecUtil",
                             ).coerceActionSpecDefaultFromConversionActionQuerySpec(
@@ -1222,7 +1028,7 @@ __d(
             })
           : void 0,
         tracking_specs:
-          ($ = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
+          (N = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
             e.tracking_specs.map(function (e) {
               return o("TypeCoercionUtils").coerceNonMaybeValue(
                 e.conversion_action_query_spec,
@@ -1231,7 +1037,7 @@ __d(
               );
             }),
           )) != null
-            ? $
+            ? N
             : void 0,
         updated_time: e.updated_time_with_timezone,
         view_tags: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
@@ -1510,86 +1316,6 @@ __d(
       };
     }
     function S(e) {
-      var t, n, a, l;
-      if (e.__typename !== "Adgroup")
-        throw r("FBLogger")("am_frameworks").mustfixThrow(
-          'Expected GraphQL object type "Adgroup", got "%s when loading id %s"',
-          e.__typename,
-          e.id,
-        );
-      return {
-        branded_content_post_publish_errors: o(
-          "TypeCoercionUtils",
-        ).coerceEmptyArrayToUndefined(
-          e.branded_content_post_publish_errors.map(function (e) {
-            var t, n, a, l, s, u;
-            return {
-              blame_field_spec:
-                (t = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                  e.blame_field_spec,
-                )) != null
-                  ? t
-                  : void 0,
-              error_code: o("TypeCoercionUtils").coerceNonMaybeValue(
-                e.error_code,
-                "branded_content_post_publish_errors[].error_code",
-                i.id,
-              ),
-              error_description: (n = e.error_description) != null ? n : void 0,
-              error_message: (a = e.error_message) != null ? a : void 0,
-              error_placement:
-                (l = r("getJSEnumSafe")(
-                  r("AdsErrorPlacementTypes"),
-                  e.error_placement,
-                )) != null
-                  ? l
-                  : void 0,
-              error_severity:
-                (s = r("getJSEnumSafe")(
-                  r("AdErrorSeverityTypes"),
-                  e.error_severity,
-                )) != null
-                  ? s
-                  : void 0,
-              error_type: void 0,
-              help_center_id:
-                (u = o("TypeCoercionUtils").coerceEmptyStringToUndefined(
-                  e.help_center_id,
-                )) != null
-                  ? u
-                  : void 0,
-              www_request_id: void 0,
-            };
-          }),
-        ),
-        delivery_info:
-          e.delivery_info != null
-            ? e.delivery_info.ad_delivery_info_spec
-            : void 0,
-        effective_status:
-          (t = o("enumUtils").coerceFromKey(
-            e.effective_status,
-            r("AdsEffectiveStatus"),
-          )) != null
-            ? t
-            : void 0,
-        optimal_delivery_growth_opportunities:
-          (n = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-            e.optimal_delivery_growth_opportunities.map(function (e) {
-              return o("TypeCoercionUtils").coerceNonMaybeValue(
-                e.ads_optimal_delivery_growth_opportunity_spec,
-                "optimal_delivery_growth_opportunities[].ads_optimal_delivery_growth_opportunity_spec",
-                i.id,
-              );
-            }),
-          )) != null
-            ? n
-            : void 0,
-        preview_link: (a = e.preview_link) != null ? a : void 0,
-        recommendations: (l = y(e.recommendations)) != null ? l : void 0,
-      };
-    }
-    function R(e) {
       var t;
       if (e.__typename !== "Adgroup")
         throw r("FBLogger")("am_frameworks").mustfixThrow(
@@ -1599,7 +1325,7 @@ __d(
         );
       return { preview_link: (t = e.preview_link) != null ? t : void 0 };
     }
-    function L(e) {
+    function R(e) {
       var t, n, a;
       if (e.__typename !== "Adgroup")
         throw r("FBLogger")("am_frameworks").mustfixThrow(
@@ -1678,8 +1404,7 @@ __d(
         recommendations: (a = y(e.recommendations)) != null ? a : void 0,
       };
     }
-    function E(e) {
-      var t;
+    function L(e) {
       if (e.__typename !== "Adgroup")
         throw r("FBLogger")("am_frameworks").mustfixThrow(
           'Expected GraphQL object type "Adgroup", got "%s when loading id %s"',
@@ -1814,36 +1539,23 @@ __d(
                   };
                 }),
               ),
-              origins: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                (t = e.creative_asset_groups_spec) == null ||
-                  (t = t.origins) == null
-                  ? void 0
-                  : t.map(function (e) {
-                      var t;
-                      return (t = r("getJSEnumSafe")(
-                        r("AdsAPICreativeAssetGroupsSpecOrigin"),
-                        e,
-                      )) != null
-                        ? t
-                        : void 0;
-                    }),
-              ),
+              origins: o(
+                "AdsAdgroupCreativeAssetGroupsSpecOriginMutators",
+              ).getConvertedOrigins(e.creative_asset_groups_spec),
             })
           : void 0,
       };
     }
     ((l.coerceGraphQLSpecToGraphAPI = c),
-      (l.coerceGraphQLSpecToGraphAPITier1 = m),
       (l.coerceGraphQLSpecToGraphAPITier1V2 = p),
       (l.coerceGraphQLSpecToGraphAPITier2 = _),
       (l.coerceGraphQLSpecToGraphAPITier3 = f),
       (l.coerceDynamicGraphQLSpecToGraphAPI = C),
       (l.coerceDynamicGraphQLSpecTier1ToGraphAPI = b),
       (l.coerceDynamicGraphQLSpecTier2ToGraphAPI = v),
-      (l.coerceDynamicGraphQLSpecTier3ToGraphAPI = S),
-      (l.coerceDynamicGraphQLSpecTier3V2ToGraphAPI = R),
-      (l.coerceDynamicGraphQLSpecTier4ToGraphAPI = L),
-      (l.coerceGraphQLSpecToGraphAPIGroundTruth = E));
+      (l.coerceDynamicGraphQLSpecTier3V2ToGraphAPI = S),
+      (l.coerceDynamicGraphQLSpecTier4ToGraphAPI = R),
+      (l.coerceGraphQLSpecToGraphAPIGroundTruth = L));
   },
   98,
 );

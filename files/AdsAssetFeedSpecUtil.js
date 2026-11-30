@@ -104,7 +104,12 @@ __d(
         se,
         ue,
         ce,
-        de;
+        de,
+        me,
+        pe,
+        _e,
+        fe,
+        ge;
       return {
         ad_formats: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
           t.ad_formats.map(function (e) {
@@ -455,6 +460,17 @@ __d(
             };
           }),
         ),
+        f2_md_website_entry_point: t.f2_md_website_entry_point
+          ? o("TypeCoercionUtils").coerceObjectToUndefined({
+              is_l1_entry_point_enabled:
+                (S =
+                  (R = t.f2_md_website_entry_point) == null
+                    ? void 0
+                    : R.is_l1_entry_point_enabled) != null
+                  ? S
+                  : void 0,
+            })
+          : void 0,
         groups: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
           t.groups.map(function (e) {
             var t, n, r, a, i, l, s;
@@ -537,46 +553,58 @@ __d(
             };
           }),
         ),
+        instant_book_configuration: t.instant_book_configuration
+          ? o("TypeCoercionUtils").coerceObjectToUndefined({
+              booking_url:
+                (L = t.instant_book_configuration.booking_url) != null
+                  ? L
+                  : void 0,
+              is_enabled:
+                (E = t.instant_book_configuration.is_enabled) != null
+                  ? E
+                  : void 0,
+            })
+          : void 0,
         lead_gen_configuration: t.lead_gen_configuration
           ? o("TypeCoercionUtils").coerceObjectToUndefined({
               is_form_qa_enabled:
-                (S =
-                  (R = t.lead_gen_configuration) == null
-                    ? void 0
-                    : R.is_form_qa_enabled) != null
-                  ? S
-                  : void 0,
-              is_work_email_enforcement_enabled:
-                (L =
-                  (E = t.lead_gen_configuration) == null
-                    ? void 0
-                    : E.is_work_email_enforcement_enabled) != null
-                  ? L
-                  : void 0,
-              offsite_verification_type:
                 (k =
                   (I = t.lead_gen_configuration) == null
                     ? void 0
-                    : I.offsite_verification_type) != null
+                    : I.is_form_qa_enabled) != null
                   ? k
                   : void 0,
-              verification_type:
+              is_work_email_enforcement_enabled:
                 (T =
                   (D = t.lead_gen_configuration) == null
                     ? void 0
-                    : D.verification_type) != null
+                    : D.is_work_email_enforcement_enabled) != null
                   ? T
+                  : void 0,
+              offsite_verification_type:
+                (x =
+                  ($ = t.lead_gen_configuration) == null
+                    ? void 0
+                    : $.offsite_verification_type) != null
+                  ? x
+                  : void 0,
+              verification_type:
+                (P =
+                  (N = t.lead_gen_configuration) == null
+                    ? void 0
+                    : N.verification_type) != null
+                  ? P
                   : void 0,
             })
           : void 0,
         lead_gen_multi_destination: t.lead_gen_multi_destination
           ? o("TypeCoercionUtils").coerceObjectToUndefined({
               is_lead_capture_ai_agent_enabled:
-                (x =
-                  ($ = t.lead_gen_multi_destination) == null
+                (M =
+                  (w = t.lead_gen_multi_destination) == null
                     ? void 0
-                    : $.is_lead_capture_ai_agent_enabled) != null
-                  ? x
+                    : w.is_lead_capture_ai_agent_enabled) != null
+                  ? M
                   : void 0,
             })
           : void 0,
@@ -673,7 +701,7 @@ __d(
           }),
         ),
         link_urls:
-          (P = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
+          (A = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
             t.link_urls.map(function (e) {
               var t, n, r, a, i, l, s, u;
               return {
@@ -701,7 +729,7 @@ __d(
               };
             }),
           )) != null
-            ? P
+            ? A
             : void 0,
         message_extensions: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
           t.message_extensions.map(function (e) {
@@ -718,7 +746,7 @@ __d(
           }),
         ),
         onsite_destinations:
-          (N = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
+          (F = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
             t.onsite_destinations.map(function (e) {
               var t, n, a, i, l;
               return {
@@ -749,27 +777,27 @@ __d(
               };
             }),
           )) != null
-            ? N
+            ? F
             : void 0,
         optimization_type:
           t.optimization_type &&
-          (M = o("enumUtils").coerce(
+          (O = o("enumUtils").coerce(
             t.optimization_type,
             r("ApiDynamicCreativeOptimizationTypes"),
           )) != null
-            ? M
+            ? O
             : void 0,
         phone_data_ids:
-          (w = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
+          (B = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
             t.phone_data_ids.map(function (e) {
               return { id: e.phone_data_id };
             }),
           )) != null
-            ? w
+            ? B
             : void 0,
         post_click_configuration: m(t.post_click_configuration),
         posts:
-          (A = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
+          (W = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
             t.posts.map(function (e) {
               var t, n;
               return {
@@ -782,62 +810,69 @@ __d(
               };
             }),
           )) != null
-            ? A
+            ? W
             : void 0,
-        product_discount_id: (F = t.product_discount_id) != null ? F : void 0,
+        product_discount_id: (q = t.product_discount_id) != null ? q : void 0,
         promotional_metadata: t.promotional_metadata
           ? {
               allowed_coupon_code_sources: o(
                 "TypeCoercionUtils",
               ).coerceEmptyArrayToUndefined(
-                (O = t.promotional_metadata) == null
+                (U = t.promotional_metadata) == null
                   ? void 0
-                  : O.allowed_coupon_code_sources,
+                  : U.allowed_coupon_code_sources,
               ),
               allowed_promo_offer_ids: o(
                 "TypeCoercionUtils",
               ).coerceEmptyArrayToUndefined(
-                (B = t.promotional_metadata) == null
+                (V = t.promotional_metadata) == null
                   ? void 0
-                  : B.allowed_promo_offer_ids,
+                  : V.allowed_promo_offer_ids,
               ),
               coupon_codes:
-                (W = o("TypeCoercionUtils").coerceObjectToUndefined(
+                (H = o("TypeCoercionUtils").coerceObjectToUndefined(
                   p(
-                    (q = t.promotional_metadata) == null
+                    (G = t.promotional_metadata) == null
                       ? void 0
-                      : q.coupon_codes_by_source,
+                      : G.coupon_codes_by_source,
                   ),
                 )) != null
-                  ? W
+                  ? H
                   : void 0,
               excluded_offers: o(
                 "TypeCoercionUtils",
               ).coerceEmptyArrayToUndefined(
-                (U = t.promotional_metadata) == null
+                (z = t.promotional_metadata) == null
                   ? void 0
-                  : U.excluded_offers,
+                  : z.excluded_offers,
               ),
               is_auto_update_allowed:
-                (V =
-                  (H = t.promotional_metadata) == null
+                (j =
+                  (K = t.promotional_metadata) == null
                     ? void 0
-                    : H.is_auto_update_allowed) != null
-                  ? V
+                    : K.is_auto_update_allowed) != null
+                  ? j
                   : void 0,
+              manual_codeless_offer_ids: o(
+                "TypeCoercionUtils",
+              ).coerceEmptyArrayToUndefined(
+                (Q = t.promotional_metadata) == null
+                  ? void 0
+                  : Q.manual_codeless_offer_ids,
+              ),
               manual_coupon_codes: o(
                 "TypeCoercionUtils",
               ).coerceEmptyArrayToUndefined(
-                (G = t.promotional_metadata) == null
+                (X = t.promotional_metadata) == null
                   ? void 0
-                  : G.manual_coupon_codes,
+                  : X.manual_coupon_codes,
               ),
               offer_details:
-                (z = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                  (j = t.promotional_metadata) == null ||
-                    (j = j.offer_details) == null
+                (Y = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
+                  (J = t.promotional_metadata) == null ||
+                    (J = J.offer_details) == null
                     ? void 0
-                    : j.map(function (e) {
+                    : J.map(function (e) {
                         var t, n, r, a, i, l, s, u, c;
                         return {
                           applicable_channels: o(
@@ -861,33 +896,33 @@ __d(
                         };
                       }),
                 )) != null
-                  ? z
+                  ? Y
                   : void 0,
               product_catalog_id:
-                (K =
-                  (Q = t.promotional_metadata) == null
+                (Z =
+                  (ee = t.promotional_metadata) == null
                     ? void 0
-                    : Q.product_catalog_id) != null
-                  ? K
+                    : ee.product_catalog_id) != null
+                  ? Z
                   : void 0,
               product_catalog_id_for_email_capture:
-                (X =
-                  (Y = t.promotional_metadata) == null
+                (te =
+                  (ne = t.promotional_metadata) == null
                     ? void 0
-                    : Y.product_catalog_id_for_email_capture) != null
-                  ? X
+                    : ne.product_catalog_id_for_email_capture) != null
+                  ? te
                   : void 0,
             }
           : void 0,
-        reasons_to_shop: (J = t.reasons_to_shop) != null ? J : void 0,
+        reasons_to_shop: (re = t.reasons_to_shop) != null ? re : void 0,
         retailer_item_ids:
-          (Z = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
+          (oe = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
             t.retailer_item_ids,
           )) != null
-            ? Z
+            ? oe
             : void 0,
-        shops_bundle: (ee = t.shops_bundle) != null ? ee : void 0,
-        target_rules: (te = h(t.target_rules)) != null ? te : void 0,
+        shops_bundle: (ae = t.shops_bundle) != null ? ae : void 0,
+        target_rules: (ie = h(t.target_rules)) != null ? ie : void 0,
         titles: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
           t.titles.map(function (e) {
             var t, n, a, i, l, s, u, c, d, m;
@@ -918,7 +953,7 @@ __d(
           }),
         ),
         translations: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-          (ne = t.translations.map(function (e) {
+          (le = t.translations.map(function (e) {
             var t, n, o, a;
             return {
               asset_source:
@@ -934,55 +969,55 @@ __d(
                 (a = e.text_gen_input_text) != null ? a : void 0,
             };
           })) != null
-            ? ne
+            ? le
             : void 0,
         ),
         upcoming_event_metadata: t.upcoming_event_metadata
           ? o("TypeCoercionUtils").coerceObjectToUndefined({
               date_format:
-                (re = r("getJSEnumSafe")(
+                (se = r("getJSEnumSafe")(
                   r("AdsUpcomingEventMetadataDateFormat"),
-                  (oe = t.upcoming_event_metadata) == null
+                  (ue = t.upcoming_event_metadata) == null
                     ? void 0
-                    : oe.date_format,
+                    : ue.date_format,
                 )) != null
-                  ? re
+                  ? se
                   : void 0,
               detection_source:
-                (ae = r("getJSEnumSafe")(
+                (ce = r("getJSEnumSafe")(
                   r("AdsUpcomingEventMetadataDetectionSource"),
-                  (ie = t.upcoming_event_metadata) == null
+                  (de = t.upcoming_event_metadata) == null
                     ? void 0
-                    : ie.detection_source,
+                    : de.detection_source,
                 )) != null
-                  ? ae
+                  ? ce
                   : void 0,
               disabled_reasons: o(
                 "TypeCoercionUtils",
               ).coerceEmptyArrayToUndefined(
                 r("filterNulls")(
-                  (le =
-                    (se = t.upcoming_event_metadata) == null
+                  (me =
+                    (pe = t.upcoming_event_metadata) == null
                       ? void 0
-                      : se.disabled_reasons.map(function (e) {
+                      : pe.disabled_reasons.map(function (e) {
                           return r("getJSEnumSafe")(
                             r("AdsUpcomingEventMetadataDisabledReason"),
                             e,
                           );
                         })) != null
-                    ? le
+                    ? me
                     : [],
                 ),
               ),
               event_dates: o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
-                (ue = t.upcoming_event_metadata) == null
+                (_e = t.upcoming_event_metadata) == null
                   ? void 0
-                  : ue.event_dates,
+                  : _e.event_dates,
               ),
             })
           : void 0,
         upcoming_events:
-          (ce = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
+          (fe = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
             t.upcoming_events.map(function (e) {
               var t, n, r, o, a, i, l;
               return {
@@ -998,10 +1033,10 @@ __d(
               };
             }),
           )) != null
-            ? ce
+            ? fe
             : void 0,
         videos:
-          (de = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
+          (ge = o("TypeCoercionUtils").coerceEmptyArrayToUndefined(
             t.videos.map(function (t) {
               var n, a, l, s, u, c, d;
               return {
@@ -1044,7 +1079,7 @@ __d(
               };
             }),
           )) != null
-            ? de
+            ? ge
             : void 0,
         web_destination_spec: o(
           "TypeCoercionUtils",
@@ -1560,10 +1595,11 @@ __d(
                       )
                     : void 0,
                   return_window_value:
-                    (t =
+                    (t = o("TypeCoercionUtils").coerceMaybeStringToNumber(
                       (n = e.return_policy) == null
                         ? void 0
-                        : n.return_window_value) != null
+                        : n.return_window_value,
+                    )) != null
                       ? t
                       : void 0,
                 }

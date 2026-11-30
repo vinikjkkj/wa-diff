@@ -23,8 +23,8 @@ __d(
         n === r("AdsAPIObjectives").LINK_CLICKS
       );
     }
-    function u(e, t) {
-      return (t === void 0 && (t = ""), !0);
+    function u(e) {
+      return (e === void 0 && (e = ""), !0);
     }
     ((l.isCTXTrafficEligible = s), (l.shouldRemoveLinkClicksOptimization = u));
   },

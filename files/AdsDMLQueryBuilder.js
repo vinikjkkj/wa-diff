@@ -21,11 +21,11 @@ __d(
         }
         var t = e.prototype;
         return (
-          (t.addOnDataUpdate = function (t, n) {
+          (t.addOnDataUpdate = function (t) {
             t &&
               (this.onUpdate ||
                 (this.onUpdate = new (o("SimpleHookSet").SimpleHookSet)()),
-              this.onUpdate.add(t, n));
+              this.onUpdate.add(t));
           }),
           e
         );

@@ -217,14 +217,39 @@ __d(
         },
       },
       p = {
-        reduce: function (t) {
-          var e;
+        reduce: function (t, n) {
           return babelHelpers.extends({}, t, {
-            pluginState: babelHelpers.extends({}, t.pluginState, {
+            expandedPluginKeys: n.expandedPluginKeys,
+            scrollToPluginKey: n.scrollToPluginKey,
+          });
+        },
+      },
+      _ = {
+        reduce: function (t) {
+          var e,
+            n,
+            r,
+            a,
+            i =
+              ((e = t.pluginState) == null ? void 0 : e.siteLinksEditDraft) !=
+              null
+                ? { siteLinksEditDraft: null }
+                : {},
+            l =
+              t.visibleNestedViewComponentPluginKey === "site_links" &&
+              (((n = t.pluginState) == null ? void 0 : n.siteLinksEditDraft) !=
+                null ||
+                ((r = t.preNestedViewPluginState) == null
+                  ? void 0
+                  : r.siteLinksEditDraft) != null)
+                ? { siteLinksEditorReturn: {} }
+                : {};
+          return babelHelpers.extends({}, t, l, {
+            pluginState: babelHelpers.extends({}, t.pluginState, i, {
               manageX2PProducts: o(
                 "AdsMetadataManageX2PProductsUtils",
               ).clearManageX2PProductsPendingState(
-                (e = t.pluginState) == null ? void 0 : e.manageX2PProducts,
+                (a = t.pluginState) == null ? void 0 : a.manageX2PProducts,
               ),
             }),
             preNestedViewPluginState: void 0,
@@ -238,7 +263,8 @@ __d(
       (l.onPromoAdsOfferManagementIsSaveInFlightUpdate = c),
       (l.onPromoAdsOfferManagementIsFormValidUpdate = d),
       (l.onNestedViewOpen = m),
-      (l.onNestedViewClose = p));
+      (l.onConnectedSourcesFocusPlugin = p),
+      (l.onNestedViewClose = _));
   },
   98,
 );

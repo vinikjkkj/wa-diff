@@ -3,13 +3,16 @@ __d(
   [
     "AdDraftFragmentSource",
     "AdsALChannel",
+    "AdsALLoggerUtils",
     "AdsInterfacesFieldUsageLogger",
+    "AdsNewIDs",
     "ExecutionEnvironment",
     "QPLSharing",
     "cr:3952",
     "ifRequired",
     "isTruthy",
     "objectKeys",
+    "observeRuntimeType",
     "performanceAbsoluteNow",
   ],
   function (t, n, r, o, a, i, l) {
@@ -22,24 +25,35 @@ __d(
       c = function (t) {
         return t.some(u);
       },
-      d = function (t, n, r, o) {
-        for (var e = n.split("."), a = t; e.length > 1; ) {
-          var i = e[0];
+      d = function (t, n, o, a) {
+        var e = n.split("."),
+          i = t;
+        for (
+          r("observeRuntimeType")(
+            i,
+            "AdsInterfacesUsageLogger.assignPath.base",
+          );
+          e.length > 1;
+        ) {
+          var l = e[0];
           (e.shift(),
-            i[0] === ":"
-              ? ((i = i.substr(1)), i in a || (a[i] = []))
-              : i in a || (a[i] = {}),
-            (a = a[i]));
+            l[0] === ":"
+              ? ((l = l.substr(1)), l in i || (i[l] = []))
+              : l in i || (i[l] = {}),
+            (i = i[l]));
         }
-        var l = e[0];
+        var s = e[0];
         return (
-          l[0] === ":" && (l = l.substr(1)),
-          (a[l] = { newValue: r, oldValue: o }),
+          s[0] === ":" && (s = s.substr(1)),
+          (i[s] = { newValue: o, oldValue: a }),
           t
         );
       },
       m = function (t, n) {
-        if ((n === void 0 && (n = ""), t == null || !u(t))) return [];
+        if (
+          (n === void 0 && (n = ""), t == null || typeof t != "object" || !u(t))
+        )
+          return [];
         var e = [];
         return (
           r("objectKeys")(t).forEach(function (o) {
@@ -74,7 +88,12 @@ __d(
                 var l = e ? o + "." + i : "." + i;
                 p(t[i], n[i], l, a);
               })
-            : t != null && n != null && u(t) && u(n)
+            : t != null &&
+                n != null &&
+                typeof t == "object" &&
+                typeof n == "object" &&
+                u(t) &&
+                u(n)
               ? (r("objectKeys")(n).forEach(function (r) {
                   var i = Array.isArray(n[r]) ? ":" : "",
                     l = e ? o + "." + i + r : "" + i + r;
@@ -119,6 +138,13 @@ __d(
       );
     }
     function g(e) {
+      return e.fragmentID == null
+        ? null
+        : r("AdsNewIDs").isNewNegativeID(e.fragmentID)
+          ? 0
+          : o("AdsALLoggerUtils").fragmentVersionToNumber(e.fragmentVersion);
+    }
+    function h(e) {
       var t;
       if (!e.hasValue()) return null;
       var n = e.getValue();
@@ -129,11 +155,12 @@ __d(
             ad_object_type: n.objectType,
             draft_id: n.draftID,
             fragment_id: n.fragmentID,
+            fragment_version: g(n),
             source:
               (t = n.source) != null ? t : r("AdDraftFragmentSource").NONE,
           };
     }
-    var h = function (a) {
+    var y = function (a) {
         var t = n("cr:3952") == null ? void 0 : n("cr:3952").top();
         o("AdsALChannel").AdsALChannel.emit(
           "al_ad_fragment_spec_creation_event",
@@ -148,7 +175,7 @@ __d(
           },
         );
       },
-      y = function (a) {
+      C = function (a) {
         var t = n("cr:3952") == null ? void 0 : n("cr:3952").top();
         o("AdsALChannel").AdsALChannel.emit(
           "al_ad_fragment_spec_publish_event",
@@ -163,7 +190,7 @@ __d(
           },
         );
       },
-      C = function (a) {
+      b = function (a) {
         var t = n("cr:3952") == null ? void 0 : n("cr:3952").top();
         o("AdsALChannel").AdsALChannel.emit(
           "al_ad_object_spec_validation_event",
@@ -178,12 +205,12 @@ __d(
           },
         );
       },
-      b = function (a, i, l, u) {
+      v = function (a, i, l, u) {
         var t = a != null ? a.map(f).toJS() : {},
           c = i.map(f).toJS(),
           d = p(t, c, "", {}),
-          h = Object.keys(d);
-        if (h.length !== 0) {
+          g = Object.keys(d);
+        if (g.length !== 0) {
           var y = m(Object.values(d)[0]),
             C = l.type;
           r("AdsInterfacesFieldUsageLogger").logForAnalytics("USAGE", C, {
@@ -192,14 +219,14 @@ __d(
             specDiff: d,
             fields: y,
             source: "PE",
-            ad_object_ids: h,
+            ad_object_ids: g,
           });
-          var b = new Set(h),
+          var b = new Set(g),
             v = i
               .filter(function (e, t) {
                 return b.has(t);
               })
-              .map(g)
+              .map(h)
               .toJS(),
             S = n("cr:3952") == null ? void 0 : n("cr:3952").top(),
             R;
@@ -233,7 +260,7 @@ __d(
                     actionCallsite: String(l._dispatchModuleID),
                     level: u,
                   },
-                  string_array: { fields: y, adObjectIDs: h },
+                  string_array: { fields: y, adObjectIDs: g },
                 },
               },
             ));
@@ -241,10 +268,10 @@ __d(
       };
     ((l.extractFields = m),
       (l.calcDiff = p),
-      (l.logPESpecCreationAction = h),
-      (l.logPESpecPublishAction = y),
-      (l.logPESpecValidationAction = C),
-      (l.logPESpecChangeAction = b));
+      (l.logPESpecCreationAction = y),
+      (l.logPESpecPublishAction = C),
+      (l.logPESpecValidationAction = b),
+      (l.logPESpecChangeAction = v));
   },
   98,
 );

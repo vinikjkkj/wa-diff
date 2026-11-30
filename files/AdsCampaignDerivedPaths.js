@@ -1,9 +1,9 @@
 __d(
   "AdsCampaignDerivedPaths",
-  ["generatePaths"],
+  ["$InternalEnum", "generatePaths"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = Object.freeze({
+    var e = n("$InternalEnum")({
         ACTIVITY_STATUS: "activityStatus",
         ALLOWED_STATUSES: "allowedStatuses",
         ATTRIBUTION_SPECS: "attributionSpecs",
@@ -30,16 +30,23 @@ __d(
         TARGETED_COUNTRY: "targetedCountry",
         TIME_BASED_AD_ROTATION_ENABLED: "timeBasedAdRotationEnabled",
       }),
-      s = [
-        { pathKeys: [], expandsTo: e },
+      s = Object.freeze(
+        Object.fromEntries(
+          e.members().map(function (t) {
+            return [e.getName(t), t.valueOf()];
+          }),
+        ),
+      ),
+      u = [
+        { pathKeys: [], expandsTo: s },
         {
           pathKeys: ["ACTIVITY_STATUS"],
           expandsTo: { LABEL: "label", STATUS: "status", SUB_TEXT: "subText" },
         },
       ],
-      u = r("generatePaths")(s),
-      c = u;
-    l.default = c;
+      c = r("generatePaths")(u),
+      d = c;
+    l.default = d;
   },
   98,
 );

@@ -59,7 +59,8 @@ __d(
       var o = null;
       return (
         n.forEach(function (e) {
-          o = e.get(t);
+          var n = e.get(t);
+          o = n == null || typeof n == "number" ? n : null;
         }),
         o
       );
@@ -69,7 +70,8 @@ __d(
         .map(function (e) {
           return e
             .map(function (e) {
-              return e.get(t);
+              var n = e.get(t);
+              return typeof n == "number" ? n : null;
             })
             .toJS();
         })
@@ -87,13 +89,17 @@ __d(
         ? null
         : c(t);
     }
-    function _(e, t, n, a) {
+    function _(e) {
+      return (
+        e === r("AdsAPIOptimizationGoals").TWO_SECOND_CONTINUOUS_VIDEO_VIEWS
+      );
+    }
+    function f(e, t, n, a) {
       return [
         {
-          event:
-            n === r("AdsAPIOptimizationGoals").TWO_SECOND_CONTINUOUS_VIDEO_VIEWS
-              ? r("FrequencyControlEvents").VIDEO_VIEWS_2S
-              : r("FrequencyControlEvents").IMPRESSIONS,
+          event: _(n)
+            ? r("FrequencyControlEvents").VIDEO_VIEWS_2S
+            : r("FrequencyControlEvents").IMPRESSIONS,
           interval_days:
             e != null && e !== 0
               ? e
@@ -110,22 +116,22 @@ __d(
         },
       ];
     }
-    function f(e) {
+    function g(e) {
       if (!e)
         return o("AdsFrequencyControlEditorConstants")
           .DEFAULT_SELECTOR_OPTION_INDEX;
       var t = e.frequency_control_specs,
-        n = t ? R(t) : null,
-        r = t ? S(t) : null,
+        n = t ? L(t) : null,
+        r = t ? R(t) : null,
         a = e.optimization_goal;
       if (!a)
         return o("AdsFrequencyControlEditorConstants")
           .DEFAULT_SELECTOR_OPTION_INDEX;
-      var i = y(a),
+      var i = C(a),
         l = [i];
-      return b(l, n, r);
+      return v(l, n, r);
     }
-    function g(e) {
+    function h(e) {
       return e === r("AdsAPIOptimizationGoals").AD_RECALL_LIFT
         ? o("AdsFrequencyControlEditorConstants").DEFAULT_INTERVAL_DAYS_FOR_BAO
         : o(
@@ -134,20 +140,18 @@ __d(
           ? o("AdsFrequencyControlEditorConstants").DEFAULT_INTERVAL_DAYS_FOR_VV
           : o("AdsFrequencyControlEditorConstants").DEFAULT_INTERVAL;
     }
-    function h(e, t) {
+    function y(e, t) {
       return t ===
         r("AdsAPIOptimizationGoals").TWO_SECOND_CONTINUOUS_VIDEO_VIEWS
-        ? s._(/*BTDS*/ "Frequency cap for 2-second continuous video views")
-        : s._(/*BTDS*/ "Frequency cap");
+        ? s._(/*BTDS*/ "")
+        : s._(/*BTDS*/ "");
     }
-    h.displayName = h.name + " [from " + i.id + "]";
-    function y(e) {
+    y.displayName = y.name + " [from " + i.id + "]";
+    function C(e) {
       var t = o("AdsFrequencyControlEditorConstants").DEFAULT_INTERVAL,
         n = o("AdsFrequencyControlEditorConstants").DEFAULT_MAX_FREQUENCY,
-        a = s._(/*BTDS*/ "Off"),
-        i = s._(
-          /*BTDS*/ "- Show ads a recommended number of times to optimize performance",
-        );
+        a = s._(/*BTDS*/ ""),
+        i = s._(/*BTDS*/ "");
       return (
         (e === r("AdsAPIOptimizationGoals").BRAND_AWARENESS ||
           e === r("AdsAPIOptimizationGoals").AD_RECALL_LIFT) &&
@@ -157,11 +161,10 @@ __d(
           (n = o(
             "AdsFrequencyControlEditorConstants",
           ).DEFAULT_MAX_FREQUENCY_FOR_BAO),
-          (a = s._(/*BTDS*/ "Default")),
-          (i = s._(/*BTDS*/ "- Show ads no more than 2 times every 5 days"))),
+          (a = s._(/*BTDS*/ "")),
+          (i = s._(/*BTDS*/ ""))),
         e === r("AdsAPIOptimizationGoals").REACH &&
-          ((a = s._(/*BTDS*/ "Default")),
-          (i = s._(/*BTDS*/ "Show ads no more than 1 time every 7 days"))),
+          ((a = s._(/*BTDS*/ "")), (i = s._(/*BTDS*/ ""))),
         o(
           "AdsFrequencyControlEditorConstants",
         ).NO_CAP_OPTIMIZATION_GOAL.includes(e) && ((n = null), (t = null)),
@@ -176,7 +179,7 @@ __d(
         }
       );
     }
-    function C(e, t, n) {
+    function b(e, t, n) {
       var r = n.interval === t && n.frequency === e,
         o = e == null || e === 0,
         a = n.frequency == null || n.frequency === 0,
@@ -185,46 +188,38 @@ __d(
         s = o && a && i && l;
       return r || s;
     }
-    function b(e, t, n) {
+    function v(e, t, n) {
       var r = e.findIndex(function (e) {
-        return C(t, n, e);
+        return b(t, n, e);
       });
       return r >= 0 ? r : e.length;
     }
-    function v(e) {
-      return s._(
-        /*BTDS*/ "Select an option to control how often people see your ad based on your objectives. If you choose to set a custom frequency cap, you can manually balance the tradeoffs between how often your ad is seen and how many {=m1} see it.",
-        [
-          s._implicitParam(
-            "=m1",
-            u.jsx(r("GeoBaseText.react"), {
-              color: "value",
-              size: "valueDescription",
-              children: s._(/*BTDS*/ "{=m1}", [
-                s._implicitParam(
-                  "=m1",
-                  u.jsx(r("AHGHelpTrayLink2.react"), {
-                    helpCenterID:
-                      o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
-                    children: s._(/*BTDS*/ "people"),
-                  }),
-                ),
-              ]),
-            }),
-          ),
-        ],
-      );
-    }
-    v.displayName = v.name + " [from " + i.id + "]";
     function S(e) {
+      return s._(/*BTDS*/ "", [
+        s._implicitParam(
+          "=m1",
+          u.jsx(r("GeoBaseText.react"), {
+            color: "value",
+            size: "valueDescription",
+            children: s._(/*BTDS*/ "", [
+              s._implicitParam(
+                "=m1",
+                u.jsx(r("AHGHelpTrayLink2.react"), {
+                  helpCenterID: o("AdsUniqueMetricsID").AdsUniqueMetricsHelpID,
+                  children: s._(/*BTDS*/ ""),
+                }),
+              ),
+            ]),
+          }),
+        ),
+      ]);
+    }
+    S.displayName = S.name + " [from " + i.id + "]";
+    function R(e) {
       return d(e, "interval_days");
     }
-    function R(e) {
-      return d(e, "max_frequency");
-    }
     function L(e) {
-      var t = parseInt(e, 10);
-      return isNaN(t) || !isFinite(t) || String(t) !== e ? null : t;
+      return d(e, "max_frequency");
     }
     function E(e, t) {
       var n = m(t, "interval_days"),
@@ -234,16 +229,16 @@ __d(
       return { bulkFrequencyInterval: a, bulkMaxFrequency: i };
     }
     ((l.computeDefaultFrequencyControlSpecs = p),
-      (l.getFrequencyControlSpecs = _),
-      (l.getRetrievedIndexForFrequencyControl = f),
-      (l.getMinimumDefaultInterval = g),
-      (l.getFrequencyLabel = h),
-      (l.getDefaultStaticOption = y),
-      (l.getStaticOptionIndexFromFrequencyControl = b),
-      (l.getFrequencyTooltipHelpText = v),
-      (l.getUniformFrequencyInterval = S),
-      (l.getUniformMaxFrequency = R),
-      (l.parseRawIntervalDays = L),
+      (l.isVideoPlayFrequencyCapGoal = _),
+      (l.getFrequencyControlSpecs = f),
+      (l.getRetrievedIndexForFrequencyControl = g),
+      (l.getMinimumDefaultInterval = h),
+      (l.getFrequencyLabel = y),
+      (l.getDefaultStaticOption = C),
+      (l.getStaticOptionIndexFromFrequencyControl = v),
+      (l.getFrequencyTooltipHelpText = S),
+      (l.getUniformFrequencyInterval = R),
+      (l.getUniformMaxFrequency = L),
       (l.getBulkFrequencySpecField = E));
   },
   226,

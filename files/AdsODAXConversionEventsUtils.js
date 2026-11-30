@@ -390,28 +390,14 @@ __d(
       var r = L(t, n);
       return e != null && r.includes(e);
     }
-    function k(e, t) {
-      var n;
-      if (
-        t == null ||
-        !o("AdsODAXUtils").shouldShowOutcomeConversionChannelsSection(t)
-      )
-        return e;
-      var r = (n = C.get(t)) != null ? n : [];
-      return e.map(function (e) {
-        return babelHelpers.extends({}, e, {
-          shouldDisable: !r.includes(e.name),
-        });
-      });
+    function k(e) {
+      return e;
     }
     function I(e) {
       var t = h.get(e);
       return t == null
         ? null
-        : s._(
-            /*BTDS*/ "This app event is only available for {objective list} objective.",
-            [s._param("objective list", T(t))],
-          );
+        : s._(/*BTDS*/ "", [s._param("objective list", T(t))]);
     }
     function T(e) {
       return r("intlList")(
@@ -423,68 +409,79 @@ __d(
         r("intlList").CONJUNCTIONS.AND,
       );
     }
-    function D(e, t, n, a, i, l) {
-      (n === void 0 && (n = !1), a === void 0 && (a = !1));
-      var u = S.get(e.conversionCategory),
-        c = e.conversionType,
-        d = t != null && L(t, l).includes(e.conversionCategory);
-      if (u != null && (t == null || !u.includes(t)) && !a && !d)
-        return s._(
-          /*BTDS*/ "This conversion event is only available with {objective list} objective.",
-          [s._param("objective list", T(u))],
-        );
+    function D(e) {
+      var t = e != null ? S.get(e) : null;
+      return t == null
+        ? null
+        : s._(/*BTDS*/ "", [s._param("objective list", T(t))]);
+    }
+    function x(e, t, n, a, i, l, u, c) {
+      (n === void 0 && (n = !1),
+        a === void 0 && (a = !1),
+        u === void 0 && (u = !1),
+        c === void 0 && (c = !1));
+      var d = S.get(e.conversionCategory),
+        m = e.conversionType,
+        p = t != null && L(t, l).includes(e.conversionCategory);
+      if (d != null && (t == null || !d.includes(t)) && !a && !p)
+        return D(e.conversionCategory);
       if (
         n &&
         o("AdsOffsiteCLOUtil").disabledConversionEvents.includes(e.eventName) &&
         o("AdsOffsiteCLOUtil").canSeeOffsiteCLODisabledConversionEventsMessage()
       )
         return o("AdsOffsiteCLOUtil").canSeeOffsiteCLO()
-          ? s._(
-              /*BTDS*/ "This event is not yet available with Maximize Number of Qualified Leads performance goal.",
-            )
-          : s._(
-              /*BTDS*/ "This event is not yet available with Find quality leads.",
-            );
+          ? s._(/*BTDS*/ "")
+          : s._(/*BTDS*/ "");
       if (n && i != null && o("AdsOffsiteCLOUtil").canSeeOffsiteCLO()) {
-        var m = i.find(function (t) {
+        if (
+          u &&
+          m ===
+            r("SignalsWebsiteOptimizableConversionBaseTypeEnum")
+              .CUSTOM_CONVERSION
+        )
+          return s._(/*BTDS*/ "");
+        var _ = i.find(function (t) {
           return t.pixel_id === e.pixelID && t.event_name === e.eventName;
         });
-        if (m == null || m.event_cvr === 0)
-          return s._(
-            /*BTDS*/ "This event isn\u2019t available because we haven\u2019t received enough conversion events that happen after a Lead in the last 28 days. If you track lead outcomes in your CRM, connect your CRM via Conversions API in Events Manager.",
-          );
+        if (_ == null || _.event_cvr === 0)
+          return u &&
+            c &&
+            m !==
+              r("SignalsWebsiteOptimizableConversionBaseTypeEnum")
+                .CUSTOM_CONVERSION
+            ? s._(/*BTDS*/ "")
+            : s._(/*BTDS*/ "");
       } else if (n)
-        return c ===
+        return m ===
           r("SignalsWebsiteOptimizableConversionBaseTypeEnum").FUNNEL_PAIR
-          ? s._(
-              /*BTDS*/ "This funnel is only available with maximize number of conversions and standard attribution.",
-            )
-          : s._(
-              /*BTDS*/ "You can't use this conversion event with your selected performance goal.",
-            );
+          ? s._(/*BTDS*/ "")
+          : s._(/*BTDS*/ "");
       return null;
     }
-    function x(e, t, n, a, i, l) {
+    function $(e, t, n, a, i, l, s, u) {
       if (
         (n === void 0 && (n = !1),
         a === void 0 && (a = !1),
+        s === void 0 && (s = !1),
+        u === void 0 && (u = !1),
         t == null ||
           !o("AdsODAXUtils").shouldShowOutcomeConversionChannelsSection(t) ||
           e.conversionCategory == null)
       )
         return null;
-      var s = D(e, t, n, a, i, l);
-      return s == null
+      var c = x(e, t, n, a, i, l, s, u);
+      return c == null
         ? null
         : g.jsx(r("GeoBaseText.react"), {
             color: "value",
             display: "block",
             size: "accent",
             xstyle: r("geoMargin").bottom8,
-            children: s,
+            children: c,
           });
     }
-    ((x.displayName = x.name + " [from " + i.id + "]"),
+    (($.displayName = $.name + " [from " + i.id + "]"),
       (l.APP_EVENT_TO_OUTCOMES_MAP = h),
       (l.APP_EVENT_TO_DEFAULT_OUTCOME_MAP = y),
       (l.OUTCOME_TO_APP_EVENTS_MAP = C),
@@ -496,7 +493,8 @@ __d(
       (l.isConversionCompatibleWithObjective = E),
       (l.getSupportedAppEvent = k),
       (l.getOutcomeAppEventAvailbilityContent = I),
-      (l.getOutcomeAvailabilityContent = x));
+      (l.getConversionEventObjectiveAvailabilityMessage = D),
+      (l.getOutcomeAvailabilityContent = $));
   },
   226,
 );

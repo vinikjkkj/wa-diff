@@ -43,7 +43,7 @@ __d(
         },
         getSupportedOptimizationGoals: function () {
           return [r("AdsAPIOptimizationGoals").THRUPLAY].concat(
-            r("isSixSecondVideoViewsEnabledForAccount")()
+            r("isSixSecondVideoViewsEnabledForAccount")(!0)
               ? [r("AdsAPIOptimizationGoals").SIX_SECOND_VIDEO_VIEWS]
               : [],
             [r("AdsAPIOptimizationGoals").TWO_SECOND_CONTINUOUS_VIDEO_VIEWS],
@@ -53,16 +53,17 @@ __d(
           return r("AdsAPIOptimizationGoals").THRUPLAY;
         },
         getOptimizationGoalWarning: function (t, n, o, a, l, u, c) {
-          return Object.prototype.hasOwnProperty.call(
-            r("AdsCampaignVideoBuyingValidatorConfig"),
-            t,
-          )
-            ? s.jsx(r("CometPlaceholder.react"), {
+          return t == null ||
+            !Object.prototype.hasOwnProperty.call(
+              r("AdsCampaignVideoBuyingValidatorConfig"),
+              t,
+            )
+            ? null
+            : s.jsx(r("CometPlaceholder.react"), {
                 fallback: s.jsx(r("AdsSpinner.react"), {}),
                 name: i.id,
                 children: s.jsx(d, { errorsByPath: a }, "video_buying_error"),
-              })
-            : null;
+              });
         },
       }),
       p = m;

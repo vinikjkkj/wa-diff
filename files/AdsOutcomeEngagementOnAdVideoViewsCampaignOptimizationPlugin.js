@@ -37,7 +37,7 @@ __d(
               ).getOnYourAdSupportedOptimizationGoals(e);
             }
             return [r("AdsAPIOptimizationGoals").THRUPLAY].concat(
-              r("isSixSecondVideoViewsEnabledForAccount")()
+              r("isSixSecondVideoViewsEnabledForAccount")(!0)
                 ? [r("AdsAPIOptimizationGoals").SIX_SECOND_VIDEO_VIEWS]
                 : [],
               [r("AdsAPIOptimizationGoals").TWO_SECOND_CONTINUOUS_VIDEO_VIEWS],

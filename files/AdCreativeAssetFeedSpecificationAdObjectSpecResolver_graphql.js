@@ -1451,6 +1451,32 @@ __d(
             alias: null,
             args: null,
             concreteType:
+              "XFBAdCreativeAssetFeedInstantBookConfigurationSpecification",
+            kind: "LinkedField",
+            name: "instant_book_configuration",
+            plural: !1,
+            selections: [
+              {
+                alias: null,
+                args: null,
+                kind: "ScalarField",
+                name: "booking_url",
+                storageKey: null,
+              },
+              {
+                alias: null,
+                args: null,
+                kind: "ScalarField",
+                name: "is_enabled",
+                storageKey: null,
+              },
+            ],
+            storageKey: null,
+          },
+          {
+            alias: null,
+            args: null,
+            concreteType:
               "XFBAdCreativeAssetFeedLeadGenConfigurationSpecification",
             kind: "LinkedField",
             name: "lead_gen_configuration",
@@ -1501,6 +1527,25 @@ __d(
                 args: null,
                 kind: "ScalarField",
                 name: "is_lead_capture_ai_agent_enabled",
+                storageKey: null,
+              },
+            ],
+            storageKey: null,
+          },
+          {
+            alias: null,
+            args: null,
+            concreteType:
+              "XFBAdCreativeAssetFeedF2MDWebsiteEntryPointSpecification",
+            kind: "LinkedField",
+            name: "f2_md_website_entry_point",
+            plural: !1,
+            selections: [
+              {
+                alias: null,
+                args: null,
+                kind: "ScalarField",
+                name: "is_l1_entry_point_enabled",
                 storageKey: null,
               },
             ],
@@ -1930,6 +1975,13 @@ __d(
                 args: null,
                 kind: "ScalarField",
                 name: "manual_coupon_codes",
+                storageKey: null,
+              },
+              {
+                alias: null,
+                args: null,
+                kind: "ScalarField",
+                name: "manual_codeless_offer_ids",
                 storageKey: null,
               },
               {

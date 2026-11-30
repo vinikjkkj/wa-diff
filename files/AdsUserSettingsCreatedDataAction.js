@@ -30,6 +30,13 @@ __d(
         return [];
       },
       "USER_SETTINGS.CREATED",
+      void 0,
+      void 0,
+      function (e) {
+        return function (n, r) {
+          e(n, r);
+        };
+      },
     );
     a.exports = e;
   },

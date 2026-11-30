@@ -11,7 +11,7 @@ __d(
       var i = typeof t;
       switch (i) {
         case "number":
-          return isNaN(t) ? !1 : t === n;
+          return isNaN(Number(t)) ? !1 : t === n;
         case "boolean":
         case "string":
           return t === n;

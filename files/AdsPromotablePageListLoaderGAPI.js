@@ -7,18 +7,16 @@ __d(
     "AdsGraphAPI",
     "AdsManager2026H2ExperimentUtils",
     "AdsPageFields",
-    "justknobx",
     "performanceAbsoluteNow",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s = r("justknobx")._("2183"),
-      u = null;
-    function c() {
-      return u;
+      s = null;
+    function u() {
+      return s;
     }
-    function d(e) {
+    function c(e) {
       var t = [];
       return e == null
         ? null
@@ -46,21 +44,20 @@ __d(
             ),
           t);
     }
-    function m(t, n) {
-      var a,
-        l = (e || (e = r("performanceAbsoluteNow")))(),
-        c = o("AdsGraphAPI")
+    function d(t) {
+      var n,
+        a = (e || (e = r("performanceAbsoluteNow")))(),
+        l = o("AdsGraphAPI")
           .get(i.id)
           .me()
           .edge("facebook_pages")
           .get({
-            fields:
-              n != null ? n : o("AdsPageFields").getPromotablePageTypeFields(),
+            fields: o("AdsPageFields").getPromotablePageTypeFields(),
             is_promotable: !0,
             filtering:
-              (a = d(t)) == null
+              (n = c(t)) == null
                 ? void 0
-                : a.map(function (e) {
+                : n.map(function (e) {
                     return e.toAPI();
                   }),
             limit: o(
@@ -72,21 +69,19 @@ __d(
           .then(function (t) {
             return {
               response: t,
-              duration: (e || (e = r("performanceAbsoluteNow")))() - l,
+              duration: (e || (e = r("performanceAbsoluteNow")))() - a,
             };
           });
-      return c.then(
+      return l.then(
         function (e) {
-          return ((u = null), e.response);
+          return ((s = null), e.response);
         },
-        s
-          ? function (e) {
-              throw ((u = e), e);
-            }
-          : void 0,
+        function (e) {
+          throw ((s = e), e);
+        },
       );
     }
-    ((l.getPagesGAPIError = c), (l.loadPages = m));
+    ((l.getPagesGAPIError = u), (l.loadPages = d));
   },
   98,
 );

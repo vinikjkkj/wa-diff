@@ -1,28 +1,30 @@
 __d(
   "AdsHelpTrayOpenGuidedFixRestrictionInfoReducerPlugin",
-  ["AdsHelpTrayNavigationHelper", "CSS"],
+  ["AdsHelpTrayNavigationHelper", "CSS", "ExecutionEnvironment"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = {
-        reduce: function (t, n) {
-          var e = t.navigationStack,
-            r = n.data.violationType,
-            a = o("AdsHelpTrayNavigationHelper").getCurrentNavigationState(t);
+    var e,
+      s = {
+        reduce: function (n, a) {
+          var t = n.navigationStack,
+            i = a.data.violationType,
+            l = o("AdsHelpTrayNavigationHelper").getCurrentNavigationState(n);
           return (
-            (a.contentType !== "GUIDED_FIX_RESTRICTION_INFO" ||
-              a.violationType !== r) &&
-              (e = o("AdsHelpTrayNavigationHelper").concatToNavigationStack(e, {
+            (l.contentType !== "GUIDED_FIX_RESTRICTION_INFO" ||
+              l.violationType !== i) &&
+              (t = o("AdsHelpTrayNavigationHelper").concatToNavigationStack(t, {
                 contentType: "GUIDED_FIX_RESTRICTION_INFO",
-                violationType: r,
+                violationType: i,
               })),
-            document.body &&
+            (e || (e = r("ExecutionEnvironment"))).canUseDOM &&
+              document.body &&
               o("CSS").conditionClass(document.body, "has-helptray", !0),
-            babelHelpers.extends({}, t, { isTrayOpen: !0, navigationStack: e })
+            babelHelpers.extends({}, n, { isTrayOpen: !0, navigationStack: t })
           );
         },
       },
-      s = e;
-    l.default = s;
+      u = s;
+    l.default = u;
   },
   98,
 );

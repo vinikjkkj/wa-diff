@@ -11,6 +11,7 @@ __d(
     "AdsPerfInteractionAddSpansUtil",
     "AdsPerfInteractionConstants",
     "AdsPerfInteractionLogDataUtil",
+    "AdsPerfInteractionSLITimeoutReclassification",
     "AdsPerfInteractionUtil",
     "AdsPerfInteractionVCHolder",
     "AdsWebLoomGlobalLogger",
@@ -45,7 +46,28 @@ __d(
         .toLowerCase();
     }
     var d = r("flipObject")(r("AdsManagerInteractionQuickLogModule"));
-    function m(e) {
+    function m(e, t) {
+      var n,
+        r = (n = e.overrideComponent) != null ? n : {};
+      return t != null && r[t] != null ? r[t] : e.component;
+    }
+    function p(e, t) {
+      var n = e === "am.edit_ads.load_preview" && r("qex")._("972") === !0,
+        a = t.shouldMergeParallelInteractions,
+        i = t.shouldMergeParallelInteractionsForVC,
+        l = n ? !0 : a,
+        s = n
+          ? !0
+          : i != null
+            ? i
+            : o("AdsPerfInteractionUtil").shouldApplyNewParallelMergeForVC(e);
+      return {
+        previewParallelMerge: n,
+        shouldMergeParallelInteractions: l,
+        shouldMergeParallelInteractionsForVC: s,
+      };
+    }
+    function _(e) {
       var t = r("InteractionTracingMetrics").get(e);
       if ((t == null ? void 0 : t.wasCanceled) === !0)
         try {
@@ -56,7 +78,7 @@ __d(
             r("InteractionTracingMetrics").addMetadata(e, "next_route", n);
         } catch (e) {}
     }
-    function p(e, t, n, a) {
+    function f(e, t, n, a) {
       var i = e.get(t),
         l = i == null ? void 0 : i.interactionID;
       if (
@@ -101,7 +123,7 @@ __d(
         }
       });
     }
-    var _ = (function () {
+    var g = (function () {
         function t() {
           var e = this;
           ((this.$1 = new Map()),
@@ -211,6 +233,32 @@ __d(
                   e.$5.delete(r));
               }));
           }),
+          (a.markRouteExitForSLI = function () {
+            var e = (u || (u = r("performanceNow")))();
+            this.$3.forEach(function (t) {
+              var n = t.interactionConfig,
+                a = t.interactionID;
+              if (
+                o(
+                  "AdsPerfInteractionSLITimeoutReclassification",
+                ).hasSLITimeoutReclassification(
+                  n.sliTimeoutReclassification,
+                  "route_exit_before_vc",
+                )
+              ) {
+                var i = r("InteractionTracingMetrics").get(a);
+                i != null &&
+                  !i.hasVcReport &&
+                  r("InteractionTracingMetrics").addFirstMarkerPoint(
+                    a,
+                    o("AdsPerfInteractionSLITimeoutReclassification")
+                      .ROUTE_EXIT_POINT,
+                    "AppTiming",
+                    e,
+                  );
+              }
+            });
+          }),
           (a.getActiveInteractionTraceAPI = function (t) {
             return this.$4.get(t);
           }),
@@ -230,6 +278,14 @@ __d(
             var e;
             return (e = this.$2.get(t)) == null ? void 0 : e.interactionConfig;
           }),
+          (a.isOtherInteractionOngoing = function (t, n) {
+            var e = this.$2.get(t);
+            return (
+              e != null &&
+              e.interaction !== n &&
+              o("AdsPerfInteractionUtil").isInteractionOngoing(e.interactionID)
+            );
+          }),
           (a.getAllActiveInteractions = function () {
             return this.$2;
           }),
@@ -244,6 +300,10 @@ __d(
           (a.incrementUserInteractionCount = function (t) {
             var e = this.$2.get(t);
             return e == null ? null : ++e.userInteractionCount;
+          }),
+          (a.markInteractionAsShown = function (t) {
+            var e = this.$3.get(t);
+            e != null && (e.hasBeenShown = !0);
           }),
           (a.interactionConfig = function (t) {
             return r("getAdsPerfInteractionConfigForInteraction")(t);
@@ -269,22 +329,116 @@ __d(
                 ? o("NavigationTracing").traceInitialLoad(t, n)
                 : r("InteractionTracing").startInteraction(t, n);
           }),
+          (a.$13 = function (t, n, a, i, l, s, u) {
+            if (t.wwwEvent != null) {
+              var e,
+                c = t.wwwEvent;
+              o(
+                "AdsPerfInteractionLogDataUtil",
+              ).annotateHTInteractionBaseDataInWwwQPL(c, n, a, this.$6, {
+                start_callsite: i,
+                interactionId: l,
+                tracePolicy: this.$6,
+                interaction_index: this.$8,
+              });
+              var d = o("AdsMgmtQPLLogger").getMarkerStart(
+                  c,
+                  o("AdsMgmtQPLLogger").DEFAULT_INSTANCE_KEY,
+                ),
+                m = r("InteractionTracingMetrics").get(l),
+                p = m == null ? void 0 : m.vcTracker,
+                _ =
+                  p == null ||
+                  (e = p.markerPoints.get("visuallyComplete")) == null
+                    ? void 0
+                    : e.timestamp,
+                f =
+                  _ != null
+                    ? o("AdsPerfInteractionConstants").WWW_QPL_END_ACTION[u]
+                    : 4158,
+                g =
+                  _ != null && d != null
+                    ? d + (_ / 1e3) * o("DateConsts").MS_PER_SEC
+                    : void 0;
+              o("AdsMgmtQPLLogger").markerEnd(c, f, g);
+            }
+            (n === "am.management.page_load" ||
+              n === "am.syd.route_initial_load") &&
+              (o(
+                "AdsPerfInteractionLogDataUtil",
+              ).annotateHTInteractionBaseDataInWwwQPL(
+                r("qpl")._(41484289, "3972"),
+                n,
+                a,
+                s,
+                {
+                  mismatched_preloaders:
+                    o("preloadedGraphAPI").getMismatchedPreloaders(),
+                },
+              ),
+              o("AdsMgmtQPLLogger").endStartupCompleteWithServer(
+                o("AdsPerfInteractionConstants").WWW_QPL_END_ACTION[u],
+              ));
+          }),
+          (a.$14 = function (t, n, a, i) {
+            var e = this;
+            if (t) {
+              this.$4.set(n, t);
+              var l = null;
+              ((l = r("XControllerInteractionRecorder").start()),
+                t == null ||
+                  t.onComplete(function () {
+                    var t;
+                    ((t = l) == null || t.stop(n),
+                      e.$4.delete(n),
+                      e.$5.delete(n));
+                    var s = r("InteractionTracingMetrics").get(n);
+                    if (i) {
+                      var u;
+                      ((u = o(
+                        "AdsPerfInteractionAddSpansUtil",
+                      )).addServerDataToTrace(n),
+                        u.addPreloaderEventsToTrace(n),
+                        u.addTotalSizesDownloadedDuringLoad(n),
+                        u.addBootloaderPayloadHTMLBytesToTrace(n));
+                    }
+                    if (s && !s.wasCanceled && s.tracePolicy == null) {
+                      var c, d;
+                      r("FBLogger")("ads").warn(
+                        "Interaction %s trace policy was never set in AdsPerfInteractionsController.js (loomRefId=%s) (traceId=%s)",
+                        a,
+                        (c =
+                          (d = s.annotations.string) == null
+                            ? void 0
+                            : d.loomRefId) != null
+                          ? c
+                          : "[none]",
+                        s.traceId,
+                      );
+                    }
+                  }),
+                t == null ||
+                  t.onBeforeLog(function (e) {
+                    _(e.traceId);
+                  }));
+            }
+          }),
           (a.startInteraction = function (n, a, i) {
             var t,
               l,
               s,
               c,
               _,
-              f,
               g,
-              h = this,
+              h,
               y,
-              C,
-              b;
+              C = this,
+              b,
+              v;
             (t = this.$7.get(n)) == null ||
               t.emit("before_start", { interaction: n });
-            var v = this.interactionConfig(n);
-            if (v == null)
+            var S = this.interactionConfig(n);
+            if (S == null)
               return (
                 r("FBLogger")("ads_logging").mustfix(
                   "No interaction config was found for the interaction named `%s`. Add a config for this interaction to `getAdsPerfInteractionConfigForInteraction`.",
@@ -292,281 +446,194 @@ __d(
                 ),
                 ""
               );
-            var S =
-                n === "am.edit_ads.load_preview" && r("qex")._("972") === !0,
-              R = v.crashResilient,
-              L = v.interactionClass,
-              E = v.qplEvent,
-              k = v.shouldMergeParallelInteractions,
-              I = v.shouldMergeParallelInteractionsForVC,
-              T = v.traceType,
-              D = S ? !0 : k,
-              x = S
-                ? !0
-                : I != null
-                  ? I
-                  : o(
-                      "AdsPerfInteractionUtil",
-                    ).shouldApplyNewParallelMergeForVC(n),
-              $ = v.isNavigation,
-              P = (l = v.overrideComponent) != null ? l : {},
+            var R = S.crashResilient,
+              L = S.interactionClass,
+              E = S.qplEvent,
+              k = S.traceType,
+              I = p(n, S),
+              T = I.previewParallelMerge,
+              D = I.shouldMergeParallelInteractions,
+              x = I.shouldMergeParallelInteractionsForVC,
+              $ = S.isNavigation,
+              P = m(S, i == null ? void 0 : i.overrideTrackingSurface),
               N =
-                (i == null ? void 0 : i.overrideTrackingSurface) != null &&
-                P[i == null ? void 0 : i.overrideTrackingSurface] != null
-                  ? P[i == null ? void 0 : i.overrideTrackingSurface]
-                  : v.component,
-              M =
-                (s = (c = i == null ? void 0 : i.traceType) != null ? c : T) !=
+                (l = (s = i == null ? void 0 : i.traceType) != null ? s : k) !=
                 null
-                  ? s
+                  ? l
                   : "INTERACTION",
-              w = M === "INITIAL_LOAD",
-              A = w
+              M = N === "INITIAL_LOAD",
+              w = M
                 ? 0
-                : (_ = i == null ? void 0 : i.startTime) != null
-                  ? _
+                : (c = i == null ? void 0 : i.startTime) != null
+                  ? c
                   : (u || (u = r("performanceNow")))(),
-              F =
-                (f = i == null ? void 0 : i.tracePolicy) != null ? f : this.$6;
-            w && F !== "default" && ($ = !1);
-            var O =
+              A =
+                (_ = i == null ? void 0 : i.tracePolicy) != null ? _ : this.$6;
+            M && A !== "default" && ($ = !1);
+            var F =
                 (g = i == null ? void 0 : i.isVeryLongInteraction) != null && g
                   ? o("AdsPerfInteractionConstants")
                       .ADS_VERY_LONG_INTERACTION_TRACING_CONFIG
                   : o("AdsPerfInteractionConstants").ADS_DEFAULT_TRACING_CONFIG,
-              B = v.isUserFlow === !0,
-              W = {
+              O = S.isUserFlow === !0,
+              B = {
                 interactionClass: L,
-                startTime: A,
-                tracePolicy: $ === !0 ? null : F,
-                traceType: M,
+                startTime: w,
+                tracePolicy: $ === !0 ? null : A,
+                traceType: N,
                 qplEvent: E,
-                cfg: babelHelpers.extends({}, O, {
+                cfg: babelHelpers.extends({}, F, {
                   crashResilient: R,
-                  qplMarkerType: B ? 2 : 1,
+                  qplMarkerType: O ? 2 : 1,
                   qplEnableE2ETracing: !0,
                 }),
                 debugName: d[(e || (e = o("QPLEvent"))).getMarkerId(E)],
               },
-              q = this.$2.get(N),
-              U = q == null ? void 0 : q.interactionID,
-              V =
-                D === !0 && (!S || (q == null ? void 0 : q.interaction) === n);
+              W = this.$2.get(P),
+              q = W == null ? void 0 : W.interactionID,
+              U =
+                D === !0 &&
+                (!T || (W == null ? void 0 : W.interaction) === n) &&
+                ((W == null ? void 0 : W.interaction) !== "am.table.scroll" ||
+                  n === "am.table.scroll") &&
+                !(
+                  n === "am.table.scroll" &&
+                  (W == null ? void 0 : W.interaction) === "am.table.scroll" &&
+                  q != null &&
+                  ((h = r("InteractionTracingMetrics").get(q)) == null
+                    ? void 0
+                    : h.completed) != null
+                );
             if (
-              U != null &&
-              V &&
-              !o("AdsPerfInteractionUtil").shouldStartNewInteraction(n, U, x)
+              q != null &&
+              U &&
+              !o("AdsPerfInteractionUtil").shouldStartNewInteraction(n, q, x)
             )
               return (
-                o("AdsPerfInteractionUtil").setAndLogParallelInteraction(U, n),
-                U
+                o("AdsPerfInteractionUtil").setAndLogParallelInteraction(q, n),
+                q
               );
-            o("AdsPerfInteractionUtil").resetParallelInteractionCount(U);
-            var H = this.getAllOngoingInteraction();
-            p(H, N, n, V);
-            var G = null;
-            function z(e) {
-              G = e;
+            (r("gkx")("24547") &&
+              (B.VCConfigOverride = babelHelpers.extends(
+                {},
+                B.VCConfigOverride,
+                { log_contentful_paint_in_ht_root: !0 },
+              )),
+              o("AdsPerfInteractionUtil").resetParallelInteractionCount(q));
+            var V = this.getAllOngoingInteraction();
+            f(V, P, n, U);
+            var H = null;
+            function G(e) {
+              H = e;
             }
-            var j = this.createInteraction(W, z, M);
-            if (G) {
-              var K, Q;
-              this.$4.set(j, G);
-              var X = null;
-              ((X = r("XControllerInteractionRecorder").start()),
-                (K = G) == null ||
-                  K.onComplete(function () {
-                    var e;
-                    ((e = X) == null || e.stop(j),
-                      h.$4.delete(j),
-                      h.$5.delete(j));
-                    var t = r("InteractionTracingMetrics").get(j);
-                    if (w) {
-                      var a;
-                      ((a = o(
-                        "AdsPerfInteractionAddSpansUtil",
-                      )).addServerDataToTrace(j),
-                        a.addPreloaderEventsToTrace(j),
-                        a.addTotalSizesDownloadedDuringLoad(j),
-                        a.addBootloaderPayloadHTMLBytesToTrace(j),
-                        (n === "am.route.initial_load" ||
-                          n === "am.syd.route_initial_load") &&
-                          r("qex")._("985") === !0 &&
-                          o(
-                            "AdsPerfInteractionAddSpansUtil",
-                          ).addJSResourceCacheOutcomesToTrace(j));
-                    }
-                    if (t && !t.wasCanceled && t.tracePolicy == null) {
-                      var i, l;
-                      r("FBLogger")("ads").warn(
-                        "Interaction %s trace policy was never set in AdsPerfInteractionsController.js (loomRefId=%s) (traceId=%s)",
-                        n,
-                        (i =
-                          (l = t.annotations.string) == null
-                            ? void 0
-                            : l.loomRefId) != null
-                          ? i
-                          : "[none]",
-                        t.traceId,
-                      );
-                    }
-                  }),
-                (Q = G) == null ||
-                  Q.onBeforeLog(function (e) {
-                    m(e.traceId);
-                  }));
-            }
-            ($ === !0 &&
-              W.tracePolicy == null &&
-              this.$5.set(j, { interaction: n, callsite: a }),
-              this.$12(W.debugName),
+            var z = this.createInteraction(B, G, N);
+            this.$14(H, z, n, M);
+            var j = S.sliTimeoutReclassification;
+            (j != null &&
+              H != null &&
+              o(
+                "AdsPerfInteractionSLITimeoutReclassification",
+              ).attachSLITimeoutReclassification(H, j),
+              $ === !0 &&
+                B.tracePolicy == null &&
+                this.$5.set(z, { interaction: n, callsite: a }),
+              this.$12(B.debugName),
               a != null &&
                 r("InteractionTracingMetrics").addMetadata(
-                  j,
+                  z,
                   "start_callsite",
                   a,
                 ),
               D === !0 &&
-                o("AdsPerfInteractionUtil").setAndLogParallelInteraction(j, n));
-            var Y = this.$1.get(N);
-            if (Y == null) {
-              var J;
-              (J = this.$3.get(N)) == null ||
-                (J = J.interactionTracingAPI) == null ||
-                J.cancelTrace(
+                o("AdsPerfInteractionUtil").setAndLogParallelInteraction(z, n));
+            var K = this.$1.get(P);
+            if (K == null) {
+              var Q;
+              (Q = this.$3.get(P)) == null ||
+                (Q = Q.interactionTracingAPI) == null ||
+                Q.cancelTrace(
                   "aborted:New Interaction Before Mount HT root",
                   !0,
                 );
             }
-            var Z = o(
+            var X = o(
               "AdsPerfInteractionUtil",
             ).getFlowInstanceIDFromInteraction(n, ++this.$8);
-            Z == null &&
+            X == null &&
               r("FBLogger")("ads").warn(
                 "Hero Tracing: Interaction %s failed to catch flow instance ID. Interaction ID: %s, interaction index: %s",
                 n,
-                j,
+                z,
                 this.$8,
               );
-            var ee = {
+            var Y = {
               interaction: n,
-              interactionID: j,
-              interactionConfig: v,
-              flowInstanceID: Z,
-              interactionTracingAPI: G,
+              interactionID: z,
+              interactionConfig: S,
+              flowInstanceID: X,
+              hasBeenShown: !1,
+              interactionTracingAPI: H,
               userInteractionCount: 0,
             };
             return (
-              this.$2.set(N, ee),
-              this.$3.set(N, ee),
+              this.$2.set(P, Y),
+              this.$3.set(P, Y),
               o("AdsPerfInteractionLogDataUtil").addHeroTracingStartMetadata(
-                j,
-                F,
+                z,
+                A,
                 this.$8,
-                B,
+                O,
               ),
-              (y = G) == null ||
+              (y = H) == null ||
                 y.onCompleteSync(function () {
                   var e;
-                  (o("AdsPerfInteractionUtil").setRevisitInInteraction(n, h.$6),
+                  (o("AdsPerfInteractionUtil").setRevisitInInteraction(n, C.$6),
                     o(
                       "AdsPerfInteractionLogDataUtil",
-                    ).addHeroTracingBaseMetadata(n, N, j, h.$6),
-                    (e = h.$7.get(n)) == null ||
+                    ).addHeroTracingBaseMetadata(n, P, z, C.$6),
+                    (e = C.$7.get(n)) == null ||
                       e.emit("end", {
                         interaction: n,
-                        interactionID: j,
-                        interactionComponent: N,
+                        interactionID: z,
+                        interactionComponent: P,
                       }));
                 }),
-              (C = G) == null ||
-                C.onLog(function (e, t) {
-                  var i, l;
-                  if (
-                    (E ===
-                      ((i = h.$3.get(N)) == null
-                        ? void 0
-                        : i.interactionConfig.qplEvent) && h.$3.delete(N),
-                    v.wwwEvent != null)
-                  ) {
-                    var s,
-                      u = v.wwwEvent;
-                    o(
-                      "AdsPerfInteractionLogDataUtil",
-                    ).annotateHTInteractionBaseDataInWwwQPL(u, n, N, h.$6, {
-                      start_callsite: a,
-                      interactionId: j,
-                      tracePolicy: h.$6,
-                      interaction_index: h.$8,
-                    });
-                    var c = o("AdsMgmtQPLLogger").getMarkerStart(
-                        u,
-                        o("AdsMgmtQPLLogger").DEFAULT_INSTANCE_KEY,
-                      ),
-                      d = r("InteractionTracingMetrics").get(j),
-                      m = d == null ? void 0 : d.vcTracker,
-                      p =
-                        m == null ||
-                        (s = m.markerPoints.get("visuallyComplete")) == null
-                          ? void 0
-                          : s.timestamp,
-                      _ =
-                        p != null
-                          ? o("AdsPerfInteractionConstants").WWW_QPL_END_ACTION[
-                              t
-                            ]
-                          : 4158,
-                      f =
-                        p != null && c != null
-                          ? c + (p / 1e3) * o("DateConsts").MS_PER_SEC
-                          : void 0;
-                    o("AdsMgmtQPLLogger").markerEnd(u, _, f);
-                  }
-                  ((n === "am.management.page_load" ||
-                    n === "am.syd.route_initial_load") &&
-                    (o(
-                      "AdsPerfInteractionLogDataUtil",
-                    ).annotateHTInteractionBaseDataInWwwQPL(
-                      r("qpl")._(41484289, "3972"),
-                      n,
-                      N,
-                      F,
-                      {
-                        mismatched_preloaders:
-                          o("preloadedGraphAPI").getMismatchedPreloaders(),
-                      },
-                    ),
-                    o("AdsMgmtQPLLogger").endStartupCompleteWithServer(
-                      o("AdsPerfInteractionConstants").WWW_QPL_END_ACTION[t],
-                    )),
-                    (l = h.$7.get(n)) == null ||
-                      l.emit("log", {
+              (b = H) == null ||
+                b.onLog(function (e, t) {
+                  var r, o;
+                  (E ===
+                    ((r = C.$3.get(P)) == null
+                      ? void 0
+                      : r.interactionConfig.qplEvent) && C.$3.delete(P),
+                    C.$13(S, n, P, a, z, A, t),
+                    (o = C.$7.get(n)) == null ||
+                      o.emit("log", {
                         interaction: n,
-                        interactionID: j,
-                        interactionComponent: N,
+                        interactionID: z,
+                        interactionComponent: P,
                         traceStatus: t,
                       }));
                 }),
-              Y != null && G != null && Y(G, v),
+              K != null && H != null && K(H, S),
               $ !== !0 &&
                 o("AdsInteractionTriggerEmitter").startRealInteraction({
                   interaction: n,
-                  interactionID: j,
-                  tracePolicy: F,
+                  interactionID: z,
+                  tracePolicy: A,
                   callsite: a,
                   triggerContext: i == null ? void 0 : i.triggerContext,
                 }),
-              (b = this.$7.get(n)) == null ||
-                b.emit("start", {
+              (v = this.$7.get(n)) == null ||
+                v.emit("start", {
                   interaction: n,
-                  interactionID: j,
-                  interactionComponent: N,
+                  interactionID: z,
+                  interactionComponent: P,
                 }),
-              v.wwwEvent != null &&
-                o("AdsMgmtQPLLogger").markerStart(v.wwwEvent),
-              this.$9.has(N) &&
-                this.annotateAndCancel(N, "aborted:Virtualized"),
-              j
+              S.wwwEvent != null &&
+                o("AdsMgmtQPLLogger").markerStart(S.wwwEvent),
+              this.$9.has(P) &&
+                this.annotateAndCancel(P, "aborted:Virtualized"),
+              z
             );
           }),
           (a.startVCHolder = function (t, n, r) {
@@ -577,7 +644,7 @@ __d(
             var e = this.getActiveInteraction(t);
             e != null && o("AdsPerfInteractionVCHolder").endVCHolder(e, n, r);
           }),
-          (a.$13 = function (t) {
+          (a.$15 = function (t) {
             var e = this.$7.get(t);
             return (
               e || ((e = new (r("EventEmitter"))()), this.$7.set(t, e)),
@@ -585,7 +652,7 @@ __d(
             );
           }),
           (a.addEventListener = function (t, n, r) {
-            return this.$13(t).addListener(n, r);
+            return this.$15(t).addListener(n, r);
           }),
           (a.registerListener = function (t, n) {
             if (!this.$1.has(t)) this.$1.set(t, n);
@@ -673,7 +740,7 @@ __d(
                 (i = a.interactionTracingAPI) == null ||
                   i.cancelTrace("aborted:Cancel with api error", !0);
                 var l = a.interaction;
-                this.$13(l).emit("end", {
+                this.$15(l).emit("end", {
                   interaction: l,
                   interactionID: e,
                   interactionComponent: t,
@@ -691,7 +758,7 @@ __d(
                 var a;
                 (a = o.interactionTracingAPI) == null || a.cancelTrace(n, !0);
                 var i = o.interaction;
-                this.$13(i).emit("end", {
+                this.$15(i).emit("end", {
                   interaction: i,
                   interactionID: e,
                   interactionComponent: t,
@@ -711,7 +778,7 @@ __d(
                 var a;
                 (a = r.interactionTracingAPI) == null || a.forceCompleteTrace();
                 var i = r.interaction;
-                this.$13(i).emit("end", {
+                this.$15(i).emit("end", {
                   interaction: i,
                   interactionID: e,
                   interactionComponent: t,
@@ -770,8 +837,8 @@ __d(
           t
         );
       })(),
-      f = new _();
-    l.default = f;
+      h = new g();
+    l.default = h;
   },
   98,
 );

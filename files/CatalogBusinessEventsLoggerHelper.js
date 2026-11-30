@@ -22,7 +22,16 @@ __d(
       u,
       c = "product_catalogs",
       d = new (r("CacheStorage"))("sessionstorage", c),
-      m = (function () {
+      m = ["/commerce", "/products"];
+    function p() {
+      var t = (e || (e = r("URI"))).getRequestURI(!1).getPath();
+      return m.some(function (e) {
+        return t.startsWith(e);
+      })
+        ? String(515496645328243)
+        : o("WebApiApplication").getClientID();
+    }
+    var _ = (function () {
         function t() {
           this.registerErrorListener();
         }
@@ -30,16 +39,16 @@ __d(
         return (
           (n.registerErrorListener = function () {
             var t = this;
-            (e || (e = r("ErrorPubSub"))).addListener(function (e) {
-              var n = e.type;
-              if (!(n && n !== "mustfix")) {
-                var a = (s || (s = r("URI"))).getRequestURI();
-                o("CatalogURLUtils").isCatalogRoute(a) &&
+            (s || (s = r("ErrorPubSub"))).addListener(function (n) {
+              var a = n.type;
+              if (!(a && a !== "mustfix")) {
+                var i = (e || (e = r("URI"))).getRequestURI(!1);
+                o("CatalogURLUtils").isCatalogRoute(i) &&
                   t.$1({
-                    error_data: JSON.stringify(e),
-                    error_message: e.message,
-                    error_type: e.name,
-                    stack_trace: e.stack,
+                    error_data: JSON.stringify(n),
+                    error_message: n.message,
+                    error_type: n.name,
+                    stack_trace: n.stack,
                   });
               }
             });
@@ -256,12 +265,12 @@ __d(
             return this.getLogger().setCategory("home_page").setCatalogID(t);
           }),
           (n.getMerchantReportLogger = function () {
-            var e = new (s || (s = r("URI")))(
+            var t = new (e || (e = r("URI")))(
               window.location.href,
             ).getQueryData();
             return this.getLogger()
               .setCategory("merchant_report")
-              .setNavSource(e.nav_source);
+              .setNavSource(t.nav_source);
           }),
           (n.getCatalogSettingsLogger = function (t) {
             return this.getLogger()
@@ -332,7 +341,7 @@ __d(
             var e = r("CurrentUser").getAccountID(),
               t = d.get(e);
             t || ((t = r("uuidv4")()), d.set(e, t));
-            var n = new p()
+            var n = new f()
               .setWebSessionID(o("WebSession").getId())
               .setPageURI(window.location.href)
               .setSessionID(t)
@@ -341,7 +350,7 @@ __d(
               n.setClientPerformanceTime(
                 Math.round((u || (u = r("performance"))).now()),
               );
-            var a = o("WebApiApplication").getClientID();
+            var a = p();
             return (a != null && n.setClientAppID(a), n);
           }),
           (n.getOneClickPixelUpdatesLogger = function (t) {
@@ -351,12 +360,19 @@ __d(
           }),
           (n.getActiveTabKey = function (t, n) {
             if (n != null) {
-              var e = "/commerce/catalogs/" + n + "/",
-                o = r("objectValues")(r("CommerceManagerSidebarTabKey"));
-              for (var a of o) {
-                var i = a === "data_sources" ? "feeds" : a;
-                if (t.startsWith(e + i)) return a;
-              }
+              var e = ["/commerce/catalogs/" + n + "/", "/commerce/" + n + "/"],
+                o = r("objectValues")(r("CommerceManagerSidebarTabKey")),
+                a = function () {
+                  var n = l === "data_sources" ? "feeds" : l;
+                  if (
+                    e.some(function (e) {
+                      return t.startsWith(e + n);
+                    })
+                  )
+                    return { v: l };
+                },
+                i;
+              for (var l of o) if (((i = a()), i)) return i.v;
             }
             return t;
           }),
@@ -421,7 +437,7 @@ __d(
           t
         );
       })(),
-      p = (function (e) {
+      f = (function (e) {
         function t() {
           return e.apply(this, arguments) || this;
         }
@@ -453,8 +469,8 @@ __d(
           t
         );
       })(r("ProductCatalogBusinessEventsTypedLogger")),
-      _ = new m();
-    l.default = _;
+      g = new _();
+    l.default = g;
   },
   98,
 );

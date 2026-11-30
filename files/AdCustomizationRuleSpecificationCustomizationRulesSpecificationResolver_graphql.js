@@ -39,7 +39,7 @@ __d(
       return {
         argumentDefinitions: [],
         kind: "Fragment",
-        metadata: { vultureHash: "LOytoWPbtVggI2ipwPpkVnJvMpQ=" },
+        metadata: null,
         name: "AdCustomizationRuleSpecificationCustomizationRulesSpecificationResolver",
         selections: [
           {

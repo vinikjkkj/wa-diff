@@ -68,7 +68,7 @@ __d(
               r("AdsPromotablePageListBatchLoadedDataAction").dispatch(
                 { responses: l },
                 {
-                  line: "78",
+                  line: "77",
                   module: "AdsPromotablePageListDataManager.js",
                   moduleID: i.id,
                 },
@@ -78,7 +78,7 @@ __d(
             r("AdsPromotablePageListBatchLoadErrorDataAction").dispatch(
               { errors: t },
               {
-                line: "85",
+                line: "83",
                 module: "AdsPromotablePageListDataManager.js",
                 moduleID: i.id,
               },

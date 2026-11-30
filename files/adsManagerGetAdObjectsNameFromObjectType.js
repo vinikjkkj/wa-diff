@@ -26,56 +26,54 @@ __d(
       switch (e) {
         case r("AdsObjectTypes").ACCOUNT:
           return u(t, m, {
-            pluralCapitalized: s._(/*BTDS*/ "Accounts"),
-            pluralLowercase: s._(/*BTDS*/ "accounts"),
-            singularCapitalized: s._(/*BTDS*/ "Account"),
-            singularLowercase: s._(/*BTDS*/ "account"),
+            pluralCapitalized: s._(/*BTDS*/ ""),
+            pluralLowercase: s._(/*BTDS*/ ""),
+            singularCapitalized: s._(/*BTDS*/ ""),
+            singularLowercase: s._(/*BTDS*/ ""),
           });
         case r("AdsObjectTypes").OPPORTUNITIES:
           return (
             r("FBLogger")("nes").warn(
               "Opportunites should not be used as ad object types",
             ),
-            m ? s._(/*BTDS*/ "opportunities") : s._(/*BTDS*/ "Opportunities")
+            m ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "")
           );
         case r("AdsObjectTypes").PRIVACY_INFO_CENTER:
-          return m
-            ? s._(/*BTDS*/ "resource center")
-            : s._(/*BTDS*/ "Resource Center");
+          return m ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
         case r("AdsObjectTypes").CAMPAIGN_GROUP:
           return u(t, m, {
-            pluralCapitalized: s._(/*BTDS*/ "Campaigns"),
-            pluralLowercase: s._(/*BTDS*/ "campaigns"),
-            singularCapitalized: s._(/*BTDS*/ "Campaign"),
-            singularLowercase: s._(/*BTDS*/ "campaign"),
+            pluralCapitalized: s._(/*BTDS*/ ""),
+            pluralLowercase: s._(/*BTDS*/ ""),
+            singularCapitalized: s._(/*BTDS*/ ""),
+            singularLowercase: s._(/*BTDS*/ ""),
           });
         case r("AdsObjectTypes").CAMPAIGN:
           return u(t, m, {
-            pluralCapitalized: s._(/*BTDS*/ "Ad sets"),
-            pluralLowercase: s._(/*BTDS*/ "ad sets"),
-            singularCapitalized: s._(/*BTDS*/ "Ad set"),
-            singularLowercase: s._(/*BTDS*/ "ad set"),
+            pluralCapitalized: s._(/*BTDS*/ ""),
+            pluralLowercase: s._(/*BTDS*/ ""),
+            singularCapitalized: s._(/*BTDS*/ ""),
+            singularLowercase: s._(/*BTDS*/ ""),
           });
         case r("AdsObjectTypes").CREATIVE:
           return u(t, m, {
-            pluralCapitalized: s._(/*BTDS*/ "Creatives"),
-            pluralLowercase: s._(/*BTDS*/ "creatives"),
-            singularCapitalized: s._(/*BTDS*/ "Creative"),
-            singularLowercase: s._(/*BTDS*/ "creative"),
+            pluralCapitalized: s._(/*BTDS*/ ""),
+            pluralLowercase: s._(/*BTDS*/ ""),
+            singularCapitalized: s._(/*BTDS*/ ""),
+            singularLowercase: s._(/*BTDS*/ ""),
           });
         case r("AdsObjectTypes").ADGROUP:
           return u(t, m, {
-            pluralCapitalized: s._(/*BTDS*/ "Ads"),
-            pluralLowercase: s._(/*BTDS*/ "ads"),
-            singularCapitalized: s._(/*BTDS*/ "Ad"),
-            singularLowercase: s._(/*BTDS*/ "ad"),
+            pluralCapitalized: s._(/*BTDS*/ ""),
+            pluralLowercase: s._(/*BTDS*/ ""),
+            singularCapitalized: s._(/*BTDS*/ ""),
+            singularLowercase: s._(/*BTDS*/ ""),
           });
         case r("AdsObjectTypes").AUDIENCE:
           return u(t, m, {
-            pluralCapitalized: s._(/*BTDS*/ "Audiences"),
-            pluralLowercase: s._(/*BTDS*/ "audiences"),
-            singularCapitalized: s._(/*BTDS*/ "Audience"),
-            singularLowercase: s._(/*BTDS*/ "audience"),
+            pluralCapitalized: s._(/*BTDS*/ ""),
+            pluralLowercase: s._(/*BTDS*/ ""),
+            singularCapitalized: s._(/*BTDS*/ ""),
+            singularLowercase: s._(/*BTDS*/ ""),
           });
         default:
           throw r("FBLogger")("ads").mustfixThrow("Invalid Object Type: %s", e);
