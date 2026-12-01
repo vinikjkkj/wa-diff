@@ -1,9 +1,1 @@
-__d(
-  "AdsUEditorCampaignSetNameActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = { actionType: "ADS_CAMPAIGN_EDITOR_SET_NAME" };
-  },
-  null,
-);
+__d("AdsUEditorCampaignSetNameActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"ADS_CAMPAIGN_EDITOR_SET_NAME"}}),null);

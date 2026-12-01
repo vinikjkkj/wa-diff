@@ -1,14 +1,1 @@
-__d(
-  "XWorkAccountsDotComHelpHomeControllerRouteBuilder",
-  ["jsRouteBuilder"],
-  function (t, n, r, o, a, i, l) {
-    var e = r("jsRouteBuilder")(
-        "/help/",
-        Object.freeze({ region_hint: [], expand_folders: [] }),
-        void 0,
-      ),
-      s = e;
-    l.default = s;
-  },
-  98,
-);
+__d("XWorkAccountsDotComHelpHomeControllerRouteBuilder",["jsRouteBuilder"],(function(t,n,r,o,a,i,l){var e=r("jsRouteBuilder")("/help/",Object.freeze({region_hint:[],expand_folders:[]}),void 0),s=e;l.default=s}),98);

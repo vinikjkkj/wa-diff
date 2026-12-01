@@ -1,9 +1,1 @@
-__d(
-  "AdsUEditorCampaignGroupSetBudgetTypeActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = { actionType: "ADS_CAMPAIGN_GROUP_EDITOR_SET_BUDGET_TYPE" };
-  },
-  null,
-);
+__d("AdsUEditorCampaignGroupSetBudgetTypeActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"ADS_CAMPAIGN_GROUP_EDITOR_SET_BUDGET_TYPE"}}),null);

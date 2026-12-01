@@ -1,11 +1,1 @@
-__d(
-  "AdsNewLocationTargetingEditorGeoLocationsCacheProviderPlugin",
-  ["immutable"],
-  function (t, n, r, o, a, i, l) {
-    "use strict";
-    var e = { initialState: r("immutable").Map() },
-      s = e;
-    l.default = s;
-  },
-  98,
-);
+__d("AdsNewLocationTargetingEditorGeoLocationsCacheProviderPlugin",["immutable"],(function(t,n,r,o,a,i,l){"use strict";var e={initialState:r("immutable").Map()},s=e;l.default=s}),98);

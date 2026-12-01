@@ -1,16 +1,1 @@
-__d(
-  "AppAndWebLPVUtils",
-  ["qex"],
-  function (t, n, r, o, a, i, l) {
-    "use strict";
-    function e() {
-      return s();
-    }
-    function s() {
-      var e;
-      return (e = r("qex")._("4249")) != null ? e : !1;
-    }
-    ((l.shouldUseAppLpv = e), (l.shouldUseAppLpvGA = s));
-  },
-  98,
-);
+__d("AppAndWebLPVUtils",["qex"],(function(t,n,r,o,a,i,l){"use strict";function e(){return s()}function s(){var e;return(e=r("qex")._("4249"))!=null?e:!1}l.shouldUseAppLpv=e,l.shouldUseAppLpvGA=s}),98);

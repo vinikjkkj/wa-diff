@@ -1,11 +1,1 @@
-__d(
-  "AdsUEditorCampaignSetInDestinationDataActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = {
-      actionType: "AdsUEditorCampaignSetInDestinationDataActionPlugin",
-    };
-  },
-  null,
-);
+__d("AdsUEditorCampaignSetInDestinationDataActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"AdsUEditorCampaignSetInDestinationDataActionPlugin"}}),null);

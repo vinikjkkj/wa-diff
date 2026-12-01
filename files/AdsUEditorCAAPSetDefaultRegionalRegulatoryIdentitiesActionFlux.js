@@ -1,12 +1,1 @@
-__d(
-  "AdsUEditorCAAPSetDefaultRegionalRegulatoryIdentitiesActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = {
-      actionType:
-        "AdsUEditorCAAPSetDefaultRegionalRegulatoryIdentitiesActionPlugin",
-    };
-  },
-  null,
-);
+__d("AdsUEditorCAAPSetDefaultRegionalRegulatoryIdentitiesActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"AdsUEditorCAAPSetDefaultRegionalRegulatoryIdentitiesActionPlugin"}}),null);

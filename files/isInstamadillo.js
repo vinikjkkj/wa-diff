@@ -1,12 +1,1 @@
-__d(
-  "isInstamadillo",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    function e() {
-      return !1;
-    }
-    i.default = e;
-  },
-  66,
-);
+__d("isInstamadillo",[],(function(t,n,r,o,a,i){"use strict";function e(){return!1}i.default=e}),66);

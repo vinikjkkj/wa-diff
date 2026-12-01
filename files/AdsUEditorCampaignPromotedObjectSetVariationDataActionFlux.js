@@ -1,11 +1,1 @@
-__d(
-  "AdsUEditorCampaignPromotedObjectSetVariationDataActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = {
-      actionType: "ADS_CAMPAIGN_EDITOR_PROMOTED_OBJECT_SET_VARIATION",
-    };
-  },
-  null,
-);
+__d("AdsUEditorCampaignPromotedObjectSetVariationDataActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"ADS_CAMPAIGN_EDITOR_PROMOTED_OBJECT_SET_VARIATION"}}),null);

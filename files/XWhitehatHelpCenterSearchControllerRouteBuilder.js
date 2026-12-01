@@ -1,18 +1,1 @@
-__d(
-  "XWhitehatHelpCenterSearchControllerRouteBuilder",
-  ["jsRouteBuilder"],
-  function (t, n, r, o, a, i, l) {
-    var e = r("jsRouteBuilder")(
-        "/whitehat/bugbounty-education/search/",
-        Object.freeze({
-          region_hint: [],
-          expand_folders: [],
-          is_typeahead: !1,
-        }),
-        void 0,
-      ),
-      s = e;
-    l.default = s;
-  },
-  98,
-);
+__d("XWhitehatHelpCenterSearchControllerRouteBuilder",["jsRouteBuilder"],(function(t,n,r,o,a,i,l){var e=r("jsRouteBuilder")("/whitehat/bugbounty-education/search/",Object.freeze({region_hint:[],expand_folders:[],is_typeahead:!1}),void 0),s=e;l.default=s}),98);

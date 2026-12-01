@@ -1,11 +1,1 @@
-__d(
-  "AdsLeadGenConversionValueExpressionUpdateSpecActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = {
-      actionType: "AdsLeadGenConversionValueExpressionUpdateSpecActionPlugin",
-    };
-  },
-  null,
-);
+__d("AdsLeadGenConversionValueExpressionUpdateSpecActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"AdsLeadGenConversionValueExpressionUpdateSpecActionPlugin"}}),null);

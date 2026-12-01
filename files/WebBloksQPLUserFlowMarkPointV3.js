@@ -1,18 +1,1 @@
-__d(
-  "WebBloksQPLUserFlowMarkPointV3",
-  ["QPLUserFlow", "WebBloksQPLMinificationKeys", "WebBloksQPLUtils"],
-  function (t, n, r, o, a, i, l) {
-    function e(e, t, n, a, i, l) {
-      var s = l.get(
-          o("WebBloksQPLMinificationKeys").QPL_EVENT_CONFIG_SAMPLE_RATE,
-        ),
-        u = l.get(
-          o("WebBloksQPLMinificationKeys").QPL_EVENT_CONFIG_SAMPLING_TYPE,
-        ),
-        c = o("WebBloksQPLUtils").createSyntheticQPLEvent(t, s, u);
-      r("QPLUserFlow").addPoint(c, a, { instanceKey: n, data: { string: i } });
-    }
-    l.default = e;
-  },
-  98,
-);
+__d("WebBloksQPLUserFlowMarkPointV3",["QPLUserFlow","WebBloksQPLMinificationKeys","WebBloksQPLUtils"],(function(t,n,r,o,a,i,l){function e(e,t,n,a,i,l){var s=l.get(o("WebBloksQPLMinificationKeys").QPL_EVENT_CONFIG_SAMPLE_RATE),u=l.get(o("WebBloksQPLMinificationKeys").QPL_EVENT_CONFIG_SAMPLING_TYPE),c=o("WebBloksQPLUtils").createSyntheticQPLEvent(t,s,u);r("QPLUserFlow").addPoint(c,a,{instanceKey:n,data:{string:i}})}l.default=e}),98);

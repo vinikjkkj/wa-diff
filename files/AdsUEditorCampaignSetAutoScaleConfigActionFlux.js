@@ -1,9 +1,1 @@
-__d(
-  "AdsUEditorCampaignSetAutoScaleConfigActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = { actionType: "ADS_CAMPAIGN_EDITOR_SET_AUTO_SCALE_CONFIG" };
-  },
-  null,
-);
+__d("AdsUEditorCampaignSetAutoScaleConfigActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"ADS_CAMPAIGN_EDITOR_SET_AUTO_SCALE_CONFIG"}}),null);

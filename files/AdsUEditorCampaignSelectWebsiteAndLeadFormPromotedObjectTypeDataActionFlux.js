@@ -1,12 +1,1 @@
-__d(
-  "AdsUEditorCampaignSelectWebsiteAndLeadFormPromotedObjectTypeDataActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = {
-      actionType:
-        "ADS_CAMPAIGN_EDITOR_SELECT_WEBSITE_AND_LEAD_FORM_PROMOTED_OBJECT_TYPE",
-    };
-  },
-  null,
-);
+__d("AdsUEditorCampaignSelectWebsiteAndLeadFormPromotedObjectTypeDataActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"ADS_CAMPAIGN_EDITOR_SELECT_WEBSITE_AND_LEAD_FORM_PROMOTED_OBJECT_TYPE"}}),null);

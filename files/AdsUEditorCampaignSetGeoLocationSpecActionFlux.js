@@ -1,11 +1,1 @@
-__d(
-  "AdsUEditorCampaignSetGeoLocationSpecActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = {
-      actionType: "AdsUEditorCampaignSetGeoLocationSpecActionPlugin",
-    };
-  },
-  null,
-);
+__d("AdsUEditorCampaignSetGeoLocationSpecActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"AdsUEditorCampaignSetGeoLocationSpecActionPlugin"}}),null);

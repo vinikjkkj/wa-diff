@@ -1,11 +1,1 @@
-__d(
-  "AdsUEditorCampaignSetGoalLookalikeInclusionsActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = {
-      actionType: "ADS_CAMPAIGN_EDITOR_SET_GOAL_LOOKALIKE_INCLUSIONS",
-    };
-  },
-  null,
-);
+__d("AdsUEditorCampaignSetGoalLookalikeInclusionsActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"ADS_CAMPAIGN_EDITOR_SET_GOAL_LOOKALIKE_INCLUSIONS"}}),null);

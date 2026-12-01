@@ -1,12 +1,1 @@
-__d(
-  "AdsSpinnerGroupContext",
-  ["react"],
-  function (t, n, r, o, a, i, l) {
-    "use strict";
-    var e,
-      s = e || (e = o("react")),
-      u = s.createContext(null);
-    l.AdsSpinnerGroupContext = u;
-  },
-  98,
-);
+__d("AdsSpinnerGroupContext",["react"],(function(t,n,r,o,a,i,l){"use strict";var e,s=e||(e=o("react")),u=s.createContext(null);l.AdsSpinnerGroupContext=u}),98);

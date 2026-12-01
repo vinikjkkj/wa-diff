@@ -1,9 +1,1 @@
-__d(
-  "syncMAIBAABTestBeakerIcon",
-  ["cr:19290"],
-  function (t, n, r, o, a, i, l) {
-    "use strict";
-    l.default = n("cr:19290");
-  },
-  98,
-);
+__d("syncMAIBAABTestBeakerIcon",["cr:19290"],(function(t,n,r,o,a,i,l){"use strict";l.default=n("cr:19290")}),98);

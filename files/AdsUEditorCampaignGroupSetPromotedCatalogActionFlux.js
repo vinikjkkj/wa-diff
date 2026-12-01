@@ -1,9 +1,1 @@
-__d(
-  "AdsUEditorCampaignGroupSetPromotedCatalogActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = { actionType: "ADS_CAMPAIGN_GROUP_EDITOR_SET_PROMOTED_OBJECT" };
-  },
-  null,
-);
+__d("AdsUEditorCampaignGroupSetPromotedCatalogActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"ADS_CAMPAIGN_GROUP_EDITOR_SET_PROMOTED_OBJECT"}}),null);

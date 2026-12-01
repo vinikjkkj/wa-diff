@@ -1,11 +1,1 @@
-__d(
-  "AdsUEditorCampaignTargetingSetLocalesActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = {
-      actionType: "AdsUEditorCampaignTargetingSetLocalesActionPlugin",
-    };
-  },
-  null,
-);
+__d("AdsUEditorCampaignTargetingSetLocalesActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"AdsUEditorCampaignTargetingSetLocalesActionPlugin"}}),null);

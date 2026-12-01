@@ -1,9 +1,1 @@
-__d(
-  "AdsUEditorCampaignSetBidConstraintsActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = { actionType: "ADS_CAMPAIGN_EDITOR_SET_BID_CONSTRAINTS" };
-  },
-  null,
-);
+__d("AdsUEditorCampaignSetBidConstraintsActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"ADS_CAMPAIGN_EDITOR_SET_BID_CONSTRAINTS"}}),null);

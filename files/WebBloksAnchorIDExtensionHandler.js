@@ -1,16 +1,1 @@
-__d(
-  "WebBloksAnchorIDExtensionHandler",
-  ["WebBloksModel"],
-  function (t, n, r, o, a, i, l) {
-    var e = o("WebBloksModel").defineWebBloksAttributeKey("#"),
-      s = {
-        getProps: function (n) {
-          var t = n.get(e);
-          if (t != null) return { "data-anchor-id": t };
-        },
-      },
-      u = s;
-    l.default = u;
-  },
-  98,
-);
+__d("WebBloksAnchorIDExtensionHandler",["WebBloksModel"],(function(t,n,r,o,a,i,l){var e=o("WebBloksModel").defineWebBloksAttributeKey("#"),s={getProps:function(n){var t=n.get(e);if(t!=null)return{"data-anchor-id":t}}},u=s;l.default=u}),98);

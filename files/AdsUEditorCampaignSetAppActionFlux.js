@@ -1,9 +1,1 @@
-__d(
-  "AdsUEditorCampaignSetAppActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = { actionType: "ADS_CAMPAIGN_EDITOR_SET_APP" };
-  },
-  null,
-);
+__d("AdsUEditorCampaignSetAppActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"ADS_CAMPAIGN_EDITOR_SET_APP"}}),null);

@@ -1,18 +1,1 @@
-__d(
-  "WAWebBizAiWebEditingCoachingGateModel",
-  ["WAWebEventEmitter"],
-  function (t, n, r, o, a, i, l) {
-    var e = new (r("WAWebEventEmitter"))(),
-      s = !1;
-    function u(t) {
-      s !== t && ((s = t), e.trigger("updated"));
-    }
-    function c() {
-      return s;
-    }
-    ((l.BizAiWebEditingCoachingGateEventBus = e),
-      (l.applyBizAiWebEditingCoachingGate = u),
-      (l.isBizAiWebEditingCoachingGateEnabled = c));
-  },
-  98,
-);
+__d("WAWebBizAiWebEditingCoachingGateModel",["WAWebEventEmitter"],function(t,n,r,o,a,i,l){var e=new(r("WAWebEventEmitter")),s=!1;function u(t){s!==t&&(s=t,e.trigger("updated"))}function c(){return s}l.BizAiWebEditingCoachingGateEventBus=e,l.applyBizAiWebEditingCoachingGate=u,l.isBizAiWebEditingCoachingGateEnabled=c},98);

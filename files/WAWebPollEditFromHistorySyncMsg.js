@@ -1,11 +1,1 @@
-__d(
-  "WAWebPollEditFromHistorySyncMsg",
-  [],
-  function (t, n, r, o, a, i) {
-    async function e(e) {
-      return [];
-    }
-    i.default = e;
-  },
-  66,
-);
+__d("WAWebPollEditFromHistorySyncMsg",[],(function(t,n,r,o,a,i){async function e(e){return[]}i.default=e}),66);

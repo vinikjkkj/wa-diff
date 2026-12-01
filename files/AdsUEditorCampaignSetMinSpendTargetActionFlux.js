@@ -1,9 +1,1 @@
-__d(
-  "AdsUEditorCampaignSetMinSpendTargetActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = { actionType: "ADS_CAMPAIGN_EDITOR_SET_MIN_SPEND_TARGET" };
-  },
-  null,
-);
+__d("AdsUEditorCampaignSetMinSpendTargetActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"ADS_CAMPAIGN_EDITOR_SET_MIN_SPEND_TARGET"}}),null);

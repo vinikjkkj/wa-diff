@@ -1,11 +1,1 @@
-__d(
-  "AdsCampaignAdSequencingSetSequenceActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = {
-      actionType: "AdsCampaignAdSequencingSetSequenceActionPlugin",
-    };
-  },
-  null,
-);
+__d("AdsCampaignAdSequencingSetSequenceActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"AdsCampaignAdSequencingSetSequenceActionPlugin"}}),null);

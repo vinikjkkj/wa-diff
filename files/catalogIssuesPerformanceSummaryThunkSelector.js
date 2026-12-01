@@ -1,15 +1,1 @@
-__d(
-  "catalogIssuesPerformanceSummaryThunkSelector",
-  [
-    "adsCreateThunkSelector",
-    "performanceSummarySelectedAdObjects_WithCrepeSupportSelector",
-  ],
-  function (t, n, r, o, a, i, l) {
-    "use strict";
-    var e = r("adsCreateThunkSelector")(
-      r("performanceSummarySelectedAdObjects_WithCrepeSupportSelector"),
-    );
-    l.default = e;
-  },
-  98,
-);
+__d("catalogIssuesPerformanceSummaryThunkSelector",["adsCreateThunkSelector","performanceSummarySelectedAdObjects_WithCrepeSupportSelector"],(function(t,n,r,o,a,i,l){"use strict";var e=r("adsCreateThunkSelector")(r("performanceSummarySelectedAdObjects_WithCrepeSupportSelector"));l.default=e}),98);

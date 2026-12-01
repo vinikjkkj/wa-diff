@@ -1,12 +1,1 @@
-__d(
-  "AdsUEditorCampaignTargetingSetTargetingOptimizationActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = {
-      actionType:
-        "AdsUEditorCampaignTargetingSetTargetingOptimizationActionPlugin",
-    };
-  },
-  null,
-);
+__d("AdsUEditorCampaignTargetingSetTargetingOptimizationActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"AdsUEditorCampaignTargetingSetTargetingOptimizationActionPlugin"}}),null);

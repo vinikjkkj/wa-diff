@@ -1,12 +1,1 @@
-__d(
-  "WAWebMusicFutureproofMsgText",
-  ["WAWebFormatUnknownMsg"],
-  function (t, n, r, o, a, i, l) {
-    function e(e) {
-      var t = e.msg;
-      return o("WAWebFormatUnknownMsg").defaultFutureproofMsgText(t);
-    }
-    l.default = e;
-  },
-  98,
-);
+__d("WAWebMusicFutureproofMsgText",["WAWebFormatUnknownMsg"],function(t,n,r,o,a,i,l){function e(e){var t=e.msg;return o("WAWebFormatUnknownMsg").defaultFutureproofMsgText(t)}l.default=e},98);

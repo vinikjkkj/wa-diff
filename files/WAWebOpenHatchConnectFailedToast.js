@@ -1,18 +1,1 @@
-__d(
-  "WAWebOpenHatchConnectFailedToast",
-  ["fbt", "WAWebToast.react", "WAWebToastManager", "react"],
-  function (t, n, r, o, a, i, l, s) {
-    "use strict";
-    var e,
-      u = e || (e = o("react"));
-    function c(e) {
-      o("WAWebToastManager").ToastManager.open(
-        u.jsx(o("WAWebToast.react").Toast, {
-          msg: s._(/*BTDS*/ "", [s._param("connector name", e)]),
-        }),
-      );
-    }
-    l.openHatchConnectFailedToast = c;
-  },
-  226,
-);
+__d("WAWebOpenHatchConnectFailedToast",["fbt","WAWebToast.react","WAWebToastManager","react"],function(t,n,r,o,a,i,l,s){"use strict";var e,u=e||(e=o("react"));function c(e){o("WAWebToastManager").ToastManager.open(u.jsx(o("WAWebToast.react").Toast,{msg:s._(/*BTDS*/"",[s._param("connector name",e)])}))}l.openHatchConnectFailedToast=c},226);

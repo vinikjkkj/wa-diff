@@ -1,9 +1,1 @@
-__d(
-  "WAWebComposerBlockNoticePluginGetNoticeRegistry",
-  [],
-  function (t, n, r, o, a, i) {
-    var e = [];
-    i.default = e;
-  },
-  66,
-);
+__d("WAWebComposerBlockNoticePluginGetNoticeRegistry",[],function(t,n,r,o,a,i){var e=[];i.default=e},66);

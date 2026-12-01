@@ -1,12 +1,1 @@
-__d(
-  "AdsUEditorCampaignSetValueAdjustmentRuleCollectionIDActionFlux",
-  [],
-  function (t, n, r, o, a, i) {
-    "use strict";
-    a.exports = {
-      actionType:
-        "AdsUEditorCampaignSetValueAdjustmentRuleCollectionIDActionPlugin",
-    };
-  },
-  null,
-);
+__d("AdsUEditorCampaignSetValueAdjustmentRuleCollectionIDActionFlux",[],(function(t,n,r,o,a,i){"use strict";a.exports={actionType:"AdsUEditorCampaignSetValueAdjustmentRuleCollectionIDActionPlugin"}}),null);

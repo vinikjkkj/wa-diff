@@ -1,14 +1,1 @@
-__d(
-  "adsReachFrequencyStateGetHasInstagramPlacement",
-  ["adsReachFrequencyStateHasInstagramPlacement"],
-  function (t, n, r, o, a, i, l) {
-    "use strict";
-    function e(e) {
-      return r("adsReachFrequencyStateHasInstagramPlacement")(
-        e.placement || {},
-      );
-    }
-    l.default = e;
-  },
-  98,
-);
+__d("adsReachFrequencyStateGetHasInstagramPlacement",["adsReachFrequencyStateHasInstagramPlacement"],(function(t,n,r,o,a,i,l){"use strict";function e(e){return r("adsReachFrequencyStateHasInstagramPlacement")(e.placement||{})}l.default=e}),98);
