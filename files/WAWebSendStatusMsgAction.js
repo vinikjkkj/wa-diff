@@ -1,1 +1,351 @@
-__d("WAWebSendStatusMsgAction",["invariant","WALogger","WAWebAck","WAWebAutoCrosspostAction","WAWebBackendRuntime","WAWebDBProcessMessage","WAWebEncryptAndSendStatusMsg","WAWebLidStatusMigrationUtils","WAWebMessageSendPerfReporter","WAWebMessageSendReporterFrontendDeps","WAWebMessageStoreService","WAWebMsgKey","WAWebMsgModel","WAWebOutgoingMessage","WAWebPostSendStatusFailure","WAWebSendMsgMetricReporter","WAWebSendMsgResultAction","WAWebSendMsgTypes","WAWebStatusCollection","WAWebStatusLoggingUtils","WAWebStatusMsgDataUtils","WAWebStatusPosterActionsLogger","WAWebUserPrefsStatus","WAWebUserUtils","WAWebWamEnumMessageSendResultType","WAWebWamEnumStatusContentType","WAWebWamMsgUtils","getErrorSafe"],function(t,n,r,o,a,i,l,s){var e,u,c,d,m,p,_,f,g,h;function y(e){switch(e){case"chat":return o("WAWebWamEnumStatusContentType").STATUS_CONTENT_TYPE.TEXT;case"image":return o("WAWebWamEnumStatusContentType").STATUS_CONTENT_TYPE.PHOTO;case"video":return o("WAWebWamEnumStatusContentType").STATUS_CONTENT_TYPE.VIDEO;case"gif":case"sticker":return o("WAWebWamEnumStatusContentType").STATUS_CONTENT_TYPE.GIF;case"ptt":case"audio":return o("WAWebWamEnumStatusContentType").STATUS_CONTENT_TYPE.VOICE;default:return o("WAWebWamEnumStatusContentType").STATUS_CONTENT_TYPE.PHOTO}}async function C(t,n){var r,a,i,l,c;o("WALogger").LOG(e||(e=babelHelpers.taggedTemplateLiteralLoose(["sendStatusTextMsgAction: start to send text message"])));var d=await o("WAWebStatusMsgDataUtils").createTextStatusMsgData(t);d!=null||s(0,73062);var m=new(o("WAWebMsgModel")).Msg(d);m.wamMessageSendPerfReporter=new(o("WAWebMessageSendPerfReporter")).MessageSendPerfReporter({chatWid:m.to,mediaType:o("WAWebWamMsgUtils").getWamMediaType(m),messageType:o("WAWebWamMsgUtils").getWamMessageType(m)});var p=o("WAWebSendMsgMetricReporter").createMsgModelMetricReporter(m,o("WAWebMessageSendReporterFrontendDeps").MAIN_WEB_MESSAGE_SEND_REPORTER_FRONTEND_DEPS);return p.sendReporter=(r=p.sendReporter)!=null?r:p.createSendReporter(),(a=p.sendPerfReporter)==null||a.startRenderedStage(),o("WAWebStatusCollection").StatusCollection.handleUpdate(d,!1),await o("WAWebStatusCollection").StatusCollection.addStatusMessages(m.author,[m]),(i=p.sendPerfReporter)==null||i.postRenderedStage(),(l=p.sendPerfReporter)==null||l.startSavedStage(),await(o("WAWebBackendRuntime").isWebDiBackendEnabled()?o("WAWebBackendRuntime").runtime(o("WAWebMessageStoreService").MessageStoreService).storeMessages:o("WAWebDBProcessMessage").storeMessages)([d],m.to),o("WALogger").LOG(u||(u=babelHelpers.taggedTemplateLiteralLoose(["sendStatusTextMsgAction: store text message"]))),(c=p.sendPerfReporter)==null||c.postSavedStage(),v({funnelContext:n,metricsReporter:p,msg:m,msgData:d,retryCount:0})}async function b(e){var t,n,a,i,l,s,u,_=e.beforeSend,f=e.funnelContext,g=e.mediaMsgData;o("WALogger").LOG(c||(c=babelHelpers.taggedTemplateLiteralLoose(["sendStatusMediaMsgAction: start to send status message"])));var h=babelHelpers.extends({},g,{id:new(r("WAWebMsgKey"))({fromMe:g.id.fromMe,remote:g.id.remote,id:g.id.id,participant:g.id.participant?o("WAWebLidStatusMigrationUtils").matWidConvert(g.id.participant):void 0}),from:o("WAWebLidStatusMigrationUtils").matWidConvert(g.from),author:o("WAWebUserUtils").getMeLidUserOrThrow(),canBeReshared:!1}),y=new(o("WAWebMsgModel")).Msg(h);y.wamMessageSendPerfReporter=new(o("WAWebMessageSendPerfReporter")).MessageSendPerfReporter({chatWid:y.to,mediaType:o("WAWebWamMsgUtils").getWamMediaType(y),messageType:o("WAWebWamMsgUtils").getWamMessageType(y)});var C=o("WAWebSendMsgMetricReporter").createMsgModelMetricReporter(y,o("WAWebMessageSendReporterFrontendDeps").MAIN_WEB_MESSAGE_SEND_REPORTER_FRONTEND_DEPS);C.sendReporter=(t=C.sendReporter)!=null?t:C.createSendReporter(),(n=C.sendPerfReporter)==null||n.startRenderedStage(),o("WAWebStatusCollection").StatusCollection.handleUpdate(h,!1),await o("WAWebStatusCollection").StatusCollection.addStatusMessages(y.author,[y]),(a=C.sendPerfReporter)==null||a.postRenderedStage(),(i=C.sendPerfReporter)==null||i.startSavedStage(),await(o("WAWebBackendRuntime").isWebDiBackendEnabled()?o("WAWebBackendRuntime").runtime(o("WAWebMessageStoreService").MessageStoreService).storeMessages:o("WAWebDBProcessMessage").storeMessages)([h],y.to),o("WALogger").LOG(d||(d=babelHelpers.taggedTemplateLiteralLoose(["sendStatusMediaMsgAction: store media message"]))),(l=C.sendPerfReporter)==null||l.postSavedStage(),(s=C.sendPerfReporter)==null||s.startReadyToSendStage(),await y.waitForPrep();try{await _(y)}catch(e){var b;return o("WALogger").ERROR(m||(m=babelHelpers.taggedTemplateLiteralLoose(["[status] failed to send status message with ",""])),e).sendLogs("status-send-media-error"),(b=C.sendReporter)==null||b.postFailure({result:o("WAWebWamEnumMessageSendResultType").MESSAGE_SEND_RESULT_TYPE.ERROR_UPLOAD,isTerminal:!0}),{messageSendResult:o("WAWebSendMsgResultAction").SendMsgResult.ERROR_UPLOAD}}return(u=C.sendPerfReporter)==null||u.postReadyToSendStage(),o("WALogger").LOG(p||(p=babelHelpers.taggedTemplateLiteralLoose(["sendStatusMediaMsgAction: media prep done for status message"]))),v({funnelContext:f,metricsReporter:C,msg:y,msgData:h,retryCount:0})}async function v(e){var t=e.funnelContext,n=e.metricsReporter,a=e.msg,i=e.msgData,l=e.retryCount,s=l===void 0?0:l;o("WALogger").LOG(_||(_=babelHelpers.taggedTemplateLiteralLoose(["_sendStatusMessage: send status message ",""])),a.id);var u=new(o("WAWebStatusPosterActionsLogger")).StatusPosterActionsLogger(t==null?void 0:t.sessionId),c=y(a.type),d=await o("WAWebStatusLoggingUtils").statusIdForLoggingOrUndefined(a,"status-send-status-id-failed");u.logPostStatusRequest(c,s,t==null?void 0:t.entryPoint,d);var m={type:o("WAWebSendMsgTypes").SendMessageRecordType.Message,data:a},p=o("WAWebOutgoingMessage").createOutgoingMessageProtobuf(o("WAWebOutgoingMessage").OutgoingMessageOriginType.Status,m);o("WALogger").LOG(f||(f=babelHelpers.taggedTemplateLiteralLoose(["_sendStatusMessage: generate protobuf"])));try{var C;return await o("WAWebEncryptAndSendStatusMsg").encryptAndSendStatusMsg({metricsReporter:n,msgProtobuf:p,sendMsgRecord:m}),(C=n.sendReporter)==null||C.postSuccess(),a.updateAck(o("WAWebAck").ACK.SENT),u.logPostStatusSuccess(c,d,t==null?void 0:t.entryPoint),o("WAWebAutoCrosspostAction").triggerAutoCrosspostIfEnabled(a),o("WALogger").LOG(g||(g=babelHelpers.taggedTemplateLiteralLoose(["_sendStatusMessage: done"]))),{messageSendResult:o("WAWebSendMsgResultAction").SendMsgResult.OK,msg:a}}catch(e){a.updateAck(o("WAWebAck").ACK.FAILED);var b=r("getErrorSafe")(e);u.logPostStatusFailure({contentType:c,entryPoint:t==null?void 0:t.entryPoint,failureReason:b==null?void 0:b.message,retryCount:s}),o("WALogger").LOG(h||(h=babelHelpers.taggedTemplateLiteralLoose(["_sendStatusMessage: failed with ",""])),e);var v=await o("WAWebUserPrefsStatus").getStatusPrivacySetting();return o("WAWebPostSendStatusFailure").postStatusSendFailure(b,n,v)}}l.getContentTypeForLogging=y,l.sendStatusTextMsgAction=C,l.sendStatusMediaMsgAction=b},98);
+__d(
+  "WAWebSendStatusMsgAction",
+  [
+    "invariant",
+    "WALogger",
+    "WAWebAck",
+    "WAWebAutoCrosspostAction",
+    "WAWebBackendRuntime",
+    "WAWebDBProcessMessage",
+    "WAWebEncryptAndSendStatusMsg",
+    "WAWebLidStatusMigrationUtils",
+    "WAWebMessageSendPerfReporter",
+    "WAWebMessageSendReporterFrontendDeps",
+    "WAWebMessageStoreService",
+    "WAWebMsgKey",
+    "WAWebMsgModel",
+    "WAWebOutgoingMessage",
+    "WAWebPostSendStatusFailure",
+    "WAWebSendMsgMetricReporter",
+    "WAWebSendMsgResultAction",
+    "WAWebSendMsgTypes",
+    "WAWebStatusCollection",
+    "WAWebStatusCustomListUtils",
+    "WAWebStatusLoggingUtils",
+    "WAWebStatusMsgDataUtils",
+    "WAWebStatusPosterActionsLogger",
+    "WAWebUserPrefsStatus",
+    "WAWebUserPrefsStatusType",
+    "WAWebUserUtils",
+    "WAWebWamEnumMessageSendResultType",
+    "WAWebWamEnumStatusContentType",
+    "WAWebWamMsgUtils",
+    "getErrorSafe",
+  ],
+  function (t, n, r, o, a, i, l, s) {
+    var e, u, c, d, m, p, _, f, g, h;
+    function y(e) {
+      switch (e) {
+        case "chat":
+          return o("WAWebWamEnumStatusContentType").STATUS_CONTENT_TYPE.TEXT;
+        case "image":
+          return o("WAWebWamEnumStatusContentType").STATUS_CONTENT_TYPE.PHOTO;
+        case "video":
+          return o("WAWebWamEnumStatusContentType").STATUS_CONTENT_TYPE.VIDEO;
+        case "gif":
+        case "sticker":
+          return o("WAWebWamEnumStatusContentType").STATUS_CONTENT_TYPE.GIF;
+        case "ptt":
+        case "audio":
+          return o("WAWebWamEnumStatusContentType").STATUS_CONTENT_TYPE.VOICE;
+        default:
+          return o("WAWebWamEnumStatusContentType").STATUS_CONTENT_TYPE.PHOTO;
+      }
+    }
+    async function C(t, n) {
+      var r, a, i, l, c;
+      o("WALogger").LOG(
+        e ||
+          (e = babelHelpers.taggedTemplateLiteralLoose([
+            "sendStatusTextMsgAction: start to send text message",
+          ])),
+      );
+      var d = await S(),
+        m = await o("WAWebStatusMsgDataUtils").createTextStatusMsgData(t);
+      m != null || s(0, 73062);
+      var p = L(m, d),
+        _ = new (o("WAWebMsgModel").Msg)(p);
+      _.wamMessageSendPerfReporter = new (o(
+        "WAWebMessageSendPerfReporter",
+      ).MessageSendPerfReporter)({
+        chatWid: _.to,
+        mediaType: o("WAWebWamMsgUtils").getWamMediaType(_),
+        messageType: o("WAWebWamMsgUtils").getWamMessageType(_),
+      });
+      var f = o("WAWebSendMsgMetricReporter").createMsgModelMetricReporter(
+        _,
+        o("WAWebMessageSendReporterFrontendDeps")
+          .MAIN_WEB_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
+      );
+      return (
+        (f.sendReporter =
+          (r = f.sendReporter) != null ? r : f.createSendReporter()),
+        (a = f.sendPerfReporter) == null || a.startRenderedStage(),
+        o("WAWebStatusCollection").StatusCollection.handleUpdate(p, !1),
+        await o("WAWebStatusCollection").StatusCollection.addStatusMessages(
+          _.author,
+          [_],
+        ),
+        (i = f.sendPerfReporter) == null || i.postRenderedStage(),
+        (l = f.sendPerfReporter) == null || l.startSavedStage(),
+        await (
+          o("WAWebBackendRuntime").isWebDiBackendEnabled()
+            ? o("WAWebBackendRuntime").runtime(
+                o("WAWebMessageStoreService").MessageStoreService,
+              ).storeMessages
+            : o("WAWebDBProcessMessage").storeMessages
+        )([p], _.to),
+        o("WALogger").LOG(
+          u ||
+            (u = babelHelpers.taggedTemplateLiteralLoose([
+              "sendStatusTextMsgAction: store text message",
+            ])),
+        ),
+        (c = f.sendPerfReporter) == null || c.postSavedStage(),
+        v({
+          audience: d,
+          funnelContext: n,
+          metricsReporter: f,
+          msg: _,
+          msgData: p,
+          retryCount: 0,
+        })
+      );
+    }
+    async function b(e) {
+      var t,
+        n,
+        a,
+        i,
+        l,
+        s,
+        u,
+        _ = e.beforeSend,
+        f = e.funnelContext,
+        g = e.mediaMsgData;
+      o("WALogger").LOG(
+        c ||
+          (c = babelHelpers.taggedTemplateLiteralLoose([
+            "sendStatusMediaMsgAction: start to send status message",
+          ])),
+      );
+      var h = await S(),
+        y = babelHelpers.extends({}, g, {
+          id: new (r("WAWebMsgKey"))({
+            fromMe: g.id.fromMe,
+            remote: g.id.remote,
+            id: g.id.id,
+            participant: g.id.participant
+              ? o("WAWebLidStatusMigrationUtils").matWidConvert(
+                  g.id.participant,
+                )
+              : void 0,
+          }),
+          from: o("WAWebLidStatusMigrationUtils").matWidConvert(g.from),
+          author: o("WAWebUserUtils").getMeLidUserOrThrow(),
+          canBeReshared: !1,
+        }),
+        C = L(y, h),
+        b = new (o("WAWebMsgModel").Msg)(C);
+      b.wamMessageSendPerfReporter = new (o(
+        "WAWebMessageSendPerfReporter",
+      ).MessageSendPerfReporter)({
+        chatWid: b.to,
+        mediaType: o("WAWebWamMsgUtils").getWamMediaType(b),
+        messageType: o("WAWebWamMsgUtils").getWamMessageType(b),
+      });
+      var R = o("WAWebSendMsgMetricReporter").createMsgModelMetricReporter(
+        b,
+        o("WAWebMessageSendReporterFrontendDeps")
+          .MAIN_WEB_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
+      );
+      ((R.sendReporter =
+        (t = R.sendReporter) != null ? t : R.createSendReporter()),
+        (n = R.sendPerfReporter) == null || n.startRenderedStage(),
+        o("WAWebStatusCollection").StatusCollection.handleUpdate(C, !1),
+        await o("WAWebStatusCollection").StatusCollection.addStatusMessages(
+          b.author,
+          [b],
+        ),
+        (a = R.sendPerfReporter) == null || a.postRenderedStage(),
+        (i = R.sendPerfReporter) == null || i.startSavedStage(),
+        await (
+          o("WAWebBackendRuntime").isWebDiBackendEnabled()
+            ? o("WAWebBackendRuntime").runtime(
+                o("WAWebMessageStoreService").MessageStoreService,
+              ).storeMessages
+            : o("WAWebDBProcessMessage").storeMessages
+        )([C], b.to),
+        o("WALogger").LOG(
+          d ||
+            (d = babelHelpers.taggedTemplateLiteralLoose([
+              "sendStatusMediaMsgAction: store media message",
+            ])),
+        ),
+        (l = R.sendPerfReporter) == null || l.postSavedStage(),
+        (s = R.sendPerfReporter) == null || s.startReadyToSendStage(),
+        await b.waitForPrep());
+      try {
+        await _(b);
+      } catch (e) {
+        var E;
+        return (
+          o("WALogger")
+            .ERROR(
+              m ||
+                (m = babelHelpers.taggedTemplateLiteralLoose([
+                  "[status] failed to send status message with ",
+                  "",
+                ])),
+              e,
+            )
+            .sendLogs("status-send-media-error"),
+          (E = R.sendReporter) == null ||
+            E.postFailure({
+              result: o("WAWebWamEnumMessageSendResultType")
+                .MESSAGE_SEND_RESULT_TYPE.ERROR_UPLOAD,
+              isTerminal: !0,
+            }),
+          {
+            messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult
+              .ERROR_UPLOAD,
+          }
+        );
+      }
+      return (
+        (u = R.sendPerfReporter) == null || u.postReadyToSendStage(),
+        o("WALogger").LOG(
+          p ||
+            (p = babelHelpers.taggedTemplateLiteralLoose([
+              "sendStatusMediaMsgAction: media prep done for status message",
+            ])),
+        ),
+        v({
+          audience: h,
+          funnelContext: f,
+          metricsReporter: R,
+          msg: b,
+          msgData: C,
+          retryCount: 0,
+        })
+      );
+    }
+    async function v(e) {
+      var t = e.audience,
+        n = e.funnelContext,
+        a = e.metricsReporter,
+        i = e.msg,
+        l = e.msgData,
+        s = e.retryCount,
+        u = s === void 0 ? 0 : s;
+      o("WALogger").LOG(
+        _ ||
+          (_ = babelHelpers.taggedTemplateLiteralLoose([
+            "_sendStatusMessage: send status message ",
+            "",
+          ])),
+        i.id,
+      );
+      var c = new (o(
+          "WAWebStatusPosterActionsLogger",
+        ).StatusPosterActionsLogger)(n == null ? void 0 : n.sessionId),
+        d = y(i.type),
+        m = await o("WAWebStatusLoggingUtils").statusIdForLoggingOrUndefined(
+          i,
+          "status-send-status-id-failed",
+        );
+      c.logPostStatusRequest(d, u, n == null ? void 0 : n.entryPoint, m);
+      var p = {
+        type: o("WAWebSendMsgTypes").SendMessageRecordType.Message,
+        data: i,
+      };
+      try {
+        var C,
+          b = await R(t),
+          v = o("WAWebOutgoingMessage").createOutgoingMessageProtobuf(
+            o("WAWebOutgoingMessage").OutgoingMessageOriginType.Status,
+            p,
+          );
+        return (
+          o("WALogger").LOG(
+            f ||
+              (f = babelHelpers.taggedTemplateLiteralLoose([
+                "_sendStatusMessage: generate protobuf",
+              ])),
+          ),
+          await o("WAWebEncryptAndSendStatusMsg").encryptAndSendStatusMsg({
+            audience: b,
+            metricsReporter: a,
+            msgProtobuf: v,
+            sendMsgRecord: p,
+          }),
+          (C = a.sendReporter) == null || C.postSuccess(),
+          i.updateAck(o("WAWebAck").ACK.SENT),
+          c.logPostStatusSuccess(d, m, n == null ? void 0 : n.entryPoint),
+          b.setting !==
+            o("WAWebUserPrefsStatusType").StatusPrivacySettingType.CustomList &&
+            o("WAWebAutoCrosspostAction").triggerAutoCrosspostIfEnabled(i),
+          o("WALogger").LOG(
+            g ||
+              (g = babelHelpers.taggedTemplateLiteralLoose([
+                "_sendStatusMessage: done",
+              ])),
+          ),
+          {
+            messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult.OK,
+            msg: i,
+          }
+        );
+      } catch (e) {
+        i.updateAck(o("WAWebAck").ACK.FAILED);
+        var S = r("getErrorSafe")(e);
+        (c.logPostStatusFailure({
+          contentType: d,
+          entryPoint: n == null ? void 0 : n.entryPoint,
+          failureReason: S == null ? void 0 : S.message,
+          retryCount: u,
+        }),
+          o("WALogger").LOG(
+            h ||
+              (h = babelHelpers.taggedTemplateLiteralLoose([
+                "_sendStatusMessage: failed with ",
+                "",
+              ])),
+            e,
+          ));
+        var L = await o("WAWebUserPrefsStatus").getStatusPrivacySetting();
+        return o("WAWebPostSendStatusFailure").postStatusSendFailure(S, a, L);
+      }
+    }
+    async function S() {
+      return (await o("WAWebUserPrefsStatus").getStatusPrivacySetting()) ===
+        o("WAWebUserPrefsStatusType").StatusPrivacySettingType.CustomList
+        ? o("WAWebUserPrefsStatus").getStatusList()
+        : null;
+    }
+    async function R(e) {
+      var t = await o("WAWebUserPrefsStatus").getStatusList();
+      if (e == null) return t;
+      var n = new Set(t.list.map(String));
+      return babelHelpers.extends({}, e, {
+        list: e.list.filter(function (e) {
+          return n.has(String(e));
+        }),
+      });
+    }
+    function L(e, t) {
+      var n = t == null ? void 0 : t.customList,
+        r =
+          n != null
+            ? o("WAWebStatusCustomListUtils").toStatusAudienceMetadata(n)
+            : null;
+      return r != null
+        ? babelHelpers.extends({}, e, { statusAudienceMetadata: r })
+        : e;
+    }
+    ((l.getContentTypeForLogging = y),
+      (l.sendStatusTextMsgAction = C),
+      (l.sendStatusMediaMsgAction = b));
+  },
+  98,
+);

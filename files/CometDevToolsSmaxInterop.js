@@ -1,6 +1,6 @@
 __d(
   "CometDevToolsSmaxInterop",
-  ["FBLogger", "WAWebDebug"],
+  ["FBLogger", "WAWebDebug", "getErrorSafe"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = new Set(),
@@ -17,7 +17,7 @@ __d(
                 .initSmaxRunner(n)
                 .catch(function (e) {
                   r("FBLogger")("Comet Dev Tools: SMAX")
-                    .catching(e)
+                    .catching(r("getErrorSafe")(e))
                     .mustfix(
                       "Error initiating SMAX Runner from Comet Dev Tool",
                     );
@@ -32,7 +32,7 @@ __d(
                 })
                 .catch(function (e) {
                   r("FBLogger")("Comet Dev Tools: SMAX")
-                    .catching(e)
+                    .catching(r("getErrorSafe")(e))
                     .mustfix("Error ending SMAX Runner from Comet Dev Tool");
                 });
               break;
@@ -46,7 +46,7 @@ __d(
                 .catch(function (e) {
                   (t.postMessage("flipper_connection_failed"),
                     r("FBLogger")("Comet Dev Tools: SMAX")
-                      .catching(e)
+                      .catching(r("getErrorSafe")(e))
                       .mustfix(
                         "Error enabling Flipper connectiontion from Comet Dev Tool",
                       ));
@@ -61,7 +61,7 @@ __d(
                 .catch(function (e) {
                   (t.postMessage("flipper_disconnection_failed"),
                     r("FBLogger")("Comet Dev Tools: SMAX")
-                      .catching(e)
+                      .catching(r("getErrorSafe")(e))
                       .mustfix(
                         "Error disabling Flipper connectiontion from Comet Dev Tool",
                       ));

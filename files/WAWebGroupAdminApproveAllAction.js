@@ -1,1 +1,246 @@
-__d("WAWebGroupAdminApproveAllAction",["WAConcurrentIterate","WALogger","WAWebBackendRuntime","WAWebFindCommonGroupsContactAction","WAWebFrontendContactGetters","WAWebGroupGetMembershipApprovalRequestsJob","WAWebGroupMembershipRequestsService","WAWebMembershipApprovalRequestAction","getErrorSafe"],function(t,n,r,o,a,i,l){var e,s,u,c=50,d=409,m=404,p=500;async function _(t,n,a){await o("WAWebFindCommonGroupsContactAction").findCommonGroupsForContacts(n.map(function(e){return e.contact})).catch(function(t){o("WALogger").WARN(e||(e=babelHelpers.taggedTemplateLiteralLoose(["approveAllMembershipApprovalRequests: groups in common unavailable"]))).catching(r("getErrorSafe")(t))});var i=f(n),l=[],c=[],_=[],h=0,y=0,C=null,b=null,v=!1;return await o("WAConcurrentIterate").concurrentIterate(i.length,async function(e){if(v){y+=i[e].length;return}try{var n=await o("WAWebMembershipApprovalRequestAction").approveMembershipApprovalRequests(t,i[e],g,a);n.forEach(function(e){var t=e.error,n=e.request,r=e.wid;if(t==null?l.push({request:n,wid:r!=null?r:n.id}):t.status===d&&c.push(n),t==null||t.status===d){h++;return}t.status===m&&_.push(n),y++,t.status===p?(v=!0,b=t.status):b!=null||(b=t.status),o("WALogger").WARN(s||(s=babelHelpers.taggedTemplateLiteralLoose(["approveAllMembershipApprovalRequests: request failed with ",""])),t.status)})}catch(t){v=!0,C=t instanceof o("WAWebMembershipApprovalRequestAction").GroupError?t.status:null,y+=i[e].length,o("WALogger").WARN(u||(u=babelHelpers.taggedTemplateLiteralLoose(["approveAllMembershipApprovalRequests: stopped after a group error"]))).catching(r("getErrorSafe")(t))}},1),y>0&&(o("WAWebBackendRuntime").isWebDiBackendEnabled()?o("WAWebBackendRuntime").runtime(o("WAWebGroupMembershipRequestsService").GroupMembershipRequestsService).queryAndUpdateGroupMembershipApprovalRequests:o("WAWebGroupGetMembershipApprovalRequestsJob").queryAndUpdateGroupMembershipApprovalRequests)(t.id),{alreadyAdded:c,approved:l,approvedCount:h,failedCount:y,gone:_,groupErrorStatus:C,requestErrorStatus:b}}function f(e){for(var t=[],n=0;n<e.length;n+=c)t.push(e.slice(n,n+c));return t}function g(e){var t,n;return(t=(n=o("WAWebFrontendContactGetters").getCommonGroups(e.contact))==null?void 0:n.length)!=null?t:0}l.GROUP_FULL_STATUS=p,l.approveAllMembershipApprovalRequests=_},98);
+__d(
+  "WAWebGroupAdminApproveAllAction",
+  [
+    "WAConcurrentIterate",
+    "WALogger",
+    "WAPromiseDelays",
+    "WAWebBackendRuntime",
+    "WAWebFindCommonGroupsContactAction",
+    "WAWebFrontendContactGetters",
+    "WAWebGroupAdminRequestPacer",
+    "WAWebGroupGetMembershipApprovalRequestsJob",
+    "WAWebGroupMembershipRequestsService",
+    "WAWebMembershipApprovalRequestAction",
+    "getErrorSafe",
+  ],
+  function (t, n, r, o, a, i, l) {
+    var e,
+      s,
+      u,
+      c,
+      d,
+      m = 50,
+      p = 10,
+      _ = 409,
+      f = 500,
+      g = 2e3,
+      h = 404,
+      y = 500;
+    async function C(t, n, a) {
+      var i = S(n),
+        l = [],
+        u = [],
+        c = [],
+        d = [],
+        m = [],
+        p = 0,
+        f = 0,
+        g = null,
+        C = null,
+        v = !1;
+      return (
+        await o("WAConcurrentIterate").concurrentIterate(
+          i.length,
+          async function (n) {
+            if (v) {
+              f += i[n].length;
+              return;
+            }
+            u.push.apply(u, i[n]);
+            try {
+              var S = await b(t, i[n], a, function (e) {
+                l.push(e);
+              });
+              S.forEach(function (t) {
+                var n = t.error,
+                  r = t.request,
+                  a = t.wid;
+                if (
+                  (n == null
+                    ? c.push({ request: r, wid: a != null ? a : r.id })
+                    : n.status === _ && d.push(r),
+                  n == null || n.status === _)
+                ) {
+                  p++;
+                  return;
+                }
+                (f++,
+                  n.status === h
+                    ? m.push(r)
+                    : n.status === y
+                      ? ((v = !0), (C = n.status))
+                      : C != null || (C = n.status),
+                  o("WALogger").WARN(
+                    e ||
+                      (e = babelHelpers.taggedTemplateLiteralLoose([
+                        "approveAllMembershipApprovalRequests: request failed with ",
+                        "",
+                      ])),
+                    n.status,
+                  ));
+              });
+            } catch (e) {
+              ((v = !0),
+                (g =
+                  e instanceof
+                  o("WAWebMembershipApprovalRequestAction").GroupError
+                    ? e.status
+                    : null),
+                (f += i[n].length),
+                o("WALogger")
+                  .WARN(
+                    s ||
+                      (s = babelHelpers.taggedTemplateLiteralLoose([
+                        "approveAllMembershipApprovalRequests: stopped after a group error",
+                      ])),
+                  )
+                  .catching(r("getErrorSafe")(e)));
+            }
+          },
+          1,
+        ),
+        R(u, l),
+        f > 0 &&
+          (o("WAWebBackendRuntime").isWebDiBackendEnabled()
+            ? o("WAWebBackendRuntime").runtime(
+                o("WAWebGroupMembershipRequestsService")
+                  .GroupMembershipRequestsService,
+              ).queryAndUpdateGroupMembershipApprovalRequests
+            : o("WAWebGroupGetMembershipApprovalRequestsJob")
+                .queryAndUpdateGroupMembershipApprovalRequests)(t.id),
+        {
+          alreadyAdded: d,
+          approved: c,
+          approvedCount: p,
+          failedCount: f,
+          gone: m,
+          groupErrorStatus: g,
+          requestErrorStatus: C,
+        }
+      );
+    }
+    async function b(e, t, n, r) {
+      var a = [];
+      try {
+        await o(
+          "WAWebGroupAdminRequestPacer",
+        ).joinRequestDecisionPacer.waitForTurn();
+        var i = await o(
+          "WAWebMembershipApprovalRequestAction",
+        ).approveMembershipApprovalRequests(
+          e,
+          t,
+          function (t) {
+            return E(t, e);
+          },
+          n,
+          function (e) {
+            a.push(e);
+          },
+        );
+        return (a.forEach(r), i);
+      } catch (i) {
+        if (
+          !(
+            i instanceof o("WAWebMembershipApprovalRequestAction").GroupError
+          ) ||
+          i.status !== f ||
+          !v(e) ||
+          (o("WALogger").WARN(
+            u ||
+              (u = babelHelpers.taggedTemplateLiteralLoose([
+                "approveAllMembershipApprovalRequests: retrying a chunk once after a server error",
+              ])),
+          ),
+          await o("WAPromiseDelays").delayMs(g),
+          !v(e))
+        )
+          throw (a.forEach(r), i);
+        return (
+          await o(
+            "WAWebGroupAdminRequestPacer",
+          ).joinRequestDecisionPacer.waitForTurn(),
+          o(
+            "WAWebMembershipApprovalRequestAction",
+          ).approveMembershipApprovalRequests(
+            e,
+            t,
+            function (t) {
+              return E(t, e);
+            },
+            n,
+            r,
+          )
+        );
+      }
+    }
+    function v(e) {
+      var t = e.groupMetadata;
+      return (
+        t != null && !t.terminated && !t.suspended && t.participants.iAmAdmin()
+      );
+    }
+    function S(e) {
+      for (var t = [], n = 0; n < e.length; n += m) t.push(e.slice(n, n + m));
+      return t;
+    }
+    async function R(e, t) {
+      (await L(e, 0),
+        t.forEach(function (e) {
+          try {
+            e();
+          } catch (e) {
+            o("WALogger")
+              .ERROR(
+                c ||
+                  (c = babelHelpers.taggedTemplateLiteralLoose([
+                    "approveAllMembershipApprovalRequests: approve log failed",
+                  ])),
+              )
+              .catching(r("getErrorSafe")(e))
+              .sendLogs("group-admin-approve-all-log-failed");
+          }
+        }));
+    }
+    async function L(e, t) {
+      if (!(t >= e.length)) {
+        await o("WAPromiseDelays").delayMs(0);
+        try {
+          await o(
+            "WAWebFindCommonGroupsContactAction",
+          ).findCommonGroupsForContacts(
+            e.slice(t, t + p).map(function (e) {
+              return e.contact;
+            }),
+          );
+        } catch (e) {
+          o("WALogger")
+            .WARN(
+              d ||
+                (d = babelHelpers.taggedTemplateLiteralLoose([
+                  "approveAllMembershipApprovalRequests: groups in common unavailable",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e));
+        }
+        return L(e, t + p);
+      }
+    }
+    function E(e, t) {
+      var n, r;
+      return (n =
+        (r = o("WAWebFrontendContactGetters").getCommonGroups(e.contact)) ==
+        null
+          ? void 0
+          : r.filter(function (e) {
+              return !e.id.equals(t.id);
+            }).length) != null
+        ? n
+        : 0;
+    }
+    ((l.REQUEST_GONE_STATUS = h),
+      (l.GROUP_FULL_STATUS = y),
+      (l.approveAllMembershipApprovalRequests = C));
+  },
+  98,
+);

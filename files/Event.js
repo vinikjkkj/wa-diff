@@ -121,68 +121,68 @@ __d(
       m.prototype,
     );
     var C = {
-      listen: function (n, o, a, i, l) {
-        var t = a;
+      listen: function (n, a, i, l, s) {
+        var t = i;
         typeof t == "function" &&
           (t = r("TimeSlice").guard(
             t,
-            r("dedupString")("Event.js " + o + " handler"),
+            r("dedupString")("Event.js " + a + " handler"),
           ));
-        var s;
+        var c;
         if (
-          (!l || typeof l == "boolean"
-            ? (s = { passive: !1 })
-            : (s = { passive: l.passive || !1 }),
+          (!s || typeof s == "boolean"
+            ? (c = { passive: !1 })
+            : (c = { passive: s.passive || !1 }),
           !(e || (e = r("ExecutionEnvironment"))).canUseDOM)
         )
-          return new D(n, t, null, o, i, null, s);
-        var c = typeof n == "string" ? r("$")(n) : n,
-          d = i;
+          return new D(n, t, null, a, l, null, c);
+        var d = typeof n == "string" ? r("$")(n) : n,
+          m = l;
         if (
-          (typeof d == "undefined" && (d = Event.Priority.NORMAL),
-          typeof o == "object")
+          (typeof m == "undefined" && (m = Event.Priority.NORMAL),
+          typeof a == "object")
         ) {
-          var m = {};
-          for (var p in o) m[p] = Event.listen(c, p, o[p], d, s);
-          return m;
+          var p = {};
+          for (var _ in a) p[_] = Event.listen(d, _, a[_], m, c);
+          return p;
         }
-        var _ = o;
-        if (_.match(/^on/i)) {
-          var f = new TypeError(
-            "Bad event name `" + _ + "': use `click', not `onclick'.",
+        var f = a;
+        if (f.match(/^on/i)) {
+          var g = new TypeError(
+            "Bad event name `" + f + "': use `click', not `onclick'.",
           );
-          throw (f.stack, f);
+          throw (g.stack, g);
         }
-        if (!c) {
-          var g = r("fb-error").TAAL.blameToPreviousFrame(
+        if (!d) {
+          var h = r("fb-error").TAAL.blameToPreviousFrame(
             r("err")("Cannot listen to an undefined element."),
           );
           throw (
             r("FBLogger")("event")
-              .catching(g)
-              .mustfix("Tried to listen to element of type %s", _),
-            g
+              .catching(h)
+              .mustfix("Tried to listen to element of type %s", f),
+            h
           );
         }
-        if (c.nodeName == "LABEL" && _ == "click") {
-          var h = c.getElementsByTagName("input");
-          c = h.length === 1 ? h[0] : c;
-        } else if (c === window && _ === "scroll") {
-          var y = r("getDocumentScrollElement")();
-          y !== document.documentElement && y !== document.body && (c = y);
+        if (d.nodeName == "LABEL" && f == "click") {
+          var y = d.getElementsByTagName("input");
+          d = y.length === 1 ? y[0] : d;
+        } else if (d === window && f === "scroll") {
+          var C = r("getDocumentScrollElement")();
+          C !== document.documentElement && C !== document.body && (d = C);
         }
-        var C = r("DataStore").get(c, u, {}),
-          b = S[_];
-        (b && ((_ = b.base), b.wrap && (t = b.wrap(t))), E(c, C, _, s));
-        var v = C[_];
-        d in v || (v[d] = []);
-        var R = v[d].length,
-          k = new D(c, t, C, _, d, R, s);
+        var b = o("DataStore").get(d, u, {}),
+          v = S[f];
+        (v && ((f = v.base), v.wrap && (t = v.wrap(t))), E(d, b, f, c));
+        var R = b[f];
+        m in R || (R[m] = []);
+        var k = R[m].length,
+          I = new D(d, t, b, f, m, k, c);
         return (
-          (v[d][R] = k),
-          v.numHandlers++,
-          s.passive || (v.numNonPassiveHandlers++, L(c, C[_], _)),
-          k
+          (R[m][k] = I),
+          R.numHandlers++,
+          c.passive || (R.numNonPassiveHandlers++, L(d, b[f], f)),
+          I
         );
       },
       stop: function (t) {
@@ -257,7 +257,7 @@ __d(
         if (e) return e(p(r));
       },
       __getHandler: function (t, n) {
-        var e = r("DataStore").get(t, u);
+        var e = o("DataStore").get(t, u);
         return e && e[n] ? e[n].domHandler : t["on" + n];
       },
       getPosition: function (t) {
@@ -312,39 +312,39 @@ __d(
           !0,
         ));
     }
-    var L = function (t, n, o) {
+    var L = function (t, n, r) {
         var e = n.numNonPassiveHandlers == 0;
         e != n.options.passive &&
           (n.domHandlerRemover.remove(),
           (n.options.passive = e),
-          (n.domHandlerRemover = r("DOMEventListener").add(t, o, n.domHandler, {
+          (n.domHandlerRemover = o("DOMEventListener").add(t, r, n.domHandler, {
             passive: e,
           })));
       },
-      E = function (t, n, o, a) {
-        if (!(o in n)) {
+      E = function (t, n, a, i) {
+        if (!(a in n)) {
           var e = r("TimeSlice").guard(
             function (e) {
-              return T(t, o, e);
+              return T(t, a, e);
             },
-            r("dedupString")("Event listenHandler " + o),
+            r("dedupString")("Event listenHandler " + a),
           );
-          n[o] = {
+          n[a] = {
             numHandlers: 0,
             numNonPassiveHandlers: 0,
-            domHandlerRemover: r("DOMEventListener").add(t, o, e, a),
+            domHandlerRemover: o("DOMEventListener").add(t, a, e, i),
             domHandler: e,
-            options: a,
+            options: i,
           };
-          var i = "on" + o;
-          if (t[i]) {
-            var l = Event,
-              s =
+          var l = "on" + a;
+          if (t[l]) {
+            var s = Event,
+              u =
                 t === document.documentElement
-                  ? l.Priority._BUBBLE
-                  : l.Priority.TRADITIONAL,
-              u = t[i];
-            ((t[i] = null), Event.listen(t, o, u, s, a));
+                  ? s.Priority._BUBBLE
+                  : s.Priority.TRADITIONAL,
+              c = t[l];
+            ((t[l] = null), Event.listen(t, a, c, u, i));
           }
         }
       };
@@ -357,38 +357,38 @@ __d(
     function I(e, t) {
       return e.nodeName === "INPUT" && e.type === t;
     }
-    var T = function (t, n, a) {
-      var e = p(a);
-      if (!r("DataStore").get(t, u)) {
-        var i = new Error("Bad listenHandler context.");
-        throw (i.stack, i);
+    var T = function (t, n, r) {
+      var e = p(r);
+      if (!o("DataStore").get(t, u)) {
+        var a = new Error("Bad listenHandler context.");
+        throw (a.stack, a);
       }
-      var l = r("DataStore").get(t, u)[n];
-      if (!l) {
-        var s = new Error("No registered handlers for `" + n + "'.");
-        throw (s.stack, s);
+      var i = o("DataStore").get(t, u)[n];
+      if (!i) {
+        var l = new Error("No registered handlers for `" + n + "'.");
+        throw (l.stack, l);
       }
       if (
         n == "click" ||
         n == "contextmenu" ||
         (n == "mousedown" && e.which == 2)
       ) {
-        var c = e.getTarget(),
-          d = o("Parent").byTag(c, "a");
-        d instanceof HTMLAnchorElement &&
-          d.href &&
-          k(d) &&
-          !I(c, "file") &&
-          !I(c, "submit") &&
+        var s = e.getTarget(),
+          c = o("Parent").byTag(s, "a");
+        c instanceof HTMLAnchorElement &&
+          c.href &&
+          k(c) &&
+          !I(s, "file") &&
+          !I(s, "submit") &&
           e.prevent();
       }
-      for (var m = Event.getPriorities(), _ = 0; _ < m.length; _++) {
-        var f = m[_];
-        if (f in l) {
-          for (var g = l[f], h = 0; h < g.length; h++)
-            if (g[h]) {
-              var y = g[h].fire(t, e);
-              if (y === !1) return e.kill();
+      for (var d = Event.getPriorities(), m = 0; m < d.length; m++) {
+        var _ = d[m];
+        if (_ in i) {
+          for (var f = i[_], g = 0; g < f.length; g++)
+            if (f[g]) {
+              var h = f[g].fire(t, e);
+              if (h === !1) return e.kill();
               e.cancelBubble && e.stop();
             }
         }

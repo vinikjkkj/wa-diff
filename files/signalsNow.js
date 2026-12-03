@@ -3,7 +3,7 @@ __d(
   ["AdsCurrentUser", "DateTime", "Timezone", "TimezoneNamesData"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    o("Timezone").registerNamesModule(n("TimezoneNamesData"));
+    o("Timezone").registerNamesModule(r("TimezoneNamesData"));
     function e() {
       return e.getNow();
     }

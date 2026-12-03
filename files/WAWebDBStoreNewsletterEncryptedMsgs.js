@@ -1,1 +1,129 @@
-__d("WAWebDBStoreNewsletterEncryptedMsgs",["WALogger","WAPromiseMap","WAWebDBExperienceIdStore","WAWebDBStoreMessage","WAWebDBStoreMessageAssociations","WAWebDBStoreMsgsUtils","WAWebModelStorageUtils","WAWebMsgKey","WAWebNewsletterDBUtils"],function(t,n,r,o,a,i,l){var e,s;function u(t,n){var a=["message","chat","message-association"];return o("WAWebDBExperienceIdStore").shouldLockExperienceIdTable(t.map(function(e){var t=e[0];return t}))&&a.push("experience-id"),o("WAWebModelStorageUtils").getStorage().lock(a,async function(a){var i=a[0],l=a[1],u=a[2],c=await o("WAWebDBStoreMsgsUtils").getLastRowId(i),d=(await o("WAPromiseMap").promiseMap(t,async function(t,a){var i,l=t[0],s=t[1],u=(i=l.serverId)!=null?i:await o("WAWebNewsletterDBUtils").getTemporaryServerId(l.to);if(u==null)return o("WALogger").ERROR(e||(e=babelHelpers.taggedTemplateLiteralLoose(["[newsletter][storage] serverId is missing from message"]))).tags("newsletter").sendLogs("newsletter-missing-serverId"),null;var d=r("WAWebMsgKey").fromString(l.id),m=o("WAWebDBStoreMessage").isPendingUnreadReceipt(d,l),p=d.remote.toString(),_=m&&!n.has(p),f=o("WAWebDBStoreMessage").addMsgMetadataToMsgRow({msg:l,chatId:p,hasLink:s,inChatMsgId:u,rowId:c+a+1,pendingReadReceipt:_});return delete f.serverId,f})).filter(Boolean);try{await o("WAWebDBStoreMessageAssociations").bulkStoreMessageAssociations(d),await i.bulkCreateWith_ALREADY_ENCRYPTED_RECORDS_ONLY(d),await o("WAWebDBExperienceIdStore").recordReceivedExperienceIds(d)}catch(e){o("WALogger").ERROR(s||(s=babelHelpers.taggedTemplateLiteralLoose(["[newsletter-store] Failed to store messages"]))).tags("newsletter")}})}l.storeEncryptedNewsletterMessages=u},98);
+__d(
+  "WAWebDBStoreNewsletterEncryptedMsgs",
+  [
+    "WALogger",
+    "WAPromiseMap",
+    "WAWeb-dexie",
+    "WAWebDBExperienceIdStore",
+    "WAWebDBStoreMessage",
+    "WAWebDBStoreMessageAssociations",
+    "WAWebDBStoreMsgsUtils",
+    "WAWebModelStorageUtils",
+    "WAWebMsgKey",
+    "WAWebNewsletterCommonGatingUtils",
+    "WAWebNewsletterDBUtils",
+    "WAWebNoop",
+    "cr:375",
+  ],
+  function (t, n, r, o, a, i, l) {
+    var e,
+      s,
+      u,
+      c = (e = n("cr:375")) != null ? e : {},
+      d = c.ftsLightClient;
+    function m(e, t) {
+      var n = ["message", "chat", "message-association"];
+      return (
+        o("WAWebDBExperienceIdStore").shouldLockExperienceIdTable(
+          e.map(function (e) {
+            var t = e[0];
+            return t;
+          }),
+        ) && n.push("experience-id"),
+        o("WAWebModelStorageUtils")
+          .getStorage()
+          .lock(n, async function (n) {
+            var a = n[0],
+              i = n[1],
+              l = n[2],
+              c = await o("WAWebDBStoreMsgsUtils").getLastRowId(a),
+              d = (
+                await o("WAPromiseMap").promiseMap(e, async function (e, n) {
+                  var a,
+                    i = e[0],
+                    l = e[1],
+                    u =
+                      (a = i.serverId) != null
+                        ? a
+                        : await o(
+                            "WAWebNewsletterDBUtils",
+                          ).getTemporaryServerId(i.to);
+                  if (u == null)
+                    return (
+                      o("WALogger")
+                        .ERROR(
+                          s ||
+                            (s = babelHelpers.taggedTemplateLiteralLoose([
+                              "[newsletter][storage] serverId is missing from message",
+                            ])),
+                        )
+                        .tags("newsletter")
+                        .sendLogs("newsletter-missing-serverId"),
+                      null
+                    );
+                  var d = r("WAWebMsgKey").fromString(i.id),
+                    m = o("WAWebDBStoreMessage").isPendingUnreadReceipt(d, i),
+                    p = d.remote.toString(),
+                    _ = m && !t.has(p),
+                    f = o("WAWebDBStoreMessage").addMsgMetadataToMsgRow({
+                      msg: i,
+                      chatId: p,
+                      hasLink: l,
+                      inChatMsgId: u,
+                      rowId: c + n + 1,
+                      pendingReadReceipt: _,
+                    });
+                  return (delete f.serverId, f);
+                })
+              ).filter(Boolean);
+            try {
+              (await o(
+                "WAWebDBStoreMessageAssociations",
+              ).bulkStoreMessageAssociations(d),
+                await a.bulkCreateWith_ALREADY_ENCRYPTED_RECORDS_ONLY(d),
+                await o("WAWebDBExperienceIdStore").recordReceivedExperienceIds(
+                  d,
+                ));
+            } catch (e) {
+              return (
+                o("WALogger")
+                  .ERROR(
+                    u ||
+                      (u = babelHelpers.taggedTemplateLiteralLoose([
+                        "[newsletter-store] Failed to store messages",
+                      ])),
+                  )
+                  .tags("newsletter"),
+                []
+              );
+            }
+            return d
+              .filter(function (e) {
+                return e.isNewsletterStatus !== !0;
+              })
+              .map(function (e) {
+                return String(e.rowId);
+              });
+          })
+      );
+    }
+    function p(e) {
+      return (
+        e.isNewsletterStatus !== !0 &&
+        o("WAWebNewsletterCommonGatingUtils").isChannelsFtsEnabled()
+      );
+    }
+    function _(e) {
+      e.length === 0 ||
+        !o("WAWebNewsletterCommonGatingUtils").isChannelsFtsEnabled() ||
+        r("WAWeb-dexie").ignoreTransaction(async function () {
+          (await (d == null ? void 0 : d.addToIndexingTable(e)),
+            d == null || d.index().catch(r("WAWebNoop")));
+        });
+    }
+    ((l.storeEncryptedNewsletterMessages = m),
+      (l.shouldIndexNewsletterMsgForSearch = p),
+      (l.queueNewsletterMessagesForSearch = _));
+  },
+  98,
+);

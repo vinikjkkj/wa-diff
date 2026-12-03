@@ -1,1 +1,192 @@
-__d("WAWebSetSubjectGroupAction",["fbt","Promise","WAFilteredCatch","WALogger","WAWebActionToast.react","WAWebBackendErrors","WAWebBackendRuntime","WAWebBoolFunc","WAWebCommunitySubjectChangePopups.react","WAWebGroupMetadataTypeUtils","WAWebGroupModifyInfoJob","WAWebGroupSettingsService","WAWebGroupType","WAWebMiscErrors","WAWebModalManager","WAWebStateUtils","WAWebToastManager","react"],function(t,n,r,o,a,i,l,s){var e,u,c,d=c||(c=o("react"));function m(e,t){return t===void 0&&(t=""),p(o("WAWebStateUtils").unproxy(e),t)}function p(t,r,a){a===void 0&&(a=o("WAWebActionToast.react").genId());var i=r.trim();if(!i)return(u||(u=n("Promise"))).reject(new(o("WAWebMiscErrors")).ActionError);if(o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(t.groupMetadata)!==o("WAWebGroupType").GroupType.COMMUNITY&&i===t.contact.name)return(u||(u=n("Promise"))).reject(new(o("WAWebMiscErrors")).ActionError);var l=(o("WAWebBackendRuntime").isWebDiBackendEnabled()?o("WAWebBackendRuntime").runtime(o("WAWebGroupSettingsService").GroupSettingsService).setGroupSubject:o("WAWebGroupModifyInfoJob").setGroupSubject)(t.id,i),c=t.contact.name,m;o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(t.groupMetadata)===o("WAWebGroupType").GroupType.COMMUNITY?m=new(o("WAWebActionToast.react")).ActionType(s._(/*BTDS*/"")):m=new(o("WAWebActionToast.react")).ActionType(s._(/*BTDS*/""));var _=s._(/*BTDS*/""),f=l.then(function(){if(o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(t.groupMetadata)===o("WAWebGroupType").GroupType.COMMUNITY)return new(o("WAWebActionToast.react")).ActionType(s._(/*BTDS*/"",[s._param("community",i)]));var e=c.trim()==="";return new(o("WAWebActionToast.react")).ActionType(s._(/*BTDS*/"",[s._param("subject",i)]),e?null:{actionText:s._(/*BTDS*/""),actionHandler:function(){return p(t,c,a)}})}).catch(o("WAFilteredCatch").filteredCatch(o("WAWebBackendErrors").ServerStatusCodeError,function(e){if(o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(t.groupMetadata)===o("WAWebGroupType").GroupType.COMMUNITY){if(e.status===530){o("WAWebModalManager").ModalManager.open(d.jsx(o("WAWebCommunitySubjectChangePopups.react").CommunitySubjectHalfSuccessErrorPopup,{parentChatId:t.id}));return}else if(e.status>=400)return new(o("WAWebActionToast.react")).ActionType(_)}if(e.status>=400)return new(o("WAWebActionToast.react")).ActionType(s._(/*BTDS*/""))})).catch(function(n){return o("WALogger").WARN(e||(e=babelHelpers.taggedTemplateLiteralLoose(["models:chat:setSubject dropped"]))),o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(t.groupMetadata)===o("WAWebGroupType").GroupType.COMMUNITY?new(o("WAWebActionToast.react")).ActionType(_):new(o("WAWebActionToast.react")).ActionType(s._(/*BTDS*/""),{actionText:s._(/*BTDS*/""),actionHandler:function(){return p(t,i,a)}})});return o("WAWebToastManager").ToastManager.open(d.jsx(o("WAWebActionToast.react").ActionToast,{id:a,initialAction:m,pendingAction:f})),l.then(o("WAWebBoolFunc").returnTrue).catch(o("WAFilteredCatch").filteredCatch(o("WAWebBackendErrors").ServerStatusCodeError,o("WAWebBoolFunc").returnFalse))}l.setGroupSubject=m},226);
+__d(
+  "WAWebSetSubjectGroupAction",
+  [
+    "fbt",
+    "Promise",
+    "WAFilteredCatch",
+    "WALogger",
+    "WAWebActionToast.react",
+    "WAWebBackendErrors",
+    "WAWebBackendRuntime",
+    "WAWebBoolFunc",
+    "WAWebCommunitySubjectChangePopups.react",
+    "WAWebFbtCommon",
+    "WAWebGetMaybeChatById",
+    "WAWebGroupMetadataTypeUtils",
+    "WAWebGroupModifyInfoJob",
+    "WAWebGroupSettingsService",
+    "WAWebGroupType",
+    "WAWebMiscErrors",
+    "WAWebStateUtils",
+    "WAWebToastManager",
+    "WDSDialogBridge",
+    "react",
+  ],
+  function (t, n, r, o, a, i, l, s) {
+    var e,
+      u,
+      c,
+      d,
+      m = d || (d = o("react"));
+    function p(e, t, n) {
+      return (
+        t === void 0 && (t = ""),
+        n === void 0 &&
+          (n = o("WDSDialogBridge").captureWDSDialogRequestCheckpoint()),
+        _(o("WAWebStateUtils").unproxy(e), t, void 0, n)
+      );
+    }
+    function _(t, a, i, l) {
+      (i === void 0 && (i = o("WAWebActionToast.react").genId()),
+        l === void 0 &&
+          (l = o("WDSDialogBridge").captureWDSDialogRequestCheckpoint()));
+      var d = a.trim();
+      if (!d)
+        return (c || (c = n("Promise"))).reject(
+          new (o("WAWebMiscErrors").ActionError)(),
+        );
+      if (
+        o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(t.groupMetadata) !==
+          o("WAWebGroupType").GroupType.COMMUNITY &&
+        d === t.contact.name
+      )
+        return (c || (c = n("Promise"))).reject(
+          new (o("WAWebMiscErrors").ActionError)(),
+        );
+      var p = (
+          o("WAWebBackendRuntime").isWebDiBackendEnabled()
+            ? o("WAWebBackendRuntime").runtime(
+                o("WAWebGroupSettingsService").GroupSettingsService,
+              ).setGroupSubject
+            : o("WAWebGroupModifyInfoJob").setGroupSubject
+        )(t.id, d),
+        f = t.contact.name,
+        g;
+      o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(t.groupMetadata) ===
+      o("WAWebGroupType").GroupType.COMMUNITY
+        ? (g = new (o("WAWebActionToast.react").ActionType)(s._(/*BTDS*/ "")))
+        : (g = new (o("WAWebActionToast.react").ActionType)(s._(/*BTDS*/ "")));
+      var h = s._(/*BTDS*/ ""),
+        y = p
+          .then(function () {
+            if (
+              o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(
+                t.groupMetadata,
+              ) === o("WAWebGroupType").GroupType.COMMUNITY
+            )
+              return new (o("WAWebActionToast.react").ActionType)(
+                s._(/*BTDS*/ "", [s._param("community", d)]),
+              );
+            var e = f.trim() === "";
+            return new (o("WAWebActionToast.react").ActionType)(
+              s._(/*BTDS*/ "", [s._param("subject", d)]),
+              e
+                ? null
+                : {
+                    actionText: s._(/*BTDS*/ ""),
+                    actionHandler: function () {
+                      return _(t, f, i);
+                    },
+                  },
+            );
+          })
+          .catch(
+            o("WAFilteredCatch").filteredCatch(
+              o("WAWebBackendErrors").ServerStatusCodeError,
+              function (a) {
+                if (
+                  o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(
+                    t.groupMetadata,
+                  ) === o("WAWebGroupType").GroupType.COMMUNITY
+                ) {
+                  if (a.status === 530) {
+                    if (l()) {
+                      o(
+                        "WAWebCommunitySubjectChangePopups.react",
+                      ).openCommunitySubjectHalfSuccessErrorPopup(t.id);
+                      return;
+                    }
+                    return new (o("WAWebActionToast.react").ActionType)(
+                      o(
+                        "WAWebCommunitySubjectChangePopups.react",
+                      ).getCommunitySubjectHalfSuccessErrorTitle(),
+                      {
+                        actionText: r("WAWebFbtCommon")("Try again"),
+                        actionHandler: function () {
+                          var r = o("WAWebGetMaybeChatById").getMaybeChatById(
+                            t.id,
+                          );
+                          return r == null
+                            ? (c || (c = n("Promise"))).resolve(!1)
+                            : _(r, r.contact.name).catch(function (t) {
+                                return (
+                                  o("WALogger").WARN(
+                                    e ||
+                                      (e =
+                                        babelHelpers.taggedTemplateLiteralLoose(
+                                          [
+                                            "community_subject_popup:retry failed",
+                                          ],
+                                        )),
+                                  ),
+                                  !1
+                                );
+                              });
+                        },
+                      },
+                    );
+                  } else if (a.status >= 400)
+                    return new (o("WAWebActionToast.react").ActionType)(h);
+                }
+                if (a.status >= 400)
+                  return new (o("WAWebActionToast.react").ActionType)(
+                    s._(/*BTDS*/ ""),
+                  );
+              },
+            ),
+          )
+          .catch(function (e) {
+            return (
+              o("WALogger").WARN(
+                u ||
+                  (u = babelHelpers.taggedTemplateLiteralLoose([
+                    "models:chat:setSubject dropped",
+                  ])),
+              ),
+              o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(
+                t.groupMetadata,
+              ) === o("WAWebGroupType").GroupType.COMMUNITY
+                ? new (o("WAWebActionToast.react").ActionType)(h)
+                : new (o("WAWebActionToast.react").ActionType)(
+                    s._(/*BTDS*/ ""),
+                    {
+                      actionText: s._(/*BTDS*/ ""),
+                      actionHandler: function () {
+                        return _(t, d, i);
+                      },
+                    },
+                  )
+            );
+          });
+      return (
+        o("WAWebToastManager").ToastManager.open(
+          m.jsx(o("WAWebActionToast.react").ActionToast, {
+            id: i,
+            initialAction: g,
+            pendingAction: y,
+          }),
+        ),
+        p
+          .then(o("WAWebBoolFunc").returnTrue)
+          .catch(
+            o("WAFilteredCatch").filteredCatch(
+              o("WAWebBackendErrors").ServerStatusCodeError,
+              o("WAWebBoolFunc").returnFalse,
+            ),
+          )
+      );
+    }
+    l.setGroupSubject = p;
+  },
+  226,
+);

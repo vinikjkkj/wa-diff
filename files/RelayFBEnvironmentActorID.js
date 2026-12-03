@@ -1,10 +1,6 @@
 __d(
   "RelayFBEnvironmentActorID",
-  [
-    "invariant",
-    "react-compiler-runtime",
-    "react-relay/relay-hooks/useRelayEnvironment",
-  ],
+  ["invariant", "react-relay/relay-hooks/useRelayEnvironment"],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     function e(e) {
@@ -28,22 +24,12 @@ __d(
         : (typeof t.actorID == "string" || s(0, 163031), t.actorID);
     }
     function c() {
-      var t = o("react-compiler-runtime").c(2),
-        n = r("react-relay/relay-hooks/useRelayEnvironment")(),
-        a;
-      return (
-        t[0] !== n ? ((a = e(n)), (t[0] = n), (t[1] = a)) : (a = t[1]),
-        a
-      );
+      var t = r("react-relay/relay-hooks/useRelayEnvironment")();
+      return e(t);
     }
     function d() {
-      var e = o("react-compiler-runtime").c(2),
-        t = r("react-relay/relay-hooks/useRelayEnvironment")(),
-        n;
-      return (
-        e[0] !== t ? ((n = u(t)), (e[0] = t), (e[1] = n)) : (n = e[1]),
-        n
-      );
+      var e = r("react-relay/relay-hooks/useRelayEnvironment")();
+      return u(e);
     }
     ((l.getActorID = e),
       (l.getActorIDNullable = u),

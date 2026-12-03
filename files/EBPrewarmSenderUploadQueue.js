@@ -1,1 +1,23 @@
-__d("EBPrewarmSenderUploadQueue",["EBMinosLogger","EBSenderUploadQueue"],(function(t,n,r,o,a,i,l){"use strict";var e;function s(){try{o("EBSenderUploadQueue").ebSenderUploadQueue()}catch(t){o("EBMinosLogger").minosLogger.ERROR(e||(e=babelHelpers.taggedTemplateLiteralLoose(["unexpected error prewarming Sender Upload Queue: ",""])),t)}}l.prewarmSenderUploadQueue=s}),98);
+__d(
+  "EBPrewarmSenderUploadQueue",
+  ["EBMinosErrors", "EBSenderUploadQueue", "WmiErrorReport"],
+  function (t, n, r, o, a, i, l) {
+    "use strict";
+    function e() {
+      try {
+        o("EBSenderUploadQueue").ebSenderUploadQueue();
+      } catch (e) {
+        o("WmiErrorReport").reportWmiError(
+          o("EBMinosErrors").EBMinosErrors.classify(
+            e,
+            "prewarm_sender_upload_queue",
+            "db_init_failed",
+          ),
+          { loggerProject: "wmi_minos" },
+        );
+      }
+    }
+    l.prewarmSenderUploadQueue = e;
+  },
+  98,
+);

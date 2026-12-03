@@ -209,7 +209,7 @@ __d(
           });
         },
       },
-      $ = {
+      C = {
         $import: function $import(e, t) {
           var n = q(t.nodeName.toLowerCase());
           return (
@@ -248,16 +248,16 @@ __d(
         ]
       );
     }
-    var C = {
+    var $ = {
         $import: function $import(e, t) {
-          return R(e, t, F());
+          return R(e, t, P());
         },
         match: _require_LexicalHtml.sel.tag("blockquote"),
         name: "@lexical/rich-text/blockquote",
       },
       O = {
         $import: function $import(e, t) {
-          return R(e, t, F({ shadowRoot: !0 }));
+          return R(e, t, P({ shadowRoot: !0 }));
         },
         match: _require_LexicalHtml.sel.tag("blockquote"),
         name: "@lexical/rich-text/blockquote-shadow-root",
@@ -270,8 +270,8 @@ __d(
         name: "@lexical/rich-text/blockquote-container",
       },
       D = [
-        $,
         C,
+        $,
         {
           $import: function $import(e, t, n) {
             var o = t.firstChild;
@@ -310,7 +310,7 @@ __d(
             lowercase: { enter: !0, space: !0, tab: !0 },
             uppercase: { enter: !0, space: !0, tab: !0 },
           },
-          shouldHandlePasteAsFiles: re,
+          shouldHandlePasteAsFiles: ie,
         },
         conflictsWith: ["LexicalPlainText"],
         dependencies: [
@@ -344,7 +344,7 @@ __d(
             var _o$getOutput2 = o.getOutput(),
               t = _o$getOutput2.escapeFormatTriggers,
               n = _o$getOutput2.shouldHandlePasteAsFiles;
-            return ie(e, t, n);
+            return se(e, t, n);
           });
         },
       },
@@ -352,7 +352,7 @@ __d(
         dependencies: [E],
         name: "@lexical/rich-text/QuoteContainer",
         nodes: function nodes() {
-          return [_v];
+          return [_F];
         },
       },
       I = {
@@ -365,7 +365,7 @@ __d(
               with: function _with() {
                 return b();
               },
-              withKlass: _v,
+              withKlass: _F,
             },
           ];
         },
@@ -425,7 +425,7 @@ __d(
         return { element: t };
       };
       y.importJSON = function importJSON(e) {
-        return F().updateFromJSON(e);
+        return P().updateFromJSON(e);
       };
       _proto.insertNewAfter = function insertNewAfter(e, t) {
         var n = require("Lexical").$createParagraphNode();
@@ -458,24 +458,24 @@ __d(
       };
       return y;
     })(_require_Lexical.ElementNode);
-    function F(e) {
+    function P(e) {
       var t = require("Lexical").$applyNodeReplacement(new _y2());
       return e && e.shadowRoot ? t.setIsShadowRoot(!0) : t;
     }
-    function P(e) {
+    function v(e) {
       (require("Lexical").$getState(e, A) &&
         require("Lexical").$setState(e, A, !1),
         e.isEmpty() && e.append(require("Lexical").$createParagraphNode()));
     }
-    var _v = (function (_y) {
-      function v() {
+    var _F = (function (_y) {
+      function F() {
         return _y.apply(this, arguments) || this;
       }
-      babelHelpers.inheritsLoose(v, _y);
-      var _proto2 = v.prototype;
+      babelHelpers.inheritsLoose(F, _y);
+      var _proto2 = F.prototype;
       _proto2.$config = function $config() {
         return this.config("quote-container", {
-          $transform: P,
+          $transform: v,
           children: "block",
           extends: _y2,
         });
@@ -492,10 +492,10 @@ __d(
           ? require("Lexical").$setState(t, A, !1)
           : t;
       };
-      return v;
+      return F;
     })(_y2);
     function b() {
-      return require("Lexical").$create(_v);
+      return require("Lexical").$create(_F);
     }
     var L = _require_Lexical.nodeSchema()({
       tag: _require_Lexical.withField(
@@ -656,7 +656,7 @@ __d(
       );
     }
     function k(e) {
-      var t = F();
+      var t = P();
       return (
         require("Lexical").$setFormatFromDOM(t, e),
         require("Lexical").setNodeIndentFromDOM(e, t),
@@ -685,20 +685,42 @@ __d(
       );
     }
     function H(e) {
+      var t = e.getNodes();
+      if (
+        1 !== t.length ||
+        !require("Lexical").$isDecoratorNode(t[0]) ||
+        t[0].isInline()
+      )
+        return !1;
+      var n = t[0].getNextSibling();
+      if (
+        require("Lexical").$isElementNode(n) &&
+        !n.isInline() &&
+        n.isEmpty() &&
+        n.canBeEmpty()
+      )
+        n.select();
+      else {
+        var _e7 = require("Lexical").$createParagraphNode();
+        (t[0].insertAfter(_e7), _e7.select());
+      }
+      return !0;
+    }
+    function W(e) {
       var t = e.focus;
       return (
         "root" === t.key &&
         t.offset === require("Lexical").$getRoot().getChildrenSize()
       );
     }
-    function W(e) {
+    function U(e) {
       var t = e.focus;
       return "root" === t.key && 0 === t.offset;
     }
-    function U(e, t) {
+    function Q(e, t) {
       if (!e.isCollapsed()) return !1;
       var n = "next" === t;
-      if (!(n ? H(e) : W(e))) return !1;
+      if (!(n ? W(e) : U(e))) return !1;
       var o = e.focus.offset;
       return require("Lexical").$needsBlockCursorBeside(
         require("Lexical")
@@ -706,7 +728,7 @@ __d(
           .getChildAtIndex(n ? o - 1 : o),
       );
     }
-    function Q(e, t, n, o) {
+    function G(e, t, n, o) {
       var i = !1,
         s = null;
       if (e.isCollapsed() && "text" === e.anchor.type) {
@@ -742,12 +764,12 @@ __d(
       }
       a && e.setStyle("");
     }
-    var G = {
+    var J = {
       capitalize: { enter: !0, space: !0, tab: !0 },
       lowercase: { enter: !0, space: !0, tab: !0 },
       uppercase: { enter: !0, space: !0, tab: !0 },
     };
-    function J(e, t) {
+    function j(e, t) {
       return (
         (function (e, t) {
           if (!e.isCollapsed()) return !1;
@@ -774,32 +796,32 @@ __d(
             s.focus,
           );
           var l = a.anchor.origin;
-          for (var _e7 of a) {
+          for (var _e8 of a) {
             if (
-              !require("Lexical").$isSiblingCaret(_e7) ||
-              !_e7.origin.is(l.getParent())
+              !require("Lexical").$isSiblingCaret(_e8) ||
+              !_e8.origin.is(l.getParent())
             )
               return !1;
-            l = _e7.origin;
+            l = _e8.origin;
           }
           var c = o;
-          for (var _e8 of require("Lexical").$extendCaretToRange(
+          for (var _e9 of require("Lexical").$extendCaretToRange(
             require("Lexical").$getSiblingCaret(o, t),
           )) {
-            if (!_e8.origin.is(c.getParent())) {
-              if (require("Lexical").$needsBlockCursorBeside(_e8.origin)) {
-                var _e9 = require("Lexical").$getSiblingCaret(c, t);
+            if (!_e9.origin.is(c.getParent())) {
+              if (require("Lexical").$needsBlockCursorBeside(_e9.origin)) {
+                var _e0 = require("Lexical").$getSiblingCaret(c, t);
                 return (
                   require("Lexical").$setSelectionFromCaretRange(
-                    require("Lexical").$getCaretRange(_e9, _e9),
+                    require("Lexical").$getCaretRange(_e0, _e0),
                   ),
                   !0
                 );
               }
               break;
             }
-            if (!require("Lexical").$isShadowRootNode(_e8.origin)) break;
-            c = _e8.origin;
+            if (!require("Lexical").$isShadowRootNode(_e9.origin)) break;
+            c = _e9.origin;
           }
           return !1;
         })(e, t) ||
@@ -823,7 +845,7 @@ __d(
         })(e, t)
       );
     }
-    function j(e) {
+    function V(e) {
       return (
         require("Lexical").$isDecoratorNode(e) &&
         !e.isInline() &&
@@ -831,11 +853,11 @@ __d(
         e.isKeyboardSelectable()
       );
     }
-    function V(e) {
+    function X(e) {
       var t = require("Lexical").$createNodeSelection();
       (t.add(e), require("Lexical").$setSelection(t));
     }
-    function X(e, t) {
+    function Z(e, t) {
       if (!e.isCollapsed()) return !1;
       var n = e.focus,
         o = n.getNode(),
@@ -846,8 +868,8 @@ __d(
         require("Lexical").$isElementNode(o) &&
         require("Lexical").$isRootOrShadowRoot(o)
       ) {
-        var _e0 = s.getNodeAtCaret();
-        return !(null === _e0 || !j(_e0) || (V(_e0.__key), 0));
+        var _e1 = s.getNodeAtCaret();
+        return !(null === _e1 || !V(_e1) || (X(_e1.__key), 0));
       }
       var a = require("Lexical").$findMatchingParent(
         require("Lexical").$isElementNode(o) ? o : o.getParentOrThrow(),
@@ -861,8 +883,8 @@ __d(
       );
       if (null === a) return !1;
       var l = require("Lexical").$getSiblingCaret(a, i).getNodeAtCaret();
-      if (null === l || !j(l)) return !1;
-      if (0 === a.getTextContentSize()) return (V(l.__key), !0);
+      if (null === l || !V(l)) return !1;
+      if (0 === a.getTextContentSize()) return (X(l.__key), !0);
       var c = require("Lexical").$getEditor().getRootElement();
       if (null === c) return !1;
       var d = require("Lexical").getDOMSelection(c.ownerDocument.defaultView);
@@ -874,20 +896,20 @@ __d(
       d.modify("move", t ? "backward" : "forward", "line");
       var p = d.anchorNode,
         h = d.anchorOffset;
-      if (null === p) return (Z(d, u, g, f, m), !1);
+      if (null === p) return (ee(d, u, g, f, m), !1);
       var _ = require("Lexical").$getNearestNodeFromDOMNode(p);
       return (
-        Z(d, u, g, f, m),
+        ee(d, u, g, f, m),
         null !== _ &&
           ((p === u && h === g) ||
             (!_.is(a) && !require("Lexical").$hasAncestor(_, a))) &&
-          (V(l.__key), !0)
+          (X(l.__key), !0)
       );
     }
-    function Z(e, t, n, o, r) {
+    function ee(e, t, n, o, r) {
       null !== t && null !== o && e.setBaseAndExtent(t, n, o, r);
     }
-    function ee(t, n) {
+    function te(t, n) {
       if (!t.isCollapsed()) return !1;
       var o = t.focus.getNode(),
         i = require("Lexical").$findMatchingParent(
@@ -903,12 +925,12 @@ __d(
       var l = a.ownerDocument.defaultView;
       if (null === l) return !1;
       var c = !1;
-      for (var _e1 of i.getChildren())
-        if (require("Lexical").$isElementNode(_e1) && _e1.isInline()) {
-          var _t2 = s.getElementByKey(_e1.getKey());
+      for (var _e10 of i.getChildren())
+        if (require("Lexical").$isElementNode(_e10) && _e10.isInline()) {
+          var _t2 = s.getElementByKey(_e10.getKey());
           if (null !== _t2) {
-            var _e10 = l.getComputedStyle(_t2).display;
-            if ("inline-grid" === _e10 || "inline-flex" === _e10) {
+            var _e11 = l.getComputedStyle(_t2).display;
+            if ("inline-grid" === _e11 || "inline-flex" === _e11) {
               c = !0;
               break;
             }
@@ -919,18 +941,18 @@ __d(
         u = require("Lexical").$getSiblingCaret(i, d).getNodeAtCaret();
       if (null === u || !require("Lexical").$isElementNode(u)) {
         if (n) {
-          var _e11 = i.getFirstDescendant();
-          require("Lexical").$isTextNode(_e11)
-            ? _e11.select(0, 0)
+          var _e12 = i.getFirstDescendant();
+          require("Lexical").$isTextNode(_e12)
+            ? _e12.select(0, 0)
             : i.select(0, 0);
         } else {
-          var _e12 = i.getLastDescendant();
-          if (require("Lexical").$isTextNode(_e12)) {
-            var _t3 = _e12.getTextContentSize();
-            _e12.select(_t3, _t3);
+          var _e13 = i.getLastDescendant();
+          if (require("Lexical").$isTextNode(_e13)) {
+            var _t3 = _e13.getTextContentSize();
+            _e13.select(_t3, _t3);
           } else {
-            var _e13 = i.getChildrenSize();
-            i.select(_e13, _e13);
+            var _e14 = i.getChildrenSize();
+            i.select(_e14, _e14);
           }
         }
         return !0;
@@ -947,11 +969,11 @@ __d(
       if (p.height > 0) {
         var _n4 = require("LexicalClipboard").caretFromPoint(p.left, _, a);
         if (null !== _n4 && g.contains(_n4.node)) {
-          var _e14 = a.ownerDocument.createRange();
+          var _e15 = a.ownerDocument.createRange();
           return (
-            _e14.setStart(_n4.node, _n4.offset),
-            _e14.collapse(!0),
-            t.applyDOMRange(_e14),
+            _e15.setStart(_n4.node, _n4.offset),
+            _e15.collapse(!0),
+            t.applyDOMRange(_e15),
             (t.dirty = !0),
             !0
           );
@@ -959,15 +981,15 @@ __d(
       }
       var N = n ? u.getLastDescendant() : u.getFirstDescendant();
       if (require("Lexical").$isTextNode(N)) {
-        var _e15 = n ? N.getTextContentSize() : 0;
-        N.select(_e15, _e15);
+        var _e16 = n ? N.getTextContentSize() : 0;
+        N.select(_e16, _e16);
       } else {
-        var _e16 = u.getChildrenSize();
-        u.select(n ? _e16 : 0, n ? _e16 : 0);
+        var _e17 = u.getChildrenSize();
+        u.select(n ? _e17 : 0, n ? _e17 : 0);
       }
       return !0;
     }
-    function te(e, t) {
+    function ne(e, t) {
       var n = require("Lexical").$getSiblingCaret(e, t),
         o = n.getAdjacentCaret();
       null !== o &&
@@ -981,7 +1003,7 @@ __d(
           ? e.selectNext(0, 0)
           : e.selectPrevious();
     }
-    function ne(e, t) {
+    function oe(e, t) {
       var n = e
           .getNodes()
           .map(function (e) {
@@ -991,8 +1013,8 @@ __d(
         o = n[0],
         i = n[n.length - 1];
       if (!o || !i) return !1;
-      for (var _e17 = 0; _e17 < n.length - 1; _e17++)
-        if (!n[_e17 + 1].origin.is(n[_e17].getNodeAtCaret())) return !1;
+      for (var _e18 = 0; _e18 < n.length - 1; _e18++)
+        if (!n[_e18 + 1].origin.is(n[_e18].getNodeAtCaret())) return !1;
       return (
         require("Lexical").$setSelectionFromCaretRange(
           require("Lexical").$getCaretRangeInDirection(
@@ -1007,7 +1029,7 @@ __d(
         !0
       );
     }
-    function oe(e, t, n) {
+    function re(e, t, n) {
       var _r$$findMatchingParen;
       (n.preventDefault(), n.stopPropagation());
       var o = e.getNodes();
@@ -1032,16 +1054,36 @@ __d(
         l = t ? 0 : a.getChildrenSize();
       return (a.select(l, l), !0);
     }
-    function re(e, t) {
+    function ie(e, t) {
       return e.length > 0 && !t;
     }
-    function ie(i, s, a) {
+    function se(i, s, a) {
       if (s === void 0) {
-        s = require("LexicalExtensionSignals").signal(G);
+        s = require("LexicalExtensionSignals").signal(J);
       }
       if (a === void 0) {
-        a = require("LexicalExtensionSignals").signal(re);
+        a = require("LexicalExtensionSignals").signal(ie);
       }
+      var l = function l(e) {
+        var t = require("Lexical").$getSelection();
+        return !(
+          !require("Lexical").$isNodeSelection(t) ||
+          e.defaultPrevented ||
+          1 !== e.key.length ||
+          e.metaKey ||
+          ((e.ctrlKey || (e.altKey && !require("Lexical").IS_APPLE)) &&
+            !e.getModifierState("AltGraph")) ||
+          require("Lexical").$isEventFromEmbeddedInput(e) ||
+          z(require("Lexical").getComposedEventTarget(e)) ||
+          !H(t) ||
+          (e.preventDefault(),
+          i.dispatchCommand(
+            require("Lexical").CONTROLLED_TEXT_INSERTION_COMMAND,
+            e.key,
+          ),
+          0)
+        );
+      };
       return require("Lexical").mergeRegister(
         i.registerCommand(
           require("Lexical").CLICK_COMMAND,
@@ -1050,15 +1092,15 @@ __d(
             if (require("Lexical").$isNodeSelection(t)) {
               var _n5 = e.target;
               if (require("Lexical").isHTMLElement(_n5))
-                for (var _e18 of t.getNodes()) {
-                  var _t4 = i.getElementByKey(_e18.getKey());
+                for (var _e19 of t.getNodes()) {
+                  var _t4 = i.getElementByKey(_e19.getKey());
                   if (null !== _t4 && _t4.contains(_n5)) return !1;
                 }
               return (t.clear(), !0);
             }
             return (
               require("Lexical").$isRangeSelection(t) &&
-                Q(t, "click", "both", s.peek()),
+                G(t, "click", "both", s.peek()),
               !1
             );
           },
@@ -1110,8 +1152,8 @@ __d(
                   i,
                 );
               else if (require("Lexical").$isRangeSelection(n)) {
-                var _e19 = t.data;
-                return (_e19 && n.insertText(_e19), !0);
+                var _e20 = t.data;
+                return (_e20 && n.insertText(_e20), !0);
               }
             }
             return !0;
@@ -1177,33 +1219,22 @@ __d(
         ),
         i.registerCommand(
           require("Lexical").BEFORE_INPUT_COMMAND,
+          function (e, t) {
+            if (t !== i) return !1;
+            var n = require("Lexical").$getSelection();
+            return (
+              require("Lexical").$isNodeSelection(n) &&
+                "insertText" === e.inputType &&
+                H(n),
+              !1
+            );
+          },
+          require("Lexical").COMMAND_PRIORITY_LOW,
+        ),
+        i.registerCommand(
+          require("Lexical").KEY_DOWN_COMMAND,
           function (e) {
-            var t = require("Lexical").$getSelection();
-            if (
-              require("Lexical").$isNodeSelection(t) &&
-              "insertText" === e.inputType
-            ) {
-              var _e20 = t.getNodes();
-              if (
-                1 === _e20.length &&
-                require("Lexical").$isDecoratorNode(_e20[0]) &&
-                !_e20[0].isInline()
-              ) {
-                var _t6 = _e20[0].getNextSibling();
-                if (
-                  require("Lexical").$isElementNode(_t6) &&
-                  !_t6.isInline() &&
-                  _t6.isEmpty() &&
-                  _t6.canBeEmpty()
-                )
-                  _t6.select();
-                else {
-                  var _t7 = require("Lexical").$createParagraphNode();
-                  (_e20[0].insertAfter(_t7), _t7.select());
-                }
-              }
-            }
-            return !1;
+            return " " !== e.key && l(e);
           },
           require("Lexical").COMMAND_PRIORITY_LOW,
         ),
@@ -1274,17 +1305,17 @@ __d(
             if (require("Lexical").$isNodeSelection(t)) {
               var _n7 = t.getNodes();
               if (_n7.length > 0) {
-                if (!e.shiftKey || !ne(t, "previous"))
-                  return (e.preventDefault(), te(_n7[0], "previous"), !0);
+                if (!e.shiftKey || !oe(t, "previous"))
+                  return (e.preventDefault(), ne(_n7[0], "previous"), !0);
                 t = require("Lexical").$getSelection();
               }
             }
             if (require("Lexical").$isRangeSelection(t)) {
-              if (W(t)) return (e.preventDefault(), !0);
-              if (!e.shiftKey && J(t, "previous"))
+              if (U(t)) return (e.preventDefault(), !0);
+              if (!e.shiftKey && j(t, "previous"))
                 return (e.preventDefault(), !0);
-              if (!e.shiftKey && X(t, !0)) return (e.preventDefault(), !0);
-              if (!e.shiftKey && ee(t, !0)) return (e.preventDefault(), !0);
+              if (!e.shiftKey && Z(t, !0)) return (e.preventDefault(), !0);
+              if (!e.shiftKey && te(t, !0)) return (e.preventDefault(), !0);
             }
             return !1;
           },
@@ -1297,16 +1328,16 @@ __d(
             if (require("Lexical").$isNodeSelection(t)) {
               var _n8 = t.getNodes();
               if (_n8.length > 0) {
-                if (!e.shiftKey || !ne(t, "next"))
-                  return (e.preventDefault(), te(_n8[0], "next"), !0);
+                if (!e.shiftKey || !oe(t, "next"))
+                  return (e.preventDefault(), ne(_n8[0], "next"), !0);
                 t = require("Lexical").$getSelection();
               }
             }
             if (require("Lexical").$isRangeSelection(t)) {
-              if (H(t)) return (e.preventDefault(), !0);
-              if (!e.shiftKey && J(t, "next")) return (e.preventDefault(), !0);
-              if (!e.shiftKey && X(t, !1)) return (e.preventDefault(), !0);
-              if (!e.shiftKey && ee(t, !1)) return (e.preventDefault(), !0);
+              if (W(t)) return (e.preventDefault(), !0);
+              if (!e.shiftKey && j(t, "next")) return (e.preventDefault(), !0);
+              if (!e.shiftKey && Z(t, !1)) return (e.preventDefault(), !0);
+              if (!e.shiftKey && te(t, !1)) return (e.preventDefault(), !0);
             }
             return !1;
           },
@@ -1322,8 +1353,8 @@ __d(
                 var _i = require("LexicalSelection").$isParentRTL(_o5[0])
                   ? "next"
                   : "previous";
-                if (!e.shiftKey || !ne(t, _i))
-                  return (e.preventDefault(), te(_o5[0], _i), !0);
+                if (!e.shiftKey || !oe(t, _i))
+                  return (e.preventDefault(), ne(_o5[0], _i), !0);
                 t = require("Lexical").$getSelection();
               }
             }
@@ -1331,10 +1362,10 @@ __d(
             var o = require("LexicalSelection").$isParentRTL(t.anchor.getNode())
               ? "next"
               : "previous";
-            if (U(t, o)) return (e.preventDefault(), !0);
-            if (!e.shiftKey && J(t, o)) return (e.preventDefault(), !0);
+            if (Q(t, o)) return (e.preventDefault(), !0);
+            if (!e.shiftKey && j(t, o)) return (e.preventDefault(), !0);
             if (
-              (e.shiftKey || Q(t, "arrow", "start", s.peek()),
+              (e.shiftKey || G(t, "arrow", "start", s.peek()),
               require("LexicalSelection").$shouldOverrideDefaultCharacterSelection(
                 t,
                 !0,
@@ -1361,8 +1392,8 @@ __d(
                 var _i2 = require("LexicalSelection").$isParentRTL(_o7[0])
                   ? "previous"
                   : "next";
-                if (!e.shiftKey || !ne(t, _i2))
-                  return (e.preventDefault(), te(_o7[0], _i2), !0);
+                if (!e.shiftKey || !oe(t, _i2))
+                  return (e.preventDefault(), ne(_o7[0], _i2), !0);
                 t = require("Lexical").$getSelection();
               }
             }
@@ -1370,10 +1401,10 @@ __d(
             var o = require("LexicalSelection").$isParentRTL(t.anchor.getNode())
               ? "previous"
               : "next";
-            if (U(t, o)) return (e.preventDefault(), !0);
-            if (!e.shiftKey && J(t, o)) return (e.preventDefault(), !0);
+            if (Q(t, o)) return (e.preventDefault(), !0);
+            if (!e.shiftKey && j(t, o)) return (e.preventDefault(), !0);
             if (
-              (e.shiftKey || Q(t, "arrow", "end", s.peek()),
+              (e.shiftKey || G(t, "arrow", "end", s.peek()),
               require("LexicalSelection").$shouldOverrideDefaultCharacterSelection(
                 t,
                 !1,
@@ -1462,7 +1493,7 @@ __d(
                 (t = _e21[0].selectNext());
             }
             if (!require("Lexical").$isRangeSelection(t)) return !1;
-            if ((Q(t, "enter", "both", s.peek()), null !== e)) {
+            if ((G(t, "enter", "both", s.peek()), null !== e)) {
               if (
                 (require("Lexical").IS_IOS ||
                   require("Lexical").IS_SAFARI ||
@@ -1505,21 +1536,21 @@ __d(
                 );
               if (null !== _a2) {
                 var _e22 = _a2.offset,
-                  _t8 = _a2.node,
-                  _n9 = require("Lexical").$getNearestNodeFromDOMNode(_t8);
+                  _t6 = _a2.node,
+                  _n9 = require("Lexical").$getNearestNodeFromDOMNode(_t6);
                 if (null !== _n9) {
-                  var _t9 = require("Lexical").$createRangeSelection();
+                  var _t7 = require("Lexical").$createRangeSelection();
                   if (require("Lexical").$isTextNode(_n9))
-                    (_t9.anchor.set(_n9.getKey(), _e22, "text"),
-                      _t9.focus.set(_n9.getKey(), _e22, "text"));
+                    (_t7.anchor.set(_n9.getKey(), _e22, "text"),
+                      _t7.focus.set(_n9.getKey(), _e22, "text"));
                   else {
                     var _e23 = _n9.getParentOrThrow().getKey(),
                       _o0 = _n9.getIndexWithinParent() + 1;
-                    (_t9.anchor.set(_e23, _o0, "element"),
-                      _t9.focus.set(_e23, _o0, "element"));
+                    (_t7.anchor.set(_e23, _o0, "element"),
+                      _t7.focus.set(_e23, _o0, "element"));
                   }
                   var _o1 =
-                    require("Lexical").$normalizeSelection__EXPERIMENTAL(_t9);
+                    require("Lexical").$normalizeSelection__EXPERIMENTAL(_t7);
                   require("Lexical").$setSelection(_o1);
                 }
               }
@@ -1699,12 +1730,12 @@ __d(
         ),
         i.registerCommand(
           require("Lexical").KEY_SPACE_COMMAND,
-          function () {
-            var e = require("Lexical").$getSelection();
+          function (e) {
+            var t = require("Lexical").$getSelection();
             return (
-              require("Lexical").$isRangeSelection(e) &&
-                Q(e, "space", "both", s.peek()),
-              !1
+              require("Lexical").$isRangeSelection(t) &&
+                G(t, "space", "both", s.peek()),
+              l(e)
             );
           },
           require("Lexical").COMMAND_PRIORITY_EDITOR,
@@ -1715,7 +1746,7 @@ __d(
             var e = require("Lexical").$getSelection();
             return (
               require("Lexical").$isRangeSelection(e) &&
-                Q(e, "tab", "both", s.peek()),
+                G(e, "tab", "both", s.peek()),
               !1
             );
           },
@@ -1725,7 +1756,7 @@ __d(
           require("Lexical").MOVE_TO_END,
           function (e) {
             var t = require("Lexical").$getSelection();
-            if (require("Lexical").$isNodeSelection(t)) return oe(t, !1, e);
+            if (require("Lexical").$isNodeSelection(t)) return re(t, !1, e);
             if (!require("Lexical").$isRangeSelection(t)) return !1;
             var n = t.anchor;
             if ("element" !== n.type || 0 !== n.offset) return !1;
@@ -1749,7 +1780,7 @@ __d(
           require("Lexical").MOVE_TO_START,
           function (e) {
             var t = require("Lexical").$getSelection();
-            if (require("Lexical").$isNodeSelection(t)) return oe(t, !0, e);
+            if (require("Lexical").$isNodeSelection(t)) return re(t, !0, e);
             if (!require("Lexical").$isRangeSelection(t)) return !1;
             var n = t.anchor,
               o = t.focus,
@@ -1786,10 +1817,10 @@ __d(
     ((exports.eventFiles = require("LexicalUtils").eventFiles),
       (exports.$createHeadingNode = q),
       (exports.$createQuoteContainerNode = b),
-      (exports.$createQuoteNode = F),
+      (exports.$createQuoteNode = P),
       (exports.$isHeadingNode = B),
       (exports.$isQuoteContainerNode = function (e) {
-        return e instanceof _v;
+        return e instanceof _F;
       }),
       (exports.$isQuoteNode = function (e) {
         return e instanceof _y2;
@@ -1798,16 +1829,16 @@ __d(
       (exports.HeadingAnnounceExtension = N),
       (exports.HeadingNode = _K),
       (exports.QuoteContainerExtension = M),
-      (exports.QuoteContainerNode = _v),
+      (exports.QuoteContainerNode = _F),
       (exports.QuoteContainerReplacementExtension = I),
       (exports.QuoteContainerRule = S),
       (exports.QuoteNode = _y2),
       (exports.RichTextExtension = E),
       (exports.RichTextImportRules = D),
       (exports.ShadowRootQuoteRule = O),
-      (exports.defaultShouldHandlePasteAsFiles = re),
+      (exports.defaultShouldHandlePasteAsFiles = ie),
       (exports.quoteShadowRootState = A),
-      (exports.registerRichText = ie));
+      (exports.registerRichText = se));
   },
   null,
 );

@@ -5,6 +5,7 @@ __d(
     "FBLogger",
     "WeakRefApiUtils",
     "clearInterval",
+    "err",
     "performance",
     "setInterval",
     "uuidv4",
@@ -72,7 +73,7 @@ __d(
           return { ref: t, approxSize: r, lastScaned: e };
         }),
         (n.$11 = function () {
-          return new Error("no error").stack;
+          return r("err")("no error").stack;
         }),
         (n.$6 = function () {
           if (
@@ -126,9 +127,10 @@ __d(
           return this.$2;
         }),
         (n.$12 = function () {
+          var e = d;
           (u || (u = r("ExecutionEnvironment"))).canUseDOM &&
-            d.gc != null &&
-            d.gc();
+            e.gc != null &&
+            e.gc();
         }),
         (n.start = function () {
           var e = this;

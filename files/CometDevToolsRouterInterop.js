@@ -112,10 +112,11 @@ __d(
             case "jump": {
               if (n === r("CometRouterDebugUtils").getCurrentStateKey()) break;
               var u = r("CometRouterDebugUtils").getHistoryStack(),
-                c =
-                  u.indexOf(n) -
-                  u.indexOf(r("CometRouterDebugUtils").getCurrentStateKey());
-              r("CometRouterDebugUtils").navigatePreviousState(c);
+                c = r("CometRouterDebugUtils").getCurrentStateKey(),
+                d =
+                  (typeof n == "string" ? u.indexOf(n) : -1) -
+                  (c != null ? u.indexOf(c) : -1);
+              r("CometRouterDebugUtils").navigatePreviousState(d);
               break;
             }
             default:

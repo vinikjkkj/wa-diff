@@ -1,1 +1,72 @@
-__d("WAWebContactsAndGroupsMessageAction",["WAWebContactsAndGroupsContactActions","WAWebContactsAndGroupsMessageCard.react","WAWebContactsAndGroupsPageEvents","WDSDialogBridge","react","useWAWebListener","useWAWebOnUnmount"],function(t,n,r,o,a,i,l){var e,s=e||(e=o("react")),u=e.useRef;function c(e){o("WDSDialogBridge").openWDSDialog(s.jsx(r("WAWebContactsAndGroupsMessageCard.react"),{contact:e,onClose:o("WDSDialogBridge").closeWDSDialog,onUnblock:function(){return o("WAWebContactsAndGroupsContactActions").unblockContactFromContactsAndGroups(e,function(t){return s.jsx(d,{contact:e,children:t})})}},e.id.toString()))}function d(e){var t=e.children,n=e.contact,a=u(!0);return o("useWAWebListener").useListener(o("WAWebContactsAndGroupsPageEvents").contactsAndGroupsPageEvents,"close",function(){a.current=!1}),r("useWAWebOnUnmount")(function(){a.current&&c(n)}),t}d.displayName=d.name+" [from "+i.id+"]",l.openContactsAndGroupsMessage=c},98);
+__d(
+  "WAWebContactsAndGroupsMessageAction",
+  [
+    "WALogger",
+    "WAWebContactCollection",
+    "WAWebContactsAndGroupsContactActions",
+    "WAWebContactsAndGroupsMessageCard.react",
+    "WAWebContactsAndGroupsPageEvents",
+    "WDSDialogBridge",
+    "react",
+    "useWAWebListener",
+    "useWAWebOnUnmount",
+  ],
+  function (t, n, r, o, a, i, l) {
+    var e,
+      s,
+      u = s || (s = o("react")),
+      c = s.useRef;
+    function d(e) {
+      o("WDSDialogBridge").openWDSDialog(
+        u.jsx(
+          r("WAWebContactsAndGroupsMessageCard.react"),
+          {
+            contactId: e.id,
+            onClose: o("WDSDialogBridge").closeWDSDialog,
+            onUnblock: function () {
+              return o(
+                "WAWebContactsAndGroupsContactActions",
+              ).unblockContactFromContactsAndGroups(e, function (t) {
+                return u.jsx(m, { contactId: e.id, children: t });
+              });
+            },
+          },
+          e.id.toString(),
+        ),
+      );
+    }
+    function m(t) {
+      var n = t.children,
+        a = t.contactId,
+        i = c(!0);
+      return (
+        o("useWAWebListener").useListener(
+          o("WAWebContactsAndGroupsPageEvents").contactsAndGroupsPageEvents,
+          "close",
+          function () {
+            i.current = !1;
+          },
+        ),
+        r("useWAWebOnUnmount")(function () {
+          if (i.current) {
+            var t = o("WAWebContactCollection").ContactCollection.get(a);
+            if (t == null) {
+              o("WALogger").WARN(
+                e ||
+                  (e = babelHelpers.taggedTemplateLiteralLoose([
+                    "[contacts-and-groups] reopening the message card skipped, contact not in the collection",
+                  ])),
+              );
+              return;
+            }
+            d(t);
+          }
+        }),
+        n
+      );
+    }
+    ((m.displayName = m.name + " [from " + i.id + "]"),
+      (l.openContactsAndGroupsMessage = d));
+  },
+  98,
+);

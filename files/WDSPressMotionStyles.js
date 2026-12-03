@@ -10,10 +10,10 @@ __d(
         transitionTimingFunction: "xum2xem",
         $$css: !0,
       },
-      compact: { transform: "x9f2ct2", $$css: !0 },
-      small: { transform: "x1ba7oh7", $$css: !0 },
-      medium: { transform: "x18lj4g", $$css: !0 },
-      large: { transform: "xu3cqi0", $$css: !0 },
+      compact: { transform: "x9f2ct2 xuupxpy", $$css: !0 },
+      small: { transform: "x1ba7oh7 xuupxpy", $$css: !0 },
+      medium: { transform: "x18lj4g xuupxpy", $$css: !0 },
+      large: { transform: "xu3cqi0 xuupxpy", $$css: !0 },
     };
     l.WDSPressMotionStyles = e;
   },

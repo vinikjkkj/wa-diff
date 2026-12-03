@@ -1,1 +1,236 @@
-__d("WAWebMediaUploadMediaWithPrep",["invariant","WALogger","WAMediaCalculateFilehash","WAWebABProps","WAWebCanvasUtils","WAWebCryptoRandomMediaKey","WAWebImageUtils","WAWebMediaConstants","WAWebMediaEntry","WAWebMediaGatingShouldClearUploadedBlobs","WAWebMediaInMemoryKeyCache","WAWebMediaMmsV4Upload","WAWebMediaPrepHelpers","WAWebMediaUploadMmsThumbnail","WAWebMmsMediaTypes","WAWebMsgType","WAWebNullFunc","WAWebURLUtils","WAWebWamEnumUploadOriginType","nullthrows"],function(t,n,r,o,a,i,l,s){var e,u,c,d;async function m(t,n){var a,i,l,m,p=t.mediaObject;p||o("WALogger").ERROR(e||(e=babelHelpers.taggedTemplateLiteralLoose(["Assertion failed!"]))).sendLogs("media-fault: incorrect media object for created msg"),p||s(0,56330);var _=o("WAWebMmsMediaTypes").getMsgMediaType(t),f,g=(a=n.canEnableFastForward)!=null?a:!0;g===!0&&(f=o("WAWebMediaMmsV4Upload").getUploadEntryForMediaType(p.entries,n.isMediaCryptoExpectedForChat===!0,_));var h=f instanceof o("WAWebMediaEntry").EncryptedMediaEntry?{key:f.mediaKey,timestamp:f.mediaKeyTimestamp}:r("WAWebCryptoRandomMediaKey")(),y=p.contentInfo,C=y.fullPreviewData,b=y.fullPreviewSize,v=t.safe(),S=o("WAWebMediaPrepHelpers").shouldUploadThumbnail(v),R=o("WAWebABProps").getABPropConfigValue("wa_web_enable_status_hq_thumbnail"),L=!1,E=!1;R?(L=(!C||C.size()>o("WAWebMediaConstants").MICRO_THUMBNAIL_MAX_FILE_SIZE_BYTES)&&S,E=v.type===o("WAWebMsgType").MSG_TYPE.STICKER_PACK&&S):(L=!C&&S,E=S);var k=!b&&S,I=t.body;if((L||k||E)&&p.contentInfo.preview)try{var T=await o("WAWebImageUtils").base64ImageToCanvas(p.contentInfo.preview.url()),D=L?o("WAWebABProps").getABPropConfigValue("web_pdf_thumbnail_size_in_bytes"):o("WAWebMediaConstants").MICRO_THUMBNAIL_MAX_FILE_SIZE_BYTES,x=await o("WAWebCanvasUtils").generateMicroThumb(T,D,{mimetype:"image/jpeg",maxAttempts:10});C=p.contentInfo.preview,b={width:x.width,height:x.height},I=r("WAWebURLUtils").parseDataURL(x.dataUrl).data}catch(e){o("WALogger").WARN(u||(u=babelHelpers.taggedTemplateLiteralLoose(["[media] microthumb generation failed, skipping: ",""])),e).sendLogs("media-microthumb-generation-failed")}var $=C&&b&&S,P=C&&$===!0?C:null,N=function(a){var e;return P!=null?r("WAWebMediaUploadMmsThumbnail")({thumbnail:P,mediaKeyInfo:a,mediaType:r("nullthrows")(o("WAWebMediaPrepHelpers").getMediaTypeForThumbnails(v)),uploadOrigin:(e=n.uploadOriginForChat)!=null?e:o("WAWebWamEnumUploadOriginType").UPLOAD_ORIGIN_TYPE.UNKNOWN,fileOrigin:n.fileOrigin,forwardedFromWeb:!!t.forwardedFromWeb,isViewOnce:!!t.isViewOnce}):Promise.resolve(null)},M=N(h),w={mimetype:t.mimetype,canEnableFastForward:n.canEnableFastForward,mediaObject:p,mediaType:_,forwardedFromWeb:!!t.forwardedFromWeb,uploadOrigin:(i=n.uploadOriginForChat)!=null?i:o("WAWebWamEnumUploadOriginType").UPLOAD_ORIGIN_TYPE.UNKNOWN,fileOrigin:n.fileOrigin,isViewOnce:!!t.isViewOnce,earlyUpload:n.earlyUpload},A=n.isMediaCryptoExpectedForChat===!0?o("WAWebMediaMmsV4Upload").uploadMedia(babelHelpers.extends({},w,{mediaKeyInfo:h,uploadEntry:f})):o("WAWebMediaMmsV4Upload").uploadUnencryptedMedia(babelHelpers.extends({},w,{calculateToken:o("WAMediaCalculateFilehash").getRandomFilehash})),F=p.filehash;F!=null&&o("WAWebMediaInMemoryKeyCache").MediaKeyCache.put(F,h);var O=await Promise.all([A,M]),B=O[0],W=O[1],q=W;r("WAWebMediaGatingShouldClearUploadedBlobs")(_)&&p.clearBlob({reset:!0});var U=B.mediaEntry;if(!U)return{mediaResult:B,mmsThumbnailData:null,body:I,fbid:null};F!=null&&o("WAWebMediaInMemoryKeyCache").MediaKeyCache.delete(F);var V=$;if(P!=null&&U instanceof o("WAWebMediaEntry").EncryptedMediaEntry&&U.getMediaKey()!==h.key&&o("WAWebABProps").getABPropConfigValue("wa_web_media_thumbnail_key_match_enabled")){o("WALogger").WARN(c||(c=babelHelpers.taggedTemplateLiteralLoose(["[media] media key of the upload differs from the thumbnail's, uploading the thumbnail again, type: ",""])),_).sendLogs("media-thumbnail-key-mismatch");var H=await N({key:U.getMediaKey(),timestamp:U.getMediaKeyTimestamp()}).catch(o("WAWebNullFunc").returnNull);(H==null?void 0:H.kind)===o("WAWebMediaMmsV4Upload").UploadMediaResultKind.SUCCESS?q=H:(o("WALogger").WARN(d||(d=babelHelpers.taggedTemplateLiteralLoose(["[media] thumbnail re-upload failed, sending without it, type: ",""])),_).sendLogs("media-thumbnail-key-mismatch-reupload-failed"),V=!1)}var G=(l=o("WAWebMediaPrepHelpers").maybeGetThumbnailData({uploadThumbnailResult:q,mediaResultEntry:U,uploadEncryptedThumbnail:V,mediaObject:p,fullPreviewSize:b,mediaType:_}))!=null?l:{},z=U instanceof o("WAWebMediaEntry").UnencryptedMediaEntry&&(m=U.fbid)!=null?m:null;return{mediaResult:B,mmsThumbnailData:G,body:I,fbid:z}}l.uploadMediaWithPrep=m},98);
+__d(
+  "WAWebMediaUploadMediaWithPrep",
+  [
+    "invariant",
+    "WALogger",
+    "WAMediaCalculateFilehash",
+    "WAWebABProps",
+    "WAWebCanvasUtils",
+    "WAWebCryptoRandomMediaKey",
+    "WAWebImageUtils",
+    "WAWebMediaConstants",
+    "WAWebMediaEntry",
+    "WAWebMediaGatingShouldClearUploadedBlobs",
+    "WAWebMediaInMemoryKeyCache",
+    "WAWebMediaMmsV4Upload",
+    "WAWebMediaPrepHelpers",
+    "WAWebMediaUploadMmsThumbnail",
+    "WAWebMmsMediaTypes",
+    "WAWebMsgType",
+    "WAWebNullFunc",
+    "WAWebPairedMediaTypeUtils",
+    "WAWebURLUtils",
+    "WAWebWamEnumUploadOriginType",
+    "nullthrows",
+  ],
+  function (t, n, r, o, a, i, l, s) {
+    var e, u, c, d;
+    async function m(t, n, a) {
+      var i,
+        l,
+        m,
+        p,
+        _ = t.mediaObject,
+        f = t.type,
+        g = o("WAWebPairedMediaTypeUtils").getPairedMediaTypeForMsgType({
+          msgType: f,
+          pairedMediaType: t.pairedMediaType,
+        });
+      (_ ||
+        o("WALogger")
+          .ERROR(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "Assertion failed!",
+              ])),
+          )
+          .sendLogs("media-fault: incorrect media object for created msg"),
+        _ || s(0, 56330));
+      var h = o("WAWebMmsMediaTypes").getMsgMediaType(t),
+        y,
+        C = (i = n.canEnableFastForward) != null ? i : !0;
+      C === !0 &&
+        (y = o("WAWebMediaMmsV4Upload").getUploadEntryForMediaType(
+          _.entries,
+          n.isMediaCryptoExpectedForChat === !0,
+          h,
+        ));
+      var b =
+          y instanceof o("WAWebMediaEntry").EncryptedMediaEntry
+            ? { key: y.mediaKey, timestamp: y.mediaKeyTimestamp }
+            : r("WAWebCryptoRandomMediaKey")(),
+        v = _.contentInfo,
+        S = v.fullPreviewData,
+        R = v.fullPreviewSize,
+        L = t.safe(),
+        E = o("WAWebMediaPrepHelpers").shouldUploadThumbnail(L),
+        k = o("WAWebABProps").getABPropConfigValue(
+          "wa_web_enable_status_hq_thumbnail",
+        ),
+        I = !1,
+        T = !1;
+      k
+        ? ((I =
+            (!S ||
+              S.size() >
+                o("WAWebMediaConstants").MICRO_THUMBNAIL_MAX_FILE_SIZE_BYTES) &&
+            E),
+          (T = L.type === o("WAWebMsgType").MSG_TYPE.STICKER_PACK && E))
+        : ((I = !S && E), (T = E));
+      var D = !R && E,
+        x = t.body;
+      if ((I || D || T) && _.contentInfo.preview)
+        try {
+          var $ = await o("WAWebImageUtils").base64ImageToCanvas(
+              _.contentInfo.preview.url(),
+            ),
+            P = I
+              ? o("WAWebABProps").getABPropConfigValue(
+                  "web_pdf_thumbnail_size_in_bytes",
+                )
+              : o("WAWebMediaConstants").MICRO_THUMBNAIL_MAX_FILE_SIZE_BYTES,
+            N = await o("WAWebCanvasUtils").generateMicroThumb($, P, {
+              mimetype: "image/jpeg",
+              maxAttempts: 10,
+            });
+          ((S = _.contentInfo.preview),
+            (R = { width: N.width, height: N.height }),
+            (x = r("WAWebURLUtils").parseDataURL(N.dataUrl).data));
+        } catch (e) {
+          o("WALogger")
+            .WARN(
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
+                  "[media] microthumb generation failed, skipping: ",
+                  "",
+                ])),
+              e,
+            )
+            .sendLogs("media-microthumb-generation-failed");
+        }
+      var M = S && R && E,
+        w = S && M === !0 ? S : null,
+        A = function (a) {
+          var e;
+          return w != null
+            ? r("WAWebMediaUploadMmsThumbnail")({
+                thumbnail: w,
+                mediaKeyInfo: a,
+                mediaType: r("nullthrows")(
+                  o("WAWebMediaPrepHelpers").getMediaTypeForThumbnails(L),
+                ),
+                uploadOrigin:
+                  (e = n.uploadOriginForChat) != null
+                    ? e
+                    : o("WAWebWamEnumUploadOriginType").UPLOAD_ORIGIN_TYPE
+                        .UNKNOWN,
+                fileOrigin: n.fileOrigin,
+                forwardedFromWeb: !!t.forwardedFromWeb,
+                isViewOnce: !!t.isViewOnce,
+              })
+            : Promise.resolve(null);
+        },
+        F = A(b),
+        O = {
+          mimetype: t.mimetype,
+          originalMsgType: f,
+          diagnosticScope: a,
+          canEnableFastForward: n.canEnableFastForward,
+          mediaObject: _,
+          mediaType: h,
+          forwardedFromWeb: !!t.forwardedFromWeb,
+          uploadOrigin:
+            (l = n.uploadOriginForChat) != null
+              ? l
+              : o("WAWebWamEnumUploadOriginType").UPLOAD_ORIGIN_TYPE.UNKNOWN,
+          fileOrigin: n.fileOrigin,
+          isViewOnce: !!t.isViewOnce,
+          earlyUpload: n.earlyUpload,
+        },
+        B =
+          n.isMediaCryptoExpectedForChat === !0
+            ? o("WAWebMediaMmsV4Upload").uploadMedia(
+                babelHelpers.extends({}, O, {
+                  mediaKeyInfo: b,
+                  pairedMediaType: g,
+                  uploadEntry: y,
+                }),
+              )
+            : o("WAWebMediaMmsV4Upload").uploadUnencryptedMedia(
+                babelHelpers.extends({}, O, {
+                  calculateToken: o("WAMediaCalculateFilehash")
+                    .getRandomFilehash,
+                }),
+              ),
+        W = _.filehash;
+      W != null && o("WAWebMediaInMemoryKeyCache").MediaKeyCache.put(W, b);
+      var q = await Promise.all([B, F]),
+        U = q[0],
+        V = q[1],
+        H = V;
+      r("WAWebMediaGatingShouldClearUploadedBlobs")(h) &&
+        _.clearBlob({ reset: !0 });
+      var G = U.mediaEntry;
+      if (!G)
+        return { mediaResult: U, mmsThumbnailData: null, body: x, fbid: null };
+      W != null && o("WAWebMediaInMemoryKeyCache").MediaKeyCache.delete(W);
+      var z = M;
+      if (
+        w != null &&
+        G instanceof o("WAWebMediaEntry").EncryptedMediaEntry &&
+        G.getMediaKey() !== b.key &&
+        o("WAWebABProps").getABPropConfigValue(
+          "wa_web_media_thumbnail_key_match_enabled",
+        )
+      ) {
+        o("WALogger")
+          .WARN(
+            c ||
+              (c = babelHelpers.taggedTemplateLiteralLoose([
+                "[media] media key of the upload differs from the thumbnail's, uploading the thumbnail again, type: ",
+                "",
+              ])),
+            h,
+          )
+          .sendLogs("media-thumbnail-key-mismatch");
+        var j = await A({
+          key: G.getMediaKey(),
+          timestamp: G.getMediaKeyTimestamp(),
+        }).catch(o("WAWebNullFunc").returnNull);
+        (j == null ? void 0 : j.kind) ===
+        o("WAWebMediaMmsV4Upload").UploadMediaResultKind.SUCCESS
+          ? (H = j)
+          : (o("WALogger")
+              .WARN(
+                d ||
+                  (d = babelHelpers.taggedTemplateLiteralLoose([
+                    "[media] thumbnail re-upload failed, sending without it, type: ",
+                    "",
+                  ])),
+                h,
+              )
+              .sendLogs("media-thumbnail-key-mismatch-reupload-failed"),
+            (z = !1));
+      }
+      var K =
+          (m = o("WAWebMediaPrepHelpers").maybeGetThumbnailData({
+            uploadThumbnailResult: H,
+            mediaResultEntry: G,
+            uploadEncryptedThumbnail: z,
+            mediaObject: _,
+            fullPreviewSize: R,
+            mediaType: h,
+          })) != null
+            ? m
+            : {},
+        Q =
+          G instanceof o("WAWebMediaEntry").UnencryptedMediaEntry &&
+          (p = G.fbid) != null
+            ? p
+            : null;
+      return { mediaResult: U, mmsThumbnailData: K, body: x, fbid: Q };
+    }
+    l.uploadMediaWithPrep = m;
+  },
+  98,
+);

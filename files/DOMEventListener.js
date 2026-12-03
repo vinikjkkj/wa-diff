@@ -52,21 +52,19 @@ __d(
               t.detachEvent("on" + n, r.wrapper));
           }))
         : (u = e = r("emptyFunction"));
-    var c = {
-      add: function (n, r, o, a) {
-        return (
-          a === void 0 && (a = !1),
-          e(n, r, o, a),
-          {
-            remove: function () {
-              u(n, r, o, typeof a == "boolean" ? a : a.capture);
-            },
-          }
-        );
-      },
-      remove: u,
-    };
-    i.exports = c;
+    function c(t, n, r, o) {
+      return (
+        o === void 0 && (o = !1),
+        e(t, n, r, o),
+        {
+          remove: function () {
+            u(t, n, r, typeof o == "boolean" ? o : o.capture);
+          },
+        }
+      );
+    }
+    var d = u;
+    ((l.add = c), (l.remove = d));
   },
-  34,
+  98,
 );

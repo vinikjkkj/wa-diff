@@ -1,1 +1,137 @@
-__d("WAWebFutureproofProtoUtils",["WAWebBotBaseGating","WAWebBotGroupGatingUtils","WAWebMessageAssociationGatingUtils","WAWebNewsletterGatingUtils","WAWebSoundStickerGating","WAWebSpoilerGating"],function(t,n,r,o,a,i,l){"use strict";function e(e){var t,n=e.associatedChildMessage,r=e.audioStickerMessage,a=e.botForwardedMessage,i=e.botGroupParticipantMessage,l=e.botInvokeMessage,s=e.documentWithCaptionMessage,u=e.editedMessage,c=e.ephemeralMessage,d=e.groupMentionedMessage,m=e.newsletterAdminProfileMessage,p=e.newsletterScheduledMessage,_=e.pollCreationMessageV4,f=e.pollCreationOptionImageMessage,g=e.questionMessage,h=e.questionReplyMessage,y=e.spoilerMessage,C=e.viewOnceMessage,b=e.viewOnceMessageV2,v=e.viewOnceMessageV2Extension;return i&&o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled()?i:d||s||C||b||v||c||u||l||_||f||(n&&o("WAWebMessageAssociationGatingUtils").isFutureproofAssociatedChildEnabled()?n:g||h||(y!=null&&((t=y.message)==null?void 0:t.spoilerMessage)==null&&o("WAWebSpoilerGating").isSpoilerReceiverEnabled()?y:a&&o("WAWebBotBaseGating").isRichResponseForwardReceivingEnabled()?a:m||(p&&o("WAWebNewsletterGatingUtils").isSchedulingUpdatesReceiverEnabled()?p:r&&o("WAWebSoundStickerGating").isSoundStickerConsumptionEnabled()?r:null)))}function s(e){var t,n=e.associatedChildMessage,r=e.audioStickerMessage,a=e.botForwardedMessage,i=e.botGroupParticipantMessage,l=e.spoilerMessage;return i!=null&&!o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled()||n!=null&&!o("WAWebMessageAssociationGatingUtils").isFutureproofAssociatedChildEnabled()||l!=null&&(!o("WAWebSpoilerGating").isSpoilerReceiverEnabled()||((t=l.message)==null?void 0:t.spoilerMessage)!=null)||r!=null&&!o("WAWebSoundStickerGating").isSoundStickerConsumptionEnabled()||a!=null&&!o("WAWebBotBaseGating").isRichResponseForwardReceivingEnabled()}l.maybeGetFutureproofMessage=e,l.hasGatedOffFutureproofWrapper=s},98);
+__d(
+  "WAWebFutureproofProtoUtils",
+  [
+    "WAWebBotBaseGating",
+    "WAWebBotGroupGatingUtils",
+    "WAWebMessageAssociationGatingUtils",
+    "WAWebNewsletterGatingUtils",
+    "WAWebSoundStickerGating",
+    "WAWebSpoilerGating",
+  ],
+  function (t, n, r, o, a, i, l) {
+    "use strict";
+    function e(e, t) {
+      var n,
+        r = t === void 0 ? {} : t,
+        a = r.isNewsletter,
+        i = a === void 0 ? !1 : a,
+        l = e.associatedChildMessage,
+        s = e.audioStickerMessage,
+        c = e.audioStickerPackMessage,
+        d = e.botForwardedMessage,
+        m = e.botGroupParticipantMessage,
+        p = e.botInvokeMessage,
+        _ = e.documentWithCaptionMessage,
+        f = e.editedMessage,
+        g = e.ephemeralMessage,
+        h = e.groupMentionedMessage,
+        y = e.newsletterAdminProfileMessage,
+        C = e.newsletterAdminProfileStatusMessage,
+        b = e.newsletterScheduledMessage,
+        v = e.pollCreationMessageV4,
+        S = e.pollCreationOptionImageMessage,
+        R = e.questionMessage,
+        L = e.questionReplyMessage,
+        E = e.spoilerMessage,
+        k = e.viewOnceMessage,
+        I = e.viewOnceMessageV2,
+        T = e.viewOnceMessageV2Extension;
+      return m &&
+        o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled()
+        ? m
+        : h ||
+            _ ||
+            k ||
+            I ||
+            T ||
+            g ||
+            f ||
+            p ||
+            v ||
+            S ||
+            (l &&
+            o(
+              "WAWebMessageAssociationGatingUtils",
+            ).isFutureproofAssociatedChildEnabled()
+              ? l
+              : R ||
+                L ||
+                (E != null &&
+                ((n = E.message) == null ? void 0 : n.spoilerMessage) == null &&
+                o("WAWebSpoilerGating").isSpoilerReceiverEnabled()
+                  ? E
+                  : d &&
+                      o(
+                        "WAWebBotBaseGating",
+                      ).isRichResponseForwardReceivingEnabled()
+                    ? d
+                    : y ||
+                      (C &&
+                      o(
+                        "WAWebNewsletterGatingUtils",
+                      ).isNewsletterStatusAdminProfileReceiverEnabled()
+                        ? C
+                        : b &&
+                            o(
+                              "WAWebNewsletterGatingUtils",
+                            ).isSchedulingUpdatesReceiverEnabled()
+                          ? b
+                          : s &&
+                              o(
+                                "WAWebSoundStickerGating",
+                              ).isSoundStickerConsumptionEnabled()
+                            ? s
+                            : c != null && u(c, i)
+                              ? c
+                              : null)));
+    }
+    function s(e, t) {
+      var n,
+        r = t === void 0 ? {} : t,
+        a = r.isNewsletter,
+        i = a === void 0 ? !1 : a,
+        l = e.associatedChildMessage,
+        s = e.audioStickerMessage,
+        c = e.audioStickerPackMessage,
+        d = e.botForwardedMessage,
+        m = e.botGroupParticipantMessage,
+        p = e.newsletterAdminProfileStatusMessage,
+        _ = e.spoilerMessage;
+      return (
+        (m != null &&
+          !o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled()) ||
+        (l != null &&
+          !o(
+            "WAWebMessageAssociationGatingUtils",
+          ).isFutureproofAssociatedChildEnabled()) ||
+        (_ != null &&
+          (!o("WAWebSpoilerGating").isSpoilerReceiverEnabled() ||
+            ((n = _.message) == null ? void 0 : n.spoilerMessage) != null)) ||
+        (s != null &&
+          !o("WAWebSoundStickerGating").isSoundStickerConsumptionEnabled()) ||
+        (c != null && !u(c, i)) ||
+        (d != null &&
+          !o("WAWebBotBaseGating").isRichResponseForwardReceivingEnabled()) ||
+        (p != null &&
+          !o(
+            "WAWebNewsletterGatingUtils",
+          ).isNewsletterStatusAdminProfileReceiverEnabled())
+      );
+    }
+    function u(e, t) {
+      var n,
+        r =
+          t ||
+          ((n = e.message) == null ||
+          (n = n.stickerPackMessage) == null ||
+          (n = n.contextInfo) == null
+            ? void 0
+            : n.forwardedNewsletterMessageInfo) != null;
+      return r
+        ? o("WAWebSoundStickerGating").isChannelStickerPackSoundEnabled()
+        : o("WAWebSoundStickerGating").isStickerPackSoundEnabled();
+    }
+    ((l.maybeGetFutureproofMessage = e), (l.hasGatedOffFutureproofWrapper = s));
+  },
+  98,
+);

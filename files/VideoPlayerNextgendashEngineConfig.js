@@ -11,9 +11,12 @@ __d(
         : 0;
     }
     function s(e, t) {
+      return e && t !== "HYBRID";
+    }
+    function u(e, t) {
       return e && t === !1;
     }
-    function u(e) {
+    function c(e) {
       var t = e.videoPreferredMinimumSmallestDimension;
       return {
         sidneeConfig: o("SidneeAbrConfigUtils").createSidneeAbrConfig(),
@@ -21,8 +24,9 @@ __d(
       };
     }
     ((l.getVideoPlayerNextgendashLGBufferedRangeStartToleranceSec = e),
-      (l.isVideoPlayerNextgendashVODOnlyConfigEnabled = s),
-      (l.createVideoPlayerNextgendashABRConfig = u));
+      (l.isVideoPlayerNextgendashCombinedInitSidxFetchEnabled = s),
+      (l.isVideoPlayerNextgendashVODOnlyConfigEnabled = u),
+      (l.createVideoPlayerNextgendashABRConfig = c));
   },
   98,
 );

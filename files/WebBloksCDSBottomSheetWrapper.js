@@ -1,1 +1,41 @@
-__d("WebBloksCDSBottomSheetWrapper",["WebBloksCDSWrapperImpl.react","WebBloksComponentContext","WebBloksModel","react"],(function(t,n,r,o,a,i,l){"use strict";var e,s=e||(e=o("react")),u=o("WebBloksModel").defineWebBloksAttributeKey("$"),c=o("WebBloksModel").defineWebBloksAttributeKey("("),d=o("WebBloksModel").defineWebBloksAttributeKey("-"),m=o("WebBloksModel").defineWebBloksAttributeKey("+"),p=o("WebBloksModel").defineWebBloksAttributeKey("0");function _(e){var t=e.node,n=t.get(u),a=t.get(c),i=t.get(d),l=o("WebBloksComponentContext").useWebBloksContext(),_=l.renderNode,f=t.get(m);return s.jsx(r("WebBloksCDSWrapperImpl.react"),{backgroundOverlayColor:f,content:_(n),header:a!=null?_(a):null,minHeight:t.get(p),topBanner:i!=null?_(i):null,shouldRenderGradient:!1})}_.displayName=_.name+" [from "+i.id+"]",l.default=_}),98);
+__d(
+  "WebBloksCDSBottomSheetWrapper",
+  [
+    "WebBloksCDSHostDrawsHeaderContext",
+    "WebBloksCDSWrapperImpl.react",
+    "WebBloksComponentContext",
+    "WebBloksModel",
+    "react",
+  ],
+  function (t, n, r, o, a, i, l) {
+    "use strict";
+    var e,
+      s = e || (e = o("react")),
+      u = e.useContext,
+      c = o("WebBloksModel").defineWebBloksAttributeKey("$"),
+      d = o("WebBloksModel").defineWebBloksAttributeKey("("),
+      m = o("WebBloksModel").defineWebBloksAttributeKey("-"),
+      p = o("WebBloksModel").defineWebBloksAttributeKey("+"),
+      _ = o("WebBloksModel").defineWebBloksAttributeKey("0");
+    function f(e) {
+      var t = e.node,
+        n = t.get(c),
+        a = t.get(d),
+        i = t.get(m),
+        l = o("WebBloksComponentContext").useWebBloksContext(),
+        f = l.renderNode,
+        g = u(r("WebBloksCDSHostDrawsHeaderContext")),
+        h = t.get(p);
+      return s.jsx(r("WebBloksCDSWrapperImpl.react"), {
+        backgroundOverlayColor: h,
+        content: f(n),
+        header: a != null && !g ? f(a) : null,
+        minHeight: t.get(_),
+        topBanner: i != null ? f(i) : null,
+        shouldRenderGradient: !1,
+      });
+    }
+    ((f.displayName = f.name + " [from " + i.id + "]"), (l.default = f));
+  },
+  98,
+);

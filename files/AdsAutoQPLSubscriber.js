@@ -1,1 +1,172 @@
-__d("AdsAutoQPLSubscriber",["AdsManagerQPLUserFlowLogger","CometSSRInitData","FBLogger","OmniVue","QPLUserFlow","QuickPerformanceLogger","clearTimeout","getErrorSafe","qpl","setTimeout"],(function(t,n,r,o,a,i,l){"use strict";var e,s=r("qpl")._(440808414,"1381"),u=6e5,c=/\/(?:automation|adscreativestudio)\/([^/?#]+)/,d=!1;function m(){var e=o("CometSSRInitData").getSSRInitData();return e==null?"absent":e.enabled?"on":"off"}function p(e,t,n,r,a){var i={ad_account_id:n!=null?n:"",entry_point:e==null?"":String(e),media_format:t!=null?t:"",session_id:r,flow_kind:"session",ssr:m()},l=a==null?void 0:a.tip_name;l!=null&&l!==""&&(i.tip_name=l);var c=a==null?void 0:a.channel;c!=null&&c!==""&&(i.channel=c),o("AdsManagerQPLUserFlowLogger").start(s,{timeoutInMs:u,annotations:{string:i}}),d=!0}function _(){r("QPLUserFlow").endCancel(s),d=!1}function f(){return d}function g(){return(e||(e=r("QuickPerformanceLogger"))).currentTimestamp()}var h="";function y(e){var t,n;h=(t=e==null||(n=e.match(c))==null?void 0:n[1])!=null?t:""}function C(e){return babelHelpers.extends({},e,{string:babelHelpers.extends({},e==null?void 0:e.string,{url_stub:h})})}function b(e,t,n){var o=C(t);n!=null?r("QPLUserFlow").addPoint(s,e,{data:o,timestamp:n}):r("QPLUserFlow").addPoint(s,e,{data:o})}var v=1,S=new Set;function R(e){try{e()}catch(e){r("FBLogger")("ads_automation2").catching(r("getErrorSafe")(e)).warn("Operation QPL logging failed")}}function L(e,t,n,a){for(a===void 0&&(a=u);S.has(v);)v=v===2147483647?1:v+1;var i=v;v=i===2147483647?1:i+1,S.add(i);var l=babelHelpers.extends({},t,{flow_kind:"operation",operation_name:e,url_stub:h}),c=!0,d=null,m=function(t,o){if(o===void 0&&(o={}),!c)return!1;c=!1,r("clearTimeout")(d),S.delete(i);var e={string:babelHelpers.extends({},o,l,{outcome:t})};return R(function(){var n={instanceKey:i,annotations:e};switch(t){case"success":r("QPLUserFlow").endSuccess(s,n);break;case"fail":r("QPLUserFlow").endFailure(s,"operation_failed",n);break;case"cancel":r("QPLUserFlow").endCancel(s,n);break;case"timeout":r("QPLUserFlow").endTimeout(s,n);break}}),n(),!0};return a!=null&&(d=r("setTimeout")(function(){return m("timeout",{terminal_reason:"timeout"})},a)),R(function(){o("AdsManagerQPLUserFlowLogger").start(s,babelHelpers.extends({instanceKey:i},a==null?{}:{timeoutInMs:a},{cancelOnUnload:!1,annotations:{string:l}})),r("QPLUserFlow").addPoint(s,e+"_start",{instanceKey:i,data:{string:l}})}),{addPoint:function(t,n){c&&R(function(){return r("QPLUserFlow").addPoint(s,t,{instanceKey:i,data:babelHelpers.extends({},n,{string:babelHelpers.extends({},n==null?void 0:n.string,l)})})})},end:m}}function E(){return o("OmniVue").subscribe(function(e){var t=e.payload,n=t.data;switch(n.type){case"click":{var r=n.action_meta,o={target_tag:n.target_tag,surface:t.surface};for(var a of Object.keys(r))if(a!=="cta"){var i=r[a];o[a]=i===!0?"true":i}var l=r.cta,s=typeof l=="string"&&l!==""?l.toUpperCase()+"_CLICK":"OMNIVUE_CLICK";b(s,{string:o});break}case"url_change":y(n.path),b("URL_CHANGE",{string:{path:n.path,section:n.section}});break;case"visibility_change":b("VISIBILITY_CHANGE",{string:{hidden:String(n.hidden)}});break;default:break}})}l.addPoint=b,l.attachQPLSubscriber=E,l.currentTimestamp=g,l.endSessionCancel=_,l.isSessionActive=f,l.startSession=p,l.startOperation=L}),98);
+__d(
+  "AdsAutoQPLSubscriber",
+  [
+    "CometSSRInitData",
+    "FBLogger",
+    "QPLUserFlow",
+    "QuickPerformanceLogger",
+    "clearTimeout",
+    "getErrorSafe",
+    "qpl",
+    "setTimeout",
+  ],
+  function (t, n, r, o, a, i, l) {
+    "use strict";
+    var e,
+      s = r("qpl")._(440808414, "1381"),
+      u = 6e5,
+      c = /\/(?:automation|adscreativestudio)\/([^/?#]+)/,
+      d = !1;
+    function m(e) {
+      r("QPLUserFlow").start(
+        s,
+        babelHelpers.extends({ cancelExisting: !0, enableE2ETracing: !0 }, e),
+      );
+    }
+    function p() {
+      var e = o("CometSSRInitData").getSSRInitData();
+      return e == null ? "absent" : e.enabled ? "on" : "off";
+    }
+    function _(e, t, n, r, o) {
+      var a = {
+          ad_account_id: n != null ? n : "",
+          entry_point: e == null ? "" : String(e),
+          media_format: t != null ? t : "",
+          session_id: r,
+          flow_kind: "session",
+          ssr: p(),
+        },
+        i = o == null ? void 0 : o.tip_name;
+      i != null && i !== "" && (a.tip_name = i);
+      var l = o == null ? void 0 : o.channel;
+      (l != null && l !== "" && (a.channel = l),
+        m({ timeoutInMs: u, annotations: { string: a } }),
+        (d = !0));
+    }
+    function f() {
+      (r("QPLUserFlow").endCancel(s), (d = !1));
+    }
+    function g() {
+      return d;
+    }
+    function h() {
+      return (e || (e = r("QuickPerformanceLogger"))).currentTimestamp();
+    }
+    var y = "";
+    function C(e) {
+      var t, n;
+      y =
+        (t = e == null || (n = e.match(c)) == null ? void 0 : n[1]) != null
+          ? t
+          : "";
+    }
+    function b(e) {
+      return babelHelpers.extends({}, e, {
+        string: babelHelpers.extends({}, e == null ? void 0 : e.string, {
+          url_stub: y,
+        }),
+      });
+    }
+    function v(e, t, n) {
+      var o = b(t);
+      n != null
+        ? r("QPLUserFlow").addPoint(s, e, { data: o, timestamp: n })
+        : r("QPLUserFlow").addPoint(s, e, { data: o });
+    }
+    var S = 1,
+      R = new Set();
+    function L(e) {
+      try {
+        e();
+      } catch (e) {
+        r("FBLogger")("ads_automation2")
+          .catching(r("getErrorSafe")(e))
+          .warn("Operation QPL logging failed");
+      }
+    }
+    function E(e, t, n, o) {
+      for (o === void 0 && (o = u); R.has(S); )
+        S = S === 2147483647 ? 1 : S + 1;
+      var a = S;
+      ((S = a === 2147483647 ? 1 : a + 1), R.add(a));
+      var i = babelHelpers.extends({}, t, {
+          flow_kind: "operation",
+          operation_name: e,
+          url_stub: y,
+        }),
+        l = !0,
+        c = null,
+        d = function (t, o) {
+          if ((o === void 0 && (o = {}), !l)) return !1;
+          ((l = !1), r("clearTimeout")(c), R.delete(a));
+          var e = { string: babelHelpers.extends({}, o, i, { outcome: t }) };
+          return (
+            L(function () {
+              var n = { instanceKey: a, annotations: e };
+              switch (t) {
+                case "success":
+                  r("QPLUserFlow").endSuccess(s, n);
+                  break;
+                case "fail":
+                  r("QPLUserFlow").endFailure(s, "operation_failed", n);
+                  break;
+                case "cancel":
+                  r("QPLUserFlow").endCancel(s, n);
+                  break;
+                case "timeout":
+                  r("QPLUserFlow").endTimeout(s, n);
+                  break;
+              }
+            }),
+            n(),
+            !0
+          );
+        };
+      return (
+        o != null &&
+          (c = r("setTimeout")(function () {
+            return d("timeout", { terminal_reason: "timeout" });
+          }, o)),
+        L(function () {
+          (m(
+            babelHelpers.extends(
+              { instanceKey: a },
+              o == null ? {} : { timeoutInMs: o },
+              { cancelOnUnload: !1, annotations: { string: i } },
+            ),
+          ),
+            r("QPLUserFlow").addPoint(s, e + "_start", {
+              instanceKey: a,
+              data: { string: i },
+            }));
+        }),
+        {
+          addPoint: function (t, n) {
+            l &&
+              L(function () {
+                return r("QPLUserFlow").addPoint(s, t, {
+                  instanceKey: a,
+                  data: babelHelpers.extends({}, n, {
+                    string: babelHelpers.extends(
+                      {},
+                      n == null ? void 0 : n.string,
+                      i,
+                    ),
+                  }),
+                });
+              });
+          },
+          end: d,
+        }
+      );
+    }
+    ((l.addPoint = v),
+      (l.currentTimestamp = h),
+      (l.endSessionCancel = f),
+      (l.isSessionActive = g),
+      (l.startSession = _),
+      (l.startOperation = E),
+      (l.updateUrlStub = C));
+  },
+  98,
+);

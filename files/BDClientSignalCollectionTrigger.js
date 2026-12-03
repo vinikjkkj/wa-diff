@@ -10,12 +10,10 @@ __d(
     "BDSignalCollectorBase",
     "BDUtils",
     "BdPdcSignalsFalcoEvent",
-    "Promise",
     "SignalCollectionManager",
     "SignalValueContext",
     "StringSignalValueType",
     "WebStorage",
-    "asyncToGeneratorRuntime",
     "cr:8616",
     "getErrorSafe",
     "javascript-blowfish",
@@ -23,144 +21,117 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s,
-      u = "BDClientSignalCollectionTrigger",
-      c = "signal_flush_timestamp",
+      s = "BDClientSignalCollectionTrigger",
+      u = "signal_flush_timestamp",
+      c = !1,
       d = !1,
       m = !1,
       p = !1,
-      _ = !1,
+      _ = 0,
       f = 0,
       g = 0,
-      h = 0,
-      y = 30,
-      C = 5,
+      h = 30,
+      y = 5,
+      C,
       b,
-      v,
-      S = o("BDUtils").uuid(),
-      R = r("BDClientConfig").get(),
-      L = Object.freeze({ NONE: 0, VITAL: 1, CRITICAL: 2 }),
-      E = {
-        startSignalCollection: (function () {
-          var e = n("asyncToGeneratorRuntime").asyncToGenerator(function* (e) {
-            if ((R.setSID(e.sid), !d)) {
-              if (
-                ((d = !0),
-                o("BDServerConfig").parseConfig(e),
-                !R.isParsingDone())
-              ) {
-                (o("BDOperationLogHelper").logError(
-                  u,
-                  o("BDLoggingConstants").OPERATIONS.PARSE_CONFIG_ERROR,
-                  { config: JSON.stringify(e) },
-                ),
-                  (d = !1));
-                return;
-              }
-              (e != null &&
-                ((g = e.hbcbc && e.hbcbc > 0 ? e.hbcbc : g),
-                (h = e.hbvbc && e.hbvbc > 0 ? e.hbvbc : h),
-                (y = e.hbbi && e.hbbi > 0 ? e.hbbi : y)),
-                E.startHeartbeatDelayed(),
-                (v = new (s || (s = n("Promise")))(function (e, t) {
-                  try {
-                    (R.getDynamicSignals().length > 0 &&
-                      (E.collectDynamicSignals(),
+      v = o("BDUtils").uuid(),
+      S = r("BDClientConfig").get(),
+      R = Object.freeze({ NONE: 0, VITAL: 1, CRITICAL: 2 }),
+      L = {
+        startSignalCollection: async function (t) {
+          if ((S.setSID(t.sid), !c)) {
+            if (
+              ((c = !0), o("BDServerConfig").parseConfig(t), !S.isParsingDone())
+            ) {
+              (o("BDOperationLogHelper").logError(
+                s,
+                o("BDLoggingConstants").OPERATIONS.PARSE_CONFIG_ERROR,
+                { config: JSON.stringify(t) },
+              ),
+                (c = !1));
+              return;
+            }
+            (t != null &&
+              ((f = t.hbcbc && t.hbcbc > 0 ? t.hbcbc : f),
+              (g = t.hbvbc && t.hbvbc > 0 ? t.hbvbc : g),
+              (h = t.hbbi && t.hbbi > 0 ? t.hbbi : h)),
+              L.startHeartbeatDelayed(),
+              (b = new Promise(function (e, t) {
+                try {
+                  (S.getDynamicSignals().length > 0 &&
+                    (L.collectDynamicSignals(),
+                    o("BDOperationLogHelper").logInfo(
+                      s,
+                      o("BDLoggingConstants").OPERATIONS
+                        .DYNAMIC_SIGNAL_COLLECTION_STARTED,
+                      { ts: Date.now().toString() },
+                    )),
+                    S.getBiometricSignals().length > 0 &&
+                      (L.collectBiometricSignals(),
                       o("BDOperationLogHelper").logInfo(
-                        u,
+                        s,
                         o("BDLoggingConstants").OPERATIONS
-                          .DYNAMIC_SIGNAL_COLLECTION_STARTED,
+                          .BIOMETRIC_SIGNAL_COLLECTION_STARTED,
                         { ts: Date.now().toString() },
                       )),
-                      R.getBiometricSignals().length > 0 &&
-                        (E.collectBiometricSignals(),
-                        o("BDOperationLogHelper").logInfo(
-                          u,
-                          o("BDLoggingConstants").OPERATIONS
-                            .BIOMETRIC_SIGNAL_COLLECTION_STARTED,
-                          { ts: Date.now().toString() },
-                        )),
-                      e());
-                  } catch (e) {
-                    t(e);
-                  }
-                })),
-                yield v,
-                yield E.startSignalPosting());
-            }
-            d &&
-              !p &&
-              !_ &&
-              C > 0 &&
-              ((C -= 1),
-              o("BDOperationLogHelper").logWarning(
-                u,
-                o("BDLoggingConstants").OPERATIONS.TRY_RESTARTING_HB,
-              ),
-              E.startHeartbeatDelayed());
-          });
-          function t(t) {
-            return e.apply(this, arguments);
+                    e());
+                } catch (e) {
+                  t(e);
+                }
+              })),
+              await b,
+              await L.startSignalPosting());
           }
-          return t;
-        })(),
-        retrieveSignals: (function () {
-          var e = n("asyncToGeneratorRuntime").asyncToGenerator(function* () {
-            (yield v,
-              yield E.postSignals([
-                r("BDCollectionTypeEnum").DYNAMIC,
-                r("BDCollectionTypeEnum").BIOMETRIC,
-                r("BDCollectionTypeEnum").STATIC,
-              ]));
-          });
-          function t() {
-            return e.apply(this, arguments);
-          }
-          return t;
-        })(),
-        retrieveSignalsSkipLogging: (function () {
-          var e = n("asyncToGeneratorRuntime").asyncToGenerator(function* () {
-            (yield v, yield E.collectStaticSignals());
-          });
-          function t() {
-            return e.apply(this, arguments);
-          }
-          return t;
-        })(),
-        postSignals: (function () {
-          var e = n("asyncToGeneratorRuntime").asyncToGenerator(function* (e) {
-            (yield E.collectStaticSignals(),
-              E._postSignalsHelper(
-                o("BDSignalBuffer").getSignalsAsJSONString(e),
-                L.NONE,
-              ) && E.setTimestampInStorage(Date.now(), c));
-          });
-          function t(t) {
-            return e.apply(this, arguments);
-          }
-          return t;
-        })(),
+          c &&
+            !m &&
+            !p &&
+            y > 0 &&
+            ((y -= 1),
+            o("BDOperationLogHelper").logWarning(
+              s,
+              o("BDLoggingConstants").OPERATIONS.TRY_RESTARTING_HB,
+            ),
+            L.startHeartbeatDelayed());
+        },
+        retrieveSignals: async function () {
+          (await b,
+            await L.postSignals([
+              r("BDCollectionTypeEnum").DYNAMIC,
+              r("BDCollectionTypeEnum").BIOMETRIC,
+              r("BDCollectionTypeEnum").STATIC,
+            ]));
+        },
+        retrieveSignalsSkipLogging: async function () {
+          (await b, await L.collectStaticSignals());
+        },
+        postSignals: async function (t) {
+          (await L.collectStaticSignals(),
+            L._postSignalsHelper(
+              o("BDSignalBuffer").getSignalsAsJSONString(t),
+              R.NONE,
+            ) && L.setTimestampInStorage(Date.now(), u));
+        },
         _postSignalsHelper: function (t, n) {
           if (t.length <= 2) return !1;
-          var e = R.getConfigGenerationTimeStamp(),
-            a = E.encryptDataUsingAsid(S, t),
+          var e = S.getConfigGenerationTimeStamp(),
+            a = L.encryptDataUsingAsid(v, t),
             i = function () {
-              return { asid: S, ct: e, sjd: a, sid: R.sid };
+              return { asid: v, ct: e, sjd: a, sid: S.sid };
             },
             l = !1;
           try {
-            (n === L.CRITICAL
+            (n === R.CRITICAL
               ? r("BdPdcSignalsFalcoEvent").logCritical(i)
-              : n === L.VITAL
+              : n === R.VITAL
                 ? r("BdPdcSignalsFalcoEvent").logImmediately(i)
                 : r("BdPdcSignalsFalcoEvent").log(i),
               (l = !0));
           } catch (e) {
-            var s = r("getErrorSafe")(e);
+            var u = r("getErrorSafe")(e);
             (o("BDOperationLogHelper").logError(
-              u,
+              s,
               o("BDLoggingConstants").OPERATIONS.BANZAI_LOG_ERROR,
-              { error: s.message },
+              { error: u.message },
             ),
               (l = !1));
           } finally {
@@ -171,7 +142,7 @@ __d(
           if (t.length !== 16)
             return (
               o("BDOperationLogHelper").logError(
-                u,
+                s,
                 o("BDLoggingConstants").OPERATIONS.INVALID_LENGTH,
               ),
               ""
@@ -184,46 +155,40 @@ __d(
           if (t.length !== 36)
             return (
               o("BDOperationLogHelper").logError(
-                u,
+                s,
                 o("BDLoggingConstants").OPERATIONS.INVALID_GUID,
               ),
               n
             );
           var e = t.slice(19, 23) + t.slice(24, 36),
-            a = E.getInitialVector(e),
+            a = L.getInitialVector(e),
             i = new (r("javascript-blowfish"))(e, "cbc");
           return i.base64Encode(i.encrypt(n, a));
         },
-        startSignalPosting: (function () {
-          var e = n("asyncToGeneratorRuntime").asyncToGenerator(function* () {
-            var e = E.getTimestampInStorage(c),
-              t = Date.now() - e;
-            t >= R.getAllTiersFlushDurationMs()
-              ? yield E.postSignalsIntermittently()
-              : window.setTimeout(function () {
-                  E.postSignalsIntermittently();
-                }, R.getAllTiersFlushDurationMs() - t);
-          });
-          function t() {
-            return e.apply(this, arguments);
-          }
-          return t;
-        })(),
+        startSignalPosting: async function () {
+          var e = L.getTimestampInStorage(u),
+            t = Date.now() - e;
+          t >= S.getAllTiersFlushDurationMs()
+            ? await L.postSignalsIntermittently()
+            : window.setTimeout(function () {
+                L.postSignalsIntermittently();
+              }, S.getAllTiersFlushDurationMs() - t);
+        },
         postSignalsIntermittently: function () {
-          (E.postSignals([r("BDCollectionTypeEnum").STATIC]),
+          (L.postSignals([r("BDCollectionTypeEnum").STATIC]),
             window.setInterval(function () {
-              E.postSignals([
+              L.postSignals([
                 r("BDCollectionTypeEnum").STATIC,
                 r("BDCollectionTypeEnum").DYNAMIC,
                 r("BDCollectionTypeEnum").BIOMETRIC,
               ]);
-            }, R.getAllTiersFlushDurationMs()));
+            }, S.getAllTiersFlushDurationMs()));
         },
         setTimestampInStorage: function (n, a) {
           var t = (e || (e = r("WebStorage"))).getLocalStorage();
           if (!t) {
             o("BDOperationLogHelper").logWarning(
-              u,
+              s,
               o("BDLoggingConstants").OPERATIONS.GET_LOCAL_STORAGE_ERROR,
             );
             return;
@@ -231,7 +196,7 @@ __d(
           var i = e.setItemGuarded(t, a, n.toString());
           i != null &&
             o("BDOperationLogHelper").logWarning(
-              u,
+              s,
               o("BDLoggingConstants").OPERATIONS.WEB_STORAGE,
               { error: i.message },
             );
@@ -241,7 +206,7 @@ __d(
           if (!t)
             return (
               o("BDOperationLogHelper").logWarning(
-                u,
+                s,
                 o("BDLoggingConstants").OPERATIONS.GET_LOCAL_STORAGE_ERROR,
               ),
               0
@@ -252,27 +217,27 @@ __d(
           return Number.isFinite(i) ? i : 0;
         },
         resetHeartbeatStartedForTest: function () {
-          ((p = !1), (_ = !1));
+          ((m = !1), (p = !1));
         },
         startHeartbeatDelayed: function () {
-          if (!(p || _)) {
-            var e = E.getTimestampInStorage(E.HEARTBEAT_TIMESTAMP_STORAGE_KEY),
+          if (!(m || p)) {
+            var e = L.getTimestampInStorage(L.HEARTBEAT_TIMESTAMP_STORAGE_KEY),
               t = Date.now() - e;
             try {
-              t >= R.getHeartbeatIntervalMs()
-                ? E.startHeartbeat()
+              t >= S.getHeartbeatIntervalMs()
+                ? L.startHeartbeat()
                 : (window.setTimeout(function () {
-                    return E.startHeartbeat();
-                  }, R.getHeartbeatIntervalMs() - t),
-                  (_ = !0));
+                    return L.startHeartbeat();
+                  }, S.getHeartbeatIntervalMs() - t),
+                  (p = !0));
             } catch (e) {
               var n = r("getErrorSafe")(e);
               o("BDOperationLogHelper").logError(
-                u,
+                s,
                 o("BDLoggingConstants").OPERATIONS.HB_START_FAILURE,
                 {
                   lastBeatSince: t.toString(),
-                  hbi: R.getHeartbeatIntervalMs().toString(),
+                  hbi: S.getHeartbeatIntervalMs().toString(),
                   error: n.message,
                 },
               );
@@ -281,115 +246,94 @@ __d(
         },
         HEARTBEAT_TIMESTAMP_STORAGE_KEY: "hb_timestamp",
         startHeartbeat: function () {
-          !p &&
-            R.getHeartbeatIntervalMs() > 0 &&
-            (E.collectHeartbeatTimes(g, h),
-            f !== 0 &&
-              (window.clearInterval(f),
+          !m &&
+            S.getHeartbeatIntervalMs() > 0 &&
+            (L.collectHeartbeatTimes(f, g),
+            _ !== 0 &&
+              (window.clearInterval(_),
               o("BDOperationLogHelper").logWarning(
-                u,
+                s,
                 o("BDLoggingConstants").OPERATIONS.HB_ALREADY_RUNNING,
               )),
-            (f = window.setInterval(function () {
-              return E.collectHeartbeatTimes(g, h);
-            }, R.getHeartbeatIntervalMs())),
-            (p = !0));
+            (_ = window.setInterval(function () {
+              return L.collectHeartbeatTimes(f, g);
+            }, S.getHeartbeatIntervalMs())),
+            (m = !0));
         },
         collectHeartbeatTimes: function (t, n) {
           (t <= 0 && n <= 0) ||
-            (t > 0 && E.collectHeartbeat(L.CRITICAL),
-            n > 0 && E.collectHeartbeat(L.VITAL),
+            (t > 0 && L.collectHeartbeat(R.CRITICAL),
+            n > 0 && L.collectHeartbeat(R.VITAL),
             (t > 1 || n > 1) &&
               window.setTimeout(function () {
-                return E.collectHeartbeatTimes(t - 1, n - 1);
-              }, y * 1e3));
+                return L.collectHeartbeatTimes(t - 1, n - 1);
+              }, h * 1e3));
         },
         collectHeartbeat: function (t) {
           var e,
             n =
-              R == null ||
-              (e = R.getHeartbeatSignal()) == null ||
+              S == null ||
+              (e = S.getHeartbeatSignal()) == null ||
               (e = e.getSignalCollector()) == null
                 ? void 0
                 : e.executeSignalCollection();
           if (n == null) {
             o("BDOperationLogHelper").logError(
-              u,
+              s,
               o("BDLoggingConstants").OPERATIONS.HB_COLLECTION_FAILED,
               { urgency: t.toString() },
             );
             return;
           } else
             o("BDOperationLogHelper").logInfo(
-              u,
+              s,
               o("BDLoggingConstants").OPERATIONS.HB_COLLECTED,
               { urgency: t.toString() },
             );
-          E.postHeartbeat(t, n) &&
-            E.setTimestampInStorage(
+          L.postHeartbeat(t, n) &&
+            L.setTimestampInStorage(
               Date.now(),
-              E.HEARTBEAT_TIMESTAMP_STORAGE_KEY,
+              L.HEARTBEAT_TIMESTAMP_STORAGE_KEY,
             );
         },
         postHeartbeat: function (t, n) {
           var e = {};
           e[38001] = [n == null ? void 0 : n.valueOrError];
           var r = JSON.stringify(e);
-          return E._postSignalsHelper(r, t);
+          return L._postSignalsHelper(r, t);
         },
-        collectStaticSignals: (function () {
-          var e = n("asyncToGeneratorRuntime").asyncToGenerator(function* () {
-            yield E.collectSignalsOneTime(R.getStaticSignals());
-          });
-          function t() {
-            return e.apply(this, arguments);
-          }
-          return t;
-        })(),
+        collectStaticSignals: async function () {
+          await L.collectSignalsOneTime(S.getStaticSignals());
+        },
         collectDynamicSignals: function () {
-          (E.stopDynamicSignalCollection(),
-            (b = window.setInterval(
-              n("asyncToGeneratorRuntime").asyncToGenerator(function* () {
-                yield E.collectSignalsOneTime(R.getDynamicSignals());
-              }),
-              R.getPeriodicCollectionIntervalMs(),
-            )));
+          (L.stopDynamicSignalCollection(),
+            (C = window.setInterval(async function () {
+              await L.collectSignalsOneTime(S.getDynamicSignals());
+            }, S.getPeriodicCollectionIntervalMs())));
         },
         collectBiometricSignals: function () {
-          E.collectSignalsOneTime(R.getBiometricSignals());
+          L.collectSignalsOneTime(S.getBiometricSignals());
         },
         stopDynamicSignalCollection: function () {
-          b != null && (window.clearInterval(b), (b = null));
+          C != null && (window.clearInterval(C), (C = null));
         },
-        collectSignalsOneTime: (function () {
-          var e = n("asyncToGeneratorRuntime").asyncToGenerator(function* (e) {
-            yield r("SignalCollectionManager").get().collectSignals(e);
-          });
-          function t(t) {
-            return e.apply(this, arguments);
+        collectSignalsOneTime: async function (t) {
+          await r("SignalCollectionManager").get().collectSignals(t);
+        },
+        startLoginTimeSignalCollection: async function (t) {
+          if (
+            !d &&
+            ((d = !0),
+            o("BDServerConfig").parseConfig(t),
+            await L.collectSignalsOneTime(S.getDynamicSignals()),
+            await L.collectSignalsOneTime(S.getBiometricSignals()),
+            await L.collectSignalsOneTime(S.getStaticSignals()),
+            n("cr:8616") != null)
+          ) {
+            var e = await n("cr:8616").genFingerprint();
+            e != null && L.collectCipCanvasIDSignal(e);
           }
-          return t;
-        })(),
-        startLoginTimeSignalCollection: (function () {
-          var e = n("asyncToGeneratorRuntime").asyncToGenerator(function* (e) {
-            if (
-              !m &&
-              ((m = !0),
-              o("BDServerConfig").parseConfig(e),
-              yield E.collectSignalsOneTime(R.getDynamicSignals()),
-              yield E.collectSignalsOneTime(R.getBiometricSignals()),
-              yield E.collectSignalsOneTime(R.getStaticSignals()),
-              n("cr:8616") != null)
-            ) {
-              var t = yield n("cr:8616").genFingerprint();
-              t != null && E.collectCipCanvasIDSignal(t);
-            }
-          });
-          function t(t) {
-            return e.apply(this, arguments);
-          }
-          return t;
-        })(),
+        },
         getSignalsAsJSONString: function () {
           return o("BDSignalBuffer").getSignalsAsJSONString([
             r("BDCollectionTypeEnum").DYNAMIC,
@@ -398,7 +342,7 @@ __d(
           ]);
         },
         collectCipCanvasIDSignal: function (t) {
-          var e = R.getStaticSignals().find(function (e) {
+          var e = S.getStaticSignals().find(function (e) {
             return e.signalType === 30109;
           });
           if (e != null) {
@@ -415,8 +359,8 @@ __d(
           }
         },
       },
-      k = E;
-    l.default = k;
+      E = L;
+    l.default = E;
   },
   98,
 );

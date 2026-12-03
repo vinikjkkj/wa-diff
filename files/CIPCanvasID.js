@@ -1,6 +1,6 @@
 __d(
   "CIPCanvasID",
-  ["asyncToGeneratorRuntime", "justknobx"],
+  ["justknobx"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = 400,
@@ -13,26 +13,18 @@ __d(
       _ = 36063,
       f = 36183,
       g = 36203;
-    function h(e) {
-      return y.apply(this, arguments);
+    async function h(e) {
+      var t = new TextEncoder(),
+        n = t.encode(e),
+        r = await crypto.subtle.digest("SHA-256", n),
+        o = Array.from(new Uint8Array(r));
+      return o
+        .map(function (e) {
+          return e.toString(16).padStart(2, "0");
+        })
+        .join("");
     }
-    function y() {
-      return (
-        (y = n("asyncToGeneratorRuntime").asyncToGenerator(function* (e) {
-          var t = new TextEncoder(),
-            n = t.encode(e),
-            r = yield crypto.subtle.digest("SHA-256", n),
-            o = Array.from(new Uint8Array(r));
-          return o
-            .map(function (e) {
-              return e.toString(16).padStart(2, "0");
-            })
-            .join("");
-        })),
-        y.apply(this, arguments)
-      );
-    }
-    var C = [
+    var y = [
       "Segoe UI",
       "Calibri",
       "Cambria",
@@ -61,7 +53,7 @@ __d(
       "Impact",
       "Tahoma",
     ];
-    function b() {
+    function C() {
       try {
         var e = document.createElement("canvas"),
           t = e.getContext("2d");
@@ -72,7 +64,7 @@ __d(
         for (var a of r)
           ((t.font = "72px " + a), o.set(a, t.measureText(n).width));
         var i = [];
-        for (var l of C) {
+        for (var l of y) {
           var s = !1;
           for (var u of r) {
             var c;
@@ -91,19 +83,19 @@ __d(
         return "";
       }
     }
-    function v(e) {
+    function b(e) {
       return typeof e == "number" && Number.isFinite(e)
         ? String(Math.round(e * 1e3) / 1e3)
         : "";
     }
-    function S() {
+    function v() {
       try {
         return r("justknobx")._("549");
       } catch (e) {
         return !1;
       }
     }
-    function R(t) {
+    function S(t) {
       var n = t.createLinearGradient(0, 0, e, s);
       (n.addColorStop(0, "rgb(102, 204, 0)"),
         n.addColorStop(0.25, "rgb(255, 102, 0)"),
@@ -124,7 +116,7 @@ __d(
         (t.shadowOffsetY = 2),
         (t.fillStyle = "rgba(255, 255, 255, 0.9)"),
         (t.font = "bold 18px Arial, Helvetica, sans-serif"),
-        t.fillText("CIP Canvas ID \uD83D\uDD12", 10, 25),
+        t.fillText("CIP Canvas ID \u{1F512}", 10, 25),
         (t.shadowBlur = 0),
         (t.shadowOffsetX = 0),
         (t.shadowOffsetY = 0),
@@ -145,7 +137,7 @@ __d(
         (t.font = "20px Arial, sans-serif"),
         (t.fillStyle = "rgba(255, 255, 255, 0.9)"),
         t.fillText(
-          "\uD83C\uDF0D\uD83D\uDD10\uD83D\uDCF1\uD83D\uDCBB\uD83D\uDDA5\uFE0F",
+          "\u{1F30D}\u{1F510}\u{1F4F1}\u{1F4BB}\u{1F5A5}\uFE0F",
           10,
           120,
         ),
@@ -249,7 +241,7 @@ __d(
         (t.textBaseline = "bottom"),
         t.fillText("Right-aligned", 130, 198));
     }
-    function L() {
+    function R() {
       try {
         var e = document.createElement("canvas"),
           t = e.getContext("2d");
@@ -268,7 +260,7 @@ __d(
             "mmmmmmmmmmlliWWW@@@",
             "Security Privacy Trust",
             "\u65E5\u672C\u8A9E \u0627\u0644\u0639\u0631\u0628\u064A\u0629 \u0939\u093F\u0928\u094D\u0926\u0940",
-            "\uD83D\uDCF1\uD83D\uDD10\uD83C\uDF0D\uD83D\uDCBB",
+            "\u{1F4F1}\u{1F510}\u{1F30D}\u{1F4BB}",
           ];
         for (var a of r) {
           t.font = a;
@@ -278,11 +270,11 @@ __d(
               [
                 a,
                 i,
-                v(l.width),
-                v(l.actualBoundingBoxAscent),
-                v(l.actualBoundingBoxDescent),
-                v(l.actualBoundingBoxLeft),
-                v(l.actualBoundingBoxRight),
+                b(l.width),
+                b(l.actualBoundingBoxAscent),
+                b(l.actualBoundingBoxDescent),
+                b(l.actualBoundingBoxLeft),
+                b(l.actualBoundingBoxRight),
               ].join(":"),
             );
           }
@@ -292,7 +284,7 @@ __d(
         return null;
       }
     }
-    function E() {
+    function L() {
       try {
         var e = document.createElement("canvas"),
           t =
@@ -322,7 +314,7 @@ __d(
           (n.fillStyle = "rgba(17, 24, 39, 0.88)"),
           (n.font =
             '600 15.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'),
-          n.fillText("CIP canvas v2 \uD83D\uDCF1", 13.33, 34.67),
+          n.fillText("CIP canvas v2 \u{1F4F1}", 13.33, 34.67),
           (n.font = '13.25px "Helvetica Neue", Arial, sans-serif'),
           n.fillText("Trust \u2022 Safety \u2022 Integrity", 13.5, 57.25),
           (n.font = '15px "Noto Sans", "Droid Sans", sans-serif'),
@@ -384,7 +376,7 @@ __d(
           p = e.toDataURL("image/webp", 0.72).slice(0, 96);
         } catch (e) {}
         return [
-          "dpr:" + v(t),
+          "dpr:" + b(t),
           "size:" + String(e.width) + "x" + String(e.height),
           "pixels:" + i.join(";"),
           "webp:" + p,
@@ -393,7 +385,7 @@ __d(
         return null;
       }
     }
-    function k() {
+    function E() {
       try {
         var e,
           t,
@@ -467,10 +459,22 @@ __d(
           ));
         var d = (i = s.getSupportedExtensions()) != null ? i : [];
         u.push("ext:" + d.sort().join(","));
-        var m =
-            "\n      attribute vec2 position;\n      attribute vec3 color;\n      varying vec3 vColor;\n      void main() {\n        gl_Position = vec4(position, 0.0, 1.0);\n        vColor = color;\n      }\n    ",
-          p =
-            "\n      precision mediump float;\n      varying vec3 vColor;\n      void main() {\n        gl_FragColor = vec4(vColor, 1.0);\n      }\n    ",
+        var m = `
+      attribute vec2 position;
+      attribute vec3 color;
+      varying vec3 vColor;
+      void main() {
+        gl_Position = vec4(position, 0.0, 1.0);
+        vColor = color;
+      }
+    `,
+          p = `
+      precision mediump float;
+      varying vec3 vColor;
+      void main() {
+        gl_FragColor = vec4(vColor, 1.0);
+      }
+    `,
           _ = s.createShader(s.VERTEX_SHADER);
         if (_ == null) return u.join("|");
         (s.shaderSource(_, m), s.compileShader(_));
@@ -508,7 +512,7 @@ __d(
         return null;
       }
     }
-    function I(e, t, n) {
+    function k(e, t, n) {
       var r = e.getShaderPrecisionFormat(t, n);
       return r == null
         ? ""
@@ -516,7 +520,7 @@ __d(
             ",",
           );
     }
-    function T() {
+    function I() {
       try {
         var e,
           t = document.createElement("canvas"),
@@ -538,10 +542,10 @@ __d(
             "maxDraw:" + String(n.getParameter(p)),
             "maxSamples:" + String(n.getParameter(f)),
             "maxElemIdx:" + String(n.getParameter(g)),
-            "vfHigh:" + I(n, n.VERTEX_SHADER, n.HIGH_FLOAT),
-            "ffHigh:" + I(n, n.FRAGMENT_SHADER, n.HIGH_FLOAT),
-            "viHigh:" + I(n, n.VERTEX_SHADER, n.HIGH_INT),
-            "fiHigh:" + I(n, n.FRAGMENT_SHADER, n.HIGH_INT),
+            "vfHigh:" + k(n, n.VERTEX_SHADER, n.HIGH_FLOAT),
+            "ffHigh:" + k(n, n.FRAGMENT_SHADER, n.HIGH_FLOAT),
+            "viHigh:" + k(n, n.VERTEX_SHADER, n.HIGH_INT),
+            "fiHigh:" + k(n, n.FRAGMENT_SHADER, n.HIGH_INT),
           ));
         var a = (e = n.getSupportedExtensions()) != null ? e : [];
         return (r.push("ext2:" + a.sort().join(",")), r.join("|"));
@@ -549,7 +553,7 @@ __d(
         return null;
       }
     }
-    function D() {
+    function T() {
       try {
         var e,
           t,
@@ -586,7 +590,7 @@ __d(
         return null;
       }
     }
-    function x() {
+    function D() {
       var e = [];
       try {
         var t, n;
@@ -615,7 +619,7 @@ __d(
       } catch (e) {}
       return e.join("|");
     }
-    function $() {
+    function x() {
       var e = [];
       try {
         var t = document.documentElement;
@@ -636,11 +640,11 @@ __d(
           ));
         var n = window.visualViewport;
         n != null &&
-          e.push("vv:" + v(n.width) + "x" + v(n.height) + "@" + v(n.scale));
+          e.push("vv:" + b(n.width) + "x" + b(n.height) + "@" + b(n.scale));
       } catch (e) {}
       return e.join("|");
     }
-    function P() {
+    function $() {
       var e = [];
       try {
         var t,
@@ -700,7 +704,7 @@ __d(
       } catch (e) {}
       return e.join("|");
     }
-    var N = [
+    var P = [
       "(pointer: coarse)",
       "(pointer: fine)",
       "(any-pointer: coarse)",
@@ -712,7 +716,7 @@ __d(
       "(color-gamut: p3)",
       "(dynamic-range: high)",
     ];
-    function M() {
+    function N() {
       var e = [];
       try {
         var t = [
@@ -761,7 +765,7 @@ __d(
       } catch (e) {}
       return e.join("|");
     }
-    function w() {
+    function M() {
       var e = [];
       try {
         var t, n;
@@ -783,7 +787,7 @@ __d(
       } catch (e) {}
       return e.join("|");
     }
-    function A() {
+    function w() {
       var e = [];
       try {
         var t,
@@ -830,13 +834,13 @@ __d(
       } catch (e) {}
       return e.join("|");
     }
-    function F() {
+    function A() {
       var e = [];
       try {
         typeof window.matchMedia == "function" &&
           e.push(
             "mq:" +
-              N.map(function (e) {
+              P.map(function (e) {
                 return window.matchMedia(e).matches ? "1" : "0";
               }).join(""),
           );
@@ -860,159 +864,143 @@ __d(
       } catch (e) {}
       return e.join("|");
     }
-    function O() {
+    function F() {
       try {
         var t = document.createElement("canvas");
         ((t.width = e), (t.height = s));
         var n = t.getContext("2d");
-        return n == null ? null : (R(n), t.toDataURL("image/png"));
+        return n == null ? null : (S(n), t.toDataURL("image/png"));
       } catch (e) {
         return null;
       }
     }
-    function B() {
+    function O() {
       return (
         crypto !== void 0 &&
         crypto.subtle != null &&
         typeof crypto.subtle.digest == "function"
       );
     }
-    function W() {
+    function B() {
       var e = [];
       try {
-        var t = E();
+        var t = L();
         t != null && e.push("canvas2:" + t);
       } catch (e) {}
       try {
-        var n = L();
+        var n = R();
         n != null && e.push("textMetrics:" + n);
       } catch (e) {}
       try {
-        var r = T();
+        var r = I();
         r != null && e.push("webgl2:" + r);
       } catch (e) {}
       try {
-        var o = $();
+        var o = x();
         o !== "" && e.push("viewport:" + o);
       } catch (e) {}
       try {
-        var a = P();
+        var a = $();
         a !== "" && e.push("runtime:" + a);
       } catch (e) {}
       try {
-        var i = M();
+        var i = N();
         i !== "" && e.push("cssFeatures:" + i);
       } catch (e) {}
       return e.join("||");
     }
-    function q(e) {
+    function W(e) {
       var t = [];
       try {
-        var n = O();
+        var n = F();
         n != null && t.push("canvas:" + n);
       } catch (e) {}
       try {
-        var r = k();
+        var r = E();
         r != null && t.push("webgl:" + r);
       } catch (e) {}
       try {
-        var o = D();
+        var o = T();
         o != null && t.push("audio:" + o);
       } catch (e) {}
       try {
-        var a = b();
+        var a = C();
         a !== "" && t.push("fonts:" + a);
       } catch (e) {}
       try {
-        var i = x();
+        var i = D();
         i !== "" && t.push("hw:" + i);
       } catch (e) {}
       if (e)
         try {
-          var l = W();
+          var l = B();
           l !== "" && t.push("v2:" + l);
         } catch (e) {}
       return t.length === 0 ? null : t.join("||");
     }
-    var U = "stable1";
-    function V() {
+    var q = "stable1";
+    function U() {
       var e = [];
       try {
-        var t = O();
+        var t = F();
         t != null && e.push("canvas:" + t);
       } catch (e) {}
       try {
-        var n = k();
+        var n = E();
         n != null && e.push("webgl:" + n);
       } catch (e) {}
       try {
-        var r = T();
+        var r = I();
         r != null && e.push("webgl2:" + r);
       } catch (e) {}
       try {
-        var o = b();
+        var o = C();
         o !== "" && e.push("fonts:" + o);
       } catch (e) {}
       try {
-        var a = L();
+        var a = R();
         a != null && e.push("textMetrics:" + a);
       } catch (e) {}
       try {
-        var i = w();
+        var i = M();
         i !== "" && e.push("hw:" + i);
       } catch (e) {}
       try {
-        var l = A();
+        var l = w();
         l !== "" && e.push("runtime:" + l);
       } catch (e) {}
       try {
-        var s = F();
+        var s = A();
         s !== "" && e.push("cssFeatures:" + s);
       } catch (e) {}
       return e.length === 0 ? null : e.join("||");
     }
-    function H(e) {
-      return G.apply(this, arguments);
+    async function V(e) {
+      try {
+        if (!O()) return null;
+        var t = W(v());
+        if (t == null) return null;
+        var n = e != null && e !== "" ? t + ":" + e : t;
+        return await h(n);
+      } catch (e) {
+        return null;
+      }
     }
-    function G() {
-      return (
-        (G = n("asyncToGeneratorRuntime").asyncToGenerator(function* (e) {
-          try {
-            if (!B()) return null;
-            var t = q(S());
-            if (t == null) return null;
-            var n = e != null && e !== "" ? t + ":" + e : t;
-            return yield h(n);
-          } catch (e) {
-            return null;
-          }
-        })),
-        G.apply(this, arguments)
-      );
+    async function H(e) {
+      try {
+        if (!O()) return null;
+        var t = U();
+        if (t == null) return null;
+        var n = q + ":" + t,
+          r = e != null && e !== "" ? n + ":" + e : n;
+        return await h(r);
+      } catch (e) {
+        return null;
+      }
     }
-    function z(e) {
-      return j.apply(this, arguments);
-    }
-    function j() {
-      return (
-        (j = n("asyncToGeneratorRuntime").asyncToGenerator(function* (e) {
-          try {
-            if (!B()) return null;
-            var t = V();
-            if (t == null) return null;
-            var n = U + ":" + t,
-              r = e != null && e !== "" ? n + ":" + e : n;
-            return yield h(r);
-          } catch (e) {
-            return null;
-          }
-        })),
-        j.apply(this, arguments)
-      );
-    }
-    var K = { genCanvasID: H, genStableCanvasID: z },
-      Q = K;
-    l.default = Q;
+    var G = { genCanvasID: V, genStableCanvasID: H },
+      z = G;
+    l.default = z;
   },
   98,
 );

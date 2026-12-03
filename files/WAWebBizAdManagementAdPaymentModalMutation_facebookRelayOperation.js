@@ -1,1 +1,8 @@
-__d("WAWebBizAdManagementAdPaymentModalMutation_facebookRelayOperation",[],(function(t,n,r,o,a,i){a.exports="33275038202087396"}),null);
+__d(
+  "WAWebBizAdManagementAdPaymentModalMutation_facebookRelayOperation",
+  [],
+  function (t, n, r, o, a, i) {
+    a.exports = "29751799227777984";
+  },
+  null,
+);

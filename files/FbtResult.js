@@ -1,33 +1,33 @@
 __d(
   "FbtResult",
   ["FbtReactUtil", "FbtResultBase"],
-  function (t, n, r, o, a, i) {
+  function (t, n, r, o, a, i, l) {
+    "use strict";
     var e = function (t) {
         return t.content;
       },
-      l = (function (t) {
-        "use strict";
-        function r(r, o) {
+      s = (function (t) {
+        function n(n, r) {
           var a;
           return (
-            (a = t.call(this, r, o) || this),
-            (a.$$typeof = n("FbtReactUtil").REACT_ELEMENT_TYPE),
+            (a = t.call(this, n, r) || this),
+            (a.$$typeof = o("FbtReactUtil").REACT_ELEMENT_TYPE),
             (a.key = null),
             (a.ref = null),
             (a.type = e),
-            (a.props = { content: r }),
+            (a.props = { content: n }),
             a
           );
         }
         return (
-          babelHelpers.inheritsLoose(r, t),
-          (r.get = function (t) {
-            return new r(t.contents, t.errorListener);
+          babelHelpers.inheritsLoose(n, t),
+          (n.get = function (t) {
+            return new n(t.contents, t.errorListener);
           }),
-          r
+          n
         );
-      })(n("FbtResultBase"));
-    a.exports = l;
+      })(r("FbtResultBase"));
+    i.exports = s;
   },
-  null,
+  34,
 );

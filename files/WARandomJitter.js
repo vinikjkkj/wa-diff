@@ -1,1 +1,12 @@
-__d("WARandomJitter",[],(function(t,n,r,o,a,i){"use strict";function e(){return Math.round(Math.random()*500-250)}i.getRandomJitter=e}),66);
+__d(
+  "WARandomJitter",
+  ["InsecureRandom"],
+  function (t, n, r, o, a, i, l) {
+    "use strict";
+    function e() {
+      return Math.round(r("InsecureRandom").random() * 500 - 250);
+    }
+    l.getRandomJitter = e;
+  },
+  98,
+);

@@ -6,15 +6,12 @@ __d(
     "BDLoggingConstants",
     "BDOperationLogHelper",
     "BDSignalBuffer",
-    "Promise",
-    "asyncToGeneratorRuntime",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e,
-      s = "SignalCollectionManager",
-      u = (function () {
+    var e = "SignalCollectionManager",
+      s = (function () {
         function t() {
           var e = this;
           ((this.$1 = !1),
@@ -32,28 +29,20 @@ __d(
               }
             }));
         }
-        var a = t.prototype;
+        var n = t.prototype;
         return (
-          (a.collectSignals = (function () {
-            var t = n("asyncToGeneratorRuntime").asyncToGenerator(
-              function* (t) {
-                var r = this,
-                  o = [];
-                (t.forEach(function (e) {
-                  e.signalFlags.includes(4) ? r.$2(e) : o.push(r.$3(e));
-                }),
-                  yield (e || (e = n("Promise"))).all(o));
-              },
-            );
-            function r(e) {
-              return t.apply(this, arguments);
-            }
-            return r;
-          })()),
-          (a.addSignalToBuffer = function (t, n) {
+          (n.collectSignals = async function (t) {
+            var e = this,
+              n = [];
+            (t.forEach(function (t) {
+              t.signalFlags.includes(4) ? e.$2(t) : n.push(e.$3(t));
+            }),
+              await Promise.all(n));
+          }),
+          (n.addSignalToBuffer = function (t, n) {
             this.$4(t, n);
           }),
-          (a.isEqualToLastCollectedSignal = function (t, n) {
+          (n.isEqualToLastCollectedSignal = function (t, n) {
             var e = o("BDSignalBuffer").getLastSignalFormatBySignalId(
               n.signalType,
             );
@@ -61,7 +50,7 @@ __d(
               ? !1
               : t.isEqual(e.valueOrError, new Set(n.signalFlags));
           }),
-          (a.getCircularBufferSize = function (t) {
+          (n.getCircularBufferSize = function (t) {
             var e = r("BDClientConfig").get(),
               n = e.getBufferSizeBySignalId(t.signalType);
             return n != null && e.getBufferSizeBySignalId(t.signalType) > 0
@@ -72,29 +61,21 @@ __d(
                   : e.getDynamicSignalBufferSize()
                 : e.getStaticSignalBufferSize();
           }),
-          (a.$3 = (function () {
-            var e = n("asyncToGeneratorRuntime").asyncToGenerator(
-              function* (e) {
-                var t = e.getSignalCollector();
-                if (t != null)
-                  try {
-                    var n = yield t.executeAsyncSignalCollection();
-                    this.$4(n, e);
-                  } catch (e) {
-                    o("BDOperationLogHelper").logError(
-                      s,
-                      o("BDLoggingConstants").OPERATIONS.BD_EXCEPTION,
-                      { error: r("getErrorSafe")(e).message },
-                    );
-                  }
-              },
-            );
-            function t(t) {
-              return e.apply(this, arguments);
-            }
-            return t;
-          })()),
-          (a.$2 = function (t) {
+          (n.$3 = async function (n) {
+            var t = n.getSignalCollector();
+            if (t != null)
+              try {
+                var a = await t.executeAsyncSignalCollection();
+                this.$4(a, n);
+              } catch (t) {
+                o("BDOperationLogHelper").logError(
+                  e,
+                  o("BDLoggingConstants").OPERATIONS.BD_EXCEPTION,
+                  { error: r("getErrorSafe")(t).message },
+                );
+              }
+          }),
+          (n.$2 = function (t) {
             this.$5();
             var e = t.getSignalCollector();
             e != null &&
@@ -103,7 +84,7 @@ __d(
                   .BDBiometricSignalCollectorBase &&
               e.listenForSignals();
           }),
-          (a.$5 = function () {
+          (n.$5 = function () {
             this.$1 ||
               (window.addEventListener(
                 o("BDBiometricSignalCollectorBase")
@@ -112,7 +93,7 @@ __d(
               ),
               (this.$1 = !0));
           }),
-          (a.$4 = function (t, n) {
+          (n.$4 = function (t, n) {
             (n.getBufferConfig() == null &&
               o("BDSignalBuffer").initialize(
                 n.signalType,
@@ -126,14 +107,14 @@ __d(
           t
         );
       })(),
-      c = null,
-      d = {
+      u = null,
+      c = {
         get: function () {
-          return (c == null && (c = new u()), c);
+          return (u == null && (u = new s()), u);
         },
       },
-      m = d;
-    l.default = m;
+      d = c;
+    l.default = d;
   },
   98,
 );

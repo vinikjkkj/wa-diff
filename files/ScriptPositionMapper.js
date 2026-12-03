@@ -1,6 +1,6 @@
 __d(
   "ScriptPositionMapper",
-  ["OneTraceSetup", "asyncToGeneratorRuntime"],
+  ["OneTraceSetup"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -66,55 +66,50 @@ __d(
         n
       );
     }
-    function C(e) {
-      return b.apply(this, arguments);
+    async function C(e) {
+      var t = await fetch(e);
+      if (!t.ok) return null;
+      for (
+        var n = await t.text(),
+          r = [0],
+          o = n.indexOf(`
+`);
+        o !== -1;
+      )
+        (r.push(o + 1),
+          (o = n.indexOf(
+            `
+`,
+            o + 1,
+          )));
+      return { lineStarts: Uint32Array.from(r), textLength: n.length };
     }
-    function b() {
-      return (
-        (b = n("asyncToGeneratorRuntime").asyncToGenerator(function* (e) {
-          var t = yield fetch(e);
-          if (!t.ok) return null;
-          for (var n = yield t.text(), r = [0], o = n.indexOf("\n"); o !== -1; )
-            (r.push(o + 1), (o = n.indexOf("\n", o + 1)));
-          return { lineStarts: Uint32Array.from(r), textLength: n.length };
-        })),
-        b.apply(this, arguments)
-      );
-    }
-    function v(e, t) {
-      return S.apply(this, arguments);
-    }
-    function S() {
-      return (
-        (S = n("asyncToGeneratorRuntime").asyncToGenerator(function* (e, t) {
-          var n = { line: -1, column: -1 };
-          try {
-            if (t === 0) return { line: 1, column: 0 };
-            if (!Number.isInteger(t) || t < 0) return n;
-            for (var r of d) if (r.test(e)) return n;
-            var o = _(e),
-              a = o + ":" + t,
-              i = g.get(a);
-            if (i) return i;
-            var l = yield y(o, e);
-            if (l == null || t > l.textLength) return n;
-            for (var s = l.lineStarts, u = 0, c = s.length - 1; u < c; ) {
-              var m = Math.ceil((u + c) / 2);
-              s[m] <= t ? (u = m) : (c = m - 1);
-            }
-            var p = { line: u + 1, column: t - s[u] };
-            return (g.set(a, p), p);
-          } catch (e) {
-            return n;
-          }
-        })),
-        S.apply(this, arguments)
-      );
+    async function b(e, t) {
+      var n = { line: -1, column: -1 };
+      try {
+        if (t === 0) return { line: 1, column: 0 };
+        if (!Number.isInteger(t) || t < 0) return n;
+        for (var r of d) if (r.test(e)) return n;
+        var o = _(e),
+          a = o + ":" + t,
+          i = g.get(a);
+        if (i) return i;
+        var l = await y(o, e);
+        if (l == null || t > l.textLength) return n;
+        for (var s = l.lineStarts, u = 0, c = s.length - 1; u < c; ) {
+          var m = Math.ceil((u + c) / 2);
+          s[m] <= t ? (u = m) : (c = m - 1);
+        }
+        var p = { line: u + 1, column: t - s[u] };
+        return (g.set(a, p), p);
+      } catch (e) {
+        return n;
+      }
     }
     ((l.MAX_POS_LRU_ENTRIES = u),
       (l.MAX_LINE_STARTS_LRU_ENTRIES = c),
       (l.BLOCKLIST_REGEXPS = d),
-      (l.getLineAndColumnFromCharPosition = v));
+      (l.getLineAndColumnFromCharPosition = b));
   },
   98,
 );

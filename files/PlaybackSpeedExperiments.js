@@ -12,10 +12,7 @@ __d(
     function u() {
       return !!(e() || s());
     }
-    function c() {
-      return (s(), !1);
-    }
-    var d =
+    var c =
       r("CurrentUser").getID() !== "0"
         ? function () {
             return !0;
@@ -23,17 +20,12 @@ __d(
         : function () {
             return !1;
           };
-    function m() {
-      return e() ? !1 : s() ? !0 : (c(), !1);
-    }
-    function p() {
+    function d() {
       return !0;
     }
     ((l.enableWwwPlaybackSpeedControl = u),
-      (l.isInCometHeadroomTest = c),
-      (l.enableCometPlaybackSpeedControl = d),
-      (l.enableCometPlaybackSpeedControlNUX = m),
-      (l.enablePlaybackSpeedLogging = p));
+      (l.enableCometPlaybackSpeedControl = c),
+      (l.enablePlaybackSpeedLogging = d));
   },
   98,
 );

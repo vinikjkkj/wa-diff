@@ -1,6 +1,6 @@
 __d(
   "BDSignalCollectorBase",
-  ["BDSignalBufferData", "SignalValueContext", "asyncToGeneratorRuntime"],
+  ["BDSignalBufferData", "SignalValueContext"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = (function () {
@@ -15,16 +15,10 @@ __d(
           );
           throw (e.stack, e);
         }),
-        (t.executeAsyncSignalCollection = (function () {
-          var e = n("asyncToGeneratorRuntime").asyncToGenerator(function* () {
-            var e = yield this.executeSignalCollection();
-            return e;
-          });
-          function t() {
-            return e.apply(this, arguments);
-          }
-          return t;
-        })()),
+        (t.executeAsyncSignalCollection = async function () {
+          var e = await this.executeSignalCollection();
+          return e;
+        }),
         (e.getSanitizedURI = function () {
           var e = window.location.href,
             t = e.indexOf("?");

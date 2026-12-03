@@ -1,14 +1,6 @@
 __d(
   "VideoPlayerUsageLogging",
-  [
-    "CurrentUser",
-    "FBLogger",
-    "ODS",
-    "Random",
-    "justknobx",
-    "react",
-    "react-compiler-runtime",
-  ],
+  ["CurrentUser", "FBLogger", "ODS", "Random", "justknobx", "react"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -116,36 +108,22 @@ __d(
       }
     }
     function C(e, t) {
-      var n = o("react-compiler-runtime").c(9),
-        r;
-      n[0] !== e || n[1] !== t
-        ? ((r = _(e, t)), (n[0] = e), (n[1] = t), (n[2] = r))
-        : (r = n[2]);
-      var a = r,
-        i = a.hasDashManifest,
-        l = a.ngdInImplementations,
-        s = a.preferBrowserNativeImplementation,
-        c = a.primaryTypename,
-        d,
-        m;
-      (n[3] !== i || n[4] !== l || n[5] !== s || n[6] !== c
-        ? ((d = function () {
-            f({
-              hasDashManifest: i,
-              ngdInImplementations: l,
-              preferBrowserNativeImplementation: s,
-              primaryTypename: c,
-            });
-          }),
-          (m = [i, c, s, l]),
-          (n[3] = i),
-          (n[4] = l),
-          (n[5] = s),
-          (n[6] = c),
-          (n[7] = d),
-          (n[8] = m))
-        : ((d = n[7]), (m = n[8])),
-        u(d, m));
+      var n = _(e, t),
+        r = n.hasDashManifest,
+        o = n.ngdInImplementations,
+        a = n.preferBrowserNativeImplementation,
+        i = n.primaryTypename;
+      u(
+        function () {
+          f({
+            hasDashManifest: r,
+            ngdInImplementations: o,
+            preferBrowserNativeImplementation: a,
+            primaryTypename: i,
+          });
+        },
+        [r, i, a, o],
+      );
     }
     ((l.countEngineInstantiated = p),
       (l.countDashEngineSelection = f),

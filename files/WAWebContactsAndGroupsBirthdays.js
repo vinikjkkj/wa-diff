@@ -1,1 +1,84 @@
-__d("WAWebContactsAndGroupsBirthdays",["WAWebContactsAndGroupsSampleData"],function(t,n,r,o,a,i,l){var e=/^--(\d{2})-(\d{2})$/,s=2e3,u=2,c=1440*60*1e3,d=new Set,m=null;function p(e,t){return _(e,t)===0}function _(t,n){var r=t==null?null:e.exec(t);if(r==null)return null;var o=Number(r[1])-1,a=Number(r[2]);if(new Date(s,o,a).getMonth()!==o)return null;var i=new Date(n.getFullYear(),n.getMonth(),n.getDate()),l=new Date(n.getFullYear(),o,a);return l<i&&(l=new Date(n.getFullYear()+1,o,a)),Math.round((l.getTime()-i.getTime())/c)}function f(e){if(!o("WAWebContactsAndGroupsSampleData").isSampleDataOn())return!1;var t=o("WAWebContactsAndGroupsSampleData").getSampleDataSession();return(d.size===0||m!==t)&&(d=new Set(o("WAWebContactsAndGroupsSampleData").getSampleContacts().slice(0,u).map(function(e){return e.id.toString()})),m=t),d.has(e.id.toString())}l.isBirthdayToday=p,l.getDaysUntilBirthday=_,l.isSampleBirthday=f},98);
+__d(
+  "WAWebContactsAndGroupsBirthdays",
+  ["WAWebContactsAndGroupsSampleData", "WAWebFrontendContactGetters"],
+  function (t, n, r, o, a, i, l) {
+    var e = 6,
+      s = /^--(\d{2})-(\d{2})$/,
+      u = 2e3,
+      c = 2,
+      d = 3,
+      m = 1440 * 60 * 1e3,
+      p = new Set(),
+      _ = null;
+    function f(t, n) {
+      return t
+        .flatMap(function (t) {
+          var r = y(o("WAWebFrontendContactGetters").getBirthday(t), n);
+          return r != null && r <= e
+            ? [{ contact: t, date: C(n, r), daysUntil: r }]
+            : [];
+        })
+        .sort(function (e, t) {
+          return e.daysUntil - t.daysUntil;
+        });
+    }
+    function g(e) {
+      var t = o("WAWebContactsAndGroupsSampleData").getSampleContacts();
+      return [].concat(
+        t.slice(0, c).map(function (t) {
+          return { contact: t, date: e, daysUntil: 0 };
+        }),
+        t.slice(c, c + 1).map(function (t) {
+          return { contact: t, date: C(e, d), daysUntil: d };
+        }),
+      );
+    }
+    function h(e, t) {
+      return y(e, t) === 0;
+    }
+    function y(e, t) {
+      var n = e == null ? null : s.exec(e);
+      if (n == null) return null;
+      var r = Number(n[1]) - 1,
+        o = Number(n[2]);
+      if (new Date(u, r, o).getMonth() !== r) return null;
+      var a = new Date(t.getFullYear(), t.getMonth(), t.getDate()),
+        i = new Date(t.getFullYear(), r, o);
+      return (
+        i < a && (i = new Date(t.getFullYear() + 1, r, o)),
+        Math.round((i.getTime() - a.getTime()) / m)
+      );
+    }
+    function C(e, t) {
+      return new Date(e.getFullYear(), e.getMonth(), e.getDate() + t);
+    }
+    function b(e) {
+      return v(e.id);
+    }
+    function v(e) {
+      if (!o("WAWebContactsAndGroupsSampleData").isSampleDataOn()) return !1;
+      var t = o("WAWebContactsAndGroupsSampleData").getSampleDataSession();
+      return (
+        (p.size === 0 || _ !== t) &&
+          ((p = new Set(
+            o("WAWebContactsAndGroupsSampleData")
+              .getSampleContacts()
+              .slice(0, c)
+              .map(function (e) {
+                return e.id.toString();
+              }),
+          )),
+          (_ = t)),
+        p.has(e.toString())
+      );
+    }
+    ((l.UPCOMING_BIRTHDAY_DAYS = e),
+      (l.getUpcomingBirthdays = f),
+      (l.getSampleUpcomingBirthdays = g),
+      (l.isBirthdayToday = h),
+      (l.getDaysUntilBirthday = y),
+      (l.isSampleBirthday = b),
+      (l.isSampleBirthdayForId = v));
+  },
+  98,
+);

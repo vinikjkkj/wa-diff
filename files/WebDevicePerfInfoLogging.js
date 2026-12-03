@@ -3,16 +3,14 @@ __d(
   [
     "AsyncTypedRequest",
     "JSScheduler",
-    "Promise",
     "WebDevicePerfInfoData",
     "WebPerfDeviceInfoLogFalcoEvent",
     "XDeviceClassRealtimeControllerRouteBuilder",
-    "asyncToGeneratorRuntime",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e, s;
-    function u(e) {
+    var e;
+    function s(e) {
       var t = document.createElement("canvas");
       ((t.width = 1), (t.height = 1));
       var n = null;
@@ -35,7 +33,7 @@ __d(
           (n = null));
       }
     }
-    function c() {
+    function u() {
       var e = window.navigator,
         t = {};
       return (
@@ -43,105 +41,97 @@ __d(
           e.hardwareConcurrency !== void 0 &&
           (t.cpu_cores = e.hardwareConcurrency),
         e && e.deviceMemory !== void 0 && (t.ram = e.deviceMemory),
-        r("WebDevicePerfInfoData").needsFullUpdate && u(t),
+        r("WebDevicePerfInfoData").needsFullUpdate && s(t),
         t
       );
     }
-    function d(e, t, r) {
-      var o = new (s || (s = n("Promise")))(function (e) {
+    function c(e, t, n) {
+      var r = new Promise(function (e) {
         window.setTimeout(function () {
-          return e(r);
+          return e(n);
         }, t);
       });
-      return s.race([e(), o]).then(
+      return Promise.race([e(), r]).then(
         function (e) {
           return e;
         },
         function () {
-          return r;
+          return n;
         },
       );
     }
-    function m() {
-      return p.apply(this, arguments);
-    }
-    function p() {
+    async function d() {
+      var e,
+        t,
+        n,
+        r = {};
+      try {
+        r.display_hdr = matchMedia("(dynamic-range: high)").matches;
+      } catch (e) {
+        r.display_hdr = !1;
+      }
+      var o = (e = globalThis.navigator) == null ? void 0 : e.gpu,
+        a = (t = globalThis.navigator) == null ? void 0 : t.ml,
+        i =
+          o == null
+            ? Promise.resolve(null)
+            : c(
+                function () {
+                  return o.requestAdapter();
+                },
+                2e3,
+                null,
+              ),
+        l =
+          a == null
+            ? Promise.resolve(!1)
+            : c(
+                function () {
+                  return a.createContext({ deviceType: "npu" }).then(
+                    function () {
+                      return !0;
+                    },
+                    function () {
+                      return !1;
+                    },
+                  );
+                },
+                2e3,
+                !1,
+              ),
+        s =
+          a == null
+            ? Promise.resolve(!1)
+            : c(
+                function () {
+                  return a.createContext({ deviceType: "gpu" }).then(
+                    function () {
+                      return !0;
+                    },
+                    function () {
+                      return !1;
+                    },
+                  );
+                },
+                2e3,
+                !1,
+              ),
+        u = await Promise.all([i, l, s]),
+        d = u[0],
+        m = u[1],
+        p = u[2];
       return (
-        (p = n("asyncToGeneratorRuntime").asyncToGenerator(function* () {
-          var e,
-            t,
-            r,
-            o = {};
-          try {
-            o.display_hdr = matchMedia("(dynamic-range: high)").matches;
-          } catch (e) {
-            o.display_hdr = !1;
-          }
-          var a = (e = globalThis.navigator) == null ? void 0 : e.gpu,
-            i = (t = globalThis.navigator) == null ? void 0 : t.ml,
-            l =
-              a == null
-                ? (s || (s = n("Promise"))).resolve(null)
-                : d(
-                    function () {
-                      return a.requestAdapter();
-                    },
-                    2e3,
-                    null,
-                  ),
-            u =
-              i == null
-                ? (s || (s = n("Promise"))).resolve(!1)
-                : d(
-                    function () {
-                      return i.createContext({ deviceType: "npu" }).then(
-                        function () {
-                          return !0;
-                        },
-                        function () {
-                          return !1;
-                        },
-                      );
-                    },
-                    2e3,
-                    !1,
-                  ),
-            c =
-              i == null
-                ? (s || (s = n("Promise"))).resolve(!1)
-                : d(
-                    function () {
-                      return i.createContext({ deviceType: "gpu" }).then(
-                        function () {
-                          return !0;
-                        },
-                        function () {
-                          return !1;
-                        },
-                      );
-                    },
-                    2e3,
-                    !1,
-                  ),
-            m = yield (s || (s = n("Promise"))).all([l, u, c]),
-            p = m[0],
-            _ = m[1],
-            f = m[2];
-          return (
-            (o.webgpu_available = p != null),
-            (o.webgpu_shader_f16 =
-              (p == null || (r = p.features) == null
-                ? void 0
-                : r.has("shader-f16")) === !0),
-            (o.webnn_npu = _ === !0),
-            (o.webnn_gpu = f === !0),
-            o
-          );
-        })),
-        p.apply(this, arguments)
+        (r.webgpu_available = d != null),
+        (r.webgpu_shader_f16 =
+          (d == null || (n = d.features) == null
+            ? void 0
+            : n.has("shader-f16")) === !0),
+        (r.webnn_npu = m === !0),
+        (r.webnn_gpu = p === !0),
+        r
       );
     }
-    function _(e) {
+    function m(e) {
       r("WebPerfDeviceInfoLogFalcoEvent").log(function () {
         var t, n, r, o, a, i, l, s, u;
         return {
@@ -157,53 +147,45 @@ __d(
         };
       });
     }
-    function f() {
-      var e = c();
+    function p() {
+      var e = u();
       r("WebDevicePerfInfoData").needsFullUpdate
-        ? m()
+        ? d()
             .then(function (t) {
-              return _(babelHelpers.extends({}, e, t));
+              return m(babelHelpers.extends({}, e, t));
             })
             .catch(function () {
-              return _(e);
+              return m(e);
             })
-        : _(e);
+        : m(e);
     }
-    function g() {
-      return h.apply(this, arguments);
+    async function _() {
+      var e = u(),
+        t = await new (r("AsyncTypedRequest"))(
+          r("XDeviceClassRealtimeControllerRouteBuilder").buildURL({}),
+        )
+          .setData(e)
+          .promisePayload();
+      return t.devicePerfClassLevel;
     }
-    function h() {
-      return (
-        (h = n("asyncToGeneratorRuntime").asyncToGenerator(function* () {
-          var e = c(),
-            t = yield new (r("AsyncTypedRequest"))(
-              r("XDeviceClassRealtimeControllerRouteBuilder").buildURL({}),
-            )
-              .setData(e)
-              .promisePayload();
-          return t.devicePerfClassLevel;
-        })),
-        h.apply(this, arguments)
-      );
-    }
-    function y() {
+    function f() {
       (r("WebDevicePerfInfoData").needsFullUpdate ||
         r("WebDevicePerfInfoData").needsPartialUpdate) &&
-        (e || (e = o("JSScheduler"))).scheduleSpeculativeCallback(f);
+        (e || (e = o("JSScheduler"))).scheduleSpeculativeCallback(p);
     }
-    function C() {
-      return new (s || (s = n("Promise")))(function (t, n) {
+    function g() {
+      return new Promise(function (t, n) {
         r("WebDevicePerfInfoData").needsFullUpdate ||
         r("WebDevicePerfInfoData").needsPartialUpdate
           ? (e || (e = o("JSScheduler"))).scheduleSpeculativeCallback(
               function () {
-                g().then(t).catch(n);
+                _().then(t).catch(n);
               },
             )
           : t();
       });
     }
-    ((l.doLog = y), (l.doLogPromise = C));
+    ((l.doLog = f), (l.doLogPromise = g));
   },
   98,
 );

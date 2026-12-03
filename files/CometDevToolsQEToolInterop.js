@@ -26,26 +26,27 @@ __d(
               );
               return;
             }
-            var s = new URL(window.location.href),
-              u = s.searchParams;
-            for (var c of u.entries()) {
-              var d = c[0],
-                m = c[1];
-              d.startsWith("qe[") === !1 && typeof l == "object" && (l[d] = m);
+            var s = babelHelpers.extends({}, l),
+              u = new URL(window.location.href),
+              c = u.searchParams;
+            for (var d of c.entries()) {
+              var m = d[0],
+                p = d[1];
+              m.startsWith("qe[") === !1 && typeof l == "object" && (s[m] = p);
             }
-            s.search = "";
-            for (var p of Object.entries(l)) {
-              var _ = p[0],
-                f = p[1];
-              typeof f == "string"
-                ? s.searchParams.set(_, f)
+            u.search = "";
+            for (var _ of Object.entries(s)) {
+              var f = _[0],
+                g = _[1];
+              typeof g == "string"
+                ? u.searchParams.set(f, g)
                 : r("FBLogger")("Comet Dev Tools: QE").mustfix(
                     "Invalid payload when setting a cheat, value is not a string",
                   );
             }
             window.location.href =
               (a =
-                (i = o("ConstUriUtils").getUri(s.toString())) == null
+                (i = o("ConstUriUtils").getUri(u.toString())) == null
                   ? void 0
                   : i.toString()) != null
                 ? a

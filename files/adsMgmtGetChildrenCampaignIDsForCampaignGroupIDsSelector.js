@@ -38,8 +38,17 @@ __d(
             i.id + ".adsMgmtGetChildrenCampaignIDsForCampaignGroupIDsSelector",
         },
       );
+    function u(e, t) {
+      var n = o(
+        "adsMgmtGetChildrenCampaignIDsForCampaignGroupIDsSelectorUtils",
+      ).adsMgmtGetChildrenCampaignIDsForCampaignGroupIDsMap(e, t);
+      return function (e) {
+        return r("adsStoreFlattenLists")(n(e));
+      };
+    }
     ((l.adsMgmtGetChildrenCampaignIDsForCampaignGroupIDsMapSelector = e),
-      (l.adsMgmtGetChildrenCampaignIDsForCampaignGroupIDsSelector = s));
+      (l.adsMgmtGetChildrenCampaignIDsForCampaignGroupIDsSelector = s),
+      (l.adsMgmtGetLoadedChildrenCampaignIDs = u));
   },
   98,
 );

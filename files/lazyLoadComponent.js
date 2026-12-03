@@ -1,12 +1,6 @@
 __d(
   "lazyLoadComponent",
-  [
-    "BootloaderResource",
-    "cr:2448",
-    "cr:38536",
-    "react",
-    "react-compiler-runtime",
-  ],
+  ["BootloaderResource", "cr:2448", "cr:38536", "react"],
   function (t, n, r, o, a, i, l) {
     var e = ["ref"],
       s = ["ref"],
@@ -24,78 +18,44 @@ __d(
     function _(t, r) {
       var a = p(t, r);
       if (a) return a;
-      function i(r) {
-        var a = o("react-compiler-runtime").c(7),
-          i,
-          l;
-        a[0] !== r
-          ? ((l = r.ref),
-            (i = babelHelpers.objectWithoutPropertiesLoose(r, e)),
-            (a[0] = r),
-            (a[1] = i),
-            (a[2] = l))
-          : ((i = a[1]), (l = a[2]));
-        var s;
-        a[3] === Symbol.for("react.memo_cache_sentinel")
-          ? ((s = o("BootloaderResource").read(t)), (a[3] = s))
-          : (s = a[3]);
-        var u = s;
-        n("cr:2448")(t);
-        var d;
+      function l(r) {
+        var a = r.ref,
+          i = babelHelpers.objectWithoutPropertiesLoose(r, e),
+          l = o("BootloaderResource").read(t);
         return (
-          a[4] !== i || a[5] !== l
-            ? ((d = c.jsx(u, babelHelpers.extends({}, i, { ref: l }))),
-              (a[4] = i),
-              (a[5] = l),
-              (a[6] = d))
-            : (d = a[6]),
-          d
+          n("cr:2448")(t),
+          c.jsx(l, babelHelpers.extends({}, i, { ref: a }))
         );
       }
-      i.displayName = "lazyLoadComponent(" + t.getModuleId() + ")";
-      var l = i;
+      ((l.displayName = l.name + " [from " + i.id + "]"),
+        (l.displayName = "lazyLoadComponent(" + t.getModuleId() + ")"));
+      var u = l;
       if (n("cr:38536") != null && r !== "no-error-boundary") {
-        var u = function (t) {
-            var e = o("react-compiler-runtime").c(6),
-              n,
-              r;
-            e[0] !== t
-              ? ((r = t.ref),
-                (n = babelHelpers.objectWithoutPropertiesLoose(t, s)),
-                (e[0] = t),
-                (e[1] = n),
-                (e[2] = r))
-              : ((n = e[1]), (r = e[2]));
-            var a;
-            return (
-              e[3] !== n || e[4] !== r
-                ? ((a = c.jsx(_, {
-                    description: d,
-                    fallback: g,
-                    fallbackComponent: f,
-                    moduleName: d,
-                    children: c.jsx(i, babelHelpers.extends({}, n, { ref: r })),
-                  })),
-                  (e[3] = n),
-                  (e[4] = r),
-                  (e[5] = a))
-                : (a = e[5]),
-              a
-            );
+        var d = function (t) {
+            var e = t.ref,
+              n = babelHelpers.objectWithoutPropertiesLoose(t, s);
+            return c.jsx(f, {
+              description: _,
+              fallback: h,
+              fallbackComponent: g,
+              moduleName: _,
+              children: c.jsx(l, babelHelpers.extends({}, n, { ref: e })),
+            });
           },
-          d = t.getModuleId(),
-          _ = n("cr:38536"),
-          f = r,
-          g =
-            f == null
+          _ = t.getModuleId(),
+          f = n("cr:38536"),
+          g = r,
+          h =
+            g == null
               ? void 0
               : function (e, t) {
-                  return c.jsx(f, { error: e, moduleName: t });
+                  return c.jsx(g, { error: e, moduleName: t });
                 };
-        ((u.displayName = "lazyLoadComponent(" + d + ")[ErrorBoundary]"),
-          (l = u));
+        ((d.displayName = d.name + " [from " + i.id + "]"),
+          (d.displayName = "lazyLoadComponent(" + _ + ")[ErrorBoundary]"),
+          (u = d));
       }
-      return (m(t, r, l), l);
+      return (m(t, r, u), u);
     }
     l.default = _;
   },

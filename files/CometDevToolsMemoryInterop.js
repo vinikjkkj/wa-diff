@@ -60,19 +60,25 @@ __d(
           case "probe":
             return;
           case "trace_request": {
-            var a = n == null ? void 0 : n.id;
+            var a =
+              typeof n == "object" && n != null && typeof n.id == "string"
+                ? n.id
+                : null;
             if (a == null) return;
             var i = r("LiveObjectMonitorTable").refByID(a);
             i != null && r("LiveObjectMonitorTable").stackForRef(i);
             return;
           }
           case "log_string": {
-            var l = n == null ? void 0 : n.stringToLog;
+            var l = typeof n == "object" && n != null ? n.stringToLog : null;
             if (l == null) return;
             break;
           }
           case "log_object": {
-            var u = n == null ? void 0 : n.id;
+            var u =
+              typeof n == "object" && n != null && typeof n.id == "string"
+                ? n.id
+                : null;
             if (u == null) return;
             var c = r("LiveObjectMonitorTable").refByID(u);
             c != null && c.deref();

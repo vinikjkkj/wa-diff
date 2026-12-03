@@ -1,1 +1,16 @@
-__d("getMAIBAContextPickerListMaxHeight",["getMAIBAContextAtMentionListMaxHeight"],(function(t,n,r,o,a,i,l){"use strict";var e=30;function s(t,n){var o=t.spaceAbove,a=t.spaceBelow,i=r("getMAIBAContextAtMentionListMaxHeight")(a,n);return a==null||o==null||i+n+e<=a||o<=a?i:r("getMAIBAContextAtMentionListMaxHeight")(o,n)}l.default=s}),98);
+__d(
+  "getMAIBAContextPickerListMaxHeight",
+  [],
+  function (t, n, r, o, a, i) {
+    "use strict";
+    var e = 280,
+      l = 56,
+      s = 16;
+    function u(t, n, r) {
+      var o = n === "above" ? t.spaceAbove : t.spaceBelow;
+      return o == null ? e : Math.max(l, Math.min(e, o - s - r));
+    }
+    i.default = u;
+  },
+  66,
+);

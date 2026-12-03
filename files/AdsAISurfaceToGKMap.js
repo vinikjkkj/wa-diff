@@ -1,1 +1,52 @@
-__d("AdsAISurfaceToGKMap",[],(function(t,n,r,o,a,i){var e=Object.freeze({"Ads Manager (Campaigns)":["metaai_business_assistant_eligibility"],"Ads Manager App (Android)":["ama_maiba_h1_26_gk"],"Ads Manager App (iOS)":["ama_maiba_h1_26_gk"],"Account Overview":["metaai_business_assistant_eligibility"],"Billing & Payments":["metaai_business_assistant_eligibility"],"Ads Reporting":["metaai_business_assistant_eligibility"],"Ad Account Settings":["metaai_business_assistant_eligibility"],Audiences:["metaai_business_assistant_eligibility"],"Advertising Settings":["metaai_business_assistant_eligibility"],"Creation Package":["metaai_business_assistant_eligibility"],"Creative Hub":["metaai_business_assistant_eligibility"],"Business Support":["maiba_on_bsh"],"Creator Marketing Hub":["maiba_on_creator_marketing_hub"],"WA Manager Marketing Campaign":["mm_1p_maiba_user"],"WhatsApp Manager":["maiba_bizm_subagent_tool","mm_1p_maiba_user"],"Embedded Signup":["wa_embedded_signup_ai_agent"],MBS:["mbs_maiba_rollout","maiba_r23_boost_mbs_beta_launch_universe","maiba_mbs_boost_26_h2_universe","maiba_wam_dev_dogfood","mm_1p_maiba_user"],"MBS (Android)":["bizapp_maiba_support_h2_2026"],"MBS (iOS)":["bizapp_maiba_support_h2_2026"],"Facebook App (Android)":["fbapp_maiba_support_h2_2026"],"Facebook App (iOS)":["fbapp_maiba_support_h2_2026"],"Events Manager":["signals_ai_agent_em"],"Commerce Manager":["cm_maiba_rollout"],"Monetization Manager":["maiba_moma_integration_gk","an_product_support_maiba"],"Business Help Center":["maiba_bhc_home"],DIRECT_SUPPORT:["maiba_direct_support_platform_rollout"],"Facebook Ad Center":["maiba_fb_lwi"],Instagram:["maiba_ig_lwi_integration_gk"],"Organization Manager":["mma_maiba_resolution_framework"],"Brand Safety":["maiba_brand_safety_integration_gk"],"Collaboration Center":["cpas_maiba_acting_account_experimentation_v2"],"Experiments (Lift)":["adex_maiba_split_test_chat"]});i.default=e}),66);
+__d(
+  "AdsAISurfaceToGKMap",
+  [],
+  function (t, n, r, o, a, i) {
+    var e = Object.freeze({
+      "Ads Manager (Campaigns)": ["metaai_business_assistant_eligibility"],
+      "Ads Manager App (Android)": ["ama_maiba_h1_26_gk"],
+      "Ads Manager App (iOS)": ["ama_maiba_h1_26_gk"],
+      "Account Overview": ["metaai_business_assistant_eligibility"],
+      "Billing & Payments": ["metaai_business_assistant_eligibility"],
+      "Ads Reporting": ["metaai_business_assistant_eligibility"],
+      "Ad Account Settings": ["metaai_business_assistant_eligibility"],
+      Audiences: ["metaai_business_assistant_eligibility"],
+      "Advertising Settings": ["metaai_business_assistant_eligibility"],
+      "Creation Package": ["metaai_business_assistant_eligibility"],
+      "Creative Hub": ["metaai_business_assistant_eligibility"],
+      "Business Support": ["maiba_on_bsh"],
+      "Creator Marketing Hub": ["maiba_on_creator_marketing_hub"],
+      "WA Manager Marketing Campaign": ["mm_1p_maiba_user"],
+      "WhatsApp Manager": ["maiba_bizm_subagent_tool", "mm_1p_maiba_user"],
+      "Embedded Signup": ["wa_embedded_signup_ai_agent"],
+      MBS: [
+        "mbs_maiba_rollout",
+        "maiba_r23_boost_mbs_beta_launch_universe",
+        "maiba_mbs_boost_26_h2_universe",
+        "maiba_mbs_boost_26_h2_hbt_universe",
+        "maiba_wam_dev_dogfood",
+        "mm_1p_maiba_user",
+      ],
+      "MBS (Android)": ["bizapp_maiba_support_h2_2026"],
+      "MBS (iOS)": ["bizapp_maiba_support_h2_2026"],
+      "Facebook App (Android)": ["fbapp_maiba_support_h2_2026"],
+      "Facebook App (iOS)": ["fbapp_maiba_support_h2_2026"],
+      "Events Manager": ["signals_ai_agent_em"],
+      "Commerce Manager": ["cm_maiba_rollout"],
+      "Monetization Manager": [
+        "maiba_moma_integration_gk",
+        "an_product_support_maiba",
+      ],
+      "Business Help Center": ["maiba_bhc_home"],
+      DIRECT_SUPPORT: ["maiba_direct_support_platform_rollout"],
+      "Facebook Ad Center": ["maiba_fb_lwi"],
+      Instagram: ["maiba_ig_lwi_integration_gk"],
+      "Organization Manager": ["mma_maiba_resolution_framework"],
+      "Brand Safety": ["maiba_brand_safety_integration_gk"],
+      "Collaboration Center": ["cpas_maiba_acting_account_experimentation_v2"],
+      "Experiments (Lift)": ["adex_maiba_split_test_chat"],
+    });
+    i.default = e;
+  },
+  66,
+);

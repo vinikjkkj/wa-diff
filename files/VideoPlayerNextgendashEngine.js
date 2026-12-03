@@ -307,10 +307,15 @@ __d(
           enableAdaptiveConcurrentSegmentFetching: r("gkx")("8486"),
           enableBandwidthDiagnosticsFallback: r("gkx")("18797") || l,
           enableCdnUrlRefresh: r("gkx")("17628"),
-          enableCombinedInitSidxFetch: r("gkx")("17649"),
+          enableCombinedInitSidxFetch: o(
+            "VideoPlayerNextgendashEngineConfig",
+          ).isVideoPlayerNextgendashCombinedInitSidxFetchEnabled(
+            r("gkx")("17649"),
+            e.mediaSinkType,
+          ),
           enableDisposalResourceCleanup: r("gkx")("11526"),
           enableDynamicBufferWatermarks: r("gkx")("11395"),
-          enableExactSegmentGroupByteRange: r("gkx")("21518"),
+          enableExactSegmentGroupByteRange: r("gkx")("9252"),
           enableFBPrefetchCacheKeyNormalization: r("gkx")("18280"),
           enableFetchPool: r("gkx")("21866"),
           enableFilterFailedPrefetchBootstrap: r("gkx")("11654"),
@@ -331,7 +336,7 @@ __d(
           enableStableAbrEvaluationCooldown: r("gkx")("12312"),
           enableStreamReaderFailureRecovery: r("gkx")("18892"),
           enableSuppressIdleTransitions: r("gkx")("18893"),
-          enableTasosBwe: r("gkx")("1093"),
+          enableTasosBwe: r("gkx")("16952"),
           enableVirtualWorkerMessageQueue: r("gkx")("29048"),
           enableWorkerOptimizations: r("gkx")("29300"),
           fatalErrorOnMediaErrorRecoveryCapReached: r("gkx")("5957"),
@@ -378,7 +383,7 @@ __d(
             r("gkx")("7763") && e.mediaSinkType === "MSE",
           liveLatencyPlaybackRateEnabled:
             r("gkx")("7763") && e.mediaSinkType === "MSE",
-          liveListedSegmentsUsePredictedURLEnabled: r("gkx")("7763"),
+          liveListedSegmentsUsePredictedURLEnabled: !1,
           liveLookbackBufferSec: r("gkx")("5049")
             ? 30
             : i.liveLookbackBufferSec,
@@ -396,7 +401,7 @@ __d(
           livePredictiveSegmentFetchKeyByNumber: r("gkx")("5049"),
           liveProactiveEdgeReseekEnabled: r("gkx")("5049"),
           liveProactiveEdgeReseekToIslandEnabled: r("gkx")("5049"),
-          liveRefreshInlineManifestImmediatelyEnabled: r("gkx")("7763"),
+          liveRefreshInlineManifestImmediatelyEnabled: !1,
           liveReleasePastStateMachineStates: r("gkx")("5049"),
           liveSegmentFetchNetworkFailureToleranceMs: r("gkx")("5049")
             ? 6e4
@@ -449,6 +454,8 @@ __d(
           releaseParsedManifestXML: r("gkx")("28847"),
           releasePastStateMachineStates: r("gkx")("5042"),
           reopenEndedMediaSourceOnRepresentationSwitch: r("gkx")("18169"),
+          resetAppendChainWithoutMediaTailOnSeekBack:
+            r("gkx")("5819") && r("gkx")("6931"),
           resetTargetRepresentationWhenItGetsBlocked: r("gkx")("18461"),
           retryShorterForUnrecoverableHTTP: r("gkx")("18768"),
           segmentStallRecoveryEnabled: r("gkx")("19141"),
@@ -639,6 +646,9 @@ __d(
           (R.enableDisposalResourceCleanup = !0)),
         (R.isLiveStreamingFromProduct =
           i.coreVideoPlayerMetaData.isLiveStreaming === !0),
+        (R.trackReuseOnSharedElement =
+          R.mediaSinkType === "MSE_TRACK_REUSE" &&
+          i.trackReuseOnSharedElement === !0),
         (R.nativeNextFirstMediaPrewarm =
           R.mediaSinkType === "HYBRID" &&
           G !== !0 &&

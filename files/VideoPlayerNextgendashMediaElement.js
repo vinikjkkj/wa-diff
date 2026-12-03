@@ -2,6 +2,7 @@ __d(
   "VideoPlayerNextgendashMediaElement",
   [
     "VideoPlayerNextgendashMediaUtils",
+    "VideoPlayerNextgendashQPL",
     "VideoPlayerNextgendashStateMachine",
     "deepEquals",
     "nextgendasherr",
@@ -10,8 +11,16 @@ __d(
     "use strict";
     var e = ["currentTime", "seeking"],
       s = ["currentTime", "seeking"],
-      u = 200;
-    function c(e, t, n) {
+      u = 200,
+      c = new Set([
+        "durationchange",
+        "play",
+        "playing",
+        "seeked",
+        "seeking",
+        "waiting",
+      ]);
+    function d(e, t, n) {
       return (
         e.some(function (e) {
           return e[0] <= t && t >= e[1] - n && t <= e[1];
@@ -21,7 +30,7 @@ __d(
         })
       );
     }
-    function d(e) {
+    function m(e) {
       var t = e.bufferedRangeCount,
         n = e.ended,
         r = e.frozenMs,
@@ -32,15 +41,15 @@ __d(
         s = e.thresholdMs;
       return a && s > 0 && l && !o && !i && !n && t > 0 && r >= s;
     }
-    var m = 0.5;
-    function p(e, t, n) {
+    var p = 0.5;
+    function _(e, t, n) {
       return e ? n : t;
     }
-    function _(e) {
-      return e > m;
+    function f(e) {
+      return e > p;
     }
-    var f = 0.02;
-    function g(e) {
+    var g = 0.02;
+    function h(e) {
       var t = e.isLivePlayback,
         n = e.lastNudgeTargetSec,
         r = e.nudged,
@@ -49,16 +58,16 @@ __d(
         i = e.prevNudges;
       return r
         ? i + 1
-        : o === a || (t && n != null && Math.abs(o - n) <= f)
+        : o === a || (t && n != null && Math.abs(o - n) <= g)
           ? i
           : 0;
     }
-    function h(e, t) {
+    function y(e, t) {
       return e.some(function (e) {
         return o("VideoPlayerNextgendashMediaUtils").isWithinRange(e, t, 0);
       });
     }
-    var y = o("VideoPlayerNextgendashStateMachine").defineStateMachine(
+    var C = o("VideoPlayerNextgendashStateMachine").defineStateMachine(
       null,
       function () {
         return {
@@ -89,26 +98,26 @@ __d(
           a = n.getWorkaroundForSegmentBufferedInsufficientlyMediaTimeRanges,
           i = n.logPlayerWarning,
           l = n.onBufferingChanged,
-          c = n.onDeliberateDetachForUnmount,
-          d = n.onMediaSourceAttachedChanged,
-          m = n.onRequestRecoveryFromSourceReset,
-          p = t.env,
-          _ = t.event,
-          f = t.eventClock,
-          g = t.sendToSelf,
-          h = t.state,
-          y = t.thisName,
-          v = t.thisSm,
-          S = function () {
-            g({ type: "_playhead_watchdog" });
+          d = n.onDeliberateDetachForUnmount,
+          m = n.onMediaSourceAttachedChanged,
+          p = n.onRequestRecoveryFromSourceReset,
+          _ = t.env,
+          f = t.event,
+          g = t.eventClock,
+          h = t.sendToSelf,
+          y = t.state,
+          C = t.thisName,
+          S = t.thisSm,
+          R = function () {
+            h({ type: "_playhead_watchdog" });
           },
-          R = function (t, n, r) {
-            var e = h.mediaElement;
+          L = function (t, n, r) {
+            var e = y.mediaElement;
             if (e != null) {
-              if (p.config.disableBufferGapSkipping) {
+              if (_.config.disableBufferGapSkipping) {
                 i(
                   o("nextgendasherr").nextgendasherr(
-                    p,
+                    _,
                     "VideoPlayerNextgendashMediaElementBufferGapSkipDisabled",
                     "Buffers: %s, playhead: %s, would have skipped to: %s, reason: %s",
                     JSON.stringify(n.buffered),
@@ -119,12 +128,12 @@ __d(
                 );
                 return;
               }
-              p.host.mediaElementSetPlayhead(p, e, t);
+              _.host.mediaElementSetPlayhead(_, e, t);
               var a = t - n.currentTime;
-              a >= p.config.gapSkipMinLogThresholdSec &&
+              a >= _.config.gapSkipMinLogThresholdSec &&
                 i(
                   o("nextgendasherr").nextgendasherr(
-                    p,
+                    _,
                     "VideoPlayerNextgendashMediaElementSkippedBufferGap",
                     "Buffers: %s, playhead: %s, skipped to: %s, reason: %s",
                     JSON.stringify(n.buffered),
@@ -135,9 +144,9 @@ __d(
                 );
             }
           };
-        switch (h.state) {
+        switch (y.state) {
           case "idle":
-            switch (_.type) {
+            switch (f.type) {
               case "__enter":
                 return;
               case "__exception":
@@ -145,55 +154,55 @@ __d(
               case "__dispose":
                 return;
               case "update_media_element": {
-                var L,
-                  E = h.mediaElement,
-                  k = h.mediaElementUnsubscribe,
-                  I = (L = _.mediaElement) != null ? L : null;
-                if (I === E) {
-                  var T = h.mediaSourceIndex;
+                var E,
+                  k = y.mediaElement,
+                  I = y.mediaElementUnsubscribe,
+                  T = (E = f.mediaElement) != null ? E : null;
+                if (T === k) {
+                  var D = y.mediaSourceIndex;
                   if (
-                    I !== null &&
                     T !== null &&
-                    (h.mediaSourceHandle !== null || h.mediaSource !== null)
+                    D !== null &&
+                    (y.mediaSourceHandle !== null || y.mediaSource !== null)
                   ) {
-                    var D = p.host.mediaElementCollectSnapshot(p, I);
-                    if (!D.mediaSourceAttached) {
+                    var x = _.host.mediaElementCollectSnapshot(_, T);
+                    if (!x.mediaSourceAttached) {
                       (i(
                         o("nextgendasherr").nextgendasherr(
-                          p,
+                          _,
                           "VideoPlayerNextgendashMediaElementRequestingSourceRecoveryFromSourceReset",
                         ),
                       ),
-                        m(T));
+                        p(D));
                       return;
                     }
                   }
-                  p.logging.log(p, {
+                  _.logging.log(_, {
                     format:
                       "[" +
-                      y +
+                      C +
                       "] Ignored " +
-                      _.type +
+                      f.type +
                       " with the same mediaElement=%s",
-                    params: [E],
+                    params: [k],
                     type: "generic_info",
                   });
                   return;
                 } else {
-                  (k && k(),
-                    E != null &&
-                      (p.config.enableSkipRecoveryOnDeliberateDetach &&
-                        I == null &&
-                        h.mediaSourceIndex != null &&
-                        (h.mediaSourceHandle !== null ||
-                          h.mediaSource !== null) &&
-                        c(h.mediaSourceIndex),
-                      p.host.mediaElementSetSource(p, E, null)));
-                  var x = null;
-                  if (I != null) {
-                    x = p.host.mediaElementSubscribe(
-                      p,
-                      I,
+                  (I && I(),
+                    k != null &&
+                      (_.config.enableSkipRecoveryOnDeliberateDetach &&
+                        T == null &&
+                        y.mediaSourceIndex != null &&
+                        (y.mediaSourceHandle !== null ||
+                          y.mediaSource !== null) &&
+                        d(y.mediaSourceIndex),
+                      _.host.mediaElementSetSource(_, k, null)));
+                  var $ = null;
+                  if (T != null) {
+                    $ = _.host.mediaElementSubscribe(
+                      _,
+                      T,
                       [
                         "durationchange",
                         "ended",
@@ -214,43 +223,54 @@ __d(
                           a = t.domEventType,
                           i = t.eventTarget;
                         if (
-                          p.config.playheadPredictIntervalMs > 0 &&
-                          a === "timeupdate"
+                          (_.config.isLivePlayback &&
+                            c.has(a) &&
+                            o("VideoPlayerNextgendashQPL")
+                              .qplStartPlayingApi(_)
+                              .point(
+                                "media_" + a,
+                                null,
+                                o(
+                                  "VideoPlayerNextgendashQPL",
+                                ).qplTimestampFromClockstamp(_, n),
+                              ),
+                          _.config.playheadPredictIntervalMs > 0 &&
+                            a === "timeupdate")
                         ) {
-                          var l = v.state.lastPlayheadSyncPerfMs;
+                          var l = S.state.lastPlayheadSyncPerfMs;
                           if (
                             l != null &&
-                            p.host.clock().perfMs - l <
-                              p.config.playheadPredictIntervalMs
+                            _.host.clock().perfMs - l <
+                              _.config.playheadPredictIntervalMs
                           )
                             return;
                         }
-                        var u = p.host.mediaElementCollectSnapshot(p, i);
+                        var u = _.host.mediaElementCollectSnapshot(_, i);
                         if (
-                          p.config
+                          _.config
                             .mediaElementSkipUpdateIfFullyBufferedAndOnlyPlayheadMoving
                         ) {
-                          var c,
-                            d = u != null ? u : {},
-                            m = d.currentTime,
-                            _ = d.seeking,
-                            f = babelHelpers.objectWithoutPropertiesLoose(d, e),
-                            h =
-                              (c = v.state.mediaElementSnapshot) != null
-                                ? c
+                          var d,
+                            m = u != null ? u : {},
+                            p = m.currentTime,
+                            f = m.seeking,
+                            g = babelHelpers.objectWithoutPropertiesLoose(m, e),
+                            y =
+                              (d = S.state.mediaElementSnapshot) != null
+                                ? d
                                 : {},
-                            y = h.currentTime,
-                            C = h.seeking,
-                            b = babelHelpers.objectWithoutPropertiesLoose(h, s);
+                            C = y.currentTime,
+                            b = y.seeking,
+                            v = babelHelpers.objectWithoutPropertiesLoose(y, s);
                           if (
-                            r("deepEquals")(f, b) &&
+                            r("deepEquals")(g, v) &&
                             o(
                               "VideoPlayerNextgendashMediaUtils",
                             ).isFullyBuffered(u)
                           )
                             return;
                         }
-                        g({
+                        h({
                           domEventAdjustedClock: n,
                           domEventType: a,
                           mediaElementSnapshot: u,
@@ -258,215 +278,215 @@ __d(
                         });
                       },
                     );
-                    var $ =
-                      !p.config.skipPlayheadRestoreOnMediaElementChange &&
-                      h.lastNonZeroNonErrorCurrentTimeSec != null &&
-                      h.lastNonZeroNonErrorCurrentTimeSec !== 0;
-                    h.mediaSourceHandle
-                      ? p.host.mediaElementSetSource(
-                          p,
-                          I,
-                          { mediaSourceHandle: h.mediaSourceHandle },
-                          $
+                    var P =
+                      !_.config.skipPlayheadRestoreOnMediaElementChange &&
+                      y.lastNonZeroNonErrorCurrentTimeSec != null &&
+                      y.lastNonZeroNonErrorCurrentTimeSec !== 0;
+                    y.mediaSourceHandle
+                      ? _.host.mediaElementSetSource(
+                          _,
+                          T,
+                          { mediaSourceHandle: y.mediaSourceHandle },
+                          P
                             ? {
                                 playheadMediaTimeSec:
-                                  h.lastNonZeroNonErrorCurrentTimeSec,
+                                  y.lastNonZeroNonErrorCurrentTimeSec,
                               }
                             : void 0,
                         )
-                      : h.mediaSource
-                        ? p.host.mediaElementSetSource(
-                            p,
-                            I,
-                            { mediaSource: h.mediaSource },
-                            $
+                      : y.mediaSource
+                        ? _.host.mediaElementSetSource(
+                            _,
+                            T,
+                            { mediaSource: y.mediaSource },
+                            P
                               ? {
                                   playheadMediaTimeSec:
-                                    h.lastNonZeroNonErrorCurrentTimeSec,
+                                    y.lastNonZeroNonErrorCurrentTimeSec,
                                 }
                               : void 0,
                           )
-                        : p.host.mediaElementSetSource(p, I, null);
+                        : _.host.mediaElementSetSource(_, T, null);
                   }
-                  var P =
-                      I != null
-                        ? p.host.mediaElementCollectSnapshot(p, I)
+                  var N =
+                      T != null
+                        ? _.host.mediaElementCollectSnapshot(_, T)
                         : null,
-                    N = f;
+                    M = g;
                   return babelHelpers.extends(
                     {},
-                    b(p.config, h, f, P, null, l),
-                    C(p, h, S, a, R, d, P, N, _.type),
-                    { mediaElement: I, mediaElementUnsubscribe: x },
+                    v(_.config, y, g, N, null, l),
+                    b(_, y, R, a, L, m, N, M, f.type),
+                    { mediaElement: T, mediaElementUnsubscribe: $ },
                   );
                 }
               }
               case "update_media_source": {
-                var M,
-                  w,
+                var w,
                   A,
-                  F = h.mediaElement;
-                if (F != null) {
-                  var O =
-                    !p.config.skipPlayheadRestoreOnMediaElementChange &&
-                    h.lastNonZeroNonErrorCurrentTimeSec != null &&
-                    h.lastNonZeroNonErrorCurrentTimeSec !== 0;
-                  _.mediaSourceHandle
-                    ? p.host.mediaElementSetSource(
-                        p,
-                        F,
-                        { mediaSourceHandle: _.mediaSourceHandle },
-                        O
+                  F,
+                  O = y.mediaElement;
+                if (O != null) {
+                  var B =
+                    !_.config.skipPlayheadRestoreOnMediaElementChange &&
+                    y.lastNonZeroNonErrorCurrentTimeSec != null &&
+                    y.lastNonZeroNonErrorCurrentTimeSec !== 0;
+                  f.mediaSourceHandle
+                    ? _.host.mediaElementSetSource(
+                        _,
+                        O,
+                        { mediaSourceHandle: f.mediaSourceHandle },
+                        B
                           ? {
                               playheadMediaTimeSec:
-                                h.lastNonZeroNonErrorCurrentTimeSec,
+                                y.lastNonZeroNonErrorCurrentTimeSec,
                             }
                           : void 0,
                       )
-                    : _.mediaSource
-                      ? p.host.mediaElementSetSource(
-                          p,
-                          F,
-                          { mediaSource: _.mediaSource },
-                          O
+                    : f.mediaSource
+                      ? _.host.mediaElementSetSource(
+                          _,
+                          O,
+                          { mediaSource: f.mediaSource },
+                          B
                             ? {
                                 playheadMediaTimeSec:
-                                  h.lastNonZeroNonErrorCurrentTimeSec,
+                                  y.lastNonZeroNonErrorCurrentTimeSec,
                               }
                             : void 0,
                         )
-                      : p.host.mediaElementSetSource(p, F, null);
+                      : _.host.mediaElementSetSource(_, O, null);
                 }
-                var B =
-                    h.mediaElement != null
-                      ? p.host.mediaElementCollectSnapshot(p, h.mediaElement)
+                var W =
+                    y.mediaElement != null
+                      ? _.host.mediaElementCollectSnapshot(_, y.mediaElement)
                       : null,
-                  W = f;
+                  q = g;
                 return babelHelpers.extends(
                   {},
-                  b(p.config, h, f, B, null, l),
-                  C(p, h, S, a, R, d, B, W, _.type),
+                  v(_.config, y, g, W, null, l),
+                  b(_, y, R, a, L, m, W, q, f.type),
                   {
-                    mediaSource: (M = _.mediaSource) != null ? M : null,
+                    mediaSource: (w = f.mediaSource) != null ? w : null,
                     mediaSourceHandle:
-                      (w = _.mediaSourceHandle) != null ? w : null,
+                      (A = f.mediaSourceHandle) != null ? A : null,
                     mediaSourceIndex:
-                      (A = _.mediaSourceIndex) != null ? A : null,
+                      (F = f.mediaSourceIndex) != null ? F : null,
                   },
                 );
               }
               case "_media_element_event": {
-                var q,
-                  U,
-                  V =
-                    (q = p.config
+                var U,
+                  V,
+                  H =
+                    (U = _.config
                       .mediaElementSkipFullWatchdogSnapshotsWhilePlaybackMoves
-                      ? (U = h.playheadLastObserved) == null
+                      ? (V = y.playheadLastObserved) == null
                         ? void 0
-                        : U.clock
+                        : V.clock
                       : null) != null
-                      ? q
-                      : h.mediaElementSnapshotClock;
-                if (V != null && _.domEventAdjustedClock.unixMs <= V.unixMs)
+                      ? U
+                      : y.mediaElementSnapshotClock;
+                if (H != null && f.domEventAdjustedClock.unixMs <= H.unixMs)
                   return;
-                var H = _.mediaElementSnapshot,
-                  G = _.domEventAdjustedClock;
+                var G = f.mediaElementSnapshot,
+                  z = f.domEventAdjustedClock;
                 return babelHelpers.extends(
                   {},
-                  b(p.config, h, f, H, _, l),
-                  C(p, h, S, a, R, d, H, G, _.type + ":" + _.domEventType),
-                  { lastPlayheadSyncPerfMs: f.perfMs },
+                  v(_.config, y, g, G, f, l),
+                  b(_, y, R, a, L, m, G, z, f.type + ":" + f.domEventType),
+                  { lastPlayheadSyncPerfMs: g.perfMs },
                 );
               }
               case "_playhead_watchdog": {
-                var z = h.mediaElement,
-                  j = h.mediaElementSnapshot,
-                  K = h.mediaElementSnapshotClock,
-                  Q = h.playheadLastObserved;
+                var j = y.mediaElement,
+                  K = y.mediaElementSnapshot,
+                  Q = y.mediaElementSnapshotClock,
+                  X = y.playheadLastObserved;
                 if (
-                  p.config
+                  _.config
                     .mediaElementSkipFullWatchdogSnapshotsWhilePlaybackMoves &&
-                  p.config.playheadPredictIntervalMs > 0 &&
-                  p.config.mediaSinkType !== "WEBCODECS" &&
-                  z != null &&
-                  Q != null &&
+                  _.config.playheadPredictIntervalMs > 0 &&
+                  _.config.mediaSinkType !== "WEBCODECS" &&
                   j != null &&
+                  X != null &&
                   K != null &&
-                  j.error == null &&
-                  !j.paused &&
-                  !j.seeking &&
-                  !j.ended &&
-                  j.buffered.length > 0 &&
-                  j.readyState >= 3 &&
-                  !h.isBuffering &&
-                  !h.isBufferingInitial &&
-                  f.perfMs - K.perfMs + u < p.config.playheadPredictIntervalMs
+                  Q != null &&
+                  K.error == null &&
+                  !K.paused &&
+                  !K.seeking &&
+                  !K.ended &&
+                  K.buffered.length > 0 &&
+                  K.readyState >= 3 &&
+                  !y.isBuffering &&
+                  !y.isBufferingInitial &&
+                  g.perfMs - Q.perfMs + u < _.config.playheadPredictIntervalMs
                 ) {
-                  var X = p.host.mediaElementCollectOnlyPlayheadMediaTimeSec(
-                    p,
-                    z,
+                  var Y = _.host.mediaElementCollectOnlyPlayheadMediaTimeSec(
+                    _,
+                    j,
                   );
-                  if (Number.isFinite(X) && X !== Q.mediaTimeSec)
+                  if (Number.isFinite(Y) && Y !== X.mediaTimeSec)
                     return (
-                      h.playheadWatchdogTimer != null &&
-                        p.host.timers.clearTimeout(h.playheadWatchdogTimer),
-                      babelHelpers.extends({}, h, {
+                      y.playheadWatchdogTimer != null &&
+                        _.host.timers.clearTimeout(y.playheadWatchdogTimer),
+                      babelHelpers.extends({}, y, {
                         consecutiveNudges: 0,
                         lastNonZeroNonErrorCurrentTimeSec:
-                          X !== 0 ? X : h.lastNonZeroNonErrorCurrentTimeSec,
-                        playheadLastMovedClock: f,
-                        playheadLastObserved: { clock: f, mediaTimeSec: X },
-                        playheadWatchdogTimer: p.host.timers.setTimeout(S, u),
+                          Y !== 0 ? Y : y.lastNonZeroNonErrorCurrentTimeSec,
+                        playheadLastMovedClock: g,
+                        playheadLastObserved: { clock: g, mediaTimeSec: Y },
+                        playheadWatchdogTimer: _.host.timers.setTimeout(R, u),
                       })
                     );
                 }
-                var Y =
-                    z != null ? p.host.mediaElementCollectSnapshot(p, z) : null,
-                  J = f;
+                var J =
+                    j != null ? _.host.mediaElementCollectSnapshot(_, j) : null,
+                  Z = g;
                 return babelHelpers.extends(
                   {},
-                  b(p.config, h, f, Y, null, l),
-                  C(p, h, S, a, R, d, Y, J, _.type),
+                  v(_.config, y, g, J, null, l),
+                  b(_, y, R, a, L, m, J, Z, f.type),
                   {
-                    lastPlayheadSyncPerfMs: p.config
+                    lastPlayheadSyncPerfMs: _.config
                       .mediaElementSkipFullWatchdogSnapshotsWhilePlaybackMoves
-                      ? f.perfMs
-                      : h.lastPlayheadSyncPerfMs,
+                      ? g.perfMs
+                      : y.lastPlayheadSyncPerfMs,
                   },
                 );
               }
               default:
-                _.type;
+                f.type;
                 return;
             }
           case "__disposed__":
-            switch (_.type) {
+            switch (f.type) {
               case "__enter": {
-                var Z = _.prevState,
-                  ee = Z.mediaElement,
-                  te = Z.mediaElementUnsubscribe,
-                  ne = Z.playheadWatchdogTimer;
-                (p.config.enableDisposalResourceCleanup &&
-                  ne != null &&
-                  p.host.timers.clearTimeout(ne),
-                  te && te(),
-                  ee != null && p.host.mediaElementSetSource(p, ee, null));
+                var ee = f.prevState,
+                  te = ee.mediaElement,
+                  ne = ee.mediaElementUnsubscribe,
+                  re = ee.playheadWatchdogTimer;
+                (_.config.enableDisposalResourceCleanup &&
+                  re != null &&
+                  _.host.timers.clearTimeout(re),
+                  ne && ne(),
+                  te != null && _.host.mediaElementSetSource(_, te, null));
                 return;
               }
               default:
                 return;
             }
           default:
-            h.state;
+            y.state;
         }
       },
     );
-    function C(e, t, n, r, a, i, l, s, m) {
-      var f,
-        y,
+    function b(e, t, n, r, a, i, l, s, c) {
+      var p,
+        g,
         C,
         b,
-        S,
+        v,
         R,
         L = t.mediaElement,
         E = t.mediaElementSnapshot,
@@ -474,9 +494,9 @@ __d(
         I = t.playheadLastObserved,
         T = t.playheadWatchdogTimer;
       T != null && e.host.timers.clearTimeout(T);
-      var D = (f = l == null ? void 0 : l.currentTime) != null ? f : 0,
+      var D = (p = l == null ? void 0 : l.currentTime) != null ? p : 0,
         x =
-          (y =
+          (g =
             (C = e.config
               .mediaElementSkipFullWatchdogSnapshotsWhilePlaybackMoves
               ? I == null
@@ -487,7 +507,7 @@ __d(
               : E == null
                 ? void 0
                 : E.currentTime) != null
-            ? y
+            ? g
             : 0,
         $ = 200,
         P =
@@ -511,17 +531,17 @@ __d(
         B =
           l != null &&
           !l.buffered.some(function (t) {
-            return v(t, D, e.config.bufferedRangeStartToleranceSec);
+            return S(t, D, e.config.bufferedRangeStartToleranceSec);
           }),
         W =
           e.config.isLivePlayback &&
           e.config.liveGapSkipStuckAtRangeEndToleranceSec > 0 &&
           l != null &&
-          c(l.buffered, D, e.config.liveGapSkipStuckAtRangeEndToleranceSec),
+          d(l.buffered, D, e.config.liveGapSkipStuckAtRangeEndToleranceSec),
         q =
           l != null &&
           k != null &&
-          d({
+          m({
             bufferedRangeCount: l.buffered.length,
             ended: l.ended,
             frozenMs: s.perfMs - k.perfMs,
@@ -556,7 +576,7 @@ __d(
               ? void 0
               : U[0];
         V != null &&
-          (F = { reason: m + ":SegmentBufferedInsufficiently", timeSec: V });
+          (F = { reason: c + ":SegmentBufferedInsufficiently", timeSec: V });
       }
       var H = 500,
         G = null,
@@ -576,7 +596,7 @@ __d(
           (l == null ? void 0 : l.playbackRate) === 0;
       if (
         F == null &&
-        p(
+        _(
           e.config.isLivePlayback,
           e.config.playheadStallRecoveryEnabled,
           e.config.livePlayheadStallRecoveryEnabled,
@@ -591,7 +611,7 @@ __d(
         l.buffered.some(function (e) {
           return o("VideoPlayerNextgendashMediaUtils").isWithinRange(e, D, 0);
         }) &&
-        (!e.config.isLivePlayback || _(j)) &&
+        (!e.config.isLivePlayback || f(j)) &&
         !K
       ) {
         var Q =
@@ -601,7 +621,7 @@ __d(
               ? 0.1
               : 0.5;
         ((F = {
-          reason: m + ":StallRecoveryNudge:attempt" + (t.consecutiveNudges + 1),
+          reason: c + ":StallRecoveryNudge:attempt" + (t.consecutiveNudges + 1),
           timeSec: D + Q,
         }),
           (G = F.timeSec));
@@ -620,10 +640,10 @@ __d(
         l.readyState < 4 &&
         !K &&
         t.lastNonZeroNonErrorCurrentTimeSec != null &&
-        h(l.buffered, Y) &&
-        (F = { reason: m + ":SegmentStallRecovery", timeSec: Y }),
+        y(l.buffered, Y) &&
+        (F = { reason: c + ":SegmentStallRecovery", timeSec: Y }),
         F != null && l != null && a(F.timeSec, l, F.reason));
-      var J = g({
+      var J = h({
           isLivePlayback: e.config.isLivePlayback,
           lastNudgeTargetSec: t.lastStallNudgeTargetSec,
           nudged: F != null,
@@ -641,7 +661,7 @@ __d(
             ? e.host.timers.setTimeout(n, u)
             : null,
         te = (b = A != null ? A : k) != null ? b : null,
-        ne = (S = l == null ? void 0 : l.mediaSourceAttached) != null ? S : !1,
+        ne = (v = l == null ? void 0 : l.mediaSourceAttached) != null ? v : !1,
         re = (R = E == null ? void 0 : E.mediaSourceAttached) != null ? R : !1;
       return (
         ne !== re &&
@@ -678,7 +698,7 @@ __d(
         }
       );
     }
-    function b(e, t, n, r, o, a) {
+    function v(e, t, n, r, o, a) {
       var i = t.isBuffering,
         l = t.isBufferingInitial,
         s = t.lastBufferingEndPerfMs,
@@ -708,7 +728,7 @@ __d(
           (m = p),
           (r == null ||
             r.paused ||
-            S(r, m, e.bufferedRangeStartToleranceSec)) &&
+            R(r, m, e.bufferedRangeStartToleranceSec)) &&
             ((i = !1),
             (s = n.perfMs),
             l &&
@@ -719,7 +739,7 @@ __d(
       } else
         r != null &&
           !r.paused &&
-          !S(
+          !R(
             r,
             e.bufferingBeginBufferAheadSec,
             e.bufferedRangeStartToleranceSec,
@@ -749,10 +769,10 @@ __d(
         lastBufferingEndPerfMs: s,
       });
     }
-    function v(e, t, n) {
+    function S(e, t, n) {
       return e[0] - n <= t && t <= e[1];
     }
-    function S(e, t, n) {
+    function R(e, t, n) {
       for (
         var r = 0.2,
           o = e.currentTime,
@@ -764,7 +784,7 @@ __d(
         s++
       ) {
         var u = e.buffered[s];
-        if (v(u, o, i)) {
+        if (S(u, o, i)) {
           l = u;
           break;
         }
@@ -774,13 +794,13 @@ __d(
         ((l != null && Math.abs(l[1] - a) <= r) || Math.abs(o - a) <= r);
       return c || (l != null && l[1] - Math.max(o, l[0]) > t);
     }
-    ((l.internal_isPlayheadStuckAtBufferedRangeEndWithIslandAhead = c),
-      (l.internal_isPlayheadStuckInRecoverySeek = d),
-      (l.internal_shouldRunPlayheadStallRecovery = p),
-      (l.internal_isLiveNudgeBufferPresent = _),
-      (l.internal_getNextConsecutiveStallNudges = g),
-      (l.internal_isNudgeTargetWithinBuffered = h),
-      (l.VideoPlayerNextgendashMediaElementSM = y));
+    ((l.internal_isPlayheadStuckAtBufferedRangeEndWithIslandAhead = d),
+      (l.internal_isPlayheadStuckInRecoverySeek = m),
+      (l.internal_shouldRunPlayheadStallRecovery = _),
+      (l.internal_isLiveNudgeBufferPresent = f),
+      (l.internal_getNextConsecutiveStallNudges = h),
+      (l.internal_isNudgeTargetWithinBuffered = y),
+      (l.VideoPlayerNextgendashMediaElementSM = C));
   },
   98,
 );

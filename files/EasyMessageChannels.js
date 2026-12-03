@@ -26,7 +26,8 @@ __d(
     function s(e, t) {
       var n = e.window ? e.window : window,
         r = function (r) {
-          if (r.data.type === "REQ") {
+          var n = r.data;
+          if (!(typeof n != "object" || n === null) && n.type === "REQ") {
             if (!(r.ports && r.ports[0])) {
               t(
                 new Error(
@@ -35,7 +36,7 @@ __d(
               );
               return;
             }
-            if (!r.data.hash) {
+            if (!n.hash) {
               t(
                 new Error(
                   "ERROR 2315: connection request was malformed. No hash.",
@@ -43,7 +44,7 @@ __d(
               );
               return;
             }
-            r.data.hash === e.hash &&
+            n.hash === e.hash &&
               (r.ports[0].postMessage({ type: "REQ_ACK" }),
               t(null, r.ports[0]));
           }

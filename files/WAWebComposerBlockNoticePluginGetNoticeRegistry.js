@@ -1,1 +1,9 @@
-__d("WAWebComposerBlockNoticePluginGetNoticeRegistry",[],function(t,n,r,o,a,i){var e=[];i.default=e},66);
+__d(
+  "WAWebComposerBlockNoticePluginGetNoticeRegistry",
+  ["WAWebHatchComposerBlockNoticePlugin"],
+  function (t, n, r, o, a, i, l) {
+    var e = [r("WAWebHatchComposerBlockNoticePlugin")];
+    l.default = e;
+  },
+  98,
+);

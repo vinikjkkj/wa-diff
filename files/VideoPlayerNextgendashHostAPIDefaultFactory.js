@@ -1,6 +1,7 @@
 __d(
   "VideoPlayerNextgendashHostAPIDefaultFactory",
   [
+    "InsecureRandom",
     "Promise",
     "VideoPlayerNextgendashHostAPI",
     "VideoPlayerNextgendashHostSubscribeToEventTarget",
@@ -26,7 +27,7 @@ __d(
       var a = t.fetchImpl,
         i = t.timers,
         l = function () {
-          return Math.random();
+          return r("InsecureRandom").random();
         };
       return babelHelpers.extends({}, r("VideoPlayerNextgendashMSEMediaSink"), {
         clock: function (t) {

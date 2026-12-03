@@ -51,39 +51,46 @@ __d(
       return e === "MSE_TRACK_REUSE" && !t;
     }
     function v(e, t) {
+      return (
+        e.mediaSinkType === "MSE_TRACK_REUSE" &&
+        e.trackReuseOnSharedElement &&
+        !t
+      );
+    }
+    function S(e, t) {
       return e.config.optimizeAutoDisposeTraversal
         ? o(
             "VideoPlayerNextgendashStateMachine",
           ).skipAutoDisposeInsideThisObject(t)
         : t;
     }
-    var S = 0.001,
-      R = 0.2,
-      L = 0.1,
-      E = 30,
-      k = 0.5,
-      I = 6,
-      T = 1,
-      D = 3,
-      x = 13,
-      $ = 6e4,
-      P = 0.6,
-      N = 0.001,
-      M = 5e3,
-      w = 128,
-      A =
-        "VideoPlayerNextgendashHostAPISourceBufferAppendBufferQuotaExceededException",
+    var R = 0.001,
+      L = 0.2,
+      E = 0.1,
+      k = 30,
+      I = 0.5,
+      T = 6,
+      D = 1,
+      x = 3,
+      $ = 13,
+      P = 6e4,
+      N = 0.6,
+      M = 0.001,
+      w = 5e3,
+      A = 128,
       F =
+        "VideoPlayerNextgendashHostAPISourceBufferAppendBufferQuotaExceededException",
+      O =
         /VideoPlayerNextgendashHostAPISourceBufferAppendBufferQuotaExceededException(?:\/|$)/,
-      O = 30,
-      B = 3,
-      W = 6e4,
-      q = 1,
-      U = 3;
-    function V(e, t) {
-      return (e == null ? void 0 : e.code) === U && t ? q : B;
+      B = 30,
+      W = 3,
+      q = 6e4,
+      U = 1,
+      V = 3;
+    function H(e, t) {
+      return (e == null ? void 0 : e.code) === V && t ? U : W;
     }
-    function H(e, t, n) {
+    function G(e, t, n) {
       if (
         e.paused ||
         e.playbackRate === 0 ||
@@ -96,7 +103,7 @@ __d(
         a = e.currentTime + o * e.playbackRate;
       return typeof e.duration == "number" ? Math.min(a, e.duration) : a;
     }
-    function G(e, t) {
+    function z(e, t) {
       var n,
         r =
           (n = t == null ? void 0 : t.currentTime) != null
@@ -107,14 +114,14 @@ __d(
         e.config.startTimestampSec > 0
         ? e.config.startTimestampSec
         : t != null && e.config.playheadPredictIntervalMs > 0
-          ? H(
+          ? G(
               t,
               e.host.clockPerfOriginMs + e.host.clock().perfMs,
               e.config.playheadPredictIntervalMs / 1e3,
             )
           : r;
     }
-    function z(e, t) {
+    function j(e, t) {
       if (t != null && e.poolTrackingID != null) {
         var n;
         return (n = t.getFetchState(e.poolTrackingID)) != null
@@ -123,10 +130,10 @@ __d(
       } else if (e.responseFetch != null) return e.responseFetch.state;
       return null;
     }
-    function j(e, t, n) {
+    function K(e, t, n) {
       return e.some(function (e) {
         if (!e.activeDemands.has(t) || e.evictedClock != null) return !1;
-        var r = z(e, n);
+        var r = j(e, n);
         return (
           r == null ||
           (r.state !== "failed" &&
@@ -135,16 +142,16 @@ __d(
         );
       });
     }
-    var K = {
+    var Q = {
       audioLang: null,
       audioRole: null,
       videoLang: null,
       videoRole: null,
     };
-    function Q(e) {
+    function X(e) {
       return e.byteLength;
     }
-    function X(e) {
+    function Y(e) {
       switch (e.operationType) {
         case "append_operation": {
           var t = e.appendInfo;
@@ -179,7 +186,7 @@ __d(
       }
       return "unknown";
     }
-    function Y(e) {
+    function J(e) {
       var t = e.attempt,
         n = e.attemptStartedClock,
         r = e.eventClock,
@@ -193,12 +200,12 @@ __d(
         o("VideoPlayerNextgendashHostAPI").diffVideoPlayerNextgendashClockstamp(
           r,
           n,
-        ).perfMs >= W
+        ).perfMs >= q
       );
     }
-    function J(e, t, n) {
+    function Z(e, t, n) {
       if (
-        (n === void 0 && (n = M),
+        (n === void 0 && (n = w),
         e == null || e.operationState !== "wait_updateend")
       )
         return !1;
@@ -209,7 +216,7 @@ __d(
             "VideoPlayerNextgendashHostAPI",
           ).diffVideoPlayerNextgendashClockstamp(t, r).unixMs >= n;
     }
-    function Z(e, t) {
+    function ee(e, t) {
       return t.type === "BaseURLByteRange"
         ? o("VideoPlayerNextgendashURLUtils").addByteRangeParamsToURL(
             e,
@@ -226,12 +233,12 @@ __d(
               t.relativeURL,
             );
     }
-    function ee(e, t) {
+    function te(e, t) {
       return function (n, r, o) {
         e({ requestID: t, type: "_fetch_transitioned" }, o);
       };
     }
-    var te = o("VideoPlayerNextgendashStateMachine").defineStateMachine(
+    var ne = o("VideoPlayerNextgendashStateMachine").defineStateMachine(
       null,
       function (e) {
         var t,
@@ -249,21 +256,21 @@ __d(
               "VideoPlayerNextgendashStateMachine",
             ).skipAutoDisposeInsideThisObject({
               loopIteration: 0,
-              loopReasons: Ue(i, 0, y, "0:initial"),
+              loopReasons: Ve(i, 0, y, "0:initial"),
               loopScheduledToUnixMs: l.unixMs,
               loopTimerDelayMs: null,
               loopTimerID: null,
             }),
-            mediaSourceState: Be(i, s, a, null, r.dashManifestData),
+            mediaSourceState: We(i, s, a, null, r.dashManifestData),
             playerStateFromMain: r,
-            playerWarningDedupMap: v(i, new Map()),
+            playerWarningDedupMap: S(i, new Map()),
             recoveringFromMediaError: null,
             recoveringFromMediaErrorAttempt: 0,
             recoveringFromMediaErrorAttemptStartedClock: null,
             state: "playing",
             streams: [],
             volatilityState: i.config.enableDynamicBufferWatermarks
-              ? v(i, {
+              ? S(i, {
                   abrSwitchTimestamps: [],
                   bandwidthSamples: [],
                   lastBandwidthDiagnosticsSignature: null,
@@ -271,7 +278,7 @@ __d(
                 })
               : null,
           };
-        return (t = He(i, u, u.loopState.loopIteration, e)) != null ? t : u;
+        return (t = Ge(i, u, u.loopState.loopIteration, e)) != null ? t : u;
       },
       function (t) {
         var n = t.args,
@@ -308,11 +315,11 @@ __d(
         function m(e, t) {
           var n = e.recoveringFromMediaError,
             l = e.recoveringFromMediaErrorAttempt;
-          if (n != null || l >= B) {
+          if (n != null || l >= W) {
             var s = [];
             throw (
               n != null && s.push("already attempting a recovery"),
-              l >= B && s.push("already reached max attempts"),
+              l >= W && s.push("already reached max attempts"),
               o("nextgendasherr").nextgendasherrFromCause(
                 i,
                 t,
@@ -325,7 +332,7 @@ __d(
             d = c,
             m = d.mediaSourceState;
           m.mediaSourceCleanup();
-          var p = Be(
+          var p = We(
             i,
             u,
             r,
@@ -344,7 +351,7 @@ __d(
               ),
             ),
             (c = babelHelpers.extends({}, c, {
-              debugPlaybackLoopRecentChanges: qe(
+              debugPlaybackLoopRecentChanges: Ue(
                 c.debugPlaybackLoopRecentChanges,
                 [
                   "recoveringFromError:" + t.name,
@@ -397,7 +404,7 @@ __d(
               case "__dispose":
                 return;
               case "_fetch_transitioned":
-                return De(i, t, l.type + ":" + l.requestID, 0, c);
+                return xe(i, t, l.type + ":" + l.requestID, 0, c);
               case "update_player_state_from_main": {
                 var p,
                   _,
@@ -408,13 +415,13 @@ __d(
                   h = babelHelpers.extends({}, c, { playerStateFromMain: g }),
                   y = h.playerStateFromMain.dashManifestData;
                 if (
-                  (Oe(i, y),
+                  (Be(i, y),
                   i.config.mediaSinkType === "HYBRID" &&
                     c.playerStateFromMain.dashManifestData == null &&
                     y != null &&
                     (c.mediaSourceState.mediaSourceCleanup(),
                     (h = babelHelpers.extends({}, h, {
-                      mediaSourceState: Be(
+                      mediaSourceState: We(
                         i,
                         u,
                         r,
@@ -452,7 +459,7 @@ __d(
                   if (
                     ((h = babelHelpers.extends({}, h, {
                       streams: h.streams.map(function (e) {
-                        var t = $n(i, S, e, y);
+                        var t = Pn(i, S, e, y);
                         if (R || L) {
                           var n = {};
                           for (var r of t.playableRepresentations)
@@ -466,14 +473,14 @@ __d(
                                   i.config
                                     .liveListedSegmentsUsePredictedURLEnabled &&
                                   t.listedSegmentsPredictedURLFailed !== !0
-                                    ? bn(pn(a, !0), l)
-                                    : pn(a, !0),
-                                u = kn(i, t.type, r.representationId, s, !0),
+                                    ? vn(_n(a, !0), l)
+                                    : _n(a, !0),
+                                u = In(i, t.type, r.representationId, s, !0),
                                 c =
                                   t.sidxByRepresentationId[r.representationId],
-                                d = _n(c != null ? c : [], u);
+                                d = fn(c != null ? c : [], u);
                               if (L) {
-                                n[r.representationId] = fn(
+                                n[r.representationId] = gn(
                                   d.type === "merged"
                                     ? d.sidx
                                     : c != null
@@ -493,10 +500,10 @@ __d(
                                   d.existingStartSec,
                                 );
                               var m = d.sidx;
-                              ((m = gn(m, E, i.config.liveLookbackBufferSec)),
+                              ((m = hn(m, E, i.config.liveLookbackBufferSec)),
                                 (n[r.representationId] =
                                   l != null
-                                    ? En(
+                                    ? kn(
                                         l,
                                         m,
                                         a.timescale,
@@ -520,7 +527,7 @@ __d(
                       }),
                     })),
                     (h = babelHelpers.extends({}, h, {
-                      debugPlaybackLoopRecentChanges: qe(
+                      debugPlaybackLoopRecentChanges: Ue(
                         h.debugPlaybackLoopRecentChanges,
                         S,
                       ),
@@ -530,7 +537,7 @@ __d(
                       i.config.liveSetSeekableRangeEnabled &&
                       i.config.mediaSinkType === "MSE")
                   ) {
-                    var k = pt(h.streams);
+                    var k = _t(h.streams);
                     k != null &&
                       (i.host.mediaSourceSetLiveSeekableRange == null ||
                         i.host.mediaSourceSetLiveSeekableRange(
@@ -542,7 +549,7 @@ __d(
                   }
                 }
                 var I = (_ = g.mediaElementSnapshot) == null ? void 0 : _.error,
-                  T = V(I, i.config.fatalErrorOnMediaErrorRecoveryCapReached);
+                  T = H(I, i.config.fatalErrorOnMediaErrorRecoveryCapReached);
                 if (
                   I != null &&
                   !h.recoveringFromMediaError &&
@@ -569,7 +576,7 @@ __d(
                     ),
                   ),
                     (h = babelHelpers.extends({}, h, {
-                      debugPlaybackLoopRecentChanges: qe(
+                      debugPlaybackLoopRecentChanges: Ue(
                         h.debugPlaybackLoopRecentChanges,
                         ["recoveringFromMediaError:" + x.name + ":recovered"],
                       ),
@@ -601,7 +608,7 @@ __d(
                     }),
                     h
                   );
-                return (f = De(i, t, l.type + ":" + l.reason, 0, h)) != null
+                return (f = xe(i, t, l.type + ":" + l.reason, 0, h)) != null
                   ? f
                   : h;
               }
@@ -616,7 +623,7 @@ __d(
                 return (
                   l.mediaSourceIndex === P.mediaSourceState.mediaSourceIndex
                     ? (P = babelHelpers.extends({}, P, {
-                        debugPlaybackLoopRecentChanges: qe(
+                        debugPlaybackLoopRecentChanges: Ue(
                           P.debugPlaybackLoopRecentChanges,
                           [N + "->expectSourceClose"],
                         ),
@@ -624,12 +631,12 @@ __d(
                           l.mediaSourceIndex,
                       }))
                     : (P = babelHelpers.extends({}, P, {
-                        debugPlaybackLoopRecentChanges: qe(
+                        debugPlaybackLoopRecentChanges: Ue(
                           P.debugPlaybackLoopRecentChanges,
                           [N + "->mediaSourceIndexMismatch"],
                         ),
                       })),
-                  ($ = De(i, t, "" + l.type, 0, P)) != null ? $ : P
+                  ($ = xe(i, t, "" + l.type, 0, P)) != null ? $ : P
                 );
               }
               case "request_recovery_from_source_reset": {
@@ -642,18 +649,18 @@ __d(
                     w.mediaSourceState.mediaSourceIndex;
                 if (l.mediaSourceIndex !== w.mediaSourceState.mediaSourceIndex)
                   w = babelHelpers.extends({}, w, {
-                    debugPlaybackLoopRecentChanges: qe(
+                    debugPlaybackLoopRecentChanges: Ue(
                       w.debugPlaybackLoopRecentChanges,
                       [A + "->mediaSourceIndexMismatch"],
                     ),
                   });
                 else if (
                   !w.recoveringFromMediaError &&
-                  w.recoveringFromMediaErrorAttempt < B
+                  w.recoveringFromMediaErrorAttempt < W
                 )
                   w = m(
                     babelHelpers.extends({}, w, {
-                      debugPlaybackLoopRecentChanges: qe(
+                      debugPlaybackLoopRecentChanges: Ue(
                         w.debugPlaybackLoopRecentChanges,
                         [A + "->beginErrorRecoveryDueToElementSourceReset"],
                       ),
@@ -667,85 +674,89 @@ __d(
                   var F = [];
                   (w.recoveringFromMediaError &&
                     F.push("StillAttemptingPreviousRecovery"),
-                    w.recoveringFromMediaErrorAttempt >= B &&
+                    w.recoveringFromMediaErrorAttempt >= W &&
                       F.push("ReachedRetryCap"),
                     (w = babelHelpers.extends({}, w, {
-                      debugPlaybackLoopRecentChanges: qe(
+                      debugPlaybackLoopRecentChanges: Ue(
                         w.debugPlaybackLoopRecentChanges,
                         [A + "->" + F.join(":")],
                       ),
                     })));
                 }
-                return (M = De(i, t, "" + l.type, 0, w)) != null ? M : w;
+                return (M = xe(i, t, "" + l.type, 0, w)) != null ? M : w;
               }
               case "_media_source_event": {
                 var O,
-                  W = c,
+                  B = c,
                   q =
                     "mediaSourceEvent:" +
                     l.mediaSourceIndex +
                     ":" +
                     l.mediaSourceEventType;
                 if (
-                  l.mediaSource !== W.mediaSourceState.mediaSource ||
-                  l.mediaSourceIndex !== W.mediaSourceState.mediaSourceIndex
+                  l.mediaSource !== B.mediaSourceState.mediaSource ||
+                  l.mediaSourceIndex !== B.mediaSourceState.mediaSourceIndex
                 )
-                  W = babelHelpers.extends(
+                  B = babelHelpers.extends(
                     {},
-                    W,
+                    B,
                     {
-                      debugPlaybackLoopRecentChanges: qe(
-                        W.debugPlaybackLoopRecentChanges,
+                      debugPlaybackLoopRecentChanges: Ue(
+                        B.debugPlaybackLoopRecentChanges,
                         [
                           q +
                             "->mediaSourceMismatch:" +
-                            W.mediaSourceState.mediaSourceIndex,
+                            B.mediaSourceState.mediaSourceIndex,
                         ],
                       ),
                     },
                     l.mediaSourceEventType === "sourceclose" &&
-                      W.expectSourceCloseForMediaSourceIndex ===
+                      B.expectSourceCloseForMediaSourceIndex ===
                         l.mediaSourceIndex
                       ? { expectSourceCloseForMediaSourceIndex: null }
                       : null,
                   );
                 else if (
-                  W.mediaSourceState.waitingForFirstSourceopen &&
+                  B.mediaSourceState.waitingForFirstSourceopen &&
                   l.mediaSourceEventType === "sourceopen"
                 )
-                  W = babelHelpers.extends({}, W, {
-                    debugPlaybackLoopRecentChanges: qe(
-                      W.debugPlaybackLoopRecentChanges,
-                      [q + "->first"],
-                    ),
-                    expectSourceCloseForMediaSourceIndex: null,
-                    mediaSourceState: babelHelpers.extends(
-                      {},
-                      W.mediaSourceState,
-                      { waitingForFirstSourceopen: !1 },
-                    ),
-                  });
+                  (i.config.isLiveStreamingFromProduct &&
+                    o("VideoPlayerNextgendashQPL")
+                      .qplStartPlayingApi(i)
+                      .point("worker_media_source_open"),
+                    (B = babelHelpers.extends({}, B, {
+                      debugPlaybackLoopRecentChanges: Ue(
+                        B.debugPlaybackLoopRecentChanges,
+                        [q + "->first"],
+                      ),
+                      expectSourceCloseForMediaSourceIndex: null,
+                      mediaSourceState: babelHelpers.extends(
+                        {},
+                        B.mediaSourceState,
+                        { waitingForFirstSourceopen: !1 },
+                      ),
+                    })));
                 else if (l.mediaSourceEventType === "sourceclose")
                   if (
-                    W.expectSourceCloseForMediaSourceIndex != null &&
-                    W.expectSourceCloseForMediaSourceIndex ===
+                    B.expectSourceCloseForMediaSourceIndex != null &&
+                    B.expectSourceCloseForMediaSourceIndex ===
                       l.mediaSourceIndex
                   )
-                    W = babelHelpers.extends({}, W, {
-                      debugPlaybackLoopRecentChanges: qe(
-                        W.debugPlaybackLoopRecentChanges,
+                    B = babelHelpers.extends({}, B, {
+                      debugPlaybackLoopRecentChanges: Ue(
+                        B.debugPlaybackLoopRecentChanges,
                         [q + "->expectedDetachForUnmount"],
                       ),
                       expectSourceCloseForMediaSourceIndex: null,
                     });
                   else if (
-                    !W.recoveringFromMediaError &&
-                    W.recoveringFromMediaErrorAttempt < B
+                    !B.recoveringFromMediaError &&
+                    B.recoveringFromMediaErrorAttempt < W
                   )
-                    W = m(
-                      babelHelpers.extends({}, W, {
-                        debugPlaybackLoopRecentChanges: qe(
-                          W.debugPlaybackLoopRecentChanges,
+                    B = m(
+                      babelHelpers.extends({}, B, {
+                        debugPlaybackLoopRecentChanges: Ue(
+                          B.debugPlaybackLoopRecentChanges,
                           [q + "->beginErrorRecoveryBeforeSeeingMediaError"],
                         ),
                       }),
@@ -757,18 +768,18 @@ __d(
                   else {
                     var U = [];
                     if (
-                      (W.recoveringFromMediaError &&
+                      (B.recoveringFromMediaError &&
                         U.push("StillAttemptingPreviousRecovery"),
-                      W.recoveringFromMediaErrorAttempt >= B &&
+                      B.recoveringFromMediaErrorAttempt >= W &&
                         U.push("ReachedRetryCap"),
-                      (W = babelHelpers.extends({}, W, {
-                        debugPlaybackLoopRecentChanges: qe(
-                          W.debugPlaybackLoopRecentChanges,
+                      (B = babelHelpers.extends({}, B, {
+                        debugPlaybackLoopRecentChanges: Ue(
+                          B.debugPlaybackLoopRecentChanges,
                           [q + "->" + U.join(":")],
                         ),
                       })),
-                      !W.recoveringFromMediaError &&
-                        W.recoveringFromMediaErrorAttempt >= B &&
+                      !B.recoveringFromMediaError &&
+                        B.recoveringFromMediaErrorAttempt >= W &&
                         i.config.fatalErrorOnMediaErrorRecoveryCapReached)
                     )
                       return (
@@ -777,20 +788,20 @@ __d(
                             i,
                             "VideoPlayerNextgendashPlaybackLoopSourceCloseRecoveryAttemptsExhausted",
                             "MediaSource closed after reaching recovery attempt cap (%s)",
-                            B,
+                            W,
                           ),
                           type: "__exception",
                         }),
-                        W
+                        B
                       );
                   }
                 else
-                  W = babelHelpers.extends(
+                  B = babelHelpers.extends(
                     {},
-                    W,
+                    B,
                     {
-                      debugPlaybackLoopRecentChanges: qe(
-                        W.debugPlaybackLoopRecentChanges,
+                      debugPlaybackLoopRecentChanges: Ue(
+                        B.debugPlaybackLoopRecentChanges,
                         [q],
                       ),
                     },
@@ -798,18 +809,18 @@ __d(
                       ? { expectSourceCloseForMediaSourceIndex: null }
                       : null,
                   );
-                return (O = De(
+                return (O = xe(
                   i,
                   t,
                   l.type + ":" + l.mediaSourceEventType,
                   0,
-                  W,
+                  B,
                 )) != null
                   ? O
-                  : W;
+                  : B;
               }
               case "_native_sidx_result": {
-                var H,
+                var V,
                   G,
                   z = l.parse,
                   j = z.representation,
@@ -822,13 +833,13 @@ __d(
                 )
                   return;
                 var Q = K.nativeSidxParse,
-                  Z = babelHelpers.objectWithoutPropertiesLoose(K, e),
-                  ee = Z,
+                  X = babelHelpers.objectWithoutPropertiesLoose(K, e),
+                  ee = X,
                   te = [];
                 if (l.result === "failed") {
                   var ne = c.playerStateFromMain.dashManifestData;
                   ne != null &&
-                    (ee = Pn(i, a, te, ee, ne, j.representationId, l.error));
+                    (ee = Nn(i, a, te, ee, ne, j.representationId, l.error));
                 } else {
                   var re,
                     oe,
@@ -847,7 +858,7 @@ __d(
                         null
                           ? ae
                           : 1),
-                    ce = kn(
+                    ce = In(
                       i,
                       ee.type,
                       j.representationId,
@@ -889,19 +900,19 @@ __d(
                     ));
                 }
                 var de = babelHelpers.extends({}, c, {
-                  debugPlaybackLoopRecentChanges: qe(
+                  debugPlaybackLoopRecentChanges: Ue(
                     c.debugPlaybackLoopRecentChanges,
                     te,
                   ),
                   fetchDemands:
-                    (H = At(
+                    (V = Ft(
                       c.fetchDemands,
                       function (e) {
-                        return e === Ze(j);
+                        return e === et(j);
                       },
                       t.args.fetchPoolAPI,
                     )) != null
-                      ? H
+                      ? V
                       : c.fetchDemands,
                   streams: c.streams.map(function (e) {
                     return e === K ? ee : e;
@@ -925,7 +936,7 @@ __d(
                       type: "__exception",
                     }),
                     de)
-                  : (G = De(i, t, l.type, 0, de)) != null
+                  : (G = xe(i, t, l.type, 0, de)) != null
                     ? G
                     : de;
               }
@@ -948,7 +959,7 @@ __d(
                     ge = c.streams.map(function (e) {
                       var t, n;
                       if (e !== me) return e;
-                      var r = Qt(
+                      var r = Xt(
                         i,
                         a,
                         e,
@@ -963,7 +974,7 @@ __d(
                           ? t
                           : 0,
                         function () {
-                          return jt(i, e.sourceBufferState);
+                          return Kt(i, e.sourceBufferState);
                         },
                       );
                       return r != null
@@ -971,7 +982,7 @@ __d(
                         : e;
                     }),
                     he = babelHelpers.extends({}, c, {
-                      debugPlaybackLoopRecentChanges: qe(
+                      debugPlaybackLoopRecentChanges: Ue(
                         c.debugPlaybackLoopRecentChanges,
                         fe,
                       ),
@@ -979,7 +990,7 @@ __d(
                     });
                   if (_e) {
                     var ye;
-                    return (ye = De(
+                    return (ye = xe(
                       i,
                       t,
                       l.type +
@@ -996,7 +1007,7 @@ __d(
                   } else
                     return i.config.disablePlaybackLoopSchedulingOnTimer
                       ? c
-                      : De(
+                      : xe(
                           i,
                           t,
                           l.type +
@@ -1005,25 +1016,25 @@ __d(
                             ":" +
                             pe.operationState +
                             ":!stateHasChanged",
-                          ke,
+                          Ie,
                           c,
                         );
                 } else
                   return i.config.disablePlaybackLoopSchedulingOnTimer
                     ? c
-                    : De(
+                    : xe(
                         i,
                         t,
                         l.type +
                           ":" +
                           l.sourceBufferEventType +
                           ":null_currSourceBufferOperation",
-                        ke,
+                        Ie,
                         c,
                       );
               }
               case "_observe_and_act": {
-                var Ce = Y({
+                var Ce = J({
                     attempt: c.recoveringFromMediaErrorAttempt,
                     attemptStartedClock:
                       c.recoveringFromMediaErrorAttemptStartedClock,
@@ -1039,7 +1050,7 @@ __d(
                     i.config.isLivePlayback &&
                     Ce.recoveringFromMediaError == null
                       ? Ce.streams.find(function (e) {
-                          return J(e.appendState.currSourceBufferOperation, s);
+                          return Z(e.appendState.currSourceBufferOperation, s);
                         })
                       : null,
                   ve =
@@ -1055,12 +1066,12 @@ __d(
                     Re,
                     Le,
                     Ee = ve.operationTiming,
-                    Ie = Ee.started;
-                  if (Ie == null) return He(i, Ce, l.loopIteration, t);
+                    ke = Ee.started;
+                  if (ke == null) return Ge(i, Ce, l.loopIteration, t);
                   var Te = o(
                       "VideoPlayerNextgendashHostAPI",
-                    ).diffVideoPlayerNextgendashClockstamp(s, Ie).unixMs,
-                    xe = o("nextgendasherr").nextgendasherr(
+                    ).diffVideoPlayerNextgendashClockstamp(s, ke).unixMs,
+                    De = o("nextgendasherr").nextgendasherr(
                       i,
                       "VideoPlayerNextgendashPlaybackLoopLiveSourceBufferOperationTimedOut",
                       "%s:%s SourceBuffer operation stuck in wait_updateend for %sms: %s",
@@ -1069,7 +1080,7 @@ __d(
                         ? Se
                         : "no_target_representation",
                       Te,
-                      X(ve),
+                      Y(ve),
                     ),
                     $e =
                       "liveSourceBufferOperationTimedOut:" +
@@ -1081,16 +1092,16 @@ __d(
                       ":" +
                       Te +
                       "ms";
-                  if (Ce.recoveringFromMediaErrorAttempt < B) {
+                  if (Ce.recoveringFromMediaErrorAttempt < W) {
                     var Pe,
                       Ne = babelHelpers.extends({}, Ce, {
-                        debugPlaybackLoopRecentChanges: qe(
+                        debugPlaybackLoopRecentChanges: Ue(
                           Ce.debugPlaybackLoopRecentChanges,
-                          [$e + "->beginErrorRecovery:" + X(ve)],
+                          [$e + "->beginErrorRecovery:" + Y(ve)],
                         ),
                       }),
-                      Me = m(Ne, xe);
-                    return (Pe = De(
+                      Me = m(Ne, De);
+                    return (Pe = xe(
                       i,
                       t,
                       l.type + ":liveSourceBufferOperationTimedOut",
@@ -1101,7 +1112,7 @@ __d(
                       : Me;
                   }
                   var we = babelHelpers.extends({}, Ce, {
-                    debugPlaybackLoopRecentChanges: qe(
+                    debugPlaybackLoopRecentChanges: Ue(
                       Ce.debugPlaybackLoopRecentChanges,
                       [
                         "liveSourceBufferOperationTimedOut:" +
@@ -1118,17 +1129,17 @@ __d(
                     u({
                       exception: o("nextgendasherr").nextgendasherrFromCause(
                         i,
-                        xe,
+                        De,
                         "VideoPlayerNextgendashPlaybackLoopLiveSourceBufferOperationTimeoutRecoveryAttemptsExhausted",
                         "Reached media error recovery attempt cap (%s) with SourceBuffer operation still stuck in wait_updateend",
-                        B,
+                        W,
                       ),
                       type: "__exception",
                     }),
                     we
                   );
                 }
-                return He(i, Ce, l.loopIteration, t);
+                return Ge(i, Ce, l.loopIteration, t);
               }
               default:
                 l.type;
@@ -1151,7 +1162,7 @@ __d(
         }
       },
     );
-    function ne(e, t, n, r, a) {
+    function re(e, t, n, r, a) {
       var i = a.templateNumber,
         l = a.templateTime,
         s = r;
@@ -1180,12 +1191,12 @@ __d(
       }
       return s;
     }
-    function re(e, t, n, r, o) {
+    function oe(e, t, n, r, o) {
       var a = r.segmentTimelinePredictive;
       return a != null && o.isPredictiveSegment === !0
-        ? ne(e, t, n, a.segmentURLTemplate, o)
+        ? re(e, t, n, a.segmentURLTemplate, o)
         : a != null && o.predictedURLNumber != null
-          ? ne(
+          ? re(
               e,
               t,
               n,
@@ -1194,9 +1205,9 @@ __d(
                 templateNumber: o.predictedURLNumber,
               }),
             )
-          : ne(e, t, n, r.segmentURLTemplate, o);
+          : re(e, t, n, r.segmentURLTemplate, o);
     }
-    function oe(e, t) {
+    function ae(e, t) {
       return e.slice().sort(function (e, n) {
         var r = t.indexOf(e.representationId);
         r === -1 && (r = Number.POSITIVE_INFINITY);
@@ -1213,15 +1224,15 @@ __d(
         );
       });
     }
-    function ae(e) {
+    function ie(e) {
       for (var t of e.dataKeyToResponseByteRange.keys())
         if (!t.startsWith("init-") && !t.startsWith("sidx-")) return !1;
       return !0;
     }
-    function ie(e, t, n, r, o, a) {
+    function le(e, t, n, r, o, a) {
       for (var i = 0; i < t.length; ++i) {
         var l = t[i],
-          s = z(l, a);
+          s = j(l, a);
         if (s != null) {
           var u = null;
           if (s.state !== "failed")
@@ -1236,7 +1247,7 @@ __d(
               s.state === "waiting_headers" ||
               s.state === "waiting_data"
             ) {
-              var c = ae(l);
+              var c = ie(l);
               if (c) {
                 var d;
                 n.set(
@@ -1270,56 +1281,56 @@ __d(
         }
       }
     }
-    var le = 5 * 1e3;
-    function se(e, t) {
+    var se = 5 * 1e3;
+    function ue(e, t) {
       if (e.config.isLivePlayback) return !1;
       var n = o("videoUrlUtils").parseCdnUrlParams(t).expirationDate;
-      return n != null && n.getTime() - le <= e.host.clock().unixMs;
+      return n != null && n.getTime() - se <= e.host.clock().unixMs;
     }
-    function ue(e, t) {
+    function ce(e, t) {
       return (
         !e.config.enableLive ||
         o("VideoPlayerNextgendashURLUtils").isAbsoluteUrl(t)
       );
     }
-    function ce(e, t) {
+    function de(e, t) {
       return (
-        se(e, t.baseURL) ||
-        (t.type === "BaseURLInitURL" && ue(e, t.initURL) && se(e, t.initURL))
+        ue(e, t.baseURL) ||
+        (t.type === "BaseURLInitURL" && ce(e, t.initURL) && ue(e, t.initURL))
       );
     }
-    function de(e, t) {
+    function me(e, t) {
       for (var n = 0; n < e.length; n++) {
         var r = e[n];
         if (r[0] <= t && t <= r[1]) return (r[1] - t) * 1e3;
       }
       return 0;
     }
-    function me(e, t) {
+    function pe(e, t) {
       return e > 0 ? e : t;
     }
-    function pe(e, t) {
+    function _e(e, t) {
       for (var n = 0; n < e.length; n++) {
         var r = e[n];
         if (r[0] <= t && t <= r[1]) return Math.max(t, r[1]);
       }
       return t;
     }
-    function _e(e, t, n) {
-      return e !== void 0 && t < n && cn(e, [t, n], R);
-    }
     function fe(e, t, n) {
-      return e !== void 0 && t >= n && cn(e, [n, t], R);
+      return e !== void 0 && t < n && dn(e, [t, n], L);
     }
-    var ge = 2;
-    function he(e, t, n, r) {
+    function ge(e, t, n) {
+      return e !== void 0 && t >= n && dn(e, [n, t], L);
+    }
+    var he = 2;
+    function ye(e, t, n, r) {
       if ((r === void 0 && (r = !1), t == null || n == null)) return !0;
       var o = e.segmentsInfo;
       if (o.type !== "SegmentTemplate") return !0;
-      var a = pe(t, n),
-        i = pn(o, !0),
+      var a = _e(t, n),
+        i = _n(o, !0),
         l = i.find(function (e) {
-          return e.mediaTimeRange[1] > a - N;
+          return e.mediaTimeRange[1] > a - M;
         }),
         s = o.segmentTimelinePredictive,
         u = i[i.length - 1];
@@ -1328,22 +1339,22 @@ __d(
           s.segmentAverageDuration != null
             ? s.segmentAverageDuration / o.timescale
             : u.mediaTimeRange[1] - u.mediaTimeRange[0];
-        return u.mediaTimeRange[1] + ge * c >= a - R;
+        return u.mediaTimeRange[1] + he * c >= a - L;
       }
-      return l != null && l.mediaTimeRange[0] <= a + R;
+      return l != null && l.mediaTimeRange[0] <= a + L;
     }
-    function ye(e, t) {
+    function Ce(e, t) {
       return t ? (e < 2e3 ? 3 : e < 5e3 ? 2 : 1) : 1;
     }
-    function Ce(e, t, n) {
+    function be(e, t, n) {
       n === void 0 && (n = 3e4);
       var r = e.filter(function (e) {
         return t - e < n;
       });
       return Math.min(r.length / 3, 1);
     }
-    function be(e, t, n) {
-      n === void 0 && (n = $);
+    function ve(e, t, n) {
+      n === void 0 && (n = P);
       var r = e.filter(function (e) {
         return t - e.timestamp < n;
       });
@@ -1360,7 +1371,7 @@ __d(
         i = Math.sqrt(a) / o;
       return Math.min(Math.max((i - 0.1) / 0.4, 0), 1);
     }
-    function ve(e, t, n, r) {
+    function Se(e, t, n, r) {
       var o = e,
         a = t;
       n != null &&
@@ -1373,7 +1384,7 @@ __d(
           bandwidthEstimate: n.bandwidthEstimate,
           bandwidthTotalWeight: n.bandwidthTotalWeight,
         }));
-      var i = r - $;
+      var i = r - P;
       return (
         o.some(function (e) {
           return e.timestamp <= i;
@@ -1384,7 +1395,7 @@ __d(
         { bandwidthSamples: o, lastBandwidthDiagnosticsSignature: a }
       );
     }
-    function Se(e, t, n) {
+    function Re(e, t, n) {
       n === void 0 && (n = 1e4);
       var r = e
         .filter(function (e) {
@@ -1421,9 +1432,9 @@ __d(
         y = (g + h) / 2;
       return { confidence: y, slopePerSecond: m, trend: _ };
     }
-    function Re(e, t, n, r, o) {
+    function Le(e, t, n, r, o) {
       if (t.length <= 1) return null;
-      var a = Se(n, o),
+      var a = Re(n, o),
         i = a.confidence,
         l = a.slopePerSecond,
         s = a.trend;
@@ -1442,18 +1453,18 @@ __d(
         ? null
         : { confidence: i, representation: p, trend: s };
     }
-    function Le(e, t, n, r, o, a, i, l) {
+    function Ee(e, t, n, r, o, a, i, l) {
       for (var s = 2, u = 1, c = 1, d = 0; d < t.length; ++d) {
         var m = t[d];
         if (!(m.responseFetch != null || m.poolTrackingID != null)) {
-          if (e.config.enableCdnUrlRefresh && ce(e, m.requestInfoArgs)) {
+          if (e.config.enableCdnUrlRefresh && de(e, m.requestInfoArgs)) {
             m.isAwaitingUrlRefresh ||
               (t[d] = babelHelpers.extends({}, m, {
                 isAwaitingUrlRefresh: !0,
               }));
             continue;
           }
-          var p = ae(m),
+          var p = ie(m),
             _ =
               e.config.enableCombinedInitSidxFetch ||
               (!p && e.config.enableAdaptiveConcurrentSegmentFetching),
@@ -1477,7 +1488,7 @@ __d(
                 b,
                 v = (C = i.get(m.streamType)) != null ? C : 0,
                 S = (b = l.get(m.streamType)) != null ? b : !1;
-              g = ye(v, S);
+              g = Ce(v, S);
             } else g = u;
           } else {
             var R,
@@ -1523,10 +1534,10 @@ __d(
         }
       }
     }
-    function Ee(e, t, n, r, a, i, l) {
+    function ke(e, t, n, r, a, i, l) {
       var s = new Map(),
         u = new Map();
-      ie(e, n, s, u, r, t.args.fetchPoolAPI);
+      le(e, n, s, u, r, t.args.fetchPoolAPI);
       var c =
         e.config.trackScrollPosition && e.config.qplEnabled ? new Map() : null;
       function d(n) {
@@ -1547,7 +1558,7 @@ __d(
           m = t.makeChildSm,
           p = t.sendToOther,
           _ = t.sendToSelf,
-          f = Z(e, n.requestInfoArgs),
+          f = ee(e, n.requestInfoArgs),
           g =
             e.host.nativeMedia != null
               ? {
@@ -1561,7 +1572,7 @@ __d(
           var h = d.fetchPoolAPI.submitFetchRequest(
             babelHelpers.extends({}, n.requestDraft, g, { requestInfo: f }),
             e.config.releasePastStateMachineStates
-              ? ee(_, n.requestDraft.requestID)
+              ? te(_, n.requestDraft.requestID)
               : function (e, t, r) {
                   _(
                     {
@@ -1580,7 +1591,7 @@ __d(
               .VideoPlayerNextgendashFetchedResourceSM,
             {
               onTransitioned: e.config.releasePastStateMachineStates
-                ? ee(_, n.requestDraft.requestID)
+                ? te(_, n.requestDraft.requestID)
                 : function (e, t, r) {
                     _(
                       {
@@ -1599,7 +1610,7 @@ __d(
           return (p(y, { type: "start" }), y);
         }
       }
-      if ((Le(e, n, s, u, d, r, i, l), c != null && c.size > 0)) {
+      if ((Ee(e, n, s, u, d, r, i, l), c != null && c.size > 0)) {
         var m,
           p,
           _,
@@ -1616,12 +1627,12 @@ __d(
       }
       return n;
     }
-    var ke = 1e3,
-      Ie = 20;
-    function Te(e, t, n) {
+    var Ie = 1e3,
+      Te = 20;
+    function De(e, t, n) {
       return Math.max(0, e, t ? n : 0);
     }
-    function De(e, t, a, i, l, s) {
+    function xe(e, t, a, i, l, s) {
       s === void 0 && (s = 0);
       var u = t.args.sendPlayerWarningToMain,
         c = t.sendToSelf,
@@ -1631,7 +1642,7 @@ __d(
       if (p.loopScheduledToUnixMs == null || m < p.loopScheduledToUnixMs) {
         var _ = p.loopTimerID;
         _ != null && (e.host.timers.clearTimeout(_), (_ = null));
-        var f = Te(
+        var f = De(
             m - d,
             e.config.isLivePlayback,
             e.config.liveObserveAndActMinDelayMs,
@@ -1666,7 +1677,7 @@ __d(
               "VideoPlayerNextgendashStateMachine",
             ).skipAutoDisposeInsideThisObject(
               babelHelpers.extends({}, p, {
-                loopReasons: Ue(e, p.loopIteration, p.loopReasons, C),
+                loopReasons: Ve(e, p.loopIteration, p.loopReasons, C),
                 loopScheduledToUnixMs: d + f,
                 loopTimerDelayMs: f,
                 loopTimerID: f > 0 ? e.host.timers.setTimeout(b, f) : null,
@@ -1675,7 +1686,7 @@ __d(
           });
         return f > 0
           ? v
-          : s >= Ie
+          : s >= Te
             ? (u(
                 o("nextgendasherr").nextgendasherr(
                   e,
@@ -1692,17 +1703,17 @@ __d(
                 .then(b)
                 .catch(r("emptyFunction")),
               v)
-            : He(e, v, g, t, s);
+            : Ge(e, v, g, t, s);
       } else return;
     }
-    var xe = " ** ",
-      $e = /^(.*)[ ][*][*][ ](\d+)$/;
-    function Pe(e) {
+    var $e = " ** ",
+      Pe = /^(.*)[ ][*][*][ ](\d+)$/;
+    function Ne(e) {
       var t = [],
         n = null,
         r = 0;
       for (var o of e) {
-        var a = o.includes(xe) ? $e.exec(o) : null,
+        var a = o.includes($e) ? Pe.exec(o) : null,
           i = 1;
         if (a != null) {
           var l = parseInt(a[2], 10);
@@ -1713,17 +1724,17 @@ __d(
           r += i;
           continue;
         }
-        (Ne(t, n, r), (n = s), (r = i));
+        (Me(t, n, r), (n = s), (r = i));
       }
-      return (Ne(t, n, r), t);
+      return (Me(t, n, r), t);
     }
-    function Ne(e, t, n) {
+    function Me(e, t, n) {
       t != null && e.push("" + t + (n === 1 ? "" : " ** " + n));
     }
-    function Me(e, t, n, r) {
+    function we(e, t, n, r) {
       return n ? e : Math.max(0, t - r);
     }
-    function we(e, t, n, r) {
+    function Ae(e, t, n, r) {
       var a;
       if (
         !e.host.mediaSourceEndOfStreamCallIsExpectedToBeSafeAndNotNoop(
@@ -1794,11 +1805,11 @@ __d(
                       function (e) {
                         return (
                           e.representationId === t.targetRepresentationId &&
-                          rt(e.segment, _)
+                          ot(e.segment, _)
                         );
                       },
                     )),
-                g = Me(p[0], p[1], f, e.config.endOfStreamBufferToleranceSec);
+                g = we(p[0], p[1], f, e.config.endOfStreamBufferToleranceSec);
               c.some(function (e) {
                 return o("VideoPlayerNextgendashMediaUtils").isWithinRange(
                   e,
@@ -1824,10 +1835,14 @@ __d(
           n.push("endOfStream call attempted"))
         : n.push("endOfStream skipped: !shouldCallEndOfStreamAll");
     }
-    var Ae = 2e3;
-    function Fe(e, t, n, r, a) {
+    var Fe = 2e3;
+    function Oe(e, t, n, r, a) {
       var i, l;
-      if (t.recoveringFromMediaError || r.streamFatalError != null)
+      if (
+        (t.recoveringFromMediaError &&
+          !v(e.config, t.playerStateFromMain.mediaElementSnapshot != null)) ||
+        r.streamFatalError != null
+      )
         return { abortFurtherStreamProcessing: !0, stream: r };
       var s = r.appendState.lastSourceBufferOperation,
         u = s != null && s.operationState === "errored" ? s.error : null,
@@ -1929,7 +1944,7 @@ __d(
       }
       return { abortFurtherStreamProcessing: !1, stream: r };
     }
-    function Oe(e, t) {
+    function Be(e, t) {
       if (
         !(e.host.nativeMedia == null || t == null) &&
         (t.metadata.manifestType === "dynamic" ||
@@ -1948,8 +1963,8 @@ __d(
           "Native playback requires MP4 SegmentBase VOD",
         );
     }
-    function Be(e, t, n, r, a) {
-      Oe(e, a);
+    function We(e, t, n, r, a) {
+      Be(e, a);
       var i = [];
       e.config.mediaSinkType === "HYBRID" &&
         a != null &&
@@ -1975,6 +1990,11 @@ __d(
         u = s[0],
         c = s[1];
       return (
+        e.config.isLiveStreamingFromProduct &&
+          l === 0 &&
+          o("VideoPlayerNextgendashQPL")
+            .qplStartPlayingApi(e)
+            .point("worker_media_source_created"),
         n(u, l),
         o("VideoPlayerNextgendashStateMachine").skipAutoDisposeInsideThisObject(
           {
@@ -1986,17 +2006,17 @@ __d(
         )
       );
     }
-    var We = 60;
-    function qe(e, t) {
+    var qe = 60;
+    function Ue(e, t) {
       return t.length === 0
         ? e
         : o(
             "VideoPlayerNextgendashStateMachine",
           ).skipAutoDisposeInsideThisObject(
-            [].concat(e.slice(0, -1), Pe([].concat(e.slice(-1), t))).slice(-We),
+            [].concat(e.slice(0, -1), Ne([].concat(e.slice(-1), t))).slice(-qe),
           );
     }
-    function Ue(e, t, n, r) {
+    function Ve(e, t, n, r) {
       return e.config.logStallDetailsAsPlayerWarning ||
         e.config.debugViz ||
         e.config.debugLog
@@ -2010,7 +2030,7 @@ __d(
           })
         : y;
     }
-    function Ve(e, t) {
+    function He(e, t) {
       return new Set(
         t
           .filter(function (e) {
@@ -2020,7 +2040,7 @@ __d(
             var n = [t.requestInfoArgs.baseURL];
             return (
               t.requestInfoArgs.type === "BaseURLInitURL" &&
-                ue(e, t.requestInfoArgs.initURL) &&
+                ce(e, t.requestInfoArgs.initURL) &&
                 n.push(t.requestInfoArgs.initURL),
               n
             );
@@ -2028,7 +2048,7 @@ __d(
           .flat(),
       );
     }
-    function He(e, t, n, r, a) {
+    function Ge(e, t, n, r, a) {
       var i, l;
       a === void 0 && (a = 0);
       var s = r.eventClock,
@@ -2038,7 +2058,7 @@ __d(
         var d = t.loopState.loopTimerID;
         d != null && (e.host.timers.clearTimeout(d), (d = null));
         var m = t.playerStateFromMain.dashManifestData;
-        Oe(e, m);
+        Be(e, m);
         var p = 10,
           _ = 10,
           f = [],
@@ -2046,39 +2066,39 @@ __d(
           h = 0,
           y = s,
           C = y,
-          b = e.config.enableCdnUrlRefresh ? Ve(e, t.fetchDemands) : null,
-          S = t.fetchDemands,
+          b = e.config.enableCdnUrlRefresh ? He(e, t.fetchDemands) : null,
+          v = t.fetchDemands,
           R = t.streams,
           L = R,
-          D = !1,
+          E = !1,
           x = !1,
-          N = function () {
-            (++h, (L = R), (D = !1), (x = !1), (g.length = 0));
+          $ = function () {
+            (++h, (L = R), (E = !1), (x = !1), (g.length = 0));
             try {
               if (m) {
-                var a = G(e, t.playerStateFromMain.mediaElementSnapshot),
-                  i = Dt({
+                var a = z(e, t.playerStateFromMain.mediaElementSnapshot),
+                  i = xt({
                     enableLive: e.config.enableLive,
-                    fellBehindWindowSec: E,
+                    fellBehindWindowSec: k,
                     followEdgeActive: e.config.liveFollowEdgeActive,
                     isLivePlayback: e.config.isLivePlayback,
                     pairedRefetchEnabled:
                       e.config.liveFellBehindPairedRefetchEnabled &&
-                      !kt(
+                      !It(
                         e.config.livePausedEdgeRefetchSuspendEnabled,
                         t.playerStateFromMain.mediaElementSnapshot,
                       ),
                     playheadMediaTimeSec: a,
                     proactiveDriftSec:
                       e.config.liveFellBehindEdgeReseekDriftSec,
-                    refetchBehindEdgeSec: I,
+                    refetchBehindEdgeSec: T,
                     refetchEnabled:
                       e.config.liveFellBehindWindowRefetchEnabled &&
-                      !kt(
+                      !It(
                         e.config.livePausedEdgeRefetchSuspendEnabled,
                         t.playerStateFromMain.mediaElementSnapshot,
                       ),
-                    starvationBufferAheadSec: k,
+                    starvationBufferAheadSec: I,
                     streams: L.filter(function (e) {
                       return e.type === "video" || e.type === "audio";
                     }).map(function (e) {
@@ -2087,11 +2107,11 @@ __d(
                           ? e.sidxByRepresentationId[e.targetRepresentationId]
                           : null;
                       return {
-                        bufferedAheadSec: Lt(
+                        bufferedAheadSec: Et(
                           e.appendState.sourceBufferRanges,
                           a,
                         ),
-                        confirmedLiveEdgeMediaTimeSec: mt(t),
+                        confirmedLiveEdgeMediaTimeSec: pt(t),
                       };
                     }),
                   }),
@@ -2129,7 +2149,7 @@ __d(
                                 sourceBufferRangesAnnotated: [],
                                 workaroundForSegmentBufferedInsufficiently: [],
                               }),
-                              blockedRepresentations: v(e, {}),
+                              blockedRepresentations: S(e, {}),
                               manifestRepresentationsCount: 0,
                               playableRepresentations: [],
                               predictiveTemplateNumberLastFailed: null,
@@ -2142,13 +2162,13 @@ __d(
                               streamFatalError: null,
                               targetRepresentationId: null,
                               targetRepresentationReason: null,
-                              targetVariantRepresentationIds: v(e, []),
+                              targetVariantRepresentationIds: S(e, []),
                               type: "video",
                               videoABRState: null,
                               videoABRStateClock: null,
                               videoABRSwitchClock: null,
                             }),
-                            (p = $n(e, g, p, m)))
+                            (p = Pn(e, g, p, m)))
                           : s === "audio" &&
                             ((p = {
                               appendState: o(
@@ -2165,7 +2185,7 @@ __d(
                                 sourceBufferRangesAnnotated: [],
                                 workaroundForSegmentBufferedInsufficiently: [],
                               }),
-                              blockedRepresentations: v(e, {}),
+                              blockedRepresentations: S(e, {}),
                               manifestRepresentationsCount: 0,
                               playableRepresentations: [],
                               predictiveTemplateNumberLastFailed: null,
@@ -2178,10 +2198,10 @@ __d(
                               streamFatalError: null,
                               targetRepresentationId: null,
                               targetRepresentationReason: null,
-                              targetVariantRepresentationIds: v(e, []),
+                              targetVariantRepresentationIds: S(e, []),
                               type: "audio",
                             }),
-                            (p = $n(e, g, p, m))));
+                            (p = Pn(e, g, p, m))));
                       var _ =
                         c == null && p != null
                           ? "added"
@@ -2192,13 +2212,13 @@ __d(
                               : null;
                       if (
                         (_ != null &&
-                          ((D = !0),
+                          ((E = !0),
                           g.push(
                             s +
                               ":" +
                               _ +
                               ":manifestRepresentations=" +
-                              Ht(m.manifestRepresentations[s]),
+                              Gt(m.manifestRepresentations[s]),
                           )),
                         p != null)
                       ) {
@@ -2207,17 +2227,17 @@ __d(
                         try {
                           var C,
                             b,
-                            R = Ke(
+                            R = Qe(
                               e,
                               t,
                               m,
                               r,
                               p,
-                              S,
+                              v,
                               n * 1e4 + u * 100 + h - 1,
                               i,
                               s === "audio"
-                                ? Tt({
+                                ? Dt({
                                     audioBufferedRangesSec:
                                       p.appendState.sourceBufferRanges,
                                     enabled:
@@ -2243,53 +2263,53 @@ __d(
                                 : null,
                               g,
                             );
-                          ((S = R.fetchDemands),
+                          ((v = R.fetchDemands),
                             (p = R.stream),
                             s === "video" && (l = p));
                         } catch (t) {
-                          var E = o("nextgendasherr").nextgendasherrFromCause(
+                          var k = o("nextgendasherr").nextgendasherrFromCause(
                             e,
                             t,
                             "VideoPlayerNextgendashPlaybackLoopObserveAndActException",
                           );
-                          (g.push(p.type + ":streamFatalError:" + E.name),
+                          (g.push(p.type + ":streamFatalError:" + k.name),
                             (p = babelHelpers.extends({}, p, {
-                              streamFatalError: E,
+                              streamFatalError: k,
                             })));
                         }
                         if (
                           p.streamFatalError != null &&
                           p.streamFatalError !== f.streamFatalError
                         ) {
-                          var k;
+                          var I;
                           ((x = !0),
                             e.logging.log(e, {
                               error: p.streamFatalError,
                               format: "%s:%s - new streamFatalError",
                               params: [
                                 p.type,
-                                (k = p.targetRepresentationId) != null
-                                  ? k
+                                (I = p.targetRepresentationId) != null
+                                  ? I
                                   : "no_target_representation",
                               ],
                               type: "generic_error",
                             }));
                         }
-                        if (p !== f && ((D = !0), g.length === y)) {
-                          var I = Object.keys(f)
+                        if (p !== f && ((E = !0), g.length === y)) {
+                          var T = Object.keys(f)
                             .map(function (e) {
                               return p != null && p[e] !== f[e] ? e : null;
                             })
                             .filter(Boolean);
                           g.push(
-                            p.type + ":changeWithoutReason:" + I.join(","),
+                            p.type + ":changeWithoutReason:" + T.join(","),
                           );
                         }
                       }
                       return p;
                     })
                     .filter(Boolean);
-                D && (R = s);
+                E && (R = s);
               } else {
                 if (L.length > 0)
                   throw o("nextgendasherr").nextgendasherr(
@@ -2302,9 +2322,9 @@ __d(
               ((C = e.host.clock()), R !== L && f.push.apply(f, g));
             }
           };
-        e: do if (N()) break e;
+        e: do if ($()) break e;
         while (
-          D &&
+          E &&
           !x &&
           h < p &&
           o(
@@ -2313,8 +2333,8 @@ __d(
         );
         var M = [];
         if (!x) {
-          var w = oe(
-            S,
+          var w = ae(
+            v,
             e.config.fetchInitSidxOfAllRepresentations
               ? R.map(function (e) {
                   return e.targetRepresentationId;
@@ -2347,14 +2367,14 @@ __d(
           var A = new Map(),
             F = new Map(),
             O = t.playerStateFromMain.mediaElementSnapshot,
-            B = G(e, O);
+            B = z(e, O);
           for (var W of R) {
-            var q = de(W.appendState.sourceBufferRanges, B);
+            var q = me(W.appendState.sourceBufferRanges, B);
             (A.set(W.type, q),
               F.set(W.type, W.appendState.appendChain != null));
           }
           if (
-            ((S = Ee(
+            ((v = ke(
               e,
               r,
               w,
@@ -2365,7 +2385,7 @@ __d(
             )),
             e.config.enableCdnUrlRefresh)
           ) {
-            var U = Array.from(Ve(e, S)).filter(function (e) {
+            var U = Array.from(He(e, v)).filter(function (e) {
               return b != null && !b.has(e);
             });
             U.length > 0 &&
@@ -2379,8 +2399,8 @@ __d(
         var V = t.volatilityState,
           H = t.volatilityState;
         if (e.config.enableDynamicBufferWatermarks && H != null) {
-          var z = s.unixMs,
-            j = z - $,
+          var G = s.unixMs,
+            j = G - P,
             K = H.abrSwitchTimestamps,
             Q = H.bandwidthSamples,
             X = !1,
@@ -2394,14 +2414,14 @@ __d(
                 n.targetRepresentationId !== e.targetRepresentationId &&
                 (n.targetRepresentationReason === "abr_switch" ||
                   n.targetRepresentationReason === "selected_switch") &&
-                ((K = [].concat(K, [z])), (X = !0));
+                ((K = [].concat(K, [G])), (X = !0));
             };
           for (var J of R) Y(J);
           var Z = e.host.networkDiagnosticsReadBandwidth(
               e.config.enableBandwidthDiagnosticsFallback,
               e.config.bandwidthDiagnosticsFallbackDefaultEstimate,
             ),
-            ee = ve(Q, H.lastBandwidthDiagnosticsSignature, Z, z),
+            ee = Se(Q, H.lastBandwidthDiagnosticsSignature, Z, G),
             te = ee.lastBandwidthDiagnosticsSignature;
           ((ee.bandwidthSamples !== Q ||
             te !== H.lastBandwidthDiagnosticsSignature) &&
@@ -2414,7 +2434,7 @@ __d(
               })),
               (X = !0)),
             X &&
-              (V = v(e, {
+              (V = S(e, {
                 abrSwitchTimestamps: K,
                 bandwidthSamples: Q,
                 lastBandwidthDiagnosticsSignature: te,
@@ -2428,26 +2448,26 @@ __d(
           );
           if (ne != null && ne.bandwidthEstimate > 0) {
             var re = null,
-              ae = function () {
+              oe = function () {
                 var t = le.type;
                 if (t !== "video" && t !== "audio") return 0;
                 var r = le.playableRepresentations;
                 if (r.length <= 1) return 0;
                 var o = le.targetRepresentationId;
                 if (o == null) return 0;
-                var a = Re(
+                var a = Le(
                   o,
                   r,
                   V.bandwidthSamples,
                   ne.bandwidthEstimate,
                   s.unixMs,
                 );
-                if (a != null && a.confidence > P) {
+                if (a != null && a.confidence > N) {
                   var i = a.representation;
                   if (i.segmentsInfo.type === "SegmentBase") {
-                    var l = Ze(i),
+                    var l = et(i),
                       u = le.sidxByRepresentationId[i.representationId] != null,
-                      c = S.some(function (e) {
+                      c = v.some(function (e) {
                         return e.activeDemands.has(l);
                       });
                     if (!u && !c) {
@@ -2458,7 +2478,7 @@ __d(
                             ? d
                             : V.pendingSpeculativeSidxKeys.get(t);
                       if (p != null && p !== l) {
-                        var _ = S.some(function (e) {
+                        var _ = v.some(function (e) {
                           return (
                             e.activeDemands.has(p) &&
                             e.activeDemands.size === 1 &&
@@ -2466,14 +2486,14 @@ __d(
                           );
                         });
                         if (_) {
-                          var f = At(S, function (e) {
+                          var f = Ft(v, function (e) {
                             return e === p;
                           });
-                          f != null && (S = f);
+                          f != null && (v = f);
                         }
                       }
                       var g = n * 1e4 + 1e6;
-                      ((S = [].concat(S, [et(e, g, i)])),
+                      ((v = [].concat(v, [tt(e, g, i)])),
                         re == null &&
                           (re = new Map(V.pendingSpeculativeSidxKeys)),
                         re.set(t, l));
@@ -2482,9 +2502,9 @@ __d(
                 }
               },
               ie;
-            for (var le of R) ie = ae();
+            for (var le of R) ie = oe();
             re != null &&
-              (V = v(
+              (V = S(
                 e,
                 babelHelpers.extends({}, V, { pendingSpeculativeSidxKeys: re }),
               ));
@@ -2502,7 +2522,7 @@ __d(
           se != null
         ) {
           var ce = !1,
-            me = !0,
+            de = !0,
             pe = null;
           for (var _e of R)
             if (!(_e.type !== "video" && _e.type !== "audio")) {
@@ -2511,20 +2531,20 @@ __d(
                   _e.targetRepresentationId != null
                     ? _e.sidxByRepresentationId[_e.targetRepresentationId]
                     : null,
-                ge = _t({
+                ge = ft({
                   playheadMediaTimeSec: se,
                   sidx: fe,
-                  toleranceSec: T,
+                  toleranceSec: D,
                 });
               if (ge == null) {
-                me = !1;
+                de = !1;
                 break;
               }
               pe = pe == null ? ge : Math.min(pe, ge);
             }
-          ue = ce && me ? pe : null;
+          ue = ce && de ? pe : null;
         }
-        var he = ft({
+        var he = gt({
             confirmSec: e.config.liveEndedStallConfirmSec,
             drainedTailEndSec: ue,
             enabled: e.config.liveEndedTransitionOnStallEnabled,
@@ -2540,18 +2560,18 @@ __d(
           ye = he.confirmed,
           Ce = he.next,
           be = babelHelpers.extends({}, t, {
-            debugPlaybackLoopRecentChanges: qe(
+            debugPlaybackLoopRecentChanges: Ue(
               t.debugPlaybackLoopRecentChanges,
               f.concat(M),
             ),
-            fetchDemands: S,
+            fetchDemands: v,
             liveEndedStallState: Ce,
             loopState: o(
               "VideoPlayerNextgendashStateMachine",
             ).skipAutoDisposeInsideThisObject(
               babelHelpers.extends({}, t.loopState, {
                 loopIteration: n,
-                loopReasons: Ue(e, n, t.loopState.loopReasons),
+                loopReasons: Ve(e, n, t.loopState.loopReasons),
                 loopScheduledToUnixMs: null,
                 loopTimerDelayMs: null,
                 loopTimerID: d,
@@ -2560,25 +2580,25 @@ __d(
             streams: R,
             volatilityState: V,
           }),
-          Se = [],
-          Le = !1,
-          Ie = !1;
+          ve = [],
+          Re = !1,
+          Ee = !1;
         if (
           (be.streams.forEach(function (e) {
             (e.type !== "video" && e.type !== "audio") ||
               ((e.appendState.currSourceBufferOperation != null ||
                 e.appendState.pendingAppendOperations.length !== 0 ||
                 e.appendState.pendingRemoveOperations.length !== 0) &&
-                (Le = !0),
-              e.streamFatalError != null && (Ie = !0));
+                (Re = !0),
+              e.streamFatalError != null && (Ee = !0));
           }),
-          Le || Ie || be.recoveringFromMediaError != null)
+          Re || Ee || be.recoveringFromMediaError != null)
         )
-          Se.push(
+          ve.push(
             "endOfStream skipped: " +
               [
-                Le ? "current or pending operation" : null,
-                Ie ? "pending stream fatal error(s)" : null,
+                Re ? "current or pending operation" : null,
+                Ee ? "pending stream fatal error(s)" : null,
                 be.recoveringFromMediaError != null
                   ? "recovering from MediaError " +
                     be.recoveringFromMediaError.name
@@ -2589,7 +2609,7 @@ __d(
           );
         else
           try {
-            we(e, be, Se, ye);
+            Ae(e, be, ve, ye);
           } catch (t) {
             return (
               u({
@@ -2600,18 +2620,18 @@ __d(
                   "%s",
                   "debugPlaybackLoopRecentChanges:\n " +
                     be.debugPlaybackLoopRecentChanges.join("\n "),
-                  "endOfStreamDebugReasons:\n " + Se.join("\n "),
+                  "endOfStreamDebugReasons:\n " + ve.join("\n "),
                 ),
                 type: "__exception",
               }),
               be
             );
           }
-        Se.length === 0 && Se.push("endOfStream: checked, unknown result");
+        ve.length === 0 && ve.push("endOfStream: checked, unknown result");
         var Te = babelHelpers.extends({}, be, {
-          debugPlaybackLoopRecentChanges: qe(
+          debugPlaybackLoopRecentChanges: Ue(
             be.debugPlaybackLoopRecentChanges,
-            Se,
+            ve,
           ),
         });
         if (x)
@@ -2645,8 +2665,8 @@ __d(
             Te
           );
         if (Te.streams !== t.streams) {
-          var xe;
-          return (xe = De(
+          var De;
+          return (De = xe(
             e,
             r,
             "streamsChanged:(" + f.join(",") + ")",
@@ -2654,19 +2674,19 @@ __d(
             Te,
             a + 1,
           )) != null
-            ? xe
+            ? De
             : Te;
         } else {
           var $e;
           return e.config.disablePlaybackLoopSchedulingOnTimer
             ? Te
-            : ($e = De(e, r, "!streamsChanged", 10 * ke, Te, a + 1)) != null
+            : ($e = xe(e, r, "!streamsChanged", 10 * Ie, Te, a + 1)) != null
               ? $e
               : Te;
         }
       }
     }
-    function Ge(e, t, n) {
+    function ze(e, t, n) {
       var r = e,
         a = r.sourceBufferState;
       if (a != null && t !== a.mediaSourceIndex) {
@@ -2704,14 +2724,14 @@ __d(
       }
       return r;
     }
-    function ze(e, t, n, r, a, i, l, s, u) {
+    function je(e, t, n, r, a, i, l, s, u) {
       var c,
         d,
         m = t,
         p = n,
         _ = r,
         f = a.representationId,
-        g = Ye(a);
+        g = Je(a);
       if (
         e.host.nativeMedia != null &&
         ((c = m.appendState.appendChain) == null
@@ -2723,7 +2743,7 @@ __d(
           abortFurtherProcessing: !1,
           fetchDemandOrderNext: _,
           fetchDemands:
-            (h = At(
+            (h = Ft(
               p,
               function (e) {
                 return e === g;
@@ -2736,12 +2756,12 @@ __d(
           stream: m,
         };
       }
-      var y = Mt(p, g, s, !0),
+      var y = wt(p, g, s, !0),
         C = y == null ? void 0 : y.fetchState,
         b = y == null || (d = y.responseInfo) == null ? void 0 : d.buffer;
       if (b == null && C != null && C.state === "completed")
         return (
-          (m = Pn(
+          (m = Nn(
             e,
             l,
             u,
@@ -2779,7 +2799,7 @@ __d(
           R = e.host.clock().unixMs,
           L = (v = m.liveSegmentFetchFailingSinceUnixMs) != null ? v : R;
         if (
-          it({
+          lt({
             enableLive: e.config.enableLive,
             errorName: S.name,
             failingSinceUnixMs: L,
@@ -2798,7 +2818,7 @@ __d(
               abortFurtherProcessing: !0,
               fetchDemandOrderNext: _,
               fetchDemands:
-                (E = At(
+                (E = Ft(
                   p,
                   function (e) {
                     return e === g;
@@ -2809,7 +2829,7 @@ __d(
                   : p,
               initBuffer: null,
               stream: babelHelpers.extends({}, m, {
-                liveOutageFailedRepresentationIds: st(
+                liveOutageFailedRepresentationIds: ut(
                   m.liveOutageFailedRepresentationIds,
                   f,
                 ),
@@ -2819,7 +2839,7 @@ __d(
           );
         }
         return (
-          (m = Pn(e, l, u, m, i, f, S)),
+          (m = Nn(e, l, u, m, i, f, S)),
           {
             abortFurtherProcessing: !0,
             fetchDemandOrderNext: _,
@@ -2833,10 +2853,10 @@ __d(
           e.config.enableCombinedInitSidxFetch &&
           a.segmentsInfo.type === "SegmentBase" &&
           m.sidxByRepresentationId[f] == null &&
-          Mt(p, Ze(a), s, !1) == null;
+          wt(p, et(a), s, !1) == null;
         k
-          ? (p = [].concat(p, [tt(e, ++_, a)]))
-          : (p = [].concat(p, [Je(e, ++_, a)]));
+          ? (p = [].concat(p, [nt(e, ++_, a)]))
+          : (p = [].concat(p, [Ze(e, ++_, a)]));
       }
       return {
         abortFurtherProcessing: !1,
@@ -2846,7 +2866,7 @@ __d(
         stream: m,
       };
     }
-    function je(e, t, n, r, a, i) {
+    function Ke(e, t, n, r, a, i) {
       var l = t,
         s = l.sourceBufferState;
       if (s == null)
@@ -2897,7 +2917,7 @@ __d(
         }
       return l;
     }
-    function Ke(e, t, n, a, i, l, s, u, c, d) {
+    function Qe(e, t, n, a, i, l, s, u, c, d) {
       var m,
         p,
         _,
@@ -2907,169 +2927,168 @@ __d(
         y,
         v,
         S,
-        T,
+        R,
         D,
-        $,
+        x,
         P,
         N,
-        M,
-        w = a.args,
-        A = w.prefetchResult,
-        F = w.sendPlayerWarningToMain,
-        B = a.eventClock,
-        W = a.sendToSelf,
-        q = l,
-        U = s * 1e4,
-        V = Fe(e, t, B, i, d),
-        H = V.abortFurtherStreamProcessing,
-        X = V.stream;
-      if (X.streamFatalError != null || H)
-        return { fetchDemands: q, stream: X };
-      X = Ge(X, t.mediaSourceState.mediaSourceIndex, d);
-      var Y = X.appendState.sourceBufferRanges,
-        J = null,
-        Z = n.manifestRepresentations[X.type].find(function (e) {
-          return e.representationId === X.targetRepresentationId;
+        M = a.args,
+        w = M.prefetchResult,
+        A = M.sendPlayerWarningToMain,
+        F = a.eventClock,
+        O = a.sendToSelf,
+        W = l,
+        q = s * 1e4,
+        U = Oe(e, t, F, i, d),
+        V = U.abortFurtherStreamProcessing,
+        H = U.stream;
+      if (H.streamFatalError != null || V)
+        return { fetchDemands: W, stream: H };
+      H = ze(H, t.mediaSourceState.mediaSourceIndex, d);
+      var G = H.appendState.sourceBufferRanges,
+        Y = null,
+        J = n.manifestRepresentations[H.type].find(function (e) {
+          return e.representationId === H.targetRepresentationId;
         }),
-        ee = X.targetRepresentationReason,
-        te = !1;
-      if (Z != null)
-        switch (X.type) {
+        Z = H.targetRepresentationReason,
+        ee = !1;
+      if (J != null)
+        switch (H.type) {
           case "video": {
-            var ne,
-              re = t.playerStateFromMain.selectedMediaVariant;
-            te = on(
-              re,
-              re != null ? re : K,
-              (ne = X.prevSelectedMediaVariant) != null ? ne : K,
+            var te,
+              ne = t.playerStateFromMain.selectedMediaVariant;
+            ee = an(
+              ne,
+              ne != null ? ne : Q,
+              (te = H.prevSelectedMediaVariant) != null ? te : Q,
               t.playerStateFromMain.selectedVideoQualityDisplayLabel,
-              X.prevSelectedVideoQualityDisplayLabel,
+              H.prevSelectedVideoQualityDisplayLabel,
             );
             break;
           }
           case "audio": {
-            var oe,
-              ae = t.playerStateFromMain.selectedMediaVariant;
-            te = an(
-              ae,
-              ae != null ? ae : K,
-              (oe = X.prevSelectedMediaVariant) != null ? oe : K,
+            var re,
+              oe = t.playerStateFromMain.selectedMediaVariant;
+            ee = ln(
+              oe,
+              oe != null ? oe : Q,
+              (re = H.prevSelectedMediaVariant) != null ? re : Q,
             );
             break;
           }
         }
-      if (Z == null || te) {
-        var ie = sn(
+      if (J == null || ee) {
+        var ae = un(
           e,
-          F,
+          A,
           t.playerWarningDedupMap,
-          B,
+          F,
           t.playerStateFromMain,
           n,
-          A,
-          Y,
-          X,
+          w,
+          G,
+          H,
           d,
         );
-        ((J = ie.prevTargetRepresentation),
-          (X = ie.stream),
-          (Z = ie.targetRepresentation),
-          (ee = ie.targetRepresentationReason));
+        ((Y = ae.prevTargetRepresentation),
+          (H = ae.stream),
+          (J = ae.targetRepresentation),
+          (Z = ae.targetRepresentationReason));
       }
-      var le = J,
+      var ie = Y,
+        le = J,
         se = Z,
-        ue = ee,
-        ce = se.representationId;
-      X = je(e, X, t.mediaSourceState, se, W, d);
-      var de = X.sourceBufferState,
-        pe = ze(e, X, q, U, se, n, F, a.args.fetchPoolAPI, d);
-      if (pe != null && pe.abortFurtherProcessing)
-        return { fetchDemands: pe.fetchDemands, stream: pe.stream };
-      pe != null &&
-        ((X = pe.stream), (q = pe.fetchDemands), (U = pe.fetchDemandOrderNext));
-      var _e = pe == null ? void 0 : pe.initBuffer,
-        fe = X.sidxByRepresentationId[ce],
-        ge = se.segmentsInfo,
-        he = Ze(se),
-        ye = Mt(q, he, a.args.fetchPoolAPI, !0),
-        ve = ye == null ? void 0 : ye.fetchState,
-        Se = ye == null ? void 0 : ye.responseInfo,
-        Re = Se == null ? void 0 : Se.buffer;
-      if (fe == null && (Se == null ? void 0 : Se.kind) === "native") {
-        var Le, Ee;
-        if (ge.type !== "SegmentBase")
+        ue = le.representationId;
+      H = Ke(e, H, t.mediaSourceState, le, O, d);
+      var ce = H.sourceBufferState,
+        de = je(e, H, W, q, le, n, A, a.args.fetchPoolAPI, d);
+      if (de != null && de.abortFurtherProcessing)
+        return { fetchDemands: de.fetchDemands, stream: de.stream };
+      de != null &&
+        ((H = de.stream), (W = de.fetchDemands), (q = de.fetchDemandOrderNext));
+      var me = de == null ? void 0 : de.initBuffer,
+        _e = H.sidxByRepresentationId[ue],
+        fe = le.segmentsInfo,
+        ge = et(le),
+        he = wt(W, ge, a.args.fetchPoolAPI, !0),
+        ye = he == null ? void 0 : he.fetchState,
+        Ce = he == null ? void 0 : he.responseInfo,
+        Se = Ce == null ? void 0 : Ce.buffer;
+      if (_e == null && (Ce == null ? void 0 : Ce.kind) === "native") {
+        var Re, Le;
+        if (fe.type !== "SegmentBase")
           throw o("nextgendasherr").nextgendasherr(
             e,
             "VideoPlayerNextgendashPlaybackLoopNativeSidxUnsupported",
           );
         if (
-          ((Le = X.nativeSidxParse) == null ? void 0 : Le.representation) !==
-            se ||
-          ((Ee = X.nativeSidxParse) == null ? void 0 : Ee.mediaSourceIndex) !==
+          ((Re = H.nativeSidxParse) == null ? void 0 : Re.representation) !==
+            le ||
+          ((Le = H.nativeSidxParse) == null ? void 0 : Le.mediaSourceIndex) !==
             t.mediaSourceState.mediaSourceIndex
         ) {
-          var ke = {
+          var Ee = {
             mediaSourceIndex: t.mediaSourceState.mediaSourceIndex,
-            representation: se,
+            representation: le,
           };
-          X = babelHelpers.extends({}, X, { nativeSidxParse: ke });
-          var Ie = Se.buffer;
+          H = babelHelpers.extends({}, H, { nativeSidxParse: Ee });
+          var ke = Ce.buffer;
           r("promiseDone")(
-            Ie.body.parseIndex({
-              byteLength: Ie.byteLength,
-              byteOffset: Ie.byteOffset,
-              fileOffset: ge.indexByteRange.byteOffset,
+            ke.body.parseIndex({
+              byteLength: ke.byteLength,
+              byteOffset: ke.byteOffset,
+              fileOffset: fe.indexByteRange.byteOffset,
             }),
             function (e) {
-              return W({
+              return O({
                 items: e,
-                parse: ke,
+                parse: Ee,
                 result: "parsed",
                 type: "_native_sidx_result",
               });
             },
             function (t) {
-              return W({
+              return O({
                 error: o("nextgendasherr").nextgendasherrFromCause(
                   e,
                   t,
                   "VideoPlayerNextgendashPlaybackLoopSidxParseFailed",
                 ),
-                parse: ke,
+                parse: Ee,
                 result: "failed",
                 type: "_native_sidx_result",
               });
             },
           );
         }
-      } else if (fe == null && Re instanceof Uint8Array) {
-        var Te = se.mimeCodecsParsed.containerType,
-          De = null;
+      } else if (_e == null && Se instanceof Uint8Array) {
+        var Ie = le.mimeCodecsParsed.containerType,
+          Te = null;
         try {
-          switch (Te) {
+          switch (Ie) {
             case "mp4": {
-              var xe =
-                ge.type === "SegmentBase" ? ge.indexByteRange.byteOffset : null;
-              if (xe == null)
+              var De =
+                fe.type === "SegmentBase" ? fe.indexByteRange.byteOffset : null;
+              if (De == null)
                 throw o("nextgendasherr").nextgendasherr(
                   e,
                   "VideoPlayerNextgendashPlaybackLoopSidxParseMp4MissingSidxByteOffset",
                 );
-              De = o("VideoPlayerNextgendashMp4SidxParser").parseMp4Sidx(
+              Te = o("VideoPlayerNextgendashMp4SidxParser").parseMp4Sidx(
                 e,
-                Re,
-                xe,
+                Se,
+                De,
               );
               break;
             }
             case "webm": {
-              _e instanceof Uint8Array
-                ? (De = o("VideoPlayerNextgendashWebmSidxParser").parseWebmSidx(
+              me instanceof Uint8Array
+                ? (Te = o("VideoPlayerNextgendashWebmSidxParser").parseWebmSidx(
                     e,
-                    Re,
-                    _e,
+                    Se,
+                    me,
                   ))
-                : (De = null);
+                : (Te = null);
               break;
             }
             default:
@@ -3077,41 +3096,41 @@ __d(
                 e,
                 "VideoPlayerNextgendashPlaybackLoopSidxParseUnexpectedContainerType",
                 "Unexpected container type for sidx parsing: %s",
-                Te,
+                Ie,
               );
           }
         } catch (t) {
           return (
-            (X = Pn(
+            (H = Nn(
               e,
-              F,
+              A,
               d,
-              X,
+              H,
               n,
-              ce,
+              ue,
               o("nextgendasherr").nextgendasherrFromCause(
                 e,
                 t,
                 "VideoPlayerNextgendashPlaybackLoopSidxParseFailed",
                 "%s:%s - Failed to parse sidx; mimeCodecs=%s",
-                X.type,
-                ce,
-                se.mimeCodecsParsed.mimeCodecs,
+                H.type,
+                ue,
+                le.mimeCodecsParsed.mimeCodecs,
               ),
             )),
-            { fetchDemands: q, stream: X }
+            { fetchDemands: W, stream: H }
           );
         }
-        var $e = De;
-        if ($e != null) {
-          var Pe, Ne;
-          ((fe = kn(
+        var xe = Te;
+        if (xe != null) {
+          var $e, Pe;
+          ((_e = In(
             e,
-            X.type,
-            ce,
-            $e.map(function (e, t) {
+            H.type,
+            ue,
+            xe.map(function (e, t) {
               return {
-                isEndingSegment: t === $e.length - 1,
+                isEndingSegment: t === xe.length - 1,
                 mediaFileByteRange: e.mediaFileByteRange,
                 mediaTimeRange: e.mediaTimeRange,
                 segmentId: t,
@@ -3120,312 +3139,314 @@ __d(
             !1,
           )),
             d.push(
-              X.type + ":" + ce + ":sidx/buffer:" + $e.length + ":" + fe.length,
+              H.type + ":" + ue + ":sidx/buffer:" + xe.length + ":" + _e.length,
             ),
-            (X = babelHelpers.extends({}, X, {
+            (H = babelHelpers.extends({}, H, {
               sidxByRepresentationId: o(
                 "VideoPlayerNextgendashStateMachine",
               ).skipAutoDisposeInsideThisObject(
                 babelHelpers.extends(
                   {},
-                  X.sidxByRepresentationId,
-                  ((Pe = {}), (Pe[ce] = fe), Pe),
+                  H.sidxByRepresentationId,
+                  (($e = {}), ($e[ue] = _e), $e),
                 ),
               ),
             })),
-            (q =
-              (Ne = At(
-                q,
+            (W =
+              (Pe = Ft(
+                W,
                 function (e) {
-                  return e === he;
+                  return e === ge;
                 },
                 a.args.fetchPoolAPI,
               )) != null
-                ? Ne
-                : q));
+                ? Pe
+                : W));
         }
       } else {
-        if (Re == null && ve != null && ve.state === "completed")
+        if (Se == null && ye != null && ye.state === "completed")
           return (
-            (X = Pn(
+            (H = Nn(
               e,
-              F,
+              A,
               d,
-              X,
+              H,
               n,
-              ce,
+              ue,
               o("nextgendasherr").nextgendasherr(
                 e,
                 "VideoPlayerNextgendashPlaybackLoopSidxFetchBufferExtractionFailed",
                 "%s:%s - Failed to extract sidx buffer from the completed response; mimeCodecs=%s",
-                X.type,
-                ce,
-                se.mimeCodecsParsed.mimeCodecs,
+                H.type,
+                ue,
+                le.mimeCodecsParsed.mimeCodecs,
               ),
             )),
-            { fetchDemands: q, stream: X }
+            { fetchDemands: W, stream: H }
           );
-        if (fe == null && ve != null && ve.state === "failed")
+        if (_e == null && ye != null && ye.state === "failed")
           return (
-            (X = Pn(
+            (H = Nn(
               e,
-              F,
+              A,
               d,
-              X,
+              H,
               n,
-              ce,
+              ue,
               o("nextgendasherr").nextgendasherrFromCause(
                 e,
-                ve.error,
+                ye.error,
                 "VideoPlayerNextgendashPlaybackLoopSidxFetchFailed",
                 "%s:%s - Failed to fetch sidx; mimeCodecs=%s",
-                X.type,
-                ce,
-                se.mimeCodecsParsed.mimeCodecs,
+                H.type,
+                ue,
+                le.mimeCodecsParsed.mimeCodecs,
               ),
             )),
-            { fetchDemands: q, stream: X }
+            { fetchDemands: W, stream: H }
           );
-        if (fe == null && ge.type === "SegmentTemplate") {
-          var Me,
-            we = n.metadata.manifestType === "dynamic",
-            Ae = e.config.enableLive ? ge.segmentTimelinePredictive : null,
-            Oe =
-              we &&
+        if (_e == null && fe.type === "SegmentTemplate") {
+          var Ne,
+            Me = n.metadata.manifestType === "dynamic",
+            we = e.config.enableLive ? fe.segmentTimelinePredictive : null,
+            Ae =
+              Me &&
               e.config.liveListedSegmentsUsePredictedURLEnabled &&
-              X.listedSegmentsPredictedURLFailed !== !0
-                ? bn(pn(ge, we), Ae)
-                : pn(ge, we);
-          fe = kn(e, X.type, ce, Oe, we || e.config.isLivePlayback);
-          var Be =
-            Ae != null
-              ? En(
-                  Ae,
-                  fe,
-                  ge.timescale,
+              H.listedSegmentsPredictedURLFailed !== !0
+                ? vn(_n(fe, Me), we)
+                : _n(fe, Me);
+          _e = In(e, H.type, ue, Ae, Me || e.config.isLivePlayback);
+          var Fe =
+            we != null
+              ? kn(
+                  we,
+                  _e,
+                  fe.timescale,
                   e.config.isLivePlayback &&
                     e.config.livePredictiveSegmentFetchKeyByNumber,
                 )
-              : fe;
+              : _e;
           (d.push(
-            X.type +
+            H.type +
               ":" +
-              ce +
+              ue +
               ":sidx/template" +
-              (Ae != null ? "/predictive" : "") +
+              (we != null ? "/predictive" : "") +
               ":" +
-              Oe.length +
+              Ae.length +
               ":" +
-              Be.length,
+              Fe.length,
           ),
-            (X = babelHelpers.extends({}, X, {
+            (H = babelHelpers.extends({}, H, {
               sidxByRepresentationId: o(
                 "VideoPlayerNextgendashStateMachine",
               ).skipAutoDisposeInsideThisObject(
                 babelHelpers.extends(
                   {},
-                  X.sidxByRepresentationId,
-                  ((Me = {}), (Me[ce] = Be), Me),
+                  H.sidxByRepresentationId,
+                  ((Ne = {}), (Ne[ue] = Fe), Ne),
                 ),
               ),
             })));
-        } else if (fe == null && ye == null) {
-          var We;
-          q = [].concat(
-            (We = At(
-              q,
+        } else if (_e == null && he == null) {
+          var Be;
+          W = [].concat(
+            (Be = Ft(
+              W,
               function (e) {
-                return e !== he && e.startsWith("sidx-" + se.type + "-");
+                return e !== ge && e.startsWith("sidx-" + le.type + "-");
               },
               a.args.fetchPoolAPI,
             )) != null
-              ? We
-              : q,
-            [et(e, ++U, se)],
+              ? Be
+              : W,
+            [tt(e, ++q, le)],
           );
         }
       }
-      var qe = fe,
-        Ue = t.playerStateFromMain.mediaElementSnapshot,
-        Ve = G(e, Ue);
+      var We = _e,
+        qe = t.playerStateFromMain.mediaElementSnapshot,
+        Ue = z(e, qe);
       if (
-        ((m = X.appendState.appendChain) == null ? void 0 : m.mediaTail) != null
+        H.appendState.appendChain != null &&
+        (H.appendState.appendChain.mediaTail != null ||
+          e.config.resetAppendChainWithoutMediaTailOnSeekBack)
       ) {
-        var He = Tn(
+        var Ve = Dn(
           e,
-          X.type,
-          ce,
-          X.appendState.appendChain,
-          Ve,
-          Y,
+          H.type,
+          ue,
+          H.appendState.appendChain,
+          Ue,
+          G,
           t.mediaSourceState.mediaSource,
           d,
         );
-        He !== X.appendState.appendChain &&
-          (X = babelHelpers.extends({}, X, {
+        Ve !== H.appendState.appendChain &&
+          (H = babelHelpers.extends({}, H, {
             appendState: o(
               "VideoPlayerNextgendashStateMachine",
             ).skipAutoDisposeInsideThisObject(
-              babelHelpers.extends({}, X.appendState, { appendChain: He }),
+              babelHelpers.extends({}, H.appendState, { appendChain: Ve }),
             ),
           }));
       }
-      var Ke =
-        le != null &&
-        (((p = se.role) != null ? p : null) !==
-          ((_ = le.role) != null ? _ : null) ||
-          ((f = se.lang) != null ? f : null) !==
-            ((g = le.lang) != null ? g : null));
+      var He =
+        ie != null &&
+        (((m = le.role) != null ? m : null) !==
+          ((p = ie.role) != null ? p : null) ||
+          ((_ = le.lang) != null ? _ : null) !==
+            ((f = ie.lang) != null ? f : null));
       if (
-        le != null &&
-        ce !== le.representationId &&
-        (ue === "selected_switch" || Ke)
+        ie != null &&
+        ue !== ie.representationId &&
+        (se === "selected_switch" || He)
       ) {
-        var nt = 5,
-          ot = Ke ? 0 : Ve + nt,
-          at = [ot, Number.POSITIVE_INFINITY],
-          lt = {
+        var Ge = 5,
+          Qe = He ? 0 : Ue + Ge,
+          rt = [Qe, Number.POSITIVE_INFINITY],
+          at = {
             operationState: "wait_start",
             operationTiming: { created: e.host.clock() },
             operationType: "remove_operation",
-            removeRange: at,
+            removeRange: rt,
           };
         (d.push(
-          X.type +
+          H.type +
             ":" +
-            ce +
+            ue +
             ":pendingRemoveOperations:newRemoveOperation:" +
             o("VideoPlayerNextgendashMediaUtils").debugStringifyTimeRange(
-              lt.removeRange,
+              at.removeRange,
             ),
         ),
-          (X = babelHelpers.extends({}, X, {
+          (H = babelHelpers.extends({}, H, {
             appendState: o(
               "VideoPlayerNextgendashStateMachine",
             ).skipAutoDisposeInsideThisObject(
-              babelHelpers.extends({}, X.appendState, {
+              babelHelpers.extends({}, H.appendState, {
                 pendingAppendOperations: [],
                 pendingRemoveOperations: [].concat(
-                  X.appendState.pendingRemoveOperations,
-                  [lt],
+                  H.appendState.pendingRemoveOperations,
+                  [at],
                 ),
               }),
             ),
           })));
       }
-      var pt = e.config.mediaSinkType === "HYBRID" && !e.config.isLivePlayback,
-        _t = pt
+      var it = e.config.mediaSinkType === "HYBRID" && !e.config.isLivePlayback,
+        st = it
           ? e.config.nativeBackBufferRetentionSec
           : e.config.isLivePlayback
             ? e.config.liveBackBufferRetentionSec
             : 0;
       if (
-        _t > 0 &&
-        X.sourceBufferState != null &&
-        X.appendState.currSourceBufferOperation == null &&
-        X.appendState.pendingAppendOperations.length === 0 &&
-        X.appendState.pendingRemoveOperations.length === 0
+        st > 0 &&
+        H.sourceBufferState != null &&
+        H.appendState.currSourceBufferOperation == null &&
+        H.appendState.pendingAppendOperations.length === 0 &&
+        H.appendState.pendingRemoveOperations.length === 0
       ) {
-        var ft = Et(
-          Y,
-          Ve,
-          _t,
-          pt ? e.config.nativeBackBufferMinRemovableSec : O,
+        var _t = kt(
+          G,
+          Ue,
+          st,
+          it ? e.config.nativeBackBufferMinRemovableSec : B,
         );
         if (
-          ft != null &&
+          _t != null &&
           e.host.mediaSourceCollectSnapshot(e, t.mediaSourceState.mediaSource)
             .readyState === "open"
         ) {
-          var gt = {
+          var ft = {
             operationState: "wait_start",
             operationTiming: { created: e.host.clock() },
             operationType: "remove_operation",
-            removeRange: [0, ft],
+            removeRange: [0, _t],
           };
           (d.push(
-            X.type +
+            H.type +
               ":" +
-              ce +
+              ue +
               ":pendingRemoveOperations:newLiveBackBufferRemoveOperation:" +
               o("VideoPlayerNextgendashMediaUtils").debugStringifyTimeRange(
-                gt.removeRange,
+                ft.removeRange,
               ),
           ),
-            (X = babelHelpers.extends({}, X, {
+            (H = babelHelpers.extends({}, H, {
               appendState: o(
                 "VideoPlayerNextgendashStateMachine",
               ).skipAutoDisposeInsideThisObject(
-                babelHelpers.extends({}, X.appendState, {
+                babelHelpers.extends({}, H.appendState, {
                   pendingRemoveOperations: [].concat(
-                    X.appendState.pendingRemoveOperations,
-                    [gt],
+                    H.appendState.pendingRemoveOperations,
+                    [ft],
                   ),
                 }),
               ),
             })));
         }
       }
-      var ht =
-        (h =
-          (y =
-            (v =
-              X.appendState.pendingAppendOperations[
-                X.appendState.pendingAppendOperations.length - 1
+      var gt =
+        (g =
+          (h =
+            (y =
+              H.appendState.pendingAppendOperations[
+                H.appendState.pendingAppendOperations.length - 1
               ]) == null
               ? void 0
-              : v.appendInfo.representationId) != null
-            ? y
-            : X.appendState.currSourceBufferOperation != null &&
-                X.appendState.currSourceBufferOperation.operationType ===
+              : y.appendInfo.representationId) != null
+            ? h
+            : H.appendState.currSourceBufferOperation != null &&
+                H.appendState.currSourceBufferOperation.operationType ===
                   "append_operation"
-              ? X.appendState.currSourceBufferOperation.appendInfo
+              ? H.appendState.currSourceBufferOperation.appendInfo
                   .representationId
               : null) != null
-          ? h
-          : X.appendState.lastAppendOperation != null &&
-              X.appendState.lastAppendOperation.operationState === "succeeded"
-            ? X.appendState.lastAppendOperation.appendInfo.representationId
+          ? g
+          : H.appendState.lastAppendOperation != null &&
+              H.appendState.lastAppendOperation.operationState === "succeeded"
+            ? H.appendState.lastAppendOperation.appendInfo.representationId
             : null;
-      if (de != null && ce !== ht && _e != null) {
-        var yt = {
+      if (ce != null && ue !== gt && me != null) {
+        var ht = {
           appendInfo: {
             appendInfoType: "init",
-            mimeCodecsParsed: se.mimeCodecsParsed,
-            representationId: ce,
+            mimeCodecsParsed: le.mimeCodecsParsed,
+            representationId: ue,
           },
-          buffer: _e,
+          buffer: me,
           operationState: "wait_start",
           operationTiming: { created: e.host.clock() },
           operationType: "append_operation",
         };
         (d.push(
-          X.type +
+          H.type +
             ":" +
-            ce +
+            ue +
             ":pendingAppendOperations:initAppendOperation:" +
-            Wt(yt.appendInfo),
+            qt(ht.appendInfo),
         ),
-          (X = babelHelpers.extends({}, X, {
+          (H = babelHelpers.extends({}, H, {
             appendState: o(
               "VideoPlayerNextgendashStateMachine",
             ).skipAutoDisposeInsideThisObject(
-              babelHelpers.extends({}, X.appendState, {
-                pendingAppendOperations: [yt],
+              babelHelpers.extends({}, H.appendState, {
+                pendingAppendOperations: [ht],
               }),
             ),
           })));
       }
-      var Rt = 16.924449682236,
-        Tt = e.config.isLivePlayback ? 20 : 22,
-        Dt =
+      var yt = 16.924449682236,
+        Ct = e.config.isLivePlayback ? 20 : 22,
+        Lt =
           t.playerStateFromMain.mediaElementSnapshot == null
             ? "initial"
             : t.playerStateFromMain.mediaElementSnapshot.paused
               ? "paused"
               : "playing",
-        xt = {
-          initial: pt
+        Dt = {
+          initial: it
             ? Math.max(
                 0,
                 e.config.bufferAheadTargetNoMediaElementSec,
@@ -3433,195 +3454,195 @@ __d(
                   ? e.config.nativeNextPrewarmBufferAheadSec
                   : 0,
               )
-            : me(e.config.bufferAheadTargetNoMediaElementSec, Rt),
+            : pe(e.config.bufferAheadTargetNoMediaElementSec, yt),
           paused: e.config.bufferAheadTargetPausedSec,
-          playing: (S = e.config.bufferAheadTargetPlayingSec) != null ? S : Tt,
-        }[Dt],
-        Ft =
-          e.config.enableQuotaExceededRecovery && !pt
+          playing: (v = e.config.bufferAheadTargetPlayingSec) != null ? v : Ct,
+        }[Lt],
+        xt =
+          e.config.enableQuotaExceededRecovery && !it
             ? Math.max(
                 e.config.quotaExceededMinBufferTargetSec,
-                xt * X.quotaExceededBufferTargetRatio,
+                Dt * H.quotaExceededBufferTargetRatio,
               )
-            : xt,
-        Bt = Ft,
-        qt = t.volatilityState;
+            : Dt,
+        $t = xt,
+        Ot = t.volatilityState;
       if (
         e.config.enableDynamicBufferWatermarks &&
-        !pt &&
-        Dt === "playing" &&
-        qt != null
+        !it &&
+        Lt === "playing" &&
+        Ot != null
       ) {
-        var Ut = B.unixMs,
-          Vt = Ce(qt.abrSwitchTimestamps, Ut),
-          Ht = be(qt.bandwidthSamples, Ut),
-          Gt = Math.max(Vt, Ht),
-          zt = Gt * x,
-          jt = e.config.enableQuotaExceededRecovery
-            ? zt * X.quotaExceededBufferTargetRatio
-            : zt;
-        Bt = Ft + jt;
+        var Wt = F.unixMs,
+          Ut = be(Ot.abrSwitchTimestamps, Wt),
+          Vt = ve(Ot.bandwidthSamples, Wt),
+          Ht = Math.max(Ut, Vt),
+          Gt = Ht * $,
+          zt = e.config.enableQuotaExceededRecovery
+            ? Gt * H.quotaExceededBufferTargetRatio
+            : Gt;
+        $t = xt + zt;
       }
-      var Kt =
-          (T = X.appendState.appendChain) == null
+      var jt =
+          (S = H.appendState.appendChain) == null
             ? void 0
-            : T.playheadMinimumTimeSec,
-        Qt = mt(qe),
-        Xt = kt(
+            : S.playheadMinimumTimeSec,
+        Kt = pt(We),
+        Qt = It(
           e.config.livePausedEdgeRefetchSuspendEnabled,
           t.playerStateFromMain.mediaElementSnapshot,
         ),
-        Yt = Lt(Y, Ve),
-        Jt = It({
-          bufferedAheadSec: Yt,
+        Xt = Et(G, Ue),
+        Yt = Tt({
+          bufferedAheadSec: Xt,
           enableLive: e.config.enableLive,
-          fellBehindWindowSec: E,
+          fellBehindWindowSec: k,
           followEdgeActive: e.config.liveFollowEdgeActive,
           isLivePlayback: e.config.isLivePlayback,
-          liveEdgeMediaTimeSec: Qt,
-          playheadMediaTimeSec: Ve,
+          liveEdgeMediaTimeSec: Kt,
+          playheadMediaTimeSec: Ue,
           proactiveDriftSec: e.config.liveFellBehindEdgeReseekDriftSec,
-          refetchEnabled: e.config.liveFellBehindWindowRefetchEnabled && !Xt,
-          starvationBufferAheadSec: k,
+          refetchEnabled: e.config.liveFellBehindWindowRefetchEnabled && !Qt,
+          starvationBufferAheadSec: I,
         }),
-        Zt =
+        Jt =
           e.config.liveFellBehindPairedRefetchEnabled &&
-          !Xt &&
+          !Qt &&
           e.config.isLivePlayback &&
           e.config.enableLive &&
           e.config.liveFollowEdgeActive
             ? u
             : null,
-        en = Yt != null ? Ve + Yt : Ve,
-        tn = Zt != null && en < Zt - R,
-        nn = Jt || tn,
-        rn = Zt != null ? Zt : Qt != null ? Qt - I : null,
-        ln =
-          nn && rn != null
-            ? rn
-            : Kt != null && Kt > Ve
-              ? Kt - R
-              : X.appendState.appendChain != null
-                ? Ve - R
-                : Ve,
-        cn = typeof c == "number" ? c : null,
-        _n = cn != null ? Math.min(ln, cn) : ln;
-      function fn(e) {
+        Zt = Xt != null ? Ue + Xt : Ue,
+        en = Jt != null && Zt < Jt - L,
+        tn = Yt || en,
+        nn = Jt != null ? Jt : Kt != null ? Kt - T : null,
+        rn =
+          tn && nn != null
+            ? nn
+            : jt != null && jt > Ue
+              ? jt - L
+              : H.appendState.appendChain != null
+                ? Ue - L
+                : Ue,
+        on = typeof c == "number" ? c : null,
+        sn = on != null ? Math.min(rn, on) : rn;
+      function dn(e) {
         return (
-          cn != null && e.mediaTimeRange[1] > cn && e.mediaTimeRange[0] < Ve
+          on != null && e.mediaTimeRange[1] > on && e.mediaTimeRange[0] < Ue
         );
       }
-      var gn = nn && Qt != null ? Qt + Bt : Ve + Bt,
-        In =
-          X.appendState.currSourceBufferOperation != null &&
-          X.appendState.currSourceBufferOperation.operationType ===
+      var fn = tn && Kt != null ? Kt + $t : Ue + $t,
+        gn =
+          H.appendState.currSourceBufferOperation != null &&
+          H.appendState.currSourceBufferOperation.operationType ===
             "append_operation"
-            ? X.appendState.currSourceBufferOperation.appendInfo
+            ? H.appendState.currSourceBufferOperation.appendInfo
                 .appendInfoType === "data" &&
-              X.appendState.currSourceBufferOperation.appendInfo
+              H.appendState.currSourceBufferOperation.appendInfo
                 .dataByteRangeLength > 0
-              ? X.appendState.currSourceBufferOperation.appendInfo
+              ? H.appendState.currSourceBufferOperation.appendInfo
               : null
-            : X.appendState.lastAppendOperation != null &&
-                X.appendState.lastAppendOperation.operationState ===
+            : H.appendState.lastAppendOperation != null &&
+                H.appendState.lastAppendOperation.operationState ===
                   "succeeded" &&
-                X.appendState.lastAppendOperation.appendInfo.appendInfoType ===
+                H.appendState.lastAppendOperation.appendInfo.appendInfoType ===
                   "data" &&
-                X.appendState.lastAppendOperation.appendInfo
+                H.appendState.lastAppendOperation.appendInfo
                   .dataByteRangeLength > 0
-              ? X.appendState.lastAppendOperation.appendInfo
+              ? H.appendState.lastAppendOperation.appendInfo
               : null;
-      function $n(t, n) {
-        return fn(n)
+      function hn(t, n) {
+        return dn(n)
           ? !1
-          : mn(
-              X.appendState.appendChain,
+          : pn(
+              H.appendState.appendChain,
               t,
               n,
               e.config.isLivePlayback &&
                 e.config.liveTimeBasedAppendAnchorEnabled,
             );
       }
-      var wn = qe != null ? qe : [],
-        An =
-          pt &&
+      var Tn = We != null ? We : [],
+        Pn =
+          it &&
           t.playerStateFromMain.mediaSourceIndexApplied ===
             t.mediaSourceState.mediaSourceIndex &&
           t.playerStateFromMain.mediaElementSnapshot != null,
-        Fn =
-          An &&
-          ((D = t.playerStateFromMain.mediaElementSnapshot) == null
+        An =
+          Pn &&
+          ((R = t.playerStateFromMain.mediaElementSnapshot) == null
             ? void 0
-            : D.seeking) === !0 &&
-          Number.isFinite(Ve) &&
-          Ve >= 0 &&
-          Y != null &&
-          !Y.some(function (e) {
+            : R.seeking) === !0 &&
+          Number.isFinite(Ue) &&
+          Ue >= 0 &&
+          G != null &&
+          !G.some(function (e) {
             var t = e[0],
               n = e[1];
-            return t <= Ve && Ve < n;
+            return t <= Ue && Ue < n;
           }),
-        On = pt && Bt <= 0,
-        Bn =
-          On &&
-          (($ = t.playerStateFromMain.mediaElementSnapshot) == null
+        Fn = it && $t <= 0,
+        On =
+          Fn &&
+          ((D = t.playerStateFromMain.mediaElementSnapshot) == null
             ? void 0
-            : $.paused) === !0 &&
+            : D.paused) === !0 &&
           t.playerStateFromMain.mediaSourceIndexApplied ===
             t.mediaSourceState.mediaSourceIndex,
-        Wn =
-          Bn &&
-          ((P = t.playerStateFromMain.mediaElementSnapshot) == null
-            ? void 0
-            : P.seeking) === !0,
-        qn =
-          e.config.nativeNextFirstMediaPrewarm && wn.length > 0
-            ? $t(se, wn[0])
-            : null,
-        Un = X.appendState.appendChain,
-        Vn =
-          e.config.nativeNextFirstMediaPrewarm &&
-          Dt === "initial" &&
+        Bn =
           On &&
-          !An &&
-          Ve === 0 &&
-          qn != null &&
-          (X.nativeNextFirstMediaKey == null
-            ? Un == null ||
-              (Un.mediaTail == null &&
-                Un.playheadMinimumTimeSec === 0 &&
-                Un.representationId === ce)
-            : X.nativeNextFirstMediaKey === qn &&
-              j(q, qn, a.args.fetchPoolAPI)),
-        Hn =
-          pt &&
+          ((x = t.playerStateFromMain.mediaElementSnapshot) == null
+            ? void 0
+            : x.seeking) === !0,
+        Wn =
+          e.config.nativeNextFirstMediaPrewarm && Tn.length > 0
+            ? Pt(le, Tn[0])
+            : null,
+        qn = H.appendState.appendChain,
+        Un =
+          e.config.nativeNextFirstMediaPrewarm &&
+          Lt === "initial" &&
+          Fn &&
+          !Pn &&
+          Ue === 0 &&
+          Wn != null &&
+          (H.nativeNextFirstMediaKey == null
+            ? qn == null ||
+              (qn.mediaTail == null &&
+                qn.playheadMinimumTimeSec === 0 &&
+                qn.representationId === ue)
+            : H.nativeNextFirstMediaKey === Wn &&
+              K(W, Wn, a.args.fetchPoolAPI)),
+        Vn =
+          it &&
           e.config.nativeHandoverFetchHold &&
           e.host.mediaSourceCollectSnapshot(e, t.mediaSourceState.mediaSource)
             .nativeFetchHeld === !0,
-        Gn = Math.round(Ve * 1e3);
-      function zn(e) {
-        return Math.abs(Math.round(e * 1e3) - Gn) <= 1;
+        Hn = Math.round(Ue * 1e3);
+      function Gn(e) {
+        return Math.abs(Math.round(e * 1e3) - Hn) <= 1;
       }
-      function jn(e) {
+      function zn(e) {
         return (
-          Fn &&
-          e.segment.mediaTimeRange[0] <= Ve &&
-          Ve < e.segment.mediaTimeRange[1] &&
-          (e.nativeSeekRetry == null || !zn(e.nativeSeekRetry.targetSec))
+          An &&
+          e.segment.mediaTimeRange[0] <= Ue &&
+          Ue < e.segment.mediaTimeRange[1] &&
+          (e.nativeSeekRetry == null || !Gn(e.nativeSeekRetry.targetSec))
         );
       }
-      function Kn(e) {
+      function jn(e) {
         var t;
         if (
-          !An ||
+          !Pn ||
           ((t = e.nativeSeekRetry) == null ? void 0 : t.pending) !== !0 ||
-          !zn(e.nativeSeekRetry.targetSec)
+          !Gn(e.nativeSeekRetry.targetSec)
         )
           return !1;
-        var n = $t(se, e.segment);
-        return q.some(function (e) {
+        var n = Pt(le, e.segment);
+        return W.some(function (e) {
           if (e.isNativeSeek !== !0 || !e.activeDemands.has(n)) return !1;
-          var t = z(e, a.args.fetchPoolAPI);
+          var t = j(e, a.args.fetchPoolAPI);
           return t == null
             ? e.evictedClock == null
             : t.state !== "failed" &&
@@ -3629,247 +3650,247 @@ __d(
                 t.state !== "__disposed__";
         });
       }
-      var Qn = wn.filter(function (e) {
-          if (c === "defer" || (Hn && !j(q, $t(se, e), a.args.fetchPoolAPI)))
+      var Kn = Tn.filter(function (e) {
+          if (c === "defer" || (Vn && !K(W, Pt(le, e), a.args.fetchPoolAPI)))
             return !1;
-          if (On && !Bn)
+          if (Fn && !On)
             return (
-              Vn &&
-              e === wn[0] &&
-              !dn(Y, e) &&
-              !X.appendState.workaroundForSegmentBufferedInsufficiently.some(
+              Un &&
+              e === Tn[0] &&
+              !mn(G, e) &&
+              !H.appendState.workaroundForSegmentBufferedInsufficiently.some(
                 function (t) {
-                  return t.representationId === ce && rt(t.segment, e);
+                  return t.representationId === ue && ot(t.segment, e);
                 },
               ) &&
-              !$n(ce, e)
+              !hn(ue, e)
             );
           if (
-            !dn(Y, e) &&
-            !X.appendState.workaroundForSegmentBufferedInsufficiently.some(
+            !mn(G, e) &&
+            !H.appendState.workaroundForSegmentBufferedInsufficiently.some(
               function (t) {
                 return (
-                  t.representationId === ce &&
-                  rt(t.segment, e) &&
-                  !jn(t) &&
-                  !Kn(t)
+                  t.representationId === ue &&
+                  ot(t.segment, e) &&
+                  !zn(t) &&
+                  !jn(t)
                 );
               },
             )
           ) {
-            if (On) {
-              var t = $t(se, e),
-                n = q.some(function (e) {
+            if (Fn) {
+              var t = Pt(le, e),
+                n = W.some(function (e) {
                   return e.isNativeSeek === !0 && e.activeDemands.has(t);
                 });
               return (
-                (Wn || n) &&
-                ((e.mediaTimeRange[0] <= Ve + L && Ve <= e.mediaTimeRange[1]) ||
-                  (e.isEndingSegment && Ve > e.mediaTimeRange[1])) &&
-                !$n(ce, e)
+                (Bn || n) &&
+                ((e.mediaTimeRange[0] <= Ue + E && Ue <= e.mediaTimeRange[1]) ||
+                  (e.isEndingSegment && Ue > e.mediaTimeRange[1])) &&
+                !hn(ue, e)
               );
             }
-            if (e.isEndingSegment && Ve > e.mediaTimeRange[1])
-              return !$n(ce, e);
+            if (e.isEndingSegment && Ue > e.mediaTimeRange[1])
+              return !hn(ue, e);
             var r = o("VideoPlayerNextgendashMediaUtils").isWithinRange(
               e.mediaTimeRange,
-              _n,
+              sn,
             );
-            if (r) return !$n(ce, e);
+            if (r) return !hn(ue, e);
             var i = o("VideoPlayerNextgendashMediaUtils").isWithinRange(
               e.mediaTimeRange,
-              gn,
+              fn,
             );
-            if (i) return !$n(ce, e);
-            var l = _n <= e.mediaTimeRange[0] && e.mediaTimeRange[1] <= gn;
-            if (l) return !$n(ce, e);
+            if (i) return !hn(ue, e);
+            var l = sn <= e.mediaTimeRange[0] && e.mediaTimeRange[1] <= fn;
+            if (l) return !hn(ue, e);
           }
           return !1;
         }),
-        Xn = ge.type === "SegmentTemplate" ? ge : null,
-        Yn =
-          (N = Xn == null ? void 0 : Xn.segmentTimelinePredictive) != null
-            ? N
+        Qn = fe.type === "SegmentTemplate" ? fe : null,
+        Xn =
+          (P = Qn == null ? void 0 : Qn.segmentTimelinePredictive) != null
+            ? P
             : null,
-        Jn = qe != null && qe.length > 0 ? qe[qe.length - 1] : null,
-        Zn = Xn != null ? hn(Xn) : null;
+        Yn = We != null && We.length > 0 ? We[We.length - 1] : null,
+        Jn = Qn != null ? yn(Qn) : null;
       if (
         e.config.isLivePlayback &&
         e.config.enableLive &&
-        Qn.length === 0 &&
-        qe != null &&
+        Kn.length === 0 &&
+        We != null &&
+        Qn != null &&
         Xn != null &&
         Yn != null &&
-        Jn != null &&
-        yn(Jn, Yn, e.config.liveRollingPdashReseedAfterStripEnabled, Zn, gn) &&
-        Cn(Jn, Yn) !== X.predictiveTemplateNumberLastFailed
+        Cn(Yn, Xn, e.config.liveRollingPdashReseedAfterStripEnabled, Jn, fn) &&
+        bn(Yn, Xn) !== H.predictiveTemplateNumberLastFailed
       ) {
-        var er = Jn.isPredictiveSegment !== !0,
-          tr = En(
-            Yn,
-            qe,
-            Xn.timescale,
+        var Zn = Yn.isPredictiveSegment !== !0,
+          er = kn(
+            Xn,
+            We,
+            Qn.timescale,
             e.config.isLivePlayback &&
               e.config.livePredictiveSegmentFetchKeyByNumber,
           );
-        if (tr.length > qe.length) {
-          var nr;
-          ((X = babelHelpers.extends({}, X, {
+        if (er.length > We.length) {
+          var tr;
+          ((H = babelHelpers.extends({}, H, {
             sidxByRepresentationId: o(
               "VideoPlayerNextgendashStateMachine",
             ).skipAutoDisposeInsideThisObject(
               babelHelpers.extends(
                 {},
-                X.sidxByRepresentationId,
-                ((nr = {}), (nr[ce] = tr), nr),
+                H.sidxByRepresentationId,
+                ((tr = {}), (tr[ue] = er), tr),
               ),
             ),
           })),
-            (qe = tr));
-          var rr = tr[tr.length - 1];
-          ((Qn = [rr]),
+            (We = er));
+          var nr = er[er.length - 1];
+          ((Kn = [nr]),
             d.push(
-              X.type +
+              H.type +
                 ":" +
-                ce +
+                ue +
                 ":" +
-                (er ? "rolling_pdash_reseed" : "rolling_pdash") +
+                (Zn ? "rolling_pdash_reseed" : "rolling_pdash") +
                 ":" +
-                String(rr.templateNumber),
+                String(nr.templateNumber),
             ));
         }
       }
-      var or = new Set(),
-        ar = null,
-        ir = X.appendState.workaroundForSegmentBufferedInsufficiently.find(
+      var rr = new Set(),
+        or = null,
+        ar = H.appendState.workaroundForSegmentBufferedInsufficiently.find(
           function (e) {
             return (
-              e.representationId === ce &&
-              (jn(e) || Kn(e)) &&
-              Qn.some(function (t) {
-                return rt(t, e.segment);
+              e.representationId === ue &&
+              (zn(e) || jn(e)) &&
+              Kn.some(function (t) {
+                return ot(t, e.segment);
               })
             );
           },
         );
       if (
-        !On &&
-        ir == null &&
-        Qn.length > 1 &&
-        se.segmentsInfo.type === "SegmentBase"
+        !Fn &&
+        ar == null &&
+        Kn.length > 1 &&
+        le.segmentsInfo.type === "SegmentBase"
       ) {
-        for (var lr, sr = [], ur = 0; ur < Qn.length; ++ur) {
-          var cr = Qn[ur],
-            dr = $t(se, cr);
-          or.add(dr);
-          var mr = wt(e, ar != null ? ar : q, dr);
-          ((ar = mr != null ? mr : ar), mr == null && sr.push(cr));
+        for (var ir, lr = [], sr = 0; sr < Kn.length; ++sr) {
+          var ur = Kn[sr],
+            cr = Pt(le, ur);
+          rr.add(cr);
+          var dr = At(e, or != null ? or : W, cr);
+          ((or = dr != null ? dr : or), dr == null && lr.push(ur));
         }
         for (
-          var pr =
-              A != null && A.prefetchedRepresentationIds.includes(ce)
+          var mr =
+              w != null && w.prefetchedRepresentationIds.includes(ue)
                 ? [0]
                 : [],
-            _r = Qe(
-              sr,
-              pr,
+            pr = Xe(
+              lr,
+              mr,
               e.host.nativeMedia != null
-                ? (lr =
+                ? (ir =
                     e.host.nativeMedia.getMaxBodyBytes == null
                       ? void 0
                       : e.host.nativeMedia.getMaxBodyBytes()) != null
-                  ? lr
+                  ? ir
                   : 16 * 1024 * 1024
                 : void 0,
             ),
-            fr = 0;
-          fr < _r.length;
-          ++fr
+            _r = 0;
+          _r < pr.length;
+          ++_r
         ) {
-          var gr = _r[fr];
-          ((ar = ar != null ? ar : [].concat(q)), ar.push(Nt(e, ++U, se, gr)));
+          var fr = pr[_r];
+          ((or = or != null ? or : [].concat(W)), or.push(Mt(e, ++q, le, fr)));
         }
       } else
-        Qn.forEach(function (t) {
-          var n = $t(se, t);
-          or.add(n);
-          var r = wt(e, ar != null ? ar : q, n);
-          ar = r != null ? r : ar;
-          var o = Wn || (ir != null && rt(ir.segment, t));
+        Kn.forEach(function (t) {
+          var n = Pt(le, t);
+          rr.add(n);
+          var r = At(e, or != null ? or : W, n);
+          or = r != null ? r : or;
+          var o = Bn || (ar != null && ot(ar.segment, t));
           (o &&
             r != null &&
-            (ar = r.map(function (e) {
+            (or = r.map(function (e) {
               return e.activeDemands.has(n)
                 ? babelHelpers.extends({}, e, { isNativeSeek: !0 })
                 : e;
             })),
             r == null &&
-              ((ar = ar != null ? ar : [].concat(q)),
-              ar.push(
+              ((or = or != null ? or : [].concat(W)),
+              or.push(
                 babelHelpers.extends(
                   {},
-                  Pt(e, ++U, se, t),
+                  Nt(e, ++q, le, t),
                   o ? { isNativeSeek: !0 } : {},
                 ),
               )));
         });
       {
-        var hr = new Set();
-        ((ar != null ? ar : q).forEach(function (t) {
-          var r = B.perfMs - t.demandedAtClock.perfMs,
+        var gr = new Set();
+        ((or != null ? or : W).forEach(function (t) {
+          var r = F.perfMs - t.demandedAtClock.perfMs,
             o = 0;
           r < o ||
             t.activeDemands.forEach(function (t) {
-              t.startsWith("segment-" + X.type + "-") &&
-                !or.has(t) &&
+              t.startsWith("segment-" + H.type + "-") &&
+                !rr.has(t) &&
                 ![
-                  In,
-                  X.appendState.currSourceBufferOperation != null &&
-                  X.appendState.currSourceBufferOperation.operationType ===
+                  gn,
+                  H.appendState.currSourceBufferOperation != null &&
+                  H.appendState.currSourceBufferOperation.operationType ===
                     "append_operation"
-                    ? X.appendState.currSourceBufferOperation.appendInfo
+                    ? H.appendState.currSourceBufferOperation.appendInfo
                     : null,
                 ]
                   .concat(
-                    X.appendState.pendingAppendOperations.map(function (e) {
+                    H.appendState.pendingAppendOperations.map(function (e) {
                       return e.appendInfo;
                     }),
                   )
                   .filter(Boolean)
                   .some(function (r) {
-                    var o = Xe(
+                    var o = Ye(
                       e,
-                      n.manifestRepresentations[X.type],
+                      n.manifestRepresentations[H.type],
                       r.representationId,
                     );
                     switch (r.appendInfoType) {
                       case "init":
-                        return t === Ye(o);
+                        return t === Je(o);
                       case "data":
-                        return t === $t(o, r.segment);
+                        return t === Pt(o, r.segment);
                       default:
                         r.appendInfoType;
                     }
                   }) &&
-                hr.add(t);
+                gr.add(t);
             });
         }),
-          hr.size > 0 &&
-            (ar = At(
-              ar != null ? ar : q,
+          gr.size > 0 &&
+            (or = Ft(
+              or != null ? or : W,
               function (e) {
-                return hr.has(e);
+                return gr.has(e);
               },
               a.args.fetchPoolAPI,
             )));
       }
       {
-        var yr = ar != null ? ar : q,
-          Cr = a.args.fetchPoolAPI,
-          br = yr.reduce(
+        var hr = or != null ? or : W,
+          yr = a.args.fetchPoolAPI,
+          Cr = hr.reduce(
             function (e, t) {
-              if (t.streamType === X.type && t.activeDemands.size > 0) {
-                var n = z(t, Cr);
+              if (t.streamType === H.type && t.activeDemands.size > 0) {
+                var n = j(t, yr);
                 if (n == null) e.unfulfilledDemandsCountForThisStream += 1;
                 else {
                   var r = n.state;
@@ -3888,215 +3909,215 @@ __d(
               unfulfilledDemandsCountForThisStream: 0,
             },
           ),
-          vr =
+          br =
             e.config.isLivePlayback &&
             e.config.liveAbrDuringSlowSegmentFetchEnabled &&
-            X.type === "video" &&
-            X.appendState.currSourceBufferOperation == null &&
-            br.inflightFetchesCountForThisStream > 0
-              ? vt(
+            H.type === "video" &&
+            H.appendState.currSourceBufferOperation == null &&
+            Cr.inflightFetchesCountForThisStream > 0
+              ? St(
+                  hr,
                   yr,
-                  Cr,
-                  X,
-                  se,
-                  Lt(Y, Ve),
-                  B.perfMs,
+                  H,
+                  le,
+                  Et(G, Ue),
+                  F.perfMs,
                   e.config.liveAbrSlowFetchDownswitchHoldEnabled,
                 )
               : null,
-          Sr =
-            vr != null
-              ? St(
-                  X.playableRepresentations,
-                  X.targetVariantRepresentationIds,
+          vr =
+            br != null
+              ? Rt(
+                  H.playableRepresentations,
+                  H.targetVariantRepresentationIds,
                   t.playerStateFromMain.selectedVideoQualityDisplayLabel !=
                     null,
-                  se.bandwidth,
-                  vr.bandwidthSample,
+                  le.bandwidth,
+                  br.bandwidthSample,
                 )
               : null;
-        if (vr != null && Sr != null) {
-          var Rr;
-          vr.hasReportedBandwidthSample ||
+        if (br != null && vr != null) {
+          var Sr;
+          br.hasReportedBandwidthSample ||
             e.host.networkDiagnosticsUpdate({
-              bandwidthSample: vr.bandwidthSample,
-              clock: B,
+              bandwidthSample: br.bandwidthSample,
+              clock: F,
             });
-          var Lr = "segment-" + X.type + "-" + ce + "-";
+          var Rr = "segment-" + H.type + "-" + ue + "-";
           d.push(
-            X.type +
+            H.type +
               ":" +
-              ce +
+              ue +
               ":live_slow_fetch_downswitch:" +
-              Sr.representationId,
+              vr.representationId,
           );
-          var Er = un(
+          var Lr = cn(
             e,
-            X,
+            H,
             d,
-            se,
-            Sr,
+            le,
+            vr,
             "abr_switch",
-            X.targetVariantRepresentationIds,
-            X.prevSelectedMediaVariant,
-            X.prevSelectedVideoQualityDisplayLabel,
+            H.targetVariantRepresentationIds,
+            H.prevSelectedMediaVariant,
+            H.prevSelectedVideoQualityDisplayLabel,
           );
           return {
             fetchDemands:
-              (Rr = At(
-                yr,
+              (Sr = Ft(
+                hr,
                 function (e) {
                   var t;
                   return (
-                    e.startsWith(Lr) &&
-                    ((t = Mt(yr, e, Cr, !1)) == null ||
+                    e.startsWith(Rr) &&
+                    ((t = wt(hr, e, yr, !1)) == null ||
                     (t = t.fetchState) == null
                       ? void 0
                       : t.state) !== "completed"
                   );
                 },
-                Cr,
+                yr,
               )) != null
-                ? Rr
-                : yr,
-            stream: babelHelpers.extends({}, Er, {
+                ? Sr
+                : hr,
+            stream: babelHelpers.extends({}, Lr, {
               appendState:
-                In != null && In.representationId === ce
+                gn != null && gn.representationId === ue
                   ? o(
                       "VideoPlayerNextgendashStateMachine",
                     ).skipAutoDisposeInsideThisObject(
-                      babelHelpers.extends({}, X.appendState, {
+                      babelHelpers.extends({}, H.appendState, {
                         lastAppendOperation: null,
                       }),
                     )
-                  : X.appendState,
-              liveSlowFetchEvaluatedFetchDataKey: vr.fetchDataKey,
-              liveSlowFetchEvaluatedReadingStartPerfMs: vr.readingStartPerfMs,
+                  : H.appendState,
+              liveSlowFetchEvaluatedFetchDataKey: br.fetchDataKey,
+              liveSlowFetchEvaluatedReadingStartPerfMs: br.readingStartPerfMs,
               liveSlowFetchUpswitchHoldUntilPerfMs: e.config
                 .liveAbrSlowFetchDownswitchHoldEnabled
-                ? B.perfMs + Ct
+                ? F.perfMs + bt
                 : null,
             }),
           };
         }
         if (
-          (vr != null &&
-            (X = babelHelpers.extends({}, X, {
-              liveSlowFetchEvaluatedFetchDataKey: vr.fetchDataKey,
-              liveSlowFetchEvaluatedReadingStartPerfMs: vr.readingStartPerfMs,
+          (br != null &&
+            (H = babelHelpers.extends({}, H, {
+              liveSlowFetchEvaluatedFetchDataKey: br.fetchDataKey,
+              liveSlowFetchEvaluatedReadingStartPerfMs: br.readingStartPerfMs,
             })),
-          br.inflightFetchesCountForThisStream === 0 &&
-            br.unfulfilledDemandsCountForThisStream > 0)
+          Cr.inflightFetchesCountForThisStream === 0 &&
+            Cr.unfulfilledDemandsCountForThisStream > 0)
         ) {
-          var kr,
-            Ir = sn(
+          var Er,
+            kr = un(
               e,
-              F,
+              A,
               t.playerWarningDedupMap,
-              B,
+              F,
               t.playerStateFromMain,
               n,
-              A,
-              Y,
-              X,
+              w,
+              G,
+              H,
               d,
             ),
-            Tr =
-              Ir.stream.targetRepresentationId !== X.targetRepresentationId
-                ? X.playableRepresentations.find(function (e) {
+            Ir =
+              kr.stream.targetRepresentationId !== H.targetRepresentationId
+                ? H.playableRepresentations.find(function (e) {
                     return (
-                      e.representationId === Ir.stream.targetRepresentationId
+                      e.representationId === kr.stream.targetRepresentationId
                     );
                   })
                 : null;
           if (
             !(
-              Tr != null &&
-              bt({
-                fromBandwidth: se.bandwidth,
+              Ir != null &&
+              vt({
+                fromBandwidth: le.bandwidth,
                 holdUntilPerfMs:
-                  (kr = X.liveSlowFetchUpswitchHoldUntilPerfMs) != null
-                    ? kr
+                  (Er = H.liveSlowFetchUpswitchHoldUntilPerfMs) != null
+                    ? Er
                     : null,
-                nowPerfMs: B.perfMs,
-                toBandwidth: Tr.bandwidth,
+                nowPerfMs: F.perfMs,
+                toBandwidth: Ir.bandwidth,
               })
             )
           ) {
-            if (Ir.stream.targetRepresentationId !== X.targetRepresentationId)
-              return { fetchDemands: q, stream: Ir.stream };
-            X = Ir.stream;
+            if (kr.stream.targetRepresentationId !== H.targetRepresentationId)
+              return { fetchDemands: W, stream: kr.stream };
+            H = kr.stream;
           }
         }
       }
       if (
         e.config.fetchInitSidxOfAllRepresentations &&
-        ce != null &&
-        X.playableRepresentations.length > 1 &&
-        ((M = t.playerStateFromMain.mediaElementSnapshot) == null
+        ue != null &&
+        H.playableRepresentations.length > 1 &&
+        ((N = t.playerStateFromMain.mediaElementSnapshot) == null
           ? void 0
-          : M.bufferedFully) !== !0
+          : N.bufferedFully) !== !0
       ) {
-        for (var Dr of X.playableRepresentations)
-          if (Dr.representationId !== ce) {
-            var xr =
-                Mt(ar != null ? ar : q, Ye(Dr), a.args.fetchPoolAPI, !1) !=
+        for (var Tr of H.playableRepresentations)
+          if (Tr.representationId !== ue) {
+            var Dr =
+                wt(or != null ? or : W, Je(Tr), a.args.fetchPoolAPI, !1) !=
                 null,
-              $r =
-                X.sidxByRepresentationId[Dr.representationId] != null ||
-                Mt(ar != null ? ar : q, Ze(Dr), a.args.fetchPoolAPI, !1) !=
+              xr =
+                H.sidxByRepresentationId[Tr.representationId] != null ||
+                wt(or != null ? or : W, et(Tr), a.args.fetchPoolAPI, !1) !=
                   null;
-            if (!xr || !$r) {
-              var Pr =
+            if (!Dr || !xr) {
+              var $r =
                 e.config.enableCombinedInitSidxFetch &&
-                Dr.segmentsInfo.type === "SegmentBase" &&
-                !xr &&
-                !$r;
-              Pr
-                ? ((ar = ar != null ? ar : [].concat(q)),
-                  ar.push(tt(e, ++U, Dr)))
-                : (xr ||
-                    ((ar = ar != null ? ar : [].concat(q)),
-                    ar.push(Je(e, ++U, Dr))),
-                  $r ||
-                    ((ar = ar != null ? ar : [].concat(q)),
-                    ar.push(et(e, ++U, Dr))));
+                Tr.segmentsInfo.type === "SegmentBase" &&
+                !Dr &&
+                !xr;
+              $r
+                ? ((or = or != null ? or : [].concat(W)),
+                  or.push(nt(e, ++q, Tr)))
+                : (Dr ||
+                    ((or = or != null ? or : [].concat(W)),
+                    or.push(Ze(e, ++q, Tr))),
+                  xr ||
+                    ((or = or != null ? or : [].concat(W)),
+                    or.push(tt(e, ++q, Tr))));
             }
           }
       }
-      ((q = ar != null ? ar : q),
-        Vn &&
-          X.nativeNextFirstMediaKey == null &&
-          qn != null &&
-          j(q, qn, a.args.fetchPoolAPI) &&
-          ((X = babelHelpers.extends({}, X, { nativeNextFirstMediaKey: qn })),
-          d.push(X.type + ":nativeNextFirstMediaDemand")));
-      var Nr = X.appendState.workaroundForSegmentBufferedInsufficiently;
+      ((W = or != null ? or : W),
+        Un &&
+          H.nativeNextFirstMediaKey == null &&
+          Wn != null &&
+          K(W, Wn, a.args.fetchPoolAPI) &&
+          ((H = babelHelpers.extends({}, H, { nativeNextFirstMediaKey: Wn })),
+          d.push(H.type + ":nativeNextFirstMediaDemand")));
+      var Pr = H.appendState.workaroundForSegmentBufferedInsufficiently;
       if (
-        (Nr.some(function (e) {
+        (Pr.some(function (e) {
           var t;
           return (
             (((t = e.nativeSeekRetry) == null ? void 0 : t.pending) === !0 &&
-              !Kn(e)) ||
-            (e === ir && jn(e))
+              !jn(e)) ||
+            (e === ar && zn(e))
           );
         }) &&
-          (X = babelHelpers.extends({}, X, {
-            appendState: babelHelpers.extends({}, X.appendState, {
-              workaroundForSegmentBufferedInsufficiently: Nr.map(function (e) {
+          (H = babelHelpers.extends({}, H, {
+            appendState: babelHelpers.extends({}, H.appendState, {
+              workaroundForSegmentBufferedInsufficiently: Pr.map(function (e) {
                 var t = e.nativeSeekRetry;
-                return e === ir &&
-                  jn(e) &&
-                  q.some(function (t) {
+                return e === ar &&
+                  zn(e) &&
+                  W.some(function (t) {
                     return (
                       t.isNativeSeek === !0 &&
-                      t.activeDemands.has($t(se, e.segment))
+                      t.activeDemands.has(Pt(le, e.segment))
                     );
                   })
                   ? babelHelpers.extends({}, e, {
-                      nativeSeekRetry: { pending: !0, targetSec: Gn / 1e3 },
+                      nativeSeekRetry: { pending: !0, targetSec: Hn / 1e3 },
                     })
-                  : t != null && t.pending && !Kn(e)
+                  : t != null && t.pending && !jn(e)
                     ? babelHelpers.extends({}, e, {
                         nativeSeekRetry: babelHelpers.extends({}, t, {
                           pending: !1,
@@ -4107,185 +4128,185 @@ __d(
             }),
           })),
         !(
-          X.appendState.pendingAppendOperations.length > 0 ||
-          X.appendState.currSourceBufferOperation != null
+          H.appendState.pendingAppendOperations.length > 0 ||
+          H.appendState.currSourceBufferOperation != null
         ))
       ) {
-        var Mr = null;
-        if (In != null)
-          Mr = {
-            dataByteRangeStart: In.dataByteRangeStart + In.dataByteRangeLength,
-            incompleteChunkedAppendInfo: In,
-            mimeCodecsParsed: In.mimeCodecsParsed,
-            representationId: In.representationId,
-            segment: In.segment,
+        var Nr = null;
+        if (gn != null)
+          Nr = {
+            dataByteRangeStart: gn.dataByteRangeStart + gn.dataByteRangeLength,
+            incompleteChunkedAppendInfo: gn,
+            mimeCodecsParsed: gn.mimeCodecsParsed,
+            representationId: gn.representationId,
+            segment: gn.segment,
           };
-        else if (Qn.length > 0) {
-          var wr = Qn[0];
-          Mr = {
+        else if (Kn.length > 0) {
+          var Mr = Kn[0];
+          Nr = {
             dataByteRangeStart: 0,
             incompleteChunkedAppendInfo: null,
-            mimeCodecsParsed: se.mimeCodecsParsed,
-            representationId: ce,
-            segment: wr,
+            mimeCodecsParsed: le.mimeCodecsParsed,
+            representationId: ue,
+            segment: Mr,
           };
         }
-        var Ar = Mr;
-        if (Ar != null) {
+        var wr = Nr;
+        if (wr != null) {
           if (
-            X.appendState.appendChain != null &&
-            X.appendState.appendChain.representationId === Ar.representationId
+            H.appendState.appendChain != null &&
+            H.appendState.appendChain.representationId === wr.representationId
           ) {
-            var Fr = Xe(
+            var Ar = Ye(
                 e,
-                n.manifestRepresentations[X.type],
-                Ar.representationId,
+                n.manifestRepresentations[H.type],
+                wr.representationId,
               ),
-              Or = $t(Fr, Ar.segment),
-              Br = Mt(q, Or, a.args.fetchPoolAPI);
+              Fr = Pt(Ar, wr.segment),
+              Or = wt(W, Fr, a.args.fetchPoolAPI);
             if (
-              Br == null &&
-              Ar.incompleteChunkedAppendInfo != null &&
-              Ar.segment.isPredictiveSegment === !0
+              Or == null &&
+              wr.incompleteChunkedAppendInfo != null &&
+              wr.segment.isPredictiveSegment === !0
             )
               return (
                 d.push(
-                  X.type +
+                  H.type +
                     ":" +
-                    Ar.representationId +
+                    wr.representationId +
                     ":abandon_incomplete_predictive_append:" +
-                    String(Ar.segment.templateNumber),
+                    String(wr.segment.templateNumber),
                 ),
-                (X = babelHelpers.extends({}, X, {
+                (H = babelHelpers.extends({}, H, {
                   appendState: o(
                     "VideoPlayerNextgendashStateMachine",
                   ).skipAutoDisposeInsideThisObject(
-                    babelHelpers.extends({}, X.appendState, {
+                    babelHelpers.extends({}, H.appendState, {
                       lastAppendOperation: null,
                     }),
                   ),
                 })),
-                { fetchDemands: q, stream: X }
+                { fetchDemands: W, stream: H }
               );
-            if (Br == null)
+            if (Or == null)
               throw o("nextgendasherr").nextgendasherr(
                 e,
-                Ar.incompleteChunkedAppendInfo != null
+                wr.incompleteChunkedAppendInfo != null
                   ? "VideoPlayerNextgendashPlaybackLoopMissingFetchDemandForSegmentToContinueChunkedAppend"
                   : "VideoPlayerNextgendashPlaybackLoopMissingFetchDemandForSegmentToAppend",
                 "%s:%s - nextAppendInfo=%s segmentFetchDemandKey=%s fetchDemands=%s",
-                X.type,
-                ce != null ? ce : "no_target_representation",
-                JSON.stringify(Ar),
-                Or,
-                Ot(q),
+                H.type,
+                ue != null ? ue : "no_target_representation",
+                JSON.stringify(wr),
+                Fr,
+                Bt(W),
               );
-            var Wr = null,
-              qr = Br.fetchState;
-            qr != null && qr.state === "failed"
-              ? (Wr = o("nextgendasherr").nextgendasherrFromCause(
+            var Br = null,
+              Wr = Or.fetchState;
+            Wr != null && Wr.state === "failed"
+              ? (Br = o("nextgendasherr").nextgendasherrFromCause(
                   e,
-                  qr.error,
+                  Wr.error,
                   "VideoPlayerNextgendashPlaybackLoopSegmentFetchFailed",
                   "%s:%s - Fetch failed for media segment needed to append; segmentFetchDemandKey=%s nextAppendInfo=%s",
-                  X.type,
-                  ce,
-                  Or,
-                  JSON.stringify(Ar),
+                  H.type,
+                  ue,
+                  Fr,
+                  JSON.stringify(wr),
                 ))
-              : qr != null &&
-                qr.state === "aborted" &&
-                (Wr = o("nextgendasherr").nextgendasherr(
+              : Wr != null &&
+                Wr.state === "aborted" &&
+                (Br = o("nextgendasherr").nextgendasherr(
                   e,
                   "VideoPlayerNextgendashPlaybackLoopSegmentFetchAborted",
                   "%s:%s - Fetch aborted for media segment needed to append; segmentFetchDemandKey=%s nextAppendInfo=%s",
-                  X.type,
-                  ce,
-                  Or,
-                  JSON.stringify(Ar),
+                  H.type,
+                  ue,
+                  Fr,
+                  JSON.stringify(wr),
                 ));
-            var Ur = Br == null ? void 0 : Br.responseInfo,
-              Vr =
-                Ar.segment.isPredictiveSegment !== !0 &&
-                Ar.segment.fetchKeyNumber != null &&
-                q.some(function (e) {
+            var qr = Or == null ? void 0 : Or.responseInfo,
+              Ur =
+                wr.segment.isPredictiveSegment !== !0 &&
+                wr.segment.fetchKeyNumber != null &&
+                W.some(function (e) {
                   return (
-                    e.requestDraft.requestID === Or &&
+                    e.requestDraft.requestID === Fr &&
                     e.isPredictiveSegmentFetch === !0
                   );
                 }),
-              Hr = function (t) {
+              Vr = function (t) {
                 return (
                   d.push(
-                    X.type + ":" + Ar.representationId + ":" + t + ":" + Or,
+                    H.type + ":" + wr.representationId + ":" + t + ":" + Fr,
                   ),
                   {
-                    fetchDemands: q.filter(function (e) {
-                      return e.requestDraft.requestID !== Or;
+                    fetchDemands: W.filter(function (e) {
+                      return e.requestDraft.requestID !== Fr;
                     }),
                     stream:
-                      Ar.incompleteChunkedAppendInfo != null
-                        ? babelHelpers.extends({}, X, {
+                      wr.incompleteChunkedAppendInfo != null
+                        ? babelHelpers.extends({}, H, {
                             appendState: o(
                               "VideoPlayerNextgendashStateMachine",
                             ).skipAutoDisposeInsideThisObject(
-                              babelHelpers.extends({}, X.appendState, {
+                              babelHelpers.extends({}, H.appendState, {
                                 lastAppendOperation: null,
                               }),
                             ),
                           })
-                        : X,
+                        : H,
                   }
                 );
               },
-              Gr = function (t) {
+              Hr = function (t) {
                 var e = {};
-                for (var n of Object.keys(X.sidxByRepresentationId)) {
-                  var r = X.sidxByRepresentationId[n];
-                  e[n] = r == null ? r : Ln(r);
+                for (var n of Object.keys(H.sidxByRepresentationId)) {
+                  var r = H.sidxByRepresentationId[n];
+                  e[n] = r == null ? r : En(r);
                 }
-                X = babelHelpers.extends({}, X, {
+                H = babelHelpers.extends({}, H, {
                   listedSegmentsPredictedURLFailed: !0,
                   sidxByRepresentationId: o(
                     "VideoPlayerNextgendashStateMachine",
                   ).skipAutoDisposeInsideThisObject(e),
                 });
-                var i = Hr(t),
+                var i = Vr(t),
                   l = i.fetchDemands,
                   s = i.stream;
                 return {
-                  fetchDemands: Sn(l, X.type, function (e) {
+                  fetchDemands: Rn(l, H.type, function (e) {
                     var t;
-                    return (t = z(e, a.args.fetchPoolAPI)) == null
+                    return (t = j(e, a.args.fetchPoolAPI)) == null
                       ? void 0
                       : t.state;
                   }),
                   stream: s,
                 };
               },
-              zr = vn(Ar.segment, q, Or);
-            if (zr && Rn(qr))
-              return Gr("listed_segment_predicted_url_fetch_retrying_refetch");
-            if (Wr != null) {
-              var jr;
-              if (Vr)
-                return Hr("confirmed_segment_predictive_fetch_failed_refetch");
-              if (zr)
-                return Gr("listed_segment_predicted_url_fetch_failed_refetch");
-              var Kr =
-                (jr = X.liveSegmentFetchFailingSinceUnixMs) != null
-                  ? jr
-                  : B.unixMs;
+              Gr = Sn(wr.segment, W, Fr);
+            if (Gr && Ln(Wr))
+              return Hr("listed_segment_predicted_url_fetch_retrying_refetch");
+            if (Br != null) {
+              var zr;
+              if (Ur)
+                return Vr("confirmed_segment_predictive_fetch_failed_refetch");
+              if (Gr)
+                return Hr("listed_segment_predicted_url_fetch_failed_refetch");
+              var jr =
+                (zr = H.liveSegmentFetchFailingSinceUnixMs) != null
+                  ? zr
+                  : F.unixMs;
               if (
-                Ar.segment.isPredictiveSegment !== !0 &&
-                it({
+                wr.segment.isPredictiveSegment !== !0 &&
+                lt({
                   enableLive: e.config.enableLive,
-                  errorName: Wr.name,
-                  failingSinceUnixMs: Kr,
+                  errorName: Br.name,
+                  failingSinceUnixMs: jr,
                   isLastPlayableRepresentation:
-                    X.playableRepresentations.length <= 1,
+                    H.playableRepresentations.length <= 1,
                   isLivePlayback: e.config.isLivePlayback,
-                  nowUnixMs: B.unixMs,
+                  nowUnixMs: F.unixMs,
                   retryIndefinitely:
                     e.config.liveSegmentFetchRetryNetworkFailuresIndefinitely,
                   toleranceMs:
@@ -4294,251 +4315,251 @@ __d(
               )
                 return (
                   d.push(
-                    X.type +
+                    H.type +
                       ":" +
-                      Ar.representationId +
+                      wr.representationId +
                       ":live_segment_fetch_failed_retry:" +
-                      Or,
+                      Fr,
                   ),
-                  (X = babelHelpers.extends({}, X, {
+                  (H = babelHelpers.extends({}, H, {
                     appendState:
-                      Ar.incompleteChunkedAppendInfo != null
+                      wr.incompleteChunkedAppendInfo != null
                         ? o(
                             "VideoPlayerNextgendashStateMachine",
                           ).skipAutoDisposeInsideThisObject(
-                            babelHelpers.extends({}, X.appendState, {
+                            babelHelpers.extends({}, H.appendState, {
                               lastAppendOperation: null,
                             }),
                           )
-                        : X.appendState,
-                    liveOutageFailedRepresentationIds: st(
-                      X.liveOutageFailedRepresentationIds,
-                      Ar.representationId,
+                        : H.appendState,
+                    liveOutageFailedRepresentationIds: ut(
+                      H.liveOutageFailedRepresentationIds,
+                      wr.representationId,
                     ),
-                    liveSegmentFetchFailingSinceUnixMs: Kr,
+                    liveSegmentFetchFailingSinceUnixMs: jr,
                   })),
-                  (q = q.filter(function (e) {
-                    return e.requestDraft.requestID !== Or;
+                  (W = W.filter(function (e) {
+                    return e.requestDraft.requestID !== Fr;
                   })),
-                  { fetchDemands: q, stream: X }
+                  { fetchDemands: W, stream: H }
                 );
-              if (Ar.segment.isPredictiveSegment === !0) {
-                var Qr = X.sidxByRepresentationId[Ar.representationId];
-                if (Qr != null) {
-                  var Xr, Yr;
-                  ((X = babelHelpers.extends({}, X, {
+              if (wr.segment.isPredictiveSegment === !0) {
+                var Kr = H.sidxByRepresentationId[wr.representationId];
+                if (Kr != null) {
+                  var Qr, Xr;
+                  ((H = babelHelpers.extends({}, H, {
                     predictiveTemplateNumberLastFailed:
-                      (Xr = Ar.segment.templateNumber) != null ? Xr : null,
+                      (Qr = wr.segment.templateNumber) != null ? Qr : null,
                     sidxByRepresentationId: o(
                       "VideoPlayerNextgendashStateMachine",
                     ).skipAutoDisposeInsideThisObject(
                       babelHelpers.extends(
                         {},
-                        X.sidxByRepresentationId,
-                        ((Yr = {}),
-                        (Yr[Ar.representationId] = Qr.filter(function (e) {
+                        H.sidxByRepresentationId,
+                        ((Xr = {}),
+                        (Xr[wr.representationId] = Kr.filter(function (e) {
                           return e.isPredictiveSegment !== !0;
                         })),
-                        Yr),
+                        Xr),
                       ),
                     ),
                   })),
                     d.push(
-                      X.type +
+                      H.type +
                         ":" +
-                        Ar.representationId +
+                        wr.representationId +
                         ":predictive_segment_fetch_failed",
                     ));
                 }
                 return (
-                  (q = q.filter(function (e) {
-                    return e.requestDraft.requestID !== Or;
+                  (W = W.filter(function (e) {
+                    return e.requestDraft.requestID !== Fr;
                   })),
-                  { fetchDemands: q, stream: X }
+                  { fetchDemands: W, stream: H }
                 );
               }
               return (
-                (X = Pn(e, F, d, X, n, ce, Wr)),
-                { fetchDemands: q, stream: X }
+                (H = Nn(e, A, d, H, n, ue, Br)),
+                { fetchDemands: W, stream: H }
               );
-            } else if (Ur != null) {
-              if (X.liveSegmentFetchFailingSinceUnixMs != null) {
-                var Jr = ut(
-                  X.liveOutageFailedRepresentationIds,
-                  Ar.representationId,
+            } else if (qr != null) {
+              if (H.liveSegmentFetchFailingSinceUnixMs != null) {
+                var Yr = ct(
+                  H.liveOutageFailedRepresentationIds,
+                  wr.representationId,
                 );
-                ((X = babelHelpers.extends({}, X, {
+                ((H = babelHelpers.extends({}, H, {
                   liveOutageFailedRepresentationIds: null,
                   liveSegmentFetchFailingSinceUnixMs: null,
                 })),
-                  Jr && (X = ct(e, d, X, n)));
+                  Yr && (H = dt(e, d, H, n)));
               }
               if (
-                Vr &&
-                dt(
-                  babelHelpers.extends({}, Ar.segment, {
+                Ur &&
+                mt(
+                  babelHelpers.extends({}, wr.segment, {
                     isPredictiveSegment: !0,
                   }),
-                  Ar.dataByteRangeStart,
-                  Ur,
+                  wr.dataByteRangeStart,
+                  qr,
                 )
               )
-                return Hr("confirmed_segment_predictive_fetch_empty_refetch");
+                return Vr("confirmed_segment_predictive_fetch_empty_refetch");
               if (
-                zr &&
-                dt(
-                  babelHelpers.extends({}, Ar.segment, {
+                Gr &&
+                mt(
+                  babelHelpers.extends({}, wr.segment, {
                     isPredictiveSegment: !0,
                   }),
-                  Ar.dataByteRangeStart,
-                  Ur,
+                  wr.dataByteRangeStart,
+                  qr,
                 )
               )
-                return Gr("listed_segment_predicted_url_fetch_empty_refetch");
-              if (dt(Ar.segment, Ar.dataByteRangeStart, Ur)) {
-                var Zr = X.sidxByRepresentationId[Ar.representationId];
-                if (Zr != null) {
-                  var eo, to;
-                  ((X = babelHelpers.extends({}, X, {
+                return Hr("listed_segment_predicted_url_fetch_empty_refetch");
+              if (mt(wr.segment, wr.dataByteRangeStart, qr)) {
+                var Jr = H.sidxByRepresentationId[wr.representationId];
+                if (Jr != null) {
+                  var Zr, eo;
+                  ((H = babelHelpers.extends({}, H, {
                     predictiveTemplateNumberLastFailed:
-                      (eo = Ar.segment.templateNumber) != null ? eo : null,
+                      (Zr = wr.segment.templateNumber) != null ? Zr : null,
                     sidxByRepresentationId: o(
                       "VideoPlayerNextgendashStateMachine",
                     ).skipAutoDisposeInsideThisObject(
                       babelHelpers.extends(
                         {},
-                        X.sidxByRepresentationId,
-                        ((to = {}),
-                        (to[Ar.representationId] = Zr.filter(function (e) {
+                        H.sidxByRepresentationId,
+                        ((eo = {}),
+                        (eo[wr.representationId] = Jr.filter(function (e) {
                           return e.isPredictiveSegment !== !0;
                         })),
-                        to),
+                        eo),
                       ),
                     ),
                   })),
                     d.push(
-                      X.type +
+                      H.type +
                         ":" +
-                        Ar.representationId +
+                        wr.representationId +
                         ":predictive_segment_fetch_empty",
                     ));
                 }
                 return (
-                  (q = q.filter(function (e) {
-                    return e.requestDraft.requestID !== Or;
+                  (W = W.filter(function (e) {
+                    return e.requestDraft.requestID !== Fr;
                   })),
-                  { fetchDemands: q, stream: X }
+                  { fetchDemands: W, stream: H }
                 );
               }
-              var no = Ar.segment.mediaFileByteRange.byteLength,
-                ro =
-                  Ur.isFetchComplete ||
-                  (Ur.responseByteRange.byteLength != null &&
-                    Ur.chunksByteLength >=
-                      Ur.responseByteRange.byteOffset +
-                        Ur.responseByteRange.byteLength),
-                oo = 6,
-                ao = 1e5,
-                io = ro
+              var to = wr.segment.mediaFileByteRange.byteLength,
+                no =
+                  qr.isFetchComplete ||
+                  (qr.responseByteRange.byteLength != null &&
+                    qr.chunksByteLength >=
+                      qr.responseByteRange.byteOffset +
+                        qr.responseByteRange.byteLength),
+                ro = 6,
+                oo = 1e5,
+                ao = no
                   ? null
                   : e.config.dataAppendOperationMinBytes === "ozplayer-like"
-                    ? oo > 0 && no != null && no > 0
-                      ? Math.ceil(no / oo)
-                      : ao > 0
-                        ? ao
+                    ? ro > 0 && to != null && to > 0
+                      ? Math.ceil(to / ro)
+                      : oo > 0
+                        ? oo
                         : null
                     : e.config.dataAppendOperationMinBytes,
-                lo = Ur.responseByteRange.byteOffset + Ar.dataByteRangeStart,
-                so =
-                  Ur.responseByteRange.byteLength != null
-                    ? Ur.responseByteRange.byteLength - Ar.dataByteRangeStart
+                io = qr.responseByteRange.byteOffset + wr.dataByteRangeStart,
+                lo =
+                  qr.responseByteRange.byteLength != null
+                    ? qr.responseByteRange.byteLength - wr.dataByteRangeStart
                     : null,
-                uo =
-                  Ur.kind === "native"
+                so =
+                  qr.kind === "native"
                     ? null
-                    : Dn(
-                        Ur.chunks,
-                        lo,
-                        io != null ? (so != null ? Math.min(so, io) : io) : so,
+                    : xn(
+                        qr.chunks,
+                        io,
+                        ao != null ? (lo != null ? Math.min(lo, ao) : ao) : lo,
                       ),
-                co = b(e.config.mediaSinkType, ro),
-                mo = null;
-              if (!co && Ur.kind === "native") {
-                var po = Ur.buffer.body;
+                uo = b(e.config.mediaSinkType, no),
+                co = null;
+              if (!uo && qr.kind === "native") {
+                var mo = qr.buffer.body;
                 if (
-                  so == null ||
-                  !Number.isSafeInteger(so) ||
-                  so < 0 ||
+                  lo == null ||
                   !Number.isSafeInteger(lo) ||
                   lo < 0 ||
-                  lo + so > po.byteLength
+                  !Number.isSafeInteger(io) ||
+                  io < 0 ||
+                  io + lo > mo.byteLength
                 )
                   throw o("nextgendasherr").nextgendasherr(
                     e,
                     "VideoPlayerNextgendashPlaybackLoopNativeAppendRangeInvalid",
                   );
-                mo =
-                  so === 0
+                co =
+                  lo === 0
                     ? C
                     : {
-                        body: po,
-                        byteLength: so,
-                        byteOffset: lo,
+                        body: mo,
+                        byteLength: lo,
+                        byteOffset: io,
                         kind: "native",
                       };
               } else if (
-                !co &&
-                Ur.kind !== "native" &&
-                uo != null &&
-                (io === null || uo.copyTotalBytesCount >= io)
+                !uo &&
+                qr.kind !== "native" &&
+                so != null &&
+                (ao === null || so.copyTotalBytesCount >= ao)
               ) {
-                if (((mo = xn(Ur.chunks, uo)), mo == null))
+                if (((co = $n(qr.chunks, so)), co == null))
                   throw o("nextgendasherr").nextgendasherr(
                     e,
                     "VideoPlayerNextgendashPlaybackLoopFailedToCombineChunksToAppend",
                     "%s/data#%s - Failed to copy %sB from chunks #%s(%sB)..#%s(%sB) into an append buffer (out of %s chunks of total %sB).",
-                    Ar.representationId,
-                    Ar.segment.segmentId,
-                    uo.copyTotalBytesCount,
-                    uo.startChunkIndex,
-                    uo.startChunkByteOffset,
-                    uo.endChunkIndex,
-                    uo.endChunkBytesCount,
-                    Ur.chunks.length,
-                    Ur.chunksByteLength,
+                    wr.representationId,
+                    wr.segment.segmentId,
+                    so.copyTotalBytesCount,
+                    so.startChunkIndex,
+                    so.startChunkByteOffset,
+                    so.endChunkIndex,
+                    so.endChunkBytesCount,
+                    qr.chunks.length,
+                    qr.chunksByteLength,
                   );
-              } else ro && (mo = C);
-              if (mo != null) {
-                var _o = {
+              } else no && (co = C);
+              if (co != null) {
+                var po = {
                     appendInfoType: "data",
-                    dataByteRangeLength: Q(mo),
-                    dataByteRangeStart: Ar.dataByteRangeStart,
-                    mimeCodecsParsed: Ar.mimeCodecsParsed,
-                    representationId: Ar.representationId,
-                    segment: Ar.segment,
+                    dataByteRangeLength: X(co),
+                    dataByteRangeStart: wr.dataByteRangeStart,
+                    mimeCodecsParsed: wr.mimeCodecsParsed,
+                    representationId: wr.representationId,
+                    segment: wr.segment,
                   },
-                  fo = {
-                    appendInfo: _o,
-                    buffer: mo,
+                  _o = {
+                    appendInfo: po,
+                    buffer: co,
                     operationState: "wait_start",
                     operationTiming: { created: e.host.clock() },
                     operationType: "append_operation",
                   };
                 (d.push(
-                  X.type +
+                  H.type +
                     ":" +
-                    ce +
+                    ue +
                     ":pendingAppendOperations:dataAppendOperation:" +
-                    Wt(_o),
+                    qt(po),
                 ),
-                  (X = babelHelpers.extends({}, X, {
+                  (H = babelHelpers.extends({}, H, {
                     appendState: o(
                       "VideoPlayerNextgendashStateMachine",
                     ).skipAutoDisposeInsideThisObject(
-                      babelHelpers.extends({}, X.appendState, {
+                      babelHelpers.extends({}, H.appendState, {
                         pendingAppendOperations: [].concat(
-                          X.appendState.pendingAppendOperations,
-                          [fo],
+                          H.appendState.pendingAppendOperations,
+                          [_o],
                         ),
                       }),
                     ),
@@ -4546,7 +4567,7 @@ __d(
               }
             } else if (
               e.host.nativeMedia != null &&
-              (qr == null ? void 0 : qr.state) === "completed"
+              (Wr == null ? void 0 : Wr.state) === "completed"
             )
               throw o("nextgendasherr").nextgendasherr(
                 e,
@@ -4555,42 +4576,42 @@ __d(
           }
         }
       }
-      var go = Nn(e, F, X, d, se, t.mediaSourceState.mediaSource, Ve);
-      go != null && (X = babelHelpers.extends({}, X, go));
-      var ho = Mn(
+      var fo = Mn(e, A, H, d, le, t.mediaSourceState.mediaSource, Ue);
+      fo != null && (H = babelHelpers.extends({}, H, fo));
+      var go = wn(
         e,
-        F,
-        X,
+        A,
+        H,
         d,
-        se,
-        Ve,
+        le,
+        Ue,
         t.mediaSourceState.mediaSource,
         a.args.captureMP4Append,
       );
-      ho != null && (X = babelHelpers.extends({}, X, ho));
-      var yo = X.appendState.lastSourceBufferOperation;
+      go != null && (H = babelHelpers.extends({}, H, go));
+      var ho = H.appendState.lastSourceBufferOperation;
       if (
         e.config.enableQuotaExceededRecovery &&
-        X.quotaExceededBufferTargetRatio < 1 &&
-        yo != null &&
-        yo.operationState === "succeeded" &&
-        yo.operationType === "append_operation" &&
-        yo.operationTiming.created.unixMs !==
-          X.quotaExceededLastRewardedCreatedMs
+        H.quotaExceededBufferTargetRatio < 1 &&
+        ho != null &&
+        ho.operationState === "succeeded" &&
+        ho.operationType === "append_operation" &&
+        ho.operationTiming.created.unixMs !==
+          H.quotaExceededLastRewardedCreatedMs
       ) {
-        var Co = Math.min(
+        var yo = Math.min(
           1,
-          X.quotaExceededBufferTargetRatio +
+          H.quotaExceededBufferTargetRatio +
             e.config.quotaExceededBufferTargetReward,
         );
-        X = babelHelpers.extends({}, X, {
-          quotaExceededBufferTargetRatio: Co,
-          quotaExceededLastRewardedCreatedMs: yo.operationTiming.created.unixMs,
+        H = babelHelpers.extends({}, H, {
+          quotaExceededBufferTargetRatio: yo,
+          quotaExceededLastRewardedCreatedMs: ho.operationTiming.created.unixMs,
         });
       }
-      return { fetchDemands: q, stream: X };
+      return { fetchDemands: W, stream: H };
     }
-    function Qe(e, t, n) {
+    function Xe(e, t, n) {
       for (var r = [], o = 0; o < e.length; ++o) {
         var a = e[o];
         if (r.length === 0) r.push([a]);
@@ -4614,7 +4635,7 @@ __d(
       }
       return r;
     }
-    function Xe(e, t, n) {
+    function Ye(e, t, n) {
       var r = t.find(function (e) {
         return e.representationId === n;
       });
@@ -4628,11 +4649,11 @@ __d(
         );
       return r;
     }
-    function Ye(e) {
+    function Je(e) {
       return "init-" + e.type + "-" + e.representationId;
     }
-    function Je(e, t, n) {
-      var r = Ye(n),
+    function Ze(e, t, n) {
+      var r = Je(n),
         a =
           n.segmentsInfo.type === "SegmentBase"
             ? {
@@ -4678,10 +4699,10 @@ __d(
         streamType: n.type,
       };
     }
-    function Ze(e) {
+    function et(e) {
       return "sidx-" + e.type + "-" + e.representationId;
     }
-    function et(e, t, n) {
+    function tt(e, t, n) {
       var r = n.segmentsInfo;
       if (r.type !== "SegmentBase")
         throw o("nextgendasherr").nextgendasherr(
@@ -4691,7 +4712,7 @@ __d(
           n.type,
           n.representationId,
         );
-      var a = Ze(n),
+      var a = et(n),
         i = { byteLength: r.indexByteRange.byteLength, byteOffset: 0 },
         l = o(
           "VideoPlayerNextgendashStateMachine",
@@ -4724,7 +4745,7 @@ __d(
         streamType: n.type,
       };
     }
-    function tt(e, t, n) {
+    function nt(e, t, n) {
       var r = n.segmentsInfo;
       if (r.type !== "SegmentBase")
         throw o("nextgendasherr").nextgendasherr(
@@ -4734,8 +4755,8 @@ __d(
           n.type,
           n.representationId,
         );
-      var a = Ye(n),
-        i = Ze(n),
+      var a = Je(n),
+        i = et(n),
         l = r.initByteRange,
         s = r.indexByteRange,
         u = Math.min(l.byteOffset, s.byteOffset),
@@ -4779,22 +4800,22 @@ __d(
         streamType: n.type,
       };
     }
-    function nt(e) {
+    function rt(e) {
       return e.fetchKeyNumber != null
         ? "n" + e.fetchKeyNumber
         : e.templateTime != null
           ? "t" + e.templateTime
           : "" + e.segmentId;
     }
-    function rt(e, t) {
+    function ot(e, t) {
       return e.fetchKeyNumber != null && t.fetchKeyNumber != null
         ? e.fetchKeyNumber === t.fetchKeyNumber
         : e.templateTime != null && t.templateTime != null
           ? e.templateTime === t.templateTime
           : e.segmentId === t.segmentId;
     }
-    var ot = 600 * 1e3;
-    function at(e) {
+    var at = 600 * 1e3;
+    function it(e) {
       var t = e.match(/FetchHTTP(\d{3})/);
       return t != null
         ? Number(t[1]) >= 500
@@ -4806,38 +4827,38 @@ __d(
           ? "without_response"
           : null;
     }
-    function it(e) {
+    function lt(e) {
       if (!e.isLivePlayback || !e.enableLive || e.toleranceMs <= 0) return !1;
-      var t = at(e.errorName);
+      var t = it(e.errorName);
       if (t == null) return !1;
       var n = e.nowUnixMs - e.failingSinceUnixMs;
       return n <= e.toleranceMs
         ? !0
         : e.retryIndefinitely
           ? t === "without_response" ||
-            (e.isLastPlayableRepresentation && n <= ot)
+            (e.isLastPlayableRepresentation && n <= at)
           : !1;
     }
-    function lt(e) {
+    function st(e) {
       return Object.keys(e).filter(function (t) {
         var n = e[t];
-        return n != null && at(n.name) != null;
+        return n != null && it(n.name) != null;
       });
     }
-    function st(e, t) {
+    function ut(e, t) {
       var n = e != null ? e : [];
       return n.includes(t) ? n : [].concat(n, [t]);
     }
-    function ut(e, t) {
+    function ct(e, t) {
       var n;
       return (n = e == null ? void 0 : e.includes(t)) != null ? n : !1;
     }
-    function ct(e, t, n, r) {
+    function dt(e, t, n, r) {
       var a =
         e.config.isLivePlayback &&
         e.config.liveSegmentFetchRetryNetworkFailuresIndefinitely &&
         n.playableRepresentations.length <= 1
-          ? lt(n.blockedRepresentations)
+          ? st(n.blockedRepresentations)
           : [];
       if (a.length === 0) return n;
       var i = babelHelpers.extends({}, n.blockedRepresentations);
@@ -4849,7 +4870,7 @@ __d(
             a.join(",") +
             ":live_outage_recovered",
         ),
-        $n(
+        Pn(
           e,
           t,
           babelHelpers.extends({}, n, {
@@ -4861,7 +4882,7 @@ __d(
         )
       );
     }
-    function dt(e, t, n) {
+    function mt(e, t, n) {
       return (
         e.isPredictiveSegment === !0 &&
         t === 0 &&
@@ -4869,7 +4890,7 @@ __d(
         n.chunksByteLength === 0
       );
     }
-    function mt(e) {
+    function pt(e) {
       if (e == null) return null;
       for (var t = e.length - 1; t >= 0; t--) {
         var n = e[t];
@@ -4877,10 +4898,10 @@ __d(
       }
       return null;
     }
-    function pt(e) {
+    function _t(e) {
       var t = null;
       for (var n of e) {
-        var r = mt(
+        var r = pt(
           n.targetRepresentationId != null
             ? n.sidxByRepresentationId[n.targetRepresentationId]
             : null,
@@ -4890,14 +4911,14 @@ __d(
       }
       return t;
     }
-    function _t(e) {
+    function ft(e) {
       var t = e.playheadMediaTimeSec,
         n = e.sidx,
         r = e.toleranceSec,
-        o = mt(n);
+        o = pt(n);
       return o == null ? null : t >= o - r ? o : null;
     }
-    function ft(e) {
+    function gt(e) {
       var t = e.confirmSec,
         n = e.drainedTailEndSec,
         r = e.enabled,
@@ -4915,7 +4936,7 @@ __d(
         n == null
       )
         return { confirmed: !1, next: null };
-      var u = i === "static" ? Math.min(t, D) : t,
+      var u = i === "static" ? Math.min(t, x) : t,
         c =
           s != null && s.tailEndSec === n
             ? s
@@ -4923,21 +4944,21 @@ __d(
         d = l - c.sinceUnixMs >= u * 1e3;
       return { confirmed: d, next: c };
     }
-    var gt = 3e3,
-      ht = 1,
-      yt = 0.8,
-      Ct = 2e4;
-    function bt(e) {
+    var ht = 3e3,
+      yt = 1,
+      Ct = 0.8,
+      bt = 2e4;
+    function vt(e) {
       var t = e.fromBandwidth,
         n = e.holdUntilPerfMs,
         r = e.nowPerfMs,
         o = e.toBandwidth;
       return n != null && r < n && o > t;
     }
-    function vt(e, t, n, r, o, a, i) {
+    function St(e, t, n, r, o, a, i) {
       if (
         o == null ||
-        o >= ht ||
+        o >= yt ||
         !n.playableRepresentations.some(function (e) {
           return e.bandwidth < r.bandwidth;
         })
@@ -4953,7 +4974,7 @@ __d(
             (!i && u === n.liveSlowFetchEvaluatedFetchDataKey)
           )
         ) {
-          var c = z(s, t);
+          var c = j(s, t);
           if (!(c == null || c.state !== "waiting_data")) {
             var d = c.responseData.state;
             if (d.state === "reading_stream") {
@@ -4966,7 +4987,7 @@ __d(
                 )
               ) {
                 var p = a - m;
-                if (!(p < gt)) {
+                if (!(p < ht)) {
                   var _ = { bytes: d.dataBytesLengthTotal, timeInMs: p },
                     f = d.predictiveResponseChunkBytes,
                     g = d.predictiveResponseChunkArrivedPerfMs;
@@ -4975,7 +4996,7 @@ __d(
                       g != null &&
                       (_ = { bytes: f, timeInMs: g - m }),
                     _.timeInMs > 0 &&
-                      (_.bytes * 8e3) / _.timeInMs < r.bandwidth * yt)
+                      (_.bytes * 8e3) / _.timeInMs < r.bandwidth * Ct)
                   )
                     return {
                       bandwidthSample: _,
@@ -4991,7 +5012,7 @@ __d(
       }
       return null;
     }
-    function St(e, t, n, r, o) {
+    function Rt(e, t, n, r, o) {
       if (n) return null;
       var a = o.timeInMs > 0 ? (o.bytes * 8e3) / o.timeInMs : 0,
         i = null,
@@ -5000,23 +5021,23 @@ __d(
         s.bandwidth >= r ||
           (t.length > 0 && !t.includes(s.representationId)) ||
           ((i == null || s.bandwidth < i.bandwidth) && (i = s),
-          s.bandwidth <= a * yt &&
+          s.bandwidth <= a * Ct &&
             (l == null || s.bandwidth > l.bandwidth) &&
             (l = s));
       return l != null ? l : i;
     }
-    function Rt(e) {
+    function Lt(e) {
       return (
         e.enableBandwidthDiagnosticsFallback ||
         (e.isLivePlayback && e.liveBandwidthDiagnosticsFallbackEnabled)
       );
     }
-    function Lt(e, t) {
+    function Et(e, t) {
       if (e == null) return null;
       for (var n of e) if (n[0] <= t && t <= n[1]) return n[1] - t;
       return 0;
     }
-    function Et(e, t, n, r) {
+    function kt(e, t, n, r) {
       var o;
       if (n <= 0 || e == null) return null;
       var a = (o = e[0]) == null ? void 0 : o[0];
@@ -5024,10 +5045,10 @@ __d(
       var i = t - n;
       return i - a >= r ? i : null;
     }
-    function kt(e, t) {
+    function It(e, t) {
       return e && (t == null || t.paused);
     }
-    function It(e) {
+    function Tt(e) {
       var t = e.bufferedAheadSec,
         n = e.enableLive,
         r = e.fellBehindWindowSec,
@@ -5044,7 +5065,7 @@ __d(
       var p = l - s;
       return c > 0 && a && p > c ? !0 : t > m ? !1 : p > r;
     }
-    function Tt(e) {
+    function Dt(e) {
       var t = e.audioBufferedRangesSec,
         n = e.enabled,
         r = e.isLivePlayback,
@@ -5066,9 +5087,9 @@ __d(
             n = e[1];
           return t <= s && n >= o;
         });
-      return u ? null : Math.max(0, s - R);
+      return u ? null : Math.max(0, s - L);
     }
-    function Dt(e) {
+    function xt(e) {
       var t = e.enableLive,
         n = e.fellBehindWindowSec,
         r = e.followEdgeActive,
@@ -5086,7 +5107,7 @@ __d(
         var _ = p.confirmedLiveEdgeMediaTimeSec;
         if (
           _ != null &&
-          It({
+          Tt({
             bufferedAheadSec: p.bufferedAheadSec,
             enableLive: t,
             fellBehindWindowSec: n,
@@ -5105,11 +5126,11 @@ __d(
       }
       return m;
     }
-    function xt(e, t) {
+    function $t(e, t) {
       var n = e.findIndex(function (e) {
           return (
             e.representationId === t.representationId &&
-            rt(e.segment, t.segment)
+            ot(e.segment, t.segment)
           );
         }),
         r = n >= 0 ? e[n].nativeSeekRetry : null,
@@ -5127,14 +5148,14 @@ __d(
                     : e;
                 })
               : e;
-      return o.length > w ? o.slice(o.length - w) : o;
+      return o.length > A ? o.slice(o.length - A) : o;
     }
-    function $t(e, t) {
-      return "segment-" + e.type + "-" + e.representationId + "-" + nt(t);
+    function Pt(e, t) {
+      return "segment-" + e.type + "-" + e.representationId + "-" + rt(t);
     }
-    function Pt(e, t, n, r) {
+    function Nt(e, t, n, r) {
       var a = n.segmentsInfo,
-        i = $t(n, r),
+        i = Pt(n, r),
         l =
           n.segmentsInfo.type === "SegmentBase"
             ? { byteLength: r.mediaFileByteRange.byteLength, byteOffset: 0 }
@@ -5186,7 +5207,7 @@ __d(
                 }
               : {
                   baseURL: a.baseURL,
-                  relativeURL: re(e, n.type, n.representationId, a, r),
+                  relativeURL: oe(e, n.type, n.representationId, a, r),
                   type: "BaseURLRelativeURL",
                 },
           responseFetch: null,
@@ -5194,7 +5215,7 @@ __d(
         },
       );
     }
-    function Nt(e, t, n, r) {
+    function Mt(e, t, n, r) {
       if (r.length === 0)
         throw o("nextgendasherr").nextgendasherr(
           e,
@@ -5203,7 +5224,7 @@ __d(
           n.type,
           n.representationId,
         );
-      if (r.length === 1) return Pt(e, t, n, r[0]);
+      if (r.length === 1) return Nt(e, t, n, r[0]);
       var a = n.segmentsInfo;
       if (a.type !== "SegmentBase")
         throw o("nextgendasherr").nextgendasherr(
@@ -5221,7 +5242,7 @@ __d(
           new Map(
             r.map(function (e) {
               return [
-                $t(n, e),
+                Pt(n, e),
                 {
                   byteLength: e.mediaFileByteRange.byteLength,
                   byteOffset: e.mediaFileByteRange.byteOffset - i.byteOffset,
@@ -5279,14 +5300,14 @@ __d(
         streamType: n.type,
       };
     }
-    function Mt(e, t, n, r) {
+    function wt(e, t, n, r) {
       r === void 0 && (r = !1);
       for (var o = !1, a = null, i = 0; i < e.length; ++i) {
         var l = e[i],
           s = l.dataKeyToResponseByteRange.get(t);
         if (s != null) {
           o = !0;
-          var u = z(l, n);
+          var u = j(l, n);
           if (u != null) {
             a = {
               fetchState: u,
@@ -5340,14 +5361,14 @@ __d(
       ) {
         var g = p.state === "done_stream" || p.state === "done_buffer",
           h = p.state === "done_buffer" ? [p.buffer] : p.chunks,
-          y = p.state === "done_buffer" ? Q(p.buffer) : p.dataBytesLengthTotal,
+          y = p.state === "done_buffer" ? X(p.buffer) : p.dataBytesLengthTotal,
           C = null;
         if (
           r &&
           (g || (m.byteLength != null && y >= m.byteOffset + m.byteLength))
         ) {
-          var b = Dn(h, m.byteOffset, m.byteLength);
-          C = b != null ? xn(h, b) : null;
+          var b = xn(h, m.byteOffset, m.byteLength);
+          C = b != null ? $n(h, b) : null;
         }
         return {
           fetchState: d,
@@ -5362,7 +5383,7 @@ __d(
       }
       return { fetchState: d, responseInfo: null };
     }
-    function wt(e, t, n) {
+    function At(e, t, n) {
       for (var r = null, a = 0; a < t.length; ++a) {
         var i = t[a];
         if (i.dataKeyToResponseByteRange.has(n)) {
@@ -5383,37 +5404,42 @@ __d(
       }
       return r;
     }
-    function At(e, t, n) {
-      var r = !1,
-        a = e.map(function (e) {
-          var a = null;
-          return (
-            e.activeDemands.forEach(function (n) {
-              t(n) &&
-                ((a = a != null ? a : new Set(e.activeDemands)), a.delete(n));
-            }),
-            a != null
-              ? ((r = !0),
-                a.size === 0
-                  ? (n != null &&
-                      e.poolTrackingID != null &&
-                      n.disposeFetch(e.poolTrackingID),
-                    null)
-                  : babelHelpers.extends({}, e, {
-                      activeDemands: o(
-                        "VideoPlayerNextgendashStateMachine",
-                      ).skipAutoDisposeInsideThisObject(a),
-                    }))
-              : e
-          );
-        });
-      return r ? a.filter(Boolean) : null;
-    }
     function Ft(e, t, n) {
+      for (var r = null, a = 0; a < e.length; a++) {
+        var i = e[a],
+          l = null;
+        for (var s of i.activeDemands)
+          t(s) && ((l = l != null ? l : new Set(i.activeDemands)), l.delete(s));
+        if (l == null) {
+          var u;
+          (u = r) == null || u.push(i);
+          continue;
+        }
+        if (r == null) {
+          r = [];
+          for (var c = 0; c < a; c++) r.push(e[c]);
+        }
+        if (l.size === 0) {
+          n != null &&
+            i.poolTrackingID != null &&
+            n.disposeFetch(i.poolTrackingID);
+          continue;
+        }
+        r.push(
+          babelHelpers.extends({}, i, {
+            activeDemands: o(
+              "VideoPlayerNextgendashStateMachine",
+            ).skipAutoDisposeInsideThisObject(l),
+          }),
+        );
+      }
+      return r;
+    }
+    function Ot(e, t, n) {
       return e.map(function (e) {
         var r,
           o,
-          a = z(e, n),
+          a = j(e, n),
           i = a == null ? void 0 : a.state,
           l = t
             ? {
@@ -5452,16 +5478,16 @@ __d(
             function (e) {
               var t = e[0],
                 n = e[1];
-              return [t, Bt(n)];
+              return [t, Wt(n)];
             },
           );
         return [u, i, s, l];
       });
     }
-    function Ot(e, t) {
-      return (t === void 0 && (t = !1), JSON.stringify(Ft(e, t)));
+    function Bt(e, t) {
+      return (t === void 0 && (t = !1), JSON.stringify(Ot(e, t)));
     }
-    function Bt(e) {
+    function Wt(e) {
       return (
         "[" +
         e.byteOffset +
@@ -5472,7 +5498,7 @@ __d(
         "]"
       );
     }
-    function Wt(e) {
+    function qt(e) {
       switch (e.appendInfoType) {
         case "init":
           return (
@@ -5491,7 +5517,7 @@ __d(
               e.segment.mediaTimeRange,
               e.segment.isEndingSegment,
             ) +
-            Bt(e.segment.mediaFileByteRange) +
+            Wt(e.segment.mediaFileByteRange) +
             "<" +
             (e.segment.mediaFileByteRange.byteOffset + e.dataByteRangeStart) +
             "B" +
@@ -5511,14 +5537,14 @@ __d(
           return (e.appendInfoType, "");
       }
     }
-    function qt(e) {
+    function Ut(e) {
       var t = e.segment.mediaFileByteRange.byteLength;
       return (
         e.dataByteRangeLength === 0 ||
         (t != null && e.dataByteRangeStart + e.dataByteRangeLength >= t)
       );
     }
-    function Ut(e) {
+    function Vt(e) {
       return e == null
         ? "null"
         : e.representationId +
@@ -5532,7 +5558,7 @@ __d(
                 "]"
               : "null]");
     }
-    function Vt(e) {
+    function Ht(e) {
       return (
         Object.entries(e)
           .map(function (e) {
@@ -5543,7 +5569,7 @@ __d(
           .join(",") || "none"
       );
     }
-    function Ht(e) {
+    function Gt(e) {
       return (
         e
           .map(function (e) {
@@ -5555,22 +5581,6 @@ __d(
                 e.mimeCodecsParsed,
               ) +
               (t !== "" ? ":" + t : "")
-            );
-          })
-          .join(",") || "none"
-      );
-    }
-    function Gt(e) {
-      return (
-        e
-          .map(function (e) {
-            var t, n;
-            return (
-              e.representationId +
-              ":" +
-              ((t = e.lang) != null ? t : "null") +
-              "+" +
-              ((n = e.role) != null ? n : "null")
             );
           })
           .join(",") || "none"
@@ -5592,12 +5602,28 @@ __d(
           .join(",") || "none"
       );
     }
-    function jt(e, t) {
+    function jt(e) {
+      return (
+        e
+          .map(function (e) {
+            var t, n;
+            return (
+              e.representationId +
+              ":" +
+              ((t = e.lang) != null ? t : "null") +
+              "+" +
+              ((n = e.role) != null ? n : "null")
+            );
+          })
+          .join(",") || "none"
+      );
+    }
+    function Kt(e, t) {
       return t != null
         ? e.host.sourceBufferSnapshotBuffered(e, t.sourceBuffer)
         : void 0;
     }
-    function Kt(e) {
+    function Qt(e) {
       return (
         "MSreadyState:" +
         e.readyState +
@@ -5615,7 +5641,7 @@ __d(
         (e.exception != null ? "MSexception:" + e.exception.name : "")
       );
     }
-    function Qt(e, t, n, r, a, i, l, g) {
+    function Xt(e, t, n, r, a, i, l, g) {
       var h = n.appendState,
         y = h.currSourceBufferOperation;
       if (y == null) return null;
@@ -5657,13 +5683,13 @@ __d(
                         ? t.appendInfoType === "data"
                           ? {
                               int: {
-                                byteLength: Q(y.buffer),
+                                byteLength: X(y.buffer),
                                 dataByteRangeLength: t.dataByteRangeLength,
                                 dataByteRangeStart: t.dataByteRangeStart,
                                 segmentId: t.segment.segmentId,
                               },
                             }
-                          : { int: { byteLength: Q(y.buffer) } }
+                          : { int: { byteLength: X(y.buffer) } }
                         : y.operationType === "remove_operation"
                           ? {
                               string: {
@@ -5734,7 +5760,7 @@ __d(
                     error: L,
                     operationState: "errored",
                     operationTiming: R,
-                    waitForMediaElementErrorUntilUnixMs: i.unixMs + Ae,
+                    waitForMediaElementErrorUntilUnixMs: i.unixMs + Fe,
                   });
                   if (k.operationType === "append_operation") {
                     var I = k.buffer,
@@ -5756,7 +5782,7 @@ __d(
                   var $ = y.appendInfo.segment,
                     P = y.buffer,
                     N = babelHelpers.objectWithoutPropertiesLoose(y, u);
-                  if (((b = g()), b != null && !dn(b, $))) {
+                  if (((b = g()), b != null && !mn(b, $))) {
                     var M;
                     ((C = {
                       representationId: y.appendInfo.representationId,
@@ -5771,7 +5797,7 @@ __d(
                           (M = n.targetRepresentationId) != null
                             ? M
                             : "no_target_representation",
-                          Wt(y.appendInfo),
+                          qt(y.appendInfo),
                           JSON.stringify($.mediaTimeRange),
                           JSON.stringify(b),
                         ),
@@ -5845,7 +5871,7 @@ __d(
                     error: U,
                     operationState: "errored",
                     operationTiming: V,
-                    waitForMediaElementErrorUntilUnixMs: i.unixMs + Ae,
+                    waitForMediaElementErrorUntilUnixMs: i.unixMs + Fe,
                   });
                   if (H.operationType === "append_operation") {
                     var G = H.buffer,
@@ -5860,7 +5886,7 @@ __d(
                   var j, K;
                   if (y.operationType !== "remove_operation")
                     throw r("NotRemoveOperation");
-                  var X = y.abortIsPendingUpdateEnd,
+                  var Q = y.abortIsPendingUpdateEnd,
                     Y = y.errorIsPendingUpdateEnd,
                     J = y.qplSubspanEnd,
                     Z = babelHelpers.objectWithoutPropertiesLoose(y, m);
@@ -5915,7 +5941,7 @@ __d(
                       error: ne,
                       operationState: "errored",
                       operationTiming: ie,
-                      waitForMediaElementErrorUntilUnixMs: i.unixMs + Ae,
+                      waitForMediaElementErrorUntilUnixMs: i.unixMs + Fe,
                     });
                     if (le.operationType === "append_operation") {
                       var se = le.buffer,
@@ -5992,7 +6018,7 @@ __d(
               throw (y.operationState, r());
           }
         })(),
-        L = C,
+        R = C,
         E =
           S.operationState === "succeeded" ||
           S.operationState === "errored" ||
@@ -6026,14 +6052,14 @@ __d(
                       n.type === "video" &&
                       n.targetRepresentationReason === "abr_switch_live_tail" &&
                       b != null
-                        ? pe(b, l)
+                        ? _e(b, l)
                         : l,
                     representationId: I.appendInfo.representationId,
                   }
-                : qt(I.appendInfo)
+                : Ut(I.appendInfo)
                   ? N != null &&
                     N.playheadMinimumTimeSec >
-                      I.appendInfo.segment.mediaTimeRange[1] + R
+                      I.appendInfo.segment.mediaTimeRange[1] + L
                     ? {
                         playheadMinimumTimeSec: l,
                         representationId: I.appendInfo.representationId,
@@ -6053,7 +6079,7 @@ __d(
                       : N
                   : N
               : N,
-          w = Xt(
+          w = Yt(
             h.sourceBufferRangesAnnotated,
             b,
             (T = v) == null ? void 0 : T.segment.mediaTimeRange,
@@ -6064,7 +6090,7 @@ __d(
             "" +
             y.operationType +
             (y.operationType === "append_operation"
-              ? "/" + Wt(y.appendInfo)
+              ? "/" + qt(y.appendInfo)
               : "") +
             ":" +
             y.operationState +
@@ -6081,7 +6107,7 @@ __d(
               : S.operationState === "errored"
                 ? ",waitForMediaElementError"
                 : "") +
-            (L != null ? ",SegmentBufferedInsufficiently" : ""),
+            (R != null ? ",SegmentBufferedInsufficiently" : ""),
           F =
             n.type +
             ":" +
@@ -6094,7 +6120,7 @@ __d(
             r.push(
               F +
                 "...:lastAppendOperation:" +
-                ($ != null ? Wt($.appendInfo) : "null"),
+                ($ != null ? qt($.appendInfo) : "null"),
             ),
           P !== h.lastRemoveOperation &&
             r.push(
@@ -6106,10 +6132,10 @@ __d(
                     ).debugStringifyTimeRange(P.removeRange)
                   : "null"),
             ),
-          M !== N && r.push(F + "...:appendChain:" + Ut(N) + "-->" + Ut(M)));
+          M !== N && r.push(F + "...:appendChain:" + Vt(N) + "-->" + Vt(M)));
         var O =
-          L != null
-            ? xt(h.workaroundForSegmentBufferedInsufficiently, L)
+          R != null
+            ? $t(h.workaroundForSegmentBufferedInsufficiently, R)
             : h.workaroundForSegmentBufferedInsufficiently;
         if (
           E &&
@@ -6124,7 +6150,7 @@ __d(
             return (
               ((t = e.nativeSeekRetry) == null ? void 0 : t.pending) === !0 &&
               e.representationId === B.representationId &&
-              rt(e.segment, B.segment)
+              ot(e.segment, B.segment)
             );
           }) &&
             (O = O.map(function (e) {
@@ -6132,7 +6158,7 @@ __d(
               return t != null &&
                 t.pending &&
                 e.representationId === B.representationId &&
-                rt(e.segment, B.segment)
+                ot(e.segment, B.segment)
                 ? babelHelpers.extends({}, e, {
                     nativeSeekRetry: babelHelpers.extends({}, t, {
                       pending: !1,
@@ -6161,7 +6187,7 @@ __d(
       }
       return null;
     }
-    function Xt(e, t, n, r, o) {
+    function Yt(e, t, n, r, o) {
       if (t == null) return null;
       var a = e[0],
         i = a != null ? a[2] : null,
@@ -6226,7 +6252,7 @@ __d(
         return _;
       } else return e.length > 0 ? [] : null;
     }
-    function Yt(e) {
+    function Jt(e) {
       var t = new Map();
       for (var n of e) {
         var r = o(
@@ -6236,7 +6262,7 @@ __d(
       }
       return Array.from(t.values());
     }
-    function Jt(e, t, n) {
+    function Zt(e, t, n) {
       var r = function (n, r) {
           return e.filter(function (e) {
             return e.lang === n && e.role === r;
@@ -6296,13 +6322,13 @@ __d(
       }
       return { debugFallbacksTried: o, filteredRepresentations: a };
     }
-    function Zt(e, t) {
-      var n = Jt(e, t.videoLang, t.videoRole),
+    function en(e, t) {
+      var n = Zt(e, t.videoLang, t.videoRole),
         r = n.debugFallbacksTried,
         o = n.filteredRepresentations;
-      return { debugFallbacksTried: r, representationsByVariant: Yt(o) };
+      return { debugFallbacksTried: r, representationsByVariant: Jt(o) };
     }
-    function en(e, t) {
+    function tn(e, t) {
       var n = e.some(function (e) {
           return (
             t == null ||
@@ -6321,13 +6347,13 @@ __d(
         });
       return r;
     }
-    function tn(e, t) {
-      var n = Jt(e, t.audioLang, t.audioRole),
+    function nn(e, t) {
+      var n = Zt(e, t.audioLang, t.audioRole),
         r = n.debugFallbacksTried,
         o = n.filteredRepresentations;
       return { debugFallbacksTried: r, representationsByVariant: o };
     }
-    function nn(e, t, n) {
+    function rn(e, t, n) {
       if (!(!e.config.qplEnabled || n.outcome === "no_candidates")) {
         var r = "smart_player_static_capability_filter:" + n.outcome;
         t.has(r) ||
@@ -6344,7 +6370,7 @@ __d(
             }));
       }
     }
-    function rn(e, t, n, a, i, l, s, u, c, d, m, p, _, f, g, h, y, C, b, S) {
+    function on(e, t, n, a, i, l, s, u, c, d, m, p, _, f, g, h, y, C, b, v) {
       var R,
         L = e.config.enableSmartPlayerStaticCapabilityFiltering,
         E = l,
@@ -6362,7 +6388,7 @@ __d(
           e.config.smartPlayerVideoDecodeCapabilities,
           s,
         );
-        ((k = I.representations), nn(e, n, I));
+        ((k = I.representations), rn(e, n, I));
       }
       var T =
           (R = l.find(function (e) {
@@ -6375,17 +6401,17 @@ __d(
         $ = g,
         P = h,
         N = y,
-        M = p != null ? p : K,
-        w = Zt(k, M),
+        M = p != null ? p : Q,
+        w = en(k, M),
         A = w.debugFallbacksTried,
         F = w.representationsByVariant,
-        O = v(
+        O = S(
           e,
           F.map(function (e) {
             return e.representationId;
           }),
         ),
-        B = en(F, _);
+        B = tn(F, _);
       if (
         (A.length > 0 &&
           !A.every(function (e) {
@@ -6405,10 +6431,10 @@ __d(
           ].join(":"),
           U = 1 + ((W = n.get(q)) != null ? W : 0);
         if ((n.set(q, U), U === 1)) {
-          var V = Gt(l),
-            H = Gt(k),
-            G = Gt(F),
-            z = Gt(B);
+          var V = zt(l),
+            H = zt(k),
+            G = zt(F),
+            z = zt(B);
           t(
             o("nextgendasherr").nextgendasherr(
               e,
@@ -6424,7 +6450,7 @@ __d(
               "targetVariant=" + (M === p ? "same" : JSON.stringify(M)),
               "manifestRepresentations=" + V,
               "playableRepresentations=" + (H === V ? "same" : H),
-              "blockedRepresentations=" + Vt(u),
+              "blockedRepresentations=" + Ht(u),
               "targetVariantRepresentations=" + G,
               "filteredRepresentations=" + (z === G ? "same" : z),
               "fallbacksTried=" + A.join(";"),
@@ -6432,8 +6458,8 @@ __d(
           );
         }
       }
-      var j = d != null ? d : K,
-        Q = on(p, M, j, _, m);
+      var j = d != null ? d : Q,
+        K = an(p, M, j, _, m);
       if (B.length > 0) {
         var X = null;
         if (g == null && f != null) {
@@ -6447,7 +6473,7 @@ __d(
           });
           if (Y.length > 0) {
             var J = Y[0];
-            (($ = v(e, {
+            (($ = S(e, {
               bestRepresentationId: J.representationId,
               bestRepresentationIsPrefetched: !0,
               hasMadeInitialDecision: !1,
@@ -6491,34 +6517,34 @@ __d(
             o(
               "VideoPlayerNextgendashHostAPI",
             ).diffVideoPlayerNextgendashClockstamp(a, y).unixMs > ae,
-          se = Q || x == null || X == null || (ie && le);
+          se = K || x == null || X == null || (ie && le);
         if (se) {
           var ue,
             ce = i(e, B, g),
             de = ce.bestRepresentation,
             me = !r("deepEquals")(ce.nextABRState, g);
           if (
-            (me && ($ = v(e, ce.nextABRState)),
+            (me && ($ = S(e, ce.nextABRState)),
             (re || me || e.config.enableStableAbrEvaluationCooldown) &&
               (P = e.host.clock()),
             de != null &&
               de.representationId !==
                 ((ue = x) == null ? void 0 : ue.representationId))
           ) {
-            var pe = !Q && x != null && de.bandwidth > x.bandwidth,
+            var pe = !K && x != null && de.bandwidth > x.bandwidth,
               _e = C && pe,
               fe =
                 !_e ||
-                he(
+                ye(
                   de,
-                  S,
+                  v,
                   b,
                   e.config.liveAbrTailSwitchAllowPredictiveContinuation,
                 );
             fe
               ? ((x = de),
                 re && (N = e.host.clock()),
-                Q
+                K
                   ? (D = "selected_switch")
                   : _e
                     ? (D = "abr_switch_live_tail")
@@ -6528,10 +6554,10 @@ __d(
                 : (D = "null_no_representation_from_abr");
           } else
             x != null
-              ? Q
+              ? K
                 ? (D = "selected_keep")
                 : (D = "abr_keep")
-              : Q
+              : K
                 ? (D = "selected_keep")
                 : x != null
                   ? (D = "keep_prev_no_representation_from_abr")
@@ -6553,20 +6579,20 @@ __d(
         videoABRSwitchClock: N,
       };
     }
-    function on(e, t, n, r, o) {
+    function an(e, t, n, r, o) {
       return (
         (e != null &&
           (t.videoLang !== n.videoLang || t.videoRole !== n.videoRole)) ||
         (r != null && r !== o)
       );
     }
-    function an(e, t, n) {
+    function ln(e, t, n) {
       return (
         e != null &&
         (t.audioLang !== n.audioLang || t.audioRole !== n.audioRole)
       );
     }
-    function ln(e, t, n, r, a, i, l, s, u) {
+    function sn(e, t, n, r, a, i, l, s, u) {
       var c,
         d =
           (c = r.find(function (e) {
@@ -6576,11 +6602,11 @@ __d(
             : null,
         m,
         p = d,
-        _ = u != null ? u : K,
-        f = tn(a, _),
+        _ = u != null ? u : Q,
+        f = nn(a, _),
         g = f.debugFallbacksTried,
         h = f.representationsByVariant,
-        y = v(
+        y = S(
           e,
           h.map(function (e) {
             return e.representationId;
@@ -6595,7 +6621,7 @@ __d(
         C.length === 0
       ) {
         var b,
-          S = [
+          v = [
             "audio",
             a.length,
             _.videoLang,
@@ -6603,12 +6629,12 @@ __d(
             _.audioLang,
             _.audioRole,
           ].join(":"),
-          R = 1 + ((b = n.get(S)) != null ? b : 0);
-        if ((n.set(S, R), R === 1)) {
-          var L = zt(r),
-            E = zt(a),
-            k = zt(h),
-            I = zt(C);
+          R = 1 + ((b = n.get(v)) != null ? b : 0);
+        if ((n.set(v, R), R === 1)) {
+          var L = jt(r),
+            E = jt(a),
+            k = jt(h),
+            I = jt(C);
           t(
             o("nextgendasherr").nextgendasherr(
               e,
@@ -6624,7 +6650,7 @@ __d(
               "targetVariant=" + (_ === u ? "same" : JSON.stringify(_)),
               "manifestRepresentations=" + L,
               "playableRepresentations=" + (E === L ? "same" : E),
-              "blockedRepresentations=" + Vt(i),
+              "blockedRepresentations=" + Ht(i),
               "targetVariantRepresentations=" + k,
               "filteredRepresentations=" + (I === k ? "same" : I),
               "fallbacksTried=" + g.join(";"),
@@ -6632,8 +6658,8 @@ __d(
           );
         }
       }
-      var T = s != null ? s : K,
-        D = an(u, _, T);
+      var T = s != null ? s : Q,
+        D = ln(u, _, T);
       if (C.length > 0) {
         var x,
           $ = C.slice()
@@ -6668,7 +6694,7 @@ __d(
         targetVariantRepresentationIds: y,
       };
     }
-    function sn(e, t, n, r, a, i, l, s, u, c) {
+    function un(e, t, n, r, a, i, l, s, u, c) {
       var d = u,
         m,
         p,
@@ -6678,8 +6704,8 @@ __d(
         var g,
           h,
           y,
-          C = G(e, a.mediaElementSnapshot),
-          b = rn(
+          C = z(e, a.mediaElementSnapshot),
+          b = on(
             e,
             t,
             n,
@@ -6698,7 +6724,7 @@ __d(
               ).evaluateVideoPlayerNextgendashABRForVideo(c, {
                 abrConfig: a.abrConfig,
                 bandwidthDiagnostics: e.host.networkDiagnosticsReadBandwidth(
-                  Rt(e.config),
+                  Lt(e.config),
                   e.config.bandwidthDiagnosticsFallbackDefaultEstimate,
                 ),
                 cacheQualityScoreInRepresentation:
@@ -6750,12 +6776,12 @@ __d(
             h !== d.videoABRStateClock ||
             y !== d.videoABRSwitchClock)
         ) {
-          var S, R, L, E, k, I, T, D;
+          var v, R, L, E, k, I, T, D;
           (c.push(
             d.type +
               ":" +
-              ((S = d.targetRepresentationId) != null
-                ? S
+              ((v = d.targetRepresentationId) != null
+                ? v
                 : "no_target_representation") +
               ":videoABRState:" +
               (((R = g) == null ? void 0 : R.bestRepresentationId) !==
@@ -6781,7 +6807,7 @@ __d(
             })));
         }
       } else if (d.type === "audio") {
-        var x = ln(
+        var x = sn(
           e,
           t,
           n,
@@ -6800,7 +6826,7 @@ __d(
         var $, P;
         (d.type,
           (p = "unexpected_stream_type"),
-          (f = v(
+          (f = S(
             e,
             ($ =
               (P = i.manifestRepresentations[d.type]) == null
@@ -6833,13 +6859,13 @@ __d(
               (N.map(function (e) {
                 return e.representationId;
               }).join(",") || "none"),
-            "blockedRepresentations=" + Vt(d.blockedRepresentations),
+            "blockedRepresentations=" + Ht(d.blockedRepresentations),
           )
         );
       }
       return {
         prevTargetRepresentation: m,
-        stream: un(
+        stream: cn(
           e,
           d,
           c,
@@ -6854,7 +6880,7 @@ __d(
         targetRepresentationReason: p,
       };
     }
-    function un(e, t, n, r, a, i, l, s, u) {
+    function cn(e, t, n, r, a, i, l, s, u) {
       if (a != null && a.type !== t.type)
         throw o("nextgendasherr").nextgendasherr(
           e,
@@ -6898,7 +6924,7 @@ __d(
         );
       } else return t;
     }
-    function cn(e, t, n) {
+    function dn(e, t, n) {
       for (var r = 0, a = e.length; r < a; ++r) {
         var i = e[r];
         if (
@@ -6909,20 +6935,20 @@ __d(
       }
       return !1;
     }
-    function dn(e, t) {
+    function mn(e, t) {
       return (
-        cn(e, t.mediaTimeRange, 0.05) ||
-        (t.isEndingSegment && cn(e, t.mediaTimeRange, 0.05))
+        dn(e, t.mediaTimeRange, 0.05) ||
+        (t.isEndingSegment && dn(e, t.mediaTimeRange, 0.05))
       );
     }
-    function mn(e, t, n, r) {
+    function pn(e, t, n, r) {
       return e == null || t !== e.representationId || e.mediaTail == null
         ? !1
         : r
-          ? n.mediaTimeRange[1] <= e.mediaTail.mediaTimeSec + N
+          ? n.mediaTimeRange[1] <= e.mediaTail.mediaTimeSec + M
           : n.segmentId <= e.mediaTail.segmentId;
     }
-    function pn(e, t) {
+    function _n(e, t) {
       for (
         var n = [],
           r = e.segmentTimeline,
@@ -6952,7 +6978,7 @@ __d(
         }
       return n;
     }
-    function _n(e, t) {
+    function fn(e, t) {
       var n = e.filter(function (e) {
         return e.isPredictiveSegment !== !0;
       });
@@ -6988,13 +7014,13 @@ __d(
             };
       var i = n[0].mediaTimeRange[0],
         l = t[t.length - 1].mediaTimeRange[1];
-      if (l < i - N)
+      if (l < i - M)
         return { existingStartSec: i, freshEndSec: l, type: "timeline_reset" };
       var s = n[n.length - 1],
         u = s.mediaTimeRange[1],
         c = [];
       for (var d of t)
-        d.mediaTimeRange[0] >= u - N &&
+        d.mediaTimeRange[0] >= u - M &&
           c.push(
             babelHelpers.extends({}, o(d, c.length), {
               segmentId: s.segmentId + 1 + c.length,
@@ -7002,7 +7028,7 @@ __d(
           );
       return { sidx: [].concat(n, c), type: "merged" };
     }
-    function fn(e) {
+    function gn(e) {
       var t = e.filter(function (e) {
         return e.isPredictiveSegment !== !0;
       });
@@ -7015,7 +7041,7 @@ __d(
               : babelHelpers.extends({}, e, { isEndingSegment: r });
           });
     }
-    function gn(e, t, n) {
+    function hn(e, t, n) {
       if (n <= 0 || t == null || e.length <= 1) return e;
       for (
         var r = t - n, o = 0;
@@ -7024,31 +7050,31 @@ __d(
         o++;
       return o === 0 ? e : e.slice(o);
     }
-    function hn(e) {
+    function yn(e) {
       var t = e.segmentTimeline,
         n = e.timescale;
       if (t.length === 0) return null;
       var r = t[t.length - 1];
       return (r.t + (r.r + 1) * r.d) / n;
     }
-    function yn(e, t, n, r, o) {
-      return e.mediaTimeRange[1] > o + N
+    function Cn(e, t, n, r, o) {
+      return e.mediaTimeRange[1] > o + M
         ? !1
         : e.isPredictiveSegment === !0
           ? !0
           : n &&
             t.endNumber != null &&
             r != null &&
-            e.mediaTimeRange[1] >= r - N;
+            e.mediaTimeRange[1] >= r - M;
     }
-    function Cn(e, t) {
+    function bn(e, t) {
       return e.isPredictiveSegment === !0 && e.templateNumber != null
         ? e.templateNumber + 1
         : t.endNumber != null
           ? t.endNumber + 1
           : null;
     }
-    function bn(e, t) {
+    function vn(e, t) {
       var n,
         r = t == null ? void 0 : t.endNumber;
       if (r == null || e.length === 0) return e;
@@ -7064,14 +7090,14 @@ __d(
         if (
           l < o ||
           (s != null &&
-            Math.abs(a[i].mediaTimeRange[1] - s.mediaTimeRange[0]) > S)
+            Math.abs(a[i].mediaTimeRange[1] - s.mediaTimeRange[0]) > R)
         )
           break;
         a[i] = babelHelpers.extends({}, a[i], { predictedURLNumber: l });
       }
       return a;
     }
-    function vn(e, t, n) {
+    function Sn(e, t, n) {
       if (e.isPredictiveSegment === !0) return !1;
       var r = t.find(function (e) {
         return e.requestDraft.requestID === n;
@@ -7080,7 +7106,7 @@ __d(
         ? r.isListedSegmentPredictedURLFetch === !0
         : e.predictedURLNumber != null;
     }
-    function Sn(e, t, n) {
+    function Rn(e, t, n) {
       return e.filter(function (e) {
         return (
           e.streamType !== t ||
@@ -7089,7 +7115,7 @@ __d(
         );
       });
     }
-    function Rn(e) {
+    function Ln(e) {
       if (e == null) return !1;
       switch (e.state) {
         case "waiting_retry_or_failed":
@@ -7102,7 +7128,7 @@ __d(
           return !1;
       }
     }
-    function Ln(e) {
+    function En(e) {
       return e.some(function (e) {
         return e.predictedURLNumber != null;
       })
@@ -7114,11 +7140,11 @@ __d(
           })
         : e;
     }
-    function En(e, t, n, r) {
+    function kn(e, t, n, r) {
       r === void 0 && (r = !1);
       var a = t[t.length - 1];
       if (a == null || e.endNumber == null) return t;
-      var i = Cn(a, e);
+      var i = bn(a, e);
       if (i == null) return t;
       var l = a.mediaTimeRange[1] - a.mediaTimeRange[0],
         s = e.segmentAverageDuration != null ? e.segmentAverageDuration / n : l,
@@ -7137,8 +7163,8 @@ __d(
         }),
       ]);
     }
-    function kn(e, t, n, r, a) {
-      var i = a ? In(r) : r,
+    function In(e, t, n, r, a) {
+      var i = a ? Tn(r) : r,
         l = void 0,
         s = void 0,
         u = function (t, n) {
@@ -7204,7 +7230,7 @@ __d(
         return !d;
       });
     }
-    function In(e) {
+    function Tn(e) {
       for (
         var t = e.length > 0 ? e.length - 1 : 0, n = e.length - 1;
         n > 0;
@@ -7217,29 +7243,15 @@ __d(
       }
       return t === 0 ? e : e.slice(t);
     }
-    function Tn(e, t, n, r, a, i, l, s) {
-      if (r.mediaTail == null) return r;
-      var u = r.playheadMinimumTimeSec,
-        c = r.mediaTail.mediaTimeSec;
-      if (u > c + R)
-        throw o("nextgendasherr").nextgendasherr(
-          e,
-          "VideoPlayerNextgendashPlaybackLoopIncoherentAppendChain",
-          "%s:%s - appendChain.playheadMinimumTimeSec %ss > appendChain.mediaTail.mediaTimeSec %ss",
-          t,
-          n,
-          u,
-          c,
-        );
-      if (!o("VideoPlayerNextgendashMediaUtils").isWithinRange([u, c + R], a)) {
+    function Dn(e, t, n, r, a, i, l, s) {
+      if (r.mediaTail == null) {
         if (
-          e.config.isLivePlayback &&
-          (_e(i, a, u) ||
-            (e.config.liveAppendChainForwardCoveredEscapeEnabled &&
-              fe(i, a, c)))
+          !e.config.resetAppendChainWithoutMediaTailOnSeekBack ||
+          e.config.isLivePlayback ||
+          !(a < r.playheadMinimumTimeSec)
         )
           return r;
-        var d = {
+        var u = {
           playheadMinimumTimeSec: a,
           representationId: r.representationId,
         };
@@ -7249,18 +7261,56 @@ __d(
               ":" +
               n +
               ":appendChain:" +
-              Ut(r) +
+              Vt(r) +
               "-->" +
-              Ut(d) +
-              "(playhead_outside)",
+              Vt(u) +
+              "(playhead_before_start)",
           ),
-          d
+          u
         );
       }
-      if (Math.abs(c - u) > R) {
-        var m = [u, Math.max(a, c - R)];
-        if (i === void 0 || !cn(i, m, 0)) {
-          var p = {
+      var c = r.playheadMinimumTimeSec,
+        d = r.mediaTail.mediaTimeSec;
+      if (c > d + L)
+        throw o("nextgendasherr").nextgendasherr(
+          e,
+          "VideoPlayerNextgendashPlaybackLoopIncoherentAppendChain",
+          "%s:%s - appendChain.playheadMinimumTimeSec %ss > appendChain.mediaTail.mediaTimeSec %ss",
+          t,
+          n,
+          c,
+          d,
+        );
+      if (!o("VideoPlayerNextgendashMediaUtils").isWithinRange([c, d + L], a)) {
+        if (
+          e.config.isLivePlayback &&
+          (fe(i, a, c) ||
+            (e.config.liveAppendChainForwardCoveredEscapeEnabled &&
+              ge(i, a, d)))
+        )
+          return r;
+        var m = {
+          playheadMinimumTimeSec: a,
+          representationId: r.representationId,
+        };
+        return (
+          s.push(
+            t +
+              ":" +
+              n +
+              ":appendChain:" +
+              Vt(r) +
+              "-->" +
+              Vt(m) +
+              "(playhead_outside)",
+          ),
+          m
+        );
+      }
+      if (Math.abs(d - c) > L) {
+        var p = [c, Math.max(a, d - L)];
+        if (i === void 0 || !dn(i, p, 0)) {
+          var _ = {
             playheadMinimumTimeSec: a,
             representationId: r.representationId,
           };
@@ -7270,12 +7320,12 @@ __d(
                 ":" +
                 n +
                 ":appendChain:" +
-                Ut(r) +
+                Vt(r) +
                 "-->" +
-                Ut(p) +
+                Vt(_) +
                 "(GapFoundIn" +
                 o("VideoPlayerNextgendashMediaUtils").debugStringifyTimeRange(
-                  m,
+                  p,
                 ) +
                 ":ActualBuffered" +
                 (i != null
@@ -7284,16 +7334,16 @@ __d(
                     ).debugStringifyTimeRanges(i)
                   : "Unavailable") +
                 ":MSEstate=" +
-                Kt(e.host.mediaSourceCollectSnapshot(e, l)) +
+                Qt(e.host.mediaSourceCollectSnapshot(e, l)) +
                 ")",
             ),
-            p
+            _
           );
         }
       }
       return r;
     }
-    function Dn(e, t, n) {
+    function xn(e, t, n) {
       for (
         var r = null,
           o = null,
@@ -7334,7 +7384,7 @@ __d(
             startChunkIndex: r,
           };
     }
-    function xn(e, t) {
+    function $n(e, t) {
       var n = t.startChunkByteOffset,
         r = t.startChunkIndex,
         o = t.copyTotalBytesCount,
@@ -7367,7 +7417,7 @@ __d(
         }
       return l;
     }
-    function $n(e, t, n, r, a) {
+    function Pn(e, t, n, r, a) {
       var i,
         l,
         s,
@@ -7387,8 +7437,8 @@ __d(
         d = null;
       if (u.length > 0 && c.length === 0) {
         var m,
-          p = Ht(u),
-          _ = Ht(c),
+          p = Gt(u),
+          _ = Gt(c),
           f = [
             "VideoPlayerNextgendashPlaybackLoopBlockedAllRepresentations[" +
               n.type +
@@ -7400,7 +7450,7 @@ __d(
               : "no_target_representation",
             "manifestRepresentations=" + p,
             "playableRepresentations=" + (_ === p ? "same" : _),
-            "blockedRepresentations=" + Vt(n.blockedRepresentations),
+            "blockedRepresentations=" + Ht(n.blockedRepresentations),
           ];
         d =
           a != null
@@ -7466,7 +7516,7 @@ __d(
         streamFatalError: d != null ? d : n.streamFatalError,
       });
     }
-    function Pn(e, t, n, r, a, i, l) {
+    function Nn(e, t, n, r, a, i, l) {
       var s,
         u,
         c = r.blockedRepresentations[i];
@@ -7484,7 +7534,7 @@ __d(
                   : "%s:%s - %s",
                 r.type,
                 i,
-                "blockedRepresentations=" + Vt(r.blockedRepresentations),
+                "blockedRepresentations=" + Ht(r.blockedRepresentations),
               )
             : l,
         ),
@@ -7499,7 +7549,7 @@ __d(
             ":" +
             l.name,
         ),
-        $n(
+        Pn(
           e,
           n,
           babelHelpers.extends({}, r, {
@@ -7518,7 +7568,7 @@ __d(
         )
       );
     }
-    function Nn(e, t, n, r, a, i, l) {
+    function Mn(e, t, n, r, a, i, l) {
       var s = n.appendState,
         u = s.pendingRemoveOperations,
         c = u[0],
@@ -7599,7 +7649,7 @@ __d(
         );
         var C = void 0;
         try {
-          var b = Qt(
+          var b = Xt(
             e,
             t,
             {
@@ -7618,7 +7668,7 @@ __d(
             e.host.clock(),
             l,
             function () {
-              return jt(e, d);
+              return Kt(e, d);
             },
           );
           (b != null && (y = babelHelpers.extends({}, y, b)),
@@ -7639,7 +7689,7 @@ __d(
               "VideoPlayerNextgendashPlaybackLoopSourceBufferRemoveException/HostAPISourceBufferRemoveNoopNothingBuffered")
           ) {
             C = void 0;
-            var v = Qt(
+            var v = Xt(
               e,
               t,
               {
@@ -7658,14 +7708,14 @@ __d(
               e.host.clock(),
               l,
               function () {
-                return jt(e, d);
+                return Kt(e, d);
               },
             );
             v != null && (y = babelHelpers.extends({}, y, v));
           }
         }
         if (C != null) {
-          var S = Qt(
+          var S = Xt(
             e,
             t,
             {
@@ -7685,7 +7735,7 @@ __d(
             e.host.clock(),
             l,
             function () {
-              return jt(e, d);
+              return Kt(e, d);
             },
           );
           S != null && (y = babelHelpers.extends({}, y, S));
@@ -7694,7 +7744,7 @@ __d(
       }
       return null;
     }
-    function Mn(e, t, n, r, a, i, l, s) {
+    function wn(e, t, n, r, a, i, l, s) {
       var u = n.appendState,
         c = u.pendingRemoveOperations,
         d = u.pendingAppendOperations,
@@ -7754,11 +7804,11 @@ __d(
               ":" +
               _ +
               ":pendingAppendOperations:currSourceBufferOperation:" +
-              Wt(m.appendInfo),
+              qt(m.appendInfo),
           ),
           y.appendInfoType === "data" && y.dataByteRangeLength === 0)
         ) {
-          var v = Qt(
+          var v = Xt(
             e,
             t,
             {
@@ -7777,14 +7827,14 @@ __d(
             e.host.clock(),
             i,
             function () {
-              return jt(e, p);
+              return Kt(e, p);
             },
           );
           v != null && (b = babelHelpers.extends({}, b, v));
         } else {
           var S;
           try {
-            var R = Qt(
+            var R = Xt(
               e,
               t,
               {
@@ -7803,7 +7853,7 @@ __d(
               e.host.clock(),
               i,
               function () {
-                return jt(e, p);
+                return Kt(e, p);
               },
             );
             (R != null && (b = babelHelpers.extends({}, b, R)),
@@ -7813,7 +7863,7 @@ __d(
                     ":" +
                     _ +
                     ":abort:MSEbefore=" +
-                    Kt(e.host.mediaSourceCollectSnapshot(e, l)),
+                    Qt(e.host.mediaSourceCollectSnapshot(e, l)),
                 ),
                 e.host.sourceBufferAbort(e, l, p.sourceBuffer, {
                   mimeCodecsParsed: y.mimeCodecsParsed,
@@ -7839,7 +7889,7 @@ __d(
                     "VideoPlayerNextgendashMediaUtils",
                   ).debugStringifyMimeCodecs(y.mimeCodecsParsed) +
                   ":MSEbefore=" +
-                  Kt(e.host.mediaSourceCollectSnapshot(e, l)),
+                  Qt(e.host.mediaSourceCollectSnapshot(e, l)),
               ),
               e.host.sourceBufferChangeType(e, p.sourceBuffer, {
                 mimeCodecsParsed: y.mimeCodecsParsed,
@@ -7857,7 +7907,7 @@ __d(
                   ":" +
                   _ +
                   ":append:MSEbefore=" +
-                  Kt(e.host.mediaSourceCollectSnapshot(e, l)),
+                  Qt(e.host.mediaSourceCollectSnapshot(e, l)),
               ));
             var D = babelHelpers.extends(
                 {
@@ -7904,9 +7954,9 @@ __d(
             var P =
               e.config.enableQuotaExceededRecovery &&
               a instanceof Error &&
-              (a.name === A ||
+              (a.name === F ||
                 (e.config.enableQuotaExceededRecoveryForCompositeErrors &&
-                  F.test(a.name)));
+                  O.test(a.name)));
             if (P) {
               t(
                 o("nextgendasherr").nextgendasherrFromCause(
@@ -7963,7 +8013,7 @@ __d(
             );
           }
           if (S != null) {
-            var O = Qt(
+            var A = Xt(
               e,
               t,
               {
@@ -7983,10 +8033,10 @@ __d(
               e.host.clock(),
               i,
               function () {
-                return jt(e, p);
+                return Kt(e, p);
               },
             );
-            O != null && (b = babelHelpers.extends({}, b, O));
+            A != null && (b = babelHelpers.extends({}, b, A));
           }
         }
         return b;
@@ -7994,89 +8044,92 @@ __d(
       return null;
     }
     ((l.internal_shouldWaitForTrackReuseCompleteSegment = b),
-      (l.internal_getMediaErrorRecoveryAttemptsCap = V),
-      (l.internal_predictPlayhead = H),
-      (l.internal_getPlayheadTimeSec = G),
-      (l.originalMediaVariant = K),
-      (l.internal_shouldResetLiveRecoveryAttempts = Y),
-      (l.internal_isSourceBufferOperationTimedOut = J),
-      (l.VideoPlayerNextgendashPlaybackLoopSM = te),
-      (l.internal_substituteParamsInSegmentURLTemplate = ne),
-      (l.internal_makeSegmentTemplateRelativeURL = re),
-      (l.internal_prioritizeFetchDemands = oe),
-      (l.internal_evictFetchDemandsByFetchState = ie),
-      (l.internal_isInitURLRefreshedSeparately = ue),
-      (l.internal_isRequestInfoArgsExpiredOrSoonExpiring = ce),
-      (l.internal_getNoMediaElementBufferAheadTargetSec = me),
-      (l.internal_getLiveABRTailSwitchAnchorTimeSec = pe),
-      (l.internal_isLiveAppendChainAheadOfPlayheadCoveredByBuffer = _e),
-      (l.internal_isPlayheadCoveredByBufferAheadOfAppendChainTail = fe),
-      (l.internal_canLiveABRTailSwitchAppendAtBufferedTail = he),
-      (l.internal_computeABRVolatility = Ce),
-      (l.internal_computeNetworkVolatility = be),
-      (l.internal_updateBandwidthVolatilitySamples = ve),
-      (l.internal_computeBandwidthTrend = Se),
-      (l.internal_evaluateSidxPrefetchTarget = Re),
-      (l.internal_startFetchRequestsForFetchDemands = Le),
-      (l.internal_fulfillFetchDemands = Ee),
-      (l.internal_clampObserveAndActDelayMs = Te),
-      (l.internal_coalesceAdjacentDebugLogLines = Pe),
-      (l.internal_getEndOfStreamCheckpointSec = Me),
-      (l.internal_groupSegmentsToFetch = Qe),
-      (l.internal_makeSegmentFetchKeyIdPart = nt),
-      (l.internal_isSameSegmentIdentity = rt),
-      (l.internal_classifyLiveRetryableFetchError = at),
-      (l.internal_shouldRetryLiveSegmentAfterFetchFailure = it),
-      (l.internal_getLiveRepresentationsToUnblockAfterOutage = lt),
-      (l.internal_withLiveOutageFailedRepresentation = st),
-      (l.internal_isLiveOutageStreamWide = ut),
-      (l.internal_isEmptyCompletePredictiveSegmentFetch = dt),
-      (l.internal_getConfirmedSidxLiveEdgeTimeSec = mt),
-      (l.internal_getLiveSeekableRangeEndSec = pt),
-      (l.internal_getStreamDrainedConfirmedTailEndSec = _t),
-      (l.internal_updateLiveEndedByStallState = ft),
-      (l.internal_isLiveUpswitchHeldAfterSlowFetch = bt),
-      (l.internal_findSlowLiveSegmentFetch = vt),
-      (l.internal_selectLiveSlowFetchDownswitchRepresentation = St),
-      (l.internal_isABRBandwidthDiagnosticsFallbackEnabled = Rt),
-      (l.internal_getBufferedAheadSecForPlayhead = Lt),
-      (l.internal_getBackBufferRemoveEndSec = Et),
-      (l.internal_isLiveEdgeRefetchSuspended = kt),
-      (l.internal_shouldRefetchAtLiveEdge = It),
-      (l.internal_computeSeekPrerollAudioAnchorSec = Tt),
-      (l.internal_computePairedRefetchAnchorSec = Dt),
-      (l.internal_addBoundedWorkaroundForSegmentBufferedInsufficiently = xt),
-      (l.makeSegmentFetchDataKey = $t),
-      (l.internal_makeGroupOfSegmentsFetchDemand = Nt),
-      (l.findDataForDataKey = Mt),
-      (l.debugPrepareFetchDemands = Ft),
-      (l.internal_handleSourceBufferEvent = Qt),
-      (l.internal_updateSourceBufferRangesAnnotated = Xt),
-      (l.internal_filterVideoRepresentationsByVariant = Zt),
-      (l.internal_filterAudioRepresentationsByVariant = tn),
-      (l.internal_selectTargetVideoRepresentation = rn),
-      (l.internal_selectTargetAudioRepresentation = ln),
-      (l.internal_checkRangeBufferedWithoutGap = cn),
-      (l.internal_isSegmentBeforeAppendAnchor = mn),
-      (l.internal_makeSidxFromSegmentTemplate = pn),
-      (l.internal_mergeLiveSidx = _n),
-      (l.internal_finalizeLiveSidxAtStaticFlip = fn),
-      (l.internal_trimSidxToLiveLookbackBuffer = gn),
-      (l.internal_getSegmentTemplateLiveEdgeMediaTimeSec = hn),
-      (l.internal_canExtendPredictiveChainFromTail = yn),
-      (l.internal_getNextPredictiveTemplateNumber = Cn),
-      (l.internal_addPredictedURLNumbersToSidx = bn),
-      (l.internal_isListedSegmentFetchedThroughPredictedURL = vn),
-      (l.internal_keepFetchDemandsAfterListedSegmentFallback = Sn),
-      (l.internal_isFetchRetryingAfterFailedAttempt = Rn),
-      (l.internal_removePredictedURLNumbersFromSidx = Ln),
-      (l.internal_addPredictiveSegmentsToSidx = En),
-      (l.internal_validateAndNormalizeSidx = kn),
-      (l.internal_selectDataChunksToAppend = Dn),
-      (l.internal_combineDataChunksIntoContiguousBuffer = xn),
-      (l.internal_blockRepresentationInStream = Pn),
-      (l.internal_startPendingRemoveOperation = Nn),
-      (l.internal_startPendingAppendOperation = Mn));
+      (l.internal_canProcessStreamsWhileRecovering = v),
+      (l.internal_getMediaErrorRecoveryAttemptsCap = H),
+      (l.internal_predictPlayhead = G),
+      (l.internal_getPlayheadTimeSec = z),
+      (l.originalMediaVariant = Q),
+      (l.internal_shouldResetLiveRecoveryAttempts = J),
+      (l.internal_isSourceBufferOperationTimedOut = Z),
+      (l.VideoPlayerNextgendashPlaybackLoopSM = ne),
+      (l.internal_substituteParamsInSegmentURLTemplate = re),
+      (l.internal_makeSegmentTemplateRelativeURL = oe),
+      (l.internal_prioritizeFetchDemands = ae),
+      (l.internal_evictFetchDemandsByFetchState = le),
+      (l.internal_isInitURLRefreshedSeparately = ce),
+      (l.internal_isRequestInfoArgsExpiredOrSoonExpiring = de),
+      (l.internal_getNoMediaElementBufferAheadTargetSec = pe),
+      (l.internal_getLiveABRTailSwitchAnchorTimeSec = _e),
+      (l.internal_isLiveAppendChainAheadOfPlayheadCoveredByBuffer = fe),
+      (l.internal_isPlayheadCoveredByBufferAheadOfAppendChainTail = ge),
+      (l.internal_canLiveABRTailSwitchAppendAtBufferedTail = ye),
+      (l.internal_computeABRVolatility = be),
+      (l.internal_computeNetworkVolatility = ve),
+      (l.internal_updateBandwidthVolatilitySamples = Se),
+      (l.internal_computeBandwidthTrend = Re),
+      (l.internal_evaluateSidxPrefetchTarget = Le),
+      (l.internal_startFetchRequestsForFetchDemands = Ee),
+      (l.internal_fulfillFetchDemands = ke),
+      (l.internal_clampObserveAndActDelayMs = De),
+      (l.internal_coalesceAdjacentDebugLogLines = Ne),
+      (l.internal_getEndOfStreamCheckpointSec = we),
+      (l.internal_groupSegmentsToFetch = Xe),
+      (l.internal_makeSegmentFetchKeyIdPart = rt),
+      (l.internal_isSameSegmentIdentity = ot),
+      (l.internal_classifyLiveRetryableFetchError = it),
+      (l.internal_shouldRetryLiveSegmentAfterFetchFailure = lt),
+      (l.internal_getLiveRepresentationsToUnblockAfterOutage = st),
+      (l.internal_withLiveOutageFailedRepresentation = ut),
+      (l.internal_isLiveOutageStreamWide = ct),
+      (l.internal_isEmptyCompletePredictiveSegmentFetch = mt),
+      (l.internal_getConfirmedSidxLiveEdgeTimeSec = pt),
+      (l.internal_getLiveSeekableRangeEndSec = _t),
+      (l.internal_getStreamDrainedConfirmedTailEndSec = ft),
+      (l.internal_updateLiveEndedByStallState = gt),
+      (l.internal_isLiveUpswitchHeldAfterSlowFetch = vt),
+      (l.internal_findSlowLiveSegmentFetch = St),
+      (l.internal_selectLiveSlowFetchDownswitchRepresentation = Rt),
+      (l.internal_isABRBandwidthDiagnosticsFallbackEnabled = Lt),
+      (l.internal_getBufferedAheadSecForPlayhead = Et),
+      (l.internal_getBackBufferRemoveEndSec = kt),
+      (l.internal_isLiveEdgeRefetchSuspended = It),
+      (l.internal_shouldRefetchAtLiveEdge = Tt),
+      (l.internal_computeSeekPrerollAudioAnchorSec = Dt),
+      (l.internal_computePairedRefetchAnchorSec = xt),
+      (l.internal_addBoundedWorkaroundForSegmentBufferedInsufficiently = $t),
+      (l.makeSegmentFetchDataKey = Pt),
+      (l.internal_makeGroupOfSegmentsFetchDemand = Mt),
+      (l.findDataForDataKey = wt),
+      (l.debugPrepareFetchDemands = Ot),
+      (l.internal_handleSourceBufferEvent = Xt),
+      (l.internal_updateSourceBufferRangesAnnotated = Yt),
+      (l.internal_filterVideoRepresentationsByVariant = en),
+      (l.internal_filterAudioRepresentationsByVariant = nn),
+      (l.internal_selectTargetVideoRepresentation = on),
+      (l.internal_selectTargetAudioRepresentation = sn),
+      (l.internal_checkRangeBufferedWithoutGap = dn),
+      (l.internal_isSegmentBeforeAppendAnchor = pn),
+      (l.internal_makeSidxFromSegmentTemplate = _n),
+      (l.internal_mergeLiveSidx = fn),
+      (l.internal_finalizeLiveSidxAtStaticFlip = gn),
+      (l.internal_trimSidxToLiveLookbackBuffer = hn),
+      (l.internal_getSegmentTemplateLiveEdgeMediaTimeSec = yn),
+      (l.internal_canExtendPredictiveChainFromTail = Cn),
+      (l.internal_getNextPredictiveTemplateNumber = bn),
+      (l.internal_addPredictedURLNumbersToSidx = vn),
+      (l.internal_isListedSegmentFetchedThroughPredictedURL = Sn),
+      (l.internal_keepFetchDemandsAfterListedSegmentFallback = Rn),
+      (l.internal_isFetchRetryingAfterFailedAttempt = Ln),
+      (l.internal_removePredictedURLNumbersFromSidx = En),
+      (l.internal_addPredictiveSegmentsToSidx = kn),
+      (l.internal_validateAndNormalizeSidx = In),
+      (l.internal_updateAppendChainIfNeededBasedOnPlayheadAndBufferedRanges =
+        Dn),
+      (l.internal_selectDataChunksToAppend = xn),
+      (l.internal_combineDataChunksIntoContiguousBuffer = $n),
+      (l.internal_blockRepresentationInStream = Nn),
+      (l.internal_startPendingRemoveOperation = Mn),
+      (l.internal_startPendingAppendOperation = wn));
   },
   98,
 );

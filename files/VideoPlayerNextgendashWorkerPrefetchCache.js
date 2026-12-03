@@ -441,6 +441,7 @@ __d(
           r.searchParams.delete("_nc_gid"),
           r.searchParams.delete("oh"),
           r.searchParams.delete("efg"),
+          r.searchParams.delete("_nc_enc"),
           t && r.searchParams.delete("_nc_sid"),
           r.toString()
         );

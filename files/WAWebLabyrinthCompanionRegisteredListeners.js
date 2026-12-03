@@ -1,1 +1,30 @@
-__d("WAWebLabyrinthCompanionRegisteredListeners",["WALogger","getErrorSafe"],function(t,n,r,o,a,i,l){var e,s=new Set;function u(e){return s.add(e),function(){s.delete(e)}}function c(){for(var t of s)try{t()}catch(t){o("WALogger").ERROR(e||(e=babelHelpers.taggedTemplateLiteralLoose(["[labyrinth] companion registered listener threw"]))).catching(r("getErrorSafe")(t)).sendLogs("labyrinth-companion-registered-listener-threw")}}l.addLabyrinthCompanionRegisteredListener=u,l.notifyLabyrinthCompanionRegistered=c},98);
+__d(
+  "WAWebLabyrinthCompanionRegisteredListeners",
+  ["WAWebLabyrinthFailureLogger"],
+  function (t, n, r, o, a, i, l) {
+    var e = new Set();
+    function s(t) {
+      return (
+        e.add(t),
+        function () {
+          e.delete(t);
+        }
+      );
+    }
+    function u() {
+      for (var t of e)
+        try {
+          t();
+        } catch (e) {
+          o("WAWebLabyrinthFailureLogger")
+            .labyrinthFailureLogger(e)
+            .mustfix(
+              "[labyrinth-companion-onboarding] companion registered listener threw",
+            );
+        }
+    }
+    ((l.addLabyrinthCompanionRegisteredListener = s),
+      (l.notifyLabyrinthCompanionRegistered = u));
+  },
+  98,
+);

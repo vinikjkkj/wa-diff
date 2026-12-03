@@ -32,7 +32,7 @@ __d(
       p = !1,
       _ = { loadedBytes: 0, totalBytes: 0 };
     function f(t) {
-      return r("ZeroRewrites").rewriteURI(new (e || (e = r("URI")))(t));
+      return o("ZeroRewrites").rewriteURI(new (e || (e = r("URI")))(t));
     }
     var g = (function () {
       function t(e) {
@@ -44,7 +44,7 @@ __d(
           (this.$6 = {}),
           this.setResponseType(null),
           this.setTransportBuilder(
-            r("ZeroRewrites").getTransportBuilderForURI(this.getURI()),
+            o("ZeroRewrites").getTransportBuilderForURI(this.getURI()),
           ),
           this.setDataSerializer(r("xhrSimpleDataSerializer")),
           (this.$12 = o("ResourceTimingsStore").getUID(
@@ -129,7 +129,7 @@ __d(
         }),
         (a.setTransportBuilder = function (t) {
           return (
-            !this.$18 || !r("ZeroRewrites").isRewritten(this.$20)
+            !this.$18 || !o("ZeroRewrites").isRewritten(this.$20)
               ? (this.$18 = t)
               : r("FBLogger")("iorg-FOS")
                   .blameToPreviousFile()
@@ -249,11 +249,13 @@ __d(
               }, a)),
             this.$21 != null && (l.withCredentials = this.$21),
             l.open(this.$7, c.toString(), !0));
-          var b = !1;
+          var b = !1,
+            v = !1;
           if (this.$6)
-            for (var v in this.$6)
-              (v.toLowerCase() === "content-type" && (b = !0),
-                l.setRequestHeader(v, this.$6[v]));
+            for (var S in this.$6)
+              (S.toLowerCase() === "content-type" && (b = !0),
+                S.toLowerCase() === "x-asbd-id" && (v = !0),
+                l.setRequestHeader(S, this.$6[S]));
           this.$7 == "POST" &&
             !this.$11 &&
             !b &&
@@ -261,9 +263,10 @@ __d(
               "Content-Type",
               "application/x-www-form-urlencoded",
             );
-          var S = r("getAsyncHeaders")(c);
-          (Object.keys(S).forEach(function (e) {
-            l.setRequestHeader(e, S[e]);
+          var R = r("getAsyncHeaders")(c);
+          (Object.keys(R).forEach(function (e) {
+            (v && e.toLowerCase() === "x-asbd-id") ||
+              l.setRequestHeader(e, R[e]);
           }),
             this.$14 === "arraybuffer" &&
               ("responseType" in l

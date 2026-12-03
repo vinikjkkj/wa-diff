@@ -1,10 +1,10 @@
 __d(
   "VideoPlayerNextgendashQPL",
-  ["emptyFunction", "nextgendasherr", "performance"],
+  ["emptyFunction", "nextgendasherr"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e, s;
-    function u(e) {
+    var e;
+    function s(e) {
       return e == null
         ? {}
         : {
@@ -17,7 +17,7 @@ __d(
             string_array: { errorMessageParams: e.messageParams },
           };
     }
-    var c = [
+    var u = [
       "bool",
       "bool_array",
       "double",
@@ -27,10 +27,10 @@ __d(
       "string",
       "string_array",
     ];
-    function d(e, t) {
+    function c(e, t) {
       return e == null ? t : t == null ? e : babelHelpers.extends({}, e, t);
     }
-    function m() {
+    function d() {
       for (var e = arguments.length, t = new Array(e), n = 0; n < e; n++)
         t[n] = arguments[n];
       var r = t.filter(Boolean);
@@ -38,46 +38,46 @@ __d(
         for (var o = {}, a = 0; a < r.length; ++a) {
           var i = r[a];
           if (i != null)
-            for (var l = 0; l < c.length; ++l) {
-              var s = c[l];
+            for (var l = 0; l < u.length; ++l) {
+              var s = u[l];
               e: {
                 if (s === "bool") {
-                  var u = d(o.bool, i.bool);
-                  u != null && (o.bool = u);
+                  var d = c(o.bool, i.bool);
+                  d != null && (o.bool = d);
                   break e;
                 }
                 if (s === "bool_array") {
-                  var m = d(o.bool_array, i.bool_array);
+                  var m = c(o.bool_array, i.bool_array);
                   m != null && (o.bool_array = m);
                   break e;
                 }
                 if (s === "double") {
-                  var p = d(o.double, i.double);
+                  var p = c(o.double, i.double);
                   p != null && (o.double = p);
                   break e;
                 }
                 if (s === "double_array") {
-                  var _ = d(o.double_array, i.double_array);
+                  var _ = c(o.double_array, i.double_array);
                   _ != null && (o.double_array = _);
                   break e;
                 }
                 if (s === "int") {
-                  var f = d(o.int, i.int);
+                  var f = c(o.int, i.int);
                   f != null && (o.int = f);
                   break e;
                 }
                 if (s === "int_array") {
-                  var g = d(o.int_array, i.int_array);
+                  var g = c(o.int_array, i.int_array);
                   g != null && (o.int_array = g);
                   break e;
                 }
                 if (s === "string") {
-                  var h = d(o.string, i.string);
+                  var h = c(o.string, i.string);
                   h != null && (o.string = h);
                   break e;
                 }
                 if (s === "string_array") {
-                  var y = d(o.string_array, i.string_array);
+                  var y = c(o.string_array, i.string_array);
                   y != null && (o.string_array = y);
                   break e;
                 }
@@ -91,15 +91,15 @@ __d(
         return o;
       }
     }
-    var p = 0;
-    function _(e, t) {
+    var m = 0;
+    function p(e, t) {
       return e + "." + (t != null ? t : "");
     }
-    function f(e) {
+    function _(e) {
       var t = e.loggingState.metadata.nextgendashInstanceIndex;
       t == null &&
-        (++p,
-        (t = Number.MAX_SAFE_INTEGER - p),
+        (++m,
+        (t = Number.MAX_SAFE_INTEGER - m),
         e.logging.log(e, {
           error: o("nextgendasherr").nextgendasherr(
             e,
@@ -109,216 +109,193 @@ __d(
           ),
           type: "generic_error_as_warning",
         }));
-      var n = y(e, "START_PLAYING", t);
+      var n = h(e, "START_PLAYING", t);
       return n;
     }
-    var g = new Map(),
-      h = {
-        endWithAbort: (s = r("emptyFunction")),
-        endWithError: s,
-        endWithSuccess: s,
-        point: s,
-        start: s,
-        subspan: s.thatReturns(s),
+    var f = new Map(),
+      g = {
+        endWithAbort: (e = r("emptyFunction")),
+        endWithError: e,
+        endWithSuccess: e,
+        point: e,
+        start: e,
+        subspan: e.thatReturns(e),
       };
-    function y(t, n, a) {
-      var i,
-        l = _(n, a),
-        s = g.get(l);
-      if (s != null) return s;
-      var c = !1,
-        d = !1,
-        p = new Map(),
-        f = new Set(),
-        y =
-          "nextgendash:" +
-          ((i = t.loggingState.metadata.playerInstanceKey) != null ? i : a),
-        C = y + ":start",
-        v = y + ":end";
-      function S(e) {
-        return e != null ? e : b(t);
+    function h(e, t, n) {
+      var a = p(t, n),
+        i = f.get(a);
+      if (i != null) return i;
+      var l = !1,
+        u = !1,
+        c = new Map(),
+        m = new Set();
+      function _(t) {
+        return t != null ? t : C(e);
       }
-      function R(o) {
-        if (!(c || d)) {
-          ((c = !0),
-            t.logging.log(t, {
+      function h(r) {
+        l ||
+          u ||
+          ((l = !0),
+          e.logging.log(e, {
+            qplCall: {
+              event: t,
+              instanceKey: n,
+              method: "markerStart",
+              timestamp: _(r),
+            },
+            type: "qpl_call",
+          }),
+          e.config.isInWorkerType == null &&
+            e.logging.log(e, {
               qplCall: {
-                event: n,
-                instanceKey: a,
-                method: "markerStart",
-                timestamp: S(o),
+                annotations: {
+                  int: {
+                    clientRev: e.loggingState.metadata.clientRev,
+                    cometEnv: e.loggingState.metadata.cometEnv,
+                    dev: void 0,
+                    nextgendashInstanceIndex:
+                      e.loggingState.metadata.nextgendashInstanceIndex,
+                  },
+                  string: {
+                    playerInstanceKey:
+                      e.loggingState.metadata.playerInstanceKey,
+                    playerSubOrigin: e.loggingState.metadata.playerSubOrigin,
+                    videoFBID: e.loggingState.metadata.videoFBID,
+                  },
+                },
+                event: t,
+                instanceKey: n,
+                method: "markerAnnotate",
               },
               type: "qpl_call",
-            }),
-            t.config.isInWorkerType == null &&
-              t.logging.log(t, {
-                qplCall: {
-                  annotations: {
-                    int: {
-                      clientRev: t.loggingState.metadata.clientRev,
-                      cometEnv: t.loggingState.metadata.cometEnv,
-                      dev: void 0,
-                      nextgendashInstanceIndex:
-                        t.loggingState.metadata.nextgendashInstanceIndex,
-                    },
-                    string: {
-                      playerInstanceKey:
-                        t.loggingState.metadata.playerInstanceKey,
-                      playerSubOrigin: t.loggingState.metadata.playerSubOrigin,
-                      videoFBID: t.loggingState.metadata.videoFBID,
-                    },
-                  },
-                  event: n,
-                  instanceKey: a,
-                  method: "markerAnnotate",
-                },
-                type: "qpl_call",
-              }));
-          try {
-            (e || (e = r("performance"))).mark(C);
-          } catch (e) {}
-        }
+            }));
       }
-      function L(e) {
-        t.config.isInWorkerType == null ? R(e) : d || (c = !0);
+      function y(t) {
+        e.config.isInWorkerType == null ? h(t) : u || (l = !0);
       }
-      function E() {
-        return t.config.qplMarkersEnded.includes(l) ? (k(), !0) : !1;
+      function b() {
+        return e.config.qplMarkersEnded.includes(a) ? (v(), !0) : !1;
       }
-      function k() {
-        ((d = !0), p.clear(), f.clear(), g.set(l, h));
+      function v() {
+        ((u = !0), c.clear(), m.clear(), f.set(a, g));
       }
-      var I = /(_(?:(?:start)|(?:begin)|(?:finish)|(?:end)|(?:success)))$/;
-      function T(e, t) {
+      var S = /(_(?:(?:start)|(?:begin)|(?:finish)|(?:end)|(?:success)))$/;
+      function R(e, t) {
         var n = e + ":" + t,
           r = t,
-          o = p.get(n);
+          o = c.get(n);
         if (o != null) {
-          ((I.lastIndex = 0),
-            (r = r.replace(I, "_" + o + "$1")),
+          ((S.lastIndex = 0),
+            (r = r.replace(S, "_" + o + "$1")),
             r === t && (r = t + "_" + o));
           var a = 5;
           (o > a && (r = t + "_" + a + "_more"), (o += 1));
         } else o = 1;
-        return (p.set(n, o), r);
+        return (c.set(n, o), r);
       }
-      function D(o, i, l) {
-        if (!(d || E())) {
-          (Array.from(f)
+      function L(r, o, a) {
+        u ||
+          b() ||
+          (Array.from(m)
             .reverse()
             .forEach(function (e) {
               e({ bool: { markerEnd: !0 } });
             }),
-            i != null &&
-              t.logging.log(t, {
-                qplCall: {
-                  annotations: i,
-                  event: n,
-                  instanceKey: a,
-                  method: "markerAnnotate",
-                },
-                type: "qpl_call",
-              }),
-            t.logging.log(t, {
+          o != null &&
+            e.logging.log(e, {
               qplCall: {
-                action: o != null ? o : "END",
-                event: n,
-                instanceKey: a,
-                method: "markerEnd",
-                timestamp: S(l),
+                annotations: o,
+                event: t,
+                instanceKey: n,
+                method: "markerAnnotate",
               },
               type: "qpl_call",
-            }));
-          try {
-            ((e || (e = r("performance"))).mark(v), e.measure(y, C, v));
-          } catch (e) {}
-          k();
-        }
+            }),
+          e.logging.log(e, {
+            qplCall: {
+              action: r != null ? r : "END",
+              event: t,
+              instanceKey: n,
+              method: "markerEnd",
+              timestamp: _(a),
+            },
+            type: "qpl_call",
+          }),
+          v());
       }
-      function x(e, t) {
-        D("SUCCESS", e, t);
+      function E(e, t) {
+        L("SUCCESS", e, t);
       }
-      function $(e, t) {
-        D("ABORTED", e, t);
+      function k(e, t) {
+        L("ABORTED", e, t);
       }
-      function P(e, t, n) {
-        D("FAIL", m(u(e), t), n);
+      function I(e, t, n) {
+        L("FAIL", d(s(e), t), n);
       }
-      function N(o, i, l) {
-        t.logging.log(t, {
+      function T(r, o, a) {
+        e.logging.log(e, {
           qplCall: {
-            annotations: i,
-            event: n,
-            instanceKey: a,
+            annotations: o,
+            event: t,
+            instanceKey: n,
             method: "markerPoint",
-            point: o,
-            timestamp: S(l),
+            point: r,
+            timestamp: _(a),
           },
           type: "qpl_call",
         });
-        try {
-          (e || (e = r("performance"))).mark(y + ":" + o);
-        } catch (e) {}
       }
-      function M(e, n, r) {
+      function D(t, n, r) {
         var a;
-        if (!(d || E())) {
-          I.lastIndex = 0;
-          var i = (a = I.exec(e)) != null ? a : [],
+        if (!(u || b())) {
+          S.lastIndex = 0;
+          var i = (a = S.exec(t)) != null ? a : [],
             l = i[1];
           if (l != null)
             throw o("nextgendasherr").nextgendasherr(
-              t,
+              e,
               "VideoPlayerNextgendashQPLUseSubspanAPI",
-              'QPL point "' + e + '" suffix "' + l + '" reserved for subspans.',
+              'QPL point "' + t + '" suffix "' + l + '" reserved for subspans.',
             );
-          var s = S(r);
-          (L(s), N(T("point", e), n, s));
+          var s = _(r);
+          (y(s), T(R("point", t), n, s));
         }
       }
-      function w(t, n, o) {
-        if (d || E()) return r("emptyFunction");
-        var a = S(o);
-        L(a);
-        var i = T("subspan", t + "_start");
-        N(i, n, a);
-        var l = !1,
-          s = function (o, a) {
-            if ((f.delete(s), !(!c || d || l || E()))) {
-              N(i.replace(/_start$/, "_end"), m(n, o), S(a));
-              try {
-                (e || (e = r("performance"))).measure(
-                  y + ":" + i.replace(/_start$/, ""),
-                  y + ":" + i,
-                  y + ":" + i.replace(/_start$/, "_end"),
-                );
-              } catch (e) {}
-              l = !0;
-            }
+      function x(e, t, n) {
+        if (u || b()) return r("emptyFunction");
+        var o = _(n);
+        y(o);
+        var a = R("subspan", e + "_start");
+        T(a, t, o);
+        var i = !1,
+          s = function (n, r) {
+            (m.delete(s),
+              !(!l || u || i || b()) &&
+                (T(a.replace(/_start$/, "_end"), d(t, n), _(r)), (i = !0)));
           };
-        return (f.add(s), s);
+        return (m.add(s), s);
       }
-      var A = {
-        endWithAbort: $,
-        endWithError: P,
-        endWithSuccess: x,
-        point: M,
-        start: R,
-        subspan: w,
+      var $ = {
+        endWithAbort: k,
+        endWithError: I,
+        endWithSuccess: E,
+        point: D,
+        start: h,
+        subspan: x,
       };
-      return (g.set(l, A), A);
+      return (f.set(a, $), $);
     }
-    function C(e, t) {
+    function y(e, t) {
       return e.host.clockPerfOriginMs + t.perfMs;
     }
-    function b(e) {
+    function C(e) {
       return e.host.clockPerfOriginMs + e.host.clock().perfMs;
     }
-    ((l.qplAnnotationsForError = u),
-      (l.qplAnnotationsMerge = m),
-      (l.qplCacheKey = _),
-      (l.qplStartPlayingApi = f),
-      (l.qplTimestampFromClockstamp = C));
+    ((l.qplAnnotationsForError = s),
+      (l.qplAnnotationsMerge = d),
+      (l.qplCacheKey = p),
+      (l.qplStartPlayingApi = _),
+      (l.qplTimestampFromClockstamp = y));
   },
   98,
 );

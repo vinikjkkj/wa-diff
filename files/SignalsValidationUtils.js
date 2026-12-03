@@ -32,19 +32,20 @@ __d(
       return typeof e == "object" && e != null && {}.hasOwnProperty.call(e, t);
     }
     function f(e, t, n) {
-      var r = t.split(".");
-      n === void 0 && (n = null);
-      for (var o = 0; o < r.length - 1; o++) {
-        var a = r.shift();
-        e = e[a] || (e[a] = {});
+      var r = t.split("."),
+        o = n;
+      o === void 0 && (o = null);
+      for (var a = e, i = 0; i < r.length - 1; i++) {
+        var l = r[0];
+        (r.shift(), (a = a[l] || (a[l] = {})));
       }
-      var i = r[0];
-      if (!_(e, i)) e[i] = n;
+      var s = r[0];
+      if (!_(a, s)) a[s] = o;
       else {
-        var l = e[i];
-        Array.isArray(l) ? l.push(n) : (e[i] = [l, n]);
+        var u = a[s];
+        Array.isArray(u) ? u.push(o) : (a[s] = [u, o]);
       }
-      return e;
+      return a;
     }
     function g(t) {
       return typeof t == "string" && e.test(t);

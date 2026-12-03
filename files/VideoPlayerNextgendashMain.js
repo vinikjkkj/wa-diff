@@ -7,6 +7,7 @@ __d(
     "VideoPlayerNextgendashMediaElement",
     "VideoPlayerNextgendashMediaUtils",
     "VideoPlayerNextgendashParsedManifest",
+    "VideoPlayerNextgendashQPL",
     "VideoPlayerNextgendashRetryLogic",
     "VideoPlayerNextgendashStateMachine",
     "VideoPlayerNextgendashWorkerPrefetchCache",
@@ -2134,11 +2135,14 @@ __d(
     }
     function xe(e, t, n, r) {
       if (r && n != null) {
-        var o;
+        var a;
         e.config.startTimestampSec =
-          (o = De(e, n)) != null ? o : e.config.startTimestampSec;
+          (a = De(e, n)) != null ? a : e.config.startTimestampSec;
       }
-      e.host.mediaElementSetPlayhead(e, t, e.config.startTimestampSec);
+      (o("VideoPlayerNextgendashQPL")
+        .qplStartPlayingApi(e)
+        .point("live_start_seek"),
+        e.host.mediaElementSetPlayhead(e, t, e.config.startTimestampSec));
     }
     function $e(e) {
       return (

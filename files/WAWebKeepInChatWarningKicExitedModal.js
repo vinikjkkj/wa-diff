@@ -1,1 +1,85 @@
-__d("WAWebKeepInChatWarningKicExitedModal",["fbt","WAWebConfirmPopup.react","WAWebEphemeralKeepInChatWamUtils","WAWebExternalLink.react","WAWebFaqUrl","WAWebModalManager","WAWebProtobufsE2E.pb","WAWebWamEnumKicErrorCodeType","react","useWAWebStableCallback"],function(t,n,r,o,a,i,l,s){var e,u=e||(e=o("react")),c=e.useEffect;function d(e){var t=e.content,n=e.onClose,r=function(){o("WAWebExternalLink.react").openExternalLink(o("WAWebFaqUrl").getEphemeralFaqUrl()),n!=null&&n(),o("WAWebModalManager").ModalManager.closeSupportOrModal()},a=function(){n!=null&&n(),o("WAWebModalManager").ModalManager.closeSupportOrModal()};return u.jsx(o("WAWebConfirmPopup.react").ConfirmPopup,{tsNavigationData:{surface:"unknown",viewName:"kic-exited-warning"},onOK:a,cancelText:s._(/*BTDS*/""),onCancel:r,children:t})}d.displayName=d.name+" [from "+i.id+"]";function m(e){var t=e.action,n=e.message,a=e.onClose,i=r("useWAWebStableCallback")(function(){var e=t==="keep"?o("WAWebProtobufsE2E.pb").KeepType.KEEP_FOR_ALL:o("WAWebProtobufsE2E.pb").KeepType.UNDO_KEEP_FOR_ALL,r=o("WAWebEphemeralKeepInChatWamUtils").getBaseErrorLog(n,e);r.set({kicErrorCode:o("WAWebWamEnumKicErrorCodeType").KIC_ERROR_CODE_TYPE.MESSAGE_FROM_EX_MEMBER}),r.commit()});c(function(){i()},[i]);var l=null;return t==="keep"?l=s._(/*BTDS*/""):l=s._(/*BTDS*/""),u.jsx(d,{content:l,onClose:a})}m.displayName=m.name+" [from "+i.id+"]",l.WarningKICSenderExitedModal=m},226);
+__d(
+  "WAWebKeepInChatWarningKicExitedModal",
+  [
+    "fbt",
+    "WAWebEphemeralKeepInChatWamUtils",
+    "WAWebExternalLink.react",
+    "WAWebFaqUrl",
+    "WAWebFbtCommon",
+    "WAWebProtobufsE2E.pb",
+    "WAWebWamEnumKicErrorCodeType",
+    "WDSButtonGroup.react",
+    "WDSDialog.react",
+    "react",
+    "useWAWebStableCallback",
+  ],
+  function (t, n, r, o, a, i, l, s) {
+    var e,
+      u = e || (e = o("react")),
+      c = e.useEffect;
+    function d(e) {
+      var t = e.action,
+        n = e.dialog,
+        a = e.message,
+        i = e.onClose,
+        l = r("useWAWebStableCallback")(function () {
+          var e =
+              t === "keep"
+                ? o("WAWebProtobufsE2E.pb").KeepType.KEEP_FOR_ALL
+                : o("WAWebProtobufsE2E.pb").KeepType.UNDO_KEEP_FOR_ALL,
+            n = o("WAWebEphemeralKeepInChatWamUtils").getBaseErrorLog(a, e);
+          (n.set({
+            kicErrorCode: o("WAWebWamEnumKicErrorCodeType").KIC_ERROR_CODE_TYPE
+              .MESSAGE_FROM_EX_MEMBER,
+          }),
+            n.commit());
+        });
+      c(
+        function () {
+          l();
+        },
+        [l],
+      );
+      var d = null;
+      return (
+        t === "keep" ? (d = s._(/*BTDS*/ "")) : (d = s._(/*BTDS*/ "")),
+        u.jsx(r("WDSDialog.react"), {
+          closeButton: !1,
+          footer: u.jsx(r("WDSButtonGroup.react"), {
+            orientation: "stacked",
+            primaryButtonProps: {
+              label: r("WAWebFbtCommon")("OK"),
+              onPress: function () {
+                return n.choose(i);
+              },
+              testid: "popup-controls-ok",
+            },
+            secondaryButtonProps: {
+              label: s._(/*BTDS*/ ""),
+              onPress: function () {
+                return n.choose(function () {
+                  (o("WAWebExternalLink.react").openExternalLink(
+                    o("WAWebFaqUrl").getEphemeralFaqUrl(),
+                  ),
+                    i == null || i());
+                });
+              },
+              testid: "popup-controls-cancel",
+            },
+            width: "fill",
+          }),
+          headerType: "expressive",
+          layoutType: "expressive",
+          onDismiss: n.dismiss,
+          open: !0,
+          size: "sm",
+          testid: "kic-exited-warning-dialog",
+          title: d,
+        })
+      );
+    }
+    ((d.displayName = d.name + " [from " + i.id + "]"),
+      (l.WarningKICSenderExitedModal = d));
+  },
+  226,
+);

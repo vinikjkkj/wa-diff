@@ -1,1 +1,16 @@
-__d("WAWebBizOrderGetFriendlyRandomIdAction",[],function(t,n,r,o,a,i){function e(){var e=typeof BigInt=="function"?BigInt:Number;return e(String(Date.now())+Math.random().toFixed(4).slice(-4)).toString(36).toUpperCase()}i.default=e},66);
+__d(
+  "WAWebBizOrderGetFriendlyRandomIdAction",
+  ["InsecureRandom"],
+  function (t, n, r, o, a, i, l) {
+    function e() {
+      var e = typeof BigInt == "function" ? BigInt : Number;
+      return e(
+        String(Date.now()) + r("InsecureRandom").random().toFixed(4).slice(-4),
+      )
+        .toString(36)
+        .toUpperCase();
+    }
+    l.default = e;
+  },
+  98,
+);

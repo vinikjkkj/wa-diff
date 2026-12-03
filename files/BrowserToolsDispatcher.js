@@ -29,6 +29,7 @@ __d(
                       )
                     : t.port.postMessage({
                         action: "register",
+                        platform: "comet",
                         sourceIFrameId: s,
                         location: window.location.href,
                       }))
@@ -141,14 +142,18 @@ __d(
               );
               return;
             }
-            (!this.connecting &&
-              this.port == null &&
+            if (!this.connecting && this.port == null) {
+              var l;
               ((this.connecting = !0),
-              o("browser-tools-common").EasyMessageChannels.connect(
-                { hash: "comet://devtools/connect", window: window.top },
-                this.$3,
-              )),
-              this.$1.push({ callback: r, namespace: i }),
+                o("browser-tools-common").EasyMessageChannels.connect(
+                  {
+                    hash: "comet://devtools/connect",
+                    window: (l = window.top) != null ? l : void 0,
+                  },
+                  this.$3,
+                ));
+            }
+            (this.$1.push({ callback: r, namespace: i }),
               this.isLinked() &&
                 window.setTimeout(function () {
                   t.$7(i, r);
