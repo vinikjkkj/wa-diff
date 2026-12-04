@@ -77,21 +77,26 @@ __d(
               })();
     }
     function p(e) {
-      if ((e === void 0 && (e = !0), e)) return r("qex")._("3468") === !0;
-      var t = r("qex")._("3474"),
-        n = t === !0;
+      if ((e === void 0 && (e = !0), e)) {
+        var t = r("qex")._("3468") === !0,
+          n = r("gkx")("30172");
+        return t || n;
+      }
+      var o = r("qex")._("3474"),
+        a = o === !0,
+        i = r("gkx")("30173");
       return (
         r("CatalogBusinessEventsLoggerHelper")
           .getAdsCreationLogger()
           .setEvent("ads_manager_onsite_leadgen_pe_qe_exposure")
           .setAdAccountID(r("CurrentAdAccount").getID())
           .setActionData({
-            experimentGroupValue: m(t),
-            is_enabled: String(n),
+            experimentGroupValue: m(o),
+            is_enabled: String(a),
             universe: "pe_expansion_leads_instant_form_universe",
           })
           .log(),
-        n
+        a || i
       );
     }
     function _(e) {

@@ -627,6 +627,10 @@ __d(
         "fb_connect_upsell_amd_post_publish_connect_success",
       FB_CONNECT_UPSELL_AMD_POST_PUBLISH_CREATIVE_UPDATE_RESULT:
         "fb_connect_upsell_amd_post_publish_creative_update_result",
+      FB_CONNECT_UPSELL_AMD_POST_PUBLISH_DIAGNOSTIC:
+        "fb_connect_upsell_amd_post_publish_diagnostic",
+      FB_CONNECT_UPSELL_AMD_POST_PUBLISH_ELIGIBILITY_RESULT:
+        "fb_connect_upsell_amd_post_publish_eligibility_result",
       IG_CONNECT_UPSELL_PAC_IMPRESSION: "ig_connect_upsell_pac_impression",
       IG_CONNECT_UPSELL_PAC_CONNECT_CLICK:
         "ig_connect_upsell_pac_connect_click",
@@ -1981,6 +1985,8 @@ __d(
       MAIBA_COPILOT_APPLY_OUTCOME: "maiba_copilot_apply_outcome",
       MAIBA_COPILOT_UNDO_CLICKED: "maiba_copilot_undo_clicked",
       MAIBA_COPILOT_SUBMIT_OUTCOME: "maiba_copilot_submit_outcome",
+      MAIBA_COPILOT_SUBMIT_ATTEMPT: "maiba_copilot_submit_attempt",
+      MAIBA_COPILOT_SUBMIT_SUCCESS: "maiba_copilot_submit_success",
       MAIBA_COPILOT_GATE_DECISION: "maiba_copilot_gate_decision",
       MAIBA_COPILOT_CONVERSATION_INITIATED:
         "maiba_copilot_conversation_initiated",
@@ -1989,6 +1995,9 @@ __d(
       MAIBA_COPILOT_APPLY_RENDERED: "maiba_copilot_apply_rendered",
       MAIBA_COPILOT_CONVERSATION_ACKNOWLEDGED:
         "maiba_copilot_conversation_acknowledged",
+      MAIBA_COPILOT_CONVERSATION_FAILED: "maiba_copilot_conversation_failed",
+      MAIBA_COPILOT_ENTRY_POINT_PROMPT_LAUNCHED:
+        "maiba_copilot_entry_point_prompt_launched",
       PROACTIVE_RESULTS_DELIVERY_SCHEDULED:
         "proactive_results_delivery_scheduled",
       PROACTIVE_RESULTS_DELIVERY_SKIPPED_NOT_OPTED_IN:

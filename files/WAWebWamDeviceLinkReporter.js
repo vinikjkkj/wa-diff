@@ -51,7 +51,7 @@ __d(
         (u = new (o(
           "WAWebMdLinkDeviceCompanionWamEvent",
         ).MdLinkDeviceCompanionWamEvent)()));
-      var r = await L(e, t);
+      var r = await E(e, t);
       return (
         (c = {
           launchAttribution: o(
@@ -78,7 +78,15 @@ __d(
           );
         });
     }
-    async function v(e) {
+    function v() {
+      return (
+        u != null ||
+        (r("WAWebLocalStorage") == null
+          ? void 0
+          : r("WAWebLocalStorage").getItem(_)) != null
+      );
+    }
+    async function S(e) {
       var t;
       if (!u) {
         var n = y();
@@ -91,35 +99,35 @@ __d(
       (await ((t = m) == null ? void 0 : t.promise),
         (m = new (o("WAResolvable").Resolvable)()),
         (d = e),
-        await E(),
+        await k(),
         g());
     }
-    async function S(e, t, n) {
+    async function R(e, t, n) {
       u != null ||
         (r("WAWebLocalStorage") == null
           ? void 0
           : r("WAWebLocalStorage").getItem(_)) != null ||
         (r("WAWebODS").incr("web.pair.link_event_resume_missing"),
-        (c = { regStartTime: n, sessionId: await L(e, t) }),
+        (c = { regStartTime: n, sessionId: await E(e, t) }),
         (u = new (o(
           "WAWebMdLinkDeviceCompanionWamEvent",
         ).MdLinkDeviceCompanionWamEvent)()));
     }
-    function R() {
+    function L() {
       (u != null ||
         (r("WAWebLocalStorage") == null
           ? void 0
           : r("WAWebLocalStorage").getItem(_)) != null) &&
         (r("WAWebODS").incr("web.pair.link_event_prekeys_on_server"), h());
     }
-    async function L(e, t) {
+    async function E(e, t) {
       var n = new (o("WABinary").Binary)();
       (n.writeBuffer(e), n.write(95), n.writeBuffer(t));
       var r = n.readByteArrayView(),
         a = await o("WACryptoSha256").sha256(r);
       return o("WABase64").encodeB64(a);
     }
-    function E(e) {
+    function k(e) {
       var t;
       if (!(!u || !c)) {
         var n = c,
@@ -171,10 +179,11 @@ __d(
     }
     ((l.initDeviceLinkEvent = C),
       (l.waitForDeviceLinkEventPersistence = b),
-      (l.setDeviceLinkPairStage = v),
-      (l.resumeDeviceLinkEvent = S),
-      (l.reportSkippedPrekeyUpload = R),
-      (l.commitDeviceLinkEvent = E));
+      (l.hasPendingDeviceLinkEvent = v),
+      (l.setDeviceLinkPairStage = S),
+      (l.resumeDeviceLinkEvent = R),
+      (l.reportSkippedPrekeyUpload = L),
+      (l.commitDeviceLinkEvent = k));
   },
   98,
 );

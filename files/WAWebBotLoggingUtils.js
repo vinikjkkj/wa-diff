@@ -253,7 +253,11 @@ __d(
                                             .BotMetricsEntryPoint
                                             .PROFILE_MESSAGE_BUTTON
                                         ? "profile_message_button"
-                                        : null;
+                                        : e ===
+                                            o("WAWebProtobufsAICommon.pb")
+                                              .BotMetricsEntryPoint.GROUP_MEMBER
+                                          ? "group_member"
+                                          : null;
     }
     function f(e) {
       var t = g(e);

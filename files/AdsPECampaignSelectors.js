@@ -18,29 +18,32 @@ __d(
         },
       ),
       c = e(s, function (e) {
-        return r("AdsCampaignCombinedStore").getCachedRecord(e);
+        return r("AdsCampaignCombinedStore").getCachedObjectWithStrongID(e);
       }),
       d = e(s, function (e) {
-        return r("AdsCampaignCombinedStore").getObject(e);
+        return r("AdsCampaignCombinedStore").getCachedRecord(e);
       }),
       m = e(s, function (e) {
-        return r("AdsCampaignCombinedStore").getRecord(e);
+        return r("AdsCampaignCombinedStore").getObject(e);
       }),
       p = e(s, function (e) {
-        return r("AdsCampaignCombinedStore").getAllObjects(e);
+        return r("AdsCampaignCombinedStore").getRecord(e);
       }),
       _ = e(s, function (e) {
+        return r("AdsCampaignCombinedStore").getAllObjects(e);
+      }),
+      f = e(s, function (e) {
         return r("AdsCampaignCombinedStore").getAllCachedObjects(e);
       }),
-      f = e(s, function (e, t) {
+      g = e(s, function (e, t) {
         return r("AdsCampaignCombinedStore").getAllRecords(e, t);
       }),
-      g = e(s, function (e, t) {
+      h = e(s, function (e, t) {
         return r("AdsCampaignCombinedStore").getByFields(e, t, i.id);
       }),
-      h = e(s, s.getCachedByFields.bind(s)),
-      y = r("adsCreateSelector")(
-        [h],
+      y = e(s, s.getCachedByFields.bind(s)),
+      C = r("adsCreateSelector")(
+        [y],
         function (t) {
           return function (e, n, o) {
             return e.fbid == null || e.type !== r("AdsObjectTypes").CAMPAIGN
@@ -50,27 +53,28 @@ __d(
         },
         { name: i.id + ".getCachedByFieldsStrongIDSelector" },
       ),
-      C = e(s, function (e, t) {
+      b = e(s, function (e, t) {
         return r("AdsCampaignCombinedStore").getCachedByFieldsWithStrongID(
           e,
           t,
         );
       }),
-      b = e(s, function (e, t) {
+      v = e(s, function (e, t) {
         return r("AdsCampaignCombinedStore").getAllByFields(e, t, i.id);
       });
     ((l.getCachedSelector = u),
-      (l.getCachedRecordSelector = c),
-      (l.getSelector = d),
-      (l.getRecordSelector = m),
-      (l.getAllSelector = p),
-      (l.getAllCachedSelector = _),
-      (l.getAllRecordsSelector = f),
-      (l.getByFieldsSelector = g),
-      (l.getCachedByFieldsSelector = h),
-      (l.getCachedByFieldsStrongIDSelector = y),
-      (l.getCachedByFieldsWithStrongIDSelector = C),
-      (l.getAllByFieldsSelector = b));
+      (l.getCachedWithStrongIDSelector = c),
+      (l.getCachedRecordSelector = d),
+      (l.getSelector = m),
+      (l.getRecordSelector = p),
+      (l.getAllSelector = _),
+      (l.getAllCachedSelector = f),
+      (l.getAllRecordsSelector = g),
+      (l.getByFieldsSelector = h),
+      (l.getCachedByFieldsSelector = y),
+      (l.getCachedByFieldsStrongIDSelector = C),
+      (l.getCachedByFieldsWithStrongIDSelector = b),
+      (l.getAllByFieldsSelector = v));
   },
   98,
 );

@@ -434,20 +434,17 @@ __d(
           var e = n.entryPoint,
             a = n.loggingParams,
             i = function (r) {
-              var n;
               if (
-                ((n = o(
-                  "WAWebMetaAiChatActionLogger",
-                ).startMetaAiChatListAction(
+                (o("WAWebMetaAiChatActionLogger").logMetaAiChatListAction(
                   t.id,
                   o("WAWebWamEnumChatActionType").CHAT_ACTION_TYPE.DELETE,
                   a,
-                )) == null || n.commit(),
+                ),
                 t.pendingAction++,
                 o("WAWebChatGetters").getIsPSA(t) && e !== 0)
               ) {
-                var i = t.msgs.last();
-                o("WAWebWamChatPSALogger").logChatPSARemove(i, 6, e);
+                var n = t.msgs.last();
+                o("WAWebWamChatPSALogger").logChatPSARemove(n, 6, e);
               }
               (o(
                 "WAWebQbmThreadLevelActionLogEventLazy",
@@ -499,12 +496,11 @@ __d(
         },
         T = function (t, n) {
           var e = function () {
-            var e;
-            (e = o("WAWebMetaAiChatActionLogger").startMetaAiChatListAction(
+            o("WAWebMetaAiChatActionLogger").logMetaAiChatListAction(
               t.id,
               o("WAWebWamEnumChatActionType").CHAT_ACTION_TYPE.CLEAR,
               n == null ? void 0 : n.loggingParams,
-            )) == null || e.commit();
+            );
           };
           o("WDSDialogBridge").openWDSDialog(
             d.jsx(r("WAWebClearChatPopup.react"), {

@@ -13,6 +13,7 @@ __d(
       return (
         t != null &&
         o("AdsAPIAdgroupRecordUtils").isDuplicatedAdgroup(e) &&
+        s() &&
         r("AdsAdgroupDraftFragmentStore").isNew(t) === !0
       );
     }

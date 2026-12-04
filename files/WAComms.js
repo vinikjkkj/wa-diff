@@ -54,18 +54,19 @@ __d(
       B,
       W,
       q,
-      U = null,
-      V = function (t, n, r) {
-        return new j(t, n, r);
+      U,
+      V = null,
+      H = function (t, n, r) {
+        return new K(t, n, r);
       };
-    function H(e) {
-      V = e;
-    }
     function G(e) {
+      H = e;
+    }
+    function z(e) {
       return e;
     }
-    var z = 0,
-      j = (function () {
+    var j = 0,
+      K = (function () {
         function t(t, n, r, a) {
           var i = this,
             l,
@@ -83,7 +84,7 @@ __d(
             (this.$5 = new Set()),
             (this.$6 = 0),
             (this.$7 = 0),
-            (this.socketId = z),
+            (this.socketId = j),
             (this.socket = null),
             (this.softCloseSocket = null),
             (this.setOnBeforeCastStanza = function (e) {
@@ -111,7 +112,7 @@ __d(
                     Promise.resolve("NO_ACK")
                   );
               }
-              var d = Ce(t);
+              var d = be(t);
               if (d != null) {
                 var m = i.pendingIqs.get(d);
                 m
@@ -285,7 +286,7 @@ __d(
                         return void i.removeHandler(e);
                       }),
                     e === i.socketId &&
-                      ((i.socketId = z), (i.socket = null), i.$8(!1, z)));
+                      ((i.socketId = j), (i.socket = null), i.$8(!1, j)));
                 }),
                 e.close());
             }),
@@ -375,7 +376,7 @@ __d(
                                 return void i.removeHandler(e);
                               }),
                             t === i.socketId &&
-                              ((i.socketId = z),
+                              ((i.socketId = j),
                               (i.socket = null),
                               i.$8(!1, t),
                               i.onConnectionChange("disconnected"),
@@ -466,7 +467,7 @@ __d(
             (this.config = n),
             (this.socketLoop = new (o("WAPromiseRetryLoop").PromiseRetryLoop)({
               name: "MainSocketLoop",
-              code: ie,
+              code: le,
               timer:
                 (k = n.socketReconnectBackoffAlgo) != null
                   ? k
@@ -628,11 +629,11 @@ __d(
                     ? Promise.all(
                         i.map(function (t) {
                           return Promise.resolve(
-                            e.handleStanza(t, e.socketId, z),
+                            e.handleStanza(t, e.socketId, j),
                           );
                         }),
                       )
-                    : (this.handleStanza(i, this.socketId, z),
+                    : (this.handleStanza(i, this.socketId, j),
                       Promise.resolve())
                 );
             } catch (e) {
@@ -700,6 +701,17 @@ __d(
             }
             return Promise.resolve();
           }),
+          (n.castStanzaIfConnected = function (t, n) {
+            return this.isSocketConnected()
+              ? (this.castStanza(t, n), Promise.resolve(!0))
+              : (o("WALogger").LOG(
+                  N ||
+                    (N = babelHelpers.taggedTemplateLiteralLoose([
+                      "Comms has no open socket",
+                    ])),
+                ),
+                Promise.resolve(!1));
+          }),
           (n.socketOrThrow = function (t) {
             var e = this.socket;
             if (e) return e;
@@ -708,8 +720,8 @@ __d(
           (n.startHandlingRequests = function () {
             return (
               o("WALogger").LOG(
-                N ||
-                  (N = babelHelpers.taggedTemplateLiteralLoose([
+                M ||
+                  (M = babelHelpers.taggedTemplateLiteralLoose([
                     "Comms.startHandlingRequests",
                   ])),
               ),
@@ -732,8 +744,8 @@ __d(
                 .catch(function (e) {
                   throw (
                     o("WALogger").ERROR(
-                      M ||
-                        (M = babelHelpers.taggedTemplateLiteralLoose([
+                      w ||
+                        (w = babelHelpers.taggedTemplateLiteralLoose([
                           "Failure parsing stanza!",
                         ])),
                     ),
@@ -742,8 +754,8 @@ __d(
                 })
                 .then(function (a) {
                   (o("WALogger").DEV_XMPP(
-                    w ||
-                      (w = babelHelpers.taggedTemplateLiteralLoose(
+                    A ||
+                      (A = babelHelpers.taggedTemplateLiteralLoose(
                         [
                           `--- Receiving ---
 `,
@@ -756,7 +768,7 @@ __d(
                     e.config.handlers.onHandleStanza == null ||
                       e.config.handlers.onHandleStanza(a, t, n.byteLength));
                   var i = e.activePing;
-                  return i && i.socketId === t && i.stanzaId === Ce(a)
+                  return i && i.socketId === t && i.stanzaId === be(a)
                     ? ((e.activePing = null),
                       i.handler.resolve(a),
                       e.maybeScheduleHealthCheck(),
@@ -767,8 +779,8 @@ __d(
                   if (t === e.socketId) {
                     if (n === "CLOSE_SOCKET") {
                       o("WALogger").LOG(
-                        A ||
-                          (A = babelHelpers.taggedTemplateLiteralLoose([
+                        F ||
+                          (F = babelHelpers.taggedTemplateLiteralLoose([
                             "[comms] job response is CLOSE_SOCKET",
                           ])),
                       );
@@ -804,8 +816,8 @@ __d(
                 this.maybeScheduleHealthCheck());
             } else
               o("WALogger").WARN(
-                F ||
-                  (F = babelHelpers.taggedTemplateLiteralLoose([
+                O ||
+                  (O = babelHelpers.taggedTemplateLiteralLoose([
                     "handleAck: unrecognized ",
                     "",
                   ])),
@@ -925,7 +937,7 @@ __d(
               var f = {
                 resolve: t,
                 stanza: a,
-                attachedToSocketId: n ? u : z,
+                attachedToSocketId: n ? u : j,
                 orderedId: e.$2++,
                 attempt: 0,
                 cleanup: m,
@@ -946,8 +958,8 @@ __d(
             if (!this.socketId)
               return (
                 o("WALogger").LOG(
-                  O ||
-                    (O = babelHelpers.taggedTemplateLiteralLoose([
+                  B ||
+                    (B = babelHelpers.taggedTemplateLiteralLoose([
                       "[comms] sendPing when socket dead",
                     ])),
                 ),
@@ -956,8 +968,8 @@ __d(
             if (this.activePing && this.activePing.socketId === this.socketId)
               return (
                 o("WALogger").LOG(
-                  B ||
-                    (B = babelHelpers.taggedTemplateLiteralLoose([
+                  W ||
+                    (W = babelHelpers.taggedTemplateLiteralLoose([
                       "[comms] sendPing ping still pending",
                     ])),
                 ),
@@ -969,8 +981,8 @@ __d(
             if (typeof t != "string")
               return (
                 o("WALogger").ERROR(
-                  W ||
-                    (W = babelHelpers.taggedTemplateLiteralLoose([
+                  q ||
+                    (q = babelHelpers.taggedTemplateLiteralLoose([
                       "[comms] No stanzaId in ping request stanza",
                     ])),
                 ),
@@ -1009,91 +1021,91 @@ __d(
           t
         );
       })();
-    function K() {
-      return U;
+    function Q() {
+      return V;
     }
-    function Q(e, t, n, r) {
-      if ((r === void 0 && (r = !0), U != null)) return U;
-      var o = V(e, t, n);
-      return ((U = o), r && setTimeout(ee, 0), o);
-    }
-    function X(e) {
-      var t = ye("stopComms");
-      (t.stopComms(e), (U = null));
+    function X(e, t, n, r) {
+      if ((r === void 0 && (r = !0), V != null)) return V;
+      var o = H(e, t, n);
+      return ((V = o), r && setTimeout(te, 0), o);
     }
     function Y(e) {
-      var t = ye("closeSocketAndPreventRetry");
-      t.closeSocketAndPreventRetry(e);
+      var t = Ce("stopComms");
+      (t.stopComms(e), (V = null));
     }
     function J(e) {
-      var t = ye("closeSocketAndPause");
-      t.closeSocketAndPause(e);
+      var t = Ce("closeSocketAndPreventRetry");
+      t.closeSocketAndPreventRetry(e);
     }
     function Z(e) {
-      var t = ye("closeSocketAndResume");
+      var t = Ce("closeSocketAndPause");
+      t.closeSocketAndPause(e);
+    }
+    function ee(e) {
+      var t = Ce("closeSocketAndResume");
       t.closeSocketAndResume(e);
     }
-    function ee() {
-      var e = ye("openSocketLoop");
+    function te() {
+      var e = Ce("openSocketLoop");
       e.openSocketLoop();
     }
-    function te() {
-      var e = ye("maybeResetSocketLoop");
+    function ne() {
+      var e = Ce("maybeResetSocketLoop");
       e.maybeResetSocketLoop();
     }
-    function ne() {
-      var e = ye("forceResetSocketLoop");
+    function re() {
+      var e = Ce("forceResetSocketLoop");
       e.forceResetSocketLoop();
     }
-    function re() {
-      var e = ye("socketAbortController");
+    function oe() {
+      var e = Ce("socketAbortController");
       e.forceAbortSocketConnection();
     }
-    function oe() {
-      var e;
-      return !!((e = U) != null && e.isSocketConnected());
-    }
     function ae() {
+      var e;
+      return !!((e = V) != null && e.isSocketConnected());
+    }
+    function ie() {
       var e, t;
-      return (e = (t = U) == null ? void 0 : t.getMsSinceLastInboundRx()) !=
+      return (e = (t = V) == null ? void 0 : t.getMsSinceLastInboundRx()) !=
         null
         ? e
         : -1;
     }
-    function ie() {
-      var e = ye("socketLoopIteration");
+    function le() {
+      var e = Ce("socketLoopIteration");
       return e.socketLoopIteration();
     }
-    function le(e) {
-      var t = ye("closeSocket");
+    function se(e) {
+      var t = Ce("closeSocket");
       t.closeSocket(e);
     }
-    function se() {
-      var e = ye("onStreamErrorReceived");
+    function ue() {
+      var e = Ce("onStreamErrorReceived");
       e.onStreamErrorReceived();
     }
-    function ue() {
-      var e = ye("waitForConnection");
+    function ce() {
+      var e = Ce("waitForConnection");
       return (e.sendPing(), e.waitForNetworkHealth());
     }
-    function ce(e, t) {
-      var n = ye("castStanza");
+    function de(e, t) {
+      var n = Ce("castStanza");
       n.isSocketConnected()
         ? n.castStanza(e, t)
         : o("WALogger").LOG(
-            q ||
-              (q = babelHelpers.taggedTemplateLiteralLoose([
+            U ||
+              (U = babelHelpers.taggedTemplateLiteralLoose([
                 "Comms has no open socket",
               ])),
           );
     }
-    function de(e) {
-      var t = ye("castStanza");
+    function me(e) {
+      var t = Ce("castStanza");
       return t.socketId === e;
     }
-    function me(e, t, n, r, o) {
+    function pe(e, t, n, r, o) {
       (n === void 0 && (n = 0), o === void 0 && (o = "iq"));
-      var a = ye("sendIq");
+      var a = Ce("sendIq");
       return a.sendIq({
         attachToSocket: t,
         iq: e,
@@ -1102,7 +1114,7 @@ __d(
         type: o,
       });
     }
-    function pe(e, t) {
+    function _e(e, t) {
       var n,
         r,
         o,
@@ -1110,31 +1122,31 @@ __d(
         i = (r = t == null ? void 0 : t.timeoutSeconds) != null ? r : 0,
         l = (o = t == null ? void 0 : t.signal) != null ? o : null,
         s = t == null ? void 0 : t.onResponse,
-        u = me(e, a, i, l, "smax");
+        u = pe(e, a, i, l, "smax");
       return s == null
         ? u
         : u.then(function (e) {
             return (s(e), e);
           });
     }
-    function _e() {
-      var e = ye("sendPing");
+    function fe() {
+      var e = Ce("sendPing");
       return e.sendPing();
     }
-    function fe() {
-      return ye("startHandlingRequests").startHandlingRequests();
-    }
     function ge() {
-      U && U.cancelDeadSocketTimer();
+      return Ce("startHandlingRequests").startHandlingRequests();
     }
     function he() {
-      return U != null;
+      V && V.cancelDeadSocketTimer();
     }
-    function ye(e) {
-      if (U) return U;
-      throw r("err")("[comms] " + e + " called before startComms");
+    function ye() {
+      return V != null;
     }
     function Ce(e) {
+      if (V) return V;
+      throw r("err")("[comms] " + e + " called before startComms");
+    }
+    function be(e) {
       if (e.tag === "iq") {
         var t = e.attrs.type;
         if (t === "result" || t === "error")
@@ -1142,44 +1154,44 @@ __d(
       }
       return null;
     }
-    function be() {
-      var e = ye("getAndIncrementNextOrderedId");
+    function ve() {
+      var e = Ce("getAndIncrementNextOrderedId");
       return e.getAndIncrementNextOrderedId();
     }
-    function ve() {
-      U = null;
+    function Se() {
+      V = null;
     }
-    ((l.setCommsFactory = H),
-      (l.toSocketId = G),
-      (l.DEFAULT_SOCKET_ID = z),
-      (l.Comms = j),
-      (l.getComms = K),
-      (l.startComms = Q),
-      (l.stopComms = X),
-      (l.closeSocketAndPreventRetry = Y),
-      (l.closeSocketAndPause = J),
-      (l.closeSocketAndResume = Z),
-      (l.openSocketLoop = ee),
-      (l.maybeResetSocketLoop = te),
-      (l.forceResetSocketLoop = ne),
-      (l.forceAbortSocketConnection = re),
-      (l.isSocketConnected = oe),
-      (l.getMsSinceLastInboundRx = ae),
-      (l.socketLoopIteration = ie),
-      (l.closeSocket = le),
-      (l.onStreamErrorReceived = se),
-      (l.waitForConnection = ue),
-      (l.castSmaxStanza = ce),
-      (l.isActiveSocket = de),
-      (l._sendIq = me),
-      (l.sendSmaxStanza = pe),
-      (l.sendPing = _e),
-      (l.startHandlingRequests = fe),
-      (l.cancelDeadSocketTimer = ge),
-      (l.isCommsInitialized = he),
-      (l.singletonOrThrowIfUninitialized = ye),
-      (l.getAndIncrementNextOrderedId = be),
-      (l.resetStateForTests = ve));
+    ((l.setCommsFactory = G),
+      (l.toSocketId = z),
+      (l.DEFAULT_SOCKET_ID = j),
+      (l.Comms = K),
+      (l.getComms = Q),
+      (l.startComms = X),
+      (l.stopComms = Y),
+      (l.closeSocketAndPreventRetry = J),
+      (l.closeSocketAndPause = Z),
+      (l.closeSocketAndResume = ee),
+      (l.openSocketLoop = te),
+      (l.maybeResetSocketLoop = ne),
+      (l.forceResetSocketLoop = re),
+      (l.forceAbortSocketConnection = oe),
+      (l.isSocketConnected = ae),
+      (l.getMsSinceLastInboundRx = ie),
+      (l.socketLoopIteration = le),
+      (l.closeSocket = se),
+      (l.onStreamErrorReceived = ue),
+      (l.waitForConnection = ce),
+      (l.castSmaxStanza = de),
+      (l.isActiveSocket = me),
+      (l._sendIq = pe),
+      (l.sendSmaxStanza = _e),
+      (l.sendPing = fe),
+      (l.startHandlingRequests = ge),
+      (l.cancelDeadSocketTimer = he),
+      (l.isCommsInitialized = ye),
+      (l.singletonOrThrowIfUninitialized = Ce),
+      (l.getAndIncrementNextOrderedId = ve),
+      (l.resetStateForTests = Se));
   },
   98,
 );

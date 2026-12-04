@@ -421,6 +421,20 @@ __d(
           (t.addCTAButtonClicked = function (t) {
             o("WAWebBBBroadcastCreationLogs").addCTAButtonClicked(this.$1, t);
           }),
+          (t.createFromMediaClicked = function (t, n) {
+            o("WAWebBBBroadcastCreationLogs").createFromMediaClicked(
+              this.$1,
+              t,
+              n,
+            );
+          }),
+          (t.createFromGalleryClicked = function (t, n) {
+            o("WAWebBBBroadcastCreationLogs").createFromGalleryClicked(
+              this.$1,
+              t,
+              n,
+            );
+          }),
           (t.createBroadcastViewed = function (t, n, r) {
             o("WAWebBBBroadcastCreationLogs").createBroadcastViewed(
               this.$1,

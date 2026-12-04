@@ -36,10 +36,7 @@ __d(
       return e === !0 || t || n;
     }
     function f(e) {
-      return (
-        e === r("AdsAPIOptimizationGoals").VALUE ||
-        e === r("AdsAPIOptimizationGoals").RETURN_ON_AD_SPEND
-      );
+      return e !== r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS;
     }
     function g(e) {
       return e.some(f);

@@ -11,7 +11,6 @@ __d(
     "WDSButtonGroup.react",
     "WDSDialog.react",
     "WDSIllustrationWdsPictoGenericWarning.react",
-    "justknobx",
     "react",
     "useWAWebStableCallback",
   ],
@@ -39,7 +38,7 @@ __d(
         },
         [a],
       );
-      var i = r("justknobx")._("8068") ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
+      var i = s._(/*BTDS*/ "");
       return u.jsx(r("WDSDialog.react"), {
         closeButton: !1,
         description: s._(/*BTDS*/ ""),

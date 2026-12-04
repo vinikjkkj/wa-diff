@@ -28,7 +28,14 @@ __d(
             ? o("WAWebCallLogMsgData.flow").CallOutcome.Failed
             : o("WAWebCallLogMsgData.flow").CallOutcome.Completed;
     }
-    function u(e, t) {
+    function u(e) {
+      return e === o("WAWebVoipWaCallEnums").CallLogResult.AcceptedElsewhere
+        ? { screenedElsewhere: !1 }
+        : e === o("WAWebVoipWaCallEnums").CallLogResult.ScreenedElsewhere
+          ? { screenedElsewhere: !0 }
+          : null;
+    }
+    function c(e, t) {
       o("WAWebNotificationHelpers").isOfflineResumeInProgress() ||
         (r("WAWebEnvironment").isWindows &&
           !o("WAWebVoipGatingUtils").isWinHybridPlusEnabled()) ||
@@ -40,7 +47,7 @@ __d(
           isSilenced: !1,
         });
     }
-    async function c(t) {
+    async function d(t) {
       try {
         var n = t.CallId,
           a = t.PeerJid,
@@ -48,7 +55,7 @@ __d(
         i === o("WAWebVoipWaCallEnums").CallLogResult.AcceptedElsewhere
           ? r("WAWebCallNotificationBus").trigger("screened_call_accepted", n)
           : i === o("WAWebVoipWaCallEnums").CallLogResult.ScreenedElsewhere &&
-            u(n, a);
+            c(n, a);
         var l = await o(
             "WAWebVoipBackendCallLogTargetResolver",
           ).getCallLogTargetDetails({
@@ -57,22 +64,20 @@ __d(
             groupJid: null,
             callCreatorWid: a,
           }),
-          c = l.chatId,
-          d = l.fromMe,
-          m = l.msgKeyId,
-          p = l.participant,
-          _ = new (r("WAWebMsgKey"))({
-            remote: c,
-            participant: p,
-            fromMe: d,
-            id: m,
+          d = l.chatId,
+          m = l.fromMe,
+          p = l.msgKeyId,
+          _ = l.participant,
+          f = new (r("WAWebMsgKey"))({
+            remote: d,
+            participant: _,
+            fromMe: m,
+            id: p,
           });
         await o("WAWebVoipActionWriteCallLogImpl").updateVoipCallLogOutcomeImpl(
           babelHelpers.extends(
-            { callOutcome: s(i), chatId: c, msgKey: _ },
-            i === o("WAWebVoipWaCallEnums").CallLogResult.AcceptedElsewhere
-              ? { screenedElsewhere: !1 }
-              : null,
+            { callOutcome: s(i), chatId: d, msgKey: f },
+            u(i),
           ),
         );
       } catch (t) {
@@ -89,7 +94,7 @@ __d(
           .sendLogs("generate-call-log-event=update-1to1");
       }
     }
-    l.generateCallLogFromEventUpdate1to1 = c;
+    l.generateCallLogFromEventUpdate1to1 = d;
   },
   98,
 );

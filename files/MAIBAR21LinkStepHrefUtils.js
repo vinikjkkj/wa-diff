@@ -165,7 +165,12 @@ __d(
     function b() {
       return r("gkx")("20935") && !r("gkx")("21034");
     }
-    function v(e, t) {
+    function v(e) {
+      return (
+        e.blocker === "payment_failed" || e.blocker === "spending_limit_reached"
+      );
+    }
+    function S(e, t) {
       var n = e.linkIDs,
         r = n.adAccountID,
         a = n.boostID,
@@ -176,9 +181,7 @@ __d(
         c = { boostID: a, legacyAccountID: r, pageID: l };
       return e.kind === "results"
         ? o("MAIBAR21FacebookLinkHrefUtils").getFacebookNativeResultsHref(c, t)
-        : e.kind === "fix_blocker" &&
-            (e.blocker === "payment_failed" ||
-              e.blocker === "spending_limit_reached")
+        : e.kind === "fix_blocker" && v(e)
           ? o("MAIBAR21FacebookLinkHrefUtils").getFacebookNativePaymentHref(
               c,
               t,
@@ -236,8 +239,8 @@ __d(
                                     );
                                   })();
     }
-    function S(e, t) {
-      if (b()) return v(e, t);
+    function R(e, t) {
+      if (b()) return S(e, t);
       var n = e.linkIDs,
         r = n.adAccountID,
         a = n.boostID,
@@ -312,10 +315,10 @@ __d(
                                     );
                                   })();
     }
-    function R(e) {
-      return b() && e.kind === "fix_blocker" && e.blocker === "payment_failed";
+    function L(e) {
+      return b() && e.kind === "fix_blocker" && v(e);
     }
-    function L(e, t, n) {
+    function E(e, t, n) {
       var r = e.linkIDs,
         a = r.adAccountID,
         i = r.boostID,
@@ -334,9 +337,9 @@ __d(
     }
     ((l.findMAIBAR21LinkStep = g),
       (l.findMAIBAR21LinkStepDailyBudget = y),
-      (l.getMAIBAR21LinkStepHref = S),
-      (l.shouldOpenMAIBAR21LinkStepInNewTab = R),
-      (l.getMAIBAR21BoostAgainWithSettingsHref = L));
+      (l.getMAIBAR21LinkStepHref = R),
+      (l.shouldOpenMAIBAR21LinkStepInNewTab = L),
+      (l.getMAIBAR21BoostAgainWithSettingsHref = E));
   },
   98,
 );

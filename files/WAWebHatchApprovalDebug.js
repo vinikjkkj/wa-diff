@@ -68,6 +68,7 @@ __d(
           u,
           "debug-" + l,
           o("WAWebBoolFunc").returnFalse,
+          o("WAWebBoolFunc").returnFalse,
         ),
         l
       );
@@ -294,6 +295,7 @@ __d(
         i,
         "debug-" + t,
         o("WAWebBoolFunc").returnFalse,
+        o("WAWebBoolFunc").returnFalse,
       );
     }
     function k(e, t, n) {
@@ -350,6 +352,7 @@ __d(
       o("WAWebHandleHatchMetadataSync").handleHatchMetadataSync(
         s,
         "debug-" + t,
+        o("WAWebBoolFunc").returnFalse,
         o("WAWebBoolFunc").returnFalse,
       );
     }

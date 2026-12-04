@@ -1,7 +1,6 @@
 __d(
   "WAWebHatchPeerInviteContactAction",
   [
-    "fbt",
     "WALogger",
     "WATimeUtils",
     "WAWebChatEntryPoint",
@@ -14,12 +13,12 @@ __d(
     "WAWebWidFactory",
     "getErrorSafe",
   ],
-  function (t, n, r, o, a, i, l, s) {
+  function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      u = new Set(),
-      c = new Map();
-    async function d(e) {
+      s = new Set(),
+      u = new Map();
+    async function c(e) {
       var t = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
         n = await o("WAWebHatchPeerConnectionsActions").mintHatchPeerInviteLink(
           e.key,
@@ -29,19 +28,13 @@ __d(
         t !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration()
       )
         return "failed";
-      var r = await f(
-        e.wid,
-        h() +
-          `
-` +
-          n.value,
-      );
-      return r ? (u.add(y(t, e.key)), "invited") : "failed";
+      var r = await _(e.wid, n.value);
+      return r ? (s.add(g(t, e.key)), "invited") : "failed";
     }
-    function m() {
-      var e = y(o("WAWebHatchVmConnection").getHatchVmAccountGeneration(), "");
+    function d() {
+      var e = g(o("WAWebHatchVmConnection").getHatchVmAccountGeneration(), "");
       return new Set(
-        Array.from(u)
+        Array.from(s)
           .filter(function (t) {
             return t.startsWith(e);
           })
@@ -50,7 +43,7 @@ __d(
           }),
       );
     }
-    async function p(e) {
+    async function m(e) {
       if (
         !o("WAWebDebugHatchDirectSend").isHatchDirectSendEnabled() ||
         !e.wid.isLid()
@@ -77,12 +70,12 @@ __d(
       )
         return "failed";
       var a = r.value === "sent" ? "sent" : "not_on_muse";
-      return (c.set(y(t, e.key), a), a);
+      return (u.set(g(t, e.key), a), a);
     }
-    function _() {
-      var e = y(o("WAWebHatchVmConnection").getHatchVmAccountGeneration(), "");
+    function p() {
+      var e = g(o("WAWebHatchVmConnection").getHatchVmAccountGeneration(), "");
       return new Map(
-        Array.from(c)
+        Array.from(u)
           .filter(function (t) {
             var n = t[0];
             return n.startsWith(e);
@@ -94,7 +87,7 @@ __d(
           }),
       );
     }
-    async function f(t, n) {
+    async function _(t, n) {
       try {
         var a = await o("WAWebFindChatAction").findOrCreateLatestChat(
             t,
@@ -104,7 +97,7 @@ __d(
           l = i.active;
         l ||
           i.setComposeContents({
-            text: g(i, n),
+            text: f(i, n),
             timestamp: o("WATimeUtils").unixTime(),
           });
         var s = await o("WAWebCmd").Cmd.openChatFromUnread({
@@ -131,7 +124,7 @@ __d(
         );
       }
     }
-    function g(e, t) {
+    function f(e, t) {
       var n, r;
       o("WAWebComposeBoxActions").ComposeBoxActions.trigger(
         "flush_compose_contents_" + e.id.toString(),
@@ -148,16 +141,13 @@ __d(
             t
         : t;
     }
-    function h() {
-      return s._(/*BTDS*/ "").toString();
-    }
-    function y(e, t) {
+    function g(e, t) {
       return e + "|" + t;
     }
-    ((l.inviteHatchPeerContact = d),
-      (l.getHatchPeerInvitedContactKeys = m),
-      (l.directSendHatchPeerContact = p),
-      (l.getHatchPeerContactMuseRequests = _));
+    ((l.inviteHatchPeerContact = c),
+      (l.getHatchPeerInvitedContactKeys = d),
+      (l.directSendHatchPeerContact = m),
+      (l.getHatchPeerContactMuseRequests = p));
   },
-  226,
+  98,
 );

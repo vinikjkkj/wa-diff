@@ -1,6 +1,6 @@
 __d(
   "MAIBALWIFormProposalResult",
-  ["fbt", "invariant", "toLWIDecimalAmount"],
+  ["fbt", "invariant", "intlList", "toLWIDecimalAmount"],
   function (t, n, r, o, a, i, l, s, u) {
     "use strict";
     function e(e, t, n, o, a, i, l) {
@@ -352,16 +352,39 @@ __d(
     function $(e, t) {
       return s._(/*BTDS*/ "", [s._param("from", e), s._param("to", t)]);
     }
-    function P(e, t) {
-      return s._(/*BTDS*/ "", [s._param("from", e), s._param("to", t)]);
+    function P(e) {
+      var t = e
+        .split(";")
+        .map(function (e) {
+          return e.trim();
+        })
+        .filter(function (e) {
+          return e !== "";
+        });
+      if (t.length < 2) {
+        var n;
+        return (n = t[0]) != null ? n : e.trim();
+      }
+      return r("intlList")(
+        t,
+        r("intlList").CONJUNCTIONS.AND,
+        t.some(function (e) {
+          return e.includes(",");
+        })
+          ? r("intlList").DELIMITERS.SEMICOLON
+          : r("intlList").DELIMITERS.COMMA,
+      ).toString();
     }
     function N(e, t) {
-      return s._(/*BTDS*/ "", [s._param("from", e), s._param("to", t)]);
+      return s._(/*BTDS*/ "", [s._param("from", P(e)), s._param("to", P(t))]);
     }
     function M(e, t) {
       return s._(/*BTDS*/ "", [s._param("from", e), s._param("to", t)]);
     }
     function w(e, t) {
+      return s._(/*BTDS*/ "", [s._param("from", e), s._param("to", t)]);
+    }
+    function A(e, t) {
       return e === "STALE_VALUE"
         ? s._(/*BTDS*/ "")
         : e === "FIELD_NOT_PATCHABLE" && t === "preview"
@@ -394,7 +417,7 @@ __d(
                                     ? s._(/*BTDS*/ "")
                                     : s._(/*BTDS*/ "");
     }
-    function A(e, t) {
+    function F(e, t) {
       var n = e.action,
         r = e.receipt;
       if (r.status === "refused")
@@ -402,14 +425,21 @@ __d(
           ? s._(/*BTDS*/ "")
           : n === "undo" && r.reason === "STALE_VALUE"
             ? s._(/*BTDS*/ "")
-            : w(r.reason, "result");
+            : A(r.reason, "result");
       r.field === "audience_age" ||
         r.field === "audience_custom" ||
         r.field === "audience_gender" ||
         r.field === "audience_interests" ||
         r.field === "audience_location" ||
         u(0, 184320, r.field);
-      var o = r.display;
+      var o =
+        r.field === "audience_location"
+          ? {
+              from: P(r.display.from),
+              requested: P(r.display.requested),
+              to: P(r.display.to),
+            }
+          : r.display;
       if (
         e.isDirect === !0 &&
         (r.status === "applied" || r.status === "adjusted")
@@ -445,7 +475,7 @@ __d(
         return s._(/*BTDS*/ "", [s._param("to", o.to)]);
       return s._(/*BTDS*/ "", [s._param("to", o.to)]);
     }
-    function F(e) {
+    function O(e) {
       var t;
       return (
         e.field === "audience_age" ||
@@ -459,7 +489,7 @@ __d(
           : s._(/*BTDS*/ "")
       );
     }
-    function O(e) {
+    function B(e) {
       return e === "audience_age"
         ? s._(/*BTDS*/ "")
         : e === "audience_gender"
@@ -472,7 +502,7 @@ __d(
                 ? s._(/*BTDS*/ "")
                 : s._(/*BTDS*/ "");
     }
-    function B(e) {
+    function W(e) {
       return e === "interests"
         ? s._(/*BTDS*/ "")
         : e === "behaviors"
@@ -481,14 +511,14 @@ __d(
             ? s._(/*BTDS*/ "")
             : e;
     }
-    function W(e) {
+    function q(e) {
       var t = e.adjusted.map(function (e) {
           return s._(/*BTDS*/ "", [
-            s._param("field", O(e.field)),
+            s._param("field", B(e.field)),
             s._param("to", e.to),
           ]);
         }),
-        n = e.wiped.map(B);
+        n = e.wiped.map(W);
       return t.length > 0 && n.length > 0
         ? s._(/*BTDS*/ "", [
             s._param("adjusted", t.join(", ")),
@@ -500,35 +530,36 @@ __d(
             ? s._(/*BTDS*/ "", [s._param("wiped", n.join(", "))])
             : s._(/*BTDS*/ "");
     }
-    var q = {
+    var U = {
         describeProposal: x,
-        describeRefusal: w,
-        describeResult: A,
-        describeUndoDisclosure: F,
-      },
-      U = {
-        describeProposal: M,
-        describeRefusal: w,
-        describeResult: A,
-        describeUndoDisclosure: F,
+        describeRefusal: A,
+        describeResult: F,
+        describeUndoDisclosure: O,
       },
       V = {
-        describeProposal: $,
-        describeRefusal: w,
-        describeResult: A,
-        describeUndoDisclosure: F,
+        describeProposal: w,
+        describeRefusal: A,
+        describeResult: F,
+        describeUndoDisclosure: O,
       },
       H = {
-        describeProposal: N,
-        describeRefusal: w,
-        describeResult: A,
-        describeUndoDisclosure: F,
+        describeProposal: $,
+        describeRefusal: A,
+        describeResult: F,
+        describeUndoDisclosure: O,
       },
       G = {
-        describeProposal: P,
-        describeRefusal: w,
-        describeResult: A,
-        describeUndoDisclosure: F,
+        describeProposal: M,
+        describeRefusal: A,
+        describeResult: F,
+        describeUndoDisclosure: O,
+      },
+      z = {
+        describeProposal: N,
+        describeRefusal: A,
+        describeResult: F,
+        describeUndoDisclosure: O,
+        describeValue: P,
       };
     ((l.toLWIFormSyncReceipt = e),
       (l.describeLWIBudgetRefusal = c),
@@ -547,18 +578,19 @@ __d(
       (l.ctaFieldCopy = D),
       (l.describeLWIAudienceAgeProposal = x),
       (l.describeLWIAudienceGenderProposal = $),
-      (l.describeLWIAudienceLocationProposal = P),
-      (l.describeLWIAudienceInterestsProposal = N),
-      (l.describeLWIAudienceCustomProposal = M),
-      (l.describeLWIAudienceRefusal = w),
-      (l.describeLWIAudienceResult = A),
-      (l.describeLWIAudienceUndoDisclosure = F),
-      (l.describeLWIAudienceRegulated = W),
-      (l.audienceAgeFieldCopy = q),
-      (l.audienceCustomFieldCopy = U),
-      (l.audienceGenderFieldCopy = V),
-      (l.audienceInterestsFieldCopy = H),
-      (l.audienceLocationFieldCopy = G));
+      (l.formatLWIAudienceLocationList = P),
+      (l.describeLWIAudienceLocationProposal = N),
+      (l.describeLWIAudienceInterestsProposal = M),
+      (l.describeLWIAudienceCustomProposal = w),
+      (l.describeLWIAudienceRefusal = A),
+      (l.describeLWIAudienceResult = F),
+      (l.describeLWIAudienceUndoDisclosure = O),
+      (l.describeLWIAudienceRegulated = q),
+      (l.audienceAgeFieldCopy = U),
+      (l.audienceCustomFieldCopy = V),
+      (l.audienceGenderFieldCopy = H),
+      (l.audienceInterestsFieldCopy = G),
+      (l.audienceLocationFieldCopy = z));
   },
   226,
 );

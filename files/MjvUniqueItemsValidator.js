@@ -7,29 +7,42 @@ __d(
       s = 16;
     function u(t, n) {
       var r = n.length;
+      if (r <= 1) return null;
+      if (r === 2) {
+        var o = n[0],
+          a = n[1];
+        return o === a ||
+          (typeof o == "object" &&
+            o !== null &&
+            typeof a == "object" &&
+            a !== null &&
+            t.isEqual(o, a))
+          ? { i: 1, j: 0 }
+          : null;
+      }
       if (r <= s) {
-        for (var o = 0; o < r; o++) {
-          var a = n[o];
-          if (typeof a == "object" && a !== null) return c(t, n);
-          for (var i = 0; i < o; i++) if (n[i] === a) return c(t, n);
+        for (var i = 0; i < r; i++) {
+          var l = n[i];
+          if (typeof l == "object" && l !== null) return c(t, n);
+          for (var u = 0; u < i; u++) if (n[u] === l) return c(t, n);
         }
         return null;
       }
-      for (var l = new Set(), u = 0; u < r; u++) {
-        var d = n[u];
-        if (typeof d == "object" && d !== null) return c(t, n);
-        l.add(d);
+      for (var d = new Set(), m = 0; m < r; m++) {
+        var p = n[m];
+        if (typeof p == "object" && p !== null) return c(t, n);
+        d.add(p);
       }
-      if (l.size === r) return null;
-      for (var m = new Map(), p = -1, _ = -1, f = 0; f < r; f++) {
-        var g = n[f];
-        if (typeof g == "object" && g !== null) return c(t, n);
-        if (!e.isNaN(g)) {
-          var h = m.get(g);
-          (h !== void 0 && ((p = f), (_ = h)), m.set(g, f));
+      if (d.size === r) return null;
+      for (var _ = new Map(), f = -1, g = -1, h = 0; h < r; h++) {
+        var y = n[h];
+        if (typeof y == "object" && y !== null) return c(t, n);
+        if (!e.isNaN(y)) {
+          var C = _.get(y);
+          (C !== void 0 && ((f = h), (g = C)), _.set(y, h));
         }
       }
-      return p === -1 ? null : { i: p, j: _ };
+      return f === -1 ? null : { i: f, j: g };
     }
     function c(e, t) {
       for (var n = -1, r = -1, o = 0; o < t.length; o++)

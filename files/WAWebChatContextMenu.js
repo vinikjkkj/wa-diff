@@ -29,6 +29,7 @@ __d(
     "WDSIconWdsIcTransferOwnership.react",
     "WDSMenuItem.react",
     "cr:23046",
+    "cr:23327",
     "react",
   ],
   function (t, n, r, o, a, i, l, s) {
@@ -70,16 +71,16 @@ __d(
         l = t.cellRef,
         m = t.chatId,
         g = t.chatListIndex,
-        h = t.groupMetadata,
-        y = t.isCAG,
-        C = t.isFavorite,
-        b = t.kind,
-        v = t.multiSelection,
-        S = t.onStartMultiSelect,
-        R = t.searchQuery,
-        L = t.selectableState,
-        E = f(R, g),
-        k = [
+        y = t.groupMetadata,
+        C = t.isCAG,
+        b = t.isFavorite,
+        v = t.kind,
+        S = t.multiSelection,
+        R = t.onStartMultiSelect,
+        L = t.searchQuery,
+        E = t.selectableState,
+        k = f(L, g),
+        I = [].concat(h(m), [
           p.jsx(
             r("WAWebChatContextMenuItemAddContact.react"),
             { chatId: m },
@@ -87,20 +88,20 @@ __d(
           ),
           p.jsx(
             r("WAWebChatContextMenuItemArchive.react"),
-            { chatId: m, loggingParams: E },
+            { chatId: m, loggingParams: k },
             "Archive",
           ),
           p.jsx(r("WAWebChatContextMenuItemLock.react"), { chatId: m }, "Lock"),
           p.jsx(r("WAWebChatContextMenuItemMute.react"), { chatId: m }, "Mute"),
           p.jsx(
             r("WAWebChatContextMenuItemPin.react"),
-            { chatId: m, cellRef: l, loggingParams: E },
+            { chatId: m, cellRef: l, loggingParams: k },
             "Pin",
           ),
-        ];
+        ]);
       if (
         (o("WAWebChatAssignmentUtils").canAssignChats() &&
-          k.push(
+          I.push(
             p.jsx(r("WDSMenuItem.react"), {
               Icon: r("WDSIconWdsIcTransferOwnership.react"),
               title: s._(/*BTDS*/ ""),
@@ -108,31 +109,31 @@ __d(
               testid: "mi-assign-chat",
             }),
           ),
-        k.push(
+        I.push(
           p.jsx(r("WAWebChatContextMenuItemMarkUnread.react"), { chatId: m }),
         ),
         o("WAWebInboxFiltersGatingUtils").inboxFavoritesEnabled())
       ) {
-        var I, T;
-        (C
-          ? ((T = o(
+        var T, D;
+        (b
+          ? ((D = o(
               "WAWebL10NIsUsingSupportedBritishEnglishLocale",
             ).isUsingSupportedBritishEnglishLocale()
               ? s._(/*BTDS*/ "")
               : s._(/*BTDS*/ "")),
-            (I = _))
-          : ((T = o(
+            (T = _))
+          : ((D = o(
               "WAWebL10NIsUsingSupportedBritishEnglishLocale",
             ).isUsingSupportedBritishEnglishLocale()
               ? s._(/*BTDS*/ "")
               : s._(/*BTDS*/ "")),
-            (I = r("WDSIconIcFavorite.react"))),
-          k.push(
+            (T = r("WDSIconIcFavorite.react"))),
+          I.push(
             p.jsx(
               r("WDSMenuItem.react"),
               {
-                Icon: I,
-                title: T,
+                Icon: T,
+                title: D,
                 onPress: function () {
                   var t = o("WAWebGetMaybeChatById").getMaybeChatById(m);
                   if (t == null) {
@@ -161,7 +162,7 @@ __d(
         (n("cr:23046") == null
           ? void 0
           : n("cr:23046").isWindowsHybridEnabled()) === !0 &&
-        k.push(
+        I.push(
           p.jsx(
             r("WDSMenuItem.react"),
             {
@@ -185,7 +186,7 @@ __d(
             "close-chat",
           ),
         );
-      var D = function () {
+      var x = function () {
         var e = o("WAWebGetMaybeChatById").getMaybeChatById(m);
         if (e == null) {
           o("WALogger").WARN(
@@ -198,32 +199,32 @@ __d(
         }
         o("WAWebChatContextMenuItemEditLabel.react").handleLabelMenuItemClick({
           chat: e,
-          multiSelection: v,
-          onStartMultiSelect: S,
-          searchQuery: R,
-          selectableState: L,
+          multiSelection: S,
+          onStartMultiSelect: R,
+          searchQuery: L,
+          selectableState: E,
         });
       };
-      (k.push(
+      (I.push(
         p.jsx(r("WAWebChatContextMenuItemEditList.react"), {
           chatId: m,
           displayContext: "chat-list",
-          onSMBLabelMenuItemClick: D,
+          onSMBLabelMenuItemClick: x,
         }),
       ),
-        k.push(p.jsx(r("WAWebDropdownItemSeparator.react"), {})),
+        I.push(p.jsx(r("WAWebDropdownItemSeparator.react"), {})),
         m.isBot() ||
-          k.push(
+          I.push(
             p.jsx(r("WAWebChatContextMenuItemBlock.react"), { chatId: m }),
           ));
-      var x = s._(/*BTDS*/ "");
+      var $ = s._(/*BTDS*/ "");
       return (
-        k.push(
+        I.push(
           p.jsx(
             r("WDSMenuItem.react"),
             {
               Icon: r("WDSIconIcDoNotDisturbOn.react"),
-              title: x,
+              title: $,
               onPress: function () {
                 var e = o("WAWebGetMaybeChatById").getMaybeChatById(m);
                 if (e == null) {
@@ -235,7 +236,7 @@ __d(
                   );
                   return;
                 }
-                o("WAWebCmd").Cmd.clearChat(e, { loggingParams: E });
+                o("WAWebCmd").Cmd.clearChat(e, { loggingParams: k });
               },
               testid: "mi-clear",
               destructive: !0,
@@ -243,26 +244,31 @@ __d(
             "clear",
           ),
         ),
-        k.push(
+        I.push(
           p.jsx(
             r("WAWebChatContextMenuItemDelete.react"),
-            { chatId: m, loggingParams: E },
+            { chatId: m, loggingParams: k },
             "Delete",
           ),
         ),
-        k.push.apply(
-          k,
+        I.push.apply(
+          I,
           o(
             "WAWebChatCellDebugMenuItems.react",
           ).getWAWebChatCellDebugMenuItemsFor({
             chatId: m,
-            groupMetadata: h,
-            isCAG: y,
-            kind: b,
+            groupMetadata: y,
+            isCAG: C,
+            kind: v,
           }),
         ),
-        k
+        I
       );
+    }
+    function h(e) {
+      return n("cr:23327") == null
+        ? []
+        : [p.jsx(n("cr:23327"), { chatId: e }, "ViewInfo")];
     }
     ((l.getChatListLoggingParams = f), (l.getChatContextMenuItems = g));
   },

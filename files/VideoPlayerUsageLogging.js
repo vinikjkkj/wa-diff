@@ -78,6 +78,7 @@ __d(
           ));
     }
     var g = {
+      VideoPlayerMoqImplementation: "comet_moq",
       VideoPlayerNextgendashImplementation: "comet_nextgendash",
       VideoPlayerOzImplementation: "comet_oz",
       VideoPlayerProgressiveImplementation: "comet_progressive",

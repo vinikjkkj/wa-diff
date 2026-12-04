@@ -1,9 +1,11 @@
 __d(
   "WAWebPathfinderKeyboard",
   [
+    "WAWebAppPortalContainers",
     "WAWebPathfinderAccountToken",
     "WAWebPathfinderEditKey",
     "WAWebPathfinderFieldEmptiness",
+    "WAWebPathfinderHealthReporter",
     "WAWebPathfinderHeldBackScreen",
     "WAWebPathfinderHeldBackSurface",
     "WAWebPathfinderLogger",
@@ -28,21 +30,53 @@ __d(
         ? !e.has(t.type)
         : t instanceof HTMLTextAreaElement || t.isContentEditable;
     }
-    var u = 2e3,
-      c = null,
-      d = null,
-      m = new WeakMap(),
-      p = 0,
+    var u = [o("WAWebAppPortalContainers").APP_ROOT_ID]
+        .concat(o("WAWebAppPortalContainers").APP_PORTAL_ANCHOR_IDS)
+        .map(function (e) {
+          return "#" + e;
+        })
+        .concat(
+          "[" + o("WAWebAppPortalContainers").APP_PORTAL_MARKER_ATTR + "]",
+        )
+        .join(", "),
+      c = new WeakMap(),
+      d = !1;
+    function m(e) {
+      if (!r("justknobx")._("1102")) return !0;
+      var t = c.get(e);
+      if (t != null) return t;
+      if (
+        document.getElementById(o("WAWebAppPortalContainers").APP_ROOT_ID) ==
+        null
+      )
+        return (
+          d ||
+            ((d = !0),
+            o("WAWebPathfinderHealthReporter").recordPathfinderHealthCounter(
+              o("WAWebPathfinderHealthReporter")
+                .COUNTER_EDIT_CONTAINMENT_UNRESOLVED,
+              1,
+            )),
+          !0
+        );
+      var n = e.closest(u) != null;
+      return (c.set(e, n), n);
+    }
+    var p = 2e3,
       _ = null,
       f = null,
-      g = null,
-      h = null,
+      g = new WeakMap(),
+      h = 0,
       y = null,
       C = null,
-      b = 0,
+      b = null,
       v = null,
-      S = new WeakSet();
-    function R(e) {
+      S = null,
+      R = null,
+      L = 0,
+      E = null,
+      k = new WeakSet();
+    function I(e) {
       var t,
         n,
         r,
@@ -59,41 +93,42 @@ __d(
         ? t
         : null;
     }
-    function L(e) {
+    function T(e) {
       var t,
         n = e.target;
       !(n instanceof HTMLElement) ||
         !s(n) ||
         r("justknobx")._("8647") ||
-        S.has(n) ||
-        (C != null && window.clearTimeout(C),
-        (f = n),
-        (g = (t = _ != null && m.get(n) === _ ? d : null) != null ? t : R(n)),
-        (h = o(
+        !m(n) ||
+        k.has(n) ||
+        (R != null && window.clearTimeout(R),
+        (C = n),
+        (b = (t = y != null && g.get(n) === y ? f : null) != null ? t : I(n)),
+        (v = o(
           "WAWebPathfinderAccountToken",
         ).getPathfinderCaptureAccountToken()),
-        (y = D()),
-        (v = b),
-        (C = window.setTimeout(function () {
-          C = null;
-          var e = f,
-            t = g,
-            n = h,
-            r = y,
-            a = v;
+        (S = N()),
+        (E = L),
+        (R = window.setTimeout(function () {
+          R = null;
+          var e = C,
+            t = b,
+            n = v,
+            r = S,
+            a = E;
           if (
-            ((f = null),
-            (g = null),
-            (h = null),
-            (y = null),
+            ((C = null),
+            (b = null),
             (v = null),
-            !(e == null || r == null || r !== D()))
+            (S = null),
+            (E = null),
+            !(e == null || r == null || r !== N()))
           ) {
             var i = o("WAWebPathfinderFieldEmptiness").getContentChangedIsEmpty(
               e,
             );
             i != null &&
-              (E(e, a),
+              (D(e, a),
               o("WAWebPathfinderLogger").emitPathfinderEvent({
                 accountTokenAtCapture: n,
                 eventType: "CONTENT_CHANGED",
@@ -105,35 +140,44 @@ __d(
                 timestampMs: Date.now(),
               }));
           }
-        }, u)));
+        }, p)));
     }
-    function E(e, t) {
-      t === b && S.add(e);
+    function D(e, t) {
+      t === L && k.add(e);
     }
-    function k() {
-      (C != null && (window.clearTimeout(C), (C = null)),
-        (f = null),
-        (g = null),
-        (h = null),
-        (y = null),
-        (v = null));
+    function x() {
+      (R != null && (window.clearTimeout(R), (R = null)),
+        (C = null),
+        (b = null),
+        (v = null),
+        (S = null),
+        (E = null));
     }
-    function I(e) {
+    function $(e) {
       var t = e.target;
       if (!(!(t instanceof HTMLElement) || !s(t))) {
-        (b++,
+        if (
+          (L++,
           o("WAWebPathfinderFieldEmptiness").markPasswordField(t),
-          S.delete(t));
+          k.delete(t),
+          !m(t))
+        ) {
+          o("WAWebPathfinderHealthReporter").recordPathfinderHealthCounter(
+            o("WAWebPathfinderHealthReporter").COUNTER_EDIT_CONTAINMENT_SKIPPED,
+            1,
+          );
+          return;
+        }
         var n = o("WAWebPathfinderEditKey").getStableEditKey(t);
         n != null &&
-          c !== n &&
-          ((c = n),
-          (_ = p++),
-          m.set(t, _),
-          (d = R(t)),
+          _ !== n &&
+          ((_ = n),
+          (y = h++),
+          g.set(t, y),
+          (f = I(t)),
           o("WAWebPathfinderLogger").emitPathfinderEvent({
             eventType: "BEGIN_EDITING",
-            heldBackSurface: d,
+            heldBackSurface: f,
             isInputEmpty: o("WAWebPathfinderFieldEmptiness").getLoggedIsEmpty(
               t,
             ),
@@ -143,22 +187,22 @@ __d(
           }));
       }
     }
-    function T(e) {
+    function P(e) {
       var t = e.target;
-      if (!(!(t instanceof HTMLElement) || !s(t))) {
+      if (!(!(t instanceof HTMLElement) || !s(t)) && !(!M(t) && !m(t))) {
         var n =
-          _ != null && m.get(t) === _
-            ? c
+          y != null && g.get(t) === y
+            ? _
             : o("WAWebPathfinderEditKey").getStableEditKey(t);
         if (n == null) {
-          c = null;
+          _ = null;
           return;
         }
-        if (c === n) {
-          var r = d;
-          ((c = null),
-            (_ = null),
-            (d = null),
+        if (_ === n) {
+          var r = f;
+          ((_ = null),
+            (y = null),
+            (f = null),
             o("WAWebPathfinderLogger").emitPathfinderEvent({
               eventType: "END_EDITING",
               heldBackSurface: r,
@@ -172,14 +216,17 @@ __d(
         }
       }
     }
-    function D() {
+    function N() {
       var e = o("WAWebUnifiedSession").UnifiedSessionManager.getSessionId();
       return e !== "" ? e : null;
     }
-    ((l.handleInput = L),
-      (l.discardPendingContentChanged = k),
-      (l.handleFocusIn = I),
-      (l.handleFocusOut = T));
+    function M(e) {
+      return y != null && g.get(e) === y;
+    }
+    ((l.handleInput = T),
+      (l.discardPendingContentChanged = x),
+      (l.handleFocusIn = $),
+      (l.handleFocusOut = P));
   },
   98,
 );

@@ -346,7 +346,7 @@ __d(
         return t === e || t.endsWith("." + e);
       });
     }
-    var q = ["internalfb.com", "internalmeta.com"];
+    var q = ["fburl.com", "internalfb.com", "internalmeta.com"];
     ((l.putDraftInChat = p),
       (l.sendResultInChat = _),
       (l.withCommandToken = f),

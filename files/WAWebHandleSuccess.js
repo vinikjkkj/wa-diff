@@ -14,6 +14,7 @@ __d(
     "WAWebCryptoEncKeyHelper",
     "WAWebDbEncryptionKey",
     "WAWebEnvironment",
+    "WAWebForceFlushWamBuffers",
     "WAWebMediaHosts",
     "WAWebOfflineResumeUtils",
     "WAWebOfflineSyncQplSession",
@@ -24,6 +25,8 @@ __d(
     "WAWebUpdateMeLidUtils",
     "WAWebUserPrefsGeneral",
     "WAWebUserPrefsMeUser",
+    "WAWebWamDeviceLinkReporter",
+    "WAWebWamPageLoadReporter",
     "WAWebWidFactory",
     "WAWebWindowsHybridBridgeInitiator",
     "cr:17219",
@@ -75,6 +78,7 @@ __d(
         );
       var s = l.success;
       (o("WAWebChatdLoginIdentity").onChatdLoginSucceeded(),
+        _(),
         o("WAWebUpdateClockSkewUtils").updateClockSkew(s.ts),
         o("WAWebUpdateMeLidUtils").updateMeLid(
           s.lid != null ? o("WAWebWidFactory").createWid(s.lid) : null,
@@ -97,33 +101,39 @@ __d(
           "WAWebCryptoEncKeyHelper",
         ).generateFinalDbEncryptionAndFtsKeyForInvoker(u),
         o("WAWebOfflineResumeUtils").startGroupsAndContactsRestoreAtLogin(),
-        r("WAWebEnvironment").isWindows && r("justknobx")._("5257") && _(u),
+        r("WAWebEnvironment").isWindows && r("justknobx")._("5257") && f(u),
         d == null || (n = d.contacts) == null || n.initialize());
       var c = (a = s.abpropsRefreshId) != null ? a : 0,
         p = o("WAWebABPropsLocalStorage").getRefreshId(),
-        g = r("justknobx")._("2086"),
-        h = o("WAWebABPropsLocalStorage").getWebRefreshId();
+        h = r("justknobx")._("2086"),
+        y = o("WAWebABPropsLocalStorage").getWebRefreshId();
       if (
-        (h !== g && o("WAWebABPropsLocalStorage").setWebRefreshId(g),
-        (c !== 0 && p !== c) || (g !== 0 && h !== g))
+        (y !== h && o("WAWebABPropsLocalStorage").setWebRefreshId(h),
+        (c !== 0 && p !== c) || (h !== 0 && y !== h))
       ) {
-        var y = o("WAWebABPropsLocalStorage").isABPropsAfterFirstSync();
-        y &&
+        var C = o("WAWebABPropsLocalStorage").isABPropsAfterFirstSync();
+        C &&
           (await o("WAWebAbPropsSyncJob").syncABPropsTask({
-            localRefreshId: p !== c ? p : h,
+            localRefreshId: p !== c ? p : y,
             shouldSendHash: !1,
           }));
       }
-      var C = (i = s.groupAbpropsRefreshId) != null ? i : 0,
-        b = o("WAWebABPropsLocalStorage").getGroupAbPropsRefreshId();
-      (C !== 0 &&
-        C !== b &&
+      var b = (i = s.groupAbpropsRefreshId) != null ? i : 0,
+        v = o("WAWebABPropsLocalStorage").getGroupAbPropsRefreshId();
+      (b !== 0 &&
+        b !== v &&
         o("WAWebABPropsLocalStorage").setGroupAbPropsEmergencyPushTimestamp(
           s.ts,
         ),
-        await f(1e3));
+        await g(1e3));
     }
-    async function _(e) {
+    function _() {
+      !o("WAWebWamDeviceLinkReporter").hasPendingDeviceLinkEvent() ||
+        !r("justknobx")._("8929") ||
+        (o("WAWebWamPageLoadReporter").startWamProcessing() &&
+          o("WAWebForceFlushWamBuffers").forceFlushAllWamAndQplBuffers(!1));
+    }
+    async function f(e) {
       var t = d == null ? void 0 : d.serverEncKeySaltBridge;
       if (t == null) {
         o("WALogger").ERROR(
@@ -138,7 +148,7 @@ __d(
         r = o("WABase64").encodeB64(n.encode(e));
       await t.setServerEncKeySalt(r);
     }
-    async function f(e) {
+    async function g(e) {
       try {
         await o("WAPromiseTimeout").promiseTimeout(
           o("WAWebMediaHosts").mediaHosts.forceRefresh(

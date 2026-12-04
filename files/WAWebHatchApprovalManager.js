@@ -1,7 +1,7 @@
 __d(
   "WAWebHatchApprovalManager",
-  [],
-  function (t, n, r, o, a, i) {
+  ["WAWebHatchCheckoutWalletGroups"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
     var e = (function () {
         function e() {
@@ -14,7 +14,8 @@ __d(
             (this.$7 = new Set()),
             (this.$8 = new Set()),
             (this.$9 = new Map()),
-            (this.$10 = []));
+            (this.$10 = new Map()),
+            (this.$11 = []));
         }
         var t = e.prototype;
         return (
@@ -39,7 +40,7 @@ __d(
                 (this.$4.set(t.approvalId, t), this.$8.delete(t.approvalId));
                 return;
               }
-              (this.$1.set(t.approvalId, t), this.$11());
+              (this.$1.set(t.approvalId, t), this.$12());
             }
           }),
           (t.holdForRefresh = function (t) {
@@ -54,7 +55,7 @@ __d(
               (this.$4.set(t, null), this.$8.delete(t));
               return;
             }
-            this.$1.delete(t) && this.$11();
+            this.$1.delete(t) && this.$12();
           }),
           (t.beginDecision = function (t) {
             var e = this.$1.get(t);
@@ -62,7 +63,7 @@ __d(
               (this.$4.set(t, e),
               this.$7.delete(t),
               this.$1.delete(t),
-              this.$11());
+              this.$12());
           }),
           (t.watchOutcome = function (t, n) {
             this.$5.set(t, n);
@@ -75,7 +76,7 @@ __d(
               !!this.$5.has(t))
             ) {
               if (this.$9.has(t)) {
-                this.$12(t, this.$9.get(t));
+                this.$13(t, this.$9.get(t));
                 return;
               }
               this.$6.add(t);
@@ -86,23 +87,31 @@ __d(
             this.$4.delete(t);
             var n = this.$8.delete(t);
             return (
-              this.$6.has(t) || (this.$5.delete(t), this.$9.delete(t)),
+              this.$6.has(t) ||
+                (this.$9.has(t) && this.$10.set(t, this.$9.get(t)),
+                this.$5.delete(t),
+                this.$9.delete(t)),
               this.$3.has(t)
                 ? !1
                 : n
                   ? !0
                   : e == null
                     ? !1
-                    : (this.$1.set(t, e), this.$11(), !0)
+                    : (this.$1.set(t, e), this.$12(), !0)
             );
           }),
+          (t.takeOutcomeSettledWhileDeciding = function (t) {
+            if (!this.$10.has(t)) return null;
+            var e = this.$10.get(t);
+            return (this.$10.delete(t), { outcomeLabel: e });
+          }),
           (t.getFundedCheckout = function (t) {
-            return u(this.$1.get(t));
+            return c(this.$1.get(t));
           }),
           (t.hasCheckoutPaymentOption = function (t, n) {
             var e;
             return (
-              ((e = u(this.$1.get(t))) == null
+              ((e = c(this.$1.get(t))) == null
                 ? void 0
                 : e.paymentOptions.some(function (e) {
                     return e.paymentId === n;
@@ -111,14 +120,14 @@ __d(
           }),
           (t.applyCheckoutPaymentOption = function (t, n) {
             var e = this.$1.get(t),
-              r = u(e);
+              r = c(e);
             if (e == null || r == null) return !1;
             var o = r.paymentOptions.find(function (e) {
               return e.paymentId === n;
             });
             if (o == null) return !1;
-            var a = c(e, o);
-            return a == null ? !1 : (this.$1.set(t, a), this.$11(), !0);
+            var a = d(e, o);
+            return a == null ? !1 : (this.$1.set(t, a), this.$12(), !0);
           }),
           (t.settleApproval = function (t, n) {
             var e = !this.$3.has(t);
@@ -126,12 +135,12 @@ __d(
               this.$4.delete(t),
               this.$8.delete(t),
               this.$7.delete(t),
-              (this.$1.delete(t) || e) && this.$11(),
+              (this.$1.delete(t) || e) && this.$12(),
               this.$6.has(t)
-                ? this.$12(t, n)
+                ? this.$13(t, n)
                 : this.$5.has(t) && !this.$9.has(t) && this.$9.set(t, n));
           }),
-          (t.$12 = function (t, n) {
+          (t.$13 = function (t, n) {
             var e = this.$5.get(t);
             (this.$5.delete(t),
               this.$6.delete(t),
@@ -140,26 +149,26 @@ __d(
           }),
           (t.subscribe = function (t) {
             var e = this;
-            this.$10.push(t);
+            this.$11.push(t);
             var n = !1;
             return function () {
               if (!n) {
                 n = !0;
-                var r = e.$10.indexOf(t);
-                r !== -1 && e.$10.splice(r, 1);
+                var r = e.$11.indexOf(t);
+                r !== -1 && e.$11.splice(r, 1);
               }
             };
           }),
-          (t.$11 = function () {
+          (t.$12 = function () {
             this.$2 = Array.from(this.$1.values());
-            for (var e of [].concat(this.$10)) e();
+            for (var e of [].concat(this.$11)) e();
           }),
           e
         );
       })(),
-      l = new e(),
-      s = l;
-    function u(e) {
+      s = new e(),
+      u = s;
+    function c(e) {
       var t;
       return (t = e == null ? void 0 : e.shopifyCheckout) != null
         ? t
@@ -167,26 +176,49 @@ __d(
           ? void 0
           : e.browserCheckout;
     }
-    function c(e, t) {
-      var n = e.browserCheckout,
-        r = e.shopifyCheckout,
-        o = {
+    function d(e, t) {
+      var n,
+        r = e.browserCheckout,
+        o = e.shopifyCheckout,
+        a = {
           paymentId: t.paymentId,
           paymentMethodLabel: t.paymentMethodLabel,
           cardBrand: t.cardBrand,
           cardLast4: t.cardLast4,
-        };
-      return r != null
-        ? babelHelpers.extends({}, e, {
-            shopifyCheckout: babelHelpers.extends({}, r, o),
+        },
+        i = (n = e.serverPaymentProvider) != null ? n : m(e),
+        l = babelHelpers.extends({}, e, {
+          serverPaymentProvider: i,
+          paymentProvider:
+            i != null && i.wallet === p(t.paymentMethod) ? i.provider : void 0,
+        });
+      return o != null
+        ? babelHelpers.extends({}, l, {
+            shopifyCheckout: babelHelpers.extends({}, o, a),
           })
-        : n != null
-          ? babelHelpers.extends({}, e, {
-              browserCheckout: babelHelpers.extends({}, n, o),
+        : r != null
+          ? babelHelpers.extends({}, l, {
+              browserCheckout: babelHelpers.extends({}, r, a),
             })
           : null;
     }
-    i.default = s;
+    function m(e) {
+      var t = e.paymentProvider;
+      if (t == null) return null;
+      var n = c(e),
+        r = o("WAWebHatchCheckoutWalletGroups").fundingOptionId(n),
+        a =
+          n == null
+            ? void 0
+            : n.paymentOptions.find(function (e) {
+                return e.paymentId === r;
+              });
+      return a == null ? null : { wallet: p(a.paymentMethod), provider: t };
+    }
+    function p(e) {
+      return e.trim().toLowerCase();
+    }
+    l.default = u;
   },
-  66,
+  98,
 );

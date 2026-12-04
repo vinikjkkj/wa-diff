@@ -37,7 +37,6 @@ __d(
     "WAWebMessageCommunityWelcomeAdminTitle.react",
     "WAWebMessageCommunityWelcomeMemberTitle.react",
     "WAWebMsgModelUtils",
-    "WAWebSystemMessageGatingUtils",
     "WAWebUserUtils",
     "WAWebWidFormat",
   ],
@@ -375,37 +374,16 @@ __d(
       );
     }
     function c(e, t) {
-      return o(
-        "WAWebSystemMessageGatingUtils",
-      ).systemMessageTerminalPeriodsEnabled()
-        ? s._(/*BTDS*/ "", [s._param("name", e), s._param("new_number", t)])
-        : s._(/*BTDS*/ "", [s._param("name", e), s._param("new_number", t)]);
+      return s._(/*BTDS*/ "", [s._param("name", e), s._param("new_number", t)]);
     }
     function d(e, t) {
-      var n = o(
-        "WAWebSystemMessageGatingUtils",
-      ).systemMessageTerminalPeriodsEnabled();
-      return e
-        ? n
-          ? s._(/*BTDS*/ "")
-          : s._(/*BTDS*/ "")
-        : n
-          ? s._(/*BTDS*/ "", [s._param("name", t)])
-          : s._(/*BTDS*/ "", [s._param("name", t)]);
+      return e ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "", [s._param("name", t)]);
     }
     function m(e) {
-      return o(
-        "WAWebSystemMessageGatingUtils",
-      ).systemMessageTerminalPeriodsEnabled()
-        ? s._(/*BTDS*/ "", [s._param("participants", e)]).toString()
-        : s._(/*BTDS*/ "", [s._param("participants", e)]).toString();
+      return s._(/*BTDS*/ "", [s._param("participants", e)]).toString();
     }
     function p(e) {
-      return o(
-        "WAWebSystemMessageGatingUtils",
-      ).systemMessageTerminalPeriodsEnabled()
-        ? s._(/*BTDS*/ "", [s._param("participants", e)]).toString()
-        : s._(/*BTDS*/ "", [s._param("participants", e)]).toString();
+      return s._(/*BTDS*/ "", [s._param("participants", e)]).toString();
     }
     l.default = u;
   },

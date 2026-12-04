@@ -84,6 +84,7 @@ __d(
         "CanonicalAuthV2MintThrottle",
         "CanonicalAuthV2LastValidatedAtMs",
         "InboundMsgQueueMayHaveRows",
+        "IntegrityGroupHashSalt",
       ]),
       u = Object.freeze(
         babelHelpers.extends(

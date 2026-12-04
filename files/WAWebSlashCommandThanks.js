@@ -331,15 +331,17 @@ __d(
               }),
               I(t, i, r));
           },
-          onResult: function (n) {
+          onResult: function (n, o, a) {
             return x({
               context: t,
               isOurDraft: r,
               progress: p,
               ref: n,
               sentStart: d,
+              shortLink: a,
             });
           },
+          shortLink: !0,
           startUrl: u,
           windowName: "wa_employee_thanks_" + i,
         });
@@ -394,23 +396,25 @@ __d(
         i = t.progress,
         l = t.ref,
         s = t.sentStart,
-        u = r.chat,
-        c = o("WAWebSlashCommandHandBack").appendToDraftInChat(r, a, l),
-        d =
+        u = t.shortLink,
+        c = r.chat,
+        d = o("WAWebSlashCommandHandBack").appendToDraftInChat(r, a, l),
+        m =
           s != null
             ? o("WAWebSlashCommandHandBack").sendResultInChat(
                 r,
-                c,
+                d,
                 l,
                 s + " " + l,
               )
             : (e || (e = n("Promise"))).resolve(!1);
-      d.then(function (e) {
-        ($({ chat: u, outcome: c, progress: i, ref: l, sent: e }),
+      m.then(function (e) {
+        ($({ chat: c, outcome: d, progress: i, ref: l, sent: e }),
           o("WAWebSlashCommandsUsageLogger").logThanksResult({
-            chat: u,
-            outcome: c,
+            chat: c,
+            outcome: d,
             sent: e,
+            shortLink: u,
           }));
       });
     }

@@ -162,10 +162,11 @@ __d(
       return e[t] !== void 0;
     }
     function A(t, n, r) {
-      var o = M(t, n);
-      w(o) &&
-        ((e[o].timeout_sec = r),
-        e[o].devModeLogger("Timeout set to %s sec", r),
+      var o = M(t, n),
+        a = e[o];
+      a !== void 0 &&
+        ((a.timeout_sec = r),
+        a.devModeLogger("Timeout set to %s sec", r),
         F(o));
     }
     function F(t) {

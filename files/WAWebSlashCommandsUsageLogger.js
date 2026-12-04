@@ -89,6 +89,7 @@ __d(
                   assignee_kind: t.assigneeKind,
                   participant_count: t.participantCount,
                   skipped_count: t.skippedCount,
+                  short_link: t.shortLink,
                 });
               });
           });
@@ -181,29 +182,26 @@ __d(
             transport: o == null ? void 0 : o.transport,
             latency: o != null ? $(r - o.startedAt) : void 0,
           };
-        t.outcome != null
-          ? ((h = h.filter(function (e) {
-              return e !== o;
-            })),
-            C(
-              babelHelpers.extends(
-                {},
-                a,
-                {
-                  action: "command_followup_done",
-                  handback: t.outcome,
-                  result: x(t.outcome, t.sent === !0),
-                },
-                t.assigneeKind != null ? { assigneeKind: t.assigneeKind } : {},
-              ),
-            ))
-          : C(
-              babelHelpers.extends({}, a, {
-                action: "command_fallback",
-                fallbackReason: t.fallbackReason,
-                fallbackKind: P(t.fallbackReason, t.fallbackOpened === !0),
-              }),
-            );
+        if (t.outcome != null) {
+          h = h.filter(function (e) {
+            return e !== o;
+          });
+          var i = babelHelpers.extends({}, a, {
+            action: "command_followup_done",
+            handback: t.outcome,
+            result: x(t.outcome, t.sent === !0),
+          });
+          (t.assigneeKind != null && (i.assigneeKind = t.assigneeKind),
+            t.shortLink != null && (i.shortLink = t.shortLink),
+            C(i));
+        } else
+          C(
+            babelHelpers.extends({}, a, {
+              action: "command_fallback",
+              fallbackReason: t.fallbackReason,
+              fallbackKind: P(t.fallbackReason, t.fallbackOpened === !0),
+            }),
+          );
       } catch (e) {
         T(e);
       }

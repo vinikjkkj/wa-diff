@@ -4,7 +4,82 @@ __d(
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e = "[MAIBA_RECOMMEND_MEDIA]";
-    function u(t, n) {
+    function u(e) {
+      if (e == null || typeof e != "object" || Array.isArray(e)) return {};
+      var t = e.ad_name,
+        n = e.added,
+        r = e.days,
+        o = e.error,
+        a = e.labels,
+        i = e.max,
+        l = e.sources,
+        s = e.total,
+        u = {};
+      return (
+        typeof t == "string" && (u.ad_name = t),
+        typeof n == "number" && (u.added = n),
+        typeof s == "number" && (u.total = s),
+        typeof r == "number" && (u.days = r),
+        typeof o == "string" && (u.error = o),
+        typeof i == "number" && (u.max = i),
+        Array.isArray(a) &&
+          (u.labels = a.flatMap(function (e) {
+            if (
+              e == null ||
+              typeof e != "object" ||
+              typeof e.source != "string" ||
+              typeof e.kind != "string"
+            )
+              return [];
+            var t = { kind: e.kind, source: e.source };
+            return (
+              typeof e.number == "number" && (t.number = e.number),
+              typeof e.caption == "string" &&
+                e.caption !== "" &&
+                (t.caption = e.caption),
+              typeof e.ad_name == "string" && (t.ad_name = e.ad_name),
+              [t]
+            );
+          })),
+        Array.isArray(l) &&
+          (u.sources = l.flatMap(function (e) {
+            return e != null &&
+              typeof e == "object" &&
+              typeof e.source == "string" &&
+              typeof e.status == "string"
+              ? [{ source: e.source, status: e.status }]
+              : [];
+          })),
+        u
+      );
+    }
+    function c(e) {
+      if (typeof e != "string" || e === "") return [];
+      var t = null;
+      try {
+        t = JSON.parse(e);
+      } catch (e) {
+        return [];
+      }
+      return Array.isArray(t)
+        ? t.flatMap(function (e) {
+            return e != null &&
+              typeof e == "object" &&
+              typeof e.code == "string" &&
+              typeof e.text == "string"
+              ? [{ code: e.code, params: u(e.params), text: e.text }]
+              : [];
+          })
+        : [];
+    }
+    function d(e) {
+      return JSON.stringify(
+        e.map(function (e) {
+          return e.text;
+        }),
+      );
+    }
+    function m(t, n) {
       return (
         e +
         "\n" +
@@ -15,7 +90,7 @@ __d(
         ])
       );
     }
-    function c(t) {
+    function p(t) {
       if (t == null || t.length > 256 || !t.startsWith(e + "\n")) return null;
       try {
         var n = JSON.parse(t.slice(e.length + 1));
@@ -33,11 +108,14 @@ __d(
         return null;
       }
     }
-    function d(e) {
+    function _(e) {
       var t;
-      return ((t = c(e)) == null ? void 0 : t.action) === "retry";
+      return ((t = p(e)) == null ? void 0 : t.action) === "retry";
     }
-    function m(e, t, n) {
+    function f() {
+      return String(s._(/*BTDS*/ ""));
+    }
+    function g(e, t, n) {
       var r = new Map(
           e.map(function (e) {
             return [e.id, e];
@@ -50,21 +128,52 @@ __d(
               n = e.adID,
               a = e.selectedTileIDs,
               i = [],
-              l = new Set(),
+              l = [],
               s = new Set(),
-              u = [];
+              u = new Set(),
+              c = [],
+              d = [];
             (a.forEach(function (e) {
               var t = r.get(e);
               if (
                 (t == null ? void 0 : t.video_id) != null &&
-                t.video_id !== ""
+                t.video_id !== "" &&
+                t.reuse_status === "needs_import" &&
+                (t.media_source === "facebook_page" ||
+                  t.media_source === "instagram") &&
+                t.media_source_id != null &&
+                (t.ig_media_id != null || t.post_id != null)
+              ) {
+                o = !0;
+                var n = t.media_source_id,
+                  a = t.video_id,
+                  m = t.ig_media_id,
+                  p = t.post_id;
+                (l.push("video:" + a),
+                  c.push(
+                    m != null
+                      ? { ig_media_id: m, page_id: n, video_id: a }
+                      : {
+                          page_id: n,
+                          post_id: p != null ? p : "",
+                          video_id: a,
+                        },
+                  ));
+              } else if (
+                (t == null ? void 0 : t.video_id) != null &&
+                t.video_id !== "" &&
+                !(
+                  t.reuse_status === "needs_import" &&
+                  (t.media_source === "facebook_page" ||
+                    t.media_source === "instagram")
+                )
               )
-                s.add(t.video_id);
+                u.add(t.video_id);
               else if (
                 (t == null ? void 0 : t.image_hash) != null &&
                 t.image_hash !== ""
               )
-                l.add(t.image_hash);
+                s.add(t.image_hash);
               else if (
                 (t == null ? void 0 : t.media_source) === "facebook_page" &&
                 t.reuse_status === "needs_import" &&
@@ -73,13 +182,29 @@ __d(
                 t.photo_id != null
               ) {
                 o = !0;
-                var n = t.photo_id;
-                (u.push({
-                  page_id: t.media_source_id,
-                  photo_id: n,
-                  post_id: t.post_id,
-                }),
-                  i.push("photo:" + n));
+                var _ = t.photo_id,
+                  f = t.fallback_ig_media_id;
+                (d.push(
+                  babelHelpers.extends(
+                    {},
+                    f != null
+                      ? {
+                          fallback: babelHelpers.extends(
+                            { ig_media_id: f },
+                            t.fallback_photo_id != null
+                              ? { photo_id: t.fallback_photo_id }
+                              : {},
+                          ),
+                        }
+                      : {},
+                    {
+                      page_id: t.media_source_id,
+                      photo_id: _,
+                      post_id: t.post_id,
+                    },
+                  ),
+                ),
+                  i.push("photo:" + _));
               } else if (
                 (t == null ? void 0 : t.media_source) === "instagram" &&
                 t.reuse_status === "needs_import" &&
@@ -87,9 +212,15 @@ __d(
                 t.ig_media_id != null
               ) {
                 o = !0;
-                var a = t.ig_media_id;
-                (u.push({ ig_media_id: a, page_id: t.media_source_id }),
-                  i.push("ig:" + a + ":"));
+                var g = t.ig_media_id,
+                  h = t.photo_id;
+                (d.push(
+                  babelHelpers.extends(
+                    { ig_media_id: g, page_id: t.media_source_id },
+                    h != null ? { photo_id: h } : {},
+                  ),
+                ),
+                  i.push("ig:" + g + ":" + (h != null ? h : "")));
               }
             }),
               t == null ||
@@ -97,18 +228,22 @@ __d(
                   var t = e.imageHash,
                     n = e.videoID;
                   n != null && n !== ""
-                    ? s.add(n)
-                    : t != null && t !== "" && l.add(t);
+                    ? u.add(n)
+                    : t != null && t !== "" && s.add(t);
                 }));
-            var c = { ad_id: n, image_hashes: Array.from(l), photos: u };
+            var m = { ad_id: n, image_hashes: Array.from(s), photos: d };
             return (
-              s.size > 0 && (c.video_ids = Array.from(s)),
+              c.length > 0 && (m.reels = c),
+              u.size > 0 && (m.video_ids = Array.from(u)),
               {
-                imageKeys: [].concat(c.image_hashes, i),
-                payload: c,
-                videoKeys: Array.from(s, function (e) {
-                  return "video:" + e;
-                }),
+                imageKeys: [].concat(m.image_hashes, i),
+                payload: m,
+                videoKeys: [].concat(
+                  Array.from(u, function (e) {
+                    return "video:" + e;
+                  }),
+                  l,
+                ),
               }
             );
           })
@@ -129,13 +264,13 @@ __d(
           });
       return { needsImport: o, selections: a, variants: i };
     }
-    function p(t, n, r, o) {
+    function h(t, n, r, o) {
       if (
         (o === void 0 && (o = new Set()),
         t == null || !/^[1-9][0-9]{0,19}$/.test(t))
       )
         return null;
-      var a = m(n, r, o),
+      var a = g(n, r, o),
         i = a.needsImport,
         l = a.selections,
         s = a.variants;
@@ -157,9 +292,9 @@ __d(
             )
         : null;
     }
-    function _(e, t, n) {
+    function y(e, t, n) {
       n === void 0 && (n = new Set());
-      var r = m(e, t, n),
+      var r = g(e, t, n),
         o = r.selections,
         a = r.variants;
       return {
@@ -171,20 +306,23 @@ __d(
         variantAdCount: a.length,
       };
     }
-    function f(e, t, n, r) {
+    function C(e, t, n, r) {
       var o,
-        a = p((o = c(e)) == null ? void 0 : o.draft_id, t, n, r);
+        a = h((o = p(e)) == null ? void 0 : o.draft_id, t, n, r);
       return a == null
         ? null
         : { displayMessage: String(s._(/*BTDS*/ "")), message: a };
     }
     ((l.RECOMMEND_MEDIA_MARKER = e),
-      (l.buildRecommendMediaIntent = u),
-      (l.parseRecommendMediaIntent = c),
-      (l.isRecommendMediaRetry = d),
-      (l.buildRecommendMediaAddIntent = p),
-      (l.getRecommendMediaAddMedia = _),
-      (l.getRecommendMediaAdd = f));
+      (l.parseMAIBAMediaPickerNotes = c),
+      (l.getMAIBAMediaPickerNotesKey = d),
+      (l.buildRecommendMediaIntent = m),
+      (l.parseRecommendMediaIntent = p),
+      (l.isRecommendMediaRetry = _),
+      (l.getRecommendMediaRetryLabel = f),
+      (l.buildRecommendMediaAddIntent = h),
+      (l.getRecommendMediaAddMedia = y),
+      (l.getRecommendMediaAdd = C));
   },
   226,
 );

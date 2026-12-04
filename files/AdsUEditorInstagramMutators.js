@@ -32,7 +32,6 @@ __d(
     "CTXDefaultingStoreUtils",
     "CTXTemplateIdPendingStampUtils",
     "CTXUnstructuredLeadsAdsStoreUtils",
-    "ClickToMessageCTDFeatureGating",
     "gkx",
     "immutable",
     "isEmpty",
@@ -70,21 +69,7 @@ __d(
             i.objective,
             a.destination_type,
           ),
-          g =
-            (s === r("AdsAPIObjectives").MESSAGES ||
-              s === r("AdsAPIObjectives").OUTCOME_ENGAGEMENT) &&
-            a.destination_type === r("AdCampaignDestination").INSTAGRAM_DIRECT,
-          h =
-            (s === r("AdsAPIObjectives").OUTCOME_SALES ||
-              s === r("AdsAPIObjectives").CONVERSIONS) &&
-            a.destination_type === r("AdCampaignDestination").INSTAGRAM_DIRECT,
-          y =
-            g || h
-              ? o(
-                  "ClickToMessageCTDFeatureGating",
-                ).getCTDDefaultCTAFromExperiment(!0)
-              : "INSTAGRAM_MESSAGE",
-          C = o("AdsMutators").chain(
+          g = o("AdsMutators").chain(
             function (e) {
               return o(
                 "AdsUEditorMessengerMutators",
@@ -96,7 +81,7 @@ __d(
             },
             function (e) {
               return o("AdsUEditorCallToActionMutators").setCallToAction({
-                callToActionType: y,
+                callToActionType: "INSTAGRAM_MESSAGE",
                 pages: null,
                 cachedCallToActionLink: null,
                 adgroup: e,
@@ -183,8 +168,8 @@ __d(
               ).preserveImageHash(e, p, s, u);
             },
           ),
-          b = C(n);
-        return b;
+          h = g(n);
+        return h;
       };
     function u(e, t, n) {
       var a;

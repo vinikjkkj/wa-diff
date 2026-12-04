@@ -1,1 +1,62 @@
-__d("WAWebBuildWABizAdCreationLWIAudienceMap",["fbt","WAWebBizAdCreationTargetingModalApplyTargetingAutomation","emptyObject","jsonParseSafe"],function(t,n,r,o,a,i,l,s){"use strict";var e={};function u(t){if(t==null)return r("emptyObject");var n={},o=s._(/*BTDS*/"").toString();return t.forEach(function(t){var a,i,l=t==null?void 0:t.audience_key,s=t==null?void 0:t.audience_option;if(!(l==null||s==null)){var u=s==="NCPP",c=babelHelpers.extends({},r("jsonParseSafe")(String((a=t==null?void 0:t.target_spec_string_without_placements)!=null?a:"{}"),e));u&&((i=c.targeting_automation)==null?void 0:i.advantage_audience)!==1&&r("WAWebBizAdCreationTargetingModalApplyTargetingAutomation")(c,!0),n[s]={audienceID:l,audienceOption:s,clientEditable:!!(t!=null&&t.client_editable),name:u?o:String(t==null?void 0:t.name),subjectToDSA:!!(t!=null&&t.subject_to_dsa),targetSpec:c}}}),n}l.default=u},226);
+__d(
+  "WAWebBuildWABizAdCreationLWIAudienceMap",
+  [
+    "fbt",
+    "WAWebBizAdCreationTargetingModalApplyTargetingAutomation",
+    "parseWAWebBizAdCreationJSON",
+  ],
+  function (t, n, r, o, a, i, l, s) {
+    "use strict";
+    var e = {},
+      u = {};
+    function c(t) {
+      if (t == null) return e;
+      var n = {},
+        o = s._(/*BTDS*/ "").toString();
+      return (
+        t.forEach(function (e) {
+          var t,
+            a,
+            i = e == null ? void 0 : e.audience_key,
+            l = e == null ? void 0 : e.audience_option;
+          if (!(i == null || l == null)) {
+            var s = l === "NCPP",
+              c = babelHelpers.extends(
+                {},
+                r("parseWAWebBizAdCreationJSON")(
+                  String(
+                    (t =
+                      e == null
+                        ? void 0
+                        : e.target_spec_string_without_placements) != null
+                      ? t
+                      : "{}",
+                  ),
+                  u,
+                ),
+              );
+            (s &&
+              ((a = c.targeting_automation) == null
+                ? void 0
+                : a.advantage_audience) !== 1 &&
+              r("WAWebBizAdCreationTargetingModalApplyTargetingAutomation")(
+                c,
+                !0,
+              ),
+              (n[l] = {
+                audienceID: i,
+                audienceOption: l,
+                clientEditable: !!(e != null && e.client_editable),
+                name: s ? o : String(e == null ? void 0 : e.name),
+                subjectToDSA: !!(e != null && e.subject_to_dsa),
+                targetSpec: c,
+              }));
+          }
+        }),
+        n
+      );
+    }
+    l.default = c;
+  },
+  226,
+);

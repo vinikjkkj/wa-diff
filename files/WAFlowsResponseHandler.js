@@ -455,22 +455,20 @@ __d(
         }
       });
     }
-    function P(e, t, n, a, i, l, s) {
-      (a === void 0 && (a = !1), l === void 0 && (l = !1));
-      var u = [];
+    function P(e, t, n, r, a, i, l) {
+      (r === void 0 && (r = !1), i === void 0 && (i = !1));
+      var s = [];
       return (
         e === o("WAFlowsInitEnvironmentTypes").ResponseViewer.CONSUMER &&
         typeof t.version != "number"
-          ? u.push({
+          ? s.push({
               type: o("WAFlowsTypes").WA_FLOWS_COMPONENT_NAMES.TEXT_BODY,
-              text: r("justknobx")._("8178")
-                ? "Couldn't show response."
-                : "Unable to show response.",
+              text: "Couldn't show response.",
             })
-          : ($(u, t, e, n, a, l),
-            a &&
+          : ($(s, t, e, n, r, i),
+            r &&
               e === o("WAFlowsInitEnvironmentTypes").ResponseViewer.SMB &&
-              u.push(
+              s.push(
                 B({
                   label: o("WAFlowsLocalization")
                     .getCopyAllButtonLabelFbt()
@@ -485,8 +483,8 @@ __d(
                   },
                 }),
               ),
-            i === "download" &&
-              u.push(
+            a === "download" &&
+              s.push(
                 B({
                   label: o("WAFlowsLocalization")
                     .getDownloadButtonLabelFbt()
@@ -494,7 +492,7 @@ __d(
                   onClickAction: {
                     name: o("WAFlowsActionHandlerTypes").WELJActionType
                       .DOWNLOAD_RESPONSES,
-                    flowId: s != null ? s : "",
+                    flowId: l != null ? l : "",
                   },
                 }),
               )),
@@ -507,7 +505,7 @@ __d(
               title: w(e),
               layout: {
                 type: o("WAFlowsTypes").WA_FLOWS_LAYOUT_NAMES.SINGLE_COLUMN,
-                children: u,
+                children: s,
               },
             },
           ],

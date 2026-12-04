@@ -23,7 +23,6 @@ __d(
     "WAWebWidFactory",
     "WDSText.react",
     "getErrorSafe",
-    "justknobx",
     "react",
   ],
   function (t, n, r, o, a, i, l, s) {
@@ -233,11 +232,11 @@ __d(
     function x(e) {
       switch (e) {
         case T.DoesNotExist:
-          return r("justknobx")._("8427") ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
+          return s._(/*BTDS*/ "");
         case T.CallFull:
           return s._(/*BTDS*/ "");
         case T.UnsupportedAppVersion:
-          return r("justknobx")._("8427") ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
+          return s._(/*BTDS*/ "");
         case T.ServiceUnavailable:
           return s._(/*BTDS*/ "");
         default:
@@ -302,14 +301,10 @@ __d(
         (n != null && (t = o("WAWebFrontendContactGetters").getDisplayName(n)),
           t === "" && (t = e));
       }
-      var a =
-        t !== ""
-          ? (r("justknobx")._("8068") &&
-              s._(/*BTDS*/ "", [s._param("name", t)])) ||
-            s._(/*BTDS*/ "", [s._param("name", t)])
-          : (r("justknobx")._("8068") && s._(/*BTDS*/ "")) || s._(/*BTDS*/ "");
+      var r =
+        t !== "" ? s._(/*BTDS*/ "", [s._param("name", t)]) : s._(/*BTDS*/ "");
       R(
-        a,
+        r,
         function () {
           o("WAWebVoipUiManager").closeAllVoipWindows({
             callEnded: !0,

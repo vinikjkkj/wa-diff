@@ -239,8 +239,8 @@ __d(
           : babelHelpers.extends({}, e, { id: n }),
         a =
           (t = g[g.length - 1]) != null ? t : { surface: "background", id: -1 },
-        i = B();
-      return (g.push(o), R(a, i), n);
+        i = j();
+      return (g.push(o), x(a, i), n);
     }
     function C(e) {
       return (
@@ -265,8 +265,8 @@ __d(
         return;
       }
       var r = g[n],
-        a = B();
-      (g.splice(n, 1), R(r, a));
+        a = j();
+      (g.splice(n, 1), x(r, a));
     }
     var v = [],
       S = new (o("WAShiftTimer").ShiftTimer)(function () {
@@ -279,28 +279,69 @@ __d(
           );
           return;
         }
-        var e;
-        for (var t of v) {
-          if (e == null) {
-            e = t;
+        var e = R(v),
+          t;
+        for (var n of v) {
+          if (t == null) {
+            t = n;
             continue;
           }
-          (e.destId === t.sourceId
-            ? ((t.event.navigationSource = e.event.navigationSource),
-              (t.event.relativeTimestampMs = e.event.relativeTimestampMs),
-              (t.sourceSurface = e.sourceSurface),
-              (t.snapshot = babelHelpers.extends({}, t.snapshot, {
-                realSource: e.snapshot.realSource,
-                realSourceId: e.snapshot.realSourceId,
-                firstSequence: e.snapshot.firstSequence,
-                firstNavigatedAtPerfMs: e.snapshot.firstNavigatedAtPerfMs,
+          (t.destId === n.sourceId
+            ? ((n.event.navigationSource = t.event.navigationSource),
+              (n.event.relativeTimestampMs = t.event.relativeTimestampMs),
+              (n.sourceSurface = t.sourceSurface),
+              (n.snapshot = babelHelpers.extends({}, n.snapshot, {
+                realSource: t.snapshot.realSource,
+                realSourceId: t.snapshot.realSourceId,
+                firstSequence: t.snapshot.firstSequence,
+                firstNavigatedAtPerfMs: t.snapshot.firstNavigatedAtPerfMs,
               })))
-            : (e.event.commit(), F(N, e)),
-            (e = t));
+            : (t.event.commit(), e(t)),
+            (t = n));
         }
-        (e != null && (e.event.commit(), F(N, e)), (v = []));
+        (t != null && (t.event.commit(), e(t)), (v = []));
       });
-    function R(e, t) {
+    function R(e) {
+      return k(e) ? (I(e), E) : L;
+    }
+    function L(e) {
+      G(q, e);
+    }
+    function E() {}
+    function k(e) {
+      for (var t = 1; t < e.length; t++)
+        if (e[t - 1].destId === e[t].sourceId && !D(e[t - 1], e[t])) return !0;
+      return !1;
+    }
+    function I(e) {
+      for (var t = e[0], n = 1; n <= e.length; n++) {
+        var r = e[n - 1],
+          o = e[n];
+        (o != null && r.destId === o.sourceId && D(r, o)) ||
+          (G(q, t === r ? r : T(t, r)), (t = o));
+      }
+    }
+    function T(e, t) {
+      return babelHelpers.extends({}, t, {
+        sourceSurface: e.sourceSurface,
+        snapshot: babelHelpers.extends({}, t.snapshot, {
+          realSource: e.snapshot.realSource,
+          realSourceId: e.snapshot.realSourceId,
+          firstSequence: e.snapshot.firstSequence,
+          firstNavigatedAtPerfMs: e.snapshot.firstNavigatedAtPerfMs,
+        }),
+      });
+    }
+    function D(e, t) {
+      return (
+        e.sourceSurface !== "background" &&
+        e.destNavigationSurface !== "background" &&
+        t.sourceSurface !== "background" &&
+        t.destNavigationSurface !== "background" &&
+        e.snapshot.unifiedSessionId === t.snapshot.unifiedSessionId
+      );
+    }
+    function x(e, t) {
       var n,
         r,
         a,
@@ -326,7 +367,7 @@ __d(
         y.id !== ((n = f) == null ? void 0 : n.id))
       ) {
         var C = o("WAWebTimeSpentLoggingSession").getOrInitTimeSpentSession();
-        if ((T(), !(e.surface === "unknown" && y.surface === "unknown"))) {
+        if ((w(), !(e.surface === "unknown" && y.surface === "unknown"))) {
           o("WALogger").LOG(
             c ||
               (c = babelHelpers.taggedTemplateLiteralLoose([
@@ -364,9 +405,9 @@ __d(
             C.tsTimestampMs != null && (b.tsTimestampMs = C.tsTimestampMs),
             C.unifiedSessionId != null &&
               (b.unifiedSessionId = C.unifiedSessionId));
-          var L = $(
+          var L = B(
               t,
-              B(),
+              j(),
               (m = y.extras) == null ? void 0 : m.channelWid,
               C.unifiedSessionId,
             ),
@@ -379,23 +420,23 @@ __d(
               snapshot: L,
               event: b,
             };
-          (v.push(E), S.onOrBefore(100), (f = y), F(M, E));
+          (v.push(E), S.onOrBefore(100), (f = y), G(U, E));
         }
       }
     }
-    var L = null;
-    function E() {
-      L = y({ surface: "background" });
+    var $ = null;
+    function P() {
+      $ = y({ surface: "background" });
     }
-    function k() {
+    function N() {
       var e = "unknown";
       return (g.length > 0 && (e = g[g.length - 1].surface), e);
     }
-    function I() {
+    function M() {
       var e,
         t,
         n = o("WAWebTimeSpentLoggingSession").getOrInitTimeSpentSession(),
-        a = k();
+        a = N();
       r("WAWebUserPrefsStore").set(
         o("WAWebUserPrefsKeys").KEYS.TIME_SPENT_PENDING_BACKGROUND_NAVIGATION,
         {
@@ -407,7 +448,7 @@ __d(
         },
       );
     }
-    function T() {
+    function w() {
       var e = r("WAWebUserPrefsStore").get(
         o("WAWebUserPrefsKeys").KEYS.TIME_SPENT_PENDING_BACKGROUND_NAVIGATION,
       );
@@ -445,21 +486,24 @@ __d(
         }
       }
     }
-    function D() {
-      L != null && b(L);
+    function A() {
+      $ != null && b($);
     }
-    var x = 0;
-    function $(e, t, n, r) {
+    var F = 0;
+    function O() {
+      return F;
+    }
+    function B(e, t, n, r) {
       var o,
         a,
-        i = ++x,
+        i = ++F,
         l = self.performance.now();
       return {
         navigatedAtMs: Date.now(),
         navigatedAtPerfMs: l,
-        realSource: P(e),
+        realSource: W(e),
         realSourceId: (o = e == null ? void 0 : e.id) != null ? o : -1,
-        realDestination: P(t),
+        realDestination: W(t),
         realDestinationId: (a = t == null ? void 0 : t.id) != null ? a : -1,
         destinationChannelWid: n,
         unifiedSessionId: r,
@@ -468,29 +512,29 @@ __d(
         firstNavigatedAtPerfMs: l,
       };
     }
-    function P(e) {
+    function W(e) {
       var t;
       return e == null ? "unknown" : (t = e.viewName) != null ? t : e.surface;
     }
-    var N = new Set(),
-      M = new Set();
-    function w(e) {
+    var q = new Set(),
+      U = new Set();
+    function V(e) {
       return (
-        N.add(e),
+        q.add(e),
         function () {
-          N.delete(e);
+          q.delete(e);
         }
       );
     }
-    function A(e) {
+    function H(e) {
       return (
-        M.add(e),
+        U.add(e),
         function () {
-          M.delete(e);
+          U.delete(e);
         }
       );
     }
-    function F(e, t) {
+    function G(e, t) {
       for (var n of e)
         try {
           n(
@@ -510,11 +554,11 @@ __d(
           );
         }
     }
-    function O() {
-      var e = B();
-      return e == null ? null : { name: P(e), surface: e.surface };
+    function z() {
+      var e = j();
+      return e == null ? null : { name: W(e), surface: e.surface };
     }
-    function B() {
+    function j() {
       for (var e = g.length - 1; e >= 0; e--)
         if (g[e].surface !== "background") return g[e];
       return null;
@@ -522,12 +566,13 @@ __d(
     ((l.useTsNavigation = h),
       (l.tsNavigationEnter = y),
       (l.tsNavigationExit = b),
-      (l.logTsBackgroundNavigation = E),
-      (l.setPendingBackgroundNavigation = I),
-      (l.logTsForegroundNavigation = D),
-      (l.addNavigationListener = w),
-      (l.addNavigationEnqueueListener = A),
-      (l.getTopVisibleSurfaceName = O));
+      (l.logTsBackgroundNavigation = P),
+      (l.setPendingBackgroundNavigation = M),
+      (l.logTsForegroundNavigation = A),
+      (l.getLastNavigationSequence = O),
+      (l.addNavigationListener = V),
+      (l.addNavigationEnqueueListener = H),
+      (l.getTopVisibleSurfaceName = z));
   },
   98,
 );

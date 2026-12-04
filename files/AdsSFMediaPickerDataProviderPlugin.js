@@ -20,6 +20,7 @@ __d(
           selectedBaseAssetID: null,
           selectedBaseAssetSource: null,
           selectedImageSourceByHash: e.Map(),
+          selectedVideoSourceByID: e.Map(),
           trimmingMultiMediaChangeSets: e.Map(),
           targetAspectRatio: null,
           imagePickerSource: o("AdsImageSelectorV2Types").AdsImageSource

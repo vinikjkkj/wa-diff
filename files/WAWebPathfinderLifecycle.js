@@ -6,7 +6,9 @@ __d(
     "WAWebPathfinderHeldBackSurface",
     "WAWebPathfinderKeyboard",
     "WAWebPathfinderLogger",
+    "WAWebPathfinderNavigation",
     "WAWebPathfinderUserTouch",
+    "WAWebTimeSpentLoggingNavigation",
     "WAWebUnifiedSession",
     "getErrorSafe",
   ],
@@ -14,14 +16,18 @@ __d(
     var e,
       s = null,
       u = 1 / 0,
-      c = -1 / 0,
-      d = !0,
-      m = !1,
-      p = 200,
-      _ = 5e3;
-    function f(t) {
+      c = 1 / 0,
+      d = -1 / 0,
+      m = !0,
+      p = !1,
+      _ = 200,
+      f = 5e3;
+    function g(t) {
       try {
-        (o("WAWebPathfinderUserTouch").discardTapCause(),
+        (o("WAWebPathfinderNavigation").noteSessionRotated(
+          o("WAWebTimeSpentLoggingNavigation").getLastNavigationSequence(),
+        ),
+          o("WAWebPathfinderUserTouch").discardTapCause(),
           o("WAWebPathfinderKeyboard").discardPendingContentChanged(),
           t === o("WAWebUnifiedSession").UnifiedSessionGenReason.IdleTimeout
             ? o("WAWebPathfinderUserTouch").continuePendingPressInSession()
@@ -39,36 +45,44 @@ __d(
           .sendLogs("pathfinder-session-rotation-failed");
       }
     }
-    function g() {
+    function h() {
       return (
         s != null &&
           s !== o("WAWebPathfinderHeldBackSurface").getScreenUnlockCount() &&
-          ((u = self.performance.now()), (c = u + _), (d = !1), (m = !0)),
+          ((c = self.performance.now()),
+          (u = Math.min(
+            o("WAWebPathfinderHeldBackSurface").getLastUnlockAtPerfMs(),
+            c,
+          )),
+          (d = c + f),
+          (m = !1),
+          (p = !0),
+          o("WAWebPathfinderNavigation").noteUnlockRemountWindow(u, d, C)),
         function () {
-          (d && (m = !1),
+          (m && (p = !1),
             (s = o("WAWebPathfinderHeldBackSurface").getScreenUnlockCount()));
         }
       );
     }
-    function h() {
+    function y() {
       var e = window.setTimeout(function () {
-        ((c = Math.min(c, self.performance.now() + p)), (d = !0));
+        ((d = Math.min(d, self.performance.now() + _)), (m = !0));
       }, 0);
       return function () {
         return window.clearTimeout(e);
       };
     }
-    function y(e) {
+    function C(e) {
       return e.navigatedAtPerfMs < u
         ? !1
-        : e.realSourceId < 0 && m
-          ? ((m = !1), e.navigatedAtPerfMs <= u + _)
-          : e.navigatedAtPerfMs <= c;
+        : e.realSourceId < 0 && p
+          ? ((p = !1), e.navigatedAtPerfMs <= c + f)
+          : e.navigatedAtPerfMs <= d;
     }
-    ((l.handlePathfinderSessionRotated = f),
-      (l.attachPathfinderLifecycleOwner = g),
-      (l.stampRemountEnd = h),
-      (l.isUnlockRemountRow = y));
+    ((l.handlePathfinderSessionRotated = g),
+      (l.attachPathfinderLifecycleOwner = h),
+      (l.stampRemountEnd = y),
+      (l.isUnlockRemountRow = C));
   },
   98,
 );

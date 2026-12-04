@@ -19,7 +19,6 @@ __d(
     "WAWebVoipInitEventEmitter",
     "WAWebVoipNoConnectionDialogLoader",
     "WDSDialogBridge",
-    "justknobx",
     "react",
   ],
   function (t, n, r, o, a, i, l, s) {
@@ -116,15 +115,11 @@ __d(
         o("WDSDialogBridge").openWDSDialog(
           e === "broken_voip_wasm"
             ? u.jsx(r("WAWebVoipCallBlockedAlertLoadable"), {
-                description: r("justknobx")._("8427")
-                  ? s._(/*BTDS*/ "")
-                  : s._(/*BTDS*/ ""),
+                description: s._(/*BTDS*/ ""),
                 title: s._(/*BTDS*/ ""),
               })
             : u.jsx(r("WAWebVoipCallBlockedAlertLoadable"), {
-                description: r("justknobx")._("8427")
-                  ? s._(/*BTDS*/ "")
-                  : s._(/*BTDS*/ ""),
+                description: s._(/*BTDS*/ ""),
                 title: s._(/*BTDS*/ ""),
               }),
         ),

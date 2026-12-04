@@ -3,6 +3,7 @@ __d(
   [
     "fbt",
     "WAWebCopyToClipboard",
+    "WAWebEmployeeCommandExtensionTransport",
     "WAWebEmployeeCommandHandoff",
     "WAWebEmployeeCommandLimits",
     "WAWebExternalLink.react",
@@ -380,6 +381,11 @@ __d(
               assigneeKind: o(
                 "WAWebSlashCommandTaskAssignees",
               ).getAssigneeKindToLog(l, s),
+              shortLink: o(
+                "WAWebEmployeeCommandExtensionTransport",
+              ).isEmployeeCommandExtensionShortening("task")
+                ? "not_applicable"
+                : null,
             }));
         });
     }

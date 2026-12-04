@@ -3,6 +3,7 @@ __d(
   [
     "AdsAIContextLightweightUtils",
     "FBLogger",
+    "MAIBALegacyDesktopCampaignPlanCapability",
     "MAIBAResponsePersonaEnabled",
     "MAIBAResponsePersonaMode",
     "MAIBAResponseStyleClientContextUtils",
@@ -133,6 +134,9 @@ __d(
           }
           return m(e != null ? e : _(t, n));
         },
+        prepareCampaignPlanClientContext: o(
+          "MAIBALegacyDesktopCampaignPlanCapability",
+        ).prepareLegacyDesktopCampaignPlanClientContext,
       },
       y = h;
     l.default = y;

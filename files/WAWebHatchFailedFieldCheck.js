@@ -8,29 +8,44 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = ["credentialSelection", "shopifyCheckout"],
-      s = new Set(["deny", "deny_always"]),
-      u = null,
-      c = !1,
-      d = [];
-    function m() {
+      s = ["flightCheckout"],
+      u = new Set(["deny", "deny_always"]),
+      c = null,
+      d = !1,
+      m = !1,
+      p = [];
+    function _() {
       var e = r("WAWebHatchApprovalManager").getPendingApprovals(),
-        t = e.some(_) && f();
-      return ((e !== u || t !== c) && ((u = e), (c = t), (d = p(e))), d);
+        t = e.some(h) && y(),
+        n =
+          e.some(function (e) {
+            return e.flightCheckout != null;
+          }) && !o("WAWebHatchFrontendGating").isHatchFlightCardEnabled();
+      return (
+        (e !== c || t !== d || n !== m) &&
+          ((c = e), (d = t), (m = n), (p = f(e))),
+        p
+      );
     }
-    function p(t) {
-      return t.some(_)
-        ? t.flatMap(function (t) {
+    function f(t) {
+      var n = t.some(function (e) {
+        return e.flightCheckout != null;
+      })
+        ? t.map(g)
+        : t;
+      return n.some(h)
+        ? n.flatMap(function (t) {
             var n, r;
-            if (!_(t) || !f()) return [t];
+            if (!h(t) || !y()) return [t];
             var a = t.decisionOptions.filter(function (e) {
-              return s.has(e.kind);
+              return u.has(e.kind);
             });
             if (a.length === 0) return [];
             var i = t.credentialSelection,
               l = t.shopifyCheckout,
-              u = babelHelpers.objectWithoutPropertiesLoose(t, e);
+              s = babelHelpers.objectWithoutPropertiesLoose(t, e);
             return [
-              babelHelpers.extends({}, u, {
+              babelHelpers.extends({}, s, {
                 decisionOptions: a,
                 failedFieldCheck: !0,
                 permissionQuestion:
@@ -46,22 +61,36 @@ __d(
               }),
             ];
           })
-        : t;
+        : n;
     }
-    function _(e) {
+    function g(e) {
+      if (e.flightCheckout == null) return e;
+      if (o("WAWebHatchFrontendGating").isHatchFlightCardEnabled())
+        return e.isExclusive
+          ? e
+          : babelHelpers.extends({}, e, { isExclusive: !0 });
+      var t = e.flightCheckout,
+        n = babelHelpers.objectWithoutPropertiesLoose(e, s);
+      return babelHelpers.extends({}, n, {
+        decisionOptions: e.decisionOptions.filter(function (e) {
+          return u.has(e.kind);
+        }),
+      });
+    }
+    function h(e) {
       var t = e.shopifyCheckout;
       return (
         (t == null ? void 0 : t.hasUnknownBookingCardKeys) === !0 ||
         (t == null ? void 0 : t.bookingNotDecoded) === !0
       );
     }
-    function f() {
+    function y() {
       return (
         o("WAWebHatchFrontendGating").isHatchBookingCardsEnabled() &&
         o("WAWebHatchFrontendGating").isHatchCardFieldCheckEnabled()
       );
     }
-    ((l.getHatchApprovalsAsShown = m), (l.hatchApprovalsAsShown = p));
+    ((l.getHatchApprovalsAsShown = _), (l.hatchApprovalsAsShown = f));
   },
   98,
 );

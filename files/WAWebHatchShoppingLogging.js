@@ -2,7 +2,8 @@ __d(
   "WAWebHatchShoppingLogging",
   [
     "WAWebHatchLogging",
-    "WAWebHatchShoppingApi",
+    "WAWebHatchShoppingActions",
+    "WAWebHatchShoppingAttribution",
     "WAWebHatchShoppingData",
     "WAWebThreadJourneyLogger",
     "WAWebWamEnumHatchActionType",
@@ -21,31 +22,26 @@ __d(
       f = 410,
       g = new Map(),
       h = null,
-      y = new Set(),
-      C = null,
-      b = new Map();
-    function v(e, t, n) {
+      y = new Set();
+    function C(e, t, n) {
       var r,
-        o = (r = U(t)) != null ? r : U(n);
+        o = (r = W(t)) != null ? r : W(n);
       if (o != null) return o;
       var a = g.get(e);
       if (a != null) return a;
       var i = self.crypto.randomUUID();
-      return (V(g, e, i), i);
+      return (q(g, e, i), i);
+    }
+    function b(e) {
+      o("WAWebHatchShoppingAttribution").rememberShoppingBuyPresentationId(e);
+    }
+    function v(e) {
+      return o("WAWebHatchShoppingAttribution").resolveCheckoutPresentationId(
+        e,
+      );
     }
     function S(e) {
-      var t = U(e);
-      t != null && (C = { aiSessionId: q(), presentationId: t });
-    }
-    function R(e) {
-      var t = b.get(e);
-      if (t != null) return t;
-      var n = C,
-        r = n != null && n.aiSessionId === q() ? n.presentationId : "none";
-      return (r !== "none" && (C = null), V(b, e, r), r);
-    }
-    function L(e) {
-      var t = q();
+      var t = B();
       t !== h && ((h = t), (y = new Set()));
       var n = e.messageKey + ":" + e.presentationId;
       if (!y.has(n)) {
@@ -61,7 +57,7 @@ __d(
         r && y.add(n);
       }
     }
-    function E(e) {
+    function R(e) {
       o("WAWebHatchLogging").logHatchShoppingJourney(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .SHOPPING_LIST_IMPRESSION,
@@ -72,46 +68,46 @@ __d(
         },
       );
     }
-    function k(e) {
+    function L(e) {
       o("WAWebHatchLogging").logHatchShoppingJourney(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.SHOPPING_LIST_CLOSED,
         { close_method: e.closeMethod, presentation_id: e.presentationId },
       );
     }
-    function I(e, t, n) {
+    function E(e, t, n) {
       o("WAWebHatchLogging").logHatchShoppingJourney(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .SHOPPING_PDP_IMPRESSION,
-        babelHelpers.extends({}, W(e), { ctas_shown: t, list_state: n }),
+        babelHelpers.extends({}, O(e), { ctas_shown: t, list_state: n }),
       );
     }
-    function T(e) {
-      (S(e.presentationId),
+    function k(e) {
+      (b({ presentationId: e.presentationId, threadId: e.threadId }),
         o("WAWebHatchLogging").logHatchShoppingJourney(
           o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.SHOPPING_BUY_TAP,
-          W(e),
+          O(e),
         ));
     }
-    function D(e, t) {
+    function I(e, t) {
       o("WAWebHatchLogging").logHatchShoppingJourney(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .SHOPPING_ACTION_RESULT,
-        babelHelpers.extends({}, W(e), { request_status: t }),
+        babelHelpers.extends({}, O(e), { request_status: t }),
       );
     }
-    function x(e, t) {
+    function T(e, t) {
       o("WAWebHatchLogging").logHatchShoppingJourney(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.SHOPPING_WEBSITE_TAP,
-        babelHelpers.extends({}, W(e), { website_target: t }),
+        babelHelpers.extends({}, O(e), { website_target: t }),
       );
     }
-    function $(e, t) {
+    function D(e, t) {
       o("WAWebHatchLogging").logHatchShoppingJourney(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.SHOPPING_PDP_CLOSED,
-        babelHelpers.extends({}, W(e), { close_method: t }),
+        babelHelpers.extends({}, O(e), { close_method: t }),
       );
     }
-    function P(e) {
+    function x(e) {
       return e === "catalog"
         ? "catalog"
         : e === "browser"
@@ -120,7 +116,7 @@ __d(
             ? "marketplace"
             : "unknown";
     }
-    function N(e) {
+    function $(e) {
       if ((e == null ? void 0 : e.kind) === "Accepted") return "accepted";
       var t = (e == null ? void 0 : e.kind) === "Uncertain" ? e.call : null;
       return ((t == null ? void 0 : t.kind) === "Failure" &&
@@ -129,7 +125,7 @@ __d(
         ? "timeout"
         : "failed";
     }
-    function M(e, t, n, r) {
+    function P(e, t, n, r) {
       return t
         ? "loading"
         : n != null
@@ -155,70 +151,73 @@ __d(
               }
               return ((typeof t == "object" && t !== null) ||
                 typeof t == "function") &&
-                t.kind === "Unavailable"
-                ? !e.unavailable &&
-                  e.productType === "browser" &&
-                  e.connector == null
-                  ? "loaded"
-                  : "unavailable"
-                : "loading";
+                t.kind === "ReadFailed"
+                ? "error"
+                : ((typeof t == "object" && t !== null) ||
+                      typeof t == "function") &&
+                    t.kind === "Unavailable"
+                  ? !e.unavailable &&
+                    e.productType === "browser" &&
+                    e.connector == null
+                    ? "loaded"
+                    : "unavailable"
+                  : "loading";
             })(r);
     }
-    function w(e, t) {
-      var n = [];
+    function N(e) {
+      var t = e.primaryAction,
+        n = e.showWebsite,
+        r = [];
       return (
-        e && n.push("buy"),
-        t && n.push("website"),
-        n.length > 0 ? n.join(",") : "none"
+        t === "buy" && r.push("buy"),
+        n && r.push("website"),
+        r.length > 0 ? r.join(",") : "none"
       );
     }
-    function A(e, t, n, r) {
+    function M(e, t, n, r) {
       return n != null
         ? o("WAWebHatchShoppingData").getShoppingVariantUrl(n, r)
         : t == null && e.productType === "browser" && e.connector == null
           ? e.product.productUrl
           : null;
     }
-    function F(e, t, n, r) {
+    function w(e, t, n, r) {
       var a =
-          t == null
-            ? new Map()
-            : o("WAWebHatchShoppingData").getShoppingSelections(t),
-        i =
-          t != null
-            ? o("WAWebHatchShoppingData").resolveShoppingVariant(t, a)
-            : null,
-        l = A(e, t, t, i),
-        s = !e.unavailable && n.isAccountCurrent() && n.sessionId !== "",
-        u =
-          s &&
-          o("WAWebHatchShoppingApi").getShoppingIntentAvailable({
-            type: "buy",
-            seed: e,
-            details: t,
-            selections: a,
-            widgetId: r,
-          });
-      return w(u, l != null && n.isAccountCurrent());
+        t == null
+          ? new Map()
+          : o("WAWebHatchShoppingData").getShoppingSelections(t);
+      return N(
+        o("WAWebHatchShoppingActions").getShoppingPdpActionConfig({
+          fence: n,
+          intent: { seed: e, details: t, selections: a, widgetId: r },
+        }),
+      );
     }
-    function O(e, t, n, r, o) {
-      var a;
+    function A(e) {
+      var t,
+        n = e.openedFrom,
+        r = e.position,
+        o = e.presentationId,
+        a = e.seed,
+        i = e.threadId,
+        l = e.widgetId;
       return {
-        openedFrom: t,
-        position: n != null ? n : e.index + 1,
+        openedFrom: n,
+        position: r != null ? r : a.index + 1,
         presentationId:
-          r != null
-            ? r
-            : v(e.index + ":" + ((a = e.productId) != null ? a : ""), o),
-        productType: P(e.productType),
+          o != null
+            ? o
+            : C(a.index + ":" + ((t = a.productId) != null ? t : ""), l),
+        productType: x(a.productType),
+        threadId: i,
       };
     }
-    function B(e, t, n, r, o, a, i, l, s, m, p) {
+    function F(e, t, n, r, o, a, i, l, s, m, p) {
       var _ = d(!1),
-        f = M(m, l, i, s),
-        g = r || f === "loading" ? "none" : F(m, t, n, p),
+        f = P(m, l, i, s),
+        g = r || f === "loading" ? "none" : w(m, t, n, p),
         h = c(function () {
-          _.current || ((_.current = !0), I(a, g, f));
+          _.current || ((_.current = !0), E(a, g, f));
         });
       u(
         function () {
@@ -228,13 +227,13 @@ __d(
       );
       var y = c(function () {
         var t, n;
-        _.current || ((_.current = !0), I(a, "none", "loading"));
+        _.current || ((_.current = !0), E(a, "none", "loading"));
         var r =
           (t = (n = o.current) != null ? n : e == null ? void 0 : e.current) !=
           null
             ? t
             : "other";
-        (e != null && (e.current = null), $(a, r));
+        (e != null && (e.current = null), D(a, r));
       });
       u(function () {
         return function () {
@@ -242,7 +241,7 @@ __d(
         };
       }, []);
     }
-    function W(e) {
+    function O(e) {
       return {
         opened_from: e.openedFrom,
         position: e.position,
@@ -250,7 +249,7 @@ __d(
         product_type: e.productType,
       };
     }
-    function q() {
+    function B() {
       var e;
       return (e = o(
         "WAWebThreadJourneyLogger",
@@ -258,36 +257,36 @@ __d(
         ? e
         : null;
     }
-    function U(e) {
+    function W(e) {
       var t = e == null ? void 0 : e.trim();
       return t != null && t !== "" ? t : null;
     }
-    function V(e, t, n) {
+    function q(e, t, n) {
       if (e.size >= m) {
         var r = e.keys().next();
         r.done !== !0 && e.delete(r.value);
       }
       e.set(t, n);
     }
-    ((l.resolveShoppingPresentationId = v),
-      (l.rememberShoppingBuyPresentationId = S),
-      (l.resolveCheckoutPresentationId = R),
-      (l.logShoppingResultsImpression = L),
-      (l.logShoppingListImpression = E),
-      (l.logShoppingListClosed = k),
-      (l.logShoppingPdpImpression = I),
-      (l.logShoppingBuyTap = T),
-      (l.logShoppingActionResult = D),
-      (l.logShoppingWebsiteTap = x),
-      (l.logShoppingPdpClosed = $),
-      (l.normalizeShoppingProductType = P),
-      (l.getShoppingRequestStatus = N),
-      (l.getShoppingPdpListState = M),
-      (l.getShoppingPdpCtasShown = w),
-      (l.getShoppingPdpWebsiteUrl = A),
-      (l.getInitialShoppingPdpCtasShown = F),
-      (l.createShoppingPdpLogContext = O),
-      (l.useShoppingPdpLifecycle = B));
+    ((l.resolveShoppingPresentationId = C),
+      (l.rememberShoppingBuyPresentationId = b),
+      (l.resolveCheckoutPresentationId = v),
+      (l.logShoppingResultsImpression = S),
+      (l.logShoppingListImpression = R),
+      (l.logShoppingListClosed = L),
+      (l.logShoppingPdpImpression = E),
+      (l.logShoppingBuyTap = k),
+      (l.logShoppingActionResult = I),
+      (l.logShoppingWebsiteTap = T),
+      (l.logShoppingPdpClosed = D),
+      (l.normalizeShoppingProductType = x),
+      (l.getShoppingRequestStatus = $),
+      (l.getShoppingPdpListState = P),
+      (l.getShoppingPdpCtasShown = N),
+      (l.getShoppingPdpWebsiteUrl = M),
+      (l.getInitialShoppingPdpCtasShown = w),
+      (l.createShoppingPdpLogContext = A),
+      (l.useShoppingPdpLifecycle = F));
   },
   98,
 );

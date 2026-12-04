@@ -3787,6 +3787,13 @@ __d(
                                               name: "seed_image_uri",
                                               storageKey: null,
                                             },
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              kind: "ScalarField",
+                                              name: "notes_json",
+                                              storageKey: null,
+                                            },
                                           ],
                                           type: "XFBMAIBAOptionalityObject",
                                           abstractKey: null,
@@ -4703,7 +4710,7 @@ __d(
           ],
         },
         params: {
-          id: "29342654168748732",
+          id: "29968875446080347",
           metadata: {},
           name: "MAIBAPerformanceDiagnosisAccordionWidgetQuery",
           operationKind: "query",

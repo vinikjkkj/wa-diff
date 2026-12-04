@@ -15,19 +15,19 @@ __d(
       return (
         (t.enable = function () {
           var e = this;
-          this._subscriptions = [
+          this.subscriptions = [
             this._layer.subscribe("show", function () {
               return e._animate();
             }),
           ];
         }),
         (t.disable = function () {
-          if (this._subscriptions) {
-            for (; this._subscriptions.length; ) {
+          if (this.subscriptions) {
+            for (; this.subscriptions.length; ) {
               var e;
-              (e = this._subscriptions.pop()) == null || e.unsubscribe();
+              (e = this.subscriptions.pop()) == null || e.unsubscribe();
             }
-            this._subscriptions = null;
+            this.subscriptions = null;
           }
         }),
         (t.getDuration = function () {
@@ -63,7 +63,7 @@ __d(
         e
       );
     })();
-    ((e.prototype._subscriptions = null), (l.default = e));
+    ((e.prototype.subscriptions = null), (l.default = e));
   },
   98,
 );

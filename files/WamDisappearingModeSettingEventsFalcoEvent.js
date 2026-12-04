@@ -1,1 +1,31 @@
-__d("WamDisappearingModeSettingEventsFalcoEvent",["FalcoLoggerInternal","Promise","getFalcoLogPolicy_DO_NOT_USE","requireDeferred"],(function(t,n,r,o,a,i,l){"use strict";var e,s,u=r("getFalcoLogPolicy_DO_NOT_USE")("8149"),c={app_build:(s=r("requireDeferred"))("WAWebFalcoCanonicalAppBuild").__setRef("WamDisappearingModeSettingEventsFalcoEvent"),device_classification:s("WAWebFalcoCanonicalDeviceClassification").__setRef("WamDisappearingModeSettingEventsFalcoEvent"),platform:s("WAWebFalcoCanonicalPlatform").__setRef("WamDisappearingModeSettingEventsFalcoEvent"),webc_phone_platform:s("WAWebFalcoCanonicalPlatform").__setRef("WamDisappearingModeSettingEventsFalcoEvent")};function d(){return(e||(e=n("Promise"))).all(Object.entries(c).map(function(e){var t=e[0],n=e[1];return n.load().then(function(e){return[t,e()]})})).then(function(e){var t={};return e.forEach(function(e){var n=e[0],r=e[1];t[n]=r}),t})}var m=o("FalcoLoggerInternal").create("wam_disappearing_mode_setting_events",u,d),p=m;l.default=p}),98);
+__d(
+  "WamDisappearingModeSettingEventsFalcoEvent",
+  ["FalcoLoggerInternal", "getFalcoLogPolicy_DO_NOT_USE", "requireDeferred"],
+  function (t, n, r, o, a, i, l) {
+    "use strict";
+    var e,
+      s = r("getFalcoLogPolicy_DO_NOT_USE")("8149"),
+      u = {
+        app_build: (e = r("requireDeferred"))(
+          "WAWebFalcoCanonicalAppBuild",
+        ).__setRef("WamDisappearingModeSettingEventsFalcoEvent"),
+        device_classification: e(
+          "WAWebFalcoCanonicalDeviceClassification",
+        ).__setRef("WamDisappearingModeSettingEventsFalcoEvent"),
+        platform: e("WAWebFalcoCanonicalPlatform").__setRef(
+          "WamDisappearingModeSettingEventsFalcoEvent",
+        ),
+        webc_phone_platform: e("WAWebFalcoCanonicalPlatform").__setRef(
+          "WamDisappearingModeSettingEventsFalcoEvent",
+        ),
+      },
+      c = o("FalcoLoggerInternal").create(
+        "wam_disappearing_mode_setting_events",
+        s,
+        u,
+      ),
+      d = c;
+    l.default = d;
+  },
+  98,
+);

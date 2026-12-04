@@ -1,1 +1,31 @@
-__d("WamWefrGroupClientExposureFalcoEvent",["FalcoLoggerInternal","Promise","getFalcoLogPolicy_DO_NOT_USE","requireDeferred"],(function(t,n,r,o,a,i,l){"use strict";var e,s,u=r("getFalcoLogPolicy_DO_NOT_USE")("7949"),c={app_build:(s=r("requireDeferred"))("WAWebFalcoCanonicalAppBuild").__setRef("WamWefrGroupClientExposureFalcoEvent"),device_classification:s("WAWebFalcoCanonicalDeviceClassification").__setRef("WamWefrGroupClientExposureFalcoEvent"),platform:s("WAWebFalcoCanonicalPlatform").__setRef("WamWefrGroupClientExposureFalcoEvent"),webc_phone_platform:s("WAWebFalcoCanonicalPlatform").__setRef("WamWefrGroupClientExposureFalcoEvent")};function d(){return(e||(e=n("Promise"))).all(Object.entries(c).map(function(e){var t=e[0],n=e[1];return n.load().then(function(e){return[t,e()]})})).then(function(e){var t={};return e.forEach(function(e){var n=e[0],r=e[1];t[n]=r}),t})}var m=o("FalcoLoggerInternal").create("wam_wefr_group_client_exposure",u,d),p=m;l.default=p}),98);
+__d(
+  "WamWefrGroupClientExposureFalcoEvent",
+  ["FalcoLoggerInternal", "getFalcoLogPolicy_DO_NOT_USE", "requireDeferred"],
+  function (t, n, r, o, a, i, l) {
+    "use strict";
+    var e,
+      s = r("getFalcoLogPolicy_DO_NOT_USE")("7949"),
+      u = {
+        app_build: (e = r("requireDeferred"))(
+          "WAWebFalcoCanonicalAppBuild",
+        ).__setRef("WamWefrGroupClientExposureFalcoEvent"),
+        device_classification: e(
+          "WAWebFalcoCanonicalDeviceClassification",
+        ).__setRef("WamWefrGroupClientExposureFalcoEvent"),
+        platform: e("WAWebFalcoCanonicalPlatform").__setRef(
+          "WamWefrGroupClientExposureFalcoEvent",
+        ),
+        webc_phone_platform: e("WAWebFalcoCanonicalPlatform").__setRef(
+          "WamWefrGroupClientExposureFalcoEvent",
+        ),
+      },
+      c = o("FalcoLoggerInternal").create(
+        "wam_wefr_group_client_exposure",
+        s,
+        u,
+      ),
+      d = c;
+    l.default = d;
+  },
+  98,
+);

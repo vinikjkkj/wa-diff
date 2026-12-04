@@ -20,7 +20,6 @@ __d(
     "WAWebVoipTransferredCallRegistry",
     "WAWebVoipWaCallEnums",
     "WAWebWidFactory",
-    "justknobx",
     "nullthrows",
     "react",
   ],
@@ -449,9 +448,7 @@ __d(
               : e === o("WAWebVoipWaCallEnums").CallLogResult.ScreenedElsewhere
                 ? s._(/*BTDS*/ "")
                 : e === o("WAWebVoipWaCallEnums").CallLogResult.Failed
-                  ? r("justknobx")._("8427")
-                    ? s._(/*BTDS*/ "")
-                    : s._(/*BTDS*/ "")
+                  ? s._(/*BTDS*/ "")
                   : e ===
                         o("WAWebVoipWaCallEnums").CallLogResult
                           .ConnectedLonely ||

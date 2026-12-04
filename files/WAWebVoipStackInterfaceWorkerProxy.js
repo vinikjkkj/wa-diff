@@ -15,6 +15,7 @@ __d(
     "WAWebODS",
     "WAWebVisibilityAwareTimeout",
     "WAWebVoipAudioCaptureAndPlayback",
+    "WAWebVoipAv1DecodeSupport",
     "WAWebVoipCallIdProvider",
     "WAWebVoipCallStateUtils",
     "WAWebVoipExperimentTargetSample",
@@ -808,15 +809,18 @@ __d(
                     ])),
                   d,
                   m,
-                ),
-                o("WALogger").LOG(
-                  T ||
-                    (T = babelHelpers.taggedTemplateLiteralLoose([
-                      "voip: [webcodec-encode] enabled=",
-                      "",
-                    ])),
-                  m,
-                ),
+                ));
+              var g = await o(
+                "WAWebVoipAv1DecodeSupport",
+              ).detectWebCodecsAv1DecodeSupport(d);
+              (o("WALogger").LOG(
+                T ||
+                  (T = babelHelpers.taggedTemplateLiteralLoose([
+                    "voip: [webcodec-encode] enabled=",
+                    "",
+                  ])),
+                m,
+              ),
                 o("WAWebVoipWebCodecsEncoderState").setWebCodecsEncoderEnabled(
                   m,
                 ),
@@ -828,35 +832,35 @@ __d(
                     ])),
                   m,
                 ));
-              var g = o("WAWebVoipStackInterfaceWebHelpers").buildABPropsBag();
-              ((g.enable_passthrough_video_decoder = {
+              var h = o("WAWebVoipStackInterfaceWebHelpers").buildABPropsBag();
+              ((h.enable_passthrough_video_decoder = {
                 value: d,
                 type: "bool",
               }),
-                (g.enable_webcodec_video_encode = { value: m, type: "bool" }),
+                (h.enable_webcodec_video_encode = { value: m, type: "bool" }),
                 o(
                   "WAWebLowEndDeviceExperimentGating",
                 ).shouldDisableSoftwareAudioProcessing() &&
-                  ((g.ns_builtin_available = { value: !0, type: "bool" }),
-                  (g.disable_sw_ns_when_builtin_available = {
+                  ((h.ns_builtin_available = { value: !0, type: "bool" }),
+                  (h.disable_sw_ns_when_builtin_available = {
                     value: !0,
                     type: "bool",
                   }),
-                  (g.ml_ns_skip_processing = { value: !0, type: "bool" }),
-                  (g.disable_agc = { value: !0, type: "bool" }),
-                  (g.hw_aec_available = { value: !0, type: "bool" }),
-                  (g.disable_sw_ec_when_builtin_available = {
+                  (h.ml_ns_skip_processing = { value: !0, type: "bool" }),
+                  (h.disable_agc = { value: !0, type: "bool" }),
+                  (h.hw_aec_available = { value: !0, type: "bool" }),
+                  (h.disable_sw_ec_when_builtin_available = {
                     value: !0,
                     type: "bool",
                   }),
-                  (g.disable_standalone_agc = { value: !0, type: "bool" }),
-                  (g.disable_eq = { value: !0, type: "bool" })));
-              var h =
+                  (h.disable_standalone_agc = { value: !0, type: "bool" }),
+                  (h.disable_eq = { value: !0, type: "bool" })));
+              var y =
                   (e = await o("WAWebCountryCodeUtils").getMyCallingCode()) !=
                   null
                     ? e
                     : "",
-                y = o(
+                C = o(
                   "WAWebVoipExperimentTargetSample",
                 ).getExperimentTargetSampleExpoKeys();
               o("WAWebVoipQplHelpers").voipInitQplAddPoint(
@@ -871,18 +875,19 @@ __d(
                       selfJid: t,
                       selfUserJid: a,
                       selfLid: l,
-                      selfCountryCode: h,
-                      selfAbpropBucketIdList: y,
-                      abProps: g,
+                      selfCountryCode: y,
+                      selfAbpropBucketIdList: C,
+                      abProps: h,
+                      av1DecodeSupport: g,
                     }),
                     "module",
                   ),
                   n)
                 ) {
-                  var C = c.registerMainThreadAfterVoipInit();
-                  if (C !== 0)
+                  var b = c.registerMainThreadAfterVoipInit();
+                  if (b !== 0)
                     throw r("err")(
-                      "voip: failed to register main thread (" + C + ")",
+                      "voip: failed to register main thread (" + b + ")",
                     );
                 }
               } catch (e) {
@@ -897,29 +902,29 @@ __d(
                 "voip_stack_init",
               ),
                 (de = !1));
-              var b = c.getWebP2PVirtualIpv4(),
-                v = c.getWebP2PVirtualIpv6(),
-                S = c.getWebP2PVirtualPort();
+              var v = c.getWebP2PVirtualIpv4(),
+                S = c.getWebP2PVirtualIpv6(),
+                P = c.getWebP2PVirtualPort();
               (o("WAWebVoipP2PConnectionManager").initP2PVirtualAddresses(
-                b,
                 v,
                 S,
+                P,
               ),
                 o("WAWebVoipP2PConnectionManager").registerOnDataChannelMessage(
                   function (e) {
                     Se(
                       "handleOnTransportMessage",
-                      { packet: e, ip: b, port: S },
+                      { packet: e, ip: v, port: P },
                       [e],
                     );
                   },
                 ));
-              var P = !1;
+              var N = !1;
               (o(
                 "WAWebVoipP2PConnectionManager",
               ).registerOnDataChannelStateChange(function (e) {
                 e === o("WAWebVoipRelayConnectionUtils").ConnectionState.Open
-                  ? ((P = !0),
+                  ? ((N = !0),
                     o("WALogger").LOG(
                       x ||
                         (x = babelHelpers.taggedTemplateLiteralLoose([
@@ -927,8 +932,8 @@ __d(
                         ])),
                     ),
                     Se("notifyWebP2PChannelReady", { active: !0, useIPv6: !1 }))
-                  : P &&
-                    ((P = !1),
+                  : N &&
+                    ((N = !1),
                     o("WALogger").LOG(
                       $ ||
                         ($ = babelHelpers.taggedTemplateLiteralLoose([

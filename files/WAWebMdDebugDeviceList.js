@@ -8,6 +8,7 @@ __d(
     "WAWebSchemaDeviceList",
     "WDSButton.react",
     "WDSText.react",
+    "WDSVars.stylex",
     "gkx",
     "react",
     "stylex",
@@ -24,22 +25,19 @@ __d(
         ["expected_ts_last_device_job_ts", "expectedTsLastDeviceJobTs"],
       ]);
     function m() {
-      var t = c(!1),
+      var t = c(""),
         n = t[0],
         a = t[1],
-        i = c(""),
+        i = c(!1),
         l = i[0],
         s = i[1],
-        m = c(!1),
+        m = c(new Map()),
         _ = m[0],
         f = m[1],
         g = c(new Map()),
         h = g[0],
-        y = g[1],
-        C = c(new Map()),
-        b = C[0],
-        v = C[1];
-      function S(e) {
+        y = g[1];
+      function C(e) {
         e != null &&
           e.length > 0 &&
           o("WAWebSchemaDeviceList")
@@ -47,31 +45,31 @@ __d(
             .get(e)
             .then(function (e) {
               if (e == null) {
-                f(!1);
+                s(!1);
                 return;
               }
-              f(!0);
-              var t = new Map(h);
+              s(!0);
+              var t = new Map(_);
               (Array.from(d).forEach(function (n) {
                 var r = n[0],
                   o = n[1],
                   a = e[o];
                 a != null && t.set(r, a);
               }),
-                y(t));
+                f(t));
             });
       }
-      function R(e) {
-        (s(e), S(e));
+      function b(e) {
+        (a(e), C(e));
       }
-      function L(e, t) {
-        var n = new Map(b);
-        (t == null || t.length === 0 ? n.delete(e) : n.set(e, Number(t)), v(n));
+      function v(e, t) {
+        var n = new Map(h);
+        (t == null || t.length === 0 ? n.delete(e) : n.set(e, Number(t)), y(n));
       }
-      function E() {
+      function S() {
         var e = Object.fromEntries(
           new Map(
-            Array.from(b, function (e) {
+            Array.from(h, function (e) {
               var t = e[0],
                 n = e[1];
               return [d.get(t), n];
@@ -80,91 +78,89 @@ __d(
         );
         r("gkx")("16539") &&
           r("WAWebDebug")
-            .setDeviceListEntry(l, e)
+            .setDeviceListEntry(n, e)
             .then(function () {
-              (v(new Map()), S(l));
+              (y(new Map()), C(n));
             });
       }
-      var k = u.jsxs(
-          "span",
-          babelHelpers.extends(
-            { role: "button" },
-            (e || (e = r("stylex"))).props(
-              o("WAWebMdDebugSettingStyles").styles.propsButton,
-            ),
-            {
-              onClick: function () {
-                return a(!n);
-              },
-              children: [
-                u.jsx(
-                  "span",
-                  babelHelpers.extends(
-                    {},
-                    e.props(
-                      o("WAWebMdDebugSettingStyles").styles.propsButtonIcon,
-                    ),
-                    { children: n ? "\u25BC" : "\u25BA" },
-                  ),
-                ),
-                n ? "Hide" : "Show",
-              ],
-            },
-          ),
-        ),
-        I = u.jsx("form", {
+      var R = u.jsx("form", {
           children: u.jsx("table", {
-            style: { width: "50%" },
+            style: {
+              width: "50%",
+              marginBottom: o("WDSVars.stylex").WDSVars.spacingSingle,
+            },
             children: u.jsxs("tbody", {
               children: [
                 u.jsxs("tr", {
                   children: [
                     u.jsx("td", { children: "User ID" }),
                     u.jsx("td", {
-                      children: u.jsx("input", {
-                        value: l,
-                        placeholder: "12015559607",
-                        onChange: function (t) {
-                          return R(t.target.value);
-                        },
-                      }),
+                      children: u.jsx(
+                        "input",
+                        babelHelpers.extends(
+                          {},
+                          (e || (e = r("stylex"))).props(
+                            o("WAWebMdDebugSettingStyles").styles.input,
+                            o("WAWebMdDebugSettingStyles").styles
+                              .deviceListInput,
+                          ),
+                          {
+                            value: n,
+                            placeholder: "12015559607",
+                            onChange: function (t) {
+                              return b(t.target.value);
+                            },
+                          },
+                        ),
+                      ),
                     }),
                   ],
                 }),
-                Array.from(d, function (e) {
-                  var t,
-                    n,
-                    r = e[0],
-                    o = e[1];
+                Array.from(d, function (t) {
+                  var n,
+                    a,
+                    i = t[0],
+                    l = t[1];
                   return u.jsxs(
                     "tr",
                     {
                       children: [
-                        u.jsx("td", { children: r }),
+                        u.jsx("td", { children: i }),
                         u.jsx("td", {
-                          children: u.jsx("input", {
-                            type: "number",
-                            placeholder: (t = h.get(r)) != null ? t : "",
-                            value: (n = b.get(r)) != null ? n : "",
-                            onChange: function (t) {
-                              return L(r, t.target.value);
-                            },
-                          }),
+                          children: u.jsx(
+                            "input",
+                            babelHelpers.extends(
+                              {},
+                              (e || (e = r("stylex"))).props(
+                                o("WAWebMdDebugSettingStyles").styles.input,
+                                o("WAWebMdDebugSettingStyles").styles
+                                  .deviceListInput,
+                              ),
+                              {
+                                type: "number",
+                                placeholder: (n = _.get(i)) != null ? n : "",
+                                value: (a = h.get(i)) != null ? a : "",
+                                onChange: function (t) {
+                                  return v(i, t.target.value);
+                                },
+                              },
+                            ),
+                          ),
                         }),
                       ],
                     },
-                    r,
+                    i,
                   );
                 }),
               ],
             }),
           }),
         }),
-        T = b.size > 0,
-        D = u.jsx(r("WDSButton.react"), {
-          disabled: !(_ && T),
+        L = h.size > 0,
+        E = u.jsx(r("WDSButton.react"), {
+          disabled: !(l && L),
           label: "Save",
-          onPress: E,
+          onPress: S,
           variant: "filled",
         });
       return u.jsxs(
@@ -175,36 +171,31 @@ __d(
           {
             children: [
               u.jsx(r("WAWebMdDebugSettingTitle"), { title: "Device List" }),
-              k,
-              n
-                ? u.jsxs(u.Fragment, {
-                    children: [
-                      u.jsxs("div", {
-                        style: { margin: "5px" },
-                        children: [
-                          u.jsx(r("WAWebBox.react"), {
-                            children: u.jsx(r("WDSText.react"), {
-                              type: "Body2",
-                              colorName: "contentDeemphasized",
-                              children:
-                                "To view all device list entries, navigate to [browser dev tools > Application > IndexedDB > model-storage > device-list].",
-                            }),
-                          }),
-                          u.jsx(r("WAWebBox.react"), {
-                            children: u.jsx(r("WDSText.react"), {
-                              type: "Body2",
-                              colorName: "contentDeemphasized",
-                              children:
-                                "Use the tool below to edit an entry. Existing fields in the table will be populated when a valid user ID has been set.",
-                            }),
-                          }),
-                        ],
-                      }),
-                      I,
-                      D,
-                    ],
-                  })
-                : null,
+              u.jsxs("div", {
+                style: {
+                  marginBottom: o("WDSVars.stylex").WDSVars.spacingSingle,
+                },
+                children: [
+                  u.jsx(r("WAWebBox.react"), {
+                    children: u.jsx(r("WDSText.react"), {
+                      type: "Body2",
+                      colorName: "contentDeemphasized",
+                      children:
+                        "To view all device list entries, navigate to [browser dev tools > Application > IndexedDB > model-storage > device-list].",
+                    }),
+                  }),
+                  u.jsx(r("WAWebBox.react"), {
+                    children: u.jsx(r("WDSText.react"), {
+                      type: "Body2",
+                      colorName: "contentDeemphasized",
+                      children:
+                        "Use the tool below to edit an entry. Existing fields in the table will be populated when a valid user ID has been set.",
+                    }),
+                  }),
+                ],
+              }),
+              R,
+              E,
             ],
           },
         ),

@@ -10,30 +10,29 @@ __d(
           name: "fetch_instagram_field",
         },
         t = { defaultValue: null, kind: "LocalArgument", name: "ids" },
-        r = { vultureHash: "HW39v3AGF0i80LOhTBqNblQEEA4=" },
-        o = [{ kind: "Variable", name: "ids", variableName: "ids" }],
-        a = {
+        r = [{ kind: "Variable", name: "ids", variableName: "ids" }],
+        o = {
           alias: "node_id",
           args: null,
           kind: "ScalarField",
           name: "id",
           storageKey: null,
         },
-        i = {
+        a = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "__typename",
           storageKey: null,
         },
-        l = {
+        i = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "id",
           storageKey: null,
         },
-        s = [
+        l = [
           {
             alias: null,
             args: null,
@@ -49,7 +48,7 @@ __d(
             storageKey: null,
           },
         ],
-        u = [
+        s = [
           {
             name: "conversion_action_query_spec",
             args: null,
@@ -279,12 +278,12 @@ __d(
         fragment: {
           argumentDefinitions: [e, t],
           kind: "Fragment",
-          metadata: r,
+          metadata: null,
           name: "L1LiveTrueTieredReverseInteropStoreSourceTier2ServerQuery",
           selections: [
             {
               alias: null,
-              args: o,
+              args: r,
               concreteType: null,
               kind: "LinkedField",
               name: "nodes",
@@ -293,14 +292,14 @@ __d(
                 {
                   kind: "InlineDataFragmentSpread",
                   name: "L1LiveThreeTiersReverseInteropStoreSourceNodeFragment",
-                  selections: [a, i],
+                  selections: [o, a],
                   args: null,
                   argumentDefinitions: [],
                 },
                 {
                   kind: "InlineFragment",
                   selections: [
-                    l,
+                    i,
                     {
                       alias: null,
                       args: [],
@@ -340,16 +339,16 @@ __d(
           selections: [
             {
               alias: null,
-              args: o,
+              args: r,
               concreteType: null,
               kind: "LinkedField",
               name: "nodes",
               plural: !0,
               selections: [
-                i,
-                { kind: "TypeDiscriminator", abstractKey: "__isNode" },
                 a,
-                l,
+                { kind: "TypeDiscriminator", abstractKey: "__isNode" },
+                o,
+                i,
                 {
                   kind: "InlineFragment",
                   selections: [
@@ -359,7 +358,7 @@ __d(
                       fragment: {
                         kind: "InlineFragment",
                         selections: [
-                          i,
+                          a,
                           {
                             alias: null,
                             args: null,
@@ -536,7 +535,7 @@ __d(
                             name: "engagement_audience",
                             storageKey: null,
                           },
-                          l,
+                          i,
                           {
                             alias: null,
                             args: null,
@@ -629,7 +628,7 @@ __d(
                                 name: "is_pca_unified_format_ad",
                                 storageKey: null,
                               },
-                              l,
+                              i,
                             ],
                             storageKey: null,
                           },
@@ -680,7 +679,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "global_feedback",
                                 plural: !0,
-                                selections: s,
+                                selections: l,
                                 storageKey: null,
                               },
                               {
@@ -705,7 +704,7 @@ __d(
                                     kind: "LinkedField",
                                     name: "review_feedback",
                                     plural: !0,
-                                    selections: s,
+                                    selections: l,
                                     storageKey: null,
                                   },
                                 ],
@@ -721,7 +720,7 @@ __d(
                             kind: "LinkedField",
                             name: "optimization_specs",
                             plural: !0,
-                            selections: u,
+                            selections: s,
                             storageKey: null,
                           },
                           {
@@ -812,7 +811,7 @@ __d(
                             kind: "LinkedField",
                             name: "source_adgroup",
                             plural: !1,
-                            selections: [i, l],
+                            selections: [a, i],
                             storageKey: null,
                           },
                           {
@@ -822,7 +821,7 @@ __d(
                             kind: "LinkedField",
                             name: "source_app",
                             plural: !1,
-                            selections: [l],
+                            selections: [i],
                             storageKey: null,
                           },
                           {
@@ -840,7 +839,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "custom_conversion",
                                 plural: !0,
-                                selections: u,
+                                selections: s,
                                 storageKey: null,
                               },
                               {
@@ -850,7 +849,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "custom_tracking",
                                 plural: !0,
-                                selections: u,
+                                selections: s,
                                 storageKey: null,
                               },
                               {
@@ -860,7 +859,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "default_conversion",
                                 plural: !0,
-                                selections: u,
+                                selections: s,
                                 storageKey: null,
                               },
                               {
@@ -870,7 +869,7 @@ __d(
                                 kind: "LinkedField",
                                 name: "default_tracking",
                                 plural: !0,
-                                selections: u,
+                                selections: s,
                                 storageKey: null,
                               },
                             ],
@@ -883,7 +882,7 @@ __d(
                             kind: "LinkedField",
                             name: "tracking_specs",
                             plural: !0,
-                            selections: u,
+                            selections: s,
                             storageKey: null,
                           },
                           {
@@ -926,7 +925,7 @@ __d(
         },
         params: {
           id: "39289270524054281",
-          metadata: r,
+          metadata: {},
           name: "L1LiveTrueTieredReverseInteropStoreSourceTier2ServerQuery",
           operationKind: "query",
           text: null,

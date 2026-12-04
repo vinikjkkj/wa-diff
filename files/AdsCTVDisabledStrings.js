@@ -12,22 +12,7 @@ __d(
     function c() {
       return s._(/*BTDS*/ "");
     }
-    function d() {
-      return s._(/*BTDS*/ "");
-    }
-    function m() {
-      return s._(/*BTDS*/ "");
-    }
-    function p() {
-      return s._(/*BTDS*/ "");
-    }
-    function _() {
-      return s._(/*BTDS*/ "");
-    }
-    function f() {
-      return s._(/*BTDS*/ "");
-    }
-    var g = {
+    var d = {
       buying_type: function () {
         return s._(/*BTDS*/ "");
       },
@@ -80,18 +65,13 @@ __d(
         return s._(/*BTDS*/ "");
       },
     };
-    function h(e) {
-      return g[e]();
+    function m(e) {
+      return d[e]();
     }
-    ((l.getAttributionModelDisabledForCTVTooltip = e),
-      (l.getConversionsCountDisabledForCTVTooltip = u),
-      (l.getDeliveryTypeDisabledForCTVTooltip = c),
-      (l.getBidStrategyDisabledForCTVTooltip = d),
-      (l.getLocationsDisabledForCTVTooltip = m),
-      (l.getAccountControlsDisabledForCTVTooltip = p),
-      (l.getBuyingTypeDisabledForCTVTooltip = _),
-      (l.getSIEPCategoryDisabledForCTVTooltip = f),
-      (l.getCTVUnavailableReasonTooltip = h));
+    ((l.getBidStrategyDisabledForCTVTooltip = e),
+      (l.getBuyingTypeDisabledForCTVTooltip = u),
+      (l.getSIEPCategoryDisabledForCTVTooltip = c),
+      (l.getCTVUnavailableReasonTooltip = m));
   },
   226,
 );

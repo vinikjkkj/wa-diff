@@ -1,6 +1,7 @@
 __d(
   "WAWebPathfinderNavigation",
   [
+    "WAWebPathfinderBackIntent",
     "WAWebPathfinderChatInfo",
     "WAWebPathfinderHeldBackScreen",
     "WAWebPathfinderHeldBackSurface",
@@ -10,115 +11,222 @@ __d(
     "WAWebTimeSpentLoggingNavigation",
   ],
   function (t, n, r, o, a, i, l) {
-    function e(e, t, n, r) {
-      if (
-        (o("WAWebPathfinderHeldBackSurface").noteBackgroundTransition(
-          t === "background",
-        ),
-        t === "background")
-      ) {
-        var a,
-          i,
-          l = o("WAWebPathfinderHeldBackScreen").getOccurrenceVerdict(
-            r,
-            r.realDestination,
-          );
-        c({
-          eventType: "BACKGROUND",
-          screenName: e,
-          timestampMs: n,
-          heldBackSurface:
-            (a =
-              (i = o("WAWebPathfinderHeldBackScreen").leavingVerdict(e)) != null
-                ? i
-                : l) != null
-              ? a
-              : void 0,
-        });
-      } else {
-        var s,
-          u = o("WAWebPathfinderHeldBackScreen").getOccurrenceVerdict(r, t);
-        o("WAWebPathfinderScreenName").updateCurrentScreenName(t);
-        var d = o("WAWebPathfinderHeldBackScreen").claimedLeavingVerdict(t);
-        (d == null &&
-          o("WAWebPathfinderHeldBackScreen").noteEnteredScreen(t, u),
-          c({
-            eventType: "FOREGROUND",
-            screenName: t,
-            timestampMs: n,
-            heldBackSurface: (s = d != null ? d : u) != null ? s : void 0,
-          }));
-      }
+    var e = 0,
+      s = 0,
+      u = 1 / 0,
+      c = -1 / 0,
+      d = function () {
+        return !1;
+      };
+    function m(t) {
+      e = t;
     }
-    var s = null,
-      u = 0;
-    function c(e) {
-      var t =
-        e.eventType === "FOREGROUND" &&
-        s === "FOREGROUND" &&
-        o("WAWebPathfinderHeldBackSurface").getScreenUnlockCount() !== u;
-      if (t) {
-        u = o("WAWebPathfinderHeldBackSurface").getScreenUnlockCount();
+    function p(e, t, n) {
+      ((u = e), (c = t), (d = n));
+    }
+    function _(t) {
+      var n = t.navigatedAtPerfMs;
+      return (
+        (n >= u && n <= c && d(t)) ||
+        t.unifiedSessionId == null ||
+        t.sequence <= e
+      );
+    }
+    function f(e, t, n) {
+      return (
+        t === "background" && (s = n.sequence),
+        n.realSourceId !== n.realDestinationId
+          ? (e === "background" && t !== "background" && g(n.navigatedAtMs), !1)
+          : n.realDestinationId < 0
+            ? !1
+            : (t !== "background"
+                ? y(n.realDestination, n.navigatedAtMs, n)
+                : e !== "background" &&
+                  h(n.realDestination, n.navigatedAtMs, n),
+              !0)
+      );
+    }
+    function g(t) {
+      ((b = !0),
+        e < s &&
+          (o("WAWebPathfinderUserTouch").discardTapCause(),
+          o("WAWebPathfinderBackIntent").consumeBackIntent(t)));
+    }
+    function h(e, t, n) {
+      var r,
+        a,
+        i = o("WAWebPathfinderHeldBackScreen").getOccurrenceVerdict(
+          n,
+          n.realDestination,
+        );
+      v({
+        eventType: "BACKGROUND",
+        screenName: e,
+        timestampMs: t,
+        heldBackSurface:
+          (r =
+            (a = o("WAWebPathfinderHeldBackScreen").leavingVerdict(e)) != null
+              ? a
+              : i) != null
+            ? r
+            : void 0,
+      });
+    }
+    function y(e, t, n) {
+      var r;
+      if (b) {
+        o("WAWebPathfinderScreenName").updateCurrentScreenName(e);
         return;
       }
-      o("WAWebPathfinderHeldBackSurface").isHeldBackEvent(e) ||
-        ((u = o("WAWebPathfinderHeldBackSurface").getScreenUnlockCount()),
-        (s = e.eventType),
-        o("WAWebPathfinderLogger").emitPathfinderEvent(e));
+      var a = o("WAWebPathfinderHeldBackScreen").getOccurrenceVerdict(n, e);
+      o("WAWebPathfinderScreenName").updateCurrentScreenName(e);
+      var i = o("WAWebPathfinderHeldBackScreen").claimedLeavingVerdict(e);
+      (i == null && o("WAWebPathfinderHeldBackScreen").noteEnteredScreen(e, a),
+        v({
+          eventType: "FOREGROUND",
+          screenName: e,
+          timestampMs: t,
+          heldBackSurface: (r = i != null ? i : a) != null ? r : void 0,
+        }));
     }
-    function d(t, n, r, a) {
-      var i = Date.now();
+    var C = !1,
+      b = !0;
+    function v(e) {
+      var t = e.eventType === "FOREGROUND";
+      b !== t && o("WAWebPathfinderLogger").emitPathfinderEvent(e) && (b = t);
+    }
+    function S(e, t, n, r) {
       try {
-        if (n === "background" || t === "background") {
-          e(t, n, i, a);
+        var a = t === "background" || e === "background";
+        a &&
+          o("WAWebPathfinderHeldBackSurface").noteBackgroundTransition(
+            t === "background",
+          );
+        var i = !C && a && r.realSourceId === -1;
+        if (((C = !0), _(r))) {
+          L(r);
           return;
         }
-        m(t, n, r, a.destinationChannelWid, i, a);
+        if (i) {
+          k(t, r);
+          return;
+        }
+        if (a && f(e, t, r)) return;
+        if (r.realSourceId === r.realDestinationId) {
+          R(t, r);
+          return;
+        }
+        E(e, t, n, r.destinationChannelWid, r, a);
       } finally {
-        o("WAWebPathfinderHeldBackScreen").settleNavigationDelivery(a);
+        o("WAWebPathfinderHeldBackScreen").settleNavigationDelivery(r);
       }
     }
-    function m(e, t, n, r, a, i) {
+    function R(e, t) {
+      (o("WAWebPathfinderUserTouch").discardTapCause(),
+        o("WAWebPathfinderBackIntent").consumeBackIntent(t.navigatedAtMs),
+        e !== "background" &&
+          o("WAWebPathfinderScreenName").updateCurrentScreenName(e));
+    }
+    function L(e) {
+      (o("WAWebPathfinderUserTouch").discardTapCause(),
+        o("WAWebPathfinderBackIntent").consumeBackIntent(e.navigatedAtMs),
+        o("WAWebPathfinderScreenName").updateCurrentScreenName(
+          e.realDestination,
+        ),
+        e.realDestination !== "background" &&
+          o("WAWebPathfinderHeldBackScreen").claimedLeavingVerdict(
+            e.realDestination,
+          ) == null &&
+          o("WAWebPathfinderHeldBackScreen").noteEnteredScreen(
+            e.realDestination,
+            o("WAWebPathfinderHeldBackScreen").getOccurrenceVerdict(
+              e,
+              e.realDestination,
+            ),
+          ));
+    }
+    function E(e, t, n, r, a, i) {
       var l,
-        s = o("WAWebPathfinderHeldBackScreen").getOccurrenceVerdict(i, t),
-        u = (l = _(e, t)) != null ? l : s;
-      (o("WAWebPathfinderHeldBackScreen").noteEnteredScreen(t, s),
-        o("WAWebPathfinderScreenName").updateCurrentScreenName(t));
-      var c =
-        t === n
+        s,
+        u,
+        c = i ? a.realSource : e,
+        d = i ? a.realDestination : t,
+        m = o("WAWebPathfinderHeldBackScreen").getOccurrenceVerdict(a, d),
+        p =
+          e === "background"
+            ? o("WAWebPathfinderHeldBackScreen").claimedLeavingVerdict(d)
+            : void 0,
+        _ =
+          (l =
+            (s =
+              (u = o("WAWebPathfinderHeldBackScreen").getNavigationVerdict(
+                c,
+                d,
+              )) != null
+                ? u
+                : p) != null
+              ? s
+              : m) != null
+            ? l
+            : void 0;
+      (p == null &&
+        d !== "background" &&
+        o("WAWebPathfinderHeldBackScreen").noteEnteredScreen(d, m),
+        o("WAWebPathfinderScreenName").updateCurrentScreenName(d));
+      var f =
+        d === n
           ? o("WAWebPathfinderChatInfo").getActiveChatInfoMetadata(n, r)
           : void 0;
       o("WAWebPathfinderLogger").emitPathfinderEvent({
         eventType: "SCREEN_CHANGED",
-        screenName: e,
-        destinationName: t,
-        timestampMs: a,
+        screenName: c,
+        destinationName: d,
+        timestampMs: a.navigatedAtMs,
         triggeringTestId: o(
           "WAWebPathfinderUserTouch",
-        ).consumeLastTapTrackingId(i.unifiedSessionId),
-        customMetadata: c,
-        heldBackSurface: u,
+        ).consumeLastTapTrackingId(a.unifiedSessionId),
+        customMetadata: f,
+        heldBackSurface: _,
       });
     }
-    function p() {
+    function k(e, t) {
+      if (
+        (o("WAWebPathfinderScreenName").updateCurrentScreenName(
+          t.realDestination,
+        ),
+        (b = !0),
+        e !== "background")
+      ) {
+        var n = o("WAWebPathfinderHeldBackScreen").getOccurrenceVerdict(
+          t,
+          t.realDestination,
+        );
+        (o("WAWebPathfinderHeldBackScreen").noteEnteredScreen(
+          t.realDestination,
+          n,
+        ),
+          o("WAWebPathfinderLogger").emitPathfinderEvent({
+            eventType: "FOREGROUND",
+            screenName: t.realDestination,
+            timestampMs: t.navigatedAtMs,
+            heldBackSurface: n != null ? n : void 0,
+          }));
+      }
+    }
+    function I() {
+      ((C = !1), (b = !0));
       var e = o("WAWebTimeSpentLoggingNavigation").addNavigationEnqueueListener(
           o("WAWebPathfinderHeldBackScreen").captureNavigationStep,
         ),
-        t = o("WAWebTimeSpentLoggingNavigation").addNavigationListener(d);
+        t = o("WAWebTimeSpentLoggingNavigation").addNavigationListener(S);
       return function () {
         (e(), t());
       };
     }
-    function _(e, t) {
-      var n,
-        r = o("WAWebPathfinderHeldBackScreen").enteringVerdict(t);
-      if (!(e === t && r == null))
-        return (n = o("WAWebPathfinderHeldBackScreen").leavingVerdict(e)) !=
-          null
-          ? n
-          : r;
-    }
-    l.initNavigationListener = p;
+    ((l.noteSessionRotated = m),
+      (l.noteUnlockRemountWindow = p),
+      (l.isDroppedDelivery = _),
+      (l.initNavigationListener = I));
   },
   98,
 );

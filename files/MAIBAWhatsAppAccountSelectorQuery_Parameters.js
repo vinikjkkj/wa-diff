@@ -1,0 +1,19 @@
+__d(
+  "MAIBAWhatsAppAccountSelectorQuery$Parameters",
+  [],
+  function (t, n, r, o, a, i) {
+    "use strict";
+    var e = {
+      kind: "PreloadableConcreteRequest",
+      params: {
+        id: "29597070736578889",
+        metadata: {},
+        name: "MAIBAWhatsAppAccountSelectorQuery",
+        operationKind: "query",
+        text: null,
+      },
+    };
+    a.exports = e;
+  },
+  null,
+);

@@ -37,10 +37,10 @@ __d(
         o("WAWebSessionScope").SessionScope.STATUS,
         o("WAWebSessionScope").SessionScope.PQ,
       ];
-    async function b(t, n) {
-      var a = t.deviceIdentity,
-        i = t.identity,
-        l = t.wid;
+    async function b(t, n, a) {
+      var i = t.deviceIdentity,
+        l = t.identity,
+        u = t.wid;
       if (
         (r("gkx")("9092")
           ? o("WALogger").LOG(
@@ -50,7 +50,7 @@ __d(
                   " sessionScope=",
                   "",
                 ])),
-              l.toString({ legacy: !0 }),
+              u.toString({ legacy: !0 }),
               n != null ? n : "default",
             )
           : o("WALogger").LOG(
@@ -61,23 +61,28 @@ __d(
                 ])),
               n != null ? n : "default",
             ),
-        l.device != null && l.device !== o("WAJids").DEFAULT_DEVICE_ID)
+        u.device != null && u.device !== o("WAJids").DEFAULT_DEVICE_ID)
       ) {
-        if (!a)
+        if (!i)
           throw r("err")(
             "Signal::createSignalSession: expected device-identity in keyBundle for companion device",
           );
-        var u = await o("WAWebAdvSignatureApi").validateADVwithIdentityKey(
-          l,
-          a,
+        var c = await o("WAWebAdvSignatureApi").validateADVwithIdentityKey(
+          u,
           i,
+          l,
         );
-        if (!u)
+        if (!c)
           throw r("err")(
             "Signal::createSignalSession: invalid identityKey fetched",
           );
       }
-      return o("WAWebCryptoLibrarySessionApi").createSignalSession(v(t), l, n);
+      return o("WAWebCryptoLibrarySessionApi").createSignalSession(
+        v(t),
+        u,
+        n,
+        a,
+      );
     }
     function v(e) {
       var t, n, r;

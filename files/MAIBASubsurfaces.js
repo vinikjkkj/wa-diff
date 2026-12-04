@@ -128,9 +128,12 @@ __d(
         THREAD_DELETE_BUTTON: "thread_delete_button",
         COMPOSER_ASSET_SELECTOR_BUTTON: "composer_asset_selector_button",
         COMPOSER_TEMPLATE_SELECTOR_BUTTON: "composer_template_selector_button",
+        COMPOSER_WHATSAPP_ACCOUNT_SELECTOR_BUTTON:
+          "composer_whatsapp_account_selector_button",
         COMPOSER_ASSET_MANAGER: "composer_asset_manager",
         ASSET_SELECTOR: "asset_selector",
         WABA_SELECTOR: "waba_selector",
+        WHATSAPP_ACCOUNT_SELECTOR: "whatsapp_account_selector",
         TEMPLATE_SELECTOR: "template_selector",
         ASSET_ATTACHMENT: "asset_attachment",
         SELECTABLE_ASSET_LIST: "selectable_asset_list",

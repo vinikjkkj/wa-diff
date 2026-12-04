@@ -1,45 +1,42 @@
 __d(
   "WAWebConsoleLogLevelChannel",
-  ["gkx"],
-  function (t, n, r, o, a, i, l) {
+  [],
+  function (t, n, r, o, a, i) {
     var e = "wa_web_console_log_level",
-      s = null,
-      u = null;
-    function c(e) {
-      var t = m();
-      t != null && ((u = e), f(t, { type: "level", level: e }));
+      l = null,
+      s = null;
+    function u(e) {
+      var t = d();
+      t != null && ((s = e), _(t, { type: "level", level: e }));
     }
-    function d(e) {
-      var t = _();
+    function c(e) {
+      var t = p();
       t != null &&
         (t.addEventListener("message", function (t) {
-          var n = g(t.data);
+          var n = f(t.data);
           n != null && e(n);
         }),
-        f(t, { type: "request" }));
+        _(t, { type: "request" }));
     }
-    function m() {
-      if (s == null) {
+    function d() {
+      if (l == null) {
         var e;
-        ((s = _()), (e = s) == null || e.addEventListener("message", p));
+        ((l = p()), (e = l) == null || e.addEventListener("message", m));
       }
-      return s;
+      return l;
     }
-    function p(e) {
-      var t = s,
-        n = u;
-      t != null && n != null && h(e.data) && f(t, { type: "level", level: n });
+    function m(e) {
+      var t = l,
+        n = s;
+      t != null && n != null && g(e.data) && _(t, { type: "level", level: n });
     }
-    function _() {
-      return (r("gkx")("26258") && !r("gkx")("26259")) ||
-        typeof BroadcastChannel != "function"
-        ? null
-        : new BroadcastChannel(e);
+    function p() {
+      return null;
     }
-    function f(e, t) {
+    function _(e, t) {
       e.postMessage(t);
     }
-    function g(e) {
+    function f(e) {
       return typeof e == "object" &&
         e != null &&
         e.type === "level" &&
@@ -47,10 +44,10 @@ __d(
         ? e.level
         : null;
     }
-    function h(e) {
+    function g(e) {
       return typeof e == "object" && e != null && e.type === "request";
     }
-    ((l.publishConsoleLogLevel = c), (l.subscribeConsoleLogLevel = d));
+    ((i.publishConsoleLogLevel = u), (i.subscribeConsoleLogLevel = c));
   },
-  98,
+  66,
 );

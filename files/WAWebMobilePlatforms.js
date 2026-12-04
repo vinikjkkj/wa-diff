@@ -5,7 +5,7 @@ __d(
     "WAWebEnvironment",
     "WAWebMobilePlatformPersistence",
     "WAWebWorkAccount",
-    "cr:22408",
+    "cr:24068",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -37,7 +37,7 @@ __d(
     async function p(e, t) {
       (t === void 0 && (t = !0),
         o("WAWebWorkAccount").setWorkAccount(
-          (n("cr:22408") == null ? void 0 : n("cr:22408").isWorkPlatform(e)) ===
+          (n("cr:24068") == null ? void 0 : n("cr:24068").isWorkPlatform(e)) ===
             !0,
         ),
         t &&
@@ -67,9 +67,9 @@ __d(
       return (
         c === u.ANDROID ||
         c === u.SMBA ||
-        (n("cr:22408") == null
+        (n("cr:24068") == null
           ? void 0
-          : n("cr:22408").isAndroidPlatform(c)) === !0
+          : n("cr:24068").isAndroidPlatform(c)) === !0
       );
     }
     function h() {
@@ -77,7 +77,7 @@ __d(
         c === u.IPHONE ||
         c === u.IPAD ||
         c === u.SMBI ||
-        (n("cr:22408") == null ? void 0 : n("cr:22408").isIOSPlatform(c)) === !0
+        (n("cr:24068") == null ? void 0 : n("cr:24068").isIOSPlatform(c)) === !0
       );
     }
     ((l.PLATFORMS = u),

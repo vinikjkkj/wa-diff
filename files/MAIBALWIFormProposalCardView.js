@@ -403,7 +403,14 @@ __d(
                                   ? n
                                   : s._(/*BTDS*/ "", [
                                       s._param("field", j),
-                                      s._param("amount", G != null ? G : H),
+                                      s._param(
+                                        "amount",
+                                        G != null
+                                          ? G
+                                          : o(
+                                              "MAIBALWIFieldCopy",
+                                            ).describeLWIFieldValue(P.field, H),
+                                      ),
                                     ]),
                               label: s._(/*BTDS*/ ""),
                               loggingName: "MAIBALWIFormProposalApply",
@@ -421,7 +428,12 @@ __d(
                               ? a
                               : s._(/*BTDS*/ "", [
                                   s._param("field", j),
-                                  s._param("amount", z),
+                                  s._param(
+                                    "amount",
+                                    o(
+                                      "MAIBALWIFieldCopy",
+                                    ).describeLWIFieldValue(P.field, z),
+                                  ),
                                 ]),
                           isDisabled: k,
                           label: s._(/*BTDS*/ ""),

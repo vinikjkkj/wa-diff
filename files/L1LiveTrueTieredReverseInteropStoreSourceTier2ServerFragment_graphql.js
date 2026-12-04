@@ -8,7 +8,7 @@ __d(
         { kind: "RootArgument", name: "fetch_instagram_field" },
       ],
       kind: "Fragment",
-      metadata: { vultureHash: "f4XaI2aAvpEh86MLGEkJrzh-RPg=" },
+      metadata: null,
       name: "L1LiveTrueTieredReverseInteropStoreSourceTier2ServerFragment",
       selections: [
         {

@@ -3,7 +3,6 @@ __d(
   [
     "AdCampaignDestination",
     "AdsAPIObjectives",
-    "CTDDefaultCTAConstants",
     "ClickToMessageAdCaptionEligibilityUtils",
     "ClickToMessageCTDAdPreviewGating",
     "ClickToMessageCTDHeadlineGating",
@@ -114,32 +113,10 @@ __d(
       var e;
       return (e = r("gkx")("14726")) != null ? e : !1;
     }
-    function v(e) {
-      return e ? r("qex")._("516") : r("qex")._("2101");
-    }
-    function S(e) {
-      e === void 0 && (e = !1);
-      var t = v(e);
-      return (
-        t != null &&
-        o("CTDDefaultCTAConstants").CTD_DEFAULT_CTA_VARIANT_MAP[t] != null
-      );
-    }
-    function R(e) {
-      var t;
-      e === void 0 && (e = !0);
-      var n = v(e);
-      return n == null
-        ? "INSTAGRAM_MESSAGE"
-        : (t = o("CTDDefaultCTAConstants").CTD_DEFAULT_CTA_VARIANT_MAP[n]) !=
-            null
-          ? t
-          : "INSTAGRAM_MESSAGE";
-    }
-    function L() {
+    function v() {
       return r("gkx")("10397") === !0;
     }
-    function E() {
+    function S() {
       var e = r("gkx")("11835");
       if (e) return !0;
       var t = r("gkx")("21216") === !0;
@@ -157,10 +134,10 @@ __d(
         t
       );
     }
-    function k() {
+    function R() {
       return r("gkx")("11155") === !0;
     }
-    function I(e, t) {
+    function L(e, t) {
       t === void 0 && (t = {});
       var n = t,
         o = n.shouldLogExposure,
@@ -181,18 +158,16 @@ __d(
       (l.isEligibleForCommentToDM = y),
       (l.isIGCTAEnabledForPostEngagementExistingPost = C),
       (l.isCTDSingleDestCTAFixEnabled = b),
-      (l.isInCTDDefaultCTAExperimentTestGroup = S),
-      (l.getCTDDefaultCTAFromExperiment = R),
       (l.shouldShowCTDCustomHeadline = o(
         "ClickToMessageCTDHeadlineGating",
       ).shouldShowCTDCustomHeadline),
       (l.shouldApplyCTDAdPreviewFixes = o(
         "ClickToMessageCTDAdPreviewGating",
       ).shouldApplyCTDAdPreviewFixes),
-      (l.isMTMLIGPostCTADefaultingEnabled = L),
-      (l.isCTADefaultingEnabled = E),
-      (l.isExistingPostCTAGuidanceCardRemovalEnabled = k),
-      (l.enableCTDProductExtensionsIGPlacement = I));
+      (l.isMTMLIGPostCTADefaultingEnabled = v),
+      (l.isCTADefaultingEnabled = S),
+      (l.isExistingPostCTAGuidanceCardRemovalEnabled = R),
+      (l.enableCTDProductExtensionsIGPlacement = L));
   },
   98,
 );

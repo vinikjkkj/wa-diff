@@ -665,25 +665,32 @@ __d(
       return (
         d(
           function () {
-            var e;
+            var e, t;
             if (!(!Me || Ne.current)) {
-              var t = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway();
-              t.status === "OK" &&
+              var n = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway();
+              n.status === "OK" &&
                 ((Ne.current = !0),
                 o("LWIMAIBACopilotEventLog").logLWIMAIBACopilotEvent(
                   "maiba_copilot_apply_rendered",
                   {
                     action: "render",
                     conversationID: c,
-                    extra_data: { attempt: Q, field: G, form: z },
-                    flowID:
+                    entryPoint:
                       (e =
-                        t.gateway.getFlowID == null
+                        n.gateway.getEntryPoint == null
                           ? void 0
-                          : t.gateway.getFlowID()) != null
+                          : n.gateway.getEntryPoint()) != null
                         ? e
                         : null,
-                    product: t.gateway.product,
+                    extra_data: { attempt: Q, field: G, form: z },
+                    flowID:
+                      (t =
+                        n.gateway.getFlowID == null
+                          ? void 0
+                          : n.gateway.getFlowID()) != null
+                        ? t
+                        : null,
+                    product: n.gateway.product,
                   },
                 ));
             }

@@ -15,15 +15,20 @@ __d(
         : o("WAWebLeadStage").getLeadStageFromNumber(Number.parseInt(e, 10));
     }
     function s(e) {
-      return String(e);
+      return (
+        e != null && o("WAWebLeadStage").getLeadStageFromServerId(e) == null
+      );
     }
     function u(e) {
-      var t = d(e);
+      return String(e);
+    }
+    function c(e) {
+      var t = m(e);
       return t != null
         ? r("XFBWACustomerProfileAcquisitionSource.facebook").getName(t)
         : null;
     }
-    function c(e) {
+    function d(e) {
       return e === "CTWA"
         ? o("WAWebCustomerProfileAcquisitionSource")
             .PROFILE_ACQUISITION_SOURCE_CTWA
@@ -38,7 +43,7 @@ __d(
                   .PROFILE_ACQUISITION_SOURCE_UNKNOWN
               : null;
     }
-    function d(e) {
+    function m(e) {
       return e ===
         o("WAWebCustomerProfileAcquisitionSource")
           .PROFILE_ACQUISITION_SOURCE_CTWA
@@ -57,15 +62,15 @@ __d(
               ? "UNKNOWN"
               : null;
     }
-    function m(e) {
+    function p(e) {
       return e != null ? o("WATimeUtils").castToUnixTime(e) : null;
     }
-    function p(e) {
+    function _(e) {
       var t = 0;
       for (var n of e) n != null && n > t && (t = n);
       return o("WATimeUtils").castToUnixTime(t);
     }
-    function _(e) {
+    function f(e) {
       var t = new Map(),
         n = new Set();
       for (var r of e) {
@@ -74,20 +79,20 @@ __d(
           i = r.ts;
         if (!(o == null || n.has(o))) {
           n.add(o);
-          var l = h(a);
-          l != null && t.set(o, { author: l, ts: m(i) });
+          var l = y(a);
+          l != null && t.set(o, { author: l, ts: p(i) });
         }
       }
       return t;
     }
-    var f = [
+    var g = [
       "ORDER_PREFERENCES_SHIPPING",
       "ORDER_PREFERENCES_DELIVERY",
       "ORDER_PREFERENCES_PAYMENT",
       "ORDER_PREFERENCES_TRACKING",
     ];
-    function g(e) {
-      var t = f.map(o("WAWebNullFunc").returnNull),
+    function h(e) {
+      var t = g.map(o("WAWebNullFunc").returnNull),
         n = !1;
       for (var r of e) {
         var a = r.fieldName,
@@ -95,17 +100,17 @@ __d(
           l = r.source,
           s = r.ts;
         if (!(a !== "order_preferences" || i == null)) {
-          var u = f.indexOf(i),
-            c = h(l);
-          u === -1 || c == null || ((n = !0), (t[u] = { author: c, ts: m(s) }));
+          var u = g.indexOf(i),
+            c = y(l);
+          u === -1 || c == null || ((n = !0), (t[u] = { author: c, ts: p(s) }));
         }
       }
       return n ? t : null;
     }
-    function h(e) {
+    function y(e) {
       return e === "BIZAI" ? "AI" : e === "HUMAN" ? "HUMAN" : null;
     }
-    function y(e) {
+    function C(e) {
       var t, n;
       return e.fieldType === "TEXT"
         ? (t = e.textValue) != null
@@ -120,22 +125,22 @@ __d(
               ? String(e.numericValue)
               : ""
             : e.fieldType === "MONEY"
-              ? S(e)
+              ? R(e)
               : e.fieldType === "ENUM"
-                ? v(e)
+                ? S(e)
                 : "";
     }
-    function C(e) {
+    function b(e) {
       var t;
       return e.fieldType === "MONEY"
-        ? b(e)
+        ? v(e)
         : e.fieldType === "ENUM"
           ? (t = e.enumOptionKey) != null
             ? t
             : ""
-          : y(e);
+          : C(e);
     }
-    function b(e) {
+    function v(e) {
       var t = e.currencyDecimalPlaces,
         n = e.moneyAmount;
       if (n == null || t == null) return "";
@@ -144,33 +149,33 @@ __d(
         a = Math.pow(10, Math.max(t - 2, 0)),
         i = Math.floor(r / a) + (r % a >= a / 2 ? 1 : 0),
         l = n < 0 && i !== 0 ? "-" : "",
-        s = R(i, o);
+        s = L(i, o);
       return o === 0
         ? "" + l + s + ".00"
         : o === 1
           ? "" + l + s + "0"
           : "" + l + s;
     }
-    function v(e) {
+    function S(e) {
       var t,
         n = e.enumLabels,
         r = e.enumOptionKey,
         o = e.enumOptionKeys;
       return r == null ? "" : (t = n[o.indexOf(r)]) != null ? t : "";
     }
-    function S(e) {
+    function R(e) {
       var t = e.currencyDecimalPlaces,
         n = e.moneyAmount;
       if (n == null || t == null) return "";
       var r = n < 0 ? "-" : "";
-      return "" + r + R(Math.abs(n), t);
+      return "" + r + L(Math.abs(n), t);
     }
-    function R(e, t) {
+    function L(e, t) {
       if (t <= 0) return String(e);
       var n = String(e).padStart(t + 1, "0");
       return n.slice(0, -t) + "." + n.slice(-t);
     }
-    function L(e) {
+    function E(e) {
       var t,
         n,
         r,
@@ -197,18 +202,19 @@ __d(
           };
     }
     ((l.toLeadStageType = e),
-      (l.toLeadStageFilterText = s),
-      (l.toAcquisitionSourceFilterText = u),
-      (l.toProfileAcquisitionSourceId = c),
-      (l.fromProfileAcquisitionSourceId = d),
-      (l.toOptionalUnixTime = m),
-      (l.latestUpdateTs = p),
-      (l.toFieldUpdates = _),
-      (l.toOrderPreferenceSlotUpdates = g),
-      (l.formatCustomFieldValue = y),
-      (l.formatCustomFieldExportValue = C),
-      (l.formatAbsoluteMoneyValue = R),
-      (l.decodeCustomFieldDefinition = L));
+      (l.isUnparsableLeadStage = s),
+      (l.toLeadStageFilterText = u),
+      (l.toAcquisitionSourceFilterText = c),
+      (l.toProfileAcquisitionSourceId = d),
+      (l.fromProfileAcquisitionSourceId = m),
+      (l.toOptionalUnixTime = p),
+      (l.latestUpdateTs = _),
+      (l.toFieldUpdates = f),
+      (l.toOrderPreferenceSlotUpdates = h),
+      (l.formatCustomFieldValue = C),
+      (l.formatCustomFieldExportValue = b),
+      (l.formatAbsoluteMoneyValue = L),
+      (l.decodeCustomFieldDefinition = E));
   },
   98,
 );

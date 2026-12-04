@@ -59,11 +59,11 @@ __d(
           u = o("WAWebChatCollection").ChatCollection.filter(function (e) {
             return (
               o("WAWebContactsAndGroupsThisWeek").happenedThisWeek(e.t, t) &&
-              k(e)
+              I(e)
             );
           });
         o("WAWebPonyfillsIdleCallback").requestIdleCallback(function () {
-          w(u, s)
+          F(u, s)
             .then(function (e) {
               _.get() === l &&
                 (_.set(null),
@@ -77,7 +77,7 @@ __d(
                   since: s,
                 }),
                 C.trigger("change"),
-                A());
+                O());
             })
             .catch(function (t) {
               (_.get() === l && _.set(null),
@@ -89,7 +89,7 @@ __d(
                       ])),
                   )
                   .catching(r("getErrorSafe")(t)),
-                A());
+                O());
             });
         });
       }
@@ -97,57 +97,64 @@ __d(
     function R(e) {
       !e.fromMe ||
         !e.remote.isGroup() ||
-        (y.set(new Map(y.get()).set(v(e), e)), A());
+        (y.set(new Map(y.get()).set(v(e), e)), O());
     }
     function L(e) {
       return r("compactMap")(e, function (e) {
         var t = o("WAWebChatCollection").ChatCollection.get(e.msgKey.remote);
-        return t != null ? T(t, e) : null;
+        return t != null ? D(t, e) : null;
       }).sort(function (e, t) {
         return t.t - e.t;
       });
     }
     function E(e) {
       return r("compactMap")(e, function (e) {
-        var t,
-          n = o("WAWebChatCollection").ChatCollection.get(e.msgKey.remote),
-          r =
-            n == null || (t = n.groupMetadata) == null
-              ? void 0
-              : t.participants;
-        if (n == null || r == null || e.hideVoterNames || !k(n)) return null;
-        var a = D(e.votes).filter(function (e) {
-          return e.selectedOptionLocalIds.length > 0 && P(r, e.sender);
-        });
-        return {
-          chat: n,
-          memberCount: r.length,
-          msgKey: e.msgKey,
-          options: e.options.map(function (e) {
-            var t = a.filter(function (t) {
-              return t.selectedOptionLocalIds.includes(e.localId);
-            });
-            return {
-              isMyVote: t.some(function (e) {
-                return o("WAWebUserUtils").isMeAccount(e.sender);
-              }),
-              name: e.name,
-              voteCount: t.length,
-              voters: t.map(function (e) {
-                var t = e.sender;
-                return t;
-              }),
-            };
-          }),
-          question: e.question,
-          t: e.t,
-          voterCount: a.length,
-        };
+        var t = o("WAWebChatCollection").ChatCollection.get(e.msgKey.remote);
+        return t != null && I(t) ? k(t, e) : null;
       }).sort(function (e, t) {
         return t.t - e.t;
       });
     }
-    function k(e) {
+    function k(e, t) {
+      var n,
+        r = (n = e.groupMetadata) == null ? void 0 : n.participants;
+      if (r == null) return null;
+      var a = x(t.votes)
+        .filter(function (e) {
+          return (
+            e.selectedOptionLocalIds.length > 0 &&
+            (o("WAWebUserUtils").isMeAccount(e.sender) || M(r, e.sender))
+          );
+        })
+        .sort($);
+      return {
+        chat: e,
+        memberCount: r.length,
+        msgKey: t.msgKey,
+        options: t.options.map(function (e) {
+          var n = a.filter(function (t) {
+            return t.selectedOptionLocalIds.includes(e.localId);
+          });
+          return {
+            isMyVote: n.some(function (e) {
+              return o("WAWebUserUtils").isMeAccount(e.sender);
+            }),
+            name: e.name,
+            voteCount: n.length,
+            voters: t.hideVoterNames
+              ? []
+              : n.map(function (e) {
+                  var t = e.sender;
+                  return t;
+                }),
+          };
+        }),
+        question: t.question,
+        t: t.t,
+        voterCount: a.length,
+      };
+    }
+    function I(e) {
       var t;
       return (
         o("WAWebContactsAndGroupsMyGroups").isMyGroup(e) &&
@@ -156,7 +163,7 @@ __d(
           : t.participants.iAmMember()) === !0
       );
     }
-    function I(e) {
+    function T(e) {
       var t,
         n = (t = e.groupMetadata) == null ? void 0 : t.participants;
       return (
@@ -167,22 +174,22 @@ __d(
         r("WAWebCanUseGroupFromGroup")(n.length, n.iAmAdmin())
       );
     }
-    function T(e, t) {
+    function D(e, t) {
       var n,
         r = (n = e.groupMetadata) == null ? void 0 : n.participants;
-      if (r == null || t.hideVoterNames || !I(e)) return null;
-      var a = D(t.votes),
-        i = x(t.options, a);
+      if (r == null || t.hideVoterNames || !T(e)) return null;
+      var a = x(t.votes),
+        i = P(t.options, a);
       if (i == null || i.name.trim() === "") return null;
       var l = new Set();
       return (
         a.forEach(function (e) {
           var t = e.selectedOptionLocalIds.includes(i.localId)
-            ? $(r, e.sender)
+            ? N(r, e.sender)
             : null;
           t != null && l.add(t);
         }),
-        l.size < d || l.size >= r.filter(N).length
+        l.size < d || l.size >= r.filter(w).length
           ? null
           : {
               chat: e,
@@ -197,11 +204,11 @@ __d(
             }
       );
     }
-    function D(e) {
+    function x(e) {
       var t = new Map();
       return (
         e.forEach(function (e) {
-          var n = M(e.sender),
+          var n = A(e.sender),
             r = t.get(n);
           (r == null || e.senderTimestampMs > r.senderTimestampMs) &&
             t.set(n, e);
@@ -209,7 +216,15 @@ __d(
         Array.from(t.values())
       );
     }
-    function x(e, t) {
+    function $(e, t) {
+      return o("WAWebUserUtils").isMeAccount(e.sender) !==
+        o("WAWebUserUtils").isMeAccount(t.sender)
+        ? o("WAWebUserUtils").isMeAccount(e.sender)
+          ? -1
+          : 1
+        : t.senderTimestampMs - e.senderTimestampMs;
+    }
+    function P(e, t) {
       var n = null,
         r = 0;
       return (
@@ -222,25 +237,25 @@ __d(
         n
       );
     }
-    function $(e, t) {
+    function N(e, t) {
       var n,
         r = o("WAWebApiContact").getAlternateUserWid(t),
         a = (n = e.get(t)) != null ? n : r != null ? e.get(r) : null;
-      return a != null && N(a) ? a : null;
+      return a != null && w(a) ? a : null;
     }
-    function P(e, t) {
+    function M(e, t) {
       var n = o("WAWebApiContact").getAlternateUserWid(t);
       return e.get(t) != null || (n != null && e.get(n) != null);
     }
-    function N(e) {
+    function w(e) {
       var t = e.id;
       return !o("WAWebUserUtils").isMeAccount(t) && !t.isBot();
     }
-    function M(e) {
+    function A(e) {
       var t = e.isLid() ? e : o("WAWebApiContact").getAlternateUserWid(e);
       return (t != null ? t : e).toString();
     }
-    async function w(e, t) {
+    async function F(e, t) {
       var n = await o("WAConcurrentIterate").concurrentIterate(
         e.length,
         function (n) {
@@ -264,24 +279,24 @@ __d(
       );
       return n.flat();
     }
-    function A() {
+    function O() {
       f.get() ||
         _.get() != null ||
         p.get() == null ||
         y.get().size === 0 ||
         (f.set(!0),
         o("WAWebPonyfillsIdleCallback").requestIdleCallback(function () {
-          F().finally(function () {
-            (f.set(!1), A());
+          B().finally(function () {
+            (f.set(!1), O());
           });
         }));
     }
-    async function F() {
+    async function B() {
       if (p.get() != null) {
-        var e = O(),
+        var e = W(),
           t = Array.from(y.get().values());
         y.set(h);
-        var n = await Promise.all(t.map(B)),
+        var n = await Promise.all(t.map(q)),
           r = p.get();
         if (!(r == null || g.get() !== e)) {
           var o = new Map(r.polls);
@@ -297,12 +312,12 @@ __d(
         }
       }
     }
-    function O() {
+    function W() {
       var e,
         t = (e = g.get()) != null ? e : {};
       return (g.set(t), t);
     }
-    function B(e) {
+    function q(e) {
       return o("WAWebContactsAndGroupsDBGroupPolls")
         .getMyGroupPoll(e)
         .then(
@@ -330,7 +345,8 @@ __d(
       (l.requestMyGroupPolls = S),
       (l.refreshMyGroupPoll = R),
       (l.getPollGroups = L),
-      (l.getPollResults = E));
+      (l.getPollResults = E),
+      (l.toPollResults = k));
   },
   98,
 );

@@ -410,24 +410,29 @@ __d(
       });
     }
     async function D(e, t, n) {
-      var r = 0,
-        a = 0,
-        i = [];
-      for (var l of e) {
-        var s,
-          u,
+      var a = 0,
+        i = 0,
+        l = [];
+      for (var s of e) {
+        var u,
           c,
-          d = k(l, t),
-          m = await o("WAWebProcessKeyBundle").processKeyBundles([l], d, n);
-        ((r += (s = m.depletedPrekeyCount) != null ? s : 0),
-          (a += (u = m.processedPrekeyCount) != null ? u : 0),
-          i.push.apply(i, (c = m.aeaSkippedPrimaries) != null ? c : []),
+          d,
+          m = k(s, t),
+          p = await o("WAWebProcessKeyBundle").processKeyBundles(
+            [s],
+            m,
+            n,
+            r("justknobx")._("2181"),
+          );
+        ((a += (u = p.depletedPrekeyCount) != null ? u : 0),
+          (i += (c = p.processedPrekeyCount) != null ? c : 0),
+          l.push.apply(l, (d = p.aeaSkippedPrimaries) != null ? d : []),
           await o("WAWebReleaseToEventLoop").releaseToEventLoop());
       }
       return {
-        depletedPrekeyCount: r,
-        processedPrekeyCount: a,
-        aeaSkippedPrimaries: i,
+        depletedPrekeyCount: a,
+        processedPrekeyCount: i,
+        aeaSkippedPrimaries: l,
       };
     }
     ((l.getSignalSessionWids = h),

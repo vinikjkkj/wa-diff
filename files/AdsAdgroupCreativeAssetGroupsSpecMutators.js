@@ -1,6 +1,7 @@
 __d(
   "AdsAdgroupCreativeAssetGroupsSpecMutators",
   [
+    "AdCreativeFormatTransformationDataSourceType",
     "AdsAPIAdgroupRecordUtils",
     "AdsAPICampaignRecordUtils",
     "AdsAPlusCSCJUtils",
@@ -31,6 +32,7 @@ __d(
     "immutable",
     "isFalsey",
     "isTruthy",
+    "justknobx",
     "nullthrows",
   ],
   function (t, n, r, o, a, i, l) {
@@ -270,7 +272,7 @@ __d(
       (o != null && (g.image_crops = o),
         (m[r] = babelHelpers.extends({}, f, g)));
       var h = u(t, n, m, c);
-      return (n === 0 && r === 0 && (h = A(h, a)), h);
+      return (n === 0 && r === 0 && (h = A(h, a, !0)), h);
     }
     function R(e, t, n, r, o, a, i) {
       var l,
@@ -286,7 +288,7 @@ __d(
         image_url: a,
       });
       var _ = u(e, t, p, d);
-      return (t === 0 && n === 0 && (_ = A(_, i)), _);
+      return (t === 0 && n === 0 && (_ = A(_, i, !0)), _);
     }
     function L(e, t, n, r, o) {
       var a,
@@ -298,7 +300,7 @@ __d(
       var d = [].concat(c);
       d[n] = r;
       var m = u(e, t, d, l);
-      return (t === 0 && n === 0 && (m = A(m, o)), m);
+      return (t === 0 && n === 0 && (m = A(m, o, !0)), m);
     }
     function E(e, t, n, r, o) {
       var a,
@@ -307,7 +309,7 @@ __d(
       var l = (a = i[r]) != null ? a : [];
       l.length > 0 && l.splice(n, 1);
       var c = u(e, t, l, r);
-      return (t === 0 && n === 0 && (c = A(c, o)), c);
+      return (t === 0 && n === 0 && (c = A(c, o, !0)), c);
     }
     function k(e, t, n, r, o) {
       var a,
@@ -518,9 +520,9 @@ __d(
           ((d = c.creative) == null || (d = d.degrees_of_freedom_spec) == null
             ? void 0
             : d.degrees_of_freedom_type) === "USER_ENROLLED_AUTOFLOW";
-        c = U(c, _);
-        var f = B(e);
-        if ((r("isTruthy")(m) && (c = V(c, e)), u.length > 0)) {
+        c = V(c, _);
+        var f = W(e);
+        if ((r("isTruthy")(m) && (c = H(c, e)), u.length > 0)) {
           var g,
             h = (g = u[0].text) != null ? g : "";
           c = f
@@ -665,7 +667,7 @@ __d(
         ).creative.object_story_spec.video_data.call_to_action.value.link_caption.get(
           e,
         ),
-        W = r(
+        B = r(
           "AdsAdgroupRecordAccessors",
         ).creative.object_story_spec.link_data.caption.get(e),
         q = o(
@@ -696,7 +698,7 @@ __d(
                 "AdsAdgroupRecordAccessors",
               ).creative.object_story_spec.video_data.phone_data_id.get(e),
         z = N === "CALL_NOW",
-        j = B(e),
+        j = W(e),
         K = j
           ? (C =
               (b = (v = H != null ? H : q) != null ? v : V) != null ? b : U) !=
@@ -710,10 +712,10 @@ __d(
             ? S
             : a,
         Q = j
-          ? (E = (k = F != null ? F : O) != null ? k : W) != null
+          ? (E = (k = F != null ? F : O) != null ? k : B) != null
             ? E
             : i
-          : (I = (T = F != null ? F : W) != null ? T : O) != null
+          : (I = (T = F != null ? F : B) != null ? T : O) != null
             ? I
             : i,
         X = j || !z,
@@ -852,129 +854,211 @@ __d(
         },
       )(e);
     }
-    function A(e, t) {
-      var n,
-        a,
-        i,
-        l,
-        u,
-        c,
-        d = s(e, 0);
-      if (d == null) return e;
-      var m = o("AdsMutators").chain(
-          (n = r("AdsAdgroupRecordAccessors").creative.object_story_spec
-            .link_data.image_hash) == null
-            ? void 0
-            : n.delete,
+    function A(e, t, n) {
+      var a, i, l, u, c, d;
+      n === void 0 && (n = !1);
+      var m = s(e, 0);
+      if (m == null) return e;
+      var p = o("AdsMutators").chain(
           (a = r("AdsAdgroupRecordAccessors").creative.object_story_spec
-            .link_data.picture) == null
+            .link_data.image_hash) == null
             ? void 0
             : a.delete,
           (i = r("AdsAdgroupRecordAccessors").creative.object_story_spec
-            .link_data.image_crops) == null
+            .link_data.picture) == null
             ? void 0
             : i.delete,
           (l = r("AdsAdgroupRecordAccessors").creative.object_story_spec
-            .video_data.video_id) == null
+            .link_data.image_crops) == null
             ? void 0
             : l.delete,
           (u = r("AdsAdgroupRecordAccessors").creative.object_story_spec
-            .video_data.image_url) == null
+            .video_data.video_id) == null
             ? void 0
             : u.delete,
-        )(e),
-        p = B(e),
-        _ =
-          ((c = m.creative) == null || (c = c.degrees_of_freedom_spec) == null
+          (c = r("AdsAdgroupRecordAccessors").creative.object_story_spec
+            .video_data.image_url) == null
             ? void 0
-            : c.degrees_of_freedom_type) === "USER_ENROLLED_AUTOFLOW",
-        f = r("AdsAdgroupSemanticFields").pageWelcomeMessage.get(t, m),
-        g = O(m),
-        h = g.appDestination,
-        y = g.ctaType,
-        C = g.linkCaption,
-        b = g.linkValue;
-      if (p) {
-        var v;
-        m = r(
+            : c.delete,
+        )(e),
+        _ = W(e),
+        f =
+          ((d = p.creative) == null || (d = d.degrees_of_freedom_spec) == null
+            ? void 0
+            : d.degrees_of_freedom_type) === "USER_ENROLLED_AUTOFLOW",
+        g = n && !f && !r("justknobx")._("8914"),
+        h = r("AdsAdgroupSemanticFields").pageWelcomeMessage.get(t, p),
+        y = B(p),
+        C = y.appDestination,
+        b = y.ctaType,
+        v = y.linkCaption,
+        S = y.linkValue;
+      if (_) {
+        var R;
+        p = r(
           "AdsAdgroupRecordAccessors",
-        ).creative.object_story_spec.link_data.delete(m);
-        var S = (v = d.videos) != null ? v : [];
-        ((m = o("AdsMutators").chain(
+        ).creative.object_story_spec.link_data.delete(p);
+        var L = (R = m.videos) != null ? R : [];
+        ((p = o("AdsMutators").chain(
           r(
             "AdsAdgroupRecordAccessors",
-          ).creative.object_story_spec.video_data.video_id.set(S[0].video_id),
+          ).creative.object_story_spec.video_data.video_id.set(L[0].video_id),
           r(
             "AdsAdgroupRecordAccessors",
-          ).creative.object_story_spec.video_data.image_url.set(S[0].image_url),
+          ).creative.object_story_spec.video_data.image_url.set(L[0].image_url),
           r("AdsAdgroupRecordAccessors").creative.object_type.set(
             r("ApiAdObjectTypes").VIDEO,
           ),
           r(
             "AdsAdgroupRecordAccessors",
           ).creative.object_story_spec.video_data.video_thumbnail_id.set(
-            S[0].thumbnail_id,
+            L[0].thumbnail_id,
           ),
           r(
             "AdsAdgroupRecordAccessors",
           ).creative.object_story_spec.video_data.video_thumbnail_source.set(
-            S[0].thumbnail_source,
+            L[0].thumbnail_source,
           ),
           r("AdsAdgroupRecordAccessors").creative.thumbnail_url.set(
-            S[0].image_url,
+            L[0].image_url,
           ),
-        )(m)),
-          (m = W(m, !1, _)));
+        )(p)),
+          (p = q(p, !1, f, !g)));
       } else {
-        var R;
-        m = r(
+        var E;
+        p = r(
           "AdsAdgroupRecordAccessors",
-        ).creative.object_story_spec.video_data.delete(m);
-        var L = (R = d.images) != null ? R : [];
-        if (L.length > 0) {
-          var E = r("isTruthy")(L[0].hash);
-          ((m = E
+        ).creative.object_story_spec.video_data.delete(p);
+        var k = (E = m.images) != null ? E : [];
+        if (k.length > 0) {
+          var I = r("isTruthy")(k[0].hash);
+          ((p = I
             ? r(
                 "AdsAdgroupRecordAccessors",
               ).creative.object_story_spec.link_data.image_hash.set(
-                r("immutable").fromJS(L[0].hash),
-              )(m)
+                r("immutable").fromJS(k[0].hash),
+              )(p)
             : r(
                 "AdsAdgroupRecordAccessors",
               ).creative.object_story_spec.link_data.picture.set(
-                r("immutable").fromJS(L[0].url),
-              )(m)),
-            L[0].image_crops != null &&
-              (m = r(
+                r("immutable").fromJS(k[0].url),
+              )(p)),
+            k[0].image_crops != null &&
+              (p = r(
                 "AdsAdgroupRecordAccessors",
               ).creative.object_story_spec.link_data.image_crops.set(
-                r("immutable").fromJS(L[0].image_crops),
-              )(m)));
+                r("immutable").fromJS(k[0].image_crops),
+              )(p)));
         }
-        ((m = r("AdsAdgroupRecordAccessors").creative.object_type.set(
+        ((p = r("AdsAdgroupRecordAccessors").creative.object_type.set(
           r("ApiAdObjectTypes").SHARE,
-        )(m)),
-          (m = W(m, !0, _)));
+        )(p)),
+          (p = q(p, !0, f, !g)));
       }
       return (
-        f != null &&
-          (p
-            ? (m = r(
+        g &&
+          ((p = F(e, p)),
+          o("SEFunnelLogger").logConsentDivergenceCheck(
+            p.id,
+            p,
+            "cag_dof_toggle",
+          )),
+        h != null &&
+          (_
+            ? (p = r(
                 "AdsAdgroupRecordAccessors",
               ).creative.object_story_spec.video_data.page_welcome_message.set(
-                f,
-              )(m))
-            : (m = r(
+                h,
+              )(p))
+            : (p = r(
                 "AdsAdgroupRecordAccessors",
               ).creative.object_story_spec.link_data.page_welcome_message.set(
-                f,
-              )(m))),
-        (m = M(m, t, y, b, C, h)),
-        (m = N(m, t)),
-        m
+                h,
+              )(p))),
+        (p = M(p, t, b, S, v, C)),
+        (p = N(p, t)),
+        p
       );
     }
-    function F(e) {
+    function F(e, t) {
+      var n = r("AdsAdgroupRecordAccessors").creative.creative_sourcing_spec
+          .site_links_data_consented,
+        a = n.get(e),
+        i = r(
+          "AdsAdgroupRecordAccessors",
+        ).creative.degrees_of_freedom_spec.creative_features_spec.site_extensions.get(
+          e,
+        ),
+        l = o("AdsMutators").chain(
+          a == null ? n.delete : n.set(a),
+          i == null
+            ? r("AdsAdgroupRecordAccessors").creative.degrees_of_freedom_spec
+                .creative_features_spec.site_extensions.delete
+            : r(
+                "AdsAdgroupRecordAccessors",
+              ).creative.degrees_of_freedom_spec.creative_features_spec.site_extensions.set(
+                i,
+              ),
+        )(t),
+        s = r("AdsAdgroupRecordAccessors").creative.format_transformation_spec,
+        u = s.get(e),
+        c = s.get(l);
+      if (u == null || c == null) return l;
+      var d = r("AdCreativeFormatTransformationDataSourceType").NONE,
+        m = r("AdCreativeFormatTransformationDataSourceType").SITE_LINKS,
+        p = function (t) {
+          var e = t.get("data_source");
+          return e instanceof r("immutable").List
+            ? e.toArray().map(function (e) {
+                return String(e);
+              })
+            : Array.isArray(e)
+              ? e.map(function (e) {
+                  return String(e);
+                })
+              : [];
+        },
+        _ = new Map();
+      u.forEach(function (e) {
+        var t,
+          n = e.get("format");
+        _.set(n, [].concat((t = _.get(n)) != null ? t : [], [e]));
+      });
+      var f = new Map();
+      return s.set(
+        c.map(function (e) {
+          var t,
+            n,
+            o = e.get("format"),
+            a = (t = f.get(o)) != null ? t : 0;
+          f.set(o, a + 1);
+          var i = (n = _.get(o)) == null ? void 0 : n[a];
+          if (i == null) return e;
+          var l = p(i),
+            s = p(e),
+            u = l.includes(m);
+          if (u === s.includes(m)) return e;
+          var c = s.filter(function (e) {
+              return e !== m && e !== d;
+            }),
+            g = u
+              ? [].concat(
+                  l.filter(function (e) {
+                    return e === m || c.includes(e);
+                  }),
+                  c.filter(function (e) {
+                    return !l.includes(e);
+                  }),
+                )
+              : c;
+          return e.set(
+            "data_source",
+            r("immutable").List(g.length > 0 ? g : [d]),
+          );
+        }),
+      )(l);
+    }
+    function O(e) {
       var t = e,
         n = ["carousel", "da_collection", "single_media"];
       return (
@@ -990,7 +1074,7 @@ __d(
         t
       );
     }
-    function O(e) {
+    function B(e) {
       var t = null,
         n = null,
         o = null,
@@ -1031,7 +1115,7 @@ __d(
       }
       return { ctaType: t, linkValue: n, linkCaption: o, appDestination: a };
     }
-    function B(e) {
+    function W(e) {
       var t,
         n,
         r = s(e, 0),
@@ -1039,20 +1123,22 @@ __d(
         a = (n = r == null ? void 0 : r.videos) != null ? n : [];
       return o.length === 0 && a.length > 0;
     }
-    function W(e, t, n) {
-      var r = e;
+    function q(e, t, n, r) {
+      r === void 0 && (r = !0);
+      var a = e;
       return (
-        (r = U(r, n)),
-        (r = t ? z(r, n) : j(r, n)),
-        o("SEFunnelLogger").logConsentDivergenceCheck(
-          r.id,
-          r,
-          "cag_dof_toggle",
-        ),
-        r
+        (a = V(a, n)),
+        (a = t ? j(a, n) : K(a, n)),
+        r &&
+          o("SEFunnelLogger").logConsentDivergenceCheck(
+            a.id,
+            a,
+            "cag_dof_toggle",
+          ),
+        a
       );
     }
-    function q(e) {
+    function U(e) {
       return o(
         "AdsAdgroupCreativeAssetGroupsSpecOriginMutators",
       ).hasSpecificOrigin(e, "creative_asset_groups")
@@ -1064,7 +1150,7 @@ __d(
           )(e)
         : e;
     }
-    function U(e, t) {
+    function V(e, t) {
       var n =
           t &&
           !o("AdsAPlusCStickyOptOutUtils").isAPlusCFeatureStickyOptedOut(
@@ -1078,7 +1164,7 @@ __d(
         e,
       );
     }
-    function V(e, t) {
+    function H(e, t) {
       var n,
         a = (n = r(
           "AdsAdgroupRecordAccessors",
@@ -1091,7 +1177,7 @@ __d(
         ),
       )(e);
     }
-    function H(e, t, n) {
+    function G(e, t, n) {
       return e &&
         (o("AdsAPlusCStickyOptOutUtils").isAPlusCFeatureStickyOptedOut(t) ||
           (t === "image_uncrop" &&
@@ -1103,12 +1189,12 @@ __d(
         ? []
         : n(e ? "OPT_IN" : "OPT_OUT");
     }
-    function G(e, t) {
+    function z(e, t) {
       return (
         e && o("AdsAPlusCStickyOptOutUtils").isAPlusCFeatureStickyOptedOut(t)
       );
     }
-    function z(e, t) {
+    function j(e, t) {
       var n,
         a,
         i,
@@ -1131,7 +1217,7 @@ __d(
               t ? "USER_ENROLLED_AUTOFLOW" : "DISABLED",
             ),
           ].concat(
-            H(t, "standard_enhancements", function (e) {
+            G(t, "standard_enhancements", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1145,7 +1231,7 @@ __d(
                 ),
               ];
             }),
-            H(t, "image_enhancement", function (e) {
+            G(t, "image_enhancement", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1159,7 +1245,7 @@ __d(
                 ),
               ];
             }),
-            H(t, "image_touchups", function (e) {
+            G(t, "image_touchups", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1173,7 +1259,7 @@ __d(
                 ),
               ];
             }),
-            H(t, "image_templates", function (e) {
+            G(t, "image_templates", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1187,7 +1273,7 @@ __d(
                 ),
               ];
             }),
-            H(t, "advantage_plus_creative", function (e) {
+            G(t, "advantage_plus_creative", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1196,7 +1282,7 @@ __d(
                 ),
               ];
             }),
-            H(t, "image_uncrop", function (e) {
+            G(t, "image_uncrop", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1210,7 +1296,7 @@ __d(
                 ),
               ];
             }),
-            H(t, "inline_comment", function (e) {
+            G(t, "inline_comment", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1224,7 +1310,7 @@ __d(
                 ),
               ];
             }),
-            H(t, "text_optimizations", function (e) {
+            G(t, "text_optimizations", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1238,7 +1324,7 @@ __d(
                 ),
               ];
             }),
-            H(t, "product_extensions", function (e) {
+            G(t, "product_extensions", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1252,7 +1338,7 @@ __d(
                 ),
               ];
             }),
-            H(t, "site_extensions", function (e) {
+            G(t, "site_extensions", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1281,7 +1367,7 @@ __d(
                   ? a
                   : null,
               ) == null
-              ? H(t, "product_browsing", function (e) {
+              ? G(t, "product_browsing", function (e) {
                   return [
                     r(
                       "AdsAdgroupRecordAccessors",
@@ -1296,7 +1382,7 @@ __d(
                   ];
                 })
               : [],
-            G(t, "site_extensions")
+            z(t, "site_extensions")
               ? []
               : [
                   r(
@@ -1337,7 +1423,7 @@ __d(
         o("AdsAdgroupFormatTransformationMutators").syncFTSFromCFS(m)
       );
     }
-    function j(e, t) {
+    function K(e, t) {
       var n,
         a,
         i,
@@ -1362,7 +1448,7 @@ __d(
               t ? "USER_ENROLLED_AUTOFLOW" : "DISABLED",
             ),
           ].concat(
-            H(t, "standard_enhancements", function (e) {
+            G(t, "standard_enhancements", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1376,7 +1462,7 @@ __d(
                 ),
               ];
             }),
-            H(t, "advantage_plus_creative", function (e) {
+            G(t, "advantage_plus_creative", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1385,7 +1471,7 @@ __d(
                 ),
               ];
             }),
-            H(t, "inline_comment", function (e) {
+            G(t, "inline_comment", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1399,7 +1485,7 @@ __d(
                 ),
               ];
             }),
-            H(t, "text_optimizations", function (e) {
+            G(t, "text_optimizations", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1413,7 +1499,7 @@ __d(
                 ),
               ];
             }),
-            H(t, "video_auto_crop", function (e) {
+            G(t, "video_auto_crop", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1427,7 +1513,7 @@ __d(
                 ),
               ];
             }),
-            H(t, "product_extensions", function (e) {
+            G(t, "product_extensions", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1441,7 +1527,7 @@ __d(
                 ),
               ];
             }),
-            H(t, "site_extensions", function (e) {
+            G(t, "site_extensions", function (e) {
               return [
                 r(
                   "AdsAdgroupRecordAccessors",
@@ -1470,7 +1556,7 @@ __d(
                   ? a
                   : null,
               ) == null
-              ? H(t, "product_browsing", function (e) {
+              ? G(t, "product_browsing", function (e) {
                   return [
                     r(
                       "AdsAdgroupRecordAccessors",
@@ -1485,7 +1571,7 @@ __d(
                   ];
                 })
               : [],
-            G(t, "site_extensions")
+            z(t, "site_extensions")
               ? []
               : [
                   r(
@@ -1526,7 +1612,7 @@ __d(
         o("AdsAdgroupFormatTransformationMutators").syncFTSFromCFS(m)
       );
     }
-    function K(e, t, a) {
+    function Q(e, t, a) {
       var i = r("gkx")("9636")
         ? r("nullthrows")(n("cr:21326")).planKeptInstagramAccountMove(
             e,
@@ -1548,9 +1634,9 @@ __d(
             : o("AdsInstagramActorIDUtils").getInstagramUserID(e),
       };
     }
-    function Q(e, t, n, a, i, l, s, u, c) {
+    function X(e, t, n, a, i, l, s, u, c) {
       s === void 0 && (s = !1);
-      var d = K(n, l, c),
+      var d = Q(n, l, c),
         m = d.move,
         p = d.v1,
         _ = d.v2,
@@ -1622,13 +1708,13 @@ __d(
       var L = u !== !1 && r("isTruthy")(l) && r("gkx")("1226") ? A(n, l) : h;
       return m != null ? m.write(L) : L;
     }
-    function X(e, t, n, a, i, l) {
+    function Y(e, t, n, a, i, l) {
       var s,
         u,
         c,
         d,
         m,
-        p = K(e, i, l),
+        p = Q(e, i, l),
         _ = p.move,
         f = p.v1,
         g = p.v2,
@@ -1758,9 +1844,9 @@ __d(
         L = r("isTruthy")(i) && r("gkx")("1226") ? A(e, i) : R;
       return _ != null ? _.write(L) : L;
     }
-    function Y(e, t, n, a, i) {
+    function J(e, t, n, a, i) {
       var l,
-        s = K(e, a, i),
+        s = Q(e, a, i),
         u = s.move,
         c = s.v1,
         d = s.v2,
@@ -1802,7 +1888,7 @@ __d(
         _ = r("isTruthy")(a) && r("gkx")("1226") ? A(p, a) : p;
       return u != null ? u.write(_) : _;
     }
-    function J(e, t, n) {
+    function Z(e, t, n) {
       var a,
         i,
         l,
@@ -1922,7 +2008,7 @@ __d(
         "AdsAdgroupRecordAccessors",
       ).creative.object_story_spec.link_data.call_to_action.type.set(y)(g);
     }
-    function Z(e, t) {
+    function ee(e, t) {
       var n,
         r = s(e, t);
       if (r == null) return e;
@@ -1930,17 +2016,17 @@ __d(
         a = { type: o.type };
       return u(e, t, a, "call_to_action");
     }
-    function ee(e) {
+    function te(e) {
       var t,
         n =
           (t = e.creative_asset_groups_spec) == null || (t = t.toJS()) == null
             ? void 0
             : t.groups;
       if (n == null) return e;
-      for (var r = e, o = 0; o < n.length; o++) r = Z(r, o);
+      for (var r = e, o = 0; o < n.length; o++) r = ee(r, o);
       return r;
     }
-    function te(e) {
+    function ne(e) {
       if (e == null) return !1;
       var t = e.groups;
       if (t == null) return !1;
@@ -1979,15 +2065,15 @@ __d(
       (l.setCagMessageExtension = D),
       (l.setDefaultCagCallToActionTypeAtIndex = x),
       (l.updateMediaSpecToCreativeSpec = A),
-      (l.updateFormatSpecBasedOnCreativeSpec = F),
-      (l.setDOFToggleSpecForCag = W),
-      (l.maybeRemoveCagSpec = q),
-      (l.setDefaultCreativeSettingForASCAndBAU = Q),
-      (l.setDefaultCreativeSettingForCTX = X),
-      (l.setDefaultCreativeSettingForAppPromotion = Y),
-      (l.cleanupCreativeDoubleWrittenFields = J),
-      (l.cleanUpCagCallToActionValueForAllGroups = ee),
-      (l.doesCagHaveGroupUuid = te));
+      (l.updateFormatSpecBasedOnCreativeSpec = O),
+      (l.setDOFToggleSpecForCag = q),
+      (l.maybeRemoveCagSpec = U),
+      (l.setDefaultCreativeSettingForASCAndBAU = X),
+      (l.setDefaultCreativeSettingForCTX = Y),
+      (l.setDefaultCreativeSettingForAppPromotion = J),
+      (l.cleanupCreativeDoubleWrittenFields = Z),
+      (l.cleanUpCagCallToActionValueForAllGroups = te),
+      (l.doesCagHaveGroupUuid = ne));
   },
   98,
 );

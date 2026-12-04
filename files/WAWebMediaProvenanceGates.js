@@ -18,7 +18,7 @@ __d(
     function f(e, t) {
       return (
         t != null &&
-        g(e).has(t) &&
+        y(e).has(t) &&
         o("WAWebABProps").getABPropConfigValue(
           "media_provenance_read_enabled",
         ) &&
@@ -26,9 +26,17 @@ __d(
       );
     }
     function g(e) {
+      return v(e).invalidReason != null;
+    }
+    function h() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "media_provenance_logging_messaging_enabled",
+      );
+    }
+    function y(e) {
       var t,
         n = o("WAWebABProps").getABPropConfigValue("media_provenance_config"),
-        r = v((t = y(n)) == null ? void 0 : t[e]),
+        r = R((t = b(n)) == null ? void 0 : t[e]),
         a = r == null ? void 0 : r.media_types;
       if ((r == null ? void 0 : r.enabled) !== !0 || !Array.isArray(a))
         return c;
@@ -38,9 +46,9 @@ __d(
         if (typeof s != "string") return c;
         u.has(s) ? i.add(s) : (l = !0);
       }
-      return (l && h(n), i);
+      return (l && C(n), i);
     }
-    function h(t) {
+    function C(t) {
       t !== p &&
         ((p = t),
         o("WALogger").WARN(
@@ -50,8 +58,8 @@ __d(
             ])),
         ));
     }
-    function y(e) {
-      var t = C(e),
+    function b(e) {
+      var t = v(e),
         n = t.config,
         r = t.invalidReason;
       return (
@@ -69,7 +77,7 @@ __d(
         n
       );
     }
-    function C(e) {
+    function v(e) {
       if (e.trim() === "") return { config: null, invalidReason: null };
       var t;
       try {
@@ -77,15 +85,15 @@ __d(
       } catch (e) {
         return { config: null, invalidReason: "not_json" };
       }
-      var n = v(t);
+      var n = R(t);
       if (n == null) return { config: null, invalidReason: "not_object" };
       var r = d.some(function (e) {
-        return e in n && !b(n[e]);
+        return e in n && !S(n[e]);
       });
       return { config: n, invalidReason: r ? "bad_surface" : null };
     }
-    function b(e) {
-      var t = v(e);
+    function S(e) {
+      var t = R(e);
       if (t == null) return !1;
       var n = t.enabled,
         r = t.media_types;
@@ -98,10 +106,13 @@ __d(
             })))
       );
     }
-    function v(e) {
+    function R(e) {
       return e != null && typeof e == "object" && !Array.isArray(e) ? e : null;
     }
-    ((l.mediaProvenanceMediaType = _), (l.isMediaProvenanceAllowed = f));
+    ((l.mediaProvenanceMediaType = _),
+      (l.isMediaProvenanceAllowed = f),
+      (l.isMediaProvenanceConfigMalformed = g),
+      (l.isMediaProvenanceLoggingEnabled = h));
   },
   98,
 );

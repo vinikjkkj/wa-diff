@@ -166,7 +166,12 @@ __d(
                     (y.mediaSourceHandle !== null || y.mediaSource !== null)
                   ) {
                     var x = _.host.mediaElementCollectSnapshot(_, T);
-                    if (!x.mediaSourceAttached) {
+                    if (
+                      !x.mediaSourceAttached &&
+                      (_.host.mediaElementIsSourceAttachPending == null
+                        ? void 0
+                        : _.host.mediaElementIsSourceAttachPending(_, T)) !== !0
+                    ) {
                       (i(
                         o("nextgendasherr").nextgendasherr(
                           _,

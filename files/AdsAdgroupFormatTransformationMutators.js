@@ -740,9 +740,10 @@ __d(
     }
     function B(e, t, n, a, i) {
       var l,
-        s = ye(e, a);
-      s = $(s, t, n, void 0, i);
-      var u =
+        s,
+        u = ye(e, a);
+      u = $(u, t, n, void 0, i);
+      var c =
         (a !== "MANUAL" &&
           o("AdsAPlusCStickyOptOutUtils").isAPlusCFeatureStickyOptedOut(
             "product_extensions",
@@ -767,8 +768,8 @@ __d(
           ));
       (t === "sa_collection" &&
         n === "catalog" &&
-        !u &&
-        (s = o("AdsMutators").chain(
+        !c &&
+        (u = o("AdsMutators").chain(
           r(
             "AdsAdgroupRecordAccessors",
           ).creative.degrees_of_freedom_spec.creative_features_spec.product_extensions.enroll_status.set(
@@ -779,11 +780,11 @@ __d(
           ).creative.degrees_of_freedom_spec.creative_features_spec.product_extensions.action_metadata.type.set(
             a != null ? a : "MANUAL",
           ),
-        )(s)),
+        )(u)),
         t === "carousel" &&
           n === "catalog" &&
-          !u &&
-          (s = o("AdsMutators").chain(
+          !c &&
+          (u = o("AdsMutators").chain(
             r("AdsAdgroupRecordAccessors").creative.degrees_of_freedom_spec
               .creative_features_spec.product_extensions.customizations.delete,
             r(
@@ -796,17 +797,26 @@ __d(
             ).creative.degrees_of_freedom_spec.creative_features_spec.product_extensions.customizations.pe_carousel.action_metadata.type.set(
               a != null ? a : "MANUAL",
             ),
-          )(s)));
-      var c =
-        a !== "MANUAL" &&
-        o("AdsAPlusCStickyOptOutUtils").isAPlusCFeatureStickyOptedOut(
-          "site_extensions",
-        );
+          )(u)));
+      var d =
+        (a !== "MANUAL" &&
+          o("AdsAPlusCStickyOptOutUtils").isAPlusCFeatureStickyOptedOut(
+            "site_extensions",
+          )) ||
+        ((a != null ? a : "MANUAL") !== "MANUAL" &&
+          o("AdsCFPCarriedExplicitOptOutUtils").isCarriedExplicitOptOut(
+            (s = e.creative) == null ||
+              (s = s.degrees_of_freedom_spec) == null ||
+              (s = s.creative_features_spec) == null
+              ? void 0
+              : s.site_extensions,
+            o("AdsCFPCarriedExplicitOptOutUtils").isDuplicatedDraftAdgroup(e),
+          ));
       return (
         t === "sa_collection" &&
           n === "site_links" &&
-          !c &&
-          (s = o("AdsMutators").chain(
+          !d &&
+          (u = o("AdsMutators").chain(
             r(
               "AdsAdgroupRecordAccessors",
             ).creative.degrees_of_freedom_spec.creative_features_spec.site_extensions.enroll_status.set(
@@ -817,13 +827,13 @@ __d(
             ).creative.degrees_of_freedom_spec.creative_features_spec.site_extensions.action_metadata.type.set(
               a != null ? a : "MANUAL",
             ),
-          )(s)),
+          )(u)),
         t === "carousel" &&
           n === "site_links" &&
-          !o("AdsAutomaticFlowUtils").isStaticSingleVideoFormat(s) &&
+          !o("AdsAutomaticFlowUtils").isStaticSingleVideoFormat(u) &&
           !o("AdsFlexibleFormatAdexUtils").passGKForModalUX(!0) &&
-          (s = $(s, "video_slideshow", "site_links")),
-        s
+          (u = $(u, "video_slideshow", "site_links")),
+        u
       );
     }
     function W() {

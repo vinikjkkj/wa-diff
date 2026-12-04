@@ -118,20 +118,34 @@ __d(
         n = t ? r("qex")._("1132") : r("qex")._("1235");
       return n != null ? n : !1;
     }
-    function R(e) {
-      var t = e.callsite,
-        n = e.logExposure;
-      if (!r("gkx")("9146")) return !1;
-      var a = n ? r("qex")._("880") : r("qex")._("908");
+    function R() {
+      var e,
+        t = (e = r("qex")._("6251")) != null ? e : !1;
+      o("MAIBAR23LoggingUtils").logMAIBAR23Exposure(
+        "maiba_r23_e2e_recommend_media_universe",
+        t,
+        !0,
+        "pre_draft_media_opportunity_render",
+      );
+    }
+    function L(e) {
+      var t, n;
+      if (!r("gkx")("18673") || !((t = r("qex")._("5287")) != null && t))
+        return !1;
+      var a =
+          e != null ? e : { callsite: "media_sources_read", logExposure: !1 },
+        i = a.callsite,
+        l = a.logExposure,
+        s = (n = l ? r("qex")._("6252") : r("qex")._("6253")) != null ? n : !1;
       return (
-        n &&
+        l &&
           o("MAIBAR23LoggingUtils").logMAIBAR23Exposure(
-            "maiba_r23_e2e_recommend_media_sources_universe",
-            a,
+            "maiba_r23_e2e_recommend_media_universe",
+            s,
             !0,
-            t,
+            i,
           ),
-        a === !0
+        s
       );
     }
     ((l.isE2ETest = d),
@@ -145,7 +159,8 @@ __d(
       (l.getBizMSubagentQECheckResult = b),
       (l.isE2EPromptBuilderTest = v),
       (l.isE2EContextChipsTest = S),
-      (l.isRecommendMediaSourcesTest = R));
+      (l.logPreDraftMediaOpportunity = R),
+      (l.isRecommendMediaSourcesTest = L));
   },
   98,
 );

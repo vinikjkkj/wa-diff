@@ -110,7 +110,7 @@ __d(
       (l.retrieveSignal = p),
       (l.retrieveSignals = _),
       (l.getSignalsAsJSONString = f),
-      (l._getSignalIdsByCollectionType = g));
+      (l.getSignalIdsByCollectionType = g));
   },
   98,
 );

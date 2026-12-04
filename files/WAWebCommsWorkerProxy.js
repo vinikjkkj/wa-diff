@@ -5,6 +5,7 @@ __d(
     "WAErrors",
     "WALogger",
     "WAWap",
+    "WAWebCommsConnection",
     "WAWebCommsUnifiedSessionId",
     "WAWebCommsWorkerReady",
     "WAWebUserPrefsMultiDevice",
@@ -186,18 +187,22 @@ __d(
               [e.buffer],
             );
           }),
-          (t.castStanza = async function (t, n) {
+          (t.castStanza = function (t, n) {
+            return this.castStanzaIfConnected(t, n);
+          }),
+          (t.castStanzaIfConnected = async function (t, n) {
             await o("WAWebCommsWorkerReady").waitForCommsWorker();
-            var e = o("WAWap").encodeStanza(t);
-            return this.$1.sendAndReceive(
-              "comms",
-              "castStanza",
-              { stanza: e, flags: n },
-              !0,
-              void 0,
-              void 0,
-              [e.buffer],
-            );
+            var e = o("WAWap").encodeStanza(t),
+              r = await this.$1.sendAndReceive(
+                "comms",
+                "castStanza",
+                { stanza: e, flags: n },
+                !0,
+                void 0,
+                void 0,
+                [e.buffer],
+              );
+            return r !== !1;
           }),
           (t.sendPing = function () {
             return this.$1.sendAndReceive("comms", "sendPing");
@@ -255,7 +260,8 @@ __d(
               "[comms] rebuilding comms in restarted backend worker",
             ])),
         ),
-        t.rebuildInRestartedWorker(d));
+        t.rebuildInRestartedWorker(d),
+        o("WAWebCommsConnection").countCommsRebuild());
     }
     function _(e, t) {
       var n;

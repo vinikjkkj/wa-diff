@@ -1,1 +1,49 @@
-__d("WAWebCustomerManagerVisit",["WATimeUtils"],function(t,n,r,o,a,i,l){var e=null,s=!1,u=0;function c(){return e=o("WATimeUtils").monotonicTime(),s=u>0,!s}function d(){u+=1;var e=!0;return function(){e&&(u-=1,e=!1)}}function m(){u>0&&(s=!0)}function p(){var e=s;return s=!1,e}function _(){var t=e;return e=null,t==null?null:o("WATimeUtils").monotonicTimeSince(t)}l.beginCustomerManagerVisit=c,l.mountCustomerManagerRoot=d,l.markCustomerManagerHandOff=m,l.consumeCustomerManagerHandOff=p,l.endCustomerManagerVisit=_},98);
+__d(
+  "WAWebCustomerManagerVisit",
+  ["WATimeUtils"],
+  function (t, n, r, o, a, i, l) {
+    var e = null,
+      s = 0,
+      u = !1,
+      c = 0;
+    function d() {
+      return (
+        (e = o("WATimeUtils").monotonicTime()),
+        (u = c > 0),
+        u || (s += 1),
+        !u
+      );
+    }
+    function m() {
+      return s;
+    }
+    function p() {
+      c += 1;
+      var e = !0;
+      return function () {
+        e && ((c -= 1), (e = !1));
+      };
+    }
+    function _() {
+      c > 0 && (u = !0);
+    }
+    function f() {
+      var e = u;
+      return ((u = !1), e);
+    }
+    function g() {
+      var t = e;
+      return (
+        (e = null),
+        t == null ? null : o("WATimeUtils").monotonicTimeSince(t)
+      );
+    }
+    ((l.beginCustomerManagerVisit = d),
+      (l.getCustomerManagerVisitCount = m),
+      (l.mountCustomerManagerRoot = p),
+      (l.markCustomerManagerHandOff = _),
+      (l.consumeCustomerManagerHandOff = f),
+      (l.endCustomerManagerVisit = g));
+  },
+  98,
+);

@@ -1,0 +1,108 @@
+__d(
+  "WAWebContactsAndGroupsOutcomeWatch",
+  [
+    "WAWebChatCollection",
+    "WAWebChatGetters",
+    "WAWebContactsAndGroupsLogging",
+    "WAWebFrontendContactGetters",
+    "WAWebUIListener",
+  ],
+  function (t, n, r, o, a, i, l) {
+    var e = 1e4,
+      s = new Map();
+    function u(t, n) {
+      var r,
+        a = n.events,
+        i = n.isDone,
+        l = n.key;
+      if (
+        ((r = s.get(l)) == null || r(),
+        !o("WAWebContactsAndGroupsLogging").isPeopleLoggingEnabled() || i())
+      )
+        return;
+      var u = a.map(function (e) {
+          var t = e.event,
+            n = e.source;
+          return new (o("WAWebUIListener").Listener)(n, t, d);
+        }),
+        c = window.setTimeout(m, e);
+      (u.forEach(function (e) {
+        return e.engage();
+      }),
+        s.set(l, m));
+      function d() {
+        i() &&
+          (m(),
+          o("WAWebContactsAndGroupsLogging").logPeopleOutcome(
+            babelHelpers.extends({}, t, { isSuccessful: !0 }),
+          ));
+      }
+      function m() {
+        (window.clearTimeout(c),
+          u.forEach(function (e) {
+            return e.disengage();
+          }),
+          s.get(l) === m && s.delete(l));
+      }
+    }
+    function c(e) {
+      var t,
+        n = (t = e.groupMetadata) == null ? void 0 : t.participants,
+        r = (n == null ? void 0 : n.iAmMember()) === !0;
+      return {
+        events: [
+          { event: "remove", source: o("WAWebChatCollection").ChatCollection },
+          { event: "change:isReadOnly", source: e },
+        ].concat(n != null ? [{ event: "remove", source: n }] : []),
+        isDone: function () {
+          return (
+            o("WAWebChatCollection").ChatCollection.get(e.id) == null ||
+            o("WAWebChatGetters").getIsReadOnly(e) ||
+            (r && (n == null ? void 0 : n.iAmMember()) === !1)
+          );
+        },
+        key: "left:" + e.id.toString(),
+      };
+    }
+    function d(e, t) {
+      return {
+        events: [{ event: "change:isContactBlocked", source: e }],
+        isDone: function () {
+          return o("WAWebFrontendContactGetters").getIsContactBlocked(e) === t;
+        },
+        key: "blocked:" + e.id.toString(),
+      };
+    }
+    function m(e) {
+      return {
+        events: [{ event: "change:membershipApprovalRequest", source: e }],
+        isDone: function () {
+          return e.membershipApprovalRequest;
+        },
+        key: "join_requested:" + e.id.toString(),
+      };
+    }
+    function p(e) {
+      return {
+        events: [
+          { event: "add", source: o("WAWebChatCollection").ChatCollection },
+          {
+            event: "change:isReadOnly",
+            source: o("WAWebChatCollection").ChatCollection,
+          },
+        ],
+        isDone: function () {
+          var t = o("WAWebChatCollection").ChatCollection.get(e);
+          return t != null && !o("WAWebChatGetters").getIsReadOnly(t);
+        },
+        key: "joined:" + e.toString(),
+      };
+    }
+    ((l.watchPeopleOutcome = u),
+      (l.getLeftWatch = c),
+      (l.getBlockedWatch = d),
+      (l.getJoinRequestedWatch = m),
+      (l.getJoinedWatch = p));
+  },
+  98,
+);

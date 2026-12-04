@@ -40,7 +40,6 @@ __d(
     "WDSMargins.stylex",
     "WDSPaddings.stylex",
     "WDSText.react",
-    "justknobx",
     "react",
     "stylex",
     "useWAWebChatValues",
@@ -68,56 +67,38 @@ __d(
     function g(e) {
       var t = e.allItemsHavePrice,
         n = e.chatId,
-        a = e.currency,
-        i = e.totalPrice1000;
+        r = e.currency,
+        a = e.totalPrice1000;
       if (!t) return s._(/*BTDS*/ "").toString();
-      var l =
+      var i =
           o("WAWebABProps").getABPropConfigValue(
             "order_details_total_order_minimum_value",
           ) * 1e3,
-        u = o("WAWebOrderGatingUtils").orderDetailsTotalMaxValue(n) * 1e3;
-      return i < l
-        ? (r("justknobx")._("8427")
-            ? s._(/*BTDS*/ "", [
+        l = o("WAWebOrderGatingUtils").orderDetailsTotalMaxValue(n) * 1e3;
+      return a < i
+        ? s
+            ._(/*BTDS*/ "", [
+              s._param(
+                "order_min_allowed_amount",
+                o("WAWebCurrencyUtils").formatAmount1000({
+                  amount: i,
+                  currency: r,
+                }),
+              ),
+            ])
+            .toString()
+        : a > l
+          ? s
+              ._(/*BTDS*/ "", [
                 s._param(
-                  "order_min_allowed_amount",
+                  "order_max_allowed_amount",
                   o("WAWebCurrencyUtils").formatAmount1000({
                     amount: l,
-                    currency: a,
+                    currency: r,
                   }),
                 ),
               ])
-            : s._(/*BTDS*/ "", [
-                s._param(
-                  "order_min_allowed_amount",
-                  o("WAWebCurrencyUtils").formatAmount1000({
-                    amount: l,
-                    currency: a,
-                  }),
-                ),
-              ])
-          ).toString()
-        : i > u
-          ? (r("justknobx")._("8427")
-              ? s._(/*BTDS*/ "", [
-                  s._param(
-                    "order_max_allowed_amount",
-                    o("WAWebCurrencyUtils").formatAmount1000({
-                      amount: u,
-                      currency: a,
-                    }),
-                  ),
-                ])
-              : s._(/*BTDS*/ "", [
-                  s._param(
-                    "order_max_allowed_amount",
-                    o("WAWebCurrencyUtils").formatAmount1000({
-                      amount: u,
-                      currency: a,
-                    }),
-                  ),
-                ])
-            ).toString()
+              .toString()
           : null;
     }
     function h(e) {

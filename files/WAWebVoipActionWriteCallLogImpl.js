@@ -179,27 +179,28 @@ __d(
             action: async function () {
               var e,
                 _,
-                g = Date.now() - f;
+                g,
+                h = Date.now() - f;
               (o("WALogger").LOG(
                 s ||
                   (s = babelHelpers.taggedTemplateLiteralLoose([
                     "[voip] call log outcome update dequeued after ",
                     "ms",
                   ])),
-                g,
+                h,
               ),
                 o("WAWebVoipActivityTracker").trackUiActivity(
                   o("WAWebVoipActivityTracker").VoipUiActivity
                     .ICCE_WRITE_CALL_LOG_QUEUED,
                 ));
-              var h = o("WAWebMsgCollection").MsgCollection.get(i),
-                y = he(i),
-                C = y
+              var y = o("WAWebMsgCollection").MsgCollection.get(i),
+                C = he(i),
+                b = C
                   ? null
-                  : (e = h == null ? void 0 : h.toJSON()) != null
+                  : (e = y == null ? void 0 : y.toJSON()) != null
                     ? e
                     : await o("WAWebDBMsgUtils").getMsgByMsgKey(i);
-              if (C == null) {
+              if (b == null) {
                 if (a != null) {
                   (o("WALogger").LOG(
                     u ||
@@ -218,7 +219,7 @@ __d(
                 (o(
                   "WAWebVoipPendingCallLogOutcome",
                 ).rememberPendingCallLogOutcome(i, t, {
-                  keepAnyOutcome: y,
+                  keepAnyOutcome: C,
                   screenedElsewhere: l,
                 })
                   ? o("WALogger").LOG(
@@ -244,9 +245,9 @@ __d(
                 return;
               }
               if (
-                h == null
-                  ? C.kind !== "callLog"
-                  : h.type !== o("WAWebMsgType").MSG_TYPE.CALL_LOG
+                y == null
+                  ? b.kind !== "callLog"
+                  : y.type !== o("WAWebMsgType").MSG_TYPE.CALL_LOG
               ) {
                 (o("WALogger").LOG(
                   m ||
@@ -262,21 +263,21 @@ __d(
                   ));
                 return;
               }
-              var b = o(
+              var v = o(
                 "WAWebVoipPendingCallLogOutcome",
               ).prepareCallLogOutcomeUpdate({
                 existingCallOutcome:
-                  (_ = h == null ? void 0 : h.callOutcome) != null
+                  (_ = y == null ? void 0 : y.callOutcome) != null
                     ? _
-                    : C.kind === "callLog"
-                      ? C.callOutcome
+                    : b.kind === "callLog"
+                      ? b.callOutcome
                       : null,
                 expectedPendingOutcome: a,
                 msgKey: i,
                 requestedCallOutcome: t,
               });
-              if (b.type === "skip") {
-                (b.reason === "consumed" &&
+              if (v.type === "skip") {
+                (v.reason === "consumed" &&
                   o("WALogger").LOG(
                     p ||
                       (p = babelHelpers.taggedTemplateLiteralLoose([
@@ -291,19 +292,28 @@ __d(
                   ));
                 return;
               }
-              var v = l != null ? l : a == null ? void 0 : a.screenedElsewhere,
-                S = babelHelpers.extends(
+              var S = o(
+                  "WAWebVoipPendingCallLogOutcome",
+                ).mergeScreenedElsewhere(
+                  (g = y == null ? void 0 : y.screenedElsewhere) != null
+                    ? g
+                    : b.kind === "callLog"
+                      ? b.screenedElsewhere
+                      : null,
+                  l != null ? l : a == null ? void 0 : a.screenedElsewhere,
+                ),
+                R = babelHelpers.extends(
                   {},
-                  C,
-                  { kind: "callLog", callOutcome: b.callOutcome },
-                  v != null ? { screenedElsewhere: v } : null,
+                  b,
+                  { kind: "callLog", callOutcome: v.callOutcome },
+                  S != null ? { screenedElsewhere: S } : null,
                 );
-              (h != null
+              (y != null
                 ? await Promise.all([
-                    h.applyUpdate(S),
+                    y.applyUpdate(R),
                     o("WAWebHandleSingleMsgWorkerCompatible").handleSingleMsg({
                       chatId: n,
-                      newMsg: S,
+                      newMsg: R,
                       handleSingleMsgOrigin: "voipNotification",
                       messageOverwriteOption: o("WAWebHandleMsgTypes")
                         .MessageOverwriteOption.VOIP_CALL_LOG,
@@ -313,18 +323,18 @@ __d(
                     "WAWebHandleSingleMsgWorkerCompatible",
                   ).handleSingleMsg({
                     chatId: n,
-                    newMsg: S,
+                    newMsg: R,
                     handleSingleMsgOrigin: "voipNotification",
                     messageOverwriteOption: o("WAWebHandleMsgTypes")
                       .MessageOverwriteOption.VOIP_CALL_LOG,
                   }),
                 o("WAWebVoipPendingCallLogOutcome").clearPendingCallLogOutcome(
                   i,
-                  b.pendingOutcome,
+                  v.pendingOutcome,
                 ),
                 r("WAWebVoipCallsTabPanelManager").trigger(
                   "onWriteCallLogMessage",
-                  h,
+                  y,
                 ),
                 o("WAWebVoipActivityTracker").trackUiActivity(
                   o("WAWebVoipActivityTracker").VoipUiActivity

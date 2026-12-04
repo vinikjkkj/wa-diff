@@ -3525,6 +3525,13 @@ __d(
                         name: "seed_image_uri",
                         storageKey: null,
                       },
+                      {
+                        alias: null,
+                        args: null,
+                        kind: "ScalarField",
+                        name: "notes_json",
+                        storageKey: null,
+                      },
                     ],
                     type: "XFBMAIBAOptionalityObject",
                     abstractKey: null,

@@ -61,7 +61,6 @@ __d(
     "getErrorSafe",
     "getSafeQplErrorMessage",
     "gkx",
-    "justknobx",
     "qpl",
     "supportsModuleWorker",
   ],
@@ -1038,16 +1037,16 @@ __d(
       );
     }
     async function j(e, t, n) {
-      var a = o(
+      var r = o(
           "WAWebBackendWorkerInitErrorWatcher",
         ).watchBackendWorkerInitErrors(e, n),
-        i = a.dispose,
-        l = a.initFailed,
-        s = o(
+        a = r.dispose,
+        i = r.initFailed,
+        l = o(
           "WAWebBackendWorkerInitLivenessProbe",
         ).scheduleBackendWorkerInitLivenessProbe(n, y + "-kill-switch-lock");
       try {
-        var u = Promise.all([
+        var s = Promise.all([
           t.then(function () {
             n.addPoint("worker_init_end");
           }),
@@ -1055,11 +1054,9 @@ __d(
             n.addPoint("worker_ready_end");
           }),
         ]);
-        r("justknobx")._("8591")
-          ? await Promise.race([u, l])
-          : (l.catch(r("WAWebNoop")), await u);
+        await Promise.race([s, i]);
       } finally {
-        (i(), s());
+        (a(), l());
       }
     }
     function K(e) {

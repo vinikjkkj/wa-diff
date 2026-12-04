@@ -36,6 +36,22 @@ __d(
       "TypeError",
       "UnknownError",
       "VersionError",
+      "BulkError",
+      "DatabaseClosedError",
+      "ForeignAwaitError",
+      "InternalError",
+      "InvalidArgumentError",
+      "InvalidTableError",
+      "MissingAPIError",
+      "ModifyError",
+      "NoSuchDatabaseError",
+      "OpenFailedError",
+      "PrematureCommitError",
+      "SchemaError",
+      "SubTransactionError",
+      "UnsupportedError",
+      "UpgradeError",
+      "VersionChangeError",
     ]);
     function s() {
       var e;

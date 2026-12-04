@@ -17,22 +17,22 @@ __d(
       return e;
     }
     function m(e) {
-      for (var t = T(e), n = 0; n < c.length; n++) c[n].delete(t);
+      for (var t = D(e), n = 0; n < c.length; n++) c[n].delete(t);
     }
     function p(t) {
       var n = t || {},
         a = n.root,
         i = n.rootEqualityCheck,
         l = n.createCache,
-        u = l === void 0 ? I : l,
+        u = l === void 0 ? T : l,
         d = u();
       c.push(d);
       var m = s(),
         p = function () {
-          var e = g;
-          return (g++, e);
+          var e = f;
+          return (f++, e);
         },
-        g = 0,
+        f = 0,
         h = [],
         y = !1,
         C = !1,
@@ -47,7 +47,7 @@ __d(
             (C = y),
             !y)
           )
-            for (var t = 0; t < e.length; t++) S(e[t], p());
+            for (var t = 0; t < e.length; t++) R(e[t], p());
         },
         v = function () {
           var t = {
@@ -57,23 +57,23 @@ __d(
             allocateGetterId: p,
             resolveAllocationOrder: b,
           };
-          return (h != null ? h.push(t) : y || S(t, p()), t);
+          return (h != null ? h.push(t) : y || R(t, p()), t);
         },
-        R =
+        S =
           a != null
             ? a
-            : f({
+            : g({
                 getterGroupId: m,
                 slots: v(),
-                resultEqualityCheck: i != null ? i : k,
+                resultEqualityCheck: i != null ? i : I,
                 cache: d,
                 issuesIncreasingRevisions: function () {
                   return C;
                 },
               });
-      if (R.kind !== "identity")
+      if (S.kind !== "identity")
         throw r("err")(
-          "root must be an identity getter but got kind " + R.kind,
+          "root must be an identity getter but got kind " + S.kind,
         );
       return {
         field: function (t, n) {
@@ -81,7 +81,7 @@ __d(
             r = e.default,
             o = e.getDefault,
             a = e.resultEqualityCheck,
-            i = a === void 0 ? k : a,
+            i = a === void 0 ? I : a,
             l;
           return (
             o != null
@@ -103,98 +103,112 @@ __d(
             _({
               getterGroupId: m,
               slots: v(),
-              root: R,
+              root: S,
               cache: d,
-              resultFunc: l,
               resultEqualityCheck: i,
-              props: { kind: "field", dependencyKey: t, dependencies: [R] },
+              props: {
+                kind: "field",
+                dependencyKey: t,
+                dependencies: [S],
+                resultFunc: l,
+              },
             })
           );
         },
         computed: function (t, n, r) {
           var e = r || {},
             o = e.resultEqualityCheck,
-            a = o === void 0 ? k : o;
+            a = o === void 0 ? I : o,
+            i = { kind: "computed", dependencies: n, resultFunc: t };
           return _({
             getterGroupId: m,
             slots: v(),
-            root: R,
+            root: S,
             cache: d,
-            resultFunc: t,
             resultEqualityCheck: a,
-            props: { kind: "computed", dependencies: n },
+            props: i,
           });
         },
-        unsafeIdentityGetter: R,
+        unsafeIdentityGetter: S,
         clearCacheFor: function (t) {
-          d.delete(T(t));
+          d.delete(D(t));
         },
       };
     }
     function _(e) {
       var t = e.cache,
         n = e.getterGroupId,
-        o = e.props,
-        a = e.resultEqualityCheck,
-        i = e.resultFunc,
-        l = e.root,
-        s = e.slots,
-        u = o.dependencies,
-        c = u.length;
-      return g({
+        r = e.props,
+        o = e.resultEqualityCheck,
+        a = e.root,
+        i = e.slots,
+        l = r.dependencies,
+        s = l.length;
+      return h({
         getterGroupId: n,
-        slots: s,
-        root: l,
+        slots: i,
+        root: a,
         cache: t,
-        props: babelHelpers.extends({}, o, { resultFunc: i }),
-        recomputeIfNeeded: function (t, o, l) {
-          v(s);
-          var e = s.changedAtIndex,
-            d = s.checkedAtIndex,
-            m = s.prevResultIndex,
-            p = l[n],
-            _ = p[e],
-            f = p[d];
-          if (f != null && _ != null) {
-            if (f === o) return _;
-            if (f != null && c > 0) {
-              for (var g = !1, h = 0; h < c; h++) {
-                var y = u[h],
-                  C = y.$$extractChangedAt(l[y.$$getterGroupId]);
-                if (((g = C == null || C > f), g)) break;
+        props: r,
+        recomputeIfNeeded: function (t, a, u) {
+          S(i);
+          var e = i.changedAtIndex,
+            c = i.checkedAtIndex,
+            d = i.prevResultIndex,
+            m = u[n],
+            p = m[e],
+            _ = m[c];
+          if (_ != null && p != null) {
+            if (_ === a) return p;
+            if (_ != null && s > 0) {
+              for (var g = !1, h = 0; h < s; h++) {
+                var y = l[h],
+                  C = y.$$extractChangedAt(u[y.$$getterGroupId]);
+                if (((g = C == null || C > _), g)) break;
               }
-              if (!g) return ((p[d] = o), _);
+              if (!g) return ((m[c] = a), p);
             }
           }
-          for (var b = new Array(c), S = 0; S < c; S++) {
-            var R = u[S],
-              E = R.$$extractResult(l[R.$$getterGroupId]);
-            if (E === void 0) throw r("err")("No result was stored");
-            b[S] = D(E);
-          }
-          var k = i(b),
-            I = p[m];
-          return _ != null && I !== void 0 && a(k, D(I))
-            ? ((p[d] = o), _)
-            : ((p[m] = k === void 0 ? L : k), (p[e] = o), (p[d] = o), o);
+          var b = f(r, s, u),
+            v = m[d];
+          return p != null && v !== void 0 && o(b, x(v))
+            ? ((m[c] = a), p)
+            : ((m[d] = b === void 0 ? E : b), (m[e] = a), (m[c] = a), a);
         },
       });
     }
-    function f(e) {
+    function f(e, t, n) {
+      if (e.kind === "field") {
+        var o = e.dependencies[0],
+          a = o.$$extractResult(n[o.$$getterGroupId]);
+        if (a === void 0) throw r("err")("No result was stored");
+        var i = e.resultFunc;
+        return i([x(a)]);
+      }
+      for (var l = e.dependencies, s = new Array(t), u = 0; u < t; u++) {
+        var c = l[u],
+          d = c.$$extractResult(n[c.$$getterGroupId]);
+        if (d === void 0) throw r("err")("No result was stored");
+        s[u] = x(d);
+      }
+      var m = e.resultFunc;
+      return m(s);
+    }
+    function g(e) {
       var t = e.cache,
         n = e.getterGroupId,
         r = e.issuesIncreasingRevisions,
         o = e.resultEqualityCheck,
         a = e.slots,
         i = 0;
-      return g({
+      return h({
         getterGroupId: n,
         slots: a,
         root: null,
         cache: t,
         props: { kind: "identity", dependencies: [] },
         recomputeIfNeeded: function (t, l, s) {
-          v(a);
+          S(a);
           var e = a.changedAtIndex,
             u = a.checkedAtIndex,
             c = a.prevResultIndex,
@@ -203,11 +217,11 @@ __d(
             p = t,
             _ = d[u],
             f = t == null ? 0 : t.revisionNumber || 0;
-          if (m !== void 0 && _ === f && o(p, D(m))) return l;
+          if (m !== void 0 && _ === f && o(p, x(m))) return l;
           var g = l + 1;
           return (
             r() && ((g = Math.max(g, i + 1)), (i = g)),
-            (d[c] = p === void 0 ? L : p),
+            (d[c] = p === void 0 ? E : p),
             (d[e] = g),
             (d[u] = f),
             g
@@ -215,7 +229,7 @@ __d(
         },
       });
     }
-    function g(e) {
+    function h(e) {
       for (
         var t,
           n = e.cache,
@@ -228,15 +242,15 @@ __d(
           c = 0,
           d = {},
           m = function (t) {
-            v(s);
-            var e = T(t),
+            S(s);
+            var e = D(t),
               n = c === 0 ? d : {};
             c++;
             try {
               return p(t, e, n);
             } finally {
               if ((c--, n === d))
-                for (var r = 0; r < b.length; r++) d[b[r]] = E;
+                for (var r = 0; r < b.length; r++) d[b[r]] = k;
             }
           },
           p = function (t, n, a) {
@@ -263,7 +277,7 @@ __d(
               }
             var S = d[s.prevResultIndex];
             if (S === void 0) throw r("err")("No result was stored");
-            return D(S);
+            return x(S);
           },
           _ = Object.assign(m, {
             kind: a.kind,
@@ -281,32 +295,32 @@ __d(
               return t[s.prevResultIndex];
             },
           }),
-          f = h(_),
+          f = y(_),
           g = _.$$root,
-          y = 0;
-        y < u.length;
-        y++
+          h = 0;
+        h < u.length;
+        h++
       )
-        if (u[y].$$root !== g)
+        if (u[h].$$root !== g)
           throw r("err")(
             "Getter created with multiple roots. This means you used getters that came from different `createGetterFactories()` calls as dependencies in a `computed()` getter. If you want to do this, you must pass the identity getter created by one of the `createGetterFactories()` calls as the `root` option to the other.",
           );
       for (
         var C = ((t = {}), (t[g.$$getterGroupId] = g.$$cache), t),
           b = [g.$$getterGroupId],
-          S = 0;
-        S < f.length;
-        S++
+          v = 0;
+        v < f.length;
+        v++
       )
-        for (var R = 0; R < f[S].length; R++) {
-          var L = f[S][R],
-            k = L.$$cache,
+        for (var R = 0; R < f[v].length; R++) {
+          var L = f[v][R],
+            E = L.$$cache,
             I = L.$$getterGroupId;
-          C[I] == null && (b.push(I), (C[I] = k));
+          C[I] == null && (b.push(I), (C[I] = E));
         }
       return _;
     }
-    function h(e) {
+    function y(e) {
       for (var t = [e], n = 0; n < t.length; n++) {
         var r = t[n];
         r.dependencies != null && t.push.apply(t, r.dependencies);
@@ -337,26 +351,26 @@ __d(
         return e.length > 0;
       });
     }
-    var y = function (t) {
+    var C = function (t) {
         return 3 * t;
       },
-      C = function (t) {
+      b = function (t) {
         return 3 * t + 1;
       },
-      b = function (t) {
+      v = function (t) {
         return 3 * t + 2;
       };
-    function v(t) {
+    function S(t) {
       t.prevResultIndex === e &&
         (t.resolveAllocationOrder(),
-        t.prevResultIndex === e && S(t, t.allocateGetterId()));
+        t.prevResultIndex === e && R(t, t.allocateGetterId()));
     }
-    function S(e, t) {
-      ((e.prevResultIndex = y(t)),
-        (e.changedAtIndex = C(t)),
-        (e.checkedAtIndex = b(t)));
+    function R(e, t) {
+      ((e.prevResultIndex = C(t)),
+        (e.changedAtIndex = b(t)),
+        (e.checkedAtIndex = v(t)));
     }
-    var R = (function () {
+    var L = (function () {
         function e() {}
         var t = e.prototype;
         return (
@@ -366,15 +380,15 @@ __d(
           e
         );
       })(),
-      L = new R(),
-      E = Object.freeze({});
-    function k(e, t) {
+      E = new L(),
+      k = Object.freeze({});
+    function I(e, t) {
       return e === t;
     }
-    function I() {
+    function T() {
       return new Map();
     }
-    function T(e) {
+    function D(e) {
       if (e == null)
         throw r("err")("Getter was called with " + String(e) + " data.");
       var t = e.id;
@@ -385,8 +399,8 @@ __d(
         );
       return t.toString();
     }
-    function D(e) {
-      return e === L ? void 0 : e;
+    function x(e) {
+      return e === E ? void 0 : e;
     }
     ((l.clearAllGetterCaches = d),
       (l.clearAllGetterCachesFor = m),

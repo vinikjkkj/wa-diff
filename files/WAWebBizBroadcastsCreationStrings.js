@@ -1,6 +1,6 @@
 __d(
   "WAWebBizBroadcastsCreationStrings",
-  ["fbt", "WAWebBizBroadcastsRecipientUtils", "justknobx"],
+  ["fbt", "WAWebBizBroadcastsRecipientUtils"],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     function e() {
@@ -153,34 +153,30 @@ __d(
     function re(e) {
       var t = e.broadcastJidIsNull,
         n = e.checkoutFailed,
-        a = e.contactsCount,
-        i = e.hasPendingBillingAction,
-        l = e.hasRequiredBusinessInfo,
-        u = e.isCreatingCampaign,
-        c = e.isLoadingBusinessInfo,
-        d = e.isMessageEmpty,
-        m = o("WAWebBizBroadcastsRecipientUtils").getRecipientLimit();
-      return u
+        r = e.contactsCount,
+        a = e.hasPendingBillingAction,
+        i = e.hasRequiredBusinessInfo,
+        l = e.isCreatingCampaign,
+        u = e.isLoadingBusinessInfo,
+        c = e.isMessageEmpty,
+        d = o("WAWebBizBroadcastsRecipientUtils").getRecipientLimit();
+      return l
         ? null
         : t
           ? te()
-          : c
+          : u
             ? s._(/*BTDS*/ "")
-            : l
-              ? a < 2
-                ? r("justknobx")._("8068")
-                  ? s._(/*BTDS*/ "")
-                  : s._(/*BTDS*/ "")
-                : a > m
-                  ? s._(/*BTDS*/ "", [s._param("recipientLimit", m)])
-                  : i
+            : i
+              ? r < 2
+                ? s._(/*BTDS*/ "")
+                : r > d
+                  ? s._(/*BTDS*/ "", [s._param("recipientLimit", d)])
+                  : a
                     ? ee()
-                    : d
+                    : c
                       ? ne()
                       : n
-                        ? r("justknobx")._("8427")
-                          ? s._(/*BTDS*/ "")
-                          : s._(/*BTDS*/ "")
+                        ? s._(/*BTDS*/ "")
                         : null
               : s._(/*BTDS*/ "");
     }

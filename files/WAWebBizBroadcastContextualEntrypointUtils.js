@@ -15,79 +15,80 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    async function e(e, t) {
-      t === void 0 && (t = e.type);
+    async function e(e, t, n) {
+      (t === void 0 && (t = e.type),
+        n === void 0 &&
+          (n = function (t) {
+            o(
+              "WAWebBusinessBroadcastUserJourneyLogger",
+            ).BusinessBroadcastUserJourneyLogger.createBroadcastButtonClickFailed(
+              o("WAWebWamEnumEntryPoint").ENTRY_POINT.BB_FORWARD_MODAL,
+              o("WAWebWamEnumSurfaceType").SURFACE_TYPE.FORWARD_MODAL,
+              "attachment",
+              r("getErrorSafe")(t).message,
+            );
+          }));
       try {
-        var n = null;
+        var a = null;
         if (
           o("WAWebBizBroadcastMediaProcessor").SUPPORTED_MEDIA_TYPES.has(t) &&
           e.mediaData != null
         ) {
-          var a,
-            i,
+          var i,
             l,
             s,
             u,
             c,
             d,
             m,
-            p = e.mediaData,
-            _ = null;
-          ((a = e.mediaData) == null ? void 0 : a.mediaBlob) == null &&
+            p,
+            _ = e.mediaData,
+            f = null;
+          ((i = e.mediaData) == null ? void 0 : i.mediaBlob) == null &&
             (await e.downloadMedia({
               downloadEvenIfExpensive: !0,
               rmrReason: o("WAWebWamEnumWebcRmrReasonCode").WEBC_RMR_REASON_CODE
                 .SEND_TO_CHAT,
               isUserInitiated: !0,
             }));
-          var f = (i = e.mediaData) == null ? void 0 : i.mediaBlob;
+          var g = (l = e.mediaData) == null ? void 0 : l.mediaBlob;
           if (
-            (f instanceof r("WAWebMediaOpaqueData")
-              ? (_ = f.forceToBlob())
-              : ((l = e.mediaData) == null ? void 0 : l.filehash) != null &&
-                (_ = o(
+            (g instanceof r("WAWebMediaOpaqueData")
+              ? (f = g.forceToBlob())
+              : ((s = e.mediaData) == null ? void 0 : s.filehash) != null &&
+                (f = o(
                   "WAWebMediaInMemoryBlobCache",
                 ).InMemoryMediaBlobCache.get(e.mediaData.filehash)),
-            _ == null)
+            f == null)
           )
             return null;
-          var g = new File(
-            [_],
-            (s = e.filename) != null ? s : "forwarded-media",
+          var h = new File(
+            [f],
+            (u = e.filename) != null ? u : "forwarded-media",
             {
               type:
-                _.type ||
-                ((u = e.mediaData) == null ? void 0 : u.mimetype) ||
+                f.type ||
+                ((c = e.mediaData) == null ? void 0 : c.mimetype) ||
                 "image/jpeg",
             },
           );
-          n = {
-            file: g,
+          a = {
+            file: h,
             fileExt: o("WAWebFileUtils").getFileExtension(
-              (c = e.filename) != null ? c : "",
+              (d = e.filename) != null ? d : "",
             ),
-            fileName: (d = e.filename) != null ? d : "",
-            fileSize: p.size,
+            fileName: (m = e.filename) != null ? m : "",
+            fileSize: _.size,
             mediaType: t,
-            mimetype: p.mimetype,
-            pageCount: (m = p.pageCount) != null ? m : 0,
-            previewSize: { width: p.fullWidth, height: p.fullHeight },
-            previewUrl: URL.createObjectURL(g),
+            mimetype: _.mimetype,
+            pageCount: (p = _.pageCount) != null ? p : 0,
+            previewSize: { width: _.fullWidth, height: _.fullHeight },
+            previewUrl: URL.createObjectURL(h),
           };
         }
-        return n;
+        return a;
       } catch (e) {
-        return (
-          o(
-            "WAWebBusinessBroadcastUserJourneyLogger",
-          ).BusinessBroadcastUserJourneyLogger.createBroadcastButtonClickFailed(
-            o("WAWebWamEnumEntryPoint").ENTRY_POINT.BB_FORWARD_MODAL,
-            o("WAWebWamEnumSurfaceType").SURFACE_TYPE.FORWARD_MODAL,
-            "attachment",
-            r("getErrorSafe")(e).message,
-          ),
-          null
-        );
+        return (n(e), null);
       }
     }
     function s(e) {
@@ -149,48 +150,52 @@ __d(
         ? t
         : null;
     }
-    async function c(e) {
-      if (e == null) return null;
-      var t = new (r("WAWebAttachMediaCollection"))({
+    async function c(e, t) {
+      if (
+        (t === void 0 &&
+          (t = function (t) {
+            o(
+              "WAWebBusinessBroadcastUserJourneyLogger",
+            ).BusinessBroadcastUserJourneyLogger.createBroadcastButtonClickFailed(
+              o("WAWebWamEnumEntryPoint").ENTRY_POINT.BB_SHARE_MODAL,
+              o("WAWebWamEnumSurfaceType").SURFACE_TYPE.SHARE_MODAL,
+              "attachment",
+              r("getErrorSafe")(t).message,
+            );
+          }),
+        e == null)
+      )
+        return null;
+      var n = new (r("WAWebAttachMediaCollection"))({
         chatParticipantCount: 1,
       });
       try {
-        var n = [{ file: e }];
-        await t.processAttachments(
-          n,
+        var a = [{ file: e }];
+        await n.processAttachments(
+          a,
           void 0,
           o("WAWebBizBroadcastMediaProcessor").SUPPORTED_MEDIA_TYPES,
           1,
         );
-        var a = t.getPreviewableMedias(),
-          i = a[0];
-        if (i == null) return null;
-        var l = {
+        var i = n.getPreviewableMedias(),
+          l = i[0];
+        if (l == null) return null;
+        var s = {
           file: e,
-          fileExt: o("WAWebAttachMediaGetters").getFileExt(i),
-          fileName: i.filename,
-          fileSize: o("WAWebAttachMediaGetters").getFilesize(i),
-          mediaType: i.type,
-          mimetype: i.mimetype,
-          pageCount: i.documentPageCount,
-          previewSize: i.fullPreviewSize,
-          previewUrl: i.fullPreview,
+          fileExt: o("WAWebAttachMediaGetters").getFileExt(l),
+          fileName: l.filename,
+          fileSize: o("WAWebAttachMediaGetters").getFilesize(l),
+          mediaType: l.type,
+          mimetype: l.mimetype,
+          pageCount: l.documentPageCount,
+          previewSize: l.fullPreviewSize,
+          previewUrl: l.fullPreview,
         };
-        return l;
+        return s;
       } catch (e) {
-        return (
-          o(
-            "WAWebBusinessBroadcastUserJourneyLogger",
-          ).BusinessBroadcastUserJourneyLogger.createBroadcastButtonClickFailed(
-            o("WAWebWamEnumEntryPoint").ENTRY_POINT.BB_SHARE_MODAL,
-            o("WAWebWamEnumSurfaceType").SURFACE_TYPE.SHARE_MODAL,
-            "attachment",
-            r("getErrorSafe")(e).message,
-          ),
-          null
-        );
+        return (t(e), null);
       } finally {
-        t.delete();
+        n.delete();
       }
     }
     function d(e, t) {

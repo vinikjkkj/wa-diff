@@ -15,8 +15,26 @@ __d(
         userActionTarget: "create_campaign",
       });
     }
-    function s(e, t, n, r) {
-      var a = r != null ? babelHelpers.extends({}, n, z(r)) : n;
+    function s(e, t, n) {
+      e({
+        action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
+        entryPoint: n,
+        extraAttributes: K(t),
+        surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_HOME,
+        userActionTarget: "create_from_media",
+      });
+    }
+    function u(e, t, n) {
+      e({
+        action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
+        entryPoint: n,
+        extraAttributes: { create_from_gallery_target: t },
+        surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_HOME,
+        userActionTarget: "create_from_gallery",
+      });
+    }
+    function c(e, t, n, r) {
+      var a = r != null ? babelHelpers.extends({}, n, K(r)) : n;
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VIEW,
         entryPoint: t,
@@ -25,7 +43,7 @@ __d(
         userActionTarget: o("WAWebBBLoggerTypes").UserActionTarget.PAGE,
       });
     }
-    function u(e, t, n, r) {
+    function d(e, t, n, r) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VALIDATION,
         entryPoint: t,
@@ -35,7 +53,7 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.MAX_BID_INPUT,
       });
     }
-    function c(e, t, n) {
+    function m(e, t, n) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VALIDATION,
         entryPoint: t,
@@ -45,7 +63,7 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.CAMPAIGN_BUDGET_INPUT,
       });
     }
-    function d(e, t, n) {
+    function p(e, t, n) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VIEW,
         entryPoint: n,
@@ -66,11 +84,11 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.SEND_BROADCAST_BUTTON,
       });
     }
-    function m(e, t, n, r, a, i, l) {
+    function _(e, t, n, r, a, i, l) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
-        extraAttributes: babelHelpers.extends({}, i, z(l), {
+        extraAttributes: babelHelpers.extends({}, i, K(l), {
           attachment_type: a != null ? a : void 0,
           recipient_count: n != null ? n : void 0,
           scheduled: r,
@@ -81,11 +99,11 @@ __d(
           : o("WAWebBBLoggerTypes").UserActionTarget.SEND_BROADCAST_BUTTON,
       });
     }
-    function p(e, t, n, r, a, i, l, s, u, c, d) {
+    function f(e, t, n, r, a, i, l, s, u, c, d) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.API,
         entryPoint: t,
-        extraAttributes: babelHelpers.extends({}, c, z(d), {
+        extraAttributes: babelHelpers.extends({}, c, K(d), {
           attachment_type: i != null ? i : void 0,
           error_codes: u,
           error_type: l,
@@ -100,7 +118,7 @@ __d(
           : o("WAWebBBLoggerTypes").UserActionTarget.SEND_BROADCAST_BUTTON,
       });
     }
-    function _(e, t) {
+    function g(e, t) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
@@ -110,7 +128,7 @@ __d(
             .ATTACHMENTS_IMAGE_VIDEOS_DROPDOWN,
       });
     }
-    function f(e, t) {
+    function h(e, t) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
@@ -119,7 +137,7 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.ATTACHMENTS_CAMERA_DROPDOWN,
       });
     }
-    function g(e, t) {
+    function y(e, t) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
@@ -128,7 +146,7 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.ATTACHMENTS_CATALOG_DROPDOWN,
       });
     }
-    function h(e, t) {
+    function C(e, t) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
@@ -138,7 +156,7 @@ __d(
             .ATTACHMENTS_DOCUMENT_DROPDOWN,
       });
     }
-    function y(e, t) {
+    function b(e, t) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
@@ -147,7 +165,7 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.ADD_ATTACHMENT_BUTTON,
       });
     }
-    function C(e, t) {
+    function v(e, t) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
@@ -156,7 +174,7 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.ATTACHMENT_SELECTION_PREVIEW,
       });
     }
-    function b(e, t, n) {
+    function S(e, t, n) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
@@ -164,7 +182,7 @@ __d(
         userActionTarget: n,
       });
     }
-    function v(e) {
+    function R(e) {
       var t = e.entryPoint,
         n = e.fileExt,
         r = e.fileSize,
@@ -182,7 +200,7 @@ __d(
               .ATTACHMENT_PREVIEW_SAVE_BUTTON,
         }));
     }
-    function S(e) {
+    function L(e) {
       var t = e.entryPoint,
         n = e.fileExt,
         r = e.fileSize,
@@ -199,7 +217,7 @@ __d(
           userActionTarget: i,
         }));
     }
-    function R(e, t, n, r, a) {
+    function E(e, t, n, r, a) {
       var i = {};
       (r != null && (i.attachmentExt = r),
         a != null && (i.attachmentFileSize = a),
@@ -211,7 +229,7 @@ __d(
           userActionTarget: n,
         }));
     }
-    function L(e, t, n) {
+    function k(e, t, n) {
       var r = {};
       (n != null && (r.errorType = n),
         e({
@@ -223,7 +241,7 @@ __d(
             o("WAWebBBLoggerTypes").UserActionTarget.ADD_ATTACHMENT_BUTTON,
         }));
     }
-    function E(e, t) {
+    function I(e, t) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VIEW,
         entryPoint: t,
@@ -233,7 +251,7 @@ __d(
             .ATTACHMENT_SECTION_ERROR_RENDER,
       });
     }
-    function k(e) {
+    function T(e) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VIEW,
         surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_CAMPAIGN_DRAFT,
@@ -242,7 +260,7 @@ __d(
             .DOCUMENT_PREVIEW_MESSAGE_BUBBLE_ERROR_RENDER,
       });
     }
-    function I(e, t) {
+    function D(e, t) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
@@ -251,7 +269,7 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.ADD_AUDIENCE_BUTTON,
       });
     }
-    function T(e, t) {
+    function x(e, t) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
@@ -260,14 +278,14 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.ADD_CTA_BUTTON,
       });
     }
-    function D(e, t, n, r, a, i, l, s, u, c, d, m, p, _, f) {
+    function $(e, t, n, r, a, i, l, s, u, c, d, m, p, _, f) {
       _ === void 0 && (_ = "campaign_creation");
-      var g = babelHelpers.extends({}, z(f), {
+      var g = babelHelpers.extends({}, K(f), {
         contact_count: t,
         phase: _,
         save_result: n,
       });
-      (n === "failure" && (g.error_category = P(i)),
+      (n === "failure" && (g.error_category = M(i)),
         s != null && ((g.audience_count = s), (g.is_multi_audience = s > 1)),
         a != null && (g.errorType = a),
         i != null && (g.campaign_sent_error_type = i),
@@ -297,11 +315,11 @@ __d(
             }),
           ));
     }
-    function x(e, t, n, r, a, i, l) {
+    function P(e, t, n, r, a, i, l) {
       (n === "success"
         ? o("WAWebBroadcastODS").bumpCoreBroadcastDeliverySuccess()
-        : o("WAWebBroadcastODS").bumpCoreBroadcastDeliveryError(P(i)),
-        D(
+        : o("WAWebBroadcastODS").bumpCoreBroadcastDeliveryError(M(i)),
+        $(
           e,
           t,
           n,
@@ -318,7 +336,7 @@ __d(
           "delivery",
         ));
     }
-    function $(e, t, n) {
+    function N(e, t, n) {
       (o("WAWebBroadcastODS").bumpCoreBroadcastPostSendError(),
         e({
           action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.API,
@@ -333,7 +351,7 @@ __d(
           userActionTarget: "send_broadcast_post_send",
         }));
     }
-    function P(e) {
+    function M(e) {
       return e === "not_authorized" ||
         e === "no_available_funds" ||
         e === "insufficient_free_quota" ||
@@ -343,7 +361,7 @@ __d(
           ? "service"
           : "unknown";
     }
-    function N(e, t) {
+    function w(e, t) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.API,
         extraAttributes: t,
@@ -352,7 +370,7 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.SEND_CAMPAIGN_ACK,
       });
     }
-    function M(e, t, n) {
+    function A(e, t, n) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: n,
@@ -362,7 +380,7 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.CHOOSE_AUDIENCE_BUTTON,
       });
     }
-    function w(e, t, n) {
+    function F(e, t, n) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VIEW,
         entryPoint: n,
@@ -371,7 +389,7 @@ __d(
         userActionTarget: o("WAWebBBLoggerTypes").UserActionTarget.MENU,
       });
     }
-    function A(e, t, n) {
+    function O(e, t, n) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
@@ -380,7 +398,7 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.CREATE_AUDIENCE_BUTTON,
       });
     }
-    function F(e, t, n) {
+    function B(e, t, n) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
@@ -389,7 +407,7 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.IMPORT_AUDIENCE_BUTTON,
       });
     }
-    function O(e, t) {
+    function W(e, t) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
@@ -398,7 +416,7 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.EXISTING_AUDIENCES_BUTTON,
       });
     }
-    function B(e, t) {
+    function q(e, t) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
@@ -406,9 +424,9 @@ __d(
         userActionTarget: o("WAWebBBLoggerTypes").UserActionTarget.BACK_BUTTON,
       });
     }
-    function W(e, t, n, r, a, i, l, s, u, c, d) {
+    function U(e, t, n, r, a, i, l, s, u, c, d) {
       var m = t.length,
-        p = babelHelpers.extends({}, z(d), {
+        p = babelHelpers.extends({}, K(d), {
           audience_count: m,
           audience_id: t.join(","),
           is_multi_audience: m > 1,
@@ -429,7 +447,7 @@ __d(
             o("WAWebBBLoggerTypes").UserActionTarget.SEND_BROADCAST_BUTTON,
         }));
     }
-    function q(e, t, n) {
+    function V(e, t, n) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VIEW,
         entryPoint: n,
@@ -454,7 +472,7 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.SEND_BROADCAST_BUTTON,
       });
     }
-    function U(e, t) {
+    function H(e, t) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
@@ -464,7 +482,7 @@ __d(
             .EXIT_CONFIRMATION_DISMISS_BUTTON,
       });
     }
-    function V(e, t) {
+    function G(e, t) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
@@ -474,7 +492,7 @@ __d(
             .EXIT_CONFIRMATION_CONTINUE_BUTTON,
       });
     }
-    function H(e, t) {
+    function z(e, t) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VIEW,
         entryPoint: t,
@@ -483,7 +501,7 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.EXISTING_AUDIENCES_MODAL,
       });
     }
-    function G(e, t, n) {
+    function j(e, t, n) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: n,
@@ -493,7 +511,7 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.EXISTING_AUDIENCES_MODAL,
       });
     }
-    function z(e) {
+    function K(e) {
       if (e == null) return {};
       var t = { creation_source: e.creationSource };
       return (
@@ -508,43 +526,45 @@ __d(
       );
     }
     ((l.campaignCreationResult = e),
-      (l.createBroadcastViewed = s),
-      (l.proMaxBidValidated = u),
-      (l.proCampaignBudgetValidated = c),
-      (l.proSendButtonViewed = d),
-      (l.proSendClicked = m),
-      (l.proSendResult = p),
-      (l.attachmentsImageVideoDropdownClicked = _),
-      (l.attachmentsCameraDropdownClicked = f),
-      (l.attachmentsCatalogDropdownClicked = g),
-      (l.attachmentsDocumentDropdownClicked = h),
-      (l.addAttachmentButtonClicked = y),
-      (l.attachmentFileSelected = C),
-      (l.catalogAttachmentSelected = b),
-      (l.attachmentPreviewSaveButtonClicked = v),
-      (l.attachmentPreviewButtonClicked = S),
-      (l.attachmentRemoveButtonClicked = R),
-      (l.attachmentUpload = L),
-      (l.attachmentSectionErrorRender = E),
-      (l.documentPreviewMessageBubbleErrorRender = k),
-      (l.addAudienceButtonClicked = I),
-      (l.addCTAButtonClicked = T),
-      (l.sendBroadcastResult = D),
-      (l.sendBroadcastDeliveryResult = x),
-      (l.sendBroadcastPostSendError = $),
-      (l.sendCampaignAck = N),
-      (l.createBroadcastChooseAudienceClicked = M),
-      (l.createBroadcastAudienceMenuViewed = w),
-      (l.createAudienceButtonClicked = A),
-      (l.importAudienceButtonClicked = F),
-      (l.createBroadcastAudienceMenuExistingAudiencesClicked = O),
-      (l.createBroadcastBackClicked = B),
-      (l.createBroadcastSendClicked = W),
-      (l.sendBroadcastButtonViewed = q),
-      (l.createBroadcastExitConfirmationDismissed = U),
-      (l.createBroadcastExitConfirmationConfirmed = V),
-      (l.existingAudiencesModalViewed = H),
-      (l.existingAudiencesModalSaved = G));
+      (l.createFromMediaClicked = s),
+      (l.createFromGalleryClicked = u),
+      (l.createBroadcastViewed = c),
+      (l.proMaxBidValidated = d),
+      (l.proCampaignBudgetValidated = m),
+      (l.proSendButtonViewed = p),
+      (l.proSendClicked = _),
+      (l.proSendResult = f),
+      (l.attachmentsImageVideoDropdownClicked = g),
+      (l.attachmentsCameraDropdownClicked = h),
+      (l.attachmentsCatalogDropdownClicked = y),
+      (l.attachmentsDocumentDropdownClicked = C),
+      (l.addAttachmentButtonClicked = b),
+      (l.attachmentFileSelected = v),
+      (l.catalogAttachmentSelected = S),
+      (l.attachmentPreviewSaveButtonClicked = R),
+      (l.attachmentPreviewButtonClicked = L),
+      (l.attachmentRemoveButtonClicked = E),
+      (l.attachmentUpload = k),
+      (l.attachmentSectionErrorRender = I),
+      (l.documentPreviewMessageBubbleErrorRender = T),
+      (l.addAudienceButtonClicked = D),
+      (l.addCTAButtonClicked = x),
+      (l.sendBroadcastResult = $),
+      (l.sendBroadcastDeliveryResult = P),
+      (l.sendBroadcastPostSendError = N),
+      (l.sendCampaignAck = w),
+      (l.createBroadcastChooseAudienceClicked = A),
+      (l.createBroadcastAudienceMenuViewed = F),
+      (l.createAudienceButtonClicked = O),
+      (l.importAudienceButtonClicked = B),
+      (l.createBroadcastAudienceMenuExistingAudiencesClicked = W),
+      (l.createBroadcastBackClicked = q),
+      (l.createBroadcastSendClicked = U),
+      (l.sendBroadcastButtonViewed = V),
+      (l.createBroadcastExitConfirmationDismissed = H),
+      (l.createBroadcastExitConfirmationConfirmed = G),
+      (l.existingAudiencesModalViewed = z),
+      (l.existingAudiencesModalSaved = j));
   },
   98,
 );

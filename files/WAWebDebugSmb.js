@@ -99,14 +99,13 @@ __d(
     async function I(e) {
       var t = e.count,
         n = e.id,
-        a = e.keywords,
-        i = e.message,
-        l = e.shortcut;
-      r("vulture")("untm6PKTbu_NMu6H6yq02aj2H-I=");
-      var s = { id: n, shortcut: l, count: t, message: i, keywords: a };
-      (await o("WAWebSchemaQuickReply").getQuickReplyTable().createOrReplace(s),
+        r = e.keywords,
+        a = e.message,
+        i = e.shortcut,
+        l = { id: n, shortcut: i, count: t, message: a, keywords: r };
+      (await o("WAWebSchemaQuickReply").getQuickReplyTable().createOrReplace(l),
         o("WAWebQuickReplyCollection").QuickReplyCollection.add(
-          { id: n, shortcut: l, message: i, keywords: a, count: t },
+          { id: n, shortcut: i, message: a, keywords: r, count: t },
           { merge: !0 },
         ));
     }

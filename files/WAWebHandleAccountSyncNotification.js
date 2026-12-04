@@ -88,6 +88,7 @@ __d(
         "devices",
         "blocklist",
         "picture",
+        "cover_photo",
         "tos",
         "disappearing_mode",
         "notice",
@@ -193,6 +194,11 @@ __d(
             if (n === "picture")
               return babelHelpers.extends(
                 { type: o("WAWebAccountSyncJob").AccountSyncType.PICTURE },
+                t,
+              );
+            if (n === "cover_photo")
+              return babelHelpers.extends(
+                { type: o("WAWebAccountSyncJob").AccountSyncType.COVER_PHOTO },
                 t,
               );
             if (n === "tos") {
@@ -339,6 +345,8 @@ __d(
           await o("WAWebAccountSyncJob").getAndUpdateProfilePicture();
           break e;
         }
+        if (n.type === o("WAWebAccountSyncJob").AccountSyncType.COVER_PHOTO)
+          break e;
         if (n.type === o("WAWebAccountSyncJob").AccountSyncType.PRIVACY) {
           await y(n.from);
           break e;

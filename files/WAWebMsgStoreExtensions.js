@@ -4,6 +4,7 @@ __d(
     "JSResourceForInteraction",
     "WALogger",
     "WAWebAiResponseUserJourneyEditReceipts",
+    "WAWebAiResponseUserJourneyStoredReceipts",
     "WAWebDBSharableEventInviteMessage",
     "WAWebLazyLoadedRetriable",
     "WAWebPollNameHashAppend",
@@ -44,27 +45,32 @@ __d(
         ).resolvePendingUpdatesForPollEdits(e));
     }
     function m(e) {
+      o(
+        "WAWebAiResponseUserJourneyStoredReceipts",
+      ).publishStoredAiResponseReceipts(e);
+    }
+    function p(e) {
       return (delete e.pollNameHashHistory, e);
     }
-    async function p(e) {
+    async function _(e) {
       e.length !== 0 &&
         (await o(
           "WAWebDBSharableEventInviteMessage",
         ).recordSharableEventInviteMessagesFrom(e),
-        await f(function (t) {
+        await g(function (t) {
           var n = t.applyStoredPollAddOptionsForMsgs;
           return n(e);
         }));
     }
-    function _(e) {
+    function f(e) {
       return e.length === 0
         ? Promise.resolve()
-        : f(function (t) {
+        : g(function (t) {
             var n = t.applyAttachedPollAddOptions;
             return n(e);
           });
     }
-    async function f(t) {
+    async function g(t) {
       if (o("WAWebPollsGatingUtils").isPollAddOptionReceivingEnabled())
         try {
           await t(await s());
@@ -83,9 +89,10 @@ __d(
     ((l.prepareNewMsgsForStore = u),
       (l.handleCommittedMessageEdits = c),
       (l.handleStoredMessageEdits = d),
-      (l.omitColumnsPreservedAcrossEdits = m),
-      (l.handleStoredSyncedMsgs = p),
-      (l.handleAttachedAssociatedMsgs = _));
+      (l.handleStoredOfflineMsgs = m),
+      (l.omitColumnsPreservedAcrossEdits = p),
+      (l.handleStoredSyncedMsgs = _),
+      (l.handleAttachedAssociatedMsgs = f));
   },
   98,
 );

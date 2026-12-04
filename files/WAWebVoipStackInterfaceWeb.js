@@ -16,6 +16,8 @@ __d(
     "WAWebNoop",
     "WAWebReleaseToEventLoop",
     "WAWebVoipAudioCaptureAndPlayback",
+    "WAWebVoipAv1DecodeSupport",
+    "WAWebVoipAv1SupportWasm",
     "WAWebVoipCallIdProvider",
     "WAWebVoipCallStateUtils",
     "WAWebVoipExperimentTargetSample",
@@ -299,7 +301,7 @@ __d(
               e,
             );
           }
-          (o("WALogger").LOG(
+          o("WALogger").LOG(
             p ||
               (p = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: voipInit: ptDec=",
@@ -308,15 +310,18 @@ __d(
               ])),
             s,
             y,
+          );
+          var S = await o(
+            "WAWebVoipAv1DecodeSupport",
+          ).detectWebCodecsAv1DecodeSupport(s);
+          (o("WALogger").LOG(
+            _ ||
+              (_ = babelHelpers.taggedTemplateLiteralLoose([
+                "voip: [webcodec-encode] enabled=",
+                "",
+              ])),
+            y,
           ),
-            o("WALogger").LOG(
-              _ ||
-                (_ = babelHelpers.taggedTemplateLiteralLoose([
-                  "voip: [webcodec-encode] enabled=",
-                  "",
-                ])),
-              y,
-            ),
             o("WAWebVoipWebCodecsEncoderState").setWebCodecsEncoderEnabled(y),
             o("WALogger").LOG(
               f ||
@@ -327,7 +332,7 @@ __d(
               y,
             ),
             await o("WAWebReleaseToEventLoop").releaseToEventLoop());
-          var S =
+          var R =
             (e = await o("WAWebCountryCodeUtils").getMyCallingCode()) != null
               ? e
               : "";
@@ -338,6 +343,7 @@ __d(
             (o("WAWebVoipStackInterfaceWebHelpers").setABPropsOnWasm(a),
               a.setABPropBool("enable_passthrough_video_decoder", s),
               a.setABPropBool("enable_webcodec_video_encode", y),
+              o("WAWebVoipAv1SupportWasm").applyAv1DecodeSupportToWasm(a, S),
               o(
                 "WAWebLowEndDeviceExperimentGating",
               ).shouldDisableSoftwareAudioProcessing() &&
@@ -349,7 +355,7 @@ __d(
                 a.setABPropBool("disable_sw_ec_when_builtin_available", !0),
                 a.setABPropBool("disable_standalone_agc", !0),
                 a.setABPropBool("disable_eq", !0)),
-              a.setABPropString("self_country_code", S),
+              a.setABPropString("self_country_code", R),
               a.setABPropString(
                 "self_abprop_bucket_id_list",
                 o(
@@ -375,10 +381,10 @@ __d(
               o("WAWebVoipPerfOptimizations").PerfOptimizationFlag
                 .LOG_RING_BUFFER,
             ) && o("WAWebVoipLogDrainer").startLogDrainer(a));
-          var R = a.getWebP2PVirtualIpv4(),
-            L = a.getWebP2PVirtualIpv6(),
-            E = a.getWebP2PVirtualPort();
-          (o("WAWebVoipP2PConnectionManager").initP2PVirtualAddresses(R, L, E),
+          var L = a.getWebP2PVirtualIpv4(),
+            E = a.getWebP2PVirtualIpv6(),
+            k = a.getWebP2PVirtualPort();
+          (o("WAWebVoipP2PConnectionManager").initP2PVirtualAddresses(L, E, k),
             o("WAWebVoipP2PConnectionManager").registerOnDataChannelMessage(
               function (e) {
                 var t = new Uint8Array(e),
@@ -389,14 +395,14 @@ __d(
                   );
                 n !== 0 &&
                   (a.GROWABLE_HEAP_U8().set(t, n),
-                  a.handleOnMessageFromHeap(n, t.byteLength, R, E));
+                  a.handleOnMessageFromHeap(n, t.byteLength, L, k));
               },
             ));
-          var k = !1;
+          var I = !1;
           o("WAWebVoipP2PConnectionManager").registerOnDataChannelStateChange(
             function (e) {
               e === o("WAWebVoipRelayConnectionUtils").ConnectionState.Open
-                ? ((k = !0),
+                ? ((I = !0),
                   o("WALogger").LOG(
                     g ||
                       (g = babelHelpers.taggedTemplateLiteralLoose([
@@ -404,8 +410,8 @@ __d(
                       ])),
                   ),
                   a.notifyWebP2PChannelReady(!0, !1))
-                : k &&
-                  ((k = !1),
+                : I &&
+                  ((I = !1),
                   o("WALogger").LOG(
                     h ||
                       (h = babelHelpers.taggedTemplateLiteralLoose([

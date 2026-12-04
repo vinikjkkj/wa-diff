@@ -4,7 +4,6 @@ __d(
     "invariant",
     "WAComms",
     "WALogger",
-    "WASmaxOfflineBatchRPC",
     "WAWebABProps",
     "WAWebAppTracker",
     "WAWebBackendEventBus",
@@ -15,6 +14,7 @@ __d(
     "WAWebHandleOfflineAbProps",
     "WAWebMessageQueueImpl",
     "WAWebNoop",
+    "WAWebOfflineBatchRequest",
     "WAWebOfflineResumePrimarySnapshotGating",
     "WAWebOfflineResumeUtils",
     "WAWebOfflineSyncQplSession",
@@ -302,9 +302,12 @@ __d(
               r = this.$15;
             this.$40(t, n);
             var a = await F(t);
-            a === "sent"
-              ? o("WAWebOfflineSyncQplSession").OfflineSyncQpl.markBatchSent(e)
-              : (this.$41(r, t, n), this.$42(e, a));
+            r === this.$15 &&
+              (a === "sent"
+                ? o("WAWebOfflineSyncQplSession").OfflineSyncQpl.markBatchSent(
+                    e,
+                  )
+                : (this.$41(t, n), this.$42(e, a)));
           }),
           (n.$40 = function (t, n) {
             o(
@@ -313,10 +316,9 @@ __d(
               ((this.$20 += t),
               n || ((this.$19 -= t), this.$17 && (this.$17 = this.$19 > 0)));
           }),
-          (n.$41 = function (t, n, r) {
-            t === this.$15 &&
-              ((this.$20 = Math.max(this.$20 - n, 0)),
-              r ? ((this.$17 = !1), (this.$18 = !0)) : (this.$19 += n));
+          (n.$41 = function (t, n) {
+            ((this.$20 = Math.max(this.$20 - t, 0)),
+              n ? ((this.$17 = !1), (this.$18 = !0)) : (this.$19 += t));
           }),
           (n.$42 = function (t, n) {
             this.$12 === t &&
@@ -609,28 +611,18 @@ __d(
       );
     }
     async function F(e) {
-      var t;
-      if (
-        ((t = o("WAComms").getComms()) == null
-          ? void 0
-          : t.isSocketConnected()) !== !0
-      )
-        return (
-          o("WALogger").LOG(
-            b ||
-              (b = babelHelpers.taggedTemplateLiteralLoose([
-                "[offline-resume] offline batch not sent: no connected socket",
-              ])),
-          ),
-          "not_connected"
-        );
       try {
-        return (
-          await o("WASmaxOfflineBatchRPC").sendBatchRPC({
-            offlineBatchCount: e,
-          }),
-          "sent"
-        );
+        return (await o("WAWebOfflineBatchRequest").sendBatchRequestIfConnected(
+          { offlineBatchCount: e },
+        ))
+          ? "sent"
+          : (o("WALogger").LOG(
+              b ||
+                (b = babelHelpers.taggedTemplateLiteralLoose([
+                  "[offline-resume] offline batch not sent: no connected socket",
+                ])),
+            ),
+            "not_connected");
       } catch (e) {
         return (
           o("WALogger")

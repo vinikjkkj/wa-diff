@@ -1,45 +1,94 @@
 __d(
   "AdsCFPCarriedExplicitOptOutUtils",
-  ["AdsAPIAdgroupRecordUtils", "AdsCFPCarriedExplicitOptOutStoreUtils"],
+  [
+    "AdCreativeFeatureActionTypeUtils",
+    "AdsAPIAdgroupRecordUtils",
+    "AdsCFPCarriedExplicitOptOutStoreUtils",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = ["creative", "degrees_of_freedom_spec", "creative_features_spec"];
-    function s(e, t) {
+    function e(e, t) {
+      return (
+        o("AdCreativeFeatureActionTypeUtils").isExplicitAdvertiserActionType(
+          e,
+        ) ||
+        e === "PFR_GUIDANCE" ||
+        e === "SYD_GUIDANCE" ||
+        (e === "DEFAULT" && t === 7) ||
+        (e === "UNKOWN" && (t === 2 || t === 3))
+      );
+    }
+    var s = ["creative", "degrees_of_freedom_spec", "creative_features_spec"];
+    function u(e, t) {
       var n;
       return (
         o("AdsAPIAdgroupRecordUtils").isDuplicatedAdgroup(e) &&
         ((n = t.get(e.id)) == null ? void 0 : n.isNew) === !0
       );
     }
-    function u(e) {
+    function c(e) {
       return e != null && typeof e == "object" && !Array.isArray(e) ? e : {};
     }
-    function c(e) {
-      return u(e).enroll_status;
-    }
     function d(e) {
-      return e === "MANUAL" || e === "STICKY";
+      var t = c(c(e).action_metadata).type;
+      return (
+        c(e).enroll_status === "OPT_OUT" && (t === "MANUAL" || t === "STICKY")
+      );
     }
     function m(e, t) {
       return (
         t &&
-        c(e) === "OPT_OUT" &&
-        d(u(u(e).action_metadata).type) &&
+        d(e) &&
         o(
           "AdsCFPCarriedExplicitOptOutStoreUtils",
         ).isKeepCarriedExplicitOptOutEnabledForSelectedAccount()
       );
     }
-    function p(t, n) {
-      return n == null ? void 0 : t.getIn([].concat(e, [n]));
+    function p(e, t) {
+      try {
+        return (
+          o(
+            "AdsCFPCarriedExplicitOptOutStoreUtils",
+          ).isKeepCarriedExplicitOptOutEnabledForSelectedAccount() &&
+          e().some(function (e) {
+            return (
+              m(t(e), !0) &&
+              o(
+                "AdsCFPCarriedExplicitOptOutStoreUtils",
+              ).isDuplicatedDraftAdgroup(e)
+            );
+          })
+        );
+      } catch (e) {
+        return !1;
+      }
+    }
+    function _(e, t) {
+      return t == null ? void 0 : e.getIn([].concat(s, [t]));
+    }
+    function f(e) {
+      return p(e, function (e) {
+        var t;
+        return (t = e.creative) == null ||
+          (t = t.degrees_of_freedom_spec) == null ||
+          (t = t.creative_features_spec) == null
+          ? void 0
+          : t.pac_recomposition;
+      });
     }
     ((l.isDuplicatedDraftAdgroup = o(
       "AdsCFPCarriedExplicitOptOutStoreUtils",
     ).isDuplicatedDraftAdgroup),
-      (l.isUnpublishedDuplicatedAdgroup = s),
-      (l.getEnrollStatus = c),
+      (l.isKeepCarriedExplicitOptOutEnabledForSelectedAccount = o(
+        "AdsCFPCarriedExplicitOptOutStoreUtils",
+      ).isKeepCarriedExplicitOptOutEnabledForSelectedAccount),
+      (l.isAdvertiserMadeCFPWrite = e),
+      (l.isUnpublishedDuplicatedAdgroup = u),
+      (l.isExplicitOptOutEntry = d),
       (l.isCarriedExplicitOptOut = m),
-      (l.getCarriedFeatureSpec = p));
+      (l.shouldDefaultKeepCarriedExplicitOptOut = p),
+      (l.getCarriedFeatureSpec = _),
+      (l.shouldCropDefaultKeepCarriedExplicitOptOut = f));
   },
   98,
 );

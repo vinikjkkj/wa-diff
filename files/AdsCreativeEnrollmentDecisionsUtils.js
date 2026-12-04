@@ -226,7 +226,10 @@ __d(
             e[1] === "creative_features_spec"
           ? !0
           : e.length === 2 &&
-            (e[0] === "creative_sourcing_spec" || e[0] === "asset_feed_spec");
+            (e[0] === "creative_sourcing_spec" ||
+              e[0] === "asset_feed_spec" ||
+              (e[0] === "media_sourcing_spec" &&
+                (e[1] === "bodies" || e[1] === "titles")));
     }
     function v(t, n, o) {
       if (o == null || n == null || !b(n)) return !1;
@@ -408,7 +411,7 @@ __d(
             r("AdsUEditorAdgroupSetGovernedCreativeFeaturesAction").dispatch(
               s,
               {
-                line: "641",
+                line: "645",
                 module: "AdsCreativeEnrollmentDecisionsUtils.js",
                 moduleID: i.id,
               },
@@ -508,7 +511,7 @@ __d(
                   sentCreativeByAdgroupID: p,
                 },
                 {
-                  line: "801",
+                  line: "805",
                   module: "AdsCreativeEnrollmentDecisionsUtils.js",
                   moduleID: i.id,
                 },

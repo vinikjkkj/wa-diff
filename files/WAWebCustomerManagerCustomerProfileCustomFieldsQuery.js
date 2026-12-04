@@ -31,23 +31,26 @@ __d(
       if (e == null)
         throw r("err")("[CustomerManager] custom fields list: no data");
       var t = [],
-        n = new Set();
-      for (var a of e.xfb_wa_customer_profile_custom_fields) {
-        a.id != null && n.add(a.id);
-        var i = o(
+        n = new Set(),
+        a = new Map();
+      for (var i of e.xfb_wa_customer_profile_custom_fields) {
+        var l = i.id,
+          u = i.name;
+        l != null && (n.add(l), u != null && a.set(l, u));
+        var c = o(
           "WAWebCustomerManagerCustomerProfileDecoders",
         ).decodeCustomFieldDefinition({
-          currency: a.currency,
-          currency_decimal_places: a.currency_decimal_places,
-          enum_option_keys: a.enum_option_keys,
-          enum_values: a.enum_values,
-          field_type: a.field_type,
-          id: a.id,
-          name: a.name,
+          currency: i.currency,
+          currency_decimal_places: i.currency_decimal_places,
+          enum_option_keys: i.enum_option_keys,
+          enum_values: i.enum_values,
+          field_type: i.field_type,
+          id: i.id,
+          name: i.name,
         });
-        i != null && t.push(i);
+        c != null && t.push(c);
       }
-      return { definitions: t, listedFieldIds: n };
+      return { definitions: t, listedFieldIds: n, listedFieldNames: a };
     }
     ((l.fetchCustomerProfileCustomFields = u),
       (l.fetchCustomerProfileCustomFieldList = c));

@@ -8,6 +8,7 @@ __d(
     "AdsObjectTypes",
     "AdsPEBaseCombinedTableStore",
     "AdsPECampaignGroupLiveTableStore",
+    "LoadObject",
     "adsCreateStoreThunkSelector",
     "adsUEditorSlowSelectorsLogging",
     "observeRuntimeType",
@@ -77,6 +78,15 @@ __d(
                 "AdsCampaignGroupCombinedStore.__getCachedData.return",
               )
             );
+          }),
+          (n.getCachedByFieldsWithStrongID = function (t, n) {
+            var e = t.fbid,
+              o = t.type;
+            return typeof e != "string" ||
+              e === "" ||
+              o !== r("AdsObjectTypes").CAMPAIGN_GROUP
+              ? r("LoadObject").empty({ creatorModuleID: i.id })
+              : this.getCachedByFields(e, n);
           }),
           (n.getAllByFields = function (n, a) {
             return (

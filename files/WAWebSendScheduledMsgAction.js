@@ -260,7 +260,8 @@ __d(
           o("WAWebAttachMediaConstants").ATTACH_MEDIA_STATE.PROCESSING ||
           n.addEvenWhilePreparing === !0) &&
         o("WAWebSendHdImagePair").shouldSendAsHdImagePair(e, t, n)
-        ? o("WAWebSendHdImagePair").sendHdImagePair({
+        ? (t.startProvenanceDetection(e, n),
+          o("WAWebSendHdImagePair").sendHdImagePair({
             chat: e,
             childPrep: t.mediaPrep,
             fileOrigin: t.fileOrigin,
@@ -271,7 +272,7 @@ __d(
               ? o("WAWebSendHdImagePair").getParentPlaceholderProps(t)
               : void 0,
             source: r,
-          })
+          }))
         : t.sendToChat({ chat: e, options: n });
     }
     async function y(e) {

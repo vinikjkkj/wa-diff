@@ -502,35 +502,35 @@ __d(
       );
     }
     function ve() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "enable_web_voip_webtransport_reconnect_on_session_loss",
+      );
+    }
+    function Se() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "web_voip_av_sync_strict_fifo_drain",
         ) === !0
       );
     }
-    function Se() {
+    function Re() {
       return o("WAWebABProps").getABPropConfigValue(
         "gc_device_switching_killswitch",
       );
     }
-    function Re() {
+    function Le() {
       return o("WAWebABProps").getABPropConfigValue(
         "refresh_group_info_on_mismatch",
       );
     }
-    function Le() {
+    function Ee() {
       return o("WAWebABProps").getABPropConfigValue(
         "call_info_optimizations_1on1",
       );
     }
-    function Ee() {
-      return o("WAWebABProps").getABPropConfigValue(
-        "call_info_optimizations_lgc",
-      );
-    }
     function ke() {
       return o("WAWebABProps").getABPropConfigValue(
-        "call_info_optimizations_ahgc_call_link",
+        "call_info_optimizations_lgc",
       );
     }
     function Ie() {
@@ -538,46 +538,51 @@ __d(
         "call_info_optimizations_ahgc_call_link",
       );
     }
-    function Te(e) {
+    function Te() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "call_info_optimizations_ahgc_call_link",
+      );
+    }
+    function De(e) {
       var t = e.isAdHocGroupCall,
         n = e.isCallLink,
         r = e.isGroup;
-      return n === !0 ? Ie() : t ? ke() : r ? Ee() : Le();
+      return n === !0 ? Te() : t ? Ie() : r ? ke() : Ee();
     }
-    function De() {
-      var e = Le(),
+    function xe() {
+      var e = Ee(),
         t = o("WAWebABProps").getABPropConfigValue(
           "call_info_optimizations_1on1_context_menu",
         );
       return e && t;
     }
-    function xe(e) {
+    function $e(e) {
       var t = e.isAdHocGroupCall,
         n = e.isCallLink,
         r = e.isGroup;
-      return n === !0 ? Ie() : t ? ke() : r ? Ee() : De();
-    }
-    function $e() {
-      return r("justknobx")._("2102") && o("WAWebUA").UA.isFirefox;
+      return n === !0 ? Te() : t ? Ie() : r ? ke() : xe();
     }
     function Pe() {
-      return o("WAWebUA").UA.isSafari;
+      return r("justknobx")._("2102") && o("WAWebUA").UA.isFirefox;
     }
     function Ne() {
+      return o("WAWebUA").UA.isSafari;
+    }
+    function Me() {
       return (
         "documentPictureInPicture" in window && !o("WAWebUA").UA.isBrokenDocPip
       );
     }
-    function Me() {
+    function we() {
       return (
-        we() &&
+        Ae() &&
         o("WAWebABProps").getABPropConfigValue("web_calling_auto_popout_video")
       );
     }
-    function we() {
+    function Ae() {
       return o("WAWebUA").UA.isBlink && !b();
     }
-    function Ae() {
+    function Fe() {
       return x() && r("justknobx")._("4943");
     }
     ((l.isWebKitBrowser = b),
@@ -626,22 +631,23 @@ __d(
       (l.isWebTransportUntilAcceptEnabled = ye),
       (l.getWebTransportSctpFallbackTimeoutMs = Ce),
       (l.isWebTransportReconnectOnRelayDrainEnabled = be),
-      (l.isAvSyncStrictFifoDrainEnabled = ve),
-      (l.isDeviceSwitchingEnabled = Se),
-      (l.isRefreshGroupInfoOnMismatchEnabled = Re),
-      (l.isCallInfoOptimizationsEnabledFor1to1 = Le),
-      (l.isCallInfoOptimizationsEnabledForLGC = Ee),
-      (l.isCallInfoOptimizationsEnabledForAHGC = ke),
-      (l.isCallInfoOptimizationsEnabledForCallLink = Ie),
-      (l.isCallInfoOptimizationsEnabledForCallType = Te),
-      (l.isCallInfoOptimizations1to1ContextMenuEnabled = De),
-      (l.isCallInfoOptimizationsContextMenuEnabledForCallType = xe),
-      (l.isPopoutReuseCaptureEnabled = $e),
-      (l.doesPopoutEndMainWindowScreenShare = Pe),
-      (l.isDocPipEnabled = Ne),
-      (l.isAutoPopoutVideoEnabled = Me),
-      (l.isAutoPopoutVideoBrowser = we),
-      (l.areRichCallNotificationsEnabled = Ae));
+      (l.isWebTransportReconnectOnSessionLossEnabled = ve),
+      (l.isAvSyncStrictFifoDrainEnabled = Se),
+      (l.isDeviceSwitchingEnabled = Re),
+      (l.isRefreshGroupInfoOnMismatchEnabled = Le),
+      (l.isCallInfoOptimizationsEnabledFor1to1 = Ee),
+      (l.isCallInfoOptimizationsEnabledForLGC = ke),
+      (l.isCallInfoOptimizationsEnabledForAHGC = Ie),
+      (l.isCallInfoOptimizationsEnabledForCallLink = Te),
+      (l.isCallInfoOptimizationsEnabledForCallType = De),
+      (l.isCallInfoOptimizations1to1ContextMenuEnabled = xe),
+      (l.isCallInfoOptimizationsContextMenuEnabledForCallType = $e),
+      (l.isPopoutReuseCaptureEnabled = Pe),
+      (l.doesPopoutEndMainWindowScreenShare = Ne),
+      (l.isDocPipEnabled = Me),
+      (l.isAutoPopoutVideoEnabled = we),
+      (l.isAutoPopoutVideoBrowser = Ae),
+      (l.areRichCallNotificationsEnabled = Fe));
   },
   98,
 );

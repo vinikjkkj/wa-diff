@@ -136,6 +136,9 @@ __d(
     function M() {
       return r("justknobx")._("8783");
     }
+    function w() {
+      return r("justknobx")._("8946");
+    }
     ((l.setBonsaiUserLanguage = c),
       (l.isDeviceLanguageInLanguages = d),
       (l.isMetaAiNullStateEnabled = _),
@@ -157,7 +160,8 @@ __d(
       (l.isRichResponseJarvisForwardSendingEnabled = $),
       (l.isRichResponseJarvisForwardReceivingEnabled = P),
       (l.isLoadingMediaMessagesEnabled = N),
-      (l.isAiResponseLoggingKilled = M));
+      (l.isAiResponseLoggingKilled = M),
+      (l.isBotInteractionQplKilled = w));
   },
   98,
 );

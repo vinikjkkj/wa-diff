@@ -10,8 +10,7 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     function e() {
-      (r("vulture")("ES7ZYAy4RAdX8KkRIYT68P4sr5A="),
-        o("WAWebSocketModel").Socket.socket.close(!1, "debug-close"));
+      o("WAWebSocketModel").Socket.socket.close(!1, "debug-close");
     }
     e.doc = "Close the web socket";
     function s() {

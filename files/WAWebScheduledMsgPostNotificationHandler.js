@@ -22,7 +22,6 @@ __d(
     "WAWebMsgType",
     "WAWebOfflineHandler",
     "WAWebPathfinderMessageSentFields",
-    "WAWebScheduledMessagesGatingUtils",
     "WAWebScheduledMsgDecryptInnerProto",
     "WAWebScheduledMsgExtractText",
     "WAWebScheduledMsgOutgoingMsgKey",
@@ -37,121 +36,115 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e, s, u, c, d, m, p, _, f, g, h, y, C, b, v, S, R, L, E;
     async function k(t, n) {
-      if (
-        o(
-          "WAWebScheduledMessagesGatingUtils",
-        ).isScheduledMessagesReceiverEnabled()
-      ) {
-        var a = n.xwa2_notify_scheduled_message_post;
-        if (a == null) {
-          o("WALogger")
-            .ERROR(
-              e ||
-                (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "[scheduled_msg][mex][post] missing post data in notification",
-                ])),
-            )
-            .sendLogs("mex-scheduled-msg-post-missing-data");
-          return;
-        }
-        var i = a.rkid,
-          l = a.status;
-        if (i == null) {
-          o("WALogger")
-            .ERROR(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
-                  "[scheduled_msg][mex][post] missing rkid in notification",
-                ])),
-            )
-            .sendLogs("mex-scheduled-msg-post-missing-rkid");
-          return;
-        }
-        if (
-          (o("WALogger").LOG(
-            u ||
-              (u = babelHelpers.taggedTemplateLiteralLoose([
-                "[scheduled_msg][mex][post] received rkid, status=",
-                "",
+      var a = n.xwa2_notify_scheduled_message_post;
+      if (a == null) {
+        o("WALogger")
+          .ERROR(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "[scheduled_msg][mex][post] missing post data in notification",
               ])),
-            l,
-          ),
-          l == null)
-        ) {
-          o("WALogger")
-            .ERROR(
-              c ||
-                (c = babelHelpers.taggedTemplateLiteralLoose([
-                  "[scheduled_msg][mex][post] missing status in notification",
-                ])),
-            )
-            .sendLogs("mex-scheduled-msg-post-missing-status");
-          return;
-        }
-        var p =
-          !!t.offline &&
-          !o(
-            "WAWebOfflineHandler",
-          ).OfflineMessageHandler.isResumeFromRestartComplete();
-        await o("WAWebMessageQueue")
-          .onMessageQueue({
-            chatWid: o("WAWebUserUtils").getMeLidUserOrThrow(),
-            isOffline: p,
-            msgCategory: null,
-            action: async function () {
-              try {
-                var e = await o(
-                  "WAWebScheduledMsgRevealKeyStore",
-                ).getRevealKeyByRevealKeyId(i);
-                if (e == null)
-                  return (
-                    o("WALogger").WARN(
-                      d ||
-                        (d = babelHelpers.taggedTemplateLiteralLoose([
-                          "[scheduled_msg][mex][post] no record found for rkid",
-                        ])),
-                    ),
-                    null
-                  );
-                switch (l) {
-                  case "SUCCESS": {
-                    var t =
-                      e.revealKey.byteLength === 0
-                        ? null
-                        : await o(
-                            "WAWebScheduledMsgDecryptInnerProto",
-                          ).decryptAndDecodeRevealPayload(
-                            e.encPayload,
-                            e.encIv,
-                            e.revealKey,
-                          );
-                    await I(e, t);
-                    break;
-                  }
-                  default:
-                    await $(e.msgId, l);
-                }
-              } catch (e) {
-                o("WALogger")
-                  .ERROR(
-                    m ||
-                      (m = babelHelpers.taggedTemplateLiteralLoose([
-                        "[scheduled_msg][mex][post] handler failed",
-                      ])),
-                  )
-                  .catching(r("getErrorSafe")(e))
-                  .sendLogs("mex-scheduled-msg-post-handler-failed");
-              }
-              return null;
-            },
-          })
-          .catch(function (e) {
-            return o("WAWebMessageQueueTimeout").handleMessageQueueTimeout(
-              e,
-              "scheduled_msg_post",
-            );
-          });
+          )
+          .sendLogs("mex-scheduled-msg-post-missing-data");
+        return;
       }
+      var i = a.rkid,
+        l = a.status;
+      if (i == null) {
+        o("WALogger")
+          .ERROR(
+            s ||
+              (s = babelHelpers.taggedTemplateLiteralLoose([
+                "[scheduled_msg][mex][post] missing rkid in notification",
+              ])),
+          )
+          .sendLogs("mex-scheduled-msg-post-missing-rkid");
+        return;
+      }
+      if (
+        (o("WALogger").LOG(
+          u ||
+            (u = babelHelpers.taggedTemplateLiteralLoose([
+              "[scheduled_msg][mex][post] received rkid, status=",
+              "",
+            ])),
+          l,
+        ),
+        l == null)
+      ) {
+        o("WALogger")
+          .ERROR(
+            c ||
+              (c = babelHelpers.taggedTemplateLiteralLoose([
+                "[scheduled_msg][mex][post] missing status in notification",
+              ])),
+          )
+          .sendLogs("mex-scheduled-msg-post-missing-status");
+        return;
+      }
+      var p =
+        !!t.offline &&
+        !o(
+          "WAWebOfflineHandler",
+        ).OfflineMessageHandler.isResumeFromRestartComplete();
+      await o("WAWebMessageQueue")
+        .onMessageQueue({
+          chatWid: o("WAWebUserUtils").getMeLidUserOrThrow(),
+          isOffline: p,
+          msgCategory: null,
+          action: async function () {
+            try {
+              var e = await o(
+                "WAWebScheduledMsgRevealKeyStore",
+              ).getRevealKeyByRevealKeyId(i);
+              if (e == null)
+                return (
+                  o("WALogger").WARN(
+                    d ||
+                      (d = babelHelpers.taggedTemplateLiteralLoose([
+                        "[scheduled_msg][mex][post] no record found for rkid",
+                      ])),
+                  ),
+                  null
+                );
+              switch (l) {
+                case "SUCCESS": {
+                  var t =
+                    e.revealKey.byteLength === 0
+                      ? null
+                      : await o(
+                          "WAWebScheduledMsgDecryptInnerProto",
+                        ).decryptAndDecodeRevealPayload(
+                          e.encPayload,
+                          e.encIv,
+                          e.revealKey,
+                        );
+                  await I(e, t);
+                  break;
+                }
+                default:
+                  await $(e.msgId, l);
+              }
+            } catch (e) {
+              o("WALogger")
+                .ERROR(
+                  m ||
+                    (m = babelHelpers.taggedTemplateLiteralLoose([
+                      "[scheduled_msg][mex][post] handler failed",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e))
+                .sendLogs("mex-scheduled-msg-post-handler-failed");
+            }
+            return null;
+          },
+        })
+        .catch(function (e) {
+          return o("WAWebMessageQueueTimeout").handleMessageQueueTimeout(
+            e,
+            "scheduled_msg_post",
+          );
+        });
     }
     async function I(e, t) {
       var n = e.chatId,

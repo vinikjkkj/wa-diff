@@ -20,28 +20,28 @@ __d(
       u,
       c,
       d = new Map();
-    function m(t, n, a) {
+    function m(t, n, a, i) {
       try {
         e: {
-          var i = t;
+          var l = t;
           if (
-            ((typeof i == "object" && i !== null) || typeof i == "function") &&
-            i.type === "res" &&
-            "requestId" in i &&
-            "response" in i
+            ((typeof l == "object" && l !== null) || typeof l == "function") &&
+            l.type === "res" &&
+            "requestId" in l &&
+            "response" in l
           ) {
-            var l = i.requestId,
-              s = i.response;
-            l != null && p(l, s);
+            var s = l.requestId,
+              u = l.response;
+            s != null && p(s, u);
             break e;
           }
           if (
-            ((typeof i == "object" && i !== null) || typeof i == "function") &&
-            i.type === "event" &&
-            "event" in i
+            ((typeof l == "object" && l !== null) || typeof l == "function") &&
+            l.type === "event" &&
+            "event" in l
           ) {
-            var u = i.event;
-            _(u, n, a);
+            var c = l.event;
+            _(c, n, a, i);
             break e;
           }
           break e;
@@ -113,33 +113,33 @@ __d(
           );
       }
     }
-    function _(e, t, n) {
-      var r = o("WAWebHatchPayloadDecoder").decodeHatchPayload(e);
+    function _(e, t, n, r) {
+      var a = o("WAWebHatchPayloadDecoder").decodeHatchPayload(e, r);
       if (
         !(
           !o("WAWebHatchPayloadDecoder").bypassesLastWriteWins(e.opKey) && !f(e)
         )
       ) {
-        if ((g(t, e, r), e.operation === "REMOVE")) {
-          r.kind === "approval_record" &&
+        if ((g(t, e, a), e.operation === "REMOVE")) {
+          a.kind === "approval_record" &&
             o("WAWebHandleHatchApproval").handleRemovedHatchApprovalRecord(
-              r.event,
+              a.event,
             );
           return;
         }
-        r.kind === "agent_status"
-          ? o("WAWebHandleHatchAgentStatus").handleHatchAgentStatus(r.status)
-          : r.kind === "identity"
-            ? o("WAWebAIHatchIdentityStore").applyHatchIdentity(r.identity)
-            : r.kind === "approval_record"
+        a.kind === "agent_status"
+          ? o("WAWebHandleHatchAgentStatus").handleHatchAgentStatus(a.status)
+          : a.kind === "identity"
+            ? o("WAWebAIHatchIdentityStore").applyHatchIdentity(a.identity)
+            : a.kind === "approval_record"
               ? o("WAWebHandleHatchApproval").handleHatchApprovalRecord(
-                  r.event,
+                  a.event,
                   n,
                 )
-              : r.kind === "channel_notification" &&
+              : a.kind === "channel_notification" &&
                 o(
                   "WAWebHandleHatchChannelNotification",
-                ).handleHatchChannelNotification(r.notification);
+                ).handleHatchChannelNotification(a.notification);
       }
     }
     function f(e) {

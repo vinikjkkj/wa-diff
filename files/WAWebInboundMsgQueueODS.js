@@ -81,56 +81,59 @@ __d(
       r("WAWebODS").incr("web.inbound_msg_queue.rows_retried");
     }
     function f() {
-      r("WAWebODS").incr("web.inbound_msg_queue.dead_letter");
+      r("WAWebODS").incr("web.inbound_msg_queue.row_set_aside");
     }
     function g() {
-      r("WAWebODS").incr("web.inbound_msg_queue.dead_letter_undecodable");
+      r("WAWebODS").incr("web.inbound_msg_queue.dead_letter");
     }
     function h() {
-      r("WAWebODS").incr("web.inbound_msg_queue.drain_stalled");
+      r("WAWebODS").incr("web.inbound_msg_queue.dead_letter_undecodable");
     }
     function y() {
-      r("WAWebODS").incr("web.inbound_msg_queue.drain_pause_timed_out");
+      r("WAWebODS").incr("web.inbound_msg_queue.drain_stalled");
     }
     function C() {
-      r("WAWebODS").incr("web.inbound_msg_queue.drain_step_timed_out");
+      r("WAWebODS").incr("web.inbound_msg_queue.drain_pause_timed_out");
     }
     function b() {
+      r("WAWebODS").incr("web.inbound_msg_queue.drain_step_timed_out");
+    }
+    function v() {
       r("WAWebODS").incr(
         "web.inbound_msg_queue.dead_letter_placeholder_failed",
       );
     }
-    function v(e) {
+    function S(e) {
       r("WAWebODS").incr("web.inbound_msg_queue.rows_left_at_start", e);
     }
-    function S() {
+    function R() {
       r("WAWebODS").incr("web.inbound_msg_queue.open_failed");
     }
-    function R() {
+    function L() {
       r("WAWebODS").incr("web.inbound_msg_queue.registration_timeout");
     }
-    function L() {
+    function E() {
       r("WAWebODS").incr("web.inbound_msg_queue.registration_failed");
     }
-    function E() {
+    function k() {
       r("WAWebODS").incr("web.inbound_msg_queue.signal_state_held");
     }
-    function k() {
+    function I() {
       r("WAWebODS").incr("web.inbound_msg_queue.commits_keep_failing");
     }
-    function I(e) {
-      (r("WAWebODS").incr("web.inbound_msg_queue.stopped"), T(e));
-    }
     function T(e) {
-      r("WAWebODS").incr("web.inbound_msg_queue.stopped_rows_dropped", e);
+      (r("WAWebODS").incr("web.inbound_msg_queue.stopped"), D(e));
     }
     function D(e) {
-      r("WAWebODS").incr("web.inbound_msg_queue.duplicate_deferred", e);
+      r("WAWebODS").incr("web.inbound_msg_queue.stopped_rows_dropped", e);
     }
     function x(e) {
-      r("WAWebODS").incr("web.inbound_msg_queue.duplicate_nacked", e);
+      r("WAWebODS").incr("web.inbound_msg_queue.duplicate_deferred", e);
     }
     function $(e) {
+      r("WAWebODS").incr("web.inbound_msg_queue.duplicate_nacked", e);
+    }
+    function P(e) {
       r("WAWebODS").incr("web.inbound_msg_queue.duplicate_receipt_failed", e);
     }
     ((l.logInboundMsgsCommitted = e),
@@ -141,23 +144,24 @@ __d(
       (l.logInboundMsgCopRowsDrained = m),
       (l.logInboundMsgWriteFailed = p),
       (l.logInboundMsgRowRetried = _),
-      (l.logInboundMsgDeadLetter = f),
-      (l.logInboundMsgDeadLetterUndecodable = g),
-      (l.logInboundMsgDrainStalled = h),
-      (l.logInboundMsgDrainPauseTimedOut = y),
-      (l.logInboundMsgDrainStepTimedOut = C),
-      (l.logInboundMsgDeadLetterPlaceholderFailed = b),
-      (l.logInboundMsgRowsLeftAtStart = v),
-      (l.logInboundMsgQueueOpenFailed = S),
-      (l.logInboundMsgQueueRegistrationTimeout = R),
-      (l.logInboundMsgQueueRegistrationFailed = L),
-      (l.logInboundMsgSignalStateHeld = E),
-      (l.logInboundMsgCommitsKeepFailing = k),
-      (l.logInboundMsgQueueStopped = I),
-      (l.logInboundMsgStoppedRowsDropped = T),
-      (l.logInboundMsgDuplicatesDeferred = D),
-      (l.logInboundMsgDuplicatesNacked = x),
-      (l.logInboundMsgDuplicateReceiptsFailed = $));
+      (l.logInboundMsgRowSetAside = f),
+      (l.logInboundMsgDeadLetter = g),
+      (l.logInboundMsgDeadLetterUndecodable = h),
+      (l.logInboundMsgDrainStalled = y),
+      (l.logInboundMsgDrainPauseTimedOut = C),
+      (l.logInboundMsgDrainStepTimedOut = b),
+      (l.logInboundMsgDeadLetterPlaceholderFailed = v),
+      (l.logInboundMsgRowsLeftAtStart = S),
+      (l.logInboundMsgQueueOpenFailed = R),
+      (l.logInboundMsgQueueRegistrationTimeout = L),
+      (l.logInboundMsgQueueRegistrationFailed = E),
+      (l.logInboundMsgSignalStateHeld = k),
+      (l.logInboundMsgCommitsKeepFailing = I),
+      (l.logInboundMsgQueueStopped = T),
+      (l.logInboundMsgStoppedRowsDropped = D),
+      (l.logInboundMsgDuplicatesDeferred = x),
+      (l.logInboundMsgDuplicatesNacked = $),
+      (l.logInboundMsgDuplicateReceiptsFailed = P));
   },
   98,
 );

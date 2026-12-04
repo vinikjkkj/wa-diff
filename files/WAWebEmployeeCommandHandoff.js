@@ -53,14 +53,22 @@ __d(
         r = e.nonce,
         a = e.onFailure,
         i = e.onResult,
-        l = e.startUrl,
-        s = e.windowName;
+        l = e.shortLink,
+        s = e.startUrl,
+        u = e.windowName;
       if (y.has(r)) return !1;
       if (
         o(
           "WAWebEmployeeCommandExtensionTransport",
         ).isEmployeeCommandExtensionReady(n) &&
-        k({ getData: t, kind: n, nonce: r, onFailure: a, onResult: i })
+        k({
+          getData: t,
+          kind: n,
+          nonce: r,
+          onFailure: a,
+          onResult: i,
+          shortLink: l,
+        })
       )
         return (
           o("WAWebSlashCommandsUsageLogger").noteHandOffTransport(
@@ -70,21 +78,21 @@ __d(
           !0
         );
       if (n === "thanks" || !o("WAWebBoolFunc").returnFalse()) return !1;
-      var u = new URL(l);
+      var c = new URL(s);
       return (
-        u.searchParams.set("nonce", r),
-        u.searchParams.set("wa_origin", window.location.origin),
-        window.open(u.toString(), s, _) == null
+        c.searchParams.set("nonce", r),
+        c.searchParams.set("wa_origin", window.location.origin),
+        window.open(c.toString(), u, _) == null
           ? !1
-          : (T(r, {
+          : ($(r, {
               kind: n,
-              helper: u.origin,
+              helper: c.origin,
               getData: t,
               onResult: i,
               onFailure: a,
               fetched: !1,
               timeoutId: window.setTimeout(function () {
-                return P(r, "timeout");
+                return w(r, "timeout");
               }, f),
             }),
             !0)
@@ -94,7 +102,7 @@ __d(
       var t = e.kind,
         n = e.nonce,
         o = e.onResult;
-      T(n, {
+      $(n, {
         kind: t,
         helper: null,
         getData: null,
@@ -102,7 +110,7 @@ __d(
         onFailure: r("WAWebNoop"),
         fetched: !0,
         timeoutId: window.setTimeout(function () {
-          return w(n);
+          return O(n);
         }, h),
       });
     }
@@ -128,9 +136,10 @@ __d(
         i = t.nonce,
         l = t.onFailure,
         s = t.onResult,
-        u;
+        u = t.shortLink,
+        c;
       try {
-        u = n();
+        c = n();
       } catch (t) {
         return (
           o("WALogger")
@@ -148,29 +157,49 @@ __d(
           !0
         );
       }
-      var c = I(a, u);
-      return c == null
-        ? !1
-        : (o("WAWebEmployeeCommandExtensionTransport")
-            .runInEmployeeCommandExtension(a, i, c)
-            .then(function (e) {
-              if (
-                e.ok &&
-                o("WAWebEmployeeCommandLimits").isValidHandoffRef(a, e.ref)
-              ) {
-                var t = e.assigned,
-                  n = e.subscribed;
-                t != null && n != null
-                  ? s(e.ref, { assigned: t, subscribed: n })
-                  : s(e.ref);
-              } else
-                !e.ok && e.error === "timeout"
-                  ? l("timeout", !1)
-                  : l(e.ok ? "invalid_input" : M(e.error), !1);
-            }),
-          !0);
+      var d = x(a, c);
+      if (d == null) return !1;
+      var m =
+          u != null &&
+          o(
+            "WAWebEmployeeCommandExtensionTransport",
+          ).isEmployeeCommandExtensionShortening(a),
+        p = m && u === !0;
+      return (
+        o("WAWebEmployeeCommandExtensionTransport")
+          .runInEmployeeCommandExtension(
+            a,
+            i,
+            p ? babelHelpers.extends({}, d, { short_link: "1" }) : d,
+          )
+          .then(function (e) {
+            e.ok && I(a, e, p)
+              ? T(e, s, D(m, p, e.shortLink))
+              : !e.ok && e.error === "timeout"
+                ? l("timeout", !1)
+                : l(e.ok ? "invalid_input" : F(e.error), !1);
+          }),
+        !0
+      );
     }
-    function I(e, t) {
+    function I(e, t, n) {
+      return (
+        o("WAWebEmployeeCommandLimits").isValidHandoffRef(e, t.ref) ||
+        (n &&
+          t.shortLink === "used" &&
+          o("WAWebEmployeeCommandLimits").isValidShortLink(t.ref))
+      );
+    }
+    function T(e, t, n) {
+      var r = e.assigned,
+        o = e.ref,
+        a = e.subscribed;
+      t(o, r != null && a != null ? { assigned: r, subscribed: a } : null, n);
+    }
+    function D(e, t, n) {
+      return e ? (t ? (n != null ? n : "failed") : "skipped_external") : null;
+    }
+    function x(e, t) {
       var n, r;
       if (e !== "thanks") return t;
       var o = ((n = t.phones) != null ? n : "").split(",").filter(function (e) {
@@ -180,11 +209,11 @@ __d(
         ? { phone: o[0], text: (r = t.text) != null ? r : "" }
         : null;
     }
-    function T(e, t) {
+    function $(e, t) {
       (y.set(e, t),
-        C == null && ((C = new BroadcastChannel(u)), (C.onmessage = D)));
+        C == null && ((C = new BroadcastChannel(u)), (C.onmessage = P)));
     }
-    function D(e) {
+    function P(e) {
       var t = e.data;
       if (
         !(
@@ -201,13 +230,13 @@ __d(
           typeof o != "string" ||
           n !== a.kind ||
           (r === c
-            ? x(o, a)
+            ? N(o, a)
             : r === m && a.fetched
-              ? $(o, a, t.ref, t.error)
-              : r === m && t.error && $(o, a, null, t.error));
+              ? M(o, a, t.ref, t.error)
+              : r === m && t.error && M(o, a, null, t.error));
       }
     }
-    function x(e, t) {
+    function N(e, t) {
       var n = t.getData,
         a = t.helper,
         i = t.kind;
@@ -227,38 +256,38 @@ __d(
             )
             .catching(r("getErrorSafe")(t))
             .sendLogs("employee-command-handoff-data-failed"),
-            P(e, "create_error"));
+            w(e, "create_error"));
           return;
         }
         ((t.fetched = !0),
           window.clearTimeout(t.timeoutId),
           (t.timeoutId = window.setTimeout(function () {
-            return P(e, "timeout");
+            return w(e, "timeout");
           }, g)),
-          N({ message: d, kind: i, nonce: e, helper: a, data: l }));
+          A({ message: d, kind: i, nonce: e, helper: a, data: l }));
       }
     }
-    function $(e, t, n, r) {
+    function M(e, t, n, r) {
       if (
         typeof n == "string" &&
         o("WAWebEmployeeCommandLimits").isValidHandoffRef(t.kind, n)
       ) {
-        (N({ message: p, nonce: e, ok: !0 }), w(e), t.onResult(n));
+        (A({ message: p, nonce: e, ok: !0 }), O(e), t.onResult(n));
         return;
       }
-      (N({ message: p, nonce: e, ok: !1 }),
-        w(e),
-        t.onFailure(typeof n == "string" ? "invalid_input" : M(r), !1));
+      (A({ message: p, nonce: e, ok: !1 }),
+        O(e),
+        t.onFailure(typeof n == "string" ? "invalid_input" : F(r), !1));
     }
-    function P(e, t) {
+    function w(e, t) {
       var n = y.get(e);
-      (w(e), n == null || n.onFailure(t, !1));
+      (O(e), n == null || n.onFailure(t, !1));
     }
-    function N(e) {
+    function A(e) {
       var t;
       (t = C) == null || t.postMessage(e);
     }
-    function M(e) {
+    function F(e) {
       return e === "state_mismatch"
         ? "state_mismatch"
         : e === "expired"
@@ -279,7 +308,7 @@ __d(
                         ? "no_recipients"
                         : "create_error";
     }
-    function w(e) {
+    function O(e) {
       var t = y.get(e);
       if (
         (t != null && window.clearTimeout(t.timeoutId),

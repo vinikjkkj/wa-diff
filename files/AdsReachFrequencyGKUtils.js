@@ -94,6 +94,9 @@ __d(
     function x() {
       return r("gkx")("11740");
     }
+    function $() {
+      return r("gkx")("5973");
+    }
     ((l.isAccountEligibleFor6sVVReservation = e),
       (l.isAccountEligibleForImpressionsDeprecationOnPost = s),
       (l.isAccountEligibleForReachDeprecationOnPost = u),
@@ -117,7 +120,8 @@ __d(
       (l.isReachImpressionDisabledUnderPostEngagement = I),
       (l.isPostEngagementDefaultCTAUpdateEnabled = T),
       (l.isAccountEligibleForExtendedTentpoleDates = D),
-      (l.isAccountEligibleForRTACustomAudienceExclusion = x));
+      (l.isAccountEligibleForRTACustomAudienceExclusion = x),
+      (l.isAccountEligibleForSuperBurstPreflightEdits = $));
   },
   98,
 );

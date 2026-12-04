@@ -258,13 +258,12 @@ __d(
           o("WAWebSignalStorage").destroy(),
           o("WAWebOffdStorage").destroy(),
         ]).then(function () {
-          (r("vulture")("54ZUXgIGnlz7_SBt-FxnvnKR1Gs="),
-            o("WALogger").LOG(
-              c ||
-                (c = babelHelpers.taggedTemplateLiteralLoose([
-                  "[reload] signOut",
-                ])),
-            ),
+          (o("WALogger").LOG(
+            c ||
+              (c = babelHelpers.taggedTemplateLiteralLoose([
+                "[reload] signOut",
+              ])),
+          ),
             location.reload());
         })
       );

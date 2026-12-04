@@ -4,9 +4,9 @@ __d(
     "WAWebAdaptiveLayoutGatingUtils",
     "WAWebDrawerManager",
     "WAWebModalManager",
-    "WAWebNewGroupFlowLoadable",
     "WAWebReachoutTimelockRestrictedModalLoadable",
     "WAWebReachoutTimelockUtils",
+    "WAWebRootNewGroupFlow.react",
     "react",
   ],
   function (t, n, r, o, a, i, l) {
@@ -26,17 +26,7 @@ __d(
           o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
             o("WAWebAdaptiveLayoutGatingUtils").shouldUseDrawerDescriptor()
               ? { descriptorType: "new_group", isSubFlow: !1 }
-              : s.jsx(o("WAWebNewGroupFlowLoadable").NewGroupFlowLoadable, {
-                  onEnd: o("WAWebDrawerManager").closeDrawerLeft,
-                  onCreateGroup: async function (t) {
-                    try {
-                      var e = await t;
-                      e != null &&
-                        o("WAWebDrawerManager").DrawerManager.closeDrawerLeft();
-                    } catch (e) {}
-                  },
-                  isSubFlow: !1,
-                }),
+              : s.jsx(r("WAWebRootNewGroupFlow.react"), { isSubFlow: !1 }),
           ),
           !0);
     }

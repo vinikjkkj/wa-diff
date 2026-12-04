@@ -22,6 +22,7 @@ __d(
     "WAWebMediaOpaqueData",
     "WAWebMediaProvenanceGates",
     "WAWebMediaProvenanceQpl",
+    "WAWebMediaProvenanceReadLogLoadable",
     "WAWebMediaProvenanceWriteGate",
     "WAWebMediaWorkerProxy",
     "WAWebMsgType",
@@ -67,7 +68,9 @@ __d(
         },
       },
       v = { provenance: null, systemProvenance: null },
-      S = (function (t) {
+      S = { kind: "no_source" },
+      R = { kind: "oversize" },
+      L = (function (t) {
         function n() {
           for (var e, n = arguments.length, a = new Array(n), i = 0; i < n; i++)
             a[i] = arguments[i];
@@ -555,227 +558,32 @@ __d(
           (a.sendToChat = function (t) {
             var e = t.chat,
               n = t.options;
-            if (!this.mediaPrep)
-              return Promise.reject(r("err")("MediaPrep not available"));
-            if (
-              this.state ===
-              o("WAWebAttachMediaConstants").ATTACH_MEDIA_STATE.ERROR
-            )
-              return Promise.reject(this.exception);
-            if (
-              this.state ===
-                o("WAWebAttachMediaConstants").ATTACH_MEDIA_STATE.PROCESSING &&
-              (o("WAWebAttachMediaGetters").getPreviewable(this) !== !0 ||
-                n.addEvenWhilePreparing !== !0)
-            )
-              return Promise.reject(r("err")("Media still processing"));
-            var a = this.$AttachMediaImpl$p_16(e, n);
-            return (
-              a != null &&
-                (n.provenanceDetectionPromise = a.isChannel
-                  ? this.$AttachMediaImpl$p_17(a.systemProvenance)
-                  : this.$AttachMediaImpl$p_18()),
-              (n.fileOrigin = this.fileOrigin),
-              this.$AttachMediaImpl$p_19({ chat: e, options: n })
-            );
+            return this.mediaPrep
+              ? this.state ===
+                o("WAWebAttachMediaConstants").ATTACH_MEDIA_STATE.ERROR
+                ? Promise.reject(this.exception)
+                : this.state ===
+                      o("WAWebAttachMediaConstants").ATTACH_MEDIA_STATE
+                        .PROCESSING &&
+                    (o("WAWebAttachMediaGetters").getPreviewable(this) !== !0 ||
+                      n.addEvenWhilePreparing !== !0)
+                  ? Promise.reject(r("err")("Media still processing"))
+                  : (this.startProvenanceDetection(e, n),
+                    (n.fileOrigin = this.fileOrigin),
+                    this.$AttachMediaImpl$p_16({ chat: e, options: n }))
+              : Promise.reject(r("err")("MediaPrep not available"));
           }),
-          (a.$AttachMediaImpl$p_16 = function (t, n) {
-            if (
-              this.type !== o("WAWebMsgType").MSG_TYPE.IMAGE &&
-              this.type !== o("WAWebMsgType").MSG_TYPE.VIDEO
-            )
-              return null;
-            var e = o(
-                "WAWebSystemProvenanceGating",
-              ).systemProvenanceDestination({
-                isNewsletter: o("WAWebChatGetters").getIsNewsletter(t),
-                isNewsletterStatus: n.isNewsletterStatus === !0,
-              }),
-              r = o("WAWebMediaProvenanceGates").mediaProvenanceMediaType({
-                isGif: this.isGif,
-                isImage: this.type === o("WAWebMsgType").MSG_TYPE.IMAGE,
-              });
-            return e === "private"
-              ? o("WAWebSystemProvenanceGating").isSystemProvenanceEnabledFor(
-                  e,
-                  r,
-                )
-                ? { isChannel: !1, systemProvenance: !0 }
-                : null
-              : o("WAWebNewsletterGatingUtils").isChannelSGISenderEnabled()
-                ? {
-                    isChannel: !0,
-                    systemProvenance: o(
-                      "WAWebSystemProvenanceGating",
-                    ).isSystemProvenanceEnabledFor(e, r),
-                  }
-                : null;
+          (a.startProvenanceDetection = function (t, n) {
+            E({
+              chat: t,
+              fileOrigin: this.fileOrigin,
+              isGif: this.isGif,
+              options: n,
+              source: this.provenanceSourceAttachment,
+              type: this.type,
+            });
           }),
-          (a.$AttachMediaImpl$p_18 = async function () {
-            if (this.provenanceSourceAttachment == null) return v;
-            try {
-              var e = await this.provenanceSourceAttachment,
-                t = e.file,
-                n =
-                  this.type === o("WAWebMsgType").MSG_TYPE.VIDEO
-                    ? o("WAWebFileUtils").FILETYPE.VIDEO
-                    : o("WAWebFileUtils").FILETYPE.IMAGE;
-              if (
-                t.size >
-                o("WAWebMediaGatingUtils").getUploadLimit(n, this.fileOrigin)
-              )
-                return v;
-              var r = await o(
-                  "WAWebMediaWorkerProxy",
-                ).detectAiProvenanceInWorker({
-                  allowlists: o(
-                    "WAWebSystemProvenanceGating",
-                  ).systemProvenanceAllowlistsJson(),
-                  hints: R(t),
-                  input: await o("WAWebFileUtils").blobToArrayBuffer(t),
-                  logProvenanceDetails: !1,
-                }),
-                a = r.systemProvenance;
-              return {
-                provenance: null,
-                systemProvenance: a != null ? a : null,
-              };
-            } catch (e) {
-              return v;
-            }
-          }),
-          (a.$AttachMediaImpl$p_17 = async function (t) {
-            if (this.provenanceSourceAttachment == null) return v;
-            var e = null,
-              n = !1,
-              r = function (r) {
-                if (!(e == null || n)) {
-                  n = !0;
-                  try {
-                    r(e);
-                  } catch (e) {
-                    o("WALogger").WARN(
-                      d ||
-                        (d = babelHelpers.taggedTemplateLiteralLoose([
-                          "[AttachMedia] ai provenance QPL end failed: ",
-                          "",
-                        ])),
-                      e,
-                    );
-                  }
-                }
-              };
-            try {
-              var a = await this.provenanceSourceAttachment,
-                i = a.file;
-              e = o("WAWebMediaProvenanceQpl").startProvenanceDetectionQpl(i);
-              var l =
-                this.type === o("WAWebMsgType").MSG_TYPE.VIDEO
-                  ? o("WAWebFileUtils").FILETYPE.VIDEO
-                  : o("WAWebFileUtils").FILETYPE.IMAGE;
-              if (
-                i.size >
-                o("WAWebMediaGatingUtils").getUploadLimit(l, this.fileOrigin)
-              )
-                return (
-                  o("WALogger").LOG(
-                    m ||
-                      (m = babelHelpers.taggedTemplateLiteralLoose([
-                        "[AttachMedia] skipping ai provenance detection: media over upload limit",
-                      ])),
-                  ),
-                  r(function (e) {
-                    return e.endCancel(void 0, {
-                      string: { cancel_reason: "oversize" },
-                    });
-                  }),
-                  v
-                );
-              var s = await o(
-                  "WAWebMediaWorkerProxy",
-                ).detectAiProvenanceInWorker({
-                  allowlists: t
-                    ? o(
-                        "WAWebSystemProvenanceGating",
-                      ).systemProvenanceAllowlistsJson()
-                    : null,
-                  hints: R(i),
-                  input: await o("WAWebFileUtils").blobToArrayBuffer(i),
-                  logProvenanceDetails: !0,
-                  eventFlow: {
-                    addAnnotations: function (n) {
-                      var t;
-                      return (t = e) == null ? void 0 : t.addAnnotations(n);
-                    },
-                    addPoint: function (n, r) {
-                      var t;
-                      return (t = e) == null ? void 0 : t.addPoint(n, r);
-                    },
-                    flowDetails: e.flowDetails,
-                  },
-                }),
-                u = s.engineErrorCode,
-                c = s.provenance,
-                _ = s.systemProvenance;
-              if (u != null)
-                return (
-                  r(function (e) {
-                    return e.endFailWithError(
-                      "provenance_engine_error",
-                      "engine_error",
-                      babelHelpers.extends(
-                        { int: { engine_error_code: u } },
-                        t ? C : null,
-                      ),
-                    );
-                  }),
-                  v
-                );
-              var f = function (n) {
-                return t ? L(n, c, _) : { string: babelHelpers.extends({}, n) };
-              };
-              return (
-                c != null
-                  ? r(function (e) {
-                      return e.endSuccess(
-                        f({
-                          detection_result: "ai",
-                          detection_source: c.c2pa != null ? "c2pa" : "iptc",
-                        }),
-                      );
-                    })
-                  : r(function (e) {
-                      return e.endSuccess(f({ detection_result: "none" }));
-                    }),
-                { provenance: c, systemProvenance: t && _ != null ? _ : null }
-              );
-            } catch (e) {
-              return (
-                o("WALogger").WARN(
-                  p ||
-                    (p = babelHelpers.taggedTemplateLiteralLoose([
-                      "[AttachMedia] ai provenance detection failed: ",
-                      "",
-                    ])),
-                  e,
-                ),
-                r(function (e) {
-                  return t
-                    ? e.endFailWithError(
-                        "provenance_detection_error",
-                        "exception",
-                        b,
-                      )
-                    : e.endFailWithError(
-                        "provenance_detection_error",
-                        "exception",
-                      );
-                }),
-                v
-              );
-            }
-          }),
-          (a.$AttachMediaImpl$p_19 = function (t) {
+          (a.$AttachMediaImpl$p_16 = function (t) {
             var e = t.chat,
               n = t.options;
             if (
@@ -784,8 +592,8 @@ __d(
             )
               return (
                 o("WALogger").LOG(
-                  _ ||
-                    (_ = babelHelpers.taggedTemplateLiteralLoose([
+                  d ||
+                    (d = babelHelpers.taggedTemplateLiteralLoose([
                       "AttachMedia:sendToChat: before sendToChat",
                     ])),
                 ),
@@ -885,11 +693,300 @@ __d(
           n
         );
       })(o("WAWebBaseModel").BaseModel);
-    S.Proxy = "attachMedia";
-    function R(e) {
+    L.Proxy = "attachMedia";
+    function E(e) {
+      var t = e.chat,
+        n = e.fileOrigin,
+        r = e.isGif,
+        o = e.options,
+        a = e.source,
+        i = e.type,
+        l = k(t, o, i, r);
+      l != null &&
+        (o.provenanceDetectionPromise = l.isChannel
+          ? x({
+              fileOrigin: n,
+              isGif: r,
+              source: a,
+              systemProvenanceOn: l.systemProvenance,
+              type: i,
+            })
+          : I({ fileOrigin: n, isGif: r, source: a, type: i }));
+    }
+    function k(e, t, n, r) {
+      if (
+        n !== o("WAWebMsgType").MSG_TYPE.IMAGE &&
+        n !== o("WAWebMsgType").MSG_TYPE.VIDEO
+      )
+        return null;
+      var a = o("WAWebSystemProvenanceGating").systemProvenanceDestination({
+          isNewsletter: o("WAWebChatGetters").getIsNewsletter(e),
+          isNewsletterStatus: t.isNewsletterStatus === !0,
+        }),
+        i = o("WAWebMediaProvenanceGates").mediaProvenanceMediaType({
+          isGif: r,
+          isImage: n === o("WAWebMsgType").MSG_TYPE.IMAGE,
+        });
+      return a === "private"
+        ? o("WAWebSystemProvenanceGating").isSystemProvenanceEnabledFor(a, i)
+          ? { isChannel: !1, systemProvenance: !0 }
+          : null
+        : o("WAWebNewsletterGatingUtils").isChannelSGISenderEnabled()
+          ? {
+              isChannel: !0,
+              systemProvenance: o(
+                "WAWebSystemProvenanceGating",
+              ).isSystemProvenanceEnabledFor(a, i),
+            }
+          : null;
+    }
+    async function I(e) {
+      var t = e.fileOrigin,
+        n = e.isGif,
+        r = e.source,
+        a = e.type;
+      try {
+        var i,
+          l = await T({
+            allowlists: function () {
+              return o(
+                "WAWebSystemProvenanceGating",
+              ).systemProvenanceAllowlistsJson();
+            },
+            fileOrigin: t,
+            isChannel: !1,
+            isGif: n,
+            logProvenanceDetails: !1,
+            source: r,
+            type: a,
+          });
+        return l.kind === "read"
+          ? {
+              provenance: null,
+              systemProvenance: (i = l.systemProvenance) != null ? i : null,
+            }
+          : v;
+      } catch (e) {
+        return v;
+      }
+    }
+    async function T(e) {
+      var t = e.allowlists,
+        n = e.eventFlowFor,
+        r = e.fileOrigin,
+        a = e.isChannel,
+        i = e.isEligible,
+        l = e.isGif,
+        s = e.logProvenanceDetails,
+        u = e.source,
+        c = e.type,
+        d = o("WAWebMediaProvenanceGates").mediaProvenanceMediaType({
+          isGif: l,
+          isImage: c === o("WAWebMsgType").MSG_TYPE.IMAGE,
+        }),
+        m = null,
+        p;
+      try {
+        p = {
+          ok: !0,
+          read: await D({
+            allowlists: t,
+            eventFlowFor: n,
+            fileOrigin: r,
+            logProvenanceDetails: s,
+            onReadStart: function () {
+              m = self.performance.now();
+            },
+            source: u,
+            type: c,
+          }),
+        };
+      } catch (e) {
+        p = { ok: !1, error: e };
+      }
+      var _ = self.performance.now();
+      if (
+        (o("WAWebMediaProvenanceReadLogLoadable").logMediaProvenanceRead({
+          endedAt: _,
+          isChannel: a,
+          isEligible: i,
+          mediaType: d,
+          result: p,
+          startedAt: m != null ? m : _,
+        }),
+        !p.ok)
+      )
+        throw p.error;
+      return p.read;
+    }
+    async function D(e) {
+      var t = e.allowlists,
+        n = e.eventFlowFor,
+        r = e.fileOrigin,
+        a = e.logProvenanceDetails,
+        i = e.onReadStart,
+        l = e.source,
+        s = e.type;
+      if (l == null) return S;
+      var u = await l,
+        c = u.file,
+        d = n == null ? void 0 : n(c),
+        m =
+          s === o("WAWebMsgType").MSG_TYPE.VIDEO
+            ? o("WAWebFileUtils").FILETYPE.VIDEO
+            : o("WAWebFileUtils").FILETYPE.IMAGE;
+      if (c.size > o("WAWebMediaGatingUtils").getUploadLimit(m, r)) return R;
+      i();
+      var p = await o("WAWebMediaWorkerProxy").detectAiProvenanceInWorker({
+          allowlists: t(),
+          eventFlow: d,
+          hints: $(c),
+          input: await o("WAWebFileUtils").blobToArrayBuffer(c),
+          logProvenanceDetails: a,
+        }),
+        _ = p.engineErrorCode,
+        f = p.provenance,
+        g = p.systemProvenance;
+      return {
+        kind: "read",
+        engineErrorCode: _,
+        provenance: f,
+        systemProvenance: g,
+      };
+    }
+    async function x(e) {
+      var t = e.fileOrigin,
+        n = e.isGif,
+        r = e.source,
+        a = e.systemProvenanceOn,
+        i = e.type,
+        l = null,
+        s = !1,
+        u = function (t) {
+          if (!(l == null || s)) {
+            s = !0;
+            try {
+              t(l);
+            } catch (e) {
+              o("WALogger").WARN(
+                m ||
+                  (m = babelHelpers.taggedTemplateLiteralLoose([
+                    "[AttachMedia] ai provenance QPL end failed: ",
+                    "",
+                  ])),
+                e,
+              );
+            }
+          }
+        };
+      try {
+        var c = await T({
+          allowlists: function () {
+            return a
+              ? o(
+                  "WAWebSystemProvenanceGating",
+                ).systemProvenanceAllowlistsJson()
+              : null;
+          },
+          eventFlowFor: function (t) {
+            var e = o("WAWebMediaProvenanceQpl").startProvenanceDetectionQpl(t);
+            return (
+              (l = e),
+              {
+                addAnnotations: function (n) {
+                  return e.addAnnotations(n);
+                },
+                addPoint: function (n, r) {
+                  return e.addPoint(n, r);
+                },
+                flowDetails: e.flowDetails,
+              }
+            );
+          },
+          fileOrigin: t,
+          isChannel: !0,
+          isEligible: function () {
+            return a;
+          },
+          isGif: n,
+          logProvenanceDetails: !0,
+          source: r,
+          type: i,
+        });
+        if (c.kind === "no_source") return v;
+        if (c.kind === "oversize")
+          return (
+            o("WALogger").LOG(
+              p ||
+                (p = babelHelpers.taggedTemplateLiteralLoose([
+                  "[AttachMedia] skipping ai provenance detection: media over upload limit",
+                ])),
+            ),
+            u(function (e) {
+              return e.endCancel(void 0, {
+                string: { cancel_reason: "oversize" },
+              });
+            }),
+            v
+          );
+        var d = c.engineErrorCode,
+          f = c.provenance,
+          g = c.systemProvenance;
+        if (d != null)
+          return (
+            u(function (e) {
+              return e.endFailWithError(
+                "provenance_engine_error",
+                "engine_error",
+                babelHelpers.extends(
+                  { int: { engine_error_code: d } },
+                  a ? C : null,
+                ),
+              );
+            }),
+            v
+          );
+        var h = function (t) {
+          return a ? P(t, f, g) : { string: babelHelpers.extends({}, t) };
+        };
+        return (
+          f != null
+            ? u(function (e) {
+                return e.endSuccess(
+                  h({
+                    detection_result: "ai",
+                    detection_source: f.c2pa != null ? "c2pa" : "iptc",
+                  }),
+                );
+              })
+            : u(function (e) {
+                return e.endSuccess(h({ detection_result: "none" }));
+              }),
+          { provenance: f, systemProvenance: a && g != null ? g : null }
+        );
+      } catch (e) {
+        return (
+          o("WALogger").WARN(
+            _ ||
+              (_ = babelHelpers.taggedTemplateLiteralLoose([
+                "[AttachMedia] ai provenance detection failed: ",
+                "",
+              ])),
+            e,
+          ),
+          u(function (e) {
+            return a
+              ? e.endFailWithError("provenance_detection_error", "exception", b)
+              : e.endFailWithError("provenance_detection_error", "exception");
+          }),
+          v
+        );
+      }
+    }
+    function $(e) {
       return e.type === "" ? [] : [e.type];
     }
-    function L(e, t, n) {
+    function P(e, t, n) {
       return {
         bool: {
           system_provenance_matches_legacy: o(
@@ -904,11 +1001,12 @@ __d(
         }),
       };
     }
-    var E = o("WAWebBaseModel").defineModel(S);
+    var N = o("WAWebBaseModel").defineModel(L);
     ((l.MediaEditorAction = f),
       (l.MediaQuality = g),
       (l.nextAttachMediaId = y),
-      (l.AttachMedia = E));
+      (l.startAiProvenanceDetection = E),
+      (l.AttachMedia = N));
   },
   98,
 );

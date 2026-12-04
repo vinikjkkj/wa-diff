@@ -4043,6 +4043,13 @@ __d(
                                                           name: "seed_image_uri",
                                                           storageKey: null,
                                                         },
+                                                        {
+                                                          alias: null,
+                                                          args: null,
+                                                          kind: "ScalarField",
+                                                          name: "notes_json",
+                                                          storageKey: null,
+                                                        },
                                                       ],
                                                       type: "XFBMAIBAOptionalityObject",
                                                       abstractKey: null,
@@ -5503,7 +5510,7 @@ __d(
           ],
         },
         params: {
-          id: "30484118217843521",
+          id: "29335629306092523",
           metadata: {},
           name: "MAIBAMessageListQuery",
           operationKind: "query",

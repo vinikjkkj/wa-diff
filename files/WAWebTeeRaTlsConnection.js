@@ -458,8 +458,7 @@ __d(
       };
     }
     function A(e, t) {
-      (r("vulture")("lAKI6I9fOekiflFxcl_RODfsN0Q="),
-        e != null && e.readyState !== WebSocket.CLOSED && e.close());
+      e != null && e.readyState !== WebSocket.CLOSED && e.close();
     }
     function F(e) {
       return (

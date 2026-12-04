@@ -8,6 +8,7 @@ __d(
     "WAWebBackendRuntime",
     "WAWebContactsAndGroupsContactName",
     "WAWebContactsAndGroupsGroupInteractions",
+    "WAWebContactsAndGroupsOneByOne",
     "WAWebContactsAndGroupsSelectionActions",
     "WAWebGroupModifyParticipantsJob",
     "WAWebGroupMutationParticipantUtils",
@@ -28,47 +29,62 @@ __d(
       m = 429,
       p = "200",
       _ = "403",
-      f = "409";
-    async function g(e, t, n) {
-      if (o("WAWebReachoutTimelockUtils").isUserReachoutTimelocked()) {
-        o("WAWebModalManager").ModalManager.open(
-          c.jsx(
-            o("WAWebReachoutTimelockRestrictedModalLoadable")
-              .ReachoutTimelockRestrictedModalLoadable,
-            {},
+      f = "409",
+      g = 0;
+    async function h(e, t, n) {
+      var r;
+      if (o("WAWebReachoutTimelockUtils").isUserReachoutTimelocked())
+        return (
+          o("WAWebModalManager").ModalManager.open(
+            c.jsx(
+              o("WAWebReachoutTimelockRestrictedModalLoadable")
+                .ReachoutTimelockRestrictedModalLoadable,
+              {},
+            ),
           ),
+          { errorCode: g, failedCount: e.length }
         );
-        return;
-      }
       n();
-      var r = await h(e, t);
+      var a = await y(e, t);
       o("WAWebToastManager").ToastManager.open(
         c.jsx(o("WAWebToast.react").Toast, {
           action:
-            r.inviteResults.length > 0
+            a.inviteResults.length > 0
               ? {
                   actionText: s._(/*BTDS*/ ""),
                   onAction: function () {
-                    return C(r.inviteResults, 0);
+                    return b(a.inviteResults, 0);
                   },
                 }
               : null,
-          msg: v(r, t),
+          msg: S(a, t),
         }),
       );
+      var i = a.failedGroupCount + a.unavailableGroupCount;
+      return {
+        errorCode: a.isRateLimited
+          ? m
+          : (r = a.errorCode) != null
+            ? r
+            : i > 0
+              ? g
+              : null,
+        failedCount: i,
+      };
     }
-    async function h(t, n) {
+    async function y(t, n) {
       var a = !1,
-        i = [];
+        i = null,
+        l = [];
       await o("WAConcurrentIterate").concurrentIterate(
         t.length,
-        async function (l) {
-          var s = t[l];
+        async function (s) {
+          var u = t[s];
           try {
-            i.push(
+            l.push(
               a
-                ? { addedPeople: [], chat: s, failed: !0, needsInvite: [] }
-                : await y(s, n),
+                ? { addedPeople: [], chat: u, failed: !0, needsInvite: [] }
+                : await C(u, n),
             );
           } catch (t) {
             (a ||
@@ -81,6 +97,8 @@ __d(
                     .GroupAddParticipantCountRateLimitServerError ||
                 (t instanceof o("WAWebBackendErrors").ServerStatusCodeError &&
                   t.status === m)),
+              i != null ||
+                (i = o("WAWebContactsAndGroupsOneByOne").getBulkErrorCode(t)),
               o("WALogger")
                 .WARN(
                   e ||
@@ -89,9 +107,9 @@ __d(
                     ])),
                 )
                 .catching(r("getErrorSafe")(t)),
-              i.push({
+              l.push({
                 addedPeople: [],
-                chat: s,
+                chat: u,
                 failed: !0,
                 needsInvite: [],
               }));
@@ -99,24 +117,26 @@ __d(
         },
         d,
       );
-      var l = i.filter(function (e) {
+      var s = l.filter(function (e) {
         return e.needsInvite.length > 0;
       });
       return {
-        addedGroupCount: i.filter(function (e) {
+        addedGroupCount: l.filter(function (e) {
           return e.addedPeople.length > 0;
         }).length,
         addedPeopleCount: new Set(
-          i.flatMap(function (e) {
+          l.flatMap(function (e) {
             return e.addedPeople;
           }),
         ).size,
-        failedGroupCount: i.filter(function (e) {
+        errorCode: i,
+        failedGroupCount: l.filter(function (e) {
           return e.failed;
         }).length,
-        inviteResults: l,
+        inviteResults: s,
+        isRateLimited: a,
         privacyPeopleCount: new Set(
-          l.flatMap(function (e) {
+          s.flatMap(function (e) {
             return e.needsInvite.map(function (e) {
               var t,
                 n = e.userWid;
@@ -129,12 +149,12 @@ __d(
           }),
         ).size,
         totalGroupCount: t.length,
-        unavailableGroupCount: i.filter(function (e) {
+        unavailableGroupCount: l.filter(function (e) {
           return e.unavailable === !0;
         }).length,
       };
     }
-    async function y(e, t) {
+    async function C(e, t) {
       var n,
         r = o("WAWebContactsAndGroupsSelectionActions").getContactsToAdd(e, t);
       if (r.length === 0)
@@ -195,21 +215,21 @@ __d(
         needsInvite: u,
       };
     }
-    function C(e, t) {
+    function b(e, t) {
       var n,
         r = e[t];
       if (r != null) {
         var o = (n = r.chat.groupMetadata) == null ? void 0 : n.participants;
         if (o == null) {
-          C(e, t + 1);
+          b(e, t + 1);
           return;
         }
         o.sendForNeededAddRequest([].concat(r.needsInvite), function () {
-          return C(e, t + 1);
+          return b(e, t + 1);
         });
       }
     }
-    function b(e) {
+    function v(e) {
       var t = e.addedGroupCount,
         n = e.failedGroupCount,
         r = e.totalGroupCount,
@@ -231,16 +251,16 @@ __d(
               ])
             : null;
     }
-    function v(e, t) {
+    function S(e, t) {
       var n = e.failedGroupCount + e.unavailableGroupCount;
       if (n > 0 && e.inviteResults.length > 0)
         return s._(/*BTDS*/ "", [
           s._param("addedCount", e.addedGroupCount),
           s._param("totalCount", e.totalGroupCount),
         ]);
-      var r = b(e);
+      var r = v(e);
       if (r != null) return r;
-      if (e.inviteResults.length > 0) return S(e, t);
+      if (e.inviteResults.length > 0) return R(e, t);
       var a = t[0];
       return t.length === 1 && a != null
         ? s._(/*BTDS*/ "", [
@@ -257,7 +277,7 @@ __d(
             s._plural(e.addedGroupCount, "groupCount"),
           ]);
     }
-    function S(e, t) {
+    function R(e, t) {
       var n = t[0];
       return t.length === 1 && n != null
         ? s._(/*BTDS*/ "", [
@@ -275,7 +295,7 @@ __d(
             s._plural(e.privacyPeopleCount, "peopleCount"),
           ]);
     }
-    l.addContactsToGroupsFromContactsAndGroups = g;
+    l.addContactsToGroupsFromContactsAndGroups = h;
   },
   226,
 );

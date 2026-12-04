@@ -6,10 +6,12 @@ __d(
     "WAWebHandleHatchMetadataSync",
     "WAWebHatchBookingCardsBackendGating",
     "WAWebHatchDecodeError",
+    "WAWebHatchGating",
     "WAWebHatchMetadataExchangeManager",
     "WAWebHatchMetadataOperationDecoder",
     "WAWebHatchMetadataSyncValidationError",
     "WAWebMsgType",
+    "WAWebPrimaryFeatures",
     "WAWebWamEnumE2eFailureReason",
     "err",
   ],
@@ -136,6 +138,7 @@ __d(
           t,
           o("WAWebHatchBookingCardsBackendGating")
             .isHatchBookingCardsEnabledOnBackend,
+          p,
         );
       } catch (e) {
         o("WALogger")
@@ -148,6 +151,12 @@ __d(
           .catching(e instanceof Error ? e : r("err")(String(e)))
           .sendLogs("hatch-metadata-apply-error");
       }
+    }
+    function p(e) {
+      return o("WAWebHatchGating").isHatchCardEnabledForPrimaryFeature(
+        e,
+        o("WAWebPrimaryFeatures").primaryFeatureEnabled,
+      );
     }
     l.default = c;
   },

@@ -5,15 +5,16 @@ __d(
     "WALogger",
     "WAWebBotUtils",
     "WAWebMetaAiThreadChat",
-    "WAWebUserPrefsMeUser",
     "WAWebWamEnumChatActionEntryPoint",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
-      s,
-      u = r("JSResourceForInteraction")("WAWebMetaAiChatActionEvents").__setRef(
+      s = r("JSResourceForInteraction")("WAWebMetaAiChatActionEvents").__setRef(
         "WAWebMetaAiChatActionLogger",
-      );
+      ),
+      u = r("JSResourceForInteraction")(
+        "WAWebMetaAiConversationThreadId",
+      ).__setRef("WAWebMetaAiChatActionLogger");
     function c(e) {
       return e.isUser()
         ? o("WAWebBotUtils").isMetaAiBot(e)
@@ -24,31 +25,29 @@ __d(
         : null;
     }
     function d(e, t, n) {
-      var r;
-      if (n == null) return null;
-      var a = c(e),
-        i =
-          (r = o("WAWebUserPrefsMeUser").getMaybeMeLidUser()) == null
-            ? void 0
-            : r.toString();
-      if (a == null || i == null) return null;
-      var l = m(n),
-        s = p();
-      return {
-        commit: function () {
-          return s.then(function (n) {
-            return n == null
+      if (n != null) {
+        var r = c(e);
+        r != null &&
+          _().then(function (o) {
+            return o == null
               ? void 0
-              : n.commitMetaAiChatListAction(
-                  { chatWid: e, chatType: a, originLid: i },
+              : o.commitMetaAiChatListAction(
+                  { chatWid: e, chatType: r },
                   t,
-                  l,
+                  p(n),
                 );
           });
-        },
-      };
+      }
     }
-    function m(e) {
+    async function m(e, t, n) {
+      try {
+        var r = await u.load();
+        return await r.getMetaAiConversationThreadId(e, t);
+      } catch (e) {
+        return (n(), null);
+      }
+    }
+    function p(e) {
       var t = e.chatActionEntryPoint,
         n = e.chatListIndex;
       return {
@@ -61,8 +60,8 @@ __d(
             : n,
       };
     }
-    function p() {
-      return u.load().catch(function () {
+    function _() {
+      return s.load().catch(function () {
         return (
           o("WALogger")
             .WARN(
@@ -76,45 +75,29 @@ __d(
         );
       });
     }
-    function _(e) {
-      var t,
+    function f(e) {
+      var t = c(e),
         n =
-          (t = o("WAWebUserPrefsMeUser").getMaybeMeLidUser()) == null
-            ? void 0
-            : t.toString(),
-        r = c(e),
-        a =
-          r == null
+          t == null
             ? Promise.resolve({})
-            : p().then(function (t) {
-                var n;
-                return (n =
-                  t == null ? void 0 : t.readMetaAiChatActionFields(e, r)) !=
+            : _().then(function (n) {
+                var r;
+                return (r =
+                  n == null ? void 0 : n.readMetaAiChatActionFields(e, t)) !=
                   null
-                  ? n
+                  ? r
                   : {};
               });
       return {
-        resolve: async function () {
-          var e,
-            t = await a;
-          return ((e = o("WAWebUserPrefsMeUser").getMaybeMeLidUser()) == null
-            ? void 0
-            : e.toString()) !== n
-            ? (o("WALogger").LOG(
-                s ||
-                  (s = babelHelpers.taggedTemplateLiteralLoose([
-                    "[meta-ai-chat-action] account-changed",
-                  ])),
-              ),
-              null)
-            : t;
+        resolve: function () {
+          return n;
         },
       };
     }
     ((l.resolveMetaAiChatActionChatType = c),
-      (l.startMetaAiChatListAction = d),
-      (l.captureMetaAiChatActionFields = _));
+      (l.logMetaAiChatListAction = d),
+      (l.loadMetaAiConversationThreadId = m),
+      (l.captureMetaAiChatActionFields = f));
   },
   98,
 );

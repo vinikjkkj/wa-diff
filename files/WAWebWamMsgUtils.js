@@ -112,6 +112,8 @@ __d(
           return o("WAWebWamEnumMediaType").MEDIA_TYPE.EVENT_CREATE;
         case "event_response":
           return o("WAWebWamEnumMediaType").MEDIA_TYPE.EVENT_RESPOND;
+        case "sharable_event_invite":
+          return o("WAWebWamEnumMediaType").MEDIA_TYPE.EVENT_INVITE;
         case "album":
           return o("WAWebWamEnumMediaType").MEDIA_TYPE.MEDIA_ALBUM;
         case "sticker-pack":

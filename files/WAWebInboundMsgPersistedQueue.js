@@ -3,6 +3,7 @@ __d(
   [
     "QPLFlow",
     "WALogger",
+    "WAWebCommsConnection",
     "WAWebInboundMsgDrain",
     "WAWebInboundMsgMessageWriter",
     "WAWebInboundMsgQueueODS",
@@ -14,6 +15,7 @@ __d(
     "WAWebPersistedQueueQpl",
     "WAWebSendOfflineDeliveryReceiptJob",
     "WAWebSignalStateOneQueueFlushable",
+    "WAWebStorageErrorHandlingUtils",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
@@ -21,36 +23,37 @@ __d(
       s,
       u,
       c,
-      d,
-      m = 3,
-      p = [],
-      _ = 0,
-      f = [],
-      g = Promise.resolve(),
+      d = 3,
+      m = [],
+      p = 0,
+      _ = [],
+      f = Promise.resolve(),
+      g = 0,
       h = 0,
-      y = !1,
-      C = {
+      y = null,
+      C = !1,
+      b = {
         flush: async function () {
           (o(
             "WAWebInboundMsgMessageWriter",
           ).inboundMsgMessageWriter.createSnapshot(),
-            !y &&
-              (await D(),
-              v() &&
+            !C &&
+              (await x(),
+              S() &&
                 o("WAWebInboundMsgQueueODS").logInboundMsgSignalStateHeld()));
         },
       };
-    function b(e) {
+    function v(e) {
       var t = e.entity,
         n = e.prepared,
         r = e.receipt,
         a = e.stanzaId;
-      if (y) {
+      if (C) {
         (o("WAWebInboundMsgQueueODS").logInboundMsgStoppedRowsDropped(1),
           o("WAWebMessageReceiveFlow").endMessageReceiveWithTakeover([a]));
         return;
       }
-      p.push({
+      m.push({
         entity: babelHelpers.extends({}, t, {
           queueId: o("WAWebPersistedQueueIds").nextPersistedQueueId(),
         }),
@@ -62,32 +65,32 @@ __d(
         stanzaId: a,
       });
     }
-    function v() {
-      return y || p.length > 0 || _ > 0;
-    }
     function S() {
-      ((y = !0),
-        o("WAWebInboundMsgQueueODS").logInboundMsgQueueStopped(p.length),
+      return C || m.length > 0 || p > 0;
+    }
+    function R() {
+      ((C = !0),
+        o("WAWebInboundMsgQueueODS").logInboundMsgQueueStopped(m.length),
         o("WAWebMessageReceiveFlow").endMessageReceiveWithTakeover(
-          [].concat(p, f).map(function (e) {
+          [].concat(m, _).map(function (e) {
             var t = e.stanzaId;
             return t;
           }),
         ),
-        (f = []),
-        (p = []));
-    }
-    async function R() {
-      (await D(), await o("WAWebInboundMsgDrain").waitForInboundMsgDrainIdle());
+        (_ = []),
+        (m = []));
     }
     async function L() {
-      var t = f.filter(function (e) {
+      (await x(), await o("WAWebInboundMsgDrain").waitForInboundMsgDrainIdle());
+    }
+    async function E() {
+      var t = _.filter(function (e) {
         var t = e.signalStateWrite;
         return o("WAWebSignalStateOneQueueFlushable").isSignalStateWriteDurable(
           t,
         );
       });
-      f = f.filter(function (e) {
+      _ = _.filter(function (e) {
         var t = e.signalStateWrite;
         return !o(
           "WAWebSignalStateOneQueueFlushable",
@@ -100,7 +103,7 @@ __d(
           var t = e.duplicateMsgReceiptInfo;
           return t == null;
         });
-      E(
+      k(
         n.filter(function (e) {
           var t = e.duplicateMsgReceiptInfo;
           return t != null;
@@ -119,7 +122,7 @@ __d(
             "send" in r
           ) {
             var o = r.send;
-            k(o, n);
+            I(o, n);
             break e;
           }
           if (
@@ -146,7 +149,7 @@ __d(
           );
         }
       }),
-        a.length > 0 && i.push({ receiptCount: a.length, sent: T(a) }));
+        a.length > 0 && i.push({ receiptCount: a.length, sent: D(a) }));
       var l = await Promise.allSettled(
         i.map(function (e) {
           var t = e.sent;
@@ -169,7 +172,7 @@ __d(
             .tags("messaging"));
       });
     }
-    function E(e) {
+    function k(e) {
       if (e.length !== 0) {
         o("WAWebInboundMsgQueueODS").logInboundMsgDuplicatesDeferred(e.length);
         var t = e
@@ -178,9 +181,9 @@ __d(
             return t == null ? void 0 : t.externalId;
           })
           .filter(Boolean);
-        I(t)
+        T(t)
           .then(function () {
-            return T(e);
+            return D(e);
           })
           .then(function (e) {
             e.length > 0 &&
@@ -204,8 +207,8 @@ __d(
           });
       }
     }
-    function k(e, t) {
-      I([t])
+    function I(e, t) {
+      T([t])
         .then(e)
         .catch(function (e) {
           (o("WAWebInboundMsgQueueODS").logInboundMsgReceiptFailed(1),
@@ -220,9 +223,9 @@ __d(
               .tags("messaging"));
         });
     }
-    async function I(e) {
+    async function T(e) {
       var t = globalThis.performance.now();
-      await R();
+      await L();
       var n = globalThis.performance.now() - t;
       e.forEach(function (e) {
         return o("WAWebMessageReceiveFlow").addMessageReceiveInboundDrainWait(
@@ -231,7 +234,7 @@ __d(
         );
       });
     }
-    async function T(e) {
+    async function D(e) {
       var t = e
           .map(function (e) {
             var t, n, r;
@@ -262,15 +265,16 @@ __d(
         n
       );
     }
-    function D() {
-      var e = g.then(x);
-      return ((g = e.then(r("WAWebNoop"), r("WAWebNoop"))), e);
+    function x() {
+      var e = f.then($);
+      return ((f = e.then(r("WAWebNoop"), r("WAWebNoop"))), e);
     }
-    async function x() {
-      if (y || p.length === 0) return !1;
-      var e = p;
-      p = [];
-      var t = o("QPLFlow").startQPLFlow(
+    async function $() {
+      if (C || m.length === 0 || N()) return !1;
+      var e = m;
+      m = [];
+      var t = o("WAWebCommsConnection").getCommsConnection(),
+        n = o("QPLFlow").startQPLFlow(
           o("WAWebPersistedQueueQpl").PERSISTED_QUEUE_EVENT,
           {
             annotations: {
@@ -280,21 +284,21 @@ __d(
             timeoutInMs: o("WAWebPersistedQueueQpl").PERSISTED_QUEUE_TIMEOUT_MS,
           },
         ),
-        n = e.map(function (e) {
+        r = e.map(function (e) {
           var t = e.stanzaId;
           return t;
         });
       (o("WAWebMessageReceiveFlow").markMessageReceiveCheckpoint(
-        n,
+        r,
         "inbound_commit_start",
       ),
-        _++);
+        p++);
       try {
-        await o("QPLFlow").endWith(t, function () {
+        await o("QPLFlow").endWith(n, function () {
           return (
             o("WAWebInboundMsgQueuePref").markInboundMsgQueueMayHaveRows(),
             o("WAWebInboundMsgQueueStore").putNewInboundMsgs(
-              t,
+              n,
               e.map(function (e) {
                 var t = e.entity;
                 return t;
@@ -302,56 +306,33 @@ __d(
             )
           );
         });
-      } catch (t) {
-        return y
+      } catch (n) {
+        return C
           ? (o("WAWebInboundMsgQueueODS").logInboundMsgStoppedRowsDropped(
               e.length,
             ),
-            o("WAWebMessageReceiveFlow").endMessageReceiveWithTakeover(n),
+            o("WAWebMessageReceiveFlow").endMessageReceiveWithTakeover(r),
             !1)
-          : (o("WAWebInboundMsgQueueODS").logInboundMsgCommitFailed(),
-            (p = [].concat(e, p)),
-            o("WALogger")
-              .ERROR(
-                c ||
-                  (c = babelHelpers.taggedTemplateLiteralLoose([
-                    "[inbound-msg-queue] commit failed, keeping ",
-                    " rows for the next flush",
-                  ])),
-                e.length,
-              )
-              .catching(r("getErrorSafe")(t))
-              .tags("messaging")
-              .sendLogs("inbound-msg-commit-failed", { sampling: 0.01 }),
-            ++h === m &&
-              (o("WAWebInboundMsgQueueODS").logInboundMsgCommitsKeepFailing(),
-              o("WALogger")
-                .ERROR(
-                  d ||
-                    (d = babelHelpers.taggedTemplateLiteralLoose([
-                      "[inbound-msg-queue] commits keep failing, holding the rows and the signal state",
-                    ])),
-                )
-                .tags("messaging")
-                .sendLogs("inbound-msg-commits-keep-failing")),
-            !1);
+          : (P(e, n, t), !1);
       } finally {
-        (_--,
+        (p--,
           o("WAWebMessageReceiveFlow").markMessageReceiveCheckpoint(
-            n,
+            r,
             "inbound_commit_end",
           ));
       }
       if (
-        ((h = 0),
+        ((g = 0),
+        (h = 0),
+        (y = null),
         o("WAWebInboundMsgQueueODS").logInboundMsgsCommitted(e.length),
-        y)
+        C)
       )
-        o("WAWebMessageReceiveFlow").endMessageReceiveWithTakeover(n);
+        o("WAWebMessageReceiveFlow").endMessageReceiveWithTakeover(r);
       else {
         var a;
-        (o("WAWebMessageReceiveFlow").handOffMessageReceiveWrites(n),
-          (a = f).push.apply(
+        (o("WAWebMessageReceiveFlow").handOffMessageReceiveWrites(r),
+          (a = _).push.apply(
             a,
             e.map(function (e) {
               var t = e.receipt,
@@ -378,12 +359,43 @@ __d(
         !0
       );
     }
-    ((l.inboundMsgPersistedQueueFlushable = C),
-      (l.queueInboundMsgRow = b),
-      (l.hasUnwrittenInboundMsgs = v),
-      (l.stopInboundMsgCommits = S),
-      (l.waitForEarlierInboundMsgs = R),
-      (l.sendCommittedInboundMsgReceipts = L));
+    function P(e, t, n) {
+      (o("WAWebInboundMsgQueueODS").logInboundMsgCommitFailed(),
+        (m = [].concat(e, m)),
+        g === 0 &&
+          o("WALogger")
+            .ERROR(
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
+                  "[inbound-msg-queue] commit failed, keeping ",
+                  " rows",
+                ])),
+              e.length,
+            )
+            .catching(r("getErrorSafe")(t))
+            .tags("messaging")
+            .sendLogs("inbound-msg-commit-failed"),
+        ++g === d &&
+          o("WAWebInboundMsgQueueODS").logInboundMsgCommitsKeepFailing(),
+        (h = o("WAWebStorageErrorHandlingUtils").isQuotaExceededError(
+          r("getErrorSafe")(t),
+        )
+          ? h + 1
+          : 0),
+        h >= d && (y = n));
+    }
+    function N() {
+      return o("WAWebCommsConnection").isSameCommsConnection(
+        y,
+        o("WAWebCommsConnection").getCommsConnection(),
+      );
+    }
+    ((l.inboundMsgPersistedQueueFlushable = b),
+      (l.queueInboundMsgRow = v),
+      (l.hasUnwrittenInboundMsgs = S),
+      (l.stopInboundMsgCommits = R),
+      (l.waitForEarlierInboundMsgs = L),
+      (l.sendCommittedInboundMsgReceipts = E));
   },
   98,
 );

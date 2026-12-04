@@ -4199,6 +4199,13 @@ __d(
                                       name: "seed_image_uri",
                                       storageKey: null,
                                     },
+                                    {
+                                      alias: null,
+                                      args: null,
+                                      kind: "ScalarField",
+                                      name: "notes_json",
+                                      storageKey: null,
+                                    },
                                   ],
                                   type: "XFBMAIBAOptionalityObject",
                                   abstractKey: null,
@@ -5830,7 +5837,7 @@ __d(
           ],
         },
         params: {
-          id: "29608463118839216",
+          id: "29251943887761769",
           metadata: {},
           name: "MAIBAGraphQLSendMessageV2QueryMutation",
           operationKind: "mutation",

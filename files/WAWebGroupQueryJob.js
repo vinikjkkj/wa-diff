@@ -203,45 +203,82 @@ __d(
       await E(e);
     }
     async function E(e) {
-      var t = e.actionType,
+      var t = e.groupInfoMetadataRequestId,
         n = e.id,
-        r = e.request,
-        a =
-          r === "enter_group_info" &&
-          o("WAWebABProps").getABPropConfigValue("internal_group_indicator"),
-        i = a
-          ? o("WAWebMexFetchGroupIsInternalJob")
-              .mexFetchGroupIsInternal(n.toString())
-              .catch(function () {})
-          : void 0,
-        l = await o("WAWebGroupQueryGroupJob").queryGroupJob(n, r);
-      if (l.status !== "success") return !1;
-      var s = l.groupInfo;
-      if (i != null) {
-        var u = await i;
-        u != null && (s = babelHelpers.extends({}, s, { isInternal: u }));
+        r = e.requireFullParticipantRoles === !0 ? t : void 0;
+      function a() {
+        r != null &&
+          (o("WAWebBackendApi").frontendFireAndForget(
+            "createOrUpdateGroupMetadataFromQuery",
+            { failedGroup: n, groupInfoMetadataRequestId: r },
+          ),
+          (r = void 0));
       }
-      var c = await o("WAWebApiParticipantStore").injectPastParticipantsFromDB(
-          [s],
-          t,
-        ),
-        d = c[0],
-        m = await o("WAWebApiChat").injectAdditionalEphemeralInfoFromDB([d]),
-        p = m[0];
-      return (
-        await o(
-          "WAWebGroupDatabaseJob",
-        ).updateGroupParticipantTableWithoutDeviceSyncJob([p]),
-        o("WAWebBackendApi").frontendFireAndForget(
-          "createOrUpdateGroupMetadataFromQuery",
-          { groupInfo: p },
-        ),
-        l.membershipForm != null && (await k(n, l.membershipForm)),
-        await I(p),
-        !0
-      );
+      try {
+        var i = await k(e, a);
+        if (i == null) return !1;
+        var l = i.groupInfo,
+          s = i.hasFreshParticipantRoles,
+          u = i.membershipForm;
+        return (
+          o("WAWebBackendApi").frontendFireAndForget(
+            "createOrUpdateGroupMetadataFromQuery",
+            babelHelpers.extends(
+              { groupInfo: l, groupInfoMetadataRequestId: t },
+              s === !0 && { hasFreshParticipantRoles: !0 },
+            ),
+          ),
+          s === !0 && (r = void 0),
+          u != null && (await I(n, u)),
+          await T(l),
+          !0
+        );
+      } finally {
+        a();
+      }
     }
     async function k(e, t) {
+      var n = e.actionType,
+        r = e.id,
+        a = e.request,
+        i = e.requireFullParticipantRoles,
+        l =
+          a === "enter_group_info" &&
+          o("WAWebABProps").getABPropConfigValue("internal_group_indicator"),
+        s = l
+          ? o("WAWebMexFetchGroupIsInternalJob")
+              .mexFetchGroupIsInternal(r.toString())
+              .catch(function () {})
+          : void 0,
+        u = await o("WAWebGroupQueryGroupJob").queryGroupJob(r, a, {
+          requireFullParticipantRoles: i,
+        });
+      if (u.status === "success") {
+        u.hasFreshParticipantRoles !== !0 && t();
+        var c = u.groupInfo;
+        if (s != null) {
+          var d = await s;
+          d != null && (c = babelHelpers.extends({}, c, { isInternal: d }));
+        }
+        var m = await o(
+            "WAWebApiParticipantStore",
+          ).injectPastParticipantsFromDB([c], n),
+          p = m[0],
+          _ = await o("WAWebApiChat").injectAdditionalEphemeralInfoFromDB([p]),
+          f = _[0];
+        return (
+          await o(
+            "WAWebGroupDatabaseJob",
+          ).updateGroupParticipantTableWithoutDeviceSyncJob([f]),
+          {
+            groupInfo: f,
+            hasFreshParticipantRoles: u.hasFreshParticipantRoles,
+            membershipForm: u.membershipForm,
+          }
+        );
+      }
+    }
+    async function I(e, t) {
       var n = t.membershipForm,
         a = t.membershipFormKeyId;
       try {
@@ -260,7 +297,7 @@ __d(
           .sendLogs("gmf-membership-form-group-info-store-failed");
       }
     }
-    async function I(e) {
+    async function T(e) {
       if (
         e.membershipApprovalMode &&
         e.participants.some(function (e) {
@@ -275,7 +312,7 @@ __d(
           : void 0;
       }
     }
-    async function T(e, t) {
+    async function D(e, t) {
       var n = {
           queryContext: t,
           groupArgs: e.map(function (e) {
@@ -374,8 +411,8 @@ __d(
       (l.queryGroupInvite = R),
       (l.queryAndUpdateGroupMetadataById = L),
       (l.tryQueryAndUpdateGroupMetadataById = E),
-      (l.maybeQueryAndUpdateMembershipApprovalRequests = I),
-      (l.queryGroupsById_DO_NOT_USE_DIRECTLY = T));
+      (l.maybeQueryAndUpdateMembershipApprovalRequests = T),
+      (l.queryGroupsById_DO_NOT_USE_DIRECTLY = D));
   },
   98,
 );

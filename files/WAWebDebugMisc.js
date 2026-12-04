@@ -67,10 +67,7 @@ __d(
       (f.paramsToExecute = []),
       (f.displayName = "chat.id"));
     function g() {
-      return (
-        r("vulture")("c9eRvxvQZhWBkXhAMbjLcQIRMeI="),
-        o("WAWebBuildConstants").VERSION_STR
-      );
+      return o("WAWebBuildConstants").VERSION_STR;
     }
     ((g.doc = "Copies the current app's version to the clipboard"),
       (g.paramsToExecute = []),
@@ -93,10 +90,9 @@ __d(
     }
     ((y.doc = "Mark all chats as read"), (y.paramsToExecute = []));
     async function C() {
-      (r("vulture")("zsKXRZ2DFHx8mjF_hpQEim7JQxo="),
-        o("WAWebExternalLink.react").openExternalLink(
-          "https://internalfb.com/intern/whatsapp/web/showroom/",
-        ));
+      o("WAWebExternalLink.react").openExternalLink(
+        "https://internalfb.com/intern/whatsapp/web/showroom/",
+      );
     }
     C.doc = "Open UI Showroom";
     function b() {

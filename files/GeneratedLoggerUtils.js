@@ -1,43 +1,49 @@
 __d(
   "GeneratedLoggerUtils",
-  [
-    "invariant",
-    "Banzai",
-    "JstlMigrationFalcoEvent",
-    "getDataWithLoggerOptions",
-    "gkx",
-  ],
+  ["invariant", "JstlMigrationFalcoEvent", "getDataWithLoggerOptions", "gkx"],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e = window.location.search.indexOf("showlog") > -1;
-    function u(t, n, o, a) {
-      var i = r("getDataWithLoggerOptions")(n, a),
-        l = t.split(":")[0],
-        s = t.split(":")[1];
-      l == "logger"
-        ? r("JstlMigrationFalcoEvent").log(function () {
-            return { logger_config_name: s, payload: i };
-          })
-        : r("Banzai").post(t, i, o);
-      var u = e || (s === "EPFrontendLoggerConfig" && r("gkx")("3917"));
-      if (u && s === "EPFrontendLoggerConfig" && i)
-        var c = i.event_name || "unknown",
-          d = i.app || "unknown",
-          m = i.surface || "",
-          p = m ? " [" + m + "]" : "",
-          _ = Date.now(),
-          f = new Date(_).toTimeString().split(" ")[0],
-          g = c.toLowerCase(),
-          h =
-            g.includes("rendered") ||
-            g.includes("error") ||
-            g.includes("view_metric_results") ||
-            g.includes("statsig_result_difference") ||
-            g.includes("request_interrupted"),
-          y = h ? "[EPFrontend]" : "[EPFrontend :click:]";
+    function u(e, t, n) {
+      r("JstlMigrationFalcoEvent").log(m(e, t, n));
     }
-    var c = {
+    function c(e, t, n) {
+      r("JstlMigrationFalcoEvent").logImmediately(m(e, t, n));
+    }
+    function d(e, t, n) {
+      r("JstlMigrationFalcoEvent").logCritical(m(e, t, n));
+    }
+    function m(e, t, n) {
+      var o = r("getDataWithLoggerOptions")(t, n);
+      return (
+        p(e, o),
+        function () {
+          return { logger_config_name: e, payload: o };
+        }
+      );
+    }
+    function p(t, n) {
+      var o = e || (t === "EPFrontendLoggerConfig" && r("gkx")("3917"));
+      if (o && t === "EPFrontendLoggerConfig" && n)
+        var a = n.event_name || "unknown",
+          i = n.app || "unknown",
+          l = n.surface || "",
+          s = l ? " [" + l + "]" : "",
+          u = Date.now(),
+          c = new Date(u).toTimeString().split(" ")[0],
+          d = a.toLowerCase(),
+          m =
+            d.includes("rendered") ||
+            d.includes("error") ||
+            d.includes("view_metric_results") ||
+            d.includes("statsig_result_difference") ||
+            d.includes("request_interrupted"),
+          p = m ? "[EPFrontend]" : "[EPFrontend :click:]";
+    }
+    var _ = {
       log: u,
+      logImmediately: c,
+      logCritical: d,
       serializeVector: function (t) {
         if (!t || Array.isArray(t)) return t;
         if (t.toArray != null) {
@@ -79,7 +85,7 @@ __d(
         return (t != null || s(0, 3877, n), t);
       },
     };
-    i.exports = c;
+    i.exports = _;
   },
   34,
 );

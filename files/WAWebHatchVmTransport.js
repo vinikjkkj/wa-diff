@@ -278,6 +278,14 @@ __d(
         );
       },
       CHATS_SUBSCRIBE: "/api/chats/subscribe",
+      CIRCLES: "/api/circles",
+      CIRCLE_MEMBER_AVATAR: function (t, n) {
+        return G([t, n], function (e) {
+          var t = e[0],
+            n = e[1];
+          return "/api/circles/" + t + "/members/" + n + "/avatar";
+        });
+      },
       CLIENT_REGISTER_CAPABILITIES: "/api/client/register-capabilities",
       COMPUTER_CONTEXT: "/api/computer/context",
       COMPUTER_SCREENSHOT: C,

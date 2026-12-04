@@ -5,8 +5,8 @@ __d(
     "WAWebDrawerManager",
     "WAWebHatchApprovalHistoryOpen",
     "WAWebHatchApprovalInlineDecisions",
-    "WAWebHatchApprovalManager",
     "WAWebHatchApprovalReviewDialogLoadable",
+    "WAWebHatchFailedFieldCheck",
     "WAWebInfoFlowLoadable",
     "WAWebInfoFlowStep",
     "WAWebKeyboardTabUtils",
@@ -21,7 +21,7 @@ __d(
       var t = o(
           "WAWebHatchApprovalInlineDecisions",
         ).getHatchApprovalReviewTarget(
-          r("WAWebHatchApprovalManager").getPendingApprovals(),
+          o("WAWebHatchFailedFieldCheck").getHatchApprovalsAsShown(),
           o(
             "WAWebHatchApprovalInlineDecisions",
           ).canDecideHatchApprovalsInPanel(),

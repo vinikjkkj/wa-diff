@@ -1,6 +1,7 @@
 __d(
   "WAWebVoipWorkerHandler",
   [
+    "WAWebVoipAv1SupportWasm",
     "WAWebVoipIncomingSignalingFromHeap",
     "WAWebVoipNativeStackTraceLogger",
     "WAWebVoipWasmCppException",
@@ -155,6 +156,12 @@ __d(
         }
         if (i === "voipInit") {
           (_(t, a.abProps),
+            o("WAWebVoipAv1SupportWasm").applyAv1DecodeSupportToWasm(
+              t,
+              o("WAWebVoipAv1SupportWasm").av1SupportFromRpcArgs(
+                a.av1DecodeSupport,
+              ),
+            ),
             t.setABPropString("self_country_code", d(a.selfCountryCode)),
             t.setABPropString(
               "self_abprop_bucket_id_list",

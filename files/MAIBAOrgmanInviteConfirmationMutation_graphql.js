@@ -4010,6 +4010,13 @@ __d(
                                         name: "seed_image_uri",
                                         storageKey: null,
                                       },
+                                      {
+                                        alias: null,
+                                        args: null,
+                                        kind: "ScalarField",
+                                        name: "notes_json",
+                                        storageKey: null,
+                                      },
                                     ],
                                     type: "XFBMAIBAOptionalityObject",
                                     abstractKey: null,
@@ -5454,7 +5461,7 @@ __d(
           ],
         },
         params: {
-          id: "29396530153307360",
+          id: "28952478127787390",
           metadata: {},
           name: "MAIBAOrgmanInviteConfirmationMutation",
           operationKind: "mutation",

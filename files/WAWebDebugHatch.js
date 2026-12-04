@@ -8,6 +8,7 @@ __d(
     "WAWebHatchApprovalDebug",
     "WAWebHatchApprovalDialog.react",
     "WAWebHatchBookingCardsBackendGating",
+    "WAWebHatchGating",
     "WAWebHatchLinkedStatusDebugOverride",
     "WAWebHatchLinkedStatusManager",
     "WAWebHatchMinPrimaryVersions",
@@ -208,6 +209,12 @@ __d(
             "debug-" + n.approvalId,
             o("WAWebHatchBookingCardsBackendGating")
               .isHatchBookingCardsEnabledOnBackend,
+            function (e) {
+              return o("WAWebHatchGating").isHatchCardEnabledForPrimaryFeature(
+                e,
+                o("WAWebPrimaryFeatures").primaryFeatureEnabled,
+              );
+            },
           ),
           n.approvalId
         );

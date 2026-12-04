@@ -6,6 +6,7 @@ __d(
     "WAWebContactsAndGroupsContactsSessions",
     "WAWebContactsAndGroupsGroupsTableSessions",
     "WAWebContactsAndGroupsLogging",
+    "WAWebContactsAndGroupsOutcomeWatch",
     "WAWebContactsAndGroupsTabSession",
   ],
   function (t, n, r, o, a, i, l) {
@@ -27,26 +28,30 @@ __d(
       };
     }
     function c(e, t) {
-      e != null && o("WAWebContactsAndGroupsLogging").logPeopleAction(m(e, t));
+      e != null && o("WAWebContactsAndGroupsLogging").logPeopleAction(p(e, t));
     }
-    function d(e, t) {
+    function d(e, t, n) {
+      e != null &&
+        o("WAWebContactsAndGroupsOutcomeWatch").watchPeopleOutcome(p(e, t), n);
+    }
+    function m(e, t) {
       e != null &&
         o("WAWebContactsAndGroupsLogging").logPeopleActions(
           t.map(function (t) {
-            return m(e, t);
+            return p(e, t);
           }),
         );
     }
-    function m(e, t) {
+    function p(e, t) {
       return {
         action: t,
-        isSearch: p().trim() !== "",
+        isSearch: _().trim() !== "",
         position: e.position,
         surface: e.surface,
         target: e.target,
       };
     }
-    function p() {
+    function _() {
       return (function (e) {
         if (e === "all")
           return o("WAWebContactsAndGroupsAllSessions").allQuerySession.get();
@@ -74,7 +79,8 @@ __d(
       (l.getMeRowLog = s),
       (l.getGroupRowLog = u),
       (l.logPeopleRowAction = c),
-      (l.logPeopleRowActions = d));
+      (l.watchPeopleRowOutcome = d),
+      (l.logPeopleRowActions = m));
   },
   98,
 );
