@@ -336,7 +336,7 @@ __d(
           enableStableAbrEvaluationCooldown: r("gkx")("12312"),
           enableStreamReaderFailureRecovery: r("gkx")("18892"),
           enableSuppressIdleTransitions: r("gkx")("18893"),
-          enableTasosBwe: r("gkx")("16952"),
+          enableTasosBwe: r("gkx")("19619"),
           enableVirtualWorkerMessageQueue: r("gkx")("29048"),
           enableWorkerOptimizations: r("gkx")("29300"),
           fatalErrorOnMediaErrorRecoveryCapReached: r("gkx")("5957"),

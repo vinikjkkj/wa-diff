@@ -12,7 +12,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e;
     function s(t, n) {
-      var r = { lid: m(t) };
+      var r = { lid: p(t) };
       e: {
         var a = n;
         if (
@@ -55,8 +55,8 @@ __d(
           a.field === "leadStage" &&
           "value" in a
         ) {
-          var p = a.value;
-          r.lead_stage = p != null ? String(p) : null;
+          var _ = a.value;
+          r.lead_stage = _ != null ? String(_) : null;
           break e;
         }
         if (
@@ -64,10 +64,8 @@ __d(
           a.field === "orderPreferences" &&
           "value" in a
         ) {
-          var _ = a.value;
-          r.order_preferences = o(
-            "WAWebCustomerOrderPreferences",
-          ).toOrderPreferences(_);
+          var f = a.value;
+          r.order_preferences = m(f);
           break e;
         }
         if (
@@ -75,8 +73,8 @@ __d(
           a.field === "customField" &&
           "value" in a
         ) {
-          var f = a.value;
-          r.custom_field_values = [babelHelpers.extends({}, f)];
+          var g = a.value;
+          r.custom_field_values = [babelHelpers.extends({}, g)];
           break e;
         }
         if (
@@ -84,8 +82,8 @@ __d(
           a.field === "confirmedAppointmentDate" &&
           "value" in a
         ) {
-          var g = a.value;
-          r.confirmed_appointment_date = c(g);
+          var h = a.value;
+          r.confirmed_appointment_date = c(h);
           break e;
         }
         if (
@@ -93,8 +91,8 @@ __d(
           a.field === "lastOrderDescription" &&
           "value" in a
         ) {
-          var h = a.value;
-          r.last_order = d(h) ? null : h;
+          var y = a.value;
+          r.last_order = d(y) ? null : y;
           break e;
         }
         if (
@@ -102,12 +100,12 @@ __d(
           a.field === "acquisitionSource" &&
           "value" in a
         ) {
-          var y = a.value,
-            C = o(
+          var C = a.value,
+            b = o(
               "WAWebCustomerManagerCustomerProfileDecoders",
-            ).fromProfileAcquisitionSourceId(y);
-          y == null || C != null
-            ? (r.acquisition_source = C)
+            ).fromProfileAcquisitionSourceId(C);
+          C == null || b != null
+            ? (r.acquisition_source = b)
             : o("WALogger")
                 .WARN(
                   e ||
@@ -115,7 +113,7 @@ __d(
                       "[CustomerManager] customer profile upsert: acquisition source ",
                       " has no server enum member; leaving the stored value unchanged",
                     ])),
-                  y,
+                  C,
                 )
                 .sendLogs("customer_manager_acquisition_source_unmapped");
           break e;
@@ -128,7 +126,7 @@ __d(
       return r;
     }
     function u(e, t) {
-      var n = { lid: m(e) };
+      var n = { lid: p(e) };
       t.leadStage != null && (n.lead_stage = String(t.leadStage));
       for (var r of ["name", "email", "address"]) {
         var a = t[r];
@@ -155,6 +153,15 @@ __d(
       return e == null || e.trim() === "";
     }
     function m(e) {
+      return e != null
+        ? o("WAWebCustomerOrderPreferences").toOrderPreferences(e)
+        : o(
+            "WAWebCustomerOrderPreferences",
+          ).DISPLAYED_ORDER_PREFERENCE_SLOTS.map(function () {
+            return "";
+          });
+    }
+    function p(e) {
       var t = o("WAJids").validateLidUserJid(e);
       if (t == null)
         throw r("err")(

@@ -16,12 +16,14 @@ __d(
     "WAWebComposeBoxActions",
     "WAWebComposeBoxPanelTypes",
     "WAWebConnModel",
+    "WAWebContactProximityPrefetchTrigger",
     "WAWebDrawerManager",
     "WAWebDrawerManagerGlobalContext",
     "WAWebFbtCommon",
     "WAWebIsChatSearchAvailable",
     "WAWebKeyboardTabUtils",
     "WAWebLockScreenResolver",
+    "WAWebLogoutReasonConstants",
     "WAWebManageLabelFlowLoadable",
     "WAWebMeTabFlowLoadable",
     "WAWebModalManager",
@@ -228,17 +230,19 @@ __d(
             ));
     }
     function C() {
-      var e,
-        t,
-        n =
-          (e =
-            (t = o("WAWebDrawerManagerGlobalContext").getGlobalDrawerManager(
-              "left",
-            )) == null
-              ? void 0
-              : t.existsDrawer()) != null
-            ? e
-            : !1;
+      var e, t;
+      o(
+        "WAWebContactProximityPrefetchTrigger",
+      ).triggerContactProximityPrefetch();
+      var n =
+        (e =
+          (t = o("WAWebDrawerManagerGlobalContext").getGlobalDrawerManager(
+            "left",
+          )) == null
+            ? void 0
+            : t.existsDrawer()) != null
+          ? e
+          : !1;
       (n && o("WAWebDrawerManager").DrawerManager.closeDrawerLeft(),
         o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
           o("WAWebAdaptiveLayoutGatingUtils").shouldUseDrawerDescriptor()
@@ -345,7 +349,10 @@ __d(
     }
     function R() {
       if (!o("WAWebMsgCollection").MsgCollection.hasUnsentMessages())
-        return o("WAWebSocketModel").Socket.logout();
+        return o("WAWebSocketModel").Socket.logout(
+          o("WAWebLogoutReasonConstants").LogoutReason.UserInitiated,
+          o("WAWebLogoutReasonConstants").LogoutTrigger.LogoutSearch,
+        );
       o("WDSDialogBridge").openWDSDialog(f.jsx(L, {}));
     }
     function L() {
@@ -361,7 +368,10 @@ __d(
             ])),
         ),
           o("WDSDialogBridge").closeWDSDialog(),
-          o("WAWebSocketModel").Socket.logout());
+          o("WAWebSocketModel").Socket.logout(
+            o("WAWebLogoutReasonConstants").LogoutReason.UserInitiated,
+            o("WAWebLogoutReasonConstants").LogoutTrigger.LogoutSearch,
+          ));
       };
       return f.jsx(r("WDSConfirmDialog.react"), {
         title: s._(/*BTDS*/ ""),

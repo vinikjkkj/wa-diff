@@ -2,9 +2,11 @@ __d(
   "WAWebRequestHatchPeerConversationHistory",
   [
     "WALogger",
+    "WAWebBoolFunc",
     "WAWebHatchFrontendGating",
     "WAWebHatchPeerConversationDecoder",
     "WAWebHatchVmConnection",
+    "WAWebHatchVmRun",
     "WAWebHatchVmSubscription",
     "WAWebNoop",
   ],
@@ -17,7 +19,9 @@ __d(
       d = 404;
     function m(e, t) {
       return g(
-        h(),
+        o("WAWebHatchVmRun").createHatchVmCurrentCheck(
+          o("WAWebBoolFunc").returnTrue,
+        ),
         function (n) {
           return n.chatHistory(e, u, t, { timeoutMs: c });
         },
@@ -26,30 +30,29 @@ __d(
             "WAWebHatchPeerConversationDecoder",
           ).decodeHatchPeerConversationHistory(t, e);
         },
-        S,
+        v,
       );
     }
     function p(e, t) {
-      if (!o("WAWebHatchFrontendGating").isMuseAgentChatEnabled())
-        return Promise.resolve({ kind: "failed" });
-      var n = h();
-      return g(
-        function () {
-          return o("WAWebHatchFrontendGating").isMuseAgentChatEnabled() && n();
-        },
-        function (n) {
-          return n.chatHistory(e, u, t, { timeoutMs: c });
-        },
-        function (t) {
-          return o(
-            "WAWebHatchPeerConversationDecoder",
-          ).decodeMuseAgentChatHistory(t, e);
-        },
-        R,
-      );
+      return o("WAWebHatchFrontendGating").isMuseAgentChatEnabled()
+        ? g(
+            o("WAWebHatchVmRun").createHatchVmCurrentCheck(
+              o("WAWebHatchFrontendGating").isMuseAgentChatEnabled,
+            ),
+            function (n) {
+              return n.chatHistory(e, u, t, { timeoutMs: c });
+            },
+            function (t) {
+              return o(
+                "WAWebHatchPeerConversationDecoder",
+              ).decodeMuseAgentChatHistory(t, e);
+            },
+            S,
+          )
+        : Promise.resolve({ kind: "failed" });
     }
     function _(e, t, n) {
-      return y(
+      return h(
         e,
         "peer_conversation",
         function (t) {
@@ -59,18 +62,23 @@ __d(
         },
         t,
         n,
-        C,
+        y,
       );
     }
     function f(e, t, n, a) {
       if (!o("WAWebHatchFrontendGating").isMuseAgentChatEnabled())
         return r("WAWebNoop");
-      var i = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
+      var i = o("WAWebHatchVmRun").createHatchVmCurrentCheck(
+          o("WAWebHatchFrontendGating").isMuseAgentChatEnabled,
+        ),
         l = !1,
         s = function () {
-          ((l = !0), u());
+          ((l = !0), c());
         },
-        u = y(
+        u = function () {
+          return (s(), a(), null);
+        },
+        c = h(
           e,
           "muse_agent_chat",
           function (t, n) {
@@ -81,35 +89,32 @@ __d(
           t,
           n,
           async function () {
-            var e = await C();
-            return l
-              ? null
-              : o("WAWebHatchFrontendGating").isMuseAgentChatEnabled() &&
-                  i ===
-                    o("WAWebHatchVmConnection").getHatchVmAccountGeneration()
-                ? e
-                : (s(), a(), null);
+            if (!i()) return u();
+            var e = await y();
+            return l ? null : i() ? e : u();
           },
         );
       return s;
     }
     async function g(e, t, n, r) {
-      var o = await C();
-      if (!e()) return { kind: "failed" };
-      if (o == null) return v(r, "no_vm");
-      var a = await t(o);
-      return e()
-        ? (a.kind === "Failure" && a.reason !== "TIMEOUT" && (a = await t(o)),
-          e() ? b(a, n, r) : { kind: "failed" })
-        : { kind: "failed" };
+      var a = await o("WAWebHatchVmRun").runWithHatchVmApi(
+        e,
+        async function (n) {
+          var r = await t(n);
+          return e()
+            ? r.kind === "Failure" && r.reason !== "TIMEOUT"
+              ? t(n)
+              : r
+            : null;
+        },
+      );
+      return a.kind === "no_vm"
+        ? b(r, "no_vm")
+        : a.kind === "ran" && a.value != null
+          ? C(a.value, n, r)
+          : { kind: "failed" };
     }
-    function h() {
-      var e = o("WAWebHatchVmConnection").getHatchVmAccountGeneration();
-      return function () {
-        return e === o("WAWebHatchVmConnection").getHatchVmAccountGeneration();
-      };
-    }
-    function y(e, t, n, o, a, i) {
+    function h(e, t, n, o, a, i) {
       var l = new (r("WAWebHatchVmSubscription"))({
         connect: i,
         kind: t,
@@ -136,23 +141,23 @@ __d(
         }
       );
     }
-    async function C() {
+    async function y() {
       var e = await o("WAWebHatchVmConnection").connectHatchVmApiWithResult(
         new AbortController().signal,
       );
       return e.kind === "ready" ? e.api : null;
     }
-    function b(e, t, n) {
+    function C(e, t, n) {
       if (e.kind === "Rejected" && e.statusCode === d)
         return { kind: "not_found" };
-      if (e.kind !== "Ok") return v(n, e.kind.toLowerCase());
+      if (e.kind !== "Ok") return b(n, e.kind.toLowerCase());
       var r = t(e.value);
-      return r != null ? { kind: "ok", page: r } : v(n, "malformed");
+      return r != null ? { kind: "ok", page: r } : b(n, "malformed");
     }
-    function v(e, t) {
+    function b(e, t) {
       return (e(t), { kind: "failed" });
     }
-    function S(t) {
+    function v(t) {
       o("WALogger")
         .WARN(
           e ||
@@ -164,7 +169,7 @@ __d(
         )
         .sendLogs("hatch-peer-conversation-history-failed");
     }
-    function R(e) {
+    function S(e) {
       o("WALogger")
         .WARN(
           s ||

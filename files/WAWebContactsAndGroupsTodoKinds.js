@@ -1,6 +1,6 @@
 __d(
   "WAWebContactsAndGroupsTodoKinds",
-  ["react"],
+  ["compactMap", "react"],
   function (t, n, r, o, a, i, l) {
     var e,
       s = e || (e = o("react")),
@@ -11,6 +11,7 @@ __d(
         "yourGroups",
         "polls",
         "suggestedContacts",
+        "media",
       ],
       c = [
         "joinRequests",
@@ -22,7 +23,7 @@ __d(
         "suggestedContacts",
         "media",
       ],
-      d = ["current", "fixed", "sectionsByRecency", "feed"],
+      d = ["current", "fixed", "sectionsByRecency", "feed", "previewByType"],
       m = [
         "joinRequests",
         "birthday",
@@ -34,39 +35,43 @@ __d(
         "growthSuggestion",
         "restrictedChats",
         "newMedia",
+        "mediaAlbum",
         "pollResults",
         "openPoll",
         "saveContact",
       ],
-      p = new Set(["joinRequests", "groupSuggestions"]);
-    function _(e) {
+      p = ["media", "birthdays", "polls", "events"],
+      _ = new Set(["joinRequests", "groupSuggestions"]);
+    function f(e) {
       return [].concat(e).sort(function (e, t) {
         return m.indexOf(e.kind) - m.indexOf(t.kind);
       });
     }
-    function f(e, t) {
+    function g(e, t) {
       return (
         t === void 0 && (t = "current"),
         t === "current"
-          ? h(e, u, R)
+          ? y(e, u, D)
           : t === "fixed"
-            ? h(e, c, L)
+            ? y(e, c, x)
             : t === "sectionsByRecency"
-              ? y(e)
+              ? C(e)
               : t === "feed"
-                ? b(e)
-                : (function () {
-                    throw Error(
-                      "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                        t,
-                    );
-                  })()
+                ? v(e)
+                : t === "previewByType"
+                  ? S(e)
+                  : (function () {
+                      throw Error(
+                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                          t,
+                      );
+                    })()
       );
     }
-    function g(e) {
-      return p.has(e);
+    function h(e) {
+      return _.has(e);
     }
-    function h(e, t, n) {
+    function y(e, t, n) {
       return t
         .map(function (t) {
           return {
@@ -81,16 +86,16 @@ __d(
           return t.length > 0;
         });
     }
-    function y(e) {
-      return h(v(e), c, L).sort(function (e, t) {
-        return C(e.section) - C(t.section) || S(e.items[0], t.items[0]);
+    function C(e) {
+      return y(I(e), c, x).sort(function (e, t) {
+        return b(e.section) - b(t.section) || T(e.items[0], t.items[0]);
       });
     }
-    function C(e) {
+    function b(e) {
       return e === "joinRequests" ? -1 : e === "media" ? 1 : 0;
     }
-    function b(e) {
-      var t = v(e),
+    function v(e) {
+      var t = I(e),
         n = [
           {
             items: t.filter(function (e) {
@@ -112,17 +117,93 @@ __d(
         return t.length > 0;
       });
     }
-    function v(e) {
-      return [].concat(e).sort(S);
+    function S(e) {
+      var t = I(e),
+        n = t
+          .filter(function (e) {
+            var t = e.kind;
+            return t !== "joinRequests";
+          })
+          .sort(function (e, t) {
+            return L(e.kind) - L(t.kind) || E(e, t);
+          }),
+        o = r("compactMap")(p, function (e) {
+          return n.find(function (t) {
+            var n = t.kind;
+            return R(n) === e;
+          });
+        }),
+        a = [].concat(
+          o,
+          n.filter(function (e) {
+            return !o.includes(e);
+          }),
+        ),
+        i = [
+          {
+            itemDividers: "none",
+            items: t.filter(function (e) {
+              var t = e.kind;
+              return t === "joinRequests";
+            }),
+            section: "joinRequests",
+          },
+          { itemDividers: "everyItem", items: a, section: "recent" },
+        ];
+      return i.filter(function (e) {
+        var t = e.items;
+        return t.length > 0;
+      });
     }
-    function S(e, t) {
+    function R(e) {
+      return e === "mediaAlbum" || e === "newMedia"
+        ? "media"
+        : e === "birthday"
+          ? "birthdays"
+          : e === "pollResults" || e === "openPoll"
+            ? "polls"
+            : e === "event" || e === "pastEvent"
+              ? "events"
+              : null;
+    }
+    function L(e) {
+      return (function (e) {
+        if (e === "media") return 0;
+        if (e === "birthdays") return 1;
+        if (e === "polls") return 2;
+        if (e === null) return 3;
+        if (e === "events") return 4;
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            e,
+        );
+      })(R(e));
+    }
+    function E(e, t) {
+      if (R(e.kind) !== "events" || R(t.kind) !== "events") return 0;
+      var n = k(e) - k(t);
+      return n !== 0 || e.startTime == null || t.startTime == null
+        ? n
+        : e.kind === "event"
+          ? e.startTime - t.startTime
+          : t.startTime - e.startTime;
+    }
+    function k(e) {
+      var t = e.kind,
+        n = e.startTime;
+      return n == null ? 2 : t === "event" ? 0 : 1;
+    }
+    function I(e) {
+      return [].concat(e).sort(T);
+    }
+    function T(e, t) {
       var n, r;
       return (
         ((n = t.time) != null ? n : -1 / 0) -
           ((r = e.time) != null ? r : -1 / 0) || 0
       );
     }
-    function R(e) {
+    function D(e) {
       return e === "joinRequests"
         ? "joinRequests"
         : e === "birthday"
@@ -140,26 +221,28 @@ __d(
                 ? "polls"
                 : e === "saveContact"
                   ? "suggestedContacts"
-                  : (function () {
-                      throw Error(
-                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                          e,
-                      );
-                    })();
+                  : e === "mediaAlbum"
+                    ? "media"
+                    : (function () {
+                        throw Error(
+                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                            e,
+                        );
+                      })();
     }
-    function L(e) {
+    function x(e) {
       return e === "newMedia"
         ? "media"
         : e === "restrictedChats"
           ? "restrictedChats"
-          : R(e);
+          : D(e);
     }
     ((l.TODO_SECTION_ORDER = u),
       (l.TODO_ORDERS = d),
       (l.TODO_KIND_ORDER = m),
-      (l.sortTodoItems = _),
-      (l.groupTodoItemsBySection = f),
-      (l.isTodoDecisionKind = g));
+      (l.sortTodoItems = f),
+      (l.groupTodoItemsBySection = g),
+      (l.isTodoDecisionKind = h));
   },
   98,
 );

@@ -115,6 +115,8 @@ __d(
             (e.awaitingFreshGroupInfoParticipants =
               o("WAWebBaseModel").session(!1)),
             (e.groupInfoMetadataRequestId = o("WAWebBaseModel").session()),
+            (e.invalidatedGroupInfoMetadataRequestId =
+              o("WAWebBaseModel").session()),
             (e.groupInfoRoleVerificationFailed =
               o("WAWebBaseModel").session(!1)),
             (e.groupInfoMetadataRequestClaimed =
@@ -144,6 +146,7 @@ __d(
               this.set({
                 groupInfoMetadataRequestId: t,
                 groupInfoMetadataRequestClaimed: !1,
+                invalidatedGroupInfoMetadataRequestId: null,
                 awaitingFreshGroupInfoParticipants: !0,
               }),
               t
@@ -160,9 +163,38 @@ __d(
             this.groupInfoMetadataRequestId === t &&
               this.awaitingFreshGroupInfoParticipants &&
               this.set({
+                groupInfoMetadataRequestClaimed: !0,
                 groupInfoRoleVerificationFailed: !0,
                 awaitingFreshGroupInfoParticipants: !1,
               });
+          }),
+          (a.releaseUnclaimedGroupInfoMetadataRequest = function (t) {
+            t != null &&
+              this.groupInfoMetadataRequestId === t &&
+              !this.groupInfoMetadataRequestClaimed &&
+              this.failGroupInfoMetadataRequest(t);
+          }),
+          (a.invalidateGroupInfoMetadataRequest = function () {
+            var t;
+            if (this.groupInfoMetadataRequestId != null) {
+              var n =
+                  (t = this.invalidatedGroupInfoMetadataRequestId) != null
+                    ? t
+                    : this.groupInfoMetadataRequestId,
+                r = ++e;
+              this.awaitingFreshGroupInfoParticipants
+                ? this.set({
+                    groupInfoMetadataRequestId: r,
+                    groupInfoMetadataRequestClaimed: !0,
+                    invalidatedGroupInfoMetadataRequestId: n,
+                    groupInfoRoleVerificationFailed: !0,
+                    awaitingFreshGroupInfoParticipants: !1,
+                  })
+                : this.set({
+                    groupInfoMetadataRequestId: r,
+                    invalidatedGroupInfoMetadataRequestId: n,
+                  });
+            }
           }),
           (a.isNonAdminAndACAGJREnabled = function () {
             var e,

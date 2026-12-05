@@ -11,7 +11,11 @@ __d(
     var e,
       s = 150;
     function u(e, t, n) {
-      n != null ? e(t.element, t.returnFocusTo, !0) : e(t.element);
+      n == null
+        ? e(t.element)
+        : n.openOptions == null
+          ? e(t.element, t.returnFocusTo, !0)
+          : e(t.element, t.returnFocusTo, !0, n.openOptions);
     }
     function c(e) {
       e === void 0 &&
@@ -84,8 +88,8 @@ __d(
         openWDSDialog: function (t) {
           return v({ element: t, returnFocusTo: null }, null);
         },
-        openWDSDialogWithLifetime: function (t, n, r) {
-          var e = { onClose: n };
+        openWDSDialogWithLifetime: function (t, n, r, o) {
+          var e = { onClose: n, openOptions: o };
           try {
             v({ element: t, returnFocusTo: r }, e);
           } catch (t) {

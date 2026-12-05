@@ -38,55 +38,81 @@ __d(
       _ = new (r("WAWebEventEmitter"))(),
       f = new Set(),
       g = null;
-    function h(e) {
-      var t = v();
+    function h(t) {
+      var n = v();
       return {
         adminPromotions: [
-          { by: m.sam, group: p.neighbourhood, t: e - u - 2 * s },
+          { by: m.sam, group: p.neighbourhood, t: t - u - 2 * s },
         ],
         birthdays: [
           {
-            commonGroupCount: 2,
+            commonGroups: [p.hikers, p.bookClub],
             daysUntil: 0,
-            mostRecentGroup: p.hikers,
             person: m.priya,
           },
-          {
-            commonGroupCount: 1,
-            daysUntil: 1,
-            mostRecentGroup: p.sundayLeague,
-            person: m.tom,
-          },
+          { commonGroups: [p.sundayLeague], daysUntil: 1, person: m.tom },
         ],
         events: [
           {
-            createdAt: e - 3 * u,
+            createdAt: t - 3 * u,
             goingCount: 8,
             group: p.sundayLeague,
             key: "quiz-night",
             name: "Quiz night",
-            startTime: S(e, 2, 19, 30),
+            startTime: S(t, 2, 19, 30),
           },
           {
-            createdAt: e - 6 * u,
+            createdAt: t - 6 * u,
             goingCount: 12,
             group: p.bookClub,
             key: "december-meetup",
             name: "December meetup",
-            startTime: S(e, 5, 18, 30),
+            startTime: S(t, 5, 18, 30),
           },
         ],
-        groupSetups: [{ createdAt: e - 2 * s, group: p.flat }],
-        groupSuggestions: b(e, t),
-        joinRequests: C(e, t),
+        groupSetups: [{ createdAt: t - 2 * s, group: p.flat }],
+        groupSuggestions: b(t, n),
+        joinRequests: C(t, n),
+        mediaAlbums: [
+          {
+            count: 14,
+            group: p.hikers,
+            key: "hikers",
+            kinds: "photos",
+            otherSenderCount: 3,
+            sender: m.zara,
+            t: t - 40 * e,
+            tiles: ["photo", "photo", "photo", "photo"],
+          },
+          {
+            count: 3,
+            group: p.supperClub,
+            key: "supper-club",
+            kinds: "mixed",
+            otherSenderCount: 1,
+            sender: m.amara,
+            t: t - 3 * s,
+            tiles: ["photo", "video", "photo"],
+          },
+          {
+            count: 1,
+            group: p.bookClub,
+            key: "book-club",
+            kinds: "videos",
+            otherSenderCount: 0,
+            sender: m.priya,
+            t: t - u - 4 * s,
+            tiles: ["video"],
+          },
+        ],
         pastEvents: [
           {
-            createdAt: e - 9 * u,
+            createdAt: t - 9 * u,
             goingCount: 10,
             group: p.sundayLeague,
             key: "five-a-side-final",
             name: "Five-a-side final",
-            startTime: S(e, -1, 20, 0),
+            startTime: S(t, -1, 20, 0),
           },
         ],
         polls: [
@@ -102,7 +128,7 @@ __d(
             ],
             question: "Team offsite: which day works best?",
             selectableOptionsCount: 1,
-            t: e - u,
+            t: t - u,
             voterCount: 13,
           },
           {
@@ -116,7 +142,7 @@ __d(
             ],
             question: "Friday lunch: pizza or sushi?",
             selectableOptionsCount: 1,
-            t: e - 3 * s,
+            t: t - 3 * s,
             voterCount: 5,
           },
           {
@@ -131,7 +157,7 @@ __d(
             ],
             question: "Where should we hike on Saturday?",
             selectableOptionsCount: 0,
-            t: e - u - 5 * s,
+            t: t - u - 5 * s,
             voterCount: 6,
           },
         ],

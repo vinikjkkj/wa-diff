@@ -97,23 +97,27 @@ __d(
       ]),
       y = new Set(["AD_OBJECT_HOVER", "ACTION_BAR", "AD_PREVIEW_CARD"]),
       C = new Set(["NEW_AD_OBJECT", "LEARNING", "LEARNING_LIMITED"]),
-      b = 50;
-    function v(e, t) {
+      b = 50,
+      v = new Set(["AMD_ADS_CREATION_FLOW", "GUIDANCE_CARD_CREATION"]);
+    function S(e, t) {
       return (
         t === void 0 && (t = "Mid-Flight Recommendation"),
-        h.has(e)
-          ? t === "Pre-Create Recommendation"
-            ? r("AdsAIUserInteractionSources")
-                .START_CHAT_FROM_GP6_PCR_ENTRYPOINT
-            : r("AdsAIUserInteractionSources")
-                .START_CHAT_FROM_GP1_MFR_ENTRYPOINT
-          : y.has(e)
-            ? r("AdsAIUserInteractionSources")
-                .START_CHAT_FROM_GP1_NON_MFR_ENTRYPOINT
-            : null
+        v.has(e)
+          ? r("AdsAIUserInteractionSources")
+              .START_CHAT_FROM_GP3_CREATION_ENTRYPOINT
+          : h.has(e)
+            ? t === "Pre-Create Recommendation"
+              ? r("AdsAIUserInteractionSources")
+                  .START_CHAT_FROM_GP6_PCR_ENTRYPOINT
+              : r("AdsAIUserInteractionSources")
+                  .START_CHAT_FROM_GP1_MFR_ENTRYPOINT
+            : y.has(e)
+              ? r("AdsAIUserInteractionSources")
+                  .START_CHAT_FROM_GP1_NON_MFR_ENTRYPOINT
+              : null
       );
     }
-    function S(e, t) {
+    function R(e, t) {
       if (
         (t === void 0 && (t = "Mid-Flight Recommendation"),
         t === "Pre-Create Recommendation")
@@ -127,10 +131,10 @@ __d(
       }
       return null;
     }
-    function R() {
+    function L() {
       return !r("justknobx")._("6758") && r("gkx")("16218");
     }
-    function L(e, t, n, r) {
+    function E(e, t, n, r) {
       return e === "advantage_plus_audience"
         ? s._(/*BTDS*/ "")
         : e === "advanced_campaign_budget"
@@ -142,13 +146,13 @@ __d(
               : e === "ctx_sabr_cbo"
                 ? s._(/*BTDS*/ "")
                 : e === "ig_surfaces_manual_placements"
-                  ? R()
+                  ? L()
                     ? s._(/*BTDS*/ "")
                     : s._(/*BTDS*/ "")
                   : o("MAIBAGoldenPathEntrypointConstants")
                       .MAIBA_GUIDANCE_PROMPT;
     }
-    function E(e, t, n, a) {
+    function k(e, t, n, a) {
       var i,
         l = t.replace("_", " "),
         u = (i = n == null ? void 0 : n.length) != null ? i : 1,
@@ -184,12 +188,12 @@ __d(
             ? s._(/*BTDS*/ "")
             : o("MAIBAGoldenPathEntrypointConstants").MAIBA_GUIDANCE_PROMPT;
     }
-    var k = new Set(["ad", "ad_set", "campaign", "ad_account"]);
-    function I(e, t, n) {
+    var I = new Set(["ad", "ad_set", "campaign", "ad_account"]);
+    function T(e, t, n) {
       var o,
         a = (o = n == null ? void 0 : n.length) != null ? o : 1,
         i = e != null ? e : "default",
-        l = k.has(t) ? t : "default";
+        l = I.has(t) ? t : "default";
       return a === 1
         ? s._(/*BTDS*/ "", [
             s._enum(l, r("MAIBAGP6AdObjectLevelSingular$FbtEnum")),
@@ -200,16 +204,16 @@ __d(
             s._enum(i, r("MAIBAGP6RecommendationTypePromptString$FbtEnum")),
           ]);
     }
-    I.displayName = I.name + " [from " + i.id + "]";
-    function T(e, t, n, r, o) {
+    T.displayName = T.name + " [from " + i.id + "]";
+    function D(e, t, n, r, o) {
       return (
         o === void 0 && (o = "Mid-Flight Recommendation"),
         o === "Pre-Create Recommendation"
-          ? I(e, t, n)
+          ? T(e, t, n)
           : o === "Pre-Flight Recommendation"
-            ? L(e, t, n, r)
+            ? E(e, t, n, r)
             : o === "Mid-Flight Recommendation"
-              ? E(e, t, n, r)
+              ? k(e, t, n, r)
               : (function () {
                   throw Error(
                     "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -218,30 +222,30 @@ __d(
                 })()
       );
     }
-    function D(e) {
+    function x(e) {
       return e === "CAPI_SETUP_ESTIMATED_DAILY_RESULTS"
         ? s._(/*BTDS*/ "")
         : o("MAIBAGoldenPathEntrypointConstants").MAIBA_GUIDANCE_PROMPT;
     }
-    var x = {
+    var $ = {
       padding0: { paddingInlineStart: "x1c1uobl", $$css: !0 },
       padding6: { paddingInlineStart: "x25sj25", $$css: !0 },
       padding12: { paddingInlineStart: "x1g0dm76", $$css: !0 },
       padding24: { paddingInlineStart: "x13jy36j", $$css: !0 },
     };
-    function $(e) {
-      return e >= 110
-        ? x.padding24
-        : e >= 85
-          ? x.padding12
-          : e >= 50
-            ? x.padding6
-            : x.padding0;
-    }
     function P(e) {
-      return e == null ? null : typeof e == "string" ? e : String(e);
+      return e >= 110
+        ? $.padding24
+        : e >= 85
+          ? $.padding12
+          : e >= 50
+            ? $.padding6
+            : $.padding0;
     }
     function N(e) {
+      return e == null ? null : typeof e == "string" ? e : String(e);
+    }
+    function M(e) {
       var t = e.liftEstimation,
         n = e.liftEstimationHeader,
         r = e.mfrCardBody,
@@ -261,10 +265,10 @@ __d(
         ad_object_level: p,
         recommendation_id: s,
         additional_info: JSON.stringify({
-          lift_estimation_header: P(n),
-          lift_estimation: P(t),
+          lift_estimation_header: N(n),
+          lift_estimation: N(t),
           recommendation_id: s,
-          mfr_card_body: P(r),
+          mfr_card_body: N(r),
           outcome_title: i,
           outcome_footer: a,
         }),
@@ -277,7 +281,7 @@ __d(
         prompt_id: l,
       };
     }
-    function M(e) {
+    function w(e) {
       var t,
         n = e.adAccountID,
         r = e.extraInfo,
@@ -301,7 +305,7 @@ __d(
         prompt_id: "gp6_pcr_entrypoint",
       };
     }
-    function w(e) {
+    function A(e) {
       var t = e.adAccountId,
         n = e.entrypoint,
         r = e.isEligible,
@@ -321,7 +325,7 @@ __d(
         y = e.viewerAdObjectLevel,
         C = null;
       (h != null &&
-        (C = N({
+        (C = M({
           liftEstimation: i != null ? i : "",
           liftEstimationHeader: l != null ? l : "",
           mfrCardBody: s,
@@ -350,7 +354,7 @@ __d(
           entrypoint_context: C,
         }));
     }
-    function A(e, t, n, o, a, i) {
+    function F(e, t, n, o, a, i) {
       if (e != null || t != null) return !1;
       var l = n.length === 0;
       if (l) return a == null;
@@ -361,19 +365,19 @@ __d(
         !(n.length === 1 && i === !1);
       return s && r("gkx")("18318");
     }
-    function F() {
+    function O() {
       return (
         r("gkx")("28937") ||
         ((r("justknobx")._("7639") || r("gkx")("29504")) &&
           r("qex")._("6056") === !0)
       );
     }
-    function O(e, t, n, r, a, i) {
-      return A(e, t, n, r, a, i) && F()
+    function B(e, t, n, r, a, i) {
+      return F(e, t, n, r, a, i) && O()
         ? o("MAIBAGP1AnalyzeTopicsUtil").SCORECARD_WEEKLY_REPORT_ID
         : o("MAIBAGP1AnalyzeTopicsUtil").getAnalyzeTopicPromptID(t, e != null);
     }
-    function B(e, t, n, r) {
+    function W(e, t, n, r) {
       var a,
         i,
         l = (a = r == null ? void 0 : r.promptCategory) != null ? a : "";
@@ -421,17 +425,17 @@ __d(
       (l.getMAIBAAnalysisPrompt = d),
       (l.transformRecommendationObject = _),
       (l.transformXFBRecommendationType = g),
-      (l.getGPEntrypointCallsite = v),
-      (l.getMAIBAPromptIDByRecommendationType = S),
-      (l.getMAIBAPromptByRecommendationType = T),
-      (l.getMAIBAPromptByEntrypoint = D),
-      (l.getDynamicHeaderPadding = $),
-      (l.buildMAIBAMFREntrypointContext = N),
-      (l.buildMAIBAPCREntrypointContext = M),
-      (l.logMAIBAMFREntrypointImpression = w),
-      (l.isEligibleForScorecardWithExposure = F),
-      (l.getActionBarPromptID = O),
-      (l.getActionBarChatOverrides = B));
+      (l.getGPEntrypointCallsite = S),
+      (l.getMAIBAPromptIDByRecommendationType = R),
+      (l.getMAIBAPromptByRecommendationType = D),
+      (l.getMAIBAPromptByEntrypoint = x),
+      (l.getDynamicHeaderPadding = P),
+      (l.buildMAIBAMFREntrypointContext = M),
+      (l.buildMAIBAPCREntrypointContext = w),
+      (l.logMAIBAMFREntrypointImpression = A),
+      (l.isEligibleForScorecardWithExposure = O),
+      (l.getActionBarPromptID = B),
+      (l.getActionBarChatOverrides = W));
   },
   226,
 );

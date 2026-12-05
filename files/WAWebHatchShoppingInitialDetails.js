@@ -7,26 +7,40 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     async function e(e, t) {
-      var n = await o("WAWebHatchShoppingApi").readProductDetails(e, t);
-      if (n.kind !== "Ok") return { result: n, initialSelection: null };
-      var r = o(
-          "WAWebHatchShoppingInitialSelections",
-        ).getShoppingInitialSelections(n.details),
-        a = o("WAWebHatchShoppingData").resolveShoppingVariant(n.details, r);
-      if (a == null || a.id === n.details.id)
+      if (
+        !("kind" in t) &&
+        o("WAWebHatchShoppingApi").isOrdinaryShoppingBrowserProduct(e)
+      ) {
+        var n = await o("WAWebHatchShoppingApi").readBrowserProductDetails(
+          e,
+          t,
+        );
         return {
-          result: n,
+          result: { kind: "Unavailable" },
+          initialSelection: null,
+          browserDetails: n.kind === "Ok" ? n.details : null,
+        };
+      }
+      var r = await o("WAWebHatchShoppingApi").readProductDetails(e, t);
+      if (r.kind !== "Ok") return { result: r, initialSelection: null };
+      var a = o(
+          "WAWebHatchShoppingInitialSelections",
+        ).getShoppingInitialSelections(r.details),
+        i = o("WAWebHatchShoppingData").resolveShoppingVariant(r.details, a);
+      if (i == null || i.id === r.details.id)
+        return {
+          result: r,
           initialSelection: {
-            selections: r,
-            details: n.details,
+            selections: a,
+            details: r.details,
             selectionFailure: null,
             autoSelectedAlternate: !1,
           },
         };
-      var i = await o("WAWebHatchShoppingApi").readProductDetails(e, t, a.id);
-      return i.kind === "Stale"
-        ? { result: i, initialSelection: null }
-        : { result: n, initialSelection: s(n.details, r, a.id, i) };
+      var l = await o("WAWebHatchShoppingApi").readProductDetails(e, t, i.id);
+      return l.kind === "Stale"
+        ? { result: l, initialSelection: null }
+        : { result: r, initialSelection: s(r.details, a, i.id, l) };
     }
     function s(e, t, n, r) {
       var a,

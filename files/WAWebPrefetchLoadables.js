@@ -24,6 +24,7 @@ __d(
     "WAWebConnGetters",
     "WAWebConnModel",
     "WAWebContactMsgInfoFlowLoadable",
+    "WAWebContactProximityPrefetchTrigger",
     "WAWebContextualBannerWrapperLoadable",
     "WAWebEditCaptureFlowLoadable",
     "WAWebEnvironment",
@@ -121,6 +122,9 @@ __d(
           o("WAWebEditCaptureFlowLoadable").requireBundle(),
           o("WAWebGroupMsgInfoFlowLoadable").requireBundle(),
           o("WAWebNewChatFlowLoadable").requireBundle(),
+          o(
+            "WAWebContactProximityPrefetchTrigger",
+          ).triggerContactProximityBootPrefetch(),
           o("WAWebNewGroupFlowLoadable").requireBundle(),
           o("WAWebSendProductModalLoadable").requireBundle(),
           o("WAWebAttachProductModalLoadable").requireBundle(),

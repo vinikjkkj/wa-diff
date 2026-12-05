@@ -30,7 +30,8 @@ __d(
         "plum",
         "violet",
       ],
-      u = {
+      u = "emerald",
+      c = {
         aqua: "#6ec3d4",
         blue: "#3f70ac",
         blue_gray: "#55626f",
@@ -56,33 +57,43 @@ __d(
         violet: "#5e53a7",
         white: "#f5f1eb",
       },
-      c = "color:",
-      d = 640,
-      m = 360,
-      p = 0.38,
-      _ = 0.05,
-      f = 0.6,
-      g = 0.12,
-      h = 0.9,
-      y = 1e4,
-      C = [1, 3, 5],
-      b = new Map();
-    function v(e) {
-      return e.startsWith(c);
+      d = "color:",
+      m = 640,
+      p = 360,
+      _ = 0.38,
+      f = 0.05,
+      g = 0.6,
+      h = 0.12,
+      y = 0.9,
+      C = 1e4,
+      b = [1, 3, 5],
+      v = 255,
+      S = [0.2126, 0.7152, 0.0722],
+      R = 0.04045,
+      L = 12.92,
+      E = 0.055,
+      k = 2.4,
+      I = 0.05,
+      T = new Map();
+    function D(e) {
+      return e.startsWith(d);
     }
-    function S(e) {
-      return "" + c + e;
+    function x(e) {
+      return "" + d + e;
     }
-    function R(e) {
-      return v(e) ? I(e.slice(c.length)) : null;
+    function $(e) {
+      return D(e) ? F(e.slice(d.length)) : null;
     }
-    function L(e) {
-      var t = T(e),
+    function P(e) {
+      return typeof e == "string" ? F(e) : null;
+    }
+    function N(e) {
+      var t = O(e),
         n = t.center,
         r = t.edge,
         o = t.middle,
-        a = Math.round(p * 100),
-        i = Math.round(f * 100);
+        a = Math.round(_ * 100),
+        i = Math.round(g * 100);
       return (
         "radial-gradient(ellipse at 50% " +
         a +
@@ -97,44 +108,50 @@ __d(
         " 100%)"
       );
     }
-    function E(e) {
-      var t = b.get(e);
+    function M(e) {
+      var t = B(c[e]),
+        n = (t + I) / I,
+        r = (1 + I) / (t + I);
+      return n > r;
+    }
+    function w(e) {
+      var t = T.get(e);
       if (t != null) return t;
       var n = o("WAPromiseTimeout").promiseTimeout(
-        k(e),
-        y,
-        "color background: took over " + y + " ms",
+        A(e),
+        C,
+        "color background: took over " + C + " ms",
       );
       return (
-        b.set(e, n),
+        T.set(e, n),
         n.catch(function () {
-          b.get(e) === n && b.delete(e);
+          T.get(e) === n && T.delete(e);
         }),
         n
       );
     }
-    async function k(t) {
+    async function A(t) {
       var n = self.performance.now(),
         a = self.OffscreenCanvas;
       if (typeof a != "function")
         throw r("err")("color background: no OffscreenCanvas");
-      var i = new a(d, m),
+      var i = new a(m, p),
         l = i.getContext("2d");
       if (l == null) throw r("err")("color background: no 2d context");
-      var s = T(t),
+      var s = O(t),
         u = s.center,
         c = s.edge,
-        _ = s.middle,
-        g = m * p;
-      (l.translate(d / 2, g),
-        l.scale((Math.SQRT2 * d) / 2, Math.SQRT2 * (m - g)));
-      var y = l.createRadialGradient(0, 0, 0, 0, 0, 1);
-      (y.addColorStop(0, u),
-        y.addColorStop(f, _),
-        y.addColorStop(1, c),
-        (l.fillStyle = y),
+        d = s.middle,
+        f = p * _;
+      (l.translate(m / 2, f),
+        l.scale((Math.SQRT2 * m) / 2, Math.SQRT2 * (p - f)));
+      var h = l.createRadialGradient(0, 0, 0, 0, 0, 1);
+      (h.addColorStop(0, u),
+        h.addColorStop(g, d),
+        h.addColorStop(1, c),
+        (l.fillStyle = h),
         l.fillRect(-1, -1, 2, 2));
-      var C = await i.convertToBlob({ quality: h, type: "image/jpeg" });
+      var C = await i.convertToBlob({ quality: y, type: "image/jpeg" });
       return (
         o("WALogger").LOG(
           e ||
@@ -151,7 +168,7 @@ __d(
         { columns: 1, rows: 1, tiles: [C] }
       );
     }
-    function I(e) {
+    function F(e) {
       var t;
       return (t = s.find(function (t) {
         return t === e;
@@ -159,12 +176,19 @@ __d(
         ? t
         : null;
     }
-    function T(e) {
-      var t = u[e];
-      return { center: D(t, 255, _), edge: D(t, 0, g), middle: t };
+    function O(e) {
+      var t = c[e];
+      return { center: W(t, 255, f), edge: W(t, 0, h), middle: t };
     }
-    function D(e, t, n) {
-      var r = C.map(function (r) {
+    function B(e) {
+      return b.reduce(function (t, n, r) {
+        var o = parseInt(e.slice(n, n + 2), 16) / v,
+          a = o <= R ? o / L : Math.pow((o + E) / (1 + E), k);
+        return t + S[r] * a;
+      }, 0);
+    }
+    function W(e, t, n) {
+      var r = b.map(function (r) {
         var o = parseInt(e.slice(r, r + 2), 16);
         return Math.round(o + (t - o) * n)
           .toString(16)
@@ -173,11 +197,14 @@ __d(
       return "#" + r.join("");
     }
     ((l.BACKGROUND_COLORS = s),
-      (l.isColorBackgroundId = v),
-      (l.getColorBackgroundId = S),
-      (l.getBackgroundColor = R),
-      (l.getColorBackgroundGradient = L),
-      (l.getColorBackgroundImage = E));
+      (l.DEFAULT_BACKGROUND_COLOR = u),
+      (l.isColorBackgroundId = D),
+      (l.getColorBackgroundId = x),
+      (l.getBackgroundColor = $),
+      (l.parseBackgroundColor = P),
+      (l.getColorBackgroundGradient = N),
+      (l.isColorBackgroundLight = M),
+      (l.getColorBackgroundImage = w));
   },
   98,
 );

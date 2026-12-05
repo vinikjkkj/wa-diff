@@ -8,8 +8,10 @@ __d(
     "WAWebHatchJsonReaders",
     "WAWebHatchShoppingData",
     "WAWebHatchShoppingReadOptions",
+    "WAWebHatchUrl",
     "WAWebHatchVmConnection",
     "WAWebHatchVmTransport",
+    "err",
     "getErrorSafe",
     "gkx",
   ],
@@ -30,18 +32,17 @@ __d(
       C,
       b,
       v,
-      S = new WeakMap(),
-      R = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-    async function L(t, n, a) {
-      a === void 0 && (a = t.productId);
-      var i = A(t);
-      if (
-        i == null ||
-        !o("WAWebHatchShoppingData").isShoppingId(a) ||
-        !O(t, n, "preflight")
-      )
-        return (
-          k(
+      S,
+      R,
+      L = new WeakMap(),
+      E = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    async function k(t, n, r) {
+      r === void 0 && (r = t.productId);
+      var a = U(t);
+      return a == null ||
+        !o("WAWebHatchShoppingData").isShoppingId(r) ||
+        !H(t, n, "preflight")
+        ? (P(
             e ||
               (e = babelHelpers.taggedTemplateLiteralLoose([
                 "hatch-shopping-details: stage=preflight outcome=Unavailable supportedType=",
@@ -49,128 +50,242 @@ __d(
                 " productIdValid=",
                 "",
               ])),
-            i != null,
+            a != null,
             t.unavailable,
-            o("WAWebHatchShoppingData").isShoppingId(a),
+            o("WAWebHatchShoppingData").isShoppingId(r),
           ),
-          { kind: "Unavailable" }
-        );
-      if (!W(n))
+          { kind: "Unavailable" })
+        : D({
+            seed: t,
+            fence: n,
+            type: a,
+            path: function () {
+              var e, n;
+              return o("WAWebHatchVmTransport").JarvisPaths.SHOPPING(
+                r,
+                a,
+                (e = (n = t.connector) == null ? void 0 : n.id) != null
+                  ? e
+                  : null,
+                o("WAWebHatchShoppingReadOptions").getShoppingReadOptions(t),
+              );
+            },
+            decode: function (n) {
+              var e = o("WAWebHatchShoppingData").decodeShoppingDetails(
+                o("WAWebHatchJsonReaders").readObject(n, "data"),
+                t,
+                r,
+              );
+              return e == null ? null : { details: e };
+            },
+          });
+    }
+    function I(e) {
+      return (
+        e.productType === "browser" &&
+        (e.resultKind == null || e.resultKind === "product") &&
+        e.provider == null &&
+        e.connector == null
+      );
+    }
+    async function T(e, t) {
+      var n = o("WAWebHatchUrl").toHttpsUrl(e.product.productUrl);
+      return !I(e) || e.unavailable || n == null
+        ? { kind: "Unavailable" }
+        : H(e, t, "preflight")
+          ? D({
+              seed: e,
+              fence: t,
+              type: "browser_product_details",
+              path: function () {
+                return o(
+                  "WAWebHatchVmTransport",
+                ).JarvisPaths.SHOPPING_BROWSER_DETAILS({
+                  productUrl: n,
+                  productName: e.product.title,
+                  brand: e.product.brand === "" ? null : e.product.brand,
+                });
+              },
+              decode: function (n) {
+                if (!o("WAWebHatchJsonReaders").isObject(n)) return null;
+                if (o("WAWebHatchJsonReaders").readField(n, "data") == null)
+                  return o("WAWebHatchJsonReaders").readField(n, "type") ===
+                    "browser_product_details" ||
+                    o("WAWebHatchJsonReaders").readBool(
+                      n,
+                      "is_tryon_eligible",
+                    ) != null
+                    ? { details: null }
+                    : null;
+                var t = o(
+                  "WAWebHatchShoppingData",
+                ).decodeShoppingBrowserDetails(
+                  o("WAWebHatchJsonReaders").readObject(n, "data"),
+                  e,
+                );
+                return t == null ? null : { details: t };
+              },
+            })
+          : (P(
+              s ||
+                (s = babelHelpers.taggedTemplateLiteralLoose([
+                  "hatch-shopping-details: stage=preflight outcome=Unavailable supportedType=true",
+                ])),
+            ),
+            { kind: "Unavailable" });
+    }
+    async function D(e) {
+      var t = e.decode,
+        n = e.fence,
+        a = e.path,
+        i = e.seed,
+        l = e.type;
+      if (!z(n))
         return (
-          k(
-            s ||
-              (s = babelHelpers.taggedTemplateLiteralLoose([
+          P(
+            u ||
+              (u = babelHelpers.taggedTemplateLiteralLoose([
                 "hatch-shopping-details: stage=preflight outcome=Stale",
               ])),
           ),
           { kind: "Stale" }
         );
+      var s = "connect";
       try {
-        var l, h;
-        k(
-          u ||
-            (u = babelHelpers.taggedTemplateLiteralLoose([
+        P(
+          c ||
+            (c = babelHelpers.taggedTemplateLiteralLoose([
               "hatch-shopping-details: stage=connect type=",
               "",
             ])),
-          i,
+          l,
         );
-        var y = await o("WAWebHatchVmConnection").connectHatchVmApi();
-        if (!W(n) || !O(t, n, "after-connect"))
+        var C = await o("WAWebHatchVmConnection").connectHatchVmApi();
+        if (!z(n) || !H(i, n, "after-connect"))
           return (
-            k(
-              c ||
-                (c = babelHelpers.taggedTemplateLiteralLoose([
+            P(
+              d ||
+                (d = babelHelpers.taggedTemplateLiteralLoose([
                   "hatch-shopping-details: stage=after-connect outcome=Stale",
                 ])),
             ),
             { kind: "Stale" }
           );
-        if (y == null)
+        if (C == null)
           return (
-            k(
-              d ||
-                (d = babelHelpers.taggedTemplateLiteralLoose([
+            P(
+              m ||
+                (m = babelHelpers.taggedTemplateLiteralLoose([
                   "hatch-shopping-details: stage=after-connect outcome=ReadFailed noSession=true",
                 ])),
             ),
             { kind: "ReadFailed" }
           );
-        k(
-          m ||
-            (m = babelHelpers.taggedTemplateLiteralLoose([
-              "hatch-shopping-details: stage=get type=",
-              "",
-            ])),
-          i,
-        );
-        var C = await y.request(
-          "GET",
-          o("WAWebHatchVmTransport").JarvisPaths.SHOPPING(
-            a,
-            i,
-            (l = (h = t.connector) == null ? void 0 : h.id) != null ? l : null,
-            o("WAWebHatchShoppingReadOptions").getShoppingReadOptions(t),
-          ),
-          { timeoutMs: 6e4 },
-        );
-        if ((E(C), !W(n) || !O(t, n, "after-response")))
+        ((s = "request"),
+          P(
+            p ||
+              (p = babelHelpers.taggedTemplateLiteralLoose([
+                "hatch-shopping-details: stage=get type=",
+                "",
+              ])),
+            l,
+          ));
+        var b = await C.request("GET", a(), {
+          timeoutMs: 6e4,
+          responseShape:
+            l === "browser_product_details"
+              ? "flat-or-envelope"
+              : "service-default",
+        });
+        if (($(b), !z(n) || !H(i, n, "after-response")))
           return (
-            k(
-              p ||
-                (p = babelHelpers.taggedTemplateLiteralLoose([
+            P(
+              _ ||
+                (_ = babelHelpers.taggedTemplateLiteralLoose([
                   "hatch-shopping-details: stage=after-response outcome=Stale",
                 ])),
             ),
             { kind: "Stale" }
           );
-        if (C.kind !== "Ok") return { kind: "Failed", call: C };
-        var b = o("WAWebHatchJsonReaders").readField(C.value, "type"),
-          v =
-            b == null || b === i
-              ? o("WAWebHatchShoppingData").decodeShoppingDetails(
-                  o("WAWebHatchJsonReaders").readObject(C.value, "data"),
-                  t,
-                  a,
-                )
+        if (b.kind !== "Ok") return { kind: "Failed", call: b };
+        s = "decode";
+        var v = o("WAWebHatchJsonReaders").readField(b.value, "type"),
+          S =
+            v == null ||
+            v === l ||
+            (l === "browser_product_details" && v === "product_details")
+              ? t(b.value)
               : null;
         return (
-          k(
-            _ ||
-              (_ = babelHelpers.taggedTemplateLiteralLoose([
+          P(
+            f ||
+              (f = babelHelpers.taggedTemplateLiteralLoose([
                 "hatch-shopping-details: stage=decode outcome=",
                 "",
               ])),
-            v == null ? "ReadFailed" : "Ok",
+            S == null ? "ReadFailed" : "Ok",
           ),
-          v == null ? { kind: "ReadFailed" } : { kind: "Ok", details: v }
+          S == null
+            ? { kind: "ReadFailed" }
+            : { kind: "Ok", details: S.details }
         );
       } catch (e) {
-        return (
-          k(
-            f ||
-              (f = babelHelpers.taggedTemplateLiteralLoose([
+        if (
+          (P(
+            g ||
+              (g = babelHelpers.taggedTemplateLiteralLoose([
                 "hatch-shopping-details: stage=read outcome=ReadFailed exception=true",
               ])),
           ),
+          l === "browser_product_details")
+        ) {
+          var R = x(e);
           o("WALogger")
             .WARN(
-              g ||
-                (g = babelHelpers.taggedTemplateLiteralLoose([
+              h ||
+                (h = babelHelpers.taggedTemplateLiteralLoose([
+                  "hatch-shopping: browser detail read failed stage=",
+                  " category=",
+                  "",
+                ])),
+              s,
+              R,
+            )
+            .catching(r("err")("Browser shopping detail %s failed (%s)", s, R))
+            .sendLogs("hatch-shopping-browser-detail-read-failed");
+        } else
+          o("WALogger")
+            .WARN(
+              y ||
+                (y = babelHelpers.taggedTemplateLiteralLoose([
                   "hatch-shopping: detail read failed",
                 ])),
             )
             .catching(r("getErrorSafe")(e))
-            .sendLogs("hatch-shopping-detail-read-failed"),
-          { kind: "ReadFailed" }
-        );
+            .sendLogs("hatch-shopping-detail-read-failed");
+        return { kind: "ReadFailed" };
       }
     }
-    function E(e) {
+    function x(e) {
+      return (function (t) {
+        return e instanceof TypeError
+          ? "TypeError"
+          : e instanceof URIError
+            ? "URIError"
+            : e instanceof RangeError
+              ? "RangeError"
+              : e instanceof SyntaxError
+                ? "SyntaxError"
+                : e instanceof Error
+                  ? "Error"
+                  : "NonError";
+      })(!0);
+    }
+    function $(e) {
       var t = e.kind === "Rejected" ? e.statusCode : null;
-      k(
-        h ||
-          (h = babelHelpers.taggedTemplateLiteralLoose([
+      P(
+        C ||
+          (C = babelHelpers.taggedTemplateLiteralLoose([
             "hatch-shopping-details: stage=response result=",
             " httpStatus=",
             "",
@@ -179,7 +294,7 @@ __d(
         t != null ? t : "not-reported",
       );
     }
-    function k(e) {
+    function P(e) {
       if (r("gkx")("16539")) {
         for (
           var t = arguments.length, n = new Array(t > 1 ? t - 1 : 0), a = 1;
@@ -197,16 +312,16 @@ __d(
           .devConsole();
       }
     }
-    function I(e) {
-      return $(e) != null;
+    function N(e) {
+      return F(e) != null;
     }
-    async function T(e, t) {
+    async function M(e, t) {
       var n,
         r,
-        o = $(e),
+        o = F(e),
         a = t.sourceKey;
-      if (o == null || a == null || !B(t)) return { kind: "Unavailable" };
-      if (!W(t)) return { kind: "Stale" };
+      if (o == null || a == null || !G(t)) return { kind: "Unavailable" };
+      if (!z(t)) return { kind: "Stale" };
       var i = JSON.stringify([
           t.accountKey,
           t.vmKey,
@@ -215,14 +330,14 @@ __d(
           (n = e.seed.connector) == null ? void 0 : n.id,
           o,
         ]),
-        l = (r = S.get(a)) != null ? r : new Map(),
+        l = (r = L.get(a)) != null ? r : new Map(),
         s = l.get(i);
       if (s != null)
         return s.kind === "Accepted"
-          ? babelHelpers.extends({}, s, { visible: q(t) })
+          ? babelHelpers.extends({}, s, { visible: j(t) })
           : s;
-      (l.set(i, { kind: "Pending" }), S.set(a, l));
-      var u = await D(o, t);
+      (l.set(i, { kind: "Pending" }), L.set(a, l));
+      var u = await w(o, t);
       e: {
         if (u.kind === "Accepted") {
           l.set(i, u);
@@ -239,11 +354,11 @@ __d(
       }
       return u;
     }
-    async function D(e, t) {
+    async function w(e, t) {
       var n = !1;
       try {
         var a = await o("WAWebHatchVmConnection").connectHatchVmApi();
-        if (!W(t) || !B(t)) return { kind: "Stale" };
+        if (!z(t) || !G(t)) return { kind: "Stale" };
         if (a == null) return { kind: "Unavailable" };
         var i = new TextEncoder().encode(
           JSON.stringify(
@@ -260,13 +375,13 @@ __d(
           o("WAWebHatchVmTransport").JarvisPaths.SHOPPING_EVENTS,
           { body: i, timeoutMs: 12e4 },
         );
-        return x(l, e, t);
+        return A(l, e, t);
       } catch (e) {
         return (
           o("WALogger")
             .WARN(
-              y ||
-                (y = babelHelpers.taggedTemplateLiteralLoose([
+              b ||
+                (b = babelHelpers.taggedTemplateLiteralLoose([
                   "hatch-shopping: intent handoff failed sent=",
                   "",
                 ])),
@@ -278,7 +393,7 @@ __d(
         );
       }
     }
-    function x(e, t, n) {
+    function A(e, t, n) {
       if (e.kind === "Rejected") {
         var r = e.statusCode;
         if (r != null && r < 500 && r !== 408 && r !== 429)
@@ -286,18 +401,18 @@ __d(
       }
       if (e.kind === "Failure" && e.reason === "NO_CHANNEL")
         return { kind: "Unavailable" };
-      var o = e.kind === "Ok" ? U(e.value, t, n.sessionId) : null;
+      var o = e.kind === "Ok" ? K(e.value, t, n.sessionId) : null;
       return o == null
         ? { kind: "Uncertain", call: e }
-        : { kind: "Accepted", ack: o, visible: q(n) };
+        : { kind: "Accepted", ack: o, visible: j(n) };
     }
-    function $(e) {
+    function F(e) {
       var t = e.details,
         n = e.seed;
-      return n.unavailable || (e.widgetId != null && !w(e.widgetId))
+      return n.unavailable || (e.widgetId != null && !q(e.widgetId))
         ? null
         : n.provider != null
-          ? N(e)
+          ? B(e)
           : e.type !== "buy" || n.primaryAction != null
             ? null
             : n.productType === "browser"
@@ -307,9 +422,9 @@ __d(
                     product_url: n.product.productUrl,
                   }
                 : null
-              : P(e);
+              : O(e);
     }
-    function P(e) {
+    function O(e) {
       var t,
         n = e.details,
         r = e.seed;
@@ -320,13 +435,13 @@ __d(
         ),
         i = (t = n.checkoutCreation) != null ? t : r.checkoutCreation;
       return a == null ||
-        !w(a.id) ||
+        !q(a.id) ||
         !i ||
         (n.checkoutCreation != null && a.id !== n.id)
         ? null
         : { type: "clicked_purchase", product_id: a.id };
     }
-    function N(e) {
+    function B(e) {
       var t = e.details,
         n = e.seed,
         r = n.connector,
@@ -335,8 +450,8 @@ __d(
         (r == null ? void 0 : r.productDetails) !== !0 ||
         t == null ||
         t.seed !== n ||
-        !w(a) ||
-        !w(r.id) ||
+        !q(a) ||
+        !q(r.id) ||
         n.productType !== "browser" ||
         (n.primaryAction !== "add_to_cart" &&
           (e.widgetId != null || n.primaryAction != null))
@@ -344,11 +459,11 @@ __d(
         return null;
       var i = e.type === "add" ? "add_to_cart" : "buy_now",
         l = o("WAWebHatchShoppingData").resolveShoppingVariant(t, e.selections);
-      return l == null || !w(l.id) || !t.actions.includes(i)
+      return l == null || !q(l.id) || !t.actions.includes(i)
         ? null
-        : M(e, a, l.id, t.id, r);
+        : W(e, a, l.id, t.id, r);
     }
-    function M(e, t, n, r, o) {
+    function W(e, t, n, r, o) {
       var a = e.type === "add" ? "clicked_add_to_cart" : "clicked_purchase",
         i =
           e.type === "add" && e.widgetId != null
@@ -365,13 +480,13 @@ __d(
             ? { type: a, product_id: n, connector: o.id }
             : null;
     }
-    function w(e) {
+    function q(e) {
       return (
         o("WAWebHatchShoppingData").isShoppingId(e, 160) &&
         new TextEncoder().encode(e).length <= 160
       );
     }
-    function A(e) {
+    function U(e) {
       if (e.unavailable) return null;
       if (e.provider != null) {
         var t;
@@ -385,22 +500,22 @@ __d(
           ? "listing_details"
           : null;
     }
-    function F(e) {
+    function V(e) {
       return (
         e.productType === "catalog" && e.provider == null && e.connector == null
       );
     }
-    function O(e, t, n) {
-      if (!("kind" in t)) return B(t, n);
-      var r = t.sessionId == null || R.test(t.sessionId),
+    function H(e, t, n) {
+      if (!("kind" in t)) return G(t, n);
+      var r = t.sessionId == null || E.test(t.sessionId),
         a = o("WAWebHatchFrontendGating").isHatchShoppingFeatureEnabled(),
         i = t.isVmCurrent(),
-        l = F(e) && r && a && i;
+        l = V(e) && r && a && i;
       return (
         l ||
-          k(
-            C ||
-              (C = babelHelpers.taggedTemplateLiteralLoose([
+          P(
+            v ||
+              (v = babelHelpers.taggedTemplateLiteralLoose([
                 "hatch-shopping-details: stage=",
                 " check=blocked sessionValid=",
                 " featureEnabled=",
@@ -415,8 +530,8 @@ __d(
         l
       );
     }
-    function B(e, t) {
-      var n = e.sessionId == null || R.test(e.sessionId),
+    function G(e, t) {
+      var n = e.sessionId == null || E.test(e.sessionId),
         r = e.accountKey !== "",
         a = e.vmKey !== "",
         i = o("WAWebHatchFrontendGating").isHatchShoppingFeatureEnabled(),
@@ -425,9 +540,9 @@ __d(
       return (
         t != null &&
           !s &&
-          k(
-            b ||
-              (b = babelHelpers.taggedTemplateLiteralLoose([
+          P(
+            S ||
+              (S = babelHelpers.taggedTemplateLiteralLoose([
                 "hatch-shopping-details: stage=",
                 " check=blocked sessionValid=",
                 " hasAccount=",
@@ -446,22 +561,22 @@ __d(
         s
       );
     }
-    function W(e) {
+    function z(e) {
       var t;
       return (
         ((t = e.signal) == null ? void 0 : t.aborted) !== !0 &&
         e.isViewCurrent()
       );
     }
-    function q(e) {
+    function j(e) {
       try {
-        return W(e) && B(e);
+        return z(e) && G(e);
       } catch (e) {
         return (
           o("WALogger")
             .WARN(
-              v ||
-                (v = babelHelpers.taggedTemplateLiteralLoose([
+              R ||
+                (R = babelHelpers.taggedTemplateLiteralLoose([
                   "hatch-shopping: accepted visibility check failed",
                 ])),
             )
@@ -471,7 +586,7 @@ __d(
         );
       }
     }
-    function U(e, t, n) {
+    function K(e, t, n) {
       var r,
         a = (r = o("WAWebHatchJsonReaders")).readString(e, "session_id"),
         i = r.readString(e, "type"),
@@ -485,7 +600,7 @@ __d(
         s !== "main" ||
         a == null ||
         u == null ||
-        !V(a, u, n) ||
+        !Q(a, u, n) ||
         (t.product_id != null && c !== t.product_id)
         ? null
         : {
@@ -497,13 +612,15 @@ __d(
             productId: c,
           };
     }
-    function V(e, t, n) {
-      return R.test(e) && (n == null ? !t : t && e === n);
+    function Q(e, t, n) {
+      return E.test(e) && (n == null ? !t : t && e === n);
     }
-    ((l.readProductDetails = L),
-      (l.getShoppingIntentAvailable = I),
-      (l.dispatchShoppingIntent = T),
-      (l.isOrdinaryShoppingCatalogue = F));
+    ((l.readProductDetails = k),
+      (l.isOrdinaryShoppingBrowserProduct = I),
+      (l.readBrowserProductDetails = T),
+      (l.getShoppingIntentAvailable = N),
+      (l.dispatchShoppingIntent = M),
+      (l.isOrdinaryShoppingCatalogue = V));
   },
   98,
 );

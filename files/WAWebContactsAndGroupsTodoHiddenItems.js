@@ -14,9 +14,9 @@ __d(
     function c() {
       return o("WAWebContactsAndGroupsSampleData").isSampleDataOn() ? _() : f();
     }
-    function d(e, t, n) {
-      var r = e.get(g(t));
-      return r != null && h(r, n);
+    function d(e, t, n, r) {
+      var o = e.get(g(t));
+      return o != null && h(o, n) && (r == null || r <= o);
     }
     function m(e, t) {
       var n = o("WAWebContactsAndGroupsSampleData").isSampleDataOn(),

@@ -64,97 +64,98 @@ __d(
       z,
       j,
       K,
-      Q = 8,
-      X = 3,
-      Y = 8,
-      J = 32,
-      Z = 32 * 1024,
-      ee = 1e3,
-      te = new Map(),
-      ne = o("WAWebVoipRelayConnectionUtils").createEmptyConnectionStats(),
-      re = 0,
+      Q,
+      X = 8,
+      Y = 3,
+      J = 8,
+      Z = 32,
+      ee = 32 * 1024,
+      te = 1e3,
+      ne = new Map(),
+      re = o("WAWebVoipRelayConnectionUtils").createEmptyConnectionStats(),
       oe = 0,
-      ae = null,
-      ie = new Map(),
+      ae = 0,
+      ie = null,
       le = new Map(),
-      se = 0,
-      ue = new Map(),
-      ce = new Set(),
+      se = new Map(),
+      ue = 0,
+      ce = new Map(),
       de = new Set(),
-      me = !1,
+      me = new Set(),
       pe = !1,
       _e = !1,
       fe = !1,
       ge = !1,
       he = !1,
-      ye = null,
-      Ce = {
+      ye = !1,
+      Ce = null,
+      be = {
         aborted: o("WAWebVoipWebTransportCallSummary").WtRelayOutcome.Aborted,
         handshake_timeout: o("WAWebVoipWebTransportCallSummary").WtRelayOutcome
           .Timeout,
         connection_timeout: o("WAWebVoipWebTransportCallSummary").WtRelayOutcome
           .Timeout,
       },
-      be = null,
       ve = null,
-      Se = !1,
+      Se = null,
       Re = !1,
-      Le = null;
-    function Ee(t) {
+      Le = !1,
+      Ee = null;
+    function ke(t) {
       (o("WALogger").LOG(
         e ||
           (e = babelHelpers.taggedTemplateLiteralLoose([
             "voip: [WebTransportConnectionManager] Fallback handler registered",
           ])),
       ),
-        (be = t));
+        (ve = t));
     }
-    function ke(e) {
-      ve = e;
-    }
-    function Ie() {
-      (Ke(),
-        Ge(),
-        fe || hn(),
-        Te(),
-        (_e = !0),
-        ce.clear(),
-        de.clear(),
-        (he = !1),
-        (ye = null),
-        (Se = !1),
-        (qe = !1),
-        (Re = !1),
-        (Ue = !1),
-        Ct.clear(),
-        (bt = 0),
-        vt.clear(),
-        Mt(),
-        o("WAWebVoipGatingUtils").resetWebTransportFallbackState());
+    function Ie(e) {
+      Se = e;
     }
     function Te() {
-      var e = De();
-      if (ie.size > e.size) {
-        e.size === 0 && Me();
-        for (var t of Array.from(ie.keys())) e.has(t) || dn(t);
-      }
-      (ue.clear(),
-        ce.clear(),
+      (Qe(),
+        ze(),
+        ge || Ln(),
+        De(),
+        (fe = !0),
         de.clear(),
-        fe || (le.clear(), (Le = null)),
-        e.size > 0 && $e(e));
+        me.clear(),
+        (ye = !1),
+        (Ce = null),
+        (Re = !1),
+        (Ue = !1),
+        (Le = !1),
+        (Ve = !1),
+        bt.clear(),
+        (vt = 0),
+        St.clear(),
+        qt(),
+        o("WAWebVoipGatingUtils").resetWebTransportFallbackState());
     }
     function De() {
+      var e = xe();
+      if (le.size > e.size) {
+        e.size === 0 && we();
+        for (var t of Array.from(le.keys())) e.has(t) || yn(t);
+      }
+      (ce.clear(),
+        de.clear(),
+        me.clear(),
+        ge || (se.clear(), (Ee = null)),
+        e.size > 0 && Pe(e));
+    }
+    function xe() {
       var e = new Set();
-      if (!fe) return e;
-      for (var t of ie) {
+      if (!ge) return e;
+      for (var t of le) {
         var n = t[0],
           r = t[1];
-        xe(r, le.get(n)) && e.add(n);
+        $e(r, se.get(n)) && e.add(n);
       }
       return e;
     }
-    function xe(e, t) {
+    function $e(e, t) {
       return (
         t != null &&
         !e.cleanupRequested &&
@@ -166,36 +167,36 @@ __d(
         e.relayConnectionInfo.authToken === t.authToken
       );
     }
-    function $e(e) {
+    function Pe(e) {
       var t;
       for (var n of e) {
         var r,
-          a = (r = ie.get(n)) == null ? void 0 : r.clusterDomain;
-        a != null && ue.set(a, n);
+          a = (r = le.get(n)) == null ? void 0 : r.clusterDomain;
+        a != null && ce.set(a, n);
       }
-      (se++,
+      (ue++,
         (t = o(
           "WAWebVoipWebTransportDataChannelThreadManager",
         ).getWebTransportDataChannelThread()) == null ||
-          t.resetDatagramHealth(se));
+          t.resetDatagramHealth(ue));
     }
-    function Pe(e) {
-      if (fe) {
-        if (((fe = !1), !e)) {
-          (Ne(), le.clear(), (Le = null), hn());
+    function Ne(e) {
+      if (ge) {
+        if (((ge = !1), !e)) {
+          (Me(), se.clear(), (Ee = null), Ln());
           return;
         }
-        Fe();
-      }
-    }
-    function Ne() {
-      if (ie.size !== 0) {
-        Me();
-        for (var e of Array.from(ie.keys())) dn(e);
-        (ue.clear(), Jt());
+        Oe();
       }
     }
     function Me() {
+      if (le.size !== 0) {
+        we();
+        for (var e of Array.from(le.keys())) yn(e);
+        (ce.clear(), an());
+      }
+    }
+    function we() {
       o("WAWebVoipWebTransportDataChannelThreadManager")
         .stopWebTransportDataChannelWorker()
         .catch(function (e) {
@@ -210,51 +211,51 @@ __d(
             .sendLogs("webtransport-stale-worker-stop-failed");
         });
     }
-    function we() {
-      if (((he = !0), !Ye())) {
-        if (Je()) {
+    function Ae() {
+      if (((ye = !0), !Je())) {
+        if (Ze()) {
           if (o("WAWebVoipGatingUtils").isWebTransportUntilAcceptEnabled()) {
-            je(
+            Ke(
               0,
               o("WAWebVoipWebTransportCallSummary").WtFallbackReason
                 .NoReadyAfterAcceptTimeout,
             );
             return;
           }
-          ze();
+          je();
           return;
         }
-        var e = ye;
-        e != null && et(e, !0);
+        var e = Ce;
+        e != null && tt(e, !0);
       }
     }
-    function Ae(e, t) {
+    function Fe(e, t) {
       !o("WAWebVoipCallStateUtils").isCallRinging(e) ||
         o("WAWebVoipCallStateUtils").isCallRinging(t) ||
         o("WAWebVoipCallStateUtils").isCallTerminal(t) ||
-        Ye() ||
-        !Je() ||
+        Je() ||
+        !Ze() ||
         !o("WAWebVoipGatingUtils").isWebTransportUntilAcceptEnabled() ||
-        je(
+        Ke(
           0,
           o("WAWebVoipWebTransportCallSummary").WtFallbackReason
             .NoReadyDuringRingingTimeout,
         );
     }
-    function Fe() {
-      me ||
-        !_e ||
-        Se ||
+    function Oe() {
+      pe ||
+        !fe ||
+        Re ||
         !o("WAWebVoipGatingUtils").isWebTransportFastSetupEnabled() ||
-        (Cn(), yn(), ze());
+        (kn(), En(), je());
     }
-    var Oe = null,
-      Be = null,
-      We = !1,
+    var Be = null,
+      We = null,
       qe = !1,
-      Ue = !1;
-    function Ve() {
-      if (!(We || Oe != null)) {
+      Ue = !1,
+      Ve = !1;
+    function He() {
+      if (!(qe || Be != null)) {
         var e = o(
           "WAWebVoipGatingUtils",
         ).getWebTransportSctpFallbackTimeoutMs();
@@ -266,30 +267,30 @@ __d(
             ])),
           e,
         ),
-          (Oe = window.setTimeout(function () {
-            return Xe(e);
+          (Be = window.setTimeout(function () {
+            return Ye(e);
           }, e)));
       }
-    }
-    function He() {
-      Oe != null && (window.clearTimeout(Oe), (Oe = null));
     }
     function Ge() {
       Be != null && (window.clearTimeout(Be), (Be = null));
     }
     function ze() {
+      We != null && (window.clearTimeout(We), (We = null));
+    }
+    function je() {
       if (
         !(
           !o("WAWebVoipGatingUtils").isWebTransportFastSetupEnabled() ||
-          Se ||
-          Ye() ||
-          !Je() ||
+          Re ||
+          Je() ||
+          !Ze() ||
           (o("WAWebVoipCallStateUtils").isCallRinging(
             o("WAWebVoipLocalCallStateStore").getLocalCallState(),
           ) &&
             o("WAWebVoipGatingUtils").isWebTransportUntilAcceptEnabled())
         ) &&
-        Be == null
+        We == null
       ) {
         var e = o(
           "WAWebVoipGatingUtils",
@@ -302,11 +303,11 @@ __d(
             ])),
           e,
         ),
-          (Be = window.setTimeout(function () {
-            ((Be = null),
-              je(
+          (We = window.setTimeout(function () {
+            ((We = null),
+              Ke(
                 e,
-                he
+                ye
                   ? o("WAWebVoipWebTransportCallSummary").WtFallbackReason
                       .NoReadyAfterAcceptTimeout
                   : o("WAWebVoipWebTransportCallSummary").WtFallbackReason
@@ -315,13 +316,13 @@ __d(
           }, e)));
       }
     }
-    function je(e, t) {
-      if (!Ye()) {
+    function Ke(e, t) {
+      if (!Je()) {
         var n = [];
-        for (var r of ie) {
+        for (var r of le) {
           var a = r[0],
             i = r[1];
-          le.has(a) &&
+          se.has(a) &&
             i.state ===
               o("WAWebVoipRelayConnectionUtils").ConnectionState.Connecting &&
             n.push(a);
@@ -334,7 +335,7 @@ __d(
             ])),
           e,
         ),
-          et(t, !0, function () {
+          tt(t, !0, function () {
             for (var e of n)
               o(
                 "WAWebVoipWebTransportCallSummary",
@@ -346,16 +347,16 @@ __d(
           }));
       }
     }
-    function Ke() {
-      Qe();
-    }
     function Qe() {
-      (He(), (We = !1), (ge = !1));
+      Xe();
     }
-    function Xe(e) {
-      Oe = null;
+    function Xe() {
+      (Ge(), (qe = !1), (he = !1));
+    }
+    function Ye(e) {
+      Be = null;
       var t = [];
-      for (var n of ie) {
+      for (var n of le) {
         var r = n[0],
           a = n[1];
         a.state ===
@@ -370,7 +371,7 @@ __d(
           ])),
         e,
       ),
-        et(
+        tt(
           o("WAWebVoipWebTransportCallSummary").WtFallbackReason
             .NoInboundDatagramTimeout,
           !0,
@@ -386,24 +387,24 @@ __d(
           },
         ));
     }
-    function Ye() {
-      for (var e of ie) {
+    function Je() {
+      for (var e of le) {
         var t = e[0],
           n = e[1];
         if (
-          le.has(t) &&
+          se.has(t) &&
           n.state === o("WAWebVoipRelayConnectionUtils").ConnectionState.Open
         )
           return !0;
       }
       return !1;
     }
-    function Je() {
-      for (var e of ie) {
+    function Ze() {
+      for (var e of le) {
         var t = e[0],
           n = e[1];
         if (
-          le.has(t) &&
+          se.has(t) &&
           n.state ===
             o("WAWebVoipRelayConnectionUtils").ConnectionState.Connecting &&
           !n.cleanupRequested
@@ -412,10 +413,10 @@ __d(
       }
       return !1;
     }
-    function Ze(e) {
+    function et(e) {
       return e
         ? !1
-        : pe
+        : _e
           ? (o("WALogger").LOG(
               p ||
                 (p = babelHelpers.taggedTemplateLiteralLoose([
@@ -423,7 +424,7 @@ __d(
                 ])),
             ),
             !0)
-          : Ye()
+          : Je()
             ? (o("WALogger").LOG(
                 _ ||
                   (_ = babelHelpers.taggedTemplateLiteralLoose([
@@ -432,8 +433,8 @@ __d(
               ),
               !0)
             : o("WAWebVoipGatingUtils").isWebTransportFastSetupEnabled() &&
-                !We &&
-                Je()
+                !qe &&
+                Ze()
               ? (o("WALogger").LOG(
                   f ||
                     (f = babelHelpers.taggedTemplateLiteralLoose([
@@ -443,8 +444,8 @@ __d(
                 !0)
               : !1;
     }
-    function et(e, t, n) {
-      if ((t === void 0 && (t = !1), me))
+    function tt(e, t, n) {
+      if ((t === void 0 && (t = !1), pe))
         return (
           o("WALogger").LOG(
             g ||
@@ -454,7 +455,7 @@ __d(
           ),
           !1
         );
-      if (Se)
+      if (Re)
         return (
           o("WALogger").LOG(
             h ||
@@ -480,12 +481,12 @@ __d(
           ),
           !1
         );
-      if (Ze(t)) return !1;
-      var i = be;
+      if (et(t)) return !1;
+      var i = ve;
       if (i == null)
         return (
-          Re ||
-            ((Re = !0),
+          Le ||
+            ((Le = !0),
             o("WALogger").LOG(
               C ||
                 (C = babelHelpers.taggedTemplateLiteralLoose([
@@ -497,7 +498,7 @@ __d(
             )),
           !1
         );
-      ((Se = !0),
+      ((Re = !0),
         o("WAWebVoipWebTransportCallSummary").recordWtFallbackTriggered(a, e),
         n == null || n(),
         r("WAWebODS").incr("web.call.webtransport.fallback_to_sctp.triggered"),
@@ -508,7 +509,7 @@ __d(
             ])),
         ));
       try {
-        i(Le);
+        i(Ee);
       } catch (e) {
         o("WALogger")
           .ERROR(
@@ -523,8 +524,8 @@ __d(
       }
       return !0;
     }
-    function tt(e) {}
-    function nt(e, t) {
+    function nt(e) {}
+    function rt(e, t) {
       var n;
       return {
         state: o("WAWebVoipRelayConnectionUtils").ConnectionState.None,
@@ -550,30 +551,30 @@ __d(
         relayConnectionInfo: t,
       };
     }
-    function rt(e) {
+    function ot(e) {
       var t,
-        n = le.get(e);
+        n = se.get(e);
       return n != null
         ? n
-        : (t = ie.get(e)) == null
+        : (t = le.get(e)) == null
           ? void 0
           : t.relayConnectionInfo;
     }
-    function ot(e) {
+    function at(e) {
       e.connectionTimeout != null &&
         (window.clearTimeout(e.connectionTimeout),
         (e.connectionTimeout = null));
     }
-    function at(e, t, n) {
+    function it(e, t, n) {
       var a,
-        i = le.has(t);
+        i = se.has(t);
       if (
-        (ot(e),
+        (at(e),
         (a = o(
           "WAWebVoipWebTransportDataChannelThreadManager",
         ).getWebTransportDataChannelThread()) == null || a.close(t),
         (e.state = o("WAWebVoipRelayConnectionUtils").ConnectionState.Failed),
-        !me)
+        !pe)
       ) {
         r("WAWebODS").incr("web.call.webtransport.connect.failed");
         var l = e.clusterDomain;
@@ -583,16 +584,16 @@ __d(
           );
       }
       var s = e.clusterDomain;
-      s != null && ue.get(s) === t && ue.delete(s);
-      var u = ie.get(t) === e;
-      (u && (ie.delete(t), Nt(t)), i && u && ((ye = n), et(n)));
+      s != null && ce.get(s) === t && ce.delete(s);
+      var u = le.get(t) === e;
+      (u && (le.delete(t), Wt(t)), i && u && ((Ce = n), tt(n)));
     }
-    var it = /^wt\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.fna\.whatsapp\.net$/i;
-    function lt(e) {
+    var lt = /^wt\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.fna\.whatsapp\.net$/i;
+    function st(e) {
       var t = e.authToken,
         n = e.clusterDomain,
         r = e.token;
-      if (n == null || !st(n))
+      if (n == null || !ut(n))
         return (
           o("WALogger")
             .ERROR(
@@ -614,39 +615,39 @@ __d(
         a + "?" + i.toString()
       );
     }
-    function st(e) {
-      return e.endsWith(".whatsapp.com") || it.test(e);
-    }
     function ut(e) {
-      Ue ||
-        e == null ||
-        !it.test(e) ||
-        ((Ue = !0),
-        o("WAWebCoreActionsODS").logCallWebtransportFnaRelayTrafficSent());
+      return e.endsWith(".whatsapp.com") || lt.test(e);
     }
     function ct(e) {
-      var t = ie.get(e.connectionId);
+      Ve ||
+        e == null ||
+        !lt.test(e) ||
+        ((Ve = !0),
+        o("WAWebCoreActionsODS").logCallWebtransportFnaRelayTrafficSent());
+    }
+    function dt(e) {
+      var t = le.get(e.connectionId);
       if (t != null) {
         if (e.event === "first_stun_datagram_sent") {
-          le.has(e.connectionId) && e.relayGeneration === se && _n();
+          se.has(e.connectionId) && e.relayGeneration === ue && vn();
           return;
         }
         if (e.event === "first_relay_datagram_sent") {
-          le.has(e.connectionId) &&
-            e.relayGeneration === se &&
+          se.has(e.connectionId) &&
+            e.relayGeneration === ue &&
             (o("WAWebVoipWebTransportCallSummary").recordWtRelayTrafficSent(),
-            ut(t.clusterDomain));
+            ct(t.clusterDomain));
           return;
         }
         if (e.event === "first_datagram") {
-          (xt(e.connectionId),
-            le.has(e.connectionId) &&
-              e.relayGeneration === se &&
-              !We &&
-              ((We = !0),
+          (Ft(e.connectionId),
+            se.has(e.connectionId) &&
+              e.relayGeneration === ue &&
+              !qe &&
+              ((qe = !0),
+              ze(),
               Ge(),
-              He(),
-              !Se && !qe && ((qe = !0), ve == null || ve())));
+              !Re && !Ue && ((Ue = !0), Se == null || Se())));
           return;
         }
         if (e.stats != null) {
@@ -671,13 +672,13 @@ __d(
             (t.workerStats = e.stats));
         }
         var u = t.clusterDomain;
-        (u != null && ue.get(u) === e.connectionId && ue.delete(u), dt(e, t));
+        (u != null && ce.get(u) === e.connectionId && ce.delete(u), mt(e, t));
       }
     }
-    function dt(e, t) {
-      if ((Nt(e.connectionId), !Rt(e, t))) {
+    function mt(e, t) {
+      if ((Wt(e.connectionId), Tt(e, t), !Lt(e, t))) {
         if (e.event === "closed") {
-          mt(e, t);
+          pt(e, t);
           return;
         }
         if (e.event === "error") {
@@ -703,8 +704,8 @@ __d(
                 : "unknown",
             ),
             a &&
-              le.has(e.connectionId) &&
-              Ot(o("WAWebVoipLocalCallStateStore").getLocalCallState()))
+              se.has(e.connectionId) &&
+              Gt(o("WAWebVoipLocalCallStateStore").getLocalCallState()))
           ) {
             var i, l, s;
             o(
@@ -719,11 +720,11 @@ __d(
               (s = e.error) == null ? void 0 : s.sinceLastDatagramMs,
             );
           }
-          le.has(e.connectionId) ? pt(e, a) : sn(e.connectionId);
+          se.has(e.connectionId) ? _t(e, a) : fn(e.connectionId);
         }
       }
     }
-    function mt(e, t) {
+    function pt(e, t) {
       var n =
         t.state === o("WAWebVoipRelayConnectionUtils").ConnectionState.Open;
       if (
@@ -738,18 +739,18 @@ __d(
         ),
         t.cleanupRequested)
       ) {
-        sn(e.connectionId);
+        fn(e.connectionId);
         return;
       }
-      le.has(e.connectionId) &&
-        Lt(e, n, "closed_by_relay") === "limit_reached" &&
-        It(
+      se.has(e.connectionId) &&
+        Et(e, n, "closed_by_relay") === "limit_reached" &&
+        Mt(
           e,
           t,
           o("WAWebVoipWebTransportCallSummary").WtFallbackReason.SessionError,
         );
     }
-    function pt(e, t) {
+    function _t(e, t) {
       var n,
         r,
         a,
@@ -759,36 +760,36 @@ __d(
           (n = e.error) == null ? void 0 : n.source,
           (r = e.error) == null ? void 0 : r.message,
         );
-      if (Lt(e, t, i) !== "reconnected") {
-        var l = Bt((a = e.error) == null ? void 0 : a.source);
-        ((ye = l), et(l));
+      if (Et(e, t, i) !== "reconnected") {
+        var l = zt((a = e.error) == null ? void 0 : a.source);
+        ((Ce = l), tt(l));
       }
     }
-    var _t = 18241,
-      ft = 2,
-      gt = 10,
-      ht = 2e3,
-      yt = new Map(),
+    var ft = 18241,
+      gt = 2,
+      ht = 10,
+      yt = 2e3,
       Ct = new Map(),
-      bt = 0,
-      vt = new Map();
-    function St(e) {
-      return e.closeCode !== _t || !le.has(e.connectionId)
+      bt = new Map(),
+      vt = 0,
+      St = new Map();
+    function Rt(e) {
+      return e.closeCode !== ft || !se.has(e.connectionId)
         ? !1
         : (o(
             "WAWebVoipWebTransportSessionEndODS",
           ).logCallWebtransportSessionEndRelayDraining(),
           !0);
     }
-    function Rt(e, t) {
-      if (!St(e) || t.cleanupRequested) return !1;
-      var n = rt(e.connectionId);
+    function Lt(e, t) {
+      if (!Rt(e) || t.cleanupRequested) return !1;
+      var n = ot(e.connectionId);
       return n == null ||
         !o("WAWebVoipGatingUtils").isWebTransportReconnectOnRelayDrainEnabled()
         ? !1
-        : wt()
-          ? At(e.connectionId)
-            ? (Ft(e, t),
+        : Ut()
+          ? Vt(e.connectionId)
+            ? (Ht(e, t),
               o("WALogger").LOG(
                 E ||
                   (E = babelHelpers.taggedTemplateLiteralLoose([
@@ -797,8 +798,8 @@ __d(
                   ])),
                 e.connectionId,
               ),
-              vt.delete(e.connectionId),
-              Et(e.connectionId, n),
+              St.delete(e.connectionId),
+              Pt(e.connectionId, n),
               o(
                 "WAWebVoipWebTransportSessionEndODS",
               ).logCallWebtransportRelayDrainReconnect("started"),
@@ -806,28 +807,28 @@ __d(
             : (o(
                 "WAWebVoipWebTransportSessionEndODS",
               ).logCallWebtransportRelayDrainReconnect("limit_reached"),
-              kt(e, t))
-          : It(
+              Nt(e, t))
+          : Mt(
               e,
               t,
               o("WAWebVoipWebTransportCallSummary").WtFallbackReason
                 .SessionError,
             );
     }
-    function Lt(e, t, n) {
+    function Et(e, t, n) {
       if (
         !t ||
-        e.closeCode === _t ||
-        !Ot(o("WAWebVoipLocalCallStateStore").getLocalCallState()) ||
-        Pt(e.connectionId)
+        e.closeCode === ft ||
+        !Gt(o("WAWebVoipLocalCallStateStore").getLocalCallState()) ||
+        Bt(e.connectionId)
       )
         return "not_eligible";
-      var r = rt(e.connectionId);
+      var r = ot(e.connectionId);
       return r == null ||
-        !wt() ||
+        !Ut() ||
         !o("WAWebVoipGatingUtils").isWebTransportReconnectOnSessionLossEnabled()
         ? "not_eligible"
-        : At(e.connectionId)
+        : Vt(e.connectionId)
           ? (o("WALogger").LOG(
               k ||
                 (k = babelHelpers.taggedTemplateLiteralLoose([
@@ -838,39 +839,106 @@ __d(
               e.connectionId,
               n,
             ),
-            vt.set(e.connectionId, n),
-            Et(e.connectionId, r),
-            o(
-              "WAWebVoipWebTransportSessionEndODS",
-            ).logCallWebtransportSessionLossReconnect("started", n),
+            kt(e.connectionId, n, r),
             "reconnected")
           : (o(
               "WAWebVoipWebTransportSessionEndODS",
             ).logCallWebtransportSessionLossReconnect("limit_reached", n),
             "limit_reached");
     }
-    function Et(e, t) {
-      var n;
-      (Ct.set(e, ((n = Ct.get(e)) != null ? n : 0) + 1),
-        bt++,
-        sn(e),
-        Tt(e),
-        rn(t));
+    function kt(e, t, n) {
+      (St.set(e, { category: t, startedAtMs: Date.now() }),
+        Pt(e, n),
+        o(
+          "WAWebVoipWebTransportSessionEndODS",
+        ).logCallWebtransportSessionLossReconnect("started", t),
+        navigator.onLine === !1 &&
+          o(
+            "WAWebVoipWebTransportSessionEndODS",
+          ).logCallWebtransportSessionLossReconnectStartedOffline());
     }
-    function kt(e, t) {
+    function It(e, t) {
+      var n = Dt(e);
+      n == null ||
+        t === "aborted" ||
+        (o(
+          "WAWebVoipWebTransportSessionEndODS",
+        ).logCallWebtransportSessionLossReconnectConnectFailed(t),
+        $t(e, n.startedAtMs, t));
+    }
+    function Tt(e, t) {
+      if (!(e.event !== "closed" && e.event !== "error")) {
+        var n = Dt(e.connectionId),
+          r = xt(e, t);
+        n == null ||
+          r == null ||
+          (o(
+            "WAWebVoipWebTransportSessionEndODS",
+          ).logCallWebtransportSessionLossReconnectEnded(r),
+          $t(e.connectionId, n.startedAtMs, r));
+      }
+    }
+    function Dt(e) {
+      var t = St.get(e);
+      return (St.delete(e), pe ? null : t);
+    }
+    function xt(e, t) {
+      if (e.closeCode === ft || t.cleanupRequested) return null;
+      var n = e.event === "closed";
+      return t.state ===
+        o("WAWebVoipRelayConnectionUtils").ConnectionState.Connecting
+        ? n
+          ? "connecting_closed"
+          : "connecting_error"
+        : t.state === o("WAWebVoipRelayConnectionUtils").ConnectionState.Open
+          ? n
+            ? "open_closed"
+            : "open_error"
+          : null;
+    }
+    function $t(e, t, n) {
+      var r = Date.now() - t,
+        a = navigator.onLine === !1;
+      (o("WALogger").WARN(
+        I ||
+          (I = babelHelpers.taggedTemplateLiteralLoose([
+            "voip: [WebTransportConnectionManager] Session loss reconnect to ",
+            " failed (",
+            ") after ",
+            "ms, offline=",
+            "",
+          ])),
+        e,
+        n,
+        r,
+        String(a),
+      ),
+        o(
+          "WAWebVoipWebTransportSessionEndODS",
+        ).logCallWebtransportSessionLossReconnectFailure(r, a));
+    }
+    function Pt(e, t) {
+      var n;
+      (bt.set(e, ((n = bt.get(e)) != null ? n : 0) + 1),
+        vt++,
+        fn(e),
+        wt(e),
+        dn(t));
+    }
+    function Nt(e, t) {
       var n, r;
       return e.event !== "error"
-        ? It(
+        ? Mt(
             e,
             t,
             o("WAWebVoipWebTransportCallSummary").WtFallbackReason
               .RelayDrainReconnectLimit,
           )
-        : (Ft(e, t),
+        : (Ht(e, t),
           (t.state = o("WAWebVoipRelayConnectionUtils").ConnectionState.Failed),
           o("WALogger").WARN(
-            I ||
-              (I = babelHelpers.taggedTemplateLiteralLoose([
+            T ||
+              (T = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: [WebTransportConnectionManager] Worker connection failed for ",
                 ": ",
                 "",
@@ -880,40 +948,40 @@ __d(
               ? n
               : "unknown",
           ),
-          (ye = o("WAWebVoipWebTransportCallSummary").WtFallbackReason
+          (Ce = o("WAWebVoipWebTransportCallSummary").WtFallbackReason
             .RelayDrainReconnectLimit),
-          et(
+          tt(
             o("WAWebVoipWebTransportCallSummary").WtFallbackReason
               .RelayDrainReconnectLimit,
           ),
           !0);
     }
-    function It(e, t, n) {
+    function Mt(e, t, n) {
       return e.event !== "closed"
         ? !1
         : ((t.state = o(
             "WAWebVoipRelayConnectionUtils",
           ).ConnectionState.Failed),
-          (ye = n),
-          et(n));
+          (Ce = n),
+          tt(n));
     }
-    function Tt(e) {
-      (Nt(e),
-        We &&
-          yt.set(e, {
+    function wt(e) {
+      (Wt(e),
+        qe &&
+          Ct.set(e, {
             startedAtMs: Date.now(),
             timeoutId: window.setTimeout(function () {
-              return Dt(e);
-            }, ht),
+              return At(e);
+            }, yt),
           }));
     }
-    function Dt(e) {
+    function At(e) {
       var t;
-      if ((yt.delete(e), !!le.has(e))) {
-        if (Pt(e)) {
+      if ((Ct.delete(e), !!se.has(e))) {
+        if (Bt(e)) {
           o("WALogger").LOG(
-            T ||
-              (T = babelHelpers.taggedTemplateLiteralLoose([
+            D ||
+              (D = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: [WebTransportConnectionManager] Drain reconnect to ",
                 " got no datagram, but another relay is open",
               ])),
@@ -922,24 +990,24 @@ __d(
           return;
         }
         o("WALogger").LOG(
-          D ||
-            (D = babelHelpers.taggedTemplateLiteralLoose([
+          x ||
+            (x = babelHelpers.taggedTemplateLiteralLoose([
               "voip: [WebTransportConnectionManager] Drain reconnect to ",
               " got no datagram in ",
               "ms",
             ])),
           e,
-          ht,
+          yt,
         );
         var n =
-          ((t = ie.get(e)) == null ? void 0 : t.state) ===
+          ((t = le.get(e)) == null ? void 0 : t.state) ===
           o("WAWebVoipRelayConnectionUtils").ConnectionState.Connecting;
-        et(
+        tt(
           o("WAWebVoipWebTransportCallSummary").WtFallbackReason
             .RelayDrainReconnectTimeout,
           !0,
           function () {
-            ($t(e, "deadline_fallback"),
+            (Ot(e, "deadline_fallback"),
               n &&
                 o(
                   "WAWebVoipWebTransportCallSummary",
@@ -952,26 +1020,27 @@ __d(
         );
       }
     }
-    function xt(e) {
-      var t = yt.get(e);
-      (t != null &&
-        ($t(e, "healthy"),
-        o("WALogger").LOG(
-          x ||
-            (x = babelHelpers.taggedTemplateLiteralLoose([
-              "voip: [WebTransportConnectionManager] Drain reconnect to ",
-              " got its first datagram after ",
-              "ms",
-            ])),
-          e,
-          Date.now() - t.startedAtMs,
-        )),
-        Nt(e),
-        Ct.delete(e));
+    function Ft(e) {
+      var t = Ct.get(e);
+      (t == null && St.has(e) && Ot(e, "healthy"),
+        t != null &&
+          (Ot(e, "healthy"),
+          o("WALogger").LOG(
+            $ ||
+              ($ = babelHelpers.taggedTemplateLiteralLoose([
+                "voip: [WebTransportConnectionManager] Drain reconnect to ",
+                " got its first datagram after ",
+                "ms",
+              ])),
+            e,
+            Date.now() - t.startedAtMs,
+          )),
+        Wt(e),
+        bt.delete(e));
     }
-    function $t(e, t) {
-      var n = vt.get(e);
-      if ((vt.delete(e), n == null)) {
+    function Ot(e, t) {
+      var n = St.get(e);
+      if ((St.delete(e), n == null)) {
         o(
           "WAWebVoipWebTransportSessionEndODS",
         ).logCallWebtransportRelayDrainReconnect(t);
@@ -979,48 +1048,48 @@ __d(
       }
       o(
         "WAWebVoipWebTransportSessionEndODS",
-      ).logCallWebtransportSessionLossReconnect(t, n);
+      ).logCallWebtransportSessionLossReconnect(t, n.category);
     }
-    function Pt(e) {
-      for (var t of ie) {
+    function Bt(e) {
+      for (var t of le) {
         var n = t[0],
           r = t[1];
         if (
           n !== e &&
-          !yt.has(n) &&
-          le.has(n) &&
+          !Ct.has(n) &&
+          se.has(n) &&
           r.state === o("WAWebVoipRelayConnectionUtils").ConnectionState.Open
         )
           return !0;
       }
       return !1;
     }
-    function Nt(e) {
-      var t = yt.get(e);
-      t != null && (window.clearTimeout(t.timeoutId), yt.delete(e));
+    function Wt(e) {
+      var t = Ct.get(e);
+      t != null && (window.clearTimeout(t.timeoutId), Ct.delete(e));
     }
-    function Mt() {
-      for (var e of yt.values()) window.clearTimeout(e.timeoutId);
-      yt.clear();
+    function qt() {
+      for (var e of Ct.values()) window.clearTimeout(e.timeoutId);
+      Ct.clear();
     }
-    function wt() {
+    function Ut() {
       return (
-        !me &&
-        !Se &&
+        !pe &&
+        !Re &&
         !o("WAWebVoipCallStateUtils").isCallTerminal(
           o("WAWebVoipLocalCallStateStore").getLocalCallState(),
         )
       );
     }
-    function At(e) {
+    function Vt(e) {
       var t;
-      return ((t = Ct.get(e)) != null ? t : 0) < ft && bt < gt;
+      return ((t = bt.get(e)) != null ? t : 0) < gt && vt < ht;
     }
-    function Ft(e, t) {
+    function Ht(e, t) {
       if (
         e.event === "error" &&
         t.state === o("WAWebVoipRelayConnectionUtils").ConnectionState.Open &&
-        Ot(o("WAWebVoipLocalCallStateStore").getLocalCallState())
+        Gt(o("WAWebVoipLocalCallStateStore").getLocalCallState())
       ) {
         var n, r, a;
         o("WAWebVoipWebTransportSessionEndODS").logCallWebtransportSessionEnd(
@@ -1034,21 +1103,21 @@ __d(
         );
       }
     }
-    function Ot(e) {
+    function Gt(e) {
       return (
         e === o("WAWebVoipWaCallEnums").CallState.CallActive ||
         e === o("WAWebVoipWaCallEnums").CallState.ConnectedLonely
       );
     }
-    function Bt(e) {
+    function zt(e) {
       return e === "session"
         ? o("WAWebVoipWebTransportCallSummary").WtFallbackReason.SessionError
         : e === "stream"
           ? o("WAWebVoipWebTransportCallSummary").WtFallbackReason.StreamError
           : o("WAWebVoipWebTransportCallSummary").WtFallbackReason.WorkerError;
     }
-    var Wt = "WebTransport connect aborted";
-    function qt(e) {
+    var jt = "WebTransport connect aborted";
+    function Kt(e) {
       var t = function (n) {
           if (e != null && typeof e == "object" && n in e) return e[n];
         },
@@ -1067,14 +1136,14 @@ __d(
         wtHasStreamErrorCode: l,
       };
     }
-    function Ut(e, t) {
+    function Qt(e, t) {
       var n = e.errorMessage,
         r = e.errorName,
         o = e.wtHasStreamErrorCode,
         a = e.wtSource;
       return r === "NotSupportedError"
         ? "invalid_config"
-        : r !== "WebTransportError" && n === Wt
+        : r !== "WebTransportError" && n === jt
           ? "aborted"
           : r === "WebTransportError" && a === "session"
             ? !o && t >= 3e3 && t <= 6e3
@@ -1086,9 +1155,9 @@ __d(
               ? "stream_error"
               : "unknown";
     }
-    function Vt(e, t, n) {
+    function Xt(e, t, n) {
       var r = t != null && t > 0 ? Date.now() - t : -1,
-        o = qt(e),
+        o = Kt(e),
         a = o.errorMessage,
         i = o.errorName,
         l = o.errorStack,
@@ -1102,40 +1171,40 @@ __d(
         wtStreamErrorCode: u,
         elapsedMs: r,
         transportState: n ? "constructed" : "null",
-        likelyCause: Ut(o, r),
+        likelyCause: Qt(o, r),
       };
     }
-    var Ht = 512,
-      Gt = 64;
-    function zt(e, t) {
+    var Yt = 512,
+      Jt = 64;
+    function Zt(e, t) {
       return e > 0 ? e : t;
     }
-    function jt() {
+    function en() {
       return {
-        rejectOversizedDatagrams: nn(),
-        incomingMaxBufferedDatagrams: zt(r("justknobx")._("6438"), Ht),
-        outgoingMaxBufferedDatagrams: zt(r("justknobx")._("6439"), Gt),
+        rejectOversizedDatagrams: cn(),
+        incomingMaxBufferedDatagrams: Zt(r("justknobx")._("6438"), Yt),
+        outgoingMaxBufferedDatagrams: Zt(r("justknobx")._("6439"), Jt),
         outgoingMaxAgeMs: Math.max(0, r("justknobx")._("6440")),
-        nativeSendRing: tn(),
+        nativeSendRing: un(),
         awaitSessionCloseCode: !0,
       };
     }
-    var Kt = null,
-      Qt = null;
-    function Xt() {
-      if (!(Kt != null || Qt != null)) {
+    var tn = null,
+      nn = null;
+    function rn() {
+      if (!(tn != null || nn != null)) {
         var e =
           o("WAWebBackendApi").frontendSendAndReceive("initializeVoipWasm");
-        ((Qt = e),
+        ((nn = e),
           e
             .then(function (t) {
-              Qt === e && ((Kt = t), (Qt = null));
+              nn === e && ((tn = t), (nn = null));
             })
             .catch(function (t) {
-              (Qt === e && (Qt = null),
+              (nn === e && (nn = null),
                 o("WALogger").WARN(
-                  $ ||
-                    ($ = babelHelpers.taggedTemplateLiteralLoose([
+                  P ||
+                    (P = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [WebTransportConnectionManager] native send ring module unavailable: ",
                       "",
                     ])),
@@ -1144,9 +1213,9 @@ __d(
             }));
       }
     }
-    function Yt(e, t, n) {
+    function on(e, t, n) {
       if (e.nativeSendRing !== !0 || n == null) return e;
-      var r = Array.from(le.values())
+      var r = Array.from(se.values())
         .filter(function (e) {
           return e.clusterDomain === n && e.id !== t;
         })
@@ -1157,21 +1226,21 @@ __d(
         ? babelHelpers.extends({}, e, { nativeSendRingAliases: r })
         : e;
     }
-    function Jt() {
-      var e = Kt,
-        t = Qt;
-      ((Kt = null),
-        (Qt = null),
-        e != null ? Zt(e) : t != null && t.then(Zt, r("WAWebNoop")));
+    function an() {
+      var e = tn,
+        t = nn;
+      ((tn = null),
+        (nn = null),
+        e != null ? ln(e) : t != null && t.then(ln, r("WAWebNoop")));
     }
-    function Zt(e) {
+    function ln(e) {
       try {
         e.shutdownAnyWebTransportRingBuffer == null ||
           e.shutdownAnyWebTransportRingBuffer();
       } catch (e) {
         o("WALogger").WARN(
-          P ||
-            (P = babelHelpers.taggedTemplateLiteralLoose([
+          N ||
+            (N = babelHelpers.taggedTemplateLiteralLoose([
               "voip: [WebTransportConnectionManager] native send ring shutdown failed: ",
               "",
             ])),
@@ -1179,7 +1248,7 @@ __d(
         );
       }
     }
-    function en(e) {
+    function sn(e) {
       return e.workerNativeRingPackets === 0 &&
         e.workerNativeRingDroppedPackets === 0
         ? ""
@@ -1188,14 +1257,14 @@ __d(
             ",nativeRingDroppedPackets=" +
             String(e.workerNativeRingDroppedPackets);
     }
-    function tn() {
+    function un() {
       try {
         return r("justknobx")._("6832");
       } catch (e) {
         return (
           o("WALogger").WARN(
-            N ||
-              (N = babelHelpers.taggedTemplateLiteralLoose([
+            M ||
+              (M = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: [WebTransportConnectionManager] native-send-ring JK unavailable, using fallback=false: ",
                 "",
               ])),
@@ -1205,14 +1274,14 @@ __d(
         );
       }
     }
-    function nn() {
+    function cn() {
       try {
         return r("justknobx")._("3387");
       } catch (e) {
         return (
           o("WALogger").WARN(
-            M ||
-              (M = babelHelpers.taggedTemplateLiteralLoose([
+            w ||
+              (w = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: [WebTransportConnectionManager] oversized-datagram JK unavailable, using fallback=true: ",
                 "",
               ])),
@@ -1222,14 +1291,14 @@ __d(
         );
       }
     }
-    async function rn(e) {
+    async function dn(e) {
       var t = e.id,
         n = e.clusterDomain;
-      if (!(n != null && ue.has(n))) {
-        (n != null && ue.set(n, t),
+      if (!(n != null && ce.has(n))) {
+        (n != null && ce.set(n, t),
           o("WALogger").LOG(
-            w ||
-              (w = babelHelpers.taggedTemplateLiteralLoose([
+            A ||
+              (A = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: [WebTransportConnectionManager] Connecting to ",
                 "",
               ])),
@@ -1240,8 +1309,8 @@ __d(
             o("WAWebVoipTsLogger").logWebtransportConnectionStart(
               "https://" + n + "/webtransport",
             ));
-        var a = ie.get(t);
-        (a == null && ((a = nt(t, e)), ie.set(t, a)),
+        var a = le.get(t);
+        (a == null && ((a = rt(t, e)), le.set(t, a)),
           (a.state = o(
             "WAWebVoipRelayConnectionUtils",
           ).ConnectionState.Connecting),
@@ -1252,19 +1321,20 @@ __d(
               a.state ===
                 o("WAWebVoipRelayConnectionUtils").ConnectionState.Connecting &&
               (o("WALogger").WARN(
-                A ||
-                  (A = babelHelpers.taggedTemplateLiteralLoose([
+                F ||
+                  (F = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [WebTransportConnectionManager] Connection timeout for ",
                     "",
                   ])),
                 t,
               ),
-              me ||
+              pe ||
                 o(
                   "WAWebCoreActionsODS",
                 ).logCallWebtransportConnectFailByCategory(
                   "connection_timeout",
                 ),
+              It(t, "connection_timeout"),
               o(
                 "WAWebVoipWebTransportCallSummary",
               ).recordWtRelayAttemptComplete(
@@ -1272,7 +1342,7 @@ __d(
                 o("WAWebVoipWebTransportCallSummary").WtRelayOutcome.Timeout,
                 "connection_timeout",
               ),
-              at(
+              it(
                 a,
                 t,
                 o("WAWebVoipWebTransportCallSummary").WtFallbackReason
@@ -1280,12 +1350,13 @@ __d(
               ));
           }, o("WAWebVoipRelayConnectionUtils").CONNECTION_TIMEOUT_MS)));
         try {
-          var i = lt(e);
+          var i = st(e);
           if (i == null) {
-            (me ||
+            (pe ||
               o("WAWebCoreActionsODS").logCallWebtransportConnectFailByCategory(
                 "invalid_config",
               ),
+              It(t, "invalid_config"),
               o(
                 "WAWebVoipWebTransportCallSummary",
               ).recordWtRelayAttemptComplete(
@@ -1293,7 +1364,7 @@ __d(
                 o("WAWebVoipWebTransportCallSummary").WtRelayOutcome.Failed,
                 "invalid_config",
               ),
-              at(
+              it(
                 a,
                 t,
                 o("WAWebVoipWebTransportCallSummary").WtFallbackReason
@@ -1307,33 +1378,33 @@ __d(
             s = o(
               "WAWebVoipWebTransportDataChannelThreadManager",
             ).getWebTransportDataChannelThread();
-          if (on(t, a)) return;
+          if (mn(t, a)) return;
           if (!l || s == null) {
             var u = r("err")("WebTransport worker is unavailable");
             throw ((u.name = "NotSupportedError"), u);
           }
-          (s.registerStateHandler(ct), (a.workerConnectionCreated = !0));
-          var c = jt();
-          (c.nativeSendRing === !0 && Xt(),
-            await s.connect(t, i, e.ip, e.port, se, Yt(c, t, n)));
-          var d = ie.get(t);
+          (s.registerStateHandler(dt), (a.workerConnectionCreated = !0));
+          var c = en();
+          (c.nativeSendRing === !0 && rn(),
+            await s.connect(t, i, e.ip, e.port, ue, on(c, t, n)));
+          var d = le.get(t);
           if (
             d == null ||
             d !== a ||
             d.state !==
               o("WAWebVoipRelayConnectionUtils").ConnectionState.Connecting ||
             d.cleanupRequested ||
-            Se
+            Re
           ) {
             (o("WALogger").WARN(
-              F ||
-                (F = babelHelpers.taggedTemplateLiteralLoose([
+              O ||
+                (O = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [WebTransportConnectionManager] Connection ",
                   " was cleaned up during establishment, closing worker connection",
                 ])),
               t,
             ),
-              Se ||
+              Re ||
                 o(
                   "WAWebVoipWebTransportCallSummary",
                 ).recordWtRelayAttemptComplete(
@@ -1341,22 +1412,22 @@ __d(
                   o("WAWebVoipWebTransportCallSummary").WtRelayOutcome.Aborted,
                   "cleaned_up",
                 ),
-              Se && d === a && !a.cleanupRequested && sn(t),
+              Re && d === a && !a.cleanupRequested && fn(t),
               s.close(t));
             return;
           }
-          (ot(a),
+          (at(a),
             (a.state = o("WAWebVoipRelayConnectionUtils").ConnectionState.Open),
             (a.stats.connectionReadyTime = Date.now()),
-            le.has(t) && ((ye = null), Ge()),
+            se.has(t) && ((Ce = null), ze()),
             o("WAWebVoipWebTransportCallSummary").recordWtRelayAttemptComplete(
               t,
               o("WAWebVoipWebTransportCallSummary").WtRelayOutcome.Opened,
               null,
             ),
             o("WALogger").LOG(
-              O ||
-                (O = babelHelpers.taggedTemplateLiteralLoose([
+              B ||
+                (B = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [WebTransportConnectionManager] Connection opened for ",
                   "",
                 ])),
@@ -1368,25 +1439,26 @@ __d(
             o("WAWebVoipTsLogger").logWebtransportConnectionComplete(
               "https://" + m + "/webtransport",
             ),
-            ln(t));
+            _n(t));
         } catch (e) {
           var p,
-            _ = Vt(e, a.connectionStartTime, a.workerConnectionCreated);
-          if (ie.get(t) !== a && _.likelyCause === "aborted") return;
+            _ = Xt(e, a.connectionStartTime, a.workerConnectionCreated);
+          if (le.get(t) !== a && _.likelyCause === "aborted") return;
           (o("WAWebVoipWebTransportCallSummary").recordWtRelayAttemptComplete(
             t,
-            (p = Ce[_.likelyCause]) != null
+            (p = be[_.likelyCause]) != null
               ? p
               : o("WAWebVoipWebTransportCallSummary").WtRelayOutcome.Failed,
             _.likelyCause,
           ),
-            me ||
+            pe ||
               o("WAWebCoreActionsODS").logCallWebtransportConnectFailByCategory(
                 _.likelyCause,
-              ));
+              ),
+            It(t, _.likelyCause));
           var f = o("WALogger").ERROR(
-            B ||
-              (B = babelHelpers.taggedTemplateLiteralLoose([
+            W ||
+              (W = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: [WebTransportConnectionManager] Failed to connect to ",
                 " after ",
                 "ms: likelyCause=",
@@ -1411,17 +1483,17 @@ __d(
           (!o("WAWebVoipCallStateUtils").isCallTerminal(
             o("WAWebVoipLocalCallStateStore").getLocalCallState(),
           ) &&
-            !Ye() &&
+            !Je() &&
             _.likelyCause !== "aborted" &&
             f.sendLogs("webtransport-connect-fail"),
-            at(a, t, an(_.likelyCause)));
+            it(a, t, pn(_.likelyCause)));
         }
       }
     }
-    function on(e, t) {
-      return ie.get(e) !== t || t.cleanupRequested;
+    function mn(e, t) {
+      return le.get(e) !== t || t.cleanupRequested;
     }
-    function an(e) {
+    function pn(e) {
       return e === "aborted"
         ? o("WAWebVoipWebTransportCallSummary").WtFallbackReason.Aborted
         : e === "connection_timeout"
@@ -1452,8 +1524,8 @@ __d(
                           );
                         })();
     }
-    function ln(e) {
-      var t = ie.get(e);
+    function _n(e) {
+      var t = le.get(e);
       if (
         !(
           t == null ||
@@ -1472,14 +1544,14 @@ __d(
               t.packetBuffer,
             )));
     }
-    function sn(e) {
-      var t = ie.get(e);
+    function fn(e) {
+      var t = le.get(e);
       if (t != null) {
-        (ot(t),
+        (at(t),
           o("WAWebVoipRelayConnectionUtils").clearPacketBuffer(t.packetBuffer),
           o("WALogger").LOG(
-            W ||
-              (W = babelHelpers.taggedTemplateLiteralLoose([
+            q ||
+              (q = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: [WebTransportConnectionManager] Connection ",
                 " stats - sent: ",
                 " (",
@@ -1493,7 +1565,7 @@ __d(
             t.stats.sentBytes,
             t.stats.receivedPackets,
             t.stats.receivedBytes,
-            un(t),
+            gn(t),
           ),
           t.workerMaxDatagramSize != null &&
             o("WAWebCoreActionsODS").logCallWebtransportMaxDatagramSize(
@@ -1508,13 +1580,13 @@ __d(
             t.workerStats,
           ));
         var n = t.clusterDomain;
-        (n != null && ue.get(n) === e && ue.delete(n), ie.delete(e), Nt(e));
+        (n != null && ce.get(n) === e && ce.delete(n), le.delete(e), Wt(e));
       }
     }
-    function un(e) {
+    function gn(e) {
       return e.stats.droppedPackets + e.localDroppedPackets;
     }
-    function cn(e, t) {
+    function hn(e, t) {
       var n = e.stats.droppedPackets,
         r = o("WAWebVoipRelayConnectionUtils").bufferPacket(
           e.packetBuffer,
@@ -1527,18 +1599,18 @@ __d(
         r
       );
     }
-    function dn(e) {
-      var t = ie.get(e);
+    function yn(e) {
+      var t = le.get(e);
       if (!(t == null || t.cleanupRequested)) {
         (o("WALogger").LOG(
-          q ||
-            (q = babelHelpers.taggedTemplateLiteralLoose([
+          U ||
+            (U = babelHelpers.taggedTemplateLiteralLoose([
               "voip: [WebTransportConnectionManager] Cleaning up connection ",
               "",
             ])),
           e,
         ),
-          ot(t),
+          at(t),
           o("WAWebVoipRelayConnectionUtils").clearPacketBuffer(t.packetBuffer));
         var n = o(
           "WAWebVoipWebTransportDataChannelThreadManager",
@@ -1554,25 +1626,25 @@ __d(
           ((t.cleanupRequested = !0), n.close(e));
           return;
         }
-        sn(e);
+        fn(e);
       }
     }
-    async function mn(e, t, n) {
-      if (!me) {
+    async function Cn(e, t, n) {
+      if (!pe) {
         var r = o("WAWebVoipRelayConnectionUtils").getConnectionIdentifier(
             t,
             n,
           ),
-          a = ie.get(r),
-          i = rt(r);
+          a = le.get(r),
+          i = ot(r);
         if (a == null) {
           if (i == null) {
-            if (fn(r, e)) return;
-            pn(e, "no_relay_info");
-            var l = Array.from(le.keys()).join(",");
+            if (Sn(r, e)) return;
+            bn(e, "no_relay_info");
+            var l = Array.from(se.keys()).join(",");
             o("WALogger").LOG(
-              U ||
-                (U = babelHelpers.taggedTemplateLiteralLoose([
+              V ||
+                (V = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [WebTransportConnectionManager] No relay info for ",
                   ", skipping send (pruned candidate). knownRelays=[",
                   "]",
@@ -1583,9 +1655,9 @@ __d(
             return;
           }
           var s = i.clusterDomain,
-            u = s != null ? ue.get(s) : void 0,
-            c = u != null ? ie.get(u) : void 0;
-          c != null ? (a = c) : ((a = nt(r, i)), ie.set(r, a));
+            u = s != null ? ce.get(s) : void 0,
+            c = u != null ? le.get(u) : void 0;
+          c != null ? (a = c) : ((a = rt(r, i)), le.set(r, a));
         }
         a.stats.firstSendRequestTime === 0 &&
           (a.stats.firstSendRequestTime = Date.now());
@@ -1594,11 +1666,11 @@ __d(
           o("WAWebVoipRelayConnectionUtils").PacketType.NonSTUN;
         if (
           (d &&
-            le.has(r) &&
+            se.has(r) &&
             a.state !==
               o("WAWebVoipRelayConnectionUtils").ConnectionState.Open &&
             !o("WAWebVoipGatingUtils").isWebTransportFastSetupEnabled() &&
-            _n(),
+            vn(),
           a.state === o("WAWebVoipRelayConnectionUtils").ConnectionState.Open)
         ) {
           var m,
@@ -1614,17 +1686,17 @@ __d(
           p !== !0 && a.localDroppedPackets++;
           return;
         }
-        if (bn(d, a)) {
-          pn(e, "dropped");
+        if (In(d, a)) {
+          bn(e, "dropped");
           return;
         }
-        var _ = cn(a, o("WAWebVoipRelayConnectionUtils").copyArrayBuffer(e));
+        var _ = hn(a, o("WAWebVoipRelayConnectionUtils").copyArrayBuffer(e));
         (_
-          ? pn(e, "buffered")
-          : (pn(e, "dropped"),
+          ? bn(e, "buffered")
+          : (bn(e, "dropped"),
             o("WALogger").WARN(
-              V ||
-                (V = babelHelpers.taggedTemplateLiteralLoose([
+              H ||
+                (H = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [WebTransportConnectionManager] Dropping packet for ",
                   ": size ",
                   " exceeds max buffer size",
@@ -1637,113 +1709,113 @@ __d(
             a.state ===
               o("WAWebVoipRelayConnectionUtils").ConnectionState.Closed) &&
             i != null &&
-            le.has(r) &&
-            rn(i));
+            se.has(r) &&
+            dn(i));
       }
     }
-    function pn(e, t) {
+    function bn(e, t) {
       o("WAWebVoipRelayConnectionUtils").inspectPacketType(e) ===
         o("WAWebVoipRelayConnectionUtils").PacketType.STUN_STATEFUL_PING &&
         o(
           "WAWebVoipWebTransportDlProbeODS",
         ).logCallWebtransportStatefulPingBeforeOpen(t);
     }
-    function _n() {
-      ge || ((ge = !0), Ve());
+    function vn() {
+      he || ((he = !0), He());
     }
-    function fn(e, t) {
-      return le.size > 0 ||
+    function Sn(e, t) {
+      return se.size > 0 ||
         !o("WAWebVoipGatingUtils").isWebTransportFastSetupEnabled() ||
         o("WAWebVoipRelayConnectionUtils").inspectPacketType(t) ===
           o("WAWebVoipRelayConnectionUtils").PacketType.NonSTUN
         ? !1
-        : gn(e, t);
+        : Rn(e, t);
     }
-    function gn(e, t) {
-      if (re >= J || oe + t.byteLength > Z) return !1;
-      var n = te.get(e),
+    function Rn(e, t) {
+      if (oe >= Z || ae + t.byteLength > ee) return !1;
+      var n = ne.get(e),
         r = n == null;
       if (n == null) {
-        if (te.size >= Y) return !1;
+        if (ne.size >= J) return !1;
         ((n = o("WAWebVoipRelayConnectionUtils").createPacketBuffer()),
-          te.set(e, n));
+          ne.set(e, n));
       }
       var a = n.packets.length,
         i = n.bufferedBytes,
-        l = ne.droppedPackets;
+        l = re.droppedPackets;
       return o("WAWebVoipRelayConnectionUtils").bufferPacket(
         n,
         o("WAWebVoipRelayConnectionUtils").copyArrayBuffer(t),
-        ne,
+        re,
       )
-        ? (ne.droppedPackets > l &&
+        ? (re.droppedPackets > l &&
             o("WALogger").WARN(
-              G ||
-                (G = babelHelpers.taggedTemplateLiteralLoose([
+              z ||
+                (z = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [WebTransportConnectionManager] Dropped oldest early STUN packet at per-relay limit",
                 ])),
             ),
-          (re += n.packets.length - a),
-          (oe += n.bufferedBytes - i),
-          ae == null && (ae = window.setTimeout(hn, ee)),
+          (oe += n.packets.length - a),
+          (ae += n.bufferedBytes - i),
+          ie == null && (ie = window.setTimeout(Ln, te)),
           !0)
-        : (r && te.delete(e),
+        : (r && ne.delete(e),
           o("WALogger").WARN(
-            H ||
-              (H = babelHelpers.taggedTemplateLiteralLoose([
+            G ||
+              (G = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: [WebTransportConnectionManager] Dropped oversized early STUN packet",
               ])),
           ),
           !1);
     }
-    function hn() {
-      (ae != null && (window.clearTimeout(ae), (ae = null)),
-        te.clear(),
-        (ne = o("WAWebVoipRelayConnectionUtils").createEmptyConnectionStats()),
-        (re = 0),
-        (oe = 0));
+    function Ln() {
+      (ie != null && (window.clearTimeout(ie), (ie = null)),
+        ne.clear(),
+        (re = o("WAWebVoipRelayConnectionUtils").createEmptyConnectionStats()),
+        (oe = 0),
+        (ae = 0));
     }
-    function yn() {
-      for (var e of te) {
+    function En() {
+      for (var e of ne) {
         var t = e[0],
           n = e[1],
-          r = le.get(t);
+          r = se.get(t);
         if (r != null) {
-          ((re -= n.packets.length), (oe -= n.bufferedBytes));
+          ((oe -= n.packets.length), (ae -= n.bufferedBytes));
           for (
             var a = o("WAWebVoipRelayConnectionUtils").shiftPacket(n);
             a != null;
           )
-            (mn(a, r.ip, r.port),
+            (Cn(a, r.ip, r.port),
               (a = o("WAWebVoipRelayConnectionUtils").shiftPacket(n)));
-          te.delete(t);
+          ne.delete(t);
         }
       }
-      te.size === 0 && ae != null && (window.clearTimeout(ae), (ae = null));
+      ne.size === 0 && ie != null && (window.clearTimeout(ie), (ie = null));
     }
-    function Cn() {
+    function kn() {
       var e = !1;
-      pe = !0;
+      _e = !0;
       try {
-        for (var t of le.values()) {
+        for (var t of se.values()) {
           var n = t.clusterDomain,
-            r = n != null && st(n) ? n : null,
+            r = n != null && ut(n) ? n : null,
             o = n != null ? n : t.id;
-          ce.has(o) ||
-            (r != null && de.size >= X) ||
-            (ce.add(o), r != null && de.add(r), (e = !0), rn(t));
+          de.has(o) ||
+            (r != null && me.size >= Y) ||
+            (de.add(o), r != null && me.add(r), (e = !0), dn(t));
         }
       } finally {
-        pe = !1;
+        _e = !1;
       }
-      var a = ye;
-      !e || a == null || Ye() || Je() || et(a);
+      var a = Ce;
+      !e || a == null || Je() || Ze() || tt(a);
     }
-    function bn(e, t) {
+    function In(e, t) {
       return t.state ===
         o("WAWebVoipRelayConnectionUtils").ConnectionState.Failed
         ? (e &&
-            et(
+            tt(
               o("WAWebVoipWebTransportCallSummary").WtFallbackReason
                 .SendOnFailedConnection,
             ),
@@ -1753,30 +1825,30 @@ __d(
           ? !1
           : (t.localDroppedPackets++, !0);
     }
-    function vn(e) {
+    function Tn(e) {
       var t;
       (o("WALogger").LOG(
-        z ||
-          (z = babelHelpers.taggedTemplateLiteralLoose([
+        j ||
+          (j = babelHelpers.taggedTemplateLiteralLoose([
             "voip: [WebTransportConnectionManager] Received relay list update",
           ])),
       ),
-        (Le = e));
+        (Ee = e));
       var n = o("WAWebVoipRelayConnectionUtils").extractRelayConnectionMap(e);
-      En(n) && r("WAWebODS").incr("web.call.webtransport.relays.ipv6_only");
-      var a = Ln(n),
+      Pn(n) && r("WAWebODS").incr("web.call.webtransport.relays.ipv6_only");
+      var a = $n(n),
         i = new Set();
       for (var l of a.values()) {
         var s = l.clusterDomain;
         s != null && i.add(s);
       }
       var u = 0;
-      for (var c of ie) {
+      for (var c of le) {
         var d = c[0],
           m = c[1],
           p = a.get(d);
         if (p != null) {
-          Sn(d, m, p);
+          Dn(d, m, p);
           continue;
         }
         if (
@@ -1786,26 +1858,26 @@ __d(
         ) {
           var _ = m.clusterDomain;
           if (_ != null && i.has(_)) {
-            (ue.get(_) === d && ue.delete(_), dn(d));
+            (ce.get(_) === d && ce.delete(_), yn(d));
             continue;
           }
           u++;
         }
       }
-      (se++,
-        (le = a),
-        Qe(),
+      (ue++,
+        (se = a),
+        Xe(),
         (t = o(
           "WAWebVoipWebTransportDataChannelThreadManager",
         ).getWebTransportDataChannelThread()) == null ||
-          t.resetDatagramHealth(se),
+          t.resetDatagramHealth(ue),
         o("WAWebVoipCallStateUtils").isCallTerminal(
           o("WAWebVoipLocalCallStateStore").getLocalCallState(),
         )
-          ? (fe = !0)
-          : Fe());
+          ? (ge = !0)
+          : Oe());
     }
-    function Sn(e, t, n) {
+    function Dn(e, t, n) {
       var r = t.relayConnectionInfo,
         a =
           t.state !==
@@ -1818,28 +1890,28 @@ __d(
         t.relayConnectionInfo = n;
         return;
       }
-      Rn(e, t);
+      xn(e, t);
     }
-    function Rn(e, t) {
+    function xn(e, t) {
       var n, r;
       o("WALogger").LOG(
-        j ||
-          (j = babelHelpers.taggedTemplateLiteralLoose([
+        K ||
+          (K = babelHelpers.taggedTemplateLiteralLoose([
             "voip: [WebTransportConnectionManager] Reopening ",
             " for new relay tokens",
           ])),
         e,
       );
       var a = (n = t.clusterDomain) != null ? n : e;
-      (ce.delete(a),
-        de.delete(a),
+      (de.delete(a),
+        me.delete(a),
         (t.cleanupRequested = !0),
         (r = o(
           "WAWebVoipWebTransportDataChannelThreadManager",
         ).getWebTransportDataChannelThread()) == null || r.close(e),
-        sn(e));
+        fn(e));
     }
-    function Ln(e) {
+    function $n(e) {
       var t = new Set();
       for (var n of e.values()) n.isIPv6 || t.add(n.relayId);
       var r = new Map();
@@ -1850,16 +1922,16 @@ __d(
       }
       return r;
     }
-    function En(e) {
+    function Pn(e) {
       if (e.size === 0) return !1;
       for (var t of e.values()) if (!t.isIPv6) return !1;
       return !0;
     }
-    function kn() {
-      ((_e = !1), Ge(), Mt(), (me = !0));
+    function Nn() {
+      ((fe = !1), ze(), qt(), (pe = !0));
     }
-    function In() {
-      var e = Array.from(ie.values()),
+    function Mn() {
+      var e = Array.from(le.values()),
         t = [].concat(
           e.filter(function (e) {
             return (
@@ -1874,7 +1946,7 @@ __d(
             );
           }),
         ),
-        n = t.slice(0, Q).map(function (e) {
+        n = t.slice(0, X).map(function (e) {
           var t = e.relayConnectionInfo.name,
             n =
               t +
@@ -1899,62 +1971,62 @@ __d(
                 ",rxPackets=" +
                 String(e.stats.receivedPackets) +
                 ",droppedPackets=" +
-                String(un(e)) +
-                en(e) +
+                String(gn(e)) +
+                sn(e) +
                 ")"
-            : n + ",stats=offthread,droppedPackets=" + String(un(e)) + ")";
+            : n + ",stats=offthread,droppedPackets=" + String(gn(e)) + ")";
         });
       return "total=" + String(e.length) + ";" + (n.join("|") || "none");
     }
-    function Tn(e) {
+    function wn(e) {
       (e === void 0 && (e = !0),
         o("WALogger").LOG(
-          K ||
-            (K = babelHelpers.taggedTemplateLiteralLoose([
+          Q ||
+            (Q = babelHelpers.taggedTemplateLiteralLoose([
               "voip: [WebTransportConnectionManager] Closing all connections",
             ])),
         ));
-      for (var t of Array.from(ie.keys())) dn(t);
-      Jt();
+      for (var t of Array.from(le.keys())) yn(t);
+      an();
       var n = o(
         "WAWebVoipWebTransportDataChannelThreadManager",
       ).stopWebTransportDataChannelWorker();
       (n.finally(function () {
-        for (var e of ie) {
+        for (var e of le) {
           var t = e[0],
             n = e[1];
-          n.cleanupRequested && sn(t);
+          n.cleanupRequested && fn(t);
         }
       }),
-        le.clear(),
-        (fe = !1),
-        ce.clear(),
+        se.clear(),
+        (ge = !1),
         de.clear(),
-        hn(),
-        ue.clear(),
-        (qe = !1),
-        He(),
+        me.clear(),
+        Ln(),
+        ce.clear(),
+        (Ue = !1),
         Ge(),
-        Mt(),
-        Ct.clear(),
-        vt.clear(),
-        me && (Ke(), (bt = 0), (Se = !1), (Re = !1), (Ue = !1), (Le = null)),
+        ze(),
+        qt(),
+        bt.clear(),
+        St.clear(),
+        pe && (Qe(), (vt = 0), (Re = !1), (Le = !1), (Ve = !1), (Ee = null)),
         e && o("WAWebVoipWebTransportCallSummary").markWtCallSummaryClosed(),
         o("WAWebVoipTsLogger").cleanup(),
-        (me = !1));
+        (pe = !1));
     }
-    ((l.registerFallbackHandler = Ee),
-      (l.registerHealthyHandler = ke),
-      (l.resetFallbackStateForNewCall = Ie),
-      (l.resolvePendingFastSetupForNewCall = Pe),
-      (l.handleCallAccepted = we),
-      (l.handleCallLeftRinging = Ae),
-      (l.registerPacketHandler = tt),
-      (l.sendData = mn),
-      (l.handleRelayListUpdate = vn),
-      (l.prepareForEndCall = kn),
-      (l.getWebTransportRelayDebugSummary = In),
-      (l.closeAllConnections = Tn));
+    ((l.registerFallbackHandler = ke),
+      (l.registerHealthyHandler = Ie),
+      (l.resetFallbackStateForNewCall = Te),
+      (l.resolvePendingFastSetupForNewCall = Ne),
+      (l.handleCallAccepted = Ae),
+      (l.handleCallLeftRinging = Fe),
+      (l.registerPacketHandler = nt),
+      (l.sendData = Cn),
+      (l.handleRelayListUpdate = Tn),
+      (l.prepareForEndCall = Nn),
+      (l.getWebTransportRelayDebugSummary = Mn),
+      (l.closeAllConnections = wn));
   },
   98,
 );

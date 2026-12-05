@@ -1910,6 +1910,8 @@ __d(
         "ig_placement_recoverable_by_ad_account_api",
       IG_PLACEMENT_RECOVERABLE_BY_APP_ALLOWLIST_MAPI:
         "ig_placement_recoverable_by_app_allowlist_mapi",
+      MAPI_IG_PLACEMENT_CREATE_ATTEMPT: "mapi_ig_placement_create_attempt",
+      MAPI_IG_PLACEMENT_CREATE_RESULT: "mapi_ig_placement_create_result",
       IG_PLACEMENT_BLOCKED_BY_MISSING_PROFILE_PICTURE_ADS_MANAGER:
         "ig_placement_blocked_by_missing_profile_picture_ads_manager",
       IG_PLACEMENT_RECOVERABLE_BY_APP_ALLOWLIST_MAPI_VIDEO:

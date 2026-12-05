@@ -451,6 +451,21 @@ __d(
       PEERS_CONNECTIONS: function (t, n) {
         return l("/api/peers/connections", { after: n, limit: String(t) });
       },
+      PEERS_CONTACT_REMOVE: function (t, n) {
+        return G([t, n.generationId], function (e) {
+          var t = e[0],
+            r = e[1];
+          return (
+            "/api/peers/" +
+            t +
+            "?relationship_generation_id=" +
+            r +
+            ("&relationship_revision=" + n.revision) +
+            ("&relationship_started_at_ms=" + n.startedAtMs) +
+            ("&request_expires_at_ms=" + n.requestExpiresAtMs)
+          );
+        });
+      },
       PEERS_CONTACTS: function (n, r) {
         return (
           "/api/peers?limit=" +
@@ -480,6 +495,18 @@ __d(
       PEERS_INVITES_OPENED: "/api/peers/invites/opened",
       PEERS_MAILBOX_SEND: "/api/peers/mailbox/send",
       PEERS_REQUEST_BANNER: "/api/peers/request_banner",
+      PEERS_REQUEST_SAS: function (t) {
+        return G([t], function (e) {
+          var t = e[0];
+          return "/api/peers/requests/" + t + "/sas";
+        });
+      },
+      PEERS_REQUEST_SAS_CONFIRM: function (t) {
+        return G([t], function (e) {
+          var t = e[0];
+          return "/api/peers/requests/" + t + "/sas/confirm";
+        });
+      },
       PEERS_STATUS: "/api/peers/status",
       PEERS_SUGGESTIONS: "/api/peers/suggestions?purpose=add_connection",
       SCHEDULED_TASK: U,
@@ -498,6 +525,18 @@ __d(
             insert_developer_message: o.insertDeveloperMessage,
           })
         );
+      },
+      SHOPPING_BROWSER_DETAILS: function (t) {
+        var e = t.brand,
+          n = t.productName,
+          r = t.productUrl;
+        return l("/api/shopping", {
+          type: "browser_product_details",
+          product_id: r,
+          insert_developer_message: "false",
+          product_name: n,
+          brand: e,
+        });
       },
       SHOPPING_EVENTS: "/api/shopping/events",
       SPACE_CVM: s,

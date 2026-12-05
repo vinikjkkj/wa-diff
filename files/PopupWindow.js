@@ -90,7 +90,7 @@ __d(
       return o("Popup").open(e, n, t, r);
     }
     var m = { _opts: e, init: s, resizeCheck: u, getDocumentSize: c, open: d };
-    ((l._opts = e),
+    ((l.currentOpts = e),
       (l.init = s),
       (l.resizeCheck = u),
       (l.getDocumentSize = c),

@@ -8,6 +8,7 @@ __d(
     "WAWebEnvironment",
     "WAWebNoop",
     "getErrorSafe",
+    "gkx",
   ],
   function (t, n, r, o, a, i, l) {
     var e;
@@ -47,7 +48,8 @@ __d(
       );
     }
     async function u() {
-      return r("WAWebEnvironment").getEnvironment() !== "prod"
+      return r("WAWebEnvironment").getEnvironment() !== "prod" ||
+        r("gkx")("21881")
         ? !0
         : (await o("WAWebABPropsCache").waitForABPropConfigsReady(),
           o("WAWebABProps").getABPropConfigValue(

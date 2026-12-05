@@ -10,6 +10,7 @@ __d(
       return (
         e.isExclusive ||
         e.payloadType === "browser_task_confirmation" ||
+        e.payloadType === "purchase_preapproval" ||
         e.credentialSelection != null
       );
     }
@@ -66,12 +67,30 @@ __d(
       }
       return a;
     }
+    function p(e, t, n) {
+      var r = [];
+      for (var o of e) {
+        var a = n(o.approvalId);
+        if (!(a == null || l(a))) {
+          var i = a.decisionOptions.find(function (e) {
+            return (
+              e.kind === t.kind &&
+              e.alwaysScope === t.alwaysScope &&
+              (t.alwaysScope === "" || e.labelText === t.labelText)
+            );
+          });
+          i != null && r.push({ approvalId: a.approvalId, option: i });
+        }
+      }
+      return r;
+    }
     ((i.isBlockingHatchApproval = e),
       (i.isExclusiveHatchApproval = l),
       (i.partitionExclusiveApprovals = s),
       (i.getApprovalsToReviewNow = c),
       (i.batchContaining = d),
-      (i.commonDecisionOptions = m));
+      (i.commonDecisionOptions = m),
+      (i.hatchSweepTargets = p));
   },
   66,
 );

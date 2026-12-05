@@ -22,24 +22,25 @@ __d(
             a,
             i,
             l,
-            s = (r = _(e, "name")) != null ? r : _(e, "product_name");
-          if (s == null) return [];
-          var u = _(e, "sale_price"),
-            c = _(e, "price"),
-            d = o("WAWebHatchJsonReaders").readString(e, "provider");
+            s,
+            u = (r = f(e, "name")) != null ? r : f(e, "product_name");
+          if (u == null) return [];
+          var c = f(e, "sale_price"),
+            d = f(e, "price"),
+            m = o("WAWebHatchJsonReaders").readString(e, "provider");
           return [
             {
               index: n,
               product: {
-                title: s,
+                title: u,
                 brand:
                   (a =
                     (i =
-                      (l = _(e, "brand")) != null
+                      (l = f(e, "brand")) != null
                         ? l
-                        : _(e, "retailer_name")) != null
+                        : f(e, "retailer_name")) != null
                       ? i
-                      : _(e, "merchant")) != null
+                      : f(e, "merchant")) != null
                     ? a
                     : "",
                 imageUrl:
@@ -48,11 +49,11 @@ __d(
                     "is_image_available",
                   ) === !1
                     ? null
-                    : g(
+                    : h(
                         o("WAWebHatchJsonReaders").readString(e, "image_url"),
                         t,
                       ),
-                price: u != null ? u : c,
+                price: c != null ? c : d,
                 productUrl: o("WAWebHatchUrl").toWebUrl(
                   o("WAWebHatchJsonReaders").readString(e, "url"),
                 ),
@@ -62,13 +63,19 @@ __d(
                 o("WAWebHatchJsonReaders").readField(e, "type") === void 0
                   ? "catalog"
                   : o("WAWebHatchJsonReaders").readString(e, "type"),
-              provider: d,
-              connector: f(e, d),
+              resultKind:
+                o("WAWebHatchJsonReaders").readField(e, "result_kind") == null
+                  ? null
+                  : (s = f(e, "result_kind")) != null
+                    ? s
+                    : "",
+              provider: m,
+              connector: g(e, m),
               primaryAction: o("WAWebHatchJsonReaders").readString(
                 e,
                 "primary_action",
               ),
-              currency: p(e),
+              currency: _(e),
               checkoutCreation:
                 o("WAWebHatchJsonReaders").readBool(
                   e,
@@ -82,17 +89,47 @@ __d(
         });
       return {
         deliveredCount: i.length,
-        label: (r = _(e, "label")) != null ? r : _(e, "title"),
+        label: (r = f(e, "label")) != null ? r : f(e, "title"),
         resultFormat:
           o("WAWebHatchJsonReaders").readObject(e, "collection") != null
             ? "collection"
             : "list",
-        subtitle: _(e, "subtitle"),
-        widgetId: _(e, "widget_id"),
+        subtitle: f(e, "subtitle"),
+        widgetId: f(e, "widget_id"),
         products: i,
       };
     }
-    function s(e, t, n) {
+    function s(e, t) {
+      var n,
+        r = o("WAWebHatchJsonReaders").readObject(e, "product");
+      if (
+        !o("WAWebHatchShoppingVariants").isShoppingId(
+          o("WAWebHatchJsonReaders").readString(r, "id"),
+        )
+      )
+        return null;
+      var a = y(r, t.fileMetadata),
+        i = o("WAWebHatchShoppingMoney").getShoppingPrice(
+          o("WAWebHatchShoppingMoney").decodeMoney(
+            o("WAWebHatchJsonReaders").readObject(r, "current_price"),
+            { normalizeCurrency: !0 },
+          ),
+          o("WAWebHatchShoppingMoney").decodeMoney(
+            o("WAWebHatchJsonReaders").readObject(r, "original_price"),
+            { normalizeCurrency: !0 },
+          ),
+        ),
+        l = m(r, t.product, a, i);
+      return {
+        product: babelHelpers.extends({}, l, {
+          price: (n = l.price) != null ? n : t.product.price,
+          productUrl: t.product.productUrl,
+        }),
+        description: f(r, "description"),
+        images: a,
+      };
+    }
+    function u(e, t, n) {
       var r, a;
       n === void 0 && (n = t.productId);
       var i = o("WAWebHatchJsonReaders").readObject(e, "product"),
@@ -101,20 +138,20 @@ __d(
         return null;
       var s = l === t.productId ? t.product : null,
         u = (r = s == null ? void 0 : s.imageUrl) != null ? r : null,
-        c = h(i, t.fileMetadata),
-        p = o("WAWebHatchShoppingMoney").decodeMoney(
+        c = y(i, t.fileMetadata),
+        d = o("WAWebHatchShoppingMoney").decodeMoney(
           o("WAWebHatchJsonReaders").readObject(i, "current_price"),
         ),
-        f = o("WAWebHatchShoppingMoney").decodeMoney(
+        _ = o("WAWebHatchShoppingMoney").decodeMoney(
           o("WAWebHatchJsonReaders").readObject(i, "original_price"),
         ),
-        g = o("WAWebHatchShoppingMoney").getShoppingPrice(p, f),
-        C =
+        g = o("WAWebHatchShoppingMoney").getShoppingPrice(d, _),
+        h =
           (a = o("WAWebHatchJsonReaders").readArray(i, "variant_groups")) !=
           null
             ? a
             : [],
-        b = C.map(o("WAWebHatchShoppingVariants").decodeGroup).filter(Boolean),
+        b = h.map(o("WAWebHatchShoppingVariants").decodeGroup).filter(Boolean),
         v = [
           ["variant_stock_status", "variant_pricing", "variant_images"].every(
             function (e) {
@@ -129,7 +166,7 @@ __d(
           o("WAWebHatchJsonReaders").readField(i, "variant_groups") ===
             void 0 ||
             o("WAWebHatchJsonReaders").readArray(i, "variant_groups") != null,
-          b.length === C.length,
+          b.length === h.length,
           new Set(
             b.map(function (e) {
               return e.dimension;
@@ -138,28 +175,28 @@ __d(
         ].every(Boolean);
       return {
         id: l,
-        product: d(i, s, c, g),
-        description: _(i, "description"),
+        product: m(i, s, c, g),
+        description: f(i, "description"),
         metadata: o(
           "WAWebHatchShoppingProductMetadata",
         ).decodeShoppingProductMetadata(e),
         assurances: o("WAWebHatchJsonReaders")
           .readObjects(i, "arts")
           .map(function (e) {
-            return _(e, "text");
+            return f(e, "text");
           })
           .filter(Boolean),
         url: o("WAWebHatchUrl").toWebUrl(
           o("WAWebHatchJsonReaders").readString(i, "url"),
         ),
-        currentPrice: p,
-        originalPrice: f,
+        currentPrice: d,
+        originalPrice: _,
         images: c.length > 0 ? c : [u].filter(Boolean),
         groups: b,
         variantsValid: v,
         available: o("WAWebHatchJsonReaders").readBool(i, "available"),
         stockStatus: o("WAWebHatchJsonReaders").readString(i, "stock_status"),
-        checkoutCreation: m(e),
+        checkoutCreation: p(e),
         variantStock: new Map(
           o("WAWebHatchJsonReaders")
             .readObjects(i, "variant_stock_status")
@@ -190,7 +227,7 @@ __d(
             .readObjects(i, "variant_images")
             .flatMap(function (e) {
               var n = o("WAWebHatchJsonReaders").readString(e, "product_id");
-              return n != null ? [[n, h(e, t.fileMetadata)]] : [];
+              return n != null ? [[n, y(e, t.fileMetadata)]] : [];
             }),
         ),
         actions: o("WAWebHatchJsonReaders")
@@ -199,11 +236,11 @@ __d(
             return o("WAWebHatchJsonReaders").readString(e, "type");
           })
           .filter(Boolean),
-        related: y(e, t),
+        related: C(e, t),
         seed: t,
       };
     }
-    function u(e) {
+    function c(e) {
       return new Map(
         e.groups.flatMap(function (t) {
           var n = t.options.filter(function (t) {
@@ -213,7 +250,7 @@ __d(
         }),
       );
     }
-    function c(e, t) {
+    function d(e, t) {
       var n;
       return (t == null ? void 0 : t.id) === e.id
         ? (n = e.url) != null
@@ -221,7 +258,7 @@ __d(
           : e.product.productUrl
         : null;
     }
-    function d(e, t, n, r) {
+    function m(e, t, n, r) {
       var a,
         i,
         l,
@@ -239,9 +276,9 @@ __d(
                 productUrl: null,
               };
       return {
-        title: (a = _(e, "name")) != null ? a : d.title,
+        title: (a = f(e, "name")) != null ? a : d.title,
         brand:
-          (i = (l = _(e, "merchant_name")) != null ? l : _(e, "brand")) != null
+          (i = (l = f(e, "merchant_name")) != null ? l : f(e, "brand")) != null
             ? i
             : d.brand,
         imageUrl: (s = n[0]) != null ? s : d.imageUrl,
@@ -254,7 +291,7 @@ __d(
             : d.productUrl,
       };
     }
-    function m(e) {
+    function p(e) {
       return o("WAWebHatchJsonReaders").readField(e, "eligibility") === void 0
         ? null
         : o("WAWebHatchJsonReaders").readBool(
@@ -262,14 +299,14 @@ __d(
             "is_agentic_checkout_creation_enabled",
           ) === !0;
     }
-    function p(e) {
+    function _(e) {
       var t, n;
       return (t =
-        (n = _(e, "currency")) != null ? n : _(e, "price_currency")) != null
+        (n = f(e, "currency")) != null ? n : f(e, "price_currency")) != null
         ? t
-        : _(e, "currency_code");
+        : f(e, "currency_code");
     }
-    function _(e, t) {
+    function f(e, t) {
       var n,
         r =
           (n = o("WAWebHatchJsonReaders").readString(e, t)) == null
@@ -277,7 +314,7 @@ __d(
             : n.trim();
       return r === "" ? null : r != null ? r : null;
     }
-    function f(e, t) {
+    function g(e, t) {
       var n = o("WAWebHatchJsonReaders").readObject(e, "connector"),
         r = o("WAWebHatchJsonReaders").readString(n, "id");
       if (!o("WAWebHatchShoppingVariants").isShoppingId(r, 160) || r !== t)
@@ -291,20 +328,20 @@ __d(
           o("WAWebHatchJsonReaders").readBool(a, "add_to_cart_variants") === !0,
       };
     }
-    function g(e, t) {
+    function h(e, t) {
       return o("WAWebHatchJarvisMedia").getHatchJarvisImageSource(e, t) != null
         ? e
         : null;
     }
-    function h(e, t) {
+    function y(e, t) {
       return o("WAWebHatchJsonReaders")
         .readObjects(e, "images")
         .map(function (e) {
-          return g(o("WAWebHatchJsonReaders").readString(e, "url"), t);
+          return h(o("WAWebHatchJsonReaders").readString(e, "url"), t);
         })
         .filter(Boolean);
     }
-    function y(t, n) {
+    function C(t, n) {
       var r,
         a = n.connector,
         i = o("WAWebHatchJsonReaders").readObject(t, "connector"),
@@ -340,7 +377,7 @@ __d(
             name: o("WAWebHatchJsonReaders").readString(e, "name"),
             brand: o("WAWebHatchJsonReaders").readString(e, "brand"),
             currency:
-              (t = p(e)) != null
+              (t = _(e)) != null
                 ? t
                 : (n = o("WAWebHatchShoppingMoney").decodeMoney(
                       o("WAWebHatchJsonReaders").readObject(e, "current_price"),
@@ -372,14 +409,15 @@ __d(
       });
     }
     ((l.decodeShoppingResults = e),
-      (l.decodeShoppingDetails = s),
-      (l.getShoppingSelections = u),
+      (l.decodeShoppingBrowserDetails = s),
+      (l.decodeShoppingDetails = u),
+      (l.getShoppingSelections = c),
       (l.getShoppingPrice = o("WAWebHatchShoppingMoney").getShoppingPrice),
       (l.isShoppingId = o("WAWebHatchShoppingVariants").isShoppingId),
       (l.resolveShoppingVariant = o(
         "WAWebHatchShoppingVariants",
       ).resolveShoppingVariant),
-      (l.getShoppingVariantUrl = c));
+      (l.getShoppingVariantUrl = d));
   },
   98,
 );

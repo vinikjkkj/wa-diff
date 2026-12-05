@@ -11,16 +11,18 @@ __d(
       s = ["flightCheckout"],
       u = ["deliveryCheckout"],
       c = ["connectorOrder"],
-      d = new Set(["deny", "deny_always"]),
-      m = null,
-      p = !1,
+      d = ["purchasePreapproval"],
+      m = new Set(["deny", "deny_always"]),
+      p = null,
       _ = !1,
       f = !1,
       g = !1,
-      h = [];
-    function y() {
+      h = !1,
+      y = !1,
+      C = [];
+    function b() {
       var e = r("WAWebHatchApprovalManager").getPendingApprovals(),
-        t = e.some(R) && L(),
+        t = e.some(I) && T(),
         n =
           e.some(function (e) {
             return e.flightCheckout != null;
@@ -32,35 +34,48 @@ __d(
         i =
           e.some(function (e) {
             return e.connectorOrder != null;
-          }) && !o("WAWebHatchFrontendGating").isHatchOrderCardsEnabled();
+          }) && !o("WAWebHatchFrontendGating").isHatchOrderCardsEnabled(),
+        l =
+          e.some(k) &&
+          !o(
+            "WAWebHatchFrontendGating",
+          ).isHatchPurchasePreapprovalCardEnabled();
       return (
-        (e !== m || t !== p || n !== _ || a !== f || i !== g) &&
-          ((m = e), (p = t), (_ = n), (f = a), (g = i), (h = C(e))),
-        h
+        (e !== p || t !== _ || n !== f || a !== g || i !== h || l !== y) &&
+          ((p = e), (_ = t), (f = n), (g = a), (h = i), (y = l), (C = v(e))),
+        C
       );
     }
-    function C(t) {
+    function v(t) {
       var n = t.some(function (e) {
           return e.flightCheckout != null;
         })
-          ? t.map(b)
+          ? t.map(S)
           : t,
         r = n.some(function (e) {
           return e.deliveryCheckout != null;
         })
-          ? n.map(v)
+          ? n.map(R)
           : n,
         a = r.some(function (e) {
           return e.connectorOrder != null;
         })
-          ? r.map(S)
+          ? r.map(L)
           : r;
-      return a.some(R)
-        ? a.flatMap(function (t) {
+      return !a.some(I) && !a.some(k)
+        ? a
+        : a.flatMap(function (t) {
             var n, r;
-            if (!R(t) || !L()) return [t];
+            if (
+              k(t) &&
+              !o(
+                "WAWebHatchFrontendGating",
+              ).isHatchPurchasePreapprovalCardEnabled()
+            )
+              return E(t);
+            if (!I(t) || !T()) return [t];
             var a = t.decisionOptions.filter(function (e) {
-              return d.has(e.kind);
+              return m.has(e.kind);
             });
             if (a.length === 0) return [];
             var i = t.credentialSelection,
@@ -82,10 +97,9 @@ __d(
                     : t.permissionQuestion,
               }),
             ];
-          })
-        : a;
+          });
     }
-    function b(e) {
+    function S(e) {
       if (e.flightCheckout == null) return e;
       if (o("WAWebHatchFrontendGating").isHatchFlightCardEnabled())
         return e.isExclusive
@@ -95,11 +109,11 @@ __d(
         n = babelHelpers.objectWithoutPropertiesLoose(e, s);
       return babelHelpers.extends({}, n, {
         decisionOptions: e.decisionOptions.filter(function (e) {
-          return d.has(e.kind);
+          return m.has(e.kind);
         }),
       });
     }
-    function v(e) {
+    function R(e) {
       if (e.deliveryCheckout == null) return e;
       if (o("WAWebHatchFrontendGating").isHatchOrderCardsEnabled())
         return e.isExclusive
@@ -109,11 +123,11 @@ __d(
         n = babelHelpers.objectWithoutPropertiesLoose(e, u);
       return babelHelpers.extends({}, n, {
         decisionOptions: e.decisionOptions.filter(function (e) {
-          return d.has(e.kind);
+          return m.has(e.kind);
         }),
       });
     }
-    function S(e) {
+    function L(e) {
       if (e.connectorOrder == null) return e;
       if (o("WAWebHatchFrontendGating").isHatchOrderCardsEnabled())
         return e.isExclusive
@@ -123,24 +137,36 @@ __d(
         n = babelHelpers.objectWithoutPropertiesLoose(e, c);
       return babelHelpers.extends({}, n, {
         decisionOptions: e.decisionOptions.filter(function (e) {
-          return d.has(e.kind);
+          return m.has(e.kind);
         }),
       });
     }
-    function R(e) {
+    function E(e) {
+      var t = e.decisionOptions.filter(function (e) {
+        return e.kind === "deny";
+      });
+      if (t.length === 0) return [];
+      var n = e.purchasePreapproval,
+        r = babelHelpers.objectWithoutPropertiesLoose(e, d);
+      return [babelHelpers.extends({}, r, { decisionOptions: t })];
+    }
+    function k(e) {
+      return e.purchasePreapproval != null;
+    }
+    function I(e) {
       var t = e.shopifyCheckout;
       return (
         (t == null ? void 0 : t.hasUnknownBookingCardKeys) === !0 ||
         (t == null ? void 0 : t.bookingNotDecoded) === !0
       );
     }
-    function L() {
+    function T() {
       return (
         o("WAWebHatchFrontendGating").isHatchBookingCardsEnabled() &&
         o("WAWebHatchFrontendGating").isHatchCardFieldCheckEnabled()
       );
     }
-    ((l.getHatchApprovalsAsShown = y), (l.hatchApprovalsAsShown = C));
+    ((l.getHatchApprovalsAsShown = b), (l.hatchApprovalsAsShown = v));
   },
   98,
 );

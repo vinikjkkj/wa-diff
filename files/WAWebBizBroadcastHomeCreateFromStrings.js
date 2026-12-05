@@ -11,8 +11,8 @@ __d(
     function c() {
       return s._(/*BTDS*/ "");
     }
-    function d(e) {
-      return s._(/*BTDS*/ "", [s._param("media section title", e)]);
+    function d() {
+      return s._(/*BTDS*/ "");
     }
     function m() {
       return s._(/*BTDS*/ "");
@@ -26,49 +26,34 @@ __d(
     function f() {
       return s._(/*BTDS*/ "");
     }
-    function g(e) {
+    function g() {
+      return s._(/*BTDS*/ "");
+    }
+    function h() {
+      return s._(/*BTDS*/ "");
+    }
+    function y(e) {
       return s._(/*BTDS*/ "", [
         s._param("position", o("intlNumUtils").formatNumber(e)),
       ]);
     }
-    function h(e) {
+    function C(e) {
       return s._(/*BTDS*/ "", [
         s._param("position", o("intlNumUtils").formatNumber(e)),
       ]);
-    }
-    function y() {
-      return s._(/*BTDS*/ "");
-    }
-    function C() {
-      return s._(/*BTDS*/ "");
-    }
-    function b() {
-      return s._(/*BTDS*/ "");
-    }
-    function v(e, t) {
-      return s._(/*BTDS*/ "", [
-        s._param("position", o("intlNumUtils").formatNumber(e)),
-        s._param("total number of images", o("intlNumUtils").formatNumber(t)),
-      ]);
-    }
-    function S() {
-      return s._(/*BTDS*/ "");
     }
     ((l.getConnectedAccountsMediaTitle = e),
       (l.getWhatsAppMediaTitle = u),
       (l.getSeeAllMediaLabel = c),
-      (l.getSeeAllMediaAriaLabel = d),
-      (l.getLoadingMediaLabel = m),
-      (l.getMediaLoadErrorLabel = p),
-      (l.getNoPostPhotosLabel = _),
-      (l.getMoreMediaLoadErrorLabel = f),
-      (l.getMediaTileLabel = g),
-      (l.getMediaPostTileLabel = h),
-      (l.getChoosePostPhotoTitle = y),
-      (l.getPreviousPostPhotoLabel = C),
-      (l.getNextPostPhotoLabel = b),
-      (l.getPostPhotoPositionLabel = v),
-      (l.getUsePostPhotoLabel = S));
+      (l.getMediaPickerTitle = d),
+      (l.getMediaPickerMediaTabLabel = m),
+      (l.getMediaPickerPostsTabLabel = p),
+      (l.getMediaPickerEmptyLabel = _),
+      (l.getLoadingMediaLabel = f),
+      (l.getMediaLoadErrorLabel = g),
+      (l.getMoreMediaLoadErrorLabel = h),
+      (l.getMediaTileLabel = y),
+      (l.getMediaPostTileLabel = C));
   },
   226,
 );

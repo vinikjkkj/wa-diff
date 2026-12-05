@@ -18,9 +18,12 @@ __d(
       C =
         /^(?:\d+|[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}|(?=[\w-]*\d)[\w-]{16,})$/i;
     function b(e) {
-      return v(e, E);
+      return S(e, k);
     }
-    function v(t, n) {
+    function v(e) {
+      return e != null && e.byteLength > 0 && e.byteLength <= u;
+    }
+    function S(t, n) {
       if (t == null || t.byteLength === 0) return { kind: "none" };
       var r = t.byteLength;
       if (r > u) return { byteLength: r, kind: "omitted", why: "too_large" };
@@ -30,20 +33,20 @@ __d(
       } catch (e) {
         return { byteLength: r, kind: "omitted", why: "binary" };
       }
-      var a = L(o, n);
+      var a = E(o, n);
       if (a == null) return { byteLength: r, kind: "omitted", why: "not_json" };
       if (a.length <= c)
         return { byteLength: r, kind: "json", text: a, truncated: !1 };
       var i = "" + a.slice(0, c) + e;
       return { byteLength: r, kind: "json", text: i, truncated: !0 };
     }
-    function S(e) {
+    function R(e) {
       return e
         .replace(/#[^]*/, "")
-        .replace(f, $)
+        .replace(f, P)
         .replace(y, "$1$2" + s);
     }
-    function R(e, t) {
+    function L(e, t) {
       var n = t
         .split(/[?#]/)[0]
         .split("/")
@@ -53,7 +56,7 @@ __d(
         .join("/");
       return e + " " + n;
     }
-    function L(e, t) {
+    function E(e, t) {
       try {
         var n = JSON.parse(e);
         return JSON.stringify(t(n));
@@ -61,48 +64,48 @@ __d(
         return null;
       }
     }
-    function E(e) {
+    function k(e) {
       return typeof e == "string"
-        ? x(e)
+        ? $(e)
         : Array.isArray(e)
-          ? k(e)
+          ? I(e)
           : e != null && typeof e == "object"
-            ? I(e)
+            ? T(e)
             : e;
     }
-    function k(e) {
+    function I(e) {
       var t = e[0];
       return e.length === d &&
         typeof t == "string" &&
         o("WAWebHatchVmDebugSecretKeys").isSecretLabel(t)
-        ? [x(t), s]
-        : e.map(E);
+        ? [$(t), s]
+        : e.map(k);
     }
-    function I(e) {
+    function T(e) {
       var t = Object.entries(e),
         n = t.some(function (e) {
           var t = e[0],
             n = e[1];
-          return D(t.toLowerCase(), n);
+          return x(t.toLowerCase(), n);
         }),
         r = o("WAWebHatchVmDebugSecretKeys").isOAuthAnswer(Object.keys(e)),
-        a = T();
+        a = D();
       return Object.fromEntries(
         t.map(function (e) {
           var t = e[0],
             i = e[1];
           return [
-            a(x(t)),
+            a($(t)),
             o("WAWebHatchVmDebugSecretKeys").isSecretKey(t) ||
             (n && t.toLowerCase() === "value") ||
             o("WAWebHatchVmDebugSecretKeys").hidesCodeOrState(t, i, r)
               ? s
-              : E(i),
+              : k(i),
           ];
         }),
       );
     }
-    function T() {
+    function D() {
       var e = new Set(),
         t = new Map();
       return function (n) {
@@ -111,31 +114,32 @@ __d(
         return (t.set(n, a), e.add(o), o);
       };
     }
-    function D(e, t) {
+    function x(e, t) {
       return e === "protected"
         ? t === !0
         : m.has(e) &&
             typeof t == "string" &&
             o("WAWebHatchVmDebugSecretKeys").isSecretLabel(t);
     }
-    function x(e) {
+    function $(e) {
       var t = e
         .replace(p, "$1" + s + "@")
         .replace(_, "$1")
         .replace(g, "$1")
         .replace(h, s)
-        .replace(f, $);
+        .replace(f, P);
       return o("WAWebHatchVmDebugSecretKeys").namesLabelledSecret(t) ? s : t;
     }
-    function $(e, t) {
+    function P(e, t) {
       return t == null ? e : s;
     }
     ((l.VM_DEBUG_TRUNCATION_MARKER = e),
       (l.redactVmBody = b),
-      (l.encodeVmDebugBody = v),
-      (l.redactVmPath = S),
-      (l.vmOperation = R),
-      (l.redactValue = E));
+      (l.vmDebugBodyNeedsParsing = v),
+      (l.encodeVmDebugBody = S),
+      (l.redactVmPath = R),
+      (l.vmOperation = L),
+      (l.redactValue = k));
   },
   98,
 );

@@ -1,38 +1,41 @@
 __d(
   "WAWebMuseAgentChatText",
-  ["fbt", "react"],
+  ["fbt", "WAWebHatchJsonReaders", "react"],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e,
       u = e || (e = o("react")),
       c = 3;
     function d(e, t, n) {
-      var r = new Map(),
-        o = null;
-      for (var a of t) {
-        var i = a.author,
-          l = a.sender,
-          s = l == null ? void 0 : l.museId;
-        (s != null &&
-          (l == null ? void 0 : l.avatar) != null &&
-          r.set(s, l.avatar),
-          o == null && i === "own_agent" && (o = s));
+      var r,
+        a = new Map(),
+        i = null;
+      for (var l of t) {
+        var s = l.author,
+          u = l.sender,
+          c = u == null ? void 0 : u.museId;
+        (c != null &&
+          (u == null ? void 0 : u.avatar) != null &&
+          a.set(c, u.avatar),
+          i == null && s === "own_agent" && (i = c));
       }
-      var u = new Map();
-      for (var c of n != null ? n : [])
-        (c.avatar != null && r.set(c.museId, c.avatar),
-          c.agentName != null && u.set(c.museId, c.agentName));
       var d = new Map();
-      for (var m of e.connections) {
-        var p = m.museId;
-        p != null && !d.has(p) && d.set(p, m);
+      for (var m of n != null ? n : [])
+        (m.avatar != null && a.set(m.museId, m.avatar),
+          m.agentName != null && d.set(m.museId, m.agentName));
+      var p = new Map();
+      for (var _ of e.connections) {
+        var f = _.museId;
+        f != null && !p.has(f) && p.set(f, _);
       }
       return {
-        avatars: r,
-        connectionsByMuseId: d,
-        memberNames: u,
-        ownMuseId: o,
-        ownMuseName: L(e.ownMuseName),
+        avatars: a,
+        connectionsByMuseId: p,
+        memberNames: d,
+        ownMuseId: i,
+        ownMuseName: o("WAWebHatchJsonReaders").trimToNull(
+          (r = e.ownMuseName) != null ? r : "",
+        ),
       };
     }
     function m(e, t) {
@@ -52,36 +55,41 @@ __d(
     function p(e, t) {
       var n,
         r,
-        o,
         a,
-        i = e.agentName,
-        l = e.isOwn,
-        s = e.legacyName,
-        u = e.museId,
-        c = u == null ? null : t.connectionsByMuseId.get(u),
-        d =
-          (n = e.ownerName) != null ? n : L(c == null ? void 0 : c.displayName),
-        m =
-          (r =
-            (o = i != null ? i : l ? t.ownMuseName : null) != null
-              ? o
-              : c == null
+        i,
+        l,
+        s = e.agentName,
+        u = e.isOwn,
+        c = e.legacyName,
+        d = e.museId,
+        m = d == null ? null : t.connectionsByMuseId.get(d),
+        p =
+          (n = e.ownerName) != null
+            ? n
+            : o("WAWebHatchJsonReaders").trimToNull(
+                (r = m == null ? void 0 : m.displayName) != null ? r : "",
+              ),
+        _ =
+          (a =
+            (i = s != null ? s : u ? t.ownMuseName : null) != null
+              ? i
+              : m == null
                 ? void 0
-                : c.agentName) != null
-            ? r
-            : s;
+                : m.agentName) != null
+            ? a
+            : c;
       return {
         avatar:
-          u == null
+          d == null
             ? null
-            : (a = t.avatars.get(u)) != null
-              ? a
-              : c == null
+            : (l = t.avatars.get(d)) != null
+              ? l
+              : m == null
                 ? void 0
-                : c.museAvatar,
-        museId: u,
-        name: m != null ? m : R(),
-        ownerLabel: S(l, d),
+                : m.museAvatar,
+        museId: d,
+        name: _ != null ? _ : R(),
+        ownerLabel: S(u, p),
       };
     }
     function _(e, t) {
@@ -206,10 +214,6 @@ __d(
     }
     function R() {
       return s._(/*BTDS*/ "").toString();
-    }
-    function L(e) {
-      var t = e == null ? void 0 : e.trim();
-      return t != null && t !== "" ? t : null;
     }
     ((l.MUSE_AGENT_CHAT_HEADER_PHOTOS = c),
       (l.museAgentChatDirectory = d),

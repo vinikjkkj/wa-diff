@@ -3,6 +3,7 @@ __d(
   [
     "WAWebChatCollection",
     "WAWebDBMessageFindLocal",
+    "WAWebDBMsgUtils",
     "WAWebFrontendMsgGetters",
     "WAWebLimitSharingGatingUtils",
     "WAWebMediaTypes",
@@ -44,7 +45,7 @@ __d(
                 return !e.done && e.lastT === r;
               })
               .map(function (t) {
-                return m(t, e);
+                return f(t, e);
               }),
           );
           var a = Math.max.apply(
@@ -61,14 +62,14 @@ __d(
             ),
             i = n
               .flatMap(function (e) {
-                return p(e, a);
+                return g(e, a);
               })
               .sort(function (e, t) {
                 return (
                   o("WAWebMsgGetters").getT(t) - o("WAWebMsgGetters").getT(e)
                 );
               }),
-            l = await _(i);
+            l = await h(i);
           return (
             (t = n),
             {
@@ -80,9 +81,65 @@ __d(
             }
           );
         },
+        revalidate: async function (n, o) {
+          var e = await c(t, n, o);
+          if (e == null) return !1;
+          for (var a of t)
+            a.buffer = r("compactMap")(a.buffer, function (t) {
+              return e.get(t.id.toString());
+            });
+          return !0;
+        },
       };
     }
-    function c(e) {
+    async function c(e, t, n) {
+      n.throwIfAborted();
+      var r = [].concat(
+        t,
+        e.flatMap(function (e) {
+          return e.buffer;
+        }),
+      );
+      if (r.length === 0) return new Map();
+      var a = Array.from(
+          new Set(
+            r.map(function (e) {
+              return e.id.toString();
+            }),
+          ),
+        ),
+        i = await o("WAWebDBMsgUtils").getMsgsByMsgKey(a);
+      n.throwIfAborted();
+      var l = new Map(
+        i.map(function (e) {
+          return [e.id.toString(), e];
+        }),
+      );
+      return r.every(function (e) {
+        return d(e, l);
+      }) && t.every(m)
+        ? l
+        : null;
+    }
+    function d(e, t) {
+      var n = t.get(o("WAWebMsgGetters").getId(e).toString());
+      return (
+        n != null &&
+        p(n) &&
+        o("WAWebMsgGetters").getT(n) === o("WAWebMsgGetters").getT(e) &&
+        o("WAWebMsgGetters").getFilehash(n) ===
+          o("WAWebMsgGetters").getFilehash(e)
+      );
+    }
+    function m(e) {
+      return (
+        o("WAWebMsgCollection").MsgCollection.get(e.id) === e &&
+        p(e) &&
+        _(o("WAWebChatCollection").ChatCollection.get(e.id.remote)) &&
+        y(e)
+      );
+    }
+    function p(e) {
       var t = o("WAWebMsgGetters").getId(e),
         n = t.remote;
       return (
@@ -94,13 +151,14 @@ __d(
         !o("WAWebMsgGetters").getIsViewOnce(e) &&
         o("WAWebMsgGetters").getIsScheduledMsg(e) !== !0 &&
         o("WAWebMsgGetters").getMediaKey(e) != null &&
-        o("WAWebViewModeUtils").isViewModeVisibleInSurface(
-          o("WAWebViewMode.flow").ViewModeSurface.CHAT,
-          e.viewMode,
-        )
+        (e.viewMode === o("WAWebViewMode.flow").ViewModeType.MEDIA_ALBUM ||
+          o("WAWebViewModeUtils").isViewModeVisibleInSurface(
+            o("WAWebViewMode.flow").ViewModeSurface.CHAT,
+            e.viewMode,
+          ))
       );
     }
-    function d(e) {
+    function _(e) {
       var t;
       return (
         e != null &&
@@ -109,7 +167,7 @@ __d(
         !o("WAWebLimitSharingGatingUtils").isChatAcp2Restricted(e)
       );
     }
-    async function m(e, t) {
+    async function f(e, t) {
       var n,
         r = await o("WAWebDBMessageFindLocal").getMediaMessagesWithLinkFlag(
           s,
@@ -119,13 +177,13 @@ __d(
         ),
         a = r.cursor,
         i = r.msgs;
-      (n = e.buffer).push.apply(n, i.filter(c));
+      (n = e.buffer).push.apply(n, i.filter(p));
       var l = i.at(-1);
       ((e.cursor = a),
         l != null && (e.lastT = o("WAWebMsgGetters").getT(l)),
         (e.done = a == null || i.length < s || e.lastT < t));
     }
-    function p(e, t) {
+    function g(e, t) {
       var n = e.buffer.filter(function (e) {
         return o("WAWebMsgGetters").getT(e) >= t;
       });
@@ -136,9 +194,9 @@ __d(
         n
       );
     }
-    async function _(e) {
+    async function h(e) {
       var t = e.filter(function (e) {
-          return d(o("WAWebChatCollection").ChatCollection.get(e.id.remote));
+          return _(o("WAWebChatCollection").ChatCollection.get(e.id.remote));
         }),
         n = t.filter(function (e) {
           return o("WAWebMsgCollection").MsgCollection.get(e.id) == null;
@@ -154,14 +212,14 @@ __d(
         r("compactMap")(t, function (e) {
           var t = o("WAWebMsgCollection").MsgCollection.get(e.id);
           return t != null &&
-            d(o("WAWebChatCollection").ChatCollection.get(t.id.remote)) &&
-            f(t)
+            _(o("WAWebChatCollection").ChatCollection.get(t.id.remote)) &&
+            y(t)
             ? t
             : null;
         })
       );
     }
-    function f(e) {
+    function y(e) {
       var t = e.mediaData.mediaStage;
       return (
         t !== o("WAWebMediaTypes").MediaDataStage.ERROR_MISSING &&
@@ -171,7 +229,8 @@ __d(
     }
     ((l.SENT_IMAGE_WINDOW_SEC = e),
       (l.createSentImageReader = u),
-      (l.isSentImageRow = c));
+      (l.isCurrentSentImage = m),
+      (l.isSentImageRow = p));
   },
   98,
 );

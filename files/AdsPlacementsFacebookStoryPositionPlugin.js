@@ -16,7 +16,6 @@ __d(
     "AdsCampaignPlacementAddDataActionFlux",
     "AdsClickToCallAdsUtils",
     "AdsInstagramLeadGenPlacementUtils",
-    "AdsInstagramPlacementUtils",
     "AdsMutators",
     "AdsODAXUtils",
     "AdsPlacementAPISpecReaderUtils",
@@ -31,7 +30,6 @@ __d(
     "AdsUnifiedProfileVisitUtils",
     "AdsVideoBuyingStoreUtils",
     "AdsWhatsAppPlacementUtils",
-    "ClickToMessageCTDFeatureGating",
     "adsIGLoginPlacementUtils",
     "adsPlacementAPISpecReaderIsActiveFacebookPosition",
     "getFilteredPositionsWithParentEligibleParentPlacementAndSoftOptOut",
@@ -270,17 +268,6 @@ __d(
             return o("AdsPlacementIneligibilityReason").createWhatsAppReason(
               t.objective,
             );
-          if (
-            o(
-              "AdsInstagramPlacementUtils",
-            ).isInstagramDestinationEnabledAndSelected(
-              babelHelpers.extends({}, t, { objective: n }),
-            ) &&
-            !o("ClickToMessageCTDFeatureGating").isFBPlacementsEnabledForCTD()
-          )
-            return o(
-              "AdsPlacementIneligibilityReason",
-            ).createInstagramDirectReason(t.objective);
           if (
             o(
               "AdsInstagramLeadGenPlacementUtils",

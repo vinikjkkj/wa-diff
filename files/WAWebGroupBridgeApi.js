@@ -16,9 +16,14 @@ __d(
     var e = {
       updateModelForGroupAction: function (t) {
         var e = t.groupAction,
-          n = t.groupMeta;
+          n = t.groupMeta,
+          a = t.isLiveNotification;
         r("promiseDone")(
-          o("WAWebUpdateModelForGroupAction").updateModelForGroupAction(n, e),
+          o("WAWebUpdateModelForGroupAction").updateModelForGroupAction(
+            n,
+            e,
+            a,
+          ),
         );
       },
       restoreGroupParticipantsForChats: function (t) {

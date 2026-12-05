@@ -1,6 +1,13 @@
 __d(
   "WAWebHatchScheduledTaskTime",
-  ["WAWebClock", "WAWebFbtIntlList", "WAWebL10N", "fbs"],
+  [
+    "WAWeb-moment",
+    "WAWebClock",
+    "WAWebFbtIntlList",
+    "WAWebL10N",
+    "WAWebL10NCoerceToFBLocale",
+    "fbs",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = "UTC",
@@ -29,16 +36,16 @@ __d(
     }
     function f(e, t, n) {
       for (
-        var r = D(t),
+        var r = A(t),
           o = _(e).getTime(),
           a = [o - d, o + d].map(function (e) {
-            return T(r, e) - e;
+            return N(r, e) - e;
           }),
           i = a[0],
           l = a[1],
           s = function (t) {
             var e = [t - i, t - l].filter(function (e) {
-              return T(r, e) === t;
+              return N(r, e) === t;
             });
             if (e.length > 0) return { v: Math.min.apply(Math, e) <= n };
           },
@@ -60,39 +67,55 @@ __d(
           return;
         }
     }
-    function h(e, t) {
-      return new Intl.DateTimeFormat(r("WAWebL10N").getFullLocale(), {
+    function h() {
+      var e,
+        t = r("WAWebL10N").getLocale().replace("_", "-"),
+        n = M(t),
+        o = r("WAWebL10N").getFullLocale(),
+        a = r("WAWeb-moment").locale();
+      if (n == null) return a;
+      var i = w(a) != null ? [o, a] : [o];
+      return (e = i.find(function (e) {
+        return M(e) === n;
+      })) != null
+        ? e
+        : Intl.DateTimeFormat.supportedLocalesOf(t).length > 0
+          ? D(t, n, o)
+          : a;
+    }
+    function y(e, t) {
+      return new Intl.DateTimeFormat(h(), {
         hour: "numeric",
         hourCycle: o("WAWebClock").Clock.getIs24Hour() ? "h23" : "h12",
         minute: "numeric",
         timeZone: t,
       }).format(e);
     }
-    function y(e, t) {
-      return new Intl.DateTimeFormat(r("WAWebL10N").getFullLocale(), {
+    function C(e, t) {
+      return new Intl.DateTimeFormat(h(), {
         day: "numeric",
         month: "short",
         timeZone: t,
         weekday: "short",
       }).format(e);
     }
-    function C(e, t) {
-      return new Intl.DateTimeFormat(r("WAWebL10N").getFullLocale(), {
+    function b(e, t) {
+      return new Intl.DateTimeFormat(h(), {
         timeZone: t,
         weekday: "short",
       }).format(e);
     }
-    function b(e, t) {
-      return new Intl.DateTimeFormat(r("WAWebL10N").getFullLocale(), {
+    function v(e, t) {
+      return new Intl.DateTimeFormat(h(), {
         day: "numeric",
         month: "numeric",
         timeZone: t,
         year: "numeric",
       }).format(e);
     }
-    function v(e, t) {
+    function S(e, t) {
       return t === "hours" && e === 1
-        ? S()
+        ? R()
         : t === "hours"
           ? r("fbs")
               ._(/*BTDS*/ "", [r("fbs")._plural(e, "count")])
@@ -112,19 +135,19 @@ __d(
                   );
                 })();
     }
-    function S() {
+    function R() {
       return r("fbs")._(/*BTDS*/ "").toString();
     }
-    function R(t) {
+    function L(t) {
       var n = t.hour,
         r = t.minute;
-      return h(
+      return y(
         _(babelHelpers.extends({}, s, { hour: n, minute: r, second: 0 })),
         e,
       );
     }
-    function L(t) {
-      return C(
+    function E(t) {
+      return b(
         _(
           babelHelpers.extends({}, s, {
             day: s.day + t,
@@ -136,8 +159,8 @@ __d(
         e,
       );
     }
-    function E(e) {
-      var t = r("WAWebL10N").getFullLocale(),
+    function k(e) {
+      var t = h(),
         n = new Intl.NumberFormat(t).format(e);
       return (function (e) {
         return e === "zero"
@@ -165,8 +188,8 @@ __d(
                       .toString();
       })(new Intl.PluralRules(t, { type: "ordinal" }).select(e));
     }
-    function k(t, n) {
-      var o = _({
+    function I(t, n) {
+      var r = _({
         day: n,
         hour: 0,
         minute: 0,
@@ -174,23 +197,54 @@ __d(
         second: 0,
         year: s.year,
       });
-      return o.getUTCDate() !== n
+      return r.getUTCDate() !== n
         ? null
-        : new Intl.DateTimeFormat(r("WAWebL10N").getFullLocale(), {
+        : new Intl.DateTimeFormat(h(), {
             calendar: "gregory",
             day: "numeric",
             month: "long",
             timeZone: e,
-          }).format(o);
+          }).format(r);
     }
-    function I(e) {
+    function T(e) {
       return r("WAWebFbtIntlList")(
         e,
         r("WAWebFbtIntlList").CONJUNCTIONS.AND,
         r("WAWebFbtIntlList").DELIMITERS.COMMA,
       ).toString();
     }
-    function T(e, t) {
+    function D(e, t, n) {
+      var a,
+        i = w(n);
+      return i != null &&
+        !t.endsWith("-") &&
+        o("WAWebL10NCoerceToFBLocale").coerceWAWebL10nLocaleToFBLocale(n) ===
+          r("WAWebL10N").getLocale() &&
+        (a = x(t, i)) != null
+        ? a
+        : e;
+    }
+    function x(e, t) {
+      var n = $(e, t);
+      if (w(P(n)) === t) return n;
+      var r = e.split("-")[0],
+        a = o("WAWebL10NCoerceToFBLocale")
+          .coerceWAWebL10nLocaleToFBLocale(r + "-" + t)
+          .replace("_", "-");
+      return M(a) === e ? a : null;
+    }
+    function $(e, t) {
+      var n = e.split("-")[0] + "-" + t;
+      return M(n) === e ? n : e + "-" + t;
+    }
+    function P(e) {
+      try {
+        return new Intl.DateTimeFormat(e).resolvedOptions().locale;
+      } catch (e) {
+        return "";
+      }
+    }
+    function N(e, t) {
       var n = e.formatToParts(t),
         r = m.map(function (e) {
           var t;
@@ -210,7 +264,24 @@ __d(
         u = r[5];
       return Date.UTC(o, a - 1, i, l, s, u);
     }
-    function D(e) {
+    function M(e) {
+      try {
+        var t = new Intl.Locale(e).maximize(),
+          n = t.language,
+          r = t.script;
+        return n + "-" + (r != null ? r : "");
+      } catch (e) {
+        return null;
+      }
+    }
+    function w(e) {
+      try {
+        return new Intl.Locale(e).region;
+      } catch (e) {
+        return null;
+      }
+    }
+    function A(e) {
       return new Intl.DateTimeFormat(
         u,
         babelHelpers.extends({}, p, { timeZone: g(e) }),
@@ -220,16 +291,17 @@ __d(
       (l.getWallClockDate = _),
       (l.hasWallClockPassed = f),
       (l.getKnownTimeZone = g),
-      (l.formatTime = h),
-      (l.formatDay = y),
-      (l.formatNumericDate = b),
-      (l.formatInterval = v),
-      (l.formatHourly = S),
-      (l.formatTimeOfDay = R),
-      (l.formatWeekdayNumber = L),
-      (l.formatOrdinalDay = E),
-      (l.formatMonthDay = k),
-      (l.formatConjunctionList = I));
+      (l.getHatchDateLocale = h),
+      (l.formatTime = y),
+      (l.formatDay = C),
+      (l.formatNumericDate = v),
+      (l.formatInterval = S),
+      (l.formatHourly = R),
+      (l.formatTimeOfDay = L),
+      (l.formatWeekdayNumber = E),
+      (l.formatOrdinalDay = k),
+      (l.formatMonthDay = I),
+      (l.formatConjunctionList = T));
   },
   226,
 );

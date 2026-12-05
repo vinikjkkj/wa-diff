@@ -33,7 +33,7 @@ __d(
                   ? e
                   : (o = m.get(t)) == null
                     ? void 0
-                    : o.posts.getPhoto(n);
+                    : o.photosByKey.get(v(n));
               },
               section: {
                 id: s,
@@ -107,9 +107,18 @@ __d(
         i.loaded != null
       )
         return i.loaded;
-      var l = await i.loadPage(t, n);
-      i.posts.remember(l.photos);
-      var s = i.posts.takeNewPosts(l.photos);
+      var l = await i.loadPage(t, n),
+        s = [];
+      for (var u of l.photos) {
+        var c = v(u);
+        i.photosByKey.has(c) ||
+          (i.photosByKey.set(c, u),
+          s.push(
+            babelHelpers.extends({}, S(u), {
+              postKey: u.postId == null ? void 0 : R(u),
+            }),
+          ));
+      }
       return (
         (i.loaded = {
           items: [].concat(
@@ -136,7 +145,7 @@ __d(
         loadPage: o(
           "WAWebBizBroadcastConnectedGallerySource",
         ).createConnectedGalleryPager(),
-        posts: b(),
+        photosByKey: new Map(),
       };
       return (m.set(e, r), r);
     }

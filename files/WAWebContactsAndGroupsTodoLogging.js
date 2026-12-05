@@ -12,6 +12,7 @@ __d(
         groupSuggestions: "group_suggestions",
         growthSuggestion: "growth",
         joinRequests: "join_requests",
+        mediaAlbum: "media_album",
         newMedia: "new_media",
         openPoll: "open_poll",
         pastEvent: "past_event",
@@ -30,6 +31,9 @@ __d(
     function m(t, n) {
       o("WAWebContactsAndGroupsLogging").logPeopleAction({
         action: n,
+        itemNumber: o("WAWebContactsAndGroupsLogging").getPeopleItemNumber(
+          t.key,
+        ),
         position: t.position,
         surface: e,
         target: u[t.kind],
@@ -50,10 +54,88 @@ __d(
           }),
         ));
     }
-    function _(e, t) {
+    function _(t, n) {
+      var r = [
+        { action: "inventory", itemCount: t.length, surface: e, target: "all" },
+      ].concat(
+        f(t).map(function (t) {
+          var n = t[0],
+            r = t[1];
+          return {
+            action: "inventory",
+            itemCount: r,
+            surface: e,
+            target: u[n],
+          };
+        }),
+        f(n).map(function (t) {
+          var n = t[0],
+            r = t[1];
+          return {
+            action: "inventory_hidden",
+            itemCount: r,
+            surface: e,
+            target: u[n],
+          };
+        }),
+      );
+      o("WAWebContactsAndGroupsLogging").logPeopleInventory(r);
+    }
+    function f(e) {
+      var t = new Map();
+      return (
+        e.forEach(function (e) {
+          var n,
+            r = e.kind;
+          return t.set(r, ((n = t.get(r)) != null ? n : 0) + 1);
+        }),
+        Array.from(t)
+      );
+    }
+    function g(t, n, r) {
+      o("WAWebContactsAndGroupsLogging").logPeopleOutcome(
+        {
+          action: "poll_vote",
+          errorCode: n ? null : 0,
+          isSuccessful: n,
+          itemNumber: o("WAWebContactsAndGroupsLogging").getPeopleTapItemNumber(
+            r,
+            t.key,
+          ),
+          position: t.position,
+          surface: e,
+          target: u[t.kind],
+        },
+        r,
+      );
+    }
+    function h(t, n) {
+      o("WAWebContactsAndGroupsLogging").logPeopleAction({
+        action: n,
+        itemCount: 1,
+        itemNumber: o("WAWebContactsAndGroupsLogging").getPeopleItemNumber(
+          t.key,
+        ),
+        position: t.position,
+        surface: e,
+        target: u[t.kind],
+      });
+    }
+    function y(t) {
+      var n = t.key;
+      n != null &&
+        o("WAWebContactsAndGroupsLogging").logPeopleItemSeen(n, {
+          action: "item_seen",
+          itemNumber: o("WAWebContactsAndGroupsLogging").getPeopleItemNumber(n),
+          position: t.position,
+          surface: e,
+          target: u[t.kind],
+        });
+    }
+    function C(e, t) {
       o("WAWebContactsAndGroupsLogging").logPeopleSectionSeen(u[e], t);
     }
-    function f(t, n, r, a) {
+    function b(t, n, r, a) {
       var i = r.errorCode,
         l = r.failedCount,
         s = r.isSuccessful,
@@ -66,6 +148,10 @@ __d(
           failedCount: l,
           isSuccessful: s,
           itemCount: d,
+          itemNumber: o("WAWebContactsAndGroupsLogging").getPeopleTapItemNumber(
+            a,
+            t.key,
+          ),
           position: t.position,
           surface: e,
           target: u[t.kind],
@@ -73,26 +159,29 @@ __d(
         a,
       );
     }
-    function g(t, n, r) {
-      var a = r.errorCode,
-        i = r.failedCount,
-        l = r.isSuccessful,
-        s = r.itemCount;
+    function v(t, n, r, a) {
+      var i = r.errorCode,
+        l = r.failedCount,
+        s = r.isSuccessful,
+        d = r.itemCount;
       o("WAWebContactsAndGroupsLogging").logPeopleAction({
         action: n,
         durationMs: c.has(n)
           ? o("WAWebContactsAndGroupsLogging").getTimeSinceThingsToDoShown()
           : null,
-        errorCode: l ? null : a,
-        failedCount: i,
-        isSuccessful: l,
-        itemCount: s,
+        errorCode: s ? null : i,
+        failedCount: l,
+        isSuccessful: s,
+        itemCount: d,
+        itemNumber: o(
+          "WAWebContactsAndGroupsLogging",
+        ).getPeopleItemNumberInVisit(t.key, a.visitId),
         position: t.position,
         surface: e,
         target: u[t.kind],
       });
     }
-    function h() {
+    function S() {
       o("WAWebContactsAndGroupsLogging").logPeopleAction({
         action: "panel_close",
         surface: e,
@@ -101,10 +190,14 @@ __d(
     ((l.getTodoLogTarget = d),
       (l.logTodoAction = m),
       (l.logTodoKindsHidden = p),
-      (l.logTodoKindSeen = _),
-      (l.logTodoDecisionOutcome = f),
-      (l.logTodoDecision = g),
-      (l.logTodoPanelClose = h));
+      (l.logTodoInventory = _),
+      (l.logTodoVoteOutcome = g),
+      (l.logTodoItemHidden = h),
+      (l.logTodoItemSeen = y),
+      (l.logTodoKindSeen = C),
+      (l.logTodoDecisionOutcome = b),
+      (l.logTodoDecision = v),
+      (l.logTodoPanelClose = S));
   },
   98,
 );

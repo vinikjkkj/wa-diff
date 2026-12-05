@@ -30,22 +30,23 @@ __d(
             var i = !1,
               l,
               u,
-              d = function () {
-                return !i && (r == null ? void 0 : r()) !== !1;
+              d,
+              m = function () {
+                return (
+                  !i &&
+                  (r == null ? void 0 : r()) !== !1 &&
+                  o("WAWebStateUtils").unproxy(n).groupMetadata === t
+                );
               };
-            if (d()) {
-              var m = c(t),
-                p = function () {
-                  return (
-                    d() && (m == null || t.groupInfoMetadataRequestId === m)
-                  );
-                };
-              (m != null && (a == null || a()),
+            return (
+              m() &&
+                ((d = c(t)),
+                d != null && (a == null || a()),
                 s
                   .load()
                   .then(function (e) {
                     var t = e.preloadGroupInfoPendingEmailInvites;
-                    p() && (l = t(n, p));
+                    m() && (l = t(n, m));
                   })
                   .catch(function () {
                     (o("WALogger").WARN(
@@ -54,15 +55,18 @@ __d(
                           "[email-invites] Group Info preload could not start",
                         ])),
                     ),
-                      p() &&
+                      m() &&
                         (u = o(
                           "WAWebPendingEmailInvitesNavigationFailure",
-                        ).registerPendingEmailInvitesNavigationFailure(t, p)));
-                  }));
-            }
-            return function () {
-              ((i = !0), u == null || u(), l == null || l());
-            };
+                        ).registerPendingEmailInvitesNavigationFailure(t, m)));
+                  })),
+              function () {
+                ((i = !0),
+                  t.releaseUnclaimedGroupInfoMetadataRequest(d),
+                  u == null || u(),
+                  l == null || l());
+              }
+            );
           };
       };
     function c(e) {

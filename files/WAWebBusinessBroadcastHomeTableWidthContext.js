@@ -10,6 +10,7 @@ __d(
       m = s.createContext({
         supportsInlineRowAction: !1,
         tableCardWidth: null,
+        useRedesignedLayout: !1,
       });
     ((l.TABLE_SECOND_DATA_COLUMN_MIN_WIDTH = u),
       (l.TABLE_THIRD_DATA_COLUMN_MIN_WIDTH = c),

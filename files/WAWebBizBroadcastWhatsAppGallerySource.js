@@ -18,10 +18,12 @@ __d(
         ),
         n = new Set(),
         r = new Map(),
-        a = !1,
-        i = 1 / 0,
-        l = function (t) {
-          for (var e of t.filter(d)) {
+        a = s,
+        i = !0,
+        l = !1,
+        u = 1 / 0,
+        p = function (t) {
+          for (var e of t.filter(m)) {
             var a,
               i = (a = o("WAWebMsgGetters").getFilehash(e)) != null ? a : e,
               l = r.get(i);
@@ -30,24 +32,37 @@ __d(
                 o("WAWebMsgGetters").getT(e) > o("WAWebMsgGetters").getT(l)) &&
               r.set(i, e);
           }
+        },
+        _ = async function (n, o) {
+          if (!(l || a === 0 || d(Array.from(r.values()), u) >= o)) {
+            var e = await t.readPage();
+            ((a -= 1),
+              (l = e.done),
+              (u = e.readUntilT),
+              p(e.msgs),
+              n.throwIfAborted(),
+              await _(n, o));
+          }
         };
-      l(o("WAWebBizBroadcastOwnStatusMedia").getOwnStatusImages());
-      var u = async function (o, d) {
-        var n = await t.readPage();
-        ((a = n.done),
-          (i = n.readUntilT),
-          l(n.msgs),
-          o.throwIfAborted(),
-          !a &&
-            d + 1 < s &&
-            c(Array.from(r.values()), i) < e &&
-            (await u(o, d + 1)));
-      };
       return {
-        loadNextPage: async function (l) {
-          a || (await u(l, 0));
-          var t = a ? -1 / 0 : i,
-            s = Array.from(r.values())
+        hasItems: async function (t) {
+          return (
+            t.throwIfAborted(),
+            o("WAWebBizBroadcastOwnStatusMedia").getOwnStatusImages().some(m)
+              ? !0
+              : (await _(t, 1), r.size > 0)
+          );
+        },
+        loadNextPage: async function (d) {
+          (i && p(o("WAWebBizBroadcastOwnStatusMedia").getOwnStatusImages()),
+            c(r),
+            await _(d, e),
+            d.throwIfAborted(),
+            (i = !1),
+            (a = s),
+            c(r));
+          var t = l ? -1 / 0 : u,
+            m = Array.from(r.values())
               .filter(function (e) {
                 return o("WAWebMsgGetters").getT(e) >= t;
               })
@@ -57,21 +72,34 @@ __d(
                 );
               })
               .slice(0, e);
-          for (var c of s) {
-            var d,
-              m = (d = o("WAWebMsgGetters").getFilehash(c)) != null ? d : c;
-            (n.add(m), r.delete(m));
+          for (var f of m) {
+            var g,
+              h = (g = o("WAWebMsgGetters").getFilehash(f)) != null ? g : f;
+            (n.add(h), r.delete(h));
           }
-          return { done: a && r.size === 0, items: s };
+          return { done: l && r.size === 0, items: m };
+        },
+        revalidate: function (n) {
+          return t.revalidate(Array.from(r.values()), n);
         },
       };
     }
-    function c(e, t) {
+    function c(e) {
+      for (var t of e) {
+        var n = t[0],
+          r = t[1];
+        !r.id.remote.isStatus() &&
+          (!o("WAWebBizBroadcastSentImageMedia").isCurrentSentImage(r) ||
+            !m(r)) &&
+          e.delete(n);
+      }
+    }
+    function d(e, t) {
       return e.filter(function (e) {
         return o("WAWebMsgGetters").getT(e) >= t;
       }).length;
     }
-    function d(e) {
+    function m(e) {
       return !r("isStringNullOrEmpty")(
         o("WAWebMediaDataUtils").getHighestQualityThumbnailUrl(e.mediaData),
       );

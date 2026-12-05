@@ -14,23 +14,23 @@ __d(
     }
     function p(e, t) {
       return e.filter(function (e) {
-        return !S(e) && L(e, t);
+        return !R(e) && E(e, t);
       });
     }
     function _(e, t) {
       var n = new Set(
         t.map(function (e) {
-          return R(e.id);
+          return L(e.id);
         }),
       );
       return e.filter(function (e) {
-        return n.has(R(e.id));
+        return n.has(L(e.id));
       });
     }
     function f(e, t) {
-      var n = R(t);
+      var n = L(t);
       return e.find(function (e) {
-        return R(e.id) === n;
+        return L(e.id) === n;
       });
     }
     function g(e, t) {
@@ -52,7 +52,7 @@ __d(
     }
     function y(e) {
       var t = e.filter(function (e) {
-        return S(e) && L(e);
+        return R(e) && !v(e) && E(e);
       });
       return [].concat(
         t.filter(function (e) {
@@ -66,12 +66,12 @@ __d(
     function C(e, t) {
       var n = new Map(
           t.map(function (e) {
-            return [R(e.connector), e];
+            return [L(e.connector), e];
           }),
         ),
         r = [];
       for (var o of e) {
-        var a = R(o.id),
+        var a = L(o.id),
           i = n.get(a);
         o.state === "connected" &&
           !a.startsWith(d) &&
@@ -93,16 +93,19 @@ __d(
       return t == null || (t.visible && t.managementKind !== "internal");
     }
     function v(e) {
-      return e.managementKind === "policy_only" && R(e.id) === l;
+      return e.managementKind === "policy_only" && !e.isCustom;
     }
     function S(e) {
-      return s.has(R(e.id));
+      return L(e.id) === l;
     }
     function R(e) {
+      return s.has(L(e.id));
+    }
+    function L(e) {
       return e.trim().toLowerCase().replace(/[- ]/g, "_");
     }
-    function L(t, n) {
-      if (k(t, n)) return E(t, n);
+    function E(t, n) {
+      if (I(t, n)) return k(t, n);
       switch (t.state) {
         case "connected":
           return e.has(t.managementKind) || v(t);
@@ -112,10 +115,10 @@ __d(
           return !1;
       }
     }
-    function E(e, t) {
-      return k(e, t) && e.state === "connected";
-    }
     function k(e, t) {
+      return I(e, t) && e.state === "connected";
+    }
+    function I(e, t) {
       return (
         (t == null ? void 0 : t.customConnectorsEnabled) === !0 && e.isCustom
       );
@@ -129,9 +132,10 @@ __d(
       (i.listEligibleHatchWalletConnectors = y),
       (i.listHatchPermissionsConnectors = C),
       (i.isHatchPermissionsOnlyConnector = v),
-      (i.isHatchWalletConnector = S),
-      (i.isManageableHatchConnector = L),
-      (i.isConnectedHatchCustomConnector = E));
+      (i.isHatchBrowserConnector = S),
+      (i.isHatchWalletConnector = R),
+      (i.isManageableHatchConnector = E),
+      (i.isConnectedHatchCustomConnector = k));
   },
   66,
 );

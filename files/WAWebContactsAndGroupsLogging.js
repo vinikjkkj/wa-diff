@@ -8,28 +8,32 @@ __d(
     "WAWebContactsAndGroupsTabSession",
     "WAWebFrontendChatGetters",
     "WAWebPonyfillsCryptoRandomUUID",
+    "WAWebUserPrefsStore",
   ],
   function (t, n, r, o, a, i, l) {
-    var e = 1e3,
-      s = 36e5,
-      u = "recent",
-      c = 0,
-      d = new Set(["no_results", "other_matches", "search_jump"]),
-      m = {
+    var e = "things_to_do:inventory",
+      s = 1e3,
+      u = 100,
+      c = "WAContactsAndGroupsOpenCount",
+      d = 36e5,
+      m = "recent",
+      p = 0,
+      _ = new Set(["no_results", "other_matches", "search_jump"]),
+      f = {
         groupsInCommon: "groups_in_common",
         groupsInCommonAscending: "groups_in_common_ascending",
         nameAscending: "name",
         nameDescending: "name_descending",
       },
-      p = new Set(["page", "toolbar", "contacts", "groups", "communities"]),
-      _ = [
+      g = new Set(["page", "toolbar", "contacts", "groups", "communities"]),
+      h = [
         { max: 0, name: "0" },
         { max: 1, name: "1" },
         { max: 5, name: "2_5" },
         { max: 20, name: "6_20" },
         { max: 1 / 0, name: "21_plus" },
       ],
-      f = [
+      y = [
         { max: 0, name: "0" },
         { max: 1, name: "1" },
         { max: 5, name: "2_5" },
@@ -37,7 +41,7 @@ __d(
         { max: 99, name: "21_99" },
         { max: 1 / 0, name: "100_plus" },
       ],
-      g = [
+      C = [
         { max: 0, name: "0" },
         { max: 10, name: "1_10" },
         { max: 50, name: "11_50" },
@@ -45,22 +49,22 @@ __d(
         { max: 1e3, name: "201_1000" },
         { max: 1 / 0, name: "1001_plus" },
       ],
-      h = [
+      b = [
         { max: 0, name: "0" },
         { max: 5, name: "1_5" },
         { max: 20, name: "6_20" },
         { max: 100, name: "21_100" },
         { max: 1 / 0, name: "101_plus" },
       ],
-      y = null,
-      C = null,
-      b = null;
-    function v() {
+      v = null,
+      S = null,
+      R = null;
+    function L() {
       return o("WAWebABProps").getABPropConfigValue(
         "web_contacts_and_groups_logging_enabled",
       );
     }
-    function S(e, t) {
+    function E(e, t) {
       return e === "all"
         ? "all"
         : typeof t != "string"
@@ -69,93 +73,113 @@ __d(
             ? e
             : e + "_" + t;
     }
-    function R(e) {
-      var t;
-      return (t = m[e]) != null ? t : e;
-    }
-    function L(e) {
-      b = e;
-    }
-    function E(e) {
-      return [K(e), Q(e.pendingRequestCount, f), Q(e.adminGroupCount, _)].join(
-        ":",
-      );
-    }
     function k(e) {
-      U(
-        { action: "impression", surface: "rail", target: K(e) },
+      var t;
+      return (t = f[e]) != null ? t : e;
+    }
+    function I(e) {
+      R = e;
+    }
+    function T(e) {
+      return [
+        le(e),
+        se(e.pendingRequestCount, y),
+        se(e.adminGroupCount, h),
+      ].join(":");
+    }
+    function D(e) {
+      z(
+        { action: "impression", surface: "rail", target: le(e) },
         {
-          admin_group_count_bucket: Q(e.adminGroupCount, _),
+          admin_group_count_bucket: se(e.adminGroupCount, h),
           is_group_admin: e.adminGroupCount > 0,
           new_dot_shown: e.hasNewDot,
-          pending_request_count_bucket: Q(e.pendingRequestCount, f),
+          pending_request_count_bucket: se(e.pendingRequestCount, y),
           visit_id: null,
         },
       );
     }
-    function I(e) {
+    function x(e) {
       var t,
-        n = b;
-      b = null;
+        n = R;
+      R = null;
       var a = n != null ? n.adminGroupCount > 0 : null;
-      ((y = {
+      ((v = {
         actionCount: 0,
+        firstActionMs: null,
         depths: new Map(),
         impressions: new Set(),
         isGroupAdmin: a,
-        isLogged: v(),
+        isLogged: L(),
+        itemNumbers: new Map(),
         searchCount: 0,
         searchesByTab: new Map(),
+        seenItems: new Set(),
         startedAt: o("WATimeUtils").monotonicTime(),
         thingsToDoShownAt: null,
+        todoDepth: 0,
         visitId: r("WAWebPonyfillsCryptoRandomUUID")(),
       }),
-        U(
-          { action: "open", surface: "page" },
+        z(
+          { action: "open", itemCount: ne(), surface: "page" },
           {
             admin_group_count_bucket:
-              n != null ? Q(n.adminGroupCount, _) : null,
-            contact_count_bucket: Q(e.contactCount, g),
+              n != null ? se(n.adminGroupCount, h) : null,
+            contact_count_bucket: se(e.contactCount, C),
             entry_point: n != null ? "rail" : null,
-            group_count_bucket: Q(e.groupCount, h),
+            group_count_bucket: se(e.groupCount, b),
             is_group_admin: a,
             new_dot_shown:
               (t = n == null ? void 0 : n.hasNewDot) != null ? t : null,
             pending_request_count_bucket:
-              n != null ? Q(n.pendingRequestCount, f) : null,
+              n != null ? se(n.pendingRequestCount, y) : null,
           },
         ));
     }
-    function T() {
-      var e = y;
-      ((y = null),
+    function $() {
+      var e = v;
+      ((v = null),
         e != null &&
           e.isLogged &&
-          (z(e),
-          U(
+          (ae(e),
+          oe(e),
+          z(
             {
               action: "close",
               durationMs: o("WATimeUtils").monotonicTimeSince(e.startedAt),
+              itemCount:
+                e.firstActionMs != null
+                  ? Math.floor(e.firstActionMs / 1e3)
+                  : null,
               surface: "page",
             },
             {
-              action_count: X(e.actionCount),
+              action_count: ue(e.actionCount),
               is_group_admin: e.isGroupAdmin,
               visit_id: e.visitId,
             },
           )),
-        (C = null));
+        (S = null));
     }
-    function D(e) {
-      C = e;
+    function P(e) {
+      var t = v;
+      t != null &&
+        t.isLogged &&
+        z(
+          { action: e ? "tab_hidden" : "tab_visible", surface: "page" },
+          { is_group_admin: t.isGroupAdmin },
+        );
     }
-    function x(e, t) {
+    function N(e) {
+      S = e;
+    }
+    function M(e, t) {
       var n,
         r,
         o,
-        a = y,
-        i = C;
-      if (!(a == null || i == null || !v())) {
+        a = v,
+        i = S;
+      if (!(a == null || i == null || !L())) {
         var l =
           i.chip +
           ":" +
@@ -168,12 +192,12 @@ __d(
             : 0) && a.depths.set(l, { listName: t, rowCount: e, view: i });
       }
     }
-    function $(e) {
-      var t = y;
+    function w(e) {
+      var t = v;
       (t != null &&
-        j(e) &&
-        v() &&
-        (t.actionCount++,
+        ie(e) &&
+        L() &&
+        (re(t),
         e.action === "search" &&
           (t.searchCount++,
           t.searchesByTab.set(
@@ -182,7 +206,7 @@ __d(
             ).contactsAndGroupsTabSession.get(),
             t.searchCount,
           ))),
-        U(e, {
+        z(e, {
           is_group_admin:
             e.surface === "things_to_do"
               ? t == null
@@ -191,82 +215,89 @@ __d(
               : null,
         }));
     }
-    function P() {
-      var e,
-        t = y;
+    function A(e) {
+      var t,
+        n = v;
       return (
-        t != null && v() && t.actionCount++,
-        {
-          isGroupAdmin: t == null ? void 0 : t.isGroupAdmin,
-          thingsToDoShownMs: q(),
-          visitId: (e = t == null ? void 0 : t.visitId) != null ? e : null,
-        }
+        n != null && L() && re(n),
+        babelHelpers.extends(
+          { isGroupAdmin: n == null ? void 0 : n.isGroupAdmin },
+          e != null ? { itemNumber: K(e) } : null,
+          {
+            thingsToDoShownMs: G(),
+            visitId: (t = n == null ? void 0 : n.visitId) != null ? t : null,
+          },
+        )
       );
     }
-    function N() {
-      var e, t, n;
-      return {
-        isGroupAdmin: (e = y) == null ? void 0 : e.isGroupAdmin,
-        thingsToDoShownMs: null,
-        visitId: (t = (n = y) == null ? void 0 : n.visitId) != null ? t : null,
-      };
+    function F(e) {
+      var t, n, r;
+      return babelHelpers.extends(
+        { isGroupAdmin: (t = v) == null ? void 0 : t.isGroupAdmin },
+        e != null ? { itemNumber: K(e) } : null,
+        {
+          thingsToDoShownMs: null,
+          visitId:
+            (n = (r = v) == null ? void 0 : r.visitId) != null ? n : null,
+        },
+      );
     }
-    function M(e, t) {
+    function O(e, t) {
       var n, r;
-      U(e, {
-        is_group_admin: w(e, t),
+      z(e, {
+        is_group_admin: B(e, t),
         visit_id:
-          (n = t != null ? t.visitId : (r = y) == null ? void 0 : r.visitId) !=
+          (n = t != null ? t.visitId : (r = v) == null ? void 0 : r.visitId) !=
           null
             ? n
             : null,
       });
     }
-    function w(e, t) {
+    function B(e, t) {
       var n;
       return e.surface !== "things_to_do"
         ? null
         : t != null
           ? t.isGroupAdmin
-          : (n = y) == null
+          : (n = v) == null
             ? void 0
             : n.isGroupAdmin;
     }
-    function A(e) {
+    function W(e) {
       var t = e[0],
         n = babelHelpers.arrayLikeToArray(e).slice(1);
       t != null &&
-        ($(t),
+        (w(t),
         n.forEach(function (e) {
           var t;
-          return U(e, {
+          return z(e, {
             is_group_admin:
               e.surface === "things_to_do"
-                ? (t = y) == null
+                ? (t = v) == null
                   ? void 0
                   : t.isGroupAdmin
                 : null,
           });
         }));
     }
-    function F(e, t, n) {
+    function q(e, t, n) {
       var r;
-      if (v()) {
-        var a = y;
+      if (L()) {
+        var a = v;
         if (a != null) {
-          var i = G(e, t, a);
+          var i = te(e, t, a);
           if (a.impressions.has(i)) return;
           (a.impressions.add(i),
             e === "things_to_do" &&
               a.thingsToDoShownAt == null &&
               (a.thingsToDoShownAt = o("WATimeUtils").monotonicTime()));
         }
-        U(
+        z(
           { action: "impression", itemCount: n, surface: e, target: t },
           {
             is_group_admin:
               e === "things_to_do"
-                ? (r = y) == null
+                ? (r = v) == null
                   ? void 0
                   : r.isGroupAdmin
                 : null,
@@ -274,12 +305,12 @@ __d(
         );
       }
     }
-    function O(e, t, n) {
+    function U(e, t, n) {
       if (t != null) {
-        var r = N();
+        var r = F();
         e.then(
           function (e) {
-            return M(
+            return O(
               {
                 action: "group_created",
                 isSuccessful: e != null,
@@ -290,7 +321,7 @@ __d(
             );
           },
           function () {
-            return M(
+            return O(
               {
                 action: "group_created",
                 isSuccessful: !1,
@@ -303,67 +334,68 @@ __d(
         );
       }
     }
-    function B(e, t) {
+    function V(e, t) {
       e != null &&
-        M({
+        O({
           action: "group_created",
-          errorCode: c,
+          errorCode: p,
           isSuccessful: !1,
           itemCount: t,
           surface: e,
         });
     }
-    function W(e) {
+    function H(e) {
       return e.kind === "contact"
         ? "contact_info"
         : o("WAWebFrontendChatGetters").getIsCommunity(e.chat)
           ? "community_info"
           : "group_info";
     }
-    function q() {
+    function G() {
       var e,
-        t = (e = y) == null ? void 0 : e.thingsToDoShownAt;
+        t = (e = v) == null ? void 0 : e.thingsToDoShownAt;
       return t != null ? o("WATimeUtils").monotonicTimeSince(t) : null;
     }
-    function U(e, t) {
+    function z(e, t) {
       var n, a;
-      if (v()) {
-        var i = p.has(e.surface),
-          l = i ? C : null,
+      if (L()) {
+        var i = g.has(e.surface),
+          l = i ? S : null,
           s =
             !i ||
-            ((l == null ? void 0 : l.sortMode) != null && l.sortMode !== u),
-          c = o("WAWebContactsAndGroupsSampleData").isSampleDataOn(),
-          d = (n = (a = y) == null ? void 0 : a.visitId) != null ? n : null;
+            ((l == null ? void 0 : l.sortMode) != null && l.sortMode !== m),
+          u = o("WAWebContactsAndGroupsSampleData").isSampleDataOn(),
+          c = (n = (a = v) == null ? void 0 : a.visitId) != null ? n : null;
         r("PeopleTabInteractionFalcoEvent").log(function () {
-          var n, r, o, a, i, u;
+          var n, r, o, a, i, d;
           return babelHelpers.extends(
             {
               action: e.action,
               chip: (n = l == null ? void 0 : l.chip) != null ? n : null,
-              duration_ms: Y(e.durationMs),
+              duration_ms: ce(e.durationMs),
               error_code: e.errorCode != null ? String(e.errorCode) : null,
-              failed_count: X(e.failedCount),
-              is_sample_data: c,
+              failed_count: ue(e.failedCount),
+              is_sample_data: u,
               is_search: (r = e.isSearch) != null ? r : null,
               is_successful: (o = e.isSuccessful) != null ? o : null,
-              item_count: X(e.itemCount),
-              position: s ? X(e.position) : null,
+              item_count: ue(e.itemCount),
+              position: s ? ue(e.position) : null,
               sort_mode:
                 (a = l == null ? void 0 : l.sortMode) != null ? a : null,
               surface: e.surface,
               target: (i = e.target) != null ? i : null,
               view_mode:
-                (u = l == null ? void 0 : l.viewMode) != null ? u : null,
-              visit_id: d,
+                (d = l == null ? void 0 : l.viewMode) != null ? d : null,
+              visit_id: c,
             },
+            e.itemNumber != null ? { action_count: ue(e.itemNumber) } : null,
             t,
           );
         });
       }
     }
-    function V() {
-      var e = y,
+    function j() {
+      var e = v,
         t =
           e == null
             ? void 0
@@ -374,13 +406,50 @@ __d(
               );
       e != null && t != null && e.searchesByTab.set("all", t);
     }
-    function H(e, t) {
-      var n = y;
-      if (!(n == null || !v())) {
+    function K(e) {
+      var t,
+        n = v;
+      if (n == null || e == null) return null;
+      var r = (t = n.itemNumbers.get(e)) != null ? t : n.itemNumbers.size + 1;
+      return (n.itemNumbers.set(e, r), r);
+    }
+    function Q(e, t) {
+      return e.itemNumber !== void 0 ? e.itemNumber : X(t, e.visitId);
+    }
+    function X(e, t) {
+      var n;
+      return t != null && t === ((n = v) == null ? void 0 : n.visitId)
+        ? K(e)
+        : null;
+    }
+    function Y(t) {
+      var n = v;
+      n == null ||
+        !L() ||
+        n.impressions.has(e) ||
+        (n.impressions.add(e),
+        t.forEach(function (e) {
+          return z(e, { is_group_admin: n.isGroupAdmin });
+        }));
+    }
+    function J(e, t) {
+      var n = v;
+      n == null ||
+        !L() ||
+        n.seenItems.has(e) ||
+        (n.seenItems.add(e), z(t, { is_group_admin: n.isGroupAdmin }));
+    }
+    function Z(e) {
+      var t = v;
+      t != null && L() && (t.todoDepth = Math.max(t.todoDepth, e));
+    }
+    function ee(e, t) {
+      var n = v;
+      if (!(n == null || !L())) {
         var r = "section_seen:" + e;
         n.impressions.has(r) ||
           (n.impressions.add(r),
-          U(
+          z(
             {
               action: "section_seen",
               itemCount: t,
@@ -391,12 +460,12 @@ __d(
           ));
       }
     }
-    function G(e, t, n) {
+    function te(e, t, n) {
       var r,
         a,
-        i = p.has(e) ? ((r = C) == null ? void 0 : r.chip) : null,
+        i = g.has(e) ? ((r = S) == null ? void 0 : r.chip) : null,
         l =
-          e === "page" && d.has(t)
+          e === "page" && _.has(t)
             ? (a = n.searchesByTab.get(
                 o(
                   "WAWebContactsAndGroupsTabSession",
@@ -407,12 +476,35 @@ __d(
             : "";
       return e + ":" + t + ":" + (i != null ? i : "") + ":" + l;
     }
-    function z(e) {
+    function ne() {
+      var e = r("WAWebUserPrefsStore").getUser(c),
+        t = typeof e == "number" && e > 0 ? Math.min(Math.floor(e), u) : 0;
+      return (t < u && r("WAWebUserPrefsStore").setUser(c, t + 1), t);
+    }
+    function re(e) {
+      var t;
+      (e.actionCount++,
+        (t = e.firstActionMs) != null ||
+          (e.firstActionMs = o("WATimeUtils").monotonicTimeSince(e.startedAt)));
+    }
+    function oe(e) {
+      e.todoDepth > 0 &&
+        z(
+          {
+            action: "scroll_depth",
+            itemCount: e.todoDepth,
+            surface: "things_to_do",
+            target: "recent",
+          },
+          { is_group_admin: e.isGroupAdmin, visit_id: e.visitId },
+        );
+    }
+    function ae(e) {
       e.depths.forEach(function (t) {
         var n = t.listName,
           r = t.rowCount,
           o = t.view;
-        return U(
+        return z(
           {
             action: "scroll_depth",
             itemCount: r,
@@ -428,51 +520,58 @@ __d(
         );
       });
     }
-    function j(e) {
+    function ie(e) {
       var t = e.action,
         n = e.surface;
       return !(n === "details" && t === "open");
     }
-    function K(e) {
+    function le(e) {
       var t = e.hasNewDot,
         n = e.pendingRequestCount;
       return n > 0 ? "count" : t ? "new_dot" : "none";
     }
-    function Q(e, t) {
+    function se(e, t) {
       var n = t.find(function (t) {
         var n = t.max;
         return e <= n;
       });
       return n != null ? n.name : t[t.length - 1].name;
     }
-    function X(t) {
-      return t != null ? String(Math.min(Math.max(0, t), e)) : null;
+    function ue(e) {
+      return e != null ? String(Math.min(Math.max(0, e), s)) : null;
     }
-    function Y(e) {
-      return e != null ? String(Math.min(Math.max(0, Math.round(e)), s)) : null;
+    function ce(e) {
+      return e != null ? String(Math.min(Math.max(0, Math.round(e)), d)) : null;
     }
-    ((l.isPeopleLoggingEnabled = v),
-      (l.getPeopleLogChip = S),
-      (l.getPeopleLogSort = R),
-      (l.notePeopleRailOpen = L),
-      (l.getPeopleRailBadgeKey = E),
-      (l.logPeopleRailImpression = k),
-      (l.startPeopleVisit = I),
-      (l.endPeopleVisit = T),
-      (l.notePeopleLogView = D),
-      (l.notePeopleListDepth = x),
-      (l.logPeopleAction = $),
-      (l.notePeopleTap = P),
-      (l.getPeopleVisitContext = N),
-      (l.logPeopleOutcome = M),
-      (l.logPeopleActions = A),
-      (l.logPeopleImpression = F),
-      (l.logPeopleGroupCreated = O),
-      (l.logPeopleGroupNotStarted = B),
-      (l.getPeopleDetailsLogTarget = W),
-      (l.getTimeSinceThingsToDoShown = q),
-      (l.notePeopleSearchMovedToAll = V),
-      (l.logPeopleSectionSeen = H));
+    ((l.isPeopleLoggingEnabled = L),
+      (l.getPeopleLogChip = E),
+      (l.getPeopleLogSort = k),
+      (l.notePeopleRailOpen = I),
+      (l.getPeopleRailBadgeKey = T),
+      (l.logPeopleRailImpression = D),
+      (l.startPeopleVisit = x),
+      (l.endPeopleVisit = $),
+      (l.logPeopleTabVisibility = P),
+      (l.notePeopleLogView = N),
+      (l.notePeopleListDepth = M),
+      (l.logPeopleAction = w),
+      (l.notePeopleTap = A),
+      (l.getPeopleVisitContext = F),
+      (l.logPeopleOutcome = O),
+      (l.logPeopleActions = W),
+      (l.logPeopleImpression = q),
+      (l.logPeopleGroupCreated = U),
+      (l.logPeopleGroupNotStarted = V),
+      (l.getPeopleDetailsLogTarget = H),
+      (l.getTimeSinceThingsToDoShown = G),
+      (l.notePeopleSearchMovedToAll = j),
+      (l.getPeopleItemNumber = K),
+      (l.getPeopleTapItemNumber = Q),
+      (l.getPeopleItemNumberInVisit = X),
+      (l.logPeopleInventory = Y),
+      (l.logPeopleItemSeen = J),
+      (l.notePeopleTodoDepth = Z),
+      (l.logPeopleSectionSeen = ee));
   },
   98,
 );

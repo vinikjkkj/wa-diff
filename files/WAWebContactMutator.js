@@ -272,7 +272,7 @@ __d(
       (l.updateContactAdvAccountType = L),
       (l.getFilteredContacts = E),
       (l.updateUsernameKey = k),
-      (l.propagateIdentityFieldsToLidContact = I));
+      (l.propagateAccountFieldsToLidContact = I));
   },
   98,
 );

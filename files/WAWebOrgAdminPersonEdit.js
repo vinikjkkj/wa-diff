@@ -279,7 +279,8 @@ __d(
       (l.saveOrgAdminPerson = _),
       (l.addOrgAdminPerson = f),
       (l.addOrgAdminMemberTagOptions = g),
-      (l.findOrgAdminRosterEntryByEmail = h));
+      (l.findOrgAdminRosterEntryByEmail = h),
+      (l.getNewMemberTagOptions = S));
   },
   226,
 );

@@ -1,8 +1,9 @@
 __d(
   "WAWebHatchCheckoutLogging",
   [
-    "WAWebHatchBookingCard",
+    "WAWebHatchApprovalLoggingCard",
     "WAWebHatchCheckoutAmountMetadata",
+    "WAWebHatchHitlLoggingValues",
     "WAWebHatchShoppingAttribution",
     "WAWebHatchShoppingLogging",
     "WAWebWamEnumFeatureEntryPoint",
@@ -15,44 +16,70 @@ __d(
         e.payloadType,
       );
     }
-    function u(e) {
-      if (!s(e)) return {};
-      var t = c(e);
-      return {
-        approvalId: e.approvalId,
-        featureEntryPoint: o("WAWebWamEnumFeatureEntryPoint")
-          .FEATURE_ENTRY_POINT.CHAT,
-        hatchUserJourneyMetadata: JSON.stringify(t),
-        hitlTypes: e.rawPayloadType,
-      };
+    function u(e, t) {
+      var n;
+      return (
+        t === void 0 && (t = "card"),
+        {
+          approvalId: e.approvalId,
+          featureEntryPoint: o("WAWebWamEnumFeatureEntryPoint")
+            .FEATURE_ENTRY_POINT.CHAT,
+          hatchUserJourneyMetadata: d(m(e, t)),
+          hitlTypes:
+            (n = o("WAWebHatchHitlLoggingValues").hitlPlainToken(
+              e.rawPayloadType,
+            )) != null
+              ? n
+              : "unknown",
+        }
+      );
     }
     function c(e) {
-      var t = m(e),
-        n = t.amount,
-        r = t.currency,
-        a = o("WAWebHatchBookingCard").hatchBookingCard(e);
+      return u(e);
+    }
+    function d(e) {
+      return JSON.stringify(e, Object.keys(e).sort());
+    }
+    function m(e, t) {
+      var n = s(e) ? p(e) : {};
+      return babelHelpers.extends({}, n, {
+        approval_id: e.approvalId,
+        browser_surface: t,
+        card: o("WAWebHatchApprovalLoggingCard").hatchApprovalLoggingCard(e),
+      });
+    }
+    function p(e) {
+      var t,
+        n,
+        r = f(e),
+        a = r.amount,
+        i = r.currency,
+        l = o("WAWebHatchHitlLoggingValues").hitlPaymentMethod(g(e));
       return babelHelpers.extends(
         {
           amount_type:
             e.payloadType === "shopify_checkout" ? "order_total" : "max_total",
-          approval_id: e.approvalId,
-          checkout_amount: o(
-            "WAWebHatchCheckoutAmountMetadata",
-          ).checkoutAmountMetadata(n),
-          checkout_currency: d(r),
-          checkout_provider: p(e),
+          checkout_amount:
+            (t = o("WAWebHatchHitlLoggingValues").hitlMoney(a, i)) != null
+              ? t
+              : "unknown",
+          checkout_currency:
+            (n = o("WAWebHatchHitlLoggingValues").hitlCurrency(i)) != null
+              ? n
+              : "unknown",
+          checkout_provider: h(e),
           presentation_id: o(
             "WAWebHatchShoppingLogging",
           ).resolveCheckoutPresentationId(e.approvalId),
         },
-        a != null ? { card: a } : {},
+        l != null ? { payment_method: l } : {},
       );
     }
-    function d(t) {
+    function _(t) {
       var n = t == null ? void 0 : t.trim();
       return n != null && e.test(n) ? n.toUpperCase() : "unknown";
     }
-    function m(e) {
+    function f(e) {
       var t, n;
       if (e.payloadType === "shopify_checkout") {
         var r,
@@ -83,21 +110,35 @@ __d(
         currency: (n = e.browserCheckout) == null ? void 0 : n.currency,
       };
     }
-    function p(e) {
+    function g(e) {
       var t,
-        n = (t = e.checkoutProvider) == null ? void 0 : t.trim();
-      return n != null && n !== ""
-        ? n
+        n,
+        r = (t = e.shopifyCheckout) != null ? t : e.browserCheckout;
+      return r == null || r.paymentId === ""
+        ? null
+        : (n = r.paymentOptions.find(function (e) {
+              return e.paymentId === r.paymentId;
+            })) == null
+          ? void 0
+          : n.paymentMethod;
+    }
+    function h(e) {
+      var t = o("WAWebHatchHitlLoggingValues").hitlCheckoutProvider(
+        e.checkoutProvider,
+      );
+      return t != null
+        ? t
         : e.payloadType === "shopify_checkout"
           ? "unknown"
           : "muse_checkout";
     }
     ((l.isHatchCheckoutApproval = s),
-      (l.getCheckoutApprovalLoggingContext = u),
+      (l.getHatchApprovalLoggingContext = u),
+      (l.getCheckoutApprovalLoggingContext = c),
       (l.parseCheckoutAmountForLogging = o(
         "WAWebHatchCheckoutAmountMetadata",
       ).parseCheckoutAmountForLogging),
-      (l.normalizeCheckoutCurrency = d));
+      (l.normalizeCheckoutCurrency = _));
   },
   98,
 );

@@ -40,7 +40,9 @@ __d(
                 (this.$4.set(t.approvalId, t), this.$8.delete(t.approvalId));
                 return;
               }
-              (this.$1.set(t.approvalId, t), this.$12());
+              (this.$8.delete(t.approvalId),
+                this.$1.set(t.approvalId, t),
+                this.$12());
             }
           }),
           (t.holdForRefresh = function (t) {
@@ -48,14 +50,18 @@ __d(
               this.$8.add(t);
               return;
             }
-            this.resolveApproval(t);
+            (this.$8.add(t), this.$1.delete(t) && this.$12());
+          }),
+          (t.isRefreshing = function (t) {
+            return this.$8.has(t);
           }),
           (t.resolveApproval = function (t) {
             if (this.$4.has(t)) {
               (this.$4.set(t, null), this.$8.delete(t));
               return;
             }
-            this.$1.delete(t) && this.$12();
+            var e = this.$8.delete(t);
+            (this.$1.delete(t) || e) && this.$12();
           }),
           (t.beginDecision = function (t) {
             var e = this.$1.get(t);
@@ -85,7 +91,7 @@ __d(
           (t.restoreDecision = function (t) {
             var e = this.$4.get(t);
             this.$4.delete(t);
-            var n = this.$8.delete(t);
+            var n = this.$8.has(t);
             return (
               this.$6.has(t) ||
                 (this.$9.has(t) && this.$10.set(t, this.$9.get(t)),

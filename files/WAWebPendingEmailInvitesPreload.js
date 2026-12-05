@@ -5,6 +5,7 @@ __d(
     "WALogger",
     "WAWebPendingEmailInvitesEligibility",
     "WAWebPendingEmailInvitesStore",
+    "WAWebUIListener",
     "WAWebUserUtils",
     "WAWebWidToJid",
     "react",
@@ -45,28 +46,30 @@ __d(
             u.canReuse()
           )
         ) {
-          var c = !1,
-            d = function () {
+          var c = g(t),
+            d = !1,
+            _ = function () {
               return (
-                p.get(i) === g &&
+                p.get(i) === C &&
                 o("WAWebUserUtils").getMaybeMeLidUser() === a &&
                 o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(
                   i,
                 ).accessGeneration === s &&
+                c.isCurrent() &&
                 o(
                   "WAWebPendingEmailInvitesEligibility",
                 ).canManagePendingEmailInvites(t)
               );
             },
-            _ = function () {
-              return (r == null ? void 0 : r()) !== !1 && d();
+            f = function () {
+              return (r == null ? void 0 : r()) !== !1 && _();
             },
-            f = Promise.resolve().then(async function () {
-              if (_())
+            h = Promise.resolve().then(async function () {
+              if (f())
                 try {
                   var t = await m.load(),
                     n = t.loadPreloadedPendingEmailInvites;
-                  _() && ((c = !0), await n(i, d));
+                  f() && ((d = !0), await n(i, _, c.isCurrent));
                 } catch (t) {
                   (o("WALogger").WARN(
                     e ||
@@ -74,7 +77,7 @@ __d(
                         "[email-invites] pending invite preload failed",
                       ])),
                   ),
-                    _() &&
+                    f() &&
                       o(
                         "WAWebPendingEmailInvitesStore",
                       ).updatePendingEmailInvitesState(i, function (e) {
@@ -84,23 +87,47 @@ __d(
                       }));
                 }
             }),
-            g = {
+            C = {
               accessGeneration: s,
               actor: a,
               canReuse: function () {
-                return c || (r == null ? void 0 : r()) !== !1;
+                return (
+                  c.isCurrent() && (d || (r == null ? void 0 : r()) !== !1)
+                );
               },
-              finished: f,
+              finished: h,
+              isCurrentRole: c.isCurrent,
             };
-          (p.set(i, g),
-            h(),
-            f.then(function () {
-              p.get(i) === g && (p.delete(i), h());
+          (p.set(i, C),
+            y(),
+            h.then(function () {
+              (c.dispose(), p.get(i) === C && (p.delete(i), y()));
             }));
         }
       }
     }
     function g(e) {
+      var t = !1,
+        n = new (o("WAWebUIListener").Listener)(
+          e.participants,
+          "change:isAdmin bulk_add bulk_remove reset",
+          function () {
+            !t && !e.participants.iAmAdmin() && ((t = !0), y());
+          },
+        );
+      return (
+        n.engage(),
+        {
+          isCurrent: function () {
+            return !t;
+          },
+          dispose: function () {
+            return n.disengage();
+          },
+        }
+      );
+    }
+    function h(e) {
       var t = o("WAWebUserUtils").getMaybeMeLidUser(),
         n = c(
           function () {
@@ -109,20 +136,23 @@ __d(
                 "WAWebPendingEmailInvitesStore",
               ).getPendingEmailInvitesState(e),
               a = r.accessGeneration;
-            return n != null && n.actor === t && n.accessGeneration === a
+            return n != null &&
+              n.actor === t &&
+              n.accessGeneration === a &&
+              n.isCurrentRole()
               ? n.finished
               : void 0;
           },
           [t, e],
         );
-      return d(y, n);
+      return d(C, n);
     }
-    function h() {
+    function y() {
       _.forEach(function (e) {
         return e();
       });
     }
-    function y(e) {
+    function C(e) {
       return (
         _.add(e),
         function () {
@@ -130,7 +160,7 @@ __d(
         }
       );
     }
-    ((l.preloadPendingEmailInvites = f), (l.usePendingEmailInvitesPreload = g));
+    ((l.preloadPendingEmailInvites = f), (l.usePendingEmailInvitesPreload = h));
   },
   98,
 );

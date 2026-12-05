@@ -43,24 +43,14 @@ __d(
           )) == null
             ? void 0
             : n.getCurrentDrawerId();
-      r != null &&
-        s(
-          e,
-          function () {
-            var e;
-            return (
-              ((e = o("WAWebDrawerManagerGlobalContext").getGlobalDrawerManager(
-                "right",
-              )) == null
-                ? void 0
-                : e.isCurrentDrawer(r)) === !0
-            );
-          },
-          t,
-        );
+      r != null && m(e, r, t);
     }
     function d(t, n) {
-      var r = function () {
+      var r;
+      ((r = e) == null ? void 0 : r.id) !== n && m(t, n);
+    }
+    function m(t, n, r) {
+      var a = function () {
         var e;
         return (
           ((e = o("WAWebDrawerManagerGlobalContext").getGlobalDrawerManager(
@@ -70,7 +60,36 @@ __d(
             : e.isCurrentDrawer(n)) === !0
         );
       };
-      e === n || !r() || ((e = n), s(t, r));
+      if (a()) {
+        var i = e;
+        if (
+          !(
+            (i == null ? void 0 : i.id) !== n &&
+            !o("WAWebDrawerManagerGlobalContext").registerDrawerExit(
+              n,
+              function () {
+                return p(n);
+              },
+            )
+          )
+        ) {
+          var l = { id: n, dispose: null },
+            u = function () {
+              return e === l && a();
+            };
+          ((e = l),
+            i == null || i.dispose == null || i.dispose(),
+            (l.dispose = s(t, u, r)),
+            u() || l.dispose == null || l.dispose());
+        }
+      }
+    }
+    function p(t) {
+      var n = e;
+      if (!(n == null || n.id !== t)) {
+        var r = n.dispose;
+        ((e = null), r == null || r());
+      }
     }
     ((l.startGroupInfoEntry = s),
       (l.withGroupInfoEntry = u),

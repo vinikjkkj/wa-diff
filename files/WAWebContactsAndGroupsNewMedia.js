@@ -2,7 +2,6 @@ __d(
   "WAWebContactsAndGroupsNewMedia",
   [
     "WALogger",
-    "WAWebBackendRuntime",
     "WAWebChatCollection",
     "WAWebContactsAndGroupsLastSeen",
     "WAWebContactsAndGroupsNewMediaRules",
@@ -11,33 +10,34 @@ __d(
     "WAWebContactsAndGroupsThisWeek",
     "WAWebDBMessageFindLocal",
     "WAWebEventEmitter",
-    "WAWebMessageQueryService",
+    "WAWebMediaAlbumGridConstants",
     "WAWebMsgCollection",
     "WAWebMsgGetters",
     "WAWebPonyfillsIdleCallback",
-    "compactMap",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = 50,
-      u = 5,
-      c = 20,
-      d = o(
+      s,
+      u = 100,
+      c = 2 * o("WAWebMediaAlbumGridConstants").ALBUM_GRID_MAX_THUMBNAIL,
+      d = (s = o(
         "WAWebContactsAndGroupsSession",
-      ).createContactsAndGroupsSessionValue(null),
-      m = o(
-        "WAWebContactsAndGroupsSession",
-      ).createContactsAndGroupsSessionValue(null),
+      )).createContactsAndGroupsSessionValue(null),
+      m = s.createContactsAndGroupsSessionValue(null),
       p = new Map(),
-      _ = o(
-        "WAWebContactsAndGroupsSession",
-      ).createContactsAndGroupsSessionValue(p),
-      f = new (r("WAWebEventEmitter"))();
-    function g() {
+      _ = s.createContactsAndGroupsSessionValue(p),
+      f = s.createContactsAndGroupsSessionValue(null),
+      g = new Set(),
+      h = s.createContactsAndGroupsSessionValue(g),
+      y = new (r("WAWebEventEmitter"))();
+    function C() {
       return d.get();
     }
-    function h(t) {
+    function b(e) {
+      return f.get() === e;
+    }
+    function v(t) {
       var n,
         a,
         i = o(
@@ -50,21 +50,45 @@ __d(
         )
       ) {
         var l = { lastSeen: i };
-        (m.set(l), _.set(p));
+        (m.set(l), _.set(p), h.set(g));
         var s = t - o("WAWebContactsAndGroupsThisWeek").THIS_WEEK_IN_SECONDS;
         o("WAWebPonyfillsIdleCallback").requestIdleCallback(function () {
-          S(s, t)
+          T(s, t, function () {
+            return m.get() === l;
+          })
             .then(function (e) {
               if (m.get() === l) {
                 m.set(null);
-                var n = Array.from(_.get().values());
+                var n = h.get(),
+                  r = Array.from(_.get().values()).filter(function (e) {
+                    return !n.has(e.id.toString());
+                  });
                 (_.set(p),
-                  d.set(b({ keys: e, lastSeen: i, since: s }, n, t)),
-                  f.trigger("change"));
+                  h.set(g),
+                  d.set(
+                    L(
+                      {
+                        entries: e.filter(function (e) {
+                          var t = e.key;
+                          return !n.has(t);
+                        }),
+                        lastSeen: i,
+                        since: s,
+                      },
+                      r,
+                      t,
+                    ),
+                  ),
+                  y.trigger("change"));
               }
             })
             .catch(function (t) {
-              (m.get() === l && (m.set(null), _.set(p)),
+              (m.get() === l &&
+                (m.set(null),
+                _.set(p),
+                h.set(g),
+                f.set(i),
+                y.trigger("change")),
                 o("WALogger")
                   .WARN(
                     e ||
@@ -77,148 +101,161 @@ __d(
         });
       }
     }
-    function y(e, t) {
+    function S(e, t) {
       if (m.get() != null) {
         _.set(new Map(_.get()).set(e.id.toString(), e));
         return;
       }
       var n = d.get(),
-        r = n != null ? b(n, [e], t) : null;
-      r != null && r !== n && (d.set(r), f.trigger("change"));
+        r = n != null ? L(n, [e], t) : null;
+      r != null && r !== n && (d.set(r), y.trigger("change"));
     }
-    function C(e, t) {
-      return r("compactMap")(e.keys, function (n) {
-        var r = o(
-            "WAWebContactsAndGroupsSuggestionDismissals",
-          ).isAttentionItemDismissed("newMedia", n, t)
-            ? null
-            : o("WAWebMsgCollection").MsgCollection.get(n),
-          a =
-            r != null
-              ? o("WAWebContactsAndGroupsNewMediaRules").getNewMediaKind(r)
-              : null,
-          i =
-            r != null
-              ? o("WAWebChatCollection").ChatCollection.get(r.id.remote)
-              : null;
-        return r != null &&
-          a != null &&
-          i != null &&
-          o("WAWebContactsAndGroupsNewMediaRules").isNewMediaGroup(i) &&
-          o("WAWebContactsAndGroupsNewMediaRules").isNewMediaMsg(r, e.since, t)
-          ? { chat: i, kind: a, msg: r }
-          : null;
-      });
+    function R(e) {
+      m.get() != null && h.set(new Set(h.get()).add(e));
+      var t = _.get();
+      if (t.has(e)) {
+        var n = new Map(t);
+        (n.delete(e), _.set(n));
+      }
+      var r = d.get();
+      r != null &&
+        r.entries.some(function (t) {
+          return t.key === e;
+        }) &&
+        (d.set(
+          babelHelpers.extends({}, r, {
+            entries: r.entries.filter(function (t) {
+              return t.key !== e;
+            }),
+          }),
+        ),
+        y.trigger("change"));
     }
-    function b(e, t, n) {
-      var r = t
-        .filter(function (t) {
-          return v(t, e.since, n);
-        })
-        .map(function (e) {
-          return e.id.toString();
-        })
-        .filter(function (t) {
-          return !e.keys.includes(t);
-        });
-      return r.length > 0
+    function L(e, t, n) {
+      var r = new Set(
+          e.entries.map(function (e) {
+            var t = e.key;
+            return t;
+          }),
+        ),
+        a = o(
+          "WAWebContactsAndGroupsSuggestionDismissals",
+        ).createAttentionItemDismissedCheck("newMedia", n),
+        i = t
+          .filter(function (t) {
+            return E(t, e.since, n, a);
+          })
+          .map(k)
+          .filter(function (e) {
+            var t = e.key;
+            return !r.has(t);
+          });
+      return i.length > 0
         ? babelHelpers.extends({}, e, {
-            keys: [].concat(r.reverse(), e.keys).slice(0, c),
+            entries: [].concat(i, e.entries).sort(I),
           })
         : e;
     }
-    function v(e, t, n) {
-      var r = o("WAWebChatCollection").ChatCollection.get(
+    function E(e, t, n, r) {
+      var a = o("WAWebChatCollection").ChatCollection.get(
         o("WAWebMsgGetters").getId(e).remote,
       );
       return (
-        r != null &&
-        o("WAWebContactsAndGroupsNewMediaRules").isNewMediaGroup(r) &&
-        o("WAWebContactsAndGroupsNewMediaRules").isNewMediaMsg(e, t, n)
+        a != null &&
+        o("WAWebContactsAndGroupsNewMediaRules").isNewMediaGroup(a) &&
+        o("WAWebContactsAndGroupsNewMediaRules").isNewMediaMsg(e, t, n) &&
+        o("WAWebContactsAndGroupsNewMediaRules").getNewMediaKind(e) !==
+          "document" &&
+        !r(o("WAWebMsgGetters").getId(e).toString())
       );
     }
-    async function S(e, t) {
-      var n = await Promise.all([
-          R(
-            function (t) {
-              return o("WAWebDBMessageFindLocal").getAllMediaMessages(
-                s,
-                t,
-                "before",
-                e,
-              );
-            },
-            e,
-            t,
-          ),
-          R(
-            function (e) {
-              return (
-                o("WAWebBackendRuntime").isWebDiBackendEnabled()
-                  ? o("WAWebBackendRuntime").runtime(
-                      o("WAWebMessageQueryService").MessageQueryService,
-                    ).getAllDocsMessages
-                  : o("WAWebDBMessageFindLocal").getAllDocsMessages
-              )({ chat: null, count: s, direction: "before", msgKey: e });
-            },
-            e,
-            t,
-          ),
-        ]),
-        r = n[0],
-        a = n[1],
-        i = Array.from(
-          new Map(
-            [].concat(r, a).map(function (e) {
-              return [e.id.toString(), e];
-            }),
-          ).values(),
-        )
+    function k(e) {
+      return {
+        author: o("WAWebMsgGetters").getAuthor(e),
+        chatId: o("WAWebMsgGetters").getId(e).remote,
+        expiresAt: o("WAWebMsgGetters").getIsKept(e)
+          ? null
+          : o("WAWebMsgGetters").getEphemeralExpirationTimestamp(e),
+        key: o("WAWebMsgGetters").getId(e).toString(),
+        kind:
+          o("WAWebContactsAndGroupsNewMediaRules").getNewMediaKind(e) ===
+          "video"
+            ? "video"
+            : "photo",
+        t: o("WAWebMsgGetters").getT(e),
+      };
+    }
+    function I(e, t) {
+      return t.t - e.t;
+    }
+    async function T(e, t, n) {
+      var r = new Map(),
+        a = new Map(),
+        i = o(
+          "WAWebContactsAndGroupsSuggestionDismissals",
+        ).createAttentionItemDismissedCheck("newMedia", t),
+        l = function (o) {
+          o.filter(function (n) {
+            return E(n, e, t, i);
+          }).forEach(function (e) {
+            var t = k(e);
+            (r.set(t.key, t), D(a, e));
+          });
+        };
+      (await x(!1, e, n, l), await x(!0, e, n, l));
+      var s = Array.from(a.values())
+        .flat()
+        .filter(function (e) {
+          return o("WAWebMsgCollection").MsgCollection.get(e.id) == null;
+        });
+      return (
+        s.length > 0 &&
+          n() &&
+          (await o("WAWebMsgCollection").MsgCollection.processMultipleMessages(
+            void 0,
+            s,
+            { add: "search" },
+            "msgCollectionGetAllMedia",
+          )),
+        Array.from(r.values()).sort(I)
+      );
+    }
+    function D(e, t) {
+      var n,
+        r = o("WAWebMsgGetters").getId(t).remote.toString();
+      e.set(
+        r,
+        []
+          .concat((n = e.get(r)) != null ? n : [], [t])
           .sort(function (e, t) {
             return o("WAWebMsgGetters").getT(t) - o("WAWebMsgGetters").getT(e);
           })
           .slice(0, c),
-        l = i.filter(function (e) {
-          return o("WAWebMsgCollection").MsgCollection.get(e.id) == null;
-        });
-      return (
-        l.length > 0 &&
-          (await o("WAWebMsgCollection").MsgCollection.processMultipleMessages(
-            void 0,
-            l,
-            { add: "search" },
-            "msgCollectionGetAllMedia",
-          )),
-        i.map(function (e) {
-          return e.id.toString();
-        })
       );
     }
-    async function R(e, t, n) {
-      var r = [],
-        a = async function (l, u) {
-          var i = await e(l);
-          r.push.apply(
-            r,
-            i.filter(function (e) {
-              return v(e, t, n);
+    async function x(e, t, n, r, a) {
+      if ((a === void 0 && (a = null), !!n())) {
+        var i = await o("WAWebDBMessageFindLocal").getMediaMessagesWithLinkFlag(
+          u,
+          a,
+          e,
+          t,
+        );
+        (r(i.msgs),
+          i.msgs.length === u &&
+            i.cursor != null &&
+            (await new Promise(function (e) {
+              return o("WAWebPonyfillsIdleCallback").requestIdleCallback(e);
             }),
-          );
-          var d = i[i.length - 1];
-          d != null &&
-            i.length === s &&
-            o("WAWebMsgGetters").getT(d) >= t &&
-            r.length < c &&
-            u > 1 &&
-            (await a(d.id, u - 1));
-        };
-      return (await a(null, u), r);
+            await x(e, t, n, r, i.cursor)));
+      }
     }
-    ((l.newMediaChanges = f),
-      (l.getNewMediaVisit = g),
-      (l.requestNewMedia = h),
-      (l.addNewMedia = y),
-      (l.getNewMedia = C));
+    ((l.newMediaChanges = y),
+      (l.getNewMediaVisit = C),
+      (l.hasNewMediaFailed = b),
+      (l.requestNewMedia = v),
+      (l.addNewMedia = S),
+      (l.removeNewMedia = R));
   },
   98,
 );

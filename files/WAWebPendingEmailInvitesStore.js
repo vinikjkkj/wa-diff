@@ -38,7 +38,24 @@ __d(
             return e();
           }));
     }
-    function g(e, t) {
+    function g(e) {
+      f(e, function (e) {
+        return babelHelpers.extends({}, e, {
+          accessGeneration: e.accessGeneration + 1,
+          hasUnconfirmedCreate: !1,
+          invites: [],
+          invitesUpdatedAtMs: 0,
+          lastConfirmedList: null,
+          listState: e.listState === "forbidden" ? "forbidden" : "idle",
+          notSent: [],
+          remindingInviteIds: new Set(),
+          remindUnavailableInviteIds: new Set(),
+          resending: !1,
+          unconfirmedRemindInviteIds: new Set(),
+        });
+      });
+    }
+    function h(e, t) {
       var n,
         r = (n = p.get(e)) != null ? n : new Set();
       return (
@@ -49,10 +66,10 @@ __d(
         }
       );
     }
-    function h(e) {
+    function y(e) {
       var t = u(
         function (t) {
-          return g(e, t);
+          return h(e, t);
         },
         [e],
       );
@@ -62,8 +79,9 @@ __d(
     }
     ((l.getPendingEmailInvitesState = _),
       (l.updatePendingEmailInvitesState = f),
-      (l.subscribePendingEmailInvites = g),
-      (l.usePendingEmailInvites = h));
+      (l.clearPendingEmailInvitesOnRoleLoss = g),
+      (l.subscribePendingEmailInvites = h),
+      (l.usePendingEmailInvites = y));
   },
   98,
 );

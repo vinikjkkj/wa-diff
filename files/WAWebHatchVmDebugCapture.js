@@ -6,6 +6,7 @@ __d(
     "WAWebHatchVmDebugRedact",
     "WAWebHatchVmDebugStore",
     "WAWebHatchVmTransport",
+    "WAWebPonyfillsIdleCallback",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -28,12 +29,18 @@ __d(
         "Noise WebSocket closed",
         "VM request timeout is invalid",
       ]),
-      s = new WeakSet(),
-      u = 0;
-    function c(e, t) {
+      s = 1e3,
+      u = 4194304,
+      c = 50,
+      d = new WeakSet(),
+      m = new Map(),
+      p = 0,
+      _ = 0,
+      f = 0;
+    function g(e, t) {
       return (
         t === void 0 && (t = "request"),
-        R(function () {
+        N(function () {
           var n;
           if (!o("WAWebHatchVmDebugStore").isVmDebugCaptureEnabled())
             return null;
@@ -55,62 +62,104 @@ __d(
                 : o("WAWebHatchVmDebugRedact").redactVmBody)(e.body),
               service: a,
             },
-            u = o("WAWebHatchVmDebugStore").startVmDebugAttempt(
+            s = o("WAWebHatchVmDebugStore").startVmDebugAttempt(
               l,
-              i ? C() : y(l),
+              i ? D() : T(l),
             );
-          return (i && s.add(u), u);
+          return (i && d.add(s), s);
         }, null)
       );
     }
-    function d(e) {
-      return c(e, "stream");
+    function h(e) {
+      return g(e, "stream");
     }
-    function m(e) {
+    function y(e) {
       e != null &&
-        R(
+        N(
           function () {
             return o("WAWebHatchVmDebugStore").markVmDebugAttemptSent(e);
           },
           void 0,
         );
     }
-    function p(e, t) {
-      e != null &&
-        R(
-          function () {
-            return o("WAWebHatchVmDebugStore").finishVmDebugAttempt(
-              e,
-              b(t, s.has(e)),
-            );
-          },
-          void 0,
-        );
+    function C(e, t) {
+      P(e, function (e) {
+        var n =
+          t.kind === "response"
+            ? o("WAWebHatchVmDebugStore").getVmDebugFinishTiming()
+            : void 0;
+        (n == null || !L(e, t, n)) && I(e, t, n);
+      });
     }
-    function _(e, t) {
-      S(e, function (e) {
+    function b(e, t) {
+      P(e, function (e) {
         return o("WAWebHatchVmDebugStore").noteVmDebugStreamStatus(e, t);
       });
     }
-    function f(e, t, n) {
-      S(e, function (e) {
+    function v(e, t, n) {
+      P(e, function (e) {
         return o("WAWebHatchVmDebugStore").noteVmDebugStreamData(e, t, n);
       });
     }
-    function g(e, t, n) {
-      S(e, function (e) {
+    function S(e, t, n) {
+      P(e, function (e) {
         return o("WAWebHatchVmDebugStore").finishVmDebugAttempt(
           e,
           t == null
             ? { by: n, kind: "closed" }
-            : { detail: v(t), kind: "failure", reason: null },
+            : { detail: $(t), kind: "failure", reason: null },
         );
       });
     }
-    function h(e, t) {
-      p(c(e), t);
+    function R(e, t) {
+      C(g(e), t);
     }
-    function y(e) {
+    function L(e, t, n) {
+      var r = t.kind === "response" ? t.body : null;
+      if (
+        r == null ||
+        !o("WAWebHatchVmDebugRedact").vmDebugBodyNeedsParsing(r) ||
+        m.size >= c ||
+        _ + r.byteLength > u
+      )
+        return !1;
+      f += 1;
+      var a = f;
+      (m.set(a, { byteLength: r.byteLength, handle: e, result: t, timing: n }),
+        (_ += r.byteLength));
+      try {
+        return (
+          o("WAWebPonyfillsIdleCallback").requestIdleCallback(
+            function () {
+              return N(
+                function () {
+                  return E(a);
+                },
+                void 0,
+              );
+            },
+            { timeout: s },
+          ),
+          !0
+        );
+      } catch (e) {
+        return (k(a), !1);
+      }
+    }
+    function E(e) {
+      var t = k(e);
+      t != null &&
+        o("WAWebHatchVmDebugStore").isVmDebugAttemptPending(t.handle) &&
+        I(t.handle, t.result, t.timing);
+    }
+    function k(e) {
+      var t = m.get(e);
+      return (t != null && (m.delete(e), (_ -= t.byteLength)), t);
+    }
+    function I(e, t, n) {
+      o("WAWebHatchVmDebugStore").finishVmDebugAttempt(e, x(t, d.has(e)), n);
+    }
+    function T(e) {
       var t = e.method,
         n = e.path,
         r = e.requestBody,
@@ -120,10 +169,10 @@ __d(
         s = o("WAHashStringToNumber").hashStringToNumber(i);
       return [a, t, n, s, l].join("|");
     }
-    function C() {
-      return ((u += 1), "credential|" + u);
+    function D() {
+      return ((p += 1), "credential|" + p);
     }
-    function b(e, t) {
+    function x(e, t) {
       if (e.kind === "response") {
         var n = (
           t
@@ -133,38 +182,38 @@ __d(
         return { body: n, kind: "response", statusCode: e.statusCode };
       }
       var r = e.kind === "failure" ? e.reason : null;
-      return { detail: v(e.detail), kind: "failure", reason: r };
+      return { detail: $(e.detail), kind: "failure", reason: r };
     }
-    function v(t) {
+    function $(t) {
       return e.has(t) ? t : "<remote detail omitted: " + t.length + " chars>";
     }
-    function S(e, t) {
+    function P(e, t) {
       e != null &&
-        R(
+        N(
           function () {
             return t(e);
           },
           void 0,
         );
     }
-    function R(e, t) {
+    function N(e, t) {
       try {
         return e();
       } catch (e) {
         return t;
       }
     }
-    var L = {
-      endStream: g,
-      finishRequest: p,
-      markSent: m,
-      noteStreamData: f,
-      noteStreamStatus: _,
-      recordUnsent: h,
-      startRequest: c,
-      startStream: d,
+    var M = {
+      endStream: S,
+      finishRequest: C,
+      markSent: y,
+      noteStreamData: v,
+      noteStreamStatus: b,
+      recordUnsent: R,
+      startRequest: g,
+      startStream: h,
     };
-    l.default = L;
+    l.default = M;
   },
   98,
 );

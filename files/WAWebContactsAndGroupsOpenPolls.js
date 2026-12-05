@@ -23,14 +23,24 @@ __d(
       m = o(
         "WAWebContactsAndGroupsSession",
       ).createContactsAndGroupsSessionValue(null),
-      p = new (r("WAWebEventEmitter"))();
-    function _() {
+      p = o(
+        "WAWebContactsAndGroupsSession",
+      ).createContactsAndGroupsSessionValue(null),
+      _ = new (r("WAWebEventEmitter"))();
+    function f() {
       var e, t;
       return (e = (t = d.get()) == null ? void 0 : t.groupPolls) != null
         ? e
         : null;
     }
-    function f(t, n) {
+    function g(e) {
+      var t;
+      return ((t = d.get()) == null ? void 0 : t.lastSeen) === e;
+    }
+    function h(e) {
+      return p.get() === e;
+    }
+    function y(t, n) {
       var a,
         i,
         l = o(
@@ -45,15 +55,15 @@ __d(
         var s = { lastSeen: l };
         (m.set(s),
           o("WAWebPonyfillsIdleCallback").requestIdleCallback(function () {
-            b(t, n - o("WAWebContactsAndGroupsThisWeek").THIS_WEEK_IN_SECONDS)
+            R(t, n - o("WAWebContactsAndGroupsThisWeek").THIS_WEEK_IN_SECONDS)
               .then(function (e) {
                 m.get() === s &&
                   (m.set(null),
                   d.set({ groupPolls: e, lastSeen: l }),
-                  p.trigger("change"));
+                  _.trigger("change"));
               })
               .catch(function (t) {
-                (m.get() === s && m.set(null),
+                (m.get() === s && (m.set(null), p.set(l), _.trigger("change")),
                   o("WALogger")
                     .WARN(
                       e ||
@@ -66,19 +76,19 @@ __d(
           }));
       }
     }
-    function g(e, t, n) {
+    function C(e, t, n) {
       return e
         .flatMap(function (e) {
           var r = e.chat,
             a = e.polls;
           return a
             .map(function (e) {
-              return { openPoll: h(r, e, n), poll: e };
+              return { openPoll: b(r, e, n), poll: e };
             })
             .filter(function (e) {
               var n = e.openPoll,
                 r = e.poll;
-              return y(n, t) && (n.isMine || !r.iVoted);
+              return v(n, t) && (n.isMine || !r.iVoted);
             })
             .map(function (e) {
               var t = e.openPoll,
@@ -91,9 +101,9 @@ __d(
               });
             });
         })
-        .sort(C);
+        .sort(S);
     }
-    function h(e, t, n) {
+    function b(e, t, n) {
       return {
         chat: e,
         endTime: n && t.endTimeMs != null ? t.endTimeMs / u : null,
@@ -103,13 +113,13 @@ __d(
         t: t.t,
       };
     }
-    function y(e, t) {
+    function v(e, t) {
       return (
         o("WAWebContactsAndGroupsThisWeek").happenedThisWeek(e.t, t) &&
         (e.endTime == null || e.endTime > t)
       );
     }
-    function C(e, t) {
+    function S(e, t) {
       return e.isMine !== t.isMine
         ? e.isMine
           ? -1
@@ -122,7 +132,7 @@ __d(
               : 1
             : t.t - e.t;
     }
-    async function b(e, t) {
+    async function R(e, t) {
       var n = await o("WAConcurrentIterate").concurrentIterate(
         e.length,
         async function (n) {
@@ -152,10 +162,12 @@ __d(
         return t.length > 0;
       });
     }
-    ((l.groupPollsChanges = p),
-      (l.getCachedGroupPolls = _),
-      (l.requestGroupPolls = f),
-      (l.getOpenPolls = g));
+    ((l.groupPollsChanges = _),
+      (l.getCachedGroupPolls = f),
+      (l.hasGroupPollsLoaded = g),
+      (l.hasGroupPollsFailed = h),
+      (l.requestGroupPolls = y),
+      (l.getOpenPolls = C));
   },
   98,
 );

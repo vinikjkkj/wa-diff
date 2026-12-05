@@ -587,6 +587,9 @@ __d(
               "WAWebCustomerManagerProfileJourneyEvents",
             ).customerFieldSaveResult(t, n);
           }),
+          (t.noteSaveClick = function (t) {
+            o("WAWebCustomerManagerProfileJourneyEvents").noteSaveClick(t);
+          }),
           (t.noteSaveResult = function (t) {
             o("WAWebCustomerManagerProfileJourneyEvents").noteSaveResult(t);
           }),

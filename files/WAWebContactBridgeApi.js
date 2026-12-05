@@ -84,8 +84,8 @@ __d(
         updateContactAdvAccountType: e.updateContactAdvAccountType,
         getFilteredContacts: e.getFilteredContacts,
         updateUsernameKey: e.updateUsernameKey,
-        propagateIdentityFieldsToLidContact:
-          e.propagateIdentityFieldsToLidContact,
+        propagateAccountFieldsToLidContact:
+          e.propagateAccountFieldsToLidContact,
         updateContactsStatusMute: function (t) {
           var e = t.groupStatusMuteUpdates,
             n = t.newsletterStatusMuteUpdates,

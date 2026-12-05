@@ -176,7 +176,7 @@ __d(
           var f = (u || (u = r("Env"))).force_param;
           if (
             (f && (this.$2 = babelHelpers.extends({}, this.getData() || {}, f)),
-            this.$7 === "GET" && r("DTSGUtils").shouldAppendToken(c))
+            this.$7 === "GET" && o("DTSGUtils").shouldAppendToken(c))
           ) {
             var g = n("cr:8960").getCachedToken
               ? n("cr:8960").getCachedToken()
@@ -188,9 +188,9 @@ __d(
                 : (this.$2 = { fb_dtsg_ag: g }),
               r("SprinkleConfig").param_name &&
                 (this.$2[r("SprinkleConfig").param_name] =
-                  r("DTSGUtils").getNumericValue(g)));
+                  o("DTSGUtils").getNumericValue(g)));
           }
-          if (this.$7 === "POST" && r("DTSGUtils").shouldAppendToken(c)) {
+          if (this.$7 === "POST" && o("DTSGUtils").shouldAppendToken(c)) {
             var h = n("cr:8959").getCachedToken
               ? n("cr:8959").getCachedToken()
               : n("cr:8959").getToken();
@@ -199,7 +199,7 @@ __d(
               (this.$2 ? (this.$2.fb_dtsg = h) : (this.$2 = { fb_dtsg: h }),
               r("SprinkleConfig").param_name &&
                 (this.$2[r("SprinkleConfig").param_name] =
-                  r("DTSGUtils").getNumericValue(h))),
+                  o("DTSGUtils").getNumericValue(h))),
               r("LSD").token != null &&
                 r("LSD").token !== "" &&
                 (this.$2
@@ -208,7 +208,7 @@ __d(
                 r("SprinkleConfig").param_name != null &&
                   r("SprinkleConfig").param_name !== "" &&
                   (h == null || h === "") &&
-                  (this.$2[r("SprinkleConfig").param_name] = r(
+                  (this.$2[r("SprinkleConfig").param_name] = o(
                     "DTSGUtils",
                   ).getNumericValue(r("LSD").token))));
           }

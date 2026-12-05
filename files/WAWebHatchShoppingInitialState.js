@@ -61,7 +61,12 @@ __d(
       return n == null ? t : n.details;
     }
     function m(e) {
-      return e != null ? e : { result: null, initialSelection: null };
+      var t, n;
+      return {
+        result: (t = e == null ? void 0 : e.result) != null ? t : null,
+        initialSelection:
+          (n = e == null ? void 0 : e.initialSelection) != null ? n : null,
+      };
     }
     ((l.getShoppingInitialSelectionState = e),
       (l.clearShoppingAutomaticSelection = s),

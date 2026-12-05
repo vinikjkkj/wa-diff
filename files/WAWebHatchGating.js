@@ -51,12 +51,16 @@ __d(
                   "ai_hatch_hitl_order_cards_enabled",
                 ),
               })
-            : (function () {
-                throw Error(
-                  "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                    e,
-                );
-              })();
+            : e === "purchase_preapproval"
+              ? o("WAWebABProps").getABPropConfigValue(
+                  "ai_hatch_hitl_purchase_preapproval_card_enabled",
+                )
+              : (function () {
+                  throw Error(
+                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                      e,
+                  );
+                })();
     }
     function m() {
       return o("WAWebABProps").getABPropConfigValue(

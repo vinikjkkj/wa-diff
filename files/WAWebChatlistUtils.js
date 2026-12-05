@@ -6,6 +6,7 @@ __d(
     "WAWebAdCreationLogger",
     "WAWebBizAdCreationEntryPointModal.react",
     "WAWebBizNativeAdsEntryTapLogger",
+    "WAWebBizNativeAdsEntryTask",
     "WAWebBizNativeAdsGatingUtils",
     "WAWebBotFrontendUtils",
     "WAWebBotGating",
@@ -136,7 +137,20 @@ __d(
           ? { statusMsg: e.statusMsg, type: "status" }
           : null;
     }
-    function h(e) {
+    function h(e, t) {
+      return JSON.stringify(
+        e
+          ? babelHelpers.extends(
+              { uses_native_ads: !0 },
+              o("WAWebBizNativeAdsEntryTask").getManagementFirstReadoutFields(
+                t.sourceAdCreation,
+                g(t),
+              ),
+            )
+          : { uses_native_ads: !1 },
+      );
+    }
+    function y(e) {
       var t = e.adCreationUrlInput,
         n = e.lwiEntryPoint,
         a = e.waCampaignId,
@@ -162,7 +176,7 @@ __d(
             (p = o("WAWebUserPrefsCTWA").generateAdCreationFlowId())),
         o("WAWebBizNativeAdsEntryTapLogger").logEntryTap({
           lwiEntryPoint: n,
-          lwiExtras: JSON.stringify({ uses_native_ads: m }),
+          lwiExtras: h(m, t),
           lwiFlowId: p,
           userHasLinkedFbPage: s,
           waCampaignId: a,
@@ -185,19 +199,19 @@ __d(
         return;
       }
       var _ = i !== "not-linked" && i.type === "whatsapp",
-        h = o(
+        y = o(
           "WAWebAdCreationLogger",
         ).getLwiAdsIdentityTypeFromActiveAccountInfo(i);
       o("WAWebAdCreationLogger").logLwiAdCreationNuxScreen(
         o("WAWebWamEnumLwiScreenAction").LWI_SCREEN_ACTION.LWI_ACTION_VIEW,
-        h,
+        y,
         s,
       );
-      var y = async function () {
+      var C = async function () {
         o("WAWebAdCreationLogger").logLwiAdCreationNuxScreen(
           o("WAWebWamEnumLwiScreenAction").LWI_SCREEN_ACTION
             .LWI_ACTION_NUX_CONTINUE_TAPPED,
-          h,
+          y,
           s,
         );
         try {
@@ -215,12 +229,12 @@ __d(
       };
       o("WAWebModalManager").ModalManager.open(
         c.jsx(r("WAWebBizAdCreationEntryPointModal.react"), {
-          onOK: y,
+          onOK: C,
           onClose: function () {
             return o("WAWebAdCreationLogger").logLwiAdCreationNuxScreen(
               o("WAWebWamEnumLwiScreenAction").LWI_SCREEN_ACTION
                 .LWI_ACTION_CANCEL_DIALOG_BUTTON_TAPPED,
-              h,
+              y,
               s,
             );
           },
@@ -228,7 +242,7 @@ __d(
             return o("WAWebAdCreationLogger").logLwiAdCreationNuxScreen(
               o("WAWebWamEnumLwiScreenAction").LWI_SCREEN_ACTION
                 .LWI_ACTION_LEARN_MORE_TAPPED,
-              h,
+              y,
               s,
             );
           },
@@ -236,7 +250,7 @@ __d(
         }),
       );
     }
-    function y(e) {
+    function C(e) {
       var t = e.activeAccountInfo,
         n = e.entryPoint,
         r = e.sourceManageAdsType;
@@ -245,8 +259,8 @@ __d(
     ((l.openExistingChat = d),
       (l.openExistingChatWithEntryPoint = m),
       (l.openOrCreateLatestChat = p),
-      (l.handleAdCreation = h),
-      (l.handleManageAds = y));
+      (l.handleAdCreation = y),
+      (l.handleManageAds = C));
   },
   226,
 );

@@ -1,6 +1,6 @@
 __d(
   "WAWebStatusGatingUtils",
-  ["WAWebABProps", "WAWebNewsletterCommonGatingUtils"],
+  ["WAWebABProps", "WAWebNewsletterCommonGatingUtils", "gkx"],
   function (t, n, r, o, a, i, l) {
     var e = [
         "\uD83D\uDE0D",
@@ -186,82 +186,85 @@ __d(
       );
     }
     function O() {
+      return r("gkx")("16955");
+    }
+    function B() {
       return o("WAWebABProps").getABPropConfigValue(
         "status_companion_read_sync_fix_enabled",
       );
     }
-    function B() {
+    function W() {
       return o("WAWebABProps").getABPropConfigValue(
         "status_companion_read_sync_fix_enabled",
         { suppressExposure: !0 },
       );
     }
-    function W() {
+    function q() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_status_unread_dot_prefetch",
       );
     }
-    function q() {
+    function U() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_status_list_prefetch_depth",
       );
     }
-    function U() {
-      return V() > 0;
-    }
     function V() {
-      return 0;
+      return H() > 0;
     }
     function H() {
+      return 0;
+    }
+    function G() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_status_hover_prefetch",
       );
     }
-    function G() {
+    function z() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_status_hover_prefetch_dwell_ms",
       );
     }
-    function z() {
+    function j() {
       return o("WAWebABProps").getABPropConfigValue(
         "web_status_bad_ux_logging_parity_enabled",
       );
     }
-    function j() {
+    function K() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_status_composer_quick_replies_enabled",
       );
     }
-    function K() {
+    function Q() {
       return o("WAWebABProps").getABPropConfigValue(
         "status_viewer_header_gradient_darker_enabled",
       );
     }
-    function Q() {
+    function X() {
       return o("WAWebABProps").getABPropConfigValue(
         "status_viewer_header_gradient_darker_alpha",
       );
     }
-    function X() {
-      return ee(1);
-    }
     function Y() {
-      return ee(2);
+      return te(1);
     }
     function J() {
-      return ee(3);
+      return te(2);
     }
     function Z() {
-      return ee(4);
+      return te(3);
     }
-    function ee(e) {
+    function ee() {
+      return te(4);
+    }
+    function te(e) {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "wa_web_status_viewer_refresh_level",
         ) >= e
       );
     }
-    function te() {
+    function ne() {
       return o("WAWebABProps").getABPropConfigValue(
         "status_vpv_entrypoint_surface_logging_enabled",
       );
@@ -294,23 +297,24 @@ __d(
       (l.getStatusChainFromMyInteractionLimit = w),
       (l.isChainFromChatListEnabled = A),
       (l.isStatusFileDropEnabled = F),
-      (l.isStatusCompanionReadSyncEnabled = O),
-      (l.isStatusCompanionReadSyncEnabledWithoutExposure = B),
-      (l.isStatusUnreadDotPrefetchEnabled = W),
-      (l.getStatusListPrefetchDepth = q),
-      (l.isStatusListOpenPrefetchEnabled = U),
-      (l.getStatusListOpenPrefetchDepth = V),
-      (l.isStatusHoverPrefetchEnabled = H),
-      (l.getStatusHoverPrefetchDwellMs = G),
-      (l.isStatusBadUxLoggingParityEnabled = z),
-      (l.isStatusComposerQuickRepliesEnabled = j),
-      (l.isStatusViewerHeaderGradientDarkerEnabled = K),
-      (l.getStatusViewerHeaderGradientDarkerAlpha = Q),
-      (l.isStatusViewerRefreshM1Enabled = X),
-      (l.isStatusViewerRefreshM2Enabled = Y),
-      (l.isStatusViewerRefreshM3Enabled = J),
-      (l.isStatusViewerRefreshM4Enabled = Z),
-      (l.isStatusVpvEntrypointSurfaceLoggingEnabled = te));
+      (l.isStatusTextDiscardDialogEnabled = O),
+      (l.isStatusCompanionReadSyncEnabled = B),
+      (l.isStatusCompanionReadSyncEnabledWithoutExposure = W),
+      (l.isStatusUnreadDotPrefetchEnabled = q),
+      (l.getStatusListPrefetchDepth = U),
+      (l.isStatusListOpenPrefetchEnabled = V),
+      (l.getStatusListOpenPrefetchDepth = H),
+      (l.isStatusHoverPrefetchEnabled = G),
+      (l.getStatusHoverPrefetchDwellMs = z),
+      (l.isStatusBadUxLoggingParityEnabled = j),
+      (l.isStatusComposerQuickRepliesEnabled = K),
+      (l.isStatusViewerHeaderGradientDarkerEnabled = Q),
+      (l.getStatusViewerHeaderGradientDarkerAlpha = X),
+      (l.isStatusViewerRefreshM1Enabled = Y),
+      (l.isStatusViewerRefreshM2Enabled = J),
+      (l.isStatusViewerRefreshM3Enabled = Z),
+      (l.isStatusViewerRefreshM4Enabled = ee),
+      (l.isStatusVpvEntrypointSurfaceLoggingEnabled = ne));
   },
   98,
 );

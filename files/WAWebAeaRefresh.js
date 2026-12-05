@@ -15,11 +15,14 @@ __d(
     "WAWebPostPrekeysDepletionMetric",
     "WAWebProcessKeyBundle",
     "WAWebSignal",
+    "WAWebSignalAddress",
+    "WAWebSignalCommonUtils",
     "WAWebSignalProtocolStore",
     "WAWebWamEnumMessageType",
     "WAWebWamEnumPrekeysFetchContext",
     "WAWebWidFactory",
     "getErrorSafe",
+    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -203,15 +206,17 @@ __d(
             ),
             g.FAILED
           );
-        var l = await o("WAWebFetchPrekeysJob").fetchPrekeys([e], !1, t, {
+        var l = r("justknobx")._("9002"),
+          s = l ? o("WAWebSignalAddress").resolveLidDeviceWid(e) : e,
+          u = await o("WAWebFetchPrekeysJob").fetchPrekeys([s], !1, t, {
             pqSupport: !0,
           }),
-          s = l.errors,
-          u = l.prekeyBundles,
-          c = u.filter(function (e) {
+          c = u.errors,
+          d = u.prekeyBundles,
+          f = d.filter(function (e) {
             return !e.wid.isCompanion();
           });
-        if (c.length === 0)
+        if (f.length === 0)
           return (
             o("WALogger")
               .WARN(
@@ -220,17 +225,25 @@ __d(
                     "[aea] refresh returned no primary bundle errors=",
                     "",
                   ])),
-                String(s.length),
+                String(c.length),
               )
               .sendLogs("aea-refresh-no-primary-bundle"),
             g.FAILED
           );
-        var d = await L(c[0], t, a);
+        var y = f[0],
+          C =
+            l &&
+            !y.wid.equals(e) &&
+            o("WAWebSignalCommonUtils").createSignalAddress(y.wid) ===
+              o("WAWebSignalCommonUtils").createSignalAddress(e)
+              ? babelHelpers.extends({}, y, { wid: e })
+              : y,
+          b = await L(C, t, a);
         return (
           await o("WAWebSignalProtocolStore")
             .getPersistSignalProtocolStore()
             .flushBufferToDiskIfNotMemOnlyMode(),
-          d === h.RESOLVED ? g.SUCCESS : g.FAILED
+          b === h.RESOLVED ? g.SUCCESS : g.FAILED
         );
       } catch (e) {
         return (

@@ -38,18 +38,25 @@ __d(
         listEmoji: t != null && t !== "" ? t : void 0,
       };
     }
-    function _(t) {
+    function _(e) {
+      return (e == null ? void 0 : e.audienceType) ===
+        o("WAWebProtobufsE2E.pb")
+          .ContextInfo$StatusAudienceMetadata$AudienceType.ORG
+        ? null
+        : e;
+    }
+    function f(t) {
       return t == null
         ? void 0
         : t.find(function (t) {
             return t.listId === e;
           });
     }
-    function f(e) {
-      return _(e) != null;
+    function g(e) {
+      return f(e) != null;
     }
-    function g(t, n) {
-      var r = _(t) != null ? t : [].concat(t, [h]);
+    function h(t, n) {
+      var r = f(t) != null ? t : [].concat(t, [y]);
       return r.map(function (t) {
         return t.listId === e
           ? babelHelpers.extends({}, t, {
@@ -64,7 +71,7 @@ __d(
           : babelHelpers.extends({}, t, { isSelected: !1 });
       });
     }
-    var h = { listId: e, name: s, emoji: u, isSelected: !0, members: [] };
+    var y = { listId: e, name: s, emoji: u, isSelected: !0, members: [] };
     ((l.CLOSE_FRIENDS_LIST_ID = e),
       (l.CLOSE_FRIENDS_DEFAULT_NAME = s),
       (l.CLOSE_FRIENDS_DEFAULT_EMOJI = u),
@@ -72,9 +79,10 @@ __d(
       (l.getCustomListUsers = d),
       (l.isCloseFriendsDefaultName = m),
       (l.toStatusAudienceMetadata = p),
-      (l.getCloseFriendsList = _),
-      (l.hasCloseFriendsList = f),
-      (l.updateStatusCloseFriendsList = g));
+      (l.getCustomListAudience = _),
+      (l.getCloseFriendsList = f),
+      (l.hasCloseFriendsList = g),
+      (l.updateStatusCloseFriendsList = h));
   },
   98,
 );

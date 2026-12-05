@@ -154,6 +154,16 @@ __d(
       );
     }
     async function f(e) {
+      await o(
+        "WAWebEventsWaitForOfflineDeliveryEnd",
+      ).waitForOfflineDeliveryEnd();
+      var t = await o(
+        "WAWebQueryAndUpdateGroupMetadataJob",
+      ).queryAndUpdateAllGroupMetadata({});
+      t.length > 0 &&
+        e.add(o("WAWebDirtyBitsConsts").SUPPORTED_DIRTY_TYPE.groups);
+    }
+    async function g(e) {
       var t = e.protocols,
         n = e.supported,
         r = e.unsupported,
@@ -183,13 +193,7 @@ __d(
           n.map(function (e) {
             var n = e.type;
             if (n === o("WAWebDirtyBitsConsts").SUPPORTED_DIRTY_TYPE.groups)
-              return o("WAWebEventsWaitForOfflineDeliveryEnd")
-                .waitForOfflineDeliveryEnd()
-                .then(function () {
-                  return o(
-                    "WAWebQueryAndUpdateGroupMetadataJob",
-                  ).queryAndUpdateAllGroupMetadata({});
-                });
+              return f(l);
             if (
               n ===
               o("WAWebDirtyBitsConsts").SUPPORTED_DIRTY_TYPE.newsletter_metadata
@@ -238,7 +242,7 @@ __d(
         )
       );
     }
-    l.handleDirtyBits = f;
+    l.handleDirtyBits = g;
   },
   98,
 );

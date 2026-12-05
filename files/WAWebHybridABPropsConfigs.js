@@ -123,6 +123,7 @@ __d(
         !0,
         !0,
       ],
+      call_screening_callee_version: [37337, "int", 0, 0],
       call_screening_caller_version: [37323, "int", 0, 0],
       call_screening_log_privacy_settings_user_journey: [43751, "bool", !0, !0],
       call_screening_log_screening_user_journey: [43752, "bool", !0, !0],
@@ -460,6 +461,7 @@ __d(
         !0,
       ],
       mm_user_controls_entry_points_update_m1_menu: [20381, "bool", !1, !0],
+      muse_ts_unique_surfaces_enabled: [45827, "bool", !1, !1],
       new_chat_msg_capping_first_warning_threshold_percentage: [
         18967,
         "int",

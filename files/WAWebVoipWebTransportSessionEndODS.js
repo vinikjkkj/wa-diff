@@ -17,14 +17,14 @@ __d(
           (r("WAWebODS").incr(
             "web.call.webtransport.session_end.closed_by_relay",
           ),
-            g(t));
+            S(t));
           break e;
         }
         if (e === "connection_lost") {
           (r("WAWebODS").incr(
             "web.call.webtransport.session_end.connection_lost",
           ),
-            h(t));
+            R(t));
           break e;
         }
         if (e === "stream_error") {
@@ -174,6 +174,147 @@ __d(
       }
     }
     function f(e) {
+      e: {
+        if (e === "handshake_timeout") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.connect_failed.handshake_timeout",
+          );
+          break e;
+        }
+        if (e === "immediate_reject") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.connect_failed.immediate_reject",
+          );
+          break e;
+        }
+        if (e === "session_error") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.connect_failed.session_error",
+          );
+          break e;
+        }
+        if (e === "stream_error") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.connect_failed.stream_error",
+          );
+          break e;
+        }
+        if (e === "aborted") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.connect_failed.aborted",
+          );
+          break e;
+        }
+        if (e === "connection_timeout") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.connect_failed.connection_timeout",
+          );
+          break e;
+        }
+        if (e === "invalid_config") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.connect_failed.invalid_config",
+          );
+          break e;
+        }
+        if (e === "unknown") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.connect_failed.unknown",
+          );
+          break e;
+        }
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            e,
+        );
+      }
+    }
+    function g(e) {
+      e: {
+        if (e === "connecting_error") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.ended.connecting_error",
+          );
+          break e;
+        }
+        if (e === "connecting_closed") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.ended.connecting_closed",
+          );
+          break e;
+        }
+        if (e === "open_error") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.ended.open_error",
+          );
+          break e;
+        }
+        if (e === "open_closed") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.ended.open_closed",
+          );
+          break e;
+        }
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            e,
+        );
+      }
+    }
+    function h(e, t) {
+      (b(C(e)),
+        t &&
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.failed_while_offline",
+          ));
+    }
+    function y() {
+      r("WAWebODS").incr(
+        "web.call.webtransport.session_loss_reconnect.started_while_offline",
+      );
+    }
+    function C(e) {
+      return e < 100
+        ? "lt_100ms"
+        : e < 500
+          ? "100_500ms"
+          : e < 2e3
+            ? "500ms_2s"
+            : "ge_2s";
+    }
+    function b(e) {
+      e: {
+        if (e === "lt_100ms") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.failed_after.lt_100ms",
+          );
+          break e;
+        }
+        if (e === "100_500ms") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.failed_after.100_500ms",
+          );
+          break e;
+        }
+        if (e === "500ms_2s") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.failed_after.500ms_2s",
+          );
+          break e;
+        }
+        if (e === "ge_2s") {
+          r("WAWebODS").incr(
+            "web.call.webtransport.session_loss_reconnect.failed_after.ge_2s",
+          );
+          break e;
+        }
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            e,
+        );
+      }
+    }
+    function v(e) {
       return e == null
         ? "no_datagram"
         : e < 1e3
@@ -184,9 +325,9 @@ __d(
               ? "10_30s"
               : "ge_30s";
     }
-    function g(e) {
+    function S(e) {
       e: {
-        var t = f(e);
+        var t = v(e);
         if (t === "no_datagram") {
           r("WAWebODS").incr(
             "web.call.webtransport.session_end.closed_by_relay.silence.no_datagram",
@@ -223,9 +364,9 @@ __d(
         );
       }
     }
-    function h(e) {
+    function R(e) {
       e: {
-        var t = f(e);
+        var t = v(e);
         if (t === "no_datagram") {
           r("WAWebODS").incr(
             "web.call.webtransport.session_end.connection_lost.silence.no_datagram",
@@ -267,7 +408,11 @@ __d(
       (l.logCallWebtransportSessionEndClosedWaitTimeout = u),
       (l.logCallWebtransportSessionEndRelayDraining = c),
       (l.logCallWebtransportRelayDrainReconnect = d),
-      (l.logCallWebtransportSessionLossReconnect = m));
+      (l.logCallWebtransportSessionLossReconnect = m),
+      (l.logCallWebtransportSessionLossReconnectConnectFailed = f),
+      (l.logCallWebtransportSessionLossReconnectEnded = g),
+      (l.logCallWebtransportSessionLossReconnectFailure = h),
+      (l.logCallWebtransportSessionLossReconnectStartedOffline = y));
   },
   98,
 );

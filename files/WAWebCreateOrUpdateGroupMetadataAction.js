@@ -14,17 +14,22 @@ __d(
         n.failGroupInfoMetadataRequest(t);
     }
     function s(e, t, n) {
-      var a, i, l, s, u, c, d, m, p, _, f, g, h;
-      if (
-        !(
-          t != null &&
-          ((a = r("WAWebGroupMetadataCollection").get(e.id)) == null
-            ? void 0
-            : a.groupInfoMetadataRequestId) !== t
-        )
-      ) {
+      var a,
+        i,
+        l,
+        s,
+        m,
+        p,
+        _,
+        f,
+        g,
+        h,
+        y,
+        C,
+        b = u(r("WAWebGroupMetadataCollection").get(e.id), t);
+      if (b !== "ignore") {
         o("WAWebGroupQueryBridge").updateSubject(e.id, e.subject);
-        var y = r("WAWebGroupMetadataCollection").gadd(
+        var v = r("WAWebGroupMetadataCollection").gadd(
           babelHelpers.extends(
             {
               id: e.id,
@@ -39,7 +44,7 @@ __d(
               announce: e.announce || !1,
               noFrequentlyForwarded: e.noFrequentlyForwarded || !1,
               ephemeralDuration: e.ephemeralDuration || 0,
-              afterReadDuration: (i = e.afterReadDuration) != null ? i : null,
+              afterReadDuration: (a = e.afterReadDuration) != null ? a : null,
               growthLockExpiration: e.growthLockExpiration,
               growthLockType: e.growthLockType,
               membershipApprovalMode: e.membershipApprovalMode,
@@ -47,22 +52,21 @@ __d(
               memberLinkMode: e.memberLinkMode,
               memberShareGroupHistoryMode: e.memberShareGroupHistoryMode,
               groupReactionSettings: e.groupReactionSettings,
-              participants: o(
-                "WAWebGroupHistoryParticipantStateHydration",
-              ).guardGroupHistorySentStateDowngrade(e.id, e.participants),
-              pastParticipants: e.pastParticipants,
-              support: (l = e.support) != null ? l : !1,
-              suspended: (s = e.suspended) != null ? s : !1,
+            },
+            c(e, b),
+            {
+              support: (i = e.support) != null ? i : !1,
+              suspended: (l = e.suspended) != null ? l : !1,
               suspendAppealStatus:
-                (u = e.suspendAppealStatus) != null ? u : null,
+                (s = e.suspendAppealStatus) != null ? s : null,
               suspendAppealUpdateTime:
-                (c = e.suspendAppealUpdateTime) != null ? c : null,
-              terminated: (d = e.terminated) != null ? d : !1,
-              isParentGroup: (m = e.isParentGroup) != null ? m : !1,
-              isParentGroupClosed: (p = e.isParentGroupClosed) != null ? p : !1,
+                (m = e.suspendAppealUpdateTime) != null ? m : null,
+              terminated: (p = e.terminated) != null ? p : !1,
+              isParentGroup: (_ = e.isParentGroup) != null ? _ : !1,
+              isParentGroupClosed: (f = e.isParentGroupClosed) != null ? f : !1,
               parentGroup: e.parentGroup,
-              defaultSubgroup: (_ = e.defaultSubgroup) != null ? _ : !1,
-              generalSubgroup: (f = e.generalSubgroup) != null ? f : !1,
+              defaultSubgroup: (g = e.defaultSubgroup) != null ? g : !1,
+              generalSubgroup: (h = e.generalSubgroup) != null ? h : !1,
               deviceStale: !0,
               size: e.size,
               isLidAddressingMode: e.isLidAddressingMode,
@@ -73,8 +77,8 @@ __d(
               allowNonAdminSubGroupCreation: e.allowNonAdminSubGroupCreation,
               generalChatAutoAddDisabled: e.generalChatAutoAddDisabled,
               hasCapi: e.hasCapi,
-              hiddenSubgroup: (g = e.hiddenSubgroup) != null ? g : !1,
-              groupSafetyCheck: (h = e.groupSafetyCheck) != null ? h : !1,
+              hiddenSubgroup: (y = e.hiddenSubgroup) != null ? y : !1,
+              groupSafetyCheck: (C = e.groupSafetyCheck) != null ? C : !1,
               isOpenBotGroup: e.isOpenBotGroup,
               isTeeBotGroup: e.isTeeBotGroup,
             },
@@ -86,17 +90,54 @@ __d(
             id: e.id,
             isReadOnly: !1,
           }),
-          e.isInternal != null && y.set({ isInternal: e.isInternal }),
-          t != null &&
-            y.groupInfoMetadataRequestId === t &&
-            y.awaitingFreshGroupInfoParticipants &&
-            n === !0 &&
-            y.set({
-              stale: !1,
-              groupInfoRoleVerificationFailed: !1,
-              awaitingFreshGroupInfoParticipants: !1,
-            }));
+          e.isInternal != null && v.set({ isInternal: e.isInternal }),
+          d(v, t, n, b));
       }
+    }
+    function u(e, t) {
+      return t == null ||
+        (e == null ? void 0 : e.groupInfoMetadataRequestId) === t
+        ? "apply"
+        : (e == null ? void 0 : e.invalidatedGroupInfoMetadataRequestId) === t
+          ? "metadata_only"
+          : "ignore";
+    }
+    function c(e, t) {
+      return t !== "apply"
+        ? {}
+        : {
+            participants: o(
+              "WAWebGroupHistoryParticipantStateHydration",
+            ).guardGroupHistorySentStateDowngrade(e.id, e.participants),
+            pastParticipants: e.pastParticipants,
+          };
+    }
+    function d(e, t, n, r) {
+      if (r === "metadata_only") {
+        e.set(
+          babelHelpers.extends(
+            { invalidatedGroupInfoMetadataRequestId: null },
+            n === !0 && { stale: !1 },
+          ),
+        );
+        return;
+      }
+      m(e, t, n) &&
+        e.set({
+          stale: !1,
+          invalidatedGroupInfoMetadataRequestId: null,
+          groupInfoRoleVerificationFailed: !1,
+          awaitingFreshGroupInfoParticipants: !1,
+        });
+    }
+    function m(e, t, n) {
+      return (
+        t != null &&
+        e.groupInfoMetadataRequestId === t &&
+        n === !0 &&
+        (e.awaitingFreshGroupInfoParticipants ||
+          e.groupInfoRoleVerificationFailed)
+      );
     }
     ((l.markGroupMetadataQueryFailed = e),
       (l.createOrUpdateGroupMetadataModelFromQuery = s));
