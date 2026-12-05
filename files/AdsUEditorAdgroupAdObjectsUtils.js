@@ -29,7 +29,7 @@ __d(
         r("adsCampaignGetOfferStateType")(e.campaign) ===
         r("AdsOfferState").HAS_OFFER;
       if (n) return !1;
-      var o = f(e, t, !1),
+      var o = h(e, t, !1),
         a = o.creativeFormat,
         i = o.objective,
         l = o.promotedObjectType;
@@ -40,20 +40,20 @@ __d(
         default:
           return !1;
       }
-      return p(e, i, l);
+      return m(e.adgroup, t) ? !1 : f(e, i, l);
     }
     function s(e, t) {
       var n =
         r("adsCampaignGetOfferStateType")(e.campaign) ===
         r("AdsOfferState").HAS_OFFER;
       if (n) return !1;
-      var o = f(e, t, !1),
+      var o = h(e, t, !1),
         a = o.creativeFormat,
         i = o.objective,
         l = o.promotedObjectType;
       return a !== r("AdsUEditorAdgroupCreativeFormat").SINGLE_VIDEO
         ? !1
-        : _(e, i, l);
+        : g(e, i, l);
     }
     function u(e, t) {
       return (
@@ -81,34 +81,43 @@ __d(
       );
     }
     function d(e, t) {
-      if (c(e)) return !1;
-      var n = f(e, t, !1),
-        a = n.creativeFormat,
-        i = n.objective,
-        l = n.promotedObjectType,
-        s = e.adgroup,
-        d =
-          (a === r("AdsUEditorAdgroupCreativeFormat").SINGLE_IMAGE ||
-            a === r("AdsUEditorAdgroupCreativeFormat").CANVAS) &&
-          o("AdsAutomaticFlowUtils").isSingleImageFormat(s),
-        m =
-          o("AdsAutomaticFlowUtils").isStaticSingleImageOrVideoFormat(s) &&
-          u(s, "images");
-      return !d && !m ? !1 : p(e, i, l);
+      var n =
+        (t === r("AdsUEditorAdgroupCreativeFormat").SINGLE_IMAGE ||
+          t === r("AdsUEditorAdgroupCreativeFormat").CANVAS) &&
+        o("AdsAutomaticFlowUtils").isSingleImageFormat(e);
+      return (
+        n ||
+        (o("AdsAutomaticFlowUtils").isStaticSingleImageOrVideoFormat(e) &&
+          u(e, "images"))
+      );
     }
     function m(e, t) {
-      if (c(e)) return !1;
-      var n = f(e, t, !1),
-        r = n.objective,
-        a = n.promotedObjectType,
-        i = e.adgroup,
-        l = !t && o("AdsAutomaticFlowUtils").isStaticSingleVideoFormat(i),
-        s =
-          o("AdsAutomaticFlowUtils").isStaticSingleImageOrVideoFormat(i) &&
-          u(i, "videos");
-      return !l && !s ? !1 : _(e, r, a);
+      var n = !t && o("AdsAutomaticFlowUtils").isStaticSingleVideoFormat(e);
+      return (
+        n ||
+        (o("AdsAutomaticFlowUtils").isStaticSingleImageOrVideoFormat(e) &&
+          u(e, "videos"))
+      );
     }
-    function p(e, t, n) {
+    function p(e, t) {
+      if (c(e)) return !1;
+      var n = h(e, t, !1),
+        r = n.creativeFormat,
+        o = n.objective,
+        a = n.promotedObjectType,
+        i = e.adgroup;
+      return !d(i, r) || m(i, t) ? !1 : f(e, o, a);
+    }
+    function _(e, t) {
+      if (c(e)) return !1;
+      var n = h(e, t, !1),
+        r = n.creativeFormat,
+        o = n.objective,
+        a = n.promotedObjectType,
+        i = e.adgroup;
+      return !m(i, t) || d(i, r) ? !1 : g(e, o, a);
+    }
+    function f(e, t, n) {
       var a = o("AdsPromotedObjectAppUtils").isAppType(n),
         i = o("AdsAssetFeedUtils").isAdgroupUsingAssetFeedFromRecord(e.adgroup),
         l = o("AdsAPIAdgroupRecordUtils").isTemplateCreative(e.adgroup);
@@ -132,7 +141,7 @@ __d(
           return !1;
       }
     }
-    function _(e, t, n) {
+    function g(e, t, n) {
       var a = o("AdsPromotedObjectAppUtils").isAppType(n),
         i = o("AdsAssetFeedUtils").isAdgroupUsingAssetFeedFromRecord(e.adgroup),
         l = o("AdsAPIAdgroupRecordUtils").isTemplateCreative(e.adgroup);
@@ -157,11 +166,11 @@ __d(
           return !1;
       }
     }
-    function f(e, t, n) {
+    function h(e, t, n) {
       var a,
         i = o("AdsUEditorCampaignGroupAdObjectsUtils").getObjective(e),
         l = o("AdsUEditorCampaignAdObjectsUtils").getPromotedObjectType(e),
-        s = g(e, t);
+        s = y(e, t);
       (s === r("AdsUEditorAdgroupCreativeFormat").INSTAGRAM_LIVE_VIDEO &&
         (l = r("AdsPromotedObjectTypes").LIVE_VIDEO),
         n &&
@@ -182,7 +191,7 @@ __d(
             : r("AdCampaignDestination").UNDEFINED,
       };
     }
-    function g(e, t) {
+    function y(e, t) {
       var n,
         a,
         i = e.adgroup,
@@ -204,9 +213,9 @@ __d(
                 ? r("AdsUEditorAdgroupCreativeFormat").CREATIVE_ASSET_GROUPS
                 : o("AdsCTVCompatibilityUtils").isCTVPlacementSelected(l)
                   ? r("AdsUEditorAdgroupCreativeFormat").CTV
-                  : C(e, t);
+                  : v(e, t);
     }
-    function h(e) {
+    function C(e) {
       return (
         e.length > 0 &&
         e.every(function (e) {
@@ -224,7 +233,7 @@ __d(
         })
       );
     }
-    function y(e) {
+    function b(e) {
       var t = e.campaign,
         n = e.campaignGroup,
         r = o(
@@ -232,7 +241,7 @@ __d(
         ).getAdgroupSpecPathPlugin(e);
       return { campaign: t, campaignGroup: n, specPlugin: r };
     }
-    function C(e, t) {
+    function v(e, t) {
       var n = o(
         "AdsUEditorAdgroupSpecPathPluginAdObjectsUtils",
       ).getAdgroupSpecPathPlugin(e);
@@ -240,13 +249,13 @@ __d(
     }
     ((l.canDuplicateByImages = e),
       (l.canDuplicateByVideos = s),
-      (l.canDuplicateByImagesCST = d),
-      (l.canDuplicateByVideosCST = m),
-      (l.getCommonAdgroupEditorPivots = f),
-      (l.getCreativeFormat = g),
-      (l.areAllFacebookMultipleLiveAds = h),
-      (l.getParentAdObjectsExtraData = y),
-      (l.getUIMediaFormat = C));
+      (l.canDuplicateByImagesCST = p),
+      (l.canDuplicateByVideosCST = _),
+      (l.getCommonAdgroupEditorPivots = h),
+      (l.getCreativeFormat = y),
+      (l.areAllFacebookMultipleLiveAds = C),
+      (l.getParentAdObjectsExtraData = b),
+      (l.getUIMediaFormat = v));
   },
   98,
 );

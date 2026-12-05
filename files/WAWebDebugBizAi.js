@@ -61,7 +61,7 @@ __d(
     ((v.doc = "biz-ai-hub deeplink: open Knowledge drawer via FAQ (/faq)"),
       (v.paramsToExecute = []));
     function S() {
-      (r("vulture")("KGF6jW424ylawRWXSuB8uxKTW5A="), f("instructions"));
+      f("instructions");
     }
     ((S.doc = "biz-ai-hub deeplink: open Instructions drawer (/instructions)"),
       (S.paramsToExecute = []));

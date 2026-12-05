@@ -1064,7 +1064,6 @@ __d(
       throw r("err")('action must be exactly "preview" or "reset"');
     }
     function Re(e) {
-      r("vulture")("_k8FDUbxWD4BKfmOtocEc-555Kc=");
       var t = o("WAWebChatCollection").ChatCollection.get(
         o("WAWebWidFactory").createWid(e),
       );

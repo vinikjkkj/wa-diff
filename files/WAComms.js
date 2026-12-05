@@ -16,6 +16,7 @@ __d(
     "WATimeUtils",
     "WAWap",
     "err",
+    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -1090,14 +1091,18 @@ __d(
     }
     function de(e, t) {
       var n = Ce("castStanza");
-      n.isSocketConnected()
-        ? n.castStanza(e, t)
-        : o("WALogger").LOG(
+      n.castStanzaIfConnected(e, t).catch(function (t) {
+        o("WALogger")
+          .WARN(
             U ||
               (U = babelHelpers.taggedTemplateLiteralLoose([
-                "Comms has no open socket",
+                "[comms] castSmaxStanza ",
+                " failed",
               ])),
-          );
+            e.tag,
+          )
+          .catching(r("getErrorSafe")(t));
+      });
     }
     function me(e) {
       var t = Ce("castStanza");

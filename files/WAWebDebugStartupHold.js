@@ -7,7 +7,6 @@ __d(
     "WAWebCmd",
     "WAWebOfflineResumeDevHold",
     "cr:11133",
-    "vulture",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -32,16 +31,15 @@ __d(
       );
     }
     function C() {
-      (r("vulture")("hgmMmtD4kn-u8jJzI1PlfRCCAlc="),
-        k("showStartupSkeleton") &&
-          (E(),
-          o("WAWebCmd").Cmd.rerenderApp(),
-          o("WALogger").LOG(
-            e ||
-              (e = babelHelpers.taggedTemplateLiteralLoose([
-                "debug: showStartupSkeleton: holding startup skeletons",
-              ])),
-          )));
+      k("showStartupSkeleton") &&
+        (E(),
+        o("WAWebCmd").Cmd.rerenderApp(),
+        o("WALogger").LOG(
+          e ||
+            (e = babelHelpers.taggedTemplateLiteralLoose([
+              "debug: showStartupSkeleton: holding startup skeletons",
+            ])),
+        ));
     }
     ((C.doc =
       "Render every startup region skeleton until hideStartupSkeleton is called"),

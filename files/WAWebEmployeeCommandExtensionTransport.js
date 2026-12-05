@@ -199,7 +199,7 @@ __d(
     function z(e, t) {
       if (t === f) return { ok: !1, error: "timeout" };
       if (t == null || typeof t != "object")
-        return { ok: !1, error: "disabled" };
+        return { ok: !1, error: "claim_error" };
       if (t.ok !== !0 || t.kind !== e)
         return {
           ok: !1,

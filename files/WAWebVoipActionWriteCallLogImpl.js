@@ -4,7 +4,9 @@ __d(
     "TaskSchedulerError",
     "WALogger",
     "WAResolvable",
+    "WAWebCallCollection",
     "WAWebCallLogMsgData.flow",
+    "WAWebChatCollection",
     "WAWebChatGetExistingBridge",
     "WAWebCmd",
     "WAWebDBGetByParentMsgKey",
@@ -14,6 +16,7 @@ __d(
     "WAWebGetMessageCache",
     "WAWebHandleMsgTypes",
     "WAWebHandleSingleMsgWorkerCompatible",
+    "WAWebLimitSharingGatingUtils",
     "WAWebMessageQueue",
     "WAWebMessageQueueTimeout",
     "WAWebMsgCollection",
@@ -34,6 +37,7 @@ __d(
     "WAWebVoipLiveRootCallLogState",
     "WAWebVoipPendingCallLogOutcome",
     "WAWebVoipPhaseTracker",
+    "WAWebVoipTransferredCallRegistry",
     "WAWebVoipUnresolvedPlaceholderLoadable",
     "getErrorSafe",
   ],
@@ -65,23 +69,24 @@ __d(
       x,
       $,
       P,
-      N = new Set(),
-      M = 100,
-      w = new Map(),
-      A = new Map();
-    function F(e) {
-      if (!N.has(e)) {
-        if (N.size >= M) {
-          var t = N.values().next().value;
-          t != null && N.delete(t);
+      N,
+      M = new Set(),
+      w = 100,
+      A = new Map(),
+      F = new Map();
+    function O(e) {
+      if (!M.has(e)) {
+        if (M.size >= w) {
+          var t = M.values().next().value;
+          t != null && M.delete(t);
         }
-        N.add(e);
+        M.add(e);
       }
     }
-    function O(e) {
-      return N.has(e);
+    function B(e) {
+      return M.has(e);
     }
-    async function B(t) {
+    async function W(t) {
       var n = t.chatId,
         a = t.isNonTerminalCall,
         i = t.msgKey,
@@ -107,9 +112,9 @@ __d(
         l,
       );
       var d = o("WAWebMsgCollection").MsgCollection.get(i);
-      if (d != null) return q(d.viewMode, c);
+      if (d != null) return U(d.viewMode, c);
       try {
-        var m = await W(n, i, u, c, l, s);
+        var m = await q(n, i, u, c, l, s);
         return (
           o(
             "WAWebVoipCallLogOrderingAdmission",
@@ -133,7 +138,7 @@ __d(
         );
       }
     }
-    async function W(e, t, n, r, a, i) {
+    async function q(e, t, n, r, a, i) {
       var l =
         i != null
           ? i.policy
@@ -153,12 +158,12 @@ __d(
           : { viewMode: r }
       );
     }
-    function q(e, t) {
+    function U(e, t) {
       return e === o("WAWebViewMode.flow").ViewModeType.CALL_LOG_OUT_OF_ORDER
         ? o("WAWebViewMode.flow").ViewModeType.CALL_LOG_OUT_OF_ORDER
         : t;
     }
-    async function U(e) {
+    async function V(e) {
       var t = e.callOutcome,
         n = e.chatId,
         a = e.expectedPendingOutcome,
@@ -194,7 +199,7 @@ __d(
                     .ICCE_WRITE_CALL_LOG_QUEUED,
                 ));
               var y = o("WAWebMsgCollection").MsgCollection.get(i),
-                C = he(i),
+                C = Ee(i),
                 b = C
                   ? null
                   : (e = y == null ? void 0 : y.toJSON()) != null
@@ -352,7 +357,7 @@ __d(
         o("WAWebVoipPhaseTracker").endPostCallWork(_);
       }
     }
-    async function V(e) {
+    async function H(e) {
       var t = e.chatId,
         n = e.msgKey,
         r = e.update,
@@ -372,7 +377,7 @@ __d(
               ((e = o("WAWebVoipActivityTracker")).trackUiActivity(
                 e.VoipUiActivity.ICCE_WRITE_CALL_LOG_QUEUED,
               ),
-                await H({ chatId: t, msgKey: n, update: r }),
+                await G({ chatId: t, msgKey: n, update: r }),
                 e.trackUiActivity(
                   e.VoipUiActivity.ICCE_WRITE_CALL_LOG_COMPLETE,
                 ));
@@ -388,12 +393,12 @@ __d(
         o("WAWebVoipPhaseTracker").endPostCallWork(a);
       }
     }
-    async function H(e) {
+    async function G(e) {
       var t,
         n = e.chatId,
         a = e.msgKey,
         i = e.update;
-      if (he(a)) {
+      if (Ee(a)) {
         o("WALogger").LOG(
           _ ||
             (_ = babelHelpers.taggedTemplateLiteralLoose([
@@ -409,7 +414,7 @@ __d(
           (t = l == null ? void 0 : l.toJSON()) != null
             ? t
             : await o("WAWebDBMsgUtils").getMsgByMsgKey(a);
-      if (s == null || !z(l, s)) {
+      if (s == null || !j(l, s)) {
         o("WALogger").LOG(
           f ||
             (f = babelHelpers.taggedTemplateLiteralLoose([
@@ -433,13 +438,13 @@ __d(
       ]),
         r("WAWebVoipCallsTabPanelManager").trigger("onWriteCallLogMessage", l));
     }
-    async function G(e) {
+    async function z(e) {
       return (
         o("WAWebMsgCollection").MsgCollection.get(e) != null ||
         (await o("WAWebDBMsgUtils").getMsgByMsgKey(e)) != null
       );
     }
-    function z(e, t) {
+    function j(e, t) {
       return e != null
         ? e.type === o("WAWebMsgType").MSG_TYPE.CALL_LOG &&
             e.callOutcome ===
@@ -452,7 +457,7 @@ __d(
             t.finalCallOutcome !==
               o("WAWebCallLogMsgData.flow").CallOutcome.Completed;
     }
-    async function j(e, t, n, a, i, l) {
+    async function K(e, t, n, a, i, l) {
       (a === void 0 && (a = !1),
         i === void 0 && (i = !1),
         l === void 0 && (l = !1));
@@ -462,7 +467,7 @@ __d(
         ).takeOrderingHiddenOriginalViewMode(t),
         c = o("WAWebVoipCallLogOrderingAdmission").takeOrderingPolicyContext(t),
         d = null,
-        m = me(t),
+        m = be(t),
         p = o("WAWebVoipPhaseTracker").beginPostCallWork();
       try {
         var _,
@@ -477,16 +482,16 @@ __d(
             o("WAWebVoipActivityTracker").VoipUiActivity.ICCE_WRITE_CALL_LOG,
           ),
           m != null && (await m.waitForPrevious),
-          await ye(_, l))
+          await ke(_, l))
         )
           return null;
         if ((m == null || m.release(), a && !n)) {
-          var v = o(
+          var S = o(
               "WAWebVoipPendingCallLogOutcome",
             ).mergePendingCallLogOutcome(_),
-            S = v.callLogMessage,
-            R = v.pendingOutcome,
-            L =
+            R = S.callLogMessage,
+            L = S.pendingOutcome,
+            E =
               f != null
                 ? f
                 : (
@@ -497,28 +502,29 @@ __d(
                         buildFirstIncomingMsg: function (t) {
                           return o(
                             "WAWebVoipCallLogMessageTarget",
-                          ).withCallLogChatId(S, t);
+                          ).withCallLogChatId(R, t);
                         },
                       },
                     )
                   ).chat;
-          ((s = L.id),
-            (_ = o("WAWebVoipCallLogMessageTarget").withCallLogChatId(S, s)));
-          var E = o("WAWebMsgCollection").MsgCollection.get(_.id);
-          if (!E) {
-            var k = await K(_, c);
+          if (
+            ((s = E.id),
+            (_ = o("WAWebVoipCallLogMessageTarget").withCallLogChatId(R, s)),
+            Q(E, _.id))
+          ) {
+            var k = await ne(_, c);
             u != null || (u = k.originalViewMode);
             var I = await o(
                 "WAWebVoipLiveRootCallLogState",
-              ).withNativeLiveRootViewMode(await re(k.message)),
+              ).withNativeLiveRootViewMode(await de(k.message)),
               T = o("WAWebMsgCollection").MsgCollection.add(
                 babelHelpers.extends({}, I),
               )[0];
             if (T)
               return (
                 o("WAWebVoipPendingCallLogOutcome").clearPendingCallLogOutcome(
-                  S.id,
-                  R,
+                  R.id,
+                  L,
                 ),
                 o("WALogger").LOG(
                   g ||
@@ -526,9 +532,9 @@ __d(
                       "[voip] call log in-mem, async IDB persist scheduled",
                     ])),
                 ),
-                pe({
+                ve({
                   callLogMessage: I,
-                  chat: L,
+                  chat: E,
                   msg: T,
                   orderingHiddenOriginalViewMode: u,
                   orderingWriteContext: c,
@@ -565,7 +571,7 @@ __d(
                   o("WAWebVoipActivityTracker").VoipUiActivity
                     .ICCE_WRITE_CALL_LOG_QUEUED,
                 ));
-              var t = P(_)
+              var t = P(_, f)
                 .then(function (t) {
                   var n = Date.now() - x,
                     r = n - e;
@@ -617,46 +623,60 @@ __d(
             );
           });
         var $ = await D.promise;
-        return (X(d), $);
+        return (oe(d), $);
       } finally {
         (m == null || m.release(),
           o("WAWebVoipPhaseTracker").endPostCallWork(p));
       }
-      async function P(e) {
+      async function P(e, t) {
         n || (await o("WAWebReleaseToEventLoop").releaseToEventLoop());
-        var t = o("WAWebVoipPendingCallLogOutcome").mergePendingCallLogOutcome(
+        var a = o("WAWebVoipPendingCallLogOutcome").mergePendingCallLogOutcome(
             e,
           ),
-          a = await o(
+          s = await o(
             "WAWebVoipBackendCallLogTargetResolver",
-          ).resolveCallLogMessageTarget(t.callLogMessage),
-          s = a.id.remote;
-        if (l && (await G(a.id)))
+          ).resolveCallLogMessageTarget(a.callLogMessage),
+          m = s.id.remote,
+          p = await X(s.id, t);
+        if (l && (await z(s.id)))
           return (
-            await o(
-              "WAWebVoipLiveRootCallLogState",
-            ).reactivateExistingNativeRoot(a),
+            p ||
+              (await o(
+                "WAWebVoipLiveRootCallLogState",
+              ).reactivateExistingNativeRoot(s)),
             o("WALogger").LOG(
               b ||
                 (b = babelHelpers.taggedTemplateLiteralLoose([
                   "[voip] call log create skipped; row exists for ",
                   "",
                 ])),
-              a.id.id,
+              s.id.id,
             ),
             null
           );
-        var m = o("WAWebVoipPendingCallLogOutcome").mergePendingCallLogOutcome(
-            a,
+        if (p)
+          return (
+            o("WALogger").LOG(
+              v ||
+                (v = babelHelpers.taggedTemplateLiteralLoose([
+                  "[voip] call log create skipped; restricted chat for ",
+                  "",
+                ])),
+              s.id.id,
+            ),
+            null
+          );
+        var _ = o("WAWebVoipPendingCallLogOutcome").mergePendingCallLogOutcome(
+            s,
           ),
-          p = m.callLogMessage,
-          _ = m.pendingOutcome;
+          f = _.callLogMessage,
+          g = _.pendingOutcome;
         if (n)
           return (
-            await J({ callLogMessage: p, chatId: s, pendingOutcome: _ }),
+            await ie({ callLogMessage: f, chatId: m, pendingOutcome: g }),
             o("WAWebVoipPendingCallLogOutcome").clearPendingCallLogOutcome(
               e.id,
-              t.pendingOutcome,
+              a.pendingOutcome,
             ),
             r("WAWebVoipCallsTabPanelManager").trigger(
               "onWriteCallLogMessage",
@@ -664,49 +684,112 @@ __d(
             ),
             null
           );
-        var f = await te({
-            callLogMessage: p,
-            chatId: s,
-            pendingOutcome: _,
+        var h = await ue({
+            callLogMessage: f,
+            chatId: m,
+            pendingOutcome: g,
             skipIdbPersistForUpdate: i,
             orderingWriteContext: c,
           }),
-          g = f.msg,
-          h = f.originalViewMode,
-          y = f.surface;
+          y = h.msg,
+          C = h.originalViewMode,
+          S = h.surface;
         if (
-          (u != null || (u = h),
-          (d = Q(g, y, u)),
-          g != null &&
+          (u != null || (u = C),
+          (d = re(y, S, u)),
+          y != null &&
             o("WAWebVoipPendingCallLogOutcome").clearPendingCallLogOutcome(
               e.id,
-              t.pendingOutcome,
+              a.pendingOutcome,
             ),
-          y === "promoted" || (y === "created" && !i))
+          S === "promoted" || (S === "created" && !i))
         ) {
-          var C, v;
+          var R, L;
           await o(
             "WAWebVoipActionSurfaceCallLogChat",
           ).maybeSurfaceCallLogChatInChatList(
-            (C = g == null ? void 0 : g.id.remote) != null ? C : s,
-            (v = g == null ? void 0 : g.toJSON()) != null ? v : p,
+            (R = y == null ? void 0 : y.id.remote) != null ? R : m,
+            (L = y == null ? void 0 : y.toJSON()) != null ? L : f,
           );
         }
         return (
           r("WAWebVoipCallsTabPanelManager").trigger(
             "onWriteCallLogMessage",
-            g,
+            y,
           ),
-          g
+          y
         );
       }
     }
-    async function K(e, t) {
+    function Q(e, t) {
+      return o("WAWebMsgCollection").MsgCollection.get(t) == null && !Z(e, t);
+    }
+    async function X(e, t) {
+      return (await J(e, t)) && !(await Y(e));
+    }
+    async function Y(e) {
+      var t,
+        n =
+          (t = o("WAWebMsgCollection").MsgCollection.get(e)) != null
+            ? t
+            : await o("WAWebDBMsgUtils").getMsgByMsgKey(e);
+      return (
+        n != null &&
+        o("WAWebViewModeUtils").isViewModeVisibleInSurface(
+          o("WAWebViewMode.flow").ViewModeSurface.CHAT,
+          n.viewMode,
+        )
+      );
+    }
+    async function J(e, t) {
+      var n =
+        (t == null ? void 0 : t.id.equals(e.remote)) === !0
+          ? t
+          : await o("WAWebChatGetExistingBridge").getExisting(e.remote);
+      return n != null && Z(n, e);
+    }
+    function Z(e, t) {
+      return (
+        o("WAWebLimitSharingGatingUtils").isChatAcp2Restricted(e) && !ee(t)
+      );
+    }
+    function ee(e) {
+      var t = r("WAWebCallCollection").activeCall,
+        n = r("WAWebCallCollection").lastEndedCall;
+      return [t, n].some(function (t) {
+        var n;
+        return (
+          t != null &&
+          (t.id === e.id ||
+            ((n = o("WAWebVoipTransferredCallRegistry").getTransferredCallRoot(
+              t.id,
+            )) == null
+              ? void 0
+              : n.rootCallId) === e.id) &&
+          (t.msg != null ? t.msg.id.equals(e) : te(t, e.remote))
+        );
+      });
+    }
+    function te(e, t) {
+      var n,
+        r,
+        a = (n = e.groupJid) != null ? n : e.peerJid;
+      return (
+        a != null &&
+        (a.equals(t) ||
+          ((r = o("WAWebChatCollection").ChatCollection.getLatestChatForWid(
+            a,
+          )) == null
+            ? void 0
+            : r.id.equals(t)) === !0)
+      );
+    }
+    async function ne(e, t) {
       return t == null
         ? { message: e }
         : t.policy.recheckStoredCallLogOrdering(e, t);
     }
-    function Q(e, t, n) {
+    function re(e, t, n) {
       return e == null || n == null || t !== "created"
         ? null
         : e.viewMode ===
@@ -722,37 +805,37 @@ __d(
           ? { msg: e, originalViewMode: n }
           : null;
     }
-    function X(e) {
+    function oe(e) {
       e != null &&
         o(
           "WAWebVoipUnresolvedPlaceholderLoadable",
         ).scheduleOrderingHiddenCallLogAlertLoadable(e);
     }
-    async function Y(e, t) {
-      var n = me(e);
+    async function ae(e, t) {
+      var n = be(e);
       try {
         return (await (n == null ? void 0 : n.waitForPrevious), await t());
       } finally {
         n == null || n.release();
       }
     }
-    async function J(e) {
+    async function ie(e) {
       var t = e.callLogMessage,
         n = e.chatId,
         r = e.pendingOutcome;
-      (await Z(n, t, !1).stored,
+      (await le(n, t, !1).stored,
         o("WAWebVoipPendingCallLogOutcome").clearPendingCallLogOutcome(t.id, r),
-        await ee(n, t));
+        await se(n, t));
     }
-    function Z(e, t, n) {
+    function le(e, t, n) {
       var a = o("WAWebCmd").Cmd.isMainStreamReadyMd
           ? o("WAWebUpdateMessageUIAction")
               .updateUI({ chatId: e, msg: t })
               .catch(function (e) {
                 o("WALogger")
                   .ERROR(
-                    v ||
-                      (v = babelHelpers.taggedTemplateLiteralLoose([
+                    S ||
+                      (S = babelHelpers.taggedTemplateLiteralLoose([
                         "[voip] call log UI insert failed for callId=",
                         "",
                       ])),
@@ -767,7 +850,7 @@ __d(
           .addMessages([{ msg: t }], n);
       return { shown: a, stored: i };
     }
-    async function ee(e, t) {
+    async function se(e, t) {
       var n = o("WAWebVoipPendingCallLogOutcome").mergePendingCallLogOutcome(t),
         a = n.callLogMessage,
         i = n.pendingOutcome;
@@ -780,7 +863,7 @@ __d(
           return;
         }
         try {
-          await U({
+          await V({
             callOutcome: i.callOutcome,
             chatId: e,
             expectedPendingOutcome: i,
@@ -789,8 +872,8 @@ __d(
         } catch (e) {
           o("WALogger")
             .ERROR(
-              S ||
-                (S = babelHelpers.taggedTemplateLiteralLoose([
+              R ||
+                (R = babelHelpers.taggedTemplateLiteralLoose([
                   "[voip] deferred call log outcome replay failed for callId=",
                   "",
                 ])),
@@ -801,20 +884,20 @@ __d(
         }
       }
     }
-    async function te(e) {
+    async function ue(e) {
       var t = e.callLogMessage,
         n = e.chatId,
         r = e.orderingWriteContext,
         a = e.pendingOutcome,
         i = e.skipIdbPersistForUpdate,
-        l = await K(t, r),
+        l = await ne(t, r),
         s = l.message,
         u = o("WAWebMsgCollection").MsgCollection.get(s.id);
       if (u == null) {
         var c = await o("WAWebVoipAddCallLogMsgToChat").addVoipCallLogMsgToChat(
           n,
           await o("WAWebVoipLiveRootCallLogState").withNativeLiveRootViewMode(
-            await re(l.message),
+            await de(l.message),
           ),
         );
         return (
@@ -823,7 +906,7 @@ __d(
               s.id,
               a,
             ),
-            ne(c.id)),
+            ce(c.id)),
           {
             msg: c,
             surface: c != null ? "created" : "none",
@@ -837,17 +920,17 @@ __d(
           u.viewMode ===
             o("WAWebViewMode.flow").ViewModeType
               .CALL_LOG_OFFLINE_RESUME_PROMOTED,
-        m = de(d, u.viewMode, s.viewMode),
-        p = ue(u.viewMode, s.viewMode),
+        m = Ce(d, u.viewMode, s.viewMode),
+        p = he(u.viewMode, s.viewMode),
         _ = await o("WAWebVoipLiveRootCallLogState").withNativeLiveRootViewMode(
-          oe(d, u, s),
+          me(d, u, s),
         );
-      ce(d, u.viewMode, _.viewMode);
-      var f = Ce(
+      ye(d, u.viewMode, _.viewMode);
+      var f = Ie(
         u.t,
         o("WAWebVoipLiveRootCallLogState").preserveCallParticipants(
           u.callParticipants,
-          ve(u.screenedElsewhere, be(u.callOutcome, _)),
+          De(u.screenedElsewhere, Te(u.callOutcome, _)),
         ),
       );
       return (
@@ -871,7 +954,7 @@ __d(
         { msg: u, surface: m ? "promoted" : "none" }
       );
     }
-    async function ne(e) {
+    async function ce(e) {
       var t;
       if (
         ((t = o("WAWebMsgCollection").MsgCollection.get(e)) == null
@@ -882,8 +965,8 @@ __d(
           (await o("WAWebDBMsgUtils").getMsgByMsgKey(e)) == null &&
             o("WALogger")
               .WARN(
-                R ||
-                  (R = babelHelpers.taggedTemplateLiteralLoose([
+                L ||
+                  (L = babelHelpers.taggedTemplateLiteralLoose([
                     "[voip] call log not stored for ",
                     "",
                   ])),
@@ -893,8 +976,8 @@ __d(
         } catch (t) {
           o("WALogger")
             .WARN(
-              L ||
-                (L = babelHelpers.taggedTemplateLiteralLoose([
+              E ||
+                (E = babelHelpers.taggedTemplateLiteralLoose([
                   "[voip] call log row not read for ",
                   "",
                 ])),
@@ -903,7 +986,7 @@ __d(
             .catching(r("getErrorSafe")(t));
         }
     }
-    async function re(e) {
+    async function de(e) {
       if (
         e.id.remote.isGroup() ||
         e.viewMode ===
@@ -914,45 +997,45 @@ __d(
       return t == null ||
         t.viewMode !==
           o("WAWebViewMode.flow").ViewModeType.CALL_LOG_OUT_OF_ORDER ||
-        ie(null, t, e)
+        _e(null, t, e)
         ? e
         : babelHelpers.extends({}, e, {
             viewMode:
               o("WAWebViewMode.flow").ViewModeType.CALL_LOG_OUT_OF_ORDER,
           });
     }
-    function oe(e, t, n) {
-      if (ae(t, n))
+    function me(e, t, n) {
+      if (pe(t, n))
         return babelHelpers.extends({}, n, {
           viewMode: o("WAWebViewMode.flow").ViewModeType.CALL_LOG_OUT_OF_ORDER,
         });
-      var r = le(e, t.viewMode, n.viewMode);
+      var r = fe(e, t.viewMode, n.viewMode);
       return r === n.viewMode
         ? n
         : babelHelpers.extends({}, n, { viewMode: r });
     }
-    function ae(e, t) {
+    function pe(e, t) {
       return (
         e.viewMode ===
           o("WAWebViewMode.flow").ViewModeType.CALL_LOG_OUT_OF_ORDER &&
-        !ie(e, t, t)
+        !_e(e, t, t)
       );
     }
-    function ie(e, t, n) {
+    function _e(e, t, n) {
       return (
         n.callOutcome === o("WAWebCallLogMsgData.flow").CallOutcome.Ongoing &&
         o("WAWebViewModeUtils").isViewModeVisibleInSurface(
           o("WAWebViewMode.flow").ViewModeSurface.CHAT,
           n.viewMode,
         ) &&
-        z(e, t)
+        j(e, t)
       );
     }
-    function le(e, t, n) {
+    function fe(e, t, n) {
       return e && n === o("WAWebViewMode.flow").ViewModeType.VISIBLE
         ? o("WAWebViewMode.flow").ViewModeType.CALL_LOG_OFFLINE_RESUME_PROMOTED
         : t != null &&
-            se(t) &&
+            ge(t) &&
             !o("WAWebViewModeUtils").isViewModeVisibleInSurface(
               o("WAWebViewMode.flow").ViewModeSurface.CHAT,
               n,
@@ -960,7 +1043,7 @@ __d(
           ? t
           : n;
     }
-    function se(e) {
+    function ge(e) {
       return (
         e ===
           o("WAWebViewMode.flow").ViewModeType
@@ -971,7 +1054,7 @@ __d(
           ).isOfflineCallLogOrderingEnabled())
       );
     }
-    function ue(e, t) {
+    function he(e, t) {
       return (
         e ===
           o("WAWebViewMode.flow").ViewModeType
@@ -979,7 +1062,7 @@ __d(
         t === o("WAWebViewMode.flow").ViewModeType.VISIBLE
       );
     }
-    function ce(e, t, n) {
+    function ye(e, t, n) {
       e &&
         n !== o("WAWebViewMode.flow").ViewModeType.CALL_LOG_OFFLINE_RESUME &&
         !o("WAWebViewModeUtils").isViewModeVisibleInSurface(
@@ -988,8 +1071,8 @@ __d(
         ) &&
         o("WALogger")
           .WARN(
-            E ||
-              (E = babelHelpers.taggedTemplateLiteralLoose([
+            k ||
+              (k = babelHelpers.taggedTemplateLiteralLoose([
                 "[writeVoipCallLogMessageImpl] placeholder ",
                 " -> non-VISIBLE ",
                 "",
@@ -1000,7 +1083,7 @@ __d(
           .tags("non-sad")
           .sendLogs("voip-callog-promote-non-visible");
     }
-    function de(e, t, n) {
+    function Ce(e, t, n) {
       return (
         n === o("WAWebViewMode.flow").ViewModeType.VISIBLE &&
         (e ||
@@ -1009,7 +1092,7 @@ __d(
               .CALL_LOG_OFFLINE_RESUME_UNCOUNTED)
       );
     }
-    function me(e) {
+    function be(e) {
       var t, n;
       if (
         !o(
@@ -1019,12 +1102,12 @@ __d(
         return null;
       var r = (t = e.id) == null ? void 0 : t.id;
       if (r == null) return null;
-      var a = (n = w.get(r)) != null ? n : Promise.resolve(),
+      var a = (n = A.get(r)) != null ? n : Promise.resolve(),
         i = new (o("WAResolvable").Resolvable)(),
         l = a.then(function () {
           return i.promise;
         });
-      w.set(r, l);
+      A.set(r, l);
       var s = !1;
       return {
         waitForPrevious: a,
@@ -1033,12 +1116,12 @@ __d(
             ((s = !0),
             i.resolve(),
             l.then(function () {
-              w.get(r) === l && w.delete(r);
+              A.get(r) === l && A.delete(r);
             }));
         },
       };
     }
-    async function pe(e) {
+    async function ve(e) {
       var t = e.callLogMessage,
         n = e.chat,
         a = e.msg,
@@ -1048,7 +1131,7 @@ __d(
         u = n.id,
         c = Date.now(),
         d = null,
-        m = fe(a);
+        m = Re(a);
       o("WAWebMessageQueue")
         .onMessageQueue({
           chatWid: u,
@@ -1058,8 +1141,8 @@ __d(
           action: m.run(async function () {
             var e = Date.now() - c;
             (o("WALogger").LOG(
-              k ||
-                (k = babelHelpers.taggedTemplateLiteralLoose([
+              I ||
+                (I = babelHelpers.taggedTemplateLiteralLoose([
                   "[voip-order] eager-q ",
                   " ms=",
                   " end=",
@@ -1077,11 +1160,11 @@ __d(
             var i = t;
             try {
               var m,
-                p = await K(t, l);
+                p = await ne(t, l);
               (s != null || (s = p.originalViewMode),
                 (i = await o(
                   "WAWebVoipLiveRootCallLogState",
-                ).withNativeLiveRootViewMode(await re(p.message))),
+                ).withNativeLiveRootViewMode(await de(p.message))),
                 (i = await o(
                   "WAWebVoipEnsureCallLogChatRow",
                 ).ensureCallLogChatRow(n, i)),
@@ -1097,15 +1180,15 @@ __d(
                     handleSingleMsgOrigin: "voipNotification",
                   },
                 ),
-                ne(a.id),
+                ce(a.id),
                 await o(
                   "WAWebVoipLiveRootCallLogState",
                 ).recoverSwitchEntryStateFromRow(a),
                 n.msgs.add(a),
-                (d = Q(a, "created", s)),
+                (d = re(a, "created", s)),
                 o("WALogger").LOG(
-                  I ||
-                    (I = babelHelpers.taggedTemplateLiteralLoose([
+                  T ||
+                    (T = babelHelpers.taggedTemplateLiteralLoose([
                       "[voip-order] phase=eager-handled ",
                       " modelT=",
                       " modelView=",
@@ -1120,8 +1203,8 @@ __d(
             } catch (e) {
               (o("WALogger")
                 .ERROR(
-                  T ||
-                    (T = babelHelpers.taggedTemplateLiteralLoose([
+                  D ||
+                    (D = babelHelpers.taggedTemplateLiteralLoose([
                       "[voip-order] eager-fail ",
                       "",
                     ])),
@@ -1150,28 +1233,28 @@ __d(
                 "onWriteCallLogMessage",
                 a,
               ),
-              X(d));
+              oe(d));
           }),
         })
         .catch(m.handleQueueError);
     }
-    function _e(e) {
-      var t = A.get(e.id);
+    function Se(e) {
+      var t = F.get(e.id);
       return t == null
         ? Promise.resolve()
         : t.then(function () {
-            return _e(e);
+            return Se(e);
           });
     }
-    function fe(e) {
+    function Re(e) {
       var t = e.id.id,
         n = new (o("WAResolvable").Resolvable)(),
         r = "queued",
-        a = Promise.all([A.get(t), n.promise]);
+        a = Promise.all([F.get(t), n.promise]);
       return (
-        A.set(t, a),
+        F.set(t, a),
         a.then(function () {
-          A.get(t) === a && A.delete(t);
+          F.get(t) === a && F.delete(t);
         }),
         {
           run: function (t) {
@@ -1197,12 +1280,12 @@ __d(
                 .then(function () {
                   return n.resolve();
                 })),
-              ge(a));
+              Le(a));
           },
         }
       );
     }
-    function ge(e) {
+    function Le(e) {
       try {
         o("WAWebMessageQueueTimeout").handleMessageQueueTimeout(
           e,
@@ -1211,8 +1294,8 @@ __d(
       } catch (e) {
         o("WALogger")
           .ERROR(
-            D ||
-              (D = babelHelpers.taggedTemplateLiteralLoose([
+            x ||
+              (x = babelHelpers.taggedTemplateLiteralLoose([
                 "[voip] call log IDB persist not queued",
               ])),
           )
@@ -1221,7 +1304,7 @@ __d(
           .sendLogs("voip: persistCallLogAsync");
       }
     }
-    function he(e) {
+    function Ee(e) {
       return (
         o(
           "WAWebVoipCallLogPlaceholderTracker",
@@ -1229,7 +1312,7 @@ __d(
         o("WAWebVoipCallLogPlaceholderTracker").isPlaceholderPending(e.id)
       );
     }
-    async function ye(e, t) {
+    async function ke(e, t) {
       var n;
       if (
         !o(
@@ -1246,8 +1329,8 @@ __d(
       if (t)
         return (
           o("WALogger").LOG(
-            x ||
-              (x = babelHelpers.taggedTemplateLiteralLoose([
+            $ ||
+              ($ = babelHelpers.taggedTemplateLiteralLoose([
                 "[voip] call log create skipped; placeholder pending for callId=",
                 "",
               ])),
@@ -1281,7 +1364,7 @@ __d(
         }
         var _ = o("WAWebVoipLiveRootCallLogState").preserveCallParticipants(
             c,
-            ve(u, be(s, l)),
+            De(u, Te(s, l)),
           ),
           f = o("WAWebVoipPendingCallLogOutcome").mergePendingCallLogOutcome(_),
           g = f.callLogMessage,
@@ -1301,8 +1384,8 @@ __d(
             i.pendingOutcome,
           ),
           o("WALogger").LOG(
-            $ ||
-              ($ = babelHelpers.taggedTemplateLiteralLoose([
+            P ||
+              (P = babelHelpers.taggedTemplateLiteralLoose([
                 "[voip] orphaned for placeholder callId=",
                 "",
               ])),
@@ -1311,8 +1394,8 @@ __d(
       } catch (e) {
         o("WALogger")
           .ERROR(
-            P ||
-              (P = babelHelpers.taggedTemplateLiteralLoose([
+            N ||
+              (N = babelHelpers.taggedTemplateLiteralLoose([
                 "[voip] storeMessageOrphans failed for callId=",
                 "",
               ])),
@@ -1323,10 +1406,10 @@ __d(
       }
       return !0;
     }
-    function Ce(e, t) {
+    function Ie(e, t) {
       return e != null && t.t !== e ? babelHelpers.extends({}, t, { t: e }) : t;
     }
-    function be(e, t) {
+    function Te(e, t) {
       return e ===
         o("WAWebCallLogMsgData.flow").CallOutcome.AcceptedElsewhere &&
         t.kind === "callLog" &&
@@ -1337,21 +1420,23 @@ __d(
           })
         : t;
     }
-    function ve(e, t) {
+    function De(e, t) {
       return e === !1 && t.kind === "callLog" && t.screenedElsewhere === !0
         ? babelHelpers.extends({}, t, { screenedElsewhere: !1 })
         : t;
     }
-    ((l.markCallIdProcessed = F),
-      (l.isCallIdAlreadyProcessed = O),
-      (l.getOutOfOrderSafeCallLogViewMode = B),
-      (l.updateVoipCallLogOutcomeImpl = U),
-      (l.updateOngoingVoipCallLogImpl = V),
-      (l.writeVoipCallLogMessageImpl = j),
-      (l.withCallLogOrphanWriteTurn = Y),
-      (l.cacheCallLogMessage = Z),
-      (l.replayDeferredCallLogOutcome = ee),
-      (l.waitForEagerCallLogPersist = _e));
+    ((l.markCallIdProcessed = O),
+      (l.isCallIdAlreadyProcessed = B),
+      (l.getOutOfOrderSafeCallLogViewMode = W),
+      (l.updateVoipCallLogOutcomeImpl = V),
+      (l.updateOngoingVoipCallLogImpl = H),
+      (l.writeVoipCallLogMessageImpl = K),
+      (l.isNewCallLogKeptOutOfRestrictedChat = X),
+      (l.isCallLogKeptOutOfRestrictedChat = J),
+      (l.withCallLogOrphanWriteTurn = ae),
+      (l.cacheCallLogMessage = le),
+      (l.replayDeferredCallLogOutcome = se),
+      (l.waitForEagerCallLogPersist = Se));
   },
   98,
 );

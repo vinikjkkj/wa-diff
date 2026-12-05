@@ -18,26 +18,18 @@ __d(
     }
     function u(e) {
       return e === "instagram"
-        ? s._(
-            /*BTDS*/ 'This is a browser feature intended for developers. If someone told you to copy-paste something here to enable an Instagram feature or "hack" someone\'s account, it is a scam and will give them access to your Instagram account.',
-          )
+        ? s._(/*BTDS*/ "")
         : e === "threads"
-          ? s._(
-              /*BTDS*/ 'This is a browser feature intended for developers. If someone told you to copy-paste something here to enable a Threads feature or "hack" someone\'s account, it is a scam and will give them access to your Threads account.',
-            )
-          : s._(
-              /*BTDS*/ "This is a browser feature intended for developers. If someone told you to copy-paste something here to enable a Facebook feature or \"hack\" someone's account, it's a scam and will give them access to your Facebook account.",
-            );
+          ? s._(/*BTDS*/ "")
+          : s._(/*BTDS*/ "");
     }
     function c(t) {
       if (top === window) {
         var n = e();
         if (n != null) {
-          var r = s._(/*BTDS*/ "Stop!"),
+          var r = s._(/*BTDS*/ ""),
             o = u(n),
-            a = s._(
-              /*BTDS*/ "See https:\/\/www.facebook.com\/selfxss for more information.",
-            ),
+            a = s._(/*BTDS*/ ""),
             i = "font-family:helvetica; font-size:20px; ";
           [
             [

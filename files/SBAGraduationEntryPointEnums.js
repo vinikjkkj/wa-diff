@@ -88,6 +88,7 @@ __d(
         FTA_POST_PUBLISH_SUGGESTION: "fta_post_publish_suggestion",
         GRADUATION_READINESS_HIPA_SCORE: "graduation_readiness_hipa_score",
         GUIDANCE_CARD_WITH_OBJECTIVE: "guidance_card_with_objective",
+        INVITE_TO_GROW_FOLLOWERS_UPSELL: "invite_to_grow_followers_upsell",
         LWI_AB_TEST: "lwi_ab_test",
         LWI_AUTOMATED_ADS_CREATION: "lwi_automated_ads_creation",
         LWI_BIR_SUGGESTED_POSTS: "lwi_bir_suggested_posts",

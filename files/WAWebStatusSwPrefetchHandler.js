@@ -1,6 +1,12 @@
 __d(
   "WAWebStatusSwPrefetchHandler",
-  ["WAWebSWBusActions", "WAWebSwFeature", "WAWebSwVideoStreamer", "err"],
+  [
+    "WATimeUtils",
+    "WAWebSWBusActions",
+    "WAWebSwFeature",
+    "WAWebSwVideoStreamer",
+    "err",
+  ],
   function (t, n, r, o, a, i, l) {
     var e = (function (e) {
       function t() {
@@ -40,14 +46,17 @@ __d(
           (t.$StatusSwPrefetchHandler$p_2 = async function (e, n) {
             var r = new AbortController();
             t.$StatusSwPrefetchHandler$p_1.set(r, e);
+            var a = self.setTimeout(function () {
+              return r.abort();
+            }, o("WATimeUtils").MINUTE_MILLISECONDS);
             try {
-              var o = await self.fetch(n, { signal: r.signal });
-              return (await o.arrayBuffer(), o.status < 400);
+              var i = await self.fetch(n, { signal: r.signal });
+              return (await i.arrayBuffer(), i.status < 400);
             } catch (e) {
               if (!r.signal.aborted) throw e;
               return !1;
             } finally {
-              t.$StatusSwPrefetchHandler$p_1.delete(r);
+              (self.clearTimeout(a), t.$StatusSwPrefetchHandler$p_1.delete(r));
             }
           }),
           babelHelpers.assertThisInitialized(t) ||

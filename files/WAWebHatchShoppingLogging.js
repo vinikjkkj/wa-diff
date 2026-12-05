@@ -82,7 +82,10 @@ __d(
       );
     }
     function k(e) {
-      (b({ presentationId: e.presentationId, threadId: e.threadId }),
+      (b({
+        presentationId: e.presentationId,
+        museConversationId: e.museConversationId,
+      }),
         o("WAWebHatchLogging").logHatchShoppingJourney(
           o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.SHOPPING_BUY_TAP,
           O(e),
@@ -175,9 +178,15 @@ __d(
       );
     }
     function M(e, t, n, r) {
+      var a;
       return n != null
         ? o("WAWebHatchShoppingData").getShoppingVariantUrl(n, r)
-        : t == null && e.productType === "browser" && e.connector == null
+        : t == null &&
+            ["catalog", "browser"].includes(
+              (a = e.productType) != null ? a : "",
+            ) &&
+            e.provider == null &&
+            e.connector == null
           ? e.product.productUrl
           : null;
     }
@@ -195,21 +204,21 @@ __d(
     }
     function A(e) {
       var t,
-        n = e.openedFrom,
-        r = e.position,
-        o = e.presentationId,
-        a = e.seed,
-        i = e.threadId,
+        n = e.museConversationId,
+        r = e.openedFrom,
+        o = e.position,
+        a = e.presentationId,
+        i = e.seed,
         l = e.widgetId;
       return {
-        openedFrom: n,
-        position: r != null ? r : a.index + 1,
+        openedFrom: r,
+        position: o != null ? o : i.index + 1,
         presentationId:
-          o != null
-            ? o
-            : C(a.index + ":" + ((t = a.productId) != null ? t : ""), l),
-        productType: x(a.productType),
-        threadId: i,
+          a != null
+            ? a
+            : C(i.index + ":" + ((t = i.productId) != null ? t : ""), l),
+        productType: x(i.productType),
+        museConversationId: n,
       };
     }
     function F(e, t, n, r, o, a, i, l, s, m, p) {

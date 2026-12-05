@@ -425,7 +425,6 @@ __d(
     w.doc =
       "Hold an add-peer payload a phone sealed and the pairing ADV secret, both base64, as pair-success does. Holds nothing while onboarding is off. The next reconnect stores them, and the registration job joins this browser once it has its canonical user. Returns whether the payload was kept. Example: Debug.labyrinthInjectCapturedPayload(sealedB64, advSecretB64)";
     async function A() {
-      r("vulture")("skjTRT6PJ5A8MWE1XK9-21LQhxg=");
       var e = await o("WAWebLabyrinthDebugDeviceStateStore").loadOwnedState(
           o("WAWebLabyrinthDebugLoadForStatus").loadForStatus,
         ),
@@ -463,7 +462,6 @@ __d(
       "Return non-secret status for the persisted Labyrinth debug device."),
       (F.paramsToExecute = []));
     async function O() {
-      r("vulture")("963nt2hkFg-yeDiQBmfLI9Ji8XE=");
       var e = await o(
         "WAWebLabyrinthDebugCreateBackupController",
       ).createLabyrinthDebugBackup();

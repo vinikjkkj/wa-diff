@@ -5,25 +5,7 @@ __d(
     var e = new Map(),
       s = new Map();
     function u(e) {
-      throw (
-        r("vulture")("gNeny0t3IDw9RpTJcKvxkt-lGKo="),
-        r("err")("This file can only be called on DEV builds")
-      );
-      return (
-        Object.entries(e).forEach(function (t) {
-          var n = t[0],
-            r = t[1];
-          r != null &&
-            (n === "$$unknownFieldCount"
-              ? delete e[n]
-              : r.constructor === Object
-                ? (e[n] = u(r))
-                : r.constructor.name === "Uint8Array"
-                  ? (e[n] = "Uint8Array(" + r.length + ")")
-                  : (e[n] = r));
-        }),
-        e
-      );
+      throw r("err")("This file can only be called on DEV builds");
     }
     function c(t, n) {
       var o;

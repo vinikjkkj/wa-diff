@@ -310,11 +310,12 @@ __d(
         (n === void 0 && (n = 0),
         r === void 0 && (r = 0),
         a === void 0 && (a = null),
-        !(await o("WAWebVoipOutgoingCallConsent").hasOutgoingCallConsent(
-          i.entryTrust,
-          e,
-          t,
-        )))
+        o("WAWebShouldShowCallButtons").refusesRestrictedPeerCall(e, "call") ||
+          !(await o("WAWebVoipOutgoingCallConsent").hasOutgoingCallConsent(
+            i.entryTrust,
+            e,
+            t,
+          )))
       )
         return (o("WAWebVoipCallIdProvider").resetPendingCallId(), !1);
       var u = o(
@@ -1029,7 +1030,17 @@ __d(
     }
     async function Re(e, t, n, r) {
       var a, i;
-      (n === void 0 && (n = 0), r === void 0 && (r = 0));
+      if (
+        (n === void 0 && (n = 0),
+        r === void 0 && (r = 0),
+        o("WAWebShouldShowCallButtons").refusesRestrictedChatCall(
+          e,
+          "group call",
+        ))
+      ) {
+        o("WAWebVoipCallIdProvider").resetPendingCallId();
+        return;
+      }
       var l = Z(t, !0);
       if (
         await o("WAWebVoipCallBlockedModals").showCallBlockedModalIfNeeded()
@@ -1228,8 +1239,17 @@ __d(
           a,
           "voipNotification",
         ),
-        l = i.chat,
-        u = (n = r.isVideoCall) != null ? n : !1;
+        l = i.chat;
+      if (
+        o("WAWebShouldShowCallButtons").refusesRestrictedChatCall(
+          l,
+          "group call join",
+        )
+      ) {
+        o("WAWebVoipActivityTracker").clearAllActivityTracking();
+        return;
+      }
+      var u = (n = r.isVideoCall) != null ? n : !1;
       await Te({
         callId: e,
         chat: l,
@@ -1251,6 +1271,10 @@ __d(
         p = e.lobbyEntryPoint,
         _ = p === void 0 ? 0 : p;
       if (
+        !o("WAWebShouldShowCallButtons").refusesRestrictedChatCall(
+          i,
+          "group call join",
+        ) &&
         (o("WAWebVoipCallAudioUnlock").prepareCallAudioElement(), !(await De()))
       ) {
         (o("WAWebVoipActivityTracker").startActivityTracking(),

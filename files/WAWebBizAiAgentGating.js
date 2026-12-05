@@ -38,22 +38,29 @@ __d(
     function d() {
       return (
         o("WAWebABProps").getABPropConfigValue(
-          "biz_ai_suggested_reply_coaching_enabled",
+          "wabai_handoff_to_suggestions_mode",
         ) === !0
       );
     }
     function m() {
+      return (
+        o("WAWebABProps").getABPropConfigValue(
+          "biz_ai_suggested_reply_coaching_enabled",
+        ) === !0
+      );
+    }
+    function p() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "biz_ai_agent_chat_media_upload_count_limit",
       );
       return e > 0 ? e : null;
     }
-    function p() {
+    function _() {
       return o("WAWebABProps").getABPropConfigValue(
         "maiba_meta_ai_fab_nullstate_is_deprecated",
       );
     }
-    function _() {
+    function f() {
       return (
         o(
           "WAWebBizAiWebDataDownloadsGateModel",
@@ -61,106 +68,106 @@ __d(
         o("WAWebABProps").getABPropConfigValue("biz_ai_enable_download")
       );
     }
-    function f() {
+    function g() {
       return r("justknobx")._("5395");
     }
-    function g() {
+    function h() {
       return r("justknobx")._("2083");
     }
-    function h() {
+    function y() {
       return o("WAWebABProps").getABPropConfigValue("biz_ai_auto_save_enabled");
     }
-    function y() {
+    function C() {
       return o(
         "WAWebBizAiWebEditingCoachingGateModel",
       ).isBizAiWebEditingCoachingGateEnabled();
     }
-    function C() {
+    function b() {
       return r("justknobx")._("3531");
     }
-    function b() {
-      return !C() && v();
-    }
     function v() {
+      return !b() && S();
+    }
+    function S() {
       return o(
         "WAWebBizAiSettingsSyncDeviceCapabilityCommon",
       ).getPrimarySupportsBizAiSettingsSync();
     }
-    function S() {
+    function R() {
       return o("WAWebABProps").getABPropConfigValue(
         "biz_ai_priority_list_item_expire_days",
       );
     }
-    var R = 0,
-      L = 1,
-      E = 2;
-    function k() {
+    var L = 0,
+      E = 1,
+      k = 2;
+    function I() {
       return o("WAWebABProps").getABPropConfigValue(
         "biz_ai_agent_3p_store_links_enabled",
       );
     }
-    function I() {
-      return k() !== R;
-    }
     function T() {
+      return I() !== L;
+    }
+    function D() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "ai_maiba_wass_migration_sending",
         ) === !0
       );
     }
-    function D() {
+    function x() {
       return (
         o("WAWebABProps").getABPropConfigValue("biz_ai_web_gdrive_enabled") ===
         !0
       );
     }
-    function x() {
+    function $() {
       return r("justknobx")._("6984");
     }
-    function $() {
+    function P() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "biz_ai_web_integration_hub_enabled",
         ) === !0
       );
     }
-    function P() {
+    function N() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "biz_ai_web_appointments_enabled",
         ) === !0
       );
     }
-    function N() {
+    function M() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "biz_ai_web_checkout_enabled",
         ) === !0
       );
     }
-    function M() {
+    function w() {
       return (
-        N() &&
+        M() &&
         o("WAWebABProps").getABPropConfigValue(
           "biz_ai_web_checkout_partners_enabled",
         ) === !0
       );
     }
-    function w() {
+    function A() {
       return r("justknobx")._("8689");
     }
-    function A() {
+    function F() {
       return r("justknobx")._("8796");
     }
-    function F() {
+    function O() {
       return (
         o(
           "WAWebBizAiWebOnboardingDeviceCapabilityCommon",
-        ).getPrimarySupportsBizAiWebOnboarding() && O()
+        ).getPrimarySupportsBizAiWebOnboarding() && B()
       );
     }
-    function O() {
+    function B() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "biz_ai_web_onboarding_notification_dispatch_enabled",
@@ -171,34 +178,35 @@ __d(
       (l.isCompanionThreadSyncFixEnabled = s),
       (l.isCompanionThreadSyncAssignmentEnabled = u),
       (l.isSmartComposerFailureCacheEnabled = c),
-      (l.isSmartComposerCoachingEnabled = d),
-      (l.getBizAiHubMediaUploadCountLimit = m),
-      (l.isBizAIHubChatNavItemEnabled = p),
-      (l.isBizAIDownloadEnabled = _),
-      (l.isBizAiWebAgentChatDisabled = f),
-      (l.isBizAIQEClientEnabled = g),
-      (l.isAiAgentAutoSaveEnabled = h),
-      (l.isAiAgentMessageEditingEnabled = y),
-      (l.isSmartComposerAiListsEmergencyDisabled = C),
-      (l.isAiListsWebUIEnabled = b),
-      (l.isHandoffRemovalTimingSyncEnabled = v),
-      (l.getHandoffListExpireDays = S),
-      (l.MULTI_WEBSITE_DISABLED = R),
-      (l.MULTI_WEBSITE_BRAZIL = L),
-      (l.MULTI_WEBSITE_LATAM = E),
-      (l.getMultiWebsiteMode = k),
-      (l.isMultiWebsiteEnabled = I),
-      (l.isMaibaWASSSendingEnabled = T),
-      (l.isGoogleDriveEnabled = D),
-      (l.isGoogleDriveReconnectDisabled = x),
-      (l.isIntegrationHubEnabled = $),
-      (l.isAppointmentsEnabled = P),
-      (l.isCheckoutEnabled = N),
-      (l.isCheckoutPartnersEnabled = M),
-      (l.isCheckoutSuggestionActionDisabled = w),
-      (l.isAutoSuggestionsModeSyncDisabled = A),
-      (l.isWebOnboardingSendToPhoneEnabled = F),
-      (l.isWebOnboardingNotificationDispatchEnabled = O));
+      (l.isHandoffToSuggestionsEnabled = d),
+      (l.isSmartComposerCoachingEnabled = m),
+      (l.getBizAiHubMediaUploadCountLimit = p),
+      (l.isBizAIHubChatNavItemEnabled = _),
+      (l.isBizAIDownloadEnabled = f),
+      (l.isBizAiWebAgentChatDisabled = g),
+      (l.isBizAIQEClientEnabled = h),
+      (l.isAiAgentAutoSaveEnabled = y),
+      (l.isAiAgentMessageEditingEnabled = C),
+      (l.isSmartComposerAiListsEmergencyDisabled = b),
+      (l.isAiListsWebUIEnabled = v),
+      (l.isHandoffRemovalTimingSyncEnabled = S),
+      (l.getHandoffListExpireDays = R),
+      (l.MULTI_WEBSITE_DISABLED = L),
+      (l.MULTI_WEBSITE_BRAZIL = E),
+      (l.MULTI_WEBSITE_LATAM = k),
+      (l.getMultiWebsiteMode = I),
+      (l.isMultiWebsiteEnabled = T),
+      (l.isMaibaWASSSendingEnabled = D),
+      (l.isGoogleDriveEnabled = x),
+      (l.isGoogleDriveReconnectDisabled = $),
+      (l.isIntegrationHubEnabled = P),
+      (l.isAppointmentsEnabled = N),
+      (l.isCheckoutEnabled = M),
+      (l.isCheckoutPartnersEnabled = w),
+      (l.isCheckoutSuggestionActionDisabled = A),
+      (l.isAutoSuggestionsModeSyncDisabled = F),
+      (l.isWebOnboardingSendToPhoneEnabled = O),
+      (l.isWebOnboardingNotificationDispatchEnabled = B));
   },
   98,
 );

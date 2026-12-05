@@ -26,16 +26,19 @@ __d(
         target: e,
       });
     }
-    function c(e, t, n) {
-      o("WAWebContactsAndGroupsLogging").logPeopleOutcome({
-        action: "added_to_group",
-        errorCode: t.errorCode,
-        failedCount: t.failedCount,
-        isSuccessful: t.failedCount === 0,
-        itemCount: e,
-        surface: n,
-        target: "contacts",
-      });
+    function c(e, t, n, r) {
+      o("WAWebContactsAndGroupsLogging").logPeopleOutcome(
+        {
+          action: "added_to_group",
+          errorCode: t.errorCode,
+          failedCount: t.failedCount,
+          isSuccessful: t.failedCount === 0,
+          itemCount: e,
+          surface: n,
+          target: "contacts",
+        },
+        r,
+      );
     }
     function d(e, t, n, r) {
       o("WAWebContactsAndGroupsLogging").logPeopleAction({

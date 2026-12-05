@@ -21,10 +21,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e, s, u, c, d;
     async function m(e) {
-      (r("vulture")("_CqURJBCEjs42B_OAZEjkA7Ag80="),
-        await o("WAWebSendStatusMsgAction").sendStatusTextMsgAction({
-          text: e,
-        }));
+      await o("WAWebSendStatusMsgAction").sendStatusTextMsgAction({ text: e });
     }
     m.doc = "Send text status message to allow list";
     async function p(e) {

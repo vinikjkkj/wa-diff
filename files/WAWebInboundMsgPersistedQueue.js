@@ -143,6 +143,15 @@ __d(
             a.push({ receiptInfo: s });
             break e;
           }
+          if (
+            ((typeof r == "object" && r !== null) || typeof r == "function") &&
+            r.kind === "retry" &&
+            "retryReceiptInfo" in r
+          ) {
+            var u = r.retryReceiptInfo;
+            a.push({ retryReceiptInfo: u });
+            break e;
+          }
           throw Error(
             "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
               r,
@@ -246,23 +255,38 @@ __d(
                 : r.externalId;
           })
           .filter(Boolean),
-        n = await o("WAWebSendOfflineDeliveryReceiptJob")
+        n = e
+          .map(function (e) {
+            var t, n, r, o, a;
+            return (t =
+              (n = (r = e.receiptInfo) == null ? void 0 : r.externalId) != null
+                ? n
+                : (o = e.duplicateMsgReceiptInfo) == null
+                  ? void 0
+                  : o.externalId) != null
+              ? t
+              : (a = e.retryReceiptInfo) == null
+                ? void 0
+                : a.externalId;
+          })
+          .filter(Boolean),
+        r = await o("WAWebSendOfflineDeliveryReceiptJob")
           .sendAggregateOfflineReceipts(e, { waitForDanglingReceiptWrite: !1 })
           .catch(function (e) {
             throw (
-              o("WAWebMessageReceiveFlow").failMessageReceiveCheckpoint(t),
+              o("WAWebMessageReceiveFlow").failMessageReceiveCheckpoint(n),
               e
             );
           });
       return (
-        o("WAWebMessageReceiveFlow").endMessageReceiveWithNack(n),
+        o("WAWebMessageReceiveFlow").endMessageReceiveWithNack(r),
         o("WAWebMessageReceiveFlow").endMessageReceiveWithAggregatedReceipt(
           t.filter(function (e) {
-            return !n.includes(e);
+            return !r.includes(e);
           }),
           { batchSize: e.length },
         ),
-        n
+        r
       );
     }
     function x() {

@@ -1,6 +1,6 @@
 __d(
   "WAWebEmailInviteGating",
-  ["WAWebABProps", "WAWebGroupType"],
+  ["WAWebABProps", "WAWebGroupType", "WAWebWorkFeature"],
   function (t, n, r, o, a, i, l) {
     var e = ["canSendEmailInvites"];
     function s() {
@@ -8,43 +8,47 @@ __d(
         "web_email_invites_group_info",
       );
     }
-    function u(t) {
+    function u() {
+      return !o("WAWebWorkFeature").isWork() && s();
+    }
+    function c(t) {
       var n = t.canSendEmailInvites,
         r = babelHelpers.objectWithoutPropertiesLoose(t, e);
-      return _(r) && s() && (!c() || n);
+      return f(r) && s() && (!d() || n);
     }
-    function c() {
+    function d() {
       return o("WAWebABProps").getABPropConfigValue(
         "web_email_invites_server_send_enabled",
       );
     }
-    function d(e, t) {
+    function m(e, t) {
       return e === o("WAWebGroupType").GroupType.DEFAULT && t !== !0;
     }
-    function m() {
+    function p() {
       return (
-        c() &&
+        d() &&
         o("WAWebABProps").getABPropConfigValue("web_email_invites_m3_enabled")
       );
     }
-    function p(e, t) {
+    function _(e, t) {
       var n;
       ((n = e.groupMetadata) == null ? void 0 : n.participants.iAmAdmin()) ===
         !0 && t();
     }
-    function _(e) {
+    function f(e) {
       var t = e.iAmAdmin,
         n = e.isInviteLinkRestricted,
         r = e.isSupportGroup;
       return t && !r && !n;
     }
     ((l.isEmailInviteEntryPointEnabled = s),
-      (l.isInviteByEmailEnabled = u),
-      (l.isEmailInviteServerSendEnabled = c),
-      (l.isPrivateEmailInviteGroup = d),
-      (l.isEmailInviteM3Enabled = m),
-      (l.runIfGroupEmailInviteAdmin = p),
-      (l.hasGroupEmailInvitePermission = _));
+      (l.isInviteFriendByEmailEnabled = u),
+      (l.isInviteByEmailEnabled = c),
+      (l.isEmailInviteServerSendEnabled = d),
+      (l.isPrivateEmailInviteGroup = m),
+      (l.isEmailInviteM3Enabled = p),
+      (l.runIfGroupEmailInviteAdmin = _),
+      (l.hasGroupEmailInvitePermission = f));
   },
   98,
 );

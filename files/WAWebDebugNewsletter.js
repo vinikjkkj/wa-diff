@@ -104,25 +104,24 @@ __d(
     var _ = {
       enableNewsletter: function () {
         var e;
-        (r("vulture")("Zl_tGNhlbr63pX0aQAp_8G4CU-s="),
-          o("WAWebPrimaryFeatures")
-            .setPrimaryFeatures(
-              Array.from(
-                new Set(
-                  [].concat(
-                    (e = o("WAWebPrimaryFeaturesModel").PrimaryFeatures
-                      .features) != null
-                      ? e
-                      : [],
-                    ["newsletter"],
-                  ),
+        o("WAWebPrimaryFeatures")
+          .setPrimaryFeatures(
+            Array.from(
+              new Set(
+                [].concat(
+                  (e = o("WAWebPrimaryFeaturesModel").PrimaryFeatures
+                    .features) != null
+                    ? e
+                    : [],
+                  ["newsletter"],
                 ),
               ),
-            )
-            .then(function () {
-              (r("vulture")("ZxVFuLPAE1djEUQ_iW8cnCGS8RE="),
-                r("WAWebDebugABProps").overrideABProp("channels_enabled", 2));
-            }));
+            ),
+          )
+          .then(function () {
+            (r("vulture")("ZxVFuLPAE1djEUQ_iW8cnCGS8RE="),
+              r("WAWebDebugABProps").overrideABProp("channels_enabled", 2));
+          });
       },
       deleteAllNewsletters: function () {
         (r("vulture")("pCjkHA4-mBgbTAN_58ARnUXw0xI="),

@@ -116,8 +116,7 @@ __d(
     g.doc =
       "Set last used ad account type preference ('FB', 'WAA', or null to clear)";
     function h() {
-      (r("vulture")("5IwEOeUDAXYbCGi8I0VVJo5fMi4="),
-        o("WAWebBizNativeAdsStoredFBIdentityStore").clearStoredFBIdentity(),
+      (o("WAWebBizNativeAdsStoredFBIdentityStore").clearStoredFBIdentity(),
         o("WAWebFetchAdAccountToken").markTokenAsInvalid(),
         o("WAWebUserPrefsGeneral").setLastUsedAdAccountType(null));
     }

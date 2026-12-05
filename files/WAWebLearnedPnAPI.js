@@ -28,7 +28,7 @@ __d(
       var n = await r("WAWebLidAwareContactsDB").get(e.toString());
       return n == null
         ? null
-        : ((await d(n)) && m(e, n.learnedPnState), n.learnedPnState);
+        : ((await m(n)) && p(e, n.learnedPnState), n.learnedPnState);
     }
     async function c(e) {
       var t, n;
@@ -43,9 +43,9 @@ __d(
         }
         var a = await r("WAWebLidAwareContactsDB").get(e.toString());
         a == null ||
-          !(await d(a)) ||
+          !(await m(a)) ||
           s.has(e) ||
-          p(
+          _(
             e,
             (t =
               (n = o("WAWebLearnedPnStateCache").getLearnedPnStateCacheEntry(
@@ -58,7 +58,14 @@ __d(
           );
       }
     }
-    async function d(e) {
+    function d(e) {
+      if (s.has(e)) {
+        s.set(e, !0);
+        return;
+      }
+      o("WAWebLearnedPnStateCache").deleteLearnedPnStateCacheEntry(e);
+    }
+    async function m(e) {
       var t = o("WAWebWidFactory").createUserLidOrThrow(e.id);
       return (
         !o("WAWebUserUtils").isMeAccount(t) &&
@@ -68,25 +75,25 @@ __d(
         ).getVerifiedBusinessNameRecordLidAware(t)) == null
       );
     }
-    function m(e, t) {
+    function p(e, t) {
       s.has(e) ||
         o("WAWebLearnedPnStateCache").getLearnedPnStateCacheEntry(e) != null ||
-        p(e, t);
+        _(e, t);
     }
-    function p(e, t) {
+    function _(e, t) {
       (s.set(e, !1),
         o("WAWebFetchLearnedPnStateJob")
           .fetchLearnedPnStateJob(e)
           .then(function (n) {
-            f(e, t, n);
+            g(e, t, n);
           })
-          .catch(_)
+          .catch(f)
           .finally(function () {
             var t = s.get(e) === !0;
-            (s.delete(e), t && c(e).catch(_));
+            (s.delete(e), t && c(e).catch(f));
           }));
     }
-    function _(t) {
+    function f(t) {
       o("WALogger")
         .WARN(
           e ||
@@ -97,7 +104,7 @@ __d(
         .catching(r("getErrorSafe")(t))
         .sendLogs("pn-sharing-fetch-learned-state-failed", { sampling: 0.01 });
     }
-    function f(e, t, n) {
+    function g(e, t, n) {
       if (n.success) {
         o("WAWebLearnedPnStateCache").setLearnedPnStateCacheEntry(
           e,
@@ -111,7 +118,8 @@ __d(
       );
     }
     ((l.getLearnedPnStateAndRefetchIfStale = u),
-      (l.forceFetchLearnedPnState = c));
+      (l.forceFetchLearnedPnState = c),
+      (l.invalidateLearnedPnFetchCooldown = d));
   },
   98,
 );

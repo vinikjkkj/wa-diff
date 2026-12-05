@@ -5,6 +5,7 @@ __d(
     "AdCampaignDestination",
     "AdsAPIObjectives",
     "AdsAPIOptimizationGoals",
+    "AdsBulkValueUtils",
     "AdsCampaignRecordAccessors",
     "AdsMetadataConnectedSourcesUtils",
     "AdsPromotedObjectTypes",
@@ -13,6 +14,7 @@ __d(
     "ODS",
     "adsTargetingLocationEpdAreLocationsEU",
     "isTruthy",
+    "shallowArrayEqual",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
@@ -281,6 +283,18 @@ __d(
         s
       );
     }
+    function K(e, t) {
+      return o("AdsBulkValueUtils").getUniformValueOrDefault(
+        o("AdsBulkValueUtils").aggregate(
+          e.flatMap(function (e) {
+            return (e != null ? e : []).filter(function (e) {
+              return e.path != null && r("shallowArrayEqual")(e.path, t);
+            });
+          }),
+        ),
+        null,
+      );
+    }
     ((l.isClickToMessageAdDestination = o(
       "ClickToMessageAdDestinationUtils",
     ).isClickToMessageAdDestination),
@@ -315,7 +329,8 @@ __d(
       (l.getPromotedObjectTypeForDestination = U),
       (l.getDestinationForCallToActionType = H),
       (l.shouldSwitchToLinkClicksForEPDTargeting = G),
-      (l.mayBeUpdateCampaignOptimizationGoalForCTXTargetingEPD = j));
+      (l.mayBeUpdateCampaignOptimizationGoalForCTXTargetingEPD = j),
+      (l.getUniformErrorAtPath = K));
   },
   98,
 );

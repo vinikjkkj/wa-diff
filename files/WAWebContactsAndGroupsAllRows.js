@@ -3,14 +3,16 @@ __d(
   [
     "WATimeUtils",
     "WAWebChatSortTime",
+    "WAWebContactsAndGroupsCommonGroupCounts",
     "WAWebContactsAndGroupsContacts",
     "WAWebContactsAndGroupsMyCommunities",
     "WAWebContactsAndGroupsNameLetter",
   ],
   function (t, n, r, o, a, i, l) {
-    function e(e, t, n) {
-      var r = u(t),
-        o = m(e.groupInteractionTimes, e.now),
+    var e = 0;
+    function s(e, t, n) {
+      var r = c(t),
+        o = g(e),
         a = function (t, n) {
           return r(o(t), o(n));
         },
@@ -27,7 +29,7 @@ __d(
             }),
           )
           .sort(a),
-        l = _(
+        l = y(
           e.contacts.map(function (e) {
             return { contact: e, kind: "contact" };
           }),
@@ -36,7 +38,7 @@ __d(
         );
       return n ? [{ kind: "me" }].concat(l) : l;
     }
-    function s(e) {
+    function u(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -73,7 +75,7 @@ __d(
         );
       })(e);
     }
-    function u(e) {
+    function c(e) {
       var t = o("WAWebContactsAndGroupsNameLetter").createNameKeyComparator();
       return e === "recent"
         ? function (e, n) {
@@ -83,6 +85,59 @@ __d(
           ? function (e, n) {
               return t(e.nameKey, n.nameKey);
             }
+          : e === "groupsInCommon"
+            ? function (e, n) {
+                return (
+                  n.commonGroupCount - e.commonGroupCount ||
+                  t(e.nameKey, n.nameKey)
+                );
+              }
+            : e === "groupsInCommonAscending"
+              ? function (e, n) {
+                  return (
+                    e.commonGroupCount - n.commonGroupCount ||
+                    t(e.nameKey, n.nameKey)
+                  );
+                }
+              : (function () {
+                  throw Error(
+                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                      e,
+                  );
+                })();
+    }
+    function d(e) {
+      return e === "name"
+        ? "nameAscending"
+        : e === "recent"
+          ? "recent"
+          : e === "groupsInCommon"
+            ? "groupsInCommon"
+            : e === "groupsInCommonAscending"
+              ? "groupsInCommonAscending"
+              : (function () {
+                  throw Error(
+                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                      e,
+                  );
+                })();
+    }
+    function m(e) {
+      return e === "name" || e === "nameAscending"
+        ? "name"
+        : e === "groupsInCommon"
+          ? "groupsInCommon"
+          : e === "groupsInCommonAscending"
+            ? "groupsInCommonAscending"
+            : "recent";
+    }
+    function p(e) {
+      return e === "name"
+        ? "name"
+        : e === "recent" ||
+            e === "groupsInCommon" ||
+            e === "groupsInCommonAscending"
+          ? "recent"
           : (function () {
               throw Error(
                 "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -90,7 +145,7 @@ __d(
               );
             })();
     }
-    function c(e) {
+    function _(e) {
       return [].concat(
         e.contacts.map(function (e) {
           return { contact: e, kind: "contact" };
@@ -106,7 +161,7 @@ __d(
         }),
       );
     }
-    function d(e, t) {
+    function f(e, t) {
       return e.map(function (e) {
         var n;
         return e.kind === "community"
@@ -118,78 +173,92 @@ __d(
           : e;
       });
     }
-    function m(e, t) {
-      var n = new Map();
-      return function (r) {
-        var o = n.get(r);
-        if (o != null) return o;
-        var a = p(r, e, t);
-        return (n.set(r, a), a);
+    function g(e) {
+      var t = new Map();
+      return function (n) {
+        var r = t.get(n);
+        if (r != null) return r;
+        var o = h(n, e);
+        return (t.set(n, o), o);
       };
     }
-    function p(e, t, n) {
-      return (function (e) {
+    function h(t, n) {
+      var r = n.commonGroupCounts,
+        a =
+          r === void 0
+            ? o("WAWebContactsAndGroupsCommonGroupCounts")
+                .NO_COMMON_GROUP_COUNTS
+            : r,
+        i = n.groupInteractionTimes,
+        l = n.now;
+      return (function (t) {
         if (
-          ((typeof e == "object" && e !== null) || typeof e == "function") &&
-          e.kind === "contact" &&
-          "contact" in e
+          ((typeof t == "object" && t !== null) || typeof t == "function") &&
+          t.kind === "contact" &&
+          "contact" in t
         ) {
-          var r = e.contact;
+          var n = t.contact;
           return {
-            nameKey: o("WAWebContactsAndGroupsNameLetter").getContactNameKey(r),
+            commonGroupCount: o(
+              "WAWebContactsAndGroupsCommonGroupCounts",
+            ).getCommonGroupCount(a, n.id),
+            nameKey: o("WAWebContactsAndGroupsNameLetter").getContactNameKey(n),
             time: o("WAWebContactsAndGroupsContacts").getContactRecentTime(
-              r,
-              t,
               n,
+              i,
+              l,
             ),
           };
         }
         if (
-          ((typeof e == "object" && e !== null) || typeof e == "function") &&
-          e.kind === "group" &&
-          "chat" in e
+          ((typeof t == "object" && t !== null) || typeof t == "function") &&
+          t.kind === "group" &&
+          "chat" in t
         ) {
-          var a = e.chat;
+          var r = t.chat;
           return {
+            commonGroupCount: e,
             nameKey: o("WAWebContactsAndGroupsNameLetter").getNameKey(
-              a.title(),
+              r.title(),
             ),
-            time: o("WAWebChatSortTime").getChatSortTime(a),
+            time: o("WAWebChatSortTime").getChatSortTime(r),
           };
         }
         if (
-          ((typeof e == "object" && e !== null) || typeof e == "function") &&
-          e.kind === "community" &&
-          "chat" in e
+          ((typeof t == "object" && t !== null) || typeof t == "function") &&
+          t.kind === "community" &&
+          "chat" in t
         ) {
-          var i = e.chat;
+          var s = t.chat;
           return {
+            commonGroupCount: e,
             nameKey: o("WAWebContactsAndGroupsNameLetter").getNameKey(
-              i.title(),
+              s.title(),
             ),
             time: o(
               "WAWebContactsAndGroupsMyCommunities",
-            ).getCommunityLastActive(i),
+            ).getCommunityLastActive(s),
           };
         }
         if (
-          ((typeof e == "object" && e !== null) || typeof e == "function") &&
-          e.kind === "sampleCommunity" &&
-          "community" in e
+          ((typeof t == "object" && t !== null) || typeof t == "function") &&
+          t.kind === "sampleCommunity" &&
+          "community" in t
         ) {
-          var l = e.community;
+          var u = t.community;
           return {
-            nameKey: o("WAWebContactsAndGroupsNameLetter").getNameKey(l.name),
-            time: n - l.minutesSinceActive * o("WATimeUtils").MINUTE_SECONDS,
+            commonGroupCount: e,
+            nameKey: o("WAWebContactsAndGroupsNameLetter").getNameKey(u.name),
+            time: l - u.minutesSinceActive * o("WATimeUtils").MINUTE_SECONDS,
           };
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            e,
+            t,
         );
-      })(e);
+      })(t);
     }
-    function _(e, t, n) {
+    function y(e, t, n) {
       var r = [],
         o = 0;
       return (
@@ -200,11 +269,14 @@ __d(
         r.concat(t.slice(o))
       );
     }
-    ((l.getAllRows = e),
-      (l.getAllRowKey = s),
-      (l.getAllRowComparator = u),
-      (l.getAllSearchRows = c),
-      (l.getAllGridEntries = d));
+    ((l.getAllRows = s),
+      (l.getAllRowKey = u),
+      (l.getAllRowComparator = c),
+      (l.getAllContactSort = d),
+      (l.getAllSortFromTable = m),
+      (l.getAllChatSort = p),
+      (l.getAllSearchRows = _),
+      (l.getAllGridEntries = f));
   },
   98,
 );

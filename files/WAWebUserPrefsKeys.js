@@ -162,6 +162,8 @@ __d(
             STARTUP_PROFILE_PHOTO: "WAStartupProfilePhoto",
             PTT_PLAYBACK_RATE: "WAPttPlaybackRate",
             LOGOUT_DIRTY_BIT: "post-logout",
+            LEFTOVER_PUSH_SUBSCRIPTION_REMOVAL:
+              "WALeftoverPushSubscriptionRemoval",
             DAILY_STATS_START_TIME: "WADailyStatsStartTime",
             PRIMARY_FEATURES: "WAPrimaryFeatures",
             TOS_STATE_FETCH_ITERATION: "ToSStateFetchIteration",

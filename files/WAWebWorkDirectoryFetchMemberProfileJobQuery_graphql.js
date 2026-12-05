@@ -26,6 +26,49 @@ __d(
           kind: "ScalarField",
           name: "team",
           storageKey: null,
+        },
+        a = {
+          alias: null,
+          args: null,
+          concreteType: "XWAWhatsAppForWorkWorkHours",
+          kind: "LinkedField",
+          name: "work_hours",
+          plural: !1,
+          selections: [
+            {
+              alias: null,
+              args: null,
+              concreteType: "XWAWhatsAppForWorkWorkHoursInterval",
+              kind: "LinkedField",
+              name: "intervals",
+              plural: !0,
+              selections: [
+                {
+                  alias: null,
+                  args: null,
+                  kind: "ScalarField",
+                  name: "day_of_week",
+                  storageKey: null,
+                },
+                {
+                  alias: null,
+                  args: null,
+                  kind: "ScalarField",
+                  name: "start_minute",
+                  storageKey: null,
+                },
+                {
+                  alias: null,
+                  args: null,
+                  kind: "ScalarField",
+                  name: "end_minute",
+                  storageKey: null,
+                },
+              ],
+              storageKey: null,
+            },
+          ],
+          storageKey: null,
         };
       return {
         fragment: {
@@ -41,7 +84,7 @@ __d(
               kind: "LinkedField",
               name: "xwa_whatsapp_for_work_employee_directory_member",
               plural: !1,
-              selections: [n, r, o],
+              selections: [n, r, o, a],
               storageKey: null,
             },
           ],
@@ -65,6 +108,7 @@ __d(
                 n,
                 r,
                 o,
+                a,
                 {
                   alias: null,
                   args: null,
@@ -78,7 +122,7 @@ __d(
           ],
         },
         params: {
-          id: "29121848817484426",
+          id: "28322286044114661",
           metadata: {},
           name: "WAWebWorkDirectoryFetchMemberProfileJobQuery",
           operationKind: "query",

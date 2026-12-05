@@ -248,6 +248,7 @@ __d(
           (V.interactiveType = f.interactiveType),
           (V.interactivePayload = f.interactivePayload)),
         f.isWamoSub === !0 && (V.isWamoSub = !0),
+        f.isViewOnce === !0 && (V.isViewOnce = !0),
         L(f.onMsgKeyCreated, V.id));
       var G,
         z,
@@ -366,7 +367,12 @@ __d(
               (G = t),
               S({ baseProps: V, chat: i, options: f, prep: R })
                 .then(function (e) {
-                  return r("WAWebMediaUpdateMsg")(G, e);
+                  return r("WAWebMediaUpdateMsg")(
+                    G,
+                    f.useBasePropsType === !0
+                      ? babelHelpers.extends({}, e, { type: V.type })
+                      : e,
+                  );
                 })
                 .then(function () {
                   return K(G);

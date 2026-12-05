@@ -20,6 +20,7 @@ __d(
     "WAWebInboundMsgQueueRow",
     "WAWebInboundMsgRowCodec",
     "WAWebInboundMsgRowPlaceholder",
+    "WAWebIncomingMsgReceiptPlan",
     "WAWebMessageProcessPlaceholder",
     "WAWebMessageProcessRenderable",
     "WAWebMessageReceiveFlow",
@@ -270,28 +271,20 @@ __d(
     }
     function C(e, t) {
       var n = e.msgInfo,
-        r = e.msgMeta;
-      return o("WAWebHandleMsgDecryptResult").shouldSendImmediateReceipt(e, t)
+        r = e.msgMeta,
+        a = o("WAWebIncomingMsgReceiptPlan").getIncomingMsgReceiptPlan({
+          canNack: o("WAWebHandleMsgDecryptResult").canNackMessage(e),
+          decryptResult: t,
+          msgInfo: n,
+          msgMeta: r,
+          sendsGroupAgentDeliveryReceipt: o(
+            "WAWebHandleMsgDecryptResult",
+          ).sendsGroupAgentDeliveryReceipt(e, t),
+        });
+      return a ===
+        o("WAWebIncomingMsgReceiptPlan").IncomingMsgReceiptPlan
+          .AggregateDeliveryReceipt
         ? {
-            kind: "immediate",
-            onceDrained:
-              n.type === o("WAWebHandleMsgTypes").MESSAGE_TYPE.PEER_BROADCAST &&
-              t.result === o("WAWebHandleMsgTypes").E2EProcessResult.RETRY,
-            send: function () {
-              return o("WAWebMessageReceiveFlow").trackMessageReceiveReceipt(
-                n.externalId,
-                o("WAWebHandleMsgSendReceipt").sendReceipt(n, r, t, {
-                  canNack: o("WAWebHandleMsgDecryptResult").canNackMessage(e),
-                  sendsGroupAgentDeliveryReceipt: o(
-                    "WAWebHandleMsgDecryptResult",
-                  ).sendsGroupAgentDeliveryReceipt(e, t),
-                }),
-                t.result,
-                "inbound_commit",
-              );
-            },
-          }
-        : {
             kind: "aggregated",
             receiptInfo: {
               author: n.author,
@@ -304,7 +297,43 @@ __d(
                 r,
               ),
             },
-          };
+          }
+        : a ===
+              o("WAWebIncomingMsgReceiptPlan").IncomingMsgReceiptPlan
+                .AggregateRetryReceipt &&
+            n.type !== o("WAWebHandleMsgTypes").MESSAGE_TYPE.PEER_BROADCAST
+          ? {
+              kind: "retry",
+              retryReceiptInfo: {
+                decryptResult: t,
+                externalId: n.externalId,
+                msgInfo: n,
+                msgMeta: r,
+                send: function (a) {
+                  return o("WAWebHandleMsgSendReceipt").sendReceipt(n, r, t, a);
+                },
+              },
+            }
+          : {
+              kind: "immediate",
+              onceDrained:
+                n.type ===
+                  o("WAWebHandleMsgTypes").MESSAGE_TYPE.PEER_BROADCAST &&
+                t.result === o("WAWebHandleMsgTypes").E2EProcessResult.RETRY,
+              send: function () {
+                return o("WAWebMessageReceiveFlow").trackMessageReceiveReceipt(
+                  n.externalId,
+                  o("WAWebHandleMsgSendReceipt").sendReceipt(n, r, t, {
+                    canNack: o("WAWebHandleMsgDecryptResult").canNackMessage(e),
+                    sendsGroupAgentDeliveryReceipt: o(
+                      "WAWebHandleMsgDecryptResult",
+                    ).sendsGroupAgentDeliveryReceipt(e, t),
+                  }),
+                  t.result,
+                  "inbound_commit",
+                );
+              },
+            };
     }
     l.intakeInboundMsg = s;
   },

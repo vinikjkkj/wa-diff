@@ -1,1 +1,163 @@
-__d("WAWebOmittedHistorySyncOnDemand",["WAJids","WAWebDBMessageUtils","WAWebMsgKey","WAWebMsgType","WAWebOmittedConversationMetadataCapabilities","WAWebOmittedConversationMetadataGating","WAWebOmittedConversationMetadataIdentity","WAWebOmittedConversationMetadataStore","WAWebProtobufsHistorySync.pb","WAWebSchemaChat","WAWebSchemaMessage","WAWebSchemaOmittedConversationMetadata","WAWebSyncGatingUtils","WAWebWidFactory"],function(t,n,r,o,a,i,l){function e(){return o("WAWebOmittedConversationMetadataGating").isOmittedConversationMetadataEnabled()&&s()}function s(){return o("WAWebSyncGatingUtils").isHistorySyncOnDemandSupportedByPrimary()&&o("WAWebOmittedConversationMetadataCapabilities").canReadOmittedMetadata()}var u=100,c=["ciphertext","debug_placeholder","message_history_notice","unknown"];function d(e){return p(e,o("WAWebDBMessageUtils").beginningOfChat(e))}async function m(e,t){var n;if(t.syncType!==o("WAWebProtobufsHistorySync.pb").HistorySync$HistorySyncType.ON_DEMAND)return null;var r=t.peerDataRequestChatId;if(e.syncType!==o("WAWebProtobufsHistorySync.pb").HistorySync$HistorySyncType.ON_DEMAND||e.conversations.length!==1||t.peerDataRequestSessionId==null||r==null||!s())return null;var a=await o("WAWebOmittedConversationMetadataStore").getCurrentOmittedMetadataSnapshot(),i=await o("WAWebSchemaOmittedConversationMetadata").getOmittedConversationMetadataTable().get(o("WAWebOmittedConversationMetadataIdentity").parseOmittedMetadataChatJid(r));if(a==null||(i==null?void 0:i.kind)!=="metadata"||i.snapshotId!==a.snapshotId)return null;var l=o("WAWebOmittedConversationMetadataIdentity").getStoredOmittedMetadataIdentity(i),u=e.conversations[0],c=o("WAWebOmittedConversationMetadataIdentity").parseOmittedMetadataChatJid(u.id);if(c!==l.historyId&&c!==l.accountLid)return null;var m=(n=l.accountLid)!=null?n:o("WAJids").validateLidUserJid(l.historyId);if(u.accountLid!=null&&o("WAWebOmittedConversationMetadataIdentity").parseOmittedMetadataAccountLid(u.accountLid)!==m)return null;var p=await o("WAWebSchemaChat").getChatTable().bulkGet([l.accountLid,l.historyId].filter(Boolean).map(function(e){return o("WAWebWidFactory").createWid(e).toString()})),_=p.find(function(e){return e!=null&&o("WAWebOmittedConversationMetadataIdentity").metadataMatchesChat(l,e)});return _==null||await d(o("WAWebWidFactory").createWid(_.id))==null?null:_}async function p(e,t){var n,a=await o("WAWebSchemaMessage").getMessageTable().between(["internalId"],t,o("WAWebDBMessageUtils").endOfChat(e),{limit:u,reverse:!1,shouldDecrypt:!1}),i=a.find(function(e){return e.t>0&&!o("WAWebMsgType").SYSTEM_MESSAGE_TYPES.includes(e.type)&&!c.includes(e.type)});if(i!=null)return{id:r("WAWebMsgKey").fromString(i.id),timestampMs:i.t*1e3};var l=(n=a[a.length-1])==null?void 0:n.internalId;return a.length<u||l==null?null:p(e,l+"\0")}l.isOmittedHistorySyncOnDemandEnabled=e,l.isOmittedHistorySyncOnDemandSupported=s,l.getOmittedHistorySyncAnchor=d,l.getOmittedHistorySyncChat=m},98);
+__d(
+  "WAWebOmittedHistorySyncOnDemand",
+  [
+    "WAJids",
+    "WAWebChatConstants",
+    "WAWebDBMessageSerialization",
+    "WAWebDBMessageUtils",
+    "WAWebMsgKey",
+    "WAWebMsgType",
+    "WAWebOmittedConversationMetadataCapabilities",
+    "WAWebOmittedConversationMetadataGating",
+    "WAWebOmittedConversationMetadataIdentity",
+    "WAWebOmittedConversationMetadataStore",
+    "WAWebProtobufsHistorySync.pb",
+    "WAWebSchemaChat",
+    "WAWebSchemaMessage",
+    "WAWebSchemaOmittedConversationMetadata",
+    "WAWebSyncGatingUtils",
+    "WAWebWidFactory",
+  ],
+  function (t, n, r, o, a, i, l) {
+    function e() {
+      return (
+        o(
+          "WAWebOmittedConversationMetadataGating",
+        ).isOmittedConversationMetadataEnabled() && s()
+      );
+    }
+    function s() {
+      return (
+        o("WAWebSyncGatingUtils").isHistorySyncOnDemandSupportedByPrimary() &&
+        o(
+          "WAWebOmittedConversationMetadataCapabilities",
+        ).canReadOmittedMetadata()
+      );
+    }
+    async function u(e) {
+      if (!s()) return null;
+      var t = await o(
+          "WAWebOmittedConversationMetadataStore",
+        ).getCurrentOmittedMetadataSnapshot(),
+        n = await o("WAWebSchemaOmittedConversationMetadata")
+          .getOmittedConversationMetadataTable()
+          .get(e, !1);
+      if (
+        t == null ||
+        (n == null ? void 0 : n.kind) !== "metadata" ||
+        n.snapshotId !== t.snapshotId
+      )
+        return null;
+      var r = o(
+          "WAWebOmittedConversationMetadataIdentity",
+        ).getStoredOmittedMetadataIdentity(n),
+        a = await o("WAWebSchemaChat")
+          .getChatTable()
+          .bulkGet(
+            [r.accountLid, r.historyId].filter(Boolean).map(function (e) {
+              return o("WAWebWidFactory").createWid(e).toString();
+            }),
+          ),
+        i = a.find(function (e) {
+          return (
+            e != null &&
+            o("WAWebOmittedConversationMetadataIdentity").metadataMatchesChat(
+              r,
+              e,
+            )
+          );
+        });
+      return i == null ||
+        i.endOfHistoryTransferType ===
+          o("WAWebChatConstants").ConversationEndOfHistoryTransferModelPropType
+            .COMPLETE_AND_NO_MORE_MESSAGE_REMAIN_ON_PRIMARY
+        ? null
+        : { chat: i, identity: r };
+    }
+    async function c(e, t) {
+      var n,
+        r = t.peerDataRequestChatId;
+      if (!d(e, t) || r == null) return null;
+      var a = await u(
+        o(
+          "WAWebOmittedConversationMetadataIdentity",
+        ).parseOmittedMetadataChatJid(r),
+      );
+      if (a == null) return null;
+      var i = a.chat,
+        l = a.identity,
+        s = e.conversations[0],
+        c = o(
+          "WAWebOmittedConversationMetadataIdentity",
+        ).parseOmittedMetadataChatJid(s.id);
+      if (c !== l.historyId && c !== l.accountLid) return null;
+      var m =
+        (n = l.accountLid) != null
+          ? n
+          : o("WAJids").validateLidUserJid(l.historyId);
+      return s.accountLid != null &&
+        o(
+          "WAWebOmittedConversationMetadataIdentity",
+        ).parseOmittedMetadataAccountLid(s.accountLid) !== m
+        ? null
+        : i;
+    }
+    function d(e, t) {
+      return (
+        t.syncType ===
+          o("WAWebProtobufsHistorySync.pb").HistorySync$HistorySyncType
+            .ON_DEMAND &&
+        e.syncType ===
+          o("WAWebProtobufsHistorySync.pb").HistorySync$HistorySyncType
+            .ON_DEMAND &&
+        e.conversations.length === 1 &&
+        t.peerDataRequestSessionId != null
+      );
+    }
+    var m = 100,
+      p = [
+        "ciphertext",
+        "debug_placeholder",
+        "message_history_notice",
+        "unknown",
+      ];
+    function _(e) {
+      return f(e, o("WAWebDBMessageUtils").beginningOfChat(e));
+    }
+    async function f(e, t) {
+      var n,
+        a = await o("WAWebSchemaMessage")
+          .getMessageTable()
+          .between(["internalId"], t, o("WAWebDBMessageUtils").endOfChat(e), {
+            limit: m,
+            reverse: !1,
+            shouldDecrypt: !1,
+          }),
+        i = a.find(g);
+      if (i != null)
+        return {
+          id: r("WAWebMsgKey").fromString(i.id),
+          timestampMs: i.t * 1e3,
+        };
+      var l = (n = a[a.length - 1]) == null ? void 0 : n.internalId;
+      return a.length < m || l == null ? null : f(e, l + "\0");
+    }
+    function g(e) {
+      return !(e.t > 0) || p.includes(e.type)
+        ? !1
+        : !o("WAWebMsgType").SYSTEM_MESSAGE_TYPES.includes(e.type) ||
+            (o(
+              "WAWebOmittedConversationMetadataGating",
+            ).isOmittedConversationMetadataEnabled() &&
+              e.rowId != null &&
+              e.rowId <
+                o("WAWebDBMessageSerialization").HISTORY_SYNC_ROWID_BOUNDARY);
+    }
+    ((l.isOmittedHistorySyncOnDemandEnabled = e),
+      (l.isOmittedHistorySyncOnDemandSupported = s),
+      (l.getMatchedOmittedHistoryRequest = u),
+      (l.getOmittedHistorySyncChat = c),
+      (l.getOmittedHistorySyncAnchor = _));
+  },
+  98,
+);

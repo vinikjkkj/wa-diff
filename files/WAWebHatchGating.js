@@ -27,44 +27,63 @@ __d(
         )
       );
     }
-    function c(e, t) {
-      return e === "flight"
-        ? u({
-            primaryFlightCardEnabled: t("ai_hatch_hitl_flight_card_enabled"),
-          })
-        : (function () {
-            throw Error(
-              "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                e,
-            );
-          })();
+    function c(e) {
+      var t = e.primaryOrderCardsEnabled;
+      return (
+        t &&
+        o("WAWebABProps").getABPropConfigValue(
+          "ai_hatch_hitl_order_cards_enabled",
+        )
+      );
     }
-    function d() {
+    function d(e, t) {
+      return e === "delivery"
+        ? c({
+            primaryOrderCardsEnabled: t("ai_hatch_hitl_order_cards_enabled"),
+          })
+        : e === "flight"
+          ? u({
+              primaryFlightCardEnabled: t("ai_hatch_hitl_flight_card_enabled"),
+            })
+          : e === "order"
+            ? c({
+                primaryOrderCardsEnabled: t(
+                  "ai_hatch_hitl_order_cards_enabled",
+                ),
+              })
+            : (function () {
+                throw Error(
+                  "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                    e,
+                );
+              })();
+    }
+    function m() {
       return o("WAWebABProps").getABPropConfigValue(
         "ai_hatch_commands_enabled",
       );
     }
-    function m() {
+    function p() {
       return o("WAWebABProps").getABPropConfigValue(
         "ai_hatch_video_upload_enabled",
       );
     }
-    function p() {
+    function _() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "ai_hatch_document_upload_size_limit_mb",
       );
       return e * 1024 * 1024;
     }
-    var _ = 1;
-    function f() {
+    var f = 1;
+    function g() {
       return Math.max(
         o("WAWebABProps").getABPropConfigValue(
           "ai_hatch_media_upload_count_limit",
         ),
-        _,
+        f,
       );
     }
-    function g() {
+    function h() {
       var e = o("WAWebABProps").getABPropConfigValue(
           "ai_hatch_connectors_supported_types",
         ),
@@ -81,7 +100,7 @@ __d(
           });
       return Array.from(new Set(t));
     }
-    function h() {
+    function y() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "ai_hatch_integration_bot_profile",
       );
@@ -94,7 +113,7 @@ __d(
         }
       return "";
     }
-    function y() {
+    function C() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "ai_hatch_integration_bot_profile",
       );
@@ -110,14 +129,15 @@ __d(
     ((l.isHatchIntegrationEnabledForPrimaryFeature = e),
       (l.isHatchBookingCardsEnabledForPrimaryFeature = s),
       (l.isHatchFlightCardEnabledForPrimaryFeature = u),
-      (l.isHatchCardEnabledForPrimaryFeature = c),
-      (l.isHatchCommandsEnabled = d),
-      (l.isHatchVideoUploadEnabled = m),
-      (l.getHatchDocumentUploadSizeLimitBytes = p),
-      (l.getHatchMediaUploadCountLimit = f),
-      (l.getHatchSupportedConnectActions = g),
-      (l.getHatchBotName = h),
-      (l.getHatchBotProfileThumb = y));
+      (l.isHatchOrderCardsEnabledForPrimaryFeature = c),
+      (l.isHatchCardEnabledForPrimaryFeature = d),
+      (l.isHatchCommandsEnabled = m),
+      (l.isHatchVideoUploadEnabled = p),
+      (l.getHatchDocumentUploadSizeLimitBytes = _),
+      (l.getHatchMediaUploadCountLimit = g),
+      (l.getHatchSupportedConnectActions = h),
+      (l.getHatchBotName = y),
+      (l.getHatchBotProfileThumb = C));
   },
   98,
 );

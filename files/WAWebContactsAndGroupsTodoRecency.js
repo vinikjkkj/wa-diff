@@ -46,9 +46,7 @@ __d(
         }
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
-          (t.kind === "pollResults" ||
-            t.kind === "openPoll" ||
-            t.kind === "pollGroup") &&
+          (t.kind === "pollResults" || t.kind === "openPoll") &&
           "createdAt" in t
         ) {
           var u = t.createdAt;

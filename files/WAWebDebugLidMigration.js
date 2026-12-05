@@ -481,10 +481,9 @@ __d(
     }
     ee.doc = "Create a general LID chat and send test message";
     async function te(e) {
-      return (
-        r("vulture")("dgtdNPKakhPR8JIfggg1C7gibGU="),
-        o("WAWebLid1X1MigrationGating").Lid1X1MigrationUtils.setIsLidMigrated(e)
-      );
+      return o(
+        "WAWebLid1X1MigrationGating",
+      ).Lid1X1MigrationUtils.setIsLidMigrated(e);
     }
     te.doc = "Configure this client to be Lid migrated";
     function ne() {

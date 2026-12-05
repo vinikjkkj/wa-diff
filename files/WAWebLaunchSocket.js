@@ -41,12 +41,12 @@ __d(
     "WAWebPushNotificationsOfflineBbApi",
     "WAWebRegisterPassiveTasksForConnect",
     "WAWebRegisterPassiveTasksForConnectWorkerCompatible",
-    "WAWebRegistration",
     "WAWebSchemaVersions",
     "WAWebSignalStorage",
     "WAWebSocketModel",
     "WAWebStartBackend",
     "WAWebStartBackendWorker",
+    "WAWebStartRegistrationComms",
     "WAWebStatusStorage",
     "WAWebUserPrefsGeneral",
     "WAWebUserPrefsIsLoggedIn",
@@ -71,11 +71,10 @@ __d(
       m,
       p,
       _,
-      f,
-      g = r("requireDeferred")("WAWebSetFrontendHandlerApi").__setRef(
+      f = r("requireDeferred")("WAWebSetFrontendHandlerApi").__setRef(
         "WAWebLaunchSocket",
       ),
-      h = r("requireDeferred")("WAWebSetWorkerSafeHandlerApi").__setRef(
+      g = r("requireDeferred")("WAWebSetWorkerSafeHandlerApi").__setRef(
         "WAWebLaunchSocket",
       );
     o("WAWebBackendEventBus").BackendEventBus.onReconnectSocket(function () {
@@ -89,7 +88,7 @@ __d(
           o("WAWebAppCommsCloseReason").AppCommsCloseReason.ReconnectSocket,
         ));
     });
-    function y(e) {
+    function h(e) {
       (o("WAWebBackendEventBusWorkerCompatible").setBackendEventBus(
         o("WAWebBackendEventBus").BackendEventBus,
       ),
@@ -120,11 +119,11 @@ __d(
       var t = o("WAWebBridgeInitialization").makeBridge();
       return (
         o("WAWebBackendApi").setApi(t),
-        g.load().then(function (e) {
+        f.load().then(function (e) {
           var n = e.setFrontendHandlersForApp;
           return n(t);
         }),
-        h.load().then(function (e) {
+        g.load().then(function (e) {
           var n = e.setWorkerSafeHandlers;
           return n(t);
         }),
@@ -135,13 +134,13 @@ __d(
         o("WAWebDbRolloutUtil")
           .loadSchemaVersions()
           .then(function () {
-            return b();
+            return C();
           })
           .then(function () {
             return o("WAWebCryptoEncKeyHelper").initEncSalt();
           })
           .then(function () {
-            return v();
+            return b();
           })
           .then(function () {
             return o("WAWebCryptoEncKeyHelper").initEncSaltForInvoker();
@@ -225,7 +224,7 @@ __d(
                     (o(
                       "WAWebBackendEventBus",
                     ).BackendEventBus.triggerAbPropsLoaded(),
-                      S(),
+                      v(),
                       o(
                         "WAWebInboundMsgQueueLoader",
                       ).maybeRegisterInboundMsgQueue(),
@@ -308,48 +307,28 @@ __d(
                   o(
                     "WAWebWaitForInitialChatsSynced",
                   ).initWaitForInitialChatsSynced(),
-                Promise.all([
-                  o("WAWebRegistration").refreshNoiseCredentials(),
-                  o("WAWebRegistration").refreshSignalCredentials(),
-                ]).then(function () {
-                  (o("WAWebPageLoadLogging").endPageLoadQplMeasure(
-                    "launchSocket",
-                  ),
-                    o("WAWebLaunchSocketUtils")
-                      .startCommsAndHandleRequests()
-                      .catch(function (e) {
-                        o("WALogger")
-                          .ERROR(
-                            p ||
-                              (p = babelHelpers.taggedTemplateLiteralLoose([
-                                "[socket] startCommsAndHandleRequests failed",
-                              ])),
-                          )
-                          .catching(r("getErrorSafe")(e))
-                          .sendLogs("launch-socket-start-comms-failed");
-                      }));
-                }));
+                o("WAWebStartRegistrationComms").startRegistrationComms());
           })
       );
     }
-    function C() {
+    function y() {
       var e = o("WAWebPageLoadLogging").getPageLoadId();
       return e === "0" ? null : e;
     }
-    function b() {
+    function C() {
       o("WALogger").LOG(
-        _ ||
-          (_ = babelHelpers.taggedTemplateLiteralLoose([
+        p ||
+          (p = babelHelpers.taggedTemplateLiteralLoose([
             "[storage] send schema versions to fts worker",
           ])),
       );
       var e = o("WAWebSchemaVersions").getSchemaVersions();
       o("WAWebInvocationInterface").get().setSchemaVersions(e);
     }
-    async function v() {
+    async function b() {
       o("WALogger").LOG(
-        f ||
-          (f = babelHelpers.taggedTemplateLiteralLoose([
+        _ ||
+          (_ = babelHelpers.taggedTemplateLiteralLoose([
             "[storage] send schema versions to fts worker",
           ])),
       );
@@ -361,7 +340,7 @@ __d(
           salt: t,
         });
     }
-    function S() {
+    function v() {
       r("gkx")("20665") &&
         (o("WAWebMessageDeliveryCounters").setMessageDeliveryCounters(
           o("WAWebMessageDeliveryODS").messageDeliveryODSCounters,
@@ -372,9 +351,9 @@ __d(
         o("WAWebLongTaskAccumulator").startLongTaskAccumulator(),
         o(
           "WAWebWamOfflineResumeReporter",
-        ).OfflineResumeReporter.setPageLoadIdProvider(C));
+        ).OfflineResumeReporter.setPageLoadIdProvider(y));
     }
-    l.launchSocket = y;
+    l.launchSocket = h;
   },
   98,
 );

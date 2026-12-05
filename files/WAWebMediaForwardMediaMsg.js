@@ -19,6 +19,7 @@ __d(
     "WAWebSoundStickerUtils",
     "WAWebStatusGatingUtils",
     "WAWebStickerSendWamEvent",
+    "WAWebStickerSoundLink",
     "WAWebWamEnumStickerSendOriginType",
     "WAWebWamEnumWebcRmrReasonCode",
     "WAWebWebpMetadata",
@@ -28,18 +29,17 @@ __d(
     "nullthrows",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c;
-    function d(e, t) {
+    var e, s, u, c, d;
+    function m(e, t) {
       return t || o("WAWebMsgGetters").getIsNewsletterMsg(e);
     }
-    async function m(t) {
+    async function p(t) {
       var n,
         a,
         i,
         l,
-        m,
+        d,
         p,
-        _,
         f,
         g,
         h,
@@ -53,26 +53,27 @@ __d(
         E,
         k,
         I,
-        T = t.aiThreadInfo,
-        D = t.appendedText,
-        x = t.associationOptions,
-        $ = t.chat,
-        P = t.forwardReachScore,
-        N = t.includeCaption,
-        M = N === void 0 ? !1 : N,
-        w = t.msg,
-        A = t.multicast,
-        F = A === void 0 ? !1 : A,
-        O = t.onMsgKeyCreated,
-        B = t.pairedMediaType,
-        W = t.pathfinderAccountToken,
-        q = t.threadId;
+        T,
+        D = t.aiThreadInfo,
+        x = t.appendedText,
+        $ = t.associationOptions,
+        P = t.chat,
+        N = t.forwardReachScore,
+        M = t.includeCaption,
+        w = M === void 0 ? !1 : M,
+        A = t.msg,
+        F = t.multicast,
+        O = F === void 0 ? !1 : F,
+        B = t.onMsgKeyCreated,
+        W = t.pairedMediaType,
+        q = t.pathfinderAccountToken,
+        U = t.threadId;
       o("WALogger").LOG(
         e ||
           (e = babelHelpers.taggedTemplateLiteralLoose(["Prepping media msg"])),
       );
-      var U = w.mediaObject;
-      if (!U)
+      var V = A.mediaObject;
+      if (!V)
         return (
           o("WALogger")
             .ERROR(
@@ -82,25 +83,25 @@ __d(
                   " type: ",
                   "",
                 ])),
-              w.id.toString(),
-              w.type,
+              A.id.toString(),
+              A.type,
             )
             .sendLogs("media-fault: forwardMediaMsg msg without mediaObject"),
           Promise.reject(r("err")("non initialized media"))
         );
-      var V = w.mediaData.toJSON(),
-        H = o("WAWebFrontendMsgGetters").getMaybeChat(w),
-        G =
-          (H == null || (n = H.contact) == null || (n = n.id) == null
+      var H = A.mediaData.toJSON(),
+        G = o("WAWebFrontendMsgGetters").getMaybeChat(A),
+        z =
+          (G == null || (n = G.contact) == null || (n = n.id) == null
             ? void 0
             : n.isBot()) === !0,
-        z =
-          (a = H == null || (i = H.id) == null ? void 0 : i.toLogString()) !=
+        j =
+          (a = G == null || (i = G.id) == null ? void 0 : i.toLogString()) !=
           null
             ? a
             : "unknown",
-        j = V.mediaBlob instanceof r("WAWebMediaOpaqueData"),
-        K = (l = V.filehash) != null ? l : "none";
+        K = H.mediaBlob instanceof r("WAWebMediaOpaqueData"),
+        Q = (l = H.filehash) != null ? l : "none";
       (o("WALogger").LOG(
         u ||
           (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -112,199 +113,223 @@ __d(
             " dl=",
             "",
           ])),
-        z,
-        G,
-        V.type,
         j,
+        z,
+        H.type,
         K,
-        U.downloadStage,
+        Q,
+        V.downloadStage,
       ),
-        d(w, G) &&
-          !o("WAWebMediaMmsV4Upload").getBlobFromMediaObject(U) &&
+        m(A, z) &&
+          !o("WAWebMediaMmsV4Upload").getBlobFromMediaObject(V) &&
           (o("WALogger").LOG(
             c ||
               (c = babelHelpers.taggedTemplateLiteralLoose([
                 "[media-fwd] source blob missing, downloading",
               ])),
           ),
-          await w.downloadMedia({
+          await A.downloadMedia({
             downloadEvenIfExpensive: !0,
             rmrReason: o("WAWebWamEnumWebcRmrReasonCode").WEBC_RMR_REASON_CODE
               .SEND_TO_CHAT,
             isUserInitiated: !0,
           })),
-        V.preview != null && (V.preview = U.contentInfo._preview),
-        V.mediaBlob instanceof r("WAWebMediaOpaqueData") &&
-          V.mediaBlob.retain());
-      var Q = { mimetype: V.mimetype },
-        X = V.isGif ? babelHelpers.extends({}, Q, { isGif: !0 }) : Q;
-      V.type === o("WAWebMediaTypes").OUTWARD_TYPES.PTT &&
-        !o("WAWebMsgGetters").getHasOriginatedFromNewsletter(w) &&
-        (V.type = o("WAWebMediaTypes").OUTWARD_TYPES.AUDIO);
-      var Y = {
-          businessOwnerJid: w.businessOwnerJid,
-          productId: w.productId,
-          currencyCode: w.currencyCode,
-          priceAmount1000: w.priceAmount1000,
-          salePriceAmount1000: w.salePriceAmount1000,
-          retailerId: w.retailerId,
-          url: w.url,
-          productImageCount: w.productImageCount,
-          title: w.title,
-          description: w.description,
+        await _(A, V),
+        H.preview != null && (H.preview = V.contentInfo._preview),
+        H.mediaBlob instanceof r("WAWebMediaOpaqueData") &&
+          H.mediaBlob.retain());
+      var X = { mimetype: H.mimetype },
+        Y = H.isGif ? babelHelpers.extends({}, X, { isGif: !0 }) : X;
+      H.type === o("WAWebMediaTypes").OUTWARD_TYPES.PTT &&
+        !o("WAWebMsgGetters").getHasOriginatedFromNewsletter(A) &&
+        (H.type = o("WAWebMediaTypes").OUTWARD_TYPES.AUDIO);
+      var J = {
+          businessOwnerJid: A.businessOwnerJid,
+          productId: A.productId,
+          currencyCode: A.currencyCode,
+          priceAmount1000: A.priceAmount1000,
+          salePriceAmount1000: A.salePriceAmount1000,
+          retailerId: A.retailerId,
+          url: A.url,
+          productImageCount: A.productImageCount,
+          title: A.title,
+          description: A.description,
         },
-        J =
-          V.type === o("WAWebMediaTypes").OUTWARD_TYPES.DOCUMENT &&
-          (w.isFromTemplate || w.isDynamicReplyButtonsMsg),
         Z =
-          J || V.type === o("WAWebMediaTypes").OUTWARD_TYPES.PRODUCT
-            ? w.caption
+          H.type === o("WAWebMediaTypes").OUTWARD_TYPES.DOCUMENT &&
+          (A.isFromTemplate || A.isDynamicReplyButtonsMsg),
+        ee =
+          Z || H.type === o("WAWebMediaTypes").OUTWARD_TYPES.PRODUCT
+            ? A.caption
             : void 0;
-      (M &&
-        (V.type === o("WAWebMediaTypes").OUTWARD_TYPES.IMAGE ||
-          V.type === o("WAWebMediaTypes").OUTWARD_TYPES.VIDEO ||
-          V.type === o("WAWebMediaTypes").OUTWARD_TYPES.DOCUMENT ||
-          V.type === o("WAWebMediaTypes").OUTWARD_TYPES.STICKER_PACK) &&
-        (Z = w.caption),
-        V.type === o("WAWebMediaTypes").OUTWARD_TYPES.DOCUMENT &&
-          Z != null &&
-          Z === w.filename &&
+      (w &&
+        (H.type === o("WAWebMediaTypes").OUTWARD_TYPES.IMAGE ||
+          H.type === o("WAWebMediaTypes").OUTWARD_TYPES.VIDEO ||
+          H.type === o("WAWebMediaTypes").OUTWARD_TYPES.DOCUMENT ||
+          H.type === o("WAWebMediaTypes").OUTWARD_TYPES.STICKER_PACK) &&
+        (ee = A.caption),
+        H.type === o("WAWebMediaTypes").OUTWARD_TYPES.DOCUMENT &&
+          ee != null &&
+          ee === A.filename &&
           o("WAWebForwardDocCaptionGating").isForwardDocCaptionEnabled() &&
-          (Z = void 0),
-        o("WAWebBotUtils").isMetaAiBot($.id) &&
-          !r("isStringNullOrEmpty")(D) &&
-          r("isStringNullOrEmpty")(Z) &&
-          (Z = D));
-      var ee = o("WAWebMediaFastForwardUtils").canEnableFastForward($.contact),
-        te =
-          w.id.remote.isStatus() &&
-          o("WAWebStatusGatingUtils").isStatusReshareViewerFlowEnabled(),
+          (ee = void 0),
+        o("WAWebBotUtils").isMetaAiBot(P.id) &&
+          !r("isStringNullOrEmpty")(x) &&
+          r("isStringNullOrEmpty")(ee) &&
+          (ee = x));
+      var te = o("WAWebMediaFastForwardUtils").canEnableFastForward(P.contact),
         ne =
-          !te &&
+          A.id.remote.isStatus() &&
+          o("WAWebStatusGatingUtils").isStatusReshareViewerFlowEnabled(),
+        re =
+          !ne &&
           o("WAWebMediaFastForwardUtils").canEnableFastForward(
-            o("WAWebFrontendMsgGetters").getChat(w).contact,
+            o("WAWebFrontendMsgGetters").getChat(A).contact,
           ),
-        re = {
-          parentMsgKey: x == null ? void 0 : x.parentMsgKey,
-          associationType: x == null ? void 0 : x.associationType,
-          viewMode: x == null ? void 0 : x.viewMode,
-          pairedMediaType: B,
-          pathfinderAccountToken: W,
-          aiThreadInfo: T,
-          threadId: q,
-          onMsgKeyCreated: O != null ? O : void 0,
+        oe = {
+          parentMsgKey: $ == null ? void 0 : $.parentMsgKey,
+          associationType: $ == null ? void 0 : $.associationType,
+          viewMode: $ == null ? void 0 : $.viewMode,
+          pairedMediaType: W,
+          pathfinderAccountToken: q,
+          aiThreadInfo: D,
+          threadId: U,
+          onMsgKeyCreated: B != null ? B : void 0,
           forwardedFromWeb: !0,
-          canEnableFastForward: ee && ne,
-          caption: Z,
-          type: w.type,
-          mentionedJidList: w.mentionedJidList,
-          groupMentions: w.groupMentions,
+          canEnableFastForward: te && re,
+          caption: ee,
+          type: A.type,
+          mentionedJidList: A.mentionedJidList,
+          groupMentions: A.groupMentions,
           footer:
-            V.type === o("WAWebMediaTypes").OUTWARD_TYPES.PRODUCT
-              ? w.footer
+            H.type === o("WAWebMediaTypes").OUTWARD_TYPES.PRODUCT
+              ? A.footer
               : void 0,
           addEvenWhilePreparing:
-            w.type !== o("WAWebMsgType").MSG_TYPE.INTERACTIVE,
-          useBasePropsType: w.type === o("WAWebMsgType").MSG_TYPE.INTERACTIVE,
-          placeholderProps: X,
-          isForwarded: o("WAWebMsgGetters").getShouldDisplayAsForwarded(w),
+            A.type !== o("WAWebMsgType").MSG_TYPE.INTERACTIVE,
+          useBasePropsType: A.type === o("WAWebMsgType").MSG_TYPE.INTERACTIVE,
+          placeholderProps: Y,
+          isForwarded: o("WAWebMsgGetters").getShouldDisplayAsForwarded(A),
           forwardingScore: o(
             "WAWebForwardMediaUtils",
-          ).getMsgForwardingScoreWhenForwarded(w),
-          forwardReachScore: P,
-          multicast: F,
-          productMsgOptions: Y,
-          isAvatar: (m = w.isAvatar) != null ? m : !1,
-          isAiSticker: w.isAiSticker === !0 ? !0 : void 0,
+          ).getMsgForwardingScoreWhenForwarded(A),
+          forwardReachScore: N,
+          multicast: O,
+          productMsgOptions: J,
+          isAvatar: (d = A.isAvatar) != null ? d : !1,
+          isAiSticker: A.isAiSticker === !0 ? !0 : void 0,
           stickerAudio: o("WAWebSoundStickerUtils").getSendableStickerAudio(
-            w.stickerAudio,
-            $.id,
+            o("WAWebStickerSoundLink").getLinkedStickerAudio(A),
+            P.id,
           ),
           forwardedNewsletterMessageInfo: o(
             "WAWebGetNewsletterContextForForwardedMsg",
-          ).getNewsletterContextForForwardedMsg(w),
+          ).getNewsletterContextForForwardedMsg(A),
           forwardedAiBotMessageInfo: o(
             "WAWebGetAiBotContextForForwardedMsg",
-          ).getAiBotContextForForwardedMsg(w),
+          ).getAiBotContextForForwardedMsg(A),
           aiProvenance:
-            o("WAWebMsgGetters").getIsNewsletterMsg(w) &&
-            r("WAWebWid").isNewsletter($.id)
-              ? w.aiProvenance
+            o("WAWebMsgGetters").getIsNewsletterMsg(A) &&
+            r("WAWebWid").isNewsletter(P.id)
+              ? A.aiProvenance
               : void 0,
-          stickers: (p = w.stickers) != null ? p : void 0,
-          publisher: (_ = w.stickerPackPublisher) != null ? _ : void 0,
-          fileLength: (f = w.size) != null ? f : void 0,
+          stickers: (p = A.stickers) != null ? p : void 0,
+          publisher: (f = A.stickerPackPublisher) != null ? f : void 0,
+          fileLength: (g = A.size) != null ? g : void 0,
           description:
-            V.type === o("WAWebMediaTypes").OUTWARD_TYPES.STICKER_PACK &&
-            w.description != null
-              ? w.description
+            H.type === o("WAWebMediaTypes").OUTWARD_TYPES.STICKER_PACK &&
+            A.description != null
+              ? A.description
               : "",
-          stickerPackId: (g = w.stickerPackId) != null ? g : void 0,
-          thumbnailDirectPath: (h = w.thumbnailDirectPath) != null ? h : void 0,
-          thumbnailSha256: (y = w.thumbnailSha256) != null ? y : void 0,
-          thumbnailEncSha256: (C = w.thumbnailEncSha256) != null ? C : void 0,
-          trayIconFileName: (b = w.trayIconFileName) != null ? b : void 0,
-          stickerPackSize: (v = w.stickerPackSize) != null ? v : void 0,
+          stickerPackId: (h = A.stickerPackId) != null ? h : void 0,
+          thumbnailDirectPath: (y = A.thumbnailDirectPath) != null ? y : void 0,
+          thumbnailSha256: (C = A.thumbnailSha256) != null ? C : void 0,
+          thumbnailEncSha256: (b = A.thumbnailEncSha256) != null ? b : void 0,
+          trayIconFileName: (v = A.trayIconFileName) != null ? v : void 0,
+          stickerPackSize: (S = A.stickerPackSize) != null ? S : void 0,
           stickerPackChannelOrigin:
-            (S = w.stickerPackChannelOrigin) != null ? S : void 0,
+            (R = A.stickerPackChannelOrigin) != null ? R : void 0,
           interactiveAnnotations:
-            (R = w.interactiveAnnotations) != null ? R : void 0,
-          interactiveHeader: (L = w.interactiveHeader) != null ? L : void 0,
-          interactiveType: (E = w.interactiveType) != null ? E : void 0,
-          interactivePayload: (k = w.interactivePayload) != null ? k : void 0,
+            (L = A.interactiveAnnotations) != null ? L : void 0,
+          interactiveHeader: (E = A.interactiveHeader) != null ? E : void 0,
+          interactiveType: (k = A.interactiveType) != null ? k : void 0,
+          interactivePayload: (I = A.interactivePayload) != null ? I : void 0,
           nativeFlowInteractiveMsg:
-            w.interactiveType === r("WAWebInteractiveMessageType").NATIVE_FLOW
+            A.interactiveType === r("WAWebInteractiveMessageType").NATIVE_FLOW
               ? !0
               : void 0,
-          nativeFlowName: (I = w.nativeFlowName) != null ? I : void 0,
+          nativeFlowName: (T = A.nativeFlowName) != null ? T : void 0,
         },
-        oe = await new (r("WAWebMediaPrep"))(
-          r("nullthrows")(V.type),
-          Promise.resolve(V),
+        ae = await new (r("WAWebMediaPrep"))(
+          r("nullthrows")(H.type),
+          Promise.resolve(H),
         ).sendToChat({
-          chat: $,
+          chat: P,
           options: o(
             "WAWebGetNewsletterContextForForwardedMsg",
           ).maybeStripNewsletterForwardMetadata({
-            forwardable: re,
-            destination: $.id,
-            source: w.id.remote,
-            isOriginalMsgForwarded: w.isForwarded,
+            forwardable: oe,
+            destination: P.id,
+            source: A.id.remote,
+            isOriginalMsgForwarded: A.isForwarded,
             isQuestionOrQuestionReply:
-              w.isQuestion || w.questionReplyQuotedMessage != null,
+              A.isQuestion || A.questionReplyQuotedMessage != null,
           }),
         });
-      if (V.type === o("WAWebMediaTypes").OUTWARD_TYPES.STICKER) {
-        var ae,
-          ie,
+      if (H.type === o("WAWebMediaTypes").OUTWARD_TYPES.STICKER) {
+        var ie,
           le,
           se,
           ue,
           ce,
-          de = {
+          de,
+          me = {
             stickerSendOrigin: o("WAWebWamEnumStickerSendOriginType")
               .STICKER_SEND_ORIGIN_TYPE.FORWARD,
             stickerIsAi:
-              w.isAiSticker === !0 ||
-              ((ae = w.mediaData) == null ? void 0 : ae.isAiSticker) === !0,
-            stickerIsAnimated: !!((ie = w.mediaData) != null && ie.isAnimated),
+              A.isAiSticker === !0 ||
+              ((ie = A.mediaData) == null ? void 0 : ie.isAiSticker) === !0,
+            stickerIsAnimated: !!((le = A.mediaData) != null && le.isAnimated),
             stickerIsFirstParty: !!(
-              (le = w.mediaData) != null && le.isFirstParty
+              (se = A.mediaData) != null && se.isFirstParty
             ),
             stickerIsFromStickerMaker: !!(
-              (se = w.mediaData) != null && se.isFromStickerMaker
+              (ue = A.mediaData) != null && ue.isFromStickerMaker
             ),
-            stickerIsLottie: !!((ue = w.mediaData) != null && ue.isLottie),
+            stickerIsLottie: !!((ce = A.mediaData) != null && ce.isLottie),
           },
-          me = new (o("WAWebStickerSendWamEvent").StickerSendWamEvent)(de),
-          pe = o("WAWebWebpMetadata").getStickerMakerSourceType(
-            (ce = w.mediaData) == null ? void 0 : ce.stickerMakerSourceType,
+          pe = new (o("WAWebStickerSendWamEvent").StickerSendWamEvent)(me),
+          _e = o("WAWebWebpMetadata").getStickerMakerSourceType(
+            (de = A.mediaData) == null ? void 0 : de.stickerMakerSourceType,
           );
-        (pe != null && (me.stickerMakerSourceType = pe), me.commit());
+        (_e != null && (pe.stickerMakerSourceType = _e), pe.commit());
       }
-      return oe;
+      return ae;
     }
-    l.forwardMediaMsg = m;
+    async function _(e, t) {
+      if (
+        e.stickerAudio != null &&
+        (e.mediaData.stickerSoundSha256 === void 0 &&
+          (await e.downloadMedia({
+            downloadEvenIfExpensive: !0,
+            rmrReason: o("WAWebWamEnumWebcRmrReasonCode").WEBC_RMR_REASON_CODE
+              .SEND_TO_CHAT,
+            isUserInitiated: !0,
+          })),
+        await t.resolveWhenConsolidated(),
+        !o("WAWebStickerSoundLink").isStickerSoundLinked(e))
+      )
+        throw (
+          o("WALogger").WARN(
+            d ||
+              (d = babelHelpers.taggedTemplateLiteralLoose([
+                "[media-fwd] sticker does not name its sound, not forwarding",
+              ])),
+          ),
+          r("err")("sticker sound not linked")
+        );
+    }
+    l.forwardMediaMsg = p;
   },
   98,
 );

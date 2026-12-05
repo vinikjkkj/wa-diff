@@ -138,7 +138,6 @@ __d(
         .setSMBDataSharingSettingAction(t, n)
         .then(function (e) {
           return (
-            r("vulture")("m4kRbIav6Y5-J_7hNIBCoqEiCTg="),
             o("WALogger").LOG(
               u ||
                 (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -198,11 +197,10 @@ __d(
       "DFS - sets SMB Data Sharing setting to true locally (client-only, no server RPC; optional version)"),
       (ce.paramsToExecute = []));
     var de = function (t) {
-      (r("vulture")("EArX1enQK9FsqALnUgIup-czk5c="),
-        o("WAWebCTWADataSharingModel").CTWADataSharingModel.setValue(
-          o("WASmaxInBizSettingsEnums").ENUM_FALSE_NOTSET_TRUE.false,
-          t,
-        ),
+      (o("WAWebCTWADataSharingModel").CTWADataSharingModel.setValue(
+        o("WASmaxInBizSettingsEnums").ENUM_FALSE_NOTSET_TRUE.false,
+        t,
+      ),
         o("WALogger").LOG(
           p ||
             (p = babelHelpers.taggedTemplateLiteralLoose([

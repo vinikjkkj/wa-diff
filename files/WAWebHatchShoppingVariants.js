@@ -142,7 +142,10 @@ __d(
             : n.trim();
       return r === "" ? null : r != null ? r : null;
     }
-    ((l.resolveShoppingVariant = e), (l.isShoppingId = c), (l.decodeGroup = d));
+    ((l.resolveShoppingVariant = e),
+      (l.isShoppingId = c),
+      (l.decodeGroup = d),
+      (l.outOfStock = _));
   },
   98,
 );

@@ -36,7 +36,6 @@ __d(
         "newMedia",
         "pollResults",
         "openPoll",
-        "pollGroup",
         "saveContact",
       ],
       p = new Set(["joinRequests", "groupSuggestions"]);
@@ -137,7 +136,7 @@ __d(
                 e === "restrictedChats" ||
                 e === "newMedia"
               ? "yourGroups"
-              : e === "pollResults" || e === "openPoll" || e === "pollGroup"
+              : e === "pollResults" || e === "openPoll"
                 ? "polls"
                 : e === "saveContact"
                   ? "suggestedContacts"

@@ -235,8 +235,9 @@ __d(
     function m(e) {
       var t = e.duplicateMsgReceiptInfo,
         n = e.msg,
-        r = e.receiptInfo;
-      return n == null && (r != null || t != null);
+        r = e.receiptInfo,
+        o = e.retryReceiptInfo;
+      return n == null && (r != null || t != null || o != null);
     }
     var p = new c(),
       _ = new u();

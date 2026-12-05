@@ -13,25 +13,46 @@ __d(
       u =
         e !== void 0
           ? e
-          : (e = n("WAWebWorkDirectoryFetchMemberProfileJobQuery.graphql"));
-    async function c(e) {
+          : (e = n("WAWebWorkDirectoryFetchMemberProfileJobQuery.graphql")),
+      c = new Map([
+        ["SUNDAY", 0],
+        ["MONDAY", 1],
+        ["TUESDAY", 2],
+        ["WEDNESDAY", 3],
+        ["THURSDAY", 4],
+        ["FRIDAY", 5],
+        ["SATURDAY", 6],
+      ]),
+      d = new Map();
+    function m(e) {
+      var t = e.toString(),
+        n = d.get(t);
+      if (n != null) return n;
+      var r = p(e).finally(function () {
+        d.delete(t);
+      });
+      return (d.set(t, r), r);
+    }
+    async function p(e) {
       await o("WAWebCanonicalUtils").waitForCanonicalPresent();
       try {
-        var t = await o("WAWebRelayClient").fetchQuery(
+        var t,
+          n = await o("WAWebRelayClient").fetchQuery(
             u,
             { lid: e.user },
             { environmentType: "whatsapp_web", fetchPolicy: "network-only" },
           ),
-          n =
-            t == null
+          a =
+            n == null
               ? void 0
-              : t.xwa_whatsapp_for_work_employee_directory_member;
-        return n == null
+              : n.xwa_whatsapp_for_work_employee_directory_member;
+        return a == null
           ? null
           : {
-              companyName: d(n.company_name),
-              designation: d(n.designation),
-              team: d(n.team),
+              companyName: _(a.company_name),
+              designation: _(a.designation),
+              team: _(a.team),
+              workHours: f((t = a.work_hours) == null ? void 0 : t.intervals),
             };
       } catch (e) {
         return (
@@ -48,11 +69,23 @@ __d(
         );
       }
     }
-    function d(e) {
+    function _(e) {
       var t = e == null ? void 0 : e.trim();
       return t == null || t === "" ? null : t;
     }
-    l.fetchWorkDirectoryMemberProfile = c;
+    function f(e) {
+      var t = (e != null ? e : []).flatMap(function (e) {
+        var t = e.day_of_week,
+          n = e.end_minute,
+          r = e.start_minute,
+          o = t == null ? null : c.get(t);
+        return o == null || r == null || n == null
+          ? []
+          : [{ day: o, startMinute: r, endMinute: n }];
+      });
+      return t.length === 0 ? null : t;
+    }
+    l.fetchWorkDirectoryMemberProfile = m;
   },
   98,
 );

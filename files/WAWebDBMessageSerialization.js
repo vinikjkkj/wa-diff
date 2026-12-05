@@ -401,7 +401,8 @@ __d(
           version: r,
         });
     }
-    ((l.messageFromDbRow = d),
+    ((l.HISTORY_SYNC_ROWID_BOUNDARY = e),
+      (l.messageFromDbRow = d),
       (l.getGatedOffStatusMentionFutureproof = p),
       (l.movFieldFromOpaqueDataBackToMsg = g),
       (l.dbRowFromMessage = h),

@@ -242,6 +242,7 @@ __d(
         backupDeviceId: [3, e.TYPES.UINT64],
         epochs: [4, e.FLAGS.REPEATED | e.TYPES.MESSAGE, O],
         orfClientKey: [5, e.TYPES.BYTES],
+        waCanonicalUserFbid: [6, e.TYPES.UINT64],
       }),
       (M.name = "TEELabyrinthContext"),
       (M.internalSpec = {

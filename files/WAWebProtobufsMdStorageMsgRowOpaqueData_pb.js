@@ -92,6 +92,7 @@ __d(
         sharableEventInviteCoverImageHandle: [67, e.TYPES.STRING],
         sharableEventInviteLastUpdatedTsUsec: [68, e.TYPES.INT64],
         reportingTokenContentInfo: [69, e.TYPES.MESSAGE, p],
+        pollShuffleOptions: [70, e.TYPES.BOOL],
       }),
       (p.name = "MsgOpaqueData$ReportingTokenContentInfo"),
       (p.internalSpec = {
@@ -160,6 +161,7 @@ __d(
         addOptionMsgKey: [3, e.TYPES.STRING],
         localId: [4, e.TYPES.UINT32],
         addOptionMsgT: [5, e.TYPES.UINT32],
+        authoredIndex: [6, e.TYPES.UINT32],
       }),
       (l.MsgOpaqueData$PollType = s),
       (l.MsgOpaqueData$PollContentType = u),

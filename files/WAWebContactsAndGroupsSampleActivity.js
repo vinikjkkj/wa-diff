@@ -38,11 +38,11 @@ __d(
       _ = new (r("WAWebEventEmitter"))(),
       f = new Set(),
       g = null;
-    function h(t) {
-      var n = v();
+    function h(e) {
+      var t = v();
       return {
         adminPromotions: [
-          { by: m.sam, group: p.neighbourhood, t: t - u - 2 * s },
+          { by: m.sam, group: p.neighbourhood, t: e - u - 2 * s },
         ],
         birthdays: [
           {
@@ -60,63 +60,33 @@ __d(
         ],
         events: [
           {
-            createdAt: t - 3 * u,
+            createdAt: e - 3 * u,
             goingCount: 8,
             group: p.sundayLeague,
             key: "quiz-night",
             name: "Quiz night",
-            startTime: S(t, 2, 19, 30),
+            startTime: S(e, 2, 19, 30),
           },
           {
-            createdAt: t - 6 * u,
+            createdAt: e - 6 * u,
             goingCount: 12,
             group: p.bookClub,
             key: "december-meetup",
             name: "December meetup",
-            startTime: S(t, 5, 18, 30),
+            startTime: S(e, 5, 18, 30),
           },
         ],
-        groupSetups: [{ createdAt: t - 2 * s, group: p.flat }],
-        groupSuggestions: b(t, n),
-        growth: [
-          {
-            group: p.sundayLeague,
-            newestJoin: t - 6 * s,
-            suggestion: { count: 4, kind: "reviewJoining" },
-          },
-          {
-            group: p.classParents,
-            newestJoin: t - 2 * u,
-            suggestion: { count: 3, kind: "chooseAdmin" },
-          },
-        ],
-        joinRequests: C(t, n),
-        newMedia: [
-          {
-            fileName: "Menu.pdf",
-            group: p.supperClub,
-            key: "menu",
-            mimetype: "application/pdf",
-            sender: m.amara,
-            t: t - 20 * e,
-          },
-          {
-            fileName: "Fixtures 2027.pdf",
-            group: p.sundayLeague,
-            key: "fixtures",
-            mimetype: "application/pdf",
-            sender: m.leo,
-            t: t - 70 * e,
-          },
-        ],
+        groupSetups: [{ createdAt: e - 2 * s, group: p.flat }],
+        groupSuggestions: b(e, t),
+        joinRequests: C(e, t),
         pastEvents: [
           {
-            createdAt: t - 9 * u,
+            createdAt: e - 9 * u,
             goingCount: 10,
             group: p.sundayLeague,
             key: "five-a-side-final",
             name: "Five-a-side final",
-            startTime: S(t, -1, 20, 0),
+            startTime: S(e, -1, 20, 0),
           },
         ],
         polls: [
@@ -132,7 +102,7 @@ __d(
             ],
             question: "Team offsite: which day works best?",
             selectableOptionsCount: 1,
-            t: t - u,
+            t: e - u,
             voterCount: 13,
           },
           {
@@ -146,7 +116,7 @@ __d(
             ],
             question: "Friday lunch: pizza or sushi?",
             selectableOptionsCount: 1,
-            t: t - 3 * s,
+            t: e - 3 * s,
             voterCount: 5,
           },
           {
@@ -161,16 +131,7 @@ __d(
             ],
             question: "Where should we hike on Saturday?",
             selectableOptionsCount: 0,
-            t: t - u - 5 * s,
-            voterCount: 6,
-          },
-        ],
-        pollGroups: [
-          {
-            group: p.supperClub,
-            optionName: "Yes",
-            question: "Dinner on Thursday?",
-            t: t - 10 * e,
+            t: e - u - 5 * s,
             voterCount: 6,
           },
         ],

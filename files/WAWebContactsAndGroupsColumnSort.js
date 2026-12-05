@@ -4,15 +4,20 @@ __d(
   function (t, n, r, o, a, i, l) {
     function e(e, t, n, r) {
       if (e == null || !e.sorts.includes(n)) return null;
-      var o = u(e.sorts, t, n, r);
+      var o = c(e.sorts, t, n, r);
       return {
         isReversed: r != null && t === r,
         onPress: function () {
-          o != null && s(o, e.onChange);
+          o != null && u(o, e.onChange);
         },
       };
     }
-    function s(e, t) {
+    function s(e) {
+      return e.flatMap(function (e) {
+        return e.reverseSort != null ? [e.sort, e.reverseSort] : [e.sort];
+      });
+    }
+    function u(e, t) {
       (o("WAWebContactsAndGroupsLogging").logPeopleAction({
         action: "sort",
         surface: "toolbar",
@@ -20,10 +25,12 @@ __d(
       }),
         t(e));
     }
-    function u(e, t, n, r) {
+    function c(e, t, n, r) {
       return t !== n ? n : r != null && e.includes(r) ? r : null;
     }
-    ((l.getColumnSort = e), (l.pickContactsAndGroupsSort = s));
+    ((l.getColumnSort = e),
+      (l.getHeaderSorts = s),
+      (l.pickContactsAndGroupsSort = u));
   },
   98,
 );

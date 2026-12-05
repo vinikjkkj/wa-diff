@@ -44,8 +44,7 @@ __d(
     p.doc =
       "Upload Crashlogs with reason: testing, or supply a reason. Dev env blocks all uploads but: testing";
     function _() {
-      (r("vulture")("_zLNjJc3ihneGYyNdA-FmjUp03I="),
-        o("WAWebTasksDailyStatsTask").logDailyStats());
+      o("WAWebTasksDailyStatsTask").logDailyStats();
     }
     _.doc = "log wam daily stats";
     function f() {

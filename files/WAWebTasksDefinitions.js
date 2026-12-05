@@ -105,67 +105,69 @@ __d(
       B,
       W,
       q,
-      U = (q = r("requireDeferred"))(
+      U,
+      V = (U = r("requireDeferred"))(
         "WAWebBizBroadcastAudienceRefreshJob",
       ).__setRef("WAWebTasksDefinitions"),
-      V = q("WAWebCanonicalCredentialRecoveryJob").__setRef(
+      H = U("WAWebCanonicalCredentialRecoveryJob").__setRef(
         "WAWebTasksDefinitions",
       ),
-      H = q("WAWebConsumerFetchQuickPromotions").__setRef(
+      G = U("WAWebConsumerFetchQuickPromotions").__setRef(
         "WAWebTasksDefinitions",
       ),
-      G = q("WAWebFetchQuickPromotions").__setRef("WAWebTasksDefinitions"),
-      z = q("WAWebPQSessionUpgradeJob").__setRef("WAWebTasksDefinitions"),
-      j = o("WATimeUtils").MINUTE_SECONDS * 15,
-      K = [
-        (W = o("WAWebTasksTaskType")).TaskType.AEA_CONSUMER_BACKFILL,
-        W.TaskType.CANONICAL_ENT_TOKEN_REFRESH,
-        W.TaskType.CLEAN_TC_TOKENS,
-        W.TaskType.LOG_DAILY_STATS,
-        W.TaskType.ROTATE_KEY,
-        W.TaskType.SYNC_AB_PROPS,
-        W.TaskType.SYNC_CONTACTS,
-        W.TaskType.REPORT_SYNCD_ACTION_STAT,
-        W.TaskType.LT_HASH_CHECK,
-        W.TaskType.REQUEST_ALL_SYNCD_MISSING_KEYS,
-        W.TaskType.REPORT_SYNCD_KEY_STATS,
-        W.TaskType.SYNCD_SYNC_ALL_COLLECTIONS,
-        W.TaskType.CLEAN_ORPHAN_ADD_ONS,
-        W.TaskType.CLEAN_POLL_PENDING_UPDATES,
-        W.TaskType.CLEAN_EXPIRED_UTM,
-        W.TaskType.SEND_NON_MESSAGE_DATA_REQUEST,
-        W.TaskType.LOG_HISTORY_SYNC_STATUS_AFTER_PAIRING,
-        W.TaskType.DELETE_NEWSLETTER_PREVIEW_CHATS,
-        W.TaskType.REPORT_DB_VERSIONS,
-        W.TaskType.UPDATE_EXPIRED_TEXT_STATUS,
-        W.TaskType.RESTART_RECENT_SYNC,
-        W.TaskType.CLEANUP_REPORTING_TABLE,
-        W.TaskType.CLEANUP_GROUP_HISTORY_REPORTING_TOKEN_TABLE,
-        W.TaskType.CLEANUP_SCHEDULED_MSG_REVEAL_KEYS,
-        W.TaskType.CLEANUP_COEXV2_MESSAGING_STORES,
-        W.TaskType.WAFFLE_SCHEDULED_TASKS,
-        W.TaskType.CLEAR_GALAXY_FLOWS_CACHE,
-        W.TaskType.CLEAR_FALCO_BUFFER,
-        W.TaskType.SEND_WAM_FINGERPRINT,
-        W.TaskType.INACTIVE_GROUP_LID_MIGRATION,
-        W.TaskType.QUERY_MISSING_PARENT_GROUPS,
-        W.TaskType.CLEAN_META_AI_BOT_SESSION,
-        W.TaskType.PURGE_QPL_STORAGE,
-        W.TaskType.CLEAN_WEBTP_SHARED_SESSIONS,
-        W.TaskType.CLEAN_EXPIRED_QUARANTINE_DATA,
-        W.TaskType.CLEAN_EXPIRED_MUSIC_LYRICS,
-        W.TaskType.OPUS_MIGRATION,
-        W.TaskType.PQ_SESSION_UPGRADE,
-        W.TaskType.FETCH_QUICK_PROMOTIONS,
-        W.TaskType.SYNC_ORGS,
+      z = U("WAWebFetchQuickPromotions").__setRef("WAWebTasksDefinitions"),
+      j = U("WAWebPQSessionUpgradeJob").__setRef("WAWebTasksDefinitions"),
+      K = U("WAWebUploadPQPrekeysJob").__setRef("WAWebTasksDefinitions"),
+      Q = o("WATimeUtils").MINUTE_SECONDS * 15,
+      X = [
+        (q = o("WAWebTasksTaskType")).TaskType.AEA_CONSUMER_BACKFILL,
+        q.TaskType.CANONICAL_ENT_TOKEN_REFRESH,
+        q.TaskType.CLEAN_TC_TOKENS,
+        q.TaskType.LOG_DAILY_STATS,
+        q.TaskType.ROTATE_KEY,
+        q.TaskType.SYNC_AB_PROPS,
+        q.TaskType.SYNC_CONTACTS,
+        q.TaskType.REPORT_SYNCD_ACTION_STAT,
+        q.TaskType.LT_HASH_CHECK,
+        q.TaskType.REQUEST_ALL_SYNCD_MISSING_KEYS,
+        q.TaskType.REPORT_SYNCD_KEY_STATS,
+        q.TaskType.SYNCD_SYNC_ALL_COLLECTIONS,
+        q.TaskType.CLEAN_ORPHAN_ADD_ONS,
+        q.TaskType.CLEAN_POLL_PENDING_UPDATES,
+        q.TaskType.CLEAN_EXPIRED_UTM,
+        q.TaskType.SEND_NON_MESSAGE_DATA_REQUEST,
+        q.TaskType.LOG_HISTORY_SYNC_STATUS_AFTER_PAIRING,
+        q.TaskType.DELETE_NEWSLETTER_PREVIEW_CHATS,
+        q.TaskType.REPORT_DB_VERSIONS,
+        q.TaskType.UPDATE_EXPIRED_TEXT_STATUS,
+        q.TaskType.RESTART_RECENT_SYNC,
+        q.TaskType.CLEANUP_REPORTING_TABLE,
+        q.TaskType.CLEANUP_GROUP_HISTORY_REPORTING_TOKEN_TABLE,
+        q.TaskType.CLEANUP_SCHEDULED_MSG_REVEAL_KEYS,
+        q.TaskType.CLEANUP_COEXV2_MESSAGING_STORES,
+        q.TaskType.WAFFLE_SCHEDULED_TASKS,
+        q.TaskType.CLEAR_GALAXY_FLOWS_CACHE,
+        q.TaskType.CLEAR_FALCO_BUFFER,
+        q.TaskType.SEND_WAM_FINGERPRINT,
+        q.TaskType.INACTIVE_GROUP_LID_MIGRATION,
+        q.TaskType.QUERY_MISSING_PARENT_GROUPS,
+        q.TaskType.CLEAN_META_AI_BOT_SESSION,
+        q.TaskType.PURGE_QPL_STORAGE,
+        q.TaskType.CLEAN_WEBTP_SHARED_SESSIONS,
+        q.TaskType.CLEAN_EXPIRED_QUARANTINE_DATA,
+        q.TaskType.CLEAN_EXPIRED_MUSIC_LYRICS,
+        q.TaskType.OPUS_MIGRATION,
+        q.TaskType.PQ_SESSION_UPGRADE,
+        q.TaskType.FETCH_QUICK_PROMOTIONS,
+        q.TaskType.SYNC_ORGS,
       ],
-      Q = [
-        W.TaskType.CLEANUP_3PD_SIGNALS_TABLE,
-        W.TaskType.CLEANUP_STALE_CAMPAIGNS,
-        W.TaskType.REFRESH_AUDIENCE_EXPRESSIONS,
+      Y = [
+        q.TaskType.CLEANUP_3PD_SIGNALS_TABLE,
+        q.TaskType.CLEANUP_STALE_CAMPAIGNS,
+        q.TaskType.REFRESH_AUDIENCE_EXPRESSIONS,
       ],
-      X = [W.TaskType.LOG_DB_ROW_COUNTS, W.TaskType.MONITOR_DB_STORAGE];
-    function Y(t) {
+      J = [q.TaskType.LOG_DB_ROW_COUNTS, q.TaskType.MONITOR_DB_STORAGE];
+    function Z(t) {
       return t === o("WAWebTasksTaskType").TaskType.AEA_CONSUMER_BACKFILL
         ? n("cr:878") == null
           ? void 0
@@ -302,7 +304,7 @@ __d(
                                 "RotateKeyTask skip first run",
                               ])),
                           );
-                        else
+                        else {
                           try {
                             await o(
                               "WAWebServicedJobs",
@@ -327,6 +329,8 @@ __d(
                               o("WATimeUtils").HOUR_SECONDS
                             );
                           }
+                          ee();
+                        }
                         return 27 * o("WATimeUtils").DAY_SECONDS;
                       }
                     : t === o("WAWebTasksTaskType").TaskType.SYNC_AB_PROPS
@@ -830,7 +834,7 @@ __d(
                                                                       },
                                                                     );
                                                                 }
-                                                                return j;
+                                                                return Q;
                                                               }
                                                             : t ===
                                                                 o(
@@ -893,13 +897,13 @@ __d(
                                                                             )),
                                                                       );
                                                                       var e =
-                                                                          await G.load(),
+                                                                          await z.load(),
                                                                         t =
                                                                           e.fetchQuickPromotions;
                                                                       await t();
                                                                     } else {
                                                                       var n =
-                                                                          await H.load(),
+                                                                          await G.load(),
                                                                         r =
                                                                           n.fetchConsumerQuickPromotions;
                                                                       (o(
@@ -1121,7 +1125,7 @@ __d(
                                                                                     )
                                                                                       .DAY_SECONDS;
                                                                                   var e =
-                                                                                      await V.load(),
+                                                                                      await H.load(),
                                                                                     t =
                                                                                       e.maybeRecoverCanonicalCredentials,
                                                                                     r =
@@ -1450,7 +1454,7 @@ __d(
                                                                                                         .DAY_SECONDS;
                                                                                                     try {
                                                                                                       var t =
-                                                                                                          await z.load(),
+                                                                                                          await j.load(),
                                                                                                         n =
                                                                                                           t.runPQSessionUpgradeJob;
                                                                                                       return await n(
@@ -1505,7 +1509,7 @@ __d(
                                                                                                           .HOUR_SECONDS;
                                                                                                       try {
                                                                                                         var t =
-                                                                                                            await U.load(),
+                                                                                                            await V.load(),
                                                                                                           n =
                                                                                                             t.refreshTimeBasedAudiences;
                                                                                                         await n();
@@ -1545,7 +1549,25 @@ __d(
                                                                                                       );
                                                                                                     })();
     }
-    function J() {
+    function ee() {
+      K.load()
+        .then(function (e) {
+          var t = e.generateAndUploadPQPreKeys;
+          return t();
+        })
+        .catch(function (e) {
+          o("WALogger")
+            .WARN(
+              B ||
+                (B = babelHelpers.taggedTemplateLiteralLoose([
+                  "RotateKeyTask: PQ prekey re-upload failed",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("pq-prekeys-reupload-failed");
+        });
+    }
+    function te() {
       return {
         scheduledTimeResolver: {
           get: function (t) {
@@ -1562,12 +1584,12 @@ __d(
         },
       };
     }
-    function Z(e) {
-      var t = Y(e);
+    function ne(e) {
+      var t = Z(e);
       t != null &&
         (o("WALogger").LOG(
-          B ||
-            (B = babelHelpers.taggedTemplateLiteralLoose([
+          W ||
+            (W = babelHelpers.taggedTemplateLiteralLoose([
               "maybeRegisterTask: registering task ",
               "",
             ])),
@@ -1575,13 +1597,13 @@ __d(
         ),
         o("WATaskScheduler").registerTask(e, t));
     }
-    function ee() {
-      (o("WATaskScheduler").startScheduler(J()),
-        K.forEach(Z),
-        o("WAWebMobilePlatforms").isSMB() && Q.forEach(Z),
-        r("gkx")("26258") || X.forEach(Z));
+    function re() {
+      (o("WATaskScheduler").startScheduler(te()),
+        X.forEach(ne),
+        o("WAWebMobilePlatforms").isSMB() && Y.forEach(ne),
+        r("gkx")("26258") || J.forEach(ne));
     }
-    l.registerTasks = ee;
+    l.registerTasks = re;
   },
   98,
 );

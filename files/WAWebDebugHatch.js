@@ -96,7 +96,6 @@ __d(
       ],
       C = 20;
     function b(e) {
-      r("vulture")("wlq-zwElmIwiAD9YMcv4TZNeQmQ=");
       var t = y[e % y.length],
         n = e + 1;
       return {
@@ -116,10 +115,7 @@ __d(
       };
     }
     function v() {
-      return (
-        r("vulture")("MWJEMl4OYzvNLyAtiZD_VTkzbYI="),
-        r("WAWebHatchPayloadDebugStore").getRecords()
-      );
+      return r("WAWebHatchPayloadDebugStore").getRecords();
     }
     v.doc =
       "List the Hatch AIMetadataOperation payloads captured this session (inbound events/responses, outbound reqs) with their raw envelope, decoded form, and timestamps";
@@ -134,39 +130,37 @@ __d(
       { kind: "deny", labelText: "Deny", alwaysScope: "" },
     ];
     function L() {
-      (r("vulture")("m7UsmatbglVakxVfJ8-k1GyY_4s="),
-        o("WDSDialogBridge").openWDSDialog(
-          g.jsx(r("WAWebHatchApprovalDialog.react"), {
-            decisionOptions: R,
-            description: "Create an email draft to xyz@meta.com",
-            onDecide: function (n) {
-              (r("vulture")("bYxMm1k7jUB__1BNNnDCU5wbveA="),
-                o("WALogger").LOG(
-                  e ||
-                    (e = babelHelpers.taggedTemplateLiteralLoose([
-                      "[debugHatch] Hatch approval option selected: ",
-                      "",
-                    ])),
-                  n.kind,
-                ),
-                o("WDSDialogBridge").closeWDSDialog());
-            },
-            onDismiss: o("WDSDialogBridge").closeWDSDialog,
-            summary: g.jsx("span", {
-              children: "Hatch wants to draft an email in Gmail",
-            }),
+      o("WDSDialogBridge").openWDSDialog(
+        g.jsx(r("WAWebHatchApprovalDialog.react"), {
+          decisionOptions: R,
+          description: "Create an email draft to xyz@meta.com",
+          onDecide: function (n) {
+            (r("vulture")("bYxMm1k7jUB__1BNNnDCU5wbveA="),
+              o("WALogger").LOG(
+                e ||
+                  (e = babelHelpers.taggedTemplateLiteralLoose([
+                    "[debugHatch] Hatch approval option selected: ",
+                    "",
+                  ])),
+                n.kind,
+              ),
+              o("WDSDialogBridge").closeWDSDialog());
+          },
+          onDismiss: o("WDSDialogBridge").closeWDSDialog,
+          summary: g.jsx("span", {
+            children: "Hatch wants to draft an email in Gmail",
           }),
-        ));
+        }),
+      );
     }
     ((L.doc = "Opens the Hatch approval options dialog"),
       (L.paramsToExecute = []));
     function E(e) {
-      (e === void 0 && (e = 3), r("vulture")("IBxTcDCDXbpdYM_QQNXWUQws1Zo="));
+      e === void 0 && (e = 3);
       var t = Math.max(1, Math.min(e, C));
       return Array.from({ length: t }, function (e, t) {
-        r("vulture")("_GtiTIikZI9O83uy7DgmchMXSNM=");
         var n = b(t),
-          a = {
+          r = {
             type: "event",
             requestId: null,
             event: {
@@ -205,7 +199,7 @@ __d(
           };
         return (
           o("WAWebHandleHatchMetadataSync").handleHatchMetadataSync(
-            a,
+            r,
             "debug-" + n.approvalId,
             o("WAWebHatchBookingCardsBackendGating")
               .isHatchBookingCardsEnabledOnBackend,
@@ -251,8 +245,7 @@ __d(
       "Inject a synthetic Hatch Spaces snapshot through the real decode -> reduce -> manager pipeline. The Library that shows it needs ai_hatch_space_enabled (on dev-web, ?ai_hatch_space_enabled=true). The rows cover a favorite, a Space published on muse.ai, one built but never published, one that needs attention, one still building, and two never opened, so the catalog exercises every state and the full display order. One row declares an icon whose descriptor is synthetic, so it decodes but never downloads. A real snapshot replaces the injected catalog. Read the result with Debug.hatchSpaces(); call Debug.hatchInjectSpaces() again to replace the catalog. Returns the number of rows sent."),
       (D.paramsToExecute = []));
     function x() {
-      (r("vulture")("nBQ5SwFxY0Qs8tZdinzEMIpdnwE="),
-        o("WAWebHatchSpacesDebug").debugClearHatchSpaces());
+      o("WAWebHatchSpacesDebug").debugClearHatchSpaces();
     }
     ((x.doc =
       "Reset the Hatch Spaces catalog to its state before any snapshot"),
@@ -457,11 +450,10 @@ Run it in the Muse chat. The card needs the Jarvis renderer and ai_hatch_peer_pa
 Pass 'invite', 'accept' or 'confirm' to check that an action WhatsApp has no card for falls back to that text. Gone after a reload.`),
       (F.paramsToExecute = ["share"]));
     async function O(e) {
-      (e === void 0 &&
+      e === void 0 &&
         (e = o(
           "WAWebHatchMinPrimaryVersions",
-        ).HATCH_OCT_12_BUNDLE_MIN_PRIMARY_VERSION),
-        r("vulture")("3UqZCxLVFzNUdi9R1eAB0VJF4i8="));
+        ).HATCH_OCT_12_BUNDLE_MIN_PRIMARY_VERSION);
       var t =
         e != null
           ? e

@@ -6,6 +6,7 @@ __d(
     "WAWebBizAiAgentGating",
     "WAWebBizAiAgentStatusUtils",
     "WAWebBizAiCapiThreadControl",
+    "WAWebBizAiHandoffToSuggestions",
     "WAWebBizAiMuteUnmuteErrorDrawer.react",
     "WAWebBizAiReadyToBuyHandoff",
     "WAWebModalManager",
@@ -21,8 +22,9 @@ __d(
       d = { skipSideEffects: !0 },
       m = 1e3,
       p = "AUTO_ENABLED_SUGGESTED_REPLIES",
-      _ = new WeakMap();
-    function f(e) {
+      _ = "READY_TO_BUY",
+      f = new WeakMap();
+    function g(e) {
       return e ===
         o("WAWebProtobufsE2E.pb")
           .Message$CloudAPIThreadControlNotification$CloudAPIThreadControl
@@ -34,8 +36,8 @@ __d(
             .Message$CloudAPIThreadControlNotification$CloudAPIThreadControl
             .CONTROL_TAKEN;
     }
-    function g(e) {
-      var t = _.get(e);
+    function h(e) {
+      var t = f.get(e);
       return (
         t == null &&
           ((t = {
@@ -45,11 +47,11 @@ __d(
             inFlight: !1,
             pendingMutations: 0,
           }),
-          _.set(e, t)),
+          f.set(e, t)),
         t
       );
     }
-    function h(e, t) {
+    function y(e, t) {
       return (
         (e.pendingMutations += 1),
         t().finally(function () {
@@ -57,13 +59,13 @@ __d(
         })
       );
     }
-    function y(e) {
-      var t = g(e),
+    function C(e) {
+      var t = h(e),
         n = e.isAiHandoff,
         r = e.aiHandoffStartedAt;
       return (
         t.inFlight
-          ? (t.desired = f(t.desired))
+          ? (t.desired = g(t.desired))
           : ((t.serverConfirmed = e.capiThreadControl),
             (t.desired = o("WAWebBizAiAgentStatusUtils").isChatAiEnabled(e)
               ? o("WAWebProtobufsE2E.pb")
@@ -76,8 +78,8 @@ __d(
         t.inFlight
           ? Promise.resolve(!0)
           : ((t.inFlight = !0),
-            h(t, function () {
-              return C({
+            y(t, function () {
+              return b({
                 chat: e,
                 previousAiHandoffStartedAt: r,
                 previousIsAiHandoff: n,
@@ -89,7 +91,7 @@ __d(
             }))
       );
     }
-    async function C(t) {
+    async function b(t) {
       var n = t.chat,
         a = t.previousAiHandoffStartedAt,
         i = t.previousIsAiHandoff,
@@ -127,8 +129,8 @@ __d(
       return m
         ? ((s.serverConfirmed = u),
           p != null && (s.watermarkMs = Math.max(s.watermarkMs, p)),
-          b(n),
-          C({
+          v(n),
+          b({
             chat: n,
             previousAiHandoffStartedAt: a,
             previousIsAiHandoff: i,
@@ -155,7 +157,7 @@ __d(
           ),
           !1);
     }
-    function b(e) {
+    function v(e) {
       o("WAWebBizAiCapiThreadControl")
         .setAiLastHandoffActor(e, "BUSINESS")
         .catch(function (e) {
@@ -170,37 +172,37 @@ __d(
             .sendLogs("maiba-record-business-toggle-actor-fail");
         });
     }
-    function v(e, t) {
-      return h(g(e), t);
+    function S(e, t) {
+      return y(h(e), t);
     }
-    function S(e, t, n) {
-      var r = g(e);
+    function R(e, t, n) {
+      var r = h(e);
       (n != null && (r.watermarkMs = Math.max(r.watermarkMs, n)),
         (r.serverConfirmed = t));
     }
-    async function R(e) {
+    async function L(e) {
       var t = e.chat,
         n = e.options,
         r = e.status,
         a = e.timestampMs,
-        i = g(t);
+        i = h(t);
       if (a != null) {
-        if (L(a, i.watermarkMs)) return "stale";
+        if (E(a, i.watermarkMs)) return "stale";
         i.watermarkMs = Math.max(i.watermarkMs, a);
       }
       if (i.pendingMutations > 0) return "pending";
-      var l = I(t, r, n);
+      var l = D(t, r, n);
       if (
         ((i.serverConfirmed = r), (i.desired = r), t.capiThreadControl !== r)
       ) {
-        var s = T(t, n, l),
+        var s = x(t, n, l),
           u =
             s == null
               ? o("WAWebBizAiCapiThreadControl").setCapiThreadControl(t, r)
               : o("WAWebBizAiCapiThreadControl").setCapiThreadControl(t, r, s);
-        return (E(t, n), await u, "applied");
+        return (k(t, n), I(t, r, n, a), await u, "applied");
       }
-      var c = x({
+      var c = P({
           chat: t,
           suggestedRepliesEnabled:
             n == null ? void 0 : n.suggestedRepliesEnabled,
@@ -209,18 +211,32 @@ __d(
           l != null
             ? o("WAWebBizAiCapiThreadControl").setAiLastHandoffActor(t, l)
             : Promise.resolve();
-      return (E(t, n), await Promise.all([c, d]), "applied");
+      return (k(t, n), await Promise.all([c, d]), "applied");
     }
-    function L(e, t) {
+    function E(e, t) {
       return o("WAWebBizAiAgentGating").isCompanionThreadSyncFixEnabled()
         ? Math.floor(e / m) < Math.floor(t / m)
         : e <= t;
     }
-    function E(e, t) {
+    function k(e, t) {
       var n = t == null ? void 0 : t.handoffReason;
       n != null && o("WAWebBizAiReadyToBuyHandoff").recordAiHandoffReason(e, n);
     }
-    function k(e, t, n) {
+    function I(e, t, n, r) {
+      var a;
+      t ===
+        o("WAWebProtobufsE2E.pb")
+          .Message$CloudAPIThreadControlNotification$CloudAPIThreadControl
+          .CONTROL_PASSED &&
+        !$(n) &&
+        (n == null ? void 0 : n.suggestedRepliesEnabled) === !0 &&
+        n.handoffReason !== _ &&
+        n.handoffReason !== p &&
+        ((a = n.lastHandoffActor) == null ? void 0 : a.actor) === "AI" &&
+        o("WAWebBizAiAgentGating").isHandoffToSuggestionsEnabled() &&
+        o("WAWebBizAiHandoffToSuggestions").recordHandoffToSuggestions(e, r);
+    }
+    function T(e, t, n) {
       return (
         e.capiThreadControl !== t ||
         (t ===
@@ -231,18 +247,18 @@ __d(
           (e.suggestedRepliesEnabled === !0) !== n)
       );
     }
-    function I(e, t, n) {
+    function D(e, t, n) {
       var r = n == null ? void 0 : n.lastHandoffActor;
       return r == null
         ? null
         : r.actor != null
           ? r.actor
-          : k(e, t, n == null ? void 0 : n.suggestedRepliesEnabled)
+          : T(e, t, n == null ? void 0 : n.suggestedRepliesEnabled)
             ? "UNKNOWN"
             : null;
     }
-    function T(e, t, n) {
-      var r = D(t) ? babelHelpers.extends({}, d) : {},
+    function x(e, t, n) {
+      var r = $(t) ? babelHelpers.extends({}, d) : {},
         o = t == null ? void 0 : t.suggestedRepliesEnabled;
       return (
         typeof o == "boolean" &&
@@ -252,14 +268,14 @@ __d(
         Object.keys(r).length > 0 ? r : null
       );
     }
-    function D(e) {
+    function $(e) {
       return (
         (e == null ? void 0 : e.suppressNotification) === !0 ||
         ((e == null ? void 0 : e.handoffReason) === p &&
           !o("WAWebBizAiAgentGating").isAutoSuggestionsModeSyncDisabled())
       );
     }
-    function x(e) {
+    function P(e) {
       var t = e.chat,
         n = e.suggestedRepliesEnabled;
       return typeof n != "boolean"
@@ -268,10 +284,10 @@ __d(
           ? t.setSuggestedRepliesEnabled(n)
           : Promise.resolve();
     }
-    ((l.mutateAiReplyStatus = y),
-      (l.trackAiReplyMutation = v),
-      (l.recordAiReplyServerConfirmation = S),
-      (l.applyServerEchoThreadControl = R));
+    ((l.mutateAiReplyStatus = C),
+      (l.trackAiReplyMutation = S),
+      (l.recordAiReplyServerConfirmation = R),
+      (l.applyServerEchoThreadControl = L));
   },
   98,
 );

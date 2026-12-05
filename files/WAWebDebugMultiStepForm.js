@@ -159,7 +159,6 @@ __d(
       "Receive a party planning multi-step form example (3 ChoicePickers: radio, radio, checkbox) in the active chat"),
       (m.paramsToExecute = []));
     async function p() {
-      r("vulture")("_lNrn5JKrmpfNXiz9R34pDZPQb8=");
       var e = d(
         ["rating", "improvements"],
         [

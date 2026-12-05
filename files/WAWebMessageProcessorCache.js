@@ -93,7 +93,7 @@ __d(
               return (this.$16(t), (this.$7 = !0), this.createSnapshot(), a);
             ((this.$7 = !1), this.$17(t));
             var i = t.map(function (e) {
-              var t, n, r, o;
+              var t, n, r, o, a;
               return e.msg != null
                 ? "msg " +
                     ((t =
@@ -107,6 +107,9 @@ __d(
                       ((o = e.duplicateMsgReceiptInfo) == null
                         ? void 0
                         : o.externalId) ||
+                      ((a = e.retryReceiptInfo) == null
+                        ? void 0
+                        : a.externalId) ||
                       "");
             });
             if (

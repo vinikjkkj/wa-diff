@@ -34,6 +34,9 @@ __d(
               u.resource_timing_transfer_size));
         }
         (n.store_size != null && (t.store_size = n.store_size),
+          n.callFlowletId != null && (t.callFlowletId = n.callFlowletId),
+          n.triggerFlowletId != null &&
+            (t.triggerFlowletId = n.triggerFlowletId),
           l && (t.error = l.message),
           o("RSTLogger").logSpanEnd(a));
         var c = n.serverTimestamp,

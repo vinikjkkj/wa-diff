@@ -1,25 +1,30 @@
 __d(
   "WAWebShouldShowCallButtons",
   [
+    "WALogger",
     "WAWebBizCoexGatingUtils",
+    "WAWebChatCollection",
     "WAWebContactGetters",
     "WAWebFrontendChatGetters",
     "WAWebFrontendContactGetters",
     "WAWebGroupMetadataTypeUtils",
     "WAWebGroupType",
+    "WAWebLimitSharingGatingUtils",
     "WAWebVoipCapiBusinessCalling",
     "WAWebVoipGatingUtils",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e) {
-      return s({
+    var e;
+    function s(e) {
+      return u({
+        acp2Setting: o("WAWebFrontendChatGetters").getAcp2Setting(e),
         chatId: e.id,
         contact: e.contact,
         groupMetadata: o("WAWebFrontendChatGetters").getGroupMetadata(e),
       });
     }
-    function s(e) {
+    function u(e) {
       var t,
         n,
         r = e.chatId,
@@ -30,7 +35,7 @@ __d(
           ((t = o == null ? void 0 : o.participants.length) != null ? t : 0) ===
             1,
         l =
-          !d(r, o) ||
+          !m(r, o) ||
           (a &&
             (((o == null ? void 0 : o.announce) === !0 &&
               !(
@@ -38,74 +43,82 @@ __d(
                 n
               )) ||
               i)),
-        s = c(e) && !l;
+        s = d(e) && !l;
       return { shouldShow: s, shouldDisableStartCall: l };
     }
-    function u(e) {
+    function c(e) {
       if (e.contact == null) return !1;
       var t = {
+        acp2Setting: o("WAWebFrontendChatGetters").getAcp2Setting(e),
         chatId: e.id,
         contact: e.contact,
         groupMetadata: o("WAWebFrontendChatGetters").getGroupMetadata(e),
       };
-      return c(t) && d(t.chatId, t.groupMetadata);
+      return d(t) && m(t.chatId, t.groupMetadata);
     }
-    function c(e) {
-      var t = e.chatId,
-        n = e.contact,
-        r = e.groupMetadata;
+    function d(e) {
+      var t = e.acp2Setting,
+        n = e.chatId,
+        r = e.contact,
+        a = e.groupMetadata;
       return (
-        v(n) &&
-        o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(r) !==
+        L(r) &&
+        o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(a) !==
           o("WAWebGroupType").GroupType.LINKED_ANNOUNCEMENT_GROUP &&
-        (r == null ? void 0 : r.hasCapi) !== !0 &&
-        !t.isNewsletter() &&
-        !t.isBroadcast()
+        (a == null ? void 0 : a.hasCapi) !== !0 &&
+        !n.isNewsletter() &&
+        !n.isBroadcast() &&
+        !o("WAWebLimitSharingGatingUtils").isAcp2RestrictedSetting(n, t)
       );
     }
-    function d(e, t) {
+    function m(e, t) {
       return e.isGroup()
         ? t != null &&
             t.participants.iAmMember() &&
             !t.isSuspendedOrTerminated()
         : !0;
     }
-    function m(t) {
-      return e(t).shouldShow;
-    }
     function p(e) {
       return s(e).shouldShow;
     }
     function _(e) {
-      return !e.isBot() && !e.isAiHub() && !e.isPSA();
+      return u(e).shouldShow;
     }
     function f(e) {
-      var t = e.contact;
-      return (
-        t == null ||
-        !S(t) ||
-        o("WAWebVoipCapiBusinessCalling").canVideoCallCapiBusiness(t)
-      );
+      return !e.isBot() && !e.isAiHub() && !e.isPSA();
     }
     function g(e) {
       var t = e.contact;
       return (
-        !S(t) || o("WAWebVoipCapiBusinessCalling").canVideoCallCapiBusiness(t)
+        t == null ||
+        !E(t) ||
+        o("WAWebVoipCapiBusinessCalling").canVideoCallCapiBusiness(t)
       );
     }
     function h(e) {
       var t = e.contact;
       return (
-        t == null ||
-        y({ chatId: e.id, contact: t, groupMetadata: e.groupMetadata })
+        !E(t) || o("WAWebVoipCapiBusinessCalling").canVideoCallCapiBusiness(t)
       );
     }
     function y(e) {
       var t = e.contact;
-      return !S(t);
+      return (
+        t == null ||
+        C({
+          acp2Setting: e.acp2Setting,
+          chatId: e.id,
+          contact: t,
+          groupMetadata: e.groupMetadata,
+        })
+      );
     }
     function C(e) {
-      return b({
+      var t = e.contact;
+      return !E(t);
+    }
+    function b(e) {
+      return v({
         contactId: e.id,
         isContactBlocked: o("WAWebFrontendContactGetters").getIsContactBlocked(
           e,
@@ -114,24 +127,44 @@ __d(
         isMe: o("WAWebContactGetters").getIsMe(e),
       });
     }
-    function b(e) {
-      return !e.isEnterprise && L(e);
-    }
     function v(e) {
+      return !e.isEnterprise && I(e);
+    }
+    function S(e, t) {
+      return R(
+        o("WAWebChatCollection").ChatCollection.getLatestChatForWid(e),
+        t,
+      );
+    }
+    function R(t, n) {
+      return t == null ||
+        !o("WAWebLimitSharingGatingUtils").isChatAcp2Restricted(t)
+        ? !1
+        : (o("WALogger").WARN(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "voip: ",
+                " refused in a restricted chat",
+              ])),
+            n,
+          ),
+          !0);
+    }
+    function L(e) {
       return (
-        R(e) &&
+        k(e) &&
         (!e.isEnterprise ||
           o("WAWebVoipCapiBusinessCalling").canCallCapiBusiness(e))
       );
     }
-    function S(e) {
+    function E(e) {
       return (
         e.isEnterprise &&
         o("WAWebVoipGatingUtils").isCapiCallingEntryPointEnabled()
       );
     }
-    function R(e) {
-      return L({
+    function k(e) {
+      return I({
         contactId: e.id,
         isContactBlocked: o("WAWebFrontendContactGetters").getIsContactBlocked(
           e,
@@ -140,31 +173,33 @@ __d(
         isMe: o("WAWebContactGetters").getIsMe(e),
       });
     }
-    function L(e) {
+    function I(e) {
       var t = e.contactId,
         n = e.isContactBlocked,
         r = e.isMe;
       return (
         !r &&
         !n &&
-        _(t) &&
+        f(t) &&
         !o(
           "WAWebBizCoexGatingUtils",
         ).isCallingDisabledOnAuthAgentSoftOffboarded()
       );
     }
-    ((l.getCallButtonsState = e),
-      (l.getCallButtonsStateFor = s),
-      (l.canJoinOngoingCallInChat = u),
-      (l.shouldShowCallButtons = m),
-      (l.shouldShowCallButtonsFor = p),
-      (l.canBeCallParticipant = _),
-      (l.canVideoCallInChat = f),
-      (l.canVideoCallInChatFor = g),
-      (l.canAddChatContactToCall = h),
-      (l.canAddChatContactToCallFor = y),
-      (l.canCallContact = C),
-      (l.canCallContactFor = b));
+    ((l.getCallButtonsState = s),
+      (l.getCallButtonsStateFor = u),
+      (l.canJoinOngoingCallInChat = c),
+      (l.shouldShowCallButtons = p),
+      (l.shouldShowCallButtonsFor = _),
+      (l.canBeCallParticipant = f),
+      (l.canVideoCallInChat = g),
+      (l.canVideoCallInChatFor = h),
+      (l.canAddChatContactToCall = y),
+      (l.canAddChatContactToCallFor = C),
+      (l.canCallContact = b),
+      (l.canCallContactFor = v),
+      (l.refusesRestrictedPeerCall = S),
+      (l.refusesRestrictedChatCall = R));
   },
   98,
 );

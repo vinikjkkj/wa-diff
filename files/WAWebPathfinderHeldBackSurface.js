@@ -249,14 +249,16 @@ __d(
       return n != null ? n.name : void 0;
     }
     function H(e) {
-      var t = c.findLast(function (t) {
-        return (
-          e != null &&
-          t.screenName === e &&
-          (t.isCurrent == null ? void 0 : t.isCurrent()) !== !1
-        );
-      });
-      return t != null ? t.name : null;
+      if (e == null) return null;
+      for (var t = c.length - 1; t >= 0; t--) {
+        var n = c[t];
+        if (
+          n.screenName === e &&
+          (n.isCurrent == null ? void 0 : n.isCurrent()) !== !1
+        )
+          return n.name;
+      }
+      return null;
     }
     var G = null;
     function z(e) {

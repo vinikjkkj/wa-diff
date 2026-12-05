@@ -412,6 +412,9 @@ __d(
                   hasIncompatibleDeviceRejection: o(
                     "WAWebGroupIncompatibleDeviceAddResult",
                   ).hasAgentIncompatibleDeviceRejection(e.participants),
+                  metaAiIncompatibleVersionWids: o(
+                    "WAWebGroupIncompatibleDeviceAddResult",
+                  ).getMetaAiIncompatibleVersionRejectedWids(e.participants),
                 },
                 function () {
                   i

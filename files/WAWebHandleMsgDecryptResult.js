@@ -2,6 +2,7 @@ __d(
   "WAWebHandleMsgDecryptResult",
   [
     "WALogger",
+    "WAWebBackendEventBus",
     "WAWebBoolFunc",
     "WAWebDBReportingTokenUtils",
     "WAWebDeliveryReceiptClassUtils",
@@ -27,7 +28,7 @@ __d(
         i = t.deferCheckpointUntilMessageStaged,
         l = i === void 0 ? !1 : i,
         s = t.input,
-        u = t.msgKey,
+        d = t.msgKey,
         m = t.node,
         p = t.releaseCheckpointHold,
         _ = p === void 0 ? r("WAWebNoop") : p,
@@ -41,13 +42,13 @@ __d(
         return (
           _(),
           o("WAWebDBReportingTokenUtils").maybeStoreReportingTag({
-            msgKey: u,
+            msgKey: d,
             stanzaId: h.externalId,
             msgTs: h.ts,
             incomingMsgReportingTokenInfo: s.reportingTokenInfo,
           }),
           await o("WAWebHandleDeferredBotOrphan").handleDeferredBotOrphan({
-            canNack: d(s),
+            canNack: c(s),
             decryptResult: a,
             input: s,
             node: m,
@@ -62,19 +63,20 @@ __d(
           n("cr:22371").noteWindowsDecryptResult(h, a.result, f),
         a.result !== o("WAWebHandleMsgTypes").E2EProcessResult.SUCCESS &&
           o("WAWebDBReportingTokenUtils").maybeStoreReportingTag({
-            msgKey: u,
+            msgKey: d,
             stanzaId: h.externalId,
             msgTs: h.ts,
             incomingMsgReportingTokenInfo: s.reportingTokenInfo,
           }));
-      var v = d(s);
+      var v = c(s);
       e: {
         var S = o("WAWebIncomingMsgReceiptPlan").getIncomingMsgReceiptPlan({
           canNack: v,
           decryptResult: a,
+          deferCheckpointUntilMessageStaged: l,
           msgInfo: h,
           msgMeta: y,
-          sendsGroupAgentDeliveryReceipt: c(s, a),
+          sendsGroupAgentDeliveryReceipt: u(s, a),
         });
         if (
           S ===
@@ -111,13 +113,13 @@ __d(
           l &&
             o("WAWebGetMessageCache")
               .getMessageCache()
-              .releaseCheckpointHoldsOfStagedRow(u);
+              .releaseCheckpointHoldsOfStagedRow(d);
           var R = o("WAWebMessageReceiveFlow")
             .trackMessageReceiveReceipt(
               C,
               o("WAWebHandleMsgSendReceipt").sendReceipt(h, y, a, {
                 canNack: v,
-                sendsGroupAgentDeliveryReceipt: c(s, a),
+                sendsGroupAgentDeliveryReceipt: u(s, a),
               }),
               a.result,
             )
@@ -165,6 +167,36 @@ __d(
             );
           break e;
         }
+        if (
+          S ===
+          o("WAWebIncomingMsgReceiptPlan").IncomingMsgReceiptPlan
+            .AggregateRetryReceipt
+        ) {
+          o("WAWebGetMessageCache")
+            .getMessageCache()
+            .addMessages(
+              [
+                {
+                  retryReceiptInfo: {
+                    decryptResult: a,
+                    externalId: h.externalId,
+                    msgInfo: h,
+                    msgMeta: y,
+                    send: function (t) {
+                      return o("WAWebHandleMsgSendReceipt").sendReceipt(
+                        h,
+                        y,
+                        a,
+                        t,
+                      );
+                    },
+                  },
+                },
+              ],
+              o("WAWebBackendEventBus").BackendEventBus.isOfflineDeliveryEnd,
+            );
+          break e;
+        }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             S,
@@ -174,22 +206,11 @@ __d(
     }
     function u(e, t) {
       return (
-        o("WAWebIncomingMsgReceiptPlan").getIncomingMsgReceiptPlan({
-          canNack: d(e),
-          decryptResult: t,
-          msgInfo: e.msgInfo,
-          msgMeta: e.msgMeta,
-          sendsGroupAgentDeliveryReceipt: c(e, t),
-        }) === o("WAWebIncomingMsgReceiptPlan").IncomingMsgReceiptPlan.SendNow
-      );
-    }
-    function c(e, t) {
-      return (
         t.result === o("WAWebHandleMsgTypes").E2EProcessResult.SUCCESS &&
         o("WAWebGroupAgentReceipts").shouldSendGroupAgentDeliveryReceipt(e)
       );
     }
-    function d(e) {
+    function c(e) {
       var t = e.encs,
         n = e.msgMeta,
         r = t.some(function (e) {
@@ -204,9 +225,8 @@ __d(
             n.type === o("WAWebHandleMsgCommon").STANZA_MSG_TYPES.poll;
     }
     ((l.handleDecryptResult = s),
-      (l.shouldSendImmediateReceipt = u),
-      (l.sendsGroupAgentDeliveryReceipt = c),
-      (l.canNackMessage = d));
+      (l.sendsGroupAgentDeliveryReceipt = u),
+      (l.canNackMessage = c));
   },
   98,
 );

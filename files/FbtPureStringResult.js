@@ -8,8 +8,9 @@ __d(
         }
         return (babelHelpers.inheritsLoose(t, e), t);
       })(r("FbtResult")),
-      s = e;
-    i.exports = s;
+      s = e,
+      u = s;
+    l.default = u;
   },
-  34,
+  98,
 );

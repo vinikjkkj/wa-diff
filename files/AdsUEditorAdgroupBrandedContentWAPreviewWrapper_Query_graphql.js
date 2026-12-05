@@ -224,11 +224,7 @@ __d(
         fragment: {
           argumentDefinitions: e,
           kind: "Fragment",
-          metadata: {
-            hasClientEdges: !0,
-            throwOnFieldError: !0,
-            vultureHash: "wZt8kbi-i0xVhcPIiYWAubESa2s=",
-          },
+          metadata: { hasClientEdges: !0, throwOnFieldError: !0 },
           name: "AdsUEditorAdgroupBrandedContentWAPreviewWrapper_Query",
           selections: [
             {
@@ -1110,7 +1106,7 @@ __d(
         },
         params: {
           id: "28581644508193043",
-          metadata: { vultureHash: "wZt8kbi-i0xVhcPIiYWAubESa2s=" },
+          metadata: {},
           name: "AdsUEditorAdgroupBrandedContentWAPreviewWrapper_Query",
           operationKind: "query",
           text: null,

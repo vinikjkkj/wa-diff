@@ -6,6 +6,7 @@ __d(
     "WAWebForwardedBotMessageUtils",
     "WAWebMsgType",
     "WAWebSoundStickerGating",
+    "WAWebStickerSoundLink",
     "WAWebWid",
   ],
   function (t, n, r, o, a, i, l) {
@@ -35,7 +36,8 @@ __d(
         o("WAWebForwardedBotMessageUtils").isMaskedForwardedBotCopy(e)
         ? !1
         : !p(e) ||
-            o("WAWebSoundStickerGating").isSoundStickerConsumptionEnabled();
+            (o("WAWebSoundStickerGating").isSoundStickerConsumptionEnabled() &&
+              o("WAWebStickerSoundLink").isStickerSoundLinked(e));
     }
     function g(e, t) {
       if (
@@ -76,7 +78,9 @@ __d(
     }
     function b(e) {
       var t = e == null ? void 0 : e.stickerAudio;
-      return (t == null ? void 0 : t.filehash) == null || !_(t.mimetype)
+      return (t == null ? void 0 : t.filehash) == null ||
+        !_(t.mimetype) ||
+        !o("WAWebStickerSoundLink").isStickerSoundLinked(e)
         ? !1
         : (e == null ? void 0 : e.id.remote.isNewsletter()) === !0 ||
             (t.mediaKey != null && t.encFilehash != null);

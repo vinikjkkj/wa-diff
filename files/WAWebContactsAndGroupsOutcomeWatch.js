@@ -20,29 +20,31 @@ __d(
         !o("WAWebContactsAndGroupsLogging").isPeopleLoggingEnabled() || i())
       )
         return;
-      var u = a.map(function (e) {
+      var u = o("WAWebContactsAndGroupsLogging").getPeopleVisitContext(),
+        c = a.map(function (e) {
           var t = e.event,
             n = e.source;
-          return new (o("WAWebUIListener").Listener)(n, t, d);
+          return new (o("WAWebUIListener").Listener)(n, t, m);
         }),
-        c = window.setTimeout(m, e);
-      (u.forEach(function (e) {
+        d = window.setTimeout(p, e);
+      (c.forEach(function (e) {
         return e.engage();
       }),
-        s.set(l, m));
-      function d() {
+        s.set(l, p));
+      function m() {
         i() &&
-          (m(),
+          (p(),
           o("WAWebContactsAndGroupsLogging").logPeopleOutcome(
             babelHelpers.extends({}, t, { isSuccessful: !0 }),
+            u,
           ));
       }
-      function m() {
-        (window.clearTimeout(c),
-          u.forEach(function (e) {
+      function p() {
+        (window.clearTimeout(d),
+          c.forEach(function (e) {
             return e.disengage();
           }),
-          s.get(l) === m && s.delete(l));
+          s.get(l) === p && s.delete(l));
       }
     }
     function c(e) {

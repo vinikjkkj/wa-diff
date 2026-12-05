@@ -3,6 +3,7 @@ __d(
   [
     "WAWebHatchBookingCard",
     "WAWebHatchCheckoutAmountMetadata",
+    "WAWebHatchShoppingAttribution",
     "WAWebHatchShoppingLogging",
     "WAWebWamEnumFeatureEntryPoint",
   ],
@@ -10,16 +11,15 @@ __d(
     "use strict";
     var e = /^[A-Za-z]{3}$/;
     function s(e) {
-      return (
-        e.payloadType === "browser_checkout" ||
-        e.payloadType === "shopify_checkout" ||
-        e.payloadType === "stripe_link_checkout"
+      return o("WAWebHatchShoppingAttribution").isShoppingCheckoutPayloadType(
+        e.payloadType,
       );
     }
     function u(e) {
       if (!s(e)) return {};
       var t = c(e);
       return {
+        approvalId: e.approvalId,
         featureEntryPoint: o("WAWebWamEnumFeatureEntryPoint")
           .FEATURE_ENTRY_POINT.CHAT,
         hatchUserJourneyMetadata: JSON.stringify(t),

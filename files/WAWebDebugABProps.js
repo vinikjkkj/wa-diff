@@ -246,7 +246,6 @@ __d(
     }
     k.doc = "reset a group ABProp to its original value for a given group JID";
     async function I(e) {
-      r("vulture")("BnyoEPwJYeIDuZ2in56Dj4DjRyw=");
       var t = o("WAWebWidFactory").createWid(e),
         n = o("WAWebWidToJid").widToGroupJid(t);
       (o("WALogger").LOG(

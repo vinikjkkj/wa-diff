@@ -101,19 +101,22 @@ __d(
         : !1;
     }
     function M(e) {
-      return e instanceof r("WAWebWid") && e.isFbidBot() && !P(e) && !N(e);
+      return P(e) || N(e);
     }
     function w(e) {
-      return e instanceof r("WAWebWid") && e.isFbidBot();
+      return e instanceof r("WAWebWid") && e.isFbidBot() && !P(e) && !N(e);
     }
     function A(e) {
+      return e instanceof r("WAWebWid") && e.isFbidBot();
+    }
+    function F(e) {
       return o("WAWebDebugHiddenBotChats").isShowHiddenBotChatsEnabled()
         ? !1
         : e instanceof r("WAWebWid")
           ? e.equals(p) || R(e) || e.equals(C)
           : !1;
     }
-    function F(t) {
+    function O(t) {
       var n = !1;
       for (var r of t) {
         var a = P(r.id),
@@ -135,7 +138,7 @@ __d(
       }
       return { includeOpenMetabot: !1, includeTeeMetabot: n };
     }
-    function O(e) {
+    function B(e) {
       return (
         e === o("WAWebBotTypes").BotMsgEditType.LAST ||
         e === o("WAWebBotTypes").BotMsgEditType.FULL
@@ -165,11 +168,12 @@ __d(
       (l.getBotPromptMsgKey = $),
       (l.isWidOpenGroupMetaBotFbidWid = P),
       (l.isWidTeeGroupMetaBotFbidWid = N),
-      (l.isWidStandardGroupAgentFbidWid = M),
-      (l.isWidGroupAgentFbidWid = w),
-      (l.isHiddenBotWid = A),
-      (l.participantListIncludeOpenOrTeeGroupBotWid = F),
-      (l.isFinalBotEditType = O));
+      (l.isWidOpenOrTeeGroupMetaBotFbidWid = M),
+      (l.isWidStandardGroupAgentFbidWid = w),
+      (l.isWidGroupAgentFbidWid = A),
+      (l.isHiddenBotWid = F),
+      (l.participantListIncludeOpenOrTeeGroupBotWid = O),
+      (l.isFinalBotEditType = B));
   },
   98,
 );

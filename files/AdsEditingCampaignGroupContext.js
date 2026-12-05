@@ -31,6 +31,7 @@ __d(
     "campaignRecordStoreThunkSelector",
     "immutable",
     "isFalsey",
+    "memoize",
     "setTimeout",
   ],
   function (t, n, r, o, a, i, l) {
@@ -265,23 +266,26 @@ __d(
         var t = e.prototype;
         return (
           (t.getCheckedCampaignIDsForCampaignGroupsSelector = function () {
-            return u;
+            return u();
           }),
           e
         );
       })(),
-      u = (e = r("adsCreateSelector"))(
-        [
-          r("AdsCampaignCombinedListStore").getForCheckedCampaignGroupsSelector,
-          r("AdsAccountStore").getSelectedAccountID,
-        ],
-        function (t, n) {
-          return o(
-            "adsMgmtGetChildrenCampaignIDsForCampaignGroupIDsSelector",
-          ).adsMgmtGetLoadedChildrenCampaignIDs(t, n);
-        },
-        { name: i.id + ".checkedCampaignIDsForCampaignGroupsSelector" },
-      ),
+      u = r("memoize")(function () {
+        return r("adsCreateSelector")(
+          [
+            r("AdsCampaignCombinedListStore")
+              .getForCheckedCampaignGroupsSelector,
+            r("AdsAccountStore").getSelectedAccountID,
+          ],
+          function (t, n) {
+            return o(
+              "adsMgmtGetChildrenCampaignIDsForCampaignGroupIDsSelector",
+            ).adsMgmtGetLoadedChildrenCampaignIDs(t, n);
+          },
+          { name: i.id },
+        );
+      }),
       c = r("adsCreateStoreSelector")(
         [],
         function (t) {
@@ -290,7 +294,7 @@ __d(
         { name: i.id + ".campaignGroupIDSelector" },
       ),
       d = r("adsEnforcePureGetStores")(
-        e(
+        (e = r("adsCreateSelector"))(
           [c, r("campaignGroupRecordStoreThunkSelector")],
           function (t, n) {
             return r("isFalsey")(t)

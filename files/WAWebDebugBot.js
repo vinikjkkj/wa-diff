@@ -195,8 +195,7 @@ __d(
     };
     (($.doc = "Opens the bot learn more modal"), ($.paramsToExecute = []));
     function P(e) {
-      (r("vulture")("fsaZVBMEKLlOpatIVjsxe-AU298="),
-        o("WAWebUserPrefsMultiDeviceDebug").setDebugDefaultBotOverride(e));
+      o("WAWebUserPrefsMultiDeviceDebug").setDebugDefaultBotOverride(e);
     }
     P.doc =
       "Adds a debug default bot for testing invoke against new bot numbers";

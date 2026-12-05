@@ -11,10 +11,10 @@ __d(
         "stripe_link_checkout",
       ]);
     function c(t) {
-      var n = t.presentationId,
-        r = t.threadId,
-        a = f(n),
-        i = f(r);
+      var n = t.museConversationId,
+        r = t.presentationId,
+        a = f(r),
+        i = f(n);
       a != null &&
         i != null &&
         e.set(i, {
@@ -27,17 +27,17 @@ __d(
     }
     function m(e) {
       var t = e.approvalId,
-        n = e.requestedAtMs,
-        r = e.threadId;
-      s.has(t) || s.set(t, p({ requestedAtMs: n, threadId: r }));
+        n = e.museConversationId,
+        r = e.requestedAtMs;
+      s.has(t) || s.set(t, p({ requestedAtMs: r, museConversationId: n }));
     }
     function p(t) {
-      var n = t.requestedAtMs,
-        r = t.threadId,
-        o = e.get(r);
-      return o == null || !Number.isSafeInteger(n) || n <= o.boughtAtMs
+      var n = t.museConversationId,
+        r = t.requestedAtMs,
+        o = e.get(n);
+      return o == null || !Number.isSafeInteger(r) || r <= o.boughtAtMs
         ? "none"
-        : (e.delete(r), o.presentationId);
+        : (e.delete(n), o.presentationId);
     }
     function _(e) {
       var t;

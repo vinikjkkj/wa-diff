@@ -48,9 +48,9 @@ __d(
         m.trigger("change"),
         o("WAWebContactsAndGroupsSampleData").showSampleDataToast());
     }
-    function v(e, t) {
+    function v(e, t, n) {
       if (e.some(C)) {
-        b(e);
+        (b(e), n(e.length, 0, null));
         return;
       }
       t();

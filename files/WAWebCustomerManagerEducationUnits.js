@@ -12,9 +12,11 @@ __d(
     var e = "https://faq.whatsapp.com/1500187031836082",
       s = "https://faq.whatsapp.com/1224599223229626",
       u = "https://faq.whatsapp.com/1444768304408124",
-      c = r("once")(p),
-      d = [];
-    function m() {
+      c = "cm_education_importing_contacts",
+      d = "cm_education_customer_profiles",
+      m = r("once")(f),
+      p = [];
+    function _() {
       var e =
         n("cr:18128") == null
           ? void 0
@@ -22,13 +24,13 @@ __d(
       return e != null
         ? e
         : o("WAWebCustomerManagerGating").customerManagerEducationEnabled()
-          ? c()
-          : d;
+          ? m()
+          : p;
     }
-    function p() {
-      return [_()].concat(f()).filter(Boolean);
+    function f() {
+      return [g()].concat(h()).filter(Boolean);
     }
-    function _() {
+    function g() {
       var t = o(
         "WAWebCustomerManagerEducationVideos",
       ).getCustomerManagerEducationVideoUrl("getting_started");
@@ -36,7 +38,7 @@ __d(
       var n = r("bx").getURL(r("bx")("111359"));
       return {
         body: r("fbs")._(/*BTDS*/ "").toString(),
-        ctaLabel: y(),
+        ctaLabel: b(),
         ctaUrl: e,
         durationSeconds: null,
         id: "cm_education_getting_started",
@@ -47,48 +49,50 @@ __d(
         title: r("fbs")._(/*BTDS*/ "").toString(),
       };
     }
-    function f() {
-      return g().map(h).filter(Boolean);
+    function h() {
+      return y().map(C).filter(Boolean);
     }
-    function g() {
+    function y() {
       var e, t;
       return [
         {
           body: (e = r("fbs"))._(/*BTDS*/ "").toString(),
-          id: "cm_education_importing_contacts",
-          imageUrl: (t = r("bx")).getURL(t("13644")),
+          id: c,
+          thumbnailUrl: (t = r("bx")).getURL(t("13644")),
           title: e._(/*BTDS*/ "").toString(),
           url: s,
         },
         {
           body: e._(/*BTDS*/ "").toString(),
-          id: "cm_education_customer_profiles",
-          imageUrl: t.getURL(t("13641")),
+          id: d,
+          thumbnailUrl: t.getURL(t("13641")),
           title: e._(/*BTDS*/ "").toString(),
           url: u,
         },
       ];
     }
-    function h(e) {
+    function C(e) {
       return e.url == null
         ? null
         : {
             body: e.body,
-            ctaLabel: y(),
+            ctaLabel: b(),
             ctaUrl: e.url,
             durationSeconds: null,
             id: e.id,
             mediaType: "image",
-            mediaUrl: e.imageUrl,
+            mediaUrl: null,
             posterUrl: null,
-            thumbnailUrl: e.imageUrl,
+            thumbnailUrl: e.thumbnailUrl,
             title: e.title,
           };
     }
-    function y() {
+    function b() {
       return r("fbs")._(/*BTDS*/ "").toString();
     }
-    l.getCustomerManagerEducationUnits = m;
+    ((l.IMPORTING_CONTACTS_UNIT_ID = c),
+      (l.CUSTOMER_PROFILES_UNIT_ID = d),
+      (l.getCustomerManagerEducationUnits = _));
   },
   226,
 );

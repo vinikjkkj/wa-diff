@@ -267,7 +267,7 @@ __d(
             skippedCount: o("WAWebEmployeePendingActionUsage").toPeopleCount(a),
           },
         ),
-        a > 0 && k(s._(/*BTDS*/ "", [s._plural(a, "number")])));
+        a > 0 && D(s._(/*BTDS*/ "", [s._plural(a, "number")])));
     }
     function R(e) {
       var t = o("WAWebGroupGatingUtils").getGroupMaxSubject(),
@@ -280,16 +280,35 @@ __d(
     }
     function L(e, t) {
       (o("WAWebEmployeePendingActionUsage").logPendingActionFallback(d, e, t),
-        k(E(t)));
+        D(E(t)));
     }
     function E(e) {
       return e === "no_participants"
         ? s._(/*BTDS*/ "")
         : e === "too_many"
           ? s._(/*BTDS*/ "")
-          : s._(/*BTDS*/ "");
+          : e === "no_extension"
+            ? k()
+            : e === "disabled"
+              ? I()
+              : T();
     }
-    function k(e) {
+    function k() {
+      return (function (e) {
+        return e === "off" ? I() : e === "no_answer" ? T() : s._(/*BTDS*/ "");
+      })(
+        o(
+          "WAWebEmployeeCommandExtensionTransport",
+        ).getEmployeeCommandExtensionState(),
+      );
+    }
+    function I() {
+      return s._(/*BTDS*/ "");
+    }
+    function T() {
+      return s._(/*BTDS*/ "");
+    }
+    function D(e) {
       o("WAWebToastManager").ToastManager.open(
         c.jsx(o("WAWebToast.react").Toast, { msg: e }),
       );

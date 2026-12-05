@@ -1305,7 +1305,14 @@ __d(
           throw (We(v), e);
         }
         if (g)
-          (o("WAWebVoipVideoCaptureOffThread").registerCaptureAndEncodeFn(y),
+          (o("WAWebVoipVideoCaptureOffThread").registerCaptureAndEncodeFn(
+            y,
+            function () {
+              return !o(
+                "WAWebVoipWebCodecsEncoderVoipParams",
+              ).isLegacyCaptureBackdate(n);
+            },
+          ),
             o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
               q ||
                 (q = babelHelpers.taggedTemplateLiteralLoose([
@@ -1454,7 +1461,7 @@ __d(
         n.copyTo(c);
         var d = n.type === "key",
           m = n.timestamp / 1e3,
-          p = Date.now() - m;
+          p = self.performance.timeOrigin + self.performance.now() - m;
         d &&
           o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
             Y ||

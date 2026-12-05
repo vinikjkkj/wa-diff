@@ -3,9 +3,8 @@ __d(
   [
     "ArtifactSharedFalcoEvent",
     "WALogger",
-    "WAWebBotJourneyLogger",
-    "WAWebBotLoggingUtils",
     "WAWebHatchFrontendGating",
+    "WAWebHatchLoggingOrigin",
     "WAWebHatchPermissionsFailureReason",
     "WAWebHatchUserJourneyWamEvent",
     "WAWebThreadJourneyLogger",
@@ -1005,6 +1004,7 @@ __d(
       if (!o("WAWebHatchFrontendGating").isHatchIntegrationEnabled()) return !1;
       var s = new (o("WAWebHatchUserJourneyWamEvent").HatchUserJourneyWamEvent)(
         {
+          approvalId: t == null ? void 0 : t.approvalId,
           connectorId: t == null ? void 0 : t.connectorId,
           connectorPermissionDecisionType:
             t == null ? void 0 : t.connectorPermissionDecisionType,
@@ -1044,28 +1044,12 @@ __d(
           rawBotEntryPoint:
             (l = t == null ? void 0 : t.rawBotEntryPoint) != null
               ? l
-              : ve(t == null ? void 0 : t.botEntryPoint),
+              : o("WAWebHatchLoggingOrigin").getRawBotEntryPoint(
+                  t == null ? void 0 : t.botEntryPoint,
+                ),
         },
       );
       return (s.commit(), !0);
-    }
-    function ve(e) {
-      var t,
-        n =
-          e != null
-            ? e
-            : o("WAWebBotJourneyLogger").BotJourneyLogger.getEntryPoint();
-      if (n != null) {
-        var r = o(
-          "WAWebBotLoggingUtils",
-        ).getBotMetricsEntryPointFromBotEntryPoint(n);
-        if (r != null)
-          return (t = o(
-            "WAWebBotLoggingUtils",
-          ).getBotOriginFromBotMetricsEntryPoint(r)) != null
-            ? t
-            : void 0;
-      }
     }
     ((l.logHatchBrowserCardImpression = c),
       (l.logHatchBrowserCardImpressionError = d),

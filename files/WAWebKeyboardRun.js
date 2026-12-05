@@ -261,21 +261,33 @@ __d(
               : t.existsDrawer()) != null
             ? e
             : !1;
-      (n && o("WAWebDrawerManager").DrawerManager.closeDrawerLeft(),
-        o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
-          o("WAWebAdaptiveLayoutGatingUtils").shouldUseDrawerDescriptor()
-            ? { descriptorType: "new_group", isSubFlow: !1 }
-            : f.jsx(o("WAWebNewGroupFlowLoadable").NewGroupFlowLoadable, {
-                onEnd: o("WAWebDrawerManager").closeDrawerLeft,
-                onCreateGroup: async function (t) {
-                  try {
-                    var e = await t;
-                    e != null &&
-                      o("WAWebDrawerManager").DrawerManager.closeDrawerLeft();
-                  } catch (e) {}
-                },
-              }),
-        ));
+      if (
+        (n && o("WAWebDrawerManager").DrawerManager.closeDrawerLeft(),
+        o("WAWebAdaptiveLayoutGatingUtils").shouldUseDrawerDescriptor())
+      ) {
+        o("WAWebDrawerManager").DrawerManager.openDrawerLeft({
+          descriptorType: "new_group",
+          isSubFlow: !1,
+        });
+        return;
+      }
+      var r = o("WAWebDrawerManager").createOwnedLeftDrawerClose(),
+        a = r.close,
+        i = r.onDrawerIdAssigned;
+      o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
+        f.jsx(o("WAWebNewGroupFlowLoadable").NewGroupFlowLoadable, {
+          onEnd: function () {
+            return void a();
+          },
+          onCreateGroup: async function (t) {
+            try {
+              var e = await t;
+              e != null && a();
+            } catch (e) {}
+          },
+        }),
+        { onDrawerIdAssigned: i },
+      );
     }
     function v() {
       var e,

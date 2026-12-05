@@ -5,12 +5,15 @@ __d(
     var e = new Map();
     function s(t) {
       var n = e.get(t);
-      return n != null && c(n) ? n : null;
+      return n != null && d(n) ? n : null;
     }
     function u(t, n) {
       e.set(t, { state: n, ts: o("WATimeUtils").unixTime() });
     }
-    function c(e) {
+    function c(t) {
+      e.delete(t);
+    }
+    function d(e) {
       var t = e.ts;
       return (
         o("WATimeUtils").unixTime() - t <
@@ -19,7 +22,9 @@ __d(
         )
       );
     }
-    ((l.getLearnedPnStateCacheEntry = s), (l.setLearnedPnStateCacheEntry = u));
+    ((l.getLearnedPnStateCacheEntry = s),
+      (l.setLearnedPnStateCacheEntry = u),
+      (l.deleteLearnedPnStateCacheEntry = c));
   },
   98,
 );

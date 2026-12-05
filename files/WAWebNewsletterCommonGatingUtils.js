@@ -1,6 +1,6 @@
 __d(
   "WAWebNewsletterCommonGatingUtils",
-  ["$InternalEnum", "WAWebABProps"],
+  ["$InternalEnum", "WAWebABProps", "WAWebWorkFeature"],
   function (t, n, r, o, a, i, l) {
     var e = n("$InternalEnum")({
       Disabled: 0,
@@ -13,28 +13,32 @@ __d(
         o("WAWebABProps").getABPropConfigValue("channels_enabled") === e.Enabled
       );
     }
-    function u(e) {
+    function u() {
+      return !o("WAWebWorkFeature").isWork();
+    }
+    function c(e) {
       return s() && o("WAWebABProps").getABPropConfigValue(e) === !0;
     }
-    function c() {
-      return u("channels_fts_enabled");
-    }
     function d() {
-      return u("channel_photo_poll_sender_enabled");
+      return c("channels_fts_enabled");
     }
     function m() {
-      return u("channel_photo_poll_receiver_enabled");
+      return c("channel_photo_poll_sender_enabled");
     }
     function p() {
-      return u("channels_message_starring_enabled");
+      return c("channel_photo_poll_receiver_enabled");
+    }
+    function _() {
+      return c("channels_message_starring_enabled");
     }
     ((l.NewsletterCompanionGating = e),
       (l.isNewsletterEnabled = s),
-      (l.isNewsletterFeatureEnabled = u),
-      (l.isChannelsFtsEnabled = c),
-      (l.isNewsletterPhotoPollSenderEnabled = d),
-      (l.isNewsletterPhotoPollsReceiverEnabled = m),
-      (l.isNewsletterMessageStarringEnabled = p));
+      (l.isNewsletterReportsEnabled = u),
+      (l.isNewsletterFeatureEnabled = c),
+      (l.isChannelsFtsEnabled = d),
+      (l.isNewsletterPhotoPollSenderEnabled = m),
+      (l.isNewsletterPhotoPollsReceiverEnabled = p),
+      (l.isNewsletterMessageStarringEnabled = _));
   },
   98,
 );

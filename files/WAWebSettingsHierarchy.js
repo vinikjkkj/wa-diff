@@ -14,9 +14,11 @@ __d(
     "WAWebLabStrings",
     "WAWebListsGatingUtils",
     "WAWebMediaGatingUtils",
+    "WAWebNewsletterCommonGatingUtils",
     "WAWebNotificationConstants",
     "WAWebPaymentsGatingUtils",
     "WAWebSettingGatingUtils",
+    "WAWebSettings",
     "WAWebSettingsConst",
     "WAWebSettingsFBT",
     "WAWebVoipGatingUtils",
@@ -180,7 +182,7 @@ __d(
       D = {
         step: o("WAWebSettingsConst").SettingsSteps.DeleteAccount,
         id: "delete_account",
-        isAvailable: !0,
+        isAvailable: o("WAWebSettings").isDeleteAccountAvailable,
         searchCriteria: String(
           o("WAWebSettingsFBT").deleteAccountTitle(),
         ).toLowerCase(),
@@ -781,7 +783,8 @@ __d(
           {
             step: o("WAWebSettingsConst").SettingsSteps.NewsletterReports,
             id: "newsletter_reports",
-            isAvailable: !0,
+            isAvailable: o("WAWebNewsletterCommonGatingUtils")
+              .isNewsletterReportsEnabled,
             searchCriteria: String(
               o("WAWebSettingsFBT").newsletterReportsTitle(),
             ).toLowerCase(),
@@ -800,7 +803,7 @@ __d(
           {
             step: o("WAWebSettingsConst").SettingsSteps.DeleteAccount,
             id: "delete_account",
-            isAvailable: !0,
+            isAvailable: o("WAWebSettings").isDeleteAccountAvailable,
             searchCriteria: String(
               o("WAWebSettingsFBT").deleteAccountTitle(),
             ).toLowerCase(),

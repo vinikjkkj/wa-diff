@@ -217,17 +217,55 @@ __d(
         }
     }
     function b(e) {
-      h.has(e) &&
+      if (h.has(e)) {
+        var t = (function (e) {
+          if (
+            ((typeof e == "object" && e !== null) || typeof e == "function") &&
+            e.decidedByGk === !0 &&
+            e.usedLid === !0
+          )
+            return "chatd-login-refused-first-lid";
+          if (
+            ((typeof e == "object" && e !== null) || typeof e == "function") &&
+            e.decidedByGk === !0 &&
+            e.usedLid === !1
+          )
+            return "chatd-login-refused-first-pn";
+          if (
+            ((typeof e == "object" && e !== null) || typeof e == "function") &&
+            e.decidedByGk === !1 &&
+            e.usedLid === !0
+          )
+            return "chatd-login-refused-lid";
+          if (
+            ((typeof e == "object" && e !== null) || typeof e == "function") &&
+            e.decidedByGk === !1 &&
+            e.usedLid === !1
+          )
+            return "chatd-login-refused-pn";
+          throw Error(
+            "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+              e,
+          );
+        })({
+          decidedByGk: o(
+            "WAWebChatdLoginIdentity",
+          ).wasLastChatdLoginDecidedByGk(),
+          usedLid: o("WAWebChatdLoginIdentity").didLastChatdLoginUseLid(),
+        });
         o("WALogger")
           .LOG(
             _ ||
               (_ = babelHelpers.taggedTemplateLiteralLoose([
-                "[comms] chatd refused the login with failure ",
+                "[comms] chatd refused the login (",
+                ") with failure ",
                 "",
               ])),
+            t,
             e,
           )
-          .sendLogs("chatd-login-refused");
+          .sendLogs(t);
+      }
     }
     async function v(e) {
       var t = e.logoutMessageHeader,

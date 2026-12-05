@@ -486,8 +486,18 @@ __d(
       SCHEDULED_TASK_RUNS: V,
       SCHEDULED_TASKS: "/api/tasks",
       SCHEDULED_TASKS_SUBSCRIBE: "/api/tasks/subscribe",
-      SHOPPING: function (t, n, r) {
-        return l("/api/shopping", { type: n, product_id: t, connector: r });
+      SHOPPING: function (t, n, r, o) {
+        return (
+          o === void 0 && (o = {}),
+          l("/api/shopping", {
+            type: n,
+            product_id: t,
+            connector: r,
+            currency: o.currency,
+            action_buttons: o.actionButtons,
+            insert_developer_message: o.insertDeveloperMessage,
+          })
+        );
       },
       SHOPPING_EVENTS: "/api/shopping/events",
       SPACE_CVM: s,

@@ -191,6 +191,8 @@ __d(
             isStateless: (C == null ? void 0 : C.isHosted()) === !0,
             receiptModeBitmask: T,
             failedEncType: a.failedEncType,
+            omitKeys: i == null ? void 0 : i.omitKeys,
+            onStanzaDispatched: i == null ? void 0 : i.onRetryStanzaDispatched,
           }),
             o(
               "WAWebPostMessageHighRetryCountMetric",

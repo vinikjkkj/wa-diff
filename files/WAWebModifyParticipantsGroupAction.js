@@ -142,15 +142,14 @@ __d(
             u,
             d,
             p = D(e, i),
-            _ = p.agentConflictWids,
-            g = p.hasIncompatibleDeviceRejection,
-            h = p.reportedResponse,
-            y = (t = e.invitedOutContacts) != null ? t : [],
-            C = e.participants.some(function (e) {
+            _ = p.dialogRejections,
+            g = p.reportedResponse,
+            h = (t = e.invitedOutContacts) != null ? t : [],
+            y = e.participants.some(function (e) {
               return e.code === "403";
             }),
-            b = new Set(
-              y
+            C = new Set(
+              h
                 .filter(function (e) {
                   return e.code !== "200";
                 })
@@ -158,15 +157,15 @@ __d(
                   return e.phoneNumberWid.toString();
                 }),
             ),
-            v = m.filter(function (e) {
-              return b.has(
+            b = m.filter(function (e) {
+              return C.has(
                 o("WAWebJidToWid").userJidToUserWid(e.id).toString(),
               );
             }),
-            R = r("countWhere")(y, function (e) {
+            v = r("countWhere")(h, function (e) {
               return e.code !== "200";
             }),
-            L = {
+            R = {
               entryPoint: o("WAWebWamEnumCompanionInviteOriginType")
                 .COMPANION_INVITE_ORIGIN_TYPE.GROUPS_ADD_PARTICIPANT_SELECTOR,
               groupJid: o("WAWebWidToJid").widToGroupJid(l.id),
@@ -174,7 +173,7 @@ __d(
                 (n = (a = l.groupMetadata) == null ? void 0 : a.subject) != null
                   ? n
                   : "",
-              invitedOutContacts: y,
+              invitedOutContacts: h,
               isStandaloneGroup:
                 ((u = l.groupMetadata) == null ? void 0 : u.parentGroup) ==
                   null &&
@@ -182,12 +181,12 @@ __d(
                   !0,
               outContacts: m,
             },
-            E =
+            L =
               m.length > 0
                 ? function () {
                     var e = o(
                         "WAWebGroupOutContactInvite",
-                      ).inviteGroupOutContacts(L),
+                      ).inviteGroupOutContacts(R),
                       t = e.offeredInvite,
                       n = e.uninvitedCount;
                     ((!S || t) && T(n),
@@ -195,57 +194,61 @@ __d(
                   }
                 : r("WAWebNoop");
           o("WAWebGroupAddResultDialogs.react").runAfterAddResultDialogs(
-            { agentConflictWids: _, hasIncompatibleDeviceRejection: g },
+            _,
             function () {
-              C
-                ? f.sendForNeededAddRequest(e.participants, E)
-                : E == null || E();
+              y
+                ? f.sendForNeededAddRequest(e.participants, L)
+                : L == null || L();
             },
           );
-          var k = e.participants.filter(function (e) {
+          var E = e.participants.filter(function (e) {
             return e.code === "417";
           });
-          if (k.length > 0) {
-            var I = s._(/*BTDS*/ "", [
-                s._plural(k.length, "participant_count"),
+          if (E.length > 0) {
+            var k = s._(/*BTDS*/ "", [
+                s._plural(E.length, "participant_count"),
               ]),
-              x = e.participants.some(function (e) {
+              I = e.participants.some(function (e) {
                 return e.code === "200";
               });
-            if (!x) throw new (o("WAWebActionToast.react").ActionType)(I);
-            return new (o("WAWebActionToast.react").ActionType)(I);
+            if (!I) throw new (o("WAWebActionToast.react").ActionType)(k);
+            return new (o("WAWebActionToast.react").ActionType)(k);
           }
           if (S) {
             if (
               o("WAWebGroupOutContactInvite").getServerSentInviteOutContacts(
-                L,
+                R,
               ) != null
             )
               return null;
             if (
-              v.length > 0 &&
+              b.length > 0 &&
               o("WAWebOutContactInviteGating").isOutContactInviteEnabled()
             ) {
-              var $ = r("WAWebFbtIntlList")(
-                v.map(function (e) {
+              var x = r("WAWebFbtIntlList")(
+                b.map(function (e) {
                   return e.getName();
                 }),
                 r("WAWebFbtIntlList").CONJUNCTIONS.NONE,
                 r("WAWebFbtIntlList").DELIMITERS.COMMA,
               ).toString();
               return new (o("WAWebActionToast.react").ActionType)(
-                o("WAWebGroupStringsAction").addSuccessString($, v.length),
+                o("WAWebGroupStringsAction").addSuccessString(x, b.length),
               );
             }
             throw new (o("WAWebActionToast.react").ActionType)(
               o("WAWebOutContactInviteUtils").getGroupInviteAddFailedToastText(
-                R,
+                v,
               ),
             );
           }
-          if ((g || _.length > 0) && h.participants.length === 0) return null;
-          var P = o("WAWebGroupStringsAction").formatResult(
-              h,
+          if (
+            o("WAWebGroupAddResultDialogs.react").hasAddResultDialogs(_) &&
+            g.participants.length === 0
+          )
+            return null;
+          var $ = o("WAWebGroupStringsAction").formatResult(
+              g,
               o("WAWebGroupStringsAction").addSuccessString,
               function (e, t, n) {
                 return o("WAWebGroupStringsAction").addFailedString({
@@ -257,11 +260,11 @@ __d(
               o("WAWebGroupStringsAction").addPartialFailedString,
               c,
             ),
-            N = h.participants.some(function (e) {
+            P = g.participants.some(function (e) {
               return e.code === "200";
             });
-          if (!N) throw new (o("WAWebActionToast.react").ActionType)(P);
-          return new (o("WAWebActionToast.react").ActionType)(P);
+          if (!P) throw new (o("WAWebActionToast.react").ActionType)($);
+          return new (o("WAWebActionToast.react").ActionType)($);
         }).catch(function (e) {
           if (e instanceof o("WAWebActionToast.react").ActionType) throw e;
           m.length > 0 && o("WAWebModalManager").closeModalManager();
@@ -423,23 +426,31 @@ __d(
         a = n.reportedResponse,
         i = o("WAWebGroupAgentConflictAddResult").getAgentConflictRejectedWids(
           a.participants,
-        );
-      return i.length === 0
-        ? {
-            agentConflictWids: i,
-            hasIncompatibleDeviceRejection: r,
-            reportedResponse: a,
-          }
+        ),
+        l = o(
+          "WAWebGroupIncompatibleDeviceAddResult",
+        ).getMetaAiIncompatibleVersionRejectedWids(a.participants),
+        s = {
+          agentConflictWids: i,
+          hasIncompatibleDeviceRejection: r,
+          metaAiIncompatibleVersionWids: l,
+        };
+      return i.length === 0 && l.length === 0
+        ? { dialogRejections: s, reportedResponse: a }
         : {
-            agentConflictWids: i,
-            hasIncompatibleDeviceRejection: r,
+            dialogRejections: s,
             reportedResponse: babelHelpers.extends({}, a, {
               participants: a.participants.filter(function (e) {
                 var t = e.code,
                   n = e.userWid;
-                return !o(
-                  "WAWebGroupAgentConflictAddResult",
-                ).isAgentConflictRejection(t, n);
+                return (
+                  !o(
+                    "WAWebGroupAgentConflictAddResult",
+                  ).isAgentConflictRejection(t, n) &&
+                  !o(
+                    "WAWebGroupIncompatibleDeviceAddResult",
+                  ).isMetaAiIncompatibleVersionRejection(t, n)
+                );
               }),
             }),
           };

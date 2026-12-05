@@ -13,7 +13,6 @@ __d(
     var e,
       u = e || (e = o("react"));
     function c() {
-      r("vulture")("kfQQchqgc6sqB_2fS5DzHI-UK3E=");
       var e = function () {
         o("WAWebModalManager").ModalManager.open(
           u.jsx(

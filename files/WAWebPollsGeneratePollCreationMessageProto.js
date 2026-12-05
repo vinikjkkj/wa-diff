@@ -2,6 +2,7 @@ __d(
   "WAWebPollsGeneratePollCreationMessageProto",
   [
     "WAWebPollCreationUtils",
+    "WAWebPollOptionAuthoredOrder",
     "WAWebPollsGatingUtils",
     "WAWebPollsProtoUtils",
     "nullthrows",
@@ -9,58 +10,62 @@ __d(
   function (t, n, r, o, a, i, l) {
     function e(e) {
       var t,
-        n = e.contextInfo,
-        r = e.json,
-        a = e.msgContext,
-        i = e.quotedMsgChatWid,
-        l =
-          r.pollContentType ===
-          o("WAWebPollCreationUtils").PollContentType.IMAGE,
+        n,
+        r = e.contextInfo,
+        a = e.json,
+        i = e.msgContext,
+        l = e.quotedMsgChatWid,
         u =
-          a === "quoted"
-            ? { name: r.pollName, options: [] }
+          a.pollContentType ===
+          o("WAWebPollCreationUtils").PollContentType.IMAGE,
+        c =
+          i === "quoted"
+            ? { name: a.pollName, options: [] }
             : {
-                name: r.pollName,
-                options: r.pollOptions.map(function (e) {
-                  var t = e.hash,
-                    n = e.name;
-                  return l
-                    ? { optionName: n, optionHash: t }
-                    : { optionName: n };
-                }),
-                selectableOptionsCount: r.pollSelectableOptionsCount,
+                name: a.pollName,
+                options: o("WAWebPollOptionAuthoredOrder")
+                  .inAuthoredOrder(a.pollOptions)
+                  .map(function (e) {
+                    var t = e.hash,
+                      n = e.name;
+                    return u
+                      ? { optionName: n, optionHash: t }
+                      : { optionName: n };
+                  }),
+                selectableOptionsCount: a.pollSelectableOptionsCount,
                 pollContentType: o(
                   "WAWebPollCreationUtils",
-                ).getPollContentTypeAsE2EValue(r.pollContentType),
+                ).getPollContentTypeAsE2EValue(a.pollContentType),
                 pollType: o("WAWebPollCreationUtils").getPollTypeAsE2EValue(
-                  r.pollType,
+                  a.pollType,
                 ),
-                correctAnswer: s(r.pollOptions, r.correctOptionIndex),
-                endTime: (t = r.pollEndTime) != null ? t : void 0,
-                hideParticipantName: r.pollHideVoterNames === !0 ? !0 : void 0,
+                correctAnswer: s(a.pollOptions, a.correctOptionIndex),
+                endTime: (t = a.pollEndTime) != null ? t : void 0,
+                hideParticipantName: a.pollHideVoterNames === !0 ? !0 : void 0,
+                shuffleOptions: (n = a.pollShuffleOptions) != null ? n : void 0,
               };
       if (
-        (n != null && (u.contextInfo = n),
-        o("WAWebPollsProtoUtils").validatePollCreationMessage(u),
-        l && o("WAWebPollsProtoUtils").validatePhotoPollCreationMessage(u),
+        (r != null && (c.contextInfo = r),
+        o("WAWebPollsProtoUtils").validatePollCreationMessage(c),
+        u && o("WAWebPollsProtoUtils").validatePhotoPollCreationMessage(c),
         o("WAWebPollsGatingUtils").isPollCreationVersionCleanupEnabled())
       ) {
-        var c,
-          d,
-          m = (c = (d = r.id) == null ? void 0 : d.remote) != null ? c : i;
-        return (m == null ? void 0 : m.isNewsletter()) === !0
-          ? { pollCreationMessageV3: u }
-          : { pollCreationMessageV6: u };
+        var d,
+          m,
+          p = (d = (m = a.id) == null ? void 0 : m.remote) != null ? d : l;
+        return (p == null ? void 0 : p.isNewsletter()) === !0
+          ? { pollCreationMessageV3: c }
+          : { pollCreationMessageV6: c };
       }
-      return r.isSentCagPollCreation
-        ? { pollCreationMessageV2: u }
-        : r.pollEndTime != null || r.pollHideVoterNames === !0
-          ? { pollCreationMessageV6: u }
-          : r.pollSelectableOptionsCount === 1 ||
-              r.pollContentType ===
+      return a.isSentCagPollCreation
+        ? { pollCreationMessageV2: c }
+        : a.pollEndTime != null || a.pollHideVoterNames === !0
+          ? { pollCreationMessageV6: c }
+          : a.pollSelectableOptionsCount === 1 ||
+              a.pollContentType ===
                 o("WAWebPollCreationUtils").PollContentType.IMAGE
-            ? { pollCreationMessageV3: u }
-            : { pollCreationMessage: u };
+            ? { pollCreationMessageV3: c }
+            : { pollCreationMessage: c };
     }
     function s(e, t) {
       if (!(t == null || e == null)) {
