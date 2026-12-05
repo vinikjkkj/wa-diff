@@ -29,6 +29,7 @@ __d(
     "WAWebMsgType",
     "WAWebNewsletterGatingUtils",
     "WAWebNewsletterIsNewsletterMsg",
+    "WAWebOrgGatingUtils",
     "WAWebPairedMediaTypeProtoUtils",
     "WAWebParseForwardedAiBotMessageInfo",
     "WAWebParseForwardedNewsletterMessageInfo",
@@ -110,7 +111,7 @@ __d(
         S = b.msgData;
       return (
         $({ contextInfo: v, message: S, msgContext: p, quotedPaymentInfo: h }),
-        F(S, C, p),
+        O(S, C, p),
         S
       );
     }
@@ -193,12 +194,12 @@ __d(
             T(L))
         ) {
           var P = m,
-            F = babelHelpers.extends({}, P, {
+            N = babelHelpers.extends({}, P, {
               type: o("WAWebMsgType").MSG_TYPE.UNKNOWN,
               kind: "unknown",
               subtype: void 0,
             });
-          return { contextInfo: null, msgData: F };
+          return { contextInfo: null, msgData: N };
         }
         if (S != null) {
           var O = o(
@@ -278,9 +279,9 @@ __d(
         );
       }
       var W = p.deviceSentMessage;
-      (W && N(m, W, f, i), v && w(m, v));
+      (W && M(m, W, f, i), v && A(m, v));
       var q = p.groupStatusMessageV2;
-      q != null && A(m, q, f, i);
+      q != null && F(m, q, f, i);
       var U = o("WAWebFutureproofProtoUtils").maybeGetFutureproofMessage(p, {
         isNewsletter:
           ((t = m.id) == null || (t = t.remote) == null
@@ -288,7 +289,7 @@ __d(
             : t.isNewsletter()) === !0,
       });
       if (U != null)
-        M({
+        w({
           depth: i,
           message: m,
           futureproofMessage: U,
@@ -571,7 +572,7 @@ __d(
           t.statusAttributions.length > 0 &&
           (e.statusAttributions = t.statusAttributions),
         t.statusAudienceMetadata != null &&
-          o("WAWebStatusGatingUtils").isStatusCloseFriendsViewerSideEnabled() &&
+          N(t.statusAudienceMetadata) &&
           (e.statusAudienceMetadata = t.statusAudienceMetadata));
       var C = t.featureEligibilities;
       ((C == null ? void 0 : C.cannotBeRanked) != null &&
@@ -579,7 +580,17 @@ __d(
         (C == null ? void 0 : C.canBeReshared) != null &&
           (e.canBeReshared = C.canBeReshared));
     }
-    function N(e, t, n, a) {
+    function N(e) {
+      return (
+        o("WAWebStatusGatingUtils").isStatusCloseFriendsViewerSideEnabled() ||
+        ((e.audienceType ===
+          o("WAWebProtobufsE2E.pb")
+            .ContextInfo$StatusAudienceMetadata$AudienceType.ORG ||
+          e.orgId != null) &&
+          o("WAWebOrgGatingUtils").isOrgStatusReceiverEnabled())
+      );
+    }
+    function M(e, t, n, a) {
       if ((a === void 0 && (a = 0), r("justknobx")._("2451") && a >= S)) {
         o("WALogger")
           .WARN(
@@ -618,7 +629,7 @@ __d(
         }),
       );
     }
-    function M(e) {
+    function w(e) {
       var t = e.depth,
         n = t === void 0 ? 0 : t,
         a = e.editAttr,
@@ -661,7 +672,7 @@ __d(
         }),
       );
     }
-    function w(e, t) {
+    function A(e, t) {
       e.type = o("WAWebMsgType").MSG_TYPE.CALL_LOG;
       var n = !!t.isVideo;
       t.participants.length > 1
@@ -672,7 +683,7 @@ __d(
             ? o("WAWebCommonMsgSubtypeTypes").MsgSubtype.MissVideo
             : o("WAWebCommonMsgSubtypeTypes").MsgSubtype.Miss);
     }
-    function A(e, t, n, a) {
+    function F(e, t, n, a) {
       if ((a === void 0 && (a = 0), r("justknobx")._("2451") && a >= S)) {
         o("WALogger")
           .WARN(
@@ -707,7 +718,7 @@ __d(
             )
             .sendLogs("parse-group-status-message-skipped");
     }
-    function F(e, t, n) {
+    function O(e, t, n) {
       var a, i, l, s;
       if (t) {
         t.messageSecret != null &&
@@ -724,7 +735,7 @@ __d(
         if (
           (u
             ? o("WAWebBotMetadataProtoUtils").parseBotMetadataProto(e, t)
-            : O(e.id, t) &&
+            : B(e.id, t) &&
               o("WAWebBotMetadataProtoUtils").parseBotMetadataProto(e, t, !0),
           (t == null || (l = t.botMetadata) == null
             ? void 0
@@ -820,7 +831,7 @@ __d(
           ).maybeAddHistoricalAiThreadForMetaAi(e, n));
       }
     }
-    function O(e, t) {
+    function B(e, t) {
       var n,
         r,
         a,
@@ -838,7 +849,7 @@ __d(
     ((l.parseMsgProto = R),
       (l.parseContextInfo = $),
       (l.parseContextInfoProto = P),
-      (l.parseMessageContextInfoProto = F));
+      (l.parseMessageContextInfoProto = O));
   },
   98,
 );

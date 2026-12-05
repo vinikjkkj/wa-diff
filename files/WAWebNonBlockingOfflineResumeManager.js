@@ -11,7 +11,6 @@ __d(
     "WAWebHandleMsgTypes",
     "WAWebInboundMsgPersistedQueueAdapter",
     "WAWebJSHaltDetector",
-    "WAWebMessageProcessorCache",
     "WAWebMessageQueue",
     "WAWebMessageQueueImpl",
     "WAWebOffdStorageUpdateOfflinePeerReceipts",
@@ -172,7 +171,6 @@ __d(
                 (this.$2 = 0),
                 (this.$10 = Date.now()),
                 o("WAWebSignalProtocolStore").enableMemSignalStore(),
-                k(),
                 o("WAWebBackendApi").frontendFireAndForget(
                   "triggerOfflineProgressUpdateFromBridge",
                   {},
@@ -507,12 +505,6 @@ __d(
           e
         );
       })();
-    function k() {
-      o("WAWebMessageQueueImpl").isOneQueueAdoptionEnabled() &&
-        o(
-          "WAWebMessageProcessorCache",
-        ).messageProcessorCache.allowHalfFullCut();
-    }
     l.OfflineNonBlockingResumeStageManager = E;
   },
   98,

@@ -25,110 +25,96 @@ __d(
       b = 1048576,
       v = 4194304,
       S = 8388608,
-      R = 67108864;
-    async function L(e, t, n, r) {
-      e: {
-        if (t === "audio") return await I(e, r);
-        if (t === "sticker-pack") return await T(e, r);
-        if (t === "sound-sticker-audio") return await D(e, r);
-        if (t === "image") return await k(e, r);
-        if (t === "video" || t === "gif") return await E(e, r);
-        if (t === "document") {
-          var o = n != null ? [n] : [];
-          return await x(
-            babelHelpers.extends(
-              {
-                input: e,
-                allowedMimeTypes: o,
-                withEnforceStrictMimetypeMatch: !1,
-                withMimetypeIgnoreParameters: !1,
-                withMimetypeFuzzyMatch: !1,
-              },
-              r,
-            ),
-          );
-        }
-        throw Error(
-          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            t,
-        );
-      }
+      R = 67108864,
+      L = {
+        allowedMimeTypes: ["video/mp4", "video/quicktime"],
+        withEnforceStrictMimetypeMatch: !0,
+        withMimetypeIgnoreParameters: !0,
+        withMimetypeFuzzyMatch: !1,
+      },
+      E = {
+        allowedMimeTypes: [
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "image/gif",
+        ],
+        withEnforceStrictMimetypeMatch: !0,
+        withMimetypeIgnoreParameters: !0,
+        withMimetypeFuzzyMatch: !1,
+      },
+      k = {
+        allowedMimeTypes: [
+          "audio/ogg; codecs=opus",
+          "audio/m4a",
+          "audio/x-m4a",
+        ],
+        withEnforceStrictMimetypeMatch: !1,
+        withMimetypeIgnoreParameters: !1,
+        withMimetypeFuzzyMatch: !0,
+      },
+      I = {
+        allowedMimeTypes: ["application/zip", "image/webp", "application/was"],
+        withEnforceStrictMimetypeMatch: !0,
+        withMimetypeIgnoreParameters: !0,
+        withMimetypeFuzzyMatch: !1,
+      },
+      T = {
+        allowedMimeTypes: ["audio/ogg; codecs=opus", "audio/m4a"],
+        withEnforceStrictMimetypeMatch: !1,
+        withMimetypeIgnoreParameters: !0,
+        withMimetypeFuzzyMatch: !0,
+      };
+    function D(e, t) {
+      return e === "audio"
+        ? k
+        : e === "sticker-pack"
+          ? I
+          : e === "sound-sticker-audio"
+            ? T
+            : e === "image"
+              ? E
+              : e === "video" || e === "gif"
+                ? L
+                : e === "document"
+                  ? {
+                      allowedMimeTypes: t != null ? [t] : [],
+                      withEnforceStrictMimetypeMatch: !1,
+                      withMimetypeIgnoreParameters: !1,
+                      withMimetypeFuzzyMatch: !1,
+                    }
+                  : (function () {
+                      throw Error(
+                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                          e,
+                      );
+                    })();
     }
-    async function E(e, t) {
-      var n = ["video/mp4", "video/quicktime"];
-      return await x(
-        babelHelpers.extends(
-          {
-            input: e,
-            allowedMimeTypes: n,
-            withEnforceStrictMimetypeMatch: !0,
-            withMimetypeIgnoreParameters: !0,
-            withMimetypeFuzzyMatch: !1,
-          },
-          t,
-        ),
+    function x(e) {
+      var t = e.allowAv1VideoCodec,
+        n = e.strictAacAdtsValidationEnabled,
+        r = e.strictHeifValidationEnabled,
+        o = e.strictJpegScanValidationEnabled,
+        a = e.strictMp4ValidationEnabled,
+        i = e.strictOggOpusValidationEnabled,
+        l = e.zipArchiveCheckEnabled;
+      return (
+        (o ? h : 0) +
+        (l ? y : 0) +
+        (t ? C : 0) +
+        (i ? b : 0) +
+        (a ? v : 0) +
+        (r ? S : 0) +
+        (n ? R : 0)
       );
     }
-    async function k(e, t) {
-      var n = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-      return await x(
-        babelHelpers.extends(
-          {
-            input: e,
-            allowedMimeTypes: n,
-            withEnforceStrictMimetypeMatch: !0,
-            withMimetypeIgnoreParameters: !0,
-            withMimetypeFuzzyMatch: !1,
-          },
-          t,
-        ),
-      );
+    async function $(e, t, n, r) {
+      return await N(babelHelpers.extends({ input: e }, D(t, n), r));
     }
-    async function I(e, t) {
-      var n = ["audio/ogg; codecs=opus", "audio/m4a", "audio/x-m4a"];
-      return await x(
-        babelHelpers.extends(
-          {
-            input: e,
-            allowedMimeTypes: n,
-            withEnforceStrictMimetypeMatch: !1,
-            withMimetypeIgnoreParameters: !1,
-            withMimetypeFuzzyMatch: !0,
-          },
-          t,
-        ),
-      );
+    async function P(e, t) {
+      return await N(babelHelpers.extends({ input: e }, L, t));
     }
-    async function T(e, t) {
-      var n = ["application/zip", "image/webp", "application/was"];
-      return await x(
-        babelHelpers.extends(
-          {
-            input: e,
-            allowedMimeTypes: n,
-            withEnforceStrictMimetypeMatch: !0,
-            withMimetypeIgnoreParameters: !0,
-            withMimetypeFuzzyMatch: !1,
-          },
-          t,
-        ),
-      );
-    }
-    async function D(e, t) {
-      return await x(
-        babelHelpers.extends(
-          {
-            input: e,
-            allowedMimeTypes: ["audio/ogg; codecs=opus", "audio/m4a"],
-            withEnforceStrictMimetypeMatch: !1,
-            withMimetypeIgnoreParameters: !0,
-            withMimetypeFuzzyMatch: !0,
-          },
-          t,
-        ),
-      );
-    }
-    async function x(t) {
+    async function N(t) {
       var n,
         a,
         i,
@@ -150,7 +136,7 @@ __d(
         T = I === void 0 ? !1 : I,
         D = t.zipArchiveCheckEnabled,
         x = o("WASI").createWasi(
-          $({
+          M({
             input: y,
             mimetypeHints: f,
             strictJpegScanValidationEnabled: v,
@@ -183,11 +169,11 @@ __d(
             },
           }),
         ),
-        P = x.getImportObject,
-        N = x.start,
-        M = await o("WAGetKaleidoscopeWasm").getKaleidoscopeWasm(),
-        w = await WebAssembly.instantiate(M, P()),
-        A = N(w),
+        $ = x.getImportObject,
+        P = x.start,
+        N = await o("WAGetKaleidoscopeWasm").getKaleidoscopeWasm(),
+        w = await WebAssembly.instantiate(N, $()),
+        A = P(w),
         F = A.exitCode,
         O = A.fs;
       if (F !== 0)
@@ -256,7 +242,7 @@ __d(
                 : 0,
           });
     }
-    function $(e) {
+    function M(e) {
       var t,
         n = e.allowAv1VideoCodec,
         r = e.claimedTypeValidationEnabled,
@@ -269,33 +255,34 @@ __d(
         c = e.strictJpegScanValidationEnabled,
         d = e.strictMp4ValidationEnabled,
         m = e.strictOggOpusValidationEnabled,
-        L = e.withEnforceStrictMimetypeMatch,
-        E = e.withMimetypeFuzzyMatch,
-        k = e.withMimetypeIgnoreParameters,
-        I = e.withStreamCheck,
-        T = e.zipArchiveCheckEnabled,
-        D = ["kaleidoscope"],
-        x =
-          (c ? h : 0) +
-          (T ? y : 0) +
-          (n ? C : 0) +
-          (m ? b : 0) +
-          (d ? v : 0) +
-          (u ? S : 0) +
-          (s ? R : 0);
-      (x !== 0 && D.push("--flags=" + x),
-        D.push("classify"),
-        D.push("--json-report=" + _),
-        E && D.push("--with-mimetype-fuzzy-match"),
-        L && D.push("--with-enforce-strict-mimetype-match"),
-        k && D.push("--with-mimetype-ignore-parameters"),
-        I && D.push("--with-stream-check"),
-        r && D.push("--with-claimed-type-validation"));
-      for (var $ of a) D.push("--mimetype-hints=" + $);
+        h = e.withEnforceStrictMimetypeMatch,
+        y = e.withMimetypeFuzzyMatch,
+        C = e.withMimetypeIgnoreParameters,
+        b = e.withStreamCheck,
+        v = e.zipArchiveCheckEnabled,
+        S = ["kaleidoscope"],
+        R = x({
+          strictJpegScanValidationEnabled: c,
+          strictOggOpusValidationEnabled: m,
+          strictMp4ValidationEnabled: d,
+          zipArchiveCheckEnabled: v,
+          allowAv1VideoCodec: n,
+          strictAacAdtsValidationEnabled: s,
+          strictHeifValidationEnabled: u,
+        });
+      (R !== 0 && S.push("--flags=" + R),
+        S.push("classify"),
+        S.push("--json-report=" + _),
+        y && S.push("--with-mimetype-fuzzy-match"),
+        h && S.push("--with-enforce-strict-mimetype-match"),
+        C && S.push("--with-mimetype-ignore-parameters"),
+        b && S.push("--with-stream-check"),
+        r && S.push("--with-claimed-type-validation"));
+      for (var L of a) S.push("--mimetype-hints=" + L);
       return (
-        D.push(p),
+        S.push(p),
         {
-          args: D,
+          args: S,
           fs:
             ((t = {}),
             (t[f] = {
@@ -325,8 +312,10 @@ __d(
         }
       );
     }
-    ((l.kaleidoscopeClassifyByMediaType = L),
-      (l.kaleidoscopeClassifyVideo = E));
+    ((l.kaleidoscopeClassifyRoute = D),
+      (l.kaleidoscopeInitFlags = x),
+      (l.kaleidoscopeClassifyByMediaType = $),
+      (l.kaleidoscopeClassifyVideo = P));
   },
   98,
 );

@@ -42,11 +42,10 @@ __d(
               return t.createSnapshot();
             }),
             (this.$11 = null),
-            (this.$12 = !1),
+            (this.$12 = null),
             (this.$13 = null),
-            (this.$14 = null),
-            (this.$23 = function () {
-              return t.$22();
+            (this.$21 = function () {
+              return t.$20();
             }),
             (this.$5 = new (o("WAShiftTimer").ShiftTimer)(function () {
               (o("WALogger").LOG(
@@ -61,37 +60,37 @@ __d(
         var n = t.prototype;
         return (
           (n.replaceWith = function (t) {
-            return (this.createSnapshot(), (this.$14 = t), this.$3.wait());
+            return (this.createSnapshot(), (this.$13 = t), this.$3.wait());
           }),
           (n.size = function () {
-            return this.$14 != null
-              ? this.$14.size()
+            return this.$13 != null
+              ? this.$13.size()
               : Promise.resolve(this.$1.length);
           }),
           (n.checkpointQueueSize = function () {
-            return this.$14 != null
-              ? this.$14.checkpointQueueSize()
+            return this.$13 != null
+              ? this.$13.checkpointQueueSize()
               : Promise.resolve(this.$3.size());
           }),
           (n.checkpointQueueWait = function () {
-            return this.$14 != null
-              ? this.$14.checkpointQueueWait()
+            return this.$13 != null
+              ? this.$13.checkpointQueueWait()
               : this.$3.wait();
           }),
           (n.addMessages = function (t, n) {
             var e;
-            if ((n === void 0 && (n = !1), this.$14 != null))
-              return this.$14.addMessages(t, n);
+            if ((n === void 0 && (n = !1), this.$13 != null))
+              return this.$13.addMessages(t, n);
             var r = this.$11;
             if (r != null) return Promise.reject(r.error);
             (e = this.$1).push.apply(e, t);
             var a =
               t.length === 0 && this.$8.size > 0
                 ? Promise.resolve()
-                : this.$15();
+                : this.$14();
             if (n)
-              return (this.$16(t), (this.$7 = !0), this.createSnapshot(), a);
-            ((this.$7 = !1), this.$17(t));
+              return (this.$15(t), (this.$7 = !0), this.createSnapshot(), a);
+            ((this.$7 = !1), this.$16(t));
             var i = t.map(function (e) {
               var t, n, r, o, a;
               return e.msg != null
@@ -125,7 +124,8 @@ __d(
                 this.$4,
                 i,
               ),
-              this.$18())
+              this.$1.length >=
+                o("WAWebMessageBatchWriter").getMessageBatchMaxSize())
             )
               return (this.createSnapshot(), a);
             var l = o("WAWebMessageBatchWriter").getMessageBatchTimeoutMs();
@@ -135,8 +135,8 @@ __d(
             );
           }),
           (n.addAdditionalInfo = function (t, n) {
-            if ((n === void 0 && (n = !1), this.$14 != null)) {
-              this.$14.addAdditionalInfo(t, n);
+            if ((n === void 0 && (n = !1), this.$13 != null)) {
+              this.$13.addAdditionalInfo(t, n);
               return;
             }
             if (this.$11 == null && (this.$2.push(t), n)) {
@@ -147,8 +147,8 @@ __d(
           }),
           (n.holdCheckpointUntilMessageStaged = function (t) {
             var e = this;
-            if (this.$14 != null)
-              return this.$14.holdCheckpointUntilMessageStaged(t);
+            if (this.$13 != null)
+              return this.$13.holdCheckpointUntilMessageStaged(t);
             if (this.$11 != null) return null;
             var n = new (o("WAShiftTimer").ShiftTimer)(function () {
               return e.expireCheckpointHolds();
@@ -158,25 +158,25 @@ __d(
             return (
               this.$8.add(r),
               function () {
-                (e.$19(r), e.$20());
+                (e.$17(r), e.$18());
               }
             );
           }),
           (n.isFailClosed = function () {
-            return this.$14 != null
-              ? this.$14.isFailClosed()
+            return this.$13 != null
+              ? this.$13.isFailClosed()
               : this.$11 != null;
           }),
           (n.releaseCheckpointHoldsOfStagedRow = function (t) {
             var e = this;
-            if (this.$14 != null) {
-              this.$14.releaseCheckpointHoldsOfStagedRow(t);
+            if (this.$13 != null) {
+              this.$13.releaseCheckpointHoldsOfStagedRow(t);
               return;
             }
             (this.$8.forEach(function (n) {
-              n.rowStaged && n.msgKey.equals(t) && e.$19(n);
+              n.rowStaged && n.msgKey.equals(t) && e.$17(n);
             }),
-              this.$20());
+              this.$18());
           }),
           (n.expireCheckpointHolds = function () {
             this.$11 != null ||
@@ -195,7 +195,7 @@ __d(
                   this.$1.length,
                 )
                 .sendLogs("message-cache-checkpoint-hold-expired"),
-              this.$21({
+              this.$19({
                 reason: "checkpoint_hold_expired",
                 error: r("err")("Message cache checkpoint hold expired"),
               }));
@@ -206,7 +206,7 @@ __d(
                 var t = e.promise;
                 t.catch(r("WAWebNoop"));
               }),
-              this.$21({
+              this.$19({
                 reason: "closed",
                 error: r("err")("Message cache closed"),
               }));
@@ -219,31 +219,31 @@ __d(
                 var t = e.promise;
                 t.catch(r("WAWebNoop"));
               }),
-              this.$21({
+              this.$19({
                 reason: "commits_stopped",
                 error: r("err")("Message cache commits stopped"),
               }));
           }),
-          (n.$21 = function (t) {
+          (n.$19 = function (t) {
             var e = this,
               n,
               r;
             ((this.$11 = t),
               this.$5.cancel(),
               this.$8.forEach(function (t) {
-                return e.$19(t);
+                return e.$17(t);
               }),
-              (n = this.$13) == null || n.call(this, t),
-              this.$20(),
+              (n = this.$12) == null || n.call(this, t),
+              this.$18(),
               (this.$1 = []),
               (this.$2 = []),
               (r = this.$6.get(this.$4)) == null ||
                 r.markCheckpointDone(t.error));
           }),
           (n.onFailClosed = function (t) {
-            this.$13 = t;
+            this.$12 = t;
           }),
-          (n.$15 = function () {
+          (n.$14 = function () {
             var e = this,
               t = this.$4;
             if (!this.$6.has(t)) {
@@ -264,18 +264,18 @@ __d(
             }
             return r("nullthrows")(this.$6.get(t)).promise;
           }),
-          (n.$16 = function (t) {
+          (n.$15 = function (t) {
             var e = this;
             this.$8.size !== 0 &&
               (this.$8.forEach(function (n) {
                 t.some(function (e) {
                   var t = e.msg;
                   return t == null ? void 0 : t.id.equals(n.msgKey);
-                }) && e.$19(n);
+                }) && e.$17(n);
               }),
-              this.$20());
+              this.$18());
           }),
-          (n.$17 = function (t) {
+          (n.$16 = function (t) {
             this.$8.forEach(function (e) {
               t.some(function (t) {
                 var n = t.msg;
@@ -283,10 +283,10 @@ __d(
               }) && (e.rowStaged = !0);
             });
           }),
-          (n.$19 = function (t) {
+          (n.$17 = function (t) {
             (t.expiry.cancel(), this.$8.delete(t));
           }),
-          (n.$20 = function () {
+          (n.$18 = function () {
             if (!(this.$8.size > 0 || this.$9.size === 0)) {
               var e = this.$9;
               ((this.$9 = new Set()),
@@ -295,14 +295,14 @@ __d(
                 }));
             }
           }),
-          (n.$22 = function () {
+          (n.$20 = function () {
             var e = this.$11;
             if ((e == null ? void 0 : e.reason) === "commits_stopped")
               throw e.error;
           }),
           (n.writeSignalState = function (t) {
             var e = this;
-            if (this.$14 != null) return this.$14.writeSignalState(t);
+            if (this.$13 != null) return this.$13.writeSignalState(t);
             var n = this.$11;
             if (n != null) return Promise.reject(n.error);
             var r = o("WAWebSignalProtocolStore").getSignalProtocolStore();
@@ -316,33 +316,22 @@ __d(
             this.createSnapshot();
             var a = r.generateSnapshot();
             return this.$3.enqueue(async function () {
-              (e.$22(),
+              (e.$20(),
                 a != null
                   ? await o("WAWebSignalSnapshotWriter").writeSignalSnapshot(
                       a,
-                      e.$23,
+                      e.$21,
                     )
                   : r.hasPendingPersistWrites() &&
-                    (await r.flushBufferToDiskIfNotMemOnlyMode(e.$23)));
+                    (await r.flushBufferToDiskIfNotMemOnlyMode(e.$21)));
             });
-          }),
-          (n.allowHalfFullCut = function () {
-            this.$12 = !0;
-          }),
-          (n.$18 = function () {
-            var e = o("WAWebMessageBatchWriter").getMessageBatchMaxSize();
-            return this.$1.length >= e
-              ? !0
-              : !this.$12 || this.$1.length * 2 < e
-                ? !1
-                : ((this.$12 = !1), !0);
           }),
           (n.createSnapshot = function () {
             var e,
               t,
               n = this;
-            if (this.$14 != null) {
-              this.$14.createSnapshot();
+            if (this.$13 != null) {
+              this.$13.createSnapshot();
               return;
             }
             if (this.$11 == null) {
@@ -397,7 +386,7 @@ __d(
                   b = o("WAWebMessageBatchWriter").getCheckpointStanzaIds(r);
                 (this.$3.enqueue(async function () {
                   try {
-                    (n.$22(),
+                    (n.$20(),
                       await o("WAWebMessageBatchWriter").writeMessageBatch(
                         r,
                         b.all,
@@ -415,7 +404,7 @@ __d(
                         );
                       }),
                       L(s, function () {}),
-                      n.$22(),
+                      n.$20(),
                       C != null &&
                         (o(
                           "WAWebMessageReceiveFlow",
@@ -425,7 +414,7 @@ __d(
                         ),
                         await o(
                           "WAWebSignalSnapshotWriter",
-                        ).writeSignalSnapshot(C, n.$23),
+                        ).writeSignalSnapshot(C, n.$21),
                         o(
                           "WAWebMessageReceiveFlow",
                         ).markMessageReceiveCheckpoint(
