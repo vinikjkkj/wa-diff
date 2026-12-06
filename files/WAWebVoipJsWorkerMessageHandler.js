@@ -683,6 +683,9 @@ __d(
                     {
                       enableOutputWatchdog:
                         t.enableWebCodecsEncoderOutputWatchdog,
+                      encoderFault: t.webCodecsEncoderFault,
+                      fallbackToSoftwareCodec:
+                        t.webCodecsEncoderFallback === !0,
                       initialOrientationValue: t.initialOrientationValue,
                       isScreenShare: t.isScreenShare === !0,
                       normalizeVideoElementPresentationFrames:

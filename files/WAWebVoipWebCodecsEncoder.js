@@ -7,9 +7,12 @@ __d(
     "WAWebVoipVideoCaptureOffThread",
     "WAWebVoipVideoFrameSourceRectProbe",
     "WAWebVoipWebCodecsEncoderCrop",
+    "WAWebVoipWebCodecsEncoderFallbackPolicy",
+    "WAWebVoipWebCodecsEncoderRecovery",
     "WAWebVoipWebCodecsEncoderState",
     "WAWebVoipWebCodecsEncoderVoipParams",
     "WAWebVoipWebCodecsEncoderWatchdog",
+    "WAWebVoipWebCodecsFaultInjection",
     "err",
   ],
   function (t, n, r, o, a, i, l) {
@@ -61,26 +64,20 @@ __d(
       Y,
       J,
       Z,
-      ee,
-      te,
-      ne = new Map(),
-      re = 5e3,
-      oe = 150,
+      ee = new Map(),
+      te = 5e3,
+      ne = 150,
+      re = 2,
+      oe = 4e3,
       ae = 2,
-      ie = 3,
-      le = 1e3,
-      se = 4e3,
-      ue = 2,
-      ce = 1e3,
-      de = 2e3,
-      me = 3,
-      pe = 30,
-      _e = 2,
-      fe = null,
-      ge = !1,
-      he = !1,
-      ye = null;
-    function Ce(e) {
+      ie = 1e3,
+      le = 250,
+      se = null,
+      ue = !1,
+      ce = !1,
+      de = null,
+      me = null;
+    function pe(e) {
       return {
         encoder: null,
         frameCounter: 0,
@@ -126,9 +123,15 @@ __d(
         realtimeLatency: !o(
           "WAWebVoipWebCodecsEncoderState",
         ).isFirefoxUserAgent(),
+        fallbackRetries: o(
+          "WAWebVoipWebCodecsEncoderFallbackPolicy",
+        ).createEncoderFallbackRetries(),
+        closedWithoutErrorSinceMs: null,
+        fallbackRecreateAtMs: null,
+        fallbackFirstFailureAt: null,
       };
     }
-    function be(e) {
+    function _e(e) {
       return babelHelpers.extends(
         {
           codec: o("WAWebVoipWebCodecsEncoderState").getH264CodecString(
@@ -150,27 +153,35 @@ __d(
         { bitrateMode: e.bitrateMode, avc: { format: "annexb" } },
       );
     }
-    function ve(e) {
+    function fe(e) {
       return e
         ? o("WAWebVoipWebCodecsEncoderState").isFirefoxUserAgent()
           ? "singleDraw"
           : "visibleRect"
         : "twoStepDraw";
     }
-    function Se() {
-      ye = null;
+    function ge() {
+      me = null;
     }
-    function Re(e) {
-      return e <= 0 ? 0 : Math.min(le * Math.pow(2, e - 1), se);
+    function he(e) {
+      return e <= 0
+        ? 0
+        : Math.min(
+            o("WAWebVoipWebCodecsEncoderRecovery")
+              .WEBCODECS_ENCODER_RECOVERY_COOLDOWN_MS * Math.pow(2, e - 1),
+            oe,
+          );
     }
-    function Le(t, n) {
+    function ye(t, n) {
       var r = "voip: [webcodec-encode][stream=" + t + "]",
         a = !1,
-        i = new VideoEncoder({
+        i = de != null ? de : VideoEncoder,
+        l = new i({
           output: function (s, u) {
-            var l, c, d, m, p;
-            if (n.encoder === i) {
-              ((a = !0), Pe(n));
+            var i, c, d, m, p;
+            if (n.encoder === l) {
+              ((a = !0),
+                o("WAWebVoipWebCodecsEncoderRecovery").recordEncoderOutput(n));
               var _ = n.encodeStartTimes.get(s.timestamp),
                 f = 0;
               if (_ != null) {
@@ -182,7 +193,7 @@ __d(
                   (n.latencyMax = Math.max(n.latencyMax, f)),
                   (n.latencySum += f),
                   n.latencyCount++,
-                  g - n.latencyLastLogTime >= re)
+                  g - n.latencyLastLogTime >= te)
                 ) {
                   var h =
                     n.latencyCount > 0
@@ -223,11 +234,11 @@ __d(
                 }
               }
               var y =
-                  (l =
+                  (i =
                     u == null || (c = u.decoderConfig) == null
                       ? void 0
                       : c.codedWidth) != null
-                    ? l
+                    ? i
                     : n.currentWidth,
                 C =
                   (d =
@@ -244,7 +255,7 @@ __d(
                     : o(
                         "WAWebVoipVideoCaptureOffThread",
                       ).getCurrentWorkerOrientation();
-              ut(t, n, s, y, C, f, b);
+              et(t, n, s, y, C, f, b);
             }
           },
           error: (function (e) {
@@ -258,7 +269,7 @@ __d(
               t
             );
           })(function (e) {
-            if (!xe(n, i)) {
+            if (!ve(n, l)) {
               o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
                 s ||
                   (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -271,201 +282,161 @@ __d(
               );
               return;
             }
-            var t = a
-              ? Ae(n)
-              : Ee({ ctx: n, error: e, logPrefix: r }, function () {
-                  return Ae(n);
-                });
-            t <= ie
-              ? o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-                  u ||
-                    (u = babelHelpers.taggedTemplateLiteralLoose([
-                      "",
-                      " encoder fatal error, will attempt recovery (",
-                      "/",
-                      "): ",
-                      "",
-                    ])),
-                  r,
-                  t,
-                  ie,
-                  e.message,
-                )
-              : t === ie + 1 &&
-                o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-                  c ||
-                    (c = babelHelpers.taggedTemplateLiteralLoose([
-                      "",
-                      " encoder recovery exhausted after fatal error (",
-                      " failures): ",
-                      "",
-                    ])),
-                  r,
-                  t,
-                  e.message,
-                );
+            if (
+              !qe(n, {
+                errorName: e.name,
+                failedBeforeOutput: !a,
+                logPrefix: r,
+              })
+            ) {
+              var t = a
+                ? o("WAWebVoipWebCodecsEncoderRecovery").recordEncoderFailure(n)
+                : o(
+                    "WAWebVoipWebCodecsEncoderRecovery",
+                  ).recordFailureBeforeOutput(
+                    { ctx: n, error: e, logPrefix: r },
+                    function () {
+                      return o(
+                        "WAWebVoipWebCodecsEncoderRecovery",
+                      ).recordEncoderFailure(n);
+                    },
+                  );
+              t <=
+              o("WAWebVoipWebCodecsEncoderRecovery")
+                .WEBCODECS_ENCODER_MAX_RECOVERY_ATTEMPTS
+                ? (He(n, e.name),
+                  o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
+                    u ||
+                      (u = babelHelpers.taggedTemplateLiteralLoose([
+                        "",
+                        " encoder fatal error, will attempt recovery (",
+                        "/",
+                        "): ",
+                        "",
+                      ])),
+                    r,
+                    t,
+                    o("WAWebVoipWebCodecsEncoderRecovery")
+                      .WEBCODECS_ENCODER_MAX_RECOVERY_ATTEMPTS,
+                    e.message,
+                  ))
+                : t ===
+                    o("WAWebVoipWebCodecsEncoderRecovery")
+                      .WEBCODECS_ENCODER_MAX_RECOVERY_ATTEMPTS +
+                      1 &&
+                  o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
+                    c ||
+                      (c = babelHelpers.taggedTemplateLiteralLoose([
+                        "",
+                        " encoder recovery exhausted after fatal error (",
+                        " failures): ",
+                        "",
+                      ])),
+                    r,
+                    t,
+                    e.message,
+                  );
+            }
           }),
         });
-      return i;
+      return l;
     }
-    function Ee(e, t) {
-      var n = e.ctx,
-        r = e.error,
-        o = e.logPrefix,
-        a = n.preferSoftwareEncoder,
-        i = n.bitrateMode === "constant",
-        l = t();
-      return (
-        Ie({
-          ctx: n,
-          errorName: ke(r),
-          logPrefix: o,
-          retryChangesEncoder:
-            n.preferSoftwareEncoder !== a ||
-            (n.bitrateMode === "constant") !== i,
+    function Ce(e) {
+      if (e == null) return null;
+      var t = o("WAWebVoipWebCodecsFaultInjection").createWebCodecsFaultTrigger(
+        e,
+      );
+      return new Proxy(VideoEncoder, {
+        construct: function (n, r) {
+          var e = r[0];
+          return be(n, e, t.createInstance());
+        },
+      });
+    }
+    function be(e, t, n) {
+      var r = new e({
+          error: t.error,
+          output: function (r, o) {
+            n.deliversOutput() && t.output(r, o);
+          },
         }),
-        l
+        o = r.configure.bind(r),
+        a = r.encode.bind(r);
+      return (
+        Object.defineProperties(r, {
+          configure: {
+            value: function (a) {
+              return n.configure(
+                r,
+                function () {
+                  return o(a);
+                },
+                t.error,
+              );
+            },
+          },
+          encode: {
+            value: function (o, i) {
+              n.takeInput(r, t.error) && a(o, i);
+            },
+          },
+        }),
+        r
       );
     }
-    function ke(e) {
-      return e instanceof DOMException || e instanceof Error ? e.name : null;
-    }
-    function Ie(e) {
-      var t = e.ctx,
-        n = e.errorName,
-        r = e.logPrefix,
-        a = e.retryChangesEncoder;
-      o("WAWebVoipWebCodecsEncoderState").isFirefoxUserAgent() ||
-        (t.realtimeLatency
-          ? !a &&
-            Te(n) &&
-            ((t.realtimeLatency = !1),
-            o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-              m ||
-                (m = babelHelpers.taggedTemplateLiteralLoose([
-                  "",
-                  " encoder failed before any output with latencyMode realtime, retrying without it",
-                ])),
-              r,
-            ),
-            De("dropped"))
-          : ((t.realtimeLatency = !0),
-            o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-              d ||
-                (d = babelHelpers.taggedTemplateLiteralLoose([
-                  "",
-                  " encoder also failed before any output without latencyMode realtime, restoring it",
-                ])),
-              r,
-            ),
-            De("restored")));
-    }
-    function Te(e) {
-      return e === "EncodingError" || e === "NotSupportedError";
-    }
-    function De(e) {
-      self.WhatsAppVoipWasmWorkerCompatibleCallbacks.webCodecsEncoderRealtimeLatencyChanged(
-        { change: e },
-      );
-    }
-    function xe(e, t) {
+    function ve(e, t) {
       return e.encoder !== t
         ? !1
-        : ((e.encoder = null), e.encodeStartTimes.clear(), !0);
+        : ((e.encoder = null),
+          (e.closedWithoutErrorSinceMs = null),
+          e.encodeStartTimes.clear(),
+          !0);
     }
-    function $e(e, t) {
+    function Se(e, t) {
       try {
         e.state !== "closed" && e.close();
       } catch (e) {
         t == null || t(e);
       }
     }
-    function Pe(e) {
-      if (
-        (e.outputWatchdog.recordOutput(), e.consecutiveEncoderFailures !== 0)
-      ) {
-        var t = self.performance.now();
-        if (
-          (e.successfulOutputsSinceFailure++,
-          e.successfulOutputsSinceFailure === 1 &&
-            (e.recoveryOutputWindowStartTimeMs = t),
-          !e.outputWatchdogEnabled)
-        ) {
-          Me(e);
-          return;
-        }
-        var n = e.successfulOutputsSinceFailure >= Ne(e.currentFps),
-          r =
-            e.successfulOutputsSinceFailure >= me &&
-            t - e.recoveryOutputWindowStartTimeMs >= de;
-        (!n && !r) || Me(e);
-      }
-    }
-    function Ne(e) {
-      return Math.max(me, Math.min(pe, Math.ceil(Math.max(e, 1) * (de / 1e3))));
-    }
-    function Me(e) {
-      ((e.consecutiveEncoderFailures = 0),
-        (e.successfulOutputsSinceFailure = 0),
-        (e.recoveryOutputWindowStartTimeMs = 0),
-        (e.lastEncoderFailureTimeMs = 0));
-    }
-    function we(e) {
-      (e.outputWatchdog.reset(),
-        e.encodeStartTimes.clear(),
-        (e.successfulOutputsSinceFailure = 0),
-        (e.recoveryOutputWindowStartTimeMs = 0));
-    }
-    function Ae(e, t) {
-      return (
-        t === void 0 && (t = !0),
-        we(e),
-        e.consecutiveEncoderFailures++,
-        (e.lastEncoderFailureTimeMs = self.performance.now()),
-        e.bitrateMode === "constant" &&
-          o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-            p ||
-              (p = babelHelpers.taggedTemplateLiteralLoose([
-                "voip: [webcodec-encode] encoder failed in constant bitrate mode, falling back to variable",
-              ])),
-          ),
-        (e.bitrateMode = "variable"),
-        t &&
-          e.consecutiveEncoderFailures >= _e &&
-          (e.preferSoftwareEncoder = !0),
-        (e.requestKeyframe = !0),
-        e.consecutiveEncoderFailures
-      );
-    }
-    function Fe(e, t) {
+    function Re(e, t) {
       if (
         (e.encodeStartTimes.set(t, Date.now()),
-        !(e.encodeStartTimes.size <= oe))
+        !(e.encodeStartTimes.size <= ne))
       ) {
         var n = e.encodeStartTimes.keys().next().value;
         n != null && e.encodeStartTimes.delete(n);
       }
     }
-    function Oe(e, t) {
+    function Le(e, t) {
       if (t.outputWatchdogEnabled) {
         var n = t.outputWatchdog.recordFrameSubmitted(
           t.currentFps,
           self.performance.now(),
         );
-        n != null && Be(e, t, n);
+        n != null && Ee(e, t, n);
       }
     }
-    function Be(e, t, n) {
+    function Ee(e, t, n) {
       var r = t.encoder;
       if (r != null) {
         var a = "voip: [webcodec-encode][stream=" + e + "]";
-        xe(t, r);
-        var i = Ae(t);
-        ($e(r),
-          i <= ie
-            ? o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-                _ ||
-                  (_ = babelHelpers.taggedTemplateLiteralLoose([
+        if (
+          (ve(t, r),
+          qe(t, { errorName: "stall", failedBeforeOutput: !1, logPrefix: a }))
+        ) {
+          Se(r);
+          return;
+        }
+        var i = o("WAWebVoipWebCodecsEncoderRecovery").recordEncoderFailure(t);
+        (Se(r),
+          i <=
+          o("WAWebVoipWebCodecsEncoderRecovery")
+            .WEBCODECS_ENCODER_MAX_RECOVERY_ATTEMPTS
+            ? (He(t, "stall"),
+              o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
+                d ||
+                  (d = babelHelpers.taggedTemplateLiteralLoose([
                     "",
                     " encoder output stalled after ",
                     " frames, will attempt recovery (",
@@ -475,12 +446,16 @@ __d(
                 a,
                 n,
                 i,
-                ie,
-              )
-            : i === ie + 1 &&
+                o("WAWebVoipWebCodecsEncoderRecovery")
+                  .WEBCODECS_ENCODER_MAX_RECOVERY_ATTEMPTS,
+              ))
+            : i ===
+                o("WAWebVoipWebCodecsEncoderRecovery")
+                  .WEBCODECS_ENCODER_MAX_RECOVERY_ATTEMPTS +
+                  1 &&
               o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-                f ||
-                  (f = babelHelpers.taggedTemplateLiteralLoose([
+                m ||
+                  (m = babelHelpers.taggedTemplateLiteralLoose([
                     "",
                     " encoder recovery exhausted after output stalled for ",
                     " frames (",
@@ -492,35 +467,50 @@ __d(
               ));
       }
     }
-    function We(e) {
-      var t = ne.get(e);
+    function ke(e) {
+      var t = ee.get(e);
       if ((t == null ? void 0 : t.encoder) != null) {
         var n = t.encoder;
-        (xe(t, n), we(t), $e(n));
+        (ve(t, n),
+          o("WAWebVoipWebCodecsEncoderRecovery").resetEncoderPendingState(t),
+          Se(n));
       }
-      ne.delete(e);
+      ee.delete(e);
     }
-    function qe() {
-      for (var e of Array.from(ne.keys())) We(e);
+    function Ie() {
+      for (var e of Array.from(ee.keys())) ke(e);
       (o("WAWebVoipWebCodecsEncoderCrop").resetEncoderCropState(),
         o(
           "WAWebVoipPresentationFrameNormalizer",
         ).resetPresentationFrameNormalizer(),
-        (ze = null));
+        (Pe = null));
     }
-    function Ue(e, t) {
+    function Te(e, t) {
       var n = t.encoder;
       if (n != null) {
         if (n.state === "configured") return n;
+        if (De(t, n)) return null;
         var r = n.state;
-        (xe(t, n), $e(n));
+        if (
+          (ve(t, n),
+          Se(n),
+          qe(t, {
+            errorName: "encoder_" + r,
+            failedBeforeOutput: !1,
+            logPrefix: "voip: [webcodec-encode][stream=" + e + "]",
+          }))
+        )
+          return null;
         var a = r === "closed",
-          i = Ae(t, a);
+          i = o("WAWebVoipWebCodecsEncoderRecovery").recordEncoderFailure(t, a);
         return (
-          i <= ie
-            ? o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-                g ||
-                  (g = babelHelpers.taggedTemplateLiteralLoose([
+          i <=
+          o("WAWebVoipWebCodecsEncoderRecovery")
+            .WEBCODECS_ENCODER_MAX_RECOVERY_ATTEMPTS
+            ? (He(t, "encoder_" + r),
+              o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
+                p ||
+                  (p = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [webcodec-encode][stream=",
                     "] encoder is ",
                     ", will attempt recovery (",
@@ -530,12 +520,16 @@ __d(
                 e,
                 r,
                 i,
-                ie,
-              )
-            : i === ie + 1 &&
+                o("WAWebVoipWebCodecsEncoderRecovery")
+                  .WEBCODECS_ENCODER_MAX_RECOVERY_ATTEMPTS,
+              ))
+            : i ===
+                o("WAWebVoipWebCodecsEncoderRecovery")
+                  .WEBCODECS_ENCODER_MAX_RECOVERY_ATTEMPTS +
+                  1 &&
               o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-                h ||
-                  (h = babelHelpers.taggedTemplateLiteralLoose([
+                _ ||
+                  (_ = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [webcodec-encode][stream=",
                     "] encoder recovery exhausted after encoder entered ",
                     " state (",
@@ -548,20 +542,26 @@ __d(
           null
         );
       }
-      return Ve(t) ? He(e, t) : null;
+      return o("WAWebVoipWebCodecsEncoderRecovery").canAttemptEncoderRecovery(t)
+        ? xe(e, t)
+        : null;
     }
-    function Ve(e) {
-      return (
-        e.consecutiveEncoderFailures > 0 &&
-        e.consecutiveEncoderFailures <= ie &&
-        self.performance.now() - e.lastEncoderFailureTimeMs >= le
-      );
+    function De(e, t) {
+      var n;
+      if (
+        t.state !== "closed" ||
+        !o("WAWebVoipWebCodecsEncoderRecovery").isSoftwareCodecFallbackEnabled()
+      )
+        return !1;
+      var r = self.performance.now(),
+        a = (n = e.closedWithoutErrorSinceMs) != null ? n : r;
+      return ((e.closedWithoutErrorSinceMs = a), r - a < le);
     }
-    function He(e, t) {
+    function xe(e, t) {
       var n = "voip: [webcodec-encode][stream=" + e + "]";
       o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-        y ||
-          (y = babelHelpers.taggedTemplateLiteralLoose([
+        f ||
+          (f = babelHelpers.taggedTemplateLiteralLoose([
             "",
             " recreating encoder after failure (attempt ",
             "/",
@@ -570,72 +570,96 @@ __d(
           ])),
         n,
         t.consecutiveEncoderFailures,
-        ie,
+        o("WAWebVoipWebCodecsEncoderRecovery")
+          .WEBCODECS_ENCODER_MAX_RECOVERY_ATTEMPTS,
         t.preferSoftwareEncoder ? "software" : "hardware",
       );
       var r = null;
+      t.fallbackRecreateAtMs = null;
       try {
         return (
-          (r = Le(e, t)),
+          (r = ye(e, t)),
           (t.encoder = r),
-          r.configure(be(t)),
-          we(t),
+          r.configure(_e(t)),
+          o("WAWebVoipWebCodecsEncoderRecovery").resetEncoderPendingState(t),
           (t.requestKeyframe = !0),
           r
         );
       } catch (e) {
-        return (r != null && (xe(t, r), $e(r)), Ge(t, n, e), null);
+        return (r != null && (ve(t, r), Se(r)), $e(t, n, e), null);
       }
     }
-    function Ge(e, t, n) {
-      var r = Ee({ ctx: e, error: n, logPrefix: t }, function () {
-        return Ae(e);
-      });
-      r <= ie
-        ? o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-            C ||
-              (C = babelHelpers.taggedTemplateLiteralLoose([
-                "",
-                " encoder recovery failed (",
-                "/",
-                "): ",
-                "",
-              ])),
-            t,
-            r,
-            ie,
-            n,
-          )
-        : r === ie + 1 &&
-          o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-            b ||
-              (b = babelHelpers.taggedTemplateLiteralLoose([
-                "",
-                " encoder recovery exhausted after configure failure (",
-                " failures): ",
-                "",
-              ])),
-            t,
-            r,
-            n,
-          );
+    function $e(e, t, n) {
+      if (
+        !qe(e, {
+          errorName: o("WAWebVoipWebCodecsEncoderRecovery").getErrorName(n),
+          failedBeforeOutput: !0,
+          logPrefix: t,
+        })
+      ) {
+        var r = o(
+          "WAWebVoipWebCodecsEncoderRecovery",
+        ).recordFailureBeforeOutput(
+          { ctx: e, error: n, logPrefix: t },
+          function () {
+            return o("WAWebVoipWebCodecsEncoderRecovery").recordEncoderFailure(
+              e,
+            );
+          },
+        );
+        r <=
+        o("WAWebVoipWebCodecsEncoderRecovery")
+          .WEBCODECS_ENCODER_MAX_RECOVERY_ATTEMPTS
+          ? (He(e, o("WAWebVoipWebCodecsEncoderRecovery").getErrorName(n)),
+            o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
+              g ||
+                (g = babelHelpers.taggedTemplateLiteralLoose([
+                  "",
+                  " encoder recovery failed (",
+                  "/",
+                  "): ",
+                  "",
+                ])),
+              t,
+              r,
+              o("WAWebVoipWebCodecsEncoderRecovery")
+                .WEBCODECS_ENCODER_MAX_RECOVERY_ATTEMPTS,
+              n,
+            ))
+          : r ===
+              o("WAWebVoipWebCodecsEncoderRecovery")
+                .WEBCODECS_ENCODER_MAX_RECOVERY_ATTEMPTS +
+                1 &&
+            o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
+              h ||
+                (h = babelHelpers.taggedTemplateLiteralLoose([
+                  "",
+                  " encoder recovery exhausted after configure failure (",
+                  " failures): ",
+                  "",
+                ])),
+              t,
+              r,
+              n,
+            );
+      }
     }
-    var ze = null;
-    function je(e, t, n) {
+    var Pe = null;
+    function Ne(e, t, n) {
       var r = o(
           "WAWebVoipPresentationFrameNormalizer",
         ).getPresentationFrameTransformDiagnostics(e, t, n),
         a = r.message,
         i = r.signature;
-      i !== ze &&
-        ((ze = i),
+      i !== Pe &&
+        ((Pe = i),
         o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-          v || (v = babelHelpers.taggedTemplateLiteralLoose(["", ""])),
+          y || (y = babelHelpers.taggedTemplateLiteralLoose(["", ""])),
           a,
         ));
     }
-    function Ke(e, t) {
-      if (t.encodeQueueSize >= ae) return (e.encodeQueueFullDropCount++, !1);
+    function Me(e, t) {
+      if (t.encodeQueueSize >= re) return (e.encodeQueueFullDropCount++, !1);
       var n = Date.now(),
         r = e.fpsPacingLastFrameTime > 0 ? n - e.fpsPacingLastFrameTime : 0;
       e.fpsPacingLastFrameTime = n;
@@ -652,38 +676,38 @@ __d(
             !0)
       );
     }
-    function Qe(e, t) {
+    function we(e, t) {
       return Math.floor(e / Math.pow(2, t)) % 2 === 1;
     }
-    function Xe(e) {
+    function Ae(e) {
       var t = Date.now(),
         n = t - e.lastKeyFrameTime;
       return (
         e.requestKeyframe || n > e.keyframeIntervalMs || e.frameCounter === 0
       );
     }
-    function Ye(e) {
+    function Fe(e) {
       var t = e.streamId,
         n = "voip: [webcodec-encode][stream=" + t + "]",
-        r = ne.get(t);
-      (r == null && (r = Ze({ logPrefix: n, params: e, streamId: t })),
+        r = ee.get(t);
+      (r == null && (r = Be({ logPrefix: n, params: e, streamId: t })),
         (r.isScreenShare = e.isScreenShare));
       var a = r.bitrateMode;
       if (!r.rateControlInitialized) {
         r.rateControlInitialized = !0;
-        var i = e.isScreenShare || he;
+        var i = e.isScreenShare || ce;
         ((r.bitrateMode = o(
           "WAWebVoipWebCodecsEncoderVoipParams",
-        ).getEncoderBitrateMode(fe, i, r.consecutiveEncoderFailures > 0)),
+        ).getEncoderBitrateMode(se, i, r.consecutiveEncoderFailures > 0)),
           (r.refreshBitrateOnResize = o(
             "WAWebVoipWebCodecsEncoderVoipParams",
-          ).shouldRefreshBitrateOnResize(fe)),
+          ).shouldRefreshBitrateOnResize(se)),
           (r.keyframeIntervalMs = o(
             "WAWebVoipWebCodecsEncoderVoipParams",
-          ).getKeyframeIntervalMs(fe, i)),
+          ).getKeyframeIntervalMs(se, i)),
           o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-            S ||
-              (S = babelHelpers.taggedTemplateLiteralLoose([
+            C ||
+              (C = babelHelpers.taggedTemplateLiteralLoose([
                 "",
                 " rate control initialized, encoding can begin: bitrateMode=",
                 " keyframeIntervalMs=",
@@ -717,8 +741,8 @@ __d(
       ) {
         var g = r.encoder;
         o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-          R ||
-            (R = babelHelpers.taggedTemplateLiteralLoose([
+          b ||
+            (b = babelHelpers.taggedTemplateLiteralLoose([
               "",
               " reconfiguring: ",
               "x",
@@ -733,7 +757,7 @@ __d(
           u,
         );
         try {
-          Je({
+          Oe({
             change: {
               resized: c && r.bitrateMode === a,
               prevCodec: o("WAWebVoipWebCodecsEncoderState").getH264CodecString(
@@ -753,8 +777,8 @@ __d(
             (r.currentFps = f),
             (r.bitrateMode = a),
             o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-              L ||
-                (L = babelHelpers.taggedTemplateLiteralLoose([
+              v ||
+                (v = babelHelpers.taggedTemplateLiteralLoose([
                   "",
                   " reconfigure failed: ",
                   "",
@@ -765,12 +789,12 @@ __d(
         }
       }
     }
-    function Je(e) {
+    function Oe(e) {
       var t = e.change,
         n = e.ctx,
         r = e.encoder,
         a = e.logPrefix,
-        i = be(n);
+        i = _e(n);
       if ((r.configure(i), !(!t.resized || !n.refreshBitrateOnResize)))
         try {
           var l = o(
@@ -783,8 +807,8 @@ __d(
           l != null &&
             (r.configure(babelHelpers.extends({}, i, { bitrate: l })),
             o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-              E ||
-                (E = babelHelpers.taggedTemplateLiteralLoose([
+              S ||
+                (S = babelHelpers.taggedTemplateLiteralLoose([
                   "",
                   " re-applied bitrate after resize",
                 ])),
@@ -792,8 +816,8 @@ __d(
             ));
         } catch (e) {
           o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-            k ||
-              (k = babelHelpers.taggedTemplateLiteralLoose([
+            R ||
+              (R = babelHelpers.taggedTemplateLiteralLoose([
                 "",
                 " bitrate refresh failed: ",
                 "",
@@ -803,12 +827,17 @@ __d(
           );
         }
     }
-    function Ze(e) {
+    function Be(e) {
       var t = e.logPrefix,
         n = e.params,
         r = e.streamId,
-        a = Ce(ge);
-      if ((ne.set(r, a), fe == null || r <= 0)) return a;
+        a = pe(ue);
+      if (
+        ((a.isScreenShare = n.isScreenShare),
+        ee.set(r, a),
+        se == null || r <= 0)
+      )
+        return a;
       try {
         return (
           (a.currentBitrate = n.targetBitrateBps),
@@ -819,11 +848,11 @@ __d(
             n.targetHeight,
           )),
           (a.currentFps = Math.max(n.targetFps, 1)),
-          (a.encoder = Le(r, a)),
-          a.encoder.configure(be(a)),
+          (a.encoder = ye(r, a)),
+          a.encoder.configure(_e(a)),
           o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-            I ||
-              (I = babelHelpers.taggedTemplateLiteralLoose([
+            L ||
+              (L = babelHelpers.taggedTemplateLiteralLoose([
                 "",
                 " encoder created and configured: ",
                 "x",
@@ -840,56 +869,117 @@ __d(
           a
         );
       } catch (e) {
-        return (a.encoder != null && it(t, r, a, a.encoder), et(a, t, e), a);
+        return (a.encoder != null && Ye(t, r, a, a.encoder), Ge(a, t, e), a);
       }
     }
-    function et(e, t, n) {
-      var r = Ee({ ctx: e, error: n, logPrefix: t }, function () {
-        return Ae(e);
-      });
-      o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-        T ||
-          (T = babelHelpers.taggedTemplateLiteralLoose([
-            "",
-            " initial encoder configuration failed, will attempt recovery (",
-            "/",
-            "): ",
-            "",
-          ])),
-        t,
-        r,
-        ie,
-        n,
-      );
+    function We(e) {
+      var t = e.ctx,
+        n = e.error,
+        r = e.logPrefix,
+        a = e.streamId;
+      if (
+        !o("WAWebVoipWebCodecsEncoderRecovery").isSoftwareCodecFallbackEnabled()
+      )
+        throw (ke(a), n);
+      (t.encoder != null && Ye(r, a, t, t.encoder), Ge(t, r, n));
     }
-    async function tt(e) {
-      await nt(e, ue);
-      for (var t of rt()) {
+    function qe(e, t) {
+      return o(
+        "WAWebVoipWebCodecsEncoderRecovery",
+      ).isSoftwareCodecFallbackEnabled()
+        ? Ve(e, Ue())
+          ? o(
+              "WAWebVoipWebCodecsEncoderRecovery",
+            ).handleFailureWithSoftwareCodecFallback(e, t)
+          : (o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
+              E ||
+                (E = babelHelpers.taggedTemplateLiteralLoose([
+                  "",
+                  " ignoring an encoder failure on a stream this capture does not feed",
+                ])),
+              t.logPrefix,
+            ),
+            !0)
+        : !1;
+    }
+    function Ue() {
+      for (var e of ee.values()) if (e.isScreenShare) return !0;
+      return !1;
+    }
+    function Ve(e, t) {
+      return ce ? !t || e.isScreenShare : !e.isScreenShare;
+    }
+    function He(e, t) {
+      Ve(e, Ue()) &&
+        o("WAWebVoipWebCodecsEncoderRecovery").reportEncoderFatalError(t, ce);
+    }
+    function Ge(e, t, n) {
+      if (
+        !qe(e, {
+          errorName: o("WAWebVoipWebCodecsEncoderRecovery").getErrorName(n),
+          failedBeforeOutput: !0,
+          logPrefix: t,
+        })
+      ) {
+        var r = o(
+          "WAWebVoipWebCodecsEncoderRecovery",
+        ).recordFailureBeforeOutput(
+          { ctx: e, error: n, logPrefix: t },
+          function () {
+            return o("WAWebVoipWebCodecsEncoderRecovery").recordEncoderFailure(
+              e,
+            );
+          },
+        );
+        (r <=
+          o("WAWebVoipWebCodecsEncoderRecovery")
+            .WEBCODECS_ENCODER_MAX_RECOVERY_ATTEMPTS &&
+          He(e, o("WAWebVoipWebCodecsEncoderRecovery").getErrorName(n)),
+          o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
+            k ||
+              (k = babelHelpers.taggedTemplateLiteralLoose([
+                "",
+                " initial encoder configuration failed, will attempt recovery (",
+                "/",
+                "): ",
+                "",
+              ])),
+            t,
+            r,
+            o("WAWebVoipWebCodecsEncoderRecovery")
+              .WEBCODECS_ENCODER_MAX_RECOVERY_ATTEMPTS,
+            n,
+          ));
+      }
+    }
+    async function ze(e) {
+      await je(e, ae);
+      for (var t of Ke()) {
         var n = t.ctx,
           r = t.encoder,
           o = t.streamId;
-        it(e, o, n, r);
+        Ye(e, o, n, r);
       }
-      ne.clear();
+      ee.clear();
     }
-    async function nt(e, t) {
+    async function je(e, t) {
       if (!(t <= 0)) {
-        var n = rt();
+        var n = Ke();
         n.length !== 0 &&
           (await Promise.all(
             n.map(function (t) {
               var n = t.ctx,
                 r = t.encoder,
                 o = t.streamId;
-              return ot(e, o, n, r);
+              return Qe(e, o, n, r);
             }),
           ),
-          await nt(e, t - 1));
+          await je(e, t - 1));
       }
     }
-    function rt() {
+    function Ke() {
       var e = [];
-      for (var t of ne) {
+      for (var t of ee) {
         var n = t[0],
           r = t[1];
         r.encoder != null &&
@@ -897,14 +987,14 @@ __d(
       }
       return e;
     }
-    async function ot(e, t, n, r) {
+    async function Qe(e, t, n, r) {
       if (r.state === "configured")
         try {
-          await lt(r);
+          await Je(r);
         } catch (n) {
           o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-            D ||
-              (D = babelHelpers.taggedTemplateLiteralLoose([
+            I ||
+              (I = babelHelpers.taggedTemplateLiteralLoose([
                 "",
                 " error flushing encoder stream=",
                 ": ",
@@ -915,9 +1005,9 @@ __d(
             n,
           );
         }
-      it(e, t, n, r);
+      Ye(e, t, n, r);
     }
-    function at() {
+    function Xe() {
       return new Promise(function (e) {
         var t = function () {
           o("WAWebVoipVideoCaptureOffThread").getStopCapture()
@@ -927,12 +1017,12 @@ __d(
         t();
       });
     }
-    function it(e, t, n, r) {
-      (xe(n, r),
-        $e(r, function (n) {
+    function Ye(e, t, n, r) {
+      (ve(n, r),
+        Se(r, function (n) {
           o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-            x ||
-              (x = babelHelpers.taggedTemplateLiteralLoose([
+            T ||
+              (T = babelHelpers.taggedTemplateLiteralLoose([
                 "",
                 " error closing encoder stream=",
                 ": ",
@@ -944,14 +1034,14 @@ __d(
           );
         }));
     }
-    async function lt(e) {
+    async function Je(e) {
       var t = e.flush();
       t.catch(r("WAWebNoop"));
       var n = null,
         o = new Promise(function (e, t) {
           n = globalThis.setTimeout(function () {
-            t(r("err")("encoder flush timed out after " + ce + "ms"));
-          }, ce);
+            t(r("err")("encoder flush timed out after " + ie + "ms"));
+          }, ie);
         });
       try {
         await Promise.race([t, o]);
@@ -959,47 +1049,50 @@ __d(
         n != null && globalThis.clearTimeout(n);
       }
     }
-    async function st(e, t, n, r) {
+    async function Ze(e, t, n, r) {
       r === void 0 && (r = {});
       var a = r,
         i = a.enableOutputWatchdog,
         l = i === void 0 ? !1 : i,
-        s = a.initialOrientationValue,
-        u = a.isScreenShare,
+        s = a.encoderFault,
+        u = a.fallbackToSoftwareCodec,
         c = u === void 0 ? !1 : u,
-        d = a.normalizeVideoElementPresentationFrames,
-        m = d === void 0 ? !1 : d,
-        p = a.selfPreviewVideoFrame,
-        _ = p === void 0 ? !1 : p,
-        f = a.videoElementCapture,
-        g = f === void 0 ? !1 : f,
-        h = "voip: [webcodec-encode]";
+        d = a.initialOrientationValue,
+        m = a.isScreenShare,
+        p = m === void 0 ? !1 : m,
+        _ = a.normalizeVideoElementPresentationFrames,
+        f = _ === void 0 ? !1 : _,
+        g = a.selfPreviewVideoFrame,
+        h = g === void 0 ? !1 : g,
+        y = a.videoElementCapture,
+        C = y === void 0 ? !1 : y,
+        b = "voip: [webcodec-encode]";
       try {
-        var y = async function (r, a) {
-          var e = m ? a : void 0,
+        var v = async function (r, a) {
+          var e = f ? a : void 0,
             i = o("WAWebVoipVideoCaptureOffThread").getFrameOrientation(r, e),
             l = o(
               "WAWebVoipPresentationFrameNormalizer",
             ).preparePresentationFrame({
               frame: r,
               frameMetadata: e,
-              isScreenShare: c,
-              normalizationEnabled: m,
+              isScreenShare: p,
+              normalizationEnabled: f,
               requestedHeight: t.height,
               requestedWidth: t.width,
             }),
             s = l.frame;
           try {
-            (e != null && je(r, e, l),
+            (e != null && Ne(r, e, l),
               self.WhatsAppVoipWasmWorkerCompatibleCallbacks.videoCaptureFrameTick());
             var u = s.displayWidth,
-              d = s.displayHeight;
+              c = s.displayHeight;
             if (
-              (!c &&
-                (u !== R || d !== L) &&
+              (!p &&
+                (u !== k || c !== I) &&
                 (o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-                  A ||
-                    (A = babelHelpers.taggedTemplateLiteralLoose([
+                  M ||
+                    (M = babelHelpers.taggedTemplateLiteralLoose([
                       "",
                       " camera capture size changed: ",
                       "x",
@@ -1007,39 +1100,39 @@ __d(
                       "x",
                       "",
                     ])),
-                  h,
-                  R,
-                  L,
+                  b,
+                  k,
+                  I,
                   u,
-                  d,
+                  c,
                 ),
-                n.setVideoPreviewSize(u, d),
-                (R = u),
-                (L = d)),
-              c &&
-                (u !== R || d !== L) &&
-                ((R = u),
-                (L = d),
+                n.setVideoPreviewSize(u, c),
+                (k = u),
+                (I = c)),
+              p &&
+                (u !== k || c !== I) &&
+                ((k = u),
+                (I = c),
                 o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-                  F ||
-                    (F = babelHelpers.taggedTemplateLiteralLoose([
+                  w ||
+                    (w = babelHelpers.taggedTemplateLiteralLoose([
                       "",
                       " screen share capture size changed: ",
                       "x",
                       "",
                     ])),
-                  h,
+                  b,
                   u,
-                  d,
+                  c,
                 ),
-                n.setScreenShareCaptureSize(u, d)),
-              E < k)
+                n.setScreenShareCaptureSize(u, c)),
+              T < K)
             ) {
-              var p, _, f, g, y;
-              (E++,
+              var d, m, _, g, h;
+              (T++,
                 o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-                  O ||
-                    (O = babelHelpers.taggedTemplateLiteralLoose([
+                  A ||
+                    (A = babelHelpers.taggedTemplateLiteralLoose([
                       "",
                       " frame[",
                       "] format=",
@@ -1051,143 +1144,151 @@ __d(
                       "/",
                       "",
                     ])),
-                  h,
-                  E,
-                  (p = s.format) != null ? p : "null",
+                  b,
+                  T,
+                  (d = s.format) != null ? d : "null",
                   s.codedWidth,
                   s.codedHeight,
                   s.displayWidth,
                   s.displayHeight,
-                  (_ = (f = s.colorSpace) == null ? void 0 : f.primaries) !=
+                  (m = (_ = s.colorSpace) == null ? void 0 : _.primaries) !=
                     null
-                    ? _
+                    ? m
                     : "unknown",
-                  (g = (y = s.colorSpace) == null ? void 0 : y.transfer) != null
+                  (g = (h = s.colorSpace) == null ? void 0 : h.transfer) != null
                     ? g
                     : "unknown",
                 ));
             }
-            var C = {
+            var y = {
               frame: s,
-              isScreenShare: c,
-              logDiagnostics: E < k,
-              logPrefix: h,
+              isScreenShare: p,
+              logDiagnostics: T < K,
+              logPrefix: b,
               orientation: i,
             };
-            (I.trySendVideoFrame(r, C) || (await I.sendBytes(C)),
+            (Q.trySendVideoFrame(r, y) || (await Q.sendBytes(y)),
               o("WAWebVoipVideoCaptureOffThread").encodedFrameOrientations.set(
                 s.timestamp,
                 i,
               ));
-            var v = n.getEncodedVideoPortMask(),
-              S = n.getEncodedVideoPausedStreamMask();
-            for (var T of ne) {
-              var D = T[0],
-                x = T[1],
-                $ = Qe(v, D);
-              if ($)
-                x.portDetached
-                  ? ((x.lastPortAvailable = !0), ct(D, x, h))
-                  : (x.lastPortAvailable = !0);
+            var C = n.getEncodedVideoPortMask(),
+              v = n.getEncodedVideoPausedStreamMask();
+            for (var S of ee) {
+              var L = S[0],
+                E = S[1],
+                D = we(C, L);
+              if (D)
+                E.portDetached
+                  ? ((E.lastPortAvailable = !0), tt(L, E, b))
+                  : (E.lastPortAvailable = !0);
               else {
-                if (!x.portDetached) {
+                if (
+                  (o(
+                    "WAWebVoipWebCodecsEncoderRecovery",
+                  ).resetFallbackFailureTime(E),
+                  !E.portDetached)
+                ) {
                   if (
                     (o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-                      B ||
-                        (B = babelHelpers.taggedTemplateLiteralLoose([
+                      F ||
+                        (F = babelHelpers.taggedTemplateLiteralLoose([
                           "",
                           " stream ",
                           " port detached, closing encoder",
                         ])),
-                      h,
-                      D,
+                      b,
+                      L,
                     ),
-                    x.encoder != null)
+                    E.encoder != null)
                   ) {
-                    var P = x.encoder;
-                    (xe(x, P), we(x), $e(P));
+                    var x = E.encoder;
+                    (ve(E, x),
+                      o(
+                        "WAWebVoipWebCodecsEncoderRecovery",
+                      ).resetEncoderPendingState(E),
+                      Se(x));
                   }
-                  ((x.portDetached = !0), Me(x));
+                  ((E.portDetached = !0),
+                    o(
+                      "WAWebVoipWebCodecsEncoderRecovery",
+                    ).resetEncoderFailureStreak(E));
                 }
-                (x.lastPortAvailable &&
-                  ((x.reattachFailures = 0), (x.lastReattachFailureTime = 0)),
-                  (x.lastPortAvailable = !1));
+                (E.lastPortAvailable &&
+                  ((E.reattachFailures = 0), (E.lastReattachFailureTime = 0)),
+                  (E.lastPortAvailable = !1));
               }
             }
-            var N = !1;
-            for (var M of ne.values())
-              if (M.isScreenShare) {
-                N = !0;
-                break;
-              }
-            for (var w of ne) {
-              var q = w[0],
-                U = w[1];
+            var $ = Ue();
+            for (var P of ee) {
+              var N = P[0],
+                B = P[1];
               {
-                if (U.portDetached) continue;
-                if (Qe(S, q)) {
-                  U.requestKeyframe = !0;
+                if (B.portDetached) continue;
+                if (we(v, N)) {
+                  (o(
+                    "WAWebVoipWebCodecsEncoderRecovery",
+                  ).resetFallbackFailureTime(B),
+                    (B.requestKeyframe = !0));
                   continue;
                 }
-                if (!U.rateControlInitialized) continue;
-                var V = c ? !N || U.isScreenShare : !U.isScreenShare;
-                if (!V) continue;
-                var H = Ue(q, U);
-                if (H == null || !Ke(U, H)) continue;
-                var G = Xe(U),
-                  z = s.clone(),
-                  j = z;
+                if (!B.rateControlInitialized || !Ve(B, $)) continue;
+                var W = Te(N, B);
+                if (W == null || !Me(B, W)) continue;
+                var q = Ae(B),
+                  U = s.clone(),
+                  V = U;
                 try {
-                  ((j = o(
+                  ((V = o(
                     "WAWebVoipWebCodecsEncoderCrop",
                   ).cropFrameToEncoderAspectRatio({
-                    cropMode: b,
-                    encoderCtx: U,
-                    frame: z,
-                    targetH: U.currentHeight,
-                    targetW: U.currentWidth,
+                    cropMode: R,
+                    encoderCtx: B,
+                    frame: U,
+                    targetH: B.currentHeight,
+                    targetW: B.currentWidth,
                   })),
-                    Fe(U, s.timestamp),
-                    H.encode(j, { keyFrame: G }));
+                    Re(B, s.timestamp),
+                    W.encode(V, { keyFrame: q }));
                 } finally {
-                  (j !== z && j.close(), z.close());
+                  (V !== U && V.close(), U.close());
                 }
-                (U.frameCounter++,
-                  G &&
-                    ((U.lastKeyFrameTime = Date.now()),
-                    (U.requestKeyframe = !1)),
-                  Oe(q, U));
+                (B.frameCounter++,
+                  q &&
+                    ((B.lastKeyFrameTime = Date.now()),
+                    (B.requestKeyframe = !1)),
+                  Le(N, B));
               }
             }
-            var K = 150;
+            var H = 150;
             if (
               o("WAWebVoipVideoCaptureOffThread").encodedFrameOrientations
                 .size >
-              K * 2
+              H * 2
             )
               for (
-                var Q = Array.from(
+                var G = Array.from(
                     o(
                       "WAWebVoipVideoCaptureOffThread",
                     ).encodedFrameOrientations.keys(),
                   ),
-                  X = Q.length - K,
-                  Y = 0;
-                Y < X;
-                Y++
+                  z = G.length - H,
+                  j = 0;
+                j < z;
+                j++
               )
                 o(
                   "WAWebVoipVideoCaptureOffThread",
-                ).encodedFrameOrientations.delete(Q[Y]);
+                ).encodedFrameOrientations.delete(G[j]);
           } catch (e) {
             o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-              W ||
-                (W = babelHelpers.taggedTemplateLiteralLoose([
+              O ||
+                (O = babelHelpers.taggedTemplateLiteralLoose([
                   "",
                   " encode error: ",
                   "",
                 ])),
-              h,
+              b,
               e,
             );
           } finally {
@@ -1195,8 +1296,8 @@ __d(
           }
         };
         (o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-          $ ||
-            ($ = babelHelpers.taggedTemplateLiteralLoose([
+          D ||
+            (D = babelHelpers.taggedTemplateLiteralLoose([
               "",
               " starting capture ",
               "x",
@@ -1204,64 +1305,69 @@ __d(
               "fps presentationOrientationFix=",
               "",
             ])),
-          h,
+          b,
           t.width,
           t.height,
           t.maxFps,
-          String(m),
+          String(f),
         ),
           o("WAWebVoipVideoCaptureOffThread").updateStopCapture(!1),
-          (fe = n),
-          (ge = l),
-          (he = c),
+          (se = n),
+          (ue = l),
+          (ce = p),
+          (de = Ce(s)),
+          o("WAWebVoipWebCodecsEncoderRecovery").startSoftwareCodecFallback(
+            c,
+            p,
+          ),
           self.WhatsAppVoipWasmWorkerCompatibleCallbacks.videoCaptureFpsReset(),
-          s != null &&
+          d != null &&
             (o("WAWebVoipVideoCaptureOffThread").updateCurrentWorkerOrientation(
-              s,
+              d,
             ),
             o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-              P ||
-                (P = babelHelpers.taggedTemplateLiteralLoose([
+              x ||
+                (x = babelHelpers.taggedTemplateLiteralLoose([
                   "",
                   " initial orientation: ",
                   "",
                 ])),
-              h,
-              s,
+              b,
+              d,
             )));
-        var C =
-          ye != null
-            ? ye
+        var S =
+          me != null
+            ? me
             : o(
                 "WAWebVoipVideoFrameSourceRectProbe",
               ).probeVideoFrameSourceRectSupport();
-        ye = C;
-        var b = ve(C);
+        me = S;
+        var R = fe(S);
         o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-          N ||
-            (N = babelHelpers.taggedTemplateLiteralLoose([
+          $ ||
+            ($ = babelHelpers.taggedTemplateLiteralLoose([
               "",
               " encoder crop mode: ",
               "",
             ])),
-          h,
           b,
+          R,
         );
-        var v = 0;
-        qe();
-        var S = Ce(ge);
-        ((S.lastKeyFrameTime = Date.now()),
-          (S.currentWidth = o("WAWebVoipWebCodecsEncoderCrop").toEven(t.width)),
-          (S.currentHeight = o("WAWebVoipWebCodecsEncoderCrop").toEven(
+        var L = 0;
+        Ie();
+        var E = pe(ue);
+        ((E.lastKeyFrameTime = Date.now()),
+          (E.currentWidth = o("WAWebVoipWebCodecsEncoderCrop").toEven(t.width)),
+          (E.currentHeight = o("WAWebVoipWebCodecsEncoderCrop").toEven(
             t.height,
           )),
-          (S.currentFps = Math.max(t.maxFps, 1)),
-          (S.latencyLastLogTime = Date.now()),
-          ne.set(v, S),
-          (t.width !== S.currentWidth || t.height !== S.currentHeight) &&
+          (E.currentFps = Math.max(t.maxFps, 1)),
+          (E.latencyLastLogTime = Date.now()),
+          ee.set(L, E),
+          (t.width !== E.currentWidth || t.height !== E.currentHeight) &&
             o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-              M ||
-                (M = babelHelpers.taggedTemplateLiteralLoose([
+              P ||
+                (P = babelHelpers.taggedTemplateLiteralLoose([
                   "",
                   " normalized odd dimensions: ",
                   "x",
@@ -1269,44 +1375,44 @@ __d(
                   "x",
                   "",
                 ])),
-              h,
+              b,
               t.width,
               t.height,
-              S.currentWidth,
-              S.currentHeight,
+              E.currentWidth,
+              E.currentHeight,
             ));
-        var R = 0,
-          L = 0,
-          E = 0,
-          k = 5,
-          I = new (o("WAWebVoipSelfPreviewSender").WAWebVoipSelfPreviewSender)(
+        var k = 0,
+          I = 0,
+          T = 0,
+          K = 5,
+          Q = new (o("WAWebVoipSelfPreviewSender").WAWebVoipSelfPreviewSender)(
             t.width,
             t.height,
-            { videoFrame: _ && g && !c, drawImageSourceRectWorks: C },
+            { videoFrame: h && C && !p, drawImageSourceRectWorks: S },
           );
         try {
-          var T = Le(v, S);
-          S.encoder = T;
-          var D = be(S);
-          (T.configure(D),
+          var X = ye(L, E);
+          E.encoder = X;
+          var Y = _e(E);
+          (X.configure(Y),
             o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-              w ||
-                (w = babelHelpers.taggedTemplateLiteralLoose([
+              N ||
+                (N = babelHelpers.taggedTemplateLiteralLoose([
                   "",
                   " encoder configured: codec=",
                   " bitrate=",
                   "",
                 ])),
-              h,
-              D.codec,
-              S.currentBitrate,
+              b,
+              Y.codec,
+              E.currentBitrate,
             ));
         } catch (e) {
-          throw (We(v), e);
+          We({ ctx: E, error: e, logPrefix: b, streamId: L });
         }
-        if (g)
+        if (C)
           (o("WAWebVoipVideoCaptureOffThread").registerCaptureAndEncodeFn(
-            y,
+            v,
             function () {
               return !o(
                 "WAWebVoipWebCodecsEncoderVoipParams",
@@ -1314,141 +1420,145 @@ __d(
             },
           ),
             o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-              q ||
-                (q = babelHelpers.taggedTemplateLiteralLoose([
+              B ||
+                (B = babelHelpers.taggedTemplateLiteralLoose([
                   "",
                   " video-element mode: encoder ready, waiting for frames",
                 ])),
-              h,
+              b,
             ),
             await (o(
               "WAWebVoipVideoCaptureOffThread",
             ).getInterruptCaptureOnStop()
               ? o("WAWebVoipVideoCaptureOffThread").waitForStopCapture()
-              : at()),
+              : Xe()),
             o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-              U ||
-                (U = babelHelpers.taggedTemplateLiteralLoose([
+              W ||
+                (W = babelHelpers.taggedTemplateLiteralLoose([
                   "",
                   " video-element mode: stop requested",
                 ])),
-              h,
+              b,
             ),
             o("WAWebVoipVideoCaptureOffThread").registerCaptureAndEncodeFn(
               null,
             ),
-            await tt(h));
+            await ze(b));
         else if (e != null)
           try {
-            var x,
-              X =
+            var J,
+              Z =
                 e.readable ||
                 (await new MediaStreamTrackProcessor({ track: e.track })
                   .readable);
             o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-              V ||
-                (V = babelHelpers.taggedTemplateLiteralLoose([
+              q ||
+                (q = babelHelpers.taggedTemplateLiteralLoose([
                   "",
                   " got MediaStreamTrackProcessor readable",
                 ])),
-              h,
+              b,
             );
-            var Y = X.getReader();
+            var te = Z.getReader();
             for (
               o("WAWebVoipVideoCaptureOffThread").registerActiveCapture(
-                Y,
-                (x = e.track) != null ? x : null,
+                te,
+                (J = e.track) != null ? J : null,
               ),
                 o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-                  H ||
-                    (H = babelHelpers.taggedTemplateLiteralLoose([
+                  U ||
+                    (U = babelHelpers.taggedTemplateLiteralLoose([
                       "",
                       " starting capture loop",
                     ])),
-                  h,
+                  b,
                 );
               !o("WAWebVoipVideoCaptureOffThread").getStopCapture();
             ) {
-              var J = await Y.read(),
-                Z = J.done,
-                ee = J.value;
+              var ne = await te.read(),
+                re = ne.done,
+                oe = ne.value;
               try {
-                if (Z || !ee) {
+                if (re || !oe) {
                   o("WAWebVoipVideoCaptureOffThread").updateStopCapture(!0);
                   break;
                 }
-                await y(ee);
+                await v(oe);
               } finally {
-                ee == null || ee.close();
+                oe == null || oe.close();
               }
             }
             o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-              G ||
-                (G = babelHelpers.taggedTemplateLiteralLoose([
+              V ||
+                (V = babelHelpers.taggedTemplateLiteralLoose([
                   "",
                   " finished capture loop",
                 ])),
-              h,
+              b,
             );
           } finally {
             (o("WAWebVoipVideoCaptureOffThread").clearActiveCapture(),
               e.track && e.track.stop(),
-              await tt(h));
+              await ze(b));
           }
         else
           (o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-            z ||
-              (z = babelHelpers.taggedTemplateLiteralLoose([
+            H ||
+              (H = babelHelpers.taggedTemplateLiteralLoose([
                 "",
                 " captureObject is null in non-videoElement mode",
               ])),
-            h,
+            b,
           ),
-            await tt(h));
+            await ze(b));
       } catch (e) {
         o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-          j ||
-            (j = babelHelpers.taggedTemplateLiteralLoose([
+          G ||
+            (G = babelHelpers.taggedTemplateLiteralLoose([
               "",
               " capture error: ",
               "",
             ])),
-          h,
+          b,
           e,
         );
       } finally {
-        ((fe = null), (ge = !1), (he = !1));
+        ((se = null),
+          (ue = !1),
+          (ce = !1),
+          (de = null),
+          o("WAWebVoipWebCodecsEncoderRecovery").stopSoftwareCodecFallback());
         try {
           n.exitJsWorkerThread();
         } catch (e) {
           o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-            K ||
-              (K = babelHelpers.taggedTemplateLiteralLoose([
+            z ||
+              (z = babelHelpers.taggedTemplateLiteralLoose([
                 "",
                 " exitJsWorkerThread error: ",
                 "",
               ])),
-            h,
+            b,
             e,
           );
         }
         o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-          Q ||
-            (Q = babelHelpers.taggedTemplateLiteralLoose([
+          j ||
+            (j = babelHelpers.taggedTemplateLiteralLoose([
               "",
               " exit capture worker thread",
             ])),
-          h,
+          b,
         );
       }
     }
-    function ut(e, t, n, r, a, i, l) {
+    function et(e, t, n, r, a, i, l) {
       var s = "voip: [webcodec-encode][stream=" + e + "]",
-        u = fe;
+        u = se;
       if (u == null) {
         o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-          X ||
-            (X = babelHelpers.taggedTemplateLiteralLoose([
+          K ||
+            (K = babelHelpers.taggedTemplateLiteralLoose([
               "",
               " handleEncodedChunk called with no voipWasm",
             ])),
@@ -1464,8 +1574,8 @@ __d(
           p = self.performance.timeOrigin + self.performance.now() - m;
         d &&
           o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-            Y ||
-              (Y = babelHelpers.taggedTemplateLiteralLoose([
+            Q ||
+              (Q = babelHelpers.taggedTemplateLiteralLoose([
                 "",
                 " encoded keyframe: size=",
                 " captureTsMs=",
@@ -1502,8 +1612,8 @@ __d(
         (d && (t.lastKeyFrameTime = Date.now()),
           f === 1 &&
             (o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-              J ||
-                (J = babelHelpers.taggedTemplateLiteralLoose([
+              X ||
+                (X = babelHelpers.taggedTemplateLiteralLoose([
                   "",
                   " WASM requested keyframe (initial frames dropped)",
                 ])),
@@ -1512,8 +1622,8 @@ __d(
             (t.requestKeyframe = !0)));
       } catch (e) {
         o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-          Z ||
-            (Z = babelHelpers.taggedTemplateLiteralLoose([
+          Y ||
+            (Y = babelHelpers.taggedTemplateLiteralLoose([
               "",
               " error handling encoded chunk: ",
               "",
@@ -1523,12 +1633,19 @@ __d(
         );
       }
     }
-    function ct(e, t, n) {
-      var r = Re(t.reattachFailures);
-      if (!dt(t, r)) {
+    function tt(e, t, n) {
+      var r = he(t.reattachFailures);
+      if (
+        !(
+          rt(t, r) ||
+          o(
+            "WAWebVoipWebCodecsEncoderRecovery",
+          ).isEncoderRecreateHeldByFallback(t)
+        )
+      ) {
         o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
-          ee ||
-            (ee = babelHelpers.taggedTemplateLiteralLoose([
+          J ||
+            (J = babelHelpers.taggedTemplateLiteralLoose([
               "",
               " stream ",
               " port reattached, recreating encoder",
@@ -1537,42 +1654,61 @@ __d(
           e,
         );
         var a = null;
+        t.fallbackRecreateAtMs = null;
         try {
-          ((a = Le(e, t)), (t.encoder = a), a.configure(be(t)), we(t), mt(t));
+          ((a = ye(e, t)),
+            (t.encoder = a),
+            a.configure(_e(t)),
+            o("WAWebVoipWebCodecsEncoderRecovery").resetEncoderPendingState(t),
+            ot(t));
         } catch (n) {
-          (a != null && (xe(t, a) && we(t), $e(a)),
-            Ee(
-              {
-                ctx: t,
-                error: n,
-                logPrefix: "voip: [webcodec-encode][stream=" + e + "]",
-              },
-              function () {
-                return pt(e, t, n);
-              },
-            ));
+          nt(e, t, a, n);
         }
       }
     }
-    function dt(e, t) {
+    function nt(e, t, n, r) {
+      n != null &&
+        (ve(t, n) &&
+          o("WAWebVoipWebCodecsEncoderRecovery").resetEncoderPendingState(t),
+        Se(n));
+      var a = "voip: [webcodec-encode][stream=" + e + "]";
+      (Ve(t, Ue()) &&
+        o(
+          "WAWebVoipWebCodecsEncoderRecovery",
+        ).handleFailureWithSoftwareCodecFallback(t, {
+          errorName: o("WAWebVoipWebCodecsEncoderRecovery").getErrorName(r),
+          failedBeforeOutput: !0,
+          logPrefix: a,
+          reportsFatalError: !1,
+        })) ||
+        o("WAWebVoipWebCodecsEncoderRecovery").recordFailureBeforeOutput(
+          { ctx: t, error: r, logPrefix: a },
+          function () {
+            return at(e, t, r);
+          },
+        );
+    }
+    function rt(e, t) {
       return t > 0 && self.performance.now() - e.lastReattachFailureTime < t;
     }
-    function mt(e) {
+    function ot(e) {
       ((e.requestKeyframe = !0),
         (e.portDetached = !1),
         (e.reattachFailures = 0),
         (e.lastReattachFailureTime = 0));
     }
-    function pt(e, t, n) {
+    function at(e, t, n) {
       (t.reattachFailures++,
         (t.lastReattachFailureTime = self.performance.now()),
         t.outputWatchdogEnabled &&
-          t.reattachFailures >= _e &&
+          t.reattachFailures >=
+            o("WAWebVoipWebCodecsEncoderRecovery")
+              .WEBCODECS_ENCODER_SOFTWARE_FALLBACK_THRESHOLD &&
           (t.preferSoftwareEncoder = !0));
       var r = "voip: [webcodec-encode][stream=" + e + "]";
       o("WAWebVoipVideoCaptureOffThread").WORKER_ERROR(
-        te ||
-          (te = babelHelpers.taggedTemplateLiteralLoose([
+        Z ||
+          (Z = babelHelpers.taggedTemplateLiteralLoose([
             "",
             " reattach failed (attempt ",
             ", nextBackend=",
@@ -1583,13 +1719,13 @@ __d(
         r,
         t.reattachFailures,
         t.preferSoftwareEncoder ? "software" : "hardware",
-        Re(t.reattachFailures),
+        he(t.reattachFailures),
         n,
       );
     }
-    ((l.resetEncoderCropProbeForTests = Se),
-      (l.updateWebCodecsEncoderParams = Ye),
-      (l.startVideoCaptureWithWebCodecsEncoderInWorker = st));
+    ((l.resetEncoderCropProbeForTests = ge),
+      (l.updateWebCodecsEncoderParams = Fe),
+      (l.startVideoCaptureWithWebCodecsEncoderInWorker = Ze));
   },
   98,
 );

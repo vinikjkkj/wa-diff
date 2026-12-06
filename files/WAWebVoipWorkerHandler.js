@@ -4,6 +4,7 @@ __d(
     "WAWebVoipAv1SupportWasm",
     "WAWebVoipIncomingSignalingFromHeap",
     "WAWebVoipNativeStackTraceLogger",
+    "WAWebVoipSoftwareVideoCodecRequest",
     "WAWebVoipWasmCppException",
     "WAWebVoipWasmHeapBuffer",
     "err",
@@ -170,6 +171,12 @@ __d(
           var f = t.initVoipStack(d(a.selfJid), d(a.selfUserJid), d(a.selfLid));
           if (f !== 0)
             throw r("err")("voip: initVoipStack failed with status " + f);
+          o(
+            "WAWebVoipSoftwareVideoCodecRequest",
+          ).setSoftwareVideoCodecPreferenceOnWasm(
+            t,
+            m(a.softwareVideoCodecPreference),
+          );
           return;
         }
         if (i === "startCall") {
@@ -456,6 +463,20 @@ __d(
         if (i === "notifyUiViewChange")
           return t.notifyUiViewChange(m(a.viewMode), d(a.pinnedPeerJid));
         if (i === "requestVideoUpgrade") return t.requestVideoUpgrade();
+        if (i === "requestSoftwareVideoEncoder")
+          return o(
+            "WAWebVoipSoftwareVideoCodecRequest",
+          ).requestSoftwareVideoEncoderOnWasm(t, m(a.source));
+        if (i === "requestSoftwareVideoDecoder")
+          return o(
+            "WAWebVoipSoftwareVideoCodecRequest",
+          ).requestSoftwareVideoDecoderOnWasm(t);
+        if (i === "setSoftwareVideoCodecPreference") {
+          o(
+            "WAWebVoipSoftwareVideoCodecRequest",
+          ).setSoftwareVideoCodecPreferenceOnWasm(t, m(a.preference));
+          return;
+        }
         if (i === "getCallInfo") return t.getCallInfo();
         if (i === "acceptPeerVideo") return t.acceptPeerVideo(d(a.jid));
         if (i === "requestPeerMute") return t.requestPeerMute(d(a.peerJid));

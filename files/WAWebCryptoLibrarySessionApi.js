@@ -9,15 +9,18 @@ __d(
           return e == null ? void 0 : e.regId;
         });
     }
-    function s(e, t, n, r) {
+    function s(e, t, n, r, a) {
+      return o("WAWebCryptoLibrary").hasPendingPreKeySession(e, t, n, r, a);
+    }
+    function u(e, t, n, r) {
       return o("WAWebCryptoLibrary").createSignalSession({
         deviceId: t,
         keepExistingSession: r,
-        sessionInfo: u(e),
+        sessionInfo: c(e),
         sessionScope: n,
       });
     }
-    function u(e) {
+    function c(e) {
       var t = e.kyberKey;
       return {
         identity: new Uint8Array(e.identityKey),
@@ -44,13 +47,14 @@ __d(
             : null,
       };
     }
-    function c(e, t, n) {
+    function d(e, t, n) {
       return o("WAWebCryptoLibrary").processSenderKeyDistributionMsg(e, t, n);
     }
     ((l.getRemoteRegId = e),
-      (l.createSignalSession = s),
-      (l.toRawInitialSessionInfo = u),
-      (l.createGroupSenderSignalSession = c));
+      (l.hasPendingPreKeySession = s),
+      (l.createSignalSession = u),
+      (l.toRawInitialSessionInfo = c),
+      (l.createGroupSenderSignalSession = d));
   },
   98,
 );

@@ -175,39 +175,40 @@ __d(
               L = n.maxFps,
               E = n.onVideoDataFnType,
               k = n.stream,
-              I = n.videoFrameProcessor,
-              T = n.width,
-              D = "voip: wasm: [AV:startVideoCapture (offthread)]";
+              I = n.useWebCodecsEncoder,
+              T = n.videoFrameProcessor,
+              D = n.webCodecsEncoderFallback,
+              x = D === void 0 ? !1 : D,
+              $ = n.webCodecsEncoderFault,
+              P = n.width,
+              N = "voip: wasm: [AV:startVideoCapture (offthread)]";
             o("WALogger").LOG(
               e || (e = babelHelpers.taggedTemplateLiteralLoose(["", ""])),
-              D,
+              N,
             );
-            var x = this.$1;
-            x != null &&
+            var M = this.$1;
+            M != null &&
               (o("WALogger").LOG(
                 s ||
                   (s = babelHelpers.taggedTemplateLiteralLoose([
                     "",
                     " waiting for a stop in flight",
                   ])),
-                D,
+                N,
               ),
-              await x);
-            var $ = { width: T, height: R, maxFps: L },
-              P = o(
-                "WAWebVoipWebCodecsEncoderState",
-              ).isWebCodecsEncoderEnabled(),
-              N = E === "onDesktopCaptureDataFromJs",
-              M = P && o("WAWebUA").UA.isSafari && N,
-              w = P && !M;
-            ((this.$8 = w && !N), (this.$12 = w && !N && I != null ? I : null));
-            var A =
-                w &&
-                !N &&
+              await M);
+            var w = { width: P, height: R, maxFps: L },
+              A = E === "onDesktopCaptureDataFromJs",
+              F = I && o("WAWebUA").UA.isSafari && A,
+              O = I && !F;
+            ((this.$8 = O && !A), (this.$12 = O && !A && T != null ? T : null));
+            var B =
+                O &&
+                !A &&
                 o(
                   "WAWebVoipSelfPreviewVideoFrameSupport",
                 ).isSelfPreviewVideoFrameSupported(),
-              F = (function (e) {
+              W = (function (e) {
                 return ((typeof e == "object" && e !== null) ||
                   typeof e == "function") &&
                   e.useVideoElementCapture === !0
@@ -219,8 +220,8 @@ __d(
                       e.useWebCodecsEncoder === !0
                     ? o("WAWebVoipMediaEnums").VideoCapturePath.WorkerWebCodecs
                     : o("WAWebVoipMediaEnums").VideoCapturePath.WorkerRaw;
-              })({ useVideoElementCapture: w, useWebCodecsEncoder: P }),
-              O = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
+              })({ useVideoElementCapture: O, useWebCodecsEncoder: I }),
+              q = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
             (o("WALogger").LOG(
               u ||
                 (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -234,24 +235,24 @@ __d(
                   " MSTP=",
                   "",
                 ])),
-              D,
-              String(P),
+              N,
+              String(I),
               String(S),
-              String(w),
-              String(this.$8),
-              String(M),
               String(O),
-              String(!w && "MediaStreamTrackProcessor" in window),
+              String(this.$8),
+              String(F),
+              String(q),
+              String(!O && "MediaStreamTrackProcessor" in window),
             ),
               (this.track = k.getVideoTracks()[0]));
-            var B =
+            var U =
                 (t = this.track) == null || t.getSettings == null
                   ? void 0
                   : t.getSettings(),
-              W = B == null ? void 0 : B.height,
-              q = B == null ? void 0 : B.width,
-              U = B == null ? void 0 : B.facingMode,
-              V = U === "environment";
+              V = U == null ? void 0 : U.height,
+              H = U == null ? void 0 : U.width,
+              G = U == null ? void 0 : U.facingMode,
+              z = G === "environment";
             o("WALogger").LOG(
               c ||
                 (c = babelHelpers.taggedTemplateLiteralLoose([
@@ -259,22 +260,22 @@ __d(
                   " got video track, facingMode=",
                   "",
                 ])),
-              D,
-              U != null ? U : "unknown",
+              N,
+              G != null ? G : "unknown",
             );
-            var H = null;
-            if (w)
+            var j = null;
+            if (O)
               o("WALogger").LOG(
                 d ||
                   (d = babelHelpers.taggedTemplateLiteralLoose([
                     "",
                     " using video-element capture (WebCodecs)",
                   ])),
-                D,
+                N,
               );
-            else if (!M && "MediaStreamTrackProcessor" in window) {
-              var G = this.track;
-              if (G == null) {
+            else if (!F && "MediaStreamTrackProcessor" in window) {
+              var K = this.track;
+              if (K == null) {
                 o("WALogger")
                   .ERROR(
                     m ||
@@ -282,13 +283,13 @@ __d(
                         "",
                         " track is null when creating MediaStreamTrackProcessor",
                       ])),
-                    D,
+                    N,
                   )
                   .sendLogs("voip: off-thread: track null for processor");
                 return;
               }
-              ((H = {
-                readable: await new MediaStreamTrackProcessor({ track: G })
+              ((j = {
+                readable: await new MediaStreamTrackProcessor({ track: K })
                   .readable,
               }),
                 o("WALogger").LOG(
@@ -297,11 +298,11 @@ __d(
                       "",
                       " (Chrome) got MediaStreamTrackProcessor readable",
                     ])),
-                  D,
+                  N,
                 ));
             } else {
-              var z = this.track;
-              if (z == null) {
+              var Q = this.track;
+              if (Q == null) {
                 o("WALogger")
                   .ERROR(
                     _ ||
@@ -309,28 +310,28 @@ __d(
                         "",
                         " track is null for Safari capture path",
                       ])),
-                    D,
+                    N,
                   )
                   .sendLogs("voip: off-thread: track null for safari");
                 return;
               }
-              ((H = { track: z }), (this.track = null));
+              ((j = { track: Q }), (this.track = null));
             }
-            var j = await r("WAWebVoipJsWorkerThread").create(
+            var X = await r("WAWebVoipJsWorkerThread").create(
               void 0,
               "legacy-pj",
               (a = this.$27) == null ? void 0 : a.call(this),
             );
-            ((this.thread = j),
+            ((this.thread = X),
               o("WALogger").LOG(
                 f ||
                   (f = babelHelpers.taggedTemplateLiteralLoose([
                     "",
                     " Created worker thread",
                   ])),
-                D,
+                N,
               ),
-              (this.$6 = T),
+              (this.$6 = P),
               (this.$7 = R),
               (this.$4 = 0),
               (this.$5 = !1),
@@ -345,14 +346,14 @@ __d(
                     " isBackCamera=",
                     "",
                   ])),
-                D,
+                N,
                 this.$6,
                 this.$7,
-                String(q != null ? q : "na"),
-                String(W != null ? W : "na"),
-                String(V),
+                String(H != null ? H : "na"),
+                String(V != null ? V : "na"),
+                String(z),
               ));
-            var K = o("WAWebVoipMediaEnums").computeVideoOrientation(0, V);
+            var Y = o("WAWebVoipMediaEnums").computeVideoOrientation(0, z);
             (o("WALogger").LOG(
               h ||
                 (h = babelHelpers.taggedTemplateLiteralLoose([
@@ -360,28 +361,30 @@ __d(
                   " initial device orientation: ",
                   "",
                 ])),
-              D,
-              K,
+              N,
+              Y,
             ),
               de(
-                j,
+                X,
                 {
                   jsWorkerCmd: "startVideoCapture",
-                  params: $,
-                  captureObject: H,
+                  params: w,
+                  captureObject: j,
                   onVideoDataFnType: E,
-                  useWebCodecsEncoder: P,
-                  videoElementCapture: w,
+                  useWebCodecsEncoder: I,
+                  videoElementCapture: O,
                   enableWebCodecsEncoderOutputWatchdog: S,
+                  webCodecsEncoderFault: $,
+                  webCodecsEncoderFallback: x,
                   normalizeVideoElementPresentationFrames: this.$8,
-                  initialOrientationValue: K,
-                  isScreenShare: N,
+                  initialOrientationValue: Y,
+                  isScreenShare: A,
                   interruptCaptureOnStop: o(
                     "WAWebVoipPthreadHardening",
                   ).isVoipWorkerLifecycleHardeningEnabled(),
-                  selfPreviewVideoFrame: A,
+                  selfPreviewVideoFrame: B,
                 },
-                H != null ? Object.values(H) : [],
+                j != null ? Object.values(j) : [],
               ),
               o("WALogger").LOG(
                 y ||
@@ -389,35 +392,35 @@ __d(
                     "",
                     " Sent startVideoCapture message to worker thread",
                   ])),
-                D,
+                N,
               ),
               (i = this.$24) == null || i.call(this),
-              (this.$24 = A
+              (this.$24 = B
                 ? o(
                     "WAWebVoipSelfPreviewVideoFrameSupport",
                   ).subscribeToSelfPreviewVideoFrameLoss(function () {
-                    de(j, { jsWorkerCmd: "disableSelfPreviewVideoFrame" });
+                    de(X, { jsWorkerCmd: "disableSelfPreviewVideoFrame" });
                   })
                 : null));
-            var Q = function () {
+            var J = function () {
               var e,
                 t,
                 n,
                 r,
                 a,
                 i,
-                s = o("WAWebVoipMediaEnums").computeVideoOrientation(l.$4, V),
+                s = o("WAWebVoipMediaEnums").computeVideoOrientation(l.$4, z),
                 u = globalThis.screen,
                 c = u != null ? u[ue] : null,
                 d = c == null ? void 0 : c.angle,
                 m = (e = l.$9) == null ? void 0 : e.videoHeight,
                 p = (t = l.$9) == null ? void 0 : t.videoWidth,
                 _ = {
-                  actualTrackHeight: typeof W == "number" ? W : null,
-                  actualTrackWidth: typeof q == "number" ? q : null,
-                  capturePath: F,
-                  isBackCamera: V,
-                  isScreenShare: N,
+                  actualTrackHeight: typeof V == "number" ? V : null,
+                  actualTrackWidth: typeof H == "number" ? H : null,
+                  capturePath: W,
+                  isBackCamera: z,
+                  isScreenShare: A,
                   maxTouchPoints:
                     (n =
                       (r = globalThis.navigator) == null
@@ -446,41 +449,41 @@ __d(
                     " capturePath=",
                     "",
                   ])),
-                D,
+                N,
                 String(d),
                 (i = _.screenType) != null ? i : "unknown",
                 s,
                 l.$4,
-                String(V),
-                F,
+                String(z),
+                W,
               ),
-                de(j, {
+                de(X, {
                   jsWorkerCmd: "updateDeviceOrientation",
                   diagnostics: _,
                   orientationValue: s,
                 }));
             };
-            ((this.$3 = Q), window.addEventListener("orientationchange", Q));
+            ((this.$3 = J), window.addEventListener("orientationchange", J));
             try {
-              var X = globalThis.screen,
-                Y = X != null ? X[ue] : null;
-              Y == null || Y.addEventListener("change", Q);
+              var Z = globalThis.screen,
+                ee = Z != null ? Z[ue] : null;
+              ee == null || ee.addEventListener("change", J);
             } catch (e) {}
-            if ((Q(), this.$2 != null && this.$2(), P)) {
+            if ((J(), this.$2 != null && this.$2(), I)) {
               this.$2 = o(
                 "WAWebVoipWebCodecsEncoderState",
               ).subscribeToEncodeParamsChanges(function (e) {
-                de(j, {
+                de(X, {
                   jsWorkerCmd: "updateWebCodecsEncodeParams",
                   params: e,
                 });
               });
-              var J = o(
+              var te = o(
                 "WAWebVoipWebCodecsEncoderState",
               ).getAllWebCodecsEncodeParams();
-              for (var Z of J) {
-                var ee = Z[0],
-                  te = Z[1];
+              for (var ne of te) {
+                var re = ne[0],
+                  oe = ne[1];
                 (o("WALogger").LOG(
                   b ||
                     (b = babelHelpers.taggedTemplateLiteralLoose([
@@ -492,20 +495,20 @@ __d(
                       "bps ",
                       "fps",
                     ])),
-                  D,
-                  ee,
-                  te.targetWidth,
-                  te.targetHeight,
-                  te.targetBitrateBps,
-                  te.targetFps,
+                  N,
+                  re,
+                  oe.targetWidth,
+                  oe.targetHeight,
+                  oe.targetBitrateBps,
+                  oe.targetFps,
                 ),
-                  de(j, {
+                  de(X, {
                     jsWorkerCmd: "updateWebCodecsEncodeParams",
-                    params: te,
+                    params: oe,
                   }));
               }
             }
-            w && this.$28(k, j, O, V);
+            O && this.$28(k, X, q, z);
           }),
           (n.$28 = function (t, n, r, a) {
             var e,

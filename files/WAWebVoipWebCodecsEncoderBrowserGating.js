@@ -16,7 +16,7 @@ __d(
             ? e.chromium
             : e.other;
     }
-    l.isWebCodecsEncoderDisabledForBrowser = s;
+    ((l.isWebCodecsEncoderDisabledForBrowser = s), (l.getBrowserBit = u));
   },
   98,
 );

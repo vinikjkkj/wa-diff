@@ -94,8 +94,63 @@ __d(
         );
       }
     }
+    function c(e, t) {
+      e: {
+        if (e === "camera") {
+          r("WAWebODS").incr("web.call.webcodecs_encoder.fallback.camera");
+          break e;
+        }
+        if (e === "screen_share") {
+          r("WAWebODS").incr(
+            "web.call.webcodecs_encoder.fallback.screen_share",
+          );
+          break e;
+        }
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            e,
+        );
+      }
+      e: {
+        if (t === "NotSupportedError") {
+          r("WAWebODS").incr(
+            "web.call.webcodecs_encoder.fallback.not_supported_error",
+          );
+          break e;
+        }
+        if (t === "TypeError") {
+          r("WAWebODS").incr("web.call.webcodecs_encoder.fallback.type_error");
+          break e;
+        }
+        if (t === "EncodingError") {
+          r("WAWebODS").incr(
+            "web.call.webcodecs_encoder.fallback.encoding_error",
+          );
+          break e;
+        }
+        if (t === "OperationError") {
+          r("WAWebODS").incr(
+            "web.call.webcodecs_encoder.fallback.operation_error",
+          );
+          break e;
+        }
+        if (t === "stall") {
+          r("WAWebODS").incr("web.call.webcodecs_encoder.fallback.stall");
+          break e;
+        }
+        if (t === "other") {
+          r("WAWebODS").incr("web.call.webcodecs_encoder.fallback.other_error");
+          break e;
+        }
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            t,
+        );
+      }
+    }
     ((l.logWebCodecsEncoderRealtimeLatencyChange = e),
-      (l.logWebCodecsEncoderEncodeCheck = s));
+      (l.logWebCodecsEncoderEncodeCheck = s),
+      (l.logWebCodecsEncoderFallback = c));
   },
   98,
 );

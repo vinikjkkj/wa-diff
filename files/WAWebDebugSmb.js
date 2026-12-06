@@ -223,7 +223,6 @@ __d(
         ));
     }
     async function A(e) {
-      r("vulture")("-2JhEi7fJ43aCPzsRtw4N4MjoEQ=");
       try {
         var t = await o("WAWebSchemaAgent")
           .getAgentTable()
@@ -248,14 +247,13 @@ __d(
       }
     }
     async function F() {
-      (r("vulture")("L_NKOHFR6C6_txd4mgYXHPUJ2hM="),
-        await A([
-          { id: "1", name: "Agent1", deviceId: 1, isDeleted: !0 },
-          { id: "11", name: "Vasily", deviceId: 2, isDeleted: !1 },
-          { id: "111", name: "Max", deviceId: 3, isDeleted: !1 },
-          { id: "1111", name: "Jesse", deviceId: 10, isDeleted: !1 },
-          { id: "11111", name: "Fabio", deviceId: 99, isDeleted: !1 },
-        ]));
+      await A([
+        { id: "1", name: "Agent1", deviceId: 1, isDeleted: !0 },
+        { id: "11", name: "Vasily", deviceId: 2, isDeleted: !1 },
+        { id: "111", name: "Max", deviceId: 3, isDeleted: !1 },
+        { id: "1111", name: "Jesse", deviceId: 10, isDeleted: !1 },
+        { id: "11111", name: "Fabio", deviceId: 99, isDeleted: !1 },
+      ]);
     }
     async function O(e) {
       var t;

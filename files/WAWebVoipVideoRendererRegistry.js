@@ -1,6 +1,7 @@
 __d(
   "WAWebVoipVideoRendererRegistry",
   [
+    "JSResourceForInteraction",
     "WALogger",
     "WAWebABProps",
     "WAWebAudioDeviceEvents",
@@ -12,8 +13,10 @@ __d(
     "WAWebVoipMediaEnums",
     "WAWebVoipPerfMeasurement",
     "WAWebVoipSelfPreviewVideoFrameSupport",
+    "WAWebVoipSelfVideoFrameSignal",
     "WAWebVoipStackInterface",
     "WAWebVoipVideoDecodeOrderTracker",
+    "WAWebVoipVideoI420ToNv12",
     "WAWebVoipVideoOffThreadRendererStub",
     "WAWebVoipVideoRasterRenderer",
     "WAWebVoipVideoRenderSource",
@@ -22,6 +25,7 @@ __d(
     "WAWebVoipVideoWebGLRenderer",
     "WAWebVoipVideoWebGPURenderer",
     "WAWebVoipWindowMetrics",
+    "cr:27644",
     "err",
     "getErrorSafe",
     "justknobx",
@@ -64,10 +68,21 @@ __d(
       q,
       U,
       V,
-      H = 30,
-      G = 5e3,
-      z = 500;
-    function j(e) {
+      H,
+      G,
+      z,
+      j,
+      K = 30,
+      Q = 5e3,
+      X = 500;
+    function Y() {
+      return r("JSResourceForInteraction")(
+        "WAWebVoipVideoRendererDecoderFallback",
+      )
+        .__setRef("WAWebVoipVideoRendererRegistry")
+        .load();
+    }
+    function J(e) {
       var t,
         n,
         r =
@@ -76,11 +91,11 @@ __d(
             : "self";
       return e.isScreenShare() ? r + " (screen share)" : r;
     }
-    function K(e) {
+    function Z(e) {
       var t = Number.parseFloat(e);
       return Number.isFinite(t) ? Math.min(1, Math.max(0, t)) : 0;
     }
-    function Q() {
+    function ee() {
       try {
         return r("justknobx")._("6845");
       } catch (t) {
@@ -97,48 +112,54 @@ __d(
         );
       }
     }
-    var X = (function () {
+    var te = (function () {
         function e() {
-          ((this.$15 = new Map()),
+          ((this.$17 = new Map()),
+            (this.$12 = new Map()),
             (this.$10 = new Map()),
-            (this.$8 = new Map()),
-            (this.$9 = new WeakSet()),
-            (this.$37 = new Map()),
-            (this.$1 = null),
-            (this.$3 = null),
-            (this.$48 = { brightness: 0, sharpening: 0 }),
-            (this.$50 = !1),
-            (this.$51 = 0),
-            (this.$32 = new Map()),
-            (this.$33 = new Set()),
-            (this.$35 = new Map()),
-            (this.$30 = new Map()),
+            (this.$11 = new WeakSet()),
+            (this.$39 = new Map()),
+            (this.$1 = !1),
+            (this.$2 = null),
+            (this.$4 = null),
+            (this.$53 = { brightness: 0, sharpening: 0 }),
+            (this.$55 = !1),
+            (this.$56 = 0),
             (this.$34 = new Map()),
-            (this.$11 = new Set()),
-            (this.$36 = new Set()),
-            (this.$13 = new (o(
+            (this.$35 = new Set()),
+            (this.$37 = new Map()),
+            (this.$32 = new Map()),
+            (this.$36 = new Map()),
+            (this.$13 = new Set()),
+            (this.$38 = new Set()),
+            (this.$15 = new (o(
               "WAWebVoipAVSyncController",
             ).WAWebVoipAVSyncController)()),
-            (this.$24 = !1),
-            (this.$53 = null),
-            (this.$5 = []),
-            (this.$17 = new Map()),
-            (this.$20 = new Map()),
-            (this.$41 = new Map()),
-            (this.$40 = new Set()),
-            (this.$39 = new Set()),
-            (this.$54 = 0),
-            (this.$18 = new (o(
+            (this.$26 = !1),
+            (this.$58 = null),
+            (this.$7 = []),
+            (this.$19 = new Map()),
+            (this.$22 = new Map()),
+            (this.$43 = new Map()),
+            (this.$42 = new Set()),
+            (this.$41 = new Set()),
+            (this.$59 = 0),
+            (this.$20 = new (o(
               "WAWebVoipVideoDecodeOrderTracker",
             ).WAWebVoipVideoDecodeOrderTracker)()),
-            (this.$45 = 0));
+            (this.$48 = 0));
         }
         var t = e.prototype;
         return (
-          (t.init = async function () {
-            var e = this;
+          (t.init = async function (t) {
+            var e = this,
+              n = t === void 0 ? {} : t,
+              r = n.cachedWebCodecsDecoder,
+              a = n.softwareDecoderFallback,
+              i = a === void 0 ? !1 : a;
+            this.$1 = i;
             try {
-              this.$1 = await this.$2();
+              this.$2 = await this.$3(r);
             } catch (e) {
               (o("WALogger").WARN(
                 s ||
@@ -148,12 +169,12 @@ __d(
                   ])),
                 e,
               ),
-                (this.$1 = o(
+                (this.$2 = o(
                   "WAWebVoipVideoRendererInterface",
                 ).WAWebVoipVideoRendererType.RASTER));
             }
             if (
-              ((this.$3 = this.$4(this.$1)),
+              ((this.$4 = this.$5(this.$2)),
               o("WALogger").LOG(
                 u ||
                   (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -161,12 +182,12 @@ __d(
                     " mode=",
                     "",
                   ])),
-                this.$1,
-                this.$3,
+                this.$2,
+                this.$4,
               ),
-              this.$1 != null &&
-                o("WAWebVoipWindowMetrics").setRendererType(this.$1, this.$3),
-              this.$3 ===
+              this.$2 != null &&
+                o("WAWebVoipWindowMetrics").setRendererType(this.$2, this.$4),
+              this.$4 ===
                 o("WAWebVoipVideoRendererInterface")
                   .WAWebVoipVideoRendererThreadingMode.MAIN_THREAD &&
                 o("WAWebVoipVideoWebCodecsRenderer").setFatalErrorCallback(
@@ -174,7 +195,8 @@ __d(
                     return e.onDecoderFatalError();
                   },
                 ),
-              this.$5.length > 0)
+              this.$6(),
+              this.$7.length > 0)
             ) {
               o("WALogger").LOG(
                 c ||
@@ -182,59 +204,59 @@ __d(
                     "[VideoRendererRegistry] flushing ",
                     " pending",
                   ])),
-                this.$5.length,
+                this.$7.length,
               );
-              for (var t of this.$5) {
-                var n = t.canvas,
-                  r = t.portalMode;
-                this.$6(n, r);
+              for (var l of this.$7) {
+                var d = l.canvas,
+                  m = l.portalMode;
+                this.$8(d, m);
               }
-              this.$5 = [];
+              this.$7 = [];
             }
             o(
               "WAWebVoipSelfPreviewVideoFrameSupport",
-            ).updateSelfPreviewVideoFrameSupport(this.$7());
+            ).updateSelfPreviewVideoFrameSupport(this.$9());
           }),
-          (t.$7 = function () {
-            var e = this.$3;
+          (t.$9 = function () {
+            var e = this.$4;
             return (
               e != null &&
               e !==
                 o("WAWebVoipVideoRendererInterface")
                   .WAWebVoipVideoRendererThreadingMode.MAIN_THREAD &&
-              (this.$1 ===
+              (this.$2 ===
                 o("WAWebVoipVideoRendererInterface").WAWebVoipVideoRendererType
                   .WEBCODECS_H264 ||
-                this.$1 ===
+                this.$2 ===
                   o("WAWebVoipVideoRendererInterface")
                     .WAWebVoipVideoRendererType.VIDEOFRAME) &&
-              Q()
+              ee()
             );
           }),
           (t.getRendererType = function () {
-            var e = this.$1;
+            var e = this.$2;
             if (e == null)
               throw r("err")("init() must be called before getRendererType");
             return e;
           }),
           (t.registerVideoCanvas = function (t, n) {
-            if (this.$1 == null || this.$3 == null) {
+            if (this.$2 == null || this.$4 == null) {
               (o("WALogger").WARN(
                 d ||
                   (d = babelHelpers.taggedTemplateLiteralLoose([
                     "[VideoRendererRegistry] init() pending, queuing canvas",
                   ])),
               ),
-                this.$5.push({ canvas: t, portalMode: n }));
+                this.$7.push({ canvas: t, portalMode: n }));
               return;
             }
-            this.$6(t, n);
+            this.$8(t, n);
           }),
           (t.assignSourceToCanvas = function (t) {
             var e = t.canvas,
               n = t.mirror,
               r = t.source,
-              a = this.$8.get(e);
+              a = this.$10.get(e);
             (a != null &&
               a !== r &&
               (o("WALogger").WARN(
@@ -248,25 +270,25 @@ __d(
                 a.key,
               ),
               this.unassignSourceFromCanvas(a, e)),
-              a !== r && this.$9.delete(e));
-            var i = this.$10.get(r),
+              a !== r && this.$11.delete(e));
+            var i = this.$12.get(r),
               l = i == null || i.size === 0;
-            (l && this.$11.delete(r) && this.$12(r),
-              i ? i.set(e, n) : this.$10.set(r, new Map([[e, n]])),
-              this.$8.set(e, r),
-              this.$13.removeParticipant(r),
-              this.$14(r, "assign_canvas"));
+            (l && this.$13.delete(r) && this.$14(r),
+              i ? i.set(e, n) : this.$12.set(r, new Map([[e, n]])),
+              this.$10.set(e, r),
+              this.$15.removeParticipant(r),
+              this.$16(r, "assign_canvas"));
           }),
           (t.unassignSourceFromCanvas = function (t, n) {
-            var e = this.$10.get(t);
+            var e = this.$12.get(t);
             if (!(e == null || !e.has(n))) {
-              (e.delete(n), this.$8.delete(n), this.$9.delete(n));
-              var r = this.$15.get(n);
-              (r == null || r.reset(), e.size === 0 && this.$16(t));
+              (e.delete(n), this.$10.delete(n), this.$11.delete(n));
+              var r = this.$17.get(n);
+              (r == null || r.reset(), e.size === 0 && this.$18(t));
             }
           }),
           (t.unassignCanvas = function (t) {
-            var e = this.$8.get(t);
+            var e = this.$10.get(t);
             e != null
               ? this.unassignSourceFromCanvas(e, t)
               : o("WALogger").WARN(
@@ -277,21 +299,21 @@ __d(
                 );
           }),
           (t.pauseRenderingForSource = function (t) {
-            (this.$17.set(t, !1),
-              this.$18.resetSource(t, window.performance.now()),
-              this.$19(t));
+            (this.$19.set(t, !1),
+              this.$20.resetSource(t, window.performance.now()),
+              this.$21(t));
           }),
           (t.resumeRenderingForSource = function (t) {
-            var e = this.$17.get(t);
+            var e = this.$19.get(t);
             e != null &&
-              (this.$17.delete(t),
-              (e || this.$20.has(t)) && this.$14(t, "resume_rendering"));
+              (this.$19.delete(t),
+              (e || this.$22.has(t)) && this.$16(t, "resume_rendering"));
           }),
           (t.onPeerVideoInactive = function (t) {
-            this.$18.resetSource(t, window.performance.now());
+            this.$20.resetSource(t, window.performance.now());
           }),
-          (t.$19 = function (t) {
-            this.$1 !==
+          (t.$21 = function (t) {
+            this.$2 !==
               o("WAWebVoipVideoRendererInterface").WAWebVoipVideoRendererType
                 .WEBCODECS_H264 ||
               o("WAWebABProps").getABPropConfigValue(
@@ -305,16 +327,16 @@ __d(
                   ])),
                 t.key,
               ),
-              this.$18.resetSource(t, window.performance.now()),
-              this.$21(t));
+              this.$20.resetSource(t, window.performance.now()),
+              this.$23(t));
           }),
-          (t.$21 = function (t) {
-            this.$20.set(t, 0);
-            var e = this.$10.get(t);
+          (t.$23 = function (t) {
+            this.$22.set(t, 0);
+            var e = this.$12.get(t);
             if (e)
               for (var n of e) {
                 var a = n[0],
-                  i = this.$15.get(a);
+                  i = this.$17.get(a);
                 (i instanceof
                   o("WAWebVoipVideoWebCodecsRenderer")
                     .WAWebVoipVideoWebCodecsRenderer ||
@@ -324,24 +346,24 @@ __d(
           }),
           (t.unregisterVideoCanvas = function (t) {
             (this.unassignCanvas(t),
-              this.$22(t),
-              (this.$5 = this.$5.filter(function (e) {
+              this.$24(t),
+              (this.$7 = this.$7.filter(function (e) {
                 return e.canvas !== t;
               })));
           }),
           (t.onVideoFrameWasmToJs = function (t, n, r, a, i, l, s, u) {
             var e;
-            this.$23(t, r, a, i);
+            this.$25(t, r, a, i);
             var c =
               (e = o("WAWebVoipMediaEnums").WAWebVoipVideoFormat.cast(l)) !=
               null
                 ? e
                 : o("WAWebVoipMediaEnums").WAWebVoipVideoFormat.UNKNOWN;
             if (
-              (!t.isSelf() && !this.$24 && !this.$13.isEnabled() && this.$25(),
-              this.$13.isEnabled() && !t.isSelf())
+              (!t.isSelf() && !this.$26 && !this.$15.isEnabled() && this.$27(),
+              this.$15.isEnabled() && !t.isSelf())
             ) {
-              this.$13.enqueueVideoFrame({
+              this.$15.enqueueVideoFrame({
                 source: t,
                 frameBuffer: n,
                 width: r,
@@ -353,7 +375,7 @@ __d(
               });
               return;
             }
-            this.$26(t, n, r, a, i, c, s, u);
+            this.$28(t, n, r, a, i, c, s, u);
           }),
           (t.onSelfPreviewVideoFrame = function (t, n, r, a) {
             var e = o(
@@ -362,33 +384,36 @@ __d(
               o("WAWebVoipVideoRenderSource").WAWebVoipVideoRenderStream.CAMERA,
             );
             try {
-              this.$23(e, n, r, a);
-              var i = this.$10.get(e);
-              if (i == null || this.$27(e, n, r, !1)) return;
-              var l = this.$28(i, t, a);
-              this.$29(e, l, window.performance.now());
+              this.$25(e, n, r, a);
+              var i = this.$12.get(e);
+              if (i == null || this.$29(e, n, r, !1)) return;
+              var l = this.$30(i, t, a);
+              this.$31(e, l, window.performance.now());
             } finally {
               t.close();
             }
           }),
-          (t.$23 = function (t, n, r, a) {
+          (t.$25 = function (t, n, r, a) {
             var e;
             t.isSelf()
-              ? o("WAWebVoipPerfMeasurement").endMeasurement(
+              ? (o("WAWebVoipPerfMeasurement").endMeasurement(
                   o("WAWebVoipPerfMeasurement").PerfMeasurement
                     .FIRST_CAMERA_FRAME,
-                )
+                ),
+                o("WAWebVoipSelfVideoFrameSignal").notifySelfVideoFrame(
+                  t.stream,
+                ))
               : o("WAWebVoipPerfMeasurement").endMeasurement(
                   o("WAWebVoipPerfMeasurement").PerfMeasurement
                     .FIRST_PEER_FRAME,
                 );
-            var i = this.$30.get(t);
+            var i = this.$32.get(t);
             i != null
               ? ((i.frameCount += 1),
                 (i.lastFrameTimestampMs = window.performance.now()),
                 (i.lastWidth = n),
                 (i.lastHeight = r))
-              : this.$30.set(t, {
+              : this.$32.set(t, {
                   frameCount: 1,
                   lastFrameTimestampMs: window.performance.now(),
                   lastWidth: n,
@@ -398,20 +423,20 @@ __d(
               (e = o("WAWebVoipMediaEnums").Orientation.cast(a)) != null
                 ? e
                 : o("WAWebVoipMediaEnums").Orientation.Normal;
-            this.$31(t, l, n, r);
+            this.$33(t, l, n, r);
             var s =
                 l === o("WAWebVoipMediaEnums").Orientation.Rotate90 ||
                 l === o("WAWebVoipMediaEnums").Orientation.Rotate270,
               u = s ? r : n,
               c = s ? n : r,
-              d = this.$32.get(t);
+              d = this.$34.get(t);
             if (d == null || d.width !== u || d.height !== c) {
-              this.$32.set(t, { width: u, height: c });
-              for (var m of this.$33) m(t, u, c);
+              this.$34.set(t, { width: u, height: c });
+              for (var m of this.$35) m(t, u, c);
             }
           }),
-          (t.$31 = function (t, n, r, a) {
-            var e = this.$34.get(t),
+          (t.$33 = function (t, n, r, a) {
+            var e = this.$36.get(t),
               i = Date.now(),
               l = e == null || e.orientation !== n;
             if (
@@ -421,7 +446,7 @@ __d(
                 orientationStateChanged: l,
               })
             ) {
-              this.$34.set(t, { loggedAtMs: i, orientation: n });
+              this.$36.set(t, { loggedAtMs: i, orientation: n });
               var s = t.isSelf() ? 1 : 0,
                 u = n;
               l
@@ -457,64 +482,64 @@ __d(
           }),
           (t.getVideoDimensions = function (t) {
             var e;
-            return (e = this.$32.get(t)) != null ? e : null;
+            return (e = this.$34.get(t)) != null ? e : null;
           }),
           (t.hasCanvasForSource = function (t) {
-            var e = this.$10.get(t);
+            var e = this.$12.get(t);
             return e != null && e.size > 0;
           }),
           (t.getDecodeStatsForSource = function (t) {
             var e;
-            return (e = this.$30.get(t)) != null ? e : null;
+            return (e = this.$32.get(t)) != null ? e : null;
           }),
           (t.getLastPaintTimestampMsForSource = function (t) {
             var e;
-            return (e = this.$35.get(t)) != null ? e : null;
+            return (e = this.$37.get(t)) != null ? e : null;
           }),
           (t.addVideoDimensionChangeListener = function (t) {
             var e = this;
             return (
-              this.$33.add(t),
+              this.$35.add(t),
               function () {
-                e.$33.delete(t);
+                e.$35.delete(t);
               }
             );
           }),
           (t.hasReceivedFirstFrameForSource = function (t) {
-            return this.$11.has(t);
+            return this.$13.has(t);
           }),
           (t.resetFirstFrameReceivedForSource = function (t) {
-            this.$11.delete(t) && this.$12(t);
+            this.$13.delete(t) && this.$14(t);
           }),
           (t.addFirstFrameReceivedListener = function (t) {
             var e = this;
             return (
-              this.$36.add(t),
+              this.$38.add(t),
               function () {
-                e.$36.delete(t);
+                e.$38.delete(t);
               }
             );
           }),
           (t.hasRenderedFirstFrameForCanvas = function (t) {
-            return this.$9.has(t);
+            return this.$11.has(t);
           }),
           (t.addFirstFrameRenderedListenerForCanvas = function (t, n) {
             var e = this,
-              r = this.$37.get(t);
+              r = this.$39.get(t);
             return (
-              r == null && ((r = new Set()), this.$37.set(t, r)),
+              r == null && ((r = new Set()), this.$39.set(t, r)),
               r.add(n),
               function () {
                 var o, a;
                 ((o = r) == null || o.delete(n),
                   ((a = r) == null ? void 0 : a.size) === 0 &&
-                    e.$37.get(t) === r &&
-                    e.$37.delete(t));
+                    e.$39.get(t) === r &&
+                    e.$39.delete(t));
               }
             );
           }),
-          (t.$12 = function (t) {
-            for (var e of this.$36)
+          (t.$14 = function (t) {
+            for (var e of this.$38)
               try {
                 e(t);
               } catch (e) {
@@ -528,11 +553,11 @@ __d(
                 );
               }
           }),
-          (t.$38 = function (t) {
+          (t.$40 = function (t) {
             var e;
-            if (!(!this.$8.has(t) || this.$9.has(t))) {
-              this.$9.add(t);
-              var n = Array.from((e = this.$37.get(t)) != null ? e : []);
+            if (!(!this.$10.has(t) || this.$11.has(t))) {
+              this.$11.add(t);
+              var n = Array.from((e = this.$39.get(t)) != null ? e : []);
               for (var r of n)
                 try {
                   r();
@@ -550,7 +575,7 @@ __d(
           }),
           (t.onCanvasResize = function (t, n, r) {
             try {
-              var e = this.$15.get(t);
+              var e = this.$17.get(t);
               if (!e) return;
               e.onCanvasResize(n, r);
             } catch (e) {
@@ -566,7 +591,7 @@ __d(
           }),
           (t.setCoverFit = function (t, n) {
             try {
-              var e = this.$15.get(t);
+              var e = this.$17.get(t);
               if (!e) return;
               e.setCoverFit(n);
             } catch (e) {
@@ -583,7 +608,7 @@ __d(
           (t.setZoom = function (t, n) {
             try {
               var e;
-              (e = this.$15.get(t)) == null || e.setZoom(n);
+              (e = this.$17.get(t)) == null || e.setZoom(n);
             } catch (e) {
               o("WALogger").ERROR(
                 v ||
@@ -596,16 +621,16 @@ __d(
             }
           }),
           (t.requestKeyFrameForCanvas = function (t) {
-            var e = this.$8.get(t);
-            e != null && this.$14(e, "canvas_request");
+            var e = this.$10.get(t);
+            e != null && this.$16(e, "canvas_request");
           }),
-          (t.$14 = async function (t, n) {
+          (t.$16 = async function (t, n) {
             n === void 0 && (n = "unspecified");
             var e = t.wid;
             if (e != null) {
               if (!e.isUser()) {
-                this.$39.has(t) ||
-                  (this.$39.add(t),
+                this.$41.has(t) ||
+                  (this.$41.add(t),
                   o("WALogger")
                     .WARN(
                       S ||
@@ -621,10 +646,10 @@ __d(
                 return;
               }
               var a = Date.now();
-              if (!this.$40.has(t)) {
-                var i = this.$41.get(t);
-                if (!(i != null && a - i < z)) {
-                  (this.$40.add(t), this.$41.set(t, a));
+              if (!this.$42.has(t)) {
+                var i = this.$43.get(t);
+                if (!(i != null && a - i < X)) {
+                  (this.$42.add(t), this.$43.set(t, a));
                   try {
                     var l = await o(
                       "WAWebVoipStackInterface",
@@ -655,29 +680,44 @@ __d(
                         sampling: 0.01,
                       });
                   } finally {
-                    this.$40.delete(t);
+                    this.$42.delete(t);
                   }
                 }
               }
             }
           }),
-          (t.$26 = function (t, n, r, o, a, i, l, s) {
-            var e = this.$10.get(t);
-            if (e && !this.$27(t, r, o, s)) {
+          (t.$28 = function (t, n, r, o, a, i, l, s) {
+            var e = this.$12.get(t);
+            if (e && !this.$29(t, r, o, s)) {
               var u = window.performance.now();
-              this.$42(e, t, i, l, s, u);
-              var c = this.$43(e, t, n, r, o, a, i, l, s);
-              this.$29(t, c, u);
+              this.$44(e, t, i, l, s, u);
+              var c = this.$45(n, r, o, i),
+                d = this.$46(e, t, n, r, o, a, c, l, s);
+              this.$31(t, d, u);
             }
           }),
-          (t.$29 = function (t, n, r) {
-            (n &&
-              (this.$35.set(t, r), t.isSelf() || this.$18.markRendered(t, r)),
-              n && !this.$11.has(t) && (this.$11.add(t), this.$12(t)));
+          (t.$45 = function (t, n, r, a) {
+            return a !== o("WAWebVoipMediaEnums").WAWebVoipVideoFormat.I420 ||
+              !this.$1 ||
+              this.$2 ===
+                o("WAWebVoipVideoRendererInterface").WAWebVoipVideoRendererType
+                  .WEBCODECS_H264 ||
+              this.$2 ===
+                o("WAWebVoipVideoRendererInterface").WAWebVoipVideoRendererType
+                  .VIDEOFRAME
+              ? a
+              : o("WAWebVoipVideoI420ToNv12").convertI420ToNv12InPlace(t, n, r)
+                ? o("WAWebVoipMediaEnums").WAWebVoipVideoFormat.NV12
+                : a;
           }),
-          (t.$27 = function (t, n, r, a) {
-            if (this.$17.has(t)) return (a && this.$17.set(t, !0), !0);
-            var e = this.$20.get(t);
+          (t.$31 = function (t, n, r) {
+            (n &&
+              (this.$37.set(t, r), t.isSelf() || this.$20.markRendered(t, r)),
+              n && !this.$13.has(t) && (this.$13.add(t), this.$14(t)));
+          }),
+          (t.$29 = function (t, n, r, a) {
+            if (this.$19.has(t)) return (a && this.$19.set(t, !0), !0);
+            var e = this.$22.get(t);
             if (e != null)
               if (a)
                 (o("WALogger").LOG(
@@ -690,9 +730,9 @@ __d(
                   t.key,
                   e,
                 ),
-                  this.$20.delete(t));
+                  this.$22.delete(t));
               else {
-                if (e < H) return (this.$20.set(t, e + 1), !0);
+                if (e < K) return (this.$22.set(t, e + 1), !0);
                 (o("WALogger").LOG(
                   k ||
                     (k = babelHelpers.taggedTemplateLiteralLoose([
@@ -701,9 +741,9 @@ __d(
                       " drops \u2014 reactive",
                     ])),
                   t.key,
-                  H,
+                  K,
                 ),
-                  this.$20.delete(t));
+                  this.$22.delete(t));
               }
             return n % 2 !== 0 || r % 2 !== 0
               ? (o("WALogger").ERROR(
@@ -719,17 +759,17 @@ __d(
                 !0)
               : !1;
           }),
-          (t.$42 = function (t, n, r, a, i, l) {
+          (t.$44 = function (t, n, r, a, i, l) {
             if (
               !(
                 n.isSelf() ||
                 (r !== o("WAWebVoipMediaEnums").WAWebVoipVideoFormat.H264 &&
                   r !== o("WAWebVoipMediaEnums").WAWebVoipVideoFormat.AV1) ||
-                !this.$44(t)
+                !this.$47(t)
               )
             ) {
-              (this.$45 === 0 && this.$46(), this.$45++);
-              var e = this.$18.observe({
+              (this.$48 === 0 && this.$49(), this.$48++);
+              var e = this.$20.observe({
                   isKeyFrame: i,
                   nowMs: l,
                   rtpTimestamp: a,
@@ -744,27 +784,27 @@ __d(
                       " ts=",
                       ", decoder reference chain broken until next keyframe",
                     ])),
-                  j(n),
+                  J(n),
                   a,
                 );
             }
           }),
-          (t.$46 = function () {
+          (t.$49 = function () {
             var e = o("WAWebVoipGatingUtils").isAvSyncStrictFifoDrainEnabled()
               ? 1
               : 0;
-            return (this.$18.setOrderingMode(e), e);
+            return (this.$20.setOrderingMode(e), e);
           }),
-          (t.$44 = function (t) {
-            for (var e of t.keys()) if (this.$15.has(e)) return !0;
+          (t.$47 = function (t) {
+            for (var e of t.keys()) if (this.$17.has(e)) return !0;
             return !1;
           }),
-          (t.$43 = function (t, n, r, a, i, l, s, u, c) {
+          (t.$46 = function (t, n, r, a, i, l, s, u, c) {
             var e = !1;
             for (var d of t.entries()) {
               var m = d[0],
                 p = d[1],
-                _ = this.$15.get(m);
+                _ = this.$17.get(m);
               if (_)
                 try {
                   var f;
@@ -787,7 +827,7 @@ __d(
                     e instanceof
                     o("WAWebVoipVideoWebCodecsRenderer").KeyFrameNeededError
                   ) {
-                    this.$14(n, "renderer_need_keyframe");
+                    this.$16(n, "renderer_need_keyframe");
                     continue;
                   }
                   o("WALogger").ERROR(
@@ -802,9 +842,9 @@ __d(
             }
             return e;
           }),
-          (t.$28 = function (t, n, a) {
+          (t.$30 = function (t, n, a) {
             if (
-              this.$3 ===
+              this.$4 ===
               o("WAWebVoipVideoRendererInterface")
                 .WAWebVoipVideoRendererThreadingMode.MAIN_THREAD
             )
@@ -814,7 +854,7 @@ __d(
               var l,
                 s = i[0],
                 u = i[1],
-                c = this.$15.get(s);
+                c = this.$17.get(s);
               if (c instanceof r("WAWebVoipVideoOffThreadRendererStub")) {
                 var d = c.renderVideoFrame({
                   frame: n,
@@ -839,7 +879,7 @@ __d(
             }
             return e;
           }),
-          (t.$4 = function (t) {
+          (t.$5 = function (t) {
             var e;
             return (
               r("WAWebVoipVideoOffThreadRendererStub").checkAvailability()
@@ -863,12 +903,16 @@ __d(
               e
             );
           }),
-          (t.$2 = async function () {
+          (t.$3 = async function (t) {
             var e;
             return (
-              (await o(
-                "WAWebVoipVideoWebCodecsRenderer",
-              ).WAWebVoipVideoWebCodecsRenderer.checkAvailability())
+              (
+                t != null
+                  ? t
+                  : await o(
+                      "WAWebVoipVideoWebCodecsRenderer",
+                    ).WAWebVoipVideoWebCodecsRenderer.checkAvailability()
+              )
                 ? (e = o("WAWebVoipVideoRendererInterface")
                     .WAWebVoipVideoRendererType.WEBCODECS_H264)
                 : (await r("WAWebVoipVideoWebGPURenderer").checkAvailability())
@@ -895,18 +939,18 @@ __d(
               e
             );
           }),
-          (t.$6 = function (t, n) {
+          (t.$8 = function (t, a) {
             try {
-              var e;
-              if (this.$15.has(t)) throw r("err")("canvas already registered");
-              var a = this.$1,
-                i = this.$3;
-              if (a == null || i == null)
+              var e, i;
+              if (this.$17.has(t)) throw r("err")("canvas already registered");
+              var l = this.$2,
+                s = this.$4;
+              if (l == null || s == null)
                 throw r("err")(
                   "init() must be called before registering canvases",
                 );
               if (
-                i !==
+                s !==
                 o("WAWebVoipVideoRendererInterface")
                   .WAWebVoipVideoRendererThreadingMode.MAIN_THREAD
               ) {
@@ -918,40 +962,47 @@ __d(
                       " portal=",
                       "",
                     ])),
+                  l,
+                  s,
                   a,
-                  i,
-                  n,
                 );
-                var l = new (r("WAWebVoipVideoOffThreadRendererStub"))({
+                var u = new (r("WAWebVoipVideoOffThreadRendererStub"))({
                   canvas: t,
-                  portalMode: n,
-                  rendererType: a,
-                  threadingMode: i,
+                  portalMode: a,
+                  rendererType: l,
+                  softwareDecoderFallback: this.$1,
+                  threadingMode: s,
                 });
-                (this.$15.set(t, l), this.$47(t, l));
+                (this.$17.set(t, u), this.$50(t, u));
                 return;
               }
-              var s = (e = t.ownerDocument) == null ? void 0 : e.defaultView,
-                u =
-                  s != null && s !== self && typeof s.VideoDecoder == "function"
-                    ? s.VideoDecoder
+              var c = (e = t.ownerDocument) == null ? void 0 : e.defaultView,
+                d =
+                  c != null && c !== self && typeof c.VideoDecoder == "function"
+                    ? c.VideoDecoder
                     : void 0,
-                c =
-                  a ===
+                m =
+                  l ===
                   o("WAWebVoipVideoRendererInterface")
                     .WAWebVoipVideoRendererType.WEBCODECS_H264
-                    ? new (o(
-                        "WAWebVoipVideoWebCodecsRenderer",
-                      ).WAWebVoipVideoWebCodecsRenderer)(t, u)
-                    : a ===
+                    ? this.$51(
+                        t,
+                        (i =
+                          n("cr:27644") == null
+                            ? void 0
+                            : n("cr:27644").withUrlVideoDecoderFault(d)) != null
+                          ? i
+                          : d,
+                      )
+                    : l ===
                         o("WAWebVoipVideoRendererInterface")
                           .WAWebVoipVideoRendererType.WEBGPU
                       ? new (r("WAWebVoipVideoWebGPURenderer"))(t)
-                      : a ===
+                      : l ===
                           o("WAWebVoipVideoRendererInterface")
                             .WAWebVoipVideoRendererType.WEBGL
                         ? new (r("WAWebVoipVideoWebGLRenderer"))(t)
-                        : a ===
+                        : l ===
                             o("WAWebVoipVideoRendererInterface")
                               .WAWebVoipVideoRendererType.VIDEOFRAME
                           ? new (o(
@@ -960,7 +1011,7 @@ __d(
                           : new (o(
                               "WAWebVoipVideoRasterRenderer",
                             ).WAWebVoipVideoRasterRenderer)(t);
-              (this.$15.set(t, c), this.$47(t, c));
+              (this.$17.set(t, m), this.$50(t, m));
             } catch (e) {
               o("WALogger").ERROR(
                 M ||
@@ -972,18 +1023,62 @@ __d(
               );
             }
           }),
-          (t.$47 = function (t, n) {
+          (t.$6 = function () {
+            this.$1 &&
+              this.$2 ===
+                o("WAWebVoipVideoRendererInterface").WAWebVoipVideoRendererType
+                  .WEBCODECS_H264 &&
+              Y().catch(function (e) {
+                o("WALogger").WARN(
+                  w ||
+                    (w = babelHelpers.taggedTemplateLiteralLoose([
+                      "voip: VideoRendererRegistry: decoder fallback did not preload: ",
+                      "",
+                    ])),
+                  e,
+                );
+              });
+          }),
+          (t.$51 = function (t, n) {
+            var e = this,
+              r = new (o(
+                "WAWebVoipVideoWebCodecsRenderer",
+              ).WAWebVoipVideoWebCodecsRenderer)(t, n);
+            return (
+              this.$1 &&
+                Y().then(
+                  function (n) {
+                    var o = n.enableDecoderFallback;
+                    return o(r, function () {
+                      return e.$52(t);
+                    });
+                  },
+                  function (e) {
+                    o("WALogger").WARN(
+                      A ||
+                        (A = babelHelpers.taggedTemplateLiteralLoose([
+                          "voip: VideoRendererRegistry: decoder fallback did not load: ",
+                          "",
+                        ])),
+                      e,
+                    );
+                  },
+                ),
+              r
+            );
+          }),
+          (t.$50 = function (t, n) {
             var e = this;
             (n.setRenderCallback(function () {
-              e.$38(t);
+              e.$40(t);
             }),
-              n.setVideoEnhancement(this.$48.brightness, this.$48.sharpening),
-              this.$49());
+              n.setVideoEnhancement(this.$53.brightness, this.$53.sharpening),
+              this.$54());
           }),
-          (t.$49 = async function () {
-            if (!this.$50) {
-              this.$50 = !0;
-              var e = this.$51;
+          (t.$54 = async function () {
+            if (!this.$55) {
+              this.$55 = !0;
+              var e = this.$56;
               try {
                 var t = await o(
                   "WAWebVoipStackInterface",
@@ -995,13 +1090,13 @@ __d(
                   ]),
                   r = n[0],
                   a = n[1];
-                if (e !== this.$51) return;
-                var i = K(r),
-                  l = K(a);
-                ((this.$48 = { brightness: i, sharpening: l }),
+                if (e !== this.$56) return;
+                var i = Z(r),
+                  l = Z(a);
+                ((this.$53 = { brightness: i, sharpening: l }),
                   o("WALogger").LOG(
-                    w ||
-                      (w = babelHelpers.taggedTemplateLiteralLoose([
+                    F ||
+                      (F = babelHelpers.taggedTemplateLiteralLoose([
                         "[VideoRendererRegistry] video enhancement brightness=",
                         " sharpening=",
                         "",
@@ -1009,11 +1104,11 @@ __d(
                     i,
                     l,
                   ));
-                for (var s of this.$15.values()) s.setVideoEnhancement(i, l);
+                for (var s of this.$17.values()) s.setVideoEnhancement(i, l);
               } catch (e) {
                 o("WALogger").ERROR(
-                  A ||
-                    (A = babelHelpers.taggedTemplateLiteralLoose([
+                  O ||
+                    (O = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: VideoRendererRegistry: loadVideoEnhancement failed: ",
                       "",
                     ])),
@@ -1023,22 +1118,22 @@ __d(
             }
           }),
           (t.resetVideoEnhancementState = function () {
-            (this.$51++,
-              (this.$50 = !1),
-              (this.$48 = { brightness: 0, sharpening: 0 }),
-              this.$34.clear());
-            for (var e of this.$15.values()) e.setVideoEnhancement(0, 0);
+            (this.$56++,
+              (this.$55 = !1),
+              (this.$53 = { brightness: 0, sharpening: 0 }),
+              this.$36.clear());
+            for (var e of this.$17.values()) e.setVideoEnhancement(0, 0);
           }),
           (t.reloadVideoEnhancement = function () {
-            (this.$51++, (this.$50 = !1), this.$49());
+            (this.$56++, (this.$55 = !1), this.$54());
           }),
-          (t.$52 = function (t, n) {
+          (t.$57 = function (t, n) {
             var e = this,
               r = o("WAWebVoipGatingUtils").isAvSyncStrictFifoDrainEnabled(),
-              a = this.$46();
+              a = this.$49();
             (o("WALogger").LOG(
-              F ||
-                (F = babelHelpers.taggedTemplateLiteralLoose([
+              B ||
+                (B = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: VideoRendererRegistry: enabling A/V sync, sampleRate=",
                   " orderingMode=",
                   "",
@@ -1046,69 +1141,111 @@ __d(
               t,
               a,
             ),
-              this.$13.enable(
+              this.$15.enable(
                 t,
                 function (t, n, r, o, a, i, l, s) {
-                  e.$26(t, n, r, o, a, i, l, s);
+                  e.$28(t, n, r, o, a, i, l, s);
                 },
                 n,
                 function (t) {
                   (o("WALogger").WARN(
-                    O ||
-                      (O = babelHelpers.taggedTemplateLiteralLoose([
+                    W ||
+                      (W = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: VideoRendererRegistry: AV sync video reset for ",
                         ", requesting keyframe",
                       ])),
                     t.key,
                   ),
-                    e.$19(t),
-                    e.$14(t, "av_sync_video_reset"));
+                    e.$21(t),
+                    e.$16(t, "av_sync_video_reset"));
                 },
                 { strictFifoDrain: r },
               ),
-              (this.$53 = function (t) {
-                e.$13.reset();
+              (this.$58 = function (t) {
+                e.$15.reset();
               }),
               o("WAWebAudioDeviceEvents").AudioDeviceEvents.on(
                 "speakerDeviceSelectionChanged",
-                this.$53,
+                this.$58,
               ));
           }),
           (t.disableAVSync = function () {
-            this.$13.isEnabled() &&
+            this.$15.isEnabled() &&
               (o("WALogger").LOG(
-                B ||
-                  (B = babelHelpers.taggedTemplateLiteralLoose([
+                q ||
+                  (q = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: VideoRendererRegistry: disabling A/V sync",
                   ])),
               ),
-              this.$13.disable());
-            var e = this.$53;
+              this.$15.disable());
+            var e = this.$58;
             (e != null &&
               (o("WAWebAudioDeviceEvents").AudioDeviceEvents.off(
                 "speakerDeviceSelectionChanged",
                 e,
               ),
-              (this.$53 = null)),
-              (this.$24 = !1));
+              (this.$58 = null)),
+              (this.$26 = !1));
           }),
           (t.consumeAVSyncMetrics = function () {
-            return this.$13.consumeMetrics();
+            return this.$15.consumeMetrics();
           }),
           (t.peekPerParticipantAVSyncMetrics = function (t) {
-            return this.$13.peekPerParticipantMetrics(t);
+            return this.$15.peekPerParticipantMetrics(t);
           }),
           (t.onDecoderFatalError = function () {
-            this.$54++;
+            this.$59++;
+          }),
+          (t.onDecoderFallbackEvent = function (t, n, r) {
+            if (!(t.type === "software_frame_rendered" && !this.$52(r))) {
+              var e = window.performance.now();
+              Y().then(
+                function (r) {
+                  var o = r.handleDecoderFallbackWorkerEvent;
+                  return o(t, e, n);
+                },
+                function (e) {
+                  if (t.type !== "requested") {
+                    o("WALogger").WARN(
+                      U ||
+                        (U = babelHelpers.taggedTemplateLiteralLoose([
+                          "voip: VideoRendererRegistry: decoder fallback did not load, dropped a ",
+                          " report: ",
+                          "",
+                        ])),
+                      t.type,
+                      e,
+                    );
+                    return;
+                  }
+                  (o("WALogger").ERROR(
+                    V ||
+                      (V = babelHelpers.taggedTemplateLiteralLoose([
+                        "voip: VideoRendererRegistry: decoder fallback did not load: ",
+                        "",
+                      ])),
+                    e,
+                  ),
+                    n());
+                },
+              );
+            }
+          }),
+          (t.$52 = function (t) {
+            var e;
+            return (
+              t != null &&
+              ((e = this.$10.get(t)) == null ? void 0 : e.isSelf()) === !1
+            );
           }),
           (t.consumeWebCodecsFatalErrorCount = function () {
-            var e = this.$54;
-            return ((this.$54 = 0), e);
+            var e = this.$59;
+            return ((this.$59 = 0), e);
           }),
           (t.consumeWebCodecsDecodeOrderMetrics = function () {
-            var e = this.$18.consume(window.performance.now()),
-              t = this.$45;
-            return ((this.$45 = 0), t === 0 ? null : e);
+            var e = this.$20.consume(window.performance.now()),
+              t = this.$48;
+            return ((this.$48 = 0), t === 0 ? null : e);
           }),
           (t.removeParticipantAVSync = function (t) {
             var e = window.performance.now();
@@ -1120,25 +1257,25 @@ __d(
               var r = o(
                 "WAWebVoipVideoRenderSource",
               ).WAWebVoipVideoRenderSource.peer(t, n);
-              (this.$13.removeParticipant(r), this.$18.resetSource(r, e));
+              (this.$15.removeParticipant(r), this.$20.resetSource(r, e));
             }
           }),
-          (t.$25 = async function () {
-            this.$24 = !0;
+          (t.$27 = async function () {
+            this.$26 = !0;
             try {
               var e,
                 t = await o(
                   "WAWebVoipAudioCaptureAndPlayback",
-                ).waitForPlaybackStart(G);
+                ).waitForPlaybackStart(Q);
               if (!t) {
-                ((this.$24 = !1),
+                ((this.$26 = !1),
                   o("WALogger").WARN(
-                    W ||
-                      (W = babelHelpers.taggedTemplateLiteralLoose([
+                    H ||
+                      (H = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: VideoRendererRegistry: timed out waiting ",
                         "ms for audio playback start before enabling A/V sync",
                       ])),
-                    G,
+                    Q,
                   ));
                 return;
               }
@@ -1152,7 +1289,7 @@ __d(
                   ).getPlaybackSampleRate()) != null
                     ? e
                     : 16e3;
-              this.$52(r, function () {
+              this.$57(r, function () {
                 var e = n.getAudioPlaybackTimestamp(),
                   t = o(
                     "WAWebVoipAudioCaptureAndPlayback",
@@ -1160,10 +1297,10 @@ __d(
                 return Math.max(0, e - t);
               });
             } catch (e) {
-              ((this.$24 = !1),
+              ((this.$26 = !1),
                 o("WALogger").ERROR(
-                  q ||
-                    (q = babelHelpers.taggedTemplateLiteralLoose([
+                  G ||
+                    (G = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: VideoRendererRegistry: initAVSync failed: ",
                       "",
                     ])),
@@ -1171,50 +1308,50 @@ __d(
                 ));
             }
           }),
-          (t.$16 = function (t) {
-            (this.$55(t), this.$11.delete(t) && this.$12(t));
+          (t.$18 = function (t) {
+            (this.$60(t), this.$13.delete(t) && this.$14(t));
           }),
-          (t.$55 = function (t) {
-            (this.$10.delete(t),
-              this.$17.delete(t),
-              this.$20.delete(t),
+          (t.$60 = function (t) {
+            (this.$12.delete(t),
+              this.$19.delete(t),
+              this.$22.delete(t),
+              this.$43.delete(t),
+              this.$42.delete(t),
               this.$41.delete(t),
-              this.$40.delete(t),
-              this.$39.delete(t),
-              this.$32.delete(t),
               this.$34.delete(t),
-              this.$30.delete(t),
-              this.$35.delete(t),
-              this.$18.resetSource(t, window.performance.now()));
+              this.$36.delete(t),
+              this.$32.delete(t),
+              this.$37.delete(t),
+              this.$20.resetSource(t, window.performance.now()));
           }),
-          (t.$22 = function (t) {
+          (t.$24 = function (t) {
             try {
-              var e = this.$15.get(t);
+              var e = this.$17.get(t);
               if (!e) return;
               (e.cleanup(),
-                this.$15.delete(t),
-                this.$9.delete(t),
-                this.$37.delete(t));
-              var n = this.$8.get(t);
+                this.$17.delete(t),
+                this.$11.delete(t),
+                this.$39.delete(t));
+              var n = this.$10.get(t);
               if (n != null) {
-                this.$8.delete(t);
-                var r = this.$10.get(n);
+                this.$10.delete(t);
+                var r = this.$12.get(n);
                 r != null &&
                   (r.delete(t),
-                  r.size === 0 && (this.$55(n), this.$11.delete(n)));
+                  r.size === 0 && (this.$60(n), this.$13.delete(n)));
               }
               o("WALogger").LOG(
-                U ||
-                  (U = babelHelpers.taggedTemplateLiteralLoose([
+                z ||
+                  (z = babelHelpers.taggedTemplateLiteralLoose([
                     "[VideoRendererRegistry] unregister canvas, left=",
                     "",
                   ])),
-                this.$15.size,
+                this.$17.size,
               );
             } catch (e) {
               o("WALogger").ERROR(
-                V ||
-                  (V = babelHelpers.taggedTemplateLiteralLoose([
+                j ||
+                  (j = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: VideoRendererRegistry: unregisterCanvasFromRegistry: ",
                     "",
                   ])),
@@ -1225,8 +1362,8 @@ __d(
           e
         );
       })(),
-      Y = new X();
-    ((l.WAWebVoipVideoRendererRegistry = X), (l.videoRendererRegistry = Y));
+      ne = new te();
+    ((l.WAWebVoipVideoRendererRegistry = te), (l.videoRendererRegistry = ne));
   },
   98,
 );

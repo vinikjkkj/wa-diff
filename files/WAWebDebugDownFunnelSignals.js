@@ -461,9 +461,8 @@ __d(
       "DFS - Mocks an OUTBOUND CTWA payload (fromMe=true) \u2014 this business clicked another business's ad scenario."),
       (Ce.paramsToExecute = []));
     var be = function (t) {
-      var e;
-      r("vulture")("uqqx-n1RGeJLvO7CSkTHYSyNhBA=");
-      var n = t || ((e = ae) == null ? void 0 : e.id);
+      var e,
+        n = t || ((e = ae) == null ? void 0 : e.id);
       n === "all"
         ? (r("WAWebConversionTupleCollection").delete(),
           o("WALogger").LOG(

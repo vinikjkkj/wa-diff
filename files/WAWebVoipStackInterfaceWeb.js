@@ -39,23 +39,19 @@ __d(
     "WAWebVoipScreeningRecordingInfo",
     "WAWebVoipSctpConnectionManager",
     "WAWebVoipSctpFallbackFamilyOutcome",
+    "WAWebVoipSoftwareVideoCodecRequest",
     "WAWebVoipStackInterfaceWebCallbacks",
     "WAWebVoipStackInterfaceWebHelpers",
     "WAWebVoipStackInterfaceWorkerProxy",
     "WAWebVoipStorageInit",
     "WAWebVoipTransportFallbackTracker",
     "WAWebVoipVideoCaptureFpsTracker",
-    "WAWebVoipVideoRendererInterface",
-    "WAWebVoipVideoRendererRegistry",
-    "WAWebVoipVideoWebCodecsRenderer",
     "WAWebVoipWaCallEnums",
     "WAWebVoipWasmArtifactRecoveryEvents",
     "WAWebVoipWasmCppException",
     "WAWebVoipWasmHeapBuffer",
     "WAWebVoipWasmHeapMonitor",
-    "WAWebVoipWebCodecsEncoderBrowserGating",
-    "WAWebVoipWebCodecsEncoderODS",
-    "WAWebVoipWebCodecsEncoderState",
+    "WAWebVoipWebCodecsCapability",
     "WAWebVoipWebTransportConnectionManager",
     "WAWebWamEnumLobbyEntryPointType",
     "err",
@@ -99,10 +95,7 @@ __d(
       W,
       q,
       U,
-      V,
-      H,
-      G,
-      z = r("WAOnceWithReset")(function () {
+      V = r("WAOnceWithReset")(function () {
         o("WALogger")
           .ERROR(
             e ||
@@ -112,21 +105,21 @@ __d(
           )
           .sendLogs("voip-stack-interface-web-created-on-windows");
       });
-    function j() {
+    function H() {
       try {
         return r("justknobx")._("360");
       } catch (e) {
         return !1;
       }
     }
-    function K() {
+    function G() {
       if (
-        (j(),
+        (H(),
         r("WAWebEnvironment").isWindows &&
           !o("WAWebVoipGatingUtils").isWinHybridPlusEnabled())
       )
         throw (
-          z(),
+          V(),
           r("err")(
             "createWAWebVoipStackInterface: Attempted to create Web stack in Windows environment",
           )
@@ -162,11 +155,11 @@ __d(
           l = o("WAWebBackendApi").frontendSendAndReceive("initializeVoipWasm");
         },
       );
-      var K = null;
-      function Y() {
+      var G = null;
+      function K() {
         o("WAWebVoipWebTransportConnectionManager").registerPacketHandler(
           function (e, t, n) {
-            var r = K;
+            var r = G;
             if (r == null) {
               o("WALogger").WARN(
                 s ||
@@ -194,7 +187,7 @@ __d(
         voipInit: async function (t, n, r) {
           var e,
             a = await l;
-          ((K = a),
+          ((G = a),
             o("WAWebVoipGatingUtils").resetWebTransportFallbackState(),
             a.initVoipLogging(),
             o("WALogger").LOG(
@@ -205,7 +198,7 @@ __d(
                 ])),
               String(o("WAWebVoipGatingUtils").isWebTransportEnabled()),
             ),
-            Y(),
+            K(),
             o("WAWebVoipWebTransportConnectionManager").registerFallbackHandler(
               function (e) {
                 if (
@@ -259,80 +252,24 @@ __d(
                 .cleanupWebTransportSctpWarmStandby,
             ),
             o("WAWebVoipStorageInit").initVoipStorageAndMLCache(a));
-          var s = !1,
-            y = !1;
-          try {
-            await o(
-              "WAWebVoipVideoRendererRegistry",
-            ).videoRendererRegistry.init();
-            var C = o(
-              "WAWebVoipVideoRendererRegistry",
-            ).videoRendererRegistry.getRendererType();
-            s =
-              C ===
-              o("WAWebVoipVideoRendererInterface").WAWebVoipVideoRendererType
-                .WEBCODECS_H264;
-            var b = o("WAWebABProps").getABPropConfigValue(
-                "enable_webcodec_video_encode",
-              ),
-              v =
-                s ||
-                (await o(
-                  "WAWebVoipVideoWebCodecsRenderer",
-                ).WAWebVoipVideoWebCodecsRenderer.checkAvailability());
-            y =
-              !o(
-                "WAWebVoipWebCodecsEncoderBrowserGating",
-              ).isWebCodecsEncoderDisabledForBrowser() &&
-              v &&
-              b === !0
-                ? await o("WAWebVoipWebCodecsEncoderState").checkEncoderSupport(
-                    o("WAWebVoipWebCodecsEncoderODS")
-                      .logWebCodecsEncoderEncodeCheck,
-                  )
-                : !1;
-          } catch (e) {
-            o("WALogger").WARN(
-              m ||
-                (m = babelHelpers.taggedTemplateLiteralLoose([
-                  "voip: video capability detection failed, disabling passthrough encode/decode: ",
-                  "",
-                ])),
-              e,
-            );
-          }
+          var s = await o(
+            "WAWebVoipWebCodecsCapability",
+          ).initWebCodecsVideoCapabilities(a);
           o("WALogger").LOG(
-            p ||
-              (p = babelHelpers.taggedTemplateLiteralLoose([
+            m ||
+              (m = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: voipInit: ptDec=",
                 " ptEnc=",
                 "",
               ])),
-            s,
-            y,
+            s.decoder,
+            s.encoder,
           );
-          var S = await o(
+          var f = await o(
             "WAWebVoipAv1DecodeSupport",
-          ).detectWebCodecsAv1DecodeSupport(s);
-          (o("WALogger").LOG(
-            _ ||
-              (_ = babelHelpers.taggedTemplateLiteralLoose([
-                "voip: [webcodec-encode] enabled=",
-                "",
-              ])),
-            y,
-          ),
-            o("WAWebVoipWebCodecsEncoderState").setWebCodecsEncoderEnabled(y),
-            o("WALogger").LOG(
-              f ||
-                (f = babelHelpers.taggedTemplateLiteralLoose([
-                  "voip: [webcodec-encode] WebCodecs encoder state ",
-                  "",
-                ])),
-              y,
-            ),
-            await o("WAWebReleaseToEventLoop").releaseToEventLoop());
-          var R =
+          ).detectWebCodecsAv1DecodeSupport(s.decoder);
+          await o("WAWebReleaseToEventLoop").releaseToEventLoop();
+          var g =
             (e = await o("WAWebCountryCodeUtils").getMyCallingCode()) != null
               ? e
               : "";
@@ -341,9 +278,13 @@ __d(
           );
           try {
             (o("WAWebVoipStackInterfaceWebHelpers").setABPropsOnWasm(a),
-              a.setABPropBool("enable_passthrough_video_decoder", s),
-              a.setABPropBool("enable_webcodec_video_encode", y),
-              o("WAWebVoipAv1SupportWasm").applyAv1DecodeSupportToWasm(a, S),
+              o("WAWebVoipStackInterfaceWebHelpers").setABPropsBagOnWasm(
+                a,
+                o("WAWebVoipWebCodecsCapability").getWebCodecsABPropOverrides(
+                  s,
+                ),
+              ),
+              o("WAWebVoipAv1SupportWasm").applyAv1DecodeSupportToWasm(a, f),
               o(
                 "WAWebLowEndDeviceExperimentGating",
               ).shouldDisableSoftwareAudioProcessing() &&
@@ -355,14 +296,20 @@ __d(
                 a.setABPropBool("disable_sw_ec_when_builtin_available", !0),
                 a.setABPropBool("disable_standalone_agc", !0),
                 a.setABPropBool("disable_eq", !0)),
-              a.setABPropString("self_country_code", R),
+              a.setABPropString("self_country_code", g),
               a.setABPropString(
                 "self_abprop_bucket_id_list",
                 o(
                   "WAWebVoipExperimentTargetSample",
                 ).getExperimentTargetSampleExpoKeys(),
               ),
-              a.initVoipStack(t, n, r));
+              a.initVoipStack(t, n, r),
+              o(
+                "WAWebVoipSoftwareVideoCodecRequest",
+              ).setSoftwareVideoCodecPreferenceOnWasm(
+                a,
+                s.softwareVideoCodecPreference,
+              ));
           } catch (e) {
             throw (
               o("WAWebVoipNativeStackTraceLogger").logNativeStackTrace(a, e),
@@ -381,10 +328,10 @@ __d(
               o("WAWebVoipPerfOptimizations").PerfOptimizationFlag
                 .LOG_RING_BUFFER,
             ) && o("WAWebVoipLogDrainer").startLogDrainer(a));
-          var L = a.getWebP2PVirtualIpv4(),
-            E = a.getWebP2PVirtualIpv6(),
-            k = a.getWebP2PVirtualPort();
-          (o("WAWebVoipP2PConnectionManager").initP2PVirtualAddresses(L, E, k),
+          var h = a.getWebP2PVirtualIpv4(),
+            y = a.getWebP2PVirtualIpv6(),
+            C = a.getWebP2PVirtualPort();
+          (o("WAWebVoipP2PConnectionManager").initP2PVirtualAddresses(h, y, C),
             o("WAWebVoipP2PConnectionManager").registerOnDataChannelMessage(
               function (e) {
                 var t = new Uint8Array(e),
@@ -395,26 +342,26 @@ __d(
                   );
                 n !== 0 &&
                   (a.GROWABLE_HEAP_U8().set(t, n),
-                  a.handleOnMessageFromHeap(n, t.byteLength, L, k));
+                  a.handleOnMessageFromHeap(n, t.byteLength, h, C));
               },
             ));
-          var I = !1;
+          var b = !1;
           o("WAWebVoipP2PConnectionManager").registerOnDataChannelStateChange(
             function (e) {
               e === o("WAWebVoipRelayConnectionUtils").ConnectionState.Open
-                ? ((I = !0),
+                ? ((b = !0),
                   o("WALogger").LOG(
-                    g ||
-                      (g = babelHelpers.taggedTemplateLiteralLoose([
+                    p ||
+                      (p = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: P2P DataChannel opened, notifying WASM active=true",
                       ])),
                   ),
                   a.notifyWebP2PChannelReady(!0, !1))
-                : I &&
-                  ((I = !1),
+                : b &&
+                  ((b = !1),
                   o("WALogger").LOG(
-                    h ||
-                      (h = babelHelpers.taggedTemplateLiteralLoose([
+                    _ ||
+                      (_ = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: P2P DataChannel state changed to ",
                         " after being open, notifying WASM active=false",
                       ])),
@@ -426,8 +373,8 @@ __d(
         },
         setHideMyIp: async function (t) {
           o("WALogger").LOG(
-            y ||
-              (y = babelHelpers.taggedTemplateLiteralLoose([
+            f ||
+              (f = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: setHideMyIp called with hideMyIp=",
                 "",
               ])),
@@ -450,8 +397,8 @@ __d(
         },
         handleSignOut: function () {
           (o("WALogger").LOG(
-            C ||
-              (C = babelHelpers.taggedTemplateLiteralLoose([
+            g ||
+              (g = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: handleSignOut: cleaning up all connections",
               ])),
           ),
@@ -475,8 +422,8 @@ __d(
             .initMLModelsForCall(e)
             .catch(function (e) {
               o("WALogger").WARN(
-                b ||
-                  (b = babelHelpers.taggedTemplateLiteralLoose([
+                h ||
+                  (h = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [initMLModelsForCall] unhandled error: ",
                     "",
                   ])),
@@ -487,7 +434,7 @@ __d(
           n.forEach(function (e) {
             c.push_back(e);
           });
-          var d = Q(e, u);
+          var d = z(e, u);
           try {
             e.startVoipCall(t.toString({ legacy: !0 }), c, r, a, i, s, d);
           } catch (t) {
@@ -505,8 +452,8 @@ __d(
             !o("WAWebVoipGatingUtils").isCallingEnabled())
           ) {
             o("WALogger").ERROR(
-              v ||
-                (v = babelHelpers.taggedTemplateLiteralLoose([
+              y ||
+                (y = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: startGroupCall: Web group calling is not enabled",
                 ])),
             );
@@ -520,8 +467,8 @@ __d(
             .initMLModelsForCall(e)
             .catch(function (e) {
               o("WALogger").WARN(
-                S ||
-                  (S = babelHelpers.taggedTemplateLiteralLoose([
+                C ||
+                  (C = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [initMLModelsForCall] unhandled error: ",
                     "",
                   ])),
@@ -536,15 +483,15 @@ __d(
           n.forEach(function (e) {
             h.push_back(e);
           });
-          var y = new e.StringList();
+          var v = new e.StringList();
           r.forEach(function (e) {
-            y.push_back(e);
+            v.push_back(e);
           });
           try {
-            var C = e.startVoipGroupCall(
+            var S = e.startVoipGroupCall(
               g,
               h,
-              y,
+              v,
               a,
               i,
               s,
@@ -556,17 +503,17 @@ __d(
               _ != null ? _ : 0,
               f != null ? f : "",
             );
-            C !== 0 &&
+            S !== 0 &&
               o("WALogger")
                 .ERROR(
-                  R ||
-                    (R = babelHelpers.taggedTemplateLiteralLoose([
+                  b ||
+                    (b = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: startGroupCall: failed to start group call",
                     ])),
                 )
                 .sendLogs("voip-start-group-call-failed");
           } finally {
-            (g.delete(), h.delete(), y.delete());
+            (g.delete(), h.delete(), v.delete());
           }
         },
         acceptCall: async function (t, n, r) {
@@ -579,7 +526,7 @@ __d(
               o(
                 "WAWebCallUserJourneyGating",
               ).isCallUserJourneyLoggingEnabled() &&
-              o("WAWebVoipLobbyEntryPointStore").setLobbyEntryPoint(X(r)),
+              o("WAWebVoipLobbyEntryPointStore").setLobbyEntryPoint(j(r)),
             o("WAWebVoipCallIdProvider").resetPendingCallId());
           var a = await l;
           try {
@@ -726,8 +673,8 @@ __d(
             !o("WAWebVoipGatingUtils").isCallingEnabled())
           ) {
             o("WALogger").ERROR(
-              L ||
-                (L = babelHelpers.taggedTemplateLiteralLoose([
+              v ||
+                (v = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: joinOngoingCall: Web group calling is not enabled",
                 ])),
             );
@@ -739,26 +686,26 @@ __d(
           ),
             o("WAWebVoipCallIdProvider").resetPendingCallId());
           var e = await l,
-            v = new e.StringList();
+            R = new e.StringList();
           i.forEach(function (e) {
-            v.push_back(e);
-          });
-          var S = new e.StringList();
-          s.forEach(function (e) {
-            S.push_back(e);
-          });
-          var R = new e.StringList();
-          u.forEach(function (e) {
             R.push_back(e);
+          });
+          var L = new e.StringList();
+          s.forEach(function (e) {
+            L.push_back(e);
+          });
+          var E = new e.StringList();
+          u.forEach(function (e) {
+            E.push_back(e);
           });
           try {
             var k = e.joinVoipOngoingCall(
               t,
               n,
               a,
-              v,
-              S,
               R,
+              L,
+              E,
               c,
               d,
               m,
@@ -779,8 +726,8 @@ __d(
             (o("WAWebCoreActionsODS").logCallGroupJoinError(),
               o("WALogger")
                 .ERROR(
-                  E ||
-                    (E = babelHelpers.taggedTemplateLiteralLoose([
+                  S ||
+                    (S = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: joinOngoingCall: failed to join ongoing call ",
                       "",
                     ])),
@@ -788,7 +735,7 @@ __d(
                 )
                 .sendLogs("voip-join-ongoing-call-failed"));
           } finally {
-            (v.delete(), S.delete(), R.delete());
+            (R.delete(), L.delete(), E.delete());
           }
         },
         startVoiceChat: async function (t) {
@@ -804,8 +751,8 @@ __d(
             .initMLModelsForCall(s)
             .catch(function (e) {
               o("WALogger").WARN(
-                k ||
-                  (k = babelHelpers.taggedTemplateLiteralLoose([
+                R ||
+                  (R = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [initMLModelsForCall] unhandled error: ",
                     "",
                   ])),
@@ -817,8 +764,8 @@ __d(
             u !== 0 &&
               o("WALogger")
                 .ERROR(
-                  I ||
-                    (I = babelHelpers.taggedTemplateLiteralLoose([
+                  L ||
+                    (L = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: startVoiceChat: failed with status ",
                       "",
                     ])),
@@ -878,8 +825,8 @@ __d(
                 (o("WAWebCoreActionsODS").logCallGroupJoinError(),
                 o("WALogger")
                   .ERROR(
-                    T ||
-                      (T = babelHelpers.taggedTemplateLiteralLoose([
+                    E ||
+                      (E = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: joinVoiceChat: failed with status ",
                         "",
                       ])),
@@ -909,8 +856,8 @@ __d(
           if (!o("WAWebVoipGatingUtils").isCallingEnabled())
             return (
               o("WALogger").ERROR(
-                D ||
-                  (D = babelHelpers.taggedTemplateLiteralLoose([
+                k ||
+                  (k = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: previewCallLink: Call link feature is not enabled",
                   ])),
               ),
@@ -920,8 +867,8 @@ __d(
           if (t.length !== e)
             return (
               o("WALogger").ERROR(
-                x ||
-                  (x = babelHelpers.taggedTemplateLiteralLoose([
+                I ||
+                  (I = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: previewCallLink: invalid token length ",
                     ", expected ",
                     "",
@@ -955,8 +902,8 @@ __d(
               c !== 0 &&
                 (o("WALogger")
                   .ERROR(
-                    $ ||
-                      ($ = babelHelpers.taggedTemplateLiteralLoose([
+                    T ||
+                      (T = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: previewCallLink: failed with status ",
                         "",
                       ])),
@@ -977,8 +924,8 @@ __d(
         joinCallLink: async function () {
           if (!o("WAWebVoipGatingUtils").isCallingEnabled()) {
             o("WALogger").ERROR(
-              P ||
-                (P = babelHelpers.taggedTemplateLiteralLoose([
+              D ||
+                (D = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: joinCallLink: Call link feature is not enabled",
                 ])),
             );
@@ -990,8 +937,8 @@ __d(
             t !== 0 &&
               o("WALogger")
                 .ERROR(
-                  N ||
-                    (N = babelHelpers.taggedTemplateLiteralLoose([
+                  x ||
+                    (x = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: joinCallLink: failed with status ",
                       "",
                     ])),
@@ -1009,8 +956,8 @@ __d(
           if (!o("WAWebVoipGatingUtils").isCallingEnabled())
             return (
               o("WALogger").ERROR(
-                M ||
-                  (M = babelHelpers.taggedTemplateLiteralLoose([
+                $ ||
+                  ($ = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: previewAndJoinCallLink: call links disabled",
                   ])),
               ),
@@ -1032,8 +979,8 @@ __d(
               .initMLModelsForCall(u)
               .catch(function (e) {
                 o("WALogger").WARN(
-                  w ||
-                    (w = babelHelpers.taggedTemplateLiteralLoose([
+                  P ||
+                    (P = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: [initMLModelsForCall] unhandled error: ",
                       "",
                     ])),
@@ -1053,8 +1000,8 @@ __d(
               c !== 0 &&
                 (o("WALogger")
                   .ERROR(
-                    A ||
-                      (A = babelHelpers.taggedTemplateLiteralLoose([
+                    N ||
+                      (N = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: previewAndJoinCallLink: failed with status ",
                         "",
                       ])),
@@ -1088,8 +1035,8 @@ __d(
             .initMLModelsForCall(e)
             .catch(function (e) {
               o("WALogger").WARN(
-                F ||
-                  (F = babelHelpers.taggedTemplateLiteralLoose([
+                M ||
+                  (M = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [initMLModelsForCall] unhandled error: ",
                     "",
                   ])),
@@ -1098,7 +1045,7 @@ __d(
             });
           var m = t.node(),
             p = o("WABase64").encodeB64(o("WAWap").encodeStanza(m)),
-            _ = Q(e, d),
+            _ = z(e, d),
             f = a != null ? String(a) : "0",
             g = i != null ? String(i) : "0";
           try {
@@ -1123,7 +1070,7 @@ __d(
             c = t.xmlNode,
             d = await l,
             m = o("WABase64").encodeB64(o("WAWap").encodeStanza(c.node())),
-            p = Q(d, u),
+            p = z(d, u),
             _ = e != null ? String(e) : "0",
             f = a != null ? String(a) : "0";
           try {
@@ -1146,7 +1093,7 @@ __d(
             s = await l,
             u = i.node(),
             c = o("WABase64").encodeB64(o("WAWap").encodeStanza(u)),
-            d = Q(s, a);
+            d = z(s, a);
           try {
             s.handleIncomingSignalingAck(c, e, n, r, d);
           } catch (e) {
@@ -1161,7 +1108,7 @@ __d(
         handleIncomingSignalingReceipt: async function (t, n, r) {
           var e = await l,
             a = o("WABase64").encodeB64(o("WAWap").encodeStanza(t.node())),
-            i = Q(e, r);
+            i = z(e, r);
           try {
             e.handleIncomingSignalingReceipt(a, n, i);
           } catch (t) {
@@ -1183,7 +1130,7 @@ __d(
         },
         notifyDeviceIdentityChangedOrDeleted: r("WAWebNoop"),
         handleOnTransportMessage: async function (t, n, r) {
-          var e = K != null ? K : await l,
+          var e = G != null ? G : await l,
             a = new Uint8Array(t),
             s = o("WAWebVoipWasmHeapBuffer").ensureHeapBuffer(
               e,
@@ -1195,11 +1142,11 @@ __d(
             e.handleOnMessageFromHeap(s, a.byteLength, n, r));
         },
         markRelayConnected: async function (t, n) {
-          var e = K != null ? K : await l;
+          var e = G != null ? G : await l;
           e.markRelayConnected(t, n);
         },
         logTsEventStringData: async function (t, n, r) {
-          var e = K != null ? K : await l;
+          var e = G != null ? G : await l;
           e.tsLoggerLogEventStringData(t, n, r);
         },
         setCallMute: async function (t) {
@@ -1211,8 +1158,8 @@ __d(
           if (!t && !o("WAWebVoipLocalVideoPolicy").isLocalVideoAllowed())
             return (
               o("WALogger").LOG(
-                O ||
-                  (O = babelHelpers.taggedTemplateLiteralLoose([
+                w ||
+                  (w = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: setCallVideoMute(false) blocked by local video policy",
                   ])),
               ),
@@ -1258,8 +1205,8 @@ __d(
           if (!o("WAWebVoipLocalVideoPolicy").isLocalVideoAllowed())
             return (
               o("WALogger").LOG(
-                B ||
-                  (B = babelHelpers.taggedTemplateLiteralLoose([
+                A ||
+                  (A = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: requestVideoUpgrade blocked by local video policy",
                   ])),
               ),
@@ -1269,14 +1216,32 @@ __d(
             t = e.requestVideoUpgrade();
           return t;
         },
+        requestSoftwareVideoEncoder: async function (t) {
+          var e = await l;
+          return o(
+            "WAWebVoipSoftwareVideoCodecRequest",
+          ).requestSoftwareVideoEncoderOnWasm(e, t);
+        },
+        requestSoftwareVideoDecoder: async function () {
+          var e = await l;
+          return o(
+            "WAWebVoipSoftwareVideoCodecRequest",
+          ).requestSoftwareVideoDecoderOnWasm(e);
+        },
+        setSoftwareVideoCodecPreference: async function (t) {
+          var e = await l;
+          o(
+            "WAWebVoipSoftwareVideoCodecRequest",
+          ).setSoftwareVideoCodecPreferenceOnWasm(e, t);
+        },
         getCallInfo: async function () {
           var e = await l,
             t = e.getCallInfo();
           return (
             t === "" &&
               o("WALogger").ERROR(
-                W ||
-                  (W = babelHelpers.taggedTemplateLiteralLoose([
+                F ||
+                  (F = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: getCallInfo() failed to retrieve call info",
                   ])),
               ),
@@ -1290,8 +1255,8 @@ __d(
           return (
             r !== 0 &&
               o("WALogger").ERROR(
-                q ||
-                  (q = babelHelpers.taggedTemplateLiteralLoose([
+                O ||
+                  (O = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: acceptPeerVideo: Failed with status ",
                     "",
                   ])),
@@ -1372,8 +1337,8 @@ __d(
           var e = await l;
           (e.updateNetworkMedium(t, 0),
             o("WALogger").LOG(
-              U ||
-                (U = babelHelpers.taggedTemplateLiteralLoose([
+              B ||
+                (B = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: updateNetworkMedium: medium=",
                   ", mtu=0",
                 ])),
@@ -1423,8 +1388,8 @@ __d(
               n = e.getVoipParam(t);
             return (
               o("WALogger").LOG(
-                V ||
-                  (V = babelHelpers.taggedTemplateLiteralLoose([
+                W ||
+                  (W = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: getVoipParam(",
                     ") = ",
                     "",
@@ -1437,8 +1402,8 @@ __d(
           } catch (e) {
             return (
               o("WALogger").ERROR(
-                H ||
-                  (H = babelHelpers.taggedTemplateLiteralLoose([
+                q ||
+                  (q = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: getVoipParam: error=",
                     "",
                   ])),
@@ -1476,8 +1441,8 @@ __d(
           } catch (e) {
             return (
               o("WALogger").ERROR(
-                G ||
-                  (G = babelHelpers.taggedTemplateLiteralLoose([
+                U ||
+                  (U = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: isWebP2PEnabled: error=",
                     "",
                   ])),
@@ -1536,7 +1501,7 @@ __d(
         },
       };
     }
-    function Q(e, t) {
+    function z(e, t) {
       var n = new e.Uint8List();
       if (t) {
         var r = new Uint8Array(t);
@@ -1546,7 +1511,7 @@ __d(
       }
       return n;
     }
-    function X(e) {
+    function j(e) {
       var t =
         o("WAWebCallUserJourneyGating").isCallUserJourneyM2Enabled() &&
         o("WAWebVoipLobbyVisibilityStore").getGroupRingLobbyEntryPoint() ===
@@ -1560,7 +1525,7 @@ __d(
         : o("WAWebWamEnumLobbyEntryPointType").LOBBY_ENTRY_POINT_TYPE
             .OPEN_FOR_RINGING;
     }
-    l.createWAWebVoipStackInterface = K;
+    l.createWAWebVoipStackInterface = G;
   },
   98,
 );

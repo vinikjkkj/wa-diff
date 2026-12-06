@@ -5,10 +5,12 @@ __d(
     "WACryptoLibrary",
     "WACryptoLibraryConfig",
     "WACryptoPQSession",
+    "WACryptoUtils",
     "WAJids",
     "WALogger",
     "WAResultOrError",
     "WASignalKeys",
+    "WASignalSessions",
     "WAWebBackendJobs.flow",
     "WAWebCryptoLibraryDbCallbacksApi",
     "WAWebCryptoLibraryUtilsApi",
@@ -337,7 +339,24 @@ __d(
         i = await a(n);
       return i == null ? void 0 : i.remote;
     }
-    async function w(e, t, n) {
+    async function w(e, t, n, r, a) {
+      var i = o("WAWebWidToJid").widToDeviceJid(e),
+        l = T(a),
+        s = l.loadSession,
+        u = await s(i),
+        c = u == null ? void 0 : u.initialExchangeInfo;
+      return u == null ||
+        c == null ||
+        u.remote.regId !== t ||
+        c.remoteSignedId !== r ||
+        !o("WACryptoUtils").uint8ArraysEqual(u.remote.pubKey, n)
+        ? !1
+        : a === o("WAWebSessionScope").SessionScope.PQ
+          ? u.sessionVersion === o("WASignalSessions").PQXDH_FORMAT_VERSION &&
+            c.kyberPreKeyId != null
+          : !0;
+    }
+    async function A(e, t, n) {
       var a,
         i,
         l = o("WAWebWidToJid").widToMulticastJid(e),
@@ -404,7 +423,7 @@ __d(
         r("err")(c.error)
       );
     }
-    function A(e, t, n) {
+    function F(e, t, n) {
       return (
         o("WALogger").LOG(
           b ||
@@ -438,7 +457,7 @@ __d(
           })
       );
     }
-    function F(e) {
+    function O(e) {
       var t = e.author,
         n = e.ciphertext,
         a = e.groupId;
@@ -506,7 +525,7 @@ __d(
               ));
         });
     }
-    async function O(e, t) {
+    async function B(e, t) {
       o("WALogger").LOG(
         E ||
           (E = babelHelpers.taggedTemplateLiteralLoose([
@@ -540,10 +559,11 @@ __d(
       (l.decryptSignalMsgWithoutSaving = P),
       (l.encryptSignalProto = N),
       (l.getRemoteRegId = M),
-      (l.encryptSenderKeyMsgSignalProto = w),
-      (l.processSenderKeyDistributionMsg = A),
-      (l.decryptGroupSignalProto = F),
-      (l.getGroupSenderKeyInfo = O));
+      (l.hasPendingPreKeySession = w),
+      (l.encryptSenderKeyMsgSignalProto = A),
+      (l.processSenderKeyDistributionMsg = F),
+      (l.decryptGroupSignalProto = O),
+      (l.getGroupSenderKeyInfo = B));
   },
   98,
 );

@@ -406,6 +406,28 @@ __d(
             ),
           );
         },
+        webCodecsEncoderFallbackRequested: function (t) {
+          m.postMessage(
+            babelHelpers.extends(
+              {
+                type: "waWasmWorkerCompatibleCallback",
+                __name: "webCodecsEncoderFallbackRequested",
+              },
+              t,
+            ),
+          );
+        },
+        webCodecsEncoderFatalError: function (t) {
+          m.postMessage(
+            babelHelpers.extends(
+              {
+                type: "waWasmWorkerCompatibleCallback",
+                __name: "webCodecsEncoderFatalError",
+              },
+              t,
+            ),
+          );
+        },
       }));
     var p = {},
       _ = !1;
@@ -467,6 +489,25 @@ __d(
           }
     }
     function L(e) {
+      var t, n, r;
+      ((t = (n = p).establishStackSpace) == null || t.call(n, e),
+        k(e),
+        (r = p.PThread) == null || r.threadInitTLS(),
+        R(e));
+    }
+    function E(e) {
+      var t, n, r;
+      (k(e),
+        R(e),
+        (t = (n = p).establishStackSpace) == null || t.call(n, e),
+        (r = p.PThread) == null || r.threadInitTLS());
+    }
+    function k(e) {
+      var t, n;
+      (t = (n = p).__emscripten_thread_init) == null ||
+        t.call(n, e, 0, 0, 1, 0, 0);
+    }
+    function I(e) {
       try {
         var t = o("WAWebVoipWasmCppException").describeCppException(p, e);
         (t != null
@@ -494,7 +535,7 @@ __d(
         y("Failed to log native stack trace: " + String(e));
       }
     }
-    function E(e) {
+    function T(e) {
       try {
         if (e.cmd === "load") {
           var t = e.expectedBuildSha,
@@ -508,22 +549,22 @@ __d(
             h = function (t) {
               g.push(t);
             };
-          (m.removeMessageListener("cmd", E), m.addMessageListener("cmd", h));
+          (m.removeMessageListener("cmd", T), m.addMessageListener("cmd", h));
           var b = !1,
             S = !1,
-            k = function () {
+            R = function () {
               if (b && S) {
                 m.postMessage({ type: "cmd", cmd: "loaded" });
-                for (var e of g) E(e);
+                for (var e of g) T(e);
                 (m.removeMessageListener("cmd", h),
-                  m.addMessageListener("cmd", E));
+                  m.addMessageListener("cmd", T));
               }
             };
           ((self.startWorker = function (e) {
-            ((p = e), (b = !0), k());
+            ((p = e), (b = !0), R());
           }),
             (p.wasmModule = l));
-          var I = function (t) {
+          var k = function (t) {
             p[t] = function () {
               for (
                 var e = arguments.length, n = new Array(e), r = 0;
@@ -538,9 +579,8 @@ __d(
               });
             };
           };
-          for (var T of n) I(T);
+          for (var D of n) k(D);
           ((p.wasmMemory = i),
-            (p.buffer = p.wasmMemory.buffer),
             (p.workerID = u),
             (p.ENVIRONMENT_IS_PTHREAD = !0),
             (p.onAbort = function (e) {
@@ -607,7 +647,7 @@ __d(
                 );
               })
               .then(async function (e) {
-                ((C = e), (S = !0), k());
+                ((C = e), (S = !0), R());
               })
               .catch(function (e) {
                 y(
@@ -616,46 +656,38 @@ __d(
                 );
               }));
         } else if (e.cmd === "run") {
-          var D,
-            x,
-            $,
-            P,
-            N,
-            M,
-            w = e.pthread_ptr;
+          var x,
+            $ = e.pthread_ptr;
           if (
             (v(),
-            (D = (x = p).__emscripten_thread_init) == null ||
-              D.call(x, w, 0, 0, 1),
-            R(w),
-            f(!!w, "pthread_ptr is required in event " + e.cmd),
-            ($ = (P = p).establishStackSpace) == null || $.call(P),
-            (N = p.PThread) == null || N.receiveObjectTransfer(e),
-            (M = p.PThread) == null || M.threadInitTLS(),
+            f(!!$, "pthread_ptr is required in event " + e.cmd),
+            ((x = p.establishStackSpace) == null ? void 0 : x.length) === 1
+              ? L($)
+              : E($),
             !_)
           ) {
-            var A, F;
-            ((A = (F = p).__embind_initialize_bindings) == null || A.call(F),
+            var P, N;
+            ((P = (N = p).__embind_initialize_bindings) == null || P.call(N),
               (_ = !0));
           }
           try {
-            var O, B;
-            (O = (B = p).invokeEntryPoint) == null ||
-              O.call(B, e.start_routine, e.arg);
+            var M, w;
+            (M = (w = p).invokeEntryPoint) == null ||
+              M.call(w, e.start_routine, e.arg);
           } catch (e) {
             if (e !== "unwind") throw e;
           }
         } else if (e.cmd === "cancel") {
-          var W, q;
-          if ((W = (q = p)._pthread_self) != null && W.call(q)) {
-            var U, V;
-            (U = (V = p).__emscripten_thread_exit) == null || U.call(V, -1);
+          var A, F;
+          if ((A = (F = p)._pthread_self) != null && A.call(F)) {
+            var O, B;
+            (O = (B = p).__emscripten_thread_exit) == null || O.call(B, -1);
           }
         } else if (e.target !== "setimmediate")
           if (e.cmd === "checkMailbox") {
             if (_) {
-              var H, G;
-              (H = (G = p).checkMailbox) == null || H.call(G);
+              var W, q;
+              (W = (q = p).checkMailbox) == null || W.call(q);
             }
           } else
             e.cmd === "jsWorkerCmd"
@@ -663,25 +695,25 @@ __d(
               : e.cmd &&
                 (y("worker.js received unknown command " + e.cmd), y(e));
       } catch (e) {
-        var z = r("getErrorSafe")(e);
+        var U = r("getErrorSafe")(e);
         if (
           (y(
             "worker.js onmessage() captured an uncaught exception: " +
               String(e),
           ),
-          z.stack && y(z.stack),
-          L(e),
+          U.stack && y(U.stack),
+          I(e),
           p.__emscripten_thread_crashed)
         ) {
-          var j, K;
-          (j = (K = p).__emscripten_thread_crashed) == null || j.call(K);
+          var V, H;
+          (V = (H = p).__emscripten_thread_crashed) == null || V.call(H);
         }
         if (e instanceof WebAssembly.RuntimeError)
           y("[VoIP WASM] RuntimeError suppressed: " + e.message);
         else throw e;
       }
     }
-    (m.addMessageListener("cmd", E),
+    (m.addMessageListener("cmd", T),
       m.addMessageListener("jsWorkerCmd", function (e) {
         try {
           o("WAWebVoipJsWorkerMessageHandler").handleJsWorkerMessage(C, e);
@@ -695,13 +727,13 @@ __d(
               typeof e == "object" &&
               "stack" in e &&
               y(String(e.stack)),
-            L(e),
+            I(e),
             e
           );
         }
       }));
-    function k() {}
-    l.default = k;
+    function D() {}
+    l.default = D;
   },
   98,
 );

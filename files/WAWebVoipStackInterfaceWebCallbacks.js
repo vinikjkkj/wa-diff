@@ -18,14 +18,17 @@ __d(
     "WAWebVoipHandleNativeCallEvent",
     "WAWebVoipP2PConnectionManager",
     "WAWebVoipPersistentFS",
+    "WAWebVoipQplTimestamp",
     "WAWebVoipSctpConnectionManager",
     "WAWebVoipSctpConnectionStats",
     "WAWebVoipSendSignalingXmpp",
     "WAWebVoipVideoCaptureAndRendering",
     "WAWebVoipVideoCaptureFpsTracker",
+    "WAWebVoipVideoCodecFallback",
     "WAWebVoipVideoEncodeFpsTracker",
     "WAWebVoipVideoFrameConsumedSignal",
     "WAWebVoipWaCallEnums",
+    "WAWebVoipWebCodecsEncoderCallStats",
     "WAWebVoipWebCodecsEncoderODS",
     "WAWebVoipWebTransportConnectionManager",
     "WAWebWidFactory",
@@ -480,11 +483,12 @@ __d(
         },
         startVideoCaptureJS: function (t) {
           var e = t.camera_id,
-            n = t.height,
-            r = t.isAVUpgrade,
-            a = r === void 0 ? !1 : r,
-            i = t.max_fps,
-            l = t.width;
+            n = t.encoded,
+            r = t.height,
+            a = t.isAVUpgrade,
+            i = a === void 0 ? !1 : a,
+            l = t.max_fps,
+            s = t.width;
           (o("WALogger").LOG(
             P ||
               (P = babelHelpers.taggedTemplateLiteralLoose([
@@ -494,10 +498,11 @@ __d(
             o("WAWebVoipVideoCaptureAndRendering")
               .startVideoCaptureJS({
                 camera_id: "",
-                width: l,
-                height: n,
-                max_fps: i,
-                isAVUpgrade: a,
+                width: s,
+                height: r,
+                max_fps: l,
+                isAVUpgrade: i,
+                encoded: n,
               })
               .catch(function (e) {
                 o("WALogger").WARN(
@@ -575,11 +580,17 @@ __d(
                 "wasm: [AV:startDesktopCaptureJS]",
               ])),
           );
-          var e = t.height,
-            n = t.max_fps,
-            r = t.width;
+          var e = t.encoded,
+            n = t.height,
+            r = t.max_fps,
+            a = t.width;
           o("WAWebVoipVideoCaptureAndRendering")
-            .startDesktopCaptureJS({ width: r, height: e, maxFps: n })
+            .startDesktopCaptureJS({
+              width: a,
+              height: n,
+              maxFps: r,
+              encoded: e,
+            })
             .catch(function (e) {
               o("WALogger").WARN(
                 O ||
@@ -718,6 +729,22 @@ __d(
           o(
             "WAWebVoipWebCodecsEncoderODS",
           ).logWebCodecsEncoderRealtimeLatencyChange(e);
+        },
+        webCodecsEncoderFallbackRequested: function (t) {
+          var e = t.error,
+            n = t.failureAgeMs,
+            r = t.source;
+          o("WAWebVoipVideoCodecFallback").onWebCodecsEncoderFallbackRequested({
+            error: e,
+            failedAt: o("WAWebVoipQplTimestamp").getQplTimestampForAge(n),
+            source: r,
+          });
+        },
+        webCodecsEncoderFatalError: function (t) {
+          var e = t.isScreenShare;
+          o(
+            "WAWebVoipWebCodecsEncoderCallStats",
+          ).recordWebCodecsEncoderFatalError(e);
         },
       };
       return n;

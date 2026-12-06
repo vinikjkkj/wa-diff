@@ -32,11 +32,12 @@ __d(
     "WAWebWidFactory",
     "cr:17732",
     "cr:510",
+    "gkx",
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c, d, m, p, _, f, g, h, y;
-    async function C(e, t) {
+    var e, s, u, c, d, m, p, _, f, g, h, y, C, b;
+    async function v(e, t) {
       var n,
         a = new (r("WAWebMsgKey"))({
           id: t,
@@ -86,10 +87,10 @@ __d(
             }
       );
     }
-    async function b(e, t) {
-      return e.isGroup() ? C(e, t) : null;
+    async function S(e, t) {
+      return e.isGroup() ? v(e, t) : null;
     }
-    async function v(t) {
+    async function R(t) {
       var n = t.chat,
         r = t.identity,
         a = t.isPq,
@@ -98,7 +99,7 @@ __d(
         c = t.requester,
         d = t.retryCount,
         m = t.sessionScope,
-        p = i != null ? i : await C(n, l);
+        p = i != null ? i : await v(n, l);
       if (p == null)
         return (
           o("WALogger").WARN(
@@ -137,7 +138,7 @@ __d(
       var y = await o(
           "WAWebCoexV2RetryAuthorization",
         ).getCoexV2RelayRetryEligibility(c, l),
-        b =
+        C =
           y != null
             ? { hasAdditionalRetryTargets: !1, retryEligibility: y }
             : await o(
@@ -148,13 +149,13 @@ __d(
                 msgKey: f,
                 receiver: c,
               }),
-        v = b.hasAdditionalRetryTargets,
-        R = b.retryEligibility,
-        L =
-          R ===
+        b = C.hasAdditionalRetryTargets,
+        S = C.retryEligibility,
+        R =
+          S ===
           o("WAWebApiMessageInfoStore").RetryEligibilityResult
             .INELIGIBLE_RECORD_MISSING,
-        E = L
+        E = R
           ? o("WAWebApiContact").getAlternateDeviceWid(
               o("WAWebWidFactory").createDeviceWidFromWidOrThrow(c),
             )
@@ -168,11 +169,11 @@ __d(
           msgKey: f,
           receiver: E,
         });
-        ((v = k.hasAdditionalRetryTargets), (R = k.retryEligibility));
+        ((b = k.hasAdditionalRetryTargets), (S = k.retryEligibility));
       }
       (g.type === o("WAWebSendMsgTypes").SendMessageRecordType.Message &&
         (await g.data.waitForPrep()),
-        (R = S(R, g)),
+        (S = L(S, g)),
         o("WALogger")
           .LOG(
             u ||
@@ -184,7 +185,7 @@ __d(
               ])),
             l,
             String(c),
-            R,
+            S,
           )
           .tags("messaging"));
       var I = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON.OTHER,
@@ -195,12 +196,12 @@ __d(
           (g.data.type = "protocol"),
           (g.data.subtype =
             g.data.subtype === "admin" ? "admin_revoke" : "sender_revoke")),
-        R)
+        S)
       ) {
         case o("WAWebApiMessageInfoStore").RetryEligibilityResult.ELIGIBLE:
           return {
             msgRecord: g,
-            retryContext: { hasAdditionalRetryTargets: v },
+            retryContext: { hasAdditionalRetryTargets: b },
             isIdentityChangedSinceSend: y == null && (h == null || _ < h),
           };
         case o("WAWebApiMessageInfoStore").RetryEligibilityResult
@@ -249,7 +250,7 @@ __d(
         null
       );
     }
-    function S(e, t) {
+    function L(e, t) {
       return e ===
         o("WAWebApiMessageInfoStore").RetryEligibilityResult.ELIGIBLE &&
         t.type === o("WAWebSendMsgTypes").SendMessageRecordType.Message &&
@@ -261,15 +262,19 @@ __d(
             .INELIGIBLE_NOT_SENDING_DEVICE
         : e;
     }
-    async function R(e) {
-      var t = e.is1on1,
-        r = e.keyBundle,
-        a = e.offline,
-        i = e.remoteRegId,
-        l = e.requester,
-        s = e.savedRegId,
-        u = e.sessionScope;
-      if (i == null || !r || (r.type === "regular_retry" && !r.key))
+    async function E(e) {
+      var t = e.allowPendingPreKeyReuse,
+        r = t === void 0 ? !0 : t,
+        a = e.allowPqPendingPreKeyReuse,
+        i = a === void 0 ? !0 : a,
+        l = e.is1on1,
+        s = e.keyBundle,
+        u = e.offline,
+        g = e.remoteRegId,
+        h = e.requester,
+        y = e.savedRegId,
+        C = e.sessionScope;
+      if (g == null || !s || (s.type === "regular_retry" && !s.key))
         return (
           o("WALogger").LOG(
             c ||
@@ -279,8 +284,8 @@ __d(
           ),
           !1
         );
-      if (a) {
-        if (s == null)
+      if (u) {
+        if (y == null)
           return (
             o("WALogger").LOG(
               d ||
@@ -288,10 +293,10 @@ __d(
                   "processKeyBundle: missing session for retry",
                 ])),
             ),
-            await I(l),
+            await x(h),
             !1
           );
-        if (s !== i)
+        if (y !== g)
           return (
             o("WALogger").LOG(
               m ||
@@ -300,10 +305,10 @@ __d(
                   " recv=",
                   "",
                 ])),
-              s,
-              i,
+              y,
+              g,
             ),
-            await I(l),
+            await x(h),
             !1
           );
         o("WALogger").LOG(
@@ -319,36 +324,68 @@ __d(
               "processKeyBundle: update session w/ retry bundle",
             ])),
         );
-      var g = await L(l, r);
+      var b = await I(h, s);
       return (n("cr:510") == null
         ? void 0
-        : n("cr:510").shouldRejectAeaKeyResponse(g)) === !0
+        : n("cr:510").shouldRejectAeaKeyResponse(b)) === !0
         ? (o("WALogger").LOG(
             f ||
               (f = babelHelpers.taggedTemplateLiteralLoose([
                 "[aea] rejected retry key bundle for ",
                 "",
               ])),
-            l.toLogString(),
+            h.toLogString(),
           ),
           !1)
-        : (await o("WAWebSignal").Session.createSignalSession(
-            {
-              wid: l,
-              regId: i,
-              identity: r.identity,
-              deviceIdentity: r.deviceIdentity,
-              key: r.key,
-              skey: r.skey,
-            },
-            u,
-          ),
-          await o("WAWebProcessKeyBundle").commitAeaKeyResponse(g),
-          E({ is1on1: t, requester: l, sessionScope: u }) &&
-            (await k({ keyBundle: r, regId: i, requester: l })),
+        : (await k({
+            allowReuse: r,
+            keyBundle: s,
+            regId: g,
+            requester: h,
+            sessionScope: C,
+          }),
+          await o("WAWebProcessKeyBundle").commitAeaKeyResponse(b),
+          T({ is1on1: l, requester: h, sessionScope: C }) &&
+            (await D({ allowReuse: i, keyBundle: s, regId: g, requester: h })),
           !0);
     }
-    async function L(e, t) {
+    async function k(e) {
+      var t = e.allowReuse,
+        n = e.keyBundle,
+        r = e.regId,
+        a = e.requester,
+        i = e.sessionScope;
+      if (
+        t &&
+        (await P({
+          identity: n.identity,
+          regId: r,
+          requester: a,
+          sessionScope: i,
+          signedPreKeyId: n.skey.id,
+        }))
+      ) {
+        o("WALogger").LOG(
+          g ||
+            (g = babelHelpers.taggedTemplateLiteralLoose([
+              "processKeyBundle: reuse pending-prekey session",
+            ])),
+        );
+        return;
+      }
+      await o("WAWebSignal").Session.createSignalSession(
+        {
+          wid: a,
+          regId: r,
+          identity: n.identity,
+          deviceIdentity: n.deviceIdentity,
+          key: n.key,
+          skey: n.skey,
+        },
+        i,
+      );
+    }
+    async function I(e, t) {
       var n = t.aeaEvidence,
         r = t.identity;
       if ((n == null ? void 0 : n.signedClaim) == null) return null;
@@ -362,7 +399,7 @@ __d(
         ? null
         : i;
     }
-    function E(e) {
+    function T(e) {
       var t = e.is1on1,
         n = e.requester,
         r = e.sessionScope;
@@ -375,54 +412,64 @@ __d(
         o("WAWebPQGatingUtils").isPq1on1MessageEnabled()
       );
     }
-    async function k(e) {
-      var t = e.keyBundle,
-        n = e.regId,
-        r = e.requester,
-        a = t.kyberKey;
+    async function D(e) {
+      var t = e.allowReuse,
+        n = e.keyBundle,
+        r = e.regId,
+        a = e.requester,
+        i = n.kyberKey;
       try {
-        var i = await o("WAWebManageE2ESessionsJob").getSignalSessionWids([r]),
-          l = i.pq;
+        if (await $({ allowReuse: t, keyBundle: n, regId: r, requester: a })) {
+          o("WALogger").LOG(
+            h ||
+              (h = babelHelpers.taggedTemplateLiteralLoose([
+                "processKeyBundle: reuse pending-prekey PQXDH session",
+              ])),
+          );
+          return;
+        }
+        var l = await o("WAWebManageE2ESessionsJob").getSignalSessionWids([a]),
+          s = l.pq;
         if (
-          (l.length > 0 &&
+          (s.length > 0 &&
             (await o("WAWebSignal").Session.deleteRemoteSession(
-              r,
+              a,
               o("WAWebSessionScope").SessionScope.PQ,
             ),
             o("WALogger").LOG(
-              g ||
-                (g = babelHelpers.taggedTemplateLiteralLoose([
+              y ||
+                (y = babelHelpers.taggedTemplateLiteralLoose([
                   "processKeyBundle: dropped PQ session, retry bundle has PQ prekey: ",
                   "",
                 ])),
-              String(a != null),
+              String(i != null),
             )),
-          a == null)
+          i == null)
         )
           return;
         (await o("WAWebSignal").Session.createSignalSession(
           {
-            wid: r,
-            regId: n,
-            identity: t.identity,
-            deviceIdentity: t.deviceIdentity,
-            key: t.key,
-            skey: t.skey,
-            kyberKey: a,
+            wid: a,
+            regId: r,
+            identity: n.identity,
+            deviceIdentity: n.deviceIdentity,
+            key: n.key,
+            skey: n.skey,
+            kyberKey: i,
           },
           o("WAWebSessionScope").SessionScope.PQ,
         ),
           o("WALogger").LOG(
-            h ||
-              (h = babelHelpers.taggedTemplateLiteralLoose([
+            C ||
+              (C = babelHelpers.taggedTemplateLiteralLoose([
                 "processKeyBundle: established PQXDH session from retry bundle",
               ])),
           ));
       } catch (e) {
         o("WALogger")
           .WARN(
-            y ||
-              (y = babelHelpers.taggedTemplateLiteralLoose([
+            b ||
+              (b = babelHelpers.taggedTemplateLiteralLoose([
                 "processKeyBundle: failed to build PQXDH session from retry bundle: ",
                 "",
               ])),
@@ -431,8 +478,8 @@ __d(
           .sendLogs("retry-pqxdh-session-fail");
       }
     }
-    async function I(e) {
-      if (!T()) {
+    async function x(e) {
+      if (!M()) {
         var t;
         (((t = e.device) != null ? t : o("WAJids").DEFAULT_DEVICE_ID) ===
           o("WAJids").DEFAULT_DEVICE_ID &&
@@ -444,16 +491,51 @@ __d(
       }
       await o("WAWebSignal").Session.deleteRemoteSession(e);
     }
-    function T() {
+    function $(e) {
+      var t = e.allowReuse,
+        n = e.keyBundle,
+        r = e.regId,
+        a = e.requester;
+      return !t || n.kyberKey == null
+        ? Promise.resolve(!1)
+        : P({
+            identity: n.identity,
+            regId: r,
+            requester: a,
+            sessionScope: o("WAWebSessionScope").SessionScope.PQ,
+            signedPreKeyId: n.skey.id,
+          });
+    }
+    async function P(e) {
+      var t = e.identity,
+        n = e.regId,
+        r = e.requester,
+        a = e.sessionScope,
+        i = e.signedPreKeyId;
+      if (r.isBot() || r.isFbidBot() || r.isHosted()) return !1;
+      var l = await o("WAWebSignal").Session.hasPendingPreKeySession(
+        r,
+        n,
+        t,
+        i,
+        a,
+      );
+      return l && N();
+    }
+    function N() {
+      return r("gkx")("24945");
+    }
+    function M() {
       try {
         return r("justknobx")._("8916");
       } catch (e) {
         return !0;
       }
     }
-    ((l.loadGroupSentMessage = b),
-      (l.getMsgIfAuthorized = v),
-      (l.processKeyBundle = R));
+    ((l.loadGroupSentMessage = S),
+      (l.getMsgIfAuthorized = R),
+      (l.processKeyBundle = E),
+      (l.isReusePendingPreKeySessionOnRetryOn = N));
   },
   98,
 );

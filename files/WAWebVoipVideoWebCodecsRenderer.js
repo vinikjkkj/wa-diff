@@ -63,18 +63,19 @@ __d(
         var r;
         return (
           (r = t.call(this, e) || this),
-          (r.$WAWebVoipVideoWebCodecsRenderer$p_13 = o(
+          (r.$WAWebVoipVideoWebCodecsRenderer$p_14 = o(
             "WAWebVoipMediaEnums",
           ).WAWebVoipVideoFormat.H264),
-          (r.$WAWebVoipVideoWebCodecsRenderer$p_11 = new Map()),
+          (r.$WAWebVoipVideoWebCodecsRenderer$p_12 = new Map()),
           (r.$WAWebVoipVideoWebCodecsRenderer$p_5 = 0),
-          (r.$WAWebVoipVideoWebCodecsRenderer$p_12 = 0),
-          (r.$WAWebVoipVideoWebCodecsRenderer$p_6 = 0),
-          (r.$WAWebVoipVideoWebCodecsRenderer$p_17 = 0),
+          (r.$WAWebVoipVideoWebCodecsRenderer$p_13 = 0),
           (r.$WAWebVoipVideoWebCodecsRenderer$p_7 = 0),
+          (r.$WAWebVoipVideoWebCodecsRenderer$p_18 = 0),
           (r.$WAWebVoipVideoWebCodecsRenderer$p_8 = 0),
           (r.$WAWebVoipVideoWebCodecsRenderer$p_9 = 0),
-          (r.$WAWebVoipVideoWebCodecsRenderer$p_18 = 0),
+          (r.$WAWebVoipVideoWebCodecsRenderer$p_10 = 0),
+          (r.$WAWebVoipVideoWebCodecsRenderer$p_19 = 0),
+          (r.$WAWebVoipVideoWebCodecsRenderer$p_6 = null),
           (r.$WAWebVoipVideoWebCodecsRenderer$p_1 =
             n != null ? n : VideoDecoder),
           (r.$WAWebVoipVideoWebCodecsRenderer$p_2 = 0),
@@ -92,22 +93,25 @@ __d(
             r = new this.$WAWebVoipVideoWebCodecsRenderer$p_1({
               output: function (r) {
                 try {
+                  var e;
                   if (n !== t.$WAWebVoipVideoWebCodecsRenderer$p_2) return;
                   ((t.$WAWebVoipVideoWebCodecsRenderer$p_5 = 0),
-                    (t.$WAWebVoipVideoWebCodecsRenderer$p_6 = 0),
-                    t.$WAWebVoipVideoWebCodecsRenderer$p_7++,
-                    (t.$WAWebVoipVideoWebCodecsRenderer$p_8 = r.displayWidth),
-                    (t.$WAWebVoipVideoWebCodecsRenderer$p_9 = r.displayHeight),
+                    (e = t.$WAWebVoipVideoWebCodecsRenderer$p_6) == null ||
+                      e.onDecodedFrame(),
+                    (t.$WAWebVoipVideoWebCodecsRenderer$p_7 = 0),
+                    t.$WAWebVoipVideoWebCodecsRenderer$p_8++,
+                    (t.$WAWebVoipVideoWebCodecsRenderer$p_9 = r.displayWidth),
+                    (t.$WAWebVoipVideoWebCodecsRenderer$p_10 = r.displayHeight),
                     t.applyPendingResize());
-                  var e = t.$WAWebVoipVideoWebCodecsRenderer$p_10(r.timestamp),
-                    o = e.mirror,
-                    a = e.orientation;
+                  var o = t.$WAWebVoipVideoWebCodecsRenderer$p_11(r.timestamp),
+                    a = o.mirror,
+                    i = o.orientation;
                   t.renderVideoFrameToCanvas(
                     r,
                     r.displayWidth,
                     r.displayHeight,
+                    i,
                     a,
-                    o,
                     !0,
                   );
                 } finally {
@@ -115,14 +119,23 @@ __d(
                 }
               },
               error: function (i) {
+                var a;
                 if (n === t.$WAWebVoipVideoWebCodecsRenderer$p_2) {
-                  (t.$WAWebVoipVideoWebCodecsRenderer$p_3 === r &&
-                    (t.$WAWebVoipVideoWebCodecsRenderer$p_3 = null),
-                    t.$WAWebVoipVideoWebCodecsRenderer$p_11.clear(),
-                    t.$WAWebVoipVideoWebCodecsRenderer$p_5++,
-                    (t.$WAWebVoipVideoWebCodecsRenderer$p_12 = Date.now()),
+                  if (
+                    (t.$WAWebVoipVideoWebCodecsRenderer$p_3 === r &&
+                      (t.$WAWebVoipVideoWebCodecsRenderer$p_3 = null),
+                    t.$WAWebVoipVideoWebCodecsRenderer$p_12.clear(),
+                    ((a = t.$WAWebVoipVideoWebCodecsRenderer$p_6) == null
+                      ? void 0
+                      : a.handleFailure(i.name)) === !0)
+                  ) {
+                    R == null || R();
+                    return;
+                  }
+                  (t.$WAWebVoipVideoWebCodecsRenderer$p_5++,
+                    (t.$WAWebVoipVideoWebCodecsRenderer$p_13 = Date.now()),
                     R == null || R());
-                  var a = M(t.$WAWebVoipVideoWebCodecsRenderer$p_13);
+                  var l = M(t.$WAWebVoipVideoWebCodecsRenderer$p_14);
                   t.$WAWebVoipVideoWebCodecsRenderer$p_5 > k
                     ? o("WAWebVoipVideoRendererLogging").ERROR(
                         e ||
@@ -134,7 +147,7 @@ __d(
                             "",
                           ])),
                         E,
-                        a,
+                        l,
                         k,
                         i,
                       )
@@ -149,7 +162,7 @@ __d(
                             "",
                           ])),
                         E,
-                        a,
+                        l,
                         t.$WAWebVoipVideoWebCodecsRenderer$p_5,
                         k,
                         i,
@@ -157,19 +170,19 @@ __d(
                 }
               },
             });
-          return (r.configure(this.$WAWebVoipVideoWebCodecsRenderer$p_14()), r);
+          return (r.configure(this.$WAWebVoipVideoWebCodecsRenderer$p_15()), r);
         }),
-        (a.$WAWebVoipVideoWebCodecsRenderer$p_14 = function () {
+        (a.$WAWebVoipVideoWebCodecsRenderer$p_15 = function () {
           var e;
           return N(
-            (e = P(this.$WAWebVoipVideoWebCodecsRenderer$p_13)) != null
+            (e = P(this.$WAWebVoipVideoWebCodecsRenderer$p_14)) != null
               ? e
               : o("WAWebVoipWebCodecsEncoderState").WEBCODECS_H264_CODEC,
           );
         }),
-        (a.$WAWebVoipVideoWebCodecsRenderer$p_15 = function (t, n) {
+        (a.$WAWebVoipVideoWebCodecsRenderer$p_16 = function (t, n) {
           if (
-            t !== this.$WAWebVoipVideoWebCodecsRenderer$p_13 &&
+            t !== this.$WAWebVoipVideoWebCodecsRenderer$p_14 &&
             (o("WAWebVoipVideoRendererLogging").LOG(
               u ||
                 (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -179,44 +192,47 @@ __d(
                   "",
                 ])),
               E,
-              M(this.$WAWebVoipVideoWebCodecsRenderer$p_13),
+              M(this.$WAWebVoipVideoWebCodecsRenderer$p_14),
               M(t),
             ),
-            (this.$WAWebVoipVideoWebCodecsRenderer$p_13 = t),
+            (this.$WAWebVoipVideoWebCodecsRenderer$p_14 = t),
             this.$WAWebVoipVideoWebCodecsRenderer$p_3 != null &&
-              this.$WAWebVoipVideoWebCodecsRenderer$p_16(),
+              this.$WAWebVoipVideoWebCodecsRenderer$p_17(),
             !n)
           )
             throw new S(
               String(r("err")(E + "Decoder codec changed, awaiting key frame")),
             );
         }),
-        (a.$WAWebVoipVideoWebCodecsRenderer$p_16 = function () {
+        (a.$WAWebVoipVideoWebCodecsRenderer$p_17 = function () {
           var e;
-          ((this.$WAWebVoipVideoWebCodecsRenderer$p_6 = 0),
-            this.$WAWebVoipVideoWebCodecsRenderer$p_11.clear(),
+          ((this.$WAWebVoipVideoWebCodecsRenderer$p_7 = 0),
+            this.$WAWebVoipVideoWebCodecsRenderer$p_12.clear(),
             (e = this.$WAWebVoipVideoWebCodecsRenderer$p_3) == null ||
               e.close(),
             (this.$WAWebVoipVideoWebCodecsRenderer$p_3 =
               this.$WAWebVoipVideoWebCodecsRenderer$p_4()));
         }),
         (a.reset = function () {
-          var e = this.$WAWebVoipVideoWebCodecsRenderer$p_3;
+          var e,
+            n = this.$WAWebVoipVideoWebCodecsRenderer$p_3;
           ((this.$WAWebVoipVideoWebCodecsRenderer$p_5 = 0),
-            (this.$WAWebVoipVideoWebCodecsRenderer$p_12 = 0),
-            (this.$WAWebVoipVideoWebCodecsRenderer$p_17 = 0),
-            (this.$WAWebVoipVideoWebCodecsRenderer$p_7 = 0),
+            (this.$WAWebVoipVideoWebCodecsRenderer$p_13 = 0),
+            (e = this.$WAWebVoipVideoWebCodecsRenderer$p_6) == null ||
+              e.reset(),
+            (this.$WAWebVoipVideoWebCodecsRenderer$p_18 = 0),
             (this.$WAWebVoipVideoWebCodecsRenderer$p_8 = 0),
             (this.$WAWebVoipVideoWebCodecsRenderer$p_9 = 0),
-            (this.$WAWebVoipVideoWebCodecsRenderer$p_18 = 0),
+            (this.$WAWebVoipVideoWebCodecsRenderer$p_10 = 0),
+            (this.$WAWebVoipVideoWebCodecsRenderer$p_19 = 0),
             t.prototype.reset.call(this),
             this.$WAWebVoipVideoWebCodecsRenderer$p_2++,
             (this.$WAWebVoipVideoWebCodecsRenderer$p_3 = null),
-            this.$WAWebVoipVideoWebCodecsRenderer$p_16(),
-            e &&
-              e.state !== "closed" &&
-              e.flush().finally(function () {
-                e.state !== "closed" && e.close();
+            this.$WAWebVoipVideoWebCodecsRenderer$p_17(),
+            n &&
+              n.state !== "closed" &&
+              n.flush().finally(function () {
+                n.state !== "closed" && n.close();
               }));
         }),
         (a.requireKeyframe = function () {
@@ -224,7 +240,7 @@ __d(
           if ((e == null ? void 0 : e.state) === "configured") {
             var t = e.decodeQueueSize;
             (e.reset(),
-              e.configure(this.$WAWebVoipVideoWebCodecsRenderer$p_14()),
+              e.configure(this.$WAWebVoipVideoWebCodecsRenderer$p_15()),
               o("WAWebVoipVideoRendererLogging").LOG(
                 c ||
                   (c = babelHelpers.taggedTemplateLiteralLoose([
@@ -237,6 +253,30 @@ __d(
               ));
           }
         }),
+        (a.enableSoftwareFallback = function (t) {
+          var e = this;
+          this.$WAWebVoipVideoWebCodecsRenderer$p_6 = t({
+            replaceDecoder: function () {
+              return e.$WAWebVoipVideoWebCodecsRenderer$p_17();
+            },
+            resumeDecoderRecovery: function () {
+              ((e.$WAWebVoipVideoWebCodecsRenderer$p_5 = Math.max(
+                e.$WAWebVoipVideoWebCodecsRenderer$p_5,
+                1,
+              )),
+                (e.$WAWebVoipVideoWebCodecsRenderer$p_13 = 0));
+            },
+            retryDecoderAfterCooldown: function () {
+              ((e.$WAWebVoipVideoWebCodecsRenderer$p_5 = 1),
+                (e.$WAWebVoipVideoWebCodecsRenderer$p_13 = Date.now()));
+            },
+          });
+        }),
+        (a.onSoftwareDecoderSwitchFailed = function () {
+          var e;
+          (e = this.$WAWebVoipVideoWebCodecsRenderer$p_6) == null ||
+            e.onSwitchFailed();
+        }),
         (a.cleanup = function () {
           var e;
           (this.$WAWebVoipVideoWebCodecsRenderer$p_2++,
@@ -247,13 +287,13 @@ __d(
         }),
         (n.checkAvailability = async function () {
           return (
-            n.$WAWebVoipVideoWebCodecsRenderer$p_19 == null &&
-              (n.$WAWebVoipVideoWebCodecsRenderer$p_19 =
-                n.$WAWebVoipVideoWebCodecsRenderer$p_20()),
-            n.$WAWebVoipVideoWebCodecsRenderer$p_19
+            n.$WAWebVoipVideoWebCodecsRenderer$p_20 == null &&
+              (n.$WAWebVoipVideoWebCodecsRenderer$p_20 =
+                n.$WAWebVoipVideoWebCodecsRenderer$p_21()),
+            n.$WAWebVoipVideoWebCodecsRenderer$p_20
           );
         }),
-        (n.$WAWebVoipVideoWebCodecsRenderer$p_20 = async function () {
+        (n.$WAWebVoipVideoWebCodecsRenderer$p_21 = async function () {
           var e = window.performance.now();
           if (
             typeof window == "undefined" ||
@@ -290,7 +330,7 @@ __d(
             );
           var a = !1;
           try {
-            a = await n.$WAWebVoipVideoWebCodecsRenderer$p_21();
+            a = await n.$WAWebVoipVideoWebCodecsRenderer$p_22();
           } catch (e) {}
           var i = Math.round(window.performance.now() - e);
           return a
@@ -308,7 +348,7 @@ __d(
               ),
               !1);
         }),
-        (n.$WAWebVoipVideoWebCodecsRenderer$p_21 = async function () {
+        (n.$WAWebVoipVideoWebCodecsRenderer$p_22 = async function () {
           var e = 2e3,
             t = null,
             n = null,
@@ -412,13 +452,13 @@ __d(
         }),
         (n.checkAv1DecodeAvailability = function () {
           return (
-            n.$WAWebVoipVideoWebCodecsRenderer$p_22 == null &&
-              (n.$WAWebVoipVideoWebCodecsRenderer$p_22 =
-                n.$WAWebVoipVideoWebCodecsRenderer$p_23()),
-            n.$WAWebVoipVideoWebCodecsRenderer$p_22
+            n.$WAWebVoipVideoWebCodecsRenderer$p_23 == null &&
+              (n.$WAWebVoipVideoWebCodecsRenderer$p_23 =
+                n.$WAWebVoipVideoWebCodecsRenderer$p_24()),
+            n.$WAWebVoipVideoWebCodecsRenderer$p_23
           );
         }),
-        (n.$WAWebVoipVideoWebCodecsRenderer$p_23 = async function () {
+        (n.$WAWebVoipVideoWebCodecsRenderer$p_24 = async function () {
           if (
             typeof window == "undefined" ||
             typeof window.VideoDecoder != "function" ||
@@ -474,68 +514,73 @@ __d(
           }
         }),
         (a.renderFrame = function (n) {
-          var e = n.format,
-            a = n.frameBuffer,
-            i = n.height,
-            l = n.isKeyFrame,
-            s = n.mirror,
-            u = n.orientation,
-            c = n.timestamp,
-            d = n.width;
-          if (P(e) != null) {
+          var e,
+            a = n.format,
+            i = n.frameBuffer,
+            l = n.height,
+            s = n.isKeyFrame,
+            u = n.mirror,
+            c = n.orientation,
+            d = n.timestamp,
+            m = n.width;
+          if (P(a) != null) {
             if (
-              (this.$WAWebVoipVideoWebCodecsRenderer$p_15(e, l),
+              (this.$WAWebVoipVideoWebCodecsRenderer$p_16(a, s),
               !this.$WAWebVoipVideoWebCodecsRenderer$p_3)
             )
-              throw this.$WAWebVoipVideoWebCodecsRenderer$p_5 === 0
-                ? new S(
-                    String(
-                      r("err")(E + "Decoder not available, awaiting reset"),
-                    ),
-                  )
-                : this.$WAWebVoipVideoWebCodecsRenderer$p_5 > k
-                  ? r("err")(
-                      "" + E + M(e) + " Decoder closed due to fatal error",
-                    )
-                  : Date.now() - this.$WAWebVoipVideoWebCodecsRenderer$p_12 < I
-                    ? new S(String(r("err")(E + "Decoder recovery cooldown")))
-                    : (o("WAWebVoipVideoRendererLogging").LOG(
-                        C ||
-                          (C = babelHelpers.taggedTemplateLiteralLoose([
-                            "",
-                            "Recreating ",
-                            " decoder after fatal error (attempt ",
-                            "/",
-                            ")",
-                          ])),
-                        E,
-                        M(e),
-                        this.$WAWebVoipVideoWebCodecsRenderer$p_5,
-                        k,
+              throw (
+                this.$WAWebVoipVideoWebCodecsRenderer$p_25(),
+                this.$WAWebVoipVideoWebCodecsRenderer$p_5 === 0
+                  ? new S(
+                      String(
+                        r("err")(E + "Decoder not available, awaiting reset"),
                       ),
-                      this.$WAWebVoipVideoWebCodecsRenderer$p_16(),
-                      new S(
-                        String(
-                          r("err")(
-                            E + "Decoder recovered, requesting key frame",
-                          ),
+                    )
+                  : this.$WAWebVoipVideoWebCodecsRenderer$p_5 > k
+                    ? r("err")(
+                        "" + E + M(a) + " Decoder closed due to fatal error",
+                      )
+                    : Date.now() - this.$WAWebVoipVideoWebCodecsRenderer$p_13 <
+                        I
+                      ? new S(String(r("err")(E + "Decoder recovery cooldown")))
+                      : (o("WAWebVoipVideoRendererLogging").LOG(
+                          C ||
+                            (C = babelHelpers.taggedTemplateLiteralLoose([
+                              "",
+                              "Recreating ",
+                              " decoder after fatal error (attempt ",
+                              "/",
+                              ")",
+                            ])),
+                          E,
+                          M(a),
+                          this.$WAWebVoipVideoWebCodecsRenderer$p_5,
+                          k,
                         ),
-                      ));
-            var m = (c * 1e3) / 90;
+                        this.$WAWebVoipVideoWebCodecsRenderer$p_17(),
+                        new S(
+                          String(
+                            r("err")(
+                              E + "Decoder recovered, requesting key frame",
+                            ),
+                          ),
+                        ))
+              );
+            var p = (d * 1e3) / 90;
             try {
-              (this.$WAWebVoipVideoWebCodecsRenderer$p_24({
-                frameBuffer: a,
-                isKeyFrame: l,
-                timestampMicros: m,
+              (this.$WAWebVoipVideoWebCodecsRenderer$p_26({
+                frameBuffer: i,
+                isKeyFrame: s,
+                timestampMicros: p,
               }),
-                this.$WAWebVoipVideoWebCodecsRenderer$p_25(m, {
-                  orientation: u,
-                  mirror: s,
+                this.$WAWebVoipVideoWebCodecsRenderer$p_27(p, {
+                  orientation: c,
+                  mirror: u,
                 }),
-                this.$WAWebVoipVideoWebCodecsRenderer$p_17++,
-                this.$WAWebVoipVideoWebCodecsRenderer$p_6++);
-              var p = Date.now();
-              (p - this.$WAWebVoipVideoWebCodecsRenderer$p_18 >= D &&
+                this.$WAWebVoipVideoWebCodecsRenderer$p_18++,
+                this.$WAWebVoipVideoWebCodecsRenderer$p_7++);
+              var _ = Date.now();
+              (_ - this.$WAWebVoipVideoWebCodecsRenderer$p_19 >= D &&
                 (o("WAWebVoipVideoRendererLogging").LOG(
                   b ||
                     (b = babelHelpers.taggedTemplateLiteralLoose([
@@ -548,14 +593,14 @@ __d(
                       "",
                     ])),
                   E,
-                  this.$WAWebVoipVideoWebCodecsRenderer$p_17,
-                  this.$WAWebVoipVideoWebCodecsRenderer$p_7,
+                  this.$WAWebVoipVideoWebCodecsRenderer$p_18,
                   this.$WAWebVoipVideoWebCodecsRenderer$p_8,
                   this.$WAWebVoipVideoWebCodecsRenderer$p_9,
-                  this.$WAWebVoipVideoWebCodecsRenderer$p_6,
+                  this.$WAWebVoipVideoWebCodecsRenderer$p_10,
+                  this.$WAWebVoipVideoWebCodecsRenderer$p_7,
                 ),
-                (this.$WAWebVoipVideoWebCodecsRenderer$p_18 = p)),
-                this.$WAWebVoipVideoWebCodecsRenderer$p_26());
+                (this.$WAWebVoipVideoWebCodecsRenderer$p_19 = _)),
+                this.$WAWebVoipVideoWebCodecsRenderer$p_28());
             } catch (e) {
               throw e instanceof Error && e.name === "DataError"
                 ? new S(String(e))
@@ -563,26 +608,28 @@ __d(
             }
             return;
           }
-          t.prototype.renderFrame.call(this, {
-            format: e,
-            frameBuffer: a,
-            height: i,
-            isKeyFrame: l,
-            mirror: s,
-            orientation: u,
-            timestamp: c,
-            width: d,
-          });
+          ((e = this.$WAWebVoipVideoWebCodecsRenderer$p_6) == null ||
+            e.onSoftwareFrame(),
+            t.prototype.renderFrame.call(this, {
+              format: a,
+              frameBuffer: i,
+              height: l,
+              isKeyFrame: s,
+              mirror: u,
+              orientation: c,
+              timestamp: d,
+              width: m,
+            }));
         }),
-        (a.$WAWebVoipVideoWebCodecsRenderer$p_25 = function (t, n) {
-          var e = this.$WAWebVoipVideoWebCodecsRenderer$p_11.get(t);
+        (a.$WAWebVoipVideoWebCodecsRenderer$p_27 = function (t, n) {
+          var e = this.$WAWebVoipVideoWebCodecsRenderer$p_12.get(t);
           (e ||
-            ((e = []), this.$WAWebVoipVideoWebCodecsRenderer$p_11.set(t, e)),
+            ((e = []), this.$WAWebVoipVideoWebCodecsRenderer$p_12.set(t, e)),
             e.push(n));
         }),
-        (a.$WAWebVoipVideoWebCodecsRenderer$p_10 = function (t) {
+        (a.$WAWebVoipVideoWebCodecsRenderer$p_11 = function (t) {
           var e,
-            n = this.$WAWebVoipVideoWebCodecsRenderer$p_11.get(t),
+            n = this.$WAWebVoipVideoWebCodecsRenderer$p_12.get(t),
             r = {
               orientation: o("WAWebVoipMediaEnums").Orientation.Normal,
               mirror: !1,
@@ -591,11 +638,11 @@ __d(
           var a = (e = n.shift()) != null ? e : r;
           return (
             n.length === 0 &&
-              this.$WAWebVoipVideoWebCodecsRenderer$p_11.delete(t),
+              this.$WAWebVoipVideoWebCodecsRenderer$p_12.delete(t),
             a
           );
         }),
-        (a.$WAWebVoipVideoWebCodecsRenderer$p_24 = function (t) {
+        (a.$WAWebVoipVideoWebCodecsRenderer$p_26 = function (t) {
           var e,
             n = t.frameBuffer,
             r = t.isKeyFrame,
@@ -610,8 +657,9 @@ __d(
           (e = this.$WAWebVoipVideoWebCodecsRenderer$p_3) == null ||
             e.decode(i);
         }),
-        (a.$WAWebVoipVideoWebCodecsRenderer$p_26 = function () {
-          if (this.$WAWebVoipVideoWebCodecsRenderer$p_6 >= T)
+        (a.$WAWebVoipVideoWebCodecsRenderer$p_28 = function () {
+          if (this.$WAWebVoipVideoWebCodecsRenderer$p_7 >= T) {
+            var e;
             throw (
               o("WAWebVoipVideoRendererLogging").ERROR(
                 v ||
@@ -621,11 +669,33 @@ __d(
                     " frames, resetting decoder",
                   ])),
                 E,
-                this.$WAWebVoipVideoWebCodecsRenderer$p_6,
+                this.$WAWebVoipVideoWebCodecsRenderer$p_7,
               ),
-              this.$WAWebVoipVideoWebCodecsRenderer$p_16(),
+              ((e = this.$WAWebVoipVideoWebCodecsRenderer$p_6) == null
+                ? void 0
+                : e.handleFailure("stall")) === !0
+                ? this.$WAWebVoipVideoWebCodecsRenderer$p_29()
+                : this.$WAWebVoipVideoWebCodecsRenderer$p_17(),
               new S(String(r("err")(E + "Decoder output stalled")))
             );
+          }
+        }),
+        (a.$WAWebVoipVideoWebCodecsRenderer$p_25 = function () {
+          var e,
+            t =
+              (e = this.$WAWebVoipVideoWebCodecsRenderer$p_6) == null
+                ? void 0
+                : e.takeDecoderAction();
+          if (t != null) throw new S(String(r("err")(E + t)));
+        }),
+        (a.$WAWebVoipVideoWebCodecsRenderer$p_29 = function () {
+          var e;
+          ((this.$WAWebVoipVideoWebCodecsRenderer$p_7 = 0),
+            this.$WAWebVoipVideoWebCodecsRenderer$p_12.clear(),
+            this.$WAWebVoipVideoWebCodecsRenderer$p_2++,
+            (e = this.$WAWebVoipVideoWebCodecsRenderer$p_3) == null ||
+              e.close(),
+            (this.$WAWebVoipVideoWebCodecsRenderer$p_3 = null));
         }),
         n
       );

@@ -21,47 +21,48 @@ __d(
       h = "background_color",
       y = "last_call_rating_time",
       C = "sctp_prewarm_slow",
-      b = -1;
-    function v() {
+      b = "webcodecs_capability",
+      v = -1;
+    function S() {
       var e = r("WAWebUserPrefsStore").get(s);
       return typeof e == "number" ? e : 0;
     }
-    function S() {
+    function R() {
       var e = o("WATimeUtils").unixTime();
       r("WAWebUserPrefsStore").set(s, e);
     }
-    function R() {
+    function L() {
       var e = r("WAWebUserPrefsStore").get(u);
       return typeof e == "string" ? e : null;
     }
-    function L(e) {
+    function E(e) {
       r("WAWebUserPrefsStore").set(u, e);
     }
-    function E() {
+    function k() {
       var e = r("WAWebUserPrefsStore").get(c);
       return typeof e == "string" ? e : null;
     }
-    function k(e) {
+    function I(e) {
       r("WAWebUserPrefsStore").set(c, e);
     }
-    function I() {
+    function T() {
       var e = r("WAWebUserPrefsStore").get(d);
       return typeof e == "string" ? e : null;
     }
-    function T(e) {
+    function D(e) {
       r("WAWebUserPrefsStore").set(d, e);
     }
-    function D() {
+    function x() {
       return r("WAWebUserPrefsStore").get(m) === !0;
     }
-    function x(e) {
+    function $(e) {
       r("WAWebUserPrefsStore").set(m, e);
     }
-    function $() {
-      var e = P();
+    function P() {
+      var e = N();
       return typeof e == "number" ? e : null;
     }
-    function P() {
+    function N() {
       if (r("WAWebLocalStorage") != null)
         try {
           return r("WAWebUserPrefsStore").getPSIgnoringCache(p);
@@ -77,62 +78,62 @@ __d(
         }
       return r("WAWebUserPrefsStore").get(p);
     }
-    function N(e) {
+    function M(e) {
       r("WAWebUserPrefsStore").set(p, e);
     }
-    function M() {
+    function w() {
       var e = r("WAWebUserPrefsStore").get(_);
       return typeof e == "string" ? e : null;
     }
-    function w() {
+    function A() {
       var e = r("WAWebUserPrefsStore").get(f);
       return typeof e == "number" ? e : null;
     }
-    function A(e) {
+    function F(e) {
       r("WAWebUserPrefsStore").set(f, e);
     }
-    function F() {
+    function O() {
       var e = r("WAWebUserPrefsStore").get(g);
       return typeof e == "string" && e !== "" ? e : null;
     }
-    function O(e) {
+    function B(e) {
       r("WAWebUserPrefsStore").set(g, e);
     }
-    function B() {
+    function W() {
       var e = r("WAWebUserPrefsStore").get(h);
       return typeof e == "string" ? e : null;
     }
-    function W(e) {
+    function q(e) {
       r("WAWebUserPrefsStore").set(h, e);
     }
-    var q = null;
-    function U() {
-      return q;
+    var U = null;
+    function V() {
+      return U;
     }
-    function V(e) {
-      q = e;
+    function H(e) {
+      U = e;
     }
-    function H() {
-      q = null;
+    function G() {
+      U = null;
     }
-    var G = null;
-    function z() {
-      return G;
+    var z = null;
+    function j() {
+      return z;
     }
-    function j(e) {
-      G = e;
-    }
-    function K() {
-      G = null;
+    function K(e) {
+      z = e;
     }
     function Q() {
+      z = null;
+    }
+    function X() {
       var e = r("WAWebUserPrefsStore").get(y);
       return typeof e == "number" ? e : null;
     }
-    function X(e) {
+    function Y(e) {
       r("WAWebUserPrefsStore").set(y, e);
     }
-    function Y() {
+    function J() {
       var e = r("WAWebUserPrefsStore").get(C);
       return e == null ||
         typeof e != "object" ||
@@ -141,40 +142,70 @@ __d(
         ? null
         : { ms: e.ms, at: e.at };
     }
-    function J(e) {
+    function Z(e) {
       var t = { ms: Math.round(e), at: o("WATimeUtils").unixTime() };
       r("WAWebUserPrefsStore").set(C, t);
     }
-    ((l.SCTP_PREWARM_FAILED_MS = b),
-      (l.getCallsTabLastSeenTimestamp = v),
-      (l.setCallsTabLastSeenTimestamp = S),
-      (l.getSelectedAudioInputDevice = R),
-      (l.setSelectedAudioInputDevice = L),
-      (l.getSelectedAudioOutputDevice = E),
-      (l.setSelectedAudioOutputDevice = k),
-      (l.getSelectedVideoInputDevice = I),
-      (l.setSelectedVideoInputDevice = T),
-      (l.getVideoEffectsEnabled = D),
-      (l.setVideoEffectsEnabled = x),
-      (l.getVideoEffectsOnMsSinceKeptChoice = $),
-      (l.setVideoEffectsOnMsSinceKeptChoice = N),
-      (l.getBackgroundBlurLevelPreference = M),
-      (l.getBackgroundBlurStrengthPreference = w),
-      (l.setBackgroundBlurStrengthPreference = A),
-      (l.getBackgroundImagePreference = F),
-      (l.setBackgroundImagePreference = O),
-      (l.getBackgroundColorPreference = B),
-      (l.setBackgroundColorPreference = W),
-      (l.getLandingPageVideoDeviceId = U),
-      (l.setLandingPageVideoDeviceId = V),
-      (l.clearLandingPageVideoDeviceId = H),
-      (l.getLandingPageColorIndex = z),
-      (l.saveLandingPageColorIndex = j),
-      (l.clearLandingPageColorIndex = K),
-      (l.getLastCallRatingTime = Q),
-      (l.setLastCallRatingTime = X),
-      (l.getSctpPrewarmSlowRecord = Y),
-      (l.markSctpPrewarmSlow = J));
+    function ee() {
+      var e = r("WAWebUserPrefsStore").get(b);
+      return e == null ||
+        typeof e != "object" ||
+        typeof e.v != "number" ||
+        typeof e.probe != "number" ||
+        typeof e.ua != "string"
+        ? null
+        : {
+            v: e.v,
+            probe: e.probe,
+            ua: e.ua,
+            dec: ne(e.dec),
+            enc_cam: ne(e.enc_cam),
+            enc_ss: ne(e.enc_ss),
+          };
+    }
+    function te(e) {
+      r("WAWebUserPrefsStore").set(b, e);
+    }
+    function ne(e) {
+      return e == null ||
+        typeof e != "object" ||
+        typeof e.ok != "boolean" ||
+        typeof e.at != "number"
+        ? null
+        : { ok: e.ok, at: e.at };
+    }
+    ((l.SCTP_PREWARM_FAILED_MS = v),
+      (l.getCallsTabLastSeenTimestamp = S),
+      (l.setCallsTabLastSeenTimestamp = R),
+      (l.getSelectedAudioInputDevice = L),
+      (l.setSelectedAudioInputDevice = E),
+      (l.getSelectedAudioOutputDevice = k),
+      (l.setSelectedAudioOutputDevice = I),
+      (l.getSelectedVideoInputDevice = T),
+      (l.setSelectedVideoInputDevice = D),
+      (l.getVideoEffectsEnabled = x),
+      (l.setVideoEffectsEnabled = $),
+      (l.getVideoEffectsOnMsSinceKeptChoice = P),
+      (l.setVideoEffectsOnMsSinceKeptChoice = M),
+      (l.getBackgroundBlurLevelPreference = w),
+      (l.getBackgroundBlurStrengthPreference = A),
+      (l.setBackgroundBlurStrengthPreference = F),
+      (l.getBackgroundImagePreference = O),
+      (l.setBackgroundImagePreference = B),
+      (l.getBackgroundColorPreference = W),
+      (l.setBackgroundColorPreference = q),
+      (l.getLandingPageVideoDeviceId = V),
+      (l.setLandingPageVideoDeviceId = H),
+      (l.clearLandingPageVideoDeviceId = G),
+      (l.getLandingPageColorIndex = j),
+      (l.saveLandingPageColorIndex = K),
+      (l.clearLandingPageColorIndex = Q),
+      (l.getLastCallRatingTime = X),
+      (l.setLastCallRatingTime = Y),
+      (l.getSctpPrewarmSlowRecord = J),
+      (l.markSctpPrewarmSlow = Z),
+      (l.getWebCodecsCapabilityRecord = ee),
+      (l.setWebCodecsCapabilityRecord = te));
   },
   98,
 );

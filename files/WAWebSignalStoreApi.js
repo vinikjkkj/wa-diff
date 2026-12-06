@@ -192,20 +192,34 @@ __d(
             var e = o("WAWebSchemaIdentity").getTable();
             return e.bulkCreateOrReplace(t);
           }),
-          (n.saveBaseKey = function (t, n, r) {
+          (n.saveBaseKey = async function (t, n, r, a) {
             var e = o("WAWebSchemaBasekey").getTable();
+            if (a === !0) {
+              var i = await e.equals(["address", "originalMsgId"], [t, n]);
+              if (i.length > 0)
+                return e.createOrReplace({
+                  id: i[i.length - 1].id,
+                  address: t,
+                  originalMsgId: n,
+                  baseKey: r,
+                });
+            }
             return e.createOrReplace({
               address: t,
               originalMsgId: n,
               baseKey: r,
             });
           }),
-          (n.loadBaseKey = function (t, n) {
+          (n.loadBaseKey = function (t, n, r) {
             var e = o("WAWebSchemaBasekey").getTable();
             return e
               .equals(["address", "originalMsgId"], [t, n])
               .then(function (e) {
-                return e && e.length !== 0 ? e[0].baseKey : null;
+                return e && e.length !== 0
+                  ? r === !0
+                    ? e[e.length - 1].baseKey
+                    : e[0].baseKey
+                  : null;
               });
           }),
           (n.bulkPutSenderKey = function (t) {
