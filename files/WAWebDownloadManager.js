@@ -104,8 +104,9 @@ __d(
                       a.addPoint("download_and_decrypt_end", {
                         int: { byteLength: e.byteLength },
                       }),
-                      W({ downloadOrigin: r, partialVideoOpts: i })
-                        ? A({
+                      i != null || !W({ downloadOrigin: r })
+                        ? e
+                        : A({
                             input: e,
                             type: t.type,
                             rawMimeType: l,
@@ -113,7 +114,6 @@ __d(
                             failClosed: !1,
                             onSuspiciousContent: t.onSuspiciousContent,
                           })
-                        : e
                     );
                   })
                 );
@@ -138,29 +138,51 @@ __d(
         )),
         (this.downloadAndMaybeDecrypt = async function (t) {
           var n,
-            r = t.downloadOrigin,
-            o = t.downloadQpl,
-            a = t.partialVideoOpts,
-            i = t.type,
-            l = (n = t.mimetype) != null ? n : "application/octet-stream";
-          return (
-            o.addAnnotations({
-              bool: { ksClassifyEnabled: !0, isPartialVideo: a != null },
-              string: {
-                mediaType: i,
-                rawMimeType: l,
-                downloadOrigin: r == null ? "unknown" : r.toString(),
-              },
-              int: {
-                activeDownloadCount:
-                  e.preloader.getRunningTasksCount() +
-                  e.loadSequence.getRunningTasksCount(),
-              },
-            }),
-            W({ downloadOrigin: r, partialVideoOpts: a }) &&
-              B(i, l, t.isMimetypeAllowed),
-            e.$1(t)
-          );
+            a = t.downloadOrigin,
+            i = t.downloadQpl,
+            l = t.partialVideoOpts,
+            s = t.type,
+            u = (n = t.mimetype) != null ? n : "application/octet-stream";
+          i.addAnnotations({
+            bool: { ksClassifyEnabled: !0, isPartialVideo: l != null },
+            string: {
+              mediaType: s,
+              rawMimeType: u,
+              downloadOrigin: a == null ? "unknown" : a.toString(),
+            },
+            int: {
+              activeDownloadCount:
+                e.preloader.getRunningTasksCount() +
+                e.loadSequence.getRunningTasksCount(),
+            },
+          });
+          var c = W({ downloadOrigin: a });
+          c && B(s, u, t.isMimetypeAllowed);
+          var d = await e.$1(t);
+          if (c && l != null) {
+            var m = o("WAWebSuspiciousContent").WAWebSuspiciousContent.YES,
+              p = await A({
+                input: d.slice(0),
+                type: s,
+                rawMimeType: u,
+                downloadQpl: i,
+                failClosed: !0,
+                withStreamCheck: !0,
+                onSuspiciousContent: function (t) {
+                  m = t;
+                },
+              });
+            if (m === o("WAWebSuspiciousContent").WAWebSuspiciousContent.YES)
+              throw r("err")("Kaleidoscope did not classify partial video");
+            if (m !== o("WAWebSuspiciousContent").WAWebSuspiciousContent.NO)
+              throw new (o("WAWebMediaFileErrors").InconclusivePartialVideo)(
+                "Kaleidoscope did not clear partial video",
+                s,
+                u,
+              );
+            return p;
+          }
+          return d;
         }),
         (this.rmr = r("WAMemoizeConcurrent")(function (e) {
           return e.mediaObject.filehash || "";
@@ -694,7 +716,7 @@ __d(
         a = e.onSuspiciousContent,
         i = e.type,
         l = e.withStreamCheck;
-      if (!W({ downloadOrigin: t, partialVideoOpts: null })) return r;
+      if (!W({ downloadOrigin: t })) return r;
       var s = o != null ? o : "application/octet-stream";
       return (
         B(i, s),
@@ -710,7 +732,7 @@ __d(
       );
     }
     function w(e) {
-      return W({ downloadOrigin: e, partialVideoOpts: null });
+      return W({ downloadOrigin: e });
     }
     async function A(e) {
       var t = e.downloadQpl,
@@ -904,8 +926,7 @@ __d(
         );
     }
     function W(e) {
-      var t = e.downloadOrigin,
-        n = e.partialVideoOpts;
+      var t = e.downloadOrigin;
       switch (t) {
         case o("WAWebWamEnumDownloadOriginType").DOWNLOAD_ORIGIN_TYPE
           .PROFILE_PICTURE:
@@ -918,7 +939,7 @@ __d(
         case o("WAWebWamEnumDownloadOriginType").DOWNLOAD_ORIGIN_TYPE.GDPR:
           return !1;
       }
-      return n == null;
+      return !0;
     }
     var q = new T();
     ((l.screenDecryptedMedia = M),

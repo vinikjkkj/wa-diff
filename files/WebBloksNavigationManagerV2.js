@@ -11,8 +11,14 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = Date.now().toString(36) + Math.random().toString(36).substring(2),
-      s = (function () {
+    function e() {
+      return (
+        o("WebBloksSSRUtils").canUseDOM &&
+        window.wbloks_text_input_adopts_hydrated_value === !0
+      );
+    }
+    var s = Date.now().toString(36) + Math.random().toString(36).substring(2),
+      u = (function () {
         function t(e, t, n, r) {
           var a = this;
           if (
@@ -31,24 +37,27 @@ __d(
             (this.$4 = null),
             (this.$5 = !1),
             (this.$6 = null),
+            (this.$7 = !0),
+            (this.$8 = null),
+            (this.$9 = null),
             (this.currentScreenPointer = {
               stackIndex: -1,
               screenIndex: -1,
               isModal: !1,
               modalIndex: -1,
             }),
-            (this.$7 = function (e) {
+            (this.$10 = function (e) {
               var t = e.state;
-              a.$8(t);
+              a.$11(t);
             }),
-            (this.$14 = function () {
+            (this.$17 = function () {
               document.visibilityState === "hidden"
                 ? a.pendingCloses.length > 0 &&
                   a.pendingCloses.map(function () {
                     var e;
                     return (e = a.pendingCloses.pop()) == null ? void 0 : e();
                   })
-                : document.visibilityState === "visible" && a.$13("visibility");
+                : document.visibilityState === "visible" && a.$16("visibility");
             }),
             (this.objectSet = e),
             (this.disableHistoryStack = o("WebBloksSSRUtils").canUseDOM
@@ -70,45 +79,45 @@ __d(
         }
         var n = t.prototype;
         return (
-          (n.$8 = function (n) {
-            if (!(n == null && r("justknobx")._("7262"))) {
-              var t = o("WebBloksUtils").cast(n);
-              if (t.isWebBloks) {
-                this.navigationDirection = this.$9(
-                  babelHelpers.extends({}, t.screenPointer),
+          (n.$11 = function (t) {
+            if (this.$8 == null && !(t == null && r("justknobx")._("7262"))) {
+              var e = o("WebBloksUtils").cast(t);
+              if (e.isWebBloks) {
+                this.navigationDirection = this.$12(
+                  babelHelpers.extends({}, e.screenPointer),
                 );
-                var a = this.getCurrentModalOrScreen();
+                var n = this.getCurrentModalOrScreen();
                 this.$6 = null;
-                var i =
-                    (a == null ? void 0 : a.options.isSSRStackedScreen) !==
+                var a =
+                    (n == null ? void 0 : n.options.isSSRStackedScreen) !==
                       !0 &&
                     (this.currentScreenPointer.isModal ||
-                      (a == null ? void 0 : a.getIsOverlay()) === !0),
-                  l = this.$4;
-                (this.$10(a) || this.$11(a),
-                  a == null || a.onExit(this.navigationDirection),
-                  a == null || a.dismiss());
-                var s = this.screensCache.get(t.screenId),
-                  u = t.sessionId !== e || s == null;
+                      (n == null ? void 0 : n.getIsOverlay()) === !0),
+                  i = this.$4;
+                (this.$13(n) || this.$14(n),
+                  n == null || n.onExit(this.navigationDirection),
+                  n == null || n.dismiss());
+                var l = this.screensCache.get(e.screenId),
+                  u = e.sessionId !== s || l == null;
                 if (
                   (u && window.location.reload(),
                   o(
                     "WebBloksRenderDiagnostics",
                   ).isWebBloksRenderDiagnosticsInstalled() &&
-                    s != null &&
-                    s.options.isModal !== !0 &&
+                    l != null &&
+                    l.options.isModal !== !0 &&
                     !this.$5 &&
                     o("WebBloksRenderDiagnostics").reportWebBloksNewDocument(
-                      s,
-                      s.appId,
+                      l,
+                      l.appId,
                       "back_forward",
                     ),
                   (this.currentScreenPointer = babelHelpers.extends(
                     {},
-                    t.screenPointer,
+                    e.screenPointer,
                   )),
                   this.notifyChanged(),
-                  this.$10(this.getCurrentScreen()) || this.$12(),
+                  this.$13(this.getCurrentScreen()) || this.$15(),
                   this.pendingCloses.length > 0)
                 ) {
                   var c = this.pendingCloses.pop();
@@ -121,13 +130,13 @@ __d(
                 if (!u) {
                   var m =
                     !this.currentScreenPointer.isModal &&
-                    this.$4 === l &&
-                    this.getCurrentScreen() === l;
-                  this.$13(i && m ? "overlay_dismiss" : "navigation");
+                    this.$4 === i &&
+                    this.getCurrentScreen() === i;
+                  this.$16(a && m ? "overlay_dismiss" : "navigation");
                 }
-                t.pageTitle != null &&
+                e.pageTitle != null &&
                   o("WebBloksSSRUtils").canUseDOM &&
-                  (document.title = t.pageTitle);
+                  (document.title = e.pageTitle);
               }
             }
           }),
@@ -137,17 +146,17 @@ __d(
               (r === void 0 && (r = !1),
               this.objectSet.globalSheetManager.isOpeningGlobalSheet())
             ) {
-              this.$15(t);
+              this.$18(t);
               return;
             }
-            this.$16("open", function () {
-              if ((e.$17(t, n, r), r === !0)) {
+            this.$19("open", function () {
+              if ((e.$20(t, n, r), r === !0)) {
                 var o = e.getCurrentScreen();
                 o != null && o.getIsOverlay() !== !0 && (e.$4 = o);
-              } else e.$13("navigation");
+              } else e.$16("navigation");
             });
           }),
-          (n.$15 = function (t) {
+          (n.$18 = function (t) {
             var e = this,
               n = function () {
                 e.objectSet.globalSheetManager.getSheet() == null &&
@@ -160,9 +169,9 @@ __d(
               };
             } else n();
           }),
-          (n.$17 = function (t, n, a) {
+          (n.$20 = function (t, n, a) {
             var e = this;
-            (a === void 0 && (a = !1), this.$1 && this.$11(this.$3));
+            (a === void 0 && (a = !1), this.$1 && this.$14(this.$3));
             var i = this.getCurrentModalOrScreen();
             if (
               (i == null || i.onExit("forward"),
@@ -173,15 +182,15 @@ __d(
               var l = this.currentScreenPointer,
                 s = l.modalIndex,
                 u = l.stackIndex,
-                c = this.$18(t, u);
+                c = this.$21(t, u);
               (this.modals.splice(s + 1),
                 this.modals.push(c),
-                this.$19({ isModal: !0, modalIndex: this.modals.length - 1 }),
+                this.$22({ isModal: !0, modalIndex: this.modals.length - 1 }),
                 t.options.deferHistoryEntry === !0 &&
                 !this.disableHistoryStack &&
                 a !== !0
                   ? (this.$6 = t)
-                  : this.$20(t, a),
+                  : this.$23(t, a),
                 this.notifyChanged());
               return;
             }
@@ -193,8 +202,8 @@ __d(
             if (d > 0) {
               (i == null || i.clearDismissCallback(),
                 (this.$5 = !0),
-                this.$16("close", function () {
-                  e.$21("close");
+                this.$19("close", function () {
+                  e.$24("close");
                 }),
                 this.open(t, n, a));
               return;
@@ -216,27 +225,27 @@ __d(
                     )),
               n === !0)
             ) {
-              var m = this.$22();
+              var m = this.$25();
               if (m != null) {
                 var p = this.getCurrentScreen();
                 (p != null &&
                   r("justknobx")._("7554") &&
                   t.inheritContainerForPush(p),
-                  this.$23(t, m));
-              } else this.$24(t);
-            } else this.$24(t);
-            (this.$20(t, a), this.notifyChanged(), this.$10(t) || this.$25());
+                  this.$26(t, m));
+              } else this.$27(t);
+            } else this.$27(t);
+            (this.$23(t, a), this.notifyChanged(), this.$13(t) || this.$28());
           }),
           (n.close = function (t, n, r) {
             var e = this;
             ((this.$5 = !1),
-              this.$16("close", function () {
-                e.$21(t, n, r);
+              this.$19("close", function () {
+                e.$24(t, n, r);
               }));
           }),
-          (n.$21 = function (t, n, r) {
+          (n.$24 = function (t, n, r) {
             var e = this.currentScreenPointer.isModal,
-              a = this.$22();
+              a = this.$25();
             if (a == null)
               throw new (o("WebBloksErrors").WebBloksError)(
                 "Tried closing a screen when there are no modals or stacks",
@@ -244,35 +253,35 @@ __d(
             this.navigationDirection = "back";
             var i = e && this.$6 != null && this.$6 === this.getCurrentModal();
             if (i && (t === "close" || t === "pop")) {
-              this.$26();
+              this.$29();
               return;
             }
             var l = 0;
             switch (t) {
               case "close":
                 if (e)
-                  (this.$27("modal"), (l = this.getModalCount()), this.$28());
+                  (this.$30("modal"), (l = this.getModalCount()), this.$31());
                 else {
-                  this.$27("screen");
+                  this.$30("screen");
                   var s = this.currentScreenPointer.screenIndex;
-                  ((l = s + 1), this.$29());
+                  ((l = s + 1), this.$32());
                 }
                 break;
               case "pop": {
                 (e
-                  ? (this.$27("modal"),
-                    this.$19({
+                  ? (this.$30("modal"),
+                    this.$22({
                       modalIndex: this.currentScreenPointer.modalIndex - 1,
                     }))
-                  : (this.$27("screen"),
-                    this.$19({
+                  : (this.$30("screen"),
+                    this.$22({
                       screenIndex: this.currentScreenPointer.screenIndex - 1,
                     })),
                   (l = 1));
                 break;
               }
               case "pop_to_screen": {
-                this.$27("screen");
+                this.$30("screen");
                 for (
                   var u = this.currentScreenPointer.screenIndex, c = !1;
                   !c && u >= 0;
@@ -285,28 +294,28 @@ __d(
                   throw new (o("WebBloksErrors").WebBloksError)(
                     "Tried popping to a screenId that does not exist in the current stack",
                   );
-                this.$19({ screenIndex: u });
+                this.$22({ screenIndex: u });
                 break;
               }
               case "close_all": {
                 (e
-                  ? (this.$27("modal"),
+                  ? (this.$30("modal"),
                     (l = this.getModalCount() + this.getScreenCount()))
-                  : (this.$27("screen"), (l = this.getScreenCount())),
-                  this.$30());
+                  : (this.$30("screen"), (l = this.getScreenCount())),
+                  this.$33());
                 break;
               }
             }
             (!e &&
               (t === "pop" || t === "pop_to_screen") &&
               this.currentScreenPointer.screenIndex === -1 &&
-              this.$29(),
+              this.$32(),
               e &&
                 t === "pop" &&
                 this.currentScreenPointer.modalIndex === -1 &&
-                this.$28(),
+                this.$31(),
               i && ((this.$6 = null), (l -= 1)),
-              this.$31(l));
+              this.$34(l));
           }),
           (n.tryPopToMatchingScreen = function (t) {
             if (!this.disableHistoryStack) return !1;
@@ -327,20 +336,20 @@ __d(
                   return (
                     (e.isModal || n !== e.stackIndex || a !== e.screenIndex) &&
                       ((this.navigationDirection = "back"),
-                      this.$27(e.isModal ? "modal" : "screen"),
-                      this.$19({
+                      this.$30(e.isModal ? "modal" : "screen"),
+                      this.$22({
                         isModal: !1,
                         modalIndex: -1,
                         screenIndex: a,
                         stackIndex: n,
                       }),
-                      this.$31(0)),
+                      this.$34(0)),
                     !0
                   );
               }
             return !1;
           }),
-          (n.$31 = function (t) {
+          (n.$34 = function (t) {
             if (
               o(
                 "WebBloksRenderDiagnostics",
@@ -355,9 +364,9 @@ __d(
                   "close",
                 );
             }
-            (this.$32(t), this.notifyChanged());
+            (this.$35(t), this.notifyChanged());
           }),
-          (n.$26 = function () {
+          (n.$29 = function () {
             var e = this.getCurrentModal();
             if (
               ((this.$6 = null),
@@ -411,13 +420,13 @@ __d(
             this.screenChangeListener.emit(this.getVisibleScreens());
           }),
           (n.destroy = function () {
-            (this.$33(),
+            (this.$36(),
               (this.$3 = null),
               (this.$4 = null),
               (this.$6 = null),
-              window.removeEventListener("popstate", this.$7),
-              window.removeEventListener("visibilitychange", this.$14),
-              this.$30(),
+              window.removeEventListener("popstate", this.$10),
+              window.removeEventListener("visibilitychange", this.$17),
+              this.$33(),
               this.enableCometRouter ||
                 (this.screensCache.forEach(function (e) {
                   return e.destroy();
@@ -462,12 +471,14 @@ __d(
           }),
           (n.replaceState = function (t) {
             if (!this.disableHistoryStack) {
+              this.$37();
               var e = history.state;
               e.uri !== t && window.history.replaceState(e, "", t);
             }
           }),
           (n.replaceStateAndSyncUri = function (t) {
             if (!this.disableHistoryStack) {
+              this.$37();
               var e = history.state;
               (e == null ? void 0 : e.uri) !== t &&
                 (window.history.replaceState(
@@ -475,11 +486,12 @@ __d(
                   "",
                   t,
                 ),
-                this.$13("url_swap"));
+                this.$16("url_swap"));
             }
           }),
           (n.replacePageTitle = function (t) {
             if (!this.disableHistoryStack) {
+              this.$37();
               var e = history.state;
               e.pageTitle !== t &&
                 o("WebBloksSSRUtils").canUseDOM &&
@@ -489,14 +501,14 @@ __d(
           (n.attachNavigationListeners = function () {
             this.disableHistoryStack ||
               this.enableCometRouter ||
-              (window.addEventListener("popstate", this.$7),
-              window.addEventListener("visibilitychange", this.$14));
+              (window.addEventListener("popstate", this.$10),
+              window.addEventListener("visibilitychange", this.$17));
           }),
           (n.attachAndTriggerPopStateHandler = function () {
             this.disableHistoryStack ||
-              (window.addEventListener("popstate", this.$7),
-              window.addEventListener("visibilitychange", this.$14),
-              this.$8(window.history.state));
+              (window.addEventListener("popstate", this.$10),
+              window.addEventListener("visibilitychange", this.$17),
+              this.$11(window.history.state));
           }),
           (n.isAwaitingHistoryEntry = function (t) {
             return this.$6 != null && this.$6 === t;
@@ -505,7 +517,7 @@ __d(
             var e = this.$6;
             return e == null || e !== this.getCurrentModal()
               ? !1
-              : ((this.$6 = null), this.$20(e, !1), !0);
+              : ((this.$6 = null), this.$23(e, !1), !0);
           }),
           (n.push = function (t, n) {
             this.open(t, !0, n);
@@ -561,12 +573,12 @@ __d(
           (n.getNavigationDirection = function () {
             return this.navigationDirection;
           }),
-          (n.$22 = function () {
+          (n.$25 = function () {
             if (this.currentScreenPointer.isModal === !0) return this.modals;
             var e = this.currentScreenPointer.stackIndex;
             return e != null ? this.screenStacks[e] : null;
           }),
-          (n.$13 = function (t) {
+          (n.$16 = function (t) {
             var e = this.objectSet.environment,
               n = t === "navigation";
             if (!n) {
@@ -599,42 +611,42 @@ __d(
               }
             }
           }),
-          (n.$23 = function (t, n) {
+          (n.$26 = function (t, n) {
             var e = this.currentScreenPointer,
               r = e.screenIndex,
               o = e.stackIndex,
               a = n.splice(r + 1);
-            this.$34(a);
+            this.$38(a);
             var i = this.screenStacks.splice(o + 1);
-            for (var l of i) this.$34(l);
+            for (var l of i) this.$38(l);
             var s = this.modals.splice(0);
-            (this.$34(s),
-              n.push(this.$18(t, o)),
-              this.$19({ screenIndex: r + 1 }));
+            (this.$38(s),
+              n.push(this.$21(t, o)),
+              this.$22({ screenIndex: r + 1 }));
           }),
-          (n.$24 = function (t) {
+          (n.$27 = function (t) {
             var e = this.currentScreenPointer,
               n = e.screenIndex,
               r = e.stackIndex,
               o = this.screenStacks[r];
             if (o != null) {
               var a = o.splice(n + 1);
-              this.$34(a);
+              this.$38(a);
             }
             var i = this.screenStacks.splice(r + 1);
-            for (var l of i) this.$34(l);
+            for (var l of i) this.$38(l);
             var s = this.modals.splice(0);
-            (this.$34(s),
-              this.screenStacks.push([this.$18(t, r + 1)]),
-              this.$19({ stackIndex: r + 1, screenIndex: 0, isModal: !1 }));
+            (this.$38(s),
+              this.screenStacks.push([this.$21(t, r + 1)]),
+              this.$22({ stackIndex: r + 1, screenIndex: 0, isModal: !1 }));
           }),
-          (n.$34 = function (t) {
+          (n.$38 = function (t) {
             for (var e of t) {
               var n = this.screensCache.get(e);
               (n != null && n.destroy(), this.screensCache.delete(e));
             }
           }),
-          (n.$27 = function (t) {
+          (n.$30 = function (t) {
             if (this.disableHistoryStack) {
               var e;
               if (
@@ -649,7 +661,7 @@ __d(
               (e.onExit("back"), e.dismiss());
             }
           }),
-          (n.$9 = function (t) {
+          (n.$12 = function (t) {
             var e = this.currentScreenPointer,
               n = babelHelpers.extends({}, e, t);
             return e.isModal && !n.isModal
@@ -668,8 +680,8 @@ __d(
                       ? "forward"
                       : "back";
           }),
-          (n.$19 = function (t) {
-            var e = this.$9(t);
+          (n.$22 = function (t) {
+            var e = this.$12(t);
             (e === "back" && !this.disableHistoryStack) ||
               (this.currentScreenPointer = babelHelpers.extends(
                 {},
@@ -677,116 +689,132 @@ __d(
                 t,
               ));
           }),
-          (n.$28 = function () {
-            this.$19({ isModal: !1, modalIndex: -1 });
+          (n.$31 = function () {
+            this.$22({ isModal: !1, modalIndex: -1 });
           }),
-          (n.$29 = function () {
+          (n.$32 = function () {
             var e = this.currentScreenPointer.stackIndex;
             e === 0
-              ? this.$19({
+              ? this.$22({
                   stackIndex: -1,
                   screenIndex: -1,
                   isModal: !1,
                   modalIndex: -1,
                 })
-              : this.$19({
+              : this.$22({
                   stackIndex: e - 1,
                   screenIndex: this.screenStacks[e - 1].length - 1,
                 });
           }),
-          (n.$30 = function () {
-            this.$19({
+          (n.$33 = function () {
+            this.$22({
               stackIndex: -1,
               screenIndex: -1,
               isModal: !1,
               modalIndex: -1,
             });
           }),
-          (n.$10 = function (t) {
+          (n.$13 = function (t) {
             var e;
             return !this.$1 || t == null
               ? !0
               : ((e = t.options) == null ? void 0 : e.isModal) === !0 ||
                   t.getIsOverlay() === !0;
           }),
-          (n.$11 = function (t) {
+          (n.$14 = function (t) {
             !o("WebBloksSSRUtils").canUseDOM ||
               !this.$1 ||
               (t != null && (t.savedScrollY = window.scrollY));
           }),
-          (n.$33 = function () {
+          (n.$36 = function () {
             this.$2 != null &&
               (window.cancelAnimationFrame(this.$2), (this.$2 = null));
           }),
-          (n.$12 = function () {
+          (n.$15 = function () {
             var e = this;
             !this.$1 ||
               !o("WebBloksSSRUtils").canUseDOM ||
-              (this.$33(),
+              (this.$36(),
               (this.$2 = window.requestAnimationFrame(function () {
-                ((e.$2 = null), e.$35());
+                ((e.$2 = null), e.$39());
               })));
           }),
-          (n.$25 = function () {
+          (n.$28 = function () {
             var e = this;
             if (!(!this.$1 || !o("WebBloksSSRUtils").canUseDOM)) {
               var t = this.getCurrentScreen();
               (t != null && (t.savedScrollY = 0),
-                this.$33(),
+                this.$36(),
                 (this.$2 = window.requestAnimationFrame(function () {
-                  ((e.$2 = null), e.$36());
+                  ((e.$2 = null), e.$40());
                 })));
             }
           }),
-          (n.$35 = function () {
+          (n.$39 = function () {
             var e;
             if (
               !(
                 !o("WebBloksSSRUtils").canUseDOM ||
-                this.$10(this.getCurrentScreen())
+                this.$13(this.getCurrentScreen())
               )
             ) {
               var t = this.getCurrentScreen();
-              this.$37(
+              this.$41(
                 (e = t == null ? void 0 : t.savedScrollY) != null ? e : 0,
               );
             }
           }),
-          (n.$36 = function () {
+          (n.$40 = function () {
             var e = this.getCurrentScreen();
-            !o("WebBloksSSRUtils").canUseDOM || this.$10(e) || this.$37(0);
+            !o("WebBloksSSRUtils").canUseDOM || this.$13(e) || this.$41(0);
           }),
-          (n.$37 = function (t) {
+          (n.$41 = function (t) {
             window.scrollTo(0, Math.max(t, 1));
           }),
-          (n.$20 = function (n, r) {
+          (n.$23 = function (n, r) {
             var t;
             if (!this.disableHistoryStack) {
-              var a = n.uri != null ? n.uri : "#",
-                i = null;
-              o("WebBloksSSRUtils").canUseDOM && (i = document.title);
-              var l = {
-                uri: a,
-                pageTitle: i,
-                screenId: this.$18(n, this.currentScreenPointer.stackIndex),
+              this.$37();
+              var a = this.$7;
+              this.$7 = !1;
+              var i = n.uri != null ? n.uri : "#",
+                l = null;
+              o("WebBloksSSRUtils").canUseDOM && (l = document.title);
+              var u = {
+                uri: i,
+                pageTitle: l,
+                screenId: this.$21(n, this.currentScreenPointer.stackIndex),
                 appId: n.appId,
                 isWebBloks: !0,
-                sessionId: e,
+                sessionId: s,
                 screenPointer: babelHelpers.extends(
                   {},
                   this.currentScreenPointer,
                 ),
                 key: (t = window.history.state) == null ? void 0 : t.key,
               };
+              if (r && a && e()) {
+                ((this.$8 = u), (this.$9 = window.location.href));
+                return;
+              }
               r
-                ? window.history.replaceState(l, "", a)
-                : window.history.pushState(l, "", a);
+                ? window.history.replaceState(u, "", i)
+                : window.history.pushState(u, "", i);
             }
           }),
-          (n.$32 = function (t) {
+          (n.$35 = function (t) {
             this.disableHistoryStack || window.history.go(-t);
           }),
-          (n.$18 = function (t, n) {
+          (n.$37 = function () {
+            var e = this.$8;
+            if (e != null) {
+              this.$8 = null;
+              var t =
+                window.location.href === this.$9 ? e.uri : window.location.href;
+              window.history.replaceState(e, "", t);
+            }
+          }),
+          (n.$21 = function (t, n) {
             var e = t.options.isModal === !0 ? "modal" : "stack_" + n,
               r = e + ":" + t.screenId;
             return (
@@ -795,7 +823,7 @@ __d(
               r
             );
           }),
-          (n.$16 = function (t, n) {
+          (n.$19 = function (t, n) {
             if (this.disableHistoryStack) {
               n();
               return;
@@ -815,7 +843,7 @@ __d(
           t
         );
       })();
-    l.NavigationManagerV2 = s;
+    l.NavigationManagerV2 = u;
   },
   98,
 );

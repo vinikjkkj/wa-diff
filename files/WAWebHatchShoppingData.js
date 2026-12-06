@@ -6,6 +6,7 @@ __d(
     "WAWebHatchShoppingMoney",
     "WAWebHatchShoppingProductMetadata",
     "WAWebHatchShoppingVariants",
+    "WAWebHatchShoppingVmCdnImage",
     "WAWebHatchUrl",
   ],
   function (t, n, r, o, a, i, l) {
@@ -337,7 +338,11 @@ __d(
       return o("WAWebHatchJsonReaders")
         .readObjects(e, "images")
         .map(function (e) {
-          return h(o("WAWebHatchJsonReaders").readString(e, "url"), t);
+          var n,
+            r = o("WAWebHatchJsonReaders").readString(e, "url");
+          return (n = h(r, t)) != null
+            ? n
+            : o("WAWebHatchShoppingVmCdnImage").shoppingVmCdnImageUrl(r);
         })
         .filter(Boolean);
     }
@@ -404,9 +409,20 @@ __d(
             ).readBool(e, "is_agentic_checkout_creation_enabled"),
           };
         });
-      return e({ products: d }, n.fileMetadata).products.filter(function (e) {
-        return o("WAWebHatchShoppingVariants").isShoppingId(e.productId);
-      });
+      return e({ products: d }, n.fileMetadata)
+        .products.filter(function (e) {
+          return o("WAWebHatchShoppingVariants").isShoppingId(e.productId);
+        })
+        .map(function (e) {
+          var t;
+          return babelHelpers.extends({}, e, {
+            vmCdnImageUrl: o(
+              "WAWebHatchShoppingVmCdnImage",
+            ).shoppingVmCdnImageUrl(
+              (t = d[e.index]) == null ? void 0 : t.image_url,
+            ),
+          });
+        });
     }
     ((l.decodeShoppingResults = e),
       (l.decodeShoppingBrowserDetails = s),

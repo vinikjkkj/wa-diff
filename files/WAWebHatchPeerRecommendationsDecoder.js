@@ -46,9 +46,10 @@ __d(
         key: "person:" + r,
         name: a,
         personId: r,
-        photoUrl: o("WAWebHatchMetaCdnImageUrl").hatchMetaCdnImageUrl(
-          o("WAWebHatchJsonReaders").readString(t, "photo_url"),
-        ),
+        photoUrl: o("WAWebHatchMetaCdnImageUrl").hatchMetaCdnImageUrl({
+          source: "peerRecommendationPhoto",
+          url: o("WAWebHatchJsonReaders").readString(t, "photo_url"),
+        }),
         request: i === "requested" ? p(t) : null,
         subtitle: l !== a ? l : null,
       };

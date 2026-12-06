@@ -60,15 +60,14 @@ __d(
     o("WAWebEBLabyrinthWaWasmReactorSingleton")
       .ebLabyrinthWaReactor()
       .catch(function (t) {
-        (r("vulture")("NhUvyPvtvGMUtbtoT4pFTFCZ8gw="),
-          o("WALogger")
-            .ERROR(
-              e ||
-                (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "[Debug][Labyrinth] eager WA Wasm initialization failed",
-                ])),
-            )
-            .catching(r("getErrorSafe")(t)));
+        o("WALogger")
+          .ERROR(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "[Debug][Labyrinth] eager WA Wasm initialization failed",
+              ])),
+          )
+          .catching(r("getErrorSafe")(t));
       });
     async function E(e, t) {
       return (

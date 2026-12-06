@@ -14,7 +14,6 @@ __d(
     "WAWebTos",
     "WAWebUserUtils",
     "err",
-    "vulture",
   ],
   function (t, n, r, o, a, i, l) {
     function e(e) {
@@ -82,7 +81,6 @@ __d(
       "Create a test PROCESSING campaign for the active broadcast chat (E2E)"),
       (c.paramsToExecute = []));
     async function d() {
-      r("vulture")("xtFM8UIjKS2O9QInZyOXgIZvjr4=");
       var e = o("WAWebDebugBizBroadcastChatUtils").getActiveBroadcastJid(),
         t = await o(
           "WAWebBizBroadcastCampaignAPI",

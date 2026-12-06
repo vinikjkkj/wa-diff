@@ -8,6 +8,7 @@ __d(
     "WAWebImageUtils",
     "WAWebMediaConstants",
     "WAWebMediaCryptoEligibilityUtils",
+    "WAWebMediaFileErrors",
     "WAWebMediaGetDownloadOriginForMsg",
     "WAWebMediaLoadErrors",
     "WAWebMediaOpaqueData",
@@ -53,6 +54,7 @@ __d(
                 filehash: l.filehash,
                 mediaKey: l.mediaKey,
                 mediaKeyTimestamp: l.mediaKeyTimestamp,
+                mimetype: l.mimetype,
                 type: o("WAWebMsgGetters").getIsNewsletterMsg(l.unsafe())
                   ? o("WAWebMmsMediaTypes").MEDIA_TYPES.NEWSLETTER_VIDEO
                   : o("WAWebMmsMediaTypes").MEDIA_TYPES.VIDEO,
@@ -90,14 +92,18 @@ __d(
           } catch (t) {
             if (
               n == null &&
-              t instanceof o("WAWebMediaLoadErrors").UnableToPlayVideoError &&
+              (t instanceof o("WAWebMediaLoadErrors").UnableToPlayVideoError ||
+                t instanceof
+                  o("WAWebMediaFileErrors").InconclusivePartialVideo) &&
               u === 0
             ) {
               (o("WALogger").LOG(
                 e ||
                   (e = babelHelpers.taggedTemplateLiteralLoose([
-                    "[generateThumbnailFromVideo] retry: UnableToPlayVideoError",
+                    "[generateThumbnailFromVideo] retry: ",
+                    "",
                   ])),
+                r("getErrorSafe")(t).name,
               ),
                 a.addAnnotations({ bool: { hasRetry: !0 } }),
                 a.addPoint("video_thumbnail_retry_start"));

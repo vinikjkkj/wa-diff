@@ -1,9 +1,9 @@
 __d(
   "WAWebQplAbsoluteTime",
-  ["WATimeUtils"],
+  ["WATimeUtils", "WAWebQplFlowWrapper"],
   function (t, n, r, o, a, i, l) {
     function e() {
-      return self.performance.timeOrigin + self.performance.now();
+      return o("WAWebQplFlowWrapper").QPL.currentTimestamp();
     }
     function s(t) {
       var n = t.unixTimeMs;
