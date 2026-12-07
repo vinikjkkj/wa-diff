@@ -135,15 +135,14 @@ __d(
           decisionOptions: R,
           description: "Create an email draft to xyz@meta.com",
           onDecide: function (n) {
-            (r("vulture")("bYxMm1k7jUB__1BNNnDCU5wbveA="),
-              o("WALogger").LOG(
-                e ||
-                  (e = babelHelpers.taggedTemplateLiteralLoose([
-                    "[debugHatch] Hatch approval option selected: ",
-                    "",
-                  ])),
-                n.kind,
-              ),
+            (o("WALogger").LOG(
+              e ||
+                (e = babelHelpers.taggedTemplateLiteralLoose([
+                  "[debugHatch] Hatch approval option selected: ",
+                  "",
+                ])),
+              n.kind,
+            ),
               o("WDSDialogBridge").closeWDSDialog());
           },
           onDismiss: o("WDSDialogBridge").closeWDSDialog,
@@ -251,10 +250,7 @@ __d(
       "Reset the Hatch Spaces catalog to its state before any snapshot"),
       (x.paramsToExecute = []));
     function $() {
-      return (
-        r("vulture")("lcvMeAG9CCArUpl9gSzrkC7GGFM="),
-        r("WAWebHatchSpacesManager").getCatalog()
-      );
+      return r("WAWebHatchSpacesManager").getCatalog();
     }
     (($.doc =
       "Report the Hatch Spaces catalog the client holds, in display order, with the icon descriptors each row can look itself up in"),
@@ -486,10 +482,7 @@ Returns the version now stored.`),
           .HATCH_OCT_12_BUNDLE_MIN_PRIMARY_VERSION,
       ]));
     function B() {
-      return (
-        r("vulture")("f0-7_HNyVvdpHy7eLns_q3cO2CQ="),
-        o("WAWebPrimaryVersion").getStoredPrimaryCurrentVersion()
-      );
+      return o("WAWebPrimaryVersion").getStoredPrimaryCurrentVersion();
     }
     ((B.doc =
       "Report the stored primary version that the Hatch min-primary-version gates read"),

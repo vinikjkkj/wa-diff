@@ -87,6 +87,8 @@ __d(
               ).setInboundMsgPersistedQueueHooks({
                 flushable: o("WAWebInboundMsgPersistedQueue")
                   .inboundMsgPersistedQueueFlushable,
+                hasUnflushedWork: o("WAWebInboundMsgPersistedQueue")
+                  .hasUnflushedInboundMsgs,
                 intake: e ? o("WAWebInboundMsgIntake").intakeInboundMsg : null,
                 sendReceipts: o("WAWebInboundMsgPersistedQueue")
                   .sendCommittedInboundMsgReceipts,

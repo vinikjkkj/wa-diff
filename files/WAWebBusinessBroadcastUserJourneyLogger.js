@@ -194,6 +194,41 @@ __d(
           (t.suggestedAudienceCardsViewed = function (t, n, r) {
             o("WAWebBBHomeLogs").suggestedAudienceCardsViewed(this.$1, t, n, r);
           }),
+          (t.forYouSuggestionViewed = function (t, n) {
+            o("WAWebBBHomeLogs").forYouSuggestionViewed(this.$1, t, n);
+          }),
+          (t.forYouCustomizeClicked = function (t, n, r) {
+            o("WAWebBBHomeLogs").forYouCustomizeClicked(this.$1, t, n, r);
+          }),
+          (t.getEntryPointDetails = function () {
+            return o(
+              "WAWebSMBUserJourneyLogger",
+            ).SMBUserJourneyLogger.getEntryPointDetails(
+              o("WAWebWamEnumSmbFeatureNameEnum").SMB_FEATURE_NAME_ENUM
+                .BUSINESS_BROADCAST,
+            );
+          }),
+          (t.setEntryPointDetails = function (t) {
+            o(
+              "WAWebSMBUserJourneyLogger",
+            ).SMBUserJourneyLogger.setEntryPointDetails(
+              t,
+              o("WAWebWamEnumSmbFeatureNameEnum").SMB_FEATURE_NAME_ENUM
+                .BUSINESS_BROADCAST,
+            );
+          }),
+          (t.dropEntryPointDetails = function (t) {
+            var e = this.getEntryPoint(),
+              n = this.getEntryPointDetails();
+            e != null &&
+              n != null &&
+              t.includes(n) &&
+              o("WAWebSMBUserJourneyLogger").SMBUserJourneyLogger.setEntryPoint(
+                e,
+                o("WAWebWamEnumSmbFeatureNameEnum").SMB_FEATURE_NAME_ENUM
+                  .BUSINESS_BROADCAST,
+              );
+          }),
           (t.chatListContextMenuOpened = function (t) {
             o("WAWebBBHomeLogs").chatListContextMenuOpened(this.$1, t);
           }),

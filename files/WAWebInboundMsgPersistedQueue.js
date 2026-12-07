@@ -38,7 +38,7 @@ __d(
             "WAWebInboundMsgMessageWriter",
           ).inboundMsgMessageWriter.createSnapshot(),
             !C &&
-              (await x(),
+              (await $(),
               S() &&
                 o("WAWebInboundMsgQueueODS").logInboundMsgSignalStateHeld()));
         },
@@ -69,6 +69,17 @@ __d(
       return C || m.length > 0 || p > 0;
     }
     function R() {
+      return (
+        !C &&
+        (m.length > 0 ||
+          p > 0 ||
+          _.length > 0 ||
+          o(
+            "WAWebInboundMsgMessageWriter",
+          ).inboundMsgMessageWriter.hasPendingWork())
+      );
+    }
+    function L() {
       ((C = !0),
         o("WAWebInboundMsgQueueODS").logInboundMsgQueueStopped(m.length),
         o("WAWebMessageReceiveFlow").endMessageReceiveWithTakeover(
@@ -80,10 +91,10 @@ __d(
         (_ = []),
         (m = []));
     }
-    async function L() {
-      (await x(), await o("WAWebInboundMsgDrain").waitForInboundMsgDrainIdle());
-    }
     async function E() {
+      (await $(), await o("WAWebInboundMsgDrain").waitForInboundMsgDrainIdle());
+    }
+    async function k() {
       var t = _.filter(function (e) {
         var t = e.signalStateWrite;
         return o("WAWebSignalStateOneQueueFlushable").isSignalStateWriteDurable(
@@ -103,7 +114,7 @@ __d(
           var t = e.duplicateMsgReceiptInfo;
           return t == null;
         });
-      k(
+      I(
         n.filter(function (e) {
           var t = e.duplicateMsgReceiptInfo;
           return t != null;
@@ -122,7 +133,7 @@ __d(
             "send" in r
           ) {
             var o = r.send;
-            I(o, n);
+            T(o, n);
             break e;
           }
           if (
@@ -158,7 +169,7 @@ __d(
           );
         }
       }),
-        a.length > 0 && i.push({ receiptCount: a.length, sent: D(a) }));
+        a.length > 0 && i.push({ receiptCount: a.length, sent: x(a) }));
       var l = await Promise.allSettled(
         i.map(function (e) {
           var t = e.sent;
@@ -181,7 +192,7 @@ __d(
             .tags("messaging"));
       });
     }
-    function k(e) {
+    function I(e) {
       if (e.length !== 0) {
         o("WAWebInboundMsgQueueODS").logInboundMsgDuplicatesDeferred(e.length);
         var t = e
@@ -190,9 +201,9 @@ __d(
             return t == null ? void 0 : t.externalId;
           })
           .filter(Boolean);
-        T(t)
+        D(t)
           .then(function () {
-            return D(e);
+            return x(e);
           })
           .then(function (e) {
             e.length > 0 &&
@@ -216,8 +227,8 @@ __d(
           });
       }
     }
-    function I(e, t) {
-      T([t])
+    function T(e, t) {
+      D([t])
         .then(e)
         .catch(function (e) {
           (o("WAWebInboundMsgQueueODS").logInboundMsgReceiptFailed(1),
@@ -232,9 +243,9 @@ __d(
               .tags("messaging"));
         });
     }
-    async function T(e) {
+    async function D(e) {
       var t = globalThis.performance.now();
-      await L();
+      await E();
       var n = globalThis.performance.now() - t;
       e.forEach(function (e) {
         return o("WAWebMessageReceiveFlow").addMessageReceiveInboundDrainWait(
@@ -243,7 +254,7 @@ __d(
         );
       });
     }
-    async function D(e) {
+    async function x(e) {
       var t = e
           .map(function (e) {
             var t, n, r;
@@ -289,12 +300,12 @@ __d(
         r
       );
     }
-    function x() {
-      var e = f.then($);
+    function $() {
+      var e = f.then(P);
       return ((f = e.then(r("WAWebNoop"), r("WAWebNoop"))), e);
     }
-    async function $() {
-      if (C || m.length === 0 || N()) return !1;
+    async function P() {
+      if (C || m.length === 0 || M()) return !1;
       var e = m;
       m = [];
       var t = o("WAWebCommsConnection").getCommsConnection(),
@@ -337,7 +348,7 @@ __d(
             ),
             o("WAWebMessageReceiveFlow").endMessageReceiveWithTakeover(r),
             !1)
-          : (P(e, n, t), !1);
+          : (N(e, n, t), !1);
       } finally {
         (p--,
           o("WAWebMessageReceiveFlow").markMessageReceiveCheckpoint(
@@ -383,7 +394,7 @@ __d(
         !0
       );
     }
-    function P(e, t, n) {
+    function N(e, t, n) {
       (o("WAWebInboundMsgQueueODS").logInboundMsgCommitFailed(),
         (m = [].concat(e, m)),
         g === 0 &&
@@ -408,7 +419,7 @@ __d(
           : 0),
         h >= d && (y = n));
     }
-    function N() {
+    function M() {
       return o("WAWebCommsConnection").isSameCommsConnection(
         y,
         o("WAWebCommsConnection").getCommsConnection(),
@@ -417,9 +428,10 @@ __d(
     ((l.inboundMsgPersistedQueueFlushable = b),
       (l.queueInboundMsgRow = v),
       (l.hasUnwrittenInboundMsgs = S),
-      (l.stopInboundMsgCommits = R),
-      (l.waitForEarlierInboundMsgs = L),
-      (l.sendCommittedInboundMsgReceipts = E));
+      (l.hasUnflushedInboundMsgs = R),
+      (l.stopInboundMsgCommits = L),
+      (l.waitForEarlierInboundMsgs = E),
+      (l.sendCommittedInboundMsgReceipts = k));
   },
   98,
 );

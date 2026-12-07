@@ -51,71 +51,78 @@ __d(
     function S() {
       return g();
     }
-    function R(e) {
+    function R() {
+      var e;
+      return (e = d.hasUnflushedWork == null ? void 0 : d.hasUnflushedWork()) !=
+        null
+        ? e
+        : !1;
+    }
+    function L(e) {
       h = e;
     }
-    function L() {
+    function E() {
       return d.intake != null && h();
     }
-    function E() {
+    function k() {
       return d !== c;
     }
-    function k() {
+    function I() {
       m != null || (m = new (o("WAResolvable").Resolvable)());
     }
-    function I(e) {
+    function T(e) {
       var t;
       ((e == null ? void 0 : e.timedOut) === !0 && (p = !0),
         (t = m) == null || t.resolve());
     }
-    function T() {
+    function D() {
       return p;
     }
-    function D() {
+    function x() {
       return m != null && !m.resolveWasCalled();
     }
-    function x() {
+    function $() {
       var e, t;
       return (e = (t = m) == null ? void 0 : t.promise) != null
         ? e
         : (s || (s = n("Promise"))).resolve();
     }
-    function $() {
+    function P() {
       y = !0;
     }
-    function P() {
+    function N() {
       return y;
     }
-    function N(e) {
+    function M(e) {
       ((_ = e), f && e());
     }
-    function M() {
-      f || ((f = !0), I({ timedOut: !0 }), _());
-    }
     function w() {
+      f || ((f = !0), T({ timedOut: !0 }), _());
+    }
+    function A() {
       return f;
     }
-    var A = {
+    var F = {
       flush: function (t, n, r, o) {
         return d.flushable.flush(t, n, r, o);
       },
     };
-    function F() {
+    function O() {
       return d.intake;
     }
-    function O() {
+    function B() {
       return d.sendReceipts();
     }
-    function B() {
+    function W() {
       var e =
         m == null
           ? d.waitForDrainIdle()
           : m.promise.then(function () {
               return d.waitForDrainIdle();
             });
-      return e.catch(U);
+      return e.catch(V);
     }
-    function W(e) {
+    function q(e) {
       var t;
       return (t =
         d.waitForStartupChatsDrained == null
@@ -124,7 +131,7 @@ __d(
         ? t
         : (s || (s = n("Promise"))).resolve();
     }
-    function q() {
+    function U() {
       var e;
       return (e =
         d.pauseDrainUntilMainStreamReady == null
@@ -133,7 +140,7 @@ __d(
         ? e
         : (s || (s = n("Promise"))).resolve();
     }
-    function U(t) {
+    function V(t) {
       o("WALogger")
         .WARN(
           e ||
@@ -149,25 +156,26 @@ __d(
       (l.resetInboundMsgPersistedQueueHooks = b),
       (l.setInboundMsgSignalStateHold = v),
       (l.shouldHoldInboundMsgSignalState = S),
-      (l.setOneQueueTasksCheck = R),
-      (l.hasStanzasWaitingForIntake = L),
-      (l.isInboundMsgPersistedQueueRegistered = E),
-      (l.armInboundMsgQueueRegistration = k),
-      (l.settleInboundMsgQueueRegistration = I),
-      (l.hasInboundMsgQueueRegistrationTimedOut = T),
-      (l.isInboundMsgQueueRegistrationPending = D),
-      (l.whenInboundMsgQueueRegistered = x),
-      (l.latchInboundMsgOrder = $),
-      (l.isInboundMsgOrderLatched = P),
-      (l.setInboundMsgQueueStop = N),
-      (l.stopInboundMsgQueue = M),
-      (l.isInboundMsgQueueStopped = w),
-      (l.inboundMsgPersistedQueueAdapterFlushable = A),
-      (l.getInboundMsgIntake = F),
-      (l.sendInboundMsgPersistedQueueReceipts = O),
-      (l.waitForInboundMsgDrainIdle = B),
-      (l.waitForInboundMsgStartupChatsDrained = W),
-      (l.pauseInboundMsgDrainUntilMainStreamReady = q));
+      (l.hasUnflushedInboundMsgWork = R),
+      (l.setOneQueueTasksCheck = L),
+      (l.hasStanzasWaitingForIntake = E),
+      (l.isInboundMsgPersistedQueueRegistered = k),
+      (l.armInboundMsgQueueRegistration = I),
+      (l.settleInboundMsgQueueRegistration = T),
+      (l.hasInboundMsgQueueRegistrationTimedOut = D),
+      (l.isInboundMsgQueueRegistrationPending = x),
+      (l.whenInboundMsgQueueRegistered = $),
+      (l.latchInboundMsgOrder = P),
+      (l.isInboundMsgOrderLatched = N),
+      (l.setInboundMsgQueueStop = M),
+      (l.stopInboundMsgQueue = w),
+      (l.isInboundMsgQueueStopped = A),
+      (l.inboundMsgPersistedQueueAdapterFlushable = F),
+      (l.getInboundMsgIntake = O),
+      (l.sendInboundMsgPersistedQueueReceipts = B),
+      (l.waitForInboundMsgDrainIdle = W),
+      (l.waitForInboundMsgStartupChatsDrained = q),
+      (l.pauseInboundMsgDrainUntilMainStreamReady = U));
   },
   98,
 );

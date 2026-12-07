@@ -340,9 +340,9 @@ __d(
       "DFS - Adds CTWA payload to current chat. This will be used by the l10n team and in bug bashes."),
       (fe.paramsToExecute = []));
     function ge(e) {
-      var t, n;
-      r("vulture")("9iky1ovxR6kybPXjoS8DaYyTE_U=");
-      var a = e.chatId || ((t = ae) == null ? void 0 : t.id),
+      var t,
+        n,
+        a = e.chatId || ((t = ae) == null ? void 0 : t.id),
         i = (n = e.payload) != null ? n : "mock_data";
       if (a == null) {
         o("WALogger").ERROR(
@@ -815,8 +815,7 @@ __d(
       );
     }
     var we = function () {
-      (r("vulture")("92QETC8tXo11s60ssXp8jkPUYBc="),
-        o("WAWebUserPrefsGeneral").setCTWADataSharingDisclosureShownCount(0),
+      (o("WAWebUserPrefsGeneral").setCTWADataSharingDisclosureShownCount(0),
         o("WALogger").LOG(
           O ||
             (O = babelHelpers.taggedTemplateLiteralLoose([

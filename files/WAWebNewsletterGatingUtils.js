@@ -710,24 +710,32 @@ __d(
       );
     }
     function Dt() {
-      return o("WAWebNewsletterCommonGatingUtils").isNewsletterFeatureEnabled(
-        "channels_admin_profiles_forwarding_to_chats_enabled",
+      return (
+        Tt() &&
+        o("WAWebNewsletterCommonGatingUtils").isNewsletterFeatureEnabled(
+          "channels_admin_profiles_id_only_resolution_enabled",
+        )
       );
     }
     function xt() {
       return o("WAWebNewsletterCommonGatingUtils").isNewsletterFeatureEnabled(
-        "channels_admin_profiles_forwarding_to_status_enabled",
+        "channels_admin_profiles_forwarding_to_chats_enabled",
       );
     }
     function $t() {
+      return o("WAWebNewsletterCommonGatingUtils").isNewsletterFeatureEnabled(
+        "channels_admin_profiles_forwarding_to_status_enabled",
+      );
+    }
+    function Pt() {
       return (
-        Nt() &&
+        Mt() &&
         o("WAWebNewsletterCommonGatingUtils").isNewsletterFeatureEnabled(
           "channel_status_admin_profile_receiver_enabled",
         )
       );
     }
-    function Pt() {
+    function Nt() {
       return (
         o(
           "WAWebNewsletterChatsMigrationCapability",
@@ -735,52 +743,52 @@ __d(
         o("WAWebNewsletterCommonGatingUtils").isNewsletterEnabled()
       );
     }
-    function Nt() {
+    function Mt() {
       return o("WAWebNewsletterCommonGatingUtils").isNewsletterFeatureEnabled(
         "channel_status_consumption",
       );
     }
-    function Mt() {
+    function wt() {
       return (
-        Nt() &&
+        Mt() &&
         o("WAWebNewsletterCommonGatingUtils").isNewsletterFeatureEnabled(
           "channel_status_fetch_on_join_notification_enabled",
         )
       );
     }
-    function wt() {
+    function At() {
       return (
         o("WAWebNewsletterCommonGatingUtils").isNewsletterFeatureEnabled(
           "channel_status_deeplink_enabled",
-        ) && Nt()
+        ) && Mt()
       );
     }
-    function At() {
+    function Ft() {
       return (
-        Nt() &&
+        Mt() &&
         o("WAWebABProps").getABPropConfigValue(
           "channel_status_resharing_enabled",
         )
       );
     }
-    function Ft() {
+    function Ot() {
       return (
-        Nt() &&
+        Mt() &&
         o("WAWebABProps").getABPropConfigValue(
           "channel_status_forwarding_enabled",
         )
       );
     }
-    function Ot(e) {
+    function Bt(e) {
       return e == null
         ? !1
-        : Bt(
+        : Wt(
             e.membershipType,
             o("WAWebNewsletterMetadataGetters").getIsSuspendedOrTerminated(e),
             e.capabilities,
           );
     }
-    function Bt(e, t, n) {
+    function Wt(e, t, n) {
       var r;
       return !o("WAWebNewsletterCommonGatingUtils").isNewsletterFeatureEnabled(
         "channel_status_creation",
@@ -803,7 +811,7 @@ __d(
               "channels_capabilities_enabled",
             );
     }
-    function Wt() {
+    function qt() {
       return (
         o("WAWebNewsletterCommonGatingUtils").isNewsletterFeatureEnabled(
           "channel_status_creation",
@@ -814,32 +822,32 @@ __d(
         Ve()
       );
     }
-    var qt = n("$InternalEnum")({
+    var Ut = n("$InternalEnum")({
       Disabled: 0,
       ProfileRing: 1,
       ThreadRing: 2,
       AllEntrypoints: 3,
     });
-    function Ut(e) {
+    function Vt(e) {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "channels_status_consumption_entrypoints",
         ) >= e
       );
     }
-    function Vt(e) {
-      var t = Nt(),
-        n = Ut(e);
+    function Ht(e) {
+      var t = Mt(),
+        n = Vt(e);
       return t && n;
     }
-    function Ht() {
-      return Vt(qt.ProfileRing);
-    }
     function Gt() {
-      return Vt(qt.ThreadRing);
+      return Ht(Ut.ProfileRing);
     }
     function zt() {
-      return Vt(qt.AllEntrypoints);
+      return Ht(Ut.ThreadRing);
+    }
+    function jt() {
+      return Ht(Ut.AllEntrypoints);
     }
     ((l.NewsletterABPropConfig = e),
       (l.getMaxSubscriberNumber = c),
@@ -968,21 +976,22 @@ __d(
       (l.isChannelSGISenderSelfDisclosureEnabled = kt),
       (l.isSchedulingUpdatesReceiverEnabled = It),
       (l.isNewsletterAdminProfilesReceiverEnabled = Tt),
-      (l.isNewsletterAdminProfilesForwardingEnabled = Dt),
-      (l.isNewsletterAdminProfilesForwardingToStatusEnabled = xt),
-      (l.isNewsletterStatusAdminProfileReceiverEnabled = $t),
-      (l.isChannelsInChatListEnabled = Pt),
-      (l.isNewsletterStatusReceiverEnabled = Nt),
-      (l.isNewsletterStatusFetchOnJoinNotificationEnabled = Mt),
-      (l.isNewsletterStatusDeeplinkEnabled = wt),
-      (l.isNewsletterStatusReshareEnabled = At),
-      (l.isNewsletterStatusForwardEnabled = Ft),
-      (l.isNewsletterStatusCreationEnabled = Ot),
-      (l.isNewsletterStatusCreationEnabledForValues = Bt),
-      (l.shouldFetchNewsletterStatusCreationCapabilities = Wt),
-      (l.isNewsletterStatusProfileRingEnabled = Ht),
-      (l.isNewsletterStatusThreadRingEnabled = Gt),
-      (l.isNewsletterStatusAllEntrypointsEnabled = zt));
+      (l.isNewsletterAdminProfilesIdOnlyResolutionEnabled = Dt),
+      (l.isNewsletterAdminProfilesForwardingEnabled = xt),
+      (l.isNewsletterAdminProfilesForwardingToStatusEnabled = $t),
+      (l.isNewsletterStatusAdminProfileReceiverEnabled = Pt),
+      (l.isChannelsInChatListEnabled = Nt),
+      (l.isNewsletterStatusReceiverEnabled = Mt),
+      (l.isNewsletterStatusFetchOnJoinNotificationEnabled = wt),
+      (l.isNewsletterStatusDeeplinkEnabled = At),
+      (l.isNewsletterStatusReshareEnabled = Ft),
+      (l.isNewsletterStatusForwardEnabled = Ot),
+      (l.isNewsletterStatusCreationEnabled = Bt),
+      (l.isNewsletterStatusCreationEnabledForValues = Wt),
+      (l.shouldFetchNewsletterStatusCreationCapabilities = qt),
+      (l.isNewsletterStatusProfileRingEnabled = Gt),
+      (l.isNewsletterStatusThreadRingEnabled = zt),
+      (l.isNewsletterStatusAllEntrypointsEnabled = jt));
   },
   98,
 );

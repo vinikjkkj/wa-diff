@@ -203,6 +203,13 @@ __d(
           (n.size = function () {
             return Promise.resolve(this.bufferedCount());
           }),
+          (n.hasPendingWork = function () {
+            return (
+              this.bufferedCount() > 0 ||
+              this.pendingWriteCount() > 0 ||
+              this.$InboundMsgMessageWriter$p_3.length > 0
+            );
+          }),
           (n.takeWrittenReceipts = function () {
             var e = this.$InboundMsgMessageWriter$p_3
               .filter(function (e) {

@@ -569,9 +569,16 @@ __d(
                       n.addEvenWhilePreparing !== !0)
                   ? Promise.reject(r("err")("Media still processing"))
                   : (this.startProvenanceDetection(e, n),
+                    this.$AttachMediaImpl$p_16(n),
                     (n.fileOrigin = this.fileOrigin),
-                    this.$AttachMediaImpl$p_16({ chat: e, options: n }))
+                    this.$AttachMediaImpl$p_17({ chat: e, options: n }))
               : Promise.reject(r("err")("MediaPrep not available"));
+          }),
+          (a.$AttachMediaImpl$p_16 = function (t) {
+            t.provenanceDetectionPromise != null &&
+              o("WAWebAttachMediaGetters").getPreviewable(this) === !0 &&
+              r("justknobx")._("9032") &&
+              (t.addEvenWhilePreparing = !0);
           }),
           (a.startProvenanceDetection = function (t, n) {
             E({
@@ -583,13 +590,10 @@ __d(
               type: this.type,
             });
           }),
-          (a.$AttachMediaImpl$p_16 = function (t) {
+          (a.$AttachMediaImpl$p_17 = function (t) {
             var e = t.chat,
               n = t.options;
-            if (
-              this.state ===
-              o("WAWebAttachMediaConstants").ATTACH_MEDIA_STATE.READY
-            )
+            if (n.addEvenWhilePreparing !== !0)
               return (
                 o("WALogger").LOG(
                   d ||

@@ -29,11 +29,8 @@ __d(
     function g() {
       return s._(/*BTDS*/ "");
     }
-    function h(e, t) {
-      return s._(/*BTDS*/ "", [
-        s._param("position", o("intlNumUtils").formatNumber(e)),
-        s._param("count", o("intlNumUtils").formatNumber(t)),
-      ]);
+    function h() {
+      return s._(/*BTDS*/ "");
     }
     function y() {
       return s._(/*BTDS*/ "");
@@ -50,21 +47,48 @@ __d(
     function S() {
       return s._(/*BTDS*/ "");
     }
+    function R(e, t) {
+      return s._(/*BTDS*/ "", [
+        s._param("position", o("intlNumUtils").formatNumber(e)),
+        s._param("count", o("intlNumUtils").formatNumber(t)),
+      ]);
+    }
+    function L() {
+      return s._(/*BTDS*/ "");
+    }
+    function E() {
+      return s._(/*BTDS*/ "");
+    }
+    function k() {
+      return s._(/*BTDS*/ "");
+    }
+    function I() {
+      return s._(/*BTDS*/ "");
+    }
+    function T() {
+      return s._(/*BTDS*/ "");
+    }
     ((l.getStatusSuggestionTitle = e),
       (l.getStatusSuggestionDescription = u),
-      (l.getCustomizeSuggestionLabel = c),
-      (l.getReuseBroadcastSuggestionTitle = d),
-      (l.getReuseBroadcastSuggestionDescription = m),
-      (l.getReuseBroadcastSuggestionLabel = p),
-      (l.getResumeDraftSuggestionTitle = _),
-      (l.getResumeDraftSuggestionDescription = f),
-      (l.getResumeDraftSuggestionLabel = g),
-      (l.getSuggestionPosition = h),
-      (l.getPreviousSuggestionLabel = y),
-      (l.getNextSuggestionLabel = C),
-      (l.getDismissSuggestionLabel = b),
-      (l.getCustomizeSuggestionError = v),
-      (l.getReuseBroadcastError = S));
+      (l.getAdSuggestionTitle = c),
+      (l.getAdSuggestionDescription = d),
+      (l.getProductSuggestionTitle = m),
+      (l.getProductSuggestionDescription = p),
+      (l.getPostSuggestionTitle = _),
+      (l.getPostSuggestionDescription = f),
+      (l.getCustomizeSuggestionLabel = g),
+      (l.getReuseBroadcastSuggestionTitle = h),
+      (l.getReuseBroadcastSuggestionDescription = y),
+      (l.getReuseBroadcastSuggestionLabel = C),
+      (l.getResumeDraftSuggestionTitle = b),
+      (l.getResumeDraftSuggestionDescription = v),
+      (l.getResumeDraftSuggestionLabel = S),
+      (l.getSuggestionPosition = R),
+      (l.getPreviousSuggestionLabel = L),
+      (l.getNextSuggestionLabel = E),
+      (l.getDismissSuggestionLabel = k),
+      (l.getCustomizeSuggestionError = I),
+      (l.getReuseBroadcastError = T));
   },
   226,
 );

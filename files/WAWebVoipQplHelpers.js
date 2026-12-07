@@ -51,13 +51,13 @@ __d(
       ((m = t),
         (p = null),
         g != null && t.addAnnotations({ int: { pthread_hardening_level: g } }),
-        J(t),
+        ee(t),
         h != null && t.addAnnotations({ int: { main_lock_fix_arm: h } }),
         _ != null &&
-          t.addAnnotations({ int: { wasm_idle_warm_state_code: G(_) } }),
+          t.addAnnotations({ int: { wasm_idle_warm_state_code: j(_) } }),
         f != null &&
-          t.addAnnotations({ int: { idle_preload_state_code: j(f) } }),
-        y != null && t.addAnnotations(q(y)),
+          t.addAnnotations({ int: { idle_preload_state_code: Q(f) } }),
+        y != null && t.addAnnotations(V(y)),
         C != null && t.addAnnotations(C));
       var n = window.performance;
       return (
@@ -260,9 +260,19 @@ __d(
     }
     function W(e) {
       var t;
-      ((y = e), (t = m) == null || t.addAnnotations(q(e)));
+      (t = m) == null ||
+        t.addAnnotations({ string: { webcodecs_decoder_probe_result: e } });
     }
     function q(e) {
+      var t;
+      (t = m) == null ||
+        t.addAnnotations({ string: { webcodecs_encoder_check_result: e } });
+    }
+    function U(e) {
+      var t;
+      ((y = e), (t = m) == null || t.addAnnotations(V(e)));
+    }
+    function V(e) {
       return {
         bool: {
           content_addressed_wasm: e.isContentAddressed,
@@ -271,12 +281,12 @@ __d(
         },
       };
     }
-    function U(e) {
+    function H(e) {
       var t;
       (t = m) == null ||
-        t.addAnnotations({ int: { wasm_prefetch_state_code: V(e) } });
+        t.addAnnotations({ int: { wasm_prefetch_state_code: G(e) } });
     }
-    function V(e) {
+    function G(e) {
       return e === "unknown"
         ? 0
         : e === "none"
@@ -294,10 +304,10 @@ __d(
                     );
                   })();
     }
-    function H(e) {
+    function z(e) {
       _ = e;
     }
-    function G(e) {
+    function j(e) {
       return e === "scheduled"
         ? 1
         : e === "skipped"
@@ -315,10 +325,10 @@ __d(
                     );
                   })();
     }
-    function z(e) {
+    function K(e) {
       f = e;
     }
-    function j(e) {
+    function Q(e) {
       return e === "skipped"
         ? 1
         : e === "started"
@@ -338,7 +348,7 @@ __d(
                       );
                     })();
     }
-    function K(e) {
+    function X(e) {
       var t,
         n = {
           int: {
@@ -351,22 +361,22 @@ __d(
         };
       ((C = n), (t = m) == null || t.addAnnotations(n));
     }
-    function Q(e) {
+    function Y(e) {
       var t;
-      (Y(), (t = m) == null || t.endSuccess(e), (m = null), (p = null));
+      (Z(), (t = m) == null || t.endSuccess(e), (m = null), (p = null));
     }
-    function X(e, t) {
+    function J(e, t) {
       var n;
-      (Y(), (n = m) == null || n.endFail(e, t), (m = null), (p = null));
+      (Z(), (n = m) == null || n.endFail(e, t), (m = null), (p = null));
     }
-    function Y() {
-      (Z(), m != null && J(m));
+    function Z() {
+      (te(), m != null && ee(m));
     }
-    function J(e) {
+    function ee(e) {
       var t = o("WAWebVoipInitReliabilityLevel").getVoipInitReliabilityLevel();
       t > 0 && e.addAnnotations({ int: { init_reliability_level: t } });
     }
-    function Z() {
+    function te() {
       try {
         var e;
         (e = m) == null ||
@@ -380,66 +390,66 @@ __d(
           });
       } catch (e) {}
     }
-    var ee = s._(891426543, "3400"),
-      te = 12e4,
-      ne = e({
+    var ne = s._(891426543, "3400"),
+      re = 12e4,
+      oe = e({
         CALL_ENDING_HANDLER_START: "call_ending_handler_start",
         CALL_ENDING_HANDLER_END: "call_ending_handler_end",
         CLEANUP_START: "cleanup_start",
         CLEANUP_END: "cleanup_end",
       }),
-      re = null;
-    function oe() {
-      re = o("WAWebQplFlow").startQplFlow(ee, { timeoutInMs: te });
-    }
-    function ae(e) {
-      var t;
-      (t = re) == null || t.addPoint(e);
-    }
+      ae = null;
     function ie() {
-      var e;
-      ((e = re) == null || e.endSuccess(), (re = null));
+      ae = o("WAWebQplFlow").startQplFlow(ne, { timeoutInMs: re });
     }
-    var le = s._(891426840, "3404"),
-      se = 14400 * 1e3,
-      ue = e({ PIP_OPENED: "pip_opened", POPOUT_OPENED: "popout_opened" }),
-      ce = null;
-    function de(e) {
-      ce = o("WAWebQplFlow").startQplFlow(le, {
-        timeoutInMs: se,
+    function le(e) {
+      var t;
+      (t = ae) == null || t.addPoint(e);
+    }
+    function se() {
+      var e;
+      ((e = ae) == null || e.endSuccess(), (ae = null));
+    }
+    var ue = s._(891426840, "3404"),
+      ce = 14400 * 1e3,
+      de = e({ PIP_OPENED: "pip_opened", POPOUT_OPENED: "popout_opened" }),
+      me = null;
+    function pe(e) {
+      me = o("WAWebQplFlow").startQplFlow(ue, {
+        timeoutInMs: ce,
         annotations: e,
       });
     }
-    function me(e) {
+    function _e(e) {
       var t;
-      (t = ce) == null || t.addPoint(e);
+      (t = me) == null || t.addPoint(e);
     }
-    function pe() {
+    function fe() {
       var e;
-      ((e = ce) == null || e.endSuccess(), (ce = null));
+      ((e = me) == null || e.endSuccess(), (me = null));
     }
-    var _e = s._(891424539, "3405"),
-      fe = 12e4,
-      ge = e({
+    var ge = s._(891424539, "3405"),
+      he = 12e4,
+      ye = e({
         POOL_GROWTH_START: "pool_growth_start",
         POOL_GROWTH_END: "pool_growth_end",
         EMERGENCY_ALLOC: "emergency_alloc",
         POOL_SHRINK: "pool_shrink",
       });
-    function he(e) {
-      var t = o("WAWebQplFlow").startQplFlow(_e, {
-        timeoutInMs: fe,
+    function Ce(e) {
+      var t = o("WAWebQplFlow").startQplFlow(ge, {
+        timeoutInMs: he,
         annotations: e,
       });
-      return (J(t), t);
-    }
-    function ye(e, t) {
-      e.addPoint(t);
-    }
-    function Ce(e) {
-      e.endSuccess();
+      return (ee(t), t);
     }
     function be(e, t) {
+      e.addPoint(t);
+    }
+    function ve(e) {
+      e.endSuccess();
+    }
+    function Se(e, t) {
       e.endFail(t);
     }
     ((l.VoipInitQplPoint = c),
@@ -458,26 +468,28 @@ __d(
       (l.voipInitQplAnnotatePthreadHardening = A),
       (l.voipInitQplAnnotateMainLockFixArm = F),
       (l.voipInitQplAnnotateWebCodecsCapabilitySource = B),
-      (l.voipInitQplAnnotateWasmLoad = W),
-      (l.voipInitQplAnnotateWasmPrefetch = U),
-      (l.voipInitQplRecordWasmIdleWarmState = H),
-      (l.voipInitQplRecordIdleColdPathPreloadState = z),
-      (l.voipInitQplAnnotateWorkerGlueSkew = K),
-      (l.endVoipInitQplSuccess = Q),
-      (l.endVoipInitQplFail = X),
-      (l.VoipEndCallQplPoint = ne),
-      (l.startVoipEndCallQpl = oe),
-      (l.voipEndCallQplAddPoint = ae),
-      (l.endVoipEndCallQplSuccess = ie),
-      (l.VoipUiLifecycleQplPoint = ue),
-      (l.startVoipUiLifecycleQpl = de),
-      (l.voipUiLifecycleQplAddPoint = me),
-      (l.endVoipUiLifecycleQplSuccess = pe),
-      (l.VoipWorkerSetupQplPoint = ge),
-      (l.startVoipWorkerSetupQpl = he),
-      (l.voipWorkerSetupQplAddPoint = ye),
-      (l.endVoipWorkerSetupQplSuccess = Ce),
-      (l.endVoipWorkerSetupQplFail = be));
+      (l.voipInitQplAnnotateWebCodecsDecoderProbe = W),
+      (l.voipInitQplAnnotateWebCodecsEncoderCheck = q),
+      (l.voipInitQplAnnotateWasmLoad = U),
+      (l.voipInitQplAnnotateWasmPrefetch = H),
+      (l.voipInitQplRecordWasmIdleWarmState = z),
+      (l.voipInitQplRecordIdleColdPathPreloadState = K),
+      (l.voipInitQplAnnotateWorkerGlueSkew = X),
+      (l.endVoipInitQplSuccess = Y),
+      (l.endVoipInitQplFail = J),
+      (l.VoipEndCallQplPoint = oe),
+      (l.startVoipEndCallQpl = ie),
+      (l.voipEndCallQplAddPoint = le),
+      (l.endVoipEndCallQplSuccess = se),
+      (l.VoipUiLifecycleQplPoint = de),
+      (l.startVoipUiLifecycleQpl = pe),
+      (l.voipUiLifecycleQplAddPoint = _e),
+      (l.endVoipUiLifecycleQplSuccess = fe),
+      (l.VoipWorkerSetupQplPoint = ye),
+      (l.startVoipWorkerSetupQpl = Ce),
+      (l.voipWorkerSetupQplAddPoint = be),
+      (l.endVoipWorkerSetupQplSuccess = ve),
+      (l.endVoipWorkerSetupQplFail = Se));
   },
   98,
 );

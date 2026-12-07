@@ -2951,7 +2951,6 @@ __d(
       (xa.internalSpec = {
         groupRootKey: [1, e.TYPES.BYTES],
         keyId: [2, e.TYPES.STRING],
-        expiryTimestampMs: [3, e.TYPES.INT64],
         createdTimestampMs: [4, e.TYPES.INT64],
       }),
       ($a.name = "MembershipFormKeyFingerprintVerification"),

@@ -645,6 +645,9 @@ __d(
                 isStopped: function () {
                   return e.__stopBeganSince(s);
                 },
+                onEnded: function (t) {
+                  u || (u = t);
+                },
                 onEndedBeforeGettingStream: function () {
                   u = !0;
                 },

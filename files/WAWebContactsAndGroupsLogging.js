@@ -22,8 +22,10 @@ __d(
       f = {
         groupsInCommon: "groups_in_common",
         groupsInCommonAscending: "groups_in_common_ascending",
+        membersAscending: "members_ascending",
         nameAscending: "name",
         nameDescending: "name_descending",
+        recentAscending: "recent_ascending",
       },
       g = new Set(["page", "toolbar", "contacts", "groups", "communities"]),
       h = [

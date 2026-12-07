@@ -10,42 +10,70 @@ __d(
     var e,
       s,
       u,
-      c = !1,
-      d = 670015,
-      m = 3,
-      p = !1,
-      _ = 0,
-      f = [];
-    function g(e) {
-      return L(function () {
-        return R(e);
-      }, 0);
+      c,
+      d = !1,
+      m = 670015,
+      p = 3,
+      _ = !1,
+      f = 0,
+      g = [],
+      h = new Map(),
+      y = "source_capture";
+    function C(e, t) {
+      var n = $(e);
+      return (
+        h.set(n, new Set([t])),
+        x(
+          n,
+          function () {
+            return D(e);
+          },
+          0,
+        )
+      );
     }
-    function h(e) {
-      var t = e && !p;
-      ((p = e), t && k(!0));
+    function b(e, t) {
+      var n,
+        r = $(e),
+        o = (n = h.get(r)) != null ? n : new Set();
+      (o.add(t), h.set(r, o));
     }
-    function y() {
-      (_++, (p = !1), k(!1));
+    function v(e, t) {
+      var n = h.get($(e));
+      n == null || !n.delete(t) || n.size > 0 || S(e);
     }
-    async function C() {
+    function S(e) {
+      var t = $(e);
+      (h.delete(t),
+        M(!1, function (e) {
+          return e.request === t;
+        }));
+    }
+    function R(e) {
+      var t = e && !_;
+      ((_ = e), t && M(!0));
+    }
+    function L() {
+      (f++, (_ = !1), h.clear(), M(!1));
+    }
+    async function E() {
       var e = o(
         "WAWebVoipSoftwareVideoCodecPreference",
       ).getSoftwareVideoCodecPreference();
-      (await S(e))
+      (await T(e))
         ? e ===
             o(
               "WAWebVoipSoftwareVideoCodecPreference",
-            ).getSoftwareVideoCodecPreference() && (c = !1)
-        : (c = !0);
+            ).getSoftwareVideoCodecPreference() && (d = !1)
+        : (d = !0);
     }
-    function b() {
-      c && C();
+    function k() {
+      d && E();
     }
-    function v() {
-      c = !1;
+    function I() {
+      d = !1;
     }
-    async function S(t) {
+    async function T(t) {
       try {
         var n = await o("WAWebVoipStackInterface").getVoipStackInterface();
         return (n == null ? void 0 : n.type) !== "web"
@@ -67,7 +95,7 @@ __d(
         );
       }
     }
-    async function R(e) {
+    async function D(e) {
       try {
         var t = await o("WAWebVoipStackInterface").getVoipStackInterface();
         return (t == null ? void 0 : t.type) !== "web"
@@ -109,37 +137,84 @@ __d(
         );
       }
     }
-    async function L(e, t) {
-      var n = _,
-        r = await e();
-      return r !== d || t === m || n !== _
-        ? r
+    async function x(e, t, n) {
+      var r = f,
+        a = await t();
+      return a !== m || n === p || r !== f
+        ? a
         : (o("WALogger").WARN(
             u ||
               (u = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: an OpenH264 request waits for the call to connect",
               ])),
           ),
-          (await E(t === 0)) ? L(e, t + 1) : r);
+          (await N(e, n === 0)) && P(e) ? x(e, t, n + 1) : a);
     }
-    function E(e) {
-      return e && p
+    function $(e) {
+      return (function (e) {
+        if (
+          ((typeof e == "object" && e !== null) || typeof e == "function") &&
+          e.codec === "decoder"
+        )
+          return "decoder";
+        if (
+          ((typeof e == "object" && e !== null) || typeof e == "function") &&
+          e.codec === "encoder" &&
+          "source" in e
+        ) {
+          var t = e.source;
+          return "encoder_" + t;
+        }
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            e,
+        );
+      })(e);
+    }
+    function P(e) {
+      var t,
+        n,
+        r =
+          ((t = (n = h.get(e)) == null ? void 0 : n.size) != null ? t : 0) > 0;
+      return (
+        r ||
+          o("WALogger").WARN(
+            c ||
+              (c = babelHelpers.taggedTemplateLiteralLoose([
+                "voip: dropped an OpenH264 request that waited for the call to connect: no requester needs it",
+              ])),
+          ),
+        r
+      );
+    }
+    function N(e, t) {
+      return t && _
         ? Promise.resolve(!0)
-        : new Promise(function (e) {
-            f.push(e);
+        : new Promise(function (t) {
+            g.push({ request: e, resolve: t });
           });
     }
-    function k(e) {
-      var t = f;
-      f = [];
-      for (var n of t) n(e);
+    function M(e, t) {
+      t === void 0 &&
+        (t = function () {
+          return !0;
+        });
+      var n = g;
+      g = n.filter(function (e) {
+        return !t(e);
+      });
+      for (var r of n) t(r) && r.resolve(e);
     }
-    ((l.requestSoftwareCodecOnStack = g),
-      (l.updateCallConnectionForSoftwareCodecRequests = h),
-      (l.endCallForSoftwareCodecRequests = y),
-      (l.pushSoftwareVideoCodecPreference = C),
-      (l.retryFailedSoftwareVideoCodecPreferencePush = b),
-      (l.resetSoftwareVideoCodecPreferencePushForTests = v));
+    ((l.SOURCE_CAPTURE_REQUESTER = y),
+      (l.requestSoftwareCodecOnStack = C),
+      (l.holdSoftwareCodecRequest = b),
+      (l.releaseSoftwareCodecRequest = v),
+      (l.withdrawSoftwareCodecRequest = S),
+      (l.updateCallConnectionForSoftwareCodecRequests = R),
+      (l.endCallForSoftwareCodecRequests = L),
+      (l.pushSoftwareVideoCodecPreference = E),
+      (l.retryFailedSoftwareVideoCodecPreferencePush = k),
+      (l.resetSoftwareVideoCodecPreferencePushForTests = I));
   },
   98,
 );

@@ -4,8 +4,8 @@ __d(
     "WALogger",
     "WATimeUtils",
     "WAWebChatCollection",
+    "WAWebGroupMemberSentCountCache",
     "WAWebLidMigrationUtils",
-    "WAWebQueryFrequentlyContactedMsgCount",
     "WAWebSuggestibleContact",
   ],
   function (t, n, r, o, a, i, l) {
@@ -53,13 +53,13 @@ __d(
     async function y(t, n) {
       var r = h(t, n).slice(0, _);
       if (r.length === 0) return [];
-      var a = await o("WAWebQueryFrequentlyContactedMsgCount")
-          .queryFrequentlyContactedMsgCountJob({
-            chatIds: r.map(function (e) {
-              return e.id.toString();
+      var a = await o("WAWebGroupMemberSentCountCache")
+          .getCachedGroupMemberSentCounts(
+            r.map(function (e) {
+              return e.id;
             }),
-            sinceTs: n,
-          })
+            n,
+          )
           .catch(function () {
             return (
               o("WALogger")
@@ -81,7 +81,7 @@ __d(
         i.set(
           c,
           ((s = i.get(c)) != null ? s : 0) +
-            ((u = a.get(l.id.toString())) != null ? u : 0),
+            ((u = a.get(l.id)) != null ? u : 0),
         );
       }
       var m = function (t) {

@@ -428,6 +428,17 @@ __d(
             ),
           );
         },
+        webCodecsEncoderFallbackReleased: function (t) {
+          m.postMessage(
+            babelHelpers.extends(
+              {
+                type: "waWasmWorkerCompatibleCallback",
+                __name: "webCodecsEncoderFallbackReleased",
+              },
+              t,
+            ),
+          );
+        },
       }));
     var p = {},
       _ = !1;

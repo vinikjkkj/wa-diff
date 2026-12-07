@@ -15,6 +15,7 @@ __d(
     "QPLInteractionTracingJoinUtils",
     "clearTimeout",
     "gkx",
+    "justknobx",
     "performanceNow",
     "requireDeferred",
     "runOnce",
@@ -33,44 +34,84 @@ __d(
       p = "maiba-terminal-response",
       _ = new Map(),
       f = new Set(),
-      g = new Map();
-    function h(e) {
+      g = new Set();
+    function h() {
+      try {
+        return r("justknobx")._("9028");
+      } catch (e) {
+        return !1;
+      }
+    }
+    function y() {
+      try {
+        return r("justknobx")._("9029");
+      } catch (e) {
+        return !1;
+      }
+    }
+    function C(e) {
+      if ((g.add(e), g.size > u)) {
+        var t = g.values().next().value;
+        t != null && g.delete(t);
+      }
+    }
+    function b(e, t) {
+      if (h()) {
+        var n = r("InteractionTracingMetrics").get(e);
+        if (
+          !(
+            (n == null ? void 0 : n.completed) != null ||
+            (n == null ? void 0 : n.wasCanceled) === !0
+          )
+        ) {
+          var o =
+            t != null
+              ? t
+              : r("AdsPerfInteractionsController").getActiveInteractionTraceAPI(
+                  e,
+                );
+          o == null || o.forceCompleteTrace();
+        }
+      }
+    }
+    var v = new Map();
+    function S(e) {
       return p + ":" + e;
     }
-    function y(e) {
+    function R(e) {
       var t = r("AdsPerfInteractionsController").getActiveInteractionTraceAPI(
         e,
       );
       t != null &&
         (_.set(e, t),
         t.lockInteractionLogging(p),
-        o("AdsPerfInteractionVCHolder").startVCHolder(e, h(e), m),
-        I(e, "in_flight"));
+        o("AdsPerfInteractionVCHolder").startVCHolder(e, S(e), m),
+        P(e, "in_flight"));
     }
-    function C(e) {
+    function L(e) {
       var t;
-      o("AdsPerfInteractionVCHolder").endVCHolder(e, h(e));
+      o("AdsPerfInteractionVCHolder").endVCHolder(e, S(e));
       var n =
         (t = _.get(e)) != null
           ? t
           : r("AdsPerfInteractionsController").getActiveInteractionTraceAPI(e);
       (n == null || n.unlockInteractionLogging(p), _.delete(e));
-      var a = g.get(e);
-      a != null && (r("clearTimeout")(a.timeoutID), g.delete(e));
+      var a = v.get(e);
+      a != null && (r("clearTimeout")(a.timeoutID), v.delete(e));
     }
-    var b = !1,
-      v = null,
-      S = new Map(),
-      R = new Set();
-    function L(e) {
+    var E = !1,
+      k = null,
+      I = new Map(),
+      T = new Set();
+    function D(e) {
       if ((f.add(e), f.size > u)) {
         var t = f.values().next().value;
         t != null && f.delete(t);
       }
     }
-    function E(e) {
+    function x(e) {
       var t, n, o, a;
-      if (!(f.has(e) || R.has(e) || !r("gkx")("14030"))) {
+      if (!(f.has(e) || T.has(e) || !r("gkx")("14030"))) {
         var i = r("InteractionTracingMetrics").get(e);
         i == null ||
           i.qplAction != null ||
@@ -83,7 +124,7 @@ __d(
           ((o = i.annotations) == null || (o = o.int) == null
             ? void 0
             : o.isError) === 1 ||
-          ne(
+          le(
             e,
             "FAIL",
             ((a = i.markerPoints) == null
@@ -94,41 +135,52 @@ __d(
           );
       }
     }
-    function k(e) {
-      (E(e), f.delete(e), C(e), R.delete(e), e === v && (b = !1));
+    function $(e, t) {
+      var n;
+      (t === void 0 && (t = !1), x(e));
+      var o =
+        (n = _.get(e)) != null
+          ? n
+          : r("AdsPerfInteractionsController").getActiveInteractionTraceAPI(e);
+      (f.delete(e),
+        g.delete(e),
+        L(e),
+        t && b(e, o),
+        T.delete(e),
+        e === k && (E = !1));
     }
-    function I(e, t) {
-      var n = g.get(e);
+    function P(e, t) {
+      var n = v.get(e);
       if (n != null) {
         if (n.phase === t || t === "in_flight") return;
         r("clearTimeout")(n.timeoutID);
       }
       var o = r("setTimeout")(
         function () {
-          (g.delete(e),
+          (v.delete(e),
             r("InteractionTracingMetrics").addAnnotation(
               e,
               "terminal_hold_timeout",
               t,
             ),
-            t === "in_flight" && D(e),
-            k(e));
+            t === "in_flight" && M(e),
+            $(e, !0));
         },
         t === "display" ? d : c,
       );
-      g.set(e, { phase: t, timeoutID: o });
+      v.set(e, { phase: t, timeoutID: o });
     }
-    function T(e) {
-      _.has(e) && I(e, "display");
+    function N(e) {
+      _.has(e) && P(e, "display");
     }
-    function D(e) {
+    function M(e) {
       var t,
         n =
           (t = r("InteractionTracingMetrics").get(e)) == null
             ? void 0
             : t.markerPoints;
       (n == null ? void 0 : n.final_token_received) == null &&
-        ne(
+        le(
           e,
           "FAIL",
           (n == null ? void 0 : n.request_sent_to_server) == null
@@ -136,18 +188,18 @@ __d(
             : "no_response",
         );
     }
-    var x = null,
-      $ = !1,
-      P = r("FBLogger")("axp_maiba_foundations_ux");
-    function N() {
+    var w = null,
+      A = !1,
+      F = r("FBLogger")("axp_maiba_foundations_ux");
+    function O() {
       var e,
-        t = v;
+        t = k;
       if (t != null) {
         (((e = r("InteractionTracingMetrics").get(t)) == null ||
         (e = e.markerPoints) == null
           ? void 0
-          : e.request_sent_to_server) != null && L(t),
-          k(t));
+          : e.request_sent_to_server) != null && D(t),
+          $(t));
         var n = r("InteractionTracingMetrics").get(t);
         if ((n == null ? void 0 : n.completed) != null) {
           var o = r(
@@ -157,7 +209,7 @@ __d(
         }
       }
     }
-    function M(t, n) {
+    function B(t, n) {
       t != null &&
         (r("InteractionTracingMetrics").addFirstMarkerPoint(
           t,
@@ -165,12 +217,12 @@ __d(
           "AppTiming",
           (e || (e = r("performanceNow")))(),
         ),
-        T(t));
+        N(t));
     }
-    function w(e, t) {
-      e == null || !R.has(e) || M(e, t);
+    function W(e, t) {
+      e == null || !T.has(e) || B(e, t);
     }
-    function A(e) {
+    function q(e) {
       var t;
       ((t = r("InteractionTracingMetrics").get(e)) == null
         ? void 0
@@ -181,7 +233,7 @@ __d(
           "AppTiming",
         );
     }
-    function F(e) {
+    function U(e) {
       var t,
         n =
           (t = r("InteractionTracingMetrics").get(e)) == null
@@ -200,7 +252,7 @@ __d(
               ? "timeout"
               : "other";
     }
-    function O(e) {
+    function V(e) {
       var t,
         n =
           (t = r("InteractionTracingMetrics").get(e)) == null
@@ -211,27 +263,37 @@ __d(
         r("InteractionTracingMetrics").addAnnotation(
           e,
           "response_undisplayed",
-          F(e),
+          U(e),
         );
     }
-    function B(t, n) {
-      t != null &&
+    function H(t, n) {
+      var o;
+      if (t != null) {
         (r("InteractionTracingMetrics").addFirstMarkerPoint(
           t,
           "final_token_displayed",
           "AppTiming",
           (e || (e = r("performanceNow")))(),
         ),
-        C(t));
+          C(t));
+        var a = f.has(t),
+          i =
+            (o = _.get(t)) != null
+              ? o
+              : r("AdsPerfInteractionsController").getActiveInteractionTraceAPI(
+                  t,
+                );
+        (L(t), a && (f.delete(t), g.delete(t), b(t, i)));
+      }
     }
-    function W(e) {
+    function G(e) {
       e != null &&
         r("gkx")("25671") &&
         r("InteractionTracingMetrics").addMetadata(e, "success_on_unload", 1);
     }
-    function q(e) {
+    function z(e) {
       var t,
-        n = v;
+        n = k;
       n != null &&
         (r("InteractionTracingMetrics").addAnnotationBoolean(
           n,
@@ -250,9 +312,9 @@ __d(
             "AppTiming",
           ));
     }
-    function U(e, t, n) {
+    function j(e, t, n) {
       var o,
-        a = n != null ? he(n) : v;
+        a = n != null ? Se(n) : k;
       a == null ||
         ((o = r("InteractionTracingMetrics").get(a)) == null
           ? void 0
@@ -269,7 +331,7 @@ __d(
           "AppTiming",
         ));
     }
-    function V(e) {
+    function K(e) {
       var t = e.message.toLowerCase();
       return t.includes("network") ||
         t.includes("failed to fetch") ||
@@ -279,7 +341,7 @@ __d(
         ? "network"
         : "server";
     }
-    function H() {
+    function Q() {
       var e, t;
       o("AdsHelpTrayUILoggerStoreUtils").logHelpTrayEvents("general", {
         event_type: "consent_mutation_success",
@@ -294,9 +356,9 @@ __d(
             : "",
       });
     }
-    function G(e) {
+    function X(e) {
       var t, n;
-      (P.warn("Error updating ads ai consent status", e.toString()),
+      (F.warn("Error updating ads ai consent status", e.toString()),
         o("AdsHelpTrayUILoggerStoreUtils").logHelpTrayEvents("general", {
           event_type: "consent_mutation_failure",
           source: "maiba_explicit_consent_guidance",
@@ -310,7 +372,7 @@ __d(
               : "",
         }));
     }
-    var z = r("runOnce")(function () {
+    var Y = r("runOnce")(function () {
       r("AdsPerfInteractionsController").addEventListener(
         o("MAIBAObservabilityUtils").getMAIBASendMessageInteractionName(),
         "end",
@@ -321,7 +383,7 @@ __d(
             n,
           )) == null ||
             t.onBeforeLog(function () {
-              return O(n);
+              return V(n);
             }),
             r("InteractionTracingMetrics").addMarkerPoint(
               n,
@@ -332,8 +394,8 @@ __d(
         },
       );
     });
-    function j(e) {
-      var t = e != null ? e : v;
+    function J(e) {
+      var t = e != null ? e : k;
       t != null &&
         r("InteractionTracingMetrics").addAnnotationBoolean(
           t,
@@ -341,8 +403,8 @@ __d(
           !0,
         );
     }
-    function K(e, t) {
-      P.warn(
+    function Z(e, t) {
+      F.warn(
         t != null
           ? "Send message mutation called by '" +
               e +
@@ -354,16 +416,16 @@ __d(
               "' with empty string ECID with no entry point.",
       );
     }
-    function Q(e, t) {
+    function ee(e, t) {
       if (e !== "") {
-        if (!S.has(e) && S.size >= u) {
-          var n = S.keys().next().value;
-          n != null && S.delete(n);
+        if (!I.has(e) && I.size >= u) {
+          var n = I.keys().next().value;
+          n != null && I.delete(n);
         }
-        S.set(e, t);
+        I.set(e, t);
       }
     }
-    function X(e) {
+    function te(e) {
       var t = o(
         "MAIBACommerceManagerPageContext",
       ).getMAIBACommerceManagerPageContext();
@@ -380,7 +442,7 @@ __d(
             t.product_set_id,
           ));
     }
-    function Y(e) {
+    function ne(e) {
       var t = e.containsAttachment,
         n = e.entrypoint,
         a = e.externalConversationId,
@@ -400,26 +462,26 @@ __d(
         o(
           "AdsHelpTrayIPChatUILogger",
         ).logAdsAIMarketingProEntrypointConversations(n, a),
-        (x = null),
-        ($ = !1),
-        N(),
-        (b = s));
-      var C = r("AdsPerfInteractionsController").startInteraction(
+        (w = null),
+        (A = !1),
+        O(),
+        (E = s));
+      var y = r("AdsPerfInteractionsController").startInteraction(
         o("MAIBAObservabilityUtils").getMAIBASendMessageInteractionName(),
         c === "SHADOW"
           ? r("AdsAIUserInteractionSources").SHADOW_TRAFFIC
           : r("AdsAIUserInteractionSources").USER_SENT_MESSAGE_IN_CHAT,
         { isVeryLongInteraction: !0 },
       );
-      ((v = C), y(C), Q(d, C), s && R.add(C));
-      var S = o("ALToolTab").getCurrentToolTab(),
-        L = S.tab,
-        E = S.tool;
+      ((k = y), R(y), ee(d, y), s && T.add(y));
+      var C = o("ALToolTab").getCurrentToolTab(),
+        b = C.tab,
+        v = C.tool;
       return (
         r("AdsPerfInteractionsController").addCustomInteractionAnnotation(
           o("MAIBAObservabilityUtils").getMAIBASendMessageComponentName(),
           {
-            app_surface: E,
+            app_surface: v,
             contains_attachment: t,
             contains_quote: g != null,
             conversation_id: a,
@@ -438,25 +500,25 @@ __d(
               g != null && g.source
                 ? (g == null ? void 0 : g.source) === "FROM_PAGE"
                 : null,
-            referrer_tab: L != null ? L : "",
-            referrer_tool: E != null ? E : "",
+            referrer_tab: b != null ? b : "",
+            referrer_tool: v != null ? v : "",
           },
         ),
         h != null &&
           r("InteractionTracingMetrics").addAnnotation(
-            C,
+            y,
             "send_message_version",
             h,
           ),
-        X(C),
-        z(),
-        r("InteractionTracingMetrics").addJoinId(C, d),
+        te(y),
+        Y(),
+        r("InteractionTracingMetrics").addJoinId(y, d),
         r("gkx")("15770") &&
-          r("InteractionTracingMetrics").addAnnotation(C, "user_query", u),
-        C
+          r("InteractionTracingMetrics").addAnnotation(y, "user_query", u),
+        y
       );
     }
-    function J(e) {
+    function re(e) {
       (r("InteractionTracingMetrics").addMarkerPoint(
         e,
         "request_sent_to_server",
@@ -467,14 +529,14 @@ __d(
           0,
         ));
     }
-    function Z(e) {
+    function oe(e) {
       r("InteractionTracingMetrics").addMarkerPoint(
         e,
         "collecting_client_context_start",
         "AppTiming",
       );
     }
-    function ee(e, t) {
+    function ae(e, t) {
       (r("InteractionTracingMetrics").addMarkerPoint(
         e,
         "collecting_client_context_end",
@@ -487,7 +549,7 @@ __d(
             t,
           ));
     }
-    function te(e) {
+    function ie(e) {
       (o("QPLInteractionTracingJoinUtils").addAlignmentPointForInteraction(
         e,
         3,
@@ -498,10 +560,10 @@ __d(
           "AppTiming",
         ));
     }
-    function ne(e, t, n) {
+    function le(e, t, n) {
       if (e != null) {
         if (
-          (L(e),
+          (D(e),
           n != null &&
             r("InteractionTracingMetrics").addAnnotation(
               e,
@@ -519,42 +581,45 @@ __d(
         }
       }
     }
-    function re(e, t, n, r) {
+    function se(e, t, n, r) {
       (t === void 0 && (t = "SUCCESS"),
-        ne(e, t, n),
-        e != null && (t === "SUCCESS" && r === !0 ? T(e) : k(e)));
+        le(e, t, n),
+        e != null &&
+          (t === "SUCCESS" && r === !0 && !g.has(e)
+            ? N(e)
+            : $(e, t !== "CANCEL")));
     }
-    function oe(e) {
-      (L(e), k(e));
+    function ue(e) {
+      (D(e), $(e));
     }
-    function ae(e, t) {
-      (t != null && (L(t), k(t)),
+    function ce(e, t) {
+      (t != null && (D(t), $(t)),
         r("AdsPerfInteractionsController").annotateFailure(
           o("MAIBAObservabilityUtils").getMAIBASendMessageComponentName(),
           i.id,
           { error: e },
         ));
     }
-    function ie(e) {
+    function de(e) {
       r("InteractionTracingMetrics").addMarkerPoint(
         e,
         "v2_mutation_load_start",
         "AppTiming",
       );
     }
-    function le(e) {
+    function me(e) {
       r("InteractionTracingMetrics").addMarkerPoint(
         e,
         "v2_mutation_load_end",
         "AppTiming",
       );
     }
-    function se(e) {
-      var t = v;
+    function pe(e) {
+      var t = k;
       t == null ||
-        !b ||
-        $ ||
-        (($ = !0),
+        !E ||
+        A ||
+        ((A = !0),
         r("InteractionTracingMetrics").addMarkerPoint(
           t,
           "subscription_data_received",
@@ -571,22 +636,22 @@ __d(
           e,
         ));
     }
-    function ue(e) {
+    function _e(e) {
       r("InteractionTracingMetrics").addMarkerPoint(
         e,
         "v3_mutation_ack_received",
         "AppTiming",
       );
     }
-    function ce() {
-      v != null &&
+    function fe() {
+      k != null &&
         r("InteractionTracingMetrics").addMarkerPoint(
-          v,
+          k,
           "mutation_completed",
           "AppTiming",
         );
     }
-    function de(e, t) {
+    function ge(e, t) {
       if (t == null) {
         r("AdsPerfInteractionsController").annotateFailure(
           o("MAIBAObservabilityUtils").getMAIBASendMessageComponentName(),
@@ -623,14 +688,14 @@ __d(
           i.id,
           { error: e },
         ),
-        k(n));
+        $(n));
       var a = r("InteractionTracingMetrics").get(n);
       a != null &&
         a.completed == null &&
         r("InteractionTracingMetrics").complete(n);
     }
-    function me(e, t) {
-      var n = t != null ? t : v;
+    function he(e, t) {
+      var n = t != null ? t : k;
       n != null &&
         (r("InteractionTracingMetrics").addAnnotation(
           n,
@@ -645,40 +710,40 @@ __d(
         r("InteractionTracingMetrics").addAnnotation(
           n,
           "subscription_error_type",
-          V(e),
+          K(e),
         ),
-        t == null && (x = e));
+        t == null && (w = e));
     }
-    function pe(e) {
-      v != null &&
-        r("InteractionTracingMetrics").addAnnotation(v, "recovery_trigger", e);
+    function ye(e) {
+      k != null &&
+        r("InteractionTracingMetrics").addAnnotation(k, "recovery_trigger", e);
     }
-    function _e(e) {
-      if (v != null) {
+    function Ce(e) {
+      if (k != null) {
         if (
           (r("InteractionTracingMetrics").addAnnotation(
-            v,
+            k,
             "recovery_outcome",
             e,
           ),
-          e === "fail" && x != null)
+          e === "fail" && w != null)
         ) {
-          var t = x;
+          var t = w;
           r("AdsPerfInteractionsController").annotateFailure(
             o("MAIBAObservabilityUtils").getMAIBASendMessageComponentName(),
             i.id,
             { error: t },
           );
         }
-        x = null;
+        w = null;
       }
     }
-    function fe(e, t, n) {
+    function be(e, t, n) {
       e === void 0 && (e = "SUCCESS");
-      var r = t != null ? t : v;
-      r == null || !R.has(r) || (ne(r, e, n), k(r));
+      var r = t != null ? t : k;
+      r == null || !T.has(r) || (le(r, e, n), $(r));
     }
-    function ge(e, t, n) {
+    function ve(e, t, n) {
       var r = [],
         a = [],
         i = [];
@@ -713,48 +778,49 @@ __d(
         event: "copilot_organic_in_editor",
       });
     }
-    function he(e, t) {
+    function Se(e, t) {
       var n;
-      return e == null ? null : (n = S.get(e)) != null ? n : null;
+      return e == null ? null : (n = I.get(e)) != null ? n : null;
     }
-    function ye(e, t) {
-      return e == null ? b : R.has(e);
+    function Re(e, t) {
+      return e == null ? E : T.has(e);
     }
-    var Ce = {
-      logBeforeCommitMutation: J,
-      logBotResponseDelivered: W,
-      logCompleteResponseDisplayed: B,
-      logCompleteResponseReceived: M,
-      logConsentUpdateError: G,
-      logConsentUpdateSuccess: H,
-      logCopilotOrganicInEditor: ge,
-      logEmptyStringECIDOrigin: K,
-      logErrorNoticeShown: j,
-      logFirstAnswerChunkReceived: A,
-      logFirstMutationResponse: te,
-      logGetClientContextEnd: ee,
-      logGetClientContextStart: Z,
-      logMutationCancelled: oe,
-      logMutationComplete: re,
-      logMutationError: ae,
-      logR23ConfirmationCardMounted: q,
-      logR23PlanCardMounted: U,
-      logRecoveryAttempt: pe,
-      logRecoveryOutcome: _e,
-      logSendMessageStart: Y,
-      logSubscriptionError: me,
-      logTerminalResponseReceived: w,
-      logV2MutationLoadEnd: le,
-      logV2MutationLoadStart: ie,
-      logV3FlowComplete: fe,
-      logV3MutationAck: ue,
-      logV3MutationCompleted: ce,
-      logV3MutationFailed: de,
-      logV3SubscriptionDataReceived: se,
+    var Le = {
+      isV2ReceivedResponseSuccessEnabled: y,
+      logBeforeCommitMutation: re,
+      logBotResponseDelivered: G,
+      logCompleteResponseDisplayed: H,
+      logCompleteResponseReceived: B,
+      logConsentUpdateError: X,
+      logConsentUpdateSuccess: Q,
+      logCopilotOrganicInEditor: ve,
+      logEmptyStringECIDOrigin: Z,
+      logErrorNoticeShown: J,
+      logFirstAnswerChunkReceived: q,
+      logFirstMutationResponse: ie,
+      logGetClientContextEnd: ae,
+      logGetClientContextStart: oe,
+      logMutationCancelled: ue,
+      logMutationComplete: se,
+      logMutationError: ce,
+      logR23ConfirmationCardMounted: z,
+      logR23PlanCardMounted: j,
+      logRecoveryAttempt: ye,
+      logRecoveryOutcome: Ce,
+      logSendMessageStart: ne,
+      logSubscriptionError: he,
+      logTerminalResponseReceived: W,
+      logV2MutationLoadEnd: me,
+      logV2MutationLoadStart: de,
+      logV3FlowComplete: be,
+      logV3MutationAck: _e,
+      logV3MutationCompleted: fe,
+      logV3MutationFailed: ge,
+      logV3SubscriptionDataReceived: pe,
     };
-    ((l.getMAIBASendInteractionID = he),
-      (l.isV3FlowActive = ye),
-      (l.sendMessageLogger = Ce));
+    ((l.getMAIBASendInteractionID = Se),
+      (l.isV3FlowActive = Re),
+      (l.sendMessageLogger = Le));
   },
   98,
 );

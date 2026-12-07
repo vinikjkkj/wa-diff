@@ -16,10 +16,13 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = r("requireDeferred")("MAIBABSHCaseConversationCache").__setRef(
-      "MAIBAChatAppUIActions",
-    );
-    function s() {
+    var e = r("requireDeferred")("MAIBABSHCaseClickOrder").__setRef(
+        "MAIBAChatAppUIActions",
+      ),
+      s = r("requireDeferred")("MAIBABSHCaseConversationCache").__setRef(
+        "MAIBAChatAppUIActions",
+      );
+    function u() {
       r("gkx")("18058") &&
         r("promiseDone")(
           r("JSResource")("MAIBAWarmCacheImpl")
@@ -30,7 +33,7 @@ __d(
             }),
         );
     }
-    function u() {
+    function c() {
       r("promiseDone")(
         r("JSResource")("MAIBAWarmCacheImpl")
           .__setRef("MAIBAChatAppUIActions")
@@ -40,7 +43,7 @@ __d(
           }),
       );
     }
-    function c(e) {
+    function d(e) {
       (e == null ? void 0 : e.pendingUserInput) != null ||
         !r("gkx")("27470") ||
         r("requestIdleCallback")(function () {
@@ -54,17 +57,29 @@ __d(
           );
         });
     }
-    function d(e) {
-      o("MAIBAChatAppStore").shouldUseLaminarForMAIBA()
-        ? (r("MAIBAChatAppAction").dispatch(e, {
-            line: "85",
-            module: "MAIBAChatAppUIActions.js",
-            moduleID: i.id,
-          }),
-          o("MAIBAChatAppStore").dispatch(e))
-        : (o("MAIBAChatAppStore").dispatch(e), S());
-    }
     function m(e) {
+      var t,
+        n,
+        r = (t = e.windowAction) == null ? void 0 : t.actionType,
+        o = (n = e.chatAction) == null ? void 0 : n.entrypoint;
+      return (
+        r === "close" ||
+        (o !== "BUSINESS_SUPPORT_HOME_VIEW_DETAILS" &&
+          (r === "toggle" || o != null))
+      );
+    }
+    function p(e) {
+      (m(e) && y(),
+        o("MAIBAChatAppStore").shouldUseLaminarForMAIBA()
+          ? (r("MAIBAChatAppAction").dispatch(e, {
+              line: "101",
+              module: "MAIBAChatAppUIActions.js",
+              moduleID: i.id,
+            }),
+            o("MAIBAChatAppStore").dispatch(e))
+          : (o("MAIBAChatAppStore").dispatch(e), E()));
+    }
+    function _(e) {
       if (
         o("MAIBAChatAppStore").getState().surfaceMode !== "canvas" ||
         !o("MAIBACanvasExitGuard").hasCanvasExitGuard()
@@ -80,7 +95,7 @@ __d(
           }),
       );
     }
-    function p(e, t, n) {
+    function f(e, t, n) {
       if (
         !o("AdsAIUtils").getIsAdsAIBetaM2AvailableOnCurrentSurface(
           "toggleMAIBAChatAppOpen:" + (t != null ? t : "unknown"),
@@ -97,10 +112,10 @@ __d(
         );
         return;
       }
-      (u(),
-        o("MAIBAChatAppStore").getState().isMAIBAChatAppOpen || (s(), c(e)),
-        m(function () {
-          d({
+      (c(),
+        o("MAIBAChatAppStore").getState().isMAIBAChatAppOpen || (u(), d(e)),
+        _(function () {
+          p({
             windowAction: { actionType: "toggle" },
             chatAction: {
               actionType: "open",
@@ -110,12 +125,12 @@ __d(
           });
         }));
     }
-    function _() {
-      m(function () {
-        d({ windowAction: { actionType: "close" } });
+    function g() {
+      _(function () {
+        p({ windowAction: { actionType: "close" } });
       });
     }
-    function f(e, t, n, r, a, i) {
+    function h(e, t, n, r, a, i) {
       var l;
       if (
         !o("AdsAIUtils").getIsAdsAIBetaM2AvailableOnCurrentSurface(
@@ -134,11 +149,11 @@ __d(
           ),
           !1
         );
-      (u(),
-        o("MAIBAChatAppStore").getState().isMAIBAChatAppOpen || (s(), c(e)));
-      var p = function () {
+      (c(),
+        o("MAIBAChatAppStore").getState().isMAIBAChatAppOpen || (u(), d(e)));
+      var s = function () {
           (a == null || a(),
-            d({
+            p({
               igBoostLoggingSource: i != null ? i : null,
               chatAction: {
                 actionType: "open",
@@ -153,21 +168,26 @@ __d(
               },
             }));
         },
-        _ =
+        m =
           e.externalConversationId !==
           ((l = o("MAIBAChatAppStore").getState().selectedChatState) == null
             ? void 0
             : l.externalConversationId);
-      return (_ ? m(p) : p(), !0);
+      return (m ? _(s) : s(), !0);
     }
-    function g(t) {
-      var n = r("CurrentUser").getPossiblyNonFacebookUserID();
+    function y() {
       e.onReadyImmediately(function (e) {
-        e.invalidateBSHCaseConversation(n, t);
+        return e.noteBSHCaseChatOpened();
       });
     }
-    function h(e) {
-      d({
+    function C(e) {
+      var t = r("CurrentUser").getPossiblyNonFacebookUserID();
+      s.onReadyImmediately(function (n) {
+        n.invalidateBSHCaseConversation(t, e);
+      });
+    }
+    function b(e) {
+      p({
         windowAction: {
           actionType: "resize",
           chatWindowWidth:
@@ -175,9 +195,9 @@ __d(
         },
       });
     }
-    function y(e) {
+    function v(e) {
       var t = function () {
-        d({
+        p({
           windowAction: {
             actionType: "resize",
             chatWindowWidth: o("MAIBAChatConstants").DEFAULT_CHAT_WINDOW_WIDTH,
@@ -186,10 +206,10 @@ __d(
           },
         });
       };
-      e ? t() : m(t);
+      e ? t() : _(t);
     }
-    function C() {
-      d({
+    function S() {
+      p({
         windowAction: {
           actionType: "resize",
           chatWindowWidth: o("MAIBAChatConstants").DEFAULT_CHAT_WINDOW_WIDTH,
@@ -199,8 +219,8 @@ __d(
         },
       });
     }
-    function b() {
-      d({
+    function R() {
+      p({
         windowAction: {
           actionType: "resize",
           isFullScreen: !1,
@@ -209,8 +229,8 @@ __d(
         },
       });
     }
-    function v(e) {
-      d({
+    function L(e) {
+      p({
         windowAction: babelHelpers.extends(
           { actionType: "resize", surfaceMode: e ? "canvas" : "none" },
           e
@@ -219,7 +239,7 @@ __d(
         ),
       });
     }
-    function S() {
+    function E() {
       var e = o("MAIBAChatAppStore").getState();
       r("MAIBAChatAppAction").dispatch(
         {
@@ -232,25 +252,26 @@ __d(
             surfaceMode: e.surfaceMode,
           },
         },
-        { line: "318", module: "MAIBAChatAppUIActions.js", moduleID: i.id },
+        { line: "340", module: "MAIBAChatAppUIActions.js", moduleID: i.id },
       );
     }
-    function R() {
+    function k() {
       r("JSResource")("MAIBAThreadsInbox.react")
         .__setRef("MAIBAChatAppUIActions")
         .preload();
     }
-    ((l.toggleMAIBAChatAppOpen = p),
-      (l.closeMAIBAChatApp = _),
-      (l.openMAIBAChatThread = f),
-      (l.reportMAIBAConversationUnavailable = g),
-      (l.updateMAIBAChatWindowWidth = h),
-      (l.toggleMAIBAChatAppFullScreen = y),
-      (l.resetMAIBAChatWindowStateOnClose = C),
-      (l.enterMAIBAWorkspaceMode = b),
-      (l.toggleMAIBAChatCanvasMode = v),
-      (l.noopUpdater = S),
-      (l.preloadMAIBAChatApp = R));
+    ((l.toggleMAIBAChatAppOpen = f),
+      (l.closeMAIBAChatApp = g),
+      (l.openMAIBAChatThread = h),
+      (l.noteMAIBABSHCaseChoice = y),
+      (l.reportMAIBAConversationUnavailable = C),
+      (l.updateMAIBAChatWindowWidth = b),
+      (l.toggleMAIBAChatAppFullScreen = v),
+      (l.resetMAIBAChatWindowStateOnClose = S),
+      (l.enterMAIBAWorkspaceMode = R),
+      (l.toggleMAIBAChatCanvasMode = L),
+      (l.noopUpdater = E),
+      (l.preloadMAIBAChatApp = k));
   },
   98,
 );

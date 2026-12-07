@@ -13,6 +13,7 @@ __d(
     "WAWebApiParticipantStore",
     "WAWebApiTasksScheduledTime",
     "WAWebApiTextStatus",
+    "WAWebBackendApi",
     "WAWebBizBroadcastCampaignCleanup",
     "WAWebCTWAGatingUtils",
     "WAWebCanonicalGating",
@@ -165,6 +166,7 @@ __d(
         q.TaskType.CLEANUP_3PD_SIGNALS_TABLE,
         q.TaskType.CLEANUP_STALE_CAMPAIGNS,
         q.TaskType.REFRESH_AUDIENCE_EXPRESSIONS,
+        q.TaskType.REFRESH_FOR_YOU_SUGGESTION,
       ],
       J = [q.TaskType.LOG_DB_ROW_COUNTS, q.TaskType.MONITOR_DB_STORAGE];
     function Z(t) {
@@ -1542,12 +1544,47 @@ __d(
                                                                                                         6
                                                                                                       );
                                                                                                     }
-                                                                                                  : (function () {
-                                                                                                      throw Error(
-                                                                                                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                                                                                                          t,
-                                                                                                      );
-                                                                                                    })();
+                                                                                                  : t ===
+                                                                                                      o(
+                                                                                                        "WAWebTasksTaskType",
+                                                                                                      )
+                                                                                                        .TaskType
+                                                                                                        .REFRESH_FOR_YOU_SUGGESTION
+                                                                                                    ? async function (
+                                                                                                        e,
+                                                                                                      ) {
+                                                                                                        return (
+                                                                                                          e ||
+                                                                                                            (await o(
+                                                                                                              "WAWebABPropsCache",
+                                                                                                            ).waitForABPropConfigsReady(),
+                                                                                                            o(
+                                                                                                              "WAWebABProps",
+                                                                                                            ).getABPropConfigValue(
+                                                                                                              "smb_web_bb_home_for_you_enabled",
+                                                                                                              {
+                                                                                                                suppressExposure:
+                                                                                                                  !0,
+                                                                                                              },
+                                                                                                            ) &&
+                                                                                                              o(
+                                                                                                                "WAWebBackendApi",
+                                                                                                              ).frontendFireAndForget(
+                                                                                                                "refreshBizBroadcastForYouSuggestion",
+                                                                                                                {},
+                                                                                                              )),
+                                                                                                          o(
+                                                                                                            "WATimeUtils",
+                                                                                                          )
+                                                                                                            .DAY_SECONDS
+                                                                                                        );
+                                                                                                      }
+                                                                                                    : (function () {
+                                                                                                        throw Error(
+                                                                                                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                                                                                                            t,
+                                                                                                        );
+                                                                                                      })();
     }
     function ee() {
       K.load()

@@ -33,14 +33,11 @@ __d(
     }
     ((u.doc = "Fetch ad account nonce"), (u.paramsToExecute = []));
     function c() {
-      return (
-        r("vulture")("GSciVwdquBD-ObmwJ8QWlaPVsEk="),
-        o("WAWebFetchAdAccountToken")
-          .fetchToken(!0)
-          .then(function (e) {
-            r("vulture")("s63jJ1PGqWTGm2bnH-f3p06vy78=");
-          })
-      );
+      return o("WAWebFetchAdAccountToken")
+        .fetchToken(!0)
+        .then(function (e) {
+          r("vulture")("s63jJ1PGqWTGm2bnH-f3p06vy78=");
+        });
     }
     ((c.doc = "Fetch ad account token"), (c.paramsToExecute = []));
     function d(e) {
@@ -90,8 +87,7 @@ __d(
       o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
         s.jsx(r("WAWebCTWADebugDrawer.react"), {
           onBack: function () {
-            (r("vulture")("0WBCHgWL4byV7agMJ7iHvevqeD4="),
-              o("WAWebDrawerManager").DrawerManager.closeDrawerLeft());
+            o("WAWebDrawerManager").DrawerManager.closeDrawerLeft();
           },
         }),
       );

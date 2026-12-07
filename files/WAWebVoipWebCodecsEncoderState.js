@@ -65,21 +65,21 @@ __d(
         }
       );
     }
-    async function L(e) {
-      if (typeof window.VideoEncoder != "function") return !1;
-      if (E()) return x(window.VideoEncoder, e);
+    async function L(e, t) {
+      if ((t === void 0 && (t = !1), typeof window.VideoEncoder != "function"))
+        return "unsupported";
+      if (I()) return P(window.VideoEncoder, e);
       try {
-        var t = await window.VideoEncoder.isConfigSupported({
-            codec: d,
-            width: 320,
-            height: 240,
-            hardwareAcceleration: "prefer-hardware",
-            latencyMode: "realtime",
-            bitrateMode: "variable",
-            avc: { format: "annexb" },
-          }),
-          n = t.supported;
-        return typeof n == "boolean" && n;
+        var n = await window.VideoEncoder.isConfigSupported(
+            babelHelpers.extends({ codec: d }, t ? k : E, {
+              hardwareAcceleration: "prefer-hardware",
+              latencyMode: "realtime",
+              bitrateMode: "variable",
+              avc: { format: "annexb" },
+            }),
+          ),
+          r = n.supported;
+        return typeof r == "boolean" && r ? "supported" : "unsupported";
       } catch (e) {
         return (
           o("WALogger").LOG(
@@ -90,20 +90,22 @@ __d(
               ])),
             e,
           ),
-          !1
+          "threw"
         );
       }
     }
-    function E() {
+    var E = { width: 320, height: 240 },
+      k = { width: 640, height: 480 };
+    function I() {
       return /Firefox\//.test(navigator.userAgent);
     }
-    function k() {
-      return E() ? "no-preference" : "prefer-hardware";
+    function T() {
+      return I() ? "no-preference" : "prefer-hardware";
     }
-    var I = 1e3,
-      T = 320,
-      D = 240;
-    function x(e, t) {
+    var D = 1e3,
+      x = 320,
+      $ = 240;
+    function P(e, t) {
       return new Promise(function (n) {
         var r = 0,
           a = !1,
@@ -111,7 +113,7 @@ __d(
           l = Date.now(),
           s = globalThis.setTimeout(function () {
             return u("timeout", "timed out");
-          }, I);
+          }, D);
         function u(e, r, u) {
           if (!a) {
             ((a = !0),
@@ -129,7 +131,7 @@ __d(
               d,
             ),
               t(e, d, u),
-              n(e === "supported"));
+              n(e));
           }
         }
         try {
@@ -139,20 +141,20 @@ __d(
                 r++;
               },
               error: function (t) {
-                return u("unsupported", t.name, $(t));
+                return u("unsupported", t.name, N(t));
               },
             })),
             i.configure({
               codec: d,
-              width: T,
-              height: D,
+              width: x,
+              height: $,
               bitrate: 3e5,
               framerate: 15,
-              hardwareAcceleration: k(),
+              hardwareAcceleration: T(),
               bitrateMode: "variable",
               avc: { format: "annexb" },
             }),
-            !P(i))
+            !M(i))
           ) {
             u("unsupported", "VideoFrame unavailable", "other");
             return;
@@ -164,15 +166,15 @@ __d(
                 : u("unsupported", "no output", "no_output");
             },
             function (e) {
-              return u("unsupported", String(e), $(e));
+              return u("unsupported", String(e), N(e));
             },
           );
         } catch (e) {
-          u("unsupported", String(e), $(e));
+          u("unsupported", String(e), N(e));
         }
       });
     }
-    function $(e) {
+    function N(e) {
       var t = e instanceof Error ? e.name : null;
       return t === "EncodingError"
         ? "encoding_error"
@@ -180,13 +182,13 @@ __d(
           ? "not_supported_error"
           : "other";
     }
-    function P(e) {
+    function M(e) {
       var t = r("WAWebVoipVideoFrameCtor")();
       if (t == null) return !1;
-      var n = new t(new Uint8Array((T * D * 3) / 2), {
+      var n = new t(new Uint8Array((x * $ * 3) / 2), {
         format: "I420",
-        codedWidth: T,
-        codedHeight: D,
+        codedWidth: x,
+        codedHeight: $,
         timestamp: 0,
       });
       try {
@@ -196,7 +198,7 @@ __d(
       }
       return !0;
     }
-    function N() {
+    function w() {
       (g.clear(), y.clear());
     }
     ((l.WEBCODECS_H264_CODEC = d),
@@ -207,9 +209,9 @@ __d(
       (l.setWebCodecsEncoderEnabled = S),
       (l.subscribeToEncodeParamsChanges = R),
       (l.checkEncoderSupport = L),
-      (l.isFirefoxUserAgent = E),
-      (l.getInitialHardwareAcceleration = k),
-      (l.resetWebCodecsEncoderState = N));
+      (l.isFirefoxUserAgent = I),
+      (l.getInitialHardwareAcceleration = T),
+      (l.resetWebCodecsEncoderState = w));
   },
   98,
 );

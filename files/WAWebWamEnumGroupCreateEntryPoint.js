@@ -35,6 +35,7 @@ __d(
       POLLS: 30,
       LINKED_GROUP_CALL: 31,
       CONTACTS_TAB_NEW_MENU: 32,
+      EVENT: 33,
     });
     i.GROUP_CREATE_ENTRY_POINT = e;
   },

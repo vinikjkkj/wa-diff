@@ -129,6 +129,7 @@ __d(
         closedWithoutErrorSinceMs: null,
         fallbackRecreateAtMs: null,
         fallbackFirstFailureAt: null,
+        fallbackHardError: null,
       };
     }
     function _e(e) {

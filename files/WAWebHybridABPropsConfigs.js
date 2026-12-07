@@ -596,6 +596,7 @@ __d(
       username_lid_migration_calling: [21890, "bool", !1, !1],
       username_max_length: [20459, "int", 35, 35],
       username_min_length: [20494, "int", 3, 3],
+      username_on_companion_mode: [45874, "int", 1, 1],
       username_search: [15956, "bool", !1, !1],
       username_suggestions_enabled: [21984, "bool", !1, !1],
       vid_port_enable_capture_fps_median_filter: [29214, "bool", !1, !1],

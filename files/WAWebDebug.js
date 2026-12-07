@@ -251,7 +251,6 @@ __d(
     b.doc = "Clear all model and offd local storage, and reload";
     async function v() {
       return (
-        r("vulture")("ShDfUikUBg9DfW0RmQ-piuHkfA0="),
         await o("WAWebUserPrefsMultiDevice").clearRegistrationInfo(),
         Promise.all([
           o("WAWebModelStorage").destroy(),
@@ -270,18 +269,15 @@ __d(
     }
     v.doc = "Sign out";
     function S(e) {
-      return (
-        r("vulture")("KGOlDHYvRcqwx90CXbCP0N13W50="),
-        o("WAWebSyncDeviceAdvDeviceListJob")
-          .syncDeviceListJob(
-            e.map(function (e) {
-              return o("WAWebWidFactory").createUserWidOrThrow(e);
-            }),
-            null,
-            null,
-          )
-          .then(r("WAWebNoop"))
-      );
+      return o("WAWebSyncDeviceAdvDeviceListJob")
+        .syncDeviceListJob(
+          e.map(function (e) {
+            return o("WAWebWidFactory").createUserWidOrThrow(e);
+          }),
+          null,
+          null,
+        )
+        .then(r("WAWebNoop"));
     }
     S.doc = "Sync device list to a list of user jids";
     function R(e, t) {
@@ -448,8 +444,7 @@ __d(
     P.doc =
       "Returns the decoded message object of the given futureproof message";
     async function N() {
-      (r("vulture")("xpJsYlq1cmms5DU77u6qof_DxxM="),
-        r("WAWebNetworkStatus").simulateNetworkStatus(!1),
+      (r("WAWebNetworkStatus").simulateNetworkStatus(!1),
         (o("WAWebSocketModel").Socket.socket = null),
         (o("WAWebSocketModel").Socket.state = o(
           "WAWebSocketConstants",
@@ -462,13 +457,11 @@ __d(
         ));
     }
     async function M() {
-      (r("vulture")("wVGeBDuPznGVq2w5beubywhF9h4="),
-        r("WAWebNetworkStatus").simulateNetworkStatus(!0),
+      (r("WAWebNetworkStatus").simulateNetworkStatus(!0),
         await o("WAWebStartBackend").startBackend());
     }
     async function w() {
-      (r("vulture")("1_lZqGlBRya20uEWddoF8XrgOpM="),
-        o("WAWebBackendEventBus").BackendEventBus.triggerReconnectSocket());
+      o("WAWebBackendEventBus").BackendEventBus.triggerReconnectSocket();
     }
     async function A(e) {
       r("vulture")("Yfre-WH_D5L71Z29gcyeo8_PM74=");
@@ -483,10 +476,7 @@ __d(
     }
     F.doc = "Set the next N message decryptions to fail";
     function O() {
-      return (
-        r("vulture")("XeeHIDVEnSEINB_nwjQX4litIXQ="),
-        o("WAWebUserPrefsMultiDeviceDebug").getDebugDecryptFail()
-      );
+      return o("WAWebUserPrefsMultiDeviceDebug").getDebugDecryptFail();
     }
     O.doc = "Check how many more message decryptions are set to fail";
     function B(e) {

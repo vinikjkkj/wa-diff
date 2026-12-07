@@ -33,7 +33,6 @@ __d(
     "AdsWhatsAppPlacementUtils",
     "adsIGLoginPlacementUtils",
     "getFilteredPositionsWithParentEligibleParentPlacementAndSoftOptOut",
-    "gkx",
     "immutable",
     "isConsiderationPlacementLocked",
   ],
@@ -77,15 +76,14 @@ __d(
         name: r("AdsPlacementPositionLabelConstant").search,
         nameWithPlatform: s._(/*BTDS*/ ""),
         mediaRecommendation: {
-          copy: r("gkx")("15469")
-            ? r("AdsPlacementCopy").POSITION_MEDIA_RECOMMENDATION.FB_SEARCH_GRID
-            : r("AdsPlacementCopy").POSITION_MEDIA_RECOMMENDATION.FB_SEARCH,
+          copy: r("AdsPlacementCopy").POSITION_MEDIA_RECOMMENDATION
+            .FB_SEARCH_GRID,
           imageCrop: r("AdImageSpecCropKeys")["191x100"],
           videoCrop: "16:9",
         },
         apiPosition: "search",
-        placementImage: r("gkx")("15469") ? u("903715") : u("1000183"),
-        placementPreviewImage: r("gkx")("15469") ? u("903715") : u("1000183"),
+        placementImage: u("903715"),
+        placementPreviewImage: u("903715"),
         platformKey: "facebook",
         isEnabled: function (t) {
           return !0;
@@ -208,13 +206,11 @@ __d(
         },
         adsetValidators: [r("AdsCampaignFacebookSearchPositionValidator")],
         getPlacementSpecificPreviewInfo: function (t) {
-          return r("gkx")("15469")
-            ? {
-                placement: "search",
-                squareAdsPreviewImage: u("903715"),
-                verticalAdsPreviewImage: u("903716"),
-              }
-            : null;
+          return {
+            placement: "search",
+            squareAdsPreviewImage: u("903715"),
+            verticalAdsPreviewImage: u("903716"),
+          };
         },
         getPreviews: function (t) {
           var e = [],

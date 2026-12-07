@@ -4,6 +4,7 @@ __d(
     "WATimeUtils",
     "WAWebBizBroadcastCampaignAPI",
     "WAWebBizBroadcastDeviceCapabilityCommon",
+    "WAWebBizBroadcastForYouRefresh",
     "WAWebBizBroadcastRecipientLimitCommon",
     "WAWebBizBroadcastSystemMessageManager",
     "WAWebBizBroadcastTos",
@@ -111,14 +112,24 @@ __d(
     ((d.doc =
       "Complete all PROCESSING campaigns for the active broadcast chat (E2E)"),
       (d.paramsToExecute = []));
-    var m = {
+    async function m() {
+      var e = await o(
+        "WAWebBizBroadcastForYouRefresh",
+      ).refreshForYouSuggestion();
+      return e == null ? void 0 : e.record.segment;
+    }
+    ((m.doc =
+      'Force a BB For You refresh, even when a suggestion is saved. Resolves with the winning segment, "none" when there is nothing to suggest, or undefined otherwise.'),
+      (m.paramsToExecute = []));
+    var p = {
       acceptBizBroadcastTos: s,
       completeTestCampaignsForActiveChat: d,
       createBizBroadcastAudience: u,
       createTestProcessingCampaignForActiveChat: c,
+      refreshBizBroadcastForYouSuggestion: m,
       setBizBroadcastDeviceCapability: e,
     };
-    l.default = m;
+    l.default = p;
   },
   98,
 );

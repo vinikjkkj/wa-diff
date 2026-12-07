@@ -1196,13 +1196,13 @@ __d(
           (t.onDecoderFatalError = function () {
             this.$59++;
           }),
-          (t.onDecoderFallbackEvent = function (t, n, r) {
+          (t.onDecoderFallbackEvent = function (t, n, r, a) {
             if (!(t.type === "software_frame_rendered" && !this.$52(r))) {
               var e = window.performance.now();
               Y().then(
                 function (r) {
                   var o = r.handleDecoderFallbackWorkerEvent;
-                  return o(t, e, n);
+                  return o(t, e, n, a);
                 },
                 function (e) {
                   if (t.type !== "requested") {

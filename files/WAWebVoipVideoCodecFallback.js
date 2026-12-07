@@ -5,13 +5,13 @@ __d(
     "WAWebVoipDualStreamScreenShareState",
     "WAWebVoipDynamicVideoCodecGate",
     "WAWebVoipSelfVideoFrameSignal",
+    "WAWebVoipSoftwareVideoCodecLaterCalls",
     "WAWebVoipSoftwareVideoCodecPreference",
     "WAWebVoipSoftwareVideoCodecRequest",
     "WAWebVoipSoftwareVideoCodecStack",
     "WAWebVoipVideoCodecFallbackQpl",
     "WAWebVoipVideoCodecODS",
     "WAWebVoipVideoRenderSource",
-    "WAWebVoipWebCodecsCapabilityCache",
     "WAWebVoipWebCodecsDecoderODS",
     "WAWebVoipWebCodecsEncoderBrowserGating",
     "WAWebVoipWebCodecsEncoderODS",
@@ -22,15 +22,11 @@ __d(
       s,
       u,
       c = 0,
-      d = {
-        camera_encoder: "enc_cam",
-        screen_share_encoder: "enc_ss",
-        decoder: "dec",
-      },
-      m = 220080,
-      p = 1,
-      _ = 670015,
-      f = new Map(),
+      d = 220080,
+      m = 1,
+      p = 670015,
+      _ = new Map(),
+      f = 0,
       g = 0,
       h = 0,
       y = !1,
@@ -59,14 +55,18 @@ __d(
         return;
       }
       if (E.has(a)) {
-        o("WALogger").WARN(
-          s ||
-            (s = babelHelpers.taggedTemplateLiteralLoose([
-              "voip: dropped an encoder fallback request for source ",
-              ": an earlier one is unanswered or failed in this call",
-            ])),
-          a,
-        );
+        (o("WAWebVoipSoftwareVideoCodecStack").holdSoftwareCodecRequest(
+          { codec: "encoder", source: a },
+          o("WAWebVoipSoftwareVideoCodecStack").SOURCE_CAPTURE_REQUESTER,
+        ),
+          o("WALogger").WARN(
+            s ||
+              (s = babelHelpers.taggedTemplateLiteralLoose([
+                "voip: no new encoder fallback request for source ",
+                ": an earlier one is unanswered or failed in this call",
+              ])),
+            a,
+          ));
         return;
       }
       var i = o("WAWebVoipSoftwareVideoCodecPreference").getEncoderPipeline(a),
@@ -76,31 +76,49 @@ __d(
         error: l,
         failedAt: r,
       }),
-        O(a, i, l));
+        O(
+          a,
+          i,
+          l,
+          o("WAWebVoipSoftwareVideoCodecRequest").isSoftVideoCodecFailure(n),
+        ));
     }
     function T(e) {
       var t = e.error,
-        n = e.failedAt;
+        n = e.failedAt,
+        r = e.requester;
       if (
         !o("WAWebVoipDynamicVideoCodecGate").isDynamicVideoCodecEnabled() ||
         !b
       )
         return Promise.resolve(!1);
-      if (C != null) return C;
-      var r = o("WAWebVoipVideoCodecFallbackQpl").toVideoCodecFallbackError(t);
+      var a = C;
+      if (a != null)
+        return (
+          o("WAWebVoipSoftwareVideoCodecStack").holdSoftwareCodecRequest(
+            { codec: "decoder" },
+            r,
+          ),
+          a
+        );
+      var i = o("WAWebVoipVideoCodecFallbackQpl").toVideoCodecFallbackError(t);
       o("WAWebVoipVideoCodecFallbackQpl").startVideoCodecFallbackQpl(
         "decoder",
         {
           browser: o("WAWebVoipWebCodecsEncoderBrowserGating").getBrowserBit(),
-          error: r,
+          error: i,
           failedAt: n,
         },
       );
-      var a = B(r);
-      return ((C = a), a);
+      var l = B(
+        i,
+        o("WAWebVoipSoftwareVideoCodecRequest").isSoftVideoCodecFailure(t),
+        r,
+      );
+      return ((C = l), l);
     }
     function D() {
-      f.has("decoder")
+      _.has("decoder")
         ? o("WAWebVoipVideoCodecFallbackQpl").holdVideoCodecFallbackQplEnd(
             "decoder",
             o("WAWebVoipVideoCodecFallbackQpl").VideoCodecFallbackQplPoint
@@ -127,7 +145,11 @@ __d(
           W(o("WAWebVoipSoftwareVideoCodecPreference").getEncoderPipeline(e)));
     }
     function $(e) {
-      R.delete(e);
+      (R.delete(e),
+        o("WAWebVoipSoftwareVideoCodecStack").withdrawSoftwareCodecRequest({
+          codec: "encoder",
+          source: e,
+        }));
     }
     function P(e) {
       o(
@@ -136,6 +158,7 @@ __d(
     }
     function N() {
       (o("WAWebVoipSoftwareVideoCodecStack").endCallForSoftwareCodecRequests(),
+        h++,
         (b = !0),
         (k = "none"),
         (C = null),
@@ -152,6 +175,7 @@ __d(
           o("WAWebVoipSoftwareVideoCodecRequest").SOFTWARE_VIDEO_SOURCE_CAMERA,
         )),
         (b = !1),
+        g++,
         h++,
         (y = !1),
         (C = null),
@@ -159,7 +183,7 @@ __d(
         S.clear(),
         L.clear(),
         (E = new Set()),
-        f.clear(),
+        _.clear(),
         o("WAWebVoipSoftwareVideoCodecStack").endCallForSoftwareCodecRequests(),
         o("WAWebVoipVideoCodecFallbackQpl").cancelVideoCodecFallbackQpls(),
         o(
@@ -180,31 +204,37 @@ __d(
     function F() {
       return v;
     }
-    async function O(e, t, n) {
-      var r = E;
-      r.add(e);
-      var a = await V({ codec: "encoder", source: e }, t);
-      ((a === c || a === _) && r.delete(e),
-        a === c &&
+    async function O(e, t, n, r) {
+      var a = E;
+      a.add(e);
+      var i = await V(
+        { codec: "encoder", source: e },
+        t,
+        r,
+        o("WAWebVoipSoftwareVideoCodecStack").SOURCE_CAPTURE_REQUESTER,
+      );
+      ((i === c || i === p) && a.delete(e),
+        i === c &&
           o("WAWebVoipWebCodecsEncoderODS").logWebCodecsEncoderFallback(
             t === "screen_share_encoder" ? "screen_share" : "camera",
             n,
           ));
     }
-    async function B(e) {
-      var t = h,
-        n = await V({ codec: "decoder" }, "decoder", e !== "stall"),
-        r = n === c;
+    async function B(e, t, n) {
+      var r = g,
+        a = await V({ codec: "decoder" }, "decoder", t, n),
+        i = a === c;
       return (
-        r &&
+        i &&
           (o("WAWebVoipWebCodecsDecoderODS").logWebCodecsDecoderFallback(e),
-          t === h && (v = "this_call")),
-        r || n === p
+          r === g && (v = "this_call")),
+        a === p && r === g && (C = null),
+        i || a === m
       );
     }
     function W(e) {
       o("WAWebVoipVideoCodecFallbackQpl").isVideoCodecFallbackQplRunning(e) &&
-        (f.delete(e) &&
+        (_.delete(e) &&
           o("WAWebVoipVideoCodecFallbackQpl").videoCodecFallbackQplAddPoint(
             e,
             o("WAWebVoipVideoCodecFallbackQpl").VideoCodecFallbackQplPoint
@@ -218,7 +248,7 @@ __d(
         q(e));
     }
     function q(e) {
-      var t = h,
+      var t = g,
         n =
           e === "screen_share_encoder" &&
           o(
@@ -228,7 +258,7 @@ __d(
                 .SCREEN_SHARE
             : o("WAWebVoipVideoRenderSource").WAWebVoipVideoRenderStream.CAMERA;
       o("WAWebVoipSelfVideoFrameSignal").onNextSelfVideoFrame(n, function () {
-        t === h &&
+        t === g &&
           U(
             e,
             o("WAWebVoipVideoCodecFallbackQpl").VideoCodecFallbackQplPoint
@@ -240,22 +270,22 @@ __d(
       (o("WAWebVoipVideoCodecFallbackQpl").videoCodecFallbackQplAddPoint(e, t),
         o("WAWebVoipVideoCodecFallbackQpl").endVideoCodecFallbackQplSuccess(e));
     }
-    async function V(e, t, n) {
-      n === void 0 && (n = !0);
-      var r = ++g,
-        a = h;
-      (f.set(t, r),
+    async function V(e, t, n, r) {
+      var a = ++f,
+        i = g,
+        l = h;
+      (_.set(t, a),
         o("WAWebVoipVideoCodecFallbackQpl").videoCodecFallbackQplAddPoint(
           t,
           o("WAWebVoipVideoCodecFallbackQpl").VideoCodecFallbackQplPoint
             .FALLBACK_REQUESTED,
         ));
-      var i = await o(
+      var s = await o(
         "WAWebVoipSoftwareVideoCodecStack",
-      ).requestSoftwareCodecOnStack(e);
+      ).requestSoftwareCodecOnStack(e, r);
       return (
-        i === c
-          ? H(e, t, a === h, n)
+        s === c
+          ? H(e, t, { boundaryOfRequest: l, callOfRequest: i, softFailure: n })
           : o("WALogger").WARN(
               u ||
                 (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -264,25 +294,20 @@ __d(
                   "",
                 ])),
               e.codec,
-              String(i),
+              String(s),
             ),
-        z(t, r) && G(e.codec, t, i),
-        i
+        z(t, a) && G(e.codec, t, s),
+        s
       );
     }
-    function H(e, t, n, r) {
-      (r &&
-        (o("WAWebVoipWebCodecsCapabilityCache").recordWebCodecsCapability(
-          d[t],
-          !1,
-        ),
-        o(
-          "WAWebVoipSoftwareVideoCodecPreference",
-        ).addSoftwareVideoCodecPipelines([t]),
-        o(
-          "WAWebVoipSoftwareVideoCodecStack",
-        ).pushSoftwareVideoCodecPreference()),
-        e.codec === "encoder" && n && L.add(e.source));
+    function H(e, t, n) {
+      var r = n.boundaryOfRequest,
+        a = n.callOfRequest,
+        i = n.softFailure;
+      (o(
+        "WAWebVoipSoftwareVideoCodecLaterCalls",
+      ).keepSoftwareVideoCodecForLaterCalls(t, { call: r, softFailure: i }),
+        e.codec === "encoder" && a === g && L.add(e.source));
     }
     function G(e, t, n) {
       if (n === c) {
@@ -296,7 +321,7 @@ __d(
           ));
         return;
       }
-      if (e === "decoder" && (n === m || n === p)) {
+      if (n === p || (e === "decoder" && (n === d || n === m))) {
         o("WAWebVoipVideoCodecFallbackQpl").cancelVideoCodecFallbackQpl(t);
         return;
       }
@@ -307,7 +332,7 @@ __d(
         ));
     }
     function z(e, t) {
-      return f.get(e) !== t ? !1 : (f.delete(e), !0);
+      return _.get(e) !== t ? !1 : (_.delete(e), !0);
     }
     function j(e) {
       return (function (e) {

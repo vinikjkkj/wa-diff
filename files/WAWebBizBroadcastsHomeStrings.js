@@ -689,7 +689,20 @@ __d(
         children: rn(),
       });
     }
-    ((on.displayName = on.name + " [from " + i.id + "]"),
+    on.displayName = on.name + " [from " + i.id + "]";
+    function an() {
+      return s._(/*BTDS*/ "");
+    }
+    an.displayName = an.name + " [from " + i.id + "]";
+    function ln() {
+      return s._(/*BTDS*/ "");
+    }
+    ln.displayName = ln.name + " [from " + i.id + "]";
+    function sn() {
+      var e = "\n\n";
+      return s._(/*BTDS*/ "", [s._param("blank line", e)]);
+    }
+    ((sn.displayName = sn.name + " [from " + i.id + "]"),
       (l.getHomeForYouTitle = c),
       (l.getHomeCreateBroadcastFromTitle = d),
       (l.getBroadcastColumnHeader = m),
@@ -846,7 +859,10 @@ __d(
       (l.getSendHighQualityMessagesLabel = tn),
       (l.getSendHighQualityMessagesProgressSublabel = nn),
       (l.getSendHighQualityMessagesHelpLabel = rn),
-      (l.getSendHighQualityMessagesHelpLink = on));
+      (l.getSendHighQualityMessagesHelpLink = on),
+      (l.getForYouVisitWebsiteLabel = an),
+      (l.getForYouLearnMoreLabel = ln),
+      (l.getForYouGenericMessage = sn));
   },
   226,
 );

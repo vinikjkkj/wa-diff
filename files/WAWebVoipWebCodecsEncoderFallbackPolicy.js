@@ -9,6 +9,7 @@ __d(
       return {
         realtimeRetried: !1,
         softwareRetried: !1,
+        hardwareRejected: !1,
         reclaimsWithoutOutput: 0,
       };
     }
@@ -22,19 +23,18 @@ __d(
     function c(e) {
       var t = e.failedBeforeOutput,
         n = e.failure,
-        r = e.realtimeLatency,
-        o = e.retries,
-        a = r && !o.realtimeRetried;
+        r = e.preferredHardware,
+        o = e.realtimeLatency,
+        a = e.retries,
+        i = o && !a.realtimeRetried;
       return n === "reclaim"
-        ? o.reclaimsWithoutOutput < l
+        ? a.reclaimsWithoutOutput < l
           ? "recreate_uncounted"
           : "fallback"
         : n === "unsupported"
-          ? a
-            ? "retry_without_realtime"
-            : "fallback"
+          ? p(a, i, r)
           : n === "other"
-            ? d(o, a && t)
+            ? _(a, i && t)
             : (function () {
                 throw Error(
                   "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -42,7 +42,22 @@ __d(
                 );
               })();
     }
-    function d(e, t) {
+    function d(e) {
+      return e === "retry_with_software_at_once";
+    }
+    function m(e) {
+      return d(e) || e === "retry_with_hardware_without_realtime";
+    }
+    function p(e, t, n) {
+      return n && !e.softwareRetried && !e.hardwareRejected
+        ? "retry_with_software_at_once"
+        : t
+          ? e.hardwareRejected
+            ? "retry_with_hardware_without_realtime"
+            : "retry_without_realtime"
+          : "fallback";
+    }
+    function _(e, t) {
       return e.softwareRetried
         ? "fallback"
         : t
@@ -53,7 +68,9 @@ __d(
       (i.MAX_RECLAIMS_WITHOUT_OUTPUT = l),
       (i.createEncoderFallbackRetries = s),
       (i.classifyEncoderFailure = u),
-      (i.decideEncoderFailureAction = c));
+      (i.decideEncoderFailureAction = c),
+      (i.isHandledRejection = d),
+      (i.isRetriedRejection = m));
   },
   66,
 );

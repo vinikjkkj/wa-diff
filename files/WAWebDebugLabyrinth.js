@@ -387,7 +387,6 @@ __d(
       "Return this browser's raw 32-byte WhatsApp identity public key in base64, the key a phone seals a companion's add-peer payload to."),
       (N.paramsToExecute = []));
     async function M(e, t) {
-      r("vulture")("VVc1tZ_m-28t-nGQBtBNxD2kFiE=");
       var n = await o(
         "WAWebLabyrinthCompanionRegistration",
       ).registerLabyrinthCompanion({
@@ -450,12 +449,9 @@ __d(
       "Return non-secret companion onboarding status: the gate, this browser's stored Labyrinth device, the outcome of the last Debug.labyrinthRegisterFromPayload since the page loaded, the registration job's progress, and the check of the phone's companion test message after registration."),
       (A.paramsToExecute = []));
     async function F() {
-      return (
-        r("vulture")("SkBLwVZxKWoMSbUjGDIOk-Be1dY="),
-        o(
-          "WAWebLabyrinthDebugDeviceStatusController",
-        ).getLabyrinthDebugDeviceStatus()
-      );
+      return o(
+        "WAWebLabyrinthDebugDeviceStatusController",
+      ).getLabyrinthDebugDeviceStatus();
     }
     ((F.doc =
       "Return non-secret status for the persisted Labyrinth debug device."),

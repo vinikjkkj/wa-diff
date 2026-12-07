@@ -6,7 +6,7 @@ __d(
     var e,
       s,
       u = 2,
-      c = 1,
+      c = 2,
       d = 86400;
     function m(e) {
       var t,

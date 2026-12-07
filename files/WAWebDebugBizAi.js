@@ -71,8 +71,7 @@ __d(
     ((R.doc = "biz-ai-hub deeplink: open Knowledge drawer (/knowledge-center)"),
       (R.paramsToExecute = []));
     function L() {
-      (r("vulture")("RSdUiqj01NPAABeeBqPvIjp3CM4="),
-        f("lead-gen-collect-info"));
+      f("lead-gen-collect-info");
     }
     ((L.doc =
       "biz-ai-hub deeplink: open Lead gen drawer (/lead-gen-collect-info)"),

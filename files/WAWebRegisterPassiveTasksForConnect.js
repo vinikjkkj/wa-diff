@@ -9,6 +9,7 @@ __d(
     "WAWebBackendEventBus",
     "WAWebClearDanglingReceipts",
     "WAWebGetMessageCache",
+    "WAWebMessageQueueImpl",
     "WAWebOffdStorageUtils",
     "WAWebOneQueueWork",
     "WAWebOnlineDanglingReceipts",
@@ -38,10 +39,13 @@ __d(
       b,
       v,
       S,
-      R = 4,
-      L = 60 * 1e3,
-      E = {
-        registerPassiveTasksForConnect: k,
+      R,
+      L = 4,
+      E = 60 * 1e3,
+      k = 5 * 1e3,
+      I = 3 * 1e3,
+      T = {
+        registerPassiveTasksForConnect: D,
         shouldConnectAsPassiveMode: function () {
           return Promise.resolve(
             o(
@@ -50,7 +54,7 @@ __d(
           );
         },
       };
-    async function k() {
+    async function D() {
       o("WAWebOnlineDanglingReceipts").hasOnlineDanglingReceipts() &&
         o("WAWebPassiveModeManager").PassiveTaskManager.registerPassiveTask(
           "SendOnlineDanglingReceipts",
@@ -119,7 +123,7 @@ __d(
           n.length,
           a,
         ));
-      var i = T(),
+      var i = $(),
         l =
           i != null ||
           (await o("WAWebGetMessageCache").getMessageCache().size()) > 0 ||
@@ -130,11 +134,15 @@ __d(
         o("WAWebPassiveModeManager").PassiveTaskManager.registerPassiveTask(
           "SendDanglingReceipts",
           async function (e) {
-            (i != null && (await D(i())), await I(e), l && (await $()));
+            var t = (i == null ? void 0 : i.boundOnIncomplete) === !0,
+              n = !0;
+            (i != null && (n = await P(i.wait(), i.timeoutMs)),
+              !(t && e.aborted) &&
+                (await x(e), !(!l || (t && e.aborted)) && (await N(t, n, e))));
           },
         );
     }
-    async function I(e) {
+    async function x(e) {
       var t = await o("WAWebSchemaDanglingReceipt").getTable().all();
       if (t.length !== 0)
         try {
@@ -170,7 +178,7 @@ __d(
             .sendLogs("send-and-clear-dangling-receipts-failed");
         }
     }
-    function T() {
+    function $() {
       if (
         o("WAWebWorkerOnlineMessageAdmission").workerOnlineMessageAdmission
           .queue != null
@@ -181,53 +189,89 @@ __d(
         });
         return e == null
           ? null
-          : function () {
-              return e;
+          : {
+              boundOnIncomplete: !1,
+              timeoutMs: o("WAWebStanzasInFlight").STANZA_HANDLING_P99_MS,
+              wait: function () {
+                return e;
+              },
             };
       }
       var t = o("WAWebOneQueueWork").oneQueueWork.current;
-      return t != null && t.hasWork() ? t.waitUntilDrained : null;
+      return t != null &&
+        t.hasWork() &&
+        o("WAWebMessageQueueImpl").isOneQueueAdoptionEnabled()
+        ? { boundOnIncomplete: !0, timeoutMs: k, wait: t.waitUntilDrained }
+        : null;
     }
-    async function D(e) {
+    async function P(e, t) {
       try {
-        await o("WAPromiseTimeout").promiseTimeout(
-          e,
-          o("WAWebStanzasInFlight").STANZA_HANDLING_P99_MS,
+        return (await o("WAPromiseTimeout").promiseTimeout(e, t), !0);
+      } catch (e) {
+        return (
+          o("WALogger")
+            .WARN(
+              f ||
+                (f = babelHelpers.taggedTemplateLiteralLoose([
+                  "[passive] stanzas from the closed socket are still in their handlers",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e)),
+          !1
         );
+      }
+    }
+    async function N(e, t, n) {
+      if (e && !t) {
+        await M(I, n);
+        return;
+      }
+      await A();
+    }
+    async function M(e, t) {
+      try {
+        var n = o("WAWebGetMessageCache").getMessageCache(),
+          a = await n.size();
+        if (t.aborted) return;
+        (a > 0 && n.createSnapshot(),
+          await o("WAPromiseTimeout").promiseTimeout(
+            n.checkpointQueueWait(),
+            e,
+          ));
       } catch (e) {
         o("WALogger")
           .WARN(
-            f ||
-              (f = babelHelpers.taggedTemplateLiteralLoose([
-                "[passive] stanzas from the closed socket are still in their handlers",
+            g ||
+              (g = babelHelpers.taggedTemplateLiteralLoose([
+                "[passive] bounded flush message cache did not finish in time",
               ])),
           )
           .catching(r("getErrorSafe")(e));
       }
     }
-    var x = null;
-    async function $() {
-      if (x)
+    var w = null;
+    async function A() {
+      if (w)
         return (
           o("WALogger").LOG(
-            g ||
-              (g = babelHelpers.taggedTemplateLiteralLoose([
+            h ||
+              (h = babelHelpers.taggedTemplateLiteralLoose([
                 "[passive] flush message cache: skip",
               ])),
           ),
-          x
+          w
         );
       try {
         o("WALogger").LOG(
-          h ||
-            (h = babelHelpers.taggedTemplateLiteralLoose([
+          y ||
+            (y = babelHelpers.taggedTemplateLiteralLoose([
               "[passive] flush message cache",
             ])),
         );
         var e = o("WAPromiseLoop").promiseLoop(async function (e, t, n) {
           (o("WALogger").LOG(
-            y ||
-              (y = babelHelpers.taggedTemplateLiteralLoose([
+            C ||
+              (C = babelHelpers.taggedTemplateLiteralLoose([
                 "[passive] flush msg cache: sz=",
                 " qsz=",
                 " gen=",
@@ -249,22 +293,22 @@ __d(
               .getMessageCache()
               .checkpointQueueSize()) === 0
               ? e()
-              : n + 1 >= R &&
+              : n + 1 >= L &&
                 (o("WALogger").WARN(
-                  C ||
-                    (C = babelHelpers.taggedTemplateLiteralLoose([
+                  b ||
+                    (b = babelHelpers.taggedTemplateLiteralLoose([
                       "[passive] flush message cache: stop after ",
                       " attempts",
                     ])),
-                  R,
+                  L,
                 ),
                 e()));
         });
-        ((x = o("WAPromiseTimeout").promiseTimeout(e, L)),
-          await x,
+        ((w = o("WAPromiseTimeout").promiseTimeout(e, E)),
+          await w,
           o("WALogger").LOG(
-            b ||
-              (b = babelHelpers.taggedTemplateLiteralLoose([
+            v ||
+              (v = babelHelpers.taggedTemplateLiteralLoose([
                 "[passive] flush message cache: done",
               ])),
           ));
@@ -272,8 +316,8 @@ __d(
         e instanceof o("WACustomError").TimeoutError
           ? o("WALogger")
               .ERROR(
-                v ||
-                  (v = babelHelpers.taggedTemplateLiteralLoose([
+                S ||
+                  (S = babelHelpers.taggedTemplateLiteralLoose([
                     "[passive] flush message cache: timeout",
                   ])),
               )
@@ -282,8 +326,8 @@ __d(
               })
           : o("WALogger")
               .ERROR(
-                S ||
-                  (S = babelHelpers.taggedTemplateLiteralLoose([
+                R ||
+                  (R = babelHelpers.taggedTemplateLiteralLoose([
                     "[passive] flush message cache failed: ",
                     "",
                   ])),
@@ -294,10 +338,10 @@ __d(
                 sampling: 0.01,
               });
       } finally {
-        x = null;
+        w = null;
       }
     }
-    l.registerPassiveTasksForConnectMainThread = E;
+    l.registerPassiveTasksForConnectMainThread = T;
   },
   98,
 );

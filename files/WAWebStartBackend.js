@@ -144,6 +144,7 @@ __d(
     "cr:21431",
     "cr:37961",
     "getErrorSafe",
+    "justknobx",
     "requireDeferred",
   ],
   function (t, n, r, o, a, i, l) {
@@ -354,7 +355,7 @@ __d(
         o(
           "WAWebWamOfflineResumeReporter",
         ).OfflineResumeReporter.setLastPushCompleteTimestamp());
-      var c = Z();
+      var c = ee();
       (o("WAWebPrimaryFeatures").loadPrimaryFeatures(),
         o("WAWebPrimaryVersion")
           .maybeBackfillStoredPrimaryCurrentVersion()
@@ -381,8 +382,8 @@ __d(
               ])),
           ),
           o("WAWebWaitForInitialChatsSynced").initWaitForInitialChatsSynced()),
-        await ee(c),
-        await re(),
+        await te(c),
+        await oe(),
         z(),
         o("WAWebABPropsWamGlobals").setAbPropDependingGlobalWamAttributes(),
         o("WAWebBootstrapOrgsWhenEnabled").bootstrapOrgsWhenEnabled(),
@@ -886,48 +887,60 @@ __d(
     var X = null;
     function Y() {
       ((X = null),
-        r("WAWebEventsWaitForBbEvent")(
-          o("WAWebBackendEventBus").BackendEventBus,
-          o("WAWebBackendEventBus").BackendEvent.MAIN_SCREEN_STORAGE_RESTORED,
-        )
-          .then(function () {
-            if (
-              o("WAWebNewsletterCommonGatingUtils").isNewsletterEnabled() &&
-              !o("WAWebCallsOnlyGating").isCallsOnlyModeEnabled()
-            )
-              return J();
-          })
-          .catch(function (e) {
-            o("WALogger")
-              .WARN(
-                I ||
-                  (I = babelHelpers.taggedTemplateLiteralLoose([
-                    "newsletter metadata restore scheduling failed",
-                  ])),
+        r("justknobx")._("9033") &&
+          r("WAWebEventsWaitForBbEvent")(
+            o("WAWebBackendEventBus").BackendEventBus,
+            o("WAWebBackendEventBus").BackendEvent.MAIN_SCREEN_STORAGE_RESTORED,
+          )
+            .then(function () {
+              if (
+                o("WAWebNewsletterCommonGatingUtils").isNewsletterEnabled() &&
+                !o("WAWebCallsOnlyGating").isCallsOnlyModeEnabled()
               )
-              .catching(r("getErrorSafe")(e))
-              .sendLogs("newsletter-metadata-restore-scheduling-failed");
-          }));
+                return Z();
+            })
+            .catch(function (e) {
+              o("WALogger")
+                .WARN(
+                  I ||
+                    (I = babelHelpers.taggedTemplateLiteralLoose([
+                      "newsletter metadata restore scheduling failed",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e))
+                .sendLogs("newsletter-metadata-restore-scheduling-failed");
+            }));
     }
-    function J() {
+    async function J() {
+      var e = X;
+      (e != null && (await e)) || (await Z());
+    }
+    function Z() {
       return (
         X == null &&
           (X = o("WAWebNewsletterRestoreMetadataWithLoadingStage")
             .restoreNewsletterMetadataWithLoadingStage()
+            .then(function () {
+              return !0;
+            })
             .catch(function (e) {
-              o("WALogger")
-                .WARN(
-                  T ||
-                    (T = babelHelpers.taggedTemplateLiteralLoose([
-                      "restoreNewsletterMetadata failed",
-                    ])),
-                )
-                .catching(r("getErrorSafe")(e));
+              return (
+                (X = null),
+                o("WALogger")
+                  .WARN(
+                    T ||
+                      (T = babelHelpers.taggedTemplateLiteralLoose([
+                        "restoreNewsletterMetadata failed",
+                      ])),
+                  )
+                  .catching(r("getErrorSafe")(e)),
+                !1
+              );
             })),
         X
       );
     }
-    async function Z() {
+    async function ee() {
       var e = null;
       if (
         o(
@@ -981,10 +994,10 @@ __d(
       }
       return e;
     }
-    async function ee(e) {
+    async function te(e) {
       try {
         await o("WAPromiseTimeout").promiseTimeout(
-          te(e),
+          ne(e),
           r("WAWebSWBus").REQUEST_REPLY_WAIT_MS,
         );
       } catch (e) {
@@ -1008,20 +1021,20 @@ __d(
           .sendLogs("sw-push-treatment-handoff-failed");
       }
     }
-    async function te(e) {
+    async function ne(e) {
       var t;
       if (
         !(
           ((t = window.navigator.serviceWorker) == null
             ? void 0
-            : t.controller) == null || !(await ne())
+            : t.controller) == null || !(await re())
         )
       ) {
         var n = await e;
         if (n != null) throw n;
       }
     }
-    async function ne() {
+    async function re() {
       try {
         return await o("WAWebWorkerStorage").hasPushOfflineResumeTreatment();
       } catch (e) {
@@ -1039,7 +1052,7 @@ __d(
         );
       }
     }
-    async function re() {
+    async function oe() {
       var e = { pull: !0 };
       (o("WAWebGetMessageCache").setMessageCache(
         o("WAWebMessageProcessorCache").messageProcessorCache,

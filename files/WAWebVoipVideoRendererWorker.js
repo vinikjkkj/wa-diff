@@ -45,6 +45,7 @@ __d(
             L.registerCanvas({
               canvas: e.offscreenCanvas,
               decoderFault: e.decoderFault,
+              decoderReleaseReports: e.decoderReleaseReports,
               decoderStallRetryReports: e.decoderStallRetryReports,
               softwareDecoderFallback: e.softwareDecoderFallback,
               generation: e.generation,
@@ -258,35 +259,38 @@ __d(
             var e = this,
               n = t.canvas,
               a = t.decoderFault,
-              i = t.decoderStallRetryReports,
+              i = t.decoderReleaseReports,
               l = i === void 0 ? !1 : i,
-              s = t.generation,
-              u = t.portalMode,
-              c = t.rendererId,
-              d = t.rendererType,
-              m = t.softwareDecoderFallback,
-              p = m === void 0 ? !1 : m;
-            if (!this.$1.has(c)) {
-              var _ =
-                d ===
+              s = t.decoderStallRetryReports,
+              u = s === void 0 ? !1 : s,
+              c = t.generation,
+              d = t.portalMode,
+              m = t.rendererId,
+              p = t.rendererType,
+              _ = t.softwareDecoderFallback,
+              f = _ === void 0 ? !1 : _;
+            if (!this.$1.has(m)) {
+              var g =
+                p ===
                 o("WAWebVoipVideoRendererInterface").WAWebVoipVideoRendererType
                   .WEBCODECS_H264
                   ? this.$2({
                       canvas: n,
                       decoderFault: a,
-                      decoderStallRetryReports: l,
-                      rendererId: c,
-                      softwareDecoderFallback: p,
+                      decoderReleaseReports: l,
+                      decoderStallRetryReports: u,
+                      rendererId: m,
+                      softwareDecoderFallback: f,
                     })
-                  : d ===
+                  : p ===
                       o("WAWebVoipVideoRendererInterface")
                         .WAWebVoipVideoRendererType.WEBGPU
                     ? new (r("WAWebVoipVideoWebGPURenderer"))(n)
-                    : d ===
+                    : p ===
                         o("WAWebVoipVideoRendererInterface")
                           .WAWebVoipVideoRendererType.WEBGL
                       ? new (r("WAWebVoipVideoWebGLRenderer"))(n)
-                      : d ===
+                      : p ===
                           o("WAWebVoipVideoRendererInterface")
                             .WAWebVoipVideoRendererType.VIDEOFRAME
                         ? new (o(
@@ -295,16 +299,16 @@ __d(
                         : new (o(
                             "WAWebVoipVideoRasterRenderer",
                           ).WAWebVoipVideoRasterRenderer)(n);
-              (_.setRenderCallback(function () {
-                e.$3(c);
+              (g.setRenderCallback(function () {
+                e.$3(m);
               }),
-                this.$1.set(c, {
-                  renderer: _,
+                this.$1.set(m, {
+                  renderer: g,
                   canvas: n,
-                  generation: s,
+                  generation: c,
                   hasReportedFirstFrame: !1,
                   isResetting: !1,
-                  portalMode: u,
+                  portalMode: d,
                 }));
             }
           }),
@@ -391,10 +395,11 @@ __d(
             var e,
               n = t.canvas,
               r = t.decoderFault,
-              a = t.decoderStallRetryReports,
-              i = t.rendererId,
-              l = t.softwareDecoderFallback,
-              s = new (o(
+              a = t.decoderReleaseReports,
+              i = t.decoderStallRetryReports,
+              l = t.rendererId,
+              s = t.softwareDecoderFallback,
+              u = new (o(
                 "WAWebVoipVideoWebCodecsRenderer",
               ).WAWebVoipVideoWebCodecsRenderer)(
                 n,
@@ -405,22 +410,23 @@ __d(
                   : void 0,
               );
             return (
-              l &&
-                s.enableSoftwareFallback(function (e) {
+              s &&
+                u.enableSoftwareFallback(function (e) {
                   return new (o(
                     "WAWebVoipWebCodecsDecoderFallback",
                   ).WebCodecsDecoderFallback)(e, function (e) {
-                    (e.type === "stall_retried" && !a) ||
+                    (e.type === "stall_retried" && !i) ||
+                      (e.type === "released" && !a) ||
                       b.postMessage({
                         type: "decoderFallback",
                         event: o(
                           "WAWebVoipWebCodecsDecoderFallbackWorkerEvent",
                         ).toDecoderFallbackWorkerEvent(e),
-                        rendererId: i,
+                        rendererId: l,
                       });
                   });
                 }),
-              s
+              u
             );
           }),
           (t.$3 = function (t) {

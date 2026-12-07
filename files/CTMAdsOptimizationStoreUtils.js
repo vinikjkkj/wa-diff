@@ -130,22 +130,21 @@ __d(
           : e === !0
             ? r("qex")._("5278") === !0
             : r("qex")._("5279") === !0;
-      } else if (e === !0) {
-        var a = r("gkx")("16357");
+      } else
         return (
-          t != null &&
+          e === !0 &&
+            t != null &&
             r("CtxAdvertiserQeHbtExposureFalcoEvent").log(function () {
               return {
-                condition: a === !0 ? "test" : "control",
+                condition: "control",
                 feature_name: "ctm_po_dfo_everywhere_tier2",
                 hbt_name: "ctm_po_ad_account_id_bundle_2026h1",
                 unit_id: t,
                 unit_type: "ad_account_id",
               };
             }),
-          a
+          !1
         );
-      } else return r("gkx")("16764");
     }
     function _(e) {
       if (e === !0) {

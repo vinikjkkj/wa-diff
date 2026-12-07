@@ -104,7 +104,6 @@ __d(
     }
     function m(e) {
       (e === void 0 && (e = 4),
-        r("vulture")("5dcoCSgajzViFbmLwXnJesy45xA="),
         d({
           pollName: "What do we want to have for dinner tomorrow?",
           pollOptions: ["Pizza", "Sushi", "Tacos", "Pasta", "Burgers"],
@@ -286,10 +285,7 @@ __d(
     }
     C.doc = "Send a poll result snapshot message";
     function b(e, t) {
-      return (
-        r("vulture")("qWEKbRy5thYBd-ovZrOPQ8Mhd_U="),
-        Math.floor(r("InsecureRandom").random() * (t - e + 1) + e)
-      );
+      return Math.floor(r("InsecureRandom").random() * (t - e + 1) + e);
     }
     var v = {
       addFakePollHelper: d,

@@ -1,6 +1,6 @@
 __d(
   "WAWebDebugSmax",
-  ["JSResourceForInteraction", "WAComms", "vulture"],
+  ["JSResourceForInteraction", "WAComms"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     async function e(e) {
@@ -28,7 +28,6 @@ __d(
     }
     s.doc = "Get the global smax runner instance in debug";
     async function u(e) {
-      r("vulture")("vre7-iQyYAZc7iSfQ_-kF0-sWm8=");
       var t = await r("JSResourceForInteraction")(
         "WAWebCommsE2ESmaxMockInjector",
       )

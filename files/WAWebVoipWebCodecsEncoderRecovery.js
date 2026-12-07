@@ -5,6 +5,7 @@ __d(
     "WAWebVoipSoftwareVideoCodecRequest",
     "WAWebVoipVideoCaptureOffThread",
     "WAWebVoipWebCodecsEncoderFallbackPolicy",
+    "WAWebVoipWebCodecsEncoderPendingSwitch",
     "WAWebVoipWebCodecsEncoderState",
   ],
   function (t, n, r, o, a, i, l) {
@@ -28,10 +29,12 @@ __d(
         ? o("WAWebVoipSoftwareVideoCodecRequest")
             .SOFTWARE_VIDEO_SOURCE_SCREEN_SHARE
         : o("WAWebVoipSoftwareVideoCodecRequest").SOFTWARE_VIDEO_SOURCE_CAMERA;
-      b = e ? { requestedAtMs: null, source: n } : null;
+      ((b = e ? { requestedAtMs: null, source: n } : null),
+        o("WAWebVoipWebCodecsEncoderPendingSwitch").releasePendingSwitch());
     }
     function S() {
-      b = null;
+      ((b = null),
+        o("WAWebVoipWebCodecsEncoderPendingSwitch").releasePendingSwitch());
     }
     function R() {
       return j() != null;
@@ -51,6 +54,11 @@ __d(
         failure: o(
           "WAWebVoipWebCodecsEncoderFallbackPolicy",
         ).classifyEncoderFailure(r),
+        preferredHardware:
+          !t.preferSoftwareEncoder &&
+          o(
+            "WAWebVoipWebCodecsEncoderState",
+          ).getInitialHardwareAcceleration() === "prefer-hardware",
         realtimeLatency: t.realtimeLatency,
         retries: t.fallbackRetries,
       });
@@ -67,7 +75,16 @@ __d(
           r != null ? r : "unknown",
           c,
         ),
-        c !== "recreate_uncounted" && B(t, u, r, s),
+        c !== "recreate_uncounted" &&
+          B(t, u, r, {
+            counted: !o(
+              "WAWebVoipWebCodecsEncoderFallbackPolicy",
+            ).isHandledRejection(c),
+            marksHardFailure: !o(
+              "WAWebVoipWebCodecsEncoderFallbackPolicy",
+            ).isRetriedRejection(c),
+            reportsFatalError: s,
+          }),
         W(t, u, c, r != null ? r : "unknown"),
         !0
       );
@@ -83,6 +100,9 @@ __d(
       return (
         t === void 0 && (t = !0),
         N(e),
+        o("WAWebVoipWebCodecsEncoderPendingSwitch").recordPendingSwitchFailure(
+          e,
+        ),
         e.consecutiveEncoderFailures++,
         (e.lastEncoderFailureTimeMs = self.performance.now()),
         e.bitrateMode === "constant" &&
@@ -120,26 +140,31 @@ __d(
     function D(e, t) {
       var n = e.ctx,
         r = e.error,
-        o = e.logPrefix,
-        a = n.preferSoftwareEncoder,
-        i = n.bitrateMode === "constant",
-        l = t();
+        a = e.logPrefix,
+        i = n.preferSoftwareEncoder,
+        l = n.bitrateMode === "constant";
+      o("WAWebVoipWebCodecsEncoderPendingSwitch").recordPendingSwitchFailure(n);
+      var s = t();
       return (
         w({
           ctx: n,
           errorName: M(r),
-          logPrefix: o,
+          logPrefix: a,
           retryChangesEncoder:
-            n.preferSoftwareEncoder !== a ||
-            (n.bitrateMode === "constant") !== i,
+            n.preferSoftwareEncoder !== i ||
+            (n.bitrateMode === "constant") !== l,
         }),
-        l
+        s
       );
     }
     function x(e) {
       if (
         (e.outputWatchdog.recordOutput(),
         (e.fallbackFirstFailureAt = null),
+        (e.fallbackHardError = null),
+        o("WAWebVoipWebCodecsEncoderPendingSwitch").recordPendingSwitchOutput(
+          e,
+        ),
         (e.fallbackRetries.reclaimsWithoutOutput = 0),
         e.consecutiveEncoderFailures !== 0)
       ) {
@@ -220,12 +245,22 @@ __d(
       return Math.max(h, Math.min(y, Math.ceil(Math.max(e, 1) * (g / 1e3))));
     }
     function B(e, t, n, r) {
-      var a;
+      var a,
+        i = r.counted,
+        l = r.marksHardFailure,
+        s = r.reportsFatalError;
       ((a = e.fallbackFirstFailureAt) != null ||
         (e.fallbackFirstFailureAt = o(
           "WAWebVoipQplTimestamp",
         ).getQplTimestamp()),
-        r &&
+        l &&
+          (n == null ||
+            !o("WAWebVoipSoftwareVideoCodecRequest").isSoftVideoCodecFailure(
+              n,
+            )) &&
+          (e.fallbackHardError = n != null ? n : "unknown"),
+        i &&
+          s &&
           E(
             n,
             t.source ===
@@ -246,6 +281,17 @@ __d(
               o("WAWebVoipWebCodecsEncoderFallbackPolicy")
                 .SOFTWARE_RETRY_DELAY_MS,
             ));
+          break e;
+        }
+        if (n === "retry_with_software_at_once") {
+          ((e.fallbackRetries.hardwareRejected = !0), U(e), V(e, 0));
+          break e;
+        }
+        if (n === "retry_with_hardware_without_realtime") {
+          (q(e),
+            (e.preferSoftwareEncoder = !1),
+            (e.fallbackRetries.softwareRetried = !1),
+            V(e, 0));
           break e;
         }
         if (n === "retry_with_software_without_realtime") {
@@ -288,30 +334,40 @@ __d(
       (k(e, !1), (e.fallbackRecreateAtMs = self.performance.now() + t));
     }
     function H(e, t, n) {
-      var r;
-      t.requestedAtMs == null &&
-        ((t.requestedAtMs = self.performance.now()),
-        o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
+      var r, a;
+      if (
+        (o("WAWebVoipWebCodecsEncoderPendingSwitch").addPendingSwitchStream(
+          e,
+          t.source,
+        ),
+        t.requestedAtMs == null)
+      ) {
+        t.requestedAtMs = self.performance.now();
+        var i = (r = e.fallbackHardError) != null ? r : n;
+        (o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
           d ||
             (d = babelHelpers.taggedTemplateLiteralLoose([
               "voip: [webcodec-encode] requesting OpenH264 for source ",
               " after ",
+              ", reported as ",
               "",
             ])),
           t.source,
           n,
+          i,
         ),
-        self.WhatsAppVoipWasmWorkerCompatibleCallbacks.webCodecsEncoderFallbackRequested(
-          {
-            error: n,
-            failureAgeMs: o("WAWebVoipQplTimestamp").getQplAgeMs(
-              (r = e.fallbackFirstFailureAt) != null
-                ? r
-                : o("WAWebVoipQplTimestamp").getQplTimestamp(),
-            ),
-            source: t.source,
-          },
-        ));
+          self.WhatsAppVoipWasmWorkerCompatibleCallbacks.webCodecsEncoderFallbackRequested(
+            {
+              error: i,
+              failureAgeMs: o("WAWebVoipQplTimestamp").getQplAgeMs(
+                (a = e.fallbackFirstFailureAt) != null
+                  ? a
+                  : o("WAWebVoipQplTimestamp").getQplTimestamp(),
+              ),
+              source: t.source,
+            },
+          ));
+      }
     }
     function G(e, t) {
       return t.requestedAtMs == null && z(e);

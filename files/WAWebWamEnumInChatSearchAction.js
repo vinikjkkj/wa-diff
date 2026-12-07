@@ -10,6 +10,7 @@ __d(
       TAP_DOWN_ARROW: 5,
       OPEN_TIME_SELECTOR: 6,
       SELECT_TIME: 7,
+      OPEN_SEARCH_RESULT: 8,
     });
     i.IN_CHAT_SEARCH_ACTION = e;
   },

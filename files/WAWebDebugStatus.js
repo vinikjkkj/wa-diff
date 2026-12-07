@@ -36,9 +36,8 @@ __d(
     }
     p.doc = "set status message allow list user jid";
     async function _(t, n) {
-      r("vulture")("Ir-MhXH1KJFBetcH8kF9J1yfI2A=");
-      var a = await t(),
-        i = a.map(function (e) {
+      var r = await t(),
+        a = r.map(function (e) {
           return e.id;
         });
       (o("WALogger").LOG(
@@ -49,9 +48,9 @@ __d(
             " messages",
           ])),
         n,
-        i.length,
+        a.length,
       ),
-        await o("WAWebSchemaMessage").getMessageTable().bulkRemove(i),
+        await o("WAWebSchemaMessage").getMessageTable().bulkRemove(a),
         location.reload());
     }
     async function f() {
@@ -65,32 +64,28 @@ __d(
     }
     f.doc = "Clear all group statuses from DB and reload";
     async function g() {
-      return (
-        r("vulture")("gdmGDnxitULwiqJMrjJHrSgalXk="),
-        _(
-          o("WAWebDBMessageStoreUtils").queryNewsletterStatusMsgsHelper,
-          "clearNewsletterStatuses",
-        )
+      return _(
+        o("WAWebDBMessageStoreUtils").queryNewsletterStatusMsgsHelper,
+        "clearNewsletterStatuses",
       );
     }
     g.doc = "Clear all newsletter statuses from DB and reload";
     async function h(e) {
-      r("vulture")("5Dqz1ckxr6ovM5FoJwXhGEb3opM=");
       var t = o("WAWebWidFactory").createWid(e),
         n = o("WAWebDBMessageUtils").InternalIdPrefix.Default;
       t.isNewsletter()
         ? (n = o("WAWebDBMessageUtils").InternalIdPrefix.NewsletterStatus)
         : t.isGroup() &&
           (n = o("WAWebDBMessageUtils").InternalIdPrefix.GroupStatus);
-      var a = n + o("WAWebDBMessageUtils").beginningOfChat(t),
-        i = n + o("WAWebDBMessageUtils").endOfChat(t),
-        l = await o("WAWebSchemaMessage")
+      var r = n + o("WAWebDBMessageUtils").beginningOfChat(t),
+        a = n + o("WAWebDBMessageUtils").endOfChat(t),
+        i = await o("WAWebSchemaMessage")
           .getMessageTable()
-          .between(["internalId"], a, i, {
+          .between(["internalId"], r, a, {
             lowerInclusive: !1,
             upperInclusive: !1,
           }),
-        u = l.map(function (e) {
+        l = i.map(function (e) {
           return e.id;
         });
       (o("WALogger").LOG(
@@ -100,10 +95,10 @@ __d(
             " messages for ",
             "",
           ])),
-        u.length,
+        l.length,
         e,
       ),
-        await o("WAWebSchemaMessage").getMessageTable().bulkRemove(u),
+        await o("WAWebSchemaMessage").getMessageTable().bulkRemove(l),
         location.reload());
     }
     h.doc = "Clear statuses for a specific chat WID from DB and reload";

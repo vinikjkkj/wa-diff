@@ -2,6 +2,7 @@ __d(
   "WAWebVoipVideoRendererDecoderFallback",
   [
     "WALogger",
+    "WAWebVoipSoftwareVideoCodecStack",
     "WAWebVoipVideoCodecFallback",
     "WAWebVoipWebCodecsDecoderFallback",
     "WAWebVoipWebCodecsDecoderFallbackWorkerEvent",
@@ -9,66 +10,89 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e, s;
-    function u(e, t) {
+    var e,
+      s,
+      u = 0,
+      c = 0,
+      d = new Map();
+    function m(e, t) {
+      var n = "main_thread_tile_" + u++;
       e.enableSoftwareFallback(function (e) {
-        var n = new (o(
+        var r = new (o(
           "WAWebVoipWebCodecsDecoderFallback",
         ).WebCodecsDecoderFallback)(e, function (e) {
           (e.type === "software_frame_rendered" &&
             (t == null ? void 0 : t()) === !1) ||
-            d(e, function () {
-              return n.onSwitchFailed();
-            });
+            _(
+              e,
+              function () {
+                return r.onSwitchFailed();
+              },
+              n,
+            );
         });
-        return n;
+        return r;
       });
     }
-    function c(e, t, n) {
-      d(
+    function p(e, t, n, r) {
+      _(
         o(
           "WAWebVoipWebCodecsDecoderFallbackWorkerEvent",
         ).fromDecoderFallbackWorkerEvent(e, window.performance.now() - t),
         n,
+        r,
       );
     }
-    function d(e, t) {
+    function _(e, t, n) {
       e: {
-        var n = e;
+        var r = e;
         if (
-          ((typeof n == "object" && n !== null) || typeof n == "function") &&
-          n.type === "requested" &&
-          "error" in n &&
-          "failedAt" in n
+          ((typeof r == "object" && r !== null) || typeof r == "function") &&
+          r.type === "requested" &&
+          "error" in r &&
+          "failedAt" in r
         ) {
-          var r = n.error,
-            a = n.failedAt;
-          m({ error: r, failedAt: a }).then(function (e) {
-            e || t();
-          });
+          var a = r.error,
+            i = r.failedAt,
+            l = ++c;
+          (d.set(n, l),
+            f({ error: a, failedAt: i, requester: n }).then(function (e) {
+              !e && d.get(n) === l && (d.delete(n), t());
+            }));
           break e;
         }
         if (
-          ((typeof n == "object" && n !== null) || typeof n == "function") &&
-          n.type === "software_frame_rendered"
+          ((typeof r == "object" && r !== null) || typeof r == "function") &&
+          r.type === "software_frame_rendered"
         ) {
-          p();
+          g();
           break e;
         }
         if (
-          ((typeof n == "object" && n !== null) || typeof n == "function") &&
-          n.type === "stall_retried"
+          ((typeof r == "object" && r !== null) || typeof r == "function") &&
+          r.type === "stall_retried"
         ) {
           o("WAWebVoipWebCodecsDecoderODS").logWebCodecsDecoderStallRetry();
           break e;
         }
+        if (
+          ((typeof r == "object" && r !== null) || typeof r == "function") &&
+          r.type === "released"
+        ) {
+          (d.delete(n),
+            o("WAWebVoipSoftwareVideoCodecStack").releaseSoftwareCodecRequest(
+              { codec: "decoder" },
+              n,
+            ));
+          break e;
+        }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            n,
+            r,
         );
       }
     }
-    async function m(t) {
+    async function f(t) {
       try {
         return await o(
           "WAWebVoipVideoCodecFallback",
@@ -87,7 +111,7 @@ __d(
         );
       }
     }
-    function p() {
+    function g() {
       try {
         o("WAWebVoipVideoCodecFallback").onSoftwareDecodedFrameAfterFallback();
       } catch (e) {
@@ -101,9 +125,9 @@ __d(
         );
       }
     }
-    ((l.enableDecoderFallback = u),
-      (l.handleDecoderFallbackWorkerEvent = c),
-      (l.handleDecoderFallbackEvent = d));
+    ((l.enableDecoderFallback = m),
+      (l.handleDecoderFallbackWorkerEvent = p),
+      (l.handleDecoderFallbackEvent = _));
   },
   98,
 );

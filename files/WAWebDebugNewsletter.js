@@ -119,8 +119,7 @@ __d(
             ),
           )
           .then(function () {
-            (r("vulture")("ZxVFuLPAE1djEUQ_iW8cnCGS8RE="),
-              r("WAWebDebugABProps").overrideABProp("channels_enabled", 2));
+            r("WAWebDebugABProps").overrideABProp("channels_enabled", 2);
           });
       },
       deleteAllNewsletters: function () {
@@ -264,8 +263,7 @@ __d(
           d(t, o("WAWap").makeWapNode("leave", null)));
       },
       sendMessageToNewsletter: function (t) {
-        (t === void 0 && (t = "123@newsletter"),
-          r("vulture")("qUkb668XyTukSKZX1jqTMHkR4Q0="));
+        t === void 0 && (t = "123@newsletter");
         var e = new Uint8Array([
             50, 24, 10, 22, 84, 104, 105, 115, 32, 105, 115, 32, 97, 32, 116,
             101, 115, 116, 32, 109, 101, 115, 115, 97, 103, 101,
@@ -337,12 +335,11 @@ __d(
         );
       },
       openChannelAt: async function (t, n) {
-        (r("vulture")("OMK_9FbYp1upSMdqlQhNIdlLLBQ="),
-          await o("WAWebNewsletterOpenAtAction").openNewsletterAt({
-            newsletterJid: t,
-            serverId: n,
-            chatEntryPoint: o("WAWebChatEntryPoint").ChatEntryPoint.Debug,
-          }));
+        await o("WAWebNewsletterOpenAtAction").openNewsletterAt({
+          newsletterJid: t,
+          serverId: n,
+          chatEntryPoint: o("WAWebChatEntryPoint").ChatEntryPoint.Debug,
+        });
       },
       mexFetchSubscriberList: async function (t, n) {
         r("vulture")("LjnjNh47xpKpXspFhvsAJLzvtAA=");

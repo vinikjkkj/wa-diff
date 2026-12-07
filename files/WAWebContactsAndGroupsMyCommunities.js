@@ -15,6 +15,19 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e = {
       members: v,
+      membersAscending: function (t, n) {
+        var e, r;
+        return (
+          ((e = o("WAWebContactsAndGroupsMyGroups").getGroupMemberCount(t)) !=
+          null
+            ? e
+            : 0) -
+            ((r = o("WAWebContactsAndGroupsMyGroups").getGroupMemberCount(n)) !=
+            null
+              ? r
+              : 0) || b(t, n)
+        );
+      },
       name: b,
       nameDescending: function (t, n) {
         return b(n, t);

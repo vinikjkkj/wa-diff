@@ -106,9 +106,10 @@ __d(
         ((this.name = "base"),
           (this.captureInitState = A.Uninitialized),
           (this.captureInitResolvable = null),
-          (this.$1 = null),
+          (this.$1 = 0),
           (this.$2 = null),
-          (this.$3 = null));
+          (this.$3 = null),
+          (this.$4 = null));
         var t = o("WAWebABProps").getABPropConfigValue(
             "web_voip_video_capture_impl",
           ),
@@ -135,7 +136,7 @@ __d(
       var t = e.prototype;
       return (
         (t.recordStackEncodedInput = function (t) {
-          this.$1 = t != null ? t : null;
+          this.$2 = t != null ? t : null;
         }),
         (t.__cleanup = async function () {
           var e = "voip: cleanupVideoCapture (" + this.name + ")";
@@ -173,23 +174,24 @@ __d(
             i = t.height,
             l = t.isStopped,
             s = t.maxFps,
-            u = t.onEndedBeforeGettingStream,
-            c = t.onVideoDataFnType,
-            d = t.videoFrameProcessor,
-            m = t.width,
-            b = "voip: wasm: [AV:startCapture (" + this.name + ")]";
+            u = t.onEnded,
+            c = t.onEndedBeforeGettingStream,
+            d = t.onVideoDataFnType,
+            m = t.videoFrameProcessor,
+            b = t.width,
+            v = "voip: wasm: [AV:startCapture (" + this.name + ")]";
           o("WALogger").LOG(
             p || (p = babelHelpers.taggedTemplateLiteralLoose(["", ""])),
-            b,
+            v,
           );
-          var v =
-              (e = this.$1) != null
+          var S =
+              (e = this.$2) != null
                 ? e
                 : o(
                     "WAWebVoipSoftwareVideoCodecPreference",
-                  ).isWebCodecsEncoderEnabledForSource(F[c]),
-            S =
-              v &&
+                  ).isWebCodecsEncoderEnabledForSource(F[d]),
+            R =
+              S &&
               o("WAWebABProps").getABPropConfigValue(
                 "enable_webcodec_video_encoder_output_watchdog",
               );
@@ -202,7 +204,7 @@ __d(
                   " cleaning up existing capture (state=",
                   ")",
                 ])),
-              b,
+              v,
               this.captureInitState,
             ),
             await this.__cleanup(),
@@ -214,126 +216,128 @@ __d(
                   "",
                   " stop began during cleanup, not acquiring",
                 ])),
-              b,
+              v,
             ),
-              u == null || u());
+              c == null || c());
             return;
           }
-          var R = v ? this.$4() : this.$5(),
-            L = new (o("WAResolvable").Resolvable)();
+          var L = S ? this.$5() : this.$6(),
+            E = new (o("WAResolvable").Resolvable)();
           ((this.captureInitState = A.Initializing),
-            (this.captureInitResolvable = L),
-            L.promise.catch(r("WAWebNoop")));
-          var E = null,
-            k = null;
+            (this.captureInitResolvable = E));
+          var k = ++this.$1;
+          E.promise.catch(r("WAWebNoop"));
+          var I = null,
+            T = null;
           try {
-            var I;
+            var D;
             if (
-              (await U(R, b),
+              (await U(L, v),
               await O.get(this.captureImplementation),
-              this.$6(
+              this.$7(
                 l,
-                L,
-                b,
+                E,
+                v,
                 "while stopping the replaced implementation, not acquiring",
               ))
             ) {
-              u == null || u();
+              c == null || c();
               return;
             }
-            if (((E = await a()), E == null)) throw new j();
-            if (this.$6(l, L, b, "while acquiring, releasing stream")) return;
+            if (((I = await a()), I == null)) throw new j();
+            if (this.$7(l, E, v, "while acquiring, releasing stream")) return;
             o("WALogger").LOG(
               g ||
                 (g = babelHelpers.taggedTemplateLiteralLoose([
                   "",
                   " got video media stream",
                 ])),
-              b,
+              v,
             );
-            var T = this.captureImplementation,
-              D = await T;
-            k = T;
-            var x = 1e4,
-              $ = null,
-              P = D.startVideoCapture({
-                stream: E,
-                onVideoDataFnType: c,
-                width: m,
+            var x = this.captureImplementation,
+              $ = await x;
+            T = x;
+            var P = 1e4,
+              N = null,
+              M = $.startVideoCapture({
+                stream: I,
+                onVideoDataFnType: d,
+                width: b,
                 height: i,
                 maxFps: s,
-                useWebCodecsEncoder: v,
-                enableWebCodecsEncoderOutputWatchdog: S,
-                videoFrameProcessor: d,
-                webCodecsEncoderFault: H(v, c),
+                useWebCodecsEncoder: S,
+                enableWebCodecsEncoderOutputWatchdog: R,
+                videoFrameProcessor: m,
+                webCodecsEncoderFault: H(S, d),
                 webCodecsEncoderFallback:
-                  v &&
+                  S &&
                   o(
                     "WAWebVoipDynamicVideoCodecGate",
                   ).isDynamicVideoCodecEnabled(),
               });
             if (
-              (P.catch(r("WAWebNoop")),
+              (M.catch(r("WAWebNoop")),
               await Promise.race([
-                P,
+                M,
                 new Promise(function (e, t) {
-                  $ = self.setTimeout(function () {
+                  N = self.setTimeout(function () {
                     t(
-                      r("err")("startVideoCapture timed out after " + x + "ms"),
+                      r("err")("startVideoCapture timed out after " + P + "ms"),
                     );
-                  }, x);
+                  }, P);
                 }),
               ]).finally(function () {
-                $ != null && self.clearTimeout($);
+                N != null && self.clearTimeout(N);
               }),
-              (E = null),
-              await this.$7(T, L, b))
+              (I = null),
+              await this.$8(x, E, v))
             ) {
-              L.resolve();
+              E.resolve();
               return;
             }
             ((this.captureInitState = A.Ready),
-              (I = this.captureInitResolvable) == null || I.resolve(),
+              (D = this.captureInitResolvable) == null || D.resolve(),
               o("WALogger").LOG(
                 h ||
                   (h = babelHelpers.taggedTemplateLiteralLoose([
                     "",
                     " video capture prepared successfully",
                   ])),
-                b,
+                v,
               ));
           } catch (e) {
-            await this.$8(e, L, k, b);
+            await this.$9(e, E, T, v);
           } finally {
-            E != null &&
-              (o("WALogger").LOG(
-                y ||
-                  (y = babelHelpers.taggedTemplateLiteralLoose([
-                    "voip: wasm: [AV:startCapture (",
-                    ")] safety net: releasing ",
-                    " orphaned track(s)",
-                  ])),
-                this.name,
-                E.getTracks().length,
-              ),
-              E.getTracks().forEach(function (e) {
+            (u == null || u(this.$1 !== k),
+              I != null &&
                 (o("WALogger").LOG(
-                  C ||
-                    (C = babelHelpers.taggedTemplateLiteralLoose([
+                  y ||
+                    (y = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: wasm: [AV:startCapture (",
-                      ")] safety net: stopping ",
-                      " track (readyState=",
-                      ")",
+                      ")] safety net: releasing ",
+                      " orphaned track(s)",
                     ])),
-                  n.name,
-                  e.kind,
-                  e.readyState,
+                  this.name,
+                  I.getTracks().length,
                 ),
-                  e.stop());
-              }));
+                I.getTracks().forEach(function (e) {
+                  (o("WALogger").LOG(
+                    C ||
+                      (C = babelHelpers.taggedTemplateLiteralLoose([
+                        "voip: wasm: [AV:startCapture (",
+                        ")] safety net: stopping ",
+                        " track (readyState=",
+                        ")",
+                      ])),
+                    n.name,
+                    e.kind,
+                    e.readyState,
+                  ),
+                    e.stop());
+                })));
           }
         }),
-        (t.$7 = async function (t, n, r) {
+        (t.$8 = async function (t, n, r) {
           return this.captureImplementation !== t
             ? (o("WALogger").LOG(
                 b ||
@@ -347,7 +351,7 @@ __d(
               ),
               await U(t, r),
               !0)
-            : this.$9(n)
+            : this.$10(n)
               ? (o("WALogger").LOG(
                   v ||
                     (v = babelHelpers.taggedTemplateLiteralLoose([
@@ -361,7 +365,7 @@ __d(
                 !0)
               : !1;
         }),
-        (t.$8 = async function (t, n, r, a) {
+        (t.$9 = async function (t, n, r, a) {
           if (
             (t instanceof j
               ? o("WALogger").LOG(
@@ -384,10 +388,10 @@ __d(
                     t,
                   )
                   .sendLogs("voip: wasm: error in startVideoCaptureJSImpl"),
-            this.$9(n) || (r != null && this.captureImplementation !== r))
+            this.$10(n) || (r != null && this.captureImplementation !== r))
           ) {
             try {
-              r != null && (await this.$7(r, n, a));
+              r != null && (await this.$8(r, n, a));
             } finally {
               n.resolve();
             }
@@ -400,11 +404,11 @@ __d(
             n.reject(t);
           }
         }),
-        (t.$9 = function (t) {
+        (t.$10 = function (t) {
           var e = this.captureInitResolvable;
           return e != null && e !== t;
         }),
-        (t.$6 = function (t, n, r, a) {
+        (t.$7 = function (t, n, r, a) {
           var e = this.captureInitResolvable !== n;
           return !e && (t == null ? void 0 : t()) !== !0
             ? !1
@@ -424,7 +428,7 @@ __d(
               n.resolve(),
               !0);
         }),
-        (t.$4 = function () {
+        (t.$5 = function () {
           var e,
             t = this.captureImplementation;
           if (
@@ -448,18 +452,18 @@ __d(
               ])),
             G(t),
           ),
-            (this.$2 = t));
+            (this.$3 = t));
           var n =
-            (e = this.$3) != null
+            (e = this.$4) != null
               ? e
               : new (o(
                   "WAWebVoipVideoCaptureOffThread",
                 ).WAWebVoipVideoCaptureOffThread)(z);
-          return ((this.$3 = n), (this.captureImplementation = n), t);
+          return ((this.$4 = n), (this.captureImplementation = n), t);
         }),
-        (t.$5 = function () {
-          var e = this.$2,
-            t = this.$3;
+        (t.$6 = function () {
+          var e = this.$3,
+            t = this.$4;
           return e == null || t == null || this.captureImplementation !== t
             ? null
             : (o("WALogger").LOG(

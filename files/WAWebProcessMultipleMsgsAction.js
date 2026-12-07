@@ -87,7 +87,7 @@ __d(
             var n = o("WAWebMsgCollection").MsgCollection.get(t.id);
             return (
               n != null &&
-                o("WAWebFrontendMsgGetters").getChat(n) != null &&
+                o("WAWebFrontendMsgGetters").getMaybeChat(n) != null &&
                 e.push(n),
               e
             );

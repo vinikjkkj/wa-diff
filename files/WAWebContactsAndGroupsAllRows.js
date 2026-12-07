@@ -81,69 +81,93 @@ __d(
         ? function (e, n) {
             return n.time - e.time || t(e.nameKey, n.nameKey);
           }
-        : e === "name"
+        : e === "recentAscending"
           ? function (e, n) {
-              return t(e.nameKey, n.nameKey);
+              return (
+                o("WAWebContactsAndGroupsContacts").compareOldestFirst(
+                  e.time,
+                  n.time,
+                ) || t(e.nameKey, n.nameKey)
+              );
             }
-          : e === "groupsInCommon"
+          : e === "name"
             ? function (e, n) {
-                return (
-                  n.commonGroupCount - e.commonGroupCount ||
-                  t(e.nameKey, n.nameKey)
-                );
+                return t(e.nameKey, n.nameKey);
               }
-            : e === "groupsInCommonAscending"
+            : e === "nameDescending"
               ? function (e, n) {
-                  return (
-                    e.commonGroupCount - n.commonGroupCount ||
-                    t(e.nameKey, n.nameKey)
-                  );
+                  return t(n.nameKey, e.nameKey);
                 }
-              : (function () {
-                  throw Error(
-                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                      e,
-                  );
-                })();
+              : e === "groupsInCommon"
+                ? function (e, n) {
+                    return (
+                      n.commonGroupCount - e.commonGroupCount ||
+                      t(e.nameKey, n.nameKey)
+                    );
+                  }
+                : e === "groupsInCommonAscending"
+                  ? function (e, n) {
+                      return (
+                        e.commonGroupCount - n.commonGroupCount ||
+                        t(e.nameKey, n.nameKey)
+                      );
+                    }
+                  : (function () {
+                      throw Error(
+                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                          e,
+                      );
+                    })();
     }
     function d(e) {
       return e === "name"
         ? "nameAscending"
-        : e === "recent"
-          ? "recent"
-          : e === "groupsInCommon"
-            ? "groupsInCommon"
-            : e === "groupsInCommonAscending"
-              ? "groupsInCommonAscending"
-              : (function () {
-                  throw Error(
-                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                      e,
-                  );
-                })();
+        : e === "nameDescending"
+          ? "nameDescending"
+          : e === "recent"
+            ? "recent"
+            : e === "recentAscending"
+              ? "recentAscending"
+              : e === "groupsInCommon"
+                ? "groupsInCommon"
+                : e === "groupsInCommonAscending"
+                  ? "groupsInCommonAscending"
+                  : (function () {
+                      throw Error(
+                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                          e,
+                      );
+                    })();
     }
     function m(e) {
       return e === "name" || e === "nameAscending"
         ? "name"
-        : e === "groupsInCommon"
-          ? "groupsInCommon"
-          : e === "groupsInCommonAscending"
-            ? "groupsInCommonAscending"
-            : "recent";
+        : e === "nameDescending"
+          ? "nameDescending"
+          : e === "recentAscending"
+            ? "recentAscending"
+            : e === "groupsInCommon"
+              ? "groupsInCommon"
+              : e === "groupsInCommonAscending"
+                ? "groupsInCommonAscending"
+                : "recent";
     }
     function p(e) {
       return e === "name"
         ? "name"
-        : e === "recent" ||
-            e === "groupsInCommon" ||
-            e === "groupsInCommonAscending"
-          ? "recent"
-          : (function () {
-              throw Error(
-                "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                  e,
-              );
-            })();
+        : e === "nameDescending"
+          ? "nameDescending"
+          : e === "recent" ||
+              e === "recentAscending" ||
+              e === "groupsInCommon" ||
+              e === "groupsInCommonAscending"
+            ? "recent"
+            : (function () {
+                throw Error(
+                  "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                    e,
+                );
+              })();
     }
     function _(e) {
       return [].concat(

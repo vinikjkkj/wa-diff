@@ -562,10 +562,7 @@ __d(
       }
     }
     function j(e) {
-      return (
-        r("vulture")("WZ5wYe2a4fGlAQVXfscec8VD-Gs="),
-        { state: e, stateName: ee(e) }
-      );
+      return { state: e, stateName: ee(e) };
     }
     function K(e) {
       r("vulture")("qHN_gqNAg98GSDNDPh1tmfBtN-Q=");

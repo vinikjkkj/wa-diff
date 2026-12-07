@@ -17,7 +17,6 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e, s, u;
     async function c(t, n, a) {
-      r("vulture")("yir-qDsmy0eP1mWwiGfnpiEVb68=");
       var i = window.chat;
       if (!i) {
         o("WALogger").WARN(

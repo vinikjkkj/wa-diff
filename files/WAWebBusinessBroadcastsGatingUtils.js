@@ -137,24 +137,14 @@ __d(
     }
     function S() {
       return (
-        Math.max(
-          0,
-          o("WAWebABProps").getABPropConfigValue(
-            "smb_web_bb_home_for_you_refresh_ttl_sec",
-          ),
-        ) * 1e3
-      );
-    }
-    function R() {
-      return (
         o(
           "WAWebBizBroadcastProOnboardingStatus",
         ).getBizBroadcastProductTier() ===
           o("WAWebWamEnumBbTierType").BB_TIER_TYPE.PRO && f()
       );
     }
-    function L() {
-      return R();
+    function R() {
+      return S();
     }
     ((l.isBizBroadcastContactImportEnabled = s),
       (l.isBizBroadcastSendWebEnabled = u),
@@ -169,9 +159,8 @@ __d(
       (l.isBizBroadcastContextualEntrypointsEnabled = C),
       (l.isBizBroadcastCreateFromEnabled = b),
       (l.isBizBroadcastForYouEnabled = v),
-      (l.getBizBroadcastForYouRefreshTtlMs = S),
-      (l.isBizBroadcastProUser = R),
-      (l.isBizBroadcastProSmartAudiencesEnabled = L));
+      (l.isBizBroadcastProUser = S),
+      (l.isBizBroadcastProSmartAudiencesEnabled = R));
   },
   98,
 );

@@ -22,6 +22,7 @@ __d(
     "WAWebVoipSctpConnectionManager",
     "WAWebVoipSctpConnectionStats",
     "WAWebVoipSendSignalingXmpp",
+    "WAWebVoipSoftwareVideoCodecStack",
     "WAWebVoipVideoCaptureAndRendering",
     "WAWebVoipVideoCaptureFpsTracker",
     "WAWebVoipVideoCodecFallback",
@@ -745,6 +746,13 @@ __d(
           o(
             "WAWebVoipWebCodecsEncoderCallStats",
           ).recordWebCodecsEncoderFatalError(e);
+        },
+        webCodecsEncoderFallbackReleased: function (t) {
+          var e = t.source;
+          o("WAWebVoipSoftwareVideoCodecStack").releaseSoftwareCodecRequest(
+            { codec: "encoder", source: e },
+            o("WAWebVoipSoftwareVideoCodecStack").SOURCE_CAPTURE_REQUESTER,
+          );
         },
       };
       return n;
