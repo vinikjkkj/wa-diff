@@ -281,21 +281,13 @@ __d(
     function L(e, t) {
       switch (e) {
         case 0:
-          return s._(/*BTDS*/ "{setting_name}, open in Facebook", [
-            s._param("setting_name", t),
-          ]);
+          return s._(/*BTDS*/ "", [s._param("setting_name", t)]);
         case 1:
-          return s._(/*BTDS*/ "{setting_name}, open in Instagram", [
-            s._param("setting_name", t),
-          ]);
+          return s._(/*BTDS*/ "", [s._param("setting_name", t)]);
         case 4:
-          return s._(/*BTDS*/ "{setting_name}, open in meta.com", [
-            s._param("setting_name", t),
-          ]);
+          return s._(/*BTDS*/ "", [s._param("setting_name", t)]);
         case 5:
-          return s._(/*BTDS*/ "{setting_name}, open in Threads", [
-            s._param("setting_name", t),
-          ]);
+          return s._(/*BTDS*/ "", [s._param("setting_name", t)]);
         default:
           return null;
       }

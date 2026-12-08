@@ -152,6 +152,7 @@ __d(
           icon_blob: t.iconBlob,
           member_tag_name: t.memberTagName,
           member_tag_options: t.memberTagOptions,
+          name: t.name,
           org_id: e,
           secondary_member_tag_name: t.secondaryMemberTagName,
         },

@@ -61,6 +61,7 @@ __d(
     "getErrorSafe",
     "getSafeQplErrorMessage",
     "gkx",
+    "justknobx",
     "qpl",
     "supportsModuleWorker",
   ],
@@ -820,29 +821,31 @@ __d(
       try {
         i.addPoint("create_worker_start");
         var l = q(),
-          s = o("WebWorkerV4Resource").createDedicatedV4WebWorker(
+          s = r("justknobx")._("9038"),
+          u = o("WebWorkerV4Resource").createDedicatedV4WebWorker(
             r("WAWebBackendWorkerV2Resource"),
             S,
             y,
             l,
             i,
+            s,
           ),
-          u = s.initReady,
-          c = s.worker;
-        (i.addAnnotations({ bool: { classic_worker: l } }),
-          (w = c),
+          c = u.initReady,
+          f = u.worker;
+        (i.addAnnotations({ bool: { classic_worker: l, defer_tiers: s } }),
+          (w = f),
           i.addPoint("worker_connect_start"),
           i.addPoint("worker_init_start"),
           i.addPoint("worker_ready_start"),
-          await j(c, u, i),
+          await j(f, c, i),
           i.addPoint("worker_connect_end"));
-        var f;
+        var g;
         o("WAWebBackendWorkerClient").isBackendWorkerBridgeReady()
-          ? (f = await o("WAWebBackendWorkerClient").getBackendWorkerBridge())
-          : (f = L());
-        var g = R(c),
-          h = k;
-        ((k = o("WAWebBackendWorkerBridge").attachBridgeToPortal(f, g, [
+          ? (g = await o("WAWebBackendWorkerClient").getBackendWorkerBridge())
+          : (g = L());
+        var h = R(f),
+          v = k;
+        ((k = o("WAWebBackendWorkerBridge").attachBridgeToPortal(g, h, [
           "businessBroadcastProAudience",
           "historySync",
           "labyrinthShadow",
@@ -859,7 +862,7 @@ __d(
           "crossPortalState",
           "comms",
         ])),
-          T(h, "backend worker restarted"),
+          T(v, "backend worker restarted"),
           V(),
           H(),
           G(),
@@ -881,10 +884,10 @@ __d(
                 )
                 .sendLogs("background-pause-sync-failed");
             }),
-          o("WAWebBackendWorkerClient").setBackendWorkerBridge(f),
+          o("WAWebBackendWorkerClient").setBackendWorkerBridge(g),
           i.addPoint("init_data"),
           o("WAWebBackendWorkerInitState")
-            .sendInitState(f)
+            .sendInitState(g)
             .catch(function (e) {
               o("WALogger")
                 .ERROR(
@@ -920,10 +923,10 @@ __d(
               )
               .catch(r("WAWebNoop")));
       } catch (t) {
-        var v,
-          E = r("getErrorSafe")(t);
+        var E,
+          I = r("getErrorSafe")(t);
         if (
-          (U(E),
+          (U(I),
           globalThis.navigator.locks != null &&
             (await globalThis.navigator.locks.request(
               y + "-kill-switch-lock",
@@ -939,9 +942,9 @@ __d(
                   "WAWebBackendWorkerClient init fails",
                 ])),
             )
-            .catching(E)
+            .catching(I)
             .sendLogs("main-thread-backend-worker-init-fails"),
-          E.message.includes(C))
+          I.message.includes(C))
         ) {
           i.endFail("error", {
             string: {
@@ -950,9 +953,9 @@ __d(
           });
           return;
         }
-        var I = (v = e == null ? void 0 : e.retryInit) != null ? v : 0;
-        I < x && globalThis.navigator.locks != null
-          ? (i.addPoint("retry_" + I), N({ qpl: i, retryInit: I + 1 }))
+        var D = (E = e == null ? void 0 : e.retryInit) != null ? E : 0;
+        D < x && globalThis.navigator.locks != null
+          ? (i.addPoint("retry_" + D), N({ qpl: i, retryInit: D + 1 }))
           : i.endFail("error", {
               string: {
                 error: o("getSafeQplErrorMessage").getSafeQPLErrorMessage(t),

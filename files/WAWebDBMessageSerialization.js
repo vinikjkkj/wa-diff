@@ -49,115 +49,125 @@ __d(
         s,
         u,
         d,
-        h = babelHelpers.extends({}, t);
-      (t.quotedMsg && (h.quotedMsg = babelHelpers.extends({}, t.quotedMsg)),
+        y = babelHelpers.extends({}, t);
+      (t.quotedMsg && (y.quotedMsg = babelHelpers.extends({}, t.quotedMsg)),
         (a = t.quotedMsg) != null &&
           a.paymentNoteMsg &&
-          (h.quotedMsg.paymentNoteMsg = babelHelpers.extends(
+          (y.quotedMsg.paymentNoteMsg = babelHelpers.extends(
             {},
             t.quotedMsg.paymentNoteMsg,
           )),
         t.paymentNoteMsg &&
-          (h.paymentNoteMsg = babelHelpers.extends({}, t.paymentNoteMsg)),
+          (y.paymentNoteMsg = babelHelpers.extends({}, t.paymentNoteMsg)),
         t.groupMentions &&
-          (h.groupMentions = t.groupMentions.map(function (e) {
+          (y.groupMentions = t.groupMentions.map(function (e) {
             return {
               groupSubject: e.groupSubject,
               groupJid: o("WAWebWidFactory").createWidFromWidLike(e.groupJid),
             };
           })),
-        (h.star = h.isStarred !== void 0),
-        (h.isMdHistoryMsg = h.rowId < e),
-        h.internalId != null &&
-          (((i = h.to) == null ? void 0 : i.server) === "newsletter" ||
-            ((l = h.from) != null && l.endsWith("@newsletter"))) &&
-          (h.serverId = o("WAWebDBMessageUtils").getInChatMsgId(h.internalId)),
-        r("isArrayNullOrEmpty")(h.internalThreadIDs) ||
-          (h.threadIds = h.internalThreadIDs.map(function (e) {
+        (y.star = y.isStarred !== void 0),
+        (y.isMdHistoryMsg = y.rowId < e),
+        y.internalId != null &&
+          (((i = y.to) == null ? void 0 : i.server) === "newsletter" ||
+            ((l = y.from) != null && l.endsWith("@newsletter"))) &&
+          (y.serverId = o("WAWebDBMessageUtils").getInChatMsgId(y.internalId)),
+        r("isArrayNullOrEmpty")(y.internalThreadIDs) ||
+          (y.threadIds = y.internalThreadIDs.map(function (e) {
             return o("WAWebDBMessageUtils").getThreadIdFromInternalThreadId(e);
           })),
-        delete h.internalId,
-        delete h.isStarred,
-        delete h.count,
-        delete h.hasLink,
-        delete h.isMediaMsg,
-        delete h.isDocMsg,
-        delete h.isCallLogMsg,
-        delete h.isCarouselMsg,
-        delete h.isEventMsg,
-        delete h.typeFlag,
-        delete h.pendingReadReceipt,
-        delete h.pendingReadReceiptOrigin,
-        g(h),
-        r("gkx")("22769") && delete h.msgRowOpaqueData,
-        o("WAWebApiHydrateWidsUtil").hydrateWids(h),
+        delete y.internalId,
+        delete y.isStarred,
+        delete y.count,
+        delete y.hasLink,
+        delete y.isMediaMsg,
+        delete y.isDocMsg,
+        delete y.isCallLogMsg,
+        delete y.isCarouselMsg,
+        delete y.isEventMsg,
+        delete y.typeFlag,
+        delete y.pendingReadReceipt,
+        delete y.pendingReadReceiptOrigin,
+        h(y),
+        r("gkx")("22769") && delete y.msgRowOpaqueData,
+        o("WAWebApiHydrateWidsUtil").hydrateWids(y),
         c.forEach(function (e) {
-          h[e] != null && (h[e] = r("WAWebMsgKey").from(h[e]));
+          y[e] != null && (y[e] = r("WAWebMsgKey").from(y[e]));
         }),
-        ((s = h.quotedMsg) == null ? void 0 : s.id) != null &&
-          (h.quotedMsg.id = r("WAWebMsgKey").from(h.quotedMsg.id)),
-        ((u = h.groupHistoryIndividualMessageInfo) == null
+        ((s = y.quotedMsg) == null ? void 0 : s.id) != null &&
+          (y.quotedMsg.id = r("WAWebMsgKey").from(y.quotedMsg.id)),
+        ((u = y.groupHistoryIndividualMessageInfo) == null
           ? void 0
           : u.bundleMessageKey) != null &&
-          (h.groupHistoryIndividualMessageInfo.bundleMessageKey = r(
+          (y.groupHistoryIndividualMessageInfo.bundleMessageKey = r(
             "WAWebMsgKey",
-          ).from(h.groupHistoryIndividualMessageInfo.bundleMessageKey)),
-        h.groupHistoryBundleMetadata != null &&
-          h.groupHistoryBundleMetadata.oldestMessageTimestampInWindow == null &&
-          h.groupHistoryBundleMetadata.oldestMessageTimestamp != null &&
-          ((h.groupHistoryBundleMetadata = babelHelpers.extends(
+          ).from(y.groupHistoryIndividualMessageInfo.bundleMessageKey)),
+        y.groupHistoryBundleMetadata != null &&
+          y.groupHistoryBundleMetadata.oldestMessageTimestampInWindow == null &&
+          y.groupHistoryBundleMetadata.oldestMessageTimestamp != null &&
+          ((y.groupHistoryBundleMetadata = babelHelpers.extends(
             {},
-            h.groupHistoryBundleMetadata,
+            y.groupHistoryBundleMetadata,
             {
               oldestMessageTimestampInWindow:
-                h.groupHistoryBundleMetadata.oldestMessageTimestamp,
+                y.groupHistoryBundleMetadata.oldestMessageTimestamp,
             },
           )),
-          delete h.groupHistoryBundleMetadata.oldestMessageTimestamp),
-        h.messageSecret != null &&
-          (h.messageSecret = new Uint8Array(h.messageSecret)),
-        h.botMessageSecret != null &&
-          (h.botMessageSecret = new Uint8Array(h.botMessageSecret)));
-      var y = m(h),
-        C = y[0],
-        b = y[1],
-        v = y[2];
-      ((h.futureproofType = C),
-        (h.futureproofSubtype = b),
-        (h.subtype = v != null ? v : void 0));
-      var S = p(h.type, h.subtype);
-      return (
-        S != null &&
-          ((h.type = S.type),
-          (h.kind = S.kind),
-          (h.subtype = S.subtype),
-          (h.futureproofType = S.futureproofType),
-          (h.futureproofSubtype = S.futureproofSubtype)),
-        _(h),
-        f(h),
-        h.quotedMsg != null && (_(h.quotedMsg), f(h.quotedMsg)),
-        (h.viewMode =
-          (d = h.viewMode) != null
+          delete y.groupHistoryBundleMetadata.oldestMessageTimestamp),
+        y.messageSecret != null &&
+          (y.messageSecret = new Uint8Array(y.messageSecret)),
+        y.botMessageSecret != null &&
+          (y.botMessageSecret = new Uint8Array(y.botMessageSecret)));
+      var C = p(y),
+        b = C[0],
+        v = C[1],
+        S = C[2];
+      ((y.futureproofType = b),
+        (y.futureproofSubtype = v),
+        (y.subtype = S != null ? S : void 0));
+      var R = _(y.type, y.subtype);
+      if (
+        (R != null &&
+          ((y.type = R.type),
+          (y.kind = R.kind),
+          (y.subtype = R.subtype),
+          (y.futureproofType = R.futureproofType),
+          (y.futureproofSubtype = R.futureproofSubtype)),
+        f(y),
+        g(y),
+        y.quotedMsg != null && (f(y.quotedMsg), g(y.quotedMsg)),
+        (y.viewMode =
+          (d = y.viewMode) != null
             ? d
             : o("WAWebViewMode.flow").ViewModeType.VISIBLE),
-        h.carouselCardsParsed != null &&
-          (h.carouselCardsParsed = h.carouselCardsParsed.map(function (e) {
-            return babelHelpers.extends({}, e, {
-              id:
-                e.id instanceof r("WAWebMsgKey")
-                  ? e.id
-                  : new (r("WAWebMsgKey"))(e.id),
-              parentMsgId:
-                e.parentMsgId instanceof r("WAWebMsgKey")
-                  ? e.parentMsgId
-                  : new (r("WAWebMsgKey"))(e.parentMsgId),
-            });
-          })),
-        n == null || n(h),
-        h
-      );
+        y.carouselCardsParsed != null)
+      ) {
+        var L = y.id;
+        y.carouselCardsParsed = y.carouselCardsParsed.map(function (e) {
+          return babelHelpers.extends({}, e, {
+            id: m(
+              e.id instanceof r("WAWebMsgKey")
+                ? e.id
+                : new (r("WAWebMsgKey"))(e.id),
+              L.remote,
+            ),
+            parentMsgId: L,
+          });
+        });
+      }
+      return (n == null || n(y), y);
     }
-    function m(e) {
+    function m(e, t) {
+      return e.remote.equals(t)
+        ? e
+        : new (r("WAWebMsgKey"))({
+            fromMe: e.fromMe,
+            remote: t,
+            id: e.id,
+            participant: e.participant,
+          });
+    }
+    function p(e) {
       var t = e.futureproofSubtype,
         n = e.futureproofType,
         r = e.subtype;
@@ -192,7 +202,7 @@ __d(
         [n, t, r]
       );
     }
-    function p(e, t) {
+    function _(e, t) {
       return e === o("WAWebMsgType").MSG_TYPE.PROTOCOL &&
         (t === "status_mention_message" ||
           t === "status_group_mention_message") &&
@@ -206,7 +216,7 @@ __d(
           }
         : null;
     }
-    function _(e) {
+    function f(e) {
       var t;
       e.type === o("WAWebMsgType").MSG_TYPE.MUSIC &&
         (!o("WAWebMusicGatingUtils").isMusicOnChatsReceiverEnabled() ||
@@ -217,13 +227,13 @@ __d(
         (e.kind = o("WAWebMsgType").MsgKind.Unknown),
         (e.futureproofType = o("WAWebMsgType").MSG_TYPE.MUSIC));
     }
-    function f(e) {
+    function g(e) {
       o("WAWebInstantMsgTypes").isInstantMsgType(e.type) &&
         !o("WAWebInstantMsgTypes").isInstantTypeReceiverEnabled(e.type) &&
         ((e.type = o("WAWebMsgType").MSG_TYPE.UNKNOWN),
         (e.kind = o("WAWebMsgType").MsgKind.Unknown));
     }
-    function g(e) {
+    function h(e) {
       var t = o("decodeProtobuf").decodeProtobuf(
           o("WAWebProtobufsMdStorageMsgRowOpaqueData.pb").MsgRowOpaqueDataSpec,
           e.msgRowOpaqueData,
@@ -265,7 +275,7 @@ __d(
           (e.originalSelfAuthor = o("WAWebWidFactory").createWid(l)),
           n.plainProtobufBytes != null &&
             (e.plainProtobufBytes = new Uint8Array(n.plainProtobufBytes)),
-          C(e, n.reportingTokenContentInfo));
+          b(e, n.reportingTokenContentInfo));
       }
       e.quotedMsg &&
         a &&
@@ -280,7 +290,7 @@ __d(
           a.pollOptions,
         )));
     }
-    function h(e, t) {
+    function y(e, t) {
       var n,
         r,
         o = babelHelpers.extends({}, e);
@@ -316,11 +326,11 @@ __d(
         delete o.linkPreview,
         delete o.star,
         delete o.forwardedFromWeb,
-        y(o, t),
+        C(o, t),
         o
       );
     }
-    function y(e, t) {
+    function C(e, t) {
       var n,
         r,
         a,
@@ -391,7 +401,7 @@ __d(
       );
       e.msgRowOpaqueData = s.readBuffer();
     }
-    function C(e, t) {
+    function b(e, t) {
       var n = t == null ? void 0 : t.content,
         r = t == null ? void 0 : t.version;
       n == null ||
@@ -403,10 +413,10 @@ __d(
     }
     ((l.HISTORY_SYNC_ROWID_BOUNDARY = e),
       (l.messageFromDbRow = d),
-      (l.getGatedOffStatusMentionFutureproof = p),
-      (l.movFieldFromOpaqueDataBackToMsg = g),
-      (l.dbRowFromMessage = h),
-      (l.movEncFieldToOpaqueData = y));
+      (l.getGatedOffStatusMentionFutureproof = _),
+      (l.movFieldFromOpaqueDataBackToMsg = h),
+      (l.dbRowFromMessage = y),
+      (l.movEncFieldToOpaqueData = C));
   },
   98,
 );

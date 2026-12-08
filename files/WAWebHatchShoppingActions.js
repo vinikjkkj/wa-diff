@@ -8,7 +8,11 @@ __d(
         r = e.settling,
         a = r === void 0 ? !1 : r,
         i = n.seed,
-        l = !a && !i.unavailable && t.isAccountCurrent() && t.sessionId !== "",
+        l =
+          !a &&
+          !i.unavailable &&
+          t.isAccountCurrent() &&
+          o("WAWebHatchShoppingApi").isShoppingIntentSessionValid(t),
         u =
           l &&
           o("WAWebHatchShoppingApi").getShoppingIntentAvailable(

@@ -38,13 +38,16 @@ __d(
         },
         { name: i.id + ".getRecordStrongIDSelector" },
       ),
-      h = e(s, s.getAllObjects.bind(s)),
-      y = e(s, s.getAllCachedObjects.bind(s)),
-      C = e(s, s.getAllRecords.bind(s)),
-      b = e(s, u),
-      v = e(s, c),
-      S = r("adsCreateSelector")(
-        [v],
+      h = e(s, function (e) {
+        return r("AdsCampaignGroupCombinedStore").getRecordWithStrongID(e);
+      }),
+      y = e(s, s.getAllObjects.bind(s)),
+      C = e(s, s.getAllCachedObjects.bind(s)),
+      b = e(s, s.getAllRecords.bind(s)),
+      v = e(s, u),
+      S = e(s, c),
+      R = r("adsCreateSelector")(
+        [S],
         function (t) {
           return function (e, n, o) {
             return e.fbid == null ||
@@ -55,28 +58,29 @@ __d(
         },
         { name: i.id + ".getCachedByFieldsStrongIDSelector" },
       ),
-      R = e(s, function (e, t) {
+      L = e(s, function (e, t) {
         return r("AdsCampaignGroupCombinedStore").getCachedByFieldsWithStrongID(
           e,
           t,
         );
       }),
-      L = e(s, d),
-      E = e(s, s.getAllCachedByFields.bind(s));
+      E = e(s, d),
+      k = e(s, s.getAllCachedByFields.bind(s));
     ((l.getCachedSelector = m),
       (l.getCachedRecordSelector = p),
       (l.getSelector = _),
       (l.getRecordSelector = f),
       (l.getRecordStrongIDSelector = g),
-      (l.getAllSelector = h),
-      (l.getAllCachedSelector = y),
-      (l.getAllRecordsSelector = C),
-      (l.getByFieldsSelector = b),
-      (l.getCachedByFieldsSelector = v),
-      (l.getCachedByFieldsStrongIDSelector = S),
-      (l.getCachedByFieldsWithStrongIDSelector = R),
-      (l.getAllByFieldsSelector = L),
-      (l.getAllCachedByFieldsSelector = E));
+      (l.getRecordWithStrongIDSelector = h),
+      (l.getAllSelector = y),
+      (l.getAllCachedSelector = C),
+      (l.getAllRecordsSelector = b),
+      (l.getByFieldsSelector = v),
+      (l.getCachedByFieldsSelector = S),
+      (l.getCachedByFieldsStrongIDSelector = R),
+      (l.getCachedByFieldsWithStrongIDSelector = L),
+      (l.getAllByFieldsSelector = E),
+      (l.getAllCachedByFieldsSelector = k));
   },
   98,
 );

@@ -3,7 +3,7 @@ __d(
   ["errorCode", "fbt"],
   function (t, n, r, o, a, i, l, s, u) {
     "use strict";
-    var e = u._(/*BTDS*/ "Re-authentication canceled.");
+    var e = u._(/*BTDS*/ "");
     function c(t) {
       return t.message === e.toString();
     }

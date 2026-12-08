@@ -7,6 +7,7 @@ __d(
     "AdsAPlusCSCJUtils",
     "AdsAPlusCStickyOptOutUtils",
     "AdsAdgroupRecordAccessors",
+    "AdsAdgroupShoppingExperienceDefaultOptInMutator",
     "AdsAppExperiencesUtils",
     "AdsAssetFeedUtils",
     "AdsAutomaticFlowUtils",
@@ -356,27 +357,20 @@ __d(
         )
       );
     }
-    function N(e, t, n, a, i) {
+    function N(e, t, n, r, a, i) {
       if (t) return e;
-      var l = a.action_metadata.type.get(e),
-        s = a.enroll_status.get(e);
-      return a ===
-        r("AdsAdgroupRecordAccessors").creative.destination_spec
-          .native_commerce_experience.product_browsing || s === "OPT_IN"
+      var l = r.action_metadata.type.get(e),
+        s = r.enroll_status.get(e);
+      return a !==
+        o("NativeCommerceExperienceLoggingUtils").NativeCommerceExperienceType
+          .NON_CTA_PRODUCT_BROWSING || s === "OPT_IN"
         ? (o("NativeCommerceExperienceLoggingUtils").logNCEEligibilityCheck(
             {
               adgroupId: e.id,
               campaignGroupId: null,
               campaignId: null,
               entrypoint: null,
-              experienceType:
-                a ===
-                r("AdsAdgroupRecordAccessors").creative.destination_spec
-                  .native_commerce_experience.product_browsing
-                  ? o("NativeCommerceExperienceLoggingUtils")
-                      .NativeCommerceExperienceType.PRODUCT_BROWSING
-                  : o("NativeCommerceExperienceLoggingUtils")
-                      .NativeCommerceExperienceType.NON_CTA_PRODUCT_BROWSING,
+              experienceType: a,
               funnelStep: o("NativeCommerceExperienceLoggingUtils")
                 .NativeCommerceExperienceFunnelStep.ELIGIBILITY_CHECK,
               isAdPublished: i.isAdPublished,
@@ -395,21 +389,14 @@ __d(
               is_existing_post: i.isExistingPost,
             },
           ),
-          $(e, "DEFAULT_OFF", "OPT_OUT", a))
+          $(e, "DEFAULT_OFF", "OPT_OUT", r))
         : (o("NativeCommerceExperienceLoggingUtils").logNCEEligibilityCheck(
             {
               adgroupId: e.id,
               campaignGroupId: null,
               campaignId: null,
               entrypoint: null,
-              experienceType:
-                a ===
-                r("AdsAdgroupRecordAccessors").creative.destination_spec
-                  .native_commerce_experience.product_browsing
-                  ? o("NativeCommerceExperienceLoggingUtils")
-                      .NativeCommerceExperienceType.PRODUCT_BROWSING
-                  : o("NativeCommerceExperienceLoggingUtils")
-                      .NativeCommerceExperienceType.NON_CTA_PRODUCT_BROWSING,
+              experienceType: a,
               funnelStep: o("NativeCommerceExperienceLoggingUtils")
                 .NativeCommerceExperienceFunnelStep.ELIGIBILITY_CHECK,
               isAdPublished: i.isAdPublished,
@@ -428,7 +415,7 @@ __d(
               is_existing_post: i.isExistingPost,
             },
           ),
-          a.enroll_status.set("OPT_OUT", e));
+          r.enroll_status.set("OPT_OUT", e));
     }
     function M(e) {
       var t = e.config,
@@ -513,7 +500,7 @@ __d(
       if (E) return t;
       var k = s.action_metadata.type.get(t),
         I = s.enroll_status.get(t);
-      if (k === "MANUAL") return N(t, L, l, s, d);
+      if (k === "MANUAL") return N(t, L, l, s, u, d);
       if (m && I != null && !B.has(k)) return t;
       var T = R && !m,
         D = T ? "OPT_IN" : "OPT_OUT",
@@ -643,6 +630,9 @@ __d(
         );
       var m = q(e, r, a, i, l, s, u);
       return (
+        (m = o(
+          "AdsAdgroupShoppingExperienceDefaultOptInMutator",
+        ).maybeDefaultShoppingExperienceSpec(m, r, a, i, l, d)),
         (m = U(m, r, a, i, l, d)),
         o("AgenticCheckoutAdsUtils").clearAgenticCheckoutIfIneligible(m)
       );
@@ -652,6 +642,7 @@ __d(
       (l.isProductBrowsingCTAExistingPostGKOn = _),
       (l.isContextualLinksProductSource = f),
       (l.isWebsiteHighlightsContextualLinksOptedIn = g),
+      (l.isAdAccountEligibleForProductBrowsingCTADOI = C),
       (l.isExistingPostProductBrowsingCTADefaultOptInOn = b),
       (l.isEligibleToSeeProductBrowsingToggle = S),
       (l.isEligibleToSeeProductBrowsingToggleOutsideExistingPosts = R),
@@ -664,7 +655,9 @@ __d(
       (l.getAppFallbackProductBrowsingCTAIneligibilityReason = x),
       (l.getProductBrowsingCTADefaultOptInGates = M),
       (l.hasExistingPostSignal = A),
-      (l.maybeUpdateProductBrowsingSpec = V));
+      (l.getIsExistingPostForLogging = F),
+      (l.maybeUpdateProductBrowsingSpec = V),
+      (l.resolveAndApplyDefaultProductBrowsing = W));
   },
   226,
 );

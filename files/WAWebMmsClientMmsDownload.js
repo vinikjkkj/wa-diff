@@ -1,6 +1,7 @@
 __d(
   "WAWebMmsClientMmsDownload",
   [
+    "WAAbortError",
     "WALogger",
     "WAMediaCalculateFilehash",
     "WATimeUtils",
@@ -13,66 +14,80 @@ __d(
     "WAWebMmsClientFormatDownloadUrl",
     "WAWebMmsClientMmsLogError",
     "WAWebMmsMediaTypes",
+    "WAWebNoop",
     "err",
+    "getErrorSafe",
     "isStringNullOrEmpty",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u;
-    async function c(t) {
-      var n = t.ciphertextValidator,
-        r = t.debug,
-        a = t.debugString,
-        i = t.onData,
-        l = t.onHeadersReceived,
-        c = t.onProgress,
-        d = t.signal,
-        m = t.url;
+    var e = ["url"],
+      s,
+      u,
+      c;
+    async function d(e) {
+      var t = e.ciphertextValidator,
+        n = e.debug,
+        r = e.debugString,
+        a = e.maxBytes,
+        i = e.onData,
+        l = e.onHeadersReceived,
+        d = e.onProgress,
+        _ = e.signal,
+        f = e.url;
       o("WALogger").LOG(
-        e ||
-          (e = babelHelpers.taggedTemplateLiteralLoose([
+        s ||
+          (s = babelHelpers.taggedTemplateLiteralLoose([
             "mmsDownload: [",
             "] start",
           ])),
-        a,
+        r,
       );
       try {
-        var p = await o("WAWebHttpExtendedFetch").extendedFetch(m, {
-          signal: d,
-          onProgress: c,
-          onData: i,
-          onHeadersReceived: l,
-        });
-        await g({ response: p, functionName: "mmsDownload", url: m });
-        var _ = await p.arrayBuffer();
-        if (n && !(await n(_)))
+        var g =
+          a != null
+            ? await p({
+                maxBytes: a,
+                onHeadersReceived: l,
+                onProgress: d,
+                signal: _,
+                url: f,
+              })
+            : await m({
+                onData: i,
+                onHeadersReceived: l,
+                onProgress: d,
+                signal: _,
+                url: f,
+              });
+        if (t && !(await t(g)))
           throw (
             o("WALogger").WARN(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
                   "download hash mismatch error. downloaded size: ",
                   "",
                 ])),
-              _.byteLength,
+              g.byteLength,
             ),
             new (o("WAWebHttpErrors").MmsDownloadFilehashMismatchError)({
-              url: m,
+              url: f,
             })
           );
         return (
           o("WALogger").LOG(
-            u ||
-              (u = babelHelpers.taggedTemplateLiteralLoose([
+            c ||
+              (c = babelHelpers.taggedTemplateLiteralLoose([
                 "mmsDownload: [",
                 "] success",
               ])),
-            a,
+            r,
           ),
-          _
+          g
         );
       } catch (e) {
         throw (
           o("WAWebMmsClientMmsLogError").mmsLogError({
-            debug: r,
+            debug: n,
             error: e,
             source: "mmsDownload",
           }),
@@ -82,46 +97,153 @@ __d(
         );
       }
     }
-    function d(e) {
+    async function m(t) {
+      var n = t.url,
+        r = babelHelpers.objectWithoutPropertiesLoose(t, e),
+        a = await o("WAWebHttpExtendedFetch").extendedFetch(n, r);
+      return (
+        await v({ response: a, functionName: "mmsDownload", url: n }),
+        a.arrayBuffer()
+      );
+    }
+    async function p(e) {
+      var t = e.maxBytes,
+        n = e.onHeadersReceived,
+        a = e.onProgress,
+        i = e.signal,
+        l = e.url;
+      try {
+        var s = await self.fetch(l, { signal: i }),
+          u = f(s.headers);
+        if (u > t) {
+          var c;
+          throw (
+            await ((c = s.body) == null ? void 0 : c.cancel()),
+            new (o("WAWebMmsClientErrors").MediaTooLargeError)("mmsDownload", {
+              url: l,
+            })
+          );
+        }
+        return (
+          await v({
+            response: s,
+            functionName: "mmsDownload",
+            url: l,
+            readText: async function () {
+              return new TextDecoder().decode(
+                await _({
+                  contentLength: u,
+                  maxBytes: t,
+                  onProgress: r("WAWebNoop"),
+                  response: s,
+                  url: l,
+                }),
+              );
+            },
+          }),
+          n == null || n(s.headers),
+          await _({
+            contentLength: u,
+            maxBytes: t,
+            onProgress: a,
+            response: s,
+            url: l,
+          })
+        );
+      } catch (e) {
+        throw r("getErrorSafe")(e).name === o("WAAbortError").ABORT_ERROR
+          ? new (o("WAAbortError").AbortError)()
+          : e;
+      }
+    }
+    async function _(e) {
+      var t,
+        n = e.contentLength,
+        r = e.maxBytes,
+        a = e.onProgress,
+        i = e.response,
+        l = e.url,
+        s = (t = i.body) == null ? void 0 : t.getReader();
+      if (s == null) return new ArrayBuffer(0);
+      var u = new Uint8Array(r),
+        c = async function (t) {
+          var e = await s.read(),
+            i = e.done,
+            d = e.value;
+          if (i || d == null) return u.buffer.slice(0, t);
+          var m = t + d.byteLength;
+          if (m > r)
+            throw (
+              await s.cancel(),
+              new (o("WAWebMmsClientErrors").MediaTooLargeError)(
+                "mmsDownload",
+                { url: l },
+              )
+            );
+          return (
+            u.set(d, t),
+            a(
+              new ProgressEvent("progress", {
+                lengthComputable: n > 0,
+                loaded: m,
+                total: n,
+              }),
+            ),
+            c(m)
+          );
+        };
+      return c(0);
+    }
+    function f(e) {
+      var t,
+        n = parseInt(
+          (t = e == null ? void 0 : e.get("content-length")) != null ? t : "",
+          10,
+        );
+      return Number.isNaN(n) ? 0 : n;
+    }
+    function g(e) {
       var t = e.byteRange,
         n = e.debugString,
         r = e.directPath,
         o = e.downloadBucket,
         a = e.encFilehash,
         i = e.hostname,
-        l = e.mode,
-        s = e.onData,
-        u = e.onHeadersReceived,
-        d = e.onProgress,
-        _ = e.signal,
-        f = e.staticUrl,
-        g = e.type,
-        h = m({
+        l = e.maxBytes,
+        s = e.mode,
+        u = e.onData,
+        c = e.onHeadersReceived,
+        m = e.onProgress,
+        p = e.signal,
+        _ = e.staticUrl,
+        f = e.type,
+        g = h({
           byteRange: t,
           directPath: r,
           downloadBucket: o,
           encFilehash: a,
           hostname: i,
-          mode: l,
-          staticUrl: f,
-          type: g,
+          mode: s,
+          staticUrl: _,
+          type: f,
         });
-      if (typeof h != "string") return h;
-      var y = p({ byteRange: t, encFilehash: a, type: g });
-      return y instanceof Promise
-        ? y
-        : c({
-            url: h,
-            signal: _,
-            onHeadersReceived: u,
-            onProgress: d,
-            onData: s,
-            ciphertextValidator: y,
+      if (typeof g != "string") return g;
+      var C = y({ byteRange: t, encFilehash: a, type: f });
+      return C instanceof Promise
+        ? C
+        : d({
+            url: g,
+            signal: p,
+            onHeadersReceived: c,
+            onProgress: m,
+            onData: u,
+            ciphertextValidator: C,
             debugString: n,
-            debug: { encFilehash: a, type: g, url: h },
+            maxBytes: l,
+            debug: { encFilehash: a, type: f, url: g },
           });
     }
-    function m(e) {
+    function h(e) {
       var t = e.byteRange,
         n = e.directPath,
         a = e.downloadBucket,
@@ -155,7 +277,7 @@ __d(
             babelHelpers.extends({}, m, { directPath: n, encFilehash: i }),
           );
     }
-    function p(e) {
+    function y(e) {
       var t = e.byteRange,
         n = e.encFilehash,
         a = e.type;
@@ -176,13 +298,13 @@ __d(
               );
             };
     }
-    async function _(e) {
+    async function C(e) {
       var t = e.directPath,
         n = e.encFilehash,
         r = e.hostname,
         o = e.signal,
         a = e.type;
-      await h({
+      await S({
         directPath: t,
         encFilehash: n,
         hostname: r,
@@ -191,13 +313,13 @@ __d(
         functionName: "mmsCheckExistence",
       });
     }
-    async function f(e) {
+    async function b(e) {
       var t = e.directPath,
         n = e.encFilehash,
         r = e.hostname,
         a = e.signal,
         i = e.type,
-        l = await h({
+        l = await S({
           directPath: t,
           encFilehash: n,
           hostname: r,
@@ -210,48 +332,55 @@ __d(
         throw new (o("WAWebMediaLoadErrors").UnableToGetContentLengthError)();
       return parseInt(s, 10);
     }
-    async function g(e) {
+    async function v(e) {
       var t = e.functionName,
-        n = e.response,
-        r = e.url;
-      if (!n.ok)
+        n = e.readText,
+        r = e.response,
+        a = e.url;
+      if (!r.ok)
         e: {
-          if (n.status === 401)
+          if (r.status === 401)
             throw new (o("WAWebMmsClientErrors").MMSUnauthorizedError)(t, {
-              url: r,
+              url: a,
             });
-          if (n.status === 403) {
-            var a = await n.text();
-            if (a.includes("URL signature expired"))
+          if (r.status === 403) {
+            var i = await (
+              n != null
+                ? n
+                : function () {
+                    return r.text();
+                  }
+            )();
+            if (i.includes("URL signature expired"))
               throw new (o("WAWebMmsClientErrors").MediaNotFoundError)(t, {
-                url: r,
-                status: n.status,
+                url: a,
+                status: r.status,
               });
-            var i = o("WAWebMmsCdnUrlValidationUtils").parseCdnUrlParams(r),
-              l = i.expirationDate;
-            throw l != null &&
-              o("WATimeUtils").toDate(o("WATimeUtils").unixTime()) >= l
+            var l = o("WAWebMmsCdnUrlValidationUtils").parseCdnUrlParams(a),
+              s = l.expirationDate;
+            throw s != null &&
+              o("WATimeUtils").toDate(o("WATimeUtils").unixTime()) >= s
               ? new (o("WAWebMmsClientErrors").MediaNotFoundError)(t, {
-                  url: r,
-                  status: n.status,
+                  url: a,
+                  status: r.status,
                 })
               : new (o("WAWebMmsClientErrors").MMSForbiddenError)(t, {
-                  url: r,
+                  url: a,
                 });
           }
-          throw n.status === 404 || n.status === 410
+          throw r.status === 404 || r.status === 410
             ? new (o("WAWebMmsClientErrors").MediaNotFoundError)(t, {
-                url: r,
-                status: n.status,
+                url: a,
+                status: r.status,
               })
-            : n.status === 507
-              ? new (o("WAWebMmsClientErrors").MMSThrottleError)(t, { url: r })
-              : new (o("WAWebHttpErrors").HttpStatusCodeError)(n.status, t, {
-                  url: r,
+            : r.status === 507
+              ? new (o("WAWebMmsClientErrors").MMSThrottleError)(t, { url: a })
+              : new (o("WAWebHttpErrors").HttpStatusCodeError)(r.status, t, {
+                  url: a,
                 });
         }
     }
-    async function h(e) {
+    async function S(e) {
       var t = e.directPath,
         n = e.encFilehash,
         a = e.functionName,
@@ -282,12 +411,12 @@ __d(
         method: "HEAD",
         signal: l,
       });
-      return (await g({ response: c, functionName: a, url: u }), c);
+      return (await v({ response: c, functionName: a, url: u }), c);
     }
-    ((l.mms4Download = d),
-      (l.mmsCheckExistence = _),
-      (l.mmsGetEncryptedMediaSize = f),
-      (l.validateMmsResponse = g));
+    ((l.mms4Download = g),
+      (l.mmsCheckExistence = C),
+      (l.mmsGetEncryptedMediaSize = b),
+      (l.validateMmsResponse = v));
   },
   98,
 );

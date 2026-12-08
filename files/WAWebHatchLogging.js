@@ -15,58 +15,59 @@ __d(
     "WAWebWamEnumFeatureEntryPoint",
     "WAWebWamEnumHatchActionType",
     "WAWebWamEnumTsSurface",
+    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e, s, u;
-    function c(e) {
-      g(
+    var e, s, u, c;
+    function d(e) {
+      h(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .BROWSER_CARD_IMPRESSION,
         e,
         JSON.stringify({ browser_card_state: e.state }),
       );
     }
-    function d(e) {
+    function m(e) {
       var t = e.terminalReason,
         n = t != null && t.trim() !== "";
-      g(
+      h(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .BROWSER_CARD_IMPRESSION_ERROR,
         { isEligible: e.isEligible, taskID: e.taskID },
         n ? JSON.stringify({ browser_failure_reason: t }) : void 0,
       );
     }
-    function m() {
-      _(o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.BROWSER_CARD_TAP);
+    function p() {
+      f(o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.BROWSER_CARD_TAP);
     }
-    function p(e) {
-      _(
+    function _(e) {
+      f(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .BROWSER_TAKE_CONTROL_TAP,
         e,
       );
     }
-    function _(e, t) {
-      ve(e, {
+    function f(e, t) {
+      Re(e, {
         hatchUserJourneyMetadata:
           t != null ? JSON.stringify({ browser_surface: t }) : void 0,
       });
     }
-    var f = new Map();
-    function g(e, t, n) {
+    var g = new Map();
+    function h(e, t, n) {
       var r,
         o = t.taskID.slice(t.taskID.lastIndexOf(":") + 1);
       if (!(!t.isEligible || o.trim() === "")) {
-        var a = f.get(e);
+        var a = g.get(e);
         ((r = a) == null ? void 0 : r.has(o)) !== !0 &&
-          ve(e, { hatchUserJourneyMetadata: n }) &&
-          (a == null && ((a = new Set()), f.set(e, a)), a.add(o));
+          Re(e, { hatchUserJourneyMetadata: n }) &&
+          (a == null && ((a = new Set()), g.set(e, a)), a.add(o));
       }
     }
-    function h(e) {
+    function y(e) {
       try {
-        ve(
+        Re(
           e === "surface_impression"
             ? o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
                 .IDEA_SURFACE_IMPRESSION
@@ -87,79 +88,79 @@ __d(
         );
       } catch (e) {}
     }
-    function y(e) {
-      ve(
+    function C(e) {
+      Re(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .REQUEST_WELCOME_MSG_SENT,
         e,
       );
     }
-    function C(e) {
-      ve(
+    function b(e) {
+      Re(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.TAP_UNLINK_BUTTON,
         e,
       );
     }
-    function b(e) {
-      ve(o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.UNLINK_SUCCESS, e);
+    function v(e) {
+      Re(o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.UNLINK_SUCCESS, e);
     }
-    function v(e, t, n) {
-      ve(
+    function S(e, t, n) {
+      Re(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .HITL_BOTTOM_SHEET_IMPRESSION,
-        babelHelpers.extends({}, n, { hitlIsMulti: e, hitlTypes: S(t) }),
+        babelHelpers.extends({}, n, { hitlIsMulti: e, hitlTypes: R(t) }),
       );
     }
-    function S(e) {
+    function R(e) {
       return e
         .map(function (e) {
           return e.trim() === "" ? "unknown" : e;
         })
         .join(", ");
     }
-    function R(e) {
-      ve(
+    function L(e) {
+      Re(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .HITL_DETAIL_IMPRESSION,
         babelHelpers.extends({}, e, { hitlIsMulti: !1 }),
       );
     }
-    function L(e, t) {
-      ve(
+    function E(e, t) {
+      Re(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.HITL_LEGAL_LINK_TAP,
         babelHelpers.extends({}, t, { hitlLegalLink: e }),
       );
     }
-    function E(e, t) {
-      ve(
+    function k(e, t) {
+      Re(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .HITL_PAYMENT_DETAILS_IMPRESSION,
-        babelHelpers.extends({}, t, { hitlIsMulti: !1, hitlTypes: S([e]) }),
-      );
-    }
-    function k(e, t) {
-      ve(
-        o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
-          .HITL_CART_DETAILS_IMPRESSION,
-        babelHelpers.extends({}, t, { hitlIsMulti: !1, hitlTypes: S([e]) }),
+        babelHelpers.extends({}, t, { hitlIsMulti: !1, hitlTypes: R([e]) }),
       );
     }
     function I(e, t) {
-      ve(
+      Re(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
-          .HITL_ORDER_SUMMARY_IMPRESSION,
-        babelHelpers.extends({}, t, { hitlIsMulti: !1, hitlTypes: S([e]) }),
+          .HITL_CART_DETAILS_IMPRESSION,
+        babelHelpers.extends({}, t, { hitlIsMulti: !1, hitlTypes: R([e]) }),
       );
     }
     function T(e, t) {
-      ve(
+      Re(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
-          .HITL_WALLET_PICKER_IMPRESSION,
-        babelHelpers.extends({}, t, { hitlIsMulti: !1, hitlTypes: S([e]) }),
+          .HITL_ORDER_SUMMARY_IMPRESSION,
+        babelHelpers.extends({}, t, { hitlIsMulti: !1, hitlTypes: R([e]) }),
       );
     }
-    function D(e, t, n) {
-      ve(
+    function D(e, t) {
+      Re(
+        o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
+          .HITL_WALLET_PICKER_IMPRESSION,
+        babelHelpers.extends({}, t, { hitlIsMulti: !1, hitlTypes: R([e]) }),
+      );
+    }
+    function x(e, t, n) {
+      Re(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .HITL_WALLET_CARD_SELECTED,
         babelHelpers.extends({}, n, {
@@ -175,12 +176,12 @@ __d(
             ),
           ),
           hitlIsMulti: !1,
-          hitlTypes: S([e]),
+          hitlTypes: R([e]),
         }),
       );
     }
-    function x(e, t, n) {
-      ve(
+    function $(e, t, n) {
+      Re(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.HITL_DECISION_TAP,
         babelHelpers.extends({}, n, {
           rawHitlAlwaysScope: t,
@@ -188,8 +189,8 @@ __d(
         }),
       );
     }
-    function $(e, t, n) {
-      ve(
+    function P(e, t, n) {
+      Re(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.HITL_DECISION_RESULT,
         babelHelpers.extends({}, n, {
           hatchUserJourneyMetadata: o(
@@ -207,47 +208,47 @@ __d(
         }),
       );
     }
-    var P = {
-        card_impression: (s = o("WAWebWamEnumHatchActionType"))
+    var N = {
+        card_impression: (u = o("WAWebWamEnumHatchActionType"))
           .HATCH_ACTION_TYPE.SECURE_CREDENTIAL_CARD_IMPRESSION,
-        card_tap: s.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_CARD_TAP,
+        card_tap: u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_CARD_TAP,
         sheet_impression:
-          s.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_SHEET_IMPRESSION,
-        save_tap: s.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_SAVE_TAP,
-        cancel_tap: s.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_CANCEL_TAP,
-        save_success: s.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_SAVE_SUCCESS,
+          u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_SHEET_IMPRESSION,
+        save_tap: u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_SAVE_TAP,
+        cancel_tap: u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_CANCEL_TAP,
+        save_success: u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_SAVE_SUCCESS,
         setting_page_tap:
-          s.HATCH_ACTION_TYPE.SETTING_PAGE_SECURE_CREDENTIAL_TAP,
-        list_impression: s.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_LIST_IMPRESSION,
+          u.HATCH_ACTION_TYPE.SETTING_PAGE_SECURE_CREDENTIAL_TAP,
+        list_impression: u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_LIST_IMPRESSION,
         null_state_impression:
-          s.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_NULL_STATE_IMPRESSION,
+          u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_NULL_STATE_IMPRESSION,
         detail_impression:
-          s.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_DETAIL_IMPRESSION,
-        edit_save_tap: s.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_EDIT_SAVE_TAP,
-        delete_tap: s.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_DELETE_TAP,
-        delete_confirm: s.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_DELETE_CONFIRM,
+          u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_DETAIL_IMPRESSION,
+        edit_save_tap: u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_EDIT_SAVE_TAP,
+        delete_tap: u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_DELETE_TAP,
+        delete_confirm: u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_DELETE_CONFIRM,
         delete_cancel_tap:
-          s.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_DELETE_CANCEL_TAP,
-        delete_success: s.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_DELETE_SUCCESS,
+          u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_DELETE_CANCEL_TAP,
+        delete_success: u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_DELETE_SUCCESS,
       },
-      N = {
+      M = {
         chat: o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.CHAT,
         settings: o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT
           .SETTINGS,
       },
-      M = {
+      w = {
         chat: o("WAWebWamEnumTsSurface").TS_SURFACE.CHAT_THREAD,
         settings: o("WAWebWamEnumTsSurface").TS_SURFACE.CHAT_INFO_PAGE,
       };
-    function w(e, t, n) {
-      ve(P[e], F(t, n));
+    function A(e, t, n) {
+      Re(N[e], O(t, n));
     }
-    function A(t, n, r) {
+    function F(t, n, r) {
       try {
-        ve(
+        Re(
           o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
             .SECURE_CREDENTIAL_SAVE_ERROR,
-          babelHelpers.extends({}, F(n, r), {
+          babelHelpers.extends({}, O(n, r), {
             hatchUserJourneyMetadata: JSON.stringify({
               secure_credential_failure_reason: t.reason,
               secure_credential_failure_reason_raw: t.raw,
@@ -265,8 +266,8 @@ __d(
         } catch (e) {}
       }
     }
-    function F(e, t) {
-      var n = { featureEntryPoint: N[e], hatchSurface: M[e] };
+    function O(e, t) {
+      var n = { featureEntryPoint: M[e], hatchSurface: w[e] };
       return (
         (t == null ? void 0 : t.kind) === "custom_connector" &&
           ((n.connectorType = o(
@@ -276,83 +277,83 @@ __d(
         n
       );
     }
-    var O = {
+    var B = {
         connect_message_impression:
-          s.HATCH_ACTION_TYPE.CONNECTOR_CONNECT_MESSAGE_IMPRESSION,
+          u.HATCH_ACTION_TYPE.CONNECTOR_CONNECT_MESSAGE_IMPRESSION,
         connect_message_tapped:
-          s.HATCH_ACTION_TYPE.CONNECTOR_CONNECT_MESSAGE_TAPPED,
+          u.HATCH_ACTION_TYPE.CONNECTOR_CONNECT_MESSAGE_TAPPED,
         bottom_sheet_impression:
-          s.HATCH_ACTION_TYPE.CONNECTOR_BOTTOM_SHEET_IMPRESSION,
+          u.HATCH_ACTION_TYPE.CONNECTOR_BOTTOM_SHEET_IMPRESSION,
         bottom_sheet_connect_tap:
-          s.HATCH_ACTION_TYPE.CONNECTOR_BOTTOM_SHEET_CONNECT_TAP,
-        cancel_tap: s.HATCH_ACTION_TYPE.CONNECTOR_CANCEL_TAP,
-        auth_web_start: s.HATCH_ACTION_TYPE.CONNECTOR_AUTH_WEB_START,
-        auth_success: s.HATCH_ACTION_TYPE.CONNECTOR_AUTH_SUCCESS,
-        auth_error: s.HATCH_ACTION_TYPE.CONNECTOR_AUTH_ERROR,
-        connectors_tap: s.HATCH_ACTION_TYPE.CONNECTORS_TAP,
-        connect_tap: s.HATCH_ACTION_TYPE.CONNECT_TAP,
-        add_account_tap: s.HATCH_ACTION_TYPE.CONNECTOR_ADD_ACCOUNT_TAP,
+          u.HATCH_ACTION_TYPE.CONNECTOR_BOTTOM_SHEET_CONNECT_TAP,
+        cancel_tap: u.HATCH_ACTION_TYPE.CONNECTOR_CANCEL_TAP,
+        auth_web_start: u.HATCH_ACTION_TYPE.CONNECTOR_AUTH_WEB_START,
+        auth_success: u.HATCH_ACTION_TYPE.CONNECTOR_AUTH_SUCCESS,
+        auth_error: u.HATCH_ACTION_TYPE.CONNECTOR_AUTH_ERROR,
+        connectors_tap: u.HATCH_ACTION_TYPE.CONNECTORS_TAP,
+        connect_tap: u.HATCH_ACTION_TYPE.CONNECT_TAP,
+        add_account_tap: u.HATCH_ACTION_TYPE.CONNECTOR_ADD_ACCOUNT_TAP,
         add_account_web_start:
-          s.HATCH_ACTION_TYPE.CONNECTOR_ADD_ACCOUNT_WEB_START,
-        add_account_success: s.HATCH_ACTION_TYPE.CONNECTOR_ADD_ACCOUNT_SUCCESS,
-        add_account_error: s.HATCH_ACTION_TYPE.CONNECTOR_ADD_ACCOUNT_ERROR,
-        search_tap: s.HATCH_ACTION_TYPE.CONNECTOR_SEARCH_TAP,
-        search_success: s.HATCH_ACTION_TYPE.CONNECTOR_SEARCH_SUCCESS,
-        permission_tap: s.HATCH_ACTION_TYPE.CONNECTOR_PERMISSION_TAP,
+          u.HATCH_ACTION_TYPE.CONNECTOR_ADD_ACCOUNT_WEB_START,
+        add_account_success: u.HATCH_ACTION_TYPE.CONNECTOR_ADD_ACCOUNT_SUCCESS,
+        add_account_error: u.HATCH_ACTION_TYPE.CONNECTOR_ADD_ACCOUNT_ERROR,
+        search_tap: u.HATCH_ACTION_TYPE.CONNECTOR_SEARCH_TAP,
+        search_success: u.HATCH_ACTION_TYPE.CONNECTOR_SEARCH_SUCCESS,
+        permission_tap: u.HATCH_ACTION_TYPE.CONNECTOR_PERMISSION_TAP,
         permission_web_start:
-          s.HATCH_ACTION_TYPE.CONNECTOR_PERMISSION_WEB_START,
-        permission_success: s.HATCH_ACTION_TYPE.CONNECTOR_PERMISSION_SUCCESS,
-        permission_error: s.HATCH_ACTION_TYPE.CONNECTOR_PERMISSION_ERROR,
+          u.HATCH_ACTION_TYPE.CONNECTOR_PERMISSION_WEB_START,
+        permission_success: u.HATCH_ACTION_TYPE.CONNECTOR_PERMISSION_SUCCESS,
+        permission_error: u.HATCH_ACTION_TYPE.CONNECTOR_PERMISSION_ERROR,
         permission_decision_tap:
-          s.HATCH_ACTION_TYPE.CONNECTOR_PERMISSION_DECISION_TAP,
+          u.HATCH_ACTION_TYPE.CONNECTOR_PERMISSION_DECISION_TAP,
         permission_impression:
-          s.HATCH_ACTION_TYPE.CONNECTOR_PERMISSION_IMPRESSION,
-        legal_link_tap: s.HATCH_ACTION_TYPE.CONNECTOR_LEGAL_LINK_TAP,
-        disconnect_tap: s.HATCH_ACTION_TYPE.CONNECTOR_DISCONNECT_TAP,
-        disconnect_success: s.HATCH_ACTION_TYPE.CONNECTOR_DISCONNECT_SUCCESS,
-        disconnect_error: s.HATCH_ACTION_TYPE.CONNECTOR_DISCONNECT_ERROR,
+          u.HATCH_ACTION_TYPE.CONNECTOR_PERMISSION_IMPRESSION,
+        legal_link_tap: u.HATCH_ACTION_TYPE.CONNECTOR_LEGAL_LINK_TAP,
+        disconnect_tap: u.HATCH_ACTION_TYPE.CONNECTOR_DISCONNECT_TAP,
+        disconnect_success: u.HATCH_ACTION_TYPE.CONNECTOR_DISCONNECT_SUCCESS,
+        disconnect_error: u.HATCH_ACTION_TYPE.CONNECTOR_DISCONNECT_ERROR,
         disconnect_bottom_sheet_impression:
-          s.HATCH_ACTION_TYPE.CONNECTOR_DISCONNECT_BOTTOM_SHEET_IMPRESSION,
+          u.HATCH_ACTION_TYPE.CONNECTOR_DISCONNECT_BOTTOM_SHEET_IMPRESSION,
         disconnect_confirm_tap:
-          s.HATCH_ACTION_TYPE.CONNECTOR_DISCONNECT_CONFIRM_TAP,
+          u.HATCH_ACTION_TYPE.CONNECTOR_DISCONNECT_CONFIRM_TAP,
         disconnect_cancel_tap:
-          s.HATCH_ACTION_TYPE.CONNECTOR_DISCONNECT_CANCEL_TAP,
-      },
-      B = {
-        web: (u = o("WAWebWamEnumConnectorType")).CONNECTOR_TYPE.WEB,
-        native: u.CONNECTOR_TYPE.NATIVE,
-        device: u.CONNECTOR_TYPE.DEVICE,
-        custom: u.CONNECTOR_TYPE.CUSTOM,
+          u.HATCH_ACTION_TYPE.CONNECTOR_DISCONNECT_CANCEL_TAP,
       },
       W = {
+        web: (c = o("WAWebWamEnumConnectorType")).CONNECTOR_TYPE.WEB,
+        native: c.CONNECTOR_TYPE.NATIVE,
+        device: c.CONNECTOR_TYPE.DEVICE,
+        custom: c.CONNECTOR_TYPE.CUSTOM,
+      },
+      q = {
         new_auth_needed: o("WAWebWamEnumConnectorPermissionFlow")
           .CONNECTOR_PERMISSION_FLOW.NEW_AUTH_NEEDED,
         device: o("WAWebWamEnumConnectorPermissionFlow")
           .CONNECTOR_PERMISSION_FLOW.DEVICE,
       };
-    function q(e, t) {
+    function U(e, t) {
       if (o("WAWebHatchFrontendGating").isHatchConnectorsEnabled()) {
         var n = t == null ? void 0 : t.connectorType,
           r = t == null ? void 0 : t.permissionFlow;
-        ve(O[e], {
+        Re(B[e], {
           connectorId: t == null ? void 0 : t.connectorId,
           connectorPermissionDecisionType:
             t == null ? void 0 : t.permissionDecisionType,
-          connectorPermissionFlow: r != null ? W[r] : void 0,
+          connectorPermissionFlow: r != null ? q[r] : void 0,
           connectorPermissionType: t == null ? void 0 : t.permissionType,
-          connectorType: n != null ? B[n] : void 0,
+          connectorType: n != null ? W[n] : void 0,
           featureEntryPoint:
             (t == null ? void 0 : t.featureEntryPoint) != null
-              ? N[t.featureEntryPoint]
+              ? M[t.featureEntryPoint]
               : void 0,
-          hatchUserJourneyMetadata: U(
+          hatchUserJourneyMetadata: V(
             t == null ? void 0 : t.failure,
             t == null ? void 0 : t.entry,
           ),
         });
       }
     }
-    function U(e, t) {
+    function V(e, t) {
       if (!(e == null && t == null)) {
         var n = {};
         return (
@@ -365,56 +366,56 @@ __d(
         );
       }
     }
-    var V = new Set();
-    function H(e, t) {
+    var H = new Set();
+    function G(e, t) {
       !o("WAWebHatchFrontendGating").isHatchConnectorsEnabled() ||
-        V.has(e) ||
-        (V.add(e), q("connect_message_impression", t));
+        H.has(e) ||
+        (H.add(e), U("connect_message_impression", t));
     }
-    var G = {
-      muse_library_tap: s.HATCH_ACTION_TYPE.MUSE_LIBRARY_TAP,
+    var z = {
+      muse_library_tap: u.HATCH_ACTION_TYPE.MUSE_LIBRARY_TAP,
       muse_library_artifact_tab_tap:
-        s.HATCH_ACTION_TYPE.MUSE_LIBRARY_ARTIFACT_TAB_TAP,
+        u.HATCH_ACTION_TYPE.MUSE_LIBRARY_ARTIFACT_TAB_TAP,
       muse_library_artifact_tab_impression:
-        s.HATCH_ACTION_TYPE.MUSE_LIBRARY_ARTIFACT_TAB_IMPRESSION,
-      artifact_tap: s.HATCH_ACTION_TYPE.ARTIFACT_TAP,
-      artifact_impression: s.HATCH_ACTION_TYPE.ARTIFACT_IMPRESSION,
+        u.HATCH_ACTION_TYPE.MUSE_LIBRARY_ARTIFACT_TAB_IMPRESSION,
+      artifact_tap: u.HATCH_ACTION_TYPE.ARTIFACT_TAP,
+      artifact_impression: u.HATCH_ACTION_TYPE.ARTIFACT_IMPRESSION,
       artifact_overflow_menu_tap:
-        s.HATCH_ACTION_TYPE.ARTIFACT_OVERFLOW_MENU_TAP,
-      artifact_download_tap: s.HATCH_ACTION_TYPE.ARTIFACT_DOWNLOAD_TAP,
-      artifact_rename_tap: s.HATCH_ACTION_TYPE.ARTIFACT_RENAME_TAP,
-      artifact_pin_tap: s.HATCH_ACTION_TYPE.ARTIFACT_PIN_TAP,
-      artifact_delete_tap: s.HATCH_ACTION_TYPE.ARTIFACT_DELETE_TAP,
-      artifact_share_tap: s.HATCH_ACTION_TYPE.ARTIFACT_SHARE_TAP,
+        u.HATCH_ACTION_TYPE.ARTIFACT_OVERFLOW_MENU_TAP,
+      artifact_download_tap: u.HATCH_ACTION_TYPE.ARTIFACT_DOWNLOAD_TAP,
+      artifact_rename_tap: u.HATCH_ACTION_TYPE.ARTIFACT_RENAME_TAP,
+      artifact_pin_tap: u.HATCH_ACTION_TYPE.ARTIFACT_PIN_TAP,
+      artifact_delete_tap: u.HATCH_ACTION_TYPE.ARTIFACT_DELETE_TAP,
+      artifact_share_tap: u.HATCH_ACTION_TYPE.ARTIFACT_SHARE_TAP,
       artifact_delete_confirm_tap:
-        s.HATCH_ACTION_TYPE.ARTIFACT_DELETE_CONFIRM_TAP,
+        u.HATCH_ACTION_TYPE.ARTIFACT_DELETE_CONFIRM_TAP,
       artifact_delete_cancel_tap:
-        s.HATCH_ACTION_TYPE.ARTIFACT_DELETE_CANCEL_TAP,
-      artifact_deleted: s.HATCH_ACTION_TYPE.ARTIFACT_DELETED,
+        u.HATCH_ACTION_TYPE.ARTIFACT_DELETE_CANCEL_TAP,
+      artifact_deleted: u.HATCH_ACTION_TYPE.ARTIFACT_DELETED,
       artifact_publish_sheet_impression:
-        s.HATCH_ACTION_TYPE.ARTIFACT_PUBLISH_SHEET_IMPRESSION,
-      artifact_publish_tap: s.HATCH_ACTION_TYPE.ARTIFACT_PUBLISH_TAP,
+        u.HATCH_ACTION_TYPE.ARTIFACT_PUBLISH_SHEET_IMPRESSION,
+      artifact_publish_tap: u.HATCH_ACTION_TYPE.ARTIFACT_PUBLISH_TAP,
       artifact_publish_consent_impression:
-        s.HATCH_ACTION_TYPE.ARTIFACT_PUBLISH_CONSENT_IMPRESSION,
+        u.HATCH_ACTION_TYPE.ARTIFACT_PUBLISH_CONSENT_IMPRESSION,
       artifact_publish_consent_tap:
-        s.HATCH_ACTION_TYPE.ARTIFACT_PUBLISH_CONSENT_TAP,
+        u.HATCH_ACTION_TYPE.ARTIFACT_PUBLISH_CONSENT_TAP,
       artifact_publish_consent_cancel:
-        s.HATCH_ACTION_TYPE.ARTIFACT_PUBLISH_CONSENT_CANCEL,
+        u.HATCH_ACTION_TYPE.ARTIFACT_PUBLISH_CONSENT_CANCEL,
       artifact_share_sheet_impression:
-        s.HATCH_ACTION_TYPE.ARTIFACT_SHARE_SHEET_IMPRESSION,
-      artifact_share_sheet_tap: s.HATCH_ACTION_TYPE.ARTIFACT_SHARE_SHEET_TAP,
+        u.HATCH_ACTION_TYPE.ARTIFACT_SHARE_SHEET_IMPRESSION,
+      artifact_share_sheet_tap: u.HATCH_ACTION_TYPE.ARTIFACT_SHARE_SHEET_TAP,
       artifact_share_sheet_unpublish:
-        s.HATCH_ACTION_TYPE.ARTIFACT_SHARE_SHEET_UNPUBLISH,
+        u.HATCH_ACTION_TYPE.ARTIFACT_SHARE_SHEET_UNPUBLISH,
       artifact_forward_sheet_impression:
-        s.HATCH_ACTION_TYPE.ARTIFACT_FORWARD_SHEET_IMPRESSION,
-      artifact_downloaded: s.HATCH_ACTION_TYPE.ARTIFACT_DOWNLOADED,
-      artifact_renamed: s.HATCH_ACTION_TYPE.ARTIFACT_RENAMED,
-      artifact_pinned: s.HATCH_ACTION_TYPE.ARTIFACT_PINNED,
+        u.HATCH_ACTION_TYPE.ARTIFACT_FORWARD_SHEET_IMPRESSION,
+      artifact_downloaded: u.HATCH_ACTION_TYPE.ARTIFACT_DOWNLOADED,
+      artifact_renamed: u.HATCH_ACTION_TYPE.ARTIFACT_RENAMED,
+      artifact_pinned: u.HATCH_ACTION_TYPE.ARTIFACT_PINNED,
     };
-    function z(e, t) {
-      ve(G[e], { featureEntryPoint: N[t] });
+    function j(e, t) {
+      Re(z[e], { featureEntryPoint: M[t] });
     }
-    function j(e) {
+    function K(e) {
       r("ArtifactSharedFalcoEvent").log(function () {
         return {
           ai_session_id: o(
@@ -424,19 +425,19 @@ __d(
         };
       });
     }
-    function K(e, t) {
-      ve(
+    function Q(e, t) {
+      Re(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .ARTIFACT_OVERFLOW_MENU_TAP,
         {
-          featureEntryPoint: N[t],
+          featureEntryPoint: M[t],
           hatchUserJourneyMetadata: JSON.stringify({ share_gate: e }),
         },
       );
     }
-    function Q(e) {
+    function X(e) {
       try {
-        ve(
+        Re(
           e.outcome === "success"
             ? o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
                 .SUBSCRIPTION_READ_SUCCESS
@@ -444,12 +445,12 @@ __d(
                 .SUBSCRIPTION_READ_ERROR,
           {
             hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.CHAT_INFO_PAGE,
-            hatchUserJourneyMetadata: JSON.stringify(X(e)),
+            hatchUserJourneyMetadata: JSON.stringify(Y(e)),
           },
         );
       } catch (e) {}
     }
-    function X(e) {
+    function Y(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -491,41 +492,41 @@ __d(
         );
       })(e);
     }
-    var Y = {
-        category_tap: s.HATCH_ACTION_TYPE.PERMISSION_CATEGORY_TAP,
-        default_selected: s.HATCH_ACTION_TYPE.PERMISSION_DEFAULT_SELECTED,
+    var J = {
+        category_tap: u.HATCH_ACTION_TYPE.PERMISSION_CATEGORY_TAP,
+        default_selected: u.HATCH_ACTION_TYPE.PERMISSION_DEFAULT_SELECTED,
         granular_mode_selected:
-          s.HATCH_ACTION_TYPE.GRANULAR_PERMISSION_MODE_SELECTED,
-        impression: s.HATCH_ACTION_TYPE.PERMISSIONS_IMPRESSION,
-        reset_confirm_tap: s.HATCH_ACTION_TYPE.PERMISSIONS_RESET_CONFIRM_TAP,
-        reset_tap: s.HATCH_ACTION_TYPE.PERMISSIONS_RESET_TAP,
-        update_error: s.HATCH_ACTION_TYPE.PERMISSION_UPDATE_ERROR,
+          u.HATCH_ACTION_TYPE.GRANULAR_PERMISSION_MODE_SELECTED,
+        impression: u.HATCH_ACTION_TYPE.PERMISSIONS_IMPRESSION,
+        reset_confirm_tap: u.HATCH_ACTION_TYPE.PERMISSIONS_RESET_CONFIRM_TAP,
+        reset_tap: u.HATCH_ACTION_TYPE.PERMISSIONS_RESET_TAP,
+        update_error: u.HATCH_ACTION_TYPE.PERMISSION_UPDATE_ERROR,
       },
-      J = {
+      Z = {
         connector: "connector",
         protocol: "protocol",
         schedule: "scheduled_task",
         space: "space",
         website: "website",
       },
-      Z = {
+      ee = {
         connector_default: "connector_default",
         network_default: "web_access_default",
       };
-    function ee(e) {
+    function te(e) {
       try {
-        if (te(e)) return;
-        ve(Y[e.action], {
+        if (ne(e)) return;
+        Re(J[e.action], {
           featureEntryPoint:
             e.action === "impression"
               ? o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.SETTINGS
               : void 0,
           hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.PERMISSIONS_HATCH,
-          hatchUserJourneyMetadata: ie(ne(e)),
+          hatchUserJourneyMetadata: le(re(e)),
         });
       } catch (e) {}
     }
-    function te(e) {
+    function ne(e) {
       return (
         e.action === "update_error" &&
         o("WAWebHatchPermissionsFailureReason").hatchPermissionsFailureReason(
@@ -533,7 +534,7 @@ __d(
         ) == null
       );
     }
-    function ne(e) {
+    function re(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -562,7 +563,7 @@ __d(
         ) {
           var n = e.field,
             r = e.mode;
-          return { permission_field: Z[n], permission_mode: r };
+          return { permission_field: ee[n], permission_mode: r };
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -570,7 +571,7 @@ __d(
           "owner" in e
         ) {
           var a = e.owner;
-          return { permission_owner: J[a] };
+          return { permission_owner: Z[a] };
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -580,7 +581,7 @@ __d(
         ) {
           var i = e.mode,
             l = e.owner;
-          return { permission_mode: i, permission_owner: J[l] };
+          return { permission_mode: i, permission_owner: Z[l] };
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -608,31 +609,31 @@ __d(
         );
       })(e);
     }
-    var re = {
-      delete_cancel_tap: s.HATCH_ACTION_TYPE.SCHEDULED_TASK_DELETE_CANCEL_TAP,
-      delete_confirm_tap: s.HATCH_ACTION_TYPE.SCHEDULED_TASK_DELETE_CONFIRM_TAP,
-      delete_error: s.HATCH_ACTION_TYPE.SCHEDULED_TASK_DELETE_ERROR,
-      delete_success: s.HATCH_ACTION_TYPE.SCHEDULED_TASK_DELETE_SUCCESS,
-      delete_tap: s.HATCH_ACTION_TYPE.SCHEDULED_TASK_DELETE_TAP,
-      edit_in_chat_tap: s.HATCH_ACTION_TYPE.SCHEDULED_TASK_EDIT_IN_CHAT_TAP,
-      impression: s.HATCH_ACTION_TYPE.SCHEDULED_TASKS_IMPRESSION,
-      run_tap: s.HATCH_ACTION_TYPE.SCHEDULED_TASK_RUN_TAP,
-      task_tap: s.HATCH_ACTION_TYPE.SCHEDULED_TASK_TAP,
+    var oe = {
+      delete_cancel_tap: u.HATCH_ACTION_TYPE.SCHEDULED_TASK_DELETE_CANCEL_TAP,
+      delete_confirm_tap: u.HATCH_ACTION_TYPE.SCHEDULED_TASK_DELETE_CONFIRM_TAP,
+      delete_error: u.HATCH_ACTION_TYPE.SCHEDULED_TASK_DELETE_ERROR,
+      delete_success: u.HATCH_ACTION_TYPE.SCHEDULED_TASK_DELETE_SUCCESS,
+      delete_tap: u.HATCH_ACTION_TYPE.SCHEDULED_TASK_DELETE_TAP,
+      edit_in_chat_tap: u.HATCH_ACTION_TYPE.SCHEDULED_TASK_EDIT_IN_CHAT_TAP,
+      impression: u.HATCH_ACTION_TYPE.SCHEDULED_TASKS_IMPRESSION,
+      run_tap: u.HATCH_ACTION_TYPE.SCHEDULED_TASK_RUN_TAP,
+      task_tap: u.HATCH_ACTION_TYPE.SCHEDULED_TASK_TAP,
     };
-    function oe(e) {
+    function ae(e) {
       try {
-        ve(re[e.action], {
+        Re(oe[e.action], {
           featureEntryPoint:
             e.action === "impression"
               ? o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.SETTINGS
               : void 0,
           hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE
             .SCHEDULED_TASKS_HATCH,
-          hatchUserJourneyMetadata: ie(ae(e)),
+          hatchUserJourneyMetadata: le(ie(e)),
         });
       } catch (e) {}
     }
-    function ae(e) {
+    function ie(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -686,7 +687,7 @@ __d(
         );
       })(e);
     }
-    function ie(e) {
+    function le(e) {
       var t = Object.keys(e)
         .filter(function (t) {
           return e[t] != null;
@@ -702,39 +703,39 @@ __d(
             ),
           );
     }
-    function le(e, t) {
+    function se(e, t) {
       try {
-        return ve(e, {
+        return Re(e, {
           featureEntryPoint: o("WAWebWamEnumFeatureEntryPoint")
             .FEATURE_ENTRY_POINT.CHAT,
-          hatchUserJourneyMetadata: ie(t),
+          hatchUserJourneyMetadata: le(t),
         });
       } catch (e) {
         return !1;
       }
     }
-    var se = {
-      discard_tap: s.HATCH_ACTION_TYPE.IDENTITY_DISCARD_TAP,
-      document_tap: s.HATCH_ACTION_TYPE.IDENTITY_DOCUMENT_TAP,
-      edit_tap: s.HATCH_ACTION_TYPE.IDENTITY_EDIT_TAP,
-      impression: s.HATCH_ACTION_TYPE.IDENTITY_IMPRESSION,
-      save_error: s.HATCH_ACTION_TYPE.IDENTITY_SAVE_ERROR,
-      save_success: s.HATCH_ACTION_TYPE.IDENTITY_SAVE_SUCCESS,
+    var ue = {
+      discard_tap: u.HATCH_ACTION_TYPE.IDENTITY_DISCARD_TAP,
+      document_tap: u.HATCH_ACTION_TYPE.IDENTITY_DOCUMENT_TAP,
+      edit_tap: u.HATCH_ACTION_TYPE.IDENTITY_EDIT_TAP,
+      impression: u.HATCH_ACTION_TYPE.IDENTITY_IMPRESSION,
+      save_error: u.HATCH_ACTION_TYPE.IDENTITY_SAVE_ERROR,
+      save_success: u.HATCH_ACTION_TYPE.IDENTITY_SAVE_SUCCESS,
     };
-    function ue(e) {
+    function ce(e) {
       try {
         if (!o("WAWebHatchFrontendGating").isHatchIdentityEnabled()) return;
-        ve(se[e.action], {
+        Re(ue[e.action], {
           featureEntryPoint:
             e.action === "impression"
               ? o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.SETTINGS
               : void 0,
           hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.IDENTITY_HATCH,
-          hatchUserJourneyMetadata: JSON.stringify(ce(e)),
+          hatchUserJourneyMetadata: JSON.stringify(de(e)),
         });
       } catch (e) {}
     }
-    function ce(e) {
+    function de(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -771,51 +772,51 @@ __d(
         );
       })(e);
     }
-    var de = {
-      agent_reset_confirm_tap: s.HATCH_ACTION_TYPE.AGENT_RESET_CONFIRM_TAP,
-      agent_reset_error: s.HATCH_ACTION_TYPE.AGENT_RESET_ERROR,
-      agent_reset_success: s.HATCH_ACTION_TYPE.AGENT_RESET_SUCCESS,
-      agent_reset_tap: s.HATCH_ACTION_TYPE.AGENT_RESET_TAP,
+    var me = {
+      agent_reset_confirm_tap: u.HATCH_ACTION_TYPE.AGENT_RESET_CONFIRM_TAP,
+      agent_reset_error: u.HATCH_ACTION_TYPE.AGENT_RESET_ERROR,
+      agent_reset_success: u.HATCH_ACTION_TYPE.AGENT_RESET_SUCCESS,
+      agent_reset_tap: u.HATCH_ACTION_TYPE.AGENT_RESET_TAP,
       ai_training_keep_confirm_tap:
-        s.HATCH_ACTION_TYPE.AI_TRAINING_KEEP_CONFIRM_TAP,
+        u.HATCH_ACTION_TYPE.AI_TRAINING_KEEP_CONFIRM_TAP,
       ai_training_off_confirm_tap:
-        s.HATCH_ACTION_TYPE.AI_TRAINING_OFF_CONFIRM_TAP,
-      ai_training_toggle_tap: s.HATCH_ACTION_TYPE.AI_TRAINING_TOGGLE_TAP,
-      ai_training_update_error: s.HATCH_ACTION_TYPE.AI_TRAINING_UPDATE_ERROR,
-      data_export_cancel_tap: s.HATCH_ACTION_TYPE.DATA_EXPORT_CANCEL_TAP,
-      data_export_confirm_tap: s.HATCH_ACTION_TYPE.DATA_EXPORT_CONFIRM_TAP,
-      data_export_error: s.HATCH_ACTION_TYPE.DATA_EXPORT_ERROR,
-      data_export_success: s.HATCH_ACTION_TYPE.DATA_EXPORT_SUCCESS,
-      data_export_tap: s.HATCH_ACTION_TYPE.DATA_EXPORT_TAP,
-      import_file_selected: s.HATCH_ACTION_TYPE.IMPORT_FILE_SELECTED,
+        u.HATCH_ACTION_TYPE.AI_TRAINING_OFF_CONFIRM_TAP,
+      ai_training_toggle_tap: u.HATCH_ACTION_TYPE.AI_TRAINING_TOGGLE_TAP,
+      ai_training_update_error: u.HATCH_ACTION_TYPE.AI_TRAINING_UPDATE_ERROR,
+      data_export_cancel_tap: u.HATCH_ACTION_TYPE.DATA_EXPORT_CANCEL_TAP,
+      data_export_confirm_tap: u.HATCH_ACTION_TYPE.DATA_EXPORT_CONFIRM_TAP,
+      data_export_error: u.HATCH_ACTION_TYPE.DATA_EXPORT_ERROR,
+      data_export_success: u.HATCH_ACTION_TYPE.DATA_EXPORT_SUCCESS,
+      data_export_tap: u.HATCH_ACTION_TYPE.DATA_EXPORT_TAP,
+      import_file_selected: u.HATCH_ACTION_TYPE.IMPORT_FILE_SELECTED,
       import_generate_memory_tap:
-        s.HATCH_ACTION_TYPE.IMPORT_GENERATE_MEMORY_TAP,
+        u.HATCH_ACTION_TYPE.IMPORT_GENERATE_MEMORY_TAP,
       import_memory_submit_error:
-        s.HATCH_ACTION_TYPE.IMPORT_MEMORY_SUBMIT_ERROR,
-      import_memory_submit_tap: s.HATCH_ACTION_TYPE.IMPORT_MEMORY_SUBMIT_TAP,
-      import_memory_tap: s.HATCH_ACTION_TYPE.IMPORT_MEMORY_TAP,
-      import_prompt_copy_tap: s.HATCH_ACTION_TYPE.IMPORT_PROMPT_COPY_TAP,
+        u.HATCH_ACTION_TYPE.IMPORT_MEMORY_SUBMIT_ERROR,
+      import_memory_submit_tap: u.HATCH_ACTION_TYPE.IMPORT_MEMORY_SUBMIT_TAP,
+      import_memory_tap: u.HATCH_ACTION_TYPE.IMPORT_MEMORY_TAP,
+      import_prompt_copy_tap: u.HATCH_ACTION_TYPE.IMPORT_PROMPT_COPY_TAP,
       import_see_full_prompt_tap:
-        s.HATCH_ACTION_TYPE.IMPORT_SEE_FULL_PROMPT_TAP,
+        u.HATCH_ACTION_TYPE.IMPORT_SEE_FULL_PROMPT_TAP,
       import_upload_data_files_tap:
-        s.HATCH_ACTION_TYPE.IMPORT_UPLOAD_DATA_FILES_TAP,
-      import_upload_tap: s.HATCH_ACTION_TYPE.IMPORT_UPLOAD_TAP,
-      impression: s.HATCH_ACTION_TYPE.DATA_CONTROLS_IMPRESSION,
+        u.HATCH_ACTION_TYPE.IMPORT_UPLOAD_DATA_FILES_TAP,
+      import_upload_tap: u.HATCH_ACTION_TYPE.IMPORT_UPLOAD_TAP,
+      impression: u.HATCH_ACTION_TYPE.DATA_CONTROLS_IMPRESSION,
     };
-    function me(e) {
+    function pe(e) {
       try {
-        ve(de[e.action], {
+        Re(me[e.action], {
           featureEntryPoint:
             e.action === "impression"
               ? o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.SETTINGS
               : void 0,
           hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE
             .DATA_CONTROLS_HATCH,
-          hatchUserJourneyMetadata: ie(pe(e)),
+          hatchUserJourneyMetadata: le(_e(e)),
         });
       } catch (e) {}
     }
-    function pe(e) {
+    function _e(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -910,42 +911,42 @@ __d(
         );
       })(e);
     }
-    function _e(e) {
+    function fe(e) {
       try {
-        ve(
+        Re(
           o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
             .SETTING_PAGE_IMPRESSION,
           {
             featureEntryPoint: o("WAWebWamEnumFeatureEntryPoint")
               .FEATURE_ENTRY_POINT.CHAT,
             hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.CHAT_INFO_PAGE,
-            hatchUserJourneyMetadata: ie({ rows_shown: e.join(",") }),
+            hatchUserJourneyMetadata: le({ rows_shown: e.join(",") }),
           },
         );
       } catch (e) {}
     }
-    var fe = {
-        impression: s.HATCH_ACTION_TYPE.ACTIVITY_IMPRESSION,
-        item_tap: s.HATCH_ACTION_TYPE.ACTIVITY_ITEM_TAP,
+    var ge = {
+        impression: u.HATCH_ACTION_TYPE.ACTIVITY_IMPRESSION,
+        item_tap: u.HATCH_ACTION_TYPE.ACTIVITY_ITEM_TAP,
       },
-      ge = {
+      he = {
         complete: "complete",
         failed: "error",
         in_progress: "in_progress",
       };
-    function he(e) {
+    function ye(e) {
       try {
-        ve(fe[e.action], {
+        Re(ge[e.action], {
           featureEntryPoint:
             e.action === "impression"
               ? o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.SETTINGS
               : void 0,
           hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.ACTIVITY_HATCH,
-          hatchUserJourneyMetadata: ie(ye(e)),
+          hatchUserJourneyMetadata: le(Ce(e)),
         });
       } catch (e) {}
     }
-    function ye(e) {
+    function Ce(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -961,7 +962,7 @@ __d(
           "goalState" in e
         ) {
           var n = e.goalState;
-          return { item_status: n == null ? null : ge[n] };
+          return { item_status: n == null ? null : he[n] };
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -969,7 +970,7 @@ __d(
         );
       })(e);
     }
-    var Ce = new Set([
+    var be = new Set([
       "browser",
       "checkout",
       "connector",
@@ -979,7 +980,7 @@ __d(
       "tool",
       "warning",
     ]);
-    function be(e) {
+    function ve(e) {
       try {
         e: {
           var t = e;
@@ -991,14 +992,14 @@ __d(
           ) {
             var n = t.listState,
               r = t.entryPoint;
-            ve(
+            Re(
               o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
                 .APPROVAL_HISTORY_IMPRESSION,
               {
-                featureEntryPoint: N[r],
+                featureEntryPoint: M[r],
                 hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE
                   .APPROVAL_HISTORY_HATCH,
-                hatchUserJourneyMetadata: ie({ list_state: n }),
+                hatchUserJourneyMetadata: le({ list_state: n }),
               },
             );
             break e;
@@ -1010,16 +1011,16 @@ __d(
           ) {
             var a,
               i = t.record;
-            ve(
+            Re(
               o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
                 .APPROVAL_HISTORY_ITEM_TAP,
               {
                 hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE
                   .APPROVAL_HISTORY_HATCH,
-                hatchUserJourneyMetadata: ie({
+                hatchUserJourneyMetadata: le({
                   approval_status: i.status,
                   approval_type:
-                    i.iconKey != null && Ce.has(i.iconKey) ? i.iconKey : null,
+                    i.iconKey != null && be.has(i.iconKey) ? i.iconKey : null,
                 }),
                 rawHitlDecisionKind: (a = i.decision) != null ? a : void 0,
               },
@@ -1033,7 +1034,31 @@ __d(
         }
       } catch (e) {}
     }
-    function ve(e, t) {
+    function Se(e, t) {
+      try {
+        var n;
+        return Re(e, {
+          aiSessionId: (n = t.aiSessionId) != null ? n : void 0,
+          featureEntryPoint: t.featureEntryPoint,
+          hatchSurface: t.hatchSurface,
+          hatchUserJourneyMetadata: le(t.fields),
+        });
+      } catch (e) {
+        return (
+          o("WALogger")
+            .WARN(
+              s ||
+                (s = babelHelpers.taggedTemplateLiteralLoose([
+                  "hatch-connections: journey row failed",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("hatch-connections-journey-log-failed"),
+          !1
+        );
+      }
+    }
+    function Re(e, t) {
       var n, r, a, i, l;
       if (!o("WAWebHatchFrontendGating").isHatchIntegrationEnabled()) return !1;
       var s = new (o("WAWebHatchUserJourneyWamEvent").HatchUserJourneyWamEvent)(
@@ -1085,41 +1110,42 @@ __d(
       );
       return (s.commit(), !0);
     }
-    ((l.logHatchBrowserCardImpression = c),
-      (l.logHatchBrowserCardImpressionError = d),
-      (l.logHatchBrowserCardTap = m),
-      (l.logHatchBrowserTakeControlTap = p),
-      (l.logHatchBrowserActionType = _),
-      (l.logHatchIdeaAction = h),
-      (l.logHatchRequestWelcomeMsgSent = y),
-      (l.logHatchTapUnlinkButton = C),
-      (l.logHatchUnlinkSuccess = b),
-      (l.logHatchHitlBottomSheetImpression = v),
-      (l.logHatchHitlDetailImpression = R),
-      (l.logHatchHitlLegalLinkTap = L),
-      (l.logHatchHitlPaymentDetailsImpression = E),
-      (l.logHatchHitlCartDetailsImpression = k),
-      (l.logHatchHitlOrderSummaryImpression = I),
-      (l.logHatchHitlWalletPickerImpression = T),
-      (l.logHatchHitlWalletCardSelected = D),
-      (l.logHatchHitlDecisionTap = x),
-      (l.logHatchHitlDecisionResult = $),
-      (l.logHatchSecureCredential = w),
-      (l.logHatchSecureCredentialSaveError = A),
-      (l.logHatchConnector = q),
-      (l.logHatchConnectorCardImpression = H),
-      (l.logHatchArtifact = z),
-      (l.logHatchArtifactShared = j),
-      (l.logHatchArtifactMenuOpened = K),
-      (l.logHatchSubscriptionRead = Q),
-      (l.logHatchPermission = ee),
-      (l.logHatchScheduledTasks = oe),
-      (l.logHatchShoppingJourney = le),
-      (l.logHatchIdentity = ue),
-      (l.logHatchDataControls = me),
-      (l.logHatchSettingPageImpression = _e),
-      (l.logHatchActivity = he),
-      (l.logHatchApprovalHistory = be));
+    ((l.logHatchBrowserCardImpression = d),
+      (l.logHatchBrowserCardImpressionError = m),
+      (l.logHatchBrowserCardTap = p),
+      (l.logHatchBrowserTakeControlTap = _),
+      (l.logHatchBrowserActionType = f),
+      (l.logHatchIdeaAction = y),
+      (l.logHatchRequestWelcomeMsgSent = C),
+      (l.logHatchTapUnlinkButton = b),
+      (l.logHatchUnlinkSuccess = v),
+      (l.logHatchHitlBottomSheetImpression = S),
+      (l.logHatchHitlDetailImpression = L),
+      (l.logHatchHitlLegalLinkTap = E),
+      (l.logHatchHitlPaymentDetailsImpression = k),
+      (l.logHatchHitlCartDetailsImpression = I),
+      (l.logHatchHitlOrderSummaryImpression = T),
+      (l.logHatchHitlWalletPickerImpression = D),
+      (l.logHatchHitlWalletCardSelected = x),
+      (l.logHatchHitlDecisionTap = $),
+      (l.logHatchHitlDecisionResult = P),
+      (l.logHatchSecureCredential = A),
+      (l.logHatchSecureCredentialSaveError = F),
+      (l.logHatchConnector = U),
+      (l.logHatchConnectorCardImpression = G),
+      (l.logHatchArtifact = j),
+      (l.logHatchArtifactShared = K),
+      (l.logHatchArtifactMenuOpened = Q),
+      (l.logHatchSubscriptionRead = X),
+      (l.logHatchPermission = te),
+      (l.logHatchScheduledTasks = ae),
+      (l.logHatchShoppingJourney = se),
+      (l.logHatchIdentity = ce),
+      (l.logHatchDataControls = pe),
+      (l.logHatchSettingPageImpression = fe),
+      (l.logHatchActivity = ye),
+      (l.logHatchApprovalHistory = ve),
+      (l.logHatchConnectionsJourney = Se));
   },
   98,
 );

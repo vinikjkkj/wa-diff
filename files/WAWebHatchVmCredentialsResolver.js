@@ -129,6 +129,7 @@ __d(
                   credentials: e.credentials,
                   kind: "ok",
                   slowWake: e.slowWake,
+                  wakeBeforeDial: "cached",
                 })
               : null;
           }),
@@ -235,7 +236,12 @@ __d(
                   !e.$5.has(o) &&
                   ((e.$3 = null), (e.$6 = i));
               }),
-              { credentials: o, kind: "ok", slowWake: a }
+              {
+                credentials: o,
+                kind: "ok",
+                slowWake: a,
+                wakeBeforeDial: t.wakeBeforeDial,
+              }
             );
           }),
           (n.$25 = async function (t, n) {
@@ -321,7 +327,12 @@ __d(
               ? d
               : s
                 ? this.$35({ entry: c, generation: r, isForced: i, token: o })
-                : { entry: c, kind: "ok", wake: v };
+                : {
+                    entry: c,
+                    kind: "ok",
+                    wake: v,
+                    wakeBeforeDial: "not_requested",
+                  };
           }),
           (n.$31 = function (t) {
             return w(t)
@@ -390,7 +401,7 @@ __d(
                   woke: e,
                 });
               }),
-              { entry: r, kind: "ok", wake: s }
+              { entry: r, kind: "ok", wake: s, wakeBeforeDial: "requested" }
             );
           }),
           (n.$38 = function (t, n) {

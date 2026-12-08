@@ -32,81 +32,95 @@ __d(
       (i === void 0 && (i = !1), l === void 0 && (l = !1));
       var _ = o("ReactiveExecutorImplementation").createExecutor(n, a, i),
         f = o("LSRelaySharedServerRequests").createSharedServerRequests();
-      function g(e, t, n, r, o, a, i, l) {
-        return y(e, t, n, r, o, a, i, l, null);
+      function g(e, n, r, a, i, l, s) {
+        var u = o("LSRelaySharedServerRequests").getServerRequestKey(
+          f,
+          e,
+          n,
+          r,
+          a,
+          l,
+          s,
+        );
+        return u == null || (p == null ? void 0 : p()) !== !0
+          ? t.execute(e, n, r, a, i, l, s)
+          : d(f, u, c(t, e, n, r, a, i, l, s));
       }
-      function h(e, t, n, r, o) {
-        return y(e, t, n, null, null, null, null, o, r);
+      function h(e, t, n, r, o, a, i, l) {
+        return C(e, t, n, r, o, a, i, l, null);
       }
-      function y(a, i, g, h, y, C, b, v, S) {
-        var R = a.metadata.is_ls_relay_request === !0,
-          L = a.metadata.operation;
-        if (!R && L == null) {
-          if (S != null) return S;
-          var E =
-            v != null && v.parentOperation == null
-              ? s(f, p, a, i, g, h, C, b)
+      function y(e, t, n, r, o) {
+        return C(e, t, n, null, null, null, null, o, r);
+      }
+      function C(a, i, h, y, C, b, v, S, R) {
+        var L = a.metadata.is_ls_relay_request === !0,
+          E = a.metadata.operation;
+        if (!L && E == null) {
+          if (R != null) return R;
+          var k =
+            S != null && S.parentOperation == null
+              ? s(f, p, a, i, h, y, b, v)
               : null;
-          return E != null
-            ? d(f, E, c(t, a, i, g, h, y, C, b))
-            : t.execute(a, i, g, h, y, C, b, v);
+          return k != null
+            ? d(f, k, c(t, a, i, h, y, C, b, v))
+            : t.execute(a, i, h, y, C, b, v, S);
         }
-        var k = { kind: "Request", operation: r("nullthrows")(L), params: a };
+        var I = { kind: "Request", operation: r("nullthrows")(E), params: a };
         return o("relay-runtime").Observable.create(function (d) {
-          var R,
-            L = S == null && a.id == null && a.text == null,
-            E = !1;
-          if (S == null && !L && v != null) {
-            var I = v.checkOperation,
-              T = v.parentOperation;
-            if (T != null) {
-              if (k.operation.has_server_to_client_resolvers !== !0)
-                L = I(T).status === "available";
+          var L,
+            E = R == null && a.id == null && a.text == null,
+            k = !1;
+          if (R == null && !E && S != null) {
+            var T = S.checkOperation,
+              D = S.parentOperation;
+            if (D != null) {
+              if (I.operation.has_server_to_client_resolvers !== !0)
+                E = T(D).status === "available";
               else if (
                 o("ReactiveExecutorImplementation").supportsStoreBackedS2C &&
                 (m == null ? void 0 : m.isEnabled()) === !0
               ) {
-                var D = (e || (e = r("performance"))).now(),
-                  x = I(T),
-                  $ = x.status;
-                $ === "available"
-                  ? (E = !0)
+                var x = (e || (e = r("performance"))).now(),
+                  $ = T(D),
+                  P = $.status;
+                P === "available"
+                  ? (k = !0)
                   : n == null ||
                     n({
                       endTime: (e || (e = r("performance"))).now(),
                       executionCount: 0,
-                      outcome: $,
-                      startTime: D,
+                      outcome: P,
+                      startTime: x,
                       type: "store_backed_s2c",
                     });
               }
             }
           }
-          var P =
+          var N =
               l ||
-              ((R = k.operation.use_network_normalization_provider) == null
+              ((L = I.operation.use_network_normalization_provider) == null
                 ? void 0
-                : R.get()) === !0 ||
-              k.operation.has_server_to_client_resolvers === !0 ||
-              k.operation.has_client_to_server_resolvers === !0,
-            N = L ? null : s(f, p, a, i, g, h, C, b),
-            M =
-              N == null
+                : L.get()) === !0 ||
+              I.operation.has_server_to_client_resolvers === !0 ||
+              I.operation.has_client_to_server_resolvers === !0,
+            M = E ? null : s(f, p, a, i, h, y, b, v),
+            w =
+              M == null
                 ? null
                 : o("LSRelaySharedServerRequests").createServerRequestShare(
                     f,
-                    N,
-                    S != null ? S : c(t, a, i, g, h, y, C, b),
-                    S != null,
+                    M,
+                    R != null ? R : c(t, a, i, h, y, C, b, v),
+                    R != null,
                   );
-          if (L && !P) {
-            var w = o("relay-runtime").__internal.getOperationVariables(
-                k.operation,
-                k.params.providedVariables,
+          if (E && !N) {
+            var A = o("relay-runtime").__internal.getOperationVariables(
+                I.operation,
+                I.params.providedVariables,
                 i,
               ),
-              A = _.execute(
-                o("relay-runtime").createRequestDescriptor(k, w),
+              F = _.execute(
+                o("relay-runtime").createRequestDescriptor(I, A),
               ).subscribe({
                 complete: d.complete,
                 error: d.error,
@@ -120,104 +134,104 @@ __d(
                   }
                 },
               }),
-              F = A.unsubscribe;
+              O = F.unsubscribe;
             return function () {
-              F();
+              O();
             };
           }
-          var O = o("relay-runtime").__internal.getOperationVariables(
-            k.operation,
-            k.params.providedVariables,
+          var B = o("relay-runtime").__internal.getOperationVariables(
+            I.operation,
+            I.params.providedVariables,
             i,
           );
-          if (P) {
-            var B;
-            L
-              ? (B = o("relay-runtime").Observable.create(function (e) {
+          if (N) {
+            var W;
+            E
+              ? (W = o("relay-runtime").Observable.create(function (e) {
                   e.complete();
                 }))
-              : M != null
-                ? (B = o(
+              : w != null
+                ? (W = o(
                     "LSRelaySharedServerRequests",
-                  ).observeServerRequestShare(M))
-                : E
-                  ? (B = c(t, a, i, g, h, y, C, b))
-                  : (B = S != null ? S : t.execute(a, i, g, h, y, C, b));
-            var W = _.executeWithNetwork(
-                o("relay-runtime").createRequestDescriptor(k, O),
-                B,
+                  ).observeServerRequestShare(w))
+                : k
+                  ? (W = c(t, a, i, h, y, C, b, v))
+                  : (W = R != null ? R : t.execute(a, i, h, y, C, b, v));
+            var q = _.executeWithNetwork(
+                o("relay-runtime").createRequestDescriptor(I, B),
+                W,
                 {
-                  checkOperation: v == null ? void 0 : v.checkOperation,
+                  checkOperation: S == null ? void 0 : S.checkOperation,
                   checkOperationWithUnpublished:
-                    v == null ? void 0 : v.checkOperationWithUnpublished,
-                  network: t,
+                    S == null ? void 0 : S.checkOperationWithUnpublished,
+                  network: { execute: g },
                   normalizeResponse:
                     o("relay-runtime").__internal.normalizeResponse,
                   onServerResponseEmitted:
-                    M == null
+                    w == null
                       ? null
                       : function () {
                           return o(
                             "LSRelaySharedServerRequests",
-                          ).markServerResponseEmitted(M);
+                          ).markServerResponseEmitted(w);
                         },
                   operationLoader: u,
-                  storeBackedS2C: E ? m : null,
+                  storeBackedS2C: k ? m : null,
                 },
               ).subscribe({
                 complete: d.complete,
                 error: d.error,
                 next: d.next,
               }),
-              q = W.unsubscribe;
+              U = q.unsubscribe;
             return function () {
-              (q(),
-                M != null &&
+              (U(),
+                w != null &&
                   o("LSRelaySharedServerRequests").releaseServerRequestShare(
-                    M,
+                    w,
                   ));
             };
           }
-          var U = !1;
-          function V() {
-            U ? d.complete() : (U = !0);
+          var V = !1;
+          function H() {
+            V ? d.complete() : (V = !0);
           }
-          var H = !1,
-            G = null,
-            z = null;
-          function j() {
-            H ||
-              ((H = !0),
-              G == null || G(),
+          var G = !1,
+            z = null,
+            j = null;
+          function K() {
+            G ||
+              ((G = !0),
               z == null || z(),
-              M != null &&
-                o("LSRelaySharedServerRequests").releaseServerRequestShare(M));
+              j == null || j(),
+              w != null &&
+                o("LSRelaySharedServerRequests").releaseServerRequestShare(w));
           }
-          function K(e) {
-            H || (d.error(e), j());
+          function Q(e) {
+            G || (d.error(e), K());
           }
-          var Q =
-              M != null
-                ? o("LSRelaySharedServerRequests").observeServerRequestShare(M)
-                : S != null
-                  ? S
-                  : t.execute(a, i, g, h, y, C, b),
-            X = Q.subscribe({
+          var X =
+              w != null
+                ? o("LSRelaySharedServerRequests").observeServerRequestShare(w)
+                : R != null
+                  ? R
+                  : t.execute(a, i, h, y, C, b, v),
+            Y = X.subscribe({
               complete: function () {
-                (M != null &&
-                  o("LSRelaySharedServerRequests").markServerResponseEmitted(M),
-                  V());
+                (w != null &&
+                  o("LSRelaySharedServerRequests").markServerResponseEmitted(w),
+                  H());
               },
-              error: K,
+              error: Q,
               next: d.next,
             }),
-            Y = X.unsubscribe;
-          if (((G = Y), H)) return j;
-          var J = _.execute(
-              o("relay-runtime").createRequestDescriptor(k, O),
+            J = Y.unsubscribe;
+          if (((z = J), G)) return K;
+          var Z = _.execute(
+              o("relay-runtime").createRequestDescriptor(I, B),
             ).subscribe({
-              complete: V,
-              error: K,
+              complete: H,
+              error: Q,
               next: function (t) {
                 if (t.kind !== "WAITING") {
                   var e = t.payload,
@@ -226,25 +240,25 @@ __d(
                 }
               },
             }),
-            Z = J.unsubscribe;
-          return ((z = Z), j);
+            ee = Z.unsubscribe;
+          return ((j = ee), K);
         });
       }
-      var C = r("LSRelayEntryPointQueryPreloader")(g);
-      function b(e, t, n, r, o, a, i, l) {
-        return C.execute(e, t, n, r, o, a, i, l);
+      var b = r("LSRelayEntryPointQueryPreloader")(h);
+      function v(e, t, n, r, o, a, i, l) {
+        return b.execute(e, t, n, r, o, a, i, l);
       }
-      function v(e, t, n, r, o) {
-        return C.executeWithPreloadedSource(e, t, n, function () {
-          return h(e, t, n, r, o);
+      function S(e, t, n, r, o) {
+        return b.executeWithPreloadedSource(e, t, n, function () {
+          return y(e, t, n, r, o);
         });
       }
       return {
         UNSTABLE_preloadQueryOnQueryAstLoad: function (t, n) {
-          C.preloadQueryOnQueryAstLoad(t, n);
+          b.preloadQueryOnQueryAstLoad(t, n);
         },
-        execute: b,
-        executeWithPreloadedSource: v,
+        execute: v,
+        executeWithPreloadedSource: S,
       };
     }
     function c(e, t, n, r, a, i, l, s) {

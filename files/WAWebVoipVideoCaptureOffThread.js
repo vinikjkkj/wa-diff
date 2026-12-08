@@ -3,6 +3,7 @@ __d(
   [
     "$InternalEnum",
     "WALogger",
+    "WAWebBoolFunc",
     "WAWebUA",
     "WAWebVoipCaptureClock",
     "WAWebVoipJsWorkerThread",
@@ -1301,15 +1302,10 @@ __d(
       return (we(e, l, i, t), l.orientation);
     }
     var Be = null,
-      We = function () {
-        return !1;
-      },
+      We = o("WAWebBoolFunc").returnFalse,
       qe = !1;
     function Ue(e, t) {
-      (t === void 0 &&
-        (t = function () {
-          return !1;
-        }),
+      (t === void 0 && (t = o("WAWebBoolFunc").returnFalse),
         (Be = e),
         (We = t));
     }

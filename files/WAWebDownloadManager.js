@@ -87,7 +87,7 @@ __d(
         )),
         (this.$1 = o("WAAsyncCache").asyncCache(
           function (e) {
-            return o("WAWebDownloadAndDecryptCache").getLRUStoreKey(e);
+            return U(e);
           },
           new (o("WAWebDownloadAndDecryptCache").DownloadAndDecryptCache)(),
           function (t) {
@@ -205,20 +205,21 @@ __d(
         g = t.filehash,
         h = t.imageDimensions,
         y = t.isViewOnce,
-        C = t.mediaKey,
-        b = t.mediaKeyTimestamp,
-        v = t.mode,
-        S = t.onDecryptStart,
-        R = t.onProgress,
-        L = t.partialVideoOpts,
-        E = t.progressiveJpegOpts,
-        k = t.staticUrl,
-        I = t.type,
-        T = t.userDownloadAttemptCount,
-        D = o(
+        C = t.maxBytes,
+        b = t.mediaKey,
+        v = t.mediaKeyTimestamp,
+        S = t.mode,
+        R = t.onDecryptStart,
+        L = t.onProgress,
+        E = t.partialVideoOpts,
+        k = t.progressiveJpegOpts,
+        I = t.staticUrl,
+        T = t.type,
+        D = t.userDownloadAttemptCount,
+        x = o(
           "WAWebMediaCryptoEligibilityUtils",
-        ).isMediaCryptoExpectedForMediaType(I);
-      if (C == null && D)
+        ).isMediaCryptoExpectedForMediaType(T);
+      if (b == null && x)
         throw (
           o("WALogger")
             .ERROR(
@@ -227,16 +228,16 @@ __d(
                   "[DownloadManager] expected media key for media type ",
                   "",
                 ])),
-              I,
+              T,
             )
             .tags("media")
-            .sendLogs("missing-media-key-for-media-type-" + I),
+            .sendLogs("missing-media-key-for-media-type-" + T),
           new (o("WAWebMediaFileErrors").MediaDecryptionError)(
-            "decryptMedia: missing key for type " + I,
+            "decryptMedia: missing key for type " + T,
           )
         );
-      if (_ == null && D) {
-        if (I !== o("WAWebMmsMediaTypes").MEDIA_TYPES.PRODUCT)
+      if (_ == null && x) {
+        if (T !== o("WAWebMmsMediaTypes").MEDIA_TYPES.PRODUCT)
           throw (
             o("WALogger")
               .ERROR(
@@ -245,15 +246,15 @@ __d(
                     "[DownloadManager] expected encFilehash for media type ",
                     "",
                   ])),
-                I,
+                T,
               )
               .tags("media")
-              .sendLogs("missing-encfilehash-for-media-type-" + I),
+              .sendLogs("missing-encfilehash-for-media-type-" + T),
             new (o("WAWebMediaFileErrors").MediaDecryptionError)(
-              "decryptMedia: missing encFilehash for type " + I,
+              "decryptMedia: missing encFilehash for type " + T,
             )
           );
-        if (k == null && a == null)
+        if (I == null && a == null)
           throw (
             o("WALogger")
               .ERROR(
@@ -266,166 +267,167 @@ __d(
               .sendLogs("missing-encfilehash-and-path-for-product"),
             new (o("WAWebMediaFileErrors").MediaDecryptionError)(
               "decryptMedia: missing encFilehash and directPath/staticUrl for type " +
-                I,
+                T,
             )
           );
       }
-      var x = E == null ? void 0 : E.scanCount,
-        $ =
-          E != null &&
-          (E.scanCount == null || E.scanCount === E.scanLengths.length),
-        P = $ ? null : x,
-        M = await o(
+      var $ = k == null ? void 0 : k.scanCount,
+        P =
+          k != null &&
+          (k.scanCount == null || k.scanCount === k.scanLengths.length),
+        M = P ? null : $,
+        w = await o(
           "WAWebCreateMediaDownloadMetrics",
         ).createMediaDownloadMetrics({
           directPath: a,
           downloadOrigin: i,
-          type: I,
-          userDownloadAttemptCount: T,
+          type: T,
+          userDownloadAttemptCount: D,
           isViewOnce: y,
-          downloadMode: v,
-          isPrefetch: E != null && !$,
+          downloadMode: S,
+          isPrefetch: k != null && !P,
           imageDimensions: h,
           chatWid: n,
-          mediaKeyTimestamp: b,
+          mediaKeyTimestamp: v,
           experienceIds: f,
         }),
-        w = M.handleDownloadAndDecryptSuccess,
-        A = M.handleDownloadAttemptError,
-        F = M.handleDownloadAttemptSuccess,
-        O = M.handleDownloadError,
-        B = M.handleDownloadHostFound,
-        W = M.handleDownloadSuccess,
-        q = M.markDecryptionEnd,
-        U = M.markDecryptionStart,
-        V = M.markNetworkT,
-        H = M.startNetworkT,
-        G = t.signal || new AbortController().signal,
-        z = o("WAWebMediaDebugString").getDebugString(g),
-        j = { directPath: a, encFilehash: _, staticUrl: k, type: I };
+        A = w.handleDownloadAndDecryptSuccess,
+        F = w.handleDownloadAttemptError,
+        O = w.handleDownloadAttemptSuccess,
+        B = w.handleDownloadError,
+        W = w.handleDownloadHostFound,
+        q = w.handleDownloadSuccess,
+        U = w.markDecryptionEnd,
+        V = w.markDecryptionStart,
+        H = w.markNetworkT,
+        G = w.startNetworkT,
+        z = t.signal || new AbortController().signal,
+        j = o("WAWebMediaDebugString").getDebugString(g),
+        K = { directPath: a, encFilehash: _, staticUrl: I, type: T };
       o("WALogger").LOG(
         c ||
           (c = babelHelpers.taggedTemplateLiteralLoose([
             "downloadManager.download: [",
             "] start",
           ])),
-        z,
+        j,
       );
       try {
-        var K = N({
-            progressiveJpegOpts: E,
+        var Q = N({
+            progressiveJpegOpts: k,
             filehash: g,
-            debugString: z,
-            scanCount: P,
+            debugString: j,
+            scanCount: M,
           }),
-          Q = function (t) {
-            (A(t),
-              K != null &&
-                (K = N({
-                  progressiveJpegOpts: E,
+          X = function (t) {
+            (F(t),
+              Q != null &&
+                (Q = N({
+                  progressiveJpegOpts: k,
                   filehash: g,
-                  debugString: z,
-                  scanCount: P,
+                  debugString: j,
+                  scanCount: M,
                 })));
           },
-          X = r("WAWebGetMediaDownloadByterange")({
-            partialVideoOpts: L,
-            progressiveJpegOpts: E,
-            scanCount: P,
+          Y = r("WAWebGetMediaDownloadByterange")({
+            partialVideoOpts: E,
+            progressiveJpegOpts: k,
+            scanCount: M,
           }),
-          Y =
-            P == null && E
+          J =
+            M == null && k
               ? function (e, t) {
                   var n;
-                  (n = K) == null || n.handleProgress(e.total, t);
+                  (n = Q) == null || n.handleProgress(e.total, t);
                 }
               : null,
-          J =
-            D && C != null
-              ? r("WAWebCryptoCreateMediaKeys")(I, C).then(function (e) {
+          Z =
+            x && b != null
+              ? r("WAWebCryptoCreateMediaKeys")(T, b).then(function (e) {
                   var t;
-                  return ((t = K) == null || t.setCryptoKeys(e), e);
+                  return ((t = Q) == null || t.setCryptoKeys(e), e);
                 })
               : Promise.resolve(null),
-          Z = await Promise.all([
-            J,
+          ee = await Promise.all([
+            Z,
             (async function () {
-              H();
+              G();
               try {
                 return await r("WAWebMmsClient").download({
                   directPath: a,
-                  filehash: D ? _ : g,
-                  staticUrl: k,
-                  type: I,
-                  signal: G,
-                  mode: v,
-                  byteRange: X,
-                  onData: Y,
-                  onDownloadHostFound: B,
-                  onDownloadAttemptSuccess: F,
-                  onDownloadAttemptError: Q,
-                  debugString: z,
-                  onProgress: R,
+                  filehash: x ? _ : g,
+                  staticUrl: I,
+                  type: T,
+                  signal: z,
+                  mode: S,
+                  byteRange: Y,
+                  onData: J,
+                  onDownloadHostFound: W,
+                  onDownloadAttemptSuccess: O,
+                  onDownloadAttemptError: X,
+                  debugString: j,
+                  onProgress: L,
+                  maxBytes: C,
                 });
               } finally {
-                V();
+                H();
               }
             })(),
           ]),
-          ee = Z[0],
-          te = Z[1];
-        W(te.byteLength);
-        var ne = te;
-        if (ee != null) {
-          (S == null || S(),
-            U(),
-            l.addPoint("decrypt_start", { int: { dataSize: te.byteLength } }),
+          te = ee[0],
+          ne = ee[1];
+        q(ne.byteLength);
+        var re = ne;
+        if (te != null) {
+          (R == null || R(),
+            V(),
+            l.addPoint("decrypt_start", { int: { dataSize: ne.byteLength } }),
             o("WAWebAppTracker").AppTracker.start(
               o("WAWebAppTracker").AppTrackerType.MediaProcessing,
             ));
           try {
-            if (P != null && X != null) {
-              var re,
-                oe = X.end - X.start + 1,
-                ae = await ((re = K) == null
+            if (M != null && Y != null) {
+              var oe,
+                ae = Y.end - Y.start + 1,
+                ie = await ((oe = Q) == null
                   ? void 0
-                  : re.handleProgress(oe, te));
-              if (ae == null)
+                  : oe.handleProgress(ae, ne));
+              if (ie == null)
                 throw new (o("WAWebMediaFileErrors").MediaDecryptionError)(
                   "Partial PJPEG decryption returned no data (encryptedFileSize=" +
-                    oe +
+                    ae +
                     ", scanCount=" +
-                    P +
+                    M +
                     ")",
                 );
-              ne = ae;
-            } else if (L)
-              ne = await o(
+              re = ie;
+            } else if (E)
+              re = await o(
                 "WAWebCryptoDecryptPartialMedia",
               ).decryptPartialMedia({
-                mediaKeys: ee,
-                ciphertext: te,
-                sidecar: L.streamingSidecar,
+                mediaKeys: te,
+                ciphertext: ne,
+                sidecar: E.streamingSidecar,
               });
             else {
-              var ie =
+              var le =
                 o("WAWebABProps").getABPropConfigValue(
                   "web_media_compute_in_worker_enabled",
                 ) === !0;
-              (l.addAnnotations({ string: { decrypt_path: ie ? "v2" : "v1" } }),
-                ie
-                  ? (ne = await r("WAWebCryptoDecryptMediaV2")({
-                      mediaKeys: ee,
-                      ciphertextHmac: te,
+              (l.addAnnotations({ string: { decrypt_path: le ? "v2" : "v1" } }),
+                le
+                  ? (re = await r("WAWebCryptoDecryptMediaV2")({
+                      mediaKeys: te,
+                      ciphertextHmac: ne,
                       downloadQpl: l,
                       expectedPlaintextHash: g,
-                      debugString: z,
+                      debugString: j,
                     }))
-                  : (ne = await r("WAWebCryptoDecryptMedia")({
-                      mediaKeys: ee,
-                      ciphertextHmac: te,
+                  : (re = await r("WAWebCryptoDecryptMedia")({
+                      mediaKeys: te,
+                      ciphertextHmac: ne,
                       expectedPlaintextHash: g,
-                      debugString: z,
+                      debugString: j,
                     })));
             }
           } finally {
@@ -433,15 +435,15 @@ __d(
               o("WAWebAppTracker").AppTrackerType.MediaProcessing,
             );
           }
-          (l.addPoint("decrypt_end"), q());
+          (l.addPoint("decrypt_end"), U());
         } else {
-          var le = L == null && P == null;
-          if (le) {
-            var se = await o("WAWebValidateMediaFilehash").validateFileash(
-              ne,
+          var se = E == null && M == null;
+          if (se) {
+            var ue = await o("WAWebValidateMediaFilehash").validateFileash(
+              re,
               g,
             );
-            if (!se) throw new (o("WAWebMediaFileErrors").MediaHashMismatch)();
+            if (!ue) throw new (o("WAWebMediaFileErrors").MediaHashMismatch)();
           }
         }
         return (
@@ -451,15 +453,15 @@ __d(
                 "downloadManager.download: [",
                 "] success",
               ])),
-            z,
+            j,
           ),
-          w(),
-          ne
+          A(),
+          re
         );
       } catch (e) {
         throw (
           e instanceof o("WAWebMmsClientErrors").MediaNotFoundError
-            ? (O(e, !!t.isFinalRmrRetry),
+            ? (B(e, !!t.isFinalRmrRetry),
               o("WALogger")
                 .LOG(
                   m ||
@@ -476,11 +478,11 @@ __d(
                         "",
                       ],
                     )),
-                  z,
+                  j,
                   r("WAWebSerializeError")(e),
                 )
                 .verbose())
-            : (O(r("getErrorSafe")(e), !0),
+            : (B(r("getErrorSafe")(e), !0),
               o("WALogger")
                 .WARN(
                   p ||
@@ -493,7 +495,7 @@ __d(
                       ],
                       ["downloadManager.download: [", "] error\\n", ""],
                     )),
-                  z,
+                  j,
                   r("WAWebSerializeError")(e),
                 )
                 .verbose()),
@@ -942,6 +944,10 @@ __d(
       return !0;
     }
     var q = new T();
+    function U(e) {
+      var t = o("WAWebDownloadAndDecryptCache").getLRUStoreKey(e);
+      return e.maxBytes != null ? t + "-max-" + e.maxBytes + "-bytes" : t;
+    }
     ((l.screenDecryptedMedia = M),
       (l.isMediaScreenedForOrigin = w),
       (l.enforceKaleidoscopeScore = F),

@@ -1,6 +1,6 @@
 __d(
   "AdsTransparencyWAISTTypedLogger",
-  ["GeneratedLoggerUtils", "nullthrows"],
+  ["GeneratedLoggerUtils_DO_NOT_USE", "nullthrows"],
   function (t, n, r, o, a, i) {
     "use strict";
     var e = (function () {
@@ -10,21 +10,21 @@ __d(
         var t = e.prototype;
         return (
           (t.log = function (t) {
-            n("GeneratedLoggerUtils").log(
+            n("GeneratedLoggerUtils_DO_NOT_USE").log(
               "AdsTransparencyWAISTLoggerConfig",
               this.$1,
               t,
             );
           }),
           (t.logVital = function (t) {
-            n("GeneratedLoggerUtils").logImmediately(
+            n("GeneratedLoggerUtils_DO_NOT_USE").logImmediately(
               "AdsTransparencyWAISTLoggerConfig",
               this.$1,
               t,
             );
           }),
           (t.logImmediately = function (t) {
-            n("GeneratedLoggerUtils").logCritical(
+            n("GeneratedLoggerUtils_DO_NOT_USE").logCritical(
               "AdsTransparencyWAISTLoggerConfig",
               this.$1,
               t,
@@ -85,9 +85,14 @@ __d(
             return ((this.$1.waist_version = t), this);
           }),
           (t.updateExtraData = function (t) {
-            var e = n("nullthrows")(n("GeneratedLoggerUtils").serializeMap(t));
+            var e = n("nullthrows")(
+              n("GeneratedLoggerUtils_DO_NOT_USE").serializeMap(t),
+            );
             return (
-              n("GeneratedLoggerUtils").checkExtraDataFieldNames(e, l),
+              n("GeneratedLoggerUtils_DO_NOT_USE").checkExtraDataFieldNames(
+                e,
+                l,
+              ),
               (this.$1 = babelHelpers.extends({}, this.$1, e)),
               this
             );

@@ -296,6 +296,7 @@ __d(
       MUSE_APPROVALS: 296,
       MUSE_SETTINGS: 297,
       CHANNEL_MESSAGE_INSIGHTS: 298,
+      CONNECTIONS_HATCH: 299,
     });
     i.TS_SURFACE = e;
   },

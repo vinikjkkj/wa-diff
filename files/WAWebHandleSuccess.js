@@ -10,6 +10,7 @@ __d(
     "WAWebAbPropsSyncJob",
     "WAWebBackendEventBus",
     "WAWebChatdLoginIdentity",
+    "WAWebChatdLoginOutcomeCounters",
     "WAWebCollectionHandlerActions",
     "WAWebCryptoEncKeyHelper",
     "WAWebDbEncryptionKey",
@@ -77,7 +78,8 @@ __d(
           Promise.reject(l.error)
         );
       var s = l.success;
-      (o("WAWebChatdLoginIdentity").onChatdLoginSucceeded(),
+      (o("WAWebChatdLoginOutcomeCounters").countChatdLoginAccepted(),
+        o("WAWebChatdLoginIdentity").onChatdLoginSucceeded(),
         _(),
         o("WAWebUpdateClockSkewUtils").updateClockSkew(s.ts),
         o("WAWebUpdateMeLidUtils").updateMeLid(

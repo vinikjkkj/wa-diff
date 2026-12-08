@@ -56,6 +56,7 @@ __d(
     "WAWebVoipSignalingEnums",
     "WAWebVoipStackInterface",
     "WAWebVoipVideoStateUtils",
+    "WAWebWamEnumInChatSearchUiSurface",
     "WAWebWamEnumMuteEntryPoint",
     "WAWebWamEnumSubSurface",
     "WDSConfirmDialog.react",
@@ -99,7 +100,14 @@ __d(
         case o("WAWebActions").Action.SEARCH:
           return E;
         case o("WAWebActions").Action.SEARCH_IN_CHAT:
-          return $;
+          return function () {
+            return $(
+              (t == null ? void 0 : t.isFromKeyboardShortcut) === !0
+                ? o("WAWebWamEnumInChatSearchUiSurface")
+                    .IN_CHAT_SEARCH_UI_SURFACE.KEYBOARD_SHORTCUT
+                : null,
+            );
+          };
         case o("WAWebActions").Action.TOGGLE_ARCHIVE:
           return k;
         case o("WAWebActions").Action.TOGGLE_MUTE:
@@ -428,21 +436,21 @@ __d(
       }
     }
     function x() {}
-    function $() {
-      var e = o("WAWebChatCollection").ChatCollection.getActive();
-      if (e) {
-        o("WAWebIsChatSearchAvailable").isChatSearchAvailable(e) &&
-          o("WAWebCmd").Cmd.chatSearch(e);
+    function $(e) {
+      var t = o("WAWebChatCollection").ChatCollection.getActive();
+      if (t) {
+        o("WAWebIsChatSearchAvailable").isChatSearchAvailable(t) &&
+          o("WAWebCmd").Cmd.chatSearch(t);
         return;
       }
-      var t = o("WAWebNewsletterCommonGatingUtils").isNewsletterEnabled()
+      var n = o("WAWebNewsletterCommonGatingUtils").isNewsletterEnabled()
         ? r("WAWebNewsletterCollection") == null
           ? void 0
           : r("WAWebNewsletterCollection").getActive()
         : null;
-      t &&
-        o("WAWebIsChatSearchAvailable").isChatSearchAvailable(t) &&
-        o("WAWebCmd").Cmd.chatSearch(t, { uiSurface: null });
+      n &&
+        o("WAWebIsChatSearchAvailable").isChatSearchAvailable(n) &&
+        o("WAWebCmd").Cmd.chatSearch(n, { uiSurface: e });
     }
     function P() {
       o("WAWebCmd").Cmd.focusNextChat(!0);

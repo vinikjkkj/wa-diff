@@ -60,6 +60,7 @@ __d(
               : t.channelFbid
             : null,
         generation: o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
+        isThread: o("WAWebHatchJsonReaders").readBool(u, "is_thread") === !0,
         sessionId:
           m == null
             ? null
@@ -84,6 +85,7 @@ __d(
         e.source === t.source &&
         e.accountKey === t.accountKey &&
         e.generation === t.generation &&
+        e.isThread === t.isThread &&
         e.sessionId === t.sessionId
       );
     }

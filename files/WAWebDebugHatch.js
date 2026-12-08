@@ -225,10 +225,7 @@ __d(
     k.doc =
       "Inject a synthetic Hatch HITL approval request through the real decode -> store -> UI pipeline (open a Hatch chat to see the approval banner above the composer). Returns the approvalId.";
     function I(e) {
-      return (
-        r("vulture")("_B2U79t1elZcCY5OZdW5h7puTBE="),
-        o("WAWebHatchApprovalDebug").debugInjectHatchCheckout(e)
-      );
+      return o("WAWebHatchApprovalDebug").debugInjectHatchCheckout(e);
     }
     I.doc =
       "Inject a synthetic checkout approval: hatchInjectCheckout({kind, cards, items, funding}). kind: 'browser' (default) or 'shopify'. cards (default 2): 0 for no wallet and no funding card, 1 for the read-only payment details, 2+ for the wallet picker, 4+ to split it into two wallets; 10+ to push it past the height it scrolls at; max 24. items (default 3): Shopify cart size, ignored for a browser checkout; 20+ to scroll the cart, max 60. funding: 'offered' (default) funds the order with the first offered card, 'unmatched' funds it with one the wallet does not contain, so the picker opens with nothing ticked. Returns the approvalId for hatchResolveApproval.";
@@ -517,6 +514,7 @@ Returns the version now stored.`),
       ai_hatch_hitl_booking_cards_enabled: !0,
       ai_hatch_hitl_flight_card_enabled: !0,
       ai_hatch_hitl_order_cards_enabled: !0,
+      ai_hatch_hitl_reservation_card_enabled: !0,
       ai_meta_ai_muse_default_assistant_variant_1: !0,
       ai_meta_ai_muse_default_assistant_variant_2: !0,
       ai_meta_ai_muse_default_assistant_variant_3: !0,

@@ -10,6 +10,8 @@ __d(
     "WAWebFrontendMsgGetters",
     "WAWebMsgCollection",
     "WAWebMsgGetters",
+    "WAWebMsgType",
+    "WAWebProtobufsMdStorageMsgRowOpaqueData.pb",
     "WAWebRenderCursor",
     "WAWebSystemMessagePluginIsHidden",
     "WAWebThreadModelResolver",
@@ -201,6 +203,37 @@ __d(
           : o("WAWebThreadMsgUtils").isMsgInThread(t, r) ||
             o("WAWebThreadMsgUtils").isMsgRootOfThread(t, r);
     }
+    function v(e, t) {
+      if (t != null || e.length < 2) return e;
+      var n = e.find(function (e) {
+        return S(
+          e,
+          o("WAWebProtobufsMdStorageMsgRowOpaqueData.pb")
+            .MsgOpaqueData$OpeningEncryptionNoticeOrigin.OMITTED_HISTORY,
+        );
+      });
+      return n == null ||
+        !o("WAWebABProps").getABPropConfigValue(
+          "md_omitted_conversation_metadata_enabled",
+        )
+        ? e
+        : e.filter(function (e) {
+            return (
+              !S(
+                e,
+                o("WAWebProtobufsMdStorageMsgRowOpaqueData.pb")
+                  .MsgOpaqueData$OpeningEncryptionNoticeOrigin.WEB,
+              ) || !e.id.remote.equals(n.id.remote)
+            );
+          });
+    }
+    function S(e, t) {
+      return (
+        e.type === o("WAWebMsgType").MSG_TYPE.E2E_NOTIFICATION &&
+        e.subtype === "encrypt" &&
+        e.openingEncryptionNoticeOrigin === t
+      );
+    }
     ((l.getMessageAnchor = u),
       (l.shouldAlignConversationTopWhenEmpty = c),
       (l.validateFocusCtx = d),
@@ -212,7 +245,8 @@ __d(
       (l.shouldJumpToBottomForNewOwnMsg = h),
       (l.isSimplifiedChatConversationMenuEnabled = y),
       (l.isSimplifiedChatConversationMenuEnabledFor = C),
-      (l.isMsgVisibleInConversation = b));
+      (l.isMsgVisibleInConversation = b),
+      (l.dedupeOmittedHistoryOpeningNotice = v));
   },
   98,
 );

@@ -11,6 +11,7 @@ __d(
     "WAWebHatchMetadataOperationDecoder",
     "WAWebHatchMetadataSyncValidationError",
     "WAWebMsgType",
+    "WAWebPersistHatchBrowserTaskEnding",
     "WAWebPrimaryFeatures",
     "WAWebViewMode.flow",
     "WAWebWamEnumE2eFailureReason",
@@ -135,13 +136,16 @@ __d(
     }
     function m(e, t) {
       try {
-        o("WAWebHandleHatchMetadataSync").handleHatchMetadataSync(
+        (o("WAWebHandleHatchMetadataSync").handleHatchMetadataSync(
           e,
           t,
           o("WAWebHatchBookingCardsBackendGating")
             .isHatchBookingCardsEnabledOnBackend,
           p,
-        );
+        ),
+          o(
+            "WAWebPersistHatchBrowserTaskEnding",
+          ).persistHatchBrowserTaskEndingLater(e));
       } catch (e) {
         o("WALogger")
           .ERROR(

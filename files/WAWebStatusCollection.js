@@ -20,8 +20,10 @@ __d(
     "WAWebMsgGetters",
     "WAWebNewsletterMetadataCollection",
     "WAWebNewsletterMetadataGetters",
+    "WAWebOrgGatingUtils",
     "WAWebStatusGetters",
     "WAWebStatusModel",
+    "WAWebStatusOrgUtils",
     "WAWebStatusUpdatesService",
     "WAWebUserUtils",
     "WAWebViewMode.flow",
@@ -369,8 +371,7 @@ __d(
               o("WAWebContactGetters").getIsMe(e.contact)
             )
               return !1;
-            if (o("WAWebFrontendContactGetters").getIsMyContact(e.contact))
-              return !0;
+            if (m(e)) return !0;
             if (o("WAWebContactGetters").getIsPSA(e.contact)) return !1;
             var t = o("WAWebChatCollection").ChatCollection.get(e.contact.id);
             if (
@@ -432,8 +433,15 @@ __d(
       (d.comparator = function (e, t) {
         return t.t - e.t;
       }));
-    var m = new d();
-    l.StatusCollection = m;
+    function m(e) {
+      return (
+        o("WAWebFrontendContactGetters").getIsMyContact(e.contact) ||
+        (o("WAWebStatusOrgUtils").getLatestStatusOrgId(e) != null &&
+          o("WAWebOrgGatingUtils").isOrgStatusReceiverEnabled())
+      );
+    }
+    var p = new d();
+    l.StatusCollection = p;
   },
   98,
 );

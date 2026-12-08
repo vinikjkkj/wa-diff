@@ -195,6 +195,7 @@ __d(
             ),
             await o("WAWebDBProcessEditProtocolMsgs").processEditProtocolMsgs(
               f,
+              { useArrivalTime: !0 },
             ),
             await o("WAWebDBProcessReplyMsgs").processReplyMsgs(M),
             await o(

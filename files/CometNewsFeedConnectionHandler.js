@@ -6,6 +6,7 @@ __d(
     "FBLogger",
     "RelayFBConnectionHandler",
     "XPlatReactEnvironment",
+    "getCometNewsFeedDuplicateAdCounter",
     "gkx",
     "relay-runtime",
   ],
@@ -37,72 +38,76 @@ __d(
         }
         var v = o("relay-runtime").generateClientID(l.getDataID(), t.handleKey),
           S = l.getLinkedRecord(t.handleKey),
-          R = S != null ? S : e.get(v);
+          R = S != null ? S : e.get(v),
+          L = (n = C.getLinkedRecords(y)) != null ? n : [],
+          E =
+            t.args.after != null
+              ? r("getCometNewsFeedDuplicateAdCounter")(
+                  t.args.client_query_id,
+                  L,
+                )
+              : null;
         if (!R) {
-          var L,
-            E = e.create(v, C.getType());
-          (E.setValue(0, s), E.copyFieldsFrom(C));
-          var k = ((L = C.getLinkedRecords(y)) != null ? L : []).map(
-            function (t) {
-              return o("relay-runtime").ConnectionHandler.buildConnectionEdge(
-                e,
-                E,
-                t,
-              );
-            },
-          );
-          (E.setLinkedRecords(k, y),
-            E.setValue(k.length, u),
-            l.setLinkedRecord(E, t.handleKey),
-            o(
-              "CometNewsFeedConnectionDebugState",
-            ).recordConnectionUpdateForDebugging("initial"),
-            k.length > 0 &&
-              o(
-                "CometNewsFeedReuseEdgesGating",
-              ).shouldReuseCometNewsFeedEdges() &&
-              (E.setValue(p(k), c), E.setValue(_(k), d)),
-            h(e, k, k, E, C));
-          return;
-        }
-        S == null && l.setLinkedRecord(R, t.handleKey);
-        var I = R,
-          T = I.getLinkedRecords(y),
-          D = (n = C.getLinkedRecords(y)) != null ? n : [],
-          x;
-        if (
-          t.args.after == null &&
-          D.length > 0 &&
-          o("CometNewsFeedReuseEdgesGating").shouldReuseCometNewsFeedEdges()
-        ) {
-          var $ = p(D),
-            P = _(D),
-            N = $ != null && I.getValue(c) === $ && f(P, I.getValue(d));
-          (I.setValue($, c),
-            I.setValue(P, d),
-            (x = N
-              ? g(e, I, D, T)
-              : D.map(function (t) {
-                  return o(
-                    "relay-runtime",
-                  ).ConnectionHandler.buildConnectionEdge(e, I, t);
-                })));
-        } else
-          x = D.map(function (t) {
+          var k = e.create(v, C.getType());
+          (k.setValue(0, s), k.copyFieldsFrom(C));
+          var I = L.map(function (t) {
             return o("relay-runtime").ConnectionHandler.buildConnectionEdge(
               e,
-              I,
+              k,
               t,
             );
           });
-        (I.setValue(x.length, u), I.copyFieldsFrom(C));
+          (k.setLinkedRecords(I, y),
+            k.setValue(I.length, u),
+            l.setLinkedRecord(k, t.handleKey),
+            o(
+              "CometNewsFeedConnectionDebugState",
+            ).recordConnectionUpdateForDebugging("initial"),
+            I.length > 0 &&
+              o(
+                "CometNewsFeedReuseEdgesGating",
+              ).shouldReuseCometNewsFeedEdges() &&
+              (k.setValue(p(I), c), k.setValue(_(I), d)),
+            h(e, I, I, k, C));
+          return;
+        }
+        S == null && l.setLinkedRecord(R, t.handleKey);
+        var T = R,
+          D = T.getLinkedRecords(y),
+          x;
+        if (
+          t.args.after == null &&
+          L.length > 0 &&
+          o("CometNewsFeedReuseEdgesGating").shouldReuseCometNewsFeedEdges()
+        ) {
+          var $ = p(L),
+            P = _(L),
+            N = $ != null && T.getValue(c) === $ && f(P, T.getValue(d));
+          (T.setValue($, c),
+            T.setValue(P, d),
+            (x = N
+              ? g(e, T, L, D)
+              : L.map(function (t) {
+                  return o(
+                    "relay-runtime",
+                  ).ConnectionHandler.buildConnectionEdge(e, T, t);
+                })));
+        } else
+          x = L.map(function (t) {
+            return o("relay-runtime").ConnectionHandler.buildConnectionEdge(
+              e,
+              T,
+              t,
+            );
+          });
+        (T.setValue(x.length, u), T.copyFieldsFrom(C));
         var M = [],
           w = new Set();
         (t.args.after != null ||
           ((a = (i = x) == null ? void 0 : i.length) != null ? a : 0) === 0) &&
-          b(T != null ? T : [], M, w);
-        var A = b(x != null ? x : [], M, w);
-        I.setLinkedRecords(M, y);
+          b(D != null ? D : [], M, w);
+        var A = b(x != null ? x : [], M, w, E);
+        T.setLinkedRecords(M, y);
         var F = "replace";
         (t.args.after != null ? (F = "append") : x.length === 0 && (F = "keep"),
           o(
@@ -112,7 +117,7 @@ __d(
             e,
             o("XPlatReactEnvironment").isWeb() && r("gkx")("20836") ? A : x,
             M,
-            I,
+            T,
             C,
           ));
       }
@@ -201,22 +206,26 @@ __d(
     function C(t, n, r) {
       return o("RelayFBConnectionHandler").getAllConnectionsWithKey(t, n, r, e);
     }
-    function b(e, t, n) {
-      for (var o = [], a = 0; a < e.length; a++) {
-        var i = e[a];
-        if (i) {
-          var l = i.getValue("deduplication_key");
-          if (typeof l != "string") {
+    function b(e, t, n, o) {
+      for (var a = [], i = 0; i < e.length; i++) {
+        var l = e[i];
+        if (l) {
+          var s = l.getValue("deduplication_key");
+          if (typeof s != "string") {
             (r("FBLogger")("comet_feed").mustfix(
               "Found edge without deduplication nodeID in comet_news_feed, this can lead to duplicate feed stories being rendered",
             ),
-              t.push(i));
+              t.push(l));
             continue;
           }
-          n.has(l) || (n.add(l), t.push(i), o.push(i));
+          if (n.has(s)) {
+            o == null || o(l, i);
+            continue;
+          }
+          (n.add(s), t.push(l), a.push(l));
         }
       }
-      return o;
+      return a;
     }
     function v(e, t, n, a) {
       if (n == null) return n;

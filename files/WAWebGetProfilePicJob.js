@@ -4,6 +4,7 @@ __d(
     "WAJids",
     "WALogger",
     "WASmaxProfilePictureGetRPC",
+    "WAWebApiContact",
     "WAWebBackendErrors",
     "WAWebUserUtils",
     "WAWebWidToJid",
@@ -72,13 +73,20 @@ __d(
       }
     }
     function u(e) {
-      return r("justknobx")._("8806")
-        ? o("WAWebWidToJid").widToChatJid(
-            o("WAWebUserUtils").isMePnUser(e)
-              ? o("WAWebUserUtils").getMeLidUserOrThrow()
-              : e,
-          )
-        : o("WAWebWidToJid").widToChatJid(e);
+      var t = r("justknobx")._("8806"),
+        n = r("justknobx")._("1526");
+      if (!t && !n) return o("WAWebWidToJid").widToChatJid(e);
+      if (o("WAWebUserUtils").isMePnUser(e))
+        return o("WAWebWidToJid").widToChatJid(
+          t ? o("WAWebUserUtils").getMeLidUserOrThrow() : e,
+        );
+      if (n && e.isRegularUserPn() && !e.isHosted() && !e.isCompanion()) {
+        var a;
+        return o("WAWebWidToJid").widToChatJid(
+          (a = o("WAWebApiContact").getCurrentLid(e)) != null ? a : e,
+        );
+      }
+      return o("WAWebWidToJid").widToChatJid(e);
     }
     function c(e) {
       var t;

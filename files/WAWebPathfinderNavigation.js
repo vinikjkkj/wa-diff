@@ -1,6 +1,7 @@
 __d(
   "WAWebPathfinderNavigation",
   [
+    "WAWebBoolFunc",
     "WAWebPathfinderBackIntent",
     "WAWebPathfinderChatInfo",
     "WAWebPathfinderHeldBackScreen",
@@ -15,9 +16,7 @@ __d(
       s = 0,
       u = 1 / 0,
       c = -1 / 0,
-      d = function () {
-        return !1;
-      };
+      d = o("WAWebBoolFunc").returnFalse;
     function m(t) {
       e = t;
     }

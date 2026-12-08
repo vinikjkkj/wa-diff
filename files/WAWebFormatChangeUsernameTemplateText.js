@@ -164,33 +164,23 @@ __d(
         m = r("WAWebWid").isGroup(d.id),
         p = t.templateParams[2];
       if (p == null) return "";
-      var _ = o("WAWebContactCollection").ContactCollection.get(p),
-        f = _
-          ? o(
-              "WAWebFrontendContactGetters",
-            ).getFormattedSavedNameOrPushnameWithType(_)
-          : null,
-        g =
-          f != null &&
-          f.type ===
-            o("WAWebWamEnumOppositeVisibleIdentificationType")
-              .OPPOSITE_VISIBLE_IDENTIFICATION_TYPE.SAVED_CONTACT_NAME
-            ? f.displayName
-            : null,
+      var _ = o("WAWebWidFactory").createUserWidOrThrow(p.toString()),
+        f = o("WAWebContactCollection").ContactCollection.gadd(_, {
+          silent: !0,
+        }),
+        g = R(f),
         h = o("WAWebWidFormat").widToFormattedUser(
-          o("WAWebLidMigrationUtils").toPn(
-            o("WAWebWidFactory").createUserWidOrThrow(p.toString()),
-          ),
+          o("WAWebLidMigrationUtils").toPn(_),
         ),
         y = m ? "group" : "oneOnOne",
         C = r("isStringNullOrEmpty")(g) ? "noSavedName" : "savedName",
         b = r("isStringNullOrEmpty")(h) ? "noPhoneNumber" : "phoneNumber",
         S;
       i ? (S = "created") : l ? (S = "deleted") : (S = "updated");
-      var R = _ != null && _.isBusiness ? "business" : "consumer",
-        L = y + "_" + C + "_" + b + "_" + S + "_" + R,
-        E = v[L];
-      if (E == null)
+      var L = f != null && f.isBusiness ? "business" : "consumer",
+        E = y + "_" + C + "_" + b + "_" + S + "_" + L,
+        k = v[E];
+      if (k == null)
         return (
           o("WALogger")
             .ERROR(
@@ -199,18 +189,29 @@ __d(
                   "[formatChangeUsernameTemplateText] invalid lookupKey ",
                   "",
                 ])),
-              L,
+              E,
             )
             .sendLogs("formatChangeUsernameTemplateText-lookupKey-not-valid"),
           ""
         );
-      var k = E({
+      var I = k({
         newUsername: n,
         savedName: g != null ? g : "",
         oldUsername: a != null ? a : "",
         phoneNumber: h,
       });
-      return k;
+      return I;
+    }
+    function R(e) {
+      var t = o(
+        "WAWebFrontendContactGetters",
+      ).getFormattedSavedNameOrPushnameWithType(e);
+      return t != null &&
+        t.type ===
+          o("WAWebWamEnumOppositeVisibleIdentificationType")
+            .OPPOSITE_VISIBLE_IDENTIFICATION_TYPE.SAVED_CONTACT_NAME
+        ? t.displayName
+        : o("WAWebFrontendContactGetters").getShownMemberName(e);
     }
     l.default = S;
   },

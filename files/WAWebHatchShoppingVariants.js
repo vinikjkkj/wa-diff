@@ -132,7 +132,10 @@ __d(
       return e.includes(t) ? t : e.length === 1 ? e[0] : null;
     }
     function _(e) {
-      return ["OUT_OF_STOCK", "NOT_AVAILABLE"].includes(e != null ? e : "");
+      var t;
+      return ["OUT_OF_STOCK", "NOT_AVAILABLE"].includes(
+        (t = e == null ? void 0 : e.toUpperCase()) != null ? t : "",
+      );
     }
     function f(e, t) {
       var n,

@@ -1,13 +1,9 @@
 __d(
   "WAWebContactsAndGroupsRowLogging",
   [
-    "WAWebContactsAndGroupsAllSessions",
-    "WAWebContactsAndGroupsCommunitiesSessions",
-    "WAWebContactsAndGroupsContactsSessions",
-    "WAWebContactsAndGroupsGroupsTableSessions",
     "WAWebContactsAndGroupsLogging",
     "WAWebContactsAndGroupsOutcomeWatch",
-    "WAWebContactsAndGroupsTabSession",
+    "WAWebContactsAndGroupsSearchSession",
   ],
   function (t, n, r, o, a, i, l) {
     function e(e, t) {
@@ -45,35 +41,14 @@ __d(
     function p(e, t) {
       return {
         action: t,
-        isSearch: _().trim() !== "",
+        isSearch:
+          o("WAWebContactsAndGroupsSearchSession")
+            .searchQuerySession.get()
+            .trim() !== "",
         position: e.position,
         surface: e.surface,
         target: e.target,
       };
-    }
-    function _() {
-      return (function (e) {
-        if (e === "all")
-          return o("WAWebContactsAndGroupsAllSessions").allQuerySession.get();
-        if (e === "contacts")
-          return o(
-            "WAWebContactsAndGroupsContactsSessions",
-          ).contactsQuerySession.get();
-        if (e === "groups")
-          return o(
-            "WAWebContactsAndGroupsGroupsTableSessions",
-          ).groupsTableQuerySession.get();
-        if (e === "communities")
-          return o(
-            "WAWebContactsAndGroupsCommunitiesSessions",
-          ).communitiesQuerySession.get();
-        throw Error(
-          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            e,
-        );
-      })(
-        o("WAWebContactsAndGroupsTabSession").contactsAndGroupsTabSession.get(),
-      );
     }
     ((l.getContactRowLog = e),
       (l.getMeRowLog = s),

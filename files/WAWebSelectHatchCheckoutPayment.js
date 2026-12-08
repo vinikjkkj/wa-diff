@@ -22,11 +22,23 @@ __d(
       _,
       f = new Map(),
       g = 0,
-      h = 3e4;
-    async function y(t, n, a) {
+      h = new Set(),
+      y = 3e4;
+    function C(e) {
+      return f.has(e);
+    }
+    function b(e) {
+      return (
+        h.add(e),
+        function () {
+          h.delete(e);
+        }
+      );
+    }
+    async function v(t, n, a) {
       var i;
       if (!r("WAWebHatchApprovalManager").hasCheckoutPaymentOption(t, n))
-        return (R(t, n), p("failed"), "unavailable");
+        return (k(t, n), p("failed"), "unavailable");
       var l = o("WAWebHatchCheckoutWalletGroups").fundingOptionId(
         r("WAWebHatchApprovalManager").getFundedCheckout(t),
       );
@@ -43,7 +55,7 @@ __d(
       ),
         (g += 1));
       var d = g;
-      f.set(t, d);
+      (f.set(t, d), I());
       var m = new Set(
         (i = r("WAWebHatchApprovalManager").getFundedCheckout(t)) == null
           ? void 0
@@ -70,48 +82,48 @@ __d(
         );
       }
       var _ = "failed",
-        y = r("WAWebHatchApprovalManager").getApproval(t),
-        v =
-          y != null
+        h = r("WAWebHatchApprovalManager").getApproval(t),
+        C =
+          h != null
             ? [
                 babelHelpers.extends(
                   {},
                   o("WAWebHatchCheckoutLogging").getHatchApprovalLoggingContext(
-                    y,
+                    h,
                   ),
                 ),
               ]
             : [];
       try {
-        return await k();
+        return await E();
       } finally {
-        var S =
+        var b =
             _ === "applied"
               ? r("WAWebHatchApprovalManager").getApproval(t)
               : null,
-          L =
-            S != null
+          v =
+            b != null
               ? [
                   babelHelpers.extends(
                     {},
                     o(
                       "WAWebHatchCheckoutLogging",
-                    ).getHatchApprovalLoggingContext(S),
+                    ).getHatchApprovalLoggingContext(b),
                   ),
                 ]
               : [],
-          E = L;
-        (E.length === 0 && (E = v.length > 0 ? v : C(t)),
+          L = v;
+        (L.length === 0 && (L = C.length > 0 ? C : S(t)),
           o("WAWebHatchLogging").logHatchHitlWalletCardSelected.apply(
             void 0,
-            [a, _].concat(E),
+            [a, _].concat(L),
           ));
       }
-      async function k() {
+      async function E() {
         var e = await o("WAWebSendHatchMetadataRequest")
             .sendHatchMetadataRequest(
               { method: "hitl.payment.select", approvalId: t, paymentId: n },
-              h,
+              y,
             )
             .catch(function (e) {
               return (
@@ -131,7 +143,7 @@ __d(
             }),
           a = f.get(t) === d;
         if (
-          (a && f.delete(t),
+          (a && (f.delete(t), I()),
           e.outcome !== "response" || e.response.status !== "ok")
         )
           return (
@@ -166,13 +178,13 @@ __d(
               .sendLogs("hatch-payment-select-superseded"),
             "superseded"
           );
-        var i = b(e.response.body, t, n, m);
+        var i = R(e.response.body, t, n, m);
         if (i == null) return "refused";
         var l = r("WAWebHatchApprovalManager").applyCheckoutPaymentOption(t, i);
         return l ? ((_ = "applied"), "applied") : "unavailable";
       }
     }
-    function C(e) {
+    function S(e) {
       var t = r("WAWebHatchApprovalManager").getApproval(e);
       return t != null
         ? [
@@ -183,8 +195,8 @@ __d(
           ]
         : [];
     }
-    function b(e, t, n, a) {
-      var i = v({ approvalId: t, body: e, requestedPaymentId: n });
+    function R(e, t, n, a) {
+      var i = L({ approvalId: t, body: e, requestedPaymentId: n });
       return i.kind === "mismatch"
         ? (o("WALogger")
             .ERROR(
@@ -218,27 +230,27 @@ __d(
             null)
           : i.paymentId;
     }
-    function v(e) {
+    function L(e) {
       var t,
         n = e.approvalId,
         r = e.body,
         a = e.requestedPaymentId,
-        i = S(r, "approval_id");
+        i = E(r, "approval_id");
       if (i != null && i !== n) return { kind: "mismatch", ackApprovalId: i };
       var l =
-        (t = S(
+        (t = E(
           o("WAWebHatchJsonReaders").readField(r, "payment_selection"),
           "payment_id",
         )) != null
           ? t
-          : S(r, "payment_id");
+          : E(r, "payment_id");
       return { kind: "confirmed", paymentId: l != null ? l : a };
     }
-    function S(e, t) {
+    function E(e, t) {
       var n = o("WAWebHatchJsonReaders").readString(e, t);
       return n == null || o("WAWebHatchJsonReaders").isBlankText(n) ? null : n;
     }
-    function R(e, t) {
+    function k(e, t) {
       if (r("WAWebHatchApprovalManager").getApproval(e) == null) {
         o("WALogger").LOG(
           p ||
@@ -263,7 +275,12 @@ __d(
         )
         .sendLogs("hatch-payment-select-unknown-option");
     }
-    l.selectHatchCheckoutPayment = y;
+    function I() {
+      for (var e of Array.from(h)) e();
+    }
+    ((l.isHatchCheckoutPaymentSelectPending = C),
+      (l.subscribeToHatchCheckoutPaymentSelects = b),
+      (l.selectHatchCheckoutPayment = v));
   },
   98,
 );

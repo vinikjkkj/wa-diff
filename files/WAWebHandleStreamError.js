@@ -38,7 +38,10 @@ __d(
               return { type: "replaced" };
             case "device_removed":
             default:
-              return { type: "device_removed" };
+              return {
+                type: "device_removed",
+                isOtherConflict: r !== "device_removed",
+              };
           }
         } else
           return t.hasAttr("code")
@@ -86,7 +89,9 @@ __d(
             o("WAWebCoreActionsODS").isPageLoadComplete() ||
               o("WAWebCoreActionsODS").logPageLoadErrorForcedLogout(),
             await o("WAWebWamDeviceLinkReporter").commitDeviceLinkEvent(516),
-            await o("WAWebCompanionRegUtils").startLogout(),
+            await o("WAWebCompanionRegUtils").startLogout(
+              "start_logout.stream_error_516",
+            ),
             o("WAWebStartBackend").startBackend(),
             Promise.resolve("NO_ACK")
           );
@@ -98,7 +103,13 @@ __d(
             o("WAComms").stopComms(a),
             o("WAWebCoreActionsODS").isPageLoadComplete() ||
               o("WAWebCoreActionsODS").logPageLoadErrorForcedLogout(),
-            await o("WAWebSocketModel").Socket.clearCredentialsAndStoredData(),
+            await o("WAWebSocketModel").Socket.clearCredentialsAndStoredData(
+              void 0,
+              null,
+              n.isOtherConflict
+                ? "conflict.unknown"
+                : "conflict.device_removed",
+            ),
             o("WALogger").LOG(
               u ||
                 (u = babelHelpers.taggedTemplateLiteralLoose([

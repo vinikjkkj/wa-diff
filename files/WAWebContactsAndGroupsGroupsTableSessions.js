@@ -1,1 +1,25 @@
-__d("WAWebContactsAndGroupsGroupsTableSessions",["WAWebContactsAndGroupsSession"],function(t,n,r,o,a,i,l){var e=o("WAWebContactsAndGroupsSession").createContactsAndGroupsSessionValue(""),s=o("WAWebContactsAndGroupsSession").createContactsAndGroupsSessionValue(null),u=o("WAWebContactsAndGroupsSession").createContactsAndGroupsSessionValue("recent");l.groupsTableQuerySession=e,l.groupsTableFilterSession=s,l.groupsTableSortSession=u},98);
+__d(
+  "WAWebContactsAndGroupsGroupsTableSessions",
+  ["WAWebContactsAndGroupsSession", "WAWebContactsAndGroupsSortPrefs"],
+  function (t, n, r, o, a, i, l) {
+    var e = o(
+        "WAWebContactsAndGroupsSession",
+      ).createContactsAndGroupsSessionValue(null),
+      s = o(
+        "WAWebContactsAndGroupsSortPrefs",
+      ).createContactsAndGroupsSortSession(
+        "groups",
+        [
+          "recent",
+          "name",
+          "nameDescending",
+          "members",
+          "membersAscending",
+          "newest",
+        ],
+        "members",
+      );
+    ((l.groupsTableFilterSession = e), (l.groupsTableSortSession = s));
+  },
+  98,
+);

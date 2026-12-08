@@ -151,8 +151,7 @@ __d(
         ? c(l, r, a, t)
         : (await o("WAWebDBProcessEditProtocolMsgs").processEditProtocolMsgs(
             [l],
-            i,
-            t,
+            { messageWriter: t, reparsing: i, useArrivalTime: !i },
           ),
           null);
     }

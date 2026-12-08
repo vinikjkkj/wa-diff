@@ -39,6 +39,7 @@ __d(
     "WAWebWid",
     "getErrorSafe",
     "gkx",
+    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -57,24 +58,25 @@ __d(
       b,
       v,
       S,
-      R = "message_edit",
-      L = new Set([
-        (b = o("WAWebMsgType")).MSG_TYPE.REACTION,
-        b.MSG_TYPE.REACTION_ENC,
-        b.MSG_TYPE.KEEP_IN_CHAT,
+      R,
+      L = "message_edit",
+      E = new Set([
+        (v = o("WAWebMsgType")).MSG_TYPE.REACTION,
+        v.MSG_TYPE.REACTION_ENC,
+        v.MSG_TYPE.KEEP_IN_CHAT,
       ]),
-      E = r("WAWebLazyLoadedRetriable")(async function () {
+      k = r("WAWebLazyLoadedRetriable")(async function () {
         return r("JSResourceForInteraction")(
           "WAWebBrAddPixKeyOfferReceiptLogging",
         )
           .__setRef("WAWebHandleMsgValidate")
           .load();
       }, "BrAddPixKeyOfferReceiptLogging");
-    async function k(t, n) {
+    async function I(t, n) {
       var r,
         a,
         i = (r = n.preMatChat) != null ? r : n.chat;
-      if (!I({ encDestination: t, envelopeDestination: i }))
+      if (!T({ encDestination: t, envelopeDestination: i }))
         return (
           o("WALogger")
             .ERROR(
@@ -127,7 +129,7 @@ __d(
         c
       );
     }
-    function I(e) {
+    function T(e) {
       var t = e.encDestination,
         n = e.envelopeDestination;
       if (t.equals(n)) return !0;
@@ -161,7 +163,7 @@ __d(
       }
       return !1;
     }
-    async function T(e, t) {
+    async function D(e, t) {
       var n,
         r =
           t.type === o("WAWebHandleMsgTypes").MESSAGE_TYPE.PEER_BROADCAST
@@ -189,7 +191,7 @@ __d(
           !1)
         : ((t.bclHashValidated = !0), !0);
     }
-    async function D(e) {
+    async function x(e) {
       var t = e.device == null ? o("WAJids").DEFAULT_DEVICE_ID : e.device;
       if (t === o("WAJids").DEFAULT_DEVICE_ID) return !0;
       var n = await o("WAWebApiDeviceList").getDeviceIds([e]),
@@ -201,7 +203,7 @@ __d(
         })
       );
     }
-    function x(e, t) {
+    function $(e, t) {
       var n = e.buttonsMessage,
         r = e.highlyStructuredMessage,
         a = e.listMessage,
@@ -258,7 +260,7 @@ __d(
           !1)
         : !0;
     }
-    function $(e) {
+    function P(e) {
       var t,
         n = (t = e.ctwaContext) == null ? void 0 : t.alwaysShowAdAttribution;
       if (
@@ -271,7 +273,7 @@ __d(
           o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE,
         );
     }
-    function P(e) {
+    function N(e) {
       for (var t of Object.keys(e)) {
         var n = e[t];
         if (n != null && typeof n == "object" && "contextInfo" in n) {
@@ -281,8 +283,8 @@ __d(
       }
       return null;
     }
-    function N(e, t) {
-      var n = P(e),
+    function M(e, t) {
+      var n = N(e),
         r = n == null ? void 0 : n.externalAdReply;
       if (
         !o("WAWebMobilePlatforms").isSMB() &&
@@ -298,7 +300,7 @@ __d(
           { sendLogs: 0 },
         );
     }
-    function M(e, t) {
+    function w(e, t) {
       var n =
         (e == null ? void 0 : e.context_source) ===
         o("WAWebHandleMsgCommon").CONTEXT_SOURCE;
@@ -336,48 +338,70 @@ __d(
         );
       }
     }
-    function w(e) {
+    function A(e) {
       var t = e.bizInfo,
         n = e.e2eInfo,
         a = e.info,
         i = e.msgMeta,
         l = e.proto,
         s = e.renderableMsgs;
-      if (s.length > 0 && !x(l, t))
+      if (s.length > 0 && !$(l, t))
         throw new (o("WAWebHandleMsgError").BizNodeValidationError)(
           "[messaging] Biz node validation failed due to absence of biz node in SMAX",
         );
       var u = s[0];
-      if (u != null && u.type !== o("WAWebMsgType").MSG_TYPE.QUARANTINED) {
-        var c = F.find(function (e) {
-          return e.isMarkedAs(i) && !e.carries(u);
-        });
-        if (c != null)
-          throw new (o("WAWebHandleMsgError").MessageProtobufMismatchError)(
-            c.errorCode,
-          );
-        if (n != null) {
-          var d,
-            m =
-              (d = o(
+      if (u != null) {
+        if (u.type === o("WAWebMsgType").MSG_TYPE.QUARANTINED) {
+          var c,
+            d = i == null ? void 0 : i.appdata;
+          d != null &&
+            !(
+              d === o("WAWebHandleMsgCommon").APPDATA.group_history &&
+              ((c = o(
                 "WAWebDeviceSentMessageProtoUtils",
               ).unwrapDeviceSentMessage(l)) != null
-                ? d
+                ? c
+                : l
+              ).messageHistoryNotice != null
+            ) &&
+            F(d, u.type);
+          return;
+        }
+        var m = B.find(function (e) {
+          return e.isMarkedAs(i) && !e.carries(u);
+        });
+        if (
+          (m == null ? void 0 : m.errorCode) ===
+          o("WAWebHandleMsgError").MessageProtobufMismatchErrorCode
+            .INVALID_APPDATA_STANZA
+        )
+          F(i == null ? void 0 : i.appdata, u.type);
+        else if (m != null)
+          throw new (o("WAWebHandleMsgError").MessageProtobufMismatchError)(
+            m.errorCode,
+          );
+        if (n != null) {
+          var p,
+            _ =
+              (p = o(
+                "WAWebDeviceSentMessageProtoUtils",
+              ).unwrapDeviceSentMessage(l)) != null
+                ? p
                 : l,
-            p = O.find(function (e) {
-              return B(e, m, n.encMediaType);
+            f = W.find(function (e) {
+              return q(e, _, n.encMediaType);
             });
-          if (p != null)
+          if (f != null)
             throw new (o("WAWebHandleMsgError").MessageProtobufMismatchError)(
-              p.errorCode,
+              f.errorCode,
             );
         }
         if (a.edit !== o("WAWebAck").EDIT_ATTR.NONE)
           if (a.edit === o("WAWebAck").EDIT_ATTR.PIN_IN_CHAT) {
-            var _ =
+            var y =
               u.type === o("WAWebMsgType").MSG_TYPE.UNKNOWN &&
               u.futureproofType === o("WAWebMsgType").MSG_TYPE.PIN_MESSAGE;
-            if (u.type !== o("WAWebMsgType").MSG_TYPE.PIN_MESSAGE && !_)
+            if (u.type !== o("WAWebMsgType").MSG_TYPE.PIN_MESSAGE && !y)
               throw new (o("WAWebHandleMsgError").MessageProtobufMismatchError)(
                 o("WAWebHandleMsgError").MessageProtobufMismatchErrorCode
                   .INVALID_PIN_IN_CHAT_STANZA,
@@ -391,10 +415,10 @@ __d(
                   o("WAWebBotUtils").isMetaAiBot(a.author))
               )
             ) {
-              var f =
+              var C =
                 u.type === o("WAWebMsgType").MSG_TYPE.UNKNOWN &&
-                u.futureproofSubtype === R;
-              if (u.subtype !== R && !f)
+                u.futureproofSubtype === L;
+              if (u.subtype !== L && !C)
                 throw new (o(
                   "WAWebHandleMsgError",
                 ).MessageProtobufMismatchError)(
@@ -410,7 +434,7 @@ __d(
               );
             a.edit === o("WAWebAck").EDIT_ATTR.ADMIN_REVOKE ||
             a.edit === o("WAWebAck").EDIT_ATTR.SENDER_REVOKE
-              ? q(u, a.edit)
+              ? V(u, a.edit)
               : o("WALogger")
                   .WARN(
                     g ||
@@ -423,8 +447,8 @@ __d(
                   .sendLogs("unvalidated-edit-attribute");
           }
         if (r("gkx")("26259")) {
-          var y = o("WAWebE2EProtoUtils").typeAttributeFromProtobuf(l);
-          y !== (i == null ? void 0 : i.type) &&
+          var b = o("WAWebE2EProtoUtils").typeAttributeFromProtobuf(l);
+          b !== (i == null ? void 0 : i.type) &&
             o("WALogger")
               .ERROR(
                 h ||
@@ -435,7 +459,7 @@ __d(
                     "",
                   ])),
                 i == null ? void 0 : i.type,
-                y,
+                b,
                 u.type,
               )
               .tags("messaging")
@@ -443,95 +467,164 @@ __d(
                 sampling: 0.01,
               });
         }
-        (M(i, u), N(l, u), $(u));
+        (w(i, u), M(l, u), P(u));
       }
     }
-    var A = new Set([
-        b.MsgKind.CommentEncrypted,
-        b.MsgKind.CommentDecrypted,
-        b.MsgKind.RevokedAddon,
-        b.MsgKind.ProtocolRevoke,
-        b.MsgKind.NewsletterQuestionResponse,
+    function F(e, t) {
+      if (!r("justknobx")._("9036")) {
+        o("WALogger")
+          .WARN(
+            y ||
+              (y = babelHelpers.taggedTemplateLiteralLoose([
+                "appdata ",
+                " does not match payload ",
+                "",
+              ])),
+            e != null ? e : "",
+            t,
+          )
+          .sendLogs("appdata-mismatch", { sampling: 0.01 });
+        return;
+      }
+      throw new (o("WAWebHandleMsgError").MessageProtobufMismatchError)(
+        o("WAWebHandleMsgError").MessageProtobufMismatchErrorCode
+          .INVALID_APPDATA_STANZA,
+      );
+    }
+    var O = new Set([
+        v.MsgKind.CommentEncrypted,
+        v.MsgKind.CommentDecrypted,
+        v.MsgKind.RevokedAddon,
+        v.MsgKind.ProtocolRevoke,
+        v.MsgKind.NewsletterQuestionResponse,
       ]),
-      F = [
+      B = [
         {
-          isMarkedAs: (v = o("WAWebHandleMsgMetaUtils")).isReactionMsgMeta,
+          isMarkedAs: (S = o("WAWebHandleMsgMetaUtils")).isReactionMsgMeta,
           carries: function (t) {
             return (
               t.type === o("WAWebMsgType").MSG_TYPE.REACTION ||
               t.type === o("WAWebMsgType").MSG_TYPE.REACTION_ENC
             );
           },
-          errorCode: (S = o("WAWebHandleMsgError"))
+          errorCode: (R = o("WAWebHandleMsgError"))
             .MessageProtobufMismatchErrorCode.INVALID_REACTION_STANZA,
         },
         {
-          isMarkedAs: v.isPollVoteMsgMeta,
+          isMarkedAs: S.isPollVoteMsgMeta,
           carries: function (t) {
             return (
-              W(t, o("WAWebMsgType").MSG_TYPE.POLL_UPDATE) ||
+              U(t, o("WAWebMsgType").MSG_TYPE.POLL_UPDATE) ||
               (t.type === o("WAWebMsgType").MSG_TYPE.POLL_UPDATE &&
                 t.subtype === "poll_vote")
             );
           },
           errorCode:
-            S.MessageProtobufMismatchErrorCode.INVALID_POLL_UPDATE_STANZA,
+            R.MessageProtobufMismatchErrorCode.INVALID_POLL_UPDATE_STANZA,
         },
         {
-          isMarkedAs: v.isCommentMsgMeta,
+          isMarkedAs: S.isCommentMsgMeta,
           carries: function (t) {
-            return W(t, o("WAWebMsgType").MSG_TYPE.COMMENT) || A.has(t.kind);
+            return U(t, o("WAWebMsgType").MSG_TYPE.COMMENT) || O.has(t.kind);
           },
-          errorCode: S.MessageProtobufMismatchErrorCode.INVALID_COMMENT_STANZA,
+          errorCode: R.MessageProtobufMismatchErrorCode.INVALID_COMMENT_STANZA,
         },
         {
-          isMarkedAs: v.isEventResponseMsgMeta,
+          isMarkedAs: S.isEventResponseMsgMeta,
           carries: function (t) {
             return (
-              W(t, o("WAWebMsgType").MSG_TYPE.EVENT_RESPONSE) ||
+              U(t, o("WAWebMsgType").MSG_TYPE.EVENT_RESPONSE) ||
               t.type === o("WAWebMsgType").MSG_TYPE.EVENT_RESPONSE
             );
           },
           errorCode:
-            S.MessageProtobufMismatchErrorCode.INVALID_EVENT_RESPONSE_STANZA,
+            R.MessageProtobufMismatchErrorCode.INVALID_EVENT_RESPONSE_STANZA,
         },
         {
-          isMarkedAs: v.isEventEditMsgMeta,
+          isMarkedAs: S.isEventEditMsgMeta,
           carries: function (t) {
             return (
-              W(t, o("WAWebMsgType").MSG_TYPE.EVENT_EDIT_ENCRYPTED) ||
+              U(t, o("WAWebMsgType").MSG_TYPE.EVENT_EDIT_ENCRYPTED) ||
               t.type === o("WAWebMsgType").MSG_TYPE.EVENT_EDIT_ENCRYPTED
             );
           },
           errorCode:
-            S.MessageProtobufMismatchErrorCode.INVALID_EVENT_EDIT_STANZA,
+            R.MessageProtobufMismatchErrorCode.INVALID_EVENT_EDIT_STANZA,
         },
         {
-          isMarkedAs: v.isPollEditMsgMeta,
+          isMarkedAs: S.isPollEditMsgMeta,
           carries: function (t) {
             return (
-              W(t, o("WAWebMsgType").MSG_TYPE.POLL_EDIT_ENCRYPTED) ||
+              U(t, o("WAWebMsgType").MSG_TYPE.POLL_EDIT_ENCRYPTED) ||
               t.type === o("WAWebMsgType").MSG_TYPE.POLL_EDIT_ENCRYPTED
             );
           },
           errorCode:
-            S.MessageProtobufMismatchErrorCode.INVALID_POLL_EDIT_STANZA,
+            R.MessageProtobufMismatchErrorCode.INVALID_POLL_EDIT_STANZA,
         },
         {
-          isMarkedAs: v.isMemberTagMsgMeta,
+          isMarkedAs: S.isMemberTagMsgMeta,
           carries: function (t) {
             return (
-              (W(t, o("WAWebMsgType").MSG_TYPE.PROTOCOL) &&
+              (U(t, o("WAWebMsgType").MSG_TYPE.PROTOCOL) &&
                 t.futureproofSubtype === "member_label") ||
               (t.type === o("WAWebMsgType").MSG_TYPE.PROTOCOL &&
                 t.subtype === "member_label")
             );
           },
           errorCode:
-            S.MessageProtobufMismatchErrorCode.INVALID_MEMBER_TAG_STANZA,
+            R.MessageProtobufMismatchErrorCode.INVALID_MEMBER_TAG_STANZA,
+        },
+        {
+          isMarkedAs: function (t) {
+            return (
+              (t == null ? void 0 : t.appdata) ===
+              o("WAWebHandleMsgCommon").APPDATA.default
+            );
+          },
+          carries: function (t) {
+            return (
+              t.type === o("WAWebMsgType").MSG_TYPE.UNKNOWN ||
+              (t.type === o("WAWebMsgType").MSG_TYPE.PROTOCOL &&
+                (t.subtype ===
+                  o("WAWebCommonMsgSubtypeTypes").MsgSubtype
+                    .EphemeralSyncResponse ||
+                  t.subtype ===
+                    o("WAWebCommonMsgSubtypeTypes").MsgSubtype
+                      .BotMemuOnboarding))
+            );
+          },
+          errorCode: R.MessageProtobufMismatchErrorCode.INVALID_APPDATA_STANZA,
+        },
+        {
+          isMarkedAs: function (t) {
+            return (
+              (t == null ? void 0 : t.appdata) ===
+              o("WAWebHandleMsgCommon").APPDATA.group_history
+            );
+          },
+          carries: function (t) {
+            return (
+              t.type === o("WAWebMsgType").MSG_TYPE.UNKNOWN ||
+              t.type === o("WAWebMsgType").MSG_TYPE.MESSAGE_HISTORY_NOTICE
+            );
+          },
+          errorCode: R.MessageProtobufMismatchErrorCode.INVALID_APPDATA_STANZA,
+        },
+        {
+          isMarkedAs: function (t) {
+            return (
+              (t == null ? void 0 : t.appdata) ===
+              o("WAWebHandleMsgCommon").APPDATA.group_root_key_share
+            );
+          },
+          carries: function (t) {
+            return t.type === o("WAWebMsgType").MSG_TYPE.UNKNOWN;
+          },
+          errorCode: R.MessageProtobufMismatchErrorCode.INVALID_APPDATA_STANZA,
         },
       ],
-      O = [
+      W = [
         {
           encMediaType: o("WAWebBackendJobs.flow").EncMediaType.InstantImage,
           carries: function (t) {
@@ -549,7 +642,7 @@ __d(
             );
           },
           errorCode:
-            S.MessageProtobufMismatchErrorCode.INVALID_INSTANT_IMAGE_STANZA,
+            R.MessageProtobufMismatchErrorCode.INVALID_INSTANT_IMAGE_STANZA,
         },
         {
           encMediaType: o("WAWebBackendJobs.flow").EncMediaType.InstantVideo,
@@ -563,22 +656,22 @@ __d(
             );
           },
           errorCode:
-            S.MessageProtobufMismatchErrorCode.INVALID_INSTANT_VIDEO_STANZA,
+            R.MessageProtobufMismatchErrorCode.INVALID_INSTANT_VIDEO_STANZA,
         },
       ];
-    function B(e, t, n) {
+    function q(e, t, n) {
       var r = n === e.encMediaType,
         o = e.carries(t);
       return (!r && !o) || !e.isReceiverEnabled()
         ? !1
         : r !== o || !e.isAllowedBody(t);
     }
-    function W(e, t) {
+    function U(e, t) {
       return (
         e.type === o("WAWebMsgType").MSG_TYPE.UNKNOWN && e.futureproofType === t
       );
     }
-    function q(e, t) {
+    function V(e, t) {
       var n =
         t === o("WAWebAck").EDIT_ATTR.ADMIN_REVOKE
           ? "admin_revoke"
@@ -587,14 +680,14 @@ __d(
         !(
           e.kind === o("WAWebMsgType").MsgKind.ProtocolRevoke && e.subtype === n
         ) &&
-        !(t === o("WAWebAck").EDIT_ATTR.SENDER_REVOKE && U(e))
+        !(t === o("WAWebAck").EDIT_ATTR.SENDER_REVOKE && H(e))
       )
         throw (
           r("gkx")("26259") &&
             o("WALogger")
               .ERROR(
-                y ||
-                  (y = babelHelpers.taggedTemplateLiteralLoose([
+                C ||
+                  (C = babelHelpers.taggedTemplateLiteralLoose([
                     "RenderableMessagesValidation: msg.type: ",
                     "",
                   ])),
@@ -611,16 +704,16 @@ __d(
           )
         );
     }
-    function U(e) {
+    function H(e) {
       return (
-        L.has(e.type) ||
+        E.has(e.type) ||
         (e.kind === o("WAWebMsgType").MsgKind.Protocol &&
           e.subtype ===
             o("WAWebCommonMsgSubtypeTypes").MsgSubtype
               .ScheduledMessageUnschedule)
       );
     }
-    function V(e) {
+    function G(e) {
       var t = e.info,
         n = e.isFirstReceipt,
         a = e.isQuarantined,
@@ -633,7 +726,7 @@ __d(
         }) ||
         !o("WAWebBrAddPixKeyOfferReceipt").isAddPixKeyOfferForThisAccount(i)
         ? Promise.resolve()
-        : E()
+        : k()
             .then(function (e) {
               return e.logAddPixKeyOfferReceived({
                 msg: l[0],
@@ -643,8 +736,8 @@ __d(
             .catch(function (e) {
               o("WALogger")
                 .WARN(
-                  C ||
-                    (C = babelHelpers.taggedTemplateLiteralLoose([
+                  b ||
+                    (b = babelHelpers.taggedTemplateLiteralLoose([
                       "[add-pix-key] receipt row not logged",
                     ])),
                 )
@@ -652,7 +745,7 @@ __d(
                 .sendLogs("br-add-pix-key-offer-receipt-failed");
             });
     }
-    function H(e) {
+    function z(e) {
       var t = e.info,
         n = e.proto,
         r = e.renderableMsgs;
@@ -671,7 +764,7 @@ __d(
           { sendLogs: 0 },
         );
     }
-    async function G(e) {
+    async function j(e) {
       var t,
         n,
         r,
@@ -698,13 +791,13 @@ __d(
           if (_ != null) {
             var h = (t = d.protocolMessageKey) == null ? void 0 : t.toString(),
               y = {
-                msgKey: z(d),
+                msgKey: K(d),
                 stanzaId: d.id.id,
                 reportingTag: _,
                 receivedTs: o("WATimeUtils").unixTimeMs(),
                 msgTs: (n = (r = p.stanzaTs) != null ? r : d.t) != null ? n : 0,
               };
-            if (j(d)) {
+            if (Q(d)) {
               if (c) return;
               (l != null
                 ? l
@@ -773,7 +866,7 @@ __d(
         }
       }
     }
-    function z(e) {
+    function K(e) {
       var t, n;
       return e.kind === o("WAWebMsgType").MsgKind.PollAddOptionDecrypted
         ? e.id.toString()
@@ -782,20 +875,21 @@ __d(
           ? t
           : e.id.toString();
     }
-    function j(e) {
+    function Q(e) {
       return (
         e.kind === o("WAWebMsgType").MsgKind.Unknown ||
         e.kind === o("WAWebMsgType").MsgKind.AssociatedUnknown
       );
     }
-    ((l.validateMsgDestination = k),
-      (l.validateBclHash = T),
-      (l.isFromKnownDevice = D),
-      (l.validateBizNode = x),
-      (l.renderableMessagesValidation = w),
-      (l.logAddPixKeyOfferReceipt = V),
-      (l.validateAddPixKeyOfferSender = H),
-      (l.validateAndProcessReportingTokenInfo = G));
+    ((l.validateMsgDestination = I),
+      (l.validateBclHash = D),
+      (l.isFromKnownDevice = x),
+      (l.validateBizNode = $),
+      (l.renderableMessagesValidation = A),
+      (l.rejectAppdataMismatch = F),
+      (l.logAddPixKeyOfferReceipt = G),
+      (l.validateAddPixKeyOfferSender = z),
+      (l.validateAndProcessReportingTokenInfo = j));
   },
   98,
 );

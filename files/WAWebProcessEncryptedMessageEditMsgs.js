@@ -1,2 +1,204 @@
-__d("WAWebProcessEncryptedMessageEditMsgs",["WALogger","WAWebAddonEncryption","WAWebAddonEncryptionError","WAWebAddonInfraError","WAWebDBProcessEditProtocolMsgs","WAWebHandleMsgValidate","WAWebLidMigrationUtils","WAWebMessageEditDecryptedMsgDataConversion","WAWebMessageEditValidationError","WAWebMsgGetters","WAWebMsgType","WAWebProtobufsE2E.pb","WAWebVerifyProtobufMsgObjectKeys","WAWebWamEnumE2eFailureReason","WAWebWid","WAWebWidFactory","compactMap","decodeProtobuf"],function(t,n,r,o,a,i,l){var e,s;async function u(t,n){var a=new Map;if(t.forEach(function(e){if(e.kind!==o("WAWebMsgType").MsgKind.MessageEditEncrypted)throw new(o("WAWebAddonInfraError")).AddonInfraError(o("WAWebAddonInfraError").AddonInfraErrorCode.UnexpectedMsgType);var t=n.getForAddon(e);a.set(e,t)}),a.size===0)return[];var i=await Promise.allSettled(Array.from(a.entries()).map(function(e){var t=e[0],n=e[1];return c(t,n)}));return r("compactMap")(i,function(t){switch(t.status){case"fulfilled":return t.value;case"rejected":{var n=t.reason;if(n instanceof o("WAWebMessageEditValidationError").MessageEditValidationError||n instanceof o("WAWebAddonEncryptionError").DualEncryptionValidationError){o("WALogger").ERROR(e||(e=babelHelpers.taggedTemplateLiteralLoose(["Processing encrypted message edit failed: ",""])),n.code).sendLogs(n.code);return}o("WALogger").ERROR(s||(s=babelHelpers.taggedTemplateLiteralLoose(["Processing encrypted message edit failed: ",`
-`,""],["Processing encrypted message edit failed: ","\\n",""])),n.message,n.stack).sendLogs("message_edit_unknown_error")}}})}async function c(e,t){var n,a,i,l=e.encIv,s=e.encPayload,u=o("WAWebAddonEncryptionError").getValidatedMessageSecret(o("WAWebMsgType").MsgKind.MessageEditEncrypted,t),c=o("WAWebMsgGetters").getOriginalSender(t),d=o("WAWebMsgGetters").getSender(e),m=o("WAWebMsgGetters").getSender(t);if(d==null)throw new(o("WAWebMessageEditValidationError")).MessageEditValidationError(o("WAWebMessageEditValidationError").MessageEditValidationErrorCode.MISSING_MESSAGE_SENDER,o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE);if(c==null||m==null)throw new(o("WAWebMessageEditValidationError")).MessageEditValidationError(o("WAWebMessageEditValidationError").MessageEditValidationErrorCode.MISSING_PARENT_MESSAGE_SENDER,o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE);var p=o("WAWebLidMigrationUtils").toCommonAddressingMode(d,m).filter(Boolean);if(p.length===2&&!r("WAWebWid").equals.apply(r("WAWebWid"),p))throw new(o("WAWebMessageEditValidationError")).MessageEditValidationError(o("WAWebMessageEditValidationError").MessageEditValidationErrorCode.PARENT_SENDER_MISMATCH,o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE);if(l==null)throw new(o("WAWebMessageEditValidationError")).MessageEditValidationError(o("WAWebMessageEditValidationError").MessageEditValidationErrorCode.MISSING_ENC_IV,o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE);if(s==null)throw new(o("WAWebMessageEditValidationError")).MessageEditValidationError(o("WAWebMessageEditValidationError").MessageEditValidationErrorCode.MISSING_ENC_PAYLOAD,o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE);var _={type:o("WAWebMsgType").MsgKind.MessageEditEncrypted,encryptedAddOn:s},f=o("WAWebWidFactory").asUserWidOrThrow(d),g=await o("WAWebAddonEncryption").decryptAddOn(_,{messageSecret:u,iv:l,stanzaId:t.id.id,originalMessageSender:c,addOnSender:f}),h=o("decodeProtobuf").decodeProtobuf(o("WAWebProtobufsE2E.pb").MessageSpec,g),y=o("WAWebMessageEditDecryptedMsgDataConversion").protobufToMessageEditDecryptedMsgData((n=o("WAWebVerifyProtobufMsgObjectKeys").getUnwrappedProtobufMessage(h))!=null?n:h,e,u),C=(a=(i=h.messageContextInfo)==null?void 0:i.messageSecret)!=null?a:e.messageSecret,b=babelHelpers.extends({},y,{plainProtobufBytes:new Uint8Array(g)});return C!=null&&(b.messageSecret=new Uint8Array(C)),await o("WAWebHandleMsgValidate").validateAndProcessReportingTokenInfo({renderableMsgs:[b],forceDualEncryptedValidation:!0}),o("WAWebDBProcessEditProtocolMsgs").generateMessageEdit(t,y)}l.processEncryptedMessageEditMsgs=u},98);
+__d(
+  "WAWebProcessEncryptedMessageEditMsgs",
+  [
+    "WALogger",
+    "WAWebAddonEncryption",
+    "WAWebAddonEncryptionError",
+    "WAWebAddonInfraError",
+    "WAWebDBProcessEditProtocolMsgs",
+    "WAWebHandleMsgValidate",
+    "WAWebLidMigrationUtils",
+    "WAWebMessageEditDecryptedMsgDataConversion",
+    "WAWebMessageEditValidationError",
+    "WAWebMsgGetters",
+    "WAWebMsgType",
+    "WAWebProtobufsE2E.pb",
+    "WAWebVerifyProtobufMsgObjectKeys",
+    "WAWebWamEnumE2eFailureReason",
+    "WAWebWid",
+    "WAWebWidFactory",
+    "compactMap",
+    "decodeProtobuf",
+  ],
+  function (t, n, r, o, a, i, l) {
+    var e, s;
+    async function u(t, n, a) {
+      var i = a === void 0 ? {} : a,
+        l = i.useArrivalTime,
+        u = l === void 0 ? !1 : l,
+        d = new Map();
+      if (
+        (t.forEach(function (e) {
+          if (e.kind !== o("WAWebMsgType").MsgKind.MessageEditEncrypted)
+            throw new (o("WAWebAddonInfraError").AddonInfraError)(
+              o("WAWebAddonInfraError").AddonInfraErrorCode.UnexpectedMsgType,
+            );
+          var t = n.getForAddon(e);
+          d.set(e, t);
+        }),
+        d.size === 0)
+      )
+        return [];
+      var m = await Promise.allSettled(
+        Array.from(d.entries()).map(function (e) {
+          var t = e[0],
+            n = e[1];
+          return c(t, n, {
+            clientReceivedTsMillis: o(
+              "WAWebDBProcessEditProtocolMsgs",
+            ).getEditArrivalTime({ editMsg: t, useArrivalTime: u }),
+          });
+        }),
+      );
+      return r("compactMap")(m, function (t) {
+        switch (t.status) {
+          case "fulfilled":
+            return t.value;
+          case "rejected": {
+            var n = t.reason;
+            if (
+              n instanceof
+                o("WAWebMessageEditValidationError")
+                  .MessageEditValidationError ||
+              n instanceof
+                o("WAWebAddonEncryptionError").DualEncryptionValidationError
+            ) {
+              o("WALogger")
+                .ERROR(
+                  e ||
+                    (e = babelHelpers.taggedTemplateLiteralLoose([
+                      "Processing encrypted message edit failed: ",
+                      "",
+                    ])),
+                  n.code,
+                )
+                .sendLogs(n.code);
+              return;
+            }
+            o("WALogger")
+              .ERROR(
+                s ||
+                  (s = babelHelpers.taggedTemplateLiteralLoose(
+                    [
+                      "Processing encrypted message edit failed: ",
+                      `
+`,
+                      "",
+                    ],
+                    ["Processing encrypted message edit failed: ", "\\n", ""],
+                  )),
+                n.message,
+                n.stack,
+              )
+              .sendLogs("message_edit_unknown_error");
+          }
+        }
+      });
+    }
+    async function c(e, t, n) {
+      var a,
+        i,
+        l,
+        s = n.clientReceivedTsMillis,
+        u = e.encIv,
+        c = e.encPayload,
+        d = o("WAWebAddonEncryptionError").getValidatedMessageSecret(
+          o("WAWebMsgType").MsgKind.MessageEditEncrypted,
+          t,
+        ),
+        m = o("WAWebMsgGetters").getOriginalSender(t),
+        p = o("WAWebMsgGetters").getSender(e),
+        _ = o("WAWebMsgGetters").getSender(t);
+      if (p == null)
+        throw new (o(
+          "WAWebMessageEditValidationError",
+        ).MessageEditValidationError)(
+          o("WAWebMessageEditValidationError").MessageEditValidationErrorCode
+            .MISSING_MESSAGE_SENDER,
+          o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE,
+        );
+      if (m == null || _ == null)
+        throw new (o(
+          "WAWebMessageEditValidationError",
+        ).MessageEditValidationError)(
+          o("WAWebMessageEditValidationError").MessageEditValidationErrorCode
+            .MISSING_PARENT_MESSAGE_SENDER,
+          o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE,
+        );
+      var f = o("WAWebLidMigrationUtils")
+        .toCommonAddressingMode(p, _)
+        .filter(Boolean);
+      if (f.length === 2 && !r("WAWebWid").equals.apply(r("WAWebWid"), f))
+        throw new (o(
+          "WAWebMessageEditValidationError",
+        ).MessageEditValidationError)(
+          o("WAWebMessageEditValidationError").MessageEditValidationErrorCode
+            .PARENT_SENDER_MISMATCH,
+          o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE,
+        );
+      if (u == null)
+        throw new (o(
+          "WAWebMessageEditValidationError",
+        ).MessageEditValidationError)(
+          o("WAWebMessageEditValidationError").MessageEditValidationErrorCode
+            .MISSING_ENC_IV,
+          o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE,
+        );
+      if (c == null)
+        throw new (o(
+          "WAWebMessageEditValidationError",
+        ).MessageEditValidationError)(
+          o("WAWebMessageEditValidationError").MessageEditValidationErrorCode
+            .MISSING_ENC_PAYLOAD,
+          o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE,
+        );
+      var g = {
+          type: o("WAWebMsgType").MsgKind.MessageEditEncrypted,
+          encryptedAddOn: c,
+        },
+        h = o("WAWebWidFactory").asUserWidOrThrow(p),
+        y = await o("WAWebAddonEncryption").decryptAddOn(g, {
+          messageSecret: d,
+          iv: u,
+          stanzaId: t.id.id,
+          originalMessageSender: m,
+          addOnSender: h,
+        }),
+        C = o("decodeProtobuf").decodeProtobuf(
+          o("WAWebProtobufsE2E.pb").MessageSpec,
+          y,
+        ),
+        b = o(
+          "WAWebMessageEditDecryptedMsgDataConversion",
+        ).protobufToMessageEditDecryptedMsgData(
+          (a = o(
+            "WAWebVerifyProtobufMsgObjectKeys",
+          ).getUnwrappedProtobufMessage(C)) != null
+            ? a
+            : C,
+          e,
+          d,
+        ),
+        v =
+          (i = (l = C.messageContextInfo) == null ? void 0 : l.messageSecret) !=
+          null
+            ? i
+            : e.messageSecret,
+        S = babelHelpers.extends({}, b, {
+          plainProtobufBytes: new Uint8Array(y),
+        });
+      return (
+        v != null && (S.messageSecret = new Uint8Array(v)),
+        await o("WAWebHandleMsgValidate").validateAndProcessReportingTokenInfo({
+          renderableMsgs: [S],
+          forceDualEncryptedValidation: !0,
+        }),
+        o("WAWebDBProcessEditProtocolMsgs").generateMessageEdit(t, b, {
+          clientReceivedTsMillis: s,
+        })
+      );
+    }
+    l.processEncryptedMessageEditMsgs = u;
+  },
+  98,
+);

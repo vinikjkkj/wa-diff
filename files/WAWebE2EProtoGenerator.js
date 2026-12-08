@@ -115,10 +115,10 @@ __d(
                     }
                   : {};
     }
-    function g(e, t) {
-      var n,
-        r = v(e);
-      return b(r, t, (n = e.utm) != null ? n : void 0);
+    function g(e, t, n) {
+      var r,
+        o = v(e);
+      return b(o, t, (r = e.utm) != null ? r : void 0, n);
     }
     function h(e) {
       return b(e);
@@ -218,30 +218,30 @@ __d(
           }
         : { ephemeralDuration: t, afterReadDuration: n };
     }
-    function b(e, t, n) {
-      var a,
-        i,
+    function b(e, t, n, a) {
+      var i,
         l,
-        s = {};
-      if ((y(e, s), e.mentionedJidList && e.mentionedJidList.length > 0)) {
-        var u = e.mentionedJidList;
-        s.mentionedJid = u.map(o("WAWebE2EProtoUtils").encodeJid);
+        s,
+        u = {};
+      if ((y(e, u), e.mentionedJidList && e.mentionedJidList.length > 0)) {
+        var c = e.mentionedJidList;
+        u.mentionedJid = c.map(o("WAWebE2EProtoUtils").encodeJid);
       }
       if (
         (e.groupMentions &&
           e.groupMentions.length > 0 &&
-          (s.groupMentions = e.groupMentions.map(function (e) {
+          (u.groupMentions = e.groupMentions.map(function (e) {
             return {
               groupSubject: e.groupSubject,
               groupJid: o("WAWebE2EProtoUtils").encodeJid(e.groupJid),
             };
           })),
-        e.conversionTuple && Object.assign(s, e.conversionTuple),
-        e.isForwarded && (s.isForwarded = e.isForwarded),
-        e.isQuestion && (s.isQuestion = e.isQuestion),
-        e.isSpoiler === !0 && (s.isSpoiler = !0),
+        e.conversionTuple && Object.assign(u, e.conversionTuple),
+        e.isForwarded && (u.isForwarded = e.isForwarded),
+        e.isQuestion && (u.isQuestion = e.isQuestion),
+        e.isSpoiler === !0 && (u.isSpoiler = !0),
         e.questionReplyQuotedMessage &&
-          (s.questionReplyQuotedMessage = {
+          (u.questionReplyQuotedMessage = {
             serverQuestionId: e.questionReplyQuotedMessage.questionServerId,
             quotedQuestion: S(
               e.questionReplyQuotedMessage.quotedQuestion,
@@ -265,58 +265,58 @@ __d(
               "quoted",
             ),
           }),
-        e.forwardingScore && (s.forwardingScore = e.forwardingScore),
+        e.forwardingScore && (u.forwardingScore = e.forwardingScore),
         e.isForwarded === !0 &&
           e.forwardReachScore != null &&
           o("WAWebForwardReachGating").isForwardReachScoreSendEnabled() &&
-          (s.forwardReachScore = e.forwardReachScore),
-        e.nonJidMentions != null && (s.nonJidMentions = e.nonJidMentions),
-        e.groupId && (s.groupId = e.groupId),
-        e.groupIndex && (s.groupIndex = e.groupIndex),
-        e.groupSize && (s.groupSize = e.groupSize),
+          (u.forwardReachScore = e.forwardReachScore),
+        e.nonJidMentions != null && (u.nonJidMentions = e.nonJidMentions),
+        e.groupId && (u.groupId = e.groupId),
+        e.groupIndex && (u.groupIndex = e.groupIndex),
+        e.groupSize && (u.groupSize = e.groupSize),
         e.forwardedNewsletterMessageInfo)
       ) {
-        var c = e.forwardedNewsletterMessageInfo,
-          d = c.newsletterId,
-          m = c.newsletterName,
-          p = c.serverMessageId;
-        s.forwardedNewsletterMessageInfo = {
-          newsletterJid: o("WAWebE2EProtoUtils").encodeJid(d),
-          newsletterName: m,
-          serverMessageId: p,
+        var d = e.forwardedNewsletterMessageInfo,
+          m = d.newsletterId,
+          p = d.newsletterName,
+          _ = d.serverMessageId;
+        u.forwardedNewsletterMessageInfo = {
+          newsletterJid: o("WAWebE2EProtoUtils").encodeJid(m),
+          newsletterName: p,
+          serverMessageId: _,
         };
       }
       if (e.forwardedAiBotMessageInfo) {
-        var _ = e.forwardedAiBotMessageInfo,
-          f = _.botId,
-          g = _.botName,
-          h = _.creatorName;
-        s.forwardedAiBotMessageInfo = {
+        var f = e.forwardedAiBotMessageInfo,
+          g = f.botId,
+          h = f.botName,
+          b = f.creatorName;
+        u.forwardedAiBotMessageInfo = {
           botJid: o("WAWebE2EProtoUtils").encodeJid(
             o(
               "WAWebSimpleSignalPNToFBIDMigration",
-            ).maybeReplaceDeprecatedBotPnWithFbid(f),
+            ).maybeReplaceDeprecatedBotPnWithFbid(g),
           ),
-          botName: g,
-          creatorName: h,
+          botName: h,
+          creatorName: b,
         };
       }
-      var b = C(e),
-        v = b.afterReadDuration,
-        R = b.ephemeralDuration;
+      var v = C(e),
+        R = v.afterReadDuration,
+        L = v.ephemeralDuration;
       if (
-        (R != null && R > 0 && (s.expiration = R),
+        (L != null && L > 0 && (u.expiration = L),
         e.ephemeralSettingTimestamp &&
-          (s.ephemeralSettingTimestamp = e.ephemeralSettingTimestamp),
-        v != null &&
+          (u.ephemeralSettingTimestamp = e.ephemeralSettingTimestamp),
+        R != null &&
           o("WAWebAfterReadUtils").isAfterReadEnabled() &&
-          ((s.afterReadDuration = v),
-          (s.expiration = o(
+          ((u.afterReadDuration = R),
+          (u.expiration = o(
             "WAWebAfterReadUtils",
           ).getAfterReadFallbackDuration())),
         (e.disappearingModeInitiator ||
           (e.disappearingModeTrigger != null && e.to.isGroup())) &&
-          (s.disappearingMode = o(
+          (u.disappearingMode = o(
             "WAWebE2EProtoUtils",
           ).disappearingModeInitiatorToProto(
             e.disappearingModeInitiator,
@@ -324,7 +324,7 @@ __d(
             e.disappearingModeInitiatedByMe,
           )),
         e.ctwaContext &&
-          (s.externalAdReply = {
+          (u.externalAdReply = {
             sourceUrl: e.ctwaContext.sourceUrl,
             sourceId: e.ctwaContext.sourceId,
             sourceType: e.ctwaContext.sourceType,
@@ -338,23 +338,23 @@ __d(
             mediaUrl: e.ctwaContext.mediaUrl,
           }),
         n &&
-          (s.utm = {
+          (u.utm = {
             utmCampaign: n.campaign != null ? n.campaign : void 0,
             utmSource: n.source != null ? n.source : void 0,
           }),
         e.cannotBeRanked || e.canBeReshared)
       ) {
-        var L = {};
-        (e.cannotBeRanked && (L.cannotBeRanked = e.cannotBeRanked),
-          e.canBeReshared && (L.canBeReshared = e.canBeReshared),
-          (s.featureEligibilities = L));
+        var E = {};
+        (e.cannotBeRanked && (E.cannotBeRanked = e.cannotBeRanked),
+          e.canBeReshared && (E.canBeReshared = e.canBeReshared),
+          (u.featureEligibilities = E));
       }
       if (
-        (e.limitSharing && (s.limitSharingV2 = e.limitSharing),
+        (e.limitSharing && (u.limitSharingV2 = e.limitSharing),
         Array.isArray(e.statusAttributions) && e.statusAttributions.length > 0)
       ) {
-        s.statusAttributions = e.statusAttributions;
-        var E = e.statusAttributions.some(function (e) {
+        u.statusAttributions = e.statusAttributions;
+        var k = e.statusAttributions.some(function (e) {
           var t;
           return (
             e.type ===
@@ -365,30 +365,30 @@ __d(
                 .StatusAttribution$StatusReshare$Source.CHANNEL_RESHARE
           );
         });
-        E &&
-          (s.statusAttributionType = o(
+        k &&
+          (u.statusAttributionType = o(
             "WAWebProtobufsE2E.pb",
           ).ContextInfo$StatusAttributionType.RESHARED_FROM_POST);
       }
       if (
         (e.statusAudienceMetadata != null &&
-          ((a = e.id) == null ? void 0 : a.fromMe) === !0 &&
-          ((i = e.to) == null ? void 0 : i.isStatus()) === !0 &&
-          (s.statusAudienceMetadata = e.statusAudienceMetadata),
+          ((i = e.id) == null ? void 0 : i.fromMe) === !0 &&
+          ((l = e.to) == null ? void 0 : l.isStatus()) === !0 &&
+          (u.statusAudienceMetadata = e.statusAudienceMetadata),
         e.aiProvenance != null &&
-          ((l = e.id) == null ? void 0 : l.remote) != null &&
+          ((s = e.id) == null ? void 0 : s.remote) != null &&
           r("WAWebWid").isNewsletter(e.id.remote) &&
           o("WAWebNewsletterGatingUtils").isChannelSGISenderEnabled())
       ) {
-        var k = o("WAWebMsgAIProvenance").aiProvenanceToProto(e.aiProvenance);
-        k != null && (s.aiProvenance = k);
+        var I = o("WAWebMsgAIProvenance").aiProvenanceToProto(e.aiProvenance);
+        I != null && (u.aiProvenance = I);
       }
-      var I = o("WAWebPairedMediaTypeProtoUtils").pairedMediaTypeToProto(
+      var T = o("WAWebPairedMediaTypeProtoUtils").pairedMediaTypeToProto(
         e.pairedMediaType,
       );
       return (
-        I != null && (s.pairedMediaType = I),
-        S(e, t, r("isEmptyObject")(s) ? void 0 : s)
+        T != null && (u.pairedMediaType = T),
+        S(e, t, r("isEmptyObject")(u) ? void 0 : u, void 0, a)
       );
     }
     function v(e) {

@@ -13,8 +13,8 @@ __d(
       };
     }
     function s(e) {
-      return e.flatMap(function (e) {
-        return e.reverseSort != null ? [e.sort, e.reverseSort] : [e.sort];
+      return e.map(function (e) {
+        return e.sort;
       });
     }
     function u(e, t) {

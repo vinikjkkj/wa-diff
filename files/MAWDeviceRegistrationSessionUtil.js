@@ -66,7 +66,7 @@ __d(
             var C = { device_id: t, fb_dtsg: y };
             r("SprinkleConfig").param_name &&
               (C[r("SprinkleConfig").param_name] =
-                r("DTSGUtils").getNumericValue(y));
+                o("DTSGUtils").getNumericValue(y));
             var b = o("WAWorkerGlobalScope").workerGlobalScope.fetch,
               v;
             try {

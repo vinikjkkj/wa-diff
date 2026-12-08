@@ -1,6 +1,7 @@
 __d(
   "WAWebInteractiveHeader",
   [
+    "WALogger",
     "WAWebBizBroadcastProRemoteMediaHeaderLoadable",
     "WAWebBizProduct",
     "WAWebBookingConfirmationHeader.react",
@@ -45,8 +46,10 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e,
       s,
-      u = s || (s = o("react")),
-      c = {
+      u,
+      c = u || (u = o("react")),
+      d = u.useEffect,
+      m = {
         headerSpacing: {
           marginTop: "x1198e8h",
           marginInlineEnd: "x1lxpwgx",
@@ -75,50 +78,83 @@ __d(
           marginInlineStart: "x1lziwak",
           $$css: !0,
         },
-      };
-    function d(t) {
-      var n,
-        a,
-        i = t.displayType,
-        l = t.headerRef,
-        s = t.isMsgVisible,
-        d = t.minTextHeight,
-        f = t.msgKey,
-        g = t.quotedMsg,
-        h = r("useWAWebUIM")(),
-        y = o("useWAWebMsgValues").useMsgValues(
-          f,
+      },
+      p = new Set();
+    function _(t) {
+      var n = o("useWAWebMsgValues").useMsgValues(t.msgKey, [
+          o("WAWebMsgGetters").getIsNewsletterMsg,
+        ]),
+        r = n[0],
+        a =
+          o("WAWebFrontendMsgGetters").getMaybeChatByMsgKey(t.msgKey, r) !=
+          null,
+        i = t.msgKey.toString();
+      return (
+        d(
+          function () {
+            a ||
+              p.has(i) ||
+              (p.add(i),
+              o("WALogger")
+                .WARN(
+                  e ||
+                    (e = babelHelpers.taggedTemplateLiteralLoose([
+                      "InteractiveHeader: no chat for the message key",
+                    ])),
+                )
+                .sendLogs("interactive-header-missing-chat", {
+                  skipFBLoggerReporting: !0,
+                }));
+          },
+          [a, i],
+        ),
+        a ? c.jsx(f, babelHelpers.extends({}, t)) : null
+      );
+    }
+    _.displayName = _.name + " [from " + i.id + "]";
+    function f(e) {
+      var t,
+        n,
+        a = e.displayType,
+        i = e.headerRef,
+        l = e.isMsgVisible,
+        u = e.minTextHeight,
+        d = e.msgKey,
+        p = e.quotedMsg,
+        _ = r("useWAWebUIM")(),
+        f = o("useWAWebMsgValues").useMsgValues(
+          d,
           o("WAWebMsgCasts").castToInteractiveMsg,
           [
-            (a = o("WAWebMsgGetters")).getType,
-            a.getNativeFlowName,
-            a.getInteractiveType,
-            a.getInteractivePayload,
-            a.getNativeFlowButtons,
-            a.getInteractiveHeader,
-            a.getIsFromTemplate,
-            a.getLocal,
-            a.getPmCampaignId,
-            a.getIsNewsletterMsg,
+            (n = o("WAWebMsgGetters")).getType,
+            n.getNativeFlowName,
+            n.getInteractiveType,
+            n.getInteractivePayload,
+            n.getNativeFlowButtons,
+            n.getInteractiveHeader,
+            n.getIsFromTemplate,
+            n.getLocal,
+            n.getPmCampaignId,
+            n.getIsNewsletterMsg,
             o("WAWebFrontendMsgGetters").getMediaData,
           ],
         ),
-        C = y[0],
-        b = y[1],
-        v = y[2],
-        S = y[3],
-        R = y[4],
-        L = y[5],
-        E = y[6],
-        k = y[7],
-        I = y[8],
-        T = y[9],
-        D = y[10],
-        x = o("WAWebFrontendMsgGetters").getChatByMsgKey(f, T),
+        C = f[0],
+        b = f[1],
+        v = f[2],
+        S = f[3],
+        R = f[4],
+        L = f[5],
+        E = f[6],
+        k = f[7],
+        I = f[8],
+        T = f[9],
+        D = f[10],
+        x = o("WAWebFrontendMsgGetters").getChatByMsgKey(d, T),
         $ = r("useWAWebIsBizBroadcastProChat")(x.id),
         P = r("useWAWebConversationPanelCanCompose")(x),
         N = P[0],
-        M = r("useWAWebIsMsgTrusted")(f),
+        M = r("useWAWebIsMsgTrusted")(d),
         w = o("WAWebOrderDetails").getOrderInfoFor({
           interactivePayload: S,
           interactiveType: v,
@@ -132,10 +168,10 @@ __d(
           o("WAWebOrderStatus").isSimplifiedOrder(w),
         ),
         F =
-          (n = o("useWAWebMediaDataValues").useOptionalMediaDataValues(D, [
+          (t = o("useWAWebMediaDataValues").useOptionalMediaDataValues(D, [
             o("WAWebMediaDataGetters").getFilehash,
           ])) != null
-            ? n
+            ? t
             : [null],
         O = F[0],
         B = r("useWAWebIsBlobInMemoryCache")(O);
@@ -158,17 +194,17 @@ __d(
       }) == null &&
         L != null &&
         L.mediaType &&
-        (V = _({
+        (V = y({
           campaignId: I,
-          displayType: i,
+          displayType: a,
           hasLocalMediaBlob: B,
-          headerRef: l,
+          headerRef: i,
           isBizBroadcastProChat: $,
           isLocal: k,
-          isMsgVisible: s,
+          isMsgVisible: l,
           mediaData: D,
           mediaType: L.mediaType,
-          msgKey: f,
+          msgKey: d,
           trusted: M,
         })),
         b === r("WAWebInteractiveMessagesNativeFlowName").ORDER_DETAILS ||
@@ -176,45 +212,45 @@ __d(
         b === r("WAWebInteractiveMessagesNativeFlowName").ORDER_STATUS ||
         b === r("WAWebInteractiveMessagesNativeFlowName").PAYMENT_STATUS ||
         b === r("WAWebInteractiveMessagesNativeFlowName").PAYMENT_METHOD
-          ? ((q = u.jsx(r("WAWebInteractiveNativeFlowOrderHeader"), {
-              msgKey: f,
-              quotedMsg: g,
-              displayType: i,
+          ? ((q = c.jsx(r("WAWebInteractiveNativeFlowOrderHeader"), {
+              msgKey: d,
+              quotedMsg: p,
+              displayType: a,
             })),
             (H =
               b === r("WAWebInteractiveMessagesNativeFlowName").ORDER_DETAILS &&
               o("WAWebOrderStatus").isPaymentRequest(x, w)),
-            (U = m({
+            (U = g({
               info: w,
               interactivePayload: S,
               interactiveType: v,
-              msgKey: f,
+              msgKey: d,
               nativeFlowName: b,
               type: C,
             })))
-          : p({
+          : h({
                 interactivePayload: S,
                 interactiveType: v,
                 nativeFlowButtons: R,
                 nativeFlowName: b,
                 type: C,
               })
-            ? (q = u.jsx(r("WAWebPaymentReminderHeader.react"), { msgKey: f }))
+            ? (q = c.jsx(r("WAWebPaymentReminderHeader.react"), { msgKey: d }))
             : b ===
                 r("WAWebInteractiveMessagesNativeFlowName").BOOKING_CONFIRMATION
-              ? (q = u.jsx(r("WAWebBookingConfirmationHeader.react"), {
-                  msgKey: f,
+              ? (q = c.jsx(r("WAWebBookingConfirmationHeader.react"), {
+                  msgKey: d,
                 }))
               : b === r("WAWebInteractiveMessagesNativeFlowName").INAPP_SIGNUP
-                ? (q = u.jsx(r("WAWebInAppSignupConfirmationHeader.react"), {
-                    msgKey: f,
+                ? (q = c.jsx(r("WAWebInAppSignupConfirmationHeader.react"), {
+                    msgKey: d,
                   }))
                 : b ===
                       r("WAWebInteractiveMessagesNativeFlowName").API_SIGNUP &&
                     W != null
-                  ? ((q = u.jsx(r("WAWebInAppSignupPromptHeader.react"), {
+                  ? ((q = c.jsx(r("WAWebInAppSignupPromptHeader.react"), {
                       info: W,
-                      msgKey: f,
+                      msgKey: d,
                     })),
                     (z = !0))
                   : b ===
@@ -223,18 +259,18 @@ __d(
                     ? o(
                         "WAWebBrPaymentRequest",
                       ).shouldShowPaymentRequestPayWithHeader(E) &&
-                      ((q = u.jsx(r("WAWebPaymentRequestHeader.react"), {
-                        msgKey: f,
+                      ((q = c.jsx(r("WAWebPaymentRequestHeader.react"), {
+                        msgKey: d,
                       })),
                       (G = !0))
                     : L &&
                       (L.title != null || L.subtitle != null) &&
                       (q = V
-                        ? u.jsx(r("WAWebInteractiveTitleHeader"), { msgKey: f })
-                        : u.jsx("div", {
+                        ? c.jsx(r("WAWebInteractiveTitleHeader"), { msgKey: d })
+                        : c.jsx("div", {
                             className: "x1k70j0n",
-                            children: u.jsx(r("WAWebInteractiveTitleHeader"), {
-                              msgKey: f,
+                            children: c.jsx(r("WAWebInteractiveTitleHeader"), {
+                              msgKey: d,
                             }),
                           })));
       var j = L == null ? void 0 : L.mediaType;
@@ -256,16 +292,16 @@ __d(
           canCompose: N,
           interactivePayload: S,
           interactiveType: v,
-          msgKey: f,
+          msgKey: d,
           nativeFlowName: b,
           orderInfo: w,
           type: C,
-          uimContext: h,
+          uimContext: _,
         });
         if (K) {
           var Q = A == null,
             X = Q && o("WAWebOrderStatus").isSimplifiedOrder(w);
-          q = u.jsx("div", {
+          q = c.jsx("div", {
             role: "button",
             onClick: X ? null : K.onClick,
             children: q,
@@ -276,17 +312,17 @@ __d(
       var Y;
       return (
         H
-          ? (Y = c.paymentRequestHeaderSpacing)
+          ? (Y = m.paymentRequestHeaderSpacing)
           : G
-            ? (Y = c.paymentRequestCtaHeaderSpacing)
+            ? (Y = m.paymentRequestCtaHeaderSpacing)
             : z
-              ? (Y = c.signupPromptHeaderSpacing)
-              : (Y = c.headerSpacing),
-        u.jsxs(
+              ? (Y = m.signupPromptHeaderSpacing)
+              : (Y = m.headerSpacing),
+        c.jsxs(
           "div",
-          babelHelpers.extends({}, (e || (e = r("stylex"))).props(Y), {
+          babelHelpers.extends({}, (s || (s = r("stylex"))).props(Y), {
             children: [
-              q && V ? u.jsx("div", { className: "xzueoph", children: V }) : V,
+              q && V ? c.jsx("div", { className: "xzueoph", children: V }) : V,
               q,
               U,
             ],
@@ -294,8 +330,8 @@ __d(
         )
       );
     }
-    d.displayName = d.name + " [from " + i.id + "]";
-    function m(e) {
+    f.displayName = f.name + " [from " + i.id + "]";
+    function g(e) {
       var t = e.info,
         n = e.interactivePayload,
         a = e.interactiveType,
@@ -312,12 +348,12 @@ __d(
           type: s,
         })
         ? null
-        : u.jsx(r("WAWebPaymentRequestBubbleNote.react"), {
+        : c.jsx(r("WAWebPaymentRequestBubbleNote.react"), {
             note: o("WAWebBrazilPaymentState").getPaymentNote(n),
           });
     }
-    m.displayName = m.name + " [from " + i.id + "]";
-    function p(e) {
+    g.displayName = g.name + " [from " + i.id + "]";
+    function h(e) {
       var t = e.interactivePayload,
         n = e.interactiveType,
         a = e.nativeFlowButtons,
@@ -336,14 +372,14 @@ __d(
         ? !1
         : o("WAWebPaymentReminder").isPaymentReminderEnabled();
     }
-    function _(e) {
+    function y(e) {
       var t = e.campaignId,
         n = e.displayType,
         a = e.hasLocalMediaBlob,
         i = e.headerRef,
         l = e.isBizBroadcastProChat,
         s = e.isLocal,
-        c = e.isMsgVisible,
+        u = e.isMsgVisible,
         d = e.mediaData,
         m = e.mediaType,
         p = e.msgKey,
@@ -358,10 +394,10 @@ __d(
           m ===
             o("WAWebInteractiveMessageHeaderMediaType")
               .InteractiveMessageHeaderMediaType.VIDEO)
-        ? u.jsx("div", {
+        ? c.jsx("div", {
             "data-testid": "bb_pro_remote_media_frame",
             className: "x1bu39yj xnjobev x19iali1 x6ikm8r x10wlt62 xh8yej3",
-            children: u.jsx(
+            children: c.jsx(
               o("WAWebBizBroadcastProRemoteMediaHeaderLoadable")
                 .WAWebBizBroadcastProRemoteMediaHeaderLoadable,
               { campaignId: t, mediaType: m, msgKey: p },
@@ -370,22 +406,22 @@ __d(
         : m ===
             o("WAWebInteractiveMessageHeaderMediaType")
               .InteractiveMessageHeaderMediaType.IMAGE
-          ? u.jsx(r("WAWebInteractiveImageHeader"), {
+          ? c.jsx(r("WAWebInteractiveImageHeader"), {
               msgKey: p,
               displayType: n != null ? n : void 0,
-              isMsgVisible: c,
+              isMsgVisible: u,
               pictureRef: i != null ? i : r("WAWebNoop"),
             })
           : m ===
               o("WAWebInteractiveMessageHeaderMediaType")
                 .InteractiveMessageHeaderMediaType.DOCUMENT
-            ? u.jsx(r("WAWebMediaDocumentPreview"), { msgKey: p })
+            ? c.jsx(r("WAWebMediaDocumentPreview"), { msgKey: p })
             : m ===
                 o("WAWebInteractiveMessageHeaderMediaType")
                   .InteractiveMessageHeaderMediaType.VIDEO
               ? d == null
                 ? null
-                : u.jsx(r("WAWebVideoPreview.react"), {
+                : c.jsx(r("WAWebVideoPreview.react"), {
                     msgKey: p,
                     mediaData: d,
                     displayType: n != null ? n : void 0,
@@ -393,7 +429,7 @@ __d(
               : m ===
                   o("WAWebInteractiveMessageHeaderMediaType")
                     .InteractiveMessageHeaderMediaType.PRODUCT
-                ? u.jsx(r("WAWebBizProduct"), {
+                ? c.jsx(r("WAWebBizProduct"), {
                     displayAuthor: !1,
                     msgKey: p,
                     displayType: n != null ? n : void 0,
@@ -407,7 +443,7 @@ __d(
                     );
                   })();
     }
-    ((_.displayName = _.name + " [from " + i.id + "]"), (l.default = d));
+    ((y.displayName = y.name + " [from " + i.id + "]"), (l.default = _));
   },
   98,
 );

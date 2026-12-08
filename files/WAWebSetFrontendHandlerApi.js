@@ -8,6 +8,7 @@ __d(
     "WAWebBizAiBridgeApi",
     "WAWebBizAiSettingsFetchOnLaunch",
     "WAWebBlocklistBridgeApi",
+    "WAWebBotInteractionQPLObservers",
     "WAWebBrazilPaymentStateBridgeApi",
     "WAWebBroadcastBridgeApi",
     "WAWebBusinessProfileBridgeApi",
@@ -96,6 +97,7 @@ __d(
         "WAWebCampaignNotificationListener",
       ).businessBroadcastCampaignNotificationRegistration(),
         o("WAWebSavedPromotionsAutoSaveWatcher").startSavedPromotionsAutoSave(),
+        o("WAWebBotInteractionQPLObservers").startBotInteractionQplObservers(),
         e.setHandlers(
           "event",
           babelHelpers.extends(

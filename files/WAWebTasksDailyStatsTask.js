@@ -28,6 +28,7 @@ __d(
     "WAWebCurrentUser",
     "WAWebDBOutContactDatabaseApi",
     "WAWebDailyAggregatedStatsCollection",
+    "WAWebDailyStorageEstimate",
     "WAWebDailyWamEvent",
     "WAWebEphemeralityResolver",
     "WAWebEstimateFtsStorageApi",
@@ -1120,28 +1121,26 @@ __d(
         s = l[0],
         u = l[1],
         c = l[2],
-        d = l[3],
-        m = 0,
-        p = 0,
-        _ = 0;
-      if (s.success) {
-        var f = s.value,
-          g = f.quota,
-          h = f.usage;
-        ((m = g - h), (p = g), (_ = h));
-      }
-      return {
-        addressbookWhatsappSize: Y(u.length, 10),
-        totalCountInNetworkUniquePhoneNumber: r("countWhere")(u, function (e) {
-          return e.isUsernameContact !== !0;
+        d = l[3];
+      return babelHelpers.extends(
+        {
+          addressbookWhatsappSize: Y(u.length, 10),
+          totalCountInNetworkUniquePhoneNumber: r("countWhere")(
+            u,
+            function (e) {
+              return e.isUsernameContact !== !0;
+            },
+          ),
+        },
+        o("WAWebDailyStorageEstimate").getDailyStorageEstimate(s, function (e) {
+          return Y(e, 100);
         }),
-        storageAvailSize: Y(m, 100),
-        storageTotalSize: Y(p, 100),
-        storageUsed: Y(_, 100),
-        mediaFolderFileCount: c,
-        webcContactsTableSize: Y(d, 10),
-        webcFilteredContactsSize: i,
-      };
+        {
+          mediaFolderFileCount: c,
+          webcContactsTableSize: Y(d, 10),
+          webcFilteredContactsSize: i,
+        },
+      );
     }
     function z() {
       return o("WAWebEstimateFtsStorageApi").getEstimatedFTSDbSize();

@@ -8,6 +8,7 @@ __d(
     "WAWebHandleHatchApproval",
     "WAWebHandleHatchChannelNotification",
     "WAWebHatchBodyEncoding",
+    "WAWebHatchBrowserTaskPresentationLoader",
     "WAWebHatchChannelNotificationDecoder",
     "WAWebHatchMetadataExchangeManager",
     "WAWebHatchPayloadDecoder",
@@ -117,32 +118,83 @@ __d(
       var a = o("WAWebHatchPayloadDecoder").decodeHatchPayload(e, r);
       if (
         !(
-          !o("WAWebHatchPayloadDecoder").bypassesLastWriteWins(e.opKey) && !f(e)
+          !o("WAWebHatchPayloadDecoder").bypassesLastWriteWins(e.opKey) && !g(e)
         )
       ) {
-        if ((g(t, e, a), e.operation === "REMOVE")) {
+        if ((h(t, e, a), e.operation === "REMOVE")) {
           a.kind === "approval_record" &&
             o("WAWebHandleHatchApproval").handleRemovedHatchApprovalRecord(
               a.event,
             );
           return;
         }
-        a.kind === "agent_status"
-          ? o("WAWebHandleHatchAgentStatus").handleHatchAgentStatus(a.status)
-          : a.kind === "identity"
-            ? o("WAWebAIHatchIdentityStore").applyHatchIdentity(a.identity)
-            : a.kind === "approval_record"
-              ? o("WAWebHandleHatchApproval").handleHatchApprovalRecord(
-                  a.event,
-                  n,
-                )
-              : a.kind === "channel_notification" &&
-                o(
-                  "WAWebHandleHatchChannelNotification",
-                ).handleHatchChannelNotification(a.notification);
+        f(a, n);
       }
     }
-    function f(e) {
+    function f(e, t) {
+      e: {
+        var n = e;
+        if (
+          ((typeof n == "object" && n !== null) || typeof n == "function") &&
+          n.kind === "agent_status" &&
+          "status" in n
+        ) {
+          var r = n.status;
+          o("WAWebHandleHatchAgentStatus").handleHatchAgentStatus(r);
+          break e;
+        }
+        if (
+          ((typeof n == "object" && n !== null) || typeof n == "function") &&
+          n.kind === "identity" &&
+          "identity" in n
+        ) {
+          var a = n.identity;
+          o("WAWebAIHatchIdentityStore").applyHatchIdentity(a);
+          break e;
+        }
+        if (
+          ((typeof n == "object" && n !== null) || typeof n == "function") &&
+          n.kind === "approval_record" &&
+          "event" in n
+        ) {
+          var i = n.event;
+          o("WAWebHandleHatchApproval").handleHatchApprovalRecord(i, t);
+          break e;
+        }
+        if (
+          ((typeof n == "object" && n !== null) || typeof n == "function") &&
+          n.kind === "channel_notification" &&
+          "notification" in n
+        ) {
+          var l = n.notification;
+          o(
+            "WAWebHandleHatchChannelNotification",
+          ).handleHatchChannelNotification(l);
+          break e;
+        }
+        if (
+          ((typeof n == "object" && n !== null) || typeof n == "function") &&
+          n.kind === "browser_task" &&
+          "payload" in n
+        ) {
+          var s = n.payload;
+          o(
+            "WAWebHatchBrowserTaskPresentationLoader",
+          ).applyHatchBrowserTaskPresentationPayloadLater(s);
+          break e;
+        }
+        if (
+          ((typeof n == "object" && n !== null) || typeof n == "function") &&
+          n.kind === "unknown"
+        )
+          return;
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            n,
+        );
+      }
+    }
+    function g(e) {
       var t = e.index,
         n = e.seq,
         r = e.timestamp;
@@ -154,7 +206,7 @@ __d(
           (r === o.timestamp && n != null && o.seq != null && n > o.seq);
       return (a && d.set(t, { timestamp: r, seq: n }), a);
     }
-    function g(e, t, n) {
+    function h(e, t, n) {
       var r;
       if (o("WAWebCurrentUser").isEmployee()) {
         var a =
@@ -181,15 +233,27 @@ __d(
         );
       }
     }
-    function h(e) {
-      return e.kind === "channel_notification"
-        ? {
+    function y(e) {
+      return (function (t) {
+        if (
+          ((typeof t == "object" && t !== null) || typeof t == "function") &&
+          t.kind === "channel_notification" &&
+          "notification" in t
+        ) {
+          var n = t.notification;
+          return {
             kind: e.kind,
             notification: o(
               "WAWebHatchChannelNotificationDecoder",
-            ).summarizeHatchChannelNotification(e.notification),
-          }
-        : e;
+            ).summarizeHatchChannelNotification(n),
+          };
+        }
+        return ((typeof t == "object" && t !== null) ||
+          typeof t == "function") &&
+          t.kind === "browser_task"
+          ? { kind: e.kind }
+          : e;
+      })(e);
     }
     l.handleHatchMetadataSync = m;
   },

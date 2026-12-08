@@ -8,6 +8,7 @@ __d(
     "WAWebIndexedDBPurge",
     "WAWebLocalStorage",
     "WAWebLocalStorageUtils",
+    "WAWebLocalWipeRecord",
     "WAWebLogoutReason",
     "WAWebReloadAfterLogout",
     "WAWebReloadCrashAnnotations",
@@ -51,8 +52,11 @@ __d(
     }
     async function p() {
       var t = _(),
-        n = o("WAWebLocalStorageUtils").isUserLoggedOut();
-      if (t || n)
+        n = o("WAWebLocalStorageUtils").isLogoutDirtyBitSet()
+          ? "prev_logout_wipe.dirty_bit"
+          : "prev_logout_wipe.orphaned_login",
+        a = o("WAWebLocalStorageUtils").isUserLoggedOut();
+      if (t || a)
         try {
           (await o("WAWebIndexedDBPurge").deleteAllIdb(),
             await o("WAWebWAWCInit").initWAWC());
@@ -68,17 +72,20 @@ __d(
             )
             .tags("app-wrapper");
         }
+      var i = null;
       if (
         (t &&
-          (r("WAWebLocalStorage") == null || r("WAWebLocalStorage").clear()),
+          (r("WAWebLocalStorage") == null || r("WAWebLocalStorage").clear(),
+          (i = o("WAWebLocalWipeRecord").startLocalWipeRecord(n))),
         await g(t),
         t)
       ) {
-        var a,
-          i = new URLSearchParams(
-            (a = window.location.search) != null ? a : "",
-          );
-        (i.set("post_logout", "1"),
+        var l;
+        await (i == null ? void 0 : i());
+        var u = new URLSearchParams(
+          (l = window.location.search) != null ? l : "",
+        );
+        (u.set("post_logout", "1"),
           o("WALogger").LOG(
             s ||
               (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -89,7 +96,7 @@ __d(
             "handlePreviousLogoutFailures",
           ),
           (window.location.href =
-            window.location.pathname + "?" + i.toString()));
+            window.location.pathname + "?" + u.toString()));
       }
       m();
     }

@@ -221,32 +221,32 @@ __d(
         museConversationId: n,
       };
     }
-    function F(e, t, n, r, o, a, i, l, s, m, p) {
-      var _ = d(!1),
-        f = P(m, l, i, s),
-        g = r || f === "loading" ? "none" : w(m, t, n, p),
-        h = c(function () {
-          _.current || ((_.current = !0), E(a, g, f));
+    function F(e, t, n, r, o, a, i, l, s, m) {
+      var p = d(!1),
+        _ = P(s, i, a, l),
+        f = _ === "loading" ? "none" : w(s, t, n, m),
+        g = c(function () {
+          p.current || ((p.current = !0), E(o, f, _));
         });
       u(
         function () {
-          l || h();
+          i || g();
         },
-        [l],
+        [i],
       );
-      var y = c(function () {
+      var h = c(function () {
         var t, n;
-        _.current || ((_.current = !0), E(a, "none", "loading"));
-        var r =
-          (t = (n = o.current) != null ? n : e == null ? void 0 : e.current) !=
+        p.current || ((p.current = !0), E(o, "none", "loading"));
+        var a =
+          (t = (n = r.current) != null ? n : e == null ? void 0 : e.current) !=
           null
             ? t
             : "other";
-        (e != null && (e.current = null), D(a, r));
+        (e != null && (e.current = null), D(o, a));
       });
       u(function () {
         return function () {
-          return y();
+          return h();
         };
       }, []);
     }

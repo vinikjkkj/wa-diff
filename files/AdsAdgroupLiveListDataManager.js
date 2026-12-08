@@ -14,6 +14,7 @@ __d(
     "gkx",
     "observeRuntimeType",
     "promiseDone",
+    "qex",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -84,20 +85,22 @@ __d(
               a = e.requestSpec;
             return a.declareOnly().get(o);
           }),
-          (a.$AdsAdgroupLiveListDataManagerClass$p_2 = function (n, r, a) {
-            var t = e.concat([a]);
-            a === "campaign_id" && (t = t.concat(["adset_id"]));
-            var l = a.substring(0, a.length - 3),
-              u = o("AdsGraphAPI")
-                .get(i.id + ".loadFor(" + l + ")")
+          (a.$AdsAdgroupLiveListDataManagerClass$p_2 = function (n, a, l) {
+            var t = e.concat([l]);
+            l === "campaign_id" && (t = t.concat(["adset_id"]));
+            var u = l.substring(0, l.length - 3),
+              c = o("AdsGraphAPI")
+                .get(i.id + ".loadFor(" + u + ")")
                 .adaccount(n)
                 .edge("ads")
                 .batched(),
-              c = babelHelpers.extends(
-                { date_format: "U", fields: t, limit: s, summary: !0 },
-                r,
+              d = r("qex")._("5803") === !0,
+              m = babelHelpers.extends(
+                { date_format: "U", fields: t, limit: s },
+                d ? {} : { summary: !0 },
+                a,
               );
-            return { params: c, requestSpec: u };
+            return { params: m, requestSpec: c };
           }),
           (a.__getExtraParams = function () {
             return null;
@@ -147,7 +150,7 @@ __d(
             r("AdsAdgroupListBatchLoadedDataAction").dispatch(
               { responses: t },
               {
-                line: "262",
+                line: "268",
                 module: "AdsAdgroupLiveListDataManager.js",
                 moduleID: i.id,
               },
@@ -161,7 +164,7 @@ __d(
               r("AdsAdgroupListBatchLoadErrorDataAction").dispatch(
                 { responses: t },
                 {
-                  line: "273",
+                  line: "279",
                   module: "AdsAdgroupLiveListDataManager.js",
                   moduleID: i.id,
                 },

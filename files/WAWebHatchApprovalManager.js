@@ -128,12 +128,13 @@ __d(
             var e = this.$1.get(t),
               r = c(e);
             if (e == null || r == null) return !1;
-            var o = r.paymentOptions.find(function (e) {
-              return e.paymentId === n;
-            });
-            if (o == null) return !1;
-            var a = d(e, o);
-            return a == null ? !1 : (this.$1.set(t, a), this.$12(), !0);
+            var o = r.paymentOptions.filter(function (e) {
+                return e.paymentId === n;
+              }),
+              a = _(e, n, o) ? null : o[0];
+            if (a == null) return !1;
+            var i = d(e, a);
+            return i == null ? !1 : (this.$1.set(t, i), this.$12(), !0);
           }),
           (t.settleApproval = function (t, n) {
             var e = !this.$3.has(t);
@@ -185,26 +186,30 @@ __d(
     function d(e, t) {
       var n,
         r = e.browserCheckout,
-        o = e.shopifyCheckout,
-        a = {
+        o = e.reservationCheckout,
+        a = e.shopifyCheckout,
+        i = {
           paymentId: t.paymentId,
           paymentMethodLabel: t.paymentMethodLabel,
           cardBrand: t.cardBrand,
           cardLast4: t.cardLast4,
         },
-        i = (n = e.serverPaymentProvider) != null ? n : m(e),
-        l = babelHelpers.extends({}, e, {
-          serverPaymentProvider: i,
+        l = (n = e.serverPaymentProvider) != null ? n : m(e),
+        s = babelHelpers.extends({}, e, {
+          serverPaymentProvider: l,
           paymentProvider:
-            i != null && i.wallet === p(t.paymentMethod) ? i.provider : void 0,
+            l != null && l.wallet === p(t.paymentMethod) ? l.provider : void 0,
         });
-      return o != null
-        ? babelHelpers.extends({}, l, {
-            shopifyCheckout: babelHelpers.extends({}, o, a),
-          })
+      return a != null
+        ? babelHelpers.extends(
+            {},
+            s,
+            { shopifyCheckout: babelHelpers.extends({}, a, i) },
+            o != null ? { reservationCheckout: f(o, t) } : null,
+          )
         : r != null
-          ? babelHelpers.extends({}, l, {
-              browserCheckout: babelHelpers.extends({}, r, a),
+          ? babelHelpers.extends({}, s, {
+              browserCheckout: babelHelpers.extends({}, r, i),
             })
           : null;
     }
@@ -223,6 +228,30 @@ __d(
     }
     function p(e) {
       return e.trim().toLowerCase();
+    }
+    function _(e, t, n) {
+      var r = e.reservationCheckout;
+      return (
+        r != null &&
+        (n.length > 1 ||
+          r.walletOptions.filter(function (e) {
+            return e.paymentId === t;
+          }).length > 1)
+      );
+    }
+    function f(e, t) {
+      var n,
+        r = e.walletOptions.find(function (e) {
+          return e.paymentId === t.paymentId;
+        });
+      return babelHelpers.extends({}, e, {
+        paymentSelection: {
+          paymentId: t.paymentId,
+          paymentMethod: t.paymentMethod,
+          paymentType:
+            (n = r == null ? void 0 : r.paymentType) != null ? n : null,
+        },
+      });
     }
     l.default = u;
   },

@@ -78,8 +78,9 @@ __d(
         s.INSTAGRAM_PROFILE,
         s.FACEBOOK_PAGE,
         s.INSTAGRAM_PROFILE_AND_FACEBOOK_PAGE,
-      ]);
-    function h(e) {
+      ]),
+      h = !1;
+    function y(e) {
       var t, n;
       return (
         ((t =
@@ -93,30 +94,27 @@ __d(
         (e == null ? void 0 : e.instagram_business_account) != null
       );
     }
-    function y(e, t, n) {
-      var o;
+    function C(e, t, n) {
       return r("justknobx")._("4404") ||
         e == null ||
         !f.has(e) ||
         !g.has(t) ||
-        (n !== void 0 && !h(n))
+        (n !== void 0 && !y(n))
         ? !1
-        : (o = r("qex")._("5402")) != null
-          ? o
-          : !1;
-    }
-    function C() {
-      var e;
-      return (e = r("gkx")("9882")) != null ? e : !1;
+        : h;
     }
     function b() {
       var e;
-      return (e = r("gkx")("14726")) != null ? e : !1;
+      return (e = r("gkx")("9882")) != null ? e : !1;
     }
     function v() {
-      return r("gkx")("10397") === !0;
+      var e;
+      return (e = r("gkx")("14726")) != null ? e : !1;
     }
     function S() {
+      return r("gkx")("10397") === !0;
+    }
+    function R() {
       var e = r("gkx")("11835");
       if (e) return !0;
       var t = r("gkx")("21216") === !0;
@@ -134,10 +132,10 @@ __d(
         t
       );
     }
-    function R() {
+    function L() {
       return r("gkx")("11155") === !0;
     }
-    function L(e, t) {
+    function E(e, t) {
       t === void 0 && (t = {});
       var n = t,
         o = n.shouldLogExposure,
@@ -154,20 +152,20 @@ __d(
       (l.isFBPlacementsEnabledForCTD = m),
       (l.shouldEnableCTDAIGenIcebreakers = p),
       (l.enableCTDNudge = _),
-      (l.hasLinkedInstagramAccount = h),
-      (l.isEligibleForCommentToDM = y),
-      (l.isIGCTAEnabledForPostEngagementExistingPost = C),
-      (l.isCTDSingleDestCTAFixEnabled = b),
+      (l.hasLinkedInstagramAccount = y),
+      (l.isEligibleForCommentToDM = C),
+      (l.isIGCTAEnabledForPostEngagementExistingPost = b),
+      (l.isCTDSingleDestCTAFixEnabled = v),
       (l.shouldShowCTDCustomHeadline = o(
         "ClickToMessageCTDHeadlineGating",
       ).shouldShowCTDCustomHeadline),
       (l.shouldApplyCTDAdPreviewFixes = o(
         "ClickToMessageCTDAdPreviewGating",
       ).shouldApplyCTDAdPreviewFixes),
-      (l.isMTMLIGPostCTADefaultingEnabled = v),
-      (l.isCTADefaultingEnabled = S),
-      (l.isExistingPostCTAGuidanceCardRemovalEnabled = R),
-      (l.enableCTDProductExtensionsIGPlacement = L));
+      (l.isMTMLIGPostCTADefaultingEnabled = S),
+      (l.isCTADefaultingEnabled = R),
+      (l.isExistingPostCTAGuidanceCardRemovalEnabled = L),
+      (l.enableCTDProductExtensionsIGPlacement = E));
   },
   98,
 );

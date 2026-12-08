@@ -25,10 +25,10 @@ __d(
             })
           ) {
             var l = e.shiftKey
-              ? (t = u(i, a)) != null
+              ? (t = c(i, a)) != null
                 ? t
                 : i[i.length - 1]
-              : (n = s(i, a)) != null
+              : (n = u(i, a)) != null
                 ? n
                 : i[0];
             l != null && (e.preventDefault(), e.stopPropagation(), l.focus());
@@ -36,7 +36,33 @@ __d(
         }
       }
     }
-    function s(e, t) {
+    function s(e) {
+      if (
+        !(
+          e.defaultPrevented ||
+          e.key !== o("WAWebKeyboardConstants").KEYBOARD_EVENT_KEY_VALUE.TAB ||
+          e.altKey ||
+          e.ctrlKey ||
+          e.metaKey
+        )
+      ) {
+        var t = o("WAWebKeyboardTabUtils").getTabbableElements(
+            e.currentTarget,
+            o("WAWebKeyboardTabUtils").FocusType.TABBABLE,
+          ),
+          n = t[0],
+          r = t[t.length - 1],
+          a = e.currentTarget.ownerDocument.activeElement;
+        if (!(n == null || r == null || a == null)) {
+          var i = e.shiftKey ? n : r;
+          (i !== a && !i.contains(a)) ||
+            (e.preventDefault(),
+            e.stopPropagation(),
+            (e.shiftKey ? r : n).focus());
+        }
+      }
+    }
+    function u(e, t) {
       return e.find(function (e) {
         return (
           t.contains(e) ||
@@ -44,7 +70,7 @@ __d(
         );
       });
     }
-    function u(e, t) {
+    function c(e, t) {
       for (var n = e.length - 1; n >= 0; n--)
         if (
           t.compareDocumentPosition(e[n]) === Node.DOCUMENT_POSITION_PRECEDING
@@ -52,7 +78,7 @@ __d(
           return e[n];
       return null;
     }
-    l.moveTabFromUnlistedFocus = e;
+    ((l.moveTabFromUnlistedFocus = e), (l.keepTabInside = s));
   },
   98,
 );

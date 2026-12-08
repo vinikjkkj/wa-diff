@@ -30,6 +30,7 @@ __d(
     "WAWebInfraErrorLogger",
     "WAWebInvocationInterface",
     "WAWebKeyboardShortcuts",
+    "WAWebLocalWipeRecord",
     "WAWebLoggerOnError",
     "WAWebLoginBounceGuard",
     "WAWebLoomStuckTraceEviction",
@@ -117,6 +118,7 @@ __d(
     async function g() {
       var e, t, a, i;
       (r("WAWebODS").incr("web.app.bootstrap"),
+        o("WAWebLocalWipeRecord").countRecordedLocalWipe(),
         n("cr:5203") == null || n("cr:5203")(),
         o("WDSShortcutResolver").registerWDSShortcutResolver(
           o("WAWebKeyboardShortcuts").getWDSShortcuts,

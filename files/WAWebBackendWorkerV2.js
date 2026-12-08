@@ -3,6 +3,9 @@ __d(
   [
     "WAComms",
     "WACrossPortalStateBridge",
+    "WACryptoAesCbc",
+    "WACryptoHmac",
+    "WACryptoSha256",
     "WAJids",
     "WALogger",
     "WAResolvable",
@@ -13,6 +16,7 @@ __d(
     "WAWebBackendEventBusWorkerCompatible",
     "WAWebBackendWorkerABPropsCache",
     "WAWebBackendWorkerBridge",
+    "WAWebBackendWorkerDeferredTiers",
     "WAWebBackendWorkerRegistrationState",
     "WAWebBackgroundPauseState",
     "WAWebBizBroadcastProAudienceWorkerBridge",
@@ -25,6 +29,7 @@ __d(
     "WAWebDbEncryptionKey",
     "WAWebDeprecatedSendIqWorker",
     "WAWebDeprecatedSendIqWorkerCompatible",
+    "WAWebDeviceSyncBackendWorker",
     "WAWebFBLoggerWorker",
     "WAWebGetMessageCache",
     "WAWebGlobals",
@@ -77,26 +82,21 @@ __d(
       c,
       d,
       m,
-      p,
-      _ = (p = r("requireDeferred"))("WACryptoAesCbc").__setRef(
+      p = r("requireDeferred")(
+        "WAWebBackendWorkerMediaHostsWorkerDep",
+      ).__setRef("WAWebBackendWorkerV2"),
+      _ = r("requireDeferred")("WAWebHistorySyncBackendWorkerV2").__setRef(
         "WAWebBackendWorkerV2",
       ),
-      f = p("WACryptoHmac").__setRef("WAWebBackendWorkerV2"),
-      g = p("WACryptoSha256").__setRef("WAWebBackendWorkerV2"),
-      h = p("WAWebBackendWorkerMediaHostsWorkerDep").__setRef(
+      f = r("requireDeferred")("WAWebLabyrinthShadowBackendWorker").__setRef(
         "WAWebBackendWorkerV2",
       ),
-      y = p("WAWebDeviceSyncBackendWorker").__setRef("WAWebBackendWorkerV2"),
-      C = p("WAWebHistorySyncBackendWorkerV2").__setRef("WAWebBackendWorkerV2"),
-      b = p("WAWebLabyrinthShadowBackendWorker").__setRef(
-        "WAWebBackendWorkerV2",
-      ),
-      v = new (m = o("WAResolvable")).Resolvable(),
-      S = new m.Resolvable(),
-      R = new m.Resolvable(),
-      L = new m.Resolvable(),
-      E = Promise.all([v.promise, R.promise, L.promise]).then(function () {});
-    function k() {
+      g = new (m = o("WAResolvable")).Resolvable(),
+      h = new m.Resolvable(),
+      y = new m.Resolvable(),
+      C = new m.Resolvable(),
+      b = Promise.all([g.promise, y.promise, C.promise]).then(function () {});
+    function v() {
       try {
         var t = function () {
             return Promise.resolve(void 0);
@@ -121,7 +121,7 @@ __d(
             namespace: "businessBroadcastProAudience",
             handlers: o(
               "WAWebBizBroadcastProAudienceWorkerBridge",
-            ).createProAudienceWorkerHandlers(E),
+            ).createProAudienceWorkerHandlers(b),
           },
           {
             namespace: "historySync",
@@ -130,9 +130,9 @@ __d(
                 var e = t.chunkInfo,
                   n = t.data,
                   r = t.omittedMetadataEnabled,
-                  o = await C.load();
+                  o = await _.load();
                 return o.processHistorySync(e, n, {
-                  isReady: E,
+                  isReady: b,
                   omittedMetadataEnabled: r,
                 });
               },
@@ -142,8 +142,8 @@ __d(
             namespace: "labyrinthShadow",
             handlers: {
               run: async function (t) {
-                var e = await b.load();
-                return e.runLabyrinthShadowInWorker(t, { isReady: E });
+                var e = await f.load();
+                return e.runLabyrinthShadowInWorker(t, { isReady: b });
               },
             },
           },
@@ -152,9 +152,9 @@ __d(
             handlers: {
               decodeSignedKeyIndexBytesBatch: function (t) {
                 var e = t.items;
-                return y.load().then(function (t) {
-                  return t.decodeSignedKeyIndexBytesBatch(e);
-                });
+                return o(
+                  "WAWebDeviceSyncBackendWorker",
+                ).decodeSignedKeyIndexBytesBatch(e);
               },
             },
           },
@@ -165,23 +165,18 @@ __d(
                 var e = t.ciphertext,
                   n = t.encKey,
                   r = t.iv,
-                  a = await _.load(),
-                  i = await a.aesCbcDecrypt(n, r, e);
-                return o("WATransferableResult").withTransferables(i, [i]);
+                  a = await o("WACryptoAesCbc").aesCbcDecrypt(n, r, e);
+                return o("WATransferableResult").withTransferables(a, [a]);
               },
               hmacSha256: function (t) {
                 var e = t.data,
                   n = t.macKey,
                   r = t.truncateLength;
-                return f.load().then(function (t) {
-                  return t.hmacSha256(n, e, r);
-                });
+                return o("WACryptoHmac").hmacSha256(n, e, r);
               },
               sha256Base64: function (t) {
                 var e = t.data;
-                return g.load().then(function (t) {
-                  return t.sha256Base64(e);
-                });
+                return o("WACryptoSha256").sha256Base64(e);
               },
             },
           },
@@ -258,11 +253,11 @@ __d(
           a.setHandlers(
             "comms",
             o("WAWebCommsBackendWorkerHandlers").createCommsWorkerHandlers(a, {
-              commsReady: S.promise,
-              storageReady: L.promise,
+              commsReady: h.promise,
+              storageReady: C.promise,
             }),
           ),
-          o("WAWebBackendWorkerBridge").attachBridgeToPortal(a, I(), [
+          o("WAWebBackendWorkerBridge").attachBridgeToPortal(a, S(), [
             "abPropsExposure",
             "qpl",
             "event",
@@ -312,7 +307,7 @@ __d(
           a.setHandlers("mediaHostsSync", {
             snapshot: async function (t) {
               var e = t.data,
-                n = await h.load();
+                n = await p.load();
               return n.getMediaHostsWorker(a).acceptSnapshot(e);
             },
           }),
@@ -391,6 +386,9 @@ __d(
           i.getBackendEventBusSyncHandler(),
         ),
           o("WAWebBackendEventBusWorkerCompatible").setBackendEventBus(i),
+          o(
+            "WAWebBackendWorkerDeferredTiers",
+          ).loadDeferredTiersOnOfflineDeliveryEnd(i),
           a.setHandlers("workerInit", {
             setup: async function (t) {
               var e = t.dbInit,
@@ -398,7 +396,10 @@ __d(
                 a = t.globals;
               try {
                 var l, u;
-                i.setState(n);
+                (i.setState(n),
+                  o(
+                    "WAWebBackendWorkerDeferredTiers",
+                  ).loadDeferredTiersIfOfflineDeliveryEnded(n));
                 var c =
                   a.deviceJid == null
                     ? null
@@ -440,7 +441,7 @@ __d(
                     "WAWebJobsMigrationGating",
                   ).initJobsMigrationGatesFromWorkerInit(a.jobsMigrationGates),
                   o("WAWebSchemaVersions").setSchemaVersions(e.versionsToSet),
-                  S.resolve(),
+                  h.resolve(),
                   await Promise.all([
                     o("WAWebDbEncryptionKey").DbEncKeyStore.init(e.salt),
                     (async function () {
@@ -461,7 +462,7 @@ __d(
                     })(),
                     o("WAWebOffdStorage").initialize(),
                   ]),
-                  L.resolve());
+                  C.resolve());
               } catch (e) {
                 (o("WALogger")
                   .ERROR(
@@ -472,7 +473,7 @@ __d(
                   )
                   .catching(r("getErrorSafe")(e))
                   .sendLogs("backend-worker-init-fails"),
-                  L.reject(e));
+                  C.reject(e));
               }
             },
             setSuspiciousHostChecksModule: function (t) {
@@ -503,9 +504,9 @@ __d(
                   e.configs,
                   e.urlSearch,
                 ),
-                  v.resolve());
+                  g.resolve());
               } catch (e) {
-                v.reject(e);
+                g.reject(e);
               }
             },
             setDbFinalKey: async function (t) {
@@ -515,9 +516,9 @@ __d(
                   await o(
                     "WAWebDbEncryptionKey",
                   ).DbEncKeyStore.generateFinalDbEncryptionAndFtsKey(e.salt),
-                  R.resolve());
+                  y.resolve());
               } catch (e) {
-                R.reject(e);
+                y.reject(e);
               }
             },
           }),
@@ -580,7 +581,7 @@ __d(
           }));
       }
     }
-    function I() {
+    function S() {
       var e = null,
         t = {
           onmessage: e,
@@ -598,7 +599,7 @@ __d(
         t
       );
     }
-    l.default = k;
+    l.default = v;
   },
   98,
 );

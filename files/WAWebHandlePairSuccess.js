@@ -247,7 +247,9 @@ __d(
           );
           if (I != null) {
             var V;
-            await ((V = b()) == null ? void 0 : V.captureAddPeerPayload(P, I));
+            await ((V = b()) == null
+              ? void 0
+              : V.captureAddPeerPayload(P, I, a * 1e3));
           }
           ((A.deviceSignature = await o(
             "WAWebAdvSignatureApi",

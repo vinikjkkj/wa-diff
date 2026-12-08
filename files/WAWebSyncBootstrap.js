@@ -16,6 +16,7 @@ __d(
     "WAWebBrokerGlobalAppState",
     "WAWebClientFeatureFlags",
     "WAWebCoreActionsODS",
+    "WAWebCriticalSyncTimeoutWam",
     "WAWebDbEncryptionKey",
     "WAWebFetchAndUpdateBlocklistJob",
     "WAWebFetchOwnUsernameOnPairing",
@@ -495,7 +496,16 @@ __d(
               (this.$7 = self.setTimeout(async function () {
                 e.logPushNameMutationTrace("timeout");
                 var t = await e.$21("timeout");
-                if (!t) {
+                if (
+                  (await e.$22({
+                    appState: !t,
+                    history:
+                      o(
+                        "WAWebUserPrefsHistorySync",
+                      ).getInitialHistorySyncComplete() !== !0,
+                  }),
+                  !t)
+                ) {
                   try {
                     var n = await e.getCriticalSyncDebugSummary();
                     (o("WALogger").LOG(
@@ -677,6 +687,26 @@ debugSummary: `,
                     .catching(r("getErrorSafe")(e));
                 }));
           }),
+          (n.$22 = async function (t) {
+            var e = t.appState,
+              n = t.history;
+            (e &&
+              (await o(
+                "WAWebCriticalSyncTimeoutWam",
+              ).commitCriticalSyncTimeoutFailure(
+                o("WAWebWamEnumMdBootstrapSource").MD_BOOTSTRAP_SOURCE
+                  .APP_STATE,
+                "syncd_critical_timeout",
+              )),
+              n &&
+                (await o(
+                  "WAWebCriticalSyncTimeoutWam",
+                ).commitCriticalSyncTimeoutFailure(
+                  o("WAWebWamEnumMdBootstrapSource").MD_BOOTSTRAP_SOURCE
+                    .HISTORY,
+                  "history_critical_timeout",
+                )));
+          }),
           (n.getCriticalSyncDebugSummary = async function () {
             if (await this.isCriticalDataSynced())
               return `-------
@@ -747,7 +777,7 @@ All critical data synced
                 )
                 .tags("history-sync"));
             var n = o("WAWebSyncDeviceAdvDeviceListJob").syncMyDeviceListJob(),
-              a = this.$22();
+              a = this.$23();
             (this.$20(), (this.$3 = ve.InProcess));
             var i = n
                 .then(function () {
@@ -798,7 +828,7 @@ All critical data synced
               });
             await Promise.all([a, i, s]);
           }),
-          (n.$22 = async function () {
+          (n.$23 = async function () {
             try {
               (await o("WAWebAccountSyncJob").updatePrivacySettings(),
                 o(
@@ -828,7 +858,7 @@ All critical data synced
                 ));
             }
           }),
-          (n.$23 = async function () {
+          (n.$24 = async function () {
             if (
               !o("WAWebBackendEventBus").BackendEventBus.isMainStreamReadyMd
             ) {
@@ -916,7 +946,7 @@ All critical data synced
               );
             }
           }),
-          (n.$24 = async function () {
+          (n.$25 = async function () {
             o("WALogger").LOG(
               U ||
                 (U = babelHelpers.taggedTemplateLiteralLoose([
@@ -927,7 +957,7 @@ All critical data synced
               (await o(
                 "WAWebDbEncryptionKey",
               ).DbEncKeyStore.waitForFinalDbMsgEncKey(),
-                await this.$23());
+                await this.$24());
             } catch (t) {
               var e = r("getErrorSafe")(t);
               o("WALogger")
@@ -945,7 +975,7 @@ All critical data synced
                   "[history sync][continueProgressiveHistorySyncProcessingV2] finish main flow",
                 ])),
             ),
-              this.$25());
+              this.$26());
             var t = await o("WAWebUserPrefsHistorySync").getHistorySyncStatus();
             if ((t == null ? void 0 : t.recentCompleted) === !0) {
               var n = !0;
@@ -1123,11 +1153,11 @@ All critical data synced
               o("WAWebBackgroundPauseGating").isVoipPauseHistorySyncEnabled()
             );
           }),
-          (n.$26 = function () {
+          (n.$27 = function () {
             var e = this.$15();
             return (e && (this.$12 = !0), e);
           }),
-          (n.$27 = async function () {
+          (n.$28 = async function () {
             try {
               var e = await o("WAWebSchemaHistorySyncNotification")
                 .getHistorySyncNotificationTable()
@@ -1163,18 +1193,18 @@ All critical data synced
               );
             }
           }),
-          (n.$28 = function () {
+          (n.$29 = function () {
             return this.$6 || this.$1.initialChatHistory === !0;
           }),
-          (n.$29 = function () {
+          (n.$30 = function () {
             var e = this;
-            if (!this.$28() || !this.getIsHistorySyncRunning()) {
+            if (!this.$29() || !this.getIsHistorySyncRunning()) {
               ke(!1);
               return;
             }
-            this.$27()
+            this.$28()
               .then(function (t) {
-                return e.$30(t && e.getIsHistorySyncRunning());
+                return e.$31(t && e.getIsHistorySyncRunning());
               })
               .catch(function (e) {
                 o("WALogger")
@@ -1188,15 +1218,15 @@ All critical data synced
                   .sendLogs("history-sync-on-demand-carve-out-failed");
               });
           }),
-          (n.$25 = function () {
-            this.$15() && this.$29();
+          (n.$26 = function () {
+            this.$15() && this.$30();
           }),
-          (n.$30 = function (t) {
+          (n.$31 = function (t) {
             var e = this.$15(),
-              n = t && this.$28();
+              n = t && this.$29();
             return (ke(e && n), e && !n);
           }),
-          (n.$31 = function () {
+          (n.$32 = function () {
             var e = this;
             if ((this.setupHistorySyncJobQuotaOverride(), !this.$13)) {
               ((this.$13 = !0), (this.$12 = this.$15()));
@@ -1204,7 +1234,7 @@ All critical data synced
                 var t = e.$15(),
                   n = e.$12 && !t;
                 ((e.$12 = t),
-                  t ? e.$29() : ke(!1),
+                  t ? e.$30() : ke(!1),
                   n &&
                     (o("WALogger")
                       .LOG(
@@ -1238,7 +1268,7 @@ All critical data synced
           }),
           (n.continueProgressiveHistorySyncProcessingV2 = async function (t) {
             var e = this;
-            if ((this.$31(), !this.$28()))
+            if ((this.$32(), !this.$29()))
               return (
                 ke(!1),
                 o("WALogger").LOG(
@@ -1259,7 +1289,7 @@ All critical data synced
               ).getHistorySyncStatus();
               if ((n == null ? void 0 : n.recentCompleted) === !0)
                 return (
-                  this.$25(),
+                  this.$26(),
                   o("WALogger").LOG(
                     se ||
                       (se = babelHelpers.taggedTemplateLiteralLoose([
@@ -1269,9 +1299,9 @@ All critical data synced
                   Promise.resolve()
                 );
             }
-            if (this.$26()) {
-              var a = await this.$27();
-              if (this.$30(a))
+            if (this.$27()) {
+              var a = await this.$28();
+              if (this.$31(a))
                 return (
                   o("WALogger")
                     .LOG(
@@ -1297,7 +1327,7 @@ All critical data synced
                         ])),
                       t,
                     ),
-                    e.$24()
+                    e.$25()
                   );
                 },
                 {

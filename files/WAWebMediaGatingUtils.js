@@ -30,7 +30,7 @@ __d(
         return o("WAWebHatchGating").getHatchMediaUploadCountLimit();
       var a = o("WAWebBotUtils").isBusinessAssistantBot(t);
       if (o("WAWebBotUtils").isMetaAiBot(t) || a) {
-        var i = C(n);
+        var i = b(n);
         if (i != null) return i;
         if (a) return o("WAWebBotGating").getMetaAiImageSendLimit();
       }
@@ -68,7 +68,7 @@ __d(
         ? o("WAWebHatchGating").getHatchMediaUploadCountLimit() > 1
         : o("WAWebBotUtils").isMetaAiBot(e) ||
             o("WAWebBotUtils").isBusinessAssistantBot(e)
-          ? b(t)
+          ? v(t)
           : e.isNewsletter()
             ? t === "document"
               ? !0
@@ -100,7 +100,15 @@ __d(
         "wa_web_media_editor_quality_for_all_photos_enabled",
       );
     }
-    function _(e) {
+    function _() {
+      return (
+        r("justknobx")._("8741") &&
+        o("WAWebABProps").getABPropConfigValue(
+          "wa_web_media_editor_keep_edits_on_quality_switch_enabled",
+        )
+      );
+    }
+    function f(e) {
       var t = e.hdMediaEnabled,
         n = e.hdMediaQualityChosen;
       return n
@@ -109,32 +117,32 @@ __d(
             "media_default_hd_upload_quality_enabled",
           );
     }
-    function f(e) {
+    function g(e) {
       return e * 1024 * 1024;
     }
-    function g(e, t, n) {
+    function h(e, t, n) {
       return t ===
         o("WAWebWamEnumMediaPickerOriginType").MEDIA_PICKER_ORIGIN_TYPE
           .STATUS_TAB_CAMERA_PHOTO_LIBRARY
-        ? f(
+        ? g(
             o("WAWebABProps").getABPropConfigValue(
               "default_status_media_limit_mb",
             ),
           )
         : e === "audio"
-          ? f(o("WAWebABProps").getABPropConfigValue("default_audio_limit_mb"))
+          ? g(o("WAWebABProps").getABPropConfigValue("default_audio_limit_mb"))
           : e === "document" || e === "sticker-pack"
             ? n === !0
               ? o("WAWebServerPropConstants").VCARD_MAX_SIZE_KB * 1024
               : o("WAWebServerPropConstants").MAX_FILE_SIZE_BYTES
             : e === "video"
-              ? f(
+              ? g(
                   o("WAWebABProps").getABPropConfigValue(
                     "default_video_limit_mb",
                   ),
                 )
               : e === "image" || e === "sticker"
-                ? f(
+                ? g(
                     o("WAWebABProps").getABPropConfigValue(
                       "default_media_limit_mb",
                     ),
@@ -146,10 +154,10 @@ __d(
                     );
                   })();
     }
-    function h(e) {
+    function y(e) {
       var t,
         n = o("WAWebStateUtils").unproxy(e);
-      return y({
+      return C({
         chatId: e.id,
         isBotChannel: (t = o("WAWebChatGetters")).getIsBotChannel(n),
         isBroadcast: t.getIsBroadcast(n),
@@ -157,7 +165,7 @@ __d(
         isNewsletter: t.getIsNewsletter(n),
       });
     }
-    function y(e) {
+    function C(e) {
       var t = e.chatId,
         n = e.isBotChannel,
         r = e.isBroadcast,
@@ -190,7 +198,7 @@ __d(
           s
         );
       }
-      if (a) return v();
+      if (a) return S();
       if (n) {
         var u = new Set([
           o("WAWebMsgType").MSG_TYPE.DOCUMENT,
@@ -207,7 +215,7 @@ __d(
       }
       return o("WAWebMsgType").ALL_MSG_TYPES_SET;
     }
-    function C(e) {
+    function b(e) {
       return e === "document"
         ? o("WAWebBotGating").getMetaAiFileUploadCountLimit()
         : e === "image"
@@ -216,11 +224,11 @@ __d(
             ? 1
             : null;
     }
-    function b(e) {
-      var t = C(e);
+    function v(e) {
+      var t = b(e);
       return t != null && t > 1;
     }
-    function v() {
+    function S() {
       var e = new Set();
       return (
         o("WAWebBotGating").isMetaAiImageInputEnabled() &&
@@ -232,23 +240,23 @@ __d(
         e
       );
     }
-    function S() {
+    function R() {
       return typeof self.BigInt == "function";
     }
-    function R(e) {
-      var t = e.type.startsWith("video/");
-      return t && S();
-    }
     function L(e) {
+      var t = e.type.startsWith("video/");
+      return t && R();
+    }
+    function E(e) {
       var t = o("WAWebMmsMediaTypes").msgToMediaType({
         type: e.type,
         isGif: e.isGif,
         interactiveHeader: e.interactiveHeader,
         isNewsletter: r("WAWebWid").isNewsletter(e.to),
       });
-      return E(t);
+      return k(t);
     }
-    function E(e) {
+    function k(e) {
       switch (e) {
         case o("WAWebMmsMediaTypes").MEDIA_TYPES.NEWSLETTER_IMAGE:
         case o("WAWebMmsMediaTypes").MEDIA_TYPES.NEWSLETTER_VIDEO:
@@ -257,10 +265,10 @@ __d(
           return !1;
       }
     }
-    function k() {
+    function I() {
       return o("WAWebABProps").getABPropConfigValue("wa_web_show_hd_photo");
     }
-    function I() {
+    function T() {
       return (
         !o("WAWebABProps").getABPropConfigValue(
           "aura_original_quality_media_kill_switch",
@@ -270,31 +278,31 @@ __d(
         )
       );
     }
-    function T() {
+    function D() {
       return o("WAWebABProps").getABPropConfigValue("wa_web_send_hd_photo");
     }
-    function D() {
+    function x() {
       return r("justknobx")._("7000");
     }
-    function x() {
+    function $() {
       return r("justknobx")._("7422");
     }
-    function $() {
+    function P() {
       return o("WAWebABProps").getABPropConfigValue("wa_web_show_hd_video");
     }
-    function P() {
+    function N() {
       return (
         o("WAWebMediaHevcSupport").browserSupportsHEVC() &&
         o("WAWebABProps").getABPropConfigValue("wa_web_show_hevc_video")
       );
     }
-    function N() {
+    function M() {
       return (
         o("WAWebMediaAv1Support").browserSupportsAV1() &&
         o("WAWebABProps").getABPropConfigValue("wa_web_show_av1_video")
       );
     }
-    function M() {
+    function w() {
       return (
         !o("WAWebABProps").getABPropConfigValue(
           "aura_original_quality_media_kill_switch",
@@ -304,23 +312,23 @@ __d(
         )
       );
     }
-    function w() {
+    function A() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "media_quality_auto_download_settings_enabled",
-        ) && $()
+        ) && P()
       );
     }
-    function A() {
+    function F() {
       var e = o("WAWebUserPrefsGeneral").resolveAutoDownloadMediaQuality();
       return e ===
         o("WAWebMediaAutoDownloadQuality.flow").MediaAutoDownloadQuality.AUTO &&
-        !w()
+        !A()
         ? o("WAWebMediaAutoDownloadQuality.flow").MediaAutoDownloadQuality
             .STANDARD
         : e;
     }
-    function F() {
+    function O() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_hq_image_thumbnail_in_chat_scans",
       );
@@ -332,28 +340,29 @@ __d(
       (l.isAlbumStarAsOneMsgEnabled = d),
       (l.isStickyHQPhotoSettingEnabled = m),
       (l.isMediaEditorQualityForAllPhotosEnabled = p),
-      (l.isMediaUploadHdEnabled = _),
-      (l.getUploadLimit = g),
-      (l.getSupportedMediaTypesForChat = h),
-      (l.getSupportedMediaTypesForChatFor = y),
-      (l.getMetaAiMaxNumberSelectableMedia = C),
-      (l.metaAiSupportsMultipleUploads = b),
-      (l.getSupportedMediaTypesForMetaAiChat = v),
-      (l.shouldUseWasmMediaWorkerForFile = R),
-      (l.isThumbnailGenerationForMsgOnServerEnabled = L),
-      (l.isThumbnailGenerationOnServerEnabledForMediaType = E),
-      (l.isHdImageDualUploadConsumptionEnabled = k),
-      (l.isOriginalImageDualUploadConsumptionEnabled = I),
-      (l.isHdImageDualUploadSendEnabled = T),
-      (l.isHdMarkSweepEnabled = D),
-      (l.isSaveRemoteHdVideoLegEnabled = x),
-      (l.isHdVideoDualUploadConsumptionEnabled = $),
-      (l.isHevcVideoDualUploadConsumptionEnabled = P),
-      (l.isAv1VideoDualUploadConsumptionEnabled = N),
-      (l.isOriginalVideoDualUploadConsumptionEnabled = M),
-      (l.isMediaAutoDownloadQualityAutoEnabled = w),
-      (l.resolveEffectiveAutoDownloadMediaQuality = A),
-      (l.getHQImageThumbnailInChatScans = F));
+      (l.isMediaEditorKeepEditsOnQualitySwitchEnabled = _),
+      (l.isMediaUploadHdEnabled = f),
+      (l.getUploadLimit = h),
+      (l.getSupportedMediaTypesForChat = y),
+      (l.getSupportedMediaTypesForChatFor = C),
+      (l.getMetaAiMaxNumberSelectableMedia = b),
+      (l.metaAiSupportsMultipleUploads = v),
+      (l.getSupportedMediaTypesForMetaAiChat = S),
+      (l.shouldUseWasmMediaWorkerForFile = L),
+      (l.isThumbnailGenerationForMsgOnServerEnabled = E),
+      (l.isThumbnailGenerationOnServerEnabledForMediaType = k),
+      (l.isHdImageDualUploadConsumptionEnabled = I),
+      (l.isOriginalImageDualUploadConsumptionEnabled = T),
+      (l.isHdImageDualUploadSendEnabled = D),
+      (l.isHdMarkSweepEnabled = x),
+      (l.isSaveRemoteHdVideoLegEnabled = $),
+      (l.isHdVideoDualUploadConsumptionEnabled = P),
+      (l.isHevcVideoDualUploadConsumptionEnabled = N),
+      (l.isAv1VideoDualUploadConsumptionEnabled = M),
+      (l.isOriginalVideoDualUploadConsumptionEnabled = w),
+      (l.isMediaAutoDownloadQualityAutoEnabled = A),
+      (l.resolveEffectiveAutoDownloadMediaQuality = F),
+      (l.getHQImageThumbnailInChatScans = O));
   },
   98,
 );

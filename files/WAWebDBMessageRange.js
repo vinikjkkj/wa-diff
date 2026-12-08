@@ -16,6 +16,7 @@ __d(
     "WAWebMsgKey",
     "WAWebMsgType",
     "WAWebProtobufMsgKeyUtils",
+    "WAWebSchemaChat",
     "WAWebSchemaMessage",
     "WAWebViewMode.flow",
     "nullthrows",
@@ -268,65 +269,75 @@ __d(
         r = e.range,
         a = r.lastMessageTimestamp,
         i = r.lastSystemMessageTimestamp,
-        l = r.messages;
+        l = r.messages,
+        s = n == null ? void 0 : n.updateChat;
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["message", "message-association"], async function (e) {
-          var r,
-            s = e[0],
-            u = [],
-            c = [];
-          a != null &&
-            (c.push(
-              g({
-                chatId: t,
-                lastMessageTimestamp: a,
-                messagePropertyType: o("WAWebDBMessageRangeIndex")
-                  .MessagePropertyType.IncomingChatMessage,
-                options: n,
-              }),
-            ),
-            c.push(
-              g({
-                chatId: t,
-                lastMessageTimestamp: a,
-                messagePropertyType: o("WAWebDBMessageRangeIndex")
-                  .MessagePropertyType.Outgoing,
-                options: n,
-              }),
-            ));
-          var d = i != null ? i : a;
-          (d != null &&
-            c.push(
-              g({
-                chatId: t,
-                lastMessageTimestamp: d,
-                messagePropertyType: o("WAWebDBMessageRangeIndex")
-                  .MessagePropertyType.SystemMessage,
-                options: n,
-              }),
-            ),
-            c.push(y({ chatId: t, messages: l, options: n })),
-            (n == null ? void 0 : n.deleteAutomatedGreetingMessages) === !0 &&
-              c.push(h(t)));
-          var m = await Promise.all(c);
-          u = (r = u).concat.apply(r, m);
-          var p = n == null ? void 0 : n.skipMessages;
-          return (
-            p &&
-              (u = u.filter(function (e) {
-                return !p.has(e);
-              })),
-            (u = await b({ chatId: t, msgKeys: u, options: n })),
-            await Promise.all([
-              s.bulkRemove(u),
-              o(
-                "WAWebDBDeleteAssociatedMsgsByMsgKey",
-              ).bulkDeleteMessagesByMsgKeys(u),
-            ]),
-            u
-          );
-        });
+        .lock(
+          s == null
+            ? ["message", "message-association"]
+            : ["message", "message-association", "chat"],
+          async function (e) {
+            var r,
+              u = e[0],
+              c = [],
+              d = [];
+            a != null &&
+              (d.push(
+                g({
+                  chatId: t,
+                  lastMessageTimestamp: a,
+                  messagePropertyType: o("WAWebDBMessageRangeIndex")
+                    .MessagePropertyType.IncomingChatMessage,
+                  options: n,
+                }),
+              ),
+              d.push(
+                g({
+                  chatId: t,
+                  lastMessageTimestamp: a,
+                  messagePropertyType: o("WAWebDBMessageRangeIndex")
+                    .MessagePropertyType.Outgoing,
+                  options: n,
+                }),
+              ));
+            var m = i != null ? i : a;
+            (m != null &&
+              d.push(
+                g({
+                  chatId: t,
+                  lastMessageTimestamp: m,
+                  messagePropertyType: o("WAWebDBMessageRangeIndex")
+                    .MessagePropertyType.SystemMessage,
+                  options: n,
+                }),
+              ),
+              d.push(y({ chatId: t, messages: l, options: n })),
+              (n == null ? void 0 : n.deleteAutomatedGreetingMessages) === !0 &&
+                d.push(h(t)));
+            var p = await Promise.all(d);
+            c = (r = c).concat.apply(r, p);
+            var _ = n == null ? void 0 : n.skipMessages;
+            return (
+              _ &&
+                (c = c.filter(function (e) {
+                  return !_.has(e);
+                })),
+              (c = await b({ chatId: t, msgKeys: c, options: n })),
+              await Promise.all([
+                u.bulkRemove(c),
+                o(
+                  "WAWebDBDeleteAssociatedMsgsByMsgKey",
+                ).bulkDeleteMessagesByMsgKeys(c),
+              ]),
+              s != null &&
+                (await o("WAWebSchemaChat")
+                  .getChatTable()
+                  .merge(t.toString(), s)),
+              c
+            );
+          },
+        );
     }
     async function b(e) {
       var t = e.chatId,

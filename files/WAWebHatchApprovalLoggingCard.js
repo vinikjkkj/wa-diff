@@ -1,6 +1,11 @@
 __d(
   "WAWebHatchApprovalLoggingCard",
-  ["WALogger", "WAWebHatchBookingCard", "WAWebHatchFrontendGating"],
+  [
+    "WALogger",
+    "WAWebHatchBookingCard",
+    "WAWebHatchFrontendGating",
+    "WAWebHatchTypedReservationDrawing",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -23,6 +28,10 @@ __d(
         return "flight_booking";
       if (n != null && o("WAWebHatchFrontendGating").isHatchOrderCardsEnabled())
         return e.connectorHost === u ? "walmart_order" : "connector_order";
+      if (
+        o("WAWebHatchTypedReservationDrawing").canDrawHatchTypedReservation(e)
+      )
+        return "restaurant_booking";
       var l = o("WAWebHatchBookingCard").hatchBookingCard(e);
       return l != null
         ? l

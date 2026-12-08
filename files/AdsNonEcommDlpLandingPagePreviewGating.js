@@ -1,1 +1,24 @@
-__d("AdsNonEcommDlpLandingPagePreviewGating",["AdsSalesSegmentStoreUtils","gkx"],(function(t,n,r,o,a,i,l){"use strict";function e(e){return o("AdsSalesSegmentStoreUtils").isSelectedAdAccountSBG()?(e==null?void 0:e.silent)===!0?r("gkx")("9925")===!0:r("gkx")("10115")===!0:!1}function s(e){return(e==null?void 0:e.silent)===!0?r("gkx")("15578")===!0:r("gkx")("20246")===!0}function u(t){return s(t)||e(t)}l.isLandingPagePreviewSBGEnabled=e,l.isLandingPagePreviewSurfaceEnabled=u}),98);
+__d(
+  "AdsNonEcommDlpLandingPagePreviewGating",
+  ["gkx"],
+  function (t, n, r, o, a, i, l) {
+    "use strict";
+    function e() {
+      return r("gkx")("15578") === !0;
+    }
+    function s() {
+      return r("gkx")("20246") === !0;
+    }
+    function u() {
+      return !1;
+    }
+    function c() {
+      return r("gkx")("10115") === !0;
+    }
+    ((l.isLandingPagePreviewSurfaceEnabled = e),
+      (l.countLandingPagePreviewExposure = s),
+      (l.isLandingPageSectionsDefaultOnEnabled = u),
+      (l.isLandingPageSectionsDefaultOnGKEnabled = c));
+  },
+  98,
+);

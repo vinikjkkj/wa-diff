@@ -64,7 +64,8 @@ __d(
         ? p()
         : e === r("AdsAPIObjectives").APP_INSTALLS
           ? 10
-          : e === r("AdsAPIObjectives").OUTCOME_LEADS
+          : e === r("AdsAPIObjectives").OUTCOME_LEADS ||
+              e === r("AdsAPIObjectives").OUTCOME_AWARENESS
             ? 14
             : r("CampaignDefaultBudgetConfig").campaign_length_days;
     }

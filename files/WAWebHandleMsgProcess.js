@@ -44,6 +44,7 @@ __d(
     "WAWebSignal",
     "WAWebUserPrefsNotifications",
     "WAWebUserUtils",
+    "WAWebValidateReceivedOrgStatus",
     "WAWebVerifyProtobufMsgObjectKeys",
     "WAWebWamEnumDsmError",
     "WAWebWamEnumE2eFailureReason",
@@ -298,26 +299,32 @@ __d(
         c = t.reparsing;
       await z(e, s, a);
       var d = e.renderableMsgs;
-      (o("WAWebHandleMsgValidate").renderableMessagesValidation({
+      o("WAWebHandleMsgValidate").renderableMessagesValidation({
         renderableMsgs: d,
         msgMeta: u,
         info: s,
         proto: n,
         bizInfo: i,
         e2eInfo: c === !0 ? null : l,
+      });
+      var m = c !== !0 && !a;
+      (o("WAWebHandleMsgValidate").logAddPixKeyOfferReceipt({
+        info: s,
+        isFirstReceipt: m,
+        isQuarantined: r.type !== "NoQuarantine",
+        proto: n,
+        renderableMsgs: d,
       }),
-        o("WAWebHandleMsgValidate").logAddPixKeyOfferReceipt({
-          info: s,
-          isFirstReceipt: c !== !0 && !a,
-          isQuarantined: r.type !== "NoQuarantine",
-          proto: n,
-          renderableMsgs: d,
-        }),
         o("WAWebHandleMsgValidate").validateAddPixKeyOfferSender({
           info: s,
           proto: n,
           renderableMsgs: d,
-        }));
+        }),
+        m &&
+          (await o("WAWebValidateReceivedOrgStatus").validateReceivedOrgStatus(
+            s,
+            d[0],
+          )));
     }
     async function M(e, t, n) {
       var r = n.proto,
@@ -643,17 +650,22 @@ __d(
     async function V(e, t, n) {
       var r = e.info,
         a = e.msgMeta,
-        i = e.reportingTokenInfo,
-        l = await o(
-          "WAWebScheduledMsgReceivePreProcess",
-        ).preProcessIncomingScheduledMsg({
-          conditionalRevealMessage: n,
-          info: r,
-          msgMeta: a,
-          plaintext: t.plaintext,
-          proto: t.proto,
-          reportingTokenInfo: i,
-        });
+        i = e.reportingTokenInfo;
+      (a == null ? void 0 : a.appdata) != null &&
+        o("WAWebHandleMsgValidate").rejectAppdataMismatch(
+          a.appdata,
+          "conditional_reveal",
+        );
+      var l = await o(
+        "WAWebScheduledMsgReceivePreProcess",
+      ).preProcessIncomingScheduledMsg({
+        conditionalRevealMessage: n,
+        info: r,
+        msgMeta: a,
+        plaintext: t.plaintext,
+        proto: t.proto,
+        reportingTokenInfo: i,
+      });
       if (l.skipProcessing) return null;
       var s = l.plaintext,
         u = l.proto,

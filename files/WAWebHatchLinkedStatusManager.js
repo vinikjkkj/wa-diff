@@ -7,6 +7,7 @@ __d(
     "WAWebBoolFunc",
     "WAWebCanonicalGating",
     "WAWebCanonicalUtils",
+    "WAWebHatchLinkedAccountEpoch",
     "WAWebHatchLinkedStatusFetchFailure",
     "WAWebHatchLinkedStatusWaitLog",
     "WAWebLocalStorage",
@@ -31,40 +32,41 @@ __d(
           ((this.$1 = null),
             (this.$2 = "not_loaded"),
             (this.$3 = null),
-            (this.$4 = !1),
-            (this.$5 = []),
-            (this.$6 = null),
-            (this.$7 = o("WAWebBoolFunc").returnFalse),
-            (this.$8 = 0),
-            (this.$9 = null),
+            (this.$4 = null),
+            (this.$5 = !1),
+            (this.$6 = []),
+            (this.$7 = null),
+            (this.$8 = o("WAWebBoolFunc").returnFalse),
+            (this.$9 = 0),
             (this.$10 = null),
             (this.$11 = null),
             (this.$12 = null),
-            (this.$13 = new (o("WAResolvable").Resolvable)()),
-            (this.$14 = !1),
-            (this.$15 = null),
-            (this.$16 = r("WAWebNoop")));
+            (this.$13 = null),
+            (this.$14 = new (o("WAResolvable").Resolvable)()),
+            (this.$15 = !1),
+            (this.$16 = null),
+            (this.$17 = r("WAWebNoop")));
         }
         var n = t.prototype;
         return (
           (n.registerFetcher = function (t, n) {
             if (
               (n === void 0 && (n = o("WAWebBoolFunc").returnFalse),
-              !(t === this.$6 && n === this.$7))
+              !(t === this.$7 && n === this.$8))
             ) {
-              var e = this.$9 != null || this.$15 != null;
-              ((this.$6 = t),
-                (this.$7 = n),
-                this.$17(),
+              var e = this.$10 != null || this.$16 != null;
+              ((this.$7 = t),
+                (this.$8 = n),
+                this.$18(),
                 e && this.fetchAndUpdateStatus());
             }
           }),
           (n.subscribeToLinkedStatus = function (t) {
             var e = this;
             return (
-              this.$5.push(t),
+              this.$6.push(t),
               function () {
-                e.$5 = e.$5.filter(function (e) {
+                e.$6 = e.$6.filter(function (e) {
                   return e !== t;
                 });
               }
@@ -85,7 +87,7 @@ __d(
               return t === "linked"
                 ? o("WAWebWamEnumMuseChannelStatus").MUSE_CHANNEL_STATUS
                     .CHANNEL_CONNECTED
-                : t === "unlinked" && e.$4
+                : t === "unlinked" && e.$5
                   ? o("WAWebWamEnumMuseChannelStatus").MUSE_CHANNEL_STATUS
                       .CHANNEL_DISCONNECTED
                   : o("WAWebWamEnumMuseChannelStatus").MUSE_CHANNEL_STATUS
@@ -110,8 +112,8 @@ __d(
                   : this.getKnownConfirmedLinkedStatusState();
             if (n != null) return n;
             if (
-              this.$9 == null ||
-              this.$10 !==
+              this.$10 == null ||
+              this.$11 !==
                 ((e = o("WAWebUserPrefsMeUser").getMaybeMeLidUser()) == null
                   ? void 0
                   : e.toString())
@@ -119,48 +121,49 @@ __d(
               this.fetchAndUpdateStatus();
             else {
               var r;
-              (r = this.$12) == null || r.resolve();
+              (r = this.$13) == null || r.resolve();
             }
-            return this.$18();
+            return this.$19();
           }),
           (n.markUnlinked = function () {
             ((this.$1 = null),
               (this.$2 = "unlinked"),
               (this.$3 = "unlinked"),
               C("unlinked"),
-              this.$17(),
-              this.$19());
+              this.$18(),
+              this.$20());
           }),
           (n.resetForTests = function () {
             var e;
             ((this.$1 = null),
               (this.$2 = "not_loaded"),
               (this.$3 = null),
-              (this.$4 = !1),
-              (this.$5 = []),
-              (this.$6 = null),
-              (this.$7 = o("WAWebBoolFunc").returnFalse),
-              (this.$10 = null),
+              (this.$4 = null),
+              (this.$5 = !1),
+              (this.$6 = []),
+              (this.$7 = null),
+              (this.$8 = o("WAWebBoolFunc").returnFalse),
               (this.$11 = null),
-              (e = this.$12) == null || e.resolve(),
-              this.$17(),
+              (this.$12 = null),
+              (e = this.$13) == null || e.resolve(),
+              this.$18(),
               b());
           }),
           (n.fetchAndUpdateStatus = function (n) {
             var t,
               a = this;
-            if (this.$9 != null) {
+            if (this.$10 != null) {
               var i;
               if (
-                this.$10 ===
+                this.$11 ===
                 ((i = o("WAWebUserPrefsMeUser").getMaybeMeLidUser()) == null
                   ? void 0
                   : i.toString())
               )
-                return ((this.$14 = !0), !0);
-              this.$17();
+                return ((this.$15 = !0), !0);
+              this.$18();
             }
-            var l = this.$6;
+            var l = this.$7;
             if (l == null)
               return (
                 o("WALogger").LOG(
@@ -178,9 +181,9 @@ __d(
               !o("WAWebCanonicalUtils").isCanonicalPresent() &&
               o("WAWebCanonicalGating").isCanonicalEnabled()
             )
-              return (this.$20(), !0);
-            this.$21();
-            var u = this.$8,
+              return (this.$21(), !0);
+            this.$22();
+            var u = this.$9,
               c =
                 (t = o("WAWebUserPrefsMeUser").getMaybeMeLidUser()) == null
                   ? void 0
@@ -188,47 +191,47 @@ __d(
               d = function () {
                 var e;
                 return (
-                  u === a.$8 &&
+                  u === a.$9 &&
                   ((e = o("WAWebUserPrefsMeUser").getMaybeMeLidUser()) == null
                     ? void 0
                     : e.toString()) === c
                 );
               },
               m = new (o("WAResolvable").Resolvable)(),
-              p = this.$22({
+              p = this.$23({
                 fetcher: l,
                 isCurrent: d,
                 onRetry: function () {
                   var e = m;
                   ((m = new (o("WAResolvable").Resolvable)()),
-                    a.$11 === e.promise && (a.$11 = m.promise),
+                    a.$12 === e.promise && (a.$12 = m.promise),
                     e.resolve());
                 },
                 retryDelaysMs: s ? _ : [],
               })
                 .then(function (e) {
-                  e.kind === "dropped" || !d() || a.$23(e.status);
+                  e.kind === "dropped" || !d() || a.$24(e.status);
                 })
                 .catch(function (e) {
                   d() &&
                     (o(
                       "WAWebHatchLinkedStatusFetchFailure",
                     ).logHatchLinkedStatusFetchFailure(e),
-                    a.$24());
+                    a.$25());
                 });
-            ((this.$9 = p), (this.$10 = c), (this.$11 = m.promise));
+            ((this.$10 = p), (this.$11 = c), (this.$12 = m.promise));
             var f = function () {
-              a.$9 === p &&
-                ((a.$9 = null),
-                a.$14 && ((a.$14 = !1), a.fetchAndUpdateStatus()));
+              a.$10 === p &&
+                ((a.$10 = null),
+                a.$15 && ((a.$15 = !1), a.fetchAndUpdateStatus()));
             };
             return (p.then(f, f), !0);
           }),
-          (n.$20 = function () {
+          (n.$21 = function () {
             var e,
               t = this,
-              n = this.$15,
-              r = this.$8,
+              n = this.$16,
+              r = this.$9,
               a =
                 (e = o("WAWebUserPrefsMeUser").getMaybeMeLidUser()) == null
                   ? void 0
@@ -240,18 +243,18 @@ __d(
               )
             ) {
               var i = { generation: r, owner: a };
-              (this.$21(),
-                (this.$15 = i),
-                (this.$16 = o(
+              (this.$22(),
+                (this.$16 = i),
+                (this.$17 = o(
                   "WAWebHatchLinkedStatusWaitLog",
                 ).startHatchLinkedStatusWaitClock("fetch")),
                 o("WAWebCanonicalUtils")
                   .waitForCanonicalPresent()
                   .then(function () {
                     var e;
-                    t.$15 === i &&
-                      (t.$21(),
-                      r === t.$8 &&
+                    t.$16 === i &&
+                      (t.$22(),
+                      r === t.$9 &&
                         ((e = o("WAWebUserPrefsMeUser").getMaybeMeLidUser()) ==
                         null
                           ? void 0
@@ -260,10 +263,10 @@ __d(
                   }));
             }
           }),
-          (n.$21 = function () {
-            ((this.$15 = null), this.$16(), (this.$16 = r("WAWebNoop")));
+          (n.$22 = function () {
+            ((this.$16 = null), this.$17(), (this.$17 = r("WAWebNoop")));
           }),
-          (n.$22 = async function (t) {
+          (n.$23 = async function (t) {
             var e = t.attempt,
               n = e === void 0 ? 0 : e,
               r = t.fetcher,
@@ -274,11 +277,11 @@ __d(
               return { kind: "fetched", status: await r() };
             } catch (e) {
               var l = i[n];
-              if (l == null || !this.$7(e)) throw e;
-              (await Promise.resolve(), a(), await this.$25(h(l), o));
+              if (l == null || !this.$8(e)) throw e;
+              (await Promise.resolve(), a(), await this.$26(h(l), o));
             }
             return o()
-              ? this.$22({
+              ? this.$23({
                   attempt: n + 1,
                   fetcher: r,
                   isCurrent: o,
@@ -287,29 +290,29 @@ __d(
                 })
               : { kind: "dropped" };
           }),
-          (n.$25 = async function (t, n) {
+          (n.$26 = async function (t, n) {
             var e = new (o("WAResolvable").Resolvable)();
-            (n() && (this.$12 = e),
+            (n() && (this.$13 = e),
               await Promise.race([o("WAPromiseDelays").delayMs(t), e.promise]),
-              this.$12 === e && (this.$12 = null));
+              this.$13 === e && (this.$13 = null));
           }),
-          (n.$18 = async function () {
-            var e = this.$9,
-              t = this.$11;
+          (n.$19 = async function () {
+            var e = this.$10,
+              t = this.$12;
             if (e == null || t == null || this.$3 != null) return this.$3;
             var n = await Promise.race([
               e.then(o("WAWebBoolFunc").returnFalse),
-              this.$13.promise.then(o("WAWebBoolFunc").returnFalse),
+              this.$14.promise.then(o("WAWebBoolFunc").returnFalse),
               t.then(o("WAWebBoolFunc").returnTrue),
             ]);
-            return n && this.$9 === e ? this.$3 : this.$18();
+            return n && this.$10 === e ? this.$3 : this.$19();
           }),
-          (n.$23 = function (t) {
+          (n.$24 = function (t) {
             var e = t != null && y(t) ? "linked" : "unlinked";
             ((this.$1 = t),
               (this.$2 = e),
               (this.$3 = e),
-              e === "linked" && (this.$4 = !0),
+              e === "linked" && (this.$5 = !0),
               C(e),
               o("WALogger").LOG(
                 s ||
@@ -317,25 +320,43 @@ __d(
                     "[HatchLinkedStatusManager] fetched linked status",
                   ])),
               ),
-              this.$19());
+              this.$20());
           }),
-          (n.$24 = function () {
-            ((this.$2 = "failed"), this.$19());
+          (n.$25 = function () {
+            ((this.$2 = "failed"), this.$20());
           }),
-          (n.$17 = function () {
-            ((this.$8 += 1),
-              (this.$9 = null),
-              (this.$14 = !1),
-              this.$21(),
+          (n.$18 = function () {
+            ((this.$9 += 1),
+              (this.$10 = null),
+              (this.$15 = !1),
+              this.$22(),
               o(
                 "WAWebHatchLinkedStatusWaitLog",
               ).endHatchLinkedStatusWaitClocks(),
-              (this.$12 = null),
-              this.$13.resolve(),
-              (this.$13 = new (o("WAResolvable").Resolvable)()));
+              (this.$13 = null),
+              this.$14.resolve(),
+              (this.$14 = new (o("WAResolvable").Resolvable)()));
           }),
-          (n.$19 = function () {
-            for (var e of [].concat(this.$5))
+          (n.$27 = function () {
+            var e = this,
+              t = (function (t) {
+                if (t === "linked") {
+                  var n;
+                  return (n = e.$1) == null ? void 0 : n.channelFbid;
+                }
+                return t === "unlinked" ? "" : null;
+              })(this.$2);
+            t == null ||
+              t === this.$4 ||
+              (this.$4 != null &&
+                o(
+                  "WAWebHatchLinkedAccountEpoch",
+                ).advanceHatchLinkedAccountEpoch(),
+              (this.$4 = t));
+          }),
+          (n.$20 = function () {
+            this.$27();
+            for (var e of [].concat(this.$6))
               try {
                 e(this.$1);
               } catch (e) {

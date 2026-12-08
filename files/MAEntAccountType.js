@@ -27,11 +27,14 @@ __d(
       GIZMO: 22,
       MOLTBOOK: 23,
       SWIPELESS: 24,
+      MDC: 25,
+      HATCH_WORK: 26,
       META_ACCOUNT: 100,
       DO_NOT_USE: 1e4,
       EXAMPLE: 10001,
       SOLO: 10002,
       GLAM_DO_NOT_USE: 10003,
+      XFORGE_TEST_2: 10004,
     });
     i.default = e;
   },

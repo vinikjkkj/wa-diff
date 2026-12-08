@@ -109,7 +109,7 @@ __d(
                 description: s._(/*BTDS*/ ""),
                 name: s._(/*BTDS*/ ""),
               }
-            : e === "generate_scorecard_report"
+            : e === "generate_scorecard_report" || e === "generate_report"
               ? {
                   completedName: s._(/*BTDS*/ ""),
                   description: s._(/*BTDS*/ ""),

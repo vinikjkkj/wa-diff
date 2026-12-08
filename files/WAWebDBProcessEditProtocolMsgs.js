@@ -55,43 +55,48 @@ __d(
       f = (e = n("cr:375")) != null ? e : {},
       g = f.ftsLightClient,
       h = n("$InternalEnum").Mirrored(["Added", "Removed"]);
-    async function y(e, t, n) {
-      t === void 0 && (t = !1);
-      var r = await C(e, t, n),
-        o = r.latestMessageEdits;
-      return o;
+    async function y(e, t) {
+      var n = await C(e, t),
+        r = n.latestMessageEdits;
+      return r;
     }
-    async function C(e, t, n) {
-      if ((t === void 0 && (t = !1), e.length === 0))
+    async function C(e, t) {
+      var n = t === void 0 ? {} : t,
+        a = n.messageWriter,
+        i = n.reparsing,
+        l = i === void 0 ? !1 : i,
+        s = n.useArrivalTime,
+        u = s === void 0 ? !1 : s;
+      if (e.length === 0)
         return {
           latestMessageEdits: [],
           processedProtocolMsgs: [],
           consumedProtocolMsgs: [],
         };
-      var a = await o("WAWebAddonQueryUtils").getParentMsgsByMsgKey(
+      var c = await o("WAWebAddonQueryUtils").getParentMsgsByMsgKey(
           r("compactMap")(e, function (e) {
             return e.protocolMessageKey;
           }),
         ),
-        i = await Promise.all(
-          v(e, a).map(
+        d = await Promise.all(
+          v(e, c).map(
             o("WAWebMessageEditBotGroupMetadata").addOwnEditBotGroupMetadata,
           ),
         ),
-        l = [],
-        s = [],
-        u = [];
-      i.sort(function (e, t) {
+        m = [],
+        p = [],
+        _ = [];
+      d.sort(function (e, t) {
         return (
           r("nullthrows")(t.latestEditSenderTimestampMs) -
           r("nullthrows")(e.latestEditSenderTimestampMs)
         );
       });
-      for (var c of i) {
-        var d = c.protocolMessageKey && a.get(c.protocolMessageKey.toString());
-        if (!d || S(d.type)) l.push(c);
+      for (var f of d) {
+        var g = f.protocolMessageKey && c.get(f.protocolMessageKey.toString());
+        if (!g || S(g.type)) m.push($({ editMsg: f, useArrivalTime: u }));
         else {
-          var m = o(
+          var h = o(
             "WAWebOfflineResumeMsgProcessReporterWorkerCompatible",
           ).msgProcessReporter.startMarker(
             o("WAWebOfflineResumeMsgProcessReporterWorkerCompatible")
@@ -100,21 +105,26 @@ __d(
           (await o(
             "WAWebHandleMsgValidate",
           ).validateAndProcessReportingTokenInfo({
-            messageWriter: n,
-            renderableMsgs: [c],
+            messageWriter: a,
+            renderableMsgs: [f],
           }),
-            m == null || m(),
-            s.push(x(d, c, { editsNewestFirst: i, parentMsgsByKey: a })),
-            o("WAWebThreadMsgUtils").isThreadMsg(c) && u.push(c));
+            h == null || h(),
+            p.push(
+              P(g, f, {
+                clientReceivedTsMillis: x({ editMsg: f, useArrivalTime: u }),
+                sameBatchEdits: { editsNewestFirst: d, parentMsgsByKey: c },
+              }),
+            ),
+            o("WAWebThreadMsgUtils").isThreadMsg(f) && _.push(f));
         }
       }
-      await R(l);
-      var p = s.filter(function (e) {
+      await R(m);
+      var y = p.filter(function (e) {
         return e.isLatest;
       });
       return (
-        await b(s, p, { isReparsing: t }),
-        t &&
+        await b(p, y, { isReparsing: l }),
+        l &&
           (await o(
             "WAWebDBMarkFutureproofMessagesReparsed",
           ).markFutureproofMessagesReparsed(
@@ -124,11 +134,11 @@ __d(
           )),
         await o(
           "WAWebDBThreadMetadataBulkHelper",
-        ).persistNewMessagesThreadMetadataInBulk(u),
+        ).persistNewMessagesThreadMetadataInBulk(_),
         await o(
           "WAWebCoexV2MessageAckProjection",
         ).reconcileCoexV2ReceiptAcksAfterMessagePersisted(
-          p.map(function (e) {
+          y.map(function (e) {
             var t = e.protocolMsg;
             return t;
           }),
@@ -136,9 +146,9 @@ __d(
           null,
         ),
         {
-          latestMessageEdits: p,
-          processedProtocolMsgs: i,
-          consumedProtocolMsgs: s.map(function (e) {
+          latestMessageEdits: y,
+          processedProtocolMsgs: d,
+          consumedProtocolMsgs: p.map(function (e) {
             return e.protocolMsg;
           }),
         }
@@ -163,7 +173,7 @@ __d(
               return e.parentMsg;
             }),
         ),
-        await A(e),
+        await O(e),
         await o("WAWebMsgStoreExtensions").handleStoredMessageEdits(e)),
         t.length &&
           o("WAWebBackendApi").frontendFireAndForget(
@@ -387,7 +397,7 @@ __d(
               d.push(
                 a.bulkCreateOrMerge(
                   s.map(function (e, t) {
-                    return O(F(e), m[t]);
+                    return W(B(e), m[t]);
                   }),
                 ),
               );
@@ -475,81 +485,98 @@ __d(
             : o("WAAckLevel").ACK.SENT;
     }
     var D = new Map();
-    function x(e, t, n) {
+    function x(e) {
+      var t,
+        n = e.editMsg,
+        r = e.useArrivalTime;
+      return r && (t = n.clientReceivedTsMillis) != null ? t : null;
+    }
+    function $(e) {
+      var t = e.editMsg,
+        n = e.useArrivalTime;
+      return n
+        ? t
+        : babelHelpers.extends({}, t, { clientReceivedTsMillis: null });
+    }
+    function P(e, t, n) {
       var a,
         i,
-        l = r("nullthrows")(
+        l = n === void 0 ? {} : n,
+        s = l.clientReceivedTsMillis,
+        u = l.sameBatchEdits,
+        c = r("nullthrows")(
           o("WAWebMessageEditUtils").getMsgEditType(e.type),
           "Unsupported message type for edits",
         ),
-        s = w(e, t, l, n);
+        d = F(e, t, c, u);
       o("WAWebMsgGetters").getIsSentByMe(e) &&
         t.count != null &&
-        (s.count = t.count);
-      var u =
+        (d.count = t.count);
+      var m =
           (a =
             (i = D.get(e.id.toString())) != null
               ? i
               : e.latestEditSenderTimestampMs) != null
             ? a
             : 0,
-        c = r("nullthrows")(t.latestEditSenderTimestampMs),
-        d = c >= u;
+        p = r("nullthrows")(t.latestEditSenderTimestampMs),
+        _ = p >= m;
       if (
-        (c >= u &&
+        (p >= m &&
           o("WAWebMessageEditBotGroupMetadata").applyEditedBotGroupMetadata(
-            s,
+            d,
             e,
             t,
           ),
-        l === o("WAWebMessageEditUtils").MsgEditType.EventEdit)
+        c === o("WAWebMessageEditUtils").MsgEditType.EventEdit)
       ) {
-        var m = !!e.isEventCanceled,
-          p = !!t.isEventCanceled;
-        !m && p ? (d = !0) : m && !p && (d = !1);
+        var f = !!e.isEventCanceled,
+          g = !!t.isEventCanceled;
+        !f && g ? (_ = !0) : f && !g && (_ = !1);
       }
-      d && D.set(e.id.toString(), c);
-      var _;
+      _ && D.set(e.id.toString(), p);
+      var y;
       if (
-        l !== o("WAWebMessageEditUtils").MsgEditType.EventEdit &&
+        c !== o("WAWebMessageEditUtils").MsgEditType.EventEdit &&
         !o("WAWebMsgGetters").getIsSentByMe(e)
       ) {
-        var f = o("WAWebMsgGetters").getHasMentionOfMe(e),
-          g = o("WAWebMsgGetters").getHasMentionOfMe(
-            babelHelpers.extends({}, e, s),
+        var C = o("WAWebMsgGetters").getHasMentionOfMe(e),
+          b = o("WAWebMsgGetters").getHasMentionOfMe(
+            babelHelpers.extends({}, e, d),
           );
-        f && !g ? (_ = h.Removed) : !f && g && (_ = h.Added);
+        C && !b ? (y = h.Removed) : !C && b && (y = h.Added);
       }
       if (
         ((o("WAWebMsgGetters").getIsMetaBotResponse(e) ||
           o("WAWebMsgGetters").getIsBizBot1pMessage(e) ||
           e.botEditType != null) &&
-          ((s.botEditType = t.botEditType),
-          (s.botEditTargetId = t.botEditTargetId)),
-        $(e, t, s),
+          ((d.botEditType = t.botEditType),
+          (d.botEditTargetId = t.botEditTargetId)),
+        N(e, t, d),
         o("WAWebMsgGetters").getGroupHistoryBundleMessageKey(e))
       ) {
-        var y = o("WAWebMsgGetters").getGroupHistoryIndividualMessageInfo(e);
-        y != null &&
-          (s.groupHistoryIndividualMessageInfo = babelHelpers.extends({}, y, {
+        var v = o("WAWebMsgGetters").getGroupHistoryIndividualMessageInfo(e);
+        v != null &&
+          (d.groupHistoryIndividualMessageInfo = babelHelpers.extends({}, v, {
             isEditedAfterReceivedAsHistory: !0,
           }));
       }
       return {
         parentMsg: e,
         protocolMsg: t,
-        editedMsgData: s,
-        isLatest: d,
-        mentionOfMe: _,
+        editedMsgData: d,
+        clientReceivedTsMillis: s,
+        isLatest: _,
+        mentionOfMe: y,
       };
     }
-    function $(e, t, n) {
+    function N(e, t, n) {
       var r = o(
         "WAWebMaibaAiHubSettledProgressEdit",
       ).getMaibaAiHubSettledProgressEditViewMode(e, t);
       r != null && (n.viewMode = r);
     }
-    function P(e) {
+    function M(e) {
       return babelHelpers.extends(
         { aiThreadInfo: e.aiThreadInfo },
         e.botResponseId != null ? { botResponseId: e.botResponseId } : null,
@@ -565,7 +592,7 @@ __d(
         },
       );
     }
-    function N(e) {
+    function w(e) {
       var t;
       return {
         deprecatedMms3Url: e.deprecatedMms3Url,
@@ -593,7 +620,7 @@ __d(
         kind: "image",
       };
     }
-    function M(e) {
+    function A(e) {
       return {
         deprecatedMms3Url: e.deprecatedMms3Url,
         directPath: e.directPath,
@@ -622,7 +649,7 @@ __d(
         kind: "video",
       };
     }
-    function w(e, t, n, r) {
+    function F(e, t, n, r) {
       var a = babelHelpers.extends(
         {
           latestEditMsgKey: t.latestEditMsgKey,
@@ -646,7 +673,7 @@ __d(
             u,
             c,
             d = !!t.matchedText || !!t.description || !!t.title;
-          return babelHelpers.extends({}, a, P(t), {
+          return babelHelpers.extends({}, a, M(t), {
             subtype: d ? "url" : void 0,
             body: t.body,
             mentionedJidList: t.mentionedJidList,
@@ -691,7 +718,7 @@ __d(
         case o("WAWebMessageEditUtils").MsgEditType.PollEdit:
           return babelHelpers.extends({}, a, { pollName: t.pollName });
         case o("WAWebMessageEditUtils").MsgEditType.RichResponseEdit:
-          return babelHelpers.extends({}, a, P(t), {
+          return babelHelpers.extends({}, a, M(t), {
             richResponse: t.richResponse,
             unifiedResponse: t.unifiedResponse,
             unifiedResponseRawData: t.unifiedResponseRawData,
@@ -707,15 +734,15 @@ __d(
           var m = t.mimetype;
           if (m != null) {
             if (m.startsWith("image"))
-              return babelHelpers.extends({}, a, P(t), N(t), { subtype: null });
+              return babelHelpers.extends({}, a, M(t), w(t), { subtype: null });
             if (m.startsWith("video"))
-              return babelHelpers.extends({}, a, P(t), M(t), { subtype: null });
+              return babelHelpers.extends({}, a, M(t), A(t), { subtype: null });
           }
-          return babelHelpers.extends({}, a, P(t), { type: "loading_media" });
+          return babelHelpers.extends({}, a, M(t), { type: "loading_media" });
         }
       }
     }
-    async function A(e) {
+    async function O(e) {
       var t = new Map(),
         n = new Map();
       for (var r of e) {
@@ -743,7 +770,7 @@ __d(
         n.size &&
           (await o("WAWebApiChatUnreadMention").addUnreadMentionChat(n)));
     }
-    function F(e) {
+    function B(e) {
       var t = o("WAWebMsgStoreExtensions").omitColumnsPreservedAcrossEdits(
           o("WAWebDBMessageSerialization").dbRowFromMessage(e),
         ),
@@ -755,7 +782,7 @@ __d(
         ? t
         : babelHelpers.extends({}, t, { hasLink: n });
     }
-    function O(e, t) {
+    function W(e, t) {
       return t == null ||
         o(
           "WAWebDBReadReceiptOriginBindings",
@@ -767,7 +794,8 @@ __d(
       (l.processEditProtocolMsgs = y),
       (l.processEditProtocolMsgsWithOutcomes = C),
       (l.updateMessageEditsLocally = b),
-      (l.generateMessageEdit = x));
+      (l.getEditArrivalTime = x),
+      (l.generateMessageEdit = P));
   },
   98,
 );

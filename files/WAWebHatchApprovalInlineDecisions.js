@@ -12,6 +12,7 @@ __d(
     "use strict";
     var e = new Set([
       "browser_checkout",
+      "reservation_checkout",
       "shopify_checkout",
       "stripe_link_checkout",
     ]);

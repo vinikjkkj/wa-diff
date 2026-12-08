@@ -128,6 +128,11 @@ __d(
         }),
         description: f(r, "description"),
         images: a,
+        unavailable:
+          o("WAWebHatchJsonReaders").readBool(r, "available") === !1 ||
+          o("WAWebHatchShoppingVariants").outOfStock(
+            o("WAWebHatchJsonReaders").readString(r, "stock_status"),
+          ),
       };
     }
     function u(e, t, n) {
@@ -335,7 +340,7 @@ __d(
         : null;
     }
     function y(e, t) {
-      return o("WAWebHatchJsonReaders")
+      var n = o("WAWebHatchJsonReaders")
         .readObjects(e, "images")
         .map(function (e) {
           var n,
@@ -345,6 +350,7 @@ __d(
             : o("WAWebHatchShoppingVmCdnImage").shoppingVmCdnImageUrl(r);
         })
         .filter(Boolean);
+      return Array.from(new Set(n));
     }
     function C(t, n) {
       var r,

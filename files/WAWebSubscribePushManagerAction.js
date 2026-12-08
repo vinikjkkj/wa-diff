@@ -2,15 +2,15 @@ __d(
   "WAWebSubscribePushManagerAction",
   [
     "$InternalEnum",
+    "JSResourceForInteraction",
     "WABase64",
     "WAErrors",
     "WALogger",
-    "WAPromiseDelays",
     "WAPromiseTimeout",
+    "WAWebBrokerGlobalAppState",
     "WAWebDbErrors",
     "WAWebGetPushServerSettingsJob",
     "WAWebL10N",
-    "WAWebLeftoverPushSubscriptionRemovalMark",
     "WAWebNoop",
     "WAWebODS",
     "WAWebPersistedPrefObject",
@@ -19,6 +19,7 @@ __d(
     "WAWebSetPushConfigJob",
     "WAWebSetWorkerLocalStorage",
     "cr:27584",
+    "cr:32948",
     "cr:37437",
     "getErrorSafe",
     "gkx",
@@ -47,36 +48,41 @@ __d(
       I,
       T = (e = n("cr:37437")) != null ? e : {},
       D = T.Cmd,
-      x = /^(?:Disconnected|Offline)\b|before startComms/,
-      $ = 2,
-      P = 1e4,
-      N = 2e4,
-      M = null,
-      w = n("$InternalEnum").Mirrored(["AcknowledgedPushPreferences"]),
-      A = w.AcknowledgedPushPreferences,
-      F = Promise.resolve(),
-      O = !1,
-      B = !1,
+      x = (s = n("cr:32948")) != null ? s : {},
+      $ = x.getLeftoverPushSubscriptionRemoval,
+      P = x.getPendingLeftoverPushSubscriptionRemoval,
+      N = /^(?:Disconnected|Offline)\b|before startComms/,
+      M = 2,
+      w = 1e4,
+      A = null,
+      F = n("$InternalEnum").Mirrored(["AcknowledgedPushPreferences"]),
+      O = F.AcknowledgedPushPreferences,
+      B = Promise.resolve(),
       W = !1,
-      q = 0,
-      U = 0,
-      V = Promise.resolve();
-    function H() {
+      q = !1,
+      U = !1,
+      V = 0,
+      H = 0,
+      G = Promise.resolve();
+    function z(e) {
+      var t = e === void 0 ? {} : e,
+        n = t.afterPairing,
+        r = n === void 0 ? !1 : n;
       if (
         o(
           "WAWebPushNotificationsGatingUtils",
         ).canSupportOfflineNotifications() &&
         "serviceWorker" in navigator
       ) {
-        ae();
-        var e = ++U;
-        return G(function () {
-          return z(e);
+        se();
+        var a = ++H;
+        return j(function () {
+          return K(a, r);
         });
       }
     }
-    function G(e) {
-      var t = V.then(
+    function j(e) {
+      var t = G.then(
         function () {
           return e();
         },
@@ -84,23 +90,26 @@ __d(
           return e();
         },
       );
-      return ((V = t.then(r("WAWebNoop"), r("WAWebNoop"))), t);
+      return ((G = t.then(r("WAWebNoop"), r("WAWebNoop"))), t);
     }
-    async function z(e) {
-      var t,
-        r = n("cr:27584").isOfflineNotificationsEnabled(),
-        o =
-          (t = await n("cr:27584").shouldSubscribePushManager(r)) != null
-            ? t
+    async function K(e, t) {
+      var o,
+        a = n("cr:27584").isOfflineNotificationsEnabled(),
+        i =
+          (o = await n("cr:27584").shouldSubscribePushManager(a)) != null
+            ? o
             : !1,
-        a = !o && n("cr:27584").shouldSubscribeWithoutBackgroundSync(),
-        i = await j();
-      if (i != null) {
-        var l = i.pushSubscription;
-        await Y(r, o, a, l, e);
+        l = !i && n("cr:27584").shouldSubscribeWithoutBackgroundSync(),
+        s = await Q();
+      if (s != null) {
+        var u = s.pushSubscription;
+        (t &&
+          (r("WAWebODS").incr("web.push_subscription.pairing_checked"),
+          u != null && ee(u.endpoint)),
+          await Z(a, i, l, u, e));
       }
     }
-    async function j() {
+    async function Q() {
       var e,
         t,
         n = await ((e = window.navigator.serviceWorker) == null
@@ -108,10 +117,10 @@ __d(
           : e.ready);
       if (n == null)
         return (
-          await Ce(),
+          await Se(),
           o("WALogger").WARN(
-            s ||
-              (s = babelHelpers.taggedTemplateLiteralLoose([
+            u ||
+              (u = babelHelpers.taggedTemplateLiteralLoose([
                 "[push-notification] update failed: no SW registration",
               ])),
           ),
@@ -123,26 +132,26 @@ __d(
           : t.getSubscription();
       if (a == null)
         return (
-          await Ce(),
+          await Se(),
           o("WALogger").WARN(
-            u ||
-              (u = babelHelpers.taggedTemplateLiteralLoose([
+            c ||
+              (c = babelHelpers.taggedTemplateLiteralLoose([
                 "[push-notification] failed to get push manager",
               ])),
           ),
           null
         );
       var i = window.location.origin + window.location.pathname;
-      if (n.scope !== i) return (await Ce(), null);
+      if (n.scope !== i) return (await Se(), null);
       try {
-        return { pushSubscription: await K(n, await a) };
+        return { pushSubscription: await X(n, await a) };
       } catch (e) {
         return (
-          await Ce(),
+          await Se(),
           o("WALogger")
             .WARN(
-              c ||
-                (c = babelHelpers.taggedTemplateLiteralLoose([
+              d ||
+                (d = babelHelpers.taggedTemplateLiteralLoose([
                   "[push-notification] failed to read push subscription",
                 ])),
             )
@@ -152,135 +161,90 @@ __d(
         );
       }
     }
-    async function K(e, t) {
-      var n = o(
-        "WAWebLeftoverPushSubscriptionRemovalMark",
-      ).getLeftoverPushSubscriptionRemoval();
-      if (n == null) return t;
-      o(
-        "WAWebLeftoverPushSubscriptionRemovalMark",
-      ).getPendingLeftoverPushSubscriptionRemoval() == null && Q(n);
-      var a = (t == null ? void 0 : t.endpoint) === n;
-      await X();
-      var i = await e.pushManager.getSubscription();
-      if (i == null || i.endpoint !== n)
-        return (
-          o(
-            "WAWebLeftoverPushSubscriptionRemovalMark",
-          ).clearLeftoverPushSubscriptionRemoval(),
-          a &&
-            i == null &&
-            r("WAWebODS").incr("web.push_subscription.leftover_dropped"),
-          i
-        );
+    async function X(e, t) {
+      if (($ == null ? void 0 : $()) == null) return t;
+      var n = null;
       try {
-        var l;
-        if (
-          !(await i.unsubscribe()) &&
-          ((l = await e.pushManager.getSubscription()) == null
-            ? void 0
-            : l.endpoint) === n
-        )
-          return (
-            r("WAWebODS").incr("web.push_subscription.leftover_drop_failed"),
-            o("WALogger").WARN(
-              d ||
-                (d = babelHelpers.taggedTemplateLiteralLoose([
-                  "[push-notification] subscription left for removal still there",
-                ])),
-            ),
-            i
-          );
+        n = await o("WAPromiseTimeout").promiseTimeout(J(), w);
       } catch (e) {
-        return (
-          r("WAWebODS").incr("web.push_subscription.leftover_drop_failed"),
+        (r("WAWebODS").incr("web.push_subscription.leftover_drop_load_failed"),
           o("WALogger")
             .WARN(
               m ||
                 (m = babelHelpers.taggedTemplateLiteralLoose([
-                  "[push-notification] subscription left for removal not removed",
+                  "[push-notification] leftover drop chunk not loaded",
                 ])),
             )
-            .catching(r("getErrorSafe")(e)),
-          i
-        );
+            .catching(r("getErrorSafe")(e)));
       }
-      return (
-        o(
-          "WAWebLeftoverPushSubscriptionRemovalMark",
-        ).clearLeftoverPushSubscriptionRemoval(),
-        r("WAWebODS").incr("web.push_subscription.leftover_dropped"),
-        null
-      );
+      return ($ == null ? void 0 : $()) == null
+        ? e.pushManager.getSubscription()
+        : n == null
+          ? (Y(), t)
+          : n.dropSubscriptionBeingRemoved(e, t, z);
     }
-    function Q(e) {
-      M !== e &&
-        ((M = e),
-        r("WAWebODS").incr("web.push_subscription.leftover_cross_page_recheck"),
-        o("WAPromiseDelays")
-          .delayMs(N)
+    function Y() {
+      var e = P == null ? void 0 : P();
+      e == null ||
+        e === A ||
+        ((A = e),
+        r("WAWebODS").incr(
+          "web.push_subscription.leftover_drop_load_failed_rerun",
+        ),
+        e
+          .then(r("WAWebNoop"), r("WAWebNoop"))
           .then(function () {
-            return H();
+            return r("WAWebBrokerGlobalAppState").isLogoutInProgress
+              ? void 0
+              : z();
           })
           .catch(function (e) {
             o("WALogger")
               .WARN(
                 p ||
                   (p = babelHelpers.taggedTemplateLiteralLoose([
-                    "[push-notification] update after a removal on another page failed",
+                    "[push-notification] update after a removal without the drop chunk failed",
                   ])),
               )
               .catching(r("getErrorSafe")(e));
           }));
     }
-    async function X() {
-      var e = o(
-        "WAWebLeftoverPushSubscriptionRemovalMark",
-      ).getPendingLeftoverPushSubscriptionRemoval();
-      if (e != null) {
-        var t = e.then(
-          function () {
-            return !0;
-          },
-          function () {
-            return !0;
-          },
-        );
-        (await o("WAPromiseTimeout")
-          .promiseTimeout(t, P)
-          .catch(function () {
-            return !1;
-          })) ||
-          (r("WAWebODS").incr(
-            "web.push_subscription.leftover_drop_wait_timeout",
-          ),
-          t
-            .then(function () {
-              return H();
-            })
-            .catch(function (e) {
-              o("WALogger")
-                .WARN(
-                  _ ||
-                    (_ = babelHelpers.taggedTemplateLiteralLoose([
-                      "[push-notification] update after a late leftover removal failed",
-                    ])),
-                )
-                .catching(r("getErrorSafe")(e));
-            }));
-      }
+    function J() {
+      return r("JSResourceForInteraction")("WAWebLeftoverPushSubscriptionDrop")
+        .__setRef("WAWebSubscribePushManagerAction")
+        .load();
     }
-    async function Y(e, t, n, o, a) {
-      if (J(e, t, o)) await he(!1, a);
-      else if ((await Ce(), r("WAWebL10N").off("locale_change", ve), t))
-        await ee(e, a);
+    async function Z(e, t, n, o, a) {
+      if (te(e, t, o)) await be(!1, a);
+      else if ((await Se(), r("WAWebL10N").off("locale_change", Le), t))
+        await re(e, a);
       else if (n) {
-        await ne(o, a);
+        await ae(o, a);
         return;
-      } else o != null && (await Re());
-      o != null && t && (await se(o));
+      } else o != null && (await ke());
+      o != null && t && (await de(o));
     }
-    function J(e, t, n) {
+    function ee(e) {
+      var t,
+        n = (t = he()) == null ? void 0 : t.endpoint;
+      return r("JSResourceForInteraction")("WAWebPushSubscriptionLeftAtPairing")
+        .__setRef("WAWebSubscribePushManagerAction")
+        .load()
+        .then(function (t) {
+          return t.countPushSubscriptionLeftAtPairing(e, n);
+        })
+        .catch(function (e) {
+          o("WALogger")
+            .WARN(
+              _ ||
+                (_ = babelHelpers.taggedTemplateLiteralLoose([
+                  "[push-notification] leftover subscription counter failed to load",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e));
+        });
+    }
+    function te(e, t, n) {
       var r;
       return (
         e &&
@@ -290,21 +254,21 @@ __d(
         n != null
       );
     }
-    function Z(e) {
+    function ne(e) {
       if (n("cr:27584").shouldSubscribeWithoutBackgroundSync()) {
-        (e || n("cr:27584").preventBackgroundSyncAutoEnable(), H());
+        (e || n("cr:27584").preventBackgroundSyncAutoEnable(), z());
         return;
       }
-      var t = ++U;
-      G(async function () {
-        e ? await ee(!0, t) : await Re();
+      var t = ++H;
+      j(async function () {
+        e ? await re(!0, t) : await ke();
       });
     }
-    async function ee(e, t, n) {
+    async function re(e, t, n) {
       n === void 0 && (n = !1);
-      var a = await Ce();
+      var a = await Se();
       if (
-        (r("WAWebL10N").off("locale_change", ve),
+        (r("WAWebL10N").off("locale_change", Le),
         !(n && !a) &&
           o(
             "WAWebPushNotificationsGatingUtils",
@@ -317,7 +281,7 @@ __d(
             ? void 0
             : i.ready);
           if (s == null) return;
-          var u = await K(s, await s.pushManager.getSubscription());
+          var u = await X(s, await s.pushManager.getSubscription());
           if (u != null) return;
           var c = await o(
             "WAWebGetPushServerSettingsJob",
@@ -337,16 +301,16 @@ __d(
             m = { userVisibleOnly: !0, applicationServerKey: d },
             p = await s.pushManager.subscribe(m);
           if (n) {
-            await re(p);
+            await ie(p);
             return;
           }
-          (await te(p),
+          (await oe(p),
             e &&
             ((l = window.Notification) == null ? void 0 : l.permission) ===
               "granted"
-              ? await he(!0, t)
-              : await ye(!0),
-            await se(p));
+              ? await be(!0, t)
+              : await ve(!0),
+            await de(p));
         } catch (e) {
           o("WALogger").WARN(
             g ||
@@ -358,9 +322,9 @@ __d(
           );
         }
     }
-    async function te(e) {
-      var t = r("gkx")("15473") ? null : de();
-      ge(e.endpoint, t, { acknowledged: !1 });
+    async function oe(e) {
+      var t = r("gkx")("15473") ? null : _e();
+      Ce(e.endpoint, t, { acknowledged: !1 });
       try {
         var n = o("WAWebPushConfigLocale").getPushConfigLocale(),
           a = await (t == null
@@ -375,7 +339,7 @@ __d(
                 ])),
               a.errorText,
             )
-          : ge(e.endpoint, t, { acknowledged: !0 });
+          : Ce(e.endpoint, t, { acknowledged: !0 });
       } catch (e) {
         o("WALogger").WARN(
           y ||
@@ -387,33 +351,33 @@ __d(
         );
       }
     }
-    async function ne(e, t) {
-      if (!(await Ce())) {
-        e != null && (await Re());
+    async function ae(e, t) {
+      if (!(await Se())) {
+        e != null && (await ke());
         return;
       }
       if (e == null) {
-        await ee(!1, t, !0);
+        await re(!1, t, !0);
         return;
       }
-      await re(e);
+      await ie(e);
     }
-    async function re(e) {
+    async function ie(e) {
       var t = n("cr:27584").getPushPreferences(!1);
       if (t == null) {
-        await Re();
+        await ke();
         return;
       }
-      if (!(await se(e, t)) && !me(e.endpoint, t)) {
-        await Re();
+      if (!(await de(e, t)) && !fe(e.endpoint, t)) {
+        await ke();
         return;
       }
-      (r("WAWebL10N").off("locale_change", ve),
-        r("WAWebL10N").on("locale_change", ve),
-        ve(),
-        await oe());
+      (r("WAWebL10N").off("locale_change", Le),
+        r("WAWebL10N").on("locale_change", Le),
+        Le(),
+        await le());
     }
-    async function oe() {
+    async function le() {
       try {
         await o(
           "WAWebSetWorkerLocalStorage",
@@ -431,14 +395,14 @@ __d(
             .sendLogs("push-notification-no-sync-worker-identity-failed");
       }
     }
-    function ae() {
-      O || ((O = !0), n("cr:27584").onPushPreferencesInputsChange(ie));
+    function se() {
+      W || ((W = !0), n("cr:27584").onPushPreferencesInputsChange(ue));
     }
-    function ie() {
-      B ||
-        ((B = !0),
-        G(async function () {
-          B = !1;
+    function ue() {
+      q ||
+        ((q = !0),
+        j(async function () {
+          q = !1;
           try {
             var e,
               t,
@@ -463,10 +427,10 @@ __d(
               ? void 0
               : a.getSubscription());
             if (i) {
-              s != null ? await se(s) : de() != null && H();
+              s != null ? await de(s) : _e() != null && z();
               return;
             }
-            await le(s);
+            await ce(s);
           } catch (e) {
             o("WALogger")
               .WARN(
@@ -482,14 +446,14 @@ __d(
           }
         }));
     }
-    async function le(e) {
+    async function ce(e) {
       n("cr:27584").shouldSubscribeWithoutBackgroundSync()
-        ? await ne(e, U)
-        : e != null && pe(e.endpoint) && (await Re());
+        ? await ae(e, H)
+        : e != null && ge(e.endpoint) && (await ke());
     }
-    async function se(e, t) {
-      if ((t === void 0 && (t = de()), me(e.endpoint, t))) return ((q = 0), !0);
-      ge(e.endpoint, t, { acknowledged: !1 });
+    async function de(e, t) {
+      if ((t === void 0 && (t = _e()), fe(e.endpoint, t))) return ((V = 0), !0);
+      Ce(e.endpoint, t, { acknowledged: !1 });
       try {
         var n = await o("WAWebSetPushConfigJob").setPushConfig(
           e,
@@ -498,7 +462,7 @@ __d(
         );
         if ((n == null ? void 0 : n.errorCode) != null)
           return (
-            (q = 0),
+            (V = 0),
             o("WALogger")
               .WARN(
                 v ||
@@ -512,11 +476,11 @@ __d(
             !1
           );
       } catch (e) {
-        return (ue(e), !1);
+        return (me(e), !1);
       }
-      return ((q = 0), ge(e.endpoint, t, { acknowledged: !0 }), !0);
+      return ((V = 0), Ce(e.endpoint, t, { acknowledged: !0 }), !0);
     }
-    function ue(e) {
+    function me(e) {
       var t = o("WALogger")
         .WARN(
           S ||
@@ -525,59 +489,59 @@ __d(
             ])),
         )
         .catching(r("getErrorSafe")(e));
-      if (D == null || !ce(e)) {
-        ((q = 0), t.sendLogs("push-notification-preferences-sync-failed"));
+      if (D == null || !pe(e)) {
+        ((V = 0), t.sendLogs("push-notification-preferences-sync-failed"));
         return;
       }
-      if (!W) {
-        if (q >= $) {
-          ((q = 0), t.sendLogs("push-notification-preferences-sync-failed"));
+      if (!U) {
+        if (V >= M) {
+          ((V = 0), t.sendLogs("push-notification-preferences-sync-failed"));
           return;
         }
-        (q++,
-          (W = !0),
+        (V++,
+          (U = !0),
           D.once("open_socket_stream_from_bridge", function () {
-            ((W = !1), ie());
+            ((U = !1), ue());
           }));
       }
     }
-    function ce(e) {
+    function pe(e) {
       return (
         e instanceof o("WAErrors").Disconnected ||
-        (e instanceof Error && x.test(e.message))
+        (e instanceof Error && N.test(e.message))
       );
     }
-    function de() {
+    function _e() {
       return n("cr:27584").getPushPreferences(r("gkx")("15473"));
     }
-    function me(e, t) {
-      var n = _e();
+    function fe(e, t) {
+      var n = he();
       return n == null
         ? t == null
         : n.acknowledged &&
             n.endpoint === e &&
             n.pushPreferences === (t != null ? t : null);
     }
-    function pe(e) {
-      var t = _e();
+    function ge(e) {
+      var t = he();
       return t != null && t.endpoint === e && t.pushPreferences != null;
     }
-    function _e() {
+    function he() {
       var e;
       return (e = o("WAWebPersistedPrefObject").readPersistedPrefObject(
-        A,
-        fe,
+        O,
+        ye,
         "push-notification-acknowledged-preferences-malformed",
         { ignoreCache: !0 },
       )) != null
         ? e
         : o("WAWebPersistedPrefObject").readPersistedPrefObject(
-            A,
-            fe,
+            O,
+            ye,
             "push-notification-acknowledged-preferences-malformed",
           );
     }
-    function fe(e) {
+    function ye(e) {
       var t = e.acknowledged,
         n = e.endpoint,
         r = e.pushPreferences;
@@ -589,24 +553,24 @@ __d(
             pushPreferences: r != null ? r : null,
           };
     }
-    function ge(e, t, n) {
+    function Ce(e, t, n) {
       var r = n.acknowledged;
-      o("WAWebPersistedPrefObject").writePersistedPrefObject(A, {
+      o("WAWebPersistedPrefObject").writePersistedPrefObject(O, {
         acknowledged: r,
         endpoint: e,
         pushPreferences: t != null ? t : null,
       });
     }
-    async function he(e, t) {
-      if ((await Ce(), !r("gkx")("15473"))) {
-        await ye(e);
+    async function be(e, t) {
+      if ((await Se(), !r("gkx")("15473"))) {
+        await ve(e);
         return;
       }
-      (r("WAWebL10N").off("locale_change", ve),
-        r("WAWebL10N").on("locale_change", ve));
-      var n = await be(),
-        a = await ve();
-      if (!(!n || !a || t !== U))
+      (r("WAWebL10N").off("locale_change", Le),
+        r("WAWebL10N").on("locale_change", Le));
+      var n = await Re(),
+        a = await Le();
+      if (!(!n || !a || t !== H))
         try {
           await o(
             "WAWebSetWorkerLocalStorage",
@@ -626,15 +590,15 @@ __d(
               );
         }
     }
-    async function ye(e) {
+    async function ve(e) {
       (e && (await o("WAWebSetWorkerLocalStorage").setWorkerLocalStorage()),
         n("cr:27584").updateOfflineNotificationL10nStrings(),
         r("WAWebL10N").on("locale_change", function () {
           n("cr:27584").updateOfflineNotificationL10nStrings();
         }));
     }
-    async function Ce() {
-      r("WAWebL10N").off("locale_change", ve);
+    async function Se() {
+      r("WAWebL10N").off("locale_change", Le);
       try {
         return (
           await o(
@@ -660,7 +624,7 @@ __d(
         );
       }
     }
-    async function be() {
+    async function Re() {
       try {
         return (
           await o(
@@ -684,10 +648,10 @@ __d(
         );
       }
     }
-    async function ve() {
+    async function Le() {
       var e = !1;
       return (
-        (F = F.then(async function () {
+        (B = B.then(async function () {
           try {
             (await n(
               "cr:27584",
@@ -706,17 +670,17 @@ __d(
                 .sendLogs("push-notification-l10n-refresh-failed");
           }
         })),
-        await F,
+        await B,
         e
       );
     }
-    function Se() {
-      return (++U, G(Re));
+    function Ee() {
+      return (++H, j(ke));
     }
-    async function Re() {
+    async function ke() {
       if (
-        (await Ce(),
-        r("WAWebL10N").off("locale_change", ve),
+        (await Se(),
+        r("WAWebL10N").off("locale_change", Le),
         !o(
           "WAWebPushNotificationsGatingUtils",
         ).canSupportOfflineNotifications())
@@ -754,11 +718,11 @@ __d(
         );
       }
     }
-    ((l.SubscribePushManagerUserPrefs = w),
-      (l.updatePushManager = H),
-      (l.handleOfflineNotifications = Z),
-      (l.syncCurrentPushPreferences = ie),
-      (l.unsubscribePushManager = Se));
+    ((l.SubscribePushManagerUserPrefs = F),
+      (l.updatePushManager = z),
+      (l.handleOfflineNotifications = ne),
+      (l.syncCurrentPushPreferences = ue),
+      (l.unsubscribePushManager = Ee));
   },
   98,
 );

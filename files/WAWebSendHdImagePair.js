@@ -102,10 +102,10 @@ __d(
         m = t.childPrep,
         p = t.fileOrigin,
         _ = t.options,
-        f = t.parentSend,
-        g;
+        g = t.parentSend,
+        h;
       try {
-        g = await f;
+        h = await g;
       } catch (t) {
         o("WALogger")
           .ERROR(
@@ -118,25 +118,27 @@ __d(
           .sendLogs("dual-uploads-send-parent-failed");
         return;
       }
-      var h = (n = g) == null || (n = n.msg) == null ? void 0 : n.id;
+      var y = (n = h) == null || (n = n.msg) == null ? void 0 : n.id;
       if (
-        h == null ||
-        ((a = g) == null ? void 0 : a.messageSendResult) !==
+        y == null ||
+        ((a = h) == null ? void 0 : a.messageSendResult) !==
           o("WAWebSendMsgResultAction").SendMsgResult.OK
       ) {
         o("WALogger")
           .LOG(
             s ||
               (s = babelHelpers.taggedTemplateLiteralLoose([
-                "[dual-uploads] parent send did not land, dropping the HD child",
+                "[dual-uploads] parent send did not land, dropping the HD child: ",
+                "",
               ])),
+            f(h, y != null),
           )
           .sendLogs("dual-uploads-send-parent-not-acked");
         return;
       }
-      var y;
+      var C;
       try {
-        y = await m.sendToChat({
+        C = await m.sendToChat({
           chat: d,
           options: {
             addEvenWhilePreparing: _.addEvenWhilePreparing,
@@ -146,7 +148,7 @@ __d(
             fileOrigin: p,
             isScheduledMsg: _.isScheduledMsg,
             pairedMediaType: "HD_IMAGE_CHILD",
-            parentMsgKey: h,
+            parentMsgKey: y,
             pathfinderAccountToken: _.pathfinderAccountToken,
             provenanceDetectionPromise: _.provenanceDetectionPromise,
             scheduledTimestampS: _.scheduledTimestampS,
@@ -170,7 +172,7 @@ __d(
           .sendLogs("dual-uploads-send-child-failed");
         return;
       }
-      ((i = y) == null ? void 0 : i.messageSendResult) !==
+      ((i = C) == null ? void 0 : i.messageSendResult) !==
         o("WAWebSendMsgResultAction").SendMsgResult.OK &&
         o("WALogger")
           .LOG(
@@ -179,12 +181,39 @@ __d(
                 "[dual-uploads] HD child send did not land: ",
                 "",
               ])),
-            String((l = y) == null ? void 0 : l.messageSendResult),
+            String((l = C) == null ? void 0 : l.messageSendResult),
           )
           .sendLogs("dual-uploads-send-child-not-acked", {
             sampling: 0.01,
             sendLogsType: o("WALogger").SendLogsType.COUNTING_STAT,
           });
+    }
+    function f(e, t) {
+      var n,
+        r,
+        a,
+        i = e == null ? void 0 : e.messageSendResult,
+        l =
+          i == null
+            ? "missing"
+            : o("WAWebSendMsgResultAction").SendMsgResult.getName(i),
+        s = (n = e == null ? void 0 : e.failureReason) != null ? n : "none",
+        u = String(
+          (r = e == null ? void 0 : e.ackErrorCode) != null ? r : "none",
+        ),
+        c = (a = e == null ? void 0 : e.failureErrorName) != null ? a : "none";
+      return (
+        "result=" +
+        l +
+        " has_parent_key=" +
+        String(t) +
+        " failure_reason=" +
+        s +
+        " ack_error_code=" +
+        u +
+        " failure_error_name=" +
+        c
+      );
     }
     ((l.shouldSendAsHdImagePair = d),
       (l.getParentPlaceholderProps = m),

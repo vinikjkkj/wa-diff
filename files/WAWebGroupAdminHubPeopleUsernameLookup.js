@@ -15,9 +15,10 @@ __d(
           fetch: { username: !0 },
           withoutRetry: !0,
         }),
-        i = a.response,
-        l = new Set();
-      for (var s of i != null ? i : []) {
+        i = a.response;
+      if (i == null) return null;
+      var l = new Set();
+      for (var s of i) {
         var u = s.jid,
           c = s.username_info,
           d = o("WAJids").interpretAndValidateJid(u);

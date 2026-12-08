@@ -132,24 +132,25 @@ __d(
         (e.isDirect === !0 || o.status === "applied" || i != null)
       ) {
         var l = d(t(o.from), a, i);
-        if (o.status === "adjusted" && e.isDirect !== !0) {
-          var _ = t(o.requested);
-          return p(
-            l,
-            r
-              ? s._(/*BTDS*/ "")
-              : s._(/*BTDS*/ "", [s._param("requested amount", _)]),
-          );
-        }
-        return l;
+        return o.status === "adjusted" && e.isDirect !== !0
+          ? p(
+              l,
+              r
+                ? s._(/*BTDS*/ "")
+                : s._(/*BTDS*/ "", [
+                    s._param("requested amount", t(o.requested)),
+                    s._param("new amount", a),
+                  ]),
+            )
+          : l;
       }
       if (n === "undo")
         return o.status !== "adjusted"
           ? m(a, i)
           : p(
               s._(/*BTDS*/ "", [
-                s._param("amount", a),
                 s._param("requested", t(o.requested)),
+                s._param("amount", a),
               ]),
               (i == null ? void 0 : i.kind) === "fixed"
                 ? s._(/*BTDS*/ "", [s._param("total budget", i.totalDisplay)])
@@ -158,10 +159,10 @@ __d(
                   : null,
             );
       if (r) return s._(/*BTDS*/ "", [s._param("amount", a)]);
-      var f = t(o.requested);
+      var _ = t(o.requested);
       return e.isClamped === !0
-        ? s._(/*BTDS*/ "", [s._param("amount", a), s._param("requested", f)])
-        : s._(/*BTDS*/ "", [s._param("amount", a), s._param("requested", f)]);
+        ? s._(/*BTDS*/ "", [s._param("amount", a), s._param("requested", _)])
+        : s._(/*BTDS*/ "", [s._param("requested", _), s._param("amount", a)]);
     }
     var f = { describeProposal: g, describeRefusal: c, describeResult: _ };
     function g(e, t) {
@@ -249,17 +250,17 @@ __d(
         var i =
           r.note != null
             ? s._(/*BTDS*/ "", [
-                s._param("to", a.to),
                 s._param("requested", a.requested),
+                s._param("to", a.to),
               ])
             : r.budgetSideEffect != null
               ? s._(/*BTDS*/ "", [
-                  s._param("to", a.to),
                   s._param("requested", a.requested),
+                  s._param("to", a.to),
                 ])
               : s._(/*BTDS*/ "", [
-                  s._param("to", a.to),
                   s._param("requested", a.requested),
+                  s._param("to", a.to),
                 ]);
         return S(i, o);
       } else if (n === "undo") {
@@ -272,7 +273,13 @@ __d(
         return S(l, o);
       } else if (r.status === "applied")
         return S(s._(/*BTDS*/ "", [s._param("goal", a.to)]), o);
-      return S(s._(/*BTDS*/ "", [s._param("goal", a.to)]), o);
+      return S(
+        s._(/*BTDS*/ "", [
+          s._param("goal", a.to),
+          s._param("requested goal", a.requested),
+        ]),
+        o,
+      );
     }
     function L(e) {
       return (
@@ -336,14 +343,17 @@ __d(
             ? s._(/*BTDS*/ "", [s._param("button", o.to)])
             : n === "undo" && r.status === "adjusted"
               ? s._(/*BTDS*/ "", [
-                  s._param("to", o.to),
                   s._param("requested", o.requested),
+                  s._param("to", o.to),
                 ])
               : n === "undo"
                 ? s._(/*BTDS*/ "", [s._param("button", o.to)])
                 : r.status === "applied"
                   ? s._(/*BTDS*/ "", [s._param("button", o.to)])
-                  : s._(/*BTDS*/ "", [s._param("button", o.to)]);
+                  : s._(/*BTDS*/ "", [
+                      s._param("button", o.to),
+                      s._param("requested button", o.requested),
+                    ]);
     }
     var D = { describeProposal: k, describeRefusal: I, describeResult: T };
     function x(e, t) {
@@ -445,6 +455,13 @@ __d(
         (r.status === "applied" || r.status === "adjusted")
       )
         return s._(/*BTDS*/ "", [
+          s._enum(r.field, {
+            audience_age: "Audience age",
+            audience_custom: "Custom audience",
+            audience_gender: "Audience gender",
+            audience_interests: "Audience interests",
+            audience_location: "Audience location",
+          }),
           s._param("from", o.from),
           s._param("to", o.to),
         ]);
@@ -458,22 +475,73 @@ __d(
           i = (a = r.sanitized) != null ? a : [];
         return i.length === 0
           ? s._(/*BTDS*/ "", [
-              s._param("to", o.to),
+              s._enum(r.field, {
+                audience_age: "Audience age",
+                audience_custom: "Custom audience",
+                audience_gender: "Audience gender",
+                audience_interests: "Audience interests",
+                audience_location: "Audience location",
+              }),
               s._param("requested", o.requested),
+              s._param("to", o.to),
             ])
           : s._(/*BTDS*/ "", [
-              s._param("to", o.to),
+              s._enum(r.field, {
+                audience_age: "Audience age",
+                audience_custom: "Custom audience",
+                audience_gender: "Audience gender",
+                audience_interests: "Audience interests",
+                audience_location: "Audience location",
+              }),
               s._param("requested", o.requested),
+              s._param("to", o.to),
             ]);
       } else if (n === "undo") {
         var l,
           c = (l = r.sanitized) != null ? l : [];
         return c.length === 0
-          ? s._(/*BTDS*/ "", [s._param("to", o.to)])
-          : s._(/*BTDS*/ "", [s._param("to", o.to)]);
+          ? s._(/*BTDS*/ "", [
+              s._enum(r.field, {
+                audience_age: "Audience age",
+                audience_custom: "Custom audience",
+                audience_gender: "Audience gender",
+                audience_interests: "Audience interests",
+                audience_location: "Audience location",
+              }),
+              s._param("to", o.to),
+            ])
+          : s._(/*BTDS*/ "", [
+              s._enum(r.field, {
+                audience_age: "Audience age",
+                audience_custom: "Custom audience",
+                audience_gender: "Audience gender",
+                audience_interests: "Audience interests",
+                audience_location: "Audience location",
+              }),
+              s._param("to", o.to),
+            ]);
       } else if (r.status === "applied")
-        return s._(/*BTDS*/ "", [s._param("to", o.to)]);
-      return s._(/*BTDS*/ "", [s._param("to", o.to)]);
+        return s._(/*BTDS*/ "", [
+          s._enum(r.field, {
+            audience_age: "Audience age",
+            audience_custom: "Custom audience",
+            audience_gender: "Audience gender",
+            audience_interests: "Audience interests",
+            audience_location: "Audience location",
+          }),
+          s._param("to", o.to),
+        ]);
+      return s._(/*BTDS*/ "", [
+        s._enum(r.field, {
+          audience_age: "Audience age",
+          audience_custom: "Custom audience",
+          audience_gender: "Audience gender",
+          audience_interests: "Audience interests",
+          audience_location: "Audience location",
+        }),
+        s._param("to", o.to),
+        s._param("requested", o.requested),
+      ]);
     }
     function O(e) {
       var t;
@@ -530,34 +598,43 @@ __d(
             ? s._(/*BTDS*/ "", [s._param("wiped", n.join(", "))])
             : s._(/*BTDS*/ "");
     }
-    var U = {
+    function U(e, t) {
+      var n = e.action,
+        r = e.receipt;
+      return n === "apply" &&
+        r.status === "refused" &&
+        r.reason === "SAC_RESTRICTED"
+        ? s._(/*BTDS*/ "")
+        : F(e, t);
+    }
+    var V = {
         describeProposal: x,
         describeRefusal: A,
         describeResult: F,
         describeUndoDisclosure: O,
       },
-      V = {
+      H = {
         describeProposal: w,
         describeRefusal: A,
         describeResult: F,
         describeUndoDisclosure: O,
       },
-      H = {
+      G = {
         describeProposal: $,
         describeRefusal: A,
         describeResult: F,
         describeUndoDisclosure: O,
       },
-      G = {
+      z = {
         describeProposal: M,
         describeRefusal: A,
         describeResult: F,
         describeUndoDisclosure: O,
       },
-      z = {
+      j = {
         describeProposal: N,
         describeRefusal: A,
-        describeResult: F,
+        describeResult: U,
         describeUndoDisclosure: O,
         describeValue: P,
       };
@@ -586,11 +663,12 @@ __d(
       (l.describeLWIAudienceResult = F),
       (l.describeLWIAudienceUndoDisclosure = O),
       (l.describeLWIAudienceRegulated = q),
-      (l.audienceAgeFieldCopy = U),
-      (l.audienceCustomFieldCopy = V),
-      (l.audienceGenderFieldCopy = H),
-      (l.audienceInterestsFieldCopy = G),
-      (l.audienceLocationFieldCopy = z));
+      (l.describeLWIAudienceLocationResult = U),
+      (l.audienceAgeFieldCopy = V),
+      (l.audienceCustomFieldCopy = H),
+      (l.audienceGenderFieldCopy = G),
+      (l.audienceInterestsFieldCopy = z),
+      (l.audienceLocationFieldCopy = j));
   },
   226,
 );

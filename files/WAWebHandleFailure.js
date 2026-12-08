@@ -8,6 +8,7 @@ __d(
     "WAWebBackendApi",
     "WAWebBackendEventBus",
     "WAWebChatdLoginIdentity",
+    "WAWebChatdLoginOutcomeCounters",
     "WAWebCoreActionsODS",
     "WAWebE2ETestPairingConstants",
     "WAWebFailureErrorCodes",
@@ -108,9 +109,11 @@ __d(
                   o("WAWebAppCommsCloseReason").AppCommsCloseReason
                     .ClientFailureNotAuthorized,
                 ),
-              await o(
-                "WAWebSocketModel",
-              ).Socket.clearCredentialsAndStoredData(),
+              await o("WAWebSocketModel").Socket.clearCredentialsAndStoredData(
+                void 0,
+                null,
+                "failure_stanza",
+              ),
               o("WAWebBackendEventBus").BackendEventBus.triggerLogout());
             break;
           case o("WAWebFailureErrorCodes").FAILURE_REASON.REASON_CLIENT_TOO_OLD:
@@ -253,7 +256,7 @@ __d(
           ).wasLastChatdLoginDecidedByGk(),
           usedLid: o("WAWebChatdLoginIdentity").didLastChatdLoginUseLid(),
         });
-        o("WALogger")
+        (o("WALogger")
           .LOG(
             _ ||
               (_ = babelHelpers.taggedTemplateLiteralLoose([
@@ -264,7 +267,8 @@ __d(
             t,
             e,
           )
-          .sendLogs(t);
+          .sendLogs(t),
+          o("WAWebChatdLoginOutcomeCounters").countChatdLoginRefused());
       }
     }
     async function v(e) {
@@ -298,6 +302,7 @@ __d(
         await o("WAWebSocketModel").Socket.clearCredentialsAndStoredData(
           o("WAWebLogoutReasonConstants").LogoutReason.AccountLocked,
           l,
+          "failure_stanza",
         ),
         o("WAWebBackendEventBus").BackendEventBus.triggerLogout());
     }

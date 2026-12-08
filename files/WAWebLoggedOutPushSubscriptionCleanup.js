@@ -4,27 +4,38 @@ __d(
     "WALogger",
     "WAWebLeftoverPushSubscriptionRemovalMark",
     "WAWebLoggedOutIsRegisteredCheck",
+    "WAWebLoggedOutStoredAccountId",
     "WAWebODS",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     var e;
-    async function s(e, t, n) {
+    async function s(e, t, n, r) {
       if (!(await u(e))) {
-        d("unsubscribe_skipped", t);
+        n() || d("unsubscribe_skipped", t);
         return;
       }
-      if (!o("WAWebLoggedOutIsRegisteredCheck").isRegisteredLightweight()) {
-        var r = e.unsubscribe();
-        o(
-          "WAWebLeftoverPushSubscriptionRemovalMark",
-        ).markLeftoverPushSubscriptionRemoval(e.endpoint, r);
-        var a = await r.finally(
-          o("WAWebLeftoverPushSubscriptionRemovalMark")
-            .clearLeftoverPushSubscriptionRemoval,
-        );
-        n() || d(a ? "unsubscribed" : "unsubscribe_false", t);
+      if (
+        o("WAWebLoggedOutIsRegisteredCheck").isRegisteredLightweight() &&
+        (r == null ||
+          o("WAWebLoggedOutStoredAccountId").readStoredAccountId() !== r)
+      ) {
+        m(t);
+        return;
       }
+      var a = e.unsubscribe();
+      o(
+        "WAWebLeftoverPushSubscriptionRemovalMark",
+      ).markLeftoverPushSubscriptionRemoval(e.endpoint, a);
+      var i = await a.finally(
+        o("WAWebLeftoverPushSubscriptionRemovalMark")
+          .clearLeftoverPushSubscriptionRemoval,
+      );
+      if (n()) {
+        i && d("unsubscribed_late", t);
+        return;
+      }
+      d(i ? "unsubscribed" : "unsubscribe_false", t);
     }
     async function u(e) {
       var t,
@@ -91,6 +102,19 @@ __d(
                 ));
           break e;
         }
+        if (e === "unsubscribed_late") {
+          (r("WAWebODS").incr(
+            "web.push_subscription.leftover_unsubscribed_late",
+          ),
+            n
+              ? r("WAWebODS").incr(
+                  "web.push_subscription.leftover_unsubscribed_late.root",
+                )
+              : r("WAWebODS").incr(
+                  "web.push_subscription.leftover_unsubscribed_late.login",
+                ));
+          break e;
+        }
         if (e === "unsubscribe_failed") {
           (r("WAWebODS").incr(
             "web.push_subscription.leftover_unsubscribe_failed",
@@ -109,6 +133,18 @@ __d(
             e,
         );
       }
+    }
+    function m(e) {
+      (r("WAWebODS").incr(
+        "web.push_subscription.leftover_unsubscribe_skipped_session",
+      ),
+        e === "root"
+          ? r("WAWebODS").incr(
+              "web.push_subscription.leftover_unsubscribe_skipped_session.root",
+            )
+          : r("WAWebODS").incr(
+              "web.push_subscription.leftover_unsubscribe_skipped_session.login",
+            ));
     }
     ((l.removeLeftoverPushSubscription = s), (l.countUnsubscribeFailure = c));
   },

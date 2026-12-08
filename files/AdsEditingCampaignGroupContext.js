@@ -213,24 +213,7 @@ __d(
                 this.campaignIDsForSelectedCampaignGroupsSelector,
                 r("campaignRecordStoreThunkSelector"),
               ],
-              function (t, n) {
-                return t.match({
-                  loaded: function (t) {
-                    var e = t.map(function (e) {
-                      return n(e);
-                    });
-                    return o("AdsLoadObjectUtils").all(e);
-                  },
-                  loading: function () {
-                    return r("LoadObject").loading({ creatorModuleID: i.id });
-                  },
-                  error: function (t) {
-                    return r("LoadObject").withError(t, {
-                      creatorModuleID: i.id,
-                    });
-                  },
-                });
-              },
+              f,
               { name: i.id + ".campaignsForSelectedCampaignGroupsSelector" },
             )),
             (this.adAccountErrorsSelector = r("adsCreateSelector")(
@@ -268,6 +251,10 @@ __d(
           (t.getCheckedCampaignIDsForCampaignGroupsSelector = function () {
             return u();
           }),
+          (t.getCheckedCampaignsForCampaignGroupSelectionSelector =
+            function () {
+              return g();
+            }),
           e
         );
       })(),
@@ -348,6 +335,47 @@ __d(
         },
         { name: i.id + ".selectedAdAccountIDSelector" },
       );
+    function f(e, t) {
+      return e.match({
+        loaded: function (n) {
+          var e = n.map(function (e) {
+            return t(e);
+          });
+          return o("AdsLoadObjectUtils").all(e);
+        },
+        loading: function () {
+          return r("LoadObject").loading({ creatorModuleID: i.id });
+        },
+        error: function (t) {
+          return r("LoadObject").withError(t, { creatorModuleID: i.id });
+        },
+      });
+    }
+    var g = r("memoize")(function () {
+      return r("adsCreateSelector")(
+        [
+          _,
+          r("AdsCampaignCombinedListStore")
+            .getForAdmittedCampaignGroupSelectionSelector,
+          r("campaignRecordStoreThunkSelector"),
+        ],
+        function (t, n, a) {
+          return function (e) {
+            if (t == null)
+              return r("LoadObject").loading({ creatorModuleID: i.id });
+            var l = n(t, e);
+            if (l == null)
+              return r("LoadObject").empty({ creatorModuleID: i.id });
+            if (o("AdsLoadStateUtils_LEGACY").anyLoading(l))
+              return r("LoadObject").loading({ creatorModuleID: i.id });
+            var s = r("adsStoreFlattenLists")(l),
+              u = r("LoadObject").withValue(s, { creatorModuleID: i.id });
+            return f(u, a);
+          };
+        },
+        { name: i.id },
+      );
+    });
     l.default = s;
   },
   98,

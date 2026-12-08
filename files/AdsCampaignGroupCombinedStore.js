@@ -8,6 +8,7 @@ __d(
     "AdsObjectTypes",
     "AdsPEBaseCombinedTableStore",
     "AdsPECampaignGroupLiveTableStore",
+    "FBLogger",
     "LoadObject",
     "adsCreateStoreThunkSelector",
     "adsUEditorSlowSelectorsLogging",
@@ -16,7 +17,8 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s = (function (e) {
+      s = new Set(),
+      u = (function (e) {
         function t() {
           for (var t, n = arguments.length, o = new Array(n), a = 0; a < n; a++)
             o[a] = arguments[a];
@@ -82,11 +84,35 @@ __d(
           (n.getCachedByFieldsWithStrongID = function (t, n) {
             var e = t.fbid,
               o = t.type;
-            return typeof e != "string" ||
+            if (
+              typeof e != "string" ||
               e === "" ||
               o !== r("AdsObjectTypes").CAMPAIGN_GROUP
+            ) {
+              var a = "wrong_level";
+              return (
+                typeof e != "string"
+                  ? (a = "invalid_fbid_type")
+                  : e === "" && (a = "empty_fbid"),
+                s.has(a) ||
+                  (s.add(a),
+                  r("FBLogger")(
+                    "ads",
+                    "campaign_group_cached_fields_strong_id_rejected",
+                  ).warn("Rejected strong campaign ID: %s", a)),
+                r("LoadObject").empty({ creatorModuleID: i.id })
+              );
+            }
+            return this.getCachedByFields(e, n);
+          }),
+          (n.getRecordWithStrongID = function (t) {
+            var e = t.fbid,
+              n = t.type;
+            return typeof e != "string" ||
+              e === "" ||
+              n !== r("AdsObjectTypes").CAMPAIGN_GROUP
               ? r("LoadObject").empty({ creatorModuleID: i.id })
-              : this.getCachedByFields(e, n);
+              : this.getRecord(e);
           }),
           (n.getAllByFields = function (n, a) {
             return (
@@ -141,9 +167,9 @@ __d(
           t
         );
       })(r("AdsPEBaseCombinedTableStore"));
-    s.__moduleID = i.id;
-    var u = new s(e || (e = r("AdsDataAtom")));
-    l.default = u;
+    u.__moduleID = i.id;
+    var c = new u(e || (e = r("AdsDataAtom")));
+    l.default = c;
   },
   98,
 );

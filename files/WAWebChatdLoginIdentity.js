@@ -27,11 +27,12 @@ __d(
       _ = !1,
       f = !1,
       g = !1,
-      h = !1;
-    function y() {
+      h = !1,
+      y = !1;
+    function C() {
       var e;
-      _ = !f && E();
-      var t = R(_);
+      _ = !f && I();
+      var t = E(_);
       if (((p = t != null), t != null))
         return {
           username: parseInt(t.user, 10),
@@ -44,7 +45,7 @@ __d(
         device: (e = n.device) != null ? e : s,
       };
     }
-    function C(t) {
+    function b(t) {
       return m.has(t)
         ? h
           ? ((h = !1),
@@ -58,6 +59,7 @@ __d(
             : ((f = !0),
               (p = !1),
               (h = !0),
+              (y = _),
               o("WALogger").LOG(
                 e ||
                   (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -73,19 +75,30 @@ __d(
               !0)
         : !1;
     }
-    function b() {
+    function v() {
       h = !1;
     }
-    function v() {
+    function S() {
       return p;
     }
-    function S() {
+    function R() {
       return _;
     }
-    function R(e) {
+    function L() {
+      return h
+        ? y
+          ? "pn_retry_after_gk_decided_lid"
+          : "other"
+        : _
+          ? p
+            ? "gk_decided_lid"
+            : "gk_decided_pn"
+          : "other";
+    }
+    function E(e) {
       if (
         f ||
-        (!L(e) && o("WAWebUserPrefsMeUser").getMaybeMeDevicePn() != null)
+        (!k(e) && o("WAWebUserPrefsMeUser").getMaybeMeDevicePn() != null)
       )
         return null;
       var t = o("WAWebUserPrefsMeUser").getMaybeMeDeviceLid(!1);
@@ -99,22 +112,23 @@ __d(
         t
       );
     }
-    function L(e) {
+    function k(e) {
       return e
         ? r("gkx")("29346")
         : o("WAWebABProps").getABPropConfigValue("prefer_lid_for_chatd_login");
     }
-    function E() {
+    function I() {
       return (
         !o("WAWebRuntimeEnvironmentUtils").isWorker() &&
         !o("WAWebABPropsLocalStorage").isABPropsAfterFirstSync()
       );
     }
-    ((l.getChatdLoginIdentity = y),
-      (l.maybeFallBackToPnLogin = C),
-      (l.onChatdLoginSucceeded = b),
-      (l.didLastChatdLoginUseLid = v),
-      (l.wasLastChatdLoginDecidedByGk = S));
+    ((l.getChatdLoginIdentity = C),
+      (l.maybeFallBackToPnLogin = b),
+      (l.onChatdLoginSucceeded = v),
+      (l.didLastChatdLoginUseLid = S),
+      (l.wasLastChatdLoginDecidedByGk = R),
+      (l.getLastChatdLoginKind = L));
   },
   98,
 );

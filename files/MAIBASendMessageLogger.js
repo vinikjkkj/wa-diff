@@ -476,33 +476,42 @@ __d(
       ((k = y), R(y), ee(d, y), s && T.add(y));
       var C = o("ALToolTab").getCurrentToolTab(),
         b = C.tab,
-        v = C.tool;
+        v = C.tool,
+        S = {
+          contains_attachment: t,
+          contains_quote: g != null,
+          conversation_id: a,
+          is_shadow_traffic: c === "SHADOW",
+          is_v3_flow: s,
+          is_web_platform_chat: !0,
+          message_source: i ? "out_of_chat" : "chat",
+          offline_threading_id: d,
+          prompt_index: _ != null ? _ : null,
+          quote_from_out_of_chat:
+            g != null && g.source
+              ? (g == null ? void 0 : g.source) === "FROM_PAGE"
+              : null,
+        },
+        L = v != null ? v : null;
+      L != null && L !== "" && ((S.app_surface = L), (S.referrer_tool = L));
+      var I = b != null ? b : null;
+      I != null && I !== "" && (S.referrer_tab = I);
+      var D = n != null ? n : null;
+      D != null && D !== "" && (S.entrypoint = D);
+      var x = c != null ? c : null;
+      (x != null &&
+        x !== "" &&
+        ((S.message_type = x), (S.client_message_type = x)),
+        m != null &&
+          m !== "" &&
+          (S.originating_mid_chat_prompt_bot_response_id = m),
+        p != null && p !== "" && (S.prompt_id = p));
+      var $ = f != null ? f : null;
       return (
+        $ != null && $ !== "" && (S.prompt_source = $),
         r("AdsPerfInteractionsController").addCustomInteractionAnnotation(
           o("MAIBAObservabilityUtils").getMAIBASendMessageComponentName(),
-          {
-            app_surface: v,
-            contains_attachment: t,
-            contains_quote: g != null,
-            conversation_id: a,
-            entrypoint: n != null ? n : "",
-            is_shadow_traffic: c === "SHADOW",
-            is_v3_flow: s,
-            is_web_platform_chat: !0,
-            message_source: i ? "out_of_chat" : "chat",
-            message_type: c != null ? c : "",
-            offline_threading_id: d,
-            originating_mid_chat_prompt_bot_response_id: m != null ? m : "",
-            prompt_id: p != null ? p : "",
-            prompt_index: _ != null ? _ : null,
-            prompt_source: f != null ? f : "",
-            quote_from_out_of_chat:
-              g != null && g.source
-                ? (g == null ? void 0 : g.source) === "FROM_PAGE"
-                : null,
-            referrer_tab: b != null ? b : "",
-            referrer_tool: v != null ? v : "",
-          },
+          S,
         ),
         h != null &&
           r("InteractionTracingMetrics").addAnnotation(
@@ -564,12 +573,23 @@ __d(
       if (e != null) {
         if (
           (D(e),
+          r("InteractionTracingMetrics").addAnnotation(
+            e,
+            "client_terminal_outcome",
+            t,
+          ),
           n != null &&
-            r("InteractionTracingMetrics").addAnnotation(
+            n !== "" &&
+            (r("InteractionTracingMetrics").addAnnotation(
               e,
               "terminal_reason",
               n,
             ),
+            r("InteractionTracingMetrics").addAnnotation(
+              e,
+              "client_terminal_reason",
+              n,
+            )),
           t === "FAIL")
         )
           r("InteractionTracingMetrics").addMetadata(e, "isError", 1);
@@ -593,7 +613,25 @@ __d(
       (D(e), $(e));
     }
     function ce(e, t) {
-      (t != null && (D(t), $(t)),
+      (t != null &&
+        (r("InteractionTracingMetrics").addAnnotation(
+          t,
+          "client_terminal_outcome",
+          "FAIL",
+        ),
+        r("InteractionTracingMetrics").addAnnotation(
+          t,
+          "client_error_source",
+          "mutation",
+        ),
+        e.message !== "" &&
+          r("InteractionTracingMetrics").addAnnotation(
+            t,
+            "client_error_message",
+            e.message,
+          ),
+        D(t),
+        $(t)),
         r("AdsPerfInteractionsController").annotateFailure(
           o("MAIBAObservabilityUtils").getMAIBASendMessageComponentName(),
           i.id,
@@ -669,7 +707,17 @@ __d(
         ),
         r("InteractionTracingMetrics").addAnnotation(
           n,
+          "client_terminal_outcome",
+          "FAIL",
+        ),
+        r("InteractionTracingMetrics").addAnnotation(
+          n,
           "terminal_reason",
+          "mutation_error",
+        ),
+        r("InteractionTracingMetrics").addAnnotation(
+          n,
+          "client_terminal_reason",
           "mutation_error",
         ),
         r("InteractionTracingMetrics").addAnnotation(
@@ -679,9 +727,20 @@ __d(
         ),
         r("InteractionTracingMetrics").addAnnotation(
           n,
-          "error_message",
-          e.message,
+          "client_error_source",
+          "mutation",
         ),
+        e.message !== "" &&
+          (r("InteractionTracingMetrics").addAnnotation(
+            n,
+            "error_message",
+            e.message,
+          ),
+          r("InteractionTracingMetrics").addAnnotation(
+            n,
+            "client_error_message",
+            e.message,
+          )),
         r("InteractionTracingMetrics").addMetadata(n, "errorComponent", i.id),
         r("AdsPerfInteractionsController").annotateFailure(
           o("MAIBAObservabilityUtils").getMAIBASendMessageComponentName(),
@@ -702,6 +761,17 @@ __d(
           "error_source",
           "subscription",
         ),
+        r("InteractionTracingMetrics").addAnnotation(
+          n,
+          "client_error_source",
+          "subscription",
+        ),
+        e.message !== "" &&
+          r("InteractionTracingMetrics").addAnnotation(
+            n,
+            "client_error_message",
+            e.message,
+          ),
         r("InteractionTracingMetrics").addAnnotation(
           n,
           "subscription_error",

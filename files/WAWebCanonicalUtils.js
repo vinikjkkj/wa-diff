@@ -39,31 +39,34 @@ __d(
       return m === d;
     }
     function S() {
-      return g()
-        ? (e || (e = n("Promise"))).resolve()
-        : (c.resolveWasCalled() && (c = new (o("WAResolvable").Resolvable)()),
-          c.promise);
+      return g() ? (e || (e = n("Promise"))).resolve() : R();
     }
-    var R = !1;
-    function L() {
-      R = !0;
+    function R() {
+      return (
+        c.resolveWasCalled() && (c = new (o("WAResolvable").Resolvable)()),
+        c.promise
+      );
     }
+    var L = !1;
     function E() {
-      return R;
+      L = !0;
     }
-    var k = !1;
-    function I() {
-      return k;
+    function k() {
+      return L;
     }
-    function T(e) {
-      k = e;
+    var I = !1;
+    function T() {
+      return I;
     }
-    var D = !1;
-    function x() {
-      return D;
+    function D(e) {
+      I = e;
     }
-    function $(e) {
-      D = e;
+    var x = !1;
+    function $() {
+      return x;
+    }
+    function P(e) {
+      x = e;
     }
     ((l.setCanonicalTokenPresent = p),
       (l.isCanonicalTokenPresent = _),
@@ -74,12 +77,13 @@ __d(
       (l.isCanonicalRejected = C),
       (l.markCanonicalRejected = b),
       (l.waitForCanonicalPresent = S),
-      (l.markCanonicalRegistrationMissingEncryptionMetadata = L),
-      (l.isCanonicalRegistrationMissingEncryptionMetadata = E),
-      (l.isCanonicalReloadPending = I),
-      (l.setCanonicalReloadPending = T),
-      (l.isDebugForceTokenRefresh = x),
-      (l.setDebugForceTokenRefresh = $));
+      (l.waitForNextCanonicalToken = R),
+      (l.markCanonicalRegistrationMissingEncryptionMetadata = E),
+      (l.isCanonicalRegistrationMissingEncryptionMetadata = k),
+      (l.isCanonicalReloadPending = T),
+      (l.setCanonicalReloadPending = D),
+      (l.isDebugForceTokenRefresh = $),
+      (l.setDebugForceTokenRefresh = P));
   },
   98,
 );

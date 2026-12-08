@@ -117,7 +117,15 @@ __d(
               });
       return f.equals(s) ? e : l.set(f, e);
     }
-    function _(e, t) {
+    function _(e) {
+      var t = r("AdsAdgroupRecordAccessors").creative.creative_sourcing_spec
+          .website_summary_spec.subfeatures,
+        n = t.get(e);
+      if (n == null || !n.some(c)) return e;
+      var o = n.filterNot(c);
+      return o.isEmpty() ? t.delete(e) : t.set(o, e);
+    }
+    function f(e, t) {
       var n,
         a =
           (n = e.creative) == null ||
@@ -151,14 +159,14 @@ __d(
               .associated_product_set_id.delete,
           )(t);
     }
-    function f(e, t, n) {
+    function g(e, t, n) {
       if (
         !o(
           "AdsConnectedSourcesProductsOptOutUtils",
         ).shouldWithdrawDefaultCatalogForNewStickyProductsOptOut(e, t, n)
       )
         return t;
-      var r = _(t, t);
+      var r = f(t, t);
       return (
         r !== t &&
           (s || (s = o("ODS"))).bumpEntityKey(
@@ -169,7 +177,7 @@ __d(
         r
       );
     }
-    function g(e) {
+    function h(e) {
       return o("AdsMutators").chain(
         r("AdsAdgroupRecordAccessors").creative.degrees_of_freedom_spec
           .creative_features_spec.product_extensions.delete,
@@ -179,7 +187,7 @@ __d(
           .associated_product_set_id.delete,
       )(e);
     }
-    function h(e) {
+    function y(e) {
       var t;
       return o("AdsMutators").chain(
         (t = r("AdsAdgroupRecordAccessors")).creative.degrees_of_freedom_spec
@@ -189,7 +197,7 @@ __d(
         t.creative.creative_sourcing_spec.dynamic_site_links_spec.delete,
       )(e);
     }
-    function y(e) {
+    function C(e) {
       var t = r("AdsAdgroupRecordAccessors").creative.creative_sourcing_spec
           .site_links_data_consented,
         n = r("AdsAdgroupRecordAccessors").creative.degrees_of_freedom_spec
@@ -209,7 +217,7 @@ __d(
         o
       );
     }
-    function C(e) {
+    function b(e) {
       var t;
       return o("AdsMutators").chain(
         (t = r(
@@ -228,7 +236,7 @@ __d(
         ),
       )(e);
     }
-    function b(e, t) {
+    function v(e, t) {
       return t == null || t.isEmpty()
         ? e
         : r(
@@ -238,7 +246,7 @@ __d(
             e,
           );
     }
-    function v(e, t) {
+    function S(e, t) {
       var n,
         a = o("AdsSiteLinksComparableDomain").getSiteLinksComparableDomain(t);
       return a == null ||
@@ -254,12 +262,12 @@ __d(
           ) ||
         o("AdsSiteLinksComparableDomain").isRetailerMode(e)
         ? e
-        : L(e, a);
+        : E(e, a);
     }
-    function S() {
+    function R() {
       return !r("justknobx")._("7002");
     }
-    function R(e) {
+    function L(e) {
       var t;
       return (
         ((t = e.creative) == null ||
@@ -269,7 +277,7 @@ __d(
           : t.enroll_status) === "OPT_IN"
       );
     }
-    function L(e, t) {
+    function E(e, t) {
       var n,
         a =
           (n = e.creative) == null || (n = n.creative_sourcing_spec) == null
@@ -291,11 +299,11 @@ __d(
       var l = r(
         "AdsAdgroupRecordAccessors",
       ).creative.creative_sourcing_spec.site_links_spec.set(i, e);
-      return i.size > 0 || r("isSiteLinksManuallyOn")(l) || (R(l) && S())
+      return i.size > 0 || r("isSiteLinksManuallyOn")(l) || (L(l) && R())
         ? l
-        : y(l);
+        : C(l);
     }
-    function E(e, t) {
+    function k(e, t) {
       return (
         t != null &&
         t !== "MANUAL" &&
@@ -307,7 +315,7 @@ __d(
         ).shouldSkipDefaultCatalogForStickyProductsOptOut(e)
       );
     }
-    function k(e, t, n, r, a, i, l, u, c, d, m, p, _, f) {
+    function I(e, t, n, r, a, i, l, u, c, d, m, p, _, f) {
       (c === void 0 && (c = !1),
         d === void 0 && (d = null),
         m === void 0 && (m = null),
@@ -324,7 +332,7 @@ __d(
           "AdsCreativeEnrollmentDefaultOnStoreUtils",
         ).isCreativeEnrollmentDefaultOnVetoedForSelectedAccount("catalog")
         ? e
-        : n && E(e, r)
+        : n && k(e, r)
           ? ((s || (s = o("ODS"))).bumpEntityKey(
               8427,
               "AdsAdgroupConnectedSourcesMutators",
@@ -332,13 +340,13 @@ __d(
             ),
             e)
           : n
-            ? T(e, t, g, a, i, l, u, c, d, m, p, _)
-            : D(e, g, a, i, d, m, p, f);
+            ? D(e, t, g, a, i, l, u, c, d, m, p, _)
+            : x(e, g, a, i, d, m, p, f);
     }
-    function I(e) {
+    function T(e) {
       return e === !0 || !r("gkx")("27623");
     }
-    function T(e, t, a, i, l, s, u, c, d, m, p, _) {
+    function D(e, t, a, i, l, s, u, c, d, m, p, _) {
       var f;
       (a === void 0 && (a = "DEFAULT"),
         c === void 0 && (c = !1),
@@ -454,7 +462,7 @@ __d(
         );
       return o("AdsMutators").chain.apply(o("AdsMutators"), b)(e);
     }
-    function D(e, t, n, a, i, l, s, u) {
+    function x(e, t, n, a, i, l, s, u) {
       (i === void 0 && (i = null),
         l === void 0 && (l = null),
         s === void 0 && (s = null),
@@ -464,7 +472,7 @@ __d(
         c != null &&
           n != null &&
           t === "MANUAL" &&
-          I(u) &&
+          T(u) &&
           o(
             "AdsMetadataConnectedSourcesUtils",
           ).updateConnectedSourceCatalogOptOutTimestamp(
@@ -505,14 +513,14 @@ __d(
         )(e)
       );
     }
-    function x(e, t) {
+    function $(e, t) {
       return o("AdsMutators").chain(
         r(
           "AdsAdgroupRecordAccessors",
         ).creative.creative_sourcing_spec.source_url.set(t),
       )(e);
     }
-    function $(e, t, n) {
+    function P(e, t, n) {
       var r;
       if (t == null || t === "") return e;
       var a =
@@ -522,7 +530,7 @@ __d(
       if (a != null && a !== "") return e;
       var i = e,
         l = !1;
-      ((i = x(e, t)), (l = !0));
+      ((i = $(e, t)), (l = !0));
       var s = e.account_id;
       return (
         o("SEFunnelLogger").logL1SourceUrlSync(
@@ -537,7 +545,7 @@ __d(
         i
       );
     }
-    function P(e, t, n, r) {
+    function N(e, t, n, r) {
       return {
         ad_account_id: n != null ? String(n) : null,
         adgroup_id: e.id != null ? String(e.id) : null,
@@ -546,11 +554,11 @@ __d(
         raw_object_creation_source: r,
       };
     }
-    function N(e, t, n, a, i) {
+    function M(e, t, n, a, i) {
       var l = r("justknobx")._("3523");
       return (
         l ||
-          o("SEFunnelLogger").logL1DefaultingTrigger(P(e, t, n, i), {
+          o("SEFunnelLogger").logL1DefaultingTrigger(N(e, t, n, i), {
             caller: a,
             skip_reason: "weblink_prefill_jk_off",
             triggered: !1,
@@ -558,10 +566,10 @@ __d(
         l
       );
     }
-    function M(e, t, n, a, i, l, s, c, d, m) {
+    function w(e, t, n, a, i, l, s, c, d, m) {
       var p,
         _ = function (r, i) {
-          o("SEFunnelLogger").logL1DefaultingTrigger(P(e, n, a, m), {
+          o("SEFunnelLogger").logL1DefaultingTrigger(N(e, n, a, m), {
             caller: d,
             skip_reason: i,
             triggered: r,
@@ -615,7 +623,7 @@ __d(
               .mustfix("Site-links defaulting orchestrator trigger failed");
           }));
     }
-    function w(e, t) {
+    function A(e, t) {
       var n,
         a,
         i = r("AdsAdgroupRecordAccessors").creative.creative_sourcing_spec
@@ -627,7 +635,7 @@ __d(
             ? n
             : 0) === 0
           ? i.action_metadata.type.delete(i.enroll_status.delete(e))
-          : A(e, "website_media")
+          : F(e, "website_media")
         : l
           ? e
           : o("AdsMutators").chain(
@@ -635,7 +643,7 @@ __d(
               i.action_metadata.type.set("MANUAL"),
             )(e);
     }
-    function A(e, t) {
+    function F(e, t) {
       var n,
         a,
         i,
@@ -749,7 +757,7 @@ __d(
           return e;
       }
     }
-    function F(e) {
+    function O(e) {
       var t,
         n,
         a = e;
@@ -783,7 +791,7 @@ __d(
         a
       );
     }
-    function O(e) {
+    function B(e) {
       var t,
         n =
           (t = e.creative) == null ||
@@ -803,7 +811,7 @@ __d(
               .creative_features_spec.product_extensions.delete,
           )(e);
     }
-    function B(e) {
+    function W(e) {
       var t,
         n =
           (t = e.creative) == null || (t = t.creative_sourcing_spec) == null
@@ -815,7 +823,7 @@ __d(
             "AdsAdgroupRecordAccessors",
           ).creative.creative_sourcing_spec.app_info_spec.delete(e);
     }
-    function W(t, n, a, i, l) {
+    function q(t, n, a, i, l) {
       var s,
         u,
         c,
@@ -863,7 +871,7 @@ __d(
             ).creative.call_to_action.value.link.set(i),
           )(t);
     }
-    function q(t, n, a, i, l, s) {
+    function U(t, n, a, i, l, s) {
       var u;
       s === void 0 && (s = !1);
       var c =
@@ -876,7 +884,7 @@ __d(
         ).creative.creative_sourcing_spec.source_url.set(l),
         function (t) {
           if (s && !(e || (e = r("isEmpty")))(l)) {
-            var u = W(t, n, a, l, c);
+            var u = q(t, n, a, l, c);
             if (u != null) return u;
           }
           if (
@@ -910,7 +918,7 @@ __d(
         },
       )(t);
     }
-    function U(e, t, n, a, i, l) {
+    function V(e, t, n, a, i, l) {
       var s,
         u =
           l !== void 0
@@ -935,35 +943,36 @@ __d(
           })),
         !o("AdsProductExtensionsUtil").isFromExistingPost(c) &&
           i !== u &&
-          (c = x(c, i)),
+          (c = $(c, i)),
         c
       );
     }
     ((l.getLandingPageSectionsConsent = m),
       (l.setLandingPageSectionsMutator = p),
-      (l.withdrawDefaultedCatalogConsentMutator = _),
-      (l.withdrawDefaultedCatalogForNewStickyProductsOptOutMutator = f),
-      (l.adsDeleteConnectedSourceCatalogMutator = g),
-      (l.adsDeleteConnectedSourceSiteExtensionsMutator = h),
-      (l.setEmptySiteLinksOffMutator = y),
-      (l.setKeptSiteLinksManualOffMutator = C),
-      (l.setKeptSiteLinksSpecMutator = b),
-      (l.prepareSiteLinksDomainChangeMutator = v),
-      (l.isKeepSiteLinksOnThroughDomainRefreshEnabled = S),
-      (l.clearStaleSiteLinksForDomainMutator = L),
-      (l.isAutomaticCatalogOptInSkipped = E),
-      (l.setConnectedSourcesCatalogEnrollStatusMutator = k),
-      (l.setSourceUrlMutator = x),
-      (l.syncSourceUrlIfUnsetMutator = $),
-      (l.isSiteLinksTriggerOnWeblinkPrefillEnabled = N),
-      (l.triggerSiteLinksIfEligible = M),
-      (l.toggleWebsiteMediaConsentMutator = w),
-      (l.upwardGrantConnectedSourceConsentMutator = A),
-      (l.clearStaleWebsiteHighlightsMutator = F),
-      (l.clearDefaultSourcedCatalogMutator = O),
-      (l.clearStaleAppInfoMutator = B),
-      (l.setSourceUrlAndDestinationUrlMutator = q),
-      (l.setDestinationUrlAndSourceUrlMutator = U));
+      (l.clearLandingPageSectionsMutator = _),
+      (l.withdrawDefaultedCatalogConsentMutator = f),
+      (l.withdrawDefaultedCatalogForNewStickyProductsOptOutMutator = g),
+      (l.adsDeleteConnectedSourceCatalogMutator = h),
+      (l.adsDeleteConnectedSourceSiteExtensionsMutator = y),
+      (l.setEmptySiteLinksOffMutator = C),
+      (l.setKeptSiteLinksManualOffMutator = b),
+      (l.setKeptSiteLinksSpecMutator = v),
+      (l.prepareSiteLinksDomainChangeMutator = S),
+      (l.isKeepSiteLinksOnThroughDomainRefreshEnabled = R),
+      (l.clearStaleSiteLinksForDomainMutator = E),
+      (l.isAutomaticCatalogOptInSkipped = k),
+      (l.setConnectedSourcesCatalogEnrollStatusMutator = I),
+      (l.setSourceUrlMutator = $),
+      (l.syncSourceUrlIfUnsetMutator = P),
+      (l.isSiteLinksTriggerOnWeblinkPrefillEnabled = M),
+      (l.triggerSiteLinksIfEligible = w),
+      (l.toggleWebsiteMediaConsentMutator = A),
+      (l.upwardGrantConnectedSourceConsentMutator = F),
+      (l.clearStaleWebsiteHighlightsMutator = O),
+      (l.clearDefaultSourcedCatalogMutator = B),
+      (l.clearStaleAppInfoMutator = W),
+      (l.setSourceUrlAndDestinationUrlMutator = U),
+      (l.setDestinationUrlAndSourceUrlMutator = V));
   },
   98,
 );

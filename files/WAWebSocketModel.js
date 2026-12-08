@@ -19,6 +19,7 @@ __d(
     "WAWebGroupABPropsCache",
     "WAWebInvocationInterface",
     "WAWebLocalStorage",
+    "WAWebLocalWipeRecord",
     "WAWebLogStorageSizeForCrash",
     "WAWebLogoutReasonConstants",
     "WAWebMediaStore",
@@ -228,7 +229,9 @@ __d(
           (i.takeover = function () {
             throw r("err")("Takeover called without conflict!");
           }),
-          (i.clearCredentialsAndStoredData = async function (t, a) {
+          (i.clearCredentialsAndStoredData = async function (t, a, i) {
+            i === void 0 && (i = "other");
+            var e = o("WAWebLocalWipeRecord").startLocalWipeRecord(i);
             (o("WAWebNotifyWorkerUnregistered").notifyWorkerUnregistered(),
               o("WAWebInvocationInterface")
                 .get()
@@ -248,20 +251,20 @@ __d(
                 "triggerLogoutDiagnosticFromBridge",
                 { reason: t },
               ));
-            var e = !1;
+            var l = !1;
             if (r("WAWebEnvironment").isWindows) {
-              var i,
-                l =
+              var s,
+                u =
                   n("cr:17219") == null ||
-                  (i = n("cr:17219").getWindowsBridge(
+                  (s = n("cr:17219").getWindowsBridge(
                     r("WAWebWindowsHybridBridgeInitiator").WAWebSocketModel,
                   )) == null
                     ? void 0
-                    : i.getClientKeyBridge();
-              if (l != null)
+                    : s.getClientKeyBridge();
+              if (u != null)
                 try {
                   await o("WAPromiseTimeout").promiseTimeout(
-                    l.clearClientKey(),
+                    u.clearClientKey(),
                     5e3,
                   );
                 } catch (e) {
@@ -277,17 +280,17 @@ __d(
                     .sendLogs("native-clear-credentials-failed");
                 }
             }
-            (t != null && V.includes(t) && (e = !0),
+            (t != null && V.includes(t) && (l = !0),
               o("WAWebSocketLogoutUtils").setLogoutDirtyBit());
-            var s = Q("clear_credentials", t);
+            var c = Q("clear_credentials", t);
             try {
-              e = await this.clearCredentials();
+              l = await this.clearCredentials();
             } finally {
-              self.clearTimeout(s);
+              self.clearTimeout(c);
             }
             if (o("WAWebSocketLogoutUtils").hasDirtyBitSet()) {
-              e = !0;
-              var u = o("WALogger")
+              l = !0;
+              var d = o("WALogger")
                 .ERROR(
                   f ||
                     (f = babelHelpers.taggedTemplateLiteralLoose([
@@ -295,7 +298,7 @@ __d(
                     ])),
                 )
                 .tags("logout");
-              r("gkx")("26258") || u.sendLogs("Logout clearCredentials failed");
+              r("gkx")("26258") || d.sendLogs("Logout clearCredentials failed");
             }
             (o("WAWebSubscribePushManagerAction").unsubscribePushManager(),
               o("WAWebBackendApi").frontendFireAndForget(
@@ -303,11 +306,11 @@ __d(
                 { forceUnregister: !0 },
               ),
               o("WAWebSocketLogoutUtils").setLogoutDirtyBit());
-            var c = Q("destroy_storage", t);
+            var m = Q("destroy_storage", t);
             try {
               await o("WAWebSocketLogoutStorageUtils").destroyStorage();
-            } catch (t) {
-              ((e = !0),
+            } catch (e) {
+              ((l = !0),
                 r("gkx")("26258")
                   ? o("WALogger")
                       .ERROR(
@@ -316,7 +319,7 @@ __d(
                             "destroyStorage: failed with error",
                           ])),
                       )
-                      .catching(r("getErrorSafe")(t))
+                      .catching(r("getErrorSafe")(e))
                       .tags("logout")
                   : o("WALogger")
                       .ERROR(
@@ -325,16 +328,17 @@ __d(
                             "destroyStorage: failed with error",
                           ])),
                       )
-                      .catching(r("getErrorSafe")(t))
+                      .catching(r("getErrorSafe")(e))
                       .tags("logout")
                       .sendLogs("Logout destroyStorage failed"));
             } finally {
-              self.clearTimeout(c);
+              self.clearTimeout(m);
             }
             (o("WAWebABPropsCache").clearABPropConfigs(),
               o("WAWebGroupABPropsCache").clearGroupABPropConfigs(),
-              e || o("WAWebSocketLogoutUtils").removeLogoutDirtyBit(),
-              o("WAWebReloadAfterLogout").reloadAfterLogout(e, t, a));
+              l || o("WAWebSocketLogoutUtils").removeLogoutDirtyBit(),
+              await e(),
+              o("WAWebReloadAfterLogout").reloadAfterLogout(l, t, a));
           }),
           (i.logout = function (t, a) {
             var e = this;
@@ -344,8 +348,8 @@ __d(
                   .UserInitiated),
               o("WAWebCanonicalUtils").setCanonicalReloadPending(!1),
               n("cr:18917") != null && n("cr:18917").endCanonicalAuthSession(),
+              J(),
               Y(),
-              X(),
               o("WAWebNotifyWorkerUnregistered").notifyWorkerUnregistered(),
               o("WAWebInvocationInterface")
                 .get()
@@ -415,32 +419,40 @@ __d(
                     ])),
                 );
               });
-            var d = 3;
+            var d = "timeout_3s",
+              m = function () {
+                return X(t, d);
+              },
+              p = 3;
             o("WAPromiseTimeout")
               .promiseTimeout(
                 l
                   .then(function () {
                     return o("WAWebSocketLogoutUtils").sendCurrentLogout(t, a);
                   })
+                  .then(function (e) {
+                    d = e ? "ok" : "error";
+                  })
                   .catch(async function (n) {
-                    (o("WALogger")
-                      .ERROR(
-                        S ||
-                          (S = babelHelpers.taggedTemplateLiteralLoose([
-                            "ws2: [logout error] sendCurrentLogoutPromise errored",
-                          ])),
-                      )
-                      .catching(r("getErrorSafe")(n)),
-                      await e.clearCredentialsAndStoredData(t),
+                    ((d = "error"),
+                      o("WALogger")
+                        .ERROR(
+                          S ||
+                            (S = babelHelpers.taggedTemplateLiteralLoose([
+                              "ws2: [logout error] sendCurrentLogoutPromise errored",
+                            ])),
+                        )
+                        .catching(r("getErrorSafe")(n)),
+                      await e.clearCredentialsAndStoredData(t, null, m()),
                       o(
                         "WAWebBackendEventBus",
                       ).BackendEventBus.triggerLogout());
                   }),
-                d * 1e3,
-                "network request took more than " + d + " seconds",
+                p * 1e3,
+                "network request took more than " + p + " seconds",
               )
               .then(async function () {
-                (await e.clearCredentialsAndStoredData(t),
+                (await e.clearCredentialsAndStoredData(t, null, m()),
                   e.state === o("WAWebSocketConstants").SOCKET_STATE.OPENING &&
                     e.trigger("change:state"),
                   o("WAWebBackendEventBus").BackendEventBus.triggerLogout());
@@ -454,7 +466,7 @@ __d(
                       ])),
                   )
                   .catching(r("getErrorSafe")(n)),
-                  await e.clearCredentialsAndStoredData(t),
+                  await e.clearCredentialsAndStoredData(t, null, m()),
                   o("WAWebBackendEventBus").BackendEventBus.triggerLogout());
               })
               .finally(function () {
@@ -610,7 +622,7 @@ __d(
                     .sendLogs("clear_session_app_state"));
             }
             try {
-              await Z();
+              await ee();
             } catch (t) {
               var n = r("getErrorSafe")(t);
               t instanceof o("WAWebDbErrors").DbOnLogoutAbort
@@ -659,7 +671,34 @@ __d(
         r("gkx")("26258") || n.sendLogs("logout-cleanup-stalled");
       }, H);
     }
-    function X() {
+    function X(e, t) {
+      return e !== o("WAWebLogoutReasonConstants").LogoutReason.UserInitiated
+        ? t === "ok"
+          ? "fatal_logout.unlink_ok"
+          : t === "error"
+            ? "fatal_logout.unlink_error"
+            : t === "timeout_3s"
+              ? "fatal_logout.unlink_timeout_3s"
+              : (function () {
+                  throw Error(
+                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                      t,
+                  );
+                })()
+        : t === "ok"
+          ? "logout.unlink_ok"
+          : t === "error"
+            ? "logout.unlink_error"
+            : t === "timeout_3s"
+              ? "logout.unlink_timeout_3s"
+              : (function () {
+                  throw Error(
+                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                      t,
+                  );
+                })();
+    }
+    function Y() {
       try {
         o("WAWebSocketLogoutUtils").setLogoutDirtyBit();
       } catch (e) {
@@ -674,7 +713,7 @@ __d(
           .tags("logout");
       }
     }
-    function Y() {
+    function J() {
       (r("WAWebLocalStorage") == null ||
         r("WAWebLocalStorage").removeItem(
           o("WAWebUserPrefsKeys").MD_KEYS.WEB_ENC_SALT,
@@ -691,7 +730,7 @@ __d(
           r("WAWebLocalStorage").removeItem(
             o("WAWebUserPrefsKeys").MD_NOISE_KEYS.NOISE_INFO_IV,
           ),
-        J().catch(function (e) {
+        Z().catch(function (e) {
           o("WALogger")
             .ERROR(
               W ||
@@ -703,7 +742,7 @@ __d(
             .tags("logout");
         }));
     }
-    async function J() {
+    async function Z() {
       var e = window.caches;
       if (e != null) {
         var t = G.map(function (t) {
@@ -712,7 +751,7 @@ __d(
         await Promise.all([].concat(t, [r("WAWebDeleteAllCacheStorage")()]));
       }
     }
-    async function Z() {
+    async function ee() {
       var e = await Promise.allSettled([
         r("WAWebDeleteAllCacheStorage")(),
         o("WAWebMediaStore").LruMediaStore.clear(),

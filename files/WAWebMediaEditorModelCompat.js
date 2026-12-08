@@ -5,7 +5,12 @@ __d(
     function e(e) {
       return typeof e.getResolution == "function" ? e.getResolution() : 1;
     }
-    function l(e, t, n) {
+    function l(e) {
+      return (
+        typeof e.isGettingPhotosReady == "function" && e.isGettingPhotosReady()
+      );
+    }
+    function s(e, t, n) {
       if (
         typeof e.updateEditedExport != "function" ||
         typeof e.updateIncompleteEditedExport != "function"
@@ -16,7 +21,9 @@ __d(
       }
       n ? e.updateEditedExport(t) : e.updateIncompleteEditedExport(t);
     }
-    ((i.getExportResolution = e), (i.saveEditedExport = l));
+    ((i.getExportResolution = e),
+      (i.isGettingPhotosReady = l),
+      (i.saveEditedExport = s));
   },
   66,
 );

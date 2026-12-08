@@ -3,6 +3,7 @@ __d(
   [
     "fbt",
     "WALogger",
+    "WAWebNullFunc",
     "WAWebOrgAdminManagedRosterUtils",
     "WAWebOrgAdminPeople",
     "WAWebOrgAdminPersonAddBack",
@@ -152,9 +153,7 @@ __d(
               var n = e.memberTag;
               return o("WAWebOrgAdminPersonEdit").getNewMemberTagOptions(t, n);
             }),
-            updates: n.entries.map(function () {
-              return null;
-            }),
+            updates: n.entries.map(o("WAWebNullFunc").returnNull),
           }),
         );
       } catch (e) {

@@ -2,6 +2,7 @@ __d(
   "WAWebGroupAdminHubOpenGroupChatAction",
   [
     "WALogger",
+    "WAWebBoolFunc",
     "WAWebChatCollection",
     "WAWebChatEntryPoint",
     "WAWebCmd",
@@ -13,10 +14,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e;
     async function s(t, n, a) {
-      a === void 0 &&
-        (a = function () {
-          return !0;
-        });
+      a === void 0 && (a = o("WAWebBoolFunc").returnTrue);
       var i = n == null ? void 0 : n.drawerId,
         l = function () {
           return (

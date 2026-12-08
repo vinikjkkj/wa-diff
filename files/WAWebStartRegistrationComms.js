@@ -4,40 +4,42 @@ __d(
     "Promise",
     "WALogger",
     "WAWebLaunchSocketUtils",
-    "WAWebLeftoverPushSubscriptionCheck",
     "WAWebPageLoadLogging",
     "WAWebRegistration",
+    "cr:32947",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s;
-    function u() {
-      return (s || (s = n("Promise")))
+    var e,
+      s,
+      u,
+      c = (e = n("cr:32947")) != null ? e : {},
+      d = c.unsubscribeLeftoverPushSubscription;
+    function m() {
+      return (u || (u = n("Promise")))
         .all([
+          d == null ? void 0 : d("root"),
           o("WAWebRegistration").refreshNoiseCredentials(),
           o("WAWebRegistration").refreshSignalCredentials(),
-          o(
-            "WAWebLeftoverPushSubscriptionCheck",
-          ).unsubscribeLeftoverPushSubscription("root"),
         ])
         .then(function () {
           (o("WAWebPageLoadLogging").endPageLoadQplMeasure("launchSocket"),
             o("WAWebLaunchSocketUtils")
               .startCommsAndHandleRequests()
-              .catch(function (t) {
+              .catch(function (e) {
                 o("WALogger")
                   .ERROR(
-                    e ||
-                      (e = babelHelpers.taggedTemplateLiteralLoose([
+                    s ||
+                      (s = babelHelpers.taggedTemplateLiteralLoose([
                         "[socket] startCommsAndHandleRequests failed",
                       ])),
                   )
-                  .catching(r("getErrorSafe")(t))
+                  .catching(r("getErrorSafe")(e))
                   .sendLogs("launch-socket-start-comms-failed");
               }));
         });
     }
-    l.startRegistrationComms = u;
+    l.startRegistrationComms = m;
   },
   98,
 );

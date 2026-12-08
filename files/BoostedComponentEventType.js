@@ -1451,14 +1451,6 @@ __d(
         "call_prompt_default_notice_impression",
       CALL_PROMPT_SECTION_IMPRESSION: "call_prompt_section_impression",
       CALL_PROMPT_DEFAULTED: "call_prompt_defaulted",
-      CAMC_GUIDANCE_CARD_IMPRESSION: "camc_guidance_card_impression",
-      MESSENGER_CALL_METHOD_SELECTED: "messenger_call_method_selected",
-      MESSENGER_CALL_METHOD_UNSELECTED: "messenger_call_method_unselected",
-      PHONE_NUMBER_CALL_METHOD_SELECTED: "phone_number_call_method_selected",
-      PHONE_NUMBER_CALL_METHOD_UNSELECTED:
-        "phone_number_call_method_unselected",
-      CALL_METHOD_SECTION_IMPRESSION: "call_method_section_impression",
-      CAMC_AUTO_RESPONSE_EDITED: "camc_auto_response_edited",
       NEW_CAROUSEL_DEFAULT_CARD_IMPRESSION:
         "new_carousel_default_card_impression",
       NEW_CAROUSEL_ADD_MEDIA_CLICK: "new_carousel_add_media_click",
@@ -1745,6 +1737,8 @@ __d(
       INSTANT_ADS_MEDIA_EXPIRED: "instant_ads_media_expired",
       INSTANT_BOOST_IMPRESSION: "instant_boost_impression",
       INSTANT_BOOST_PUBLISH_SUCCESS: "instant_boost_publish_success",
+      INSTANT_BOOST_EDIT_OTHER_SETTINGS_CLICK:
+        "instant_boost_edit_other_settings_click",
       BOOSTED_COMPONENT_ASYNC_EDIT_ADD_BUDGET_AND_DURATION_CALLED:
         "boosted_component_async_edit_add_budget_and_duration_called",
       BOOSTED_COMPONENT_ASYNC_EDIT_ADD_BUDGET_AND_DURATION_FAIL:
@@ -1888,6 +1882,14 @@ __d(
       LWI_CALL_TRANSCRIPT_ENABLE_DIALOG_CANCEL:
         "lwi_call_transcript_enable_dialog_cancel",
       LWI_CALL_TRANSCRIPT_ENABLE_FAILURE: "lwi_call_transcript_enable_failure",
+      LWI_CALL_SCREENING_TOGGLE_CLICK: "lwi_call_screening_toggle_click",
+      LWI_CALL_SCREENING_ENABLE_DIALOG_IMPRESSION:
+        "lwi_call_screening_enable_dialog_impression",
+      LWI_CALL_SCREENING_ENABLE_DIALOG_CONFIRM:
+        "lwi_call_screening_enable_dialog_confirm",
+      LWI_CALL_SCREENING_ENABLE_DIALOG_CANCEL:
+        "lwi_call_screening_enable_dialog_cancel",
+      LWI_CALL_SCREENING_ENABLE_FAILURE: "lwi_call_screening_enable_failure",
       LOG_IG_PLACEMENT_INFO: "log_ig_placement_info",
       LOCAL_ADS_SECTION_IMPRESSION: "local_ads_section_impression",
       LOCAL_ADS_TOGGLE_INTERACTION: "local_ads_toggle_interaction",

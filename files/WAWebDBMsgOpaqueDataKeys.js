@@ -8,6 +8,7 @@ __d(
         "paymentAmount1000",
         "futureproofBuffer",
         "messageSecret",
+        "openingEncryptionNoticeOrigin",
         "clientUrl",
         "loc",
         "lng",

@@ -1,12 +1,14 @@
 __d(
   "WAWebHatchShoppingInitialDetails",
   [
+    "WALogger",
     "WAWebHatchShoppingApi",
     "WAWebHatchShoppingData",
     "WAWebHatchShoppingInitialSelections",
   ],
   function (t, n, r, o, a, i, l) {
-    async function e(e, t) {
+    var e;
+    async function s(e, t) {
       if (
         !("kind" in t) &&
         o("WAWebHatchShoppingApi").isOrdinaryShoppingBrowserProduct(e)
@@ -15,14 +17,18 @@ __d(
           e,
           t,
         );
-        return {
-          result: { kind: "Unavailable" },
-          initialSelection: null,
-          browserDetails: n.kind === "Ok" ? n.details : null,
-        };
+        return (
+          u(n.kind, t),
+          {
+            result: { kind: "Unavailable" },
+            initialSelection: null,
+            browserDetails: n.kind === "Ok" ? n.details : null,
+          }
+        );
       }
       var r = await o("WAWebHatchShoppingApi").readProductDetails(e, t);
-      if (r.kind !== "Ok") return { result: r, initialSelection: null };
+      if (r.kind !== "Ok")
+        return (u(r.kind, t), { result: r, initialSelection: null });
       var a = o(
           "WAWebHatchShoppingInitialSelections",
         ).getShoppingInitialSelections(r.details),
@@ -40,9 +46,25 @@ __d(
       var l = await o("WAWebHatchShoppingApi").readProductDetails(e, t, i.id);
       return l.kind === "Stale"
         ? { result: l, initialSelection: null }
-        : { result: r, initialSelection: s(r.details, a, i.id, l) };
+        : { result: r, initialSelection: c(r.details, a, i.id, l) };
     }
-    function s(e, t, n, r) {
+    function u(t, n) {
+      var r;
+      (t === "Failed" || t === "ReadFailed") &&
+        !((r = n.signal) != null && r.aborted) &&
+        n.isViewCurrent() &&
+        o("WALogger")
+          .WARN(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "hatch-shopping: initial details failed outcome=",
+                "; using product card",
+              ])),
+            t,
+          )
+          .sendLogs("hatch-shopping-detail-seed-fallback");
+    }
+    function c(e, t, n, r) {
       var a,
         i =
           r.kind === "Ok" &&
@@ -61,7 +83,7 @@ __d(
         autoSelectedAlternate: !0,
       };
     }
-    l.readInitialShoppingDetails = e;
+    l.readInitialShoppingDetails = s;
   },
   98,
 );

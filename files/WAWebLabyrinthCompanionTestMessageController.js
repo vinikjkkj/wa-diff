@@ -6,6 +6,7 @@ __d(
     "WAPromiseTimeout",
     "WAResultOrError",
     "WATimeUtils",
+    "WAWebLabyrinthCompanionOnboardingPolicy",
     "WAWebLabyrinthSaveCompanionOnboarding",
     "WAWebLabyrinthTestMessagePlatformCounters",
     "WAWebODS",
@@ -55,7 +56,9 @@ __d(
     async function y(t, n, a, i) {
       var l = await C();
       if (a === m) {
-        var u = o("WATimeUtils").unixTimeMs(),
+        var u = o("WAWebLabyrinthCompanionOnboardingPolicy").getOnboardingNowMs(
+            t,
+          ),
           c = o("WAPromiseBackoffs").getDelay(n, s),
           d = u + c < o("WATimeUtils").fromMillisTime(t.capturedAt) + e,
           f = b(l, d),

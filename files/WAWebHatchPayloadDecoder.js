@@ -9,27 +9,33 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = "agent.status",
-      s = "hitl.approval_record",
-      u = "identity.updated",
-      c = "notification";
-    function d(e) {
-      return e === s || e === u || e === c;
+      s = "browser_task.presentation",
+      u = "hitl.approval_record",
+      c = "identity.updated",
+      d = "notification";
+    function m(e) {
+      return e === s || e === u || e === c || e === d;
     }
-    function m(t, n) {
+    function p(e) {
+      return e.opKey === s;
+    }
+    function _(t, n) {
       var r = t.opKey,
         o = t.payload;
       return r === e
-        ? { kind: "agent_status", status: g(o) }
+        ? { kind: "agent_status", status: y(o) }
         : r === s
-          ? _(o, n)
+          ? { kind: "browser_task", payload: o }
           : r === u
-            ? p(o)
+            ? g(o, n)
             : r === c
               ? f(o)
-              : { kind: "unknown" };
+              : r === d
+                ? h(o)
+                : { kind: "unknown" };
     }
-    function p(e) {
-      var t = h(e);
+    function f(e) {
+      var t = C(e);
       return (t.name != null &&
         !o("WAWebHatchJsonReaders").isBlankText(t.name)) ||
         t.secureImage != null ||
@@ -37,7 +43,7 @@ __d(
         ? { kind: "identity", identity: t }
         : { kind: "unknown" };
     }
-    function _(e, t) {
+    function g(e, t) {
       var n = o(
         "WAWebHatchApprovalRecordDecoder",
       ).decodeHatchApprovalRecordEvent(e, t);
@@ -45,7 +51,7 @@ __d(
         ? { kind: "approval_record", event: n }
         : { kind: "unknown" };
     }
-    function f(e) {
+    function h(e) {
       var t = o(
         "WAWebHatchChannelNotificationDecoder",
       ).decodeHatchChannelNotification(e);
@@ -53,7 +59,7 @@ __d(
         ? { kind: "channel_notification", notification: t }
         : { kind: "unknown" };
     }
-    function g(e) {
+    function y(e) {
       var t = o("WAWebHatchJsonReaders").readString(e, "activity_emoji");
       return babelHelpers.extends(
         {
@@ -71,7 +77,7 @@ __d(
         },
       );
     }
-    function h(e) {
+    function C(e) {
       var t = o("WAWebHatchJsonReaders").readField(e, "avatar");
       return {
         name: o("WAWebHatchJsonReaders").readString(e, "name"),
@@ -79,12 +85,12 @@ __d(
           t,
           "secure_image",
         ),
-        secureVideoVariants: y(
+        secureVideoVariants: b(
           o("WAWebHatchJsonReaders").readField(t, "secure_video_variants"),
         ),
       };
     }
-    function y(e) {
+    function b(e) {
       if (!Array.isArray(e)) return null;
       var t = {},
         n = !1;
@@ -98,7 +104,9 @@ __d(
       }
       return n ? t : null;
     }
-    ((l.bypassesLastWriteWins = d), (l.decodeHatchPayload = m));
+    ((l.bypassesLastWriteWins = m),
+      (l.isHatchBrowserTaskPresentationEvent = p),
+      (l.decodeHatchPayload = _));
   },
   98,
 );

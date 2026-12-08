@@ -31,23 +31,24 @@ __d(
       _,
       f,
       g,
-      h = 5,
-      y = 2,
-      C = 0.1,
-      b = 2e3,
-      v = 3e4,
-      S = 6e4,
-      R = 8,
-      L = 135e3,
-      E = new Set(["handshake_timeout", "unreachable", "ws_dropped"]),
-      k = new Set([
+      h,
+      y = 5,
+      C = 2,
+      b = 0.1,
+      v = 2e3,
+      S = 3e4,
+      R = 6e4,
+      L = 8,
+      E = 135e3,
+      k = new Set(["handshake_timeout", "unreachable", "ws_dropped"]),
+      I = new Set([
         "attestation_rejected",
         "handshake_failed",
         "handshake_timeout",
         "unreachable",
         "ws_dropped",
       ]),
-      I = new Set([
+      T = new Set([
         "attestation_rejected",
         "channel_not_linked",
         "closed",
@@ -65,8 +66,8 @@ __d(
         "unsupported_vm_type",
         "vm_state",
       ]),
-      T = n("$InternalEnum").Mirrored(["Linked", "Unlinked", "Unknown"]),
-      D = {
+      D = n("$InternalEnum").Mirrored(["Linked", "Unlinked", "Unknown"]),
+      x = {
         abandoned: [
           { maxAttempts: 1 / 0, reason: "hatch-vm-connect-cycle-abandoned" },
         ],
@@ -83,53 +84,53 @@ __d(
         ],
         stale: [{ maxAttempts: 1 / 0, reason: "hatch-vm-connect-cycle-stale" }],
       },
-      x = new Set(["aborted", "stale_generation"]),
-      $ = "abandoned",
-      P = "downgrade_refused",
-      N = { failure: "aborted", kind: "failed" },
-      M = { failure: "threw", kind: "failed" },
-      w = { failure: "stale_generation", kind: "failed" },
-      A = { cause: "not_running", failure: "credentials", kind: "failed" },
-      F = new Set([
+      $ = new Set(["aborted", "stale_generation"]),
+      P = "abandoned",
+      N = "downgrade_refused",
+      M = { failure: "aborted", kind: "failed" },
+      w = { failure: "threw", kind: "failed" },
+      A = { failure: "stale_generation", kind: "failed" },
+      F = { cause: "not_running", failure: "credentials", kind: "failed" },
+      O = new Set([
         "handshake_timeout",
         "offline",
         "unreachable",
         "ws_dropped",
       ]),
-      O = null,
       B = null,
       W = null,
-      q = 0,
+      q = null,
       U = 0,
-      V = !1,
+      V = 0,
       H = !1,
       G = !1,
-      z = new Set(),
+      z = !1,
       j = new Set(),
-      K = {
-        dial: ne,
+      K = new Set(),
+      Q = {
+        dial: re,
         hasSession: function () {
           return (
             o("WAWebHatchVmSession").waWebHatchVmSession.connectedApi() != null
           );
         },
-        isConnecting: oe,
+        isConnecting: ae,
       },
-      Q = !1;
-    function X() {
-      return Y().then(function (e) {
+      X = !1;
+    function Y() {
+      return J().then(function (e) {
         return e.kind === "ready" ? e.api : null;
       });
     }
-    function Y(e) {
-      if ((Be(), (e == null ? void 0 : e.aborted) === !0))
-        return Promise.resolve(N);
-      var t = o("WAWebHatchVmSession").waWebHatchVmSession.connectedApi();
-      return t != null ? Promise.resolve({ kind: "ready", api: t }) : J(e);
-    }
     function J(e) {
+      if ((We(), (e == null ? void 0 : e.aborted) === !0))
+        return Promise.resolve(M);
+      var t = o("WAWebHatchVmSession").waWebHatchVmSession.connectedApi();
+      return t != null ? Promise.resolve({ kind: "ready", api: t }) : Z(e);
+    }
+    function Z(e) {
       var t,
-        n = (t = Z()) != null ? t : ee(!1);
+        n = (t = ee()) != null ? t : te(!1);
       return (
         n.waiters++,
         e == null
@@ -138,8 +139,8 @@ __d(
               var r = function () {
                 (n.waiters--,
                   n.waiters === 0 &&
-                    (n.controller.abort(), B === n && (B = null), te(n)),
-                  t(N));
+                    (n.controller.abort(), W === n && (W = null), ne(n)),
+                  t(M));
               };
               (e.addEventListener("abort", r, { once: !0 }),
                 n.result.then(function (n) {
@@ -148,125 +149,125 @@ __d(
             })
       );
     }
-    function Z() {
-      return B != null &&
-        B.generation === q &&
-        !B.singleAttempt &&
-        !B.controller.signal.aborted
-        ? B
+    function ee() {
+      return W != null &&
+        W.generation === U &&
+        !W.singleAttempt &&
+        !W.controller.signal.aborted
+        ? W
         : null;
     }
-    function ee(e, t) {
+    function te(e, t) {
       t === void 0 && (t = null);
       var n = new AbortController(),
         r = null,
-        o = le(n.signal, e, function (e) {
+        o = se(n.signal, e, function (e) {
           r = e;
         }).finally(function () {
           var e, i;
-          (((e = B) == null ? void 0 : e.result) === o && (B = null),
-            ((i = W) == null ? void 0 : i.controller) === n && (W = null),
-            te(a),
-            (a.stoppedIneligible = r !== "ready" && t != null && !re(t)),
-            !a.stoppedIneligible && a.generation === q && Ce(r));
+          (((e = W) == null ? void 0 : e.result) === o && (W = null),
+            ((i = q) == null ? void 0 : i.controller) === n && (q = null),
+            ne(a),
+            (a.stoppedIneligible = r !== "ready" && t != null && !oe(t)),
+            !a.stoppedIneligible && a.generation === U && be(r));
         }),
         a = {
           controller: n,
-          generation: q,
+          generation: U,
           result: o,
           singleAttempt: e,
           stoppedIneligible: !1,
           waiters: 0,
           wakeRequested: !1,
         };
-      return ((B = a), a);
-    }
-    function te(e) {
-      e.wakeRequested &&
-        B == null &&
-        o("WAWebHatchVmCredentials").waWebHatchVmCredentials.dropForcedWake();
+      return ((W = a), a);
     }
     function ne(e) {
+      e.wakeRequested &&
+        W == null &&
+        o("WAWebHatchVmCredentials").waWebHatchVmCredentials.dropForcedWake();
+    }
+    function re(e) {
       if (
-        (Be(),
+        (We(),
         o("WAWebHatchVmSession").waWebHatchVmSession.connectedApi() != null)
       )
         return Promise.resolve("recovered");
-      if (oe() || W != null) return Promise.resolve("stopped");
-      var t = ee(!0, e);
+      if (ae() || q != null) return Promise.resolve("stopped");
+      var t = te(!0, e);
       return (
         t.waiters++,
-        (W = { controller: t.controller, generation: q, isEligible: e }),
+        (q = { controller: t.controller, generation: U, isEligible: e }),
         t.result.then(function (e) {
-          return t.stoppedIneligible ? "stopped" : ae(e);
+          return t.stoppedIneligible ? "stopped" : ie(e);
         })
       );
     }
-    function re(e) {
+    function oe(e) {
       try {
         return e();
       } catch (e) {
         return !1;
       }
     }
-    function oe() {
-      return B != null || O != null;
+    function ae() {
+      return W != null || B != null;
     }
-    function ae(e) {
+    function ie(e) {
       return e.kind === "ready"
         ? "recovered"
-        : x.has(e.failure)
+        : $.has(e.failure)
           ? "stopped"
           : "exhausted";
     }
-    function ie() {
-      var e = W;
-      e != null && !re(e.isEligible) && ((W = null), e.controller.abort());
+    function le() {
+      var e = q;
+      e != null && !oe(e.isEligible) && ((q = null), e.controller.abort());
     }
-    async function le(t, n, a) {
-      if ((Be(), ye(), t.aborted)) return N;
-      var i = q,
+    async function se(t, n, a) {
+      if ((We(), Ce(), t.aborted)) return M;
+      var i = U,
         l = new AbortController(),
         s = function () {
           return l.abort();
         };
       t.addEventListener("abort", s, { once: !0 });
-      var u = qe(s),
+      var u = Ue(s),
         c = null,
-        d = N,
+        d = M,
         m = !1,
         p = r("err")("Muse VM channel refused"),
         _ = function () {
-          return l.signal.aborted || q !== i;
+          return l.signal.aborted || U !== i;
         },
         f = { attempts: 0, lastFailureCause: null },
         g = function (t, r) {
-          return !n && ue(t, { failCount: r, slowWake: m });
+          return !n && ce(t, { failCount: r, slowWake: m });
         },
         h;
       try {
         h = await o("WAExponentialBackoff").exponentialBackoff(
           {
-            factor: y,
-            jitter: C,
-            maxTimeout: v,
-            minTimeout: b,
-            retries: R,
+            factor: C,
+            jitter: b,
+            maxTimeout: S,
+            minTimeout: v,
+            retries: L,
             signal: l.signal,
             timeoutIncludesTaskDuration: !1,
           },
           async function (e, t) {
             var n;
-            if ((t === 1 && pe(d), t > 0 && !r("WAWebNetworkStatus").online)) {
+            if ((t === 1 && _e(d), t > 0 && !r("WAWebNetworkStatus").online)) {
               var o = d;
-              if (((d = de(d, "offline")), !(await ce(l.signal)))) return d;
+              if (((d = me(d, "offline")), !(await de(l.signal)))) return d;
               d = o;
             }
             if (_()) return d;
             f.attempts = t + 1;
-            var a = await se(l.signal, t + 1);
+            var a = await ue(l.signal, t + 1);
             if (
-              (_e(f, a.result),
+              (fe(f, a.result),
               (d = a.result),
               d.kind === "ready" ||
                 ((m =
@@ -277,7 +278,7 @@ __d(
             if (c == null || (m && !c.slow)) {
               var i;
               ((i = c) == null || i.clear(),
-                (c = { clear: me(s, m ? L : S), slow: m }));
+                (c = { clear: pe(s, m ? E : R), slow: m }));
             }
             return e(p);
           },
@@ -292,37 +293,37 @@ __d(
                   "hatch-vm: connect retry threw name=",
                   "",
                 ])),
-              He(t),
+              Ge(t),
             )
             .sendLogs("hatch-vm-connect-retry-threw"),
           (h = d));
       } finally {
-        var E;
-        ((E = c) == null || E.clear(), t.removeEventListener("abort", s), u());
+        var y;
+        ((y = c) == null || y.clear(), t.removeEventListener("abort", s), u());
       }
-      var k = { answer: h, isAbandoned: t.aborted, isStale: q !== i };
+      var k = { answer: h, isAbandoned: t.aborted, isStale: U !== i };
       return (
-        n || (fe(f, k), ge(f, k)),
-        a(be(f, k)),
+        n || (ge(f, k), he(f, k)),
+        a(ve(f, k)),
         h.kind === "ready"
           ? h
           : t.aborted
-            ? N
-            : q !== i
-              ? w
-              : m && ue(h, { failCount: 0, slowWake: m })
-                ? A
+            ? M
+            : U !== i
+              ? A
+              : m && ce(h, { failCount: 0, slowWake: m })
+                ? F
                 : h
       );
     }
-    function se(e, t) {
+    function ue(e, t) {
       var n = o("WAWebHatchVmSession").waWebHatchVmSession.connectedApi();
       if (n != null)
         return Promise.resolve({
           failure: null,
           result: { api: n, kind: "ready" },
         });
-      var r = ke(t);
+      var r = Ie(t);
       r.demand.waiters++;
       var a = !0,
         i = function () {
@@ -338,23 +339,23 @@ __d(
             l(),
             {
               failure: r.failure,
-              result: e != null ? { api: e, kind: "ready" } : Ee(r.failure),
+              result: e != null ? { api: e, kind: "ready" } : ke(r.failure),
             }
           );
         },
         function () {
-          return (l(), { failure: r.failure, result: M });
+          return (l(), { failure: r.failure, result: w });
         },
       );
     }
-    function ue(e, t) {
+    function ce(e, t) {
       var n = t.failCount,
         r = t.slowWake;
       return e.kind !== "failed" || e.failure !== "channel" || e.cause == null
         ? !1
-        : (r || n < h) && E.has(e.cause);
+        : (r || n < y) && k.has(e.cause);
     }
-    function ce(e) {
+    function de(e) {
       return new Promise(function (t) {
         if (e.aborted) {
           t(!1);
@@ -370,18 +371,18 @@ __d(
         r("WAWebNetworkStatus").waitIfOffline().then(o, o);
       });
     }
-    function de(e, t) {
+    function me(e, t) {
       return e.kind === "failed"
         ? { cause: t, failure: e.failure, kind: "failed" }
         : e;
     }
-    function me(e, t) {
+    function pe(e, t) {
       var n = self.setTimeout(e, t);
       return function () {
         return self.clearTimeout(n);
       };
     }
-    function pe(e) {
+    function _e(e) {
       var t = e.kind === "failed" ? e.cause : null;
       o("WALogger").WARN(
         s ||
@@ -392,15 +393,15 @@ __d(
         String(t),
       );
     }
-    function _e(e, t) {
-      if (t.kind === "failed" && !x.has(t.failure)) {
+    function fe(e, t) {
+      if (t.kind === "failed" && !$.has(t.failure)) {
         var n;
         e.lastFailureCause = (n = t.cause) != null ? n : t.failure;
       }
     }
-    function fe(e, t) {
+    function ge(e, t) {
       try {
-        var n = Se(e, t);
+        var n = Re(e, t);
         e: {
           if (n === "recovered") {
             r("WAWebODS").incr("web.hatch.vm.connect_cycle.recovered");
@@ -444,15 +445,15 @@ __d(
           .catching(r("getErrorSafe")(e));
       }
     }
-    function ge(e, t) {
+    function he(e, t) {
       try {
         e: {
-          var n = Se(e, t);
+          var n = Re(e, t);
           if (n == null || n === "recovered") return;
           {
             var a = n,
               i = e.attempts,
-              l = Re(e, t.answer);
+              l = Le(e, t.answer);
             o("WALogger")
               .LOG(
                 c ||
@@ -466,7 +467,7 @@ __d(
                 i,
                 l,
               )
-              .sendLogs(Le(a, i));
+              .sendLogs(Ee(a, i));
             break e;
           }
         }
@@ -481,24 +482,24 @@ __d(
           .catching(r("getErrorSafe")(e));
       }
     }
-    function he(e) {
+    function ye(e) {
       return (
-        j.add(e),
+        K.add(e),
         function () {
-          j.delete(e);
+          K.delete(e);
         }
       );
     }
-    function ye() {
-      Q ||
-        ((Q = !0),
-        he(function (e) {
-          return o("WAWebHatchVmBackgroundRedial").noteHatchVmCycleEnd(e, K);
+    function Ce() {
+      X ||
+        ((X = !0),
+        ye(function (e) {
+          return o("WAWebHatchVmBackgroundRedial").noteHatchVmCycleEnd(e, Q);
         }));
     }
-    function Ce(e) {
+    function be(e) {
       if (e != null)
-        for (var t of Array.from(j))
+        for (var t of Array.from(K))
           try {
             t(e);
           } catch (e) {
@@ -509,33 +510,33 @@ __d(
                     "hatch-vm: a cycle end listener failed name=",
                     "",
                   ])),
-                He(e),
+                Ge(e),
               )
               .sendLogs("hatch-vm-cycle-end-listener-failed");
           }
     }
-    function be(e, t) {
+    function ve(e, t) {
       return t.isStale
         ? null
         : (function (n) {
             return n === "recovered"
               ? "ready"
               : n === "exhausted" ||
-                  (n === "abandoned" && F.has(Re(e, t.answer)))
+                  (n === "abandoned" && O.has(Le(e, t.answer)))
                 ? "retryable"
                 : n === "failed"
-                  ? ve(t.answer)
+                  ? Se(t.answer)
                     ? "final"
                     : "other"
                   : t.answer.kind === "ready"
                     ? "ready"
                     : "other";
-          })(Se(e, t));
+          })(Re(e, t));
     }
-    function ve(e) {
-      return e.kind === "failed" && I.has(e.cause);
+    function Se(e) {
+      return e.kind === "failed" && T.has(e.cause);
     }
-    function Se(e, t) {
+    function Re(e, t) {
       var n = t.answer,
         r = t.isAbandoned,
         o = t.isStale;
@@ -547,21 +548,21 @@ __d(
             ? "abandoned"
             : o
               ? "stale"
-              : ue(n, { failCount: 0, slowWake: !1 }) || n.cause === "offline"
+              : ce(n, { failCount: 0, slowWake: !1 }) || n.cause === "offline"
                 ? "exhausted"
                 : "failed";
     }
-    function Re(e, t) {
+    function Le(e, t) {
       var n;
-      if (t.kind === "failed" && !x.has(t.failure)) {
+      if (t.kind === "failed" && !$.has(t.failure)) {
         var r;
         return (r = t.cause) != null ? r : t.failure;
       }
       return (n = e.lastFailureCause) != null ? n : "none";
     }
-    function Le(e, t) {
+    function Ee(e, t) {
       var n,
-        r = D[e],
+        r = x[e],
         o =
           (n = r.find(function (e) {
             var n = e.maxAttempts;
@@ -571,7 +572,7 @@ __d(
             : r[r.length - 1];
       return o.reason;
     }
-    function Ee(e) {
+    function ke(e) {
       var t,
         n = e == null ? void 0 : e.cause,
         r = (t = e == null ? void 0 : e.current) != null ? t : "no_api";
@@ -579,8 +580,8 @@ __d(
         ? { failure: r, kind: "failed" }
         : { cause: n, failure: r, kind: "failed" };
     }
-    function ke(e) {
-      if (O == null) {
+    function Ie(e) {
+      if (B == null) {
         var t = {
             attempt: e,
             cause: null,
@@ -590,35 +591,39 @@ __d(
             slowWake: !1,
           },
           n = { waiters: 0 },
-          r = Ie(t, n).finally(function () {
+          r = Te(t, n).finally(function () {
             var e;
-            ((e = O) == null ? void 0 : e.api) === r && (O = null);
+            ((e = B) == null ? void 0 : e.api) === r && (B = null);
           });
-        O = { api: r, demand: n, failure: t };
+        B = { api: r, demand: n, failure: t };
       }
-      return O;
+      return B;
     }
-    async function Ie(e, t) {
-      var n = q;
-      U = n;
-      var r = await $e(e, function () {
-        return (ie(), xe(n, t));
+    async function Te(e, t) {
+      var n = U;
+      V = n;
+      var r = await Pe(e, function () {
+        return (le(), $e(n, t));
       });
-      return q !== n
-        ? (U === n && ze(),
+      if (U !== n)
+        return (
+          V === n && je(),
           (e.current = "stale_generation"),
           (e.cause = null),
-          null)
-        : (r == null ? (Ae(e), Te(e)) : (H = !0),
-          r == null && e.current == null && (e.current = "no_api"),
-          r);
+          null
+        );
+      if (r == null) {
+        var o;
+        (Fe(e), De(e), (o = e.current) != null || (e.current = "no_api"));
+      } else G = !0;
+      return r;
     }
-    function Te(e) {
+    function De(e) {
       var t = e.cause,
         n = e.credentials;
-      if (n != null && t != null && e.current === "channel" && k.has(t)) {
-        var r = B,
-          a = De(r, t),
+      if (n != null && t != null && e.current === "channel" && I.has(t)) {
+        var r = W,
+          a = xe(r, t),
           i = o("WAWebHatchVmCredentials").waWebHatchVmCredentials.refreshVm(
             n,
             { wake: a },
@@ -626,63 +631,81 @@ __d(
         a && i && r != null && (r.wakeRequested = !0);
       }
     }
-    function De(e, t) {
-      return e != null && !e.singleAttempt && !e.wakeRequested && E.has(t);
-    }
     function xe(e, t) {
-      return q === e && t.waiters > 0;
+      return e != null && !e.singleAttempt && !e.wakeRequested && k.has(t);
     }
-    async function $e(e, t) {
+    function $e(e, t) {
+      return U === e && t.waiters > 0;
+    }
+    async function Pe(e, t) {
       var n = await o(
         "WAWebHatchVmCredentials",
       ).waWebHatchVmCredentials.resolve();
-      if (n.kind !== "ok") return Ne(e, "credentials", n.detail, n.cause);
+      if (n.kind !== "ok") return Me(e, "credentials", n.detail, n.cause);
       var r = n.credentials;
       ((e.credentials = r), (e.slowWake = n.slowWake === !0));
       try {
-        var a = await Pe(r, t);
-        if (a === P)
-          return Ne(
+        var a = await Ne({
+          credentials: r,
+          isStillWanted: t,
+          wakeBeforeDial: n.wakeBeforeDial,
+        });
+        if (a === N)
+          return Me(
             e,
             "credentials",
             "A known confidential VM answered as standard",
             "cvm_downgrade_refused",
           );
-        if (a === $) return Ne(e, "aborted", null, null);
-        if (a != null) return Ne(e, "channel", a.detail, a.cause);
+        if (a === P) return Me(e, "aborted", null, null);
+        if (a != null)
+          return (
+            (e.preOpenFailure = a.preOpenFailure),
+            (e.wakeBeforeDial = a.wakeBeforeDial),
+            Me(e, "channel", a.detail, a.cause)
+          );
       } catch (t) {
-        return Ne(e, "threw", t, null);
+        return Me(e, "threw", t, null);
       }
       return (
         o("WAWebHatchVmCredentials").waWebHatchVmCredentials.markVmConnected(r),
         o("WAWebHatchVmSession").waWebHatchVmSession.connectedApi()
       );
     }
-    async function Pe(e, t) {
-      var n = await o("WAWebHatchCvmConnect").refuseHatchCvmDowngrade(e);
-      return n
-        ? P
-        : (t() && o("WAWebHatchCvmConnect").recordHatchVmType(e),
-          e.confidential === !0 ? Me(e, t) : we(e, t));
+    async function Ne(e) {
+      var t = e.credentials,
+        n = e.isStillWanted,
+        r = await o("WAWebHatchCvmConnect").refuseHatchCvmDowngrade(t);
+      return r
+        ? N
+        : (n() && o("WAWebHatchCvmConnect").recordHatchVmType(t),
+          t.confidential === !0 ? we(e) : Ae(e));
     }
-    function Ne(e, t, n, r) {
+    function Me(e, t, n, r) {
       return ((e.current = t), (e.cause = r), (e.detail = n), null);
     }
-    async function Me(e, t) {
-      if (!t()) return $;
-      var n = await o("WAWebHatchCvmConnect").connectHatchConfidentialVm({
+    async function we(e) {
+      var t = e.credentials,
+        n = e.isStillWanted,
+        a = e.wakeBeforeDial;
+      if (!n()) return P;
+      var i = await o("WAWebHatchCvmConnect").connectHatchConfidentialVm({
         acceptLanguage: r("WAWebL10N").getFullLocale(),
-        credentials: e,
-        isStillWanted: t,
+        credentials: t,
+        isStillWanted: n,
+        wakeBeforeDial: a,
       });
-      return (n == null ? void 0 : n.cause) === "superseded" ? $ : n;
+      return (i == null ? void 0 : i.cause) === "superseded" ? P : i;
     }
-    async function we(e, t) {
-      if (!t()) return $;
+    async function Ae(e) {
+      var t = e.credentials,
+        n = e.isStillWanted,
+        a = e.wakeBeforeDial;
+      if (!n()) return P;
       o("WAWebHatchCvmConnect").reportHatchStandardDialWithStoredCvmKey();
-      var n = await o("WAWebHatchVmSession").waWebHatchVmSession.connect({
+      var i = await o("WAWebHatchVmSession").waWebHatchVmSession.connect({
         acceptLanguage: r("WAWebL10N").getFullLocale(),
-        credentials: e,
+        credentials: t,
       });
       return (function (e) {
         if (
@@ -698,81 +721,131 @@ __d(
         ) {
           var t = e.cause,
             n = e.detail;
-          return { cause: t, detail: n };
+          return {
+            cause: t,
+            detail: n,
+            preOpenFailure: i.preOpenFailure,
+            wakeBeforeDial: a,
+          };
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             e,
         );
-      })(n);
+      })(i);
     }
-    function Ae(e) {
+    function Fe(e) {
       var t = e.cause,
         n = e.current,
-        r = e.detail;
+        r = e.detail,
+        a = e.wakeBeforeDial;
       if (!(n == null || n === "aborted")) {
-        var a = Fe(),
-          i = a.host,
-          l = a.navOnline,
-          s = a.online,
-          u = a.reconnect,
-          c = a.visible,
-          d = e.attempt,
-          m =
-            t == null
-              ? o("WALogger").WARN(
-                  p ||
-                    (p = babelHelpers.taggedTemplateLiteralLoose([
-                      "hatch-vm: connect failed reason=",
-                      " attempt=",
-                      " online=",
-                      " nav_online=",
-                      " visible=",
-                      " reconnect=",
-                      " host=",
-                      "",
-                    ])),
-                  n,
-                  d,
-                  s,
-                  l,
-                  c,
-                  u,
-                  i,
-                )
-              : o("WALogger").WARN(
-                  _ ||
-                    (_ = babelHelpers.taggedTemplateLiteralLoose([
-                      "hatch-vm: connect failed reason=",
-                      " cause=",
-                      " attempt=",
-                      " online=",
-                      " nav_online=",
-                      " visible=",
-                      " reconnect=",
-                      " host=",
-                      "",
-                    ])),
-                  n,
-                  t,
-                  d,
-                  s,
-                  l,
-                  c,
-                  u,
-                  i,
-                );
-        m.devConsole(r).sendLogs("hatch-vm-connect-failed");
+        var i = Oe(),
+          l = i.host,
+          s = i.navOnline,
+          u = i.online,
+          c = i.reconnect,
+          d = i.visible,
+          m = e.attempt,
+          g = (function (e) {
+            if (
+              ((typeof e == "object" && e !== null) ||
+                typeof e == "function") &&
+              "cause" in e &&
+              (e.cause === null || e.cause === void 0)
+            )
+              return o("WALogger").WARN(
+                p ||
+                  (p = babelHelpers.taggedTemplateLiteralLoose([
+                    "hatch-vm: connect failed reason=",
+                    " attempt=",
+                    " online=",
+                    " nav_online=",
+                    " visible=",
+                    " reconnect=",
+                    " host=",
+                    "",
+                  ])),
+                n,
+                m,
+                u,
+                s,
+                d,
+                c,
+                l,
+              );
+            if (
+              ((typeof e == "object" && e !== null) ||
+                typeof e == "function") &&
+              ((typeof e.preOpenFailure == "object" &&
+                e.preOpenFailure !== null) ||
+                typeof e.preOpenFailure == "function") &&
+              "event" in e.preOpenFailure &&
+              "requestId" in e.preOpenFailure
+            ) {
+              var r = e.preOpenFailure.event,
+                i = e.preOpenFailure.requestId;
+              return o("WALogger").WARN(
+                _ ||
+                  (_ = babelHelpers.taggedTemplateLiteralLoose([
+                    "hatch-vm: connect failed reason=",
+                    " cause=",
+                    " attempt=",
+                    " online=",
+                    " nav_online=",
+                    " visible=",
+                    " reconnect=",
+                    " host=",
+                    " socket_event=",
+                    " wake_before_dial=",
+                    "",
+                  ])),
+                n,
+                t,
+                m,
+                u,
+                s,
+                d,
+                c,
+                l,
+                r,
+                a,
+              );
+            }
+            return o("WALogger").WARN(
+              f ||
+                (f = babelHelpers.taggedTemplateLiteralLoose([
+                  "hatch-vm: connect failed reason=",
+                  " cause=",
+                  " attempt=",
+                  " online=",
+                  " nav_online=",
+                  " visible=",
+                  " reconnect=",
+                  " host=",
+                  "",
+                ])),
+              n,
+              t,
+              m,
+              u,
+              s,
+              d,
+              c,
+              l,
+            );
+          })(e);
+        g.sendLogs("hatch-vm-connect-failed");
       }
     }
-    function Fe() {
+    function Oe() {
       var e, t;
       return {
-        host: Oe(),
+        host: Be(),
         navOnline:
           ((e = self.navigator) == null ? void 0 : e.onLine) === !1 ? 0 : 1,
         online: r("WAWebNetworkStatus").online ? 1 : 0,
-        reconnect: H ? 1 : 0,
+        reconnect: G ? 1 : 0,
         visible:
           ((t = self.document) == null ? void 0 : t.visibilityState) ===
           "visible"
@@ -780,7 +853,7 @@ __d(
             : 0,
       };
     }
-    function Oe() {
+    function Be() {
       try {
         return (function (e) {
           return e === "WEB"
@@ -795,59 +868,59 @@ __d(
         return "other";
       }
     }
-    function Be() {
-      G ||
-        ((G = !0),
-        (V = Ge() !== T.Unlinked),
+    function We() {
+      z ||
+        ((z = !0),
+        (H = ze() !== D.Unlinked),
         r("WAWebHatchLinkedStatusManager").subscribeToLinkedStatus(function () {
-          var e = Ge();
-          if (e !== T.Unknown) {
-            var t = V;
-            if (((V = e === T.Linked), t && !V)) {
-              (q++,
+          var e = ze();
+          if (e !== D.Unknown) {
+            var t = H;
+            if (((H = e === D.Linked), t && !H)) {
+              (U++,
                 o("WAWebHatchVmBackgroundRedial").stopHatchVmBackgroundRedial(),
-                ze(),
+                je(),
                 o("WAWebHatchCvmSecretPref").clearHatchCvmState(),
                 o("WALogger").LOG(
-                  f ||
-                    (f = babelHelpers.taggedTemplateLiteralLoose([
+                  g ||
+                    (g = babelHelpers.taggedTemplateLiteralLoose([
                       "hatch-vm: cleared on unlink",
                     ])),
                 ));
-              for (var n of Array.from(z)) Ue(n);
+              for (var n of Array.from(j)) Ve(n);
             }
           }
         }));
     }
-    function We() {
-      return (Be(), q);
+    function qe() {
+      return (We(), U);
     }
-    function qe(e) {
+    function Ue(e) {
       return (
-        Be(),
-        z.add(e),
+        We(),
+        j.add(e),
         function () {
-          z.delete(e);
+          j.delete(e);
         }
       );
     }
-    function Ue(e) {
+    function Ve(e) {
       try {
         e();
       } catch (e) {
         o("WALogger")
           .WARN(
-            g ||
-              (g = babelHelpers.taggedTemplateLiteralLoose([
+            h ||
+              (h = babelHelpers.taggedTemplateLiteralLoose([
                 "hatch-vm: an account change listener failed name=",
                 "",
               ])),
-            He(e),
+            Ge(e),
           )
           .sendLogs("hatch-vm-account-listener-failed");
       }
     }
-    var Ve = new Set([
+    var He = new Set([
       "AggregateError",
       "Error",
       "EvalError",
@@ -857,7 +930,7 @@ __d(
       "TypeError",
       "URIError",
     ]);
-    function He(e) {
+    function Ge(e) {
       if (!(e instanceof Error)) return typeof e;
       var t;
       try {
@@ -865,13 +938,13 @@ __d(
       } catch (e) {
         return "Error";
       }
-      return typeof t == "string" && Ve.has(t) ? t : "Error";
+      return typeof t == "string" && He.has(t) ? t : "Error";
     }
-    function Ge() {
+    function ze() {
       return (function (e) {
-        if (e === "linked") return T.Linked;
-        if (e === "unlinked") return T.Unlinked;
-        if (e == null) return T.Unknown;
+        if (e === "linked") return D.Linked;
+        if (e === "unlinked") return D.Unlinked;
+        if (e == null) return D.Unknown;
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             e,
@@ -880,22 +953,22 @@ __d(
         r("WAWebHatchLinkedStatusManager").getLastConfirmedLinkedStatusState(),
       );
     }
-    function ze() {
-      ((O = null), (B = null));
-      var e = W;
-      (e != null && e.generation !== q && ((W = null), e.controller.abort()),
-        (H = !1),
+    function je() {
+      ((B = null), (W = null));
+      var e = q;
+      (e != null && e.generation !== U && ((q = null), e.controller.abort()),
+        (G = !1),
         o("WAWebHatchCvmAttestedVms").clearHatchCvmAttestedVms(),
         o("WAWebHatchVmCredentials").waWebHatchVmCredentials.invalidate(),
         o("WAWebHatchVmSession").waWebHatchVmSession.disconnect());
     }
-    ((l.connectHatchVmApi = X),
-      (l.connectHatchVmApiWithResult = Y),
-      (l.redialHatchVmOnce = ne),
-      (l.isHatchVmConnecting = oe),
-      (l.subscribeToHatchVmCycleEnd = he),
-      (l.getHatchVmAccountGeneration = We),
-      (l.subscribeToHatchVmAccountChange = qe));
+    ((l.connectHatchVmApi = Y),
+      (l.connectHatchVmApiWithResult = J),
+      (l.redialHatchVmOnce = re),
+      (l.isHatchVmConnecting = ae),
+      (l.subscribeToHatchVmCycleEnd = ye),
+      (l.getHatchVmAccountGeneration = qe),
+      (l.subscribeToHatchVmAccountChange = Ue));
   },
   98,
 );

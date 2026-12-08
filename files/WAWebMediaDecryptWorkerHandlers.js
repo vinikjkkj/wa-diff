@@ -1,43 +1,32 @@
 __d(
   "WAWebMediaDecryptWorkerHandlers",
-  ["WATransferableResult", "WAWebWorkerQplProxy", "requireDeferred"],
+  ["WATransferableResult", "WAWebCryptoDecryptMediaWorker"],
   function (t, n, r, o, a, i, l) {
-    var e = r("requireDeferred")("WAWebCryptoDecryptMediaWorker").__setRef(
-      "WAWebMediaDecryptWorkerHandlers",
-    );
-    function s() {
+    function e() {
       return {
-        decryptMedia: async function (n) {
-          var t = n.ciphertextHmac,
-            r = n.encKey,
-            a = n.expectedPlaintextHash,
-            i = n.iv,
-            l = n.macKey,
-            s = n.serializedDownloadQpl,
-            u = self.performance.now(),
-            c =
-              s == null
-                ? null
-                : o("WAWebWorkerQplProxy").createWorkerQplProxy(s);
-          c == null || c.addPoint("compound_worker_module_load_start");
-          var d = await e.load();
-          c == null || c.addPoint("compound_worker_module_load_end");
-          var m = await d({
-              ciphertextHmac: t,
-              encKey: r,
+        decryptMedia: async function (t) {
+          var e = t.ciphertextHmac,
+            n = t.encKey,
+            a = t.expectedPlaintextHash,
+            i = t.iv,
+            l = t.macKey,
+            s = self.performance.now(),
+            u = await r("WAWebCryptoDecryptMediaWorker")({
+              ciphertextHmac: e,
+              encKey: n,
               expectedPlaintextHash: a,
               iv: i,
               macKey: l,
             }),
-            p = self.performance.now() - u;
+            c = self.performance.now() - s;
           return o("WATransferableResult").withTransferables(
-            { plaintext: m, workerDurationMs: p },
-            [m],
+            { plaintext: u, workerDurationMs: c },
+            [u],
           );
         },
       };
     }
-    l.createMediaDecryptWorkerHandlers = s;
+    l.createMediaDecryptWorkerHandlers = e;
   },
   98,
 );

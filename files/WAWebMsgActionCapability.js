@@ -270,7 +270,7 @@ __d(
           !o(
             "WAWebQuestionsGatingUtils",
           ).isQuestionReplyForwardingEnabledForMsg(s)) ||
-        (o("WAWebMsgGetters").getNewsletterAdminProfile(s) != null &&
+        (o("WAWebMsgGetters").getHasNewsletterAdminProfile(s) &&
           !o(
             "WAWebNewsletterGatingUtils",
           ).isNewsletterAdminProfilesForwardingEnabled()) ||
@@ -664,7 +664,7 @@ __d(
           : !1) &&
         n &&
         !e.isForwarded &&
-        (o("WAWebMsgGetters").getNewsletterAdminProfile(e) == null ||
+        (!o("WAWebMsgGetters").getHasNewsletterAdminProfile(e) ||
           o("WAWebMsgGetters").getIsSentByMe(e))
       );
     }

@@ -1,9 +1,11 @@
 __d(
   "WAWebLabyrinthCompanionOnboardingController",
   [
-    "WAPromiseBackoffs",
+    "WAResultOrError",
     "WATimeUtils",
+    "WAWebCanonicalUtils",
     "WAWebLabyrinthAddPeerPlatformCounters",
+    "WAWebLabyrinthCompanionOnboardingPolicy",
     "WAWebLabyrinthCompanionRegisteredListeners",
     "WAWebLabyrinthCompanionRegistration",
     "WAWebLabyrinthCompanionTestMessageController",
@@ -18,113 +20,88 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = 5 * o("WATimeUtils").DAY_MILLISECONDS,
-      s = 2 * 1e3,
-      u = {
-        algo: { first: s, type: "exponential" },
-        max: o("WATimeUtils").HOUR_MILLISECONDS,
-      },
-      c = {
-        "already-registered": { kind: "abandon", reason: "already-registered" },
-        "identity-key-error": { kind: "retry", reason: "web-identity" },
-        "load-device-state-error": { kind: "retry", reason: "storage" },
-        "local-account-changed": { kind: "abandon", reason: "account-changed" },
-        "local-account-changed-after-registration": {
-          kind: "abandon",
-          reason: "account-changed",
-        },
-        "missing-local-account-id": {
-          kind: "defer",
-          reason: "missing-local-account-id",
-        },
-        "missing-local-device-id": {
-          kind: "defer",
-          reason: "missing-local-device-id",
-        },
-        "missing-wa-canonical-user-fbid": {
-          kind: "defer",
-          reason: "missing-wa-canonical-user-fbid",
-        },
-        "no-active-epoch": { kind: "abandon", reason: "no-active-epoch" },
-        "onboarding-disabled": { kind: "abandon", reason: "gated-off" },
-        "persist-device-state-error": { kind: "retry", reason: "storage" },
-        "sign-binding-error": { kind: "retry", reason: "web-identity" },
-      },
-      d = null,
+    var e = ["capturedAt"],
+      s = null,
+      u = null,
+      c = 0,
+      d,
       m = null,
       p = 0,
-      _ = null,
-      f = 0,
+      _ = !1,
+      f = !1,
       g = !1,
-      h = !1,
-      y = !1;
-    function C() {
-      var e = d;
+      h = null,
+      y = null,
+      C = null;
+    function b() {
+      var e = s;
       if (e != null) {
-        var t = m;
+        var t = u;
         if (t == null) {
-          var n = p,
+          var n = c,
             r = e.then(function () {
-              return (m === r && (m = null), p === n ? C() : void 0);
+              return (u === r && (u = null), c === n ? b() : void 0);
             });
-          ((t = r), (m = r));
+          ((t = r), (u = r));
         }
         return t;
       }
-      g = !1;
-      var a = v()
+      _ = !1;
+      var a = S()
         .catch(function (e) {
           (o("WAWebLabyrinthFailureLogger")
             .labyrinthFailureLogger(e)
             .mustfix("[labyrinth-companion-onboarding] run failed"),
-            O(o("WATimeUtils").HOUR_MILLISECONDS));
+            W(o("WAWebLabyrinthCompanionOnboardingPolicy").MAX_RETRY_DELAY_MS));
         })
         .finally(function () {
-          d = null;
+          s = null;
         });
-      return ((d = a), a);
+      return ((s = a), a);
     }
-    function b() {
-      ((g = !0),
-        (p += 1),
+    function v() {
+      ((_ = !0),
+        (c += 1),
+        (u = null),
+        (h = null),
+        (C = null),
+        (y = null),
         (m = null),
-        B(),
+        q(),
         o(
           "WAWebLabyrinthCompanionTestMessageController",
         ).stopLabyrinthCompanionTestMessageCheck(),
-        (f = 0),
-        (h = !1),
-        (y = !1),
+        (p = 0),
+        (f = !1),
+        (g = !1),
         o("WAWebLabyrinthPendingAddPeerPayload").holdAddPeerPayload(null));
     }
-    async function v() {
-      B();
-      var e = f;
-      (await S(), f === e && (f = 0));
-    }
     async function S() {
-      await R();
-      var e = o("WAWebLabyrinthPendingAddPeerPayload").takeAddPeerPayload();
-      if (e != null && !(await L(e))) {
-        g ||
-          (o("WAWebLabyrinthPendingAddPeerPayload").putBackAddPeerPayload(e),
-          F());
-        return;
-      }
-      if (!g) {
-        var t = await o(
-          "WAWebLabyrinthLoadCompanionOnboarding",
-        ).loadLabyrinthCompanionOnboarding();
-        if (!t.success) {
-          (r("WAWebODS").incr("web.app.labyrinth_add_peer.load_failed"),
-            k(t.error.error),
-            F());
-          return;
-        }
-        t.value != null && (await I(t.value));
-      }
+      q();
+      var e = p;
+      (await R(), p === e && (p = 0));
     }
     async function R() {
+      await L();
+      var e = o("WAWebLabyrinthPendingAddPeerPayload").takeAddPeerPayload();
+      if (!(e != null && !(await E(e))) && !_) {
+        var t = await (C != null
+          ? C
+          : o(
+              "WAWebLabyrinthLoadCompanionOnboarding",
+            ).loadLabyrinthCompanionOnboarding());
+        if (!t.success) {
+          (r("WAWebODS").incr("web.app.labyrinth_add_peer.load_failed"),
+            (g = o(
+              "WAWebLabyrinthCompanionOnboardingPolicy",
+            ).reportOnboardingStorageFailure("load", t.error.error, _, g)),
+            B());
+          return;
+        }
+        !_ && t.value != null ? await I(t.value) : ((m = null), (h = null));
+      }
+    }
+    async function L() {
       var e = await o(
         "WAWebLabyrinthPendingAddPeerPayload",
       ).restoreAddPeerPayload();
@@ -142,174 +119,274 @@ __d(
       e.value &&
         r("WAWebODS").incr("web.app.labyrinth_add_peer.pairing.restored");
     }
-    async function L(e) {
-      var t = await o(
-        "WAWebLabyrinthSaveCompanionOnboarding",
-      ).saveLabyrinthCompanionOnboarding({
-        attemptCount: 0,
-        capturedAt: o("WATimeUtils").castToMillisTime(
-          o("WATimeUtils").unixTimeMs(),
-        ),
-        lastFailure: null,
-        nextAttemptAt: null,
-        step: babelHelpers.extends({ kind: "captured" }, e),
-      });
+    async function E(e) {
+      ((h = null),
+        (C = null),
+        (y = null),
+        (m = o("WAWebLabyrinthCompanionOnboardingPolicy").getDeadlineMs(
+          e.capturedAt,
+        )));
+      var t = await k(e);
       return (
-        t.success
+        !t &&
+          !_ &&
+          (o("WAWebLabyrinthPendingAddPeerPayload").putBackAddPeerPayload(e),
+          B()),
+        t
+      );
+    }
+    async function k(t) {
+      var n = t.capturedAt,
+        a = babelHelpers.objectWithoutPropertiesLoose(t, e),
+        i = await o(
+          "WAWebLabyrinthSaveCompanionOnboarding",
+        ).saveLabyrinthCompanionOnboarding({
+          attemptCount: 0,
+          capturedAt: n,
+          clockBasis: "client",
+          lastFailure: null,
+          nextAttemptAt: null,
+          step: babelHelpers.extends({ kind: "captured" }, a),
+        });
+      return (
+        i.success
           ? o("WAWebLabyrinthAddPeerPlatformCounters").countAddPeerStep(
               "persisted",
             )
           : (r("WAWebODS").incr("web.app.labyrinth_add_peer.persist_failed"),
-            E(t.error.error)),
-        t.success
+            (f = o(
+              "WAWebLabyrinthCompanionOnboardingPolicy",
+            ).reportOnboardingStorageFailure("persist", i.error.error, _, f))),
+        i.success
       );
-    }
-    function E(e) {
-      g ||
-        h ||
-        ((h = !0),
-        o("WAWebLabyrinthFailureLogger")
-          .labyrinthFailureLogger(e)
-          .mustfix(
-            "[labyrinth-companion-onboarding] saving the pairing payload failed",
-          ));
-    }
-    function k(e) {
-      g ||
-        y ||
-        ((y = !0),
-        o("WAWebLabyrinthFailureLogger")
-          .labyrinthFailureLogger(e)
-          .warn(
-            "[labyrinth-companion-onboarding] reading the onboarding store failed",
-          ));
     }
     async function I(e) {
       var t = e.step;
-      if (t.kind === "registered") {
-        P(e);
+      if (t.kind === "registered" || t.kind === "abandoned") {
+        ((m = null),
+          (h = null),
+          t.kind === "registered" &&
+            o(
+              "WAWebLabyrinthCompanionTestMessageController",
+            ).resumeLabyrinthCompanionTestMessageCheck(e));
         return;
       }
-      if (t.kind !== "abandoned") {
-        if (T(e)) {
-          await N(e, { kind: "abandon", reason: "expired" });
+      var n = o(
+        "WAWebLabyrinthCompanionOnboardingPolicy",
+      ).getRegistrationReceipt(t);
+      if (n != null) {
+        await N(e, n.prepared, n.registeredDevice);
+        return;
+      }
+      if (
+        ((m =
+          Date.now() +
+          o("WAWebLabyrinthCompanionOnboardingPolicy").msUntilOnboardingExpiry(
+            e,
+          )),
+        o("WAWebLabyrinthCompanionOnboardingPolicy").isExpired(e))
+      ) {
+        ((h = null), await A(e, "expired"));
+        return;
+      }
+      var r = o("WAWebLabyrinthCompanionOnboardingPolicy").msUntilNextAttempt(
+        e,
+      );
+      if (r > 0) {
+        W(r);
+        return;
+      }
+      if (y != null) {
+        var a = y - o("WATimeUtils").unixTimeMs();
+        if (
+          a > 0 &&
+          a <=
+            2 * o("WAWebLabyrinthCompanionOnboardingPolicy").MAX_RETRY_DELAY_MS
+        ) {
+          W(a);
           return;
         }
-        var n = D(e);
-        if (n > 0) {
-          O(n);
-          return;
-        }
-        var a = o("WAWebLabyrinthLocalIdentity").getLabyrinthLocalIdentity();
-        if (!a.success) {
-          V(a.error.kind);
-          return;
-        }
-        var i = babelHelpers.extends({}, e, {
-          attemptCount: e.attemptCount + 1,
-          lastFailure: null,
-          nextAttemptAt: null,
-        });
-        if (!(await A(i))) {
-          F();
-          return;
-        }
-        r("WAWebODS").incr("web.app.labyrinth_add_peer.attempted");
-        var l =
-          t.kind === "captured"
-            ? await x(i, {
-                advSecret: t.advSecret,
-                sealedPayload: t.sealedPayload,
-              })
-            : t.prepared;
-        l != null &&
-          (await $(
-            babelHelpers.extends({}, i, {
-              step: { kind: "prepared", prepared: l },
-            }),
-            l,
-          ));
+        y = null;
+      }
+      x();
+      var i = o("WAWebLabyrinthLocalIdentity").getLabyrinthCompanionIdentity();
+      if (!i.success) {
+        D(i.error.kind, e);
+        return;
+      }
+      await T(e, t);
+    }
+    async function T(e, t) {
+      var n = babelHelpers.extends({}, e, {
+        attemptCount: e.attemptCount + 1,
+        lastFailure: null,
+        nextAttemptAt: null,
+      });
+      if (!(await O(n))) {
+        B();
+        return;
+      }
+      r("WAWebODS").incr("web.app.labyrinth_add_peer.attempted");
+      var o =
+        t.kind === "captured"
+          ? await $(n, {
+              advSecret: t.advSecret,
+              sealedPayload: t.sealedPayload,
+            })
+          : t.prepared;
+      o != null &&
+        (await P(
+          babelHelpers.extends({}, n, {
+            step: { kind: "prepared", prepared: o },
+          }),
+          o,
+        ));
+    }
+    function D(e, t) {
+      o("WAWebLabyrinthCompanionOnboardingPolicy").countDeferred(e);
+      var n = h == null;
+      if (!n)
+        if (
+          o(
+            "WAWebLabyrinthCompanionOnboardingPolicy",
+          ).shouldRetryCanonicalLookup(e)
+        ) {
+          var r = o(
+            "WAWebLabyrinthCompanionOnboardingPolicy",
+          ).getOnboardingBackoff(t.attemptCount);
+          ((y = o("WATimeUtils").unixTimeMs() + r), W(r));
+        } else
+          W(
+            Math.min(
+              o("WAWebLabyrinthCompanionOnboardingPolicy").MAX_RETRY_DELAY_MS,
+              Math.max(
+                0,
+                o(
+                  "WAWebLabyrinthCompanionOnboardingPolicy",
+                ).msUntilOnboardingExpiry(t),
+              ),
+            ),
+          );
+      e === "missing-wa-canonical-user-fbid" && x();
+    }
+    function x() {
+      if (!(_ || h != null)) {
+        var e = o("WAWebCanonicalUtils")
+          .waitForNextCanonicalToken()
+          .then(function () {
+            h === e && ((h = null), (y = null), b());
+          });
+        h = e;
       }
     }
-    function T(t) {
-      return (
-        o("WATimeUtils").unixTimeMs() -
-          o("WATimeUtils").fromMillisTime(t.capturedAt) >
-        e
-      );
-    }
-    function D(e) {
-      var t = e.nextAttemptAt;
-      if (t == null) return 0;
-      var n =
-        o("WATimeUtils").fromMillisTime(t) - o("WATimeUtils").unixTimeMs();
-      return n > 2 * o("WATimeUtils").HOUR_MILLISECONDS ? 0 : n;
-    }
-    async function x(e, t) {
-      if (g) return null;
+    async function $(e, t) {
+      if (_) return null;
       var n = await o(
         "WAWebLabyrinthCompanionRegistration",
-      ).prepareLabyrinthCompanion(t);
-      if (!n.success) return (await N(e, W(n.error)), null);
+      ).prepareLabyrinthCompanion(
+        t,
+        o("WAWebLabyrinthCompanionOnboardingPolicy").makeOnboardingExpiryCheck(
+          e,
+        ),
+      );
+      if (!n.success)
+        return (
+          await w(
+            e,
+            o("WAWebLabyrinthCompanionOnboardingPolicy").classify(n.error),
+          ),
+          null
+        );
       o("WAWebLabyrinthAddPeerPlatformCounters").countAddPeerStep("opened");
-      var r = await A(
+      var r = await O(
         babelHelpers.extends({}, e, {
           step: { kind: "prepared", prepared: n.value },
         }),
       );
       return r
         ? n.value
-        : (await N(e, { kind: "retry", reason: "storage" }), null);
+        : (await w(e, { kind: "retry", reason: "storage" }), null);
     }
-    async function $(e, t) {
-      if (!g) {
+    async function P(e, t) {
+      if (!_) {
         var n = await o(
           "WAWebLabyrinthCompanionRegistration",
-        ).enrolLabyrinthCompanion(t);
+        ).enrolLabyrinthCompanion(
+          t,
+          o(
+            "WAWebLabyrinthCompanionOnboardingPolicy",
+          ).makeOnboardingExpiryCheck(e),
+        );
         if (!n.success) {
-          await N(e, W(n.error));
+          await w(
+            e,
+            o("WAWebLabyrinthCompanionOnboardingPolicy").classify(n.error),
+          );
           return;
         }
-        if (!g) {
-          var r = babelHelpers.extends({}, e, { step: { kind: "registered" } }),
-            a = await o(
-              "WAWebLabyrinthSaveRegisteredCompanion",
-            ).saveRegisteredLabyrinthCompanion(
-              o("WAWebLabyrinthCompanionRegistration").labyrinthCompanionBackup(
+        await N(e, t, n.value);
+      }
+    }
+    async function N(e, t, n) {
+      if (!_) {
+        var r = o("WAWebLabyrinthLocalIdentity").getLabyrinthIdentityStatus(t);
+        if (r === "changed") {
+          C = null;
+          return;
+        }
+        if (((m = null), r === "unavailable")) {
+          await M(e, t, n);
+          return;
+        }
+        var a = babelHelpers.extends({}, e, {
+            lastFailure: null,
+            step: { kind: "registered" },
+          }),
+          i = await o(
+            "WAWebLabyrinthSaveRegisteredCompanion",
+          ).saveRegisteredLabyrinthCompanion(
+            o("WAWebLabyrinthCompanionRegistration").labyrinthCompanionBackup(
+              t,
+              n,
+            ),
+            a,
+          );
+        if (!_) {
+          if (!i.success) {
+            (o("WAWebLabyrinthCompanionOnboardingPolicy").countRetry("storage"),
+              await M(
+                babelHelpers.extends({}, e, { lastFailure: "storage" }),
                 t,
-                n.value,
-              ),
-              r,
-            );
-          if (!a.success) {
-            await N(e, { kind: "retry", reason: "storage" });
+                n,
+              ));
             return;
           }
-          (await o(
-            "WAWebLabyrinthReportedHistoryStart",
-          ).keepLabyrinthReportedHistoryStartFromPairing(
-            t.reportedHistoryStartSec,
-          ),
+          ((C = null),
+            await o(
+              "WAWebLabyrinthReportedHistoryStart",
+            ).keepLabyrinthReportedHistoryStartFromPairing(
+              t.reportedHistoryStartSec,
+            ),
             o("WAWebLabyrinthAddPeerPlatformCounters").countAddPeerStep(
               "registered",
             ),
             o(
               "WAWebLabyrinthCompanionRegisteredListeners",
             ).notifyLabyrinthCompanionRegistered(),
-            g ||
+            _ ||
               o(
                 "WAWebLabyrinthCompanionTestMessageController",
-              ).startLabyrinthCompanionTestMessageCheck(r));
+              ).startLabyrinthCompanionTestMessageCheck(a));
         }
       }
     }
-    function P(e) {
-      g ||
-        o(
-          "WAWebLabyrinthCompanionTestMessageController",
-        ).resumeLabyrinthCompanionTestMessageCheck(e);
+    async function M(e, t, n) {
+      var r = o(
+        "WAWebLabyrinthCompanionOnboardingPolicy",
+      ).withRegistrationReceipt(e, t, n);
+      ((C = o("WAResultOrError").makeResult(r)), await O(r), B());
     }
-    async function N(e, t) {
+    async function w(e, t) {
       e: {
         var n = t;
         if (
@@ -318,7 +395,7 @@ __d(
           "reason" in n
         ) {
           var r = n.reason;
-          await M(e, r);
+          await A(e, r);
           break e;
         }
         if (
@@ -327,7 +404,7 @@ __d(
           "reason" in n
         ) {
           var o = n.reason;
-          await w(e, o);
+          await F(e, o);
           break e;
         }
         if (
@@ -336,7 +413,7 @@ __d(
           "reason" in n
         ) {
           var a = n.reason;
-          (V(a), await A(babelHelpers.extends({}, e, { lastFailure: a })));
+          (D(a, e), await O(babelHelpers.extends({}, e, { lastFailure: a })));
           break e;
         }
         throw Error(
@@ -345,8 +422,8 @@ __d(
         );
       }
     }
-    async function M(e, t) {
-      var n = await A(
+    async function A(e, t) {
+      var n = await O(
         babelHelpers.extends({}, e, {
           lastFailure: t,
           nextAttemptAt: null,
@@ -354,29 +431,54 @@ __d(
         }),
       );
       if (!n) {
-        F();
+        B();
         return;
       }
-      H(t);
+      ((m = null),
+        (h = null),
+        o("WAWebLabyrinthCompanionOnboardingPolicy").countAbandoned(t));
     }
-    async function w(e, t) {
-      var n = o("WAPromiseBackoffs").getDelay(e.attemptCount, u),
-        r = await A(
+    async function F(e, t) {
+      if (o("WAWebLabyrinthCompanionOnboardingPolicy").isExpired(e)) {
+        await A(e, "expired");
+        return;
+      }
+      var n = o("WAWebLabyrinthCompanionOnboardingPolicy").getOnboardingNowMs(
+          e,
+        ),
+        r = o("WAWebLabyrinthCompanionOnboardingPolicy").getDeadlineMs(
+          e.capturedAt,
+        ),
+        a = Math.min(
+          n +
+            o("WAWebLabyrinthCompanionOnboardingPolicy").getOnboardingBackoff(
+              e.attemptCount,
+            ),
+          r,
+        ),
+        i = await O(
           babelHelpers.extends({}, e, {
             lastFailure: t,
-            nextAttemptAt: o("WATimeUtils").castToMillisTime(
-              o("WATimeUtils").unixTimeMs() + n,
-            ),
+            nextAttemptAt: o("WATimeUtils").castToMillisTime(a),
           }),
         );
-      if (!r) {
-        F();
+      if (!i) {
+        B();
         return;
       }
-      (G(t), O(n));
+      (o("WAWebLabyrinthCompanionOnboardingPolicy").countRetry(t),
+        W(
+          Math.max(
+            0,
+            a -
+              o("WAWebLabyrinthCompanionOnboardingPolicy").getOnboardingNowMs(
+                e,
+              ),
+          ),
+        ));
     }
-    async function A(e) {
-      if (g) return !1;
+    async function O(e) {
+      if (_) return !1;
       var t = await o(
         "WAWebLabyrinthSaveCompanionOnboarding",
       ).saveLabyrinthCompanionOnboarding(e);
@@ -386,137 +488,31 @@ __d(
         t.success
       );
     }
-    function F() {
-      g || ((f += 1), O(o("WAPromiseBackoffs").getDelay(f, u)));
-    }
-    function O(e) {
-      (B(),
-        !g &&
-          (_ = self.setTimeout(function () {
-            C();
-          }, e)));
-    }
     function B() {
-      _ != null && (self.clearTimeout(_), (_ = null));
+      _ ||
+        ((p += 1),
+        W(
+          o("WAWebLabyrinthCompanionOnboardingPolicy").getOnboardingBackoff(p),
+        ));
     }
     function W(e) {
-      return e.kind === "add-peer-device-error" ||
-        e.kind === "fetch-epoch-chain-error"
-        ? q(e.error)
-        : e.kind === "prepare-add-peer-device-error"
-          ? U(e.error)
-          : c[e.kind];
+      (q(),
+        !_ &&
+          (d = self.setTimeout(
+            function () {
+              ((y = null), b());
+            },
+            o("WAWebLabyrinthCompanionOnboardingPolicy").capOnboardingDelay(
+              e,
+              m,
+            ),
+          )));
     }
-    function q(e) {
-      return e.kind !== "server-rejection"
-        ? { kind: "retry", reason: "network" }
-        : e.errorCode === "CONFLICT"
-          ? { kind: "abandon", reason: "conflict" }
-          : e.errorCode === "NOT_FOUND"
-            ? { kind: "abandon", reason: "not-found" }
-            : e.errorCode === "INVALID_STATE"
-              ? { kind: "abandon", reason: "invalid-state" }
-              : { kind: "retry", reason: "server" };
+    function q() {
+      (self.clearTimeout(d), (d = void 0));
     }
-    function U(e) {
-      return ((typeof e == "object" && e !== null) || typeof e == "function") &&
-        (e.kind === "missing-output" || e.kind === "wasm-output-error")
-        ? { kind: "abandon", reason: "payload-unopenable" }
-        : { kind: "retry", reason: "wasm" };
-    }
-    function V(e) {
-      e === "missing-wa-canonical-user-fbid"
-        ? r("WAWebODS").incr(
-            "web.app.labyrinth_add_peer.deferred.no_canonical_user",
-          )
-        : r("WAWebODS").incr(
-            "web.app.labyrinth_add_peer.deferred.no_local_identity",
-          );
-    }
-    function H(e) {
-      e: {
-        if (e === "already-registered") {
-          r("WAWebODS").incr(
-            "web.app.labyrinth_add_peer.abandoned.already_registered",
-          );
-          break e;
-        }
-        if (e === "account-changed") {
-          r("WAWebODS").incr(
-            "web.app.labyrinth_add_peer.abandoned.account_changed",
-          );
-          break e;
-        }
-        if (e === "conflict") {
-          r("WAWebODS").incr("web.app.labyrinth_add_peer.abandoned.conflict");
-          break e;
-        }
-        if (e === "expired") {
-          r("WAWebODS").incr("web.app.labyrinth_add_peer.abandoned.expired");
-          break e;
-        }
-        if (e === "gated-off") {
-          r("WAWebODS").incr("web.app.labyrinth_add_peer.abandoned.gated_off");
-          break e;
-        }
-        if (e === "invalid-state") {
-          r("WAWebODS").incr(
-            "web.app.labyrinth_add_peer.abandoned.invalid_state",
-          );
-          break e;
-        }
-        if (e === "no-active-epoch") {
-          r("WAWebODS").incr(
-            "web.app.labyrinth_add_peer.abandoned.no_active_epoch",
-          );
-          break e;
-        }
-        if (e === "not-found") {
-          r("WAWebODS").incr("web.app.labyrinth_add_peer.abandoned.not_found");
-          break e;
-        }
-        if (e === "payload-unopenable") {
-          r("WAWebODS").incr(
-            "web.app.labyrinth_add_peer.abandoned.payload_unopenable",
-          );
-          break e;
-        }
-        throw Error(
-          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            e,
-        );
-      }
-    }
-    function G(e) {
-      e: {
-        if (e === "network") {
-          r("WAWebODS").incr("web.app.labyrinth_add_peer.retry.network");
-          break e;
-        }
-        if (e === "server") {
-          r("WAWebODS").incr("web.app.labyrinth_add_peer.retry.server");
-          break e;
-        }
-        if (e === "storage") {
-          r("WAWebODS").incr("web.app.labyrinth_add_peer.retry.storage");
-          break e;
-        }
-        if (e === "wasm") {
-          r("WAWebODS").incr("web.app.labyrinth_add_peer.retry.wasm");
-          break e;
-        }
-        if (e === "web-identity") {
-          r("WAWebODS").incr("web.app.labyrinth_add_peer.retry.web_identity");
-          break e;
-        }
-        throw Error(
-          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            e,
-        );
-      }
-    }
-    ((l.runLabyrinthCompanionOnboarding = C),
-      (l.stopLabyrinthCompanionOnboarding = b));
+    ((l.runLabyrinthCompanionOnboarding = b),
+      (l.stopLabyrinthCompanionOnboarding = v));
   },
   98,
 );

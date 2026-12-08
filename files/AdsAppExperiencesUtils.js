@@ -118,7 +118,7 @@ __d(
         (t = t.creative_sourcing_spec) == null
           ? void 0
           : t.associated_product_set_id) != null ||
-        (G() && f(e))
+        (z() && f(e))
       );
     }
     function h(e) {
@@ -290,7 +290,7 @@ __d(
       var r = y(e, C(t == null ? void 0 : t.objective)),
         a = c(e),
         i =
-          Q(!0) &&
+          X(!0) &&
           Object.values(r).some(function (e) {
             return e === !0;
           }),
@@ -533,41 +533,39 @@ __d(
         B() === "two_card" &&
         !O()
         ? ["ad_extensions", "collection"]
-        : (e === "show_landing_page_preview" || e === "show_summaries") && V(!0)
-          ? ["show_landing_page_preview", "show_summaries"]
-          : [e];
+        : [e];
     }
-    function V(e) {
-      return (
-        e === void 0 && (e = !1),
-        o(
-          "AdsNonEcommDlpLandingPagePreviewGating",
-        ).isLandingPagePreviewSurfaceEnabled({ silent: e })
-      );
+    function V(e, t) {
+      return e === "show_landing_page_preview" && t === "website_summaries";
     }
     function H() {
-      return r("justknobx")._("7625");
+      return o(
+        "AdsNonEcommDlpLandingPagePreviewGating",
+      ).isLandingPagePreviewSurfaceEnabled();
     }
     function G() {
-      return !0;
+      return r("justknobx")._("7625");
     }
     function z() {
-      var e;
-      return K() ? !1 : (e = r("qex")._("2851")) != null ? e : !0;
+      return !0;
     }
     function j() {
-      return (Q() && r("qex")._("4348") === !0) || K();
+      var e;
+      return Q() ? !1 : (e = r("qex")._("2851")) != null ? e : !0;
     }
     function K() {
-      return Q() && r("qex")._("5799") === !0;
+      return (X() && r("qex")._("4348") === !0) || Q();
     }
-    function Q(e) {
+    function Q() {
+      return X() && r("qex")._("5799") === !0;
+    }
+    function X(e) {
       return (
         e === void 0 && (e = !1),
         e ? r("gkx")("27228") === !0 : r("gkx")("27230") === !0
       );
     }
-    function X(e) {
+    function Y(e) {
       var t,
         n,
         r,
@@ -585,7 +583,7 @@ __d(
         })
       );
     }
-    function Y(e) {
+    function J(e) {
       var t,
         n,
         r,
@@ -602,7 +600,7 @@ __d(
         (i != null && i !== "")
       );
     }
-    function J(e) {
+    function Z(e) {
       var t,
         n,
         r =
@@ -613,9 +611,6 @@ __d(
           e == null || (n = e.ratings_and_reviews) == null ? void 0 : n.ratings;
       return (r != null && r !== "") || (o != null && o !== "");
     }
-    function Z(e) {
-      return X(e);
-    }
     function ee(e) {
       return Y(e);
     }
@@ -623,6 +618,9 @@ __d(
       return J(e);
     }
     function ne(e) {
+      return Z(e);
+    }
+    function re(e) {
       var t, n;
       return (
         ((t =
@@ -635,24 +633,24 @@ __d(
           : 0) > 0
       );
     }
-    function re(e) {
+    function oe(e) {
       var t,
         n,
         r =
           ((e == null || (t = e.media) == null ? void 0 : t.enroll_status) ===
             "OPT_IN" &&
-            X(e)) ||
+            Y(e)) ||
           ((e == null || (n = e.app_information) == null
             ? void 0
             : n.enroll_status) === "OPT_IN" &&
-            Y(e)) ||
-          (E(e) && J(e));
+            J(e)) ||
+          (E(e) && Z(e));
       return L(e) && r;
     }
-    function oe(e) {
-      return X(e) || Y(e) || J(e);
-    }
     function ae(e) {
+      return Y(e) || J(e) || Z(e);
+    }
+    function ie(e) {
       var t, n;
       return (
         L(e) ||
@@ -664,10 +662,10 @@ __d(
         E(e)
       );
     }
-    function ie(e) {
-      return ne(e) || J(e);
+    function le(e) {
+      return re(e) || Z(e);
     }
-    function le(e, t, n, a) {
+    function se(e, t, n, a) {
       var i = n === "website_screenshot" || n === "website_form";
       if (
         (i && !a) ||
@@ -693,7 +691,7 @@ __d(
         t === "show_landing_page_preview" &&
         n === "website_media" &&
         e.isWebsiteMediaSpecOptedOut === !0 &&
-        H()
+        G()
       )
         return !1;
       var s =
@@ -725,7 +723,7 @@ __d(
                 ? e.website_media
                 : n === "website_screenshot" || n === "website_form";
     }
-    function se(e, t) {
+    function ue(e, t) {
       return t === "details_to_ad_layout"
         ? babelHelpers.extends({}, e, { aplusAdsWithBenefits: null })
         : t === "reveal_details"
@@ -739,8 +737,8 @@ __d(
                 })
               : e;
     }
-    var ue = 1440 * 60 * 1e3;
-    function ce(e, t) {
+    var ce = 1440 * 60 * 1e3;
+    function de(e, t) {
       if (e == null || t || !r("justknobx")._("6768")) return e;
       var n = r("DateTime").now(0).getUnixTimestamp(),
         o = {};
@@ -748,13 +746,13 @@ __d(
         o[a] = {};
         for (var i of Object.keys(e[a])) {
           var l = e[a][i],
-            s = l.status === "OPT_OUT" && n - l.timestamp * 1e3 >= ue;
+            s = l.status === "OPT_OUT" && n - l.timestamp * 1e3 >= ce;
           s || (o[a][i] = l);
         }
       }
       return o;
     }
-    function de(e) {
+    function me(e) {
       var t;
       return (
         (e == null ||
@@ -766,10 +764,10 @@ __d(
             })) === !0
       );
     }
-    function me(e, t, n, r, o, a) {
+    function pe(e, t, n, r, o, a) {
       var i, l, s, u;
       if (o === "website_summaries") return !1;
-      if (o === "ugc") return t.ugc === !0 && !de(e);
+      if (o === "ugc") return t.ugc === !0 && !me(e);
       var c =
           r === "details_to_ad_layout"
             ? e == null
@@ -803,7 +801,7 @@ __d(
         m =
           (d == null || (l = d.action_metadata) == null ? void 0 : l.type) ===
           "MANUAL";
-      if (!le(m ? se(t, r) : t, r, o, a)) return !1;
+      if (!se(m ? ue(t, r) : t, r, o, a)) return !1;
       if (
         m ||
         (d == null || (s = d.action_metadata) == null ? void 0 : s.type) ===
@@ -820,7 +818,7 @@ __d(
           ? d.enroll_status === "OPT_IN"
           : !0;
     }
-    function pe(e) {
+    function _e(e) {
       var t,
         n = e.apluscShowSummaryStatus,
         r = e.apSellingPointsStatus,
@@ -830,7 +828,7 @@ __d(
         l = (t = a != null ? a : o) != null ? t : i ? "OPT_IN" : n;
       return l !== "OPT_IN" ? !1 : r != null ? r === "OPT_IN" : !0;
     }
-    function _e(e, t, n) {
+    function fe(e, t, n) {
       return e
         ? t == null || (t === "OPT_OUT" && n === "DEFAULT")
           ? "OPT_IN"
@@ -839,8 +837,8 @@ __d(
           ? "OPT_OUT"
           : null;
     }
-    var fe = new Set(["website_media", "app_info", "app_reviews", "products"]);
-    function ge(e, t) {
+    var ge = new Set(["website_media", "app_info", "app_reviews", "products"]);
+    function he(e, t) {
       var n = [];
       for (var r of Object.keys(
         o("appExperienceContainerSourceManifest")
@@ -848,7 +846,7 @@ __d(
       ))
         for (var a of o("appExperienceContainerSourceManifest")
           .APP_EXPERIENCE_CONTAINER_SOURCES[r])
-          fe.has(a) && !N(a, e) && N(a, t) && n.push([r, a]);
+          ge.has(a) && !N(a, e) && N(a, t) && n.push([r, a]);
       return n;
     }
     ((l.isAdSetupEligibleForAppExperiences = u),
@@ -877,31 +875,32 @@ __d(
       (l.collectAppExperienceKeysForState = W),
       (l.isAppExperienceEnabled = q),
       (l.getAppExperienceKeysSharingConsent = U),
-      (l.isNonEcommDlpLandingPagePreviewEnabled = V),
-      (l.isLandingPagePreviewWebsiteMediaOptOutEnabled = H),
-      (l.isAppExperiencesVirtualProductSetEnabled = G),
-      (l.isAppExperiencesM4ContainerGranularControlEnabled = z),
-      (l.isEligibleForL1AEM4 = j),
-      (l.isEligibleForL1AEM41 = K),
-      (l.isAppExperiencesM4Enabled = Q),
-      (l.appInfoHasMediaContent = X),
-      (l.appInfoHasOverviewContent = Y),
-      (l.appInfoHasRatingsContent = J),
-      (l.appInfoHasMedia = Z),
-      (l.appInfoHasOverview = ee),
-      (l.appInfoHasRatings = te),
-      (l.appInfoHasTopReviews = ne),
-      (l.appInfoSpecHasData = re),
-      (l.appInfoSpecHasAvailableData = oe),
-      (l.appInfoSpecIsEnrolled = ae),
-      (l.appReviewsSpecHasAvailableData = ie),
-      (l.applyL1AEContainerStickyCooldown = ce),
-      (l.hasUGCExtendAdOptOut = de),
-      (l.resolveAdditionalSourceEnrollStatus = me),
-      (l.resolveWebsiteSummariesEnrollStatus = pe),
-      (l.computeAdditionalSourceCascadeEnrollStatus = _e),
-      (l.CONSENT_DRIVEN_ADDITIONAL_SOURCES = fe),
-      (l.getReadoptedAdditionalSourcePairs = ge));
+      (l.isLandingPageSectionsExperienceSource = V),
+      (l.isNonEcommDlpLandingPagePreviewEnabled = H),
+      (l.isLandingPagePreviewWebsiteMediaOptOutEnabled = G),
+      (l.isAppExperiencesVirtualProductSetEnabled = z),
+      (l.isAppExperiencesM4ContainerGranularControlEnabled = j),
+      (l.isEligibleForL1AEM4 = K),
+      (l.isEligibleForL1AEM41 = Q),
+      (l.isAppExperiencesM4Enabled = X),
+      (l.appInfoHasMediaContent = Y),
+      (l.appInfoHasOverviewContent = J),
+      (l.appInfoHasRatingsContent = Z),
+      (l.appInfoHasMedia = ee),
+      (l.appInfoHasOverview = te),
+      (l.appInfoHasRatings = ne),
+      (l.appInfoHasTopReviews = re),
+      (l.appInfoSpecHasData = oe),
+      (l.appInfoSpecHasAvailableData = ae),
+      (l.appInfoSpecIsEnrolled = ie),
+      (l.appReviewsSpecHasAvailableData = le),
+      (l.applyL1AEContainerStickyCooldown = de),
+      (l.hasUGCExtendAdOptOut = me),
+      (l.resolveAdditionalSourceEnrollStatus = pe),
+      (l.resolveWebsiteSummariesEnrollStatus = _e),
+      (l.computeAdditionalSourceCascadeEnrollStatus = fe),
+      (l.CONSENT_DRIVEN_ADDITIONAL_SOURCES = ge),
+      (l.getReadoptedAdditionalSourcePairs = he));
   },
   98,
 );

@@ -84,6 +84,9 @@ __d(
         o("WAWebHatchFrontendGating").isHatchOrderCardsEnabled()
           ? ["delivery_checkout_payload", "connector_checkout_payload"]
           : [],
+        o("WAWebHatchFrontendGating").isHatchReservationCardEnabled()
+          ? ["reservation_checkout_payload"]
+          : [],
       );
     }
     function f() {

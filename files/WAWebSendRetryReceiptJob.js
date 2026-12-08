@@ -17,6 +17,7 @@ __d(
     "WAWebHandleMsgError",
     "WAWebKyberPreKeyStore",
     "WAWebPQGatingUtils",
+    "WAWebSelfLidReceiptUtils",
     "WAWebSendReceiptJobCommon",
     "WAWebSignalCommonErrors",
     "WAWebSignalConst",
@@ -136,26 +137,34 @@ __d(
           M = o("WAWap").DROP_ATTR,
           w = o("WAWap").DROP_ATTR,
           A,
-          F = !1;
+          F = R,
+          O = !1;
         if (
           R.equals(o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID) &&
           o("WAWebCoexV2GatingUtils").isCoexV2RecvEnabled()
         ) {
           A = o("WAWebCommsWapMd").USER_JID(R);
-          var O =
+          var B =
             b != null
               ? o("WAWebCoexV2ReceiptRecipient").toCoexV2ReceiptRecipient(b)
               : null;
-          O != null && (M = o("WAWebCommsWapMd").USER_JID(O));
+          B != null && (M = o("WAWebCommsWapMd").USER_JID(B));
         } else if (R.isUser()) {
+          var W = o("WAWebSelfLidReceiptUtils").resolveSelfLidReceiptWids(
+              R,
+              u ? null : b,
+            ),
+            q = W.recipient,
+            U = W.to;
           if (
-            ((A = o("WAWebCommsWapMd").DEVICE_JID(R)),
+            ((A = o("WAWebCommsWapMd").DEVICE_JID(U)),
+            (F = U),
             o("WAWebUserUtils").isMeAccount(
               o("WAWebWidFactory").asUserWidOrThrow(R),
             ))
           )
-            if (u) ((N = "peer"), (F = !0));
-            else if (b) M = o("WAWebCommsWapMd").USER_JID(b);
+            if (u) ((N = "peer"), (O = !0));
+            else if (q) M = o("WAWebCommsWapMd").USER_JID(q);
             else
               return Promise.reject(
                 r("err")(
@@ -167,12 +176,12 @@ __d(
             (w = h
               ? o("WAWebCommsWapMd").DEVICE_JID(h)
               : o("WAWap").DROP_ATTR));
-        var B = F
+        var V = O
             ? null
             : o("WAWebSendReceiptJobCommon").genReceiptMetaModeNode(
                 C != null ? C : 0,
               ),
-          W = o("WAWap").wap(
+          H = o("WAWap").wap(
             "receipt",
             {
               id: o("WAWap").CUSTOM_STRING(a),
@@ -195,21 +204,21 @@ __d(
               o("WAWap").BIG_ENDIAN_CONTENT(T),
             ),
             $,
-            B,
+            V,
           ),
-          q = o(
+          G = o(
             "WAWebDeprecatedSendIqWorkerCompatible",
           ).deprecatedSendStanzaAndWaitForAck(
-            W,
+            H,
             o("WAWebCommsAckParser").toCoreAckTemplate({
               id: a,
               class: "receipt",
-              from: R,
+              from: F,
               participant: h,
               type: "retry",
             }),
           );
-        return (L(!!$), q);
+        return (L(!!$), G);
       } catch (e) {
         o("WALogger")
           .ERROR(

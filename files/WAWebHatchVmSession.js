@@ -151,7 +151,12 @@ __d(
           if (i.status === "failed")
             return (
               a.close(),
-              { cause: i.cause, detail: i.detail, kind: "Failure" }
+              {
+                cause: i.cause,
+                detail: i.detail,
+                kind: "Failure",
+                preOpenFailure: i.preOpenFailure,
+              }
             );
           var u = r("WAWebHatchNoiseVmTransport").create(
             i.transport,

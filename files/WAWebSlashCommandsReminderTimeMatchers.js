@@ -43,60 +43,65 @@ __d(
       G,
       z,
       j,
-      K = String.raw(
+      K,
+      Q,
+      X,
+      Y,
+      J,
+      Z = String.raw(
         e ||
           (e = babelHelpers.taggedTemplateLiteralLoose(
             ["(^|[^p{L}p{N}'\u2019])"],
             ["(^|[^\\p{L}\\p{N}'\\u2019])"],
           )),
       ),
-      Q = String.raw(
+      ee = String.raw(
         s ||
           (s = babelHelpers.taggedTemplateLiteralLoose(
             ["(^|[^p{L}p{N}'\u2019:./])"],
             ["(^|[^\\p{L}\\p{N}'\\u2019:./])"],
           )),
       ),
-      X = String.raw(
+      te = String.raw(
         u ||
           (u = babelHelpers.taggedTemplateLiteralLoose(
             ["(?![p{L}p{N}])"],
             ["(?![\\p{L}\\p{N}])"],
           )),
       ),
-      Y = String.raw(
+      ne = String.raw(
         c ||
           (c = babelHelpers.taggedTemplateLiteralLoose(
             ["s*([ap]).?s?m.?"],
             ["\\s*([ap])\\.?\\s?m\\.?"],
           )),
       ),
-      J = String.raw(
+      re = String.raw(
         d ||
           (d = babelHelpers.taggedTemplateLiteralLoose(
             ["(?!s*[ap].?m|s*[ap].?s?m.?(?![p{L}p{N}]))"],
             ["(?!\\s*[ap]\\.?m|\\s*[ap]\\.?\\s?m\\.?(?![\\p{L}\\p{N}]))"],
           )),
       ),
-      Z = String.raw(
+      oe = String.raw(
         m ||
           (m = babelHelpers.taggedTemplateLiteralLoose(
             ["(?![p{L}p{N}:])", ""],
             ["(?![\\p{L}\\p{N}:])", ""],
           )),
-        J,
+        re,
       ),
-      ee = "one|two|three|four|five|six|seven|eight|nine|ten",
-      te = "fifteen|twenty|thirty|forty|fifty",
-      ne = String.raw(
+      ae = "one|two|three|four|five|six|seven|eight|nine|ten",
+      ie = "fifteen|twenty|thirty|forty|fifty",
+      le = String.raw(
         p ||
           (p = babelHelpers.taggedTemplateLiteralLoose(
             ["(d+|an?|", ")"],
             ["(\\d+|an?|", ")"],
           )),
-        ee,
+        ae,
       ),
-      re = String.raw(
+      se = String.raw(
         _ ||
           (_ = babelHelpers.taggedTemplateLiteralLoose(
             ["(", ").?"],
@@ -104,7 +109,7 @@ __d(
           )),
         o("WAWebSlashCommandsReminderTimeTokenData").MONTHS.join("|"),
       ),
-      oe = String.raw(
+      ue = String.raw(
         f ||
           (f = babelHelpers.taggedTemplateLiteralLoose(
             ["(?:", ").?"],
@@ -112,63 +117,63 @@ __d(
           )),
         o("WAWebSlashCommandsReminderTimeTokenData").WEEKDAYS.join("|"),
       ),
-      ae = String.raw(
+      ce = String.raw(
         g ||
           (g = babelHelpers.taggedTemplateLiteralLoose([
             "(?:min(?:ute)?s?|hours?|hrs?|days?|weeks?|months?|years?)",
           ])),
       ),
-      ie = String.raw(
+      de = String.raw(
         h ||
           (h = babelHelpers.taggedTemplateLiteralLoose([
             "(?:day|week|month|morning|afternoon|evening|night|",
             ")",
           ])),
-        oe,
+        ue,
       ),
-      le = String.raw(
+      me = String.raw(
         y ||
           (y = babelHelpers.taggedTemplateLiteralLoose(
             ["(?:as+)?(?:few|couple)(?:s+of)?"],
             ["(?:a\\s+)?(?:few|couple)(?:\\s+of)?"],
           )),
       ),
-      se = String.raw(
+      pe = String.raw(
         C ||
           (C = babelHelpers.taggedTemplateLiteralLoose(["(?:st|nd|rd|th)?"])),
       ),
-      ue = String.raw(
+      _e = String.raw(
         b ||
           (b = babelHelpers.taggedTemplateLiteralLoose(
             ["(?:,?s+(d{4}))?"],
             ["(?:,?\\s+(\\d{4}))?"],
           )),
       ),
-      ce = String.raw(
+      fe = String.raw(
         v ||
           (v = babelHelpers.taggedTemplateLiteralLoose(
-            ["d{1,2}(?::[0-5]d)?(?:", ")?"],
-            ["\\d{1,2}(?::[0-5]\\d)?(?:", ")?"],
+            ["d{1,2}(?:[:.][0-5]d)?(?:", ")?"],
+            ["\\d{1,2}(?:[:.][0-5]\\d)?(?:", ")?"],
           )),
-        Y,
+        ne,
       ),
-      de = String.raw(
+      ge = String.raw(
         S ||
           (S = babelHelpers.taggedTemplateLiteralLoose(
-            ["d{1,2}(?::[0-5]ds*(?:", ")?|", ")"],
-            ["\\d{1,2}(?::[0-5]\\d\\s*(?:", ")?|", ")"],
+            ["d{1,2}(?:[:.][0-5]ds*(?:", ")?|", ")"],
+            ["\\d{1,2}(?:[:.][0-5]\\d\\s*(?:", ")?|", ")"],
           )),
-        Y,
-        Y,
+        ne,
+        ne,
       ),
-      me = String.raw(
+      he = String.raw(
         R ||
           (R = babelHelpers.taggedTemplateLiteralLoose(
             ["s*(?:-|\u2013|\u2014|/|to|till|until|and|or|through)s*"],
             ["\\s*(?:-|\\u2013|\\u2014|\\/|to|till|until|and|or|through)\\s*"],
           )),
       ),
-      pe = String.raw(
+      ye = String.raw(
         L ||
           (L = babelHelpers.taggedTemplateLiteralLoose(
             [
@@ -182,44 +187,85 @@ __d(
               "",
             ],
           )),
-        ee,
-        X,
+        ae,
+        te,
       ),
-      _e = 30,
-      fe = 7,
-      ge = 12,
-      he = 17,
-      ye = [
+      Ce = String.raw(
+        E ||
+          (E = babelHelpers.taggedTemplateLiteralLoose(
+            ["v?d+.d+(?:.d+)*.?(?!p{N}|s*[ap].?s?m)"],
+            ["v?\\d+\\.\\d+(?:\\.\\d+)*\\.?(?!\\p{N}|\\s*[ap]\\.?\\s?m)"],
+          )),
+      ),
+      be = String.raw(
+        k ||
+          (k = babelHelpers.taggedTemplateLiteralLoose(
+            [
+              "(?:version|python|node(?:.?s?js)?|ios|android|chrome|macos|sdk|java|php|ruby|swift|xcode|rust)",
+            ],
+            [
+              "(?:version|python|node(?:\\.?\\s?js)?|ios|android|chrome|macos|sdk|java|php|ruby|swift|xcode|rust)",
+            ],
+          )),
+      ),
+      ve = String.raw(
+        I ||
+          (I = babelHelpers.taggedTemplateLiteralLoose(
+            [
+              "[sS]*(?:^|[^p{L}p{N}])(?:today|tonight|tomorrow|tmrw|",
+              ")(?![p{L}p{N}])",
+            ],
+            [
+              "[\\s\\S]*(?:^|[^\\p{L}\\p{N}])(?:today|tonight|tomorrow|tmrw|",
+              ")(?![\\p{L}\\p{N}])",
+            ],
+          )),
+        o("WAWebSlashCommandsReminderTimeTokenData").WEEKDAYS.join("|"),
+      ),
+      Se = String.raw(
+        T ||
+          (T = babelHelpers.taggedTemplateLiteralLoose(
+            ["(?:1[3-9]|2[0-3]).(?:00|1[3-9]|[2-5]d)(?![p{L}p{N}:/]|.d)"],
+            [
+              "(?:1[3-9]|2[0-3])\\.(?:00|1[3-9]|[2-5]\\d)(?![\\p{L}\\p{N}:/]|\\.\\d)",
+            ],
+          )),
+      ),
+      Re = 30,
+      Le = 7,
+      Ee = 12,
+      ke = 17,
+      Ie = [
         new RegExp(
           String.raw(
-            E ||
-              (E = babelHelpers.taggedTemplateLiteralLoose(
+            D ||
+              (D = babelHelpers.taggedTemplateLiteralLoose(
                 [
-                  "(?:^s*|[^p{L}p{N}s'\u2019]s*|(?:^|[^p{L}p{N}])p{L}+s+)",
+                  "(?:(?:^s*|[^p{L}p{N}s'\u2019]s*)(?:ofs+)?|(?:^|[^p{L}p{N}])(?:(?!ofs)p{L}+|p{L}+s+of)s+)",
                   "s+d{1,2}",
                   "",
                   "",
                   "",
                 ],
                 [
-                  "(?:^\\s*|[^\\p{L}\\p{N}\\s'\\u2019]\\s*|(?:^|[^\\p{L}\\p{N}])\\p{L}+\\s+)",
+                  "(?:(?:^\\s*|[^\\p{L}\\p{N}\\s'\\u2019]\\s*)(?:of\\s+)?|(?:^|[^\\p{L}\\p{N}])(?:(?!of\\s)\\p{L}+|\\p{L}+\\s+of)\\s+)",
                   "\\s+\\d{1,2}",
                   "",
                   "",
                   "",
                 ],
               )),
-            re,
             se,
-            Y,
-            X,
+            pe,
+            ne,
+            te,
           ),
           "iu",
         ),
         new RegExp(
           String.raw(
-            k ||
-              (k = babelHelpers.taggedTemplateLiteralLoose([
+            x ||
+              (x = babelHelpers.taggedTemplateLiteralLoose([
                 "",
                 "(?:",
                 "",
@@ -230,21 +276,21 @@ __d(
                 ")",
                 "",
               ])),
-            K,
-            de,
-            me,
-            ce,
-            ce,
-            me,
-            de,
-            X,
+            Z,
+            ge,
+            he,
+            fe,
+            fe,
+            he,
+            ge,
+            te,
           ),
           "iu",
         ),
         new RegExp(
           String.raw(
-            I ||
-              (I = babelHelpers.taggedTemplateLiteralLoose(
+            $ ||
+              ($ = babelHelpers.taggedTemplateLiteralLoose(
                 [
                   "",
                   "",
@@ -264,19 +310,19 @@ __d(
                   "))",
                 ],
               )),
-            K,
-            pe,
-            X,
-            X,
-            ee,
+            Z,
+            ye,
             te,
+            te,
+            ae,
+            ie,
           ),
           "iu",
         ),
         new RegExp(
           String.raw(
-            T ||
-              (T = babelHelpers.taggedTemplateLiteralLoose(
+            P ||
+              (P = babelHelpers.taggedTemplateLiteralLoose(
                 [
                   "",
                   "(?:(?:last|past|previous|since|after)s+(?:ons+)?",
@@ -308,25 +354,25 @@ __d(
                   "",
                 ],
               )),
-            K,
-            oe,
-            oe,
-            oe,
-            oe,
-            oe,
+            Z,
+            ue,
+            ue,
+            ue,
+            ue,
+            ue,
             o("WAWebSlashCommandsReminderTimeTokenData").WEEKDAYS.join("|"),
-            oe,
-            oe,
-            re,
-            re,
-            X,
+            ue,
+            ue,
+            se,
+            se,
+            te,
           ),
           "iu",
         ),
         new RegExp(
           String.raw(
-            D ||
-              (D = babelHelpers.taggedTemplateLiteralLoose(
+            N ||
+              (N = babelHelpers.taggedTemplateLiteralLoose(
                 [
                   "",
                   "(?:yesterday|lasts+(?:night|week|month|year)|weekends?|week(?:day|night)s?|everyday|every|eachs+",
@@ -354,47 +400,62 @@ __d(
                   "",
                 ],
               )),
-            K,
-            ie,
-            ne,
+            Z,
+            de,
             le,
-            ae,
-            ie,
-            ne,
+            me,
+            ce,
+            de,
             le,
-            ae,
-            X,
+            me,
+            ce,
+            te,
           ),
           "iu",
         ),
         new RegExp(
           String.raw(
-            x ||
-              (x = babelHelpers.taggedTemplateLiteralLoose(
+            M ||
+              (M = babelHelpers.taggedTemplateLiteralLoose(
                 [
                   "",
-                  "(?:(?:to|v|ver|version|release|python|node|ios|android|chrome|macos|sdk|api|build|java|php|ruby|swift|xcode|go|rust)s*v?d+.d+(?:.d+)*.?(?!p{N}|s*[ap].?s?m)|",
+                  "(?:(?:tos*(?!",
+                  ")|(?:upgrade|update|bump)s+tos*(?!",
+                  ")|",
+                  "(?:s+(?:runtime|js|sdk|cli|app|version))?s+tos*|(?:v|ver|release|api|build|go|",
+                  ")s*)",
+                  "|",
                   "s+d{1,2}(?:st|nd|rd|th)?s*(?:&|or|and|-|\u2013|to)s*d{1,2}(?:st|nd|rd|th)?(?![p{L}p{N}:]|.d)|d{1,2}(?:st|nd|rd|th)?s+(?:ofs+)?",
                   "s*(?:&|or|and|-|\u2013|to)s*d{1,2}(?:st|nd|rd|th)?(?![p{L}p{N}:]|.d))",
                 ],
                 [
                   "",
-                  "(?:(?:to|v|ver|version|release|python|node|ios|android|chrome|macos|sdk|api|build|java|php|ruby|swift|xcode|go|rust)\\s*v?\\d+\\.\\d+(?:\\.\\d+)*\\.?(?!\\p{N}|\\s*[ap]\\.?\\s?m)|",
+                  "(?:(?:to\\s*(?!",
+                  ")|(?:upgrade|update|bump)\\s+to\\s*(?!",
+                  ")|",
+                  "(?:\\s+(?:runtime|js|sdk|cli|app|version))?\\s+to\\s*|(?:v|ver|release|api|build|go|",
+                  ")\\s*)",
+                  "|",
                   "\\s+\\d{1,2}(?:st|nd|rd|th)?\\s*(?:&|or|and|-|\\u2013|to)\\s*\\d{1,2}(?:st|nd|rd|th)?(?![\\p{L}\\p{N}:]|\\.\\d)|\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?",
                   "\\s*(?:&|or|and|-|\\u2013|to)\\s*\\d{1,2}(?:st|nd|rd|th)?(?![\\p{L}\\p{N}:]|\\.\\d))",
                 ],
               )),
-            K,
-            re,
-            re,
+            Z,
+            Se,
+            ve,
+            be,
+            be,
+            Ce,
+            se,
+            se,
           ),
           "iu",
         ),
       ],
-      Ce = new RegExp(
+      Te = new RegExp(
         String.raw(
-          $ ||
-            ($ = babelHelpers.taggedTemplateLiteralLoose(
+          w ||
+            (w = babelHelpers.taggedTemplateLiteralLoose(
               [
                 "",
                 "(thiss+|nexts+|ons+)?(",
@@ -408,25 +469,25 @@ __d(
                 "",
               ],
             )),
-          K,
+          Z,
           o("WAWebSlashCommandsReminderTimeTokenData").WEEKDAYS.join("|"),
-          X,
+          te,
         ),
         "giu",
       ),
-      be = /^(?:mon|wed|sat|sun)$/i;
-    function ve(e, t, n) {
-      if (n != null || !be.test(t)) return "full";
+      De = /^(?:mon|wed|sat|sun)$/i;
+    function xe(e, t, n) {
+      if (n != null || !De.test(t)) return "full";
       var r = e == null ? void 0 : e.trim().toLowerCase(),
         o = r === "this" && t.toLowerCase() === "sun";
       return r == null || o ? "plain" : "bare";
     }
-    var Se = [
+    var $e = [
       {
         pattern: new RegExp(
           String.raw(
-            P ||
-              (P = babelHelpers.taggedTemplateLiteralLoose(
+            A ||
+              (A = babelHelpers.taggedTemplateLiteralLoose(
                 [
                   "^(s*)(?:goods+)?(morning|afternoon|evening|night)(?=s*[,!.;:])",
                 ],
@@ -447,9 +508,9 @@ __d(
       {
         pattern: new RegExp(
           String.raw(
-            N || (N = babelHelpers.taggedTemplateLiteralLoose(["", "", ""])),
-            K,
-            pe,
+            F || (F = babelHelpers.taggedTemplateLiteralLoose(["", "", ""])),
+            Z,
+            ye,
           ),
           "giu",
         ),
@@ -460,7 +521,7 @@ __d(
             a = t[4],
             i = t[5];
           return i != null
-            ? { offsetMinutes: _e }
+            ? { offsetMinutes: Re }
             : o("WAWebSlashCommandsReminderTimeTokenData").toOffset(
                 o("WAWebSlashCommandsReminderTimeTokenData").toCount(
                   e != null ? e : r,
@@ -472,14 +533,14 @@ __d(
       {
         pattern: new RegExp(
           String.raw(
-            M ||
-              (M = babelHelpers.taggedTemplateLiteralLoose(
+            O ||
+              (O = babelHelpers.taggedTemplateLiteralLoose(
                 ["", "ins+", "s+(days?|weeks?)", ""],
                 ["", "in\\s+", "\\s+(days?|weeks?)", ""],
               )),
-            K,
-            ne,
-            X,
+            Z,
+            le,
+            te,
           ),
           "giu",
         ),
@@ -493,7 +554,7 @@ __d(
               days:
                 o("WAWebSlashCommandsReminderTimeTokenData").toCount(e) *
                 (o("WAWebSlashCommandsReminderTimeTokenData").isWeek(n)
-                  ? fe
+                  ? Le
                   : 1),
             },
           };
@@ -502,13 +563,13 @@ __d(
       {
         pattern: new RegExp(
           String.raw(
-            w ||
-              (w = babelHelpers.taggedTemplateLiteralLoose(
+            B ||
+              (B = babelHelpers.taggedTemplateLiteralLoose(
                 ["", "nexts+week", ""],
                 ["", "next\\s+week", ""],
               )),
-            K,
-            X,
+            Z,
+            te,
           ),
           "giu",
         ),
@@ -519,13 +580,13 @@ __d(
       {
         pattern: new RegExp(
           String.raw(
-            A ||
-              (A = babelHelpers.taggedTemplateLiteralLoose(
+            W ||
+              (W = babelHelpers.taggedTemplateLiteralLoose(
                 ["", "(?:thes+)?day[s-]+after[s-]+tomorrow", ""],
                 ["", "(?:the\\s+)?day[\\s-]+after[\\s-]+tomorrow", ""],
               )),
-            K,
-            X,
+            Z,
+            te,
           ),
           "giu",
         ),
@@ -536,14 +597,14 @@ __d(
       {
         pattern: new RegExp(
           String.raw(
-            F ||
-              (F = babelHelpers.taggedTemplateLiteralLoose([
+            q ||
+              (q = babelHelpers.taggedTemplateLiteralLoose([
                 "",
                 "(today|tonight|tomorrow|tmrw)",
                 "",
               ])),
-            K,
-            X,
+            Z,
+            te,
           ),
           "giu",
         ),
@@ -557,8 +618,39 @@ __d(
       {
         pattern: new RegExp(
           String.raw(
-            O ||
-              (O = babelHelpers.taggedTemplateLiteralLoose(
+            U ||
+              (U = babelHelpers.taggedTemplateLiteralLoose(
+                ["((?:^|[^p{L}p{N}'\u2019])tos+)(?=", ")(d{2}).(d{2})", ""],
+                [
+                  "((?:^|[^\\p{L}\\p{N}'\\u2019])to\\s+)(?=",
+                  ")(\\d{2})\\.(\\d{2})",
+                  "",
+                ],
+              )),
+            Se,
+            re,
+          ),
+          "giu",
+        ),
+        build: function (t) {
+          var e = t[1],
+            n = t[2];
+          return {
+            anchors: !0,
+            clock: {
+              exact: !0,
+              hour: Number(e),
+              meridiem: null,
+              minute: Number(n),
+            },
+          };
+        },
+      },
+      {
+        pattern: new RegExp(
+          String.raw(
+            V ||
+              (V = babelHelpers.taggedTemplateLiteralLoose(
                 [
                   "((?:^|[^p{L}p{N}'\u2019])(?:at|@)s*)(d{1,2})(?:.([0-5]d))?(?![p{L}p{N}:/]|.d)",
                   "",
@@ -568,7 +660,7 @@ __d(
                   "",
                 ],
               )),
-            J,
+            re,
           ),
           "giu",
         ),
@@ -590,13 +682,13 @@ __d(
       {
         pattern: new RegExp(
           String.raw(
-            B ||
-              (B = babelHelpers.taggedTemplateLiteralLoose(
+            H ||
+              (H = babelHelpers.taggedTemplateLiteralLoose(
                 ["", "(d{4})-(d{1,2})-(d{1,2})", ""],
                 ["", "(\\d{4})-(\\d{1,2})-(\\d{1,2})", ""],
               )),
-            Q,
-            X,
+            ee,
+            te,
           ),
           "giu",
         ),
@@ -614,15 +706,15 @@ __d(
       {
         pattern: new RegExp(
           String.raw(
-            W ||
-              (W = babelHelpers.taggedTemplateLiteralLoose(
+            G ||
+              (G = babelHelpers.taggedTemplateLiteralLoose(
                 ["", "(d{1,2})[/.](d{1,2})(?:[/.](d{2,4})|.)?(?![p{L}p{N}:/])"],
                 [
                   "",
                   "(\\d{1,2})[/.](\\d{1,2})(?:[/.](\\d{2,4})|\\.)?(?![\\p{L}\\p{N}:/])",
                 ],
               )),
-            Q,
+            ee,
           ),
           "giu",
         ),
@@ -643,16 +735,16 @@ __d(
       {
         pattern: new RegExp(
           String.raw(
-            q ||
-              (q = babelHelpers.taggedTemplateLiteralLoose(
+            z ||
+              (z = babelHelpers.taggedTemplateLiteralLoose(
                 ["", "(d{1,2})", "s+(?:ofs+)?", "", "", ""],
                 ["", "(\\d{1,2})", "\\s+(?:of\\s+)?", "", "", ""],
               )),
-            Q,
+            ee,
+            pe,
             se,
-            re,
-            ue,
-            X,
+            _e,
+            te,
           ),
           "giu",
         ),
@@ -670,16 +762,16 @@ __d(
       {
         pattern: new RegExp(
           String.raw(
-            U ||
-              (U = babelHelpers.taggedTemplateLiteralLoose(
+            j ||
+              (j = babelHelpers.taggedTemplateLiteralLoose(
                 ["", "", "s+(d{1,2})", "", "", ""],
                 ["", "", "\\s+(\\d{1,2})", "", "", ""],
               )),
-            K,
-            re,
-            se,
-            ue,
             Z,
+            se,
+            pe,
+            _e,
+            oe,
           ),
           "giu",
         ),
@@ -697,8 +789,8 @@ __d(
       {
         pattern: new RegExp(
           String.raw(
-            V ||
-              (V = babelHelpers.taggedTemplateLiteralLoose(
+            K ||
+              (K = babelHelpers.taggedTemplateLiteralLoose(
                 ["", "(?:(ons+)(?:thes+)?|thes+)(d{1,2})(?:st|nd|rd|th)", ""],
                 [
                   "",
@@ -706,8 +798,8 @@ __d(
                   "",
                 ],
               )),
-            K,
-            X,
+            Z,
+            te,
           ),
           "giu",
         ),
@@ -726,14 +818,14 @@ __d(
       {
         pattern: new RegExp(
           String.raw(
-            H ||
-              (H = babelHelpers.taggedTemplateLiteralLoose(
+            Q ||
+              (Q = babelHelpers.taggedTemplateLiteralLoose(
                 ["", "(d{1,2})(?:[:.]([0-5]d))?", "", ""],
                 ["", "(\\d{1,2})(?:[:.]([0-5]\\d))?", "", ""],
               )),
-            Q,
-            Y,
-            X,
+            ee,
+            ne,
+            te,
           ),
           "giu",
         ),
@@ -754,14 +846,14 @@ __d(
       {
         pattern: new RegExp(
           String.raw(
-            G ||
-              (G = babelHelpers.taggedTemplateLiteralLoose(
+            X ||
+              (X = babelHelpers.taggedTemplateLiteralLoose(
                 ["", "(d{1,2}):([0-5]d)(?!:d)", "", ""],
                 ["", "(\\d{1,2}):([0-5]\\d)(?!:\\d)", "", ""],
               )),
-            Q,
-            X,
-            J,
+            ee,
+            te,
+            re,
           ),
           "giu",
         ),
@@ -781,8 +873,8 @@ __d(
       {
         pattern: new RegExp(
           String.raw(
-            z ||
-              (z = babelHelpers.taggedTemplateLiteralLoose(
+            Y ||
+              (Y = babelHelpers.taggedTemplateLiteralLoose(
                 [
                   "",
                   "(noon|midday|eod|ends+ofs+(?:thes+)?day|closes+ofs+business)",
@@ -794,8 +886,8 @@ __d(
                   "",
                 ],
               )),
-            K,
-            X,
+            Z,
+            te,
           ),
           "giu",
         ),
@@ -803,7 +895,7 @@ __d(
           var e = t[1];
           return {
             clock: {
-              hour: /^(?:noon|midday)$/i.test(e) ? ge : he,
+              hour: /^(?:noon|midday)$/i.test(e) ? Ee : ke,
               minute: 0,
               meridiem: null,
               exact: !0,
@@ -814,8 +906,8 @@ __d(
       {
         pattern: new RegExp(
           String.raw(
-            j ||
-              (j = babelHelpers.taggedTemplateLiteralLoose(
+            J ||
+              (J = babelHelpers.taggedTemplateLiteralLoose(
                 [
                   "",
                   "(thiss+|ins+thes+|goods+)?(morning|afternoon|evening|night)",
@@ -827,8 +919,8 @@ __d(
                   "",
                 ],
               )),
-            K,
-            X,
+            Z,
+            te,
           ),
           "giu",
         ),
@@ -842,10 +934,10 @@ __d(
         },
       },
     ];
-    ((l.REFUSALS = ye),
-      (l.WEEKDAY_PATTERN = Ce),
-      (l.getWeekdayForm = ve),
-      (l.MATCHERS = Se));
+    ((l.REFUSALS = Ie),
+      (l.WEEKDAY_PATTERN = Te),
+      (l.getWeekdayForm = xe),
+      (l.MATCHERS = $e));
   },
   98,
 );

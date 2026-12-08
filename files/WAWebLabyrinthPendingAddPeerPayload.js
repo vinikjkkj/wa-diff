@@ -2,6 +2,7 @@ __d(
   "WAWebLabyrinthPendingAddPeerPayload",
   [
     "WAResultOrError",
+    "WATimeUtils",
     "WAWebDbEncryptionKey",
     "WAWebLabyrinthAddPeerPayloadCopy",
     "WAWebLabyrinthFailureLogger",
@@ -65,6 +66,7 @@ __d(
           a = t[1];
         return o("WAResultOrError").makeResult({
           advSecret: n,
+          capturedAtMs: o("WATimeUtils").fromMillisTime(e.capturedAt),
           sealedPayload: a,
         });
       } catch (e) {
@@ -104,14 +106,18 @@ __d(
       }
     }
     async function h(e) {
-      var t = await Promise.all([C(e.advSecret), C(e.sealedPayload)]),
-        n = t[0],
-        r = t[1];
+      var t,
+        n = await Promise.all([C(e.advSecret), C(e.sealedPayload)]),
+        r = n[0],
+        a = n[1];
       return {
-        advSecret: o("WAWebLabyrinthOpaqueTypes").makeAdvSecret(n),
+        advSecret: o("WAWebLabyrinthOpaqueTypes").makeAdvSecret(r),
+        capturedAt: o("WATimeUtils").castToMillisTime(
+          (t = e.capturedAtMs) != null ? t : 0,
+        ),
         sealedPayload: o(
           "WAWebLabyrinthOpaqueTypes",
-        ).makeSealedAddPeerDevicePayload(r),
+        ).makeSealedAddPeerDevicePayload(a),
       };
     }
     async function y(t) {

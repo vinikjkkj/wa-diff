@@ -486,6 +486,7 @@ __d(
             (e.pinExpiryDuration = o("WAWebBaseModel").prop()),
             (e.revokeDuration = o("WAWebBaseModel").session()),
             (e.isMdHistoryMsg = o("WAWebBaseModel").prop(!1)),
+            (e.openingEncryptionNoticeOrigin = o("WAWebBaseModel").prop()),
             (e.stickerSentTs = o("WAWebBaseModel").prop(0)),
             (e.isAvatar = o("WAWebBaseModel").prop(!1)),
             (e.stickerPremiumStatus = o("WAWebBaseModel").prop()),

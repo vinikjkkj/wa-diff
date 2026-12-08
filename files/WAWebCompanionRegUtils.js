@@ -12,10 +12,12 @@ __d(
     "WAWebCoreActionsODS",
     "WAWebForceFlushWamBuffers",
     "WAWebLabyrinthLogout",
+    "WAWebLocalWipeRecord",
     "WAWebLogoutReasonConstants",
     "WAWebMdSessionIdCache",
     "WAWebModelStorage",
     "WAWebODS",
+    "WAWebPairedOnLoginMark",
     "WAWebQplStorage",
     "WAWebReloadAfterLogout",
     "WAWebSocketLogoutJob",
@@ -38,9 +40,10 @@ __d(
       f,
       g = !1,
       h = !1,
-      y = 1e3,
-      C = 6e4 * 3;
-    async function b() {
+      y = !1,
+      C = 1e3,
+      b = 6e4 * 3;
+    async function v() {
       o("WALogger")
         .LOG(
           e ||
@@ -84,14 +87,20 @@ __d(
           o("WAWebLogoutReasonConstants").LogoutReason.HistorySyncTimeout,
         ));
     }
-    function v() {
+    function S() {
+      var e = o("WAWebPairedOnLoginMark").takePairedOnLogin();
+      return h || !(g || e) ? !1 : ((h = !0), !0);
+    }
+    function R() {
       ((g = !1),
+        (y = !1),
         (h = !1),
+        o("WAWebPairedOnLoginMark").clearPairedOnLogin(),
         o("WAWebLabyrinthLogout").stopLabyrinthCompanionOnboardingIfEnabled());
     }
-    async function S() {
+    async function L() {
       g ||
-        h ||
+        y ||
         (await o("WAWebWamDeviceLinkReporter").setDeviceLinkPairStage(
           o("WAWebWamEnumMdLinkDeviceCompanionStage")
             .MD_LINK_DEVICE_COMPANION_STAGE.FIRST_CONNECT,
@@ -101,18 +110,19 @@ __d(
         await o("WAWebUserPrefsGeneral").resetLoginCounter(),
         o("WAWebUserPrefsIsLoggedIn").setIsConnectedAsRegistered());
     }
-    async function R(e) {
-      if (!(g || h)) {
-        ((h = !0),
-          o("WAWebLabyrinthLogout").stopLabyrinthCompanionOnboardingIfEnabled(),
+    async function E(e, t) {
+      if (!(g || y)) {
+        y = !0;
+        var n = o("WAWebLocalWipeRecord").startLocalWipeRecord(e);
+        (o("WAWebLabyrinthLogout").stopLabyrinthCompanionOnboardingIfEnabled(),
           o("WAWebMdSessionIdCache").clearMdSessionId(),
           await o("WAWebAdvSignatureApi").clearADVSecretKey());
-        var t = await r("WAWebClearCredentials")(),
-          n = t || (await L());
-        o("WAWebReloadAfterLogout").reloadAfterLogout(n, e);
+        var a = await r("WAWebClearCredentials")(),
+          i = a || (await k());
+        (await n(), o("WAWebReloadAfterLogout").reloadAfterLogout(i, t));
       }
     }
-    async function L() {
+    async function k() {
       try {
         await Promise.all([
           o("WAWebModelStorage").destroy(),
@@ -141,15 +151,15 @@ __d(
       }
       return !1;
     }
-    function E() {
-      new (o("WAShiftTimer").ShiftTimer)(function () {
-        R();
-      }).onOrAfter(y);
-    }
-    var k;
     function I() {
-      k == null &&
-        ((k = self.setTimeout(b, C)),
+      new (o("WAShiftTimer").ShiftTimer)(function () {
+        E("start_logout.adv_validation_failure");
+      }).onOrAfter(C);
+    }
+    var T;
+    function D() {
+      T == null &&
+        ((T = self.setTimeout(v, b)),
         o("WALogger")
           .LOG(
             m ||
@@ -157,12 +167,12 @@ __d(
                 "[history sync][initial bootstrap] timeout armed for ",
                 "ms",
               ])),
-            C,
+            b,
           )
           .tags("history-sync"),
         o("WAWebBackendEventBus").BackendEventBus.onInitialChatHistorySynced(
           function () {
-            (self.clearTimeout(k),
+            (self.clearTimeout(T),
               o("WALogger")
                 .LOG(
                   p ||
@@ -174,7 +184,7 @@ __d(
           },
         ));
     }
-    function T() {
+    function x() {
       var e = o("WATimeUtils").unixTimeMs();
       (o("WALogger").LOG(
         _ ||
@@ -195,12 +205,13 @@ __d(
           },
         ));
     }
-    ((l.resetCompanionReg = v),
-      (l.startLogin = S),
-      (l.startLogout = R),
-      (l.logoutAfterValidationFail = E),
-      (l.startInitialHistorySyncTimeout = I),
-      (l.initDevicePairingLatencyMeasurement = T));
+    ((l.takePairingForPushCount = S),
+      (l.resetCompanionReg = R),
+      (l.startLogin = L),
+      (l.startLogout = E),
+      (l.logoutAfterValidationFail = I),
+      (l.startInitialHistorySyncTimeout = D),
+      (l.initDevicePairingLatencyMeasurement = x));
   },
   98,
 );

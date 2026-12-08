@@ -13,8 +13,8 @@ __d(
     "nullthrows",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c, d, m, p, _, f;
-    async function g(t) {
+    var e, s, u, c, d, m, p, _, f, g;
+    async function h(t) {
       try {
         await o("WAWebApiUserPrefs").createOrReplaceUserPref(t);
       } catch (n) {
@@ -30,7 +30,7 @@ __d(
         );
       }
     }
-    async function h(e) {
+    async function y(e) {
       try {
         await o("WAWebApiUserPrefs").removeUserPref(e);
       } catch (t) {
@@ -46,7 +46,7 @@ __d(
         );
       }
     }
-    async function y() {
+    async function C() {
       try {
         await o("WAWebApiUserPrefs").clearUserPrefs();
       } catch (e) {
@@ -60,7 +60,7 @@ __d(
         );
       }
     }
-    async function C(e) {
+    async function b(e) {
       try {
         await o("WAWebApiUserPrefs").bulkCreateOrReplaceUserPrefs(e);
       } catch (e) {
@@ -74,7 +74,7 @@ __d(
         );
       }
     }
-    function b(e) {
+    function v(e) {
       var t = e;
       return (
         Object.values(o("WAWebUserPrefsKeys").HASHED_KEYS).some(function (t) {
@@ -83,7 +83,7 @@ __d(
         t
       );
     }
-    var v = (function () {
+    var S = (function () {
         function e() {
           ((this.loadedUserPrefs = null),
             (this.myInstanceId = r("InsecureRandom")
@@ -102,7 +102,7 @@ __d(
           }),
           (t.applyCommittedSet = function (t, n) {
             var e,
-              r = b(t);
+              r = v(t);
             if (r != null) {
               var a = o("WAWebUserPrefsPreProcessors").preProcessUserPref(t, n);
               (this.applySyncSet(r, a),
@@ -137,7 +137,7 @@ __d(
           }),
           (t.set = async function (t, n) {
             var e,
-              a = b(t);
+              a = v(t);
             if (a != null) {
               this.loadedUserPrefs == null &&
                 (o("WALogger")
@@ -156,15 +156,39 @@ __d(
               ((i[a] = l),
                 (e = this.$1) == null ||
                   e.call(this, { action: "set", key: a, value: l }),
-                await g({ key: a, value: l }));
+                await h({ key: a, value: l }));
             }
+          }),
+          (t.setOrThrow = async function (t, n) {
+            var e = v(t);
+            e != null &&
+              (this.loadedUserPrefs == null &&
+                (o("WALogger")
+                  .WARN(
+                    m ||
+                      (m = babelHelpers.taggedTemplateLiteralLoose([
+                        "UserPrefsIndexedDBStorage: setOrThrow(",
+                        ") called before init",
+                      ])),
+                    t,
+                  )
+                  .sendLogs("userprefs-idb-set-before-init"),
+                await this.init()),
+              await o("WAWebApiUserPrefs").createOrReplaceUserPref({
+                key: e,
+                value: o("WAWebUserPrefsPreProcessors").preProcessUserPref(
+                  t,
+                  n,
+                ),
+              }),
+              this.applyCommittedSet(t, n));
           }),
           (t.get = function (t) {
             if (this.loadedUserPrefs == null)
               return (
                 o("WALogger").ERROR(
-                  m ||
-                    (m = babelHelpers.taggedTemplateLiteralLoose([
+                  p ||
+                    (p = babelHelpers.taggedTemplateLiteralLoose([
                       "UserPrefsIndexedDBStorage: get(",
                       ") called before init",
                     ])),
@@ -173,8 +197,8 @@ __d(
                 o("WAWebCurrentUser").isEmployee() &&
                   o("WALogger")
                     .ERROR(
-                      p ||
-                        (p = babelHelpers.taggedTemplateLiteralLoose([
+                      _ ||
+                        (_ = babelHelpers.taggedTemplateLiteralLoose([
                           "UserPrefsIndexedDBStorage",
                         ])),
                     )
@@ -182,7 +206,7 @@ __d(
                 null
               );
             var e = this.loadedUserPrefs,
-              n = b(t);
+              n = v(t);
             if (n != null) {
               var r,
                 a = n in e;
@@ -199,8 +223,8 @@ __d(
             this.loadedUserPrefs == null &&
               (o("WALogger")
                 .WARN(
-                  _ ||
-                    (_ = babelHelpers.taggedTemplateLiteralLoose([
+                  f ||
+                    (f = babelHelpers.taggedTemplateLiteralLoose([
                       "UserPrefsIndexedDBStorage: remove(",
                       ") called before init.",
                     ])),
@@ -209,23 +233,23 @@ __d(
                 .sendLogs("userprefs-idb-remove-before-init"),
               await this.init());
             var n = r("nullthrows")(this.loadedUserPrefs),
-              a = b(t);
+              a = v(t);
             a != null &&
               (delete n[a],
               (e = this.$1) == null ||
                 e.call(this, { action: "remove", key: a }),
-              await h(a));
+              await y(a));
           }),
           (t.clear = async function () {
             var e;
             ((this.loadedUserPrefs = {}),
               (e = this.$1) == null || e.call(this, { action: "clear" }),
-              await y());
+              await C());
           }),
           (t.bulkSetItemsToIndexedDB = async function (t) {
             var e,
               n = r("compactMap")(t, function (e) {
-                var t = b(e.key);
+                var t = v(e.key);
                 if (t != null)
                   return {
                     key: t,
@@ -235,12 +259,12 @@ __d(
                     ),
                   };
               });
-            (await C(n),
+            (await b(n),
               this.loadedUserPrefs == null &&
                 (o("WALogger")
                   .WARN(
-                    f ||
-                      (f = babelHelpers.taggedTemplateLiteralLoose([
+                    g ||
+                      (g = babelHelpers.taggedTemplateLiteralLoose([
                         "userPrefsIdb: bulkSet called before init",
                       ])),
                   )
@@ -258,8 +282,8 @@ __d(
           e
         );
       })(),
-      S = new v();
-    l.userPrefsIdb = S;
+      R = new S();
+    l.userPrefsIdb = R;
   },
   98,
 );

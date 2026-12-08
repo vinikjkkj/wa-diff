@@ -319,6 +319,7 @@ __d(
       (l.getWamMessageTypeForScheduledMsg = c),
       (l.getMessageTypeFromMsgInfoType = d),
       (l.getInteractiveWamType = m),
+      (l.getChatWamMediaType = _),
       (l.getWamE2eSenderType = f),
       (l.getWamAgentEngagementType = g),
       (l.getWamBotType = h),

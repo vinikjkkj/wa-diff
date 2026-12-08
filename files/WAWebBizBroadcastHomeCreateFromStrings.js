@@ -32,15 +32,36 @@ __d(
     function h() {
       return s._(/*BTDS*/ "");
     }
-    function y(e) {
-      return s._(/*BTDS*/ "", [
-        s._param("position", o("intlNumUtils").formatNumber(e)),
-      ]);
+    function y() {
+      return s._(/*BTDS*/ "");
     }
     function C(e) {
       return s._(/*BTDS*/ "", [
         s._param("position", o("intlNumUtils").formatNumber(e)),
       ]);
+    }
+    function b(e) {
+      return s._(/*BTDS*/ "", [
+        s._param("position", o("intlNumUtils").formatNumber(e)),
+      ]);
+    }
+    function v() {
+      return s._(/*BTDS*/ "");
+    }
+    function S() {
+      return s._(/*BTDS*/ "");
+    }
+    function R() {
+      return s._(/*BTDS*/ "");
+    }
+    function L(e, t) {
+      return s._(/*BTDS*/ "", [
+        s._param("position", o("intlNumUtils").formatNumber(e)),
+        s._param("total number of images", o("intlNumUtils").formatNumber(t)),
+      ]);
+    }
+    function E() {
+      return s._(/*BTDS*/ "");
     }
     ((l.getConnectedAccountsMediaTitle = e),
       (l.getWhatsAppMediaTitle = u),
@@ -51,9 +72,15 @@ __d(
       (l.getMediaPickerEmptyLabel = _),
       (l.getLoadingMediaLabel = f),
       (l.getMediaLoadErrorLabel = g),
-      (l.getMoreMediaLoadErrorLabel = h),
-      (l.getMediaTileLabel = y),
-      (l.getMediaPostTileLabel = C));
+      (l.getNoPostPhotosLabel = h),
+      (l.getMoreMediaLoadErrorLabel = y),
+      (l.getMediaTileLabel = C),
+      (l.getMediaPostTileLabel = b),
+      (l.getChoosePostPhotoTitle = v),
+      (l.getPreviousPostPhotoLabel = S),
+      (l.getNextPostPhotoLabel = R),
+      (l.getPostPhotoPositionLabel = L),
+      (l.getUsePostPhotoLabel = E));
   },
   226,
 );

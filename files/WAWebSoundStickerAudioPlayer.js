@@ -12,6 +12,7 @@ __d(
     "WAWebPttAudioChannels",
     "WAWebSoundStickerAudioValidation",
     "WAWebSoundStickerGating",
+    "WAWebSoundStickerLimits",
     "WAWebSoundStickerUtils",
     "WAWebStartMediaDownloadQpl",
     "WAWebUserPrefsGeneral",
@@ -104,6 +105,7 @@ __d(
         !o("WAWebSoundStickerUtils").isSoundStickerPlayable(e) ||
         !o("WAWebUserPrefsGeneral").getAutoDownloadAudio() ||
         e.id.remote.isNewsletter() ||
+        t.size <= 0 ||
         t.size >=
           o("WAWebMediaAutoDownloadQueue").AUDIO_AUTO_DOWNLOAD_SIZE_LIMIT ||
         !o("WAWebMsgModelPropUtils").isTrustedForAutoDownload(e) ||
@@ -230,6 +232,9 @@ __d(
           mimetype: t.mimetype,
           isMimetypeAllowed: o("WAWebSoundStickerUtils")
             .isSoundStickerAudioMimetype,
+          maxBytes: o(
+            "WAWebSoundStickerLimits",
+          ).getStickerAudioDownloadMaxBytes(t.size),
           signal: new AbortController().signal,
           type: e.id.remote.isNewsletter()
             ? o("WAWebMmsMediaTypes").MEDIA_TYPES.NEWSLETTER_AUDIO
@@ -282,7 +287,11 @@ __d(
     function x(e) {
       var t = e.audio,
         n = e.mimetype;
-      return o("WAWebMediaLoad").transcode(new Blob([t], { type: n }), n);
+      return o("WAWebMediaLoad").transcode(
+        new Blob([t], { type: n }),
+        n,
+        o("WAWebSoundStickerLimits").getSoundStickerFallbackDecodeOptions(),
+      );
     }
     function $(e) {
       var t = f.get(e);

@@ -11,16 +11,11 @@ __d(
     function s(e) {
       var t = e.cdnUrl,
         n = e.encryptedUrl,
-        r = e.fallbackUrl,
-        a = e.fileMetadata,
-        i = o("WAWebHatchJarvisMedia").getHatchJarvisImageSource(n, a);
-      return i != null
-        ? { kind: "encrypted", media: i }
+        r = e.fileMetadata,
+        a = o("WAWebHatchJarvisMedia").getHatchJarvisImageSource(n, r);
+      return a != null
+        ? { kind: "encrypted", media: a }
         : o("useWAWebHatchPhoto").hatchRemotePhoto({
-            fallback: o("WAWebHatchJarvisMedia").getHatchJarvisImageSource(
-              r,
-              a,
-            ),
             source: "shoppingProductPhoto",
             url: t,
           });

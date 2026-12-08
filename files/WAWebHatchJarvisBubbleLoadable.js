@@ -57,17 +57,18 @@ __d(
         i = e.fallback,
         l = e.isForwardedCopy,
         s = e.msgKey,
-        c = e.onContentError,
-        d = p(
+        c = e.onContentCommit,
+        d = e.onContentError,
+        m = p(
           function () {
-            return c == null ? null : { contentKey: t, onContentError: c };
+            return d == null ? null : { contentKey: t, onContentError: d };
           },
-          [t, c],
+          [t, d],
         );
       return u.jsx(_.Provider, {
         value: i,
         children: u.jsx(f.Provider, {
-          value: d,
+          value: m,
           children: u.jsx(y, {
             contentRef: n,
             displayAuthor: r,
@@ -76,6 +77,7 @@ __d(
             fallback: i,
             isForwardedCopy: l,
             msgKey: s,
+            onContentCommit: c,
           }),
         }),
       });

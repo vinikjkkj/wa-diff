@@ -5,7 +5,7 @@ __d(
     var e = "WAContactsAndGroupsViews";
     function s(e, t) {
       var n;
-      return (n = e[m(t)]) != null ? n : d(t.kind);
+      return (n = e[m(t)]) != null ? n : d();
     }
     function u() {
       var t = r("WAWebUserPrefsStore").getUser(e);
@@ -25,21 +25,15 @@ __d(
         a = babelHelpers.extends({}, u(), ((o = {}), (o[m(t)] = n), o));
       return (r("WAWebUserPrefsStore").setUser(e, a), a);
     }
-    function d(e) {
-      return e === "all"
-        ? o("WAWebABProps").getABPropConfigValue(
-            "web_contacts_and_groups_default_grid_view",
-          )
-          ? "grid"
-          : "list"
-        : e === "communities" || e === "contacts" || e === "groups"
-          ? "list"
-          : (function () {
-              throw Error(
-                "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                  e,
-              );
-            })();
+    function d() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "web_contacts_and_groups_default_grid_view",
+      ) &&
+        !o("WAWebABProps").getABPropConfigValue(
+          "web_contacts_and_groups_select_first",
+        )
+        ? "grid"
+        : "list";
     }
     function m(e) {
       return e.kind + ":" + e.id;

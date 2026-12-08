@@ -9,6 +9,7 @@ __d(
     "WAWebDBQueryAndRemoveMessageHistory",
     "WAWebDBReportingTokenUtils",
     "WAWebGroupAgentPrivacyNotice",
+    "WAWebHistorySyncClearGuard",
     "WAWebMessageRangeUtils",
     "WAWebOmittedHistoryCleanup",
     "WAWebProtobufSyncAction.pb",
@@ -76,27 +77,31 @@ __d(
       );
     }
     function s(t, n, r) {
-      return e(t, n, r).then(async function (e) {
-        if (e.result != null && e.result.length > 0) {
-          var n = e.result;
-          (await (o("WAWebUiRuntime").isWebDiUiEnabled()
-            ? o("WAWebUiRuntime")
-                .uiRuntime(o("WAWebReactionUiService").ReactionUiService)
-                .deleteModelsForLastAddOnPreview(n)
-            : o("WAWebBackendApi").frontendSendAndReceive(
-                "deleteModelsForLastAddOnPreview",
-                { messagesIds: n },
-              )),
-            await o("WAWebRequestDeleteAddOns").requestDeleteAddOns(
-              t.id.toString(),
-              n,
-            ),
-            o("WAWebDBReportingTokenUtils").handleDeleteReportingInfos(n, {
-              removeWholeRow: !0,
-            }));
-        }
-        return e;
-      });
+      return o("WAWebHistorySyncClearGuard")
+        .withPendingLocalHistoryClear(t.id.toString(), function () {
+          return e(t, n, r);
+        })
+        .then(async function (e) {
+          if (e.result != null && e.result.length > 0) {
+            var n = e.result;
+            (await (o("WAWebUiRuntime").isWebDiUiEnabled()
+              ? o("WAWebUiRuntime")
+                  .uiRuntime(o("WAWebReactionUiService").ReactionUiService)
+                  .deleteModelsForLastAddOnPreview(n)
+              : o("WAWebBackendApi").frontendSendAndReceive(
+                  "deleteModelsForLastAddOnPreview",
+                  { messagesIds: n },
+                )),
+              await o("WAWebRequestDeleteAddOns").requestDeleteAddOns(
+                t.id.toString(),
+                n,
+              ),
+              o("WAWebDBReportingTokenUtils").handleDeleteReportingInfos(n, {
+                removeWholeRow: !0,
+              }));
+          }
+          return e;
+        });
     }
     l.sendClear = s;
   },

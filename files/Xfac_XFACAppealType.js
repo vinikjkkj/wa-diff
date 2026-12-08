@@ -111,6 +111,8 @@ __d(
       TECH_PROVIDER_INTEGRITY_PAGE_MESSAGING_HARM_APPEAL: 105,
       MT_UFAC: 106,
       SHADOW_APPEAL: 107,
+      MT_PROFILE_UFAC: 108,
+      PAID_CONTENT_APPEAL: 109,
       XFAC_DEMO: 1e4,
     });
     i.default = e;

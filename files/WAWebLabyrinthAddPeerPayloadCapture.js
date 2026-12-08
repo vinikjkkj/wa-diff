@@ -2,6 +2,7 @@ __d(
   "WAWebLabyrinthAddPeerPayloadCapture",
   [
     "WABase64",
+    "WATimeUtils",
     "WAWebLabyrinthAddPeerPlatformCounters",
     "WAWebLabyrinthFailureLogger",
     "WAWebLabyrinthOpaqueTypes",
@@ -11,12 +12,14 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e = 59,
       s = 4096;
-    async function u(e, t) {
+    async function u(e, t, n) {
+      n === void 0 && (n = Date.now());
+      var r = o("WATimeUtils").castToMillisTime(n);
       await o("WAWebLabyrinthPendingAddPeerPayload").holdAddPeerPayload(
-        c(e, t),
+        c(e, t, r),
       );
     }
-    function c(t, n) {
+    function c(t, n, a) {
       try {
         if (
           (o("WAWebLabyrinthAddPeerPlatformCounters").countAddPeerStep(
@@ -33,10 +36,11 @@ __d(
             r("WAWebODS").incr("web.app.labyrinth_add_peer.pairing.oversized"),
             null
           );
-        var a = {
+        var i = {
           advSecret: o("WAWebLabyrinthOpaqueTypes").makeAdvSecret(
             o("WABase64").decodeB64(t),
           ),
+          capturedAt: a,
           sealedPayload: o(
             "WAWebLabyrinthOpaqueTypes",
           ).makeSealedAddPeerDevicePayload(d(n)),
@@ -45,7 +49,7 @@ __d(
           o("WAWebLabyrinthAddPeerPlatformCounters").countAddPeerStep(
             "pairing.captured",
           ),
-          a
+          i
         );
       } catch (e) {
         return (

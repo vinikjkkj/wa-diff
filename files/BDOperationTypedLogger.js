@@ -1,6 +1,6 @@
 __d(
   "BDOperationTypedLogger",
-  ["GeneratedLoggerUtils"],
+  ["GeneratedLoggerUtils_DO_NOT_USE"],
   function (t, n, r, o, a, i) {
     "use strict";
     var e = (function () {
@@ -10,21 +10,21 @@ __d(
         var t = e.prototype;
         return (
           (t.log = function (t) {
-            n("GeneratedLoggerUtils").log(
+            n("GeneratedLoggerUtils_DO_NOT_USE").log(
               "BDOperationLoggerConfig",
               this.$1,
               t,
             );
           }),
           (t.logVital = function (t) {
-            n("GeneratedLoggerUtils").logImmediately(
+            n("GeneratedLoggerUtils_DO_NOT_USE").logImmediately(
               "BDOperationLoggerConfig",
               this.$1,
               t,
             );
           }),
           (t.logImmediately = function (t) {
-            n("GeneratedLoggerUtils").logCritical(
+            n("GeneratedLoggerUtils_DO_NOT_USE").logCritical(
               "BDOperationLoggerConfig",
               this.$1,
               t,
@@ -68,17 +68,17 @@ __d(
           }),
           (t.setOperationInfo = function (t) {
             return (
-              (this.$1.operation_info = n("GeneratedLoggerUtils").serializeMap(
-                t,
-              )),
+              (this.$1.operation_info = n(
+                "GeneratedLoggerUtils_DO_NOT_USE",
+              ).serializeMap(t)),
               this
             );
           }),
           (t.setSessionlets = function (t) {
             return (
-              (this.$1.sessionlets = n("GeneratedLoggerUtils").serializeVector(
-                t,
-              )),
+              (this.$1.sessionlets = n(
+                "GeneratedLoggerUtils_DO_NOT_USE",
+              ).serializeVector(t)),
               this
             );
           }),

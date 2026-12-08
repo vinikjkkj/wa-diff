@@ -2,6 +2,7 @@ __d(
   "WAWebVoipSoftwareVideoCodecStack",
   [
     "WALogger",
+    "WAWebBoolFunc",
     "WAWebVoipSoftwareVideoCodecPreference",
     "WAWebVoipStackInterface",
   ],
@@ -195,10 +196,7 @@ __d(
           });
     }
     function M(e, t) {
-      t === void 0 &&
-        (t = function () {
-          return !0;
-        });
+      t === void 0 && (t = o("WAWebBoolFunc").returnTrue);
       var n = g;
       g = n.filter(function (e) {
         return !t(e);

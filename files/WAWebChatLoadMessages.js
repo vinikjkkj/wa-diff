@@ -81,7 +81,7 @@ __d(
         l = t.threadId,
         d = t.trigger,
         m = o("WAWebStateUtils").unproxy(n);
-      await S(m);
+      await R(m);
       var p = a,
         _ =
           d != null
@@ -143,7 +143,7 @@ __d(
           threadId: f,
           trigger: _,
         }),
-        R = v.hasMoreMsgs,
+        S = v.hasMoreMsgs,
         L = v.msgs,
         E = b();
       return (
@@ -160,14 +160,14 @@ __d(
                 "",
               ])),
             L.length,
-            R,
+            S,
             y == null ? void 0 : y.id,
             E != null,
             m.endOfHistoryTransferType,
             o("WAWebSyncGatingUtils").isHistorySyncOnDemandEnabled(),
           ),
         E &&
-          !R &&
+          !S &&
           ((E.msgLoadState.noEarlierMsgs =
             m.endOfHistoryTransferType !==
             o("WAWebChatConstants")
@@ -397,24 +397,18 @@ __d(
                 o("WAStorageEstimator")
                   .estimateStorage()
                   .then(function (e) {
-                    if (e.success) {
-                      var t = e.value,
-                        n = t.quota,
-                        r = t.usage;
-                      ((s.webcBrowserStorageQuotaBytes = n),
-                        (s.webcBrowserStorageQuotaUsedBytes = r));
-                    }
+                    e.success && v(s, e.value);
                   })
                   .finally(function () {
                     return s.commit();
                   }),
-                v(u, i, l),
+                S(u, i, l),
                 t(g));
             } catch (e) {
               var y = r("getErrorSafe")(e);
               if (y.name === o("WAAbortError").ABORT_ERROR) throw y;
               return a > 3 || e === 404
-                ? (v(u, i, l),
+                ? (S(u, i, l),
                   o("WALogger").WARN(
                     _ ||
                       (_ = babelHelpers.taggedTemplateLiteralLoose([
@@ -461,7 +455,13 @@ __d(
         g
       );
     }
-    function v(e, t, n) {
+    function v(e, t) {
+      var n = t.quota,
+        r = t.usage;
+      (n != null && (e.webcBrowserStorageQuotaBytes = n),
+        r != null && (e.webcBrowserStorageQuotaUsedBytes = r));
+    }
+    function S(e, t, n) {
       var o = e == null ? void 0 : e.getMsgChunk(),
         a = o && o !== t;
       ((t.msgLoadState.contextLoaded = !0),
@@ -472,7 +472,7 @@ __d(
             ? (t.msgLoadState.isLoadingEarlierMsgs = !1)
             : n === "around" && (t.msgLoadState.isLoadingAroundMsgs = !1));
     }
-    function S(e) {
+    function R(e) {
       var t = Promise.resolve();
       return (
         e.pendingInitialLoading &&
