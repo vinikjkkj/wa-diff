@@ -26,6 +26,7 @@ __d(
     "WAWebGlobals",
     "WAWebHandlePreviousLogout",
     "WAWebHatchChatListActivityText",
+    "WAWebIdbQplImpl",
     "WAWebImagineActionMediaInputLogging",
     "WAWebInfraErrorLogger",
     "WAWebInvocationInterface",
@@ -117,7 +118,8 @@ __d(
     }
     async function g() {
       var e, t, a, i;
-      (r("WAWebODS").incr("web.app.bootstrap"),
+      (o("WAWebIdbQplImpl").setIdbQplImpl(),
+        r("WAWebODS").incr("web.app.bootstrap"),
         o("WAWebLocalWipeRecord").countRecordedLocalWipe(),
         n("cr:5203") == null || n("cr:5203")(),
         o("WDSShortcutResolver").registerWDSShortcutResolver(

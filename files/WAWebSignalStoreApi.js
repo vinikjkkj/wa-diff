@@ -329,41 +329,45 @@ __d(
             var t = this;
             return o("WAWebSignalStorageUtils")
               .getStorage()
-              .lock(["signal-meta-store", "prekey-store"], function () {
-                return Promise.all([
-                  t.getMeta(
-                    o("WAWebSignalConst").META_KEYS.FIRST_UNUPLOAD_PK_ID,
-                  ),
-                  t.getMeta(o("WAWebSignalConst").META_KEYS.NEXT_PK_ID),
-                ]).then(function (a) {
-                  var i = a[0],
-                    l = a[1],
-                    u = i || s,
-                    d = l || s,
-                    m = d - u,
-                    p = n - m;
-                  if (p <= 0)
-                    return (
-                      o("WALogger").LOG(
-                        e ||
-                          (e = babelHelpers.taggedTemplateLiteralLoose([
-                            "[getPreKeys] no gen needed avail=",
-                            " need=",
-                            "",
-                          ])),
-                        m,
-                        n,
-                      ),
-                      t.getPreKeysByRange(u, n)
-                    );
-                  var _ = c(d, d + p).map(function (e) {
-                    return r(e);
+              .lock(
+                ["signal-meta-store", "prekey-store"],
+                function () {
+                  return Promise.all([
+                    t.getMeta(
+                      o("WAWebSignalConst").META_KEYS.FIRST_UNUPLOAD_PK_ID,
+                    ),
+                    t.getMeta(o("WAWebSignalConst").META_KEYS.NEXT_PK_ID),
+                  ]).then(function (a) {
+                    var i = a[0],
+                      l = a[1],
+                      u = i || s,
+                      d = l || s,
+                      m = d - u,
+                      p = n - m;
+                    if (p <= 0)
+                      return (
+                        o("WALogger").LOG(
+                          e ||
+                            (e = babelHelpers.taggedTemplateLiteralLoose([
+                              "[getPreKeys] no gen needed avail=",
+                              " need=",
+                              "",
+                            ])),
+                          m,
+                          n,
+                        ),
+                        t.getPreKeysByRange(u, n)
+                      );
+                    var _ = c(d, d + p).map(function (e) {
+                      return r(e);
+                    });
+                    return t.savePreKeys(_).then(function () {
+                      return t.getPreKeysByRange(u, n);
+                    });
                   });
-                  return t.savePreKeys(_).then(function () {
-                    return t.getPreKeysByRange(u, n);
-                  });
-                });
-              });
+                },
+                "getOrGeneratePreKeys",
+              );
           }),
           (n.getOrGenSinglePreKey = function (t) {
             return this.getOrGenPreKeys(1, t).then(function (e) {
@@ -415,30 +419,34 @@ __d(
             var e = this;
             return o("WAWebSignalStorageUtils")
               .getStorage()
-              .lock(["signal-meta-store", "signed-prekey-store"], function () {
-                return e
-                  .getMeta(o("WAWebSignalConst").META_KEYS.LAST_SPK_ID)
-                  .then(function (r) {
-                    var a =
-                        r == null ||
-                        r + 1 >=
-                          o("WASignalKeys").PRE_KEY_NON_INCLUSIVE_UPPER_BORDER
-                          ? s
-                          : r + 1,
-                      i = n(t, a);
-                    return Promise.all([
-                      e.putSignedPreKeys([i]),
-                      e.putMeta([
-                        {
-                          key: o("WAWebSignalConst").META_KEYS.LAST_SPK_ID,
-                          value: a,
-                        },
-                      ]),
-                    ]).then(function () {
-                      return i;
+              .lock(
+                ["signal-meta-store", "signed-prekey-store"],
+                function () {
+                  return e
+                    .getMeta(o("WAWebSignalConst").META_KEYS.LAST_SPK_ID)
+                    .then(function (r) {
+                      var a =
+                          r == null ||
+                          r + 1 >=
+                            o("WASignalKeys").PRE_KEY_NON_INCLUSIVE_UPPER_BORDER
+                            ? s
+                            : r + 1,
+                        i = n(t, a);
+                      return Promise.all([
+                        e.putSignedPreKeys([i]),
+                        e.putMeta([
+                          {
+                            key: o("WAWebSignalConst").META_KEYS.LAST_SPK_ID,
+                            value: a,
+                          },
+                        ]),
+                      ]).then(function () {
+                        return i;
+                      });
                     });
-                  });
-              });
+                },
+                "rotateSignedPreKey",
+              );
           }),
           t
         );

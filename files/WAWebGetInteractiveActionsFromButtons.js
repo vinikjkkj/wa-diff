@@ -64,6 +64,7 @@ __d(
     "WAWebSendTextMsgChatAction",
     "WAWebSignupFlowLoggerLazy",
     "WAWebSmbPaidMessagesButtonLoggerWamEvent",
+    "WAWebTeamLinkOpenInvite",
     "WAWebWamEnumCloudApiSignalCtaAction",
     "WAWebWamEnumCloudApiSignalTemplateType",
     "WAWebWamEnumDisclosureEventType",
@@ -270,25 +271,29 @@ __d(
             : {
                 label: e.data.label,
                 onClick: function () {
-                  var n = h(t);
-                  n != null &&
-                    (C(n),
-                    v({
-                      btn: e,
-                      msg: n,
-                      eventType: o("WAWebWamEnumDisclosureEventType")
-                        .DISCLOSURE_EVENT_TYPE.CTA_URL_CLICK,
-                      defaultUrl: e.data.url,
-                      onLinkReady: function (r, o, a) {
-                        S({
-                          btn: e,
-                          chat: r,
-                          ctaLink: o,
-                          hasShownDisclosure: a,
-                          msg: n,
-                        });
-                      },
-                    }));
+                  if (
+                    !o("WAWebTeamLinkOpenInvite").maybeOpenTeamLinkInviteLink(i)
+                  ) {
+                    var n = h(t);
+                    n != null &&
+                      (C(n),
+                      v({
+                        btn: e,
+                        msg: n,
+                        eventType: o("WAWebWamEnumDisclosureEventType")
+                          .DISCLOSURE_EVENT_TYPE.CTA_URL_CLICK,
+                        defaultUrl: e.data.url,
+                        onLinkReady: function (r, o, a) {
+                          S({
+                            btn: e,
+                            chat: r,
+                            ctaLink: o,
+                            hasShownDisclosure: a,
+                            msg: n,
+                          });
+                        },
+                      }));
+                  }
                 },
                 Icon: r("WDSIconIcOpenInNew.react"),
                 testid: "cta-url-button",

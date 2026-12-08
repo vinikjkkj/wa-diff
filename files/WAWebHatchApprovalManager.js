@@ -204,27 +204,36 @@ __d(
         ? babelHelpers.extends(
             {},
             s,
-            { shopifyCheckout: babelHelpers.extends({}, a, i) },
+            {
+              shopifyCheckout: babelHelpers.extends({}, a, i, {
+                paymentProvider: t.paymentMethod,
+              }),
+            },
             o != null ? { reservationCheckout: f(o, t) } : null,
           )
         : r != null
           ? babelHelpers.extends({}, s, {
-              browserCheckout: babelHelpers.extends({}, r, i),
+              browserCheckout: babelHelpers.extends({}, r, i, {
+                paymentProvider: t.paymentMethod,
+              }),
             })
           : null;
     }
     function m(e) {
-      var t = e.paymentProvider;
-      if (t == null) return null;
-      var n = c(e),
-        r = o("WAWebHatchCheckoutWalletGroups").fundingOptionId(n),
-        a =
-          n == null
+      var t,
+        n = e.paymentProvider;
+      if (n == null) return null;
+      var r = c(e),
+        a = p((t = r == null ? void 0 : r.paymentProvider) != null ? t : "");
+      if (a !== "") return { wallet: a, provider: n };
+      var i = o("WAWebHatchCheckoutWalletGroups").fundingOptionId(r),
+        l =
+          r == null
             ? void 0
-            : n.paymentOptions.find(function (e) {
-                return e.paymentId === r;
+            : r.paymentOptions.find(function (e) {
+                return e.paymentId === i;
               });
-      return a == null ? null : { wallet: p(a.paymentMethod), provider: t };
+      return l == null ? null : { wallet: p(l.paymentMethod), provider: n };
     }
     function p(e) {
       return e.trim().toLowerCase();

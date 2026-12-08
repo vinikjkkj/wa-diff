@@ -85,17 +85,21 @@ __d(
           var e = [];
           (await o("WAWebModelStorageUtils")
             .getStorage()
-            .lock(["label", "label-association", "chat"], async function (t) {
-              var n = t[0],
-                r = await n.all(),
-                a = r.map(function (e) {
-                  return e.id;
-                }),
-                i = await o(
-                  "WAWebDBLabelAssociationDatabaseApi",
-                ).queryLabelAssociationsForLabelIds(a);
-              e.push.apply(e, i);
-            }),
+            .lock(
+              ["label", "label-association", "chat"],
+              async function (t) {
+                var n = t[0],
+                  r = await n.all(),
+                  a = r.map(function (e) {
+                    return e.id;
+                  }),
+                  i = await o(
+                    "WAWebDBLabelAssociationDatabaseApi",
+                  ).queryLabelAssociationsForLabelIds(a);
+                e.push.apply(e, i);
+              },
+              "restoreLabelAssociations",
+            ),
             e.length > 0 &&
               o(
                 "WAWebLabelCollection",

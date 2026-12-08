@@ -328,34 +328,38 @@ __d(
           l.push("experience-id"),
         await o("WAWebModelStorageUtils")
           .getStorage()
-          .lock(l, async function (t) {
-            var n = t[0],
-              l = t[1],
-              s = await n.bulkGet(
-                e.map(function (e) {
-                  return e.id;
-                }),
-                !1,
-              );
-            (e.forEach(function (e, t) {
-              var n = s[t];
-              n != null &&
-                o("WAWebDBProcessMessage").keepUserStateOfPrevRow(e, n);
-            }),
-              await n.bulkCreateOrReplace(
-                r("justknobx")._("90")
-                  ? e.map(function (e, t) {
-                      return R(e, s[t], i.has(e.id));
-                    })
-                  : e,
-              ),
-              await o(
-                "WAWebQuarantineDataStore",
-              ).bulkCreateOrReplaceQuarantineData(a, l),
-              await o("WAWebDBExperienceIdStore").recordReceivedExperienceIds(
-                e,
-              ));
-          }));
+          .lock(
+            l,
+            async function (t) {
+              var n = t[0],
+                l = t[1],
+                s = await n.bulkGet(
+                  e.map(function (e) {
+                    return e.id;
+                  }),
+                  !1,
+                );
+              (e.forEach(function (e, t) {
+                var n = s[t];
+                n != null &&
+                  o("WAWebDBProcessMessage").keepUserStateOfPrevRow(e, n);
+              }),
+                await n.bulkCreateOrReplace(
+                  r("justknobx")._("90")
+                    ? e.map(function (e, t) {
+                        return R(e, s[t], i.has(e.id));
+                      })
+                    : e,
+                ),
+                await o(
+                  "WAWebQuarantineDataStore",
+                ).bulkCreateOrReplaceQuarantineData(a, l),
+                await o("WAWebDBExperienceIdStore").recordReceivedExperienceIds(
+                  e,
+                ));
+            },
+            "persistReplacementMessages",
+          ));
     }
     function S(e, t) {
       var n = new Set(

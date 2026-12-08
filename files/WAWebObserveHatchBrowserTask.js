@@ -4,9 +4,9 @@ __d(
     "WALogger",
     "WAWebHatchBrowserTask",
     "WAWebHatchBrowserTaskCompletionSafety",
+    "WAWebHatchBrowserTaskDisplay",
     "WAWebHatchBrowserTaskSnapshotStore",
     "WAWebHatchBrowserTaskState",
-    "WAWebHatchBrowserTaskTerminalState",
     "WAWebHatchLinkedAccountEpoch",
     "WAWebHatchLinkedAccountIdentity",
     "WAWebHatchVmConnection",
@@ -24,51 +24,49 @@ __d(
       d,
       m = new Set(),
       p = new Map(),
-      _ = new WeakMap(),
-      f = new WeakSet(),
-      g = new Map(),
-      h = new Set(),
-      y = null,
-      C = !1,
-      b = 0;
-    function v() {
+      _ = new Map(),
+      f = new Set(),
+      g = null,
+      h = !1,
+      y = 0;
+    function C() {
       return (
-        T(),
+        k(),
         o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch()
       );
     }
-    function S(e) {
-      return h.has(I(e));
+    function b(e) {
+      return f.has(E(e));
     }
-    function R(e, t) {
+    function v(e, t) {
       var n;
-      T();
-      var r = I(e),
-        o = (n = g.get(r)) != null ? n : new Set();
-      g.set(r, o);
+      k();
+      var r = E(e),
+        o = (n = _.get(r)) != null ? n : new Set();
+      _.set(r, o);
       var a = function () {
         return t();
       };
       return (
         o.add(a),
-        z(a),
+        q(a),
         function () {
-          (o.delete(a), o.size === 0 && g.get(r) === o && g.delete(r));
+          (o.delete(a), o.size === 0 && _.get(r) === o && _.delete(r));
         }
       );
     }
-    function L(e, t, n) {
-      T();
-      var r = { onUpdate: t, onAcceptedTask: n, taskID: I(e) };
+    function S(e, t) {
+      k();
+      var n = { onUpdate: t, taskID: E(e) };
       return (
-        m.add(r),
-        B(r),
-        y == null && x(),
+        m.add(n),
+        w(n),
+        g == null && T(),
         function () {
-          if (m.delete(r) && m.size === 0) {
+          if (m.delete(n) && m.size === 0) {
             var e;
-            ((e = y) == null || e.stop(),
-              (y = null),
+            ((e = g) == null || e.stop(),
+              (g = null),
               p.clear(),
               o(
                 "WAWebHatchBrowserTaskCompletionSafety",
@@ -77,35 +75,35 @@ __d(
         }
       );
     }
-    function E(e) {
-      var t = I(e);
-      h.add(t);
+    function R(e) {
+      var t = E(e);
+      f.add(t);
       var n = p.get(t);
       if (n != null) {
-        var r = A(n);
-        (O(t, r, _.get(n)), q(t, r));
+        var r = o("WAWebHatchBrowserTaskDisplay").withLocalBrowserTaskStop(n);
+        (p.set(t, r), F(t, r));
       }
-      G(t);
+      W(t);
     }
-    function k(e) {
-      return p.get(I(e));
+    function L(e) {
+      return p.get(E(e));
     }
-    function I(e) {
+    function E(e) {
       return o("WAWebHatchBrowserTaskState").normalizedBrowserTaskID(e);
     }
-    function T() {
-      C ||
-        ((C = !0),
+    function k() {
+      h ||
+        ((h = !0),
         o(
           "WAWebHatchLinkedAccountIdentity",
-        ).subscribeToHatchLinkedAccountChange(D));
+        ).subscribeToHatchLinkedAccountChange(I));
     }
-    function D() {
-      var e = y;
-      ((y = null),
+    function I() {
+      var e = g;
+      ((g = null),
         e == null || e.stop(),
         p.clear(),
-        h.clear(),
+        f.clear(),
         o("WAWebRequestHatchBrowserTasks").resetLoggedMalformedBrowserTaskIDs(),
         o("WAWebHatchBrowserTaskSnapshotStore").resetBrowserTaskSnapshots(),
         o(
@@ -113,19 +111,19 @@ __d(
         ).resetBrowserTaskCompletionSafetyForAccount(
           o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch(),
         ),
-        H(),
-        e != null && m.size > 0 && y == null && x());
+        B(),
+        e != null && m.size > 0 && g == null && T());
     }
-    function x() {
-      b++;
+    function T() {
+      y++;
       var e = new (r("WAWebHatchVmSubscription"))({
         connect: o("WAWebHatchVmConnection").connectHatchVmApi,
         kind: "computer",
         onEvent: function (n) {
-          return $(n, e);
+          return D(n, e);
         },
         onResubscribed: function () {
-          P(e);
+          x(e);
         },
         open: function (t, n) {
           return t.openEventSubscription(
@@ -134,9 +132,9 @@ __d(
           );
         },
       });
-      ((y = e), e.start(), P(e));
+      ((g = e), e.start(), x(e));
     }
-    function $(t, n) {
+    function D(t, n) {
       var r = o("WAWebHatchBrowserTask").decodeHatchComputerEvent(
         t.name,
         t.payload,
@@ -164,9 +162,9 @@ __d(
             ])),
           a,
         ),
-        N(r.tasks, n, "stream"));
+        $(r.tasks, n, "stream"));
     }
-    async function P(e) {
+    async function x(e) {
       var t = await o("WAWebRequestHatchBrowserTasks")
         .requestHatchBrowserTasks()
         .catch(function (e) {
@@ -183,86 +181,58 @@ __d(
           );
         });
       (t == null ? void 0 : t.kind) === "ok" &&
-        y === e &&
-        N(t.tasks, e, "refresh");
+        g === e &&
+        $(t.tasks, e, "refresh");
     }
-    function N(e, t, n) {
-      if (y === t) {
-        var r = W(t);
-        M(e);
-        for (var o of e) if (!F(o, t, r, n)) return;
+    function $(e, t, n) {
+      if (g === t) {
+        var r = A(t);
+        P(e);
+        for (var o of e) if (!M(o, t, r, n)) return;
       }
     }
-    function M(e) {
+    function P(e) {
       for (var t of e)
         o(
           "WAWebHatchBrowserTaskCompletionSafety",
-        ).raiseBrowserTaskVersionHighWater(I(t.browserTaskID), t.version);
+        ).raiseBrowserTaskVersionHighWater(E(t.browserTaskID), t.version);
     }
-    function w(e, t, n) {
+    function N(e, t, n) {
       return t != null && (e == null ? n === "refresh" : e < t);
     }
-    function A(e) {
-      return babelHelpers.extends({}, e, {
-        displayState: "stopped",
-        displayStatus: null,
-        previewAvailable: !1,
-        screenshotURL: null,
-        status: "stopped",
-      });
-    }
-    function F(e, t, n, r) {
-      var o;
-      if (y !== t || !n()) return !1;
-      var a = I(e.browserTaskID);
-      if (w(e.version, (o = p.get(a)) == null ? void 0 : o.version, r))
+    function M(e, t, n, r) {
+      var a;
+      if (g !== t || !n()) return !1;
+      var i = E(e.browserTaskID);
+      if (N(e.version, (a = p.get(i)) == null ? void 0 : a.version, r))
         return !0;
-      var i = h.has(a) ? A(e) : e;
-      O(a, i, e);
-      var l = W(t, i);
-      return (q(a, e, l), y !== t || !l() ? n() : (q(a, i), !0));
+      var l = f.has(i)
+        ? o("WAWebHatchBrowserTaskDisplay").withLocalBrowserTaskStop(e)
+        : e;
+      return (p.set(i, l), F(i, l), !0);
     }
-    function O(e, t, n) {
-      var r = p.get(e),
-        o = r == null ? null : _.get(r);
-      (o != null && o !== n && f.add(o), n != null && _.set(t, n), p.set(e, t));
+    function w(e) {
+      var t = p.get(e.taskID);
+      t != null && O(e, t);
     }
-    function B(e) {
-      var t = y,
-        n = p.get(e.taskID);
-      if (n != null) {
-        var r = _.get(n),
-          a = W(t, n);
-        (r != null &&
-          o(
-            "WAWebHatchBrowserTaskTerminalState",
-          ).browserTaskMessageTerminalState(r) != null &&
-          U(e, r, a),
-          a() && U(e, n));
-      }
-    }
-    function W(e, t) {
-      var n = o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch(),
-        r = b,
-        a = t == null ? null : _.get(t);
+    function A(e) {
+      var t = o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch(),
+        n = y;
       return function () {
-        var t = a == null ? null : p.get(I(a.browserTaskID));
         return (
-          n ===
+          t ===
             o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch() &&
-          r === b &&
-          (y == null || y === e) &&
-          (a == null ||
-            (!f.has(a) && (y == null || (t != null && _.get(t) === a))))
+          n === y &&
+          (g == null || g === e)
         );
       };
     }
-    function q(e, t, n) {
-      for (var r of Array.from(m)) r.taskID === e && U(r, t, n);
+    function F(e, t) {
+      for (var n of Array.from(m)) n.taskID === e && O(n, t);
     }
-    function U(e, t, n) {
+    function O(e, t) {
       try {
-        V(e, t, n);
+        m.has(e) && p.get(e.taskID) === t && e.onUpdate(t);
       } catch (e) {
         o("WALogger")
           .WARN(
@@ -274,21 +244,15 @@ __d(
           .catching(r("getErrorSafe")(e));
       }
     }
-    function V(e, t, n) {
-      m.has(e) &&
-        (n == null
-          ? p.get(e.taskID) === t && e.onUpdate(t)
-          : n() && (e.onAcceptedTask == null || e.onAcceptedTask(t, n)));
+    function B() {
+      for (var e of Array.from(_.keys())) W(e);
     }
-    function H() {
-      for (var e of Array.from(g.keys())) G(e);
-    }
-    function G(e) {
-      var t = g.get(e);
+    function W(e) {
+      var t = _.get(e);
       for (var n of Array.from(t != null ? t : []))
-        t != null && t.has(n) && z(n);
+        t != null && t.has(n) && q(n);
     }
-    function z(e) {
+    function q(e) {
       try {
         e();
       } catch (e) {
@@ -302,13 +266,13 @@ __d(
           .catching(r("getErrorSafe")(e));
       }
     }
-    ((l.getHatchBrowserTaskAccountGeneration = v),
-      (l.isHatchBrowserTaskLocallyStopped = S),
-      (l.subscribeToHatchBrowserTaskLocalStop = R),
-      (l.observeHatchBrowserTask = L),
-      (l.markHatchBrowserTaskStopped = E),
-      (l.getObservedHatchBrowserTask = k),
-      (l.normalizedTaskID = I));
+    ((l.getHatchBrowserTaskAccountGeneration = C),
+      (l.isHatchBrowserTaskLocallyStopped = b),
+      (l.subscribeToHatchBrowserTaskLocalStop = v),
+      (l.observeHatchBrowserTask = S),
+      (l.markHatchBrowserTaskStopped = R),
+      (l.getObservedHatchBrowserTask = L),
+      (l.normalizedTaskID = E));
   },
   98,
 );

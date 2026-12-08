@@ -1347,34 +1347,49 @@ __d(
           ),
         L = u(n) && C(t),
         E = L || m === !0 || S || R,
-        k = ee(n, a, i, l, E, f),
-        I = k.actionType,
-        T = k.aPlusCFeature,
-        D = k.aPlusCStickyBlocked,
-        x = k.enrollStatus,
-        P = k.shouldOptOut;
+        k =
+          f &&
+          !(
+            a === "site_links" &&
+            o(
+              "AdsAdgroupSiteLinksAdvertiserFormatOffMutators",
+            ).isAdvertiserSiteExtensionsOptOut(t)
+          ),
+        I = function (n) {
+          return f && a === "site_links"
+            ? o(
+                "AdsAdgroupSiteLinksAdvertiserFormatOffMutators",
+              ).keepAdvertiserSiteExtensionsOptOut(t, n)
+            : G(t, n);
+        },
+        T = ee(n, a, i, l, E, k),
+        D = T.actionType,
+        x = T.aPlusCFeature,
+        P = T.aPlusCStickyBlocked,
+        N = T.enrollStatus,
+        M = T.shouldOptOut;
       if (a === "ugc")
         return n !== "sa_collection"
           ? t
-          : P
+          : M
             ? ue(t)
             : se(t, d != null ? d : []);
-      var N = P && l && T === "product_extensions" && j(t, n),
-        M = !P && X(t, n, a) && (a === "catalog" || r("gkx")("4221")),
-        w = Z(i, c, l, E, D, N, M, P, g),
-        A = function (r) {
+      var w = M && l && x === "product_extensions" && j(t, n),
+        A = !M && X(t, n, a) && (a === "catalog" || r("gkx")("4221")),
+        F = Z(i, c, l, E, P, w, A, M, g),
+        W = function (r) {
           try {
             var e = s(t, r, n, a);
             _ == null ||
               _(
                 t,
                 r,
-                babelHelpers.extends({}, w, {
+                babelHelpers.extends({}, F, {
                   advertiserDataConsented: c,
                   affectedDecisions: e.map(function (e) {
                     return babelHelpers.extends(
                       {},
-                      w,
+                      F,
                       e === n
                         ? {}
                         : { decisionReason: "CASCADE_FROM_CAROUSEL" },
@@ -1382,14 +1397,14 @@ __d(
                     );
                   }),
                   affectedFormats: e,
-                  aPlusCStickyBlocked: D,
+                  aPlusCStickyBlocked: P,
                   blockDefaultOn: E,
                   datasource: a,
                   format: n,
-                  preservedExplicitOptIn: N,
-                  preservedExplicitOptOut: M,
+                  preservedExplicitOptIn: w,
+                  preservedExplicitOptOut: A,
                   resolvedDataConsented: l,
-                  shouldOptOut: P,
+                  shouldOptOut: M,
                   skipFormatTransformationSpec: p === !0,
                   stickyStatus: i,
                 }),
@@ -1401,44 +1416,49 @@ __d(
           }
           return r;
         };
-      if (L) return A(t);
-      if (N)
+      if (L) return W(t);
+      if (w)
         return (
           (e || (e = o("ODS"))).bumpEntityKey(
             68,
             "format_transformation_default_on",
             "prevent_pe_optin_overwrite",
           ),
-          A(p === !0 ? t : $(t, n, a))
+          W(p === !0 ? t : $(t, n, a))
         );
-      if (M) return A(t);
-      var F = p === !0 ? n === "carousel" : n === "sa_collection",
-        W = a === "site_links" && !P && F ? J(t, i, T) : I;
+      if (A) return W(t);
+      var q = p === !0 ? n === "carousel" : n === "sa_collection",
+        U = a === "site_links" && !M && q ? J(t, i, x) : D;
       if (p === !0) {
-        var q = re(t, n, a, x, W);
-        return A(P ? G(t, q) : q);
+        var V = re(t, n, a, N, U);
+        return W(M ? I(V) : V);
       }
       if (
         (u(n) && a === "site_links") ||
         (u(n) && o("AdsFlexibleFormatAdexUtils").isSASingleCollageSurface(t))
       )
-        return A(P ? y(t) : h(t));
-      if (P) return A(G(t, O(t, n, a, d != null ? d : [], I)));
-      var U = ne(t, B(t, n, a, I), n, a);
-      return A(
-        W === I ||
-          ((v = U.creative) == null ||
+        return W(M ? y(t) : h(t));
+      if (M)
+        return W(
+          I(
+            O(k && !l && !E ? Ce(t, "MANUAL") : t, n, a, d != null ? d : [], D),
+          ),
+        );
+      var H = ne(t, B(t, n, a, D), n, a);
+      return W(
+        U === D ||
+          ((v = H.creative) == null ||
           (v = v.degrees_of_freedom_spec) == null ||
           (v = v.creative_features_spec) == null ||
           (v = v.site_extensions) == null
             ? void 0
             : v.enroll_status) !== "OPT_IN"
-          ? U
+          ? H
           : r(
               "AdsAdgroupRecordAccessors",
             ).creative.degrees_of_freedom_spec.creative_features_spec.site_extensions.action_metadata.type.set(
-              W,
-            )(U),
+              U,
+            )(H),
       );
     }
     function ne(e, t, n, o) {

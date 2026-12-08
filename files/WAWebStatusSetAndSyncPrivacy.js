@@ -61,6 +61,7 @@ __d(
             o("WAWebUserPrefsStatus").writeStatusPrivacyConfig(p)
           );
         },
+        "setStatusPrivacy",
       ),
         o("WAWebUserPrefsStatus").applyCommittedStatusPrivacyConfig(p));
     }

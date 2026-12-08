@@ -112,6 +112,7 @@ __d(
                 (r = { addedMembership: !l }));
             }
           },
+          "writeLeadStage",
         ),
         r
       );

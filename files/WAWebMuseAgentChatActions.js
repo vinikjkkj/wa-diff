@@ -130,13 +130,9 @@ __d(
       );
     }
     function g(e) {
-      return (
-        e.byteLength <=
-          o("WAWebHatchPeerConnectionsActions").MAX_HATCH_PEER_AVATAR_BYTES &&
-        s.every(function (t, n) {
-          return e[n] === t;
-        })
-      );
+      return s.every(function (t, n) {
+        return e[n] === t;
+      });
     }
     async function h(e, t) {
       if (!o("WAWebHatchFrontendGating").isMuseAgentChatEnabled())

@@ -69,6 +69,7 @@ __d(
               })),
                 t.length > 0 && (await l.bulkCreateOrReplace(t)));
             },
+            "saveSharableEventInvitees",
           ),
         t
       );
@@ -101,6 +102,7 @@ __d(
                 c = s[1];
               u == null || c != null || (await l.createOrReplace(e), (t = !0));
             },
+            "seedSharableEventInvitee",
           ),
         t
       );

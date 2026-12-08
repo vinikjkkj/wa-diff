@@ -756,51 +756,55 @@ __d(
         n = null;
       await o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["participant"], function (e) {
-          var r = e[0];
-          return r.get(t).then(function (e) {
-            if (!e) {
-              o("WALogger").WARN(
-                W ||
-                  (W = babelHelpers.taggedTemplateLiteralLoose([
-                    "removeDeviceForActiveGroupChat: group participant info missing for group ",
-                    "",
-                  ])),
-                t,
-              );
-              return;
-            }
-            var a = new Map(e.senderKey);
-            if (
-              (a.forEach(function (e, t) {
-                var r = o("WAWebWidFactory").createDeviceWidOrThrow(t);
-                n == null &&
-                  r.device != null &&
-                  ((n = r.toString()), a.delete(n));
-              }),
-              n == null)
-            ) {
-              o("WALogger").WARN(
-                q ||
-                  (q = babelHelpers.taggedTemplateLiteralLoose([
-                    "removeDeviceForActiveGroupChat: companion not found in ",
-                    " record",
-                  ])),
-                a,
-              );
-              return;
-            }
-            return r.createOrReplace({
-              groupId: e.groupId,
-              senderKey: a,
-              participants: e.participants,
-              pastParticipants: e.pastParticipants,
-              admins: e.admins,
-              rotateKey: e.rotateKey,
-              deviceSyncComplete: e.deviceSyncComplete,
+        .lock(
+          ["participant"],
+          function (e) {
+            var r = e[0];
+            return r.get(t).then(function (e) {
+              if (!e) {
+                o("WALogger").WARN(
+                  W ||
+                    (W = babelHelpers.taggedTemplateLiteralLoose([
+                      "removeDeviceForActiveGroupChat: group participant info missing for group ",
+                      "",
+                    ])),
+                  t,
+                );
+                return;
+              }
+              var a = new Map(e.senderKey);
+              if (
+                (a.forEach(function (e, t) {
+                  var r = o("WAWebWidFactory").createDeviceWidOrThrow(t);
+                  n == null &&
+                    r.device != null &&
+                    ((n = r.toString()), a.delete(n));
+                }),
+                n == null)
+              ) {
+                o("WALogger").WARN(
+                  q ||
+                    (q = babelHelpers.taggedTemplateLiteralLoose([
+                      "removeDeviceForActiveGroupChat: companion not found in ",
+                      " record",
+                    ])),
+                  a,
+                );
+                return;
+              }
+              return r.createOrReplace({
+                groupId: e.groupId,
+                senderKey: a,
+                participants: e.participants,
+                pastParticipants: e.pastParticipants,
+                admins: e.admins,
+                rotateKey: e.rotateKey,
+                deviceSyncComplete: e.deviceSyncComplete,
+              });
             });
-          });
-        });
+          },
+          "debugRemoveDeviceFromGroup",
+        );
     }
     de.doc = "Remove one of the devices for the active group chat.";
     function me() {
@@ -819,31 +823,35 @@ __d(
       var t = e == null ? void 0 : e.id.toString();
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["participant"], function (e) {
-          var n = e[0];
-          return n.get(t).then(function (e) {
-            if (!e) {
-              o("WALogger").LOG(
-                V ||
-                  (V = babelHelpers.taggedTemplateLiteralLoose([
-                    "groupChatRotateSelfSenderKey: group participant info missing for group ",
-                    "",
-                  ])),
-                t,
-              );
-              return;
-            }
-            return n.createOrReplace({
-              groupId: e.groupId,
-              senderKey: e.senderKey,
-              participants: e.participants,
-              pastParticipants: e.pastParticipants,
-              admins: e.admins,
-              rotateKey: !0,
-              deviceSyncComplete: e.deviceSyncComplete,
+        .lock(
+          ["participant"],
+          function (e) {
+            var n = e[0];
+            return n.get(t).then(function (e) {
+              if (!e) {
+                o("WALogger").LOG(
+                  V ||
+                    (V = babelHelpers.taggedTemplateLiteralLoose([
+                      "groupChatRotateSelfSenderKey: group participant info missing for group ",
+                      "",
+                    ])),
+                  t,
+                );
+                return;
+              }
+              return n.createOrReplace({
+                groupId: e.groupId,
+                senderKey: e.senderKey,
+                participants: e.participants,
+                pastParticipants: e.pastParticipants,
+                admins: e.admins,
+                rotateKey: !0,
+                deviceSyncComplete: e.deviceSyncComplete,
+              });
             });
-          });
-        });
+          },
+          "debugRotateSelfSenderKey",
+        );
     }
     me.doc = "Rotate the self sender key for the active group chat";
     async function pe() {

@@ -1,6 +1,7 @@
 __d(
   "WACryptoLibrary",
   [
+    "WACryptoLibraryConfig",
     "WACryptoUtils",
     "WAJids",
     "WALockMap",
@@ -48,19 +49,38 @@ __d(
     }
     async function _(t, n, r, a, i) {
       var l = t.handleNewSession,
-        s = t.loadSessionToKeep;
+        s = t.loadSession,
+        c = t.loadSessionToKeep;
       m("establishOutgoingSession");
-      var c = await p(n, a);
-      if (!c.success) return c;
-      var d = c.value;
-      return s == null
-        ? l(r, d, d.remote.pubKey, null, i)
+      var d = await p(n, a);
+      if (!d.success) return d;
+      var _ = d.value;
+      return c == null
+        ? o("WACryptoLibraryConfig").getCryptoLibraryConfig()
+            .archiveReplacedSessionOnRebuild !== !0
+          ? l(r, _, _.remote.pubKey, null, i)
+          : u.lock([o("WAJids").extractUserJid(r)], async function () {
+              var e = await s(r, "establishOutgoingSession");
+              return l(
+                r,
+                e != null &&
+                  o("WACryptoUtils").serializedPubKeysEqual(
+                    e.remote.pubKey,
+                    _.remote.pubKey,
+                  )
+                  ? o("WASignalSessions").archiveReplacedSession(_, e)
+                  : _,
+                _.remote.pubKey,
+                null,
+                i,
+              );
+            })
         : u.lock([o("WAJids").extractUserJid(r)], async function () {
-            var t = await s(r, "establishOutgoingSession");
+            var t = await c(r, "establishOutgoingSession");
             return t != null &&
               o("WACryptoUtils").serializedPubKeysEqual(
                 t.remote.pubKey,
-                d.remote.pubKey,
+                _.remote.pubKey,
               )
               ? (o("WALogger").LOG(
                   e ||
@@ -69,7 +89,7 @@ __d(
                     ])),
                 ),
                 o("WAResultOrError").makeResult())
-              : l(r, d, d.remote.pubKey, null, i);
+              : l(r, _, _.remote.pubKey, null, i);
           });
     }
     function f(e, t, n, r) {

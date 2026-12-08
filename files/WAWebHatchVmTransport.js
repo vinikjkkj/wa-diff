@@ -259,6 +259,9 @@ __d(
       BROWSER_TASK: function (n, r) {
         return "/api/browser-task/" + B(n) + "/" + r;
       },
+      BROWSER_TASK_SNAPSHOT: function (n) {
+        return "/api/browser-task/" + B(n);
+      },
       CHATS_HISTORY: function (n, r, o) {
         return (
           "/api/chats/history?chat_id=" +

@@ -11,18 +11,22 @@ __d(
     "use strict";
     var e,
       u = e || (e = o("react"));
-    function c(e, t, n) {
-      var a,
-        i =
-          (a = o("WAWebHatchJsonReaders").trimToNull(e)) != null
-            ? a
-            : o("WAWebHatchJsonReaders").trimToNull(t);
-      return i == null
+    function c(e, t, n, a) {
+      var i, l;
+      a === void 0 && (a = "");
+      var c =
+        (i =
+          (l = o("WAWebHatchJsonReaders").trimToNull(e)) != null
+            ? l
+            : o("WAWebHatchJsonReaders").trimToNull(t)) != null
+          ? i
+          : o("WAWebHatchJsonReaders").trimToNull(a);
+      return c == null
         ? d(n)
         : s._(/*BTDS*/ "", [
             s._param(
               "headline",
-              u.jsx(r("WAWebHatchAgentText.react"), { text: i }),
+              u.jsx(r("WAWebHatchAgentText.react"), { text: c }),
             ),
           ]);
     }

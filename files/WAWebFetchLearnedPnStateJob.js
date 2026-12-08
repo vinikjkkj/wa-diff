@@ -24,12 +24,16 @@ __d(
       return (
         await o("WAWebModelStorageUtils")
           .getStorage()
-          .lock(["contact"], function () {
-            return r("WAWebLidAwareContactsDB").createOrMerge(i, {
-              id: i,
-              learnedPnState: a,
-            });
-          }),
+          .lock(
+            ["contact"],
+            function () {
+              return r("WAWebLidAwareContactsDB").createOrMerge(i, {
+                id: i,
+                learnedPnState: a,
+              });
+            },
+            "saveLearnedPnState",
+          ),
         await o("WAWebBackendApi").frontendSendAndReceive(
           "updateContactLearnedPnState",
           { contactId: e, learnedPnState: a },

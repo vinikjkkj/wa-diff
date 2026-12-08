@@ -259,10 +259,10 @@ __d(
             return this.isRegularUser() && !this.isLid();
           }),
           (n.isBroadcast = function () {
-            return this.server === "broadcast";
+            return t.isBroadcast(this);
           }),
           (n.isBroadcastList = function () {
-            return this.server === "broadcast" && !this.isStatus();
+            return this.isBroadcast() && !this.isStatus();
           }),
           (n.isOfficialBizAccount = function () {
             return this.toString() === y;
@@ -301,6 +301,9 @@ __d(
               this.user.toLowerCase() === "status" &&
               this.server === "broadcast"
             );
+          }),
+          (n.isHighlight = function () {
+            return this._serialized === o("WAJids").HIGHLIGHT_JID;
           }),
           (n.isSupportAccount = function () {
             return this.isLid()
@@ -386,7 +389,7 @@ __d(
             return t.isXWid("lid", n);
           }),
           (t.isBroadcast = function (n) {
-            return t.isXWid("broadcast", n);
+            return t.isXWid("broadcast", n) && !t.isHighlight(n);
           }),
           (t.isGroup = function (n) {
             return t.isXWid("g.us", n);
@@ -472,6 +475,12 @@ __d(
               : n instanceof t
                 ? n.isStatus()
                 : !1;
+          }),
+          (t.isHighlight = function (n) {
+            return (
+              n === o("WAJids").HIGHLIGHT_JID ||
+              (n instanceof t && n.isHighlight())
+            );
           }),
           (t.isSupportAccount = function (n) {
             if (o("WATypeUtils").isString(n)) {

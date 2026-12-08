@@ -521,7 +521,13 @@ __d(
           ),
         te(y),
         Y(),
-        r("InteractionTracingMetrics").addJoinId(y, d),
+        r("gkx")("30323")
+          ? o("QPLInteractionTracingJoinUtils").setJoinIdForInteraction(y, d, {
+              actionPriority: 2,
+              closeSession: 300,
+              sourceIsPrimary: !0,
+            })
+          : r("InteractionTracingMetrics").addJoinId(y, d),
         r("gkx")("15770") &&
           r("InteractionTracingMetrics").addAnnotation(y, "user_query", u),
         y

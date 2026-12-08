@@ -208,6 +208,7 @@ __d(
                       }),
                     { acp2Setting: _, adoptsSetting: p });
               },
+              "applyOmittedHistoryAcp2Pause",
             );
           return n === !1
             ? "cancelled"

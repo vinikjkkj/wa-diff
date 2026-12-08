@@ -8,8 +8,9 @@ __d(
       c = !1,
       d = [],
       m = 64,
-      p = -1;
-    function _(e, t) {
+      p = -1,
+      _ = 0;
+    function f(e, t) {
       var n =
           e === s
             ? o("WAWebPathfinderHeldBackSurface").captureHeldBackSurface()
@@ -18,21 +19,24 @@ __d(
         a = n != null;
       u = r != null ? { name: e, verdict: r, fromOpenSurface: a } : null;
     }
-    function f(e, t, n, r) {
-      (g(r.sequence, t),
-        r.realDestination !== t && g(r.sequence, r.realDestination));
+    function g(e, t, n, r) {
+      (h(r.sequence, t),
+        r.realDestination !== t && h(r.sequence, r.realDestination));
     }
-    function g(e, t) {
-      var n = C(t);
+    function h(e, t) {
+      var n = v(t);
       if (
-        (n != null && d.push({ sequence: e, screenName: t, verdict: n }),
+        (n != null && (d.push({ sequence: e, screenName: t, verdict: n }), _++),
         d.length > m)
       ) {
         var r, o;
         p = (r = (o = d.shift()) == null ? void 0 : o.sequence) != null ? r : p;
       }
     }
-    function h(e, t) {
+    function y() {
+      return _;
+    }
+    function C(e, t) {
       if (e.firstSequence <= p)
         return o("WAWebPathfinderHeldBackSurface").HeldBackSurface.SCREEN_LOCK;
       for (var n of d)
@@ -47,13 +51,13 @@ __d(
         e.firstNavigatedAtPerfMs,
       );
     }
-    function y(e) {
+    function b(e) {
       var t = d.findIndex(function (t) {
         return t.sequence > e.sequence;
       });
       d.splice(0, t === -1 ? d.length : t);
     }
-    function C(t) {
+    function v(t) {
       try {
         return t === s
           ? o("WAWebPathfinderHeldBackSurface").captureHeldBackSurface()
@@ -76,13 +80,13 @@ __d(
         );
       }
     }
-    function b(e) {
+    function S(e) {
       return u != null && u.name === e ? u.verdict : void 0;
     }
-    function v(e) {
+    function R(e) {
       var t;
       if (!(e == null || e === s)) {
-        var n = b(e);
+        var n = S(e);
         return n != null &&
           ((t = u) == null ? void 0 : t.fromOpenSurface) === !0 &&
           !o("WAWebPathfinderHeldBackSurface").isScreenClaimedByOpenSurface(e)
@@ -90,7 +94,7 @@ __d(
           : void 0;
       }
     }
-    function S(e) {
+    function L(e) {
       var t;
       return e === s
         ? void 0
@@ -99,27 +103,28 @@ __d(
           ? t
           : void 0;
     }
-    function R(e, t) {
+    function E(e, t) {
       var n,
-        r = S(t);
-      if (!(e === t && r == null)) return (n = b(e)) != null ? n : r;
+        r = L(t);
+      if (!(e === t && r == null)) return (n = S(e)) != null ? n : r;
     }
-    function L(e, t) {
+    function k(e, t) {
       if (t != null) {
-        if (e === "BACKGROUND") return b(t);
-        t === s && _(t);
+        if (e === "BACKGROUND") return S(t);
+        t === s && f(t);
       }
     }
     ((l.UNNAMED_SCREEN = s),
-      (l.noteEnteredScreen = _),
-      (l.captureNavigationStep = f),
-      (l.getOccurrenceVerdict = h),
-      (l.settleNavigationDelivery = y),
-      (l.leavingVerdict = b),
-      (l.claimedLeavingVerdict = v),
-      (l.enteringVerdict = S),
-      (l.getNavigationVerdict = R),
-      (l.getLifecycleHeldBackVerdict = L));
+      (l.noteEnteredScreen = f),
+      (l.captureNavigationStep = g),
+      (l.getHeldStepCount = y),
+      (l.getOccurrenceVerdict = C),
+      (l.settleNavigationDelivery = b),
+      (l.leavingVerdict = S),
+      (l.claimedLeavingVerdict = R),
+      (l.enteringVerdict = L),
+      (l.getNavigationVerdict = E),
+      (l.getLifecycleHeldBackVerdict = k));
   },
   98,
 );

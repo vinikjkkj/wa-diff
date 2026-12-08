@@ -34,10 +34,14 @@ __d(
       else if (
         (await o("WAWebModelStorageUtils")
           .getStorage()
-          .lock(["chat"], async function () {
-            if (!(await a())) return !1;
-            await s();
-          })) === !1
+          .lock(
+            ["chat"],
+            async function () {
+              if (!(await a())) return !1;
+              await s();
+            },
+            "updateEndOfHistorySync",
+          )) === !1
       )
         return !1;
       await o("WAWebBackendApi").frontendSendAndReceive("chatCollectionAdd", {

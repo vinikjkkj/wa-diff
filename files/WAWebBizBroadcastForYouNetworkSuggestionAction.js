@@ -9,7 +9,7 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = 15e3;
+      s = 6e4;
     async function u() {
       try {
         return await o("WAPromiseTimeout").promiseTimeout(

@@ -20,6 +20,7 @@ __d(
     "WAWebBackendWorkerClient",
     "WAWebBackendWorkerInitState",
     "WAWebBackgroundSyncReporter",
+    "WAWebBoolFunc",
     "WAWebBootstrapBizBroadcastCampaigns",
     "WAWebBootstrapOrgsWhenEnabled",
     "WAWebBootstrapPremiumMessages",
@@ -929,9 +930,7 @@ __d(
         Y == null &&
           (Y = o("WAWebNewsletterRestoreMetadataWithLoadingStage")
             .restoreNewsletterMetadataWithLoadingStage()
-            .then(function () {
-              return !0;
-            })
+            .then(o("WAWebBoolFunc").returnTrue)
             .catch(function (e) {
               return (
                 (Y = null),

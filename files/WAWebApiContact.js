@@ -38,26 +38,30 @@ __d(
     function y(e, t) {
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["contact"], function () {
-          var n = e.map(function (e, n) {
-            var r = t ? t[n] : void 0;
-            return {
-              id: e,
-              name: void 0,
-              shortName: void 0,
-              username: r,
-              isAddressBookContact: 0,
-              type: "out",
-              contactHash: v(e),
-              isUsernameContact: !1,
-              birthday: null,
-            };
-          });
-          return r("WAWebLidAwareContactsDB").bulkCreateOrMerge(
-            n,
-            "ApiContact.setNotAddressBookContacts",
-          );
-        });
+        .lock(
+          ["contact"],
+          function () {
+            var n = e.map(function (e, n) {
+              var r = t ? t[n] : void 0;
+              return {
+                id: e,
+                name: void 0,
+                shortName: void 0,
+                username: r,
+                isAddressBookContact: 0,
+                type: "out",
+                contactHash: v(e),
+                isUsernameContact: !1,
+                birthday: null,
+              };
+            });
+            return r("WAWebLidAwareContactsDB").bulkCreateOrMerge(
+              n,
+              "ApiContact.setNotAddressBookContacts",
+            );
+          },
+          "markContactsNotInAddressBook",
+        );
     }
     function C(e) {
       return r("WAWebLidAwareContactsDB").bulkCreateOrMerge(
@@ -77,17 +81,21 @@ __d(
     function S(e) {
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["contact"], function () {
-          var t = e.map(function (e) {
-            var t = e.data,
-              n = e.lid;
-            return babelHelpers.extends({ id: n.toString() }, t);
-          });
-          return r("WAWebLidAwareContactsDB").bulkCreateOrMerge(
-            t,
-            "ApiContact.updateLidMetadata",
-          );
-        });
+        .lock(
+          ["contact"],
+          function () {
+            var t = e.map(function (e) {
+              var t = e.data,
+                n = e.lid;
+              return babelHelpers.extends({ id: n.toString() }, t);
+            });
+            return r("WAWebLidAwareContactsDB").bulkCreateOrMerge(
+              t,
+              "ApiContact.updateLidMetadata",
+            );
+          },
+          "updateContactLidMetadata",
+        );
     }
     function R(e, t, n) {
       g.add(e, { lid: e, phoneNumber: t, phoneNumberCreatedAt: n });

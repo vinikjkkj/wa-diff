@@ -11,21 +11,22 @@ __d(
     "WAWebUsyncContact",
   ],
   function (t, n, r, o, a, i, l) {
-    var e;
-    async function s(e, t) {
-      var n = await c(e, t),
+    var e,
+      s = 500;
+    async function u(e, t) {
+      var n = await d(e, t),
         r = t.includeVerifiedPhoneJid === !0,
         o = {};
       return (
         n.forEach(function (t, n) {
-          var a = d(t, r);
+          var a = m(t, r);
           a != null && (o[e[n]] = a);
         }),
         o
       );
     }
-    async function u(e, t) {
-      var n = await c(e, t),
+    async function c(e, t) {
+      var n = await d(e, t),
         r = {};
       return (
         n.forEach(function (t, n) {
@@ -35,7 +36,7 @@ __d(
         r
       );
     }
-    async function c(t, n) {
+    async function d(t, n) {
       var r = n.errorCode,
         a = n.requestOrigin,
         i = o("WAWebContactSyncLogger").contactSyncLogger.createEventContext({
@@ -53,13 +54,13 @@ __d(
         }),
         l;
       try {
-        var s = await o("WAWebMexContactDiscoveryJob").mexContactDiscovery({
+        var u = await o("WAWebMexContactDiscoveryJob").mexContactDiscovery({
           contacts: t.map(function (e) {
             return { kind: "phone", rawPn: e };
           }),
           context: "BULK_IMPORT",
         });
-        l = s.outcomes;
+        l = u.outcomes;
       } catch (e) {
         if (
           (o("WAWebContactSyncLogger").contactSyncLogger.logFailure(
@@ -77,11 +78,11 @@ __d(
           });
         throw e;
       }
-      var u = l.filter(function (e) {
+      var c = l.filter(function (e) {
         return e.type === "failed";
       }).length;
       return (
-        u > 0 &&
+        c > 0 &&
           o("WALogger")
             .WARN(
               e ||
@@ -90,18 +91,25 @@ __d(
                   " of ",
                   " numbers unanswered",
                 ])),
-              u,
+              c,
               t.length,
             )
             .tags("contact-sync"),
-        o("WAWebContactSyncLogger").contactSyncLogger.logMexSuccess(
-          i,
-          t.length - u,
-        ),
+        c > 0 && c === t.length
+          ? o("WAWebContactSyncLogger").contactSyncLogger.logFailure(
+              i,
+              s,
+              void 0,
+              r,
+            )
+          : o("WAWebContactSyncLogger").contactSyncLogger.logMexSuccess(
+              i,
+              t.length - c,
+            ),
         l
       );
     }
-    function d(e, t) {
+    function m(e, t) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -111,7 +119,7 @@ __d(
         ) {
           var n = e.lid,
             r = e.normalizedPhone;
-          return m(o("WAJids").toLidUserJid(n.user), r, t);
+          return p(o("WAJids").toLidUserJid(n.user), r, t);
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -119,7 +127,7 @@ __d(
           "normalizedPhone" in e
         ) {
           var a = e.normalizedPhone;
-          return m(void 0, a, t);
+          return p(void 0, a, t);
         }
         if (
           (((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -141,7 +149,7 @@ __d(
         );
       })(e);
     }
-    function m(e, t, n) {
+    function p(e, t, n) {
       var r = n && t != null ? o("WAPhoneFindCC").extractDigits(t) : "";
       return r === ""
         ? { isWhatsAppUser: !0, lid: e }
@@ -151,7 +159,7 @@ __d(
             verifiedPhoneJid: o("WAJids").toPhoneUserJid(r),
           };
     }
-    ((l.verifyWhatsAppUsersViaMex = s), (l.resolveLidsFromPhonesViaMex = u));
+    ((l.verifyWhatsAppUsersViaMex = u), (l.resolveLidsFromPhonesViaMex = c));
   },
   98,
 );

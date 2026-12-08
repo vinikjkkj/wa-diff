@@ -1561,7 +1561,7 @@ __d(
                                                                                                             o(
                                                                                                               "WAWebABProps",
                                                                                                             ).getABPropConfigValue(
-                                                                                                              "smb_web_bb_home_for_you_enabled",
+                                                                                                              "for_you_suggestion_run_cron_job_enabled",
                                                                                                               {
                                                                                                                 suppressExposure:
                                                                                                                   !0,

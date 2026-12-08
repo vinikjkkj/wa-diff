@@ -7,34 +7,24 @@ __d(
       var r,
         a,
         i = (r = s(t, e)) != null ? r : s(n, e),
-        l =
-          (i == null ? void 0 : i.screenshotURL) != null ||
-          e.encryptedScreenshot != null,
-        u =
-          l ||
-          e.previewAvailable === !0 ||
-          (i == null ? void 0 : i.previewAvailable) === !0,
-        m = d(i, e),
-        f = m.state,
-        g = m.terminalReason,
-        h = c(i, f),
-        y = p(f, e, i);
+        l = p(i, e),
+        u = l.state,
+        d = l.terminalReason,
+        m = c(i, u),
+        _ = f(u, e, i);
       return {
         canRecoverFromTombstone: !1,
-        completionDetail: y == null ? _(f, e, i) : null,
-        hasPreview: l,
-        isPreviewAvailable: u,
-        isSettled: o("WAWebHatchBrowserTaskState").isSettledBrowserTaskState(f),
-        isTombstone: h,
-        liveScreenshotURL: i == null ? void 0 : i.screenshotURL,
+        completionDetail: _ == null ? g(u, e, i) : null,
+        isSettled: o("WAWebHatchBrowserTaskState").isSettledBrowserTaskState(u),
+        isTombstone: m,
         settledTask:
           i != null &&
-          o("WAWebHatchBrowserTaskState").isSettledBrowserTaskState(f)
+          o("WAWebHatchBrowserTaskState").isSettledBrowserTaskState(u)
             ? i
             : null,
-        state: f,
-        subtitle: y,
-        terminalReason: g,
+        state: u,
+        subtitle: _,
+        terminalReason: d,
         title:
           (a = o("WAWebHatchBrowserTaskState").nonBlank(
             i == null ? void 0 : i.title,
@@ -58,27 +48,41 @@ __d(
         !o("WAWebHatchBrowserTaskState").isSettledBrowserTaskState(t)
       );
     }
-    function d(e, t) {
-      if (e == null) return m(t.state, t.terminalReason);
+    var d = "user_stop";
+    function m(e) {
+      return babelHelpers.extends({}, e, {
+        displayState: "stopped",
+        displayStatus: null,
+        previewAvailable: !1,
+        screenshotURL: null,
+        status: "stopped",
+        terminalReason: d,
+      });
+    }
+    function p(e, t) {
+      if (e == null) return _(t.state, t.terminalReason);
       var n = o("WAWebHatchBrowserTaskTerminalState").normalizedTaskState(
           e.status,
         ),
         r = o("WAWebHatchBrowserTaskTerminalState").terminalStateOf(n);
-      if (r != null) return m(r, e.terminalReason);
+      if (r != null) return _(r, e.terminalReason);
       if (o("WAWebHatchBrowserTaskState").isSettledBrowserTaskState(t.state))
-        return m(t.state, t.terminalReason);
+        return _(t.state, t.terminalReason);
       var a = o("WAWebHatchBrowserTaskTerminalState").liveDisplayStateOf(e);
-      if (a != null) return m(a, e.terminalReason);
+      if (a != null) return _(a, e.terminalReason);
       var i = o("WAWebHatchBrowserTaskTerminalState").statusStateOf(
         n,
         e.terminalReason,
       );
-      return i != null ? m(i, e.terminalReason) : m(t.state, t.terminalReason);
+      return i != null ? _(i, e.terminalReason) : _(t.state, t.terminalReason);
     }
-    function m(e, t) {
-      return { state: e, terminalReason: e === "FAILED" ? t : null };
+    function _(e, t) {
+      return {
+        state: e,
+        terminalReason: e === "FAILED" || e === "STOPPED" ? t : null,
+      };
     }
-    function p(e, t, n) {
+    function f(e, t, n) {
       var r,
         a,
         i,
@@ -107,11 +111,11 @@ __d(
               ? l
               : t.siteDomain;
     }
-    function _(e, t, n) {
+    function g(e, t, n) {
       var r;
       return e !== "COMPLETED"
         ? null
-        : (r = f(n)
+        : (r = h(n)
               ? o("WAWebHatchBrowserTaskState").nonBlank(
                   n == null ? void 0 : n.activityTitle,
                 )
@@ -121,7 +125,7 @@ __d(
             ? o("WAWebHatchBrowserTaskState").nonBlank(t.activityTitle)
             : null;
     }
-    function f(e) {
+    function h(e) {
       var t;
       return (
         e != null &&
@@ -133,7 +137,10 @@ __d(
           "COMPLETED"
       );
     }
-    ((l.browserTaskCardDisplay = e), (l.acceptedBrowserTask = s));
+    ((l.browserTaskCardDisplay = e),
+      (l.acceptedBrowserTask = s),
+      (l.BROWSER_TASK_OWNER_STOP_REASON = d),
+      (l.withLocalBrowserTaskStop = m));
   },
   98,
 );

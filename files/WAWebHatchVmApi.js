@@ -149,6 +149,13 @@ __d(
             o("WAWebHatchVmTransport").JarvisPaths.ARTIFACTS_LIST,
           );
         }),
+        (r.browserTaskSnapshot = function (t, n) {
+          return this.request(
+            "GET",
+            o("WAWebHatchVmTransport").JarvisPaths.BROWSER_TASK_SNAPSHOT(t),
+            n,
+          );
+        }),
         (r.computerContext = function (t) {
           return this.request(
             "GET",

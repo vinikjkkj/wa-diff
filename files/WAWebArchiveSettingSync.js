@@ -172,6 +172,7 @@ __d(
                               .getChatTable()
                               .bulkCreateOrMerge(l));
                         },
+                        "applyArchiveSettingMutations",
                       ),
                     l.forEach(function (e) {
                       if (e.id != null) {

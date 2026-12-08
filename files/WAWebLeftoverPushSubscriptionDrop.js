@@ -5,6 +5,7 @@ __d(
     "WALogger",
     "WAPromiseDelays",
     "WAPromiseTimeout",
+    "WAWebBoolFunc",
     "WAWebBrokerGlobalAppState",
     "WAWebLeftoverPushSubscriptionRemovalMark",
     "WAWebNoop",
@@ -129,18 +130,12 @@ __d(
       ).getPendingLeftoverPushSubscriptionRemoval();
       if (t != null) {
         var n = t.then(
-          function () {
-            return !0;
-          },
-          function () {
-            return !0;
-          },
+          o("WAWebBoolFunc").returnTrue,
+          o("WAWebBoolFunc").returnTrue,
         );
         (await o("WAPromiseTimeout")
           .promiseTimeout(n, m)
-          .catch(function () {
-            return !1;
-          })) ||
+          .catch(o("WAWebBoolFunc").returnFalse)) ||
           (r("WAWebODS").incr(
             "web.push_subscription.leftover_drop_wait_timeout",
           ),

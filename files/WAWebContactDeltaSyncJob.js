@@ -2,6 +2,7 @@ __d(
   "WAWebContactDeltaSyncJob",
   [
     "WALogger",
+    "WAPromiseDelays",
     "WAWebBackendErrors",
     "WAWebContactDiscoveryJob",
     "WAWebContactSyncApi",
@@ -24,11 +25,12 @@ __d(
       s,
       u,
       c,
-      d = 500;
-    async function m(t, n) {
+      d = 500,
+      m = 5e3;
+    async function p(t, n) {
       if (!o("WAWebMexContactSyncGating").isMexContactsDeltaSyncEnabled())
         return null;
-      var a = _(t),
+      var a = f(t),
         i = n.clientErrorCode,
         l = n.context,
         s = n.requestOrigin,
@@ -46,19 +48,19 @@ __d(
             ),
           ],
         }),
-        m = a.phoneAdds,
-        f = a.removedContacts,
-        b = a.removes,
-        v = a.usernameAdds,
-        S;
+        p = a.phoneAdds,
+        g = a.removedContacts,
+        v = a.removes,
+        S = a.usernameAdds,
+        R;
       try {
-        S = await o("WAWebMexContactsDeltaSyncJob").mexContactsDeltaSync({
-          phoneAdds: m,
-          usernameAdds: v.map(function (e) {
+        R = await o("WAWebMexContactsDeltaSyncJob").mexContactsDeltaSync({
+          phoneAdds: p,
+          usernameAdds: S.map(function (e) {
             var t = e.lid;
             return t;
           }),
-          removes: b,
+          removes: v,
           context: l,
         });
       } catch (e) {
@@ -71,10 +73,10 @@ __d(
             void 0,
             i,
           ),
-          p(e)
+          _(e)
         );
       }
-      if (y(S))
+      if (C(R))
         throw (
           o("WAWebContactSyncLogger").contactSyncLogger.logFailure(
             c,
@@ -85,17 +87,17 @@ __d(
           new (o("WAWebBackendErrors").MexServerStatusCodeError)(
             d,
             "contacts delta sync failed",
-            { backoffMs: S.retryAfterMs, retryable: !0 },
+            { backoffMs: R.retryAfterMs, retryable: !0 },
           )
         );
-      var R = v.filter(function (e) {
+      var L = S.filter(function (e) {
           var t = e.lid;
-          return S.usernameOutcomes.get(t) === "on_whatsapp";
+          return R.usernameOutcomes.get(t) === "on_whatsapp";
         }),
-        L = r("uniqueBy")(
+        E = r("uniqueBy")(
           [].concat(
-            await h(S),
-            R.map(function (e) {
+            await y(R),
+            L.map(function (e) {
               var t = e.lid;
               return t;
             }),
@@ -104,11 +106,11 @@ __d(
             return e.toString();
           },
         );
-      o("WAWebContactSyncLogger").contactSyncLogger.logMexSuccess(c, L.length);
-      var E = [].concat(L, g(m, S.phoneOutcomes), f);
-      E.length > 0 &&
+      o("WAWebContactSyncLogger").contactSyncLogger.logMexSuccess(c, E.length);
+      var k = [].concat(E, h(p, R.phoneOutcomes), g);
+      k.length > 0 &&
         (await o("WAWebContactSyncApi")
-          .markContactsSyncCompleted(E)
+          .markContactsSyncCompleted(k)
           .catch(function (t) {
             throw (
               o("WALogger")
@@ -123,10 +125,13 @@ __d(
               t
             );
           }));
-      var k = C(L, R, s);
-      return (u === !0 && (await k), E);
+      var I = b(E, L, s);
+      return (
+        u === !0 && (await Promise.race([I, o("WAPromiseDelays").delayMs(m)])),
+        k
+      );
     }
-    function p(e) {
+    function _(e) {
       return e instanceof o("WAWebBackendErrors").MexServerStatusCodeError ||
         !(e instanceof o("WAWebBackendErrors").ServerStatusCodeError)
         ? e
@@ -136,7 +141,7 @@ __d(
             { backoffMs: null, retryable: null },
           );
     }
-    function _(e) {
+    function f(e) {
       var t = [],
         n = [],
         r = [],
@@ -165,7 +170,7 @@ __d(
             i.type === "delete"
           ) {
             var u = i;
-            (r.push(f(u.contact)), o.push(u.contact));
+            (r.push(g(u.contact)), o.push(u.contact));
             break e;
           }
           throw Error(
@@ -175,7 +180,7 @@ __d(
         }
       return { phoneAdds: t, usernameAdds: n, removes: r, removedContacts: o };
     }
-    function f(e) {
+    function g(e) {
       if (e.isLid())
         return {
           lid: o("WAWebLidMigrationUtils").toUserLid(e),
@@ -202,7 +207,7 @@ __d(
         r("err")("[contacts-delta-sync] contact to delete has no LID or phone")
       );
     }
-    function g(e, t) {
+    function h(e, t) {
       return r("compactMap")(e, function (e, n) {
         var a,
           i = (a = t[n]) == null ? void 0 : a.type;
@@ -231,7 +236,7 @@ __d(
         }
       });
     }
-    async function h(e) {
+    async function y(e) {
       var t = r("compactMap")(e.phoneOutcomes, function (e) {
         return e.type === "resolved" ? e : null;
       });
@@ -243,7 +248,7 @@ __d(
         })
       );
     }
-    function y(e) {
+    function C(e) {
       return (
         e.removeFailed ||
         e.phoneOutcomes.some(function (e) {
@@ -252,7 +257,7 @@ __d(
         Array.from(e.usernameOutcomes.values()).includes("failed")
       );
     }
-    async function C(e, t, n) {
+    async function b(e, t, n) {
       if (e.length !== 0)
         try {
           var a,
@@ -307,7 +312,7 @@ __d(
             .sendLogs("contacts-delta-sync-username-follow-up-failed");
         }
     }
-    l.syncContactDeltaViaMex = m;
+    l.syncContactDeltaViaMex = p;
   },
   98,
 );

@@ -167,9 +167,14 @@ __d(
     async function h(e) {
       var t = o("WATimeUtils").unixTimeMs(),
         n = r("WAWebCallLogSync").getCallLogMutation(t, e);
-      await o("WAWebSyncdCoreApi").lockForSync([], [n], function () {
-        return Promise.resolve();
-      });
+      await o("WAWebSyncdCoreApi").lockForSync(
+        [],
+        [n],
+        function () {
+          return Promise.resolve();
+        },
+        "syncCallLog",
+      );
     }
     async function y(e) {
       var t = r("nullthrows")(

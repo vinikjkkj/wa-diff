@@ -21,10 +21,9 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = r("requireDeferred")("WASignalPQXDH").__setRef("WASignalCipher"),
-      s = 40,
-      u = 8,
-      c = 2e3;
-    async function d(e, t) {
+      s = 8,
+      u = 2e3;
+    async function c(e, t) {
       var n,
         r =
           (n = e.sessionVersion) != null
@@ -36,13 +35,13 @@ __d(
           a.chainKey,
         ),
         l = i[0],
-        s = i[1],
-        c = await R(s),
+        u = i[1],
+        c = await S(u),
         d = c.cipherKey,
         m = c.macKey,
         p = await o("WACryptoDependencies")
           .getCrypto()
-          .subtle.encrypt({ name: "AES-CBC", iv: s.iv }, d, t),
+          .subtle.encrypt({ name: "AES-CBC", iv: u.iv }, d, t),
         _ = new (o("WABinary").Binary)();
       (_.writeByteArray(e.local.pubKey), _.writeByteArray(e.remote.pubKey));
       var f = _.size(),
@@ -50,9 +49,9 @@ __d(
           o("WACryptoLibraryConfig").getCryptoLibraryConfig()
             .isPq1on1MessageEnabled === !0;
       (g === !0
-        ? _.writeUint8(b(r, r))
+        ? _.writeUint8(C(r, r))
         : _.writeUint8(
-            b(
+            C(
               o("WASignalSessions").FORMAT_VERSION,
               o("WASignalSessions").FORMAT_VERSION,
             ),
@@ -61,17 +60,17 @@ __d(
           o("WASignalWhisperTextProtocol.pb").SignalMessageSpec,
           {
             ratchetKey: a.ratchetKey.serializedPubKey,
-            counter: s.index,
+            counter: u.index,
             previousCounter: e.prevSendChainHighestIndex,
             ciphertext: p,
           },
           _,
         ));
       var h = _.readByteArrayView(),
-        y = await S(m, h),
-        C = h.subarray(f),
-        v = o("WABinary")
-          .Binary.build(C, new Uint8Array(y, 0, u))
+        y = await v(m, h),
+        b = h.subarray(f),
+        R = o("WABinary")
+          .Binary.build(b, new Uint8Array(y, 0, s))
           .readByteArrayView(),
         L,
         E,
@@ -83,9 +82,9 @@ __d(
             o("WACryptoLibraryConfig").getCryptoLibraryConfig()
               .isPq1on1MessageEnabled === !0;
         (D === !0
-          ? T.writeUint8(b(r, r))
+          ? T.writeUint8(C(r, r))
           : T.writeUint8(
-              b(
+              C(
                 o("WASignalSessions").FORMAT_VERSION,
                 o("WASignalSessions").FORMAT_VERSION,
               ),
@@ -98,7 +97,7 @@ __d(
               signedPreKeyId: k.remoteSignedId,
               baseKey: k.localOneTimePubKey,
               identityKey: e.local.pubKey,
-              message: v,
+              message: R,
               kyberPreKeyId:
                 D && k.kyberPreKeyId != null ? k.kyberPreKeyId : void 0,
               kyberCiphertext:
@@ -108,15 +107,15 @@ __d(
           ),
           (L = "pkmsg"),
           (E = T.readByteArrayView()));
-      } else ((L = "msg"), (E = v));
-      var x = o("WASignalSessions").makeSendChain(a.ratchetKey, s.index + 1, l),
+      } else ((L = "msg"), (E = R));
+      var x = o("WASignalSessions").makeSendChain(a.ratchetKey, u.index + 1, l),
         $ = o("WASignalSessions").updateChains(e, e.recvChains, x);
       return [$, { type: L, ciphertext: E }];
     }
-    async function m(e, t) {
+    async function d(e, t) {
       if (e == null)
         return o("WAResultOrError").makeError("errSignalNoSession");
-      var n = await h(e, t);
+      var n = await g(e, t);
       if (n.success) {
         var r = n.value,
           a = r[0],
@@ -135,7 +134,7 @@ __d(
           var c = o("WASignalSessions").maybeClearPendingPreKey(
               o("WASignalSessions").parseSession(l[u]),
             ),
-            d = await h(c, t);
+            d = await g(c, t);
           if (d.success) {
             var m = d.value,
               p = m[0],
@@ -147,7 +146,7 @@ __d(
                   l.slice(u + 1),
                 ),
               ),
-              g =
+              h =
                 !e ||
                 !o("WACryptoUtils").serializedPubKeysEqual(
                   f.remote.pubKey,
@@ -157,7 +156,7 @@ __d(
                   : null;
             s = o("WAResultOrError").makeResult({
               newSessionInfo: {
-                newIdentity: g,
+                newIdentity: h,
                 baseSession: c,
                 usedPreKey: null,
               },
@@ -169,42 +168,42 @@ __d(
         return s;
       }
     }
-    function p(e, t) {
+    function m(e, t) {
       if (e == null) return o("WAResultOrError").makeResult(null);
       var n = e;
-      if (L(n, t)) return o("WAResultOrError").makeResult(n);
+      if (R(n, t)) return o("WAResultOrError").makeResult(n);
       for (var r = n.prevSessions, a = 0; a < r.length; a++) {
         var i = o("WASignalSessions").parseSession(r[a]);
-        if (L(i, t))
+        if (R(i, t))
           return o("WAResultOrError").makeError("errSignalInvalidMsg");
       }
       return o("WAResultOrError").makeResult(null);
     }
-    async function _(t, n, r, a) {
+    async function p(t, n, r, a) {
       var i,
         l,
-        u = a.localSignedPreKey;
-      if (u == null)
+        s = a.localSignedPreKey;
+      if (s == null)
         return o("WAResultOrError").makeError("errSignalInvalidSignedPreKey");
-      var c = o("WASignalSignatures").deserializeSignedPreKey(u);
-      if (c == null)
+      var u = o("WASignalSignatures").deserializeSignedPreKey(s);
+      if (u == null)
         return o("WAResultOrError").makeError(
           "errSignalSignedPreKeyDeserialization",
         );
-      if (c.id !== r.localSignedPreKeyId)
+      if (u.id !== r.localSignedPreKeyId)
         return o("WAResultOrError").makeError(
           "errSignalSignedPreKeyIdMismatch",
         );
-      var d = null;
+      var c = null;
       if (r.localOneTimeKeyId != null) {
-        var m = a.localOneTimeKey;
-        if (m == null)
+        var d = a.localOneTimeKey;
+        if (d == null)
           return o("WAResultOrError").makeError("errSignalInvalidOneTimeKey");
-        if (((d = o("WASignalKeys").deserializePreKey(m)), d == null))
+        if (((c = o("WASignalKeys").deserializePreKey(d)), c == null))
           return o("WAResultOrError").makeError(
             "errSignalOneTimeKeyDeserialization",
           );
-        if (d.id !== r.localOneTimeKeyId)
+        if (c.id !== r.localOneTimeKeyId)
           return o("WAResultOrError").makeError("errSignalOneTimeKeyMismatch");
       }
       if (
@@ -213,70 +212,63 @@ __d(
         )
       )
         return o("WAResultOrError").makeError("errSignalBaseKeyIsNotCanonical");
-      var p = (i = (l = d) == null ? void 0 : l.keyPair) != null ? i : null,
-        _ = {
-          signed: c.keyPair,
-          oneTime: p,
-          ratchet: o("WASignalKeys").toSerializedKeyPair(c.keyPair),
+      var m = (i = (l = c) == null ? void 0 : l.keyPair) != null ? i : null,
+        p = {
+          signed: u.keyPair,
+          oneTime: m,
+          ratchet: o("WASignalKeys").toSerializedKeyPair(u.keyPair),
         },
-        f;
+        _;
       if (
         r.kyberCiphertext != null &&
         r.kyberPreKeyId != null &&
         a.localKyberPreKey != null
       ) {
-        var g = a.localKyberPreKey.secretKey,
-          y = r.kyberCiphertext;
+        var f = a.localKyberPreKey.secretKey,
+          h = r.kyberCiphertext;
         try {
-          var C = await e.load(),
-            b = C.initiateSessionIncomingPQ;
-          f = await b(t, r.remote, r.sessionBaseKey, _, g, y);
+          var y = await e.load(),
+            C = y.initiateSessionIncomingPQ;
+          _ = await C(t, r.remote, r.sessionBaseKey, p, f, h);
         } catch (e) {
           return o("WAResultOrError").makeError(
             "errSignalPQXDHDecapsulationFailed",
           );
         }
       } else
-        f = await o("WASignalWhitepaper").initiateSessionIncoming(
+        _ = await o("WASignalWhitepaper").initiateSessionIncoming(
           t,
           r.remote,
           r.sessionBaseKey,
-          _,
+          p,
         );
-      var v = f.remote.pubKey,
-        S =
-          !n || !o("WACryptoUtils").serializedPubKeysEqual(v, n.remote.pubKey)
-            ? v
+      var b = _.remote.pubKey,
+        v =
+          !n || !o("WACryptoUtils").serializedPubKeysEqual(b, n.remote.pubKey)
+            ? b
             : null;
-      n &&
-        !S &&
-        (f = o("WASignalSessions").setPrevSessions(
-          f,
-          [o("WASignalSessions").detachSession(n)].concat(
-            n.prevSessions.slice(0, s - 1),
-          ),
-        ));
-      var R = await h(f, r);
-      if (!R.success) return R;
-      var L = R.value,
-        E = L[0],
-        k = L[1];
+      n && !v && (_ = o("WASignalSessions").archiveReplacedSession(_, n));
+      var S = await g(_, r);
+      if (!S.success) return S;
+      var R = S.value,
+        L = R[0],
+        E = R[1];
       return o("WAResultOrError").makeResult({
-        newIdentity: S,
-        baseSession: f,
-        updatedSession: E,
-        plaintext: k,
+        newIdentity: v,
+        baseSession: _,
+        updatedSession: L,
+        plaintext: E,
       });
     }
-    function f(e) {
+    function _(e) {
       var t,
         n,
         r = null;
       try {
-        var a = C(
+        var a = y(
           e,
           o("WASignalSessions").FORMAT_VERSION,
-          u,
+          s,
           o("WASignalSessions").PQXDH_FORMAT_VERSION,
         );
         if (!a.success) return a;
@@ -299,16 +291,16 @@ __d(
           "errSignalDeserializeRatchetKeyBadFormat",
         );
       }
-      var s = {
+      var u = {
         ratchetPubKey: t,
         counter: r,
         ciphertext: new Uint8Array(n),
         versionContentMac: e,
       };
-      return o("WAResultOrError").makeResult(s);
+      return o("WAResultOrError").makeResult(u);
     }
-    function g(e) {
-      var t = C(
+    function f(e) {
+      var t = y(
         e,
         o("WASignalSessions").FORMAT_VERSION,
         0,
@@ -324,7 +316,7 @@ __d(
           d = c.baseKey,
           m = c.identityKey,
           p = c.message,
-          _ = c.preKeyId,
+          f = c.preKeyId,
           g = c.registrationId,
           h = c.signedPreKeyId;
         if (g == null || h == null || d == null || m == null || p == null)
@@ -336,7 +328,7 @@ __d(
             regId: o("WASignalOther").castRegistrationId(g),
             pubKey: o("WASignalKeys").castToSerializedPubKey(new Uint8Array(m)),
           }),
-          (a = _ != null ? o("WASignalKeys").castToPreKeyId(_) : null),
+          (a = f != null ? o("WASignalKeys").castToPreKeyId(f) : null),
           (r = o("WASignalKeys").castToSignedPreKeyId(h)),
           (l = new Uint8Array(p)),
           (s = c.kyberPreKeyId != null ? c.kyberPreKeyId : null),
@@ -349,10 +341,10 @@ __d(
           "errSignalDeserializePkKeyBadFormat",
         );
       }
-      var y = f(l);
-      return y.success
+      var C = _(l);
+      return C.success
         ? o("WAResultOrError").makeResult(
-            babelHelpers.extends({}, y.value, {
+            babelHelpers.extends({}, C.value, {
               remote: n,
               sessionBaseKey: i,
               localSignedPreKeyId: r,
@@ -361,14 +353,14 @@ __d(
               kyberCiphertext: u,
             }),
           )
-        : y;
+        : C;
     }
-    async function h(e, t) {
+    async function g(e, t) {
       var n = t.ciphertext,
         a = t.counter,
         i = t.ratchetPubKey,
         l = t.versionContentMac,
-        s = e.recvChains,
+        u = e.recvChains,
         c = e.recvChains.findIndex(function (e) {
           return o("WACryptoUtils").serializedPubKeysEqual(e.ratchetPubKey, i);
         }),
@@ -381,40 +373,40 @@ __d(
             i,
           ),
           _ = o("WASignalSessions").makeFreshRecvChain(i, p.chainKey),
-          f = await y(_, a);
+          f = await h(_, a);
         if (!f.success) return f;
         var g = f.value,
-          h = r("gkx")("28506")
+          y = r("gkx")("28506")
             ? await o("WASignalKeys").makeSerializedKeyPairAsync()
             : o("WASignalKeys").makeSerializedKeyPair(),
-          C = await o("WASignalWhitepaper").calculateRatchet(p.rootKey, h, i),
-          b = s.slice(-4);
+          C = await o("WASignalWhitepaper").calculateRatchet(p.rootKey, y, i),
+          b = u.slice(-4);
         (b.push(g.updatedChain),
           (m = g.msgKey),
           (d = o("WASignalSessions").ratchetSession(
             e,
             b,
-            o("WASignalSessions").makeFreshSendChain(h, C.chainKey),
+            o("WASignalSessions").makeFreshSendChain(y, C.chainKey),
             C.rootKey,
           )));
       } else {
-        var v = await y(s[c], a);
-        if (!v.success) return v;
-        var L = v.value,
-          E = s.slice();
+        var R = await h(u[c], a);
+        if (!R.success) return R;
+        var L = R.value,
+          E = u.slice();
         ((E[c] = L.updatedChain),
           (m = L.msgKey),
           (d = o("WASignalSessions").updateChains(e, E, e.sendChain)));
       }
-      var k = await R(m),
+      var k = await S(m),
         I = k.cipherKey,
         T = k.macKey,
         D = o("WABinary")
-          .Binary.build(e.remote.pubKey, e.local.pubKey, l.subarray(0, -u))
+          .Binary.build(e.remote.pubKey, e.local.pubKey, l.subarray(0, -s))
           .readByteArrayView(),
-        x = await S(T, D),
-        $ = l.subarray(-u),
-        P = !o("WACryptoUtils").uint8ArraysEqual(new Uint8Array(x, 0, u), $);
+        x = await v(T, D),
+        $ = l.subarray(-s),
+        P = !o("WACryptoUtils").uint8ArraysEqual(new Uint8Array(x, 0, s), $);
       if (P)
         return c === -1
           ? o("WAResultOrError").makeError(
@@ -431,7 +423,7 @@ __d(
         ? o("WAResultOrError").makeError("errUnknownInvalidCipherKey")
         : o("WAResultOrError").makeResult([d, N]);
     }
-    async function y(e, t) {
+    async function h(e, t) {
       var n = t - e.nextMsgIndex,
         r = o("WACryptoLibraryConfig").getCryptoLibraryConfig()
           .signalFutureMessagesMax;
@@ -452,22 +444,22 @@ __d(
                 e.ratchetPubKey,
                 e.nextMsgIndex,
                 e.chainKey,
-                v(a, i),
+                b(a, i),
               ),
             });
       }
       var l = e.nextMsgIndex,
         s = await o("WASignalWhitepaper").deriveMsgKey(l, e.chainKey),
-        u = s[0],
+        c = s[0],
         d = s[1],
         m = null;
       if (n > 0) {
-        var p = n + a.length - c;
+        var p = n + a.length - u;
         p > 0 ? ((m = a.slice(p)), (p -= a.length)) : (m = a.slice());
         for (var _ = l + 1; _ <= t; _++) {
           p > 0 ? p-- : m.push(d);
-          var f = await o("WASignalWhitepaper").deriveMsgKey(_, u);
-          ((u = f[0]), (d = f[1]));
+          var f = await o("WASignalWhitepaper").deriveMsgKey(_, c);
+          ((c = f[0]), (d = f[1]));
         }
       }
       return o("WAResultOrError").makeResult({
@@ -475,12 +467,12 @@ __d(
         updatedChain: o("WASignalSessions").makeRecvChain(
           e.ratchetPubKey,
           t + 1,
-          u,
+          c,
           m || a,
         ),
       });
     }
-    function C(e, t, n, r) {
+    function y(e, t, n, r) {
       if (e.length < 1)
         return o("WAResultOrError").makeError(
           "errSignalEmptyVersionContentSuffix",
@@ -498,19 +490,19 @@ __d(
           )
         : o("WAResultOrError").makeResult(e.subarray(1, l));
     }
-    function b(e, t) {
+    function C(e, t) {
       return ((e << 4) | t) & 255;
     }
-    function v(e, t) {
+    function b(e, t) {
       for (var n = [], r = 0; r < e.length; r++) r !== t && n.push(e[r]);
       return n;
     }
-    function S(e, t) {
+    function v(e, t) {
       return o("WACryptoDependencies")
         .getCrypto()
         .subtle.sign(o("WASignalOther").HMAC_SHA256, e, t);
     }
-    function R(e) {
+    function S(e) {
       return Promise.all([
         o("WASignalOther").makeCryptoKey(e.cipherKey, "aes-cbc"),
         o("WASignalOther").makeCryptoKey(e.macKey, "hmac-sha256"),
@@ -520,20 +512,20 @@ __d(
         return { cipherKey: t, macKey: n };
       });
     }
-    function L(e, t) {
+    function R(e, t) {
       var n = e.aliceBaseKey;
       return n ? o("WACryptoUtils").serializedPubKeysEqual(n, t) : !1;
     }
-    ((l.MAX_UNUSED_KEYS = c),
-      (l.encryptMsg = d),
-      (l.decryptMsg = m),
-      (l.findMatchingSession = p),
-      (l.decryptPkMsgWithNewSession = _),
-      (l.deserializeMsg = f),
-      (l.deserializePkMsg = g),
-      (l.decryptMsgFromSession = h),
-      (l.readContent = C),
-      (l.versionByte = b));
+    ((l.MAX_UNUSED_KEYS = u),
+      (l.encryptMsg = c),
+      (l.decryptMsg = d),
+      (l.findMatchingSession = m),
+      (l.decryptPkMsgWithNewSession = p),
+      (l.deserializeMsg = _),
+      (l.deserializePkMsg = f),
+      (l.decryptMsgFromSession = g),
+      (l.readContent = y),
+      (l.versionByte = C));
   },
   98,
 );

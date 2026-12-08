@@ -34,51 +34,56 @@ __d(
       if (t.enabled === !1) {
         var n = await o("WAWebModelStorageUtils")
           .getStorage()
-          .lock(["chat"], async function (n) {
-            var r,
-              a,
-              i,
-              l = n[0],
-              s = await l.get(e.toString(), !1),
-              u =
-                (s == null ? void 0 : s.endOfHistoryTransferType) ===
-                o("WAWebChatConstants")
-                  .ConversationEndOfHistoryTransferModelPropType.PAUSED_BY_ACP2;
-            if (
-              (u || t.groupOffObservedAtMs != null) &&
-              Number((r = t.settingTimestamp) != null ? r : 0) <
-                Number(
-                  (a =
-                    s == null || (i = s.acp2Setting) == null
-                      ? void 0
-                      : i.settingTimestamp) != null
-                    ? a
-                    : 0,
-                )
-            )
-              return null;
-            if (!u) {
-              await o("WAWebDBUpdateChatTable").updateChatTable(e, {
-                acp2Setting: t,
-              });
-              var c = s == null ? void 0 : s.acp2Setting;
-              return t.groupOffObservedAtMs != null &&
-                (c == null ? void 0 : c.enabled) === !1 &&
-                c.settingTimestamp === t.settingTimestamp
-                ? null
-                : !1;
-            }
-            return (
-              await o("WAWebDBUpdateChatTable").updateChatTable(e, {
-                acp2Setting: t,
-                endOfHistoryTransferType:
+          .lock(
+            ["chat"],
+            async function (n) {
+              var r,
+                a,
+                i,
+                l = n[0],
+                s = await l.get(e.toString(), !1),
+                u =
+                  (s == null ? void 0 : s.endOfHistoryTransferType) ===
                   o("WAWebChatConstants")
                     .ConversationEndOfHistoryTransferModelPropType
-                    .NOT_INCLUDED_IN_HIST_SYNC,
-              }),
-              !0
-            );
-          });
+                    .PAUSED_BY_ACP2;
+              if (
+                (u || t.groupOffObservedAtMs != null) &&
+                Number((r = t.settingTimestamp) != null ? r : 0) <
+                  Number(
+                    (a =
+                      s == null || (i = s.acp2Setting) == null
+                        ? void 0
+                        : i.settingTimestamp) != null
+                      ? a
+                      : 0,
+                  )
+              )
+                return null;
+              if (!u) {
+                await o("WAWebDBUpdateChatTable").updateChatTable(e, {
+                  acp2Setting: t,
+                });
+                var c = s == null ? void 0 : s.acp2Setting;
+                return t.groupOffObservedAtMs != null &&
+                  (c == null ? void 0 : c.enabled) === !1 &&
+                  c.settingTimestamp === t.settingTimestamp
+                  ? null
+                  : !1;
+              }
+              return (
+                await o("WAWebDBUpdateChatTable").updateChatTable(e, {
+                  acp2Setting: t,
+                  endOfHistoryTransferType:
+                    o("WAWebChatConstants")
+                      .ConversationEndOfHistoryTransferModelPropType
+                      .NOT_INCLUDED_IN_HIST_SYNC,
+                }),
+                !0
+              );
+            },
+            "updateChatAcp2Setting",
+          );
         if (n == null) return;
         if (n) {
           await o("WAWebBackendApi").frontendSendAndReceive(

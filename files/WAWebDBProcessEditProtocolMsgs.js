@@ -344,93 +344,97 @@ __d(
           n = [];
         (await o("WAWebModelStorageUtils")
           .getStorage()
-          .lock(["message", "chat", "thread-metadata"], async function (r) {
-            var a = r[0],
-              i = r[1],
-              l = r[2];
-            await o("WAWebBotEditSignatureMetadata").keepStoredBotSignatures({
-              messageEdits: e,
-              readStoredMsgs: function (t) {
-                return a.bulkGet(t);
-              },
-            });
-            var s = [],
-              u = new Set(),
-              c = new Map();
-            e.forEach(function (e) {
-              var r,
-                a,
-                i = e.editedMsgData,
-                l = e.isLatest,
-                d = e.parentMsg,
-                m = e.protocolMsg;
-              if (l) {
-                if (
-                  (s.push(babelHelpers.extends({}, d, i)),
-                  !o("WAWebMsgGetters").getIsSentByMe(m))
-                ) {
-                  var p = d.id.remote.toString();
-                  u.add(p);
-                  var _ = o("WAWebDBMessageUtils").getThreadIdsFromMessage(d);
-                  for (var f of _) c.set(f.toString(), f);
+          .lock(
+            ["message", "chat", "thread-metadata"],
+            async function (r) {
+              var a = r[0],
+                i = r[1],
+                l = r[2];
+              await o("WAWebBotEditSignatureMetadata").keepStoredBotSignatures({
+                messageEdits: e,
+                readStoredMsgs: function (t) {
+                  return a.bulkGet(t);
+                },
+              });
+              var s = [],
+                u = new Set(),
+                c = new Map();
+              e.forEach(function (e) {
+                var r,
+                  a,
+                  i = e.editedMsgData,
+                  l = e.isLatest,
+                  d = e.parentMsg,
+                  m = e.protocolMsg;
+                if (l) {
+                  if (
+                    (s.push(babelHelpers.extends({}, d, i)),
+                    !o("WAWebMsgGetters").getIsSentByMe(m))
+                  ) {
+                    var p = d.id.remote.toString();
+                    u.add(p);
+                    var _ = o("WAWebDBMessageUtils").getThreadIdsFromMessage(d);
+                    for (var f of _) c.set(f.toString(), f);
+                  }
+                  (t.push(d.id.toString()),
+                    n.push([
+                      d.id,
+                      (r =
+                        (a = i.latestEditMsgKey) == null
+                          ? void 0
+                          : a.id.toString()) != null
+                        ? r
+                        : "",
+                    ]));
                 }
-                (t.push(d.id.toString()),
-                  n.push([
-                    d.id,
-                    (r =
-                      (a = i.latestEditMsgKey) == null
-                        ? void 0
-                        : a.id.toString()) != null
-                      ? r
-                      : "",
-                  ]));
-              }
-            });
-            var d = [];
-            if (s.length) {
-              var m = await a.bulkGet(
-                s.map(function (e) {
-                  return e.id.toString();
-                }),
-                !1,
-              );
-              d.push(
-                a.bulkCreateOrMerge(
-                  s.map(function (e, t) {
-                    return W(B(e), m[t]);
+              });
+              var d = [];
+              if (s.length) {
+                var m = await a.bulkGet(
+                  s.map(function (e) {
+                    return e.id.toString();
                   }),
-                ),
-              );
-            }
-            if (u.size || c.size) {
-              var p = o("WATimeUtils").unixTimeMs();
-              if (u.size) {
-                var f = Array.from(u, function (e) {
-                  return { id: e, unreadEditTimestampMs: p };
-                });
-                (o("WALogger")
-                  .LOG(
-                    _ ||
-                      (_ = babelHelpers.taggedTemplateLiteralLoose([
-                        "storeMessageEdits: bulkCreateOrMerge",
-                      ])),
-                  )
-                  .tags("missing-lid"),
-                  d.push(i.bulkCreateOrMerge(f)));
-              }
-              if (c.size) {
-                var g = Array.from(c.values(), function (e) {
-                  return { threadId: e, unreadEditTimestampMs: p };
-                });
+                  !1,
+                );
                 d.push(
-                  o(
-                    "WAWebThreadMetadataBulkJob",
-                  ).bulkUpdateThreadUnreadEditTimestampWithTable(l, g),
+                  a.bulkCreateOrMerge(
+                    s.map(function (e, t) {
+                      return W(B(e), m[t]);
+                    }),
+                  ),
                 );
               }
-            }
-            await Promise.all(d);
-          }),
+              if (u.size || c.size) {
+                var p = o("WATimeUtils").unixTimeMs();
+                if (u.size) {
+                  var f = Array.from(u, function (e) {
+                    return { id: e, unreadEditTimestampMs: p };
+                  });
+                  (o("WALogger")
+                    .LOG(
+                      _ ||
+                        (_ = babelHelpers.taggedTemplateLiteralLoose([
+                          "storeMessageEdits: bulkCreateOrMerge",
+                        ])),
+                    )
+                    .tags("missing-lid"),
+                    d.push(i.bulkCreateOrMerge(f)));
+                }
+                if (c.size) {
+                  var g = Array.from(c.values(), function (e) {
+                    return { threadId: e, unreadEditTimestampMs: p };
+                  });
+                  d.push(
+                    o(
+                      "WAWebThreadMetadataBulkJob",
+                    ).bulkUpdateThreadUnreadEditTimestampWithTable(l, g),
+                  );
+                }
+              }
+              await Promise.all(d);
+            },
+            "storeMessageEdits",
+          ),
           o(
             "WAWebDBReportingTokenUtils",
           ).handleReportingInfosUpdateOnMessageEdit(n));

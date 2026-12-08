@@ -121,58 +121,75 @@ __d(
       var u = r.toString();
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["participant"], async function (e) {
-          var r = e[0],
-            a = await r.get(u);
-          if (!a)
-            return r.create(
-              o("WAWebDBGroupParticipantHelpers").createParticipantInfo(u, {
-                participants: i,
-                admins: t,
-                superAdmins: l,
-                deviceIds: n,
-              }),
-            );
-          await r.createOrReplace(
-            s
-              ? o("WAWebDBGroupParticipantHelpers").replaceParticipantInfoCAG(
-                  a,
-                  { participants: i, admins: t, superAdmins: l, deviceIds: n },
-                )
-              : o("WAWebDBGroupParticipantHelpers").replaceParticipantInfo(a, {
+        .lock(
+          ["participant"],
+          async function (e) {
+            var r = e[0],
+              a = await r.get(u);
+            if (!a)
+              return r.create(
+                o("WAWebDBGroupParticipantHelpers").createParticipantInfo(u, {
                   participants: i,
                   admins: t,
                   superAdmins: l,
                   deviceIds: n,
                 }),
-          );
-        });
+              );
+            await r.createOrReplace(
+              s
+                ? o("WAWebDBGroupParticipantHelpers").replaceParticipantInfoCAG(
+                    a,
+                    {
+                      participants: i,
+                      admins: t,
+                      superAdmins: l,
+                      deviceIds: n,
+                    },
+                  )
+                : o("WAWebDBGroupParticipantHelpers").replaceParticipantInfo(
+                    a,
+                    {
+                      participants: i,
+                      admins: t,
+                      superAdmins: l,
+                      deviceIds: n,
+                    },
+                  ),
+            );
+          },
+          "replaceGroupParticipants",
+        );
     }
     function C(e) {
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["participant"], async function (t) {
-          var n = t[0],
-            r = await n.bulkGet(
-              e.map(function (e) {
-                return e.groupId;
-              }),
-            ),
-            a = e.map(function (e, t) {
-              var n = e.groupId,
-                a = e.pastParticipants,
-                i = r[t];
-              return i
-                ? o("WAWebDBGroupParticipantHelpers").addPastParticipantInfo(
-                    i,
-                    a,
-                  )
-                : o("WAWebDBGroupParticipantHelpers").createParticipantInfo(n, {
-                    pastParticipants: a,
-                  });
-            });
-          return n.bulkCreateOrReplace(a);
-        });
+        .lock(
+          ["participant"],
+          async function (t) {
+            var n = t[0],
+              r = await n.bulkGet(
+                e.map(function (e) {
+                  return e.groupId;
+                }),
+              ),
+              a = e.map(function (e, t) {
+                var n = e.groupId,
+                  a = e.pastParticipants,
+                  i = r[t];
+                return i
+                  ? o("WAWebDBGroupParticipantHelpers").addPastParticipantInfo(
+                      i,
+                      a,
+                    )
+                  : o("WAWebDBGroupParticipantHelpers").createParticipantInfo(
+                      n,
+                      { pastParticipants: a },
+                    );
+              });
+            return n.bulkCreateOrReplace(a);
+          },
+          "addPastParticipants",
+        );
     }
     var b = (function () {
         return o("WABatcher").batch({ delayMs: f }, async function (t) {
@@ -186,143 +203,147 @@ __d(
           return (
             await o("WAWebModelStorageUtils")
               .getStorage()
-              .lock(["participant"], async function (r) {
-                var a = r[0],
-                  i = new Map(
-                    (await a.bulkGet(n)).filter(Boolean).map(function (e) {
-                      return [e.groupId, e];
+              .lock(
+                ["participant"],
+                async function (r) {
+                  var a = r[0],
+                    i = new Map(
+                      (await a.bulkGet(n)).filter(Boolean).map(function (e) {
+                        return [e.groupId, e];
+                      }),
+                    ),
+                    l = [],
+                    u = [];
+                  return (
+                    t.forEach(function (e) {
+                      var t = e.data,
+                        n = e.groupMetadata,
+                        r = e.id,
+                        a = !!(n != null && n.defaultSubgroup),
+                        s = i.get(r);
+                      if (!s) {
+                        l.length < 3 && l.push(r);
+                        return;
+                      }
+                      var c = t.participants,
+                        d = null;
+                      switch (t.action) {
+                        case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
+                          .ADD:
+                          d = a
+                            ? o(
+                                "WAWebDBGroupParticipantHelpers",
+                              ).addParticipantInfoCAG({
+                                deviceIds: t.deviceIds,
+                                oldDBRecord: s,
+                                participantsAdded: c,
+                              })
+                            : o(
+                                "WAWebDBGroupParticipantHelpers",
+                              ).addParticipantInfo({
+                                deviceIds: t.deviceIds,
+                                oldDBRecord: s,
+                                participantsAdded: c,
+                              });
+                          break;
+                        case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
+                          .REMOVE:
+                          d = a
+                            ? o(
+                                "WAWebDBGroupParticipantHelpers",
+                              ).removeParticipantInfoCAG(
+                                s,
+                                c,
+                                t.timestamp,
+                                t.author,
+                                t.reason,
+                              )
+                            : o(
+                                "WAWebDBGroupParticipantHelpers",
+                              ).removeParticipantInfo(
+                                s,
+                                c,
+                                t.timestamp,
+                                t.author,
+                                t.reason,
+                              );
+                          break;
+                        case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
+                          .DEMOTE:
+                          d = a
+                            ? o(
+                                "WAWebDBGroupParticipantHelpers",
+                              ).changeParticipantAdminInfoCAG(
+                                s,
+                                c,
+                                t.deviceIds,
+                                o("WAWebDBParticipantTypes")
+                                  .PARTICIPANT_OPERATION.DEMOTE,
+                              )
+                            : o(
+                                "WAWebDBGroupParticipantHelpers",
+                              ).changeParticipantAdminInfo(
+                                s,
+                                c,
+                                t.deviceIds,
+                                o("WAWebDBParticipantTypes")
+                                  .PARTICIPANT_OPERATION.DEMOTE,
+                              );
+                          break;
+                        case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
+                          .PROMOTE:
+                          d = a
+                            ? o(
+                                "WAWebDBGroupParticipantHelpers",
+                              ).changeParticipantAdminInfoCAG(
+                                s,
+                                c,
+                                t.deviceIds,
+                                o("WAWebDBParticipantTypes")
+                                  .PARTICIPANT_OPERATION.PROMOTE,
+                              )
+                            : o(
+                                "WAWebDBGroupParticipantHelpers",
+                              ).changeParticipantAdminInfo(
+                                s,
+                                c,
+                                t.deviceIds,
+                                o("WAWebDBParticipantTypes")
+                                  .PARTICIPANT_OPERATION.PROMOTE,
+                              );
+                          break;
+                        default:
+                          u.length < 3 && u.push(t.action);
+                      }
+                      d != null && i.set(d.groupId, d);
                     }),
-                  ),
-                  l = [],
-                  u = [];
-                return (
-                  t.forEach(function (e) {
-                    var t = e.data,
-                      n = e.groupMetadata,
-                      r = e.id,
-                      a = !!(n != null && n.defaultSubgroup),
-                      s = i.get(r);
-                    if (!s) {
-                      l.length < 3 && l.push(r);
-                      return;
-                    }
-                    var c = t.participants,
-                      d = null;
-                    switch (t.action) {
-                      case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-                        .ADD:
-                        d = a
-                          ? o(
-                              "WAWebDBGroupParticipantHelpers",
-                            ).addParticipantInfoCAG({
-                              deviceIds: t.deviceIds,
-                              oldDBRecord: s,
-                              participantsAdded: c,
-                            })
-                          : o(
-                              "WAWebDBGroupParticipantHelpers",
-                            ).addParticipantInfo({
-                              deviceIds: t.deviceIds,
-                              oldDBRecord: s,
-                              participantsAdded: c,
-                            });
-                        break;
-                      case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-                        .REMOVE:
-                        d = a
-                          ? o(
-                              "WAWebDBGroupParticipantHelpers",
-                            ).removeParticipantInfoCAG(
-                              s,
-                              c,
-                              t.timestamp,
-                              t.author,
-                              t.reason,
-                            )
-                          : o(
-                              "WAWebDBGroupParticipantHelpers",
-                            ).removeParticipantInfo(
-                              s,
-                              c,
-                              t.timestamp,
-                              t.author,
-                              t.reason,
-                            );
-                        break;
-                      case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-                        .DEMOTE:
-                        d = a
-                          ? o(
-                              "WAWebDBGroupParticipantHelpers",
-                            ).changeParticipantAdminInfoCAG(
-                              s,
-                              c,
-                              t.deviceIds,
-                              o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-                                .DEMOTE,
-                            )
-                          : o(
-                              "WAWebDBGroupParticipantHelpers",
-                            ).changeParticipantAdminInfo(
-                              s,
-                              c,
-                              t.deviceIds,
-                              o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-                                .DEMOTE,
-                            );
-                        break;
-                      case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-                        .PROMOTE:
-                        d = a
-                          ? o(
-                              "WAWebDBGroupParticipantHelpers",
-                            ).changeParticipantAdminInfoCAG(
-                              s,
-                              c,
-                              t.deviceIds,
-                              o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-                                .PROMOTE,
-                            )
-                          : o(
-                              "WAWebDBGroupParticipantHelpers",
-                            ).changeParticipantAdminInfo(
-                              s,
-                              c,
-                              t.deviceIds,
-                              o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-                                .PROMOTE,
-                            );
-                        break;
-                      default:
-                        u.length < 3 && u.push(t.action);
-                    }
-                    d != null && i.set(d.groupId, d);
-                  }),
-                  l.length > 0 &&
-                    o("WALogger").LOG(
-                      e ||
-                        (e = babelHelpers.taggedTemplateLiteralLoose([
-                          "updateParticipantsBatched: no local record found for ",
-                          " groups => ",
-                          "",
-                        ])),
-                      l.length,
-                      l,
-                    ),
-                  u.length > 0 &&
-                    o("WALogger").LOG(
-                      s ||
-                        (s = babelHelpers.taggedTemplateLiteralLoose([
-                          "updateParticipants: failed with ",
-                          " unknown actions => ",
-                          "",
-                        ])),
-                      u.length,
-                      u,
-                    ),
-                  a.bulkCreateOrReplace(Array.from(i.values()))
-                );
-              }),
+                    l.length > 0 &&
+                      o("WALogger").LOG(
+                        e ||
+                          (e = babelHelpers.taggedTemplateLiteralLoose([
+                            "updateParticipantsBatched: no local record found for ",
+                            " groups => ",
+                            "",
+                          ])),
+                        l.length,
+                        l,
+                      ),
+                    u.length > 0 &&
+                      o("WALogger").LOG(
+                        s ||
+                          (s = babelHelpers.taggedTemplateLiteralLoose([
+                            "updateParticipants: failed with ",
+                            " unknown actions => ",
+                            "",
+                          ])),
+                        u.length,
+                        u,
+                      ),
+                    a.bulkCreateOrReplace(Array.from(i.values()))
+                  );
+                },
+                "updateGroupParticipantsBatch",
+              ),
             t.map(function (e) {})
           );
         });
@@ -339,79 +360,83 @@ __d(
           return (
             await o("WAWebModelStorageUtils")
               .getStorage()
-              .lock(["participant"], async function (n) {
-                var r = n[0],
-                  a = new Map(
-                    (await r.bulkGet(t)).filter(Boolean).map(function (e) {
-                      return [e.groupId, e];
+              .lock(
+                ["participant"],
+                async function (n) {
+                  var r = n[0],
+                    a = new Map(
+                      (await r.bulkGet(t)).filter(Boolean).map(function (e) {
+                        return [e.groupId, e];
+                      }),
+                    ),
+                    i = [],
+                    l = [];
+                  return (
+                    e.forEach(function (e) {
+                      var t = e.data,
+                        n = e.id,
+                        r = a.get(n);
+                      if (!r) {
+                        i.length < 3 && i.push(n);
+                        return;
+                      }
+                      var s = t.participants,
+                        u = null;
+                      switch (t.action) {
+                        case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
+                          .LINKED_GROUP_PROMOTE:
+                          u = o(
+                            "WAWebDBGroupParticipantHelpers",
+                          ).changeCommunityParticipantAdminInfo({
+                            action: o("WAWebDBParticipantTypes")
+                              .PARTICIPANT_OPERATION.LINKED_GROUP_PROMOTE,
+                            oldDBRecord: r,
+                            participants: s,
+                          });
+                          break;
+                        case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
+                          .LINKED_GROUP_DEMOTE:
+                          u = o(
+                            "WAWebDBGroupParticipantHelpers",
+                          ).changeCommunityParticipantAdminInfo({
+                            action: o("WAWebDBParticipantTypes")
+                              .PARTICIPANT_OPERATION.LINKED_GROUP_DEMOTE,
+                            oldDBRecord: r,
+                            participants: s,
+                          });
+                          break;
+                        default:
+                          l.length < 3 && l.push(t.action);
+                      }
+                      u != null && a.set(u.groupId, u);
                     }),
-                  ),
-                  i = [],
-                  l = [];
-                return (
-                  e.forEach(function (e) {
-                    var t = e.data,
-                      n = e.id,
-                      r = a.get(n);
-                    if (!r) {
-                      i.length < 3 && i.push(n);
-                      return;
-                    }
-                    var s = t.participants,
-                      u = null;
-                    switch (t.action) {
-                      case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-                        .LINKED_GROUP_PROMOTE:
-                        u = o(
-                          "WAWebDBGroupParticipantHelpers",
-                        ).changeCommunityParticipantAdminInfo({
-                          action: o("WAWebDBParticipantTypes")
-                            .PARTICIPANT_OPERATION.LINKED_GROUP_PROMOTE,
-                          oldDBRecord: r,
-                          participants: s,
-                        });
-                        break;
-                      case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-                        .LINKED_GROUP_DEMOTE:
-                        u = o(
-                          "WAWebDBGroupParticipantHelpers",
-                        ).changeCommunityParticipantAdminInfo({
-                          action: o("WAWebDBParticipantTypes")
-                            .PARTICIPANT_OPERATION.LINKED_GROUP_DEMOTE,
-                          oldDBRecord: r,
-                          participants: s,
-                        });
-                        break;
-                      default:
-                        l.length < 3 && l.push(t.action);
-                    }
-                    u != null && a.set(u.groupId, u);
-                  }),
-                  i.length > 0 &&
-                    o("WALogger").LOG(
-                      u ||
-                        (u = babelHelpers.taggedTemplateLiteralLoose([
-                          "updateCommunityParticipantsBatched: no local record found for ",
-                          " groups => ",
-                          "",
-                        ])),
-                      i.length,
-                      i,
-                    ),
-                  l.length > 0 &&
-                    o("WALogger").LOG(
-                      c ||
-                        (c = babelHelpers.taggedTemplateLiteralLoose([
-                          "updateCommunityParticipantsBatched: failed with ",
-                          " unknown actions => ",
-                          "",
-                        ])),
-                      l.length,
-                      l,
-                    ),
-                  r.bulkCreateOrReplace(Array.from(a.values()))
-                );
-              }),
+                    i.length > 0 &&
+                      o("WALogger").LOG(
+                        u ||
+                          (u = babelHelpers.taggedTemplateLiteralLoose([
+                            "updateCommunityParticipantsBatched: no local record found for ",
+                            " groups => ",
+                            "",
+                          ])),
+                        i.length,
+                        i,
+                      ),
+                    l.length > 0 &&
+                      o("WALogger").LOG(
+                        c ||
+                          (c = babelHelpers.taggedTemplateLiteralLoose([
+                            "updateCommunityParticipantsBatched: failed with ",
+                            " unknown actions => ",
+                            "",
+                          ])),
+                        l.length,
+                        l,
+                      ),
+                    r.bulkCreateOrReplace(Array.from(a.values()))
+                  );
+                },
+                "updateCommunityParticipantsBatch",
+              ),
             e.map(function (e) {})
           );
         });
@@ -426,61 +451,69 @@ __d(
         s = n.toString();
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["participant"], async function (e) {
-          var n = e[0],
-            a = await n.get(s);
-          if (!a)
-            throw new (o("WAWebDBParticipantTypes").GroupUnSyncedError)(
-              "updateCommunityParticipants: group participant info missing for action " +
-                t.action,
-            );
-          switch (t.action) {
-            case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-              .LINKED_GROUP_PROMOTE:
-              return n.createOrReplace(
-                o(
-                  "WAWebDBGroupParticipantHelpers",
-                ).changeCommunityParticipantAdminInfo({
-                  action: o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-                    .LINKED_GROUP_PROMOTE,
-                  oldDBRecord: a,
-                  participants: l,
-                }),
-              );
-            case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-              .LINKED_GROUP_DEMOTE:
-              return n.createOrReplace(
-                o(
-                  "WAWebDBGroupParticipantHelpers",
-                ).changeCommunityParticipantAdminInfo({
-                  action: o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-                    .LINKED_GROUP_DEMOTE,
-                  oldDBRecord: a,
-                  participants: l,
-                }),
-              );
-            default:
-              throw r("err")(
-                "updateCommunityParticipants: failed with unknown action " +
+        .lock(
+          ["participant"],
+          async function (e) {
+            var n = e[0],
+              a = await n.get(s);
+            if (!a)
+              throw new (o("WAWebDBParticipantTypes").GroupUnSyncedError)(
+                "updateCommunityParticipants: group participant info missing for action " +
                   t.action,
               );
-          }
-        });
+            switch (t.action) {
+              case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
+                .LINKED_GROUP_PROMOTE:
+                return n.createOrReplace(
+                  o(
+                    "WAWebDBGroupParticipantHelpers",
+                  ).changeCommunityParticipantAdminInfo({
+                    action: o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
+                      .LINKED_GROUP_PROMOTE,
+                    oldDBRecord: a,
+                    participants: l,
+                  }),
+                );
+              case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
+                .LINKED_GROUP_DEMOTE:
+                return n.createOrReplace(
+                  o(
+                    "WAWebDBGroupParticipantHelpers",
+                  ).changeCommunityParticipantAdminInfo({
+                    action: o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
+                      .LINKED_GROUP_DEMOTE,
+                    oldDBRecord: a,
+                    participants: l,
+                  }),
+                );
+              default:
+                throw r("err")(
+                  "updateCommunityParticipants: failed with unknown action " +
+                    t.action,
+                );
+            }
+          },
+          "updateCommunityParticipants",
+        );
     }
     function R(e, t) {
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["participant"], async function (n) {
-          var r = n[0],
-            a = await r.get(e.toString());
-          if (!a)
-            throw new (o("WAWebDBParticipantTypes").GroupUnSyncedError)(
-              "updateParticipants: group participant info missing when trying to update super admin",
+        .lock(
+          ["participant"],
+          async function (n) {
+            var r = n[0],
+              a = await r.get(e.toString());
+            if (!a)
+              throw new (o("WAWebDBParticipantTypes").GroupUnSyncedError)(
+                "updateParticipants: group participant info missing when trying to update super admin",
+              );
+            return r.createOrReplace(
+              babelHelpers.extends({}, a, { superAdmins: [t.toString()] }),
             );
-          return r.createOrReplace(
-            babelHelpers.extends({}, a, { superAdmins: [t.toString()] }),
-          );
-        });
+          },
+          "setGroupSuperAdmin",
+        );
     }
     function L(e) {
       var t = e.data,
@@ -494,97 +527,105 @@ __d(
         c = n.toString();
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["participant"], async function (e) {
-          var n = e[0],
-            a = await n.get(c);
-          if (!a)
-            throw new (o("WAWebDBParticipantTypes").GroupUnSyncedError)(
-              "updateParticipants: group participant info missing for action " +
-                t.action,
-            );
-          switch (t.action) {
-            case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION.ADD:
-              return n.createOrReplace(
-                s
-                  ? o("WAWebDBGroupParticipantHelpers").addParticipantInfoCAG({
-                      deviceIds: t.deviceIds,
-                      oldDBRecord: a,
-                      participantsAdded: u,
-                    })
-                  : o("WAWebDBGroupParticipantHelpers").addParticipantInfo({
-                      deviceIds: t.deviceIds,
-                      oldDBRecord: a,
-                      participantsAdded: u,
-                    }),
+        .lock(
+          ["participant"],
+          async function (e) {
+            var n = e[0],
+              a = await n.get(c);
+            if (!a)
+              throw new (o("WAWebDBParticipantTypes").GroupUnSyncedError)(
+                "updateParticipants: group participant info missing for action " +
+                  t.action,
               );
-            case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION.REMOVE:
-              return n.createOrReplace(
-                s
-                  ? o(
-                      "WAWebDBGroupParticipantHelpers",
-                    ).removeParticipantInfoCAG(
-                      a,
-                      u,
-                      t.timestamp,
-                      t.author,
-                      t.reason,
-                    )
-                  : o("WAWebDBGroupParticipantHelpers").removeParticipantInfo(
-                      a,
-                      u,
-                      t.timestamp,
-                      t.author,
-                      t.reason,
-                    ),
-              );
-            case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION.DEMOTE:
-              return n.createOrReplace(
-                s
-                  ? o(
-                      "WAWebDBGroupParticipantHelpers",
-                    ).changeParticipantAdminInfoCAG(
-                      a,
-                      u,
-                      t.deviceIds,
-                      o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION.DEMOTE,
-                    )
-                  : o(
-                      "WAWebDBGroupParticipantHelpers",
-                    ).changeParticipantAdminInfo(
-                      a,
-                      u,
-                      t.deviceIds,
-                      o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION.DEMOTE,
-                    ),
-              );
-            case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION.PROMOTE:
-              return n.createOrReplace(
-                s
-                  ? o(
-                      "WAWebDBGroupParticipantHelpers",
-                    ).changeParticipantAdminInfoCAG(
-                      a,
-                      u,
-                      t.deviceIds,
-                      o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-                        .PROMOTE,
-                    )
-                  : o(
-                      "WAWebDBGroupParticipantHelpers",
-                    ).changeParticipantAdminInfo(
-                      a,
-                      u,
-                      t.deviceIds,
-                      o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
-                        .PROMOTE,
-                    ),
-              );
-            default:
-              throw r("err")(
-                "updateParticipants: failed with unknown action " + t.action,
-              );
-          }
-        });
+            switch (t.action) {
+              case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION.ADD:
+                return n.createOrReplace(
+                  s
+                    ? o("WAWebDBGroupParticipantHelpers").addParticipantInfoCAG(
+                        {
+                          deviceIds: t.deviceIds,
+                          oldDBRecord: a,
+                          participantsAdded: u,
+                        },
+                      )
+                    : o("WAWebDBGroupParticipantHelpers").addParticipantInfo({
+                        deviceIds: t.deviceIds,
+                        oldDBRecord: a,
+                        participantsAdded: u,
+                      }),
+                );
+              case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION.REMOVE:
+                return n.createOrReplace(
+                  s
+                    ? o(
+                        "WAWebDBGroupParticipantHelpers",
+                      ).removeParticipantInfoCAG(
+                        a,
+                        u,
+                        t.timestamp,
+                        t.author,
+                        t.reason,
+                      )
+                    : o("WAWebDBGroupParticipantHelpers").removeParticipantInfo(
+                        a,
+                        u,
+                        t.timestamp,
+                        t.author,
+                        t.reason,
+                      ),
+                );
+              case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION.DEMOTE:
+                return n.createOrReplace(
+                  s
+                    ? o(
+                        "WAWebDBGroupParticipantHelpers",
+                      ).changeParticipantAdminInfoCAG(
+                        a,
+                        u,
+                        t.deviceIds,
+                        o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
+                          .DEMOTE,
+                      )
+                    : o(
+                        "WAWebDBGroupParticipantHelpers",
+                      ).changeParticipantAdminInfo(
+                        a,
+                        u,
+                        t.deviceIds,
+                        o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
+                          .DEMOTE,
+                      ),
+                );
+              case o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION.PROMOTE:
+                return n.createOrReplace(
+                  s
+                    ? o(
+                        "WAWebDBGroupParticipantHelpers",
+                      ).changeParticipantAdminInfoCAG(
+                        a,
+                        u,
+                        t.deviceIds,
+                        o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
+                          .PROMOTE,
+                      )
+                    : o(
+                        "WAWebDBGroupParticipantHelpers",
+                      ).changeParticipantAdminInfo(
+                        a,
+                        u,
+                        t.deviceIds,
+                        o("WAWebDBParticipantTypes").PARTICIPANT_OPERATION
+                          .PROMOTE,
+                      ),
+                );
+              default:
+                throw r("err")(
+                  "updateParticipants: failed with unknown action " + t.action,
+                );
+            }
+          },
+          "updateGroupParticipants",
+        );
     }
     var E = n("$InternalEnum").Mirrored(["Success", "Error"]);
     async function k(e, t) {
@@ -592,64 +633,68 @@ __d(
       return (
         await o("WAWebModelStorageUtils")
           .getStorage()
-          .lock(["participant", "group-metadata"], async function (a) {
-            var i = a[0],
-              l = a[1],
-              s = o("WAWebLidMigrationUtils").toAddressingModeFactory(t);
-            try {
-              var u = r("nullthrows")(
-                  await i.get(e.toString()),
-                  "missing participant record to migrate",
-                ),
-                c = Array.from(u.senderKey.entries()),
-                m = o("WAWebGroupUtils").amIGroupAdmin(u.admins),
-                p = {
-                  admins: u.admins.map(function (e) {
-                    return r("nullthrows")(
-                      s(o("WAWebWidFactory").createWid(e)),
-                      "admin missing a LID-PN mapping",
-                    ).toString();
-                  }),
-                  participants: u.participants.map(function (e) {
-                    if (!m && !t) {
-                      var n = o("WAWebWidFactory").createUserWidOrThrow(e);
-                      return r("nullthrows")(
-                        o("WAWebLidMigrationUtils").toLid(n),
-                        "participant missing a LID mapping",
-                      ).toString();
-                    }
-                    return r("nullthrows")(
-                      s(o("WAWebWidFactory").createWid(e)),
-                      "participant missing a LID-PN mapping",
-                    ).toString();
-                  }),
-                  senderKey: new Map(
-                    c.map(function (e) {
-                      var t = e[0],
-                        n = e[1];
-                      return [I(t, s).toString(), !1];
-                    }),
+          .lock(
+            ["participant", "group-metadata"],
+            async function (a) {
+              var i = a[0],
+                l = a[1],
+                s = o("WAWebLidMigrationUtils").toAddressingModeFactory(t);
+              try {
+                var u = r("nullthrows")(
+                    await i.get(e.toString()),
+                    "missing participant record to migrate",
                   ),
-                },
-                _ = { isLidAddressingMode: t };
-              (await Promise.all([
-                i.merge(e.toString(), p),
-                l.merge(e.toString(), _),
-              ]),
-                (n = E.Success));
-            } catch (t) {
-              o("WALogger").ERROR(
-                d ||
-                  (d = babelHelpers.taggedTemplateLiteralLoose([
-                    "addressing mode migration failed for ",
-                    ": ",
-                    "",
-                  ])),
-                e,
-                r("getErrorSafe")(t).message,
-              );
-            }
-          }),
+                  c = Array.from(u.senderKey.entries()),
+                  m = o("WAWebGroupUtils").amIGroupAdmin(u.admins),
+                  p = {
+                    admins: u.admins.map(function (e) {
+                      return r("nullthrows")(
+                        s(o("WAWebWidFactory").createWid(e)),
+                        "admin missing a LID-PN mapping",
+                      ).toString();
+                    }),
+                    participants: u.participants.map(function (e) {
+                      if (!m && !t) {
+                        var n = o("WAWebWidFactory").createUserWidOrThrow(e);
+                        return r("nullthrows")(
+                          o("WAWebLidMigrationUtils").toLid(n),
+                          "participant missing a LID mapping",
+                        ).toString();
+                      }
+                      return r("nullthrows")(
+                        s(o("WAWebWidFactory").createWid(e)),
+                        "participant missing a LID-PN mapping",
+                      ).toString();
+                    }),
+                    senderKey: new Map(
+                      c.map(function (e) {
+                        var t = e[0],
+                          n = e[1];
+                        return [I(t, s).toString(), !1];
+                      }),
+                    ),
+                  },
+                  _ = { isLidAddressingMode: t };
+                (await Promise.all([
+                  i.merge(e.toString(), p),
+                  l.merge(e.toString(), _),
+                ]),
+                  (n = E.Success));
+              } catch (t) {
+                o("WALogger").ERROR(
+                  d ||
+                    (d = babelHelpers.taggedTemplateLiteralLoose([
+                      "addressing mode migration failed for ",
+                      ": ",
+                      "",
+                    ])),
+                  e,
+                  r("getErrorSafe")(t).message,
+                );
+              }
+            },
+            "migrateParticipantAddressingMode",
+          ),
         n
       );
     }
@@ -683,28 +728,37 @@ __d(
       var t = e.group;
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["participant"], function (e) {
-          var n = e[0];
-          return n.merge(String(t), {
-            staleType: o("WAWebDBParticipantTypes").STALE_TYPES.PARTICIPANT,
-          });
-        });
+        .lock(
+          ["participant"],
+          function (e) {
+            var n = e[0];
+            return n.merge(String(t), {
+              staleType: o("WAWebDBParticipantTypes").STALE_TYPES.PARTICIPANT,
+            });
+          },
+          "markGroupParticipantsStale",
+        );
     }
     function D(e) {
       var t = e.groupIds;
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["participant"], function (e) {
-          var n = e[0];
-          return n.bulkCreateOrMerge(
-            t.map(function (e) {
-              return {
-                groupId: String(e),
-                staleType: o("WAWebDBParticipantTypes").STALE_TYPES.PARTICIPANT,
-              };
-            }),
-          );
-        });
+        .lock(
+          ["participant"],
+          function (e) {
+            var n = e[0];
+            return n.bulkCreateOrMerge(
+              t.map(function (e) {
+                return {
+                  groupId: String(e),
+                  staleType: o("WAWebDBParticipantTypes").STALE_TYPES
+                    .PARTICIPANT,
+                };
+              }),
+            );
+          },
+          "bulkMarkGroupParticipantsStale",
+        );
     }
     function x(e) {
       var t = e.group,
@@ -713,17 +767,25 @@ __d(
         a = String(t);
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["participant"], async function (e) {
-          var t = e[0],
-            i = await t.get(a);
-          if (!i)
-            throw new (o("WAWebDBParticipantTypes").GroupUnSyncedError)(
-              "modifyGroupParticipant: group participant info missing",
+        .lock(
+          ["participant"],
+          async function (e) {
+            var t = e[0],
+              i = await t.get(a);
+            if (!i)
+              throw new (o("WAWebDBParticipantTypes").GroupUnSyncedError)(
+                "modifyGroupParticipant: group participant info missing",
+              );
+            return t.createOrReplace(
+              o("WAWebDBGroupParticipantHelpers").modifyParticipantInfo(
+                i,
+                r,
+                n,
+              ),
             );
-          return t.createOrReplace(
-            o("WAWebDBGroupParticipantHelpers").modifyParticipantInfo(i, r, n),
-          );
-        });
+          },
+          "modifyGroupParticipant",
+        );
     }
     async function $(e) {
       var t,

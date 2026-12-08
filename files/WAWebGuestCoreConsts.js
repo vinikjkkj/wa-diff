@@ -161,6 +161,12 @@ __d(
         GUEST_CALLING_HOST_DENIED: "guest_calling_host_denied",
         GUEST_CALLING_JOIN_CANCELLED: "guest_calling_join_cancelled",
         GUEST_CALLING_CHECKPOINT: "guest_calling_checkpoint",
+        GUEST_CALLING_APP_PROMPT_SHOWN: "guest_calling_app_prompt_shown",
+        GUEST_CALLING_APP_PROMPT_RESULT: "guest_calling_app_prompt_result",
+        GUEST_CALLING_DOWNLOAD_CLICKED: "guest_calling_download_clicked",
+        GUEST_CALLING_LOGIN_CLICKED: "guest_calling_login_clicked",
+        GUEST_CALLING_LANDING_INTERACTION: "guest_calling_landing_interaction",
+        GUEST_CALLING_LANDING_EXIT: "guest_calling_landing_exit",
         GUEST_CALLING_POST_CALL_PHONE_SUBMITTED:
           "guest_calling_post_call_phone_submitted",
         GUEST_CALLING_POST_CALL_IMPRESSION:

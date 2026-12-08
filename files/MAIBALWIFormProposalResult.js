@@ -638,6 +638,17 @@ __d(
         describeUndoDisclosure: O,
         describeValue: P,
       };
+    function K(e) {
+      return e === "audience_age"
+        ? s._(/*BTDS*/ "")
+        : e === "audience_custom"
+          ? s._(/*BTDS*/ "")
+          : e === "audience_gender"
+            ? s._(/*BTDS*/ "")
+            : e === "audience_interests"
+              ? s._(/*BTDS*/ "")
+              : s._(/*BTDS*/ "");
+    }
     ((l.toLWIFormSyncReceipt = e),
       (l.describeLWIBudgetRefusal = c),
       (l.describeLWIFormProposalResult = _),
@@ -668,7 +679,8 @@ __d(
       (l.audienceCustomFieldCopy = H),
       (l.audienceGenderFieldCopy = G),
       (l.audienceInterestsFieldCopy = z),
-      (l.audienceLocationFieldCopy = j));
+      (l.audienceLocationFieldCopy = j),
+      (l.getLWIProposalFieldTitle = K));
   },
   226,
 );

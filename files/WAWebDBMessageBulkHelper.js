@@ -220,35 +220,39 @@ __d(
         d.push("experience-id"),
         await o("WAWebModelStorageUtils")
           .getStorage()
-          .lock(d, async function (e) {
-            var a = e[0],
-              i = e[1],
-              s = e[2],
-              c = e[3],
-              d = e[4];
-            (o("WALogger")
-              .LOG(
-                f ||
-                  (f = babelHelpers.taggedTemplateLiteralLoose([
-                    "persistNewMessagesInBulk: bulkCreateOrMerge",
-                  ])),
-              )
-              .tags("missing-lid"),
-              o("WAWebDBChatValidation").validateAccountLidInChatRows(
-                u,
-                "persistNewMessagesInBulk",
-              ),
-              await a.bulkCreateOrMerge(u),
-              await o("WAWebDBStoreEncryptedMsgs").storeEncryptedDBMessages(
-                l,
-                t,
-                !1,
-                n,
-              ),
-              await o(
-                "WAWebQuarantineDataStore",
-              ).bulkCreateOrReplaceQuarantineData(r, d));
-          }),
+          .lock(
+            d,
+            async function (e) {
+              var a = e[0],
+                i = e[1],
+                s = e[2],
+                c = e[3],
+                d = e[4];
+              (o("WALogger")
+                .LOG(
+                  f ||
+                    (f = babelHelpers.taggedTemplateLiteralLoose([
+                      "persistNewMessagesInBulk: bulkCreateOrMerge",
+                    ])),
+                )
+                .tags("missing-lid"),
+                o("WAWebDBChatValidation").validateAccountLidInChatRows(
+                  u,
+                  "persistNewMessagesInBulk",
+                ),
+                await a.bulkCreateOrMerge(u),
+                await o("WAWebDBStoreEncryptedMsgs").storeEncryptedDBMessages(
+                  l,
+                  t,
+                  !1,
+                  n,
+                ),
+                await o(
+                  "WAWebQuarantineDataStore",
+                ).bulkCreateOrReplaceQuarantineData(r, d));
+            },
+            "persistNewMessagesInBulk",
+          ),
         s.length > 0 &&
           o("WAWebBackendApi").frontendFireAndForget(
             "bulkUpdateChatCapiCallingPermissionType",
@@ -298,27 +302,31 @@ __d(
         s.push("experience-id");
       var u = await o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(s, async function (e) {
-          var t = e[0];
-          return (
-            o("WALogger")
-              .LOG(
-                h ||
-                  (h = babelHelpers.taggedTemplateLiteralLoose([
-                    "persistNewNewsletterMessagesInBulk: bulkCreateOrMerge",
-                  ])),
-              )
-              .tags("missing-lid"),
-            o("WAWebDBChatValidation").validateAccountLidInChatRows(
-              l,
-              "persistNewNewsletterMessagesInBulk",
-            ),
-            await t.bulkCreateOrMerge(l),
-            o(
-              "WAWebDBStoreNewsletterEncryptedMsgs",
-            ).storeEncryptedNewsletterMessages(r, a)
-          );
-        });
+        .lock(
+          s,
+          async function (e) {
+            var t = e[0];
+            return (
+              o("WALogger")
+                .LOG(
+                  h ||
+                    (h = babelHelpers.taggedTemplateLiteralLoose([
+                      "persistNewNewsletterMessagesInBulk: bulkCreateOrMerge",
+                    ])),
+                )
+                .tags("missing-lid"),
+              o("WAWebDBChatValidation").validateAccountLidInChatRows(
+                l,
+                "persistNewNewsletterMessagesInBulk",
+              ),
+              await t.bulkCreateOrMerge(l),
+              o(
+                "WAWebDBStoreNewsletterEncryptedMsgs",
+              ).storeEncryptedNewsletterMessages(r, a)
+            );
+          },
+          "persistNewNewsletterMessagesInBulk",
+        );
       (o(
         "WAWebDBStoreNewsletterEncryptedMsgs",
       ).queueNewsletterMessagesForSearch(u),

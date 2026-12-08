@@ -1,6 +1,6 @@
 __d(
   "AdsNonEcommDlpLandingPagePreviewGating",
-  ["gkx"],
+  ["gkx", "justknobx"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e() {
@@ -15,10 +15,14 @@ __d(
     function c() {
       return r("gkx")("10115") === !0;
     }
+    function d() {
+      return r("justknobx")._("9091");
+    }
     ((l.isLandingPagePreviewSurfaceEnabled = e),
       (l.countLandingPagePreviewExposure = s),
       (l.isLandingPageSectionsDefaultOnEnabled = u),
-      (l.isLandingPageSectionsDefaultOnGKEnabled = c));
+      (l.isLandingPageSectionsDefaultOnGKEnabled = c),
+      (l.isLandingPageRenderabilityGateEnabled = d));
   },
   98,
 );

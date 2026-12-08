@@ -128,6 +128,9 @@ __d(
           .establishOutgoingSession(
             {
               handleNewSession: p,
+              loadSession: o(
+                "WAWebCryptoLibraryDbCallbacksApi",
+              ).selectLoadSession(I, d),
               loadSessionToKeep: i
                 ? o("WAWebCryptoLibraryDbCallbacksApi").selectLoadSession(I, d)
                 : null,

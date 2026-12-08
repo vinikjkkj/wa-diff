@@ -54,239 +54,243 @@ __d(
         l != null && b.push.apply(b, l.tables),
         o("WAWebModelStorageUtils")
           .getStorage()
-          .lock(b, async function (y) {
-            if (l != null && !(await l.check())) return !1;
-            n &&
-              o("WALogger").LOG(
-                s ||
-                  (s = babelHelpers.taggedTemplateLiteralLoose([
-                    "storeEncryptedDBMessages: storing ",
-                    " messages: lock acquired",
-                  ])),
-                e.length,
-              );
-            var C = y[0],
-              b = y[1],
-              v = e;
-            if (a) {
-              var S = await o("WAWebDBMsgUtils").getMsgsExistByMsgKey(
-                e.map(function (e) {
-                  var t = e[0];
-                  return t.id.toString();
-                }),
-              );
-              if (
-                ((v = e.filter(function (e, t) {
-                  return !S[t];
-                })),
-                o("WALogger").WARN(
-                  u ||
-                    (u = babelHelpers.taggedTemplateLiteralLoose([
-                      "[storeEncryptedDBMessages] fallback ",
-                      "/",
-                      " msgs",
-                    ])),
-                  v.length,
-                  e.length,
-                ),
-                v.length === 0)
-              )
-                return;
-            }
-            var R = await o("WAWebDBStoreMsgsUtils").getLastRowId(C, n);
-            n &&
-              o("WALogger").LOG(
-                c ||
-                  (c = babelHelpers.taggedTemplateLiteralLoose([
-                    "storeEncryptedDBMessages: storing ",
-                    " messages: got last row id ",
-                    "",
-                  ])),
-                e.length,
-                R,
-              );
-            var L = t.map(function (e) {
-                return o("WAWebWidFactory").createWid(e);
-              }),
-              E = new Map();
-            (await $({
-              chatWids: L,
-              groupHistoryAnchor: i,
-              internalIdPrefix: o("WAWebDBMessageUtils").InternalIdPrefix
-                .Default,
-              isHistory: n,
-              messageTable: C,
-              output: E,
-            }),
+          .lock(
+            b,
+            async function (y) {
+              if (l != null && !(await l.check())) return !1;
               n &&
                 o("WALogger").LOG(
-                  d ||
-                    (d = babelHelpers.taggedTemplateLiteralLoose([
+                  s ||
+                    (s = babelHelpers.taggedTemplateLiteralLoose([
                       "storeEncryptedDBMessages: storing ",
-                      " messages: chat map built",
+                      " messages: lock acquired",
                     ])),
                   e.length,
-                ),
-              v.some(function (e) {
-                var t = e[0],
-                  n = e[1];
-                return t.isGroupStatus === !0;
-              }) &&
-                (await $({
-                  chatWids: L.filter(function (e) {
-                    return e.isGroup();
+                );
+              var C = y[0],
+                b = y[1],
+                v = e;
+              if (a) {
+                var S = await o("WAWebDBMsgUtils").getMsgsExistByMsgKey(
+                  e.map(function (e) {
+                    var t = e[0];
+                    return t.id.toString();
                   }),
-                  groupHistoryAnchor: i,
-                  internalIdPrefix: o("WAWebDBMessageUtils").InternalIdPrefix
-                    .GroupStatus,
-                  isHistory: n,
-                  messageTable: C,
-                  output: E,
-                }),
-                n &&
-                  o("WALogger").LOG(
-                    m ||
-                      (m = babelHelpers.taggedTemplateLiteralLoose([
-                        "[storeEncryptedDBMessages] ",
-                        " msgs: group status map built",
+                );
+                if (
+                  ((v = e.filter(function (e, t) {
+                    return !S[t];
+                  })),
+                  o("WALogger").WARN(
+                    u ||
+                      (u = babelHelpers.taggedTemplateLiteralLoose([
+                        "[storeEncryptedDBMessages] fallback ",
+                        "/",
+                        " msgs",
                       ])),
+                    v.length,
                     e.length,
-                  )));
-            var k = i != null,
-              I = n ? -1 : 1,
-              N = n || k ? -1 : 1,
-              M = [],
-              w = (
-                await o("WAPromiseMap").promiseMap(v, async function (e, t) {
-                  var a = e[0],
-                    i = e[1];
-                  n && (a.isMdHistoryMsg = !0);
-                  var l = r("WAWebMsgKey").fromString(a.id),
-                    s = l.remote.toString(),
-                    u = R + I * (t + 1),
-                    c = P(
-                      s,
-                      o("WAWebDBMessageUtils").getPrefixForInternalId(a),
-                    ),
-                    d = E.get(c);
-                  if (d == null || Number.isNaN(d)) {
-                    M.length < 3 &&
-                      M.push({
-                        error: d == null ? "null" : "nan",
-                        msgType: a.type,
-                        msgSubtype: a.subtype,
-                        mapKey: c,
-                      });
-                    return;
-                  }
-                  var m = d + N * 1;
-                  E.set(c, m);
-                  var p =
-                      !n &&
-                      o("WAWebDBStoreMessage").isPendingUnreadReceipt(l, a),
-                    _ = o("WAWebDBStoreMessage").addMsgMetadataToMsgRow({
-                      msg: a,
-                      chatId: s,
-                      hasLink: i,
-                      rowId: u,
-                      inChatMsgId: m,
-                      pendingReadReceipt: p,
-                    });
-                  return _;
-                })
-              ).filter(Boolean);
-            if (M.length > 0) {
-              var A = n ? "history-sync-" : "",
-                F = M.map(function (e) {
-                  return e.error;
+                  ),
+                  v.length === 0)
+                )
+                  return;
+              }
+              var R = await o("WAWebDBStoreMsgsUtils").getLastRowId(C, n);
+              n &&
+                o("WALogger").LOG(
+                  c ||
+                    (c = babelHelpers.taggedTemplateLiteralLoose([
+                      "storeEncryptedDBMessages: storing ",
+                      " messages: got last row id ",
+                      "",
+                    ])),
+                  e.length,
+                  R,
+                );
+              var L = t.map(function (e) {
+                  return o("WAWebWidFactory").createWid(e);
                 }),
-                O = F.includes("null"),
-                B = F.includes("nan"),
-                W = "nan";
-              (O && B ? (W = "null-and-nan") : O && (W = "null"),
-                o("WALogger")
-                  .WARN(
-                    p ||
-                      (p = babelHelpers.taggedTemplateLiteralLoose([
-                        "[storeEncryptedMessage] lastChatMsgId invalid=",
-                        " ",
-                        "",
-                      ])),
-                    M.length,
-                    M.map(function (e) {
-                      return (
-                        "err=" +
-                        e.error +
-                        ",t=" +
-                        String(e.msgType) +
-                        ",st=" +
-                        String(e.msgSubtype)
-                      );
-                    }),
-                  )
-                  .sendLogs(
-                    "" +
-                      A +
-                      W +
-                      "-error-check-lastinchatmsgidmap-lastChatMsgId",
-                    { sampling: 0.1 },
-                  ));
-            }
-            n &&
-              o("WALogger").LOG(
-                _ ||
-                  (_ = babelHelpers.taggedTemplateLiteralLoose([
-                    "[storeEncryptedDBMessages] ",
-                    " msgs: ",
-                    " hydrated",
-                  ])),
-                e.length,
-                w.length,
-              );
-            try {
-              (await o(
-                "WAWebDBStoreMessageAssociations",
-              ).bulkStoreMessageAssociations(w, !0),
+                E = new Map();
+              (await $({
+                chatWids: L,
+                groupHistoryAnchor: i,
+                internalIdPrefix: o("WAWebDBMessageUtils").InternalIdPrefix
+                  .Default,
+                isHistory: n,
+                messageTable: C,
+                output: E,
+              }),
                 n &&
                   o("WALogger").LOG(
-                    f ||
-                      (f = babelHelpers.taggedTemplateLiteralLoose([
+                    d ||
+                      (d = babelHelpers.taggedTemplateLiteralLoose([
                         "storeEncryptedDBMessages: storing ",
-                        " messages: associations stored",
+                        " messages: chat map built",
                       ])),
                     e.length,
                   ),
-                await C.bulkCreateWith_ALREADY_ENCRYPTED_RECORDS_ONLY(w, !!n),
-                n &&
-                  o("WALogger").LOG(
-                    g ||
-                      (g = babelHelpers.taggedTemplateLiteralLoose([
-                        "storeEncryptedDBMessages: storing ",
-                        " messages: stored",
-                      ])),
-                    e.length,
-                  ));
-            } catch (t) {
-              var q = r("getErrorSafe")(t);
-              if (n && q instanceof r("WAWeb-dexie").BulkError)
-                (o("WALogger").ERROR(
-                  h ||
-                    (h = babelHelpers.taggedTemplateLiteralLoose([
-                      "[storeEncryptedDBMessages] BulkError, retrying bulkCreateOrReplace",
+                v.some(function (e) {
+                  var t = e[0],
+                    n = e[1];
+                  return t.isGroupStatus === !0;
+                }) &&
+                  (await $({
+                    chatWids: L.filter(function (e) {
+                      return e.isGroup();
+                    }),
+                    groupHistoryAnchor: i,
+                    internalIdPrefix: o("WAWebDBMessageUtils").InternalIdPrefix
+                      .GroupStatus,
+                    isHistory: n,
+                    messageTable: C,
+                    output: E,
+                  }),
+                  n &&
+                    o("WALogger").LOG(
+                      m ||
+                        (m = babelHelpers.taggedTemplateLiteralLoose([
+                          "[storeEncryptedDBMessages] ",
+                          " msgs: group status map built",
+                        ])),
+                      e.length,
+                    )));
+              var k = i != null,
+                I = n ? -1 : 1,
+                N = n || k ? -1 : 1,
+                M = [],
+                w = (
+                  await o("WAPromiseMap").promiseMap(v, async function (e, t) {
+                    var a = e[0],
+                      i = e[1];
+                    n && (a.isMdHistoryMsg = !0);
+                    var l = r("WAWebMsgKey").fromString(a.id),
+                      s = l.remote.toString(),
+                      u = R + I * (t + 1),
+                      c = P(
+                        s,
+                        o("WAWebDBMessageUtils").getPrefixForInternalId(a),
+                      ),
+                      d = E.get(c);
+                    if (d == null || Number.isNaN(d)) {
+                      M.length < 3 &&
+                        M.push({
+                          error: d == null ? "null" : "nan",
+                          msgType: a.type,
+                          msgSubtype: a.subtype,
+                          mapKey: c,
+                        });
+                      return;
+                    }
+                    var m = d + N * 1;
+                    E.set(c, m);
+                    var p =
+                        !n &&
+                        o("WAWebDBStoreMessage").isPendingUnreadReceipt(l, a),
+                      _ = o("WAWebDBStoreMessage").addMsgMetadataToMsgRow({
+                        msg: a,
+                        chatId: s,
+                        hasLink: i,
+                        rowId: u,
+                        inChatMsgId: m,
+                        pendingReadReceipt: p,
+                      });
+                    return _;
+                  })
+                ).filter(Boolean);
+              if (M.length > 0) {
+                var A = n ? "history-sync-" : "",
+                  F = M.map(function (e) {
+                    return e.error;
+                  }),
+                  O = F.includes("null"),
+                  B = F.includes("nan"),
+                  W = "nan";
+                (O && B ? (W = "null-and-nan") : O && (W = "null"),
+                  o("WALogger")
+                    .WARN(
+                      p ||
+                        (p = babelHelpers.taggedTemplateLiteralLoose([
+                          "[storeEncryptedMessage] lastChatMsgId invalid=",
+                          " ",
+                          "",
+                        ])),
+                      M.length,
+                      M.map(function (e) {
+                        return (
+                          "err=" +
+                          e.error +
+                          ",t=" +
+                          String(e.msgType) +
+                          ",st=" +
+                          String(e.msgSubtype)
+                        );
+                      }),
+                    )
+                    .sendLogs(
+                      "" +
+                        A +
+                        W +
+                        "-error-check-lastinchatmsgidmap-lastChatMsgId",
+                      { sampling: 0.1 },
+                    ));
+              }
+              n &&
+                o("WALogger").LOG(
+                  _ ||
+                    (_ = babelHelpers.taggedTemplateLiteralLoose([
+                      "[storeEncryptedDBMessages] ",
+                      " msgs: ",
+                      " hydrated",
                     ])),
+                  e.length,
+                  w.length,
+                );
+              try {
+                (await o(
+                  "WAWebDBStoreMessageAssociations",
+                ).bulkStoreMessageAssociations(w, !0),
+                  n &&
+                    o("WALogger").LOG(
+                      f ||
+                        (f = babelHelpers.taggedTemplateLiteralLoose([
+                          "storeEncryptedDBMessages: storing ",
+                          " messages: associations stored",
+                        ])),
+                      e.length,
+                    ),
+                  await C.bulkCreateWith_ALREADY_ENCRYPTED_RECORDS_ONLY(w, !!n),
+                  n &&
+                    o("WALogger").LOG(
+                      g ||
+                        (g = babelHelpers.taggedTemplateLiteralLoose([
+                          "storeEncryptedDBMessages: storing ",
+                          " messages: stored",
+                        ])),
+                      e.length,
+                    ));
+              } catch (t) {
+                var q = r("getErrorSafe")(t);
+                if (n && q instanceof r("WAWeb-dexie").BulkError)
+                  (o("WALogger").ERROR(
+                    h ||
+                      (h = babelHelpers.taggedTemplateLiteralLoose([
+                        "[storeEncryptedDBMessages] BulkError, retrying bulkCreateOrReplace",
+                      ])),
+                  ),
+                    await C.bulkCreateOrReplace_ALREADY_ENCRYPTED_RECORDS_ONLY(
+                      w,
+                    ));
+                else throw ((a || !T(e.length, q)) && (D(w, q), x(w)), q);
+              }
+              return (
+                await o("WAWebDBExperienceIdStore").recordReceivedExperienceIds(
+                  w,
                 ),
-                  await C.bulkCreateOrReplace_ALREADY_ENCRYPTED_RECORDS_ONLY(
-                    w,
-                  ));
-              else throw ((a || !T(e.length, q)) && (D(w, q), x(w)), q);
-            }
-            return (
-              await o("WAWebDBExperienceIdStore").recordReceivedExperienceIds(
-                w,
-              ),
-              w
-            );
-          })
+                w
+              );
+            },
+            "storeEncryptedMessages",
+          )
           .then(function (t) {
             if (t === !1) return !1;
             t &&

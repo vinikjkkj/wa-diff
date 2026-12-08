@@ -437,6 +437,7 @@ __d(
                         r
                       );
                     },
+                    "resolveArchiveChatConflict",
                   ),
                   o("WAWebSyncdConst").ConflictResolutionState
                     .SkipRemoteAndDropLocal

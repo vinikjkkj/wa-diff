@@ -28,28 +28,32 @@ __d(
     function c(e) {
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["contact"], function () {
-          var t = e.map(function (e) {
-            var t = e.displayNameLID,
-              n = e.id,
-              r = e.username,
-              o = e.usernameCountryCode,
-              a = e.usernameSoftDeleted,
-              i = { id: n };
-            return (
-              t != null && (i.displayNameLID = t),
-              o != null && (i.usernameCountryCode = o),
-              a === !0
-                ? (i.usernameSoftDeleted = !0)
-                : ((i.username = r), (i.usernameSoftDeleted = void 0)),
-              i
+        .lock(
+          ["contact"],
+          function () {
+            var t = e.map(function (e) {
+              var t = e.displayNameLID,
+                n = e.id,
+                r = e.username,
+                o = e.usernameCountryCode,
+                a = e.usernameSoftDeleted,
+                i = { id: n };
+              return (
+                t != null && (i.displayNameLID = t),
+                o != null && (i.usernameCountryCode = o),
+                a === !0
+                  ? (i.usernameSoftDeleted = !0)
+                  : ((i.username = r), (i.usernameSoftDeleted = void 0)),
+                i
+              );
+            });
+            return r("WAWebLidAwareContactsDB").bulkCreateOrMerge(
+              t,
+              "ApiContactUsernameFields.bulkUpdateUsernamesInDb",
             );
-          });
-          return r("WAWebLidAwareContactsDB").bulkCreateOrMerge(
-            t,
-            "ApiContactUsernameFields.bulkUpdateUsernamesInDb",
-          );
-        });
+          },
+          "updateContactUsernames",
+        );
     }
     async function d() {
       return m(o("WAWebUserUtils").getMeLidUserOrThrow());

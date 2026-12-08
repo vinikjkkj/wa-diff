@@ -376,15 +376,19 @@ __d(
         if (n.length !== 0) {
           var a = await o("WAWebModelStorageUtils")
             .getStorage()
-            .lock(["message"], async function (e) {
-              var t = e[0],
-                a = r("compactMap")(await t.bulkGet(n, !1), function (e) {
-                  return e != null && w(e)
-                    ? { id: e.id, ack: o("WAWebAck").ACK.READ }
-                    : null;
-                });
-              return (await t.bulkCreateOrMerge(a), a);
-            });
+            .lock(
+              ["message"],
+              async function (e) {
+                var t = e[0],
+                  a = r("compactMap")(await t.bulkGet(n, !1), function (e) {
+                    return e != null && w(e)
+                      ? { id: e.id, ack: o("WAWebAck").ACK.READ }
+                      : null;
+                  });
+                return (await t.bulkCreateOrMerge(a), a);
+              },
+              "markMessagesWithReadReceiptsRead",
+            );
           o("WAWebBackendApi").frontendFireAndForget("updateMsgModelAcks", {
             updates: a.map(function (e) {
               var t = e.ack,

@@ -35,49 +35,54 @@ __d(
           return e.star !== n && e.id.remote.isNewsletter();
         });
       return o("WAWebSyncdCoreApi")
-        .lockForSync(["message", "message-association"], a, function () {
-          return n
-            ? o("WAWebDBProcessMessage")
-                .starMessages(
-                  t.map(function (e) {
-                    return e.id.toString();
-                  }),
-                )
-                .catch(function (t) {
-                  throw (
-                    o("WALogger")
-                      .ERROR(
-                        e ||
-                          (e = babelHelpers.taggedTemplateLiteralLoose([
-                            "star messages failed",
-                          ])),
-                      )
-                      .verbose()
-                      .sendLogs("star messages failed"),
-                    r("err")("star messages failed")
-                  );
-                })
-            : o("WAWebDBProcessMessage")
-                .unstarMessages(
-                  t.map(function (e) {
-                    return e.id.toString();
-                  }),
-                )
-                .catch(function (e) {
-                  throw (
-                    o("WALogger")
-                      .ERROR(
-                        s ||
-                          (s = babelHelpers.taggedTemplateLiteralLoose([
-                            "unstar messages failed",
-                          ])),
-                      )
-                      .verbose()
-                      .sendLogs("unstar messages failed"),
-                    r("err")("unstar messages failed")
-                  );
-                });
-        })
+        .lockForSync(
+          ["message", "message-association"],
+          a,
+          function () {
+            return n
+              ? o("WAWebDBProcessMessage")
+                  .starMessages(
+                    t.map(function (e) {
+                      return e.id.toString();
+                    }),
+                  )
+                  .catch(function (t) {
+                    throw (
+                      o("WALogger")
+                        .ERROR(
+                          e ||
+                            (e = babelHelpers.taggedTemplateLiteralLoose([
+                              "star messages failed",
+                            ])),
+                        )
+                        .verbose()
+                        .sendLogs("star messages failed"),
+                      r("err")("star messages failed")
+                    );
+                  })
+              : o("WAWebDBProcessMessage")
+                  .unstarMessages(
+                    t.map(function (e) {
+                      return e.id.toString();
+                    }),
+                  )
+                  .catch(function (e) {
+                    throw (
+                      o("WALogger")
+                        .ERROR(
+                          s ||
+                            (s = babelHelpers.taggedTemplateLiteralLoose([
+                              "unstar messages failed",
+                            ])),
+                        )
+                        .verbose()
+                        .sendLogs("unstar messages failed"),
+                      r("err")("unstar messages failed")
+                    );
+                  });
+          },
+          "setMessagesStarred",
+        )
         .then(function () {
           i.length > 0 && _(i, n);
         });

@@ -85,6 +85,7 @@ __d(
         async function () {
           (await o("WAWebDBNoteDatabaseApi").addOrEditNote(c), (m = !0));
         },
+        "editNote",
       );
       try {
         m && (n == null || n());
@@ -136,6 +137,7 @@ __d(
               throw d;
             await o("WAWebDBNoteDatabaseApi").addOrEditNote(u);
           },
+          "addNoteIfAbsent",
         );
       } catch (e) {
         if (e === d) return !1;

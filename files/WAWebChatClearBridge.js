@@ -63,6 +63,7 @@ __d(
                 "WAWebOmittedHistoryCleanup",
               ).closeOmittedHistoryOnLocalClear(e.id));
           },
+          "clearChat",
         ),
         o("WAWebBackendApi").frontendFireAndForget("chatHistoryCleared", {
           chatId: e.id.toString(),

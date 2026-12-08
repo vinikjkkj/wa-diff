@@ -498,6 +498,7 @@ __d(
                         l
                       );
                     },
+                    "resolveClearChatConflict",
                   );
                 try {
                   await C;

@@ -29,6 +29,7 @@ __d(
         ),
           o("WAWebPathfinderUserTouch").discardTapCause(),
           o("WAWebPathfinderKeyboard").discardPendingContentChanged(),
+          o("WAWebPathfinderKeyboard").discardRotatedEditingStart(),
           t === o("WAWebUnifiedSession").UnifiedSessionGenReason.IdleTimeout
             ? o("WAWebPathfinderUserTouch").continuePendingPressInSession()
             : o("WAWebPathfinderBackIntent").discardBackIntent(),

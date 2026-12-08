@@ -32,79 +32,83 @@ __d(
         ) && n.push("experience-id"),
         o("WAWebModelStorageUtils")
           .getStorage()
-          .lock(n, async function (n) {
-            var a = n[0],
-              i = n[1],
-              l = n[2],
-              c = await o("WAWebDBStoreMsgsUtils").getLastRowId(a),
-              d = (
-                await o("WAPromiseMap").promiseMap(e, async function (e, n) {
-                  var a,
-                    i = e[0],
-                    l = e[1],
-                    u =
-                      (a = i.serverId) != null
-                        ? a
-                        : await o(
-                            "WAWebNewsletterDBUtils",
-                          ).getTemporaryServerId(i.to);
-                  if (u == null)
-                    return (
-                      o("WALogger")
-                        .ERROR(
-                          s ||
-                            (s = babelHelpers.taggedTemplateLiteralLoose([
-                              "[newsletter][storage] serverId is missing from message",
-                            ])),
-                        )
-                        .tags("newsletter")
-                        .sendLogs("newsletter-missing-serverId"),
-                      null
-                    );
-                  var d = r("WAWebMsgKey").fromString(i.id),
-                    m = o("WAWebDBStoreMessage").isPendingUnreadReceipt(d, i),
-                    p = d.remote.toString(),
-                    _ = m && !t.has(p),
-                    f = o("WAWebDBStoreMessage").addMsgMetadataToMsgRow({
-                      msg: i,
-                      chatId: p,
-                      hasLink: l,
-                      inChatMsgId: u,
-                      rowId: c + n + 1,
-                      pendingReadReceipt: _,
-                    });
-                  return (delete f.serverId, f);
+          .lock(
+            n,
+            async function (n) {
+              var a = n[0],
+                i = n[1],
+                l = n[2],
+                c = await o("WAWebDBStoreMsgsUtils").getLastRowId(a),
+                d = (
+                  await o("WAPromiseMap").promiseMap(e, async function (e, n) {
+                    var a,
+                      i = e[0],
+                      l = e[1],
+                      u =
+                        (a = i.serverId) != null
+                          ? a
+                          : await o(
+                              "WAWebNewsletterDBUtils",
+                            ).getTemporaryServerId(i.to);
+                    if (u == null)
+                      return (
+                        o("WALogger")
+                          .ERROR(
+                            s ||
+                              (s = babelHelpers.taggedTemplateLiteralLoose([
+                                "[newsletter][storage] serverId is missing from message",
+                              ])),
+                          )
+                          .tags("newsletter")
+                          .sendLogs("newsletter-missing-serverId"),
+                        null
+                      );
+                    var d = r("WAWebMsgKey").fromString(i.id),
+                      m = o("WAWebDBStoreMessage").isPendingUnreadReceipt(d, i),
+                      p = d.remote.toString(),
+                      _ = m && !t.has(p),
+                      f = o("WAWebDBStoreMessage").addMsgMetadataToMsgRow({
+                        msg: i,
+                        chatId: p,
+                        hasLink: l,
+                        inChatMsgId: u,
+                        rowId: c + n + 1,
+                        pendingReadReceipt: _,
+                      });
+                    return (delete f.serverId, f);
+                  })
+                ).filter(Boolean);
+              try {
+                (await o(
+                  "WAWebDBStoreMessageAssociations",
+                ).bulkStoreMessageAssociations(d),
+                  await a.bulkCreateWith_ALREADY_ENCRYPTED_RECORDS_ONLY(d),
+                  await o(
+                    "WAWebDBExperienceIdStore",
+                  ).recordReceivedExperienceIds(d));
+              } catch (e) {
+                return (
+                  o("WALogger")
+                    .ERROR(
+                      u ||
+                        (u = babelHelpers.taggedTemplateLiteralLoose([
+                          "[newsletter-store] Failed to store messages",
+                        ])),
+                    )
+                    .tags("newsletter"),
+                  []
+                );
+              }
+              return d
+                .filter(function (e) {
+                  return e.isNewsletterStatus !== !0;
                 })
-              ).filter(Boolean);
-            try {
-              (await o(
-                "WAWebDBStoreMessageAssociations",
-              ).bulkStoreMessageAssociations(d),
-                await a.bulkCreateWith_ALREADY_ENCRYPTED_RECORDS_ONLY(d),
-                await o("WAWebDBExperienceIdStore").recordReceivedExperienceIds(
-                  d,
-                ));
-            } catch (e) {
-              return (
-                o("WALogger")
-                  .ERROR(
-                    u ||
-                      (u = babelHelpers.taggedTemplateLiteralLoose([
-                        "[newsletter-store] Failed to store messages",
-                      ])),
-                  )
-                  .tags("newsletter"),
-                []
-              );
-            }
-            return d
-              .filter(function (e) {
-                return e.isNewsletterStatus !== !0;
-              })
-              .map(function (e) {
-                return String(e.rowId);
-              });
-          })
+                .map(function (e) {
+                  return String(e.rowId);
+                });
+            },
+            "storeNewsletterMessages",
+          )
       );
     }
     function p(e) {

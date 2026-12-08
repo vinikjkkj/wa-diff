@@ -106,6 +106,7 @@ __d(
               l = r[2];
             return { chatBoundaries: e, deletedMsgIds: i };
           },
+          "deleteChatRows",
         )
         .then(async function (n) {
           var r = n.chatBoundaries,
@@ -308,6 +309,7 @@ __d(
               ),
             ]);
           },
+          "deleteChat",
         ),
         o("WAWebBackendApi").frontendFireAndForget("chatHistoryCleared", {
           chatId: e.toString(),

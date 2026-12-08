@@ -40,7 +40,9 @@ __d(
             : l,
         b = t.preserveOrder,
         v = b === void 0 ? !0 : b,
-        S = t.replaceExistingViewMode;
+        S = t.replaceExistingViewMode,
+        R = t.skipUI,
+        L = R === void 0 ? !1 : R;
       o("WALogger")
         .LOG(
           e ||
@@ -57,51 +59,53 @@ __d(
           a.subtype,
         )
         .tags("messaging");
-      var R =
+      var E =
           C !== o("WAWebHandleMsgTypes").MessageOverwriteOption.NO_OVERWRITE,
-        L = C === o("WAWebHandleMsgTypes").MessageOverwriteOption.VOIP_CALL_LOG,
-        E = {
+        k = C === o("WAWebHandleMsgTypes").MessageOverwriteOption.VOIP_CALL_LOG,
+        I = {
           add: "after",
-          update: R,
+          update: E,
           isHistory: !1,
           replaceExistingViewMode: S,
         },
-        k =
+        T =
           a.type === o("WAWebMsgType").MSG_TYPE.PROTOCOL &&
           ["sender_revoke", "admin_revoke"].includes(a.subtype),
-        I = a;
-      if (!k) {
-        var T = await o(
+        D = a;
+      if (!T) {
+        var x = await o(
             "WAWebApiFilterAndReplaceMessages",
-          ).filterAndReplaceMessages([I]),
-          D = T.newMsgs;
-        if (D.length === 0) return;
-        I = D[0];
+          ).filterAndReplaceMessages([D]),
+          $ = x.newMsgs;
+        if ($.length === 0) return;
+        D = $[0];
       }
-      var x = await o("WAWebHandleForMessageRange").handleForActiveMessageRange(
+      var P = await o("WAWebHandleForMessageRange").handleForActiveMessageRange(
           n,
-          I,
+          D,
         ),
-        $ = i === "scheduledMsgReveal";
+        N = i === "scheduledMsgReveal";
       if (
         !(
-          !$ &&
-          x.has(
+          !N &&
+          P.has(
             o("WAWebHandleForMessageRangeEnums").ActiveRangeHandlerAction
               .DropMessage,
           )
         )
       ) {
-        var P = x.has(
-            o("WAWebHandleForMessageRangeEnums").ActiveRangeHandlerAction
-              .SkipUI,
-          ),
-          N = !1;
+        var M =
+            L ||
+            P.has(
+              o("WAWebHandleForMessageRangeEnums").ActiveRangeHandlerAction
+                .SkipUI,
+            ),
+          w = !1;
         try {
           (o("WAWebMsgGetters").getIsStatus(a) &&
             (await o("WAWebBackendApi").frontendSendAndReceive(
               "handleStatusUpdate",
-              { rawMsg: I, checksum: null, isMsgUpdate: !1 },
+              { rawMsg: D, checksum: null, isMsgUpdate: !1 },
             )),
             await o("WAPromiseLoop").promiseLoop(
               async function (e, t, a) {
@@ -110,15 +114,15 @@ __d(
                 );
                 try {
                   var l;
-                  if (R)
+                  if (E)
                     try {
-                      ((I = await o("WAWebDBProcessMessage").updateMessage(I)),
+                      ((D = await o("WAWebDBProcessMessage").updateMessage(D)),
                         (l = !1));
                     } catch (e) {
                       if (
                         e instanceof
                           o("WAWebDBProcessMessage").NoMessageToUpdateError &&
-                        L
+                        k
                       )
                         ((l = !0),
                           o("WALogger").LOG(
@@ -129,12 +133,12 @@ __d(
                           ));
                       else throw e;
                     }
-                  if (!R || l === !0)
-                    if (k) {
+                  if (!E || l === !0)
+                    if (T) {
                       var p,
-                        _ = r("nullthrows")(I.t, "revoke timestamp is null"),
+                        _ = r("nullthrows")(D.t, "revoke timestamp is null"),
                         f = r("nullthrows")(
-                          I.protocolMessageKey,
+                          D.protocolMessageKey,
                           "revoke target is null",
                         ),
                         g = await o(
@@ -142,14 +146,14 @@ __d(
                         ).processRevokeMsgsAndGetCleanupEligibleKeys([
                           {
                             revokeMsgKey: f,
-                            newMsgKey: I.id,
+                            newMsgKey: D.id,
                             timestamp: _,
-                            subtype: I.subtype,
+                            subtype: D.subtype,
                             authenticatedSender:
-                              (p = I.senderWithDevice) != null
+                              (p = D.senderWithDevice) != null
                                 ? p
-                                : o("WAWebMsgGetters").getSender(I),
-                            sender: I.author,
+                                : o("WAWebMsgGetters").getSender(D),
+                            sender: D.author,
                             revokeTimestamp: _,
                           },
                         ]),
@@ -171,18 +175,18 @@ __d(
                         ));
                     } else
                       try {
-                        (await o("WAWebDBProcessMessage").storeMessages([I], n),
-                          (N = !0),
-                          I.type === o("WAWebMsgType").MSG_TYPE.CIPHERTEXT &&
+                        (await o("WAWebDBProcessMessage").storeMessages([D], n),
+                          (w = !0),
+                          D.type === o("WAWebMsgType").MSG_TYPE.CIPHERTEXT &&
                             o(
                               "WAWebHandlePlaceholderWam",
-                            ).postPlaceholderActivityAddEvent([I]));
+                            ).postPlaceholderActivityAddEvent([D]));
                       } catch (e) {
                         if (
                           e instanceof
                           o("WAWebDBProcessMessage").DuplicateMessageError
                         )
-                          I.type === o("WAWebMsgType").MSG_TYPE.CIPHERTEXT
+                          D.type === o("WAWebMsgType").MSG_TYPE.CIPHERTEXT
                             ? o("WALogger").LOG(
                                 u ||
                                   (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -195,25 +199,25 @@ __d(
                                     "storeMessages loop: detect resend message",
                                   ])),
                               ),
-                              (I = await o(
+                              (D = await o(
                                 "WAWebDBProcessMessage",
-                              ).updateMessage(I)),
-                              (E.update = !0));
+                              ).updateMessage(D)),
+                              (I.update = !0));
                         else throw e;
                       }
-                  if (I.type === o("WAWebMsgType").MSG_TYPE.GROUPS_V4_INVITE) {
-                    var y = I.id.toString();
+                  if (D.type === o("WAWebMsgType").MSG_TYPE.GROUPS_V4_INVITE) {
+                    var y = D.id.toString();
                     await o(
                       "WAWebApiGroupInviteV4Store",
                     ).persistGroupInviteV4Msg(y, {
                       id: y,
-                      from: I.from.toString(),
-                      to: I.to.toString(),
-                      groupId: I.inviteGrp,
-                      expiration: parseInt(String(I.inviteCodeExp), 10),
+                      from: D.from.toString(),
+                      to: D.to.toString(),
+                      groupId: D.inviteGrp,
+                      expiration: parseInt(String(D.inviteCodeExp), 10),
                       expired:
                         o("WATimeUtils").unixTime() >=
-                        parseInt(String(I.inviteCodeExp), 10),
+                        parseInt(String(D.inviteCodeExp), 10),
                     });
                   }
                   e();
@@ -257,32 +261,32 @@ __d(
                     " skipUI=",
                     "",
                   ])),
-                I.id.id,
+                D.id.id,
                 n.toLogString(),
-                I.type,
-                I.subtype,
-                R,
-                P,
+                D.type,
+                D.subtype,
+                E,
+                M,
               )
               .tags("messaging"));
           try {
-            var M,
-              w = ((M = I.threadIds) != null ? M : []).map(function (e) {
+            var A,
+              F = ((A = D.threadIds) != null ? A : []).map(function (e) {
                 return e.toString();
               });
             (await o("WAWebBackendApi").frontendSendAndReceive(
               "checkOrphanMutations",
               {
-                msgIds: [I.id.toString()],
+                msgIds: [D.id.toString()],
                 chatIds: [n.toString()],
-                threadIds: w,
+                threadIds: F,
               },
             ),
               await o(
                 "WAWebCheckUpdateOrphanReactions",
-              ).checkUpdateForOrphanReactions([I.id.toString()]));
+              ).checkUpdateForOrphanReactions([D.id.toString()]));
           } catch (e) {
-            var A = r("getErrorSafe")(e);
+            var O = r("getErrorSafe")(e);
             o("WALogger")
               .ERROR(
                 _ ||
@@ -291,20 +295,20 @@ __d(
                     " chat=",
                     "",
                   ])),
-                String(I.id),
+                String(D.id),
                 String(n),
               )
-              .catching(A);
+              .catching(O);
           }
-          var F = !1;
+          var B = !1;
           if (
             i === "createChat" &&
-            I.type !== o("WAWebMsgType").MSG_TYPE.CHAT &&
+            D.type !== o("WAWebMsgType").MSG_TYPE.CHAT &&
             n.isRegularUser()
           ) {
-            var O = await o("WAWebApiChatCommon").getChatRecord(n);
-            O == null &&
-              ((F = !0),
+            var W = await o("WAWebApiChatCommon").getChatRecord(n);
+            W == null &&
+              ((B = !0),
               o("WALogger").WARN(
                 f ||
                   (f = babelHelpers.taggedTemplateLiteralLoose([
@@ -314,20 +318,20 @@ __d(
                 n.toLogString(),
               ));
           }
-          !P &&
-            !F &&
+          !M &&
+            !B &&
             (await o("WAWebBackendApi").frontendSendAndReceive(
               "processMultipleMessages",
               {
                 chatId: n,
                 msgObjs: [
-                  babelHelpers.extends({}, I, {
+                  babelHelpers.extends({}, D, {
                     recvFresh: !0,
                     isNewMsg: !0,
-                    isNewlyStored: N,
+                    isNewlyStored: w,
                   }),
                 ],
-                meta: E,
+                meta: I,
                 processMessagesOrigin: i,
                 chatMsgsCollection: null,
                 preserveOrder: v,
@@ -345,12 +349,12 @@ __d(
                   " chat: ",
                   " Error: PreviousMsgNotUpdatableError",
                 ])),
-              String(I.id),
+              String(D.id),
               String(n),
             );
             return;
           }
-          var B = r("getErrorSafe")(e);
+          var q = r("getErrorSafe")(e);
           r("gkx")("9092")
             ? o("WALogger")
                 .WARN(
@@ -363,11 +367,11 @@ __d(
                       ", stack: ",
                       "",
                     ])),
-                  String(I.id),
+                  String(D.id),
                   String(n),
-                  B.name,
-                  B.message,
-                  B.stack,
+                  q.name,
+                  q.message,
+                  q.stack,
                 )
                 .tags("messaging")
                 .sendLogs(
@@ -384,11 +388,11 @@ __d(
                       ", stack: ",
                       "",
                     ])),
-                  String(I.id),
+                  String(D.id),
                   String(n),
-                  B.name,
-                  B.message,
-                  B.stack,
+                  q.name,
+                  q.message,
+                  q.stack,
                 )
                 .tags("messaging");
         }

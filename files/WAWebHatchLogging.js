@@ -49,7 +49,7 @@ __d(
       );
     }
     function f(e, t) {
-      Re(e, {
+      Le(e, {
         hatchUserJourneyMetadata:
           t != null ? JSON.stringify({ browser_surface: t }) : void 0,
       });
@@ -61,13 +61,13 @@ __d(
       if (!(!t.isEligible || o.trim() === "")) {
         var a = g.get(e);
         ((r = a) == null ? void 0 : r.has(o)) !== !0 &&
-          Re(e, { hatchUserJourneyMetadata: n }) &&
+          Le(e, { hatchUserJourneyMetadata: n }) &&
           (a == null && ((a = new Set()), g.set(e, a)), a.add(o));
       }
     }
     function y(e) {
       try {
-        Re(
+        Le(
           e === "surface_impression"
             ? o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
                 .IDEA_SURFACE_IMPRESSION
@@ -89,23 +89,23 @@ __d(
       } catch (e) {}
     }
     function C(e) {
-      Re(
+      Le(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .REQUEST_WELCOME_MSG_SENT,
         e,
       );
     }
     function b(e) {
-      Re(
+      Le(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.TAP_UNLINK_BUTTON,
         e,
       );
     }
     function v(e) {
-      Re(o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.UNLINK_SUCCESS, e);
+      Le(o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.UNLINK_SUCCESS, e);
     }
     function S(e, t, n) {
-      Re(
+      Le(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .HITL_BOTTOM_SHEET_IMPRESSION,
         babelHelpers.extends({}, n, { hitlIsMulti: e, hitlTypes: R(t) }),
@@ -119,48 +119,55 @@ __d(
         .join(", ");
     }
     function L(e) {
-      Re(
+      Le(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .HITL_DETAIL_IMPRESSION,
         babelHelpers.extends({}, e, { hitlIsMulti: !1 }),
       );
     }
     function E(e, t) {
-      Re(
+      Le(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.HITL_LEGAL_LINK_TAP,
         babelHelpers.extends({}, t, { hitlLegalLink: e }),
       );
     }
-    function k(e, t) {
-      Re(
+    function k(e) {
+      Le(
+        o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
+          .HITL_CHECKOUT_PREVIEW_TAP,
+        e,
+      );
+    }
+    function I(e, t) {
+      Le(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .HITL_PAYMENT_DETAILS_IMPRESSION,
         babelHelpers.extends({}, t, { hitlIsMulti: !1, hitlTypes: R([e]) }),
       );
     }
-    function I(e, t) {
-      Re(
+    function T(e, t) {
+      Le(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .HITL_CART_DETAILS_IMPRESSION,
         babelHelpers.extends({}, t, { hitlIsMulti: !1, hitlTypes: R([e]) }),
       );
     }
-    function T(e, t) {
-      Re(
+    function D(e, t) {
+      Le(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .HITL_ORDER_SUMMARY_IMPRESSION,
         babelHelpers.extends({}, t, { hitlIsMulti: !1, hitlTypes: R([e]) }),
       );
     }
-    function D(e, t) {
-      Re(
+    function x(e, t) {
+      Le(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .HITL_WALLET_PICKER_IMPRESSION,
         babelHelpers.extends({}, t, { hitlIsMulti: !1, hitlTypes: R([e]) }),
       );
     }
-    function x(e, t, n) {
-      Re(
+    function $(e, t, n) {
+      Le(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .HITL_WALLET_CARD_SELECTED,
         babelHelpers.extends({}, n, {
@@ -180,8 +187,8 @@ __d(
         }),
       );
     }
-    function $(e, t, n) {
-      Re(
+    function P(e, t, n) {
+      Le(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.HITL_DECISION_TAP,
         babelHelpers.extends({}, n, {
           rawHitlAlwaysScope: t,
@@ -189,8 +196,8 @@ __d(
         }),
       );
     }
-    function P(e, t, n) {
-      Re(
+    function N(e, t, n) {
+      Le(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE.HITL_DECISION_RESULT,
         babelHelpers.extends({}, n, {
           hatchUserJourneyMetadata: o(
@@ -208,7 +215,7 @@ __d(
         }),
       );
     }
-    var N = {
+    var M = {
         card_impression: (u = o("WAWebWamEnumHatchActionType"))
           .HATCH_ACTION_TYPE.SECURE_CREDENTIAL_CARD_IMPRESSION,
         card_tap: u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_CARD_TAP,
@@ -231,24 +238,24 @@ __d(
           u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_DELETE_CANCEL_TAP,
         delete_success: u.HATCH_ACTION_TYPE.SECURE_CREDENTIAL_DELETE_SUCCESS,
       },
-      M = {
+      w = {
         chat: o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.CHAT,
         settings: o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT
           .SETTINGS,
       },
-      w = {
+      A = {
         chat: o("WAWebWamEnumTsSurface").TS_SURFACE.CHAT_THREAD,
         settings: o("WAWebWamEnumTsSurface").TS_SURFACE.CHAT_INFO_PAGE,
       };
-    function A(e, t, n) {
-      Re(N[e], O(t, n));
+    function F(e, t, n) {
+      Le(M[e], B(t, n));
     }
-    function F(t, n, r) {
+    function O(t, n, r) {
       try {
-        Re(
+        Le(
           o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
             .SECURE_CREDENTIAL_SAVE_ERROR,
-          babelHelpers.extends({}, O(n, r), {
+          babelHelpers.extends({}, B(n, r), {
             hatchUserJourneyMetadata: JSON.stringify({
               secure_credential_failure_reason: t.reason,
               secure_credential_failure_reason_raw: t.raw,
@@ -266,8 +273,8 @@ __d(
         } catch (e) {}
       }
     }
-    function O(e, t) {
-      var n = { featureEntryPoint: M[e], hatchSurface: w[e] };
+    function B(e, t) {
+      var n = { featureEntryPoint: w[e], hatchSurface: A[e] };
       return (
         (t == null ? void 0 : t.kind) === "custom_connector" &&
           ((n.connectorType = o(
@@ -277,7 +284,7 @@ __d(
         n
       );
     }
-    var B = {
+    var W = {
         connect_message_impression:
           u.HATCH_ACTION_TYPE.CONNECTOR_CONNECT_MESSAGE_IMPRESSION,
         connect_message_tapped:
@@ -319,41 +326,41 @@ __d(
         disconnect_cancel_tap:
           u.HATCH_ACTION_TYPE.CONNECTOR_DISCONNECT_CANCEL_TAP,
       },
-      W = {
+      q = {
         web: (c = o("WAWebWamEnumConnectorType")).CONNECTOR_TYPE.WEB,
         native: c.CONNECTOR_TYPE.NATIVE,
         device: c.CONNECTOR_TYPE.DEVICE,
         custom: c.CONNECTOR_TYPE.CUSTOM,
       },
-      q = {
+      U = {
         new_auth_needed: o("WAWebWamEnumConnectorPermissionFlow")
           .CONNECTOR_PERMISSION_FLOW.NEW_AUTH_NEEDED,
         device: o("WAWebWamEnumConnectorPermissionFlow")
           .CONNECTOR_PERMISSION_FLOW.DEVICE,
       };
-    function U(e, t) {
+    function V(e, t) {
       if (o("WAWebHatchFrontendGating").isHatchConnectorsEnabled()) {
         var n = t == null ? void 0 : t.connectorType,
           r = t == null ? void 0 : t.permissionFlow;
-        Re(B[e], {
+        Le(W[e], {
           connectorId: t == null ? void 0 : t.connectorId,
           connectorPermissionDecisionType:
             t == null ? void 0 : t.permissionDecisionType,
-          connectorPermissionFlow: r != null ? q[r] : void 0,
+          connectorPermissionFlow: r != null ? U[r] : void 0,
           connectorPermissionType: t == null ? void 0 : t.permissionType,
-          connectorType: n != null ? W[n] : void 0,
+          connectorType: n != null ? q[n] : void 0,
           featureEntryPoint:
             (t == null ? void 0 : t.featureEntryPoint) != null
-              ? M[t.featureEntryPoint]
+              ? w[t.featureEntryPoint]
               : void 0,
-          hatchUserJourneyMetadata: V(
+          hatchUserJourneyMetadata: H(
             t == null ? void 0 : t.failure,
             t == null ? void 0 : t.entry,
           ),
         });
       }
     }
-    function V(e, t) {
+    function H(e, t) {
       if (!(e == null && t == null)) {
         var n = {};
         return (
@@ -366,13 +373,13 @@ __d(
         );
       }
     }
-    var H = new Set();
-    function G(e, t) {
+    var G = new Set();
+    function z(e, t) {
       !o("WAWebHatchFrontendGating").isHatchConnectorsEnabled() ||
-        H.has(e) ||
-        (H.add(e), U("connect_message_impression", t));
+        G.has(e) ||
+        (G.add(e), V("connect_message_impression", t));
     }
-    var z = {
+    var j = {
       muse_library_tap: u.HATCH_ACTION_TYPE.MUSE_LIBRARY_TAP,
       muse_library_artifact_tab_tap:
         u.HATCH_ACTION_TYPE.MUSE_LIBRARY_ARTIFACT_TAB_TAP,
@@ -412,10 +419,10 @@ __d(
       artifact_renamed: u.HATCH_ACTION_TYPE.ARTIFACT_RENAMED,
       artifact_pinned: u.HATCH_ACTION_TYPE.ARTIFACT_PINNED,
     };
-    function j(e, t) {
-      Re(z[e], { featureEntryPoint: M[t] });
+    function K(e, t) {
+      Le(j[e], { featureEntryPoint: w[t] });
     }
-    function K(e) {
+    function Q(e) {
       r("ArtifactSharedFalcoEvent").log(function () {
         return {
           ai_session_id: o(
@@ -425,19 +432,19 @@ __d(
         };
       });
     }
-    function Q(e, t) {
-      Re(
+    function X(e, t) {
+      Le(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .ARTIFACT_OVERFLOW_MENU_TAP,
         {
-          featureEntryPoint: M[t],
+          featureEntryPoint: w[t],
           hatchUserJourneyMetadata: JSON.stringify({ share_gate: e }),
         },
       );
     }
-    function X(e) {
+    function Y(e) {
       try {
-        Re(
+        Le(
           e.outcome === "success"
             ? o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
                 .SUBSCRIPTION_READ_SUCCESS
@@ -445,12 +452,12 @@ __d(
                 .SUBSCRIPTION_READ_ERROR,
           {
             hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.CHAT_INFO_PAGE,
-            hatchUserJourneyMetadata: JSON.stringify(Y(e)),
+            hatchUserJourneyMetadata: JSON.stringify(J(e)),
           },
         );
       } catch (e) {}
     }
-    function Y(e) {
+    function J(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -492,7 +499,7 @@ __d(
         );
       })(e);
     }
-    var J = {
+    var Z = {
         category_tap: u.HATCH_ACTION_TYPE.PERMISSION_CATEGORY_TAP,
         default_selected: u.HATCH_ACTION_TYPE.PERMISSION_DEFAULT_SELECTED,
         granular_mode_selected:
@@ -502,31 +509,31 @@ __d(
         reset_tap: u.HATCH_ACTION_TYPE.PERMISSIONS_RESET_TAP,
         update_error: u.HATCH_ACTION_TYPE.PERMISSION_UPDATE_ERROR,
       },
-      Z = {
+      ee = {
         connector: "connector",
         protocol: "protocol",
         schedule: "scheduled_task",
         space: "space",
         website: "website",
       },
-      ee = {
+      te = {
         connector_default: "connector_default",
         network_default: "web_access_default",
       };
-    function te(e) {
+    function ne(e) {
       try {
-        if (ne(e)) return;
-        Re(J[e.action], {
+        if (re(e)) return;
+        Le(Z[e.action], {
           featureEntryPoint:
             e.action === "impression"
               ? o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.SETTINGS
               : void 0,
           hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.PERMISSIONS_HATCH,
-          hatchUserJourneyMetadata: le(re(e)),
+          hatchUserJourneyMetadata: se(oe(e)),
         });
       } catch (e) {}
     }
-    function ne(e) {
+    function re(e) {
       return (
         e.action === "update_error" &&
         o("WAWebHatchPermissionsFailureReason").hatchPermissionsFailureReason(
@@ -534,7 +541,7 @@ __d(
         ) == null
       );
     }
-    function re(e) {
+    function oe(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -563,7 +570,7 @@ __d(
         ) {
           var n = e.field,
             r = e.mode;
-          return { permission_field: ee[n], permission_mode: r };
+          return { permission_field: te[n], permission_mode: r };
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -571,7 +578,7 @@ __d(
           "owner" in e
         ) {
           var a = e.owner;
-          return { permission_owner: Z[a] };
+          return { permission_owner: ee[a] };
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -581,7 +588,7 @@ __d(
         ) {
           var i = e.mode,
             l = e.owner;
-          return { permission_mode: i, permission_owner: Z[l] };
+          return { permission_mode: i, permission_owner: ee[l] };
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -609,7 +616,7 @@ __d(
         );
       })(e);
     }
-    var oe = {
+    var ae = {
       delete_cancel_tap: u.HATCH_ACTION_TYPE.SCHEDULED_TASK_DELETE_CANCEL_TAP,
       delete_confirm_tap: u.HATCH_ACTION_TYPE.SCHEDULED_TASK_DELETE_CONFIRM_TAP,
       delete_error: u.HATCH_ACTION_TYPE.SCHEDULED_TASK_DELETE_ERROR,
@@ -620,20 +627,20 @@ __d(
       run_tap: u.HATCH_ACTION_TYPE.SCHEDULED_TASK_RUN_TAP,
       task_tap: u.HATCH_ACTION_TYPE.SCHEDULED_TASK_TAP,
     };
-    function ae(e) {
+    function ie(e) {
       try {
-        Re(oe[e.action], {
+        Le(ae[e.action], {
           featureEntryPoint:
             e.action === "impression"
               ? o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.SETTINGS
               : void 0,
           hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE
             .SCHEDULED_TASKS_HATCH,
-          hatchUserJourneyMetadata: le(ie(e)),
+          hatchUserJourneyMetadata: se(le(e)),
         });
       } catch (e) {}
     }
-    function ie(e) {
+    function le(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -687,7 +694,7 @@ __d(
         );
       })(e);
     }
-    function le(e) {
+    function se(e) {
       var t = Object.keys(e)
         .filter(function (t) {
           return e[t] != null;
@@ -703,18 +710,18 @@ __d(
             ),
           );
     }
-    function se(e, t) {
+    function ue(e, t) {
       try {
-        return Re(e, {
+        return Le(e, {
           featureEntryPoint: o("WAWebWamEnumFeatureEntryPoint")
             .FEATURE_ENTRY_POINT.CHAT,
-          hatchUserJourneyMetadata: le(t),
+          hatchUserJourneyMetadata: se(t),
         });
       } catch (e) {
         return !1;
       }
     }
-    var ue = {
+    var ce = {
       discard_tap: u.HATCH_ACTION_TYPE.IDENTITY_DISCARD_TAP,
       document_tap: u.HATCH_ACTION_TYPE.IDENTITY_DOCUMENT_TAP,
       edit_tap: u.HATCH_ACTION_TYPE.IDENTITY_EDIT_TAP,
@@ -722,20 +729,20 @@ __d(
       save_error: u.HATCH_ACTION_TYPE.IDENTITY_SAVE_ERROR,
       save_success: u.HATCH_ACTION_TYPE.IDENTITY_SAVE_SUCCESS,
     };
-    function ce(e) {
+    function de(e) {
       try {
         if (!o("WAWebHatchFrontendGating").isHatchIdentityEnabled()) return;
-        Re(ue[e.action], {
+        Le(ce[e.action], {
           featureEntryPoint:
             e.action === "impression"
               ? o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.SETTINGS
               : void 0,
           hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.IDENTITY_HATCH,
-          hatchUserJourneyMetadata: JSON.stringify(de(e)),
+          hatchUserJourneyMetadata: JSON.stringify(me(e)),
         });
       } catch (e) {}
     }
-    function de(e) {
+    function me(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -772,7 +779,7 @@ __d(
         );
       })(e);
     }
-    var me = {
+    var pe = {
       agent_reset_confirm_tap: u.HATCH_ACTION_TYPE.AGENT_RESET_CONFIRM_TAP,
       agent_reset_error: u.HATCH_ACTION_TYPE.AGENT_RESET_ERROR,
       agent_reset_success: u.HATCH_ACTION_TYPE.AGENT_RESET_SUCCESS,
@@ -803,20 +810,20 @@ __d(
       import_upload_tap: u.HATCH_ACTION_TYPE.IMPORT_UPLOAD_TAP,
       impression: u.HATCH_ACTION_TYPE.DATA_CONTROLS_IMPRESSION,
     };
-    function pe(e) {
+    function _e(e) {
       try {
-        Re(me[e.action], {
+        Le(pe[e.action], {
           featureEntryPoint:
             e.action === "impression"
               ? o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.SETTINGS
               : void 0,
           hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE
             .DATA_CONTROLS_HATCH,
-          hatchUserJourneyMetadata: le(_e(e)),
+          hatchUserJourneyMetadata: se(fe(e)),
         });
       } catch (e) {}
     }
-    function _e(e) {
+    function fe(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -911,42 +918,42 @@ __d(
         );
       })(e);
     }
-    function fe(e) {
+    function ge(e) {
       try {
-        Re(
+        Le(
           o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
             .SETTING_PAGE_IMPRESSION,
           {
             featureEntryPoint: o("WAWebWamEnumFeatureEntryPoint")
               .FEATURE_ENTRY_POINT.CHAT,
             hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.CHAT_INFO_PAGE,
-            hatchUserJourneyMetadata: le({ rows_shown: e.join(",") }),
+            hatchUserJourneyMetadata: se({ rows_shown: e.join(",") }),
           },
         );
       } catch (e) {}
     }
-    var ge = {
+    var he = {
         impression: u.HATCH_ACTION_TYPE.ACTIVITY_IMPRESSION,
         item_tap: u.HATCH_ACTION_TYPE.ACTIVITY_ITEM_TAP,
       },
-      he = {
+      ye = {
         complete: "complete",
         failed: "error",
         in_progress: "in_progress",
       };
-    function ye(e) {
+    function Ce(e) {
       try {
-        Re(ge[e.action], {
+        Le(he[e.action], {
           featureEntryPoint:
             e.action === "impression"
               ? o("WAWebWamEnumFeatureEntryPoint").FEATURE_ENTRY_POINT.SETTINGS
               : void 0,
           hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.ACTIVITY_HATCH,
-          hatchUserJourneyMetadata: le(Ce(e)),
+          hatchUserJourneyMetadata: se(be(e)),
         });
       } catch (e) {}
     }
-    function Ce(e) {
+    function be(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -962,7 +969,7 @@ __d(
           "goalState" in e
         ) {
           var n = e.goalState;
-          return { item_status: n == null ? null : he[n] };
+          return { item_status: n == null ? null : ye[n] };
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -970,7 +977,7 @@ __d(
         );
       })(e);
     }
-    var be = new Set([
+    var ve = new Set([
       "browser",
       "checkout",
       "connector",
@@ -980,7 +987,7 @@ __d(
       "tool",
       "warning",
     ]);
-    function ve(e) {
+    function Se(e) {
       try {
         e: {
           var t = e;
@@ -992,14 +999,14 @@ __d(
           ) {
             var n = t.listState,
               r = t.entryPoint;
-            Re(
+            Le(
               o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
                 .APPROVAL_HISTORY_IMPRESSION,
               {
-                featureEntryPoint: M[r],
+                featureEntryPoint: w[r],
                 hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE
                   .APPROVAL_HISTORY_HATCH,
-                hatchUserJourneyMetadata: le({ list_state: n }),
+                hatchUserJourneyMetadata: se({ list_state: n }),
               },
             );
             break e;
@@ -1011,16 +1018,16 @@ __d(
           ) {
             var a,
               i = t.record;
-            Re(
+            Le(
               o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
                 .APPROVAL_HISTORY_ITEM_TAP,
               {
                 hatchSurface: o("WAWebWamEnumTsSurface").TS_SURFACE
                   .APPROVAL_HISTORY_HATCH,
-                hatchUserJourneyMetadata: le({
+                hatchUserJourneyMetadata: se({
                   approval_status: i.status,
                   approval_type:
-                    i.iconKey != null && be.has(i.iconKey) ? i.iconKey : null,
+                    i.iconKey != null && ve.has(i.iconKey) ? i.iconKey : null,
                 }),
                 rawHitlDecisionKind: (a = i.decision) != null ? a : void 0,
               },
@@ -1034,14 +1041,14 @@ __d(
         }
       } catch (e) {}
     }
-    function Se(e, t) {
+    function Re(e, t) {
       try {
         var n;
-        return Re(e, {
+        return Le(e, {
           aiSessionId: (n = t.aiSessionId) != null ? n : void 0,
           featureEntryPoint: t.featureEntryPoint,
           hatchSurface: t.hatchSurface,
-          hatchUserJourneyMetadata: le(t.fields),
+          hatchUserJourneyMetadata: se(t.fields),
         });
       } catch (e) {
         return (
@@ -1058,7 +1065,7 @@ __d(
         );
       }
     }
-    function Re(e, t) {
+    function Le(e, t) {
       var n, r, a, i, l;
       if (!o("WAWebHatchFrontendGating").isHatchIntegrationEnabled()) return !1;
       var s = new (o("WAWebHatchUserJourneyWamEvent").HatchUserJourneyWamEvent)(
@@ -1122,30 +1129,31 @@ __d(
       (l.logHatchHitlBottomSheetImpression = S),
       (l.logHatchHitlDetailImpression = L),
       (l.logHatchHitlLegalLinkTap = E),
-      (l.logHatchHitlPaymentDetailsImpression = k),
-      (l.logHatchHitlCartDetailsImpression = I),
-      (l.logHatchHitlOrderSummaryImpression = T),
-      (l.logHatchHitlWalletPickerImpression = D),
-      (l.logHatchHitlWalletCardSelected = x),
-      (l.logHatchHitlDecisionTap = $),
-      (l.logHatchHitlDecisionResult = P),
-      (l.logHatchSecureCredential = A),
-      (l.logHatchSecureCredentialSaveError = F),
-      (l.logHatchConnector = U),
-      (l.logHatchConnectorCardImpression = G),
-      (l.logHatchArtifact = j),
-      (l.logHatchArtifactShared = K),
-      (l.logHatchArtifactMenuOpened = Q),
-      (l.logHatchSubscriptionRead = X),
-      (l.logHatchPermission = te),
-      (l.logHatchScheduledTasks = ae),
-      (l.logHatchShoppingJourney = se),
-      (l.logHatchIdentity = ce),
-      (l.logHatchDataControls = pe),
-      (l.logHatchSettingPageImpression = fe),
-      (l.logHatchActivity = ye),
-      (l.logHatchApprovalHistory = ve),
-      (l.logHatchConnectionsJourney = Se));
+      (l.logHatchHitlCheckoutPreviewTap = k),
+      (l.logHatchHitlPaymentDetailsImpression = I),
+      (l.logHatchHitlCartDetailsImpression = T),
+      (l.logHatchHitlOrderSummaryImpression = D),
+      (l.logHatchHitlWalletPickerImpression = x),
+      (l.logHatchHitlWalletCardSelected = $),
+      (l.logHatchHitlDecisionTap = P),
+      (l.logHatchHitlDecisionResult = N),
+      (l.logHatchSecureCredential = F),
+      (l.logHatchSecureCredentialSaveError = O),
+      (l.logHatchConnector = V),
+      (l.logHatchConnectorCardImpression = z),
+      (l.logHatchArtifact = K),
+      (l.logHatchArtifactShared = Q),
+      (l.logHatchArtifactMenuOpened = X),
+      (l.logHatchSubscriptionRead = Y),
+      (l.logHatchPermission = ne),
+      (l.logHatchScheduledTasks = ie),
+      (l.logHatchShoppingJourney = ue),
+      (l.logHatchIdentity = de),
+      (l.logHatchDataControls = _e),
+      (l.logHatchSettingPageImpression = ge),
+      (l.logHatchActivity = Ce),
+      (l.logHatchApprovalHistory = Se),
+      (l.logHatchConnectionsJourney = Re));
   },
   98,
 );

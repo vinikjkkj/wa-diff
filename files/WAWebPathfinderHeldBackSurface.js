@@ -105,7 +105,7 @@ __d(
         var o = n();
         return o != null && o.isConnected && o.contains(t);
       }
-      return r != null && Z(t, r);
+      return r != null && ee(t, r);
     }
     function T(e) {
       for (var t = e; t != null; t = t.parentElement)
@@ -193,7 +193,7 @@ __d(
     }
     function q(e) {
       var t = U(function () {
-          return Y(e, null);
+          return J(e, null);
         }, !0),
         n = c.some(function (n) {
           return (
@@ -204,7 +204,7 @@ __d(
             }, !1) &&
             (!t ||
               U(function () {
-                return Y(n, null);
+                return J(n, null);
               }, !1))
           );
         });
@@ -264,17 +264,20 @@ __d(
     function z(e) {
       G = e;
     }
-    function j(e) {
+    function j() {
+      return d;
+    }
+    function K(e) {
       for (var t, n = c.length - 1; n >= 0; n--) {
         var r = c[n];
-        if (Y(r, e)) return r.name;
+        if (J(r, e)) return r.name;
       }
       return e != null && (t = G == null ? void 0 : G(e)) != null ? t : null;
     }
-    function K(e) {
+    function Q(e) {
       return c
         .filter(function (t) {
-          return Y(t, e);
+          return J(t, e);
         })
         .map(function (e) {
           var t = e.name,
@@ -282,15 +285,15 @@ __d(
           return { name: t, token: n };
         });
     }
-    function Q() {
+    function X() {
       return new Set(
         c.map(function (e) {
           return e.token;
         }),
       );
     }
-    function X(e) {
-      var t = e.heldBackSurface !== void 0 ? e.heldBackSurface : j();
+    function Y(e) {
+      var t = e.heldBackSurface !== void 0 ? e.heldBackSurface : K();
       return (
         t != null ||
         h(e.screenName) ||
@@ -298,7 +301,7 @@ __d(
         H(e.screenName) != null
       );
     }
-    function Y(e, t) {
+    function J(e, t) {
       var n = e.getRoot,
         r = e.holdsUntilRootAttached,
         o = e.rootTestId;
@@ -308,12 +311,12 @@ __d(
           ? r
           : t instanceof Node && a.contains(t);
       }
-      return o == null || (r && !J(o)) ? !0 : Z(t, o);
+      return o == null || (r && !Z(o)) ? !0 : ee(t, o);
     }
-    function J(e) {
+    function Z(e) {
       return document.querySelector('[data-testid="' + e + '"]') != null;
     }
-    function Z(e, t) {
+    function ee(e, t) {
       return (
         e instanceof Element && e.closest('[data-testid="' + t + '"]') != null
       );
@@ -338,10 +341,11 @@ __d(
       (l.getHoldEndedSince = V),
       (l.captureHeldBackScreen = H),
       (l.setHeldPopupLookup = z),
-      (l.captureHeldBackSurface = j),
-      (l.getCoveringHeldBackHolds = K),
-      (l.getActiveHeldBackTokens = Q),
-      (l.isHeldBackEvent = X));
+      (l.getHeldBackEntryToken = j),
+      (l.captureHeldBackSurface = K),
+      (l.getCoveringHeldBackHolds = Q),
+      (l.getActiveHeldBackTokens = X),
+      (l.isHeldBackEvent = Y));
   },
   98,
 );

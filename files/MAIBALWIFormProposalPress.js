@@ -71,70 +71,71 @@ __d(
     function f(e) {
       return _.get(e);
     }
-    function g(e, t, n, r, o) {
-      var a = h(e, t, n, r, o);
-      _.set(r, a);
-      var i = function () {
-        _.get(r) === a && _.delete(r);
+    function g(e, t, n, r, o, a) {
+      a === void 0 && (a = null);
+      var i = h(e, t, n, r, o, a);
+      _.set(r, i);
+      var l = function () {
+        _.get(r) === i && _.delete(r);
       };
-      return (a.then(i, i), a);
+      return (i.then(l, l), i);
     }
-    async function h(t, n, r, a, i) {
-      var l = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway(),
-        _ = l.status === "OK" ? l.gateway : null,
-        f = _ == null ? void 0 : _.applyCommand;
-      if (_ == null || f == null) return e(r, "FORM_NOT_RESOLVED");
-      if (_.form !== t) return e(r, "STALE_FORM");
+    async function h(t, n, r, a, i, l) {
+      var _ = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway(),
+        f = _.status === "OK" ? _.gateway : null,
+        g = f == null ? void 0 : f.applyCommand;
+      if (f == null || g == null) return e(r, "FORM_NOT_RESOLVED");
+      if (f.form !== t) return e(r, "STALE_FORM");
       if (n == null) return e(r, "INVALID_COMMAND");
-      var g = _.getReceipt == null ? void 0 : _.getReceipt(n.field, a);
-      if (g != null)
+      var h = f.getReceipt == null ? void 0 : f.getReceipt(n.field, a);
+      if (h != null)
         return {
           isReplay: !0,
-          result: { action: r, isRounded: !1, receipt: g },
+          result: { action: r, isRounded: !1, receipt: h },
         };
-      var h = null,
-        y;
+      var y = null,
+        C;
       try {
-        ((h = _.previewCommand == null ? void 0 : _.previewCommand(n.field, n)),
-          (y = f(n.field, n, a, i)));
+        ((y = f.previewCommand == null ? void 0 : f.previewCommand(n.field, n)),
+          (C = g(n.field, n, a, i, l)));
       } catch (t) {
         return (p(t), e(r, "INVALID_COMMAND"));
       }
-      var C;
+      var b;
       try {
-        C = await y;
+        b = await C;
       } catch (e) {
         if ((p(e), n.field === "goal")) {
-          var b,
-            v =
-              ((b = h) == null ? void 0 : b.status) === "ok" &&
-              h.field === "goal"
-                ? h.display
+          var v,
+            S =
+              ((v = y) == null ? void 0 : v.status) === "ok" &&
+              y.field === "goal"
+                ? y.display
                 : { from: n.fromGoal, requested: n.toGoal, to: n.fromGoal };
-          C = {
-            display: v,
+          b = {
+            display: S,
             field: "goal",
             from: n.fromGoal,
             reason: "COMMIT_FAILED",
             requested: n.toGoal,
             status: "committed_unsettled",
-            to: m(_, n.field, n.fromGoal),
+            to: m(f, n.field, n.fromGoal),
           };
         } else if (n.field === "cta") {
-          var S,
-            R =
-              ((S = h) == null ? void 0 : S.status) === "ok" &&
-              h.field === "cta"
-                ? h.display
+          var R,
+            L =
+              ((R = y) == null ? void 0 : R.status) === "ok" &&
+              y.field === "cta"
+                ? y.display
                 : { from: n.fromCTA, requested: n.toCTA, to: n.fromCTA };
-          C = {
-            display: R,
+          b = {
+            display: L,
             field: "cta",
             from: n.fromCTA,
             reason: "COMMIT_FAILED",
             requested: n.toCTA,
             status: "committed_unsettled",
-            to: m(_, n.field, n.fromCTA),
+            to: m(f, n.field, n.fromCTA),
           };
         } else if (
           n.field === "audience_age" ||
@@ -143,59 +144,59 @@ __d(
           n.field === "audience_interests" ||
           n.field === "audience_location"
         ) {
-          var L,
-            E =
-              ((L = h) == null ? void 0 : L.status) === "ok" &&
-              h.field === n.field
-                ? h.display
+          var E,
+            k =
+              ((E = y) == null ? void 0 : E.status) === "ok" &&
+              y.field === n.field
+                ? y.display
                 : { from: n.from, requested: n.to, to: n.from };
-          C = {
-            display: E,
+          b = {
+            display: k,
             field: n.field,
             from: n.from,
             reason: "COMMIT_FAILED",
             requested: n.to,
             status: "committed_unsettled",
-            to: m(_, n.field, n.from),
+            to: m(f, n.field, n.from),
           };
         } else if (n.field === "daily_budget" || n.field === "duration_days") {
-          var k =
+          var I =
               n.field === "duration_days"
                 ? [n.fromDays, n.toDays]
                 : [n.fromMinor, n.toMinor],
-            I = k[0],
-            T = k[1],
-            D = {
-              from: I,
+            T = I[0],
+            D = I[1],
+            x = {
+              from: T,
               reason: "COMMIT_FAILED",
-              requested: T,
+              requested: D,
               status: "committed_unsettled",
-              to: d(_, n.field, I),
+              to: d(f, n.field, T),
             };
-          C =
+          b =
             n.field === "duration_days"
-              ? babelHelpers.extends({}, D, { field: "duration_days" })
-              : babelHelpers.extends({}, D, { field: "daily_budget" });
+              ? babelHelpers.extends({}, x, { field: "duration_days" })
+              : babelHelpers.extends({}, x, { field: "daily_budget" });
         } else
           n.field === "start_date"
-            ? (C = {
+            ? (b = {
                 field: "start_date",
                 from: n.fromDate,
                 reason: "COMMIT_FAILED",
                 requested: n.toDate,
                 status: "committed_unsettled",
-                to: m(_, n.field, n.fromDate),
+                to: m(f, n.field, n.fromDate),
               })
             : s(0, 184319, n.field);
       }
-      var x = c(h, C),
-        $ = u(h, C),
-        P = n.mode === "direct",
-        N = { action: r, isClamped: x, isDirect: P, isRounded: $, receipt: C };
+      var $ = c(y, b),
+        P = u(y, b),
+        N = n.mode === "direct",
+        M = { action: r, isClamped: $, isDirect: N, isRounded: P, receipt: b };
       return (
-        C.status !== "refused" &&
-          o("MAIBALWIFormProposalForm").rememberLWIFormProposalResult(a, N),
-        { isReplay: !1, result: N }
+        b.status !== "refused" &&
+          o("MAIBALWIFormProposalForm").rememberLWIFormProposalResult(a, M),
+        { isReplay: !1, result: M }
       );
     }
     ((l.isLWIRoundingOnly = u),

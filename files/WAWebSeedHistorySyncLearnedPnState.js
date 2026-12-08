@@ -36,27 +36,31 @@ __d(
         if (n.length !== 0) {
           var a = await o("WAWebModelStorageUtils")
             .getStorage()
-            .lock(["contact"], async function () {
-              var e = await r("WAWebLidAwareContactsDB").bulkGet(
-                  n.map(function (e) {
-                    var t = e.lid;
-                    return t;
-                  }),
-                ),
-                t = n.filter(function (t, n) {
-                  var r;
-                  return (
-                    ((r = e[n]) == null ? void 0 : r.learnedPnState) == null
-                  );
-                });
-              return (
-                t.length > 0 &&
-                  (await r(
-                    "WAWebLidAwareContactsDB",
-                  ).bulkCreateOrMergeLidLearnedPnStates(t)),
-                t
-              );
-            })
+            .lock(
+              ["contact"],
+              async function () {
+                var e = await r("WAWebLidAwareContactsDB").bulkGet(
+                    n.map(function (e) {
+                      var t = e.lid;
+                      return t;
+                    }),
+                  ),
+                  t = n.filter(function (t, n) {
+                    var r;
+                    return (
+                      ((r = e[n]) == null ? void 0 : r.learnedPnState) == null
+                    );
+                  });
+                return (
+                  t.length > 0 &&
+                    (await r(
+                      "WAWebLidAwareContactsDB",
+                    ).bulkCreateOrMergeLidLearnedPnStates(t)),
+                  t
+                );
+              },
+              "seedHistorySyncLearnedPnState",
+            )
             .catch(function (t) {
               return (
                 o("WALogger")

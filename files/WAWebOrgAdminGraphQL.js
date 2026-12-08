@@ -517,7 +517,7 @@ __d(
             : t.nodes;
       if (a == null) throw xe(r == null ? void 0 : r.error_reason);
       var i = a.flatMap(function (e) {
-        var t;
+        var t, n, r;
         return Ge(
           e.gid,
           e.subject,
@@ -527,6 +527,7 @@ __d(
             return Ke(e.lid, e.role);
           }),
           e.roster_partial,
+          (n = (r = e.picture) == null ? void 0 : r.uri) != null ? n : null,
         );
       });
       return (Ie("xwa_org_get.managed_groups", "groups=" + i.length), i);
@@ -939,26 +940,24 @@ __d(
             pictureURI: o != null ? o : null,
           };
     }
-    function Ge(e, t, n, r, o, a) {
-      var i = ze(e, t, n, r, o, a);
-      return i == null ? [] : [i];
+    function Ge(e, t, n, r, o, a, i) {
+      var l = ze(e, t, n, r, o, a, i);
+      return l == null ? [] : [l];
     }
-    function ze(e, t, n, r, o, a) {
+    function ze(e, t, n, r, o, a, i) {
       if (e == null || t == null || n == null || r == null) return null;
-      var i = {
+      var l = {
         gid: e,
         subject: t,
         creationTimestampS: n,
         participantCount: r,
       };
-      if (o == null)
-        return a === void 0
-          ? i
-          : babelHelpers.extends({}, i, { rosterPartial: a });
-      var l = babelHelpers.extends({}, i, { participants: o });
-      return a === void 0
-        ? l
-        : babelHelpers.extends({}, l, { rosterPartial: a });
+      return (
+        o != null && (l = babelHelpers.extends({}, l, { participants: o })),
+        a !== void 0 && (l = babelHelpers.extends({}, l, { rosterPartial: a })),
+        i !== void 0 && (l = babelHelpers.extends({}, l, { pictureURI: i })),
+        l
+      );
     }
     function je(e, t, n, r, a, i, l) {
       if (e == null || e === "" || t == null || r == null) return [];

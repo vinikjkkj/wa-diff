@@ -83,6 +83,7 @@ __d(
                   }));
               }
             },
+            "applyOrgMemberDelta",
           ),
         s
       );
@@ -119,6 +120,7 @@ __d(
                 };
               }
             },
+            "applyOrgMemberLidChange",
           ),
         i
       );

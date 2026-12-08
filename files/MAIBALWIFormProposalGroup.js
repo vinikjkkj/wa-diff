@@ -5,36 +5,42 @@ __d(
     "use strict";
     var e,
       s =
-        '{"actionable":[],"applied":[],"attempts":[],"deselected":[],"pressed":false,"running":false}',
+        '{"actionable":[],"applied":[],"attempts":[],"deselected":[],"pressCount":0,"pressDone":null,"pressed":false,"pressOutcomes":[],"running":false,"undoCount":0,"undoDone":null,"undoOutcomes":[]}',
       u = new Map(),
       c = new Map(),
       d = new Set(),
       m = new Set(),
-      p = new Set();
-    function _() {
-      p.forEach(function (e) {
+      p = new Map(),
+      _ = new Map(),
+      f = new Map(),
+      g = new Map(),
+      h = new Map(),
+      y = new Map(),
+      C = new Set();
+    function b() {
+      C.forEach(function (e) {
         return e();
       });
     }
-    function f(e, t) {
+    function v(e, t) {
       r("FBLogger")("maiba_lwi_form_sync").mustfix(
         "A proposal group %s threw %s",
         e,
         r("getErrorSafe")(t).name,
       );
     }
-    function g(e) {
+    function S(e) {
       return (
-        p.add(e),
+        C.add(e),
         function () {
-          p.delete(e);
+          C.delete(e);
         }
       );
     }
-    function h(e, t) {
+    function R(e, t) {
       return e + "\n" + t;
     }
-    function y(e) {
+    function L(e) {
       var t;
       return e.botResponseId != null && e.botResponseId !== ""
         ? e.botResponseId
@@ -42,7 +48,7 @@ __d(
           ? t
           : "";
     }
-    function C(e, t, n, r) {
+    function E(e, t, n, r) {
       var o,
         a = (o = u.get(e)) != null ? o : [],
         i = a.findIndex(function (e) {
@@ -55,9 +61,9 @@ __d(
           return e.index - t.index;
         }),
         u.set(e, a),
-        _());
+        b());
     }
-    function b(e, t, n, r) {
+    function k(e, t, n, r) {
       var o = u.get(e);
       if (o != null) {
         var a = o.findIndex(function (e) {
@@ -76,107 +82,130 @@ __d(
             });
             l.length === 0 ? u.delete(e) : u.set(e, l);
           } else ((o[a] = i), u.set(e, o));
-          _();
+          b();
         }
       }
     }
-    function v(e, t, n, r, o, a) {
-      C(e, t, n, {
+    function I(e, t, n, r, o, a) {
+      E(e, t, n, {
         dismiss: o,
         press: r != null ? r : void 0,
         pressForm: a != null ? a : void 0,
       });
     }
-    function S(e, t, n) {
-      b(e, t, ["dismiss", "press", "pressForm"], function (e) {
+    function T(e, t, n) {
+      k(e, t, ["dismiss", "press", "pressForm"], function (e) {
         return e.dismiss === n;
       });
     }
-    function R(e, t, n, r, o) {
-      C(e, t, n, { form: r, undo: o });
+    function D(e, t, n, r, o) {
+      E(e, t, n, { form: r, undo: o });
     }
-    function L(e, t, n) {
-      b(e, t, ["form", "undo"], function (e) {
+    function x(e, t, n) {
+      k(e, t, ["form", "undo"], function (e) {
         return e.undo === n;
       });
     }
-    function E(e, t) {
+    function $(e, t) {
       var n,
         r = (n = c.get(e)) != null ? n : new Set();
-      (r.has(t) ? r.delete(t) : r.add(t), c.set(e, r), _());
+      (r.has(t) ? r.delete(t) : r.add(t), c.set(e, r), b());
     }
-    function k(e) {
-      var t,
-        n,
-        r = (t = u.get(e)) != null ? t : [];
-      return JSON.stringify({
-        actionable: r
-          .filter(function (e) {
-            return e.dismiss != null;
-          })
-          .map(function (e) {
-            return e.attempt;
-          }),
-        applied: r
-          .filter(function (e) {
-            return e.undo != null;
-          })
-          .map(function (e) {
-            return e.attempt;
-          }),
-        attempts: r
-          .filter(function (e) {
-            return e.press != null;
-          })
-          .map(function (e) {
-            return e.attempt;
-          }),
-        deselected: Array.from((n = c.get(e)) != null ? n : []).sort(),
-        pressed: m.has(e),
-        running: d.has(e),
+    function P(e) {
+      return [].concat(e).sort(function (e, t) {
+        return e.index - t.index;
       });
     }
-    function I(t) {
-      var r;
-      if (d.has(t)) return (e || (e = n("Promise"))).resolve();
-      (d.add(t), _());
-      var a = !1,
-        i = new Map(),
-        l = ((r = u.get(t)) != null ? r : []).filter(function (e) {
-          return e.press != null;
+    function N(e) {
+      var t,
+        n,
+        r,
+        o,
+        a,
+        i,
+        l,
+        s,
+        C = (t = u.get(e)) != null ? t : [];
+      return JSON.stringify({
+        actionable: C.filter(function (e) {
+          return e.dismiss != null;
+        }).map(function (e) {
+          return e.attempt;
         }),
-        s = (e || (e = n("Promise"))).resolve(),
-        c = function (n) {
-          s = s.then(function () {
-            var e,
-              r = (e = u.get(t)) != null ? e : [],
-              o = r.find(function (e) {
-                return e.attempt === n.attempt;
-              });
-            if ((o == null ? void 0 : o.press) != null) {
-              var l;
-              try {
-                l = o.press();
-              } catch (e) {
-                f("press", e);
-                return;
-              }
-              return l.then(
-                function (e) {
-                  e && ((a = !0), i.set(o.attempt, o.pressForm));
-                },
-                function (e) {
-                  f("press", e);
-                },
-              );
-            }
-          });
+        applied: C.filter(function (e) {
+          return e.undo != null;
+        }).map(function (e) {
+          return e.attempt;
+        }),
+        attempts: C.filter(function (e) {
+          return e.press != null;
+        }).map(function (e) {
+          return e.attempt;
+        }),
+        deselected: Array.from((n = c.get(e)) != null ? n : []).sort(),
+        pressCount: (r = p.get(e)) != null ? r : 0,
+        pressDone: (o = h.get(e)) != null ? o : null,
+        pressed: m.has(e),
+        pressOutcomes: P((a = _.get(e)) != null ? a : []),
+        running: d.has(e),
+        undoCount: (i = f.get(e)) != null ? i : 0,
+        undoDone: (l = y.get(e)) != null ? l : null,
+        undoOutcomes: P((s = g.get(e)) != null ? s : []),
+      });
+    }
+    function M(t, r) {
+      var a, i;
+      r === void 0 && (r = null);
+      var l = ((a = u.get(t)) != null ? a : []).filter(function (e) {
+        return e.press != null;
+      });
+      if (d.has(t) || l.length === 0)
+        return (e || (e = n("Promise"))).resolve();
+      d.add(t);
+      var s = !1,
+        c = new Map();
+      (p.set(t, l.length), _.set(t, []), h.set(t, 0), b());
+      var f = (i = _.get(t)) != null ? i : [],
+        g = function () {
+          var e;
+          (h.set(t, ((e = h.get(t)) != null ? e : 0) + 1), b());
         };
-      for (var p of l) c(p);
-      var g = function () {
-        if (a) {
+      function y(e) {
+        var n,
+          o = (n = u.get(t)) != null ? n : [],
+          a = o.find(function (t) {
+            return t.attempt === e.attempt;
+          });
+        if ((a == null ? void 0 : a.press) != null) {
+          var i;
+          try {
+            i = a.press(r);
+          } catch (e) {
+            v("press", e);
+            return;
+          }
+          return i.then(
+            function (e) {
+              (f.push(babelHelpers.extends({}, e, { index: a.index })),
+                e.isTaken && ((s = !0), c.set(a.attempt, a.pressForm)));
+            },
+            function (e) {
+              v("press", e);
+            },
+          );
+        }
+      }
+      var C = (e || (e = n("Promise"))).resolve(),
+        S = function (t) {
+          C = C.then(function () {
+            return y(t);
+          }).then(g, g);
+        };
+      for (var R of l) S(R);
+      var L = function () {
+        if (s) {
           var e = new Map();
-          i.forEach(function (t, n) {
+          c.forEach(function (t, n) {
             t != null && e.set(n, t);
           });
           for (var n of (r = u.get(t)) != null ? r : []) {
@@ -187,66 +216,75 @@ __d(
             o("MAIBALWIFormProposalForm").captureLWIFormApplySnapshot(e, t);
           });
         }
-        (a && m.add(t), d.delete(t), _());
+        (s && m.add(t), h.delete(t), d.delete(t), b());
       };
-      return s.then(g, g);
+      return C.then(L, L);
     }
-    function T(t) {
-      var r;
-      if (d.has(t)) return (e || (e = n("Promise"))).resolve();
-      var a = ((r = u.get(t)) != null ? r : [])
+    function w(t, r) {
+      var a, i;
+      if ((r === void 0 && (r = null), d.has(t)))
+        return (e || (e = n("Promise"))).resolve();
+      var l = ((a = u.get(t)) != null ? a : [])
         .filter(function (e) {
           return e.undo != null && e.form != null;
         })
         .reverse();
       if (
-        a.some(function (e) {
+        l.length === 0 ||
+        l.some(function (e) {
           return o("MAIBALWIFormProposalForm").isLWIApplySnapshotDirty(
             e.attempt,
           );
         })
       )
         return (e || (e = n("Promise"))).resolve();
-      (d.add(t), _());
-      var i = (e || (e = n("Promise"))).resolve(),
-        l = !1;
-      a.forEach(function (e, n) {
-        i = i.then(function () {
-          var r;
-          if (!l) {
-            var a = (r = u.get(t)) != null ? r : [],
-              i = a.find(function (t) {
+      (d.add(t), f.set(t, l.length), g.set(t, []), y.set(t, 0), b());
+      var s = (i = g.get(t)) != null ? i : [],
+        c = function () {
+          var e;
+          (y.set(t, ((e = y.get(t)) != null ? e : 0) + 1), b());
+        },
+        m = (e || (e = n("Promise"))).resolve(),
+        p = !1;
+      l.forEach(function (e, n) {
+        ((m = m.then(function () {
+          var a;
+          if (!p) {
+            var i = (a = u.get(t)) != null ? a : [],
+              l = i.find(function (t) {
                 return t.attempt === e.attempt;
               });
-            if ((i == null ? void 0 : i.undo) == null || i.form == null) {
-              l = !0;
+            if ((l == null ? void 0 : l.undo) == null || l.form == null) {
+              p = !0;
               return;
             }
-            var s = i.undo;
+            var c = l.undo;
             n > 0 &&
               o("MAIBALWIFormProposalForm").refreshLWIFormApplySnapshot(
-                i.form,
-                i.attempt,
+                l.form,
+                l.attempt,
               );
-            var c;
+            var d;
             try {
-              c = s();
+              d = c(r);
             } catch (e) {
-              ((l = !0), f("undo", e));
+              ((p = !0), v("undo", e));
               return;
             }
-            return c.then(
+            return d.then(
               function (e) {
-                e || (l = !0);
+                (s.push(babelHelpers.extends({}, e, { index: l.index })),
+                  e.isTaken || (p = !0));
               },
               function (e) {
-                ((l = !0), f("undo", e));
+                ((p = !0), v("undo", e));
               },
             );
           }
-        });
+        })),
+          (m = m.then(c, c)));
       });
-      var s = function () {
+      var _ = function () {
         for (var e of (n = u.get(t)) != null ? n : []) {
           var n;
           e.undo != null &&
@@ -256,11 +294,11 @@ __d(
               e.attempt,
             );
         }
-        (d.delete(t), _());
+        (y.delete(t), d.delete(t), b());
       };
-      return i.then(s, s);
+      return m.then(_, _);
     }
-    function D(e) {
+    function A(e) {
       if (d.has(e)) return 0;
       var t = 0;
       for (var n of [].concat((r = u.get(e)) != null ? r : [])) {
@@ -269,28 +307,38 @@ __d(
           try {
             (n.dismiss(), t++);
           } catch (e) {
-            f("dismiss", e);
+            v("dismiss", e);
           }
       }
       return t;
     }
-    function x() {
-      (u.clear(), c.clear(), m.clear(), d.clear(), p.clear());
+    function F() {
+      (u.clear(),
+        c.clear(),
+        p.clear(),
+        _.clear(),
+        h.clear(),
+        m.clear(),
+        f.clear(),
+        g.clear(),
+        y.clear(),
+        d.clear(),
+        C.clear());
     }
     ((l.EMPTY_LWI_PROPOSAL_GROUP_STATE = s),
-      (l.subscribeToLWIProposalGroups = g),
-      (l.getLWIProposalGroupKey = h),
-      (l.getLWIProposalReplyKey = y),
-      (l.registerLWIProposalGroupPress = v),
-      (l.unregisterLWIProposalGroupPress = S),
-      (l.registerLWIProposalGroupUndo = R),
-      (l.unregisterLWIProposalGroupUndo = L),
-      (l.toggleLWIProposalGroupRow = E),
-      (l.readLWIProposalGroupState = k),
-      (l.pressLWIProposalGroup = I),
-      (l.pressLWIProposalGroupUndo = T),
-      (l.dismissLWIProposalGroup = D),
-      (l.resetLWIProposalGroupsForTest = x));
+      (l.subscribeToLWIProposalGroups = S),
+      (l.getLWIProposalGroupKey = R),
+      (l.getLWIProposalReplyKey = L),
+      (l.registerLWIProposalGroupPress = I),
+      (l.unregisterLWIProposalGroupPress = T),
+      (l.registerLWIProposalGroupUndo = D),
+      (l.unregisterLWIProposalGroupUndo = x),
+      (l.toggleLWIProposalGroupRow = $),
+      (l.readLWIProposalGroupState = N),
+      (l.pressLWIProposalGroup = M),
+      (l.pressLWIProposalGroupUndo = w),
+      (l.dismissLWIProposalGroup = A),
+      (l.resetLWIProposalGroupsForTest = F));
   },
   98,
 );

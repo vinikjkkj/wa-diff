@@ -218,9 +218,16 @@ __d(
           o("WAWebPathfinderHeldBackScreen").captureNavigationStep,
         ),
         t = o("WAWebTimeSpentLoggingNavigation").addNavigationListener(S);
-      return function () {
-        (e(), t());
-      };
+      return (
+        o("WAWebPathfinderScreenName").registerTopScreenReader(
+          o("WAWebTimeSpentLoggingNavigation").getTopVisibleSurfaceViewName,
+        ),
+        function () {
+          (e(),
+            t(),
+            o("WAWebPathfinderScreenName").registerTopScreenReader(null));
+        }
+      );
     }
     ((l.noteSessionRotated = m),
       (l.noteUnlockRemountWindow = p),

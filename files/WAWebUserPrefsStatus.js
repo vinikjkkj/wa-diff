@@ -179,49 +179,54 @@ __d(
     async function b() {
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["user-prefs", "contact"], async function () {
-          var e = await g(),
-            t;
-          switch (e) {
-            case o("WAWebUserPrefsStatusType").StatusPrivacySettingType
-              .AllowList:
-              return {
-                setting: o("WAWebUserPrefsStatusType").StatusPrivacySettingType
-                  .AllowList,
-                list: await h(),
-              };
-            case o("WAWebUserPrefsStatusType").StatusPrivacySettingType
-              .DenyList:
-              return (
-                (t = new Set((await y()).map(String))),
-                {
+        .lock(
+          ["user-prefs", "contact"],
+          async function () {
+            var e = await g(),
+              t;
+            switch (e) {
+              case o("WAWebUserPrefsStatusType").StatusPrivacySettingType
+                .AllowList:
+                return {
                   setting: o("WAWebUserPrefsStatusType")
-                    .StatusPrivacySettingType.DenyList,
-                  list: (
-                    await o("WAWebStatusContactUtils").getStatusContacts()
-                  ).filter(function (e) {
-                    var n = e.isUser()
-                        ? o("WAWebApiContact").getAlternateUserWid(
-                            o("WAWebWidFactory").asUserWidOrThrow(e),
-                          )
-                        : null,
-                      r = t.has(e.toString()),
-                      a = n == null ? !1 : t.has(n.toString());
-                    return !r && !a;
-                  }),
-                }
-              );
-            case o("WAWebUserPrefsStatusType").StatusPrivacySettingType.Contact:
-              return {
-                setting: o("WAWebUserPrefsStatusType").StatusPrivacySettingType
-                  .Contact,
-                list: await o("WAWebStatusContactUtils").getStatusContacts(),
-              };
-            case o("WAWebUserPrefsStatusType").StatusPrivacySettingType
-              .CustomList:
-              return v();
-          }
-        });
+                    .StatusPrivacySettingType.AllowList,
+                  list: await h(),
+                };
+              case o("WAWebUserPrefsStatusType").StatusPrivacySettingType
+                .DenyList:
+                return (
+                  (t = new Set((await y()).map(String))),
+                  {
+                    setting: o("WAWebUserPrefsStatusType")
+                      .StatusPrivacySettingType.DenyList,
+                    list: (
+                      await o("WAWebStatusContactUtils").getStatusContacts()
+                    ).filter(function (e) {
+                      var n = e.isUser()
+                          ? o("WAWebApiContact").getAlternateUserWid(
+                              o("WAWebWidFactory").asUserWidOrThrow(e),
+                            )
+                          : null,
+                        r = t.has(e.toString()),
+                        a = n == null ? !1 : t.has(n.toString());
+                      return !r && !a;
+                    }),
+                  }
+                );
+              case o("WAWebUserPrefsStatusType").StatusPrivacySettingType
+                .Contact:
+                return {
+                  setting: o("WAWebUserPrefsStatusType")
+                    .StatusPrivacySettingType.Contact,
+                  list: await o("WAWebStatusContactUtils").getStatusContacts(),
+                };
+              case o("WAWebUserPrefsStatusType").StatusPrivacySettingType
+                .CustomList:
+                return v();
+            }
+          },
+          "readStatusPrivacyList",
+        );
     }
     async function v() {
       var e,
@@ -277,16 +282,20 @@ __d(
     async function T() {
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["user-prefs"], async function () {
-          var e = await g(),
-            t = await h(),
-            n = await y(),
-            r = await C();
-          return babelHelpers.extends(
-            { setting: e, allowList: t, denyList: n },
-            r != null ? { customLists: r } : {},
-          );
-        });
+        .lock(
+          ["user-prefs"],
+          async function () {
+            var e = await g(),
+              t = await h(),
+              n = await y(),
+              r = await C();
+            return babelHelpers.extends(
+              { setting: e, allowList: t, denyList: n },
+              r != null ? { customLists: r } : {},
+            );
+          },
+          "readStatusPrivacySettings",
+        );
     }
     async function D() {
       var e = o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.get(
@@ -327,23 +336,27 @@ __d(
         i = n.keepPendingRotation;
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["user-prefs"], async function () {
-          var t = await D();
-          if (!(i && (t.rotateKey || r !== x))) {
-            var n = t.rotateKey ? new Set() : t.senderKey;
-            (e
-              .filter(function (e) {
-                return !O(String(e), a);
-              })
-              .forEach(function (e) {
-                n.add(String(e));
-              }),
-              await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
-                o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS.STATUS_SENDER_KEY,
-                { rotateKey: !1, senderKey: n },
-              ));
-          }
-        });
+        .lock(
+          ["user-prefs"],
+          async function () {
+            var t = await D();
+            if (!(i && (t.rotateKey || r !== x))) {
+              var n = t.rotateKey ? new Set() : t.senderKey;
+              (e
+                .filter(function (e) {
+                  return !O(String(e), a);
+                })
+                .forEach(function (e) {
+                  n.add(String(e));
+                }),
+                await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
+                  o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS.STATUS_SENDER_KEY,
+                  { rotateKey: !1, senderKey: n },
+                ));
+            }
+          },
+          "markStatusHasSenderKey",
+        );
     }
     function O(e, t) {
       var n;
@@ -354,56 +367,70 @@ __d(
     async function B() {
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["user-prefs"], async function () {
-          (x++,
-            await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
-              o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS.STATUS_SENDER_KEY,
-              { rotateKey: !1, senderKey: new Set() },
-            ));
-        });
+        .lock(
+          ["user-prefs"],
+          async function () {
+            (x++,
+              await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
+                o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS.STATUS_SENDER_KEY,
+                { rotateKey: !1, senderKey: new Set() },
+              ));
+          },
+          "consumeStatusSenderKeyRotation",
+        );
     }
     async function W(e) {
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["user-prefs"], async function () {
-          var t = await D();
-          if (!t.rotateKey) {
-            var n = o("WAWebABProps").getABPropConfigValue(
-                "web_status_sender_key_rotation_enabled",
-              ),
-              r = e.some(function (e) {
-                return t.senderKey.has(String(e)) || (n && $.has(String(e)));
-              });
-            r &&
-              (await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
-                o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS.STATUS_SENDER_KEY,
-                { rotateKey: !0, senderKey: new Set() },
-              ));
-          }
-        });
+        .lock(
+          ["user-prefs"],
+          async function () {
+            var t = await D();
+            if (!t.rotateKey) {
+              var n = o("WAWebABProps").getABPropConfigValue(
+                  "web_status_sender_key_rotation_enabled",
+                ),
+                r = e.some(function (e) {
+                  return t.senderKey.has(String(e)) || (n && $.has(String(e)));
+                });
+              r &&
+                (await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
+                  o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS.STATUS_SENDER_KEY,
+                  { rotateKey: !0, senderKey: new Set() },
+                ));
+            }
+          },
+          "markStatusSenderKeyRotate",
+        );
     }
     async function q(e) {
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["user-prefs"], async function () {
-          var t = await D();
-          (P++,
-            e.forEach(function (e) {
-              if (
-                (t.senderKey.delete(String(e)), N.set(String(e), P), e.isUser())
-              ) {
-                var n = o("WAWebApiContact").getAlternateDeviceWid(
-                  o("WAWebWidFactory").createDeviceWidFromWidOrThrow(e),
-                );
-                n != null &&
-                  (t.senderKey.delete(String(n)), N.set(String(n), P));
-              }
-            }),
-            await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
-              o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS.STATUS_SENDER_KEY,
-              { rotateKey: t.rotateKey, senderKey: t.senderKey },
-            ));
-        });
+        .lock(
+          ["user-prefs"],
+          async function () {
+            var t = await D();
+            (P++,
+              e.forEach(function (e) {
+                if (
+                  (t.senderKey.delete(String(e)),
+                  N.set(String(e), P),
+                  e.isUser())
+                ) {
+                  var n = o("WAWebApiContact").getAlternateDeviceWid(
+                    o("WAWebWidFactory").createDeviceWidFromWidOrThrow(e),
+                  );
+                  n != null &&
+                    (t.senderKey.delete(String(n)), N.set(String(n), P));
+                }
+              }),
+              await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
+                o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS.STATUS_SENDER_KEY,
+                { rotateKey: t.rotateKey, senderKey: t.senderKey },
+              ));
+          },
+          "forgetStatusSenderKeys",
+        );
     }
     async function U(e, t) {
       var n = await V(e),
@@ -435,43 +462,49 @@ __d(
     async function H(e, t) {
       return o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["user-prefs"], async function () {
-          var n = await D(),
-            a = G(e, n.senderKey);
-          if (t === "preview" || e.aliasResolution === "unresolved")
-            return { before: a, after: a, changed: !1 };
-          var i = new Set(n.senderKey),
-            l = !1;
-          if (
-            (e.all.forEach(function (e) {
-              l = i.delete(e) || l;
-            }),
-            !l)
-          )
-            return { before: a, after: a, changed: !1 };
-          var s = { rotateKey: n.rotateKey, senderKey: i };
-          await o("WAWebApiUserPrefs").createOrReplaceUserPref({
-            key: o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS.STATUS_SENDER_KEY,
-            value: s,
-          });
-          try {
-            o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.applyCommittedSet(
-              o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS.STATUS_SENDER_KEY,
-              s,
-            );
-          } catch (e) {
-            o("WALogger")
-              .WARN(
-                u ||
-                  (u = babelHelpers.taggedTemplateLiteralLoose([
-                    "UserPrefsStatus: durable sender-key reset committed, cache sync failed",
-                  ])),
-              )
-              .catching(r("getErrorSafe")(e))
-              .sendLogs("status-sender-key-cache-sync-failed");
-          }
-          return { before: a, after: G(e, i), changed: !0 };
-        });
+        .lock(
+          ["user-prefs"],
+          async function () {
+            var n = await D(),
+              a = G(e, n.senderKey);
+            if (t === "preview" || e.aliasResolution === "unresolved")
+              return { before: a, after: a, changed: !1 };
+            var i = new Set(n.senderKey),
+              l = !1;
+            if (
+              (e.all.forEach(function (e) {
+                l = i.delete(e) || l;
+              }),
+              !l)
+            )
+              return { before: a, after: a, changed: !1 };
+            var s = { rotateKey: n.rotateKey, senderKey: i };
+            await o("WAWebApiUserPrefs").createOrReplaceUserPref({
+              key: o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS.STATUS_SENDER_KEY,
+              value: s,
+            });
+            try {
+              o(
+                "WAWebUserPrefsIndexedDBStorage",
+              ).userPrefsIdb.applyCommittedSet(
+                o("WAWebUserPrefsKeys").BACKEND_ONLY_KEYS.STATUS_SENDER_KEY,
+                s,
+              );
+            } catch (e) {
+              o("WALogger")
+                .WARN(
+                  u ||
+                    (u = babelHelpers.taggedTemplateLiteralLoose([
+                      "UserPrefsStatus: durable sender-key reset committed, cache sync failed",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e))
+                .sendLogs("status-sender-key-cache-sync-failed");
+            }
+            return { before: a, after: G(e, i), changed: !0 };
+          },
+          "applyStatusSenderKeyDistribution",
+        );
     }
     function G(e, t) {
       var n = e.alternate;

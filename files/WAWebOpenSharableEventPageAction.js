@@ -1,7 +1,6 @@
 __d(
   "WAWebOpenSharableEventPageAction",
   [
-    "Promise",
     "WAWebAdaptiveLayoutGatingUtils",
     "WAWebCmd",
     "WAWebDrawerManager",
@@ -21,23 +20,23 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e,
-      s,
-      u = s || (s = o("react")),
-      c = o("WAWebSharableEventExternalStore").createSharableEventStore(null),
+      s = e || (e = o("react")),
+      u = o("WAWebSharableEventExternalStore").createSharableEventStore(null),
+      c,
       d = null,
       m = null;
     function p(e, t, n) {
       !o("WAWebSharableEventGatingUtils").isEventsV2OnCompanionEnabledForAction(
         "open-page",
       ) ||
-        c.get() === e ||
+        u.get() === e ||
         ((d = t != null ? t : null),
         (m = n == null ? null : { eventId: e, source: n }),
         L(e),
         o("WAWebDrawerManager").DrawerManager.openDrawerMid(
           o("WAWebAdaptiveLayoutGatingUtils").shouldUseDrawerDescriptor()
             ? { descriptorType: "sharable_event_page", eventId: e }
-            : u.jsx(r("WAWebSharableEventPageLoadable"), { eventId: e }, e),
+            : s.jsx(r("WAWebSharableEventPageLoadable"), { eventId: e }, e),
           { disableRotateFocus: !0, transition: "none" },
         ),
         o("WAWebMarkSharableEventSeenAction").markSharableEventSeen(e),
@@ -74,7 +73,7 @@ __d(
     function y() {
       var e = d;
       ((d = null), (m = null));
-      var t = c.get();
+      var t = u.get();
       (t != null &&
         o("WAWebSharableEventPageLoadAction").clearSharableEventPageLoadState(
           t,
@@ -91,7 +90,7 @@ __d(
               descriptorType: "mid_drawer_empty_state",
               navBarItem: o("WAWebNavBarTypes").NavBarItems.Events,
             }
-          : u.jsx(o("WAWebMidDrawerEmptyState.react").MidDrawerEmptyState, {
+          : s.jsx(o("WAWebMidDrawerEmptyState.react").MidDrawerEmptyState, {
               type: o("WAWebNavBarTypes").NavBarItems.Events,
             }),
         { disableRotateFocus: !0, transition: "none" },
@@ -102,24 +101,24 @@ __d(
     }
     function v(e) {
       (o("WAWebSharableEventPageLoadAction").clearSharableEventPageLoadState(e),
-        c.get() === e && ((d = null), (m = null), L(null)));
+        u.get() === e && ((d = null), (m = null), L(null)));
     }
     function S() {
-      return c.get();
+      return u.get();
     }
     function R(e) {
-      return c.subscribe(e);
+      return u.subscribe(e);
     }
-    function L(t) {
-      var r = c.get();
-      (c.set(t),
-        r != null &&
-          r !== t &&
-          (e || (e = n("Promise"))).resolve().then(function () {
-            return o(
-              "WAWebSharableEventLinkPreview",
-            ).dropSharableEventLinkPreview(r);
-          }));
+    function L(e) {
+      u.get() !== e &&
+        (c == null || c(),
+        (c =
+          e == null
+            ? null
+            : o("WAWebSharableEventLinkPreview").retainSharableEventLinkPreview(
+                e,
+              )),
+        u.set(e));
     }
     ((l.openSharableEventPage = p),
       (l.openSharableEventInEventsHome = _),

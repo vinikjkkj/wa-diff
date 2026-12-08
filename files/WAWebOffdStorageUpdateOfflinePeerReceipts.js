@@ -277,18 +277,22 @@ __d(
         await Promise.all([
           o("WAWebModelStorageUtils")
             .getStorage()
-            .lock(["message", "chat"], async function (e) {
-              var t = e[0],
-                n = e[1],
-                r = await N(t, k, h);
-              return (
-                await Promise.all([
-                  t.bulkCreateOrMerge(await U(t, r, C)),
-                  n.bulkCreateOrMerge(P(T, f)),
-                ]),
-                r
-              );
-            })
+            .lock(
+              ["message", "chat"],
+              async function (e) {
+                var t = e[0],
+                  n = e[1],
+                  r = await N(t, k, h);
+                return (
+                  await Promise.all([
+                    t.bulkCreateOrMerge(await U(t, r, C)),
+                    n.bulkCreateOrMerge(P(T, f)),
+                  ]),
+                  r
+                );
+              },
+              "updateOfflinePeerReceipts",
+            )
             .then(function (e) {
               h.size > 0 && I(e);
             }),

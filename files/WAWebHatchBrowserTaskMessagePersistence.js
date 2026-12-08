@@ -6,6 +6,7 @@ __d(
     "WAWebDBMessageUtils",
     "WAWebHatchBrowserTask",
     "WAWebHatchBrowserTaskMessageData",
+    "WAWebHatchBrowserTaskShownText",
     "WAWebHatchBrowserTaskState",
     "WAWebHatchBrowserTaskTerminalState",
     "WAWebHatchLinkedAccountEpoch",
@@ -27,23 +28,35 @@ __d(
     }
     var u = 100;
     function c(e, t, n) {
+      var r;
       o("WAWebHatchLinkedAccountIdentity").watchHatchLinkedAccountChanges();
-      var r = o("WAWebHatchBrowserTask").decodeHatchBrowserTask(e);
+      var a = o("WAWebHatchBrowserTask").decodeHatchBrowserTask(e);
       if (
-        r == null ||
+        a == null ||
         o("WAWebHatchBrowserTaskTerminalState").browserTaskMessageTerminalState(
-          r,
+          a,
         ) == null
       )
         return Promise.resolve(!1);
-      var a = function () {
+      var i = function () {
         return (
           o("WAWebModelStorageUtils").getStorage() === n &&
           o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch() === t
         );
       };
-      return a()
-        ? d(babelHelpers.extends({}, r, { activityTitle: null }), a)
+      return i()
+        ? d(
+            babelHelpers.extends({}, a, {
+              activityTitle: null,
+              title:
+                (r = o(
+                  "WAWebHatchBrowserTaskShownText",
+                ).withoutBrowserTaskMarkup(a.title)) != null
+                  ? r
+                  : "",
+            }),
+            i,
+          )
         : Promise.resolve(!1);
     }
     async function d(e, t) {
@@ -139,35 +152,40 @@ __d(
         d = function () {
           return o("WAWebModelStorageUtils").getStorage() === i && a();
         },
-        m = await i.lock(["message"], async function (e) {
-          var n = e[0],
-            a = await n.get(l, !1);
-          if (
-            (a == null ? void 0 : a.unifiedResponse) == null ||
-            !d() ||
-            (s != null && s !== a.rowId) ||
-            u !== o("WAWebHatchBrowserTaskMessageData").messageIdentity(a) ||
-            (c.kind === "canonical" &&
-              o("WAWebHatchBrowserTaskState").normalizedBrowserTaskID(
-                c.task.browserTaskID,
-              ) !== o("WAWebHatchBrowserTaskState").normalizedBrowserTaskID(t))
-          )
-            return null;
-          var i = o("WAWebHatchBrowserTaskMessageData").mapBrowserTasks(
-            a.unifiedResponse,
-            function (e) {
-              return o("WAWebHatchBrowserTaskState").normalizedBrowserTaskID(
-                e.browser_task_id,
-              ) === o("WAWebHatchBrowserTaskState").normalizedBrowserTaskID(t)
-                ? _(e, c)
-                : e;
-            },
-          );
-          if (o("WADeepEquals").deepEqual(i, a.unifiedResponse)) return null;
-          if ((await n.merge(a.id, { unifiedResponse: i }), !d()))
-            throw r("err")("Browser task message request changed");
-          return i;
-        });
+        m = await i.lock(
+          ["message"],
+          async function (e) {
+            var n = e[0],
+              a = await n.get(l, !1);
+            if (
+              (a == null ? void 0 : a.unifiedResponse) == null ||
+              !d() ||
+              (s != null && s !== a.rowId) ||
+              u !== o("WAWebHatchBrowserTaskMessageData").messageIdentity(a) ||
+              (c.kind === "canonical" &&
+                o("WAWebHatchBrowserTaskState").normalizedBrowserTaskID(
+                  c.task.browserTaskID,
+                ) !==
+                  o("WAWebHatchBrowserTaskState").normalizedBrowserTaskID(t))
+            )
+              return null;
+            var i = o("WAWebHatchBrowserTaskMessageData").mapBrowserTasks(
+              a.unifiedResponse,
+              function (e) {
+                return o("WAWebHatchBrowserTaskState").normalizedBrowserTaskID(
+                  e.browser_task_id,
+                ) === o("WAWebHatchBrowserTaskState").normalizedBrowserTaskID(t)
+                  ? _(e, c)
+                  : e;
+              },
+            );
+            if (o("WADeepEquals").deepEqual(i, a.unifiedResponse)) return null;
+            if ((await n.merge(a.id, { unifiedResponse: i }), !d()))
+              throw r("err")("Browser task message request changed");
+            return i;
+          },
+          "persistHatchBrowserTaskMessage",
+        );
       return m != null && d();
     }
     function _(e, t) {

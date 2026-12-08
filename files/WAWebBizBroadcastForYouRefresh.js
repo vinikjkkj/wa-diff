@@ -128,7 +128,7 @@ __d(
             o = e.source,
             a = e.text;
           return {
-            save: !0,
+            replacesSaved: !0,
             type: "winner",
             winner: {
               assetId: n,
@@ -143,7 +143,7 @@ __d(
           e.outcome === "none"
           ? b(t)
           : t.status === "found"
-            ? { save: !1, type: "winner", winner: v(t.candidate) }
+            ? { replacesSaved: !1, type: "winner", winner: v(t.candidate) }
             : { type: "keep" };
       })(e);
     }
@@ -157,7 +157,7 @@ __d(
         ) {
           var t = e.candidate,
             n = e.higherUnavailable;
-          return { save: !n, type: "winner", winner: v(t) };
+          return { replacesSaved: !n, type: "winner", winner: v(t) };
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -231,20 +231,20 @@ __d(
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
           e.type === "winner" &&
-          e.save === !1 &&
+          e.replacesSaved === !1 &&
           "winner" in e
         ) {
           var o = e.winner;
-          return t != null ? Promise.resolve(null) : L(o, n, r, !1);
+          return t != null ? Promise.resolve(null) : L(o, n, r);
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
           e.type === "winner" &&
-          e.save === !0 &&
+          e.replacesSaved === !0 &&
           "winner" in e
         ) {
           var a = e.winner;
-          return t != null && T(t.record, a) ? R(t, a, n) : L(a, n, r, !0);
+          return t != null && T(t.record, a) ? R(t, a, n) : L(a, n, r);
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -265,16 +265,9 @@ __d(
           { bytes: e.bytes, record: r })
         : null;
     }
-    async function L(e, t, n, r) {
-      var o = await N(e);
-      if (o == null || !$(n)) return null;
-      var a = D(e, t, o.mimetype, n);
-      return r
-        ? E(a, o.bytes)
-        : {
-            bytes: o.bytes,
-            record: babelHelpers.extends({}, a, { imageKey: null }),
-          };
+    async function L(e, t, n) {
+      var r = await N(e);
+      return r == null || !$(n) ? null : E(D(e, t, r.mimetype, n), r.bytes);
     }
     async function E(e, t) {
       return $(e.ownerId)

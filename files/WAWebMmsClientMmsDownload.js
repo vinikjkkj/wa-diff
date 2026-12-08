@@ -102,7 +102,7 @@ __d(
         r = babelHelpers.objectWithoutPropertiesLoose(t, e),
         a = await o("WAWebHttpExtendedFetch").extendedFetch(n, r);
       return (
-        await v({ response: a, functionName: "mmsDownload", url: n }),
+        await R({ response: a, functionName: "mmsDownload", url: n }),
         a.arrayBuffer()
       );
     }
@@ -113,8 +113,10 @@ __d(
         i = e.signal,
         l = e.url;
       try {
-        var s = await self.fetch(l, { signal: i }),
-          u = f(s.headers);
+        var s = await self.fetch(l, { signal: i });
+        (s.ok || (await _({ maxBytes: t, response: s, url: l })),
+          n == null || n(s.headers));
+        var u = h(s.headers);
         if (u > t) {
           var c;
           throw (
@@ -124,32 +126,13 @@ __d(
             })
           );
         }
-        return (
-          await v({
-            response: s,
-            functionName: "mmsDownload",
-            url: l,
-            readText: async function () {
-              return new TextDecoder().decode(
-                await _({
-                  contentLength: u,
-                  maxBytes: t,
-                  onProgress: r("WAWebNoop"),
-                  response: s,
-                  url: l,
-                }),
-              );
-            },
-          }),
-          n == null || n(s.headers),
-          await _({
-            contentLength: u,
-            maxBytes: t,
-            onProgress: a,
-            response: s,
-            url: l,
-          })
-        );
+        return await g({
+          contentLength: u,
+          maxBytes: t,
+          onProgress: a,
+          response: s,
+          url: l,
+        });
       } catch (e) {
         throw r("getErrorSafe")(e).name === o("WAAbortError").ABORT_ERROR
           ? new (o("WAAbortError").AbortError)()
@@ -157,6 +140,54 @@ __d(
       }
     }
     async function _(e) {
+      var t = e.maxBytes,
+        n = e.response,
+        o = e.url,
+        a = !1;
+      try {
+        await R({
+          response: n,
+          functionName: "mmsDownload",
+          url: o,
+          readText: function () {
+            return ((a = !0), f(n, t));
+          },
+        });
+      } finally {
+        if (!a) {
+          var i;
+          await ((i = n.body) == null
+            ? void 0
+            : i.cancel().catch(r("WAWebNoop")));
+        }
+      }
+    }
+    async function f(e, t) {
+      var n,
+        o = (n = e.body) == null ? void 0 : n.getReader();
+      if (o == null) return "";
+      if (h(e.headers) > t) return (await o.cancel().catch(r("WAWebNoop")), "");
+      var a = new Uint8Array(t),
+        i = 0,
+        l = async function () {
+          var e = await o.read(),
+            n = e.done,
+            s = e.value;
+          if (!(n || s == null)) {
+            var u = Math.min(s.byteLength, t - i);
+            if ((a.set(s.subarray(0, u), i), (i += u), u < s.byteLength)) {
+              await o.cancel().catch(r("WAWebNoop"));
+              return;
+            }
+            return l();
+          }
+        };
+      return (
+        await l().catch(r("WAWebNoop")),
+        new TextDecoder().decode(a.subarray(0, i))
+      );
+    }
+    async function g(e) {
       var t,
         n = e.contentLength,
         r = e.maxBytes,
@@ -194,7 +225,7 @@ __d(
         };
       return c(0);
     }
-    function f(e) {
+    function h(e) {
       var t,
         n = parseInt(
           (t = e == null ? void 0 : e.get("content-length")) != null ? t : "",
@@ -202,7 +233,7 @@ __d(
         );
       return Number.isNaN(n) ? 0 : n;
     }
-    function g(e) {
+    function y(e) {
       var t = e.byteRange,
         n = e.debugString,
         r = e.directPath,
@@ -217,7 +248,7 @@ __d(
         p = e.signal,
         _ = e.staticUrl,
         f = e.type,
-        g = h({
+        g = C({
           byteRange: t,
           directPath: r,
           downloadBucket: o,
@@ -228,22 +259,22 @@ __d(
           type: f,
         });
       if (typeof g != "string") return g;
-      var C = y({ byteRange: t, encFilehash: a, type: f });
-      return C instanceof Promise
-        ? C
+      var h = b({ byteRange: t, encFilehash: a, type: f });
+      return h instanceof Promise
+        ? h
         : d({
             url: g,
             signal: p,
             onHeadersReceived: c,
             onProgress: m,
             onData: u,
-            ciphertextValidator: C,
+            ciphertextValidator: h,
             debugString: n,
             maxBytes: l,
             debug: { encFilehash: a, type: f, url: g },
           });
     }
-    function h(e) {
+    function C(e) {
       var t = e.byteRange,
         n = e.directPath,
         a = e.downloadBucket,
@@ -277,7 +308,7 @@ __d(
             babelHelpers.extends({}, m, { directPath: n, encFilehash: i }),
           );
     }
-    function y(e) {
+    function b(e) {
       var t = e.byteRange,
         n = e.encFilehash,
         a = e.type;
@@ -298,13 +329,13 @@ __d(
               );
             };
     }
-    async function C(e) {
+    async function v(e) {
       var t = e.directPath,
         n = e.encFilehash,
         r = e.hostname,
         o = e.signal,
         a = e.type;
-      await S({
+      await L({
         directPath: t,
         encFilehash: n,
         hostname: r,
@@ -313,13 +344,13 @@ __d(
         functionName: "mmsCheckExistence",
       });
     }
-    async function b(e) {
+    async function S(e) {
       var t = e.directPath,
         n = e.encFilehash,
         r = e.hostname,
         a = e.signal,
         i = e.type,
-        l = await S({
+        l = await L({
           directPath: t,
           encFilehash: n,
           hostname: r,
@@ -332,7 +363,7 @@ __d(
         throw new (o("WAWebMediaLoadErrors").UnableToGetContentLengthError)();
       return parseInt(s, 10);
     }
-    async function v(e) {
+    async function R(e) {
       var t = e.functionName,
         n = e.readText,
         r = e.response,
@@ -380,7 +411,7 @@ __d(
                 });
         }
     }
-    async function S(e) {
+    async function L(e) {
       var t = e.directPath,
         n = e.encFilehash,
         a = e.functionName,
@@ -411,12 +442,12 @@ __d(
         method: "HEAD",
         signal: l,
       });
-      return (await v({ response: c, functionName: a, url: u }), c);
+      return (await R({ response: c, functionName: a, url: u }), c);
     }
-    ((l.mms4Download = g),
-      (l.mmsCheckExistence = C),
-      (l.mmsGetEncryptedMediaSize = b),
-      (l.validateMmsResponse = v));
+    ((l.mms4Download = y),
+      (l.mmsCheckExistence = v),
+      (l.mmsGetEncryptedMediaSize = S),
+      (l.validateMmsResponse = R));
   },
   98,
 );

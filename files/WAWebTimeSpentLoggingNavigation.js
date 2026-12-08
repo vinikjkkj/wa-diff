@@ -239,7 +239,7 @@ __d(
           : babelHelpers.extends({}, e, { id: n }),
         a =
           (t = g[g.length - 1]) != null ? t : { surface: "background", id: -1 },
-        i = j();
+        i = K();
       return (g.push(o), x(a, i), n);
     }
     function C(e) {
@@ -265,7 +265,7 @@ __d(
         return;
       }
       var r = g[n],
-        a = j();
+        a = K();
       (g.splice(n, 1), x(r, a));
     }
     var v = [],
@@ -407,7 +407,7 @@ __d(
               (b.unifiedSessionId = C.unifiedSessionId));
           var L = B(
               t,
-              j(),
+              K(),
               (m = y.extras) == null ? void 0 : m.channelWid,
               C.unifiedSessionId,
             ),
@@ -555,10 +555,14 @@ __d(
         }
     }
     function z() {
-      var e = j();
+      var e = K();
       return e == null ? null : { name: W(e), surface: e.surface };
     }
     function j() {
+      var e = K();
+      return e == null ? null : W(e);
+    }
+    function K() {
       for (var e = g.length - 1; e >= 0; e--)
         if (g[e].surface !== "background") return g[e];
       return null;
@@ -572,7 +576,8 @@ __d(
       (l.getLastNavigationSequence = O),
       (l.addNavigationListener = V),
       (l.addNavigationEnqueueListener = H),
-      (l.getTopVisibleSurfaceName = z));
+      (l.getTopVisibleSurfaceName = z),
+      (l.getTopVisibleSurfaceViewName = j));
   },
   98,
 );

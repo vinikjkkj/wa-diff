@@ -70,9 +70,13 @@ __d(
       for (
         var t = await o("WAWebModelStorageUtils")
             .getStorage()
-            .lock(["contact"], function () {
-              return r("WAWebLidAwareContactsDB").all();
-            }),
+            .lock(
+              ["contact"],
+              function () {
+                return r("WAWebLidAwareContactsDB").all();
+              },
+              "debugReadAllContacts",
+            ),
           n = [],
           a = 0;
         a < e;
@@ -102,10 +106,14 @@ __d(
       for (
         var t = await o("WAWebModelStorageUtils")
             .getStorage()
-            .lock(["group-metadata"], function (e) {
-              var t = e[0];
-              return t.all();
-            }),
+            .lock(
+              ["group-metadata"],
+              function (e) {
+                var t = e[0];
+                return t.all();
+              },
+              "debugReadAllGroups",
+            ),
           n = t.filter(function (e) {
             return e.isParentGroup;
           }),

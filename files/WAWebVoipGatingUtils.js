@@ -562,8 +562,11 @@ __d(
         r = e.isGroup;
       return n === !0 ? Te() : t ? Ie() : r ? ke() : xe();
     }
-    function Pe() {
-      return r("justknobx")._("2102") && o("WAWebUA").UA.isFirefox;
+    function Pe(e) {
+      return (
+        e === void 0 && (e = !1),
+        r("justknobx")._("2102") && (o("WAWebUA").UA.isFirefox || (e && Ae()))
+      );
     }
     function Ne() {
       return o("WAWebUA").UA.isSafari;

@@ -431,7 +431,7 @@ __d(
                   "WAWebVoipUiPopoutWindowPortalContainer.react",
                 ).WAWebVoipUiPopoutWindowEventEmitter.trigger(
                   "setPopoutWindowProps",
-                  { callLogMsg: t, popoutWindow: n },
+                  { callLogMsg: t, isAutoPopout: !0, popoutWindow: n },
                 );
               } finally {
                 (o("WAWebVoipPopoutWindowState").setIsAutoPopoutPending(!1),

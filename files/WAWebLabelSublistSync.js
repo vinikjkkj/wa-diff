@@ -289,6 +289,7 @@ __d(
                 }),
                   (l = !0));
               },
+              "updateLabelSublist",
             );
             try {
               l && (i == null || i());
@@ -325,6 +326,7 @@ __d(
                   }),
                 );
               },
+              "removeLabelSublist",
             ),
               o("WAWebBackendApi").frontendFireAndForget(
                 "removeLeadSublistFromCollection",

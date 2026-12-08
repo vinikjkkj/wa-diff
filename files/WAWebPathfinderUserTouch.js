@@ -2,6 +2,7 @@ __d(
   "WAWebPathfinderUserTouch",
   [
     "WAWebPathfinderAccountToken",
+    "WAWebPathfinderEditingStartBinding",
     "WAWebPathfinderHeldBackScreen",
     "WAWebPathfinderHeldBackSurface",
     "WAWebPathfinderLogger",
@@ -438,7 +439,10 @@ __d(
       return t != null && t !== "false";
     }
     function se(e) {
-      if (!(!(e instanceof PointerEvent) || e.button !== 0)) {
+      if (
+        (o("WAWebPathfinderEditingStartBinding").noteFocusPress(e),
+        !(!(e instanceof PointerEvent) || e.button !== 0))
+      ) {
         var t = z(e.target);
         if (
           t != null &&

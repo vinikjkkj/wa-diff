@@ -241,6 +241,7 @@ __d(
                   (C.length > 0 && (await n.bulkUpdate(C)),
                     p.length > 0 && (await t.bulkRemove(p)));
                 },
+                "persistAppliedSyncdMutations",
               ),
               o("WAWebSyncdAfterPersistCallbacks").runAfterPersistCallbacks(l),
               Ee(a, function () {
@@ -815,6 +816,7 @@ __d(
                     t,
                   ));
           },
+          "persistUploadedSyncdPatch",
         ),
         g != null)
       ) {
@@ -1438,6 +1440,7 @@ __d(
                       L,
                     ));
             },
+            "persistSyncdSnapshot",
           ),
           a == null ||
             a.mark("update_DB_end", {
@@ -2002,6 +2005,7 @@ __d(
                     F,
                   ));
           },
+          "persistSyncdPatch",
         ),
         O != null)
       ) {

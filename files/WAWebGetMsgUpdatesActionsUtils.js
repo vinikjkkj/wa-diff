@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WATypeUtils",
+    "WAWebABProps",
     "WAWebAck",
     "WAWebBroadcastFanoutKeys",
     "WAWebButtonCollection",
@@ -48,14 +49,12 @@ __d(
         l = t.msgObjs,
         L = [],
         E = [],
-        $ = [],
-        P = 0,
-        N = 0,
+        N = [],
         M = 0,
-        w = [],
+        w = 0,
         A = 0,
-        F = 0,
-        O = [],
+        F = [],
+        O = 0,
         B = 0,
         W = [],
         q = 0,
@@ -69,13 +68,15 @@ __d(
         Q = 0,
         X = [],
         Y = 0,
-        J = self.performance.now();
+        J = [],
+        Z = 0,
+        ee = self.performance.now();
       (await Promise.all(
         l.map(async function (t) {
           var l, s;
           (t.id instanceof r("WAWebMsgKey") ||
             (t.self != null,
-            Y++,
+            Z++,
             (t.id = new (r("WAWebMsgKey"))({
               from: t.from,
               to: t.to,
@@ -153,10 +154,10 @@ __d(
                     (!o("WAWebMsgGetters").getIsGroupMsg(u) &&
                       !o("WAWebMsgGetters").getIsNewsletterMsg(u))
                   )
-                    P++;
-                  else if (!r("WAWebWid").equals(u.id.remote, t.id.remote)) N++;
+                    M++;
+                  else if (!r("WAWebWid").equals(u.id.remote, t.id.remote)) w++;
                   else {
-                    (M++, w.length < 3 && w.push(u.id.toString()));
+                    (A++, F.length < 3 && F.push(u.id.toString()));
                     var f = new (o("WAWebMsgModel").Msg)(t),
                       g = r("nullthrows")(p);
                     if (o("WAWebMsgGetters").getIsGroupMsg(u)) {
@@ -183,7 +184,7 @@ __d(
                             ],
                             reason: null,
                           };
-                          A++;
+                          O++;
                           var v = await o(
                             "WAWebGroupSystemMsg",
                           ).genGroupNotificationMsg({
@@ -237,7 +238,7 @@ __d(
               case "sender_revoke": {
                 var S,
                   R,
-                  J = o("WAWebLidMigrationUtils").getAlternateMsgKey(
+                  ee = o("WAWebLidMigrationUtils").getAlternateMsgKey(
                     t.protocolMessageKey,
                   );
                 if (
@@ -247,8 +248,8 @@ __d(
                         t.protocolMessageKey,
                       )) != null
                         ? R
-                        : J != null
-                          ? o("WAWebMsgCollection").MsgCollection.get(J)
+                        : ee != null
+                          ? o("WAWebMsgCollection").MsgCollection.get(ee)
                           : null) != null
                       ? S
                       : o("WAWebCoexV2RevokeTarget").getCoexV2ReplyForRevokeKey(
@@ -256,64 +257,64 @@ __d(
                         )),
                   u)
                 ) {
-                  var Z,
-                    ee,
-                    te,
-                    ne = new (o("WAWebMsgModel").Msg)(t),
-                    re = (Z = u) == null ? void 0 : Z.botTargetSenderJid,
-                    oe = o("WAWebMsgGetters").getSender(ne),
-                    ae = o(
+                  var te,
+                    ne,
+                    re,
+                    oe = new (o("WAWebMsgModel").Msg)(t),
+                    ae = (te = u) == null ? void 0 : te.botTargetSenderJid,
+                    ie = o("WAWebMsgGetters").getSender(oe),
+                    le = o(
                       "WAWebCoexV2RevokeAuthorization",
                     ).getCoexV2RevokeAuthorization(
                       u.senderWithDevice,
                       u.metaFrom,
-                      (ee = ne.senderWithDevice) != null ? ee : oe,
+                      (ne = oe.senderWithDevice) != null ? ne : ie,
                       !1,
                     );
                   if (
-                    ae == null &&
-                    re != null &&
-                    (te = u.id.participant) != null &&
-                    te.isBot() &&
+                    le == null &&
+                    ae != null &&
+                    (re = u.id.participant) != null &&
+                    re.isBot() &&
                     r("WAWebWid").equals.apply(
                       r("WAWebWid"),
                       o("WAWebLidMigrationUtils").toCommonAddressingMode(
-                        re,
-                        oe,
+                        ae,
+                        ie,
                       ),
                     ) &&
-                    oe != null
+                    ie != null
                   )
-                    (F++,
-                      O.length < 3 && O.push(u.id.toString()),
+                    (B++,
+                      W.length < 3 && W.push(u.id.toString()),
                       o("WAWebRevokeMsgAction").revoke(u, {
-                        msgKey: ne.id,
-                        subtype: ne.subtype,
-                        sender: oe,
-                        revokeTimestamp: ne.t,
+                        msgKey: oe.id,
+                        subtype: oe.subtype,
+                        sender: ie,
+                        revokeTimestamp: oe.t,
                       }));
                   else if (
-                    oe != null &&
-                    (ae === !0 || (ae == null && I(u, ne, oe)))
+                    ie != null &&
+                    (le === !0 || (le == null && I(u, oe, ie)))
                   ) {
                     if (
-                      (B++,
-                      W.length < 3 && W.push(u.id.toString()),
+                      (q++,
+                      U.length < 3 && U.push(u.id.toString()),
                       o("WAWebMsgGetters").getIsStatus(u))
                     ) {
-                      var ie = u.getMsgChunk();
-                      ie && ie.remove(u);
+                      var se = u.getMsgChunk();
+                      se && se.remove(u);
                     }
                     o("WAWebRevokeMsgAction").revoke(u, {
-                      msgKey: ne.id,
-                      subtype: ne.subtype,
-                      sender: oe,
-                      revokeTimestamp: ne.t,
+                      msgKey: oe.id,
+                      subtype: oe.subtype,
+                      sender: ie,
+                      revokeTimestamp: oe.t,
                     });
                   } else
-                    (q++,
-                      U.length < 3 &&
-                        U.push(ne.id.toString() + " <> " + u.id.toString()));
+                    (V++,
+                      H.length < 3 &&
+                        H.push(oe.id.toString() + " <> " + u.id.toString()));
                 }
                 break;
               }
@@ -325,63 +326,64 @@ __d(
               case "biz_ai_metadata_sync":
                 break;
               default:
-                (V++, H.length < 3 && H.push(t.id.toString()));
+                (G++, z.length < 3 && z.push(t.id.toString()));
                 break;
             }
           else if (u && !o("WAWebFrontendMsgGetters").getAsRevoked(u)) {
             t.ack < u.ack && delete t.ack;
-            for (var le in t)
-              Object.hasOwn(t, le) &&
-                typeof t[le] == "undefined" &&
-                delete t[le];
+            for (var ue in t)
+              Object.hasOwn(t, ue) &&
+                typeof t[ue] == "undefined" &&
+                delete t[ue];
             (u.type !== t.type && (t.subtype = t.subtype || void 0),
               i.isHistory === !0 && (t.isNewMsg = !1));
-            var se = u.t ? r("omit")(t, ["t", "id", "from", "to"]) : t,
-              ue = u.applyUpdate(se).then(function () {
+            var ce = u.t ? r("omit")(t, ["t", "id", "from", "to"]) : t,
+              de = u.applyUpdate(ce).then(function () {
                 return u;
               });
-            if (($.push(ue), r("WAWebWid").isBroadcast(u.id.remote))) {
-              var ce = o("WAWebBroadcastFanoutKeys").getBroadcastFanoutKeys(u);
-              ce &&
-                ce.forEach(function (e) {
+            if ((N.push(de), r("WAWebWid").isBroadcast(u.id.remote))) {
+              var me = o("WAWebBroadcastFanoutKeys").getBroadcastFanoutKeys(u);
+              me &&
+                me.forEach(function (e) {
                   var t = o("WAWebMsgCollection").MsgCollection.get(e);
                   t &&
-                    $.push(
-                      t.applyUpdate(se).then(function () {
+                    N.push(
+                      t.applyUpdate(ce).then(function () {
                         return u;
                       }),
                     );
                 });
             }
             i.isHistory === !0 && (u.recvFresh || a) && !u.search
-              ? (G++,
-                z.length < 3 &&
-                  z.push((u.recvFresh ? "dup:" : "overlap:") + String(u.id)),
+              ? (j++,
+                K.length < 3 &&
+                  K.push((u.recvFresh ? "dup:" : "overlap:") + String(u.id)),
                 E.push(u))
-              : i.isHistory === !0 && u.search
+              : i.isHistory === !0 && $(u)
                 ? ((u.search = !1),
-                  j++,
-                  K.length < 3 && K.push(String(u.id)),
+                  P(u),
+                  Q++,
+                  X.length < 3 && X.push(String(u.id)),
                   L.push({ id: u.id }))
                 : i.add === "search" && L.push({ id: u.id });
           } else {
-            var de;
+            var pe;
             t.subtype === "payment_action_request_declined" ||
             t.subtype === "payment_transaction_request_cancelled"
-              ? $.push(
+              ? N.push(
                   o(
                     "WAWebPaymentRequestMsgAction",
                   ).cancelOrDeclinePaymentRequest(t),
                 )
               : t.type === o("WAWebMsgType").MSG_TYPE.PAYMENT &&
                 t.subtype === "send" &&
-                $.push(
+                N.push(
                   o("WAWebPaymentRequestMsgAction").fulfillPaymentRequest(t),
                 );
-            var me =
-              (de = o("WAWebChatCollection").ChatCollection.get(t.id.remote)) !=
+            var _e =
+              (pe = o("WAWebChatCollection").ChatCollection.get(t.id.remote)) !=
               null
-                ? de
+                ? pe
                 : r("WAWebNewsletterCollection").get(t.id.remote);
             if (
               (i.add === "search" && (t.search = !0),
@@ -395,31 +397,31 @@ __d(
               i.update !== !0 && L.push(t),
               i.isHistory !== !0 &&
                 i.add !== "search" &&
-                me &&
-                $.push(x(t, me)),
-              t.ephemeralOutOfSync && (Q++, X.length < 3))
+                _e &&
+                N.push(x(t, _e)),
+              t.ephemeralOutOfSync && (Y++, J.length < 3))
             ) {
-              var pe;
-              X.push(
+              var fe;
+              J.push(
                 "msgId=" +
                   t.id.toString() +
                   " chatId=" +
-                  ((pe = me == null ? void 0 : me.id.toString()) != null
-                    ? pe
+                  ((fe = _e == null ? void 0 : _e.id.toString()) != null
+                    ? fe
                     : "unknown"),
               );
             }
           }
         }),
       ),
-        P > 0 &&
+        M > 0 &&
           (o("WALogger").LOG(
             s ||
               (s = babelHelpers.taggedTemplateLiteralLoose([
                 "getMsgUpdates: ",
                 " messages not revoked (non-group)",
               ])),
-            P,
+            M,
           ),
           o("WALogger").ERROR(
             u ||
@@ -427,16 +429,16 @@ __d(
                 "getMsgUpdates: admin revoke was sent to ",
                 " non-group chats",
               ])),
-            P,
+            M,
           )),
-        N > 0 &&
+        w > 0 &&
           (o("WALogger").LOG(
             c ||
               (c = babelHelpers.taggedTemplateLiteralLoose([
                 "getMsgUpdates: ",
                 " messages not revoked (remote mismatch)",
               ])),
-            N,
+            w,
           ),
           o("WALogger").ERROR(
             d ||
@@ -444,9 +446,9 @@ __d(
                 "getMsgUpdates: admin revoke group mismatch cnt=",
                 "",
               ])),
-            N,
+            w,
           )),
-        M > 0 &&
+        A > 0 &&
           o("WALogger").LOG(
             m ||
               (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -454,19 +456,19 @@ __d(
                 " messages => ",
                 "",
               ])),
-            M,
-            w,
+            A,
+            F,
           ),
-        A > 0 &&
+        O > 0 &&
           o("WALogger").LOG(
             p ||
               (p = babelHelpers.taggedTemplateLiteralLoose([
                 "[system message] msg updates - ADD - ADMIN: ",
                 " messages",
               ])),
-            A,
+            O,
           ),
-        F > 0 &&
+        B > 0 &&
           o("WALogger").LOG(
             _ ||
               (_ = babelHelpers.taggedTemplateLiteralLoose([
@@ -474,10 +476,10 @@ __d(
                 " bot responses => ",
                 "",
               ])),
-            F,
-            O,
+            B,
+            W,
           ),
-        B > 0 &&
+        q > 0 &&
           o("WALogger").LOG(
             f ||
               (f = babelHelpers.taggedTemplateLiteralLoose([
@@ -485,10 +487,10 @@ __d(
                 " messages => ",
                 "",
               ])),
-            B,
-            W,
+            q,
+            U,
           ),
-        q > 0 &&
+        V > 0 &&
           o("WALogger").WARN(
             g ||
               (g = babelHelpers.taggedTemplateLiteralLoose([
@@ -496,10 +498,10 @@ __d(
                 " sender mismatches => ",
                 "",
               ])),
-            q,
-            U,
+            V,
+            H,
           ),
-        V > 0 &&
+        G > 0 &&
           o("WALogger").LOG(
             h ||
               (h = babelHelpers.taggedTemplateLiteralLoose([
@@ -507,10 +509,10 @@ __d(
                 " messages => ",
                 "",
               ])),
-            V,
-            H,
+            G,
+            z,
           ),
-        G > 0 &&
+        j > 0 &&
           o("WALogger").WARN(
             y ||
               (y = babelHelpers.taggedTemplateLiteralLoose([
@@ -518,10 +520,10 @@ __d(
                 " dup/overlap messages => ",
                 "",
               ])),
-            G,
-            z,
+            j,
+            K,
           ),
-        j > 0 &&
+        Q > 0 &&
           o("WALogger").WARN(
             C ||
               (C = babelHelpers.taggedTemplateLiteralLoose([
@@ -529,10 +531,10 @@ __d(
                 " msgs => ",
                 "",
               ])),
-            j,
-            K,
+            Q,
+            X,
           ),
-        Q > 0 &&
+        Y > 0 &&
           o("WALogger").LOG(
             b ||
               (b = babelHelpers.taggedTemplateLiteralLoose([
@@ -540,10 +542,10 @@ __d(
                 " messages => ",
                 "",
               ])),
-            Q,
-            X,
+            Y,
+            J,
           ),
-        Y > 0 &&
+        Z > 0 &&
           (o("WALogger").LOG(
             v ||
               (v = babelHelpers.taggedTemplateLiteralLoose([
@@ -551,7 +553,7 @@ __d(
                 " of ",
                 " messages",
               ])),
-            Y,
+            Z,
             l.length,
           ),
           r("gkx")("26258") ||
@@ -563,9 +565,9 @@ __d(
                   ])),
               )
               .sendLogs("forgot-to-create-msgkey")));
-      var Z = self.performance.now() - J;
+      var te = self.performance.now() - ee;
       return (
-        Z >= 500 &&
+        te >= 500 &&
           o("WALogger").LOG(
             R ||
               (R = babelHelpers.taggedTemplateLiteralLoose([
@@ -578,13 +580,13 @@ __d(
                 "",
               ])),
             l.length,
-            Math.round(Z),
+            Math.round(te),
             L.length,
             E.length,
-            $.length,
-            Q,
+            N.length,
+            Y,
           ),
-        { filteredRecs: L, reorderRecs: E, updates: $ }
+        { filteredRecs: L, reorderRecs: E, updates: N }
       );
     }
     function k(e, t) {
@@ -685,6 +687,20 @@ __d(
         o("WAWebPollsInvalidateChatPollMsgsAction").invalidateChatPollMsgs(t),
         o("WAWebInvalidateEventsAction").invalidateEventMsgsForChat(t)),
         await o("WAWebEphemeralSyncResponse").syncEphemeralSetting(e, t));
+    }
+    function $(e) {
+      return e.search === !0 || N(e);
+    }
+    function P(e) {
+      N(e) && (e.fromQuotedMsg = !1);
+    }
+    function N(e) {
+      return (
+        e.fromQuotedMsg === !0 &&
+        o("WAWebABProps").getABPropConfigValue(
+          "wa_web_status_quote_preview_sync_fix_enabled",
+        )
+      );
     }
     l.default = E;
   },

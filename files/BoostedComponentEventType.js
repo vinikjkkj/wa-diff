@@ -457,6 +457,25 @@ __d(
       WA_LEAD_GEN_CREATE_FORM_STANDALONE_VIEWED:
         "wa_lead_gen_create_form_standalone_viewed",
       WA_LEAD_GEN_FORM_COMMITTED: "wa_lead_gen_form_committed",
+      WA_LAZY_SECTION_REQUESTED: "wa_lazy_section_requested",
+      WA_LAZY_SECTION_LOADED: "wa_lazy_section_loaded",
+      WA_LAZY_SECTION_FAILURE: "wa_lazy_section_failure",
+      WA_DEFERRED_VALIDATION: "wa_deferred_validation",
+      WA_DEFERRED_VALIDATION_GATE_CLEARED:
+        "wa_deferred_validation_gate_cleared",
+      WA_DEFERRED_SPEND_INFO: "wa_deferred_spend_info",
+      WA_DEFERRED_MEDIA_UPLOAD_FAILURE: "wa_deferred_media_upload_failure",
+      WA_PAGELESS_IDENTITY_REFRESH: "wa_pageless_identity_refresh",
+      WA_RECREATE_PREFETCH: "wa_recreate_prefetch",
+      WA_SMBI_CAROUSEL_PREVIEW_IMPRESSION:
+        "wa_smbi_carousel_preview_impression",
+      WA_SMBI_CAROUSEL_PREVIEW_EXPOSURE: "wa_smbi_carousel_preview_exposure",
+      WA_SMBI_CAROUSEL_PREVIEW_CARD_VIEWED:
+        "wa_smbi_carousel_preview_card_viewed",
+      WA_BROAD_GEO_SECTION_IMPRESSION: "wa_broad_geo_section_impression",
+      WA_BROAD_GEO_EXPOSURE: "wa_broad_geo_exposure",
+      WA_BROAD_GEO_TOGGLED: "wa_broad_geo_toggled",
+      WA_BROAD_GEO_LEARN_MORE_CLICKED: "wa_broad_geo_learn_more_clicked",
       FORM_UPDATE_FORM_NAME: "form_update_form_name",
       FORM_TOGGLE_CUSTOM_TEXT: "form_toggle_custom_text",
       FORM_ADD_CUSTOMER_INFO_QUESTION: "form_add_customer_info_question",

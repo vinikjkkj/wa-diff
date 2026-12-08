@@ -27,27 +27,31 @@ __d(
       var t = await o("WAWebApiVerifiedBusinessName").getPrivacyMode(e.wid);
       await o("WAWebModelStorageUtils")
         .getStorage()
-        .lock(["verified-business-name"], function () {
-          return o(
-            "WAWebApiVerifiedBusinessName",
-          ).createOrUpdateVerifiedBusinessName(e.wid, {
-            level: e.level,
-            serial: parseInt(
-              e.serial != null && e.serial !== "" ? e.serial : "0",
-              10,
-            ),
-            name: e.verifiedName,
-            isApi: e.isApi,
-            isSmb: e.isSmb,
-            privacyMode: e.privacyMode
-              ? {
-                  actualActors: e.privacyMode.actualActors,
-                  hostStorage: e.privacyMode.hostStorage,
-                  privacyModeTs: e.privacyMode.privacyModeTs,
-                }
-              : null,
-          });
-        });
+        .lock(
+          ["verified-business-name"],
+          function () {
+            return o(
+              "WAWebApiVerifiedBusinessName",
+            ).createOrUpdateVerifiedBusinessName(e.wid, {
+              level: e.level,
+              serial: parseInt(
+                e.serial != null && e.serial !== "" ? e.serial : "0",
+                10,
+              ),
+              name: e.verifiedName,
+              isApi: e.isApi,
+              isSmb: e.isSmb,
+              privacyMode: e.privacyMode
+                ? {
+                    actualActors: e.privacyMode.actualActors,
+                    hostStorage: e.privacyMode.hostStorage,
+                    privacyModeTs: e.privacyMode.privacyModeTs,
+                  }
+                : null,
+            });
+          },
+          "updateVerifiedBusinessName",
+        );
       var n = await r("WAWebLidAwareContactsDB").get(e.wid.toString());
       n != null &&
         (o("WAWebBackendApi").frontendFireAndForget(

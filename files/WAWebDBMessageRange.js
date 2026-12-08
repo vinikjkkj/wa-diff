@@ -337,6 +337,7 @@ __d(
               c
             );
           },
+          "deleteMessagesInRange",
         );
     }
     async function b(e) {

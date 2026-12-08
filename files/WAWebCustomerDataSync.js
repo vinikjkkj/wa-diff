@@ -260,6 +260,7 @@ __d(
                   modifiedAt: n.modifiedAt,
                 });
               },
+              "updateCustomerData",
             );
           }),
           (a.sendCustomerDataRemove = async function (t) {
@@ -298,6 +299,7 @@ __d(
                       !0
                     );
                   },
+                  "removeUnsyncedCustomerData",
                 );
             if (a) {
               (o("WALogger").LOG(
@@ -318,6 +320,7 @@ __d(
               async function () {
                 await e.$CustomerDataSync$p_2(t);
               },
+              "removeCustomerData",
             );
           }),
           n

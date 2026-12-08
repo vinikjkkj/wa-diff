@@ -48,11 +48,12 @@ __d(
     }
     function u(e, t, n) {
       var r,
-        a = n === void 0 ? {} : n,
-        i = a.logExposure,
-        l = i === void 0 ? !0 : i;
+        a,
+        i = n === void 0 ? {} : n,
+        l = i.logExposure,
+        s = l === void 0 ? !0 : l;
       return (
-        l &&
+        s &&
           o("WAWebNewsletterGatingUtils").shouldFetchAndLogCapabilities() &&
           o("WAWebLogNewsletterExposuresAction").logNewsletterExposuresAction([
             {
@@ -62,10 +63,7 @@ __d(
               capability: t,
             },
           ]),
-        ((r = e.capabilities) == null ? void 0 : r.has(t)) &&
-          o("WAWebABProps").getABPropConfigValue(
-            "channels_capabilities_enabled",
-          )
+        (r = (a = e.capabilities) == null ? void 0 : a.has(t)) != null ? r : !1
       );
     }
     function c() {

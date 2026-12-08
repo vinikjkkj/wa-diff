@@ -9,9 +9,8 @@ __d(
         ["messenger", "messenger"],
       ]),
       s = new Set(["none", "requested"]),
-      u = 256,
-      c = /^[A-Za-z0-9_-]{22}$/;
-    function d(e) {
+      u = /^[A-Za-z0-9_-]{22}$/;
+    function c(e) {
       var t,
         n =
           (t = o("WAWebHatchJsonReaders").readArray(e, "people")) != null
@@ -23,18 +22,19 @@ __d(
       if (n == null) return null;
       var r = new Map();
       for (var a of n) {
-        var i = m(a);
+        var i = d(a);
         i != null && !r.has(i.key) && r.set(i.key, i);
       }
       return Array.from(r.values());
     }
-    function m(t) {
+    function d(t) {
       var n,
-        r = f(t),
-        a = o("WAWebHatchJsonReaders").readTrimmedString(t, "display_name"),
-        i = o("WAWebHatchJsonReaders").readString(t, "state");
-      if (r == null || a === "" || !s.has(i)) return null;
-      var l = o("WAWebHatchJsonReaders").nonBlank(
+        r,
+        a = (r = o("WAWebHatchJsonReaders")).nonBlank(r.readString(t, "id")),
+        i = r.readTrimmedString(t, "display_name"),
+        l = r.readString(t, "state");
+      if (a == null || i === "" || !s.has(l)) return null;
+      var u = o("WAWebHatchJsonReaders").nonBlank(
         o("WAWebHatchJsonReaders").readTrimmedString(t, "subtitle"),
       );
       return {
@@ -43,37 +43,31 @@ __d(
             ? n
             : null,
         isOnMuse: o("WAWebHatchJsonReaders").readBool(t, "on_muse") === !0,
-        key: "person:" + r,
-        name: a,
-        personId: r,
+        key: "person:" + a,
+        name: i,
+        personId: a,
         photoUrl: o("WAWebHatchMetaCdnImageUrl").hatchMetaCdnImageUrl({
           source: "peerRecommendationPhoto",
           url: o("WAWebHatchJsonReaders").readString(t, "photo_url"),
         }),
-        request: i === "requested" ? p(t) : null,
-        subtitle: l !== a ? l : null,
+        request: l === "requested" ? m(t) : null,
+        subtitle: u !== i ? u : null,
       };
     }
-    function p(e) {
+    function m(e) {
       var t = o("WAWebHatchJsonReaders").readField(e, "request");
       return {
-        inviteId: _(t, "invite_id"),
+        inviteId: p(t, "invite_id"),
         isSent:
           t === void 0 ||
           o("WAWebHatchJsonReaders").readString(t, "delivery") === "on_muse",
       };
     }
-    function _(e, t) {
+    function p(e, t) {
       var n = o("WAWebHatchJsonReaders").readString(e, t);
-      return n != null && c.test(n) ? n : null;
+      return n != null && u.test(n) ? n : null;
     }
-    function f(e) {
-      var t = o("WAWebHatchJsonReaders").nonBlank(
-        o("WAWebHatchJsonReaders").readString(e, "id"),
-      );
-      return t != null && t.length <= u ? t : null;
-    }
-    ((l.decodeHatchPeerSuggestions = d), (l.readHatchPeerInviteId = _));
+    ((l.decodeHatchPeerSuggestions = c), (l.readHatchPeerInviteId = p));
   },
   98,
 );

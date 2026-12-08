@@ -1,37 +1,36 @@
 __d(
   "WAWebRootConfig",
   [
-    "CometRootInitClient",
+    "ErrorGuard",
     "WAWebCometBuildRoot",
     "WAWebDeferredAppBootstrap",
-    "justknobx",
     "requireDeferred",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = r("requireDeferred")("CometRootDeferredShared").__setRef(
+    var e,
+      s = r("requireDeferred")("WAWebCometRootDeferred").__setRef(
         "WAWebRootConfig",
       ),
-      s = o("CometRootInitClient").makeInitClient({
-        postInit: [o("WAWebDeferredAppBootstrap").bootstrapAppWhenLoaded],
-      }),
       u = {
-        DeferredRoot: e,
-        buildRootComponent: function (t, n) {
-          return o("WAWebCometBuildRoot").buildRootComponent(t, n, d());
-        },
+        DeferredRoot: s,
+        buildRootComponent: o("WAWebCometBuildRoot").buildRootComponent,
         disableVisualCompletion: !0,
-        initClient: function (t) {
-          return d()
-            ? o("WAWebDeferredAppBootstrap").bootstrapAppWhenLoaded()
-            : s(t);
-        },
+        initClient: d,
         initDarkMode: null,
         strictModeEnabled: !1,
       },
       c = u;
-    function d() {
-      return r("justknobx")._("6879");
+    function d(t) {
+      var n = t.traceAPI;
+      ((e || (e = r("ErrorGuard"))).applyWithGuard(
+        function () {
+          return n.cancelTrace("wa_web_own_startup_metrics", !1);
+        },
+        null,
+        [],
+      ),
+        o("WAWebDeferredAppBootstrap").bootstrapAppWhenLoaded());
     }
     l.default = c;
   },
