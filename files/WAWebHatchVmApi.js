@@ -371,19 +371,19 @@ __d(
             { body: b(t), service: "sentinel" },
           );
         }),
-        (r.permissionRevoke = function (t) {
-          return this.request(
-            "POST",
-            o("WAWebHatchVmTransport").JarvisPaths.PERMISSIONS_REVOKE,
-            {
-              body: b(
-                babelHelpers.extends({}, t, {
-                  actor: "web",
-                  reason: "manage_approvals_revoke",
-                }),
-              ),
-              service: "sentinel",
-            },
+        (r.permissionRevoke = function (t, n) {
+          return (
+            n === void 0 && (n = "manage_approvals_revoke"),
+            this.request(
+              "POST",
+              o("WAWebHatchVmTransport").JarvisPaths.PERMISSIONS_REVOKE,
+              {
+                body: b(
+                  babelHelpers.extends({}, t, { actor: "web", reason: n }),
+                ),
+                service: "sentinel",
+              },
+            )
           );
         }),
         (r.permissionsReset = function () {

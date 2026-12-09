@@ -7,7 +7,6 @@ __d(
     "WAWebAck",
     "WAWebAuraGating",
     "WAWebBizAiAgentGating",
-    "WAWebBizBroadcastProChatUtils",
     "WAWebBizCtwaAGMUtils",
     "WAWebBotBaseGating",
     "WAWebBotComposerTreatment",
@@ -30,7 +29,6 @@ __d(
     "WAWebCommonMsgSubtypeTypes",
     "WAWebContactGetters",
     "WAWebContactModel",
-    "WAWebDisplayType",
     "WAWebFileUtils",
     "WAWebForwardedBotMessageUtils",
     "WAWebFrontendChatGetters",
@@ -602,44 +600,17 @@ __d(
       );
     }
     function q(e, t) {
-      return !W(e, t) || e.type !== o("WAWebMsgType").MSG_TYPE.CHAT
-        ? !1
-        : !j(e, t) &&
-            K(e, t, !o("WAWebMsgMayFail").msgMayFail(e)) &&
-            !o("WAWebMsgGetters").getIsQuestion(e) &&
-            !o("WAWebBizBroadcastProChatUtils").getIsBizBroadcastProChat(t) &&
-            !o("WAWebFrontendChatGetters").getIsCapiHostedGroup(t) &&
-            o("WAWebChatGroupUtils").canSendIgnoringAiAgentBlock(t);
-    }
-    function U(e) {
-      return (
-        W(e, o("WAWebFrontendMsgGetters").getMaybeChat(e)) &&
-        o("WAWebBizAiAgentGating").isAiAgentMessageEditingEnabled()
-      );
-    }
-    function V(e) {
-      return U(e)
-        ? o("WAWebMessageEditUtils").isParentWithinEditUIWindow({
-            parentTsInSeconds: e.t,
-            msgKey: e.id,
-          })
-        : !0;
-    }
-    function H(e) {
-      return e.type !== o("WAWebMsgType").MSG_TYPE.INTERACTIVE && V(e);
-    }
-    function G(e, t) {
       t === void 0 && (t = !1);
       var n = o("WAWebFrontendMsgGetters").getChat(e);
-      if (j(e, n)) return !1;
+      if (V(e, n)) return !1;
       var r =
         (o("WAWebMsgGetters").getIsEdited(e) &&
           o("WAWebMsgGetters").getIsFailed(e) &&
           !t) ||
         !o("WAWebMsgMayFail").msgMayFail(e);
-      if (o("WAWebChatGetters").getIsNewsletter(n)) return z(e, n, r);
+      if (o("WAWebChatGetters").getIsNewsletter(n)) return U(e, n, r);
       var a = W(e, n);
-      return K(e, n, r)
+      return H(e, n, r)
         ? a && o("WAWebBizAiAgentGating").isAiAgentMessageEditingEnabled()
           ? o("WAWebChatGroupUtils").canSendIgnoringAiAgentBlock(n)
           : (e.local ||
@@ -654,7 +625,7 @@ __d(
             n.canSend
         : !1;
     }
-    function z(e, t, n) {
+    function U(e, t, n) {
       var r, a;
       return (
         ((r =
@@ -668,14 +639,14 @@ __d(
           o("WAWebMsgGetters").getIsSentByMe(e))
       );
     }
-    function j(e, t) {
+    function V(e, t) {
       return (
-        (o("WAWebMsgGetters").getIsBotQuery(e) && !Q(e, t)) ||
+        (o("WAWebMsgGetters").getIsBotQuery(e) && !G(e, t)) ||
         B(t) ||
         o("WAWebLimitSharingGatingUtils").isChatAcp2Restricted(t)
       );
     }
-    function K(e, t, n) {
+    function H(e, t, n) {
       var r;
       return (
         o("WAWebMsgGetters").getIsSentByMe(e) &&
@@ -684,7 +655,7 @@ __d(
         ((r = t.contact) == null ? void 0 : r.isEnterprise) !== !0
       );
     }
-    function Q(e, t) {
+    function G(e, t) {
       var n,
         r,
         a = (n = t.groupMetadata) == null ? void 0 : n.participants;
@@ -707,7 +678,7 @@ __d(
         })
       );
     }
-    function X(e) {
+    function z(e) {
       var t = o("WAWebMsgGetters").getIsGroupMsg(e),
         n = o("WAWebMsgGetters").getIsSentByMe(e),
         r = o("WAWebFrontendMsgGetters").getChat(e).groupMetadata;
@@ -721,24 +692,24 @@ __d(
         ? !1
         : !!(r != null && r.reportToAdminMode);
     }
-    function Y(e, t) {
+    function j(e, t) {
       return (
         t === void 0 && (t = !1),
         o("WAWebMessageEditUtils").getMsgEditType(e.type) ===
-          o("WAWebMessageEditUtils").MsgEditType.TextEdit && G(e, t)
+          o("WAWebMessageEditUtils").MsgEditType.TextEdit && q(e, t)
       );
     }
-    function J(e, t) {
+    function K(e, t) {
       return (
         t === void 0 && (t = !1),
         o("WAWebMessageEditUtils").getMsgEditType(e.type) ===
           o("WAWebMessageEditUtils").MsgEditType.CaptionEdit &&
           !!e.caption &&
           o("WAWebFrontendMsgGetters").getAsViewOnce(e) == null &&
-          G(e, t)
+          q(e, t)
       );
     }
-    function Z(e, t) {
+    function Q(e, t) {
       if (
         (t === void 0 && (t = !1),
         o("WAWebMessageEditUtils").getMsgEditType(e.type) !==
@@ -752,51 +723,9 @@ __d(
       var n = o("WAWebMsgGetters").getPollEndTime(e);
       return n != null && n <= o("WAWebClock").Clock.getServerTimeMs()
         ? !1
-        : G(e, t);
+        : q(e, t);
     }
-    function ee(e) {
-      switch (e) {
-        case o("WAWebDisplayType").DISPLAY_TYPE.CONVERSATION:
-        case o("WAWebDisplayType").DISPLAY_TYPE.ANNOUNCEMENT:
-          return !0;
-        case o("WAWebDisplayType").DISPLAY_TYPE.NEWSLETTER:
-          return !0;
-        default:
-          return !1;
-      }
-    }
-    function te(e) {
-      if (
-        (n("cr:17680") == null
-          ? void 0
-          : n("cr:17680").messageEditRestrictionEnabled()) === !1
-      )
-        return !0;
-      var t = o("WAWebStateUtils").unproxy(e);
-      if (o("WAWebMsgGetters").getIsQuestion(t)) return !1;
-      var r = Y(t, !0) || J(t, !0) || Z(t, !0);
-      return r
-        ? o("WAWebMessageEditUtils").isParentWithinEditUIWindow({
-            parentTsInSeconds: t.t,
-            msgKey: t.id,
-          })
-          ? !0
-          : U(t) ||
-            o("WAWebMessageEditUtils").isMessageYourselfEditExempt({
-              msgKey: t.id,
-              msgType: t.type,
-            })
-        : !1;
-    }
-    function ne(e, t, n) {
-      return (
-        te(e) &&
-        ee(t) &&
-        !o("WAWebBizBroadcastProChatUtils").getIsBizBroadcastProChat(n) &&
-        !o("WAWebFrontendChatGetters").getIsCapiHostedGroup(n)
-      );
-    }
-    function re(e) {
+    function X(e) {
       if (
         (n("cr:17680") == null
           ? void 0
@@ -806,7 +735,7 @@ __d(
       var t = o("WAWebStateUtils").unproxy(e);
       return o("WAWebMsgGetters").getIsQuestion(t)
         ? !1
-        : Y(t) &&
+        : j(t) &&
             (o("WAWebMessageEditUtils").isParentWithinEditProcessingWindow({
               parentTsInSeconds: t.t,
               msgKey: t.id,
@@ -816,7 +745,7 @@ __d(
                 msgType: t.type,
               }));
     }
-    function oe(e) {
+    function Y(e) {
       if (
         (n("cr:17680") == null
           ? void 0
@@ -826,7 +755,7 @@ __d(
       var t = o("WAWebStateUtils").unproxy(e);
       return o("WAWebMsgGetters").getIsQuestion(t)
         ? !1
-        : J(t) &&
+        : K(t) &&
             (o("WAWebMessageEditUtils").isParentWithinEditProcessingWindow({
               parentTsInSeconds: t.t,
               msgKey: t.id,
@@ -836,7 +765,7 @@ __d(
                 msgType: t.type,
               }));
     }
-    function ae(e) {
+    function J(e) {
       var t,
         n,
         a = o("WAWebStateUtils").unproxy(e);
@@ -865,21 +794,21 @@ __d(
                 (a == null ? void 0 : a.nativeFlowName) ===
                   r("WAWebInteractiveMessagesNativeFlowName").INAPP_SIGNUP)
             ? !0
-            : ie(a.type);
+            : Z(a.type);
     }
-    function ie(e) {
+    function Z(e) {
       return e === o("WAWebMsgType").MSG_TYPE.MUSIC &&
         !o("WAWebMusicGatingUtils").isMusicOnChatsGeogatingEnabled()
         ? !1
         : o("WAWebSpamUtils").isMsgTypeSupportedForMsgLevelReporting(e);
     }
-    function le(e) {
+    function ee(e) {
       return (
         o("WATimeUtils").unixTime() - o("WAWebMsgGetters").getT(e) <=
         o("WAWebRevokeMsgConstants").NEWSLETTER_REVOKE_WINDOW
       );
     }
-    function se(t) {
+    function te(t) {
       var n,
         r,
         a,
@@ -894,12 +823,12 @@ __d(
           ),
           !1
         );
-      if (pe(t)) return !1;
+      if (ie(t)) return !1;
       var l =
         ((n = t.ack) != null ? n : o("WAWebAck").ACK.CLOCK) <
         o("WAWebAck").ACK.CLOCK;
       return (
-        (le(t) || l) &&
+        (ee(t) || l) &&
         ((r =
           (a = i.newsletterMetadata) == null ? void 0 : a.iAmAdminOrOwner()) !=
         null
@@ -907,9 +836,9 @@ __d(
           : !1)
       );
     }
-    function ue(e) {
+    function ne(e) {
       var t = o("WAWebFrontendMsgGetters").getChat(e);
-      return !o("WAWebChatGetters").getIsNewsletter(t) || !le(e)
+      return !o("WAWebChatGetters").getIsNewsletter(t) || !ee(e)
         ? !1
         : t.newsletterMetadata == null
           ? (o("WALogger").ERROR(
@@ -937,9 +866,9 @@ __d(
                 !1)
               : !(e.type === o("WAWebMsgType").MSG_TYPE.REVOKED || !g(e, t));
     }
-    function ce(e) {
+    function re(e) {
       var t = o("WAWebFrontendMsgGetters").getChat(e);
-      if (!o("WAWebChatGetters").getIsNewsletter(t) || !le(e)) return !1;
+      if (!o("WAWebChatGetters").getIsNewsletter(t) || !ee(e)) return !1;
       var n = t.newsletterMetadata;
       return n == null
         ? (o("WALogger").ERROR(
@@ -971,24 +900,24 @@ __d(
               ? !1
               : o("WAWebNewsletterGatingUtils").isChannelWebEmbeddingEnabled();
     }
-    function de(e) {
+    function oe(e) {
       var t;
       if (!o("WAWebNewsletterGatingUtils").isChannelDSA26SenderEnabled())
         return !1;
       var n = o("WAWebFrontendMsgGetters").getChat(e);
       return !(
         !o("WAWebChatGetters").getIsNewsletter(n) ||
-        !le(e) ||
+        !ee(e) ||
         !((t = n.newsletterMetadata) != null && t.iAmAdminOrOwner()) ||
         e.hasPaidPartnershipLabel === !0 ||
         !o("WAWebSpamUtils").isMsgTypeSupportedForPaidPartnershipLabel(e)
       );
     }
-    function me(e) {
+    function ae(e) {
       var t,
         n = o("WAWebFrontendMsgGetters").getChat(e);
       return !o("WAWebChatGetters").getIsNewsletter(n) ||
-        !le(e) ||
+        !ee(e) ||
         !((t = n.newsletterMetadata) != null && t.iAmAdminOrOwner()) ||
         o("WAWebMsgGetters").getIsAiContent(e) === !0 ||
         o("WAWebFrontendMsgGetters").getAsVisualMedia(e) == null
@@ -997,7 +926,7 @@ __d(
             "WAWebNewsletterGatingUtils",
           ).isChannelSGISenderSelfDisclosureEnabled();
     }
-    function pe(e) {
+    function ie(e) {
       var t = !1;
       return (
         e.type === o("WAWebMsgType").MSG_TYPE.PROTOCOL &&
@@ -1009,7 +938,7 @@ __d(
         t || e.type === o("WAWebMsgType").MSG_TYPE.REVOKED
       );
     }
-    function _e(e) {
+    function le(e) {
       if (!e.isBot() || o("WAWebBotStaticProfiles").isStaticProfile(e))
         return !1;
       var t = o("WAWebResolveBotProfile").resolveBotSupportInput(e);
@@ -1018,23 +947,23 @@ __d(
         o("WAWebBotSupportGating").isThirdPartyAgent(t)
       );
     }
-    function fe(e, t) {
+    function se(e, t) {
       var n;
-      if ((t === void 0 && (t = !1), pe(e))) return !1;
+      if ((t === void 0 && (t = !1), ie(e))) return !1;
       var r = o("WAWebFrontendMsgGetters").getCurrentChat(e);
       return o("WAWebChatGetters").getIsNewsletter(r)
-        ? se(e)
+        ? te(e)
         : (o("WAWebChatGetters").getIsGroup(r) &&
               !((n = r.groupMetadata) != null && n.participants.iAmMember())) ||
             o("WAWebContactGetters").getIsMe(r.contact) ||
             (r.contact.isEnterprise && !r.contact.id.isBot()) ||
             o("WAWebFrontendChatGetters").getIsCapiHostedGroup(r) ||
             B(r) ||
-            (!t && _e(r.id))
+            (!t && le(r.id))
           ? !1
           : e.type === o("WAWebMsgType").MSG_TYPE.COMMENT
             ? e.ack != null && e.ack >= o("WAWebAck").ACK.SENT
-            : ge(e) &&
+            : ue(e) &&
               !(e.broadcast != null && e.broadcast) &&
               ((e instanceof o("WAWebMsgModel").Msg && !e.isUnsentPhoneMsg()) ||
                 o("WAWebMsgGetters").getIsEdited(e)) &&
@@ -1046,40 +975,40 @@ __d(
                 o("WAWebFrontendMsgGetters").getCurrentChat(e),
               );
     }
-    function ge(e) {
+    function ue(e) {
       return (
         o("WAWebMsgGetters").getIsUserCreatedType(e) ||
         o("WAWebInstantMsgTypes").isInstantMsgType(e.type)
       );
     }
-    function he(e) {
+    function ce(e) {
       var t = e;
       e instanceof o("WAWebMsgModel").Msg &&
         (t = o("WAWebStateUtils").unproxy(e));
       var n =
         o("WATimeUtils").unixTime() - o("WAWebMsgGetters").getT(t) <=
         o("WAWebRevokeMsgConstants").REVOKE_WINDOW;
-      return fe(t) && t.id.fromMe && n;
+      return se(t) && t.id.fromMe && n;
     }
-    function ye(e) {
+    function de(e) {
       var t,
         n = e;
       e instanceof o("WAWebMsgModel").Msg &&
         (n = o("WAWebStateUtils").unproxy(e));
       var r = o("WAWebFrontendMsgGetters").getCurrentChat(n);
-      if (o("WAWebChatGetters").getIsNewsletter(r)) return se(n);
+      if (o("WAWebChatGetters").getIsNewsletter(r)) return te(n);
       var a =
         o("WATimeUtils").unixTime() - o("WAWebMsgGetters").getT(n) <=
         o("WAWebRevokeMsgConstants").REVOKE_WINDOW;
       return (
-        fe(n) &&
+        se(n) &&
         !n.id.fromMe &&
         !!((t = r.groupMetadata) != null && t.participants.iAmAdmin()) &&
         !o("WAWebLimitSharingGatingUtils").isChatAcp2Restricted(r) &&
         a
       );
     }
-    function Ce(e) {
+    function me(e) {
       var t = e;
       e instanceof o("WAWebMsgModel").Msg &&
         (t = o("WAWebStateUtils").unproxy(e));
@@ -1092,7 +1021,7 @@ __d(
           o("WAWebMsgGetters").getSenderWithDevice(t),
           o("WAWebMsgGetters").getMetaFrom(t),
         );
-      return !fe(t, r === !0) || !n
+      return !se(t, r === !0) || !n
         ? !1
         : r != null
           ? r
@@ -1104,14 +1033,14 @@ __d(
               ) &&
               o("WAWebHatchFrontendGating").isHatchRevokeEnabled());
     }
-    function be(e) {
+    function pe(e) {
       return (
         o("WAWebFrontendMsgGetters").getAsMms(e) != null &&
         e.type !== o("WAWebMsgType").MSG_TYPE.STICKER &&
         !o("WAWebInstantMsgTypes").isInstantMsgType(e.type)
       );
     }
-    function ve(e) {
+    function _e(e) {
       var t, n;
       if (
         o("WAWebBizCtwaAGMUtils").isAutomatedGreetingMessage({
@@ -1128,7 +1057,7 @@ __d(
       var r = o("WAWebFrontendMsgGetters").getChat(e);
       return o("WAWebChatGetters").getIsBroadcast(r)
         ? !1
-        : !o("WAWebChatGetters").getIsNewsletter(r) || se(e);
+        : !o("WAWebChatGetters").getIsNewsletter(r) || te(e);
     }
     ((l.isWamoMsg = f),
       (l.canWamoSubMsgBeSharedByUser = g),
@@ -1143,28 +1072,27 @@ __d(
       (l.canQuickForwardMsg = M),
       (l.canStarMsg = w),
       (l.canPinMsg = O),
-      (l.isBizAiAgentTextEditOpportunity = q),
-      (l.shouldCoachAgentEdit = U),
-      (l.shouldDeliverAgentEditToRecipient = V),
-      (l.canDeliverEditProtocolMessage = H),
-      (l.canReportToAdmin = X),
-      (l.displayTypeSupportsEditing = ee),
-      (l.canEnterEditingFlow = te),
-      (l.canShowMsgEditAction = ne),
-      (l.canEditText = re),
-      (l.canEditCaption = oe),
-      (l.canReportMsg = ae),
-      (l.isNewsletterMsgOnServer = le),
-      (l.canRevokeNewsletterMsg = se),
-      (l.canCopyNewsletterMessageLink = ue),
-      (l.canEmbedNewsletterMessage = ce),
-      (l.canAddPaidPartnershipLabelToMsg = de),
-      (l.canAddAiContentLabelToMsg = me),
-      (l.canSenderRevokeMsg = he),
-      (l.canAdminRevokeMsg = ye),
-      (l.canBotResponseBeRevokeByInvoker = Ce),
-      (l.canDeleteMediaFileFromPhone = be),
-      (l.canDeleteMsg = ve));
+      (l.isBizAiAgent1pIn1to1Chat = W),
+      (l.isEditChatRestricted = V),
+      (l.passesEditMessageBaseChecks = H),
+      (l.canReportToAdmin = z),
+      (l.canEditTextInternal = j),
+      (l.canEditCaptionInternal = K),
+      (l.canEditPollInternal = Q),
+      (l.canEditText = X),
+      (l.canEditCaption = Y),
+      (l.canReportMsg = J),
+      (l.isNewsletterMsgOnServer = ee),
+      (l.canRevokeNewsletterMsg = te),
+      (l.canCopyNewsletterMessageLink = ne),
+      (l.canEmbedNewsletterMessage = re),
+      (l.canAddPaidPartnershipLabelToMsg = oe),
+      (l.canAddAiContentLabelToMsg = ae),
+      (l.canSenderRevokeMsg = ce),
+      (l.canAdminRevokeMsg = de),
+      (l.canBotResponseBeRevokeByInvoker = me),
+      (l.canDeleteMediaFileFromPhone = pe),
+      (l.canDeleteMsg = _e));
   },
   98,
 );

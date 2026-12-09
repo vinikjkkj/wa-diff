@@ -60,10 +60,10 @@ __d(
           );
           return;
         }
-        var u = e.claimed != null ? e.claimed.source : await x(e, n);
+        var u = e.claimed != null ? e.claimed.source : await $(e, n);
         if (u === void 0) return;
         l = !0;
-        var m = $(t, a, n);
+        var m = P(t, a, n);
         if (m != null) {
           o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
             d,
@@ -86,10 +86,10 @@ __d(
           "pending_action_done",
         ),
           o("WAWebToastManager").ToastManager.open(
-            c.jsx(o("WAWebToast.react").Toast, { msg: P(u) }),
+            c.jsx(o("WAWebToast.react").Toast, { msg: N(u) }),
           ));
       } catch (e) {
-        N(i, l ? "send_error" : "claim_error", e);
+        M(i, l ? "send_error" : "claim_error", e);
       }
     }
     async function b(e, t, n, r, a) {
@@ -125,7 +125,7 @@ __d(
             c.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
           ));
       } catch (e) {
-        N(l, "send_error", e);
+        M(l, "send_error", e);
       } finally {
         u && o("WAWebEmployeePendingActionBusy").releaseTab(e.nonce);
       }
@@ -181,9 +181,9 @@ __d(
       return t.readText() !== "" ||
         (t.fill(e, n), !(await t.waitForText(e, g, n)))
         ? "edited"
-        : M(e)
+        : w(e)
           ? (await r(h, n))
-            ? $(t, e, n)
+            ? P(t, e, n)
             : n.aborted
               ? "edited"
               : "timeout"
@@ -207,7 +207,7 @@ __d(
           );
           return;
         }
-        var l = await x(
+        var l = await $(
           babelHelpers.extends({}, e, { transport: "port" }),
           null,
           r,
@@ -232,7 +232,7 @@ __d(
           (i = !0));
       } catch (t) {
         (o("WAWebEmployeePendingActionStore").takePendingSendAction(e.nonce),
-          N("port", a ? "send_error" : "claim_error", t));
+          M("port", a ? "send_error" : "claim_error", t));
       } finally {
         (i || o("WAWebEmployeePendingActionBusy").releaseTab(e.nonce), t(i));
       }
@@ -247,26 +247,28 @@ __d(
       );
     }
     function k(e) {
+      var t = o("WAWebChatCollection").ChatCollection.getLatestChatForWid(
+        o("WAWebWidFactory").createUserWidOrThrow(e + "@c.us"),
+      );
+      return t != null && I(t);
+    }
+    function I(e) {
       var t,
         n,
-        r = o("WAWebChatCollection").ChatCollection.getLatestChatForWid(
-          o("WAWebWidFactory").createUserWidOrThrow(e + "@c.us"),
-        );
-      if (r == null) return !1;
-      var a = f;
-      return a != null && a.chatId.equals(r.id)
-        ? a.readText() !== ""
-        : ((t = (n = r.draftMessage) == null ? void 0 : n.text) != null
+        r = f;
+      return r != null && r.chatId.equals(e.id)
+        ? r.readText() !== ""
+        : ((t = (n = e.draftMessage) == null ? void 0 : n.text) != null
             ? t
             : "") !== "";
     }
-    function I(e, t) {
+    function T(e, t) {
       return (
         e.claimed == null &&
         o("WAWebEmployeePendingDraftSnapshot").hadDraftBeforeLink(t)
       );
     }
-    async function T(e, t, n) {
+    async function D(e, t, n) {
       (await Promise.resolve(),
         !(t.aborted || !n()) &&
           (o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
@@ -276,18 +278,18 @@ __d(
           ),
           o("WAWebEmployeePendingActionBusy").releaseTab(e.nonce)));
     }
-    function D(e, t) {
+    function x(e, t) {
       if (!e.isRegularUser()) return !1;
       var n = o("WAWebLidMigrationUtils").toPn(e);
       return n != null && !n.isLid() && n.user === t;
     }
-    async function x(e, t, n) {
+    async function $(e, t, n) {
       var r,
         a = e.nonce,
         i = e.phone,
         l = e.text,
         s = e.transport;
-      if (!M(l)) {
+      if (!w(l)) {
         o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
           d,
           s,
@@ -314,7 +316,7 @@ __d(
           kind: "send",
           nonce: a,
           recipient: "+" + i,
-          textSha256: await F(l),
+          textSha256: await O(l),
         },
         m =
           n != null
@@ -356,7 +358,7 @@ __d(
         (r = p.source) != null ? r : null
       );
     }
-    function $(e, t, n) {
+    function P(e, t, n) {
       return n.aborted ||
         !e.isChatActive() ||
         e.hasQuotedMsg() ||
@@ -364,14 +366,14 @@ __d(
         ? "edited"
         : null;
     }
-    function P(e) {
+    function N(e) {
       return e === "calendar"
         ? s._(/*BTDS*/ "")
         : e === "dialog" || e === "profile"
           ? s._(/*BTDS*/ "")
           : s._(/*BTDS*/ "");
     }
-    function N(t, n, a) {
+    function M(t, n, a) {
       (o("WALogger")
         .ERROR(
           e ||
@@ -383,19 +385,19 @@ __d(
         .sendLogs("employee-pending-send-failed"),
         o("WAWebEmployeePendingActionUsage").logPendingActionFallback(d, t, n));
     }
-    function M(e) {
+    function w(e) {
       var t = Array.from(e);
       return (
         t.length > 0 &&
         t.length <= m &&
-        !t.some(w) &&
+        !t.some(A) &&
         o("WAWebSlashCommandsInput").parseSlashCommandInput(
           e,
           o("WAWebSlashCommandsRegistry").SLASH_COMMANDS,
         ) == null
       );
     }
-    function w(e) {
+    function A(e) {
       var t,
         n = (t = e.codePointAt(0)) != null ? t : 0,
         r = (n < 32 && n !== p && n !== _) || (n >= 127 && n <= 159),
@@ -403,11 +405,11 @@ __d(
         a = n >= 8294 && n <= 8297;
       return r || o || a;
     }
-    function A(e, t) {
+    function F(e, t) {
       var n;
       return e.id.fromMe && e.local === !0 && ((n = e.t) != null ? n : 0) >= t;
     }
-    async function F(e) {
+    async function O(e) {
       var t = await window.crypto.subtle.digest(
         "SHA-256",
         new TextEncoder().encode(e),
@@ -421,11 +423,12 @@ __d(
       (l.waitForCreatedCard = v),
       (l.runDeliveredSend = L),
       (l.registerActiveComposer = E),
-      (l.refusesLinkSendOverDraft = I),
-      (l.refuseLinkSendOverDraft = T),
-      (l.isPendingSendChatId = D),
-      (l.isComposerSend = A),
-      (l.sha256Hex = F));
+      (l.hasDraftInChat = I),
+      (l.refusesLinkSendOverDraft = T),
+      (l.refuseLinkSendOverDraft = D),
+      (l.isPendingSendChatId = x),
+      (l.isComposerSend = F),
+      (l.sha256Hex = O));
   },
   226,
 );

@@ -1,35 +1,30 @@
 __d(
   "WAWebEmployeePendingGroupDirectCreate",
-  [
-    "WAWebContactCollection",
-    "WAWebCreateGroupAction",
-    "WAWebEphemeralityResolver",
-    "WAWebWorkFeature",
-    "gkx",
-  ],
+  ["WAWebCreateGroupAction", "gkx"],
   function (t, n, r, o, a, i, l) {
     var e = 32,
-      s = new Set();
-    function u(e) {
-      return s.has(e);
+      s = 0,
+      u = new Set();
+    function c(e) {
+      return u.has(e);
     }
-    function c(t, n) {
+    function d(t, n) {
       return r("gkx")("30304") && t !== "" && n <= e;
     }
-    function d(e, t, n) {
+    function m(e, t, n) {
       return (
-        s.add(e),
-        o("WAWebCreateGroupAction").createGroup(m(t), n, void 0, void 0, {
+        u.add(e),
+        o("WAWebCreateGroupAction").createGroup(p(t), n, void 0, void 0, {
           offerRetry: !1,
         })
       );
     }
-    function m(e) {
+    function p(e) {
       return {
         title: e,
         thumb: null,
         full: null,
-        ephemeralDuration: p(),
+        ephemeralDuration: s,
         restrict: !0,
         announce: !0,
         memberAddMode: !0,
@@ -37,19 +32,10 @@ __d(
         membershipApprovalMode: !1,
       };
     }
-    function p() {
-      var e;
-      return o("WAWebWorkFeature").isWork()
-        ? 0
-        : (e = o("WAWebEphemeralityResolver").getEphemeralDurationForUser(
-              o("WAWebContactCollection").ContactCollection.getMeContact(),
-            )) != null
-          ? e
-          : 0;
-    }
-    ((l.isGroupNonceSpent = u),
-      (l.canCreateGroupDirectly = c),
-      (l.createGroupDirectly = d));
+    ((l.MEETING_GROUP_EPHEMERAL_DURATION = s),
+      (l.isGroupNonceSpent = c),
+      (l.canCreateGroupDirectly = d),
+      (l.createGroupDirectly = m));
   },
   98,
 );

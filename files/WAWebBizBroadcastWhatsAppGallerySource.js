@@ -4,7 +4,7 @@ __d(
     "WATimeUtils",
     "WAWebBizBroadcastOwnStatusMedia",
     "WAWebBizBroadcastSentImageMedia",
-    "WAWebMediaDataUtils",
+    "WAWebMediaThumbnailUtils",
     "WAWebMsgGetters",
     "isStringNullOrEmpty",
   ],
@@ -101,7 +101,9 @@ __d(
     }
     function m(e) {
       return !r("isStringNullOrEmpty")(
-        o("WAWebMediaDataUtils").getHighestQualityThumbnailUrl(e.mediaData),
+        o("WAWebMediaThumbnailUtils").getHighestQualityThumbnailUrl(
+          e.mediaData,
+        ),
       );
     }
     ((l.WHATSAPP_GALLERY_PAGE_SIZE = e), (l.createWhatsAppGallerySource = u));

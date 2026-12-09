@@ -145,7 +145,7 @@ __d(
             return (e &&
               (o("WAWebMsgGetters").getIsEdited(this.msg) ||
                 o(
-                  "WAWebNotificationsMsgNotification",
+                  "WAWebNotificationHelpers",
                 ).eligibleMessagesForNotificationRetriggering.has(
                   this.msg.type,
                 ))) ||
@@ -249,7 +249,7 @@ __d(
               wid: a.id,
               msgId: this.msg.id.toString(),
               tag: o(
-                "WAWebNotificationsMsgNotification",
+                "WAWebNotificationHelpers",
               ).shouldReplaceMsgNotificationManually()
                 ? this.msg.id.toString()
                 : a.id.toString(),

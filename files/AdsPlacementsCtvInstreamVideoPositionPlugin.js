@@ -58,10 +58,7 @@ __d(
           return r("gkx")("23904");
         },
         shouldHideInPlacementUI: function (n) {
-          return (
-            !e.includes(n.objective) ||
-            n.buyingType !== r("AdsBuyingTypes").AUCTION
-          );
+          return !e.includes(n.objective);
         },
         getIneligibilityReason: function (n) {
           if (!r("gkx")("23904"))

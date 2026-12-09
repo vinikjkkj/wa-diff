@@ -87,7 +87,7 @@ __d(
         )),
         (this.$1 = o("WAAsyncCache").asyncCache(
           function (e) {
-            return U(e);
+            return V(e);
           },
           new (o("WAWebDownloadAndDecryptCache").DownloadAndDecryptCache)(),
           function (t) {
@@ -104,7 +104,7 @@ __d(
                       a.addPoint("download_and_decrypt_end", {
                         int: { byteLength: e.byteLength },
                       }),
-                      i != null || !W({ downloadOrigin: r })
+                      i != null || !q({ downloadOrigin: r })
                         ? e
                         : A({
                             input: e,
@@ -156,8 +156,8 @@ __d(
                 e.loadSequence.getRunningTasksCount(),
             },
           });
-          var c = W({ downloadOrigin: a });
-          c && B(s, u, t.isMimetypeAllowed);
+          var c = q({ downloadOrigin: a });
+          c && W(s, u, t.isMimetypeAllowed);
           var d = await e.$1(t);
           if (c && l != null) {
             var m = o("WAWebSuspiciousContent").WAWebSuspiciousContent.YES,
@@ -718,10 +718,10 @@ __d(
         a = e.onSuspiciousContent,
         i = e.type,
         l = e.withStreamCheck;
-      if (!W({ downloadOrigin: t })) return r;
+      if (!q({ downloadOrigin: t })) return r;
       var s = o != null ? o : "application/octet-stream";
       return (
-        B(i, s),
+        W(i, s),
         A({
           input: r,
           type: i,
@@ -734,7 +734,7 @@ __d(
       );
     }
     function w(e) {
-      return W({ downloadOrigin: e });
+      return q({ downloadOrigin: e });
     }
     async function A(e) {
       var t = e.downloadQpl,
@@ -773,22 +773,18 @@ __d(
       if (d.success) {
         var m = d.value,
           p = m.mimetype,
-          _ = m.reason,
-          f = m.score;
-        t.addPoint("kaleidoscope_classify_end", {
-          string: { ksMimeType: p },
-          int: { ksReason: _, ksScore: f },
-        });
-        var g = F({ ksScore: f, ksMimeType: p, rawMimeType: l, mediaType: s });
-        if (g === o("WAWebSuspiciousContent").WAWebSuspiciousContent.YES)
+          _ = m.score;
+        t.addPoint("kaleidoscope_classify_end", F(d.value));
+        var f = O({ ksScore: _, ksMimeType: p, rawMimeType: l, mediaType: s });
+        if (f === o("WAWebSuspiciousContent").WAWebSuspiciousContent.YES)
           throw new (o("WAWebMediaFileErrors").InvalidMediaFileType)(
-            "Kaleidoscope dangerous score " + f + " for media type " + s,
+            "Kaleidoscope dangerous score " + _ + " for media type " + s,
             s,
             l,
           );
-        i == null || i(g);
+        i == null || i(f);
       } else {
-        var h;
+        var g;
         if (
           (o("WALogger").WARN(
             b ||
@@ -803,14 +799,14 @@ __d(
           t.addPoint(d.error.errorName, {
             string: {
               ksFailReason:
-                (h = d.error.errorMessage) != null ? h : d.error.errorName,
+                (g = d.error.errorMessage) != null ? g : d.error.errorName,
             },
           }),
           t.addPoint("kaleidoscope_classify_fail"),
           n)
         )
           throw r("err")("kaleidoscope classify failed: " + d.error.errorName);
-        O(s) &&
+        B(s) &&
           (t.addPoint("kaleidoscope_classify_fail_warned"),
           i == null ||
             i(o("WAWebSuspiciousContent").WAWebSuspiciousContent.YES_KEEP));
@@ -818,6 +814,22 @@ __d(
       return c.transferredBuffer;
     }
     function F(e) {
+      var t = e.componentFailover,
+        n = e.componentMemoryBytes,
+        r = e.engine,
+        o = e.mimetype,
+        a = e.reason,
+        i = e.score,
+        l = { ksMimeType: o },
+        s = { ksReason: a, ksScore: i };
+      return (
+        r != null && (l.ksEngine = r),
+        t != null && (l.ksComponentFailover = t),
+        n != null && (s.ksComponentMemoryBytes = n),
+        { string: l, int: s }
+      );
+    }
+    function O(e) {
       var t = e.ksMimeType,
         n = e.ksScore,
         r = e.mediaType,
@@ -858,7 +870,7 @@ __d(
             o("WAWebSuspiciousContent").WAWebSuspiciousContent.YES_KEEP)
           : o("WAWebSuspiciousContent").WAWebSuspiciousContent.NO;
     }
-    function O(e) {
+    function B(e) {
       return (
         (e === o("WAWebMmsMediaTypes").MEDIA_TYPES.DOCUMENT ||
           e === o("WAWebMmsMediaTypes").MEDIA_TYPES.NEWSLETTER_DOCUMENT) &&
@@ -870,7 +882,7 @@ __d(
         )
       );
     }
-    function B(e, t, n) {
+    function W(e, t, n) {
       var r = o("WAWebMmsMediaTypes").mediaTypeToMsgTypeSupportedByAllowlist(e),
         a = !1;
       if (r != null) {
@@ -927,7 +939,7 @@ __d(
           t,
         );
     }
-    function W(e) {
+    function q(e) {
       var t = e.downloadOrigin;
       switch (t) {
         case o("WAWebWamEnumDownloadOriginType").DOWNLOAD_ORIGIN_TYPE
@@ -943,15 +955,15 @@ __d(
       }
       return !0;
     }
-    var q = new T();
-    function U(e) {
+    var U = new T();
+    function V(e) {
       var t = o("WAWebDownloadAndDecryptCache").getLRUStoreKey(e);
       return e.maxBytes != null ? t + "-max-" + e.maxBytes + "-bytes" : t;
     }
     ((l.screenDecryptedMedia = M),
       (l.isMediaScreenedForOrigin = w),
-      (l.enforceKaleidoscopeScore = F),
-      (l.downloadManager = q));
+      (l.enforceKaleidoscopeScore = O),
+      (l.downloadManager = U));
   },
   98,
 );

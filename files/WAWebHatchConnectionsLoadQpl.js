@@ -1,6 +1,13 @@
 __d(
   "WAWebHatchConnectionsLoadQpl",
-  ["WAWebQplFlow", "qpl"],
+  [
+    "WACcToIso",
+    "WAPhoneFindCC",
+    "WAWebPairEligibilityEpdCountries",
+    "WAWebQplFlow",
+    "WAWebUserPrefsMeUser",
+    "qpl",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = null;
@@ -11,27 +18,53 @@ __d(
       return ((e = n), n);
     }
     function u() {
-      var e = o("WAWebQplFlow").startQplFlow(r("qpl")._(261897364, "3380"), {
-          annotations: { string: { feature_entry_point: "settings" } },
-        }),
-        t = o("WAWebQplFlow").startQplFlow(r("qpl")._(261890288, "3816"));
+      var e = !c(),
+        t = e
+          ? o("WAWebQplFlow").startQplFlow(r("qpl")._(261897364, "3380"), {
+              annotations: { string: { feature_entry_point: "settings" } },
+            })
+          : null,
+        n = e
+          ? o("WAWebQplFlow").startQplFlow(r("qpl")._(261890288, "3816"))
+          : null;
       return {
         cancel: function () {
-          var n, r;
-          ((n = e) == null || n.endCancel(),
-            (r = t) == null || r.endCancel(),
-            (e = null),
-            (t = null));
+          var e, r;
+          ((e = t) == null || e.endCancel(),
+            (r = n) == null || r.endCancel(),
+            (t = null),
+            (n = null));
         },
         endPageLoad: function () {
-          var t;
-          ((t = e) == null || t.endSuccess(), (e = null));
-        },
-        endRecommendationsLoad: function () {
           var e;
           ((e = t) == null || e.endSuccess(), (t = null));
         },
+        endRecommendationsLoad: function () {
+          var e;
+          ((e = n) == null || e.endSuccess(), (n = null));
+        },
       };
+    }
+    function c() {
+      var e = d();
+      return (
+        e == null ||
+        o(
+          "WAWebPairEligibilityEpdCountries",
+        ).PAIR_ELIGIBILITY_EPD_ISO_CODES.has(e)
+      );
+    }
+    function d() {
+      var e,
+        t = o("WAWebUserPrefsMeUser").getMaybeMePnUser();
+      return t == null
+        ? null
+        : (e =
+              r("WACcToIso")[
+                parseInt(o("WAPhoneFindCC").findCC(t.user), 10)
+              ]) != null
+          ? e
+          : null;
     }
     l.startHatchConnectionsLoadQpl = s;
   },

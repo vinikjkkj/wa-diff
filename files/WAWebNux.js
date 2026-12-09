@@ -82,6 +82,7 @@ __d(
         "sharable_scheduled_call_onboarding_chat",
       SHARABLE_SCHEDULED_CALL_ONBOARDING_GENERIC:
         "sharable_scheduled_call_onboarding_generic",
+      WEB_POWER_ADMIN_HUB_NAV_NUX: "web_power_admin_hub_nav_nux",
     };
     function l(e) {
       return "community_admin_promote_" + e;
@@ -203,6 +204,7 @@ __d(
             "business_broadcast_audience_upload",
           WEB_CALLING_SHARED_NUX: "web_calling_shared_nux",
           WEB_CALLING_NAV_NUX: "web_calling_nav_nux",
+          WEB_POWER_ADMIN_HUB_NAV_NUX: "web_power_admin_hub_nav_nux",
           NEWSLETTER_ADMIN_PROFILES_BANNER: "newsletter_admin_profiles_banner",
           NEWSLETTER_ADMIN_NOTIFICATION_SETTINGS_BANNER:
             "newsletter_admin_notification_settings_banner",

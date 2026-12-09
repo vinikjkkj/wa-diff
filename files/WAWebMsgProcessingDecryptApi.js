@@ -106,17 +106,7 @@ __d(
                   C.externalId,
                   l.e2eType,
                 )
-                .tags("messaging"),
-              o(
-                "WAWebPostE2eMessageRecvMetric",
-              ).postSuccessE2eMessageRecvMetric({
-                enc: l,
-                from: L,
-                msgMeta: b,
-                msgInfo: C,
-                msgBotInfo: y,
-                error: null,
-              }));
+                .tags("messaging"));
             var f = g(l),
               h = await D.timeProcess(function () {
                 return n(
@@ -135,7 +125,17 @@ __d(
                   e,
                 );
               });
-            (h.hasInactiveMsg && (k = !0),
+            (o("WAWebPostE2eMessageRecvMetric").postSuccessE2eMessageRecvMetric(
+              {
+                enc: l,
+                from: L,
+                msgMeta: b,
+                msgInfo: C,
+                msgBotInfo: y,
+                error: null,
+              },
+            ),
+              h.hasInactiveMsg && (k = !0),
               h.isOrphanAddon === !0 && (I = !0),
               o("WALogger")
                 .LOG(

@@ -5,7 +5,7 @@ __d(
     "WATimeUtils",
     "WAWebBizBroadcastOwnStatusMedia",
     "WAWebBizBroadcastWhatsAppGallerySource",
-    "WAWebMediaDataUtils",
+    "WAWebMediaThumbnailUtils",
     "WAWebMsgGetters",
     "WAWebUserUtils",
     "getErrorSafe",
@@ -114,7 +114,7 @@ __d(
     }
     function _(e) {
       return e.flatMap(function (e) {
-        var t = o("WAWebMediaDataUtils").getHighestQualityThumbnailUrl(
+        var t = o("WAWebMediaThumbnailUtils").getHighestQualityThumbnailUrl(
           e.mediaData,
         );
         return t == null || t === ""

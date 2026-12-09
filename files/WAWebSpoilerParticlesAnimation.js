@@ -1,6 +1,6 @@
 __d(
   "WAWebSpoilerParticlesAnimation",
-  ["InsecureRandom", "nullthrows"],
+  ["InsecureRandom", "clamp", "nullthrows"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = 0.55,
@@ -150,33 +150,33 @@ __d(
               this.$26(t * q, -n);
             }
           }),
-          (n.$26 = function (n, r) {
+          (n.$26 = function (n, o) {
             for (
               var t = this.$9,
-                o = this.$4,
-                a = this.$6,
-                i = this.$5,
-                l = V() * this.$7,
-                d = 0;
-              d < i - 1 && !(l <= a[d]);
-              d++
+                a = this.$4,
+                i = this.$6,
+                l = this.$5,
+                d = V() * this.$7,
+                m = 0;
+              m < l - 1 && !(d <= i[m]);
+              m++
             );
-            var m = d * 4,
-              p = o[m],
-              _ = o[m + 1],
-              f = o[m + 2],
-              y = o[m + 3],
-              C = V() * I,
-              b = u + V() * (c - u),
-              v = e + V() * (s - e),
-              S = H(g + (V() - 0.5) * h, 0, 1);
-            ((t[n + M] = p + V() * (f - p)),
-              (t[n + w] = _ + V() * (y - _)),
-              (t[n + A] = Math.cos(C) * b),
-              (t[n + F] = Math.sin(C) * b),
-              (t[n + O] = v),
-              (t[n + B] = S),
-              (t[n + W] = r));
+            var p = m * 4,
+              _ = a[p],
+              f = a[p + 1],
+              y = a[p + 2],
+              C = a[p + 3],
+              b = V() * I,
+              v = u + V() * (c - u),
+              S = e + V() * (s - e),
+              R = r("clamp")(g + (V() - 0.5) * h, 0, 1);
+            ((t[n + M] = _ + V() * (y - _)),
+              (t[n + w] = f + V() * (C - f)),
+              (t[n + A] = Math.cos(b) * v),
+              (t[n + F] = Math.sin(b) * v),
+              (t[n + O] = S),
+              (t[n + B] = R),
+              (t[n + W] = o));
           }),
           (n.$24 = function () {
             var e = this.$2,
@@ -265,9 +265,6 @@ __d(
       })();
     function V() {
       return r("InsecureRandom").random();
-    }
-    function H(e, t, n) {
-      return e < t ? t : e > n ? n : e;
     }
     l.default = U;
   },

@@ -5,151 +5,103 @@ __d(
     "use strict";
     function e(e, t) {
       return t === "minimized"
-        ? s._(/*BTDS*/ "1m")
+        ? s._(/*BTDS*/ "")
         : t === "shortened"
-          ? s._(/*BTDS*/ "Just now")
-          : s._(/*BTDS*/ "a few seconds ago");
+          ? s._(/*BTDS*/ "")
+          : s._(/*BTDS*/ "");
     }
     function u(e, t) {
-      return t === "minimized"
-        ? s._(/*BTDS*/ "1m")
-        : s._(/*BTDS*/ "in a few seconds");
+      return t === "minimized" ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
     function c(e, t) {
       return t === "minimized"
         ? e > 1
-          ? s._(/*BTDS*/ '_j{"*":"{minutes}m"}', [s._param("minutes", e, [0])])
-          : s._(/*BTDS*/ '_j{"*":"{minute}m"}', [s._param("minute", e, [0])])
+          ? s._(/*BTDS*/ "", [s._param("minutes", e, [0])])
+          : s._(/*BTDS*/ "", [s._param("minute", e, [0])])
         : t === "shortened"
-          ? s._(/*BTDS*/ '_j{"*":"{number} mins","_1":"1 min"}', [
-              s._plural(e, "number"),
-            ])
-          : s._(
-              /*BTDS*/ '_j{"*":"{number} minutes ago","_1":"about a minute ago"}',
-              [s._plural(e, "number")],
-            );
+          ? s._(/*BTDS*/ "", [s._plural(e, "number")])
+          : s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
     function d(e, t) {
       return t === "minimized"
         ? e > 1
-          ? s._(/*BTDS*/ '_j{"*":"in {minutes}m"}', [
-              s._param("minutes", e, [0]),
-            ])
-          : s._(/*BTDS*/ '_j{"*":"in {minute}m"}', [s._param("minute", e, [0])])
+          ? s._(/*BTDS*/ "", [s._param("minutes", e, [0])])
+          : s._(/*BTDS*/ "", [s._param("minute", e, [0])])
         : t === "shortened"
-          ? s._(/*BTDS*/ '_j{"*":"in {number} mins","_1":"in 1 min"}', [
-              s._plural(e, "number"),
-            ])
-          : s._(
-              /*BTDS*/ '_j{"*":"in {number} minutes","_1":"in about a minute"}',
-              [s._plural(e, "number")],
-            );
+          ? s._(/*BTDS*/ "", [s._plural(e, "number")])
+          : s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
     function m(e, t) {
       return t === "minimized"
         ? e > 1
-          ? s._(/*BTDS*/ '_j{"*":"{hours}h"}', [s._param("hours", e, [0])])
-          : s._(/*BTDS*/ '_j{"*":"{hour}h"}', [s._param("hour", e, [0])])
+          ? s._(/*BTDS*/ "", [s._param("hours", e, [0])])
+          : s._(/*BTDS*/ "", [s._param("hour", e, [0])])
         : t === "shortened"
-          ? s._(/*BTDS*/ '_j{"*":"{number} hrs","_1":"1 hr"}', [
-              s._plural(e, "number"),
-            ])
-          : s._(
-              /*BTDS*/ '_j{"*":"{number} hours ago","_1":"about an hour ago"}',
-              [s._plural(e, "number")],
-            );
+          ? s._(/*BTDS*/ "", [s._plural(e, "number")])
+          : s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
     function p(e, t) {
       return t === "minimized"
         ? e > 1
-          ? s._(/*BTDS*/ "in {hours}h", [s._param("hours", e)])
-          : s._(/*BTDS*/ "in {hour}h", [s._param("hour", e)])
+          ? s._(/*BTDS*/ "", [s._param("hours", e)])
+          : s._(/*BTDS*/ "", [s._param("hour", e)])
         : t === "shortened"
-          ? s._(/*BTDS*/ '_j{"*":"in {number} hrs","_1":"in 1 hr"}', [
-              s._plural(e, "number"),
-            ])
-          : s._(
-              /*BTDS*/ '_j{"*":"in {number} hours","_1":"in about an hour"}',
-              [s._plural(e, "number")],
-            );
+          ? s._(/*BTDS*/ "", [s._plural(e, "number")])
+          : s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
     function _(e, t) {
       return t === "minimized"
         ? e > 1
-          ? s._(/*BTDS*/ "{days}d", [s._param("days", e)])
-          : s._(/*BTDS*/ "{day}d", [s._param("day", e)])
+          ? s._(/*BTDS*/ "", [s._param("days", e)])
+          : s._(/*BTDS*/ "", [s._param("day", e)])
         : t === "shortened"
-          ? s._(/*BTDS*/ '_j{"*":"{number} days","_1":"1 day"}', [
-              s._plural(e, "number"),
-            ])
-          : s._(/*BTDS*/ '_j{"*":"{number} days ago","_1":"a day ago"}', [
-              s._plural(e, "number"),
-            ]);
+          ? s._(/*BTDS*/ "", [s._plural(e, "number")])
+          : s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
     function f(e, t) {
       return t === "minimized"
         ? e > 1
-          ? s._(/*BTDS*/ "in {days}d", [s._param("days", e)])
-          : s._(/*BTDS*/ "in {day}d", [s._param("day", e)])
+          ? s._(/*BTDS*/ "", [s._param("days", e)])
+          : s._(/*BTDS*/ "", [s._param("day", e)])
         : t === "shortened"
-          ? s._(/*BTDS*/ '_j{"*":"in {number} days","_1":"in 1 day"}', [
-              s._plural(e, "number"),
-            ])
-          : s._(/*BTDS*/ '_j{"*":"in {number} days","_1":"in a day"}', [
-              s._plural(e, "number"),
-            ]);
+          ? s._(/*BTDS*/ "", [s._plural(e, "number")])
+          : s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
     function g(e, t) {
       return t === "minimized"
         ? e > 1
-          ? s._(/*BTDS*/ "{weeks}w", [s._param("weeks", e)])
-          : s._(/*BTDS*/ "{week}w", [s._param("week", e)])
+          ? s._(/*BTDS*/ "", [s._param("weeks", e)])
+          : s._(/*BTDS*/ "", [s._param("week", e)])
         : t === "shortened"
-          ? s._(/*BTDS*/ '_j{"*":"{number} wks","_1":"1 wk"}', [
-              s._plural(e, "number"),
-            ])
-          : s._(/*BTDS*/ '_j{"*":"{number} weeks ago","_1":"a week ago"}', [
-              s._plural(e, "number"),
-            ]);
+          ? s._(/*BTDS*/ "", [s._plural(e, "number")])
+          : s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
     function h(e, t) {
       return t === "minimized"
         ? e > 1
-          ? s._(/*BTDS*/ "in {weeks}w", [s._param("weeks", e)])
-          : s._(/*BTDS*/ "in {week}w", [s._param("week", e)])
+          ? s._(/*BTDS*/ "", [s._param("weeks", e)])
+          : s._(/*BTDS*/ "", [s._param("week", e)])
         : t === "shortened"
-          ? s._(/*BTDS*/ '_j{"*":"in {number} wks","_1":"in 1 wk"}', [
-              s._plural(e, "number"),
-            ])
-          : s._(/*BTDS*/ '_j{"*":"in {number} weeks","_1":"in a week"}', [
-              s._plural(e, "number"),
-            ]);
+          ? s._(/*BTDS*/ "", [s._plural(e, "number")])
+          : s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
     function y(e, t) {
       return t === "minimized"
         ? e > 1
-          ? s._(/*BTDS*/ "{years}y", [s._param("years", e)])
-          : s._(/*BTDS*/ "{year}y", [s._param("year", e)])
+          ? s._(/*BTDS*/ "", [s._param("years", e)])
+          : s._(/*BTDS*/ "", [s._param("year", e)])
         : t === "shortened"
-          ? s._(/*BTDS*/ '_j{"*":"{number} yrs","_1":"1 yr"}', [
-              s._plural(e, "number"),
-            ])
-          : s._(/*BTDS*/ '_j{"*":"{number} years ago","_1":"a year ago"}', [
-              s._plural(e, "number"),
-            ]);
+          ? s._(/*BTDS*/ "", [s._plural(e, "number")])
+          : s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
     function C(e, t) {
       return t === "minimized"
         ? e > 1
-          ? s._(/*BTDS*/ "in {years}y", [s._param("years", e)])
-          : s._(/*BTDS*/ "in {year}y", [s._param("year", e)])
+          ? s._(/*BTDS*/ "", [s._param("years", e)])
+          : s._(/*BTDS*/ "", [s._param("year", e)])
         : t === "shortened"
-          ? s._(/*BTDS*/ '_j{"*":"in {number} yrs","_1":"in 1 yr"}', [
-              s._plural(e, "number"),
-            ])
-          : s._(/*BTDS*/ '_j{"*":"in {number} years","_1":"in a year"}', [
-              s._plural(e, "number"),
-            ]);
+          ? s._(/*BTDS*/ "", [s._plural(e, "number")])
+          : s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
     var b = 60,
       v = 60,

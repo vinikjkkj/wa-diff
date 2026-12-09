@@ -9,14 +9,12 @@ __d(
     "WAWebCryptoCurve25519",
     "WAWebJidToWid",
     "WAWebProcessKeyBundle",
-    "WAWebSignalAddress",
     "WAWebSignalCommonUtils",
     "WAWebSignalProtocolStore",
     "cr:475",
     "cr:510",
     "err",
     "getErrorSafe",
-    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -80,28 +78,30 @@ __d(
         r.length,
         t.length,
       );
-      var a = _(r, await f(r)),
-        i = a.map(function (e) {
-          var t = e.identity,
-            n = o("WAWebCryptoCurve25519").toSignalCurvePubKey(
-              t.buffer.slice(t.byteOffset, t.byteLength + t.byteOffset),
-            ),
-            r = o("WAWebSignalCommonUtils").bufferToStr(n),
-            a = o("WAWebSignalCommonUtils").createSignalAddress(e.user);
-          return { identityKey: r, identifier: a.toString() };
-        }),
-        l = await o("WAWebProcessKeyBundle").prepareAeaKeyResponses(
-          a.map(function (e) {
-            var t = e.aeaEvidence,
-              n = e.identity,
-              r = e.user;
-            return { aeaEvidence: t, identity: n, wid: r };
+      var a = _(r, await f(r));
+      if (a.length !== 0) {
+        var i = a.map(function (e) {
+            var t = e.identity,
+              n = o("WAWebCryptoCurve25519").toSignalCurvePubKey(
+                t.buffer.slice(t.byteOffset, t.byteLength + t.byteOffset),
+              ),
+              r = o("WAWebSignalCommonUtils").bufferToStr(n),
+              a = o("WAWebSignalCommonUtils").createSignalAddress(e.user);
+            return { identityKey: r, identifier: a.toString() };
           }),
-        );
-      (await o("WAWebSignalProtocolStore")
-        .getPersistSignalProtocolStore()
-        .bulkCreateIdentity(i),
-        await g(l));
+          l = await o("WAWebProcessKeyBundle").prepareAeaKeyResponses(
+            a.map(function (e) {
+              var t = e.aeaEvidence,
+                n = e.identity,
+                r = e.user;
+              return { aeaEvidence: t, identity: n, wid: r };
+            }),
+          );
+        (await o("WAWebSignalProtocolStore")
+          .getPersistSignalProtocolStore()
+          .bulkCreateIdentity(i),
+          await g(l));
+      }
     }
     function _(e, t) {
       var n = new Map(
@@ -131,32 +131,34 @@ __d(
       );
     }
     async function f(e) {
-      var t,
-        n = r("justknobx")._("8850"),
-        a = new Map();
-      e.forEach(function (e) {
-        var t = n ? o("WAWebSignalAddress").resolveLidDeviceWid(e) : e;
-        a.set(t.toString(), t);
-      });
-      var i = Array.from(a.values()).map(function (e) {
+      var t = new Map();
+      if (
+        (e.forEach(function (e) {
+          var n = o("WAWebSignalCommonUtils").resolveLidDeviceWid(e);
+          n != null && t.set(n.toString(), n);
+        }),
+        t.size === 0)
+      )
+        return [];
+      var n = Array.from(t.values()).map(function (e) {
           return o("WAWap").wap("user", {
             jid: o("WAWebCommsWapMd").DEVICE_JID(e),
           });
         }),
-        l = (t = o("WAWap")).wap(
+        a = o("WAWap").wap(
           "iq",
           {
             xmlns: "encrypt",
             type: "get",
-            to: t.S_WHATSAPP_NET,
-            id: t.generateId(),
+            to: o("WAWap").S_WHATSAPP_NET,
+            id: o("WAWap").generateId(),
           },
-          t.wap("identity", null, i),
+          o("WAWap").wap("identity", null, n),
         ),
-        s = await o("WADeprecatedSendIq").deprecatedSendIq(l, m);
-      if (!s.success)
-        throw r("err")("getIdentityKeys bad response " + String(s));
-      return s.result;
+        i = await o("WADeprecatedSendIq").deprecatedSendIq(a, m);
+      if (!i.success)
+        throw r("err")("getIdentityKeys bad response " + String(i));
+      return i.result;
     }
     async function g(e) {
       var t = n("cr:510");

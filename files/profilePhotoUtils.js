@@ -1,9 +1,11 @@
 __d(
   "profilePhotoUtils",
-  ["MetaConfig", "memoizeWithArgs"],
+  ["MetaConfig", "memoizeWithArgs", "react"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = r("memoizeWithArgs")(
+    var e,
+      s = e || (e = o("react")),
+      u = r("memoizeWithArgs")(
         function (e, t) {
           if (t === "none") return 0;
           var n = t === "seen" && r("MetaConfig")._("73");
@@ -26,7 +28,7 @@ __d(
           return "" + (t != null ? t : "") + String(e);
         },
       ),
-      s = r("memoizeWithArgs")(
+      c = r("memoizeWithArgs")(
         function (e, t) {
           if (t === "availabilityBadge")
             switch (e) {
@@ -60,6 +62,7 @@ __d(
               case 120:
               case 132:
               case 168:
+              case 172:
                 return [20, 4];
               default:
                 return [8, 2];
@@ -100,6 +103,7 @@ __d(
             case 132:
               return [32, 4];
             case 168:
+            case 172:
               return [41, 4];
             default:
               return [8, 2];
@@ -109,7 +113,7 @@ __d(
           return String(e) + t;
         },
       );
-    ((l.getStoryRingSize = e), (l.getBadgeSizeAndStrokeWidth = s));
+    ((l.getStoryRingSize = u), (l.getBadgeSizeAndStrokeWidth = c));
   },
   98,
 );

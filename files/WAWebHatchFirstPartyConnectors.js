@@ -44,38 +44,45 @@ __d(
       l = new Map([
         [
           "facebook",
-          f("facebook", "facebook", { isAccountsCenterManaged: !0 }),
+          h("facebook", "facebook", { isAccountsCenterManaged: !0 }),
         ],
         [
           "facebook_cli",
-          f("facebook_cli", "facebook", { isAccountsCenterManaged: !0 }),
+          h("facebook_cli", "facebook", { isAccountsCenterManaged: !0 }),
         ],
         [
           "instagram",
-          f("instagram", "instagram", { isAccountsCenterManaged: !0 }),
+          h("instagram", "instagram", { isAccountsCenterManaged: !0 }),
         ],
         [
           "instagram_messages",
-          f("instagram_messages", "instagram_messages", {
+          h("instagram_messages", "instagram_messages", {
             canManageAccountSelection: !0,
             requiresAccountSelection: !0,
           }),
         ],
         [
           "meta_business",
-          f("meta_business", "meta_business", { listsAccountsOnConsent: !0 }),
+          h("meta_business", "meta_business", { listsAccountsOnConsent: !0 }),
         ],
-        ["threads", f("threads", "threads", { isAccountsCenterManaged: !0 })],
+        ["threads", h("threads", "threads", { isAccountsCenterManaged: !0 })],
         [
           "threads_messages",
-          f("threads_messages", "threads_messages", {
+          h("threads_messages", "threads_messages", {
             canManageAccountSelection: !0,
             requiresAccountSelection: !0,
           }),
         ],
       ]),
-      s = "https://accountscenter.meta.com/",
-      u = Object.freeze({
+      s = {
+        facebook_cli: "facebook",
+        messenger_read: "messenger",
+        stripe_link: "stripe-link",
+        whatsapp_companion: "whatsapp",
+      },
+      u = new Set(p().concat(Object.keys(s), Object.values(s))),
+      c = "https://accountscenter.meta.com/",
+      d = Object.freeze({
         facebook: "HATCH_ACCOUNT_LINK_FB_UPSELL",
         instagram: "HATCH_ACCOUNT_LINK_IG_UPSELL",
         instagram_messages: "HATCH_ACCOUNT_LINK_IG_UPSELL",
@@ -83,23 +90,23 @@ __d(
         threads: "HATCH_ACCOUNT_LINK_TH_UPSELL",
         threads_messages: "HATCH_ACCOUNT_LINK_TH_UPSELL",
       });
-    function c(e) {
+    function m(e) {
       var t;
       return (t = l.get(e)) != null ? t : null;
     }
-    function d() {
+    function p() {
       return Array.from(l.keys());
     }
-    function m(e) {
-      return c(e) != null;
+    function _(e) {
+      return m(e) != null;
     }
-    function p(t) {
+    function f(t) {
       return e[t];
     }
-    function _(e) {
-      return s + "add_accounts?flow=" + u[e];
+    function g(e) {
+      return c + "add_accounts?flow=" + d[e];
     }
-    function f(e, t, n) {
+    function h(e, t, n) {
       return babelHelpers.extends(
         {
           app: t,
@@ -112,12 +119,14 @@ __d(
         n,
       );
     }
-    ((i.HATCH_ACCOUNTS_CENTER_HOME_URL = s),
-      (i.getHatchFirstPartyConnector = c),
-      (i.getHatchFirstPartyConnectorIds = d),
-      (i.isHatchFirstPartyConnector = m),
-      (i.getHatchFoaAppConfig = p),
-      (i.getHatchAccountsCenterUrl = _));
+    ((i.HATCH_LEGACY_CONNECTOR_IDS = s),
+      (i.HATCH_PATHFINDER_KEPT_CONNECTOR_IDS = u),
+      (i.HATCH_ACCOUNTS_CENTER_HOME_URL = c),
+      (i.getHatchFirstPartyConnector = m),
+      (i.getHatchFirstPartyConnectorIds = p),
+      (i.isHatchFirstPartyConnector = _),
+      (i.getHatchFoaAppConfig = f),
+      (i.getHatchAccountsCenterUrl = g));
   },
   66,
 );

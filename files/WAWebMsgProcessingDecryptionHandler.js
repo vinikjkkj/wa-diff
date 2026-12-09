@@ -325,26 +325,28 @@ __d(
     function N(e, t) {
       var n = t.pkOrMsgFailedEnc,
         r = t.skMsgFailedEnc,
-        a = e.msgInfo,
-        i = e.msgMeta,
-        l = r != null ? r : n;
-      if (l != null) {
-        var s = l.enc,
-          u = l.error,
-          c = l.errorType;
+        a = e.msgBotInfo,
+        i = e.msgInfo,
+        l = e.msgMeta,
+        s = r != null ? r : n;
+      if (s != null) {
+        var u = s.enc,
+          c = s.error,
+          d = s.errorType;
         if (D(e)) {
-          var d;
+          var m;
           o(
             "WAWebPostIncomingMessageDropMetric",
           ).postIncomingMessageDropExpired({
-            msgInfo: a,
-            msgMeta: i,
-            enc: s,
-            error: (d = k(u)) != null ? d : void 0,
+            msgInfo: i,
+            msgMeta: l,
+            msgBotInfo: a,
+            enc: u,
+            error: (m = k(c)) != null ? m : void 0,
           });
           return;
         }
-        switch (c) {
+        switch (d) {
           case S.SignalRetryable:
           case S.UnknownDevice:
           case S.HsmMismatch:
@@ -354,26 +356,38 @@ __d(
             break;
           case S.InvalidProtobuf:
           case S.DeviceSentMessage: {
-            var m;
+            var p;
             o(
               "WAWebPostIncomingMessageDropMetric",
             ).postIncomingMessageDropInvalidProtobuf({
-              msgInfo: a,
-              msgMeta: i,
-              enc: s,
-              error: (m = k(u)) != null ? m : void 0,
+              msgInfo: i,
+              msgMeta: l,
+              msgBotInfo: a,
+              enc: u,
+              error: (p = k(c)) != null ? p : void 0,
             });
             break;
           }
           case S.BotMsgMissingSecret:
-          case S.BotMsgDecryptFailure:
+          case S.BotMsgDecryptFailure: {
+            o(
+              "WAWebPostIncomingMessageDropMetric",
+            ).postIncomingMessageDropMessageSecretError({
+              msgInfo: i,
+              msgMeta: l,
+              msgBotInfo: a,
+              enc: u,
+            });
+            break;
+          }
           case S.Unknown:
             o(
               "WAWebPostIncomingMessageDropMetric",
             ).postIncomingMessageDropInvalidStanzaFromDecryptedMessageInfo({
-              msgInfo: a,
-              msgMeta: i,
-              enc: s,
+              msgInfo: i,
+              msgMeta: l,
+              msgBotInfo: a,
+              enc: u,
             });
         }
       }

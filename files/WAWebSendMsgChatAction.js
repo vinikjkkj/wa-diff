@@ -24,7 +24,6 @@ __d(
     "WAWebMessagePluginGenerateReportingTokenContent",
     "WAWebMessageSendPerfReporter",
     "WAWebMessageSendReporter",
-    "WAWebMessageSendReporterFrontendDeps",
     "WAWebMessageSendService",
     "WAWebMessageStoreService",
     "WAWebMessagingGatingUtils",
@@ -46,6 +45,7 @@ __d(
     "WAWebStateUtils",
     "WAWebThreadMsgUtils",
     "WAWebThreadWriteThroughAction",
+    "WAWebUserMessageSendReporterFrontendDeps",
     "WAWebWamMsgUtils",
   ],
   function (t, n, r, o, a, i, l) {
@@ -157,8 +157,8 @@ __d(
               ).MessageSendReporter)(
                 k,
                 babelHelpers.extends({}, $, {
-                  frontendDeps: o("WAWebMessageSendReporterFrontendDeps")
-                    .MAIN_WEB_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
+                  frontendDeps: o("WAWebUserMessageSendReporterFrontendDeps")
+                    .USER_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
                 }),
               )),
               (k.wamMessageSendPerfReporter = new (o(

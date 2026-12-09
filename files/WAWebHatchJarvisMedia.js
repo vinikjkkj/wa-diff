@@ -67,17 +67,21 @@ __d(
       return e != null ? { descriptor: e } : null;
     }
     function C(e) {
-      return e == null
-        ? null
-        : {
-            directPath: e.directPath,
-            encFilehash: e.encFilehash,
-            filehash: e.filehash,
-            mediaKey: e.mediaKey,
-            mediaKeyTimestamp: Math.floor(e.mediaKeyTimestampMs / s),
-            mediaType: b(e.mediaType, e.mimeType),
-            mimetype: e.mimeType,
-          };
+      if (e == null) return null;
+      var t = e.mimeType.indexOf(";"),
+        n =
+          t < 0
+            ? e.mimeType.toLowerCase()
+            : "" + e.mimeType.slice(0, t).toLowerCase() + e.mimeType.slice(t);
+      return {
+        directPath: e.directPath,
+        encFilehash: e.encFilehash,
+        filehash: e.filehash,
+        mediaKey: e.mediaKey,
+        mediaKeyTimestamp: Math.floor(e.mediaKeyTimestampMs / s),
+        mediaType: b(e.mediaType, n),
+        mimetype: n,
+      };
     }
     function b(e, t) {
       var n =

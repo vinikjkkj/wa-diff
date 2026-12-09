@@ -1,6 +1,7 @@
 __d(
   "WAWebHatchConnectionsLogging",
   [
+    "WAWebHatchConnectionsAiSession",
     "WAWebHatchLogging",
     "WAWebHatchPeerInvite",
     "WAWebUnifiedSession",
@@ -40,6 +41,14 @@ __d(
           actionType: e.HATCH_ACTION_TYPE.CONNECTION_CARD_TAP,
           columns: u,
         },
+        connection_confirm_result: {
+          actionType: e.HATCH_ACTION_TYPE.CONNECTION_CONFIRM_RESULT,
+          columns: s,
+        },
+        connection_confirm_tap: {
+          actionType: e.HATCH_ACTION_TYPE.CONNECTION_CONFIRM_TAP,
+          columns: s,
+        },
         connection_detail_impression: {
           actionType: e.HATCH_ACTION_TYPE.CONNECTION_DETAIL_IMPRESSION,
           columns: s,
@@ -74,6 +83,10 @@ __d(
         },
         connection_link_result: {
           actionType: e.HATCH_ACTION_TYPE.CONNECTION_LINK_RESULT,
+          columns: s,
+        },
+        connection_not_them_tap: {
+          actionType: e.HATCH_ACTION_TYPE.CONNECTION_NOT_THEM_TAP,
           columns: s,
         },
         connection_permission_add_tap: {
@@ -159,7 +172,7 @@ __d(
       h = null,
       y = new Set();
     function C(e, t) {
-      P(e, t);
+      M(e, t);
     }
     function b(e) {
       o("WAWebHatchLogging").logHatchConnectionsJourney(
@@ -178,28 +191,47 @@ __d(
         }),
       );
     }
-    function S(e, t) {
+    function S(e) {
+      var t = o(
+        "WAWebHatchConnectionsAiSession",
+      ).readHatchConnectionsTapAiSessionId();
+      return (
+        M(
+          e === "confirm"
+            ? { action: "connection_confirm_tap" }
+            : { action: "connection_not_them_tap" },
+          t,
+        ),
+        function (n) {
+          return void M(
+            { action: "connection_confirm_result", confirm_status: T(e, n) },
+            t,
+          );
+        }
+      );
+    }
+    function R(e, t) {
       var n = o("WAWebUnifiedSession").UnifiedSessionManager.getSessionId();
       n !== h && (g.clear(), (h = n));
       var r = t.card_type + "|" + e;
       g.has(r) ||
-        !P(
+        !M(
           babelHelpers.extends({}, t, { action: "connection_card_impression" }),
         ) ||
         g.add(r);
     }
-    function R(e, t, n) {
+    function L(e, t, n) {
       y.has(e) ||
-        !P({ action: "connection_invite_link_result", open_status: I(t) }, n) ||
+        !M({ action: "connection_invite_link_result", open_status: D(t) }, n) ||
         y.add(e);
     }
-    function L(e) {
+    function E(e) {
       return p[e];
     }
-    function E(e) {
+    function k(e) {
       return _[e];
     }
-    function k(e) {
+    function I(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -238,7 +270,27 @@ __d(
         );
       })(e);
     }
-    function I(e) {
+    function T(e, t) {
+      return t.kind === "ok"
+        ? e === "confirm"
+          ? "confirmed"
+          : "removed"
+        : t.kind === "conflict"
+          ? "conflict"
+          : t.kind === "gone"
+            ? "gone"
+            : t.kind === "not_ready"
+              ? "not_ready"
+              : t.kind === "failed" || t.kind === "unknown"
+                ? "failed"
+                : (function () {
+                    throw Error(
+                      "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                        t.kind,
+                    );
+                  })();
+    }
+    function D(e) {
       if (e.kind === "Failure" && e.reason === "TIMEOUT") return "no_answer";
       var t = o("WAWebHatchPeerInvite").decodeHatchPeerInviteOpenResult(e),
         n = t.outcome,
@@ -247,14 +299,14 @@ __d(
         ? "pending_request"
         : f[n];
     }
-    function T(e) {
+    function x(e) {
       return e === "remove_from_directory"
         ? "remove"
         : e === "stop_conversation"
           ? "stop_conversation"
           : "disconnect";
     }
-    function D(e) {
+    function $(e) {
       return e.kind === "ok"
         ? "done"
         : e.kind === "gone"
@@ -268,7 +320,7 @@ __d(
                 );
               })();
     }
-    function x(e) {
+    function P(e) {
       return e.kind === "ok"
         ? "removed"
         : e.kind === "gone"
@@ -282,7 +334,7 @@ __d(
                 );
               })();
     }
-    function $(e, t) {
+    function N(e, t) {
       return e === "ok"
         ? t > 0
           ? "has_items"
@@ -296,14 +348,14 @@ __d(
               );
             })();
     }
-    function P(e, t) {
+    function M(e, t) {
       var n = d[e.action];
       return o("WAWebHatchLogging").logHatchConnectionsJourney(
         n.actionType,
-        babelHelpers.extends({}, n.columns, { aiSessionId: t, fields: N(e) }),
+        babelHelpers.extends({}, n.columns, { aiSessionId: t, fields: w(e) }),
       );
     }
-    function N(e) {
+    function w(e) {
       var t = {};
       for (var n of Object.entries(e)) {
         var r = n[0],
@@ -317,16 +369,18 @@ __d(
     ((l.logHatchConnections = C),
       (l.logHatchConnectionIntro = b),
       (l.logHatchConnectionAcceptResult = v),
-      (l.logHatchConnectionCardImpression = S),
-      (l.logHatchConnectionInviteLinkResult = R),
-      (l.hatchConnectionRequestStatus = L),
-      (l.hatchConnectionAcceptStatus = E),
-      (l.hatchConnectionPendingAcceptStatus = k),
-      (l.hatchConnectionOpenStatus = I),
-      (l.hatchConnectionDisconnectEffect = T),
-      (l.hatchConnectionDisconnectStatus = D),
-      (l.hatchConnectionRemoveStatus = x),
-      (l.hatchConnectionHistoryListState = $));
+      (l.logHatchConnectionConfirmTap = S),
+      (l.logHatchConnectionCardImpression = R),
+      (l.logHatchConnectionInviteLinkResult = L),
+      (l.hatchConnectionRequestStatus = E),
+      (l.hatchConnectionAcceptStatus = k),
+      (l.hatchConnectionPendingAcceptStatus = I),
+      (l.hatchConnectionConfirmStatus = T),
+      (l.hatchConnectionOpenStatus = D),
+      (l.hatchConnectionDisconnectEffect = x),
+      (l.hatchConnectionDisconnectStatus = $),
+      (l.hatchConnectionRemoveStatus = P),
+      (l.hatchConnectionHistoryListState = N));
   },
   98,
 );

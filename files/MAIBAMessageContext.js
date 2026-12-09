@@ -1,1 +1,126 @@
-__d("MAIBAMessageContext",["react"],(function(t,n,r,o,a,i,l){"use strict";var e,s=e||(e=o("react")),u=e,c=u.createContext,d=u.useContext,m=u.useMemo,p=function(){},_=Object.freeze([]),f=Object.freeze([]),g=Object.freeze([]),h=Object.freeze([]),y={hasUserSkippedPlan:!1,heldProgressStepId:null,isMultiCampaignPlan:!1,isSkipFullAnalysisButtonVisible:!1,lastShownProgressUpdate:null,onUserSkipPlanMode:p,progressUpdates:_,setLastShownProgressUpdate:p},C={actionabilityToolCalls:h,botInvocationMessageOTID:null,botRequestId:null,botResponseId:null,canonicalMAIBAInlineActionURLs:f,externalConversationId:null,guardedMAIBAInlineActionLabels:g,hasLoadingStateAfterText:!1,hasMountedLive:!1,isAxonRouted:!1,isFromHistory:!1,isHumanAgent:!1,isStreaming:!1,logProgressUpdateImpression:p,messageIndex:null,offlineThreadingId:null,plannerContext:y,rowIndexFromBottom:null,streamingState:null},b=c(C);function v(e){var t=e.actionabilityToolCalls,n=t===void 0?h:t,r=e.botInvocationMessageOTID,o=e.botRequestId,a=e.botResponseId,i=e.canonicalMAIBAInlineActionURLs,l=i===void 0?f:i,u=e.children,c=e.externalConversationId,d=e.guardedMAIBAInlineActionLabels,_=d===void 0?g:d,C=e.hasLoadingStateAfterText,v=C===void 0?!1:C,S=e.hasMountedLive,R=S===void 0?!1:S,L=e.isAxonRouted,E=L===void 0?!1:L,k=e.isFromHistory,I=k===void 0?!1:k,T=e.isHumanAgent,D=T===void 0?!1:T,x=e.isStreaming,$=x===void 0?!1:x,P=e.logProgressUpdateImpression,N=P===void 0?p:P,M=e.messageIndex,w=e.offlineThreadingId,A=e.plannerContext,F=A===void 0?y:A,O=e.rowIndexFromBottom,B=e.streamingState,W=B===void 0?null:B,q=m(function(){return{actionabilityToolCalls:n,botInvocationMessageOTID:r,botRequestId:o,botResponseId:a,canonicalMAIBAInlineActionURLs:l,externalConversationId:c,guardedMAIBAInlineActionLabels:_,hasLoadingStateAfterText:v,hasMountedLive:R,isAxonRouted:E,isFromHistory:I,isHumanAgent:D,isStreaming:$,logProgressUpdateImpression:N,messageIndex:M,offlineThreadingId:w,plannerContext:F,rowIndexFromBottom:O,streamingState:W}},[n,r,o,a,l,c,_,v,E,I,R,D,$,M,w,N,F,O,W]);return s.jsx(b.Provider,{value:q,children:u})}v.displayName=v.name+" [from "+i.id+"]";function S(){return d(b)}function R(){return d(b).isFromHistory}l.MAIBAMessageContextProvider=v,l.useMAIBAMessageContext=S,l.useIsFromHistory=R}),98);
+__d(
+  "MAIBAMessageContext",
+  ["react"],
+  function (t, n, r, o, a, i, l) {
+    "use strict";
+    var e,
+      s = e || (e = o("react")),
+      u = e,
+      c = u.createContext,
+      d = u.useContext,
+      m = u.useMemo,
+      p = function () {},
+      _ = Object.freeze([]),
+      f = Object.freeze([]),
+      g = Object.freeze([]),
+      h = Object.freeze([]),
+      y = {
+        hasUserSkippedPlan: !1,
+        heldProgressStepId: null,
+        isMultiCampaignPlan: !1,
+        isSkipFullAnalysisButtonVisible: !1,
+        lastShownProgressUpdate: null,
+        onUserSkipPlanMode: p,
+        progressUpdates: _,
+        setLastShownProgressUpdate: p,
+      },
+      C = {
+        actionabilityToolCalls: h,
+        axonAgent: null,
+        botInvocationMessageOTID: null,
+        botRequestId: null,
+        botResponseId: null,
+        canonicalMAIBAInlineActionURLs: f,
+        externalConversationId: null,
+        guardedMAIBAInlineActionLabels: g,
+        hasLoadingStateAfterText: !1,
+        hasMountedLive: !1,
+        isAxonRouted: !1,
+        isFromHistory: !1,
+        isHumanAgent: !1,
+        isStreaming: !1,
+        logProgressUpdateImpression: p,
+        messageIndex: null,
+        offlineThreadingId: null,
+        plannerContext: y,
+        rowIndexFromBottom: null,
+        streamingState: null,
+      },
+      b = c(C);
+    function v(e) {
+      var t = e.actionabilityToolCalls,
+        n = t === void 0 ? h : t,
+        r = e.axonAgent,
+        o = r === void 0 ? null : r,
+        a = e.botInvocationMessageOTID,
+        i = e.botRequestId,
+        l = e.botResponseId,
+        u = e.canonicalMAIBAInlineActionURLs,
+        c = u === void 0 ? f : u,
+        d = e.children,
+        _ = e.externalConversationId,
+        C = e.guardedMAIBAInlineActionLabels,
+        v = C === void 0 ? g : C,
+        S = e.hasLoadingStateAfterText,
+        R = S === void 0 ? !1 : S,
+        L = e.hasMountedLive,
+        E = L === void 0 ? !1 : L,
+        k = e.isAxonRouted,
+        I = k === void 0 ? !1 : k,
+        T = e.isFromHistory,
+        D = T === void 0 ? !1 : T,
+        x = e.isHumanAgent,
+        $ = x === void 0 ? !1 : x,
+        P = e.isStreaming,
+        N = P === void 0 ? !1 : P,
+        M = e.logProgressUpdateImpression,
+        w = M === void 0 ? p : M,
+        A = e.messageIndex,
+        F = e.offlineThreadingId,
+        O = e.plannerContext,
+        B = O === void 0 ? y : O,
+        W = e.rowIndexFromBottom,
+        q = e.streamingState,
+        U = q === void 0 ? null : q,
+        V = m(
+          function () {
+            return {
+              actionabilityToolCalls: n,
+              axonAgent: o,
+              botInvocationMessageOTID: a,
+              botRequestId: i,
+              botResponseId: l,
+              canonicalMAIBAInlineActionURLs: c,
+              externalConversationId: _,
+              guardedMAIBAInlineActionLabels: v,
+              hasLoadingStateAfterText: R,
+              hasMountedLive: E,
+              isAxonRouted: I,
+              isFromHistory: D,
+              isHumanAgent: $,
+              isStreaming: N,
+              logProgressUpdateImpression: w,
+              messageIndex: A,
+              offlineThreadingId: F,
+              plannerContext: B,
+              rowIndexFromBottom: W,
+              streamingState: U,
+            };
+          },
+          [n, o, a, i, l, c, _, v, R, I, D, E, $, N, A, F, w, B, W, U],
+        );
+      return s.jsx(b.Provider, { value: V, children: d });
+    }
+    v.displayName = v.name + " [from " + i.id + "]";
+    function S() {
+      return d(b);
+    }
+    function R() {
+      return d(b).isFromHistory;
+    }
+    ((l.MAIBAMessageContextProvider = v),
+      (l.useMAIBAMessageContext = S),
+      (l.useIsFromHistory = R));
+  },
+  98,
+);

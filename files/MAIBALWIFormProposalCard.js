@@ -701,22 +701,29 @@ __d(
         He = c == null ? void 0 : c.logExtra;
       d(
         function () {
-          var e, t;
+          var e, t, n;
           if (!(!Ue || qe.current || Ve)) {
-            var n = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway();
-            n.status === "OK" &&
+            var r = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway();
+            r.status === "OK" &&
               ((qe.current = !0),
               o("LWIMAIBACopilotEventLog").logLWIMAIBACopilotEvent(
                 "maiba_copilot_apply_rendered",
                 {
                   action: "render",
+                  adAccountID:
+                    (e =
+                      r.gateway.getAdAccountID == null
+                        ? void 0
+                        : r.gateway.getAdAccountID()) != null
+                      ? e
+                      : null,
                   conversationID: C,
                   entryPoint:
-                    (e =
-                      n.gateway.getEntryPoint == null
+                    (t =
+                      r.gateway.getEntryPoint == null
                         ? void 0
-                        : n.gateway.getEntryPoint()) != null
-                      ? e
+                        : r.gateway.getEntryPoint()) != null
+                      ? t
                       : null,
                   extra_data: babelHelpers.extends({}, He, {
                     attempt: te,
@@ -724,13 +731,13 @@ __d(
                     form: J,
                   }),
                   flowID:
-                    (t =
-                      n.gateway.getFlowID == null
+                    (n =
+                      r.gateway.getFlowID == null
                         ? void 0
-                        : n.gateway.getFlowID()) != null
-                      ? t
+                        : r.gateway.getFlowID()) != null
+                      ? n
                       : null,
-                  product: n.gateway.product,
+                  product: r.gateway.product,
                 },
               ));
           }

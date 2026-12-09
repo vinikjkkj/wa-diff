@@ -5,6 +5,7 @@ __d(
     "WATimeUtils",
     "WAWebBotUtils",
     "WAWebCallCollection",
+    "WAWebCallLogMissedUtils",
     "WAWebCallLogMsgData.flow",
     "WAWebCallTimer.react",
     "WAWebContactCollection",
@@ -28,60 +29,23 @@ __d(
     var e,
       u = e || (e = o("react"));
     function c(e) {
-      return e == null || e.length === 0
-        ? !1
-        : e.some(function (e) {
-            var t = e.outcome,
-              n = e.participant;
-            return (
-              t === o("WAWebVoipWaCallEnums").CallParticipantState.Connected &&
-              o("WAWebUserUtils").isMeAccount(n)
-            );
-          });
-    }
-    function d(e) {
       return (
         !o("WAWebMsgGetters").getIsGroupCall(e) &&
         o("WAWebMsgGetters").getIsCallLink(e) !== !0
       );
     }
-    function m(e) {
+    function d(e) {
       return (
         e.isUser() ? o("WAWebWidFactory").asUserWidOrThrow(e) : e
       ).toString();
     }
-    function p(e, t, n, r, a) {
-      return (
-        (e || !t) &&
-        !n &&
-        r !== o("WAWebCallLogMsgData.flow").CallOutcome.AcceptedElsewhere &&
-        (a == null ||
-          a === o("WAWebCallLogMsgData.flow").CallOutcome.Missed ||
-          a === o("WAWebCallLogMsgData.flow").CallOutcome.Rejected ||
-          a === o("WAWebCallLogMsgData.flow").CallOutcome.Canceled)
-      );
-    }
-    function _(e) {
-      var t = o("WAWebMsgGetters").getCallOutcome(e),
-        n = o("WAWebMsgGetters").getFinalCallOutcome(e);
-      return (
-        !f(t, n) &&
-        p(
-          o("WAWebMsgGetters").getIsMissedCall(e),
-          c(o("WAWebMsgGetters").getCallParticipants(e)),
-          o("WAWebMsgGetters").getIsSentByMe(e),
-          t,
-          n,
-        )
-      );
-    }
-    function f(e, t) {
+    function m(e, t) {
       return (
         e === o("WAWebCallLogMsgData.flow").CallOutcome.Ongoing &&
         t !== o("WAWebCallLogMsgData.flow").CallOutcome.Completed
       );
     }
-    function g(e, t) {
+    function p(e, t) {
       var n;
       return (e === o("WAWebVoipWaCallEnums").CallState.Calling ||
         e === o("WAWebVoipWaCallEnums").CallState.PreacceptReceived) &&
@@ -118,8 +82,8 @@ __d(
                           ? o("WAWebVoipWaCallEnums").CallState.getName(e)
                           : "unknown";
     }
-    g.displayName = g.name + " [from " + i.id + "]";
-    function h(e) {
+    p.displayName = p.name + " [from " + i.id + "]";
+    function _(e) {
       switch (e) {
         case 0:
           return o("WAWebCallLogMsgData.flow").CallOutcome.Completed;
@@ -143,7 +107,7 @@ __d(
           return o("WAWebCallLogMsgData.flow").CallOutcome.Unknown;
       }
     }
-    function y(e) {
+    function f(e) {
       switch (e) {
         case 0:
           return o("WAWebVoipWaCallEnums").CallParticipantState.Connected;
@@ -166,7 +130,7 @@ __d(
           return o("WAWebVoipWaCallEnums").CallParticipantState.Invalid;
       }
     }
-    function C(e, t) {
+    function g(e, t) {
       switch (e) {
         case o("WAWebVoipWaCallEnums").CallLogResult.Connected:
         case o("WAWebVoipWaCallEnums").CallLogResult.ConnectedLonely:
@@ -190,7 +154,7 @@ __d(
           return o("WAWebCallLogMsgData.flow").CallOutcome.Unknown;
       }
     }
-    function b(e) {
+    function h(e) {
       switch (e) {
         case o("WAWebVoipWaCallEnums").CallState.None:
           return o("WAWebCallLogMsgData.flow").CallOutcome.Completed;
@@ -213,7 +177,7 @@ __d(
           return o("WAWebCallLogMsgData.flow").CallOutcome.Ongoing;
       }
     }
-    function v(e) {
+    function y(e) {
       switch (e) {
         case 1:
           return "scheduled";
@@ -241,19 +205,19 @@ __d(
           return;
       }
     }
-    function S(e, t) {
+    function C(e, t) {
       return e != null && t != null && e.isSameAccountAndAddressingMode(t);
     }
-    function R(e, t) {
+    function b(e, t) {
       return e.length !== t.length
         ? !1
         : e.every(function (e) {
             return t.some(function (t) {
-              return S(e, t);
+              return C(e, t);
             });
           });
     }
-    function L(e) {
+    function v(e) {
       var t,
         n,
         r = e.unsafe();
@@ -276,12 +240,12 @@ __d(
               }),
       };
     }
-    function E(e, t) {
+    function S(e, t) {
       if (
         e.isCallLink ||
         t.isCallLink ||
-        !S(e.sender, t.sender) ||
-        !S(e.to, t.to)
+        !C(e.sender, t.sender) ||
+        !C(e.to, t.to)
       )
         return !1;
       var n =
@@ -303,13 +267,13 @@ __d(
       var a =
         e.participantWids != null &&
         t.participantWids != null &&
-        R(e.participantWids, t.participantWids);
+        b(e.participantWids, t.participantWids);
       return a;
     }
-    function k(e, t) {
-      return E(L(e), L(t));
+    function R(e, t) {
+      return S(v(e), v(t));
     }
-    function I(e) {
+    function L(e) {
       if (e.length === 0) return [];
       var t = e.filter(function (e) {
         return (
@@ -324,7 +288,7 @@ __d(
               "[mergeCallRecords] record is not a call log record",
             );
           }),
-          a = n.map(L),
+          a = n.map(v),
           i = [],
           l = 0,
           s = [n[0].unsafe()],
@@ -332,44 +296,44 @@ __d(
         u < n.length;
         u++
       )
-        E(a[l], a[u])
+        S(a[l], a[u])
           ? s.push(n[u].unsafe())
           : (i.push({ mergedMsgs: s }), (l = u), (s = [n[u].unsafe()]));
       return (i.push({ mergedMsgs: s }), i);
     }
-    var T = 1e5,
-      D = 1e4,
-      x = 1e3,
-      $ = 100,
-      P = 10,
-      N = 1;
-    function M(e, t) {
+    var E = 1e5,
+      k = 1e4,
+      I = 1e3,
+      T = 100,
+      D = 10,
+      x = 1;
+    function $(e, t) {
       var n = 0;
-      (t.isCaller && (n += T), t.isBot && (n += D), t.isConnected && (n += x));
+      (t.isCaller && (n += E), t.isBot && (n += k), t.isConnected && (n += I));
       var r = o("WAWebContactCollection").ContactCollection.get(e),
         a = (r == null ? void 0 : r.name) != null && r.name !== "";
       a
-        ? (n += $)
+        ? (n += T)
         : r != null &&
           o("WAWebContactGetters").getNotifyName(r) != null &&
-          (n += P);
+          (n += D);
       var i = o("WAWebProfilePicThumbCollection").ProfilePicThumbCollection.get(
           e,
         ),
         l = o("WAWebProfilePicThumbGetters").getMaybeImg(i),
         s = l != null && l !== "";
-      return (s && (n += N), n);
+      return (s && (n += x), n);
     }
-    function w(e, t, n) {
+    function P(e, t, n) {
       var r,
         o,
         a = (r = n == null ? void 0 : n.has(e.toString())) != null ? r : !1,
         i = (o = n == null ? void 0 : n.has(t.toString())) != null ? o : !1,
-        l = M(e, { isCaller: !1, isConnected: a, isBot: !1 }),
-        s = M(t, { isCaller: !1, isConnected: i, isBot: !1 });
+        l = $(e, { isCaller: !1, isConnected: a, isBot: !1 }),
+        s = $(t, { isCaller: !1, isConnected: i, isBot: !1 });
       return s - l;
     }
-    function A(e, t, n) {
+    function N(e, t, n) {
       var r,
         a = (r = n == null ? void 0 : n.excludeSelf) != null ? r : !1,
         i = e.some(function (e) {
@@ -403,7 +367,7 @@ __d(
             ? -1
             : !m && p
               ? 1
-              : w(
+              : P(
                   r,
                   a,
                   new Set(
@@ -422,7 +386,7 @@ __d(
                 );
         });
     }
-    function F(e) {
+    function M(e) {
       var t,
         n = r("WAWebCallCollection").lastActiveCall;
       if ((n == null ? void 0 : n.userEndedCall) === !0) return !1;
@@ -432,7 +396,7 @@ __d(
         s = (n == null ? void 0 : n.callFailedReason) != null;
       return s ? !0 : !l;
     }
-    function O(e, t) {
+    function w(e, t) {
       return (
         t === void 0 && (t = !1),
         e === o("WAWebVoipWaCallEnums").CallLogResult.Connected
@@ -466,30 +430,30 @@ __d(
                       })()
       );
     }
-    O.displayName = O.name + " [from " + i.id + "]";
-    function B(e, t, n, r) {
+    w.displayName = w.name + " [from " + i.id + "]";
+    function A(e, t, n, r) {
       return (
         n === void 0 && (n = !0),
         e ? "return" : n && (t || r === !0) ? "join_here" : "join"
       );
     }
-    function W(e, t) {
+    function F(e, t) {
       return [].concat(e).sort(function (e, n) {
         var r = o("WAWebBotUtils").isMetaAiBot(e),
           a = o("WAWebBotUtils").isMetaAiBot(n);
-        return r && !a ? -1 : !r && a ? 1 : w(e, n, t);
+        return r && !a ? -1 : !r && a ? 1 : P(e, n, t);
       });
     }
-    function q(e) {
+    function O(e) {
       var t = new Set(
           e.map(function (e) {
             return e.toString();
           }),
         ),
-        n = W(e, t);
+        n = F(e, t);
       return { sortedParticipants: n, connectedSet: t };
     }
-    function U(e, t, n) {
+    function B(e, t, n) {
       var r,
         a,
         i = (r = n == null ? void 0 : n.excludeSelf) != null ? r : !1,
@@ -507,7 +471,7 @@ __d(
           if (i && e.equals(u)) return !1;
           if (l) {
             var t = o("WAWebContactCollection").ContactCollection.get(e);
-            if (t != null && V(t)) return !1;
+            if (t != null && W(t)) return !1;
           }
           return !0;
         })
@@ -524,37 +488,41 @@ __d(
           if (!a && i) return 1;
           var l = o("WAWebBotUtils").isMetaAiBot(e),
             s = o("WAWebBotUtils").isMetaAiBot(t);
-          return l && !s ? -1 : !l && s ? 1 : w(e, t, null);
+          return l && !s ? -1 : !l && s ? 1 : P(e, t, null);
         });
     }
-    function V(e) {
+    function W(e) {
       return (
         e.externalUserState ===
         o("WAWebContactExternalUserState").ExternalUserState.GuestUser
       );
     }
-    ((l.getIsSelfConnected = c),
-      (l.getIsOneToOneCallLog = d),
-      (l.getCallParticipantKey = m),
-      (l.getIsMissedCallOrNotConnected = p),
-      (l.getIsCallLogOutcomeMissed = _),
-      (l.getIsOngoingCallOutcome = f),
-      (l.getCallStateText = g),
-      (l.getCallOutcomeFromCallResultSyncProto = h),
-      (l.getCallParticipantStateFromCallResultSyncProto = y),
-      (l.getCallOutcomeFromCallLogResult = C),
-      (l.getCallOutcomeFromCallState = b),
-      (l.getCallSilenceReason = v),
-      (l.shouldMergeCallLogRecords = k),
-      (l.mergeCallRecords = I),
-      (l.getParticipantSortScore = M),
-      (l.sortCallParticipants = A),
-      (l.shouldShowCallEndedScreen = F),
-      (l.getCallResultText = O),
-      (l.getJoinButtonTextType = B),
-      (l.sortParticipantWidsByPriority = W),
-      (l.sortConnectedParticipants = q),
-      (l.sortCallParticipantWids = U));
+    ((l.getIsOneToOneCallLog = c),
+      (l.getCallParticipantKey = d),
+      (l.getIsCallLogOutcomeMissed = o(
+        "WAWebCallLogMissedUtils",
+      ).getIsCallLogOutcomeMissed),
+      (l.getIsMissedCallOrNotConnected = o(
+        "WAWebCallLogMissedUtils",
+      ).getIsMissedCallOrNotConnected),
+      (l.getIsSelfConnected = o("WAWebCallLogMissedUtils").getIsSelfConnected),
+      (l.getIsOngoingCallOutcome = m),
+      (l.getCallStateText = p),
+      (l.getCallOutcomeFromCallResultSyncProto = _),
+      (l.getCallParticipantStateFromCallResultSyncProto = f),
+      (l.getCallOutcomeFromCallLogResult = g),
+      (l.getCallOutcomeFromCallState = h),
+      (l.getCallSilenceReason = y),
+      (l.shouldMergeCallLogRecords = R),
+      (l.mergeCallRecords = L),
+      (l.getParticipantSortScore = $),
+      (l.sortCallParticipants = N),
+      (l.shouldShowCallEndedScreen = M),
+      (l.getCallResultText = w),
+      (l.getJoinButtonTextType = A),
+      (l.sortParticipantWidsByPriority = F),
+      (l.sortConnectedParticipants = O),
+      (l.sortCallParticipantWids = B));
   },
   226,
 );

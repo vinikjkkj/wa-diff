@@ -14,7 +14,7 @@ __d(
             o("WAWebContactsAndGroupsGridLayout.stylex.const").gridLayout
               .gapPx) /
             (o("WAWebContactsAndGroupsGridLayout.stylex.const").gridLayout
-              .cardWidthPx +
+              .cardMinWidthPx +
               o("WAWebContactsAndGroupsGridLayout.stylex.const").gridLayout
                 .gapPx),
         ),

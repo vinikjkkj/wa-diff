@@ -1,24 +1,38 @@
 __d(
   "WAWebGetNewsletterCursor",
-  ["WAWebNewsletterSystemMessages", "WAWebNoop", "WAWebODS"],
+  ["WAWebNewsletterSystemMessages", "WAWebNoop", "WAWebODS", "clamp"],
   function (t, n, r, o, a, i, l) {
     function e(e, t, n) {
-      var r,
-        o,
-        a = n.length > 0 ? n : e.toArray(),
-        i =
+      var a,
+        i,
+        l = n.length > 0 ? n : e.toArray(),
+        s =
           t === "before"
-            ? (r = a[0]) == null
+            ? (a = l[0]) == null
               ? void 0
-              : r.serverId
-            : (o = a[a.length - 1]) == null
+              : a.serverId
+            : (i = l[l.length - 1]) == null
               ? void 0
-              : o.serverId;
-      return i == null
+              : i.serverId;
+      return s == null
         ? null
         : t === "before"
-          ? { before: u(i) }
-          : { after: u(i) };
+          ? {
+              before: r("clamp")(
+                s,
+                o("WAWebNewsletterSystemMessages")
+                  .EARLIEST_AVAILABLE_MESSAGE_ID - 1,
+                o("WAWebNewsletterSystemMessages").LATEST_AVAILABLE_MESSAGE_ID,
+              ),
+            }
+          : {
+              after: r("clamp")(
+                s,
+                o("WAWebNewsletterSystemMessages")
+                  .EARLIEST_AVAILABLE_MESSAGE_ID - 1,
+                o("WAWebNewsletterSystemMessages").LATEST_AVAILABLE_MESSAGE_ID,
+              ),
+            };
     }
     async function s(t) {
       var n = t.chatMsgs,
@@ -38,15 +52,6 @@ __d(
             "web.newsletter.load_msgs.stuck_on_latest_post_prevented",
           ),
         s
-      );
-    }
-    function u(e) {
-      return Math.min(
-        Math.max(
-          e,
-          o("WAWebNewsletterSystemMessages").EARLIEST_AVAILABLE_MESSAGE_ID - 1,
-        ),
-        o("WAWebNewsletterSystemMessages").LATEST_AVAILABLE_MESSAGE_ID,
       );
     }
     ((l.getNewsletterCursor = e), (l.getNewsletterCursorAfterRecentLoad = s));

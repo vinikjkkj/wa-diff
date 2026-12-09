@@ -9,7 +9,17 @@ __d(
         "WAWebContactsAndGroupsSortPrefs",
       ).createContactsAndGroupsSortSession(
         "communities",
-        ["name", "nameDescending", "recent", "members", "membersAscending"],
+        [
+          "name",
+          "nameDescending",
+          "recent",
+          "members",
+          "membersAscending",
+          "role",
+          "roleAscending",
+          "groupCount",
+          "groupCountAscending",
+        ],
         "name",
       );
     ((l.communitiesFilterSession = e), (l.communitiesSortSession = s));

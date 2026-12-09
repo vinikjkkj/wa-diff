@@ -4,8 +4,11 @@ __d(
     "WALogger",
     "WAWebHatchCustomConnectorRequest",
     "WAWebHatchFirstPartyConnectors",
+    "WAWebHatchFrontendGating",
+    "WAWebHatchJsonReaders",
     "WAWebHatchPermissionsDecoder",
     "WAWebHatchPermissionsFailureReason",
+    "WAWebHatchPreapprovedPurchasesDecoder",
     "WAWebHatchVmConnection",
     "WAWebHatchVmTransport",
   ],
@@ -16,23 +19,12 @@ __d(
       u = 100,
       c = 100,
       d = {
-        facebook_cli: "facebook",
-        messenger_read: "messenger",
-        stripe_link: "stripe-link",
-        whatsapp_companion: "whatsapp",
-      },
-      m = new Set(
-        o("WAWebHatchFirstPartyConnectors")
-          .getHatchFirstPartyConnectorIds()
-          .concat(Object.keys(d), Object.values(d)),
-      ),
-      p = {
         connector_default:
           "Changed connector approval default from WhatsApp Web settings",
         network_default:
           "Changed web access approval default from WhatsApp Web settings",
       };
-    function _() {
+    function m() {
       return D(
         "read_settings",
         function (e) {
@@ -41,29 +33,29 @@ __d(
         o("WAWebHatchPermissionsDecoder").decodeHatchPermissionSettings,
       );
     }
-    function f(e, t) {
+    function p(e, t) {
       var n;
-      return x("set_default", ((n = {}), (n[e] = t), (n.reason = p[e]), n));
+      return x("set_default", ((n = {}), (n[e] = t), (n.reason = d[e]), n));
     }
-    function g(e, t) {
+    function _(e, t) {
       var n;
       return x("set_protocol", { protocols: ((n = {}), (n[e] = t), n) });
     }
-    function h() {
+    function f() {
       return T(
         "read_groups",
         o("WAWebHatchVmTransport").JarvisPaths.PERMISSIONS_ACTIVE_BY_SCOPE,
         o("WAWebHatchPermissionsDecoder").decodeHatchPermissionGroupPage,
       );
     }
-    function y() {
+    function g() {
       return T(
         "read_websites",
         o("WAWebHatchVmTransport").JarvisPaths.PERMISSIONS_ACTIVE_WEBSITES,
         o("WAWebHatchPermissionsDecoder").decodeHatchAllowedWebsitePage,
       );
     }
-    function C() {
+    function h() {
       return D(
         "read_inventory",
         function (e) {
@@ -72,7 +64,7 @@ __d(
         o("WAWebHatchPermissionsDecoder").decodeHatchPermissionInventory,
       );
     }
-    function b(e, t, n) {
+    function y(e, t, n) {
       n === void 0 && (n = []);
       var r = k(e, t, n);
       return D(
@@ -96,7 +88,7 @@ __d(
         },
       );
     }
-    function v(e, t, n, r, o) {
+    function C(e, t, n, r, o) {
       return $("set_scoped_mode", function (a) {
         return a.scopedPermissionSetMode(e.scopeType, e.id, {
           connector: t,
@@ -107,7 +99,7 @@ __d(
         });
       });
     }
-    function S(e, t) {
+    function b(e, t) {
       return $("set_mode", function (n) {
         return n.activePermissionSetMode({
           kind: e.kind,
@@ -116,7 +108,7 @@ __d(
         });
       });
     }
-    function R(e) {
+    function v(e) {
       return $(
         "revoke",
         function (t) {
@@ -125,15 +117,55 @@ __d(
         { goneIsDone: !0 },
       );
     }
-    function L() {
+    function S() {
       return $("reset", function (e) {
         return e.permissionsReset();
       });
     }
+    async function R() {
+      return o("WAWebHatchFrontendGating").isHatchPreapprovedPurchasesEnabled()
+        ? D(
+            "read_preapproved_purchases",
+            function (e) {
+              return e.activePermissions(
+                o("WAWebHatchVmTransport").JarvisPaths
+                  .PERMISSIONS_ACTIVE_PURCHASE_PREAPPROVALS,
+                { timeoutMs: s },
+              );
+            },
+            o("WAWebHatchPreapprovedPurchasesDecoder")
+              .decodeHatchPreapprovedPurchasePage,
+          )
+        : O("read_preapproved_purchases", "disabled", "generic");
+    }
+    async function L(e) {
+      var t = "cancel_preapproved_purchase";
+      if (!o("WAWebHatchFrontendGating").isHatchPreapprovedPurchasesEnabled())
+        return O(t, "disabled", "generic");
+      var n = { kind: e.kind, permission_id: e.id },
+        r = await N(
+          t,
+          function (e) {
+            return e.permissionRevoke(n, "preapproved_purchase_cancel");
+          },
+          { goneCode: "not_found" },
+        );
+      return r.kind !== "ok"
+        ? r
+        : o("WAWebHatchJsonReaders").readBool(r.value, "ok") === !1
+          ? O(t, "rejected", "generic")
+          : { kind: "ok", value: null };
+    }
     function E(e, t) {
       var n = function (t) {
         var e;
-        return ((e = d[t]) != null ? e : t).replace(/-/g, "_");
+        return (
+          (e = o("WAWebHatchFirstPartyConnectors").HATCH_LEGACY_CONNECTOR_IDS[
+            t
+          ]) != null
+            ? e
+            : t
+        ).replace(/-/g, "_");
       };
       return n(e) === n(t);
     }
@@ -191,13 +223,13 @@ __d(
           );
           if (c.kind !== "ok") return c;
           if (o("WAWebHatchVmConnection").getHatchVmAccountGeneration() !== r)
-            return F(e, "account_changed", "generic");
+            return O(e, "account_changed", "generic");
           a.push.apply(a, c.value.entries);
           var m = c.value.nextCursor;
           return m == null
             ? { kind: "ok", value: a }
             : i.has(m) || i.size + 1 >= u
-              ? F(e, "pagination", "generic")
+              ? O(e, "pagination", "generic")
               : (i.add(m), l(m));
         };
       return l(null);
@@ -223,7 +255,7 @@ __d(
       if (t.kind !== "ok") return t;
       var r = n(t.value);
       return r == null
-        ? F(e, "malformed", "generic")
+        ? O(e, "malformed", "generic")
         : { kind: "ok", value: r };
     }
     async function N(e, t, n) {
@@ -231,27 +263,34 @@ __d(
       try {
         a = await o("WAWebHatchVmConnection").connectHatchVmApi();
       } catch (t) {
-        return F(e, "connect_failed", "offline");
+        return O(e, "connect_failed", "offline");
       }
-      if (a == null) return F(e, "no_session", "offline");
-      var i = await A(a, t);
+      if (a == null) return O(e, "no_session", "offline");
+      var i = await F(a, t);
       if (
         (((r = i) == null ? void 0 : r.kind) === "Failure" &&
           (n == null ? void 0 : n.retry) === !0 &&
-          (i = await A(a, t)),
+          (i = await F(a, t)),
         i == null)
       )
-        return F(e, "exchange_failed", "generic");
+        return O(e, "exchange_failed", "generic");
       var l = i.kind === "Rejected" ? i.statusCode : null;
       return l === 409
         ? { kind: "conflict" }
-        : l === 404 && (n == null ? void 0 : n.goneIsDone) === !0
+        : M(i, n)
           ? { kind: "ok", value: null }
           : i.kind === "Ok"
             ? { kind: "ok", value: i.value }
-            : F(e, i.kind.toLowerCase(), M(i));
+            : O(e, i.kind.toLowerCase(), w(i));
     }
-    function M(e) {
+    function M(e, t) {
+      return e.kind !== "Rejected" || e.statusCode !== 404
+        ? !1
+        : (t == null ? void 0 : t.goneIsDone) === !0 ||
+            ((t == null ? void 0 : t.goneCode) != null &&
+              e.errorCode === t.goneCode);
+    }
+    function w(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -259,7 +298,7 @@ __d(
           "statusCode" in e
         ) {
           var t = e.statusCode;
-          if (w(t))
+          if (A(t))
             return o(
               "WAWebHatchPermissionsFailureReason",
             ).hatchPermissionsHttpFailureReason(t);
@@ -276,17 +315,17 @@ __d(
             : "generic";
       })(e);
     }
-    function w(e) {
+    function A(e) {
       return e != null && (e < 200 || e >= 300);
     }
-    async function A(e, t) {
+    async function F(e, t) {
       try {
         return await t(e);
       } catch (e) {
         return null;
       }
     }
-    function F(t, n, r) {
+    function O(t, n, r) {
       return (
         o("WALogger")
           .WARN(
@@ -303,18 +342,19 @@ __d(
         { failureReason: r, kind: "unavailable", reason: n }
       );
     }
-    ((l.HATCH_FIRST_PARTY_CONNECTOR_IDS = m),
-      (l.readHatchPermissionSettings = _),
-      (l.updateHatchPermissionDefault = f),
-      (l.updateHatchProtocolPermissionMode = g),
-      (l.readHatchPermissionGroups = h),
-      (l.readHatchAllowedWebsites = y),
-      (l.readHatchPermissionInventory = C),
-      (l.readHatchScopedPermissions = b),
-      (l.updateHatchScopedPermissionMode = v),
-      (l.updateHatchActivePermissionMode = S),
-      (l.revokeHatchPermission = R),
-      (l.resetHatchPermissions = L),
+    ((l.readHatchPermissionSettings = m),
+      (l.updateHatchPermissionDefault = p),
+      (l.updateHatchProtocolPermissionMode = _),
+      (l.readHatchPermissionGroups = f),
+      (l.readHatchAllowedWebsites = g),
+      (l.readHatchPermissionInventory = h),
+      (l.readHatchScopedPermissions = y),
+      (l.updateHatchScopedPermissionMode = C),
+      (l.updateHatchActivePermissionMode = b),
+      (l.revokeHatchPermission = v),
+      (l.resetHatchPermissions = S),
+      (l.readHatchPreapprovedPurchases = R),
+      (l.cancelHatchPreapprovedPurchase = L),
       (l.hatchConnectorIDsMatch = E));
   },
   98,

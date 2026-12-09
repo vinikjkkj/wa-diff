@@ -31,11 +31,13 @@ __d(
     "WAWebVoipMainThreadLockMarker",
     "WAWebVoipMainThreadLockODS",
     "WAWebVoipNativeStackTraceLogger",
+    "WAWebVoipNotifyRelaysUnreachable",
     "WAWebVoipP2PConnectionManager",
     "WAWebVoipPerfOptimizations",
     "WAWebVoipQplHelpers",
     "WAWebVoipRelayConnectQpl",
     "WAWebVoipRelayConnectionUtils",
+    "WAWebVoipRelayReachability",
     "WAWebVoipScreeningRecordingInfo",
     "WAWebVoipSctpConnectionManager",
     "WAWebVoipSctpFallbackFamilyOutcome",
@@ -199,6 +201,13 @@ __d(
               String(o("WAWebVoipGatingUtils").isWebTransportEnabled()),
             ),
             K(),
+            o("WAWebVoipRelayReachability").registerWebTransportConnectingCheck(
+              o("WAWebVoipWebTransportConnectionManager")
+                .anyCurrentWtConnectionConnecting,
+            ),
+            o("WAWebVoipRelayReachability").registerRelaysUnreachableListener(
+              o("WAWebVoipNotifyRelaysUnreachable").notifyRelaysUnreachable,
+            ),
             o("WAWebVoipWebTransportConnectionManager").registerFallbackHandler(
               function (e) {
                 if (

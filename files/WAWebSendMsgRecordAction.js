@@ -34,7 +34,6 @@ __d(
     "WAWebIsUserInitiatedOutgoingMsg",
     "WAWebLimitSharingGatingUtils",
     "WAWebMessageCappingWamEvent",
-    "WAWebMessageSendReporterFrontendDeps",
     "WAWebMessageStoreService",
     "WAWebMetaAiOpenGroupNux",
     "WAWebMsgCollection",
@@ -58,6 +57,7 @@ __d(
     "WAWebThreadMsgUtils",
     "WAWebUpdateUnreadChatAction",
     "WAWebUpdateUtmAction",
+    "WAWebUserMessageSendReporterFrontendDeps",
     "WAWebUserPrefsTypes",
     "WAWebUserUtils",
     "WAWebUtmBizUtils",
@@ -120,8 +120,8 @@ __d(
         r = e.msgRecord,
         a = o("WAWebSendMsgMetricReporter").createMsgModelMetricReporter(
           n,
-          o("WAWebMessageSendReporterFrontendDeps")
-            .MAIN_WEB_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
+          o("WAWebUserMessageSendReporterFrontendDeps")
+            .USER_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
         );
       a.sendReporter =
         (t = a.sendReporter) != null ? t : a.createSendReporter();
@@ -138,8 +138,8 @@ __d(
     async function R(e) {
       var t = o("WAWebSendMsgMetricReporter").createAddonMetricReporter(
           e,
-          o("WAWebMessageSendReporterFrontendDeps")
-            .MAIN_WEB_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
+          o("WAWebUserMessageSendReporterFrontendDeps")
+            .USER_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
         ),
         n = await o("WAWebFindChatAction").findExistingChat(
           e.id.remote,

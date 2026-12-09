@@ -6,9 +6,15 @@ __d(
     "WAWebMsgGetters",
     "WAWebMsgType",
     "WAWebMuteGetters",
+    "WAWebViewMode.flow",
   ],
   function (t, n, r, o, a, i, l) {
-    function e(e) {
+    var e = new Set([
+      o("WAWebViewMode.flow").ViewModeType.HIDDEN,
+      o("WAWebViewMode.flow").ViewModeType.POLL_MEDIA,
+      o("WAWebViewMode.flow").ViewModeType.SCHEDULED_MESSAGE,
+    ]);
+    function s(e) {
       var t = o("WAWebMsgGetters").getType(e);
       return t === o("WAWebMsgType").MSG_TYPE.IMAGE
         ? "photo"
@@ -20,18 +26,19 @@ __d(
             ? "document"
             : null;
     }
-    function s(t, n, r) {
+    function u(t, n, r) {
       var a = o("WAWebMsgGetters").getEphemeralExpirationTimestamp(t);
       return (
-        e(t) != null &&
+        s(t) != null &&
         o("WAWebMsgGetters").getId(t).remote.isGroup() &&
         !o("WAWebMsgGetters").getIsSentByMe(t) &&
         !o("WAWebMsgGetters").getIsViewOnce(t) &&
+        !e.has(t.viewMode) &&
         o("WAWebMsgGetters").getT(t) > n &&
         (a == null || a > r || o("WAWebMsgGetters").getIsKept(t))
       );
     }
-    function u(e) {
+    function c(e) {
       var t;
       return (
         o("WAWebContactsAndGroupsMyGroups").isMyGroup(e) &&
@@ -43,7 +50,7 @@ __d(
           : t.participants.iAmMember()) === !0
       );
     }
-    ((l.getNewMediaKind = e), (l.isNewMediaMsg = s), (l.isNewMediaGroup = u));
+    ((l.getNewMediaKind = s), (l.isNewMediaMsg = u), (l.isNewMediaGroup = c));
   },
   98,
 );

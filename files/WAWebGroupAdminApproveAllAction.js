@@ -37,12 +37,13 @@ __d(
         f = 0,
         g = null,
         C = null,
-        v = !1;
+        v = null,
+        L = !1;
       return (
         await o("WAConcurrentIterate").concurrentIterate(
           i.length,
           async function (n) {
-            if (v) {
+            if (L) {
               f += i[n].length;
               return;
             }
@@ -68,8 +69,12 @@ __d(
                   n.status === h
                     ? m.push(r)
                     : n.status === y
-                      ? ((v = !0), (C = n.status))
-                      : C != null || (C = n.status),
+                      ? ((L = !0), (C = n.status), (v = n.status))
+                      : (C != null || (C = n.status),
+                        v != null ||
+                          (v = o(
+                            "WAWebMembershipApprovalRequestAction",
+                          ).getJoinRequestDecisionErrorCode(n))),
                   o("WALogger").WARN(
                     e ||
                       (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -80,7 +85,7 @@ __d(
                   ));
               });
             } catch (e) {
-              ((v = !0),
+              ((L = !0),
                 (g =
                   e instanceof
                   o("WAWebMembershipApprovalRequestAction").GroupError
@@ -115,6 +120,7 @@ __d(
           failedCount: f,
           gone: m,
           groupErrorStatus: g,
+          requestErrorCode: v,
           requestErrorStatus: C,
         }
       );

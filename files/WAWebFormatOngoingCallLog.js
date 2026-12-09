@@ -3,8 +3,8 @@ __d(
   [
     "fbt",
     "WAWebABProps",
+    "WAWebCallLogMissedUtils",
     "WAWebCallLogMsgData.flow",
-    "WAWebCallLogUtils",
     "WAWebMsgGetters",
     "WAWebUserUtils",
     "WAWebVoipCallTransferEntryPointStore",
@@ -86,7 +86,7 @@ __d(
               })
             : 0;
       if (!i) return c > 1 ? h(s) : y(s);
-      var d = !u && o("WAWebCallLogUtils").getIsSelfConnected(t);
+      var d = !u && o("WAWebCallLogMissedUtils").getIsSelfConnected(t);
       return a ? g(l, d, u) : d ? h(s) : c > 0 ? C(s, c) : null;
     }
     function g(e, t, n) {

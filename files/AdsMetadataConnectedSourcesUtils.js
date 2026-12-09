@@ -70,23 +70,8 @@ __d(
       return r("justknobx")._("6253");
     }
     function p(e, t, n, a, i, l, s, u) {
-      var c;
       if (
         (l === void 0 && (l = "source"),
-        r("AdsInterfacesLogger").logOnce({
-          data:
-            ((c = {}),
-            (c.ad_account_id = e),
-            (c.adgroup_id = t),
-            (c.message = JSON.stringify({
-              productSetID: n,
-              sourceUrl: a,
-              surface: i,
-              urlTier: l,
-            })),
-            c),
-          eventName: "ads_connected_sources_pe_url_fallback_catalog_defaulted",
-        }),
         r("CatalogBusinessEventsLoggerHelper")
           .getAdsCreationLogger()
           .setEvent("ads_manager_pe_source_url_catalog_defaulting")
@@ -101,7 +86,7 @@ __d(
           .log(),
         (u == null ? void 0 : u.shouldLogDecision) === !0)
       ) {
-        var d =
+        var c =
           s != null
             ? s
             : l === "display"
@@ -120,7 +105,7 @@ __d(
             adgroupID: t,
             surface: i,
             url: a,
-            urlTier: d,
+            urlTier: c,
             lookupKey: u == null ? void 0 : u.lookupKey,
           },
           {
@@ -132,30 +117,18 @@ __d(
         );
       }
     }
-    function _(e, t, n) {
-      var o;
-      r("AdsInterfacesLogger").logOnce({
-        data:
-          ((o = {}),
-          (o.ad_account_id = e),
-          (o.adgroup_id = t),
-          (o.message = JSON.stringify({ sourceUrl: n })),
-          o),
-        eventName: "ads_connected_sources_pe_url_fallback_url_synced",
-      });
-    }
-    var f = 12096e5,
-      g = 12096e5,
+    var _ = 12096e5,
+      f = 12096e5,
+      g = 4,
       h = 4,
-      y = 4,
-      C = 1,
-      b = 3,
-      v = 1,
-      S = 4;
-    function R(e, t, n) {
+      y = 1,
+      C = 3,
+      b = 1,
+      v = 4;
+    function S(e, t, n) {
       return e ? t : n;
     }
-    var L = new Map([
+    var R = new Map([
         [
           (s = o("AdsAPIObjectives")).LINK_CLICKS,
           [(e = r("AdsPromotedObjectTypes")).WEBSITE, e.WHATSAPP],
@@ -173,7 +146,7 @@ __d(
         [s.CONVERSIONS, [e.PIXEL]],
         [s.OUTCOME_ENGAGEMENT, [e.WHATSAPP, e.PIXEL]],
       ]),
-      E = new Map([
+      L = new Map([
         [s.LINK_CLICKS, [e.WEBSITE]],
         [s.OUTCOME_AWARENESS, [e.WEBSITE, e.NONE]],
         [s.OUTCOME_ENGAGEMENT, [e.PIXEL]],
@@ -190,7 +163,7 @@ __d(
         ],
         [s.CONVERSIONS, [e.PIXEL, e.WEB_AND_SHOP, e.WEB_AND_APP]],
       ]),
-      k = new Map([
+      E = new Map([
         [s.LINK_CLICKS, [e.WEBSITE]],
         [s.OUTCOME_ENGAGEMENT, [e.PIXEL]],
         [s.OUTCOME_LEADS, [e.PIXEL]],
@@ -200,14 +173,14 @@ __d(
         ],
         [s.CONVERSIONS, [e.PIXEL, e.WEB_AND_SHOP, e.WEB_AND_APP]],
       ]),
-      I = n("$InternalEnum").Mirrored([
+      k = n("$InternalEnum").Mirrored([
         "EMPTY_NEED_TO_ADD_MANUAL",
         "EMPTY_NOT_FOUND_NEED_TO_ADD_MANUAL",
         "NOT_ENOUGH_NEED_TO_ADD_MANUAL",
         "ENOUGH",
       ]),
-      T = new Map([[s.APP_INSTALLS, [e.MOBILE_APP]]]),
-      D = new Map([
+      I = new Map([[s.APP_INSTALLS, [e.MOBILE_APP]]]),
+      T = new Map([
         [s.APP_INSTALLS, [e.MOBILE_APP]],
         [s.CONVERSIONS, [e.MOBILE_APP]],
         [s.LINK_CLICKS, [e.MOBILE_APP]],
@@ -217,7 +190,7 @@ __d(
           [e.MOBILE_APP, e.WEB_AND_APP, e.WEBSITE_APP_AND_IN_STORE],
         ],
       ]),
-      x = new Map([
+      D = new Map([
         [s.OUTCOME_AWARENESS, [e.NONE, e.WEBSITE]],
         [s.CONVERSIONS, [e.PIXEL]],
         [s.LINK_CLICKS, [e.WEBSITE]],
@@ -225,7 +198,7 @@ __d(
         [s.OUTCOME_LEADS, [e.PIXEL]],
         [s.OUTCOME_SALES, [e.PIXEL]],
       ]),
-      $ = new Map([
+      x = new Map([
         [s.LINK_CLICKS, [e.WEBSITE]],
         [s.OUTCOME_ENGAGEMENT, [e.PIXEL, e.WEBSITE]],
         [s.OUTCOME_LEADS, [e.PIXEL, e.WEBSITE]],
@@ -240,24 +213,24 @@ __d(
           ],
         ],
       ]),
-      P = [e.POST, e.VIDEO],
-      N = [
+      $ = [e.POST, e.VIDEO],
+      P = [
         s.OUTCOME_ENGAGEMENT,
         s.LINK_CLICKS,
         s.OUTCOME_SALES,
         s.CONVERSIONS,
         s.OUTCOME_LEADS,
       ],
-      M = [s.OUTCOME_ENGAGEMENT, s.LINK_CLICKS, s.OUTCOME_SALES],
-      w = [s.OUTCOME_ENGAGEMENT, s.LINK_CLICKS, s.OUTCOME_SALES];
-    function A(e) {
+      N = [s.OUTCOME_ENGAGEMENT, s.LINK_CLICKS, s.OUTCOME_SALES],
+      M = [s.OUTCOME_ENGAGEMENT, s.LINK_CLICKS, s.OUTCOME_SALES];
+    function w(e) {
       return (
         o("AdsAPICampaignGroupRecordUtils").getPromotedObjectProductCatalogID(
           e,
         ) != null
       );
     }
-    function F(e, t, n, r, o, a) {
+    function A(e, t, n, r, o, a) {
       if (r.includes(t) && n === o && a()) {
         var i,
           l = (i = e.get(t)) != null ? i : [];
@@ -267,10 +240,10 @@ __d(
       }
       return e;
     }
-    function O(e) {
+    function F(e) {
       return e.is_dynamic_creative_optimization === !0;
     }
-    function B(e, t, n) {
+    function O(e, t, n) {
       return t === r("AdsPromotedObjectTypes").WHATSAPP
         ? n === r("AdCampaignDestination").WHATSAPP
         : t === r("AdsPromotedObjectTypes").INSTAGRAM
@@ -280,28 +253,28 @@ __d(
             ).enableCTDProductExtensionsIGPlacement(!0)
           : !0;
     }
+    function B(e, t, n) {
+      return X(e, t, n) || j(e, t, n);
+    }
     function W(e, t, n) {
-      return Y(e, t, n) || K(e, t, n);
+      return le(e, t, n);
     }
-    function q(e, t, n) {
-      return se(e, t, n);
-    }
-    function U() {
+    function q() {
       return o(
         "AdsCreativeEndStateV2Utils",
       ).shouldRenderCESConnectedSourcesUpdate();
     }
-    function V() {
+    function U() {
       return r("gkx")("2684");
     }
-    function H(e, t, n, r) {
+    function V(e, t, n, r) {
       var a,
         i = t.objective,
         l = o("AdsAPICampaignRecordUtils").getPromotedObjectType(i, e),
         s = !!(r.has(i) && (a = r.get(i)) != null && a.includes(l));
-      return G(e, t, n, i, l, s);
+      return H(e, t, n, i, l, s);
     }
-    function G(e, t, n, a, i, l, s) {
+    function H(e, t, n, a, i, l, s) {
       s === void 0 && (s = !0);
       var u = l;
       (s &&
@@ -310,17 +283,17 @@ __d(
         !o("AdsConnectedSourcesAwarenessUtils").isOCMRAwarenessGKEnabled() &&
         (u = !1),
         u === !0 &&
-          w.includes(a) &&
+          M.includes(a) &&
           i === r("AdsPromotedObjectTypes").INSTAGRAM &&
           (u = o(
             "ClickToMessageCTDFeatureGating",
           ).enableCTDProductExtensionsIGPlacement(!0)));
-      var c = A(t) && !o("AdsPCAUnificationUtils").isPcaUnificationEnabled(t);
-      return !u || c ? !1 : z(e, n);
+      var c = w(t) && !o("AdsPCAUnificationUtils").isPcaUnificationEnabled(t);
+      return !u || c ? !1 : G(e, n);
     }
-    function z(e, t) {
+    function G(e, t) {
       return !(
-        O(e) ||
+        F(e) ||
         o("AdsAPIAdgroupRecordUtils").isFlexibleFormatAdOrCreativeAssetGroup(
           t,
         ) ||
@@ -328,20 +301,20 @@ __d(
         o("AdsCollectionsAdUtils").isCollectionsAd(t.creative)
       );
     }
-    function j(e, t) {
+    function z(e, t) {
       var n = t.objective;
       if (n !== o("AdsAPIObjectives").OUTCOME_ENGAGEMENT) return !1;
       var r = o("AdsAPICampaignRecordUtils").getPromotedObjectType(n, e);
-      return P.includes(r);
+      return $.includes(r);
     }
-    function K(e, t, n, a) {
+    function j(e, t, n, a) {
       a === void 0 && (a = !1);
-      var i = L,
+      var i = R,
         l = t.objective,
         s = e.destination_type,
         u = o("AdsAPICampaignRecordUtils").getPromotedObjectType(l, e);
-      (it() && (i = lt(i)),
-        (i = F(
+      (at() && (i = it(i)),
+        (i = A(
           i,
           l,
           u,
@@ -354,7 +327,7 @@ __d(
             return r("gkx")("1848");
           },
         )),
-        (i = F(
+        (i = A(
           i,
           l,
           u,
@@ -364,7 +337,7 @@ __d(
             return r("gkx")("3139");
           },
         )),
-        (i = F(
+        (i = A(
           i,
           l,
           u,
@@ -374,7 +347,7 @@ __d(
             return r("gkx")("24640");
           },
         )),
-        (i = F(
+        (i = A(
           i,
           l,
           u,
@@ -384,7 +357,7 @@ __d(
             return !0;
           },
         )),
-        (i = F(
+        (i = A(
           i,
           l,
           u,
@@ -399,7 +372,7 @@ __d(
             );
           },
         )),
-        (i = F(
+        (i = A(
           i,
           l,
           u,
@@ -415,13 +388,13 @@ __d(
             );
           },
         )),
-        (i = F(i, l, u, w, r("AdsPromotedObjectTypes").INSTAGRAM, function () {
+        (i = A(i, l, u, M, r("AdsPromotedObjectTypes").INSTAGRAM, function () {
           return o(
             "ClickToMessageCTDFeatureGating",
           ).enableCTDProductExtensionsIGPlacement(!0);
         })));
-      for (var c of P)
-        i = F(
+      for (var c of $)
+        i = A(
           i,
           l,
           u,
@@ -437,9 +410,9 @@ __d(
             );
           },
         );
-      return B(l, u, s) ? H(e, t, n, i) : !1;
+      return O(l, u, s) ? V(e, t, n, i) : !1;
     }
-    function Q(e, t, n) {
+    function K(e, t, n) {
       var r,
         a = o(
           "AdsMetadataSiteExtensionDecisionTypes",
@@ -465,7 +438,7 @@ __d(
                 "MULTI_POST",
                 a,
               )
-            : H(e, t, n, E)
+            : V(e, t, n, L)
               ? o("AdsMetadataSiteExtensionDecisionTypes").allowSEDecision(a, {
                   blockingReasonsExhaustive: !0,
                 })
@@ -478,14 +451,14 @@ __d(
                   },
                 );
     }
-    var X = {
+    var Q = {
       FLEXIBLE_FORMAT: "flexible_format",
       INELIGIBLE_CONNECTED_SOURCES_SETUP: "ineligible_connected_sources_setup",
       IS_DYNAMIC_AD: "has_product_set",
       MULTI_POST: "multi_post",
     };
-    function Y(e, t, n, r) {
-      var a = Q(e, t, n),
+    function X(e, t, n, r) {
+      var a = K(e, t, n),
         i = {
           adgroup_id: n.id,
           campaign_id: e.id,
@@ -509,7 +482,7 @@ __d(
       }
       return (
         o("SEFunnelLogger").logPrereqFail(i, {
-          ineligibility_reason: X[a.reason],
+          ineligibility_reason: Q[a.reason],
           campaign_objective: l,
           promoted_object_type: s,
         }),
@@ -522,7 +495,7 @@ __d(
         !1
       );
     }
-    function J(e, t, n) {
+    function Y(e, t, n) {
       var o;
       if (
         ((o = n.creative) == null ||
@@ -530,18 +503,18 @@ __d(
         (o = o.site_links_data_consented) == null
           ? void 0
           : o.enroll_status) !== "OPT_IN" ||
-        Bt(n) === 0
+        Ot(n) === 0
       )
         return !1;
-      var a = Q(e, t, n);
+      var a = K(e, t, n);
       return (
         a.outcome === "block" &&
         a.reason === "INELIGIBLE_CONNECTED_SOURCES_SETUP" &&
-        z(e, n) &&
+        G(e, n) &&
         !r("justknobx")._("7707")
       );
     }
-    function Z(e, t) {
+    function J(e, t) {
       var n =
         t != null
           ? t
@@ -549,37 +522,37 @@ __d(
               var t = e.adgroup,
                 n = e.campaign,
                 r = e.campaignGroup;
-              return Q(n, r, t).outcome === "allow";
+              return K(n, r, t).outcome === "allow";
             });
-      return n || ee(e);
+      return n || Z(e);
     }
-    function ee(e) {
+    function Z(e) {
       return (
         e.length > 0 &&
         e.every(function (e) {
           var t = e.adgroup,
             n = e.campaign,
             r = e.campaignGroup;
-          return J(n, r, t);
+          return Y(n, r, t);
         })
       );
     }
-    function te(e, t, n) {
-      return ne(e, t, n).isSuppressed;
+    function ee(e, t, n) {
+      return te(e, t, n).isSuppressed;
     }
-    function ne(e, t, n) {
-      var o = Q(e, t, n).outcome === "allow";
+    function te(e, t, n) {
+      var o = K(e, t, n).outcome === "allow";
       return {
         isSetupEligible: o,
         isSuppressed: !o && r("gkx")("27795") === !0,
       };
     }
-    function re(e) {
+    function ne(e) {
       for (var t of e) {
         var n = t.adgroup,
           r = t.campaign,
           a = t.campaignGroup,
-          i = Q(r, a, n);
+          i = K(r, a, n);
         if (i.outcome === "block")
           return o("AdsMetadataSiteExtensionDecisionTypes").blockSEDecision(
             i.reason,
@@ -597,7 +570,7 @@ __d(
         { blockingReasonsExhaustive: !0 },
       );
     }
-    function oe(e) {
+    function re(e) {
       var t = e.isCTMPEDefaultOn,
         n = e.siteLinksEligibilityDecision;
       if (n.outcome === "block")
@@ -619,13 +592,13 @@ __d(
             blockingReasonsExhaustive: !0,
           });
     }
-    function ae(e, t, n, r, a) {
+    function oe(e, t, n, r, a) {
       var i;
       a === void 0 && (a = !0);
       var l = t.objective,
         s = o("AdsAPICampaignRecordUtils").getPromotedObjectType(l, e),
         u = ((i = r.get(l)) == null ? void 0 : i.includes(s)) === !0;
-      return G(
+      return H(
         e,
         t,
         n,
@@ -637,7 +610,7 @@ __d(
         a,
       );
     }
-    function ie(e, t, n) {
+    function ae(e, t, n) {
       var r = t.objective;
       if (r === o("AdsAPIObjectives").OUTCOME_ENGAGEMENT) {
         var a = o("AdsAPICampaignRecordUtils").getPromotedObjectType(r, e);
@@ -647,7 +620,7 @@ __d(
           ).isWebsiteMediaEngagementExpansionSetup(r, a)
         )
           return (
-            G(
+            H(
               e,
               t,
               n,
@@ -665,36 +638,36 @@ __d(
       return r === o("AdsAPIObjectives").OUTCOME_AWARENESS &&
         !o("AdsWebsiteMediaEngagementExpansionUtils").hasExternalWebsiteLink(n)
         ? !1
-        : ae(e, t, n, k, !1);
+        : oe(e, t, n, E, !1);
+    }
+    function ie(e, t, n) {
+      return V(e, t, n, x);
     }
     function le(e, t, n) {
-      return H(e, t, n, $);
+      return se(e, t, n) || ue(e, t, n);
     }
     function se(e, t, n) {
-      return ue(e, t, n) || ce(e, t, n);
+      return T.has(t.objective) ? V(e, t, n, r("gkx")("9207") ? T : I) : !1;
     }
     function ue(e, t, n) {
-      return D.has(t.objective) ? H(e, t, n, r("gkx")("9207") ? D : T) : !1;
-    }
-    function ce(e, t, n) {
       return (
-        x.has(t.objective) &&
+        D.has(t.objective) &&
         r("gkx")("9207") &&
-        H(e, t, n, x) &&
+        V(e, t, n, D) &&
         r("gkx")("2292")
       );
     }
-    function de(e, t, n, o, a, i) {
-      return r("gkx")("23599") ? me(e, t, null, null, n, o, a, i) : !1;
+    function ce(e, t, n, o, a, i) {
+      return r("gkx")("23599") ? de(e, t, null, null, n, o, a, i) : !1;
     }
-    function me(e, t, n, r, o, a, i, l) {
-      var s = pe(e, t, o, a, i, l),
+    function de(e, t, n, r, o, a, i, l) {
+      var s = me(e, t, o, a, i, l),
         u = s.shouldStickyOptOut;
       return u && r != null && n != null && r === n ? !1 : u;
     }
-    function pe(e, t, n, r, a, i) {
+    function me(e, t, n, r, a, i) {
       var l = t == null ? void 0 : t.ads_cs_catalog_opt_out_timestamp,
-        s = fe(),
+        s = _e(),
         u = Date.now(),
         c = o("PECatalogStickyOptOutGating").shouldReadGranularOptOut(e);
       return (
@@ -720,13 +693,13 @@ __d(
           : o("PECatalogStickyOptOutReader").getStickyOptOut(e, l, s, u)
       );
     }
-    function _e(e, t, n, r, o) {
-      return pe(e, t, n, r, o).shouldStickyOptOut;
+    function pe(e, t, n, r, o) {
+      return me(e, t, n, r, o).shouldStickyOptOut;
     }
-    function fe() {
-      return f;
+    function _e() {
+      return _;
     }
-    function ge(e, t) {
+    function fe(e, t) {
       var n,
         r,
         o =
@@ -739,8 +712,8 @@ __d(
             : 0;
       return o === 0 ? null : { nowMs: Date.now(), stampMs: o };
     }
-    function he(e, t, n) {
-      var r = ge(e, t);
+    function ge(e, t, n) {
+      var r = fe(e, t);
       if (r == null) return !1;
       var a = o("AdsSiteLinksSharedCooldownGK").isSiteLinksOptOutActive(
           r.stampMs,
@@ -757,8 +730,8 @@ __d(
         ? i
         : a;
     }
-    function ye(e, t) {
-      var n = ge(e, t);
+    function he(e, t) {
+      var n = fe(e, t);
       return (
         n != null &&
         o("AdsSiteLinksSharedCooldownGK").isSiteLinksOptOutActive(
@@ -768,8 +741,8 @@ __d(
         )
       );
     }
-    function Ce(e, t) {
-      var n = ge(e, t);
+    function ye(e, t) {
+      var n = fe(e, t);
       if (n == null) return null;
       var r = o("AdsSiteLinksSharedCooldownGK").isSEAlphaPauseEnabled(!0),
         a = r
@@ -790,35 +763,35 @@ __d(
         windowDays: a,
       };
     }
-    function be(e) {
+    function Ce(e) {
       return e === "OPTED_IN" ? !0 : e === "OPTED_OUT" ? !1 : null;
     }
-    function ve(e) {
-      return be(
+    function be(e) {
+      return Ce(
         e == null ? void 0 : e.website_selling_points_data_opt_in_status,
       );
     }
-    function Se(e) {
-      return be(e == null ? void 0 : e.website_reviews_data_opt_in_status);
+    function ve(e) {
+      return Ce(e == null ? void 0 : e.website_reviews_data_opt_in_status);
     }
-    var Re = 1;
-    function Le(e) {
+    var Se = 1;
+    function Re(e) {
       return typeof e == "string"
         ? Math.floor(r("DateTime").fromISOString(e, 0).getUnixTimestamp() / 1e3)
         : Number(e != null ? e : 0);
     }
-    function Ee(e) {
-      var t = Le(e == null ? void 0 : e.website_media_opt_out_ts);
+    function Le(e) {
+      var t = Re(e == null ? void 0 : e.website_media_opt_out_ts);
       return t <= 1
         ? !1
         : r("DateTime").now(0).getUnixTimestamp() - t * 1e3 <
-            Re * o("DateConsts").MS_PER_DAY;
+            Se * o("DateConsts").MS_PER_DAY;
     }
-    function ke(e, t) {
-      var n = be(e == null ? void 0 : e.website_media_opt_in_status);
-      return n === !1 && !t && r("justknobx")._("6310") && !Ee(e) ? null : n;
+    function Ee(e, t) {
+      var n = Ce(e == null ? void 0 : e.website_media_opt_in_status);
+      return n === !1 && !t && r("justknobx")._("6310") && !Le(e) ? null : n;
     }
-    function Ie() {
+    function ke() {
       var e,
         t =
           (e = r("AdsUserSettingsProvider")()) == null
@@ -826,7 +799,7 @@ __d(
             : e.getData().first();
       return t == null || t.isLoading() ? null : t.getValue();
     }
-    function Te() {
+    function Ie() {
       var e,
         t = r("AdsAccountSettingsIdProvider")();
       if (t == null) return null;
@@ -837,7 +810,7 @@ __d(
         o = n == null || n.isLoading() ? null : n.getValue();
       return o == null ? null : { settings: o, userSettingsID: t };
     }
-    function De(e) {
+    function Te(e) {
       if (e == null) return null;
       var t = null;
       return (
@@ -847,26 +820,26 @@ __d(
         t
       );
     }
-    function xe(e) {
+    function De(e) {
       return (
         o("AdsAPIAdgroupRecordUtils").isDuplicatedAdgroup(e) &&
         o(
           "AdsCreativeEnrollmentDefaultOnStoreUtils",
         ).isEditorDefaultOnSkippedForDuplicationForSelectedAccount() &&
-        De(e.id) === !0
+        Te(e.id) === !0
       );
     }
-    function $e(e, t) {
-      return e === !0 && xe(t) ? null : e;
+    function xe(e, t) {
+      return e === !0 && De(t) ? null : e;
     }
-    function Pe(e, t) {
+    function $e(e, t) {
       return e != null
         ? { actionType: "STICKY", enrollStatus: e ? "OPT_IN" : "OPT_OUT" }
         : t
           ? { actionType: "DEFAULT", enrollStatus: "OPT_IN" }
           : null;
     }
-    function Ne(e, t) {
+    function Pe(e, t) {
       var n,
         r,
         a = Date.now(),
@@ -878,7 +851,7 @@ __d(
               : r.get(e)) != null
             ? n
             : 0,
-        l = a - i < g,
+        l = a - i < f,
         s = o("AdsSiteLinksSharedCooldownGK").isSiteLinksOptOutActive(
           i,
           a,
@@ -889,23 +862,33 @@ __d(
         ? s
         : l;
     }
-    function Me(e, t, n) {
+    function Ne(e, t, n) {
       return (
         (o(
           "AdsCreativeEndStateV2Utils",
         ).isCESV2TargetedAdsFormatFromAdgroupAndCampaign(n, e, t) &&
-          ue(e, t, n)) ||
+          se(e, t, n)) ||
         (o(
           "AdsCreativeEndStateV2Utils",
         ).isCESV2TargetedAdsFormatFromAdgroupAndCampaign(n, e, t) &&
-          (W(e, t, n) || ce(e, t, n)) &&
-          U())
+          (B(e, t, n) || ue(e, t, n)) &&
+          q())
       );
     }
-    function we(e) {
+    function Me(e) {
       return (
         e === void 0 && (e = !0),
         e === !0 ? r("gkx")("11348") === !0 : r("gkx")("11382") === !0
+      );
+    }
+    function we(e, t, n) {
+      return (
+        o(
+          "AdsCreativeEndStateV2Utils",
+        ).isCESV2TargetedAdsFormatFromAdgroupAndCampaign(n, e, t) &&
+        W(e, t, n) &&
+        q() &&
+        Me(!1)
       );
     }
     function Ae(e, t, n) {
@@ -913,9 +896,8 @@ __d(
         o(
           "AdsCreativeEndStateV2Utils",
         ).isCESV2TargetedAdsFormatFromAdgroupAndCampaign(n, e, t) &&
-        q(e, t, n) &&
-        U() &&
-        we(!1)
+        X(e, t, n) &&
+        q()
       );
     }
     function Fe(e, t, n) {
@@ -923,8 +905,8 @@ __d(
         o(
           "AdsCreativeEndStateV2Utils",
         ).isCESV2TargetedAdsFormatFromAdgroupAndCampaign(n, e, t) &&
-        Y(e, t, n) &&
-        U()
+        j(e, t, n) &&
+        q()
       );
     }
     function Oe(e, t, n) {
@@ -932,28 +914,19 @@ __d(
         o(
           "AdsCreativeEndStateV2Utils",
         ).isCESV2TargetedAdsFormatFromAdgroupAndCampaign(n, e, t) &&
-        K(e, t, n) &&
-        U()
+        ae(e, t, n) &&
+        q()
       );
     }
     function Be(e, t, n) {
       return (
-        o(
-          "AdsCreativeEndStateV2Utils",
-        ).isCESV2TargetedAdsFormatFromAdgroupAndCampaign(n, e, t) &&
-        ie(e, t, n) &&
-        U()
-      );
-    }
-    function We(e, t, n) {
-      return (
-        Fe(e, t, n) ||
-        Oe(e, t, n) ||
         Ae(e, t, n) ||
-        (Be(e, t, n) && r("gkx")("6023"))
+        Fe(e, t, n) ||
+        we(e, t, n) ||
+        (Oe(e, t, n) && r("gkx")("6023"))
       );
     }
-    function qe(e) {
+    function We(e) {
       var t;
       return (
         (e == null ||
@@ -964,7 +937,7 @@ __d(
           : t.enroll_status) === "OPT_IN"
       );
     }
-    function Ue(e) {
+    function qe(e) {
       var t;
       return (
         (e == null ||
@@ -975,7 +948,7 @@ __d(
           : t.enroll_status) === "OPT_OUT"
       );
     }
-    function Ve(e) {
+    function Ue(e) {
       if (o("AdsMetadataSiteExtensionUtils").shouldV2DefaultOn(e))
         return "SITE_LINK_RECOMMENDATION_V2";
       if (o("AdsMetadataSiteExtensionUtils").shouldMLDefaultOn(e)) {
@@ -1019,7 +992,7 @@ __d(
       }
       return null;
     }
-    function He(e, t, n, o) {
+    function Ve(e, t, n, o) {
       var a;
       r("AdsInterfacesLogger").logOnce({
         data:
@@ -1034,7 +1007,7 @@ __d(
         eventName: "ads_connected_sources_catalog_items_below_3",
       });
     }
-    function Ge(e, t, n, o) {
+    function He(e, t, n, o) {
       var a;
       r("AdsInterfacesLogger").logOnce({
         data:
@@ -1046,7 +1019,7 @@ __d(
         eventName: "ads_connected_sources_catalog_section_in_viewport",
       });
     }
-    function ze(e, t, n) {
+    function Ge(e, t, n) {
       var o;
       r("AdsInterfacesLogger").logOnce({
         data:
@@ -1058,7 +1031,7 @@ __d(
         eventName: "ads_connected_sources_catalog_eligibility_selector",
       });
     }
-    function je(e, t, n) {
+    function ze(e, t, n) {
       var o;
       r("AdsInterfacesLogger").logOnce({
         data:
@@ -1071,7 +1044,7 @@ __d(
         eventName: "ads_connected_sources_site_links_default_on_notice_display",
       });
     }
-    function Ke(e, t, n, o, a) {
+    function je(e, t, n, o, a) {
       var i;
       r("AdsInterfacesLogger").logOnce({
         data:
@@ -1085,7 +1058,7 @@ __d(
         eventName: "ads_connected_sources_component_rendered",
       });
     }
-    function Qe(e, t, n, o, a) {
+    function Ke(e, t, n, o, a) {
       var i;
       r("AdsInterfacesLogger").logOnce({
         data:
@@ -1099,7 +1072,7 @@ __d(
         eventName: "ads_connected_sources_update_site_links_manually",
       });
     }
-    function Xe(e, t, n) {
+    function Qe(e, t, n) {
       var o;
       r("AdsInterfacesLogger").logOnce({
         data:
@@ -1111,14 +1084,14 @@ __d(
         eventName: "ads_connected_sources_site_links_source_url_updated",
       });
     }
-    function Ye(e, t) {
+    function Xe(e, t) {
       var n;
       r("AdsInterfacesLogger").logOnce({
         data: ((n = {}), (n.adgroup_id = e), (n.subsequent_data = t), n),
         eventName: "ads_connected_sources_recommended_site_links_shown",
       });
     }
-    function Je(e, t, n, o, a, i) {
+    function Ye(e, t, n, o, a, i) {
       var l,
         s = n != null ? "OPT_IN" : "OPT_OUT",
         u = n === o ? "DEFAULT" : "CUSTOM";
@@ -1135,7 +1108,7 @@ __d(
         eventName: "ads_creative_catalog_selection_changed",
       });
     }
-    function Ze(e, t, n) {
+    function Je(e, t, n) {
       var o;
       r("AdsInterfacesLogger").logOnce({
         data:
@@ -1147,7 +1120,7 @@ __d(
         eventName: "ads_connected_sources_da_info_label_eligibility_selector",
       });
     }
-    function et(e, t, n) {
+    function Ze(e, t, n) {
       var o;
       r("AdsInterfacesLogger").logOnce({
         data:
@@ -1159,7 +1132,7 @@ __d(
         eventName: "ads_with_benefits_eligibility_selector",
       });
     }
-    function tt(e, t, n, o) {
+    function et(e, t, n, o) {
       var a, i;
       r("AdsInterfacesLogger").logOnce({
         data:
@@ -1176,7 +1149,7 @@ __d(
         eventName: "ads_connected_sources_site_links_eligibile_for_default_on",
       });
     }
-    function nt(e, t, n, o, a) {
+    function tt(e, t, n, o, a) {
       var i,
         l = JSON.stringify({
           default_product_set_id: n,
@@ -1193,7 +1166,7 @@ __d(
         eventName: "ads_connected_sources_catalog_adding_by_default",
       });
     }
-    function rt(e, t, n, o, a, i, l) {
+    function nt(e, t, n, o, a, i, l) {
       var s,
         u = JSON.stringify({
           old_product_set_id: n,
@@ -1212,28 +1185,28 @@ __d(
         eventName: "ads_connected_sources_product_set_suggestion_change",
       });
     }
-    function ot(e, t) {
+    function rt(e, t) {
       var n;
       r("AdsInterfacesLogger").logOnce({
         data: ((n = {}), (n.adgroup_id = e.join(",")), (n.message = t), n),
         eventName: "ads_connected_sources_product_set_change_toast_click",
       });
     }
-    function at(e, t) {
+    function ot(e, t) {
       var n = t.objective,
         a = o("AdsAPICampaignRecordUtils").getPromotedObjectType(n, e);
       return (
         n != null &&
-        N.includes(n) &&
+        P.includes(n) &&
         a === r("AdsPromotedObjectTypes").MESSENGER
       );
     }
-    function it() {
+    function at() {
       return r("gkx")("4181");
     }
-    function lt(e) {
+    function it(e) {
       return (
-        N.map(function (t) {
+        P.map(function (t) {
           if (e.has(t)) {
             var n,
               o = (n = e.get(t)) != null ? n : [];
@@ -1244,7 +1217,7 @@ __d(
         e
       );
     }
-    function st(e, t, n, a, i, l, s, u) {
+    function lt(e, t, n, a, i, l, s, u) {
       var c = { adgroupId: u, userSettingsId: a },
         d = !1,
         m = e == null ? new Map() : e;
@@ -1281,7 +1254,7 @@ __d(
             "AdsUserSettingsDataManager",
           ).setConnectedSourcesCatalogOptOutTimestamp(a, m, t));
     }
-    function ut(e) {
+    function st(e) {
       var t = new Map();
       return (
         e != null &&
@@ -1291,7 +1264,7 @@ __d(
         t
       );
     }
-    function ct(e) {
+    function ut(e) {
       var t,
         n,
         a,
@@ -1309,7 +1282,7 @@ __d(
               ? void 0
               : a.ads_cs_catalog_opt_out_timestamp;
           if (s != null) {
-            var u = ut(s),
+            var u = st(s),
               c = u.size;
             (o("PECatalogStickyOptOutWriter").applyOptIn(
               u,
@@ -1326,7 +1299,7 @@ __d(
         }
       }
     }
-    function dt(e, t, n, a, i, l) {
+    function ct(e, t, n, a, i, l) {
       var s, u;
       if (
         !(
@@ -1337,7 +1310,7 @@ __d(
         var c =
           (s = r("AdsUserSettingsProvider")()) == null ? void 0 : s.get(n);
         if (!(c == null || c.isLoading())) {
-          var d = ut(
+          var d = st(
             (u = c.getValue()) == null
               ? void 0
               : u.ads_cs_catalog_opt_out_timestamp,
@@ -1358,7 +1331,7 @@ __d(
         }
       }
     }
-    function mt(e, t, n, a, i) {
+    function dt(e, t, n, a, i) {
       var l = !1,
         s = e == null ? new Map() : e;
       (n && e != null && e.has(t) && (s.delete(t), (l = !0)),
@@ -1378,8 +1351,8 @@ __d(
             formatKey: i.formatKey,
           })));
     }
-    var pt = new WeakMap();
-    function _t(e) {
+    var mt = new WeakMap();
+    function pt(e) {
       var t,
         n,
         a = e.adAccountID,
@@ -1411,8 +1384,8 @@ __d(
           (t = r("AdsUserSettingsProvider")()) == null ? void 0 : t.get(p);
         if (!(f == null || f.isLoading())) {
           var g = f.getValue(),
-            h = ut(g == null ? void 0 : g.ads_cs_sitelinks_opt_out_timestamp),
-            y = (n = g != null ? pt.get(g) : null) != null ? n : new Map();
+            h = st(g == null ? void 0 : g.ads_cs_sitelinks_opt_out_timestamp),
+            y = (n = g != null ? mt.get(g) : null) != null ? n : new Map();
           if (
             (y.forEach(function (e, t) {
               e == null ? h.delete(t) : h.set(t, e);
@@ -1426,18 +1399,18 @@ __d(
             _(d ? "would_set" : "would_clear");
             return;
           }
-          (mt(h, a, !d, p, {
+          (dt(h, a, !d, p, {
             adgroupID: i,
             campaignGroupID: l,
             campaignID: s,
             entrypoint: u,
             formatKey: c,
           }),
-            g != null && (y.set(a, d ? h.get(a) : null), pt.set(g, y)));
+            g != null && (y.set(a, d ? h.get(a) : null), mt.set(g, y)));
         }
       }
     }
-    function ft(e, t, n, o) {
+    function _t(e, t, n, o) {
       var a = !1,
         i = e == null ? new Map() : e;
       (n && e != null && e.has(t) && (i.delete(t), (a = !0)),
@@ -1448,7 +1421,7 @@ __d(
             "AdsUserSettingsDataManager",
           ).setConnectedSourcesDynamicSEOptOutTimestamp(o, i));
     }
-    function gt(e) {
+    function ft(e) {
       var t,
         n,
         a =
@@ -1465,7 +1438,7 @@ __d(
         s.site_link_image_url != null && l++;
       return l;
     }
-    function ht(e) {
+    function gt(e) {
       var t =
         e === "STICKY"
           ? "STICKY"
@@ -1476,7 +1449,7 @@ __d(
               : "UNKOWN";
       return t;
     }
-    function yt(e, t, n) {
+    function ht(e, t, n) {
       return (
         t === void 0 && (t = !1),
         !r("isStringNullOrEmpty")(n) &&
@@ -1484,7 +1457,7 @@ __d(
           t === !0
       );
     }
-    function Ct(e, t, n, o, a) {
+    function yt(e, t, n, o, a) {
       var i;
       r("AdsInterfacesLogger").logOnce({
         data:
@@ -1498,7 +1471,7 @@ __d(
         eventName: "ads_connected_sources_site_links_toggle_click",
       });
     }
-    function bt(e, t, n, o) {
+    function Ct(e, t, n, o) {
       var a;
       r("AdsInterfacesLogger").logOnce({
         data:
@@ -1511,7 +1484,7 @@ __d(
         eventName: "ads_connected_sources_site_links_toggle_impression",
       });
     }
-    function vt(e, t, n, o, a) {
+    function bt(e, t, n, o, a) {
       var i;
       r("AdsInterfacesLogger").logOnce({
         data:
@@ -1525,7 +1498,7 @@ __d(
         eventName: "ads_connected_sources_site_links_live_preview_impression",
       });
     }
-    function St(e, t, n, o) {
+    function vt(e, t, n, o) {
       var a;
       r("AdsInterfacesLogger").logOnce({
         data:
@@ -1538,7 +1511,7 @@ __d(
         eventName: "ads_metadata_site_extension_managed_links_click",
       });
     }
-    function Rt(e, t, n) {
+    function St(e, t, n) {
       var r;
       return (
         (r = {}),
@@ -1552,26 +1525,26 @@ __d(
         r
       );
     }
-    function Lt(e, t) {
+    function Rt(e, t) {
       r("AdsInterfacesLogger").log({
-        data: Rt(e, "AdsConnectedSourcesLeadGenX2P:" + t, { variant: t }),
+        data: St(e, "AdsConnectedSourcesLeadGenX2P:" + t, { variant: t }),
         eventName: "ads_connected_sources_x2p_card_impression",
       });
     }
-    function Et(e, t) {
+    function Lt(e, t) {
       r("AdsInterfacesLogger").log({
-        data: Rt(e, "AdsConnectedSourcesLeadGenX2PManageProductsButton", {
+        data: St(e, "AdsConnectedSourcesLeadGenX2PManageProductsButton", {
           variant: t,
         }),
         eventName: "ads_connected_sources_x2p_manage_products_click",
       });
     }
-    function kt(e, t) {
+    function Et(e, t) {
       var n;
       r("AdsInterfacesLogger").log({
         data: babelHelpers.extends(
           {},
-          Rt(e, "AdsConnectedSourcesLeadGenX2PShowProductsToggle", {
+          St(e, "AdsConnectedSourcesLeadGenX2PShowProductsToggle", {
             is_enabled: t,
           }),
           ((n = {}), (n.is_enabled = t), n),
@@ -1579,12 +1552,12 @@ __d(
         eventName: "ads_connected_sources_x2p_show_products_state",
       });
     }
-    function It(e, t) {
+    function kt(e, t) {
       var n;
       r("AdsInterfacesLogger").log({
         data: babelHelpers.extends(
           {},
-          Rt(e, "AdsConnectedSourcesLeadGenX2PShowProductsToggle", {
+          St(e, "AdsConnectedSourcesLeadGenX2PShowProductsToggle", {
             is_enabled: t,
           }),
           ((n = {}), (n.is_enabled = t), n),
@@ -1592,7 +1565,7 @@ __d(
         eventName: "ads_connected_sources_x2p_show_products_toggle",
       });
     }
-    function Tt(e, t, n, o) {
+    function It(e, t, n, o) {
       var a, i;
       r("AdsInterfacesLogger").log({
         data:
@@ -1610,38 +1583,38 @@ __d(
         eventName: "ads_connected_sources_x2p_manage_products_save",
       });
     }
-    function Dt(e) {
+    function Tt(e) {
       return (
         (e == null ? void 0 : e.destination_type) ===
         r("AdCampaignDestination").WHATSAPP
       );
     }
-    function xt(e) {
+    function Dt(e) {
       return (
         (e == null ? void 0 : e.destination_type) ===
         r("AdCampaignDestination").INSTAGRAM_DIRECT
       );
     }
-    function $t(e, t, n) {
+    function xt(e, t, n) {
       var a = t.objective,
         i = o("AdsAPICampaignRecordUtils").getPromotedObjectType(a, e);
-      return ((M.includes(a) ||
+      return ((N.includes(a) ||
         (a === o("AdsAPIObjectives").OUTCOME_LEADS &&
           o("ClickToWhatsAppFeatureGating").isEligibleForLeadsCTWACatalog(
             !0,
           ))) &&
         i === r("AdsPromotedObjectTypes").WHATSAPP &&
         e.destination_type === r("AdCampaignDestination").WHATSAPP) ||
-        (N.includes(a) &&
+        (P.includes(a) &&
           i === r("AdsPromotedObjectTypes").MESSENGER &&
           o("AdsUEditorMessagingDestinationUtils").destinationIncludesMessenger(
             e.destination_type,
           )) ||
-        j(e, t)
+        z(e, t)
         ? n
         : !0;
     }
-    function Pt(e, t, n) {
+    function $t(e, t, n) {
       var o;
       r("AdsInterfacesLogger").logOnce({
         data:
@@ -1654,7 +1627,7 @@ __d(
           "ads_connected_sources_website_summary_eligibility_selector_result",
       });
     }
-    function Nt(e) {
+    function Pt(e) {
       var t;
       r("AdsInterfacesLogger").logOnce({
         data: ((t = {}), (t.adgroup_id = e), t),
@@ -1662,19 +1635,19 @@ __d(
           "ads_connected_sources_website_summary_eligibility_check_start",
       });
     }
-    function Mt() {
+    function Nt() {
       r("AdsInterfacesLogger").logOnce({
         eventName: "ads_metadata_website_summary_empty_url_in_graphql_query",
       });
     }
-    function wt(e, t) {
+    function Mt(e, t) {
       var n;
       r("AdsInterfacesLogger").logOnce({
         data: ((n = {}), (n.message = e), (n.accountid = t), n),
         eventName: "ads_metadata_website_summary_graphql_query_started_for_url",
       });
     }
-    function At(e, t) {
+    function wt(e, t) {
       var n;
       r("AdsInterfacesLogger").logOnce({
         data: ((n = {}), (n.url = e), (n.message = t), n),
@@ -1682,10 +1655,10 @@ __d(
           "ads_metadata_website_summary_graphql_query_response_for_url",
       });
     }
-    function Ft() {
+    function At() {
       return r("gkx")("22553") === !0;
     }
-    function Ot(e) {
+    function Ft(e) {
       if (
         !r("gkx")("21997") &&
         !o(
@@ -1714,7 +1687,7 @@ __d(
       }
       return null;
     }
-    function Bt(e) {
+    function Ot(e) {
       var t,
         n =
           e == null ||
@@ -1724,7 +1697,7 @@ __d(
             : t.site_links_spec;
       return n == null ? 0 : Array.isArray(n) ? n.length : n.size;
     }
-    function Wt(e) {
+    function Bt(e) {
       var t,
         n,
         r =
@@ -1734,7 +1707,7 @@ __d(
           (t = t.site_links_data_consented) == null
             ? void 0
             : t.enroll_status,
-        o = Bt(e),
+        o = Ot(e),
         a =
           e == null ||
           (n = e.creative) == null ||
@@ -1749,106 +1722,105 @@ __d(
       (l.isPECatalogUrlWaterfallEnabled = d),
       (l.isUrlMatchedCatalogSaveFixKilled = m),
       (l.logPESourceUrlFallbackCatalogDefaulted = p),
-      (l.logPESourceUrlFallbackUrlSynced = _),
-      (l.MIN_IMAGE_URL_COUNT = h),
-      (l.MIN_SITE_LINK_PREVIEW_COUNT = y),
-      (l.MIN_IMAGE_URL_COUNT_FOR_CAROUSEL = C),
-      (l.MIN_CATALOG_PRODUCT_COUNT = b),
-      (l.MIN_CATALOG_PRODUCT_COUNT_FOR_CTWA_PE = v),
-      (l.MIN_CATALOG_PRODUCT_COUNT_FOR_PE_COLLECTION = S),
-      (l.getEffectiveProductCount = R),
-      (l.SiteLinkPanelDisplayType = I),
-      (l.ON_YOUR_AD_PROMOTED_OBJECT_TYPES = P),
-      (l.CTWAPESupportedObjectives = M),
-      (l.isEligibleForMediaPickerByExperiment = U),
-      (l.isEligibleForPromotionsByExperiment = V),
-      (l.isEngagementOnYourAdSetup = j),
-      (l.isEligibleForCatalogByCampaignAndAdgroup = K),
-      (l.getSiteExtensionsEligibilityDecisionByCampaignAndAdgroup = Q),
-      (l.isEligibleForSiteExtensionsByCampaignAndAdgroup = Y),
-      (l.keepsOptedInSiteLinksOnIneligibleSetup = J),
-      (l.isSiteLinksControlVisibleForAdObjects = Z),
-      (l.keepsSiteLinksControlForAdObjects = ee),
-      (l.shouldSuppressSiteLinksForIneligibleSetup = te),
-      (l.getSiteLinksIneligibleSetupSuppression = ne),
-      (l.getSiteExtensionsEligibilityDecisionForAdObjects = re),
-      (l.getSiteLinksConsentVisibilityDecision = oe),
-      (l.isEligibleForWebsiteMediaByCampaignAndAdgroup = ie),
-      (l.isEligibleForPromotionsByCampaignAndAdgroup = le),
-      (l.isEligibleForAppInformationByCampaignAndAdgroup = se),
-      (l.getExistingPostStickyOptOut = de),
-      (l.catalogShouldStickyOptOutByGK = me),
-      (l.relevancyShouldStickyOptOutByGK = _e),
-      (l.getStickyOptOutTimeperiodFromExperiment = fe),
-      (l.sitelinkShouldStickyOptOut = he),
-      (l.sitelinkShouldStickyOptOutUnderAlphaPause = ye),
-      (l.getSiteLinksPauseDebugState = Ce),
-      (l.websiteSellingPointsStickyOptIn = ve),
-      (l.websiteSummaryTextStickyOptIn = Se),
-      (l.isInWebsiteMediaOptOutCooldown = Ee),
-      (l.websiteMediaStickyOptIn = ke),
-      (l.readAdsUserSettingsDuringDispatch = Ie),
-      (l.readAdsUserSettingsWithIDDuringDispatch = Te),
-      (l.shouldSuppressAutomaticOptInForDuplicatedDraft = xe),
-      (l.getStickyOptInForAdgroup = $e),
-      (l.resolveStickyOrDefaultEnrollment = Pe),
-      (l.dynamicSEShouldStickyOptOutByGK = Ne),
-      (l.isEligibleForMediaPickerByCampaignAndAdgroupAndExperiment = Me),
-      (l.isFFForAppInstallEnabled = we),
-      (l.isEligibleForCESCreativeSetupWithAppInfo = Ae),
-      (l.isEligibleForCESCreativeSetupWithSE = Fe),
-      (l.isEligibleForCESCreativeSetupWithPE = Oe),
-      (l.isEligibleForCESCreativeSetupWithWebsiteMedia = Be),
-      (l.isEligibleForCESCreativeSetupWithPEOrSEOrAppInfo = We),
-      (l.isConnectedSourcesOptInForAdgroup = qe),
-      (l.isConnectedSourcesOptOutForAdgroup = Ue),
-      (l.getSiteLinksDefaultOnType = Ve),
-      (l.logCatalogItemsBelow3 = He),
-      (l.logCatalogSectionInViewport = Ge),
-      (l.logCatalogEligibilityResult = ze),
-      (l.logDefaultOnNoticeDisplay = je),
-      (l.logComponentRendered = Ke),
-      (l.logUpdateSiteLink = Qe),
-      (l.logSiteLinkSourceUrlUpdated = Xe),
-      (l.logRecommendedSiteLinksShown = Ye),
-      (l.logCatalogChanged = Je),
-      (l.logDAInfoLabelEligibilityResult = Ze),
-      (l.logAdsWithBenefitsEligibilityResult = et),
-      (l.logEligibleForSiteLinksDefaultOn = tt),
-      (l.logAddingCatalogByDefault = nt),
-      (l.logProductSetSuggestionChange = rt),
-      (l.logProductSetChangeToastCardClick = ot),
-      (l.isCTMAdByCampaignGroupAndCampaign = at),
-      (l.isEligibleAdAccount = it),
-      (l.updateConnectedSourceCatalogOptOutTimestamp = st),
-      (l.clearConnectedSourceCatalogOptOutForAccount = ct),
-      (l.updateRelevancyOptOutTimestamp = dt),
-      (l.updateConnectedSourceSitelinksOptOutTimestamp = mt),
-      (l.updateSiteLinksSharedCooldownFromFormat = _t),
-      (l.updateConnectedSourceDynamicSEOptOutTimestamp = ft),
-      (l.countL1SpecImageUrl = gt),
-      (l.convertAdsConnectedSourcesCatalogActionSourceToPEActionSource = ht),
-      (l.shouldRefetchCatalog = yt),
-      (l.logSiteLinksToggleClick = Ct),
-      (l.logSiteLinksToggleShown = bt),
-      (l.logSiteLinksLivePreviewImpression = vt),
-      (l.logSiteExtensionManagedLinksClick = St),
-      (l.logX2PCardImpression = Lt),
-      (l.logX2PManageProductsClick = Et),
-      (l.logX2PShowProductsState = kt),
-      (l.logX2PShowProductsToggle = It),
-      (l.logX2PManageProductsSave = Tt),
-      (l.isCTWADestinationByCampaign = Dt),
-      (l.isEligibleForCtdPeByCampaign = xt),
-      (l.isEligibleForConnectedCatalogsByCatalogEligibility = $t),
-      (l.logWebsiteSummaryEligibilityResult = Pt),
-      (l.logWebsiteSummaryEligibilityCheckStart = Nt),
-      (l.logWebsiteSummaryEmptyURLInGraphqlQuery = Mt),
-      (l.logWebsiteSummaryGraphqlQueryStartForURL = wt),
-      (l.logWebsiteSummaryGraphqlQueryResponseForURL = At),
-      (l.isFFVideoSlideshowAppInfoDefaultOnEnabled = Ft),
-      (l.getMediaPickerImageHash = Ot),
-      (l.isSiteLinksOptedIn = Wt));
+      (l.MIN_IMAGE_URL_COUNT = g),
+      (l.MIN_SITE_LINK_PREVIEW_COUNT = h),
+      (l.MIN_IMAGE_URL_COUNT_FOR_CAROUSEL = y),
+      (l.MIN_CATALOG_PRODUCT_COUNT = C),
+      (l.MIN_CATALOG_PRODUCT_COUNT_FOR_CTWA_PE = b),
+      (l.MIN_CATALOG_PRODUCT_COUNT_FOR_PE_COLLECTION = v),
+      (l.getEffectiveProductCount = S),
+      (l.SiteLinkPanelDisplayType = k),
+      (l.ON_YOUR_AD_PROMOTED_OBJECT_TYPES = $),
+      (l.CTWAPESupportedObjectives = N),
+      (l.isEligibleForMediaPickerByExperiment = q),
+      (l.isEligibleForPromotionsByExperiment = U),
+      (l.isEngagementOnYourAdSetup = z),
+      (l.isEligibleForCatalogByCampaignAndAdgroup = j),
+      (l.getSiteExtensionsEligibilityDecisionByCampaignAndAdgroup = K),
+      (l.isEligibleForSiteExtensionsByCampaignAndAdgroup = X),
+      (l.keepsOptedInSiteLinksOnIneligibleSetup = Y),
+      (l.isSiteLinksControlVisibleForAdObjects = J),
+      (l.keepsSiteLinksControlForAdObjects = Z),
+      (l.shouldSuppressSiteLinksForIneligibleSetup = ee),
+      (l.getSiteLinksIneligibleSetupSuppression = te),
+      (l.getSiteExtensionsEligibilityDecisionForAdObjects = ne),
+      (l.getSiteLinksConsentVisibilityDecision = re),
+      (l.isEligibleForWebsiteMediaByCampaignAndAdgroup = ae),
+      (l.isEligibleForPromotionsByCampaignAndAdgroup = ie),
+      (l.isEligibleForAppInformationByCampaignAndAdgroup = le),
+      (l.getExistingPostStickyOptOut = ce),
+      (l.catalogShouldStickyOptOutByGK = de),
+      (l.relevancyShouldStickyOptOutByGK = pe),
+      (l.getStickyOptOutTimeperiodFromExperiment = _e),
+      (l.sitelinkShouldStickyOptOut = ge),
+      (l.sitelinkShouldStickyOptOutUnderAlphaPause = he),
+      (l.getSiteLinksPauseDebugState = ye),
+      (l.websiteSellingPointsStickyOptIn = be),
+      (l.websiteSummaryTextStickyOptIn = ve),
+      (l.isInWebsiteMediaOptOutCooldown = Le),
+      (l.websiteMediaStickyOptIn = Ee),
+      (l.readAdsUserSettingsDuringDispatch = ke),
+      (l.readAdsUserSettingsWithIDDuringDispatch = Ie),
+      (l.shouldSuppressAutomaticOptInForDuplicatedDraft = De),
+      (l.getStickyOptInForAdgroup = xe),
+      (l.resolveStickyOrDefaultEnrollment = $e),
+      (l.dynamicSEShouldStickyOptOutByGK = Pe),
+      (l.isEligibleForMediaPickerByCampaignAndAdgroupAndExperiment = Ne),
+      (l.isFFForAppInstallEnabled = Me),
+      (l.isEligibleForCESCreativeSetupWithAppInfo = we),
+      (l.isEligibleForCESCreativeSetupWithSE = Ae),
+      (l.isEligibleForCESCreativeSetupWithPE = Fe),
+      (l.isEligibleForCESCreativeSetupWithWebsiteMedia = Oe),
+      (l.isEligibleForCESCreativeSetupWithPEOrSEOrAppInfo = Be),
+      (l.isConnectedSourcesOptInForAdgroup = We),
+      (l.isConnectedSourcesOptOutForAdgroup = qe),
+      (l.getSiteLinksDefaultOnType = Ue),
+      (l.logCatalogItemsBelow3 = Ve),
+      (l.logCatalogSectionInViewport = He),
+      (l.logCatalogEligibilityResult = Ge),
+      (l.logDefaultOnNoticeDisplay = ze),
+      (l.logComponentRendered = je),
+      (l.logUpdateSiteLink = Ke),
+      (l.logSiteLinkSourceUrlUpdated = Qe),
+      (l.logRecommendedSiteLinksShown = Xe),
+      (l.logCatalogChanged = Ye),
+      (l.logDAInfoLabelEligibilityResult = Je),
+      (l.logAdsWithBenefitsEligibilityResult = Ze),
+      (l.logEligibleForSiteLinksDefaultOn = et),
+      (l.logAddingCatalogByDefault = tt),
+      (l.logProductSetSuggestionChange = nt),
+      (l.logProductSetChangeToastCardClick = rt),
+      (l.isCTMAdByCampaignGroupAndCampaign = ot),
+      (l.isEligibleAdAccount = at),
+      (l.updateConnectedSourceCatalogOptOutTimestamp = lt),
+      (l.clearConnectedSourceCatalogOptOutForAccount = ut),
+      (l.updateRelevancyOptOutTimestamp = ct),
+      (l.updateConnectedSourceSitelinksOptOutTimestamp = dt),
+      (l.updateSiteLinksSharedCooldownFromFormat = pt),
+      (l.updateConnectedSourceDynamicSEOptOutTimestamp = _t),
+      (l.countL1SpecImageUrl = ft),
+      (l.convertAdsConnectedSourcesCatalogActionSourceToPEActionSource = gt),
+      (l.shouldRefetchCatalog = ht),
+      (l.logSiteLinksToggleClick = yt),
+      (l.logSiteLinksToggleShown = Ct),
+      (l.logSiteLinksLivePreviewImpression = bt),
+      (l.logSiteExtensionManagedLinksClick = vt),
+      (l.logX2PCardImpression = Rt),
+      (l.logX2PManageProductsClick = Lt),
+      (l.logX2PShowProductsState = Et),
+      (l.logX2PShowProductsToggle = kt),
+      (l.logX2PManageProductsSave = It),
+      (l.isCTWADestinationByCampaign = Tt),
+      (l.isEligibleForCtdPeByCampaign = Dt),
+      (l.isEligibleForConnectedCatalogsByCatalogEligibility = xt),
+      (l.logWebsiteSummaryEligibilityResult = $t),
+      (l.logWebsiteSummaryEligibilityCheckStart = Pt),
+      (l.logWebsiteSummaryEmptyURLInGraphqlQuery = Nt),
+      (l.logWebsiteSummaryGraphqlQueryStartForURL = Mt),
+      (l.logWebsiteSummaryGraphqlQueryResponseForURL = wt),
+      (l.isFFVideoSlideshowAppInfoDefaultOnEnabled = At),
+      (l.getMediaPickerImageHash = Ft),
+      (l.isSiteLinksOptedIn = Bt));
   },
   98,
 );

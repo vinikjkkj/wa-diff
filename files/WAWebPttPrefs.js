@@ -3,6 +3,7 @@ __d(
   [
     "WAShiftTimer",
     "WAWebBaseModel",
+    "WAWebPlaybackControlId",
     "WAWebServerPropConstants",
     "WAWebUserPrefsGeneral",
     "clamp",
@@ -49,22 +50,21 @@ __d(
             };
           }),
           (a._setPlayingMessage = function (t) {
-            var e;
-            if (
-              ((this._playingMessage = t != null ? t : null),
+            ((this._playingMessage = t != null ? t : null),
               t &&
                 ((this.outOfChatPlayerMessage = t),
-                (this.isOocPlayerClosedByUser = !1)),
-              this._playingMessage == null)
-            ) {
+                (this.isOocPlayerClosedByUser = !1)));
+            var e = this._playingMessage;
+            if (e == null) {
               this._playingControlId == null &&
                 this._scheduleClearPlaybackRateControl();
               return;
             }
             (u.cancel(),
               (this._playingControlId = null),
-              (this.playbackControlMessageId =
-                (e = this._playingMessage) == null ? void 0 : e.id.toString()));
+              (this.playbackControlMessageId = o(
+                "WAWebPlaybackControlId",
+              ).createPlaybackControlId(e.id.toString())));
           }),
           (a.showPlaybackControlWhilePlaying = function (t) {
             var e = this;
@@ -99,7 +99,7 @@ __d(
             ((this.playbackRate = e[i]),
               this._playingMessage == null &&
                 this._playingControlId == null &&
-                ((this.playbackControlMessageId = n.toString()),
+                ((this.playbackControlMessageId = n),
                 this._scheduleClearPlaybackRateControl()));
           }),
           (a._scheduleClearPlaybackRateControl = function () {

@@ -8,7 +8,7 @@ __d(
     "AdsObjectTypes",
     "AdsPEBaseCombinedTableStore",
     "AdsPECampaignGroupLiveTableStore",
-    "FBLogger",
+    "AdsStrongIDRejectionLogger",
     "LoadObject",
     "adsCreateStoreThunkSelector",
     "adsUEditorSlowSelectorsLogging",
@@ -83,23 +83,33 @@ __d(
           }),
           (n.getCachedByFieldsWithStrongID = function (t, n) {
             var e = t.fbid,
-              o = t.type;
+              a = t.type;
             if (
               typeof e != "string" ||
               e === "" ||
-              o !== r("AdsObjectTypes").CAMPAIGN_GROUP
+              a !== r("AdsObjectTypes").CAMPAIGN_GROUP
             ) {
-              var a = "wrong_level";
+              var l = (function (e) {
+                {
+                  var t = e;
+                  if (typeof t != "string")
+                    return o("AdsStrongIDRejectionLogger")
+                      .StrongIDRejectionReason.InvalidFBIDType;
+                }
+                return e === ""
+                  ? o("AdsStrongIDRejectionLogger").StrongIDRejectionReason
+                      .EmptyFBID
+                  : o("AdsStrongIDRejectionLogger").StrongIDRejectionReason
+                      .WrongLevel;
+              })(e);
               return (
-                typeof e != "string"
-                  ? (a = "invalid_fbid_type")
-                  : e === "" && (a = "empty_fbid"),
-                s.has(a) ||
-                  (s.add(a),
-                  r("FBLogger")(
-                    "ads",
-                    "campaign_group_cached_fields_strong_id_rejected",
-                  ).warn("Rejected strong campaign ID: %s", a)),
+                s.has(l) ||
+                  (s.add(l),
+                  o("AdsStrongIDRejectionLogger").logStrongIDRejection(
+                    o("AdsStrongIDRejectionLogger").StrongIDReadAPI
+                      .CampaignCachedFields,
+                    l,
+                  )),
                 r("LoadObject").empty({ creatorModuleID: i.id })
               );
             }

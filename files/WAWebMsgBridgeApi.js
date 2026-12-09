@@ -2,9 +2,15 @@ __d(
   "WAWebMsgBridgeApi",
   [
     "WALogger",
+    "WATimeUtils",
     "WAWebAck",
     "WAWebAckMsgAction",
     "WAWebBizAgentAction",
+    "WAWebBizBotProfileUtils",
+    "WAWebBotGenTypingIndicatorMsg",
+    "WAWebBotPrimaryFeaturesFrontend",
+    "WAWebBotSupportGating",
+    "WAWebChatCollection",
     "WAWebChatLoadMessages",
     "WAWebEphemeralSyncResponse",
     "WAWebExternalBetaEvents",
@@ -19,12 +25,14 @@ __d(
     "WAWebODS",
     "WAWebPathfinderMessageSent",
     "WAWebReactionsCollection",
+    "WAWebResolveBotProfile",
     "WAWebUpdateEditedMessagesAction",
     "WAWebUpdateMessageUIAction",
     "WAWebUpdateMsgAcksAction",
     "WAWebUpdateMusicBlocklistAction",
     "WAWebUpdateReactionMessageUIAction",
     "WAWebUpdateReplyApi",
+    "WAWebUserPrefsMeUser",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
@@ -51,9 +59,7 @@ __d(
         addInitialBotTypingIndicatorToChat: function (t) {
           var e = t.chatId,
             n = t.msgKey;
-          return o(
-            "WAWebMsgCollection",
-          ).MsgCollection.addInitialBotTypingIndicatorToChat(e, n);
+          return d(e, n);
         },
         msgCollectionTrigger: function (t) {
           var e = t.name;
@@ -377,6 +383,49 @@ __d(
           r != null && (r.rcat = n);
         },
       };
+    async function d(e, t) {
+      var n = o("WAWebChatCollection").ChatCollection.get(e);
+      if (
+        !(
+          !n ||
+          (!(n != null && n.id.isBot()) &&
+            !o("WAWebBizBotProfileUtils").isBizBot3pBusinessProfile(
+              n.contact.businessProfile,
+            )) ||
+          o("WAWebBotSupportGating").isSupportedThirdPartyBot(
+            o("WAWebResolveBotProfile").resolveBotSupportInput(e),
+            o("WAWebBotPrimaryFeaturesFrontend").getBotPrimaryFeatures(),
+          )
+        )
+      ) {
+        if (n.botInitialTypingIndicatorMsgId != null) {
+          var r = o("WAWebMsgCollection").MsgCollection.get(
+            n.botInitialTypingIndicatorMsgId,
+          );
+          if (r == null) return;
+          r == null || r.delete({ skipUpdatingSortTime: !0 });
+        }
+        n.set({ botInitialTypingIndicatorMsgId: t }, { silent: !0 });
+        var a = {
+          id: t,
+          t: o("WATimeUtils").unixTime(),
+          from: e,
+          to: o("WAWebUserPrefsMeUser").getMaybeMePnUser(),
+          type: "chat",
+          subtype: o("WAWebBotGenTypingIndicatorMsg")
+            .BOT_TYPING_PLACEHOLDER_MSG_SUBTYPE,
+          body: "",
+        };
+        o("WAWebMsgCollection").MsgCollection.processMultipleMessages(
+          e,
+          [babelHelpers.extends({}, a, { recvFresh: !0, isNewMsg: !0 })],
+          { add: "after", isHistory: !1 },
+          "createChatOnNewMsg",
+          null,
+          !0,
+        );
+      }
+    }
     l.MsgBridgeApi = c;
   },
   98,

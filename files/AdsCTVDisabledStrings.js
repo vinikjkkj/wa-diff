@@ -3,16 +3,7 @@ __d(
   ["fbt"],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
-    function e() {
-      return s._(/*BTDS*/ "");
-    }
-    function u() {
-      return s._(/*BTDS*/ "");
-    }
-    function c() {
-      return s._(/*BTDS*/ "");
-    }
-    var d = {
+    var e = {
       buying_type: function () {
         return s._(/*BTDS*/ "");
       },
@@ -65,13 +56,10 @@ __d(
         return s._(/*BTDS*/ "");
       },
     };
-    function m(e) {
-      return d[e]();
+    function u(t) {
+      return e[t]();
     }
-    ((l.getBidStrategyDisabledForCTVTooltip = e),
-      (l.getBuyingTypeDisabledForCTVTooltip = u),
-      (l.getSIEPCategoryDisabledForCTVTooltip = c),
-      (l.getCTVUnavailableReasonTooltip = m));
+    l.getCTVUnavailableReasonTooltip = u;
   },
   226,
 );

@@ -15,14 +15,12 @@ __d(
     "WAWebPostPrekeysDepletionMetric",
     "WAWebProcessKeyBundle",
     "WAWebSignal",
-    "WAWebSignalAddress",
     "WAWebSignalCommonUtils",
     "WAWebSignalProtocolStore",
     "WAWebWamEnumMessageType",
     "WAWebWamEnumPrekeysFetchContext",
     "WAWebWidFactory",
     "getErrorSafe",
-    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -33,33 +31,34 @@ __d(
       m,
       p,
       _,
-      f = 1e4,
-      g = n("$InternalEnum")({
+      f,
+      g = 1e4,
+      h = n("$InternalEnum")({
         SUCCESS: "success",
         FAILED: "failed",
         OFFLINE: "offline",
         TIMED_OUT: "timed_out",
         BACKED_OFF: "backed_off",
       }),
-      h = n("$InternalEnum")({
+      y = n("$InternalEnum")({
         RESOLVED: "resolved",
         IDENTITY_CHANGED: "identity_changed",
         NO_ANSWER: "no_answer",
       }),
-      y = new Map(),
-      C = new Map();
-    function b(e, t, n) {
+      C = new Map(),
+      b = new Map();
+    function v(e, t, n) {
       return o("WAWebEventsWaitForOfflineDeliveryEnd").isOfflineDeliveryEnd()
-        ? R(e, v(e, t, (n == null ? void 0 : n.ignoreBackoff) === !0))
-        : Promise.resolve(g.OFFLINE);
+        ? L(e, S(e, t, (n == null ? void 0 : n.ignoreBackoff) === !0))
+        : Promise.resolve(h.OFFLINE);
     }
-    async function v(t, n, r) {
+    async function S(t, n, r) {
       var a = await o("WAWebAeaAccountStateStore").readAeaStoredAccount(t),
         i = a.identityKey,
         l = t.toString() + ":" + (i != null ? i : "") + ":" + n,
         d = t.toLogString(),
         m = String(n);
-      if (!r && S(l))
+      if (!r && R(l))
         return (
           o("WALogger").LOG(
             e ||
@@ -71,10 +70,10 @@ __d(
             d,
             m,
           ),
-          g.BACKED_OFF
+          h.BACKED_OFF
         );
       var p = t.toString() + ":" + n,
-        _ = y.get(p);
+        _ = C.get(p);
       return (
         _ != null
           ? o("WALogger").LOG(
@@ -97,7 +96,7 @@ __d(
               d,
               m,
             ),
-            (_ = E(t, n)
+            (_ = k(t, n)
               .then(function (e) {
                 return (
                   o("WALogger").LOG(
@@ -112,31 +111,31 @@ __d(
                     m,
                     e,
                   ),
-                  C.set(l, { finishedAtMs: Date.now(), result: e }),
+                  b.set(l, { finishedAtMs: Date.now(), result: e }),
                   e
                 );
               })
               .finally(function () {
-                y.delete(p);
+                C.delete(p);
               })),
-            y.set(p, _)),
+            C.set(p, _)),
         _
       );
     }
-    function S(e) {
-      var t = C.get(e);
+    function R(e) {
+      var t = b.get(e);
       if (t == null) return !1;
       var n =
-        t.result === g.SUCCESS
+        t.result === h.SUCCESS
           ? o("WATimeUtils").DAY_MILLISECONDS
           : o("WATimeUtils").HOUR_MILLISECONDS;
       return Date.now() - t.finishedAtMs < n;
     }
-    async function R(e, t) {
+    async function L(e, t) {
       try {
         return await o("WAPromiseTimeout").promiseTimeout(
           t,
-          f,
+          g,
           "AEA refresh timed out",
         );
       } catch (t) {
@@ -150,12 +149,12 @@ __d(
               ])),
             e.toLogString(),
           ),
-          g.TIMED_OUT
+          h.TIMED_OUT
         );
       }
     }
-    async function L(e, t, n) {
-      var r = await k(
+    async function E(e, t, n) {
+      var r = await I(
           e,
           n != null
             ? n
@@ -186,10 +185,10 @@ __d(
               : null,
           deviceSizeBucket: null,
         }),
-        i ? h.RESOLVED : l ? h.IDENTITY_CHANGED : h.NO_ANSWER
+        i ? y.RESOLVED : l ? y.IDENTITY_CHANGED : y.NO_ANSWER
       );
     }
-    async function E(e, t) {
+    async function k(e, t) {
       try {
         var n = await o("WAWebAeaAccountCategory").readAeaAccountGates(e),
           a = n.isEnforcementEnabled,
@@ -204,63 +203,73 @@ __d(
                 ])),
               e.toLogString(),
             ),
-            g.FAILED
+            h.FAILED
           );
-        var l = r("justknobx")._("9002"),
-          s = l ? o("WAWebSignalAddress").resolveLidDeviceWid(e) : e,
-          u = await o("WAWebFetchPrekeysJob").fetchPrekeys([s], !1, t, {
+        var l = o("WAWebSignalCommonUtils").resolveLidDeviceWid(e);
+        if (l == null)
+          return (
+            o("WALogger").LOG(
+              p ||
+                (p = babelHelpers.taggedTemplateLiteralLoose([
+                  "[aea] refresh account=",
+                  " status=unmapped_pn",
+                ])),
+              e.toLogString(),
+            ),
+            h.FAILED
+          );
+        var s = await o("WAWebFetchPrekeysJob").fetchPrekeys([l], !1, t, {
             pqSupport: !0,
           }),
-          c = u.errors,
-          d = u.prekeyBundles,
-          f = d.filter(function (e) {
+          u = s.errors,
+          c = s.prekeyBundles,
+          d = c.filter(function (e) {
             return !e.wid.isCompanion();
           });
-        if (f.length === 0)
+        if (d.length === 0)
           return (
             o("WALogger")
               .WARN(
-                p ||
-                  (p = babelHelpers.taggedTemplateLiteralLoose([
+                _ ||
+                  (_ = babelHelpers.taggedTemplateLiteralLoose([
                     "[aea] refresh returned no primary bundle errors=",
                     "",
                   ])),
-                String(c.length),
+                String(u.length),
               )
               .sendLogs("aea-refresh-no-primary-bundle"),
-            g.FAILED
+            h.FAILED
           );
-        var y = f[0],
+        var g = d[0],
           C =
-            l &&
-            !y.wid.equals(e) &&
-            o("WAWebSignalCommonUtils").createSignalAddress(y.wid) ===
+            !g.wid.equals(e) &&
+            o("WAWebSignalCommonUtils").createSignalAddress(g.wid) ===
               o("WAWebSignalCommonUtils").createSignalAddress(e)
-              ? babelHelpers.extends({}, y, { wid: e })
-              : y,
-          b = await L(C, t, a);
+              ? babelHelpers.extends({}, g, { wid: e })
+              : g,
+          b = await E(C, t, a);
         return (
           await o("WAWebSignalProtocolStore")
             .getPersistSignalProtocolStore()
             .flushBufferToDiskIfNotMemOnlyMode(),
-          b === h.RESOLVED ? g.SUCCESS : g.FAILED
+          b === y.RESOLVED ? h.SUCCESS : h.FAILED
         );
       } catch (e) {
         return (
           o("WALogger")
             .WARN(
-              _ ||
-                (_ = babelHelpers.taggedTemplateLiteralLoose([
+              f ||
+                (f = babelHelpers.taggedTemplateLiteralLoose([
                   "[aea] refresh failed",
                 ])),
             )
             .catching(r("getErrorSafe")(e))
             .sendLogs("aea-refresh-fail"),
-          g.FAILED
+          h.FAILED
         );
       }
     }
-    async function k(e, t, n) {
+    async function I(e, t, n) {
       var r = e.key == null ? 1 : 0,
         a = await o("WAWebAeaAccountStateStore").readAeaStoredAccount(
           o("WAWebWidFactory").asUserWidOrThrow(e.wid),
@@ -271,7 +280,7 @@ __d(
           e,
           o("WAWebPQGatingUtils").getOneToOneChatSessionScope(),
         );
-      if (t && !(l && (await I(e, s)))) {
+      if (t && !(l && (await T(e, s)))) {
         var u = await o("WAWebProcessKeyBundle").processKeyBundles([e], s, n),
           c = u.hasResolvedAeaPrimary === !0;
         return {
@@ -296,15 +305,15 @@ __d(
         isIdentityKeyChanged: !1,
       };
     }
-    async function I(e, t) {
+    async function T(e, t) {
       return (
         (await o("WAWebSignal").Session.getRemoteRegId(e.wid, t)) === e.regId
       );
     }
-    ((l.AeaRefreshResult = g),
-      (l.AeaPrimaryBundleOutcome = h),
-      (l.refreshAeaAccount = b),
-      (l.processAeaPrimaryBundle = L));
+    ((l.AeaRefreshResult = h),
+      (l.AeaPrimaryBundleOutcome = y),
+      (l.refreshAeaAccount = v),
+      (l.processAeaPrimaryBundle = E));
   },
   98,
 );

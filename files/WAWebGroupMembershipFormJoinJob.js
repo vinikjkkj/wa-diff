@@ -171,21 +171,17 @@ __d(
           o("WAWebGroupMembershipFormTypes").GroupMembershipFormJoinErrorCode
             .ANSWERS_TOO_LARGE,
         );
-      return babelHelpers.extends(
-        {
-          request_id: a,
-          key_id: r.keyId,
-          encrypted_payload: o(
-            "WAWebGroupMembershipFormProto",
-          ).bytesToXWA2Binary(l),
-        },
-        s != null && {
-          reporting_token: o("WAWebGroupMembershipFormProto").bytesToXWA2Binary(
-            s.token,
-          ),
-          reporting_token_version: s.version,
-        },
-      );
+      return {
+        request_id: a,
+        key_id: r.keyId,
+        encrypted_payload: o("WAWebGroupMembershipFormProto").bytesToXWA2Binary(
+          l,
+        ),
+        reporting_token: o("WAWebGroupMembershipFormProto").bytesToXWA2Binary(
+          s.token,
+        ),
+        reporting_token_version: s.version,
+      };
     }
     function h(e, t) {
       return (function (e) {

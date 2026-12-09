@@ -468,7 +468,10 @@ __d(
                   "AdsFlexibleFormatPacCarouselUtils",
                 ).isPacCarouselWithAtLeastXMedia(e, 2)
                 ? !1
-                : o("AdsFlexibleFormatPacCarouselUtils").passGKForPACCarousel()
+                : o("AdsFlexibleFormatPacCarouselUtils").passGKForPACCarousel(
+                    void 0,
+                    "entrypoint",
+                  )
               : !1;
     }
     function ee() {
@@ -533,8 +536,19 @@ __d(
     function se() {
       return r("gkx")("23571");
     }
-    function ue(e) {
-      return pe() ? !1 : ce(e);
+    function ue(e, t) {
+      var n =
+        t === "entrypoint"
+          ? (o("AdsSensitiveVerticalUtils").isAccountInSensitiveVerticals() &&
+              !o(
+                "AdsFlexibleFormatFDOGatingUtils",
+              ).isSensitiveTierFDOEntryEnabled()) ||
+            (!o(
+              "AdsFlexibleFormatFDOGatingUtils",
+            ).isBig6AgencyFDOEntryEnabled() &&
+              o("AdsSensitiveVerticalUtils").isAdAccountOnBig6AgencyBlocklist())
+          : pe();
+      return n ? !1 : ce(e);
     }
     function ce(e) {
       return e === !0 ? r("gkx")("19503") : r("gkx")("19551");
@@ -634,12 +648,12 @@ __d(
       }
       return !1;
     }
-    function ve(e) {
+    function ve(e, t) {
       return e == null ||
         !o("AdsAPIAdgroupRecordUtils").isExistingPostAd(e) ||
         be(e)
         ? !1
-        : ue(!0);
+        : ue(!0, t);
     }
     function Se(e) {
       var t = e == null ? void 0 : e.creative;
@@ -652,7 +666,7 @@ __d(
         t.object_type !== r("ApiAdObjectTypes").SHARE ||
         t.object_id == null
         ? !1
-        : ue(!0);
+        : ue(!0, "entrypoint");
     }
     function Re(e, t) {
       return (
@@ -661,11 +675,11 @@ __d(
         me(e, t) === "not_multi_photo"
       );
     }
-    function Le(e, t) {
-      return e == null || !Re(e, t) || be(e) ? !1 : ue(!0);
+    function Le(e, t, n) {
+      return e == null || !Re(e, t) || be(e) ? !1 : ue(!0, n);
     }
-    function Ee(e, t) {
-      return e == null || me(e, t) !== "multi_photo" || be(e) ? !1 : ue(!0);
+    function Ee(e, t, n) {
+      return e == null || me(e, t) !== "multi_photo" || be(e) ? !1 : ue(!0, n);
     }
     function ke(e) {
       return (
@@ -681,7 +695,7 @@ __d(
       r("gkx")("19795");
     }
     function De() {
-      return ue();
+      return ue(void 0, "entrypoint");
     }
     function xe() {
       return Ie() ? "photo_collage" : "collage";

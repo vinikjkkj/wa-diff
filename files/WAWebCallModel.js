@@ -76,6 +76,7 @@ __d(
             (n.userEndedCall = !1),
             (n.callFailedReason = null),
             (n.peerBusy = !1),
+            (n.areRelaysUnreachable = !1),
             (n.networkOfflineTimer = null),
             (n.$Call$p_1 = null),
             (n.$Call$p_2 = new Map()),
@@ -190,6 +191,7 @@ __d(
                 this.$Call$p_14.clear(),
                 (this.$Call$p_15 = null),
                 (this.peerBusy = !1),
+                (this.areRelaysUnreachable = !1),
                 this.trigger(
                   (n = o("WAWebVoipEventConstants")).getChangeEvent(
                     n.VoipCallModelEvents.PEER_RECONNECTING,
@@ -217,6 +219,15 @@ __d(
           }),
           (a.markPeerBusy = function () {
             ((this.peerBusy = !0),
+              this.trigger(
+                o("WAWebVoipEventConstants").getChangeEvent(
+                  o("WAWebVoipEventConstants").VoipCallModelEvents.STATE,
+                ),
+              ));
+          }),
+          (a.setRelaysUnreachable = function (t) {
+            this.areRelaysUnreachable !== t &&
+              ((this.areRelaysUnreachable = t),
               this.trigger(
                 o("WAWebVoipEventConstants").getChangeEvent(
                   o("WAWebVoipEventConstants").VoipCallModelEvents.STATE,

@@ -835,60 +835,6 @@ __d(
           e === o("WAWebMmsMediaTypes").MEDIA_TYPES.THUMBNAIL_VIDEO;
       return t || n;
     }
-    function O(e, t) {
-      return new Promise(function (n) {
-        var o = new Image();
-        (o.setAttribute("crossorigin", "anonymous"),
-          (o.onload = function () {
-            var e = t.map(function (e) {
-              var t = e.height,
-                n = e.imageFormat,
-                a = e.imageFormatOptions,
-                i = e.minHeight,
-                l = e.minWidth,
-                s = e.width;
-              if ((l != null && o.width < l) || (i != null && o.height < i))
-                return null;
-              var u = document.createElement("canvas"),
-                c = r("nullthrows")(u.getContext("2d")),
-                d = 0,
-                m = 0,
-                p,
-                _;
-              if (o.height > o.width) {
-                var f = o.height / o.width;
-                ((p = s), (_ = f * s), (m = -(_ - t) / 2));
-              } else {
-                var g = o.width / o.height;
-                ((_ = t), (p = g * t), (d = -(p - s) / 2));
-              }
-              return (
-                (u.width = s),
-                (u.height = t),
-                c.drawImage(o, d, m, p, _),
-                {
-                  dataUrl: u
-                    .toDataURL(n, a)
-                    .replace("data:image/jpeg;base64,", ""),
-                  width: u.width,
-                  height: u.height,
-                }
-              );
-            });
-            n(e);
-          }),
-          (o.src = e));
-      });
-    }
-    function B(e) {
-      return e
-        ? e.fullPreviewData
-          ? e.fullPreviewData.url()
-          : e.preview instanceof r("WAWebMediaOpaqueData")
-            ? e.preview.url()
-            : null
-        : null;
-    }
     ((l.getImageWidthHeight = g),
       (l.getImageWidthHeightNoOpaque = h),
       (l.opaqueDataToArrayBuffer = C),
@@ -904,9 +850,7 @@ __d(
       (l.canPlayOgg = $),
       (l.attachBlobAndGatherAndSetMetadata = P),
       (l.shouldUseMediaCache = A),
-      (l.shouldUseLruMediaStore = F),
-      (l.getResizedThumbData = O),
-      (l.getHighestQualityThumbnailUrl = B));
+      (l.shouldUseLruMediaStore = F));
   },
   98,
 );

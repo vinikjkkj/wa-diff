@@ -66,6 +66,7 @@ __d(
     "WAWebWid",
     "WAWebWidFactory",
     "cr:21347",
+    "cr:34852",
     "getErrorSafe",
     "isStringNullOrEmpty",
   ],
@@ -818,6 +819,9 @@ __d(
         await (n("cr:21347") == null
           ? void 0
           : n("cr:21347").applyAeaHistoryChatTypes(Q)),
+        await (n("cr:34852") == null
+          ? void 0
+          : n("cr:34852").rememberWorkAccountsFromHistory(Q)),
         await o("WAWebLimitSharingProtoUtils").applyAcp2HistorySyncAdoptions(O),
         await q(M, ue),
         await (n("cr:21347") == null

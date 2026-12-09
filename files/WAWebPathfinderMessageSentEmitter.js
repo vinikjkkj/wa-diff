@@ -36,8 +36,12 @@ __d(
     }
     function d(e) {
       var t = String(e.mediaType),
-        n = e.sendMethod;
-      return n != null ? { media_type: t, send_method: n } : { media_type: t };
+        n = e.sendMethod,
+        r = n != null ? { media_type: t, send_method: n } : { media_type: t },
+        o = e.hasQuotedMessage;
+      return o != null
+        ? babelHelpers.extends({}, r, { has_quoted_message: String(o) })
+        : r;
     }
     var m = "share_phone_number",
       p = new Set([

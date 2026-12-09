@@ -40,6 +40,7 @@ __d(
             e.disableHistoryStack,
             e.enableCometRouter,
             e.enableScrollRestoration,
+            e.traverseHistoryStepsByKey,
           )),
           (this.toastManager =
             (a = t == null ? void 0 : t.toastManager) != null

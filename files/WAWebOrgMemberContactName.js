@@ -15,7 +15,7 @@ __d(
       )
         return null;
       var t = o("WAWebOrgMemberLidEligibility").getWAWebOrgMemberLid(e);
-      return t == null ? null : c(t.user);
+      return t == null ? null : d(t.user);
     }
     function s(e, t) {
       if (
@@ -47,7 +47,25 @@ __d(
               return e != null && e !== "";
             });
     }
-    function c(e) {
+    function c() {
+      var e = o("WAWebUserUtils").getMeLidUserOrThrow().user,
+        t = o("WAWebOrgCollection")
+          .OrgCollection.getOrderedOrgs()
+          .map(function (t) {
+            return t.members.get(e);
+          })
+          .find(function (e) {
+            return e != null && e.memberName !== "";
+          });
+      return t == null
+        ? null
+        : {
+            firstName: t.firstName !== "" ? t.firstName : t.memberName,
+            lastName:
+              t.firstName !== "" && t.lastName !== "" ? t.lastName : null,
+          };
+    }
+    function d(e) {
       var t,
         n,
         r,
@@ -106,7 +124,8 @@ __d(
     }
     ((l.getKnownOrgMember = e),
       (l.getOrgMemberBadgeLid = s),
-      (l.getViewerOrgMemberName = u));
+      (l.getViewerOrgMemberName = u),
+      (l.getViewerOrgDisplayName = c));
   },
   98,
 );

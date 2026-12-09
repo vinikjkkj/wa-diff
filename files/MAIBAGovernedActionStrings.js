@@ -42,7 +42,10 @@ __d(
     function b() {
       return s._(/*BTDS*/ "");
     }
-    function v(e) {
+    function v() {
+      return s._(/*BTDS*/ "");
+    }
+    function S(e) {
       return e === "CUSTOM_AUDIENCE"
         ? s._(/*BTDS*/ "")
         : e === "PRODUCT_CATALOG"
@@ -55,8 +58,8 @@ __d(
                 ? s._(/*BTDS*/ "")
                 : null;
     }
-    function S(e, t) {
-      var n = v(t);
+    function R(e, t) {
+      var n = S(t);
       return n == null
         ? e
         : String(
@@ -65,9 +68,6 @@ __d(
               s._param("object type", n),
             ]),
           );
-    }
-    function R() {
-      return s._(/*BTDS*/ "");
     }
     function L() {
       return s._(/*BTDS*/ "");
@@ -96,19 +96,22 @@ __d(
     function P() {
       return s._(/*BTDS*/ "");
     }
-    function N(e) {
+    function N() {
+      return s._(/*BTDS*/ "");
+    }
+    function M(e) {
       return s._(/*BTDS*/ "", [s._param("number", e, [0])]);
     }
-    function M(e, t) {
+    function w(e, t) {
       return s._(/*BTDS*/ "", [
         s._param("page", e, [0]),
         s._param("page count", t, [0]),
       ]);
     }
-    function w() {
+    function A() {
       return s._(/*BTDS*/ "");
     }
-    function A(e, t, n) {
+    function F(e, t, n) {
       return n == null
         ? s._(/*BTDS*/ "", [s._param("action", e), s._param("target", t)])
         : s._(/*BTDS*/ "", [
@@ -116,9 +119,6 @@ __d(
             s._param("target", t),
             s._param("changes", n),
           ]);
-    }
-    function F() {
-      return s._(/*BTDS*/ "");
     }
     function O() {
       return s._(/*BTDS*/ "");
@@ -129,14 +129,14 @@ __d(
     function W() {
       return s._(/*BTDS*/ "");
     }
-    function q(e, t) {
+    function q() {
+      return s._(/*BTDS*/ "");
+    }
+    function U(e, t) {
       return s._(/*BTDS*/ "", [
         s._param("step", e, [0]),
         s._param("step count", t, [0]),
       ]);
-    }
-    function U() {
-      return s._(/*BTDS*/ "");
     }
     function V() {
       return s._(/*BTDS*/ "");
@@ -159,6 +159,9 @@ __d(
     function Q() {
       return s._(/*BTDS*/ "");
     }
+    function X() {
+      return s._(/*BTDS*/ "");
+    }
     ((l.applyingStatus = e),
       (l.appliedStatus = u),
       (l.notAppliedStatus = c),
@@ -168,38 +171,39 @@ __d(
       (l.reviewUnavailable = _),
       (l.instagramLoginNeeded = f),
       (l.wrongInstagramAccount = g),
-      (l.decisionFailed = h),
-      (l.approveLabel = y),
-      (l.cancelLabel = C),
-      (l.openReviewLabel = b),
-      (l.formatTargetCaption = S),
-      (l.expiredStepTitle = R),
-      (l.appliedStepTitle = L),
-      (l.applyingStepTitle = E),
-      (l.notAppliedStepTitle = k),
-      (l.staleStepTitle = I),
-      (l.failedStepTitle = T),
-      (l.outcomeUnknownStepTitle = D),
-      (l.unknownOutcomeError = x),
-      (l.blockedStepTitle = $),
-      (l.reviewStepTitle = P),
-      (l.seeMoreRows = N),
-      (l.collectionPage = M),
-      (l.prepareNewReviewLabel = w),
-      (l.prepareNewReviewMessage = A),
-      (l.reviewSelectionLabel = F),
-      (l.chatMoreLabel = O),
-      (l.openFullPreviewLabel = B),
-      (l.waitingForPreviousStatus = W),
-      (l.sequenceStep = q),
-      (l.itemReadyStatus = U),
-      (l.itemUpdatedStatus = V),
-      (l.itemCreatedStatus = H),
-      (l.itemSentStatus = G),
-      (l.itemUnconfirmedStatus = z),
-      (l.itemUnchangedStatus = j),
-      (l.itemFailedStatus = K),
-      (l.legalDisclaimer = Q));
+      (l.securityCheckNotCompleted = h),
+      (l.decisionFailed = y),
+      (l.approveLabel = C),
+      (l.cancelLabel = b),
+      (l.openReviewLabel = v),
+      (l.formatTargetCaption = R),
+      (l.expiredStepTitle = L),
+      (l.appliedStepTitle = E),
+      (l.applyingStepTitle = k),
+      (l.notAppliedStepTitle = I),
+      (l.staleStepTitle = T),
+      (l.failedStepTitle = D),
+      (l.outcomeUnknownStepTitle = x),
+      (l.unknownOutcomeError = $),
+      (l.blockedStepTitle = P),
+      (l.reviewStepTitle = N),
+      (l.seeMoreRows = M),
+      (l.collectionPage = w),
+      (l.prepareNewReviewLabel = A),
+      (l.prepareNewReviewMessage = F),
+      (l.reviewSelectionLabel = O),
+      (l.chatMoreLabel = B),
+      (l.openFullPreviewLabel = W),
+      (l.waitingForPreviousStatus = q),
+      (l.sequenceStep = U),
+      (l.itemReadyStatus = V),
+      (l.itemUpdatedStatus = H),
+      (l.itemCreatedStatus = G),
+      (l.itemSentStatus = z),
+      (l.itemUnconfirmedStatus = j),
+      (l.itemUnchangedStatus = K),
+      (l.itemFailedStatus = Q),
+      (l.legalDisclaimer = X));
   },
   226,
 );

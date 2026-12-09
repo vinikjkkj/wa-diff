@@ -1,6 +1,6 @@
 __d(
   "WAWebSignalAddress",
-  ["WAJids", "WAWebApiContact", "WAWebSessionScope", "WAWebWidFactory", "err"],
+  ["WAWebApiContact", "WAWebSessionScope", "WAWebWidFactory", "err"],
   function (t, n, r, o, a, i, l) {
     var e = ":99",
       s = "_status",
@@ -51,29 +51,7 @@ __d(
           t
         );
       })();
-    function d(e) {
-      var t;
-      if (
-        e.isLid() ||
-        e.isHostedLid() ||
-        e.isBot() ||
-        (!e.isUser() && !e.isHosted())
-      )
-        return e;
-      var n = o("WAWebApiContact").getCurrentLid(
-        o("WAWebWidFactory").asUserWidOrThrow(e),
-      );
-      if (n == null) return e;
-      var r = (t = e.device) != null ? t : o("WAJids").DEFAULT_DEVICE_ID;
-      return r === o("WAJids").DEFAULT_DEVICE_ID
-        ? n
-        : o("WAWebWidFactory").createDeviceWidFromUserAndDevice(
-            n.user,
-            n.server,
-            r,
-          );
-    }
-    ((l.SignalAddress = c), (l.resolveLidDeviceWid = d));
+    l.SignalAddress = c;
   },
   98,
 );

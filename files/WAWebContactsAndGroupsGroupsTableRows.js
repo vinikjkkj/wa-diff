@@ -4,8 +4,11 @@ __d(
     "WAWebChatGetters",
     "WAWebContactsAndGroupsMyGroupJoins",
     "WAWebContactsAndGroupsMyGroups",
+    "WAWebContactsAndGroupsSenderName",
+    "WAWebContactsAndGroupsShownText",
     "WAWebFrontendChatGetters",
     "WAWebGroupAdminGroupSort",
+    "WAWebUserUtils",
   ],
   function (t, n, r, o, a, i, l) {
     function e(e, t) {
@@ -24,17 +27,25 @@ __d(
           : i === "nameDescending"
             ? o("WAWebGroupAdminGroupSort").sortAdminGroups(s, "name").reverse()
             : i === "members"
-              ? h(s, !1)
+              ? v(s, !1)
               : i === "membersAscending"
-                ? h(s, !0)
+                ? v(s, !0)
                 : i === "newest"
                   ? s.sort(d)
-                  : (function () {
-                      throw Error(
-                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                          i,
-                      );
-                    })();
+                  : i === "role"
+                    ? C(s, !1)
+                    : i === "roleAscending"
+                      ? C(s, !0)
+                      : i === "addedBy"
+                        ? b(s, !1)
+                        : i === "addedByDescending"
+                          ? b(s, !0)
+                          : (function () {
+                              throw Error(
+                                "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                                  i,
+                              );
+                            })();
     }
     function s(e) {
       return o("WAWebContactsAndGroupsMyGroups").getGroupRanks(
@@ -148,7 +159,70 @@ __d(
     function g(e) {
       return (e == null ? void 0 : e.participants.iAmAdmin()) === !0;
     }
-    function h(e, t) {
+    function h(e) {
+      return (e == null ? void 0 : e.participants.iAmSuperAdmin()) === !0
+        ? 0
+        : g(e)
+          ? 1
+          : 2;
+    }
+    function y(e) {
+      return e === "addedBy" || e === "addedByDescending";
+    }
+    function C(e, t) {
+      return o("WAWebGroupAdminGroupSort")
+        .sortAdminGroups(e, "name")
+        .sort(function (e, n) {
+          var r = h(e.groupMetadata) - h(n.groupMetadata);
+          return t ? -r : r;
+        });
+    }
+    function b(e, t) {
+      var n = [],
+        r = [],
+        a = [];
+      return (
+        o("WAWebGroupAdminGroupSort")
+          .sortAdminGroups(e, "name")
+          .forEach(function (e) {
+            var t = o("WAWebContactsAndGroupsMyGroupJoins").getGroupJoinInfo(
+                e,
+                o("WAWebContactsAndGroupsMyGroupJoins").getCachedMyGroupJoin(e),
+                o("WAWebUserUtils").isMeAccount,
+              ),
+              i = t.addedBy,
+              l =
+                i != null && i !== "invite"
+                  ? o(
+                      "WAWebContactsAndGroupsSenderName",
+                    ).getContactsAndGroupsSenderName(e, i)
+                  : "";
+            l !== ""
+              ? n.push({ chat: e, name: l })
+              : i === "invite"
+                ? r.push(e)
+                : a.push(e);
+          }),
+        [].concat(
+          o("WAWebContactsAndGroupsShownText")
+            .sortByShownText(
+              n,
+              function (e) {
+                var t = e.name;
+                return t;
+              },
+              t,
+            )
+            .map(function (e) {
+              var t = e.chat;
+              return t;
+            }),
+          r,
+          a,
+        )
+      );
+    }
+    function v(e, t) {
       return o("WAWebGroupAdminGroupSort")
         .sortAdminGroups(e, "name")
         .sort(function (e, n) {
@@ -173,7 +247,9 @@ __d(
       (l.addRecentRanks = u),
       (l.countGroupsByFilter = _),
       (l.isGroupAdmin = f),
-      (l.isGroupAdminFor = g));
+      (l.isGroupAdminFor = g),
+      (l.getMyRoleRank = h),
+      (l.isAddedBySort = y));
   },
   98,
 );

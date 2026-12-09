@@ -1397,7 +1397,6 @@ __d(
       ],
       ctwa_favorites_list_sends_signals: [29529, "bool", !1, !1],
       ctwa_important_label_sends_signals: [15271, "bool", !1, !0],
-      ctwa_long_term_holdout_client_side_check: [11e3, "bool", !1, !1],
       ctwa_long_term_holdout_content_enabled: [8015, "bool", !1, !0],
       ctwa_longest_call_duration: [32100, "int", 120, 120],
       ctwa_mm_biz_ai_disclosure_update_enabled: [10379, "bool", !1, !0],

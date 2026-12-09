@@ -16,6 +16,10 @@ __d(
           "members",
           "membersAscending",
           "newest",
+          "role",
+          "roleAscending",
+          "addedBy",
+          "addedByDescending",
         ],
         "members",
       );

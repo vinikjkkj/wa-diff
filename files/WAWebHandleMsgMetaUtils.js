@@ -1,6 +1,6 @@
 __d(
   "WAWebHandleMsgMetaUtils",
-  ["WAWebHandleMsgCommon", "WAWebMsgType"],
+  ["WAWebBackendJobs.flow", "WAWebHandleMsgCommon", "WAWebMsgType"],
   function (t, n, r, o, a, i, l) {
     function e(e) {
       return (
@@ -59,6 +59,18 @@ __d(
       );
     }
     function f(e) {
+      return (
+        e === o("WAWebBackendJobs.flow").EncMediaType.GroupHistory ||
+        e === o("WAWebBackendJobs.flow").EncMediaType.History
+      );
+    }
+    function g(e) {
+      return (
+        (e == null ? void 0 : e.appdata) ===
+        o("WAWebHandleMsgCommon").APPDATA.group_history
+      );
+    }
+    function h(e) {
       if (e != null && u(e)) return o("WAWebMsgType").MSG_TYPE.COMMENT;
     }
     ((l.isReactionMsgMeta = e),
@@ -69,7 +81,9 @@ __d(
       (l.isMediaMsgMeta = m),
       (l.isPollEditMsgMeta = p),
       (l.isMemberTagMsgMeta = _),
-      (l.getMsgTypeFromMsgMeta = f));
+      (l.isGroupHistoryEncMediaType = f),
+      (l.isGroupHistoryNoticeMsgMeta = g),
+      (l.getMsgTypeFromMsgMeta = h));
   },
   98,
 );

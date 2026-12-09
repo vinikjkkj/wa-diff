@@ -173,6 +173,9 @@ __d(
                                                     .EncMediaType.Future ||
                                                 e ===
                                                   o("WAWebBackendJobs.flow")
+                                                    .EncMediaType.History ||
+                                                e ===
+                                                  o("WAWebBackendJobs.flow")
                                                     .EncMediaType.Hsm ||
                                                 e ===
                                                   o("WAWebBackendJobs.flow")

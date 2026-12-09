@@ -10,6 +10,7 @@ __d(
     "WAWebVoipGatingUtils",
     "WAWebVoipLocalCallStateStore",
     "WAWebVoipRelayConnectionUtils",
+    "WAWebVoipRelayReachability",
     "WAWebVoipTsLogger",
     "WAWebVoipWaCallEnums",
     "WAWebVoipWebTransportCallSummary",
@@ -455,7 +456,7 @@ __d(
           ),
           !1
         );
-      if (Re)
+      if ((o("WAWebVoipRelayReachability").recheckRelayReachability(), Re))
         return (
           o("WALogger").LOG(
             h ||
@@ -1425,6 +1426,7 @@ __d(
               o("WAWebVoipWebTransportCallSummary").WtRelayOutcome.Opened,
               null,
             ),
+            o("WAWebVoipRelayReachability").noteRelayOpened(),
             o("WALogger").LOG(
               B ||
                 (B = babelHelpers.taggedTemplateLiteralLoose([
@@ -2021,6 +2023,7 @@ __d(
       (l.resolvePendingFastSetupForNewCall = Ne),
       (l.handleCallAccepted = Ae),
       (l.handleCallLeftRinging = Fe),
+      (l.anyCurrentWtConnectionConnecting = Ze),
       (l.registerPacketHandler = nt),
       (l.sendData = Cn),
       (l.handleRelayListUpdate = Tn),

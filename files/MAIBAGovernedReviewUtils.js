@@ -253,6 +253,7 @@ __d(
               applying_title: h(r.applying_title),
               confirmation_text: h(r.confirmation_text),
               confirmation_title: h(r.confirmation_title),
+              failed_title: h(r.failed_title),
               outcome_unknown: r.outcome_unknown === !0,
               phase: s,
               review_intro: h(r.review_intro),

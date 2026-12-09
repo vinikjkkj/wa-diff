@@ -2,6 +2,8 @@ __d(
   "WAWebStatusUnreadDotPrefetcher",
   [
     "Promise",
+    "WAPromiseTimeout",
+    "WATimeUtils",
     "WAWebAck",
     "WAWebEventsWaitForOfflineDeliveryEnd",
     "WAWebMediaDataGetters",
@@ -76,7 +78,7 @@ __d(
               m = n();
             }
             var a = r.slice(0, m).map(h).filter(Boolean);
-            a.length !== 0 && (d(), e() && (c = f(a)));
+            a.length !== 0 && (d(), e() && (c = f(a, { isReplyBounded: !0 })));
           }
         };
       return (
@@ -113,49 +115,79 @@ __d(
         (n === m && s.has(n)) || (p(), (m = n), !u.has(t) && (p = f([t])));
       }
     }
-    function f(t) {
-      var a = null,
-        i = !1,
-        l = !1,
-        c = function () {
-          ((i = !0),
-            a != null &&
-              l &&
-              o("WAWebStatusVideoPrefetch").cancelStatusVideoPrefetch(a));
+    function f(t, a) {
+      var i = a === void 0 ? {} : a,
+        l = i.isReplyBounded,
+        c = l === void 0 ? !1 : l,
+        d = null,
+        m = !1,
+        p = !1,
+        _ = function () {
+          ((m = !0),
+            d != null &&
+              p &&
+              o("WAWebStatusVideoPrefetch").cancelStatusVideoPrefetch(d));
         },
-        d = function (t) {
+        f = function (t) {
           var e = g(t);
-          a != null &&
+          d != null &&
             e instanceof r("WAWebStatusModel") &&
-            e.msgs.get(a.id) == null &&
-            c();
+            e.msgs.get(d.id) == null &&
+            _();
         };
       return (
-        o("WAWebModalManager").ModalManager.on("open_media", d),
+        o("WAWebModalManager").ModalManager.on("open_media", f),
         t
           .reduce(
             function (e, t) {
               return e.then(function () {
                 var e = t.id.toString();
-                if (!i) {
-                  a = t;
+                if (!m) {
+                  d = t;
                   var n = s.get(e);
-                  if (((l = n == null), n != null)) return n;
-                  var r = o("WAWebStatusVideoPrefetch")
-                    .prefetchStatusVideo(t)
-                    .then(function (n) {
-                      (s.delete(e), (a = null), n && !i && u.add(t));
-                    });
-                  return (s.set(e, r), r);
+                  if (((p = n == null), n != null))
+                    return c
+                      ? o("WAPromiseTimeout")
+                          .promiseTimeout(
+                            n,
+                            o("WATimeUtils").MINUTE_MILLISECONDS,
+                          )
+                          .catch(function () {
+                            s.get(e) === n && s.delete(e);
+                          })
+                      : n;
+                  var r = o("WAWebStatusVideoPrefetch").prefetchStatusVideo(t),
+                    a = (
+                      c
+                        ? o("WAPromiseTimeout").promiseTimeout(
+                            r,
+                            o("WATimeUtils").MINUTE_MILLISECONDS,
+                          )
+                        : r
+                    )
+                      .catch(function () {
+                        return (
+                          o(
+                            "WAWebStatusVideoPrefetch",
+                          ).cancelStatusVideoPrefetch(t),
+                          !1
+                        );
+                      })
+                      .then(function (n) {
+                        (s.get(e) === a && s.delete(e),
+                          (d = null),
+                          n && !m && u.add(t));
+                      });
+                  return (s.set(e, a), a);
                 }
               });
             },
             (e || (e = n("Promise"))).resolve(),
           )
           .finally(function () {
-            return o("WAWebModalManager").ModalManager.off("open_media", d);
+            return o("WAWebModalManager").ModalManager.off("open_media", f);
           }),
-        c
+        _
       );
     }
     function g(e) {

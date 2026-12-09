@@ -13,8 +13,8 @@ __d(
   function (t, n, r, o, a, i, l) {
     function e(e) {
       return (
-        c(e) &&
-        m({
+        d(e) &&
+        p({
           groupType: o("WAWebGroupMetadataGetters").getGroupType(e),
           hasCapi: e.hasCapi,
           isAdmin: e.participants.iAmAdmin(),
@@ -27,9 +27,21 @@ __d(
       );
     }
     function s(e) {
-      return u(e) === "allowed";
+      return p({
+        groupType: o("WAWebGroupMetadataGetters").getGroupType(e),
+        hasCapi: e.hasCapi,
+        isAdmin: e.participants.iAmAdmin(),
+        isRestricted: o(
+          "WAWebCommunitySubgroupInviteLinkRestriction",
+        ).isSubgroupInviteLinkRestrictedByParentCommunity(e),
+        isSupport: e.support,
+        isUnnamed: o("WAWebGroupMetadataGetters").getIsUnnamed(e),
+      });
     }
     function u(e) {
+      return c(e) === "allowed";
+    }
+    function c(e) {
       var t = r("useWAWebIAmGroupAdmin")(e),
         n = r("useWAWebEventTargetValue")(
           e,
@@ -39,7 +51,7 @@ __d(
             "change:groupInfoRoleVerificationFailed",
           ],
           function () {
-            return d(e);
+            return m(e);
           },
         ),
         a = r("useWAWebEmailInviteParentRestriction")(e),
@@ -56,7 +68,7 @@ __d(
       return n !== "ready"
         ? n
         : t
-          ? m({
+          ? p({
               groupType: l,
               hasCapi: s,
               isAdmin: t,
@@ -68,10 +80,10 @@ __d(
             : "unavailable"
           : "not_admin";
     }
-    function c(e) {
-      return d(e) === "ready";
-    }
     function d(e) {
+      return m(e) === "ready";
+    }
+    function m(e) {
       return e.awaitingFreshGroupInfoParticipants
         ? "loading"
         : e.groupInfoRoleVerificationFailed
@@ -80,7 +92,7 @@ __d(
             ? "loading"
             : "ready";
     }
-    function m(e) {
+    function p(e) {
       var t = e.groupType,
         n = e.hasCapi,
         r = e.isAdmin,
@@ -97,9 +109,10 @@ __d(
       );
     }
     ((l.canManagePendingEmailInvites = e),
-      (l.useCanManagePendingEmailInvites = s),
-      (l.usePendingEmailInvitesAccess = u),
-      (l.isGroupInfoMetadataReady = c));
+      (l.isPendingEmailInvitesGroupEligible = s),
+      (l.useCanManagePendingEmailInvites = u),
+      (l.usePendingEmailInvitesAccess = c),
+      (l.isGroupInfoMetadataReady = d));
   },
   98,
 );

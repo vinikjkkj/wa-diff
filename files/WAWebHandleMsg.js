@@ -33,6 +33,7 @@ __d(
     "WAWebSessionScope",
     "WAWebStatusSessionGatingUtils",
     "WAWebUnavailableFanoutPlaceholderType",
+    "cr:34852",
     "cr:4122",
     "getErrorSafe",
     "requireDeferred",
@@ -172,7 +173,9 @@ __d(
               entryPoint: "handle-msg",
               msgInfo: T,
               msgMeta: D,
-            }));
+            }),
+            n("cr:34852") == null ||
+              n("cr:34852").rememberWorkSender(T, D.isWorkSender));
           var R = o(
             "WAWebLearnUsernamesFromIncomingMsg",
           ).collectUsernameInfoUpdatesFromIncomingMsg(T, v);

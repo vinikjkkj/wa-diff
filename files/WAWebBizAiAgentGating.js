@@ -174,6 +174,11 @@ __d(
         ) === !0
       );
     }
+    function W() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "wa_web_smb_meta_one_dialog_preload_enabled",
+      );
+    }
     ((l.isAiAgentAutoReplyEnabled = e),
       (l.isCompanionThreadSyncFixEnabled = s),
       (l.isCompanionThreadSyncAssignmentEnabled = u),
@@ -206,7 +211,8 @@ __d(
       (l.isCheckoutSuggestionActionDisabled = A),
       (l.isAutoSuggestionsModeSyncDisabled = F),
       (l.isWebOnboardingSendToPhoneEnabled = O),
-      (l.isWebOnboardingNotificationDispatchEnabled = B));
+      (l.isWebOnboardingNotificationDispatchEnabled = B),
+      (l.isMetaOneDialogPreloadEnabled = W));
   },
   98,
 );

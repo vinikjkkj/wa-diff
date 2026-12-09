@@ -7,7 +7,10 @@ __d(
     "WACustomError",
     "WAPromiseTimeout",
     "WAResultOrError",
+    "WAWebABProps",
+    "WAWebABPropsCache",
     "WAWebCallsOnlyGating",
+    "WAWebMediaWasmComponentWorkerResource",
     "WAWebMediaWasmWorkerResource",
     "WAWebNoop",
     "WorkerBundleResource",
@@ -44,60 +47,107 @@ __d(
       P,
       N,
       M,
-      w = function () {
+      w,
+      A = function () {
         return r("FBLogger")("media_platform").tags([
           "WAWebMediaWasmWorkerClient",
         ]);
       },
-      A = o("WAWebCallsOnlyGating").isCallsOnlyModeEnabled() ? null : W();
-    function F() {
-      return (A == null && (A = W()), A);
-    }
-    var O = 3e4,
-      B = 1e4;
-    function W() {
-      var t = o("WorkerBundleResource").createDedicatedWebWorker(
-          r("WAWebMediaWasmWorkerResource"),
-        ),
-        n = new (o("WorkerMessagePort").WorkerSyncedMessagePort)(
-          t,
-          "WAWebMediaWasmWorker",
+      F = {
+        resource: r("WAWebMediaWasmWorkerResource"),
+        endpointName: "WAWebMediaWasmWorker",
+      },
+      O = {
+        resource: r("WAWebMediaWasmComponentWorkerResource"),
+        endpointName: "WAWebMediaWasmComponentWorker",
+      },
+      B = F,
+      W = o("WAWebCallsOnlyGating").isCallsOnlyModeEnabled() ? null : Y(B),
+      q = new Map(),
+      U = new Set(),
+      V = new Set();
+    o("WAWebABPropsCache")
+      .waitForABPropConfigsReady()
+      .then(function () {
+        o("WAWebABProps").getABPropConfigValue("ks_web_component_enabled") &&
+          G();
+      })
+      .catch(function (t) {
+        A().WARN(
+          e ||
+            (e = babelHelpers.taggedTemplateLiteralLoose([
+              "component worker switch failed: ",
+              "",
+            ])),
+          r("getErrorSafe")(t).message,
         );
+      });
+    function H() {
+      return (W == null && (W = Y(B)), W);
+    }
+    function G() {
+      B = O;
+      var e = W;
+      e != null && ((W = Y(B)), V.forEach(de), U.add(e), K(e));
+    }
+    function z(e) {
+      var t;
+      q.set(e, ((t = q.get(e)) != null ? t : 0) + 1);
+    }
+    function j(e) {
+      var t,
+        n = ((t = q.get(e)) != null ? t : 1) - 1;
+      if (n > 0) {
+        q.set(e, n);
+        return;
+      }
+      (q.delete(e), K(e));
+    }
+    function K(e) {
+      U.has(e) && !q.has(e) && (U.delete(e), e.close());
+    }
+    var Q = 3e4,
+      X = 1e4;
+    function Y(e) {
+      var t = e.endpointName,
+        n = e.resource,
+        r = o("WorkerBundleResource").createDedicatedWebWorker(n),
+        a = new (o("WorkerMessagePort").WorkerSyncedMessagePort)(r, t);
       return (
-        n.addMessageListener("log", function (t) {
-          var n = t.logType,
-            r = t.message;
-          switch (n) {
+        a.addMessageListener("log", function (e) {
+          var t = e.logType,
+            n = e.message;
+          switch (t) {
             case "dev":
-              w().DEBUG(
-                e ||
-                  (e = babelHelpers.taggedTemplateLiteralLoose([
+              A().DEBUG(
+                s ||
+                  (s = babelHelpers.taggedTemplateLiteralLoose([
                     "from worker: ",
                     "",
                   ])),
-                r,
+                n,
               );
               break;
             case "error":
-              w().MUSTFIX(
-                s ||
-                  (s = babelHelpers.taggedTemplateLiteralLoose([
+              A().MUSTFIX(
+                u ||
+                  (u = babelHelpers.taggedTemplateLiteralLoose([
                     "worker error: ",
                     "",
                   ])),
-                r,
+                n,
               );
               break;
             default:
           }
         }),
-        n.addMessageListener("qpl", function (e) {
-          q(e);
+        a.addMessageListener("qpl", function (e) {
+          J(e);
         }),
-        n
+        a
       );
     }
-    function q(e) {
+    function J(e) {
       var t = e.action,
         n = e.event;
       switch (t.type) {
@@ -114,9 +164,9 @@ __d(
           break;
         }
         default:
-          w().MUSTFIX(
-            u ||
-              (u = babelHelpers.taggedTemplateLiteralLoose([
+          A().MUSTFIX(
+            c ||
+              (c = babelHelpers.taggedTemplateLiteralLoose([
                 "Unknown QPL action type from worker: ",
                 "",
               ])),
@@ -124,37 +174,48 @@ __d(
           );
       }
     }
-    function U(e) {
+    async function Z(e, t) {
       e == null || e.addPoint("get_connected_worker_port_start");
-      var t = F();
+      var n = H();
+      z(n);
+      try {
+        var r = await ee(n, e);
+        return r.success
+          ? o("WAResultOrError").makeResult(await t(r.value))
+          : r;
+      } finally {
+        j(n);
+      }
+    }
+    function ee(e, t) {
       return o("WAPromiseTimeout")
-        .promiseTimeout(t.fullyConnected, O)
-        .then(function (t) {
+        .promiseTimeout(e.fullyConnected, Q)
+        .then(function (e) {
           return (
-            e == null || e.addPoint("get_connected_worker_port_end"),
-            o("WAResultOrError").makeResult(t)
+            t == null || t.addPoint("get_connected_worker_port_end"),
+            o("WAResultOrError").makeResult(e)
           );
         })
-        .catch(function (t) {
+        .catch(function (e) {
           return (
-            e == null ||
-              e.addPoint("get_connected_worker_port_fail", {
+            t == null ||
+              t.addPoint("get_connected_worker_port_fail", {
                 string: {
                   workerPortFailure:
-                    t instanceof o("WACustomError").TimeoutError
+                    e instanceof o("WACustomError").TimeoutError
                       ? "timeout"
                       : "runtime-error",
                 },
               }),
-            t instanceof o("WACustomError").TimeoutError
+            e instanceof o("WACustomError").TimeoutError
               ? o("WAResultOrError").makeError("worker-connection-timeout")
-              : (w().MUSTFIX(
-                  c ||
-                    (c = babelHelpers.taggedTemplateLiteralLoose([
+              : (A().MUSTFIX(
+                  d ||
+                    (d = babelHelpers.taggedTemplateLiteralLoose([
                       "worker-connection-runtime-error: ",
                       "",
                     ])),
-                  r("getErrorSafe")(t).message,
+                  r("getErrorSafe")(e).message,
                 ),
                 o("WAResultOrError").makeError(
                   "worker-connection-runtime-error",
@@ -162,15 +223,15 @@ __d(
           );
         });
     }
-    var V = 0;
-    function H() {
-      return ++V;
+    var te = 0;
+    function ne() {
+      return ++te;
     }
-    async function G(e) {
-      var t = H();
-      w().INFO(
-        d ||
-          (d = babelHelpers.taggedTemplateLiteralLoose([
+    async function re(e) {
+      var t = ne();
+      A().INFO(
+        m ||
+          (m = babelHelpers.taggedTemplateLiteralLoose([
             "calculateFilehashInWorker[",
             "]: sending ",
             "MB to worker",
@@ -178,56 +239,59 @@ __d(
         t,
         Math.floor(e.byteLength / (1024 * 1024)),
       );
-      var n = await U();
+      var n = await Z(null, function (n) {
+        var r = n.onMessageOnce("calculateFilehashResponse", function (e) {
+          return e.requestId === t;
+        });
+        return (
+          n.postMessage(
+            { buffer: e, requestId: t, type: "calculateFilehashRequest" },
+            [e],
+          ),
+          r
+        );
+      });
       if (!n.success)
         return {
           transferredBuffer: e,
           result: o("WAResultOrError").makeError(n.error),
         };
       var r = n.value,
-        a = r.onMessageOnce("calculateFilehashResponse", function (e) {
-          return e.requestId === t;
-        });
-      r.postMessage(
-        { buffer: e, requestId: t, type: "calculateFilehashRequest" },
-        [e],
-      );
-      var i = await a,
-        l = i.output,
-        s = i.transferredBuffer;
-      return l.success
-        ? (w().INFO(
-            m ||
-              (m = babelHelpers.taggedTemplateLiteralLoose([
+        a = r.output,
+        i = r.transferredBuffer;
+      return a.success
+        ? (A().INFO(
+            p ||
+              (p = babelHelpers.taggedTemplateLiteralLoose([
                 "calculateFilehashInWorker[",
                 "]: received result from worker",
               ])),
             t,
           ),
           {
-            transferredBuffer: s,
-            result: o("WAResultOrError").makeResult({ filehash: l.value }),
+            transferredBuffer: i,
+            result: o("WAResultOrError").makeResult({ filehash: a.value }),
           })
-        : (w().MUSTFIX(
-            p ||
-              (p = babelHelpers.taggedTemplateLiteralLoose([
+        : (A().MUSTFIX(
+            _ ||
+              (_ = babelHelpers.taggedTemplateLiteralLoose([
                 "calculateFilehashInWorker[",
                 "]: failed: ",
                 "",
               ])),
             t,
-            l.error.errorMessage,
+            a.error.errorMessage,
           ),
           {
-            transferredBuffer: s,
-            result: o("WAResultOrError").makeError(l.error.errorType),
+            transferredBuffer: i,
+            result: o("WAResultOrError").makeError(a.error.errorType),
           });
     }
-    async function z(e, t, n) {
-      var r = H();
-      w().INFO(
-        _ ||
-          (_ = babelHelpers.taggedTemplateLiteralLoose([
+    async function oe(e, t, n) {
+      var r = ne();
+      A().INFO(
+        f ||
+          (f = babelHelpers.taggedTemplateLiteralLoose([
             "hmacSha256InWorker[",
             "]: sending ",
             "MB to worker",
@@ -235,7 +299,24 @@ __d(
         r,
         Math.floor(t.byteLength / (1024 * 1024)),
       );
-      var a = await U();
+      var a = await Z(null, function (o) {
+        var a = o.onMessageOnce("calculateHmacSha256Response", function (e) {
+          return e.requestId === r;
+        });
+        return (
+          o.postMessage(
+            {
+              keyBuffer: e,
+              buffer: t,
+              length: n,
+              requestId: r,
+              type: "calculateHmacSha256Request",
+            },
+            [e, t],
+          ),
+          a
+        );
+      });
       if (!a.success)
         return {
           transferredKeyBuffer: e,
@@ -243,179 +324,169 @@ __d(
           result: o("WAResultOrError").makeError(a.error),
         };
       var i = a.value,
-        l = i.onMessageOnce("calculateHmacSha256Response", function (e) {
-          return e.requestId === r;
-        });
-      i.postMessage(
-        {
-          keyBuffer: e,
-          buffer: t,
-          length: n,
-          requestId: r,
-          type: "calculateHmacSha256Request",
-        },
-        [e, t],
-      );
-      var s = await l,
-        u = s.output,
-        c = s.transferredBuffer,
-        d = s.transferredKeyBuffer;
-      return u.success
-        ? (w().INFO(
-            f ||
-              (f = babelHelpers.taggedTemplateLiteralLoose([
+        l = i.output,
+        s = i.transferredBuffer,
+        u = i.transferredKeyBuffer;
+      return l.success
+        ? (A().INFO(
+            g ||
+              (g = babelHelpers.taggedTemplateLiteralLoose([
                 "hmacSha256InWorker[",
                 "]: received result from worker",
               ])),
             r,
           ),
           {
-            transferredKeyBuffer: d,
-            transferredBuffer: c,
-            result: o("WAResultOrError").makeResult({ hmac: u.value }),
+            transferredKeyBuffer: u,
+            transferredBuffer: s,
+            result: o("WAResultOrError").makeResult({ hmac: l.value }),
           })
-        : (w().MUSTFIX(
-            g ||
-              (g = babelHelpers.taggedTemplateLiteralLoose([
+        : (A().MUSTFIX(
+            h ||
+              (h = babelHelpers.taggedTemplateLiteralLoose([
                 "hmacSha256InWorker[",
                 "]: failed: ",
                 "",
               ])),
             r,
-            u.error.errorMessage,
+            l.error.errorMessage,
           ),
           {
-            transferredKeyBuffer: d,
-            transferredBuffer: c,
-            result: o("WAResultOrError").makeError(u.error.errorType),
+            transferredKeyBuffer: u,
+            transferredBuffer: s,
+            result: o("WAResultOrError").makeError(l.error.errorType),
           });
     }
-    async function j(e) {
+    async function ae(e) {
       var t = e.eventFlow,
         n = e.input,
         r = e.mimeType,
         a = e.supportsHevc;
-      w().INFO(
-        h ||
-          (h = babelHelpers.taggedTemplateLiteralLoose([
+      A().INFO(
+        y ||
+          (y = babelHelpers.taggedTemplateLiteralLoose([
             "transcodeToMp4InWorker processing video",
           ])),
       );
-      var i = H();
-      w().INFO(
-        y ||
-          (y = babelHelpers.taggedTemplateLiteralLoose([
+      var i = ne();
+      A().INFO(
+        C ||
+          (C = babelHelpers.taggedTemplateLiteralLoose([
             "sending input bytes to worker, requestId: ",
             "",
           ])),
         i,
       );
-      var l = await U(t);
+      var l = await Z(t, function (e) {
+        var l = e.onMessageOnce("transcodeToMp4Response", function (e) {
+            return e.requestId === i;
+          }),
+          s = o("WAByteArray").uint8ArrayToBuffer(n),
+          u = s ? [s] : void 0;
+        return (
+          e.postMessage(
+            {
+              input: s,
+              requestId: i,
+              mimeType: r,
+              supportsHevc: a,
+              type: "transcodeToMp4Request",
+              qplData: t.flowDetails,
+            },
+            u,
+          ),
+          t == null || t.addPoint("sent_request_to_media_worker_start"),
+          l
+        );
+      });
       if (!l.success) return o("WAResultOrError").makeError(l.error);
-      var s = l.value,
-        u = s.onMessageOnce("transcodeToMp4Response", function (e) {
-          return e.requestId === i;
-        }),
-        c = o("WAByteArray").uint8ArrayToBuffer(n),
-        d = c ? [c] : void 0;
-      (s.postMessage(
-        {
-          input: c,
-          requestId: i,
-          mimeType: r,
-          supportsHevc: a,
-          type: "transcodeToMp4Request",
-          qplData: t.flowDetails,
-        },
-        d,
-      ),
-        t == null || t.addPoint("sent_request_to_media_worker_start"));
-      var m = await u,
-        p = m.output;
+      var s = l.value.output;
       return (
-        w().INFO(
-          C ||
-            (C = babelHelpers.taggedTemplateLiteralLoose([
+        A().INFO(
+          b ||
+            (b = babelHelpers.taggedTemplateLiteralLoose([
               "received output from worker, requestId: ",
               ", success: ",
               "",
             ])),
           i,
-          p.success,
+          s.success,
         ),
-        p.success
-          ? (t == null || t.addPoint("sent_request_to_media_worker_end"), p)
+        s.success
+          ? (t == null || t.addPoint("sent_request_to_media_worker_end"), s)
           : (t == null || t.addPoint("sent_request_to_media_worker_end"),
             t == null ||
               t.addAnnotations({
-                string: { errorMessage: p.error.errorMessage },
+                string: { errorMessage: s.error.errorMessage },
               }),
-            o("WAResultOrError").makeError(p.error.errorType))
+            o("WAResultOrError").makeError(s.error.errorType))
       );
     }
-    async function K(e) {
+    async function ie(e) {
       var t = e.eventFlow,
         n = e.input;
-      w().INFO(
-        b ||
-          (b = babelHelpers.taggedTemplateLiteralLoose([
+      A().INFO(
+        v ||
+          (v = babelHelpers.taggedTemplateLiteralLoose([
             "mp4RepairMuxInWorker processing video",
           ])),
       );
-      var r = H();
-      w().INFO(
-        v ||
-          (v = babelHelpers.taggedTemplateLiteralLoose([
+      var r = ne();
+      A().INFO(
+        S ||
+          (S = babelHelpers.taggedTemplateLiteralLoose([
             "sending input bytes to worker, requestId: ",
             "",
           ])),
         r,
       );
-      var a = await U(t);
+      var a = await Z(t, function (e) {
+        var a = e.onMessageOnce("mediaOperationResponse", function (e) {
+            return e.requestId === r;
+          }),
+          i = o("WAByteArray").uint8ArrayToBuffer(n),
+          l = i ? [i] : void 0;
+        return (
+          e.postMessage(
+            {
+              operation: "mp4RepairMux",
+              input: i,
+              requestId: r,
+              type: "mediaOperationRequest",
+            },
+            l,
+          ),
+          t == null || t.addPoint("sent_request_to_media_worker_start"),
+          a
+        );
+      });
       if (!a.success) return o("WAResultOrError").makeError(a.error);
-      var i = a.value,
-        l = i.onMessageOnce("mediaOperationResponse", function (e) {
-          return e.requestId === r;
-        }),
-        s = o("WAByteArray").uint8ArrayToBuffer(n),
-        u = s ? [s] : void 0;
-      (i.postMessage(
-        {
-          operation: "mp4RepairMux",
-          input: s,
-          requestId: r,
-          type: "mediaOperationRequest",
-        },
-        u,
-      ),
-        t == null || t.addPoint("sent_request_to_media_worker_start"));
-      var c = await l,
-        d = c.output;
-      return d.success
-        ? (w().INFO(
-            S ||
-              (S = babelHelpers.taggedTemplateLiteralLoose([
+      var i = a.value.output;
+      return i.success
+        ? (A().INFO(
+            R ||
+              (R = babelHelpers.taggedTemplateLiteralLoose([
                 "received output from worker, requestId: ",
                 "",
               ])),
             r,
           ),
           t == null || t.addPoint("sent_request_to_media_worker_end"),
-          o("WAResultOrError").makeResult(d.value))
-        : (w().MUSTFIX(
-            R ||
-              (R = babelHelpers.taggedTemplateLiteralLoose([
+          o("WAResultOrError").makeResult(i.value))
+        : (A().MUSTFIX(
+            L ||
+              (L = babelHelpers.taggedTemplateLiteralLoose([
                 "requestId: ",
                 ", error: ",
                 "",
               ])),
             r,
-            d.error.errorMessage,
+            i.error.errorMessage,
           ),
           t == null || t.addPoint("sent_request_to_media_worker_fail"),
-          o("WAResultOrError").makeError(d.error.errorType));
+          o("WAResultOrError").makeError(i.error.errorType));
     }
-    async function Q(e) {
+    async function le(e) {
       var t = e.allowAv1VideoCodec,
         n = e.claimedTypeValidationEnabled,
         r = e.eventFlow,
@@ -429,86 +500,162 @@ __d(
         m = e.strictOggOpusValidationEnabled,
         p = e.withStreamCheck,
         _ = e.zipArchiveCheckEnabled,
-        f = H();
-      w().INFO(
-        L ||
-          (L = babelHelpers.taggedTemplateLiteralLoose([
+        f = ne();
+      A().INFO(
+        E ||
+          (E = babelHelpers.taggedTemplateLiteralLoose([
             "start kaleidoscope classify in worker, requestId: ",
             "",
           ])),
         f,
       );
-      var g = await U(r);
+      var g = await Z(r, function (e) {
+        var o = e.onMessageOnce("kaleidoscopeClassifyResponse", function (e) {
+          return e.requestId === f;
+        });
+        return (
+          e.postMessage(
+            {
+              mediaType: i,
+              rawMimeType: l,
+              strictJpegScanValidationEnabled: c,
+              strictOggOpusValidationEnabled: m,
+              strictMp4ValidationEnabled: d,
+              zipArchiveCheckEnabled: _,
+              allowAv1VideoCodec: t,
+              claimedTypeValidationEnabled: n,
+              strictAacAdtsValidationEnabled: s,
+              strictHeifValidationEnabled: u,
+              withStreamCheck: p,
+              input: a,
+              requestId: f,
+              type: "kaleidoscopeClassifyRequest",
+            },
+            [a],
+          ),
+          r.addPoint("sent_request_to_media_worker_start"),
+          o
+        );
+      });
       if (!g.success)
         return {
           transferredBuffer: a,
           result: o("WAResultOrError").makeError({ errorName: g.error }),
         };
       var h = g.value,
-        y = h.onMessageOnce("kaleidoscopeClassifyResponse", function (e) {
-          return e.requestId === f;
-        });
-      (h.postMessage(
-        {
-          mediaType: i,
-          rawMimeType: l,
-          strictJpegScanValidationEnabled: c,
-          strictOggOpusValidationEnabled: m,
-          strictMp4ValidationEnabled: d,
-          zipArchiveCheckEnabled: _,
-          allowAv1VideoCodec: t,
-          claimedTypeValidationEnabled: n,
-          strictAacAdtsValidationEnabled: s,
-          strictHeifValidationEnabled: u,
-          withStreamCheck: p,
-          input: a,
-          requestId: f,
-          type: "kaleidoscopeClassifyRequest",
-        },
-        [a],
-      ),
-        r.addPoint("sent_request_to_media_worker_start"));
-      var C = await y,
-        b = C.output,
-        v = C.transferredBuffer;
-      return b.success
-        ? (w().INFO(
-            E ||
-              (E = babelHelpers.taggedTemplateLiteralLoose([
+        y = h.output,
+        C = h.transferredBuffer;
+      return y.success
+        ? (A().INFO(
+            k ||
+              (k = babelHelpers.taggedTemplateLiteralLoose([
                 "received output from worker, requestId: ",
                 "",
               ])),
             f,
           ),
           r == null || r.addPoint("sent_request_to_media_worker_end"),
-          { transferredBuffer: v, result: b })
+          { transferredBuffer: C, result: y })
         : (r.addPoint("sent_request_to_media_worker_fail"),
           {
-            transferredBuffer: v,
-            result: o("WAResultOrError").makeError({ errorName: b.error }),
+            transferredBuffer: C,
+            result: o("WAResultOrError").makeError({ errorName: y.error }),
           });
     }
-    async function X(e) {
+    async function se(e) {
       var t = e.allowlists,
         n = e.eventFlow,
         a = e.hints,
         i = e.input,
         l = e.logProvenanceDetails,
-        s = H();
-      w().INFO(
-        k ||
-          (k = babelHelpers.taggedTemplateLiteralLoose([
+        s = ne();
+      A().INFO(
+        I ||
+          (I = babelHelpers.taggedTemplateLiteralLoose([
             "start kaleidoscope provenance detection in worker, requestId: ",
             "",
           ])),
         s,
       );
-      var u = await U(n);
-      if (!u.success)
-        return (
-          w().WARN(
-            I ||
-              (I = babelHelpers.taggedTemplateLiteralLoose([
+      var u = await Z(n, async function (e) {
+        var u = r("WAWebNoop"),
+          c = new Promise(function (t) {
+            var n = e.addMessageListener(
+              "kaleidoscopeProvenanceResponse",
+              function (e) {
+                e.requestId === s &&
+                  (u(),
+                  l &&
+                    A().INFO(
+                      T ||
+                        (T = babelHelpers.taggedTemplateLiteralLoose([
+                          "received provenance from worker, requestId: ",
+                          ", hasSignal: ",
+                          "",
+                        ])),
+                      s,
+                      e.provenance != null,
+                    ),
+                  t({
+                    transferredBuffer: e.transferredBuffer,
+                    provenance: e.provenance,
+                    engineErrorCode: e.engineErrorCode,
+                    systemProvenance: e.systemProvenance,
+                  }));
+              },
+            );
+            u = function () {
+              e.removeMessageListener("kaleidoscopeProvenanceResponse", n);
+            };
+          });
+        try {
+          (n == null || n.addPoint("worker_roundtrip_start"),
+            e.postMessage(
+              {
+                input: i,
+                hints: a,
+                allowlists: t,
+                qplData: n == null ? void 0 : n.flowDetails,
+                logProvenanceDetails: l,
+                requestId: s,
+                type: "kaleidoscopeProvenanceRequest",
+              },
+              [i],
+            ));
+          var d = await o("WAPromiseTimeout").promiseTimeout(c, X);
+          return (n == null || n.addPoint("worker_roundtrip_end"), d);
+        } catch (e) {
+          u();
+          var m =
+            e instanceof o("WACustomError").TimeoutError
+              ? "timeout"
+              : "post_failed";
+          return (
+            A().WARN(
+              D ||
+                (D = babelHelpers.taggedTemplateLiteralLoose([
+                  "provenance detection failed, requestId: ",
+                  ", reason: ",
+                  ", error: ",
+                  "",
+                ])),
+              s,
+              m,
+              r("getErrorSafe")(e).message,
+            ),
+            n == null ||
+              n.addPoint("worker_roundtrip_fail", {
+                string: { failure_reason: m },
+              }),
+            { transferredBuffer: i, provenance: null }
+          );
+        }
+      });
+      return u.success
+        ? u.value
+        : (A().WARN(
+            x ||
+              (x = babelHelpers.taggedTemplateLiteralLoose([
                 "provenance detection failed, requestId: ",
                 ", reason: no-worker-port, error: ",
                 "",
@@ -520,106 +667,83 @@ __d(
             n.addPoint("worker_roundtrip_fail", {
               string: { failure_reason: "no_worker_port" },
             }),
-          { transferredBuffer: i, provenance: null }
-        );
-      var c = u.value,
-        d = r("WAWebNoop"),
-        m = new Promise(function (e) {
-          var t = c.addMessageListener(
-            "kaleidoscopeProvenanceResponse",
-            function (t) {
-              t.requestId === s &&
-                (d(),
-                l &&
-                  w().INFO(
-                    T ||
-                      (T = babelHelpers.taggedTemplateLiteralLoose([
-                        "received provenance from worker, requestId: ",
-                        ", hasSignal: ",
-                        "",
-                      ])),
-                    s,
-                    t.provenance != null,
-                  ),
-                e({
-                  transferredBuffer: t.transferredBuffer,
-                  provenance: t.provenance,
-                  engineErrorCode: t.engineErrorCode,
-                  systemProvenance: t.systemProvenance,
-                }));
-            },
-          );
-          d = function () {
-            c.removeMessageListener("kaleidoscopeProvenanceResponse", t);
-          };
-        });
-      try {
-        (n == null || n.addPoint("worker_roundtrip_start"),
-          c.postMessage(
-            {
-              input: i,
-              hints: a,
-              allowlists: t,
-              qplData: n == null ? void 0 : n.flowDetails,
-              logProvenanceDetails: l,
-              requestId: s,
-              type: "kaleidoscopeProvenanceRequest",
-            },
-            [i],
-          ));
-        var p = await o("WAPromiseTimeout").promiseTimeout(m, B);
-        return (n == null || n.addPoint("worker_roundtrip_end"), p);
-      } catch (e) {
-        d();
-        var _ =
-          e instanceof o("WACustomError").TimeoutError
-            ? "timeout"
-            : "post_failed";
-        return (
-          w().WARN(
-            D ||
-              (D = babelHelpers.taggedTemplateLiteralLoose([
-                "provenance detection failed, requestId: ",
-                ", reason: ",
-                ", error: ",
-                "",
-              ])),
-            s,
-            _,
-            r("getErrorSafe")(e).message,
-          ),
-          n == null ||
-            n.addPoint("worker_roundtrip_fail", {
-              string: { failure_reason: _ },
-            }),
-          { transferredBuffer: i, provenance: null }
-        );
-      }
+          { transferredBuffer: i, provenance: null });
     }
-    async function Y(e) {
+    async function ue(e) {
       var t = e.fields,
         n = e.hints,
         a = e.input,
         i = e.logProvenanceDetails,
         l = e.timeoutMs,
-        s = l === void 0 ? B : l,
-        u = H();
+        s = l === void 0 ? X : l,
+        u = ne();
       i &&
-        w().INFO(
-          x ||
-            (x = babelHelpers.taggedTemplateLiteralLoose([
+        A().INFO(
+          $ ||
+            ($ = babelHelpers.taggedTemplateLiteralLoose([
               "start kaleidoscope provenance write in worker, requestId: ",
               "",
             ])),
           u,
         );
-      var c = await U();
-      if (!c.success)
-        return (
-          i &&
-            w().WARN(
-              $ ||
-                ($ = babelHelpers.taggedTemplateLiteralLoose([
+      var c = await Z(null, async function (e) {
+        var l = r("WAWebNoop"),
+          c = new Promise(function (t) {
+            var n = e.addMessageListener(
+              "kaleidoscopeProvenanceWriteResponse",
+              function (e) {
+                e.requestId === u && (l(), t(e.output));
+              },
+            );
+            l = function () {
+              e.removeMessageListener("kaleidoscopeProvenanceWriteResponse", n);
+            };
+          });
+        try {
+          return (
+            e.postMessage(
+              {
+                fields: t,
+                hints: n,
+                input: a,
+                logProvenanceDetails: i,
+                requestId: u,
+                type: "kaleidoscopeProvenanceWriteRequest",
+              },
+              [a],
+            ),
+            await o("WAPromiseTimeout").promiseTimeout(c, s)
+          );
+        } catch (e) {
+          l();
+          var d =
+            e instanceof o("WACustomError").TimeoutError
+              ? "timeout"
+              : "post_failed";
+          return (
+            i &&
+              A().WARN(
+                P ||
+                  (P = babelHelpers.taggedTemplateLiteralLoose([
+                    "provenance write failed, requestId: ",
+                    ", reason: ",
+                    ", error: ",
+                    "",
+                  ])),
+                u,
+                d,
+                r("getErrorSafe")(e).message,
+              ),
+            o("WAResultOrError").makeError("worker-error")
+          );
+        }
+      });
+      return c.success
+        ? c.value
+        : (i &&
+            A().WARN(
+              N ||
+                (N = babelHelpers.taggedTemplateLiteralLoose([
                   "provenance write failed, requestId: ",
                   ", reason: no-worker-port, error: ",
                   "",
@@ -627,94 +751,45 @@ __d(
               u,
               c.error,
             ),
-          o("WAResultOrError").makeError("worker-error")
-        );
-      var d = c.value,
-        m = r("WAWebNoop"),
-        p = new Promise(function (e) {
-          var t = d.addMessageListener(
-            "kaleidoscopeProvenanceWriteResponse",
-            function (t) {
-              t.requestId === u && (m(), e(t.output));
-            },
-          );
-          m = function () {
-            d.removeMessageListener("kaleidoscopeProvenanceWriteResponse", t);
-          };
-        });
-      try {
-        return (
-          d.postMessage(
-            {
-              fields: t,
-              hints: n,
-              input: a,
-              logProvenanceDetails: i,
-              requestId: u,
-              type: "kaleidoscopeProvenanceWriteRequest",
-            },
-            [a],
-          ),
-          await o("WAPromiseTimeout").promiseTimeout(p, s)
-        );
-      } catch (e) {
-        m();
-        var _ =
-          e instanceof o("WACustomError").TimeoutError
-            ? "timeout"
-            : "post_failed";
-        return (
-          i &&
-            w().WARN(
-              P ||
-                (P = babelHelpers.taggedTemplateLiteralLoose([
-                  "provenance write failed, requestId: ",
-                  ", reason: ",
-                  ", error: ",
-                  "",
-                ])),
-              u,
-              _,
-              r("getErrorSafe")(e).message,
-            ),
-          o("WAResultOrError").makeError("worker-error")
-        );
-      }
+          o("WAResultOrError").makeError("worker-error"));
     }
-    function J(e) {
-      (w().INFO(
-        N ||
-          (N = babelHelpers.taggedTemplateLiteralLoose([
+    function ce(e) {
+      (A().INFO(
+        M ||
+          (M = babelHelpers.taggedTemplateLiteralLoose([
             "start prewarming media wasm worker, operation: ",
             "",
           ])),
         e,
       ),
-        o("WAPromiseTimeout")
-          .promiseTimeout(F().fullyConnected, O)
-          .then(function (t) {
-            t.postMessage({ type: "prewarm", operation: e });
-          })
-          .catch(function (e) {
-            w().WARN(
-              M ||
-                (M = babelHelpers.taggedTemplateLiteralLoose([
-                  "prewarm failed: ",
-                  "",
-                ])),
-              r("getErrorSafe")(e).message,
-            );
-          }));
+        V.add(e),
+        de(e));
     }
-    ((l.getWorkerPortWithTimeout = U),
-      (l.calculateFilehashInWorker = G),
-      (l.hmacSha256InWorker = z),
-      (l.transcodeToMp4InWorker = j),
-      (l.mp4RepairMuxInWorker = K),
-      (l.kaleidoscopeClassifyInWorker = Q),
-      (l.detectAiProvenanceInWorker = X),
-      (l.writeMediaMetadataInWorker = Y),
-      (l.prewarmMediaWasmWorker = J));
+    function de(e) {
+      o("WAPromiseTimeout")
+        .promiseTimeout(H().fullyConnected, Q)
+        .then(function (t) {
+          t.postMessage({ type: "prewarm", operation: e });
+        })
+        .catch(function (e) {
+          A().WARN(
+            w ||
+              (w = babelHelpers.taggedTemplateLiteralLoose([
+                "prewarm failed: ",
+                "",
+              ])),
+            r("getErrorSafe")(e).message,
+          );
+        });
+    }
+    ((l.calculateFilehashInWorker = re),
+      (l.hmacSha256InWorker = oe),
+      (l.transcodeToMp4InWorker = ae),
+      (l.mp4RepairMuxInWorker = ie),
+      (l.kaleidoscopeClassifyInWorker = le),
+      (l.detectAiProvenanceInWorker = se),
+      (l.writeMediaMetadataInWorker = ue),
+      (l.prewarmMediaWasmWorker = ce));
   },
   98,
 );

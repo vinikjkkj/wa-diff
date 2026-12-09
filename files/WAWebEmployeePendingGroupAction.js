@@ -304,6 +304,8 @@ __d(
       (I(),
         o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
           m.jsx(o("WAWebNewGroupFlowLoadable").NewGroupFlowLoadable, {
+            initialEphemeralDuration: o("WAWebEmployeePendingGroupDirectCreate")
+              .MEETING_GROUP_EPHEMERAL_DURATION,
             initialParticipants: r,
             initialSubject: e,
             isSubFlow: !1,

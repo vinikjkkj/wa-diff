@@ -135,6 +135,10 @@ __d(
         INVALID_POLL_EDIT_STANZA: "poll_edit_message_stanza_invalid",
         INVALID_MEMBER_TAG_STANZA: "member_tag_message_stanza_invalid",
         INVALID_APPDATA_STANZA: "appdata_message_stanza_invalid",
+        INVALID_GROUP_HISTORY_NOTICE_STANZA:
+          "group_history_notice_message_stanza_invalid",
+        INVALID_GROUP_HISTORY_BUNDLE_STANZA:
+          "group_history_bundle_message_stanza_invalid",
         INVALID_INSTANT_IMAGE_STANZA: "instant_image_message_stanza_invalid",
         INVALID_INSTANT_VIDEO_STANZA: "instant_video_message_stanza_invalid",
         INVALID_SCHEDULED_MESSAGE_STANZA: "scheduled_message_stanza_invalid",

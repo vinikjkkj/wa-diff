@@ -25,20 +25,29 @@ __d(
       u = e || (e = o("react")),
       c = e,
       d = c.useMemo,
-      m = c.useState;
-    function p(e) {
+      m = c.useState,
+      p = {
+        paddingAll16: {
+          paddingTop: "x1p57kb1",
+          paddingInlineEnd: "xvtqlqk",
+          paddingBottom: "xvpt6g3",
+          paddingInlineStart: "xdx6fka",
+          $$css: !0,
+        },
+      };
+    function _(e) {
       return (
         Number.isInteger(e) &&
         +e > 0 &&
         +e <= o("WAWebBizCartConstants").CART_ITEM_MAX_QUANTITY
       );
     }
-    function _(e) {
+    function f(e) {
       if (e == null) return "";
       var t = String(s._(/*BTDS*/ ""));
       return e.trim() === "" ? t : "";
     }
-    function f(e, t) {
+    function g(e, t) {
       if (t == null) return "";
       var n = String(s._(/*BTDS*/ ""));
       return t.trim() === "" ||
@@ -51,13 +60,13 @@ __d(
         ? n
         : "";
     }
-    function g(e) {
+    function h(e) {
       if (e == null) return "";
       var t = String(s._(/*BTDS*/ "")),
         n = Number(e);
-      return p(n) ? "" : t;
+      return _(n) ? "" : t;
     }
-    function h(e) {
+    function y(e) {
       var t = e.item,
         n = e.name,
         r = e.price,
@@ -69,89 +78,89 @@ __d(
         a
       );
     }
-    function y(e) {
+    function C(e) {
       var t,
         n,
         a = e.currency,
         i = e.customItem,
         l = e.eligibleCurrencies,
         c = e.onBack,
-        y = e.onSaveCustomItem,
-        C = m(i == null ? void 0 : i.name),
-        b = C[0],
-        v = C[1],
-        S = m(
+        C = e.onSaveCustomItem,
+        b = m(i == null ? void 0 : i.name),
+        v = b[0],
+        S = b[1],
+        R = m(
           Number.isInteger(i == null ? void 0 : i.price)
             ? String(Number(i == null ? void 0 : i.price) / 1e3)
             : null,
         ),
-        R = S[0],
-        L = S[1],
-        E = m(i == null ? void 0 : i.price),
-        k = E[0],
-        I = E[1],
-        T = m(i != null && i.isQuantitySet ? i.quantity : null),
-        D = T[0],
-        x = T[1],
-        $ = m(i != null && i.isQuantitySet ? String(i.quantity) : null),
-        P = $[0],
-        N = $[1],
-        M = m((t = i == null ? void 0 : i.currency) != null ? t : a),
-        w = M[0],
-        A = M[1],
-        F = function (t) {
-          v(t.text);
-        },
+        L = R[0],
+        E = R[1],
+        k = m(i == null ? void 0 : i.price),
+        I = k[0],
+        T = k[1],
+        D = m(i != null && i.isQuantitySet ? i.quantity : null),
+        x = D[0],
+        $ = D[1],
+        P = m(i != null && i.isQuantitySet ? String(i.quantity) : null),
+        N = P[0],
+        M = P[1],
+        w = m((t = i == null ? void 0 : i.currency) != null ? t : a),
+        A = w[0],
+        F = w[1],
         O = function (t) {
-          var e = t.text,
-            n = o("WAWebCurrencyUtils").valueFromString(a, e);
-          (I(n), L(e));
+          S(t.text);
         },
         B = function (t) {
           var e = t.text,
+            n = o("WAWebCurrencyUtils").valueFromString(a, e);
+          (T(n), E(e));
+        },
+        W = function (t) {
+          var e = t.text,
             n = e === "" ? null : Number(e);
-          (p(n) || (n = null), x(n), N(e === "" ? null : e));
+          (_(n) || (n = null), $(n), M(e === "" ? null : e));
         },
-        W = function () {
+        q = function () {
           var e = {
-            currency: w,
-            isQuantitySet: Number.isInteger(D),
-            name: b,
-            priceAmount1000: +k,
-            quantity: D,
+            currency: A,
+            isQuantitySet: Number.isInteger(x),
+            name: v,
+            priceAmount1000: +I,
+            quantity: x,
           };
-          y(e);
+          C(e);
         },
-        q = d(
-          function () {
-            return _(b);
-          },
-          [b],
-        ),
         U = d(
           function () {
-            return f(a, R);
+            return f(v);
           },
-          [a, R],
+          [v],
         ),
         V = d(
           function () {
-            return g(P);
+            return g(a, L);
           },
-          [P],
+          [a, L],
         ),
-        H = h({ item: i, name: b, price: k, quantity: P }),
-        G = function () {
-          return b == null || R == null || (i && !H)
+        H = d(
+          function () {
+            return h(N);
+          },
+          [N],
+        ),
+        G = y({ item: i, name: v, price: I, quantity: N }),
+        z = function () {
+          return v == null || L == null || (i && !G)
             ? !0
-            : [q, U, V].some(function (e) {
+            : [U, V, H].some(function (e) {
                 return e;
               });
         },
-        z = function (t) {
-          A(t);
+        j = function (t) {
+          F(t);
         },
-        j = o("WAWebOrderGatingUtils").isOrderContentOptimizationEnabled()
+        K = o("WAWebOrderGatingUtils").isOrderContentOptimizationEnabled()
           ? s._(/*BTDS*/ "")
           : s._(/*BTDS*/ "");
       return u.jsxs(r("WAWebDrawer.react"), {
@@ -160,7 +169,7 @@ __d(
           u.jsx(o("WAWebDrawerHeader.react").DrawerHeader, {
             title: i ? s._(/*BTDS*/ "") : s._(/*BTDS*/ ""),
             type: o("WAWebDrawerHeader.react").DRAWER_HEADER_TYPE.SMALL,
-            onBack: H
+            onBack: G
               ? function () {
                   o("WDSDialogBridge").openWDSDialog(
                     u.jsx(r("WAWebOrderConfirmDiscardModal"), { onOK: c }),
@@ -171,20 +180,20 @@ __d(
           }),
           u.jsx(r("WAWebDrawerBody.react"), {
             children: u.jsxs(r("WAWebDrawerSection.react"), {
-              className: "x1p57kb1 xvtqlqk xvpt6g3 xdx6fka",
+              xstyle: p.paddingAll16,
               children: [
                 u.jsx(o("WAWebRichTextField.react").RichTextField, {
                   testid: "custom-item-edit-name-input",
-                  value: b,
+                  value: v,
                   placeholder: s._(/*BTDS*/ ""),
-                  onChange: F,
+                  onChange: O,
                   theme: "small",
                   customStyleThemes: [
                     o("WAWebRichTextField.react").TextInputCustomStyleThemes
                       .Desaturated,
                   ],
                   maxLength: 150,
-                  error: q,
+                  error: U,
                 }),
                 u.jsxs(o("WAWebFlex.react").FlexRow, {
                   align: "center",
@@ -195,24 +204,24 @@ __d(
                         o("WAWebRichTextField.react").RichTextField,
                         {
                           testid: "custom-item-edit-price-input",
-                          value: R,
+                          value: L,
                           placeholder: s._(/*BTDS*/ "", [
                             s._param(
                               "symbol",
                               o("WAWebCurrencyUtils").formatAmount1000ToParts(
-                                w,
+                                A,
                                 0,
                               ).symbol,
                             ),
                           ]),
-                          onChange: O,
+                          onChange: B,
                           theme: "small",
                           maxLength: 30,
                           customStyleThemes: [
                             o("WAWebRichTextField.react")
                               .TextInputCustomStyleThemes.Desaturated,
                           ],
-                          error: U,
+                          error: V,
                         },
                       ),
                     }),
@@ -222,9 +231,9 @@ __d(
                         children: u.jsx(o("WAWebSelect.react").Select, {
                           ariaRoleDescription:
                             "Currency selection in custom order item screen",
-                          initialSelection: w,
+                          initialSelection: A,
                           width: 150,
-                          onChange: z,
+                          onChange: j,
                           children: (l != null ? l : []).map(function (e) {
                             return u.jsx(
                               o("WAWebSelectMenuItem.react").SelectMenuItem,
@@ -244,21 +253,21 @@ __d(
                 }),
                 u.jsx(o("WAWebRichTextField.react").RichTextField, {
                   testid: "custom-item-edit-quantity-input",
-                  value: P,
+                  value: N,
                   placeholder: s._(/*BTDS*/ ""),
-                  onChange: B,
+                  onChange: W,
                   theme: "small",
                   maxLength: 30,
                   customStyleThemes: [
                     o("WAWebRichTextField.react").TextInputCustomStyleThemes
                       .Desaturated,
                   ],
-                  error: V,
+                  error: H,
                 }),
                 u.jsx(o("WAWebOrderTotalPrice").OrderApplyChangesButton, {
-                  title: i ? s._(/*BTDS*/ "") : j,
-                  disabled: G(),
-                  onClick: W,
+                  title: i ? s._(/*BTDS*/ "") : K,
+                  disabled: z(),
+                  onClick: q,
                   testid: "save-custom-item-button",
                 }),
               ],
@@ -267,7 +276,7 @@ __d(
         ],
       });
     }
-    ((y.displayName = y.name + " [from " + i.id + "]"), (l.default = y));
+    ((C.displayName = C.name + " [from " + i.id + "]"), (l.default = C));
   },
   226,
 );

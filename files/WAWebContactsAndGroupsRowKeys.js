@@ -13,28 +13,60 @@ __d(
         (e.preventDefault(), e.stopPropagation(), e.repeat || n(!1));
     }
     function s(e, t) {
-      t != null && c(e) && t(e.shiftKey);
+      var n = e.key === " " || e.key === "Enter";
+      e.target === e.currentTarget &&
+        n &&
+        (e.preventDefault(), e.repeat || t == null || t.click());
     }
-    function u(e, t) {
-      t != null &&
-        e.shiftKey &&
-        c(e) &&
-        (e.preventDefault(), e.currentTarget.focus({ preventScroll: !0 }));
+    function u(e, t, n) {
+      _(e) && (n != null ? n(e.shiftKey) : t == null || t.click());
     }
-    function c(t) {
+    function c(e, t) {
+      var n = t != null && e.shiftKey;
+      if ((n || e.detail > 1) && _(e)) {
+        if ((e.preventDefault(), n)) {
+          var r;
+          (r = e.currentTarget.ownerDocument.getSelection()) == null ||
+            r.removeAllRanges();
+        }
+        e.currentTarget.focus({ preventScroll: !0 });
+      }
+    }
+    function d(e, t) {
+      var n = e.detail === 0 || (e.detail === 1 && !m(e.currentTarget));
+      !n && p(e, t) && e.stopPropagation();
+    }
+    function m(e) {
+      var t = e.ownerDocument.getSelection();
+      return (
+        t != null &&
+        !t.isCollapsed &&
+        (e.contains(t.anchorNode) || e.contains(t.focusNode))
+      );
+    }
+    function p(e, t) {
+      var n = e.target;
+      return (
+        (n instanceof Node && (t == null ? void 0 : t.contains(n)) === !0) ||
+        _(e)
+      );
+    }
+    function _(t) {
       var n = t.currentTarget,
         r = t.target;
       if (!(r instanceof Element) || !n.contains(r)) return !1;
       var o = r.closest(e);
       return o == null || !n.contains(o);
     }
-    function d(e, t) {
+    function f(e, t) {
       return e != null ? null : t;
     }
     ((i.toggleRowOnPressKey = l),
-      (i.toggleRowOnClick = s),
-      (i.keepRowTextUnselectedOnShiftPress = u),
-      (i.getRowOpenPress = d));
+      (i.pressRowOnPressKey = s),
+      (i.pressRowOnClick = u),
+      (i.keepRowTextUnselected = c),
+      (i.keepRowPressesToPlainClicks = d),
+      (i.getRowOpenPress = f));
   },
   66,
 );

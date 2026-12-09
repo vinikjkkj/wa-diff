@@ -6,10 +6,9 @@ __d(
     "WAWebAiThreadTypeUtils",
     "WAWebBotJourneyLogger",
     "WAWebBotLoggingUtils",
-    "WAWebBotProduct",
-    "WAWebBotProfileCollection",
     "WAWebBotUtils",
     "WAWebChatCollection",
+    "WAWebFrontendWamBotProfile",
     "WAWebLidMigrationUtils",
     "WAWebMsgCollection",
     "WAWebMsgGetters",
@@ -60,19 +59,14 @@ __d(
       return n && f(e) && e.isForwarded !== !0;
     }
     function p(e, t) {
-      var n;
       return o("WAWebBotUtils").isTeeBotWid(t)
         ? o("WAWebWamEnumBotType").BOT_TYPE.TEE_BOT
         : o("WAWebWamMsgUtils").getWamBotType({
             chatId: t,
             bizBotType: e.bizBotType,
-            botProduct: o("WAWebBotProduct").botProductFromServerValue(
-              (n = o("WAWebBotProfileCollection").BotProfileCollection.get(
-                t,
-              )) == null
-                ? void 0
-                : n.product,
-            ),
+            botProfile: o(
+              "WAWebFrontendWamBotProfile",
+            ).getFrontendWamBotProfile(t),
           });
     }
     function _(e) {

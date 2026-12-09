@@ -50,8 +50,7 @@ __d(
       }
       return e !== e && t !== t;
     }
-    var C = Object.prototype.hasOwnProperty;
-    function b(e, t) {
+    function C(e, t) {
       if (y(e, t)) return !0;
       if (
         typeof e != "object" ||
@@ -64,7 +63,7 @@ __d(
         r = Object.keys(t);
       if (n.length !== r.length) return !1;
       for (var o = 0; o < n.length; o++)
-        if (!C.call(t, n[o]) || !y(e[n[o]], t[n[o]])) return !1;
+        if (!Object.hasOwn(t, n[o]) || !y(e[n[o]], t[n[o]])) return !1;
       return !0;
     }
     ((l.flattenI64s = p),
@@ -72,7 +71,7 @@ __d(
       (l.useCallbackInt64 = f),
       (l.useMemoInt64 = g),
       (l.usePickInt64 = h),
-      (l.mostlyShallowEqual = b));
+      (l.mostlyShallowEqual = C));
   },
   98,
 );

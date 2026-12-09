@@ -17,7 +17,7 @@ __d(
       });
     }
     function s(e, t, n, r, o, a) {
-      if (!t || (o === "" && a == null)) return [];
+      if (!t || (o === "" && (a == null || a.size === 0))) return [];
       var i = b(n),
         l = new Set(
           e.map(function (e) {
@@ -127,10 +127,10 @@ __d(
           return d(t, n) + m(t, n);
         },
         _ = k(r, function (e) {
-          return p(e, s);
+          return p(new Set([e]), s);
         }),
         g = k(l, function (e) {
-          return p(a, e);
+          return p(a, new Set([e]));
         }),
         h = e(!0, t, n, o, a, s),
         y = u(!0, n, t, o, a, s),
@@ -255,28 +255,36 @@ __d(
     function S(e, t, n) {
       return (
         n == null ||
-        e.memberTag === n ||
+        n.size === 0 ||
+        (e.memberTag != null && n.has(e.memberTag)) ||
         t.some(function (e) {
-          return e.memberTag === n;
+          return e.memberTag != null && n.has(e.memberTag);
         })
       );
     }
     function R(e, t) {
       return (
         t == null ||
+        t.size === 0 ||
         e.some(function (e) {
-          return e.secondaryMemberTag === t;
+          return e.secondaryMemberTag != null && t.has(e.secondaryMemberTag);
         })
       );
     }
     function L(e, t, n) {
       return (
-        (t == null || e.memberTag === t) &&
-        (n == null || e.secondaryMemberTag === n)
+        (t == null ||
+          t.size === 0 ||
+          (e.memberTag != null && t.has(e.memberTag))) &&
+        (n == null ||
+          n.size === 0 ||
+          (e.secondaryMemberTag != null && n.has(e.secondaryMemberTag)))
       );
     }
     function E(e, t, n) {
-      return e === "" && t == null && n == null;
+      return (
+        e === "" && (t == null || t.size === 0) && (n == null || n.size === 0)
+      );
     }
     function k(e, t) {
       return new Map(

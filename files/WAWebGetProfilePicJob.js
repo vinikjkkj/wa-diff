@@ -6,13 +6,20 @@ __d(
     "WASmaxProfilePictureGetRPC",
     "WAWebApiContact",
     "WAWebBackendErrors",
+    "WAWebODS",
     "WAWebUserUtils",
     "WAWebWidToJid",
+    "getErrorSafe",
     "justknobx",
+    "requireDeferred",
   ],
   function (t, n, r, o, a, i, l) {
-    var e;
-    async function s(t, n) {
+    var e,
+      s,
+      u = r("requireDeferred")("WAWebLidAwareContactsDB").__setRef(
+        "WAWebGetProfilePicJob",
+      );
+    async function c(t, n) {
       if (t.isStatus() || t.isBroadcast())
         return (
           o("WALogger")
@@ -37,28 +44,28 @@ __d(
         i = n.photoId,
         l = n.preview,
         s = l === void 0 ? !0 : l,
-        m = n.tcToken,
-        p = await o("WASmaxProfilePictureGetRPC").sendGetRPC({
-          iqTarget: u(t),
+        u = n.tcToken,
+        c = await o("WASmaxProfilePictureGetRPC").sendGetRPC({
+          iqTarget: d(t),
           pictureType: s ? "preview" : "image",
           pictureId: i != null ? String(i) : void 0,
           pictureQuery: "url",
           pictureInvite: a,
-          tCTokenMixinArgs: c(m),
-          pictureCommonGid: d(r),
+          tCTokenMixinArgs: _(u),
+          pictureCommonGid: f(r),
         });
-      switch (p.name) {
+      switch (c.name) {
         case "GetResponseSuccessPictureURL": {
-          var _ = p.value,
-            f = _.pictureDirectPath,
-            g = _.pictureHash,
-            h = _.pictureId,
-            y = _.pictureType,
-            C = _.pictureUrl;
-          return { tag: h, type: y, eurl: C, directPath: f, filehash: g };
+          var m = c.value,
+            p = m.pictureDirectPath,
+            g = m.pictureHash,
+            h = m.pictureId,
+            y = m.pictureType,
+            C = m.pictureUrl;
+          return { tag: h, type: y, eurl: C, directPath: p, filehash: g };
         }
         case "GetResponseError": {
-          var b = p.value.errorProfilePictureGetErrors.value;
+          var b = c.value.errorProfilePictureGetErrors.value;
           return Promise.reject(
             new (o("WAWebBackendErrors").ServerStatusCodeError)(
               Number(b.code),
@@ -69,10 +76,10 @@ __d(
         case "GetResponseSuccessAvatarURLs":
         case "GetResponseSuccessNoData":
         case "GetResponseSuccessPictureBlob":
-          return Promise.reject(p.value.type);
+          return Promise.reject(c.value.type);
       }
     }
-    function u(e) {
+    function d(e) {
       var t = r("justknobx")._("8806"),
         n = r("justknobx")._("1526");
       if (!t && !n) return o("WAWebWidToJid").widToChatJid(e);
@@ -80,15 +87,60 @@ __d(
         return o("WAWebWidToJid").widToChatJid(
           t ? o("WAWebUserUtils").getMeLidUserOrThrow() : e,
         );
-      if (n && e.isRegularUserPn() && !e.isHosted() && !e.isCompanion()) {
-        var a;
-        return o("WAWebWidToJid").widToChatJid(
-          (a = o("WAWebApiContact").getCurrentLid(e)) != null ? a : e,
-        );
+      if (n && m(e)) {
+        var a = o("WAWebApiContact").getCurrentLid(e);
+        return a != null
+          ? o("WAWebWidToJid").widToChatJid(a)
+          : (p(e), o("WAWebWidToJid").widToChatJid(e));
       }
       return o("WAWebWidToJid").widToChatJid(e);
     }
-    function c(e) {
+    function m(e) {
+      return e.isRegularUserPn() && !e.isHosted() && !e.isCompanion();
+    }
+    async function p(e) {
+      try {
+        var t = await u.load(),
+          n = await t.anyOfPhysicalPhoneMappingRows([e.toString()]);
+        if (n.length > 0) {
+          r("WAWebODS").incr("web.profile_pic.peer_pn_fallback.in_db");
+          return;
+        }
+        var a = await t.bulkGetPhysicalPhoneRows([e.toJid(), e.toString()], !1),
+          i = a[0],
+          l = a[1],
+          c = i != null ? i : l;
+        c == null
+          ? r("WAWebODS").incr(
+              "web.profile_pic.peer_pn_fallback.unmapped.no_contact_row",
+            )
+          : c.isAddressBookContact !== 1
+            ? r("WAWebODS").incr(
+                "web.profile_pic.peer_pn_fallback.unmapped.non_address_book",
+              )
+            : c.isContactSyncCompleted === 1
+              ? r("WAWebODS").incr(
+                  "web.profile_pic.peer_pn_fallback.unmapped.address_book_synced",
+                )
+              : r("WAWebODS").incr(
+                  "web.profile_pic.peer_pn_fallback.unmapped.address_book_unsynced",
+                );
+      } catch (e) {
+        (r("WAWebODS").incr("web.profile_pic.peer_pn_fallback.db_error"),
+          o("WALogger")
+            .WARN(
+              s ||
+                (s = babelHelpers.taggedTemplateLiteralLoose([
+                  "trackPeerPnFallback: DB lookup failed",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("profile-pic-lid-db-fallback-failed", {
+              sampling: 0.01,
+            }));
+      }
+    }
+    function _(e) {
       var t;
       return (
         e != null &&
@@ -100,10 +152,10 @@ __d(
         t
       );
     }
-    function d(e) {
+    function f(e) {
       return e != null ? o("WAJids").toGroupJid(e.toString()) : null;
     }
-    l.getProfilePic = s;
+    l.getProfilePic = c;
   },
   98,
 );

@@ -14,13 +14,13 @@ __d(
         )
       );
     }
-    function s(e, t) {
-      if (e == null || !e.isResting) return e;
-      var n = o("WAWebContactsAndGroupsViewPrefs").getContactsAndGroupsView(
+    function s(e, t, n) {
+      if (e == null || !e.isResting || !n) return e;
+      var r = o("WAWebContactsAndGroupsViewPrefs").getContactsAndGroupsView(
         o("WAWebContactsAndGroupsViewPrefs").getSavedContactsAndGroupsViews(),
         { id: t, kind: "contacts" },
       );
-      return n === "grid"
+      return r === "grid"
         ? babelHelpers.extends({}, e, { isResting: !1, isSelecting: !1 })
         : e;
     }

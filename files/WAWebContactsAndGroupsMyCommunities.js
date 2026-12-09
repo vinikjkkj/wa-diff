@@ -14,7 +14,7 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e = {
-      members: v,
+      members: S,
       membersAscending: function (t, n) {
         var e, r;
         return (
@@ -25,17 +25,37 @@ __d(
             ((r = o("WAWebContactsAndGroupsMyGroups").getGroupMemberCount(n)) !=
             null
               ? r
-              : 0) || b(t, n)
+              : 0) || v(t, n)
         );
       },
-      name: b,
+      name: v,
       nameDescending: function (t, n) {
-        return b(n, t);
+        return v(n, t);
       },
-      recent: S,
+      recent: R,
+      role: function (t, n) {
+        return (
+          o("WAWebContactsAndGroupsGroupsTableRows").getMyRoleRank(
+            t.groupMetadata,
+          ) -
+            o("WAWebContactsAndGroupsGroupsTableRows").getMyRoleRank(
+              n.groupMetadata,
+            ) || v(t, n)
+        );
+      },
+      roleAscending: function (t, n) {
+        return (
+          o("WAWebContactsAndGroupsGroupsTableRows").getMyRoleRank(
+            n.groupMetadata,
+          ) -
+            o("WAWebContactsAndGroupsGroupsTableRows").getMyRoleRank(
+              t.groupMetadata,
+            ) || v(t, n)
+        );
+      },
     };
     function s() {
-      return o("WAWebChatCollection").ChatCollection.filter(u).sort(b);
+      return o("WAWebChatCollection").ChatCollection.filter(u).sort(v);
     }
     function u(e) {
       return (
@@ -45,26 +65,40 @@ __d(
         o("WAWebFrontendChatGetters").getIsCommunity(e)
       );
     }
-    function c(t, n, r, a) {
-      var i = o("WAWebContactsAndGroupsMyGroups").createGroupSearch(r);
-      return t
+    function c(e, t, n, r) {
+      var a = o("WAWebContactsAndGroupsMyGroups").createGroupSearch(n);
+      return e
         .filter(function (e) {
           return (
-            (n === "all" ||
+            (t === "all" ||
               o("WAWebContactsAndGroupsGroupsTableRows").isGroupAdmin(e)) &&
-            i(e)
+            a(e)
           );
         })
-        .sort(e[a]);
+        .sort(d(r));
     }
-    function d(e) {
+    function d(t) {
+      if (t !== "groupCount" && t !== "groupCountAscending") return e[t];
+      var n = new Map(),
+        r = function (t) {
+          var e,
+            r = (e = n.get(t)) != null ? e : f(t).length;
+          return (n.set(t, r), r);
+        },
+        o = t === "groupCountAscending";
+      return function (e, t) {
+        var n = r(t) - r(e);
+        return (o ? -n : n) || v(e, t);
+      };
+    }
+    function m(e) {
       var t;
       return (
         ((t = e.groupMetadata) == null ? void 0 : t.parentGroup) != null ||
         o("WAWebFrontendChatGetters").getIsCommunity(e)
       );
     }
-    function m(e) {
+    function p(e) {
       var t = [];
       return (
         e.forEach(function (e) {
@@ -81,18 +115,18 @@ __d(
         t
       );
     }
-    function p(e) {
-      return C(e).reduce(function (e, t) {
+    function _(e) {
+      return b(e).reduce(function (e, t) {
         return Math.max(e, o("WAWebChatSortTime").getChatSortTime(t));
       }, 0);
     }
-    function _(e) {
+    function f(e) {
       var t = e.groupMetadata;
       return t == null
         ? []
         : []
             .concat(
-              C(e).map(function (e) {
+              b(e).map(function (e) {
                 return {
                   chat: e,
                   isAnnouncements: o(
@@ -115,17 +149,17 @@ __d(
                   return { isAnnouncements: !1, kind: "unjoined", metadata: e };
                 }),
             )
-            .sort(g);
+            .sort(h);
     }
-    function f(e) {
+    function g(e) {
       return e.kind === "joined"
         ? e.chat.id.toString()
         : e.metadata.id.toString();
     }
-    function g(e, t) {
-      return h(e) - h(t) || y(e).localeCompare(y(t));
+    function h(e, t) {
+      return y(e) - y(t) || C(e).localeCompare(C(t));
     }
-    function h(e) {
+    function y(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -153,10 +187,10 @@ __d(
         );
       })(e);
     }
-    function y(e) {
+    function C(e) {
       return e.kind === "joined" ? e.chat.title() : e.metadata.subject;
     }
-    function C(e) {
+    function b(e) {
       var t, n;
       return (
         (t =
@@ -169,10 +203,10 @@ __d(
         return !e.isLocked;
       });
     }
-    function b(e, t) {
+    function v(e, t) {
       return e.title().localeCompare(t.title());
     }
-    function v(e, t) {
+    function S(e, t) {
       var n, r;
       return (
         ((n = o("WAWebContactsAndGroupsMyGroups").getGroupMemberCount(t)) !=
@@ -182,21 +216,21 @@ __d(
           ((r = o("WAWebContactsAndGroupsMyGroups").getGroupMemberCount(e)) !=
           null
             ? r
-            : 0) || b(e, t)
+            : 0) || v(e, t)
       );
     }
-    function S(e, t) {
-      return p(t) - p(e) || b(e, t);
+    function R(e, t) {
+      return _(t) - _(e) || v(e, t);
     }
     ((l.getMyCommunities = s),
       (l.isMyCommunity = u),
       (l.getCommunitiesTableRows = c),
-      (l.isInCommunity = d),
-      (l.getCommunityParticipantLists = m),
-      (l.getCommunityLastActive = p),
-      (l.getCommunityGroups = _),
-      (l.getCommunityGroupId = f),
-      (l.getVisibleJoinedGroups = C));
+      (l.isInCommunity = m),
+      (l.getCommunityParticipantLists = p),
+      (l.getCommunityLastActive = _),
+      (l.getCommunityGroups = f),
+      (l.getCommunityGroupId = g),
+      (l.getVisibleJoinedGroups = b));
   },
   98,
 );

@@ -16,6 +16,7 @@ __d(
     "WAWebPageLoadTierStats",
     "WAWebPonyfillsCryptoRandomUUID",
     "WAWebQplFlowWrapper",
+    "WAWebSharedDictionaryLink",
     "WAWebUserPrefsKeys",
     "WAWebUserPrefsMultiDevice",
     "WAWebUserPrefsStore",
@@ -80,6 +81,7 @@ __d(
     function E() {
       f ||
         (o("WAWebCoreActionsODS").logPageLoadError(),
+        o("WAWebSharedDictionaryLink").addSharedDictionaryLinkWhenIdle(),
         r("WAWebODS").incr("web.page_load.error.timeout"),
         o("WAWebCoreActionsODS").markPageLoadComplete(),
         (b = !0),
@@ -132,6 +134,7 @@ __d(
             webcPageLoadId: h,
           }).commit(),
           (f = !0),
+          o("WAWebSharedDictionaryLink").addSharedDictionaryLinkWhenIdle(),
           D(),
           b || x(e),
           o("WAWebCoreActionsODS").markPageLoadComplete(),
@@ -271,7 +274,11 @@ __d(
     function G() {
       var e = o("WebWorkerV4DedicatedTierOnePreload").getTierOnePreloadRecord();
       if (!(_ == null || e == null)) {
-        (F({ worker_t1_preload_high_priority: e.highPriority }),
+        (F({
+          worker_t1_preload_high_priority: e.highPriority,
+          worker_t1_preload_markup: e.markup,
+          worker_t1_preload_markup_fallback: e.markupFallback,
+        }),
           k("worker_t1_preload_inserted", {
             timestamp: Math.floor(e.insertedAt),
           }));

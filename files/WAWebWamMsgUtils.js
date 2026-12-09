@@ -5,6 +5,7 @@ __d(
     "WAWebBotProduct",
     "WAWebBotTypes",
     "WAWebBotUtils",
+    "WAWebCoexV2BotWid",
     "WAWebCommonMsgSubtypeTypes",
     "WAWebHandleMsgCommon",
     "WAWebInteractiveMessageType",
@@ -230,9 +231,9 @@ __d(
     function h(e) {
       var t = e.automatedType,
         n = e.bizBotType,
-        r = e.botProduct,
+        r = e.botProfile,
         a = e.chatId;
-      if (C(a, r) || a.isBot()) return y({ botWid: a, botProduct: r });
+      if (R(a, r == null ? void 0 : r.product) || a.isBot()) return b(a, r);
       if (n) {
         if (n === o("WAWebBotTypes").BizBotType.BIZ_1P)
           return o("WAWebWamEnumBotType").BOT_TYPE.BOT_1P_BIZ;
@@ -247,20 +248,63 @@ __d(
       }
       return o("WAWebWamEnumBotType").BOT_TYPE.UNKNOWN;
     }
-    function y(e) {
+    function y(e, t) {
+      return t != null &&
+        t.isBot() &&
+        !t.equals(o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID)
+        ? t
+        : e;
+    }
+    function C(e) {
       var t = e.botProduct,
         n = e.botWid;
-      return C(n, t)
+      return R(n, t)
         ? o("WAWebWamEnumBotType").BOT_TYPE.HATCH
         : o("WAWebWamEnumBotType").BOT_TYPE.METABOT;
     }
-    function C(e, t) {
+    function b(e, t) {
+      return e.equals(o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID)
+        ? o("WAWebWamEnumBotType").BOT_TYPE.UNKNOWN
+        : R(e, t == null ? void 0 : t.product)
+          ? o("WAWebWamEnumBotType").BOT_TYPE.HATCH
+          : o("WAWebBotUtils").isTeeBotWid(e)
+            ? o("WAWebWamEnumBotType").BOT_TYPE.TEE_BOT
+            : t == null || o("WAWebBotUtils").isMetaAiBot(e)
+              ? o("WAWebWamEnumBotType").BOT_TYPE.METABOT
+              : v(t);
+    }
+    function v(e) {
+      var t = e.isMetaCreated,
+        n = e.product;
+      return n === o("WAWebBotProduct").BotProduct.THIRD_PARTY
+        ? o("WAWebWamEnumBotType").BOT_TYPE.BOT_3P_AGENT
+        : n === o("WAWebBotProduct").BotProduct.META_AI ||
+            n === o("WAWebBotProduct").BotProduct.META_AI_THREAD ||
+            n === o("WAWebBotProduct").BotProduct.SUPPORT
+          ? o("WAWebWamEnumBotType").BOT_TYPE.METABOT
+          : S(t);
+    }
+    function S(e) {
+      return e === !0
+        ? o("WAWebWamEnumBotType").BOT_TYPE.META_CHARACTER
+        : e === !1
+          ? o("WAWebWamEnumBotType").BOT_TYPE.UGC
+          : e == null
+            ? o("WAWebWamEnumBotType").BOT_TYPE.METABOT
+            : (function () {
+                throw Error(
+                  "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                    e,
+                );
+              })();
+    }
+    function R(e, t) {
       return (
         o("WAWebBotUtils").isHatchBot(e) ||
         o("WAWebBotProduct").isMuseAgentProduct(e, t)
       );
     }
-    function b(e) {
+    function L(e) {
       if (e == null || e === "") return null;
       switch (e) {
         case o("WAWebHandleMsgCommon").MSG_CATEGORY.peer:
@@ -270,7 +314,7 @@ __d(
           return null;
       }
     }
-    function v(e) {
+    function E(e) {
       if (e.type === o("WAWebMsgType").MSG_TYPE.PROTOCOL)
         return e.subtype ===
           o("WAWebCommonMsgSubtypeTypes").MsgSubtype.HatchMetadataSync ||
@@ -280,7 +324,7 @@ __d(
               .INVISIBLE_MESSAGE_CATEGORY_TYPE.AI_METADATA_OPERATION
           : void 0;
     }
-    function S(e) {
+    function k(e) {
       if (!o("WAWebMsgGetters").getIsCoexV2Relay(e))
         return e.botEditType === o("WAWebBotTypes").BotMsgEditType.FIRST
           ? o("WAWebWamEnumBotInteractionStage").BOT_INTERACTION_STAGE
@@ -303,7 +347,7 @@ __d(
                       );
                     })();
     }
-    function R(e, t, n) {
+    function I(e, t, n) {
       if (t.isGroup()) return !!n;
       if (t.isStatus()) {
         var r, o;
@@ -323,11 +367,12 @@ __d(
       (l.getWamE2eSenderType = f),
       (l.getWamAgentEngagementType = g),
       (l.getWamBotType = h),
-      (l.getWamMetaAiBotType = y),
-      (l.getWamInvisibleMessageCategoryType = b),
-      (l.getWamAiInvisibleMessageCategory = v),
-      (l.getWamBotInteractionStage = S),
-      (l.msgIsLid = R));
+      (l.getWamBotTypeWid = y),
+      (l.getWamMetaAiBotType = C),
+      (l.getWamInvisibleMessageCategoryType = L),
+      (l.getWamAiInvisibleMessageCategory = E),
+      (l.getWamBotInteractionStage = k),
+      (l.msgIsLid = I));
   },
   98,
 );

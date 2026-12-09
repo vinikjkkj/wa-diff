@@ -13,20 +13,28 @@ __d(
       var t = e.querySelector('[data-testid="customer-manager-toolbar"]');
       return (t == null ? void 0 : t.hasAttribute("inert")) === !0
         ? !1
-        : s(e) && u(e.getBoundingClientRect());
+        : u(e) && c(e.getBoundingClientRect());
     }
     function l() {
       return Array.from(
         document.querySelectorAll('[role="dialog"][aria-modal="true"]'),
       ).some(function (e) {
-        return e.closest('[hidden], [aria-hidden="true"]') == null && s(e);
+        return e.closest('[hidden], [aria-hidden="true"]') == null && u(e);
       });
     }
     function s(e) {
+      return (
+        !document.hidden &&
+        e.isConnected &&
+        e.closest('[inert], [hidden], [aria-hidden="true"]') == null &&
+        u(e)
+      );
+    }
+    function u(e) {
       var t = e.getBoundingClientRect();
       return e.getClientRects().length > 0 && t.width > 0 && t.height > 0;
     }
-    function u(e) {
+    function c(e) {
       return (
         e.left >= -1 &&
         e.top >= -1 &&
@@ -35,7 +43,9 @@ __d(
       );
     }
     ((i.isCustomerManagerPanelDrawReady = e),
-      (i.hasCustomerManagerBlockingDialog = l));
+      (i.hasCustomerManagerBlockingDialog = l),
+      (i.isCustomerManagerElementDrawReady = s),
+      (i.isWithinViewport = c));
   },
   66,
 );

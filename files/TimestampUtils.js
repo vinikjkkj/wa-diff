@@ -13,21 +13,15 @@ __d(
       );
     }
     function d(e, t) {
-      return s._(/*BTDS*/ "{date} at {time}", [
-        s._param("date", e),
-        s._param("time", t),
-      ]);
+      return s._(/*BTDS*/ "", [s._param("date", e), s._param("time", t)]);
     }
     function m(t, n) {
       var o = r("formatDate")(n, "g:i A");
-      if (c(n, t))
-        return s._(/*BTDS*/ "Today at {time}", [s._param("time", o)]);
+      if (c(n, t)) return s._(/*BTDS*/ "", [s._param("time", o)]);
       var a = new Date(t.valueOf() - e);
-      if (c(n, a))
-        return s._(/*BTDS*/ "Yesterday at {time}", [s._param("time", o)]);
+      if (c(n, a)) return s._(/*BTDS*/ "", [s._param("time", o)]);
       var i = new Date(t.valueOf() + e);
-      if (c(n, i))
-        return s._(/*BTDS*/ "Tomorrow at {time}", [s._param("time", o)]);
+      if (c(n, i)) return s._(/*BTDS*/ "", [s._param("time", o)]);
       var l = r("formatDate")(n, "F j");
       return (
         t.getFullYear() !== n.getFullYear() &&

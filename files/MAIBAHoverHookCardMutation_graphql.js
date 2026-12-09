@@ -3634,6 +3634,13 @@ __d(
                                       name: "brand_ig_user_id",
                                       storageKey: null,
                                     },
+                                    {
+                                      alias: null,
+                                      args: null,
+                                      kind: "ScalarField",
+                                      name: "brand_page_id",
+                                      storageKey: null,
+                                    },
                                     Ve,
                                     He,
                                     Ge,
@@ -3860,7 +3867,7 @@ __d(
           ],
         },
         params: {
-          id: "41176212695303295",
+          id: "40414695984843592",
           metadata: {},
           name: "MAIBAHoverHookCardMutation",
           operationKind: "mutation",

@@ -12,6 +12,7 @@ __d(
     "WAWebCustomerDataFieldSaver",
     "WAWebCustomerManagerContactTypeQuery",
     "WAWebCustomerManagerCreateCustomerRecord",
+    "WAWebCustomerManagerGating",
     "WAWebCustomerManagerImportExistingCustomerDetector",
     "WAWebCustomerManagerImportLeadMerge",
     "WAWebCustomerManagerImportNoteMerge",
@@ -43,57 +44,88 @@ __d(
       y,
       C,
       b,
-      v = 10,
-      S = 50,
-      R = 20,
-      L = 60,
-      E = 60 * 1e3,
-      k = T(L);
-    function I(e, t) {
-      return k(e, t);
+      v = ["queue"],
+      S = 10,
+      R = 50,
+      L = {
+        rowsPerMinute: 250,
+        contactSaveBatchSize: 250,
+        maxContactSaveRetriesPerWindow: 32,
+      },
+      E = {
+        rowsPerMinute: 60,
+        contactSaveBatchSize: 50,
+        maxContactSaveRetriesPerWindow: 20,
+      },
+      k = 60 * 1e3,
+      I = new (o("WAPromiseQueue").PromiseQueue)(),
+      T = null;
+    function D() {
+      return o(
+        "WAWebCustomerManagerGating",
+      ).customerManagerImportExportEnabled()
+        ? L
+        : E;
     }
-    function T(e, t) {
+    function x(e, t) {
+      var n = D(),
+        r =
+          T != null && T.pacing === n
+            ? T
+            : { pacing: n, importer: $(n, { queue: I }) };
+      return ((T = r), r.importer(e, t));
+    }
+    function $(e, t) {
       var n;
       t === void 0 && (t = {});
-      var r = new (o("WAPromiseQueue").PromiseQueue)(),
-        a = o("WAWebCustomerManagerImportRateLimiter").createImportRateLimiter(
-          e,
-          t,
+      var r = t,
+        a = r.queue,
+        i = a === void 0 ? new (o("WAPromiseQueue").PromiseQueue)() : a,
+        l = babelHelpers.objectWithoutPropertiesLoose(r, v),
+        s = o("WAWebCustomerManagerImportRateLimiter").createImportRateLimiter(
+          e.rowsPerMinute,
+          l,
         ),
-        i = o("WATimeUtils").monotonicTime(),
-        l = o(
+        u = o("WATimeUtils").monotonicTime(),
+        c = o(
           "WAWebCustomerManagerImportRateLimiter",
         ).createContactSaveRetryBudget(
-          R,
+          e.maxContactSaveRetriesPerWindow,
           (n = t.now) != null
             ? n
             : function () {
-                return o("WATimeUtils").monotonicTimeSince(i);
+                return o("WATimeUtils").monotonicTimeSince(u);
               },
         );
-      return function (e, n) {
-        var i = o(
+      return function (n, r) {
+        var a = o(
           "WAWebCustomerManagerImportProgress",
-        ).createImportProgressReporter(e.length, a, n, t.now);
-        return r.enqueue(function () {
-          return D(e, a, i, l);
+        ).createImportProgressReporter(
+          n.length,
+          s,
+          e.contactSaveBatchSize,
+          r,
+          t.now,
+        );
+        return i.enqueue(function () {
+          return P(n, s, a, c, e.contactSaveBatchSize);
         });
       };
     }
-    async function D(t, n, a, i) {
+    async function P(t, n, a, i, l) {
       a.beginChecking();
-      var l = o(
+      var u = o(
           "WAWebCustomerManagerImportPhoneRowMerge",
         ).mergeImportedPhoneRows(t),
-        u = l.contacts,
-        c = l.sourceRowCounts,
-        d,
-        m;
+        c = u.contacts,
+        d = u.sourceRowCounts,
+        m,
+        p;
       try {
-        ((d = x(u)),
-          (m = await N(d)),
-          (d = d.filter(function (e) {
-            return m.has(e);
+        ((m = N(c)),
+          (p = await A(m, l)),
+          (m = m.filter(function (e) {
+            return p.has(e);
           })));
       } catch (n) {
         return (
@@ -115,26 +147,26 @@ __d(
           }
         );
       }
-      a.ready(d.length, de(d, c));
-      var p = B(d, m),
-        _ = p.batchable,
-        f = p.individual,
-        g = { rateLimited: !1, retries: i },
-        h = function (t) {
-          return g.rateLimited
+      a.ready(m.length, fe(m, d));
+      var _ = U(m, p),
+        f = _.batchable,
+        g = _.individual,
+        h = { rateLimited: !1, retries: i },
+        y = function (t) {
+          return h.rateLimited
             ? Promise.resolve(
                 o("WAWebCustomerManagerImportProgress").failImportBatch(
                   t,
-                  c,
+                  d,
                   a,
                   r("err")("[cm:import] contact save rate-limited"),
                 ),
               )
             : null;
         },
-        y = await F(_, n.batchSize(S), function (e) {
+        C = await W(f, n.batchSize(l), function (e) {
           var t;
-          return (t = h(
+          return (t = y(
             e.map(function (e) {
               var t = e.contact;
               return t;
@@ -146,49 +178,49 @@ __d(
                   var t = e.contact;
                   return t;
                 }),
-                c,
+                d,
                 a,
                 function () {
-                  return ce(e, function (e, t) {
-                    return W(e, t, function (e) {
-                      return q(e, t, g);
+                  return _e(e, function (e, t) {
+                    return V(e, t, function (e) {
+                      return H(e, t, h);
                     });
                   });
                 },
               );
         }),
-        C = await F(f, n.batchSize(v), function (e) {
+        b = await W(g, n.batchSize(S), function (e) {
           var t;
-          return (t = h(e)) != null
+          return (t = y(e)) != null
             ? t
             : o("WAWebCustomerManagerImportProgress").runImportBatch(
                 e,
-                c,
+                d,
                 a,
                 function () {
                   return Promise.allSettled(
                     e.map(function (e) {
-                      return $(e, m.get(e), g);
+                      return M(e, p.get(e), h);
                     }),
                   );
                 },
               );
         }),
-        b = A(
-          f,
-          C,
-          m,
-          c,
-          A(
-            _.map(function (e) {
+        v = B(
+          g,
+          b,
+          p,
+          d,
+          B(
+            f.map(function (e) {
               var t = e.contact;
               return t;
             }),
-            y,
-            m,
-            c,
+            C,
+            p,
+            d,
             {
-              failureCount: t.length - de(d, c),
+              failureCount: t.length - fe(m, d),
               savedContacts: [],
               successCount: 0,
             },
@@ -203,18 +235,18 @@ __d(
                 " ok, ",
                 " failed",
               ])),
-            b.successCount,
-            b.failureCount,
+            v.successCount,
+            v.failureCount,
           )
           .sendLogs("cm-import-save-complete"),
-        babelHelpers.extends({}, b, {
-          savedContacts: [].concat(b.savedContacts).sort(function (e, t) {
+        babelHelpers.extends({}, v, {
+          savedContacts: [].concat(v.savedContacts).sort(function (e, t) {
             return e.rowIndex - t.rowIndex;
           }),
         })
       );
     }
-    function x(e) {
+    function N(e) {
       var t = new Map(),
         n = 0;
       return (
@@ -264,16 +296,16 @@ __d(
         })
       );
     }
-    async function $(e, t, n) {
-      var r = P(e, t),
-        o = await ce([r], function (e, t) {
-          return j(e, t, n);
+    async function M(e, t, n) {
+      var r = w(e, t),
+        o = await _e([r], function (e, t) {
+          return X(e, t, n);
         }),
         a = o[0];
       if (a.status === "rejected") throw a.reason;
       return a.value;
     }
-    function P(e, t) {
+    function w(e, t) {
       var n,
         r,
         a,
@@ -296,13 +328,13 @@ __d(
           (a = t == null ? void 0 : t.wasNewProfile) != null ? a : !0,
       };
     }
-    async function N(e) {
-      var t = await w(e);
-      if (t == null)
+    async function A(e, t) {
+      var n = await O(e);
+      if (n == null)
         throw r("err")(
           "Imported customer profile existence lookup unavailable",
         );
-      var n = await F(e, S, async function (e) {
+      var a = await W(e, t, async function (e) {
           try {
             await o("WAWebSyncContactJob").syncContactListJob(
               e.map(function (e) {
@@ -324,15 +356,15 @@ __d(
             e.map(async function (e) {
               var t = e.lid;
               return t != null
-                ? M(o("WAWebJidToWid").lidUserJidToUserLid(t))
+                ? F(o("WAWebJidToWid").lidUserJidToUserLid(t))
                 : { savedContactName: null, wasNewContact: !1 };
             }),
           );
         }),
-        a = new Map();
+        i = new Map();
       return (
-        e.forEach(function (e, i) {
-          var l = n[i];
+        e.forEach(function (e, t) {
+          var l = a[t];
           if (l.status === "rejected") {
             o("WALogger")
               .WARN(
@@ -349,17 +381,17 @@ __d(
           }
           var s = e.lid;
           s != null &&
-            a.set(e, {
+            i.set(e, {
               chatJid: s,
               savedContactName: l.value.savedContactName,
               wasNewContact: l.value.wasNewContact,
-              wasNewProfile: !t.has(s),
+              wasNewProfile: !n.has(s),
             });
         }),
-        a
+        i
       );
     }
-    async function M(e) {
+    async function F(e) {
       var t,
         n,
         a = await o("WAWebApiContact").getContactRecord(e);
@@ -375,7 +407,7 @@ __d(
           }
         : { savedContactName: null, wasNewContact: !0 };
     }
-    async function w(e) {
+    async function O(e) {
       var t = new Set(
         e.flatMap(function (e) {
           var t = e.lid;
@@ -409,7 +441,7 @@ __d(
         );
       }
     }
-    function A(e, t, n, a, i) {
+    function B(e, t, n, a, i) {
       var l = [],
         s = i.failureCount,
         u = i.successCount;
@@ -454,25 +486,25 @@ __d(
         }
       );
     }
-    async function F(e, t, n, r, o) {
+    async function W(e, t, n, r, o) {
       if ((r === void 0 && (r = 0), o === void 0 && (o = []), r >= e.length))
         return o;
       var a = e.slice(r, r + t),
         i = await n(a);
-      return F(e, t, n, r + t, [].concat(o, i));
+      return W(e, t, n, r + t, [].concat(o, i));
     }
-    function O(e, t, n) {
-      return F(e, t, function (e) {
+    function q(e, t, n) {
+      return W(e, t, function (e) {
         return Promise.allSettled(e.map(n));
       });
     }
-    function B(e, t) {
+    function U(e, t) {
       var n = [],
         r = [];
       return (
         e.forEach(function (e) {
           try {
-            n.push(P(e, t.get(e)));
+            n.push(w(e, t.get(e)));
           } catch (t) {
             r.push(e);
           }
@@ -480,15 +512,15 @@ __d(
         { batchable: n, individual: r }
       );
     }
-    async function W(e, t, n) {
-      var r = await Y(e),
-        o = await O(
+    async function V(e, t, n) {
+      var r = await ee(e),
+        o = await q(
           e.map(function (e, t) {
             return t;
           }),
-          v,
+          S,
           async function (n) {
-            if (!(await X(e[n], t))) return !1;
+            if (!(await Z(e[n], t))) return !1;
             var o = r[n];
             if (o.status === "rejected") throw o.reason;
             return !0;
@@ -508,22 +540,22 @@ __d(
             : { status: "fulfilled", value: void 0 };
       });
     }
-    async function q(e, t, n) {
+    async function H(e, t, n) {
       if (e.length === 0) return [];
-      var r = await U(e, t, n);
-      return ue(r, function (t) {
-        return Y(
+      var r = await G(e, t, n);
+      return pe(r, function (t) {
+        return ee(
           t.map(function (t) {
             return e[t];
           }),
         );
       });
     }
-    async function U(e, t, n, r) {
+    async function G(e, t, n, r) {
       if ((r === void 0 && (r = !1), e.length === 0)) return [];
-      if (n.rateLimited) return V(e, "[cm:import] contact save rate-limited");
+      if (n.rateLimited) return z(e, "[cm:import] contact save rate-limited");
       var a = r ? n.retries.take() : null;
-      if (r && a == null) return H(e);
+      if (r && a == null) return j(e);
       try {
         return (
           await o("WAWebSaveContactAction").saveContactBatchAction(
@@ -545,19 +577,19 @@ __d(
           })
         );
       } catch (t) {
-        var i = G(t, e, n, a);
+        var i = K(t, e, n, a);
         if (i != null) return i;
-        var l = r || n.rateLimited ? 0 : Q(t);
+        var l = r || n.rateLimited ? 0 : J(t);
         l > 0 && (await o("WAPromiseDelays").delayMs(l));
       }
-      return z(e, t, n);
+      return Q(e, t, n);
     }
-    function V(e, t) {
+    function z(e, t) {
       return e.map(function () {
         return { status: "rejected", reason: r("err")(t) };
       });
     }
-    function H(e) {
+    function j(e) {
       return (
         o("WALogger")
           .WARN(
@@ -569,10 +601,10 @@ __d(
             e.length,
           )
           .sendLogs("cm-import-save-retries-exhausted"),
-        V(e, "[cm:import] contact save retries exhausted")
+        z(e, "[cm:import] contact save retries exhausted")
       );
     }
-    function G(e, t, n, a) {
+    function K(e, t, n, a) {
       return o("WAWebCustomerManagerImportRateLimiter").isUsyncRateLimit(e)
         ? ((n.rateLimited = !0),
           o("WALogger")
@@ -586,7 +618,7 @@ __d(
             )
             .catching(r("getErrorSafe")(e))
             .sendLogs("cm-import-save-batch-rate-limited"),
-          V(t, "[cm:import] contact save rate-limited"))
+          z(t, "[cm:import] contact save rate-limited"))
         : e instanceof o("WAWebSaveContactAction").NetworkUnavailable
           ? (a != null && n.retries.refund(a),
             o("WALogger")
@@ -599,7 +631,7 @@ __d(
                 t.length,
               )
               .sendLogs("cm-import-save-batch-offline"),
-            V(t, "[cm:import] contact save failed offline"))
+            z(t, "[cm:import] contact save failed offline"))
           : t.length === 1
             ? (o("WALogger")
                 .ERROR(
@@ -610,7 +642,7 @@ __d(
                 )
                 .catching(r("getErrorSafe")(e))
                 .sendLogs("cm-import-save-row-contact-failed"),
-              V(t, "[cm:import] contact save failed"))
+              z(t, "[cm:import] contact save failed"))
             : (o("WALogger")
                 .ERROR(
                   y ||
@@ -624,9 +656,9 @@ __d(
                 .sendLogs("cm-import-save-batch-fallback"),
               null);
     }
-    async function z(e, t, n) {
-      var o = await O(e, v, function (e) {
-          return X(e, t);
+    async function Q(e, t, n) {
+      var o = await q(e, S, function (e) {
+          return Z(e, t);
         }),
         a = e.flatMap(function (e, t) {
           var n = o[t];
@@ -635,7 +667,7 @@ __d(
         i = Math.ceil(a.length / 2),
         l = a.slice(0, i),
         s = a.slice(i),
-        u = await U(
+        u = await G(
           l.map(function (t) {
             return e[t];
           }),
@@ -643,7 +675,7 @@ __d(
           n,
           !0,
         ),
-        c = await U(
+        c = await G(
           s.map(function (t) {
             return e[t];
           }),
@@ -676,13 +708,13 @@ __d(
               };
       });
     }
-    function j(e, t, n) {
-      return W(e, t, async function (e) {
-        var t = await se(e, function (e) {
-          return K(e, n);
+    function X(e, t, n) {
+      return V(e, t, async function (e) {
+        var t = await me(e, function (e) {
+          return Y(e, n);
         });
-        return ue(t, function (t) {
-          return Y(
+        return pe(t, function (t) {
+          return ee(
             t.map(function (t) {
               return e[t];
             }),
@@ -690,7 +722,7 @@ __d(
         });
       });
     }
-    async function K(e, t) {
+    async function Y(e, t) {
       if (t.rateLimited)
         throw r("err")("[cm:import] contact save rate-limited");
       try {
@@ -705,20 +737,20 @@ __d(
         );
       }
     }
-    function Q(e) {
+    function J(e) {
       return e instanceof o("WAWebBackendErrors").MexServerStatusCodeError &&
         e.backoffMs != null
-        ? Math.min(e.backoffMs, E)
+        ? Math.min(e.backoffMs, k)
         : 0;
     }
-    async function X(e, t) {
+    async function Z(e, t) {
       if (!e.wasNewContact) return !1;
-      var n = await M(e.input.profileWid);
+      var n = await F(e.input.profileWid);
       return n.wasNewContact
         ? !0
-        : (t.set(e.contact, J(e, n.savedContactName)), !1);
+        : (t.set(e.contact, te(e, n.savedContactName)), !1);
     }
-    async function Y(e) {
+    async function ee(e) {
       try {
         var t = await o(
             "WAWebCustomerManagerImportPhoneIdentity",
@@ -783,21 +815,23 @@ __d(
         );
       }
     }
-    function J(e, t) {
+    function te(e, t) {
       return babelHelpers.extends({}, e, {
         profileName: t != null ? t : e.profileName,
         savedContactName: t,
         wasNewContact: !1,
       });
     }
-    async function Z(e) {
-      if (e.length === 0) return [];
+    function ne(e) {
+      return W(e, R, re);
+    }
+    async function re(e) {
       try {
         var t = await o("WAWebCustomerDataFieldSaver").createCustomersIfAbsent(
           e,
           { skipLeadArtifacts: !0 },
         );
-        return t.map(ee);
+        return t.map(oe);
       } catch (t) {
         return (
           o("WALogger")
@@ -820,7 +854,7 @@ __d(
         );
       }
     }
-    function ee(e) {
+    function oe(e) {
       return e === "unresolved"
         ? {
             status: "rejected",
@@ -830,7 +864,7 @@ __d(
           }
         : { status: "fulfilled", value: e };
     }
-    async function te(e, t) {
+    async function ae(e, t) {
       var n,
         r,
         a =
@@ -856,7 +890,7 @@ __d(
         "existing"
       );
     }
-    async function ne(e, t) {
+    async function ie(e, t) {
       var n = e.input.leadStage;
       if (
         n != null &&
@@ -877,7 +911,7 @@ __d(
         ).reconcileImportedLeadArtifacts(e.input.chatJid, i.leadStage, a);
       }
     }
-    async function re(e, t) {
+    async function le(e, t) {
       var n = e.map(function (e, t) {
           return t;
         }),
@@ -890,7 +924,7 @@ __d(
         l = n.filter(function (e) {
           return a[e] != null;
         }),
-        s = await oe(e, i, t),
+        s = await se(e, i, t),
         u = i.filter(function (e) {
           var t = s.get(e);
           return (
@@ -899,9 +933,9 @@ __d(
           );
         }),
         c = [].concat(l, u),
-        d = await O(c, v, async function (t) {
+        d = await q(c, S, async function (t) {
           var n;
-          return te(
+          return ae(
             e[t],
             (n = a[t]) != null
               ? n
@@ -925,11 +959,11 @@ __d(
         })
       );
     }
-    async function oe(e, t, n) {
-      var r = await O(t, v, function (t) {
-          return ie(e[t], n[t]);
+    async function se(e, t, n) {
+      var r = await q(t, S, function (t) {
+          return ce(e[t], n[t]);
         }),
-        o = await Z(
+        o = await ne(
           r.flatMap(function (e) {
             return e.status === "fulfilled" ? [e.value] : [];
           }),
@@ -944,8 +978,8 @@ __d(
         a
       );
     }
-    function ae(e) {
-      return O(e, v, async function (e) {
+    function ue(e) {
+      return q(e, S, async function (e) {
         var t = e.input,
           n = e.wasNewProfile,
           r = await o(
@@ -958,7 +992,7 @@ __d(
             );
       });
     }
-    async function ie(e, t) {
+    async function ce(e, t) {
       var n =
           e.input.leadStage != null
             ? await o(
@@ -986,18 +1020,18 @@ __d(
         leadStage: r,
       };
     }
-    function le(e) {
+    function de(e) {
       return e.flatMap(function (e, t) {
         return e.status === "fulfilled" ? [t] : [];
       });
     }
-    function se(e, t) {
-      return O(e, v, async function (e) {
+    function me(e, t) {
+      return q(e, S, async function (e) {
         await t(e.input);
       });
     }
-    async function ue(e, t) {
-      var n = le(e),
+    async function pe(e, t) {
+      var n = de(e),
         r = await t(n),
         o = [].concat(e);
       return (
@@ -1008,15 +1042,15 @@ __d(
         o
       );
     }
-    async function ce(e, t) {
-      var n = await ae(e),
+    async function _e(e, t) {
+      var n = await ue(e),
         r = n.map(function (e) {
           return e.status === "fulfilled"
             ? { status: "fulfilled", value: "written" }
             : e;
         }),
         a = new Map();
-      r = await ue(r, function (n) {
+      r = await pe(r, function (n) {
         return t(
           n.map(function (t) {
             return e[t];
@@ -1028,16 +1062,16 @@ __d(
         var t;
         return (t = a.get(e.contact)) != null ? t : e;
       });
-      r = await ue(r, function (e) {
-        return se(
+      r = await pe(r, function (e) {
+        return me(
           e.map(function (e) {
             return i[e];
           }),
           o("WAWebCustomerManagerCreateCustomerRecord").createCustomerChat,
         );
       });
-      var l = le(r),
-        s = await re(
+      var l = de(r),
+        s = await le(
           l.map(function (e) {
             return i[e];
           }),
@@ -1049,15 +1083,15 @@ __d(
         l.forEach(function (e, t) {
           r[e] = s[t];
         }),
-        (r = await ue(r, function (e) {
-          return O(e, v, async function (e) {
+        (r = await pe(r, function (e) {
+          return q(e, S, async function (e) {
             var t = r[e],
               n = t.status === "fulfilled" && t.value === "written";
-            return ne(i[e], n);
+            return ie(i[e], n);
           });
         })),
-        (r = await ue(r, function (e) {
-          return se(
+        (r = await pe(r, function (e) {
+          return me(
             e.map(function (e) {
               return i[e];
             }),
@@ -1077,15 +1111,16 @@ __d(
         })
       );
     }
-    function de(e, t) {
+    function fe(e, t) {
       return e.reduce(function (e, n) {
         var r;
         return e + ((r = t.get(n.rowIndex)) != null ? r : 1);
       }, 0);
     }
-    ((l.IMPORT_ROWS_PER_MINUTE = L),
-      (l.saveImportedContacts = I),
-      (l.createCustomerManagerImporter = T));
+    ((l.LARGE_IMPORT_PACING = L),
+      (l.getImportPacing = D),
+      (l.saveImportedContacts = x),
+      (l.createCustomerManagerImporter = $));
   },
   98,
 );

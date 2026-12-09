@@ -2,6 +2,7 @@ __d(
   "WAWebPostIncomingMessageDropMetric",
   [
     "WADeprecatedWapParser",
+    "WALogger",
     "WAWebAck",
     "WAWebBackendJobs.flow",
     "WAWebBackendJobsCommon",
@@ -13,20 +14,24 @@ __d(
     "WAWebIncomingMessageDropWamEvent",
     "WAWebJidToWid",
     "WAWebSessionScopeWamUtils",
+    "WAWebUserUtils",
+    "WAWebWamBotProfile",
     "WAWebWamEnumAgentEngagementEnumType",
     "WAWebWamEnumBotType",
     "WAWebWamEnumEncryptionTypeCode",
     "WAWebWamEnumMessageDropReasonType",
     "WAWebWamEnumRevokeType",
     "WAWebWamMsgUtils",
+    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    function e(e) {
+    var e;
+    function s(e) {
       return e.type === o("WAWebHandleMsgTypes").MESSAGE_TYPE.CHAT
         ? e.author
         : e.chat;
     }
-    var s = new (r("WADeprecatedWapParser"))(
+    var u = new (r("WADeprecatedWapParser"))(
       "incomingMsgParserForMetric",
       function (e) {
         var t = {};
@@ -123,14 +128,14 @@ __d(
         return t;
       },
     );
-    function u(e) {
+    function c(e) {
       var t,
         n,
         r,
         a,
         i,
         l,
-        u,
+        s,
         c,
         d,
         m,
@@ -145,7 +150,7 @@ __d(
         v = e.stanza,
         S = null;
       try {
-        S = s.parse(v).success;
+        S = u.parse(v).success;
       } catch (e) {}
       var R = new (o(
         "WAWebIncomingMessageDropWamEvent",
@@ -163,7 +168,7 @@ __d(
           msgPollType: (l = S) == null ? void 0 : l.pollType,
         }),
       });
-      if (((u = S) == null ? void 0 : u.from) != null) {
+      if (((s = S) == null ? void 0 : s.from) != null) {
         var L = o("WAWebGetMetricE2eDestination").getMetricE2eDestination(
           S.from,
         );
@@ -240,37 +245,37 @@ __d(
         (R.invisibleMessageCategory = S.invisibleMessageCategoryType),
         R.commit());
     }
-    function c(e) {
-      u({
+    function d(e) {
+      c({
         messageDropReason: o("WAWebWamEnumMessageDropReasonType")
           .MESSAGE_DROP_REASON_TYPE.INVALID_STANZA,
         stanza: e,
       });
     }
-    function d(e) {
-      u({
+    function m(e) {
+      c({
         messageDropReason: o("WAWebWamEnumMessageDropReasonType")
           .MESSAGE_DROP_REASON_TYPE.UNKNOWN_MESSAGE_TYPE,
         stanza: e,
       });
     }
-    function m(e) {
-      u({
+    function p(e) {
+      c({
         messageDropReason: o("WAWebWamEnumMessageDropReasonType")
           .MESSAGE_DROP_REASON_TYPE.INTERNAL_ERROR,
         stanza: e,
       });
     }
-    function p(e) {
-      u({
+    function _(e) {
+      c({
         messageDropReason: o("WAWebWamEnumMessageDropReasonType")
           .MESSAGE_DROP_REASON_TYPE.DB_OPERATION_FAILED,
         stanza: e,
       });
     }
-    function _(e, t) {
+    function f(e, t) {
       var n;
-      u({
+      c({
         messageDropReason:
           (n = o("WAWebCoexV2WamClassification").getCoexV2ReceiveDropReason(
             t,
@@ -281,90 +286,139 @@ __d(
         stanza: e,
       });
     }
-    function f(t, n) {
-      var r = t.enc,
-        a = t.error,
-        i = t.msgBotInfo,
-        l = t.msgInfo,
-        s = t.msgMeta,
-        u = new (o(
+    function g(e, t) {
+      var n = e.msgInfo,
+        r = n.author,
+        a = n.chat,
+        i = o("WAWebWamMsgUtils").getWamBotTypeWid(a, r);
+      if (!i.isFbidBot()) {
+        h(e, t, null);
+        return;
+      }
+      o("WAWebWamBotProfile")
+        .getWamBotProfile(i)
+        .then(function (n) {
+          return h(e, t, n);
+        })
+        .catch(y);
+    }
+    function h(e, t, n) {
+      var r = e.enc,
+        a = e.error,
+        i = e.msgBotInfo,
+        l = e.msgInfo,
+        u = e.msgMeta,
+        c = new (o(
           "WAWebIncomingMessageDropWamEvent",
         ).IncomingMessageDropWamEvent)({
-          messageDropReason: n,
+          messageDropReason: t,
           isPq: r.sessionType != null ? r.sessionType === "pq" : void 0,
           e2eCiphertextType: o(
             "WAWebBackendJobsCommon",
           ).getMetricE2eCiphertextType(r.e2eType),
           messageMediaType: o("WAWebBackendJobsCommon").getMetricMediaType({
             encMediaType: r.encMediaType,
-            msgType: s.type,
-            msgPollType: s.pollType,
+            msgType: u.type,
+            msgPollType: u.pollType,
           }),
           retryCount: r.retryCount,
           offline: l.offline != null,
           e2eFailureReason: a == null ? void 0 : a.e2eFailureReason,
           sessionScope: o("WAWebSessionScopeWamUtils").sessionScopeToWamType(
             o("WAWebSessionScopeWamUtils").getIncomingSkdmSessionScope({
-              from: e(l),
-              isGroupStatus: s.isGroupStatus,
-              isSkdm: s.isSkdm,
-              metaSessionScope: s.metaSessionScope,
+              from: s(l),
+              isGroupStatus: u.isGroupStatus,
+              isSkdm: u.isSkdm,
+              metaSessionScope: u.metaSessionScope,
             }),
           ),
         }),
-        c = e(l),
-        d = o("WAWebGetMetricE2eDestination").getMetricE2eDestination(c);
-      d != null && (u.e2eDestination = d);
-      var m = l.metaFrom,
-        p = o("WAWebCoexV2WamClassification").getCoexV2DropWamClassification(
+        d = s(l),
+        m = o("WAWebGetMetricE2eDestination").getMetricE2eDestination(d);
+      m != null && (c.e2eDestination = m);
+      var p = l.metaFrom,
+        _ = o("WAWebCoexV2WamClassification").getCoexV2DropWamClassification(
           l.author,
-          m,
+          p,
         );
-      if (p != null)
-        ((u.e2eSenderType = p.e2eSenderType),
-          (u.encryptionType = p.encryptionType),
-          (u.botType = o("WAWebWamMsgUtils").getWamBotType({
+      if (_ != null)
+        ((c.e2eSenderType = _.e2eSenderType),
+          (c.encryptionType = _.encryptionType),
+          (c.botType = o("WAWebWamMsgUtils").getWamBotType({
             chatId: l.chat,
             bizBotType: i == null ? void 0 : i.bizBotType,
+            botProfile: n,
           })));
-      else if (c) {
-        var _ = o("WAWebWamMsgUtils").getWamE2eSenderType(c);
-        (_ != null && (u.e2eSenderType = _),
-          c.isHosted() &&
-            (u.encryptionType = o(
+      else if ((C(c, { botProfile: n, msgBotInfo: i, msgInfo: l }), d)) {
+        var f = o("WAWebWamMsgUtils").getWamE2eSenderType(d);
+        (f != null && (c.e2eSenderType = f),
+          d.isHosted() &&
+            (c.encryptionType = o(
               "WAWebWamEnumEncryptionTypeCode",
             ).ENCRYPTION_TYPE_CODE.COEX));
       }
       l.edit === o("WAWebAck").EDIT_ATTR.ADMIN_REVOKE
-        ? (u.revokeType = o("WAWebWamEnumRevokeType").REVOKE_TYPE.ADMIN)
+        ? (c.revokeType = o("WAWebWamEnumRevokeType").REVOKE_TYPE.ADMIN)
         : l.edit === o("WAWebAck").EDIT_ATTR.SENDER_REVOKE &&
-          (u.revokeType = o("WAWebWamEnumRevokeType").REVOKE_TYPE.SENDER);
-      var f = o("WAWebWamMsgUtils").getWamInvisibleMessageCategoryType(
+          (c.revokeType = o("WAWebWamEnumRevokeType").REVOKE_TYPE.SENDER);
+      var g = o("WAWebWamMsgUtils").getWamInvisibleMessageCategoryType(
         l.category,
       );
-      if ((f != null && (u.invisibleMessageCategory = f), l.offline != null)) {
-        var g = parseInt(l.offline, 10);
-        Number.isNaN(g) || (u.offlineCount = g);
+      if ((g != null && (c.invisibleMessageCategory = g), l.offline != null)) {
+        var h = parseInt(l.offline, 10);
+        Number.isNaN(h) || (c.offlineCount = h);
       }
-      u.commit();
+      c.commit();
     }
-    function g(e) {
-      f(
+    function y(t) {
+      o("WALogger")
+        .WARN(
+          e ||
+            (e = babelHelpers.taggedTemplateLiteralLoose([
+              "postIncomingMessageDrop: failed to post the message drop",
+            ])),
+        )
+        .catching(r("getErrorSafe")(t))
+        .sendLogs("message-drop-metric-failed");
+    }
+    function C(e, t) {
+      var n = t.botProfile,
+        r = t.msgBotInfo,
+        a = t.msgInfo,
+        i = a.author,
+        l = a.chat;
+      if (!o("WAWebUserUtils").isMeAccount(i)) {
+        var s = o("WAWebWamMsgUtils").getWamBotType({
+          chatId: o("WAWebWamMsgUtils").getWamBotTypeWid(l, i),
+          bizBotType: r == null ? void 0 : r.bizBotType,
+          botProfile: n,
+        });
+        (s !== o("WAWebWamEnumBotType").BOT_TYPE.UNKNOWN && (e.botType = s),
+          i.isBot() &&
+            (e.agentEngagementType = l.isBot()
+              ? o("WAWebWamEnumAgentEngagementEnumType")
+                  .AGENT_ENGAGEMENT_ENUM_TYPE.DIRECT_CHAT
+              : o("WAWebWamEnumAgentEngagementEnumType")
+                  .AGENT_ENGAGEMENT_ENUM_TYPE.INVOKED));
+      }
+    }
+    function b(e) {
+      g(
         e,
         o("WAWebWamEnumMessageDropReasonType").MESSAGE_DROP_REASON_TYPE
           .RECEIVED_WITH_OLD_COUNTER,
       );
     }
-    function h(e) {
-      f(
+    function v(e) {
+      g(
         e,
         o("WAWebWamEnumMessageDropReasonType").MESSAGE_DROP_REASON_TYPE
           .DUPLICATE_MESSAGE,
       );
     }
-    function y(e) {
+    function S(e) {
       var t;
-      f(
+      g(
         e,
         o("WAWebHandleMsgError").MessageProtobufMismatchErrorCode.cast(
           (t = e.error) == null ? void 0 : t.code,
@@ -377,29 +431,37 @@ __d(
               .INVALID_PROTOBUF,
       );
     }
-    function C(e) {
-      f(
+    function R(e) {
+      g(
         e,
         o("WAWebWamEnumMessageDropReasonType").MESSAGE_DROP_REASON_TYPE
           .INVALID_STANZA,
       );
     }
-    function b(e) {
-      f(
+    function L(e) {
+      g(
+        e,
+        o("WAWebWamEnumMessageDropReasonType").MESSAGE_DROP_REASON_TYPE
+          .MESSAGE_SECRET_ERROR,
+      );
+    }
+    function E(e) {
+      g(
         e,
         o("WAWebWamEnumMessageDropReasonType").MESSAGE_DROP_REASON_TYPE.EXPIRED,
       );
     }
-    ((l.postIncomingMessageDropInvalidStanza = c),
-      (l.postIncomingMessageDropUnknownMessageType = d),
-      (l.postIncomingMessageDropInternalError = m),
-      (l.postIncomingMessageDropDBOperationFailed = p),
-      (l.postIncomingMessageDropForCoexV2RelayOrHostedCompanion = _),
-      (l.postIncomingMessageDropOldCounter = g),
-      (l.postIncomingMessageDropDuplicateMessage = h),
-      (l.postIncomingMessageDropInvalidProtobuf = y),
-      (l.postIncomingMessageDropInvalidStanzaFromDecryptedMessageInfo = C),
-      (l.postIncomingMessageDropExpired = b));
+    ((l.postIncomingMessageDropInvalidStanza = d),
+      (l.postIncomingMessageDropUnknownMessageType = m),
+      (l.postIncomingMessageDropInternalError = p),
+      (l.postIncomingMessageDropDBOperationFailed = _),
+      (l.postIncomingMessageDropForCoexV2RelayOrHostedCompanion = f),
+      (l.postIncomingMessageDropOldCounter = b),
+      (l.postIncomingMessageDropDuplicateMessage = v),
+      (l.postIncomingMessageDropInvalidProtobuf = S),
+      (l.postIncomingMessageDropInvalidStanzaFromDecryptedMessageInfo = R),
+      (l.postIncomingMessageDropMessageSecretError = L),
+      (l.postIncomingMessageDropExpired = E));
   },
   98,
 );

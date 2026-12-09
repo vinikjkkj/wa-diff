@@ -28,23 +28,27 @@ __d(
       );
     }
     function m(e, t) {
-      var n = e.groupMetadata;
       return (
-        n != null &&
-        o("WAWebUserUtils").isMeAccount(n.owner) &&
         !o("WAWebFrontendChatGetters").getIsCommunity(e) &&
-        !u.has(o("WAWebGroupMetadataGetters").getGroupType(n)) &&
+        p(e.groupMetadata, t) &&
         o("WAWebContactsAndGroupsGroupsTableRows").isGroupAdmin(e) &&
-        c(e, t) &&
         !o(
           "WAWebContactsAndGroupsSuggestionDismissals",
         ).isGroupSuggestionDismissed(e, "setup", t)
       );
     }
-    function p(t) {
+    function p(e, t) {
+      return (
+        e != null &&
+        o("WAWebUserUtils").isMeAccount(e.owner) &&
+        !u.has(o("WAWebGroupMetadataGetters").getGroupType(e)) &&
+        d(e, t)
+      );
+    }
+    function _(t) {
       var n = t.groupMetadata;
       if (n == null) return !1;
-      var r = _({
+      var r = f({
         description: n.displayedDesc,
         memberCount: o("WAWebContactsAndGroupsMyGroups").getGroupMemberCount(t),
         photoUrl: o("WAWebProfilePicThumbGetters").getImgFull(
@@ -53,7 +57,7 @@ __d(
       });
       return r.length < e;
     }
-    function _(e) {
+    function f(e) {
       var t = e.description,
         n = e.memberCount,
         r = e.photoUrl,
@@ -69,8 +73,9 @@ __d(
       (l.isGroupCreatedThisWeek = c),
       (l.isGroupCreatedThisWeekFor = d),
       (l.isGroupSetupCandidate = m),
-      (l.hasGroupSetupLeft = p),
-      (l.getDoneGroupSetupSteps = _));
+      (l.isOwnNewGroupFor = p),
+      (l.hasGroupSetupLeft = _),
+      (l.getDoneGroupSetupSteps = f));
   },
   98,
 );

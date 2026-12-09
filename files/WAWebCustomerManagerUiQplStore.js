@@ -10,6 +10,7 @@ __d(
         filter: null,
         open: null,
         originalEntryPoint: null,
+        view: null,
       },
       s = 0;
     function u() {
@@ -21,6 +22,7 @@ __d(
     function d(e) {
       (l.open === e && (l.open = null),
         l.filter === e && (l.filter = null),
+        l.view === e && (l.view = null),
         c());
     }
     function m(e, t, n, r) {

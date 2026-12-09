@@ -113,13 +113,14 @@ __d(
     function y(e) {
       return u[e.column][e.direction];
     }
-    function C(e, t, n, r, o) {
+    function C(e, t, n, r, o, a) {
       v(e, {
         surface: t,
         action: n,
         target_count: String(r),
         failed_count: String(o),
         is_successful: o === 0,
+        error_code: a != null ? String(a) : null,
       });
     }
     function b(e, t) {

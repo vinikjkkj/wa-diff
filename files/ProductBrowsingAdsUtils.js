@@ -541,23 +541,10 @@ __d(
           !o("NativeCommerceExperienceAdsUtils").hasLegacyNCESpec(e))
       )
         return e;
-      var u = o("AdsAPIAdgroupRecordUtils").isExistingPostAd(e),
-        c = u && p(),
-        d =
-          !c && !C()
-            ? {
-                isEligible: !1,
-                reason: "sensitive_ad_account_not_eligible_for_doi",
-              }
-            : t != null && n != null
-              ? S({ campaignGroup: t, campaign: n, adgroup: e }, i)
-              : { isEligible: !1, reason: "null_campaign_group_or_campaign" },
-        m = l === !0 && !o("AdsAPIAdgroupRecordUtils").isDuplicatedAdgroup(e),
-        _ =
-          c && m && t != null && n != null
-            ? { adgroup: e, campaign: n, campaignGroup: t }
-            : null,
-        f = _ == null || D(_, s);
+      var u = U(e, t, n, i, l, s),
+        c = u.ctaExistingPost,
+        d = u.eligibility,
+        m = u.logContext;
       return W(
         e,
         d,
@@ -568,17 +555,41 @@ __d(
           .native_commerce_experience.product_browsing,
         o("NativeCommerceExperienceLoggingUtils").NativeCommerceExperienceType
           .PRODUCT_BROWSING,
-        {
-          isCardRouteEligible: f,
-          isExistingPost: u,
-          isSurfaceGKOn: c,
-          isNewAdgroup: m,
-          isLoaded: O(e, t, n, d.reason),
-        },
-        { isAdPublished: w(l), isExistingPost: F(e, u) },
+        c,
+        m,
       );
     }
-    function U(e, t, n, a, i, l) {
+    function U(e, t, n, r, a, i) {
+      var l = o("AdsAPIAdgroupRecordUtils").isExistingPostAd(e),
+        s = l && p(),
+        u =
+          !s && !C()
+            ? {
+                isEligible: !1,
+                reason: "sensitive_ad_account_not_eligible_for_doi",
+              }
+            : t != null && n != null
+              ? S({ campaignGroup: t, campaign: n, adgroup: e }, r)
+              : { isEligible: !1, reason: "null_campaign_group_or_campaign" },
+        c = a === !0 && !o("AdsAPIAdgroupRecordUtils").isDuplicatedAdgroup(e),
+        d =
+          s && c && t != null && n != null
+            ? { adgroup: e, campaign: n, campaignGroup: t }
+            : null,
+        m = d == null || D(d, i);
+      return {
+        ctaExistingPost: {
+          isCardRouteEligible: m,
+          isExistingPost: l,
+          isSurfaceGKOn: s,
+          isNewAdgroup: c,
+          isLoaded: O(e, t, n, u.reason),
+        },
+        eligibility: u,
+        logContext: { isAdPublished: w(a), isExistingPost: F(e, l) },
+      };
+    }
+    function V(e, t, n, a, i, l) {
       if (
         o(
           "AdsSensitiveVerticalUtils",
@@ -622,7 +633,7 @@ __d(
           ),
       );
     }
-    function V(e, t, n, r, a, i, l, s, u, c) {
+    function H(e, t, n, r, a, i, l, s, u, c) {
       var d = w(s);
       if (t)
         return o("AgenticCheckoutAdsUtils").clearAgenticCheckoutIfIneligible(
@@ -632,8 +643,8 @@ __d(
       return (
         (m = o(
           "AdsAdgroupShoppingExperienceDefaultOptInMutator",
-        ).maybeDefaultShoppingExperienceSpec(m, r, a, i, l, d)),
-        (m = U(m, r, a, i, l, d)),
+        ).maybeDefaultShoppingExperienceSpec(m, r, a, i, l, s, u)),
+        (m = V(m, r, a, i, l, d)),
         o("AgenticCheckoutAdsUtils").clearAgenticCheckoutIfIneligible(m)
       );
     }
@@ -656,7 +667,8 @@ __d(
       (l.getProductBrowsingCTADefaultOptInGates = M),
       (l.hasExistingPostSignal = A),
       (l.getIsExistingPostForLogging = F),
-      (l.maybeUpdateProductBrowsingSpec = V),
+      (l.getProductBrowsingCTADefaultOptInInputs = U),
+      (l.maybeUpdateProductBrowsingSpec = H),
       (l.resolveAndApplyDefaultProductBrowsing = W));
   },
   226,

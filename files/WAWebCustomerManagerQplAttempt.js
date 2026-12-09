@@ -28,9 +28,10 @@ __d(
       var i = c(r, a);
       if (i == null) return null;
       e += 1;
-      var l = e;
-      if (!d(t, l, i)) return null;
-      var s = o(
+      var l = e,
+        s = n.scope === "server_ack";
+      if (!d(t, l, i, !s)) return null;
+      var u = o(
         "WAWebCustomerManagerQplAttemptGuards",
       ).observeCustomerManagerQpl(function () {
         return o(
@@ -41,10 +42,11 @@ __d(
           babelHelpers.extends({}, n),
           i,
           r,
+          s,
         );
       });
       return (
-        s == null &&
+        u == null &&
           o("WAWebCustomerManagerQplAttemptGuards").observeCustomerManagerQpl(
             function () {
               return o("WAWebQplFlowWrapper").QPL.markerDiscard(t, {
@@ -52,7 +54,7 @@ __d(
               });
             },
           ),
-        s
+        u
       );
     }
     function c(e, t) {
@@ -75,13 +77,13 @@ __d(
         ? n
         : null;
     }
-    function d(e, t, n) {
-      var r = o(
+    function d(e, t, n, r) {
+      var a = o(
         "WAWebCustomerManagerQplAttemptGuards",
       ).observeCustomerManagerQpl(function () {
         return (
           o("WAWebQplFlowWrapper").QPL.markerStart(e, {
-            cancelOnUnload: !0,
+            cancelOnUnload: r,
             instanceKey: t,
             timestamp: n,
             trackedForLoss: !0,
@@ -90,7 +92,7 @@ __d(
         );
       });
       return (
-        r == null &&
+        a == null &&
           o("WAWebCustomerManagerQplAttemptGuards").observeCustomerManagerQpl(
             function () {
               return o("WAWebQplFlowWrapper").QPL.markerDiscard(e, {
@@ -98,7 +100,7 @@ __d(
               });
             },
           ),
-        r === !0
+        a === !0
       );
     }
     ((l.captureCustomerManagerQplTimestamp = s),

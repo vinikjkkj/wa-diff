@@ -12,14 +12,12 @@ __d(
     "WAWebEventsWaitForOfflineDeliveryEnd",
     "WAWebPQGatingUtils",
     "WAWebProcessKeyBundle",
-    "WAWebSignalAddress",
     "WAWebSignalCommonUtils",
     "WAWebSignalProtocolStore",
     "WAWebUserUtils",
     "WAWebWidFactory",
     "WAWebWidToJid",
     "cr:475",
-    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -83,152 +81,152 @@ __d(
         e.length,
       );
       var t = await R(e),
-        a = await L(t),
-        i = new Map();
+        r = await L(t),
+        a = new Map();
       t.forEach(function (e, t) {
-        var n = a[t],
-          r = o("WAWebWidFactory").asUserWidOrThrow(e).toString(),
-          l = i.get(r) || [];
+        var n = r[t],
+          i = o("WAWebWidFactory").asUserWidOrThrow(e).toString(),
+          l = a.get(i) || [];
         if (n != null) {
           var s;
           l.push({ id: (s = e.device) != null ? s : 0, regId: n });
         }
-        i.set(r, l);
+        a.set(i, l);
       });
-      var l = r("justknobx")._("9002"),
-        s = v(i, t, l),
-        _ = s.args,
-        f = s.remap;
-      o("WALogger").LOG(
-        c ||
-          (c = babelHelpers.taggedTemplateLiteralLoose([
-            "fetchResendMissingKeys: start sending fetching iq for ",
-            " wids",
-          ])),
-        e.length,
-      );
-      var g = {
-          userArgs: _,
-          hasKeyFetchPqsupportTrue:
-            o("WAWebPQGatingUtils").isPq1on1MessageEnabled(),
-        },
-        h = null,
-        y =
-          n("cr:475") == null
-            ? await o(
-                "WASmaxPreKeysFetchMissingPreKeysRPC",
-              ).sendFetchMissingPreKeysRPC(g)
-            : await o(
-                "WASmaxPreKeysFetchMissingPreKeysRPC",
-              ).sendFetchMissingPreKeysRPC(g, {
-                onResponse: function (t) {
-                  h = t;
-                },
-              });
-      e: {
-        var C = y;
-        if (
-          ((typeof C == "object" && C !== null) || typeof C == "function") &&
-          C.name === "FetchMissingPreKeysResponseSuccess" &&
-          "value" in C
-        ) {
-          var b = C.value;
-          return (
-            o("WALogger").LOG(
-              d ||
-                (d = babelHelpers.taggedTemplateLiteralLoose([
-                  "fetchResendMissingKeys: start processing keys for ",
-                  " wids",
-                ])),
-              e.length,
-            ),
-            E(b, h, f)
-          );
-          break e;
-        }
-        if (
-          ((typeof C == "object" && C !== null) || typeof C == "function") &&
-          C.name === "FetchMissingPreKeysResponseServerError" &&
-          "value" in C
-        ) {
-          var S = C.value,
-            k = S.errorServerErrors.value;
-          return (
-            o("WALogger").LOG(
-              m ||
-                (m = babelHelpers.taggedTemplateLiteralLoose([
-                  "fetchResendMissingKeys failed: ",
-                  ":",
-                  "",
-                ])),
-              k.code,
-              k.text,
-            ),
-            Promise.reject(
-              new (o("WAWebBackendErrors").ServerStatusCodeError)(
-                Number(k.code),
+      var i = v(a, t),
+        l = i.args,
+        s = i.remap;
+      if (l.length !== 0) {
+        o("WALogger").LOG(
+          c ||
+            (c = babelHelpers.taggedTemplateLiteralLoose([
+              "fetchResendMissingKeys: start sending fetching iq for ",
+              " wids",
+            ])),
+          e.length,
+        );
+        var _ = {
+            userArgs: l,
+            hasKeyFetchPqsupportTrue:
+              o("WAWebPQGatingUtils").isPq1on1MessageEnabled(),
+          },
+          f = null,
+          g =
+            n("cr:475") == null
+              ? await o(
+                  "WASmaxPreKeysFetchMissingPreKeysRPC",
+                ).sendFetchMissingPreKeysRPC(_)
+              : await o(
+                  "WASmaxPreKeysFetchMissingPreKeysRPC",
+                ).sendFetchMissingPreKeysRPC(_, {
+                  onResponse: function (t) {
+                    f = t;
+                  },
+                });
+        e: {
+          var h = g;
+          if (
+            ((typeof h == "object" && h !== null) || typeof h == "function") &&
+            h.name === "FetchMissingPreKeysResponseSuccess" &&
+            "value" in h
+          ) {
+            var y = h.value;
+            return (
+              o("WALogger").LOG(
+                d ||
+                  (d = babelHelpers.taggedTemplateLiteralLoose([
+                    "fetchResendMissingKeys: start processing keys for ",
+                    " wids",
+                  ])),
+                e.length,
+              ),
+              E(y, f, s)
+            );
+            break e;
+          }
+          if (
+            ((typeof h == "object" && h !== null) || typeof h == "function") &&
+            h.name === "FetchMissingPreKeysResponseServerError" &&
+            "value" in h
+          ) {
+            var C = h.value,
+              b = C.errorServerErrors.value;
+            return (
+              o("WALogger").LOG(
+                m ||
+                  (m = babelHelpers.taggedTemplateLiteralLoose([
+                    "fetchResendMissingKeys failed: ",
+                    ":",
+                    "",
+                  ])),
+                b.code,
+                b.text,
+              ),
+              Promise.reject(
+                new (o("WAWebBackendErrors").ServerStatusCodeError)(
+                  Number(b.code),
+                  b.text,
+                ),
+              )
+            );
+            break e;
+          }
+          if (
+            ((typeof h == "object" && h !== null) || typeof h == "function") &&
+            h.name === "FetchMissingPreKeysResponseRequestError" &&
+            "value" in h
+          ) {
+            var S = h.value,
+              k = S.errorRequestErrorsFetch.value;
+            return (
+              o("WALogger").LOG(
+                p ||
+                  (p = babelHelpers.taggedTemplateLiteralLoose([
+                    "fetchResendMissingKeys failed: ",
+                    ":",
+                    "",
+                  ])),
+                k.code,
                 k.text,
               ),
-            )
+              Promise.reject(
+                new (o("WAWebBackendErrors").ServerStatusCodeError)(
+                  Number(k.code),
+                  k.text,
+                ),
+              )
+            );
+            break e;
+          }
+          throw Error(
+            "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+              h,
           );
-          break e;
         }
-        if (
-          ((typeof C == "object" && C !== null) || typeof C == "function") &&
-          C.name === "FetchMissingPreKeysResponseRequestError" &&
-          "value" in C
-        ) {
-          var I = C.value,
-            T = I.errorRequestErrorsFetch.value;
-          return (
-            o("WALogger").LOG(
-              p ||
-                (p = babelHelpers.taggedTemplateLiteralLoose([
-                  "fetchResendMissingKeys failed: ",
-                  ":",
-                  "",
-                ])),
-              T.code,
-              T.text,
-            ),
-            Promise.reject(
-              new (o("WAWebBackendErrors").ServerStatusCodeError)(
-                Number(T.code),
-                T.text,
-              ),
-            )
-          );
-          break e;
-        }
-        throw Error(
-          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            C,
-        );
       }
     }
-    function v(e, t, n) {
-      var r = new Map();
+    function v(e, t) {
+      var n = new Map();
       e.forEach(function (e, t) {
-        var a,
-          i = o("WAWebWidFactory").createUserWidOrThrow(t),
-          l = n
-            ? o("WAWebWidFactory").asUserWidOrThrow(
-                o("WAWebSignalAddress").resolveLidDeviceWid(i),
-              )
-            : i,
-          s = l.toString(),
-          u = (a = r.get(s)) != null ? a : { user: l, devices: new Map() };
-        (e.forEach(function (e) {
-          u.devices.has(e.id) || u.devices.set(e.id, e.regId);
-        }),
-          r.set(s, u));
+        var r,
+          a = o("WAWebWidFactory").createUserWidOrThrow(t),
+          i = o("WAWebSignalCommonUtils").resolveLidDeviceWid(a);
+        if (i != null) {
+          var l = o("WAWebWidFactory").asUserWidOrThrow(i),
+            s = l.toString(),
+            u = (r = n.get(s)) != null ? r : { user: l, devices: new Map() };
+          (e.forEach(function (e) {
+            u.devices.has(e.id) || u.devices.set(e.id, e.regId);
+          }),
+            n.set(s, u));
+        }
       });
-      var a = [];
+      var r = [];
       return (
-        r.forEach(function (e) {
+        n.forEach(function (e) {
           var t = e.devices,
             n = e.user;
-          a.push({
+          r.push({
             userJid: o("WAWebWidToJid").widToUserJid(
               o("WAWebWidFactory").asUserWidOrThrow(n),
             ),
@@ -243,29 +241,31 @@ __d(
             }),
           });
         }),
-        { args: a, remap: n ? S(e, t) : null }
+        { args: r, remap: S(e, t) }
       );
     }
     function S(e, t) {
       var n = new Map();
       e.forEach(function (e, t) {
         var r = o("WAWebWidFactory").createUserWidOrThrow(t),
-          a = o("WAWebWidFactory").asUserWidOrThrow(
-            o("WAWebSignalAddress").resolveLidDeviceWid(r),
-          ),
-          i = a.toString();
-        (r.equals(a) || !n.has(i)) && n.set(i, r);
+          a = o("WAWebSignalCommonUtils").resolveLidDeviceWid(r);
+        if (a != null) {
+          var i = o("WAWebWidFactory").asUserWidOrThrow(a),
+            l = i.toString();
+          (r.equals(i) || !n.has(l)) && n.set(l, r);
+        }
       });
       var r = new Map();
       return (
         t.forEach(function (e) {
           var t,
             n = o("WAWebWidFactory").asUserWidOrThrow(e),
-            a = o("WAWebWidFactory").asUserWidOrThrow(
-              o("WAWebSignalAddress").resolveLidDeviceWid(n),
-            ),
-            i = a.toString() + ":" + ((t = e.device) != null ? t : 0);
-          (n.equals(a) || !r.has(i)) && r.set(i, n);
+            a = o("WAWebSignalCommonUtils").resolveLidDeviceWid(n);
+          if (a != null) {
+            var i = o("WAWebWidFactory").asUserWidOrThrow(a),
+              l = i.toString() + ":" + ((t = e.device) != null ? t : 0);
+            (n.equals(i) || !r.has(l)) && r.set(l, n);
+          }
         }),
         { requestedUserByDeviceKey: r, requestedUserByWireKey: n }
       );
@@ -480,9 +480,9 @@ __d(
       }
     }
     function k(e, t, n) {
-      var r, o;
-      if (n == null) return e;
-      var a = e.toString();
+      var r,
+        o,
+        a = e.toString();
       return (r =
         (o = n.requestedUserByDeviceKey.get(a + ":" + t)) != null
           ? o

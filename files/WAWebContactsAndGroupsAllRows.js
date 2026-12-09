@@ -3,16 +3,18 @@ __d(
   [
     "WATimeUtils",
     "WAWebChatSortTime",
+    "WAWebContactsAndGroupsAllDetails",
     "WAWebContactsAndGroupsCommonGroupCounts",
     "WAWebContactsAndGroupsContacts",
     "WAWebContactsAndGroupsMyCommunities",
     "WAWebContactsAndGroupsNameLetter",
+    "WAWebContactsAndGroupsShownText",
   ],
   function (t, n, r, o, a, i, l) {
     var e = 0;
     function s(e, t, n) {
       var r = c(t),
-        o = g(e),
+        o = h(e, t === "details" || t === "detailsDescending"),
         a = function (t, n) {
           return r(o(t), o(n));
         },
@@ -29,7 +31,7 @@ __d(
             }),
           )
           .sort(a),
-        l = y(
+        l = C(
           e.contacts.map(function (e) {
             return { contact: e, kind: "contact" };
           }),
@@ -112,12 +114,26 @@ __d(
                         t(e.nameKey, n.nameKey)
                       );
                     }
-                  : (function () {
-                      throw Error(
-                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                          e,
-                      );
-                    })();
+                  : e === "details"
+                    ? g(
+                        o(
+                          "WAWebContactsAndGroupsShownText",
+                        ).createShownTextComparator(!1),
+                        t,
+                      )
+                    : e === "detailsDescending"
+                      ? g(
+                          o(
+                            "WAWebContactsAndGroupsShownText",
+                          ).createShownTextComparator(!0),
+                          t,
+                        )
+                      : (function () {
+                          throw Error(
+                            "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                              e,
+                          );
+                        })();
     }
     function d(e) {
       return e === "name"
@@ -132,12 +148,16 @@ __d(
                 ? "groupsInCommon"
                 : e === "groupsInCommonAscending"
                   ? "groupsInCommonAscending"
-                  : (function () {
-                      throw Error(
-                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                          e,
-                      );
-                    })();
+                  : e === "details"
+                    ? "phone"
+                    : e === "detailsDescending"
+                      ? "phoneDescending"
+                      : (function () {
+                          throw Error(
+                            "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                              e,
+                          );
+                        })();
     }
     function m(e) {
       return e === "name" || e === "nameAscending"
@@ -150,24 +170,18 @@ __d(
               ? "groupsInCommon"
               : e === "groupsInCommonAscending"
                 ? "groupsInCommonAscending"
-                : "recent";
+                : e === "phone"
+                  ? "details"
+                  : e === "phoneDescending"
+                    ? "detailsDescending"
+                    : "recent";
     }
     function p(e) {
       return e === "name"
         ? "name"
         : e === "nameDescending"
           ? "nameDescending"
-          : e === "recent" ||
-              e === "recentAscending" ||
-              e === "groupsInCommon" ||
-              e === "groupsInCommonAscending"
-            ? "recent"
-            : (function () {
-                throw Error(
-                  "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                    e,
-                );
-              })();
+          : "recent";
     }
     function _(e) {
       return [].concat(
@@ -197,16 +211,25 @@ __d(
           : e;
       });
     }
-    function g(e) {
-      var t = new Map();
-      return function (n) {
-        var r = t.get(n);
-        if (r != null) return r;
-        var o = h(n, e);
-        return (t.set(n, o), o);
+    function g(e, t) {
+      return function (n, r) {
+        return e(n.details, r.details) || t(n.nameKey, r.nameKey);
       };
     }
-    function h(t, n) {
+    function h(e, t) {
+      var n = new Map();
+      return function (r) {
+        var a = n.get(r);
+        if (a != null) return a;
+        var i = babelHelpers.extends({}, y(r, e), {
+          details: t
+            ? o("WAWebContactsAndGroupsAllDetails").getAllDetailsText(r)
+            : "",
+        });
+        return (n.set(r, i), i);
+      };
+    }
+    function y(t, n) {
       var r = n.commonGroupCounts,
         a =
           r === void 0
@@ -282,7 +305,7 @@ __d(
         );
       })(t);
     }
-    function y(e, t, n) {
+    function C(e, t, n) {
       var r = [],
         o = 0;
       return (

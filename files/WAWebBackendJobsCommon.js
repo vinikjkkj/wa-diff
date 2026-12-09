@@ -126,6 +126,8 @@ __d(
               .INTERACTIVE_RESPONSE_NFM;
           case o("WAWebBackendJobs.flow").EncMediaType.GroupHistory:
             return o("WAWebWamEnumMediaType").MEDIA_TYPE.GROUP_HISTORY;
+          case o("WAWebBackendJobs.flow").EncMediaType.History:
+            return o("WAWebWamEnumMediaType").MEDIA_TYPE.NONE;
           case o("WAWebBackendJobs.flow").EncMediaType.Music:
             return o("WAWebWamEnumMediaType").MEDIA_TYPE.NONE;
           case o("WAWebBackendJobs.flow").EncMediaType.Collection:

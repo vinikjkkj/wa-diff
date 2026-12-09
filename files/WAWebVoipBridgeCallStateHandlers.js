@@ -67,8 +67,9 @@ __d(
       D,
       x,
       $,
-      P = $ || ($ = o("react"));
-    function N(e, t) {
+      P,
+      N = P || (P = o("react"));
+    function M(e, t) {
       if (e != null && e !== "") return e;
       if (t != null && o("WAWebMsgGetters").getIsCallLink(t) === !0) {
         var n = o("WAWebMsgGetters").getCallLinkToken(t);
@@ -76,7 +77,7 @@ __d(
       }
       return null;
     }
-    function M(e, t, n) {
+    function w(e, t, n) {
       if (e != null) {
         var a = new Set(
             e.map(function (e) {
@@ -103,15 +104,15 @@ __d(
           );
       }
     }
-    var w = {
+    var A = {
         setCallState: async function (n) {
           var t,
             a = n.callInfo,
             i = n.callState;
           if (
             (o("WAWebVoipCallStateUtils").isCallTerminal(i) &&
-              (O(a.callId, a.linkToken, r("WAWebCallCollection").activeCall),
-              W(a.callId)),
+              (B(a.callId, a.linkToken, r("WAWebCallCollection").activeCall),
+              q(a.callId)),
             (!r("WAWebEnvironment").isWindows ||
               o("WAWebVoipGatingUtils").isWinHybridPlusEnabled()) &&
               o("WAWebVoipUiManager").setupVoipActiveCallChangeListener(),
@@ -130,7 +131,7 @@ __d(
           var l = o(
               "WAWebVoipOngoingCallCollection",
             ).WAWebVoipOngoingCallCollection.getByCallId(a.callId),
-            s = N(a.linkToken, l),
+            s = M(a.linkToken, l),
             h = s != null && s !== "";
           if (r("WAWebCallCollection").activeCall == null) {
             (o("WALogger").LOG(
@@ -386,7 +387,7 @@ __d(
                 o("WAWebVoipCallStateUtils").isCallConnected(i),
               ));
           else if (!o("WAWebVoipCallStateUtils").isCallTerminal(i)) {
-            var M;
+            var N;
             o("WALogger").WARN(
               g ||
                 (g = babelHelpers.taggedTemplateLiteralLoose([
@@ -397,9 +398,9 @@ __d(
                 ])),
               i,
               String(
-                (M = r("WAWebCallCollection").activeCall) == null
+                (N = r("WAWebCallCollection").activeCall) == null
                   ? void 0
-                  : M.id,
+                  : N.id,
               ),
               String(a.callId),
             );
@@ -422,24 +423,24 @@ __d(
             var w = await o(
                 "WAWebVoipActionWriteCallLogCallStateChanged",
               ).generateCallLogFromCallStateChangedEvent(a),
-              B = r("WAWebCallCollection").activeCall;
+              A = r("WAWebCallCollection").activeCall;
             (w != null &&
-              B != null &&
-              B.id === a.callId &&
+              A != null &&
+              A.id === a.callId &&
               (a.isCaller ||
                 o("WAWebVoipActivityTracker").trackActivity(
                   o("WAWebVoipActivityTracker").VoipActivity
                     .INCOMING_CALL_MSG_READY,
                 ),
-              (B.msg = w),
-              B.trigger(
+              (A.msg = w),
+              A.trigger(
                 o("WAWebVoipEventConstants").getChangeEvent(
                   o("WAWebVoipEventConstants").VoipCallModelEvents.MSG,
                 ),
               )),
-              w != null && a.isCaller && !h && F(a.callId, w),
+              w != null && a.isCaller && !h && O(a.callId, w),
               o("WAWebVoipCallStateUtils").isCallTerminal(i) &&
-                A.delete(a.callId));
+                F.delete(a.callId));
           }
         },
         handleVideoStateChange: function (t) {
@@ -680,7 +681,7 @@ __d(
               (i.groupCallParticipantsConnected = c),
               (i.groupCallParticipantStates = d),
               i.setGroupParticipantMediaStates(p, _),
-              M(l, u, d),
+              w(l, u, d),
               o("WALogger").LOG(
                 b ||
                   (b = babelHelpers.taggedTemplateLiteralLoose([
@@ -777,6 +778,22 @@ __d(
               o("WAWebVoipWaCallEnums").CallFailedReason.RelayBindsFailed,
             ));
         },
+        handleRelaysUnreachable: function (t) {
+          var e = t.areRelaysUnreachable,
+            n = t.callId,
+            a = r("WAWebCallCollection").activeCall;
+          a == null ||
+            a.id !== n ||
+            (o("WALogger").LOG(
+              R ||
+                (R = babelHelpers.taggedTemplateLiteralLoose([
+                  "voip: handleRelaysUnreachable: ",
+                  "",
+                ])),
+              String(e),
+            ),
+            a.setRelaysUnreachable(e));
+        },
         handleScreenShareStateChange: function (t) {
           var e = r("WAWebCallCollection").activeCall;
           if (e) {
@@ -798,7 +815,7 @@ __d(
                 o("WAWebVoipWaCallEnums").ScreenShareEndReason.TakeOver &&
                 (e.setSelfScreenShareRejected(!0),
                 o("WAWebToastManager").ToastManager.open(
-                  P.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
+                  N.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
                 ))),
               !n &&
                 t.state ===
@@ -814,7 +831,7 @@ __d(
                 ) &&
                 e.tryMarkScreenShareUpdateAppModalShown() &&
                 o("WAWebModalManager").ModalManager.open(
-                  P.jsx(r("WAWebVoipScreenShareUpdateAppModal.react"), {}),
+                  N.jsx(r("WAWebVoipScreenShareUpdateAppModal.react"), {}),
                 ));
           }
         },
@@ -833,7 +850,7 @@ __d(
                   ? o("WAWebVoipPopoutModalManager").VoipPopoutModalManager
                   : o("WAWebModalManager").ModalManager;
               a.open(
-                P.jsx(
+                N.jsx(
                   o("WAWebVoipCameraAutoOffModal.react")
                     .WAWebVoipCameraAutoOffModal,
                   {
@@ -872,12 +889,12 @@ __d(
             t.callLinkState === o("WAWebVoipWaCallEnums").CallLinkState.None
           ) {
             var a = r("WAWebCallCollection").activeCall;
-            O(t.linkToken, null, a);
-            var i = B(a, t.linkToken);
+            B(t.linkToken, null, a);
+            var i = W(a, t.linkToken);
             i != null &&
               (o("WALogger").LOG(
-                R ||
-                  (R = babelHelpers.taggedTemplateLiteralLoose([
+                L ||
+                  (L = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: Call link state is None, clearing active call",
                   ])),
               ),
@@ -900,8 +917,8 @@ __d(
           if (l == null) {
             var u;
             o("WALogger").LOG(
-              L ||
-                (L = babelHelpers.taggedTemplateLiteralLoose([
+              E ||
+                (E = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: Creating new call model for call link",
                 ])),
             );
@@ -925,8 +942,8 @@ __d(
           } else {
             var d;
             (o("WALogger").LOG(
-              E ||
-                (E = babelHelpers.taggedTemplateLiteralLoose([
+              k ||
+                (k = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: Updating existing call with call link state ",
                   "",
                 ])),
@@ -982,13 +999,13 @@ __d(
         },
         handleWaitingRoomDenied: function (t) {
           (o("WALogger").LOG(
-            k ||
-              (k = babelHelpers.taggedTemplateLiteralLoose([
+            I ||
+              (I = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: handleWaitingRoomDenied",
               ])),
           ),
             o("WAWebToastManager").ToastManager.open(
-              P.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
+              N.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
             ));
           var e = r("WAWebCallCollection").activeCall;
           e != null &&
@@ -1006,8 +1023,8 @@ __d(
             a = t.isWaitingRoomEnabled,
             i = t.waitingRoomFilter;
           o("WALogger").LOG(
-            I ||
-              (I = babelHelpers.taggedTemplateLiteralLoose([
+            T ||
+              (T = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: handleIsInWaitingRoomChanged: inWR=",
                 ", enabled=",
                 ", admin=",
@@ -1044,8 +1061,8 @@ __d(
             l = t.waitingRoomUsers,
             s = t.waitingRoomUsersCount;
           o("WALogger").LOG(
-            T ||
-              (T = babelHelpers.taggedTemplateLiteralLoose([
+            D ||
+              (D = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: handleWaitingRoomStateChanged: enabled=",
                 ", admin=",
                 ", inWR=",
@@ -1088,8 +1105,8 @@ __d(
         },
         handleMuteRequestFailed: function () {
           (o("WALogger").LOG(
-            D ||
-              (D = babelHelpers.taggedTemplateLiteralLoose([
+            x ||
+              (x = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: handleMuteRequestFailed",
               ])),
           ),
@@ -1108,8 +1125,8 @@ __d(
             a.id !== e ||
             (a.isDualStreamSsEnabled !== n &&
               (o("WALogger").LOG(
-                x ||
-                  (x = babelHelpers.taggedTemplateLiteralLoose([
+                $ ||
+                  ($ = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: isDualStreamSsEnabled ",
                     " -> ",
                     "",
@@ -1144,8 +1161,8 @@ __d(
           }
         },
       },
-      A = new Map();
-    function F(e, t) {
+      F = new Map();
+    function O(e, t) {
       var n;
       if (
         !(
@@ -1156,8 +1173,8 @@ __d(
         )
       ) {
         var a =
-          (n = A.get(e)) != null ? n : { invited: null, dispatched: new Set() };
-        if ((A.set(e, a), a.invited == null)) {
+          (n = F.get(e)) != null ? n : { invited: null, dispatched: new Set() };
+        if ((F.set(e, a), a.invited == null)) {
           var i,
             l = ((i = t.callParticipants) != null ? i : [])
               .map(function (e) {
@@ -1184,14 +1201,14 @@ __d(
           }));
       }
     }
-    function O(e, t, n) {
+    function B(e, t, n) {
       if (r("justknobx")._("5756"))
-        for (var a of q(e, t, n))
+        for (var a of U(e, t, n))
           o(
             "WAWebVoipPermissionCheckCaptureRegistry",
           ).releasePermissionCheckCaptures(a);
     }
-    function B(e, t) {
+    function W(e, t) {
       return (e == null ? void 0 : e.isCallLink) !== !0
         ? null
         : r("justknobx")._("5756")
@@ -1200,29 +1217,29 @@ __d(
             : null
           : e;
     }
-    function W(e) {
+    function q(e) {
       var t = r("WAWebCallCollection").activeCall;
       (t == null || t.id === e) &&
         o("WAWebVoipBridgeMediaStreamHelpers").clearCameraGrantWindow();
     }
-    function q(e, t, n) {
+    function U(e, t, n) {
       var r = n != null && n.id === e ? n : null,
         o = n != null && n.id !== e ? n : null,
         a = new Set();
       return (
-        U(a, e, o),
-        U(a, t, o),
-        U(a, r == null ? void 0 : r.callLinkToken, null),
+        V(a, e, o),
+        V(a, t, o),
+        V(a, r == null ? void 0 : r.callLinkToken, null),
         a
       );
     }
-    function U(e, t, n) {
+    function V(e, t, n) {
       t == null ||
         t === "" ||
         (n != null && (n.id === t || n.callLinkToken === t)) ||
         e.add(t);
     }
-    l.VoipBridgeCallStateHandlers = w;
+    l.VoipBridgeCallStateHandlers = A;
   },
   226,
 );

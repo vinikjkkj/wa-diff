@@ -35,8 +35,10 @@ __d(
         string: {
           action: e.action,
           field: p(c, e.field),
+          onboarding_step: e.onboardingStep,
           scope: e.scope,
           surface: p(u, e.surface),
+          transition: e.transition,
           write_origin: e.writeOrigin,
         },
       };

@@ -298,19 +298,21 @@ __d(
         u = t.msgMeta,
         c = t.reparsing;
       await z(e, s, a);
-      var d = e.renderableMsgs;
+      var d = e.renderableMsgs,
+        m = e.senderKey;
       o("WAWebHandleMsgValidate").renderableMessagesValidation({
         renderableMsgs: d,
         msgMeta: u,
         info: s,
         proto: n,
         bizInfo: i,
+        hasParsedSenderKey: m != null,
         e2eInfo: c === !0 ? null : l,
       });
-      var m = c !== !0 && !a;
+      var p = c !== !0 && !a;
       (o("WAWebHandleMsgValidate").logAddPixKeyOfferReceipt({
         info: s,
-        isFirstReceipt: m,
+        isFirstReceipt: p,
         isQuarantined: r.type !== "NoQuarantine",
         proto: n,
         renderableMsgs: d,
@@ -320,7 +322,7 @@ __d(
           proto: n,
           renderableMsgs: d,
         }),
-        m &&
+        p &&
           (await o("WAWebValidateReceivedOrgStatus").validateReceivedOrgStatus(
             s,
             d[0],
@@ -568,6 +570,7 @@ __d(
         info: i,
         proto: g,
         bizInfo: t,
+        hasParsedSenderKey: v.senderKey != null,
         e2eInfo: null,
       }),
         o("WAWebHandleMsgValidate").validateAddPixKeyOfferSender({
@@ -648,40 +651,45 @@ __d(
         : V(e, { plaintext: c, proto: d, scheduledMsgViewMode: null }, m);
     }
     async function V(e, t, n) {
-      var r = e.info,
-        a = e.msgMeta,
-        i = e.reportingTokenInfo;
-      (a == null ? void 0 : a.appdata) != null &&
-        o("WAWebHandleMsgValidate").rejectAppdataMismatch(
-          a.appdata,
-          "conditional_reveal",
-        );
-      var l = await o(
+      var r = e.e2eInfo,
+        a = e.info,
+        i = e.msgMeta,
+        l = e.reportingTokenInfo;
+      (o("WAWebHandleMsgValidate").validateConditionalRevealGroupHistoryLabel(
+        i,
+        r,
+      ),
+        (i == null ? void 0 : i.appdata) != null &&
+          o("WAWebHandleMsgValidate").rejectAppdataMismatch(
+            i.appdata,
+            "conditional_reveal",
+          ));
+      var s = await o(
         "WAWebScheduledMsgReceivePreProcess",
       ).preProcessIncomingScheduledMsg({
         conditionalRevealMessage: n,
-        info: r,
-        msgMeta: a,
+        info: a,
+        msgMeta: i,
         plaintext: t.plaintext,
         proto: t.proto,
-        reportingTokenInfo: i,
+        reportingTokenInfo: l,
       });
-      if (l.skipProcessing) return null;
-      var s = l.plaintext,
-        u = l.proto,
-        c = l.scheduledMsgViewMode;
+      if (s.skipProcessing) return null;
+      var u = s.plaintext,
+        c = s.proto,
+        d = s.scheduledMsgViewMode;
       return (
-        u !== t.proto &&
+        c !== t.proto &&
           (o(
             "WAWebVerifyProtobufMsgObjectKeys",
-          ).verifyProtobufMessageObjectKeys(u),
+          ).verifyProtobufMessageObjectKeys(c),
           o("WAWebMessageSecretLocationUtils").verifyTopLevelMessageSecret({
             context: o("WAWebMessageSecretLocationUtils")
               .MessageSecretCheckContext.Receiver,
-            proto: u,
-            stanzaId: r.externalId,
+            proto: c,
+            stanzaId: a.externalId,
           })),
-        { plaintext: s, proto: u, scheduledMsgViewMode: c }
+        { plaintext: u, proto: c, scheduledMsgViewMode: d }
       );
     }
     function H(e, t, n) {

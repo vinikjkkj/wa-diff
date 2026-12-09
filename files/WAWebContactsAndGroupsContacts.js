@@ -9,9 +9,11 @@ __d(
     "WAWebContactComparator",
     "WAWebContactGetters",
     "WAWebContactsAndGroupsCommonGroupCounts",
+    "WAWebContactsAndGroupsContactDisplay",
     "WAWebContactsAndGroupsGroupInteractions",
     "WAWebContactsAndGroupsNameLetter",
     "WAWebContactsAndGroupsPresence",
+    "WAWebContactsAndGroupsShownText",
     "WAWebContactsAndGroupsThisWeek",
     "WAWebFavoriteCollection",
     "WAWebFormatConfiguration",
@@ -66,12 +68,26 @@ __d(
                 ? g(y, r, !1)
                 : _ === "groupsInCommonAscending"
                   ? g(y, r, !0)
-                  : (function () {
-                      throw Error(
-                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                          _,
-                      );
-                    })();
+                  : _ === "phone"
+                    ? o("WAWebContactsAndGroupsShownText").sortByShownText(
+                        y,
+                        o("WAWebContactsAndGroupsContactDisplay")
+                          .getContactsAndGroupsPhoneOrUsername,
+                        !1,
+                      )
+                    : _ === "phoneDescending"
+                      ? o("WAWebContactsAndGroupsShownText").sortByShownText(
+                          y,
+                          o("WAWebContactsAndGroupsContactDisplay")
+                            .getContactsAndGroupsPhoneOrUsername,
+                          !0,
+                        )
+                      : (function () {
+                          throw Error(
+                            "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                              _,
+                          );
+                        })();
     }
     function m(e) {
       return e === "groupsInCommon" || e === "groupsInCommonAscending";

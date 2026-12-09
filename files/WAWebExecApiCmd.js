@@ -73,6 +73,7 @@ __d(
     "WAWebOpenChatFlow.react",
     "WAWebOpenChatWithContactAction",
     "WAWebOpenNewsletterTab",
+    "WAWebOrgGatingUtils",
     "WAWebPrimaryFeaturesModel",
     "WAWebProfilePicThumbCollection",
     "WAWebReleaseToEventLoop",
@@ -154,12 +155,13 @@ __d(
       A,
       F,
       O,
-      B = O || (O = o("react")),
-      W = (e = n("cr:19328")) != null ? e : {},
-      q = W.handleCallActiveDeeplink,
-      U = (u = n("cr:17104")) != null ? u : {},
-      V = U.handleClickCallLink;
-    function H(e, t) {
+      B,
+      W = B || (B = o("react")),
+      q = (e = n("cr:19328")) != null ? e : {},
+      U = q.handleCallActiveDeeplink,
+      V = (u = n("cr:17104")) != null ? u : {},
+      H = V.handleClickCallLink;
+    function G(e, t) {
       return t === !0 &&
         o("WAWebCallUserJourneyGating").isCallUserJourneyLoggingEnabled()
         ? o("WAWebWamEnumLobbyEntryPointType").LOBBY_ENTRY_POINT_TYPE
@@ -170,7 +172,7 @@ __d(
           : o("WAWebWamEnumLobbyEntryPointType").LOBBY_ENTRY_POINT_TYPE
               .CALL_LINK_INTERNAL;
     }
-    function G(e, t) {
+    function z(e, t) {
       var n =
         e != null ||
         t ===
@@ -178,7 +180,7 @@ __d(
             .SMB_DATA_SHARING_ALLOWED_SOURCE;
       return n ? null : "WA_ME_LINK";
     }
-    async function z(e, t) {
+    async function j(e, t) {
       var n;
       try {
         n = o("WAWebWidFactory").createUserWidOrThrow(e + "@c.us");
@@ -203,7 +205,7 @@ __d(
               ])),
           )
           .sendLogs("calling-deep-links-self-call"),
-          await j(n));
+          await K(n));
         return;
       }
       if (
@@ -216,7 +218,7 @@ __d(
           n,
           "after_ask",
         ) &&
-        (await j(n)) &&
+        (await K(n)) &&
         o("WAWebVoipOutgoingCallConsent").canStartDeepLinkCall(n, "after_ask")
       )
         try {
@@ -243,7 +245,7 @@ __d(
             .sendLogs("calling-deep-link-start-call-failed");
         }
     }
-    async function j(e) {
+    async function K(e) {
       try {
         var t = await o("WAWebFindChatAction").findOrCreateLatestChat(
             e,
@@ -273,7 +275,7 @@ __d(
         );
       }
     }
-    function K(e) {
+    function Q(e) {
       var t,
         a = e.cmdData,
         i = e.isCallLinkCreationJoin,
@@ -294,7 +296,7 @@ __d(
           var p = a.data;
           return (
             o("WAWebModalManager").ModalManager.open(
-              B.jsx(
+              W.jsx(
                 o("WAWebGroupInviteLinkModalLoadable.react")
                   .WAWebGroupInviteLinkModalLoadable,
                 { groupCode: p.code, source: "invite_link" },
@@ -311,18 +313,18 @@ __d(
         }
         case "CATALOG": {
           o("WAWebCmd").Cmd.closeStatusViewer();
-          var F = a.data,
-            O = F.catalogOwnerJid,
-            W = F.partnertoken,
-            U = F.utm;
+          var O = a.data,
+            B = O.catalogOwnerJid,
+            q = O.partnertoken,
+            V = O.utm;
           return (
             o("WAWebExecApiCmdHelpers").externalCtxAuthoriseWAChatIfEnabled({
-              chatId: o("WAWebWidFactory").createWid(O),
+              chatId: o("WAWebWidFactory").createWid(B),
               deepLinkType: a.resultType,
               isExternal: l,
-              partnerToken: W,
+              partnerToken: q,
             }),
-            o("WAWebExecApiCmdHelpers").openChatAndCatalog(O, U),
+            o("WAWebExecApiCmdHelpers").openChatAndCatalog(B, V),
             o("WAWebExecApiCmdHelpers").submitDeepLinkOpenWamEvent({
               deepLinkType: o("WAWebWamEnumDeepLinkType").DEEP_LINK_TYPE
                 .DEEP_LINK_CATALOG,
@@ -333,19 +335,19 @@ __d(
         }
         case "PRODUCT": {
           o("WAWebCmd").Cmd.closeStatusViewer();
-          var j = a.data,
-            K = j.businessOwnerJid,
-            X = j.partnertoken,
-            Y = j.productId,
-            J = j.utm;
+          var K = a.data,
+            Q = K.businessOwnerJid,
+            Y = K.partnertoken,
+            J = K.productId,
+            Z = K.utm;
           return (
             o("WAWebExecApiCmdHelpers").externalCtxAuthoriseWAChatIfEnabled({
-              chatId: o("WAWebWidFactory").createWid(K),
+              chatId: o("WAWebWidFactory").createWid(Q),
               deepLinkType: a.resultType,
               isExternal: l,
-              partnerToken: X,
+              partnerToken: Y,
             }),
-            o("WAWebExecApiCmdHelpers").openChatAndProduct(K, Y, J),
+            o("WAWebExecApiCmdHelpers").openChatAndProduct(Q, J, Z),
             o("WAWebExecApiCmdHelpers").submitDeepLinkOpenWamEvent({
               deepLinkType: o("WAWebWamEnumDeepLinkType").DEEP_LINK_TYPE
                 .DEEP_LINK_PRODUCT,
@@ -356,36 +358,36 @@ __d(
         }
         case "MSG_SEND": {
           o("WAWebCmd").Cmd.closeStatusViewer();
-          var Z = a.data,
-            ee = Z.attachmentUris,
-            te = Z.conversionTuple,
-            ne = Z.ctwaContextLinkData,
-            re = Z.customUrl,
-            oe = Z.fromDefaultProtocol,
-            ae = Z.lid,
-            ie = Z.phone,
-            le = Z.text,
-            se = Z.type,
-            ue = Z.username,
-            ce = Z.utm,
-            de = null;
-          (te == null ? void 0 : te.conversionSource) === "sharesheet" &&
-            (de = ae);
-          var me = re != null || se === "business_profile",
-            pe = ue != null;
-          if (!r("isStringNullOrEmpty")(ie) || me || pe) {
-            var _e = function (t) {
+          var ee = a.data,
+            te = ee.attachmentUris,
+            ne = ee.conversionTuple,
+            re = ee.ctwaContextLinkData,
+            oe = ee.customUrl,
+            ae = ee.fromDefaultProtocol,
+            ie = ee.lid,
+            le = ee.phone,
+            se = ee.text,
+            ue = ee.type,
+            ce = ee.username,
+            de = ee.utm,
+            me = null;
+          (ne == null ? void 0 : ne.conversionSource) === "sharesheet" &&
+            (me = ie);
+          var pe = oe != null || ue === "business_profile",
+            _e = ce != null;
+          if (!r("isStringNullOrEmpty")(le) || pe || _e) {
+            var fe = function (t) {
                 var e = t.chat,
                   n = t.widLookupMethod;
-                te &&
+                ne &&
                   o(
                     "WAWebCTWATrackingPayloadUtils",
-                  ).handleChatConversationOpenedWithNewMessage(e, te);
+                  ).handleChatConversationOpenedWithNewMessage(e, ne);
                 var r = n === "customUrl";
                 (r &&
                   (o("WAWebCustomUrlLogEvents").logClickOnCustomUrl(e),
                   o("WAWebCustomUrlLogEvents").logMessageSentByCustomUrl(e)),
-                  ce && o("WAWebUpdateUtmAction").addUtmToChat(e.id, ce),
+                  de && o("WAWebUpdateUtmAction").addUtmToChat(e.id, de),
                   o("WAWebBizBotProfileUtils").isBizBot3pBusinessProfile(
                     e.contact.businessProfile,
                   ) && o("WAWebBizBotLogging").logBizBot3pDeepLinkClickEvent(),
@@ -397,7 +399,7 @@ __d(
                     isExternal: l,
                     partnerToken: a.data.partnertoken,
                   }),
-                  le && (e.urlText = !0),
+                  se && (e.urlText = !0),
                   (e.urlNumber = !0),
                   r &&
                     o("WAWebDrawerManager").DrawerManager.openDrawerRight(
@@ -411,7 +413,7 @@ __d(
                               "WAWebWamEnumProfileEntryPoint",
                             ).PROFILE_ENTRY_POINT.CUSTOM_URL_LINK,
                           }
-                        : B.jsx(
+                        : W.jsx(
                             o("WAWebInfoFlowLoadable").InfoFlowLoadable,
                             {
                               chat: e,
@@ -427,10 +429,10 @@ __d(
                           .TABBABLE,
                       },
                     ));
-                var i = Z.signupId;
+                var i = ee.signupId;
                 if (
                   i != null &&
-                  ie != null &&
+                  le != null &&
                   o("WAWebSignupGating").isSignupAGMEnabled()
                 ) {
                   var s;
@@ -441,19 +443,19 @@ __d(
                     o(
                       "WAWebInjectSignupGreetingMessage",
                     ).injectSignupGreetingMessage(
-                      ie,
+                      le,
                       i,
-                      (s = Z.conversionTuple) == null
+                      (s = ee.conversionTuple) == null
                         ? void 0
                         : s.conversionSource,
                     ));
                 }
                 o("WAWebExecApiCmdHelpers").logDefaultProtocolNavigation(
-                  oe,
+                  ae,
                   !0,
                 );
               },
-              fe =
+              ge =
                 d != null
                   ? {
                       handleOnce: function () {
@@ -467,55 +469,55 @@ __d(
                       },
                     }
                   : void 0,
-              ge = pe
+              he = _e
                 ? {
-                    deepLinkHasPhoneNumber: !r("isStringNullOrEmpty")(ie),
-                    deepLinkHasText: !r("isStringNullOrEmpty")(le),
+                    deepLinkHasPhoneNumber: !r("isStringNullOrEmpty")(le),
+                    deepLinkHasText: !r("isStringNullOrEmpty")(se),
                     deepLinkHasUsername: !0,
                     deepLinkHasUsernamePin:
-                      !r("isStringNullOrEmpty")(Z.usernameKey) ||
-                      Z.invalidUsernameKey === !0,
+                      !r("isStringNullOrEmpty")(ee.usernameKey) ||
+                      ee.invalidUsernameKey === !0,
                     deepLinkSessionId: d,
                   }
                 : void 0;
             (o("WAWebModalManager").ModalManager.open(
-              B.jsx(o("WAWebOpenChatFlow.react").OpenChatFlow, {
-                target: o("WAWebExecApiCmdHelpers").getOpenChatFlowProps(Z),
-                msgText: le,
-                onSuccess: _e,
+              W.jsx(o("WAWebOpenChatFlow.react").OpenChatFlow, {
+                target: o("WAWebExecApiCmdHelpers").getOpenChatFlowProps(ee),
+                msgText: se,
+                onSuccess: fe,
                 onError: function () {
                   return o(
                     "WAWebExecApiCmdHelpers",
-                  ).logDefaultProtocolNavigation(oe, !1);
+                  ).logDefaultProtocolNavigation(ae, !1);
                 },
-                ctwaContextLinkData: ne,
-                sendLogAttributes: fe,
-                deepLinkLoggingData: ge,
-                startChatContextEntryPoint: G(
-                  ne,
-                  te == null ? void 0 : te.conversionSource,
+                ctwaContextLinkData: re,
+                sendLogAttributes: ge,
+                deepLinkLoggingData: he,
+                startChatContextEntryPoint: z(
+                  re,
+                  ne == null ? void 0 : ne.conversionSource,
                 ),
               }),
               { transition: "modal-flow" },
             ),
               o("WAWebExecApiCmdHelpers").submitDeepLinkOpenWamEvent({
-                deepLinkType: ne
+                deepLinkType: re
                   ? o("WAWebWamEnumDeepLinkType").DEEP_LINK_TYPE.DEEP_LINK_CTWA
                   : o("WAWebWamEnumDeepLinkType").DEEP_LINK_TYPE.DEEP_LINK_CHAT,
                 isExternal: l,
                 deepLinkSessionId: d,
-                campaign: ce == null ? void 0 : ce.campaign,
+                campaign: de == null ? void 0 : de.campaign,
               }));
           } else {
-            var he = function (t) {
+            var ye = function (t) {
               if (
-                (te == null ? void 0 : te.conversionSource) === "sharesheet"
+                (ne == null ? void 0 : ne.conversionSource) === "sharesheet"
               ) {
-                var e = { msgText: le, urlText: !0 };
+                var e = { msgText: se, urlText: !0 };
                 (t && (e.attachments = t),
-                  de != null && de.length > 0 && (e.preSelectedContactLid = de),
+                  me != null && me.length > 0 && (e.preSelectedContactLid = me),
                   o("WAWebModalManager").ModalManager.open(
-                    B.jsx(
+                    W.jsx(
                       o("WAWebSendMsgModalImplLoadable")
                         .SendMsgModalImplLoadable,
                       babelHelpers.extends({}, e),
@@ -523,10 +525,10 @@ __d(
                     { transition: "modal-flow" },
                   ));
               } else {
-                var n = { msgText: le, urlText: !0 };
+                var n = { msgText: se, urlText: !0 };
                 (t && (n.attachments = t),
                   o("WAWebModalManager").ModalManager.open(
-                    B.jsx(
+                    W.jsx(
                       o("WAWebSendMsgMultiModalLoadable")
                         .SendMsgMultiModalLoadable,
                       babelHelpers.extends({}, n),
@@ -535,25 +537,25 @@ __d(
                   ));
               }
             };
-            ee != null && ee.length > 0
+            te != null && te.length > 0
               ? o("WAWebExecApiCmdHelpers")
-                  .downloadAttachments(ee)
+                  .downloadAttachments(te)
                   .then(function (e) {
-                    he(e);
+                    ye(e);
                   })
                   .finally(r("WAWebNoop"))
-              : he();
-            var ye =
-              (te == null ? void 0 : te.conversionSource) === "sharesheet"
+              : ye();
+            var Ce =
+              (ne == null ? void 0 : ne.conversionSource) === "sharesheet"
                 ? o("WAWebWamEnumDeepLinkType").DEEP_LINK_TYPE
                     .DEEP_LINK_SHARESHEET
                 : o("WAWebWamEnumDeepLinkType").DEEP_LINK_TYPE
                     .DEEP_LINK_MSG_FORWARD;
             o("WAWebExecApiCmdHelpers").submitDeepLinkOpenWamEvent({
-              deepLinkType: ye,
+              deepLinkType: Ce,
               isExternal: l,
               deepLinkSessionId: void 0,
-              campaign: ce == null ? void 0 : ce.campaign,
+              campaign: de == null ? void 0 : de.campaign,
             });
           }
           return !0;
@@ -565,17 +567,17 @@ __d(
             return !1;
           (o("WAWebCmd").Cmd.closeStatusViewer(),
             o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
-              B.jsx(r("WAWebNewCommunityInfoDrawerLoadable"), {}),
+              W.jsx(r("WAWebNewCommunityInfoDrawerLoadable"), {}),
               { focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE },
             ));
-          var Ce = a.data.entrypointType;
+          var be = a.data.entrypointType;
           return (
             o(
               "WAWebCommunityCreationFlowMetricUtils",
             ).UiCommunityCreationAction.startSession(
               o(
                 "WAWebCommunityCreationFlowMetricUtils",
-              ).getDeeplinkEntrypointType(Ce),
+              ).getDeeplinkEntrypointType(be),
             ),
             o(
               "WAWebCommunityCreationFlowMetricUtils",
@@ -603,8 +605,8 @@ __d(
             !0
           );
         case "AVATAR_STICKERPACK": {
-          var be = o("WAWebFaqUrl").getAvatarFaqUrl();
-          return (window.location.replace(be), !0);
+          var ve = o("WAWebFaqUrl").getAvatarFaqUrl();
+          return (window.location.replace(ve), !0);
         }
         case "ADVERTISE": {
           if (!o("WAWebMobilePlatforms").isSMB())
@@ -621,10 +623,10 @@ __d(
                 .sendLogs("ads-api-command-rejected"),
               !1
             );
-          var ve = o(
+          var Se = o(
             "WAWebActiveAccountInfoContext.react",
           ).getActiveAccountInfo();
-          if (ve == null || ve === "not-linked")
+          if (Se == null || Se === "not-linked")
             return (
               o("WALogger")
                 .WARN(
@@ -635,26 +637,26 @@ __d(
                       "",
                     ])),
                   a.resultType,
-                  ve,
+                  Se,
                 )
                 .sendLogs("ads-api-command-rejected"),
               !1
             );
-          var Se = a.data,
-            Re = Se.campaignId,
-            Le = Se.campaignType;
+          var Re = a.data,
+            Le = Re.campaignId,
+            Ee = Re.campaignType;
           return (
             o("WAWebChatlistUtils").handleAdCreation({
               adCreationUrlInput: {
-                activeAccountInfo: ve,
+                activeAccountInfo: Se,
                 sourceAdCreation: o(
                   "WAWebBusinessAdCreationUtils",
-                ).getAdCreationTypeFromCampaignType(Le),
+                ).getAdCreationTypeFromCampaignType(Ee),
               },
               lwiEntryPoint: o(
                 "WAWebBizNativeAdsEntryPointUtils",
-              ).getLwiEntryPointFromCampaignType(Le),
-              waCampaignId: Re,
+              ).getLwiEntryPointFromCampaignType(Ee),
+              waCampaignId: Le,
             }),
             !0
           );
@@ -674,10 +676,10 @@ __d(
                 .sendLogs("ads-api-command-rejected"),
               !1
             );
-          var Ee = o(
+          var ke = o(
             "WAWebActiveAccountInfoContext.react",
           ).getActiveAccountInfo();
-          if (Ee == null || Ee === "not-linked")
+          if (ke == null || ke === "not-linked")
             return (
               o("WALogger")
                 .WARN(
@@ -688,7 +690,7 @@ __d(
                       "",
                     ])),
                   a.resultType,
-                  Ee,
+                  ke,
                 )
                 .sendLogs("ads-api-command-rejected"),
               !1
@@ -696,7 +698,7 @@ __d(
           switch (a.trigger) {
             case "chatListBanner":
               o("WAWebChatlistUtils").handleManageAds({
-                activeAccountInfo: Ee,
+                activeAccountInfo: ke,
                 entryPoint: o("WAWebWamEnumLwiEntryPoint").LWI_ENTRY_POINT
                   .SMB_CHAT_LIST_BANNER_MANAGE_AD,
                 sourceManageAdsType:
@@ -706,7 +708,7 @@ __d(
             default:
               (a.trigger,
                 o("WAWebChatlistUtils").handleManageAds({
-                  activeAccountInfo: Ee,
+                  activeAccountInfo: ke,
                   entryPoint: o("WAWebWamEnumLwiEntryPoint").LWI_ENTRY_POINT
                     .SMB_BUSINESS_HOME_MANAGE_AD,
                   sourceManageAdsType: "whatsapp_smb_web_manage_ads_native",
@@ -717,11 +719,11 @@ __d(
         }
         case "MESSAGE_YOURSELF": {
           try {
-            var ke = o("WAWebUserUtils").getMeUserOrThrow();
+            var Ie = o("WAWebUserUtils").getMeUserOrThrow();
             o("WAWebOpenChatWithContactAction").openChatWithContact({
               chatEntryPoint: o("WAWebChatEntryPoint").ChatEntryPoint.Deeplink,
               findChatOrigin: "newChatFlow",
-              targetId: ke,
+              targetId: Ie,
             });
           } catch (e) {
             o("WALogger").ERROR(
@@ -739,7 +741,7 @@ __d(
             o("WAWebApi").BrazilPaymentResultSubtype.PIX_ONBOARDING
           )
             return !1;
-          var Ie =
+          var Te =
             a.data.campaignType === "chatlist_banner"
               ? "chatlist_banner"
               : a.data.campaignType === "aymt_email"
@@ -749,8 +751,8 @@ __d(
                   : "chatlist_banner";
           return o("WAWebBizFrontendGatingUtils").isPixOnWebEnabled()
             ? (o("WAWebAddEditPixFeature").openPixCredentialManagementModal(
-                Ie,
-                Ie,
+                Te,
+                Te,
               ),
               !0)
             : (o("WAWebPrimaryFeaturesModel").PrimaryFeatures.on(
@@ -760,7 +762,7 @@ __d(
                     return (
                       o(
                         "WAWebAddEditPixFeature",
-                      ).openPixCredentialManagementModal(Ie, Ie),
+                      ).openPixCredentialManagementModal(Te, Te),
                       !0
                     );
                 },
@@ -778,19 +780,19 @@ __d(
             !0
           );
         case "BRAZIL_ADD_PIX_KEY": {
-          var Te = a.data.code;
+          var De = a.data.code;
           o("WAWebExecApiCmdHelpers").submitDeepLinkOpenWamEvent({
             deepLinkType: o("WAWebWamEnumDeepLinkType").DEEP_LINK_TYPE
               .DEEP_LINK_PAYMENT_BR_ADD_PIX_KEY,
             isExternal: l,
           });
-          var De = function () {
+          var xe = function () {
             return o("WAWebBrAddPixKeyDeepLinkGating").isSelfInBrazil()
               ? o("WAWebBrAddPixKeyDeepLinkGating").isAddPixKeyDeepLinkEnabled()
-                ? Te != null
+                ? De != null
                   ? (o(
                       "WAWebBrAddPixKeyCodeLinkLoadable",
-                    ).openAddPixKeyCodeLinkLazily(Te),
+                    ).openAddPixKeyCodeLinkLazily(De),
                     !0)
                   : (o(
                       "WAWebBrAddPixKeyOfferLoggerLoadable",
@@ -810,20 +812,20 @@ __d(
           };
           return o(
             "WAWebBrAddPixKeyLinkPixOnWebGate",
-          ).openWhenPixOnWebAvailable(De);
+          ).openWhenPixOnWebAvailable(xe);
         }
         case "EDIT_PROFILE_PICTURE": {
           try {
             o("WAWebCmd").Cmd.closeStatusViewer();
-            var xe = o("WAWebUserUtils").getMeUserOrThrow(),
-              $e = o(
+            var $e = o("WAWebUserUtils").getMeUserOrThrow(),
+              Pe = o(
                 "WAWebProfilePicThumbCollection",
-              ).ProfilePicThumbCollection.assertGet(xe);
+              ).ProfilePicThumbCollection.assertGet($e);
             return (
               o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
-                B.jsx(n("cr:1923"), {
-                  profilePicThumb: $e,
-                  contactId: xe,
+                W.jsx(n("cr:1923"), {
+                  profilePicThumb: Pe,
+                  contactId: $e,
                   conn: o("WAWebConnModel").Conn,
                   onClose: o("WAWebDrawerManager").closeDrawerLeft,
                   isInitialStep: !0,
@@ -864,13 +866,13 @@ __d(
             );
           try {
             o("WAWebCmd").Cmd.closeStatusViewer();
-            var Pe = o("WAWebUserUtils").getMeLidUserOrThrow(),
-              Ne = o("WAWebContactCollection").ContactCollection.assertGet(Pe),
-              Me = o("WAWebUsernameTypes").serializeMaybeUsername(Ne.username);
+            var Ne = o("WAWebUserUtils").getMeLidUserOrThrow(),
+              Me = o("WAWebContactCollection").ContactCollection.assertGet(Ne),
+              we = o("WAWebUsernameTypes").serializeMaybeUsername(Me.username);
             return (
-              r("isStringNullOrEmpty")(Me)
+              r("isStringNullOrEmpty")(we)
                 ? (o("WAWebModalManager").ModalManager.open(
-                    B.jsx(o("WAWebConfirmPopup.react").ConfirmPopup, {
+                    W.jsx(o("WAWebConfirmPopup.react").ConfirmPopup, {
                       onOK: o("WAWebModalManager").closeModalManager,
                       children: s._(/*BTDS*/ ""),
                     }),
@@ -882,9 +884,9 @@ __d(
                       ])),
                   ))
                 : (o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
-                    B.jsx(r("WAWebUsernameManagementDrawerLoadable"), {
-                      contactId: Ne.id,
-                      username: Me,
+                    W.jsx(r("WAWebUsernameManagementDrawerLoadable"), {
+                      contactId: Me.id,
+                      username: we,
                     }),
                     {
                       focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE,
@@ -911,8 +913,8 @@ __d(
           }
         }
         case "BROADCAST": {
-          var we = a.data.feature;
-          switch (we) {
+          var Ae = a.data.feature;
+          switch (Ae) {
             case o("WAWebBroadcastApiParse").BroadcastFeatureType.Newsletter:
               o("WAWebOpenNewsletterTab").openNewsletterTab();
               break;
@@ -925,11 +927,11 @@ __d(
           return !0;
         }
         case "STATUS_POST": {
-          var Ae = a.data.postType;
-          switch (Ae) {
+          var Fe = a.data.postType;
+          switch (Fe) {
             case o("WAWebStatusApiParse").StatusPostType.Text:
               o("WAWebModalManager").ModalManager.openMedia(
-                B.jsx(
+                W.jsx(
                   o("WAWebCreateTextStatusFlowLoadable")
                     .CreateTextStatusFlowLoadable,
                   {},
@@ -939,7 +941,7 @@ __d(
               break;
             case o("WAWebStatusApiParse").StatusPostType.Media:
               o("WAWebModalManager").ModalManager.open(
-                B.jsx(
+                W.jsx(
                   o("WAWebStatusAttachMediaFlowLoadable")
                     .StatusAttachMediaFlowLoadable,
                   {},
@@ -950,8 +952,8 @@ __d(
           return !0;
         }
         case "CALL_USER": {
-          var Fe = a.data.phone,
-            Oe = a.data.video === !0;
+          var Oe = a.data.phone,
+            Be = a.data.video === !0;
           return (
             o("WAWebExecApiCmdHelpers").submitDeepLinkOpenWamEvent({
               deepLinkType: o("WAWebWamEnumDeepLinkType").DEEP_LINK_TYPE
@@ -959,7 +961,7 @@ __d(
               isExternal: l,
             }),
             o("WAWebVoipGatingUtils").isCallingEnabled()
-              ? Fe == null
+              ? Oe == null
                 ? (o("WALogger")
                     .LOG(
                       E ||
@@ -970,16 +972,16 @@ __d(
                     .sendLogs("calling-deep-link-missing-phone"),
                   o("WAWebModalManager").ModalManager.close(),
                   o("WDSDialogBridge").openWDSDialog(
-                    B.jsx(r("WAWebCallingDeepLinkNoticeLoadable"), {
+                    W.jsx(r("WAWebCallingDeepLinkNoticeLoadable"), {
                       description: s._(/*BTDS*/ ""),
                       title: s._(/*BTDS*/ ""),
                     }),
                   ),
                   !0)
-                : (z(Fe, Oe), !0)
+                : (j(Oe, Be), !0)
               : (o("WAWebModalManager").ModalManager.close(),
                 o("WDSDialogBridge").openWDSDialog(
-                  B.jsx(r("WAWebCallingDeepLinkNoticeLoadable"), {
+                  W.jsx(r("WAWebCallingDeepLinkNoticeLoadable"), {
                     description: s._(/*BTDS*/ ""),
                     title: s._(/*BTDS*/ ""),
                   }),
@@ -1016,7 +1018,7 @@ __d(
             : !1;
         case "OPEN_CATALOG": {
           if (l || !o("WAWebMobilePlatforms").isSMB()) return !1;
-          var Be = {
+          var We = {
             entryPoint: o("WAWebWamEnumCatalogEntryPoint").CATALOG_ENTRY_POINT
               .CATALOG_ENTRY_POINT_DEEPLINK,
             isInitialStep: !0,
@@ -1024,18 +1026,18 @@ __d(
           return (
             (a.data.campaignType === "chat_psa" ||
               a.data.campaignType === "banner") &&
-              (Be.promotionCampaign = "video-upload"),
+              (We.promotionCampaign = "video-upload"),
             o("WAWebCatalogManagementFlowLoadable").openCatalogManagementFlow(
-              Be,
+              We,
             ),
             !0
           );
         }
         case "CATALOG_LINKING_CHAT_PSA": {
-          var We = a.data.deepLinkType;
+          var qe = a.data.deepLinkType;
           return (
             o("WAWebExecApiCmdHelpers").submitDeepLinkOpenWamEvent({
-              deepLinkType: We,
+              deepLinkType: qe,
               isExternal: l,
             }),
             o("WAWebExternalLink.react").openExternalLink(
@@ -1055,7 +1057,7 @@ __d(
             return (
               o("WAWebModalManager").ModalManager.close(),
               o("WDSDialogBridge").openWDSDialog(
-                B.jsx(r("WAWebHatchPairingUnavailableDialogLoadable"), {}),
+                W.jsx(r("WAWebHatchPairingUnavailableDialogLoadable"), {}),
               ),
               o("WALogger")
                 .LOG(
@@ -1068,7 +1070,7 @@ __d(
               !0
             );
           o("WAWebCmd").Cmd.closeStatusViewer();
-          var qe = async function (t) {
+          var Ue = async function (t) {
             var e = await o("WAWebFindChatAction").findOrCreateLatestChat(
                 o("WAWebBotUtils").HATCH_BOT_FBID_WID,
                 "hatchDeeplink",
@@ -1086,10 +1088,10 @@ __d(
                 ),
                 o("WAWebBotGenTypingIndicatorMsg").showBotTypingIndicator(n)));
           };
-          return (qe(a.data.token), !0);
+          return (Ue(a.data.token), !0);
         }
         case "UGC_BOT": {
-          var Ue = async function (t) {
+          var Ve = async function (t) {
               var e = o("WAWebWidFactory").createUserWidOrThrow(t + "@bot"),
                 n = await o("WAWebFindChatAction").findOrCreateLatestChat(
                   e,
@@ -1103,21 +1105,21 @@ __d(
                   .Deeplink,
               });
             },
-            Ve = function (t) {
+            He = function (t) {
               (t === o("WAWebBotUtils").HATCH_BOT_FBID_WID.user &&
                 !o("WAWebHatchFrontendGating").isHatchIntegrationEnabled()) ||
-                (o("WAWebCmd").Cmd.closeStatusViewer(), Ue(t));
+                (o("WAWebCmd").Cmd.closeStatusViewer(), Ve(t));
             };
-          return (Ve(a.data.fbid), !0);
+          return (He(a.data.fbid), !0);
         }
         case "STICKER_PACK": {
-          var He = a.data.url;
+          var Ge = a.data.url;
           return (
             o("WAWebDrawerManager").DrawerManager.openDrawerRight(
-              B.jsx(
+              W.jsx(
                 r("WAWebStickerStoreFlowLoadable").StickerStoreFlowLoadable,
                 {
-                  stickerPackId: He,
+                  stickerPackId: Ge,
                   onSticker: r("WAWebSendStickerToActiveChatStickersAction"),
                 },
               ),
@@ -1146,36 +1148,36 @@ __d(
                   .catching(r("getErrorSafe")(e))
                   .sendLogs("voip-click-call-link-log-failed");
               });
-          var Ge = V;
+          var ze = H;
           return (
-            Ge == null &&
+            ze == null &&
               n("cr:9382") != null &&
-              (Ge = n("cr:9382").handleClickCallLink),
-            Ge == null || Ge(a, H(l, i)),
+              (ze = n("cr:9382").handleClickCallLink),
+            ze == null || ze(a, G(l, i)),
             !0
           );
         }
         case "CTWA_ADS_DATA_SHARING": {
           if (!o("WAWebMobilePlatforms").isSMB()) return !1;
-          var ze = a.source,
-            je;
-          switch (ze) {
+          var je = a.source,
+            Ke;
+          switch (je) {
             case "ads_manager_3pd_guidance_card":
-              je = o("WAWebWamEnumSmbDataSharingConsentSettingEntryPoint")
+              Ke = o("WAWebWamEnumSmbDataSharingConsentSettingEntryPoint")
                 .SMB_DATA_SHARING_CONSENT_SETTING_ENTRY_POINT
                 .ENTRY_POINT_DEEP_LINK_ADS_MANAGER_3PD_GUIDANCE_CARD;
               break;
             default:
-              je = o("WAWebWamEnumSmbDataSharingConsentSettingEntryPoint")
+              Ke = o("WAWebWamEnumSmbDataSharingConsentSettingEntryPoint")
                 .SMB_DATA_SHARING_CONSENT_SETTING_ENTRY_POINT
                 .ENTRY_POINT_UNKNOWN;
               break;
           }
           return (
             o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
-              B.jsx(r("WAWebSMBDataSharingDrawer.react"), {
+              W.jsx(r("WAWebSMBDataSharingDrawer.react"), {
                 onClose: o("WAWebDrawerManager").closeDrawerLeft,
-                entrypoint: je,
+                entrypoint: Ke,
               }),
             ),
             !0
@@ -1212,7 +1214,7 @@ __d(
               !0)
             : !1;
         case "BIZ_BROADCAST_HOME": {
-          var Ke;
+          var Qe;
           if (
             (o("WAWebExecApiCmdHelpers").submitDeepLinkOpenWamEvent({
               deepLinkType: o("WAWebWamEnumDeepLinkType").DEEP_LINK_TYPE
@@ -1232,38 +1234,38 @@ __d(
                 ).isBizBroadcastEnabledAndDeviceSupported(!1)))
           )
             return !1;
-          var Qe = a.data.source,
-            Xe;
-          switch (Qe) {
+          var Xe = a.data.source,
+            Ye;
+          switch (Xe) {
             case "qp_chat_list_banner":
-              Xe = o("WAWebWamEnumEntryPoint").ENTRY_POINT.CHAT_BANNER;
+              Ye = o("WAWebWamEnumEntryPoint").ENTRY_POINT.CHAT_BANNER;
               break;
             default:
-              Xe = o("WAWebWamEnumEntryPoint").ENTRY_POINT.DEEP_LINK;
+              Ye = o("WAWebWamEnumEntryPoint").ENTRY_POINT.DEEP_LINK;
               break;
           }
-          var Ye = c !== !0;
-          Ye &&
+          var Je = c !== !0;
+          Je &&
             o(
               "WAWebBusinessBroadcastUserJourneyLogger",
             ).BusinessBroadcastUserJourneyLogger.setDeeplinkAttribution(
-              Xe,
+              Ye,
               a.data.moment,
             );
-          var Je = Ye
-              ? Xe
-              : (Ke = o(
+          var Ze = Je
+              ? Ye
+              : (Qe = o(
                     "WAWebBusinessBroadcastUserJourneyLogger",
                   ).BusinessBroadcastUserJourneyLogger.getEntryPoint()) != null
-                ? Ke
-                : Xe,
-            Ze = function () {
+                ? Qe
+                : Ye,
+            et = function () {
               o("WAWebDrawerManager").DrawerManager.openDrawerFullscreen(
-                B.jsx(
+                W.jsx(
                   o("WAWebBusinessBroadcastHomeFlowLoadable")
                     .WAWebBusinessBroadcastHomeFlowLoadable,
                   {
-                    entryPoint: Je,
+                    entryPoint: Ze,
                     onClose: function () {
                       return o(
                         "WAWebDrawerManager",
@@ -1278,7 +1280,7 @@ __d(
             l
               ? o("WAWebReleaseToEventLoop")
                   .releaseToEventLoop()
-                  .then(Ze)
+                  .then(et)
                   .catch(function (e) {
                     o("WALogger")
                       .ERROR(
@@ -1290,7 +1292,7 @@ __d(
                       .catching(r("getErrorSafe")(e))
                       .sendLogs("bb-home-deeplink-drawer-fail");
                   })
-              : Ze(),
+              : et(),
             !0
           );
         }
@@ -1298,12 +1300,12 @@ __d(
         case "WEB_REGISTRATION_CAMPAIGN":
           return !1;
         case "CALL_ACTIVE":
-          return (t = q == null ? void 0 : q()) != null ? t : !1;
+          return (t = U == null ? void 0 : U()) != null ? t : !1;
         case "CHAT_OPEN": {
-          var et = a.data,
-            tt = et.fromDefaultProtocol,
-            nt = et.lid,
-            rt = et.session;
+          var tt = a.data,
+            nt = tt.fromDefaultProtocol,
+            rt = tt.lid,
+            ot = tt.session;
           try {
             (o("WAWebCmd").Cmd.closeStatusViewer(),
               o("WAWebDrawerManager").DrawerManager.closeDrawerLeft(),
@@ -1311,9 +1313,9 @@ __d(
               o("WAWebCmd").Cmd.setActiveNavBarItem(
                 o("WAWebNavBarTypes").NavBarItems.Chats,
               ));
-            var ot = o("WAWebWidFactory").createWid(nt);
+            var at = o("WAWebWidFactory").createWid(rt);
             o("WAWebFindChatAction")
-              .findOrCreateLatestChat(ot, "newChatFlow")
+              .findOrCreateLatestChat(at, "newChatFlow")
               .then(function (e) {
                 var t = e.chat;
                 o("WAWebCmd")
@@ -1326,7 +1328,7 @@ __d(
                     (e &&
                       (o("WAWebComposeBoxActions").ComposeBoxActions.focus(t),
                       o("WAWebCmd").Cmd.trigger("scroll_to_active_chat")),
-                      rt != null &&
+                      ot != null &&
                         new (o(
                           "WAWebMdLinkedDevicesWindowsXdrWamEvent",
                         ).MdLinkedDevicesWindowsXdrWamEvent)({
@@ -1337,10 +1339,10 @@ __d(
                             : o("WAWebWamEnumMdLinkedDevicesWindowsXdrStage")
                                 .MD_LINKED_DEVICES_WINDOWS_XDR_STAGE
                                 .DEEPLINK_NAVIGATION_FAILURE,
-                          mdXdrSessionUuid: rt,
+                          mdXdrSessionUuid: ot,
                         }).commit(),
                       o("WAWebExecApiCmdHelpers").logDefaultProtocolNavigation(
-                        tt,
+                        nt,
                         e,
                       ));
                   });
@@ -1352,7 +1354,7 @@ __d(
                       "Opening chat via chatOpen failed with async exception",
                     ])),
                 ),
-                  rt != null &&
+                  ot != null &&
                     new (o(
                       "WAWebMdLinkedDevicesWindowsXdrWamEvent",
                     ).MdLinkedDevicesWindowsXdrWamEvent)({
@@ -1360,10 +1362,10 @@ __d(
                         "WAWebWamEnumMdLinkedDevicesWindowsXdrStage",
                       ).MD_LINKED_DEVICES_WINDOWS_XDR_STAGE
                         .DEEPLINK_NAVIGATION_FAILURE,
-                      mdXdrSessionUuid: rt,
+                      mdXdrSessionUuid: ot,
                     }).commit(),
                   o("WAWebExecApiCmdHelpers").logDefaultProtocolNavigation(
-                    tt,
+                    nt,
                     !1,
                   ));
               });
@@ -1374,7 +1376,7 @@ __d(
                   "Opening chat via chatOpen failed with exceptions",
                 ])),
             ),
-              rt != null &&
+              ot != null &&
                 new (o(
                   "WAWebMdLinkedDevicesWindowsXdrWamEvent",
                 ).MdLinkedDevicesWindowsXdrWamEvent)({
@@ -1382,27 +1384,27 @@ __d(
                     "WAWebWamEnumMdLinkedDevicesWindowsXdrStage",
                   ).MD_LINKED_DEVICES_WINDOWS_XDR_STAGE
                     .DEEPLINK_NAVIGATION_FAILURE,
-                  mdXdrSessionUuid: rt,
+                  mdXdrSessionUuid: ot,
                 }).commit(),
-              o("WAWebExecApiCmdHelpers").logDefaultProtocolNavigation(tt, !1));
+              o("WAWebExecApiCmdHelpers").logDefaultProtocolNavigation(nt, !1));
           }
           return !0;
         }
         case "APP_OPEN": {
-          var at,
-            it = (at = a.data) == null ? void 0 : at.session;
+          var it,
+            lt = (it = a.data) == null ? void 0 : it.session;
           try {
-            var lt;
+            var st;
             (o("WAWebCmd").Cmd.closeStatusViewer(),
               o("WAWebCmd").Cmd.closeActiveChat(),
-              (lt = o("WAWebDrawerManager")).DrawerManager.closeDrawerLeft(),
-              lt.DrawerManager.closeDrawerMid(),
-              lt.DrawerManager.closeDrawerRight(),
-              lt.DrawerManager.closeDrawerFullscreen(),
+              (st = o("WAWebDrawerManager")).DrawerManager.closeDrawerLeft(),
+              st.DrawerManager.closeDrawerMid(),
+              st.DrawerManager.closeDrawerRight(),
+              st.DrawerManager.closeDrawerFullscreen(),
               o("WAWebCmd").Cmd.setActiveNavBarItem(
                 o("WAWebNavBarTypes").NavBarItems.Chats,
               ),
-              it != null &&
+              lt != null &&
                 new (o(
                   "WAWebMdLinkedDevicesWindowsXdrWamEvent",
                 ).MdLinkedDevicesWindowsXdrWamEvent)({
@@ -1410,7 +1412,7 @@ __d(
                     "WAWebWamEnumMdLinkedDevicesWindowsXdrStage",
                   ).MD_LINKED_DEVICES_WINDOWS_XDR_STAGE
                     .DEEPLINK_NAVIGATION_SUCCESS,
-                  mdXdrSessionUuid: it,
+                  mdXdrSessionUuid: lt,
                 }).commit());
           } catch (e) {
             (o("WALogger").ERROR(
@@ -1419,7 +1421,7 @@ __d(
                   "Handling appOpen failed with exceptions",
                 ])),
             ),
-              it != null &&
+              lt != null &&
                 new (o(
                   "WAWebMdLinkedDevicesWindowsXdrWamEvent",
                 ).MdLinkedDevicesWindowsXdrWamEvent)({
@@ -1427,7 +1429,7 @@ __d(
                     "WAWebWamEnumMdLinkedDevicesWindowsXdrStage",
                   ).MD_LINKED_DEVICES_WINDOWS_XDR_STAGE
                     .DEEPLINK_NAVIGATION_FAILURE,
-                  mdXdrSessionUuid: it,
+                  mdXdrSessionUuid: lt,
                 }).commit());
           }
           return !0;
@@ -1443,7 +1445,7 @@ __d(
               o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
                 o("WAWebAdaptiveLayoutGatingUtils").shouldUseDrawerDescriptor()
                   ? { descriptorType: "new_chat" }
-                  : B.jsx(
+                  : W.jsx(
                       o("WAWebNewChatFlowLoadable").NewChatFlowLoadable,
                       {},
                     ),
@@ -1490,9 +1492,9 @@ __d(
           return !0;
         }
         case "WORK_CONTACT_SYNC": {
-          var st;
+          var ut;
           return r("gkx")("26258") ||
-            !((st = a.data) != null && st.compressedData)
+            !((ut = a.data) != null && ut.compressedData)
             ? !1
             : (n("cr:2679") == null ||
                 n("cr:2679").handleWorkContactSync(a.data.compressedData),
@@ -1524,7 +1526,29 @@ __d(
             !0
           );
         case "SHARABLE_EVENT_LINK":
-          return Q(a.data.token, l, u);
+          return X(a.data.token, l, u);
+        case "ORG_INVITE":
+          return o("WAWebOrgGatingUtils").isOrgsEnabled()
+            ? (o("WAWebCmd").Cmd.closeStatusViewer(),
+              r("JSResourceForInteraction")("WAWebOpenOrgJoinFlowAction")
+                .__setRef("WAWebExecApiCmd")
+                .load()
+                .then(function (e) {
+                  return e.openOrgJoinFlow(a.data.token);
+                })
+                .catch(function (e) {
+                  o("WALogger")
+                    .ERROR(
+                      F ||
+                        (F = babelHelpers.taggedTemplateLiteralLoose([
+                          "[org-join] failed to load the network invite handler",
+                        ])),
+                    )
+                    .catching(r("getErrorSafe")(e))
+                    .sendLogs("org-join-link-load-failed");
+                }),
+              !0)
+            : !1;
         case "OIDC_CALLBACK":
           return (
             o("WAWebOIDCCallbackEventBus").WAWebOIDCCallbackEventBus.trigger(
@@ -1548,7 +1572,7 @@ __d(
           return (
             o("WAWebCmd").Cmd.closeStatusViewer(),
             o("WAWebModalManager").ModalManager.open(
-              B.jsx(
+              W.jsx(
                 o("WAWebTextStatusEditModalLoadable")
                   .TextStatusEditModalLoadable,
                 {
@@ -1568,7 +1592,7 @@ __d(
           return (a.resultType, !1);
       }
     }
-    function Q(e, t, n) {
+    function X(e, t, n) {
       if (
         !t &&
         !o("WAWebSharableEventGatingUtils").isEventsV2OnCompanionEnabled()
@@ -1589,8 +1613,8 @@ __d(
           .catch(function (e) {
             o("WALogger")
               .ERROR(
-                F ||
-                  (F = babelHelpers.taggedTemplateLiteralLoose([
+                O ||
+                  (O = babelHelpers.taggedTemplateLiteralLoose([
                     "[sharable_event] failed to load the event link handler",
                   ])),
               )
@@ -1605,7 +1629,7 @@ __d(
         !0
       );
     }
-    l.default = K;
+    l.default = Q;
   },
   226,
 );

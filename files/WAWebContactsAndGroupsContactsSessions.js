@@ -13,6 +13,8 @@ __d(
           "nameDescending",
           "groupsInCommon",
           "groupsInCommonAscending",
+          "phone",
+          "phoneDescending",
         ],
         "recent",
       ),

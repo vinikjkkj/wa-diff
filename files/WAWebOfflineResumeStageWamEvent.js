@@ -12,6 +12,13 @@ __d(
           OfflineResumeStage: [
             3536,
             {
+              aeaOfflineCheckedMessageCount: [20, e.TYPES.INTEGER],
+              aeaOfflineFirstStateCount: [21, e.TYPES.INTEGER],
+              aeaOfflineGossipEligibilityT: [22, e.TYPES.TIMER],
+              aeaOfflineGossipIdentityT: [23, e.TYPES.TIMER],
+              aeaOfflineGossipT: [24, e.TYPES.TIMER],
+              aeaOfflineGossipWriteT: [25, e.TYPES.TIMER],
+              aeaOfflineIdentityBaselineT: [26, e.TYPES.TIMER],
               attemptId: [13, e.TYPES.INTEGER],
               chatThreadCount: [4, e.TYPES.INTEGER],
               currentOfflineStage: [

@@ -407,6 +407,8 @@ __d(
       PERMISSIONS_ACTIVE_BY_SCOPE: function (t) {
         return u("group_by=scope&limit=50", t);
       },
+      PERMISSIONS_ACTIVE_PURCHASE_PREAPPROVALS:
+        "/permissions/active?purchase_preapproval=true&limit=200",
       PERMISSIONS_ACTIVE_WEBSITES: function (t) {
         return u(
           "limit=50&lifetime=durable,today&target_type=network&kind=network_rule,transient_network_grant",

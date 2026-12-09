@@ -27,10 +27,15 @@ __d(
         }),
       );
       return (
-        e.length === 4 &&
-        t.size === 4 &&
-        ["recommend", "website", "upload", "skip"].every(function (e) {
+        (e.length === 3 || e.length === 4) &&
+        t.size === e.length &&
+        ["recommend", "upload", "skip"].every(function (e) {
           return t.has("pre_draft_media_" + e);
+        }) &&
+        Array.from(t).every(function (e) {
+          return ["recommend", "website", "upload", "skip"].some(function (t) {
+            return e === "pre_draft_media_" + t;
+          });
         })
       );
     }

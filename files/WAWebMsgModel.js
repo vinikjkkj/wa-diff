@@ -45,7 +45,7 @@ __d(
     "WAWebMsgModelUtils",
     "WAWebMsgType",
     "WAWebNewsletterCollection",
-    "WAWebNotificationsMsgNotification",
+    "WAWebNotificationHelpers",
     "WAWebPinInChatCollection",
     "WAWebPromiseQueue",
     "WAWebSendMsgRecordAction",
@@ -765,7 +765,7 @@ __d(
               var r = this.getCollection().get(t);
               r &&
               o(
-                "WAWebNotificationsMsgNotification",
+                "WAWebNotificationHelpers",
               ).eligibleMessagesForNotificationRetriggering.has(r.type)
                 ? o("WAWebCmd").Cmd.alertNewMsg(r)
                 : o("WALogger").LOG(
@@ -1062,7 +1062,7 @@ __d(
                   (p = this.waitForPhoneUploadPromise =
                     r("WAWebEventsWaitForBbEvent")(
                       this.mediaData,
-                      "change:mediaStage change:filehash",
+                      ["change:mediaStage", "change:filehash"],
                       function () {
                         return !!e.mediaData.filehash && !e.isUnsentPhoneMsg();
                       },

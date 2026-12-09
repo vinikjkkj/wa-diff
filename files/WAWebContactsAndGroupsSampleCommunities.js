@@ -54,6 +54,16 @@ __d(
         membersAscending: function (t, n) {
           return t.memberCount - n.memberCount || t.name.localeCompare(n.name);
         },
+        groupCount: function (t, n) {
+          return (
+            n.groups.length - t.groups.length || t.name.localeCompare(n.name)
+          );
+        },
+        groupCountAscending: function (t, n) {
+          return (
+            t.groups.length - n.groups.length || t.name.localeCompare(n.name)
+          );
+        },
         name: function (t, n) {
           return t.name.localeCompare(n.name);
         },
@@ -63,6 +73,18 @@ __d(
         recent: function (t, n) {
           return (
             t.minutesSinceActive - n.minutesSinceActive ||
+            t.name.localeCompare(n.name)
+          );
+        },
+        role: function (t, n) {
+          return (
+            Number(n.isAdmin) - Number(t.isAdmin) ||
+            t.name.localeCompare(n.name)
+          );
+        },
+        roleAscending: function (t, n) {
+          return (
+            Number(t.isAdmin) - Number(n.isAdmin) ||
             t.name.localeCompare(n.name)
           );
         },

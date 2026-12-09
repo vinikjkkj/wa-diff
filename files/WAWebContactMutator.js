@@ -242,21 +242,23 @@ __d(
       var t = e.displayNameLID,
         n = e.isEphemeralityDisabled,
         r = e.isUsernameContact,
-        o = e.lid,
-        a = e.pushname,
-        i = e.username,
-        l = e.usernameKey,
-        s = d(o),
-        u = {};
-      (i != null && (u.username = i),
-        l != null && (u.usernameKey = l),
-        r != null && (u.isUsernameContact = r),
-        a != null && (u.pushname = a),
-        n != null && (u.isEphemeralityDisabled = n),
-        m(s, u),
+        o = e.isWorkAccount,
+        a = e.lid,
+        i = e.pushname,
+        l = e.username,
+        s = e.usernameKey,
+        u = d(a),
+        c = {};
+      (l != null && (c.username = l),
+        s != null && (c.usernameKey = s),
+        r != null && (c.isUsernameContact = r),
+        i != null && (c.pushname = i),
+        n != null && (c.isEphemeralityDisabled = n),
+        o != null && (c.isWorkAccount = o),
+        m(u, c),
         t != null &&
-          s.lidContact != null &&
-          s.lidContact.set({ displayNameLID: t }));
+          u.lidContact != null &&
+          u.lidContact.set({ displayNameLID: t }));
     }
     ((l.updatePushname = p),
       (l.updateContactExternalUserState = _),

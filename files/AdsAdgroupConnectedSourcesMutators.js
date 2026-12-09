@@ -894,25 +894,14 @@ __d(
             !o("AdsProductExtensionsUtil").isFromExistingPost(t)
           ) {
             var d = r("AdsAPIAdgroupRecordGetWebsiteURL")(t, i);
-            if ((e || (e = r("isEmpty")))(d) && !(e || (e = r("isEmpty")))(l)) {
-              var m, p;
-              return (
-                o(
-                  "AdsMetadataConnectedSourcesUtils",
-                ).logPESourceUrlFallbackUrlSynced(
-                  (m = t.account_id) != null ? m : null,
-                  (p = t.id) != null ? p : null,
-                  l,
-                ),
-                o("AdsUEditorWebsiteMutators").setWebsiteURLReducerUtil({
-                  adgroup: t,
-                  campaign: n,
-                  campaignGroup: a,
-                  specPlugin: i,
-                  websiteURL: l,
-                })
-              );
-            }
+            if ((e || (e = r("isEmpty")))(d) && !(e || (e = r("isEmpty")))(l))
+              return o("AdsUEditorWebsiteMutators").setWebsiteURLReducerUtil({
+                adgroup: t,
+                campaign: n,
+                campaignGroup: a,
+                specPlugin: i,
+                websiteURL: l,
+              });
           }
           return t;
         },

@@ -28,19 +28,18 @@ __d(
       return ((u = t), u);
     }
     function d(e) {
-      var t,
-        n = (t = window) != null ? t : self,
-        o =
-          n &&
-          n._qplInl &&
-          typeof n._qplInl == "object" &&
-          n._qplInl.getPoints &&
-          typeof n._qplInl.getPoints == "function";
-      if (o) {
-        var a = n._qplInl.getPoints().client;
-        a &&
-          Object.keys(a).forEach(function (t) {
-            r("qplTimingsServerJS")(e, t, a[t]);
+      var t = window != null ? window : self,
+        n =
+          t &&
+          t._qplInl &&
+          typeof t._qplInl == "object" &&
+          t._qplInl.getPoints &&
+          typeof t._qplInl.getPoints == "function";
+      if (n) {
+        var o = t._qplInl.getPoints().client;
+        o &&
+          Object.keys(o).forEach(function (t) {
+            r("qplTimingsServerJS")(e, t, o[t]);
           });
       }
     }

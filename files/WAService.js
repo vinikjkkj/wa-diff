@@ -71,6 +71,9 @@ __d(
               isAdaptiveLowWatermarkEnabled: function () {
                 return r("gkx")("29355");
               },
+              onAdaptiveStanzaNotFlushed: function () {
+                return o("WAMPSFlushable").mpsFlushable.maybeFlushOffline();
+              },
             },
           ),
           schedulerLifecycleListener: o(

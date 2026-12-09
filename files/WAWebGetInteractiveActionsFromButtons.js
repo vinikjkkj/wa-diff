@@ -31,6 +31,7 @@ __d(
     "WAWebDrawerManager",
     "WAWebExternalLink.react",
     "WAWebExternalLinkPopup.react",
+    "WAWebFbtAppName",
     "WAWebFbtCommon",
     "WAWebFrontendMsgGetters",
     "WAWebGetGalaxyFlowsActionFromButton",
@@ -62,6 +63,7 @@ __d(
     "WAWebSendNativeFlowMenuOptionsResponse",
     "WAWebSendSignupResponseAction",
     "WAWebSendTextMsgChatAction",
+    "WAWebShowMessageActionFallbackErrorAction",
     "WAWebSignupFlowLoggerLazy",
     "WAWebSmbPaidMessagesButtonLoggerWamEvent",
     "WAWebTeamLinkOpenInvite",
@@ -105,25 +107,25 @@ __d(
         if (c != null) {
           switch (c) {
             case r("WAWebInteractiveMessagesNativeFlowName").CTA_URL:
-              u = y(s, t, n);
+              u = C(s, t, n);
               break;
             case r("WAWebInteractiveMessagesNativeFlowName").CTA_CALL:
-              u = k(s, t);
+              u = I(s, t);
               break;
             case r("WAWebInteractiveMessagesNativeFlowName").QUICK_REPLY:
-              u = E(s, t, n);
+              u = k(s, t, n);
               break;
             case r("WAWebInteractiveMessagesNativeFlowName").CTA_CATALOG:
-              u = I(s, t);
-              break;
-            case r("WAWebInteractiveMessagesNativeFlowName").CATALOG_MESSAGE:
-              u = I(s, t);
-              break;
-            case r("WAWebInteractiveMessagesNativeFlowName").CTA_COPY_CODE:
               u = T(s, t);
               break;
+            case r("WAWebInteractiveMessagesNativeFlowName").CATALOG_MESSAGE:
+              u = T(s, t);
+              break;
+            case r("WAWebInteractiveMessagesNativeFlowName").CTA_COPY_CODE:
+              u = D(s, t);
+              break;
             case r("WAWebInteractiveMessagesNativeFlowName").CTA_APP:
-              u = b(s, t);
+              u = v(s, t);
               break;
             case r("WAWebInteractiveMessagesNativeFlowName").CTA_FLOW:
               u = o(
@@ -135,20 +137,20 @@ __d(
               });
               break;
             case r("WAWebInteractiveMessagesNativeFlowName").ORDER_STATUS:
-              u = x(s, t);
+              u = $(s, t);
               break;
             case r("WAWebInteractiveMessagesNativeFlowName").PAYMENT_REMINDER:
-              u = w(s, t);
+              u = A(s, t);
               break;
             case r("WAWebInteractiveMessagesNativeFlowName")
               .BOOKING_CONFIRMATION:
-              u = A(s, t);
+              u = F(s, t);
               break;
             case r("WAWebInteractiveMessagesNativeFlowName").PAYMENT_REQUEST:
-              u = F(s, t, n, a, i);
+              u = O(s, t, n, a, i);
               break;
             case r("WAWebInteractiveMessagesNativeFlowName").API_SIGNUP:
-              u = L(s, t, n);
+              u = E(s, t, n);
               break;
             case r("WAWebInteractiveMessagesNativeFlowName")
               .OFFER_PAYMENT_ACCOUNT:
@@ -190,34 +192,54 @@ __d(
           ),
           null);
     }
-    function y(e, t, n) {
+    var y = /^whatsapp:\/\/caravan(?:[/?#]|$)/i;
+    function C(e, t, n) {
       var a = n.chat,
         i = e.data.url;
       if (i != null) {
+        if (y.test(i))
+          return {
+            label: e.data.label,
+            onClick: function () {
+              r("WAWebShowMessageActionFallbackErrorAction")({
+                title: s._(/*BTDS*/ "", [
+                  s._implicitParam(
+                    "=m1",
+                    f.jsx(o("WAWebFbtAppName").WAWebAppShortName, {
+                      children: s._(/*BTDS*/ ""),
+                    }),
+                  ),
+                ]),
+                body: s._(/*BTDS*/ ""),
+              });
+            },
+            Icon: r("WDSIconIcOpenInNew.react"),
+            testid: "cta-url-button",
+          };
         var l = i.startsWith(
             o("WAWebBizAiHubDeeplinkScheme").BIZ_AI_HUB_DEEPLINK_SCHEME,
           ),
-          s =
+          u =
             i.startsWith("whatsapp-smb://") &&
             o("WAWebContactGetters").getIsAiHub(a.contact);
-        if (s) {
-          var u = o(
+        if (u) {
+          var c = o(
             "WAWebBizAiMetaOneSubscriptionDeeplink",
           ).getBizAiMetaOneSubscriptionActions(t, e.index, i, function () {
             return o("WDSDialogBridge").openWDSDialog(
               f.jsx(r("WAWebMAIBAPrimaryRedirectPopupLoadable"), {}),
             );
           });
-          if (u != null)
-            return babelHelpers.extends({ label: e.data.label }, u, {
+          if (c != null)
+            return babelHelpers.extends({ label: e.data.label }, c, {
               Icon: r("WDSIconIcOpenInNew.react"),
               testid: "cta-url-button",
             });
         }
-        var c = i.startsWith(
+        var d = i.startsWith(
           o("WAWebBizAiHubDeeplinkScheme").BIZ_AI_HUB_REVIEW_KNOWLEDGE_DEEPLINK,
         );
-        return c && o("WAWebBizAiAgentGating").isAiAgentAutoSaveEnabled()
+        return d && o("WAWebBizAiAgentGating").isAiAgentAutoSaveEnabled()
           ? {
               label: e.data.label,
               onClick: function () {
@@ -229,7 +251,7 @@ __d(
               },
               testid: "biz-ai-review-knowledge-cta",
             }
-          : l || s
+          : l || u
             ? {
                 label: e.data.label,
                 onClick: function () {
@@ -239,7 +261,7 @@ __d(
                       o("WAWebOpenBizAiHubDeeplink").openBizAiHubDeeplink(i)
                     )
                   ) {
-                    if (s) {
+                    if (u) {
                       o("WDSDialogBridge").openWDSDialog(
                         f.jsx(r("WAWebMAIBAPrimaryRedirectPopupLoadable"), {}),
                       );
@@ -247,14 +269,14 @@ __d(
                     }
                     var n = h(t);
                     n != null &&
-                      v({
+                      S({
                         btn: e,
                         msg: n,
                         eventType: o("WAWebWamEnumDisclosureEventType")
                           .DISCLOSURE_EVENT_TYPE.CTA_URL_CLICK,
                         defaultUrl: i,
                         onLinkReady: function (r, o, a) {
-                          S({
+                          R({
                             btn: e,
                             chat: r,
                             ctaLink: o,
@@ -276,15 +298,15 @@ __d(
                   ) {
                     var n = h(t);
                     n != null &&
-                      (C(n),
-                      v({
+                      (b(n),
+                      S({
                         btn: e,
                         msg: n,
                         eventType: o("WAWebWamEnumDisclosureEventType")
                           .DISCLOSURE_EVENT_TYPE.CTA_URL_CLICK,
                         defaultUrl: e.data.url,
                         onLinkReady: function (r, o, a) {
-                          S({
+                          R({
                             btn: e,
                             chat: r,
                             ctaLink: o,
@@ -300,7 +322,7 @@ __d(
               };
       }
     }
-    function C(e) {
+    function b(e) {
       if (
         e.nativeFlowName ===
         r("WAWebInteractiveMessagesNativeFlowName").INAPP_SIGNUP
@@ -318,7 +340,7 @@ __d(
         }
       }
     }
-    function b(e, t) {
+    function v(e, t) {
       if (
         o("WAWebMmSignalSharingGatingUtils").isMmSignalSharingAppCtaEnabled()
       ) {
@@ -343,7 +365,7 @@ __d(
             onClick: function () {
               var r = h(t);
               r != null &&
-                v({
+                S({
                   btn: e,
                   msg: r,
                   eventType: o("WAWebWamEnumDisclosureEventType")
@@ -352,7 +374,7 @@ __d(
                   skipUrlRewrite: !0,
                   onLinkReady: function (n, a, i) {
                     (o("WAWebExternalLink.react").openExternalLink(a),
-                      $(e, r),
+                      P(e, r),
                       o(
                         "WAWebMmSignalSharingLoggingEvents",
                       ).logMmSignalSharingLinkClickEvent({
@@ -365,7 +387,7 @@ __d(
                         isCloudApiNativeClick: o(
                           "WAWebMmSignalSharingUIUtils",
                         ).isCloudApiNativeClickTap(r.unsafe(), n),
-                        mmCarouselCardIndex: N(r.unsafe()),
+                        mmCarouselCardIndex: M(r.unsafe()),
                       }));
                   },
                 });
@@ -375,7 +397,7 @@ __d(
           };
       }
     }
-    function v(e) {
+    function S(e) {
       var t = e.btn,
         n = e.defaultUrl,
         r = e.eventType,
@@ -433,7 +455,7 @@ __d(
               : i(u, c, !1));
         });
     }
-    function S(e) {
+    function R(e) {
       var t = e.btn,
         n = e.chat,
         r = e.ctaLink,
@@ -446,12 +468,12 @@ __d(
         ).isPremiumMessagesUrlCtaDialogEnabled() &&
         !i
       )
-        R({ btn: t, chat: n, ctaLink: r, hasShownDisclosure: i, msg: l });
+        L({ btn: t, chat: n, ctaLink: r, hasShownDisclosure: i, msg: l });
       else {
         if (r == null) return;
-        (o("WAWebExternalLink.react").openExternalLink(r), $(t, l));
+        (o("WAWebExternalLink.react").openExternalLink(r), P(t, l));
         var s = l.unsafe();
-        (q(t, s, n),
+        (U(t, s, n),
           o("WAWebQbmMessageClickLogEvent").logQbmMessageClick({
             msg: s,
             chat: n,
@@ -471,7 +493,7 @@ __d(
             isCloudApiNativeClick: o(
               "WAWebMmSignalSharingUIUtils",
             ).isCloudApiNativeClickTap(s, n),
-            mmCarouselCardIndex: N(s),
+            mmCarouselCardIndex: M(s),
           }),
           o("WAWebQbmMessageLevelActionEvent").logQbmMessageLevelAction({
             msg: s,
@@ -483,7 +505,7 @@ __d(
           }));
       }
     }
-    function R(e) {
+    function L(e) {
       var t,
         n,
         a = e.btn,
@@ -500,9 +522,9 @@ __d(
               : "",
           verifyTrackableLink: o("WAWebMsgGetters").getIsMarketingMessage(u),
           onOkClick: function () {
-            $(a, u);
+            P(a, u);
             var e = u.unsafe();
-            (q(a, e, i),
+            (U(a, e, i),
               o("WAWebQbmMessageClickLogEvent").logQbmMessageClick({
                 msg: e,
                 chat: i,
@@ -523,7 +545,7 @@ __d(
                 isCloudApiNativeClick: o(
                   "WAWebMmSignalSharingUIUtils",
                 ).isCloudApiNativeClickTap(e, i),
-                mmCarouselCardIndex: N(e),
+                mmCarouselCardIndex: M(e),
               }),
               o("WAWebQbmMessageLevelActionEvent").logQbmMessageLevelAction({
                 msg: e,
@@ -539,7 +561,7 @@ __d(
         { transition: "modal-flow" },
       );
     }
-    function L(e, t, n) {
+    function E(e, t, n) {
       var a = n.chat,
         i = n.signupCtaTapped,
         l = e.data.signupId;
@@ -557,7 +579,7 @@ __d(
             testid: "signup-prompt-cta",
           };
     }
-    function E(e, t, n) {
+    function k(e, t, n) {
       var a = n.chat,
         i = n.isOutgoingBizBot,
         l = n.nativeFlowName,
@@ -597,7 +619,7 @@ __d(
               );
               return;
             }
-            if (n.isCarouselCard) M(e, i);
+            if (n.isCarouselCard) w(e, i);
             else if (d) {
               var l, u;
               o(
@@ -624,7 +646,7 @@ __d(
                   },
                 ));
             }
-            ($(e, n),
+            (P(e, n),
               o("WAWebQbmMessageClickLogEvent").logQbmMessageClick({
                 msg: i,
                 chat: a,
@@ -649,7 +671,7 @@ __d(
         },
       };
     }
-    function k(e, t) {
+    function I(e, t) {
       var n;
       return {
         label: (n = e.data) == null ? void 0 : n.label,
@@ -657,7 +679,7 @@ __d(
           r("WAWebBizMessageOpenCallModal")();
           var n = h(t);
           if (n != null) {
-            $(e, n);
+            P(e, n);
             var a = n.unsafe(),
               i = o("WAWebFrontendMsgGetters").getChat(a);
             (o("WAWebQbmMessageClickLogEvent").logQbmMessageClick({
@@ -682,7 +704,7 @@ __d(
         Icon: r("WDSIconIcCall.react"),
       };
     }
-    function I(e, t) {
+    function T(e, t) {
       return {
         label: e.data.label,
         onClick: function () {
@@ -714,11 +736,11 @@ __d(
         },
       };
     }
-    function T(e, t) {
+    function D(e, t) {
       return {
         label: e.data.label,
         onClick: function () {
-          var n = D(t, e.data.copyCode);
+          var n = x(t, e.data.copyCode);
           if (n != null) {
             var r = n.unsafe(),
               a = o("WAWebFrontendMsgGetters").getChat(r);
@@ -744,7 +766,7 @@ __d(
         Icon: r("WDSIconIcContentCopy.react"),
       };
     }
-    function D(e, t) {
+    function x(e, t) {
       var n = h(e);
       return o("WAWebHsmGatingUtils").isLimitedTimeOfferCopyExpiryEnabled() &&
         (n == null ||
@@ -754,7 +776,7 @@ __d(
         ? null
         : (o("WAWebCouponCodeHelper").copyCouponCodeGivenCode(t), n);
     }
-    function x(e, t) {
+    function $(e, t) {
       var n = e.data,
         a = n.label,
         i = n.orderStatusButton;
@@ -804,7 +826,7 @@ __d(
             };
       }
     }
-    function $(e, t) {
+    function P(e, t) {
       var n;
       o("WAWebMsgGetters").getIsMarketingMessage(t) &&
         new (o(
@@ -815,11 +837,11 @@ __d(
           pmButtonEventType: o("WAWebWamEnumPmButtonEventType")
             .PM_BUTTON_EVENT_TYPE.CLICK,
           pmButtonIndex: e.index,
-          pmButtonType: P(e),
+          pmButtonType: N(e),
           pmServerCampaignId: t.pmCampaignId,
         }).commit();
     }
-    function P(e) {
+    function N(e) {
       switch (e.name) {
         case "cta_url":
           return o("WAWebWamEnumPmButtonType").PM_BUTTON_TYPE.CTA_URL;
@@ -859,7 +881,7 @@ __d(
           throw r("err")("API_SIGNUP is not supported for WA Web logging yet");
       }
     }
-    function N(e) {
+    function M(e) {
       if (e.isCarouselCard) {
         var t = o("WAWebCarouselMsgUtils").getParentMsgFromCarouselCard(e);
         if (t != null) {
@@ -871,7 +893,7 @@ __d(
         }
       }
     }
-    async function M(e, t) {
+    async function w(e, t) {
       var n,
         a,
         i = r("nullthrows")(
@@ -907,7 +929,7 @@ __d(
         )
       );
     }
-    function w(e, t) {
+    function A(e, t) {
       var n = e.data,
         a = n.label,
         i = n.paymentReminderInfo,
@@ -960,7 +982,7 @@ __d(
             },
           };
     }
-    function A(e, t) {
+    function F(e, t) {
       var n = e.data,
         r = n.bookingInfo,
         a = n.label;
@@ -987,7 +1009,7 @@ __d(
             testid: "booking-confirmation-view-details-button",
           };
     }
-    function F(e, t, n, a, i) {
+    function O(e, t, n, a, i) {
       var l = n.isFromTemplate;
       if (!o("WAWebBrPaymentRequest").isPaymentRequestFeatureEnabled(l === !0))
         return null;
@@ -1006,7 +1028,7 @@ __d(
                     o("WAWebCopyTextWithToast").copyTextWithToast({
                       failureMsg: s._(/*BTDS*/ ""),
                       onSuccess: function () {
-                        (O(
+                        (B(
                           n,
                           o("WAWebBrPaymentRequest").PaymentRequestCtaType
                             .BOLETO,
@@ -1020,7 +1042,7 @@ __d(
                             o("WAWebBrPaymentMethodKey").BrPaymentMethodKey
                               .BOLETO,
                           ),
-                          W(
+                          q(
                             e,
                             n,
                             o("WAWebWamEnumCloudApiSignalCtaAction")
@@ -1048,7 +1070,7 @@ __d(
                     o("WAWebCopyTextWithToast").copyTextWithToast({
                       failureMsg: s._(/*BTDS*/ ""),
                       onSuccess: function () {
-                        (O(
+                        (B(
                           n,
                           o("WAWebBrPaymentRequest").PaymentRequestCtaType
                             .PIX_DYNAMIC_CODE,
@@ -1063,7 +1085,7 @@ __d(
                               "WAWebBrPaymentMethodKey",
                             ).getPixMethodKeyForServerOrdering(m),
                           ),
-                          W(
+                          q(
                             e,
                             n,
                             o("WAWebWamEnumCloudApiSignalCtaAction")
@@ -1089,7 +1111,7 @@ __d(
                   o("WAWebExternalLink.react").openExternalLink(_);
                   var n = h(t);
                   n != null &&
-                    (O(
+                    (B(
                       n,
                       o("WAWebBrPaymentRequest").PaymentRequestCtaType
                         .PAYMENT_LINK,
@@ -1103,7 +1125,7 @@ __d(
                       o("WAWebBrPaymentMethodKey").BrPaymentMethodKey
                         .PAYMENT_LINK,
                     ),
-                    W(
+                    q(
                       e,
                       n,
                       o("WAWebWamEnumCloudApiSignalCtaAction")
@@ -1117,8 +1139,8 @@ __d(
           return null;
       }
     }
-    function O(e, t, n, a) {
-      B(e)
+    function B(e, t, n, a) {
+      W(e)
         .then(function (r) {
           r
             ? t ===
@@ -1143,7 +1165,7 @@ __d(
             .sendLogs("payment-request-tap-log-failed");
         });
     }
-    async function B(e) {
+    async function W(e) {
       if (
         !o(
           "WAWebBizAiPaymentRequestWamLogger",
@@ -1174,9 +1196,9 @@ __d(
         );
       }
     }
-    function W(e, t, n) {
+    function q(e, t, n) {
       var r = t.unsafe(),
-        a = V(r);
+        a = H(r);
       a != null &&
         o("WAWebCloudApiSignalLogger").logCloudApiPaymentTemplateClick({
           chat: o("WAWebFrontendMsgGetters").getChat(r),
@@ -1187,8 +1209,8 @@ __d(
             .CLOUD_API_SIGNAL_TEMPLATE_TYPE.PAYMENT_REQUEST,
         });
     }
-    function q(e, t, n) {
-      var r = U(t);
+    function U(e, t, n) {
+      var r = V(t);
       r != null &&
         o("WAWebCloudApiSignalLogger").logCloudApiUrlCtaClick({
           carouselCardIndex: r.carouselCardIndex,
@@ -1197,20 +1219,20 @@ __d(
           msg: r.signalMsg,
         });
     }
-    function U(e) {
+    function V(e) {
       if (
         e.nativeFlowName ===
         r("WAWebInteractiveMessagesNativeFlowName").INAPP_SIGNUP
       )
         return null;
-      var t = V(e);
+      var t = H(e);
       if (t == null) return null;
-      var n = N(e);
+      var n = M(e);
       return e.isCarouselCard && n == null
         ? null
         : { carouselCardIndex: n, signalMsg: t };
     }
-    function V(e) {
+    function H(e) {
       return e.isCarouselCard
         ? o("WAWebCarouselMsgUtils").getParentMsgFromCarouselCard(e)
         : e;

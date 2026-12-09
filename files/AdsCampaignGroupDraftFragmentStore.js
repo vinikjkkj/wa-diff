@@ -4,21 +4,38 @@ __d(
     "AdsBaseDraftFragmentStore",
     "AdsCampaignGroupDraftFragmentsDataProvider",
     "AdsObjectTypes",
+    "AdsStrongIDRejectionLogger",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e) {
-      for (var t of e) {
-        var n = t.fbid,
-          o = t.type;
+    function e(e, t) {
+      var n = null,
+        a = null;
+      for (var i of e) {
+        var l = i.fbid,
+          s = i.type;
         if (
-          typeof n == "string" &&
-          n !== "" &&
-          o === r("AdsObjectTypes").CAMPAIGN_GROUP
-        )
-          return n;
+          typeof l == "string" &&
+          l !== "" &&
+          s === r("AdsObjectTypes").CAMPAIGN_GROUP
+        ) {
+          n = l;
+          break;
+        }
+        a == null &&
+          (typeof l != "string"
+            ? (a = o("AdsStrongIDRejectionLogger").StrongIDRejectionReason
+                .InvalidFBIDType)
+            : l === ""
+              ? (a = o("AdsStrongIDRejectionLogger").StrongIDRejectionReason
+                  .EmptyFBID)
+              : (a = o("AdsStrongIDRejectionLogger").StrongIDRejectionReason
+                  .WrongLevel));
       }
-      return null;
+      return (
+        a != null && o("AdsStrongIDRejectionLogger").logStrongIDRejection(t, a),
+        n
+      );
     }
     var s = (function (t) {
         function n() {
@@ -30,14 +47,22 @@ __d(
           );
         }
         babelHelpers.inheritsLoose(n, t);
-        var o = n.prototype;
+        var a = n.prototype;
         return (
-          (o.getFirstRawWithStrongIDs = function (n) {
-            var t = e(n);
+          (a.getFirstRawWithStrongIDs = function (n) {
+            var t = e(
+              n,
+              o("AdsStrongIDRejectionLogger").StrongIDReadAPI
+                .CampaignDraftFragmentGetFirstRaw,
+            );
             return t == null ? null : this.getRaw(t);
           }),
-          (o.isFirstNewWithStrongIDs = function (n) {
-            var t = e(n);
+          (a.isFirstNewWithStrongIDs = function (n) {
+            var t = e(
+              n,
+              o("AdsStrongIDRejectionLogger").StrongIDReadAPI
+                .CampaignDraftFragmentIsFirstNew,
+            );
             return t != null && this.isNew(t);
           }),
           n

@@ -12,25 +12,26 @@ __d(
       timeout: 113,
       unknown: 467,
     };
-    function s(e, t, n, r, a) {
-      var i,
-        l = r + a,
-        s = new Map(),
-        m = !0,
-        p = (i = n.wasBackgrounded) != null ? i : document.hidden,
-        _ = null;
-      function f() {
+    function s(e, t, n, r, a, i) {
+      var l,
+        s = r + a,
+        m = new Map(),
+        p = !0,
+        _ = (l = n.wasBackgrounded) != null ? l : document.hidden,
+        f = null;
+      function g() {
         if (
-          ((m = !1),
+          ((p = !1),
           o("WAWebCustomerManagerQplAttemptGuards").observeCustomerManagerQpl(
             function () {
-              return document.removeEventListener("visibilitychange", g);
+              (document.removeEventListener("visibilitychange", h),
+                window.removeEventListener("pagehide", y));
             },
           ),
-          _ != null)
+          f != null)
         ) {
-          var e = _;
-          ((_ = null),
+          var e = f;
+          ((f = null),
             o("WAWebCustomerManagerQplAttemptGuards").observeCustomerManagerQpl(
               function () {
                 return self.clearTimeout(e);
@@ -38,11 +39,14 @@ __d(
             ));
         }
       }
-      function g() {
-        document.hidden && (p = !0);
-      }
       function h() {
-        return m
+        document.hidden && (_ = !0);
+      }
+      function y() {
+        b("unknown");
+      }
+      function C() {
+        return p
           ? o("WAWebCustomerManagerQplAttemptGuards").observeCustomerManagerQpl(
               function () {
                 return o("WAWebQplFlowWrapper").QPL.isMarkerOn(e, {
@@ -50,46 +54,64 @@ __d(
                 });
               },
             ) !== !0
-            ? (f(), !1)
+            ? (g(), !1)
             : !0
           : !1;
       }
-      function y(n, a, i) {
-        if (h()) {
-          var m = i != null ? i : c();
+      function b(n, a, i, l) {
+        if (C()) {
+          var p = i != null ? i : c();
           if (
-            (f(),
-            m == null ||
-              !o("WAWebCustomerManagerQplAttemptGuards").validEnd(m, r, s))
+            (g(),
+            p == null ||
+              !o("WAWebCustomerManagerQplAttemptGuards").validEnd(p, r, m))
           ) {
             d(e, t);
             return;
           }
-          var _ = m >= l;
-          u(e, t, {
-            errorCategory: _ ? "timeout" : a,
-            outcome: _ ? "timeout" : n,
-            timestamp: _ ? l : m,
-            wasBackgrounded: p,
-          });
+          u(
+            e,
+            t,
+            p >= s
+              ? { outcome: "timeout", timestamp: s, wasBackgrounded: _ }
+              : {
+                  accessOutcome: l,
+                  errorCategory: a,
+                  outcome: n,
+                  timestamp: p,
+                  wasBackgrounded: _,
+                },
+          );
         }
       }
-      function C(n, a) {
-        if (!(!h() || s.has(n))) {
+      function v(n) {
+        C() &&
+          o("WAWebCustomerManagerQplAttemptGuards").observeCustomerManagerQpl(
+            function () {
+              return o("WAWebQplFlowWrapper").QPL.markerAnnotate(
+                e,
+                { string: { onboarding_step: n } },
+                { instanceKey: t },
+              );
+            },
+          );
+      }
+      function S(n, a) {
+        if (!(!C() || m.has(n))) {
           var i = a != null ? a : c();
           if (
             i == null ||
             !o("WAWebCustomerManagerQplAttemptGuards").validTime(i)
           ) {
-            y("unknown", void 0, Number.NaN);
+            b("unknown", void 0, Number.NaN);
             return;
           }
-          if (i >= l) {
-            y("timeout", "timeout", l);
+          if (i >= s) {
+            b("timeout", void 0, s);
             return;
           }
-          o("WAWebCustomerManagerQplAttemptGuards").validPoint(n, i, r, s) &&
-            (s.set(n, i),
+          o("WAWebCustomerManagerQplAttemptGuards").validPoint(n, i, r, m) &&
+            (m.set(n, i),
             o("WAWebCustomerManagerQplAttemptGuards").observeCustomerManagerQpl(
               function () {
                 return o("WAWebQplFlowWrapper").QPL.markerPoint(e, n, {
@@ -100,27 +122,28 @@ __d(
             ));
         }
       }
-      var b = !1;
+      var R = !1;
       try {
         (o("WAWebQplFlowWrapper").QPL.markerAnnotate(
           e,
           o("WAWebCustomerManagerQplAttemptGuards").contextAnnotations(n),
           { instanceKey: t },
         ),
-          document.addEventListener("visibilitychange", g));
-        var v = o("WAWebQplFlowWrapper").QPL.currentTimestamp();
-        return !o("WAWebCustomerManagerQplAttemptGuards").validTime(v) || v < r
+          document.addEventListener("visibilitychange", h),
+          i && window.addEventListener("pagehide", y));
+        var L = o("WAWebQplFlowWrapper").QPL.currentTimestamp();
+        return !o("WAWebCustomerManagerQplAttemptGuards").validTime(L) || L < r
           ? null
-          : ((_ = self.setTimeout(
+          : ((f = self.setTimeout(
               function () {
-                return y("timeout", "timeout", l);
+                return b("timeout", void 0, s);
               },
-              Math.max(0, Math.ceil(l - v)),
+              Math.max(0, Math.ceil(s - L)),
             )),
-            (b = !0),
-            { end: y, isActive: h, point: C });
+            (R = !0),
+            { annotateOnboardingStep: v, end: b, isActive: C, point: S });
       } finally {
-        b || f();
+        R || g();
       }
     }
     function u(t, n, r) {
@@ -132,6 +155,7 @@ __d(
             {
               bool: { was_backgrounded: r.wasBackgrounded },
               string: {
+                access_outcome: r.accessOutcome,
                 error_category: (e = r.errorCategory) != null ? e : null,
                 outcome: r.outcome,
               },

@@ -66,7 +66,7 @@ __d(
         var n = o(
           "WAWebCustomerManagerFilterQplContext",
         ).customerManagerFilterContextKey(t);
-        h(n, t);
+        (h(n, t), y(n, t));
         var r = s;
         ((s = null), !(r == null || !g(r, t)) && f(r, n, t));
       }
@@ -133,6 +133,21 @@ __d(
             "cancelled",
           );
       }
+    }
+    function y(e, t) {
+      var n = o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState
+        .view;
+      n == null ||
+        n.view !==
+          o("WAWebCustomerManagerFilterQplContext").customerManagerFilterView(
+            t,
+          ) ||
+        (n.contextKey == null
+          ? ((n.contextKey = e), (n.query = t.searchOptions.query))
+          : (n.contextKey !== e || n.query !== t.searchOptions.query) &&
+            o(
+              "WAWebCustomerManagerUiQplStore",
+            ).finishCustomerManagerUiQplRecord(n, "cancelled"));
     }
     ((l.customerManagerUiHasFilters = u),
       (l.stageCustomerManagerFilter = c),

@@ -3687,6 +3687,13 @@ __d(
                                               name: "brand_ig_user_id",
                                               storageKey: null,
                                             },
+                                            {
+                                              alias: null,
+                                              args: null,
+                                              kind: "ScalarField",
+                                              name: "brand_page_id",
+                                              storageKey: null,
+                                            },
                                             Ue,
                                             Ve,
                                             He,
@@ -4681,7 +4688,7 @@ __d(
           ],
         },
         params: {
-          id: "28955615050802014",
+          id: "30037664055839353",
           metadata: {},
           name: "MAIBAPerformanceDiagnosisAccordionWidgetAnalyzeEPQuery",
           operationKind: "query",

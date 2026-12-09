@@ -1,18 +1,19 @@
 __d(
   "LSKeyReturningSprocs",
-  [],
-  function (t, n, r, o, a, i) {
+  ["LSServerProgramHardening"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = new Set([
-      "deriveOnboardingMaterial",
-      "getLatestEpochKeys",
-      "getOpenEpochKeys",
-      "generateLocalKeys",
-    ]);
-    function l(t) {
-      return e.has(t);
+    var e = [
+        "deriveOnboardingMaterial",
+        "getLatestEpochKeys",
+        "getOpenEpochKeys",
+        "generateLocalKeys",
+      ],
+      s = new Set(e.map(o("LSServerProgramHardening").getCallableModuleKey));
+    function u(e) {
+      return s.has(o("LSServerProgramHardening").getCallableModuleKey(e));
     }
-    i.isKeyReturningStoredProcedure = l;
+    l.isKeyReturningStoredProcedure = u;
   },
-  66,
+  98,
 );

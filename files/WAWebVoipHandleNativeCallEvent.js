@@ -45,6 +45,7 @@ __d(
     "WAWebVoipP2PConnectionManager",
     "WAWebVoipPersistentFS",
     "WAWebVoipQplHelpers",
+    "WAWebVoipRelayReachability",
     "WAWebVoipSctpConnectionManager",
     "WAWebVoipSctpFallbackFamilyOutcome",
     "WAWebVoipSctpIceTcpFallback",
@@ -1153,7 +1154,7 @@ __d(
             : o("WAWebVoipWaCallEnums").CallState.None,
         s = i.call_info,
         u = o("WAWebVoipLocalCallStateStore").getLocalCallState();
-      o("WAWebVoipLocalCallStateStore").setLocalCallState(l);
+      o("WAWebVoipLocalCallStateStore").setLocalCallState(l, s.callId);
       var c =
         o("WAWebVoipCallStateUtils").isCallTerminal(u) &&
         !o("WAWebVoipCallStateUtils").isCallTerminal(l);
@@ -1209,7 +1210,9 @@ __d(
           o(
             "WAWebVoipSctpConnectionManager",
           ).resetWebTransportSctpWarmStandbyAtCallBoundary(),
+          o("WAWebVoipRelayReachability").resetRelayReachability(),
           o("WAWebCallUserJourneyLogger").CallUserJourneyLogger.clearCall()),
+        l !== u && o("WAWebVoipRelayReachability").noteCallStateChanged(),
         u === o("WAWebVoipWaCallEnums").CallState.CallActive &&
           l === o("WAWebVoipWaCallEnums").CallState.ConnectedLonely &&
           (o("WAWebVoipWebTransportConnectionManager").closeAllConnections(!1),

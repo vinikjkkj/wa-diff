@@ -156,9 +156,14 @@ __d(
             ).isAccountInEpdJurisdiction()
           : r("gkx")("30244"))
         ? !1
-        : t
-          ? r("qex")._("6264") === !0
-          : r("qex")._("6265") === !0;
+        : (a == null ? void 0 : a.is_page_service_vertical) === !0 ||
+            r("gkx")("13054")
+          ? t
+            ? r("qex")._("4950") === !0
+            : r("qex")._("4954") === !0
+          : t
+            ? r("qex")._("2360") === !0
+            : r("qex")._("808") === !0;
     }
     function d(e, t, n, o) {
       return (

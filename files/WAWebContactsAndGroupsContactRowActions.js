@@ -8,6 +8,7 @@ __d(
     "WAWebContactsAndGroupsMessageAction",
     "WAWebContactsAndGroupsRowLogging",
     "WAWebContactsAndGroupsStatusActions",
+    "WAWebUserUtils",
     "WDSIconIcCall.react",
     "WDSIconWdsIcChat.react",
     "WDSIconWdsIcStatus.react",
@@ -19,10 +20,10 @@ __d(
         Icon: r("WDSIconWdsIcChat.react"),
         buttonTestid: "contacts-and-groups-contact-message-button",
         disabled: !1,
-        label: p(),
+        label: _(),
         menuTestid: "contacts-and-groups-contact-message-item",
         onPress: function () {
-          var t = d(e, "message");
+          var t = m(e, "message");
           t != null &&
             (o("WAWebContactsAndGroupsRowLogging").logPeopleRowAction(
               i,
@@ -38,10 +39,10 @@ __d(
         Icon: r("WDSIconIcCall.react"),
         buttonTestid: "contacts-and-groups-contact-voice-call",
         disabled: a || !n,
-        label: m(),
+        label: p(),
         menuTestid: "contacts-and-groups-contact-voice-call-item",
         onPress: function () {
-          var t = d(e, "voice call");
+          var t = m(e, "voice call");
           t != null &&
             (o("WAWebContactsAndGroupsRowLogging").logPeopleRowAction(
               i,
@@ -72,7 +73,29 @@ __d(
         },
       };
     }
-    function d(t, n) {
+    function d(e) {
+      return [
+        {
+          Icon: r("WDSIconWdsIcChat.react"),
+          buttonTestid: "contacts-and-groups-contact-message-button",
+          disabled: !1,
+          label: _(),
+          menuTestid: "contacts-and-groups-contact-message-item",
+          onPress: function () {
+            (o("WAWebContactsAndGroupsRowLogging").logPeopleRowAction(
+              e,
+              "message",
+            ),
+              o(
+                "WAWebContactsAndGroupsContactActions",
+              ).openContactChatFromContactsAndGroups(
+                o("WAWebUserUtils").getMeUserOrThrow(),
+              ));
+          },
+        },
+      ];
+    }
+    function m(t, n) {
       var r = o("WAWebContactCollection").ContactCollection.get(t);
       return (
         r == null &&
@@ -87,13 +110,15 @@ __d(
         r
       );
     }
-    function m() {
-      return s._(/*BTDS*/ "");
-    }
     function p() {
       return s._(/*BTDS*/ "");
     }
-    ((l.getContactRowActionsFor = u), (l.getContactViewStatusAction = c));
+    function _() {
+      return s._(/*BTDS*/ "");
+    }
+    ((l.getContactRowActionsFor = u),
+      (l.getContactViewStatusAction = c),
+      (l.getMeRowActions = d));
   },
   226,
 );

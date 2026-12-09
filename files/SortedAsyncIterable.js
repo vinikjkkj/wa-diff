@@ -31,7 +31,7 @@ __d(
         a = t.iterator(d(t)),
         i = (c || (c = o("PromiseOrValue"))).loop(function () {
           return (c || (c = o("PromiseOrValue"))).map(a.next(), function (e) {
-            return e.done
+            return e.done === !0
               ? { action: "break", value: n }
               : (n.push(e.value), { action: "continue", value: void 0 });
           });

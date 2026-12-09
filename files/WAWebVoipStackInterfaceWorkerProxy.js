@@ -29,6 +29,7 @@ __d(
     "WAWebVoipLocalVideoPolicy",
     "WAWebVoipLogDrainer",
     "WAWebVoipMessagePortRpc",
+    "WAWebVoipNotifyRelaysUnreachable",
     "WAWebVoipP2PConnectionManager",
     "WAWebVoipPerfOptimizations",
     "WAWebVoipPthreadGlueFailureTracker",
@@ -37,6 +38,7 @@ __d(
     "WAWebVoipQplHelpers",
     "WAWebVoipRelayConnectQpl",
     "WAWebVoipRelayConnectionUtils",
+    "WAWebVoipRelayReachability",
     "WAWebVoipSctpConnectionManager",
     "WAWebVoipSctpFallbackFamilyOutcome",
     "WAWebVoipStackInterfaceWebHelpers",
@@ -683,6 +685,17 @@ __d(
                   String(o("WAWebVoipGatingUtils").isWebTransportEnabled()),
                 ),
                 n || be(u),
+                o(
+                  "WAWebVoipRelayReachability",
+                ).registerWebTransportConnectingCheck(
+                  o("WAWebVoipWebTransportConnectionManager")
+                    .anyCurrentWtConnectionConnecting,
+                ),
+                o(
+                  "WAWebVoipRelayReachability",
+                ).registerRelaysUnreachableListener(
+                  o("WAWebVoipNotifyRelaysUnreachable").notifyRelaysUnreachable,
+                ),
                 o(
                   "WAWebVoipWebTransportConnectionManager",
                 ).registerFallbackHandler(function (e) {

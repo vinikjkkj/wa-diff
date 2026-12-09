@@ -8,21 +8,27 @@ __d(
       return {
         isReversed: r != null && t === r,
         onPress: function () {
-          o != null && u(o, e.onChange);
+          o != null &&
+            u(
+              o,
+              e.onChange,
+              e.getLoggedSort == null ? void 0 : e.getLoggedSort(o),
+            );
         },
       };
     }
     function s(e) {
-      return e.map(function (e) {
-        return e.sort;
+      return e.flatMap(function (e) {
+        return e.reverseSort != null ? [e.sort, e.reverseSort] : [e.sort];
       });
     }
-    function u(e, t) {
-      (o("WAWebContactsAndGroupsLogging").logPeopleAction({
-        action: "sort",
-        surface: "toolbar",
-        target: o("WAWebContactsAndGroupsLogging").getPeopleLogSort(e),
-      }),
+    function u(e, t, n) {
+      (n === void 0 && (n = e),
+        o("WAWebContactsAndGroupsLogging").logPeopleAction({
+          action: "sort",
+          surface: "toolbar",
+          target: o("WAWebContactsAndGroupsLogging").getPeopleLogSort(n),
+        }),
         t(e));
     }
     function c(e, t, n, r) {

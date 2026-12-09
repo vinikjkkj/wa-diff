@@ -59,6 +59,7 @@ __d(
             (e.disappearingModeDuration = o("WAWebBaseModel").prop()),
             (e.disappearingModeSettingTimestamp = o("WAWebBaseModel").prop()),
             (e.isEphemeralityDisabled = o("WAWebBaseModel").prop()),
+            (e.isWorkAccount = o("WAWebBaseModel").prop()),
             (e.textStatusString = o("WAWebBaseModel").prop()),
             (e.textStatusEmoji = o("WAWebBaseModel").prop()),
             (e.textStatusEphemeralDuration = o("WAWebBaseModel").prop()),
