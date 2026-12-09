@@ -698,44 +698,45 @@ __d(
             await o("WAWebReleaseToEventLoop").releaseToEventLoop());
           var Ee = await le(pe, t);
           if (Ee !== !1) {
-            var ke = [],
-              Ie = new Set(),
-              Te = [],
+            var ke = Ee == null ? void 0 : Ee.chat,
+              Ie = [],
+              Te = new Set(),
               De = [],
               xe = [],
-              $e = new Set(),
-              Pe = [],
-              Ne = o(
+              $e = [],
+              Pe = new Set(),
+              Ne = [],
+              Me = o(
                 "WAWebUserPrefsHistorySync",
               ).getHistoryInitialSyncBoundary(),
-              Me = 0,
-              we = "applied",
-              Ae = [],
-              Fe =
+              we = 0,
+              Ae = "applied",
+              Fe = [],
+              Oe =
                 t.syncType ===
                 o("WAWebProtobufsHistorySync.pb").HistorySync$HistorySyncType
                   .ON_DEMAND,
-              Oe = Fe
+              Be = Oe
                 ? function (e) {
-                    Ae.push(e);
+                    Fe.push(e);
                   }
                 : void 0;
-            (Ne == null || r("isEmptyObject")(Ne)) &&
+            (Me == null || r("isEmptyObject")(Me)) &&
               o("WALogger").LOG(
                 D ||
                   (D = babelHelpers.taggedTemplateLiteralLoose([
                     "[history sync] boundary data is null or empty",
                   ])),
               );
-            var Be = [],
-              We = [],
+            var We = [],
               qe = [],
               Ue = [],
-              Ve = 0,
+              Ve = [],
               He = 0,
               Ge = 0,
               ze = 0,
-              je = o("WAWebHistorySyncLidChatGating").isForcedHistoryLidChat()
+              je = 0,
+              Ke = o("WAWebHistorySyncLidChatGating").isForcedHistoryLidChat()
                 ? await o(
                     "WAWebApiChatBulkGetByHistory",
                   ).bulkGetChatsMaybeByHistory(
@@ -744,185 +745,185 @@ __d(
                     }),
                   )
                 : [];
-            Ee != null && (je[0] = Ee);
-            for (var Ke = 0; Ke < pe.conversations.length; Ke++) {
-              var Qe = !1,
-                Xe = pe.conversations[Ke],
-                Ye = Xe.id,
-                Je = Ne == null ? void 0 : Ne[Ye];
-              if (Je == null && Ee == null) {
-                Be.length < 3 && Be.push(r("gkx")("26258") ? "-" : Ye);
-                var Ze = o("WAWebWidFactory").createWid(Ye).toJid();
-                ((Ne == null ? void 0 : Ne[Ze]) != null &&
-                  We.length < 3 &&
-                  We.push(r("gkx")("26258") ? "-" : Ye),
-                  (Qe = !0));
+            ke != null && (Ke[0] = ke);
+            for (var Qe = 0; Qe < pe.conversations.length; Qe++) {
+              var Xe = !1,
+                Ye = pe.conversations[Qe],
+                Je = Ye.id,
+                Ze = Me == null ? void 0 : Me[Je];
+              if (Ze == null && ke == null) {
+                We.length < 3 && We.push(r("gkx")("26258") ? "-" : Je);
+                var et = o("WAWebWidFactory").createWid(Je).toJid();
+                ((Me == null ? void 0 : Me[et]) != null &&
+                  qe.length < 3 &&
+                  qe.push(r("gkx")("26258") ? "-" : Je),
+                  (Xe = !0));
               }
-              var et = o("WAWebWidFactory").createWid(Ye);
-              et.isNewsletter() &&
-                (qe.length < 3 && qe.push(r("gkx")("26258") ? "-" : Ye),
-                (Qe = !0));
-              var tt =
-                Ee != null
-                  ? Ee
-                  : o("WAWebHistorySyncLidChatGating").isForcedHistoryLidChat()
-                    ? je[Ke]
-                    : await o("WAWebApiChatCommon").getChatMaybeByHistory(Ye);
-              Fe && (je[Ke] = tt);
+              var tt = o("WAWebWidFactory").createWid(Je);
+              tt.isNewsletter() &&
+                (Ue.length < 3 && Ue.push(r("gkx")("26258") ? "-" : Je),
+                (Xe = !0));
               var nt =
-                  (tt == null ? void 0 : tt.id) != null
-                    ? o("WAWebWidFactory").createWid(tt.id)
-                    : et,
-                rt = o("WAWebChatConstants").hasStoppedHistorySync(
-                  tt == null ? void 0 : tt.endOfHistoryTransferType,
+                ke != null
+                  ? ke
+                  : o("WAWebHistorySyncLidChatGating").isForcedHistoryLidChat()
+                    ? Ke[Qe]
+                    : await o("WAWebApiChatCommon").getChatMaybeByHistory(Je);
+              Oe && (Ke[Qe] = nt);
+              var rt =
+                  (nt == null ? void 0 : nt.id) != null
+                    ? o("WAWebWidFactory").createWid(nt.id)
+                    : tt,
+                ot = o("WAWebChatConstants").hasStoppedHistorySync(
+                  nt == null ? void 0 : nt.endOfHistoryTransferType,
                 );
               if (
-                (((!tt && Je != null) ||
-                  (tt && tt.endOfHistoryTransferType == null && Ee == null) ||
-                  rt) &&
-                  (Ue.length < 3 && Ue.push(r("gkx")("26258") ? "-" : Ye),
-                  (Qe = !0)),
-                Qe)
+                (((!nt && Ze != null) ||
+                  (nt && nt.endOfHistoryTransferType == null && ke == null) ||
+                  ot) &&
+                  (Ve.length < 3 && Ve.push(r("gkx")("26258") ? "-" : Je),
+                  (Xe = !0)),
+                Xe)
               )
-                Fe && (we = rt ? "cancelled" : "failed");
+                Oe && (Ae = ot ? "cancelled" : "failed");
               else {
                 for (
-                  var ot = 0,
-                    at = self.performance.now(),
-                    it = 0,
+                  var at = 0,
+                    it = self.performance.now(),
                     lt = 0,
                     st = 0,
                     ut = 0,
-                    ct = 0;
-                  ct < Xe.messages.length;
-                  ct++
+                    ct = 0,
+                    dt = 0;
+                  dt < Ye.messages.length;
+                  dt++
                 ) {
-                  var dt, mt, pt, _t;
-                  Me++;
-                  var ft = o(
+                  var mt, pt, _t, ft;
+                  we++;
+                  var gt = o(
                     "WAWebHistorySyncDynamicThrottlingManager",
                   ).historySyncDynamicThrottlingManager.getThrottleRate();
-                  if (++ot >= ft.batchSize) {
-                    var gt = self.performance.now(),
-                      ht = gt - at;
-                    (it++,
+                  if (++at >= gt.batchSize) {
+                    var ht = self.performance.now(),
+                      yt = ht - it;
+                    (lt++,
                       o(
                         "WAWebHistorySyncDynamicThrottlingManager",
                       ).historySyncDynamicThrottlingManager.setLastProcessTime(
-                        ht,
-                        ot,
+                        yt,
+                        at,
                       ),
-                      ft.delayMs > 0 &&
-                        (lt++, await o("WAPromiseDelays").delayMs(ft.delayMs)),
-                      (ot = 0),
-                      (at = self.performance.now()));
+                      gt.delayMs > 0 &&
+                        (st++, await o("WAPromiseDelays").delayMs(gt.delayMs)),
+                      (at = 0),
+                      (it = self.performance.now()));
                   }
-                  var yt = Xe.messages[ct],
-                    Ct = o("WALongInt").maybeNumberOrThrowIfTooLarge(
-                      yt.msgOrderId,
+                  var Ct = Ye.messages[dt],
+                    bt = o("WALongInt").maybeNumberOrThrowIfTooLarge(
+                      Ct.msgOrderId,
                     );
-                  if (!(Je != null && Je !== -1 && Ct != null && Ct >= Je)) {
-                    var bt =
-                      (yt == null ||
-                      (dt = yt.message) == null ||
-                      (dt = dt.message) == null ||
-                      (dt = dt.protocolMessage) == null
-                        ? void 0
-                        : dt.type) ===
-                      o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type
-                        .REQUEST_WELCOME_MESSAGE;
-                    if (bt === !0) {
-                      st++;
-                      continue;
-                    }
+                  if (!(Ze != null && Ze !== -1 && bt != null && bt >= Ze)) {
                     var vt =
-                      (yt == null ||
-                      (mt = yt.message) == null ||
+                      (Ct == null ||
+                      (mt = Ct.message) == null ||
                       (mt = mt.message) == null ||
                       (mt = mt.protocolMessage) == null
                         ? void 0
                         : mt.type) ===
                       o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type
-                        .BOT_MEMU_ONBOARDING_MESSAGE;
-                    if (vt) {
+                        .REQUEST_WELCOME_MESSAGE;
+                    if (vt === !0) {
                       ut++;
+                      continue;
+                    }
+                    var St =
+                      (Ct == null ||
+                      (pt = Ct.message) == null ||
+                      (pt = pt.message) == null ||
+                      (pt = pt.protocolMessage) == null
+                        ? void 0
+                        : pt.type) ===
+                      o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type
+                        .BOT_MEMU_ONBOARDING_MESSAGE;
+                    if (St) {
+                      ct++;
                       continue;
                     }
                     if (
                       !o(
                         "WAWebLimitSharingProtoUtils",
-                      ).shouldWithholdHistorySyncMessage(Xe, yt)
+                      ).shouldWithholdHistorySyncMessage(Ye, Ct)
                     ) {
-                      $e.add(Ye);
-                      var St = o(
+                      Pe.add(Je);
+                      var Rt = o(
                         "WAWebHistorySyncNotificationCommonUtils",
                       ).parseWebMsgInfoAndReturnNullOnFailure({
-                        protobufChatId: et,
-                        message: yt.message,
+                        protobufChatId: tt,
+                        message: Ct.message,
                         chunkInfo: t,
                         allLidMapping: ye,
                         totalMissingMapping: Ce,
                         historyLidPnMappings: ge,
-                        dbChatId: nt,
-                        deferEffects: Oe,
+                        dbChatId: rt,
+                        deferEffects: Be,
                       });
                       if (
-                        (St &&
-                          St.id.remote.toString() !== Ye &&
-                          $e.add(St.id.remote.toString()),
-                        ct === 0 && St && tt)
+                        (Rt &&
+                          Rt.id.remote.toString() !== Je &&
+                          Pe.add(Rt.id.remote.toString()),
+                        dt === 0 && Rt && nt)
                       ) {
-                        var Rt = await o("WAWebSchemaMessage")
+                        var Lt = await o("WAWebSchemaMessage")
                           .getMessageTable()
                           .betweenCount(
                             ["internalId"],
-                            o("WAWebDBMessageUtils").beginningOfChat(nt),
-                            o("WAWebDBMessageUtils").endOfChat(nt),
+                            o("WAWebDBMessageUtils").beginningOfChat(rt),
+                            o("WAWebDBMessageUtils").endOfChat(rt),
                           );
-                        Rt === 0 && Pe.push(St);
+                        Lt === 0 && Ne.push(Rt);
                       }
                       if (
-                        ((xe = xe.concat(
+                        (($e = $e.concat(
                           o("WAWebAddonProcessMsgsUtils").parseHistorySyncMsg({
-                            webMsgInfo: yt.message,
-                            parsedWebMsgInfo: St,
+                            webMsgInfo: Ct.message,
+                            parsedWebMsgInfo: Rt,
                             isFromCag:
-                              (pt = Xe.isDefaultSubgroup) != null ? pt : !1,
+                              (_t = Ye.isDefaultSubgroup) != null ? _t : !1,
                           }),
                         )),
-                        St != null &&
-                          ((_t = yt.message) == null ||
-                          (_t = _t.commentMetadata) == null
+                        Rt != null &&
+                          ((ft = Ct.message) == null ||
+                          (ft = ft.commentMetadata) == null
                             ? void 0
-                            : _t.commentParentKey) == null &&
-                          (Ie.has(St.id.toString()) &&
-                            Ie.delete(St == null ? void 0 : St.id.toString()),
-                          ke.push(ae(St, Ee != null))),
-                        St != null &&
-                          o("WAWebMessageAssociation.flow").isAssociatedMsg(St))
+                            : ft.commentParentKey) == null &&
+                          (Te.has(Rt.id.toString()) &&
+                            Te.delete(Rt == null ? void 0 : Rt.id.toString()),
+                          Ie.push(ae(Rt, ke != null))),
+                        Rt != null &&
+                          o("WAWebMessageAssociation.flow").isAssociatedMsg(Rt))
                       ) {
-                        var Lt = St.parentMsgKey.toString();
-                        (Ie.add(Lt), Te.push(St));
+                        var Et = Rt.parentMsgKey.toString();
+                        (Te.add(Et), De.push(Rt));
                       }
-                      St != null &&
-                        o("WAWebThreadMsgUtils").isThreadMsg(St) &&
-                        De.push(St);
+                      Rt != null &&
+                        o("WAWebThreadMsgUtils").isThreadMsg(Rt) &&
+                        xe.push(Rt);
                     }
                   }
                 }
-                if (((Ve += it), (He += lt), (Ge += st), (ze += ut), ot > 0)) {
-                  var Et = self.performance.now(),
-                    kt = Et - at;
+                if (((He += lt), (Ge += st), (ze += ut), (je += ct), at > 0)) {
+                  var kt = self.performance.now(),
+                    It = kt - it;
                   o(
                     "WAWebHistorySyncDynamicThrottlingManager",
                   ).historySyncDynamicThrottlingManager.setLastProcessTime(
-                    kt,
-                    ot,
+                    It,
+                    at,
                   );
                 }
               }
             }
-            (Ve > 0 &&
+            (He > 0 &&
               o("WALogger")
                 .LOG(
                   x ||
@@ -930,10 +931,10 @@ __d(
                       "[history sync] Throttling observed ",
                       " times across all conversations",
                     ])),
-                  Ve,
+                  He,
                 )
                 .tags("history-sync"),
-              He > 0 &&
+              Ge > 0 &&
                 o("WALogger")
                   .LOG(
                     $ ||
@@ -941,28 +942,28 @@ __d(
                         "[history sync] Applied ",
                         " message throttling delays across all conversations",
                       ])),
-                    He,
+                    Ge,
                   )
                   .tags("history-sync"),
-              Ge > 0 &&
+              ze > 0 &&
                 o("WALogger").LOG(
                   P ||
                     (P = babelHelpers.taggedTemplateLiteralLoose([
                       "[history sync] Dropped ",
                       " request welcome messages",
                     ])),
-                  Ge,
+                  ze,
                 ),
-              ze > 0 &&
+              je > 0 &&
                 o("WALogger").LOG(
                   N ||
                     (N = babelHelpers.taggedTemplateLiteralLoose([
                       "[history sync] Dropped ",
                       " memu onboarding messages",
                     ])),
-                  ze,
+                  je,
                 ),
-              Be.length > 0 &&
+              We.length > 0 &&
                 o("WALogger")
                   .LOG(
                     M ||
@@ -971,11 +972,11 @@ __d(
                         " chats, null boundary => ",
                         "",
                       ])),
-                    Be.length,
-                    Be,
+                    We.length,
+                    We,
                   )
                   .tags("history-sync"),
-              We.length > 0 &&
+              qe.length > 0 &&
                 o("WALogger")
                   .LOG(
                     w ||
@@ -983,19 +984,19 @@ __d(
                         "[history sync] dropped ",
                         " chats, null boundary, exist as jid",
                       ])),
-                    We.length,
+                    qe.length,
                   )
                   .sendLogs("history-sync-unexpected-conversation-drop"),
-              qe.length > 0 &&
+              Ue.length > 0 &&
                 o("WALogger").LOG(
                   A ||
                     (A = babelHelpers.taggedTemplateLiteralLoose([
                       "[history sync] dropped ",
                       " chats, sync disabled",
                     ])),
-                  qe.length,
+                  Ue.length,
                 ),
-              Ue.length > 0 &&
+              Ve.length > 0 &&
                 o("WALogger")
                   .LOG(
                     F ||
@@ -1004,13 +1005,13 @@ __d(
                         " chats, already complete ",
                         "",
                       ])),
-                    Ue.length,
+                    Ve.length,
                     o(
                       "WAWebHistorySyncLogUtils",
                     ).getHistorySyncLogDetailsString(t),
                   )
                   .tags("history-sync"),
-              (X.mdBootstrapMessagesCount = Me),
+              (X.mdBootstrapMessagesCount = we),
               (X.mdBootstrapChatsCount = pe.conversations.length),
               o(
                 "WAWebHistorySyncNotificationUtils",
@@ -1026,33 +1027,34 @@ __d(
                   .MESSAGE_PREPROCESSED,
                 t.chunkOrder,
               ));
-            var It = Fe ? je[0] : null,
-              Tt =
-                It == null
+            var Tt = Oe ? Ke[0] : null,
+              Dt =
+                Tt == null
                   ? void 0
                   : function () {
                       return o(
                         "WAWebHistorySyncClearGuard",
-                      ).isHistorySyncChatOpen(It);
+                      ).isHistorySyncChatOpen(Tt);
                     };
             try {
-              if (ke.length + Ae.length !== 0) {
-                var Dt = await o(
+              if (Ie.length + Fe.length !== 0) {
+                var xt = await o(
                   "WAWebHandleHistorySyncMsg",
                 ).handleProgressiveHistorySyncMsgs({
-                  afterStoreEffects: Ae,
-                  associatedMsgs: Te,
-                  canCommit: Tt,
-                  chatsWithRecentOrFullSyncMsgs: Array.from($e),
+                  afterStoreEffects: Fe,
+                  associatedMsgs: De,
+                  canCommit: Dt,
+                  chatsWithRecentOrFullSyncMsgs: Array.from(Pe),
                   chunkOrder: t.chunkOrder,
-                  lastMsgs: Pe,
-                  missingParentsCache: Ie,
-                  recentOrFullSyncMsgs: ke,
+                  lastMsgs: Ne,
+                  missingParentsCache: Te,
+                  recentOrFullSyncMsgs: Ie,
+                  omittedHistoryReplay: Ee == null ? void 0 : Ee.replay,
                   syncType: t.syncType,
-                  threadMsgs: De,
-                  unifiedAddons: xe,
+                  threadMsgs: xe,
+                  unifiedAddons: $e,
                 });
-                we = Dt != null ? Dt : we;
+                Ae = xt != null ? xt : Ae;
               } else
                 o("WALogger").LOG(
                   O ||
@@ -1070,49 +1072,49 @@ __d(
                   "WAWebApiHistorySyncNotification",
                 ).updateCurrentlyProcessed(t.msgKey, t.syncType, t.chunkOrder));
               for (
-                var xt = new Set(), $t = [], Pt = 0;
-                Pt < pe.conversations.length;
-                Pt++
+                var $t = new Set(), Pt = [], Nt = 0;
+                Nt < pe.conversations.length;
+                Nt++
               ) {
-                var Nt = pe.conversations[Pt],
-                  Mt = o("WAWebWidFactory").createWid(Nt.id),
-                  wt = je[Pt],
-                  At =
-                    (wt == null ? void 0 : wt.id) != null
-                      ? o("WAWebWidFactory").createWid(wt.id)
-                      : Mt;
-                xt.add(At.toString());
-                var Ft = (Ne == null ? void 0 : Ne[Nt.id]) != null;
-                if (we !== "cancelled") {
-                  var Ot = Nt.endOfHistoryTransferType,
-                    Bt =
-                      Ft &&
-                      (we === "applied" ||
-                        ((It == null ? void 0 : It.endOfHistoryTransferType) !=
+                var Mt = pe.conversations[Nt],
+                  wt = o("WAWebWidFactory").createWid(Mt.id),
+                  At = Ke[Nt],
+                  Ft =
+                    (At == null ? void 0 : At.id) != null
+                      ? o("WAWebWidFactory").createWid(At.id)
+                      : wt;
+                $t.add(Ft.toString());
+                var Ot = (Me == null ? void 0 : Me[Mt.id]) != null;
+                if (Ae !== "cancelled") {
+                  var Bt = Mt.endOfHistoryTransferType,
+                    Wt =
+                      Ot &&
+                      (Ae === "applied" ||
+                        ((Tt == null ? void 0 : Tt.endOfHistoryTransferType) !=
                           null &&
-                          Ot ===
+                          Bt ===
                             o("WAWebProtobufsHistorySync.pb")
                               .Conversation$EndOfHistoryTransferType
                               .COMPLETE_BUT_MORE_MESSAGES_REMAIN_ON_PRIMARY));
-                  Ot != null && Ee != null && we === "applied"
-                    ? $t.push(ie(Ee, Nt, t, Tt))
-                    : Ot != null && Bt
-                      ? $t.push(
+                  Bt != null && ke != null && Ae === "applied"
+                    ? Pt.push(ie(ke, Mt, t, Dt))
+                    : Bt != null && Wt
+                      ? Pt.push(
                           o(
                             "WAWebHistorySyncWorkerCompatibleNotificationUtils",
-                          ).updateEndOfHistorySync(At, Ot, !1, Tt),
+                          ).updateEndOfHistorySync(Ft, Bt, !1, Dt),
                         )
-                      : Tt != null &&
-                        $t.push(
-                          Tt().then(function (e) {
+                      : Dt != null &&
+                        Pt.push(
+                          Dt().then(function (e) {
                             return e ? void 0 : !1;
                           }),
                         );
                 }
               }
               if (
-                ((await Promise.all($t)).includes(!1) && (we = "cancelled"),
-                Ee != null &&
+                ((await Promise.all(Pt)).includes(!1) && (Ae = "cancelled"),
+                ke != null &&
                   o("WALogger").LOG(
                     B ||
                       (B = babelHelpers.taggedTemplateLiteralLoose([
@@ -1120,13 +1122,13 @@ __d(
                         " messages parsed; outcome=",
                         ".",
                       ])),
-                    ke.length,
-                    we,
+                    Ie.length,
+                    Ae,
                   ),
-                ue({ outcome: we, chatRows: je, chunkInfo: t, proto: pe }),
+                ue({ outcome: Ae, chatRows: Ke, chunkInfo: t, proto: pe }),
                 o(
                   "WAWebBackendEventBus",
-                ).BackendEventBus.triggerHistorySyncChunkProcessed(xt),
+                ).BackendEventBus.triggerHistorySyncChunkProcessed($t),
                 o(
                   "WAWebHistorySyncNotificationUtils",
                 ).commitHistoryDataAppliedMetric({
@@ -1140,7 +1142,7 @@ __d(
                     .APPLIED,
                   t.chunkOrder,
                 ),
-                (Le = we === "applied" ? pe.accounts : []),
+                (Le = Ae === "applied" ? pe.accounts : []),
                 o("WALogger").LOG(
                   W ||
                     (W = babelHelpers.taggedTemplateLiteralLoose([
@@ -1149,8 +1151,8 @@ __d(
                     ])),
                   o("WAWebHistorySyncLogUtils").getHistorySyncLogDetailsString(
                     t,
-                    Me,
-                    $e.size,
+                    we,
+                    Pe.size,
                   ),
                 ),
                 !r("gkx")("26258") &&
@@ -1158,7 +1160,7 @@ __d(
                     o("WAWebProtobufsHistorySync.pb")
                       .HistorySync$HistorySyncType.RECENT)
               ) {
-                var Wt;
+                var qt;
                 o("WALogger").LOG(
                   q ||
                     (q = babelHelpers.taggedTemplateLiteralLoose([
@@ -1166,8 +1168,8 @@ __d(
                       ", messages=",
                       ".",
                     ])),
-                  (Wt = t.chunkOrder) != null ? Wt : "unknown",
-                  Me,
+                  (qt = t.chunkOrder) != null ? qt : "unknown",
+                  we,
                 );
               }
             } catch (e) {
@@ -1186,17 +1188,17 @@ __d(
             }
           }
         }
-        var qt = r("WAWebMsgKey").fromString(t.msgKey),
-          Ut = new Map();
-        (Ut.set(qt.remote, [qt.id]),
+        var Ut = r("WAWebMsgKey").fromString(t.msgKey),
+          Vt = new Map();
+        (Vt.set(Ut.remote, [Ut.id]),
           t.syncType !==
             o("WAWebProtobufsHistorySync.pb").HistorySync$HistorySyncType
               .INITIAL_STATUS_V3 &&
             o("WAWebSendReceiptJobCommon").sendAggregateReceipts({
-              to: qt.remote,
+              to: Ut.remote,
               type: o("WAWebSendReceiptJobCommon").RECEIPT_TYPE
                 .HISTORY_SYNC_COMPLETION,
-              groupedReceipt: Ut,
+              groupedReceipt: Vt,
             }),
           await o("WAWebUpdateLidMetadataApi").updateLidMetadata({
             updates: Se,
@@ -1230,8 +1232,8 @@ __d(
                     ])),
                 );
               }));
-        var Vt = pe.conversations.length === 1 ? pe.conversations[0].id : null;
-        (await ce(t.syncType, pe.progress, Vt, t),
+        var Ht = pe.conversations.length === 1 ? pe.conversations[0].id : null;
+        (await ce(t.syncType, pe.progress, Ht, t),
           o("WAWebHistorySyncNotificationCommonUtils").reportMissingMapping(Ce),
           l.isActive() && l.endSuccess());
       } catch (e) {
@@ -1288,9 +1290,12 @@ __d(
           : n[r]) != null
       )
         return null;
-      var a = await (await ne.load()).getOmittedHistorySyncChat(e, t);
-      if (a == null) {
-        var i;
+      var a = await ne.load(),
+        i = a.getOmittedHistorySyncChat,
+        l = a.omittedHistoryReplay,
+        s = await i(e, t);
+      if (s == null) {
+        var u;
         return (
           o(
             "WAWebNonMessageDataRequestHistorySyncOnDemandUtils",
@@ -1300,12 +1305,12 @@ __d(
           ).logHistorySyncOnDemandResponse(
             o("WAWebWamEnumPeerDataResponseApplyResultType")
               .PEER_DATA_RESPONSE_APPLY_RESULT_TYPE.INVALID_RESPONSE,
-            (i = t.peerDataRequestSessionId) != null ? i : "",
+            (u = t.peerDataRequestSessionId) != null ? u : "",
           ),
           !1
         );
       }
-      return a;
+      return { chat: s, replay: l };
     }
     function se(e, t) {
       if (

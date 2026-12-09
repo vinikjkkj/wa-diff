@@ -767,13 +767,18 @@ __d(
         },
         showMicrophoneSilenceToast: o("WAWebVoipBridgeMicSilenceToast")
           .showMicrophoneSilenceToastImpl,
-        handleRelayBindsFailed: function () {
-          (o("WALogger").LOG(
+        handleRelayBindsFailed: function (t) {
+          var e = t.selfBadAsn;
+          o("WALogger").LOG(
             S ||
               (S = babelHelpers.taggedTemplateLiteralLoose([
-                "voip: handleRelayBindsFailed: Setting call failed reason (possible firewall blocking)",
+                "voip: handleRelayBindsFailed: Setting call failed reason (possible firewall blocking), selfBadAsn=",
+                "",
               ])),
-          ),
+            String(e),
+          );
+          var n = r("WAWebCallCollection").activeCall;
+          (n != null && (n.isLocalNetworkHostile = e),
             r("WAWebCallCollection").setCallFailedReason(
               o("WAWebVoipWaCallEnums").CallFailedReason.RelayBindsFailed,
             ));

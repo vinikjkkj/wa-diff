@@ -229,15 +229,16 @@ __d(
         },
       });
     }
-    function L(e) {
-      p({
-        windowAction: babelHelpers.extends(
-          { actionType: "resize", surfaceMode: e ? "canvas" : "none" },
-          e
-            ? { isFullScreen: !0, shouldAutoExpandThreadList: !1 }
-            : { isFullScreen: !1 },
-        ),
-      });
+    function L(e, t) {
+      (t === void 0 && (t = !1),
+        p({
+          windowAction: babelHelpers.extends(
+            { actionType: "resize", surfaceMode: e ? "canvas" : "none" },
+            e
+              ? { isFullScreen: !0, shouldAutoExpandThreadList: !1 }
+              : { isFullScreen: t },
+          ),
+        }));
     }
     function E() {
       var e = o("MAIBAChatAppStore").getState();
@@ -252,7 +253,7 @@ __d(
             surfaceMode: e.surfaceMode,
           },
         },
-        { line: "340", module: "MAIBAChatAppUIActions.js", moduleID: i.id },
+        { line: "343", module: "MAIBAChatAppUIActions.js", moduleID: i.id },
       );
     }
     function k() {

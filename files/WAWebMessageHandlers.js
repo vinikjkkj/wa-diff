@@ -22,6 +22,7 @@ __d(
     "WAWebMsgModelUtils",
     "WAWebMsgType",
     "WAWebMultiSelectBarConstants",
+    "WAWebPathfinderQuotedMessage",
     "WAWebQuotedMessageUserJourneyLogger",
     "WAWebRichResponseFrontendUtils",
     "WAWebStateUtils",
@@ -113,7 +114,12 @@ __d(
           );
         else {
           var a = o("WAWebStateUtils").unproxy(t);
-          ((e.composeQuotedMsg = o("WAWebMsgModelUtils").createMsgSnapshot(a)),
+          (o("WAWebPathfinderQuotedMessage").recordPathfinderQuotedMessageAdded(
+            e,
+            t,
+            n,
+          ),
+            (e.composeQuotedMsg = o("WAWebMsgModelUtils").createMsgSnapshot(a)),
             (r == null ? void 0 : r.replyInPlace) === !0 ||
             e === o("WAWebChatCollection").ChatCollection.getActive()
               ? o("WAWebComposeBoxActions").ComposeBoxActions.focus(e)

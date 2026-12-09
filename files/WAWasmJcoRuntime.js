@@ -333,7 +333,7 @@ __d(
         t.checkCalls == null || t.checkCalls();
         var e = t.storeAsyncState.idleWaiters;
         if (!(e.size === 0 || !F(t))) {
-          var n = [].concat(e);
+          var n = [].concat(Array.from(e));
           e.clear();
           for (var r of n) r();
         }
@@ -361,7 +361,7 @@ __d(
           for (var s of n.stopWaiters) s(i);
           n.stopWaiters.clear();
           var u = []
-            .concat(t.tasks.values())
+            .concat(Array.from(t.tasks.values()))
             .flat()
             .map(function (e) {
               return e.task;
@@ -458,9 +458,9 @@ __d(
     function K(e, t, n, r, o) {
       e.deadlockDetail = {
         pendingHostOperations: t,
-        suspendedTasks: [].concat(n).map(j),
-        exitedTasks: [].concat(r).map(j),
-        unresolvedRootTaskIDs: [].concat(o).map(function (e) {
+        suspendedTasks: [].concat(Array.from(n)).map(j),
+        exitedTasks: [].concat(Array.from(r)).map(j),
+        unresolvedRootTaskIDs: [].concat(Array.from(o)).map(function (e) {
           return e.id();
         }),
       };
@@ -536,7 +536,7 @@ __d(
         );
         (K(f, r.pendingHostOperations, i, m, u), (o.error = f));
         for (var g of u) (g.setErrored(f), g.reject(f));
-        for (var h of [].concat(i, m))
+        for (var h of [].concat(Array.from(i), Array.from(m)))
           !h.isResolvedState() &&
             u.has(h.getRootTask()) &&
             (h.setErrored(f), h.reject(f));
@@ -671,7 +671,8 @@ __d(
       ue = "idle",
       ce = new Set();
     function de() {
-      if (ce.size !== 0) for (var e of [].concat(ce)) e.wakeIdleTickLoop();
+      if (ce.size !== 0)
+        for (var e of [].concat(Array.from(ce))) e.wakeIdleTickLoop();
     }
     function me(e, t) {
       var n = setTimeout(e, t);
@@ -1051,9 +1052,11 @@ __d(
           (n._private_getSuspendedTaskMeta = function (t) {
             var e,
               n = this,
-              r = [].concat(this._private_$8b.values()).filter(function (e) {
-                return e.thread.taskID() === t;
-              });
+              r = []
+                .concat(Array.from(this._private_$8b.values()))
+                .filter(function (e) {
+                  return e.thread.taskID() === t;
+                });
             return (e = r.find(function (e) {
               return e.cancellable && n.suspendedThreadReady(e.thread);
             })) != null
@@ -1310,7 +1313,7 @@ __d(
                 o = r[0].resume;
               o();
             }
-            for (var a of [].concat(this._private_$8b.keys()))
+            for (var a of [].concat(Array.from(this._private_$8b.keys())))
               this.resumeThread(a);
           }),
           (n.runTickLoop = function () {
@@ -1407,7 +1410,7 @@ __d(
         })(t);
       return N(n, {
         EVENT_HANDLER_EVENTS: {
-          value: [].concat(t.EVENT_HANDLER_EVENTS),
+          value: [].concat(Array.from(t.EVENT_HANDLER_EVENTS)),
           enumerable: !0,
         },
         TickResult: {
@@ -2277,7 +2280,7 @@ __d(
               );
             var o = [];
             if (this._private_$1e.isNone)
-              o = [].concat(Array(t)).map(function () {
+              o = [].concat(Array.from(Array(t))).map(function () {
                 return null;
               });
             else if (this.isHostOwned())

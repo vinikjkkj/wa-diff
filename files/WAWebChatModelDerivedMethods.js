@@ -79,7 +79,7 @@ __d(
           e.type,
           e.subtype,
         ) &&
-        !e.pendingDeleteForMe &&
+        !("pendingDeleteForMe" in e && e.pendingDeleteForMe) &&
         e.botPluginReferenceIndex == null &&
         o("WAWebViewModeUtils").isViewModeVisibleInSurface(
           o("WAWebViewMode.flow").ViewModeSurface.CHAT_LIST,

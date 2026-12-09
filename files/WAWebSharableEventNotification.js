@@ -240,18 +240,17 @@ __d(
         return;
       }
       var i = a,
-        l = i.closeSharableEventPage,
-        s = i.openSharableEventHome,
-        u = i.openSharableEventInEventsHome;
+        l = i.openSharableEventHomeFromCanceledNotification,
+        s = i.openSharableEventInEventsHome;
       if (
         t ===
         o("WAWebSharableEventNotificationConstants")
           .SharableEventNotificationType.Delete
       ) {
-        (s(), l());
+        l();
         return;
       }
-      u(n.eventId, {
+      s(n.eventId, {
         source: o("WAWebSharableEventPageSource").SharableEventPageSource
           .Notification,
       });

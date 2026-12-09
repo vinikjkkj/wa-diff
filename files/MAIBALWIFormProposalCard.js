@@ -36,6 +36,7 @@ __d(
       f = c.useState,
       g = c.useSyncExternalStore,
       h = new Set([
+        "CONTINUOUS_UNAVAILABLE",
         "CTA_UNAVAILABLE",
         "CUSTOM_DISABLED",
         "CUSTOM_UNAVAILABLE",
@@ -81,8 +82,7 @@ __d(
     function k(e, t, n, r) {
       var a;
       return e === "undo" &&
-        ((t == null ? void 0 : t.field) === "daily_budget" ||
-          (t == null ? void 0 : t.field) === "duration_days") &&
+        (t == null ? void 0 : t.field) === "daily_budget" &&
         n != null &&
         typeof n.to == "number"
         ? o("parseLWIFormProposal").toLWIUndoCommand(t, n.to)
@@ -113,10 +113,17 @@ __d(
                     t,
                     n.to,
                     (a = n.refs) == null ? void 0 : a.fromRefs,
+                    n.audienceSwitch != null,
                   )
-                : t == null
-                  ? null
-                  : babelHelpers.extends({}, t, { mode: r ? "direct" : "cta" });
+                : e === "undo" &&
+                    (t == null ? void 0 : t.field) === "duration_days" &&
+                    (n == null ? void 0 : n.field) === "duration_days"
+                  ? o("parseLWIFormProposal").toLWIDurationUndoCommand(t, n.to)
+                  : t == null
+                    ? null
+                    : babelHelpers.extends({}, t, {
+                        mode: r ? "direct" : "cta",
+                      });
     }
     function I(e, t) {
       return (
@@ -282,7 +289,8 @@ __d(
       var a = t == null ? void 0 : t.receipt;
       if (t == null || a == null || a.status === "refused")
         return { field: e, isClean: !1, isTaken: !1, value: null };
-      var i = a.display;
+      var i = a.audienceSwitch,
+        l = a.display;
       return {
         field: e,
         isClean:
@@ -291,9 +299,12 @@ __d(
           !t.isRounded &&
           A(a).length === 0 &&
           o("MAIBALWIFormProposalForm").getLWIApplySideEffectBudgetToMinor(a) ==
-            null,
+            null &&
+          i == null,
+        isSavedAudienceSwitch:
+          (i == null ? void 0 : i.from) === "SAVED_AUDIENCE",
         isTaken: !0,
-        value: (r = i == null ? void 0 : i.to) != null ? r : null,
+        value: (r = l == null ? void 0 : l.to) != null ? r : null,
       };
     }
     function A(e) {
@@ -854,9 +865,9 @@ __d(
           c == null
             ? null
             : {
-                isCheckable: Ge != null && Fe && !c.isLocked,
+                isCheckable: Ge != null && (c.isLocked || Fe),
                 isChecked: je,
-                isDisabled: c.isRunning || he != null,
+                isDisabled: c.isLocked || c.isRunning || he != null,
                 isLast: c.isLast,
                 isUndoOffered: Ge != null && Oe,
                 onToggle: c.onToggle,

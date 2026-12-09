@@ -11,56 +11,44 @@ __d(
       var t = Array.isArray(e)
         ? e
         : o("WAWebHatchJsonReaders").readArray(e, "circles");
-      return t == null ? null : t.map(u).filter(Boolean);
+      return t == null ? null : t.map(d).filter(Boolean);
     }
     function s(e) {
       var t,
-        n,
-        r = (function (e) {
-          return e === "joined"
-            ? "joined"
-            : e === "left"
-              ? "left"
-              : e === "hosting"
-                ? "hosting"
-                : e === "host_changed"
-                  ? "host_changed"
-                  : null;
+        n = (function (e) {
+          return e === "joined" ? "joined" : e === "left" ? "left" : null;
         })(o("WAWebHatchJsonReaders").readString(e, "change")),
-        a = o("WAWebHatchJsonReaders").trimToNull(
+        r = o("WAWebHatchJsonReaders").trimToNull(
           (t = o("WAWebHatchJsonReaders").readString(e, "muse_id")) != null
             ? t
             : "",
         );
-      if (r == null || a == null) return null;
-      var i = r === "host_changed";
-      return {
-        agentName: o("WAWebHatchPeerInvite").boundedHatchPeerName(
-          o("WAWebHatchJsonReaders").readString(e, "agent_name"),
-        ),
-        change: r,
-        museId: a,
-        ownerName: o("WAWebHatchPeerInvite").boundedHatchPeerName(
-          o("WAWebHatchJsonReaders").readString(e, "owner_name"),
-        ),
-        previousAgentName: i
-          ? o("WAWebHatchPeerInvite").boundedHatchPeerName(
-              o("WAWebHatchJsonReaders").readString(e, "previous_agent_name"),
-            )
-          : null,
-        previousMuseId: i
-          ? o("WAWebHatchJsonReaders").trimToNull(
-              (n = o("WAWebHatchJsonReaders").readString(
-                e,
-                "previous_muse_id",
-              )) != null
-                ? n
-                : "",
-            )
-          : null,
-      };
+      return n == null || r == null
+        ? null
+        : {
+            agentName: o("WAWebHatchPeerInvite").boundedHatchPeerName(
+              o("WAWebHatchJsonReaders").readString(e, "agent_name"),
+            ),
+            change: n,
+            museId: r,
+            ownerName: o("WAWebHatchPeerInvite").boundedHatchPeerName(
+              o("WAWebHatchJsonReaders").readString(e, "owner_name"),
+            ),
+          };
     }
     function u(e) {
+      var t;
+      return (
+        c.has(o("WAWebHatchJsonReaders").readString(e, "change")) &&
+        o("WAWebHatchJsonReaders").trimToNull(
+          (t = o("WAWebHatchJsonReaders").readString(e, "muse_id")) != null
+            ? t
+            : "",
+        ) != null
+      );
+    }
+    var c = new Set(["hosting", "host_changed"]);
+    function d(e) {
       var t,
         n,
         r = o("WAWebHatchJsonReaders").trimToNull(
@@ -79,11 +67,11 @@ __d(
               ? n
               : []
             )
-              .map(c)
+              .map(m)
               .filter(Boolean),
           };
     }
-    function c(e) {
+    function m(e) {
       var t,
         n,
         r,
@@ -119,7 +107,9 @@ __d(
         ),
       };
     }
-    ((l.decodeMuseAgentChats = e), (l.decodeMuseAgentChatMembershipChange = s));
+    ((l.decodeMuseAgentChats = e),
+      (l.decodeMuseAgentChatMembershipChange = s),
+      (l.isMuseAgentChatHostChange = u));
   },
   98,
 );

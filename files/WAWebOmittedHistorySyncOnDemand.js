@@ -4,8 +4,8 @@ __d(
     "WAJids",
     "WAWebBackendApi",
     "WAWebChatConstants",
-    "WAWebDBMessageSerialization",
     "WAWebDBMessageUtils",
+    "WAWebDBStoreMsgsUtils",
     "WAWebHistorySyncClearGuard",
     "WAWebLimitSharingGatingUtils",
     "WAWebLimitSharingModelUtils",
@@ -17,6 +17,7 @@ __d(
     "WAWebOmittedConversationMetadataGating",
     "WAWebOmittedConversationMetadataIdentity",
     "WAWebOmittedConversationMetadataStore",
+    "WAWebOmittedHistoryReplaySlots",
     "WAWebProtobufsHistorySync.pb",
     "WAWebSchemaChat",
     "WAWebSchemaMessage",
@@ -26,14 +27,20 @@ __d(
     "WAWebWidFactory",
   ],
   function (t, n, r, o, a, i, l) {
-    function e() {
+    var e = {
+      findBoundedCallSlots: o("WAWebOmittedHistoryReplaySlots")
+        .findBoundedCallSlots,
+      getOmittedHistoryReplaySlot: o("WAWebOmittedHistoryReplaySlots")
+        .getOmittedHistoryReplaySlot,
+    };
+    function s() {
       return (
         o(
           "WAWebOmittedConversationMetadataGating",
-        ).isOmittedConversationMetadataEnabled() && s()
+        ).isOmittedConversationMetadataEnabled() && u()
       );
     }
-    function s() {
+    function u() {
       return (
         o("WAWebSyncGatingUtils").isHistorySyncOnDemandSupportedByPrimary() &&
         o(
@@ -41,8 +48,8 @@ __d(
         ).canReadOmittedMetadata()
       );
     }
-    async function u(e) {
-      if (!s()) return null;
+    async function c(e) {
+      if (!u()) return null;
       var t = await o(
           "WAWebOmittedConversationMetadataStore",
         ).getCurrentOmittedMetadataSnapshot(),
@@ -76,11 +83,11 @@ __d(
         });
       return i == null ? null : { chat: i, identity: r };
     }
-    async function c(e, t) {
+    async function d(e, t) {
       var n,
         r = t.peerDataRequestChatId;
-      if (!m(e, t) || r == null) return null;
-      var a = await u(
+      if (!p(e, t) || r == null) return null;
+      var a = await c(
         o(
           "WAWebOmittedConversationMetadataIdentity",
         ).parseOmittedMetadataChatJid(r),
@@ -89,10 +96,10 @@ __d(
       var i = a.chat,
         l = a.identity,
         s = e.conversations[0],
-        c = o(
+        u = o(
           "WAWebOmittedConversationMetadataIdentity",
         ).parseOmittedMetadataChatJid(s.id);
-      if (c !== l.historyId && c !== l.accountLid) return null;
+      if (u !== l.historyId && u !== l.accountLid) return null;
       var d =
         (n = l.accountLid) != null
           ? n
@@ -104,7 +111,7 @@ __d(
         ? null
         : i;
     }
-    async function d(e, t, n) {
+    async function m(e, t, n) {
       var r = t.peerDataRequestChatId;
       if (
         r == null ||
@@ -235,7 +242,7 @@ __d(
         },
       );
     }
-    function m(e, t) {
+    function p(e, t) {
       return (
         t.syncType ===
           o("WAWebProtobufsHistorySync.pb").HistorySync$HistorySyncType
@@ -247,51 +254,52 @@ __d(
         t.peerDataRequestSessionId != null
       );
     }
-    var p = 100,
-      _ = [
+    var _ = 100,
+      f = [
         "ciphertext",
         "debug_placeholder",
         "message_history_notice",
         "unknown",
       ];
-    function f(e) {
-      return g(e, o("WAWebDBMessageUtils").beginningOfChat(e));
+    function g(e) {
+      return h(e, o("WAWebDBMessageUtils").beginningOfChat(e));
     }
-    async function g(e, t) {
+    async function h(e, t) {
       var n,
         a = await o("WAWebSchemaMessage")
           .getMessageTable()
           .between(["internalId"], t, o("WAWebDBMessageUtils").endOfChat(e), {
-            limit: p,
+            limit: _,
             reverse: !1,
             shouldDecrypt: !1,
           }),
-        i = a.find(h);
+        i = a.find(y);
       if (i != null)
         return {
           id: r("WAWebMsgKey").fromString(i.id),
           timestampMs: i.t * 1e3,
         };
       var l = (n = a[a.length - 1]) == null ? void 0 : n.internalId;
-      return a.length < p || l == null ? null : g(e, l + "\0");
+      return a.length < _ || l == null ? null : h(e, l + "\0");
     }
-    function h(e) {
-      return !(e.t > 0) || _.includes(e.type)
+    function y(e) {
+      return !(e.t > 0) || f.includes(e.type)
         ? !1
         : !o("WAWebMsgType").SYSTEM_MESSAGE_TYPES.includes(e.type) ||
             (o(
               "WAWebOmittedConversationMetadataGating",
             ).isOmittedConversationMetadataEnabled() &&
-              e.rowId != null &&
-              e.rowId <
-                o("WAWebDBMessageSerialization").HISTORY_SYNC_ROWID_BOUNDARY);
+              o("WAWebDBStoreMsgsUtils").hasHistoryRowId(e.rowId) &&
+              (e.type !== o("WAWebMsgType").MSG_TYPE.CALL_LOG ||
+                o("WAWebDBStoreMsgsUtils").hasPhoneHistoryCallPosition(e)));
     }
-    ((l.isOmittedHistorySyncOnDemandEnabled = e),
-      (l.isOmittedHistorySyncOnDemandSupported = s),
-      (l.getMatchedOmittedHistoryRequest = u),
-      (l.getOmittedHistorySyncChat = c),
-      (l.applyOmittedHistoryAcp2Pause = d),
-      (l.getOmittedHistorySyncAnchor = f));
+    ((l.omittedHistoryReplay = e),
+      (l.isOmittedHistorySyncOnDemandEnabled = s),
+      (l.isOmittedHistorySyncOnDemandSupported = u),
+      (l.getMatchedOmittedHistoryRequest = c),
+      (l.getOmittedHistorySyncChat = d),
+      (l.applyOmittedHistoryAcp2Pause = m),
+      (l.getOmittedHistorySyncAnchor = g));
   },
   98,
 );

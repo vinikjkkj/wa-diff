@@ -5,6 +5,7 @@ __d(
     "WAConcurrentPriorityPromiseQueue",
     "WALogger",
     "WAMemoizeConcurrent",
+    "WAPromiseRaceAbort",
     "WAResultOrError",
     "WAWebABProps",
     "WAWebAppTracker",
@@ -42,6 +43,7 @@ __d(
     "WAWebWebcMediaRmrWamEvent",
     "err",
     "getErrorSafe",
+    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -74,127 +76,147 @@ __d(
           return k.PRELOAD_MMS_MEDIA;
       }
     }
-    var T = function () {
-      var e = this;
-      ((this.preloader = new (r("WAConcurrentPriorityPromiseQueue"))(10, {
-        thumbnail: 4,
-        histSyncChunk: 3,
-      })),
-        (this.loadSequence = new (r("WAConcurrentPriorityPromiseQueue"))(
-          50,
-          { thumbnail: 5 },
-          0,
-        )),
-        (this.$1 = o("WAAsyncCache").asyncCache(
-          function (e) {
-            return V(e);
-          },
-          new (o("WAWebDownloadAndDecryptCache").DownloadAndDecryptCache)(),
-          function (t) {
-            var n,
-              r = t.downloadOrigin,
-              a = t.downloadQpl,
-              i = t.partialVideoOpts,
-              l = (n = t.mimetype) != null ? n : "application/octet-stream",
-              s = function () {
-                return (
-                  a.addPoint("download_and_decrypt_start"),
-                  D(t).then(function (e) {
-                    return (
-                      a.addPoint("download_and_decrypt_end", {
-                        int: { byteLength: e.byteLength },
-                      }),
-                      i != null || !q({ downloadOrigin: r })
-                        ? e
-                        : A({
-                            input: e,
-                            type: t.type,
-                            rawMimeType: l,
-                            downloadQpl: a,
-                            failClosed: !1,
-                            onSuspiciousContent: t.onSuspiciousContent,
-                          })
-                    );
-                  })
-                );
-              },
-              u = {
-                priority: -I(t.type),
-                group:
-                  t.type === o("WAWebMmsMediaTypes").MEDIA_TYPES.HISTORY_SYNC
-                    ? "histSyncChunk"
-                    : "thumbnail",
-                signal: t.signal,
-              };
-            return t.isPreload === !0
-              ? e.preloader.enqueue(s, u)
-              : t.shouldSequenceDownload === !0
-                ? e.loadSequence.enqueue(
-                    s,
-                    babelHelpers.extends({}, u, { group: "thumbnail" }),
-                  )
-                : s();
-          },
-        )),
-        (this.downloadAndMaybeDecrypt = async function (t) {
-          var n,
-            a = t.downloadOrigin,
-            i = t.downloadQpl,
-            l = t.partialVideoOpts,
-            s = t.type,
-            u = (n = t.mimetype) != null ? n : "application/octet-stream";
-          i.addAnnotations({
-            bool: { ksClassifyEnabled: !0, isPartialVideo: l != null },
-            string: {
-              mediaType: s,
-              rawMimeType: u,
-              downloadOrigin: a == null ? "unknown" : a.toString(),
+    var T = (function () {
+      function e() {
+        var e = this;
+        ((this.preloader = new (r("WAConcurrentPriorityPromiseQueue"))(10, {
+          thumbnail: 4,
+          histSyncChunk: 3,
+        })),
+          (this.loadSequence = new (r("WAConcurrentPriorityPromiseQueue"))(
+            50,
+            { thumbnail: 5 },
+            0,
+          )),
+          (this.$1 = o("WAAsyncCache").asyncCache(
+            function (e) {
+              return V(e);
             },
-            int: {
-              activeDownloadCount:
-                e.preloader.getRunningTasksCount() +
-                e.loadSequence.getRunningTasksCount(),
-            },
-          });
-          var c = q({ downloadOrigin: a });
-          c && W(s, u, t.isMimetypeAllowed);
-          var d = await e.$1(t);
-          if (c && l != null) {
-            var m = o("WAWebSuspiciousContent").WAWebSuspiciousContent.YES,
-              p = await A({
-                input: d.slice(0),
-                type: s,
-                rawMimeType: u,
-                downloadQpl: i,
-                failClosed: !0,
-                withStreamCheck: !0,
-                onSuspiciousContent: function (t) {
-                  m = t;
+            new (o("WAWebDownloadAndDecryptCache").DownloadAndDecryptCache)(),
+            function (t) {
+              var n,
+                r = t.downloadOrigin,
+                a = t.downloadQpl,
+                i = t.partialVideoOpts,
+                l = (n = t.mimetype) != null ? n : "application/octet-stream",
+                s = function () {
+                  return (
+                    a.addPoint("download_and_decrypt_start"),
+                    D(t).then(function (e) {
+                      return (
+                        a.addPoint("download_and_decrypt_end", {
+                          int: { byteLength: e.byteLength },
+                        }),
+                        i != null || !q({ downloadOrigin: r })
+                          ? e
+                          : A({
+                              input: e,
+                              type: t.type,
+                              rawMimeType: l,
+                              downloadQpl: a,
+                              failClosed: !1,
+                              onSuspiciousContent: t.onSuspiciousContent,
+                            })
+                      );
+                    })
+                  );
                 },
-              });
-            if (m === o("WAWebSuspiciousContent").WAWebSuspiciousContent.YES)
-              throw r("err")("Kaleidoscope did not classify partial video");
-            if (m !== o("WAWebSuspiciousContent").WAWebSuspiciousContent.NO)
-              throw new (o("WAWebMediaFileErrors").InconclusivePartialVideo)(
-                "Kaleidoscope did not clear partial video",
-                s,
-                u,
+                u = {
+                  priority: -I(t.type),
+                  group:
+                    t.type === o("WAWebMmsMediaTypes").MEDIA_TYPES.HISTORY_SYNC
+                      ? "histSyncChunk"
+                      : "thumbnail",
+                  signal: t.signal,
+                };
+              return t.isPreload === !0
+                ? e.preloader.enqueue(s, u)
+                : t.shouldSequenceDownload === !0
+                  ? e.loadSequence.enqueue(
+                      s,
+                      babelHelpers.extends({}, u, { group: "thumbnail" }),
+                    )
+                  : s();
+            },
+          )),
+          (this.downloadAndMaybeDecrypt = async function (t) {
+            var n,
+              a = t.downloadOrigin,
+              i = t.downloadQpl,
+              l = t.partialVideoOpts,
+              s = t.type,
+              u = (n = t.mimetype) != null ? n : "application/octet-stream";
+            i.addAnnotations({
+              bool: { ksClassifyEnabled: !0, isPartialVideo: l != null },
+              string: {
+                mediaType: s,
+                rawMimeType: u,
+                downloadOrigin: a == null ? "unknown" : a.toString(),
+              },
+              int: {
+                activeDownloadCount:
+                  e.preloader.getRunningTasksCount() +
+                  e.loadSequence.getRunningTasksCount(),
+              },
+            });
+            var c = q({ downloadOrigin: a });
+            c && W(s, u, t.isMimetypeAllowed);
+            var d = await e.$1(t);
+            if (c && l != null) {
+              var m = o("WAWebSuspiciousContent").WAWebSuspiciousContent.YES,
+                p = await A({
+                  input: d.slice(0),
+                  type: s,
+                  rawMimeType: u,
+                  downloadQpl: i,
+                  failClosed: !0,
+                  withStreamCheck: !0,
+                  onSuspiciousContent: function (t) {
+                    m = t;
+                  },
+                });
+              if (m === o("WAWebSuspiciousContent").WAWebSuspiciousContent.YES)
+                throw r("err")("Kaleidoscope did not classify partial video");
+              if (m !== o("WAWebSuspiciousContent").WAWebSuspiciousContent.NO)
+                throw new (o("WAWebMediaFileErrors").InconclusivePartialVideo)(
+                  "Kaleidoscope did not clear partial video",
+                  s,
+                  u,
+                );
+              return p;
+            }
+            return d;
+          }),
+          (this.$2 = r("WAMemoizeConcurrent")(function (e) {
+            return e.mediaObject.filehash || "";
+          }, $)),
+          (this.rmr = function (t) {
+            return r("justknobx")._("9128") ? e.$3(t) : e.$2(t);
+          }),
+          (this.checkExistence = r("WAMemoizeConcurrent")(function (e) {
+            var t,
+              n = (t = e.encFilehash) != null ? t : e.directPath;
+            if (n == null)
+              throw r("err")(
+                "checkExistence requires encFilehash or directPath",
               );
-            return p;
-          }
-          return d;
+            return n;
+          }, P)));
+      }
+      var t = e.prototype;
+      return (
+        (t.$3 = async function (t) {
+          t.signal.throwIfAborted();
+          var e = this.$2(
+            babelHelpers.extends({}, t, {
+              signal: new AbortController().signal,
+            }),
+          );
+          return r("WAPromiseRaceAbort")(e, t.signal);
         }),
-        (this.rmr = r("WAMemoizeConcurrent")(function (e) {
-          return e.mediaObject.filehash || "";
-        }, $)),
-        (this.checkExistence = r("WAMemoizeConcurrent")(function (e) {
-          var t,
-            n = (t = e.encFilehash) != null ? t : e.directPath;
-          if (n == null)
-            throw r("err")("checkExistence requires encFilehash or directPath");
-          return n;
-        }, P)));
-    };
+        e
+      );
+    })();
     async function D(t) {
       var n = t.chatWid,
         a = t.directPath,

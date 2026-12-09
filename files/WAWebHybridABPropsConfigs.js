@@ -712,6 +712,7 @@ __d(
       win_hybrid_contacts_invalidate_off_ui_enabled: [41969, "bool", !1, !1],
       win_hybrid_contacts_on_demand_lookup_enabled: [45151, "bool", !1, !1],
       win_hybrid_crash_snapshot_off_caller_enabled: [41973, "bool", !1, !1],
+      win_hybrid_directshow_cameras: [46173, "bool", !1, !0],
       win_hybrid_eager_device_watching: [37128, "bool", !1, !0],
       win_hybrid_efficiency_mode_opt_out_enabled: [42448, "bool", !1, !1],
       win_hybrid_expiry_server_time_killswitch: [39501, "bool", !0, !0],

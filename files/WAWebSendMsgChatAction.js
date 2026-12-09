@@ -312,7 +312,10 @@ __d(
           ? !0
           : o("WAWebCoexV2RelayEligibility").genIsCoexV2RelayEligibleSend(e.id);
     }
-    function _(e, t) {
+    function _(e, t, n) {
+      var r = n === void 0 ? {} : n,
+        a = r.preserveCreatedLocally,
+        i = a === void 0 ? !1 : a;
       return e.addQueue
         .enqueue(t)
         .then(async function (t) {
@@ -340,7 +343,7 @@ __d(
         .then(function (t) {
           var n;
           return (
-            (e.createdLocally = !1),
+            i || (e.createdLocally = !1),
             (n = t.wamMessageSendPerfReporter) == null || n.postRenderedStage(),
             t
           );

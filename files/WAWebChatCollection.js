@@ -145,6 +145,7 @@ __d(
                 "change:createdLocally",
                 "change:chatViewMode",
                 "change:msgsLength",
+                "change:previewActivityVersion",
                 "change:bbProEntrypointEnabled",
               ])
                 this.listenTo(this, n, this.$ChatCollectionImpl$p_7);

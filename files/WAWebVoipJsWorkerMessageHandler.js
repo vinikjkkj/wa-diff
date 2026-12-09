@@ -14,59 +14,60 @@ __d(
     "WAWebVoipWorkerHandler",
   ],
   function (t, n, r, o, a, i, l) {
-    var e = new Map(),
+    var e = ["codecFormat"],
       s = new Map(),
-      u = !1,
-      c = 1e4,
-      d = 0,
-      m = null,
+      u = new Map(),
+      c = !1,
+      d = 1e4,
+      m = 0,
       p = null,
-      _ = 0,
-      f = !1,
-      g = null,
+      _ = null,
+      f = 0,
+      g = !1,
       h = null,
-      y = 0,
-      C = 250,
-      b = 0,
+      y = null,
+      C = 0,
+      b = 250,
       v = 0,
-      S = new (o("WAWebVoipStatsTracker").VoipStatsTracker)(),
-      R = 20,
-      L = 0,
-      E = 0;
-    function k(e, t) {
+      S = 0,
+      R = new (o("WAWebVoipStatsTracker").VoipStatsTracker)(),
+      L = 20,
+      E = 0,
+      k = 0;
+    function I(e, t) {
       var n = t.bufferedAmount;
-      (S.record(e, n), n > E && (E = n));
+      (R.record(e, n), n > k && (k = n));
       var r = Date.now();
-      if (r - L >= R) {
+      if (r - E >= L) {
         var o;
-        ((L = r),
-          (o = U) == null ||
+        ((E = r),
+          (o = V) == null ||
             o.updateSctpBufferedAmount == null ||
-            o.updateSctpBufferedAmount(E, n),
-          (E = 0));
+            o.updateSctpBufferedAmount(k, n),
+          (k = 0));
       }
     }
-    function I() {
-      S.isPolling() ||
-        S.startPolling({
+    function T() {
+      R.isPolling() ||
+        R.startPolling({
           intervalMs: o("WAWebVoipStatsTracker").DEFAULT_POLL_INTERVAL_MS,
           resetPerInterval: !0,
-          onInterval: function (n) {
-            var t = n.getMostActiveId();
-            if (t != null) {
-              var r = e.get(t);
-              if (r != null && r.channel.readyState === "open") {
-                var a,
-                  i = r.channel.bufferedAmount,
-                  l = (a = n.formatStats(t)) != null ? a : "N/A";
+          onInterval: function (t) {
+            var e = t.getMostActiveId();
+            if (e != null) {
+              var n = s.get(e);
+              if (n != null && n.channel.readyState === "open") {
+                var r,
+                  a = n.channel.bufferedAmount,
+                  i = (r = t.formatStats(e)) != null ? r : "N/A";
                 o("WAWebVoipJsWorkerMessageHandlerHelpers").logToPhysicalLogs(
                   3,
                   "voip: [SctpStats] " +
-                    t +
+                    e +
                     " bufferedAmount=" +
-                    i +
+                    a +
                     " (" +
-                    l +
+                    i +
                     ")",
                 );
               }
@@ -74,40 +75,40 @@ __d(
           },
         });
     }
-    function T() {
-      var e = S.stopPolling();
+    function D() {
+      var e = R.stopPolling();
       e != null &&
         o("WAWebVoipJsWorkerMessageHandlerHelpers").logToPhysicalLogs(
           3,
           "voip: [SctpStats] Call bufferedAmount summary: " + e,
         );
     }
-    function D(e) {
+    function x(e) {
       e.noFirstResponseWatchdog != null &&
         (self.clearTimeout(e.noFirstResponseWatchdog),
         (e.noFirstResponseWatchdog = null));
     }
-    function x(e) {
+    function $(e) {
       e.rxStallWatchdog != null &&
         (self.clearTimeout(e.rxStallWatchdog), (e.rxStallWatchdog = null));
     }
-    function $(e) {
+    function P(e) {
       var t = e.connectionId,
         n = e.delayMs,
         r = e.state;
-      x(r);
-      var o = n != null ? n : c;
+      $(r);
+      var o = n != null ? n : d;
       r.rxStallWatchdog = self.setTimeout(function () {
         r.rxStallWatchdog = null;
         var e = Date.now(),
           n = e - r.lastRxPacketTime;
-        n >= c ? N(t) : $({ connectionId: t, delayMs: c - n, state: r });
+        n >= d ? M(t) : P({ connectionId: t, delayMs: d - n, state: r });
       }, o);
     }
-    function P(e, t, n) {
-      if (d <= 0) return !1;
+    function N(e, t, n) {
+      if (m <= 0) return !1;
       var r = t.lastTxPacketTime === 0 ? null : n - t.lastTxPacketTime;
-      if (r == null || r >= d) {
+      if (r == null || r >= m) {
         var a = r == null ? "no TX yet" : "no TX for " + r + "ms";
         return (
           o("WAWebVoipJsWorkerMessageHandlerHelpers").logToPhysicalLogs(
@@ -118,177 +119,177 @@ __d(
               a +
               ")",
           ),
-          $({ connectionId: e, state: t }),
+          P({ connectionId: e, state: t }),
           !0
         );
       }
-      return n - t.txActiveSince < c
-        ? ($({ connectionId: e, state: t }), !0)
+      return n - t.txActiveSince < d
+        ? (P({ connectionId: e, state: t }), !0)
         : !1;
     }
-    function N(t) {
-      var n = e.get(t);
+    function M(e) {
+      var t = s.get(e);
       if (
         !(
-          n == null ||
-          n.lastRxPacketTime === 0 ||
-          !n.receivedMedia ||
-          n.channel.readyState !== "open"
+          t == null ||
+          t.lastRxPacketTime === 0 ||
+          !t.receivedMedia ||
+          t.channel.readyState !== "open"
         )
       ) {
-        var r = Date.now();
-        if (!P(t, n, r)) {
-          var a = r - n.lastRxPacketTime;
+        var n = Date.now();
+        if (!N(e, t, n)) {
+          var r = n - t.lastRxPacketTime;
           o("WAWebVoipJsWorkerMessageHandlerHelpers").logToPhysicalLogs(
             1,
             "voip: [DCThread] Channel " +
-              t +
+              e +
               " rx_stall_timeout after " +
-              a +
+              r +
               "ms without RX (threshold=" +
-              c +
+              d +
               "ms, readyState=" +
-              n.channel.readyState +
+              t.channel.readyState +
               ", bufferedAmount=" +
-              n.channel.bufferedAmount +
+              t.channel.bufferedAmount +
               ")",
           );
-          var i = X({
-            connectionId: t,
+          var a = Y({
+            connectionId: e,
             errorReason: "rx_stall_timeout",
             event: "error",
           });
-          if (i != null)
+          if (a != null)
             try {
-              i.channel.close();
+              a.channel.close();
             } catch (e) {}
         }
       }
     }
-    function M(e, t) {
+    function w(e, t) {
       t.noFirstResponseWatchdog != null ||
         t.stats.firstSendTime === 0 ||
         t.stats.firstResponseRecvTime !== 0 ||
         t.channel.readyState !== "open" ||
         (t.noFirstResponseWatchdog = self.setTimeout(function () {
-          ((t.noFirstResponseWatchdog = null), Y(e));
-        }, c));
+          ((t.noFirstResponseWatchdog = null), J(e));
+        }, d));
     }
-    function w(e, t, n) {
+    function A(e, t, n) {
       (t.stats.sentPackets++, (t.stats.sentBytes += n));
       var r = Date.now();
-      (d > 0 && r - t.lastTxPacketTime >= d && (t.txActiveSince = r),
+      (m > 0 && r - t.lastTxPacketTime >= m && (t.txActiveSince = r),
         (t.lastTxPacketTime = r),
-        t.stats.firstSendTime === 0 && ((t.stats.firstSendTime = r), M(e, t)));
+        t.stats.firstSendTime === 0 && ((t.stats.firstSendTime = r), w(e, t)));
     }
-    var A = new TextDecoder();
-    function F() {
-      if (f) {
-        var t = m,
-          n = p;
-        if (!(t == null || n == null))
-          for (var r = Atomics.load(t, 0), a = Atomics.load(t, 1); a !== r; ) {
-            var i = o("WAWebVoipJsWorkerMessageHandlerHelpers").readRingU16LE(
-              n,
-              a,
-              _,
+    var F = new TextDecoder();
+    function O() {
+      if (g) {
+        var e = p,
+          t = _;
+        if (!(e == null || t == null))
+          for (var n = Atomics.load(e, 0), r = Atomics.load(e, 1); r !== n; ) {
+            var a = o("WAWebVoipJsWorkerMessageHandlerHelpers").readRingU16LE(
+              t,
+              r,
+              f,
             );
             if (
-              i <
+              a <
                 o("WAWebVoipJsWorkerMessageHandlerHelpers")
                   .RING_BUFFER_ENTRY_HEADER_BYTES +
                   1 ||
-              i > _
+              a > f
             ) {
-              ("" + i + a, Atomics.store(t, 1, r));
+              ("" + a + r, Atomics.store(e, 1, n));
               break;
             }
-            var l = o("WAWebVoipJsWorkerMessageHandlerHelpers").readRingU16LE(
-                n,
-                a + 2,
-                _,
+            var i = o("WAWebVoipJsWorkerMessageHandlerHelpers").readRingU16LE(
+                t,
+                r + 2,
+                f,
               ),
-              c = o("WAWebVoipJsWorkerMessageHandlerHelpers").readRingByte({
-                dataU8: n,
-                pos: a + 4,
-                ringBufferDataSize: _,
+              l = o("WAWebVoipJsWorkerMessageHandlerHelpers").readRingByte({
+                dataU8: t,
+                pos: r + 4,
+                ringBufferDataSize: f,
               }),
               d =
-                i -
+                a -
                 o("WAWebVoipJsWorkerMessageHandlerHelpers")
                   .RING_BUFFER_ENTRY_HEADER_BYTES -
-                c;
+                l;
             if (
               d < 0 ||
               o("WAWebVoipJsWorkerMessageHandlerHelpers")
                 .RING_BUFFER_ENTRY_HEADER_BYTES +
-                c >
-                i
+                l >
+                a
             ) {
-              ("" + i + c, Atomics.store(t, 1, r));
+              ("" + a + l, Atomics.store(e, 1, n));
               break;
             }
-            var g =
-                a +
+            var m =
+                r +
                 o("WAWebVoipJsWorkerMessageHandlerHelpers")
                   .RING_BUFFER_ENTRY_HEADER_BYTES,
               h = o("WAWebVoipJsWorkerMessageHandlerHelpers").readRingBytes(
-                n,
-                g,
-                c,
-                _,
+                t,
+                m,
+                l,
+                f,
               ),
-              y = A.decode(h),
+              y = F.decode(h),
               C =
-                a +
+                r +
                 o("WAWebVoipJsWorkerMessageHandlerHelpers")
                   .RING_BUFFER_ENTRY_HEADER_BYTES +
-                c,
-              S = o("WAWebVoipJsWorkerMessageHandlerHelpers").readRingBytes(
-                n,
+                l,
+              b = o("WAWebVoipJsWorkerMessageHandlerHelpers").readRingBytes(
+                t,
                 C,
                 d,
-                _,
+                f,
               ),
               R = o(
                 "WAWebVoipJsWorkerMessageHandlerHelpers",
               ).getConnectionIdFromIpPort({
                 ip: y,
-                port: l,
-                removeRelayPortOverride: u,
+                port: i,
+                removeRelayPortOverride: c,
               }),
-              L = e.get(R);
+              L = s.get(R);
             if (L != null && L.channel.readyState === "open")
               try {
-                (L.channel.send(S), k(R, L.channel), w(R, L, d), b++);
+                (L.channel.send(b), I(R, L.channel), A(R, L, d), v++);
               } catch (e) {
-                v++;
+                S++;
                 break;
               }
             else if (L != null)
-              (L.txBuffer.push(S.buffer), L.stats.txBufferedPackets++);
+              (L.txBuffer.push(b.buffer), L.stats.txBufferedPackets++);
             else {
-              var E = s.get(R);
-              (E == null && ((E = []), s.set(R, E)), E.push(S.buffer));
+              var E = u.get(R);
+              (E == null && ((E = []), u.set(R, E)), E.push(b.buffer));
             }
-            var I = (a + i) % _;
-            (Atomics.store(t, 1, I), (a = I), (r = Atomics.load(t, 0)));
+            var k = (r + a) % f;
+            (Atomics.store(e, 1, k), (r = k), (n = Atomics.load(e, 0)));
           }
       }
     }
-    function O() {
-      var e = ++y;
+    function B() {
+      var e = ++C;
       function t() {
-        if (!(!f || e !== y)) {
+        if (!(!g || e !== C)) {
           try {
-            F();
+            O();
           } catch (e) {}
           var n =
-            h == null
+            y == null
               ? null
-              : o("WAWebVoipSctpRingBufferWait").waitForRingWrite(h, C);
+              : o("WAWebVoipSctpRingBufferWait").waitForRingWrite(y, b);
           if (n == null) {
-            g = self.setTimeout(t, 0);
+            h = self.setTimeout(t, 0);
             return;
           }
           n.then(t);
@@ -296,124 +297,124 @@ __d(
       }
       t();
     }
-    function B(e, t, n, r) {
-      (f && W(),
-        (p = new Uint8Array(
+    function W(e, t, n, r) {
+      (g && q(),
+        (_ = new Uint8Array(
           e,
           t +
             o("WAWebVoipJsWorkerMessageHandlerHelpers")
               .RING_BUFFER_HEADER_BYTES,
           n,
         )),
-        (m = new Uint32Array(e, t, 2)),
-        (h =
+        (p = new Uint32Array(e, t, 2)),
+        (y =
           r && o("WAWebVoipSctpRingBufferWait").canWaitForRingWrites()
             ? new Int32Array(e, t, 2)
             : null),
-        (_ = n),
-        (b = 0),
+        (f = n),
         (v = 0),
-        (f = !0),
-        O(),
-        "" + n + (h != null ? "waits for writes" : "polls"));
+        (S = 0),
+        (g = !0),
+        B(),
+        "" + n + (y != null ? "waits for writes" : "polls"));
     }
-    function W() {
-      if (f)
+    function q() {
+      if (g)
         try {
-          F();
+          O();
         } catch (e) {}
-      ((f = !1),
-        y++,
-        g != null && (self.clearTimeout(g), (g = null)),
-        h != null &&
-          (o("WAWebVoipSctpRingBufferWait").wakeRingReader(h), (h = null)),
-        m != null &&
+      ((g = !1),
+        C++,
+        h != null && (self.clearTimeout(h), (h = null)),
+        y != null &&
+          (o("WAWebVoipSctpRingBufferWait").wakeRingReader(y), (y = null)),
+        p != null &&
           o("WAWebVoipJsWorkerMessageHandlerHelpers").logToPhysicalLogs(
             3,
             "voip: [DCThread] Ring buffer stats - sent: " +
-              b +
+              v +
               ", dropped: " +
-              v,
+              S,
           ),
-        (m = null),
-        (p = null));
+        (p = null),
+        (_ = null));
     }
-    function q(t, n, r) {
-      var a = o(
+    function U(e, t, n) {
+      var r = o(
           "WAWebVoipJsWorkerMessageHandlerHelpers",
         ).getConnectionIdFromIpPort({
-          ip: t,
-          port: n,
-          removeRelayPortOverride: u,
+          ip: e,
+          port: t,
+          removeRelayPortOverride: c,
         }),
-        i = e.get(a);
-      if (i == null) return !1;
-      var l = i.channel;
-      if (l.readyState !== "open") {
-        var s = r instanceof ArrayBuffer ? r : new Uint8Array(r).buffer;
-        return (i.txBuffer.push(s), i.stats.txBufferedPackets++, !0);
+        a = s.get(r);
+      if (a == null) return !1;
+      var i = a.channel;
+      if (i.readyState !== "open") {
+        var l = n instanceof ArrayBuffer ? n : new Uint8Array(n).buffer;
+        return (a.txBuffer.push(l), a.stats.txBufferedPackets++, !0);
       }
       try {
-        var c = r instanceof ArrayBuffer ? r : new Uint8Array(r).buffer,
-          d = c.byteLength;
-        return (l.send(c), k(a, l), w(a, i, d), !0);
+        var u = n instanceof ArrayBuffer ? n : new Uint8Array(n).buffer,
+          d = u.byteLength;
+        return (i.send(u), I(r, i), A(r, a, d), !0);
       } catch (e) {
         return !1;
       }
     }
-    var U = null;
-    function V(t, n) {
-      var r = e.get(t);
-      if (r == null) {
-        "" + t;
+    var V = null;
+    function H(e, t) {
+      var n = s.get(e);
+      if (n == null) {
+        "" + e;
         return;
       }
-      if (!r.standby) {
-        (r.stats.receivedPackets++,
-          (r.stats.receivedBytes += n.byteLength),
-          (r.lastRxPacketTime = Date.now()),
-          r.stats.firstResponseRecvTime === 0 &&
-            ((r.stats.firstResponseRecvTime = r.lastRxPacketTime), D(r)),
-          !r.receivedMedia &&
-            !o("WAWebVoipJsWorkerMessageHandlerHelpers").isStunPacket(n) &&
-            ((r.receivedMedia = !0), $({ connectionId: t, state: r })));
-        var a = U;
-        if (a == null) {
-          r.rxBuffer.push(n);
+      if (!n.standby) {
+        (n.stats.receivedPackets++,
+          (n.stats.receivedBytes += t.byteLength),
+          (n.lastRxPacketTime = Date.now()),
+          n.stats.firstResponseRecvTime === 0 &&
+            ((n.stats.firstResponseRecvTime = n.lastRxPacketTime), x(n)),
+          !n.receivedMedia &&
+            !o("WAWebVoipJsWorkerMessageHandlerHelpers").isStunPacket(t) &&
+            ((n.receivedMedia = !0), P({ connectionId: e, state: n })));
+        var r = V;
+        if (r == null) {
+          n.rxBuffer.push(t);
           return;
         }
-        var i = n.byteLength,
-          l = o("WAWebVoipWasmHeapBuffer").ensureHeapBuffer(a, r.wasmBuffer, i);
-        if (l === 0) {
+        var a = t.byteLength,
+          i = o("WAWebVoipWasmHeapBuffer").ensureHeapBuffer(r, n.wasmBuffer, a);
+        if (i === 0) {
           (o("WAWebVoipJsWorkerMessageHandlerHelpers").logToPhysicalLogs(
             1,
             "voip: [DCThread] Failed to allocate WASM heap memory for packet (size=" +
-              i +
+              a +
               ", rxBuffered=" +
-              r.rxBuffer.length +
+              n.rxBuffer.length +
               ")",
           ),
-            r.rxBuffer.push(n));
+            n.rxBuffer.push(t));
           return;
         }
         try {
-          var s = new Uint8Array(n);
-          (a.GROWABLE_HEAP_U8().set(s, l),
-            a.handleOnMessageFromHeap(l, i, r.ip, r.port));
+          var l = new Uint8Array(t);
+          (r.GROWABLE_HEAP_U8().set(l, i),
+            r.handleOnMessageFromHeap(i, a, n.ip, n.port));
         } catch (e) {}
       }
     }
-    function H(t) {
-      var n = e.get(t);
-      if (n != null) {
-        var r = n.channel;
-        if (r.readyState === "open")
-          for (; n.txBuffer.length > 0; ) {
-            var a = n.txBuffer[0];
-            if (a != null) {
-              var i = a.byteLength;
+    function G(e) {
+      var t = s.get(e);
+      if (t != null) {
+        var n = t.channel;
+        if (n.readyState === "open")
+          for (; t.txBuffer.length > 0; ) {
+            var r = t.txBuffer[0];
+            if (r != null) {
+              var a = r.byteLength;
               try {
-                (r.send(a), n.txBuffer.shift(), w(t, n, i));
+                (n.send(r), t.txBuffer.shift(), A(e, t, a));
               } catch (e) {
                 o("WAWebVoipJsWorkerMessageHandlerHelpers").logToPhysicalLogs(
                   1,
@@ -422,22 +423,22 @@ __d(
                 );
                 break;
               }
-            } else n.txBuffer.shift();
+            } else t.txBuffer.shift();
           }
       }
     }
-    function G(t) {
-      var n = e.get(t);
-      if (!(n == null || U == null)) {
-        var r = n.rxBuffer.splice(0);
-        for (var o of r) o != null && V(t, o);
+    function z(e) {
+      var t = s.get(e);
+      if (!(t == null || V == null)) {
+        var n = t.rxBuffer.splice(0);
+        for (var r of n) r != null && H(e, r);
       }
     }
-    function z(e, t) {
+    function j(e, t) {
       var n = t.channel;
       ((n.onmessage = function (t) {
         var n = t.data;
-        (n instanceof ArrayBuffer && V(e, n), F());
+        (n instanceof ArrayBuffer && H(e, n), O());
       }),
         (n.onopen = function () {
           try {
@@ -448,11 +449,11 @@ __d(
               connectionId: e,
             });
           } catch (e) {}
-          (H(e), G(e));
+          (G(e), z(e));
         }),
         (n.onclose = function () {
-          j(e, n) &&
-            X({ connectionId: e, errorReason: "remote_close", event: "error" });
+          K(e, n) &&
+            Y({ connectionId: e, errorReason: "remote_close", event: "error" });
         }),
         (n.onerror = function (t) {
           var r = o(
@@ -467,118 +468,118 @@ __d(
                 "WAWebVoipJsWorkerMessageHandlerHelpers",
               ).formatDataChannelErrorDetails(r),
           ),
-            j(e, n) && X({ connectionId: e, event: "error" }));
+            K(e, n) && Y({ connectionId: e, event: "error" }));
         }));
     }
-    function j(t, n) {
-      var r;
-      return ((r = e.get(t)) == null ? void 0 : r.channel) === n;
+    function K(e, t) {
+      var n;
+      return ((n = s.get(e)) == null ? void 0 : n.channel) === t;
     }
-    function K(t, n, r) {
-      var o = e.get(t);
-      if (o != null)
+    function Q(e, t, n) {
+      var r = s.get(e);
+      if (r != null)
         try {
           globalThis.postMessage(
             babelHelpers.extends(
               {
                 type: "waWasmWorkerCompatibleCallback",
                 __name: "dataChannelStateCallback",
-                event: n,
-                connectionId: t,
+                event: t,
+                connectionId: e,
               },
-              n === "error" && r != null ? { errorReason: r } : {},
+              t === "error" && n != null ? { errorReason: n } : {},
               {
                 stats: {
-                  sentPackets: o.stats.sentPackets,
-                  sentBytes: o.stats.sentBytes,
-                  receivedPackets: o.stats.receivedPackets,
-                  receivedBytes: o.stats.receivedBytes,
-                  firstSendTime: o.stats.firstSendTime,
-                  firstResponseRecvTime: o.stats.firstResponseRecvTime,
+                  sentPackets: r.stats.sentPackets,
+                  sentBytes: r.stats.sentBytes,
+                  receivedPackets: r.stats.receivedPackets,
+                  receivedBytes: r.stats.receivedBytes,
+                  firstSendTime: r.stats.firstSendTime,
+                  firstResponseRecvTime: r.stats.firstResponseRecvTime,
                 },
               },
             ),
           );
         } catch (e) {}
     }
-    function Q(t) {
-      var n = e.get(t);
-      n != null &&
+    function X(e) {
+      var t = s.get(e);
+      t != null &&
         o("WAWebVoipJsWorkerMessageHandlerHelpers").logToPhysicalLogs(
           3,
           "voip: [DCThread] Channel " +
-            t +
+            e +
             " stats - sent: " +
-            n.stats.sentPackets +
+            t.stats.sentPackets +
             " (" +
-            n.stats.sentBytes +
+            t.stats.sentBytes +
             " bytes), received: " +
-            n.stats.receivedPackets +
+            t.stats.receivedPackets +
             " (" +
-            n.stats.receivedBytes +
+            t.stats.receivedBytes +
             " bytes), txBuffered: " +
-            n.stats.txBufferedPackets,
+            t.stats.txBufferedPackets,
         );
     }
-    function X(t) {
-      var n = t.connectionId,
-        r = t.errorReason,
-        a = t.event,
-        i = e.get(n);
-      return i == null
+    function Y(e) {
+      var t = e.connectionId,
+        n = e.errorReason,
+        r = e.event,
+        a = s.get(t);
+      return a == null
         ? null
-        : (D(i),
-          x(i),
-          Q(n),
-          K(n, a, r),
-          U != null &&
-            o("WAWebVoipWasmHeapBuffer").freeHeapBuffer(U, i.wasmBuffer),
-          e.delete(n),
-          S.remove(n),
-          e.size === 0 && T(),
-          i);
+        : (x(a),
+          $(a),
+          X(t),
+          Q(t, r, n),
+          V != null &&
+            o("WAWebVoipWasmHeapBuffer").freeHeapBuffer(V, a.wasmBuffer),
+          s.delete(t),
+          R.remove(t),
+          s.size === 0 && D(),
+          a);
     }
-    function Y(t) {
-      var n = e.get(t);
+    function J(e) {
+      var t = s.get(e);
       if (
         !(
-          n == null ||
-          n.stats.firstSendTime === 0 ||
-          n.stats.firstResponseRecvTime !== 0 ||
-          n.channel.readyState !== "open"
+          t == null ||
+          t.stats.firstSendTime === 0 ||
+          t.stats.firstResponseRecvTime !== 0 ||
+          t.channel.readyState !== "open"
         )
       ) {
-        var r = Date.now() - n.stats.firstSendTime;
+        var n = Date.now() - t.stats.firstSendTime;
         o("WAWebVoipJsWorkerMessageHandlerHelpers").logToPhysicalLogs(
           1,
           "voip: [DCThread] Channel " +
-            t +
+            e +
             " no_first_response_timeout after " +
-            r +
+            n +
             "ms (threshold=" +
-            c +
+            d +
             "ms, readyState=" +
-            n.channel.readyState +
+            t.channel.readyState +
             ", bufferedAmount=" +
-            n.channel.bufferedAmount +
+            t.channel.bufferedAmount +
             ")",
         );
-        var a = X({
-          connectionId: t,
+        var r = Y({
+          connectionId: e,
           errorReason: "no_first_response_timeout",
           event: "error",
         });
-        if (a != null)
+        if (r != null)
           try {
-            a.channel.close();
+            r.channel.close();
           } catch (e) {}
       }
     }
-    function J(t, n, r, a, i, l) {
-      var u = {
-        channel: r,
-        ip: a,
-        port: i,
+    function Z(e, t, n, r, a, i) {
+      var l = {
+        channel: n,
+        ip: r,
+        port: a,
         rxBuffer: [],
         txBuffer: [],
         noFirstResponseWatchdog: null,
@@ -587,7 +588,7 @@ __d(
         receivedMedia: !1,
         lastTxPacketTime: 0,
         txActiveSince: 0,
-        standby: l,
+        standby: i,
         wasmBuffer: o("WAWebVoipWasmHeapBuffer").createHeapBufferState(),
         stats: {
           sentPackets: 0,
@@ -599,29 +600,29 @@ __d(
           firstResponseRecvTime: 0,
         },
       };
-      e.set(n, u);
-      var c = s.get(n);
+      s.set(t, l);
+      var c = u.get(t);
       if (c != null) {
-        s.delete(n);
-        for (var d of c) (u.txBuffer.push(d), u.stats.txBufferedPackets++);
+        u.delete(t);
+        for (var d of c) (l.txBuffer.push(d), l.stats.txBufferedPackets++);
       }
-      (z(n, u), I());
+      (j(t, l), T());
     }
-    function Z(t) {
-      var n = e.get(t);
-      n != null && (n.standby = !1);
+    function ee(e) {
+      var t = s.get(e);
+      t != null && (t.standby = !1);
     }
-    function ee(t, n) {
-      var r = e.get(t);
-      if (r != null) {
-        var a = r.channel;
-        if (a.readyState !== "open") {
-          (r.txBuffer.push(n), r.stats.txBufferedPackets++);
+    function te(e, t) {
+      var n = s.get(e);
+      if (n != null) {
+        var r = n.channel;
+        if (r.readyState !== "open") {
+          (n.txBuffer.push(t), n.stats.txBufferedPackets++);
           return;
         }
-        var i = n.byteLength;
+        var a = t.byteLength;
         try {
-          (a.send(n), k(t, a), w(t, r, i));
+          (r.send(t), I(e, r), A(e, n, a));
         } catch (e) {
           o("WAWebVoipJsWorkerMessageHandlerHelpers").logToPhysicalLogs(
             1,
@@ -630,38 +631,38 @@ __d(
         }
       }
     }
-    function te(t) {
-      if (t != null) {
-        var n = e.get(t);
-        if (n != null) {
-          X({ connectionId: t, event: "close" });
+    function ne(e) {
+      if (e != null) {
+        var t = s.get(e);
+        if (t != null) {
+          Y({ connectionId: e, event: "close" });
           try {
-            n.channel.close();
+            t.channel.close();
           } catch (e) {}
         }
       } else {
-        var r = [];
-        for (var o of Array.from(e.entries())) {
-          var a = o[0],
-            i = o[1];
-          (X({ connectionId: a, event: "close" }), r.push(i.channel));
+        var n = [];
+        for (var r of Array.from(s.entries())) {
+          var o = r[0],
+            a = r[1];
+          (Y({ connectionId: o, event: "close" }), n.push(a.channel));
         }
-        for (var l of r)
+        for (var i of n)
           try {
-            l.close();
+            i.close();
           } catch (e) {}
       }
     }
-    function ne(e, t) {
-      if ((U == null && (U = e), t.jsWorkerCmd === "shutdown")) {
+    function re(t, n) {
+      if ((V == null && (V = t), n.jsWorkerCmd === "shutdown")) {
         try {
-          (T(), W(), s.clear(), te());
+          (D(), q(), u.clear(), ne());
         } finally {
-          o("WAWebVoipWebTransportWorkerHandler").closeWebTransport(e);
+          o("WAWebVoipWebTransportWorkerHandler").closeWebTransport(t);
         }
-        U = null;
+        V = null;
         try {
-          e.exitJsWorkerThread();
+          t.exitJsWorkerThread();
         } catch (e) {
           o("WAWebVoipJsWorkerMessageHandlerHelpers").logToPhysicalLogs(
             2,
@@ -669,29 +670,29 @@ __d(
               String(e),
           );
         }
-      } else if (t.jsWorkerCmd !== "ping") {
-        if (t.jsWorkerCmd === "startVideoCapture")
+      } else if (n.jsWorkerCmd !== "ping") {
+        if (n.jsWorkerCmd === "startVideoCapture")
           (o("WAWebVoipVideoCaptureOffThread").updateInterruptCaptureOnStop(
-            t.interruptCaptureOnStop,
+            n.interruptCaptureOnStop,
           ),
-            t.useWebCodecsEncoder === !0
+            n.useWebCodecsEncoder === !0
               ? o("WAWebVoipWebCodecsEncoder")
                   .startVideoCaptureWithWebCodecsEncoderInWorker(
-                    t.captureObject,
-                    t.params,
-                    e,
+                    n.captureObject,
+                    n.params,
+                    t,
                     {
                       enableOutputWatchdog:
-                        t.enableWebCodecsEncoderOutputWatchdog,
-                      encoderFault: t.webCodecsEncoderFault,
+                        n.enableWebCodecsEncoderOutputWatchdog,
+                      encoderFault: n.webCodecsEncoderFault,
                       fallbackToSoftwareCodec:
-                        t.webCodecsEncoderFallback === !0,
-                      initialOrientationValue: t.initialOrientationValue,
-                      isScreenShare: t.isScreenShare === !0,
+                        n.webCodecsEncoderFallback === !0,
+                      initialOrientationValue: n.initialOrientationValue,
+                      isScreenShare: n.isScreenShare === !0,
                       normalizeVideoElementPresentationFrames:
-                        t.normalizeVideoElementPresentationFrames,
-                      selfPreviewVideoFrame: t.selfPreviewVideoFrame === !0,
-                      videoElementCapture: t.videoElementCapture,
+                        n.normalizeVideoElementPresentationFrames,
+                      selfPreviewVideoFrame: n.selfPreviewVideoFrame === !0,
+                      videoElementCapture: n.videoElementCapture,
                     },
                   )
                   .catch(function (e) {
@@ -703,14 +704,14 @@ __d(
                         String(e),
                     );
                   })
-              : t.captureObject != null
+              : n.captureObject != null
                 ? o("WAWebVoipVideoCaptureOffThread")
                     .startVideoCaptureInWorker({
-                      captureObject: t.captureObject,
-                      initialOrientationValue: t.initialOrientationValue,
-                      onVideoDataFnType: t.onVideoDataFnType,
-                      params: t.params,
-                      voipWasm: e,
+                      captureObject: n.captureObject,
+                      initialOrientationValue: n.initialOrientationValue,
+                      onVideoDataFnType: n.onVideoDataFnType,
+                      params: n.params,
+                      voipWasm: t,
                     })
                     .catch(function (e) {
                       o(
@@ -725,7 +726,7 @@ __d(
                     2,
                     "voip: [AV:startVideoCaptureInWorker] captureObject is null",
                   ));
-        else if (t.jsWorkerCmd === "stopVideoCapture")
+        else if (n.jsWorkerCmd === "stopVideoCapture")
           o("WAWebVoipVideoCaptureOffThread")
             .stopVideoCaptureInWorker()
             .catch(function (e) {
@@ -735,107 +736,114 @@ __d(
                   String(e),
               );
             });
-        else if (t.jsWorkerCmd === "updateWebCodecsEncodeParams")
-          o("WAWebVoipWebCodecsEncoder").updateWebCodecsEncoderParams(t.params);
-        else if (t.jsWorkerCmd === "updateDeviceOrientation")
+        else if (n.jsWorkerCmd === "updateWebCodecsEncodeParams") {
+          var a = n.params,
+            i = a.codecFormat,
+            l = babelHelpers.objectWithoutPropertiesLoose(a, e);
+          o("WAWebVoipWebCodecsEncoder").updateWebCodecsEncoderParams(
+            babelHelpers.extends({}, l, {
+              codec: o("WAWebVoipWebCodecsEncoder").encoderCodecFromStack(i),
+            }),
+          );
+        } else if (n.jsWorkerCmd === "updateDeviceOrientation")
           o("WAWebVoipVideoCaptureOffThread").updateDeviceOrientationInWorker(
-            t.orientationValue,
-            t.diagnostics,
+            n.orientationValue,
+            n.diagnostics,
           );
-        else if (t.jsWorkerCmd === "deliverVideoFrame")
+        else if (n.jsWorkerCmd === "deliverVideoFrame")
           o("WAWebVoipVideoCaptureOffThread").deliverVideoFrameToWorker(
-            t.frame,
-            t.frameMetadata,
-            t.captureAgeMs,
+            n.frame,
+            n.frameMetadata,
+            n.captureAgeMs,
           );
-        else if (t.jsWorkerCmd === "disableSelfPreviewVideoFrame")
+        else if (n.jsWorkerCmd === "disableSelfPreviewVideoFrame")
           o("WAWebVoipSelfPreviewSender").disableSelfPreviewVideoFrame(
             "renderer transfer failed",
           );
-        else if (t.jsWorkerCmd === "startVoipRpc") {
+        else if (n.jsWorkerCmd === "startVoipRpc") {
           o("WAWebVoipJsWorkerMessageHandlerHelpers").logToPhysicalLogs(
             3,
-            "voip: [JsWorkerThread] startVoipRpc received token=" + t.token,
+            "voip: [JsWorkerThread] startVoipRpc received token=" + n.token,
           );
           try {
-            o("WAWebVoipWorkerHandler").setupVoipRpcOnPort(t.rpcPort, e);
+            o("WAWebVoipWorkerHandler").setupVoipRpcOnPort(n.rpcPort, t);
           } catch (e) {
             (o("WAWebVoipJsWorkerMessageHandlerHelpers").logToPhysicalLogs(
               1,
               "voip: [JsWorkerThread] startVoipRpc setup failed token=" +
-                t.token +
+                n.token +
                 ": " +
                 String(e),
             ),
-              t.rpcPort.close());
+              n.rpcPort.close());
             return;
           }
           (o("WAWebVoipJsWorkerMessageHandlerHelpers").logToPhysicalLogs(
             3,
-            "voip: [JsWorkerThread] startVoipRpc ready token=" + t.token,
+            "voip: [JsWorkerThread] startVoipRpc ready token=" + n.token,
           ),
             r("SecurePostMessage").sendMessageForCurrentOrigin(self, {
               type: "voipRpcReady",
-              token: t.token,
+              token: n.token,
               incomingSignalingFromHeap: o(
                 "WAWebVoipIncomingSignalingFromHeap",
-              ).hasIncomingSignalingFromHeap(e),
+              ).hasIncomingSignalingFromHeap(t),
             }));
         } else if (
-          t.jsWorkerCmd === "transferDataChannel" ||
-          t.jsWorkerCmd === "transferStandbyDataChannel"
+          n.jsWorkerCmd === "transferDataChannel" ||
+          n.jsWorkerCmd === "transferStandbyDataChannel"
         )
-          J(
-            e,
-            t.connectionId,
-            t.channel,
-            t.ip,
-            t.port,
-            t.jsWorkerCmd === "transferStandbyDataChannel",
+          Z(
+            t,
+            n.connectionId,
+            n.channel,
+            n.ip,
+            n.port,
+            n.jsWorkerCmd === "transferStandbyDataChannel",
           );
-        else if (t.jsWorkerCmd === "activateDataChannel") Z(t.connectionId);
-        else if (t.jsWorkerCmd === "sendPacket") ee(t.connectionId, t.data);
-        else if (t.jsWorkerCmd === "closeDataChannel") te(t.connectionId);
-        else if (t.jsWorkerCmd === "initRingBuffer")
-          B(t.heapBuffer, t.heapBufferOffset, t.dataSize, t.wakeOnWrite === !0);
-        else if (t.jsWorkerCmd === "shutdownRingBuffer") W();
-        else if (t.jsWorkerCmd === "setRemoveRelayPortOverride") u = t.enabled;
-        else if (t.jsWorkerCmd === "setSctpTimeoutMs") c = t.ms;
-        else if (t.jsWorkerCmd === "setRelayParkedTxIdleMs") d = t.ms;
-        else if (t.jsWorkerCmd === "openWebTransport")
+        else if (n.jsWorkerCmd === "activateDataChannel") ee(n.connectionId);
+        else if (n.jsWorkerCmd === "sendPacket") te(n.connectionId, n.data);
+        else if (n.jsWorkerCmd === "closeDataChannel") ne(n.connectionId);
+        else if (n.jsWorkerCmd === "initRingBuffer")
+          W(n.heapBuffer, n.heapBufferOffset, n.dataSize, n.wakeOnWrite === !0);
+        else if (n.jsWorkerCmd === "shutdownRingBuffer") q();
+        else if (n.jsWorkerCmd === "setRemoveRelayPortOverride") c = n.enabled;
+        else if (n.jsWorkerCmd === "setSctpTimeoutMs") d = n.ms;
+        else if (n.jsWorkerCmd === "setRelayParkedTxIdleMs") m = n.ms;
+        else if (n.jsWorkerCmd === "openWebTransport")
           o("WAWebVoipWebTransportWorkerHandler").openWebTransport(
-            e,
-            t.connectionId,
-            t.url,
-            t.ip,
-            t.port,
-            t.relayGeneration,
-            t.attemptId,
-            t.sendRing,
-            t.datagramConfig,
+            t,
+            n.connectionId,
+            n.url,
+            n.ip,
+            n.port,
+            n.relayGeneration,
+            n.attemptId,
+            n.sendRing,
+            n.datagramConfig,
           );
-        else if (t.jsWorkerCmd === "resetWebTransportDatagramHealth")
+        else if (n.jsWorkerCmd === "resetWebTransportDatagramHealth")
           o(
             "WAWebVoipWebTransportWorkerHandler",
-          ).resetWebTransportDatagramHealth(t.relayGeneration);
-        else if (t.jsWorkerCmd === "sendWebTransportDatagram")
+          ).resetWebTransportDatagramHealth(n.relayGeneration);
+        else if (n.jsWorkerCmd === "sendWebTransportDatagram")
           o("WAWebVoipWebTransportWorkerHandler").sendWebTransportDatagram(
-            t.connectionId,
-            t.data,
+            n.connectionId,
+            n.data,
           );
-        else if (t.jsWorkerCmd === "closeWebTransport")
+        else if (n.jsWorkerCmd === "closeWebTransport")
           o("WAWebVoipWebTransportWorkerHandler").closeWebTransport(
-            e,
-            t.connectionId,
+            t,
+            n.connectionId,
           );
-        else if (t.jsWorkerCmd === "updateIceRtt") {
-          var n;
-          ((n = U) == null ? void 0 : n.updateIceRtt) != null &&
-            U.updateIceRtt(t.rttMs, t.relayIp, t.relayPort);
+        else if (n.jsWorkerCmd === "updateIceRtt") {
+          var s;
+          ((s = V) == null ? void 0 : s.updateIceRtt) != null &&
+            V.updateIceRtt(n.rttMs, n.relayIp, n.relayPort);
         }
       }
     }
-    ((l.trySendDirectOnTransferredChannel = q), (l.handleJsWorkerMessage = ne));
+    ((l.trySendDirectOnTransferredChannel = U), (l.handleJsWorkerMessage = re));
   },
   98,
 );

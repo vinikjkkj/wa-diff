@@ -107,6 +107,19 @@ __d(
     function _(t, n) {
       return e(t, n)
         ? String(
+            r(
+              "XCometLWIConsolidatedProductCreationControllerRouteBuilder",
+            ).buildURL({
+              ad_account_id: t.legacyAccountID,
+              entry_point: "fb_maiba",
+              page_id: t.pageID,
+            }),
+          )
+        : null;
+    }
+    function f(t, n) {
+      return e(t, n)
+        ? String(
             r("XCometLWIBoostedItemPickerControllerRouteBuilder").buildURL({
               entry_point: "fb_maiba",
               item_picker: "boosted_post_picker",
@@ -115,7 +128,7 @@ __d(
           )
         : null;
     }
-    function f(t, n, a, i) {
+    function g(t, n, a, i) {
       var l;
       if (!e(t, n)) return null;
       var s = {
@@ -161,8 +174,9 @@ __d(
       (l.getFacebookNativeBoostPostHref = d),
       (l.getFacebookNativeBoostPostWithSettingsHref = m),
       (l.getFacebookNativeNewBoostPostHref = p),
-      (l.getFacebookNativeBoostPostPickerHref = _),
-      (l.getFacebookNativeBoostAgainHref = f));
+      (l.getFacebookNativeNewAdHref = _),
+      (l.getFacebookNativeBoostPostPickerHref = f),
+      (l.getFacebookNativeBoostAgainHref = g));
   },
   98,
 );

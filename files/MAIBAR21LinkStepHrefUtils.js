@@ -31,19 +31,21 @@ __d(
           ? "boost_another_post"
           : e === "broaden_audience"
             ? "broaden_audience"
-            : e === "edit_audience"
-              ? "edit_audience"
-              : e === "edit_button"
-                ? "edit_button"
-                : e === "edit_creative"
-                  ? "edit_creative"
-                  : e === "expand_radius"
-                    ? "expand_radius"
-                    : e === "fix_blocker"
-                      ? "fix_blocker"
-                      : e === "results"
-                        ? "results"
-                        : null;
+            : e === "create_ad"
+              ? "create_ad"
+              : e === "edit_audience"
+                ? "edit_audience"
+                : e === "edit_button"
+                  ? "edit_button"
+                  : e === "edit_creative"
+                    ? "edit_creative"
+                    : e === "expand_radius"
+                      ? "expand_radius"
+                      : e === "fix_blocker"
+                        ? "fix_blocker"
+                        : e === "results"
+                          ? "results"
+                          : null;
     }
     function m(e) {
       return e === "boosted_consolidated_product"
@@ -232,12 +234,16 @@ __d(
                                 ? o(
                                     "MAIBAR21FacebookLinkHrefUtils",
                                   ).getFacebookNativeBoostPostPickerHref(c, t)
-                                : (function () {
-                                    throw Error(
-                                      "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                                        e.kind,
-                                    );
-                                  })();
+                                : e.kind === "create_ad"
+                                  ? o(
+                                      "MAIBAR21FacebookLinkHrefUtils",
+                                    ).getFacebookNativeNewAdHref(c, t)
+                                  : (function () {
+                                      throw Error(
+                                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                                          e.kind,
+                                      );
+                                    })();
     }
     function R(e, t) {
       if (b()) return S(e, t);
@@ -308,12 +314,16 @@ __d(
                                 ? o(
                                     "BusinessCometAdCenterNativeBoostHrefUtils",
                                   ).getNativeBoostPostPickerHref(d, t)
-                                : (function () {
-                                    throw Error(
-                                      "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                                        e.kind,
-                                    );
-                                  })();
+                                : e.kind === "create_ad"
+                                  ? o(
+                                      "BusinessCometAdCenterNativeBoostHrefUtils",
+                                    ).getNativeNewAdHref(d, t)
+                                  : (function () {
+                                      throw Error(
+                                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                                          e.kind,
+                                      );
+                                    })();
     }
     function L(e) {
       return b() && e.kind === "fix_blocker" && v(e);

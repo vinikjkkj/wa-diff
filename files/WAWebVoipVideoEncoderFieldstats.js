@@ -40,7 +40,7 @@ __d(
       var i =
         (a == null ? void 0 : a.cameraEncodedByOpenH264) === !0
           ? o("WAWebVoipVideoEncoderType").VideoEncoderType.OPENH264
-          : o("WAWebVoipVideoEncoderType").getActiveVideoEncoderType();
+          : n.videoEncoderType;
       i != null &&
         ((t.webVideoEncoderType = i),
         o("WALogger").LOG(

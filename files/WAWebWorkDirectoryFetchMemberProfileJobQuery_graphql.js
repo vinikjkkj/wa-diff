@@ -38,6 +38,13 @@ __d(
             {
               alias: null,
               args: null,
+              kind: "ScalarField",
+              name: "timezone",
+              storageKey: null,
+            },
+            {
+              alias: null,
+              args: null,
               concreteType: "XWAWhatsAppForWorkWorkHoursInterval",
               kind: "LinkedField",
               name: "intervals",
@@ -69,6 +76,31 @@ __d(
             },
           ],
           storageKey: null,
+        },
+        i = {
+          alias: null,
+          args: null,
+          concreteType: "XWAWhatsAppForWorkSilenceOutsideWorkHours",
+          kind: "LinkedField",
+          name: "silence_outside_work_hours",
+          plural: !1,
+          selections: [
+            {
+              alias: null,
+              args: null,
+              kind: "ScalarField",
+              name: "messages",
+              storageKey: null,
+            },
+            {
+              alias: null,
+              args: null,
+              kind: "ScalarField",
+              name: "calls",
+              storageKey: null,
+            },
+          ],
+          storageKey: null,
         };
       return {
         fragment: {
@@ -84,7 +116,7 @@ __d(
               kind: "LinkedField",
               name: "xwa_whatsapp_for_work_employee_directory_member",
               plural: !1,
-              selections: [n, r, o, a],
+              selections: [n, r, o, a, i],
               storageKey: null,
             },
           ],
@@ -109,6 +141,7 @@ __d(
                 r,
                 o,
                 a,
+                i,
                 {
                   alias: null,
                   args: null,
@@ -122,7 +155,7 @@ __d(
           ],
         },
         params: {
-          id: "28322286044114661",
+          id: "30081847048087776",
           metadata: {},
           name: "WAWebWorkDirectoryFetchMemberProfileJobQuery",
           operationKind: "query",

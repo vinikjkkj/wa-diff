@@ -144,6 +144,7 @@ __d(
     "cr:17219",
     "cr:19083",
     "cr:21431",
+    "cr:34874",
     "cr:37961",
     "getErrorSafe",
     "justknobx",
@@ -183,87 +184,100 @@ __d(
       w = 6e4,
       A = !1;
     function F() {
-      var t;
       (r("WAWebSyncBootstrap").setupHistorySyncJobQuotaOverride(),
-        (t = o(
-          "WAWebBackendEventBus",
-        )).BackendEventBus.onStorageInitializationError(async function () {
-          (!o("WAWebUserPrefsMultiDevice").isRegistered() &&
-            o("WAWebLogoutReason").getPrevLogoutReasonCode() ===
-              o("WAWebLogoutReasonConstants").LOGOUT_REASON_CODE
-                .CLIENT_FATAL) ||
-            (o("WALogger").LOG(
-              e ||
-                (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "storage initialization error, logging out",
-                ])),
-            ),
-            await o("WAWebSocketModel").Socket.clearCredentialsAndStoredData(
-              o("WAWebLogoutReasonConstants").LogoutReason
-                .WebFailStorageInitialization,
-              null,
-              "storage_init_failure",
-            ),
-            o("WAWebStartBackendLoginListeners").handleStorageInitError());
-        }),
+        o("WAWebBackendEventBus").BackendEventBus.onStorageInitializationError(
+          async function () {
+            (!o("WAWebUserPrefsMultiDevice").isRegistered() &&
+              o("WAWebLogoutReason").getPrevLogoutReasonCode() ===
+                o("WAWebLogoutReasonConstants").LOGOUT_REASON_CODE
+                  .CLIENT_FATAL) ||
+              (o("WALogger").LOG(
+                e ||
+                  (e = babelHelpers.taggedTemplateLiteralLoose([
+                    "storage initialization error, logging out",
+                  ])),
+              ),
+              await o("WAWebSocketModel").Socket.clearCredentialsAndStoredData(
+                o("WAWebLogoutReasonConstants").LogoutReason
+                  .WebFailStorageInitialization,
+                null,
+                "storage_init_failure",
+              ),
+              o("WAWebStartBackendLoginListeners").handleStorageInitError());
+          },
+        ),
         o("WAWebOfflineResumeHandshakeLogging").setImpl(
           o("WAWebWamOfflineResumeReporter").OfflineResumeReporter,
         ),
-        t.BackendEventBus.onOpenSocketStream(function () {
-          (o("WAWebUserPrefsGeneral").incrementLoginCounter(),
-            o(
-              "WAWebClientPayloadLoginShared",
-            ).incrementSuccessfulLoginCounter(),
-            o("WAWebBackendEventBus").BackendEventBus.isOfflineDeliveryEnd &&
+        n("cr:34874") != null &&
+          o(
+            "WAWebWamOfflineResumeReporter",
+          ).OfflineResumeReporter.setProcessCompleteFieldsProvider(
+            n("cr:34874").addAeaOfflineResumeTiming,
+          ),
+        o("WAWebBackendEventBus").BackendEventBus.onOpenSocketStream(
+          function () {
+            (o("WAWebUserPrefsGeneral").incrementLoginCounter(),
+              o(
+                "WAWebClientPayloadLoginShared",
+              ).incrementSuccessfulLoginCounter(),
+              o("WAWebBackendEventBus").BackendEventBus.isOfflineDeliveryEnd &&
+                o(
+                  "WAWebWamOfflineResumeReporter",
+                ).OfflineResumeReporter.resetEvent(),
               o(
                 "WAWebWamOfflineResumeReporter",
-              ).OfflineResumeReporter.resetEvent(),
-            o(
-              "WAWebWamOfflineResumeReporter",
-            ).OfflineResumeReporter.logSocketConnectT());
-        }),
-        t.BackendEventBus.onSocketStreamDisconnected(function (e) {
-          o("WAWebOfflineSyncQplSession").OfflineSyncQpl.markSocketClosed(
-            e != null ? e : o("WASocketCloseReason").CommsCloseReason.Unknown,
-          );
-        }),
-        t.BackendEventBus.onceOfflineDeliveryEnd(async function () {
-          try {
-            (o("WALogger").LOG(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
-                  "[StartBackend]: start initial setup",
-                ])),
-            ),
-              await Q(),
-              o("WALogger").LOG(
-                u ||
-                  (u = babelHelpers.taggedTemplateLiteralLoose([
-                    "[StartBackend]: complete initial setup",
-                  ])),
-              ));
-          } catch (e) {
-            o("WALogger").LOG(
-              c ||
-                (c = babelHelpers.taggedTemplateLiteralLoose([
-                  "[StartBackend] initial setup failed:",
-                ])),
+              ).OfflineResumeReporter.logSocketConnectT());
+          },
+        ),
+        o("WAWebBackendEventBus").BackendEventBus.onSocketStreamDisconnected(
+          function (e) {
+            o("WAWebOfflineSyncQplSession").OfflineSyncQpl.markSocketClosed(
+              e != null ? e : o("WASocketCloseReason").CommsCloseReason.Unknown,
             );
-          }
-        }),
+          },
+        ),
+        o("WAWebBackendEventBus").BackendEventBus.onceOfflineDeliveryEnd(
+          async function () {
+            try {
+              (o("WALogger").LOG(
+                s ||
+                  (s = babelHelpers.taggedTemplateLiteralLoose([
+                    "[StartBackend]: start initial setup",
+                  ])),
+              ),
+                await Q(),
+                o("WALogger").LOG(
+                  u ||
+                    (u = babelHelpers.taggedTemplateLiteralLoose([
+                      "[StartBackend]: complete initial setup",
+                    ])),
+                ));
+            } catch (e) {
+              o("WALogger").LOG(
+                c ||
+                  (c = babelHelpers.taggedTemplateLiteralLoose([
+                    "[StartBackend] initial setup failed:",
+                  ])),
+              );
+            }
+          },
+        ),
         o(
           "WAWebMetaAiBotSessionCleanupJob",
         ).registerMetaAiBotSessionCleanupOnResume(),
         o(
           "WAWebIncompatibleAgentRequestsRejectTriggers",
         ).registerIncompatibleAgentRequestRejectsOnResume(),
-        t.BackendEventBus.onOpenSocketStream(function () {
-          var e;
-          (o(
-            "WAWebLabyrinthAddPeerPayloadCopy",
-          ).deleteAddPeerPayloadCopyWhileOnboardingOff(),
-            (e = O()) == null || e.runLabyrinthCompanionOnboarding());
-        }),
+        o("WAWebBackendEventBus").BackendEventBus.onOpenSocketStream(
+          function () {
+            var e;
+            (o(
+              "WAWebLabyrinthAddPeerPayloadCopy",
+            ).deleteAddPeerPayloadCopyWhileOnboardingOff(),
+              (e = O()) == null || e.runLabyrinthCompanionOnboarding());
+          },
+        ),
         (A = !0));
     }
     function O() {

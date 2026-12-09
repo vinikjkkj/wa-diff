@@ -354,7 +354,7 @@ __d(
       (l.detachSession = I),
       (l.parseSessionFromRecord = T),
       (l.parseSession = D),
-      (l._parseSession = x),
+      (l.parseSessionWithPreviousSessions = x),
       (l.bytesOrThrow = N),
       (l.definedOrThrow = M));
   },

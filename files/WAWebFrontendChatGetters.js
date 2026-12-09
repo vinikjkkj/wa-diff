@@ -33,6 +33,8 @@ __d(
     "WAWebSilentProtocolMsg",
     "WAWebSystemMessagePluginIsHidden",
     "WAWebThreadMsgUtils",
+    "WAWebViewMode.flow",
+    "WAWebViewModeUtils",
     "WAWebWid",
     "WAWebWorkFeature",
     "justknobx",
@@ -106,22 +108,23 @@ __d(
         },
         [s.getId, V, s.getT, P, N, M],
       ),
-      G = m("chatViewMode"),
-      z = m("pendingDeleteForMeCount"),
-      j = m("attachMediaContents"),
-      K = m("isCameraCaptureDrawerOpen", { default: !1 }),
-      Q = m("formattedTitle"),
-      X = m("assignedAgent"),
-      Y = m("isAssignedToMe", { default: !1 }),
-      J = m("mute"),
-      Z = m("presence"),
-      ee = m("newsletterMetadata"),
-      te = m("limitSharing"),
-      ne = m("acp2Setting"),
-      re = m("wallpaperValue"),
-      oe = m("chatThemeValue"),
-      ae = m("isAnnounceGrpRestrict", { default: !1 }),
-      ie = m("promises", {
+      G = m("previewActivityVersion"),
+      z = m("chatViewMode"),
+      j = m("pendingDeleteForMeCount"),
+      K = m("attachMediaContents"),
+      Q = m("isCameraCaptureDrawerOpen", { default: !1 }),
+      X = m("formattedTitle"),
+      Y = m("assignedAgent"),
+      J = m("isAssignedToMe", { default: !1 }),
+      Z = m("mute"),
+      ee = m("presence"),
+      te = m("newsletterMetadata"),
+      ne = m("limitSharing"),
+      re = m("acp2Setting"),
+      oe = m("wallpaperValue"),
+      ae = m("chatThemeValue"),
+      ie = m("isAnnounceGrpRestrict", { default: !1 }),
+      le = m("promises", {
         getDefault: function () {
           return {
             reportSpamAndBlockSender: void 0,
@@ -136,16 +139,16 @@ __d(
           };
         },
       }),
-      le = m("isFavorite", { default: !1 }),
-      se = m("trusted"),
-      ue = m("notSpam"),
-      ce = m("active"),
-      de = m("canSend", { default: !1 }),
-      me = m("pendingAction"),
-      pe = m("pttRecordingSession"),
-      _e = m("unopenedByAssignedAgent", { default: !1 }),
-      fe = m("mmSignalSharingExpirationWindow"),
-      ge = d(
+      se = m("isFavorite", { default: !1 }),
+      ue = m("trusted"),
+      ce = m("notSpam"),
+      de = m("active"),
+      me = m("canSend", { default: !1 }),
+      pe = m("pendingAction"),
+      _e = m("pttRecordingSession"),
+      fe = m("unopenedByAssignedAgent", { default: !1 }),
+      ge = m("mmSignalSharingExpirationWindow"),
+      he = d(
         function (t) {
           var n = t[0],
             r = t[1],
@@ -178,7 +181,7 @@ __d(
           W,
         ],
       ),
-      he = d(
+      ye = d(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -188,7 +191,7 @@ __d(
         },
         [s.getIsGroup, W],
       ),
-      ye = d(
+      Ce = d(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -196,14 +199,14 @@ __d(
         },
         [s.getIsGroup, W],
       ),
-      Ce = d(
+      be = d(
         function (e) {
           var t = e[0];
           return t === !0;
         },
         [q],
       ),
-      be = d(
+      ve = d(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -220,9 +223,9 @@ __d(
           }
           return n.isHosted !== !0;
         },
-        [ge, g],
+        [he, g],
       ),
-      ve = d(
+      Se = d(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -232,7 +235,7 @@ __d(
         },
         [s.getUnreadCount, E],
       ),
-      Se = d(
+      Re = d(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -261,7 +264,7 @@ __d(
         },
         [s.getUnreadCount, k, P],
       ),
-      Re = d(
+      Le = d(
         function (e) {
           var t,
             n = e[0],
@@ -270,9 +273,9 @@ __d(
             a = n == null || (t = n.text) == null ? void 0 : t.trim();
           return a != null && a !== "" ? !0 : r != null || o != null;
         },
-        [s.getDraftMessage, j, pe],
+        [s.getDraftMessage, K, _e],
       ),
-      Le = d(
+      Ee = d(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -290,7 +293,7 @@ __d(
         },
         [s.getId, s.getIsBroadcast, s.getBBProEntrypointEnabled, B],
       ),
-      Ee = d(
+      ke = d(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -303,44 +306,40 @@ __d(
             d = e[8],
             m = e[9],
             p = e[10],
-            _ = e[11];
-          if (
-            n ||
+            _ = e[11],
+            f = e[12],
+            g = e[13];
+          return n ||
             o("WAWebBotFrontendGating").isBotChatUnavailable(t) ||
             o("WAWebBotUtils").isHiddenBotWid(t)
-          )
-            return !1;
-          if (a) return _;
-          if (
-            r("WAWebWid").isStatus(t) ||
-            (i ===
-              o("WAWebChatConstants")
-                .ConversationEndOfHistoryTransferModelPropType
-                .NOT_INCLUDED_IN_HIST_SYNC &&
-              u.length === 0) ||
-            (l && s === !0) ||
-            (d ===
-              o("WAWebChatViewMode.flow").ChatViewModeType
-                .ONLY_MARKETING_FROM_SELF &&
-              !p &&
-              o(
-                "WAWebBizBroadcastProHiddenChatClassifier",
-              ).isBizBroadcastProHiddenChatsEnabled()) ||
-            (!l &&
-              c === !0 &&
-              u.every(function (e) {
-                return e.broadcast && o("WAWebMsgGetters").getIsSentByMe(e);
-              }) &&
-              r("justknobx")._("310"))
-          )
-            return !1;
-          var f = u.some(function (e) {
-            return (
-              o("WAWebMsgGetters").isRealMessage(e) ||
-              o("WAWebMsgGetters").getIsVisibleCallLog(e)
-            );
-          });
-          return c !== !0 || f || p;
+            ? !1
+            : a
+              ? g
+              : r("WAWebWid").isStatus(t) ||
+                  (l && s === !0) ||
+                  (d ===
+                    o("WAWebChatViewMode.flow").ChatViewModeType
+                      .ONLY_MARKETING_FROM_SELF &&
+                    !f &&
+                    o(
+                      "WAWebBizBroadcastProHiddenChatClassifier",
+                    ).isBizBroadcastProHiddenChatsEnabled()) ||
+                  (!l &&
+                    c === !0 &&
+                    u.every(function (e) {
+                      return (
+                        e.broadcast && o("WAWebMsgGetters").getIsSentByMe(e)
+                      );
+                    }) &&
+                    r("justknobx")._("310"))
+                ? !1
+                : Ie({
+                    createdLocally: c,
+                    endOfHistoryTransferType: i,
+                    hasDraftMessage: f,
+                    isGroup: l,
+                    msgs: u,
+                  });
         },
         [
           s.getId,
@@ -351,65 +350,114 @@ __d(
           O,
           P,
           V,
-          G,
+          z,
           N,
-          Re,
+          M,
+          G,
           Le,
+          Ee,
         ],
-      ),
-      ke = d(
-        function (e) {
-          for (
-            var t = e[0],
-              n = e[1],
-              r = e[2],
-              a = e[3],
-              i = e[4],
-              l =
-                o("WAWebBotUtils").isMetaAiBot(a) &&
-                o("WAWebBotGating").isDefaultThreadRoutingEnabled(),
-              s = l
-                ? o("WAWebAiThreadCreationUtils").getHistoricalMetaAiThreadId()
-                : null,
-              u = Ie(a, i),
-              c = void 0,
-              d = t.length - 1;
-            d >= 0;
-            d--
-          ) {
-            var m = t.at(d);
-            if (
-              !(
-                m == null ||
-                o("WAWebSystemMessagePluginIsHidden").isSystemMessageHidden(
-                  m.type,
-                  m.subtype,
-                )
-              ) &&
-              (c != null || (c = m), Te(m, u))
-            ) {
-              if (s != null && !o("WAWebThreadMsgUtils").isMsgInThread(m, s))
-                continue;
-              return m;
-            }
-          }
-          return c;
-        },
-        [P, M, z, s.getId, ne],
       );
-    function Ie(e, t) {
+    function Ie(e) {
+      var t = e.createdLocally,
+        n = e.endOfHistoryTransferType,
+        r = e.hasDraftMessage,
+        a = e.isGroup,
+        i = e.msgs,
+        l =
+          n ===
+          o("WAWebChatConstants").ConversationEndOfHistoryTransferModelPropType
+            .NOT_INCLUDED_IN_HIST_SYNC;
+      return l && a
+        ? r || i.some(Te)
+        : l && i.length === 0
+          ? !1
+          : t !== !0 ||
+            r ||
+            i.some(o("WAWebMsgGetters").isLocalChatListActivity);
+    }
+    function Te(e) {
+      return (
+        o("WAWebChatModelDerivedMethods").isPreviewMessage(e) &&
+        (e.type === o("WAWebMsgType").MSG_TYPE.CALL_LOG ||
+          o("WAWebMsgGetters").isRealMessage(e))
+      );
+    }
+    var De = d(
+      function (e) {
+        for (
+          var t = e[0],
+            n = e[1],
+            r = e[2],
+            a = e[3],
+            i = e[4],
+            l = e[5],
+            s = e[6],
+            u =
+              o("WAWebBotUtils").isMetaAiBot(a) &&
+              o("WAWebBotGating").isDefaultThreadRoutingEnabled(),
+            c = u
+              ? o("WAWebAiThreadCreationUtils").getHistoricalMetaAiThreadId()
+              : null,
+            d = Pe(a, i),
+            m = xe(a, l, s),
+            p = void 0,
+            _ = t.length - 1;
+          _ >= 0;
+          _--
+        ) {
+          var f = t.at(_);
+          if (
+            !(
+              f == null ||
+              o("WAWebSystemMessagePluginIsHidden").isSystemMessageHidden(
+                f.type,
+                f.subtype,
+              )
+            ) &&
+            (p != null || (p = $e(f, m)), Ne(f, d))
+          ) {
+            if (c != null && !o("WAWebThreadMsgUtils").isMsgInThread(f, c))
+              continue;
+            return f;
+          }
+        }
+        return p;
+      },
+      [P, M, j, s.getId, re, V, s.getEndOfHistoryTransferType],
+    );
+    function xe(e, t, n) {
+      return (
+        t === !0 ||
+        (e.isGroup() &&
+          n ===
+            o("WAWebChatConstants")
+              .ConversationEndOfHistoryTransferModelPropType
+              .NOT_INCLUDED_IN_HIST_SYNC)
+      );
+    }
+    function $e(e, t) {
+      return t &&
+        !o("WAWebViewModeUtils").isViewModeVisibleInSurface(
+          o("WAWebViewMode.flow").ViewModeSurface.CHAT_LIST,
+          e.viewMode,
+        )
+        ? void 0
+        : e;
+    }
+    function Pe(e, t) {
       return (
         (t == null ? void 0 : t.enabled) === !0 &&
         o("WAWebLimitSharingGatingUtils").isAcp2EnabledForWid(e)
       );
     }
-    function Te(e, t) {
+    function Ne(e, t) {
       return (
         o("WAWebChatModelDerivedMethods").isPreviewMessage(e) ||
         (t && o("WAWebChatModelDerivedMethods").isAcp2RestrictionNotice(e))
       );
     }
-    var De = d(
+    var Me = d(
         function (e) {
           for (var t = e[0], n = e[1], r = t.length - 1; r >= 0; r--) {
             var a = t.at(r);
@@ -428,7 +476,7 @@ __d(
         },
         [P, M],
       ),
-      xe = d(
+      we = d(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -464,7 +512,7 @@ __d(
         },
         [P, M, w, s.getEndOfHistoryTransferType],
       ),
-      $e = d(
+      Ae = d(
         function (e) {
           var t = e[0];
           return o(
@@ -473,7 +521,7 @@ __d(
         },
         [P, M],
       ),
-      Pe = d(
+      Fe = d(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -492,7 +540,7 @@ __d(
           s.getChangeNumberNewJid,
         ],
       ),
-      Ne = d(
+      Oe = d(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -527,45 +575,46 @@ __d(
       (l.getIsParentGroup = O),
       (l.getCapiCallingPermissionType = U),
       (l.getHasMessagesForSpamPanel = H),
-      (l.getAttachMediaContents = j),
-      (l.getIsCameraCaptureDrawerOpen = K),
-      (l.getFormattedTitle = Q),
-      (l.getAssignedAgent = X),
-      (l.getIsAssignedToMe = Y),
-      (l.getMute = J),
-      (l.getPresence = Z),
-      (l.getNewsletterMetadata = ee),
-      (l.getLimitSharing = te),
-      (l.getAcp2Setting = ne),
-      (l.getWallpaperValue = re),
-      (l.getChatThemeValue = oe),
-      (l.getIsAnnounceGrpRestrict = ae),
-      (l.getPromises = ie),
-      (l.getIsFavorite = le),
-      (l.getTrusted = se),
-      (l.getNotSpam = ue),
-      (l.getActive = ce),
-      (l.getCanSend = de),
-      (l.getPendingAction = me),
-      (l.getPttRecordingSession = pe),
-      (l.getUnopenedByAssignedAgent = _e),
-      (l.getMmSignalSharingExpirationWindow = fe),
-      (l.getKind = ge),
-      (l.getIsCAG = he),
-      (l.getIsCommunity = ye),
-      (l.getIsCapiHostedGroup = Ce),
-      (l.getIsE2ee = be),
-      (l.getOptimisticUnreadCount = ve),
-      (l.getShouldShowUnreadDivider = Se),
-      (l.getHasDraftMessage = Re),
-      (l.getShouldBroadcastAppearInList = Le),
-      (l.getShouldAppearInList = Ee),
-      (l.getPreviewMessage = ke),
-      (l.getLastScheduledCreatedMsg = De),
-      (l.getShareableHistoryInfo = xe),
-      (l.getLatestJoinTimeByParticipant = $e),
-      (l.getShowChangeNumberNotification = Pe),
-      (l.getDerivedLastAddOnPreview = Ne));
+      (l.getAttachMediaContents = K),
+      (l.getIsCameraCaptureDrawerOpen = Q),
+      (l.getFormattedTitle = X),
+      (l.getAssignedAgent = Y),
+      (l.getIsAssignedToMe = J),
+      (l.getMute = Z),
+      (l.getPresence = ee),
+      (l.getNewsletterMetadata = te),
+      (l.getLimitSharing = ne),
+      (l.getAcp2Setting = re),
+      (l.getWallpaperValue = oe),
+      (l.getChatThemeValue = ae),
+      (l.getIsAnnounceGrpRestrict = ie),
+      (l.getPromises = le),
+      (l.getIsFavorite = se),
+      (l.getTrusted = ue),
+      (l.getNotSpam = ce),
+      (l.getActive = de),
+      (l.getCanSend = me),
+      (l.getPendingAction = pe),
+      (l.getPttRecordingSession = _e),
+      (l.getUnopenedByAssignedAgent = fe),
+      (l.getMmSignalSharingExpirationWindow = ge),
+      (l.getKind = he),
+      (l.getIsCAG = ye),
+      (l.getIsCommunity = Ce),
+      (l.getIsCapiHostedGroup = be),
+      (l.getIsE2ee = ve),
+      (l.getOptimisticUnreadCount = Se),
+      (l.getShouldShowUnreadDivider = Re),
+      (l.getHasDraftMessage = Le),
+      (l.getShouldBroadcastAppearInList = Ee),
+      (l.getShouldAppearInList = ke),
+      (l.isOmittedGroupPreviewActivity = Te),
+      (l.getPreviewMessage = De),
+      (l.getLastScheduledCreatedMsg = Me),
+      (l.getShareableHistoryInfo = we),
+      (l.getLatestJoinTimeByParticipant = Ae),
+      (l.getShowChangeNumberNotification = Fe),
+      (l.getDerivedLastAddOnPreview = Oe));
   },
   98,
 );

@@ -35,18 +35,18 @@ __d(
     function y() {
       return s._(/*BTDS*/ "");
     }
-    function C(e) {
-      return s._(/*BTDS*/ "", [
-        s._param("position", o("intlNumUtils").formatNumber(e)),
-      ]);
+    function C() {
+      return s._(/*BTDS*/ "");
     }
     function b(e) {
       return s._(/*BTDS*/ "", [
         s._param("position", o("intlNumUtils").formatNumber(e)),
       ]);
     }
-    function v() {
-      return s._(/*BTDS*/ "");
+    function v(e) {
+      return s._(/*BTDS*/ "", [
+        s._param("position", o("intlNumUtils").formatNumber(e)),
+      ]);
     }
     function S() {
       return s._(/*BTDS*/ "");
@@ -54,33 +54,37 @@ __d(
     function R() {
       return s._(/*BTDS*/ "");
     }
-    function L(e, t) {
+    function L() {
+      return s._(/*BTDS*/ "");
+    }
+    function E(e, t) {
       return s._(/*BTDS*/ "", [
         s._param("position", o("intlNumUtils").formatNumber(e)),
         s._param("total number of images", o("intlNumUtils").formatNumber(t)),
       ]);
     }
-    function E() {
+    function k() {
       return s._(/*BTDS*/ "");
     }
     ((l.getConnectedAccountsMediaTitle = e),
       (l.getWhatsAppMediaTitle = u),
       (l.getSeeAllMediaLabel = c),
-      (l.getMediaPickerTitle = d),
-      (l.getMediaPickerMediaTabLabel = m),
-      (l.getMediaPickerPostsTabLabel = p),
-      (l.getMediaPickerEmptyLabel = _),
-      (l.getLoadingMediaLabel = f),
-      (l.getMediaLoadErrorLabel = g),
-      (l.getNoPostPhotosLabel = h),
-      (l.getMoreMediaLoadErrorLabel = y),
-      (l.getMediaTileLabel = C),
-      (l.getMediaPostTileLabel = b),
-      (l.getChoosePostPhotoTitle = v),
-      (l.getPreviousPostPhotoLabel = S),
-      (l.getNextPostPhotoLabel = R),
-      (l.getPostPhotoPositionLabel = L),
-      (l.getUsePostPhotoLabel = E));
+      (l.getCreateFromYourMediaLabel = d),
+      (l.getMediaPickerTitle = m),
+      (l.getMediaPickerMediaTabLabel = p),
+      (l.getMediaPickerPostsTabLabel = _),
+      (l.getMediaPickerEmptyLabel = f),
+      (l.getLoadingMediaLabel = g),
+      (l.getMediaLoadErrorLabel = h),
+      (l.getNoPostPhotosLabel = y),
+      (l.getMoreMediaLoadErrorLabel = C),
+      (l.getMediaTileLabel = b),
+      (l.getMediaPostTileLabel = v),
+      (l.getChoosePostPhotoTitle = S),
+      (l.getPreviousPostPhotoLabel = R),
+      (l.getNextPostPhotoLabel = L),
+      (l.getPostPhotoPositionLabel = E),
+      (l.getUsePostPhotoLabel = k));
   },
   226,
 );

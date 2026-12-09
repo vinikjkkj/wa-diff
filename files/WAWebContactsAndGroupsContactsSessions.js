@@ -2,7 +2,8 @@ __d(
   "WAWebContactsAndGroupsContactsSessions",
   ["WAWebContactsAndGroupsSession", "WAWebContactsAndGroupsSortPrefs"],
   function (t, n, r, o, a, i, l) {
-    var e = o(
+    var e = "recent",
+      s = o(
         "WAWebContactsAndGroupsSortPrefs",
       ).createContactsAndGroupsSortSession(
         "contacts",
@@ -16,12 +17,14 @@ __d(
           "phone",
           "phoneDescending",
         ],
-        "recent",
+        e,
       ),
-      s = o(
+      u = o(
         "WAWebContactsAndGroupsSession",
       ).createContactsAndGroupsSessionValue("all");
-    ((l.contactsSortSession = e), (l.contactsFilterSession = s));
+    ((l.CONTACTS_DEFAULT_SORT = e),
+      (l.contactsSortSession = s),
+      (l.contactsFilterSession = u));
   },
   98,
 );

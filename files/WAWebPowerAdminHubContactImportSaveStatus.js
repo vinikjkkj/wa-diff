@@ -34,16 +34,29 @@ __d(
     function f(e, t, n, r, o) {
       return e && t === 0 && n === 0 && r.length === 0 ? o : r;
     }
-    function g(e, t, n) {
+    function g(e, t, n, r) {
       return e.kind !== "idle"
         ? s._(/*BTDS*/ "")
         : t
-          ? n
+          ? n && r === 0
             ? s._(/*BTDS*/ "")
-            : s._(/*BTDS*/ "")
+            : n
+              ? s._(/*BTDS*/ "")
+              : s._(/*BTDS*/ "")
           : s._(/*BTDS*/ "");
     }
     function h(e) {
+      return e.needsName && e.phone === ""
+        ? s._(/*BTDS*/ "")
+        : e.needsName && e.needsPhone
+          ? s._(/*BTDS*/ "")
+          : e.needsName
+            ? s._(/*BTDS*/ "")
+            : e.phone === ""
+              ? s._(/*BTDS*/ "")
+              : s._(/*BTDS*/ "");
+    }
+    function y(e, t) {
       return ((typeof e == "object" && e !== null) || typeof e == "function") &&
         e.kind === "saving"
         ? s._(/*BTDS*/ "")
@@ -51,16 +64,21 @@ __d(
             e.kind === "done"
           ? s._(/*BTDS*/ "")
           : ((typeof e == "object" && e !== null) || typeof e == "function") &&
-              e.kind === "idle"
+              e.kind === "idle" &&
+              t === 0
             ? s._(/*BTDS*/ "")
-            : (function () {
-                throw Error(
-                  "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                    e,
-                );
-              })();
+            : ((typeof e == "object" && e !== null) ||
+                  typeof e == "function") &&
+                e.kind === "idle"
+              ? s._(/*BTDS*/ "", [s._plural(t, "number")])
+              : (function () {
+                  throw Error(
+                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                      e,
+                  );
+                })();
     }
-    function y(e) {
+    function C(e) {
       return (function (t) {
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
@@ -79,7 +97,7 @@ __d(
             r = t.failedCount,
             o = t.savedCount,
             a = t.skippedCount;
-          return C(n, r, o, a, m(e));
+          return b(n, r, o, a, m(e));
         }
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
@@ -92,10 +110,10 @@ __d(
         );
       })(e);
     }
-    y.displayName = y.name + " [from " + i.id + "]";
-    function C(e, t, n, r, o) {
+    C.displayName = C.name + " [from " + i.id + "]";
+    function b(e, t, n, r, o) {
       var a = [],
-        i = b(e, t, n);
+        i = v(e, t, n);
       return (
         i != null && a.push(i),
         r > 0 && a.push(s._(/*BTDS*/ "", [s._plural(r, "number")])),
@@ -105,10 +123,10 @@ __d(
         })
       );
     }
-    C.displayName = C.name + " [from " + i.id + "]";
-    function b(e, t, n) {
+    b.displayName = b.name + " [from " + i.id + "]";
+    function v(e, t, n) {
       return e
-        ? v(t, n)
+        ? S(t, n)
         : t === 0
           ? n > 0
             ? s._(/*BTDS*/ "", [s._plural(n, "number")])
@@ -120,8 +138,8 @@ __d(
                 s._plural(t, "failedCount"),
               ]);
     }
-    b.displayName = b.name + " [from " + i.id + "]";
-    function v(e, t) {
+    v.displayName = v.name + " [from " + i.id + "]";
+    function S(e, t) {
       return t > 0 && e > 0
         ? s._(/*BTDS*/ "", [
             s._plural(t, "savedCount"),
@@ -133,7 +151,7 @@ __d(
             ? s._(/*BTDS*/ "", [s._plural(e, "number")])
             : s._(/*BTDS*/ "");
     }
-    ((v.displayName = v.name + " [from " + i.id + "]"),
+    ((S.displayName = S.name + " [from " + i.id + "]"),
       (l.MAX_SAVE_RETRIES = c),
       (l.IDLE_SAVE_STATE = d),
       (l.canRetrySave = m),
@@ -141,8 +159,9 @@ __d(
       (l.getSaveAttempt = _),
       (l.resolveNextFailedRows = f),
       (l.getPreviewNotice = g),
-      (l.getSaveButtonLabel = h),
-      (l.getSaveStatus = y));
+      (l.getContactPreviewFixStatus = h),
+      (l.getSaveButtonLabel = y),
+      (l.getSaveStatus = C));
   },
   226,
 );

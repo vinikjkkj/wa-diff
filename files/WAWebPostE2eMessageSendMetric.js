@@ -20,48 +20,55 @@ __d(
         a = e.isPq,
         i = e.msg,
         l = e.editType,
-        c = l === void 0 ? o("WAWebWamEnumEditType").EDIT_TYPE.NOT_EDITED : l,
-        d = e.sessionScope,
-        m = e.coexV2SelfHosted,
-        p = e.botProfile,
-        _ = new (o("WAWebE2eMessageSendWamEvent").E2eMessageSendWamEvent)({
+        d = l === void 0 ? o("WAWebWamEnumEditType").EDIT_TYPE.NOT_EDITED : l,
+        m = e.sessionScope,
+        p = e.coexV2SelfHosted,
+        _ = e.botProfile,
+        f = e.e2eFailureReason,
+        g = new (o("WAWebE2eMessageSendWamEvent").E2eMessageSendWamEvent)({
           e2eCiphertextVersion: o("WAWebBackendJobsCommon").CIPHERTEXT_VERSION,
           isLid: t.isLid(),
           retryCount: n,
-          editType: c,
+          editType: d,
           isPq: a,
           botType: o("WAWebWamMsgUtils").getWamBotType({
             chatId: t,
             bizBotType: i == null ? void 0 : i.bizBotType,
-            botProfile: p,
+            botProfile: _,
           }),
-          sessionScope: o("WAWebSessionScopeWamUtils").sessionScopeToWamType(d),
+          sessionScope: o("WAWebSessionScopeWamUtils").sessionScopeToWamType(m),
         }),
-        f = o("WAWebGetMetricE2eDestination").getMetricE2eDestination(t);
-      f != null && (_.e2eDestination = f);
-      var g = u(t, m);
-      g != null && (_.e2eReceiverDeviceType = g);
-      var h = s(t, m);
+        h = o("WAWebGetMetricE2eDestination").getMetricE2eDestination(s(t, i));
+      (h != null && (g.e2eDestination = h),
+        o("WAWebWamMsgUtils").setWamSimpleSignal(g, t));
+      var y = c(t, p);
+      y != null && (g.e2eReceiverDeviceType = y);
+      var C = u(t, p);
       return (
-        h != null && (_.encryptionType = h),
+        C != null && (g.encryptionType = C),
         r != null &&
-          (_.e2eCiphertextType = o(
+          (g.e2eCiphertextType = o(
             "WAWebBackendJobsCommon",
           ).getMetricE2eCiphertextType(r)),
+        f != null && (g.e2eFailureReason = f),
         i &&
-          ((_.messageMediaType = o("WAWebWamMsgUtils").getWamMediaType(i)),
+          ((g.messageMediaType = o("WAWebWamMsgUtils").getWamMediaType(i)),
           t.isBot() &&
             (i.id.remote.isBot()
-              ? (_.agentEngagementType = o(
+              ? (g.agentEngagementType = o(
                   "WAWebWamEnumAgentEngagementEnumType",
                 ).AGENT_ENGAGEMENT_ENUM_TYPE.DIRECT_CHAT)
-              : (_.agentEngagementType = o(
+              : (g.agentEngagementType = o(
                   "WAWebWamEnumAgentEngagementEnumType",
                 ).AGENT_ENGAGEMENT_ENUM_TYPE.INVOKED))),
-        _
+        g
       );
     }
     function s(e, t) {
+      var n = t == null ? void 0 : t.id.remote;
+      return e.isBot() && n != null && n.isGroup() ? n : e;
+    }
+    function u(e, t) {
       if (e.equals(o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID))
         return t === !0
           ? o("WAWebWamEnumEncryptionTypeCode").ENCRYPTION_TYPE_CODE
@@ -70,23 +77,23 @@ __d(
       if (e.isHosted())
         return o("WAWebWamEnumEncryptionTypeCode").ENCRYPTION_TYPE_CODE.COEX;
     }
-    function u(e, t) {
+    function c(e, t) {
       return e.equals(o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID)
         ? t === !0
           ? o("WAWebWamEnumE2eDeviceType").E2E_DEVICE_TYPE.MY_COEX_V2
           : o("WAWebWamEnumE2eDeviceType").E2E_DEVICE_TYPE.OTHER_COEX_V2
         : o("WAWebWamMsgUtils").getWamE2eSenderType(e);
     }
-    function c(t) {
+    function d(t) {
       var n = e(t);
       ((n.e2eSuccessful = !0), n.commit());
     }
-    function d(t) {
+    function m(t) {
       var n = e(t);
       ((n.e2eSuccessful = !1), (n.weight = 1), n.commit());
     }
-    ((l.postSuccessDirectE2eMessageSendMetric = c),
-      (l.postFailureDirectE2eMessageSendMetric = d));
+    ((l.postSuccessDirectE2eMessageSendMetric = d),
+      (l.postFailureDirectE2eMessageSendMetric = m));
   },
   98,
 );

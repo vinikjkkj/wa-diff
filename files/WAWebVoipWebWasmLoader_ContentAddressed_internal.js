@@ -12,8 +12,12 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e = ["type", "__name"],
-      s = "e68afbdc7aefecfec9c46b775e18e295f9631509ebfa86855e503606283170d9",
+      s = "75ca891264733819b754f44720709a3dd960ca97f7915da66d4871b37bea4fcc",
       u = {
+        "75ca891264733819b754f44720709a3dd960ca97f7915da66d4871b37bea4fcc":
+          function () {
+            return r("bx")("30999");
+          },
         e68afbdc7aefecfec9c46b775e18e295f9631509ebfa86855e503606283170d9:
           function () {
             return r("bx")("111790");
@@ -74,12 +78,8 @@ __d(
           function () {
             return r("bx")("111017");
           },
-        "5610b788bdeef8d4e5c8b46554b6ba4956ad284a5415514c93f06ecfeba6fc5b":
-          function () {
-            return r("bx")("111008");
-          },
       },
-      c = u.e68afbdc7aefecfec9c46b775e18e295f9631509ebfa86855e503606283170d9,
+      c = u["75ca891264733819b754f44720709a3dd960ca97f7915da66d4871b37bea4fcc"],
       d = null,
       m = null;
     try {
@@ -88,6 +88,10 @@ __d(
       d = e;
     }
     var p = {
+        "75ca891264733819b754f44720709a3dd960ca97f7915da66d4871b37bea4fcc":
+          function () {
+            return r("bx")("30998");
+          },
         e68afbdc7aefecfec9c46b775e18e295f9631509ebfa86855e503606283170d9:
           function () {
             return r("bx")("31393");
@@ -148,16 +152,12 @@ __d(
           function () {
             return r("bx")("111016");
           },
-        "5610b788bdeef8d4e5c8b46554b6ba4956ad284a5415514c93f06ecfeba6fc5b":
-          function () {
-            return r("bx")("111007");
-          },
       },
-      _ = p.e68afbdc7aefecfec9c46b775e18e295f9631509ebfa86855e503606283170d9,
+      _ = p["75ca891264733819b754f44720709a3dd960ca97f7915da66d4871b37bea4fcc"],
       f = null,
       g;
     try {
-      g = r("bx").getURL(_(), { cacheBreaker: "1796713002016" });
+      g = r("bx").getURL(_(), { cacheBreaker: "1796799976982" });
     } catch (e) {
       f = e;
     }
@@ -252,7 +252,7 @@ __d(
         var c = t;
         if (
           (o("WAWebVoipWasmArtifactRegistry").recordSelectedVoipWasmUri(
-            "/wasm/whatsapp/versioned/e68afbdc7aefecfec9c46b775e18e295f9631509ebfa86855e503606283170d9/wa_voip_shared.wasm",
+            "/wasm/whatsapp/versioned/75ca891264733819b754f44720709a3dd960ca97f7915da66d4871b37bea4fcc/wa_voip_shared.wasm",
           ),
           f != null)
         )
@@ -6839,7 +6839,7 @@ Originally allocated`,
           W("fetchSettings");
         }
         var ka = {
-          1482498: function (t, n) {
+          1485122: function (t, n) {
             var e =
               "voip: [WasmTimestampCalibration] backgrounding detected: skew_old=" +
               t.toFixed(1) +
@@ -6853,10 +6853,10 @@ Originally allocated`,
               message: e,
             });
           },
-          1482785: function () {
+          1485409: function () {
             return Date.now();
           },
-          1482808: function () {
+          1485432: function () {
             return typeof performance != "undefined" &&
               performance.timeOrigin > 0
               ? performance.timeOrigin + performance.now()
@@ -7585,7 +7585,7 @@ Originally allocated`,
         if (f == null && d == null) return { hadError: !1, wasm: !0, glue: !0 };
         if (f != null)
           try {
-            ((g = r("bx").getURL(_(), { cacheBreaker: "1796713002016" })),
+            ((g = r("bx").getURL(_(), { cacheBreaker: "1796799976982" })),
               (f = null));
           } catch (e) {
             return ((f = e), { hadError: !0, wasm: !1, glue: d == null });

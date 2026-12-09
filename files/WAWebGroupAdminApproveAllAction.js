@@ -246,7 +246,8 @@ __d(
     }
     ((l.REQUEST_GONE_STATUS = h),
       (l.GROUP_FULL_STATUS = y),
-      (l.approveAllMembershipApprovalRequests = C));
+      (l.approveAllMembershipApprovalRequests = C),
+      (l.loadGroupsInCommonThenLog = R));
   },
   98,
 );

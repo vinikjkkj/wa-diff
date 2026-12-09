@@ -18,8 +18,11 @@ __d(
       s,
       u = r("requireDeferred")("WAWebLidAwareContactsDB").__setRef(
         "WAWebGetProfilePicJob",
+      ),
+      c = r("requireDeferred")("WAWebSimpleSignalPNToFBIDMigration").__setRef(
+        "WAWebGetProfilePicJob",
       );
-    async function c(t, n) {
+    async function d(t, n) {
       if (t.isStatus() || t.isBroadcast())
         return (
           o("WALogger")
@@ -45,41 +48,44 @@ __d(
         l = n.preview,
         s = l === void 0 ? !0 : l,
         u = n.tcToken,
-        c = await o("WASmaxProfilePictureGetRPC").sendGetRPC({
-          iqTarget: d(t),
+        d = t.isPnBot()
+          ? (await c.load()).maybeReplaceDeprecatedBotPnWithFbid(t)
+          : t,
+        p = await o("WASmaxProfilePictureGetRPC").sendGetRPC({
+          iqTarget: m(d),
           pictureType: s ? "preview" : "image",
           pictureId: i != null ? String(i) : void 0,
           pictureQuery: "url",
           pictureInvite: a,
-          tCTokenMixinArgs: _(u),
-          pictureCommonGid: f(r),
+          tCTokenMixinArgs: f(u),
+          pictureCommonGid: g(r),
         });
-      switch (c.name) {
+      switch (p.name) {
         case "GetResponseSuccessPictureURL": {
-          var m = c.value,
-            p = m.pictureDirectPath,
-            g = m.pictureHash,
-            h = m.pictureId,
-            y = m.pictureType,
-            C = m.pictureUrl;
-          return { tag: h, type: y, eurl: C, directPath: p, filehash: g };
+          var _ = p.value,
+            h = _.pictureDirectPath,
+            y = _.pictureHash,
+            C = _.pictureId,
+            b = _.pictureType,
+            v = _.pictureUrl;
+          return { tag: C, type: b, eurl: v, directPath: h, filehash: y };
         }
         case "GetResponseError": {
-          var b = c.value.errorProfilePictureGetErrors.value;
+          var S = p.value.errorProfilePictureGetErrors.value;
           return Promise.reject(
             new (o("WAWebBackendErrors").ServerStatusCodeError)(
-              Number(b.code),
-              b.text,
+              Number(S.code),
+              S.text,
             ),
           );
         }
         case "GetResponseSuccessAvatarURLs":
         case "GetResponseSuccessNoData":
         case "GetResponseSuccessPictureBlob":
-          return Promise.reject(c.value.type);
+          return Promise.reject(p.value.type);
       }
     }
-    function d(e) {
+    function m(e) {
       var t = r("justknobx")._("8806"),
         n = r("justknobx")._("1526");
       if (!t && !n) return o("WAWebWidToJid").widToChatJid(e);
@@ -87,18 +93,18 @@ __d(
         return o("WAWebWidToJid").widToChatJid(
           t ? o("WAWebUserUtils").getMeLidUserOrThrow() : e,
         );
-      if (n && m(e)) {
+      if (n && p(e)) {
         var a = o("WAWebApiContact").getCurrentLid(e);
         return a != null
           ? o("WAWebWidToJid").widToChatJid(a)
-          : (p(e), o("WAWebWidToJid").widToChatJid(e));
+          : (_(e), o("WAWebWidToJid").widToChatJid(e));
       }
       return o("WAWebWidToJid").widToChatJid(e);
     }
-    function m(e) {
+    function p(e) {
       return e.isRegularUserPn() && !e.isHosted() && !e.isCompanion();
     }
-    async function p(e) {
+    async function _(e) {
       try {
         var t = await u.load(),
           n = await t.anyOfPhysicalPhoneMappingRows([e.toString()]);
@@ -140,7 +146,7 @@ __d(
             }));
       }
     }
-    function _(e) {
+    function f(e) {
       var t;
       return (
         e != null &&
@@ -152,10 +158,10 @@ __d(
         t
       );
     }
-    function f(e) {
+    function g(e) {
       return e != null ? o("WAJids").toGroupJid(e.toString()) : null;
     }
-    l.getProfilePic = c;
+    l.getProfilePic = d;
   },
   98,
 );

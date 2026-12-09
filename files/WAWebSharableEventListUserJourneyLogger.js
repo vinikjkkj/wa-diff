@@ -14,28 +14,26 @@ __d(
     var e = null;
     function s() {
       var t = (function (e) {
-          if (e === "nav_bar")
-            return o("WAWebWamEnumEventV2ListEntryPoint")
-              .EVENT_V2_LIST_ENTRY_POINT.NAV_BAR_EVENTS_TAB;
-          if (e === "onboarding_nux")
-            return o("WAWebWamEnumEventV2ListEntryPoint")
-              .EVENT_V2_LIST_ENTRY_POINT.EVENT_CREATION_NUX;
-          if (e == null) return null;
-          throw Error(
-            "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-              e,
-          );
-        })(
-          o(
-            "WAWebSharableEventListNavBarOpen",
-          ).consumeSharableEventListOpeningSource(),
-        ),
-        n = e;
-      if ((n == null ? void 0 : n.isInComposer) === !0 && t == null) {
-        n.isInComposer = !1;
-        return;
-      }
-      (n != null &&
+        if (e === "canceled_notification")
+          return o("WAWebWamEnumEventV2ListEntryPoint")
+            .EVENT_V2_LIST_ENTRY_POINT.EVENT_CANCELED_PUSH_NOTIFICATION;
+        if (e === "nav_bar")
+          return o("WAWebWamEnumEventV2ListEntryPoint")
+            .EVENT_V2_LIST_ENTRY_POINT.NAV_BAR_EVENTS_TAB;
+        if (e === "onboarding_nux")
+          return o("WAWebWamEnumEventV2ListEntryPoint")
+            .EVENT_V2_LIST_ENTRY_POINT.EVENT_CREATION_NUX;
+        if (e == null) return null;
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            e,
+        );
+      })(
+        o(
+          "WAWebSharableEventListNavBarOpen",
+        ).consumeSharableEventListOpeningSource(),
+      );
+      (e != null &&
         _(
           o("WAWebWamEnumEventV2ListActionType").EVENT_V2_LIST_ACTION_TYPE
             .LIST_PAGE_DISMISSED,
@@ -44,7 +42,6 @@ __d(
           entryPoint: t,
           hasLoggedListPageShown: !1,
           id: r("WAWebPonyfillsCryptoRandomUUID")(),
-          isInComposer: !1,
         }),
         _(
           o("WAWebWamEnumEventV2ListActionType").EVENT_V2_LIST_ACTION_TYPE
@@ -52,8 +49,7 @@ __d(
         ));
     }
     function u() {
-      var t;
-      ((t = e) == null ? void 0 : t.isInComposer) === !1 &&
+      e != null &&
         (_(
           o("WAWebWamEnumEventV2ListActionType").EVENT_V2_LIST_ACTION_TYPE
             .LIST_PAGE_DISMISSED,
@@ -95,13 +91,10 @@ __d(
       );
     }
     function m() {
-      var t = e;
-      t != null &&
-        (_(
-          o("WAWebWamEnumEventV2ListActionType").EVENT_V2_LIST_ACTION_TYPE
-            .NEW_EVENT_TAPPED,
-        ),
-        (t.isInComposer = !0));
+      _(
+        o("WAWebWamEnumEventV2ListActionType").EVENT_V2_LIST_ACTION_TYPE
+          .NEW_EVENT_TAPPED,
+      );
     }
     function p() {
       _(

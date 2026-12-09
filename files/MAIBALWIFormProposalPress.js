@@ -53,7 +53,15 @@ __d(
         return n;
       }
     }
-    function m(e, t, n) {
+    function m(e, t) {
+      try {
+        var n = e.readField == null ? void 0 : e.readField("duration_days");
+        return typeof n == "number" || n === "continuous" ? n : t;
+      } catch (e) {
+        return t;
+      }
+    }
+    function p(e, t, n) {
       try {
         var r = e.readField == null ? void 0 : e.readField(t);
         return typeof r == "string" ? r : n;
@@ -61,81 +69,81 @@ __d(
         return n;
       }
     }
-    function p(e) {
+    function _(e) {
       r("FBLogger")("maiba_lwi_form_sync").mustfix(
         "A proposal apply failed %s",
         r("getErrorSafe")(e).name,
       );
     }
-    var _ = new Map();
-    function f(e) {
-      return _.get(e);
+    var f = new Map();
+    function g(e) {
+      return f.get(e);
     }
-    function g(e, t, n, r, o, a) {
+    function h(e, t, n, r, o, a) {
       a === void 0 && (a = null);
-      var i = h(e, t, n, r, o, a);
-      _.set(r, i);
+      var i = y(e, t, n, r, o, a);
+      f.set(r, i);
       var l = function () {
-        _.get(r) === i && _.delete(r);
+        f.get(r) === i && f.delete(r);
       };
       return (i.then(l, l), i);
     }
-    async function h(t, n, r, a, i, l) {
-      var _ = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway(),
-        f = _.status === "OK" ? _.gateway : null,
-        g = f == null ? void 0 : f.applyCommand;
-      if (f == null || g == null) return e(r, "FORM_NOT_RESOLVED");
-      if (f.form !== t) return e(r, "STALE_FORM");
+    async function y(t, n, r, a, i, l) {
+      var f = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway(),
+        g = f.status === "OK" ? f.gateway : null,
+        h = g == null ? void 0 : g.applyCommand;
+      if (g == null || h == null) return e(r, "FORM_NOT_RESOLVED");
+      if (g.form !== t) return e(r, "STALE_FORM");
       if (n == null) return e(r, "INVALID_COMMAND");
-      var h = f.getReceipt == null ? void 0 : f.getReceipt(n.field, a);
-      if (h != null)
+      var y = g.getReceipt == null ? void 0 : g.getReceipt(n.field, a);
+      if (y != null)
         return {
           isReplay: !0,
-          result: { action: r, isRounded: !1, receipt: h },
+          result: { action: r, isRounded: !1, receipt: y },
         };
-      var y = null,
-        C;
+      var C = null,
+        b;
       try {
-        ((y = f.previewCommand == null ? void 0 : f.previewCommand(n.field, n)),
-          (C = g(n.field, n, a, i, l)));
+        ((C = g.previewCommand == null ? void 0 : g.previewCommand(n.field, n)),
+          (b = h(n.field, n, a, i, l)));
       } catch (t) {
-        return (p(t), e(r, "INVALID_COMMAND"));
+        return (_(t), e(r, "INVALID_COMMAND"));
       }
-      var b;
+      var v;
       try {
-        b = await C;
+        v = await b;
       } catch (e) {
-        if ((p(e), n.field === "goal")) {
-          var v,
-            S =
-              ((v = y) == null ? void 0 : v.status) === "ok" &&
-              y.field === "goal"
-                ? y.display
+        if ((_(e), n.field === "goal")) {
+          var S,
+            R =
+              ((S = C) == null ? void 0 : S.status) === "ok" &&
+              C.field === "goal"
+                ? C.display
                 : { from: n.fromGoal, requested: n.toGoal, to: n.fromGoal };
-          b = {
-            display: S,
+          v = {
+            display: R,
             field: "goal",
             from: n.fromGoal,
             reason: "COMMIT_FAILED",
             requested: n.toGoal,
             status: "committed_unsettled",
-            to: m(f, n.field, n.fromGoal),
+            to: p(g, n.field, n.fromGoal),
           };
         } else if (n.field === "cta") {
-          var R,
-            L =
-              ((R = y) == null ? void 0 : R.status) === "ok" &&
-              y.field === "cta"
-                ? y.display
+          var L,
+            E =
+              ((L = C) == null ? void 0 : L.status) === "ok" &&
+              C.field === "cta"
+                ? C.display
                 : { from: n.fromCTA, requested: n.toCTA, to: n.fromCTA };
-          b = {
-            display: L,
+          v = {
+            display: E,
             field: "cta",
             from: n.fromCTA,
             reason: "COMMIT_FAILED",
             requested: n.toCTA,
             status: "committed_unsettled",
-            to: m(f, n.field, n.fromCTA),
+            to: p(g, n.field, n.fromCTA),
           };
         } else if (
           n.field === "audience_age" ||
@@ -144,65 +152,65 @@ __d(
           n.field === "audience_interests" ||
           n.field === "audience_location"
         ) {
-          var E,
-            k =
-              ((E = y) == null ? void 0 : E.status) === "ok" &&
-              y.field === n.field
-                ? y.display
+          var k,
+            I =
+              ((k = C) == null ? void 0 : k.status) === "ok" &&
+              C.field === n.field
+                ? C.display
                 : { from: n.from, requested: n.to, to: n.from };
-          b = {
-            display: k,
+          v = {
+            display: I,
             field: n.field,
             from: n.from,
             reason: "COMMIT_FAILED",
             requested: n.to,
             status: "committed_unsettled",
-            to: m(f, n.field, n.from),
+            to: p(g, n.field, n.from),
           };
-        } else if (n.field === "daily_budget" || n.field === "duration_days") {
-          var I =
-              n.field === "duration_days"
-                ? [n.fromDays, n.toDays]
-                : [n.fromMinor, n.toMinor],
-            T = I[0],
-            D = I[1],
-            x = {
-              from: T,
-              reason: "COMMIT_FAILED",
-              requested: D,
-              status: "committed_unsettled",
-              to: d(f, n.field, T),
-            };
-          b =
-            n.field === "duration_days"
-              ? babelHelpers.extends({}, x, { field: "duration_days" })
-              : babelHelpers.extends({}, x, { field: "daily_budget" });
         } else
-          n.field === "start_date"
-            ? (b = {
-                field: "start_date",
-                from: n.fromDate,
+          n.field === "daily_budget"
+            ? (v = {
+                field: "daily_budget",
+                from: n.fromMinor,
                 reason: "COMMIT_FAILED",
-                requested: n.toDate,
+                requested: n.toMinor,
                 status: "committed_unsettled",
-                to: m(f, n.field, n.fromDate),
+                to: d(g, n.field, n.fromMinor),
               })
-            : s(0, 184319, n.field);
+            : n.field === "duration_days"
+              ? (v = {
+                  field: "duration_days",
+                  from: n.fromDays,
+                  reason: "COMMIT_FAILED",
+                  requested: n.toDays,
+                  status: "committed_unsettled",
+                  to: m(g, n.fromDays),
+                })
+              : n.field === "start_date"
+                ? (v = {
+                    field: "start_date",
+                    from: n.fromDate,
+                    reason: "COMMIT_FAILED",
+                    requested: n.toDate,
+                    status: "committed_unsettled",
+                    to: p(g, n.field, n.fromDate),
+                  })
+                : s(0, 184319, n.field);
       }
-      var $ = c(y, b),
-        P = u(y, b),
-        N = n.mode === "direct",
-        M = { action: r, isClamped: $, isDirect: N, isRounded: P, receipt: b };
+      var T = c(C, v),
+        D = u(C, v),
+        x = n.mode === "direct",
+        $ = { action: r, isClamped: T, isDirect: x, isRounded: D, receipt: v };
       return (
-        b.status !== "refused" &&
-          o("MAIBALWIFormProposalForm").rememberLWIFormProposalResult(a, M),
-        { isReplay: !1, result: M }
+        v.status !== "refused" &&
+          o("MAIBALWIFormProposalForm").rememberLWIFormProposalResult(a, $),
+        { isReplay: !1, result: $ }
       );
     }
     ((l.isLWIRoundingOnly = u),
       (l.isLWIClampOnly = c),
-      (l.getLWIFormProposalPressInFlight = f),
-      (l.applyLWIFormProposal = g));
+      (l.getLWIFormProposalPressInFlight = g),
+      (l.applyLWIFormProposal = h));
   },
   98,
 );

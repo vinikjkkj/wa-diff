@@ -11,6 +11,7 @@ __d(
     "AdsLoadState_LEGACY",
     "AdsObjectTypes",
     "AdsPECampaignRawCombinedTableStore",
+    "AdsStrongIDRejectionLogger",
     "LoadObject",
     "adsCreateStoreThunkSelector",
     "err",
@@ -22,13 +23,20 @@ __d(
     function c(e) {
       var t = e.fbid,
         n = e.type;
-      return (
-        typeof t == "string" &&
-        t !== "" &&
-        n === r("AdsObjectTypes").CAMPAIGN_GROUP
-      );
+      return typeof t != "string"
+        ? o("AdsStrongIDRejectionLogger").StrongIDRejectionReason
+            .InvalidFBIDType
+        : t === ""
+          ? o("AdsStrongIDRejectionLogger").StrongIDRejectionReason.EmptyFBID
+          : n === r("AdsObjectTypes").CAMPAIGN_GROUP
+            ? null
+            : o("AdsStrongIDRejectionLogger").StrongIDRejectionReason
+                .WrongLevel;
     }
-    var d = (function (t) {
+    function d(e) {
+      return c(e) === null;
+    }
+    var m = (function (t) {
       function n() {
         for (var e, n = arguments.length, o = new Array(n), a = 0; a < n; a++)
           o[a] = arguments[a];
@@ -81,14 +89,28 @@ __d(
           return t.prototype.__getForAll.call(this, n, "campaignGroup", r);
         }),
         (a.getForCheckedCampaignGroups = function (t, n) {
-          var e = n.filter(c).map(function (e) {
-            var t = e.fbid;
-            return t;
-          });
-          return e.length === 0 ? new Map() : this.getForCampaignGroups(t, e);
+          var e = null,
+            r = n
+              .filter(function (t) {
+                var n = c(t);
+                return (e != null || (e = n), n === null);
+              })
+              .map(function (e) {
+                var t = e.fbid;
+                return t;
+              });
+          return (
+            e !== null &&
+              o("AdsStrongIDRejectionLogger").logStrongIDRejection(
+                o("AdsStrongIDRejectionLogger").StrongIDReadAPI
+                  .CampaignGroupChildren,
+                e,
+              ),
+            r.length === 0 ? new Map() : this.getForCampaignGroups(t, r)
+          );
         }),
         (a.getForAdmittedCampaignGroupSelection = function (t, n) {
-          return n.every(c)
+          return n.every(d)
             ? this.getForCampaignGroups(
                 t,
                 n.map(function (e) {
@@ -198,9 +220,9 @@ __d(
         n
       );
     })(r("AdsBaseCombinedListStore"));
-    d.__moduleID = i.id;
-    var m = new d();
-    l.default = m;
+    m.__moduleID = i.id;
+    var p = new m();
+    l.default = p;
   },
   98,
 );

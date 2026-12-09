@@ -107,6 +107,7 @@ __d(
         "verifySignature_v2",
         "writeMinosPublicKey",
       ],
+      nativeTypeOperations: [],
       storedProcedures: [
         "RemoveVirtualDevice",
         "addDevice",

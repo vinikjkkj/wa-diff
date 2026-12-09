@@ -2,6 +2,7 @@ __d(
   "WAWebContactsAndGroupsGroupsTableRows",
   [
     "WAWebChatGetters",
+    "WAWebChatSortTime",
     "WAWebContactsAndGroupsMyGroupJoins",
     "WAWebContactsAndGroupsMyGroups",
     "WAWebContactsAndGroupsSenderName",
@@ -11,48 +12,65 @@ __d(
     "WAWebUserUtils",
   ],
   function (t, n, r, o, a, i, l) {
-    function e(e, t) {
+    var e = Math.pow(2, 30);
+    function s(e, t) {
       var n = t.filter,
         r = t.query,
         a = t.recentRanks,
         i = t.sort,
         l = o("WAWebContactsAndGroupsMyGroups").createGroupSearch(r),
         s = e.filter(function (e) {
-          return p(e, n) && l(e);
+          return y(e, n) && l(e);
         });
       return i === "recent"
-        ? c(o("WAWebGroupAdminGroupSort").sortAdminGroups(s, "recent"), a)
-        : i === "name"
-          ? o("WAWebGroupAdminGroupSort").sortAdminGroups(s, "name")
-          : i === "nameDescending"
-            ? o("WAWebGroupAdminGroupSort").sortAdminGroups(s, "name").reverse()
-            : i === "members"
-              ? v(s, !1)
-              : i === "membersAscending"
-                ? v(s, !0)
-                : i === "newest"
-                  ? s.sort(d)
-                  : i === "role"
-                    ? C(s, !1)
-                    : i === "roleAscending"
-                      ? C(s, !0)
-                      : i === "addedBy"
-                        ? b(s, !1)
-                        : i === "addedByDescending"
-                          ? b(s, !0)
-                          : (function () {
-                              throw Error(
-                                "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                                  i,
-                              );
-                            })();
+        ? d(o("WAWebGroupAdminGroupSort").sortAdminGroups(s, "recent"), a)
+        : i === "recentAscending"
+          ? m(
+              d(o("WAWebGroupAdminGroupSort").sortAdminGroups(s, "recent"), a),
+              a,
+            )
+          : i === "name"
+            ? o("WAWebGroupAdminGroupSort").sortAdminGroups(s, "name")
+            : i === "nameDescending"
+              ? o("WAWebGroupAdminGroupSort")
+                  .sortAdminGroups(s, "name")
+                  .reverse()
+              : i === "members"
+                ? I(s, !1)
+                : i === "membersAscending"
+                  ? I(s, !0)
+                  : i === "newest"
+                    ? g(s, !1)
+                    : i === "newestAscending"
+                      ? g(s, !0)
+                      : i === "role"
+                        ? L(s, !1)
+                        : i === "roleAscending"
+                          ? L(s, !0)
+                          : i === "addedBy"
+                            ? E(s, !1)
+                            : i === "addedByDescending"
+                              ? E(s, !0)
+                              : (function () {
+                                  throw Error(
+                                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                                      i,
+                                  );
+                                })();
     }
-    function s(e) {
-      return o("WAWebContactsAndGroupsMyGroups").getGroupRanks(
-        o("WAWebGroupAdminGroupSort").sortAdminGroups(e, "recent"),
+    function u(t) {
+      return new Map(
+        o("WAWebGroupAdminGroupSort")
+          .sortAdminGroups(t, "recent")
+          .map(function (t, n) {
+            return [
+              t.id.toString(),
+              o("WAWebChatSortTime").getChatSortTime(t) > 0 ? n : e + n,
+            ];
+          }),
       );
     }
-    function u(e, t) {
+    function c(e, t) {
       var n = t.filter(function (t) {
         return !e.has(t.id.toString());
       });
@@ -72,7 +90,7 @@ __d(
         a
       );
     }
-    function c(e, t) {
+    function d(e, t) {
       return t == null
         ? [].concat(e)
         : e
@@ -91,10 +109,58 @@ __d(
               return t;
             });
     }
-    function d(e, t) {
-      return m(t) - m(e);
+    function m(t, n) {
+      var r = function (r) {
+          var t;
+          return n == null
+            ? o("WAWebChatSortTime").getChatSortTime(r) <= 0
+            : ((t = n.get(r.id.toString())) != null ? t : -1) >= e;
+        },
+        a = t.filter(function (e) {
+          return !r(e);
+        }),
+        i = t.filter(r);
+      return [].concat(
+        p(a.reverse()),
+        o("WAWebGroupAdminGroupSort").sortAdminGroups(i, "name"),
+      );
     }
-    function m(e) {
+    function p(e) {
+      var t = [],
+        n = [];
+      return (
+        e.forEach(function (e) {
+          (n.length > 0 &&
+            o("WAWebChatSortTime").getChatSortTime(n[0]) !==
+              o("WAWebChatSortTime").getChatSortTime(e) &&
+            (t.push.apply(
+              t,
+              o("WAWebGroupAdminGroupSort").sortAdminGroups(n, "name"),
+            ),
+            (n = [])),
+            n.push(e));
+        }),
+        [].concat(t, o("WAWebGroupAdminGroupSort").sortAdminGroups(n, "name"))
+      );
+    }
+    function _(e) {
+      return e === "recent" || e === "recentAscending";
+    }
+    function f(e) {
+      return e === "newest" || e === "newestAscending";
+    }
+    function g(e, t) {
+      return e.sort(function (e, n) {
+        var r = h(e),
+          o = h(n);
+        return (r === 0) != (o === 0)
+          ? r === 0
+            ? 1
+            : -1
+          : (t ? r - o : o - r) || e.title().localeCompare(n.title());
+      });
+    }
+    function h(e) {
       var t, n, r, a;
       return (t =
         (n =
@@ -110,10 +176,10 @@ __d(
         ? t
         : 0;
     }
-    function p(e, t) {
+    function y(e, t) {
       return (function (t) {
         if (t === "all") return !0;
-        if (t === "admin") return f(e);
+        if (t === "admin") return b(e);
         if (t === "favorites")
           return o("WAWebFrontendChatGetters").getIsFavorite(e);
         if (t === "archived") return o("WAWebChatGetters").getArchive(e);
@@ -135,10 +201,10 @@ __d(
         );
       })(t);
     }
-    function _(e, t) {
+    function C(e, t) {
       var n = function (n) {
         return e.filter(function (e) {
-          return p(e, n);
+          return y(e, n);
         }).length;
       };
       return {
@@ -153,32 +219,28 @@ __d(
         ),
       };
     }
-    function f(e) {
-      return g(e.groupMetadata);
+    function b(e) {
+      return v(e.groupMetadata);
     }
-    function g(e) {
+    function v(e) {
       return (e == null ? void 0 : e.participants.iAmAdmin()) === !0;
     }
-    function h(e) {
-      return (e == null ? void 0 : e.participants.iAmSuperAdmin()) === !0
-        ? 0
-        : g(e)
-          ? 1
-          : 2;
+    function S(e) {
+      return v(e) ? 0 : 1;
     }
-    function y(e) {
+    function R(e) {
       return e === "addedBy" || e === "addedByDescending";
     }
-    function C(e, t) {
+    function L(e, t) {
       return o("WAWebGroupAdminGroupSort")
         .sortAdminGroups(e, "name")
         .sort(function (e, n) {
-          var r = h(e.groupMetadata) - h(n.groupMetadata);
+          var r = S(e.groupMetadata) - S(n.groupMetadata);
           return t ? -r : r;
         });
     }
-    function b(e, t) {
-      var n = [],
+    function E(e, t) {
+      var n = { contact: [], name: [], number: [] },
         r = [],
         a = [];
       return (
@@ -190,39 +252,38 @@ __d(
                 o("WAWebContactsAndGroupsMyGroupJoins").getCachedMyGroupJoin(e),
                 o("WAWebUserUtils").isMeAccount,
               ),
-              i = t.addedBy,
-              l =
-                i != null && i !== "invite"
-                  ? o(
-                      "WAWebContactsAndGroupsSenderName",
-                    ).getContactsAndGroupsSenderName(e, i)
-                  : "";
-            l !== ""
-              ? n.push({ chat: e, name: l })
-              : i === "invite"
-                ? r.push(e)
-                : a.push(e);
+              i = t.addedBy;
+            if (i === "invite") {
+              r.push(e);
+              return;
+            }
+            var l =
+              i == null
+                ? null
+                : o(
+                    "WAWebContactsAndGroupsSenderName",
+                  ).getContactsAndGroupsSenderSortKey(e, i);
+            l == null ? a.push(e) : n[l.kind].push({ chat: e, text: l.text });
           }),
-        [].concat(
-          o("WAWebContactsAndGroupsShownText")
-            .sortByShownText(
-              n,
-              function (e) {
-                var t = e.name;
-                return t;
-              },
-              t,
-            )
-            .map(function (e) {
-              var t = e.chat;
-              return t;
-            }),
-          r,
-          a,
-        )
+        [].concat(k(n.contact, t), k(n.name, t), k(n.number, t), r, a)
       );
     }
-    function v(e, t) {
+    function k(e, t) {
+      return o("WAWebContactsAndGroupsShownText")
+        .sortByShownText(
+          e,
+          function (e) {
+            var t = e.text;
+            return t;
+          },
+          t,
+        )
+        .map(function (e) {
+          var t = e.chat;
+          return t;
+        });
+    }
+    function I(e, t) {
       return o("WAWebGroupAdminGroupSort")
         .sortAdminGroups(e, "name")
         .sort(function (e, n) {
@@ -242,14 +303,16 @@ __d(
           return t ? -i : i;
         });
     }
-    ((l.getGroupsTableRows = e),
-      (l.getRecentRanks = s),
-      (l.addRecentRanks = u),
-      (l.countGroupsByFilter = _),
-      (l.isGroupAdmin = f),
-      (l.isGroupAdminFor = g),
-      (l.getMyRoleRank = h),
-      (l.isAddedBySort = y));
+    ((l.getGroupsTableRows = s),
+      (l.getRecentRanks = u),
+      (l.addRecentRanks = c),
+      (l.isRecentSort = _),
+      (l.isJoinedSort = f),
+      (l.countGroupsByFilter = C),
+      (l.isGroupAdmin = b),
+      (l.isGroupAdminFor = v),
+      (l.getMyRoleRank = S),
+      (l.isAddedBySort = R));
   },
   98,
 );

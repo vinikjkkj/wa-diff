@@ -282,16 +282,11 @@ __d(
     }
     function P(e, t) {
       var n,
-        r = o("WAWebMsgGetters").getId(t).remote.toString();
-      e.set(
-        r,
-        []
-          .concat((n = e.get(r)) != null ? n : [], [t])
-          .sort(function (e, t) {
-            return o("WAWebMsgGetters").getT(t) - o("WAWebMsgGetters").getT(e);
-          })
-          .slice(0, d),
-      );
+        r = o("WAWebMsgGetters").getId(t).remote.toString(),
+        a = [t].concat((n = e.get(r)) != null ? n : []).sort(function (e, t) {
+          return o("WAWebMsgGetters").getT(e) - o("WAWebMsgGetters").getT(t);
+        });
+      e.set(r, a.length > 2 * d ? [].concat(a.slice(0, d), a.slice(-d)) : a);
     }
     async function N(e, t, n, r, a) {
       if ((a === void 0 && (a = null), !!n())) {

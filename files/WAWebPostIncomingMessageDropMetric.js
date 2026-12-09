@@ -174,8 +174,9 @@ __d(
         );
         L != null && (R.e2eDestination = L);
       }
-      var E = (c = S) == null ? void 0 : c.author,
-        k = o("WAWebCoexV2WamClassification").getCoexV2DropWamClassification(
+      var E = (c = S) == null ? void 0 : c.author;
+      o("WAWebWamMsgUtils").setWamSimpleSignal(R, E);
+      var k = o("WAWebCoexV2WamClassification").getCoexV2DropWamClassification(
           E,
           (d = S) == null ? void 0 : d.metaFrom,
         ),
@@ -335,7 +336,8 @@ __d(
         }),
         d = s(l),
         m = o("WAWebGetMetricE2eDestination").getMetricE2eDestination(d);
-      m != null && (c.e2eDestination = m);
+      (m != null && (c.e2eDestination = m),
+        o("WAWebWamMsgUtils").setWamSimpleSignal(c, l.author));
       var p = l.metaFrom,
         _ = o("WAWebCoexV2WamClassification").getCoexV2DropWamClassification(
           l.author,

@@ -15,19 +15,20 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e,
       s,
-      u = 1e4,
-      c = null,
-      d = [];
-    function m() {
+      u,
+      c = 1e4,
+      d = null,
+      m = [];
+    function p() {
       return (
-        (c == null || d.some(f)) &&
-          ((d = []),
-          (c = _().then(
+        (d == null || m.some(h)) &&
+          ((m = []),
+          (d = g().then(
             function (e) {
-              d = e;
+              m = e;
             },
             function (t) {
-              c = null;
+              d = null;
               var n = r("getErrorSafe")(t);
               throw (
                 o("WALogger")
@@ -42,35 +43,62 @@ __d(
               );
             },
           ))),
-        c
+        d
       );
     }
-    function p(e) {
-      (o("WAWebBackendRuntime").isWebDiBackendEnabled()
-        ? o("WAWebBackendRuntime").runtime(
-            o("WAWebGroupMembershipRequestsService")
-              .GroupMembershipRequestsService,
-          ).queryAndUpdateGroupMembershipApprovalRequests
-        : o("WAWebGroupGetMembershipApprovalRequestsJob")
-            .queryAndUpdateGroupMembershipApprovalRequests)(e).catch(
-        function (e) {
+    function _(e) {
+      return (
+        o("WAWebBackendRuntime").isWebDiBackendEnabled()
+          ? o("WAWebBackendRuntime").runtime(
+              o("WAWebGroupMembershipRequestsService")
+                .GroupMembershipRequestsService,
+            ).queryAndUpdateGroupMembershipApprovalRequests
+          : o("WAWebGroupGetMembershipApprovalRequestsJob")
+              .queryAndUpdateGroupMembershipApprovalRequests
+      )(e).catch(function (e) {
+        o("WALogger")
+          .WARN(
+            s ||
+              (s = babelHelpers.taggedTemplateLiteralLoose([
+                "refreshGroupPendingRequests: failed to query join requests",
+              ])),
+          )
+          .catching(r("getErrorSafe")(e));
+      });
+    }
+    function f(e) {
+      return (
+        o("WAWebBackendRuntime").isWebDiBackendEnabled()
+          ? o("WAWebBackendRuntime").runtime(
+              o("WAWebGroupMembershipRequestsService")
+                .GroupMembershipRequestsService,
+            ).fetchGroupMembershipApprovalRequestsSnapshot
+          : o("WAWebGroupGetMembershipApprovalRequestsJob")
+              .fetchGroupMembershipApprovalRequestsSnapshot
+      )(e).catch(function (t) {
+        return (
           o("WALogger")
             .WARN(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
-                  "refreshGroupPendingRequests: failed to query join requests",
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
+                  "refreshGroupPendingRequestsWithResult: failed to query join requests",
                 ])),
             )
-            .catching(r("getErrorSafe")(e));
-        },
-      );
+            .catching(r("getErrorSafe")(t)),
+          {
+            error: { kind: "unknown", status: null },
+            groupId: e,
+            status: "error",
+          }
+        );
+      });
     }
-    function _() {
+    function g() {
       return new Promise(function (e, t) {
         var n = window.setTimeout(function () {
           return t(r("err")("reading stored join requests timed out"));
-        }, u);
-        g().then(
+        }, c);
+        y().then(
           function (t) {
             (window.clearTimeout(n), e(t));
           },
@@ -80,7 +108,7 @@ __d(
         );
       });
     }
-    function f(e) {
+    function h(e) {
       var t;
       return (
         ((t = o("WAWebChatCollection").ChatCollection.get(
@@ -90,7 +118,7 @@ __d(
           : t.groupMetadata) != null
       );
     }
-    async function g() {
+    async function y() {
       var e = await o(
           "WAWebApiMembershipApprovalRequestStore",
         ).getAllMembershipApprovalRequests(),
@@ -125,8 +153,9 @@ __d(
         n
       );
     }
-    ((l.loadAdminGroupPendingRequests = m),
-      (l.refreshGroupPendingRequests = p));
+    ((l.loadAdminGroupPendingRequests = p),
+      (l.refreshGroupPendingRequests = _),
+      (l.refreshGroupPendingRequestsWithResult = f));
   },
   98,
 );

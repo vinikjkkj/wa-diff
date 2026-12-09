@@ -5,15 +5,18 @@ __d(
     "WAPromiseMap",
     "WAWeb-dexie",
     "WAWebDBExperienceIdStore",
+    "WAWebDBMessageSerialization",
     "WAWebDBMessageUtils",
     "WAWebDBMsgUtils",
     "WAWebDBStoreMessage",
     "WAWebDBStoreMessageAssociations",
     "WAWebDBStoreMsgsUtils",
+    "WAWebGlobals",
     "WAWebModelStorageUtils",
     "WAWebMsgKey",
     "WAWebNoop",
     "WAWebPostIncomingMessageDropDBOperationFailedForMsgRows",
+    "WAWebViewMode.flow",
     "WAWebWidFactory",
     "compactMap",
     "cr:375",
@@ -41,21 +44,21 @@ __d(
       L,
       E = (e = n("cr:375")) != null ? e : {},
       k = E.ftsLightClient;
-    function I(e, t, n, a, i, l) {
+    function I(e, t, n, a, i, l, b) {
       (n === void 0 && (n = !1), a === void 0 && (a = !1));
-      var b = ["message", "message-association"];
+      var v = ["message", "message-association"];
       return (
         o("WAWebDBExperienceIdStore").shouldLockExperienceIdTable(
           e.map(function (e) {
             var t = e[0];
             return t;
           }),
-        ) && b.push("experience-id"),
-        l != null && b.push.apply(b, l.tables),
+        ) && v.push("experience-id"),
+        l != null && v.push.apply(v, l.tables),
         o("WAWebModelStorageUtils")
           .getStorage()
           .lock(
-            b,
+            v,
             async function (y) {
               if (l != null && !(await l.check())) return !1;
               n &&
@@ -68,18 +71,18 @@ __d(
                   e.length,
                 );
               var C = y[0],
-                b = y[1],
-                v = e;
+                v = y[1],
+                S = e;
               if (a) {
-                var S = await o("WAWebDBMsgUtils").getMsgsExistByMsgKey(
+                var R = await o("WAWebDBMsgUtils").getMsgsExistByMsgKey(
                   e.map(function (e) {
                     var t = e[0];
                     return t.id.toString();
                   }),
                 );
                 if (
-                  ((v = e.filter(function (e, t) {
-                    return !S[t];
+                  ((S = e.filter(function (e, t) {
+                    return !R[t];
                   })),
                   o("WALogger").WARN(
                     u ||
@@ -88,14 +91,49 @@ __d(
                         "/",
                         " msgs",
                       ])),
-                    v.length,
+                    S.length,
                     e.length,
                   ),
-                  v.length === 0)
+                  S.length === 0)
                 )
                   return;
               }
-              var R = await o("WAWebDBStoreMsgsUtils").getLastRowId(C, n);
+              var L =
+                  b != null &&
+                  n &&
+                  !a &&
+                  S.length > 0 &&
+                  !o("WAWebGlobals").getAllowHistorySyncPutAllowDuplicate()
+                    ? await C.bulkGet(
+                        S.map(function (e) {
+                          var t = e[0];
+                          return t.id;
+                        }),
+                        !1,
+                      )
+                    : null,
+                E =
+                  b != null && L != null
+                    ? await b.findBoundedCallSlots(L, C, S)
+                    : null,
+                k = await o("WAWebDBStoreMsgsUtils").getLastRowId(C, n),
+                I =
+                  L == null
+                    ? void 0
+                    : L.some(function (e, t) {
+                        return (
+                          e == null &&
+                          (E == null ? void 0 : E.get(t)) === "unplaced"
+                        );
+                      }),
+                N =
+                  I === !0
+                    ? Math.max(
+                        o("WAWebDBMessageSerialization")
+                          .HISTORY_SYNC_ROWID_BOUNDARY,
+                        await o("WAWebDBStoreMsgsUtils").getLastRowId(C),
+                      )
+                    : k;
               n &&
                 o("WALogger").LOG(
                   c ||
@@ -105,20 +143,20 @@ __d(
                       "",
                     ])),
                   e.length,
-                  R,
+                  k,
                 );
-              var L = t.map(function (e) {
+              var M = t.map(function (e) {
                   return o("WAWebWidFactory").createWid(e);
                 }),
-                E = new Map();
+                w = new Map();
               (await $({
-                chatWids: L,
+                chatWids: M,
                 groupHistoryAnchor: i,
                 internalIdPrefix: o("WAWebDBMessageUtils").InternalIdPrefix
                   .Default,
                 isHistory: n,
                 messageTable: C,
-                output: E,
+                output: w,
               }),
                 n &&
                   o("WALogger").LOG(
@@ -129,13 +167,13 @@ __d(
                       ])),
                     e.length,
                   ),
-                v.some(function (e) {
+                S.some(function (e) {
                   var t = e[0],
                     n = e[1];
                   return t.isGroupStatus === !0;
                 }) &&
                   (await $({
-                    chatWids: L.filter(function (e) {
+                    chatWids: M.filter(function (e) {
                       return e.isGroup();
                     }),
                     groupHistoryAnchor: i,
@@ -143,7 +181,7 @@ __d(
                       .GroupStatus,
                     isHistory: n,
                     messageTable: C,
-                    output: E,
+                    output: w,
                   }),
                   n &&
                     o("WALogger").LOG(
@@ -154,58 +192,105 @@ __d(
                         ])),
                       e.length,
                     )));
-              var k = i != null,
-                I = n ? -1 : 1,
-                N = n || k ? -1 : 1,
-                M = [],
-                w = (
-                  await o("WAPromiseMap").promiseMap(v, async function (e, t) {
-                    var a = e[0],
-                      i = e[1];
-                    n && (a.isMdHistoryMsg = !0);
-                    var l = r("WAWebMsgKey").fromString(a.id),
-                      s = l.remote.toString(),
-                      u = R + I * (t + 1),
-                      c = P(
-                        s,
-                        o("WAWebDBMessageUtils").getPrefixForInternalId(a),
-                      ),
-                      d = E.get(c);
-                    if (d == null || Number.isNaN(d)) {
-                      M.length < 3 &&
-                        M.push({
-                          error: d == null ? "null" : "nan",
-                          msgType: a.type,
-                          msgSubtype: a.subtype,
-                          mapKey: c,
-                        });
-                      return;
+              var A = i != null,
+                F = n
+                  ? function (e) {
+                      return k - e - 1;
                     }
-                    var m = d + N * 1;
-                    E.set(c, m);
-                    var p =
-                        !n &&
-                        o("WAWebDBStoreMessage").isPendingUnreadReceipt(l, a),
-                      _ = o("WAWebDBStoreMessage").addMsgMetadataToMsgRow({
-                        msg: a,
-                        chatId: s,
-                        hasLink: i,
-                        rowId: u,
-                        inChatMsgId: m,
-                        pendingReadReceipt: p,
-                      });
-                    return _;
+                  : o("WAWebDBStoreMsgsUtils").liveMessageRowIdAllocator(
+                      k + 1,
+                      S.length,
+                    ),
+                O = n || A ? -1 : 1,
+                B = [],
+                W = (
+                  await o("WAPromiseMap").promiseMap(S, async function (e, t) {
+                    var a,
+                      i,
+                      l = e[0],
+                      s = e[1];
+                    n && (l.isMdHistoryMsg = !0);
+                    var u = r("WAWebMsgKey").fromString(l.id),
+                      c = u.remote.toString(),
+                      d = o("WAWebDBMessageUtils").getPrefixForInternalId(l),
+                      m =
+                        b == null
+                          ? void 0
+                          : b.getOmittedHistoryReplaySlot(
+                              L == null ? void 0 : L[t],
+                              u.remote,
+                              d,
+                            ),
+                      p = E == null ? void 0 : E.get(t),
+                      _ = p === "unplaced";
+                    if (!(_ && (L == null ? void 0 : L[t]) != null)) {
+                      var f = _
+                          ? N + t + 1
+                          : (a = m == null ? void 0 : m.rowId) != null
+                            ? a
+                            : F(t, l.type),
+                        g =
+                          (i = m == null ? void 0 : m.inChatMsgId) != null
+                            ? i
+                            : typeof p == "number"
+                              ? p
+                              : void 0;
+                      if (g == null) {
+                        var h = P(c, d),
+                          y = w.get(h);
+                        if (y == null || Number.isNaN(y)) {
+                          B.length < 3 &&
+                            B.push({
+                              error: y == null ? "null" : "nan",
+                              msgType: l.type,
+                              msgSubtype: l.subtype,
+                              mapKey: h,
+                            });
+                          return;
+                        }
+                        ((g = y + O), w.set(h, g));
+                      }
+                      var C =
+                          !n &&
+                          o("WAWebDBStoreMessage").isPendingUnreadReceipt(u, l),
+                        v = o("WAWebDBStoreMessage").addMsgMetadataToMsgRow({
+                          msg: _
+                            ? babelHelpers.extends({}, l, {
+                                viewMode:
+                                  o("WAWebViewMode.flow").ViewModeType
+                                    .HISTORY_SYNCED_CALL_LOG,
+                              })
+                            : l,
+                          chatId: c,
+                          hasLink: s,
+                          rowId: f,
+                          inChatMsgId: g,
+                          pendingReadReceipt: C,
+                        }),
+                        S = L == null ? void 0 : L[t];
+                      return (
+                        S != null &&
+                          o("WAWebDBStoreMsgsUtils").carryLocalMessageUserState(
+                            v,
+                            S,
+                          ),
+                        o(
+                          "WAWebDBStoreMsgsUtils",
+                        ).applyPhoneHistoryCallPosition(v, n && !_),
+                        v
+                      );
+                    }
                   })
                 ).filter(Boolean);
-              if (M.length > 0) {
-                var A = n ? "history-sync-" : "",
-                  F = M.map(function (e) {
+              if (B.length > 0) {
+                var q = n ? "history-sync-" : "",
+                  U = B.map(function (e) {
                     return e.error;
                   }),
-                  O = F.includes("null"),
-                  B = F.includes("nan"),
-                  W = "nan";
-                (O && B ? (W = "null-and-nan") : O && (W = "null"),
+                  V = U.includes("null"),
+                  H = U.includes("nan"),
+                  G = "nan";
+                (V && H ? (G = "null-and-nan") : V && (G = "null"),
                   o("WALogger")
                     .WARN(
                       p ||
@@ -214,8 +299,8 @@ __d(
                           " ",
                           "",
                         ])),
-                      M.length,
-                      M.map(function (e) {
+                      B.length,
+                      B.map(function (e) {
                         return (
                           "err=" +
                           e.error +
@@ -228,8 +313,8 @@ __d(
                     )
                     .sendLogs(
                       "" +
-                        A +
-                        W +
+                        q +
+                        G +
                         "-error-check-lastinchatmsgidmap-lastChatMsgId",
                       { sampling: 0.1 },
                     ));
@@ -243,12 +328,13 @@ __d(
                       " hydrated",
                     ])),
                   e.length,
-                  w.length,
+                  W.length,
                 );
+              var z = !1;
               try {
                 (await o(
                   "WAWebDBStoreMessageAssociations",
-                ).bulkStoreMessageAssociations(w, !0),
+                ).bulkStoreMessageAssociations(W, !0),
                   n &&
                     o("WALogger").LOG(
                       f ||
@@ -258,7 +344,15 @@ __d(
                         ])),
                       e.length,
                     ),
-                  await C.bulkCreateWith_ALREADY_ENCRYPTED_RECORDS_ONLY(w, !!n),
+                  (z = (L == null ? void 0 : L.some(Boolean)) === !0),
+                  z
+                    ? await C.bulkCreateOrReplace_ALREADY_ENCRYPTED_RECORDS_ONLY(
+                        W,
+                      )
+                    : await C.bulkCreateWith_ALREADY_ENCRYPTED_RECORDS_ONLY(
+                        W,
+                        !!n,
+                      ),
                   n &&
                     o("WALogger").LOG(
                       g ||
@@ -269,8 +363,8 @@ __d(
                       e.length,
                     ));
               } catch (t) {
-                var q = r("getErrorSafe")(t);
-                if (n && q instanceof r("WAWeb-dexie").BulkError)
+                var j = r("getErrorSafe")(t);
+                if (n && !z && j instanceof r("WAWeb-dexie").BulkError)
                   (o("WALogger").ERROR(
                     h ||
                       (h = babelHelpers.taggedTemplateLiteralLoose([
@@ -278,15 +372,15 @@ __d(
                       ])),
                   ),
                     await C.bulkCreateOrReplace_ALREADY_ENCRYPTED_RECORDS_ONLY(
-                      w,
+                      W,
                     ));
-                else throw ((a || !T(e.length, q)) && (D(w, q), x(w)), q);
+                else throw ((a || !T(e.length, j)) && (D(W, j), x(W)), j);
               }
               return (
                 await o("WAWebDBExperienceIdStore").recordReceivedExperienceIds(
-                  w,
+                  W,
                 ),
-                w
+                W
               );
             },
             "storeEncryptedMessages",

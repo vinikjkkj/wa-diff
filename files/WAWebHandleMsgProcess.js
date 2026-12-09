@@ -474,6 +474,7 @@ __d(
         o("WAWebLogReceivedMessages").logReceivedMessagesInWAM({
           msgs: a,
           offline: o("WAWebOfflineAttrUtils").toOfflineNumber(r.offline),
+          arrivedOffline: o("WAWebOfflineAttrUtils").hasArrivedOffline(r),
           tsMillis: r.ts * 1e3,
           clientReceivedTsMillis: r.clientReceivedTsMillis,
           msgProcessStartTsMillis: r.msgProcessStartTsMillis,

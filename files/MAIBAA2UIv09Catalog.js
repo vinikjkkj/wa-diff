@@ -52,6 +52,7 @@ __d(
         "OsCta",
         "OsScore",
         "PLE",
+        "PhoneField",
         "ScorecardIssueCard",
         "SelectableImage",
         "SignalsCta",

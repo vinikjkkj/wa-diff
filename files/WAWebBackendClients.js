@@ -537,6 +537,15 @@ __d(
             },
           );
         },
+        fetchGroupMembershipApprovalRequestsSnapshot: function (n) {
+          return e(
+            o("WAWebGroupMembershipRequestsService")
+              .GroupMembershipRequestsService,
+            function (e) {
+              return e.fetchGroupMembershipApprovalRequestsSnapshot(n);
+            },
+          );
+        },
         membershipApprovalRequestAction: function (n, r, a) {
           return e(
             o("WAWebGroupMembershipRequestsService")

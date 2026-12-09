@@ -681,6 +681,32 @@ __d(
                                           storageKey: null,
                                         },
                                         {
+                                          alias: "inline_block",
+                                          args: null,
+                                          concreteType: null,
+                                          kind: "LinkedField",
+                                          name: "data",
+                                          plural: !1,
+                                          selections: [
+                                            u,
+                                            {
+                                              kind: "InlineFragment",
+                                              selections: [
+                                                {
+                                                  alias: null,
+                                                  args: null,
+                                                  kind: "ScalarField",
+                                                  name: "block_type",
+                                                  storageKey: null,
+                                                },
+                                              ],
+                                              type: "MAIBATextEntityDataInlineBlock",
+                                              abstractKey: null,
+                                            },
+                                          ],
+                                          storageKey: null,
+                                        },
+                                        {
                                           alias: null,
                                           args: [
                                             {

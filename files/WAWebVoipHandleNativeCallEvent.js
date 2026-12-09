@@ -46,6 +46,7 @@ __d(
     "WAWebVoipPersistentFS",
     "WAWebVoipQplHelpers",
     "WAWebVoipRelayReachability",
+    "WAWebVoipRelayReachabilityOutcomes",
     "WAWebVoipSctpConnectionManager",
     "WAWebVoipSctpFallbackFamilyOutcome",
     "WAWebVoipSctpIceTcpFallback",
@@ -1213,6 +1214,9 @@ __d(
           o("WAWebVoipRelayReachability").resetRelayReachability(),
           o("WAWebCallUserJourneyLogger").CallUserJourneyLogger.clearCall()),
         l !== u && o("WAWebVoipRelayReachability").noteCallStateChanged(),
+        o(
+          "WAWebVoipRelayReachabilityOutcomes",
+        ).noteCallStateForUnreachableOutcomes(u, l),
         u === o("WAWebVoipWaCallEnums").CallState.CallActive &&
           l === o("WAWebVoipWaCallEnums").CallState.ConnectedLonely &&
           (o("WAWebVoipWebTransportConnectionManager").closeAllConnections(!1),

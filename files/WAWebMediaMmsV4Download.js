@@ -12,13 +12,14 @@ __d(
     "WAWebCryptoImageStreamer",
     "WAWebDownloadManager",
     "WAWebDownloadManagerErrors",
-    "WAWebEnvironment",
     "WAWebFileUtils",
     "WAWebHttpErrors",
     "WAWebInMemoryLottieStickerCache",
     "WAWebMediaBoundedUnzip",
     "WAWebMediaCryptoEligibilityUtils",
     "WAWebMediaDataUtils",
+    "WAWebMediaDownloadPromiseCache",
+    "WAWebMediaDownloadPromiseState",
     "WAWebMediaEntry",
     "WAWebMediaFileErrors",
     "WAWebMediaGatherAndSetMetadataNoOpaque",
@@ -94,18 +95,14 @@ __d(
         }
         return (babelHelpers.inheritsLoose(t, e), t);
       })(o("WACustomError").CustomError),
-      D = { THUMBNAIL: 1, LOW: 2, MID: 3, FULL: 4 },
-      x = new WeakMap();
-    function $(e) {
-      e.getDownloadPromises().forEach(function (e) {
-        var t;
-        if (e != null) {
-          var n = (t = x.get(e)) == null ? void 0 : t.abort;
-          n != null && (x.delete(e), n());
-        }
+      D = { THUMBNAIL: 1, LOW: 2, MID: 3, FULL: 4 };
+    function x(e) {
+      o("WAWebMediaDownloadPromiseState").cancelDownloadPromises({
+        mediaObject: e,
+        retainConfig: r("justknobx")._("9128"),
       });
     }
-    async function P(e) {
+    async function $(e) {
       var t = e.chatWid,
         n = e.downloadOrigin,
         r = e.mediaBlob,
@@ -114,7 +111,7 @@ __d(
         l = e.mimetype,
         s = e.rmrReason;
       if (!a.mediaBlob) {
-        var u = await N({
+        var u = await P({
           downloadOrigin: n,
           mediaBlob: r,
           mediaObject: a,
@@ -127,7 +124,7 @@ __d(
             a,
             r,
           ),
-          await w({
+          await M({
             mimetype: l,
             mediaObject: a,
             downloadEvenIfExpensive: !1,
@@ -138,7 +135,7 @@ __d(
           }));
       }
     }
-    async function N(t) {
+    async function P(t) {
       var n = t.downloadOrigin,
         a = t.mediaBlob,
         i = t.mediaObject,
@@ -181,12 +178,12 @@ __d(
               l,
             )
             .tags("media", "security"),
-          A(u, c),
+          o("WAWebMediaDownloadPromiseCache").endDownloadQplWithError(u, c),
           !1
         );
       }
     }
-    async function M(e) {
+    async function N(e) {
       var t,
         n,
         r = e.downloadQpl,
@@ -222,7 +219,7 @@ __d(
           userDownloadAttemptCount: e.mediaObject.userDownloadAttemptCount,
           downloadOrigin: e.downloadOrigin,
           mode: e.mode,
-          progressiveJpegOpts: H({
+          progressiveJpegOpts: V({
             scanLengths: e.scanLengths,
             scansSidecar: e.scansSidecar,
             mimetype: a,
@@ -252,125 +249,157 @@ __d(
               );
       return new Blob([l], { type: s });
     }
-    async function w(e) {
-      var t = e.chatWid,
-        n = e.downloadEvenIfExpensive,
-        a = e.downloadOrigin,
-        i = e.downloadQplContext,
-        l = e.experienceIds,
-        L = e.isAutoDownload,
-        E = e.isFinalRmrRetry,
-        k = e.isVcardOverMmsDocument,
-        D = e.isViewOnce,
-        $ = e.mediaObject,
-        P = e.mediaType,
-        N = e.mimetype,
-        F = e.mode,
-        O = e.rmrData,
-        B = e.rmrReason,
-        W = e.shouldSequenceDownload,
-        q = W === void 0 ? !1 : W,
-        U = e.shouldThrow,
-        V = e.signal,
-        H = U === !0,
-        G =
-          i != null
-            ? i
+    function M(e) {
+      return w(e);
+    }
+    async function w(e, t) {
+      var n = t === void 0 ? {} : t,
+        a = n.callerSignals,
+        i = n.shouldStoreInMemory,
+        l = n.shouldThrowOnAbort,
+        L = l === void 0 ? e.shouldThrow === !0 : l,
+        E = e.chatWid,
+        k = e.downloadEvenIfExpensive,
+        D = e.downloadOrigin,
+        x = e.downloadQplContext,
+        $ = e.experienceIds,
+        P = e.isAutoDownload,
+        A = e.isFinalRmrRetry,
+        F = e.isVcardOverMmsDocument,
+        O = e.isViewOnce,
+        B = e.mediaObject,
+        W = e.mediaType,
+        q = e.mimetype,
+        U = e.mode,
+        V = e.rmrData,
+        H = e.rmrReason,
+        j = e.shouldSequenceDownload,
+        X = j === void 0 ? !1 : j,
+        Y = e.shouldThrow,
+        J = e.signal,
+        Z = Y === !0,
+        ee = r("justknobx")._("9128"),
+        te =
+          x != null
+            ? x
             : {
                 qpl: o("WAWebStartMediaDownloadQpl").startMediaDownloadQpl({
                   entryPoint: "MediaDownload",
                 }),
                 rmrRetryCount: 0,
               },
-        K = G.qpl,
-        Y = G.rmrRetryCount;
-      if ((Y > 0 && K.addAnnotations({ bool: { hasRetry: !0 } }), $ == null)) {
-        K.endFail("missing_media_object", {
+        ne = te.qpl,
+        re = te.rmrRetryCount;
+      if (
+        (re > 0 && ne.addAnnotations({ bool: { hasRetry: !0 } }), B == null)
+      ) {
+        ne.endFail("missing_media_object", {
           string: { earlyExitReason: "missing_media_object" },
         });
         return;
       }
-      var J = $.filehash;
-      if (r("isStringNullOrEmpty")(J)) {
-        K.endFail("missing_filehash", {
+      var oe = B.filehash;
+      if (r("isStringNullOrEmpty")(oe)) {
+        ne.endFail("missing_filehash", {
           string: { earlyExitReason: "missing_filehash" },
         });
         return;
       }
       if (
-        $.downloadStage === o("WAWebMediaTypes").DownloadStage.ERROR_MISSING
+        B.downloadStage === o("WAWebMediaTypes").DownloadStage.ERROR_MISSING
       ) {
-        K.endFail("error_missing_download_stage", {
+        ne.endFail("error_missing_download_stage", {
           string: { earlyExitReason: "error_missing_download_stage" },
         });
         return;
       }
       if (
-        Q(P) &&
-        $.downloadStage === o("WAWebMediaTypes").DownloadStage.ERROR_UNSUPPORTED
+        K(W) &&
+        B.downloadStage === o("WAWebMediaTypes").DownloadStage.ERROR_UNSUPPORTED
       ) {
-        K.endFail("sticker_unsupported_download_stage", {
+        ne.endFail("sticker_unsupported_download_stage", {
           string: { earlyExitReason: "sticker_unsupported_download_stage" },
         });
         return;
       }
-      var Z = L !== !0 || r("WAWebEnvironment").isWindows,
-        ee = $.getDownloadPromise(P);
-      if (ee) {
-        K.addPoint("existing_download_promise");
-        var te = x.get(ee);
+      var ae = o("WAWebMediaDownloadPromiseState").getDownloadCachePreference({
+          inheritedShouldStoreInMemory: i,
+          isAutoDownload: P,
+        }),
+        ie = B.getDownloadPromise(W);
+      if (ie)
         return (
-          te && Z && (te.shouldStoreInMemory = !0),
-          ee.then(
-            function () {
-              $.downloadStage === o("WAWebMediaTypes").DownloadStage.RESOLVED
-                ? K.endSuccess({
-                    string: { downloadResult: "existing_download_promise" },
-                  })
-                : K.endFail("existing_download_not_resolved", {
-                    string: {
-                      downloadResult: "existing_download_promise",
-                      downloadStage: String($.downloadStage),
-                    },
-                  });
+          ne.addPoint("existing_download_promise"),
+          o("WAWebMediaDownloadPromiseState").consumeExistingDownload({
+            existingDownloadPromise: ie,
+            existingDownloadConfig: o(
+              "WAWebMediaDownloadPromiseState",
+            ).getDownloadPromiseConfig(ie),
+            downloadQpl: ne,
+            mediaObject: B,
+            mediaType: W,
+            recoveryCancellationEnabled: ee,
+            shouldStoreInMemory: ae,
+            shouldThrow: Z,
+            signal: J,
+            retry: function (n) {
+              var t = n.callerSignals,
+                r = n.shouldStoreInMemory,
+                o = n.signal;
+              return w(
+                babelHelpers.extends({}, e, {
+                  signal: o,
+                  downloadQplContext: { qpl: ne, rmrRetryCount: re },
+                }),
+                {
+                  callerSignals: t,
+                  shouldStoreInMemory: r,
+                  shouldThrowOnAbort: !0,
+                },
+              );
             },
-            function (e) {
-              throw (A(K, e), e);
-            },
-          )
+          })
         );
-      }
-      var ne = $.mediaBlob;
-      if (ne) {
-        K.addPoint("legacy_media_blob_validation_start");
-        var re = await ne.validate().catch(function (e) {
-          throw (A(K, e), e);
+      var le = B.mediaBlob;
+      if (le) {
+        ne.addPoint("legacy_media_blob_validation_start");
+        var se = await le.validate().catch(function (e) {
+          throw (
+            o("WAWebMediaDownloadPromiseCache").endDownloadQplWithError(ne, e),
+            e
+          );
         });
         if (
-          (K.addPoint("legacy_media_blob_validation_end", {
-            bool: { isValid: re },
+          (ne.addPoint("legacy_media_blob_validation_end", {
+            bool: { isValid: se },
           }),
-          re)
+          se)
         ) {
-          var oe = await X($, P, ne).catch(function (e) {
-            throw (A(K, e), e);
+          var ue = await Q(B, W, le).catch(function (e) {
+            throw (
+              o("WAWebMediaDownloadPromiseCache").endDownloadQplWithError(
+                ne,
+                e,
+              ),
+              e
+            );
           });
-          if (!oe) {
-            ($.clearBlob(),
-              $.consolidate({
+          if (!ue) {
+            (B.clearBlob(),
+              B.consolidate({
                 downloadStage:
                   o("WAWebMediaTypes").DownloadStage.ERROR_UNSUPPORTED,
               }),
-              $.notifyMsgsAsync(),
-              K.endFail("sticker_exceeds_limits", {
+              B.notifyMsgsAsync(),
+              ne.endFail("sticker_exceeds_limits", {
                 string: { earlyExitReason: "sticker_exceeds_limits" },
               }));
             return;
           }
-          ($.consolidate({
+          (B.consolidate({
             downloadStage: o("WAWebMediaTypes").DownloadStage.RESOLVED,
           }),
-            K.endSuccess({
+            ne.endSuccess({
               string: { downloadResult: "legacy_media_blob_hit" },
             }));
           return;
@@ -382,50 +411,53 @@ __d(
               " msgs=",
               "",
             ])),
-          J != null ? J : "none",
-          $.msgs.length,
+          oe != null ? oe : "none",
+          B.msgs.length,
         ),
-          $.clearBlob(),
-          $.consolidate({
+          B.clearBlob(),
+          B.consolidate({
             downloadStage: o("WAWebMediaTypes").DownloadStage.NEED_POKE,
           }),
-          $.notifyMsgsAsync(),
-          K.endFail("invalid_legacy_media_blob", {
+          B.notifyMsgsAsync(),
+          ne.endFail("invalid_legacy_media_blob", {
             string: { earlyExitReason: "invalid_legacy_media_blob" },
           }));
         return;
       }
-      var ae = o("WAWebMediaInMemoryBlobCache").InMemoryMediaBlobCache.get(J);
-      K.addPoint(
-        ae == null
+      var ce = o("WAWebMediaInMemoryBlobCache").InMemoryMediaBlobCache.get(oe);
+      ne.addPoint(
+        ce == null
           ? "in_memory_media_blob_cache_miss"
           : "in_memory_media_blob_cache_hit",
       );
-      var ie,
-        le,
-        se = new AbortController(),
-        ue = {
-          abort: function () {
-            se.abort();
-          },
-          shouldStoreInMemory: Z,
-        };
-      return r("WARaceSignal")([se.signal, V].filter(Boolean), function (e) {
-        var i,
-          s = async function () {
-            if ((($.lastDownloadFailureResult = null), ae)) le = ae;
+      var de,
+        me,
+        pe = new AbortController(),
+        _e = o("WAWebMediaDownloadPromiseState").createDownloadPromiseConfig({
+          abortController: pe,
+          callerSignals: a,
+          providedSignal: J,
+          recoveryCancellationEnabled: ee,
+          shouldStoreInMemory: ae,
+        });
+      return r("WARaceSignal")([pe.signal, J].filter(Boolean), function (e) {
+        var t,
+          n = !1,
+          i = null,
+          l = async function () {
+            if (((B.lastDownloadFailureResult = null), ce)) me = ce;
             else {
-              var i, s, m;
+              var t, n, a;
               if (
-                ((ie = $.entries.getDownloadEntry(
+                ((de = B.entries.getDownloadEntry(
                   o(
                     "WAWebMediaCryptoEligibilityUtils",
-                  ).isMediaCryptoExpectedForMediaType(P),
+                  ).isMediaCryptoExpectedForMediaType(W),
                 )),
-                K.addPoint("download_entry_lookup", {
-                  bool: { found: ie != null },
+                ne.addPoint("download_entry_lookup", {
+                  bool: { found: de != null },
                 }),
-                !ie)
+                !de)
               )
                 if (
                   (o("WALogger").LOG(
@@ -437,35 +469,35 @@ __d(
                         " rmr=",
                         "",
                       ])),
-                    J != null ? J : "none",
-                    $.msgs.length,
-                    n,
-                    B,
+                    oe != null ? oe : "none",
+                    B.msgs.length,
+                    k,
+                    H,
                   ),
-                  n &&
+                  k &&
                     o(
                       "WAWebMediaCryptoEligibilityUtils",
-                    ).isRmrSupportedForMediaType(P))
+                    ).isRmrSupportedForMediaType(W))
                 ) {
                   if (
-                    (K.addPoint("missing_entry_rmr_start"),
+                    (ne.addPoint("missing_entry_rmr_start"),
                     await o("WAWebDownloadManager").downloadManager.rmr({
-                      mediaObject: $,
+                      mediaObject: B,
                       signal: e,
-                      rmrReason: B,
-                      rmrData: O,
+                      rmrReason: H,
+                      rmrData: V,
                     }),
-                    K.addPoint("missing_entry_rmr_end"),
-                    (ie = $.entries.getDownloadEntry(
+                    ne.addPoint("missing_entry_rmr_end"),
+                    (de = B.entries.getDownloadEntry(
                       o(
                         "WAWebMediaCryptoEligibilityUtils",
-                      ).isMediaCryptoExpectedForMediaType(P),
+                      ).isMediaCryptoExpectedForMediaType(W),
                     )),
-                    !ie)
+                    !de)
                   ) {
-                    if (P !== o("WAWebMmsMediaTypes").MEDIA_TYPES.STICKER)
+                    if (W !== o("WAWebMmsMediaTypes").MEDIA_TYPES.STICKER)
                       throw new I();
-                    K.endFail("sticker_entry_missing_after_rmr", {
+                    ne.endFail("sticker_entry_missing_after_rmr", {
                       string: {
                         earlyExitReason: "sticker_entry_missing_after_rmr",
                       },
@@ -476,103 +508,103 @@ __d(
                   if (
                     !o(
                       "WAWebMediaCryptoEligibilityUtils",
-                    ).isRmrSupportedForMediaType(P)
+                    ).isRmrSupportedForMediaType(W)
                   )
                     throw new (o(
                       "WAWebDownloadManagerErrors",
                     ).MediaNotOnPhone)();
-                  ($.consolidate({
+                  (B.consolidate({
                     downloadStage: o("WAWebMediaTypes").DownloadStage.NEED_POKE,
                   }),
-                    K.endFail("download_entry_missing", {
+                    ne.endFail("download_entry_missing", {
                       string: { earlyExitReason: "download_entry_missing" },
                     }));
                   return;
                 }
-              ($.consolidate({
+              (B.consolidate({
                 downloadStage: o("WAWebMediaTypes").DownloadStage.FETCHING,
               }),
-                (ie = r("nullthrows")(ie)));
-              var p = ie,
-                _ = p.directPath,
-                f = p.scanLengths,
-                g = p.scansSidecar,
-                h = p.staticUrl;
+                (de = r("nullthrows")(de)));
+              var i = de,
+                l = i.directPath,
+                s = i.scanLengths,
+                m = i.scansSidecar,
+                p = i.staticUrl;
               if (
-                ie instanceof o("WAWebMediaEntry").EncryptedMediaEntry &&
-                ie.getEncfilehash() == null &&
-                r("isStringNullOrEmpty")(_) &&
-                r("isStringNullOrEmpty")(h)
+                de instanceof o("WAWebMediaEntry").EncryptedMediaEntry &&
+                de.getEncfilehash() == null &&
+                r("isStringNullOrEmpty")(l) &&
+                r("isStringNullOrEmpty")(p)
               ) {
-                var y;
-                throw ((y = ie) == null || y.markWhetherOnServer(!1), new T());
+                var _;
+                throw ((_ = de) == null || _.markWhetherOnServer(!1), new T());
               }
               if (r("justknobx")._("533")) {
-                var C;
+                var f;
                 if (
-                  P === o("WAWebMmsMediaTypes").MEDIA_TYPES.NEWSLETTER_IMAGE &&
-                  N != null &&
-                  (C = N.toLowerCase()) != null &&
-                  C.includes("svg")
+                  W === o("WAWebMmsMediaTypes").MEDIA_TYPES.NEWSLETTER_IMAGE &&
+                  q != null &&
+                  (f = q.toLowerCase()) != null &&
+                  f.includes("svg")
                 )
                   throw r("err")("Newsletter svg mimetype is not supported");
               }
-              var b = await M({
-                directPath: _,
-                encFilehash: (i = ie) == null ? void 0 : i.getEncfilehash(),
-                objFilehash: J,
-                isFinalRmrRetry: E,
-                mediaKey: (s = ie) == null ? void 0 : s.getMediaKey(),
+              var g = await N({
+                directPath: l,
+                encFilehash: (t = de) == null ? void 0 : t.getEncfilehash(),
+                objFilehash: oe,
+                isFinalRmrRetry: A,
+                mediaKey: (n = de) == null ? void 0 : n.getMediaKey(),
                 mediaKeyTimestamp:
-                  (m = ie) == null ? void 0 : m.getMediaKeyTimestamp(),
+                  (a = de) == null ? void 0 : a.getMediaKeyTimestamp(),
                 signal: e,
-                staticUrl: h,
-                mediaType: P,
-                mediaObject: $,
-                downloadOrigin: a,
-                mode: F,
-                scanLengths: f,
-                mimetype: N,
-                scansSidecar: g,
-                isViewOnce: D,
-                chatWid: t,
-                shouldSequenceDownload: q,
-                experienceIds: l,
-                downloadQpl: K,
+                staticUrl: p,
+                mediaType: W,
+                mediaObject: B,
+                downloadOrigin: D,
+                mode: U,
+                scanLengths: s,
+                mimetype: q,
+                scansSidecar: m,
+                isViewOnce: O,
+                chatWid: E,
+                shouldSequenceDownload: X,
+                experienceIds: $,
+                downloadQpl: ne,
               });
-              z(P) ? (le = await o("WAWebMediaLoad").transcode(b)) : (le = b);
+              G(W) ? (me = await o("WAWebMediaLoad").transcode(g)) : (me = g);
             }
             if (
-              Q(P) &&
-              le.type !==
+              K(W) &&
+              me.type !==
                 o("WAWebStickerMimeUtils").WhatsAppLottieStickerMimeType
             ) {
-              var v = await (
+              var h = await (
                   await o(
                     "WAWebReceivedStickerWebpLimitsLoadable",
                   ).requireReceivedStickerWebpLimits()
-                ).checkReceivedStickerBlob(le),
-                S = v.soundSha256;
-              $.consolidate({ stickerSoundSha256: S });
+                ).checkReceivedStickerBlob(me),
+                y = h.soundSha256;
+              B.consolidate({ stickerSoundSha256: y });
             }
             if (
-              (le.type ===
+              (me.type ===
                 o("WAWebStickerMimeUtils").WhatsAppLottieStickerMimeType &&
                 (await o(
                   "WAWebInMemoryLottieStickerCache",
-                ).extractAndSetBothLottieJSONInMemoryCache(J, le),
-                $.consolidate({
+                ).extractAndSetBothLottieJSONInMemoryCache(oe, me),
+                B.consolidate({
                   isLottie: !0,
-                  stickerSoundSha256: Q(P) ? null : void 0,
+                  stickerSoundSha256: K(W) ? null : void 0,
                 })),
-              le.type === "text/vcard" && k === !0)
+              me.type === "text/vcard" && F === !0)
             )
               try {
-                var R = await o("WAWebFileUtils").blobToText(le);
-                if (R) {
-                  var L = o("WAWebVcardParsingUtils").parseMultiVcard(R);
-                  L.length > 0
-                    ? $.consolidate({ parsedVcards: L })
+                var C = await o("WAWebFileUtils").blobToText(me);
+                if (C) {
+                  var b = o("WAWebVcardParsingUtils").parseMultiVcard(C);
+                  b.length > 0
+                    ? B.consolidate({ parsedVcards: b })
                     : o("WALogger")
                         .ERROR(
                           c ||
@@ -598,281 +630,263 @@ __d(
                   .sendLogs("vcard_over_mms:blobToText failed with error");
               }
             if (
-              o("WAWebMediaDataUtils").shouldUseMediaCache(P) &&
+              o("WAWebMediaDataUtils").shouldUseMediaCache(W) &&
               o(
                 "WAWebMediaInMemoryBlobCache",
-              ).InMemoryMediaBlobCache.canFitFile(le.size)
+              ).InMemoryMediaBlobCache.canFitFile(me.size)
             )
-              ue.shouldStoreInMemory &&
+              _e.shouldStoreInMemory &&
                 (o("WAWebMediaInMemoryBlobCache").InMemoryMediaBlobCache.put(
-                  J,
-                  le,
+                  oe,
+                  me,
                 ),
                 await o(
                   "WAWebMediaGatherAndSetMetadataNoOpaque",
-                ).gatherAndSetMetadataNoOpaque($, le));
+                ).gatherAndSetMetadataNoOpaque(B, me));
             else {
-              var x = await r("WAWebMediaOpaqueData").createFromData(
-                le,
-                le.type,
+              var v = await r("WAWebMediaOpaqueData").createFromData(
+                me,
+                me.type,
               );
               await o("WAWebMediaDataUtils").attachBlobAndGatherAndSetMetadata(
-                $,
-                x,
+                B,
+                v,
               );
             }
             return (
-              $.consolidate({
+              B.consolidate({
                 downloadStage: o("WAWebMediaTypes").DownloadStage.RESOLVED,
               }),
-              $.clearDownloadPromise(P),
-              $.resolveWhenConsolidated()
-            );
-          },
-          W = s()
-            .catch(async function (e) {
-              if (
-                (($.lastDownloadFailureResult = o(
-                  "WAWebWamMediaMetricUtils",
-                ).getMetricDownloadErrorResultType(r("getErrorSafe")(e))),
-                ie == null ||
-                  !j({
-                    downloadEvenIfExpensive: n,
-                    error: e,
-                    isFinalRmrRetry: E,
-                    mediaType: P,
-                    mode: F,
-                  }))
-              )
-                throw e;
-              return (
-                o("WALogger").WARN(
-                  m ||
-                    (m = babelHelpers.taggedTemplateLiteralLoose([
-                      "[media-download] hash mismatch, requesting re-upload, type: ",
-                      "",
-                    ])),
-                  P,
-                ),
-                ie.markWhetherOnServer(!1),
-                K.addPoint("hash_mismatch_rmr_start"),
-                await o("WAWebDownloadManager").downloadManager.rmr({
-                  mediaObject: $,
-                  signal: new AbortController().signal,
-                  rmrReason: B,
-                  rmrData: O,
-                }),
-                K.addPoint("hash_mismatch_rmr_end"),
-                $.clearDownloadPromise(P),
-                w({
-                  mimetype: N,
-                  mediaObject: $,
-                  downloadEvenIfExpensive: !1,
-                  mediaType: P,
-                  rmrReason: B,
-                  rmrData: O,
-                  downloadOrigin: a,
-                  isFinalRmrRetry: !0,
-                  isVcardOverMmsDocument: k,
-                  mode: F,
-                  isAutoDownload: L,
-                  chatWid: t,
-                  experienceIds: l,
-                  downloadQplContext: { qpl: K, rmrRetryCount: Y + 1 },
-                })
-              );
-            })
-            .catch(
-              (i = o("WAFilteredCatch")).filteredCatch(
-                o("WAWebMmsClientErrors").MediaNotFoundError,
-                async function (e) {
-                  if (!ie || (ie.markWhetherOnServer(!1), !n)) throw e;
-                  return (
-                    K.addPoint("media_not_found_rmr_start"),
-                    await o("WAWebDownloadManager").downloadManager.rmr({
-                      mediaObject: $,
-                      signal: new AbortController().signal,
-                      rmrReason: B,
-                      rmrData: O,
-                    }),
-                    K.addPoint("media_not_found_rmr_end"),
-                    $.clearDownloadPromise(P),
-                    w({
-                      mimetype: N,
-                      mediaObject: $,
-                      downloadEvenIfExpensive: !1,
-                      mediaType: P,
-                      rmrReason: B,
-                      rmrData: O,
-                      downloadOrigin: a,
-                      isFinalRmrRetry: !0,
-                      isVcardOverMmsDocument: k,
-                      mode: F,
-                      isAutoDownload: L,
-                      chatWid: t,
-                      experienceIds: l,
-                      downloadQplContext: { qpl: K, rmrRetryCount: Y + 1 },
-                    })
-                  );
-                },
-              ),
-            )
-            .catch(
-              i.filteredCatch(
-                o("WAWebMediaLoadErrors").MediaUnsupportedError,
-                function (e) {
-                  if (
-                    (A(K, e),
-                    $.consolidate({
-                      downloadStage:
-                        o("WAWebMediaTypes").DownloadStage.ERROR_UNSUPPORTED,
-                    }),
-                    o("WALogger").WARN(
-                      p ||
-                        (p = babelHelpers.taggedTemplateLiteralLoose([
-                          "downloadMedia: media unsupported error: ",
-                          ", ",
-                          ", ",
-                          "",
-                        ])),
-                      e.name,
-                      e.message,
-                      N || "",
-                    ),
-                    e instanceof
-                      o("WAWebReceivedStickerLimits")
-                        .StickerExceedsLimitsError ||
-                      o("WALogger")
-                        .ERROR(
-                          _ ||
-                            (_ = babelHelpers.taggedTemplateLiteralLoose([
-                              "Assertion failed!",
-                            ])),
-                        )
-                        .catching(e)
-                        .tags("non-sad")
-                        .sendLogs("downloadMedia: media unsupported error:"),
-                    H)
-                  )
-                    throw e;
-                },
-              ),
-            )
-            .catch(
-              i.filteredCatch(
-                o("WAWebDownloadManagerErrors").MediaNotOnPhone,
-                function (e) {
-                  if (
-                    (A(K, e),
-                    $.consolidate({
-                      downloadStage:
-                        o("WAWebMediaTypes").DownloadStage.ERROR_MISSING,
-                    }),
-                    H)
-                  )
-                    throw e;
-                },
-              ),
-            )
-            .catch(
-              i.filteredCatch([I, T], function (e) {
-                if (
-                  (A(K, e),
-                  $.consolidate({
-                    downloadStage:
-                      o("WAWebMediaTypes").DownloadStage.ERROR_MISSING,
-                  }),
-                  !(
-                    e === I && P === o("WAWebMmsMediaTypes").MEDIA_TYPES.STICKER
-                  ) &&
-                    (o("WALogger").WARN(
-                      f ||
-                        (f = babelHelpers.taggedTemplateLiteralLoose([
-                          "Unexpected download error: ",
-                          "",
-                        ])),
-                      e.name,
-                    ),
-                    o("WALogger")
-                      .ERROR(
-                        g ||
-                          (g = babelHelpers.taggedTemplateLiteralLoose([
-                            "Assertion failed!",
-                          ])),
-                      )
-                      .tags("non-sad")
-                      .sendLogs("unexpected download error: " + e.name),
-                    H))
-                )
-                  throw e;
+              o("WAWebMediaDownloadPromiseState").clearFinishedDownloadPromise({
+                downloadPromiseConfig: _e,
+                mediaObject: B,
+                mediaType: W,
+                recoveryCancellationEnabled: ee,
               }),
-            )
-            .catch(
-              i.filteredCatch(
-                [
-                  o("WAWebMediaFileErrors").MediaDecryptionError,
-                  o("WAWebMediaFileErrors").MediaHashMismatch,
-                ],
-                function (e) {
-                  A(K, e);
-                  var t = $.progressiveStage;
-                  if (
-                    (se.abort(),
-                    $.consolidate({
-                      downloadStage:
-                        o("WAWebMediaTypes").DownloadStage.NEED_POKE,
-                      progressiveStage: null,
-                    }),
-                    $.notifyMsgsAsync(),
-                    $.delete("download_error"),
-                    o(
-                      "WAWebCryptoImageStreamer",
-                    ).deleteFromInMemoryMediaBlobCache(J, t),
-                    H)
-                  )
-                    throw e;
-                },
-              ),
-            )
-            .catch(
-              i.filteredCatch(
-                [o("WAWebHttpErrors").MmsDownloadFilehashMismatchError],
-                function (e) {
-                  A(K, e);
-                  var t = $.progressiveStage;
-                  (se.abort(), $.hashMismatchRetryCount++);
-                  var n = 10,
-                    r = $.hashMismatchRetryCount >= n;
-                  if (
-                    ($.consolidate({
-                      downloadStage: r
-                        ? o("WAWebMediaTypes").DownloadStage.ERROR_MISSING
-                        : o("WAWebMediaTypes").DownloadStage.NEED_POKE,
-                      progressiveStage: null,
-                    }),
-                    $.notifyMsgsAsync(),
-                    $.delete("download_error"),
-                    o(
-                      "WAWebCryptoImageStreamer",
-                    ).deleteFromInMemoryMediaBlobCache(J, t),
-                    H)
-                  )
-                    throw e;
-                },
-              ),
-            )
-            .catch(function (e) {
-              if (
-                (A(K, e),
-                $.consolidate({
-                  downloadStage: o("WAWebMediaTypes").DownloadStage.NEED_POKE,
+              B.resolveWhenConsolidated()
+            );
+          };
+        function s(e) {
+          if (e instanceof o("WAWebMediaLoadErrors").MediaLoadError) {
+            (o("WALogger").WARN(
+              m ||
+                (m = babelHelpers.taggedTemplateLiteralLoose([
+                  "downloadMedia: media unsupported error: ",
+                  ", ",
+                  ", ",
+                  "",
+                ])),
+              e.name,
+              e.message,
+              q || "",
+            ),
+              o("WALogger")
+                .ERROR(
+                  p ||
+                    (p = babelHelpers.taggedTemplateLiteralLoose([
+                      "Assertion failed!",
+                    ])),
+                )
+                .catching(e)
+                .tags("non-sad")
+                .sendLogs("downloadMedia: media load error:", { sampling: 0 }));
+            return;
+          }
+          if (
+            e instanceof o("WAWebMediaLoadErrors").TranscodeBlobTooLargeError
+          ) {
+            (o("WALogger").WARN(
+              _ ||
+                (_ = babelHelpers.taggedTemplateLiteralLoose([
+                  "downloadMedia: error: ",
+                  ", ",
+                  "",
+                ])),
+              e.message,
+              q || "",
+            ),
+              o("WALogger")
+                .ERROR(
+                  f ||
+                    (f = babelHelpers.taggedTemplateLiteralLoose([
+                      "Assertion failed!",
+                    ])),
+                )
+                .catching(e)
+                .tags("non-sad")
+                .sendLogs("downloadMedia: transcode blob too large", {
+                  sampling: 0,
+                }));
+            return;
+          }
+          if (e instanceof o("WAWebMediaLoadErrors").UnableToPlayVideoError) {
+            (o("WALogger").WARN(
+              g ||
+                (g = babelHelpers.taggedTemplateLiteralLoose([
+                  "downloadMedia: error: ",
+                  ", ",
+                  "",
+                ])),
+              e.message,
+              q || "",
+            ),
+              o("WALogger")
+                .ERROR(
+                  h ||
+                    (h = babelHelpers.taggedTemplateLiteralLoose([
+                      "Assertion failed!",
+                    ])),
+                )
+                .catching(e)
+                .tags("non-sad")
+                .sendLogs("downloadMedia: unable to play video", {
+                  sampling: 0,
+                }));
+            return;
+          }
+          o("WALogger").LOG(
+            y ||
+              (y = babelHelpers.taggedTemplateLiteralLoose([
+                "downloadMedia: error",
+              ])),
+          );
+        }
+        function x(e) {
+          if (
+            (ee && e === i) ||
+            (o("WAWebMediaDownloadPromiseCache").endDownloadQplWithError(ne, e),
+            B.consolidate({
+              downloadStage: o("WAWebMediaTypes").DownloadStage.NEED_POKE,
+            }),
+            e.name !== o("WAAbortError").ABORT_ERROR && s(e),
+            e.name === o("WAAbortError").ABORT_ERROR ? L : Z)
+          )
+            throw e;
+        }
+        function j() {
+          ee && e.throwIfAborted();
+        }
+        function Q() {
+          return ee ? e : new AbortController().signal;
+        }
+        function Y() {
+          if (!ee) return J();
+          (j(), (n = !0));
+        }
+        async function J() {
+          try {
+            j();
+          } catch (e) {
+            return x(r("getErrorSafe")(e));
+          }
+          B.clearDownloadPromise(W);
+          var t = {
+            mimetype: q,
+            mediaObject: B,
+            downloadEvenIfExpensive: !1,
+            mediaType: W,
+            rmrReason: H,
+            rmrData: V,
+            downloadOrigin: D,
+            isFinalRmrRetry: !0,
+            isVcardOverMmsDocument: F,
+            mode: U,
+            isAutoDownload: P,
+            chatWid: E,
+            experienceIds: $,
+            downloadQplContext: { qpl: ne, rmrRetryCount: re + 1 },
+          };
+          return ee
+            ? w(
+                babelHelpers.extends({}, t, {
+                  isViewOnce: O,
+                  shouldSequenceDownload: X,
+                  shouldThrow: Z,
+                  signal: e,
                 }),
-                e instanceof o("WAWebMediaLoadErrors").MediaLoadError)
-              ) {
+                {
+                  callerSignals: a,
+                  shouldStoreInMemory: _e.shouldStoreInMemory,
+                  shouldThrowOnAbort: L,
+                },
+              )
+            : M(t);
+        }
+        var te = l()
+          .catch(async function (e) {
+            if (
+              ((B.lastDownloadFailureResult = o(
+                "WAWebWamMediaMetricUtils",
+              ).getMetricDownloadErrorResultType(r("getErrorSafe")(e))),
+              de == null ||
+                !z({
+                  downloadEvenIfExpensive: k,
+                  error: e,
+                  isFinalRmrRetry: A,
+                  mediaType: W,
+                  mode: U,
+                }))
+            )
+              throw e;
+            return (
+              o("WALogger").WARN(
+                C ||
+                  (C = babelHelpers.taggedTemplateLiteralLoose([
+                    "[media-download] hash mismatch, requesting re-upload, type: ",
+                    "",
+                  ])),
+                W,
+              ),
+              de.markWhetherOnServer(!1),
+              j(),
+              ne.addPoint("hash_mismatch_rmr_start"),
+              await o("WAWebDownloadManager").downloadManager.rmr({
+                mediaObject: B,
+                signal: Q(),
+                rmrReason: H,
+                rmrData: V,
+              }),
+              ne.addPoint("hash_mismatch_rmr_end"),
+              Y()
+            );
+          })
+          .catch(
+            (t = o("WAFilteredCatch")).filteredCatch(
+              o("WAWebMmsClientErrors").MediaNotFoundError,
+              async function (e) {
+                if (!de || (de.markWhetherOnServer(!1), !k)) throw e;
+                return (
+                  j(),
+                  ne.addPoint("media_not_found_rmr_start"),
+                  await o("WAWebDownloadManager").downloadManager.rmr({
+                    mediaObject: B,
+                    signal: Q(),
+                    rmrReason: H,
+                    rmrData: V,
+                  }),
+                  ne.addPoint("media_not_found_rmr_end"),
+                  Y()
+                );
+              },
+            ),
+          )
+          .catch(
+            t.filteredCatch(
+              o("WAWebMediaLoadErrors").MediaUnsupportedError,
+              function (e) {
                 if (
-                  (o("WALogger").WARN(
-                    h ||
-                      (h = babelHelpers.taggedTemplateLiteralLoose([
+                  ((i = e),
+                  o("WAWebMediaDownloadPromiseCache").endDownloadQplWithError(
+                    ne,
+                    e,
+                  ),
+                  B.consolidate({
+                    downloadStage:
+                      o("WAWebMediaTypes").DownloadStage.ERROR_UNSUPPORTED,
+                  }),
+                  o("WALogger").WARN(
+                    b ||
+                      (b = babelHelpers.taggedTemplateLiteralLoose([
                         "downloadMedia: media unsupported error: ",
                         ", ",
                         ", ",
@@ -880,143 +894,192 @@ __d(
                       ])),
                     e.name,
                     e.message,
-                    N || "",
+                    q || "",
                   ),
-                  o("WALogger")
-                    .ERROR(
-                      y ||
-                        (y = babelHelpers.taggedTemplateLiteralLoose([
-                          "Assertion failed!",
-                        ])),
-                    )
-                    .catching(e)
-                    .tags("non-sad")
-                    .sendLogs("downloadMedia: media load error:", {
-                      sampling: 0,
-                    }),
-                  H)
+                  e instanceof
+                    o("WAWebReceivedStickerLimits").StickerExceedsLimitsError ||
+                    o("WALogger")
+                      .ERROR(
+                        v ||
+                          (v = babelHelpers.taggedTemplateLiteralLoose([
+                            "Assertion failed!",
+                          ])),
+                      )
+                      .catching(e)
+                      .tags("non-sad")
+                      .sendLogs("downloadMedia: media unsupported error:"),
+                  Z)
                 )
                   throw e;
-                return;
-              }
-              if (
-                e instanceof
-                o("WAWebMediaLoadErrors").TranscodeBlobTooLargeError
-              ) {
+              },
+            ),
+          )
+          .catch(
+            t.filteredCatch(
+              o("WAWebDownloadManagerErrors").MediaNotOnPhone,
+              function (e) {
                 if (
-                  (o("WALogger").WARN(
-                    C ||
-                      (C = babelHelpers.taggedTemplateLiteralLoose([
-                        "downloadMedia: error: ",
-                        ", ",
-                        "",
-                      ])),
-                    e.message,
-                    N || "",
+                  ((i = e),
+                  o("WAWebMediaDownloadPromiseCache").endDownloadQplWithError(
+                    ne,
+                    e,
                   ),
-                  o("WALogger")
-                    .ERROR(
-                      b ||
-                        (b = babelHelpers.taggedTemplateLiteralLoose([
-                          "Assertion failed!",
-                        ])),
-                    )
-                    .catching(e)
-                    .tags("non-sad")
-                    .sendLogs("downloadMedia: transcode blob too large", {
-                      sampling: 0,
-                    }),
-                  H)
+                  B.consolidate({
+                    downloadStage:
+                      o("WAWebMediaTypes").DownloadStage.ERROR_MISSING,
+                  }),
+                  Z)
                 )
                   throw e;
-                return;
-              }
+              },
+            ),
+          )
+          .catch(
+            t.filteredCatch([I, T], function (e) {
               if (
-                e instanceof o("WAWebMediaLoadErrors").UnableToPlayVideoError
-              ) {
-                if (
-                  (o("WALogger").WARN(
-                    v ||
-                      (v = babelHelpers.taggedTemplateLiteralLoose([
-                        "downloadMedia: error: ",
-                        ", ",
-                        "",
-                      ])),
-                    e.message,
-                    N || "",
-                  ),
-                  o("WALogger")
-                    .ERROR(
-                      S ||
-                        (S = babelHelpers.taggedTemplateLiteralLoose([
-                          "Assertion failed!",
-                        ])),
-                    )
-                    .catching(e)
-                    .tags("non-sad")
-                    .sendLogs("downloadMedia: unable to play video", {
-                      sampling: 0,
-                    }),
-                  H)
-                )
-                  throw e;
-                return;
-              }
-              if (e.name === o("WAAbortError").ABORT_ERROR) {
-                if (H) throw e;
-                return;
-              }
-              if (
-                (o("WALogger").LOG(
-                  R ||
-                    (R = babelHelpers.taggedTemplateLiteralLoose([
-                      "downloadMedia: error",
-                    ])),
+                ((i = e),
+                o("WAWebMediaDownloadPromiseCache").endDownloadQplWithError(
+                  ne,
+                  e,
                 ),
-                H)
+                B.consolidate({
+                  downloadStage:
+                    o("WAWebMediaTypes").DownloadStage.ERROR_MISSING,
+                }),
+                !(
+                  e === I && W === o("WAWebMmsMediaTypes").MEDIA_TYPES.STICKER
+                ) &&
+                  (o("WALogger").WARN(
+                    S ||
+                      (S = babelHelpers.taggedTemplateLiteralLoose([
+                        "Unexpected download error: ",
+                        "",
+                      ])),
+                    e.name,
+                  ),
+                  o("WALogger")
+                    .ERROR(
+                      R ||
+                        (R = babelHelpers.taggedTemplateLiteralLoose([
+                          "Assertion failed!",
+                        ])),
+                    )
+                    .tags("non-sad")
+                    .sendLogs("unexpected download error: " + e.name),
+                  Z))
               )
                 throw e;
-            })
-            .then(function () {
-              K.isActive() && K.endSuccess();
-            })
-            .finally(function () {
-              $.clearDownloadPromise(P);
-            });
-        return (x.set(W, ue), $.setDownloadPromise(W, P), W);
+            }),
+          )
+          .catch(
+            t.filteredCatch(
+              [
+                o("WAWebMediaFileErrors").MediaDecryptionError,
+                o("WAWebMediaFileErrors").MediaHashMismatch,
+              ],
+              function (e) {
+                ((i = e),
+                  o("WAWebMediaDownloadPromiseCache").endDownloadQplWithError(
+                    ne,
+                    e,
+                  ));
+                var t = B.progressiveStage;
+                if (
+                  (pe.abort(),
+                  B.consolidate({
+                    downloadStage: o("WAWebMediaTypes").DownloadStage.NEED_POKE,
+                    progressiveStage: null,
+                  }),
+                  B.notifyMsgsAsync(),
+                  B.delete("download_error"),
+                  o(
+                    "WAWebCryptoImageStreamer",
+                  ).deleteFromInMemoryMediaBlobCache(oe, t),
+                  Z)
+                )
+                  throw e;
+              },
+            ),
+          )
+          .catch(
+            t.filteredCatch(
+              [o("WAWebHttpErrors").MmsDownloadFilehashMismatchError],
+              function (e) {
+                ((i = e),
+                  o("WAWebMediaDownloadPromiseCache").endDownloadQplWithError(
+                    ne,
+                    e,
+                  ));
+                var t = B.progressiveStage;
+                (pe.abort(), B.hashMismatchRetryCount++);
+                var n = 10,
+                  r = B.hashMismatchRetryCount >= n;
+                if (
+                  (B.consolidate({
+                    downloadStage: r
+                      ? o("WAWebMediaTypes").DownloadStage.ERROR_MISSING
+                      : o("WAWebMediaTypes").DownloadStage.NEED_POKE,
+                    progressiveStage: null,
+                  }),
+                  B.notifyMsgsAsync(),
+                  B.delete("download_error"),
+                  o(
+                    "WAWebCryptoImageStreamer",
+                  ).deleteFromInMemoryMediaBlobCache(oe, t),
+                  Z)
+                )
+                  throw e;
+              },
+            ),
+          )
+          .catch(x)
+          .then(function () {
+            if (n) return J();
+            ne.isActive() && ne.endSuccess();
+          })
+          .finally(function () {
+            ee
+              ? o("WAWebMediaDownloadPromiseState").clearOwnedDownloadPromise({
+                  mediaObject: B,
+                  mediaType: W,
+                  downloadPromise: te,
+                })
+              : B.clearDownloadPromise(W);
+          });
+        return (
+          o("WAWebMediaDownloadPromiseState").rememberDownloadPromise({
+            downloadPromise: te,
+            downloadPromiseConfig: _e,
+          }),
+          B.setDownloadPromise(te, W),
+          te
+        );
       }).catch(function (e) {
-        throw (A(K, e), e);
+        throw (
+          o("WAWebMediaDownloadPromiseCache").endDownloadQplWithError(ne, e),
+          e
+        );
       });
     }
-    function A(e, t) {
-      if (e.isActive()) {
-        var n = r("getErrorSafe")(t);
-        if (n.name === o("WAAbortError").ABORT_ERROR) {
-          e.endCancel(void 0, { string: { earlyExitReason: "aborted" } });
-          return;
-        }
-        e.endFailWithError("download_failed", n.message);
-      }
+    function A(e) {
+      return O(e, /animation\/animation.json$/);
     }
     function F(e) {
-      return B(e, /animation\/animation.json$/);
+      return O(e, /animation\/animation_secondary.json$/);
     }
-    function O(e) {
-      return B(e, /animation\/animation_secondary.json$/);
-    }
-    function B(e, t) {
+    function O(e, t) {
       var n = Object.keys(e).find(function (e) {
         return t.test(e);
       });
       return n != null ? e[n] : void 0;
     }
-    async function W(e) {
+    async function B(e) {
       return o("WAWebMediaBoundedUnzip").unzipBlobWithLimits(
         e,
         o("WAWebMediaBoundedUnzip").LOTTIE_ZIP_LIMITS,
       );
     }
-    async function q(e, t) {
+    async function W(e, t) {
       try {
         var n = new (o("WAWebStickerLatencyWamEvent").StickerLatencyWamEvent)({
             size: e.size,
@@ -1024,8 +1087,8 @@ __d(
               .STICKER_LATENCY_ACTION.DECOMPRESSION,
           }),
           a = self.performance.now(),
-          i = await W(e),
-          l = F(i);
+          i = await B(e),
+          l = A(i);
         if (!l) throw r("err")("animationContents missing");
         var s = new TextDecoder("utf-8").decode(l),
           u = await o("WAWebStickerUtils").isLottieStickerFirstParty(i, s);
@@ -1039,7 +1102,7 @@ __d(
           n.commit());
         var c = null;
         try {
-          var d = O(i);
+          var d = F(i);
           if (d) {
             var m = new TextDecoder("utf-8").decode(d),
               p = await o(
@@ -1071,7 +1134,7 @@ __d(
         );
       }
     }
-    async function U(e) {
+    async function q(e) {
       var t = e.mediaObject,
         n = e.mediaType,
         a = e.mimetype,
@@ -1079,7 +1142,7 @@ __d(
       if (
         !r("isStringNullOrEmpty")(i) &&
         t.downloadStage === o("WAWebMediaTypes").DownloadStage.INIT &&
-        !(await G(t))
+        !(await H(t))
       ) {
         var l = o("WAWebMediaInMemoryBlobCache").InMemoryMediaBlobCache.get(i),
           s = new AbortController();
@@ -1145,16 +1208,16 @@ __d(
         }
       }
     }
-    function V(e, t) {
+    function U(e, t) {
       return !!(e && t && e.length >= 2 && e.length * 10 === t.byteLength);
     }
-    function H(e) {
+    function V(e) {
       var t = e.mediaObject,
         n = e.mimetype,
         a = e.scanLengths,
         i = e.scansSidecar,
         l = e.signal;
-      if (!V(a, i)) return null;
+      if (!U(a, i)) return null;
       var s = new (o(
         "WAWebWebcProgressiveImageWamEvent",
       ).WebcProgressiveImageWamEvent)({ webcFirstRenderScans: 0 });
@@ -1179,7 +1242,7 @@ __d(
         },
       };
     }
-    async function G(e) {
+    async function H(e) {
       if (!e.mediaBlob) return !1;
       var t = await e.mediaBlob.validate();
       return t
@@ -1194,7 +1257,7 @@ __d(
           e.notifyMsgsAsync(),
           !1);
     }
-    function z(e) {
+    function G(e) {
       return (
         e === o("WAWebMmsMediaTypes").MEDIA_TYPES.PTT ||
         e === o("WAWebMmsMediaTypes").MEDIA_TYPES.NEWSLETTER_PTT ||
@@ -1202,7 +1265,7 @@ __d(
         e === o("WAWebMmsMediaTypes").MEDIA_TYPES.NEWSLETTER_AUDIO
       );
     }
-    function j(e) {
+    function z(e) {
       var t = e.downloadEvenIfExpensive,
         n = e.error,
         r = e.isFinalRmrRetry,
@@ -1213,13 +1276,13 @@ __d(
         i === "manual" &&
         r !== !0 &&
         o("WAWebMediaCryptoEligibilityUtils").isRmrSupportedForMediaType(a) &&
-        K(n) &&
+        j(n) &&
         o("WAWebABProps").getABPropConfigValue(
           "wa_web_media_download_rmr_on_hash_mismatch_enabled",
         )
       );
     }
-    function K(e) {
+    function j(e) {
       return e instanceof
         o("WAWebHttpErrors").MmsDownloadFilehashMismatchError ||
         e instanceof o("WAWebMediaFileErrors").MediaHashMismatch
@@ -1232,14 +1295,14 @@ __d(
                 o("WAWebMediaFileErrors").PLAINTEXT_HASH_MISMATCH_ERROR,
               ));
     }
-    function Q(e) {
+    function K(e) {
       return (
         e === o("WAWebMmsMediaTypes").MEDIA_TYPES.STICKER ||
         e === o("WAWebMmsMediaTypes").MEDIA_TYPES.NEWSLETTER_STICKER
       );
     }
-    async function X(e, t, n) {
-      if (!Q(t) || e.contentInfo.stickerSoundSha256 !== void 0) return !0;
+    async function Q(e, t, n) {
+      if (!K(t) || e.contentInfo.stickerSoundSha256 !== void 0) return !0;
       var r = n.forceToBlob();
       if (r.type === o("WAWebStickerMimeUtils").WhatsAppLottieStickerMimeType)
         return (e.consolidate({ stickerSoundSha256: null }), !0);
@@ -1269,12 +1332,12 @@ __d(
     }
     ((l.NoEntryAfterRMR = I),
       (l.MissingEncFilehash = T),
-      (l.cancelDownloadMedia = $),
-      (l.manuallySetMedia = P),
-      (l.downloadMedia = w),
-      (l.getContentsOfLottieJSONFile = F),
-      (l.extractBothLottieJSON = q),
-      (l.checkExistence = U));
+      (l.cancelDownloadMedia = x),
+      (l.manuallySetMedia = $),
+      (l.downloadMedia = M),
+      (l.getContentsOfLottieJSONFile = A),
+      (l.extractBothLottieJSON = W),
+      (l.checkExistence = q));
   },
   98,
 );

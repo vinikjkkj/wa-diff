@@ -4,6 +4,7 @@ __d(
     "WALogger",
     "WAWebNoop",
     "WAWebPonyfillsCryptoRandomUUID",
+    "WAWebProtobufsAICommon.pb",
     "WAWebProtobufsDeviceCapabilities.pb",
     "WAWebUserPrefsDeviceCapabilities",
     "WAWebUserPrefsIndexedDBStorage",
@@ -12,21 +13,21 @@ __d(
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s;
-    function u() {
+    var e, s, u;
+    function c() {
       var e = r("WAWebUserPrefsStore").get(
           o("WAWebUserPrefsKeys").MD_KEYS.BOT_LIST_LAST_REQUESTED_TIMESTAMP,
         ),
         t = typeof e == "number" ? e : 0;
       return t;
     }
-    function c(e) {
+    function d(e) {
       r("WAWebUserPrefsStore").set(
         o("WAWebUserPrefsKeys").MD_KEYS.BOT_LIST_LAST_REQUESTED_TIMESTAMP,
         e,
       );
     }
-    function d() {
+    function m() {
       var e,
         t = o(
           "WAWebUserPrefsDeviceCapabilities",
@@ -36,17 +37,17 @@ __d(
         : o("WAWebProtobufsDeviceCapabilities.pb")
             .DeviceCapabilities$AiThread$SupportLevel.NONE;
     }
-    function m() {
+    function p() {
       return (
         o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.get(
           o("WAWebUserPrefsKeys").KEYS.WA_WEB_HAS_EVER_HAD_META_AI_THREAD,
         ) === !0
       );
     }
-    async function p() {
+    async function _() {
       return (
         await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.init(),
-        m()
+        p()
           ? !1
           : (await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
               o("WAWebUserPrefsKeys").KEYS.WA_WEB_HAS_EVER_HAD_META_AI_THREAD,
@@ -55,7 +56,7 @@ __d(
             !0)
       );
     }
-    function _() {
+    function f() {
       var e;
       return (e = o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.get(
         o("WAWebUserPrefsKeys").KEYS.WA_WEB_META_AI_THREAD_LIST_LAST_SYNC_TS,
@@ -63,13 +64,13 @@ __d(
         ? e
         : 0;
     }
-    function f(e) {
+    function g(e) {
       return o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
         o("WAWebUserPrefsKeys").KEYS.WA_WEB_META_AI_THREAD_LIST_LAST_SYNC_TS,
         e,
       );
     }
-    function g() {
+    function h() {
       var e;
       return (e = o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.get(
         o("WAWebUserPrefsKeys").KEYS.WA_WEB_META_AI_BOT_SESSION_LAST_CLEANUP_TS,
@@ -77,46 +78,46 @@ __d(
         ? e
         : 0;
     }
-    function h(e) {
+    function y(e) {
       return o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.set(
         o("WAWebUserPrefsKeys").KEYS.WA_WEB_META_AI_BOT_SESSION_LAST_CLEANUP_TS,
         e,
       );
     }
-    var y = "WAWebLoggedAiResponseViews",
-      C = 2e3;
-    function b(e) {
-      return L().includes(e);
+    var C = "WAWebLoggedAiResponseViews",
+      b = 2e3;
+    function v(e) {
+      return E().includes(e);
     }
-    var v = Promise.resolve();
-    function S(e) {
-      var t = v.then(function () {
-        return R(e);
+    var S = Promise.resolve();
+    function R(e) {
+      var t = S.then(function () {
+        return L(e);
       });
-      return ((v = t.catch(r("WAWebNoop"))), t);
+      return ((S = t.catch(r("WAWebNoop"))), t);
     }
-    async function R(e) {
+    async function L(e) {
       await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.init();
-      var t = L();
+      var t = E();
       if (!t.includes(e)) {
-        var n = [].concat(t, [e]).slice(-C);
-        await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.setOrThrow(y, n);
+        var n = [].concat(t, [e]).slice(-b);
+        await o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.setOrThrow(C, n);
       }
     }
-    function L() {
+    function E() {
       var e;
-      return (e = o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.get(y)) !=
+      return (e = o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.get(C)) !=
         null
         ? e
         : [];
     }
-    function E() {
+    function k() {
       return o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.get(
         o("WAWebUserPrefsKeys").KEYS.WA_WEB_META_AI_SESSION_ID,
       );
     }
-    function k(t) {
-      var n = E();
+    function I(t) {
+      var n = k();
       if (n != null) return n;
       t !== "meta_ai_entry" &&
         o("WALogger")
@@ -136,43 +137,71 @@ __d(
             o("WAWebUserPrefsKeys").KEYS.WA_WEB_META_AI_SESSION_ID,
             a,
           )
-          .catch(T),
+          .catch(P),
         a
       );
     }
-    function I() {
+    function T() {
+      return o("WAWebProtobufsAICommon.pb").BotMetricsEntryPoint.cast(
+        o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.get(
+          o("WAWebUserPrefsKeys").KEYS.WA_WEB_LAST_BOT_METRICS_ENTRY_POINT,
+        ),
+      );
+    }
+    function D(e) {
+      o("WAWebUserPrefsIndexedDBStorage")
+        .userPrefsIdb.set(
+          o("WAWebUserPrefsKeys").KEYS.WA_WEB_LAST_BOT_METRICS_ENTRY_POINT,
+          e,
+        )
+        .catch($);
+    }
+    function x() {
       return o("WAWebUserPrefsIndexedDBStorage")
         .userPrefsIdb.remove(
           o("WAWebUserPrefsKeys").KEYS.WA_WEB_META_AI_SESSION_ID,
         )
-        .catch(T);
+        .catch(P);
     }
-    function T(e) {
+    function $(e) {
       o("WALogger")
         .WARN(
           s ||
             (s = babelHelpers.taggedTemplateLiteralLoose([
+              "[bot entry point] failed to store the last entry point",
+            ])),
+        )
+        .catching(r("getErrorSafe")(e))
+        .sendLogs("bot-last-entry-point-write-failed");
+    }
+    function P(e) {
+      o("WALogger")
+        .WARN(
+          u ||
+            (u = babelHelpers.taggedTemplateLiteralLoose([
               "[meta ai session] failed to store the session ID",
             ])),
         )
         .catching(r("getErrorSafe")(e))
         .sendLogs("meta-ai-session-id-write-failed");
     }
-    ((l.getBotListLastRequestedTimestamp = u),
-      (l.setBotListLastRequestedTimestamp = c),
-      (l.getPrimaryAiThreadSupportLevelFromLocalStorage = d),
-      (l.hasEverHadMetaAiThread = m),
-      (l.markHasEverHadMetaAiThread = p),
-      (l.getMetaAiThreadListLastSyncTs = _),
-      (l.setMetaAiThreadListLastSyncTs = f),
-      (l.getMetaAiBotSessionLastCleanupTs = g),
-      (l.setMetaAiBotSessionLastCleanupTs = h),
-      (l.LOGGED_AI_RESPONSE_VIEWS_KEY = y),
-      (l.hasLoggedAiResponseView = b),
-      (l.recordLoggedAiResponseView = S),
-      (l.getMetaAiSessionId = E),
-      (l.getOrCreateMetaAiSessionId = k),
-      (l.clearMetaAiSessionId = I));
+    ((l.getBotListLastRequestedTimestamp = c),
+      (l.setBotListLastRequestedTimestamp = d),
+      (l.getPrimaryAiThreadSupportLevelFromLocalStorage = m),
+      (l.hasEverHadMetaAiThread = p),
+      (l.markHasEverHadMetaAiThread = _),
+      (l.getMetaAiThreadListLastSyncTs = f),
+      (l.setMetaAiThreadListLastSyncTs = g),
+      (l.getMetaAiBotSessionLastCleanupTs = h),
+      (l.setMetaAiBotSessionLastCleanupTs = y),
+      (l.LOGGED_AI_RESPONSE_VIEWS_KEY = C),
+      (l.hasLoggedAiResponseView = v),
+      (l.recordLoggedAiResponseView = R),
+      (l.getMetaAiSessionId = k),
+      (l.getOrCreateMetaAiSessionId = I),
+      (l.getStoredBotMetricsEntryPoint = T),
+      (l.storeBotMetricsEntryPoint = D),
+      (l.clearMetaAiSessionId = x));
   },
   98,
 );

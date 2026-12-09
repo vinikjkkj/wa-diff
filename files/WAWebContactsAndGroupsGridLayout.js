@@ -25,20 +25,20 @@ __d(
       return n;
     }
     function c(e, t, n) {
-      var r = d(n.key, n.isRTL),
+      var r = m(n.key, n.isRTL),
         o = n.isCtrl ? null : t.row;
       return r === "next"
-        ? m(e, t)
+        ? p(e, t)
         : r === "previous"
-          ? p(e, t)
+          ? _(e, t)
           : r === "down"
-            ? _(e, t.row + 1, t.column)
+            ? f(e, t.row + 1, t.column)
             : r === "up"
-              ? _(e, t.row - 1, t.column)
+              ? f(e, t.row - 1, t.column)
               : r === "start"
-                ? _(e, o != null ? o : 0, 0)
+                ? f(e, o != null ? o : 0, 0)
                 : r === "end"
-                  ? _(e, o != null ? o : e.length - 1, 1 / 0)
+                  ? f(e, o != null ? o : e.length - 1, 1 / 0)
                   : r === null
                     ? null
                     : (function () {
@@ -48,7 +48,19 @@ __d(
                         );
                       })();
     }
-    function d(e, t) {
+    function d(e, t, n, r) {
+      var o = { column: 0, row: t };
+      return (function (t) {
+        if (t === "next" || t === "down") return o;
+        if (t === "previous" || t === "up") return _(e, o);
+        if (t === "start" || t === "end" || t === null) return null;
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            t,
+        );
+      })(m(n, r));
+    }
+    function m(e, t) {
       return e === "ArrowRight"
         ? t
           ? "previous"
@@ -67,7 +79,7 @@ __d(
                   ? "end"
                   : null;
     }
-    function m(e, t) {
+    function p(e, t) {
       var n = t.column,
         r = t.row;
       return n + 1 < e[r]
@@ -76,7 +88,7 @@ __d(
           ? { column: 0, row: r + 1 }
           : null;
     }
-    function p(e, t) {
+    function _(e, t) {
       var n = t.column,
         r = t.row;
       return n > 0
@@ -85,7 +97,7 @@ __d(
           ? { column: e[r - 1] - 1, row: r - 1 }
           : null;
     }
-    function _(e, t, n) {
+    function f(e, t, n) {
       return t < 0 || t >= e.length
         ? null
         : { column: Math.min(n, e[t] - 1), row: t };
@@ -93,7 +105,8 @@ __d(
     ((l.GRID_ROW_PITCH = e),
       (l.getGridColumnCount = s),
       (l.getGridRows = u),
-      (l.getGridMove = c));
+      (l.getGridMove = c),
+      (l.getLetterMove = d));
   },
   98,
 );

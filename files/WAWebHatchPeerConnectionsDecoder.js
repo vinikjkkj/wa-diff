@@ -476,33 +476,43 @@ __d(
     }
     function W(e) {
       var t,
-        n = (function (e) {
+        n,
+        r = (function (e) {
           return e === "enabled"
             ? "enabled"
             : e === "management_only"
               ? "management_only"
               : "unavailable";
         })(o("WAWebHatchJsonReaders").readString(e, "availability")),
-        r =
+        a =
           (t = o("WAWebHatchJsonReaders").readArray(e, "allowed_operations")) !=
           null
             ? t
             : [],
-        a =
-          n === "enabled" &&
+        i =
+          r === "enabled" &&
           o("WAWebHatchJsonReaders").readBool(e, "supported") === !0 &&
           o("WAWebHatchJsonReaders").readBool(
             o("WAWebHatchJsonReaders").readObject(e, "features"),
             "pairing",
           ) === !0;
       return {
-        availability: n,
-        canAccept: a && r.includes("accept_invitation"),
+        availability: r,
+        canAccept: i && a.includes("accept_invitation"),
         canConfirm:
-          a &&
-          r.includes("read_safety_code") &&
-          r.includes("confirm_safety_code"),
-        canInvite: a && r.includes("create_invitation"),
+          i &&
+          a.includes("read_safety_code") &&
+          a.includes("confirm_safety_code"),
+        canInvite: i && a.includes("create_invitation"),
+        ownMuseId:
+          (n = q(
+            o("WAWebHatchJsonReaders").readString(
+              o("WAWebHatchJsonReaders").readObject(e, "identity"),
+              "muse_id",
+            ),
+          )) != null
+            ? n
+            : void 0,
       };
     }
     function q(e) {

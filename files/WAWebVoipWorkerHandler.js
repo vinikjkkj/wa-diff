@@ -155,22 +155,32 @@ __d(
           t.notifyWebP2PChannelReady(p(a.active), p(a.useIPv6));
           return;
         }
+        if (i === "setWebCodecsAv1EncodeSupport") {
+          o("WAWebVoipAv1SupportWasm").applyAv1EncodeCheckToWasm(
+            t,
+            p(a.supported),
+          );
+          return;
+        }
         if (i === "voipInit") {
+          var f;
           (_(t, a.abProps),
-            o("WAWebVoipAv1SupportWasm").applyAv1DecodeSupportToWasm(
+            (f = o("WAWebVoipAv1SupportWasm")).applyAv1DecodeSupportToWasm(
               t,
-              o("WAWebVoipAv1SupportWasm").av1SupportFromRpcArgs(
-                a.av1DecodeSupport,
-              ),
+              f.av1SupportFromRpcArgs(a.av1DecodeSupport),
+            ),
+            f.applyAv1EncodeSupportToWasm(
+              t,
+              f.av1SupportFromRpcArgs(a.av1EncodeSupport),
             ),
             t.setABPropString("self_country_code", d(a.selfCountryCode)),
             t.setABPropString(
               "self_abprop_bucket_id_list",
               d(a.selfAbpropBucketIdList),
             ));
-          var f = t.initVoipStack(d(a.selfJid), d(a.selfUserJid), d(a.selfLid));
-          if (f !== 0)
-            throw r("err")("voip: initVoipStack failed with status " + f);
+          var h = t.initVoipStack(d(a.selfJid), d(a.selfUserJid), d(a.selfLid));
+          if (h !== 0)
+            throw r("err")("voip: initVoipStack failed with status " + h);
           o(
             "WAWebVoipSoftwareVideoCodecRequest",
           ).setSoftwareVideoCodecPreferenceOnWasm(
@@ -180,32 +190,32 @@ __d(
           return;
         }
         if (i === "startCall") {
-          var h = e(t, a.deviceJids),
-            y = u(t, a.tcToken);
+          var y = e(t, a.deviceJids),
+            C = u(t, a.tcToken);
           try {
             t.startVoipCall(
               d(a.peerJid),
-              h,
+              y,
               d(a.callId),
               p(a.useVideo),
               d(a.phoneNumberJid),
               p(a.isFromDialer),
-              y,
+              C,
             );
           } finally {
-            (h.delete(), y.delete());
+            (y.delete(), C.delete());
           }
           return;
         }
         if (i === "startGroupCall") {
-          var C = e(t, a.pnUserJids),
-            b = e(t, a.lidUserJids),
-            v = e(t, a.deviceJidsCsv);
+          var b = e(t, a.pnUserJids),
+            v = e(t, a.lidUserJids),
+            S = e(t, a.deviceJidsCsv);
           try {
             return t.startVoipGroupCall(
-              C,
               b,
               v,
+              S,
               d(a.callId),
               p(a.useVideo),
               d(a.groupJid),
@@ -218,7 +228,7 @@ __d(
               d(a.username),
             );
           } finally {
-            (C.delete(), b.delete(), v.delete());
+            (b.delete(), v.delete(), S.delete());
           }
           break e;
         }
@@ -263,17 +273,17 @@ __d(
           return;
         }
         if (i === "joinOngoingCall") {
-          var S = e(t, a.groupParticipantsPnUserJid),
-            R = e(t, a.groupParticipantsLidUserJid),
-            L = e(t, a.groupParticipantsDeviceJidsCsv);
+          var R = e(t, a.groupParticipantsPnUserJid),
+            L = e(t, a.groupParticipantsLidUserJid),
+            E = e(t, a.groupParticipantsDeviceJidsCsv);
           try {
             return t.joinVoipOngoingCall(
               d(a.callId),
               d(a.callCreatorJid),
               d(a.initialPeerJid),
-              S,
               R,
               L,
+              E,
               p(a.hasVideo),
               d(a.groupJid),
               m(a.initialGroupTransactionId),
@@ -287,7 +297,7 @@ __d(
               p(a.isDeviceSwitch),
             );
           } finally {
-            (S.delete(), R.delete(), L.delete());
+            (R.delete(), L.delete(), E.delete());
           }
           break e;
         }
@@ -300,14 +310,14 @@ __d(
             p(a.mute),
           );
         if (i === "joinVoiceChat") {
-          var E = [];
+          var k = [];
           try {
             return t.joinVoipVoiceChat(
               d(a.callId),
               d(a.callCreatorJid),
-              e(t, a.groupParticipantsPnUserJid, E),
-              e(t, a.groupParticipantsLidUserJid, E),
-              e(t, a.groupParticipantsDeviceJidsCsv, E),
+              e(t, a.groupParticipantsPnUserJid, k),
+              e(t, a.groupParticipantsLidUserJid, k),
+              e(t, a.groupParticipantsDeviceJidsCsv, k),
               d(a.groupJid),
               m(a.initialGroupTransactionId),
               p(a.callCreatorIsNotContact),
@@ -316,7 +326,7 @@ __d(
               p(a.isDeviceSwitch),
             );
           } finally {
-            E.forEach(function (e) {
+            k.forEach(function (e) {
               return e.delete();
             });
           }
@@ -344,7 +354,7 @@ __d(
             d(a.pushName),
           );
         if (i === "handleIncomingSignalingOffer") {
-          var k = u(t, a.tcToken);
+          var I = u(t, a.tcToken);
           try {
             t.handleIncomingSignalingOffer(
               d(a.b64Stanza),
@@ -355,15 +365,15 @@ __d(
               p(a.msgOffline),
               p(a.isOfferNotContact),
               d(a.peerJid),
-              k,
+              I,
             );
           } finally {
-            k.delete();
+            I.delete();
           }
           return;
         }
         if (i === "handleIncomingSignalingMessage") {
-          var I = u(t, a.tcToken);
+          var T = u(t, a.tcToken);
           try {
             t.handleIncomingSignalingMessage(
               d(a.b64Stanza),
@@ -373,21 +383,6 @@ __d(
               d(a.msgTStr),
               p(a.msgOffline),
               d(a.peerJid),
-              I,
-            );
-          } finally {
-            I.delete();
-          }
-          return;
-        }
-        if (i === "handleIncomingSignalingAck") {
-          var T = u(t, a.tcToken);
-          try {
-            t.handleIncomingSignalingAck(
-              d(a.b64Stanza),
-              d(a.ackInfoError),
-              d(a.ackInfoType),
-              d(a.peerJid),
               T,
             );
           } finally {
@@ -395,12 +390,27 @@ __d(
           }
           return;
         }
-        if (i === "handleIncomingSignalingReceipt") {
+        if (i === "handleIncomingSignalingAck") {
           var D = u(t, a.tcToken);
           try {
-            t.handleIncomingSignalingReceipt(d(a.b64Stanza), d(a.peerJid), D);
+            t.handleIncomingSignalingAck(
+              d(a.b64Stanza),
+              d(a.ackInfoError),
+              d(a.ackInfoType),
+              d(a.peerJid),
+              D,
+            );
           } finally {
             D.delete();
+          }
+          return;
+        }
+        if (i === "handleIncomingSignalingReceipt") {
+          var x = u(t, a.tcToken);
+          try {
+            t.handleIncomingSignalingReceipt(d(a.b64Stanza), d(a.peerJid), x);
+          } finally {
+            x.delete();
           }
           return;
         }
@@ -410,8 +420,8 @@ __d(
           i === "handleIncomingSignalingAckFromHeap" ||
           i === "handleIncomingSignalingReceiptFromHeap"
         ) {
-          var x = i;
-          return g(t, x, a);
+          var $ = i;
+          return g(t, $, a);
         }
         if (i === "resendOfferOnDecryptionFailure") {
           t.resendOfferOnDecryptionFailure(d(a.peerJid), d(a.callId));
@@ -422,17 +432,17 @@ __d(
           return;
         }
         if (i === "handleOnTransportMessage") {
-          var $ = a.packet;
-          if ($ instanceof ArrayBuffer) {
-            var P = new Uint8Array($),
-              N = o("WAWebVoipWasmHeapBuffer").ensureHeapBuffer(
+          var P = a.packet;
+          if (P instanceof ArrayBuffer) {
+            var N = new Uint8Array(P),
+              M = o("WAWebVoipWasmHeapBuffer").ensureHeapBuffer(
                 t,
                 c,
-                P.byteLength,
+                N.byteLength,
               );
-            if (N === 0) return;
-            (t.GROWABLE_HEAP_U8().set(P, N),
-              t.handleOnMessageFromHeap(N, P.byteLength, d(a.ip), m(a.port)));
+            if (M === 0) return;
+            (t.GROWABLE_HEAP_U8().set(N, M),
+              t.handleOnMessageFromHeap(M, N.byteLength, d(a.ip), m(a.port)));
           }
           return;
         }
@@ -495,12 +505,12 @@ __d(
         if (i === "requestAuxiliaryKeyFrame")
           return t.requestAuxiliaryKeyFrame(d(a.userJid));
         if (i === "updateParticipantsRxSubscription") {
-          var M = e(t, a.participantJids),
-            w = s(t, a.videoQualities);
+          var w = e(t, a.participantJids),
+            A = s(t, a.videoQualities);
           try {
-            return t.updateParticipantsRxSubscription(M, w);
+            return t.updateParticipantsRxSubscription(w, A);
           } finally {
-            (M.delete(), w.delete());
+            (w.delete(), A.delete());
           }
           break e;
         }
@@ -509,14 +519,14 @@ __d(
           return;
         }
         if (i === "getNetworkConditionerState") {
-          var A = t.isTxNetworkConditionerOn(),
-            F = t.isRxNetworkConditionerOn(),
-            O = null,
-            B = null;
+          var F = t.isTxNetworkConditionerOn(),
+            O = t.isRxNetworkConditionerOn(),
+            B = null,
+            W = null;
           return (
-            A && (O = t.getCurrentTxNetworkConditionerParameters()),
-            F && (B = t.getCurrentRxNetworkConditionerParameters()),
-            { isTxOn: A, isRxOn: F, txParams: O, rxParams: B }
+            F && (B = t.getCurrentTxNetworkConditionerParameters()),
+            O && (W = t.getCurrentRxNetworkConditionerParameters()),
+            { isTxOn: F, isRxOn: O, txParams: B, rxParams: W }
           );
           break e;
         }
@@ -529,24 +539,11 @@ __d(
         }
         if (i === "isWebP2PEnabled") return t.isWebP2PEnabled(d(a.callId));
         if (i === "inviteToCall") {
-          var W = e(t, a.deviceJids);
+          var q = e(t, a.deviceJids);
           try {
             return t.inviteToCall(
               d(a.invitedParticipantPnUserJid),
               d(a.invitedParticipantLidUserJid),
-              W,
-            );
-          } finally {
-            W.delete();
-          }
-          break e;
-        }
-        if (i === "sendWave") {
-          var q = e(t, a.deviceJids);
-          try {
-            return t.sendWave(
-              d(a.participantPnUserJid),
-              d(a.participantLidUserJid),
               q,
             );
           } finally {
@@ -554,13 +551,26 @@ __d(
           }
           break e;
         }
-        if (i === "checkOngoingCalls") {
-          var U = e(t, a.callIds),
-            V = e(t, a.callCreatorJids);
+        if (i === "sendWave") {
+          var U = e(t, a.deviceJids);
           try {
-            t.checkOngoingCalls(U, V);
+            return t.sendWave(
+              d(a.participantPnUserJid),
+              d(a.participantLidUserJid),
+              U,
+            );
           } finally {
-            (U.delete(), V.delete());
+            U.delete();
+          }
+          break e;
+        }
+        if (i === "checkOngoingCalls") {
+          var V = e(t, a.callIds),
+            H = e(t, a.callCreatorJids);
+          try {
+            t.checkOngoingCalls(V, H);
+          } finally {
+            (V.delete(), H.delete());
           }
           return;
         }

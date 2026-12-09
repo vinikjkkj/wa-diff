@@ -22,6 +22,7 @@ __d(
         ).getExperimentTargetSampleExpoKeys(),
         o("WAWebVoipGatingUtils").isWebTransportEnabled(),
         o("WAWebABProps").getABPropConfigValue("enable_webcodec_av1_decode"),
+        o("WAWebABProps").getABPropConfigValue("enable_webcodec_av1_encode"),
         (s = !0));
     }
     l.logVoipInitABPropExposures = u;

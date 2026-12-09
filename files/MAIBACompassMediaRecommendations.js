@@ -170,7 +170,33 @@ __d(
         ? String(s._(/*BTDS*/ "", [s._param("ad name", t)]))
         : e.label;
     }
-    function S(e, t, n, r) {
+    function S(e, t, n) {
+      var r,
+        o = e.video_id,
+        a = o != null && o !== "",
+        i =
+          t &&
+          !a &&
+          (e.image_hash == null || e.image_hash === "") &&
+          e.compass_creative_id !== ""
+            ? e.compass_creative_id
+            : null,
+        l = a || (i != null && e.compass_creative_media_type === "VIDEO"),
+        s =
+          o != null && o !== ""
+            ? n || !_(e)
+              ? "video:" + o
+              : null
+            : i != null
+              ? "compass:" + i
+              : (r = e.image_hash) != null
+                ? r
+                : n
+                  ? C(e)
+                  : null;
+      return { compassCreativeID: i, isVideo: l, reuseKey: s };
+    }
+    function R(e, t, n, r) {
       (n === void 0 && (n = !1), r === void 0 && (r = !1));
       var o = [],
         a = new Map();
@@ -181,100 +207,83 @@ __d(
             s,
             d,
             m,
-            p,
-            f = e.target_ad_id,
-            g = e.video_id,
-            h = g != null && g !== "",
-            S =
-              t &&
-              !h &&
-              (e.image_hash == null || e.image_hash === "") &&
-              e.compass_creative_id !== ""
-                ? e.compass_creative_id
-                : null,
-            R = h || (S != null && e.compass_creative_media_type === "VIDEO"),
-            L =
-              g != null && g !== ""
-                ? r || !_(e)
-                  ? "video:" + g
-                  : null
-                : S != null
-                  ? "compass:" + S
-                  : (i = e.image_hash) != null
-                    ? i
-                    : r
-                      ? C(e)
-                      : null;
-          if (!(f == null || f === "")) {
-            var E = a.get(f);
-            if (E == null) {
-              var k, I;
+            p = e.target_ad_id,
+            _ = e.video_id,
+            f = _ != null && _ !== "",
+            g = S(e, t, r),
+            h = g.compassCreativeID,
+            C = g.isVideo,
+            R = g.reuseKey;
+          if (!(p == null || p === "")) {
+            var L = a.get(p);
+            if (L == null) {
+              var E, k;
               if (!n && o.length >= c) return;
-              var T = e.target_ad_minimum_new_media_selection_count;
-              ((E = o.length),
-                a.set(f, E),
+              var I = e.target_ad_minimum_new_media_selection_count;
+              ((L = o.length),
+                a.set(p, L),
                 o.push({
                   adCallToAction: e.target_ad_call_to_action,
                   adDestination: e.target_ad_destination,
                   adFormat: e.target_ad_format,
                   adHeadline: e.target_ad_headline,
-                  adID: f,
-                  adName: (k = e.target_ad_name) != null ? k : f,
+                  adID: p,
+                  adName: (E = e.target_ad_name) != null ? E : p,
                   adPrimaryText: e.target_ad_primary_text,
                   compassInsightUnitID: e.compass_insight_unit_id,
                   generationIDs: [],
                   generationStatus: e.generation_status,
                   generationStyles:
-                    (I = e.compass_generation_styles) != null ? I : [],
+                    (k = e.compass_generation_styles) != null ? k : [],
                   imageGenerationEligible:
                     e.target_ad_image_generation_eligible === !0,
                   isVideoOnly: e.target_ad_video_only === !0,
                   minimumNewMediaSelectionCount:
-                    T == null || (Number.isSafeInteger(T) && T > 0) ? T : null,
+                    I == null || (Number.isSafeInteger(I) && I > 0) ? I : null,
                   targetAdSetID: e.target_adset_id,
                   tiles: [],
                 }));
             }
-            var D = o[E],
-              x = e.generation_id,
-              $ = (l = D.generationIDs) != null ? l : [];
+            var T = o[L],
+              D = e.generation_id,
+              x = (i = T.generationIDs) != null ? i : [];
             if (
-              ((o[E] = babelHelpers.extends({}, D, {
+              ((o[L] = babelHelpers.extends({}, T, {
                 compassInsightUnitID:
-                  (s = D.compassInsightUnitID) != null
-                    ? s
+                  (l = T.compassInsightUnitID) != null
+                    ? l
                     : e.compass_insight_unit_id,
                 generationIDs:
-                  x != null && x !== "" && !$.includes(x)
-                    ? [].concat($, [x])
-                    : $,
-                generationStatus: y(D.generationStatus, e.generation_status),
+                  D != null && D !== "" && !x.includes(D)
+                    ? [].concat(x, [D])
+                    : x,
+                generationStatus: y(T.generationStatus, e.generation_status),
                 generationStyles: Array.from(
                   new Set(
                     [].concat(
-                      (d = D.generationStyles) != null ? d : [],
-                      (m = e.compass_generation_styles) != null ? m : [],
+                      (s = T.generationStyles) != null ? s : [],
+                      (d = e.compass_generation_styles) != null ? d : [],
                     ),
                   ),
                 ),
                 targetAdSetID:
-                  (p = D.targetAdSetID) != null ? p : e.target_adset_id,
+                  (m = T.targetAdSetID) != null ? m : e.target_adset_id,
               })),
-              !(L == null || L === ""))
+              !(R == null || R === ""))
             ) {
-              var P = o[E];
-              (!t && P.tiles.length >= u) ||
-                P.tiles.some(function (e) {
-                  return e.reuseKey === L;
+              var $ = o[L];
+              (!t && $.tiles.length >= u) ||
+                $.tiles.some(function (e) {
+                  return e.reuseKey === R;
                 }) ||
-                (o[E] = babelHelpers.extends({}, P, {
-                  tiles: [].concat(P.tiles, [
+                (o[L] = babelHelpers.extends({}, $, {
+                  tiles: [].concat($.tiles, [
                     babelHelpers.extends(
                       {
                         coverImageURL: e.image_url,
-                        coverVideoURL: S != null && R ? e.video_url : null,
+                        coverVideoURL: h != null && C ? e.video_url : null,
                       },
-                      S != null ? { compassCreativeID: S } : {},
+                      h != null ? { compassCreativeID: h } : {},
                       {
                         createdTime: e.created_time,
                         description: e.description,
@@ -282,7 +291,7 @@ __d(
                         generationStyle: e.generation_style,
                         isAIGenerated: e.badge === "AI",
                         isPreselected: e.selected_by_default === !0,
-                        isVideo: R,
+                        isVideo: C,
                         mediaSource:
                           r && e.media_source != null
                             ? {
@@ -293,8 +302,8 @@ __d(
                                 sourceID: e.media_source_id,
                               }
                             : null,
-                        previewReuseStatus: R ? null : b(e),
-                        previewVideoURL: R ? e.video_url : null,
+                        previewReuseStatus: C ? null : b(e),
+                        previewVideoURL: C ? e.video_url : null,
                         rank: r
                           ? {
                               broad: e.fit_broad,
@@ -308,13 +317,13 @@ __d(
                               total: e.rank_total != null ? e.rank_total : null,
                             }
                           : null,
-                        reuseKey: L,
+                        reuseKey: R,
                         sourceDescription: e.source_description,
                         sourceImageHash: e.source_image_hash,
                         sourceImageURL: e.source_image_url,
                         tileID: e.id,
                         title: v(e),
-                        videoID: h ? g : null,
+                        videoID: f ? _ : null,
                       },
                     ),
                   ]),
@@ -343,65 +352,65 @@ __d(
         })
       );
     }
-    function R(e) {
+    function L(e) {
       return typeof e == "string" && e !== "" ? e : null;
     }
-    function L(e) {
+    function E(e) {
       return e != null && typeof e == "object" && !Array.isArray(e) ? e : null;
     }
-    function E(e) {
+    function k(e) {
       try {
         return JSON.parse(e);
       } catch (e) {
         return null;
       }
     }
-    function k(e) {
-      var t = L(e == null || e === "" ? null : E(e));
+    function I(e) {
+      var t = E(e == null || e === "" ? null : k(e));
       if (t == null) return null;
       var n =
         typeof t.generated_creatives == "string"
-          ? E(t.generated_creatives)
+          ? k(t.generated_creatives)
           : t.generated_creatives;
       return {
         creatives: (Array.isArray(n) ? n : []).flatMap(function (e) {
-          var t = L(e);
+          var t = E(e);
           return t == null
             ? []
             : [
                 {
-                  compassInsightUnitID: R(t.compass_insight_unit_id),
-                  generationID: R(t.generation_id),
-                  generationStyle: R(t.generation_style),
-                  id: R(t.id),
-                  imageHash: R(t.image_hash),
-                  imageURL: R(t.image_url),
+                  compassInsightUnitID: L(t.compass_insight_unit_id),
+                  generationID: L(t.generation_id),
+                  generationStyle: L(t.generation_style),
+                  id: L(t.id),
+                  imageHash: L(t.image_hash),
+                  imageURL: L(t.image_url),
                   isOriginal: t.provenance === "original",
-                  videoID: R(t.video_id),
-                  videoURL: R(t.video_url),
+                  videoID: L(t.video_id),
+                  videoURL: L(t.video_url),
                 },
               ];
         }),
-        generationID: R(t.generation_id),
+        generationID: L(t.generation_id),
         hasFailedRequests: t.has_failed_requests === !0,
-        status: R(t.status),
+        status: L(t.status),
       };
     }
-    var I = {
+    var T = {
       failed: "FAILED",
       generating: "PENDING",
       processing: "PENDING",
       ready: "READY",
       unavailable: "UNAVAILABLE",
     };
-    function T(e) {
+    function D(e) {
       return (
         e.generation_status != null &&
         e.generation_status !== "READY" &&
         !g(e.image_hash, e.video_id, e.compass_creative_id)
       );
     }
-    function D(e) {
+    function x(e) {
       if (e.videoID != null)
         return {
           fields: { video_id: e.videoID },
@@ -433,11 +442,11 @@ __d(
         key: "compass://" + e.id,
       };
     }
-    function x(t, n) {
+    function $(t, n) {
       var r,
         o,
         a =
-          (r = I[(o = n.status) != null ? o : ""]) != null ? r : "UNAVAILABLE";
+          (r = T[(o = n.status) != null ? o : ""]) != null ? r : "UNAVAILABLE";
       if (a === "PENDING") return t;
       var i = a === "READY" && n.hasFailedRequests ? "FAILED" : a,
         l = new Set(
@@ -447,7 +456,7 @@ __d(
         );
       return t.flatMap(function (r) {
         var o = r.target_ad_id;
-        if (o == null || o === "" || !T(r)) return [r];
+        if (o == null || o === "" || !D(r)) return [r];
         var a = r.description,
           u = r.generation_status,
           c = r.id,
@@ -468,7 +477,7 @@ __d(
               i,
               u,
               c,
-              m = D(e),
+              m = x(e),
               g = m == null ? null : o + ":" + m.key,
               h = (t = e.generationStyle) != null ? t : "Creative Compass";
             if (
@@ -503,7 +512,7 @@ __d(
           h =
             g.length > 0 ||
             t.some(function (e) {
-              return e.target_ad_id === o && !T(e);
+              return e.target_ad_id === o && !D(e);
             }),
           y =
             r.target_ad_video_only === !0 && !h
@@ -523,9 +532,9 @@ __d(
       (l.isAdMediaSelectionComplete = h),
       (l.getPreviewOnlyKey = C),
       (l.getTileTitle = v),
-      (l.buildAdMediaRecommendationGroups = S),
-      (l.parseCompassGenerationResult = k),
-      (l.refreshCompassOptions = x));
+      (l.buildAdMediaRecommendationGroups = R),
+      (l.parseCompassGenerationResult = I),
+      (l.refreshCompassOptions = $));
   },
   226,
 );

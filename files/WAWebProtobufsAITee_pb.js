@@ -276,6 +276,7 @@ __d(
         userJid: [1, e.TYPES.STRING],
         labyrinthReadBundle: [2, e.TYPES.MESSAGE, N],
         userRootKey: [3, e.TYPES.BYTES],
+        identityToken: [4, e.TYPES.MESSAGE, _t],
       }),
       (W.name = "UserDataAccessProvisioningResponse"),
       (W.internalSpec = { status: [1, e.TYPES.ENUM, d] }),

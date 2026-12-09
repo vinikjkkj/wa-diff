@@ -1893,6 +1893,13 @@ __d(
         [ri, M],
       );
     function li(e) {
+      return (
+        Wa(e) ||
+        (si(e) &&
+          L(e) !== o("WAWebCommonMsgSubtypeTypes").MsgSubtype.ContactInfoCard)
+      );
+    }
+    function si(e) {
       var t =
         R(e) === o("WAWebMsgType").MSG_TYPE.GROUPS_V4_INVITE &&
         o("WAWebUserUtils").isMeAccount(D(e));
@@ -2245,7 +2252,8 @@ __d(
       (l.getIsEditedAfterReceivedAsHistory = oi),
       (l.getGroupHistoryBundleSender = ai),
       (l.getIsGroupHistoryMessageInOwnChat = ii),
-      (l.isRealMessage = li));
+      (l.isLocalChatListActivity = li),
+      (l.isRealMessage = si));
   },
   98,
 );

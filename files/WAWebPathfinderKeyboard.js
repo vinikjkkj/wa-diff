@@ -127,17 +127,18 @@ __d(
             (S = null),
             (R = null),
             (k = null),
-            !(e == null || r == null || r !== B()))
+            !(e == null || r == null || r !== B()) &&
+              !o("WAWebPathfinderFieldEmptiness").hasStaticSecretSignal(e))
           ) {
-            var i = o("WAWebPathfinderFieldEmptiness").getContentChangedIsEmpty(
-              e,
-            );
-            i != null &&
-              (x(e, a),
+            var i = o(
+              "WAWebPathfinderFieldEmptiness",
+            ).getAllowListedTextEmptiness(e);
+            (x(e, a),
               o("WAWebPathfinderLogger").emitPathfinderEvent({
                 accountTokenAtCapture: n,
                 eventType: "CONTENT_CHANGED",
-                context: JSON.stringify({ is_empty: String(i) }),
+                context:
+                  i != null ? JSON.stringify({ is_empty: String(i) }) : null,
                 heldBackSurface: t,
                 screenName: o(
                   "WAWebPathfinderScreenName",

@@ -109,6 +109,17 @@ __d(
               ? e
               : r("WAWebNoop");
           }),
+          (t.hasOpenDrawerLeft = function () {
+            var e, t;
+            return (e =
+              (t = o("WAWebDrawerManagerGlobalContext").getGlobalDrawerManager(
+                "left",
+              )) == null
+                ? void 0
+                : t.existsDrawer()) != null
+              ? e
+              : !1;
+          }),
           (t.hasCloseGuardLeft = function () {
             var e, t;
             return (e =

@@ -6,35 +6,32 @@ __d(
     var e,
       u = e || (e = o("react")),
       c = 3;
-    function d(e, t, n) {
-      var r,
-        a = new Map(),
-        i = null;
+    function d(e, t, n, r) {
+      var a,
+        i = new Map();
       for (var l of t) {
-        var s = l.author,
-          u = l.sender,
-          c = u == null ? void 0 : u.museId;
-        (c != null &&
-          (u == null ? void 0 : u.avatar) != null &&
-          a.set(c, u.avatar),
-          i == null && s === "own_agent" && (i = c));
+        var s = l.sender,
+          u = s == null ? void 0 : s.museId;
+        u != null &&
+          (s == null ? void 0 : s.avatar) != null &&
+          i.set(u, s.avatar);
       }
-      var d = new Map();
-      for (var m of n != null ? n : [])
-        (m.avatar != null && a.set(m.museId, m.avatar),
-          m.agentName != null && d.set(m.museId, m.agentName));
-      var p = new Map();
-      for (var _ of e.connections) {
-        var f = _.museId;
-        f != null && !p.has(f) && p.set(f, _);
+      var c = new Map();
+      for (var d of n != null ? n : [])
+        (d.avatar != null && i.set(d.museId, d.avatar),
+          d.agentName != null && c.set(d.museId, d.agentName));
+      var m = new Map();
+      for (var p of e.connections) {
+        var _ = p.museId;
+        _ != null && !m.has(_) && m.set(_, p);
       }
       return {
-        avatars: a,
-        connectionsByMuseId: p,
-        memberNames: d,
-        ownMuseId: i,
+        avatars: i,
+        connectionsByMuseId: m,
+        memberNames: c,
+        ownMuseId: r != null ? r : v(t),
         ownMuseName: o("WAWebHatchJsonReaders").trimToNull(
-          (r = e.ownMuseName) != null ? r : "",
+          (a = e.ownMuseName) != null ? a : "",
         ),
       };
     }
@@ -88,8 +85,8 @@ __d(
                 ? void 0
                 : m.museAvatar,
         museId: d,
-        name: _ != null ? _ : R(),
-        ownerLabel: S(u, p),
+        name: _ != null ? _ : b(),
+        ownerLabel: C(u, p),
       };
     }
     function _(e, t) {
@@ -140,16 +137,12 @@ __d(
         ? h(o)
         : e.change === "left"
           ? y(o, a)
-          : e.change === "hosting"
-            ? C(o)
-            : e.change === "host_changed"
-              ? b(o, v(e, t))
-              : (function () {
-                  throw Error(
-                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                      e.change,
-                  );
-                })();
+          : (function () {
+              throw Error(
+                "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                  e.change,
+              );
+            })();
     }
     function h(e) {
       return s._(/*BTDS*/ "", [
@@ -166,41 +159,7 @@ __d(
             s._param("Muse name", u.jsx("span", { dir: "auto", children: e })),
           ]);
     }
-    function C(e) {
-      return s._(/*BTDS*/ "", [
-        s._param("Muse name", u.jsx("span", { dir: "auto", children: e })),
-      ]);
-    }
-    function b(e, t) {
-      return t == null
-        ? C(e)
-        : s._(/*BTDS*/ "", [
-            s._param("Muse name", u.jsx("span", { dir: "auto", children: e })),
-            s._param(
-              "earlier host name",
-              u.jsx("span", { dir: "auto", children: t }),
-            ),
-          ]);
-    }
-    function v(e, t) {
-      var n,
-        r,
-        o,
-        a = e.previousMuseId;
-      return e.previousAgentName != null || a == null
-        ? e.previousAgentName
-        : (n =
-              (r = t.memberNames.get(a)) != null
-                ? r
-                : a === t.ownMuseId
-                  ? t.ownMuseName
-                  : null) != null
-          ? n
-          : (o = t.connectionsByMuseId.get(a)) == null
-            ? void 0
-            : o.agentName;
-    }
-    function S(e, t) {
+    function C(e, t) {
       return e
         ? s._(/*BTDS*/ "")
         : t == null
@@ -212,8 +171,18 @@ __d(
               ),
             ]);
     }
-    function R() {
+    function b() {
       return s._(/*BTDS*/ "").toString();
+    }
+    function v(e) {
+      var t = new Set();
+      for (var n of e) {
+        var r = n.author,
+          o = n.sender,
+          a = o == null ? void 0 : o.museId;
+        r === "own_agent" && a != null && t.add(a);
+      }
+      return t.size === 1 ? Array.from(t)[0] : null;
     }
     ((l.MUSE_AGENT_CHAT_HEADER_PHOTOS = c),
       (l.museAgentChatDirectory = d),

@@ -17,8 +17,9 @@ __d(
     "use strict";
     var e,
       s = new Set(),
-      u = new Map();
-    async function c(e) {
+      u = new Map(),
+      c = null;
+    async function d(e) {
       var t = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
         n = await o("WAWebHatchPeerConnectionsActions").mintHatchPeerInviteLink(
           e.key,
@@ -28,11 +29,15 @@ __d(
         t !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration()
       )
         return "failed";
-      var r = await _(e.wid, n.value);
-      return r ? (s.add(g(t, e.key)), "invited") : "failed";
+      var r = await g(e.wid, n.value);
+      return r
+        ? (s.add(y(t, e.key)),
+          (c = { atMs: Date.now(), generation: t }),
+          "invited")
+        : "failed";
     }
-    function d() {
-      var e = g(o("WAWebHatchVmConnection").getHatchVmAccountGeneration(), "");
+    function m() {
+      var e = y(o("WAWebHatchVmConnection").getHatchVmAccountGeneration(), "");
       return new Set(
         Array.from(s)
           .filter(function (t) {
@@ -43,7 +48,7 @@ __d(
           }),
       );
     }
-    async function m(e) {
+    async function p(e) {
       if (
         !o("WAWebDebugHatchDirectSend").isHatchDirectSendEnabled() ||
         !e.wid.isLid()
@@ -70,10 +75,14 @@ __d(
       )
         return "failed";
       var a = r.value === "sent" ? "sent" : "not_on_muse";
-      return (u.set(g(t, e.key), a), a);
+      return (
+        u.set(y(t, e.key), a),
+        a === "sent" && (c = { atMs: Date.now(), generation: t }),
+        a
+      );
     }
-    function p() {
-      var e = g(o("WAWebHatchVmConnection").getHatchVmAccountGeneration(), "");
+    function _() {
+      var e = y(o("WAWebHatchVmConnection").getHatchVmAccountGeneration(), "");
       return new Map(
         Array.from(u)
           .filter(function (t) {
@@ -87,7 +96,15 @@ __d(
           }),
       );
     }
-    async function _(t, n) {
+    function f() {
+      var e = c;
+      return e != null &&
+        e.generation ===
+          o("WAWebHatchVmConnection").getHatchVmAccountGeneration()
+        ? e.atMs
+        : null;
+    }
+    async function g(t, n) {
       try {
         var a = await o("WAWebFindChatAction").findOrCreateLatestChat(
             t,
@@ -97,7 +114,7 @@ __d(
           l = i.active;
         l ||
           i.setComposeContents({
-            text: f(i, n),
+            text: h(i, n),
             timestamp: o("WATimeUtils").unixTime(),
           });
         var s = await o("WAWebCmd").Cmd.openChatFromUnread({
@@ -124,7 +141,7 @@ __d(
         );
       }
     }
-    function f(e, t) {
+    function h(e, t) {
       var n, r;
       o("WAWebComposeBoxActions").ComposeBoxActions.trigger(
         "flush_compose_contents_" + e.id.toString(),
@@ -141,13 +158,14 @@ __d(
             t
         : t;
     }
-    function g(e, t) {
+    function y(e, t) {
       return e + "|" + t;
     }
-    ((l.inviteHatchPeerContact = c),
-      (l.getHatchPeerInvitedContactKeys = d),
-      (l.directSendHatchPeerContact = m),
-      (l.getHatchPeerContactMuseRequests = p));
+    ((l.inviteHatchPeerContact = d),
+      (l.getHatchPeerInvitedContactKeys = m),
+      (l.directSendHatchPeerContact = p),
+      (l.getHatchPeerContactMuseRequests = _),
+      (l.getHatchPeerLatestContactInviteAtMs = f));
   },
   98,
 );

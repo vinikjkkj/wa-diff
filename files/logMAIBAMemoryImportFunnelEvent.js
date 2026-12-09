@@ -52,6 +52,7 @@ __d(
           (r = a == null ? void 0 : a.entryPoint) != null ? r : t,
         ),
         f(i, "experiment_arm", a == null ? void 0 : a.experimentArm),
+        f(i, "dialog_version", a == null ? void 0 : a.dialogVersion),
         f(i, "tip_name", a == null ? void 0 : a.tipName),
         f(i, "tip_id", a == null ? void 0 : a.tipId),
         f(i, "maiba_ad_account_id", a == null ? void 0 : a.adAccountId),

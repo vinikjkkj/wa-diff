@@ -17,6 +17,7 @@ __d(
     "WAWebReleaseToEventLoop",
     "WAWebVoipAudioCaptureAndPlayback",
     "WAWebVoipAv1DecodeSupport",
+    "WAWebVoipAv1EncodeSupport",
     "WAWebVoipAv1SupportWasm",
     "WAWebVoipCallIdProvider",
     "WAWebVoipCallStateUtils",
@@ -275,10 +276,13 @@ __d(
             s.encoder,
           );
           var f = await o(
-            "WAWebVoipAv1DecodeSupport",
-          ).detectWebCodecsAv1DecodeSupport(s.decoder);
+              "WAWebVoipAv1DecodeSupport",
+            ).detectWebCodecsAv1DecodeSupport(s.decoder),
+            g = o("WAWebVoipAv1EncodeSupport").isWebCodecsAv1EncodeEnabled(
+              s.encoder,
+            );
           await o("WAWebReleaseToEventLoop").releaseToEventLoop();
-          var g =
+          var h =
             (e = await o("WAWebCountryCodeUtils").getMyCallingCode()) != null
               ? e
               : "";
@@ -294,6 +298,10 @@ __d(
                 ),
               ),
               o("WAWebVoipAv1SupportWasm").applyAv1DecodeSupportToWasm(a, f),
+              o("WAWebVoipAv1SupportWasm").applyAv1EncodeSupportToWasm(a, {
+                enabled: g,
+                supported: !1,
+              }),
               o(
                 "WAWebLowEndDeviceExperimentGating",
               ).shouldDisableSoftwareAudioProcessing() &&
@@ -305,7 +313,7 @@ __d(
                 a.setABPropBool("disable_sw_ec_when_builtin_available", !0),
                 a.setABPropBool("disable_standalone_agc", !0),
                 a.setABPropBool("disable_eq", !0)),
-              a.setABPropString("self_country_code", g),
+              a.setABPropString("self_country_code", h),
               a.setABPropString(
                 "self_abprop_bucket_id_list",
                 o(
@@ -333,14 +341,23 @@ __d(
             a,
             "voip_stack_init",
           ),
+            o("WAWebVoipAv1EncodeSupport").checkWebCodecsAv1EncodeWhenEnabled(
+              g,
+              function (e) {
+                return o("WAWebVoipAv1SupportWasm").applyAv1EncodeCheckToWasm(
+                  a,
+                  e,
+                );
+              },
+            ),
             o("WAWebVoipPerfOptimizations").isPerfOptimizationEnabled(
               o("WAWebVoipPerfOptimizations").PerfOptimizationFlag
                 .LOG_RING_BUFFER,
             ) && o("WAWebVoipLogDrainer").startLogDrainer(a));
-          var h = a.getWebP2PVirtualIpv4(),
-            y = a.getWebP2PVirtualIpv6(),
-            C = a.getWebP2PVirtualPort();
-          (o("WAWebVoipP2PConnectionManager").initP2PVirtualAddresses(h, y, C),
+          var y = a.getWebP2PVirtualIpv4(),
+            C = a.getWebP2PVirtualIpv6(),
+            b = a.getWebP2PVirtualPort();
+          (o("WAWebVoipP2PConnectionManager").initP2PVirtualAddresses(y, C, b),
             o("WAWebVoipP2PConnectionManager").registerOnDataChannelMessage(
               function (e) {
                 var t = new Uint8Array(e),
@@ -351,14 +368,14 @@ __d(
                   );
                 n !== 0 &&
                   (a.GROWABLE_HEAP_U8().set(t, n),
-                  a.handleOnMessageFromHeap(n, t.byteLength, h, C));
+                  a.handleOnMessageFromHeap(n, t.byteLength, y, b));
               },
             ));
-          var b = !1;
+          var v = !1;
           o("WAWebVoipP2PConnectionManager").registerOnDataChannelStateChange(
             function (e) {
               e === o("WAWebVoipRelayConnectionUtils").ConnectionState.Open
-                ? ((b = !0),
+                ? ((v = !0),
                   o("WALogger").LOG(
                     p ||
                       (p = babelHelpers.taggedTemplateLiteralLoose([
@@ -366,8 +383,8 @@ __d(
                       ])),
                   ),
                   a.notifyWebP2PChannelReady(!0, !1))
-                : b &&
-                  ((b = !1),
+                : v &&
+                  ((v = !1),
                   o("WALogger").LOG(
                     _ ||
                       (_ = babelHelpers.taggedTemplateLiteralLoose([

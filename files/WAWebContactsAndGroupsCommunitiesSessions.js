@@ -5,7 +5,8 @@ __d(
     var e = o(
         "WAWebContactsAndGroupsSession",
       ).createContactsAndGroupsSessionValue("all"),
-      s = o(
+      s = "name",
+      u = o(
         "WAWebContactsAndGroupsSortPrefs",
       ).createContactsAndGroupsSortSession(
         "communities",
@@ -13,6 +14,7 @@ __d(
           "name",
           "nameDescending",
           "recent",
+          "recentAscending",
           "members",
           "membersAscending",
           "role",
@@ -20,9 +22,11 @@ __d(
           "groupCount",
           "groupCountAscending",
         ],
-        "name",
+        s,
       );
-    ((l.communitiesFilterSession = e), (l.communitiesSortSession = s));
+    ((l.communitiesFilterSession = e),
+      (l.COMMUNITIES_DEFAULT_SORT = s),
+      (l.communitiesSortSession = u));
   },
   98,
 );

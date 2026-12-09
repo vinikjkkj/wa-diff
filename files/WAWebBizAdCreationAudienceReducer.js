@@ -62,18 +62,18 @@ __d(
       return [n];
     }
     function s(e, t) {
-      var n = e.audienceData.audienceOption;
-      if (n !== "SAVED_AUDIENCE" && t.lwiAudiences[n] != null) {
+      var n = e.audienceData.audienceOption,
+        r = n !== "SAVED_AUDIENCE" ? t.lwiAudiences[n] : void 0;
+      if (r != null) {
         if (t.keepSelectedTargeting === !0) {
-          u(e, t);
+          u(e, t, r);
           return;
         }
-        if (e.lwiAudiences == null)
-          e.audienceData.targetSpec = t.lwiAudiences[n].targetSpec;
+        if (e.lwiAudiences == null) e.audienceData.targetSpec = r.targetSpec;
         else {
-          var r = babelHelpers.extends({}, t.lwiAudiences);
-          ((e.audienceData = t.lwiAudiences[n]),
-            (e.lwiAudiences = r),
+          var o = babelHelpers.extends({}, t.lwiAudiences);
+          ((e.audienceData = r),
+            (e.lwiAudiences = o),
             (e.savedAudiences = t.savedAudiences));
           return;
         }
@@ -81,20 +81,15 @@ __d(
       ((e.lwiAudiences = t.lwiAudiences),
         (e.savedAudiences = t.savedAudiences));
     }
-    function u(e, t) {
-      var n,
-        r = e.audienceData.audienceOption,
-        o = babelHelpers.extends({}, t.lwiAudiences[r], {
+    function u(e, t, n) {
+      var r = e.audienceData.audienceOption,
+        o = babelHelpers.extends({}, n, {
           subjectToDSA: e.audienceData.subjectToDSA,
           targetSpec: c(r, e.audienceData.targetSpec),
         });
-      ((e.audienceData = o),
-        (e.lwiAudiences = babelHelpers.extends(
-          {},
-          t.lwiAudiences,
-          ((n = {}), (n[r] = o), n),
-        )),
-        (e.savedAudiences = t.savedAudiences));
+      e.audienceData = o;
+      var a = babelHelpers.extends({}, t.lwiAudiences);
+      ((a[r] = o), (e.lwiAudiences = a), (e.savedAudiences = t.savedAudiences));
     }
     function c(e, t) {
       var n;

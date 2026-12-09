@@ -4,6 +4,7 @@ __d(
     "WAWebWamCodegenUtils",
     "WAWebWamEnumWsuaAction",
     "WAWebWamEnumWsuaActionTarget",
+    "WAWebWamEnumWsuaEntryPoint",
     "WAWebWamEnumWsuaPriceBillingPeriod",
     "WAWebWamEnumWsuaProductType",
     "WAWebWamEnumWsuaReferral",
@@ -28,6 +29,10 @@ __d(
               wsuaBenefitGroup: [11, e.TYPES.STRING],
               wsuaBenefitsShown: [9, e.TYPES.STRING],
               wsuaEligibleSubscriptions: [13, e.TYPES.STRING],
+              wsuaEntryPoint: [
+                24,
+                o("WAWebWamEnumWsuaEntryPoint").WSUA_ENTRY_POINT,
+              ],
               wsuaPriceAmountMinorUnits: [17, e.TYPES.INTEGER],
               wsuaPriceBillingLength: [18, e.TYPES.INTEGER],
               wsuaPriceBillingPeriod: [

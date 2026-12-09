@@ -62,15 +62,18 @@ __d(
         endpointName: "WAWebMediaWasmComponentWorker",
       },
       B = F,
-      W = o("WAWebCallsOnlyGating").isCallsOnlyModeEnabled() ? null : Y(B),
+      W = o("WAWebCallsOnlyGating").isCallsOnlyModeEnabled() ? null : J(B),
       q = new Map(),
       U = new Set(),
-      V = new Set();
+      V = new Set(),
+      H = null;
     o("WAWebABPropsCache")
       .waitForABPropConfigsReady()
       .then(function () {
-        o("WAWebABProps").getABPropConfigValue("ks_web_component_enabled") &&
-          G();
+        ((H = o("WAWebABProps").getABPropConfigValue(
+          "ks_web_component_enabled",
+        )),
+          H && z());
       })
       .catch(function (t) {
         A().WARN(
@@ -82,33 +85,33 @@ __d(
           r("getErrorSafe")(t).message,
         );
       });
-    function H() {
-      return (W == null && (W = Y(B)), W);
-    }
     function G() {
+      return (W == null && (W = J(B)), W);
+    }
+    function z() {
       B = O;
       var e = W;
-      e != null && ((W = Y(B)), V.forEach(de), U.add(e), K(e));
+      e != null && ((W = J(B)), V.forEach(me), U.add(e), Q(e));
     }
-    function z(e) {
+    function j(e) {
       var t;
       q.set(e, ((t = q.get(e)) != null ? t : 0) + 1);
     }
-    function j(e) {
+    function K(e) {
       var t,
         n = ((t = q.get(e)) != null ? t : 1) - 1;
       if (n > 0) {
         q.set(e, n);
         return;
       }
-      (q.delete(e), K(e));
+      (q.delete(e), Q(e));
     }
-    function K(e) {
+    function Q(e) {
       U.has(e) && !q.has(e) && (U.delete(e), e.close());
     }
-    var Q = 3e4,
-      X = 1e4;
-    function Y(e) {
+    var X = 3e4,
+      Y = 1e4;
+    function J(e) {
       var t = e.endpointName,
         n = e.resource,
         r = o("WorkerBundleResource").createDedicatedWebWorker(n),
@@ -142,12 +145,12 @@ __d(
           }
         }),
         a.addMessageListener("qpl", function (e) {
-          J(e);
+          Z(e);
         }),
         a
       );
     }
-    function J(e) {
+    function Z(e) {
       var t = e.action,
         n = e.event;
       switch (t.type) {
@@ -174,22 +177,25 @@ __d(
           );
       }
     }
-    async function Z(e, t) {
-      e == null || e.addPoint("get_connected_worker_port_start");
-      var n = H();
-      z(n);
+    async function ee(e, t) {
+      (e == null || e.addPoint("get_connected_worker_port_start"),
+        H != null &&
+          (e == null ||
+            e.addAnnotations({ bool: { ks_web_component_enabled: H } })));
+      var n = G();
+      j(n);
       try {
-        var r = await ee(n, e);
+        var r = await te(n, e);
         return r.success
           ? o("WAResultOrError").makeResult(await t(r.value))
           : r;
       } finally {
-        j(n);
+        K(n);
       }
     }
-    function ee(e, t) {
+    function te(e, t) {
       return o("WAPromiseTimeout")
-        .promiseTimeout(e.fullyConnected, Q)
+        .promiseTimeout(e.fullyConnected, X)
         .then(function (e) {
           return (
             t == null || t.addPoint("get_connected_worker_port_end"),
@@ -223,12 +229,12 @@ __d(
           );
         });
     }
-    var te = 0;
-    function ne() {
-      return ++te;
+    var ne = 0;
+    function re() {
+      return ++ne;
     }
-    async function re(e) {
-      var t = ne();
+    async function oe(e) {
+      var t = re();
       A().INFO(
         m ||
           (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -239,7 +245,7 @@ __d(
         t,
         Math.floor(e.byteLength / (1024 * 1024)),
       );
-      var n = await Z(null, function (n) {
+      var n = await ee(null, function (n) {
         var r = n.onMessageOnce("calculateFilehashResponse", function (e) {
           return e.requestId === t;
         });
@@ -287,8 +293,8 @@ __d(
             result: o("WAResultOrError").makeError(a.error.errorType),
           });
     }
-    async function oe(e, t, n) {
-      var r = ne();
+    async function ae(e, t, n) {
+      var r = re();
       A().INFO(
         f ||
           (f = babelHelpers.taggedTemplateLiteralLoose([
@@ -299,7 +305,7 @@ __d(
         r,
         Math.floor(t.byteLength / (1024 * 1024)),
       );
-      var a = await Z(null, function (o) {
+      var a = await ee(null, function (o) {
         var a = o.onMessageOnce("calculateHmacSha256Response", function (e) {
           return e.requestId === r;
         });
@@ -357,7 +363,7 @@ __d(
             result: o("WAResultOrError").makeError(l.error.errorType),
           });
     }
-    async function ae(e) {
+    async function ie(e) {
       var t = e.eventFlow,
         n = e.input,
         r = e.mimeType,
@@ -368,7 +374,7 @@ __d(
             "transcodeToMp4InWorker processing video",
           ])),
       );
-      var i = ne();
+      var i = re();
       A().INFO(
         C ||
           (C = babelHelpers.taggedTemplateLiteralLoose([
@@ -377,7 +383,7 @@ __d(
           ])),
         i,
       );
-      var l = await Z(t, function (e) {
+      var l = await ee(t, function (e) {
         var l = e.onMessageOnce("transcodeToMp4Response", function (e) {
             return e.requestId === i;
           }),
@@ -422,7 +428,7 @@ __d(
             o("WAResultOrError").makeError(s.error.errorType))
       );
     }
-    async function ie(e) {
+    async function le(e) {
       var t = e.eventFlow,
         n = e.input;
       A().INFO(
@@ -431,7 +437,7 @@ __d(
             "mp4RepairMuxInWorker processing video",
           ])),
       );
-      var r = ne();
+      var r = re();
       A().INFO(
         S ||
           (S = babelHelpers.taggedTemplateLiteralLoose([
@@ -440,7 +446,7 @@ __d(
           ])),
         r,
       );
-      var a = await Z(t, function (e) {
+      var a = await ee(t, function (e) {
         var a = e.onMessageOnce("mediaOperationResponse", function (e) {
             return e.requestId === r;
           }),
@@ -486,7 +492,7 @@ __d(
           t == null || t.addPoint("sent_request_to_media_worker_fail"),
           o("WAResultOrError").makeError(i.error.errorType));
     }
-    async function le(e) {
+    async function se(e) {
       var t = e.allowAv1VideoCodec,
         n = e.claimedTypeValidationEnabled,
         r = e.eventFlow,
@@ -500,7 +506,7 @@ __d(
         m = e.strictOggOpusValidationEnabled,
         p = e.withStreamCheck,
         _ = e.zipArchiveCheckEnabled,
-        f = ne();
+        f = re();
       A().INFO(
         E ||
           (E = babelHelpers.taggedTemplateLiteralLoose([
@@ -509,7 +515,7 @@ __d(
           ])),
         f,
       );
-      var g = await Z(r, function (e) {
+      var g = await ee(r, function (e) {
         var o = e.onMessageOnce("kaleidoscopeClassifyResponse", function (e) {
           return e.requestId === f;
         });
@@ -562,13 +568,13 @@ __d(
             result: o("WAResultOrError").makeError({ errorName: y.error }),
           });
     }
-    async function se(e) {
+    async function ue(e) {
       var t = e.allowlists,
         n = e.eventFlow,
         a = e.hints,
         i = e.input,
         l = e.logProvenanceDetails,
-        s = ne();
+        s = re();
       A().INFO(
         I ||
           (I = babelHelpers.taggedTemplateLiteralLoose([
@@ -577,7 +583,7 @@ __d(
           ])),
         s,
       );
-      var u = await Z(n, async function (e) {
+      var u = await ee(n, async function (e) {
         var u = r("WAWebNoop"),
           c = new Promise(function (t) {
             var n = e.addMessageListener(
@@ -600,6 +606,7 @@ __d(
                     transferredBuffer: e.transferredBuffer,
                     provenance: e.provenance,
                     engineErrorCode: e.engineErrorCode,
+                    mediaFormat: e.mediaFormat,
                     systemProvenance: e.systemProvenance,
                   }));
               },
@@ -622,7 +629,7 @@ __d(
               },
               [i],
             ));
-          var d = await o("WAPromiseTimeout").promiseTimeout(c, X);
+          var d = await o("WAPromiseTimeout").promiseTimeout(c, Y);
           return (n == null || n.addPoint("worker_roundtrip_end"), d);
         } catch (e) {
           u();
@@ -669,14 +676,14 @@ __d(
             }),
           { transferredBuffer: i, provenance: null });
     }
-    async function ue(e) {
+    async function ce(e) {
       var t = e.fields,
         n = e.hints,
         a = e.input,
         i = e.logProvenanceDetails,
         l = e.timeoutMs,
-        s = l === void 0 ? X : l,
-        u = ne();
+        s = l === void 0 ? Y : l,
+        u = re();
       i &&
         A().INFO(
           $ ||
@@ -686,7 +693,7 @@ __d(
             ])),
           u,
         );
-      var c = await Z(null, async function (e) {
+      var c = await ee(null, async function (e) {
         var l = r("WAWebNoop"),
           c = new Promise(function (t) {
             var n = e.addMessageListener(
@@ -753,7 +760,7 @@ __d(
             ),
           o("WAResultOrError").makeError("worker-error"));
     }
-    function ce(e) {
+    function de(e) {
       (A().INFO(
         M ||
           (M = babelHelpers.taggedTemplateLiteralLoose([
@@ -763,11 +770,11 @@ __d(
         e,
       ),
         V.add(e),
-        de(e));
+        me(e));
     }
-    function de(e) {
+    function me(e) {
       o("WAPromiseTimeout")
-        .promiseTimeout(H().fullyConnected, Q)
+        .promiseTimeout(G().fullyConnected, X)
         .then(function (t) {
           t.postMessage({ type: "prewarm", operation: e });
         })
@@ -782,14 +789,14 @@ __d(
           );
         });
     }
-    ((l.calculateFilehashInWorker = re),
-      (l.hmacSha256InWorker = oe),
-      (l.transcodeToMp4InWorker = ae),
-      (l.mp4RepairMuxInWorker = ie),
-      (l.kaleidoscopeClassifyInWorker = le),
-      (l.detectAiProvenanceInWorker = se),
-      (l.writeMediaMetadataInWorker = ue),
-      (l.prewarmMediaWasmWorker = ce));
+    ((l.calculateFilehashInWorker = oe),
+      (l.hmacSha256InWorker = ae),
+      (l.transcodeToMp4InWorker = ie),
+      (l.mp4RepairMuxInWorker = le),
+      (l.kaleidoscopeClassifyInWorker = se),
+      (l.detectAiProvenanceInWorker = ue),
+      (l.writeMediaMetadataInWorker = ce),
+      (l.prewarmMediaWasmWorker = de));
   },
   98,
 );

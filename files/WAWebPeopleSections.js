@@ -22,19 +22,24 @@ __d(
         s = l === void 0 ? !1 : l,
         u = t.shownLids,
         c = new Set(u),
-        d = g(s, r);
+        d = h(s, r);
       return e.flatMap(function (e) {
         if (e.status === "hidden") return [];
         var t = p(e, a, i);
         if (t.count === 0 || !t.hasSelectableMembers) return [];
-        var l = f(babelHelpers.extends({}, e, { members: t.members }), c, o);
+        var l = f(babelHelpers.extends({}, e, { members: t.members }), {
+          firstNetworkWins: n,
+          hasQuery: r,
+          isAllowed: o,
+          shownLids: c,
+        });
         if (
           (n &&
             l.forEach(function (e) {
               var t = e.lid;
               return c.add(t);
             }),
-          r && l.length === 0 && !h(e.status))
+          r && l.length === 0 && !y(e.status))
         )
           return [];
         var s = l.slice(0, d);
@@ -150,29 +155,37 @@ __d(
         r || e.status === "too_large" || (t != null ? t : e.members.length) > n
       );
     }
-    function f(e, t, n) {
-      var r = [];
+    function f(e, t) {
+      var n = t.firstNetworkWins,
+        r = t.hasQuery,
+        a = t.isAllowed,
+        i = t.shownLids,
+        l = [];
       return (
-        e.members.forEach(function (a) {
-          if (!t.has(a.id)) {
-            var i = o("WAWebWidFactory").createUserLidOrThrow(a.id, "lid"),
-              l = o("WAWebContactCollection").ContactCollection.get(i);
-            if (!y(i, l)) {
-              var s = o("WAWebPersonRowCache").getPersonRow(e.orgId, a.id, a);
-              (n == null || n(s)) && r.push(s);
-            }
+        e.members.forEach(function (t) {
+          if (!g(t, { firstNetworkWins: n, hasQuery: r, shownLids: i })) {
+            var s = o("WAWebPersonRowCache").getPersonRow(e.orgId, t.id, t);
+            (a == null || a(s)) && l.push(s);
           }
         }),
-        r
+        l
       );
     }
-    function g(t, n) {
+    function g(e, t) {
+      var n = t.firstNetworkWins,
+        r = t.hasQuery,
+        a = t.shownLids,
+        i = o("WAWebWidFactory").createUserLidOrThrow(e.id, "lid"),
+        l = C(i, o("WAWebContactCollection").ContactCollection.get(i));
+      return !r && !n ? a.has(e.id) && !l : a.has(e.id) || l;
+    }
+    function h(t, n) {
       return t ? 1 / 0 : n ? s : e;
     }
-    function h(e) {
+    function y(e) {
       return e === "loading" || e === "failed";
     }
-    function y(e, t) {
+    function C(e, t) {
       if (t != null && o("WAWebFrontendContactGetters").getIsMyContact(t))
         return !0;
       var n = o("WAWebApiContact").getPnIfLidIsLatestMapping(e),

@@ -217,6 +217,7 @@ __d(
               o("WAWebHandleMsgCommon").MSG_CATEGORY,
             ),
             offline: l.maybeAttrString("offline"),
+            arrivedOffline: l.hasAttr("offline") ? !0 : void 0,
             senderCountryCode: A(l.maybeChild("meta")),
           },
           _ != null ? { serverStoreTimeMicros: _ } : null,

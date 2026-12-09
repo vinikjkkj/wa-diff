@@ -434,32 +434,41 @@ __d(
         });
       }
     }
-    async function D(e, t, n, r) {
-      var a = self.performance.now(),
-        i = null;
+    async function D(e, t, n, r, a) {
+      var i = self.performance.now(),
+        l = null;
       try {
         return (
-          (i = await b(
+          (l = await b(
             e,
             t,
             o("WAWebGroupMembershipRequestsActionJob")
               .MembershipApprovalRequestAction.Reject,
           )),
-          i
+          l
         );
       } finally {
-        var l = self.performance.now() - a;
-        t.forEach(function (t, a) {
-          var s,
-            u = (s = i) == null ? void 0 : s[a];
-          o("WAWebGroupJoinRequestMetricUtils").logMembershipRequestReject({
-            entrypoint: r,
-            groupId: e.id,
-            isSuccessful: u != null && u.error == null,
-            responseTime: l,
-            groupsInCommon: n(t),
+        var s = self.performance.now() - i,
+          u = l,
+          c = t.map(function (t, a) {
+            return function () {
+              var i = u == null ? void 0 : u[a];
+              o("WAWebGroupJoinRequestMetricUtils").logMembershipRequestReject({
+                entrypoint: r,
+                groupId: e.id,
+                isSuccessful: i != null && i.error == null,
+                responseTime: s,
+                groupsInCommon: n(t),
+              });
+            };
           });
-        });
+        a != null
+          ? c.forEach(function (e) {
+              return a(e);
+            })
+          : c.forEach(function (e) {
+              return e();
+            });
       }
     }
     function x(e, t, n, r) {

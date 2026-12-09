@@ -12,41 +12,49 @@ __d(
       s = "uber",
       u = "walmart";
     function c(e, t) {
+      var n;
       if ((t === void 0 && (t = !1), t)) return "generic";
-      var n = e.connectorOrder,
-        r = e.deliveryCheckout,
-        a = e.flightCheckout,
-        i = e.payloadType;
+      var r = e.connectorOrder,
+        a = e.deliveryCheckout,
+        i = e.flightCheckout,
+        l = e.payloadType;
       if (
-        (i === "browser_checkout" || i === "stripe_link_checkout") &&
+        (l === "browser_checkout" || l === "stripe_link_checkout") &&
         e.browserCheckout != null
       )
         return "browser_checkout";
-      if (r != null && o("WAWebHatchFrontendGating").isHatchOrderCardsEnabled())
-        return r.providerId === s ? "uber_delivery" : "delivery_checkout";
-      if (a != null && o("WAWebHatchFrontendGating").isHatchFlightCardEnabled())
+      if (a != null && o("WAWebHatchFrontendGating").isHatchOrderCardsEnabled())
+        return a.providerId === s ? "uber_delivery" : "delivery_checkout";
+      if (i != null && o("WAWebHatchFrontendGating").isHatchFlightCardEnabled())
         return "flight_booking";
-      if (n != null && o("WAWebHatchFrontendGating").isHatchOrderCardsEnabled())
+      if (r != null && o("WAWebHatchFrontendGating").isHatchOrderCardsEnabled())
         return e.connectorHost === u ? "walmart_order" : "connector_order";
       if (
         o("WAWebHatchTypedReservationDrawing").canDrawHatchTypedReservation(e)
       )
         return "restaurant_booking";
-      var l = o("WAWebHatchBookingCard").hatchBookingCard(e);
-      return l != null
-        ? l
-        : i === "shopify_checkout" && e.shopifyCheckout != null
+      var c =
+        (n = d(e)) != null ? n : o("WAWebHatchBookingCard").hatchBookingCard(e);
+      return c != null
+        ? c
+        : l === "shopify_checkout" && e.shopifyCheckout != null
           ? "shopify_checkout"
           : "generic";
     }
-    function d(e, t) {
+    function d(e) {
+      return e.purchasePreapproval != null &&
+        o("WAWebHatchFrontendGating").isHatchPurchasePreapprovalCardEnabled()
+        ? "purchase_preapproval"
+        : null;
+    }
+    function m(e, t) {
       return babelHelpers.extends({}, e, {
-        hatchUserJourneyMetadata: m(
-          babelHelpers.extends({}, _(e.hatchUserJourneyMetadata), { card: t }),
+        hatchUserJourneyMetadata: p(
+          babelHelpers.extends({}, f(e.hatchUserJourneyMetadata), { card: t }),
         ),
       });
     }
-    function m(e) {
+    function p(e) {
       return JSON.stringify(
         Object.fromEntries(
           Object.keys(e)
@@ -57,10 +65,10 @@ __d(
         ),
       );
     }
-    function p(e) {
-      return _(e);
+    function _(e) {
+      return f(e);
     }
-    function _(t) {
+    function f(t) {
       if (t == null || t === "") return {};
       var n;
       try {
@@ -81,9 +89,9 @@ __d(
           {});
     }
     ((l.hatchApprovalLoggingCard = c),
-      (l.withHatchLoggingCard = d),
-      (l.stringifyHatchHitlMetadata = m),
-      (l.readHatchHitlMetadata = p));
+      (l.withHatchLoggingCard = m),
+      (l.stringifyHatchHitlMetadata = p),
+      (l.readHatchHitlMetadata = _));
   },
   98,
 );

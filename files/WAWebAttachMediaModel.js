@@ -23,6 +23,7 @@ __d(
     "WAWebMediaProvenanceGates",
     "WAWebMediaProvenanceQpl",
     "WAWebMediaProvenanceReadLogLoadable",
+    "WAWebMediaProvenanceSizeBucket",
     "WAWebMediaProvenanceWriteGate",
     "WAWebMediaWorkerProxy",
     "WAWebMsgType",
@@ -872,9 +873,10 @@ __d(
           isImage: c === o("WAWebMsgType").MSG_TYPE.IMAGE,
         }),
         m = null,
-        p;
+        p = "unknown",
+        _;
       try {
-        p = {
+        _ = {
           ok: !0,
           read: await P({
             allowlists: t,
@@ -884,27 +886,31 @@ __d(
             onReadStart: function () {
               m = self.performance.now();
             },
+            onSourceSize: function (t) {
+              p = t;
+            },
             source: u,
             type: c,
           }),
         };
       } catch (e) {
-        p = { ok: !1, error: e };
+        _ = { ok: !1, error: e };
       }
-      var _ = self.performance.now();
+      var f = self.performance.now();
       if (
         (o("WAWebMediaProvenanceReadLogLoadable").logMediaProvenanceRead({
-          endedAt: _,
+          endedAt: f,
           isChannel: a,
           isEligible: i,
           mediaType: d,
-          result: p,
-          startedAt: m != null ? m : _,
+          result: _,
+          sizeBucket: p,
+          startedAt: m != null ? m : f,
         }),
-        !p.ok)
+        !_.ok)
       )
-        throw p.error;
-      return p.read;
+        throw _.error;
+      return _.read;
     }
     async function P(e) {
       var t = e.allowlists,
@@ -912,33 +918,37 @@ __d(
         r = e.fileOrigin,
         a = e.logProvenanceDetails,
         i = e.onReadStart,
-        l = e.source,
-        s = e.type;
-      if (l == null) return E;
-      var u = await l,
-        c = u.file,
-        d = n == null ? void 0 : n(c),
-        m =
-          s === o("WAWebMsgType").MSG_TYPE.VIDEO
+        l = e.onSourceSize,
+        s = e.source,
+        u = e.type;
+      if (s == null) return E;
+      var c = await s,
+        d = c.file;
+      l(o("WAWebMediaProvenanceSizeBucket").mediaProvenanceSizeBucket(d.size));
+      var m = n == null ? void 0 : n(d),
+        p =
+          u === o("WAWebMsgType").MSG_TYPE.VIDEO
             ? o("WAWebFileUtils").FILETYPE.VIDEO
             : o("WAWebFileUtils").FILETYPE.IMAGE;
-      if (c.size > o("WAWebMediaGatingUtils").getUploadLimit(m, r)) return k;
+      if (d.size > o("WAWebMediaGatingUtils").getUploadLimit(p, r)) return k;
       i();
-      var p = await o("WAWebMediaWorkerProxy").detectAiProvenanceInWorker({
+      var _ = await o("WAWebMediaWorkerProxy").detectAiProvenanceInWorker({
           allowlists: t(),
-          eventFlow: d,
-          hints: M(c),
-          input: await o("WAWebFileUtils").blobToArrayBuffer(c),
+          eventFlow: m,
+          hints: M(d),
+          input: await o("WAWebFileUtils").blobToArrayBuffer(d),
           logProvenanceDetails: a,
         }),
-        _ = p.engineErrorCode,
-        f = p.provenance,
-        g = p.systemProvenance;
+        f = _.engineErrorCode,
+        g = _.mediaFormat,
+        h = _.provenance,
+        y = _.systemProvenance;
       return {
         kind: "read",
-        engineErrorCode: _,
-        provenance: f,
-        systemProvenance: g,
+        engineErrorCode: f,
+        mediaFormat: g != null ? g : null,
+        provenance: h,
+        systemProvenance: y,
       };
     }
     async function N(e) {

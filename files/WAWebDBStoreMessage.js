@@ -20,6 +20,7 @@ __d(
     "WAWebDBMessageUtils",
     "WAWebDBMsgUtils",
     "WAWebDBStoreMessageAssociations",
+    "WAWebDBStoreMsgsUtils",
     "WAWebGroupAgentRichResponseLinkIndex",
     "WAWebInstantsExpiry",
     "WAWebLinkify",
@@ -127,38 +128,54 @@ __d(
                 E = L[0],
                 k = L[1];
               u.addStage("got boundaries");
-              var I = a ? E - t.length : E + 1,
+              var I = a
+                  ? function (e) {
+                      return E - t.length + e;
+                    }
+                  : o("WAWebDBStoreMsgsUtils").liveMessageRowIdAllocator(
+                      E + 1,
+                      t.length,
+                    ),
                 T = a ? k - t.length : k + 1,
                 D = await o("WAPromiseMap").promiseMap(
                   t,
                   async function (e, t) {
                     var n,
                       r = o("WAWebDBMessageSerialization").dbRowFromMessage(e),
-                      l = !a && g(e.id, e);
-                    return b({
-                      msg: r,
-                      chatId: i.toString(),
-                      hasLink: o("WAWebLinkify").hasHttpLink(e),
-                      rowId: I + t,
-                      inChatMsgId: o("WAWebMsgGetters").getIsNewsletterMsg(e)
-                        ? (n = e.serverId) != null
-                          ? n
-                          : await o(
-                              "WAWebNewsletterDBUtils",
-                            ).getTemporaryServerId(
-                              i,
-                              o("WAWebDBMessageUtils").getPrefixForInternalId({
-                                isGroupStatus: e.isGroupStatus,
-                                isNewsletterStatus: e.isNewsletterStatus,
-                              }),
-                            )
-                        : T +
-                          t +
-                          o(
-                            "WAWebDBGroupHistoryPreProcessor",
-                          ).getBumpIdCountForGroupJoin(e),
-                      pendingReadReceipt: l,
-                    });
+                      l = !a && g(e.id, e),
+                      s = b({
+                        msg: r,
+                        chatId: i.toString(),
+                        hasLink: o("WAWebLinkify").hasHttpLink(e),
+                        rowId: I(t, e.type),
+                        inChatMsgId: o("WAWebMsgGetters").getIsNewsletterMsg(e)
+                          ? (n = e.serverId) != null
+                            ? n
+                            : await o(
+                                "WAWebNewsletterDBUtils",
+                              ).getTemporaryServerId(
+                                i,
+                                o("WAWebDBMessageUtils").getPrefixForInternalId(
+                                  {
+                                    isGroupStatus: e.isGroupStatus,
+                                    isNewsletterStatus: e.isNewsletterStatus,
+                                  },
+                                ),
+                              )
+                          : T +
+                            t +
+                            o(
+                              "WAWebDBGroupHistoryPreProcessor",
+                            ).getBumpIdCountForGroupJoin(e),
+                        pendingReadReceipt: l,
+                      });
+                    return (
+                      o("WAWebDBStoreMsgsUtils").applyPhoneHistoryCallPosition(
+                        s,
+                        a,
+                      ),
+                      s
+                    );
                   },
                 );
               return (

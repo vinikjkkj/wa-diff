@@ -2,9 +2,11 @@ __d(
   "WAWebVoipRelayReachability",
   [
     "WALogger",
+    "WAWebBoolFunc",
     "WAWebODS",
     "WAWebVoipLocalCallStateStore",
     "WAWebVoipRelayConnectionUtils",
+    "WAWebVoipRelayReachabilityOutcomes",
     "WAWebVoipSctpConnectionState",
     "WAWebVoipSctpIceTcpFallback",
     "WAWebVoipWaCallEnums",
@@ -16,9 +18,7 @@ __d(
       u = !1,
       c = !1,
       d = new Set(),
-      m = function () {
-        return !1;
-      },
+      m = o("WAWebBoolFunc").returnFalse,
       p = null,
       _ = null,
       f = 5e3;
@@ -74,6 +74,7 @@ __d(
           n,
         ),
         r("WAWebODS").incr("web.call.relays_unreachable.detected"),
+        o("WAWebVoipRelayReachabilityOutcomes").noteCallFlaggedUnreachable(),
         _ == null || _(!0),
         !0
       );

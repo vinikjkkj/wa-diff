@@ -203,12 +203,16 @@ __d(
               ? o("WAWebWamEnumIncomingCallNotificationStateType")
                   .INCOMING_CALL_NOTIFICATION_STATE_TYPE
                   .INCOMING_CALL_NOTIFICATION_STATE_CHAT_MUTED
-              : document.visibilityState === "visible" &&
-                  o("WAWebNotificationHelpers").appIsActive()
+              : this.isSilencedOutsideWorkHours()
                 ? o("WAWebWamEnumIncomingCallNotificationStateType")
                     .INCOMING_CALL_NOTIFICATION_STATE_TYPE
-                    .INCOMING_CALL_NOTIFICATION_STATE_TAB_ACTIVE
-                : g();
+                    .INCOMING_CALL_NOTIFICATION_STATE_NOTIFICATIONS_OFF_IN_WA
+                : document.visibilityState === "visible" &&
+                    o("WAWebNotificationHelpers").appIsActive()
+                  ? o("WAWebWamEnumIncomingCallNotificationStateType")
+                      .INCOMING_CALL_NOTIFICATION_STATE_TYPE
+                      .INCOMING_CALL_NOTIFICATION_STATE_TAB_ACTIVE
+                  : g();
         }),
         (n.$WACallNotification$p_3 = function () {
           var e = this,
@@ -283,6 +287,9 @@ __d(
             this.$WACallNotification$p_3(),
             this.$WACallNotification$p_4(),
           );
+        }),
+        (n.getAlertType = function () {
+          return "calls";
         }),
         (n.shouldShowBanner = function () {
           return o("WAWebVoipGatingUtils").isWinHybridPlusEnabled() ||
@@ -608,6 +615,9 @@ __d(
         }),
         (n.shouldPlaySound = function () {
           return !1;
+        }),
+        (n.getAlertType = function () {
+          return "calls";
         }),
         t
       );

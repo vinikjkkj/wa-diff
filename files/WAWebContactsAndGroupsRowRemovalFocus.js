@@ -1,9 +1,10 @@
 __d(
   "WAWebContactsAndGroupsRowRemovalFocus",
-  ["WAWebContactsAndGroupsFocus"],
+  ["WAWebContactsAndGroupsFocus", "WDSDialogBridge"],
   function (t, n, r, o, a, i, l) {
     var e =
-        '[role="dialog"], [role="alertdialog"], [aria-modal="true"], [role="menu"]',
+        '[role="dialog"], [role="alertdialog"], [aria-modal="true"], [role="menu"], ' +
+        o("WDSDialogBridge").WDS_DIALOG_OVERLAY_SELECTOR,
       s = "button, a[href], input, [tabindex]",
       u = "[data-contacts-and-groups-letter-heading]";
     function c(t) {

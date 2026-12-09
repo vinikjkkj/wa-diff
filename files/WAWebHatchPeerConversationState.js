@@ -12,11 +12,14 @@ __d(
         lastReadBeforeSeq: null,
         memberships: [],
         messages: [],
+        museNames: new Map(),
+        namelessLiveIds: new Set(),
         newestMembershipSeq: null,
         newestReadSeq: null,
         oldestSeq: null,
         outcome: null,
         removedIds: new Set(),
+        statusChanges: 0,
       };
     }
     function u(t, n) {
@@ -39,13 +42,20 @@ __d(
           "page" in n
         ) {
           var o,
-            a = n.beforeSeq,
-            i = n.page,
-            l = n.type,
-            s = n.beforeSeq,
-            u = n.page,
-            c = babelHelpers.objectWithoutPropertiesLoose(n, e);
-          return f(t, a, i, (o = c.memberships) != null ? o : []);
+            a,
+            i = n.beforeSeq,
+            l = n.page,
+            s = n.type,
+            u = n.beforeSeq,
+            c = n.page,
+            y = babelHelpers.objectWithoutPropertiesLoose(n, e);
+          return h(
+            t,
+            i,
+            l,
+            (o = y.memberships) != null ? o : [],
+            (a = y.hostRowSeqs) != null ? a : [],
+          );
         }
         if (
           ((typeof n == "object" && n !== null) || typeof n == "function") &&
@@ -53,34 +63,59 @@ __d(
           "beforeSeq" in n &&
           "outcome" in n
         ) {
-          var g = n.beforeSeq,
-            h = n.outcome;
-          return d(t, g, h);
+          var C = n.beforeSeq,
+            b = n.outcome;
+          return d(t, C, b);
+        }
+        if (
+          ((typeof n == "object" && n !== null) || typeof n == "function") &&
+          n.type === "muse_page_read" &&
+          "museId" in n &&
+          "page" in n
+        ) {
+          var v = n.museId,
+            S = n.page;
+          return p(t, v, S);
         }
         if (
           ((typeof n == "object" && n !== null) || typeof n == "function") &&
           n.type === "live" &&
           "message" in n
         ) {
-          var y = n.message;
-          return m(t, y);
+          var R = n.message;
+          return m(t, R);
         }
         if (
           ((typeof n == "object" && n !== null) || typeof n == "function") &&
           n.type === "live_membership" &&
           "row" in n
         ) {
-          var C = n.row;
-          return p(t, C);
+          var L = n.row;
+          return _(t, L);
+        }
+        if (
+          ((typeof n == "object" && n !== null) || typeof n == "function") &&
+          n.type === "live_host_row" &&
+          "seq" in n
+        ) {
+          var E = n.seq;
+          return f(t, E);
         }
         if (
           ((typeof n == "object" && n !== null) || typeof n == "function") &&
           n.type === "removed" &&
           "id" in n
         ) {
-          var b = n.id;
-          return _(t, b);
+          var k = n.id;
+          return g(t, k);
         }
+        if (
+          ((typeof n == "object" && n !== null) || typeof n == "function") &&
+          n.type === "status_changed"
+        )
+          return babelHelpers.extends({}, t, {
+            statusChanges: t.statusChanges + 1,
+          });
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             n,
@@ -97,68 +132,121 @@ __d(
         isReading: !1,
         isUnavailable: e.isUnavailable || r,
         lastReadBeforeSeq: t,
+        museNames: e.museNames,
+        namelessLiveIds: e.namelessLiveIds,
         outcome: n,
+        statusChanges: e.statusChanges,
       });
     }
     function m(e, t) {
-      return e.isUnavailable || e.removedIds.has(t.id)
-        ? e
-        : babelHelpers.extends({}, e, {
-            messages: o(
-              "WAWebHatchPeerConversationDecoder",
-            ).mergeHatchPeerConversationMessages(e.messages, [t]),
-          });
+      if (e.isUnavailable || e.removedIds.has(t.id)) return e;
+      var n =
+        t.author === "peer_agent" &&
+        t.sender != null &&
+        E(t.sender) == null &&
+        !e.messages.some(function (e) {
+          var n = e.id;
+          return n === t.id;
+        })
+          ? new Set([].concat(Array.from(e.namelessLiveIds), [t.id]))
+          : e.namelessLiveIds;
+      return babelHelpers.extends({}, e, {
+        messages: S(
+          o(
+            "WAWebHatchPeerConversationDecoder",
+          ).mergeHatchPeerConversationMessages(e.messages, [t]),
+          e.museNames,
+          n,
+        ),
+        namelessLiveIds: n,
+      });
     }
-    function p(e, t) {
+    function p(e, t, n) {
+      var r = L(
+        n.messages.flatMap(function (e) {
+          var n = e.author,
+            r = e.sender;
+          return n === "peer_agent" && r != null && r.museId === t ? [r] : [];
+        }),
+      );
+      if (r == null) return e;
+      var o = new Map([].concat(Array.from(e.museNames), [[t, r]]));
+      return babelHelpers.extends({}, e, {
+        messages: S(e.messages, o, e.namelessLiveIds),
+        museNames: o,
+      });
+    }
+    function _(e, t) {
       return e.isUnavailable
         ? e
         : babelHelpers.extends({}, e, {
             memberships: o(
               "WAWebHatchPeerConversationDecoder",
             ).mergeMuseAgentChatMemberships(e.memberships, [t]),
-            newestMembershipSeq: y(e.newestMembershipSeq, [t]),
+            newestMembershipSeq: b(e.newestMembershipSeq, [t.seq]),
           });
     }
-    function _(e, t) {
+    function f(e, t) {
+      return e.isUnavailable
+        ? e
+        : babelHelpers.extends({}, e, {
+            newestMembershipSeq: b(e.newestMembershipSeq, [t]),
+          });
+    }
+    function g(e, t) {
       if (e.removedIds.has(t)) return e;
       var n = new Set([].concat(Array.from(e.removedIds), [t]));
       return babelHelpers.extends({}, e, {
-        messages: C(e.messages, n),
+        messages: v(e.messages, n),
         removedIds: n,
       });
     }
-    function f(e, t, n, r) {
-      var a,
-        i = g(e, t, n),
-        l =
+    function h(e, t, n, r, a) {
+      var i,
+        l = y(e, t, n),
+        s =
           n.removedIds.length > 0
             ? new Set([].concat(Array.from(e.removedIds), n.removedIds))
             : e.removedIds;
       return {
-        hasMore: i ? n.hasMore : e.hasMore,
+        hasMore: l ? n.hasMore : e.hasMore,
         isReading: !1,
         isUnavailable: !1,
         lastReadBeforeSeq: t,
         memberships: o(
           "WAWebHatchPeerConversationDecoder",
         ).mergeMuseAgentChatMemberships(e.memberships, r),
-        messages: C(
-          o(
-            "WAWebHatchPeerConversationDecoder",
-          ).mergeHatchPeerConversationMessages(e.messages, n.messages),
+        messages: v(
+          S(
+            o(
+              "WAWebHatchPeerConversationDecoder",
+            ).mergeHatchPeerConversationMessages(e.messages, n.messages),
+            e.museNames,
+            e.namelessLiveIds,
+          ),
           n.textlessIds.length > 0
-            ? new Set([].concat(Array.from(l), n.textlessIds))
-            : l,
+            ? new Set([].concat(Array.from(s), n.textlessIds))
+            : s,
         ),
-        newestMembershipSeq:
-          t == null ? y(e.newestMembershipSeq, r) : e.newestMembershipSeq,
-        newestReadSeq: h(e.newestReadSeq, n),
-        oldestSeq: i && (a = n.oldestSeq) != null ? a : e.oldestSeq,
+        museNames: e.museNames,
+        namelessLiveIds: e.namelessLiveIds,
+        newestMembershipSeq: b(
+          e.newestMembershipSeq,
+          [].concat(
+            r.map(function (e) {
+              return e.seq;
+            }),
+            a,
+          ),
+        ),
+        newestReadSeq: C(e.newestReadSeq, n),
+        oldestSeq: l && (i = n.oldestSeq) != null ? i : e.oldestSeq,
         outcome: "ok",
-        removedIds: l,
+        removedIds: s,
+        statusChanges: e.statusChanges,
       };
     }
-    function g(e, t, n) {
+    function y(e, t, n) {
       var r = n.oldestSeq;
       return e.oldestSeq == null
         ? !0
@@ -167,7 +255,7 @@ __d(
           : r <= e.oldestSeq ||
             (t == null && (e.newestReadSeq == null || r > e.newestReadSeq + 1));
     }
-    function h(e, t) {
+    function C(e, t) {
       var n = t.messages.map(function (e) {
         return e.seq;
       });
@@ -177,18 +265,57 @@ __d(
         n.length > 0 ? Math.max.apply(Math, n) : null
       );
     }
-    function y(e, t) {
+    function b(e, t) {
       return t.reduce(function (e, t) {
-        var n = t.seq;
-        return e == null || n > e ? n : e;
+        return e == null || t > e ? t : e;
       }, e);
     }
-    function C(e, t) {
+    function v(e, t) {
       return t.size === 0
         ? e
         : e.filter(function (e) {
             return !t.has(e.id);
           });
+    }
+    function S(e, t, n) {
+      return t.size === 0
+        ? e
+        : e.map(function (e) {
+            return n.has(e.id) ? R(e, t) : e;
+          });
+    }
+    function R(e, t) {
+      var n = e.author,
+        r = e.sender;
+      if (n !== "peer_agent" || r == null || E(r) != null) return e;
+      var o = r.museId == null ? null : t.get(r.museId);
+      return o == null
+        ? e
+        : babelHelpers.extends({}, e, {
+            sender: babelHelpers.extends({}, r, o),
+          });
+    }
+    function L(e) {
+      var t,
+        n = (t = e.at(-1)) == null ? void 0 : t.agentName;
+      if (n != null) return { agentName: n, label: null };
+      var r = e
+        .map(function (e) {
+          var t;
+          return (t = e.agentName) != null ? t : e.label;
+        })
+        .filter(Boolean)
+        .at(-1);
+      return r == null ? null : { agentName: null, label: r };
+    }
+    function E(e) {
+      var t = e == null ? void 0 : e.agentName,
+        n = e == null ? void 0 : e.label;
+      return t != null
+        ? { agentName: t, label: null }
+        : n == null
+          ? null
+          : { agentName: null, label: n };
     }
     ((l.initialHatchPeerConversationState = s),
       (l.reduceHatchPeerConversation = u),

@@ -10,11 +10,13 @@ __d(
     "WAWebPostE2eMessageSendMetric",
     "WAWebSendMsgCommonApi",
     "WAWebSignal",
+    "WAWebSignalE2eFailureReason",
     "WAWebSignalSessionApi",
     "WAWebUserUtils",
     "WAWebWamAddressingModeUtils",
     "WAWebWamBotProfile",
     "WAWebWamEnumE2eDestination",
+    "WAWebWamEnumE2eFailureReason",
     "WAWebWamEnumEditType",
     "WAWebWamMsgUtils",
     "err",
@@ -27,7 +29,7 @@ __d(
         c === void 0 && (c = !1));
       var p = t.isBot() ? o("WAWebWamBotProfile").getWamBotProfile(t) : null;
       try {
-        var f = await o("WAWebSignal").Cipher.encryptSignalProto(
+        var g = await o("WAWebSignal").Cipher.encryptSignalProto(
             t,
             o("WAWebSendMsgCommonApi").encodeAndPad(a, {
               type: i == null ? void 0 : i.type,
@@ -36,9 +38,9 @@ __d(
             u,
             c,
           ),
-          g = f.ciphertext,
-          h = f.type,
-          y = _(g);
+          h = g.ciphertext,
+          y = g.type,
+          C = f(h);
         return (
           m(p, function (e) {
             return o(
@@ -46,31 +48,30 @@ __d(
             ).postSuccessDirectE2eMessageSendMetric({
               to: t,
               retryCount: n,
-              type: h,
+              type: y,
               msg: i,
               editType: l,
               sessionScope: u,
               coexV2SelfHosted: d,
-              isPq: y,
+              isPq: C,
               botProfile: e,
             });
           }),
-          { type: h, ciphertext: g }
+          { type: y, ciphertext: h }
         );
       } catch (a) {
-        if (
-          (o("WALogger")
-            .WARN(
-              e ||
-                (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "encryptMsgProtobuf: encryption fail for ",
-                  ", ",
-                  "",
-                ])),
-              t.toString(),
-              r("getErrorSafe")(a),
-            )
-            .tags("messaging"),
+        (o("WALogger")
+          .WARN(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "encryptMsgProtobuf: encryption fail for ",
+                ", ",
+                "",
+              ])),
+            t.toString(),
+            r("getErrorSafe")(a),
+          )
+          .tags("messaging"),
           o("WAWebSignalSessionApi")
             .maybeDeleteUnconvertedSession(t, u)
             .catch(function (e) {
@@ -86,19 +87,30 @@ __d(
                   r("getErrorSafe")(e),
                 )
                 .tags("messaging");
-            }),
-          m(p, function (e) {
+            }));
+        var b = _(a);
+        if (
+          (m(p, function (e) {
             return o(
               "WAWebPostE2eMessageSendMetric",
-            ).postFailureDirectE2eMessageSendMetric({
-              to: t,
-              retryCount: n,
-              msg: i,
-              editType: l,
-              sessionScope: u,
-              coexV2SelfHosted: d,
-              botProfile: e,
-            });
+            ).postFailureDirectE2eMessageSendMetric(
+              babelHelpers.extends(
+                { to: t, retryCount: n },
+                b ===
+                  o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
+                    .NO_SESSION_AVAILABLE
+                  ? { type: o("WAWebBackendJobs.flow").CiphertextType.Pkmsg }
+                  : null,
+                {
+                  msg: i,
+                  editType: l,
+                  sessionScope: u,
+                  coexV2SelfHosted: d,
+                  botProfile: e,
+                  e2eFailureReason: b,
+                },
+              ),
+            );
           }),
           a instanceof o("WAWebHandleMsgError").MessageValidationError)
         )
@@ -125,18 +137,25 @@ __d(
         .WARN(
           u ||
             (u = babelHelpers.taggedTemplateLiteralLoose([
-              "encryptMsgProtobuf: failed to post e2e_message_send",
+              "failed to post e2e_message_send",
             ])),
         )
         .catching(r("getErrorSafe")(e))
         .tags("messaging");
     }
     function _(e) {
+      return e instanceof o("WAWebHandleMsgError").MessageValidationError
+        ? e.e2eFailureReason
+        : o("WAWebSignalE2eFailureReason").getSignalEncryptE2eFailureReason(
+            r("getErrorSafe")(e).message,
+          );
+    }
+    function f(e) {
       if (e.byteLength === 0) return !1;
       var t = new Uint8Array(e, 0, 1)[0];
       return t >>> 4 === 4;
     }
-    async function f(e, t, n, a) {
+    async function g(e, t, n, a) {
       var i,
         l,
         s = new (o("WAWebE2eMessageSendWamEvent").E2eMessageSendWamEvent)({
@@ -159,16 +178,22 @@ __d(
         }),
         u = o("WAWebWamMsgUtils").getWamAgentEngagementType(e);
       u != null && (s.agentEngagementType = u);
-      var d = o("WAWebUserUtils").getMeDeviceLidOrThrow();
+      var d =
+          e.invokedBotWid != null && e.invokedBotWid.isBot()
+            ? e.invokedBotWid
+            : null,
+        p = d != null ? o("WAWebWamBotProfile").getWamBotProfile(d) : null,
+        f = o("WAWebUserUtils").getMeDeviceLidOrThrow();
       try {
         return babelHelpers.extends(
           {},
-          await o("WAWebSignal").Cipher.encryptSenderKeyMsgSignalProto(t, d, n),
+          await o("WAWebSignal").Cipher.encryptSenderKeyMsgSignalProto(t, f, n),
         );
       } catch (e) {
+        ((s.e2eSuccessful = !1), (s.weight = 1));
+        var g = _(e);
         return (
-          (s.e2eSuccessful = !1),
-          (s.weight = 1),
+          g != null && (s.e2eFailureReason = g),
           o("WALogger")
             .WARN(
               c ||
@@ -191,12 +216,19 @@ __d(
           )
         );
       } finally {
-        s.commit();
+        m(p, function (e) {
+          (d != null &&
+            (s.botType = o("WAWebWamMsgUtils").getWamBotType({
+              chatId: d,
+              botProfile: e,
+            })),
+            s.commit());
+        });
       }
     }
     ((l.encryptMsgProtobuf = d),
-      (l.isPqxdhCiphertext = _),
-      (l.encryptMsgSenderKey = f));
+      (l.isPqxdhCiphertext = f),
+      (l.encryptMsgSenderKey = g));
   },
   98,
 );

@@ -301,62 +301,67 @@ __d(
             .sendLogs("update-chat-peer-read-mark-statuses-fail");
         }
       await k(i);
-      var u = await L(l, e),
-        c = N(u),
-        d,
-        m = o("WAWebBotUtils").isMetaAiBot(u),
-        g = m ? I(l) : { msgsByThreadId: new Map(), msgsWithoutThread: l },
-        h = g.msgsByThreadId,
-        y = g.msgsWithoutThread;
-      if (m && y.length === 0 && h.size > 0) {
-        var C = await Promise.all(
-            Array.from(h.entries()).map(async function (e) {
-              var o = e[0],
-                a = e[1],
-                i = r("WAWebThreadId").from(o);
-              return $({
-                chatId: u,
-                readsAllMsgsWithReadReceipts: c,
-                msgs: a,
-                msgKeys: t,
-                readAt: n,
-                threadId: i,
-              });
-            }),
-          ),
-          b = new Set();
-        for (var v of C) for (var S of v) b.add(S.toString());
-        d = Array.from(b, function (e) {
-          return r("WAWebThreadId").from(e);
-        });
-      } else
-        d = await $({
-          chatId: u,
-          readsAllMsgsWithReadReceipts: c,
-          msgs: y,
-          msgKeys: t,
-          readAt: n,
-        });
-      try {
-        await M(l, c);
-      } catch (e) {
-        o("WALogger")
-          .ERROR(
-            f ||
-              (f = babelHelpers.taggedTemplateLiteralLoose([
-                "updateChatPeerRead: failed to mark msgs with read receipts read",
-              ])),
-          )
-          .catching(r("getErrorSafe")(e))
-          .sendLogs("update-chat-peer-read-mark-msgs-read-fail");
+      var u =
+        l.length > 0 &&
+        l.every(o("WAWebMessageReceiptUtils").isGroupOrChannelStatusRow);
+      if (!u) {
+        var c = await L(l, e),
+          d = N(c),
+          m,
+          g = o("WAWebBotUtils").isMetaAiBot(c),
+          h = g ? I(l) : { msgsByThreadId: new Map(), msgsWithoutThread: l },
+          y = h.msgsByThreadId,
+          C = h.msgsWithoutThread;
+        if (g && C.length === 0 && y.size > 0) {
+          var b = await Promise.all(
+              Array.from(y.entries()).map(async function (e) {
+                var o = e[0],
+                  a = e[1],
+                  i = r("WAWebThreadId").from(o);
+                return $({
+                  chatId: c,
+                  readsAllMsgsWithReadReceipts: d,
+                  msgs: a,
+                  msgKeys: t,
+                  readAt: n,
+                  threadId: i,
+                });
+              }),
+            ),
+            v = new Set();
+          for (var S of b) for (var E of S) v.add(E.toString());
+          m = Array.from(v, function (e) {
+            return r("WAWebThreadId").from(e);
+          });
+        } else
+          m = await $({
+            chatId: c,
+            readsAllMsgsWithReadReceipts: d,
+            msgs: C,
+            msgKeys: t,
+            readAt: n,
+          });
+        try {
+          await M(l, d);
+        } catch (e) {
+          o("WALogger")
+            .ERROR(
+              f ||
+                (f = babelHelpers.taggedTemplateLiteralLoose([
+                  "updateChatPeerRead: failed to mark msgs with read receipts read",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("update-chat-peer-read-mark-msgs-read-fail");
+        }
+        (t.length > 0 &&
+          (await o("WAWebApiChat").tightenAfterReadExpirationFromPeerReceipt({
+            msgKeys: t,
+            readAt: n,
+          })),
+          await T(c, m),
+          await D(c));
       }
-      (t.length > 0 &&
-        (await o("WAWebApiChat").tightenAfterReadExpirationFromPeerReceipt({
-          msgKeys: t,
-          readAt: n,
-        })),
-        await T(u, d),
-        await D(u));
     }
     function N(e) {
       return !e.isNewsletter() && r("gkx")("26");

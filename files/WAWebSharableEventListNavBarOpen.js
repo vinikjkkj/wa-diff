@@ -10,16 +10,20 @@ __d(
       e = "onboarding_nux";
     }
     function u() {
-      e === "nav_bar" && (e = null);
+      e = "canceled_notification";
     }
     function c() {
+      e === "nav_bar" && (e = null);
+    }
+    function d() {
       var t = e;
       return ((e = null), t);
     }
     ((i.noteSharableEventListOpeningFromNavBar = l),
       (i.noteSharableEventListOpeningFromOnboardingNux = s),
-      (i.clearSharableEventListOpeningFromNavBar = u),
-      (i.consumeSharableEventListOpeningSource = c));
+      (i.noteSharableEventListOpeningFromCanceledNotification = u),
+      (i.clearSharableEventListOpeningFromNavBar = c),
+      (i.consumeSharableEventListOpeningSource = d));
   },
   66,
 );

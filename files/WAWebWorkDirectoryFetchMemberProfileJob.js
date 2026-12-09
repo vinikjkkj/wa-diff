@@ -14,7 +14,9 @@ __d(
         e !== void 0
           ? e
           : (e = n("WAWebWorkDirectoryFetchMemberProfileJobQuery.graphql")),
-      c = new Map([
+      c = { type: "not-found" },
+      d = { type: "failed" },
+      m = new Map([
         ["SUNDAY", 0],
         ["MONDAY", 1],
         ["TUESDAY", 2],
@@ -23,37 +25,48 @@ __d(
         ["FRIDAY", 5],
         ["SATURDAY", 6],
       ]),
-      d = new Map();
-    function m(e) {
-      var t = e.toString(),
-        n = d.get(t);
-      if (n != null) return n;
-      var r = p(e).finally(function () {
-        d.delete(t);
-      });
-      return (d.set(t, r), r);
+      p = new Map();
+    async function _(e) {
+      var t = await f(e);
+      return t.type === "found" ? t.profile : null;
     }
-    async function p(e) {
-      await o("WAWebCanonicalUtils").waitForCanonicalPresent();
+    function f(e) {
+      var t = e.toString(),
+        n = p.get(t);
+      if (n != null) return n;
+      var r = h(e).finally(function () {
+        p.get(t) === r && p.delete(t);
+      });
+      return (p.set(t, r), r);
+    }
+    function g(e) {
+      p.delete(e.toString());
+    }
+    async function h(e) {
       try {
-        var t,
-          n = await o("WAWebRelayClient").fetchQuery(
+        var t, n;
+        await o("WAWebCanonicalUtils").waitForCanonicalPresent();
+        var a = await o("WAWebRelayClient").fetchQuery(
             u,
             { lid: e.user },
             { environmentType: "whatsapp_web", fetchPolicy: "network-only" },
           ),
-          a =
-            n == null
+          i =
+            a == null
               ? void 0
-              : n.xwa_whatsapp_for_work_employee_directory_member;
-        return a == null
-          ? null
-          : {
-              companyName: _(a.company_name),
-              designation: _(a.designation),
-              team: _(a.team),
-              workHours: f((t = a.work_hours) == null ? void 0 : t.intervals),
-            };
+              : a.xwa_whatsapp_for_work_employee_directory_member;
+        if (i == null) return c;
+        var l = {
+          companyName: y(i.company_name),
+          designation: y(i.designation),
+          team: y(i.team),
+          workHours: b((t = i.work_hours) == null ? void 0 : t.intervals),
+          workHoursTimeZone: y(
+            (n = i.work_hours) == null ? void 0 : n.timezone,
+          ),
+          silenceOutsideWorkHours: C(i.silence_outside_work_hours),
+        };
+        return { type: "found", profile: l };
       } catch (e) {
         return (
           o("WALogger")
@@ -65,27 +78,34 @@ __d(
             )
             .catching(r("getErrorSafe")(e))
             .sendLogs("work-directory-member-profile-fetch-failed"),
-          null
+          d
         );
       }
     }
-    function _(e) {
+    function y(e) {
       var t = e == null ? void 0 : e.trim();
       return t == null || t === "" ? null : t;
     }
-    function f(e) {
+    function C(e) {
+      return e == null
+        ? null
+        : { messages: e.messages === !0, calls: e.calls === !0 };
+    }
+    function b(e) {
       var t = (e != null ? e : []).flatMap(function (e) {
         var t = e.day_of_week,
           n = e.end_minute,
           r = e.start_minute,
-          o = t == null ? null : c.get(t);
+          o = t == null ? null : m.get(t);
         return o == null || r == null || n == null
           ? []
           : [{ day: o, startMinute: r, endMinute: n }];
       });
       return t.length === 0 ? null : t;
     }
-    l.fetchWorkDirectoryMemberProfile = m;
+    ((l.fetchWorkDirectoryMemberProfile = _),
+      (l.fetchWorkDirectoryMemberProfileResult = f),
+      (l.forgetWorkDirectoryMemberProfileRequest = g));
   },
   98,
 );

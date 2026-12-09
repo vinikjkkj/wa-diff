@@ -170,7 +170,7 @@ __d(
           t.promotedObjectType === r("AdsPromotedObjectTypes").CANVAS_APP
         )
           return o("AdsPlacementIneligibilityReason").createCanvasAppReason();
-        var l = g(t, a, i);
+        var l = h(t, a, i);
         if (l != null) return l;
         if (
           o(
@@ -257,24 +257,14 @@ __d(
           return o("AdsPlacementIneligibilityReason").createWhatsAppReason(
             t.objective,
           );
-        if (t.promotedObjectType === r("AdsPromotedObjectTypes").DONATION)
-          return o("AdsPlacementIneligibilityReason").createDonationReason();
-        if (t.promotedObjectType === r("AdsPromotedObjectTypes").GROUP)
-          return o(
-            "AdsPlacementIneligibilityReason",
-          ).createGroupPromotionReason();
-        if (t.promotedObjectType === r("AdsPromotedObjectTypes").IMAGINATION)
-          return o("AdsPlacementIneligibilityReason").createImaginationReason();
-        if (t.promotedObjectType === r("AdsPromotedObjectTypes").REMINDER)
-          return o(
-            "AdsPlacementIneligibilityReason",
-          ).createReminderPromotionReason();
+        var u = g(t.promotedObjectType);
+        if (u != null) return u;
         if (t.destinationType === r("AdCampaignDestination").INSTAGRAM_LIVE)
           return o(
             "AdsPlacementIneligibilityReason",
           ).createInstagramLiveReason();
-        var u = p(t, a, f.key);
-        return u != null ? u : null;
+        var c = p(t, a, f.key);
+        return c != null ? c : null;
       },
       isActive: function (t) {
         return (
@@ -377,7 +367,20 @@ __d(
         return t;
       },
     };
-    function g(e, t, n) {
+    function g(e) {
+      return e === r("AdsPromotedObjectTypes").DONATION
+        ? o("AdsPlacementIneligibilityReason").createDonationReason()
+        : e === r("AdsPromotedObjectTypes").GROUP
+          ? o("AdsPlacementIneligibilityReason").createGroupPromotionReason()
+          : e === r("AdsPromotedObjectTypes").IMAGINATION
+            ? o("AdsPlacementIneligibilityReason").createImaginationReason()
+            : e === r("AdsPromotedObjectTypes").REMINDER
+              ? o(
+                  "AdsPlacementIneligibilityReason",
+                ).createReminderPromotionReason()
+              : null;
+    }
+    function h(e, t, n) {
       return o(
         "AdsClickToCallAdsUtils",
       ).getIsClickToCallAdsUnderLeadGenObjective(
@@ -405,8 +408,8 @@ __d(
               ).createPhoneCallConversionsOrSalesReason()
             : null;
     }
-    var h = f;
-    l.default = h;
+    var y = f;
+    l.default = y;
   },
   226,
 );

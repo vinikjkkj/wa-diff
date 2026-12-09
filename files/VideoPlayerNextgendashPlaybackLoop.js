@@ -6741,7 +6741,12 @@ __d(
                       : u.duration) != null
                     ? i
                     : "NOT_A_NUMBER",
-                playerDimensions: a.playerViewportDimensions,
+                playerDimensions: o(
+                  "VideoPlayerNextgendashABR",
+                ).getVideoPlayerNextgendashABRPlayerDimensions(
+                  a.playerViewportDimensions,
+                  e.config.abrUseDefaultPlayerDimensionsForZeroSize,
+                ),
                 playheadMediaTimeSec: C,
                 prefetchResult: l,
                 sourceBufferBufferedRangesSec: s,

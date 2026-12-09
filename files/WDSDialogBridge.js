@@ -9,15 +9,16 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s = 150;
-    function u(e, t, n) {
+      s = 150,
+      u = "[data-wds-dialog-overlay]";
+    function c(e, t, n) {
       n == null
         ? e(t.element)
         : n.openOptions == null
           ? e(t.element, t.returnFocusTo, !0)
           : e(t.element, t.returnFocusTo, !0, n.openOptions);
     }
-    function c(e) {
+    function d(e) {
       e === void 0 &&
         (e = o("WDSDialogDismissRegistry").createWDSDialogDismissRegistry());
       var t = null,
@@ -26,8 +27,8 @@ __d(
         a = null,
         i = null,
         l = 0,
-        c = !1,
-        m = 0,
+        u = !1,
+        d = 0,
         p = null,
         _ = new Set(),
         f = !1;
@@ -35,10 +36,10 @@ __d(
         l++;
       }
       function h() {
-        ((p = m), b());
+        ((p = d), b());
       }
       function y() {
-        return m > 0 && p !== m;
+        return d > 0 && p !== d;
       }
       function C(e) {
         return (
@@ -56,23 +57,23 @@ __d(
             try {
               t();
             } catch (e) {
-              d(e);
+              m(e);
             }
         }
       }
       function v(e, n) {
-        (l++, m++, (c = !0));
+        (l++, d++, (u = !0));
         var s = i;
         i = n;
         try {
           ((a = o("WDSPresentationObservers").captureWDSPresentationContext()),
-            t != null ? u(t, e, n) : (r = e));
+            t != null ? c(t, e, n) : (r = e));
         } finally {
           (s == null || s.onClose(), b());
         }
       }
       function S(t) {
-        (g(), (c = !1), h());
+        (g(), (u = !1), h());
         var o = i;
         ((i = null),
           e.clearDialogDismissHandler(),
@@ -106,7 +107,7 @@ __d(
         },
         captureWDSDialogRequestCheckpoint: function () {
           var e = l,
-            t = !c;
+            t = !u;
           return function () {
             return t && e === l;
           };
@@ -115,16 +116,16 @@ __d(
           return S();
         },
         getWDSDialogOpenCount: function () {
-          return m;
+          return d;
         },
         isWDSDialogOpen: y,
         subscribeToWDSDialogOpenState: C,
         closeWDSDialogThen: function (t, n) {
-          m !== t ||
+          d !== t ||
             p === t ||
             (S(),
             self.setTimeout(function () {
-              m === t && n();
+              d === t && n();
             }, s));
         },
         noteDialogClosed: h,
@@ -132,13 +133,13 @@ __d(
         registerDialogManager: function (a, s, d) {
           if (((t = a), (n = s), r != null)) {
             var o = r;
-            ((r = null), u(a, o, i));
-          } else d === !0 && (l++, (c = !0), (p = null), b());
+            ((r = null), c(a, o, i));
+          } else d === !0 && (l++, (u = !0), (p = null), b());
           return function () {
             if (!(t !== a || n !== s)) {
               (g(),
                 h(),
-                (c = !1),
+                (u = !1),
                 (t = null),
                 (n = null),
                 e.clearDialogDismissHandler());
@@ -153,7 +154,7 @@ __d(
         },
       };
     }
-    function d(t) {
+    function m(t) {
       try {
         o("WALogger")
           .ERROR(
@@ -166,32 +167,33 @@ __d(
           .sendLogs("wds-dialog-open-state-listener-error");
       } catch (e) {}
     }
-    var m = c(o("WDSDialogDismissRegistry").defaultWDSDialogDismissRegistry),
-      p = m.captureWDSDialogRequestCheckpoint,
-      _ = m.closeWDSDialog,
-      f = m.closeWDSDialogThen,
-      g = m.getWDSDialogOpenCount,
-      h = m.isWDSDialogOpen,
-      y = m.noteDialogClosed,
-      C = m.openWDSDialog,
-      b = m.openWDSDialogWithLifetime,
-      v = m.registerDialogManager,
-      S = m.subscribeToWDSDialogOpenState,
-      R = m.takeOpenedDialogPresentationContext;
+    var p = d(o("WDSDialogDismissRegistry").defaultWDSDialogDismissRegistry),
+      _ = p.captureWDSDialogRequestCheckpoint,
+      f = p.closeWDSDialog,
+      g = p.closeWDSDialogThen,
+      h = p.getWDSDialogOpenCount,
+      y = p.isWDSDialogOpen,
+      C = p.noteDialogClosed,
+      b = p.openWDSDialog,
+      v = p.openWDSDialogWithLifetime,
+      S = p.registerDialogManager,
+      R = p.subscribeToWDSDialogOpenState,
+      L = p.takeOpenedDialogPresentationContext;
     ((l.DIALOG_EXIT_ANIMATION_DURATION = s),
-      (l.createWDSDialogBridge = c),
-      (l.defaultWDSDialogBridge = m),
-      (l.captureWDSDialogRequestCheckpoint = p),
-      (l.closeWDSDialog = _),
-      (l.closeWDSDialogThen = f),
-      (l.getWDSDialogOpenCount = g),
-      (l.isWDSDialogOpen = h),
-      (l.noteDialogClosed = y),
-      (l.openWDSDialog = C),
-      (l.openWDSDialogWithLifetime = b),
-      (l.registerDialogManager = v),
-      (l.subscribeToWDSDialogOpenState = S),
-      (l.takeOpenedDialogPresentationContext = R));
+      (l.WDS_DIALOG_OVERLAY_SELECTOR = u),
+      (l.createWDSDialogBridge = d),
+      (l.defaultWDSDialogBridge = p),
+      (l.captureWDSDialogRequestCheckpoint = _),
+      (l.closeWDSDialog = f),
+      (l.closeWDSDialogThen = g),
+      (l.getWDSDialogOpenCount = h),
+      (l.isWDSDialogOpen = y),
+      (l.noteDialogClosed = C),
+      (l.openWDSDialog = b),
+      (l.openWDSDialogWithLifetime = v),
+      (l.registerDialogManager = S),
+      (l.subscribeToWDSDialogOpenState = R),
+      (l.takeOpenedDialogPresentationContext = L));
   },
   98,
 );

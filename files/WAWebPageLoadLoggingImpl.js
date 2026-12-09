@@ -66,44 +66,62 @@ __d(
                     "WAWebLoggedOutSeparationGating",
                   ).getLoggedOutSeparationExperiment(),
                   page_load_id: h,
-                  sub_platform: P(),
+                  sub_platform: N(),
                 },
               },
               timestamp: 0,
             })),
+            E(),
             y == null &&
-              ((C = self.setTimeout(E, S)),
+              ((C = self.setTimeout(k, S)),
               (y = self.setTimeout(function () {
-                f || ($(), (f = !0));
+                f || (P(), (f = !0));
               }, R)))),
           !0);
     }
     function E() {
+      var e;
+      if ((m || (m = r("Env"))).wa_web_rsrc_shared_dictionary != null) {
+        var t = o("WAWebSharedDictionaryLink").getSharedDictionaryState(),
+          n = t.downloadAgeHours,
+          a = t.state;
+        (e = _) == null ||
+          e.annotate(
+            babelHelpers.extends(
+              { string: { wa_web_rsrc_shared_dictionary_state: a } },
+              n != null
+                ? { int: { wa_web_rsrc_shared_dictionary_download_age_h: n } }
+                : {},
+            ),
+          );
+      }
+    }
+    function k() {
       f ||
         (o("WAWebCoreActionsODS").logPageLoadError(),
         o("WAWebSharedDictionaryLink").addSharedDictionaryLinkWhenIdle(),
         r("WAWebODS").incr("web.page_load.error.timeout"),
         o("WAWebCoreActionsODS").markPageLoadComplete(),
         (b = !0),
-        k("error_timeout", {
+        I("error_timeout", {
           data: { bool: { is_foreground_at_error_timeout: !document.hidden } },
         }),
-        q());
+        U());
     }
-    function k(e, t) {
+    function I(e, t) {
       var n;
       (n = _) == null || n.addPoint(e, t);
     }
-    function I(e) {
+    function T(e) {
       var t;
       (t = _) == null || t.annotate(e);
     }
-    function T(e, t, n) {
+    function D(e, t, n) {
       var a;
       if (L()) {
         if (o("WAWebUserPrefsMultiDevice").isRegistered()) {
           var i = o("WAWebEncryptedRid").getEncryptedRid();
-          i != null && F({ encrypted_rid: i });
+          i != null && O({ encrypted_rid: i });
         }
         var l = document.referrer;
         if (r("WAWebEnvironment").isWeb && l != null && l !== "")
@@ -114,12 +132,12 @@ __d(
           }
         var s = o("WAWebWaUlCookieUtils").getWaUlCookieIfLoggedOut(),
           u = s != null ? r("WACyrb53Hash")(s) : null;
-        (F({
+        (O({
           qr_screen: e,
           qr_screen_experience: t != null ? t : -1,
           is_foreground: !document.hidden,
           page_load_id: h,
-          sub_platform: P(),
+          sub_platform: N(),
           referrer: l,
           random_user_id: u != null ? u : -1,
           locale: n != null ? n : void 0,
@@ -127,7 +145,7 @@ __d(
             "WAWebDeviceFeatures",
           ).getTouchPresenceForTouchOnlyCallers(),
         }),
-          q(),
+          U(),
           (a = _) == null || a.end(2),
           (_ = null),
           new (o("WAWebWebcPageLoad2WamEvent").WebcPageLoad2WamEvent)({
@@ -135,10 +153,10 @@ __d(
           }).commit(),
           (f = !0),
           o("WAWebSharedDictionaryLink").addSharedDictionaryLinkWhenIdle(),
-          D(),
-          b || x(e),
+          x(),
+          b || $(e),
           o("WAWebCoreActionsODS").markPageLoadComplete(),
-          Q(),
+          X(),
           !b &&
             o("WAWebABProps").getABPropConfigValue(
               "webc_page_load_early_commit_enabled",
@@ -151,41 +169,41 @@ __d(
           }, 1e4));
       }
     }
-    function D() {
+    function x() {
       (C != null && (self.clearTimeout(C), (C = null)),
         y != null && (self.clearTimeout(y), (y = null)));
     }
-    function x(e) {
+    function $(e) {
       (r("WAWebODS").incr("web.page_load.success"),
         e
           ? r("WAWebODS").incr("web.page_load.success.qr")
           : r("WAWebODS").incr("web.page_load.success.main"));
     }
-    function $() {
+    function P() {
       var e;
       _ != null &&
-        (F({
+        (O({
           is_foreground: !document.hidden,
           page_load_id: h,
-          sub_platform: P(),
+          sub_platform: N(),
         }),
-        q(),
+        U(),
         (e = _) == null || e.end(113),
         (_ = null));
     }
-    function P() {
+    function N() {
       return r("WAWebEnvironment").isWindows
         ? "win_hybrid"
         : r("WAWebEnvironment").isWeb
           ? "web"
           : "";
     }
-    var N = new Set();
-    function M(e) {
-      (L(), k(e + "_start"), N.add(e));
+    var M = new Set();
+    function w(e) {
+      (L(), I(e + "_start"), M.add(e));
     }
-    function w(t) {
-      if (!N.has(t)) {
+    function A(t) {
+      if (!M.has(t)) {
         o("WALogger").WARN(
           e ||
             (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -196,22 +214,22 @@ __d(
         );
         return;
       }
-      (L(), k(t + "_end"), N.delete(t));
+      (L(), I(t + "_end"), M.delete(t));
     }
-    function A(e, t) {
+    function F(e, t) {
       var n = t != null ? t : Math.floor(self.performance.now());
-      (K(e, { qpl: n }), L(), k(e, { timestamp: n }));
-    }
-    function F(e) {
-      g = babelHelpers.extends({}, g, e);
+      (Q(e, { qpl: n }), L(), I(e, { timestamp: n }));
     }
     function O(e) {
-      (F(e), L() && I(W(e)));
+      g = babelHelpers.extends({}, g, e);
     }
-    function B() {
+    function B(e) {
+      (O(e), L() && T(q(e)));
+    }
+    function W() {
       g.socket_error_count++;
     }
-    function W(e) {
+    function q(e) {
       var t = {};
       for (var n of Object.keys(e)) {
         var r = e[n];
@@ -224,13 +242,13 @@ __d(
       }
       return t;
     }
-    function q() {
-      (U(), I(W(g)));
-    }
     function U() {
-      v || ((v = !0), V(), H(), G());
+      (V(), T(q(g)));
     }
     function V() {
+      v || ((v = !0), H(), G(), z());
+    }
+    function H() {
       var e;
       if (_ != null) {
         var t =
@@ -246,17 +264,17 @@ __d(
           );
           return;
         }
-        (k("request_start", { timestamp: t.requestStart }),
-          k("response_end", { timestamp: t.responseEnd }),
-          k("dom_complete", { timestamp: t.domComplete }));
+        (I("request_start", { timestamp: t.requestStart }),
+          I("response_end", { timestamp: t.responseEnd }),
+          I("dom_complete", { timestamp: t.domComplete }));
       }
     }
-    function H() {
+    function G() {
       if (_ != null) {
         var e = o("WAWebPageLoadTierStats").getTierStats(),
           t = e[0],
           n = e[1];
-        F(babelHelpers.extends({}, n));
+        O(babelHelpers.extends({}, n));
         for (var r of [
           "tierOne_start",
           "tierTwo_start",
@@ -267,32 +285,32 @@ __d(
         ])
           if (t[r]) {
             var a = t[r];
-            k(r, { timestamp: a });
+            I(r, { timestamp: a });
           }
       }
     }
-    function G() {
+    function z() {
       var e = o("WebWorkerV4DedicatedTierOnePreload").getTierOnePreloadRecord();
       if (!(_ == null || e == null)) {
-        (F({
+        (O({
           worker_t1_preload_high_priority: e.highPriority,
           worker_t1_preload_markup: e.markup,
           worker_t1_preload_markup_fallback: e.markupFallback,
         }),
-          k("worker_t1_preload_inserted", {
+          I("worker_t1_preload_inserted", {
             timestamp: Math.floor(e.insertedAt),
           }));
-        var t = z(e.srcs);
+        var t = j(e.srcs);
         t != null &&
-          (k("worker_t1_preload_requested", {
+          (I("worker_t1_preload_requested", {
             timestamp: Math.floor(t.allRequestedAt),
           }),
-          k("worker_t1_preload_loaded", {
+          I("worker_t1_preload_loaded", {
             timestamp: Math.floor(t.allLoadedAt),
           }));
       }
     }
-    function z(e) {
+    function j(e) {
       var t = null;
       for (var n of e) {
         var r,
@@ -326,27 +344,27 @@ __d(
       }
       return t;
     }
-    var j = { wamComplete: !1, qplComplete: !1, timestamps: new Map() };
-    function K(e, t) {
-      var n = j.timestamps.get(e);
-      (n == null && ((n = {}), j.timestamps.set(e, n)),
+    var K = { wamComplete: !1, qplComplete: !1, timestamps: new Map() };
+    function Q(e, t) {
+      var n = K.timestamps.get(e);
+      (n == null && ((n = {}), K.timestamps.set(e, n)),
         n.qpl == null && t.qpl != null && (n.qpl = t.qpl),
         n.wam == null && t.wam != null && (n.wam = t.wam));
     }
-    function Q() {
-      ((j.qplComplete = !0), ee());
-    }
     function X() {
-      ((j.wamComplete = !0), ee());
+      ((K.qplComplete = !0), te());
     }
-    var Y = 20,
-      J = 9e4,
-      Z = null;
-    function ee() {
-      if (!(j.wamComplete && j.qplComplete)) {
-        Z == null &&
-          (Z = self.setTimeout(function () {
-            var e = j.wamComplete ? "qpl" : "wam",
+    function Y() {
+      ((K.wamComplete = !0), te());
+    }
+    var J = 20,
+      Z = 9e4,
+      ee = null;
+    function te() {
+      if (!(K.wamComplete && K.qplComplete)) {
+        ee == null &&
+          (ee = self.setTimeout(function () {
+            var e = K.wamComplete ? "qpl" : "wam",
               t = "page-load-validation-missing-" + e;
             if (e === "wam") {
               var n = o(
@@ -371,22 +389,22 @@ __d(
                     "ms",
                   ])),
                 e,
-                J,
+                Z,
               )
               .sendLogs(t, { sampling: 0.01 });
-          }, J));
+          }, Z));
         return;
       }
-      Z != null && (self.clearTimeout(Z), (Z = null));
+      ee != null && (self.clearTimeout(ee), (ee = null));
       var e = !1;
-      for (var t of j.timestamps.entries()) {
+      for (var t of K.timestamps.entries()) {
         var n = t[0],
           r = t[1],
           a = r.qpl,
           i = r.wam;
         a != null &&
           i != null &&
-          Math.abs(a - i) > Y &&
+          Math.abs(a - i) > J &&
           (o("WALogger").LOG(
             c ||
               (c = babelHelpers.taggedTemplateLiteralLoose([
@@ -413,24 +431,24 @@ __d(
           )
           .sendLogs("page-load-validation", { sampling: 0.01 });
     }
-    function te() {
+    function ne() {
       return null;
     }
-    function ne() {
+    function re() {
       o("WAWebPageLoadLogging").setImpl({
-        endPageLoadQpl: T,
-        endPageLoadQplMeasure: w,
-        startPageLoadQplMeasure: M,
-        addPageLoadQplPoint: A,
-        addPageLoadQplAnnotation: F,
-        addPageLoadQplAnnotationNow: O,
-        incrementPageLoadQplSocketError: B,
-        addPageLoadValidationData: K,
-        setWamCompleteForValidation: X,
+        endPageLoadQpl: D,
+        endPageLoadQplMeasure: A,
+        startPageLoadQplMeasure: w,
+        addPageLoadQplPoint: F,
+        addPageLoadQplAnnotation: O,
+        addPageLoadQplAnnotationNow: B,
+        incrementPageLoadQplSocketError: W,
+        addPageLoadValidationData: Q,
+        setWamCompleteForValidation: Y,
         PAGE_LOAD_ID: h,
       });
     }
-    l.setPageLoadLoggingImpl = ne;
+    l.setPageLoadLoggingImpl = re;
   },
   98,
 );

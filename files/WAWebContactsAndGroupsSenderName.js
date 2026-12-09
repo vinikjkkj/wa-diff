@@ -18,7 +18,24 @@ __d(
         shownMemberName: o("WAWebFrontendContactGetters").getShownMemberName(n),
       });
     }
-    l.getContactsAndGroupsSenderName = e;
+    function s(t, n) {
+      var r,
+        a = o("WAWebContactCollection").ContactCollection.gadd(n),
+        i = e(t, n);
+      if (i === "") return null;
+      if (i.startsWith("@")) return { kind: "name", text: i.slice(1) };
+      if (o("WAWebFrontendContactGetters").getIsMyContact(a))
+        return { kind: "contact", text: i };
+      var l =
+        (r = o("WAWebFrontendContactGetters").getShownMemberName(a)) != null
+          ? r
+          : o("WAWebContactGetters").getNotifyName(a);
+      if (l != null) return { kind: "name", text: l };
+      var s = i.replace(/\D/g, "");
+      return s === "" ? null : { kind: "number", text: s };
+    }
+    ((l.getContactsAndGroupsSenderName = e),
+      (l.getContactsAndGroupsSenderSortKey = s));
   },
   98,
 );

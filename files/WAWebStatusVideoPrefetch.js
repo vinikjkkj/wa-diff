@@ -11,7 +11,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e;
     function s(t) {
-      return c(t, r("WAWebSWBusActions").STATUS_VIDEO_PREFETCH).catch(
+      return d(t, r("WAWebSWBusActions").STATUS_VIDEO_PREFETCH).catch(
         function (t) {
           return (
             o("WALogger")
@@ -28,11 +28,19 @@ __d(
       );
     }
     function u(e) {
-      c(e, r("WAWebSWBusActions").STATUS_VIDEO_PREFETCH_CANCEL).catch(
+      d(e, r("WAWebSWBusActions").STATUS_VIDEO_PREFETCH_CANCEL).catch(
         r("WAWebNoop"),
       );
     }
-    async function c(e, t) {
+    function c(e) {
+      var t,
+        n = (t = navigator.serviceWorker) == null ? void 0 : t.controller;
+      n != null &&
+        r("WAWebSWBus")
+          .request(n, r("WAWebSWBusActions").STATUS_DOT_PREFETCH_FLAG, e)
+          .catch(r("WAWebNoop"));
+    }
+    async function d(e, t) {
       var n,
         a = (n = navigator.serviceWorker) == null ? void 0 : n.controller;
       if (a == null) return !1;
@@ -41,7 +49,9 @@ __d(
       var l = { clientUrl: i.streamData.clientUrl };
       return (await r("WAWebSWBus").request(a, t, l)) === !0;
     }
-    ((l.prefetchStatusVideo = s), (l.cancelStatusVideoPrefetch = u));
+    ((l.prefetchStatusVideo = s),
+      (l.cancelStatusVideoPrefetch = u),
+      (l.sendDotPrefetchFlagToServiceWorker = c));
   },
   98,
 );

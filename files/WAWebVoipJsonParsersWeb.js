@@ -602,6 +602,7 @@ __d(
             targetHeight: a.target_height,
             requestKeyframe: a.request_keyframe,
             isScreenShare: (n = a.is_screen_share) != null ? n : !1,
+            codecFormat: a.codec,
           };
         },
         parseP2PTransportUpdateData: function (t) {

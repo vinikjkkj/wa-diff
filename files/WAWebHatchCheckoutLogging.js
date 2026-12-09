@@ -41,20 +41,49 @@ __d(
       return JSON.stringify(e, Object.keys(e).sort());
     }
     function m(e, t) {
-      var n = s(e) ? p(e) : {};
-      return babelHelpers.extends({}, n, {
+      return babelHelpers.extends({}, p(e), {
         approval_id: e.approvalId,
         browser_surface: t,
         card: o("WAWebHatchApprovalLoggingCard").hatchApprovalLoggingCard(e),
       });
     }
     function p(e) {
+      return s(e) ? f(e) : e.payloadType === "purchase_preapproval" ? _(e) : {};
+    }
+    function _(e) {
       var t,
         n,
-        r = f(e),
+        r,
+        a = e.purchasePreapprovalCap;
+      return {
+        checkout_amount:
+          (t = o("WAWebHatchHitlLoggingValues").hitlMoney(
+            a == null ? void 0 : a.value,
+            a == null ? void 0 : a.currency,
+          )) != null
+            ? t
+            : "unknown",
+        checkout_currency:
+          (n = o("WAWebHatchHitlLoggingValues").hitlCurrency(
+            a == null ? void 0 : a.currency,
+          )) != null
+            ? n
+            : "unknown",
+        checkout_provider:
+          (r = o("WAWebHatchHitlLoggingValues").hitlCheckoutProvider(
+            e.checkoutProvider,
+          )) != null
+            ? r
+            : "unknown",
+      };
+    }
+    function f(e) {
+      var t,
+        n,
+        r = h(e),
         a = r.amount,
         i = r.currency,
-        l = o("WAWebHatchHitlLoggingValues").hitlPaymentMethod(g(e));
+        l = o("WAWebHatchHitlLoggingValues").hitlPaymentMethod(y(e));
       return babelHelpers.extends(
         {
           amount_type:
@@ -67,7 +96,7 @@ __d(
             (n = o("WAWebHatchHitlLoggingValues").hitlCurrency(i)) != null
               ? n
               : "unknown",
-          checkout_provider: h(e),
+          checkout_provider: C(e),
           presentation_id: o(
             "WAWebHatchShoppingLogging",
           ).resolveCheckoutPresentationId(e.approvalId),
@@ -75,11 +104,11 @@ __d(
         l != null ? { payment_method: l } : {},
       );
     }
-    function _(t) {
+    function g(t) {
       var n = t == null ? void 0 : t.trim();
       return n != null && e.test(n) ? n.toUpperCase() : "unknown";
     }
-    function f(e) {
+    function h(e) {
       var t, n;
       if (e.payloadType === "shopify_checkout") {
         var r,
@@ -110,7 +139,7 @@ __d(
         currency: (n = e.browserCheckout) == null ? void 0 : n.currency,
       };
     }
-    function g(e) {
+    function y(e) {
       var t,
         n,
         r = (t = e.shopifyCheckout) != null ? t : e.browserCheckout;
@@ -122,7 +151,7 @@ __d(
           ? void 0
           : n.paymentMethod;
     }
-    function h(e) {
+    function C(e) {
       var t = o("WAWebHatchHitlLoggingValues").hitlCheckoutProvider(
         e.checkoutProvider,
       );
@@ -138,7 +167,7 @@ __d(
       (l.parseCheckoutAmountForLogging = o(
         "WAWebHatchCheckoutAmountMetadata",
       ).parseCheckoutAmountForLogging),
-      (l.normalizeCheckoutCurrency = _));
+      (l.normalizeCheckoutCurrency = g));
   },
   98,
 );

@@ -61,8 +61,13 @@ __d(
         "type",
       ],
       d,
-      m = d || (d = o("react"));
-    function p(e) {
+      m = d || (d = o("react")),
+      p = new Set([
+        r("WAWebInteractiveMessagesNativeFlowName").BOOKING_CONFIRMATION,
+        r("WAWebInteractiveMessagesNativeFlowName").CTA_FLOW,
+        r("WAWebInteractiveMessagesNativeFlowName").PAYMENT_REQUEST,
+      ]);
+    function _(e) {
       var t = e.canCompose,
         n = e.msgKey,
         a = e.orderPaymentStatus,
@@ -73,13 +78,13 @@ __d(
         d = s.interactivePayload,
         m = s.interactiveType,
         p = s.isCarouselCard,
-        f = s.sender,
-        b = s.t,
+        _ = s.sender,
+        g = s.t,
         v = s.type,
-        L = babelHelpers.objectWithoutPropertiesLoose(s, c),
-        T = L.chat,
-        D = L.isSentByMe,
-        x = L.nativeFlowName;
+        S = babelHelpers.objectWithoutPropertiesLoose(s, c),
+        E = S.chat,
+        D = S.isSentByMe,
+        x = S.nativeFlowName;
       if (!d) return null;
       if (m == null) return [];
       var $ = {
@@ -96,21 +101,21 @@ __d(
           break;
         }
         case r("WAWebInteractiveMessageType").NATIVE_FLOW:
-          if (_(n, s, t)) {
+          if (f(n, s, t)) {
             if (
               x === r("WAWebInteractiveMessagesNativeFlowName").PAYMENT_INFO
             ) {
               var M = o("WAWebOrderDetails").getOrderInfoFor(P);
               if (!M) return null;
-              N.push.apply(N, I(n, s, M));
+              N.push.apply(N, T(n, s, M));
             } else if (
               x === r("WAWebInteractiveMessagesNativeFlowName").ORDER_DETAILS
             ) {
               var w = o("WAWebOrderDetails").getOrderInfoFor(P);
               if (!w) return null;
-              var A = o("WAWebOrderStatus").findOrderStatus(T, w.referenceId),
+              var A = o("WAWebOrderStatus").findOrderStatus(E, w.referenceId),
                 F = o("WAWebOrderExpansionAction").getOrderUpdateStatusAction({
-                  chat: T,
+                  chat: E,
                   msgKey: n,
                   orderInfo: w,
                   orderStatus: A,
@@ -126,21 +131,21 @@ __d(
               F && N.push(F);
               var O = A === o("WAWebOrderStatus").OrderStatus.Pending,
                 B = i == null;
-              if (E(T)) {
-                var W = B ? C(w, n, T) : [S(n, s, l, !0)];
-                W.length === 0 ? N.push(S(n, s, l, !O)) : N.push.apply(N, W);
-              } else if (o("WAWebOrderStatus").isPaymentRequest(T, w))
-                N.push.apply(N, k(n, s, w));
+              if (k(E)) {
+                var W = B ? b(w, n, E) : [R(n, s, l, !0)];
+                W.length === 0 ? N.push(R(n, s, l, !O)) : N.push.apply(N, W);
+              } else if (o("WAWebOrderStatus").isPaymentRequest(E, w))
+                N.push.apply(N, I(n, s, w));
               else {
                 var q = null;
-                (o("WAWebPaymentsGatingUtils").isBrazilToBrazilOrder(T) &&
+                (o("WAWebPaymentsGatingUtils").isBrazilToBrazilOrder(E) &&
                   o("WAWebBrPaymentSettingsUtils").hasValidStaticPix(w) &&
                   (q = o(
                     "WAWebGetBrazilnteractiveActions",
                   ).getCopyPixStaticCodeInteractiveAction(n, w)),
-                  N.push(q != null ? q : S(n, s, l, !O)));
+                  N.push(q != null ? q : R(n, s, l, !O)));
               }
-              var U = R(n, s, w, O);
+              var U = L(n, s, w, O);
               U && N.push(U);
             } else if (
               x ===
@@ -154,7 +159,7 @@ __d(
               x ===
               r("WAWebInteractiveMessagesNativeFlowName").OFFER_PAYMENT_ACCOUNT
             ) {
-              var H = g(n, {
+              var H = h(n, {
                 interactivePayload: d,
                 interactiveType: m,
                 type: v,
@@ -178,10 +183,10 @@ __d(
                 interactivePayload: d,
                 interactiveType: m,
                 nativeFlowName: x,
-                t: b,
+                t: g,
                 type: v,
               });
-              z != null && N.push.apply(N, h(y(z, u), n, L));
+              z != null && N.push.apply(N, y(C(z, u), n, S));
             }
             var j = o(
               "WAWebAddPromotionToPaymentsActionLoader",
@@ -193,11 +198,11 @@ __d(
                 interactivePayload: d,
                 interactiveType: m,
                 isCarouselCard: p,
-                isFromTemplate: L.isFromTemplate,
+                isFromTemplate: S.isFromTemplate,
                 nativeFlowName: x,
                 type: v,
               },
-              b,
+              g,
               N.length,
             );
             j && N.push(j);
@@ -208,7 +213,7 @@ __d(
       }
       return N;
     }
-    function _(e, t, n) {
+    function f(e, t, n) {
       return typeof n != "boolean"
         ? !1
         : n ||
@@ -216,15 +221,12 @@ __d(
               r("WAWebInteractiveMessagesNativeFlowName").CTA_URL ||
             o("WAWebGetMultiStepFormAction").isOutgoingBizBotForm(t)
           ? !0
-          : f(e, t);
+          : g(e, t);
     }
-    function f(e, t) {
+    function g(e, t) {
       var n = t.chat,
-        a = t.nativeFlowName;
-      return !e.fromMe ||
-        (a !==
-          r("WAWebInteractiveMessagesNativeFlowName").BOOKING_CONFIRMATION &&
-          a !== r("WAWebInteractiveMessagesNativeFlowName").CTA_FLOW)
+        r = t.nativeFlowName;
+      return !e.fromMe || r == null || !p.has(r)
         ? !1
         : n != null &&
             o("WAWebBizAiAgentGating").isAiAgentAutoReplyEnabled() &&
@@ -233,7 +235,7 @@ __d(
             !o("WAWebLimitSharingGatingUtils").isChatAcp2Restricted(n) &&
             o("WAWebChatGroupUtils").canSendIgnoringAiAgentBlock(n);
     }
-    function g(t, n) {
+    function h(t, n) {
       if (t.fromMe || !o("WAWebBizFrontendGatingUtils").isPixOnWebEnabled())
         return null;
       var r = o("WAWebBrAddPixKeyMessageOffer").getAddPixKeyMessageOfferFor(n);
@@ -326,7 +328,7 @@ __d(
               testid: "br_add_pix_key_message_action",
             };
     }
-    function h(e, t, n) {
+    function y(e, t, n) {
       var a;
       return (a = o(
         "WAWebBrOptionsToPayActions",
@@ -334,7 +336,7 @@ __d(
         ? a
         : r("WAWebGetInteractiveActionsFromButtons")(e, t, n);
     }
-    function y(e, t) {
+    function C(e, t) {
       return t !== !0
         ? e
         : e.filter(function (e) {
@@ -346,15 +348,15 @@ __d(
             );
           });
     }
-    function C(e, t, n) {
+    function b(e, t, n) {
       var r;
       return (r = o(
         "WAWebBrOptionsToPayActions",
       ).getOrderDetailsOptionsToPayActions(e, t, n)) != null
         ? r
-        : b(e, t, n);
+        : v(e, t, n);
     }
-    function b(e, t, n) {
+    function v(e, t, n) {
       var r = [],
         a = 2;
       return (
@@ -381,11 +383,11 @@ __d(
           ),
         r.length < a &&
           o("WAWebBrPaymentSettingsUtils").hasValidCard(e) &&
-          r.push(v()),
+          r.push(S()),
         r
       );
     }
-    function v() {
+    function S() {
       return {
         label: s._(/*BTDS*/ ""),
         onClick: function () {
@@ -403,7 +405,7 @@ __d(
         },
       };
     }
-    function S(e, t, n, a) {
+    function R(e, t, n, a) {
       var i = t.isSentByMe,
         l = t.sender,
         c = function () {
@@ -462,19 +464,19 @@ __d(
         },
       };
     }
-    function R(e, t, n, r) {
-      return t.isSentByMe || L(e, t, n)
+    function L(e, t, n, r) {
+      return t.isSentByMe || E(e, t, n)
         ? null
         : o("WAWebGetQuickPayAction").getQuickPayAction(n.type, !r);
     }
-    function L(e, t, n) {
+    function E(e, t, n) {
       return (
-        !E(t.chat) &&
+        !k(t.chat) &&
         o("WAWebOrderStatus").isPaymentRequest(t.chat, n) &&
-        T(e, t)
+        D(e, t)
       );
     }
-    function E(e) {
+    function k(e) {
       var t;
       return (
         (e.contact.isEnterprise ||
@@ -482,11 +484,11 @@ __d(
         o("WAWebPaymentsGatingUtils").isBrazilToBrazilOrder(e)
       );
     }
-    function k(e, t, n) {
+    function I(e, t, n) {
       var r = o(
         "WAWebGetBrazilnteractiveActions",
       ).getCopyPixStaticCodeInteractiveAction(e, n);
-      return T(e, t)
+      return D(e, t)
         ? o("WAWebPaymentDetailsBubbleActions").getPaymentDetailsBubbleActions(
             { interactivePayload: t.interactivePayload, msgKey: e },
             r,
@@ -495,18 +497,18 @@ __d(
           ? []
           : [r];
     }
-    function I(e, t, n) {
+    function T(e, t, n) {
       var r = o(
         "WAWebGetBrazilnteractiveActions",
       ).getPaymentInfoOrderDetailsInteractiveAction(n, e);
-      return T(e, t)
+      return D(e, t)
         ? o("WAWebPaymentDetailsBubbleActions").getPaymentDetailsBubbleActions(
             { interactivePayload: t.interactivePayload, msgKey: e },
             r,
           )
         : [r];
     }
-    function T(e, t) {
+    function D(e, t) {
       var n = t.interactivePayload,
         r = t.interactiveType,
         a = t.nativeFlowName,
@@ -519,7 +521,7 @@ __d(
         type: i,
       });
     }
-    l.default = p;
+    l.default = _;
   },
   226,
 );

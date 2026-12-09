@@ -142,42 +142,42 @@ __d(
             });
         } catch (e) {}
     }
-    async function h(e, t, n, r, a, i, l, u, c) {
+    async function h(e, t, n, r, a, i, l, u, c, d) {
       (c === void 0 && (c = []), g(e, n));
-      var d = e,
-        m,
-        p;
+      var m = e,
+        p,
+        f;
       if (a.length) {
-        var f;
+        var h;
         if (
-          ((p = o(
+          ((f = o(
             "WAWebProcessMessageAssociationMessages",
           ).classifyAssociatedMsgsFromHistorySyncUsingMissingParentsCache(
             a,
             i,
           )),
-          (f = p) != null && f.validAssociatedMsgs)
+          (h = f) != null && h.validAssociatedMsgs)
         ) {
-          var h;
-          m = o("WAWebApiFilterAndReplaceMessages").validateMsgFn(
-            (h = p) == null ? void 0 : h.validAssociatedMsgs,
+          var S;
+          p = o("WAWebApiFilterAndReplaceMessages").validateMsgFn(
+            (S = f) == null ? void 0 : S.validAssociatedMsgs,
           );
         }
       }
       try {
-        var S = await o(
+        var R = await o(
             "WAWebApiFilterAndReplaceMessages",
           ).filterAndReplaceMessages(
             e,
-            m,
+            p,
             u == null
               ? void 0
               : function (e) {
                   c.push(e);
                 },
           ),
-          R = S.newMsgs;
-        d = R;
+          L = R.newMsgs;
+        m = L;
       } catch (e) {
         o("WALogger")
           .ERROR(
@@ -190,40 +190,41 @@ __d(
           )
           .tags("history-sync");
       }
-      var L = new Map(),
-        E = [];
-      (d.forEach(function (e) {
-        e.type === o("WAWebMsgType").MSG_TYPE.GROUPS_V4_INVITE && E.push(e);
+      var E = new Map(),
+        k = [];
+      (m.forEach(function (e) {
+        e.type === o("WAWebMsgType").MSG_TYPE.GROUPS_V4_INVITE && k.push(e);
         var t = e.id.remote.toString();
         if (o("WAWebMsgGetters").getIsImportantMessage(e))
-          if (L.has(t)) {
+          if (E.has(t)) {
             var n;
-            (n = L.get(t)) == null || n.push(e);
-          } else L.set(t, [e]);
+            (n = E.get(t)) == null || n.push(e);
+          } else E.set(t, [e]);
       }),
-        u == null && E.length > 0 && (await C(E)));
-      var k = Array.from(L.keys()),
-        I = await o("WAWebBackendApi").frontendSendAndReceive(
+        u == null && k.length > 0 && (await C(k)));
+      var I = Array.from(E.keys()),
+        T = await o("WAWebBackendApi").frontendSendAndReceive(
           "getPendingUnreadMentionCounts",
-          { chatIds: k },
+          { chatIds: I },
         ),
-        T = _(L, I),
-        D = o("WAWebQuarantineDataStore").extractQuarantineDataFromMessages(d),
-        x = await o("WAWebDBEncryptMultipleMsgs").encryptMultipleDBMsgs(d, !0);
+        D = _(E, T),
+        x = o("WAWebQuarantineDataStore").extractQuarantineDataFromMessages(m),
+        $ = await o("WAWebDBEncryptMultipleMsgs").encryptMultipleDBMsgs(m, !0);
       o("WAWebUserPrefsHistorySync").setRecentSyncSingleChunkStatus(
         n,
         o("WAWebUserPrefsTypes").HistorySyncSingleChunkStatusType.ENCRYPTED,
         r,
       );
-      var $ = await b({
+      var P = await b({
         chatsWithRecentOrFullSyncMsgs: t,
-        encryptedMessages: x,
-        pendingUnreadMentionsMap: I,
+        omittedHistoryReplay: d,
+        encryptedMessages: $,
+        pendingUnreadMentionsMap: T,
         precondition: u,
-        quarantineTableEntries: D,
-        unreadMentionsToAdd: T,
+        quarantineTableEntries: x,
+        unreadMentionsToAdd: D,
       });
-      if ($ === !1) return !1;
+      if (P === !1) return !1;
       u != null &&
         (c.forEach(function (e) {
           try {
@@ -232,17 +233,17 @@ __d(
             y(e);
           }
         }),
-        E.length > 0 && (await C(E).catch(y)));
+        k.length > 0 && (await C(k).catch(y)));
       try {
         (await v(l),
           await o("WAWebDBProcessReplyMsgs").hydrateReplyMsgsSafely(
-            d,
+            m,
             "history-sync",
           ),
-          await o("WAWebMsgStoreExtensions").handleStoredSyncedMsgs(d),
+          await o("WAWebMsgStoreExtensions").handleStoredSyncedMsgs(m),
           await o(
             "WAWebDBAssociatedMsgsAttachDetachAPI",
-          ).attachDetachedChildrenAfterHistorySync(d));
+          ).attachDetachedChildrenAfterHistorySync(m));
       } catch (e) {
         if (u == null) throw e;
         y(e);
@@ -285,11 +286,12 @@ __d(
     async function b(e) {
       var t = e.chatsWithRecentOrFullSyncMsgs,
         n = e.encryptedMessages,
-        r = e.pendingUnreadMentionsMap,
-        a = e.precondition,
-        i = e.quarantineTableEntries,
-        l = e.unreadMentionsToAdd,
-        s = !1;
+        r = e.omittedHistoryReplay,
+        a = e.pendingUnreadMentionsMap,
+        i = e.precondition,
+        l = e.quarantineTableEntries,
+        s = e.unreadMentionsToAdd,
+        u = !1;
       try {
         o("WALogger").LOG(
           c ||
@@ -299,17 +301,18 @@ __d(
             ])),
           n.length,
         );
-        var u = await o("WAWebDBStoreEncryptedMsgs").storeEncryptedDBMessages(
+        var p = await o("WAWebDBStoreEncryptedMsgs").storeEncryptedDBMessages(
           n,
           t,
           !0,
           !1,
           void 0,
-          a,
+          i,
+          r,
         );
-        if (u === !1) return !1;
+        if (p === !1) return !1;
         if (
-          ((s = !0),
+          ((u = !0),
           o("WALogger").LOG(
             d ||
               (d = babelHelpers.taggedTemplateLiteralLoose([
@@ -319,23 +322,23 @@ __d(
             n.length,
           ),
           await o("WAWebQuarantineDataStore").bulkCreateOrReplaceQuarantineData(
-            i,
+            l,
           ),
-          l.size > 0)
+          s.size > 0)
         ) {
-          var p = await o("WAWebBackendApi").frontendSendAndReceive(
+          var _ = await o("WAWebBackendApi").frontendSendAndReceive(
             "getChatIdsNeedToBeDeletedFromUnreadMentionInfo",
-            { unreadMentionsToAdd: l, pendingUnreadMentionsMap: r },
+            { unreadMentionsToAdd: s, pendingUnreadMentionsMap: a },
           );
-          (p.forEach(function (e) {
-            l.delete(e);
+          (_.forEach(function (e) {
+            s.delete(e);
           }),
-            l.size > 0 &&
-              o("WAWebApiChatUnreadMention").addUnreadMentionChat(l, r));
+            s.size > 0 &&
+              o("WAWebApiChatUnreadMention").addUnreadMentionChat(s, a));
         }
       } catch (e) {
-        if (a != null && !s) throw e;
-        a != null
+        if (i != null && !u) throw e;
+        i != null
           ? y(e)
           : o("WALogger").WARN(
               m ||

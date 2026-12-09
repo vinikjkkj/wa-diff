@@ -18,70 +18,110 @@ __d(
     var e,
       s,
       u,
-      c = 10,
-      d = 500;
-    function m() {
+      c,
+      d = 10,
+      m = 500;
+    function p() {
       return (
         o("WAWebContactManagementGating").contactManagementEnabled() &&
         o("WAWebABProps").getABPropConfigValue("web_admin_hub")
       );
     }
-    async function p(e, t) {
-      if (e.length === 0) return v(!1, 0, [], 0);
-      if (S(t)) return v(!0, 0, [], 0);
-      var n = await _(e);
-      if (n == null) return v(!1, 0, [].concat(e), 0);
-      if (S(t)) return v(!0, 0, [], n.skippedCount);
-      if (n.eligibleRows.length === 0) return v(!1, 0, [], n.skippedCount);
+    async function _(e, t) {
+      if (e.length === 0) return R(!1, 0, [], 0);
+      if (L(t)) return R(!0, 0, [], 0);
+      var n = await g(e);
+      if (n == null) return R(!1, 0, [].concat(e), 0);
+      if (L(t)) return R(!0, 0, [], n.skippedCount);
+      if (n.eligibleRows.length === 0) return R(!1, 0, [], n.skippedCount);
       var r = {
         aborted: !1,
-        bisectionRemaining: c,
+        bisectionRemaining: d,
         failedRows: [],
         savedCount: 0,
         stoppedByError: !1,
       };
       return (
-        await h(L(n.eligibleRows), t, 0, r),
-        v(r.aborted, r.savedCount, r.failedRows, n.skippedCount)
+        await C(k(n.eligibleRows), t, 0, r),
+        R(r.aborted, r.savedCount, r.failedRows, n.skippedCount)
       );
     }
-    async function _(t) {
-      var n = [],
-        a = 0;
-      for (var i of t) {
-        var l = f(i);
-        l == null ? (a += 1) : n.push(l);
-      }
-      if (n.length === 0) return { eligibleRows: [], skippedCount: a };
-      var s;
+    async function f(t) {
+      var n = new Map(),
+        a = [];
+      t.forEach(function (e) {
+        var t = h(e);
+        t == null
+          ? n.set(e.phone, { savedName: null, state: "ineligible" })
+          : a.push(t);
+      });
+      var i = [];
       try {
-        s = await o("WAWebApiContact").bulkGetContactRecord(
-          n.map(function (e) {
+        i = await o("WAWebApiContact").bulkGetContactRecord(
+          a.map(function (e) {
             return e.wid;
           }),
         );
       } catch (t) {
+        o("WALogger")
+          .WARN(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "[power-admin-hub] Contact import review lookup failed",
+              ])),
+          )
+          .catching(r("getErrorSafe")(t));
+      }
+      return (
+        a.forEach(function (e, t) {
+          var r = i[t];
+          r != null &&
+            y(r) &&
+            n.set(e.row.phone, {
+              savedName: r.name !== "" ? r.name : null,
+              state: "saved",
+            });
+        }),
+        n
+      );
+    }
+    async function g(e) {
+      var t = [],
+        n = 0;
+      for (var a of e) {
+        var i = h(a);
+        i == null ? (n += 1) : t.push(i);
+      }
+      if (t.length === 0) return { eligibleRows: [], skippedCount: n };
+      var l;
+      try {
+        l = await o("WAWebApiContact").bulkGetContactRecord(
+          t.map(function (e) {
+            return e.wid;
+          }),
+        );
+      } catch (e) {
         return (
           o("WALogger")
             .WARN(
-              e ||
-                (e = babelHelpers.taggedTemplateLiteralLoose([
+              s ||
+                (s = babelHelpers.taggedTemplateLiteralLoose([
                   "[power-admin-hub] Contact import eligibility lookup failed",
                 ])),
             )
-            .catching(r("getErrorSafe")(t)),
+            .catching(r("getErrorSafe")(e)),
           null
         );
       }
       var u = [];
       return (
-        n.forEach(function (e, t) {
-          g(s[t]) ? (a += 1) : u.push(e.row);
+        t.forEach(function (e, t) {
+          y(l[t]) ? (n += 1) : u.push(e.row);
         }),
-        { eligibleRows: u, skippedCount: a }
+        { eligibleRows: u, skippedCount: n }
       );
     }
-    function f(e) {
+    function h(e) {
       var t = e.phone.replace(/^\+/, "");
       try {
         var n = o("WAWebWidFactory").createUserWidOrThrow(t);
@@ -92,8 +132,8 @@ __d(
         return (
           o("WALogger")
             .WARN(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
                   "[power-admin-hub] Contact import eligibility check failed",
                 ])),
             )
@@ -102,59 +142,59 @@ __d(
         );
       }
     }
-    function g(e) {
+    function y(e) {
       return (
         e != null &&
         (e.isAddressBookContact === 1 || e.isUsernameContact === !0)
       );
     }
-    async function h(e, t, n, r) {
+    async function C(e, t, n, r) {
       if (!(n >= e.length || r.aborted)) {
         if (r.stoppedByError) {
           var o;
-          (o = r.failedRows).push.apply(o, k(e, n));
+          (o = r.failedRows).push.apply(o, T(e, n));
           return;
         }
-        (await y(e[n], t, r, !1), await h(e, t, n + 1, r));
+        (await b(e[n], t, r, !1), await C(e, t, n + 1, r));
       }
     }
-    async function y(e, t, n, a) {
+    async function b(e, t, n, a) {
       if (!(e.length === 0 || n.aborted)) {
         if (n.stoppedByError) {
           var i;
           (i = n.failedRows).push.apply(i, e);
           return;
         }
-        if (S(t)) {
+        if (L(t)) {
           n.aborted = !0;
           return;
         }
-        if (a && !b(n)) {
+        if (a && !S(n)) {
           var l;
           (l = n.failedRows).push.apply(l, e);
           return;
         }
         try {
           (await o("WAWebSaveContactAction").saveContactBatchAction(
-            e.map(E),
+            e.map(I),
             [],
           ),
             (n.savedCount += e.length));
         } catch (a) {
           (o("WALogger")
             .WARN(
-              u ||
-                (u = babelHelpers.taggedTemplateLiteralLoose([
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
                   "[power-admin-hub] Contact import batch save failed",
                 ])),
             )
             .catching(r("getErrorSafe")(a)),
-            await C(e, a, t, n));
+            await v(e, a, t, n));
         }
       }
     }
-    async function C(e, t, n, r) {
-      if (R(t)) {
+    async function v(e, t, n, r) {
+      if (E(t)) {
         var o;
         ((r.stoppedByError = !0), (o = r.failedRows).push.apply(o, e));
         return;
@@ -165,12 +205,12 @@ __d(
         return;
       }
       var i = Math.ceil(e.length / 2);
-      (await y(e.slice(0, i), n, r, !0), await y(e.slice(i), n, r, !0));
+      (await b(e.slice(0, i), n, r, !0), await b(e.slice(i), n, r, !0));
     }
-    function b(e) {
+    function S(e) {
       return e.bisectionRemaining <= 0 ? !1 : ((e.bisectionRemaining -= 1), !0);
     }
-    function v(e, t, n, r) {
+    function R(e, t, n, r) {
       return {
         aborted: e,
         failedCount: n.length,
@@ -179,18 +219,18 @@ __d(
         skippedCount: r,
       };
     }
-    function S(e) {
-      return e.aborted || !m();
+    function L(e) {
+      return e.aborted || !p();
     }
-    function R(e) {
+    function E(e) {
       return o("WAWebContactsAndGroupsOneByOne").isRateLimited(e) ||
         e instanceof o("WAWebSaveContactAction").NetworkUnavailable ||
         e instanceof o("WAWebBackendErrors").MexServerStatusCodeError
         ? !0
         : e instanceof o("WAWebBackendErrors").ServerStatusCodeError &&
-            e.statusCode >= d;
+            e.statusCode >= m;
     }
-    function L(e) {
+    function k(e) {
       for (
         var t = [], n = 0;
         n < e.length;
@@ -201,7 +241,7 @@ __d(
         );
       return t;
     }
-    function E(e) {
+    function I(e) {
       var t = o("WAWebContactImportTemplateParsingUtils").splitFullName(e.name),
         n = t.firstName,
         r = t.lastName;
@@ -212,11 +252,13 @@ __d(
         syncToAddressbook: !1,
       };
     }
-    function k(e, t) {
+    function T(e, t) {
       for (var n = [], r = t; r < e.length; r++) n.push.apply(n, e[r]);
       return n;
     }
-    ((l.canSaveImportedContacts = m), (l.saveContactPreviewRows = p));
+    ((l.canSaveImportedContacts = p),
+      (l.saveContactPreviewRows = _),
+      (l.getContactPreviewRowStates = f));
   },
   98,
 );

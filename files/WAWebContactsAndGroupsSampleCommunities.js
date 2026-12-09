@@ -76,6 +76,12 @@ __d(
             t.name.localeCompare(n.name)
           );
         },
+        recentAscending: function (t, n) {
+          return (
+            n.minutesSinceActive - t.minutesSinceActive ||
+            t.name.localeCompare(n.name)
+          );
+        },
         role: function (t, n) {
           return (
             Number(n.isAdmin) - Number(t.isAdmin) ||

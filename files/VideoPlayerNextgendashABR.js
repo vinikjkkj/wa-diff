@@ -8,7 +8,8 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e, t, n, r, a, i) {
+    var e = Object.freeze({ height: 500, width: 400 });
+    function s(e, t, n, r, a, i) {
       var l = a === "csvqm";
       return e.map(function (e) {
         var a, s;
@@ -37,7 +38,7 @@ __d(
         };
       });
     }
-    function s(e, t) {
+    function u(e, t) {
       var n = e.videoPreferredMinimumSmallestDimension,
         r = t;
       if (t.length > 0 && n > 0) {
@@ -51,10 +52,10 @@ __d(
       }
       return r;
     }
-    var u = 8e3;
-    function c(e) {
+    var c = 8e3;
+    function d(e) {
       if (e.isLookAheadFromPlayhead) {
-        var t = 2 * u;
+        var t = 2 * c;
         return {
           isAudioTrack: !1,
           playbackDurationInfo: {
@@ -79,32 +80,36 @@ __d(
         unbufferedWindowDurationMs: e.lookAheadMs - r,
       };
     }
-    function d(t, n) {
-      var r,
+    function m(t, n) {
+      var r = t.width === 0 || t.height === 0;
+      return n && r ? e : t;
+    }
+    function p(e, t) {
+      var n,
+        r,
         a,
         i,
-        l,
-        u = n.abrConfig,
-        d = n.bandwidthDiagnostics,
-        m = n.cacheQualityScoreInRepresentation,
-        p = n.devicePixelRatio,
-        _ = n.isDocumentHidden,
-        f = n.isLookAheadFromPlayhead,
+        l = t.abrConfig,
+        c = t.bandwidthDiagnostics,
+        m = t.cacheQualityScoreInRepresentation,
+        p = t.devicePixelRatio,
+        _ = t.isDocumentHidden,
+        f = t.isLookAheadFromPlayhead,
         g = f === void 0 ? !1 : f,
-        h = n.mediaDurationSec,
-        y = n.playerDimensions,
-        C = n.playheadMediaTimeSec,
-        b = n.prefetchResult,
-        v = n.sourceBufferBufferedRangesSec,
-        S = n.useSimpleBandwidthEstimate,
-        R = s(u, t),
-        L = u.sidneeConfig,
+        h = t.mediaDurationSec,
+        y = t.playerDimensions,
+        C = t.playheadMediaTimeSec,
+        b = t.prefetchResult,
+        v = t.sourceBufferBufferedRangesSec,
+        S = t.useSimpleBandwidthEstimate,
+        R = u(l, e),
+        L = l.sidneeConfig,
         E = R.every(function (e) {
           return e.playbackResolutionCsvqmScoreCurve != null;
         })
           ? "csvqm"
           : "mos",
-        k = e(R, y, L.useDpr, p, E, m),
+        k = s(R, y, L.useDpr, p, E, m),
         I =
           h === "NOT_A_NUMBER" || isNaN(h) || !isFinite(h)
             ? L.defaultVideoDurationMs
@@ -112,15 +117,15 @@ __d(
         T =
           o("oz-player/utils/OzBufferingUtils").getBufferAheadFromCurrentTime(
             C,
-            (r = v.map(function (e) {
+            (n = v.map(function (e) {
               var t = e[0],
                 n = e[1];
               return { endTime: n, startTime: t };
             })) != null
-              ? r
+              ? n
               : [],
           ) * 1e3,
-        D = c({
+        D = d({
           bufferAheadMs: T,
           isLookAheadFromPlayhead: g,
           lookAheadMs: L.lookAheadMs,
@@ -133,34 +138,37 @@ __d(
           D,
           o(
             "VideoPlayerNextgendashNetworkDiagnosticsUtils",
-          ).getBandwidthEstimateFn(d, S),
+          ).getBandwidthEstimateFn(c, S),
         ),
         $ =
-          (a = R.find(function (e) {
+          (r = R.find(function (e) {
             return e.representationId === x.chosenRepresentation.id;
           })) != null
-            ? a
+            ? r
             : null,
         P = {
           bestRepresentationId:
-            (i = $ == null ? void 0 : $.representationId) != null ? i : null,
+            (a = $ == null ? void 0 : $.representationId) != null ? a : null,
           bestRepresentationIsPrefetched:
-            (l =
+            (i =
               b == null
                 ? void 0
                 : b.prefetchedRepresentationIds.includes(
                     x.chosenRepresentation.id,
                   )) != null
-              ? l
+              ? i
               : !1,
           hasMadeInitialDecision: !0,
           lastEvaluationReason: x.decisionReasonDetails,
         };
       return { bestRepresentation: $, nextABRState: P };
     }
-    ((l.filterVideoRepresentationsByVideoPreferredMinimumSmallestDimension = s),
-      (l.internal_getObservingWindowPlayerInfo = c),
-      (l.evaluateVideoPlayerNextgendashABRForVideo = d));
+    ((l.VIDEO_PLAYER_NEXTGENDASH_ABR_DEFAULT_PLAYER_DIMENSIONS = e),
+      (l.filterVideoRepresentationsByVideoPreferredMinimumSmallestDimension =
+        u),
+      (l.internal_getObservingWindowPlayerInfo = d),
+      (l.getVideoPlayerNextgendashABRPlayerDimensions = m),
+      (l.evaluateVideoPlayerNextgendashABRForVideo = p));
   },
   98,
 );

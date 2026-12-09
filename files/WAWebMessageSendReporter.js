@@ -61,12 +61,14 @@ __d(
         function t(t, n) {
           var a, i, l;
           ((this.$3 = !1),
-            (this.$4 = o("WAWebWamEnumMediaType").MEDIA_TYPE.NONE),
-            (this.$8 = !1),
+            (this.$4 = !1),
+            (this.$5 = !1),
+            (this.$6 = o("WAWebWamEnumMediaType").MEDIA_TYPE.NONE),
+            (this.$10 = !1),
             (this.$1 = t.to),
             y(t.type) &&
               (n == null ? void 0 : n.isResend) !== !0 &&
-              (this.$7 = o("WAStartSendToSentQplFlow").startSendToSentQplFlow({
+              (this.$9 = o("WAStartSendToSentQplFlow").startSendToSentQplFlow({
                 chatType: g(t.to),
                 event: r("qpl")._(891433801, "3599"),
                 messageType: h(t.type, t.isGif),
@@ -76,8 +78,8 @@ __d(
             (m = o("WAWebMsgGetters").getIsCaptionByUser(t));
           var _ = (a = n == null ? void 0 : n.odsDeps) != null ? a : p,
             v = n == null ? void 0 : n.frontendDeps;
-          ((this.$5 = _.createPostODSCountersFn(t)),
-            (this.$6 = _.createPostODSErrorCountersFn(t)));
+          ((this.$7 = _.createPostODSCountersFn(t)),
+            (this.$8 = _.createPostODSErrorCountersFn(t)));
           var S = r("MetaConfig")._("434"),
             R = 0;
           (S === 2
@@ -118,6 +120,7 @@ __d(
             isAComment:
               o("WAWebMsgGetters").getType(t) ===
               o("WAWebMsgType").MSG_TYPE.COMMENT,
+            messageIsInvisible: o("WAWebWamMsgUtils").isWamInvisibleMessage(t),
           });
           var k = o("WAWebMsgGetters").getIsGroupMsg(t),
             I = o("WAWebMsgGetters").getIsNewsletterMsg(t),
@@ -243,7 +246,7 @@ __d(
             );
             ((this.$2.editDuration =
               o("WAWebMsgGetters").getT(t) - o("WAWebMsgGetters").getT(K)),
-              (this.$4 = o("WAWebWamMsgUtils").getWamMediaType(K)));
+              (this.$6 = o("WAWebWamMsgUtils").getWamMediaType(K)));
           }
           var Q = o("WAWebMsgGetters").getWamDisappearingModeInitiator(t);
           Q != null && (this.$2.disappearingChatInitiator = Q);
@@ -322,17 +325,23 @@ __d(
             ).usernameAdoptionAndEngagementMonitoringEnabled() &&
               (this.$2.oppositeHasUsername = t);
           }),
+          (n.setIsBotDeviceDropped = function (t) {
+            this.$4 = t === !0;
+          }),
           (n.postSuccess = function () {
             (o("WAWebAppTracker").AppTracker.stop(
               o("WAWebAppTracker").AppTrackerType.SendMessage,
             ),
-              (this.$2.messageSendResult = o(
-                "WAWebWamEnumMessageSendResultType",
-              ).MESSAGE_SEND_RESULT_TYPE.OK),
-              (this.$2.messageSendResultIsTerminal = !1),
-              this.$9(),
-              this.$5(),
-              this.$10());
+              (this.$2.messageSendResult = this.$4
+                ? o("WAWebWamEnumMessageSendResultType")
+                    .MESSAGE_SEND_RESULT_TYPE.ERROR_E2EE
+                : o("WAWebWamEnumMessageSendResultType")
+                    .MESSAGE_SEND_RESULT_TYPE.OK),
+              (this.$2.messageSendResultIsTerminal = this.$4),
+              this.$4 && (this.$2.weight = 0),
+              this.$11(),
+              this.$7(),
+              this.$12());
           }),
           (n.postFailure = function (t) {
             var e = t.isTerminal,
@@ -344,16 +353,17 @@ __d(
             ),
               (this.$2.messageSendResult = a),
               (this.$2.messageSendResultIsTerminal = e),
+              (this.$5 = e),
               (this.$2.weight = 0),
-              this.$9(),
-              this.$6(a, e),
-              this.$11(a, n, r));
+              this.$11(),
+              this.$8(a, e),
+              this.$13(a, n, r));
           }),
-          (n.$10 = function () {
-            var e = this.$7;
+          (n.$12 = function () {
+            var e = this.$9;
             e == null ||
-              this.$8 ||
-              ((this.$8 = !0),
+              this.$10 ||
+              ((this.$10 = !0),
               e.addPoint(
                 o(
                   "WAStartSendToSentQplFlow",
@@ -361,11 +371,11 @@ __d(
               ),
               e.endSuccess());
           }),
-          (n.$11 = function (t, n, r) {
-            var e = this.$7;
+          (n.$13 = function (t, n, r) {
+            var e = this.$9;
             e == null ||
-              this.$8 ||
-              ((this.$8 = !0),
+              this.$10 ||
+              ((this.$10 = !0),
               e.endFail(n != null ? n : "", {
                 string: babelHelpers.extends(
                   { messageSendResult: String(t) },
@@ -373,11 +383,10 @@ __d(
                 ),
               }));
           }),
-          (n.$12 = function () {
+          (n.$14 = function () {
             new (o("WAWebRevokeMessageSendWamEvent").RevokeMessageSendWamEvent)(
               {
-                messageSendResultIsTerminal:
-                  this.$2.messageSendResultIsTerminal,
+                messageSendResultIsTerminal: this.$5,
                 messageType: this.$2.messageType,
                 resendCount: this.$2.resendCount,
                 retryCount: this.$2.retryCount,
@@ -386,19 +395,19 @@ __d(
               },
             ).commit();
           }),
-          (n.$13 = function () {
+          (n.$15 = function () {
             new (o("WAWebEditMessageSendWamEvent").EditMessageSendWamEvent)({
-              messageSendResultIsTerminal: this.$2.messageSendResultIsTerminal,
+              messageSendResultIsTerminal: this.$5,
               messageType: this.$2.messageType,
               resendCount: this.$2.resendCount,
               retryCount: this.$2.retryCount,
               editType: this.$2.editType,
               editDuration: this.$2.editDuration,
               typeOfGroup: this.$2.typeOfGroup,
-              mediaType: this.$4,
+              mediaType: this.$6,
             }).commit();
           }),
-          (n.$9 = function () {
+          (n.$11 = function () {
             if (this.$3) {
               o("WALogger").WARN(
                 m ||
@@ -419,9 +428,9 @@ __d(
               this.$2.messageIsRevoke &&
                 this.$2.messageType !==
                   o("WAWebWamEnumMessageType").MESSAGE_TYPE.STATUS &&
-                this.$12(),
+                this.$14(),
               this.$2.editType !==
-                o("WAWebWamEnumEditType").EDIT_TYPE.NOT_EDITED && this.$13());
+                o("WAWebWamEnumEditType").EDIT_TYPE.NOT_EDITED && this.$15());
           }),
           t
         );

@@ -48,6 +48,7 @@ __d(
             (e = t.call(this) || this),
             (e.isMainStreamReadyMd = !1),
             (e.isOfflineDeliveryEnd = !1),
+            (e.hasReceivedInitialChatHistory = !1),
             (e.$CmdImpl$p_1 = null),
             o(
               "WAWebUiIdleEventBus",
@@ -969,7 +970,8 @@ __d(
               this.trigger("main_stream_mode_ready_from_bridge"));
           }),
           (a.onInitialChatHistorySyncedFromBridge = function () {
-            this.trigger("on_initial_chat_synced_from_bridge");
+            ((this.hasReceivedInitialChatHistory = !0),
+              this.trigger("on_initial_chat_synced_from_bridge"));
           }),
           (a.onAppStateSyncCompletedFromBridge = function () {
             this.trigger("app_state_sync_completed_from_bridge");

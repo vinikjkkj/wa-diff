@@ -82,6 +82,7 @@ __d(
     "WAWebMsgDataFromModel",
     "WAWebMsgGetters",
     "WAWebMsgLinks",
+    "WAWebMsgType",
     "WAWebMuteCollection",
     "WAWebNewsletterCollection",
     "WAWebNewsletterMetadataCollection",
@@ -221,6 +222,7 @@ __d(
             (e.docCount = o("WAWebBaseModel").session(0)),
             (e.productCount = o("WAWebBaseModel").session(0)),
             (e.pendingDeleteForMeCount = o("WAWebBaseModel").session(0)),
+            (e.previewActivityVersion = o("WAWebBaseModel").session(0)),
             (e.isParentGroup = o("WAWebBaseModel").session()),
             (e.groupType = o("WAWebBaseModel").session()),
             (e.hasCapi = o("WAWebBaseModel").session()),
@@ -434,40 +436,54 @@ __d(
                 "change:privacyMode",
                 this.$ChatImpl$p_11,
               ),
+              o("WAWebChatGetters").getIsGroup(this) ||
+                this.listenTo(this.msgs, "change:viewMode", function (e) {
+                  n.createdLocally === !0 &&
+                    e.type === o("WAWebMsgType").MSG_TYPE.CALL_LOG &&
+                    n.previewActivityVersion++;
+                }),
               o("WAWebChatGetters").getIsGroup(this))
             ) {
-              var s = r("WAWebGroupMetadataCollection").gadd(this.id);
-              (this.addChild("groupMetadata", s),
-                this.listenTo(s, "change:stale", this.$ChatImpl$p_14),
-                this.listenTo(s, "change:announce", this.$ChatImpl$p_14),
-                this.listenTo(s, "change:parentGroup", this.$ChatImpl$p_15),
-                this.listenTo(s, "change:isParentGroup", this.$ChatImpl$p_15),
-                this.listenTo(s, "change:defaultSubgroup", this.$ChatImpl$p_15),
-                this.listenTo(s, "change:generalSubgroup", this.$ChatImpl$p_15),
+              var s = function () {
+                n.endOfHistoryTransferType ===
+                  o("WAWebChatConstants")
+                    .ConversationEndOfHistoryTransferModelPropType
+                    .NOT_INCLUDED_IN_HIST_SYNC && n.previewActivityVersion++;
+              };
+              (this.listenTo(this.msgs, "change:viewMode", s),
+                this.listenTo(this, "change:pendingDeleteForMeCount", s));
+              var u = r("WAWebGroupMetadataCollection").gadd(this.id);
+              (this.addChild("groupMetadata", u),
+                this.listenTo(u, "change:stale", this.$ChatImpl$p_14),
+                this.listenTo(u, "change:announce", this.$ChatImpl$p_14),
+                this.listenTo(u, "change:parentGroup", this.$ChatImpl$p_15),
+                this.listenTo(u, "change:isParentGroup", this.$ChatImpl$p_15),
+                this.listenTo(u, "change:defaultSubgroup", this.$ChatImpl$p_15),
+                this.listenTo(u, "change:generalSubgroup", this.$ChatImpl$p_15),
                 (this.groupType = o("WAWebGroupMetadataGetters").getGroupType(
-                  s,
+                  u,
                 )),
-                this.listenTo(s, "change:hasCapi", this.$ChatImpl$p_16),
-                (this.hasCapi = s.hasCapi),
+                this.listenTo(u, "change:hasCapi", this.$ChatImpl$p_16),
+                (this.hasCapi = u.hasCapi),
                 this.listenTo(
-                  s.participants,
+                  u.participants,
                   "change:isAdmin",
                   this.$ChatImpl$p_14,
                 ),
-                this.listenTo(s.participants, "bulk_add", this.$ChatImpl$p_14),
+                this.listenTo(u.participants, "bulk_add", this.$ChatImpl$p_14),
                 this.listenTo(
-                  s.participants,
+                  u.participants,
                   "bulk_remove",
                   this.$ChatImpl$p_14,
                 ));
-              for (var u of ["change:trusted", "change:stale"])
-                this.listenTo(s, u, this.isTrusted);
-              for (var c of ["change:groupSafetyCheck", "change:stale"])
-                this.listenTo(s, c, this.isGroupSafetyChecked);
-              (this.listenTo(s, "change:participants", this.$ChatImpl$p_17),
-                this.listenTo(s, "change:stale", this.$ChatImpl$p_17),
-                this.listenTo(s, "change:suspended", this.$ChatImpl$p_17),
-                this.listenTo(s, "change:terminated", this.$ChatImpl$p_17),
+              for (var c of ["change:trusted", "change:stale"])
+                this.listenTo(u, c, this.isTrusted);
+              for (var d of ["change:groupSafetyCheck", "change:stale"])
+                this.listenTo(u, d, this.isGroupSafetyChecked);
+              (this.listenTo(u, "change:participants", this.$ChatImpl$p_17),
+                this.listenTo(u, "change:stale", this.$ChatImpl$p_17),
+                this.listenTo(u, "change:suspended", this.$ChatImpl$p_17),
+                this.listenTo(u, "change:terminated", this.$ChatImpl$p_17),
                 this.$ChatImpl$p_14(),
                 o("WAWebChatGroupUtils").updateReadOnly(this),
                 this.listenTo(
@@ -475,8 +491,8 @@ __d(
                   "change:isAnnounceGrpRestrict",
                   this.$ChatImpl$p_18,
                 ),
-                this.listenTo(s, "change:isParentGroup", this.$ChatImpl$p_19),
-                (this.isParentGroup = s.isParentGroup));
+                this.listenTo(u, "change:isParentGroup", this.$ChatImpl$p_19),
+                (this.isParentGroup = u.isParentGroup));
             }
             if (o("WAWebChatGetters").getIsBroadcast(this)) {
               r("WAWebBroadcastMetadataCollection").get(this.id) ||
@@ -499,20 +515,20 @@ __d(
                       t,
                     );
                   });
-              var d = r("WAWebBroadcastMetadataCollection").gadd(this.id);
-              (this.addChild("broadcastMetadata", d),
-                d.recipients != null &&
-                  ((this.broadcastRecipientCount = d.recipients.length),
-                  this.listenTo(d.recipients, "add", this.$ChatImpl$p_20),
-                  this.listenTo(d.recipients, "remove", this.$ChatImpl$p_20),
-                  this.listenTo(d.recipients, "reset", this.$ChatImpl$p_20)));
+              var m = r("WAWebBroadcastMetadataCollection").gadd(this.id);
+              (this.addChild("broadcastMetadata", m),
+                m.recipients != null &&
+                  ((this.broadcastRecipientCount = m.recipients.length),
+                  this.listenTo(m.recipients, "add", this.$ChatImpl$p_20),
+                  this.listenTo(m.recipients, "remove", this.$ChatImpl$p_20),
+                  this.listenTo(m.recipients, "reset", this.$ChatImpl$p_20)));
             }
             if (o("WAWebChatGetters").getIsNewsletter(this)) {
-              var m = r("WAWebNewsletterMetadataCollection").gadd(this.id);
-              (this.addChild("newsletterMetadata", m),
+              var p = r("WAWebNewsletterMetadataCollection").gadd(this.id);
+              (this.addChild("newsletterMetadata", p),
                 o("WAWebChatGroupUtils").updateReadOnly(this),
                 o("WAWebChatGroupUtils").updateCanSend(this),
-                this.listenTo(m, "change:membershipType", this.$ChatImpl$p_18));
+                this.listenTo(p, "change:membershipType", this.$ChatImpl$p_18));
             } else
               this.listenTo(
                 this.presence,
@@ -520,15 +536,15 @@ __d(
                 this.$ChatImpl$p_21,
               );
             this.listenTo(this, "change:isReadOnly", this.$ChatImpl$p_22);
-            var p = this.getCollection();
+            var _ = this.getCollection();
             if (
-              (p.notSpam[this.id] &&
+              (_.notSpam[this.id] &&
                 !this.notSpam &&
                 r("WAWebSendNotSpamAction")(
                   this,
                   o("WAWebChatTrustReason").ChatTrustReason.Restored,
                 ).catch(r("WAWebNoop")),
-              (p.notSpam[this.id] = !!this.notSpam),
+              (_.notSpam[this.id] = !!this.notSpam),
               this.notSpam ||
                 this.listenTo(this, "change:notSpam", this.$ChatImpl$p_23),
               o("WAWebChatGroupUtils").updateTitle(this),
@@ -582,8 +598,8 @@ __d(
               o("WAWebBotUtils").isMetaAiBot(this.id) &&
                 o("WAWebBotGating").isAiChatThreadsEnabled())
             ) {
-              var _ = new (o("WAWebAiThreadCollection").AiThreadCollection)();
-              this.aiThreads = _;
+              var f = new (o("WAWebAiThreadCollection").AiThreadCollection)();
+              this.aiThreads = f;
             }
             ((o("WAWebThreadsGating").isViewRepliesEntryPointEnabled(this) ||
               o("WAWebThreadsGating").isViewRepliesContextMenuEnabled(this)) &&

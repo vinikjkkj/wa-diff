@@ -71,6 +71,26 @@ __d(
       }
     }
     function m(e, t) {
+      return t === r("AdsAPIObjectives").APP_INSTALLS &&
+        e.promotedObjectType === r("AdsPromotedObjectTypes").CANVAS_APP
+        ? o("AdsPlacementIneligibilityReason").createCanvasAppReason()
+        : o(
+              "AdsPlacementEligibilityInfoUtils",
+            ).isIneligibleWithMobileOnlyObjectives(
+              babelHelpers.extends({}, e, { objective: t }),
+            ) ||
+            (e.spec.device_platforms &&
+              !e.spec.device_platforms.includes(
+                r("AdsAPIDevicePlatform").MOBILE,
+              ))
+          ? o("AdsPlacementIneligibilityReason").createDevicePlatformReason(
+              r("AdsAPIDevicePlatform").DESKTOP,
+            )
+          : r("AdsAppUrlUtils").isWindowsURL(e.objectStoreURL)
+            ? o("AdsPlacementIneligibilityReason").createWindowsAppReason()
+            : null;
+    }
+    function p(e, t) {
       var n;
       return (n = e.isClickToMPAds) != null && n
         ? o("AdsPlacementIneligibilityReason").createGenericReason()
@@ -96,7 +116,7 @@ __d(
                 ).createPhoneCallConversionsOrSalesReason()
               : null;
     }
-    function p(e, t) {
+    function _(e, t) {
       return !c.includes(t) &&
         (t !== r("AdsAPIObjectives").LEAD_GENERATION ||
           e.promotedObjectType !== r("AdsPromotedObjectTypes").MESSENGER)
@@ -118,7 +138,7 @@ __d(
               )
             : null;
     }
-    var _ = {
+    var f = {
         type: "placements/position",
         key: "messenger/story",
         name: s._(/*BTDS*/ ""),
@@ -166,7 +186,7 @@ __d(
           if (e) return e;
           var n = o(
             "getFilteredPositionsWithParentEligibleParentPlacementAndSoftOptOut",
-          ).getSOOBundleParentIneligibilityReason(_, t);
+          ).getSOOBundleParentIneligibilityReason(f, t);
           if (n != null) return n;
           if (t.isReelsTrendingAds === !0)
             return o(
@@ -192,7 +212,7 @@ __d(
           var i = r("IOS14Utils").isIOS14AdAccount(t.account);
           if (i)
             return o("AdsPlacementIneligibilityReason").createIOS14Reason();
-          var l = p(t, a);
+          var l = _(t, a);
           if (l != null) return l;
           if (
             o("AdsPlacementOmnichannelUtils").isIneligibleForOmnichannelAd(
@@ -202,36 +222,15 @@ __d(
             return o(
               "AdsPlacementIneligibilityReason",
             ).createOmnichannelReason();
-          if (
-            a === r("AdsAPIObjectives").APP_INSTALLS &&
-            t.promotedObjectType === r("AdsPromotedObjectTypes").CANVAS_APP
-          )
-            return o("AdsPlacementIneligibilityReason").createCanvasAppReason();
-          if (
-            o(
-              "AdsPlacementEligibilityInfoUtils",
-            ).isIneligibleWithMobileOnlyObjectives(
-              babelHelpers.extends({}, t, { objective: a }),
-            ) ||
-            (t.spec.device_platforms &&
-              !t.spec.device_platforms.includes(
-                r("AdsAPIDevicePlatform").MOBILE,
-              ))
-          )
-            return o(
-              "AdsPlacementIneligibilityReason",
-            ).createDevicePlatformReason(r("AdsAPIDevicePlatform").DESKTOP);
-          if (r("AdsAppUrlUtils").isWindowsURL(t.objectStoreURL))
-            return o(
-              "AdsPlacementIneligibilityReason",
-            ).createWindowsAppReason();
-          var u = o(
+          var u = m(t, a);
+          if (u != null) return u;
+          var c = o(
             "AdsReachFrequencyPlacementUtils",
           ).getReachFrequencyDisabledReason(
             "messenger/story",
             babelHelpers.extends({}, t, { objective: a }),
           );
-          if (u !== null) return u;
+          if (c !== null) return c;
           if (
             o("AdsWhatsAppPlacementUtils").isIneligibleForMessengerStory(
               babelHelpers.extends({}, t, { objective: a }),
@@ -287,8 +286,8 @@ __d(
             ).createDirectInstallReason();
           if (t.containsDCO === !0)
             return o("AdsPlacementIneligibilityReason").createDCOReason();
-          var c = d(t.promotedObjectType);
-          if (c != null) return c;
+          var g = d(t.promotedObjectType);
+          if (g != null) return g;
           if (t.destinationType === r("AdCampaignDestination").INSTAGRAM_LIVE)
             return o(
               "AdsPlacementIneligibilityReason",
@@ -297,9 +296,9 @@ __d(
             return o(
               "AdsPlacementIneligibilityReason",
             ).createFacebookLiveReason();
-          var f = m(t, a);
-          return f != null
-            ? f
+          var h = p(t, a);
+          return h != null
+            ? h
             : r("AdsAppUrlUtils").isInstantGameURL(t.objectStoreURL)
               ? o("AdsPlacementIneligibilityReason").createInstantGameReason()
               : o("AdsPlacementIneligibilityReason").createCustomReason(
@@ -314,7 +313,7 @@ __d(
         adsetValidators: [r("AdsCampaignMessengerStoryPositionValidator")],
         adsetReducer: function (t, n) {
           var e = n.action;
-          if (!_.isEnabled(e.eligibilityInformation.capabilities)) return t;
+          if (!f.isEnabled(e.eligibilityInformation.capabilities)) return t;
           switch (e.type) {
             case o("AdsUEditorCampaignPlacementSetActionFlux").actionType:
               return e.removeGroups.includes("messenger/story")
@@ -396,8 +395,8 @@ __d(
             return "previews/messenger_mobile_story_media";
         },
       },
-      f = _;
-    l.default = f;
+      g = f;
+    l.default = g;
   },
   226,
 );

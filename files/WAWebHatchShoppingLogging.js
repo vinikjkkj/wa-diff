@@ -54,7 +54,7 @@ __d(
             result_format: e.resultFormat,
           },
         );
-        r && y.add(n);
+        r && ((h = B()), y.add(n));
       }
     }
     function R(e) {

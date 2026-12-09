@@ -48,6 +48,7 @@ __d(
     "WAWebVoipStackInterface",
     "WAWebVoipTabStateAtOfferStore",
     "WAWebVoipVideoEncoderFieldstats",
+    "WAWebVoipVideoEncoderType",
     "WAWebVoipWaCallEnums",
     "WAWebVoipWebTransportCallSummary",
     "WAWebVoipWindowMetrics",
@@ -327,6 +328,9 @@ __d(
           unifiedSessionIdAtCallStart: o(
             "WAWebVoipCallStartUnifiedSessionStore",
           ).getCurrentCallStartUnifiedSessionId(),
+          videoEncoderType: o(
+            "WAWebVoipVideoEncoderType",
+          ).getActiveVideoEncoderType(),
         });
       ((ue = i), a != null && ie.set(i, a), We(i));
       var l = _e(e);

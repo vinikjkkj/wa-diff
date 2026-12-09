@@ -206,65 +206,71 @@ __d(
     }
     function U() {
       return o("WAWebABProps").getABPropConfigValue(
-        "wa_web_status_list_prefetch_depth",
+        "wa_web_status_unread_dot_prefetch",
+        { suppressExposure: !0 },
       );
     }
     function V() {
-      return H() > 0;
+      return o("WAWebABProps").getABPropConfigValue(
+        "wa_web_status_list_prefetch_depth",
+      );
     }
     function H() {
-      return 0;
+      return G() > 0;
     }
     function G() {
+      return 0;
+    }
+    function z() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_status_hover_prefetch",
       );
     }
-    function z() {
+    function j() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_status_hover_prefetch_dwell_ms",
       );
     }
-    function j() {
+    function K() {
       return o("WAWebABProps").getABPropConfigValue(
         "web_status_bad_ux_logging_parity_enabled",
       );
     }
-    function K() {
+    function Q() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_status_composer_quick_replies_enabled",
       );
     }
-    function Q() {
+    function X() {
       return o("WAWebABProps").getABPropConfigValue(
         "status_viewer_header_gradient_darker_enabled",
       );
     }
-    function X() {
+    function Y() {
       return o("WAWebABProps").getABPropConfigValue(
         "status_viewer_header_gradient_darker_alpha",
       );
     }
-    function Y() {
-      return te(1);
-    }
     function J() {
-      return te(2);
+      return ne(1);
     }
     function Z() {
-      return te(3);
+      return ne(2);
     }
     function ee() {
-      return te(4);
+      return ne(3);
     }
-    function te(e) {
+    function te() {
+      return ne(4);
+    }
+    function ne(e) {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "wa_web_status_viewer_refresh_level",
         ) >= e
       );
     }
-    function ne() {
+    function re() {
       return o("WAWebABProps").getABPropConfigValue(
         "status_vpv_entrypoint_surface_logging_enabled",
       );
@@ -301,20 +307,21 @@ __d(
       (l.isStatusCompanionReadSyncEnabled = B),
       (l.isStatusCompanionReadSyncEnabledWithoutExposure = W),
       (l.isStatusUnreadDotPrefetchEnabled = q),
-      (l.getStatusListPrefetchDepth = U),
-      (l.isStatusListOpenPrefetchEnabled = V),
-      (l.getStatusListOpenPrefetchDepth = H),
-      (l.isStatusHoverPrefetchEnabled = G),
-      (l.getStatusHoverPrefetchDwellMs = z),
-      (l.isStatusBadUxLoggingParityEnabled = j),
-      (l.isStatusComposerQuickRepliesEnabled = K),
-      (l.isStatusViewerHeaderGradientDarkerEnabled = Q),
-      (l.getStatusViewerHeaderGradientDarkerAlpha = X),
-      (l.isStatusViewerRefreshM1Enabled = Y),
-      (l.isStatusViewerRefreshM2Enabled = J),
-      (l.isStatusViewerRefreshM3Enabled = Z),
-      (l.isStatusViewerRefreshM4Enabled = ee),
-      (l.isStatusVpvEntrypointSurfaceLoggingEnabled = ne));
+      (l.isStatusUnreadDotPrefetchEnabledWithoutExposure = U),
+      (l.getStatusListPrefetchDepth = V),
+      (l.isStatusListOpenPrefetchEnabled = H),
+      (l.getStatusListOpenPrefetchDepth = G),
+      (l.isStatusHoverPrefetchEnabled = z),
+      (l.getStatusHoverPrefetchDwellMs = j),
+      (l.isStatusBadUxLoggingParityEnabled = K),
+      (l.isStatusComposerQuickRepliesEnabled = Q),
+      (l.isStatusViewerHeaderGradientDarkerEnabled = X),
+      (l.getStatusViewerHeaderGradientDarkerAlpha = Y),
+      (l.isStatusViewerRefreshM1Enabled = J),
+      (l.isStatusViewerRefreshM2Enabled = Z),
+      (l.isStatusViewerRefreshM3Enabled = ee),
+      (l.isStatusViewerRefreshM4Enabled = te),
+      (l.isStatusVpvEntrypointSurfaceLoggingEnabled = re));
   },
   98,
 );

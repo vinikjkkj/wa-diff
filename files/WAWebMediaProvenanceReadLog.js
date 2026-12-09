@@ -9,13 +9,17 @@ __d(
         n = e.isChannel,
         r = e.mediaType,
         a = e.result,
-        i = e.startedAt;
+        i = e.sizeBucket,
+        l = e.startedAt;
       try {
         o("WAWebMediaProvenanceOperationLogger")
           .startMediaProvenanceOperation({
+            mediaFormat:
+              a.ok && a.read.kind === "read" ? a.read.mediaFormat : null,
             mediaType: r,
             operation: "read",
-            startedAt: i,
+            sizeBucket: i,
+            startedAt: l,
           })
           .end(function () {
             return c(a, n);

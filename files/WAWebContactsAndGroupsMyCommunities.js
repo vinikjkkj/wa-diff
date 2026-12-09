@@ -33,6 +33,7 @@ __d(
         return v(n, t);
       },
       recent: R,
+      recentAscending: L,
       role: function (t, n) {
         return (
           o("WAWebContactsAndGroupsGroupsTableRows").getMyRoleRank(
@@ -87,8 +88,11 @@ __d(
         },
         o = t === "groupCountAscending";
       return function (e, t) {
-        var n = r(t) - r(e);
-        return (o ? -n : n) || v(e, t);
+        var n = r(e),
+          a = r(t);
+        if ((n === 0) != (a === 0)) return n === 0 ? 1 : -1;
+        var i = a - n;
+        return (o ? -i : i) || v(e, t);
       };
     }
     function m(e) {
@@ -221,6 +225,11 @@ __d(
     }
     function R(e, t) {
       return _(t) - _(e) || v(e, t);
+    }
+    function L(e, t) {
+      var n = _(e),
+        r = _(t);
+      return (n === 0) != (r === 0) ? (n === 0 ? 1 : -1) : n - r || v(e, t);
     }
     ((l.getMyCommunities = s),
       (l.isMyCommunity = u),

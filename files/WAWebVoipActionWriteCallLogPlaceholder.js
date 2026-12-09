@@ -435,7 +435,10 @@ __d(
         c = await o("WAWebVoipAddCallLogMsgToChat").addVoipCallLogMsgToChat(
           e,
           s,
-          o("WAWebHandleMsgTypes").MessageOverwriteOption.VOIP_CALL_LOG,
+          {
+            messageOverwriteOption: o("WAWebHandleMsgTypes")
+              .MessageOverwriteOption.VOIP_CALL_LOG,
+          },
         );
       return (
         c != null &&

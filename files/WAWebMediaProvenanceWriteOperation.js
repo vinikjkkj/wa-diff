@@ -1,8 +1,10 @@
 __d(
   "WAWebMediaProvenanceWriteOperation",
   [
+    "WAWebMediaOpaqueData",
     "WAWebMediaProvenanceGates",
     "WAWebMediaProvenanceOperationLogger",
+    "WAWebMediaProvenanceSizeBucket",
     "WAWebMediaTypes",
   ],
   function (t, n, r, o, a, i, l) {
@@ -30,10 +32,21 @@ __d(
         },
         mediaType: a,
         operation: "write",
+        sizeBucket: o(
+          "WAWebMediaProvenanceSizeBucket",
+        ).mediaProvenanceSizeBucket(s(n)),
         startedAt: r,
       });
     }
-    function s(t) {
+    function s(e) {
+      var t = e.mediaBlob;
+      if (t instanceof r("WAWebMediaOpaqueData")) {
+        var n;
+        return (n = t.getBlob()) == null ? void 0 : n.size;
+      }
+      return t instanceof Blob ? t.size : null;
+    }
+    function u(t) {
       var n = t.failedAt,
         r = t.isChannel,
         a = t.media,
@@ -43,7 +56,7 @@ __d(
         n,
       );
     }
-    ((l.startMediaProvenanceWrite = e), (l.logMetadataWriterLoadFailure = s));
+    ((l.startMediaProvenanceWrite = e), (l.logMetadataWriterLoadFailure = u));
   },
   98,
 );

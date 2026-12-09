@@ -37,6 +37,15 @@ __d(
       );
     }
     function d(e) {
+      var t = e.primaryPurchasePreapprovalCardEnabled;
+      return (
+        t &&
+        o("WAWebABProps").getABPropConfigValue(
+          "ai_hatch_hitl_purchase_preapproval_card_enabled",
+        )
+      );
+    }
+    function m(e) {
       var t = e.primaryReservationCardEnabled;
       return (
         t &&
@@ -45,7 +54,7 @@ __d(
         )
       );
     }
-    function m(e, t) {
+    function p(e, t) {
       return e === "delivery"
         ? c({
             primaryOrderCardsEnabled: t("ai_hatch_hitl_order_cards_enabled"),
@@ -61,11 +70,13 @@ __d(
                 ),
               })
             : e === "purchase_preapproval"
-              ? o("WAWebABProps").getABPropConfigValue(
-                  "ai_hatch_hitl_purchase_preapproval_card_enabled",
-                )
+              ? d({
+                  primaryPurchasePreapprovalCardEnabled: t(
+                    "ai_hatch_hitl_purchase_preapproval_card_enabled",
+                  ),
+                })
               : e === "reservation"
-                ? d({
+                ? m({
                     primaryReservationCardEnabled: t(
                       "ai_hatch_hitl_reservation_card_enabled",
                     ),
@@ -77,32 +88,32 @@ __d(
                     );
                   })();
     }
-    function p() {
+    function _() {
       return o("WAWebABProps").getABPropConfigValue(
         "ai_hatch_commands_enabled",
       );
     }
-    function _() {
+    function f() {
       return o("WAWebABProps").getABPropConfigValue(
         "ai_hatch_video_upload_enabled",
       );
     }
-    function f() {
+    function g() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "ai_hatch_document_upload_size_limit_mb",
       );
       return e * 1024 * 1024;
     }
-    var g = 1;
-    function h() {
+    var h = 1;
+    function y() {
       return Math.max(
         o("WAWebABProps").getABPropConfigValue(
           "ai_hatch_media_upload_count_limit",
         ),
-        g,
+        h,
       );
     }
-    function y() {
+    function C() {
       var e = o("WAWebABProps").getABPropConfigValue(
           "ai_hatch_connectors_supported_types",
         ),
@@ -119,7 +130,7 @@ __d(
           });
       return Array.from(new Set(t));
     }
-    function C() {
+    function b() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "ai_hatch_integration_bot_profile",
       );
@@ -132,7 +143,7 @@ __d(
         }
       return "";
     }
-    function b() {
+    function v() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "ai_hatch_integration_bot_profile",
       );
@@ -149,15 +160,16 @@ __d(
       (l.isHatchBookingCardsEnabledForPrimaryFeature = s),
       (l.isHatchFlightCardEnabledForPrimaryFeature = u),
       (l.isHatchOrderCardsEnabledForPrimaryFeature = c),
-      (l.isHatchReservationCardEnabledForPrimaryFeature = d),
-      (l.isHatchCardEnabledForPrimaryFeature = m),
-      (l.isHatchCommandsEnabled = p),
-      (l.isHatchVideoUploadEnabled = _),
-      (l.getHatchDocumentUploadSizeLimitBytes = f),
-      (l.getHatchMediaUploadCountLimit = h),
-      (l.getHatchSupportedConnectActions = y),
-      (l.getHatchBotName = C),
-      (l.getHatchBotProfileThumb = b));
+      (l.isHatchPurchasePreapprovalCardEnabledForPrimaryFeature = d),
+      (l.isHatchReservationCardEnabledForPrimaryFeature = m),
+      (l.isHatchCardEnabledForPrimaryFeature = p),
+      (l.isHatchCommandsEnabled = _),
+      (l.isHatchVideoUploadEnabled = f),
+      (l.getHatchDocumentUploadSizeLimitBytes = g),
+      (l.getHatchMediaUploadCountLimit = y),
+      (l.getHatchSupportedConnectActions = C),
+      (l.getHatchBotName = b),
+      (l.getHatchBotProfileThumb = v));
   },
   98,
 );

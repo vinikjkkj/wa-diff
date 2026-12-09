@@ -3,6 +3,7 @@ __d(
   [
     "ExecutionEnvironment",
     "Promise",
+    "SidneeAbrConfigUtils",
     "SiteData",
     "VideoPlayerImplementationEngineAPI",
     "VideoPlayerImplementationEngineVideoElementAPI",
@@ -675,6 +676,9 @@ __d(
         R.sidxDisableShiftingMediaTimeRangesByEarliestPresentationTime,
         G,
       )),
+        (R.abrUseDefaultPlayerDimensionsForZeroSize = o(
+          "SidneeAbrConfigUtils",
+        ).shouldUseDefaultPlayerDimensionsForZeroSize()),
         (R.startTimestampSec = i.coreVideoPlayerMetaData.startTimestamp),
         (R.vodStartTimestampPending =
           G !== !0 &&

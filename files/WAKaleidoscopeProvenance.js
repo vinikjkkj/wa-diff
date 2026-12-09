@@ -139,16 +139,22 @@ __d(
       return S(E, t);
     }
     function S(e, t) {
-      var n = I(e);
+      var n = I(e, "error_code"),
+        r = I(e, "media_format");
       return n != null
         ? (t == null ||
             t.addPoint("extraction_fail", {
               int: { engine_error_code: n },
               string: { failure_reason: "engine_error" },
             }),
-          { provenance: null, engineErrorCode: n })
+          { provenance: null, engineErrorCode: n, mediaFormat: r })
         : (t == null || t.addPoint("extraction_end"),
-          { provenance: D(e), engineErrorCode: null, systemProvenance: R(e) });
+          {
+            provenance: D(e),
+            engineErrorCode: null,
+            mediaFormat: r,
+            systemProvenance: R(e),
+          });
     }
     function R(e) {
       if (e == null || typeof e != "object") return null;
@@ -204,15 +210,15 @@ __d(
         return t;
       }
     }
-    function I(e) {
+    function I(e, t) {
       if (e == null || typeof e != "object") return null;
-      var t = e,
-        n = t.error_code;
-      return typeof n == "number" &&
-        Number.isInteger(n) &&
-        n >= 0 &&
-        n <= 4294967295
-        ? n
+      var n = e,
+        r = n[t];
+      return typeof r == "number" &&
+        Number.isInteger(r) &&
+        r >= 0 &&
+        r <= 4294967295
+        ? r
         : null;
     }
     function T(e) {

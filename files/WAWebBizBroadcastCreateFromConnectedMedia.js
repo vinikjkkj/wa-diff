@@ -11,7 +11,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e,
       s = "connected-accounts",
-      u = 3,
+      u = 4,
       c = null,
       d = null,
       m = new WeakMap();

@@ -1,6 +1,12 @@
 __d(
   "MAIBALWIFormProposalGroup",
-  ["FBLogger", "MAIBALWIFormProposalForm", "Promise", "getErrorSafe"],
+  [
+    "FBLogger",
+    "LWIMAIBAFormGateway",
+    "MAIBALWIFormProposalForm",
+    "Promise",
+    "getErrorSafe",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -153,7 +159,14 @@ __d(
         undoOutcomes: P((s = g.get(e)) != null ? s : []),
       });
     }
-    function M(t, r) {
+    function M() {
+      var e = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway(),
+        t = e.status === "OK" ? e.gateway : null,
+        n = t == null ? void 0 : t.beginAudienceBatch,
+        r = t == null ? void 0 : t.endAudienceBatch;
+      return n == null || r == null ? null : n() ? r : null;
+    }
+    function w(t, r) {
       var a, i;
       r === void 0 && (r = null);
       var l = ((a = u.get(t)) != null ? a : []).filter(function (e) {
@@ -196,13 +209,24 @@ __d(
         }
       }
       var C = (e || (e = n("Promise"))).resolve(),
-        S = function (t) {
+        S = M();
+      if (S == null) {
+        var R = function (t) {
           C = C.then(function () {
             return y(t);
           }).then(g, g);
         };
-      for (var R of l) S(R);
-      var L = function () {
+        for (var L of l) R(L);
+      } else
+        try {
+          var E = l.map(function (t) {
+            return (e || (e = n("Promise"))).resolve(y(t)).then(g, g);
+          });
+          C = (e || (e = n("Promise"))).all(E).then(function () {});
+        } finally {
+          S();
+        }
+      var k = function () {
         if (s) {
           var e = new Map();
           c.forEach(function (t, n) {
@@ -218,9 +242,9 @@ __d(
         }
         (s && m.add(t), h.delete(t), d.delete(t), b());
       };
-      return C.then(L, L);
+      return C.then(k, k);
     }
-    function w(t, r) {
+    function A(t, r) {
       var a, i;
       if ((r === void 0 && (r = null), d.has(t)))
         return (e || (e = n("Promise"))).resolve();
@@ -245,46 +269,83 @@ __d(
           (y.set(t, ((e = y.get(t)) != null ? e : 0) + 1), b());
         },
         m = (e || (e = n("Promise"))).resolve(),
-        p = !1;
-      l.forEach(function (e, n) {
-        ((m = m.then(function () {
-          var a;
-          if (!p) {
-            var i = (a = u.get(t)) != null ? a : [],
-              l = i.find(function (t) {
-                return t.attempt === e.attempt;
+        p = !1,
+        _ = M();
+      if (_ != null)
+        try {
+          var h = l.map(function (o) {
+            var a,
+              i = (a = u.get(t)) != null ? a : [],
+              l = i.find(function (e) {
+                return e.attempt === o.attempt;
               });
-            if ((l == null ? void 0 : l.undo) == null || l.form == null) {
-              p = !0;
-              return;
-            }
-            var c = l.undo;
-            n > 0 &&
-              o("MAIBALWIFormProposalForm").refreshLWIFormApplySnapshot(
-                l.form,
-                l.attempt,
-              );
+            if (p || (l == null ? void 0 : l.undo) == null || l.form == null)
+              return ((p = !0), (e || (e = n("Promise"))).resolve().then(c));
             var d;
             try {
-              d = c(r);
-            } catch (e) {
-              ((p = !0), v("undo", e));
-              return;
+              d = l.undo(r);
+            } catch (t) {
+              return (
+                (p = !0),
+                v("undo", t),
+                (e || (e = n("Promise"))).resolve().then(c)
+              );
             }
-            return d.then(
-              function (e) {
-                (s.push(babelHelpers.extends({}, e, { index: l.index })),
-                  e.isTaken || (p = !0));
-              },
-              function (e) {
+            return d
+              .then(
+                function (e) {
+                  s.push(babelHelpers.extends({}, e, { index: l.index }));
+                },
+                function (e) {
+                  v("undo", e);
+                },
+              )
+              .then(c, c);
+          });
+          m = (e || (e = n("Promise"))).all(h).then(function () {});
+        } finally {
+          _();
+        }
+      else
+        l.forEach(function (e, n) {
+          ((m = m.then(function () {
+            var a;
+            if (!p) {
+              var i = (a = u.get(t)) != null ? a : [],
+                l = i.find(function (t) {
+                  return t.attempt === e.attempt;
+                });
+              if ((l == null ? void 0 : l.undo) == null || l.form == null) {
+                p = !0;
+                return;
+              }
+              var c = l.undo;
+              n > 0 &&
+                o("MAIBALWIFormProposalForm").refreshLWIFormApplySnapshot(
+                  l.form,
+                  l.attempt,
+                );
+              var d;
+              try {
+                d = c(r);
+              } catch (e) {
                 ((p = !0), v("undo", e));
-              },
-            );
-          }
-        })),
-          (m = m.then(c, c)));
-      });
-      var _ = function () {
+                return;
+              }
+              return d.then(
+                function (e) {
+                  (s.push(babelHelpers.extends({}, e, { index: l.index })),
+                    e.isTaken || (p = !0));
+                },
+                function (e) {
+                  ((p = !0), v("undo", e));
+                },
+              );
+            }
+          })),
+            (m = m.then(c, c)));
+        });
+      var C = function () {
         for (var e of (n = u.get(t)) != null ? n : []) {
           var n;
           e.undo != null &&
@@ -296,9 +357,9 @@ __d(
         }
         (y.delete(t), d.delete(t), b());
       };
-      return m.then(_, _);
+      return m.then(C, C);
     }
-    function A(e) {
+    function F(e) {
       if (d.has(e)) return 0;
       var t = 0;
       for (var n of [].concat((r = u.get(e)) != null ? r : [])) {
@@ -312,7 +373,7 @@ __d(
       }
       return t;
     }
-    function F() {
+    function O() {
       (u.clear(),
         c.clear(),
         p.clear(),
@@ -335,10 +396,10 @@ __d(
       (l.unregisterLWIProposalGroupUndo = x),
       (l.toggleLWIProposalGroupRow = $),
       (l.readLWIProposalGroupState = N),
-      (l.pressLWIProposalGroup = M),
-      (l.pressLWIProposalGroupUndo = w),
-      (l.dismissLWIProposalGroup = A),
-      (l.resetLWIProposalGroupsForTest = F));
+      (l.pressLWIProposalGroup = w),
+      (l.pressLWIProposalGroupUndo = A),
+      (l.dismissLWIProposalGroup = F),
+      (l.resetLWIProposalGroupsForTest = O));
   },
   98,
 );

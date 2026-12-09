@@ -143,18 +143,25 @@ __d(
       if (!o("WAWebHatchFrontendGating").isHatchPreapprovedPurchasesEnabled())
         return O(t, "disabled", "generic");
       var n = { kind: e.kind, permission_id: e.id },
-        r = await N(
+        r = { goneCode: "not_found" },
+        a = null,
+        i = await N(
           t,
-          function (e) {
-            return e.permissionRevoke(n, "preapproved_purchase_cancel");
+          async function (e) {
+            return (
+              (a = await e.permissionRevoke(n, "preapproved_purchase_cancel")),
+              a
+            );
           },
-          { goneCode: "not_found" },
+          r,
         );
-      return r.kind !== "ok"
-        ? r
-        : o("WAWebHatchJsonReaders").readBool(r.value, "ok") === !1
-          ? O(t, "rejected", "generic")
-          : { kind: "ok", value: null };
+      return i.kind !== "ok"
+        ? i
+        : a != null && M(a, r)
+          ? { kind: "ok", value: "already_gone" }
+          : o("WAWebHatchJsonReaders").readBool(i.value, "ok") === !1
+            ? O(t, "rejected", "generic")
+            : { kind: "ok", value: "cancelled" };
     }
     function E(e, t) {
       var n = function (t) {

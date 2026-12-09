@@ -12,19 +12,20 @@ __d(
       s = 1e4,
       u = "WAWebSharedDictionaryLink",
       c = 3,
-      d = 1440 * 60 * 1e3,
-      m = 7 * d,
-      p = 12 * d,
-      _ = "_nc_cb";
-    function f() {
+      d = 3600 * 1e3,
+      m = 24 * d,
+      p = 7 * m,
+      _ = 5 * m,
+      f = "_nc_cb";
+    function g() {
       var t,
         n = (e || (e = r("Env"))).wa_web_rsrc_shared_dictionary_url;
       if (n != null) {
-        var a = R(n);
+        var a = E(n);
         a !== "" &&
           o("WAWebPonyfillsIdleCallback").requestIdleCallback(
             function () {
-              return g(a);
+              return y(a);
             },
             { timeout: s },
           );
@@ -36,40 +37,57 @@ __d(
           ? t
           : []
       ).filter(function (e) {
-        return R(e) !== "";
+        return E(e) !== "";
       });
       i.length > 0 &&
         o("WAWebPonyfillsIdleCallback").requestIdleCallback(
           function () {
             document.querySelector('link[rel="compression-dictionary"]') ==
               null &&
-              h(E()) &&
-              y(i);
+              C(I()) &&
+              b(i);
           },
           { timeout: s },
         );
     }
-    function g(e) {
+    function h() {
+      var e = I(),
+        t = e.clearedAt,
+        n = e.downloadedAt,
+        r = e.downloadedUrl,
+        o = e.unusableSince;
+      return o != null
+        ? { downloadAgeHours: null, state: "unusable" }
+        : r != null && n != null
+          ? {
+              downloadAgeHours: Math.max(0, Math.floor((Date.now() - n) / d)),
+              state: "downloaded",
+            }
+          : t != null
+            ? { downloadAgeHours: null, state: "cleared" }
+            : { downloadAgeHours: null, state: "none" };
+    }
+    function y(e) {
       if (
         document.querySelector('link[rel="compression-dictionary"]') == null
       ) {
-        var t = E(),
+        var t = I(),
           n = Date.now();
-        if (!(t.unusableSince != null && n - t.unusableSince < m)) {
+        if (!(t.unusableSince != null && n - t.unusableSince < p)) {
           if (
             t.downloadedUrl != null &&
             t.downloadedAt != null &&
-            n - t.downloadedAt < p &&
-            v(t.downloadedUrl)
+            n - t.downloadedAt < _ &&
+            R(t.downloadedUrl)
           ) {
-            (k({ held: !0, unusableSince: n }),
+            (T({ held: !0, unusableSince: n }),
               r("WAWebODS").incr("web.shared_dictionary.unused"));
             return;
           }
           if (t.downloadedUrl !== e) {
-            var o = t.clearedAt != null ? C(e, t.clearedAt) : e;
-            (b(o, function () {
-              return k({
+            var o = t.clearedAt != null ? v(e, t.clearedAt) : e;
+            (S(o, function () {
+              return T({
                 downloadedUrl: e,
                 downloadedAt: Date.now(),
                 held: !0,
@@ -80,55 +98,55 @@ __d(
         }
       }
     }
-    function h(e) {
-      return e.held === !0 || e.downloadedUrl != null || S(null).dcb > 0;
+    function C(e) {
+      return e.held === !0 || e.downloadedUrl != null || L(null).dcb > 0;
     }
-    function y(e) {
+    function b(e) {
       var t = Date.now(),
         n = e.length;
       for (var o of e)
-        b(C(o, t), function () {
+        S(v(o, t), function () {
           ((n -= 1),
             n === 0 &&
-              (k({ clearedAt: t, unusableSince: E().unusableSince }),
+              (T({ clearedAt: t, unusableSince: I().unusableSince }),
               r("WAWebODS").incr("web.shared_dictionary.cleared")));
         });
     }
-    function C(e, t) {
+    function v(e, t) {
       var n = new URL(e);
-      return (n.searchParams.set(_, String(t)), n.toString());
+      return (n.searchParams.set(f, String(t)), n.toString());
     }
-    function b(e, t) {
+    function S(e, t) {
       var n,
         r = document.createElement("link");
       ((r.rel = "compression-dictionary"),
-        (r.href = R(e)),
+        (r.href = E(e)),
         r.addEventListener("load", t, { once: !0 }),
         (n = document.head) == null || n.append(r));
     }
-    function v(e) {
-      var t = S(e),
+    function R(e) {
+      var t = L(e),
         n = t.dcb,
         r = t.total;
       return n === 0 && r >= c;
     }
-    function S(e) {
+    function L(e) {
       var t = { dcb: 0, total: 0 },
         n = self.performance;
       if (typeof (n == null ? void 0 : n.getEntriesByType) != "function")
         return t;
       for (var r of n.getEntriesByType("resource"))
         r.name === e ||
-          !L(r.name) ||
+          !k(r.name) ||
           Reflect.get(r, "transferSize") === 0 ||
           ((t.total += 1),
           Reflect.get(r, "contentEncoding") === "dcb" && (t.dcb += 1));
       return t;
     }
-    function R(e) {
+    function E(e) {
       return r("WAWebURLUtils").isHttps(e) === !0 ? e : "";
     }
-    function L(e) {
+    function k(e) {
       try {
         var t = new URL(e),
           n = t.pathname;
@@ -139,7 +157,7 @@ __d(
         return !1;
       }
     }
-    function E() {
+    function I() {
       try {
         var e =
             r("WAWebLocalStorage") == null
@@ -163,13 +181,13 @@ __d(
         return {};
       }
     }
-    function k(e) {
+    function T(e) {
       try {
         r("WAWebLocalStorage") == null ||
           r("WAWebLocalStorage").setItem(u, JSON.stringify(e));
       } catch (e) {}
     }
-    l.addSharedDictionaryLinkWhenIdle = f;
+    ((l.addSharedDictionaryLinkWhenIdle = g), (l.getSharedDictionaryState = h));
   },
   98,
 );

@@ -33,13 +33,16 @@ __d(
         .map(function (e) {
           var t = e.count,
             n = e.hideKey,
-            r = e.tiles;
+            r = e.newest,
+            o = e.tiles;
           return (
             n +
             ":" +
             t +
             ":" +
-            r
+            r.id.toString() +
+            ":" +
+            o
               .map(function (e) {
                 return e.id.toString();
               })
@@ -56,19 +59,20 @@ __d(
         : e.expiresAt == null || e.expiresAt > n;
     }
     function c(e) {
-      var t = e[0],
-        n = o("WAWebChatCollection").ChatCollection.get(t.chatId),
-        a = r("compactMap")(e, function (e) {
+      var t = o("WAWebChatCollection").ChatCollection.get(e[0].chatId),
+        n = r("compactMap")(e, function (e) {
           var t = e.key;
           return o("WAWebMsgCollection").MsgCollection.get(t);
-        }).slice(0, o("WAWebMediaAlbumGridConstants").ALBUM_GRID_MAX_THUMBNAIL);
-      return n == null || a.length === 0 || !d(n)
+        }),
+        a = n[0];
+      return t == null || a == null || !d(t)
         ? null
         : {
-            chat: n,
+            chat: t,
             count: e.length,
-            hideKey: "media-album:" + n.id.toString(),
+            hideKey: "media-album:" + t.id.toString(),
             kinds: m(e),
+            newest: a,
             otherSenderCount:
               new Set(
                 e.map(function (e) {
@@ -76,8 +80,12 @@ __d(
                   return t == null ? void 0 : t.toString();
                 }),
               ).size - 1,
-            t: a[0].t,
-            tiles: a,
+            t: a.t,
+            tiles: n
+              .slice(
+                -o("WAWebMediaAlbumGridConstants").ALBUM_GRID_MAX_THUMBNAIL,
+              )
+              .reverse(),
           };
     }
     function d(e) {

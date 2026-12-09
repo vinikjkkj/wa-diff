@@ -44,38 +44,42 @@ __d(
     }
     function g(e) {
       var t = e.isEligible,
-        n = e.mediaType,
-        r = e.operation,
-        a = e.startedAt;
+        n = e.mediaFormat,
+        r = e.mediaType,
+        a = e.operation,
+        i = e.sizeBucket,
+        l = e.startedAt;
       try {
         if (
           !o("WAWebMediaProvenanceGates").isMediaProvenanceLoggingEnabled() ||
           (t == null ? void 0 : t()) === !1
         )
           return d;
-        var i = h(),
-          l = a != null ? a : self.performance.now(),
-          u = !1;
+        var u = h(),
+          c = l != null ? l : self.performance.now(),
+          m = !1;
         return {
           begin: function () {
             try {
-              l = self.performance.now();
+              c = self.performance.now();
             } catch (e) {
               v();
             }
           },
           end: function (t, o) {
-            if (!u) {
-              u = !0;
+            if (!m) {
+              m = !0;
               try {
                 var e = {
-                  configProps: i,
+                  configProps: u,
                   durationMs: Math.round(
-                    (o != null ? o : self.performance.now()) - l,
+                    (o != null ? o : self.performance.now()) - c,
                   ),
-                  mediaType: n,
-                  operation: r,
+                  mediaFormat: n,
+                  mediaType: r,
+                  operation: a,
                   outcome: y(t),
+                  sizeBucket: i,
                 };
                 s()
                   .then(function (t) {

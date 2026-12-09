@@ -1146,7 +1146,7 @@ __d(
                 ])),
             )
             .sendLogs("hatch-peer-connections-person-invite-no-delivery"),
-          { kind: "gone" })
+          { kind: "ok", value: null })
         : {
             kind: "ok",
             value: {

@@ -10,9 +10,9 @@ __d(
       d = u.useEffect;
     function m() {
       var e = null,
-        t = null;
+        t = new Set();
       function n() {
-        ((e = null), (t = null));
+        ((e = null), t.clear());
       }
       return {
         registerDialogDismissHandler: function (n) {
@@ -25,14 +25,16 @@ __d(
         },
         registerDialogDismissBlocker: function (n) {
           return (
-            (t = n),
+            t.add(n),
             function () {
-              t === n && (t = null);
+              t.delete(n);
             }
           );
         },
         isDialogDismissBlocked: function () {
-          return (t == null ? void 0 : t()) === !0;
+          return Array.from(t).some(function (e) {
+            return e();
+          });
         },
         clearDialogDismissHandler: n,
         takeDialogDismissHandler: function () {

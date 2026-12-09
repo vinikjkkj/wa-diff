@@ -13,7 +13,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e,
       s = "whatsapp",
-      u = 3,
+      u = 4,
       c = "start",
       d = 30;
     function m() {

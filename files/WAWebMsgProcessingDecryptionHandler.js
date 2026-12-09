@@ -25,6 +25,7 @@ __d(
     "WAWebPostIncomingMessageDropMetric",
     "WAWebSendRetryReceiptJob",
     "WAWebSignalCommonErrors",
+    "WAWebSignalE2eFailureReason",
     "WAWebWamEnumE2eFailureReason",
     "cr:4122",
     "gkx",
@@ -136,7 +137,7 @@ __d(
         },
         canDecryptNext: function (t) {
           var e;
-          r("gkx")("26258") || O();
+          r("gkx")("26258") || B();
           var o = (e = n.pkOrMsgFailedEnc) == null ? void 0 : e.errorType;
           return o != null && R.has(o)
             ? !1
@@ -184,7 +185,7 @@ __d(
           hasInactiveMsg: l,
           isOrphanAddon: s,
         };
-      (N(u, i), F(u, i, c));
+      (N(u, i), O(u, i, c));
       var p = d.enc,
         _ = d.error,
         f = d.errorType,
@@ -454,6 +455,7 @@ __d(
                   .tags("messaging")
                   .sendLogs("handleMsg from UC: " + l.name, {
                     sampling: b.sendLogs === !0 ? 0.01 : b.sendLogs,
+                    skipFBLoggerReporting: b.skipFBLoggerReporting,
                   })
               : r("gkx")("26259") &&
                   l instanceof
@@ -483,10 +485,10 @@ __d(
                       l,
                     )
                     .tags("messaging")
-                    .sendLogs(
-                      "handleMsg: " + l.name,
-                      b.sendLogs === !0 ? void 0 : { sampling: b.sendLogs },
-                    ));
+                    .sendLogs("handleMsg: " + l.name, {
+                      sampling: b.sendLogs === !0 ? void 0 : b.sendLogs,
+                      skipFBLoggerReporting: b.skipFBLoggerReporting,
+                    }));
           break;
         }
         case S.DeviceSentMessage: {
@@ -592,28 +594,44 @@ __d(
       }
     }
     function w(e, t) {
-      var n = t.enc,
-        r = t.error;
-      if (!A(r)) {
-        var a = e.msgBotInfo,
-          i = e.msgInfo,
-          l = e.msgMeta;
+      if (!F(t.error)) {
+        var n = e.msgBotInfo,
+          r = e.msgInfo,
+          a = e.msgMeta;
         o("WAWebPostE2eMessageRecvMetric").postFailureE2eMessageRecvMetric({
-          enc: n,
-          from: o("WAWebMsgProcessingApiUtils").getFrom(i),
-          msgMeta: l,
-          msgInfo: i,
-          msgBotInfo: a,
-          error: k(r),
+          enc: t.enc,
+          from: o("WAWebMsgProcessingApiUtils").getFrom(r),
+          msgMeta: a,
+          msgInfo: r,
+          msgBotInfo: n,
+          e2eFailureReason: A(t),
         });
       }
     }
     function A(e) {
+      var t,
+        n = e.error,
+        r = e.errorType;
+      return r === S.BotMsgMissingSecret || r === S.OrphanBotMsg
+        ? o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
+            .MISSING_MESSAGE_SECRET
+        : r === S.BotMsgDecryptFailure
+          ? o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
+              .MESSAGE_SECRET_INVALID
+          : r === S.SignalRetryable || r === S.SignalDuplicateMessage
+            ? o("WAWebSignalE2eFailureReason").getSignalDecryptE2eFailureReason(
+                n.message,
+              )
+            : (t = k(n)) == null
+              ? void 0
+              : t.e2eFailureReason;
+    }
+    function F(e) {
       return (
         e instanceof r("WAWebOrphanBotMsgError") && e.reason === "no-target-row"
       );
     }
-    function F(e, t, n) {
+    function O(e, t, n) {
       var a = t.pkOrMsgFailedEnc,
         i = t.skMsgFailedEnc,
         l = i != null ? i : a;
@@ -689,7 +707,7 @@ __d(
         }
       }
     }
-    function O() {
+    function B() {
       if (!r("gkx")("26258")) {
         var e,
           t =

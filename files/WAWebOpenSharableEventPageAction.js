@@ -32,7 +32,7 @@ __d(
         u.get() === e ||
         ((d = t != null ? t : null),
         (m = n == null ? null : { eventId: e, source: n }),
-        L(e),
+        E(e),
         o("WAWebDrawerManager").DrawerManager.openDrawerMid(
           o("WAWebAdaptiveLayoutGatingUtils").shouldUseDrawerDescriptor()
             ? { descriptorType: "sharable_event_page", eventId: e }
@@ -68,9 +68,18 @@ __d(
           "WAWebSharableEventListNavBarOpen",
         ).noteSharableEventListOpeningFromOnboardingNux(),
         g(),
-        C());
+        b());
     }
     function y() {
+      (o("WAWebSideNavButtonsActivityModel").getLastActiveButton() !==
+        o("WAWebNavBarTypes").NavBarItems.Events &&
+        (o(
+          "WAWebSharableEventListNavBarOpen",
+        ).noteSharableEventListOpeningFromCanceledNotification(),
+        g()),
+        C());
+    }
+    function C() {
       var e = d;
       ((d = null), (m = null));
       var t = u.get();
@@ -78,12 +87,12 @@ __d(
         o("WAWebSharableEventPageLoadAction").clearSharableEventPageLoadState(
           t,
         ),
-        L(null),
-        C(),
+        E(null),
+        b(),
         (e == null ? void 0 : e.isConnected) === !0 &&
           r("WAWebFocusTracer").focus(e));
     }
-    function C() {
+    function b() {
       o("WAWebDrawerManager").DrawerManager.openDrawerMid(
         o("WAWebAdaptiveLayoutGatingUtils").shouldUseDrawerDescriptor()
           ? {
@@ -96,20 +105,20 @@ __d(
         { disableRotateFocus: !0, transition: "none" },
       );
     }
-    function b(e) {
-      L(e);
-    }
     function v(e) {
-      (o("WAWebSharableEventPageLoadAction").clearSharableEventPageLoadState(e),
-        u.get() === e && ((d = null), (m = null), L(null)));
+      E(e);
     }
-    function S() {
+    function S(e) {
+      (o("WAWebSharableEventPageLoadAction").clearSharableEventPageLoadState(e),
+        u.get() === e && ((d = null), (m = null), E(null)));
+    }
+    function R() {
       return u.get();
     }
-    function R(e) {
+    function L(e) {
       return u.subscribe(e);
     }
-    function L(e) {
+    function E(e) {
       u.get() !== e &&
         (c == null || c(),
         (c =
@@ -125,11 +134,12 @@ __d(
       (l.getSharableEventPageSource = f),
       (l.openSharableEventHome = g),
       (l.openSharableEventHomeFromOnboardingNux = h),
-      (l.closeSharableEventPage = y),
-      (l.keepSharableEventPageOpen = b),
-      (l.releaseSharableEventPage = v),
-      (l.getSelectedSharableEventId = S),
-      (l.subscribeToSelectedSharableEventId = R));
+      (l.openSharableEventHomeFromCanceledNotification = y),
+      (l.closeSharableEventPage = C),
+      (l.keepSharableEventPageOpen = v),
+      (l.releaseSharableEventPage = S),
+      (l.getSelectedSharableEventId = R),
+      (l.subscribeToSelectedSharableEventId = L));
   },
   98,
 );

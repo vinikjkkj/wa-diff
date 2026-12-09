@@ -22,10 +22,11 @@ __d(
         u = t.chunkOrder,
         c = t.lastMsgs,
         d = t.missingParentsCache,
-        m = t.recentOrFullSyncMsgs,
-        p = t.syncType,
-        _ = t.threadMsgs,
-        f = t.unifiedAddons;
+        m = t.omittedHistoryReplay,
+        p = t.recentOrFullSyncMsgs,
+        _ = t.syncType,
+        f = t.threadMsgs,
+        g = t.unifiedAddons;
       if (
         (o("WALogger").LOG(
           e ||
@@ -36,20 +37,21 @@ __d(
         !o("WAWebCallsOnlyGating").isCallsOnlyModeEnabled())
       ) {
         await Promise.resolve();
-        var g;
+        var h;
         try {
-          g = await o(
+          h = await o(
             "WAWebDBProcessRecentAndFullHistorySyncMessage",
           ).storeRecentAndFullHistSyncMessages(
-            m,
-            l,
             p,
+            l,
+            _,
             u,
             a,
             d,
-            _,
+            f,
             i == null ? void 0 : { tables: ["chat"], check: i },
             n,
+            m,
           );
         } catch (e) {
           return e instanceof o("WAWebBackendErrors").LogoutDrop
@@ -59,14 +61,14 @@ __d(
               ).reportProgressiveHistorySyncError(e),
               i == null ? void 0 : "failed");
         }
-        return g === !1
+        return h === !1
           ? "cancelled"
           : Promise.resolve()
               .then(function () {
                 var e = l.map(function (e) {
                     return e;
                   }),
-                  t = m.map(function (e) {
+                  t = p.map(function (e) {
                     return e.id.toString();
                   });
                 o("WAWebCheckUpdateOrphanReactions")
@@ -85,7 +87,7 @@ __d(
                         "handleProgressiveHistorySyncMsgs: error checking orphan reactions",
                       );
                   });
-                var n = _.flatMap(function (e) {
+                var n = f.flatMap(function (e) {
                   var t;
                   return ((t = e.threadIds) != null ? t : []).map(function (e) {
                     return e.toString();
@@ -98,10 +100,10 @@ __d(
               .then(function () {
                 return o(
                   "WAWebDBDrainBotOrphansForHistoryMsgs",
-                ).drainBotOrphansForHistoryMsgs(m);
+                ).drainBotOrphansForHistoryMsgs(p);
               })
               .then(function () {
-                return Promise.all(f).then(function (e) {
+                return Promise.all(g).then(function (e) {
                   var t;
                   return o("WAWebAddonProcessMsgs").processHistoryMsgs(
                     (t = []).concat.apply(t, e),

@@ -139,6 +139,7 @@ __d(
       PE_APP_ADS_COTF: "pe_app_ads_cotf",
       PE_DATA_MODEL: "pe_data_model",
       PLAYABLE_APP_ADS: "playable_app_ads",
+      PLAYABLES: "playables",
       QUALITY_PARITY_MEASUREMENT: "quality_parity_measurement",
       ROV_PRODUCT_SET_SWAP: "rov_product_set_swap",
       SA_DA_CREATIVE_FEATURE_PARITY: "sa_da_creative_feature_parity",

@@ -64,7 +64,6 @@ __d(
         "PrivacyScreenCustomize",
         "PrivacyScreenBlurPreset",
         "PrivacyCalls",
-        "PhoneNumberSharingSettings",
         "Lab",
       ]),
       l = 30 * 1e3;

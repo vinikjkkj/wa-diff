@@ -7,12 +7,15 @@ __d(
     "WAWebCmd",
     "WAWebDBMessageUtils",
     "WAWebDBMsgUtils",
+    "WAWebDBProcessMessage",
     "WAWebEventsWaitForBbEvent",
     "WAWebFindChatAction",
     "WAWebHandleSingleMsgWorkerCompatible",
     "WAWebMsgCollection",
+    "WAWebMsgModel",
     "WAWebSchemaMessage",
     "WAWebSendMsgChatAction",
+    "WAWebViewMode.flow",
     "WAWebVoipCallLogMessageTarget",
     "WAWebVoipEnsureCallLogChatRow",
     "getErrorSafe",
@@ -21,7 +24,12 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e;
     async function s(t, n, a) {
-      var i = await o("WAWebFindChatAction").findOrCreateLatestChat(
+      var i = a === void 0 ? {} : a,
+        l = i.messageOverwriteOption,
+        s = i.preserveStoredPosition,
+        d = s === void 0 ? !1 : s;
+      if (d) return u(n);
+      var _ = await o("WAWebFindChatAction").findOrCreateLatestChat(
           t,
           "voipCallLog",
           {
@@ -30,35 +38,41 @@ __d(
             },
           },
         ),
-        l = i.chat,
-        s = await o("WAWebVoipEnsureCallLogChatRow").ensureCallLogChatRow(
-          l,
-          o("WAWebVoipCallLogMessageTarget").withCallLogChatId(n, l.id),
+        f = _.chat,
+        g = await o("WAWebVoipEnsureCallLogChatRow").ensureCallLogChatRow(
+          f,
+          o("WAWebVoipCallLogMessageTarget").withCallLogChatId(n, f.id),
         ),
-        c = o("WAWebMsgCollection").MsgCollection.add(
-          babelHelpers.extends({}, s),
+        h = o("WAWebMsgCollection").MsgCollection.add(
+          babelHelpers.extends({}, g),
         )[0];
-      if (c == null) return null;
-      var p = async function (t) {
-        return (
-          await o("WAWebHandleSingleMsgWorkerCompatible").handleSingleMsg({
-            chatId: l.id,
-            newMsg: s,
-            handleSingleMsgOrigin: "voipNotification",
-            messageOverwriteOption: a,
-            skipUI: t,
-          }),
-          { msg: c }
-        );
-      };
-      if (!u(l)) return o("WAWebSendMsgChatAction").addMsgToChat(l, p(!1));
-      var _ = (await o("WAWebDBMsgUtils").getMsgByMsgKey(c.id)) == null;
+      if (h == null) return null;
+      var y = async function (t) {
+          return (
+            await o("WAWebHandleSingleMsgWorkerCompatible").handleSingleMsg({
+              chatId: f.id,
+              newMsg: g,
+              handleSingleMsgOrigin: "voipNotification",
+              messageOverwriteOption: l,
+              skipUI: t,
+            }),
+            { msg: h }
+          );
+        },
+        C =
+          g.viewMode ===
+          o("WAWebViewMode.flow").ViewModeType.HISTORY_SYNCED_CALL_LOG;
+      if (!c(f))
+        return o("WAWebSendMsgChatAction").addMsgToChat(f, y(!1), {
+          preserveCreatedLocally: C,
+        });
+      var b = (await o("WAWebDBMsgUtils").getMsgByMsgKey(h.id)) == null;
       return (
-        await p(!0),
-        (c.isNewlyStored = _),
-        (l.createdLocally = !1),
-        u(l)
-          ? (d(l, c).catch(function (t) {
+        await y(!0),
+        (h.isNewlyStored = b),
+        C || (f.createdLocally = !1),
+        c(f)
+          ? (m(f, h, C).catch(function (t) {
               o("WALogger")
                 .ERROR(
                   e ||
@@ -66,30 +80,45 @@ __d(
                       "[voip] call log not shown after the restore for callId=",
                       "",
                     ])),
-                  c.id.id,
+                  h.id.id,
                 )
                 .catching(r("getErrorSafe")(t))
                 .sendLogs("voip-call-log-restore-show-fail");
             }),
-            c)
-          : m(l, c)
+            h)
+          : p(f, h, C)
       );
     }
-    function u(e) {
+    async function u(e) {
+      try {
+        var t = await o("WAWebDBProcessMessage").updateMessage(e, !0),
+          n = o("WAWebMsgCollection").MsgCollection.get(t.id);
+        return n != null
+          ? (await n.applyUpdate(t), n)
+          : new (o("WAWebMsgModel").Msg)(
+              babelHelpers.extends({}, t, { isNewlyStored: !1 }),
+            );
+      } catch (e) {
+        if (e instanceof o("WAWebDBProcessMessage").NoMessageToUpdateError)
+          return null;
+        throw e;
+      }
+    }
+    function c(e) {
       return (o("WAWebCmd").Cmd.isMainStreamReadyMd &&
         !e.pendingInitialLoading) ||
         r("justknobx")._("9098")
         ? !1
-        : c(e);
+        : d(e);
     }
-    function c(e) {
+    function d(e) {
       var t = e.msgs.msgLoadState,
         n = t.isLoadingEarlierMsgs,
         r = t.isLoadingRecentMsgs,
         o = t.noEarlierMsgs;
       return e.msgs.length === 0 && !o && !n && !r;
     }
-    async function d(e, t) {
+    async function m(e, t, n) {
       if (
         (o("WAWebCmd").Cmd.isMainStreamReadyMd ||
           (await r("WAWebEventsWaitForBbEvent")(
@@ -109,34 +138,35 @@ __d(
           e.msgs.get(t.id) != null
         ))
       ) {
-        if (c(e)) {
-          var n = e.lastReceivedKey;
+        if (d(e)) {
+          var a = e.lastReceivedKey;
           if (
             (await o("WAWebChatLoadMessages").loadEarlierMsgs({ chat: e }),
             e.msgs.get(t.id) != null)
           ) {
-            await p(e, t, n);
+            await _(e, t, a);
             return;
           }
         }
-        await m(e, t);
+        await p(e, t, n);
       }
     }
-    async function m(e, t) {
-      var n = e.msgs.head();
-      if (n != null && n !== t && (await _(t.id, n.id))) return t;
-      var r = e.lastReceivedKey,
-        a = await o("WAWebSendMsgChatAction").addMsgToChat(
+    async function p(e, t, n) {
+      var r = e.msgs.head();
+      if (r != null && r !== t && (await f(t.id, r.id))) return t;
+      var a = e.lastReceivedKey,
+        i = await o("WAWebSendMsgChatAction").addMsgToChat(
           e,
           Promise.resolve({ msg: t }),
+          { preserveCreatedLocally: n },
         );
-      return (await p(e, t, r), a);
+      return (await _(e, t, a), i);
     }
-    async function p(e, t, n) {
-      (n != null && !(await _(n, t.id))) ||
+    async function _(e, t, n) {
+      (n != null && !(await f(n, t.id))) ||
         (e.lastReceivedKey === n && (e.lastReceivedKey = t.id));
     }
-    async function _(e, t) {
+    async function f(e, t) {
       var n = await Promise.all([
           o("WAWebSchemaMessage").getMessageTable().get(e.toString(), !1),
           o("WAWebSchemaMessage").getMessageTable().get(t.toString(), !1),

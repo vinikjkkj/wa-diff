@@ -3,27 +3,39 @@ __d(
   ["justknobx"],
   function (t, n, r, o, a, i, l) {
     var e = /^\u200B*$/,
-      s = new Set(["email", "search", "tel", "text", "url"]);
-    function u(e) {
-      return r("justknobx")._("8647") ? m(e) : null;
-    }
+      s = new Set(["email", "search", "tel", "text", "url"]),
+      u = new Set([
+        "append-message-compose-box",
+        "conversation-compose-box-input",
+        "edit-message-composer",
+        "media-caption-input-container",
+      ]);
     function c(e) {
-      var t;
-      return E(e)
-        ? null
-        : e instanceof HTMLInputElement || e instanceof HTMLTextAreaElement
-          ? e.value === ""
-          : ((t = e.textContent) != null ? t : "") === "";
+      return r("justknobx")._("8647") && _(e) ? f(e) : null;
     }
     function d(e) {
+      var t;
+      return _(e)
+        ? e instanceof HTMLInputElement || e instanceof HTMLTextAreaElement
+          ? e.value === ""
+          : ((t = e.textContent) != null ? t : "") === ""
+        : null;
+    }
+    function m(e) {
+      return I(e) || (e instanceof HTMLInputElement && !s.has(e.type));
+    }
+    function p(e) {
       e instanceof HTMLInputElement &&
         e.type === "password" &&
-        Reflect.set(e, R, !0);
+        Reflect.set(e, k, !0);
     }
-    function m(t) {
+    function _(e) {
+      var t;
+      return u.has((t = e.getAttribute("data-testid")) != null ? t : "");
+    }
+    function f(t) {
       var n;
-      if (L(t) || (t instanceof HTMLInputElement && !s.has(t.type)))
-        return null;
+      if (m(t)) return null;
       var r =
         t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement
           ? t.value
@@ -32,68 +44,68 @@ __d(
             : "";
       return e.test(r);
     }
-    var p = new Set(["current-password", "new-password", "one-time-code"]),
-      _ = new Set([
+    var g = new Set(["current-password", "new-password", "one-time-code"]),
+      h = new Set([
         "password-input",
         "password-input-confirm",
         "pdf-password-input",
         "wa_privacy_unlock_password",
         "ad-account-recovery-code-input",
       ]),
-      f = ["name", "id", "data-testid", "autocomplete"],
-      g = "data-secret-field",
-      h =
+      y = ["name", "id", "data-testid", "autocomplete"],
+      C = "data-secret-field",
+      b =
         /passcode|password|passwd|passphrase|passkey|apikey|usernamekey|twofactor|twostep|securitycode|verificationcode|backupcode|upipin|otpcode|secretcode/,
-      y = new Set(["2step", "onetime", "pincode"]),
-      C =
+      v = new Set(["2step", "onetime", "pincode"]),
+      S =
         /^(?:new|old|confirm|current|user|my|account|login|app|lock|access|auth|refresh|session|m)?(?:pin|otp|secret|token|recovery|verification)$/,
-      b = /^2fa(?:code|auth|pin|otp|token|key)?$/,
-      v = "-webkit-text-security",
-      S = new Set(["", "none"]),
-      R = Symbol("pathfinderSecretField");
-    function L(e) {
-      return Reflect.get(e, R) === !0
+      R = /^2fa(?:code|auth|pin|otp|token|key)?$/,
+      L = "-webkit-text-security",
+      E = new Set(["", "none"]),
+      k = Symbol("pathfinderSecretField");
+    function I(e) {
+      return Reflect.get(e, k) === !0
         ? !0
-        : k(e)
-          ? (Reflect.set(e, R, !0), !0)
+        : D(e)
+          ? (Reflect.set(e, k, !0), !0)
           : !1;
     }
-    function E(e) {
-      return Reflect.get(e, R) === !0
+    function T(e) {
+      return Reflect.get(e, k) === !0
         ? !0
-        : !I(e) && !D(e)
+        : !x(e) && !P(e)
           ? !1
-          : (Reflect.set(e, R, !0), !0);
+          : (Reflect.set(e, k, !0), !0);
     }
-    function k(e) {
-      return I(e) || T(e);
+    function D(e) {
+      return x(e) || $(e);
     }
-    function I(e) {
+    function x(e) {
       var t, n;
       return (e instanceof HTMLInputElement && e.type === "password") ||
-        e.hasAttribute(g) ||
-        _.has((t = e.getAttribute("data-testid")) != null ? t : "") ||
-        f.some(function (t) {
+        e.hasAttribute(C) ||
+        h.has((t = e.getAttribute("data-testid")) != null ? t : "") ||
+        y.some(function (t) {
           var n;
-          return P((n = e.getAttribute(t)) != null ? n : "");
+          return w((n = e.getAttribute(t)) != null ? n : "");
         })
         ? !0
         : ((n = e.getAttribute("autocomplete")) != null ? n : "")
             .toLowerCase()
             .split(/\s+/)
             .some(function (e) {
-              return p.has(e);
+              return g.has(e);
             });
     }
-    function T(e) {
-      if (D(e)) return !0;
-      var t = window.getComputedStyle(e).getPropertyValue(v);
-      return !S.has(t);
+    function $(e) {
+      if (P(e)) return !0;
+      var t = window.getComputedStyle(e).getPropertyValue(L);
+      return !E.has(t);
     }
-    function D(e) {
-      return e.style.getPropertyValue(v) !== "";
+    function P(e) {
+      return e.style.getPropertyValue(L) !== "";
     }
-    var x = [
+    var N = [
       "2fa",
       "code",
       "factor",
@@ -108,44 +120,44 @@ __d(
       "token",
       "verification",
     ];
-    function $(e) {
+    function M(e) {
       for (var t = e.toLowerCase(), n = "", r = 0; r < t.length; r++) {
         var o = t[r];
         ((o >= "a" && o <= "z") || (o >= "0" && o <= "9")) && (n += o);
       }
-      return x.some(function (e) {
+      return N.some(function (e) {
         return n.includes(e);
       });
     }
-    function P(e) {
-      if (!$(e)) return !1;
+    function w(e) {
+      if (!M(e)) return !1;
       if (
-        M(e).some(function (e) {
-          return b.test(e);
+        F(e).some(function (e) {
+          return R.test(e);
         })
       )
         return !0;
-      var t = N(e);
+      var t = A(e);
       return (
-        h.test(t.join("")) ||
+        b.test(t.join("")) ||
         t.some(function (e, n) {
           var r;
           return (
-            C.test(e) ||
-            y.has(e) ||
-            y.has(e + ((r = t[n + 1]) != null ? r : ""))
+            S.test(e) ||
+            v.has(e) ||
+            v.has(e + ((r = t[n + 1]) != null ? r : ""))
           );
         })
       );
     }
-    function N(e) {
-      return M(
+    function A(e) {
+      return F(
         e
           .replace(/([A-Za-z])([0-9])/g, "$1 $2")
           .replace(/([0-9])([A-Za-z])/g, "$1 $2"),
       );
     }
-    function M(e) {
+    function F(e) {
       return e
         .replace(/([a-z])([A-Z])/g, "$1 $2")
         .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2")
@@ -155,9 +167,11 @@ __d(
           return e !== "";
         });
     }
-    ((l.getLoggedIsEmpty = u),
-      (l.getContentChangedIsEmpty = c),
-      (l.markPasswordField = d));
+    ((l.getLoggedIsEmpty = c),
+      (l.getAllowListedTextEmptiness = d),
+      (l.withholdsEmptiness = m),
+      (l.markPasswordField = p),
+      (l.hasStaticSecretSignal = T));
   },
   98,
 );

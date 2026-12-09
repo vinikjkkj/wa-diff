@@ -13,6 +13,7 @@ __d(
     "WAWebHandleRetryRequest",
     "WAWebODS",
     "WAWebSyncdCoreApi",
+    "WAWebVoipCallKeySessionScope",
     "WAWebVoipCallStartUnifiedSessionStore",
     "WAWebVoipClosedTabCallRingFields",
     "WAWebVoipHandleNativeCallEventFieldstatsHandlers",
@@ -38,8 +39,9 @@ __d(
       d,
       m,
       p,
-      _ = 2;
-    async function f(t) {
+      _,
+      f = 2;
+    async function g(t) {
       var n = r("nullthrows")(
           await o("WAWebVoipStackInterface").getVoipStackInterface(),
         ),
@@ -62,7 +64,7 @@ __d(
           a.length,
         ));
     }
-    async function g(e) {
+    async function h(e) {
       var t;
       (o("WAWebVoipQplHelpers").startVoipEndCallQpl(),
         o("WAWebVoipQplHelpers").voipEndCallQplAddPoint(
@@ -159,12 +161,12 @@ __d(
               .catching(r("getErrorSafe")(e))
               .sendLogs("voip-screening-voicemail-handoff-failed");
           }),
-        a.fromMe && a.isCallLink !== !0 && (await h(a)),
+        a.fromMe && a.isCallLink !== !0 && (await y(a)),
         o("WAWebVoipQplHelpers").voipEndCallQplAddPoint(
           o("WAWebVoipQplHelpers").VoipEndCallQplPoint.CALL_ENDING_HANDLER_END,
         ));
     }
-    async function h(e) {
+    async function y(e) {
       var t = o("WATimeUtils").unixTimeMs(),
         n = r("WAWebCallLogSync").getCallLogMutation(t, e);
       await o("WAWebSyncdCoreApi").lockForSync(
@@ -176,30 +178,48 @@ __d(
         "syncCallLog",
       );
     }
-    async function y(e) {
+    async function C(e) {
       var t = r("nullthrows")(
           await o("WAWebVoipStackInterface").getVoipStackInterface(),
         ),
-        n = t.parsers.parseRejectedDecryptionFailureData(e);
-      (await o("WAWebHandleRetryRequest").handleRetryRequest({
-        stanzaId: null,
-        originalMsgId: n.CallId,
-        ts: null,
-        retryCount: n.RetryCount,
-        regId: n.Registration,
-        offline: !1,
-        from: n.PeerDeviceJid,
-        participant: null,
-        recipient: null,
-        keyBundle: null,
-        type: "voip_1x1_retry",
-      }),
-        await t.resendOfferOnDecryptionFailure(
-          n.PeerDeviceJid.toString({ formatIncludeDevice: !0, legacy: !0 }),
-          n.CallId,
-        ));
+        n = t.parsers.parseRejectedDecryptionFailureData(e),
+        a = {
+          stanzaId: null,
+          originalMsgId: n.CallId,
+          ts: null,
+          retryCount: n.RetryCount,
+          regId: n.Registration,
+          offline: !1,
+          from: n.PeerDeviceJid,
+          participant: null,
+          recipient: null,
+          keyBundle: null,
+          type: "voip_1x1_retry",
+        },
+        i = await o(
+          "WAWebVoipCallKeySessionScope",
+        ).resolveCallRetrySessionScope(a);
+      if (
+        (await o("WAWebHandleRetryRequest").handleRetryRequest(a, i),
+        await o("WAWebVoipCallKeySessionScope").shouldHoldCallResend(
+          n.PeerDeviceJid,
+          i,
+        ))
+      ) {
+        o("WALogger").WARN(
+          c ||
+            (c = babelHelpers.taggedTemplateLiteralLoose([
+              "voip: no session to peer device after retry repair, not resending offer",
+            ])),
+        );
+        return;
+      }
+      await t.resendOfferOnDecryptionFailure(
+        n.PeerDeviceJid.toString({ formatIncludeDevice: !0, legacy: !0 }),
+        n.CallId,
+      );
     }
-    async function C(e) {
+    async function b(e) {
       var t = r("nullthrows")(
           await o("WAWebVoipStackInterface").getVoipStackInterface(),
         ),
@@ -209,7 +229,7 @@ __d(
         { joinableCallLogData: n },
       );
     }
-    async function b(e) {
+    async function v(e) {
       var t = r("nullthrows")(
           await o("WAWebVoipStackInterface").getVoipStackInterface(),
         ),
@@ -223,14 +243,14 @@ __d(
           "generateCallLogFromEventCallMissed",
           { callMissedData: n },
         ),
-        n.ShouldUploadFieldStats === !0 && v(n));
+        n.ShouldUploadFieldStats === !0 && S(n));
     }
-    async function v(e) {
+    async function S(e) {
       var t = e.MissedCallFieldStats;
       if (t == null) {
         o("WALogger").LOG(
-          c ||
-            (c = babelHelpers.taggedTemplateLiteralLoose([
+          d ||
+            (d = babelHelpers.taggedTemplateLiteralLoose([
               "voip: missed call fieldstats: no stats to send",
             ])),
         );
@@ -253,8 +273,8 @@ __d(
               } catch (e) {
                 return (
                   o("WALogger").ERROR(
-                    d ||
-                      (d = babelHelpers.taggedTemplateLiteralLoose([
+                    m ||
+                      (m = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: missed call fieldstats: metric undefined for ",
                         "",
                       ])),
@@ -273,7 +293,7 @@ __d(
                 "WAWebVoipCallStartUnifiedSessionStore",
               ).getCallStartUnifiedSessionIdForCall(e.CallId),
             ),
-            S(e, a),
+            R(e, a),
           ]),
           l = i[0],
           s = i[1],
@@ -282,27 +302,27 @@ __d(
           l != null && u.set({ unifiedSessionId: l }),
           u.commit(),
           o("WALogger").LOG(
-            m ||
-              (m = babelHelpers.taggedTemplateLiteralLoose([
+            p ||
+              (p = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: missed call WAM event committed",
               ])),
           ));
       } catch (e) {
         o("WALogger")
           .ERROR(
-            p ||
-              (p = babelHelpers.taggedTemplateLiteralLoose([
+            _ ||
+              (_ = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: failed to send missed call fieldstats",
               ])),
           )
           .catching(r("getErrorSafe")(e));
       }
     }
-    async function S(e, t) {
-      var n = await L(e, t);
-      return n.webTabStateAtOffer != null ? n : R(e);
+    async function R(e, t) {
+      var n = await E(e, t);
+      return n.webTabStateAtOffer != null ? n : L(e);
     }
-    async function R(e) {
+    async function L(e) {
       var t = o("WAWebVoipTabStateAtOfferStore").getTabStateAtOfferForCall(
         e.CallId,
       );
@@ -317,21 +337,21 @@ __d(
         { webTabStateAtOffer: t },
       );
       return (
-        e.SilenceReason === _ &&
+        e.SilenceReason === f &&
           (n.incomingCallNotificationState = o(
             "WAWebWamEnumIncomingCallNotificationStateType",
           ).INCOMING_CALL_NOTIFICATION_STATE_TYPE.INCOMING_CALL_NOTIFICATION_STATE_SILENCED_UNKNOWN_CALLER),
         n
       );
     }
-    function L(e, t) {
+    function E(e, t) {
       return e.GroupJid != null || e.GroupInfo != null || t.isPendingCall === !0
         ? Promise.resolve({})
         : o("WAWebVoipClosedTabCallRingFields").takeClosedTabCallRingFields(
             e.CallId,
           );
     }
-    async function E(e) {
+    async function k(e) {
       var t = r("nullthrows")(
           await o("WAWebVoipStackInterface").getVoipStackInterface(),
         ),
@@ -341,10 +361,10 @@ __d(
         { call1to1LogData: n },
       );
     }
-    function k() {
+    function I() {
       o("WAWebBackendApi").frontendFireAndForget("handleMuteRequestFailed", {});
     }
-    function I(e) {
+    function T(e) {
       var t = null;
       try {
         var n,
@@ -360,16 +380,16 @@ __d(
         muterJid: t,
       });
     }
-    function T(e) {}
-    ((l.handleSyncDevices = f),
-      (l.handleCallEnding = g),
-      (l.handleRejectedDecryptionFailure = y),
-      (l.handleUpdateJoinableCallLog = C),
-      (l.handleCallMissed = b),
-      (l.handleUpdate1to1CallLog = E),
-      (l.handleMuteRequestFailed = k),
-      (l.handleMutedByOthers = I),
-      (l.handleNoOpEvent = T));
+    function D(e) {}
+    ((l.handleSyncDevices = g),
+      (l.handleCallEnding = h),
+      (l.handleRejectedDecryptionFailure = C),
+      (l.handleUpdateJoinableCallLog = b),
+      (l.handleCallMissed = v),
+      (l.handleUpdate1to1CallLog = k),
+      (l.handleMuteRequestFailed = I),
+      (l.handleMutedByOthers = T),
+      (l.handleNoOpEvent = D));
   },
   98,
 );

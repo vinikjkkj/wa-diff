@@ -453,6 +453,7 @@ __d(
           return m({
             provenance: u.provenance,
             engineErrorCode: u.engineErrorCode,
+            mediaFormat: u.mediaFormat,
             systemProvenance: u.systemProvenance,
             input: r,
             requestId: l,
@@ -473,18 +474,20 @@ __d(
     async function m(e) {
       var t = e.engineErrorCode,
         n = e.input,
-        r = e.provenance,
-        o = e.requestId,
-        a = e.systemProvenance,
-        i = await s.fullyConnected;
-      i.postMessage(
+        r = e.mediaFormat,
+        o = e.provenance,
+        a = e.requestId,
+        i = e.systemProvenance,
+        l = await s.fullyConnected;
+      l.postMessage(
         {
           type: "kaleidoscopeProvenanceResponse",
-          provenance: r,
+          provenance: o,
           engineErrorCode: t,
-          systemProvenance: a,
+          mediaFormat: r,
+          systemProvenance: i,
           transferredBuffer: n,
-          requestId: o,
+          requestId: a,
         },
         [n],
       );

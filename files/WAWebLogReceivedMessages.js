@@ -95,191 +95,192 @@ __d(
     }
     async function b(e, t, n) {
       var r,
-        a = e.clientReceivedTsMillis,
-        i = e.isPq,
-        l = e.localAddressingMode,
-        s = e.msgProcessStartTsMillis,
-        u = e.msgs,
-        c = e.offline,
-        d = e.oppositeHasUsername,
-        m = e.serverAddressingMode,
-        p = e.sessionScope,
-        _ = e.tsMillis,
-        f = n.botProfiles,
-        g = n.chatData,
-        h = n.contactData,
-        y = n.meHasUsername,
-        C = n.meHasUsernamePin,
-        b =
-          (r = h.get(o("WAWebUserUtils").getMeUserOrThrow().toJid())) == null
+        a = e.arrivedOffline,
+        i = e.clientReceivedTsMillis,
+        l = e.isPq,
+        s = e.localAddressingMode,
+        u = e.msgProcessStartTsMillis,
+        c = e.msgs,
+        d = e.offline,
+        m = e.oppositeHasUsername,
+        p = e.serverAddressingMode,
+        _ = e.sessionScope,
+        f = e.tsMillis,
+        g = n.botProfiles,
+        h = n.chatData,
+        y = n.contactData,
+        C = n.meHasUsername,
+        b = n.meHasUsernamePin,
+        v =
+          (r = y.get(o("WAWebUserUtils").getMeUserOrThrow().toJid())) == null
             ? void 0
             : r.ephemeralDuration;
       await Promise.all(
-        u.map(async function (e, n) {
+        c.map(async function (e, n) {
           var r = e.from;
           if (r != null) {
-            var u = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE.OTHERS;
+            var c = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE.OTHERS;
             r.isLid() &&
-              (u = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE.LID_CTWA);
-            var v = g[n];
-            v != null &&
-              v.lidOriginType &&
-              (u =
-                v.lidOriginType ===
+              (c = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE.LID_CTWA);
+            var S = h[n];
+            S != null &&
+              S.lidOriginType &&
+              (c =
+                S.lidOriginType ===
                 o("WAWebUsernameTypes").LidOriginType.PNH_CTWA
                   ? o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE.LID_CTWA
-                  : v.lidOriginType ===
+                  : S.lidOriginType ===
                       o("WAWebUsernameTypes").LidOriginType.GENERAL
                     ? o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE.OTHERS
                     : (function () {
                         throw Error(
                           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                            v.lidOriginType,
+                            S.lidOriginType,
                         );
                       })());
-            var S = await o(
+            var R = await o(
                 "WAWebChatThreadLoggingUtils",
               ).getOppositeVisibleIdentification(r),
-              R = r.isGroup()
+              L = r.isGroup()
                 ? e.from.isLid()
                 : o("WAWebWamMsgUtils").msgIsLid(e, r),
-              L = o("WAWebWamMsgUtils").getWamBotTypeWid(r, e.author),
-              E = new (o("WAWebMessageReceiveWamEvent").MessageReceiveWamEvent)(
+              E = o("WAWebWamMsgUtils").getWamBotTypeWid(r, e.author),
+              k = new (o("WAWebMessageReceiveWamEvent").MessageReceiveWamEvent)(
                 {
                   messageType: o("WAWebWamMsgUtils").getWamMessageType(e),
                   messageMediaType: o("WAWebWamMsgUtils").getWamMediaType(e),
                   messageIsInternational:
                     o("WAWebMsgGetters").getIsInternational(e),
-                  messageIsOffline: c != null,
-                  isPq: i,
+                  messageIsOffline: a,
+                  isPq: l,
                   isViewOnce: !!e.isViewOnce,
                   isForwardedForward:
                     o("WAWebMsgGetters").getNumTimesForwarded(e) > 1,
                   isAReply: o("WAWebMsgGetters").getIsReply(e),
                   editType: o("WAWebMsgGetters").getWamEditType(e),
                   botType: o("WAWebWamMsgUtils").getWamBotType({
-                    chatId: L,
+                    chatId: E,
                     bizBotType: e.bizBotType,
-                    botProfile: f.get(L.toString()),
+                    botProfile: g.get(E.toString()),
                   }),
                   isAComment:
                     o("WAWebMsgGetters").getType(e) ===
                     o("WAWebMsgType").MSG_TYPE.COMMENT,
-                  hasUsername: y,
-                  hasUsernamePin: C,
-                  chatOrigins: u,
-                  oppositeVisibleIdentification: S != null ? S : void 0,
-                  isLid: R,
+                  hasUsername: C,
+                  hasUsernamePin: b,
+                  chatOrigins: c,
+                  oppositeVisibleIdentification: R != null ? R : void 0,
+                  isLid: L,
                   messageReceiveT0: 0,
                   messageReceiveT1: 0,
                   messageReceiveT2: 0,
                   sessionScope: o(
                     "WAWebSessionScopeWamUtils",
-                  ).sessionScopeToWamType(p),
+                  ).sessionScopeToWamType(_),
                   invisibleMessageCategory:
                     o("WAWebWamMsgUtils").getWamAiInvisibleMessageCategory(e),
                   botInteractionStage:
                     o("WAWebWamMsgUtils").getWamBotInteractionStage(e),
                 },
               ),
-              k = o("WAWebWamMessageUtils").getVcardMsgWamData(e, "receive");
-            if (k) {
-              var I = k.lidOnlyVcardCount,
-                T = k.pnAndLidVcardCount,
-                D = k.pnOnlyVcardCount;
-              ((E.receivedPhoneNumberContactSize = D),
-                (E.receivedUsernameContactSize = I),
-                (E.receivedPhoneNumberWithUsernameContactSize = T));
+              I = o("WAWebWamMessageUtils").getVcardMsgWamData(e, "receive");
+            if (I) {
+              var T = I.lidOnlyVcardCount,
+                D = I.pnAndLidVcardCount,
+                x = I.pnOnlyVcardCount;
+              ((k.receivedPhoneNumberContactSize = x),
+                (k.receivedUsernameContactSize = T),
+                (k.receivedPhoneNumberWithUsernameContactSize = D));
             }
-            c != null && (E.offlineCount = c);
-            var x = o("WAWebExperienceIdWamFields").getExperienceIdsWamValue(
+            d != null && (k.offlineCount = d);
+            var $ = o("WAWebExperienceIdWamFields").getExperienceIdsWamValue(
               o("WAWebExperienceIdWamFields").getExperienceIds(e),
             );
             if (
-              (x != null && (E.experienceIds = x),
+              ($ != null && (k.experienceIds = $),
               !r.isGroup() && !r.isStatus())
             ) {
-              var $,
-                P =
-                  ($ = h.get(r.toJid())) == null ? void 0 : $.ephemeralDuration;
-              (P != null && (E.senderDefaultDisappearingDuration = P),
-                b != null && (E.receiverDefaultDisappearingDuration = b),
-                (E.isLid = r.isLid()),
-                d != null &&
+              var P,
+                N =
+                  (P = y.get(r.toJid())) == null ? void 0 : P.ephemeralDuration;
+              (N != null && (k.senderDefaultDisappearingDuration = N),
+                v != null && (k.receiverDefaultDisappearingDuration = v),
+                (k.isLid = r.isLid()),
+                m != null &&
                   o(
                     "WAWebUsernameGatingUtils",
                   ).usernameAdoptionAndEngagementMonitoringEnabled() &&
-                  (E.oppositeHasUsername = d));
+                  (k.oppositeHasUsername = m));
             }
             (o("WAWebMsgGetters").getIsRevoke(e) &&
-              (E.revokeType =
+              (k.revokeType =
                 e.subtype === "admin_revoke" || e.subtype === "admin"
                   ? o("WAWebWamEnumRevokeType").REVOKE_TYPE.ADMIN
                   : o("WAWebWamEnumRevokeType").REVOKE_TYPE.SENDER),
-              a != null &&
-                ((E.messageReceiveT0 = a - _),
-                (E.messageReceiveT1 = t - a),
-                s != null && (E.messageQueueTime = s - a)),
+              i != null &&
+                ((k.messageReceiveT0 = i - f),
+                (k.messageReceiveT1 = t - i),
+                u != null && (k.messageQueueTime = u - i)),
               e.ephemeralDuration != null &&
                 e.ephemeralDuration > 0 &&
-                (E.ephemeralityDuration = e.ephemeralDuration));
-            var N = e.afterReadDuration;
-            N != null &&
+                (k.ephemeralityDuration = e.ephemeralDuration));
+            var M = e.afterReadDuration;
+            M != null &&
               o("WAWebAfterReadUtils").isAfterReadEnabled() &&
-              ((E.isAfterRead = N > 0), (E.afterReadDuration = N));
-            var M = o("WAWebMsgGetters").getWamDisappearingModeInitiator(e);
-            M != null && (E.disappearingChatInitiator = M);
-            var w = o("WAWebMsgGetters").getWamDisappearingModeTrigger(e);
-            w != null && (E.ephemeralityTriggerAction = w);
-            var A = o("WAWebMsgGetters").getWamDisappearingModeInitiatedByMe(e);
-            A != null && (E.ephemeralityInitiator = A);
-            var F = o("WAWebWamMsgUtils").getWamAgentEngagementType(e);
-            F != null && (E.agentEngagementType = F);
-            var O = o(
+              ((k.isAfterRead = M > 0), (k.afterReadDuration = M));
+            var w = o("WAWebMsgGetters").getWamDisappearingModeInitiator(e);
+            w != null && (k.disappearingChatInitiator = w);
+            var A = o("WAWebMsgGetters").getWamDisappearingModeTrigger(e);
+            A != null && (k.ephemeralityTriggerAction = A);
+            var F = o("WAWebMsgGetters").getWamDisappearingModeInitiatedByMe(e);
+            F != null && (k.ephemeralityInitiator = F);
+            var O = o("WAWebWamMsgUtils").getWamAgentEngagementType(e);
+            O != null && (k.agentEngagementType = O);
+            var B = o(
                 "WAWebCoexV2WamClassification",
               ).getRecvWamE2eClassification(
                 e.senderWithDevice,
                 e.senderWithDevice,
                 e.metaFrom,
               ),
-              B = O.e2eSenderType,
-              W = O.encryptionType;
-            (B != null && (E.e2eSenderType = B),
-              W != null && (E.encryptionType = W));
-            var q = await o(
+              W = B.e2eSenderType,
+              q = B.encryptionType;
+            (W != null && (k.e2eSenderType = W),
+              q != null && (k.encryptionType = q));
+            var U = await o(
               "WAWebWamGroupMetadataMetricUtils",
             ).getGroupTypeFromChatWid(r);
             if (
-              (q != null && (E.typeOfGroup = q),
-              m != null &&
-                (E.serverAddressingMode = o(
+              (U != null && (k.typeOfGroup = U),
+              p != null &&
+                (k.serverAddressingMode = o(
                   "WAWebWamAddressingModeUtils",
-                ).getWamAddressingModeFromString(m)),
-              l != null &&
-                (E.localAddressingMode = o(
+                ).getWamAddressingModeFromString(p)),
+              s != null &&
+                (k.localAddressingMode = o(
                   "WAWebWamAddressingModeUtils",
-                ).getWamAddressingModeFromString(l)),
+                ).getWamAddressingModeFromString(s)),
               o("WAWebMsgGetters").getType(e) ===
                 o("WAWebMsgType").MSG_TYPE.STICKER &&
-                (E.stickerIsPremium =
+                (k.stickerIsPremium =
                   e.stickerPremiumStatus ===
                   o("WAWebStickerPremiumStatus").StickerPremiumStatus.PREMIUM),
               r != null && r.isGroup())
             ) {
-              var U = await o(
+              var V = await o(
                   "WAWebWamGroupMetadataMetricUtils",
                 ).isCagFromChatWid(r),
-                V = o("WAWebMsgGetters").getIsReaction(e);
-              U != null && V != null && (E.isLid = U && V);
-              var H = await o("WAWebWamGroupMetricCache").getGroupMetrics(r);
-              ((H == null ? void 0 : H.participantCount) != null &&
-                (E.participantCount = H.participantCount),
-                (H == null ? void 0 : H.deviceCount) != null &&
-                  (E.deviceCount = H.deviceCount),
-                (H == null ? void 0 : H.deviceSizeBucket) != null &&
-                  (E.deviceSizeBucket = H.deviceSizeBucket));
+                H = o("WAWebMsgGetters").getIsReaction(e);
+              V != null && H != null && (k.isLid = V && H);
+              var G = await o("WAWebWamGroupMetricCache").getGroupMetrics(r);
+              ((G == null ? void 0 : G.participantCount) != null &&
+                (k.participantCount = G.participantCount),
+                (G == null ? void 0 : G.deviceCount) != null &&
+                  (k.deviceCount = G.deviceCount),
+                (G == null ? void 0 : G.deviceSizeBucket) != null &&
+                  (k.deviceSizeBucket = G.deviceSizeBucket));
             }
-            E.commit();
+            k.commit();
           }
         }),
       );
@@ -709,28 +710,29 @@ __d(
       });
     }
     function O(e) {
-      var t = e.chatWid,
-        n = e.clientReceivedTsMillis,
-        r = e.msgProcessStartTsMillis,
-        a = e.offline,
-        i = e.tsMillis;
+      var t = e.arrivedOffline,
+        n = e.chatWid,
+        r = e.clientReceivedTsMillis,
+        a = e.msgProcessStartTsMillis,
+        i = e.offline,
+        l = e.tsMillis;
       try {
-        var l = new (o("WAWebMessageReceiveWamEvent").MessageReceiveWamEvent)({
+        var s = new (o("WAWebMessageReceiveWamEvent").MessageReceiveWamEvent)({
           messageType:
-            o("WAWebWamMsgUtils").getWamMessageTypeForScheduledMsg(t),
+            o("WAWebWamMsgUtils").getWamMessageTypeForScheduledMsg(n),
           messageMediaType: o("WAWebWamEnumMediaType").MEDIA_TYPE
             .CONDITIONAL_REVEAL,
-          messageIsOffline: a != null,
+          messageIsOffline: t,
           messageReceiveT0: 0,
           messageReceiveT1: 0,
           messageReceiveT2: 0,
         });
-        (a != null && (l.offlineCount = a),
-          n != null &&
-            ((l.messageReceiveT0 = n - i),
-            (l.messageReceiveT1 = o("WATimeUtils").unixTimeMs() - n),
-            r != null && (l.messageQueueTime = r - n)),
-          l.commit());
+        (i != null && (s.offlineCount = i),
+          r != null &&
+            ((s.messageReceiveT0 = r - l),
+            (s.messageReceiveT1 = o("WATimeUtils").unixTimeMs() - r),
+            a != null && (s.messageQueueTime = a - r)),
+          s.commit());
       } catch (e) {
         o("WALogger").WARN(
           m ||

@@ -59,14 +59,16 @@ __d(
     async function p(e) {
       var t = await n("cr:36997").detectAiProvenanceInWorker(e),
         r = t.engineErrorCode,
-        o = t.provenance,
-        a = t.systemProvenance,
-        i = t.transferredBuffer;
+        o = t.mediaFormat,
+        a = t.provenance,
+        i = t.systemProvenance,
+        l = t.transferredBuffer;
       return {
-        transferredBuffer: i,
-        provenance: m(o),
+        transferredBuffer: l,
+        provenance: m(a),
         engineErrorCode: r,
-        systemProvenance: a,
+        mediaFormat: o,
+        systemProvenance: i,
       };
     }
     async function _(e) {

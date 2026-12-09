@@ -5,25 +5,30 @@ __d(
     var e = o(
         "WAWebContactsAndGroupsSession",
       ).createContactsAndGroupsSessionValue(null),
-      s = o(
+      s = "members",
+      u = o(
         "WAWebContactsAndGroupsSortPrefs",
       ).createContactsAndGroupsSortSession(
         "groups",
         [
           "recent",
+          "recentAscending",
           "name",
           "nameDescending",
           "members",
           "membersAscending",
           "newest",
+          "newestAscending",
           "role",
           "roleAscending",
           "addedBy",
           "addedByDescending",
         ],
-        "members",
+        s,
       );
-    ((l.groupsTableFilterSession = e), (l.groupsTableSortSession = s));
+    ((l.groupsTableFilterSession = e),
+      (l.GROUPS_TABLE_DEFAULT_SORT = s),
+      (l.groupsTableSortSession = u));
   },
   98,
 );

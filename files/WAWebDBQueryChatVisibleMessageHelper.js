@@ -23,34 +23,41 @@ __d(
         r = t.upperBound,
         a = t.options,
         i = t.count,
-        l = t.addOnReparseExclusionList,
-        u = l === void 0 ? [] : l,
-        m = t.index,
-        p = a.limit,
-        _ = babelHelpers.objectWithoutPropertiesLoose(a, s),
-        f = o("WAWebABProps").getABPropConfigValue(
+        l = t.maxRowsToVisit,
+        u = t.addOnReparseExclusionList,
+        m = u === void 0 ? [] : u,
+        p = t.index,
+        _ = a.limit,
+        f = babelHelpers.objectWithoutPropertiesLoose(a, s),
+        g = o("WAWebABProps").getABPropConfigValue(
           "web_init_chat_max_unread_message_count",
         ),
-        g = [],
         h = [],
-        y = 0,
+        y = [],
         C = 0,
-        b = !1,
-        v = function (t) {
+        b = 0,
+        v = !1,
+        S = function (t) {
           return (
-            C++,
-            i != null && y === i
+            b++,
+            i != null && C === i
               ? !0
-              : (o("WAWebDBMessageStoreUtils").shouldRenderInUI(t, u) &&
-                  (c(t) && y++, y > f && (b = !0)),
+              : (o("WAWebDBMessageStoreUtils").shouldRenderInUI(t, m) &&
+                  (c(t) && C++, C > g && (v = !0)),
                 !1)
           );
         },
-        S = self.performance.now(),
-        R = await o("WAWebSchemaMessage")
+        R = self.performance.now(),
+        L = await o("WAWebSchemaMessage")
           .getMessageTable()
-          .between(m != null ? m : ["internalId"], n, r, _, v);
-      b &&
+          .between(
+            p != null ? p : ["internalId"],
+            n,
+            r,
+            babelHelpers.extends({}, f, { limit: l }),
+            S,
+          );
+      v &&
         o("WALogger").WARN(
           e ||
             (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -58,10 +65,10 @@ __d(
               " > limit ",
               "",
             ])),
-          y,
-          f,
+          C,
+          g,
         );
-      var L = R.filter(function (e) {
+      var E = L.filter(function (e) {
         if (o("WAWebDBMessageStoreUtils").isFutureproof(e)) {
           var t = o("WAWebDBMessageSerialization").messageFromDbRow(e),
             n = o("WAWebDBAddOnProviders").getAddOnProviderForFutureproofMsg(t);
@@ -69,21 +76,21 @@ __d(
             (!n ||
               (n != null &&
                 n.canRenderInUi(t) &&
-                !u.includes(e.id.toString()))) &&
-            g.push(e);
-        } else d(e) && h.push(e);
+                !m.includes(e.id.toString()))) &&
+            h.push(e);
+        } else d(e) && y.push(e);
         return !(
-          !o("WAWebDBMessageStoreUtils").shouldRenderInUI(e, u) ||
+          !o("WAWebDBMessageStoreUtils").shouldRenderInUI(e, m) ||
           o("WAWebDBMessageStoreUtils").isInvalidCAGSystemMessage(e)
         );
       });
       return (
-        await o("WAWebDBMessageStoreUtils").maybeUpdateMsgAck(L),
-        g.length &&
-          o("WAWebFutureproofReparseMsgsAction").processFutureproof(g),
+        await o("WAWebDBMessageStoreUtils").maybeUpdateMsgAck(E),
         h.length &&
-          o("WAWebReparseRichResponseMsgs").reparseRichResponseMsgs(h),
-        L
+          o("WAWebFutureproofReparseMsgsAction").processFutureproof(h),
+        y.length &&
+          o("WAWebReparseRichResponseMsgs").reparseRichResponseMsgs(y),
+        E
       );
     }
     function c(e) {

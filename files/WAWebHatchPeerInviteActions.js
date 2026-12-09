@@ -51,11 +51,15 @@ __d(
           null
             ? n
             : e,
-        i = o("WAWebHatchVmConnection").getHatchVmAccountGeneration() + ":" + a;
+        i = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
+        l = i + ":" + a;
       return I(e, function (e) {
-        return o(
-          "WAWebHatchConnectionsLogging",
-        ).logHatchConnectionInviteLinkResult(i, e, t);
+        i === o("WAWebHatchVmConnection").getHatchVmAccountGeneration() &&
+          o("WAWebHatchConnectionsLogging").logHatchConnectionInviteLinkResult(
+            l,
+            e,
+            t,
+          );
       });
     }
     async function I(t, n) {
@@ -63,7 +67,7 @@ __d(
           return e.peerInviteOpen(t, n, { timeoutMs: C });
         }),
         a = r.then(o("WAWebHatchPeerInvite").decodeHatchPeerInviteOpenResult);
-      (A(t, a), n(await r));
+      (A(t, a, n), n(await r));
       var i = await a;
       return (
         o("WALogger").LOG(
@@ -278,38 +282,38 @@ __d(
         { detail: t, kind: "Failure" }
       );
     }
-    function A(e, t) {
-      var n = null,
-        a = t.then(
+    function A(e, t, n) {
+      var a = null,
+        i = t.then(
           function (e) {
-            if (((n = e), !F(e)))
+            if (((a = e), !F(e)))
               throw r("err")("hatch-peer-invite: open " + e.outcome);
           },
           function (e) {
             throw (
-              (n = { outcome: "failed", presentedIn: null, reason: null }),
+              (a = { outcome: "failed", presentedIn: null, reason: null }),
               e
             );
           },
         );
-      (a.catch(r("WAWebNoop")),
+      (i.catch(r("WAWebNoop")),
         o("WDSToastImperativeHost").showWDSToast({
           action: function () {
             var t;
-            return ((t = n) == null ? void 0 : t.outcome) === "failed"
+            return ((t = a) == null ? void 0 : t.outcome) === "failed"
               ? {
                   label: s._(/*BTDS*/ ""),
                   onPress: function () {
-                    return void I(e, r("WAWebNoop"));
+                    return void I(e, n);
                   },
                 }
               : null;
           },
           dedupId: L,
           message: function () {
-            return n == null ? s._(/*BTDS*/ "") : O(n);
+            return a == null ? s._(/*BTDS*/ "") : O(a);
           },
-          process: a,
+          process: i,
           type: "loading",
         }));
     }

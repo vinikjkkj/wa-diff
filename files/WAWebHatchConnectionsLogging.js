@@ -1,10 +1,11 @@
 __d(
   "WAWebHatchConnectionsLogging",
   [
-    "WAWebHatchConnectionsAiSession",
+    "WAWebBrokerGlobalAppState",
     "WAWebHatchLogging",
     "WAWebHatchPeerInvite",
     "WAWebUnifiedSession",
+    "WAWebUserPrefsHasLoggedIn",
     "WAWebWamEnumFeatureEntryPoint",
     "WAWebWamEnumHatchActionType",
     "WAWebWamEnumTsSurface",
@@ -138,6 +139,14 @@ __d(
           actionType: e.HATCH_ACTION_TYPE.CONNECTIONS_PAGE_IMPRESSION,
           columns: s,
         },
+        connections_refresh_result: {
+          actionType: e.HATCH_ACTION_TYPE.CONNECTIONS_REFRESH_RESULT,
+          columns: s,
+        },
+        connections_refresh_tap: {
+          actionType: e.HATCH_ACTION_TYPE.CONNECTIONS_REFRESH_TAP,
+          columns: s,
+        },
         connections_search_tap: {
           actionType: e.HATCH_ACTION_TYPE.CONNECTIONS_SEARCH_TAP,
           columns: s,
@@ -150,6 +159,7 @@ __d(
         not_sent: "not_sent_on_muse",
         sent: "sent",
         stale: null,
+        unreadable: "failed",
       },
       _ = {
         already_paired: "already_connected",
@@ -170,44 +180,26 @@ __d(
       },
       g = new Set(),
       h = null,
-      y = new Set();
-    function C(e, t) {
+      y = new Set(),
+      C = new Set();
+    function b(e, t) {
       M(e, t);
     }
-    function b(e) {
-      o("WAWebHatchLogging").logHatchConnectionsJourney(
+    function v(e) {
+      w(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .CONNECTION_INTRO_IMPRESSION,
         babelHelpers.extends({}, m[e], { fields: {} }),
       );
     }
-    function v(e, t, n) {
-      o("WAWebHatchLogging").logHatchConnectionsJourney(
+    function S(e, t, n) {
+      w(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .CONNECTION_ACCEPT_RESULT,
         babelHelpers.extends({}, m[t], {
           aiSessionId: n,
           fields: { accept_status: e },
         }),
-      );
-    }
-    function S(e) {
-      var t = o(
-        "WAWebHatchConnectionsAiSession",
-      ).readHatchConnectionsTapAiSessionId();
-      return (
-        M(
-          e === "confirm"
-            ? { action: "connection_confirm_tap" }
-            : { action: "connection_not_them_tap" },
-          t,
-        ),
-        function (n) {
-          return void M(
-            { action: "connection_confirm_result", confirm_status: T(e, n) },
-            t,
-          );
-        }
       );
     }
     function R(e, t) {
@@ -221,9 +213,12 @@ __d(
         g.add(r);
     }
     function L(e, t, n) {
+      var r = D(t),
+        o = r === "no_answer" ? C : y;
       y.has(e) ||
-        !M({ action: "connection_invite_link_result", open_status: D(t) }, n) ||
-        y.add(e);
+        o.has(e) ||
+        !M({ action: "connection_invite_link_result", open_status: r }, n) ||
+        o.add(e);
     }
     function E(e) {
       return p[e];
@@ -350,12 +345,19 @@ __d(
     }
     function M(e, t) {
       var n = d[e.action];
-      return o("WAWebHatchLogging").logHatchConnectionsJourney(
+      return w(
         n.actionType,
-        babelHelpers.extends({}, n.columns, { aiSessionId: t, fields: w(e) }),
+        babelHelpers.extends({}, n.columns, { aiSessionId: t, fields: A(e) }),
       );
     }
-    function w(e) {
+    function w(e, t) {
+      return (
+        !r("WAWebBrokerGlobalAppState").isLogoutInProgress &&
+        o("WAWebUserPrefsHasLoggedIn").hasLoggedInLightweight() &&
+        o("WAWebHatchLogging").logHatchConnectionsJourney(e, t)
+      );
+    }
+    function A(e) {
       var t = {};
       for (var n of Object.entries(e)) {
         var r = n[0],
@@ -366,10 +368,9 @@ __d(
       }
       return t;
     }
-    ((l.logHatchConnections = C),
-      (l.logHatchConnectionIntro = b),
-      (l.logHatchConnectionAcceptResult = v),
-      (l.logHatchConnectionConfirmTap = S),
+    ((l.logHatchConnections = b),
+      (l.logHatchConnectionIntro = v),
+      (l.logHatchConnectionAcceptResult = S),
       (l.logHatchConnectionCardImpression = R),
       (l.logHatchConnectionInviteLinkResult = L),
       (l.hatchConnectionRequestStatus = E),

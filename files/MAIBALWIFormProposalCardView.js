@@ -97,7 +97,22 @@ __d(
           )
         : null;
     }
-    function p(e, t, n, r) {
+    function p(e) {
+      var t = e == null ? void 0 : e.receipt;
+      return (e == null ? void 0 : e.action) === "apply" &&
+        t != null &&
+        (t.status === "applied" ||
+          t.status === "adjusted" ||
+          t.status === "committed_unsettled") &&
+        (t.field === "audience_age" ||
+          t.field === "audience_gender" ||
+          t.field === "audience_interests" ||
+          t.field === "audience_location") &&
+        t.audienceSwitch != null
+        ? o("MAIBALWIFormProposalResult").describeLWIAudienceSwitch()
+        : null;
+    }
+    function _(e, t, n, r) {
       var o,
         a,
         i,
@@ -129,7 +144,7 @@ __d(
               : n.to;
       return { from: c, titles: u, to: d, willSet: s };
     }
-    function _(e, t, n, r, a, i) {
+    function f(e, t, n, r, a, i) {
       return e
         ? s._(/*BTDS*/ "")
         : t
@@ -140,7 +155,7 @@ __d(
               ? o("MAIBALWIFieldCopy").describeLWIFieldResult(r, a, i)
               : null;
     }
-    function f(e, t, n, r, a, i) {
+    function g(e, t, n, r, a, i) {
       var l;
       return t != null
         ? o("MAIBALWIFieldCopy").describeLWIFieldRefusal(e, t, "preview")
@@ -152,7 +167,7 @@ __d(
               ? l
               : null;
     }
-    function g(e, t, n, o) {
+    function h(e, t, n, o) {
       return u.jsxs(r("GeoFlexbox.react"), {
         direction: "row",
         gap: 8,
@@ -186,115 +201,124 @@ __d(
         ],
       });
     }
-    g.displayName = g.name + " [from " + i.id + "]";
-    function h(e) {
+    h.displayName = h.name + " [from " + i.id + "]";
+    function y(e) {
       var t,
         n,
         a,
         i = e.choices,
         l = i === void 0 ? null : i,
-        h = e.command,
-        y = e.isDismissed,
-        C = e.isDowngraded,
-        b = C === void 0 ? !1 : C,
-        v = e.isHandledEarlier,
-        S = e.isPending,
-        R = S === void 0 ? !1 : S,
-        L = e.isPressed,
-        E = e.isUndoDisabled,
-        k = E === void 0 ? !1 : E,
-        I = e.onApply,
-        T = e.onSeeOtherOptions,
-        D = e.onShow,
-        x = e.onUndo,
-        $ = e.preview,
-        P = e.proposal,
-        N = e.refused,
-        M = e.result,
-        w = e.retry,
-        A = e.row,
-        F = A === void 0 ? null : A,
-        O = e.textRef,
-        B = M == null ? void 0 : M.receipt,
-        W =
-          B != null && B.status !== "refused" && B.field === "goal"
-            ? (t = B.budgetSideEffect) == null
+        y = e.command,
+        C = e.isDismissed,
+        b = e.isDowngraded,
+        v = b === void 0 ? !1 : b,
+        S = e.isHandledEarlier,
+        R = e.isPending,
+        L = R === void 0 ? !1 : R,
+        E = e.isPressed,
+        k = e.isUndoDisabled,
+        I = k === void 0 ? !1 : k,
+        T = e.onApply,
+        D = e.onSeeOtherOptions,
+        x = e.onShow,
+        $ = e.onUndo,
+        P = e.preview,
+        N = e.proposal,
+        M = e.refused,
+        w = e.result,
+        A = e.retry,
+        F = e.row,
+        O = F === void 0 ? null : F,
+        B = e.textRef,
+        W = w == null ? void 0 : w.receipt,
+        q =
+          W != null && W.status !== "refused" && W.field === "goal"
+            ? (t = W.budgetSideEffect) == null
               ? void 0
               : t.currency
             : null,
-        q = function (t) {
+        U = function (t) {
           return o("AdsCurrencyFormatter").formatCurrencyFullFormat(
-            W != null ? W : P.currency,
+            q != null ? q : N.currency,
             t,
             !1,
             !0,
           );
         },
-        U =
-          P.field === "duration_days"
+        V =
+          N.field === "duration_days"
             ? o("MAIBALWIDurationFieldCopy").getLWIDurationCardCopy(
+                N,
                 P,
-                $,
-                L ? null : M,
+                E ? null : w,
               )
-            : P.field === "start_date"
-              ? o("MAIBALWIStartDateFieldCopy").getLWIStartDateCardCopy(P, $)
+            : N.field === "start_date"
+              ? o("MAIBALWIStartDateFieldCopy").getLWIStartDateCardCopy(N, P)
               : null,
-        V = p($, h, P, q),
-        H = V.from,
-        G = V.titles,
-        z = V.to,
-        j = V.willSet,
-        K =
-          B != null &&
-          B.status !== "refused" &&
-          B.field !== "daily_budget" &&
-          B.field !== "duration_days" &&
-          B.field !== "start_date"
-            ? B.display.from
-            : H,
-        Q = d(P.field),
-        X = m($),
-        Y =
-          (x != null || (F == null ? void 0 : F.isUndoOffered) === !0) &&
-          M != null
+        H = _(P, y, N, U),
+        G = H.from,
+        z = H.titles,
+        j = H.to,
+        K = H.willSet,
+        Q =
+          W != null &&
+          W.status !== "refused" &&
+          W.field !== "daily_budget" &&
+          W.field !== "duration_days" &&
+          W.field !== "start_date"
+            ? W.display.from
+            : G,
+        X = d(N.field),
+        Y = m(P),
+        J = O == null ? p(w) : null,
+        Z =
+          ($ != null || (O == null ? void 0 : O.isUndoOffered) === !0) &&
+          w != null
             ? o("MAIBALWIFieldCopy").describeLWIFieldUndoDisclosure(
-                P.field,
-                M.receipt,
+                N.field,
+                w.receipt,
               )
             : null,
-        J = _(y, L, v, P.field, M, q),
-        Z = f(P.field, N, b, j, z, U),
-        ee =
-          (P.field !== "goal" && P.field !== "cta") || N == null || G != null,
-        te = u.jsx(r("GeoButton.react"), {
-          ariaLabel: s._(/*BTDS*/ "", [s._param("field", Q)]),
+        ee = f(C, E, S, N.field, w, U),
+        te = g(N.field, M, v, K, j, V),
+        ne =
+          (N.field !== "goal" && N.field !== "cta") || M == null || z != null,
+        re = u.jsx(r("GeoButton.react"), {
+          ariaLabel: s._(/*BTDS*/ "", [s._param("field", X)]),
           label: s._(/*BTDS*/ ""),
           loggingName: "MAIBALWIFormProposalSeeOtherOptions",
           onClick: function () {
-            return T(
+            return D(
               r("fbs")
-                ._(/*BTDS*/ "", [r("fbs")._param("field", String(Q))])
+                ._(/*BTDS*/ "", [r("fbs")._param("field", String(X))])
                 .toString(),
             );
           },
           variant: "default",
         }),
-        ne =
-          J == null
+        oe =
+          ee == null
             ? null
             : u.jsxs(u.Fragment, {
                 children: [
-                  u.jsx(r("GeoText.react"), { children: J }),
-                  (U == null ? void 0 : U.resultNote) == null
+                  u.jsx(r("GeoText.react"), { children: ee }),
+                  (V == null ? void 0 : V.resultNote) == null
                     ? null
                     : u.jsxs(u.Fragment, {
                         children: [
                           " ",
-                          u.jsx(r("GeoText.react"), { children: U.resultNote }),
+                          u.jsx(r("GeoText.react"), { children: V.resultNote }),
                         ],
                       }),
-                  w == null
+                  J == null
+                    ? null
+                    : u.jsxs(u.Fragment, {
+                        children: [
+                          " ",
+                          u.jsx(r("GeoText.react"), { children: J }),
+                        ],
+                      }),
+                  A == null
                     ? null
                     : u.jsxs(u.Fragment, {
                         children: [
@@ -302,39 +326,44 @@ __d(
                           u.jsx(r("GeoText.react"), {
                             children: o(
                               "MAIBALWIFieldCopy",
-                            ).describeLWIFieldResult(P.field, w, q),
+                            ).describeLWIFieldResult(N.field, A, U),
                           }),
                         ],
                       }),
-                  Y == null
+                  Z == null
                     ? null
                     : u.jsxs(u.Fragment, {
                         children: [
                           " ",
-                          u.jsx(r("GeoText.react"), { children: Y }),
+                          u.jsx(r("GeoText.react"), { children: Z }),
                         ],
                       }),
                 ],
               }),
-        re = u.jsxs(u.Fragment, {
+        ae = u.jsxs(u.Fragment, {
           children: [
-            ee
+            ne
               ? u.jsx(r("GeoText.react"), {
-                  children: o("MAIBALWIFieldCopy").describeLWIFieldProposal(
-                    P.field,
-                    H,
-                    z,
-                  ),
+                  children:
+                    O != null
+                      ? o(
+                          "MAIBALWIFormProposalResult",
+                        ).describeLWIAudienceRowChange(N.field, G, j)
+                      : o("MAIBALWIFieldCopy").describeLWIFieldProposal(
+                          N.field,
+                          G,
+                          j,
+                        ),
                 })
               : null,
-            Z == null
+            te == null
               ? null
               : u.jsxs(u.Fragment, {
-                  children: [" ", u.jsx(r("GeoText.react"), { children: Z })],
+                  children: [" ", u.jsx(r("GeoText.react"), { children: te })],
                 }),
-            U == null
+            V == null
               ? void 0
-              : U.concerns.map(function (e, t) {
+              : V.concerns.map(function (e, t) {
                   return u.jsxs(
                     u.Fragment,
                     {
@@ -346,26 +375,26 @@ __d(
                     t,
                   );
                 }),
-            X == null
+            Y == null
               ? null
               : u.jsxs(u.Fragment, {
-                  children: [" ", u.jsx(r("GeoText.react"), { children: X })],
+                  children: [" ", u.jsx(r("GeoText.react"), { children: Y })],
                 }),
           ],
         }),
-        oe = R
+        ie = L
           ? u.jsx(r("GeoText.react"), { children: c })
-          : J != null
-            ? ne
+          : ee != null
+            ? oe
             : l != null
               ? u.jsxs(u.Fragment, {
                   children: [
                     u.jsx(r("GeoText.react"), {
                       children: o(
                         "MAIBALWIFormProposalResult",
-                      ).describeLWIBudgetChoice(H),
+                      ).describeLWIBudgetChoice(G),
                     }),
-                    N == null
+                    M == null
                       ? null
                       : u.jsxs(u.Fragment, {
                           children: [
@@ -373,55 +402,57 @@ __d(
                             u.jsx(r("GeoText.react"), {
                               children: o(
                                 "MAIBALWIFieldCopy",
-                              ).describeLWIFieldRefusal(P.field, N, "preview"),
+                              ).describeLWIFieldRefusal(N.field, M, "preview"),
                             }),
                           ],
                         }),
                   ],
                 })
-              : re,
-        ae =
-          D != null
+              : ae,
+        le =
+          x != null
             ? u.jsx(r("GeoButton.react"), {
-                ariaLabel: s._(/*BTDS*/ "", [s._param("field", Q)]),
+                ariaLabel: s._(/*BTDS*/ "", [s._param("field", X)]),
                 label: s._(/*BTDS*/ ""),
                 loggingName: "MAIBALWIFormProposalShow",
-                onClick: D,
+                onClick: x,
                 variant: "default",
               })
             : null;
-      if (F != null) {
-        var ie = o("MAIBALWIFormProposalResult").getLWIProposalFieldTitle(
-            P.field,
+      if (O != null) {
+        var se = o("MAIBALWIFormProposalResult").getLWIProposalFieldTitle(
+            N.field,
           ),
-          le =
-            (M == null ? void 0 : M.action) === "apply" &&
-            B != null &&
-            B.status !== "refused" &&
-            B.field !== "daily_budget" &&
-            B.field !== "duration_days" &&
-            B.field !== "start_date"
-              ? B.display
+          ue =
+            (w == null ? void 0 : w.action) === "apply" &&
+            W != null &&
+            W.status !== "refused" &&
+            W.field !== "daily_budget" &&
+            W.field !== "duration_days" &&
+            W.field !== "start_date"
+              ? W.display
               : null,
-          se = R
+          ce = L
             ? u.jsx(r("GeoText.react"), { children: c })
-            : le != null
+            : ue != null
               ? u.jsx(r("GeoText.react"), {
-                  children: o("MAIBALWIFieldCopy").describeLWIFieldProposal(
-                    P.field,
-                    le.from,
-                    le.requested,
+                  children: o(
+                    "MAIBALWIFormProposalResult",
+                  ).describeLWIAudienceRowChange(
+                    N.field,
+                    ue.from,
+                    ue.requested,
                   ),
                 })
-              : J != null && v && M == null && !L && !y
-                ? u.jsx(r("GeoText.react"), { children: J })
-                : re,
-          ue = M != null && !L && !y ? ne : null,
-          ce = F.receiptTarget;
+              : ee != null && S && w == null && !E && !C
+                ? u.jsx(r("GeoText.react"), { children: ee })
+                : ae,
+          de = w != null && !E && !C ? oe : null,
+          me = O.receiptTarget;
         return u.jsxs(
           o("MAIBASelectableCardsLayout.react").MAIBASelectableCardsRow,
           {
-            isLast: F.isLast,
+            isLast: O.isLast,
             children: [
               u.jsxs(
                 o("MAIBASelectableCardsLayout.react")
@@ -432,25 +463,25 @@ __d(
                       color: "heading",
                       size: "value",
                       weight: "bold",
-                      children: ie,
-                    }),
-                    u.jsx("div", {
-                      ref: O,
-                      role: "status",
-                      tabIndex: -1,
                       children: se,
                     }),
-                    ae == null
+                    u.jsx("div", {
+                      ref: B,
+                      role: "status",
+                      tabIndex: -1,
+                      children: ce,
+                    }),
+                    le == null
                       ? null
                       : u.jsx(r("GeoHStack.react"), {
                           context: "container",
                           relation: "related",
-                          children: ae,
+                          children: le,
                         }),
                   ],
                 },
               ),
-              ce == null
+              me == null
                 ? null
                 : o("ReactDOM").createPortal(
                     u.jsx(
@@ -458,22 +489,22 @@ __d(
                       babelHelpers.extends(
                         {},
                         { 0: {}, 1: { className: "x1xmf6yo" } }[
-                          (ue != null) << 0
+                          (de != null) << 0
                         ],
-                        { children: ue },
+                        { children: de },
                       ),
                     ),
-                    ce,
+                    me,
                   ),
-              F.isCheckable
+              O.isCheckable
                 ? u.jsx(
                     o("MAIBASelectableCardsLayout.react")
                       .MAIBASelectableCardsCheckbox,
                     {
-                      isChecked: F.isChecked,
-                      isDisabled: F.isDisabled,
-                      label: s._(/*BTDS*/ "", [s._param("change", ie)]),
-                      onChange: F.onToggle,
+                      isChecked: O.isChecked,
+                      isDisabled: O.isDisabled,
+                      label: s._(/*BTDS*/ "", [s._param("change", se)]),
+                      onChange: O.onToggle,
                     },
                   )
                 : null,
@@ -485,70 +516,70 @@ __d(
         context: "component",
         relation: "unrelated",
         children: [
-          u.jsx("div", { ref: O, role: "status", tabIndex: -1, children: oe }),
-          !R && l != null && J == null
-            ? g(l, Q, q, te)
-            : !R && (I != null || x != null || D != null)
+          u.jsx("div", { ref: B, role: "status", tabIndex: -1, children: ie }),
+          !L && l != null && ee == null
+            ? h(l, X, U, re)
+            : !L && (T != null || $ != null || x != null)
               ? u.jsxs(r("GeoHStack.react"), {
                   context: "container",
                   relation: "related",
                   children: [
-                    I != null
+                    T != null
                       ? u.jsxs(u.Fragment, {
                           children: [
                             u.jsx(r("GeoButton.react"), {
                               ariaLabel:
-                                (n = U == null ? void 0 : U.apply) != null
+                                (n = V == null ? void 0 : V.apply) != null
                                   ? n
                                   : s._(/*BTDS*/ "", [
-                                      s._param("field", Q),
+                                      s._param("field", X),
                                       s._param(
                                         "amount",
-                                        j != null
-                                          ? j
+                                        K != null
+                                          ? K
                                           : o(
                                               "MAIBALWIFieldCopy",
-                                            ).describeLWIFieldValue(P.field, z),
+                                            ).describeLWIFieldValue(N.field, j),
                                       ),
                                     ]),
                               label: s._(/*BTDS*/ ""),
                               loggingName: "MAIBALWIFormProposalApply",
-                              onClick: I,
+                              onClick: T,
                               variant: "primary",
                             }),
-                            te,
+                            re,
                           ],
                         })
                       : null,
-                    x != null
+                    $ != null
                       ? u.jsx(r("GeoButton.react"), {
                           ariaLabel:
-                            (a = U == null ? void 0 : U.undo) != null
+                            (a = V == null ? void 0 : V.undo) != null
                               ? a
                               : s._(/*BTDS*/ "", [
-                                  s._param("field", Q),
+                                  s._param("field", X),
                                   s._param(
                                     "amount",
                                     o(
                                       "MAIBALWIFieldCopy",
-                                    ).describeLWIFieldValue(P.field, K),
+                                    ).describeLWIFieldValue(N.field, Q),
                                   ),
                                 ]),
-                          isDisabled: k,
+                          isDisabled: I,
                           label: s._(/*BTDS*/ ""),
                           loggingName: "MAIBALWIFormProposalUndo",
-                          onClick: x,
+                          onClick: $,
                           variant: "default",
                         })
                       : null,
-                    ae,
+                    le,
                   ],
                 })
               : null,
         ],
       });
     }
-    ((h.displayName = h.name + " [from " + i.id + "]"), (l.default = h));
+    ((y.displayName = y.name + " [from " + i.id + "]"), (l.default = y));
   },
   226,
 );

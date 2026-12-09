@@ -96,7 +96,11 @@ __d(
             var e =
               t === "native operation"
                 ? o("LSProtectedCallables").isProtectedNativeOperation(n)
-                : o("LSProtectedCallables").isProtectedStoredProcedure(n);
+                : o("LSProtectedCallables").isProtectedStoredProcedure(n) ||
+                  (t === "native type operation" &&
+                    o("LSProtectedCallables").isProtectedNativeTypeOperation(
+                      n,
+                    ));
             if (e)
               throw r("FBLogger")(
                 "wmi",

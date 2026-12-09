@@ -7,6 +7,7 @@ __d(
     "LoadObject",
     "PhoneNumber",
     "PhoneNumberView",
+    "err",
     "getByPath",
     "promiseDone",
   ],
@@ -35,13 +36,13 @@ __d(
               ) {
                 var c = l;
                 if (!s) {
-                  var d = new Error(String(e.xuiError));
+                  var d = r("err")(String(e.xuiError));
                   ((d.name = "PhoneNumberError"), (c = l.setError(d)));
                 }
                 r("AdsMessengerPhoneNumberUpdateAction").dispatch(
                   { rawPhoneNumber: t, phoneNumberView: c },
                   {
-                    line: "56",
+                    line: "57",
                     module: "AdsMessengerPhoneNumberDataManager.js",
                     moduleID: i.id,
                   },
@@ -64,7 +65,7 @@ __d(
                   r("AdsMessengerPhoneNumberSwitchToggleAction").dispatch(
                     { isPhoneNumberEnabled: t != null },
                     {
-                      line: "79",
+                      line: "80",
                       module: "AdsMessengerPhoneNumberDataManager.js",
                       moduleID: i.id,
                     },
@@ -86,7 +87,7 @@ __d(
                 isPhoneNumberEnabled: !1,
               },
               {
-                line: "96",
+                line: "97",
                 module: "AdsMessengerPhoneNumberDataManager.js",
                 moduleID: i.id,
               },

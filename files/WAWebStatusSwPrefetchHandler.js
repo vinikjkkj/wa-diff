@@ -3,25 +3,32 @@ __d(
   [
     "WATimeUtils",
     "WAWebSWBusActions",
+    "WAWebStatusSwReadDotPrefetchFlag",
     "WAWebSwFeature",
+    "WAWebSwObjectStores",
     "WAWebSwVideoStreamer",
     "err",
   ],
   function (t, n, r, o, a, i, l) {
     var e = (function (e) {
       function t() {
-        for (var t, n = arguments.length, a = new Array(n), i = 0; i < n; i++)
-          a[i] = arguments[i];
+        var t;
         return (
-          (t = e.call.apply(e, [this].concat(a)) || this),
+          (t = e.call(this) || this),
           (t.$StatusSwPrefetchHandler$p_1 = new Map()),
           (t.matchAction = function (e) {
             return (
               e === r("WAWebSWBusActions").STATUS_VIDEO_PREFETCH ||
-              e === r("WAWebSWBusActions").STATUS_VIDEO_PREFETCH_CANCEL
+              e === r("WAWebSWBusActions").STATUS_VIDEO_PREFETCH_CANCEL ||
+              e === r("WAWebSWBusActions").STATUS_DOT_PREFETCH_FLAG
             );
           }),
           (t.onAction = async function (e, n) {
+            if (e === r("WAWebSWBusActions").STATUS_DOT_PREFETCH_FLAG)
+              return r("WAWebSwObjectStores").prefs.put(
+                o("WAWebStatusSwReadDotPrefetchFlag").DOT_PREFETCH_FLAG_KEY,
+                n === !0,
+              );
             var a = s(n);
             if (a == null)
               return Promise.reject(
@@ -34,6 +41,14 @@ __d(
               });
               return;
             }
+            if (
+              (self.registration.installing != null ||
+                self.registration.waiting != null) &&
+              (await o(
+                "WAWebStatusSwReadDotPrefetchFlag",
+              ).readDotPrefetchFlag())
+            )
+              return !1;
             var l = o("WAWebSwVideoStreamer").computeServerRange(0, null),
               u = l.serverRangeEnd,
               c = l.serverRangeStart,
@@ -59,8 +74,15 @@ __d(
               (self.clearTimeout(a), t.$StatusSwPrefetchHandler$p_1.delete(r));
             }
           }),
-          babelHelpers.assertThisInitialized(t) ||
-            babelHelpers.assertThisInitialized(t)
+          self.registration.addEventListener("updatefound", async function () {
+            (await o(
+              "WAWebStatusSwReadDotPrefetchFlag",
+            ).readDotPrefetchFlag()) &&
+              t.$StatusSwPrefetchHandler$p_1.forEach(function (e, t) {
+                t.abort();
+              });
+          }),
+          t
         );
       }
       return (babelHelpers.inheritsLoose(t, e), t);

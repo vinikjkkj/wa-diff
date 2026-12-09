@@ -126,14 +126,7 @@ __d(
                 );
               });
             (o("WAWebPostE2eMessageRecvMetric").postSuccessE2eMessageRecvMetric(
-              {
-                enc: l,
-                from: L,
-                msgMeta: b,
-                msgInfo: C,
-                msgBotInfo: y,
-                error: null,
-              },
+              { enc: l, from: L, msgMeta: b, msgInfo: C, msgBotInfo: y },
             ),
               h.hasInactiveMsg && (k = !0),
               h.isOrphanAddon === !0 && (I = !0),

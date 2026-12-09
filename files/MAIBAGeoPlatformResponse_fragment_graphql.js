@@ -11,31 +11,19 @@ __d(
           name: "id",
           storageKey: null,
         },
-        t = [
-          {
-            alias: null,
-            args: null,
-            kind: "ScalarField",
-            name: "__typename",
-            storageKey: null,
-          },
-        ],
-        n = {
+        t = {
           alias: null,
           args: null,
-          concreteType: "MAIBATextWithEntities",
-          kind: "LinkedField",
-          name: "texts_with_entities",
-          plural: !0,
-          selections: [
-            {
-              alias: null,
-              args: null,
-              kind: "ScalarField",
-              name: "text",
-              storageKey: null,
-            },
-          ],
+          kind: "ScalarField",
+          name: "__typename",
+          storageKey: null,
+        },
+        n = [t],
+        r = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "text",
           storageKey: null,
         };
       return {
@@ -252,7 +240,7 @@ __d(
             kind: "LinkedField",
             name: "user_media_attachments",
             plural: !0,
-            selections: t,
+            selections: n,
             storageKey: null,
           },
           {
@@ -267,7 +255,7 @@ __d(
             kind: "LinkedField",
             name: "selected_assets",
             plural: !0,
-            selections: t,
+            selections: n,
             storageKey: null,
           },
           {
@@ -284,7 +272,16 @@ __d(
             plural: !0,
             selections: [
               e,
-              n,
+              {
+                alias: null,
+                args: null,
+                concreteType: "MAIBATextWithEntities",
+                kind: "LinkedField",
+                name: "texts_with_entities",
+                plural: !0,
+                selections: [r],
+                storageKey: null,
+              },
               {
                 kind: "InlineDataFragmentSpread",
                 name: "hasMAIBAPlatformResponseText_response",
@@ -296,7 +293,69 @@ __d(
                     name: "response_json",
                     storageKey: null,
                   },
-                  n,
+                  {
+                    alias: null,
+                    args: null,
+                    concreteType: "MAIBATextWithEntities",
+                    kind: "LinkedField",
+                    name: "texts_with_entities",
+                    plural: !0,
+                    selections: [
+                      r,
+                      {
+                        alias: null,
+                        args: null,
+                        concreteType: "MAIBATextEntity",
+                        kind: "LinkedField",
+                        name: "entities",
+                        plural: !0,
+                        selections: [
+                          {
+                            alias: null,
+                            args: null,
+                            kind: "ScalarField",
+                            name: "offset",
+                            storageKey: null,
+                          },
+                          {
+                            alias: null,
+                            args: null,
+                            kind: "ScalarField",
+                            name: "length",
+                            storageKey: null,
+                          },
+                          {
+                            alias: "inline_block",
+                            args: null,
+                            concreteType: null,
+                            kind: "LinkedField",
+                            name: "data",
+                            plural: !1,
+                            selections: [
+                              t,
+                              {
+                                kind: "InlineFragment",
+                                selections: [
+                                  {
+                                    alias: null,
+                                    args: null,
+                                    kind: "ScalarField",
+                                    name: "block_type",
+                                    storageKey: null,
+                                  },
+                                ],
+                                type: "MAIBATextEntityDataInlineBlock",
+                                abstractKey: null,
+                              },
+                            ],
+                            storageKey: null,
+                          },
+                        ],
+                        storageKey: null,
+                      },
+                    ],
+                    storageKey: null,
+                  },
                 ],
                 args: null,
                 argumentDefinitions: [],
@@ -308,7 +367,7 @@ __d(
                 kind: "LinkedField",
                 name: "content_components",
                 plural: !0,
-                selections: t,
+                selections: n,
                 storageKey: 'content_components(supported:"1rXldG")',
               },
               {

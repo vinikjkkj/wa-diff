@@ -12,6 +12,7 @@ __d(
             l = e.letter;
           (l != null
             ? a.push({
+                firstRowNumber: i,
                 isFirst: a.length === 0,
                 itemKey: "letter-" + n[0].itemKey,
                 kind: "letter",

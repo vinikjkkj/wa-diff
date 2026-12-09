@@ -132,14 +132,16 @@ __d(
             { kind: "failed" }
           );
         });
-      return t !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration() ||
+      if (
+        t !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration() ||
         !o("WAWebHatchFrontendGating").isHatchPeerConnectionsSendEnabled()
-        ? "stale"
-        : a.kind !== "ok"
-          ? a.kind === "gone"
-            ? "expired"
-            : "failed"
-          : ((m += 1), u.set(n, { at: m, request: a.value }), S(a.value));
+      )
+        return "stale";
+      if (a.kind !== "ok") return a.kind === "gone" ? "expired" : "failed";
+      var i = a.value;
+      return i == null
+        ? "unreadable"
+        : ((m += 1), u.set(n, { at: m, request: i }), S(i));
     }
     ((l.connectHatchPeerMuse = _),
       (l.cancelHatchPeerMuseRequest = f),

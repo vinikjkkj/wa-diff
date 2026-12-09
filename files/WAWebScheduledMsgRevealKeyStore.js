@@ -3,6 +3,7 @@ __d(
   [
     "WATimeUtils",
     "WAWebBackendApi",
+    "WAWebModelStorageUtils",
     "WAWebScheduledMsgConstants",
     "WAWebSchemaScheduledMsgRevealKey",
   ],
@@ -58,14 +59,24 @@ __d(
         );
     }
     async function m(e) {
-      var t = o(
-        "WAWebSchemaScheduledMsgRevealKey",
-      ).getScheduledMsgRevealKeyTable();
-      (await t.remove(e),
+      var t = await o("WAWebModelStorageUtils")
+        .getStorage()
+        .lock(
+          ["scheduled-msg-reveal-key"],
+          async function (t) {
+            var n = t[0],
+              r = await n.get(e);
+            return (r != null && (await n.remove(e)), r != null ? r : null);
+          },
+          "deleteRevealKey",
+        );
+      return (
         o("WAWebBackendApi").frontendFireAndForget(
           "triggerScheduledMsgRevealedFromBridge",
           { msgId: e },
-        ));
+        ),
+        t
+      );
     }
     async function p(e) {
       var t = o(

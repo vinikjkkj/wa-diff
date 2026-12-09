@@ -57,6 +57,23 @@ __d(
     function c(t, n) {
       return s(t, n)
         ? e(
+            String(
+              r("getBizWebCometURI")({
+                assetID: t.pageID,
+                entrypoint: "bizweb_ad_center_overview",
+                legacyAccountID: t.legacyAccountID,
+                product: "BOOSTED_CONSOLIDATED_PRODUCT",
+                redirectURI: null,
+                shouldLogEnterMBSAdsFlow: !1,
+                targetID: null,
+              }),
+            ),
+          )
+        : null;
+    }
+    function d(t, n) {
+      return s(t, n)
+        ? e(
             o(
               "openLWIBizWebBoostedItemPicker",
             ).buildLWIBizWebBoostedItemPickerURI(
@@ -67,7 +84,7 @@ __d(
           )
         : null;
     }
-    function d(t, n, a, i) {
+    function m(t, n, a, i) {
       return !s(t, n) ||
         !o(
           "BusinessCometAdCenterNativeEditRequest.entrypointutils",
@@ -92,13 +109,13 @@ __d(
             ),
           );
     }
-    function m(e, t, n, r) {
-      return r === "BOOSTED_POST" ? d(e, t, n, null) : null;
-    }
     function p(e, t, n, r) {
-      return d(e, t, n, r);
+      return r === "BOOSTED_POST" ? m(e, t, n, null) : null;
     }
-    function _(t, n, a, i) {
+    function _(e, t, n, r) {
+      return m(e, t, n, r);
+    }
+    function f(t, n, a, i) {
       var l =
         a === "BOOSTED_CONSOLIDATED_PRODUCT" ||
         a === "BOOSTED_WEBSITE" ||
@@ -129,10 +146,11 @@ __d(
           );
     }
     ((l.getNativeNewBoostPostHref = u),
-      (l.getNativeBoostPostPickerHref = c),
-      (l.getNativeBoostPostHref = m),
-      (l.getNativeBoostPostWithSettingsHref = p),
-      (l.getNativeBoostAgainHref = _));
+      (l.getNativeNewAdHref = c),
+      (l.getNativeBoostPostPickerHref = d),
+      (l.getNativeBoostPostHref = p),
+      (l.getNativeBoostPostWithSettingsHref = _),
+      (l.getNativeBoostAgainHref = f));
   },
   98,
 );

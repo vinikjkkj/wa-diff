@@ -8,6 +8,7 @@ __d(
     "AdsObjectTypes",
     "AdsPECampaignPlacementStore",
     "AdsPECampaignRawCombinedTableStore",
+    "AdsStrongIDRejectionLogger",
     "FBLogger",
     "FluxDerivedStore",
     "LoadObject",
@@ -24,14 +25,19 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e;
-    function s(e) {
-      var t = e.fbid,
-        n = e.type;
-      return typeof t == "string" &&
-        t !== "" &&
-        n === r("AdsObjectTypes").CAMPAIGN
-        ? t
-        : null;
+    function s(e, t) {
+      var n = e.fbid,
+        a = e.type,
+        i;
+      if (typeof n != "string")
+        i = o("AdsStrongIDRejectionLogger").StrongIDRejectionReason
+          .InvalidFBIDType;
+      else if (n === "")
+        i = o("AdsStrongIDRejectionLogger").StrongIDRejectionReason.EmptyFBID;
+      else if (a !== r("AdsObjectTypes").CAMPAIGN)
+        i = o("AdsStrongIDRejectionLogger").StrongIDRejectionReason.WrongLevel;
+      else return n;
+      return (o("AdsStrongIDRejectionLogger").logStrongIDRejection(t, i), null);
     }
     var u = (function (e) {
       function t() {
@@ -157,7 +163,10 @@ __d(
           );
         }),
         (n.getCachedByFieldsWithStrongID = function (t, n) {
-          var e = s(t);
+          var e = s(
+            t,
+            o("AdsStrongIDRejectionLogger").StrongIDReadAPI.AdSetCachedFields,
+          );
           return e == null
             ? r("LoadObject").empty({ creatorModuleID: i.id })
             : this.getCachedByFields(e, n);
@@ -223,7 +232,10 @@ __d(
           );
         }),
         (n.getCachedObjectWithStrongID = function (t) {
-          var e = s(t);
+          var e = s(
+            t,
+            o("AdsStrongIDRejectionLogger").StrongIDReadAPI.AdSetCachedObject,
+          );
           return e == null
             ? r("LoadObject").empty({ creatorModuleID: i.id })
             : this.getCachedObject(e);

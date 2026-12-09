@@ -1,14 +1,15 @@
 __d(
   "WAWebVoipWebCodecsEncoderState",
-  ["WALogger", "WAWebVoipVideoFrameCtor"],
+  ["WALogger", "WAWebVoipMediaEnums", "WAWebVoipVideoFrameCtor"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
       s,
       u,
       c,
-      d = "avc1.42001f",
-      m = [
+      d,
+      m = "avc1.42001f",
+      p = [
         { code: 31, maxFs: 3600, maxMbps: 108e3 },
         { code: 32, maxFs: 5120, maxMbps: 216e3 },
         { code: 40, maxFs: 8192, maxMbps: 245760 },
@@ -17,36 +18,65 @@ __d(
         { code: 51, maxFs: 36864, maxMbps: 983040 },
         { code: 52, maxFs: 36864, maxMbps: 2073600 },
       ];
-    function p(e, t) {
+    function _(e, t) {
       return Math.ceil(e / 16) * Math.ceil(t / 16);
     }
-    function _(e) {
+    function f(e) {
       return "avc1.4200" + e.toString(16).padStart(2, "0");
     }
-    function f(e, t, n) {
-      var r = p(e, t),
+    function g(e, t, n) {
+      var r = _(e, t),
         o = r * Math.max(n, 1);
-      for (var a of m) if (r <= a.maxFs && o <= a.maxMbps) return _(a.code);
-      return _(m[m.length - 1].code);
+      for (var a of p) if (r <= a.maxFs && o <= a.maxMbps) return f(a.code);
+      return f(p[p.length - 1].code);
     }
-    var g = new Map(),
-      h = !1,
-      y = new Set();
-    function C(e) {
+    var h = [
+      { seqLevelIdx: 0, maxPicSize: 147456, maxDisplayRate: 4423680 },
+      { seqLevelIdx: 1, maxPicSize: 278784, maxDisplayRate: 8363520 },
+      { seqLevelIdx: 4, maxPicSize: 665856, maxDisplayRate: 19975680 },
+      { seqLevelIdx: 5, maxPicSize: 1065024, maxDisplayRate: 31950720 },
+      { seqLevelIdx: 8, maxPicSize: 2359296, maxDisplayRate: 70778880 },
+      { seqLevelIdx: 9, maxPicSize: 2359296, maxDisplayRate: 141557760 },
+      { seqLevelIdx: 12, maxPicSize: 8912896, maxDisplayRate: 267386880 },
+      { seqLevelIdx: 13, maxPicSize: 8912896, maxDisplayRate: 534773760 },
+      { seqLevelIdx: 14, maxPicSize: 8912896, maxDisplayRate: 1069547520 },
+    ];
+    function y(e, t, n) {
+      var r,
+        o = e * t,
+        a = o * Math.max(n, 1),
+        i =
+          (r = h.find(function (e) {
+            var t = e.maxDisplayRate,
+              n = e.maxPicSize;
+            return o <= n && a <= t;
+          })) != null
+            ? r
+            : h[h.length - 1];
+      return "av01.0." + String(i.seqLevelIdx).padStart(2, "0") + "M.08";
+    }
+    var C = new Map(),
+      b = new Set(),
+      v = !1,
+      S = new Set();
+    function R(e) {
       var t = e.streamId;
-      g.set(t, e);
-      for (var n of y)
+      (C.set(t, e), b.add(e.codecFormat));
+      for (var n of S)
         try {
           n(e);
         } catch (e) {}
     }
-    function b() {
-      return new Map(g);
+    function L() {
+      return new Map(C);
     }
-    function v() {
-      return h;
+    function E() {
+      return b.has(o("WAWebVoipMediaEnums").WAWebVoipVideoFormat.AV1);
     }
-    function S(e) {
+    function k() {
+      return v;
+    }
+    function I(e) {
       (o("WALogger").LOG(
         s ||
           (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -55,23 +85,23 @@ __d(
           ])),
         e,
       ),
-        (h = e));
+        (v = e));
     }
-    function R(e) {
+    function T(e) {
       return (
-        y.add(e),
+        S.add(e),
         function () {
-          y.delete(e);
+          S.delete(e);
         }
       );
     }
-    async function L(e, t) {
+    async function D(e, t) {
       if ((t === void 0 && (t = !1), typeof window.VideoEncoder != "function"))
         return "unsupported";
-      if (I()) return P(window.VideoEncoder, e);
+      if (P()) return F(window.VideoEncoder, e);
       try {
         var n = await window.VideoEncoder.isConfigSupported(
-            babelHelpers.extends({ codec: d }, t ? k : E, {
+            babelHelpers.extends({ codec: m }, t ? $ : x, {
               hardwareAcceleration: "prefer-hardware",
               latencyMode: "realtime",
               bitrateMode: "variable",
@@ -94,18 +124,18 @@ __d(
         );
       }
     }
-    var E = { width: 320, height: 240 },
-      k = { width: 640, height: 480 };
-    function I() {
+    var x = { width: 320, height: 240 },
+      $ = { width: 640, height: 480 };
+    function P() {
       return /Firefox\//.test(navigator.userAgent);
     }
-    function T() {
-      return I() ? "no-preference" : "prefer-hardware";
+    function N() {
+      return P() ? "no-preference" : "prefer-hardware";
     }
-    var D = 1e3,
-      x = 320,
-      $ = 240;
-    function P(e, t) {
+    var M = 1e3,
+      w = 320,
+      A = 240;
+    function F(e, t) {
       return new Promise(function (n) {
         var r = 0,
           a = !1,
@@ -113,7 +143,7 @@ __d(
           l = Date.now(),
           s = globalThis.setTimeout(function () {
             return u("timeout", "timed out");
-          }, D);
+          }, M);
         function u(e, r, u) {
           if (!a) {
             ((a = !0),
@@ -141,20 +171,20 @@ __d(
                 r++;
               },
               error: function (t) {
-                return u("unsupported", t.name, N(t));
+                return u("unsupported", t.name, O(t));
               },
             })),
             i.configure({
-              codec: d,
-              width: x,
-              height: $,
+              codec: m,
+              width: w,
+              height: A,
               bitrate: 3e5,
               framerate: 15,
-              hardwareAcceleration: T(),
+              hardwareAcceleration: N(),
               bitrateMode: "variable",
               avc: { format: "annexb" },
             }),
-            !M(i))
+            !B(i))
           ) {
             u("unsupported", "VideoFrame unavailable", "other");
             return;
@@ -166,15 +196,15 @@ __d(
                 : u("unsupported", "no output", "no_output");
             },
             function (e) {
-              return u("unsupported", String(e), N(e));
+              return u("unsupported", String(e), O(e));
             },
           );
         } catch (e) {
-          u("unsupported", String(e), N(e));
+          u("unsupported", String(e), O(e));
         }
       });
     }
-    function N(e) {
+    function O(e) {
       var t = e instanceof Error ? e.name : null;
       return t === "EncodingError"
         ? "encoding_error"
@@ -182,13 +212,13 @@ __d(
           ? "not_supported_error"
           : "other";
     }
-    function M(e) {
+    function B(e) {
       var t = r("WAWebVoipVideoFrameCtor")();
       if (t == null) return !1;
-      var n = new t(new Uint8Array((x * $ * 3) / 2), {
+      var n = new t(new Uint8Array((w * A * 3) / 2), {
         format: "I420",
-        codedWidth: x,
-        codedHeight: $,
+        codedWidth: w,
+        codedHeight: A,
         timestamp: 0,
       });
       try {
@@ -198,20 +228,44 @@ __d(
       }
       return !0;
     }
-    function w() {
-      (g.clear(), y.clear());
+    function W(e, t) {
+      if (e.isEncodedVideoFormatSupported == null)
+        return t === o("WAWebVoipMediaEnums").WAWebVoipVideoFormat.H264;
+      try {
+        return e.isEncodedVideoFormatSupported(t) === !0;
+      } catch (e) {
+        return (
+          o("WALogger").WARN(
+            d ||
+              (d = babelHelpers.taggedTemplateLiteralLoose([
+                "voip: [webcodec-encode] isEncodedVideoFormatSupported(",
+                ") failed: ",
+                "",
+              ])),
+            t,
+            e,
+          ),
+          !1
+        );
+      }
     }
-    ((l.WEBCODECS_H264_CODEC = d),
-      (l.getH264CodecString = f),
-      (l.updateWebCodecsEncodeParams = C),
-      (l.getAllWebCodecsEncodeParams = b),
-      (l.isWebCodecsEncoderEnabled = v),
-      (l.setWebCodecsEncoderEnabled = S),
-      (l.subscribeToEncodeParamsChanges = R),
-      (l.checkEncoderSupport = L),
-      (l.isFirefoxUserAgent = I),
-      (l.getInitialHardwareAcceleration = T),
-      (l.resetWebCodecsEncoderState = w));
+    function q() {
+      (C.clear(), b.clear(), S.clear());
+    }
+    ((l.WEBCODECS_H264_CODEC = m),
+      (l.getH264CodecString = g),
+      (l.getAv1CodecString = y),
+      (l.updateWebCodecsEncodeParams = R),
+      (l.getAllWebCodecsEncodeParams = L),
+      (l.didWebCodecsAv1RunThisCall = E),
+      (l.isWebCodecsEncoderEnabled = k),
+      (l.setWebCodecsEncoderEnabled = I),
+      (l.subscribeToEncodeParamsChanges = T),
+      (l.checkEncoderSupport = D),
+      (l.isFirefoxUserAgent = P),
+      (l.getInitialHardwareAcceleration = N),
+      (l.isWasmEncodedVideoFormatSupported = W),
+      (l.resetWebCodecsEncoderState = q));
   },
   98,
 );

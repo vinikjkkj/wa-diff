@@ -73,6 +73,8 @@ __d(
             (a.e2eFailureReason = n),
             (a.sendLogs =
               (o = r == null ? void 0 : r.sendLogs) != null ? o : !0),
+            (a.skipFBLoggerReporting =
+              (r == null ? void 0 : r.skipFBLoggerReporting) === !0),
             a
           );
         }

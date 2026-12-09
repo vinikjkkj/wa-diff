@@ -2,32 +2,31 @@ __d(
   "WAWebLinkActionLoader",
   [
     "JSResourceForInteraction",
+    "Promise",
     "WALogger",
-    "WAWebABProps",
-    "WAWebABPropsCache",
     "WAWebEnvironment",
     "WAWebNoop",
     "getErrorSafe",
-    "gkx",
   ],
   function (t, n, r, o, a, i, l) {
-    var e;
-    function s() {
+    var e, s;
+    function u() {
       if (r("WAWebEnvironment").isWindows) return r("WAWebNoop");
       var t = null,
-        n = !1;
+        a = !1;
       return (
-        u()
-          .then(function (e) {
-            return e && !n
-              ? r("JSResourceForInteraction")("WAWebEmployeePendingActions")
+        (s || (s = n("Promise")))
+          .resolve()
+          .then(function () {
+            return a
+              ? null
+              : r("JSResourceForInteraction")("WAWebEmployeePendingActions")
                   .__setRef("WAWebLinkActionLoader")
-                  .load()
-              : null;
+                  .load();
           })
           .then(function (e) {
             e != null &&
-              !n &&
+              !a &&
               (e.startEmployeePendingActions(),
               (t = e.stopEmployeePendingActions));
           })
@@ -43,20 +42,11 @@ __d(
               .sendLogs("link-action-load-failed");
           }),
         function () {
-          ((n = !0), t == null || t());
+          ((a = !0), t == null || t());
         }
       );
     }
-    async function u() {
-      return r("WAWebEnvironment").getEnvironment() !== "prod" ||
-        r("gkx")("21881")
-        ? !0
-        : (await o("WAWebABPropsCache").waitForABPropConfigsReady(),
-          o("WAWebABProps").getABPropConfigValue(
-            "web_employee_pending_actions_prod_enabled",
-          ) === !0);
-    }
-    l.loadLinkActions = s;
+    l.loadLinkActions = u;
   },
   98,
 );

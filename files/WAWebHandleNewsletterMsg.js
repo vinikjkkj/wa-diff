@@ -97,6 +97,7 @@ __d(
                         o("WAWebLogReceivedMessages").logReceivedMessagesInWAM({
                           msgs: [s],
                           offline: i.offline,
+                          arrivedOffline: i.offline != null,
                           tsMillis: i.t * 1e3,
                           clientReceivedTsMillis: l,
                           msgProcessStartTsMillis: t,

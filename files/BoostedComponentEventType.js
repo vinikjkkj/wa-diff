@@ -222,6 +222,7 @@ __d(
       SPECIAL_AD_CATEGORY_HELP_ICON_CLICK:
         "special_ad_category_help_icon_click",
       BUDGET_TOOLTIP_CLICK: "budget_tooltip_click",
+      BUDGET_SHARING_TOOLTIP_CLICK: "budget_sharing_tooltip_click",
       AUDIENCE_TOOLTIP_CLICK: "audience_tooltip_click",
       DURATION_TOOLTIP_CLICK: "duration_tooltip_click",
       GOAL_TOOLTIP_CLICK: "goal_tooltip_click",

@@ -2,12 +2,15 @@ __d(
   "WAWebVoipCallsTabClearCallLogAction",
   [
     "WALogger",
+    "WAWebCallLogMsgData.flow",
+    "WAWebCallLogUtils",
     "WAWebChatSendMessages",
     "WAWebFrontendMsgGetters",
     "WAWebMsgQueryUtils",
     "WAWebPreCallUserJourneyLogger",
     "WAWebVoipCallsTabCallInfoUtils",
     "WAWebVoipCallsTabPanelManager",
+    "WAWebVoipOngoingCallCollection",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
@@ -36,7 +39,11 @@ __d(
       }
       (new (o(
         "WAWebPreCallUserJourneyLogger",
-      ).PreCallUserJourneyLogger)().clearCallLog(t.length),
+      ).PreCallUserJourneyLogger)().clearCallLog(
+        o("WAWebCallLogUtils").mergeCallRecords(
+          o("WAWebVoipOngoingCallCollection").getOneCallLogPerCall(t),
+        ).length,
+      ),
         await _(t));
     }
     async function _(e) {
@@ -114,7 +121,10 @@ __d(
       );
     }
     function h(e) {
+      var t = o("WAWebFrontendMsgGetters").getAsCallLog(e);
       return (
+        t != null &&
+        t.callOutcome !== o("WAWebCallLogMsgData.flow").CallOutcome.Ongoing &&
         o("WAWebFrontendMsgGetters").getMaybeChat(e) != null &&
         o("WAWebVoipCallsTabCallInfoUtils").getShouldShowInCallsTabCallLog(e)
       );

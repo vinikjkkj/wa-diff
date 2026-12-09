@@ -1,6 +1,6 @@
 __d(
   "AdsCTVUtils",
-  ["AdsAPIDevicePlatform", "AdsCampaignRecordAccessors", "filterNulls", "gkx"],
+  ["AdsAPIDevicePlatform", "filterNulls", "gkx"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
@@ -28,20 +28,6 @@ __d(
       );
     }
     function c(e) {
-      return e == null || e.length === 0
-        ? !1
-        : e.every(function (e) {
-            var t;
-            return u(
-              (t = r(
-                "AdsCampaignRecordAccessors",
-              ).targeting.device_platforms.get(e)) == null
-                ? void 0
-                : t.toArray(),
-            );
-          });
-    }
-    function d(e) {
       return (
         e.length > 0 &&
         e.every(function (e) {
@@ -49,12 +35,12 @@ __d(
         })
       );
     }
-    function m(e) {
+    function d(e) {
       return e.some(function (e) {
         return u(r("filterNulls")(e != null ? e : []));
       });
     }
-    function p(e) {
+    function m(e) {
       switch (e) {
         case "OUTCOME_SALES":
           return "OUTCOME_SALES";
@@ -64,16 +50,15 @@ __d(
           return null;
       }
     }
-    function _() {
+    function p() {
       return r("gkx")("23904") && r("gkx")("28691");
     }
     ((l.getDevicePlatformsFromArray = s),
       (l.isCTVDevicePlatformSelected = u),
-      (l.areAllCampaignsCTVOnly = c),
-      (l.areAllCampaignsCTVOnlyFromDevicePlatforms = d),
-      (l.hasAnyCampaignCTVOnlyFromDevicePlatforms = m),
-      (l.getObjective = p),
-      (l.isCTVBetaEnabled = _));
+      (l.areAllCampaignsCTVOnlyFromDevicePlatforms = c),
+      (l.hasAnyCampaignCTVOnlyFromDevicePlatforms = d),
+      (l.getObjective = m),
+      (l.isCTVBetaEnabled = p));
   },
   98,
 );

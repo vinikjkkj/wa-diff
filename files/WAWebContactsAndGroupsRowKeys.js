@@ -3,8 +3,9 @@ __d(
   [],
   function (t, n, r, o, a, i) {
     var e =
-      'a, button, input, [role="button"], [role="checkbox"], [role="link"], [role="menuitem"]';
-    function l(e, t, n) {
+        'a, button, input, [role="button"], [role="checkbox"], [role="link"], [role="menuitem"]',
+      l = "[data-presses-row]";
+    function s(e, t, n) {
       var r = e.target === e.currentTarget || e.target === t,
         o = e.key === " " || e.key === "Enter";
       n != null &&
@@ -12,18 +13,18 @@ __d(
         o &&
         (e.preventDefault(), e.stopPropagation(), e.repeat || n(!1));
     }
-    function s(e, t) {
+    function u(e, t) {
       var n = e.key === " " || e.key === "Enter";
       e.target === e.currentTarget &&
         n &&
         (e.preventDefault(), e.repeat || t == null || t.click());
     }
-    function u(e, t, n) {
-      _(e) && (n != null ? n(e.shiftKey) : t == null || t.click());
+    function c(e, t, n) {
+      g(e) && (n != null ? n(e.shiftKey) : t == null || t.click());
     }
-    function c(e, t) {
+    function d(e, t) {
       var n = t != null && e.shiftKey;
-      if ((n || e.detail > 1) && _(e)) {
+      if ((n || e.detail > 1) && g(e)) {
         if ((e.preventDefault(), n)) {
           var r;
           (r = e.currentTarget.ownerDocument.getSelection()) == null ||
@@ -32,11 +33,17 @@ __d(
         e.currentTarget.focus({ preventScroll: !0 });
       }
     }
-    function d(e, t) {
-      var n = e.detail === 0 || (e.detail === 1 && !m(e.currentTarget));
-      !n && p(e, t) && e.stopPropagation();
+    function m(e, t) {
+      !p(e) && f(e, t) && e.stopPropagation();
     }
-    function m(e) {
+    function p(e) {
+      var t = e.currentTarget;
+      return (
+        e.detail === 0 ||
+        (e.detail === 1 && !(t instanceof HTMLElement && _(t)))
+      );
+    }
+    function _(e) {
       var t = e.ownerDocument.getSelection();
       return (
         t != null &&
@@ -44,29 +51,30 @@ __d(
         (e.contains(t.anchorNode) || e.contains(t.focusNode))
       );
     }
-    function p(e, t) {
+    function f(e, t) {
       var n = e.target;
       return (
         (n instanceof Node && (t == null ? void 0 : t.contains(n)) === !0) ||
-        _(e)
+        g(e)
       );
     }
-    function _(t) {
+    function g(t) {
       var n = t.currentTarget,
         r = t.target;
       if (!(r instanceof Element) || !n.contains(r)) return !1;
       var o = r.closest(e);
-      return o == null || !n.contains(o);
+      return o == null || !n.contains(o) || o.closest(l) != null;
     }
-    function f(e, t) {
+    function h(e, t) {
       return e != null ? null : t;
     }
-    ((i.toggleRowOnPressKey = l),
-      (i.pressRowOnPressKey = s),
-      (i.pressRowOnClick = u),
-      (i.keepRowTextUnselected = c),
-      (i.keepRowPressesToPlainClicks = d),
-      (i.getRowOpenPress = f));
+    ((i.toggleRowOnPressKey = s),
+      (i.pressRowOnPressKey = u),
+      (i.pressRowOnClick = c),
+      (i.keepRowTextUnselected = d),
+      (i.keepRowPressesToPlainClicks = m),
+      (i.isPlainClick = p),
+      (i.getRowOpenPress = h));
   },
   66,
 );

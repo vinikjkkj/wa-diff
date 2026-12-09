@@ -221,7 +221,7 @@ __d(
           },
         ));
       var P, N, M;
-      if (d)
+      if (d && !v)
         (x !== !1
           ? (P = h())
           : ((P = C()),
@@ -231,8 +231,7 @@ __d(
               colorName: "secondaryWarning",
               testid: "alert-sync-paused",
             }))),
-          !v &&
-            !I &&
+          !I &&
             _ != null &&
             (M = function () {
               (T(!0),

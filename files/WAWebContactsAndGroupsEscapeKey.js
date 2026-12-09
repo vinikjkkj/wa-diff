@@ -1,6 +1,6 @@
 __d(
   "WAWebContactsAndGroupsEscapeKey",
-  ["WAWebDomElementIsTextField", "WAWebUim"],
+  ["WAWebDomElementIsTextField", "WAWebUim", "WDSDialogBridge"],
   function (t, n, r, o, a, i, l) {
     function e(e, t) {
       return (
@@ -13,7 +13,10 @@ __d(
     function s(e) {
       return (
         e instanceof Element &&
-        e.closest('[role="dialog"], [aria-modal="true"], [role="menu"]') != null
+        e.closest(
+          '[role="dialog"], [aria-modal="true"], [role="menu"], ' +
+            o("WDSDialogBridge").WDS_DIALOG_OVERLAY_SELECTOR,
+        ) != null
       );
     }
     ((l.isEscapeForPage = e), (l.isInDialog = s));

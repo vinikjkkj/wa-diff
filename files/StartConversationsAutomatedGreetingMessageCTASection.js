@@ -74,329 +74,332 @@ __d(
         n,
         a,
         i = e.adgroupID,
-        l = e.destinationType,
-        u = e.errorSpec,
-        d = e.headlineText,
-        h = e.isAddAutomatedGreetingMessageCTAClick,
-        C = e.onComponentReady,
-        b = e.onWelcomeMessageJSONChange,
-        R = e.page,
-        E = e.pageWhatsAppNumberID,
-        T = e.primaryText,
-        D = e.shouldDefaultCTA,
-        x = D === void 0 ? !1 : D,
-        $ = e.welcomeMessageJSON,
-        P =
-          l === r("AdCampaignDestination").INSTAGRAM_DIRECT ||
-          l === r("AdCampaignDestination").MESSAGING_INSTAGRAM_DIRECT_WHATSAPP,
-        N = E != null ? E : R == null ? void 0 : R.page_whatsapp_number_id,
+        l = e.defaultToWAFlows,
+        u = l === void 0 ? !1 : l,
+        d = e.destinationType,
+        h = e.errorSpec,
+        C = e.headlineText,
+        b = e.isAddAutomatedGreetingMessageCTAClick,
+        R = e.onComponentReady,
+        E = e.onWelcomeMessageJSONChange,
+        T = e.page,
+        D = e.pageWhatsAppNumberID,
+        x = e.primaryText,
+        $ = e.shouldDefaultCTA,
+        P = $ === void 0 ? !1 : $,
+        N = e.welcomeMessageJSON,
         M =
-          !P && R
+          d === r("AdCampaignDestination").INSTAGRAM_DIRECT ||
+          d === r("AdCampaignDestination").MESSAGING_INSTAGRAM_DIRECT_WHATSAPP,
+        w = D != null ? D : T == null ? void 0 : T.page_whatsapp_number_id,
+        A =
+          !M && T
             ? (t = o("AdsWhatsAppNumberUtils").getWhatsappInfoForNumber(
-                R,
-                N,
+                T,
+                w,
               )) == null
               ? void 0
               : t.is_calling_enabled
             : !1,
-        w =
-          !P &&
-          ((n = R == null ? void 0 : R.has_whatsapp_catalog) != null ? n : !1),
-        A = r("adsMessengerDataModelGetCTWAAgmCtaType")($),
-        F = r("adsMessengerDataModelGetCTWAAgmURL")($),
-        O = g(null),
-        B = O[0],
-        W = O[1],
-        q = g(null),
-        U = q[0],
-        V = q[1],
-        H =
-          l === r("AdCampaignDestination").INSTAGRAM_DIRECT
+        F =
+          !M &&
+          ((n = T == null ? void 0 : T.has_whatsapp_catalog) != null ? n : !1),
+        O = r("adsMessengerDataModelGetCTWAAgmCtaType")(N),
+        B = r("adsMessengerDataModelGetCTWAAgmURL")(N),
+        W = g(null),
+        q = W[0],
+        U = W[1],
+        V = g(null),
+        H = V[0],
+        G = V[1],
+        z =
+          d === r("AdCampaignDestination").INSTAGRAM_DIRECT
             ? JSON.stringify([
                 i,
-                R == null ? void 0 : R.id,
-                l,
-                r("getByPath")($, ["template_id"]),
-                r("getByPath")($, ["ctm_lead_gen_template_id"]),
+                T == null ? void 0 : T.id,
+                d,
+                r("getByPath")(N, ["template_id"]),
+                r("getByPath")(N, ["ctm_lead_gen_template_id"]),
               ])
             : null,
-        G = g(H),
-        z = G[0],
-        j = G[1];
-      z !== H && (j(H), W(null), V(null));
-      var K = ["text_format", "message", "automated_greeting_message_cta"],
-        Q = r("getByPath")(
-          $,
-          [].concat(K, [
+        j = g(z),
+        K = j[0],
+        Q = j[1];
+      K !== z && (Q(z), U(null), G(null));
+      var X = ["text_format", "message", "automated_greeting_message_cta"],
+        Y = r("getByPath")(
+          N,
+          [].concat(X, [
             o("CTWAAGMCTADefaultingUtils").AGM_CTA_DEFAULT_SOURCE_FIELD,
           ]),
         ),
-        X = r("getByPath")(
-          $,
-          [].concat(K, [
+        J = r("getByPath")(
+          N,
+          [].concat(X, [
             o("CTWAAGMCTADefaultingUtils").AGM_CTA_DEFAULT_URL_FIELD,
           ]),
         ),
-        Y = o("CTWAAGMCTADefaultingUtils").isAGMCTAStillDefaulted(A, F, Q, X),
-        J = r("useAGMCTADefaulting")({
-          adAccountVertical: R == null ? void 0 : R.page_first_vertical,
+        Z = o("CTWAAGMCTADefaultingUtils").isAGMCTAStillDefaulted(O, B, Y, J),
+        ee = r("useAGMCTADefaulting")({
+          adAccountVertical: T == null ? void 0 : T.page_first_vertical,
           diagnostics: {
             adgroupIDs: i != null ? [i] : [],
-            existingCTAURL: F,
-            existingDefaultURL: X,
-            existingSource: Q,
-            hasManualOverride: B != null || U != null,
+            existingCTAURL: B,
+            existingDefaultURL: J,
+            existingSource: Y,
+            hasManualOverride: q != null || H != null,
             surface: "greeting_dialog",
           },
-          existingCTAType: A,
-          headlineText: d,
-          isSurfaceEligible: x && l === r("AdCampaignDestination").WHATSAPP,
-          page: R,
-          pageWhatsAppNumberID: E,
-          primaryText: T,
+          existingCTAType: O,
+          headlineText: C,
+          isSurfaceEligible:
+            P && d === r("AdCampaignDestination").WHATSAPP && !u,
+          page: T,
+          pageWhatsAppNumberID: D,
+          primaryText: x,
         }),
-        Z =
-          A == null &&
-          J == null &&
-          h === !0 &&
-          o("ClickToMessageCTDFeatureGating").enableCTDWelcomeMessageCTA(l, !0),
-        ee = J == null ? void 0 : J.ctaType,
-        te = (a = J == null ? void 0 : J.url) != null ? a : null,
-        ne = J == null ? void 0 : J.source,
-        re =
-          B == null &&
-          U == null &&
-          J != null &&
-          ((A == null && Q == null) || Y),
-        oe =
-          J != null &&
-          o("CTWAAGMCTADefaultingUtils").isAGMCTADefaultUpToDate(A, F, Q, J),
-        ae = p(function (e, t, n) {
-          var a = r("adsMessengerDataModelClone")($);
-          if (Z) r("setByPath")(a, [].concat(K, ["type"]), "url");
+        te =
+          O == null &&
+          ee == null &&
+          b === !0 &&
+          o("ClickToMessageCTDFeatureGating").enableCTDWelcomeMessageCTA(d, !0),
+        ne = ee == null ? void 0 : ee.ctaType,
+        re = (a = ee == null ? void 0 : ee.url) != null ? a : null,
+        oe = ee == null ? void 0 : ee.source,
+        ae =
+          q == null &&
+          H == null &&
+          ee != null &&
+          ((O == null && Y == null) || Z),
+        ie =
+          ee != null &&
+          o("CTWAAGMCTADefaultingUtils").isAGMCTADefaultUpToDate(O, B, Y, ee),
+        le = p(function (e, t, n) {
+          var a = r("adsMessengerDataModelClone")(N);
+          if (te) r("setByPath")(a, [].concat(X, ["type"]), "url");
           else if (e != null && n != null) {
             var l;
-            ((l = r("setByPath"))(a, [].concat(K, ["type"]), e),
-              l(a, [].concat(K, ["url"]), t),
+            ((l = r("setByPath"))(a, [].concat(X, ["type"]), e),
+              l(a, [].concat(X, ["url"]), t),
               l(
                 a,
-                [].concat(K, [
+                [].concat(X, [
                   o("CTWAAGMCTADefaultingUtils").AGM_CTA_DEFAULT_SOURCE_FIELD,
                 ]),
                 n,
               ),
               l(
                 a,
-                [].concat(K, [
+                [].concat(X, [
                   o("CTWAAGMCTADefaultingUtils").AGM_CTA_DEFAULT_URL_FIELD,
                 ]),
                 t,
               ));
           }
-          (b(a),
-            !Z &&
-              J != null &&
+          (E(a),
+            !te &&
+              ee != null &&
               o("CTWAAGMCTADefaultingLogger").logAGMCTADefaultApplied(
                 i,
-                J,
+                ee,
                 "greeting_dialog",
               ));
         });
       m(
         function () {
-          (Z || (re && !oe)) && ae(ee, te, ne);
+          (te || (ae && !ie)) && le(ne, re, oe);
         },
-        [Z, re, oe, ee, te, ne],
+        [te, ae, ie, ne, re, oe],
       );
-      var ie = S(B, U, re, ee, te, A, F, Z),
-        le = ie.cta,
-        se = ie.urlInput,
-        ue = function (t) {
-          Q != null &&
+      var se = S(q, H, ae, ne, re, O, B, te),
+        ue = se.cta,
+        ce = se.urlInput,
+        de = function (t) {
+          Y != null &&
             (r("setByPath")(
               t,
-              [].concat(K, [
+              [].concat(X, [
                 o("CTWAAGMCTADefaultingUtils").AGM_CTA_DEFAULT_SOURCE_FIELD,
               ]),
               null,
             ),
             r("setByPath")(
               t,
-              [].concat(K, [
+              [].concat(X, [
                 o("CTWAAGMCTADefaultingUtils").AGM_CTA_DEFAULT_URL_FIELD,
               ]),
               null,
             ));
         },
-        ce = f(0),
-        de = f({
-          welcomeMessageJSON: $,
-          cta: le,
+        me = f(0),
+        pe = f({
+          welcomeMessageJSON: N,
+          cta: ue,
           adgroupID: i,
-          ctdContextKey: H,
-          onWelcomeMessageJSONChange: b,
+          ctdContextKey: z,
+          onWelcomeMessageJSONChange: E,
         });
       (_(
         function () {
-          ((de.current.cta !== le ||
-            de.current.adgroupID !== i ||
-            de.current.ctdContextKey !== H) &&
-            (ce.current += 1),
-            (de.current = {
-              welcomeMessageJSON: $,
-              cta: le,
+          ((pe.current.cta !== ue ||
+            pe.current.adgroupID !== i ||
+            pe.current.ctdContextKey !== z) &&
+            (me.current += 1),
+            (pe.current = {
+              welcomeMessageJSON: N,
+              cta: ue,
               adgroupID: i,
-              ctdContextKey: H,
-              onWelcomeMessageJSONChange: b,
+              ctdContextKey: z,
+              onWelcomeMessageJSONChange: E,
             }));
         },
-        [$, le, i, H, b],
+        [N, ue, i, z, E],
       ),
         _(function () {
           return function () {
-            de.current.ctdContextKey != null && (ce.current += 1);
+            pe.current.ctdContextKey != null && (me.current += 1);
           };
         }, []));
-      var me = function (t, n) {
-          var e = de.current;
-          if (!(n !== ce.current || e.cta !== "url" || e.adgroupID !== i)) {
+      var _e = function (t, n) {
+          var e = pe.current;
+          if (!(n !== me.current || e.cta !== "url" || e.adgroupID !== i)) {
             var a = r("adsMessengerDataModelClone")(e.welcomeMessageJSON);
-            (l === r("AdCampaignDestination").INSTAGRAM_DIRECT &&
+            (d === r("AdCampaignDestination").INSTAGRAM_DIRECT &&
               o("CTDWelcomeMessageCTAUtils").recordCTDWebsiteCTAManualChange(
                 a,
                 "url",
                 t,
               ),
-              ue(a),
+              de(a),
               r("setByPath")(a, ["user_edit"], !0),
-              r("setByPath")(a, [].concat(K, ["type"]), "url"),
-              r("setByPath")(a, [].concat(K, ["url"]), t.trim()),
+              r("setByPath")(a, [].concat(X, ["type"]), "url"),
+              r("setByPath")(a, [].concat(X, ["url"]), t.trim()),
               e.onWelcomeMessageJSONChange(a));
           }
         },
-        pe = r("useDebouncedAndOnCleanup")(me, y),
-        _e =
-          x &&
-          l === r("AdCampaignDestination").WHATSAPP &&
-          Y &&
-          B == null &&
-          U == null,
-        fe = function (t, n, a) {
+        fe = r("useDebouncedAndOnCleanup")(_e, y),
+        ge =
+          P &&
+          d === r("AdCampaignDestination").WHATSAPP &&
+          Z &&
+          q == null &&
+          H == null,
+        he = function (t, n, a) {
           (a === void 0 &&
             (a = o("CTDWelcomeMessageCTAFields").CTD_WM_CTA_STATE_CUSTOM),
-            l === r("AdCampaignDestination").INSTAGRAM_DIRECT &&
-              Y &&
-              Q ===
+            d === r("AdCampaignDestination").INSTAGRAM_DIRECT &&
+              Z &&
+              Y ===
                 o("CTWAAGMCTAOwnershipUtils")
                   .AGM_CTA_DEFAULT_SOURCE_VISIT_WEBSITE &&
-              B == null &&
-              U == null &&
+              q == null &&
+              H == null &&
               o("CTDWebsiteCTAOverrideLogger").logCTDWebsiteCTAManualOverride(
                 i,
-                l,
-                R == null ? void 0 : R.id,
+                d,
+                T == null ? void 0 : T.id,
                 t,
                 a,
               ),
-            _e &&
+            ge &&
               o("CTWAAGMCTADefaultingLogger").logAGMCTAManualOverride(
                 i,
-                Q,
+                Y,
                 t,
                 n,
               ));
         },
-        ge = function (t) {
+        ye = function (t) {
           if (
-            (fe(
+            (he(
               "url_edit",
               "url",
               t.trim() === ""
                 ? o("CTDWelcomeMessageCTAFields").CTD_WM_CTA_STATE_OPTED_OUT
                 : o("CTDWelcomeMessageCTAFields").CTD_WM_CTA_STATE_CUSTOM,
             ),
-            V(t),
-            Q != null || l === r("AdCampaignDestination").INSTAGRAM_DIRECT)
+            G(t),
+            Y != null || d === r("AdCampaignDestination").INSTAGRAM_DIRECT)
           ) {
-            var e = r("adsMessengerDataModelClone")($);
-            (l === r("AdCampaignDestination").INSTAGRAM_DIRECT &&
+            var e = r("adsMessengerDataModelClone")(N);
+            (d === r("AdCampaignDestination").INSTAGRAM_DIRECT &&
               o("CTDWelcomeMessageCTAUtils").recordCTDWebsiteCTAManualChange(
                 e,
                 "url",
                 t,
               ),
-              ue(e),
-              b(e));
+              de(e),
+              E(e));
           }
-          pe(t, ce.current);
+          fe(t, me.current);
         },
-        he = f(null),
-        ye = function (t) {
+        Ce = f(null),
+        be = function (t) {
           var e;
-          (fe(
+          (he(
             "cta_selection",
             t,
             t === "none"
               ? o("CTDWelcomeMessageCTAFields").CTD_WM_CTA_STATE_OPTED_OUT
               : o("CTDWelcomeMessageCTAFields").CTD_WM_CTA_STATE_CUSTOM,
           ),
-            t !== le && (ce.current += 1),
-            W(t));
-          var n = r("adsMessengerDataModelClone")($);
+            t !== ue && (me.current += 1),
+            U(t));
+          var n = r("adsMessengerDataModelClone")(N);
           if (
-            (l === r("AdCampaignDestination").INSTAGRAM_DIRECT &&
+            (d === r("AdCampaignDestination").INSTAGRAM_DIRECT &&
               o("CTDWelcomeMessageCTAUtils").recordCTDWebsiteCTAManualChange(
                 n,
                 t,
-                A === t ? F : "",
+                O === t ? B : "",
               ),
-            ue(n),
-            A === t)
+            de(n),
+            O === t)
           ) {
-            (Q != null || l === r("AdCampaignDestination").INSTAGRAM_DIRECT) &&
-              b(n);
+            (Y != null || d === r("AdCampaignDestination").INSTAGRAM_DIRECT) &&
+              E(n);
             return;
           }
           (r("setByPath")(n, ["user_edit"], !0),
-            r("setByPath")(n, [].concat(K, ["type"]), t),
-            r("setByPath")(n, [].concat(K, ["url"]), ""),
-            V(""),
-            b(n),
+            r("setByPath")(n, [].concat(X, ["type"]), t),
+            r("setByPath")(n, [].concat(X, ["url"]), ""),
+            G(""),
+            E(n),
             r("AdsInterfacesLogger").log({
               eventName: "ctwa_automatic_greeting_message_cta_change",
               data:
                 ((e = {}),
                 (e.adgroup_id = i),
-                (e.campaign_destination_type = l),
+                (e.campaign_destination_type = d),
                 (e.status = "cta_type: " + String(t)),
                 e),
             }));
         },
-        Ce = function (t) {
-          t === le &&
-            (_e ||
-              (l === r("AdCampaignDestination").INSTAGRAM_DIRECT &&
-                (Y || A == null))) &&
-            ye(t);
+        ve = function (t) {
+          t === ue &&
+            (ge ||
+              (d === r("AdCampaignDestination").INSTAGRAM_DIRECT &&
+                (Z || O == null))) &&
+            be(t);
         },
-        be = function () {
+        Se = function () {
           var e;
-          (e = he.current) == null || e.show();
+          (e = Ce.current) == null || e.show();
         },
-        ve = g(!1),
-        Se = ve[0],
-        Re = ve[1],
-        Le = r("useVisibilityObserver")({
+        Re = g(!1),
+        Le = Re[0],
+        Ee = Re[1],
+        ke = r("useVisibilityObserver")({
           onVisible: function () {
             var e;
-            Se ||
-              (Re(!0),
+            Le ||
+              (Ee(!0),
               r("AdsInterfacesLogger").log({
                 eventName: "ctwa_automatic_greeting_message_impression",
                 data:
                   ((e = {}),
                   (e.adgroup_id = i),
-                  (e.campaign_destination_type = l),
+                  (e.campaign_destination_type = d),
                   e),
               }));
           },
@@ -404,21 +407,21 @@ __d(
       return (
         _(
           function () {
-            C && he.current && C(be);
+            R && Ce.current && R(Se);
           },
-          [C],
+          [R],
         ),
         c.jsxs("div", {
           id: v,
-          ref: Le,
+          ref: ke,
           children: [
             c.jsxs(r("GeoSelector.react"), {
-              imperativeRef: he,
+              imperativeRef: Ce,
               label: s._(/*BTDS*/ ""),
-              onChange: ye,
-              value: le,
+              onChange: be,
+              value: ue,
               children: [
-                M === !0
+                A === !0
                   ? c.jsx(r("GeoSelectorItem.react"), {
                       description: s._(/*BTDS*/ ""),
                       label: s._(/*BTDS*/ ""),
@@ -435,11 +438,11 @@ __d(
                           size: 24,
                         }),
                       }),
-                      onSelected: Ce,
+                      onSelected: ve,
                       value: "call",
                     })
                   : null,
-                w === !0
+                F === !0
                   ? c.jsx(r("GeoSelectorItem.react"), {
                       description: s._(/*BTDS*/ ""),
                       label: s._(/*BTDS*/ ""),
@@ -456,7 +459,7 @@ __d(
                           size: 24,
                         }),
                       }),
-                      onSelected: Ce,
+                      onSelected: ve,
                       value: "catalog",
                     })
                   : null,
@@ -477,7 +480,7 @@ __d(
                       size: 24,
                     }),
                   }),
-                  onSelected: Ce,
+                  onSelected: ve,
                   value: "url",
                 }),
                 c.jsx(r("GeoSelectorItem.react"), {
@@ -495,23 +498,23 @@ __d(
                       size: 24,
                     }),
                   }),
-                  onSelected: Ce,
+                  onSelected: ve,
                   value: "none",
                 }),
               ],
             }),
             c.jsx(I, {}),
-            !P &&
-              le === "call" &&
-              c.jsx(L, { page: R, pageWhatsAppNumberID: N }),
-            le === "url" &&
+            !M &&
+              ue === "call" &&
+              c.jsx(L, { page: T, pageWhatsAppNumberID: w }),
+            ue === "url" &&
               c.jsx(k, {
                 adgroupID: i,
-                destinationType: l,
-                errorSpec: u,
-                isDefaulted: (re || Y) && B == null && U == null,
-                onChange: ge,
-                url: se,
+                destinationType: d,
+                errorSpec: h,
+                isDefaulted: (ae || Z) && q == null && H == null,
+                onChange: ye,
+                url: ce,
               }),
           ],
         })

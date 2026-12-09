@@ -27,6 +27,7 @@ __d(
     "WAWebStatusSessionGatingUtils",
     "WAWebUpdateLocalSignalSession",
     "WAWebUserUtils",
+    "WAWebVoipCallKeySessionScope",
     "WAWebVoipStackInterface",
     "WAWebWamEnumDeviceType",
     "WAWebWidFactory",
@@ -39,9 +40,9 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e, s, u, c, d, m, p, _, f, g, h, y;
-    async function C(t) {
-      var a = await o("WAWebRetryRequestChatResolution").getActualChatInfo(t);
-      if (a.error) {
+    async function C(t, a) {
+      var i = await o("WAWebRetryRequestChatResolution").getActualChatInfo(t);
+      if (i.error) {
         o("WALogger")
           .WARN(
             e ||
@@ -49,7 +50,7 @@ __d(
                 "handleMessageRetryRequest: no chat info found for incoming retry request. error: ",
                 "",
               ])),
-            a.error,
+            i.error,
           )
           .sendLogs(
             await o(
@@ -58,37 +59,41 @@ __d(
           );
         return;
       }
-      var i = a.accountLid,
-        l = a.chat,
-        c = a.from,
-        d = a.lidOrigin,
-        m = t.from;
-      t.from = c;
-      var p = t.participant,
-        _ = t.recipient,
-        f = t.retryCount,
-        g = t.type;
+      var l = i.accountLid,
+        c = i.chat,
+        d = i.from,
+        m = i.lidOrigin,
+        p = t.from;
+      t.from = d;
+      var _ = t.participant,
+        f = t.recipient,
+        g = t.retryCount,
+        h = t.type;
       return o("WAWebMessageQueue")
         .onMessageQueue({
-          chatWid: l,
+          chatWid: c,
           isOffline: !1,
           msgCategory: null,
           action: async function () {
             try {
-              var e = m.isStatus() || l.isStatus(),
-                a = R(t, e)
+              var e = p.isStatus() || c.isStatus(),
+                i = R(t, e)
                   ? await o("WAWebProcessRetryKeyBundle").loadGroupSentMessage(
-                      l,
+                      c,
                       t.originalMsgId,
                     )
                   : null,
-                h =
-                  (a == null ? void 0 : a.msgRecord.data.isGroupStatus) === !0,
-                y = e || h,
-                C = y
+                y =
+                  (i == null ? void 0 : i.msgRecord.data.isGroupStatus) === !0,
+                C = e || y,
+                v = C
                   ? o("WAWebStatusSessionGatingUtils").getStatusSessionScope()
-                  : o("WAWebSessionScope").SessionScope.DEFAULT,
-                v = y ? C : void 0;
+                  : a != null
+                    ? a
+                    : await o(
+                        "WAWebVoipCallKeySessionScope",
+                      ).resolveCallRetrySessionScope(t),
+                S = C ? v : void 0;
               o("WALogger").LOG(
                 s ||
                   (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -97,51 +102,51 @@ __d(
                     " sessionScope=",
                     "",
                   ])),
-                m.toLogString(),
-                l.toLogString(),
-                C,
+                p.toLogString(),
+                c.toLogString(),
+                v,
               );
-              var S = await E(l, t, C);
-              if (S == null) return;
-              var L = S.originalMsgId,
-                k = S.requester;
+              var L = await E(c, t, v);
+              if (L == null) return;
+              var k = L.originalMsgId,
+                I = L.requester;
               r("gkx")("26258") ||
                 n("cr:10198") == null ||
                 n("cr:10198").injectDebug(
-                  l,
+                  c,
                   "RetryReceiptReceived",
-                  "originalMsgId:" + L + " - requester:" + k.toString(),
+                  "originalMsgId:" + k + " - requester:" + I.toString(),
                 );
               e: {
-                if (g === "enc_rekey_retry") {
-                  var I = await o(
+                if (h === "enc_rekey_retry") {
+                  var T = await o(
                     "WAWebVoipStackInterface",
                   ).getVoipStackInterface();
-                  await (I == null
+                  await (T == null
                     ? void 0
-                    : I.resendEncRekeyRetry(c.toString({ legacy: !0 }), f));
+                    : T.resendEncRekeyRetry(d.toString({ legacy: !0 }), g));
                   break e;
                 }
-                if (g === "voip_1x1_retry") return;
-                if (g === "retry") {
+                if (h === "voip_1x1_retry") return;
+                if (h === "retry") {
                   await b({
-                    accountLid: i,
-                    chat: l,
-                    groupSentMessage: a,
-                    lidOrigin: d,
-                    participant: p,
-                    receivedFrom: m,
-                    recipient: _,
-                    retryCount: f,
-                    retryResult: S,
-                    sessionScope: C,
-                    wamSessionScope: v,
+                    accountLid: l,
+                    chat: c,
+                    groupSentMessage: i,
+                    lidOrigin: m,
+                    participant: _,
+                    receivedFrom: p,
+                    recipient: f,
+                    retryCount: g,
+                    retryResult: L,
+                    sessionScope: v,
+                    wamSessionScope: S,
                   });
                   break e;
                 }
                 throw Error(
                   "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                    g,
+                    h,
                 );
               }
             } catch (e) {

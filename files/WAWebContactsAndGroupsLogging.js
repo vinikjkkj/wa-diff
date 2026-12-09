@@ -30,6 +30,7 @@ __d(
         membersAscending: "members_ascending",
         nameAscending: "name",
         nameDescending: "name_descending",
+        newestAscending: "newest_ascending",
         phoneDescending: "phone_descending",
         recentAscending: "recent_ascending",
         roleAscending: "role_ascending",

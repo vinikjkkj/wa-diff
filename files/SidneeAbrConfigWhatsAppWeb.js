@@ -35,7 +35,11 @@ __d(
         useSidnee: e._("533"),
       };
     }
-    l.createSidneeAbrConfig = e;
+    function s() {
+      return r("MetaConfig")._("748");
+    }
+    ((l.createSidneeAbrConfig = e),
+      (l.shouldUseDefaultPlayerDimensionsForZeroSize = s));
   },
   98,
 );

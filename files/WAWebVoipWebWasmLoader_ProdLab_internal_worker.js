@@ -3,9 +3,9 @@ __d(
   ["WorkerBundleResource", "WorkerClient", "WorkerMessagePort", "bx"],
   function (t, n, r, o, a, i, l) {
     var e = ["type", "__name"],
-      s = "d8490a68a958421c16fe85808a8416d78ccb96976a76c10a656e7cfb55f47c73",
+      s = "b49a1f7c2cfcf89e65ed674565b1cb3947a5bf394bb4ac31531be2a160588975",
       u = null,
-      c = r("bx").getURL(r("bx")("78864"), { cacheBreaker: "1796713016207" }),
+      c = r("bx").getURL(r("bx")("78864"), { cacheBreaker: "1796799992701" }),
       d = (function (t) {
         var n =
           (t = globalThis.document) == null || (t = t.currentScript) == null
@@ -6714,7 +6714,7 @@ Originally allocated`,
             O("fetchSettings");
           }
           var ka = {
-            1541618: function (t, n) {
+            1544226: function (t, n) {
               var e =
                 "voip: [WasmTimestampCalibration] backgrounding detected: skew_old=" +
                 t.toFixed(1) +
@@ -6728,15 +6728,15 @@ Originally allocated`,
                 message: e,
               });
             },
-            1541905: function () {
+            1544513: function () {
               return Date.now();
             },
-            1541928: function () {
+            1544536: function () {
               typeof Ft != "undefined" &&
                 Ft.syncfs &&
                 Ft.syncfs(!1, function (e) {});
             },
-            1542173: function () {
+            1544781: function () {
               return typeof performance != "undefined" &&
                 performance.timeOrigin > 0
                 ? performance.timeOrigin + performance.now()

@@ -9,6 +9,7 @@ __d(
     "WAWebAeaGossipRules",
     "WAWebAeaIdentityChangeBaseline",
     "WAWebAeaIdentityChangeNotice",
+    "WAWebAeaOfflineResumeTiming",
     "WAWebAeaRefresh",
     "WAWebAeaRollout",
     "WAWebAeaTelemetry",
@@ -47,20 +48,31 @@ __d(
       T = 32;
     async function D(e, t) {
       if (o("WAWebAeaRollout").isAeaMonitoringEnabled()) {
-        var n = $(e);
-        if (n != null) {
-          n.isLid() &&
-            !o("WAWebUserUtils").isMeAccount(n) &&
-            (await G(o("WAWebWidFactory").asUserWidOrThrow(n), t));
-          return;
-        }
-        !o("WAWebAeaAccountCategory").isRegularUserOrAeaBot(e.author) ||
-          o("WAWebUserUtils").isMeAccount(e.author) ||
-          (await N(
+        var n = o("WAWebAeaOfflineResumeTiming").startAeaOfflineTimer(
+          e.offline != null,
+        );
+        try {
+          var r = $(e);
+          if (r != null) {
+            r.isLid() &&
+              !o("WAWebUserUtils").isMeAccount(r) &&
+              (await G(o("WAWebWidFactory").asUserWidOrThrow(r), t));
+            return;
+          }
+          if (
+            !o("WAWebAeaAccountCategory").isRegularUserOrAeaBot(e.author) ||
+            o("WAWebUserUtils").isMeAccount(e.author)
+          )
+            return;
+          await N(
             o("WAWebWidFactory").asUserWidOrThrow(e.author),
             t,
             e.offline != null,
-          ));
+            n,
+          );
+        } finally {
+          o("WAWebAeaOfflineResumeTiming").stopAeaOfflineTimer("gossip", n);
+        }
       }
     }
     function x(t, n) {
@@ -108,14 +120,14 @@ __d(
         ? t
         : null;
     }
-    async function N(e, t, n) {
-      var r = e.toLogString(),
-        a = o("WAWebAeaGossipRules").readAeaGossipClaims(t),
-        i = a.fromAttestation,
-        l = a.fromIcdc;
-      l != null &&
-        i != null &&
-        l !== i &&
+    async function N(e, t, n, r) {
+      var a = e.toLogString(),
+        i = o("WAWebAeaGossipRules").readAeaGossipClaims(t),
+        l = i.fromAttestation,
+        c = i.fromIcdc;
+      c != null &&
+        l != null &&
+        c !== l &&
         o("WALogger").LOG(
           s ||
             (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -124,37 +136,57 @@ __d(
               " attestation_state=",
               "",
             ])),
-          r,
+          a,
+          c,
           l,
-          i,
         );
-      var c = i != null ? i : l;
-      if (c != null) {
-        var d = await o(
+      var d = l != null ? l : c;
+      if (d != null) {
+        var m = o("WAWebAeaOfflineResumeTiming").startAeaOfflineChildTimer(r),
+          p;
+        try {
+          p = await o(
             "WAWebAeaIdentityChangeBaseline",
-          ).readAeaStoredAccountAfterIdentityChange(e),
-          m = d.baseline,
-          p = d.stored,
-          _ = p.identityKey != null && m != null ? m : p,
-          f = _.identityKey;
-        if (f == null) {
-          A(e, c) &&
+          ).readAeaStoredAccountAfterIdentityChange(e);
+        } finally {
+          o("WAWebAeaOfflineResumeTiming").stopAeaOfflineTimer(
+            "gossipIdentity",
+            m,
+          );
+        }
+        var _ = p,
+          f = _.baseline,
+          g = _.stored,
+          h = g.identityKey != null && f != null ? f : g,
+          y = h.identityKey;
+        if (y == null) {
+          A(e, d) &&
             (await o("WAWebAeaAccountCategory").isAeaReceiveEnabledForAccount(
               e,
             )) &&
-            (await O(e, c));
+            (await O(e, d));
           return;
         }
-        var g = o("WAWebAeaGossipRules").decideAeaGossip(
-          _.accountState,
-          c,
+        var C = o("WAWebAeaGossipRules").decideAeaGossip(
+          h.accountState,
+          d,
           o("WAWebAeaAccountCategory").isAeaBotAccount(e),
         );
-        if (g !== o("WAWebAeaGossipRules").AeaGossipDecision.UNCHANGED) {
-          var h = await o("WAWebAeaAccountCategory").readAeaAccountGates(e),
-            y = h.isEnforcementEnabled,
-            C = h.isReceiveEnabled;
-          if (C) {
+        if (C !== o("WAWebAeaGossipRules").AeaGossipDecision.UNCHANGED) {
+          var b = o("WAWebAeaOfflineResumeTiming").startAeaOfflineChildTimer(r),
+            v;
+          try {
+            v = await o("WAWebAeaAccountCategory").readAeaAccountGates(e);
+          } finally {
+            o("WAWebAeaOfflineResumeTiming").stopAeaOfflineTimer(
+              "gossipEligibility",
+              b,
+            );
+          }
+          var S = v,
+            R = S.isEnforcementEnabled,
+            L = S.isReceiveEnabled;
+          if (L) {
             o("WALogger").LOG(
               u ||
                 (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -164,29 +196,29 @@ __d(
                   " decision=",
                   "",
                 ])),
-              r,
-              _.accountState,
-              c,
-              g,
+              a,
+              h.accountState,
+              d,
+              C,
             );
             e: {
-              if (g === o("WAWebAeaGossipRules").AeaGossipDecision.UNCHANGED)
+              if (C === o("WAWebAeaGossipRules").AeaGossipDecision.UNCHANGED)
                 return;
-              if (g === o("WAWebAeaGossipRules").AeaGossipDecision.REFRESH) {
+              if (C === o("WAWebAeaGossipRules").AeaGossipDecision.REFRESH) {
                 (o("WAWebAeaTelemetry").reportAeaGossipMismatch(
-                  _.accountState,
-                  c,
+                  h.accountState,
+                  d,
                 ),
                   W(e));
                 break e;
               }
-              if (g === o("WAWebAeaGossipRules").AeaGossipDecision.STORE) {
-                await B(e, y, f, _, c, n);
+              if (C === o("WAWebAeaGossipRules").AeaGossipDecision.STORE) {
+                await B(e, R, y, h, d, n, r);
                 break e;
               }
               throw Error(
                 "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                  g,
+                  C,
               );
             }
           }
@@ -274,34 +306,40 @@ __d(
           shouldRestartCooldown: !1,
         }));
     }
-    async function B(e, t, n, a, i, l) {
-      var s = await o("WAWebAeaAccountStateStore").compareAndSetAeaAccountState(
-        e,
-        n,
-        a.rawAccountState,
-        i,
-      );
-      if (!s.applied) {
-        (o("WALogger").LOG(
-          _ ||
-            (_ = babelHelpers.taggedTemplateLiteralLoose([
-              "[aea] gossip account=",
-              " action=refresh reason=stale_snapshot",
-            ])),
-          e.toLogString(),
+    async function B(e, t, n, a, i, l, s) {
+      var u = o("WAWebAeaOfflineResumeTiming").startAeaOfflineChildTimer(s);
+      try {
+        var c = await o(
+          "WAWebAeaAccountStateStore",
+        ).compareAndSetAeaAccountState(e, n, a.rawAccountState, i);
+        if (!c.applied) {
+          (o("WALogger").LOG(
+            _ ||
+              (_ = babelHelpers.taggedTemplateLiteralLoose([
+                "[aea] gossip account=",
+                " action=refresh reason=stale_snapshot",
+              ])),
+            e.toLogString(),
+          ),
+            W(e));
+          return;
+        }
+        if (!c.changed) return;
+        (o("WAWebAeaOfflineResumeTiming").countAeaOfflineStateWrite(
+          u,
+          a.accountState,
         ),
-          W(e));
-        return;
+          await H());
+      } finally {
+        o("WAWebAeaOfflineResumeTiming").stopAeaOfflineTimer("gossipWrite", u);
       }
-      s.changed &&
-        (await H(),
-        a.accountState === o("WAWebAeaAccountState").AeaAccountState.E2EE &&
-          (o("WAWebAeaTelemetry").reportAeaImplicitDowngrade(),
-          await o("WAWebAeaIdentityChangeNotice").showAeaIdentityChangeNotice(
-            e,
-            t,
-            l,
-          )),
+      (a.accountState === o("WAWebAeaAccountState").AeaAccountState.E2EE &&
+        (o("WAWebAeaTelemetry").reportAeaImplicitDowngrade(),
+        await o("WAWebAeaIdentityChangeNotice").showAeaIdentityChangeNotice(
+          e,
+          t,
+          l,
+        )),
         o("WAWebAeaThreadStateStore").updateAeaThreadStateInBackground(e, i, {
           shouldRestartCooldown: o(
             "WAWebAeaAccountState",

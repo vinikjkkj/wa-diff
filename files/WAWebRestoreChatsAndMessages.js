@@ -439,7 +439,11 @@ __d(
         e.map(function (e) {
           var t = U(e);
           return o("WAWebDBMessageStoreUtils")
-            .getKeyMsgsFromChatHistory(e, t)
+            .getKeyMsgsFromChatHistory(
+              e,
+              t,
+              o("WAWebFrontendChatGetters").isOmittedGroupPreviewActivity,
+            )
             .then(function (n) {
               var r = n.anchor,
                 o = n.lastReceivedKey,
@@ -525,7 +529,16 @@ __d(
       );
     }
     async function H(e, t) {
-      if (!U(e) || e.unreadCount === 0) return G(e, t);
+      var n = U(e);
+      if (!n || e.unreadCount === 0)
+        return G(
+          e,
+          t,
+          o("WAWebDBMessageStoreUtils").shouldRestoreListEligiblePreview(e) &&
+            !o("WAWebDBMessageStoreUtils").needsUnreadAnchor(e, n)
+            ? o("WAWebDBMessageStoreUtils").MAX_LOCAL_CHAT_PREVIEW_ROWS
+            : void 0,
+        );
       if (e.unreadCount >= R) return (await G(e, t), z(e));
       o("WALogger").LOG(
         g ||
@@ -535,24 +548,24 @@ __d(
           ])),
         e.unreadCount + L,
       );
-      var n = [];
+      var r = [];
       if (t) {
-        var r = o("WAWebDBMessageSerialization").messageFromDbRow(t),
-          a = o("WAWebDBAddOnProviders").getAddOnProviderForFutureproofMsg(r);
-        a != null && a.canRenderInUi(r) && n.push(t.id.toString());
+        var a = o("WAWebDBMessageSerialization").messageFromDbRow(t),
+          i = o("WAWebDBAddOnProviders").getAddOnProviderForFutureproofMsg(a);
+        i != null && i.canRenderInUi(a) && r.push(t.id.toString());
       }
-      var i = await o(
+      var l = await o(
         "WAWebDBQueryChatVisibleMessageHelper",
       ).queryChatVisibleMessageHelper({
         lowerBound: e.id + "_/",
         upperBound: e.id + "_g",
         options: { reverse: !0 },
         count: e.unreadCount + L,
-        addOnReparseExclusionList: n,
+        addOnReparseExclusionList: r,
       });
       await o("WAWebMsgCollection").MsgCollection.processMultipleMessages(
         o("WAWebWidFactory").createWidFromWidLike(e.id),
-        i
+        l
           .map(function (e) {
             return o("WAWebDBMessageSerialization").messageFromDbRow(e);
           })
@@ -561,31 +574,33 @@ __d(
         "restoreMessagesForChat",
       );
     }
-    async function G(e, t) {
-      var n,
-        a = [];
+    async function G(e, t, n) {
+      var a,
+        i = [];
       if (t != null && t.internalId != null) {
-        var i = t.internalId,
-          l = o("WAWebDBMessageSerialization").messageFromDbRow(t),
-          s = o("WAWebDBAddOnProviders").getAddOnProviderForFutureproofMsg(l);
-        (t && s != null && s.canRenderInUi(l) && a.push(t.id.toString()),
-          (n = await o(
+        var l = t.internalId,
+          s = o("WAWebDBMessageSerialization").messageFromDbRow(t),
+          u = o("WAWebDBAddOnProviders").getAddOnProviderForFutureproofMsg(s);
+        (t && u != null && u.canRenderInUi(s) && i.push(t.id.toString()),
+          (a = await o(
             "WAWebDBQueryChatVisibleMessageHelper",
           ).queryChatVisibleMessageHelper({
-            lowerBound: i,
+            lowerBound: l,
             upperBound: e.id + "_g",
             options: { lowerInclusive: !0 },
-            addOnReparseExclusionList: a,
+            maxRowsToVisit: n,
+            addOnReparseExclusionList: i,
           })));
       } else {
-        var u = 1;
-        n = await o(
+        var c = 1;
+        a = await o(
           "WAWebDBQueryChatVisibleMessageHelper",
         ).queryChatVisibleMessageHelper({
           lowerBound: e.id + "_/",
           upperBound: e.id + "_g",
           options: { reverse: !0 },
-          count: u,
+          count: c,
+          maxRowsToVisit: n,
         });
       }
       (o("WALogger").LOG(
@@ -594,12 +609,12 @@ __d(
             "processPreviewMessageInChat: restoring ",
             " message.",
           ])),
-        n.length,
+        a.length,
       ),
         o("WAWebMsgCollection")
           .MsgCollection.processMultipleMessages(
             o("WAWebWidFactory").createWidFromWidLike(e.id),
-            n.map(function (e) {
+            a.map(function (e) {
               return o("WAWebDBMessageSerialization").messageFromDbRow(
                 e,
                 function (e) {

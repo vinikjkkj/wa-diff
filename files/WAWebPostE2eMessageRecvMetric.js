@@ -18,8 +18,8 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     async function e(e) {
-      var t = e.enc,
-        n = e.error,
+      var t = e.e2eFailureReason,
+        n = e.enc,
         r = e.from,
         a = e.msgBotInfo,
         i = e.msgInfo,
@@ -31,18 +31,18 @@ __d(
         m = new (o("WAWebE2eMessageRecvWamEvent").E2eMessageRecvWamEvent)({
           e2eCiphertextType: o(
             "WAWebBackendJobsCommon",
-          ).getMetricE2eCiphertextType(t.e2eType),
+          ).getMetricE2eCiphertextType(n.e2eType),
           e2eCiphertextVersion: o("WAWebBackendJobsCommon").CIPHERTEXT_VERSION,
-          e2eFailureReason: n == null ? void 0 : n.e2eFailureReason,
+          e2eFailureReason: t != null ? t : void 0,
           e2eSuccessful: !1,
           messageMediaType: o("WAWebBackendJobsCommon").getMetricMediaType({
-            encMediaType: t.encMediaType,
+            encMediaType: n.encMediaType,
             msgType: l.type,
             msgPollType: l.pollType,
           }),
-          retryCount: t.retryCount,
+          retryCount: n.retryCount,
           editType: o("WAWebBackendJobsCommon").getMetricEditType(i.edit),
-          isPq: t.sessionType === "pq" ? !0 : void 0,
+          isPq: n.sessionType === "pq" ? !0 : void 0,
           botType: o("WAWebWamMsgUtils").getWamBotType({
             chatId: c,
             bizBotType: a == null ? void 0 : a.bizBotType,
@@ -58,39 +58,45 @@ __d(
           ),
         }),
         p = o("WAWebGetMetricE2eDestination").getMetricE2eDestination(r);
-      p != null && (m.e2eDestination = p);
+      (p != null && (m.e2eDestination = p),
+        o("WAWebWamMsgUtils").setWamSimpleSignal(m, i.author));
       var _ = o("WAWebCoexV2WamClassification").getRecvWamE2eClassification(
           i.author,
           r,
           i.metaFrom,
         ),
-        f = _.e2eSenderType,
-        g = _.encryptionType;
+        f = _.encryptionType,
+        g = o("WAWebCoexV2WamClassification").getRecvWamE2eClassification(
+          i.author,
+          i.author,
+          i.metaFrom,
+        ),
+        h = g.e2eSenderType;
       if (
-        (f != null && (m.e2eSenderType = f),
-        g != null && (m.encryptionType = g),
+        (h != null && (m.e2eSenderType = h),
+        f != null && (m.encryptionType = f),
         i.addressingMode != null &&
           (m.serverAddressingMode = o(
             "WAWebWamAddressingModeUtils",
           ).getWamAddressingModeFromString(i.addressingMode)),
         u.isGroup())
       ) {
-        var h = await o("WAWebBackendApi").frontendSendAndReceive(
+        var y = await o("WAWebBackendApi").frontendSendAndReceive(
           "getGroupMetadata",
           { groupWid: u },
         );
-        if (h != null) {
+        if (y != null) {
           m.isLid =
-            (o("WAWebGroupMetadataGetters").getIsCag(h) && s) ||
-            !!h.isLidAddressingMode;
-          var y = o("WAWebGroupType").groupTypeToWamEnum(
-            o("WAWebGroupMetadataGetters").getGroupType(h),
+            (o("WAWebGroupMetadataGetters").getIsCag(y) && s) ||
+            !!y.isLidAddressingMode;
+          var C = o("WAWebGroupType").groupTypeToWamEnum(
+            o("WAWebGroupMetadataGetters").getGroupType(y),
           );
-          m.typeOfGroup = y;
-          var C = o(
+          m.typeOfGroup = C;
+          var b = o(
             "WAWebWamAddressingModeUtils",
-          ).getAddressingModeMetricsFromGroupMetadata(h);
-          C != null && (m.localAddressingMode = C);
+          ).getAddressingModeMetricsFromGroupMetadata(y);
+          b != null && (m.localAddressingMode = b);
         }
       } else
         u.isBroadcast() ? (m.isLid = i.author.isLid()) : (m.isLid = u.isLid());

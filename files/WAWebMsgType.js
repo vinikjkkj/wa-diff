@@ -79,7 +79,13 @@ __d(
         VCARD: "vcard",
         VIDEO: "video",
       },
-      l = { MEDIA_MSG: 1, DOC_MSG: 2, HAS_LINK: 4, MUSIC_MSG: 8 },
+      l = {
+        MEDIA_MSG: 1,
+        DOC_MSG: 2,
+        HAS_LINK: 4,
+        MUSIC_MSG: 8,
+        PHONE_HISTORY_CALL: 16,
+      },
       s = l.MEDIA_MSG | l.HAS_LINK,
       u = new Set(
         Object.keys(e).map(function (t) {

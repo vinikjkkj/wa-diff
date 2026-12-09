@@ -20,23 +20,23 @@ __d(
         MembershipMissing: "org_membership_missing",
         MembershipUnavailable: "org_membership_unavailable",
       }),
-      s = (function (e) {
-        function t(t) {
-          var n;
+      s = (function (t) {
+        function n(n) {
+          var r;
           return (
-            (n =
-              e.call(
+            (r =
+              t.call(
                 this,
-                t,
+                n,
                 o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
                   .INVALID_MESSAGE,
-                { sendLogs: 0 },
+                { sendLogs: 0, skipFBLoggerReporting: n === e.ReceiveDisabled },
               ) || this),
-            (n.name = "OrgStatusValidationError"),
-            n
+            (r.name = "OrgStatusValidationError"),
+            r
           );
         }
-        return (babelHelpers.inheritsLoose(t, e), t);
+        return (babelHelpers.inheritsLoose(n, t), n);
       })(o("WAWebHandleMsgError").MessageValidationError);
     async function u(t) {
       var n = t.author,

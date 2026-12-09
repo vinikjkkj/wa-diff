@@ -18,7 +18,11 @@ __d(
       return s._(/*BTDS*/ "");
     }
     function p() {
-      return s._(/*BTDS*/ "");
+      return o(
+        "WAWebUsernameWorkerCompatibleGatingUtils",
+      ).usernameContactUIEnabled()
+        ? s._(/*BTDS*/ "")
+        : s._(/*BTDS*/ "");
     }
     function _() {
       return s._(/*BTDS*/ "");
@@ -27,11 +31,7 @@ __d(
       return s._(/*BTDS*/ "");
     }
     function g() {
-      return o(
-        "WAWebUsernameWorkerCompatibleGatingUtils",
-      ).usernameContactUIEnabled()
-        ? s._(/*BTDS*/ "")
-        : s._(/*BTDS*/ "");
+      return s._(/*BTDS*/ "");
     }
     function h() {
       return s._(/*BTDS*/ "");
@@ -39,29 +39,21 @@ __d(
     function y() {
       return s._(/*BTDS*/ "");
     }
-    function C() {
-      return s._(/*BTDS*/ "");
-    }
-    function b() {
-      return s._(/*BTDS*/ "");
-    }
-    function v() {
-      return s._(/*BTDS*/ "");
+    function C(e) {
+      return e === "ascending" ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
     ((l.getGroupsInCommonLabel = e),
       (l.getNameDescendingLabel = u),
-      (l.getLastMessageNewestFirstLabel = c),
-      (l.getLastMessageOldestFirstLabel = d),
-      (l.getGroupsInCommonMostFirstLabel = m),
-      (l.getGroupsInCommonFewestFirstLabel = p),
-      (l.getMembersMostFirstLabel = _),
-      (l.getMembersFewestFirstLabel = f),
-      (l.getPhoneColumnLabel = g),
-      (l.getDetailsColumnLabel = h),
-      (l.getGroupRoleLabel = y),
-      (l.getAddedByLabel = C),
-      (l.getCommunityRoleLabel = b),
-      (l.getCommunityGroupsLabel = v));
+      (l.getLastMessageColumnLabel = c),
+      (l.getGroupMembersColumnLabel = d),
+      (l.getCommunityMembersColumnLabel = m),
+      (l.getPhoneColumnLabel = p),
+      (l.getDetailsColumnLabel = _),
+      (l.getGroupRoleLabel = f),
+      (l.getAddedByLabel = g),
+      (l.getCommunityRoleLabel = h),
+      (l.getCommunityGroupsLabel = y),
+      (l.getSortDirectionLabel = C));
   },
   226,
 );

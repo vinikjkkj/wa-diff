@@ -75,6 +75,7 @@ __d(
             (n.callLogResult = null),
             (n.userEndedCall = !1),
             (n.callFailedReason = null),
+            (n.isLocalNetworkHostile = !1),
             (n.peerBusy = !1),
             (n.areRelaysUnreachable = !1),
             (n.networkOfflineTimer = null),

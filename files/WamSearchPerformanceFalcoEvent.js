@@ -3,25 +3,21 @@ __d(
   ["FalcoLoggerInternal", "getFalcoLogPolicy_DO_NOT_USE", "requireDeferred"],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e,
-      s = r("getFalcoLogPolicy_DO_NOT_USE")("7889"),
-      u = {
-        app_build: (e = r("requireDeferred"))(
-          "WAWebFalcoCanonicalAppBuild",
-        ).__setRef("WamSearchPerformanceFalcoEvent"),
-        device_classification: e(
-          "WAWebFalcoCanonicalDeviceClassification",
-        ).__setRef("WamSearchPerformanceFalcoEvent"),
-        platform: e("WAWebFalcoCanonicalPlatform").__setRef(
+    var e = r("getFalcoLogPolicy_DO_NOT_USE")("7889"),
+      s = {
+        app_build: r("requireDeferred")("WAWebFalcoCanonicalAppBuild").__setRef(
           "WamSearchPerformanceFalcoEvent",
         ),
-        webc_phone_platform: e("WAWebFalcoCanonicalPlatform").__setRef(
+        device_classification: r("requireDeferred")(
+          "WAWebFalcoCanonicalDeviceClassification",
+        ).__setRef("WamSearchPerformanceFalcoEvent"),
+        platform: r("requireDeferred")("WAWebFalcoCanonicalPlatform").__setRef(
           "WamSearchPerformanceFalcoEvent",
         ),
       },
-      c = o("FalcoLoggerInternal").create("wam_search_performance", s, u),
-      d = c;
-    l.default = d;
+      u = o("FalcoLoggerInternal").create("wam_search_performance", e, s),
+      c = u;
+    l.default = c;
   },
   98,
 );

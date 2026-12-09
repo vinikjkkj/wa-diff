@@ -640,6 +640,7 @@ __d(
                     transferredBuffer: n.transferredBuffer,
                     provenance: n.provenance,
                     engineErrorCode: n.engineErrorCode,
+                    mediaFormat: n.mediaFormat,
                     systemProvenance: n.systemProvenance,
                   }));
               },

@@ -12,6 +12,7 @@ __d(
     "WAWebDBMsgUtils",
     "WAWebDBReadReceiptOriginBindings",
     "WAWebDBStoreMessage",
+    "WAWebDBStoreMsgsUtils",
     "WAWebDbEncryptionKey",
     "WAWebHandlePlaceholderWam",
     "WAWebLinkify",
@@ -153,110 +154,121 @@ __d(
       }
       return Promise.resolve();
     }
-    function b(e) {
-      return o("WAWebCommonMsgUtils").isPlaceholderMsg(e.type)
-        ? Promise.resolve(e)
-        : o("WAWebModelStorageUtils")
-            .getStorage()
-            .lock(
-              ["message"],
-              async function (t) {
-                var n = t[0],
-                  a = await n.get(e.id.toString());
-                if (!a)
-                  throw new _(
-                    "[messaging] updateMessage: msgId::" +
-                      e.id.toString() +
-                      ", Failed to find previous message row in message table",
+    function b(e, t) {
+      return (
+        t === void 0 && (t = !1),
+        o("WAWebCommonMsgUtils").isPlaceholderMsg(e.type)
+          ? Promise.resolve(e)
+          : o("WAWebModelStorageUtils")
+              .getStorage()
+              .lock(
+                ["message"],
+                async function (n) {
+                  var a = n[0],
+                    i = await a.get(e.id.toString());
+                  if (!i || (t && !v(i)))
+                    throw new _(
+                      "[messaging] updateMessage: msgId::" +
+                        e.id.toString() +
+                        ", Failed to find previous message row in message table",
+                    );
+                  if (
+                    !o("WAWebCommonMsgUtils").isPlaceholderMsg(i.type) &&
+                    !o("WAWebCommonMsgUtils").isFutureproofMsg(i.type) &&
+                    !o("WAWebCommonMsgUtils").isCallLogMsg(i.type)
+                  )
+                    throw (
+                      o("WALogger")
+                        .LOG(
+                          d ||
+                            (d = babelHelpers.taggedTemplateLiteralLoose([
+                              "updateMessage: msgId::",
+                              ", prev row not placeholder/futureproof",
+                            ])),
+                          e.id.toString(),
+                        )
+                        .tags("messaging"),
+                      new g()
+                    );
+                  var l = R(e, i, t);
+                  (i.t != null && (l.t = i.t),
+                    i.ack > e.ack && (l.ack = i.ack),
+                    i.serverStoreTimeMicros != null &&
+                      (l.serverStoreTimeMicros = i.serverStoreTimeMicros));
+                  var s = o("WAWebDBStoreMessage").addMsgMetadataToMsgRow({
+                    msg: o("WAWebDBMessageSerialization").dbRowFromMessage(l),
+                    chatId: e.id.remote.toString(),
+                    hasLink: o("WAWebLinkify").hasHttpLink(l),
+                    rowId: void 0,
+                    inChatMsgId: void 0,
+                    pendingReadReceipt: !1,
+                  });
+                  if (
+                    ((s.rowId = i.rowId),
+                    (s.internalId = i.internalId),
+                    S(s, i),
+                    (s.pendingReadReceipt =
+                      i.pendingReadReceipt ===
+                        o("WAWebDBMsgUtils").PendingReadReceiptType
+                          .MessageEdit && s.latestEditMsgKey == null
+                        ? o("WAWebDBMsgUtils").PendingReadReceiptType.Message
+                        : i.pendingReadReceipt),
+                    (s.pendingReadReceiptOrigin = o(
+                      "WAWebDBReadReceiptOriginBindings",
+                    ).getCarriedPendingReadReceiptOrigin(i, s)),
+                    s.rowId == null || s.internalId == null)
+                  )
+                    throw r("err")(
+                      "[messaging] updateMessage: msgId::" +
+                        e.id.toString() +
+                        ", missing rowId or internalId",
+                    );
+                  return (
+                    await a.createOrReplace(s),
+                    o("WAWebCommonMsgUtils").isPlaceholderMsg(i.type) &&
+                      o(
+                        "WAWebHandlePlaceholderWam",
+                      ).postPlaceholderActivityPopulateEvent([
+                        o("WAWebDBMessageSerialization").messageFromDbRow(i),
+                      ]),
+                    h([e]),
+                    l
                   );
-                if (
-                  !o("WAWebCommonMsgUtils").isPlaceholderMsg(a.type) &&
-                  !o("WAWebCommonMsgUtils").isFutureproofMsg(a.type) &&
-                  !o("WAWebCommonMsgUtils").isCallLogMsg(a.type)
-                )
-                  throw (
-                    o("WALogger")
-                      .LOG(
-                        d ||
-                          (d = babelHelpers.taggedTemplateLiteralLoose([
-                            "updateMessage: msgId::",
-                            ", prev row not placeholder/futureproof",
-                          ])),
-                        e.id.toString(),
-                      )
-                      .tags("messaging"),
-                    new g()
-                  );
-                var i = S(e, a);
-                (a.t != null && (i.t = a.t),
-                  a.ack > e.ack && (i.ack = a.ack),
-                  a.serverStoreTimeMicros != null &&
-                    (i.serverStoreTimeMicros = a.serverStoreTimeMicros));
-                var l = o("WAWebDBStoreMessage").addMsgMetadataToMsgRow({
-                  msg: o("WAWebDBMessageSerialization").dbRowFromMessage(i),
-                  chatId: e.id.remote.toString(),
-                  hasLink: o("WAWebLinkify").hasHttpLink(i),
-                  rowId: void 0,
-                  inChatMsgId: void 0,
-                  pendingReadReceipt: !1,
-                });
-                if (
-                  ((l.rowId = a.rowId),
-                  (l.internalId = a.internalId),
-                  v(l, a),
-                  (l.pendingReadReceipt =
-                    a.pendingReadReceipt ===
-                      o("WAWebDBMsgUtils").PendingReadReceiptType.MessageEdit &&
-                    l.latestEditMsgKey == null
-                      ? o("WAWebDBMsgUtils").PendingReadReceiptType.Message
-                      : a.pendingReadReceipt),
-                  (l.pendingReadReceiptOrigin = o(
-                    "WAWebDBReadReceiptOriginBindings",
-                  ).getCarriedPendingReadReceiptOrigin(a, l)),
-                  l.rowId == null || l.internalId == null)
-                )
-                  throw r("err")(
-                    "[messaging] updateMessage: msgId::" +
-                      e.id.toString() +
-                      ", missing rowId or internalId",
-                  );
-                return (
-                  await n.createOrReplace(l),
-                  o("WAWebCommonMsgUtils").isPlaceholderMsg(a.type) &&
-                    o(
-                      "WAWebHandlePlaceholderWam",
-                    ).postPlaceholderActivityPopulateEvent([
-                      o("WAWebDBMessageSerialization").messageFromDbRow(a),
-                    ]),
-                  h([e]),
-                  i
-                );
-              },
-              "updateMessage",
-            );
+                },
+                "updateMessage",
+              )
+      );
     }
-    function v(e, t) {
-      var n, r, o, a, i, l;
-      ((e.isStarred = (n = e.isStarred) != null ? n : t.isStarred),
-        (e.kicKey = (r = e.kicKey) != null ? r : t.kicKey),
-        (e.kicState = (o = e.kicState) != null ? o : t.kicState),
-        (e.kicTimestampMs =
-          (a = e.kicTimestampMs) != null ? a : t.kicTimestampMs),
-        (e.kicNotified = (i = e.kicNotified) != null ? i : t.kicNotified),
-        (e.keptCount = (l = e.keptCount) != null ? l : t.keptCount));
+    function v(e) {
+      return (
+        o("WAWebCommonMsgUtils").isCallLogMsg(e.type) &&
+        !o("WAWebDBStoreMsgsUtils").isCallsOnlyRow(e)
+      );
     }
     function S(e, t) {
-      var n;
+      (o("WAWebDBStoreMsgsUtils").applyPhoneHistoryCallPosition(
+        e,
+        o("WAWebDBStoreMsgsUtils").hasPhoneHistoryCallPosition(t),
+      ),
+        o("WAWebDBStoreMsgsUtils").carryLocalMessageUserState(e, t));
+    }
+    function R(e, t, n) {
+      var r, a;
       return e.kind === "callLog"
         ? babelHelpers.extends({}, e, {
+            viewMode: n
+              ? (r = t.viewMode) != null
+                ? r
+                : o("WAWebViewMode.flow").ViewModeType.VISIBLE
+              : e.viewMode,
             switchEntryCallLogTime: t.switchEntryCallLogTime,
             switchEntryEnded: t.switchEntryEnded,
             joinableCallId:
-              (n = e.joinableCallId) != null ? n : t.joinableCallId,
+              (a = e.joinableCallId) != null ? a : t.joinableCallId,
           })
         : babelHelpers.extends({}, e);
     }
-    function R(e) {
+    function L(e) {
       return o("WAWebSchemaMessage")
         .getMessageTable()
         .bulkGet(e)
@@ -301,7 +313,7 @@ __d(
             await Promise.all(r));
         });
     }
-    function L(e) {
+    function E(e) {
       return o("WAWebSchemaMessage")
         .getMessageTable()
         .bulkCreateOrMerge(
@@ -316,9 +328,9 @@ __d(
       (l.storeMessages = y),
       (l.updateExistingMessages = C),
       (l.updateMessage = b),
-      (l.keepUserStateOfPrevRow = v),
-      (l.starMessages = R),
-      (l.unstarMessages = L));
+      (l.keepUserStateOfPrevRow = S),
+      (l.starMessages = L),
+      (l.unstarMessages = E));
   },
   98,
 );

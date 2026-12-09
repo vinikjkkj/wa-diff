@@ -142,7 +142,7 @@ __d(
         for (; I.size >= n; ) {
           var r = I.keys().next().value;
           if (r == null) break;
-          te(r);
+          Z(r);
         }
       var o = S(t);
       return (n > 0 && I.set(t, o), o);
@@ -209,10 +209,10 @@ __d(
         e.config.useSimpleBandwidthEstimate,
         n.playerDimensions,
       );
-      return o == null ? null : ee(e, t, o);
+      return o == null ? null : J(e, t, o);
     }
     function M(e, t, n) {
-      return n == null ? null : ee(e, t, n.audioRepresentation);
+      return n == null ? null : J(e, t, n.audioRepresentation);
     }
     function w(t) {
       return {
@@ -272,13 +272,13 @@ __d(
     }
     function O(e, t, n) {
       var r = F(n);
-      r != null && ee(e, t, r);
+      r != null && J(e, t, r);
     }
     function B(e, t, n) {
       var r = t.filter(function (e) {
           return e.mimeType.indexOf("video") > -1;
         }),
-        o = j(e, r, {
+        o = G(e, r, {
           devicePixelRatio: n.devicePixelRatio,
           enableSmartPlayerStaticCapabilityFiltering:
             n.enableSmartPlayerStaticCapabilityFiltering,
@@ -296,7 +296,7 @@ __d(
     function W(e, t, n, r, o, a, i, l) {
       if (e.length === 0) return null;
       var s = e[0],
-        u = H(e, t, n, r, o, a, i, l),
+        u = U(e, t, n, r, o, a, i, l),
         c = u != null ? u : s;
       return c;
     }
@@ -312,15 +312,17 @@ __d(
           e.config.useSimpleBandwidthEstimate,
           r.playerDimensions,
         );
-      i != null && ee(e, t, i);
+      i != null && J(e, t, i);
     }
-    var U = 500,
-      V = 400;
-    function H(e, t, n, r, a, i, l, s) {
+    function U(e, t, n, r, a, i, l, s) {
       var u = e.map(function (e) {
-          return z(e, i);
+          return H(e, i);
         }),
-        c = s != null ? s : { height: U, width: V },
+        c =
+          s != null
+            ? s
+            : o("VideoPlayerNextgendashABR")
+                .VIDEO_PLAYER_NEXTGENDASH_ABR_DEFAULT_PLAYER_DIMENSIONS,
         d = o(
           "VideoPlayerNextgendashABR",
         ).evaluateVideoPlayerNextgendashABRForVideo(u, {
@@ -347,12 +349,12 @@ __d(
         });
       return p;
     }
-    function G(e, t) {
+    function V(e, t) {
       return !e || t == null
         ? null
         : o("QualityScoreUtils").parseQualityScoreCurve(t);
     }
-    function z(e, t) {
+    function H(e, t) {
       return {
         abrPolicyTags: [],
         bandwidth: e.bandwidth,
@@ -365,12 +367,12 @@ __d(
           ),
         ),
         playbackResolutionCsvqmScoreCurve: e.playbackResolutionCSVQM,
-        playbackResolutionCsvqmScoreCurveParsed: G(
+        playbackResolutionCsvqmScoreCurveParsed: V(
           t,
           e.playbackResolutionCSVQM,
         ),
         playbackResolutionMosScoreCurve: e.playbackResolutionMOS,
-        playbackResolutionMosScoreCurveParsed: G(t, e.playbackResolutionMOS),
+        playbackResolutionMosScoreCurveParsed: V(t, e.playbackResolutionMOS),
         qualityLabel: null,
         representationId: o(
           "VideoPlayerNextgendashManifestParser",
@@ -389,7 +391,7 @@ __d(
         width: e.width,
       };
     }
-    function j(e, t, n) {
+    function G(e, t, n) {
       var r = t.filter(function (t) {
           var n = o(
             "VideoPlayerNextgendashMediaUtils",
@@ -412,7 +414,7 @@ __d(
             "VideoPlayerNextgendashDecodeCapabilityMatcher",
           ).isVideoPlayerNextgendashRepresentationPlayable(
             n.smartPlayerVideoDecodeCapabilities,
-            z(e, !1),
+            H(e, !1),
           );
         });
         i.length > 0 && (a = i);
@@ -429,11 +431,11 @@ __d(
         });
       return s.length > 0 ? s : l.length > 0 ? [l[0]] : [];
     }
-    function K(e, t, n) {
+    function z(e, t, n) {
       var r = e.get(t);
       r && e.set(t, babelHelpers.extends({}, r, { resultState: n }));
     }
-    function Q(e, t, n) {
+    function j(e, t, n) {
       if (!e) return n;
       try {
         var r = new URL(n);
@@ -449,7 +451,7 @@ __d(
         return n;
       }
     }
-    function X(e, t) {
+    function K(e, t) {
       var n = e.timing,
         r = n.bodyDurationMs,
         o = n.requestToHeadersMs,
@@ -473,7 +475,7 @@ __d(
             },
           };
     }
-    function Y(e) {
+    function Q(e) {
       if (!e.abortController.signal.aborted) {
         e.abortController.abort();
         var t = e.nativeTransfer;
@@ -481,7 +483,7 @@ __d(
           (e.resultState.resultState === "pending" && t.cancel(), t.release());
       }
     }
-    function J(e) {
+    function X(e) {
       if (!(e == null || !Number.isSafeInteger(e) || e <= 0)) {
         var t = 0,
           n = [];
@@ -516,13 +518,13 @@ __d(
             if (t <= r) break;
             (i.delete(l),
               (t -= (a = s.nativeExpectedBodyBytes) != null ? a : 0),
-              Y(s));
+              Q(s));
           }
         }
       }
     }
-    function Z(t, r, a, i, l) {
-      var s = Q(
+    function Y(t, r, a, i, l) {
+      var s = j(
           t.config.enablePrefetchCacheKeyNormalization,
           t.config.enableFBPrefetchCacheKeyNormalization,
           a,
@@ -547,7 +549,7 @@ __d(
                   },
           });
         }
-        _ != null && (r.delete(s), Y(_));
+        _ != null && (r.delete(s), Q(_));
         var y = new AbortController();
         if (
           l == null ||
@@ -578,7 +580,7 @@ __d(
             },
           };
         }
-        J(l);
+        X(l);
         var b = o(
             "VideoPlayerNextgendashStateMachine",
           ).skipAutoDisposeInsideThisObject(
@@ -592,12 +594,12 @@ __d(
                 i = { resultState: "has_native_body" };
               if (
                 (((n = r.get(s)) == null ? void 0 : n.nativeTransfer) === b &&
-                  K(r, s, i),
+                  z(r, s, i),
                 t.config.enablePrefetchBandwidthSampling &&
                   o.status >= 200 &&
                   o.status < 300)
               ) {
-                var l = X(a, t.host.clock());
+                var l = K(a, t.host.clock());
                 l != null && t.host.networkDiagnosticsUpdate(l);
               }
               return i;
@@ -614,7 +616,7 @@ __d(
                 };
               if (((n = r.get(s)) == null ? void 0 : n.nativeTransfer) === b) {
                 var i = r.get(s);
-                (i != null && Y(i), K(r, s, a));
+                (i != null && Q(i), z(r, s, a));
               }
               return a;
             },
@@ -636,7 +638,7 @@ __d(
             .fetch(t, a, { signal: R.signal })
             .then(function (n) {
               var o = { response: n, resultState: "has_response" };
-              (K(r, s, o), e(o), d(t));
+              (z(r, s, o), e(o), d(t));
             })
             .catch(function (n) {
               var i = {
@@ -647,7 +649,7 @@ __d(
                 ),
                 resultState: "errored",
               };
-              (K(r, s, i), e(i), p(a), d(t));
+              (z(r, s, i), e(i), p(a), d(t));
             });
         }),
         E = {
@@ -657,7 +659,7 @@ __d(
         };
       return (r.set(s, E), E);
     }
-    function ee(t, r, a) {
+    function J(t, r, a) {
       var i = [].concat(a.segments),
         l = [],
         s = [];
@@ -675,7 +677,7 @@ __d(
                 ).makeByteRangeFromStartEndByteIndex(t, u.start, c.end),
               ),
             ),
-            m = Z(t, r, d, a.representationID, c.end - u.start + 1);
+            m = Y(t, r, d, a.representationID, c.end - u.start + 1);
           (l.push(m.resultState.resultPromise),
             s.push({ url: d, value: m }),
             i.shift(),
@@ -703,7 +705,7 @@ __d(
                 ).makeByteRangeFromStartEndByteIndex(t, e.start, e.end),
               ),
             ),
-            i = Z(t, r, n, a.representationID, e.end - e.start + 1);
+            i = Y(t, r, n, a.representationID, e.end - e.start + 1);
           (l.push(i.resultState.resultPromise), s.push({ url: n, value: i }));
         }),
         {
@@ -711,13 +713,13 @@ __d(
             s.forEach(function (e) {
               var n = e.url,
                 o = e.value,
-                a = Q(
+                a = j(
                   t.config.enablePrefetchCacheKeyNormalization,
                   t.config.enableFBPrefetchCacheKeyNormalization,
                   n,
                 ),
                 i = r.get(a);
-              Y(
+              Q(
                 o.nativeTransfer != null &&
                   i != null &&
                   i.nativeTransfer === o.nativeTransfer
@@ -730,12 +732,12 @@ __d(
         }
       );
     }
-    function te(e) {
+    function Z(e) {
       I.delete(e);
       var t = _.get(e);
       (t != null &&
         (t.forEach(function (e) {
-          Y(e);
+          Q(e);
         }),
         t.clear(),
         _.delete(e)),
@@ -743,7 +745,7 @@ __d(
         k.delete(e),
         h.delete(e));
     }
-    function ne(e, t) {
+    function ee(e, t) {
       var n = _.get(t),
         r = new Set();
       if (
@@ -768,10 +770,10 @@ __d(
           }
         : null;
     }
-    function re(e, t) {
+    function te(e, t) {
       t.size === 0 && _.delete(e);
     }
-    function oe(e, t) {
+    function ne(e, t) {
       t != null
         ? e.logging.log(e, {
             odsCall: {
@@ -790,10 +792,10 @@ __d(
             type: "ods_call",
           });
     }
-    function ae(e, t, n, r) {
+    function re(e, t, n, r) {
       if ((r === void 0 && (r = e.host.nativeMedia != null), r)) {
         var a = _.get(t),
-          i = Q(
+          i = j(
             e.config.enablePrefetchCacheKeyNormalization,
             e.config.enableFBPrefetchCacheKeyNormalization,
             n,
@@ -801,7 +803,7 @@ __d(
           l = a == null ? void 0 : a.get(i),
           s = null;
         if (a != null && l != null) {
-          (a.delete(i), re(t, a));
+          (a.delete(i), te(t, a));
           var u = l.nativeTransfer;
           u != null &&
           !l.abortController.signal.aborted &&
@@ -812,12 +814,12 @@ __d(
                   "VideoPlayerNextgendashStateMachine",
                 ).skipAutoDisposeInsideThisObject(u.adopt()),
               }))
-            : Y(l);
+            : Q(l);
         }
-        return (oe(e, s), s);
+        return (ne(e, s), s);
       }
       var c = _.get(t),
-        m = Q(
+        m = j(
           e.config.enablePrefetchCacheKeyNormalization,
           e.config.enableFBPrefetchCacheKeyNormalization,
           n,
@@ -833,7 +835,7 @@ __d(
           ((p = c.get(m)),
           p != null &&
             p.nativeTransfer != null &&
-            (Y(p), c.delete(m), re(t, c), (p = null)),
+            (Q(p), c.delete(m), te(t, c), (p = null)),
           p != null))
       ) {
         var g = p.resultState;
@@ -870,7 +872,7 @@ __d(
               },
             );
         }
-        (g.resultState === "errored" && (p = null), c.delete(m), re(t, c));
+        (g.resultState === "errored" && (p = null), c.delete(m), te(t, c));
       }
       if (p == null && e.config.prefetchCacheReplaySize > 0 && !f) {
         var S = v(t, m);
@@ -893,7 +895,7 @@ __d(
               type: "ods_call",
             });
       }
-      return (d(e), oe(e, p), p);
+      return (d(e), ne(e, p), p);
     }
     ((l.getVideoPlayerNextgendashPrefetchKeyForSink = s),
       (l.getPrefetchCacheStatsForKey = y),
@@ -902,13 +904,13 @@ __d(
       (l.initiatePrefetch = L),
       (l.getPrefetchTasks = P),
       (l.processPrefetchTask = A),
-      (l.internal_filterVideoRepresentations = j),
-      (l.computeVideoPlayerNextgendashNativeNetworkDiagnosticsSample = X),
-      (l.evictVideoPlayerNextgendashNativePrefetchesForRequest = J),
-      (l.internal_startFetchForPrefetch = Z),
-      (l.releasePrefetchKey = te),
-      (l.getCachedRepresentationsForPrefetchKey = ne),
-      (l.getCachedValueForPrefetchKeyAndURL = ae));
+      (l.internal_filterVideoRepresentations = G),
+      (l.computeVideoPlayerNextgendashNativeNetworkDiagnosticsSample = K),
+      (l.evictVideoPlayerNextgendashNativePrefetchesForRequest = X),
+      (l.internal_startFetchForPrefetch = Y),
+      (l.releasePrefetchKey = Z),
+      (l.getCachedRepresentationsForPrefetchKey = ee),
+      (l.getCachedValueForPrefetchKeyAndURL = re));
   },
   98,
 );
