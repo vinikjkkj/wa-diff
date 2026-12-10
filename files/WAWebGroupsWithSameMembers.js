@@ -9,7 +9,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     function e(e, t) {
       return r("WAWebGroupMetadataCollection").filter(function (n) {
-        return n.subject === t && s(n, e);
+        return (t == null || n.subject === t) && s(n, e);
       });
     }
     function s(e, t) {

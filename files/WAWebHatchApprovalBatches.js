@@ -9,6 +9,7 @@ __d(
     function l(e) {
       return (
         e.isExclusive ||
+        e.isPurchase === !0 ||
         e.payloadType === "browser_task_confirmation" ||
         e.payloadType === "purchase_preapproval" ||
         e.credentialSelection != null

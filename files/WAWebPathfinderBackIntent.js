@@ -3,6 +3,7 @@ __d(
   [
     "WAWebPathfinderEditingStartBinding",
     "WAWebPathfinderHeldBackSurface",
+    "WAWebPathfinderUserTouch",
     "gkx",
     "justknobx",
   ],
@@ -18,10 +19,12 @@ __d(
     }
     function _(e) {
       (o("WAWebPathfinderEditingStartBinding").noteFocusKey(e),
-        !(!g() || u.has(e.key)) &&
-          (e.key === "Escape" && !e.isComposing && e.keyCode !== c
-            ? h(e.target)
-            : (d = null)));
+        !u.has(e.key) &&
+          (o("WAWebPathfinderUserTouch").noteTapCauseKey(),
+          g() &&
+            (e.key === "Escape" && !e.isComposing && e.keyCode !== c
+              ? h(e.target)
+              : (d = null))));
     }
     function f(t) {
       if (g()) {

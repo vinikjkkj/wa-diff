@@ -88,7 +88,7 @@ __d(
             _.logMCMigrationRegression(S, R));
           var L = this.$1,
             E = o("WAWebWamMsgUtils").getWamBotTypeWid(L, t.invokedBotWid);
-          this.$2 = new (o("WAWebMessageSendWamEvent").MessageSendWamEvent)({
+          ((this.$2 = new (o("WAWebMessageSendWamEvent").MessageSendWamEvent)({
             messageType: o("WAWebWamMsgUtils").getWamMessageType(t),
             messageMediaType: o("WAWebWamMsgUtils").getWamMediaType(t),
             pairedMediaType: o(
@@ -121,7 +121,8 @@ __d(
               o("WAWebMsgGetters").getType(t) ===
               o("WAWebMsgType").MSG_TYPE.COMMENT,
             messageIsInvisible: o("WAWebWamMsgUtils").isWamInvisibleMessage(t),
-          });
+          })),
+            this.$11());
           var k = o("WAWebMsgGetters").getIsGroupMsg(t),
             I = o("WAWebMsgGetters").getIsNewsletterMsg(t),
             T = t.to.isStatus(),
@@ -297,7 +298,15 @@ __d(
                 (this.$2.participantCount = t.participantCount),
               t.deviceCount != null && (this.$2.deviceCount = t.deviceCount),
               t.deviceSizeBucket != null &&
-                (this.$2.deviceSizeBucket = t.deviceSizeBucket));
+                (this.$2.deviceSizeBucket = t.deviceSizeBucket),
+              this.$11(t));
+          }),
+          (n.$11 = function (t) {
+            var e = o("WAWebWamMsgUtils").getWamBotChatEncryptionType(
+              this.$1,
+              t,
+            );
+            e != null && (this.$2.encryptionType = e);
           }),
           (n.setMessageDistributionType = function (t) {
             this.$2.messageDistributionType = t;
@@ -339,9 +348,9 @@ __d(
                     .MESSAGE_SEND_RESULT_TYPE.OK),
               (this.$2.messageSendResultIsTerminal = this.$4),
               this.$4 && (this.$2.weight = 0),
-              this.$11(),
+              this.$12(),
               this.$7(),
-              this.$12());
+              this.$13());
           }),
           (n.postFailure = function (t) {
             var e = t.isTerminal,
@@ -355,11 +364,11 @@ __d(
               (this.$2.messageSendResultIsTerminal = e),
               (this.$5 = e),
               (this.$2.weight = 0),
-              this.$11(),
+              this.$12(),
               this.$8(a, e),
-              this.$13(a, n, r));
+              this.$14(a, n, r));
           }),
-          (n.$12 = function () {
+          (n.$13 = function () {
             var e = this.$9;
             e == null ||
               this.$10 ||
@@ -371,7 +380,7 @@ __d(
               ),
               e.endSuccess());
           }),
-          (n.$13 = function (t, n, r) {
+          (n.$14 = function (t, n, r) {
             var e = this.$9;
             e == null ||
               this.$10 ||
@@ -383,7 +392,7 @@ __d(
                 ),
               }));
           }),
-          (n.$14 = function () {
+          (n.$15 = function () {
             new (o("WAWebRevokeMessageSendWamEvent").RevokeMessageSendWamEvent)(
               {
                 messageSendResultIsTerminal: this.$5,
@@ -395,7 +404,7 @@ __d(
               },
             ).commit();
           }),
-          (n.$15 = function () {
+          (n.$16 = function () {
             new (o("WAWebEditMessageSendWamEvent").EditMessageSendWamEvent)({
               messageSendResultIsTerminal: this.$5,
               messageType: this.$2.messageType,
@@ -407,7 +416,7 @@ __d(
               mediaType: this.$6,
             }).commit();
           }),
-          (n.$11 = function () {
+          (n.$12 = function () {
             if (this.$3) {
               o("WALogger").WARN(
                 m ||
@@ -428,9 +437,9 @@ __d(
               this.$2.messageIsRevoke &&
                 this.$2.messageType !==
                   o("WAWebWamEnumMessageType").MESSAGE_TYPE.STATUS &&
-                this.$14(),
+                this.$15(),
               this.$2.editType !==
-                o("WAWebWamEnumEditType").EDIT_TYPE.NOT_EDITED && this.$15());
+                o("WAWebWamEnumEditType").EDIT_TYPE.NOT_EDITED && this.$16());
           }),
           t
         );

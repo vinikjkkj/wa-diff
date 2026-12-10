@@ -27,6 +27,7 @@ __d(
     "WAWebVoipCallStateUtils",
     "WAWebVoipEventConstants",
     "WAWebVoipGatingUtils",
+    "WAWebVoipIncomingRingUiHiddenState",
     "WAWebVoipQplHelpers",
     "WAWebVoipTransferredCallRegistry",
     "WAWebVoipUiDocPipPortalContainer.react",
@@ -124,7 +125,10 @@ __d(
         : e;
     }
     function Z() {
-      return K ? !1 : ((K = !0), !0);
+      return (
+        o("WAWebVoipIncomingRingUiHiddenState").setIncomingRingUiHidden(!0),
+        K ? !1 : ((K = !0), !0)
+      );
     }
     function ee() {
       (V == null || V(),
@@ -201,6 +205,7 @@ __d(
         : "unknown";
     }
     function se() {
+      o("WAWebVoipIncomingRingUiHiddenState").setIncomingRingUiHidden(!1);
       var t = r("WAWebCallCollection").activeCall;
       if (t != null && !o("WAWebVoipGatingUtils").isWebCallingUiEnabled()) {
         X();
@@ -413,7 +418,10 @@ __d(
                 !o(
                   "WAWebMuteCollection",
                 ).MuteCollection.getGlobalCallNotifications());
-          if (L)
+          if (
+            (o("WAWebVoipIncomingRingUiHiddenState").setIncomingRingUiHidden(I),
+            L)
+          )
             if (o("WAWebVoipCallStateUtils").isCallActive(E))
               (j == null || j(), (j = null), ee());
             else {
@@ -450,11 +458,20 @@ __d(
                 O = function () {
                   var e = t.getState();
                   if (o("WAWebVoipCallStateUtils").isCallConnecting(e)) {
-                    (j == null || j(), (j = null), F(), w());
+                    (o(
+                      "WAWebVoipIncomingRingUiHiddenState",
+                    ).setIncomingRingUiHidden(!1),
+                      j == null || j(),
+                      (j = null),
+                      F(),
+                      w());
                     return;
                   }
                   o("WAWebVoipCallStateUtils").isCallActive(e) &&
-                    (j == null || j(),
+                    (o(
+                      "WAWebVoipIncomingRingUiHiddenState",
+                    ).setIncomingRingUiHidden(!1),
+                    j == null || j(),
                     (j = null),
                     ee(),
                     F(),

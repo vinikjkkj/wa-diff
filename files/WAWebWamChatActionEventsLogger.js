@@ -32,7 +32,7 @@ __d(
             .sendLogs("chat-action-meta-ai-log-failed");
         });
     }
-    ((l.logChatActionEvent = s), (l.logChatActionEventWithMetaAiFields = u));
+    ((l.logChatActionEvent = s), (l.logChatActionEventWithCapturedFields = u));
   },
   98,
 );

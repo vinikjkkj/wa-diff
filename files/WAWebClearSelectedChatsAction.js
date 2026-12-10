@@ -2,10 +2,10 @@ __d(
   "WAWebClearSelectedChatsAction",
   [
     "fbt",
+    "WAWebAiChatActionLogger",
     "WAWebBulkChatAction",
     "WAWebChatGetters",
     "WAWebClearChatUtils",
-    "WAWebMetaAiChatActionLogger",
     "WAWebQbmThreadLevelActionLogEventLazy",
     "WAWebWamChatActionEventsLogger",
     "WAWebWamChatPSALogger",
@@ -35,9 +35,9 @@ __d(
               t,
               "CLEAR",
             );
-            var e = o(
-                "WAWebMetaAiChatActionLogger",
-              ).captureMetaAiChatActionFields(t.id),
+            var e = o("WAWebAiChatActionLogger").captureAiChatActionFields(
+                t.id,
+              ),
               r = t.unreadCount,
               i = o("WAWebClearChatUtils").initClearChat(t, n),
               l = o("WAWebClearChatUtils").finalizeClearChat(t, i, r);
@@ -46,7 +46,7 @@ __d(
               await l,
               o(
                 "WAWebWamChatActionEventsLogger",
-              ).logChatActionEventWithMetaAiFields(
+              ).logChatActionEventWithCapturedFields(
                 {
                   chatActionEntryPoint: a,
                   chatActionType: o("WAWebWamEnumChatActionType")

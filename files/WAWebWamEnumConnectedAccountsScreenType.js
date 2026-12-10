@@ -1,0 +1,28 @@
+__d(
+  "WAWebWamEnumConnectedAccountsScreenType",
+  [],
+  function (t, n, r, o, a, i) {
+    var e = Object.freeze({
+      CONNECTED_ACCOUNTS_HOME: 1,
+      LINKED_FB_PAGE: 2,
+      LINKED_IG_ACCOUNT: 3,
+      FB_LINKING_NUX: 4,
+      FB_PAGE_SELECTION: 5,
+      FB_LINKING_ENTRY_POINT: 6,
+      IG_LINKING_ENTRY_POINT: 7,
+      IG_CONNECT_DIALOG: 8,
+      IG_LINKING_NUX: 9,
+      IG_NATIVE_AUTH_ACCOUNT_PICKER: 10,
+      DISCONNECT_DIALOG: 11,
+      FB_CONNECT_DIALOG: 12,
+      IG_LINK_AND_RESERVE_USERNAME: 13,
+      FB_UNLINK_BOTTOM_SHEET: 14,
+      IG_UNLINK_BOTTOM_SHEET: 15,
+      FB_ONE_CLICK_CONFIRMATION: 16,
+      FB_LINK_AND_RESERVE_USERNAME: 17,
+      ONBOARDING_DETOUR_BLOCK: 18,
+    });
+    i.CONNECTED_ACCOUNTS_SCREEN_TYPE = e;
+  },
+  66,
+);

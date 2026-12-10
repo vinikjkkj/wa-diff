@@ -46,25 +46,36 @@ __d(
         d
       );
     }
-    function _(e) {
+    function _(e, t) {
       return (
         o("WAWebBackendRuntime").isWebDiBackendEnabled()
-          ? o("WAWebBackendRuntime").runtime(
-              o("WAWebGroupMembershipRequestsService")
-                .GroupMembershipRequestsService,
-            ).queryAndUpdateGroupMembershipApprovalRequests
-          : o("WAWebGroupGetMembershipApprovalRequestsJob")
-              .queryAndUpdateGroupMembershipApprovalRequests
-      )(e).catch(function (e) {
-        o("WALogger")
-          .WARN(
-            s ||
-              (s = babelHelpers.taggedTemplateLiteralLoose([
-                "refreshGroupPendingRequests: failed to query join requests",
-              ])),
-          )
-          .catching(r("getErrorSafe")(e));
-      });
+          ? o("WAWebBackendRuntime")
+              .runtime(
+                o("WAWebGroupMembershipRequestsService")
+                  .GroupMembershipRequestsService,
+              )
+              .queryAndUpdateGroupMembershipApprovalRequests(e, t)
+          : o(
+              "WAWebGroupGetMembershipApprovalRequestsJob",
+            ).queryAndUpdateGroupMembershipApprovalRequests(e, void 0, t)
+      ).then(
+        function () {
+          return !0;
+        },
+        function (e) {
+          return (
+            o("WALogger")
+              .WARN(
+                s ||
+                  (s = babelHelpers.taggedTemplateLiteralLoose([
+                    "refreshGroupPendingRequests: failed to query join requests",
+                  ])),
+              )
+              .catching(r("getErrorSafe")(e)),
+            !1
+          );
+        },
+      );
     }
     function f(e) {
       return (

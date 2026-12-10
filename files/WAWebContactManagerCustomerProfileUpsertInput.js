@@ -12,7 +12,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e;
     function s(t, n) {
-      var r = { lid: p(t) };
+      var r = { lid: _(t) };
       e: {
         var a = n;
         if (
@@ -21,7 +21,7 @@ __d(
           "value" in a
         ) {
           var i = a.value;
-          r.email = c(i);
+          r.email = d(i);
           break e;
         }
         if (
@@ -30,7 +30,7 @@ __d(
           "value" in a
         ) {
           var l = a.value;
-          r.address = c(l);
+          r.address = d(l);
           break e;
         }
         if (
@@ -55,8 +55,8 @@ __d(
           a.field === "leadStage" &&
           "value" in a
         ) {
-          var _ = a.value;
-          r.lead_stage = _ != null ? String(_) : null;
+          var c = a.value;
+          r.lead_stage = c != null ? String(c) : null;
           break e;
         }
         if (
@@ -65,7 +65,7 @@ __d(
           "value" in a
         ) {
           var f = a.value;
-          r.order_preferences = m(f);
+          r.order_preferences = p(f);
           break e;
         }
         if (
@@ -83,7 +83,7 @@ __d(
           "value" in a
         ) {
           var h = a.value;
-          r.confirmed_appointment_date = c(h);
+          r.confirmed_appointment_date = d(h);
           break e;
         }
         if (
@@ -92,7 +92,7 @@ __d(
           "value" in a
         ) {
           var y = a.value;
-          r.last_order = d(y) ? null : y;
+          r.last_order = m(y) ? null : y;
           break e;
         }
         if (
@@ -126,7 +126,7 @@ __d(
       return r;
     }
     function u(e, t) {
-      var n = { lid: p(e) };
+      var n = { lid: _(e) };
       t.leadStage != null && (n.lead_stage = String(t.leadStage));
       for (var r of ["name", "email", "address"]) {
         var a = t[r];
@@ -140,19 +140,27 @@ __d(
         )),
         i.ifMatch != null && (n.if_match = i.ifMatch));
       var l = t.lastOrderDescription;
-      l != null && !d(l) && (n.last_order = l);
+      l != null && !m(l) && (n.last_order = l);
       var s = o(
         "WAWebCustomerManagerCustomerProfileDecoders",
       ).fromProfileAcquisitionSourceId(t.acquisitionSource);
       return (s != null && (n.acquisition_source = s), n);
     }
-    function c(e) {
-      return e == null || e === "" ? null : e;
+    function c(e, t) {
+      return {
+        custom_field_values: t.map(function (e) {
+          return babelHelpers.extends({}, e);
+        }),
+        lid: _(e),
+      };
     }
     function d(e) {
-      return e == null || e.trim() === "";
+      return e == null || e === "" ? null : e;
     }
     function m(e) {
+      return e == null || e.trim() === "";
+    }
+    function p(e) {
       return e != null
         ? o("WAWebCustomerOrderPreferences").toOrderPreferences(e)
         : o(
@@ -161,7 +169,7 @@ __d(
             return "";
           });
     }
-    function p(e) {
+    function _(e) {
       var t = o("WAJids").validateLidUserJid(e);
       if (t == null)
         throw r("err")(
@@ -169,7 +177,9 @@ __d(
         );
       return t;
     }
-    ((l.buildFieldUpdateInput = s), (l.buildUpsertInput = u));
+    ((l.buildFieldUpdateInput = s),
+      (l.buildUpsertInput = u),
+      (l.buildCustomFieldValuesInput = c));
   },
   98,
 );

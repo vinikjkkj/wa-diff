@@ -2,78 +2,54 @@ __d(
   "WebBloksCDSModalContainer",
   [
     "WebBloksCDSBottomSheetContainer.react",
+    "WebBloksCDSHostDrawsHeaderContext",
     "WebBloksCDSScreenModeContext.react",
     "WebBloksCDSWrapperImpl.react",
     "WebBloksComponentContext",
     "react",
-    "react-compiler-runtime",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s = e || (e = o("react"));
-    function u(e) {
+      s = e || (e = o("react")),
+      u = e.useContext;
+    function c(e) {
       var t,
-        n = o("react-compiler-runtime").c(13),
-        a = e.children,
-        i = e.containerConfig,
-        l = o("WebBloksComponentContext").useWebBloksContext(),
-        u = l.bloksContext,
-        c = l.renderNode,
-        d = i.backgroundOverlayColor,
-        m = i.navbar,
-        p = (t = i.mode) != null ? t : "full_sheet",
-        _;
-      n[0] !== m || n[1] !== c
-        ? ((_ = m != null ? c(m) : null), (n[0] = m), (n[1] = c), (n[2] = _))
-        : (_ = n[2]);
-      var f = _,
+        n = e.children,
+        a = e.containerConfig,
+        i = o("WebBloksComponentContext").useWebBloksContext(),
+        l = i.bloksContext,
+        c = i.renderNode,
+        d = a.backgroundOverlayColor,
+        m = a.navbar,
+        p = (t = a.mode) != null ? t : "full_sheet",
+        _ = u(r("WebBloksCDSHostDrawsHeaderContext")),
+        f = m != null && !_ ? c(m) : null,
         g = [
           "half_sheet",
           "flexible_sheet",
           "auto_sheet",
           "full_sheet",
         ].includes(p),
-        h;
-      n[3] !== d || n[4] !== a || n[5] !== f
-        ? ((h = s.jsx(r("WebBloksCDSWrapperImpl.react"), {
-            backgroundOverlayColor: d,
-            header: f,
-            content: a,
-            shouldRenderGradient: !1,
+        h = s.jsx(r("WebBloksCDSWrapperImpl.react"), {
+          backgroundOverlayColor: d,
+          header: f,
+          content: n,
+          shouldRenderGradient: !1,
+        });
+      return (
+        g &&
+          (h = s.jsx(r("WebBloksCDSScreenModeContext.react").Provider, {
+            value: p,
+            children: s.jsx(r("WebBloksCDSBottomSheetContainer.react"), {
+              context: l,
+              children: h,
+            }),
           })),
-          (n[3] = d),
-          (n[4] = a),
-          (n[5] = f),
-          (n[6] = h))
-        : (h = n[6]);
-      var y = h;
-      if (g) {
-        var C;
-        n[7] !== u || n[8] !== y
-          ? ((C = s.jsx(r("WebBloksCDSBottomSheetContainer.react"), {
-              context: u,
-              children: y,
-            })),
-            (n[7] = u),
-            (n[8] = y),
-            (n[9] = C))
-          : (C = n[9]);
-        var b;
-        (n[10] !== p || n[11] !== C
-          ? ((b = s.jsx(r("WebBloksCDSScreenModeContext.react").Provider, {
-              value: p,
-              children: C,
-            })),
-            (n[10] = p),
-            (n[11] = C),
-            (n[12] = b))
-          : (b = n[12]),
-          (y = b));
-      }
-      return y;
+        h
+      );
     }
-    l.default = u;
+    ((c.displayName = c.name + " [from " + i.id + "]"), (l.default = c));
   },
   98,
 );

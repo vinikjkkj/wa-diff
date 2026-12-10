@@ -68,75 +68,80 @@ __d(
     }
     function b() {
       return o("WAWebABProps").getABPropConfigValue(
-        "wabai_message_rendering_enabled",
+        "ai_3p_bot_creation_disabled",
       );
     }
     function v() {
       return o("WAWebABProps").getABPropConfigValue(
-        "ai_forward_attribution_enabled",
+        "wabai_message_rendering_enabled",
       );
     }
     function S() {
       return o("WAWebABProps").getABPropConfigValue(
-        "ai_subscription_metering_enabled",
+        "ai_forward_attribution_enabled",
       );
     }
     function R() {
-      return o("WAWebABProps").getABPropConfigValue("ai_subscription_enabled");
+      return o("WAWebABProps").getABPropConfigValue(
+        "ai_subscription_metering_enabled",
+      );
     }
     function L() {
+      return o("WAWebABProps").getABPropConfigValue("ai_subscription_enabled");
+    }
+    function E() {
       return (
         o("WAWebABProps").getABPropConfigValue("ai_subscription_enabled") &&
         o("WAWebABProps").getABPropConfigValue("wa_meta_one_enabled")
       );
     }
-    function E() {
+    function k() {
       return o("WAWebABProps").getABPropConfigValue(
         "ai_account_linking_enabled",
       );
     }
-    function k() {
+    function I() {
       return o("WAWebABProps").getABPropConfigValue(
         "ai_chat_threads_infra_enabled",
       );
     }
-    function I() {
+    function T() {
       return o("WAWebABProps").getABPropConfigValue(
         "ai_rich_response_forward_receiving_enabled",
       );
     }
-    function T() {
+    function D() {
       return o("WAWebABProps").getABPropConfigValue(
         "ai_rich_response_forward_media_receiving_enabled",
       );
     }
-    function D() {
+    function x() {
       return o("WAWebABProps").getABPropConfigValue(
         "ai_rich_response_forward_sending_enabled",
       );
     }
-    function x() {
+    function $() {
       return o("WAWebABProps").getABPropConfigValue(
         "ai_rich_response_source_reporting_long_press_enabled",
       );
     }
-    function $() {
+    function P() {
       return o("WAWebABProps").getABPropConfigValue(
         "ai_rich_response_jarvis_forward_sending_enabled",
       );
     }
-    function P() {
+    function N() {
       return o("WAWebABProps").getABPropConfigValue(
         "ai_rich_response_jarvis_forward_receiving_enabled",
       );
     }
-    function N(e) {
+    function M(e) {
       return o("WAWebBotUtils").isMetaAiBot(e.from) && r("justknobx")._("5352");
     }
-    function M() {
+    function w() {
       return r("justknobx")._("8783");
     }
-    function w() {
+    function A() {
       return r("justknobx")._("8946");
     }
     ((l.setBonsaiUserLanguage = c),
@@ -146,22 +151,23 @@ __d(
       (l.isBotEnabled = h),
       (l.isBizBot3pEnabled = y),
       (l.is3pAgentProductEnabled = C),
-      (l.isBizBot1pEnabled = b),
-      (l.isAiForwardAttributionEnabled = v),
-      (l.isAiSubscriptionMeteringEnabled = S),
-      (l.isAiSubscriptionEnabled = R),
-      (l.isAiSubscriptionPurchaseCtaEnabled = L),
-      (l.isAiAccountLinkingEnabled = E),
-      (l.isAiChatThreadsInfraEnabled = k),
-      (l.isRichResponseForwardReceivingEnabled = I),
-      (l.isRichResponseForwardMediaReceivingEnabled = T),
-      (l.isRichResponseForwardSendingEnabled = D),
-      (l.isRichResponseSourceReportingEnabled = x),
-      (l.isRichResponseJarvisForwardSendingEnabled = $),
-      (l.isRichResponseJarvisForwardReceivingEnabled = P),
-      (l.isLoadingMediaMessagesEnabled = N),
-      (l.isAiResponseLoggingKilled = M),
-      (l.isBotInteractionQplKilled = w));
+      (l.isAgentCreationDisabled = b),
+      (l.isBizBot1pEnabled = v),
+      (l.isAiForwardAttributionEnabled = S),
+      (l.isAiSubscriptionMeteringEnabled = R),
+      (l.isAiSubscriptionEnabled = L),
+      (l.isAiSubscriptionPurchaseCtaEnabled = E),
+      (l.isAiAccountLinkingEnabled = k),
+      (l.isAiChatThreadsInfraEnabled = I),
+      (l.isRichResponseForwardReceivingEnabled = T),
+      (l.isRichResponseForwardMediaReceivingEnabled = D),
+      (l.isRichResponseForwardSendingEnabled = x),
+      (l.isRichResponseSourceReportingEnabled = $),
+      (l.isRichResponseJarvisForwardSendingEnabled = P),
+      (l.isRichResponseJarvisForwardReceivingEnabled = N),
+      (l.isLoadingMediaMessagesEnabled = M),
+      (l.isAiResponseLoggingKilled = w),
+      (l.isBotInteractionQplKilled = A));
   },
   98,
 );

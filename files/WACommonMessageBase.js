@@ -1,1 +1,39 @@
-__d("WACommonMessageBase",["WAFrankingTypes","WATimeUtils"],(function(t,n,r,o,a,i,l){"use strict";function e(e){var t,n,r=e.folderMixin,a=e.frankingMixin,i=e.id,l=e.metaHideDecryptionPlaceholderMixin,s=e.offlineMixin,u=e.t,c=a==null?void 0:a.frankingReportingTagElementValue,d=a==null||(t=a.clientFrankingTagMixin)==null?void 0:t.frankingFrankingTagElementValue;return{stanzaId:i,serverTs:o("WATimeUtils").castToUnixTime(u),offline:s==null?void 0:s.offline,fbFolderId:r==null?void 0:r.folderId,hideDecryptionFailure:(l==null?void 0:l.metaDecryptFail)==="hide",frankingTag:d==null?null:o("WAFrankingTypes").castToFrankingTag(d),reportingTag:c==null?null:o("WAFrankingTypes").castToReportingTag(c),internalTestConfig:(n=e.internalTestMixin)==null?void 0:n.testConfig}}l.transformMessageParsedRequest=e}),98);
+__d(
+  "WACommonMessageBase",
+  ["WAFrankingTypes", "WATimeUtils"],
+  function (t, n, r, o, a, i, l) {
+    "use strict";
+    function e(e, t) {
+      var n,
+        r,
+        a = e.folderMixin,
+        i = e.frankingMixin,
+        l = e.id,
+        s = e.metaHideDecryptionPlaceholderMixin,
+        u = e.offlineMixin,
+        c = e.t,
+        d = i == null ? void 0 : i.frankingReportingTagElementValue,
+        m =
+          i == null || (n = i.clientFrankingTagMixin) == null
+            ? void 0
+            : n.frankingFrankingTagElementValue;
+      return {
+        stanzaId: l,
+        serverTs: o("WATimeUtils").castToUnixTime(c),
+        offline: u == null ? void 0 : u.offline,
+        fbFolderId: a == null ? void 0 : a.folderId,
+        hideDecryptionFailure:
+          (s == null ? void 0 : s.metaDecryptFail) === "hide",
+        frankingTag:
+          m == null ? null : o("WAFrankingTypes").castToFrankingTag(m),
+        reportingTag:
+          d == null ? null : o("WAFrankingTypes").castToReportingTag(d),
+        internalTestConfig:
+          (r = e.internalTestMixin) == null ? void 0 : r.testConfig,
+        edit: t,
+      };
+    }
+    l.transformMessageParsedRequest = e;
+  },
+  98,
+);

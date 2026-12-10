@@ -178,22 +178,24 @@ __d(
         }),
         u = o("WAWebWamMsgUtils").getWamAgentEngagementType(e);
       u != null && (s.agentEngagementType = u);
-      var d =
+      var d = o("WAWebWamMsgUtils").getWamBotChatEncryptionType(t, a);
+      d != null && (s.encryptionType = d);
+      var p =
           e.invokedBotWid != null && e.invokedBotWid.isBot()
             ? e.invokedBotWid
             : null,
-        p = d != null ? o("WAWebWamBotProfile").getWamBotProfile(d) : null,
-        f = o("WAWebUserUtils").getMeDeviceLidOrThrow();
+        f = p != null ? o("WAWebWamBotProfile").getWamBotProfile(p) : null,
+        g = o("WAWebUserUtils").getMeDeviceLidOrThrow();
       try {
         return babelHelpers.extends(
           {},
-          await o("WAWebSignal").Cipher.encryptSenderKeyMsgSignalProto(t, f, n),
+          await o("WAWebSignal").Cipher.encryptSenderKeyMsgSignalProto(t, g, n),
         );
       } catch (e) {
         ((s.e2eSuccessful = !1), (s.weight = 1));
-        var g = _(e);
+        var h = _(e);
         return (
-          g != null && (s.e2eFailureReason = g),
+          h != null && (s.e2eFailureReason = h),
           o("WALogger")
             .WARN(
               c ||
@@ -216,10 +218,10 @@ __d(
           )
         );
       } finally {
-        m(p, function (e) {
-          (d != null &&
+        m(f, function (e) {
+          (p != null &&
             (s.botType = o("WAWebWamMsgUtils").getWamBotType({
-              chatId: d,
+              chatId: p,
               botProfile: e,
             })),
             s.commit());

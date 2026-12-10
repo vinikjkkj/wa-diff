@@ -66,19 +66,17 @@ __d(
             ? s._(/*BTDS*/ "")
             : e === "INVALID_COMMAND" && t === "preview"
               ? s._(/*BTDS*/ "")
-              : e === "NEEDS_CONFIRMATION"
+              : e === "CONTROL_DIRTY"
                 ? s._(/*BTDS*/ "")
-                : e === "CONTROL_DIRTY"
+                : e === "STALE_FORM"
                   ? s._(/*BTDS*/ "")
-                  : e === "STALE_FORM"
+                  : e === "LOCKED"
                     ? s._(/*BTDS*/ "")
-                    : e === "LOCKED"
+                    : e === "SUBMITTING"
                       ? s._(/*BTDS*/ "")
-                      : e === "SUBMITTING"
+                      : t === "preview"
                         ? s._(/*BTDS*/ "")
-                        : t === "preview"
-                          ? s._(/*BTDS*/ "")
-                          : s._(/*BTDS*/ "");
+                        : s._(/*BTDS*/ "");
     }
     function d(e, t, n) {
       return (n == null ? void 0 : n.kind) === "fixed"
@@ -231,14 +229,6 @@ __d(
       r.field === "goal" || u(0, 184287, r.field);
       var o = v(t, n, r.budgetSideEffect),
         a = r.display;
-      if (
-        e.isDirect === !0 &&
-        (r.status === "applied" || r.status === "adjusted")
-      )
-        return S(
-          s._(/*BTDS*/ "", [s._param("from", a.from), s._param("to", a.to)]),
-          o,
-        );
       if (r.status === "committed_unsettled")
         return S(
           r.reason === "COMMIT_FAILED" ? s._(/*BTDS*/ "") : s._(/*BTDS*/ ""),
@@ -332,28 +322,25 @@ __d(
             : I(r.reason, "result");
       r.field === "cta" || u(0, 186210, r.field);
       var o = r.display;
-      return e.isDirect === !0 &&
-        (r.status === "applied" || r.status === "adjusted")
-        ? s._(/*BTDS*/ "", [s._param("from", o.from), s._param("to", o.to)])
-        : r.status === "committed_unsettled"
-          ? r.reason === "COMMIT_FAILED"
-            ? s._(/*BTDS*/ "")
-            : s._(/*BTDS*/ "")
-          : r.status === "noop"
-            ? s._(/*BTDS*/ "", [s._param("button", o.to)])
-            : n === "undo" && r.status === "adjusted"
-              ? s._(/*BTDS*/ "", [
-                  s._param("requested", o.requested),
-                  s._param("to", o.to),
-                ])
-              : n === "undo"
+      return r.status === "committed_unsettled"
+        ? r.reason === "COMMIT_FAILED"
+          ? s._(/*BTDS*/ "")
+          : s._(/*BTDS*/ "")
+        : r.status === "noop"
+          ? s._(/*BTDS*/ "", [s._param("button", o.to)])
+          : n === "undo" && r.status === "adjusted"
+            ? s._(/*BTDS*/ "", [
+                s._param("requested", o.requested),
+                s._param("to", o.to),
+              ])
+            : n === "undo"
+              ? s._(/*BTDS*/ "", [s._param("button", o.to)])
+              : r.status === "applied"
                 ? s._(/*BTDS*/ "", [s._param("button", o.to)])
-                : r.status === "applied"
-                  ? s._(/*BTDS*/ "", [s._param("button", o.to)])
-                  : s._(/*BTDS*/ "", [
-                      s._param("button", o.to),
-                      s._param("requested button", o.requested),
-                    ]);
+                : s._(/*BTDS*/ "", [
+                    s._param("button", o.to),
+                    s._param("requested button", o.requested),
+                  ]);
     }
     var D = { describeProposal: k, describeRefusal: I, describeResult: T };
     function x(e, t) {
@@ -456,21 +443,6 @@ __d(
               to: P(r.display.to),
             }
           : r.display;
-      if (
-        e.isDirect === !0 &&
-        (r.status === "applied" || r.status === "adjusted")
-      )
-        return s._(/*BTDS*/ "", [
-          s._enum(r.field, {
-            audience_age: "Audience age",
-            audience_custom: "Custom audience",
-            audience_gender: "Audience gender",
-            audience_interests: "Audience interests",
-            audience_location: "Audience location",
-          }),
-          s._param("from", o.from),
-          s._param("to", o.to),
-        ]);
       if (r.status === "committed_unsettled")
         return r.reason === "COMMIT_FAILED"
           ? s._(/*BTDS*/ "")

@@ -36,7 +36,16 @@ __d(
     function d(e) {
       return c(e) === null;
     }
-    var m = (function (t) {
+    function m(e) {
+      var t = e.fbid;
+      return typeof t != "string"
+        ? o("AdsStrongIDRejectionLogger").StrongIDRejectionReason
+            .InvalidFBIDType
+        : t === ""
+          ? o("AdsStrongIDRejectionLogger").StrongIDRejectionReason.EmptyFBID
+          : o("AdsStrongIDRejectionLogger").StrongIDRejectionReason.WrongLevel;
+    }
+    var p = (function (t) {
       function n() {
         for (var e, n = arguments.length, o = new Array(n), a = 0; a < n; a++)
           o[a] = arguments[a];
@@ -110,7 +119,17 @@ __d(
           );
         }),
         (a.getForAdmittedCampaignGroupSelection = function (t, n) {
-          return n.every(d)
+          var e = n.every(function (e) {
+            return d(e)
+              ? !0
+              : (o("AdsStrongIDRejectionLogger").logStrongIDRejection(
+                  o("AdsStrongIDRejectionLogger").StrongIDReadAPI
+                    .AdmittedCampaignGroupSelection,
+                  m(e),
+                ),
+                !1);
+          });
+          return e
             ? this.getForCampaignGroups(
                 t,
                 n.map(function (e) {
@@ -220,9 +239,9 @@ __d(
         n
       );
     })(r("AdsBaseCombinedListStore"));
-    m.__moduleID = i.id;
-    var p = new m();
-    l.default = p;
+    p.__moduleID = i.id;
+    var _ = new p();
+    l.default = _;
   },
   98,
 );

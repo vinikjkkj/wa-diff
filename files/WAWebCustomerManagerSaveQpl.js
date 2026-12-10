@@ -3,20 +3,31 @@ __d(
   ["WALogger", "WAWebCustomerManagerQplAttempt", "getErrorSafe", "qpl"],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = 6e4;
-    function u(e, t) {
+      s = 6e4,
+      u = {
+        acquisitionSource: "source",
+        address: "address",
+        birthday: "birthday",
+        confirmedAppointmentDate: "confirmed_appointment_date",
+        customField: "custom_field",
+        email: "email",
+        lastOrderDescription: "last_order_date",
+        leadStage: "lead_stage",
+        orderPreferences: "order_preferences",
+      };
+    function c(e) {
       return o("WAWebCustomerManagerQplAttempt").startCustomerManagerQplAttempt(
         r("qpl")._(450238534, "2670"),
         {
-          action: t ? "clear" : "save",
-          field: e,
+          action: "save",
+          field: u[e],
           scope: "server_ack",
           writeOrigin: "manual",
         },
       );
     }
-    function c(e) {
-      var t = m();
+    function d(e) {
+      var t = p();
       return t == null
         ? null
         : o("WAWebCustomerManagerQplAttempt").startCustomerManagerQplAttempt(
@@ -30,8 +41,8 @@ __d(
             t,
           );
     }
-    function d(e, t) {
-      var n = t === void 0 ? m() : t;
+    function m(e, t) {
+      var n = t === void 0 ? p() : t;
       return n == null
         ? null
         : o("WAWebCustomerManagerQplAttempt").startCustomerManagerQplAttempt(
@@ -47,7 +58,7 @@ __d(
             n,
           );
     }
-    function m() {
+    function p() {
       try {
         return o(
           "WAWebCustomerManagerQplAttempt",
@@ -67,7 +78,7 @@ __d(
         );
       }
     }
-    function p(e) {
+    function _(e) {
       var t = !1;
       function n(n, r) {
         t || ((t = !0), e == null || e.end(n, r));
@@ -94,11 +105,11 @@ __d(
         },
       };
     }
-    ((l.startCustomerManagerProfileSave = u),
-      (l.startCustomerManagerNoteSave = c),
-      (l.startCustomerManagerLeadSave = d),
-      (l.captureCustomerManagerSaveTimestamp = m),
-      (l.observeCustomerManagerSave = p));
+    ((l.startCustomerManagerProfileSave = c),
+      (l.startCustomerManagerNoteSave = d),
+      (l.startCustomerManagerLeadSave = m),
+      (l.captureCustomerManagerSaveTimestamp = p),
+      (l.observeCustomerManagerSave = _));
   },
   98,
 );

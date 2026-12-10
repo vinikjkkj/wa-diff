@@ -36,7 +36,7 @@ __d(
         WAIL_ALEXA: 29,
         AUTOMOTIVE: 30,
       }),
-      u = {},
+      u = n("$InternalEnum")({ XWING: 1 }),
       c = {},
       d = {},
       m = {},
@@ -47,18 +47,20 @@ __d(
       h = {},
       y = {},
       C = {},
-      b = {};
-    ((u.name = "DeviceProps"),
-      (u.internalSpec = {
+      b = {},
+      v = {},
+      S = {};
+    ((c.name = "DeviceProps"),
+      (c.internalSpec = {
         os: [1, (e = o("WAProtoConst")).TYPES.STRING],
-        version: [2, e.TYPES.MESSAGE, d],
+        version: [2, e.TYPES.MESSAGE, m],
         platformType: [3, e.TYPES.ENUM, s],
         requireFullSync: [4, e.TYPES.BOOL],
-        historySyncConfig: [5, e.TYPES.MESSAGE, c],
+        historySyncConfig: [5, e.TYPES.MESSAGE, d],
         deviceName: [6, e.TYPES.STRING],
       }),
-      (c.name = "DeviceProps$HistorySyncConfig"),
-      (c.internalSpec = {
+      (d.name = "DeviceProps$HistorySyncConfig"),
+      (d.internalSpec = {
         fullSyncDaysLimit: [1, e.TYPES.UINT32],
         fullSyncSizeMbLimit: [2, e.TYPES.UINT32],
         storageQuotaMb: [3, e.TYPES.UINT32],
@@ -88,53 +90,62 @@ __d(
         supportOmittedConversationMetadata: [28, e.TYPES.BOOL],
         supportDraftSync: [29, e.TYPES.BOOL],
       }),
-      (d.name = "DeviceProps$AppVersion"),
-      (d.internalSpec = {
+      (m.name = "DeviceProps$AppVersion"),
+      (m.internalSpec = {
         primary: [1, e.TYPES.UINT32],
         secondary: [2, e.TYPES.UINT32],
         tertiary: [3, e.TYPES.UINT32],
         quaternary: [4, e.TYPES.UINT32],
         quinary: [5, e.TYPES.UINT32],
       }),
-      (m.name = "CompanionEphemeralIdentity"),
-      (m.internalSpec = {
+      (p.name = "CompanionEphemeralIdentity"),
+      (p.internalSpec = {
         publicKey: [1, e.TYPES.BYTES],
         deviceType: [2, e.TYPES.ENUM, s],
         ref: [3, e.TYPES.STRING],
+        offeredSuite: [4, e.TYPES.ENUM, u],
       }),
-      (p.name = "CompanionCommitment"),
-      (p.internalSpec = { hash: [1, e.TYPES.BYTES] }),
-      (_.name = "ProloguePayload"),
-      (_.internalSpec = {
-        companionEphemeralIdentity: [1, e.TYPES.BYTES],
-        commitment: [2, e.TYPES.MESSAGE, p],
-      }),
-      (f.name = "PrimaryEphemeralIdentity"),
+      (_.name = "CompanionCommitment"),
+      (_.internalSpec = { hash: [1, e.TYPES.BYTES] }),
+      (f.name = "ProloguePayload"),
       (f.internalSpec = {
+        companionEphemeralIdentity: [1, e.TYPES.BYTES],
+        commitment: [2, e.TYPES.MESSAGE, _],
+        shortcakeMessage1: [3, e.TYPES.BYTES],
+      }),
+      (g.name = "PrimaryEphemeralIdentity"),
+      (g.internalSpec = {
         publicKey: [1, e.TYPES.BYTES],
         nonce: [2, e.TYPES.BYTES],
+        selectedSuite: [3, e.TYPES.ENUM, u],
+        handoffSkip: [4, e.TYPES.BOOL],
       }),
-      (g.name = "PairingRequest"),
-      (g.internalSpec = {
+      (h.name = "PrimaryPayload"),
+      (h.internalSpec = {
+        primaryEphemeralIdentity: [16, e.TYPES.BYTES],
+        shortcakeMessage2: [17, e.TYPES.BYTES],
+      }),
+      (y.name = "PairingRequest"),
+      (y.internalSpec = {
         companionPublicKey: [1, e.TYPES.BYTES],
         companionIdentityKey: [2, e.TYPES.BYTES],
         advSecret: [3, e.TYPES.BYTES],
       }),
-      (h.name = "EncryptedPairingRequest"),
-      (h.internalSpec = {
+      (C.name = "EncryptedPairingRequest"),
+      (C.internalSpec = {
         encryptedPayload: [1, e.TYPES.BYTES],
         iv: [2, e.TYPES.BYTES],
       }),
-      (y.name = "CompanionRecoverySession"),
-      (y.internalSpec = {
+      (b.name = "CompanionRecoverySession"),
+      (b.internalSpec = {
         recoverySessionPubKey: [1, e.TYPES.BYTES],
         timestamp: [2, e.TYPES.INT64],
         primaryRecoveryPubKey: [3, e.TYPES.BYTES],
         primaryIdentityPubKey: [4, e.TYPES.BYTES],
         originalCompanionIdentityPubKey: [5, e.TYPES.BYTES],
       }),
-      (C.name = "CompanionRecoverySessionSigned"),
-      (C.internalSpec = {
+      (v.name = "CompanionRecoverySessionSigned"),
+      (v.internalSpec = {
         companionRecoverySession: [1, e.TYPES.BYTES],
         sessionSignature: [2, e.TYPES.BYTES],
         delegationSignature: [3, e.TYPES.BYTES],
@@ -145,8 +156,8 @@ __d(
         companionIdentityPubKey: [8, e.TYPES.BYTES],
         companionKemCiphertext: [9, e.TYPES.BYTES],
       }),
-      (b.name = "ClientPairingProps"),
-      (b.internalSpec = {
+      (S.name = "ClientPairingProps"),
+      (S.internalSpec = {
         isChatDbLidMigrated: [1, e.TYPES.BOOL],
         isSyncdPureLidSession: [2, e.TYPES.BOOL],
         isSyncdSnapshotRecoveryEnabled: [3, e.TYPES.BOOL],
@@ -158,18 +169,20 @@ __d(
         isCompanionPairingProgressUiEnabled: [10, e.TYPES.BOOL],
       }),
       (l.DeviceProps$PlatformType = s),
-      (l.DevicePropsSpec = u),
-      (l.DeviceProps$HistorySyncConfigSpec = c),
-      (l.DeviceProps$AppVersionSpec = d),
-      (l.CompanionEphemeralIdentitySpec = m),
-      (l.CompanionCommitmentSpec = p),
-      (l.ProloguePayloadSpec = _),
-      (l.PrimaryEphemeralIdentitySpec = f),
-      (l.PairingRequestSpec = g),
-      (l.EncryptedPairingRequestSpec = h),
-      (l.CompanionRecoverySessionSpec = y),
-      (l.CompanionRecoverySessionSignedSpec = C),
-      (l.ClientPairingPropsSpec = b));
+      (l.ShortcakeSuite = u),
+      (l.DevicePropsSpec = c),
+      (l.DeviceProps$HistorySyncConfigSpec = d),
+      (l.DeviceProps$AppVersionSpec = m),
+      (l.CompanionEphemeralIdentitySpec = p),
+      (l.CompanionCommitmentSpec = _),
+      (l.ProloguePayloadSpec = f),
+      (l.PrimaryEphemeralIdentitySpec = g),
+      (l.PrimaryPayloadSpec = h),
+      (l.PairingRequestSpec = y),
+      (l.EncryptedPairingRequestSpec = C),
+      (l.CompanionRecoverySessionSpec = b),
+      (l.CompanionRecoverySessionSignedSpec = v),
+      (l.ClientPairingPropsSpec = S));
   },
   98,
 );

@@ -244,7 +244,6 @@ __d(
     }
     h.doc = "Mocks an incoming admin revoke";
     async function y() {
-      r("vulture")("VshfzeqnjJ75A-lcJ7NckbEac5s=");
       var e = await o("WAWebSchemaGroupMetadata").getGroupMetadataTable().all(),
         t = e.filter(function (e) {
           return e.isLidAddressingMode !== !0;
@@ -252,7 +251,7 @@ __d(
         n = t.map(function (e) {
           return o("WAWebWidFactory").createWid(e.id);
         }),
-        a = await o("WAWebGroupsParticipantsApi").bulkCheckMyMembership(n);
+        r = await o("WAWebGroupsParticipantsApi").bulkCheckMyMembership(n);
       return t.map(function (e, t) {
         return {
           id: e.id,
@@ -260,7 +259,7 @@ __d(
           isLidAddressingMode: e.isLidAddressingMode,
           suspended: e.suspended,
           terminated: e.terminated,
-          isMember: a[t],
+          isMember: r[t],
         };
       });
     }
@@ -275,7 +274,6 @@ __d(
     ((C.doc = "Migrate inactive groups to LID addressing mode"),
       (C.paramsToExecute = []));
     async function b(e) {
-      r("vulture")("rYMXWZUvuGda2BLWm6FCTPdKrN4=");
       var t = o("WAWebWidFactory").createWid(e),
         n = await o("WAWebGroupQueryGroupJob").queryGroupJob(t);
       return n;

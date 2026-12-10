@@ -74,11 +74,9 @@ __d(
               });
       } else i && (l = i.name);
       if (r.isLocked)
-        return {
-          body: o("WAWebGetNotificationStrings")
-            .getPluralMessageNotificationBody(r.unreadCount)
-            .toString(),
-        };
+        return o("WAWebGetNotificationStrings").getLockedChatNotificationParts(
+          r,
+        );
       if (
         e.type === o("WAWebMsgType").MSG_TYPE.CHAT &&
         !o("WAWebMsgNotificationPreview").shouldShowMsgNotificationPreview(e)

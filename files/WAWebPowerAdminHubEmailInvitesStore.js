@@ -153,6 +153,7 @@ __d(
               groupJid: a.groupJid,
               inviteId: r.inviteId,
               key: S(a.groupJid, r.inviteId),
+              kind: "email",
               reminding: o,
               remindersCount: r.remindersCount,
               status: E(r, t),

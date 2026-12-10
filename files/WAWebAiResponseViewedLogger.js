@@ -76,9 +76,8 @@ __d(
                 return e.$3(s);
               };
             if (!u()) return "ineligible";
-            var c = o("WAWebAiResponseUserJourneyMsgUtils").getBotResponseId(s);
+            var c = s.id.toString();
             if (
-              c != null &&
               o(
                 "WAWebAiResponseViewedStateStore",
               ).AI_RESPONSE_VIEWED_EVENTS.every(function (t) {
@@ -90,7 +89,7 @@ __d(
             var d = this.$2.acquire(s);
             return d == null || d.pending
               ? "retryable"
-              : (c != null && this.$5(d, c),
+              : (this.$5(d, c),
                 this.$6(d, a),
                 (n = b(d)) != null
                   ? n
@@ -179,7 +178,7 @@ __d(
                     );
                   },
                   hashInput: l.botResponseId,
-                  responseId: l.botResponseId,
+                  messageKey: n.id.toString(),
                   state: t,
                 }),
                 this.$11({
@@ -190,7 +189,7 @@ __d(
                     return f({ context: l, hashedAiSessionId: t });
                   },
                   hashInput: s,
-                  responseId: l.botResponseId,
+                  messageKey: n.id.toString(),
                   state: t,
                 }),
               ]),
@@ -214,7 +213,7 @@ __d(
               r = t.event,
               o = t.getData,
               a = t.hashInput,
-              i = t.responseId,
+              i = t.messageKey,
               l = t.state,
               s = l.events[r];
             if (!C(s))

@@ -10,7 +10,6 @@ __d(
     "WAWebDebugBizBroadcastChatUtils",
     "WAWebGraphQLConstants",
     "err",
-    "vulture",
   ],
   function (t, n, r, o, a, i, l) {
     function e() {
@@ -1041,12 +1040,9 @@ __d(
     _t.doc =
       "Seed the active Pro chat with a mocked campaign card with a quick reply (E2E)";
     function ft(e, t) {
-      return (
-        r("vulture")("8rJX9JincJN0bS6ndQL2fJMGQEQ="),
-        o(
-          "WAWebBizBroadcastProUpdateCampaignAction",
-        ).rescheduleBizBroadcastProCampaign(e, t)
-      );
+      return o(
+        "WAWebBizBroadcastProUpdateCampaignAction",
+      ).rescheduleBizBroadcastProCampaign(e, t);
     }
     ft.doc =
       "Reschedule a BB Pro campaign: new start (epoch s); stop auto-set to +5d";

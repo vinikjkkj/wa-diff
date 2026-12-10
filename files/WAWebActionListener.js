@@ -11,6 +11,7 @@ __d(
     "WAWebActionListenerHelpers",
     "WAWebActionToast.react",
     "WAWebAddToFavoritesAction",
+    "WAWebAiChatActionLogger",
     "WAWebBizAiAgentStatusUtils",
     "WAWebBizAiRepliesControlPopup.react",
     "WAWebBizChatAssignmentAiRepliesModal.react",
@@ -42,7 +43,6 @@ __d(
     "WAWebMMUserControlsLogger",
     "WAWebMarketingMessagesUserFeedbackGatingUtils",
     "WAWebMessageAssociationUIUtils",
-    "WAWebMetaAiChatActionLogger",
     "WAWebMiscErrors",
     "WAWebMmSignalSharingLoggingEvents",
     "WAWebModalManager",
@@ -435,7 +435,7 @@ __d(
             a = n.loggingParams,
             i = function (r) {
               if (
-                (o("WAWebMetaAiChatActionLogger").logMetaAiChatListAction(
+                (o("WAWebAiChatActionLogger").logAiChatListAction(
                   t.id,
                   o("WAWebWamEnumChatActionType").CHAT_ACTION_TYPE.DELETE,
                   a,
@@ -496,7 +496,7 @@ __d(
         },
         T = function (t, n) {
           var e = function () {
-            o("WAWebMetaAiChatActionLogger").logMetaAiChatListAction(
+            o("WAWebAiChatActionLogger").logAiChatListAction(
               t.id,
               o("WAWebWamEnumChatActionType").CHAT_ACTION_TYPE.CLEAR,
               n == null ? void 0 : n.loggingParams,

@@ -93,7 +93,7 @@ __d(
     "WAWebTextStatusEditModalLoadable",
     "WAWebUpdateUtmAction",
     "WAWebUserUtils",
-    "WAWebUsernameManagementDrawerLoadable",
+    "WAWebUsernameManagementFlowLoadable",
     "WAWebUsernameTypes",
     "WAWebUsernameWorkerCompatibleGatingUtils",
     "WAWebVoipGatingUtils",
@@ -156,12 +156,13 @@ __d(
       F,
       O,
       B,
-      W = B || (B = o("react")),
-      q = (e = n("cr:19328")) != null ? e : {},
-      U = q.handleCallActiveDeeplink,
-      V = (u = n("cr:17104")) != null ? u : {},
-      H = V.handleClickCallLink;
-    function G(e, t) {
+      W,
+      q = W || (W = o("react")),
+      U = (e = n("cr:19328")) != null ? e : {},
+      V = U.handleCallActiveDeeplink,
+      H = (u = n("cr:17104")) != null ? u : {},
+      G = H.handleClickCallLink;
+    function z(e, t) {
       return t === !0 &&
         o("WAWebCallUserJourneyGating").isCallUserJourneyLoggingEnabled()
         ? o("WAWebWamEnumLobbyEntryPointType").LOBBY_ENTRY_POINT_TYPE
@@ -172,7 +173,7 @@ __d(
           : o("WAWebWamEnumLobbyEntryPointType").LOBBY_ENTRY_POINT_TYPE
               .CALL_LINK_INTERNAL;
     }
-    function z(e, t) {
+    function j(e, t) {
       var n =
         e != null ||
         t ===
@@ -180,7 +181,7 @@ __d(
             .SMB_DATA_SHARING_ALLOWED_SOURCE;
       return n ? null : "WA_ME_LINK";
     }
-    async function j(e, t) {
+    async function K(e, t) {
       var n;
       try {
         n = o("WAWebWidFactory").createUserWidOrThrow(e + "@c.us");
@@ -205,7 +206,7 @@ __d(
               ])),
           )
           .sendLogs("calling-deep-links-self-call"),
-          await K(n));
+          await Q(n));
         return;
       }
       if (
@@ -218,7 +219,7 @@ __d(
           n,
           "after_ask",
         ) &&
-        (await K(n)) &&
+        (await Q(n)) &&
         o("WAWebVoipOutgoingCallConsent").canStartDeepLinkCall(n, "after_ask")
       )
         try {
@@ -245,7 +246,7 @@ __d(
             .sendLogs("calling-deep-link-start-call-failed");
         }
     }
-    async function K(e) {
+    async function Q(e) {
       try {
         var t = await o("WAWebFindChatAction").findOrCreateLatestChat(
             e,
@@ -275,7 +276,29 @@ __d(
         );
       }
     }
-    function Q(e) {
+    function X(e) {
+      try {
+        return Y(e);
+      } catch (t) {
+        return (
+          o("WALogger")
+            .ERROR(
+              _ ||
+                (_ = babelHelpers.taggedTemplateLiteralLoose([
+                  "execApiCmd: ",
+                  " failed, isExternal=",
+                  "",
+                ])),
+              e.cmdData.resultType,
+              String(e.isExternal),
+            )
+            .catching(r("getErrorSafe")(t))
+            .sendLogs("exec-api-cmd-failed"),
+          !1
+        );
+      }
+    }
+    function Y(e) {
       var t,
         a = e.cmdData,
         i = e.isCallLinkCreationJoin,
@@ -296,7 +319,7 @@ __d(
           var p = a.data;
           return (
             o("WAWebModalManager").ModalManager.open(
-              W.jsx(
+              q.jsx(
                 o("WAWebGroupInviteLinkModalLoadable.react")
                   .WAWebGroupInviteLinkModalLoadable,
                 { groupCode: p.code, source: "invite_link" },
@@ -313,18 +336,18 @@ __d(
         }
         case "CATALOG": {
           o("WAWebCmd").Cmd.closeStatusViewer();
-          var O = a.data,
-            B = O.catalogOwnerJid,
-            q = O.partnertoken,
-            V = O.utm;
+          var _ = a.data,
+            B = _.catalogOwnerJid,
+            W = _.partnertoken,
+            U = _.utm;
           return (
             o("WAWebExecApiCmdHelpers").externalCtxAuthoriseWAChatIfEnabled({
               chatId: o("WAWebWidFactory").createWid(B),
               deepLinkType: a.resultType,
               isExternal: l,
-              partnerToken: q,
+              partnerToken: W,
             }),
-            o("WAWebExecApiCmdHelpers").openChatAndCatalog(B, V),
+            o("WAWebExecApiCmdHelpers").openChatAndCatalog(B, U),
             o("WAWebExecApiCmdHelpers").submitDeepLinkOpenWamEvent({
               deepLinkType: o("WAWebWamEnumDeepLinkType").DEEP_LINK_TYPE
                 .DEEP_LINK_CATALOG,
@@ -335,19 +358,19 @@ __d(
         }
         case "PRODUCT": {
           o("WAWebCmd").Cmd.closeStatusViewer();
-          var K = a.data,
-            Q = K.businessOwnerJid,
-            Y = K.partnertoken,
-            J = K.productId,
-            Z = K.utm;
+          var H = a.data,
+            Q = H.businessOwnerJid,
+            X = H.partnertoken,
+            Y = H.productId,
+            Z = H.utm;
           return (
             o("WAWebExecApiCmdHelpers").externalCtxAuthoriseWAChatIfEnabled({
               chatId: o("WAWebWidFactory").createWid(Q),
               deepLinkType: a.resultType,
               isExternal: l,
-              partnerToken: Y,
+              partnerToken: X,
             }),
-            o("WAWebExecApiCmdHelpers").openChatAndProduct(Q, J, Z),
+            o("WAWebExecApiCmdHelpers").openChatAndProduct(Q, Y, Z),
             o("WAWebExecApiCmdHelpers").submitDeepLinkOpenWamEvent({
               deepLinkType: o("WAWebWamEnumDeepLinkType").DEEP_LINK_TYPE
                 .DEEP_LINK_PRODUCT,
@@ -413,7 +436,7 @@ __d(
                               "WAWebWamEnumProfileEntryPoint",
                             ).PROFILE_ENTRY_POINT.CUSTOM_URL_LINK,
                           }
-                        : W.jsx(
+                        : q.jsx(
                             o("WAWebInfoFlowLoadable").InfoFlowLoadable,
                             {
                               chat: e,
@@ -481,7 +504,7 @@ __d(
                   }
                 : void 0;
             (o("WAWebModalManager").ModalManager.open(
-              W.jsx(o("WAWebOpenChatFlow.react").OpenChatFlow, {
+              q.jsx(o("WAWebOpenChatFlow.react").OpenChatFlow, {
                 target: o("WAWebExecApiCmdHelpers").getOpenChatFlowProps(ee),
                 msgText: se,
                 onSuccess: fe,
@@ -493,7 +516,7 @@ __d(
                 ctwaContextLinkData: re,
                 sendLogAttributes: ge,
                 deepLinkLoggingData: he,
-                startChatContextEntryPoint: z(
+                startChatContextEntryPoint: j(
                   re,
                   ne == null ? void 0 : ne.conversionSource,
                 ),
@@ -517,7 +540,7 @@ __d(
                 (t && (e.attachments = t),
                   me != null && me.length > 0 && (e.preSelectedContactLid = me),
                   o("WAWebModalManager").ModalManager.open(
-                    W.jsx(
+                    q.jsx(
                       o("WAWebSendMsgModalImplLoadable")
                         .SendMsgModalImplLoadable,
                       babelHelpers.extends({}, e),
@@ -528,7 +551,7 @@ __d(
                 var n = { msgText: se, urlText: !0 };
                 (t && (n.attachments = t),
                   o("WAWebModalManager").ModalManager.open(
-                    W.jsx(
+                    q.jsx(
                       o("WAWebSendMsgMultiModalLoadable")
                         .SendMsgMultiModalLoadable,
                       babelHelpers.extends({}, n),
@@ -567,7 +590,7 @@ __d(
             return !1;
           (o("WAWebCmd").Cmd.closeStatusViewer(),
             o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
-              W.jsx(r("WAWebNewCommunityInfoDrawerLoadable"), {}),
+              q.jsx(r("WAWebNewCommunityInfoDrawerLoadable"), {}),
               { focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE },
             ));
           var be = a.data.entrypointType;
@@ -613,8 +636,8 @@ __d(
             return (
               o("WALogger")
                 .WARN(
-                  _ ||
-                    (_ = babelHelpers.taggedTemplateLiteralLoose([
+                  f ||
+                    (f = babelHelpers.taggedTemplateLiteralLoose([
                       "[API] ",
                       " command rejected: not SMB",
                     ])),
@@ -630,8 +653,8 @@ __d(
             return (
               o("WALogger")
                 .WARN(
-                  f ||
-                    (f = babelHelpers.taggedTemplateLiteralLoose([
+                  g ||
+                    (g = babelHelpers.taggedTemplateLiteralLoose([
                       "[API] ",
                       " command rejected: active account state=",
                       "",
@@ -666,8 +689,8 @@ __d(
             return (
               o("WALogger")
                 .WARN(
-                  g ||
-                    (g = babelHelpers.taggedTemplateLiteralLoose([
+                  h ||
+                    (h = babelHelpers.taggedTemplateLiteralLoose([
                       "[API] ",
                       " command rejected: not SMB",
                     ])),
@@ -683,8 +706,8 @@ __d(
             return (
               o("WALogger")
                 .WARN(
-                  h ||
-                    (h = babelHelpers.taggedTemplateLiteralLoose([
+                  y ||
+                    (y = babelHelpers.taggedTemplateLiteralLoose([
                       "[API] ",
                       " command rejected: active account state=",
                       "",
@@ -727,8 +750,8 @@ __d(
             });
           } catch (e) {
             o("WALogger").ERROR(
-              y ||
-                (y = babelHelpers.taggedTemplateLiteralLoose([
+              C ||
+                (C = babelHelpers.taggedTemplateLiteralLoose([
                   "Opening self chat failed with exceptions",
                 ])),
             );
@@ -823,7 +846,7 @@ __d(
               ).ProfilePicThumbCollection.assertGet($e);
             return (
               o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
-                W.jsx(n("cr:1923"), {
+                q.jsx(n("cr:1923"), {
                   profilePicThumb: Pe,
                   contactId: $e,
                   conn: o("WAWebConnModel").Conn,
@@ -841,8 +864,8 @@ __d(
             );
           } catch (e) {
             o("WALogger").ERROR(
-              C ||
-                (C = babelHelpers.taggedTemplateLiteralLoose([
+              b ||
+                (b = babelHelpers.taggedTemplateLiteralLoose([
                   "Opening profile drawer with exceptions",
                 ])),
             );
@@ -857,8 +880,8 @@ __d(
           )
             return (
               o("WALogger").LOG(
-                b ||
-                  (b = babelHelpers.taggedTemplateLiteralLoose([
+                v ||
+                  (v = babelHelpers.taggedTemplateLiteralLoose([
                     "PROFILE_USERNAME deep link - username feature disabled",
                   ])),
               ),
@@ -872,19 +895,19 @@ __d(
             return (
               r("isStringNullOrEmpty")(we)
                 ? (o("WAWebModalManager").ModalManager.open(
-                    W.jsx(o("WAWebConfirmPopup.react").ConfirmPopup, {
+                    q.jsx(o("WAWebConfirmPopup.react").ConfirmPopup, {
                       onOK: o("WAWebModalManager").closeModalManager,
                       children: s._(/*BTDS*/ ""),
                     }),
                   ),
                   o("WALogger").LOG(
-                    S ||
-                      (S = babelHelpers.taggedTemplateLiteralLoose([
+                    R ||
+                      (R = babelHelpers.taggedTemplateLiteralLoose([
                         "PROFILE_USERNAME deep link - use primary device alert",
                       ])),
                   ))
                 : (o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
-                    W.jsx(r("WAWebUsernameManagementDrawerLoadable"), {
+                    q.jsx(r("WAWebUsernameManagementFlowLoadable"), {
                       contactId: Me.id,
                       username: we,
                     }),
@@ -893,8 +916,8 @@ __d(
                     },
                   ),
                   o("WALogger").LOG(
-                    v ||
-                      (v = babelHelpers.taggedTemplateLiteralLoose([
+                    S ||
+                      (S = babelHelpers.taggedTemplateLiteralLoose([
                         "PROFILE_USERNAME deep link - opened username drawer",
                       ])),
                   )),
@@ -903,8 +926,8 @@ __d(
           } catch (e) {
             return (
               o("WALogger").ERROR(
-                R ||
-                  (R = babelHelpers.taggedTemplateLiteralLoose([
+                L ||
+                  (L = babelHelpers.taggedTemplateLiteralLoose([
                     "PROFILE_USERNAME deep link failed with exception",
                   ])),
               ),
@@ -931,7 +954,7 @@ __d(
           switch (Fe) {
             case o("WAWebStatusApiParse").StatusPostType.Text:
               o("WAWebModalManager").ModalManager.openMedia(
-                W.jsx(
+                q.jsx(
                   o("WAWebCreateTextStatusFlowLoadable")
                     .CreateTextStatusFlowLoadable,
                   {},
@@ -941,7 +964,7 @@ __d(
               break;
             case o("WAWebStatusApiParse").StatusPostType.Media:
               o("WAWebModalManager").ModalManager.open(
-                W.jsx(
+                q.jsx(
                   o("WAWebStatusAttachMediaFlowLoadable")
                     .StatusAttachMediaFlowLoadable,
                   {},
@@ -964,32 +987,32 @@ __d(
               ? Oe == null
                 ? (o("WALogger")
                     .LOG(
-                      E ||
-                        (E = babelHelpers.taggedTemplateLiteralLoose([
+                      k ||
+                        (k = babelHelpers.taggedTemplateLiteralLoose([
                           "CALL_USER deep-link missing phone",
                         ])),
                     )
                     .sendLogs("calling-deep-link-missing-phone"),
                   o("WAWebModalManager").ModalManager.close(),
                   o("WDSDialogBridge").openWDSDialog(
-                    W.jsx(r("WAWebCallingDeepLinkNoticeLoadable"), {
+                    q.jsx(r("WAWebCallingDeepLinkNoticeLoadable"), {
                       description: s._(/*BTDS*/ ""),
                       title: s._(/*BTDS*/ ""),
                     }),
                   ),
                   !0)
-                : (j(Oe, Be), !0)
+                : (K(Oe, Be), !0)
               : (o("WAWebModalManager").ModalManager.close(),
                 o("WDSDialogBridge").openWDSDialog(
-                  W.jsx(r("WAWebCallingDeepLinkNoticeLoadable"), {
+                  q.jsx(r("WAWebCallingDeepLinkNoticeLoadable"), {
                     description: s._(/*BTDS*/ ""),
                     title: s._(/*BTDS*/ ""),
                   }),
                 ),
                 o("WALogger")
                   .LOG(
-                    L ||
-                      (L = babelHelpers.taggedTemplateLiteralLoose([
+                    E ||
+                      (E = babelHelpers.taggedTemplateLiteralLoose([
                         "Calling deep-links are not supported on WA Web Client",
                       ])),
                   )
@@ -1057,12 +1080,12 @@ __d(
             return (
               o("WAWebModalManager").ModalManager.close(),
               o("WDSDialogBridge").openWDSDialog(
-                W.jsx(r("WAWebHatchPairingUnavailableDialogLoadable"), {}),
+                q.jsx(r("WAWebHatchPairingUnavailableDialogLoadable"), {}),
               ),
               o("WALogger")
                 .LOG(
-                  k ||
-                    (k = babelHelpers.taggedTemplateLiteralLoose([
+                  I ||
+                    (I = babelHelpers.taggedTemplateLiteralLoose([
                       "Hatch pairing deep-link not supported on companion device",
                     ])),
                 )
@@ -1116,7 +1139,7 @@ __d(
           var Ge = a.data.url;
           return (
             o("WAWebDrawerManager").DrawerManager.openDrawerRight(
-              W.jsx(
+              q.jsx(
                 r("WAWebStickerStoreFlowLoadable").StickerStoreFlowLoadable,
                 {
                   stickerPackId: Ge,
@@ -1140,20 +1163,20 @@ __d(
               .catch(function (e) {
                 o("WALogger")
                   .ERROR(
-                    I ||
-                      (I = babelHelpers.taggedTemplateLiteralLoose([
+                    T ||
+                      (T = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: failed to log click_call_link for an in-app call link",
                       ])),
                   )
                   .catching(r("getErrorSafe")(e))
                   .sendLogs("voip-click-call-link-log-failed");
               });
-          var ze = H;
+          var ze = G;
           return (
             ze == null &&
               n("cr:9382") != null &&
               (ze = n("cr:9382").handleClickCallLink),
-            ze == null || ze(a, G(l, i)),
+            ze == null || ze(a, z(l, i)),
             !0
           );
         }
@@ -1175,7 +1198,7 @@ __d(
           }
           return (
             o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
-              W.jsx(r("WAWebSMBDataSharingDrawer.react"), {
+              q.jsx(r("WAWebSMBDataSharingDrawer.react"), {
                 onClose: o("WAWebDrawerManager").closeDrawerLeft,
                 entrypoint: Ke,
               }),
@@ -1203,8 +1226,8 @@ __d(
                 .catch(function (e) {
                   o("WALogger")
                     .ERROR(
-                      T ||
-                        (T = babelHelpers.taggedTemplateLiteralLoose([
+                      D ||
+                        (D = babelHelpers.taggedTemplateLiteralLoose([
                           "Failed to load or open the chat banner audience import",
                         ])),
                     )
@@ -1261,7 +1284,7 @@ __d(
                 : Ye,
             et = function () {
               o("WAWebDrawerManager").DrawerManager.openDrawerFullscreen(
-                W.jsx(
+                q.jsx(
                   o("WAWebBusinessBroadcastHomeFlowLoadable")
                     .WAWebBusinessBroadcastHomeFlowLoadable,
                   {
@@ -1284,8 +1307,8 @@ __d(
                   .catch(function (e) {
                     o("WALogger")
                       .ERROR(
-                        D ||
-                          (D = babelHelpers.taggedTemplateLiteralLoose([
+                        x ||
+                          (x = babelHelpers.taggedTemplateLiteralLoose([
                             "BizBroadcastHome external deeplink drawer open failed",
                           ])),
                       )
@@ -1300,7 +1323,7 @@ __d(
         case "WEB_REGISTRATION_CAMPAIGN":
           return !1;
         case "CALL_ACTIVE":
-          return (t = U == null ? void 0 : U()) != null ? t : !1;
+          return (t = V == null ? void 0 : V()) != null ? t : !1;
         case "CHAT_OPEN": {
           var tt = a.data,
             nt = tt.fromDefaultProtocol,
@@ -1349,8 +1372,8 @@ __d(
               })
               .catch(function (e) {
                 (o("WALogger").ERROR(
-                  x ||
-                    (x = babelHelpers.taggedTemplateLiteralLoose([
+                  $ ||
+                    ($ = babelHelpers.taggedTemplateLiteralLoose([
                       "Opening chat via chatOpen failed with async exception",
                     ])),
                 ),
@@ -1371,8 +1394,8 @@ __d(
               });
           } catch (e) {
             (o("WALogger").ERROR(
-              $ ||
-                ($ = babelHelpers.taggedTemplateLiteralLoose([
+              P ||
+                (P = babelHelpers.taggedTemplateLiteralLoose([
                   "Opening chat via chatOpen failed with exceptions",
                 ])),
             ),
@@ -1416,8 +1439,8 @@ __d(
                 }).commit());
           } catch (e) {
             (o("WALogger").ERROR(
-              P ||
-                (P = babelHelpers.taggedTemplateLiteralLoose([
+              N ||
+                (N = babelHelpers.taggedTemplateLiteralLoose([
                   "Handling appOpen failed with exceptions",
                 ])),
             ),
@@ -1445,7 +1468,7 @@ __d(
               o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
                 o("WAWebAdaptiveLayoutGatingUtils").shouldUseDrawerDescriptor()
                   ? { descriptorType: "new_chat" }
-                  : W.jsx(
+                  : q.jsx(
                       o("WAWebNewChatFlowLoadable").NewChatFlowLoadable,
                       {},
                     ),
@@ -1453,8 +1476,8 @@ __d(
               ));
           } catch (e) {
             o("WALogger").ERROR(
-              N ||
-                (N = babelHelpers.taggedTemplateLiteralLoose([
+              M ||
+                (M = babelHelpers.taggedTemplateLiteralLoose([
                   "Opening new chat flow failed with exceptions",
                 ])),
             );
@@ -1467,8 +1490,8 @@ __d(
           } catch (e) {
             o("WALogger")
               .ERROR(
-                M ||
-                  (M = babelHelpers.taggedTemplateLiteralLoose([
+                w ||
+                  (w = babelHelpers.taggedTemplateLiteralLoose([
                     "Opening new group flow failed with exceptions",
                   ])),
               )
@@ -1483,8 +1506,8 @@ __d(
               o("WAWebExecApiCmdNewCall").handleNewCallDeeplink(a.data));
           } catch (e) {
             o("WALogger").ERROR(
-              w ||
-                (w = babelHelpers.taggedTemplateLiteralLoose([
+              A ||
+                (A = babelHelpers.taggedTemplateLiteralLoose([
                   "Opening new call flow failed with exceptions",
                 ])),
             );
@@ -1512,8 +1535,8 @@ __d(
               })
               .catch(function () {
                 o("WALogger").ERROR(
-                  A ||
-                    (A = babelHelpers.taggedTemplateLiteralLoose([
+                  F ||
+                    (F = babelHelpers.taggedTemplateLiteralLoose([
                       "Failed to load or execute newsletter status deeplink handler",
                     ])),
                 );
@@ -1526,7 +1549,7 @@ __d(
             !0
           );
         case "SHARABLE_EVENT_LINK":
-          return X(a.data.token, l, u);
+          return J(a.data.token, l, u);
         case "ORG_INVITE":
           return o("WAWebOrgGatingUtils").isOrgsEnabled()
             ? (o("WAWebCmd").Cmd.closeStatusViewer(),
@@ -1539,8 +1562,8 @@ __d(
                 .catch(function (e) {
                   o("WALogger")
                     .ERROR(
-                      F ||
-                        (F = babelHelpers.taggedTemplateLiteralLoose([
+                      O ||
+                        (O = babelHelpers.taggedTemplateLiteralLoose([
                           "[org-join] failed to load the network invite handler",
                         ])),
                     )
@@ -1572,7 +1595,7 @@ __d(
           return (
             o("WAWebCmd").Cmd.closeStatusViewer(),
             o("WAWebModalManager").ModalManager.open(
-              W.jsx(
+              q.jsx(
                 o("WAWebTextStatusEditModalLoadable")
                   .TextStatusEditModalLoadable,
                 {
@@ -1592,7 +1615,7 @@ __d(
           return (a.resultType, !1);
       }
     }
-    function X(e, t, n) {
+    function J(e, t, n) {
       if (
         !t &&
         !o("WAWebSharableEventGatingUtils").isEventsV2OnCompanionEnabled()
@@ -1613,8 +1636,8 @@ __d(
           .catch(function (e) {
             o("WALogger")
               .ERROR(
-                O ||
-                  (O = babelHelpers.taggedTemplateLiteralLoose([
+                B ||
+                  (B = babelHelpers.taggedTemplateLiteralLoose([
                     "[sharable_event] failed to load the event link handler",
                   ])),
               )
@@ -1629,7 +1652,7 @@ __d(
         !0
       );
     }
-    l.default = Q;
+    l.default = X;
   },
   226,
 );

@@ -147,6 +147,9 @@ __d(
         "group-member-add-existing-group": o("WAWebWamEnumTsSurface").TS_SURFACE
           .GROUP_MEMBER_ADD_EXISTING_GROUP,
         "group-creation": o("WAWebWamEnumTsSurface").TS_SURFACE.GROUP_CREATION,
+        "group-qr-code": o("WAWebWamEnumTsSurface").TS_SURFACE.GROUP_QR_CODE,
+        "community-qr-code": o("WAWebWamEnumTsSurface").TS_SURFACE
+          .COMMUNITY_QR_CODE,
         "bug-reporting-composer-media": o("WAWebWamEnumTsSurface").TS_SURFACE
           .BUG_REPORTING_COMPOSER_MEDIA,
         "smb-catalog": o("WAWebWamEnumTsSurface").TS_SURFACE.SMB_CATALOG,

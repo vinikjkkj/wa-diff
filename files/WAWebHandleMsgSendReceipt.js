@@ -233,6 +233,7 @@ __d(
             (w = a.nackReason) != null
               ? w
               : o("WAWebCreateNackFromStanza").NackReason.ParsingError,
+            a.e2eFailureReason,
           );
         }
         if (a.result === o("WAWebHandleMsgTypes").E2EProcessResult.DEFERRED) {

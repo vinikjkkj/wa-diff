@@ -17,8 +17,8 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e;
-    function s() {
+    var e, s;
+    function u() {
       var e;
       return (e = o("AdsWAMOSupportedObjectives").WAMOSupportedObjectives.get(
         "status",
@@ -26,7 +26,7 @@ __d(
         ? e
         : [];
     }
-    function u(e) {
+    function c(e) {
       var t, n;
       return (t =
         (n = o(
@@ -37,7 +37,7 @@ __d(
         ? t
         : [];
     }
-    function c(e) {
+    function d(e) {
       var t, n;
       return (t =
         (n = o(
@@ -48,7 +48,7 @@ __d(
         ? t
         : [];
     }
-    function d(e) {
+    function m(e) {
       var t,
         n,
         a,
@@ -104,50 +104,50 @@ __d(
           return [];
       }
     }
-    function m() {
-      var e = p(),
+    function p() {
+      var e = _(),
         t = r("AdsWAMOSensitiveAdvertisersUtils").is_default_off_accounts;
       return e && !t;
     }
-    function p() {
+    function _() {
       return (
         r("gkx")("931") &&
         !r("AdsWAMOSensitiveAdvertisersUtils")
           .is_sensitive_vertical_restricted_account
       );
     }
-    function _() {
+    function f() {
       return r("gkx")("7161");
     }
-    function f() {
+    function g() {
       return r("gkx")("8445");
     }
-    function g() {
+    function h() {
       return r("gkx")("13619");
     }
-    function h() {
+    function y() {
       return r("gkx")("12402");
     }
-    function y(e) {
-      if (f()) return !0;
+    function C(e) {
+      if (g()) return !0;
       var t =
         e === r("AdsAPIOptimizationGoals").REACH ||
         e === r("AdsAPIOptimizationGoals").IMPRESSIONS;
-      return t ? g() : !1;
-    }
-    function C() {
-      return r("gkx")("21300");
+      return t ? h() : !1;
     }
     function b() {
-      return r("gkx")("11863");
+      return r("gkx")("21300");
     }
     function v() {
-      return r("gkx")("9268");
+      return r("gkx")("11863");
     }
     function S() {
-      return p() && v() && r("gkx")("12582");
+      return r("gkx")("9268");
     }
-    function R(e) {
+    function R() {
+      return _() && S() && r("gkx")("12582");
+    }
+    function L(e) {
       if (e == null) return !1;
       var t = e.toLowerCase();
       return Array.from(
@@ -156,32 +156,32 @@ __d(
         return e.toLowerCase() === t;
       });
     }
-    function L() {
+    function E() {
       return r("gkx")("24679");
     }
-    function E() {
+    function k() {
       return r("gkx")("8203");
     }
-    function k(e) {
-      return e === r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS && E();
-    }
-    function I() {
-      return p() && r("gkx")("22304");
+    function I(e) {
+      return e === r("AdsAPIOptimizationGoals").OFFSITE_CONVERSIONS && k();
     }
     function T() {
-      return p() && r("gkx")("14366");
+      return _() && r("gkx")("22304");
     }
     function D() {
-      return p() && r("gkx")("7525");
+      return _() && r("gkx")("14366");
     }
     function x() {
-      return p() && r("gkx")("18157");
+      return _() && r("gkx")("7525");
     }
-    function $(e) {
-      return e === r("AdsAPIObjectives").APP_INSTALLS && x();
+    function $() {
+      return _() && r("gkx")("18157");
     }
     function P(e) {
-      return $(e.objective)
+      return e === r("AdsAPIObjectives").APP_INSTALLS && $();
+    }
+    function N(e) {
+      return P(e.objective)
         ? e.objectStoreURL != null && e.objectStoreURL !== ""
           ? !r("AdsAppUrlUtils").isGooglePlayURL(e.objectStoreURL) &&
             !r("AdsAppUrlUtils").isItunesURL(e.objectStoreURL)
@@ -191,9 +191,9 @@ __d(
             e.selectedAppStore !== o("ads-app-platforms").MOBILE_STORE.ITUNES
         : !1;
     }
-    var N =
+    var M =
       ((e = {}),
-      (e[r("AdsAPIOptimizationGoals").VALUE] = {
+      (e[(s = r("AdsAPIOptimizationGoals")).VALUE] = {
         supportsConversionLocation: function (t) {
           return (
             t === r("AdsPromotedObjectTypes").PIXEL ||
@@ -203,7 +203,7 @@ __d(
         },
         purchaseOnly: !0,
       }),
-      (e[r("AdsAPIOptimizationGoals").LANDING_PAGE_VIEWS] = {
+      (e[s.LANDING_PAGE_VIEWS] = {
         supportsConversionLocation: function (t) {
           return (
             t !== r("AdsPromotedObjectTypes").MOBILE_APP &&
@@ -213,29 +213,29 @@ __d(
         purchaseOnly: !1,
       }),
       e);
-    function M(e) {
+    function w(e) {
       return typeof e != "object" || e == null || !("custom_event_type" in e)
         ? !1
         : e.custom_event_type === "PURCHASE" &&
             (!("custom_conversion_id" in e) || e.custom_conversion_id == null);
     }
-    function w(e) {
+    function A(e) {
       var t,
-        n = e.optimizationGoal != null ? N[e.optimizationGoal] : null;
+        n = e.optimizationGoal != null ? M[e.optimizationGoal] : null;
       return n == null
         ? null
         : n.supportsConversionLocation(
               (t = e.conversionLocations) != null ? t : e.promotedObjectType,
             )
-          ? n.purchaseOnly && !M(e.promotedObject)
+          ? n.purchaseOnly && !w(e.promotedObject)
             ? "CONVERSION_EVENT"
             : null
           : "CONVERSION_LOCATION";
     }
-    function A() {
-      return p();
+    function F() {
+      return _();
     }
-    function F(e) {
+    function O(e) {
       var t, n;
       return !!(
         e != null &&
@@ -246,9 +246,9 @@ __d(
         n.includes("status")
       );
     }
-    function O(e) {
+    function B(e) {
       var t, n, r, o, a, i, l, s, u, c, d, m, p, _;
-      return !F(e) ||
+      return !O(e) ||
         (e == null || (t = e.whatsapp_positions) == null
           ? void 0
           : t.length) !== 1
@@ -294,7 +294,7 @@ __d(
               ? p
               : 0) === 0;
     }
-    function B(e) {
+    function W(e) {
       var t,
         n,
         r = e.campaign.targeting,
@@ -320,45 +320,45 @@ __d(
         (p == null || (Array.isArray(p) ? p.length === 0 : p.size === 0))
       );
     }
-    function W(e) {
+    function q(e) {
+      return e == null || e.length === 0
+        ? !1
+        : e.every(function (e) {
+            return B(e);
+          });
+    }
+    function U(e) {
       return e == null || e.length === 0
         ? !1
         : e.every(function (e) {
             return O(e);
           });
     }
-    function q(e) {
-      return e == null || e.length === 0
-        ? !1
-        : e.every(function (e) {
-            return F(e);
-          });
-    }
-    function U(e) {
+    function V(e) {
       return e == null || e.length === 0
         ? !1
         : e.some(function (e) {
-            return F(e);
+            return O(e);
           });
     }
-    function V(e) {
-      return U(e) && T();
-    }
     function H(e) {
-      var t,
-        n,
-        r = (t = e.targeting.publisher_platforms) != null ? t : [],
-        o = (n = e.targeting.whatsapp_positions) != null ? n : [];
-      return r.includes("whatsapp") && o.includes("status");
+      return V(e) && D();
     }
     function G(e) {
       var t,
         n,
         r = (t = e.targeting.publisher_platforms) != null ? t : [],
         o = (n = e.targeting.whatsapp_positions) != null ? n : [];
-      return r.includes("whatsapp") && o.includes("marketing_messages");
+      return r.includes("whatsapp") && o.includes("status");
     }
     function z(e) {
+      var t,
+        n,
+        r = (t = e.targeting.publisher_platforms) != null ? t : [],
+        o = (n = e.targeting.whatsapp_positions) != null ? n : [];
+      return r.includes("whatsapp") && o.includes("marketing_messages");
+    }
+    function j(e) {
       var t, n;
       if (e == null || e.targeting == null) return !1;
       var r = (t = e.targeting.publisher_platforms) != null ? t : [],
@@ -369,36 +369,36 @@ __d(
         a === 1 && i === 1 && r.includes("whatsapp") && o.includes("status")
       );
     }
-    function j(e) {
-      return F(e == null ? void 0 : e.spec);
-    }
     function K(e) {
       return O(e == null ? void 0 : e.spec);
     }
-    var Q = ["external", "messaging_apps", "messenger", "whatsapp"];
-    function X(e, t) {
-      return !e || t == null ? !1 : !Q.includes(t);
+    function Q(e) {
+      return B(e == null ? void 0 : e.spec);
     }
-    function Y(e) {
-      return !A() && !J() ? !1 : H(e) || te(e);
+    var X = ["external", "messaging_apps", "messenger", "whatsapp"];
+    function Y(e, t) {
+      return !e || t == null ? !1 : !X.includes(t);
     }
-    function J() {
+    function J(e) {
+      return !F() && !Z() ? !1 : G(e) || ne(e);
+    }
+    function Z() {
       return (
         r("gkx")("19165") &&
         !r("AdsWAMOSensitiveAdvertisersUtils")
           .is_sensitive_vertical_restricted_account
       );
     }
-    var Z = [r("AdsAPIOptimizationGoals").LINK_CLICKS];
-    function ee(e) {
-      return e != null && Z.includes(e);
-    }
+    var ee = [s.LINK_CLICKS, s.OFFSITE_CONVERSIONS];
     function te(e) {
+      return e != null && ee.includes(e);
+    }
+    function ne(e) {
       return (
-        J() && le(e) && ee(e.optimization_goal) && !re(e.placement_soft_opt_out)
+        Z() && se(e) && te(e.optimization_goal) && !oe(e.placement_soft_opt_out)
       );
     }
-    var ne = [
+    var re = [
       "facebook_positions",
       "audience_network_positions",
       "instagram_positions",
@@ -408,16 +408,16 @@ __d(
       "threads_positions",
       "streaming_services_positions",
     ];
-    function re(e) {
+    function oe(e) {
       var t = o("DeepRecordUtils").maybeToPlainObject(e);
       return t == null
         ? !1
-        : ne.some(function (e) {
+        : re.some(function (e) {
             var n = t[e];
             return Array.isArray(n) && n.length > 0;
           });
     }
-    function oe(e) {
+    function ae(e) {
       var t, n, r, o;
       return !!(
         (e == null || (t = e.publisher_platforms) == null
@@ -434,13 +434,13 @@ __d(
         o.includes("marketing_messages")
       );
     }
-    function ae(e) {
-      return oe(e == null ? void 0 : e.spec);
-    }
     function ie(e) {
-      return ae(e) && !re(e == null ? void 0 : e.softOptOutSpec);
+      return ae(e == null ? void 0 : e.spec);
     }
     function le(e) {
+      return ie(e) && !oe(e == null ? void 0 : e.softOptOutSpec);
+    }
+    function se(e) {
       var t, n;
       if (e == null || e.targeting == null) return !1;
       var r = (t = e.targeting.publisher_platforms) != null ? t : [],
@@ -454,55 +454,55 @@ __d(
         o.includes("marketing_messages")
       );
     }
-    ((l.getWAMOStatusEligibleObjectives = s),
-      (l.getWAMOStatusEligibleDestinationTypes = u),
-      (l.getWAMOStatusEligiblePromotedObjectTypes = c),
-      (l.getWAMOStatusEligibleOptimizationGoal = d),
-      (l.isWAMOStatusEligibleByDefault = m),
-      (l.isAdAccountEligibleForWAMOStatus = p),
-      (l.isAdAccountEligibleForEUExpansion = _),
-      (l.isAdAccountAllowedWhatsAppStatusOnly = f),
-      (l.isAdAccountInWAMOStatusOnlyReachImpExpansion = g),
-      (l.isAdAccountEligibleForUAUsabilityH1_26 = h),
-      (l.canSkipWAMOStatusOnlyBundlingCheck = y),
-      (l.isAdAccountEligibleForCarouselExpansion = C),
-      (l.isAdAccountEligibleForPartnershipAdsExpansion = b),
-      (l.isAdAccountEligibleForCTWEBExpansion = v),
-      (l.isAdAccountEligibleForDPACreation = S),
-      (l.isCatalogVerticalSupportedForDPACreation = R),
-      (l.isAdAccountEligibleForOCExpansion = L),
-      (l.isAdAccountOnOCHoldoutBiglist = E),
-      (l.isAPlusPBlockedForOCHoldout = k),
-      (l.isAdAccountEligibleForLPVExpansion = I),
-      (l.isAdAccountEligibleForLeadGenExpansion = T),
-      (l.isAdAccountEligibleForWAFlowExpansion = D),
-      (l.isAdAccountEligibleForAppAdsExpansion = x),
-      (l.isWAMOStatusAppPromotion = $),
-      (l.isUnsupportedAppStoreForWAMOStatus = P),
-      (l.getWAMOStatusGoalLimitViolation = w),
-      (l.isAdAccountEligibleForUnknownAge = A),
-      (l.isWAMOStatusSelectedFromSpec = F),
-      (l.isOnlyWAMOStatusSelectedFromSpec = O),
-      (l.isOnlyWAMOStatusSelectedFromAdObjects = B),
-      (l.isOnlyWAMOStatusSelectedFromSpecs = W),
-      (l.isWAMOStatusSelectedFromSpecs = q),
-      (l.isWAMOStatusSelectedFromAnySpec = U),
-      (l.shouldShowWAMOStatusLeadFormPreview = V),
-      (l.isWAMOStatusSelectedFromCampaign = H),
-      (l.isMarketingMessagesSelectedFromCampaign = G),
-      (l.isOnlyWAMOStatusSelectedFromCampaign = z),
-      (l.isWAMOStatusSelected = j),
-      (l.isOnlyWAMOStatusSelected = K),
-      (l.isDestinationDisabledForWAMOStatusOnly = X),
-      (l.shouldShowUnknownAgeForCampaign = Y),
-      (l.isAdAccountEligibleForWAMMUnknownAge = J),
-      (l.isWAMMUnknownAgeEligibleOptimizationGoal = ee),
-      (l.isWAMMUnknownAgeEligibleForCampaign = te),
-      (l.isSoftOptOutConfigured = re),
-      (l.isOnlyMarketingMessagesSelectedFromSpec = oe),
-      (l.isOnlyMarketingMessagesSelected = ae),
-      (l.isWAMMUnknownAgeEligiblePlacement = ie),
-      (l.isOnlyMarketingMessagesSelectedFromCampaign = le));
+    ((l.getWAMOStatusEligibleObjectives = u),
+      (l.getWAMOStatusEligibleDestinationTypes = c),
+      (l.getWAMOStatusEligiblePromotedObjectTypes = d),
+      (l.getWAMOStatusEligibleOptimizationGoal = m),
+      (l.isWAMOStatusEligibleByDefault = p),
+      (l.isAdAccountEligibleForWAMOStatus = _),
+      (l.isAdAccountEligibleForEUExpansion = f),
+      (l.isAdAccountAllowedWhatsAppStatusOnly = g),
+      (l.isAdAccountInWAMOStatusOnlyReachImpExpansion = h),
+      (l.isAdAccountEligibleForUAUsabilityH1_26 = y),
+      (l.canSkipWAMOStatusOnlyBundlingCheck = C),
+      (l.isAdAccountEligibleForCarouselExpansion = b),
+      (l.isAdAccountEligibleForPartnershipAdsExpansion = v),
+      (l.isAdAccountEligibleForCTWEBExpansion = S),
+      (l.isAdAccountEligibleForDPACreation = R),
+      (l.isCatalogVerticalSupportedForDPACreation = L),
+      (l.isAdAccountEligibleForOCExpansion = E),
+      (l.isAdAccountOnOCHoldoutBiglist = k),
+      (l.isAPlusPBlockedForOCHoldout = I),
+      (l.isAdAccountEligibleForLPVExpansion = T),
+      (l.isAdAccountEligibleForLeadGenExpansion = D),
+      (l.isAdAccountEligibleForWAFlowExpansion = x),
+      (l.isAdAccountEligibleForAppAdsExpansion = $),
+      (l.isWAMOStatusAppPromotion = P),
+      (l.isUnsupportedAppStoreForWAMOStatus = N),
+      (l.getWAMOStatusGoalLimitViolation = A),
+      (l.isAdAccountEligibleForUnknownAge = F),
+      (l.isWAMOStatusSelectedFromSpec = O),
+      (l.isOnlyWAMOStatusSelectedFromSpec = B),
+      (l.isOnlyWAMOStatusSelectedFromAdObjects = W),
+      (l.isOnlyWAMOStatusSelectedFromSpecs = q),
+      (l.isWAMOStatusSelectedFromSpecs = U),
+      (l.isWAMOStatusSelectedFromAnySpec = V),
+      (l.shouldShowWAMOStatusLeadFormPreview = H),
+      (l.isWAMOStatusSelectedFromCampaign = G),
+      (l.isMarketingMessagesSelectedFromCampaign = z),
+      (l.isOnlyWAMOStatusSelectedFromCampaign = j),
+      (l.isWAMOStatusSelected = K),
+      (l.isOnlyWAMOStatusSelected = Q),
+      (l.isDestinationDisabledForWAMOStatusOnly = Y),
+      (l.shouldShowUnknownAgeForCampaign = J),
+      (l.isAdAccountEligibleForWAMMUnknownAge = Z),
+      (l.isWAMMUnknownAgeEligibleOptimizationGoal = te),
+      (l.isWAMMUnknownAgeEligibleForCampaign = ne),
+      (l.isSoftOptOutConfigured = oe),
+      (l.isOnlyMarketingMessagesSelectedFromSpec = ae),
+      (l.isOnlyMarketingMessagesSelected = ie),
+      (l.isWAMMUnknownAgeEligiblePlacement = le),
+      (l.isOnlyMarketingMessagesSelectedFromCampaign = se));
   },
   98,
 );

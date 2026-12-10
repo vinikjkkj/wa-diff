@@ -11,6 +11,7 @@ __d(
     "WAWebFetchPrekeysJob",
     "WAWebHandleMsgError",
     "WAWebManagePhoneNumberMappingJob",
+    "WAWebMetaAiBotSessionCleanupJob",
     "WAWebProcessKeyBundle",
     "WAWebReleaseToEventLoop",
     "WAWebRunInBatches",
@@ -58,6 +59,9 @@ __d(
         (await o(
           "WAWebEventsWaitForOfflineDeliveryEnd",
         ).waitForOfflineDeliveryEnd()),
+        await o(
+          "WAWebMetaAiBotSessionCleanupJob",
+        ).maybeCleanupMetaAiBotSessionIfWidsHaveCleanedBotDevice(h),
         o("WAWebAppTracker").AppTracker.start(
           o("WAWebAppTracker").AppTrackerType.PreKeyProcessing,
         ),

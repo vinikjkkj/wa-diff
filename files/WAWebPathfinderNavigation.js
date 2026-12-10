@@ -33,7 +33,9 @@ __d(
     }
     function f(e, t, n) {
       return (
-        t === "background" && (s = n.sequence),
+        t === "background" &&
+          ((s = n.sequence),
+          o("WAWebPathfinderUserTouch").spendTapCause(n.sequence)),
         n.realSourceId !== n.realDestinationId
           ? (e === "background" && t !== "background" && g(n.navigatedAtMs), !1)
           : n.realDestinationId < 0
@@ -121,13 +123,13 @@ __d(
       }
     }
     function R(e, t) {
-      (o("WAWebPathfinderUserTouch").discardTapCause(),
+      (o("WAWebPathfinderUserTouch").spendTapCause(t.sequence),
         o("WAWebPathfinderBackIntent").consumeBackIntent(t.navigatedAtMs),
         e !== "background" &&
           o("WAWebPathfinderScreenName").updateCurrentScreenName(e));
     }
     function L(e) {
-      (o("WAWebPathfinderUserTouch").discardTapCause(),
+      (o("WAWebPathfinderUserTouch").spendTapCause(e.sequence),
         o("WAWebPathfinderBackIntent").consumeBackIntent(e.navigatedAtMs),
         o("WAWebPathfinderScreenName").updateCurrentScreenName(
           e.realDestination,
@@ -183,7 +185,12 @@ __d(
         timestampMs: a.navigatedAtMs,
         triggeringTestId: o(
           "WAWebPathfinderUserTouch",
-        ).consumeLastTapTrackingId(a.unifiedSessionId),
+        ).consumeLastTapTrackingId(
+          a.unifiedSessionId,
+          a.firstNavigatedAtPerfMs,
+          a.sequence,
+          a.firstSequence,
+        ),
         customMetadata: f,
         heldBackSurface: _,
       });
@@ -215,7 +222,7 @@ __d(
     function I() {
       ((C = !1), (b = !0));
       var e = o("WAWebTimeSpentLoggingNavigation").addNavigationEnqueueListener(
-          o("WAWebPathfinderHeldBackScreen").captureNavigationStep,
+          T,
         ),
         t = o("WAWebTimeSpentLoggingNavigation").addNavigationListener(S);
       return (
@@ -228,6 +235,10 @@ __d(
             o("WAWebPathfinderScreenName").registerTopScreenReader(null));
         }
       );
+    }
+    function T(e, t, n, r) {
+      (o("WAWebPathfinderUserTouch").noteNavigationStamped(r.sequence),
+        o("WAWebPathfinderHeldBackScreen").captureNavigationStep(e, t, n, r));
     }
     ((l.noteSessionRotated = m),
       (l.noteUnlockRemountWindow = p),

@@ -2900,6 +2900,28 @@ __d(
     var REMOVE_LIST_COMMAND = _require_Lexical.createCommand(
       "REMOVE_LIST_COMMAND",
     );
+
+    function $getListItemAtCollapsedStart(selection) {
+      if (!selection.isCollapsed()) {
+        return null;
+      }
+      var anchor = selection.anchor;
+      if (anchor.offset !== 0) {
+        return null;
+      }
+      var current = anchor.getNode();
+      while (!$isListItemNode(current)) {
+        if (current.getPreviousSibling() !== null) {
+          return null;
+        }
+        var parent = current.getParent();
+        if (parent === null) {
+          return null;
+        }
+        current = parent;
+      }
+      return current;
+    }
     function registerList(editor, options) {
       var _require_Lexical;
       var removeListener =
@@ -2953,41 +2975,38 @@ __d(
             },
             _require_Lexical.COMMAND_PRIORITY_LOW,
           ),
+
           editor.registerCommand(
             _require_Lexical.KEY_BACKSPACE_COMMAND,
             function (event) {
               var selection = require("Lexical").$getSelection();
-              if (
-                !require("Lexical").$isRangeSelection(selection) ||
-                !selection.isCollapsed()
-              ) {
+              if (!require("Lexical").$isRangeSelection(selection)) {
                 return false;
               }
-              var anchor = selection.anchor;
-              if (anchor.offset !== 0) {
-                return false;
-              }
-              var current = anchor.getNode();
-              while (!$isListItemNode(current)) {
-                if (current.getPreviousSibling() !== null) {
-                  return false;
-                }
-                var parent = current.getParent();
-                if (parent === null) {
-                  return false;
-                }
-                current = parent;
-              }
-              if (
-                $isListItemNode(current) &&
-                current.collapseAtStart(selection)
-              ) {
+              var listItem = $getListItemAtCollapsedStart(selection);
+              if (listItem !== null && listItem.collapseAtStart(selection)) {
                 event.preventDefault();
                 return true;
               }
               return false;
             },
             _require_Lexical.COMMAND_PRIORITY_BEFORE_EDITOR,
+          ),
+
+          editor.registerCommand(
+            _require_Lexical.DELETE_CHARACTER_COMMAND,
+            function (isBackward, fromEditor) {
+              if (!isBackward || fromEditor !== editor) {
+                return false;
+              }
+              var selection = require("Lexical").$getSelection();
+              if (!require("Lexical").$isRangeSelection(selection)) {
+                return false;
+              }
+              var listItem = $getListItemAtCollapsedStart(selection);
+              return listItem !== null && listItem.collapseAtStart(selection);
+            },
+            _require_Lexical.COMMAND_PRIORITY_BEFORE_LOW,
           ),
           editor.registerNodeTransform(_ListItemNode, function (node) {
             var firstChild = node.getFirstChild();

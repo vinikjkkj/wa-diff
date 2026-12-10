@@ -43,15 +43,17 @@ __d(
     }
     async function _(e) {
       var t = e.headers,
-        n = e.url,
-        r = y(),
-        o = await h();
+        n = e.sendLogs,
+        r = n === void 0 ? !0 : n,
+        o = e.url,
+        a = y({ sendLogs: r }),
+        i = await h({ sendLogs: r });
       return f({
         forcedUserAgent: m,
         newVipEnabled: !0,
-        ohaiKeyConfig: o,
-        proxyUrl: r,
-        request: new Request(n, { headers: t, method: "GET" }),
+        ohaiKeyConfig: i,
+        proxyUrl: a,
+        request: new Request(o, { headers: t, method: "GET" }),
       });
     }
     async function f(e) {
@@ -90,44 +92,56 @@ __d(
       var l = await o("WAWebACSNetwork").addACSCredential(r, n);
       return new Request(a, { body: l, method: "POST", headers: i });
     }
-    async function h() {
-      var t = await o("WAWebOHAIKeyConfigProvider").provideOHAIKeyConfig();
-      if (t == null)
+    async function h(t) {
+      var n = t === void 0 ? {} : t,
+        a = n.sendLogs,
+        i = a === void 0 ? !0 : a,
+        l = await o("WAWebOHAIKeyConfigProvider").provideOHAIKeyConfig({
+          sendLogs: i,
+        });
+      if (l == null) {
+        var s = o("WALogger")
+          .ERROR(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "No OHAI key config available",
+              ])),
+          )
+          .tags("ohai");
         throw (
-          o("WALogger")
-            .ERROR(
-              e ||
-                (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "No OHAI key config available",
-                ])),
-            )
-            .sendLogs("failed-to-fetch-ohai-key")
-            .tags("ohai"),
+          i && s.sendLogs("failed-to-fetch-ohai-key"),
           r("err")("No OHAI key config available")
         );
-      return t;
+      }
+      return l;
     }
-    function y() {
-      var e = o("WAWebABProps").getABPropConfigValue("music_ohai_proxy_url"),
-        t = new URL(e);
-      return (C(t), t);
+    function y(e) {
+      var t = e === void 0 ? {} : e,
+        n = t.sendLogs,
+        r = n === void 0 ? !0 : n,
+        a = o("WAWebABProps").getABPropConfigValue("music_ohai_proxy_url"),
+        i = new URL(a);
+      return (C({ sendLogs: r, url: i }), i);
     }
     function C(e) {
-      if (!u.has(e.href))
+      var t = e.sendLogs,
+        n = e.url;
+      if (!u.has(n.href)) {
+        var a = o("WALogger")
+          .ERROR(
+            s ||
+              (s = babelHelpers.taggedTemplateLiteralLoose([
+                "Invalid OHAI proxy URL: ",
+                "",
+              ])),
+            n.href,
+          )
+          .tags("ohai");
         throw (
-          o("WALogger")
-            .ERROR(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
-                  "Invalid OHAI proxy URL: ",
-                  "",
-                ])),
-              e.href,
-            )
-            .sendLogs("ohai-invalid-proxy-" + e.href)
-            .tags("ohai"),
+          t && a.sendLogs("ohai-invalid-proxy-" + n.href),
           r("err")("Invalid OHAI proxy URL")
         );
+      }
     }
     ((l.fetchOHAI = p), (l.fetchOHAIGet = _));
   },

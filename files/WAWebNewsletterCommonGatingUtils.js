@@ -23,12 +23,6 @@ __d(
       return c("channels_fts_enabled");
     }
     function m() {
-      return c("channel_photo_poll_sender_enabled");
-    }
-    function p() {
-      return c("channel_photo_poll_receiver_enabled");
-    }
-    function _() {
       return c("channels_message_starring_enabled");
     }
     ((l.NewsletterCompanionGating = e),
@@ -36,9 +30,7 @@ __d(
       (l.isNewsletterReportsEnabled = u),
       (l.isNewsletterFeatureEnabled = c),
       (l.isChannelsFtsEnabled = d),
-      (l.isNewsletterPhotoPollSenderEnabled = m),
-      (l.isNewsletterPhotoPollsReceiverEnabled = p),
-      (l.isNewsletterMessageStarringEnabled = _));
+      (l.isNewsletterMessageStarringEnabled = m));
   },
   98,
 );

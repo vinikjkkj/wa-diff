@@ -89,8 +89,8 @@ __d(
         send: function (n, a, i, l) {
           var t,
             m = f.getEndPointUrl(!1),
-            p = o("ZeroRewrites").rewriteURI(new (e || (e = r("URI")))(m));
-          (s || (s = r("ExecutionEnvironment"))).isInWorker &&
+            p = o("ZeroRewrites").rewriteURI(new (s || (s = r("URI")))(m));
+          (c || (c = r("ExecutionEnvironment"))).isInWorker &&
             (p = p.getQualifiedURI());
           var g = o("ZeroRewrites").getTransportBuilderForURI(p)();
           (g.open(_, p.toString(), !0),
@@ -116,7 +116,7 @@ __d(
                   }
                 })
               : (g.onreadystatechange = function () {
-                  (u || (u = r("JSScheduler"))).scheduleNormalPriCallback(
+                  (e || (e = o("JSScheduler"))).scheduleNormalPriCallback(
                     function () {
                       if (g.readyState >= 4) {
                         var e = d.indexOf(g);
@@ -130,10 +130,10 @@ __d(
                         t === 200
                           ? (a && a(),
                             r("NetworkStatus").reportSuccess(),
-                            f.inform((c || (c = r("BanzaiConsts"))).OK))
+                            f.inform((u || (u = r("BanzaiConsts"))).OK))
                           : (i && i(t),
                             r("NetworkStatus").reportError(),
-                            f.inform((c || (c = r("BanzaiConsts"))).ERROR));
+                            f.inform((u || (u = r("BanzaiConsts"))).ERROR));
                       }
                     },
                   );

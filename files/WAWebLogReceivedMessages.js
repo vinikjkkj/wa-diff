@@ -8,9 +8,7 @@ __d(
     "WAWebAddonProcessMsgsUtils",
     "WAWebAfterReadUtils",
     "WAWebApiBulkGetChats",
-    "WAWebApiVerifiedBusinessName",
     "WAWebBackendApi",
-    "WAWebBizAiPaymentRequestWamLogger",
     "WAWebBoolFunc",
     "WAWebChatThreadLogging",
     "WAWebChatThreadLoggingUtils",
@@ -21,10 +19,10 @@ __d(
     "WAWebExperienceIdWamFields",
     "WAWebGalaxyFlowWamLoggerUtils",
     "WAWebGatedMessageReceivedWamEvent",
-    "WAWebInAppSignupInfoStore",
-    "WAWebInteractiveMessagesNativeFlowName",
     "WAWebLidAwareContactsDB",
     "WAWebLidMigrationUtils",
+    "WAWebLogReceivedPaymentRequests",
+    "WAWebLogReceivedSignupConfirmations",
     "WAWebMessageReceiveWamEvent",
     "WAWebMsgGetters",
     "WAWebMsgType",
@@ -32,12 +30,9 @@ __d(
     "WAWebOrderDetailsReceivedWamLogger",
     "WAWebPaymentInfoReceivedWamLogger",
     "WAWebPaymentLinkWamLogger",
-    "WAWebPaymentRequestWamLogger",
     "WAWebQbmIncomingMessageLogger",
     "WAWebRuntimeEnvironmentUtils",
     "WAWebSessionScopeWamUtils",
-    "WAWebSignupFlowLoggerLazy",
-    "WAWebSignupQPLLogger",
     "WAWebStickerPremiumStatus",
     "WAWebUprReceivedWamLogger",
     "WAWebUserUtils",
@@ -55,7 +50,6 @@ __d(
     "WAWebWamMsgUtils",
     "WAWebWidFactory",
     "WAWebWorkerSafeBackendApi",
-    "getErrorSafe",
     "gkx",
   ],
   function (t, n, r, o, a, i, l) {
@@ -63,15 +57,13 @@ __d(
       s,
       u,
       c,
-      d,
-      m,
-      p = "\u{1F49A}",
+      d = "\u{1F49A}",
+      m = 100,
+      p = 1e3,
       _ = 100,
-      f = 1e3,
-      g = 100,
-      h = [],
-      y = new (o("WAShiftTimer").ShiftTimer)(A);
-    async function C(t) {
+      f = [],
+      g = new (o("WAShiftTimer").ShiftTimer)($);
+    async function h(t) {
       await Promise.all(
         t.map(async function (t) {
           o("WAWebPaymentLinkWamLogger").shouldLogReceiverEvent(t) &&
@@ -93,7 +85,7 @@ __d(
         }),
       );
     }
-    async function b(e, t, n) {
+    async function y(e, t, n) {
       var r,
         a = e.arrivedOffline,
         i = e.clientReceivedTsMillis,
@@ -224,34 +216,34 @@ __d(
               e.ephemeralDuration != null &&
                 e.ephemeralDuration > 0 &&
                 (k.ephemeralityDuration = e.ephemeralDuration));
-            var M = e.afterReadDuration;
-            M != null &&
+            var w = e.afterReadDuration;
+            w != null &&
               o("WAWebAfterReadUtils").isAfterReadEnabled() &&
-              ((k.isAfterRead = M > 0), (k.afterReadDuration = M));
-            var w = o("WAWebMsgGetters").getWamDisappearingModeInitiator(e);
-            w != null && (k.disappearingChatInitiator = w);
-            var A = o("WAWebMsgGetters").getWamDisappearingModeTrigger(e);
-            A != null && (k.ephemeralityTriggerAction = A);
-            var F = o("WAWebMsgGetters").getWamDisappearingModeInitiatedByMe(e);
-            F != null && (k.ephemeralityInitiator = F);
-            var O = o("WAWebWamMsgUtils").getWamAgentEngagementType(e);
-            O != null && (k.agentEngagementType = O);
-            var B = o(
+              ((k.isAfterRead = w > 0), (k.afterReadDuration = w));
+            var A = o("WAWebMsgGetters").getWamDisappearingModeInitiator(e);
+            A != null && (k.disappearingChatInitiator = A);
+            var F = o("WAWebMsgGetters").getWamDisappearingModeTrigger(e);
+            F != null && (k.ephemeralityTriggerAction = F);
+            var O = o("WAWebMsgGetters").getWamDisappearingModeInitiatedByMe(e);
+            O != null && (k.ephemeralityInitiator = O);
+            var B = o("WAWebWamMsgUtils").getWamAgentEngagementType(e);
+            B != null && (k.agentEngagementType = B);
+            var W = o(
                 "WAWebCoexV2WamClassification",
               ).getRecvWamE2eClassification(
                 e.senderWithDevice,
                 e.senderWithDevice,
                 e.metaFrom,
               ),
-              W = B.e2eSenderType,
-              q = B.encryptionType;
-            (W != null && (k.e2eSenderType = W),
-              q != null && (k.encryptionType = q));
-            var U = await o(
+              q = W.e2eSenderType,
+              U = M(e, r);
+            (q != null && (k.e2eSenderType = q),
+              U != null && (k.encryptionType = U));
+            var V = await o(
               "WAWebWamGroupMetadataMetricUtils",
             ).getGroupTypeFromChatWid(r);
             if (
-              (U != null && (k.typeOfGroup = U),
+              (V != null && (k.typeOfGroup = V),
               p != null &&
                 (k.serverAddressingMode = o(
                   "WAWebWamAddressingModeUtils",
@@ -267,25 +259,25 @@ __d(
                   o("WAWebStickerPremiumStatus").StickerPremiumStatus.PREMIUM),
               r != null && r.isGroup())
             ) {
-              var V = await o(
+              var H = await o(
                   "WAWebWamGroupMetadataMetricUtils",
                 ).isCagFromChatWid(r),
-                H = o("WAWebMsgGetters").getIsReaction(e);
-              V != null && H != null && (k.isLid = V && H);
-              var G = await o("WAWebWamGroupMetricCache").getGroupMetrics(r);
-              ((G == null ? void 0 : G.participantCount) != null &&
-                (k.participantCount = G.participantCount),
-                (G == null ? void 0 : G.deviceCount) != null &&
-                  (k.deviceCount = G.deviceCount),
-                (G == null ? void 0 : G.deviceSizeBucket) != null &&
-                  (k.deviceSizeBucket = G.deviceSizeBucket));
+                G = o("WAWebMsgGetters").getIsReaction(e);
+              H != null && G != null && (k.isLid = H && G);
+              var z = await o("WAWebWamGroupMetricCache").getGroupMetrics(r);
+              ((z == null ? void 0 : z.participantCount) != null &&
+                (k.participantCount = z.participantCount),
+                (z == null ? void 0 : z.deviceCount) != null &&
+                  (k.deviceCount = z.deviceCount),
+                (z == null ? void 0 : z.deviceSizeBucket) != null &&
+                  (k.deviceSizeBucket = z.deviceSizeBucket));
             }
             k.commit();
           }
         }),
       );
     }
-    async function v(e) {
+    async function C(e) {
       o("WALogger").LOG(
         s ||
           (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -327,87 +319,18 @@ __d(
             { ids: n.map(o("WAWebWidFactory").createWid) },
           );
     }
-    async function S(e) {
+    async function b(e) {
       return o("WAWebApiBulkGetChats").bulkGetChats(
         e.map(function (e) {
           return e.from;
         }),
       );
     }
-    async function R(e) {
-      var t = new Map();
-      for (var n of e)
-        if (o("WAWebPaymentRequestWamLogger").isPaymentRequestMsg(n)) {
-          var a = o("WAWebMsgGetters").getSender(n);
-          a != null && t.set(a.toJid(), a);
-        }
-      var i = await Promise.all(
-          Array.from(t, async function (e) {
-            var t = e[0],
-              n = e[1],
-              a = await o("WAWebApiVerifiedBusinessName")
-                .getVerifiedBusinessNameRecordLidAware(n)
-                .catch(function (e) {
-                  return (
-                    o("WALogger")
-                      .WARN(
-                        u ||
-                          (u = babelHelpers.taggedTemplateLiteralLoose([
-                            "[WAM:PAYMENT_REQUEST] sender business lookup failed",
-                          ])),
-                      )
-                      .catching(r("getErrorSafe")(e))
-                      .sendLogs(
-                        "payment-request-sender-business-lookup-failed",
-                      ),
-                    null
-                  );
-                });
-            if (a == null) return null;
-            var i = {
-              isApi: a.isApi,
-              isSmb: a.isSmb,
-              storedPrivacyMode:
-                a.privacyMode != null
-                  ? o(
-                      "WAWebApiVerifiedBusinessName",
-                    ).convertPrivacyModeFromStorageType(a.privacyMode)
-                  : null,
-            };
-            return [t, i];
-          }),
-        ),
-        l = new Map(i.filter(Boolean)),
-        s = [],
-        c = [];
-      for (var d of e) {
-        var m;
-        if (o("WAWebPaymentRequestWamLogger").isPaymentRequestMsg(d)) {
-          var p =
-              (m = o("WAWebMsgGetters").getSender(d)) == null
-                ? void 0
-                : m.toJid(),
-            _ = p != null ? l.get(p) : null;
-          o("WAWebBizAiPaymentRequestWamLogger").isBizAiPixPaymentRequest(d, _)
-            ? s.push(d)
-            : c.push(d);
-        }
-      }
-      await Promise.all([
-        o(
-          "WAWebBizAiPaymentRequestWamLogger",
-        ).logBizAiPaymentRequestReceivedWAMEvent(s),
-        o("WAWebPaymentRequestWamLogger").logPaymentRequestReceivedWAMEvent(
-          c,
-          l,
-        ),
-      ]);
-    }
-    async function L(e) {
+    async function v(e) {
       var t = await Promise.all([
-          E(e),
           S(e),
-          v(e),
+          b(e),
+          C(e),
           o("WAWebChatThreadLoggingUtils").getMeHasUsername(),
           o("WAWebChatThreadLoggingUtils").getMeHasUsernamePin(),
         ]),
@@ -424,7 +347,7 @@ __d(
         meHasUsernamePin: l,
       };
     }
-    async function E(e) {
+    async function S(e) {
       var t = new Map();
       for (var n of e) {
         var r =
@@ -443,7 +366,7 @@ __d(
         ),
       );
     }
-    function k(e, t) {
+    function R(e, t) {
       for (var n of e) {
         var r = t.get(n.id.remote.toJid());
         r &&
@@ -464,12 +387,12 @@ __d(
               }).commit());
       }
     }
-    function I(e) {
+    function L(e) {
       return o("WAWebMsgGetters").getIsReaction(e)
         ? o("WAWebAddonProcessMsgsUtils").getParentMsgKey(e)
         : o("WAWebDBProcessReplyMsgs").createQuotedMsgKey(e);
     }
-    async function T(e) {
+    async function E(e) {
       var t,
         n =
           (t = o("WAWebLidMigrationUtils").getAlternateMsgKey(e)) == null
@@ -477,7 +400,7 @@ __d(
             : t.toString();
       if (n != null) return o("WAWebDBMsgUtils").getMsgByMsgKey(n);
     }
-    async function D(e) {
+    async function k(e) {
       var t;
       if (
         o("WAWebMsgGetters").getType(e) === o("WAWebMsgType").MSG_TYPE.COMMENT
@@ -489,15 +412,15 @@ __d(
           chatId: e.id.remote,
         };
       }
-      var r = I(e);
+      var r = L(e);
       if (r !== "missing-stanza-id") {
         var a = await o("WAWebDBMsgUtils").getMsgByMsgKey(r);
         if (
-          (o("WAWebMsgGetters").getIsReply(e) && a == null && (a = await T(r)),
+          (o("WAWebMsgGetters").getIsReply(e) && a == null && (a = await E(r)),
           a != null && o("WAWebMsgGetters").getIsGroupStatus(a))
         ) {
           var i = o("WAWebMsgGetters").getIsReply(e),
-            l = o("WAWebMsgGetters").getIsReaction(e) && e.reactionText === p;
+            l = o("WAWebMsgGetters").getIsReaction(e) && e.reactionText === d;
           if (i || l) {
             var s = o("WAWebMsgGetters").getIsSentByMe(a);
             return {
@@ -512,7 +435,7 @@ __d(
           }
         }
       }
-      var u = x(e);
+      var u = I(e);
       return {
         activityType: e.id.fromMe ? "msgSend" : "msgReceive",
         ts: e.t,
@@ -538,7 +461,7 @@ __d(
           : void 0,
       };
     }
-    function x(e) {
+    function I(e) {
       return (
         !e.id.fromMe &&
         (e.subtype === "message_edit" ||
@@ -550,86 +473,16 @@ __d(
         ) === !0
       );
     }
-    function $(e) {
-      var t = function () {
-          if (
-            a.type === o("WAWebMsgType").MSG_TYPE.INTERACTIVE &&
-            a.nativeFlowName ===
-              r("WAWebInteractiveMessagesNativeFlowName").INAPP_SIGNUP &&
-            !a.id.fromMe
-          ) {
-            var e,
-              t =
-                (e = a.interactivePayload) == null ||
-                (e = e.buttons) == null ||
-                (e = e[0]) == null
-                  ? void 0
-                  : e.buttonParamsJson;
-            if (t == null)
-              return (
-                o("WAWebSignupQPLLogger").confirmationMissingParams(),
-                P(a),
-                0
-              );
-            try {
-              var n = JSON.parse(t),
-                i = n.signup_id;
-              if (i == null)
-                return (
-                  o("WAWebSignupQPLLogger").confirmationParseFailure(
-                    "missing field 'signup_id'",
-                  ),
-                  P(a),
-                  0
-                );
-              (o("WAWebSignupFlowLoggerLazy").logSignupOp({
-                operation: o("WAWebSignupFlowLoggerLazy")
-                  .SIGNUP_USER_JOURNEY_OPERATION.SIGNUP_CONFIRMATION_RECEIVED,
-                signupId: String(i),
-                businessWid: a.id.remote,
-              }),
-                o("WAWebSignupQPLLogger").confirmationSuccess(String(i)),
-                o("WAWebInAppSignupInfoStore")
-                  .stopPendingConfirmationTimer(String(i))
-                  .then(function (e) {
-                    e === "write_failed" &&
-                      o("WALogger")
-                        .ERROR(
-                          c ||
-                            (c = babelHelpers.taggedTemplateLiteralLoose([
-                              "[signup:confirmation] timer stop failed signupId=",
-                              "",
-                            ])),
-                          String(i),
-                        )
-                        .sendLogs("signup-stop-pending-confirmation-failed");
-                  }));
-            } catch (e) {
-              (o("WAWebSignupQPLLogger").confirmationParseFailure(e), P(a));
-            }
-          }
-        },
-        n;
-      for (var a of e) n = t();
-    }
-    function P(e) {
-      o("WAWebSignupFlowLoggerLazy").logSignupOp({
-        operation: o("WAWebSignupFlowLoggerLazy").SIGNUP_USER_JOURNEY_OPERATION
-          .SIGNUP_CONFIRMATION_PARSE_FAILURE,
-        signupId: "",
-        businessWid: e.id.remote,
-      });
-    }
-    function N(e) {
+    function T(e) {
       Promise.all(
         e
           .filter(
             o("WAWebChatThreadLoggingUtils").shouldIncrementMsgSendAndReceive,
           )
-          .map(D),
+          .map(k),
       ).then(o("WAWebChatThreadLogging").handleActivitiesForChatThreadLogging);
     }
-    function M(e) {
+    function D(e) {
       e.filter(o("WAWebMsgGetters").getIsAuthenticationMessage).forEach(
         function (e) {
           o("WAWebBackendApi").frontendFireAndForget(
@@ -639,33 +492,33 @@ __d(
         },
       );
     }
-    function w(e) {
+    function x(e) {
       var t;
-      (h.push({
+      (f.push({
         params: e,
         msgProcessEndTsMillis:
           (t = e.msgProcessEndTsMillis) != null
             ? t
             : o("WATimeUtils").unixTimeMs(),
       }),
-        e.offline == null || !r("gkx")("21649") || h.length >= g
-          ? y.forceRunNow()
-          : y.debounceAndCap(_, f));
+        e.offline == null || !r("gkx")("21649") || f.length >= _
+          ? g.forceRunNow()
+          : g.debounceAndCap(m, p));
     }
-    function A() {
-      var e = h.splice(0),
+    function $() {
+      var e = f.splice(0),
         t = e.flatMap(function (e) {
           var t = e.params;
           return t.msgs;
         });
-      L(t)
+      v(t)
         .then(function (n) {
           return Promise.all(
-            [].concat(F(e, n), [
-              k(t, n.contactData),
-              N(t),
-              M(t),
-              C(t),
+            [].concat(P(e, n), [
+              R(t, n.contactData),
+              T(t),
+              D(t),
+              h(t),
               o(
                 "WAWebGalaxyFlowWamLoggerUtils",
               ).logStructuredMessageReceivedWAMEvent(t),
@@ -675,21 +528,23 @@ __d(
               o(
                 "WAWebPaymentInfoReceivedWamLogger",
               ).logPaymentInfoReceivedWAMEvent(t),
-              R(t),
+              o("WAWebLogReceivedPaymentRequests").logPaymentRequestReceived(t),
               o("WAWebMultiStepFormWamLogger").logMultiStepFormsReceived(t),
               o("WAWebQbmIncomingMessageLogger").logQbmIncomingMessages(
                 t,
                 n.chatData,
               ),
-              $(t),
+              o(
+                "WAWebLogReceivedSignupConfirmations",
+              ).logSignupConfirmationReceived(t),
               o("WAWebUprReceivedWamLogger").logUprReceivedWAMEvent(t),
             ]),
           );
         })
         .catch(function (e) {
           o("WALogger").WARN(
-            d ||
-              (d = babelHelpers.taggedTemplateLiteralLoose([
+            u ||
+              (u = babelHelpers.taggedTemplateLiteralLoose([
                 "error logging received messages: ",
                 "",
               ])),
@@ -697,7 +552,7 @@ __d(
           );
         });
     }
-    function F(e, t) {
+    function P(e, t) {
       var n = 0;
       return e.map(function (e) {
         var r = e.msgProcessEndTsMillis,
@@ -705,11 +560,11 @@ __d(
           a = t.chatData.slice(n, n + o.msgs.length);
         return (
           (n += o.msgs.length),
-          b(o, r, babelHelpers.extends({}, t, { chatData: a }))
+          y(o, r, babelHelpers.extends({}, t, { chatData: a }))
         );
       });
     }
-    function O(e) {
+    function N(e) {
       var t = e.arrivedOffline,
         n = e.chatWid,
         r = e.clientReceivedTsMillis,
@@ -735,8 +590,8 @@ __d(
           s.commit());
       } catch (e) {
         o("WALogger").WARN(
-          m ||
-            (m = babelHelpers.taggedTemplateLiteralLoose([
+          c ||
+            (c = babelHelpers.taggedTemplateLiteralLoose([
               "error logging conditional-reveal message receive: ",
               "",
             ])),
@@ -744,8 +599,18 @@ __d(
         );
       }
     }
-    ((l.logReceivedMessagesInWAM = w),
-      (l.logConditionalRevealMessageReceive = O));
+    function M(e, t) {
+      var n;
+      return (n = o("WAWebCoexV2WamClassification").getRecvWamE2eClassification(
+        e.senderWithDevice,
+        e.senderWithDevice,
+        e.metaFrom,
+      ).encryptionType) != null
+        ? n
+        : o("WAWebWamMsgUtils").getWamBotChatEncryptionType(t);
+    }
+    ((l.logReceivedMessagesInWAM = x),
+      (l.logConditionalRevealMessageReceive = N));
   },
   98,
 );

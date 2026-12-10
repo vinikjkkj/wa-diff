@@ -153,72 +153,73 @@ __d(
     function y(e) {
       var t = e.adCreationUrlInput,
         n = e.lwiEntryPoint,
-        a = e.waCampaignId,
-        i = t.activeAccountInfo,
-        l = t.sourceAdCreation,
-        s = i !== "not-linked" && i.hasFacebookPage,
-        u =
-          l === "whatsapp_smb_web_catalog" ||
-          l === "whatsapp_smb_web_catalog_product",
-        d = l === "whatsapp_smb_web_status",
-        m =
+        a = e.onNativeFlowEnd,
+        i = e.waCampaignId,
+        l = t.activeAccountInfo,
+        s = t.sourceAdCreation,
+        u = l !== "not-linked" && l.hasFacebookPage,
+        d =
+          s === "whatsapp_smb_web_catalog" ||
+          s === "whatsapp_smb_web_catalog_product",
+        m = s === "whatsapp_smb_web_status",
+        p =
           (o("WAWebBizNativeAdsGatingUtils").nativeAdsDogfoodEnabled() ||
             o("WAWebBizNativeAdsGatingUtils").nativeAdsWebCreationEnabled()) &&
-          (!u ||
-            o("WAWebBizNativeAdsGatingUtils").nativeAdsCatalogBoostEnabled()) &&
           (!d ||
+            o("WAWebBizNativeAdsGatingUtils").nativeAdsCatalogBoostEnabled()) &&
+          (!m ||
             o("WAWebBizNativeAdsGatingUtils").nativeAdsStatusBoostEnabled()),
-        p;
+        _;
       if (
-        (m
-          ? (p = r("WAWebPonyfillsCryptoRandomUUID")())
+        (p
+          ? (_ = r("WAWebPonyfillsCryptoRandomUUID")())
           : (o("WAWebUserPrefsCTWA").resetAdCreationSequenceNumber(),
-            (p = o("WAWebUserPrefsCTWA").generateAdCreationFlowId())),
+            (_ = o("WAWebUserPrefsCTWA").generateAdCreationFlowId())),
         o("WAWebBizNativeAdsEntryTapLogger").logEntryTap({
           lwiEntryPoint: n,
-          lwiExtras: h(m, t),
-          lwiFlowId: p,
-          userHasLinkedFbPage: s,
-          waCampaignId: a,
-          webFlowType: m
+          lwiExtras: h(p, t),
+          lwiFlowId: _,
+          userHasLinkedFbPage: u,
+          waCampaignId: i,
+          webFlowType: p
             ? o("WAWebWamEnumWebFlowType").WEB_FLOW_TYPE.NATIVE_WEB
             : o("WAWebWamEnumWebFlowType").WEB_FLOW_TYPE.EXTERNAL_WEB,
         }),
         o("WAWebBizNativeAdsEntryTapLogger").logRoutingDecision({
           lwiEntryPoint: n,
-          lwiFlowId: p,
-          usesNativeAds: m,
-          hasFacebookPage: s,
-          activeAccountInfoType: i === "not-linked" ? "not-linked" : i.type,
-          hasCreatedAd: i !== "not-linked" && i.hasCreatedAd,
-          sourceAdCreation: l,
+          lwiFlowId: _,
+          usesNativeAds: p,
+          hasFacebookPage: u,
+          activeAccountInfoType: l === "not-linked" ? "not-linked" : l.type,
+          hasCreatedAd: l !== "not-linked" && l.hasCreatedAd,
+          sourceAdCreation: s,
         }),
-        m)
+        p)
       ) {
-        r("WAWebOpenBizNativeAdsFlow")(l, p, g(t));
+        r("WAWebOpenBizNativeAdsFlow")(s, _, g(t), a);
         return;
       }
-      var _ = i !== "not-linked" && i.type === "whatsapp",
-        y = o(
+      var y = l !== "not-linked" && l.type === "whatsapp",
+        C = o(
           "WAWebAdCreationLogger",
-        ).getLwiAdsIdentityTypeFromActiveAccountInfo(i);
+        ).getLwiAdsIdentityTypeFromActiveAccountInfo(l);
       o("WAWebAdCreationLogger").logLwiAdCreationNuxScreen(
         o("WAWebWamEnumLwiScreenAction").LWI_SCREEN_ACTION.LWI_ACTION_VIEW,
-        y,
-        s,
+        C,
+        u,
       );
-      var C = async function () {
+      var b = async function () {
         o("WAWebAdCreationLogger").logLwiAdCreationNuxScreen(
           o("WAWebWamEnumLwiScreenAction").LWI_SCREEN_ACTION
             .LWI_ACTION_NUX_CONTINUE_TAPPED,
-          y,
-          s,
+          C,
+          u,
         );
         try {
           var e = await o(
             "WAWebBusinessAdCreationUtils",
           ).getWhatsappAdCreationUrl(
-            babelHelpers.extends({}, t, { flowId: p }),
+            babelHelpers.extends({}, t, { flowId: _ }),
           );
           o("WAWebExternalLink.react").openExternalLink(e, {
             allowReferrer: !0,
@@ -229,24 +230,24 @@ __d(
       };
       o("WAWebModalManager").ModalManager.open(
         c.jsx(r("WAWebBizAdCreationEntryPointModal.react"), {
-          onOK: C,
+          onOK: b,
           onClose: function () {
             return o("WAWebAdCreationLogger").logLwiAdCreationNuxScreen(
               o("WAWebWamEnumLwiScreenAction").LWI_SCREEN_ACTION
                 .LWI_ACTION_CANCEL_DIALOG_BUTTON_TAPPED,
-              y,
-              s,
+              C,
+              u,
             );
           },
           onLearnMore: function () {
             return o("WAWebAdCreationLogger").logLwiAdCreationNuxScreen(
               o("WAWebWamEnumLwiScreenAction").LWI_SCREEN_ACTION
                 .LWI_ACTION_LEARN_MORE_TAPPED,
-              y,
-              s,
+              C,
+              u,
             );
           },
-          isPagelessAd: _,
+          isPagelessAd: y,
         }),
       );
     }

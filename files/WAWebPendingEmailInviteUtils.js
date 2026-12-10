@@ -9,9 +9,10 @@ __d(
     function m(t, n) {
       return t.expireTs * e <= n;
     }
-    function p(t, n) {
-      var r = t.expireTs * e - n;
-      return r > 0 && r <= c;
+    function p(t, n, r) {
+      r === void 0 && (r = c);
+      var o = t.expireTs * e - n;
+      return o > 0 && o <= r;
     }
     function _(e) {
       var t;
@@ -26,17 +27,18 @@ __d(
           ? s._(/*BTDS*/ "")
           : s._(/*BTDS*/ "", [s._plural(r, "number")]);
     }
-    function g(t, n) {
-      var r = new Date(n);
+    function g(t, n, r) {
+      r === void 0 && (r = c);
+      var o = new Date(n);
       return (
-        r.setHours(24, 0, 0, 0),
-        t.reduce(function (t, r) {
-          var o = r.expireTs,
-            a = o * e;
-          return [a - c, a].reduce(function (e, t) {
+        o.setHours(24, 0, 0, 0),
+        t.reduce(function (t, o) {
+          var a = o.expireTs,
+            i = a * e;
+          return [i - r, i].reduce(function (e, t) {
             return t > n && t < e ? t : e;
           }, t);
-        }, r.getTime())
+        }, o.getTime())
       );
     }
     function h(e, t, n, r) {

@@ -53,7 +53,7 @@ __d(
     function R(e, t) {
       if (e == null) return { instagramAccountID: e };
       var n = m(e);
-      return n ? S(e, W({ v1: e, v2: null }, t)) : { instagramAccountID: e };
+      return n ? S(e, q({ v1: e, v2: null }, t)) : { instagramAccountID: e };
     }
     function L(e) {
       return m(e) && r("gkx")("9636") ? e : null;
@@ -142,7 +142,7 @@ __d(
       if (r != null) return { namespace: "v1", id: r };
       var o = n.v2;
       if (o == null) return { namespace: "none" };
-      var a = ee(o, t);
+      var a = te(o, t);
       if (a.status === "loaded") {
         var i = _(a.record.id);
         if (i != null && i !== o) return { namespace: "v1", id: i };
@@ -169,7 +169,11 @@ __d(
         o = $(t);
       return M(r, N(r, n), o, N(o, n));
     }
-    function A(e, t) {
+    function A(e, t, n) {
+      var r = P(e.v1, e.v2) || P(t.v1, t.v2);
+      return r && !w(e, t, n);
+    }
+    function F(e, t) {
       var n = e.getUnifiedCreativeAPIFieldMapping.bind(e),
         r = n(t).instagramActorID;
       return (r == null ? void 0 : r.length) === 2 &&
@@ -183,10 +187,10 @@ __d(
           ? "object_story_spec"
           : null;
     }
-    function F(e, t, n, r) {
+    function O(e, t, n, r) {
       var o,
         a,
-        i = A(t, r);
+        i = F(t, r);
       if (i == null) return { v1: null, v2: null };
       var l = $({
           v1: e == null ? void 0 : e.instagram_actor_id,
@@ -210,7 +214,7 @@ __d(
           ? c
           : { v1: null, v2: null };
     }
-    function O(e, t, n, o) {
+    function B(e, t, n, o) {
       var a,
         i,
         l,
@@ -240,34 +244,34 @@ __d(
       var f = o;
       if (t != null) {
         var g;
-        f = (g = A(t, n)) != null ? g : o;
+        f = (g = F(t, n)) != null ? g : o;
       }
       var h = f === "root" ? c : d,
         y = f === "root" ? d : c,
         C = P(h.v1, h.v2),
         b = C ? h : y;
       return P(b.v1, b.v2)
-        ? { v1: B(b.v1), v2: (u = $(b).v2) != null ? u : void 0 }
+        ? { v1: W(b.v1), v2: (u = $(b).v2) != null ? u : void 0 }
         : _;
     }
-    function B(e) {
+    function W(e) {
       var t = e != null && e !== "";
       return t ? String(e) : e;
     }
-    function W(e, t) {
+    function q(e, t) {
       var n = $({ v1: e.v1, v2: t }).v2;
       return n != null ? n : _(e.v1) != null ? null : h(_(e.v2));
     }
-    var q = function (t) {
+    var U = function (t) {
       return null;
     };
-    function U(e, t, n) {
+    function V(e, t, n) {
       var r = $(t),
         o = !P(r.v1, r.v2) || w(e, r, n),
-        a = K(t.v1) || K(t.v2),
+        a = Q(t.v1) || Q(t.v2),
         i = h(_(t.v2)),
         l = _(e.v1),
-        s = l != null && i != null && Y(i, l, n),
+        s = l != null && i != null && J(i, l, n),
         u = new Set(
           [e.v1, r.v1].filter(function (e) {
             return e != null;
@@ -280,14 +284,14 @@ __d(
         );
       return o && !a && !s && u.size <= 1 && c.size <= 1;
     }
-    function V(e, t, n) {
+    function H(e, t, n) {
       var o,
-        a = A(e, t);
+        a = F(e, t);
       if (a == null) return { type: "no_owner" };
-      var i = Q(n),
+      var i = X(n),
         l = i,
         s = t.creative,
-        u = F(s, e, l, t);
+        u = O(s, e, l, t);
       if (!P(u.v1, u.v2)) return { type: "no_account" };
       var c = a === "root",
         d = s == null ? void 0 : s.object_story_spec,
@@ -314,20 +318,20 @@ __d(
       }
       var b = g == null ? void 0 : g.instagram_user_id,
         v = h === "0" || h === "",
-        R = [h, b].some(K),
+        R = [h, b].some(Q),
         L = y || v;
       if (R || !L) return { type: "keep" };
       var E = $({ v1: h, v2: b }),
-        k = X(E, i, l);
+        k = Y(E, i, l);
       if (k.type === "other_account_v2") return { type: "other_account" };
       var I = String(h),
-        T = G(a, s),
+        T = z(a, s),
         D = T.deletedCopy,
         x = T.keptCopy,
-        N = (o = k.instagramUserID) != null ? o : z(E, D, l),
+        N = (o = k.instagramUserID) != null ? o : j(E, D, l),
         M =
           x != null &&
-          !U(
+          !V(
             { v1: E.v1, v2: N },
             { v1: x.instagram_actor_id, v2: x.instagram_user_id },
             l,
@@ -341,77 +345,77 @@ __d(
             }),
           };
     }
-    function H(e) {
+    function G(e) {
       return e != null && e !== "" && e !== 0;
     }
-    function G(e, t) {
+    function z(e, t) {
       var n = t == null ? void 0 : t.object_story_spec;
       if (e === "root") return { deletedCopy: null, keptCopy: n };
       var r =
-        H(n == null ? void 0 : n.page_id) ||
-        H(n == null ? void 0 : n.instagram_actor_id);
+        G(n == null ? void 0 : n.page_id) ||
+        G(n == null ? void 0 : n.instagram_actor_id);
       return r
         ? { deletedCopy: t, keptCopy: null }
         : { deletedCopy: null, keptCopy: t };
     }
-    function z(e, t, n) {
+    function j(e, t, n) {
       var r = _(e.v1),
         o =
-          !K(t == null ? void 0 : t.instagram_actor_id) &&
-          !K(t == null ? void 0 : t.instagram_user_id),
+          !Q(t == null ? void 0 : t.instagram_actor_id) &&
+          !Q(t == null ? void 0 : t.instagram_user_id),
         a = $({
           v1: t == null ? void 0 : t.instagram_actor_id,
           v2: t == null ? void 0 : t.instagram_user_id,
         }),
         i = a.v2;
       if (r == null || i == null || !o) return null;
-      var l = w({ v1: r, v2: null }, a, n) && !Y(i, r, n);
+      var l = w({ v1: r, v2: null }, a, n) && !J(i, r, n);
       return l ? i : null;
     }
-    function j(e, t, n, r) {
-      var o = A(e, t);
+    function K(e, t, n, r) {
+      var o = F(e, t);
       if (o == null) return !1;
-      var a = G(o, t.creative),
+      var a = z(o, t.creative),
         i = a.keptCopy;
       return (
         i == null ||
-        U(
+        V(
           $({ v1: n.instagramAccountID, v2: n.instagramUserID }),
           { v1: i.instagram_actor_id, v2: i.instagram_user_id },
-          Q(r),
+          X(r),
         )
       );
     }
-    function K(e) {
+    function Q(e) {
       return typeof e == "number" && !Number.isSafeInteger(e);
     }
-    function Q(e) {
+    function X(e) {
       return function (t) {
         var n = e(t),
-          r = K(n == null ? void 0 : n.id) || K(n == null ? void 0 : n.id_v2);
+          r = Q(n == null ? void 0 : n.id) || Q(n == null ? void 0 : n.id_v2);
         return r ? null : n;
       };
     }
-    function X(e, t, n) {
+    function Y(e, t, n) {
       var r = _(e.v1);
       if (r == null) return { type: "send", instagramUserID: e.v2 };
       var o = t(r),
         a = (o == null ? void 0 : o.loadState) === "LOADED" && _(o.id) === r,
         i = a ? $({ v1: r, v2: o == null ? void 0 : o.id_v2 }).v2 : null,
-        l = i != null && !Y(i, r, n);
+        l = i != null && !J(i, r, n);
       if (l) return { type: "send", instagramUserID: i };
-      var s = e.v2 != null && Y(e.v2, r, n);
+      var s = e.v2 != null && J(e.v2, r, n);
       return s
         ? { type: "other_account_v2" }
         : { type: "send", instagramUserID: e.v2 };
     }
-    function Y(e, t, n) {
+    function J(e, t, n) {
       var r = N({ v1: null, v2: e }, n),
         o = r.namespace === "v1" && r.id !== t,
         a = r.namespace === "v2" && r.status === "confirmed_v2_only";
       return o || a;
     }
-    function J(e, t) {
+    function Z(e, t) {
       var n;
       if (e.length === 0) return null;
       var r = e.map($),
@@ -461,13 +465,13 @@ __d(
               u.size === 1 && (n = u.values().next().value) != null ? n : null,
           });
     }
-    function Z(e, t) {
+    function ee(e, t) {
       var n = _(e);
       if (n == null || t == null) return { v1: null, v2: null };
       var r = $({ v1: t.id, v2: t.id_v2 });
       return _(r.v1) === n || r.v2 === n ? r : { v1: null, v2: null };
     }
-    function ee(e, t) {
+    function te(e, t) {
       var n = h(_(e));
       if (n == null) return { status: "missing" };
       var r = t(n);
@@ -477,15 +481,15 @@ __d(
           ? { status: "missing" }
           : { status: "loaded", record: r };
     }
-    function te(e, t) {
+    function ne(e, t) {
       var n = r("gkx")("9636") && r("gkx")("15865");
       return n
         ? t != null && t !== ""
           ? t
-          : (e != null && e !== "" && ne(t), e)
+          : (e != null && e !== "" && re(t), e)
         : e;
     }
-    function ne(t) {
+    function re(t) {
       var n =
         t === void 0 ? "v2_undefined" : t === null ? "v2_null" : "v2_empty";
       (e || (e = o("ODS"))).bumpEntityKey(68, s, "read_path.v1_fallback." + n);
@@ -515,19 +519,20 @@ __d(
       (l.hasInstagramAccount = P),
       (l.getInstagramAccountIdentity = N),
       (l.isSameInstagramAccount = w),
-      (l.getInstagramAccountOwner = A),
-      (l.getCreativeInstagramAccount = F),
-      (l.getCarriedInstagramAccount = O),
-      (l.resolveInstagramUserID = W),
-      (l.readNoLoadedInstagramAccountRecord = q),
-      (l.getInstagramAccountReset = V),
-      (l.canSeedInstagramAccount = j),
-      (l.isUnsafeIGIDNumber = K),
-      (l.getExactInstagramAccountRecordReader = Q),
-      (l.getUniformInstagramAccount = J),
-      (l.getIGIDPairForV2Field = Z),
-      (l.getLoadedInstagramAccountRecord = ee),
-      (l.getInstagramActorIdOrUserId = te));
+      (l.didInstagramAccountChange = A),
+      (l.getInstagramAccountOwner = F),
+      (l.getCreativeInstagramAccount = O),
+      (l.getCarriedInstagramAccount = B),
+      (l.resolveInstagramUserID = q),
+      (l.readNoLoadedInstagramAccountRecord = U),
+      (l.getInstagramAccountReset = H),
+      (l.canSeedInstagramAccount = K),
+      (l.isUnsafeIGIDNumber = Q),
+      (l.getExactInstagramAccountRecordReader = X),
+      (l.getUniformInstagramAccount = Z),
+      (l.getIGIDPairForV2Field = ee),
+      (l.getLoadedInstagramAccountRecord = te),
+      (l.getInstagramActorIdOrUserId = ne));
   },
   98,
 );

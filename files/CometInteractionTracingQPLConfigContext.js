@@ -1,6 +1,6 @@
 __d(
   "CometInteractionTracingQPLConfigContext",
-  ["qpl", "react", "react-compiler-runtime"],
+  ["qpl", "react"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -20,30 +20,21 @@ __d(
       return c(p).popoverTraceQPLEvent;
     }
     function g(e) {
-      var t = o("react-compiler-runtime").c(6),
-        n = e.children,
-        r = e.dialogTraceQPLEvent,
-        a = e.popoverTraceQPLEvent,
-        i;
-      t[0] !== r || t[1] !== a
-        ? ((i = { dialogTraceQPLEvent: r, popoverTraceQPLEvent: a }),
-          (t[0] = r),
-          (t[1] = a),
-          (t[2] = i))
-        : (i = t[2]);
-      var l = i,
-        u;
-      return (
-        t[3] !== n || t[4] !== l
-          ? ((u = s.jsx(p.Provider, { value: l, children: n })),
-            (t[3] = n),
-            (t[4] = l),
-            (t[5] = u))
-          : (u = t[5]),
-        u
-      );
+      var t = e.children,
+        n = e.dialogTraceQPLEvent,
+        r = e.popoverTraceQPLEvent;
+      return s.jsx(p.Provider, {
+        value: d(
+          function () {
+            return { dialogTraceQPLEvent: n, popoverTraceQPLEvent: r };
+          },
+          [n, r],
+        ),
+        children: t,
+      });
     }
-    ((l.defaultInteractionQPLEvents = m),
+    ((g.displayName = g.name + " [from " + i.id + "]"),
+      (l.defaultInteractionQPLEvents = m),
       (l.useDialogTraceQPLEvent = _),
       (l.usePopoverTraceQPLEvent = f),
       (l.CometInteractionTracingQPLConfigContextProvider = g));

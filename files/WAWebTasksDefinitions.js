@@ -62,6 +62,7 @@ __d(
     "WAWebUserPrefsHistorySync",
     "WAWebUserPrefsMultiDevice",
     "cr:18918",
+    "cr:35012",
     "cr:4857",
     "cr:4940",
     "cr:878",
@@ -168,7 +169,11 @@ __d(
         q.TaskType.REFRESH_AUDIENCE_EXPRESSIONS,
         q.TaskType.REFRESH_FOR_YOU_SUGGESTION,
       ],
-      J = [q.TaskType.LOG_DB_ROW_COUNTS, q.TaskType.MONITOR_DB_STORAGE];
+      J = [
+        q.TaskType.LOG_DB_ROW_COUNTS,
+        q.TaskType.MONITOR_DB_STORAGE,
+        q.TaskType.TEE_TEST_REQUEST,
+      ];
     function Z(t) {
       return t === o("WAWebTasksTaskType").TaskType.AEA_CONSUMER_BACKFILL
         ? n("cr:878") == null
@@ -1579,12 +1584,40 @@ __d(
                                                                                                             .DAY_SECONDS
                                                                                                         );
                                                                                                       }
-                                                                                                    : (function () {
-                                                                                                        throw Error(
-                                                                                                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                                                                                                            t,
-                                                                                                        );
-                                                                                                      })();
+                                                                                                    : t ===
+                                                                                                        o(
+                                                                                                          "WAWebTasksTaskType",
+                                                                                                        )
+                                                                                                          .TaskType
+                                                                                                          .TEE_TEST_REQUEST
+                                                                                                      ? function (
+                                                                                                          e,
+                                                                                                        ) {
+                                                                                                          return n(
+                                                                                                            "cr:35012",
+                                                                                                          ) ==
+                                                                                                            null
+                                                                                                            ? Promise.resolve(
+                                                                                                                o(
+                                                                                                                  "WATaskScheduler",
+                                                                                                                )
+                                                                                                                  .DO_NOT_RESCHEDULE,
+                                                                                                              )
+                                                                                                            : n(
+                                                                                                                "cr:35012",
+                                                                                                              ).runTeeTestRequestTask(
+                                                                                                                {
+                                                                                                                  isFirstRun:
+                                                                                                                    e,
+                                                                                                                },
+                                                                                                              );
+                                                                                                        }
+                                                                                                      : (function () {
+                                                                                                          throw Error(
+                                                                                                            "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                                                                                                              t,
+                                                                                                          );
+                                                                                                        })();
     }
     function ee() {
       K.load()

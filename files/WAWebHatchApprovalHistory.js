@@ -4,6 +4,7 @@ __d(
     "WAWebHatchApprovalRequestPreview",
     "WAWebHatchJsonReaders",
     "WAWebHatchMetaCdnImageUrl",
+    "WAWebHatchOutgoingMedia",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -92,52 +93,62 @@ __d(
           o("WAWebHatchJsonReaders").readTrimmedString(l, t),
         );
       };
-      return {
-        decision:
-          (n = s.get(
-            o("WAWebHatchJsonReaders").readTrimmedString(t, "decision"),
-          )) != null
-            ? n
-            : null,
-        displayName: u("display_name"),
-        iconKey: u("icon_key"),
-        iconUrl: o("WAWebHatchMetaCdnImageUrl").hatchMetaCdnImageUrl({
-          source: "approvalHistoryLogo",
-          url: u("icon_url"),
-        }),
-        id: i,
-        outcomeLabel: u("outcome_label"),
-        permissionQuestion: o("WAWebHatchJsonReaders").trimToNull(
-          o("WAWebHatchJsonReaders").readTrimmedString(
-            o("WAWebHatchJsonReaders").readObject(l, "permission_question"),
-            "text",
+      return babelHelpers.extends(
+        {
+          decision:
+            (n = s.get(
+              o("WAWebHatchJsonReaders").readTrimmedString(t, "decision"),
+            )) != null
+              ? n
+              : null,
+          displayName: u("display_name"),
+          iconKey: u("icon_key"),
+          iconUrl: o("WAWebHatchMetaCdnImageUrl").hatchMetaCdnImageUrl({
+            source: "approvalHistoryLogo",
+            url: u("icon_url"),
+          }),
+          id: i,
+          outcomeLabel: u("outcome_label"),
+          permissionQuestion: o("WAWebHatchJsonReaders").trimToNull(
+            o("WAWebHatchJsonReaders").readTrimmedString(
+              o("WAWebHatchJsonReaders").readObject(l, "permission_question"),
+              "text",
+            ),
           ),
-        ),
-        purposeSummary: u("purpose_summary"),
-        requestPreview: o(
-          "WAWebHatchApprovalRequestPreview",
-        ).decodeHatchApprovalRequestPreview(
-          o("WAWebHatchJsonReaders").readObject(l, "request_preview_document"),
-        ),
-        requestPreviewText: o(
-          "WAWebHatchApprovalRequestPreview",
-        ).hatchApprovalFlatPreview(
+          purposeSummary: u("purpose_summary"),
+          requestPreview: o(
+            "WAWebHatchApprovalRequestPreview",
+          ).decodeHatchApprovalRequestPreview(
+            o("WAWebHatchJsonReaders").readObject(
+              l,
+              "request_preview_document",
+            ),
+          ),
+          requestPreviewText: o(
+            "WAWebHatchApprovalRequestPreview",
+          ).hatchApprovalFlatPreview(
+            o("WAWebHatchJsonReaders").readObject(t, "payload"),
+          ),
+          requestedAtMs:
+            (r = o("WAWebHatchJsonReaders").readInteger(
+              t,
+              "requested_at_ms",
+            )) != null
+              ? r
+              : 0,
+          richExplanation: u("rich_explanation"),
+          status:
+            (a = e.get(
+              o("WAWebHatchJsonReaders").readTrimmedString(t, "status"),
+            )) != null
+              ? a
+              : null,
+          summaryTitle: u("summary_title"),
+        },
+        o("WAWebHatchOutgoingMedia").hatchOutgoingMediaField(
           o("WAWebHatchJsonReaders").readObject(t, "payload"),
         ),
-        requestedAtMs:
-          (r = o("WAWebHatchJsonReaders").readInteger(t, "requested_at_ms")) !=
-          null
-            ? r
-            : 0,
-        richExplanation: u("rich_explanation"),
-        status:
-          (a = e.get(
-            o("WAWebHatchJsonReaders").readTrimmedString(t, "status"),
-          )) != null
-            ? a
-            : null,
-        summaryTitle: u("summary_title"),
-      };
+      );
     }
     function f(e) {
       var t;

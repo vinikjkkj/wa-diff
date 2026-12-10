@@ -5,6 +5,7 @@ __d(
     "WAWebCustomerManagerCustomerProfileCustomFieldEnumOptionAddMutation",
     "WAWebCustomerManagerCustomerProfileCustomFieldEnumOptionRemoveMutation",
     "WAWebCustomerManagerCustomerProfileCustomFieldEnumOptionRenameMutation",
+    "WAWebCustomerManagerCustomerProfileCustomFieldSetRequiredMutation",
     "WAWebCustomerManagerCustomerProfileCustomFieldUpdateMutation",
   ],
   function (t, n, r, o, a, i, l) {
@@ -66,6 +67,16 @@ __d(
           return o(
             "WAWebCustomerManagerCustomerProfileCustomFieldEnumOptionAddMutation",
           ).addCustomerProfileCustomFieldEnumOption(e, l);
+        }
+        if (
+          ((typeof t == "object" && t !== null) || typeof t == "function") &&
+          t.type === "setRequired" &&
+          "value" in t
+        ) {
+          var s = t.value;
+          return o(
+            "WAWebCustomerManagerCustomerProfileCustomFieldSetRequiredMutation",
+          ).setCustomerProfileCustomFieldRequired(e, s);
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +

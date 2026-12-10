@@ -15,6 +15,7 @@ __d(
     "AdsIGIDv2MigrationAccessors",
     "AdsInstagramActorIDUtils",
     "AdsMutators",
+    "AdsPWMFormatChange",
     "AdsPromotedObjectTypes",
     "AdsUEditorAdgroupMultiPostSpecUtils",
     "AdsUEditorCTXDestinationUtils",
@@ -855,130 +856,159 @@ __d(
       )(e);
     }
     function A(e, t, n) {
-      var a, i, l, u, c, d;
+      var a, l, u, c, d, m;
       n === void 0 && (n = !1);
-      var m = s(e, 0);
-      if (m == null) return e;
-      var p = o("AdsMutators").chain(
+      var p = s(e, 0);
+      if (p == null) return e;
+      var _ = o("AdsMutators").chain(
           (a = r("AdsAdgroupRecordAccessors").creative.object_story_spec
             .link_data.image_hash) == null
             ? void 0
             : a.delete,
-          (i = r("AdsAdgroupRecordAccessors").creative.object_story_spec
-            .link_data.picture) == null
-            ? void 0
-            : i.delete,
           (l = r("AdsAdgroupRecordAccessors").creative.object_story_spec
-            .link_data.image_crops) == null
+            .link_data.picture) == null
             ? void 0
             : l.delete,
           (u = r("AdsAdgroupRecordAccessors").creative.object_story_spec
-            .video_data.video_id) == null
+            .link_data.image_crops) == null
             ? void 0
             : u.delete,
           (c = r("AdsAdgroupRecordAccessors").creative.object_story_spec
-            .video_data.image_url) == null
+            .video_data.video_id) == null
             ? void 0
             : c.delete,
-        )(e),
-        _ = W(e),
-        f =
-          ((d = p.creative) == null || (d = d.degrees_of_freedom_spec) == null
+          (d = r("AdsAdgroupRecordAccessors").creative.object_story_spec
+            .video_data.image_url) == null
             ? void 0
-            : d.degrees_of_freedom_type) === "USER_ENROLLED_AUTOFLOW",
-        g = n && !f && !r("justknobx")._("8914"),
-        h = r("AdsAdgroupSemanticFields").pageWelcomeMessage.get(t, p),
-        y = B(p),
-        C = y.appDestination,
-        b = y.ctaType,
-        v = y.linkCaption,
-        S = y.linkValue;
-      if (_) {
-        var R;
-        p = r(
+            : d.delete,
+        )(e),
+        f = W(e),
+        g =
+          ((m = _.creative) == null || (m = m.degrees_of_freedom_spec) == null
+            ? void 0
+            : m.degrees_of_freedom_type) === "USER_ENROLLED_AUTOFLOW",
+        h = n && !g && !r("justknobx")._("8914"),
+        y = function (n) {
+          return r("AdsAdgroupSemanticFields").pageWelcomeMessage.get(t, n);
+        },
+        C = r("justknobx")._("9137")
+          ? o("AdsPWMFormatChange").readFormatChangeChecked(i.id, 1, _, y, t)
+          : y(_),
+        b = B(_),
+        v = b.appDestination,
+        S = b.ctaType,
+        R = b.linkCaption,
+        L = b.linkValue;
+      if (f) {
+        var E;
+        _ = r(
           "AdsAdgroupRecordAccessors",
-        ).creative.object_story_spec.link_data.delete(p);
-        var L = (R = m.videos) != null ? R : [];
-        ((p = o("AdsMutators").chain(
+        ).creative.object_story_spec.link_data.delete(_);
+        var k = (E = p.videos) != null ? E : [];
+        ((_ = o("AdsMutators").chain(
           r(
             "AdsAdgroupRecordAccessors",
-          ).creative.object_story_spec.video_data.video_id.set(L[0].video_id),
+          ).creative.object_story_spec.video_data.video_id.set(k[0].video_id),
           r(
             "AdsAdgroupRecordAccessors",
-          ).creative.object_story_spec.video_data.image_url.set(L[0].image_url),
+          ).creative.object_story_spec.video_data.image_url.set(k[0].image_url),
           r("AdsAdgroupRecordAccessors").creative.object_type.set(
             r("ApiAdObjectTypes").VIDEO,
           ),
           r(
             "AdsAdgroupRecordAccessors",
           ).creative.object_story_spec.video_data.video_thumbnail_id.set(
-            L[0].thumbnail_id,
+            k[0].thumbnail_id,
           ),
           r(
             "AdsAdgroupRecordAccessors",
           ).creative.object_story_spec.video_data.video_thumbnail_source.set(
-            L[0].thumbnail_source,
+            k[0].thumbnail_source,
           ),
           r("AdsAdgroupRecordAccessors").creative.thumbnail_url.set(
-            L[0].image_url,
+            k[0].image_url,
           ),
-        )(p)),
-          (p = q(p, !1, f, !g)));
+        )(_)),
+          (_ = q(_, !1, g, !h)));
       } else {
-        var E;
-        p = r(
+        var I;
+        _ = r(
           "AdsAdgroupRecordAccessors",
-        ).creative.object_story_spec.video_data.delete(p);
-        var k = (E = m.images) != null ? E : [];
-        if (k.length > 0) {
-          var I = r("isTruthy")(k[0].hash);
-          ((p = I
+        ).creative.object_story_spec.video_data.delete(_);
+        var T = (I = p.images) != null ? I : [];
+        if (T.length > 0) {
+          var D = r("isTruthy")(T[0].hash);
+          ((_ = D
             ? r(
                 "AdsAdgroupRecordAccessors",
               ).creative.object_story_spec.link_data.image_hash.set(
-                r("immutable").fromJS(k[0].hash),
-              )(p)
+                r("immutable").fromJS(T[0].hash),
+              )(_)
             : r(
                 "AdsAdgroupRecordAccessors",
               ).creative.object_story_spec.link_data.picture.set(
-                r("immutable").fromJS(k[0].url),
-              )(p)),
-            k[0].image_crops != null &&
-              (p = r(
+                r("immutable").fromJS(T[0].url),
+              )(_)),
+            T[0].image_crops != null &&
+              (_ = r(
                 "AdsAdgroupRecordAccessors",
               ).creative.object_story_spec.link_data.image_crops.set(
-                r("immutable").fromJS(k[0].image_crops),
-              )(p)));
+                r("immutable").fromJS(T[0].image_crops),
+              )(_)));
         }
-        ((p = r("AdsAdgroupRecordAccessors").creative.object_type.set(
+        ((_ = r("AdsAdgroupRecordAccessors").creative.object_type.set(
           r("ApiAdObjectTypes").SHARE,
-        )(p)),
-          (p = q(p, !0, f, !g)));
+        )(_)),
+          (_ = q(_, !0, g, !h)));
       }
-      return (
-        g &&
-          ((p = F(e, p)),
+      if (
+        (h &&
+          ((_ = F(e, _)),
           o("SEFunnelLogger").logConsentDivergenceCheck(
-            p.id,
-            p,
+            _.id,
+            _,
             "cag_dof_toggle",
           )),
-        h != null &&
-          (_
-            ? (p = r(
-                "AdsAdgroupRecordAccessors",
-              ).creative.object_story_spec.video_data.page_welcome_message.set(
-                h,
-              )(p))
-            : (p = r(
-                "AdsAdgroupRecordAccessors",
-              ).creative.object_story_spec.link_data.page_welcome_message.set(
-                h,
-              )(p))),
-        (p = M(p, t, b, S, v, C)),
-        (p = N(p, t)),
-        p
-      );
+        C != null)
+      )
+        if (f) {
+          var x = function (t) {
+            return r(
+              "AdsAdgroupRecordAccessors",
+            ).creative.object_story_spec.video_data.page_welcome_message.set(C)(
+              t,
+            );
+          };
+          _ = r("justknobx")._("9137")
+            ? o("AdsPWMFormatChange").writeFormatChangeChecked(
+                i.id,
+                2,
+                _,
+                x,
+                C,
+                "video",
+              )
+            : x(_);
+        } else {
+          var $ = function (t) {
+            return r(
+              "AdsAdgroupRecordAccessors",
+            ).creative.object_story_spec.link_data.page_welcome_message.set(C)(
+              t,
+            );
+          };
+          _ = r("justknobx")._("9137")
+            ? o("AdsPWMFormatChange").writeFormatChangeChecked(
+                i.id,
+                3,
+                _,
+                $,
+                C,
+                "link",
+              )
+            : $(_);
+        }
+      return ((_ = M(_, t, S, L, R, v)), (_ = N(_, t)), _);
     }
     function F(e, t) {
       var n = r("AdsAdgroupRecordAccessors").creative.creative_sourcing_spec
@@ -1708,13 +1738,12 @@ __d(
       var L = u !== !1 && r("isTruthy")(l) && r("gkx")("1226") ? A(n, l) : h;
       return m != null ? m.write(L) : L;
     }
-    function Y(e, t, n, a, i, l) {
-      var s,
-        u,
+    function Y(e, t, n, a, l, s) {
+      var u,
         c,
         d,
         m,
-        p = Q(e, i, l),
+        p = Q(e, l, s),
         _ = p.move,
         f = p.v1,
         g = p.v2,
@@ -1722,64 +1751,72 @@ __d(
           "AdsAdgroupRecordAccessors",
         ).creative.object_story_spec.page_id.get(e),
         y =
-          (s = r(
+          (u = r(
             "AdsAdgroupRecordAccessors",
           ).creative.object_story_spec.link_data.call_to_action.type.get(e)) !=
           null
-            ? s
+            ? u
             : r(
                 "AdsAdgroupRecordAccessors",
               ).creative.object_story_spec.video_data.call_to_action.type.get(
                 e,
               ),
         C =
-          (u = r(
+          (c = r(
             "AdsAdgroupRecordAccessors",
           ).creative.object_story_spec.link_data.call_to_action.value.link.get(
             e,
           )) != null
-            ? u
+            ? c
             : r(
                 "AdsAdgroupRecordAccessors",
               ).creative.object_story_spec.video_data.call_to_action.value.link.get(
                 e,
               ),
         b =
-          (c = r(
+          (d = r(
             "AdsAdgroupRecordAccessors",
           ).creative.object_story_spec.link_data.call_to_action.value.app_link.get(
             e,
           )) != null
-            ? c
+            ? d
             : r(
                 "AdsAdgroupRecordAccessors",
               ).creative.object_story_spec.video_data.call_to_action.value.app_link.get(
                 e,
               ),
         v =
-          (d = r(
+          (m = r(
             "AdsAdgroupRecordAccessors",
           ).creative.object_story_spec.link_data.call_to_action.value.app_destination.get(
             e,
           )) != null
-            ? d
+            ? m
             : r(
                 "AdsAdgroupRecordAccessors",
               ).creative.object_story_spec.video_data.call_to_action.value.app_destination.get(
                 e,
               ),
-        S =
-          (m = r(
+        S = function (t) {
+          var e;
+          return (e = r(
             "AdsAdgroupRecordAccessors",
-          ).creative.object_story_spec.link_data.page_welcome_message.get(e)) !=
-          null
-            ? m
+          ).creative.object_story_spec.link_data.page_welcome_message.get(t)) !=
+            null
+            ? e
             : r(
                 "AdsAdgroupRecordAccessors",
               ).creative.object_story_spec.video_data.page_welcome_message.get(
-                e,
-              ),
-        R = o("AdsMutators").chain(
+                t,
+              );
+        },
+        R = r("justknobx")._("9137")
+          ? o("AdsPWMFormatChange").readFormatChangeChecked(i.id, 4, e, S, [
+              "link",
+              "video",
+            ])
+          : S(e),
+        L = o("AdsMutators").chain(
           r("AdsAdgroupRecordAccessors").creative.object_story_spec.delete,
           o(
             "AdsIGIDv2MigrationAccessors",
@@ -1814,9 +1851,26 @@ __d(
           r(
             "AdsAdgroupRecordAccessors",
           ).creative.object_story_spec.link_data.link.set(a),
-          r(
-            "AdsAdgroupRecordAccessors",
-          ).creative.object_story_spec.link_data.page_welcome_message.set(S),
+          function (e) {
+            var t = function (t) {
+              return r(
+                "AdsAdgroupRecordAccessors",
+              ).creative.object_story_spec.link_data.page_welcome_message.set(
+                R,
+                t,
+              );
+            };
+            return r("justknobx")._("9137")
+              ? o("AdsPWMFormatChange").writeFormatChangeChecked(
+                  i.id,
+                  5,
+                  e,
+                  t,
+                  R,
+                  "link",
+                )
+              : t(e);
+          },
           r(
             "AdsAdgroupRecordAccessors",
           ).creative.object_story_spec.link_data.name.set(n),
@@ -1841,8 +1895,8 @@ __d(
             "not_carousel",
           ),
         )(e),
-        L = r("isTruthy")(i) && r("gkx")("1226") ? A(e, i) : R;
-      return _ != null ? _.write(L) : L;
+        E = r("isTruthy")(l) && r("gkx")("1226") ? A(e, l) : L;
+      return _ != null ? _.write(E) : E;
     }
     function J(e, t, n, a, i) {
       var l,

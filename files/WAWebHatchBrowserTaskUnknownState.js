@@ -1,6 +1,12 @@
 __d(
   "WAWebHatchBrowserTaskUnknownState",
-  ["WATimeUtils", "fbs", "react", "useWAWebTimeout"],
+  [
+    "WATimeUtils",
+    "WAWebHatchBrowserTaskState",
+    "fbs",
+    "react",
+    "useWAWebTimeout",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -29,12 +35,28 @@ __d(
         t != null && r >= t
       );
     }
-    function _() {
+    function _(e) {
       return {
         isStateUnknown: !0,
         state: "WORKING",
-        subtitle: r("fbs")._(/*BTDS*/ "").toString(),
+        subtitle: g(f(e)),
+        title: null,
       };
+    }
+    function f(e) {
+      var t,
+        n =
+          (t = o("WAWebHatchBrowserTaskState").nonBlank(e)) == null
+            ? void 0
+            : t.trim();
+      return n != null && n.toLowerCase() !== "browser" ? n : null;
+    }
+    function g(e) {
+      return e == null
+        ? r("fbs")._(/*BTDS*/ "").toString()
+        : r("fbs")
+            ._(/*BTDS*/ "", [r("fbs")._param("task name", e)])
+            .toString();
     }
     ((l.useIsStalledBrowserTaskAge = p), (l.unknownBrowserTaskStateFields = _));
   },

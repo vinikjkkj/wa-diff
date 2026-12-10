@@ -1,19 +1,21 @@
 __d(
   "WAWebChatLockChangeSort",
-  ["WALogger", "getErrorSafe"],
+  ["WALogger", "WAWebCmd", "getErrorSafe"],
   function (t, n, r, o, a, i, l) {
     var e,
       s,
       u = 5,
       c = new WeakSet(),
-      d = new WeakMap();
-    function m(e) {
+      d = new WeakMap(),
+      m = new Set(),
+      p = !1;
+    function _(e) {
       c.add(e);
     }
-    function p(e) {
+    function f(e) {
       c.delete(e);
     }
-    function _(e, t) {
+    function g(e, t) {
       var n = d.get(e);
       if (n != null) {
         n.add(t);
@@ -22,13 +24,32 @@ __d(
       var r = new Set([t]);
       (d.set(e, r),
         e.on("change:isLocked", function (t) {
-          f(e, t, r);
-        }));
+          C(e, t, r);
+        }),
+        h(e));
     }
-    function f(e, t, n) {
+    function h(e) {
+      (m.add(
+        typeof WeakRef == "function"
+          ? { ref: new WeakRef(e) }
+          : { collection: e },
+      ),
+        p || ((p = !0), o("WAWebCmd").Cmd.on("chatlock:lock", y)));
+    }
+    function y() {
+      Array.from(m).forEach(function (e) {
+        var t = e.ref != null ? e.ref.deref() : e.collection;
+        if (t == null) {
+          m.delete(e);
+          return;
+        }
+        b(t);
+      });
+    }
+    function C(e, t, n) {
       if (!c.has(e)) {
         t.isLocked === !0 &&
-          g(function () {
+          v(function () {
             e.trigger("sort", e, {});
           });
         return;
@@ -38,11 +59,28 @@ __d(
         t(e) && (r = !0);
       }),
         r &&
-          g(function () {
+          v(function () {
             e.sort();
           }));
     }
-    function g(t) {
+    function b(e) {
+      if (
+        e.some(function (e) {
+          return e.isLocked === !0;
+        })
+      ) {
+        if (!c.has(e)) {
+          v(function () {
+            e.trigger("sort", e, {});
+          });
+          return;
+        }
+        v(function () {
+          e.sort();
+        });
+      }
+    }
+    function v(t) {
       for (var n = 1; n <= u; n++)
         try {
           t();
@@ -70,9 +108,9 @@ __d(
                 .catching(r("getErrorSafe")(t));
         }
     }
-    ((l.noteSortListenerAttached = m),
-      (l.noteSortListenerDetached = p),
-      (l.sortOnLockChange = _));
+    ((l.noteSortListenerAttached = _),
+      (l.noteSortListenerDetached = f),
+      (l.sortOnLockChange = g));
   },
   98,
 );

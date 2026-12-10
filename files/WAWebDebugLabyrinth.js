@@ -70,45 +70,37 @@ __d(
           .catching(r("getErrorSafe")(t));
       });
     async function E(e, t) {
-      return (
-        r("vulture")("01YYXg_Gs6knOLlvQaP5wwr0PWs="),
-        Promise.all(
-          e.map(async function (e) {
-            var n = e.messages,
-              r = e.sealedThreadId,
-              a = e.threadId;
-            return {
-              messages: await I(
-                n,
-                t,
-                o("WAWebLabyrinthOpaqueTypes").makeThreadId(a),
-              ),
-              sealedThreadId: r,
-              threadId: a,
-            };
-          }),
-        )
+      return Promise.all(
+        e.map(async function (e) {
+          var n = e.messages,
+            r = e.sealedThreadId,
+            a = e.threadId;
+          return {
+            messages: await I(
+              n,
+              t,
+              o("WAWebLabyrinthOpaqueTypes").makeThreadId(a),
+            ),
+            sealedThreadId: r,
+            threadId: a,
+          };
+        }),
       );
     }
     async function k(e, t, n) {
-      return (
-        r("vulture")("Etb9xWMPM2HcW4JuGa8CMk6hT8Y="),
-        Promise.all(
-          e.map(async function (e) {
-            return babelHelpers.extends({}, e, {
-              messages: await I(e.messages, t, n),
-            });
-          }),
-        )
+      return Promise.all(
+        e.map(async function (e) {
+          return babelHelpers.extends({}, e, {
+            messages: await I(e.messages, t, n),
+          });
+        }),
       );
     }
     async function I(e, t, n) {
-      r("vulture")("Hy0JAUUJHvtWbCEsoGSDQdxhLsw=");
       var a = t.currentEpoch.epochAnonId,
         i = t.currentEpoch.epochRootKey;
       return Promise.all(
         e.map(async function (e) {
-          r("vulture")("JXzjEqTI_c4_fwtr2ij-YXMMUbk=");
           var t = null,
             l = null;
           try {
@@ -170,9 +162,9 @@ __d(
       );
     }
     async function T(e) {
-      var t, n;
-      r("vulture")("iyMZoMzzc5_qKih7moHS5G3CXyw=");
-      var a = Math.min(
+      var t,
+        n,
+        a = Math.min(
           (t = e == null ? void 0 : e.messageFirst) != null ? t : C,
           v,
         ),
@@ -237,7 +229,6 @@ __d(
       "Fetches WA Labyrinth inbox snapshot threads/messages, logs the simplified response, and returns it."),
       (T.paramsToExecute = []));
     async function D(e) {
-      r("vulture")("ewebNK4YZkfBTN51q9P8GMyiMSg=");
       var t = o("WAWebLabyrinthOpaqueTypes").makeThreadId(
           r("nullthrows")(e.threadId),
         ),
@@ -365,11 +356,10 @@ __d(
       "Given a plain threadId, returns ArrayBuffer partialThreadId and messageKey for CLI decrypt flow. Example: Debug.labyrinthDecryptFlowInputs({threadId})"),
       (x.paramsToExecute = []));
     async function $(e) {
-      return (
-        r("vulture")("359Yw8Iq_dc7qlV3mgHw8OZUxz0="),
-        o("WAWebLabyrinthDebugAddDeviceController").addLabyrinthDebugDevice(
-          r("nullthrows")(e == null ? void 0 : e.recoveryCode),
-        )
+      return o(
+        "WAWebLabyrinthDebugAddDeviceController",
+      ).addLabyrinthDebugDevice(
+        r("nullthrows")(e == null ? void 0 : e.recoveryCode),
       );
     }
     $.doc =
@@ -474,7 +464,6 @@ __d(
     B.doc =
       "Rotate epoch (native): rotate the epoch of the backup created by a prior Debug.labyrinthCreateBackupNativeWasm() via wa_labyrinth_rotate_epoch. Only that client holds the virtual device the rotation needs.";
     async function W(e) {
-      r("vulture")("4NhERmqMYg2IwcG-2cHQGJVo2pg=");
       var t = await o(
         "WAWebLabyrinthDebugEncryptAndUploadController",
       ).encryptAndUploadLabyrinthDebugMessages(e);

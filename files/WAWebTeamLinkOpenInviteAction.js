@@ -5,20 +5,25 @@ __d(
     "WALogger",
     "WAWebMobilePlatforms",
     "WAWebTeamLinkGating",
-    "WAWebTeamLinkJoinTeamDialogLoadable",
+    "WAWebTeamLinkJoinOnPhoneDialog.react",
+    "WDSDialogBridge",
     "WDSToastImperativeHost",
     "getErrorSafe",
+    "react",
   ],
   function (t, n, r, o, a, i, l, s) {
-    var e;
-    async function u(t) {
+    var e,
+      u,
+      c = u || (u = o("react"));
+    function d() {
       try {
         return o("WAWebTeamLinkGating").teamLinkEnabled()
-          ? await o(
-              "WAWebTeamLinkJoinTeamDialogLoadable",
-            ).openTeamLinkJoinTeamDialogLazily(t)
+          ? (o("WDSDialogBridge").openWDSDialog(
+              c.jsx(r("WAWebTeamLinkJoinOnPhoneDialog.react"), {}),
+            ),
+            !0)
           : (o("WDSToastImperativeHost").showWDSToast({
-              message: c(),
+              message: m(),
               testid: "teamlink-invite-unavailable-toast",
             }),
             !0);
@@ -37,12 +42,12 @@ __d(
         );
       }
     }
-    function c() {
+    function m() {
       return o("WAWebMobilePlatforms").isSMB()
         ? s._(/*BTDS*/ "")
         : s._(/*BTDS*/ "");
     }
-    l.openTeamLinkInvite = u;
+    l.openTeamLinkInvite = d;
   },
   226,
 );

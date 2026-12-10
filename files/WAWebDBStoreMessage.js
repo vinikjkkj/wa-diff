@@ -80,10 +80,11 @@ __d(
               u.addStage("got table lock");
               var y = await r.get(i.toString());
               u.addStage("got chat");
-              var C;
+              var C, v;
               if (!i.isStatus() && (y != null || p(t))) {
-                var v = f(y, t, i, a);
-                ((C = v.chatViewMode),
+                var S = f(y, t, i, a);
+                ((C = S.chatViewMode),
+                  (v = S.t),
                   o("WALogger").LOG(
                     e ||
                       (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -94,10 +95,10 @@ __d(
                     i.toLogString(),
                     y != null,
                   ),
-                  await r.createOrMerge(i.toString(), v));
+                  await r.createOrMerge(i.toString(), S));
               }
               u.addStage("got messages meta");
-              var S = d
+              var R = d
                   .all({
                     reverse: !a,
                     limit: 1,
@@ -110,7 +111,7 @@ __d(
                       e.length === 0 ? m : e[0]
                     );
                   }),
-                R = d
+                L = d
                   .between(["internalId"], l, s, {
                     limit: 1,
                     reverse: !a,
@@ -124,20 +125,20 @@ __d(
                         : o("WAWebDBMessageUtils").getInChatMsgId(e[0])
                     );
                   }),
-                L = await Promise.all([S, R]),
-                E = L[0],
-                k = L[1];
+                E = await Promise.all([R, L]),
+                k = E[0],
+                I = E[1];
               u.addStage("got boundaries");
-              var I = a
+              var T = a
                   ? function (e) {
-                      return E - t.length + e;
+                      return k - t.length + e;
                     }
                   : o("WAWebDBStoreMsgsUtils").liveMessageRowIdAllocator(
-                      E + 1,
+                      k + 1,
                       t.length,
                     ),
-                T = a ? k - t.length : k + 1,
-                D = await o("WAPromiseMap").promiseMap(
+                D = a ? I - t.length : I + 1,
+                x = await o("WAPromiseMap").promiseMap(
                   t,
                   async function (e, t) {
                     var n,
@@ -147,7 +148,7 @@ __d(
                         msg: r,
                         chatId: i.toString(),
                         hasLink: o("WAWebLinkify").hasHttpLink(e),
-                        rowId: I(t, e.type),
+                        rowId: T(t, e.type),
                         inChatMsgId: o("WAWebMsgGetters").getIsNewsletterMsg(e)
                           ? (n = e.serverId) != null
                             ? n
@@ -162,7 +163,7 @@ __d(
                                   },
                                 ),
                               )
-                          : T +
+                          : D +
                             t +
                             o(
                               "WAWebDBGroupHistoryPreProcessor",
@@ -180,35 +181,42 @@ __d(
                 );
               return (
                 u.addStage("messages ready for storing in db"),
-                await d.bulkCreate(D),
+                await d.bulkCreate(x),
                 await o(
                   "WAWebDBStoreMessageAssociations",
-                ).bulkStoreMessageAssociations(D),
+                ).bulkStoreMessageAssociations(x),
                 await o(
                   "WAWebQuarantineDataStore",
                 ).bulkCreateOrReplaceQuarantineData(c, h),
                 await o("WAWebDBExperienceIdStore").recordReceivedExperienceIds(
-                  D,
+                  x,
                 ),
-                { chatViewMode: C, msgs: D }
+                { chatSortTime: v, chatViewMode: C, msgs: x }
               );
             },
             "storeMessage",
           )
           .then(function (e) {
-            var t = e.chatViewMode,
-              n = e.msgs;
+            var t = e.chatSortTime,
+              n = e.chatViewMode,
+              a = e.msgs;
             (u.done(),
-              t != null &&
+              n != null &&
                 o("WAWebBackendApi").frontendFireAndForget(
                   "chatCollectionUpdate",
-                  { updates: [{ id: i, chatViewMode: t }] },
+                  {
+                    updates: [
+                      t != null
+                        ? { id: i, chatViewMode: n, t }
+                        : { id: i, chatViewMode: n },
+                    ],
+                  },
                 ),
               r("WAWeb-dexie").ignoreTransaction(function () {
                 return o("WAWebSchemaFtsIndexingQueue")
                   .getFtsIndexingQueueTable()
                   .bulkCreateOrReplace(
-                    n.map(function (e) {
+                    a.map(function (e) {
                       return { id: String(e.rowId) };
                     }),
                   );

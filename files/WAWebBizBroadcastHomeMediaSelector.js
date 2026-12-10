@@ -11,7 +11,7 @@ __d(
           "WAWebBizBroadcastCreateFromAttribution",
         ).getCreateFromAttribution(r, i);
         return (
-          s(l, e),
+          u(l, e),
           t(
             function (e) {
               return n(r, e);
@@ -30,12 +30,21 @@ __d(
       };
     }
     function s(e, t) {
+      var n = o(
+        "WAWebBizBroadcastCreateFromAttribution",
+      ).getCreateFromGalleryTarget(e);
+      n != null &&
+        o(
+          "WAWebBusinessBroadcastUserJourneyLogger",
+        ).BusinessBroadcastUserJourneyLogger.createFromGalleryClicked(n, t);
+    }
+    function u(e, t) {
       e != null &&
         o(
           "WAWebBusinessBroadcastUserJourneyLogger",
         ).BusinessBroadcastUserJourneyLogger.createFromMediaClicked(e, t);
     }
-    l.getHomeMediaSelector = e;
+    ((l.getHomeMediaSelector = e), (l.logCreateFromGalleryOpened = s));
   },
   98,
 );

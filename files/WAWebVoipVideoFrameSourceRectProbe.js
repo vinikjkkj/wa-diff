@@ -28,7 +28,7 @@ __d(
     function d() {
       return (
         c == null &&
-          ((c = p()),
+          ((c = m()),
           o("WAWebVoipVideoCaptureOffThread").WORKER_LOG(
             e ||
               (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -41,9 +41,6 @@ __d(
       );
     }
     function m() {
-      c = null;
-    }
-    function p() {
       var e = r("WAWebVoipVideoFrameCtor")(),
         t = self.OffscreenCanvas;
       if (e == null || typeof t != "function") return !1;
@@ -82,8 +79,7 @@ __d(
     }
     ((l.probeVideoFrameSourceRectSupport = u),
       (l.isVideoFrameVisibleRectDrawSupported = d),
-      (l.resetVisibleRectDrawProbeForTests = m),
-      (l.probeVideoFrameVisibleRectDrawSupport = p));
+      (l.probeVideoFrameVisibleRectDrawSupport = m));
   },
   98,
 );

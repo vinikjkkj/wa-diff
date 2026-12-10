@@ -51,6 +51,7 @@ __d(
       REFRESH_AUDIENCE_EXPRESSIONS: "refreshAudienceExpressions",
       REFRESH_FOR_YOU_SUGGESTION: "refreshForYouSuggestion",
       SYNC_ORGS: "syncOrgs",
+      TEE_TEST_REQUEST: "teeTestRequest",
     });
     i.TaskType = e;
   },

@@ -10,6 +10,7 @@ __d(
         filter: null,
         open: null,
         originalEntryPoint: null,
+        search: null,
         view: null,
       },
       s = 0;
@@ -23,10 +24,11 @@ __d(
       (l.open === e && (l.open = null),
         l.filter === e && (l.filter = null),
         l.view === e && (l.view = null),
+        l.search === e && (l.search = null),
         c());
     }
-    function m(e, t, n, r) {
-      (d(e), e.attempt.end(t, n, r));
+    function m(e, t, n, r, o) {
+      (d(e), e.attempt.end(t, n, r, void 0, o));
     }
     ((i.customerManagerUiQplEvents = e),
       (i.customerManagerUiQplState = l),

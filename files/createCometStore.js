@@ -11,15 +11,19 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e) {
-      var t = new (n("cr:2928").RecordSource)(),
-        a = new (n("cr:18930") != null ? n("cr:18930") : n("cr:2928").Store)(
-          t,
+    function e(e, t) {
+      var a,
+        i = new (n("cr:2928").RecordSource)(),
+        l = new (n("cr:18930") != null ? n("cr:18930") : n("cr:2928").Store)(
+          i,
           {
             gcReleaseBufferSize: r("CometRelayConfig.experimental")
               .gc_release_buffer_size,
             gcScheduler: r("RelayFBGCScheduler"),
-            getDataID: r("relayFBGetDataID"),
+            getDataID:
+              (a = t == null ? void 0 : t.getDataID) != null
+                ? a
+                : r("relayFBGetDataID"),
             log: e,
             operationLoader: r("RelayFBOperationLoader"),
             shouldScheduleGCAfterPublish_EXPERIMENTAL: o(
@@ -27,7 +31,7 @@ __d(
             ).createShouldScheduleHeapPressureGC(),
           },
         );
-      return a;
+      return l;
     }
     l.default = e;
   },

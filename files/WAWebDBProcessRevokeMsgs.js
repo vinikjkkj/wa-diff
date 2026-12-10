@@ -22,6 +22,7 @@ __d(
     "WAWebNoop",
     "WAWebRevoke",
     "WAWebSchemaMessage",
+    "WAWebViewMode.flow",
     "WAWebViewModeUtils",
     "WAWebWid",
     "WAWebWidFactory",
@@ -46,27 +47,34 @@ __d(
       v = (e = n("cr:375")) != null ? e : {},
       S = v.ftsLightClient;
     async function R(e) {
-      await L(e);
+      await E(e);
     }
     async function L(e) {
+      var t = await E(e),
+        n = t.cleanupEligibleKeys;
+      return n;
+    }
+    async function E(e) {
       var t = new Set(),
-        n = new Set(),
-        a = [],
-        i = new Set(
+        n = new Map(),
+        a = new Set(),
+        i = new Set(),
+        l = [],
+        C = new Set(
           e.map(function (e) {
             return e.revokeMsgKey.toString();
           }),
         ),
-        l = [],
-        C = [],
-        b = new Map(),
-        v = new Map(),
-        R = [],
-        L = [],
-        x = [],
-        $ = [],
-        P = [],
-        N = e.filter(function (e) {
+        b = [],
+        v = [],
+        R = new Map(),
+        L = new Map(),
+        E = [],
+        N = [],
+        M = [],
+        w = [],
+        A = [],
+        F = e.filter(function (e) {
           var t = e.newMsgKey,
             n = e.revokeMsgKey,
             o = e.subtype,
@@ -75,19 +83,19 @@ __d(
             o === "admin_revoke"
               ? !r("WAWebWid").isGroup(n.remote) &&
                 !r("WAWebWid").isNewsletter(n.remote)
-                ? ((a = !1), x.length < 3 && x.push(String(n)))
+                ? ((a = !1), M.length < 3 && M.push(String(n)))
                 : r("WAWebWid").equals(n.remote, t.remote) ||
-                  ((a = !1), $.length < 3 && $.push(String(n)))
-              : ((a = k(e)),
+                  ((a = !1), w.length < 3 && w.push(String(n)))
+              : ((a = D(e)),
                 a ||
-                  (P.length < 3 &&
-                    P.push({ revokeMsgKey: String(n), newMsgKey: String(t) }),
-                  v.set(e.revokeMsgKey.id, e))),
+                  (A.length < 3 &&
+                    A.push({ revokeMsgKey: String(n), newMsgKey: String(t) }),
+                  L.set(e.revokeMsgKey.id, e))),
             a
           );
         });
       if (
-        (x.length > 0 &&
+        (M.length > 0 &&
           (o("WALogger").LOG(
             s ||
               (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -95,8 +103,8 @@ __d(
                 " revokeMsgKeys have not been revoked => ",
                 "",
               ])),
-            x.length,
-            x,
+            M.length,
+            M,
           ),
           o("WALogger")
             .WARN(
@@ -106,7 +114,7 @@ __d(
                 ])),
             )
             .sendLogs("process-admin-revoke-message")),
-        $.length > 0 &&
+        w.length > 0 &&
           (o("WALogger").LOG(
             c ||
               (c = babelHelpers.taggedTemplateLiteralLoose([
@@ -114,8 +122,8 @@ __d(
                 " revokes skipped (diff group) => ",
                 "",
               ])),
-            $.length,
-            $,
+            w.length,
+            w,
           ),
           o("WALogger")
             .WARN(
@@ -125,7 +133,7 @@ __d(
                 ])),
             )
             .sendLogs("process-admin-revoke-message")),
-        P.length > 0 &&
+        A.length > 0 &&
           (o("WALogger").LOG(
             m ||
               (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -133,8 +141,8 @@ __d(
                 " invalid revoke requests => ",
                 "",
               ])),
-            P.length,
-            P.map(function (e) {
+            A.length,
+            A.map(function (e) {
               return e.revokeMsgKey;
             }),
           ),
@@ -144,15 +152,15 @@ __d(
                 "processRevokeMsgs: retry invalid revokes as bot invoker",
               ])),
           )),
-        v.size > 0)
+        L.size > 0)
       )
         try {
-          var M,
-            w = Array.from(v.entries()),
-            A = w.map(function (e) {
+          var O,
+            B = Array.from(L.entries()),
+            W = B.map(function (e) {
               return e[1].revokeMsgKey.toString();
             }),
-            F = w.map(function (e) {
+            q = B.map(function (e) {
               var t;
               return (t = o("WAWebLidMigrationUtils").getAlternateMsgKey(
                 e[1].revokeMsgKey,
@@ -160,14 +168,14 @@ __d(
                 ? void 0
                 : t.toString();
             }),
-            O = await o("WAWebSchemaMessage")
+            U = await o("WAWebSchemaMessage")
               .getMessageTable()
-              .bulkGet([].concat(A, F), !1);
-          (O.forEach(function (e) {
+              .bulkGet([].concat(W, q), !1);
+          (U.forEach(function (e) {
             var t = !1;
             if (e != null) {
               var n = r("WAWebMsgKey").from(e.id),
-                a = v.get(n.id);
+                a = L.get(n.id);
               if (a != null) {
                 var i = a.newMsgKey,
                   l = a.sender,
@@ -204,22 +212,22 @@ __d(
                             (t = !0)),
                       t)
                     ) {
-                      R.push(a);
+                      E.push(a);
                       var p = e.botResponseTargetId,
                         _ = e.internalId;
                       (d || m) &&
                         _ != null &&
                         p != null &&
-                        L.push([a, { internalId: _, targetId: p }]);
+                        N.push([a, { internalId: _, targetId: p }]);
                     }
                   }
                 }
               }
             }
           }),
-            (M = N).push.apply(M, R));
+            (O = F).push.apply(O, E));
         } catch (e) {
-          var B = r("getErrorSafe")(e);
+          var V = r("getErrorSafe")(e);
           o("WALogger")
             .ERROR(
               _ ||
@@ -227,43 +235,43 @@ __d(
                   "Store Revoked Msg: re-validate bot revoke failed",
                 ])),
             )
-            .catching(B)
+            .catching(V)
             .sendLogs("Re-validate revoke failed");
         }
-      var W = new Set(N),
-        q = await o(
+      var H = new Set(F),
+        G = await o(
           "WAWebCoexV2StoredRevokeAuthorization",
         ).authorizeCoexV2RevokeMsgInfos(e);
-      N = q.filterAuthorizedRevokeMsgInfos(W);
-      var U = await q.deferEarlyRevokes(W, i);
-      U.length > 0 &&
+      F = G.filterAuthorizedRevokeMsgInfos(H);
+      var z = await G.deferEarlyRevokes(H, C);
+      z.length > 0 &&
         (await o("WAWebApiOrphanRevoke").addOrphanRevokes(
-          U.map(function (e) {
+          z.map(function (e) {
             var t = e[0],
               n = e[1];
-            return babelHelpers.extends({}, T(t, n), {
+            return babelHelpers.extends({}, $(t, n), {
               requiresTargetAuthorization: !0,
             });
           }),
         ));
-      var V = await o(
+      var j = await o(
           "WAWebCoexV2RevokeRetention",
         ).retainCoexV2BotSecretsForAuthorizedRevokes(
-          N,
-          q.resolvedTargetMsgKeys,
+          F,
+          G.resolvedTargetMsgKeys,
         ),
-        H = L.filter(function (e) {
+        K = N.filter(function (e) {
           var t = e[0];
-          return !q.coexV2RevokeMsgInfos.has(t);
+          return !G.coexV2RevokeMsgInfos.has(t);
         }).map(function (e) {
           var t = e[1];
           return t;
         });
-      if (H.length > 0)
+      if (K.length > 0)
         try {
-          await o("WAWebDBStoreRevokeMsgs").findAndDeleteAssociatedPluginMsg(H);
+          await o("WAWebDBStoreRevokeMsgs").findAndDeleteAssociatedPluginMsg(K);
         } catch (e) {
-          var G = r("getErrorSafe")(e);
+          var Q = r("getErrorSafe")(e);
           o("WALogger")
             .ERROR(
               f ||
@@ -271,72 +279,72 @@ __d(
                   "Store Revoked Msg: delete associated carousel revoke failed",
                 ])),
             )
-            .catching(G)
+            .catching(Q)
             .sendLogs("Plugin carousel delete revoke failed");
         }
-      var z = [],
-        j = new Set(),
-        K = o("WAWebModelStorageUtils")
+      var X = [],
+        Y = new Set(),
+        J = o("WAWebModelStorageUtils")
           .getStorage()
           .lock(
             ["message", "message-association"],
             async function (e) {
-              var i = e[0],
-                s = e[1],
-                u = N.map(function (e) {
+              var s = e[0],
+                u = e[1],
+                c = F.map(function (e) {
                   var t;
-                  return (t = q.resolvedTargetMsgKeys.get(
+                  return (t = G.resolvedTargetMsgKeys.get(
                     e.revokeMsgKey.toString(),
                   )) != null
                     ? t
                     : e.revokeMsgKey;
                 }),
-                c = u.map(o("WAWebLidMigrationUtils").getAlternateMsgKey),
-                d = [].concat(
-                  u,
+                d = c.map(o("WAWebLidMigrationUtils").getAlternateMsgKey),
+                m = [].concat(
                   c,
-                  N.map(function (e) {
+                  d,
+                  F.map(function (e) {
                     return e.newMsgKey;
                   }),
                 ),
-                m = await o(
+                p = await o(
                   "WAWebDBAssociatedMsgsAttachDetachAPI",
                 ).getAssociatedMsgsByParentMsgKeyFromAssociationTable(
-                  d.filter(Boolean),
+                  m.filter(Boolean),
                 ),
-                p = o(
+                _ = o(
                   "WAWebDBAssociatedMsgsAttachDetachAPI",
                 ).getValidAssociatedMsgs(
-                  m,
+                  p,
                   o("WAWebDBAssociatedMsgsAttachDetachAPI").ViewModeUpdateType
                     .Detach,
                 ),
-                _ = p.map(function (e) {
+                f = _.map(function (e) {
                   return e.msgKey;
                 }),
-                f = [].concat(
-                  d.map(function (e) {
+                C = [].concat(
+                  m.map(function (e) {
                     return e ? e.toString() : "";
                   }),
-                  _,
+                  f,
                 ),
-                v = await i.bulkGet(f, !1),
-                S = [],
-                R = N.length,
-                L = v.slice(0, R),
-                E = v.slice(R, R * 2),
-                k = v.slice(R * 2, R * 3),
-                T = v.slice(R * 3).filter(Boolean),
-                x = [],
-                $ = [],
-                P = [];
+                S = await s.bulkGet(C, !1),
+                L = [],
+                E = F.length,
+                T = S.slice(0, E),
+                D = S.slice(E, E * 2),
+                $ = S.slice(E * 2, E * 3),
+                N = S.slice(E * 3).filter(Boolean),
+                M = [],
+                w = [],
+                A = [];
               if (
-                (N.forEach(function (e, i) {
+                (F.forEach(function (e, t) {
                   var s,
-                    u = (s = L[i]) != null ? s : E[i],
-                    c = k[i];
+                    u = (s = T[t]) != null ? s : D[t],
+                    c = $[t];
                   if (u == null) {
-                    ($.length < 3 && $.push(String(e.revokeMsgKey)), S.push(e));
+                    (w.length < 3 && w.push(String(e.revokeMsgKey)), L.push(e));
                     return;
                   }
                   var d = r("WAWebMsgKey").fromString(u.id);
@@ -353,35 +361,37 @@ __d(
                       revokeTimestamp: e.revokeTimestamp,
                     })
                   ) {
-                    (q.recordRejectedRevoke(e),
-                      P.length < 3 && P.push(String(e.revokeMsgKey)));
+                    (G.recordRejectedRevoke(e),
+                      A.length < 3 && A.push(String(e.revokeMsgKey)));
                     return;
                   }
                   if (
-                    (q.recordAcceptedRevoke(e),
+                    (G.recordAcceptedRevoke(e),
                     o("WAWebInstantMsgTypes").isInstantMsgType(u.type))
                   ) {
-                    (n.add(u.id), a.push(D(u, e, c)));
+                    (i.add(u.id), l.push(P(u, e, c)));
                     return;
                   }
-                  (t.add(u.id),
-                    C.push(String(u.rowId)),
+                  (a.add(u.id),
+                    v.push(String(u.rowId)),
                     u.associationType != null &&
-                      z.push([u.id, u.associationType]));
-                  var m = D(u, e, c);
+                      X.push([u.id, u.associationType]));
+                  var m = P(u, e, c);
                   if (
-                    (l.push(m), o("WAWebMsgGetters").getIsImportantMessage(u))
+                    (b.push(m),
+                    k(n, e, u, m),
+                    o("WAWebMsgGetters").getIsImportantMessage(u))
                   ) {
                     var p = r("WAWebMsgKey").fromString(u.id),
                       _ = p.remote.toString();
-                    if (b.has(_)) {
+                    if (R.has(_)) {
                       var f,
-                        g = (f = b.get(_)) != null ? f : [];
-                      b.set(_, [].concat(g, [u.id]));
-                    } else b.set(_, [u.id]);
+                        g = (f = R.get(_)) != null ? f : [];
+                      R.set(_, [].concat(g, [u.id]));
+                    } else R.set(_, [u.id]);
                   }
                 }),
-                $.length > 0 &&
+                w.length > 0 &&
                   o("WALogger").LOG(
                     g ||
                       (g = babelHelpers.taggedTemplateLiteralLoose([
@@ -389,10 +399,10 @@ __d(
                         " revokes are orphan or addon => ",
                         "",
                       ])),
-                    S.length,
-                    $,
+                    L.length,
+                    w,
                   ),
-                P.length > 0 &&
+                A.length > 0 &&
                   o("WALogger").LOG(
                     h ||
                       (h = babelHelpers.taggedTemplateLiteralLoose([
@@ -400,61 +410,61 @@ __d(
                         " revokes outside window => ",
                         "",
                       ])),
-                    P.length,
-                    P,
+                    A.length,
+                    A,
                   ),
-                T != null && T.length)
+                N != null && N.length)
               ) {
-                var M = I(t),
-                  w = T.filter(function (e) {
+                var O = x(a),
+                  B = N.filter(function (e) {
                     return !o(
                       "WAWebAssociationProcessor",
                     ).isChildDeletedOnParentRevoke(e.associationType);
                   }),
-                  A = T.filter(function (e) {
+                  W = N.filter(function (e) {
                     return (
                       o(
                         "WAWebAssociationProcessor",
                       ).isChildDeletedOnParentRevoke(e.associationType) &&
                       e.parentMsgKey != null &&
-                      M.has(e.parentMsgKey)
+                      O.has(e.parentMsgKey)
                     );
                   });
-                A.forEach(function (e) {
-                  (t.add(e.id),
-                    j.add(e.id),
-                    e.rowId != null && C.push(String(e.rowId)));
+                W.forEach(function (e) {
+                  (a.add(e.id),
+                    Y.add(e.id),
+                    e.rowId != null && v.push(String(e.rowId)));
                 });
-                var F = o("WAWebDBAssociatedMsgsAttachDetachAPI")
-                  .getDetachedForeverAssociatedMsgs(w)
+                var q = o("WAWebDBAssociatedMsgsAttachDetachAPI")
+                  .getDetachedForeverAssociatedMsgs(B)
                   .filter(Boolean);
-                (F.forEach(function (e) {
-                  e != null && !t.has(e.id) && x.push(e);
+                (q.forEach(function (e) {
+                  e != null && !a.has(e.id) && M.push(e);
                 }),
-                  [].concat(w, A).forEach(function (e) {
-                    z.push([e.id, e.associationType]);
+                  [].concat(B, W).forEach(function (e) {
+                    X.push([e.id, e.associationType]);
                   }),
                   o("WAWebBackendApi").frontendFireAndForget(
                     "detachAssociatedMsgsForever",
                     {
-                      msgIds: F.map(function (e) {
+                      msgIds: q.map(function (e) {
                         return e.id;
                       }),
                     },
                   ));
               }
-              var O = l.filter(function (e) {
+              var U = b.filter(function (e) {
                   return (
-                    e.protocolMessageKey == null || !j.has(e.protocolMessageKey)
+                    e.protocolMessageKey == null || !Y.has(e.protocolMessageKey)
                   );
                 }),
-                B = [],
-                W = [];
+                V = [],
+                H = [];
               return (
-                t.size > 0 &&
-                  B.push(
-                    i.bulkRemove(Array.from(t)).catch(function (e) {
-                      var n = r("getErrorSafe")(e);
+                a.size > 0 &&
+                  V.push(
+                    s.bulkRemove(Array.from(a)).catch(function (e) {
+                      var t = r("getErrorSafe")(e);
                       throw (
                         o("WALogger")
                           .ERROR(
@@ -463,9 +473,9 @@ __d(
                                 "Store Revoked Msg: failed to remove ",
                                 " revoked messages",
                               ])),
-                            t.size,
+                            a.size,
                           )
-                          .catching(n)
+                          .catching(t)
                           .sendLogs(
                             "store-revoked-msg-failed-to-remove-revoked-messages",
                           ),
@@ -473,63 +483,80 @@ __d(
                       );
                     }),
                   ),
-                z.length > 0 && B.push(s.bulkRemove(z)),
-                await Promise.all(B),
-                (O.length > 0 || x.length > 0) &&
-                  W.push(
-                    i.bulkCreateOrReplace_ALREADY_ENCRYPTED_RECORDS_ONLY(
-                      [].concat(O, x),
+                X.length > 0 && V.push(u.bulkRemove(X)),
+                await Promise.all(V),
+                (U.length > 0 || M.length > 0) &&
+                  H.push(
+                    s.bulkCreateOrReplace_ALREADY_ENCRYPTED_RECORDS_ONLY(
+                      [].concat(U, M),
                     ),
                   ),
-                await Promise.all(W),
-                S
+                await Promise.all(H),
+                I(U, n, t),
+                L
               );
             },
             "processRevokeMessages",
           ),
-        Q = K.then(function () {
-          return E(n, a);
+        Z = J.then(function () {
+          return T(i, l);
         }, r("WAWebNoop")),
-        X = await Promise.all([
-          K,
-          o("WAWebAddonProcessRevoke").processRevokeMsgs(N),
+        ee = await Promise.all([
+          J,
+          o("WAWebAddonProcessRevoke").processRevokeMsgs(F),
         ]),
-        Y = X[0],
-        J = X[1];
+        te = ee[0],
+        ne = ee[1];
       if (
         (o(
           "WAWebCoexV2RevokeRetention",
         ).evictCoexV2RawSecretsForCommittedRevokes(
-          new Set([].concat(Array.from(t), Array.from(n))),
-          V,
+          new Set([].concat(Array.from(a), Array.from(i))),
+          j,
         ),
-        j.forEach(function (e) {
+        Y.forEach(function (e) {
           o("WAWebBackendApi").frontendFireAndForget(
             "deleteMessageFromCollectionForSync",
             { msgKey: e },
           );
         }),
-        Y.length > 0)
+        te.length > 0)
       ) {
-        var Z = Y.filter(function (e) {
-          return J.has(e.revokeMsgKey);
-        }).map(function (e) {
-          return T(e, e.revokeMsgKey);
-        });
-        Z.length > 0 && (await o("WAWebApiOrphanRevoke").addOrphanRevokes(Z));
+        var re = te
+          .filter(function (e) {
+            return ne.has(e.revokeMsgKey);
+          })
+          .map(function (e) {
+            return $(e, e.revokeMsgKey);
+          });
+        re.length > 0 && (await o("WAWebApiOrphanRevoke").addOrphanRevokes(re));
       }
       return (
-        S == null || S.purge(C).catch(r("WAWebNoop")),
+        S == null || S.purge(v).catch(r("WAWebNoop")),
         o("WAWebDBReportingTokenUtils").handleDeleteReportingInfos(
-          t ? Array.from(t) : [],
+          a ? Array.from(a) : [],
           { removeWholeRow: !1 },
         ),
-        b.size > 0 && o("WAWebApiChatUnreadMention").removeUnreadMentionChat(b),
-        await Q,
-        q.getCleanupMsgKeys(i)
+        R.size > 0 && o("WAWebApiChatUnreadMention").removeUnreadMentionChat(R),
+        await Z,
+        { cleanupEligibleKeys: G.getCleanupMsgKeys(C), newlyTombstonedKeys: t }
       );
     }
-    async function E(e, t) {
+    function k(e, t, n, r) {
+      n.type !== o("WAWebMsgType").MSG_TYPE.REVOKED &&
+        o("WAWebViewModeUtils").isViewModeVisibleInSurface(
+          o("WAWebViewMode.flow").ViewModeSurface.CHAT,
+          n.viewMode,
+        ) &&
+        e.set(r, t.revokeMsgKey.toString());
+    }
+    function I(e, t, n) {
+      for (var r of e) {
+        var o = t.get(r);
+        o != null && n.add(o);
+      }
+    }
+    async function T(e, t) {
       e.size !== 0 &&
         (await o("WAWebDBRemoveMsgsAndUpdateChats")
           .removeMessagesAndUpdateChats(Array.from(e), function (e) {
@@ -546,11 +573,11 @@ __d(
                 )
                 .catching(r("getErrorSafe")(e))
                 .sendLogs("delete-on-revoke-failed"),
-              x(t)
+              N(t)
             );
           }));
     }
-    function k(e) {
+    function D(e) {
       var t = e.authenticatedSender,
         n = e.newMsgKey,
         a = e.revokeMsgKey,
@@ -578,7 +605,7 @@ __d(
         })
       );
     }
-    function I(e) {
+    function x(e) {
       var t = new Set(e);
       for (var n of e) {
         var a = o("WAWebLidMigrationUtils").getAlternateMsgKey(
@@ -588,7 +615,7 @@ __d(
       }
       return t;
     }
-    function T(e, t) {
+    function $(e, t) {
       var n, r, o;
       return {
         msgKey: t.toString(),
@@ -607,7 +634,7 @@ __d(
         subtype: (o = e.subtype) != null ? o : "sender_revoke",
       };
     }
-    function D(e, t, n) {
+    function P(e, t, n) {
       var a,
         i = o("WAWebRevoke").getMsgKeyAfterRevoke({
           originalKey: r("WAWebMsgKey").from(e.id),
@@ -640,7 +667,7 @@ __d(
         }),
       };
     }
-    async function x(e) {
+    async function N(e) {
       if (e.length !== 0) {
         var t = Array.from(
           new Set(
@@ -709,7 +736,8 @@ __d(
       }
     }
     ((l.processRevokeMsgs = R),
-      (l.processRevokeMsgsAndGetCleanupEligibleKeys = L));
+      (l.processRevokeMsgsAndGetCleanupEligibleKeys = L),
+      (l.processRevokeMsgsWithOutcome = E));
   },
   98,
 );

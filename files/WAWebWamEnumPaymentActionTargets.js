@@ -432,6 +432,7 @@ __d(
       HELP_PAYMENTS_HOME: 427,
       PAYMENTS_TAB: 428,
       SCANNER_ICON_CHAT_LIST: 429,
+      GIFT_ICON: 430,
     });
     i.PAYMENT_ACTION_TARGETS = e;
   },

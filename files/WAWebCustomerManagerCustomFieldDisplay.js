@@ -1,43 +1,52 @@
 __d(
   "WAWebCustomerManagerCustomFieldDisplay",
-  [],
-  function (t, n, r, o, a, i) {
+  [
+    "WAWebCustomerManagerCustomFieldLabels",
+    "WAWebCustomerManagerCustomerProfileDecoders",
+  ],
+  function (t, n, r, o, a, i, l) {
     "use strict";
     var e = "\u2014",
-      l,
       s,
-      u = new Map(),
+      u,
       c = new Map(),
-      d = new Set();
-    function m(t, n) {
+      d = new Map(),
+      m = new Set();
+    function p(t, n) {
       var r;
       if (t == null) return e;
-      var o =
+      var a =
         t.fieldType === "DATE"
-          ? f(t.dateValue)
+          ? g(t.dateValue)
           : t.fieldType === "NUMERIC"
-            ? g(t.numericValue)
+            ? h(t.numericValue)
             : t.fieldType === "MONEY"
-              ? h(t.moneyAmount, t.currencyDecimalPlaces)
+              ? y(t.moneyAmount, t.currencyDecimalPlaces)
               : t.fieldType === "ENUM"
-                ? (r = _(t, n)) != null
+                ? (r = f(t, n)) != null
                   ? r
                   : e
-                : null;
-      return o != null ? o : t.value !== "" ? t.value : e;
+                : t.fieldType === "BOOLEAN" && t.booleanValue != null
+                  ? String(
+                      o(
+                        "WAWebCustomerManagerCustomFieldLabels",
+                      ).getBooleanValueLabel(t.booleanValue),
+                    )
+                  : null;
+      return a != null ? a : t.value !== "" ? t.value : e;
     }
-    function p(e) {
+    function _(e) {
       var t;
-      return (t = f(e)) != null ? t : e;
+      return (t = g(e)) != null ? t : e;
     }
-    function _(e, t) {
+    function f(e, t) {
       var n = e.enumOptionKey;
       if (n == null) return null;
       var r = t != null ? t : e,
         o = r.enumValues[r.enumOptionKeys.indexOf(n)];
       return o != null && o !== "" ? o : null;
     }
-    function f(e) {
+    function g(e) {
       var t = e == null ? void 0 : e.match(/^(\d{4})-(\d{2})-(\d{2})$/);
       if (t == null) return null;
       var n = Number(t[2]) - 1,
@@ -46,52 +55,121 @@ __d(
         a = new Date(o);
       if (a.getUTCMonth() !== n || a.getUTCDate() !== r) return null;
       var i =
-        l != null
-          ? l
+        s != null
+          ? s
           : new Intl.DateTimeFormat(void 0, {
               day: "numeric",
               month: "short",
               timeZone: "UTC",
               year: "numeric",
             });
-      return ((l = i), i.format(o));
+      return ((s = i), i.format(o));
     }
-    function g(e) {
+    function h(e) {
       if (e == null) return null;
       var t =
-        s != null
-          ? s
+        u != null
+          ? u
           : new Intl.NumberFormat(void 0, { maximumFractionDigits: 20 });
-      return ((s = t), t.format(e));
+      return ((u = t), t.format(e));
     }
-    function h(e, t) {
+    function y(e, t) {
       var n;
       if (e == null || t == null || !Number.isInteger(t) || t < 0 || t > 20)
         return null;
       var r =
-        (n = u.get(t)) != null
+        (n = c.get(t)) != null
           ? n
           : new Intl.NumberFormat(void 0, {
               maximumFractionDigits: t,
               minimumFractionDigits: t,
             });
-      return (u.set(t, r), r.format(e / Math.pow(10, t)));
+      return (c.set(t, r), r.format(e / Math.pow(10, t)));
     }
-    function y(t, n, r) {
-      (n === void 0 && (n = c), r === void 0 && (r = d));
+    function C(e, t, n, r) {
+      var o,
+        a = (o = t == null ? void 0 : t.id) != null ? o : r,
+        i = e.find(function (e) {
+          return e.fieldId === a;
+        });
+      if (i != null && !v(i, t)) return i;
+      if (!n || (t == null ? void 0 : t.requiredDefault) == null) return null;
+      var l = S(t, t.requiredDefault);
+      return v(l, t) ? null : l;
+    }
+    function b(e, t) {
+      var n = new Map(
+        e.map(function (e) {
+          return [e.fieldId, e];
+        }),
+      );
+      for (var r of t) {
+        var o = C(e, r, !0);
+        o != null ? n.set(r.id, o) : n.delete(r.id);
+      }
+      return Array.from(n.values());
+    }
+    function v(e, t) {
+      return (
+        e.fieldType === "ENUM" &&
+        t != null &&
+        e.enumOptionKey != null &&
+        !t.enumOptionKeys.includes(e.enumOptionKey)
+      );
+    }
+    function S(e, t) {
+      var n,
+        r,
+        a,
+        i,
+        l,
+        s,
+        u = {
+          booleanValue: (n = t.boolean_value) != null ? n : null,
+          dateValue: (r = t.date_value) != null ? r : null,
+          enumOptionKey: (a = t.enum_option_key) != null ? a : null,
+          moneyAmount: (i = t.money_amount) != null ? i : null,
+          numericValue: (l = t.numeric_value) != null ? l : null,
+          textValue: (s = t.text_value) != null ? s : null,
+        };
+      return babelHelpers.extends({}, u, {
+        currency: e.currency,
+        currencyDecimalPlaces: e.currencyDecimalPlaces,
+        enumOptionKeys: e.enumOptionKeys,
+        enumValues: e.enumValues,
+        fieldId: e.id,
+        fieldName: e.name,
+        fieldType: e.type,
+        requiredDefault: e.requiredDefault,
+        value: o(
+          "WAWebCustomerManagerCustomerProfileDecoders",
+        ).formatCustomFieldExportValue(
+          babelHelpers.extends({}, u, {
+            currencyDecimalPlaces: e.currencyDecimalPlaces,
+            enumLabels: e.enumValues,
+            enumOptionKeys: e.enumOptionKeys,
+            fieldType: e.type,
+          }),
+        ),
+      });
+    }
+    function R(t, n, r) {
+      (n === void 0 && (n = d), r === void 0 && (r = m));
       var o = new Set();
       for (var a of t)
         if (!r.has(a.fieldId)) {
           a.value !== "" && a.fieldType !== "ENUM" && o.add(a.value);
-          var i = m(a, n.get(a.fieldId));
+          var i = p(a, n.get(a.fieldId));
           i !== e && o.add(i);
         }
       return Array.from(o);
     }
-    ((i.formatCustomFieldDisplayValue = m),
-      (i.formatCustomFieldDate = p),
-      (i.getEnumOptionLabel = _),
-      (i.getCustomFieldSearchValues = y));
+    ((l.formatCustomFieldDisplayValue = p),
+      (l.formatCustomFieldDate = _),
+      (l.getEnumOptionLabel = f),
+      (l.getShownCustomFieldValue = C),
+      (l.withRequiredDefaults = b),
+      (l.getCustomFieldSearchValues = R));
   },
-  66,
+  98,
 );

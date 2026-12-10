@@ -2,6 +2,7 @@ __d(
   "WAWebHatchConnectionsFlowLoadable",
   [
     "JSResourceForInteraction",
+    "WAWebHatchConnectionsAiSession",
     "WAWebHatchConnectionsLogging",
     "WAWebHatchLoadingDrawer.react",
     "WAWebLazyLoadedRetriable",
@@ -13,46 +14,52 @@ __d(
     "use strict";
     var e,
       s = e || (e = o("react")),
-      u = !1,
-      c = r("WAWebLazyLoadedRetriable")(async function () {
+      u = e.useState,
+      c = !1,
+      d = r("WAWebLazyLoadedRetriable")(async function () {
         var e = await r("JSResourceForInteraction")(
           "WAWebHatchConnectionsFlow.react",
         )
           .__setRef("WAWebHatchConnectionsFlowLoadable")
           .load();
-        return ((u = !0), e);
+        return ((c = !0), e);
       }, "WAWebHatchConnectionsFlow"),
-      d = r("react-loadable")({
-        loader: c,
+      m = r("react-loadable")({
+        loader: d,
         loading: function (t) {
-          return s.jsx(p, { error: !!t.error });
+          return s.jsx(_, { error: !!t.error });
         },
       });
-    function m(e) {
+    function p(e) {
       return (
         r("useWAWebHatchOnDialogUnmount")(function () {
           var t;
           return (t = e.loadQpl) == null ? void 0 : t.cancel();
         }),
-        s.jsx(d, babelHelpers.extends({}, e))
+        s.jsx(m, babelHelpers.extends({}, e))
       );
     }
-    m.displayName = m.name + " [from " + i.id + "]";
-    function p(e) {
-      var t = e.error;
+    p.displayName = p.name + " [from " + i.id + "]";
+    function _(e) {
+      var t = e.error,
+        n = u(
+          o("WAWebHatchConnectionsAiSession")
+            .readHatchConnectionsVisitAiSessionId,
+        ),
+        a = n[0];
       return (
         r("useWAWebHatchOnDialogUnmount")(function () {
-          u ||
-            o("WAWebHatchConnectionsLogging").logHatchConnections({
-              action: "connections_page_impression",
-              list_state: "loading",
-            });
+          c ||
+            o("WAWebHatchConnectionsLogging").logHatchConnections(
+              { action: "connections_page_impression", list_state: "loading" },
+              a,
+            );
         }),
         s.jsx(r("WAWebHatchLoadingDrawer.react"), { error: t })
       );
     }
-    ((p.displayName = p.name + " [from " + i.id + "]"),
-      (l.WAWebHatchConnectionsFlowLoadable = m));
+    ((_.displayName = _.name + " [from " + i.id + "]"),
+      (l.WAWebHatchConnectionsFlowLoadable = p));
   },
   98,
 );

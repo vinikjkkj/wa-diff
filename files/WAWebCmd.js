@@ -789,6 +789,9 @@ __d(
           (a.settleRightDrawer = function () {
             this.trigger("settle_right_drawer");
           }),
+          (a.setLeftDrawerResizable = function (t, n) {
+            this.trigger("set_left_drawer_resizable", t, n);
+          }),
           (a.setActiveFilter = function (t, n, r) {
             this.trigger("set_active_filter", t, n, r);
           }),

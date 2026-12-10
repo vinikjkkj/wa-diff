@@ -15,15 +15,15 @@ __d(
     var e,
       s,
       u = s || (s = o("react"));
-    function c(t, n, a, i) {
+    function c(t, n, a, i, l) {
       if (
-        (i === void 0 &&
-          (i = o("WAWebHatchFrontendGating").isHatchPeerPairingCardEnabled),
-        !!i())
+        (l === void 0 &&
+          (l = o("WAWebHatchFrontendGating").isHatchPeerPairingCardEnabled),
+        !!l())
       ) {
-        var l = m(),
-          s = l.identity;
-        if (s == null) {
+        var s = m(),
+          c = s.identity;
+        if (c == null) {
           o("WALogger").WARN(
             e ||
               (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -32,28 +32,28 @@ __d(
           );
           return;
         }
-        var c = function () {
-          return i() && p(l, m());
+        var d = function () {
+          return l() && p(s, m());
         };
         if (
-          o("WAWebHatchPeerInviteLocalState").hasSeenHatchPeerConnectIntro(s)
+          o("WAWebHatchPeerInviteLocalState").hasSeenHatchPeerConnectIntro(c)
         ) {
-          a(c);
+          i(d);
           return;
         }
         (o("WDSDialogBridge").openWDSDialog(
           u.jsx(r("WAWebHatchPeerConnectIntroDialog.react"), {
             museName: t,
             onGetStarted: function () {
-              c() &&
+              d() &&
                 (o(
                   "WAWebHatchPeerInviteLocalState",
-                ).markHatchPeerConnectIntroSeen(s),
-                a(c));
+                ).markHatchPeerConnectIntroSeen(c),
+                i(d));
             },
           }),
         ),
-          o("WAWebHatchConnectionsLogging").logHatchConnectionIntro(n));
+          o("WAWebHatchConnectionsLogging").logHatchConnectionIntro(n, a));
       }
     }
     function d(e) {

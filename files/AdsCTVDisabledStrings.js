@@ -22,9 +22,6 @@ __d(
       performance_goal_awareness: function () {
         return s._(/*BTDS*/ "");
       },
-      advantage_catalog: function () {
-        return s._(/*BTDS*/ "");
-      },
       ab_test: function () {
         return s._(/*BTDS*/ "");
       },
@@ -53,6 +50,9 @@ __d(
         return s._(/*BTDS*/ "");
       },
       value_rules: function () {
+        return s._(/*BTDS*/ "");
+      },
+      dynamic_creative: function () {
         return s._(/*BTDS*/ "");
       },
     };

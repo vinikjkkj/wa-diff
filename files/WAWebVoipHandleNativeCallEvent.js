@@ -184,18 +184,19 @@ __d(
       ie = null,
       le = null,
       se = 60,
-      ue = null,
+      ue = 23,
       ce = null,
-      de = null;
-    function me() {
+      de = null,
+      me = null;
+    function pe() {
       ((te = null), o("WAWebVoipWasmHeapMonitor").stopWasmHeapMonitor());
     }
-    function pe(t, n) {
+    function _e(t, n) {
       if (
         t === o("WAWebVoipWaCallEnums").CallState.None ||
         t === o("WAWebVoipWaCallEnums").CallState.CallActiveElseWhere
       ) {
-        me();
+        pe();
         return;
       }
       if (
@@ -224,7 +225,7 @@ __d(
             }));
       }
     }
-    function _e() {
+    function fe() {
       ae != null &&
         (window.clearTimeout(ae),
         (ae = null),
@@ -236,13 +237,13 @@ __d(
             ])),
         ));
     }
-    async function fe(e, t, n) {
+    async function ge(e, t, n) {
       if (e.type === "web") {
         var r =
           o("WAWebVoipCallStateUtils").isCallTerminal(t) ||
           o("WAWebVoipCallStateUtils").isCallActive(t);
         if (r) {
-          (_e(), o("WAWebVoipCallStateUtils").isCallTerminal(t) && (le = null));
+          (fe(), o("WAWebVoipCallStateUtils").isCallTerminal(t) && (le = null));
           return;
         }
         var a = o("WAWebVoipCallStateUtils").isCallOutgoing(t),
@@ -251,7 +252,7 @@ __d(
         if (o("WAWebVoipCallStateUtils").isCallScreening(t) && i && !l) {
           var s = n.callId;
           if (s == null || le === s) return;
-          ((le = s), _e(), (ie = s));
+          ((le = s), fe(), (ie = s));
           var m = await o(
             "WAWebVoipCallScreeningCaller",
           ).getScreeningTimeoutSec(e);
@@ -262,7 +263,7 @@ __d(
             )
           )
             return;
-          ge(s, m, e);
+          he(s, m, e);
           return;
         }
         if (a && i && !l) {
@@ -304,11 +305,11 @@ __d(
             );
             return;
           }
-          ge(p, _, e);
+          he(p, _, e);
         }
       }
     }
-    function ge(e, t, n) {
+    function he(e, t, n) {
       (o("WALogger").LOG(
         m ||
           (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -349,11 +350,11 @@ __d(
             }));
         }, t * 1e3)));
     }
-    function he() {
-      ue != null &&
-        (window.clearTimeout(ue),
-        (ue = null),
+    function ye() {
+      ce != null &&
+        (window.clearTimeout(ce),
         (ce = null),
+        (de = null),
         o("WALogger").LOG(
           g ||
             (g = babelHelpers.taggedTemplateLiteralLoose([
@@ -361,7 +362,7 @@ __d(
             ])),
         ));
     }
-    function ye(e) {
+    function Ce(e) {
       var t = e.callInfo,
         n = e.callState,
         r = e.voipStackInterface;
@@ -371,35 +372,38 @@ __d(
           o("WAWebVoipCallStateUtils").isCallActive(n) ||
           o("WAWebVoipCallStateUtils").isCallConnecting(n);
         if (a) {
-          (he(), o("WAWebVoipCallStateUtils").isCallTerminal(n) && (de = null));
+          (ye(), o("WAWebVoipCallStateUtils").isCallTerminal(n) && (me = null));
           return;
         }
         if (t.isCaller !== !0) {
           if (o("WAWebVoipCallStateUtils").isCallScreening(n)) {
             var i = t.callId;
-            if (i == null || de === i) return;
-            ((de = i),
-              he(),
+            if (i == null || me === i) return;
+            ((me = i),
+              ye(),
               o("WAWebVoipCallScreeningCaller")
                 .getScreeningTimeoutSec(r)
                 .then(function (e) {
-                  de !== i ||
-                    ue != null ||
+                  me !== i ||
+                    ce != null ||
                     !o("WAWebVoipCallStateUtils").isCallScreening(
                       o("WAWebVoipLocalCallStateStore").getLocalCallState(),
                     ) ||
-                    Ce(t, e, r);
+                    ve(t, e, r);
                 }));
             return;
           }
           if (n === o("WAWebVoipWaCallEnums").CallState.ReceivedCall) {
-            if (ue != null) return;
-            Ce(t, se, r);
+            if (ce != null) return;
+            ve(t, be(t.isGroupCall), r);
           }
         }
       }
     }
-    function Ce(e, t, n) {
+    function be(e) {
+      return e ? ue : se;
+    }
+    function ve(e, t, n) {
       var a = e.callId;
       if (a == null) {
         o("WALogger").LOG(
@@ -410,7 +414,7 @@ __d(
         );
         return;
       }
-      ((ce = a),
+      ((de = a),
         o("WALogger").LOG(
           y ||
             (y = babelHelpers.taggedTemplateLiteralLoose([
@@ -421,8 +425,8 @@ __d(
           a,
           t,
         ),
-        (ue = window.setTimeout(function () {
-          if (ce !== a) {
+        (ce = window.setTimeout(function () {
+          if (de !== a) {
             o("WALogger").LOG(
               C ||
                 (C = babelHelpers.taggedTemplateLiteralLoose([
@@ -439,8 +443,8 @@ __d(
               ])),
             a,
           ),
-            (ue = null),
             (ce = null),
+            (de = null),
             Promise.resolve(
               n.endCall(o("WAWebVoipSignalingEnums").EndCallReason.Timeout, !0),
             ).catch(function (e) {
@@ -459,9 +463,9 @@ __d(
             }));
         }, t * 1e3)));
     }
-    async function be(e, t) {
+    async function Se(e, t) {
       await (e === o("WAWebVoipWaCallEnums").CallEvent.CallStateChanged
-        ? Te(t)
+        ? xe(t)
         : e === o("WAWebVoipWaCallEnums").CallEvent.SyncDevices
           ? o(
               "WAWebVoipHandleNativeCallEventCallLogHandlers",
@@ -488,7 +492,7 @@ __d(
                         "WAWebVoipHandleNativeCallEventCallLogHandlers",
                       ).handleUpdate1to1CallLog(t)
                     : e === o("WAWebVoipWaCallEnums").CallEvent.RelayListUpdate
-                      ? Ne(t)
+                      ? we(t)
                       : e ===
                           o("WAWebVoipWaCallEnums").CallEvent.FieldstatsReady
                         ? o(
@@ -747,7 +751,7 @@ __d(
                                                                                       )
                                                                                         .CallEvent
                                                                                         .CallAutoConnect
-                                                                                    ? Le(
+                                                                                    ? ke(
                                                                                         t,
                                                                                       )
                                                                                     : e ===
@@ -883,7 +887,7 @@ __d(
                                                                                                   )
                                                                                                     .CallEvent
                                                                                                     .LidCallerDisplayInfo
-                                                                                                ? ve(
+                                                                                                ? Re(
                                                                                                     t,
                                                                                                   )
                                                                                                 : e ===
@@ -892,7 +896,7 @@ __d(
                                                                                                     )
                                                                                                       .CallEvent
                                                                                                       .VoiceChatWaveReceived
-                                                                                                  ? Se(
+                                                                                                  ? Le(
                                                                                                       t,
                                                                                                     )
                                                                                                   : e ===
@@ -912,7 +916,7 @@ __d(
                                                                                                         )
                                                                                                           .CallEvent
                                                                                                           .SwitchEntryPointChanged
-                                                                                                      ? Re(
+                                                                                                      ? Ee(
                                                                                                           t,
                                                                                                         )
                                                                                                       : e ===
@@ -921,7 +925,7 @@ __d(
                                                                                                           )
                                                                                                             .CallEvent
                                                                                                             .CallTransferFailed
-                                                                                                        ? Ee(
+                                                                                                        ? Ie(
                                                                                                             t,
                                                                                                           )
                                                                                                         : e ===
@@ -935,7 +939,7 @@ __d(
                                                                                                             ).handleScreeningTimeout()
                                                                                                           : null);
     }
-    async function ve(e) {
+    async function Re(e) {
       (o("WALogger").LOG(
         S ||
           (S = babelHelpers.taggedTemplateLiteralLoose([
@@ -956,7 +960,7 @@ __d(
               .sendLogs("voip-lid-caller-display-info-failed");
           }));
     }
-    async function Se(e) {
+    async function Le(e) {
       var t = o("WAWebABProps").getABPropConfigValue(
           "group_calling_wave_receiving_enabled",
         ),
@@ -997,7 +1001,7 @@ __d(
         }
       }
     }
-    async function Re(e) {
+    async function Ee(e) {
       var t = r("nullthrows")(
           await o("WAWebVoipStackInterface").getVoipStackInterface(),
         ),
@@ -1031,7 +1035,7 @@ __d(
           { entryPointData: n },
         ));
     }
-    async function Le(e) {
+    async function ke(e) {
       var t,
         n = r("nullthrows")(
           (t = o("WAWebVoipStackInterface").getCachedVoipStackInterface()) !=
@@ -1085,7 +1089,7 @@ __d(
             autoSwitchData: a,
           }));
     }
-    async function Ee(e) {
+    async function Ie(e) {
       var t = r("nullthrows")(
           await o("WAWebVoipStackInterface").getVoipStackInterface(),
         ),
@@ -1118,14 +1122,14 @@ __d(
           failureData: n,
         }));
     }
-    var ke = null;
-    function Ie(e) {
+    var Te = null;
+    function De(e) {
       var t;
       if (
         !(
           e == null ||
           e === "" ||
-          e === ke ||
+          e === Te ||
           !o("WAWebCallUserJourneyGating").isCallUserJourneyLoggingEnabled()
         )
       ) {
@@ -1135,11 +1139,11 @@ __d(
             : o("WAWebCallRandomIdStore").getOrCreateCallRandomId(e);
         n != null &&
           (o("WAWebCallRandomIdStore").setCurrentCallRandomId(n),
-          (ke = e),
+          (Te = e),
           o("WAWebCallUserJourneyLogger").CallUserJourneyLogger.startCall(n));
       }
     }
-    async function Te(e) {
+    async function xe(e) {
       var t,
         n,
         a = r("nullthrows")(
@@ -1198,8 +1202,8 @@ __d(
           typeof s.callId == "string" ? s.callId : null,
         ),
         o("WAWebVoipCallStateUtils").isCallTerminal(l)
-          ? ((ke = null), De())
-          : Ie(typeof s.callId == "string" ? s.callId : null),
+          ? ((Te = null), $e())
+          : De(typeof s.callId == "string" ? s.callId : null),
         !o("WAWebVoipCallStateUtils").isCallTerminal(u) &&
           o("WAWebVoipCallStateUtils").isCallTerminal(l) &&
           (o("WAWebVoipFocusTracker").stopVoipFocusTracking(),
@@ -1242,7 +1246,7 @@ __d(
         ),
         o(
           "WAWebCallUserJourneyLogger",
-        ).CallUserJourneyLogger.setConnectedParticipants(xe(s)),
+        ).CallUserJourneyLogger.setConnectedParticipants(Pe(s)),
         o("WAWebVoipCallStateUtils").isCallTerminal(l) ||
           (o("WAWebVoipDtlsCertCallRegistration").syncDtlsCertCall(s.callId),
           o("WAWebVoipCalleeOfferToRingStore").dropCalleeOfferToRingOfOtherCall(
@@ -1267,9 +1271,9 @@ __d(
         d &&
         !o("WAWebVoipGatingUtils").isWebTransportEnabled();
       if (
-        (Pe(c, u, typeof s.callId == "string" ? s.callId : null),
+        (Me(c, u, typeof s.callId == "string" ? s.callId : null),
         o("WAWebVoipWebTransportCallSummary").recordWtCallState(l),
-        $e(c),
+        Ne(c),
         l === o("WAWebVoipWaCallEnums").CallState.AcceptSent ||
         l === o("WAWebVoipWaCallEnums").CallState.AcceptReceived
           ? (o("WAWebVoipSctpIceTcpFallback").noteIceTcpFallbackCallAccepted(),
@@ -1319,7 +1323,7 @@ __d(
                 .catching(r("getErrorSafe")(e));
             }));
       }
-      (fe(a, l, s).catch(function (e) {
+      (ge(a, l, s).catch(function (e) {
         o("WALogger")
           .ERROR(
             M ||
@@ -1329,7 +1333,7 @@ __d(
           )
           .catching(r("getErrorSafe")(e));
       }),
-        ye({ callInfo: s, callState: l, voipStackInterface: a }),
+        Ce({ callInfo: s, callState: l, voipStackInterface: a }),
         o("WAWebVoipCallScreeningCaller")
           .maybeStartCallerScreeningRecording({
             callId: typeof s.callId == "string" ? s.callId : null,
@@ -1356,7 +1360,7 @@ __d(
         "WAWebVoipThreadPoolManagerRegistry",
       ).getVoipThreadPoolManager();
       (_ == null || _.onCallStateChanged(l),
-        a.type === "web" && pe(l, s),
+        a.type === "web" && _e(l, s),
         o("WAWebVoipCallStateUtils").isCallTerminal(l) ||
           (o("WAWebBackendApi").frontendFireAndForget("startAnrTracking", {}),
           o("WAWebBackendApi").frontendFireAndForget(
@@ -1475,7 +1479,7 @@ __d(
                 )
                 .catching(r("getErrorSafe")(e));
             }),
-            we().catch(function (e) {
+            Fe().catch(function (e) {
               var t = r("getErrorSafe")(e);
               o("WALogger")
                 .WARN(
@@ -1569,12 +1573,12 @@ __d(
           o("WAWebVoipQplHelpers").endVoipEndCallQplSuccess());
       }
     }
-    function De() {
+    function $e() {
       o(
         "WAWebVoipInitEventEmitter",
       ).VoipInitEventEmitter.clearVoipStackUnresponsive();
     }
-    function xe(e) {
+    function Pe(e) {
       var t = e.participants;
       return t == null
         ? null
@@ -1585,7 +1589,7 @@ __d(
             );
           }).length;
     }
-    function $e(e) {
+    function Ne(e) {
       e &&
         o(
           "WAWebVoipWebTransportConnectionManager",
@@ -1593,7 +1597,7 @@ __d(
           o("WAWebVoipGatingUtils").isWebTransportEnabled(),
         );
     }
-    function Pe(e, t, n) {
+    function Me(e, t, n) {
       if (e) {
         (o("WAWebVoipWebTransportCallSummary").resetWtCurrentCallActivity(
           n,
@@ -1608,7 +1612,7 @@ __d(
       n != null &&
         o("WAWebVoipWebTransportCallSummary").updateWtCurrentCallId(n);
     }
-    async function Ne(e) {
+    async function we(e) {
       var t,
         n = r("nullthrows")(
           (t = o("WAWebVoipStackInterface").getCachedVoipStackInterface()) !=
@@ -1648,7 +1652,7 @@ __d(
             await o("WAWebVoipSctpConnectionManager").handleRelayListUpdate(a)),
         (re.cachedRelayListData = a),
         (re.relayListReceived = !0),
-        we().catch(function (e) {
+        Fe().catch(function (e) {
           var t = r("getErrorSafe")(e);
           o("WALogger")
             .WARN(
@@ -1662,7 +1666,7 @@ __d(
             .catching(t);
         }));
     }
-    function Me() {
+    function Ae() {
       re.initStarted &&
         (o("WALogger").LOG(
           H ||
@@ -1672,7 +1676,7 @@ __d(
         ),
         o("WAWebVoipP2PConnectionManager").cleanupP2PConnection(),
         (re.initStarted = !1),
-        we().catch(function (e) {
+        Fe().catch(function (e) {
           var t = r("getErrorSafe")(e);
           o("WALogger")
             .WARN(
@@ -1686,17 +1690,17 @@ __d(
             .catching(t);
         }));
     }
-    async function we() {
+    async function Fe() {
       if (!(re.initStarted || !re.callIsActive || !re.relayListReceived)) {
         re.initStarted = !0;
         try {
-          await Ae();
+          await Oe();
         } catch (e) {
           throw ((re.initStarted = !1), e);
         }
       }
     }
-    async function Ae() {
+    async function Oe() {
       var e = r("nullthrows")(
         await o("WAWebVoipStackInterface").getVoipStackInterface(),
       );
@@ -1814,7 +1818,7 @@ __d(
         var f = Array.from(d, function (e) {
           return { urls: e };
         });
-        (o("WAWebVoipP2PConnectionManager").registerOnPeerIceRestart(Me),
+        (o("WAWebVoipP2PConnectionManager").registerOnPeerIceRestart(Ae),
           await o("WAWebVoipP2PConnectionManager").initP2PConnection(
             i,
             s,
@@ -1823,7 +1827,7 @@ __d(
           ));
       }
     }
-    l.handleWAWebVoipNativeCallEvent = be;
+    l.handleWAWebVoipNativeCallEvent = Se;
   },
   98,
 );

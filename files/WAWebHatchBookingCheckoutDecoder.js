@@ -21,11 +21,16 @@ __d(
         l = m(r, i, a),
         u = r;
       (l == null ? void 0 : l.kind) === "hotel"
-        ? (u = babelHelpers.extends({}, r, {
-            booking: l,
-            stayTotals: p(o("WAWebHatchJsonReaders").readArray(i, "totals")),
-            checkoutProvider: a.trim(),
-          }))
+        ? (u = babelHelpers.extends(
+            {},
+            r,
+            {
+              booking: l,
+              stayTotals: p(o("WAWebHatchJsonReaders").readArray(i, "totals")),
+            },
+            _(o("WAWebHatchJsonReaders").readArray(i, "items")),
+            { checkoutProvider: a.trim() },
+          ))
         : l != null && (u = babelHelpers.extends({}, r, { booking: l }));
       var c = o("WAWebHatchJsonReaders").readField(i, "lodging");
       return (
@@ -50,7 +55,7 @@ __d(
       );
       return r != null
         ? { kind: "hotel", lodging: r }
-        : _(e, o("WAWebHatchJsonReaders").readArray(t, "totals"), n)
+        : g(e, o("WAWebHatchJsonReaders").readArray(t, "totals"), n)
           ? { kind: "opentable" }
           : null;
     }
@@ -78,7 +83,26 @@ __d(
             ];
       });
     }
-    function _(e, t, n) {
+    function _(e) {
+      var t = (e != null ? e : []).flatMap(function (e) {
+        var t = o("WAWebHatchJsonReaders").readStringOrEmpty(e, "name").trim(),
+          n = f(o("WAWebHatchJsonReaders").readArray(e, "variant_options"));
+        return t === "" || n.length === 0 ? [] : [{ title: t, terms: n }];
+      });
+      return t.length === 0 ? {} : { bookingTerms: t };
+    }
+    function f(e) {
+      return e == null ||
+        e.length > o("WAWebHatchBookingFieldCheck").HATCH_BOOKING_TERMS_LIMIT
+        ? []
+        : e.flatMap(function (e) {
+            return typeof e == "string" &&
+              !o("WAWebHatchJsonReaders").isBlankText(e)
+              ? [e.trim()]
+              : [];
+          });
+    }
+    function g(e, t, n) {
       var r = (t != null ? t : [])
           .map(function (e) {
             return {

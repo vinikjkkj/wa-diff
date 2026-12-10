@@ -1,1 +1,87 @@
-__d("WAWebApplySharableEventUpdate",["WAWebMsgCollection","WAWebSharableEventCollection","WAWebSharableEventCreatorPushNameCollection","WAWebSharableEventInviteeCollection"],function(t,n,r,o,a,i,l){function e(e){var t,n,r,a,i,l,s,u,c=(t=e.deletedEventIds)!=null?t:[];c.length>0&&(o("WAWebSharableEventInviteeCollection").SharableEventInviteeCollection.removeEvents(c),o("WAWebSharableEventCollection").SharableEventCollection.remove(c)),o("WAWebSharableEventCreatorPushNameCollection").SharableEventCreatorPushNameCollection.addRows((n=e.creatorPushNames)!=null?n:[]);var d=(r=e.events)!=null?r:[],m=((a=e.inviteeLists)!=null?a:[]).filter(function(e){var t=e.eventId,n=d.find(function(e){return e.eventId===t});return n==null||!o("WAWebSharableEventCollection").SharableEventCollection.hasNewerInvitationThan(t,n.lastInvitationUpdatedTsUsec)});o("WAWebSharableEventCollection").SharableEventCollection.addRows(d),m.forEach(function(e){var t=e.eventId,n=e.rows;return o("WAWebSharableEventInviteeCollection").SharableEventInviteeCollection.replaceEventRows(t,n)}),o("WAWebSharableEventInviteeCollection").SharableEventInviteeCollection.addRows((i=e.invitees)!=null?i:[]),o("WAWebSharableEventCollection").SharableEventCollection.applyUnseenChanges((l=e.unseenChanges)!=null?l:[],(s=e.seenEventIds)!=null?s:[]),((u=e.inviteMessages)!=null?u:[]).forEach(function(e){var t,n=e.fields,r=e.msgKey;(t=o("WAWebMsgCollection").MsgCollection.get(r))==null||t.set(n)})}l.applySharableEventUpdate=e},98);
+__d(
+  "WAWebApplySharableEventUpdate",
+  [
+    "WAWebEventEmitter",
+    "WAWebMsgCollection",
+    "WAWebSharableEventCollection",
+    "WAWebSharableEventCreatorPushNameCollection",
+    "WAWebSharableEventInviteeCollection",
+  ],
+  function (t, n, r, o, a, i, l) {
+    var e = new (r("WAWebEventEmitter"))();
+    function s(t) {
+      var n,
+        r,
+        a,
+        i,
+        l,
+        s,
+        u,
+        c,
+        d = (n = t.deletedEventIds) != null ? n : [];
+      (d.length > 0 &&
+        (o(
+          "WAWebSharableEventInviteeCollection",
+        ).SharableEventInviteeCollection.removeEvents(d),
+        o("WAWebSharableEventCollection").SharableEventCollection.remove(d)),
+        o(
+          "WAWebSharableEventCreatorPushNameCollection",
+        ).SharableEventCreatorPushNameCollection.addRows(
+          (r = t.creatorPushNames) != null ? r : [],
+        ));
+      var m = (a = t.events) != null ? a : [],
+        p = ((i = t.inviteeLists) != null ? i : []).filter(function (e) {
+          var t = e.eventId,
+            n = m.find(function (e) {
+              return e.eventId === t;
+            });
+          return (
+            n == null ||
+            !o(
+              "WAWebSharableEventCollection",
+            ).SharableEventCollection.hasNewerInvitationThan(
+              t,
+              n.lastInvitationUpdatedTsUsec,
+            )
+          );
+        });
+      (o("WAWebSharableEventCollection").SharableEventCollection.addRows(m),
+        p.forEach(function (e) {
+          var t = e.eventId,
+            n = e.rows;
+          return o(
+            "WAWebSharableEventInviteeCollection",
+          ).SharableEventInviteeCollection.replaceEventRows(t, n);
+        }),
+        o(
+          "WAWebSharableEventInviteeCollection",
+        ).SharableEventInviteeCollection.addRows(
+          (l = t.invitees) != null ? l : [],
+        ),
+        o(
+          "WAWebSharableEventCollection",
+        ).SharableEventCollection.applyUnseenChanges(
+          (s = t.unseenChanges) != null ? s : [],
+          (u = t.seenEventIds) != null ? u : [],
+        ));
+      var _ = (c = t.inviteMessages) != null ? c : [];
+      for (var f of _) {
+        var g,
+          h = f.fields,
+          y = f.msgKey;
+        (g = o("WAWebMsgCollection").MsgCollection.get(y)) == null || g.set(h);
+      }
+      _.length > 0 &&
+        e.trigger(
+          "changed",
+          _.map(function (e) {
+            var t = e.msgKey;
+            return t;
+          }),
+        );
+    }
+    ((l.sharableEventInviteMessageEvents = e),
+      (l.applySharableEventUpdate = s));
+  },
+  98,
+);

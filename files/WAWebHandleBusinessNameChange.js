@@ -19,7 +19,6 @@ __d(
     "WAWebWidToJid",
     "err",
     "isStringNullOrEmpty",
-    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     var e;
@@ -116,8 +115,7 @@ __d(
     }
     function m(e) {
       var t;
-      return !r("justknobx")._("302") ||
-        !e.isRegularUserPn() ||
+      return !e.isRegularUserPn() ||
         e.isHosted() ||
         o("WAWebUserUtils").isMePnUser(e)
         ? e

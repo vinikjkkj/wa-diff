@@ -9,6 +9,7 @@ __d(
     "WAWebGroupQueryBridge",
     "WAWebGroupQueryService",
     "WAWebGroupStoreService",
+    "WAWebNoop",
     "WAWebWamNumberToSizeBucket",
   ],
   function (t, n, r, o, a, i, l) {
@@ -18,13 +19,13 @@ __d(
       c,
       d,
       m;
-    async function p(t) {
-      var n = null,
-        a = null,
-        i = function () {},
-        l = r("WAWebGroupMetadataCollection").get(t);
-      if (l) {
-        if (l.participantQueryPromise)
+    async function p(e) {
+      var t = null,
+        n = null,
+        a = r("WAWebNoop"),
+        i = r("WAWebGroupMetadataCollection").get(e);
+      if (i) {
+        if (i.participantQueryPromise)
           return (
             o("WALogger").LOG(
               u ||
@@ -32,26 +33,15 @@ __d(
                   "findGroupMetadata: ",
                   " - pending participant query",
                 ])),
-              t,
+              e,
             ),
-            l.participantQueryPromise.then(function () {
-              return { id: t };
+            i.participantQueryPromise.then(function () {
+              return { id: e };
             })
           );
-        l.participantQueryPromise = new Promise(function (e) {
-          i = e;
-        });
+        a = _(i);
       } else {
-        if (
-          ((n = await (
-            o("WAWebBackendRuntime").isWebDiBackendEnabled()
-              ? o("WAWebBackendRuntime").runtime(
-                  o("WAWebGroupStoreService").GroupStoreService,
-                ).getGroupMetadataJob
-              : o("WAWebGroupDatabaseJob").getGroupMetadataJob
-          )(t)),
-          !n)
-        )
+        if (((t = await f(e)), !t))
           return (
             o("WALogger").LOG(
               s ||
@@ -59,105 +49,118 @@ __d(
                   "findGroupMetadata: ",
                   " - query missing group participant",
                 ])),
-              t,
+              e,
             ),
-            (o("WAWebBackendRuntime").isWebDiBackendEnabled()
-              ? o("WAWebBackendRuntime").runtime(
-                  o("WAWebGroupQueryService").GroupQueryService,
-                ).sendQueryGroup
-              : o("WAWebGroupQueryBridge").sendQueryGroup)(t)
+            h(e)
           );
-        n.subject != null &&
-          o("WAWebGroupQueryBridge").updateSubject(t, n.subject);
+        t.subject != null &&
+          o("WAWebGroupQueryBridge").updateSubject(e, t.subject);
       }
       try {
-        var p, _, f, g, h;
-        if (
-          (!l || l.stale) &&
-          ((a = await (
-            o("WAWebBackendRuntime").isWebDiBackendEnabled()
-              ? o("WAWebBackendRuntime").runtime(
-                  o("WAWebGroupStoreService").GroupStoreService,
-                ).getGroupParticipantJob
-              : o("WAWebGroupDatabaseJob").getGroupParticipantJob
-          )(t)),
-          !a)
-        )
-          return (
-            o("WALogger").LOG(
+        return (!i || i.stale) && ((n = await g(e)), !n)
+          ? (o("WALogger").LOG(
               c ||
                 (c = babelHelpers.taggedTemplateLiteralLoose([
                   "findGroupMetadata: ",
                   " - query missing group participant",
                 ])),
-              t,
+              e,
             ),
-            (o("WAWebBackendRuntime").isWebDiBackendEnabled()
-              ? o("WAWebBackendRuntime").runtime(
-                  o("WAWebGroupQueryService").GroupQueryService,
-                ).sendQueryGroup
-              : o("WAWebGroupQueryBridge").sendQueryGroup)(t)
-          );
-        var y;
-        if (n) {
-          var C = n,
-            b = C.groupJoinContext,
-            v = C.hasIncompleteParticipantInformation,
-            S = babelHelpers.objectWithoutPropertiesLoose(C, e);
-          y = S;
-        }
-        var R = babelHelpers.extends({ id: t }, y, {
-          participants: (p = a) == null ? void 0 : p.participants,
-          pastParticipants: (_ = a) == null ? void 0 : _.pastParticipants,
-          deviceStale: a
-            ? a.staleType === o("WAWebDBParticipantTypes").STALE_TYPES.DEVICE
-            : void 0,
-          cachedDeviceCount: (f = a) == null ? void 0 : f.deviceCount,
-          cachedDeviceSizeBucket:
-            (g = a) != null && g.deviceCount
-              ? r("WAWebWamNumberToSizeBucket")(a.deviceCount)
-              : null,
-        });
-        if (
-          ((h = a) == null ? void 0 : h.staleType) ===
-          o("WAWebDBParticipantTypes").STALE_TYPES.PARTICIPANT
-        ) {
-          o("WALogger").LOG(
-            d ||
-              (d = babelHelpers.taggedTemplateLiteralLoose([
-                "findGroupMetadata: ",
-                " - query stale group participant",
-              ])),
-            t,
-          );
-          var L = await (
-            o("WAWebBackendRuntime").isWebDiBackendEnabled()
-              ? o("WAWebBackendRuntime").runtime(
-                  o("WAWebGroupQueryService").GroupQueryService,
-                ).sendQueryGroup
-              : o("WAWebGroupQueryBridge").sendQueryGroup
-          )(t);
-          (L == null ? void 0 : L.participants) != null &&
-            (R.participants = L.participants);
-        }
-        return R;
-      } catch (e) {
+            h(e))
+          : await y(e, t, n);
+      } catch (t) {
         throw (
           o("WALogger").ERROR(
-            m ||
-              (m = babelHelpers.taggedTemplateLiteralLoose([
+            d ||
+              (d = babelHelpers.taggedTemplateLiteralLoose([
                 "findGroupMetadata: ",
                 " - query group participant error: ",
                 "",
               ])),
-            t,
             e,
+            t,
           ),
-          e
+          t
         );
       } finally {
-        (i(), l && (l.participantQueryPromise = null));
+        a();
       }
+    }
+    function _(e) {
+      var t = function () {};
+      return (
+        (e.participantQueryPromise = new Promise(function (e) {
+          t = e;
+        })),
+        function () {
+          (t(), (e.participantQueryPromise = null));
+        }
+      );
+    }
+    function f(e) {
+      return (
+        o("WAWebBackendRuntime").isWebDiBackendEnabled()
+          ? o("WAWebBackendRuntime").runtime(
+              o("WAWebGroupStoreService").GroupStoreService,
+            ).getGroupMetadataJob
+          : o("WAWebGroupDatabaseJob").getGroupMetadataJob
+      )(e);
+    }
+    function g(e) {
+      return (
+        o("WAWebBackendRuntime").isWebDiBackendEnabled()
+          ? o("WAWebBackendRuntime").runtime(
+              o("WAWebGroupStoreService").GroupStoreService,
+            ).getGroupParticipantJob
+          : o("WAWebGroupDatabaseJob").getGroupParticipantJob
+      )(e);
+    }
+    function h(e) {
+      return (
+        o("WAWebBackendRuntime").isWebDiBackendEnabled()
+          ? o("WAWebBackendRuntime").runtime(
+              o("WAWebGroupQueryService").GroupQueryService,
+            ).sendQueryGroup
+          : o("WAWebGroupQueryBridge").sendQueryGroup
+      )(e);
+    }
+    async function y(t, n, a) {
+      var i;
+      if (n) {
+        var l = n.groupJoinContext,
+          s = n.hasIncompleteParticipantInformation,
+          u = babelHelpers.objectWithoutPropertiesLoose(n, e);
+        i = u;
+      }
+      var c = babelHelpers.extends({ id: t }, i, {
+        participants: a == null ? void 0 : a.participants,
+        pastParticipants: a == null ? void 0 : a.pastParticipants,
+        deviceStale: a
+          ? a.staleType === o("WAWebDBParticipantTypes").STALE_TYPES.DEVICE
+          : void 0,
+        cachedDeviceCount: a == null ? void 0 : a.deviceCount,
+        cachedDeviceSizeBucket:
+          a != null && a.deviceCount
+            ? r("WAWebWamNumberToSizeBucket")(a.deviceCount)
+            : null,
+      });
+      if (
+        (a == null ? void 0 : a.staleType) ===
+        o("WAWebDBParticipantTypes").STALE_TYPES.PARTICIPANT
+      ) {
+        o("WALogger").LOG(
+          m ||
+            (m = babelHelpers.taggedTemplateLiteralLoose([
+              "findGroupMetadata: ",
+              " - query stale group participant",
+            ])),
+          t,
+        );
+        var d = await h(t);
+        (d == null ? void 0 : d.participants) != null &&
+          (c.participants = d.participants);
+      }
+      return c;
     }
     l.findGroupMetadata = p;
   },

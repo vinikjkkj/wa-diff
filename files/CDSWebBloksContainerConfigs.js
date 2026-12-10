@@ -12,7 +12,7 @@ __d(
         }),
         e),
       c = babelHelpers.extends({}, u, {
-        "bk.data.cds.ModalContainerConfig": {
+        䂞: {
           ContainerComponent: r("WebBloksCDSModalContainer"),
           ContainerConfig: r("WebBloksCDSModalContainerConfig"),
         },

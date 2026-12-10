@@ -1213,13 +1213,44 @@ __d(
     }
 
     var TEXT_MUTATION_VARIANCE = 100;
-    var isProcessingMutations = false;
-    var lastTextEntryTimeStamp = 0;
-    function getIsProcessingMutations() {
-      return isProcessingMutations;
+
+    var processingMutationsEditors = new WeakSet();
+
+    var rootElementEditors = new WeakMap();
+    var rootElementTextEntryTimeStamps = new WeakMap();
+
+    var lastUnownedTextEntryTimeStamp = 0;
+    function getIsProcessingMutations(editor) {
+      return processingMutationsEditors.has(editor);
     }
-    function updateTimeStamp() {
-      lastTextEntryTimeStamp = performance.now();
+    function setTextEntryRootElement(editor, prevRootElement, nextRootElement) {
+      if (
+        prevRootElement !== null &&
+        rootElementEditors.get(prevRootElement) === editor
+      ) {
+        rootElementEditors["delete"](prevRootElement);
+      }
+      if (nextRootElement !== null) {
+        rootElementEditors.set(nextRootElement, editor);
+      }
+    }
+    function updateTimeStamp(event) {
+      var now = performance.now();
+      for (var node of event.composedPath()) {
+        if (isHTMLElement(node) && rootElementEditors.has(node)) {
+          rootElementTextEntryTimeStamps.set(node, now);
+          return;
+        }
+      }
+      lastUnownedTextEntryTimeStamp = now;
+    }
+    function getLastTextEntryTimeStamp(editor) {
+      var rootElement = editor._rootElement;
+      var own =
+        rootElement !== null
+          ? rootElementTextEntryTimeStamps.get(rootElement) || 0
+          : 0;
+      return Math.max(own, lastUnownedTextEntryTimeStamp);
     }
     function initTextEntryListener(editor) {
       getWindow(editor).addEventListener("textInput", updateTimeStamp, true);
@@ -1311,10 +1342,11 @@ __d(
       return false;
     }
     function flushMutations(editor, mutations, observer, rerenderText) {
-      isProcessingMutations = true;
+      processingMutationsEditors.add(editor);
       var shouldFlushTextMutations =
         editor._inputState.unprocessedBeforeInputData === null &&
-        performance.now() - lastTextEntryTimeStamp > TEXT_MUTATION_VARIANCE;
+        performance.now() - getLastTextEntryTimeStamp(editor) >
+          TEXT_MUTATION_VARIANCE;
 
       var pending = editor._pendingEditorState;
       var skipTransforms =
@@ -1464,7 +1496,7 @@ __d(
             : undefined,
         );
       } finally {
-        isProcessingMutations = false;
+        processingMutationsEditors["delete"](editor);
       }
     }
 
@@ -15279,6 +15311,7 @@ __d(
               preserveUpdateQueue: true,
             },
           );
+          setTextEntryRootElement(this, prevRootElement, nextRootElement);
           if (prevRootElement !== null) {
             if (!this._config.disableEvents) {
               removeRootElementEvents(prevRootElement);
@@ -21608,7 +21641,7 @@ __d(
         isDOMNode(target) &&
         getNearestEditorFromDOMNode(target) === editor;
       var useDOMSelection =
-        !getIsProcessingMutations() &&
+        !getIsProcessingMutations(editor) &&
         (isSelectionChange ||
           isSelectionKeyDown ||
           eventType === "beforeinput" ||

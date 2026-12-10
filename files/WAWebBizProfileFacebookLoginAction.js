@@ -16,66 +16,78 @@ __d(
     function u(t) {
       var a = !1,
         i = !1,
-        l = null,
+        l = !1,
         u = null,
-        m = r("WAWebNoop"),
-        p = new (s || (s = n("Promise")))(function (e) {
-          m = e;
+        p = null,
+        _ = r("WAWebNoop"),
+        f = new (s || (s = n("Promise")))(function (e) {
+          _ = e;
         });
-      function _() {
-        (f(), m());
+      function g(e) {
+        (y(), _(e));
       }
-      function f() {
-        u != null && (window.clearTimeout(u), (u = null));
+      function h() {
+        return l
+          ? { type: "completed" }
+          : a
+            ? { type: "cancelled" }
+            : c("exchange_failed");
       }
-      function g(n) {
+      function y() {
+        p != null && (window.clearTimeout(p), (p = null));
+      }
+      function C(n) {
         var r = n.code,
           s = n.state;
-        l == null ||
-          s !== l ||
-          (h(),
-          (u = window.setTimeout(function () {
-            ((i = !0),
-              o("WALogger")
-                .WARN(
-                  e ||
-                    (e = babelHelpers.taggedTemplateLiteralLoose([
-                      "Facebook login code exchange timed out",
-                    ])),
-                )
-                .sendLogs("biz-profile-fb-login-exchange-timeout"),
-              _());
-          }, c())),
+        if (!(u == null || s !== u)) {
+          (b(),
+            (p = window.setTimeout(function () {
+              ((i = !0),
+                o("WALogger")
+                  .WARN(
+                    e ||
+                      (e = babelHelpers.taggedTemplateLiteralLoose([
+                        "Facebook login code exchange timed out",
+                      ])),
+                  )
+                  .sendLogs("biz-profile-fb-login-exchange-timeout"),
+                g(c("exchange_timeout")));
+            }, d())));
+          var m = function (n) {
+            ((l = !0), t(n));
+          };
           o("WAWebOIDCExchangeToken")
-            .exchangeOIDCToken(r, s, t, {
+            .exchangeOIDCToken(r, s, m, {
               shouldCommit: function () {
                 return !a && !i;
               },
             })
-            .finally(_));
+            .finally(function () {
+              return g(h());
+            });
+        }
       }
-      function h() {
+      function b() {
         o("WAWebOIDCCallbackEventBus").WAWebOIDCCallbackEventBus.off(
           o("WAWebOIDCCallbackEventBus").OIDCCallbackEvent.OIDC_CALLBACK,
-          g,
+          C,
         );
       }
-      function y(e) {
-        if (e == null) {
-          (h(), _());
-          return;
-        }
-        ((l = e.state), e.popup == null && !d() && (h(), _()));
+      function v(e) {
+        return e == null
+          ? (b(), g(a ? { type: "cancelled" } : c("launch_failed")), !1)
+          : ((u = e.state),
+            e.popup == null && !m() ? (b(), g(c("popup_blocked")), !1) : !0);
       }
       return (
         o("WAWebOIDCBroadcastChannelAdapter").ensureInstalled(),
         o("WAWebOIDCCallbackEventBus").WAWebOIDCCallbackEventBus.on(
           o("WAWebOIDCCallbackEventBus").OIDCCallbackEvent.OIDC_CALLBACK,
-          g,
+          C,
         ),
         {
           cancel: function () {
-            ((a = !0), h(), _());
+            ((a = !0), b(), g({ type: "cancelled" }));
           },
           launch: o("WAWebOIDCFlow.react")
             .launchOIDCFlow({
@@ -83,19 +95,22 @@ __d(
                 return !a;
               },
             })
-            .then(y),
-          settled: p,
+            .then(v),
+          settled: f,
         }
       );
     }
-    function c() {
+    function c(e) {
+      return { reason: e, type: "failed" };
+    }
+    function d() {
       return (
         2 *
         o("WAWebFetchAdAccountToken").getMaximumAdAccountFetchTimeoutSeconds() *
         1e3
       );
     }
-    function d() {
+    function m() {
       return r("WAWebEnvironment").getSubPlatform() === "win_hybrid";
     }
     l.startFacebookLogin = u;

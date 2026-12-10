@@ -40,10 +40,7 @@ __d(
         ).isCtxBudgetGuidanceLongTermHoldoutEnabled(!e, "CTXMinBudgetAM", t)
       );
     }
-    function m() {
-      return !0;
-    }
-    function p(e, t) {
+    function m(e, t) {
       return (
         e === r("AdCampaignDestination").INSTAGRAM_DIRECT &&
         o(
@@ -51,18 +48,18 @@ __d(
         ).isAdCaptionEligibleForAIGen(t)
       );
     }
-    function _(e) {
+    function p(e) {
       return r("justknobx")._("5320")
         ? e === r("AdCampaignDestination").INSTAGRAM_DIRECT
         : !1;
     }
-    var f = new Set([
+    var _ = new Set([
         (e = r("AdsAPIObjectives")).OUTCOME_SALES,
         e.OUTCOME_ENGAGEMENT,
         e.OUTCOME_TRAFFIC,
         e.LINK_CLICKS,
       ]),
-      g = new Set([
+      f = new Set([
         void 0,
         (s = r("AdCampaignDestination")).WEBSITE,
         s.MESSENGER,
@@ -79,8 +76,8 @@ __d(
         s.FACEBOOK_PAGE,
         s.INSTAGRAM_PROFILE_AND_FACEBOOK_PAGE,
       ]),
-      h = !1;
-    function y(e) {
+      g = !1;
+    function h(e) {
       var t, n;
       return (
         ((t =
@@ -94,27 +91,27 @@ __d(
         (e == null ? void 0 : e.instagram_business_account) != null
       );
     }
-    function C(e, t, n) {
+    function y(e, t, n) {
       return r("justknobx")._("4404") ||
         e == null ||
-        !f.has(e) ||
-        !g.has(t) ||
-        (n !== void 0 && !y(n))
+        !_.has(e) ||
+        !f.has(t) ||
+        (n !== void 0 && !h(n))
         ? !1
-        : h;
+        : g;
     }
-    function b() {
+    function C() {
       var e;
       return (e = r("gkx")("9882")) != null ? e : !1;
     }
-    function v() {
+    function b() {
       var e;
       return (e = r("gkx")("14726")) != null ? e : !1;
     }
-    function S() {
+    function v() {
       return r("gkx")("10397") === !0;
     }
-    function R() {
+    function S() {
       var e = r("gkx")("11835");
       if (e) return !0;
       var t = r("gkx")("21216") === !0;
@@ -132,10 +129,10 @@ __d(
         t
       );
     }
-    function L() {
+    function R() {
       return r("gkx")("11155") === !0;
     }
-    function E(e, t) {
+    function L(e, t) {
       t === void 0 && (t = {});
       var n = t,
         o = n.shouldLogExposure,
@@ -149,23 +146,22 @@ __d(
     ((l.isWelcomeMessageCTAEnabled = u),
       (l.enableCTDWelcomeMessageCTA = c),
       (l.enableCTXMinBudgetAMQE = d),
-      (l.isFBPlacementsEnabledForCTD = m),
-      (l.shouldEnableCTDAIGenIcebreakers = p),
-      (l.enableCTDNudge = _),
-      (l.hasLinkedInstagramAccount = y),
-      (l.isEligibleForCommentToDM = C),
-      (l.isIGCTAEnabledForPostEngagementExistingPost = b),
-      (l.isCTDSingleDestCTAFixEnabled = v),
+      (l.shouldEnableCTDAIGenIcebreakers = m),
+      (l.enableCTDNudge = p),
+      (l.hasLinkedInstagramAccount = h),
+      (l.isEligibleForCommentToDM = y),
+      (l.isIGCTAEnabledForPostEngagementExistingPost = C),
+      (l.isCTDSingleDestCTAFixEnabled = b),
       (l.shouldShowCTDCustomHeadline = o(
         "ClickToMessageCTDHeadlineGating",
       ).shouldShowCTDCustomHeadline),
       (l.shouldApplyCTDAdPreviewFixes = o(
         "ClickToMessageCTDAdPreviewGating",
       ).shouldApplyCTDAdPreviewFixes),
-      (l.isMTMLIGPostCTADefaultingEnabled = S),
-      (l.isCTADefaultingEnabled = R),
-      (l.isExistingPostCTAGuidanceCardRemovalEnabled = L),
-      (l.enableCTDProductExtensionsIGPlacement = E));
+      (l.isMTMLIGPostCTADefaultingEnabled = v),
+      (l.isCTADefaultingEnabled = S),
+      (l.isExistingPostCTAGuidanceCardRemovalEnabled = R),
+      (l.enableCTDProductExtensionsIGPlacement = L));
   },
   98,
 );

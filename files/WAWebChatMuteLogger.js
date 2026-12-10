@@ -2,6 +2,7 @@ __d(
   "WAWebChatMuteLogger",
   [
     "WALogger",
+    "WAWebBizAiAgentGating",
     "WAWebChatGetters",
     "WAWebChatMuteWamEvent",
     "WAWebMetaAiChatActionLogger",
@@ -27,9 +28,11 @@ __d(
     function d(t, n) {
       var r,
         a,
-        i = o("WAWebMetaAiChatActionLogger").resolveMetaAiChatActionChatType(
-          t.id,
-        );
+        i = t.id.isAiHub()
+          ? null
+          : o("WAWebMetaAiChatActionLogger").resolveMetaAiChatActionChatType(
+              t.id,
+            );
       if (i != null) {
         m(t, n, i).catch(function () {
           o("WALogger")
@@ -85,9 +88,12 @@ __d(
       (r != null && (a.conversationThreadId = r), a.commit());
     }
     function p(e) {
-      return o("WAWebChatGetters").getIsGroup(e)
-        ? o("WAWebWamEnumMuteChatType").MUTE_CHAT_TYPE.GROUP
-        : o("WAWebWamEnumMuteChatType").MUTE_CHAT_TYPE.ONE_ON_ONE;
+      return e.id.isAiHub() &&
+        o("WAWebBizAiAgentGating").isBizAiHubChatTypeLoggingEnabled()
+        ? o("WAWebWamEnumMuteChatType").MUTE_CHAT_TYPE.BIZ_AI
+        : o("WAWebChatGetters").getIsGroup(e)
+          ? o("WAWebWamEnumMuteChatType").MUTE_CHAT_TYPE.GROUP
+          : o("WAWebWamEnumMuteChatType").MUTE_CHAT_TYPE.ONE_ON_ONE;
     }
     ((l.logChatMute = u), (l.logChatUnmute = c));
   },

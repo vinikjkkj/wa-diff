@@ -4,7 +4,6 @@ __d(
     "ConstUriUtils",
     "getCometRouteKey",
     "normalizeCometRouterUrl",
-    "react-compiler-runtime",
     "useCurrentRoute",
     "useHostedRoute",
     "useParentRoute",
@@ -59,37 +58,16 @@ __d(
         urlMatchFunction: m,
       };
     function g(e) {
-      var t = o("react-compiler-runtime").c(3),
-        n = r("useCurrentRoute")(),
-        a;
-      return (
-        t[0] !== e || t[1] !== n
-          ? ((a = s(n, e)), (t[0] = e), (t[1] = n), (t[2] = a))
-          : (a = t[2]),
-        a
-      );
+      var t = r("useCurrentRoute")();
+      return s(t, e);
     }
     function h(e) {
-      var t = o("react-compiler-runtime").c(3),
-        n = r("useHostedRoute")(),
-        a;
-      return (
-        t[0] !== e || t[1] !== n
-          ? ((a = s(n, e)), (t[0] = e), (t[1] = n), (t[2] = a))
-          : (a = t[2]),
-        a
-      );
+      var t = r("useHostedRoute")();
+      return s(t, e);
     }
     function y(e) {
-      var t = o("react-compiler-runtime").c(3),
-        n = r("useParentRoute")(),
-        a;
-      return (
-        t[0] !== e || t[1] !== n
-          ? ((a = s(n, e)), (t[0] = e), (t[1] = n), (t[2] = a))
-          : (a = t[2]),
-        a
-      );
+      var t = r("useParentRoute")();
+      return s(t, e);
     }
     ((l.MatchFunctions = f),
       (l.useCurrentRouteMatcher = g),

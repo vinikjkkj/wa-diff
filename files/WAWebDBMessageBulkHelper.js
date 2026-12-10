@@ -261,9 +261,12 @@ __d(
       var m = [];
       for (var p of u) {
         var g = p.chatViewMode,
-          h = p.id;
-        g != null &&
-          m.push({ id: o("WAWebWidFactory").createWid(h), chatViewMode: g });
+          h = p.id,
+          y = p.t;
+        if (g != null) {
+          var C = { id: o("WAWebWidFactory").createWid(h), chatViewMode: g };
+          (y != null && (C.t = y), m.push(C));
+        }
       }
       m.length > 0 &&
         o("WAWebBackendApi").frontendFireAndForget("chatCollectionUpdate", {

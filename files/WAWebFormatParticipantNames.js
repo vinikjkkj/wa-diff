@@ -93,7 +93,7 @@ __d(
     function p(e) {
       return function (t) {
         (t && (t.preventDefault(), t.stopPropagation()),
-          o("WAWebCmd").Cmd.openCommunityTabbedInfo(e, void 0, !1, !0));
+          o("WAWebCmd").Cmd.openCommunityTabbedInfo(e, void 0, void 0, !0));
       };
     }
     function _(e) {

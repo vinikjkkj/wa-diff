@@ -1007,8 +1007,9 @@ __d(
           var n = t.enc,
             r = t.plaintext,
             a = t.quarantineAction,
-            l = t.scheduledMsgViewMode,
-            s = await o("WAWebHandleMsgProcess").prepareReplayedMessage(
+            l = t.reportingTokenValidation,
+            s = t.scheduledMsgViewMode,
+            g = await o("WAWebHandleMsgProcess").prepareReplayedMessage(
               {
                 bizInfo: u,
                 e2eInfo: o("WAWebMsgProcessingDecryptApi").toE2EInfo(n),
@@ -1021,9 +1022,13 @@ __d(
                 reportingTokenInfo: i.reportingTokenInfo,
               },
               r,
-              { quarantineAction: a, scheduledMsgViewMode: l },
+              {
+                quarantineAction: a,
+                reportingTokenValidation: l,
+                scheduledMsgViewMode: s,
+              },
             );
-          return s == null ? e : [].concat(e, [s]);
+          return g == null ? e : [].concat(e, [g]);
         },
         [],
       );

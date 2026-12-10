@@ -1,6 +1,6 @@
 __d(
   "WAWebHatchApprovalManager",
-  ["WAWebHatchCheckoutWalletGroups"],
+  ["WAWebHatchCheckoutWalletGroups", "WAWebHatchFlightCheckoutWallet"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = (function () {
@@ -176,48 +176,51 @@ __d(
       s = new e(),
       u = s;
     function c(e) {
-      var t;
-      return (t = e == null ? void 0 : e.shopifyCheckout) != null
+      var t, n;
+      return (t =
+        (n = e == null ? void 0 : e.shopifyCheckout) != null
+          ? n
+          : e == null
+            ? void 0
+            : e.browserCheckout) != null
         ? t
-        : e == null
-          ? void 0
-          : e.browserCheckout;
+        : o("WAWebHatchFlightCheckoutWallet").hatchFlightFundedCheckout(e);
     }
     function d(e, t) {
       var n,
         r = e.browserCheckout,
-        o = e.reservationCheckout,
-        a = e.shopifyCheckout,
-        i = {
+        a = e.reservationCheckout,
+        i = e.shopifyCheckout,
+        l = {
           paymentId: t.paymentId,
           paymentMethodLabel: t.paymentMethodLabel,
           cardBrand: t.cardBrand,
           cardLast4: t.cardLast4,
         },
-        l = (n = e.serverPaymentProvider) != null ? n : m(e),
-        s = babelHelpers.extends({}, e, {
-          serverPaymentProvider: l,
+        s = (n = e.serverPaymentProvider) != null ? n : m(e),
+        u = babelHelpers.extends({}, e, {
+          serverPaymentProvider: s,
           paymentProvider:
-            l != null && l.wallet === p(t.paymentMethod) ? l.provider : void 0,
+            s != null && s.wallet === p(t.paymentMethod) ? s.provider : void 0,
         });
-      return a != null
+      return i != null
         ? babelHelpers.extends(
             {},
-            s,
+            u,
             {
-              shopifyCheckout: babelHelpers.extends({}, a, i, {
+              shopifyCheckout: babelHelpers.extends({}, i, l, {
                 paymentProvider: t.paymentMethod,
               }),
             },
-            o != null ? { reservationCheckout: f(o, t) } : null,
+            a != null ? { reservationCheckout: f(a, t) } : null,
           )
         : r != null
-          ? babelHelpers.extends({}, s, {
-              browserCheckout: babelHelpers.extends({}, r, i, {
+          ? babelHelpers.extends({}, u, {
+              browserCheckout: babelHelpers.extends({}, r, l, {
                 paymentProvider: t.paymentMethod,
               }),
             })
-          : null;
+          : o("WAWebHatchFlightCheckoutWallet").withHatchFlightFunding(u, t);
     }
     function m(e) {
       var t,

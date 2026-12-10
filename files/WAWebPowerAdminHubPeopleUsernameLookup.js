@@ -27,7 +27,7 @@ __d(
     async function u(t) {
       var n = new Set(t),
         r = new Map();
-      if (n.size === 0 || n.size > e) return r;
+      if (n.size === 0 || n.size > e) return { type: "answered", answers: r };
       var a = await o("WAWebMexUsync").mexUsyncQuery({
           users: Array.from(n.values(), function (e) {
             return { jid: e };
@@ -36,23 +36,27 @@ __d(
           fetch: { username: !0 },
           withoutRetry: !0,
         }),
-        i = a.response;
-      if (i == null) return null;
-      var l = new Set();
-      for (var s of i) {
-        var u = s.jid,
-          c = s.username_info,
-          d = o("WAJids").interpretAndValidateJid(u);
-        if (
-          !(d.jidType !== "lidUser" || d.userJid !== u || !n.has(d.userJid))
-        ) {
-          var m = d.userJid;
-          if (l.has(m)) {
-            r.delete(m);
+        i = a.error,
+        l = a.response;
+      if (l == null) return { type: "failed", error: i };
+      n.forEach(function (e) {
+        return r.set(e, null);
+      });
+      var s = new Set();
+      for (var u of l) {
+        var d = u.jid,
+          m = u.username_info,
+          p = c(d, n);
+        if (p != null) {
+          if (s.has(p)) {
+            r.set(p, null);
             continue;
           }
-          l.add(m);
-          var p = (function (e) {
+          if ((s.add(p), m == null)) {
+            r.delete(p);
+            continue;
+          }
+          var _ = (function (e) {
             if (
               ((typeof e == "object" && e !== null) ||
                 typeof e == "function") &&
@@ -63,11 +67,20 @@ __d(
               return o("WAWebUsernameTypes").asMaybeUsername(t);
             }
             return null;
-          })(c);
-          p != null && r.set(m, o("WAWebUsernameTypes").displayUsername(p));
+          })(m);
+          r.set(
+            p,
+            _ == null ? null : o("WAWebUsernameTypes").displayUsername(_),
+          );
         }
       }
-      return r;
+      return { type: "answered", answers: r };
+    }
+    function c(e, t) {
+      var n = o("WAJids").interpretAndValidateJid(e);
+      return n.jidType === "lidUser" && n.userJid === e && t.has(n.userJid)
+        ? n.userJid
+        : null;
     }
     ((l.PEOPLE_USERNAME_BATCH_SIZE = e),
       (l.getLookupLid = s),

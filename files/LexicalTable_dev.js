@@ -3662,7 +3662,6 @@ __d(
     ];
     var DELETE_TEXT_COMMANDS = [
       _require_Lexical.DELETE_WORD_COMMAND,
-      _require_Lexical.DELETE_LINE_COMMAND,
       _require_Lexical.DELETE_CHARACTER_COMMAND,
     ];
     var DELETE_KEY_COMMANDS = [
@@ -4205,7 +4204,7 @@ __d(
           require("Lexical").COMMAND_PRIORITY_HIGH,
         ),
       );
-      var $deleteTextHandler = function $deleteTextHandler() {
+      var $deleteLineHandler = function $deleteLineHandler() {
         var selection = require("Lexical").$getSelection();
         if (!$isSelectionInTable(selection, tableNode)) {
           return false;
@@ -4216,15 +4215,14 @@ __d(
         }
         return false;
       };
-      for (var command of DELETE_TEXT_COMMANDS) {
-        tableObserver.listenersToRemove.add(
-          editor.registerCommand(
-            command,
-            $deleteTextHandler,
-            require("Lexical").COMMAND_PRIORITY_HIGH,
-          ),
-        );
-      }
+
+      tableObserver.listenersToRemove.add(
+        editor.registerCommand(
+          require("Lexical").DELETE_LINE_COMMAND,
+          $deleteLineHandler,
+          require("Lexical").COMMAND_PRIORITY_HIGH,
+        ),
+      );
       var $deleteCellHandler = function $deleteCellHandler(event) {
         var selection = require("Lexical").$getSelection();
         if (
@@ -4241,6 +4239,7 @@ __d(
         if (isAnchorInside !== isFocusInside) {
           var tablePoint = isAnchorInside ? "anchor" : "focus";
           var outerPoint = isAnchorInside ? "focus" : "anchor";
+          var isBefore = selection[tablePoint].isBefore(selection[outerPoint]);
 
           var _selection$outerPoint = selection[outerPoint],
             key = _selection$outerPoint.key,
@@ -4248,11 +4247,40 @@ __d(
             type = _selection$outerPoint.type;
 
           var newSelection =
-            tableNode[
-              selection[tablePoint].isBefore(selection[outerPoint])
-                ? "selectPrevious"
-                : "selectNext"
-            ]();
+            tableNode[isBefore ? "selectPrevious" : "selectNext"]();
+
+          var landedIn = $findTableNode(newSelection[tablePoint].getNode());
+          if (landedIn !== null && !landedIn.isParentOf(tableNode)) {
+            var outerNode = require("Lexical").$getNodeByKeyOrThrow(key);
+            var edge = tableNode;
+            for (
+              var parent = edge.getParent();
+              parent !== null &&
+              parent.getParent() !== null &&
+              !$isTableCellNode(parent) &&
+              !parent.is(outerNode) &&
+              !parent.isParentOf(outerNode) &&
+              (isBefore ? edge.getPreviousSibling() : edge.getNextSibling()) ===
+                null;
+              parent = edge.getParent()
+            ) {
+              edge = parent;
+            }
+
+            var cell = edge.getParent();
+            var cellTable = $isTableCellNode(cell)
+              ? $findTableNode(cell)
+              : null;
+            if (cellTable === null || cellTable.isParentOf(outerNode)) {
+              require("Lexical").$setPointFromCaret(
+                newSelection[tablePoint],
+                require("Lexical").$getSiblingCaret(
+                  edge,
+                  isBefore ? "previous" : "next",
+                ),
+              );
+            }
+          }
 
           newSelection[outerPoint].set(key, offset, type);
 
@@ -4271,11 +4299,22 @@ __d(
         }
         return false;
       };
-      for (var _command of DELETE_KEY_COMMANDS) {
+      for (var command of DELETE_KEY_COMMANDS) {
+        tableObserver.listenersToRemove.add(
+          editor.registerCommand(
+            command,
+            $deleteCellHandler,
+            require("Lexical").COMMAND_PRIORITY_HIGH,
+          ),
+        );
+      }
+      for (var _command of DELETE_TEXT_COMMANDS) {
         tableObserver.listenersToRemove.add(
           editor.registerCommand(
             _command,
-            $deleteCellHandler,
+            function () {
+              return $deleteCellHandler(null);
+            },
             require("Lexical").COMMAND_PRIORITY_HIGH,
           ),
         );

@@ -110,7 +110,7 @@ __d(
             "invariant",
             "upload queue entry has no queue id",
           ),
-          { loggerProject: "wmi_minos", loggerSubject: n.messageId },
+          { loggerProject: "wmi_minos" },
         ),
           a.endFailWithError("queueId-null", "queueId is null"));
         return;

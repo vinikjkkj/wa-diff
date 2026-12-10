@@ -26,9 +26,9 @@ __d(
         l = e.msgMeta,
         s = l.type === o("WAWebHandleMsgCommon").STANZA_MSG_TYPES.reaction,
         u = i.chat,
-        c = o("WAWebWamMsgUtils").getWamBotTypeWid(u, i.author),
-        d = await o("WAWebWamBotProfile").getWamBotProfile(c),
-        m = new (o("WAWebE2eMessageRecvWamEvent").E2eMessageRecvWamEvent)({
+        m = o("WAWebWamMsgUtils").getWamBotTypeWid(u, i.author),
+        p = await o("WAWebWamBotProfile").getWamBotProfile(m),
+        _ = new (o("WAWebE2eMessageRecvWamEvent").E2eMessageRecvWamEvent)({
           e2eCiphertextType: o(
             "WAWebBackendJobsCommon",
           ).getMetricE2eCiphertextType(n.e2eType),
@@ -44,9 +44,9 @@ __d(
           editType: o("WAWebBackendJobsCommon").getMetricEditType(i.edit),
           isPq: n.sessionType === "pq" ? !0 : void 0,
           botType: o("WAWebWamMsgUtils").getWamBotType({
-            chatId: c,
+            chatId: m,
             bizBotType: a == null ? void 0 : a.bizBotType,
-            botProfile: d,
+            botProfile: p,
           }),
           sessionScope: o("WAWebSessionScopeWamUtils").sessionScopeToWamType(
             o("WAWebSessionScopeWamUtils").getIncomingSkdmSessionScope({
@@ -57,49 +57,44 @@ __d(
             }),
           ),
         }),
-        p = o("WAWebGetMetricE2eDestination").getMetricE2eDestination(r);
-      (p != null && (m.e2eDestination = p),
-        o("WAWebWamMsgUtils").setWamSimpleSignal(m, i.author));
-      var _ = o("WAWebCoexV2WamClassification").getRecvWamE2eClassification(
-          i.author,
-          r,
-          i.metaFrom,
-        ),
-        f = _.encryptionType,
-        g = o("WAWebCoexV2WamClassification").getRecvWamE2eClassification(
+        f = o("WAWebGetMetricE2eDestination").getMetricE2eDestination(r);
+      (f != null && (_.e2eDestination = f),
+        o("WAWebWamMsgUtils").setWamSimpleSignal(_, i.author));
+      var g = c(i, r),
+        h = o("WAWebCoexV2WamClassification").getRecvWamE2eClassification(
           i.author,
           i.author,
           i.metaFrom,
         ),
-        h = g.e2eSenderType;
+        y = h.e2eSenderType;
       if (
-        (h != null && (m.e2eSenderType = h),
-        f != null && (m.encryptionType = f),
+        (y != null && (_.e2eSenderType = y),
+        g != null && (_.encryptionType = g),
         i.addressingMode != null &&
-          (m.serverAddressingMode = o(
+          (_.serverAddressingMode = o(
             "WAWebWamAddressingModeUtils",
           ).getWamAddressingModeFromString(i.addressingMode)),
         u.isGroup())
       ) {
-        var y = await o("WAWebBackendApi").frontendSendAndReceive(
+        var C = await o("WAWebBackendApi").frontendSendAndReceive(
           "getGroupMetadata",
           { groupWid: u },
         );
-        if (y != null) {
-          m.isLid =
-            (o("WAWebGroupMetadataGetters").getIsCag(y) && s) ||
-            !!y.isLidAddressingMode;
-          var C = o("WAWebGroupType").groupTypeToWamEnum(
-            o("WAWebGroupMetadataGetters").getGroupType(y),
+        if (C != null) {
+          _.isLid =
+            (o("WAWebGroupMetadataGetters").getIsCag(C) && s) ||
+            !!C.isLidAddressingMode;
+          var b = o("WAWebGroupType").groupTypeToWamEnum(
+            o("WAWebGroupMetadataGetters").getGroupType(C),
           );
-          m.typeOfGroup = C;
-          var b = o(
+          _.typeOfGroup = b;
+          var v = o(
             "WAWebWamAddressingModeUtils",
-          ).getAddressingModeMetricsFromGroupMetadata(y);
-          b != null && (m.localAddressingMode = b);
+          ).getAddressingModeMetricsFromGroupMetadata(C);
+          (v != null && (_.localAddressingMode = v), d(_, u, C));
         }
       } else
-        u.isBroadcast() ? (m.isLid = i.author.isLid()) : (m.isLid = u.isLid());
+        u.isBroadcast() ? (_.isLid = i.author.isLid()) : (_.isLid = u.isLid());
       return (
         i.author.isBot() &&
           !o("WAWebCoexV2GatingUtils").isCoexV2RelayMessage(
@@ -107,13 +102,13 @@ __d(
             i.metaFrom,
           ) &&
           (i.chat.isBot()
-            ? (m.agentEngagementType = o(
+            ? (_.agentEngagementType = o(
                 "WAWebWamEnumAgentEngagementEnumType",
               ).AGENT_ENGAGEMENT_ENUM_TYPE.DIRECT_CHAT)
-            : (m.agentEngagementType = o(
+            : (_.agentEngagementType = o(
                 "WAWebWamEnumAgentEngagementEnumType",
               ).AGENT_ENGAGEMENT_ENUM_TYPE.INVOKED)),
-        m
+        _
       );
     }
     async function s(t) {
@@ -123,6 +118,20 @@ __d(
     async function u(t) {
       var n = await e(t);
       ((n.e2eSuccessful = !1), (n.weight = 1), n.commit());
+    }
+    function c(e, t) {
+      var n;
+      return (n = o("WAWebCoexV2WamClassification").getRecvWamE2eClassification(
+        e.author,
+        t,
+        e.metaFrom,
+      ).encryptionType) != null
+        ? n
+        : o("WAWebWamMsgUtils").getWamBotChatEncryptionType(e.chat);
+    }
+    function d(e, t, n) {
+      var r = o("WAWebWamMsgUtils").getWamBotChatEncryptionType(t, n);
+      r != null && (e.encryptionType = r);
     }
     ((l.postSuccessE2eMessageRecvMetric = s),
       (l.postFailureE2eMessageRecvMetric = u));

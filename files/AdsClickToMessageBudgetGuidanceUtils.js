@@ -50,22 +50,22 @@ __d(
       e.MESSAGING_INSTAGRAM_DIRECT_WHATSAPP,
       e.MESSAGING_INSTAGRAM_DIRECT_MESSENGER_WHATSAPP,
     ]);
-    function p(e, t, n, a, i) {
-      var l = null;
+    function p(e, t, n, a, i, l) {
+      var s = null;
       if (t === "lifetime") {
-        var s = I(n, a);
-        l = o(
+        var u = I(n, a);
+        s = o(
           "AdsMessagesCampaignBudgetPluginSimilarAdvertiserRecommendationCommon",
-        ).getSABRLifetimeBudgetDefaultRecommendation(e, s);
+        ).getSABRLifetimeBudgetDefaultRecommendation(e, u, l);
       } else
-        l = o(
+        s = o(
           "AdsMessagesCampaignBudgetPluginSimilarAdvertiserRecommendationCommon",
-        ).getSABRDailyBudgetDefaultRecommendation();
-      var u = null;
+        ).getSABRDailyBudgetDefaultRecommendation(l);
+      var c = null;
       return (
-        r("isTruthy")(l) &&
-          (u = r("adsCampaignConvertUSDBudgetToCurrency")(i, l)),
-        u
+        r("isTruthy")(s) &&
+          (c = r("adsCampaignConvertUSDBudgetToCurrency")(i, s)),
+        c
       );
     }
     function _(e, t) {

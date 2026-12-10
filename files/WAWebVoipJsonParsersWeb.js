@@ -631,6 +631,7 @@ __d(
             callId: l.call_id,
             callCreatorDeviceJid: f(l.call_creator_device_jid),
             isVideoCall: l.is_video_call,
+            isLightweight: l.is_lightweight === !0,
             linkToken: (e = l.link_token) != null ? e : null,
             participants: ((n = l.participants) != null ? n : []).map(
               function (e) {

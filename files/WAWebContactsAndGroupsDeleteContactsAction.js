@@ -21,11 +21,14 @@ __d(
     var e,
       u = e || (e = o("react"));
     function c(e) {
-      return o("WAWebCustomerManagerGating").customerManagerEnabled()
-        ? []
-        : e.filter(function (e) {
-            return o("WAWebFrontendContactGetters").getIsMyContact(e);
-          });
+      if (o("WAWebCustomerManagerGating").customerManagerEnabled()) return [];
+      var t = e.filter(function (e) {
+        return o("WAWebFrontendContactGetters").getIsMyContact(e);
+      });
+      return t.length <=
+        o("WAWebContactsAndGroupsRequestPacers").DELETES_PER_WINDOW
+        ? t
+        : [];
     }
     function d(e, t, n) {
       var a = e.filter(function (e) {
@@ -70,12 +73,12 @@ __d(
     }
     m.displayName = m.name + " [from " + i.id + "]";
     function p(e, t) {
-      var n = o("WAWebContactsAndGroupsOneByOne").runOneByOneForResult(
-          e,
-          f,
-          o("WAWebContactsAndGroupsRequestPacers").deleteContactPacer,
-        ),
-        r = n.then(function (t) {
+      var n = _(e.length),
+        r = o("WAWebContactsAndGroupsRequestPacers").startDeleteBatch(e.length),
+        a = o("WAWebContactsAndGroupsOneByOne")
+          .runOneByOneForResult(e, f, r.pacer)
+          .finally(r.end),
+        i = a.then(function (t) {
           var n = t.failedCount;
           return new (o("WAWebActionToast.react").ActionType)(
             h(e.length - n, n),
@@ -83,16 +86,14 @@ __d(
         });
       (o("WAWebToastManager").ToastManager.open(
         u.jsx(o("WAWebActionToast.react").ActionToast, {
-          initialAction: new (o("WAWebActionToast.react").ActionType)(
-            _(e.length),
-          ),
-          pendingAction: r,
+          initialAction: new (o("WAWebActionToast.react").ActionType)(n),
+          pendingAction: i,
         }),
       ),
-        n.then(t));
+        a.then(t));
     }
     function _(e) {
-      return e > o("WAWebContactsAndGroupsRequestPacers").DELETES_PER_WINDOW
+      return e > o("WAWebContactsAndGroupsRequestPacers").getDeleteTurnsLeft()
         ? s._(/*BTDS*/ "", [s._plural(e, "count")])
         : s._(/*BTDS*/ "", [s._plural(e, "count")]);
     }

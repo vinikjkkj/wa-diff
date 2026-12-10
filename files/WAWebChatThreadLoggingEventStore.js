@@ -1,6 +1,7 @@
 __d(
   "WAWebChatThreadLoggingEventStore",
   [
+    "JSResourceForInteraction",
     "WALogger",
     "WAShiftTimer",
     "WAWebAfterReadUtils",
@@ -41,13 +42,17 @@ __d(
       c,
       d,
       m,
-      p = 5,
-      _ = (function () {
+      p,
+      _ = r("JSResourceForInteraction")("WAWebOrgCoMemberThreads").__setRef(
+        "WAWebChatThreadLoggingEventStore",
+      ),
+      f = 5,
+      g = (function () {
         function t(t, n) {
           var r = this;
           ((this.metadataStore = t),
             (this.$1 = new Map()),
-            (this.$2 = n != null ? n : p),
+            (this.$2 = n != null ? n : f),
             (this.$3 = new (o("WAShiftTimer").ShiftTimer)(function () {
               r.$4().catch(function (t) {
                 o("WALogger").WARN(
@@ -171,10 +176,10 @@ __d(
                         t.isEventResponse &&
                           (d.addEventResponseMessagesSent += 1),
                         t.isAfterRead === !0 && (d.afterReadMessagesSent += 1),
-                        g(d, t.isAfterRead));
+                        y(d, t.isAfterRead));
                       break;
                     case "msgReceive":
-                      f(d, t);
+                      h(d, t);
                       break;
                     case "msgRead":
                       d.addMsgsRead += t.readCount;
@@ -250,60 +255,62 @@ __d(
                 }),
               ),
               n = e.then(function (e) {
-                return M(e);
+                return F(e);
               }),
               a = e.then(function (e) {
-                return w(e);
+                return O(e);
               }),
               i = e.then(function (e) {
-                return A(e);
-              }),
-              l = e.then(function (e) {
                 return B(e);
               }),
-              s = e.then(function (e) {
-                return W(e);
-              }),
-              u = e.then(O),
-              c = i.then(F),
-              p = e.then(function (e) {
-                return q(e);
-              }),
-              _ = e.then(function (e) {
+              l = e.then(function (e) {
                 return U(e);
               }),
-              f = await Promise.all([e, n, a, i, u, l, s, p, _, c]),
-              g = f[0],
-              h = f[1],
-              y = f[2],
-              C = f[3],
-              b = f[4],
-              v = f[5],
-              S = f[6],
-              R = f[7],
-              L = f[8],
-              E = f[9],
-              k = await Promise.all([
+              s = e.then(function (e) {
+                return V(e);
+              }),
+              u = e.then(q),
+              c = i.then(W),
+              p = e.then(function (e) {
+                return H(e);
+              }),
+              _ = e.then(function (e) {
+                return G(e);
+              }),
+              f = e.then(C),
+              g = await Promise.all([e, n, a, i, u, l, s, p, _, c, f]),
+              h = g[0],
+              y = g[1],
+              b = g[2],
+              v = g[3],
+              S = g[4],
+              R = g[5],
+              L = g[6],
+              E = g[7],
+              k = g[8],
+              I = g[9],
+              T = g[10],
+              D = await Promise.all([
                 o("WAWebChatThreadLoggingUtils").getMeHasUsername(),
                 o("WAWebChatThreadLoggingUtils").getMeHasUsernamePin(),
               ]),
-              I = k[0],
-              T = k[1],
-              D = t.length,
-              x = {
-                chatRows: g.length,
-                starredCounts: h.length,
-                isABusiness: y.length,
-                groupMetadataRows: C.length,
-                groupParticipantsRows: b.length,
-                businessProfileRows: v.length,
-                contactFromChatRows: S.length,
-                profilePicThumbRows: R.length,
+              x = D[0],
+              $ = D[1],
+              P = t.length,
+              N = {
+                chatRows: h.length,
+                starredCounts: y.length,
+                isABusiness: b.length,
+                groupMetadataRows: v.length,
+                groupParticipantsRows: S.length,
+                businessProfileRows: R.length,
+                contactFromChatRows: L.length,
+                profilePicThumbRows: E.length,
               };
-            for (var $ of Object.entries(x)) {
-              var P = $[0],
-                N = $[1];
-              N !== D &&
+            for (var M of Object.entries(N)) {
+              var w = M[0],
+                A = M[1];
+              A !== P &&
                 o("WALogger")
                   .ERROR(
                     d ||
@@ -313,12 +320,12 @@ __d(
                         " got=",
                         "",
                       ])),
+                    w,
                     P,
-                    D,
-                    N,
+                    A,
                   )
                   .sendLogs(
-                    "chatThreadLoggingEventStore-array-length-mismatch-" + P,
+                    "chatThreadLoggingEventStore-array-length-mismatch-" + w,
                   );
             }
             return Promise.all(
@@ -331,162 +338,164 @@ __d(
                   u,
                   c,
                   d,
-                  m = g[t],
-                  p = o("WAWebWidFactory").createWid(e.chatId),
-                  _ = p.isGroup(),
-                  f = C[t],
-                  k = o("WAWebBotTypes").BizBotAutomatedType.cast(
-                    (n = v[t]) == null ? void 0 : n.automatedType,
+                  m,
+                  p = h[t],
+                  _ = o("WAWebWidFactory").createWid(e.chatId),
+                  f = _.isGroup(),
+                  g = v[t],
+                  C = o("WAWebBotTypes").BizBotAutomatedType.cast(
+                    (n = R[t]) == null ? void 0 : n.automatedType,
                   ),
-                  D = _
+                  D = f
                     ? {
-                        isAGroup: _,
+                        isAGroup: f,
                         groupSize:
                           (a =
-                            (i = b[t]) == null || (i = i.participants) == null
+                            (i = S[t]) == null || (i = i.participants) == null
                               ? void 0
                               : i.length) != null
                             ? a
                             : 1,
                         groupType:
-                          f == null
+                          g == null
                             ? o("WAWebGroupType").GroupType.DEFAULT
-                            : o("WAWebGroupMetadataGetters").getGroupType(f),
+                            : o("WAWebGroupMetadataGetters").getGroupType(g),
                       }
                     : {
-                        isAGroup: _,
-                        isAContact: p.isUserNotPSA()
+                        isAGroup: f,
+                        isAContact: _.isUserNotPSA()
                           ? await o("WAWebApiContact").isAddressBookContact(
-                              o("WAWebWidToJid").widToUserJid(p),
+                              o("WAWebWidToJid").widToUserJid(_),
                             )
                           : !1,
-                        automatedType: k,
+                        automatedType: C,
                       },
-                  x = ((l = m == null ? void 0 : m.pin) != null ? l : 0) > 0,
-                  $ = (s = m == null ? void 0 : m.archive) != null ? s : !1,
-                  P = h[t],
-                  N = (u = m == null ? void 0 : m.unreadCount) != null ? u : 0,
-                  M =
-                    ((c = m == null ? void 0 : m.muteExpiration) != null
+                  P = ((l = p == null ? void 0 : p.pin) != null ? l : 0) > 0,
+                  N = (s = p == null ? void 0 : p.archive) != null ? s : !1,
+                  M = y[t],
+                  w = (u = p == null ? void 0 : p.unreadCount) != null ? u : 0,
+                  A =
+                    ((c = p == null ? void 0 : p.muteExpiration) != null
                       ? c
                       : 0) !== 0,
-                  w = y[t]
-                    ? await o("WAWebGetBizCatalogType").getBizCatalogType(p)
+                  F = b[t]
+                    ? await o("WAWebGetBizCatalogType").getBizCatalogType(_)
                     : null,
-                  A =
+                  O =
                     r("WAWebWid").isStringLid(e.chatId) ||
-                    (f == null ? void 0 : f.defaultSubgroup) === !0,
-                  F = o("WAWebUserUtils").isMeAccount(p),
-                  O = p.isBot(),
-                  B = o(
+                    (g == null ? void 0 : g.defaultSubgroup) === !0,
+                  B = o("WAWebUserUtils").isMeAccount(_),
+                  W = _.isBot(),
+                  q = o(
                     "WAWebChatThreadLoggingUtils",
                   ).getWamDisappearingModeInitiatedByMe(
-                    m == null ? void 0 : m.disappearingModeInitiatedByMe,
+                    p == null ? void 0 : p.disappearingModeInitiatedByMe,
                   ),
-                  W = o(
+                  U = o(
                     "WAWebChatThreadLoggingUtils",
                   ).getWamDisappearingModeTrigger(
-                    m == null ? void 0 : m.disappearingModeTrigger,
+                    p == null ? void 0 : p.disappearingModeTrigger,
                   );
-                r("WAWebWid").isGroup(m == null ? void 0 : m.id) &&
-                  ((B = o(
+                r("WAWebWid").isGroup(p == null ? void 0 : p.id) &&
+                  ((q = o(
                     "WAWebChatThreadLoggingUtils",
                   ).getWamDisappearingModeInitiatedByMe(
-                    f == null ? void 0 : f.disappearingModeInitiatedByMe,
+                    g == null ? void 0 : g.disappearingModeInitiatedByMe,
                   )),
-                  (W = o(
+                  (U = o(
                     "WAWebChatThreadLoggingUtils",
                   ).getWamDisappearingModeTriggerGroups(
-                    f == null ? void 0 : f.disappearingModeTrigger,
+                    g == null ? void 0 : g.disappearingModeTrigger,
                   )));
-                var q = I,
-                  U = T,
-                  V = null,
-                  H = !1,
-                  G = S[t];
-                if (G != null) {
-                  var z = o("WAWebWidFactory").createWid(G.id);
-                  V = o(
+                var V = x,
+                  H = $,
+                  G = null,
+                  z = !1,
+                  j = L[t];
+                if (j != null) {
+                  var K = o("WAWebWidFactory").createWid(j.id);
+                  G = o(
                     "WAWebChatThreadLoggingUtils",
                   ).getOppositeVisibleIdentificationType(
-                    G,
-                    z.isLid() ? "lid" : "pn",
+                    j,
+                    K.isLid() ? "lid" : "pn",
                   );
-                  var j = o("WAWebLidMigrationUtils").toPn(z) != null,
-                    K = o("WAWebUsernameTypes").isPresentUsername(G.username);
-                  H = !j && K;
+                  var Q = o("WAWebLidMigrationUtils").toPn(K) != null,
+                    X = o("WAWebUsernameTypes").isPresentUsername(j.username);
+                  z = !Q && X;
                 }
-                var Q = null,
-                  X = null,
-                  Y = null;
-                if (!_ && p.isRegularUser()) {
-                  var J, Z;
-                  ((Q = e.msgsSent > 0),
-                    (X =
-                      ((J = R[t]) == null ? void 0 : J.eurl) != null ||
-                      ((Z = R[t]) == null ? void 0 : Z.previewEurl) != null),
-                    (Y = m != null && L.has(m.id)));
+                var Y = null,
+                  J = null,
+                  Z = null;
+                if (!f && _.isRegularUser()) {
+                  var ee, te;
+                  ((Y = e.msgsSent > 0),
+                    (J =
+                      ((ee = E[t]) == null ? void 0 : ee.eurl) != null ||
+                      ((te = E[t]) == null ? void 0 : te.previewEurl) != null),
+                    (Z = p != null && k.has(p.id)));
                 }
-                var ee = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE
+                var ne = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE
                   .OTHERS;
                 if (
-                  (p.isLid() &&
-                    (ee = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE
+                  (_.isLid() &&
+                    (ne = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE
                       .LID_CTWA),
-                  m != null && m.lidOriginType)
+                  p != null && p.lidOriginType)
                 )
-                  switch (m == null ? void 0 : m.lidOriginType) {
+                  switch (p == null ? void 0 : p.lidOriginType) {
                     case o("WAWebUsernameTypes").LidOriginType.PNH_CTWA:
-                      ee = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE
+                      ne = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE
                         .LID_CTWA;
                       break;
                     case o("WAWebUsernameTypes").LidOriginType.GENERAL:
-                      ee = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE
+                      ne = o("WAWebWamEnumChatOriginsType").CHAT_ORIGINS_TYPE
                         .OTHERS;
                       break;
                   }
                 return babelHelpers.extends({}, e, {
-                  isPinned: x,
-                  isArchived: $,
+                  isPinned: P,
+                  isArchived: N,
                   contactInfo: D,
                   threadType: o("WAWebGetThreadType").getThreadTypeFromWid(
-                    p,
-                    f == null
+                    _,
+                    g == null
                       ? null
-                      : o("WAWebGroupMetadataGetters").getGroupType(f),
+                      : o("WAWebGroupMetadataGetters").getGroupType(g),
                   ),
-                  chatTypeInd: E[t],
-                  messagesStarred: P,
-                  messagesUnread: N,
-                  isMuted: M,
-                  bizCatalogType: w,
-                  isPnhEnabledChat: A,
-                  isMessageYourself: F,
-                  isUserAgent: O,
-                  ephemeralityInitiator: B,
-                  ephemeralityTriggerAction: W,
-                  isUsernameThread: H,
-                  hasUsername: q,
-                  hasUsernamePin: U,
-                  oppositeVisibleIdentification: V,
+                  chatTypeInd: I[t],
+                  messagesStarred: M,
+                  messagesUnread: w,
+                  isMuted: A,
+                  bizCatalogType: F,
+                  isPnhEnabledChat: O,
+                  isMessageYourself: B,
+                  isUserAgent: W,
+                  ephemeralityInitiator: q,
+                  ephemeralityTriggerAction: U,
+                  isUsernameThread: z,
+                  hasUsername: V,
+                  hasUsernamePin: H,
+                  oppositeVisibleIdentification: G,
                   isUsernameThreadAtCreation:
-                    (d = m == null ? void 0 : m.isUsernameThreadAtCreation) !=
+                    (d = p == null ? void 0 : p.isUsernameThreadAtCreation) !=
                     null
                       ? d
                       : void 0,
-                  hasReplied1On1: Q != null ? Q : void 0,
-                  sharesCommonGroup: Y != null ? Y : void 0,
-                  oppositePartyHasProfilePhoto: X != null ? X : void 0,
-                  chatOrigins: ee,
+                  hasReplied1On1: Y != null ? Y : void 0,
+                  sharesCommonGroup: Z != null ? Z : void 0,
+                  isOrgCoMemberThread: (m = T[t]) != null ? m : void 0,
+                  oppositePartyHasProfilePhoto: J != null ? J : void 0,
+                  chatOrigins: ne,
                   afterReadDuration:
-                    (m == null ? void 0 : m.afterReadDuration) != null &&
+                    (p == null ? void 0 : p.afterReadDuration) != null &&
                     o("WAWebAfterReadUtils").isAfterReadEnabled()
-                      ? m.afterReadDuration
+                      ? p.afterReadDuration
                       : void 0,
                 });
               }),
             );
-            function M(e) {
+            function F(e) {
               return Promise.all(
                 e.map(async function (e) {
                   return e == null
@@ -502,7 +511,7 @@ __d(
                 }),
               );
             }
-            function w(e) {
+            function O(e) {
               return o(
                 "WAWebDBBulkGetIsContactABusiness",
               ).bulkGetIsContactABusiness(
@@ -513,7 +522,7 @@ __d(
                 }),
               );
             }
-            function A(e) {
+            function B(e) {
               return o("WAWebDBGroupsGroupMetadata").bulkGetGroupMetadata(
                 e.map(function (e) {
                   return e == null
@@ -522,7 +531,7 @@ __d(
                 }),
               );
             }
-            async function F(e) {
+            async function W(e) {
               try {
                 var n = t.map(function (t, n) {
                     var r;
@@ -565,7 +574,7 @@ __d(
                 );
               }
             }
-            function O(e) {
+            function q(e) {
               return o("WAWebSchemaParticipant")
                 .getParticipantTable()
                 .bulkGet(
@@ -576,7 +585,7 @@ __d(
                   }),
                 );
             }
-            function B(e) {
+            function U(e) {
               return o("WAWebSchemaBusinessProfile")
                 .getBusinessProfileTable()
                 .bulkGet(
@@ -587,7 +596,7 @@ __d(
                   }),
                 );
             }
-            function W(e) {
+            function V(e) {
               return r("WAWebLidAwareContactsDB").bulkGet(
                 e.map(function (e) {
                   if (e == null) return "";
@@ -599,7 +608,7 @@ __d(
                 }),
               );
             }
-            function q(e) {
+            function H(e) {
               return o("WAWebSchemaProfilePicThumb")
                 .getProfilePicThumbTable()
                 .bulkGet(
@@ -610,7 +619,7 @@ __d(
                   }),
                 );
             }
-            async function U(e) {
+            async function G(e) {
               var t = new Map();
               for (var n of e)
                 if (n != null) {
@@ -674,7 +683,7 @@ __d(
           t
         );
       })();
-    function f(e, t) {
+    function h(e, t) {
       if (t.isExcludedModification === !0) {
         t.isBot && t.isEdit && (e.addBotMessagesEdited += 1);
         return;
@@ -691,12 +700,51 @@ __d(
         t.isEventCreation && (e.addEventCreationMessagesReceived += 1),
         t.isEventResponse && (e.addEventResponseMessagesReceived += 1),
         t.isAfterRead === !0 && (e.afterReadMessagesReceived += 1),
-        g(e, t.isAfterRead));
+        y(e, t.isAfterRead));
     }
-    function g(e, t) {
+    function y(e, t) {
       t === !0 ? (e.afterReadTurnedOn = !0) : (e.afterReadTurnedOff = !0);
     }
-    l.ChatThreadLoggingEventStoreImpl = _;
+    async function C(e) {
+      if (
+        !e.some(function (e) {
+          return (e == null ? void 0 : e.accountLid) != null;
+        })
+      )
+        return e.map(function () {
+          return null;
+        });
+      try {
+        var t = await _.load();
+        return await t.getOrgCoMemberThreads(e.map(b));
+      } catch (t) {
+        return (
+          o("WALogger")
+            .WARN(
+              p ||
+                (p = babelHelpers.taggedTemplateLiteralLoose([
+                  "[ChatThreadLoggingEventStore] org co-membership read failed",
+                ])),
+            )
+            .catching(r("getErrorSafe")(t))
+            .sendLogs(
+              "chatThreadLoggingEventStore-org-co-membership-read-failed",
+            ),
+          e.map(function () {
+            return null;
+          })
+        );
+      }
+    }
+    function b(e) {
+      if (e == null) return null;
+      var t = e.accountLid;
+      return {
+        chatWid: o("WAWebWidFactory").createWid(e.id),
+        accountWid: t == null ? null : o("WAWebWidFactory").createWid(t),
+      };
+    }
+    l.ChatThreadLoggingEventStoreImpl = g;
   },
   98,
 );

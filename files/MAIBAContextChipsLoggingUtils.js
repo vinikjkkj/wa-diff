@@ -15,7 +15,7 @@ __d(
           return e !== "forms";
         },
       ),
-      u = ["audiences", "campaigns"];
+      u = ["audiences"];
     function c(e) {
       return JSON.stringify(
         babelHelpers.extends({}, e, {
@@ -198,7 +198,6 @@ __d(
     function D(e, t, n) {
       var r = [].concat(
           n.searchPool,
-          n.firstPageByTab.campaigns,
           n.firstPageByTab.audiences,
           n.firstPageByTab.catalogs,
         ),

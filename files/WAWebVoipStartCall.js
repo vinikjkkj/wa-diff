@@ -1175,11 +1175,12 @@ __d(
           null)
         : r;
     }
-    async function Ie(e, t) {
-      var n;
+    async function Ie(e, t, n) {
+      var r;
       (t === void 0 &&
         (t = o("WAWebWamEnumLobbyEntryPointType").LOBBY_ENTRY_POINT_TYPE
           .SECOND_NOTIFICATION),
+        n === void 0 && (n = !0),
         o("WALogger")
           .LOG(
             k ||
@@ -1197,10 +1198,10 @@ __d(
         o("WAWebVoipActivityTracker").trackUiActivity(
           o("WAWebVoipActivityTracker").VoipUiActivity.USER_JOIN_ONGOING_CALL,
         ));
-      var r = o(
+      var a = o(
         "WAWebVoipOngoingCallCollection",
       ).WAWebVoipOngoingCallCollection.getByCallId(e);
-      if (r == null) {
+      if (a == null) {
         (o("WALogger")
           .LOG(
             I ||
@@ -1217,8 +1218,8 @@ __d(
           o("WAWebVoipActivityTracker").clearAllActivityTracking());
         return;
       }
-      var a = r.to;
-      if (a == null) {
+      var i = a.to;
+      if (i == null) {
         (o("WALogger")
           .LOG(
             T ||
@@ -1235,26 +1236,26 @@ __d(
           o("WAWebVoipActivityTracker").clearAllActivityTracking());
         return;
       }
-      var i = await o("WAWebFindChatAction").findOrCreateLatestChat(
-          a,
+      var l = await o("WAWebFindChatAction").findOrCreateLatestChat(
+          i,
           "voipNotification",
         ),
-        l = i.chat;
+        u = l.chat;
       if (
         o("WAWebShouldShowCallButtons").refusesRestrictedChatCall(
-          l,
+          u,
           "group call join",
         )
       ) {
         o("WAWebVoipActivityTracker").clearAllActivityTracking();
         return;
       }
-      var u = (n = r.isVideoCall) != null ? n : !1;
+      var c = (r = a.isVideoCall) != null ? r : !1;
       await Te({
         callId: e,
-        chat: l,
-        isDeviceSwitch: !0,
-        isVideo: u,
+        chat: u,
+        isDeviceSwitch: n,
+        isVideo: c,
         lobbyEntryPoint: t,
       });
     }

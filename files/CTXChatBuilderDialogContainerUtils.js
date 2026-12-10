@@ -164,18 +164,12 @@ __d(
       }
       return !1;
     }
-    function L(e, t) {
-      t !== r("AdsMessengerVisualEditorCustomerActionType").ICE_BREAKERS &&
-        r("isTruthy")(
-          e.welcomeMessageJSON.ai_generated_icebreaker_toggle_enabled,
-        ) &&
-        (R(e.welcomeMessageJSON, e.destinationType, t) ||
-          (r("setByPath")(
-            e.welcomeMessageJSON,
-            ["ai_generated_icebreaker_toggle_enabled"],
-            !1,
-          ),
-          e.onJSONChange(e.welcomeMessageJSON)));
+    function L(e, t, n, o) {
+      o !== r("AdsMessengerVisualEditorCustomerActionType").ICE_BREAKERS &&
+        r("isTruthy")(e.ai_generated_icebreaker_toggle_enabled) &&
+        (R(e, t, o) ||
+          (r("setByPath")(e, ["ai_generated_icebreaker_toggle_enabled"], !1),
+          n(e)));
     }
     function E(e, t, n, a, i) {
       if (!(e == null || e.length === 0)) {
@@ -206,31 +200,44 @@ __d(
       }
     }
     function k(e, t, n, a, l, s, u, c, d, m) {
+      var _ = e.accountID,
+        f = e.adgroupIDs,
+        g = e.callPromptUpdateCTAEligible,
+        h = e.destinationType,
+        y = e.errorSpec,
+        C = e.isEditTemplate,
+        b = e.isExistingPost,
+        v = e.onHide,
+        S = e.onJSONChange,
+        R = e.ordersData,
+        E = e.pageID,
+        k = e.phoneNumberData,
+        I = e.selectedApp,
+        T = e.selectedFlow,
+        D = e.welcomeMessageJSON;
       return p(
         function () {
-          var c, p;
+          var e, c;
           if (m === !0) {
             d == null || d();
             return;
           }
           if (
-            (L(e, n),
+            (L(D, h, S, n),
             t(!0),
             r("AdsMessengerVideoUploadResetDataAction").dispatch(
               {},
               {
-                line: "448",
+                line: "472",
                 module: "CTXChatBuilderDialogContainerUtils.js",
                 moduleID: i.id,
               },
             ),
-            e.errorSpec == null)
+            y == null)
           ) {
             if (
-              e.phoneNumberData.isPhoneNumberSwitchEnabled &&
-              ((c = e.phoneNumberData.phoneNumberView) == null
-                ? void 0
-                : c.hasError()) === !0
+              k.isPhoneNumberSwitchEnabled &&
+              ((e = k.phoneNumberView) == null ? void 0 : e.hasError()) === !0
             ) {
               r("AdsInterfacesLogger").log({
                 eventName: r("AdsMessengerVisualEditorLoggerEvents")
@@ -238,108 +245,101 @@ __d(
               });
               return;
             }
-            var _ = o(
+            var p = o(
               "ClickToMessageCTMPerformanceFeatureGating",
-            ).enablePerformanceBoosterForDestination(e.destinationType);
+            ).enablePerformanceBoosterForDestination(h);
             if (
-              (_ &&
+              (p &&
                 r("AdsUEditorAdgroupSetPerformanceBoosterDataAction").dispatch(
                   {
-                    adgroupIDs: e.adgroupIDs,
+                    adgroupIDs: f,
                     hostID: r("AdsUEditorHostIDs").EDITING,
-                    isPerformanceBoosterEnabled: _,
+                    isPerformanceBoosterEnabled: p,
                   },
                   {
-                    line: "469",
+                    line: "492",
                     module: "CTXChatBuilderDialogContainerUtils.js",
                     moduleID: i.id,
                   },
                 ),
               !(
-                e.ordersData.isOrdersSwitchEnabled &&
+                R.isOrdersSwitchEnabled &&
                 r(
                   "AdsMessengerProductInfoDataManager",
-                ).validateProductInfoHasError(e.welcomeMessageJSON)
+                ).validateProductInfoHasError(D)
               ))
             ) {
-              var f = r("adsMessengerDataModelGetCallPromptMessage")(
-                e.welcomeMessageJSON,
-              );
+              var x = r("adsMessengerDataModelGetCallPromptMessage")(D);
               if (
-                f !== void 0 &&
-                f !==
+                x !== void 0 &&
+                x !==
                   String(
                     o("AdsMessengerConstants")
                       .DEFAULT_START_CONVERSATIONS_CALL_PROMPT_MESSAGE,
                   )
               ) {
-                var g;
+                var $;
                 r("AdsInterfacesLogger").log({
                   eventName: "ctm_call_prompt_edit_call_invitation",
                   data:
-                    ((g = {}),
-                    (g.adgroup_id = r("first")(e.adgroupIDs)),
-                    (g.page_id = e.pageID),
-                    g),
+                    (($ = {}),
+                    ($.adgroup_id = r("first")(f)),
+                    ($.page_id = E),
+                    $),
                 });
               }
               if (
-                (r("adsMessengerDataModelGetIsCallPromptEnabled")(
-                  e.welcomeMessageJSON,
-                ) &&
-                  e.callPromptUpdateCTAEligible === !0 &&
+                (r("adsMessengerDataModelGetIsCallPromptEnabled")(D) &&
+                  g === !0 &&
                   r("AdsUEditorAdgroupSetCallToActionTypeDataAction").dispatch(
                     {
                       callToActionType: "CONTACT_US",
                       hostID: r("AdsUEditorHostIDs").EDITING,
-                      adgroupIDs: e.adgroupIDs,
+                      adgroupIDs: f,
                     },
                     {
-                      line: "511",
+                      line: "531",
                       module: "CTXChatBuilderDialogContainerUtils.js",
                       moduleID: i.id,
                     },
                   ),
                 r("AdsInterfacesLogger").log({
-                  eventName: e.isExistingPost
+                  eventName: b
                     ? r("AdsMessengerVisualEditorLoggerEvents")
                         .CTM_EP_FINISH_WITHOUT_SAVING
                     : r("AdsMessengerVisualEditorLoggerEvents")
                         .CTM_FINISH_WITHOUT_SAVING,
                   data:
-                    ((p = {}),
-                    (p.campaign_destination_type = e.destinationType),
-                    (p.media_format = l),
-                    p),
+                    ((c = {}),
+                    (c.campaign_destination_type = h),
+                    (c.media_format = l),
+                    c),
                 }),
                 (a === !1 || s === !1) &&
                   r(
                     "AdsUEditorAdgroupRemovePartnerAppWelcomeMessageFlowIdAction",
                   ).dispatch(
+                    { adgroupIDs: f, hostID: r("AdsUEditorHostIDs").EDITING },
                     {
-                      adgroupIDs: e.adgroupIDs,
-                      hostID: r("AdsUEditorHostIDs").EDITING,
-                    },
-                    {
-                      line: "530",
+                      line: "550",
                       module: "CTXChatBuilderDialogContainerUtils.js",
                       moduleID: i.id,
                     },
                   ),
                 s &&
-                  e.selectedApp != null &&
-                  e.selectedFlow != null &&
+                  I != null &&
+                  T != null &&
                   (r(
                     "AdsUEditorAdgroupSetPartnerAppWelcomeMessageFlowIdAction",
                   ).dispatch(
                     {
-                      adgroupIDs: e.adgroupIDs,
-                      destinationType: e.destinationType,
-                      flowID: e.selectedFlow != null ? e.selectedFlow.id : "",
+                      adgroupIDs: f,
+                      destinationType: h,
+                      flowID: T != null ? T.id : "",
                       hostID: r("AdsUEditorHostIDs").EDITING,
                     },
                     {
-                      line: "540",
+                      line: "556",
                       module: "CTXChatBuilderDialogContainerUtils.js",
                       moduleID: i.id,
                     },
@@ -347,38 +347,32 @@ __d(
                   r("AdsInterfacesLogger").log({
                     eventName: "ctx_partner_app_flow_selected",
                   })),
-                e.onHide(),
+                v(),
                 u != null &&
-                  !r("adsMessengerDataModelGetReengagementDisabled")(
-                    e.welcomeMessageJSON,
-                  ))
+                  !r("adsMessengerDataModelGetReengagementDisabled")(D))
               ) {
-                var h;
+                var P;
                 (o("SMCReconsiderationUtils").logSMCReconsiderationAMEvents(
                   "finish_with_reconsideration_on",
-                  e.pageID,
-                  e.accountID,
-                  r("first")(e.adgroupIDs),
+                  E,
+                  _,
+                  r("first")(f),
                 ),
-                  ((h = e.welcomeMessageJSON.reengagement) == null
+                  ((P = D.reengagement) == null
                     ? void 0
-                    : h.include_products) === !0 &&
+                    : P.include_products) === !0 &&
                     o("SMCReconsiderationUtils").logSMCReconsiderationAMEvents(
                       "finish_with_reconsideration_xma_on",
-                      e.pageID,
-                      e.accountID,
-                      r("first")(e.adgroupIDs),
+                      E,
+                      _,
+                      r("first")(f),
                     ));
               }
-              o("NudgeMessageUtils").logSavingEventForNudge(
-                e.destinationType,
-                e.pageID,
-                e.isEditTemplate,
-              );
+              o("NudgeMessageUtils").logSavingEventForNudge(h, E, C);
             }
           }
         },
-        [n, a, u, m, s, l, d, e, t],
+        [_, f, g, n, h, a, u, y, C, b, m, s, l, d, v, S, R, E, k, I, T, t, D],
       );
     }
     function I(e, t, n, r, a, i) {
@@ -431,20 +425,21 @@ __d(
       );
     }
     function x(e, t, n) {
+      var a = e.onJSONChange,
+        i = e.welcomeMessageJSON;
       return p(
-        function (a) {
-          var i = a;
+        function (e) {
+          var l = e;
           if (
-            o("AdsMessengerVisualEditorUtils").getWelcomeMessageDataType(
-              e.welcomeMessageJSON,
-            ) === "JSON_SETUP"
+            o("AdsMessengerVisualEditorUtils").getWelcomeMessageDataType(i) ===
+            "JSON_SETUP"
           ) {
-            var l = e.welcomeMessageJSON;
-            (r("setByPath")(l, ["message_data"], a), (i = l));
+            var s = i;
+            (r("setByPath")(s, ["message_data"], e), (l = s));
           }
-          (e.onJSONChange(i), t && n(!1));
+          (a(l), t && n(!1));
         },
-        [t, e, n],
+        [t, a, n, i],
       );
     }
     function $(e, t) {
@@ -482,35 +477,30 @@ __d(
         r("getByPath")(e, ["show_none_action_guidance_card"]) === !0 &&
           r("setByPath")(e, ["show_none_action_guidance_card"], !1));
     }
-    function M(e, t) {
+    function M(e, t, n, a, i) {
       if (e != null)
-        if (
-          r("adsMessengerDataModelGetReengagementDisabled")(
-            t.welcomeMessageJSON,
-          )
-        )
+        if (r("adsMessengerDataModelGetReengagementDisabled")(t))
           o("SMCReconsiderationUtils").logSMCReconsiderationAMEvents(
             "save_with_reconsideration_off",
-            t.pageID,
-            t.accountID,
-            r("first")(t.adgroupIDs),
+            n,
+            a,
+            r("first")(i),
           );
         else {
-          var n;
+          var l;
           (o("SMCReconsiderationUtils").logSMCReconsiderationAMEvents(
             "save_with_reconsideration_on",
-            t.pageID,
-            t.accountID,
-            r("first")(t.adgroupIDs),
+            n,
+            a,
+            r("first")(i),
           ),
-            ((n = t.welcomeMessageJSON.reengagement) == null
-              ? void 0
-              : n.include_products) === !0 &&
+            ((l = t.reengagement) == null ? void 0 : l.include_products) ===
+              !0 &&
               o("SMCReconsiderationUtils").logSMCReconsiderationAMEvents(
                 "save_with_reconsideration_xma_on",
-                t.pageID,
-                t.accountID,
-                r("first")(t.adgroupIDs),
+                n,
+                a,
+                r("first")(i),
               ));
         }
     }
@@ -539,7 +529,7 @@ __d(
             adgroupIDs: n,
           },
           {
-            line: "806",
+            line: "834",
             module: "CTXChatBuilderDialogContainerUtils.js",
             moduleID: i.id,
           },
@@ -632,31 +622,51 @@ __d(
       return o;
     }
     function O(e, t, n, a, l, s, u, c, d, m, _) {
+      var f = e.accountID,
+        g = e.adCaption,
+        h = e.adgroupIDs,
+        y = e.callPromptUpdateCTAEligible,
+        C = e.destinationType,
+        b = e.editorTab,
+        v = e.errorSpec,
+        S = e.existingTemplateId,
+        R = e.isEditTemplate,
+        k = e.isExistingPost,
+        I = e.loggingData,
+        T = e.objective,
+        D = e.onCreateNewTemplate,
+        x = e.onHide,
+        $ = e.onJSONChange,
+        P = e.onTabChange,
+        O = e.ordersData,
+        B = e.pageID,
+        W = e.phoneNumberData,
+        q = e.postID,
+        U = e.templateName,
+        V = e.welcomeMessageJSON;
       return p(
         function () {
-          var c, p, f, g;
+          var e, c, p;
           if (m === !0) {
             d == null || d();
             return;
           }
           if (
-            (L(e, t),
+            (L(V, C, $, t),
             n(!0),
             r("AdsMessengerVideoUploadResetDataAction").dispatch(
               {},
               {
-                line: "933",
+                line: "990",
                 module: "CTXChatBuilderDialogContainerUtils.js",
                 moduleID: i.id,
               },
             ),
-            !e.errorSpec)
+            !v)
           ) {
             if (
-              e.phoneNumberData.isPhoneNumberSwitchEnabled &&
-              ((c = e.phoneNumberData.phoneNumberView) == null
-                ? void 0
-                : c.hasError()) === !0
+              W.isPhoneNumberSwitchEnabled &&
+              ((e = W.phoneNumberView) == null ? void 0 : e.hasError()) === !0
             ) {
               r("AdsInterfacesLogger").log({
                 eventName: r("AdsMessengerVisualEditorLoggerEvents")
@@ -666,76 +676,72 @@ __d(
             }
             if (
               !(
-                e.ordersData.isOrdersSwitchEnabled &&
+                O.isOrdersSwitchEnabled &&
                 r(
                   "AdsMessengerProductInfoDataManager",
-                ).validateProductInfoHasError(e.welcomeMessageJSON)
+                ).validateProductInfoHasError(V)
               )
             ) {
-              var h = e.welcomeMessageJSON;
-              N(h);
-              var y = r("adsMessengerDataModelGetIceBreakers")(h);
+              var H = V;
+              N(H);
+              var G = r("adsMessengerDataModelGetIceBreakers")(H);
               (r("setByPath")(
-                h,
+                H,
                 ["performance_booster_enabled"],
                 o(
                   "ClickToMessageCTMPerformanceFeatureGating",
-                ).enablePerformanceBoosterForDestination(e.destinationType),
+                ).enablePerformanceBoosterForDestination(C),
               ),
-                o("AdsUEditorMessagingDestinationUtils").isCTM(
-                  e.destinationType,
-                ) &&
+                o("AdsUEditorMessagingDestinationUtils").isCTM(C) &&
                   r("setByPath")(
-                    h,
+                    H,
                     ["ctm_deprecate_quick_replies_enabled"],
                     o(
                       "ClickToMessageCTMPerformanceFeatureGating",
                     ).deprecateQuickReplies(),
                   ));
-              var C = JSON.stringify(h);
-              if (_ === !0) e.onHide();
-              else {
-                var b, v;
-                (e.onHide(),
+              var z = JSON.stringify(H);
+              _ === !0
+                ? x()
+                : (x(),
                   r(
                     "AdsMessengerPageWelcomeMessageDataManager",
                   ).createCustomTemplate(
-                    e.adgroupIDs,
-                    String(e.pageID),
-                    C,
-                    e.templateName,
+                    h,
+                    String(B),
+                    z,
+                    U,
                     r("AdsUEditorHostIDs").EDITING,
-                    e.accountID,
-                    e.isEditTemplate,
-                    e.isExistingPost,
+                    f,
+                    R,
+                    k,
                     void 0,
                     r("emptyFunction"),
-                    e.destinationType,
-                    e.loggingData,
+                    C,
+                    I,
                   ),
                   o("CTXChatBuilderEntSyncUtils").fireEntSyncMutation(
-                    h,
-                    e.pageID,
-                    e.accountID,
-                    e.templateName,
-                    (b = e.isEditTemplate) != null ? b : !1,
-                    [].concat(e.adgroupIDs),
-                    e.destinationType,
+                    H,
+                    B,
+                    f,
+                    U,
+                    R != null ? R : !1,
+                    [].concat(h),
+                    C,
                     t,
-                    (v = e.existingTemplateId) != null ? v : null,
+                    S != null ? S : null,
                     r("AdsUEditorHostIDs").EDITING,
                     "CTXChatBuilderDialogContainerUtils.useGetOnClickFinishAndSaveCallback",
                     "AM_SECTION_TEMPLATE_SWITCH",
                   ));
-              }
-              var S = r("adsMessengerDataModelGetQuickReplies")(h),
-                R = r("adsMessengerDataModelGetAutofillMessage")(h);
-              !o("AdsMessengerVisualEditorUtils").isVisualEditorData(h) ||
-                (S == null && y == null && R == null) ||
-                (S == null ||
-                  S.map(function (e, t) {
+              var j = r("adsMessengerDataModelGetQuickReplies")(H),
+                K = r("adsMessengerDataModelGetAutofillMessage")(H);
+              !o("AdsMessengerVisualEditorUtils").isVisualEditorData(H) ||
+                (j == null && G == null && K == null) ||
+                (j == null ||
+                  j.map(function (e, t) {
                     if (e) {
-                      var n = F(h, t, e.response_type);
+                      var n = F(H, t, e.response_type);
                       r("AdsInterfacesLogger").log({ eventName: n });
                     }
                   }),
@@ -744,11 +750,11 @@ __d(
                     .CTM_NUMBER_OF_QUICK_REPLIES,
                   metadata: {
                     number_of_quickreplies:
-                      (p = S == null ? void 0 : S.length) != null ? p : 0,
+                      (c = j == null ? void 0 : j.length) != null ? c : 0,
                   },
                 }),
-                y == null ||
-                  y.map(function (e) {
+                G == null ||
+                  G.map(function (e) {
                     if (
                       r("isStringNotNullAndNotWhitespaceOnly")(
                         e == null ? void 0 : e.title,
@@ -764,65 +770,80 @@ __d(
                       });
                     }
                   }),
-                E(y, e.destinationType, e.adCaption, e.postID, e.adgroupIDs),
-                w(
-                  e.welcomeMessageJSON,
-                  e.callPromptUpdateCTAEligible,
-                  e.adgroupIDs,
-                  e.pageID,
-                ),
-                e.editorTab !==
-                  r("AdsMessengerContentEditorTabs").USE_EXISTING &&
+                E(G, C, g, q, h),
+                w(V, y, h, B),
+                b !== r("AdsMessengerContentEditorTabs").USE_EXISTING &&
                   _ !== !0 &&
-                  (e.onTabChange(
-                    r("AdsMessengerContentEditorTabs").USE_EXISTING,
-                  ),
-                  e.onCreateNewTemplate && e.onCreateNewTemplate()),
+                  (P(r("AdsMessengerContentEditorTabs").USE_EXISTING),
+                  D && D()),
                 r("AdsInterfacesLogger").log({
                   eventName: r("AdsMessengerVisualEditorLoggerEvents")
                     .CTM_EP_SAVE_TEMPLATE,
                   data:
-                    ((f = {}),
-                    (f.campaign_destination_type = e.destinationType),
-                    (f.page_id = e.pageID),
-                    (f.media_format = a),
-                    (f.source = e.isExistingPost
-                      ? "existing_post"
-                      : "new_template"),
-                    f),
+                    ((p = {}),
+                    (p.campaign_destination_type = C),
+                    (p.page_id = B),
+                    (p.media_format = a),
+                    (p.source = k ? "existing_post" : "new_template"),
+                    p),
                 }),
                 A(
-                  e.destinationType,
-                  e.objective,
-                  (g = e.loggingData) == null ? void 0 : g.optimization_goal,
-                  e.adCaption,
-                  !!r("getByPath")(e.welcomeMessageJSON, ["user_edit"]),
+                  C,
+                  T,
+                  I == null ? void 0 : I.optimization_goal,
+                  g,
+                  !!r("getByPath")(V, ["user_edit"]),
                   t,
                 ),
                 (l === !1 || s === !1) &&
                   r(
                     "AdsUEditorAdgroupRemovePartnerAppWelcomeMessageFlowIdAction",
                   ).dispatch(
+                    { adgroupIDs: h, hostID: r("AdsUEditorHostIDs").EDITING },
                     {
-                      adgroupIDs: e.adgroupIDs,
-                      hostID: r("AdsUEditorHostIDs").EDITING,
-                    },
-                    {
-                      line: "1116",
+                      line: "1173",
                       module: "CTXChatBuilderDialogContainerUtils.js",
                       moduleID: i.id,
                     },
                   ),
-                M(u, e),
-                o("NudgeMessageUtils").logSavingEventForNudge(
-                  e.destinationType,
-                  e.pageID,
-                  e.isEditTemplate,
-                ));
+                M(u, V, B, f, h),
+                o("NudgeMessageUtils").logSavingEventForNudge(C, B, R));
             }
           }
         },
-        [m, e, t, n, _, l, s, u, d, a],
+        [
+          f,
+          g,
+          h,
+          y,
+          t,
+          C,
+          l,
+          b,
+          u,
+          v,
+          S,
+          R,
+          k,
+          m,
+          s,
+          I,
+          a,
+          T,
+          D,
+          d,
+          x,
+          $,
+          P,
+          O,
+          B,
+          W,
+          q,
+          n,
+          _,
+          U,
+          V,
+        ],
       );
     }
     function B(e) {
@@ -834,21 +855,23 @@ __d(
       );
     }
     function W(e) {
+      var t = e.onJSONChange,
+        n = e.setSelectedFlow;
       return p(
-        function (t) {
-          if (e.setSelectedFlow) {
-            e.setSelectedFlow(t);
-            var n = t == null ? void 0 : t.welcome_message_flow;
-            if (n != null) {
-              var r = JSON.parse(n),
-                o = {};
-              ((o.message_data = r), (o.type = "JSON_SETUP"));
-              var a = o;
-              e.onJSONChange(a);
+        function (e) {
+          if (n) {
+            n(e);
+            var r = e == null ? void 0 : e.welcome_message_flow;
+            if (r != null) {
+              var o = JSON.parse(r),
+                a = {};
+              ((a.message_data = o), (a.type = "JSON_SETUP"));
+              var i = a;
+              t(i);
             }
           }
         },
-        [e],
+        [t, n],
       );
     }
     function q(e, t, n) {

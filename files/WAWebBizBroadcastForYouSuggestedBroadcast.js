@@ -18,7 +18,7 @@ __d(
         ? null
         : {
             creationAttribution: {
-              creationSource: t + "_" + u(a.source),
+              creationSource: t != null ? t : "bb_home_for_you_" + u(a.source),
               forYouSegment: a.segment,
             },
             ctaButtonData: o(

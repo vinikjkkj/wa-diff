@@ -83,7 +83,15 @@ __d(
         )
       );
     }
-    function f(e) {
+    function f() {
+      return (
+        u() &&
+        o("WAWebABProps").getABPropConfigValue(
+          "smbw_bb_send_to_more_audiences_enabled",
+        )
+      );
+    }
+    function g(e) {
       return (
         e === void 0 && (e = !1),
         o("WAWebMobilePlatforms").isSMB()
@@ -97,20 +105,20 @@ __d(
           : !1
       );
     }
-    function g() {
+    function h() {
       return (
-        f() &&
+        g() &&
         o("WAWebABProps").getABPropConfigValue(
           "smb_business_broadcast_pro_scheduled_sends_enabled",
         )
       );
     }
-    function h() {
+    function y() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_biz_broadcasts_catalog_attachment",
       );
     }
-    function y() {
+    function C() {
       return (
         Math.max(
           0,
@@ -120,31 +128,31 @@ __d(
         ) * 1e3
       );
     }
-    function C() {
+    function b() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_biz_broadcasts_contextual_entrypoints",
       );
     }
-    function b() {
+    function v() {
       return o("WAWebABProps").getABPropConfigValue(
         "smb_web_bb_home_create_from_enabled",
       );
     }
-    function v() {
+    function S() {
       return o("WAWebABProps").getABPropConfigValue(
         "smb_web_bb_home_for_you_enabled",
       );
     }
-    function S() {
+    function R() {
       return (
         o(
           "WAWebBizBroadcastProOnboardingStatus",
         ).getBizBroadcastProductTier() ===
-          o("WAWebWamEnumBbTierType").BB_TIER_TYPE.PRO && f()
+          o("WAWebWamEnumBbTierType").BB_TIER_TYPE.PRO && g()
       );
     }
-    function R() {
-      return S();
+    function L() {
+      return R();
     }
     ((l.isBizBroadcastContactImportEnabled = s),
       (l.isBizBroadcastSendWebEnabled = u),
@@ -152,15 +160,16 @@ __d(
       (l.isBizBroadcastAllowedForCoexAccount = m),
       (l.isBizBroadcastInThreadInsightMetricsEnabled = p),
       (l.isBizBroadcastDuplicateEnabled = _),
-      (l.isBizBroadcastProEnabled = f),
-      (l.isBizBroadcastProScheduledSendsEnabled = g),
-      (l.isBizBroadcastCatalogAttachmentEnabled = h),
-      (l.getBizBroadcastCreateFromMinRefreshIntervalMs = y),
-      (l.isBizBroadcastContextualEntrypointsEnabled = C),
-      (l.isBizBroadcastCreateFromEnabled = b),
-      (l.isBizBroadcastForYouEnabled = v),
-      (l.isBizBroadcastProUser = S),
-      (l.isBizBroadcastProSmartAudiencesEnabled = R));
+      (l.isBizBroadcastSendToMoreAudiencesEnabled = f),
+      (l.isBizBroadcastProEnabled = g),
+      (l.isBizBroadcastProScheduledSendsEnabled = h),
+      (l.isBizBroadcastCatalogAttachmentEnabled = y),
+      (l.getBizBroadcastCreateFromMinRefreshIntervalMs = C),
+      (l.isBizBroadcastContextualEntrypointsEnabled = b),
+      (l.isBizBroadcastCreateFromEnabled = v),
+      (l.isBizBroadcastForYouEnabled = S),
+      (l.isBizBroadcastProUser = R),
+      (l.isBizBroadcastProSmartAudiencesEnabled = L));
   },
   98,
 );

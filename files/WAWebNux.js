@@ -45,6 +45,7 @@ __d(
       BRAZIL_CONTACTS_RESTRICTION_BANNER: "brazil_contacts_restriction_banner",
       WEB_CALLING_SHARED_NUX: "web_calling_shared_nux",
       WEB_CALLING_NAV_NUX: "web_calling_nav_nux",
+      WEB_CALLING_EFFECTS_NUX: "web_calling_effects_nux",
       NEWSLETTER_ADMIN_PROFILES_BANNER: "newsletter_admin_profiles_banner",
       NEWSLETTER_ADMIN_NOTIFICATION_SETTINGS_BANNER:
         "newsletter_admin_notification_settings_banner",
@@ -69,6 +70,7 @@ __d(
       BUSINESS_AI_MESSAGE_EDITING_DISCOVERY_TOOLTIP:
         "business_ai_message_editing_discovery_tooltip",
       BUSINESS_ADVERTISE_ENTRY_POINT: "business_advertise_entry_point",
+      CALL_SUMMARIES_TOOLS_ENTRY_POINT: "call_summaries_tools_entry_point",
       CALLS_TAB_NOTIFICATIONS_OFF_BANNER: "calls_tab_notifications_off_banner",
       TEE_CHAT_NOT_AVAILABLE_ON_WEB: "tee_chat_not_available_on_web",
       CALLS_TAB_PERMISSIONS_OFF_BANNER: "calls_tab_permissions_off_banner",
@@ -83,6 +85,7 @@ __d(
       SHARABLE_SCHEDULED_CALL_ONBOARDING_GENERIC:
         "sharable_scheduled_call_onboarding_generic",
       WEB_POWER_ADMIN_HUB_NAV_NUX: "web_power_admin_hub_nav_nux",
+      NEW_CALL_LINK_AWARENESS_PROMO: "new_call_link_awareness_promo",
     };
     function l(e) {
       return "community_admin_promote_" + e;
@@ -204,6 +207,7 @@ __d(
             "business_broadcast_audience_upload",
           WEB_CALLING_SHARED_NUX: "web_calling_shared_nux",
           WEB_CALLING_NAV_NUX: "web_calling_nav_nux",
+          WEB_CALLING_EFFECTS_NUX: "web_calling_effects_nux",
           WEB_POWER_ADMIN_HUB_NAV_NUX: "web_power_admin_hub_nav_nux",
           NEWSLETTER_ADMIN_PROFILES_BANNER: "newsletter_admin_profiles_banner",
           NEWSLETTER_ADMIN_NOTIFICATION_SETTINGS_BANNER:
@@ -228,6 +232,7 @@ __d(
           BUSINESS_AI_MESSAGE_EDITING_DISCOVERY_TOOLTIP:
             "business_ai_message_editing_discovery_tooltip",
           BUSINESS_ADVERTISE_ENTRY_POINT: "business_advertise_entry_point",
+          CALL_SUMMARIES_TOOLS_ENTRY_POINT: "call_summaries_tools_entry_point",
           TEE_CHAT_NOT_AVAILABLE_ON_WEB: "tee_chat_not_available_on_web",
           STATUS_RESHARE_INTRO: "status_reshare_intro",
           CALL_SCREENING_INTRO: "call_screening_intro",
@@ -238,6 +243,7 @@ __d(
             "sharable_scheduled_call_onboarding_chat",
           SHARABLE_SCHEDULED_CALL_ONBOARDING_GENERIC:
             "sharable_scheduled_call_onboarding_generic",
+          NEW_CALL_LINK_AWARENESS_PROMO: "new_call_link_awareness_promo",
         },
       },
       h = {

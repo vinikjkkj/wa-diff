@@ -1,6 +1,7 @@
 __d(
   "WAWebOpenBizNativeAdsFlow",
   [
+    "WAWebBizAdCreationReturnBoundary.react",
     "WAWebBizNativeAdsEntryTask",
     "WAWebBizNativeAdsQplHelpers",
     "WAWebBizNativeAdsTwoPhaseContainer.react",
@@ -13,12 +14,12 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e,
       s = e || (e = o("react"));
-    function u(e, t, n) {
+    function u(e, t, n, a) {
       (o("WAWebBizNativeAdsQplHelpers").startAdsManagementQpl(!1),
         o("WAWebCmd").Cmd.setActiveNavBarItem(
           o("WAWebNavBarTypes").NavBarItems.AdCreation,
         ));
-      var a = s.jsx(r("WAWebBizNativeAdsTwoPhaseContainer.react"), {
+      var i = s.jsx(r("WAWebBizNativeAdsTwoPhaseContainer.react"), {
         boostTarget: n,
         entryPoint: e,
         flowID: t,
@@ -26,10 +27,18 @@ __d(
           "WAWebBizNativeAdsEntryTask",
         ).getManagementFirstSessionRequest(e, t, n),
       });
-      o("WAWebDrawerManager").DrawerManager.openDrawerFullscreen(a, {
-        focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE,
-        transition: "slide-left",
-      });
+      o("WAWebDrawerManager").DrawerManager.openDrawerFullscreen(
+        a == null
+          ? i
+          : s.jsx(r("WAWebBizAdCreationReturnBoundary.react"), {
+              onEnd: a,
+              children: i,
+            }),
+        {
+          focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE,
+          transition: "slide-left",
+        },
+      );
     }
     l.default = u;
   },

@@ -36,7 +36,7 @@ __d(
       ]),
       m = new Set(["Instagram"]);
     function p(e) {
-      return r("gkx")("2830") ? !1 : e ? r("gkx")("3759") : r("gkx")("13523");
+      return e ? r("gkx")("3759") : r("gkx")("13523");
     }
     function _(e, t) {
       var n = f(e, t);
@@ -186,9 +186,7 @@ __d(
             })
           ? null
           : o.length === 1 && o[0] === "metaai_business_assistant_eligibility"
-            ? r("gkx")("2830")
-              ? "auto_2_rollout_excluded"
-              : "eligibility_gate_off"
+            ? "eligibility_gate_off"
             : "surface_gates_off";
     }
     function S(e) {

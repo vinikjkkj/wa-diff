@@ -178,6 +178,36 @@ __d(
           );
         }
         return (babelHelpers.inheritsLoose(t, e), t);
+      })(m),
+      b = n("$InternalEnum")({ Invalid: "invalid", Missing: "missing" }),
+      v = (function (e) {
+        function t(t) {
+          var n;
+          return (
+            (n =
+              e.call(
+                this,
+                t + " reporting token",
+                t === b.Invalid
+                  ? o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
+                      .INVALID_REPORTING_TOKEN
+                  : t === b.Missing
+                    ? o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
+                        .MISSING_REPORTING_TOKEN
+                    : (function () {
+                        throw Error(
+                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                            t,
+                        );
+                      })(),
+                { sendLogs: 0 },
+              ) || this),
+            (n.name = "ReportingTokenDropError"),
+            (n.kind = t),
+            n
+          );
+        }
+        return (babelHelpers.inheritsLoose(t, e), t);
       })(m);
     ((l.DeviceSentMessageError = c),
       (l.UnknownDeviceMessageError = d),
@@ -188,7 +218,9 @@ __d(
       (l.BizNodeValidationError = g),
       (l.MessageProtobufMismatchErrorCode = h),
       (l.MessageProtobufMismatchError = y),
-      (l.MessageProtobufInvalidMessageTypes = C));
+      (l.MessageProtobufInvalidMessageTypes = C),
+      (l.ReportingTokenDropKind = b),
+      (l.ReportingTokenDropError = v));
   },
   98,
 );

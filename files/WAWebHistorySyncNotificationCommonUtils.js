@@ -64,7 +64,9 @@ __d(
         d = null;
       try {
         (s != null &&
-          (d = o("WAWebParseWebMessageInfoApi").parseWebMessageInfo(s, l)),
+          (d = o("WAWebParseWebMessageInfoApi").parseWebMessageInfo(s, l, {
+            fromOwnHistorySync: !0,
+          })),
           R({
             allLidMapping: t,
             message: s,

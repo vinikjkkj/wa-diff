@@ -253,8 +253,7 @@ __d(
       "Report the Hatch Spaces catalog the client holds, in display order, with the icon descriptors each row can look itself up in"),
       ($.paramsToExecute = []));
     function P(e) {
-      (r("vulture")("m2OPMU8aplfWhVKrxBV5-NQCdVE="),
-        o("WAWebHatchApprovalDebug").debugResolveHatchApproval(e));
+      o("WAWebHatchApprovalDebug").debugResolveHatchApproval(e);
     }
     P.doc =
       "Resolve a pending Hatch HITL approval (synthetic decision echo) by id, clearing it from the approval banner";
@@ -286,8 +285,7 @@ The resolved linked or unlinked state is also stored for the connectors load che
 hatchLinkedStatus still reports this session's state only.`),
       (N.paramsToExecute = [!0]));
     function M(e) {
-      (e === void 0 && (e = "ios"),
-        r("vulture")("nDj6ZijYJdwVvf2U3Kiijasdozw="));
+      e === void 0 && (e = "ios");
       var t = o("WAWebDebugUtils").getSelectedChat(),
         n =
           e === "ios"
@@ -514,7 +512,6 @@ Returns the version now stored.`),
       ai_hatch_hitl_booking_cards_enabled: !0,
       ai_hatch_hitl_flight_card_enabled: !0,
       ai_hatch_hitl_order_cards_enabled: !0,
-      ai_hatch_hitl_purchase_preapproval_card_enabled: !0,
       ai_hatch_hitl_reservation_card_enabled: !0,
       ai_meta_ai_muse_default_assistant_variant_1: !0,
       ai_meta_ai_muse_default_assistant_variant_2: !0,
@@ -524,21 +521,21 @@ Returns the version now stored.`),
     };
     async function q(e, t) {
       var n;
-      (t === void 0 && (t = !0), r("vulture")("hgA_uhNK_Zt4I9ulb8TWA08T94w="));
-      var a = e == null || e === "all" ? Object.keys(W) : [e],
-        i = new Set(
+      t === void 0 && (t = !0);
+      var r = e == null || e === "all" ? Object.keys(W) : [e],
+        a = new Set(
           (n = o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.get(
             o("WAWebUserPrefsKeys").KEYS.PRIMARY_FEATURES,
           )) != null
             ? n
             : [],
         );
-      for (var l of a) t ? i.add(l) : i.delete(l);
-      await o("WAWebPrimaryFeatures").setPrimaryFeatures(Array.from(i));
-      var s = a.filter(function (e) {
+      for (var i of r) t ? a.add(i) : a.delete(i);
+      await o("WAWebPrimaryFeatures").setPrimaryFeatures(Array.from(a));
+      var l = r.filter(function (e) {
         return o("WAWebPrimaryFeatures").primaryFeatureEnabled(e) !== t;
       });
-      s.length > 0 &&
+      l.length > 0 &&
         o("WALogger").WARN(
           m ||
             (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -546,10 +543,10 @@ Returns the version now stored.`),
               " kept ",
               " by the primary_features_enabled / primary_features_disabled URL params",
             ])),
-          s.join(", "),
+          l.join(", "),
           t ? "off" : "on",
         );
-      var u = Object.keys(W).filter(function (e) {
+      var s = Object.keys(W).filter(function (e) {
         return o("WAWebPrimaryFeatures").primaryFeatureEnabled(e);
       });
       return (
@@ -559,9 +556,9 @@ Returns the version now stored.`),
               "[debugHatch] Hatch primary features on: ",
               "",
             ])),
-          u.join(", "),
+          s.join(", "),
         ),
-        u
+        s
       );
     }
     ((q.doc = `hatchSetPrimaryFeature turns a Hatch primary feature on or off in the stored primary feature list, as if the primary had advertised it.

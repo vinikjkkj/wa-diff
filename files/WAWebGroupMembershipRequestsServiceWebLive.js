@@ -24,11 +24,11 @@ __d(
               ).getMembershipApprovalRequests(t);
             });
           },
-          queryAndUpdateGroupMembershipApprovalRequests: function (t) {
+          queryAndUpdateGroupMembershipApprovalRequests: function (t, n) {
             return o("WebDi.Async").fromPromise(function () {
               return o(
                 "WAWebGroupGetMembershipApprovalRequestsJob",
-              ).queryAndUpdateGroupMembershipApprovalRequests(t);
+              ).queryAndUpdateGroupMembershipApprovalRequests(t, void 0, n);
             });
           },
           fetchGroupMembershipApprovalRequestsSnapshot: function (t) {

@@ -41,11 +41,16 @@ __d(
       return JSON.stringify(e, Object.keys(e).sort());
     }
     function m(e, t) {
-      return babelHelpers.extends({}, p(e), {
+      var n = babelHelpers.extends({}, p(e), {
         approval_id: e.approvalId,
         browser_surface: t,
         card: o("WAWebHatchApprovalLoggingCard").hatchApprovalLoggingCard(e),
       });
+      return (
+        e.denyOnlyReason != null && (n.fallback_reason = e.denyOnlyReason),
+        e.denyOnlyKey != null && (n.deny_only_key = e.denyOnlyKey),
+        n
+      );
     }
     function p(e) {
       return s(e) ? f(e) : e.payloadType === "purchase_preapproval" ? _(e) : {};

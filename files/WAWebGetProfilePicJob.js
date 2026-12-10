@@ -86,17 +86,16 @@ __d(
       }
     }
     function m(e) {
-      var t = r("justknobx")._("8806"),
-        n = r("justknobx")._("1526");
-      if (!t && !n) return o("WAWebWidToJid").widToChatJid(e);
       if (o("WAWebUserUtils").isMePnUser(e))
         return o("WAWebWidToJid").widToChatJid(
-          t ? o("WAWebUserUtils").getMeLidUserOrThrow() : e,
+          r("justknobx")._("8806")
+            ? o("WAWebUserUtils").getMeLidUserOrThrow()
+            : e,
         );
-      if (n && p(e)) {
-        var a = o("WAWebApiContact").getCurrentLid(e);
-        return a != null
-          ? o("WAWebWidToJid").widToChatJid(a)
+      if (p(e)) {
+        var t = o("WAWebApiContact").getCurrentLid(e);
+        return t != null
+          ? o("WAWebWidToJid").widToChatJid(t)
           : (_(e), o("WAWebWidToJid").widToChatJid(e));
       }
       return o("WAWebWidToJid").widToChatJid(e);

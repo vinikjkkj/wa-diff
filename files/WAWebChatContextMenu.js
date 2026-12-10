@@ -15,6 +15,7 @@ __d(
     "WAWebChatContextMenuItemMarkUnread.react",
     "WAWebChatContextMenuItemMute.react",
     "WAWebChatContextMenuItemPin.react",
+    "WAWebChatContextMenuItemViewInfo.react",
     "WAWebCmd",
     "WAWebDropdownItemSeparator.react",
     "WAWebGetMaybeChatById",
@@ -29,7 +30,6 @@ __d(
     "WDSIconWdsIcTransferOwnership.react",
     "WDSMenuItem.react",
     "cr:23046",
-    "cr:23327",
     "react",
   ],
   function (t, n, r, o, a, i, l, s) {
@@ -266,9 +266,13 @@ __d(
       );
     }
     function h(e) {
-      return n("cr:23327") == null
-        ? []
-        : [p.jsx(n("cr:23327"), { chatId: e }, "ViewInfo")];
+      return [
+        p.jsx(
+          r("WAWebChatContextMenuItemViewInfo.react"),
+          { chatId: e },
+          "ViewInfo",
+        ),
+      ];
     }
     ((l.getChatListLoggingParams = f), (l.getChatContextMenuItems = g));
   },

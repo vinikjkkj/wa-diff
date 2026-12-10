@@ -7,7 +7,13 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = ["CAMPAIGN", "FACEBOOK_PAGE", "DATASET", "WEBSITE", "CATALOG"],
+    var e = [
+        "FACEBOOK_PAGE",
+        "INSTAGRAM_ACCOUNT",
+        "DATASET",
+        "WEBSITE",
+        "CATALOG",
+      ],
       s = 400,
       u = 512,
       c = 3,

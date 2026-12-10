@@ -1,6 +1,6 @@
 __d(
   "WAWebStatusGatingUtils",
-  ["WAWebABProps", "WAWebNewsletterCommonGatingUtils", "gkx"],
+  ["MetaConfig", "WAWebABProps", "WAWebNewsletterCommonGatingUtils"],
   function (t, n, r, o, a, i, l) {
     var e = [
         "\uD83D\uDE0D",
@@ -186,7 +186,7 @@ __d(
       );
     }
     function O() {
-      return r("gkx")("16955");
+      return r("MetaConfig")._("756");
     }
     function B() {
       return o("WAWebABProps").getABPropConfigValue(

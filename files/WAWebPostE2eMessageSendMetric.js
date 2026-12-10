@@ -43,7 +43,7 @@ __d(
         o("WAWebWamMsgUtils").setWamSimpleSignal(g, t));
       var y = c(t, p);
       y != null && (g.e2eReceiverDeviceType = y);
-      var C = u(t, p);
+      var C = u(t, p, i == null ? void 0 : i.id.remote);
       return (
         C != null && (g.encryptionType = C),
         r != null &&
@@ -68,14 +68,15 @@ __d(
       var n = t == null ? void 0 : t.id.remote;
       return e.isBot() && n != null && n.isGroup() ? n : e;
     }
-    function u(e, t) {
-      if (e.equals(o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID))
-        return t === !0
+    function u(e, t, n) {
+      return e.equals(o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID)
+        ? t === !0
           ? o("WAWebWamEnumEncryptionTypeCode").ENCRYPTION_TYPE_CODE
               .SELF_COEX_V2
-          : o("WAWebWamEnumEncryptionTypeCode").ENCRYPTION_TYPE_CODE.COEX_V2;
-      if (e.isHosted())
-        return o("WAWebWamEnumEncryptionTypeCode").ENCRYPTION_TYPE_CODE.COEX;
+          : o("WAWebWamEnumEncryptionTypeCode").ENCRYPTION_TYPE_CODE.COEX_V2
+        : e.isHosted()
+          ? o("WAWebWamEnumEncryptionTypeCode").ENCRYPTION_TYPE_CODE.COEX
+          : o("WAWebWamMsgUtils").getWamBotChatEncryptionType(n);
     }
     function c(e, t) {
       return e.equals(o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID)

@@ -148,6 +148,7 @@ __d(
     }
     async function ne(e, t) {
       var n = {
+          cover_photo_blob: t.coverPhotoBlob,
           description: t.description,
           icon_blob: t.iconBlob,
           member_tag_name: t.memberTagName,
@@ -768,33 +769,37 @@ __d(
         c,
         d,
         m,
-        p = e.id,
-        _ = e.name;
-      return p == null || _ == null
+        p,
+        _,
+        f = e.id,
+        g = e.name;
+      return f == null || g == null
         ? null
         : {
-            description: (t = e.description) != null ? t : null,
+            coverPhotoHandle: (t = e.cover_photo) == null ? void 0 : t.handle,
+            coverPhotoURI: (n = e.cover_photo) == null ? void 0 : n.uri,
+            description: (r = e.description) != null ? r : null,
             iconHandle:
-              (n = (r = e.icon_small) == null ? void 0 : r.handle) != null
-                ? n
-                : null,
-            iconLargeURI:
-              (o = (a = e.icon_large) == null ? void 0 : a.uri) != null
+              (o = (a = e.icon_small) == null ? void 0 : a.handle) != null
                 ? o
                 : null,
-            iconURI:
-              (i = (l = e.icon_small) == null ? void 0 : l.uri) != null
+            iconLargeURI:
+              (i = (l = e.icon_large) == null ? void 0 : l.uri) != null
                 ? i
                 : null,
-            id: p,
+            iconURI:
+              (s = (u = e.icon_small) == null ? void 0 : u.uri) != null
+                ? s
+                : null,
+            id: f,
             isMemberDirectoryEnabled: e.is_member_directory_enabled === !0,
-            memberCount: (s = e.members) == null ? void 0 : s.count,
-            memberTagOptions: (u = e.member_tag_options) != null ? u : [],
+            memberCount: (c = e.members) == null ? void 0 : c.count,
+            memberTagOptions: (d = e.member_tag_options) != null ? d : [],
             memberUpdatedTsUsec:
-              (c = e.org_member_updated_ts_usec) != null ? c : null,
-            name: _,
-            orgUpdatedTsUsec: (d = e.org_updated_ts_usec) != null ? d : null,
-            viewerRole: (m = e.viewer_role) != null ? m : null,
+              (m = e.org_member_updated_ts_usec) != null ? m : null,
+            name: g,
+            orgUpdatedTsUsec: (p = e.org_updated_ts_usec) != null ? p : null,
+            viewerRole: (_ = e.viewer_role) != null ? _ : null,
           };
     }
     function we(e, t) {

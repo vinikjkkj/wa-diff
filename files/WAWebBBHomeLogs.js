@@ -1,6 +1,6 @@
 __d(
   "WAWebBBHomeLogs",
-  ["WAWebBBLoggerTypes"],
+  ["WAWebBBBroadcastCreationLogs", "WAWebBBLoggerTypes"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e, t) {
@@ -298,17 +298,63 @@ __d(
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VIEW,
         entryPoint: n,
-        extraAttributes: { for_you_segment: t },
+        extraAttributes: o(
+          "WAWebBBBroadcastCreationLogs",
+        ).getCreationAttributes(t),
         surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_HOME,
         userActionTarget: "for_you_suggestion",
       });
     }
-    function A(e, t, n, r) {
+    function A(e, t) {
+      e({
+        action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.API,
+        extraAttributes: { for_you_segment: t != null ? t : void 0 },
+        stickyEntryPoint: !1,
+        surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_HOME,
+        userActionTarget: "for_you_cron_executed",
+      });
+    }
+    function F(e, t, n) {
+      e({
+        action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
+        entryPoint: n,
+        extraAttributes: o(
+          "WAWebBBBroadcastCreationLogs",
+        ).getCreationAttributes(t),
+        surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_HOME,
+        userActionTarget: "reuse_broadcast_button",
+      });
+    }
+    function O(e, t, n) {
+      e({
+        action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
+        entryPoint: n,
+        extraAttributes: o(
+          "WAWebBBBroadcastCreationLogs",
+        ).getCreationAttributes(t),
+        surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_HOME,
+        userActionTarget: "audience_send_broadcast_button",
+      });
+    }
+    function B(e, t, n) {
+      e({
+        action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
+        entryPoint: n,
+        extraAttributes: o(
+          "WAWebBBBroadcastCreationLogs",
+        ).getCreationAttributes(t),
+        surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_HOME,
+        userActionTarget: "for_you_dismiss",
+      });
+    }
+    function W(e, t, n, r) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: n,
         entryPointDetails: r,
-        extraAttributes: { for_you_segment: t },
+        extraAttributes: o(
+          "WAWebBBBroadcastCreationLogs",
+        ).getCreationAttributes(t),
         stickyEntryPoint: !1,
         surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_HOME,
         userActionTarget: "for_you_customize",
@@ -343,7 +389,11 @@ __d(
       (l.suggestedAudienceCardClicked = N),
       (l.suggestedAudienceCardError = M),
       (l.forYouSuggestionViewed = w),
-      (l.forYouCustomizeClicked = A));
+      (l.forYouCronExecuted = A),
+      (l.reuseBroadcastClicked = F),
+      (l.audienceSendBroadcastClicked = O),
+      (l.forYouSuggestionDismissed = B),
+      (l.forYouCustomizeClicked = W));
   },
   98,
 );

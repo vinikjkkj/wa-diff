@@ -27,6 +27,7 @@ __d(
     "WAWebSignalCommonErrors",
     "WAWebSignalE2eFailureReason",
     "WAWebWamEnumE2eFailureReason",
+    "WAWebWamEnumMessageDropReasonType",
     "cr:4122",
     "gkx",
     "justknobx",
@@ -61,6 +62,7 @@ __d(
         "OrphanBotMsg",
         "BotMsgMissingSecret",
         "BotMsgDecryptFailure",
+        "ReportingTokenDrop",
         "Unknown",
       ]),
       R = new Set([S.SignalRetryable]);
@@ -78,24 +80,27 @@ __d(
             ? S.SignalDuplicateMessage
             : e instanceof o("WAWebHandleMsgError").DeviceSentMessageError
               ? S.DeviceSentMessage
-              : e instanceof o("WAWebHandleMsgError").MessageValidationError ||
-                  (e instanceof
-                    o("WAProtoEntryLimitError").ProtobufEntryLimitError &&
-                    r("justknobx")._("7544"))
-                ? S.InvalidProtobuf
-                : e instanceof o("WAWebHandleMsgCommon").HsmMismatchError
-                  ? S.HsmMismatch
-                  : e instanceof
-                      o("WAWebEphemeralDecodeBroadcastSetting")
-                        .BroadcastEphSettingsError
-                    ? S.BroadcastEphSettings
-                    : e instanceof r("WAWebOrphanBotMsgError")
-                      ? S.OrphanBotMsg
-                      : e instanceof r("WAWebBotMsgSecretError")
-                        ? S.BotMsgMissingSecret
-                        : e instanceof r("WAWebBotMsgDecryptError")
-                          ? S.BotMsgDecryptFailure
-                          : S.Unknown;
+              : e instanceof o("WAWebHandleMsgError").ReportingTokenDropError
+                ? S.ReportingTokenDrop
+                : e instanceof
+                      o("WAWebHandleMsgError").MessageValidationError ||
+                    (e instanceof
+                      o("WAProtoEntryLimitError").ProtobufEntryLimitError &&
+                      r("justknobx")._("7544"))
+                  ? S.InvalidProtobuf
+                  : e instanceof o("WAWebHandleMsgCommon").HsmMismatchError
+                    ? S.HsmMismatch
+                    : e instanceof
+                        o("WAWebEphemeralDecodeBroadcastSetting")
+                          .BroadcastEphSettingsError
+                      ? S.BroadcastEphSettings
+                      : e instanceof r("WAWebOrphanBotMsgError")
+                        ? S.OrphanBotMsg
+                        : e instanceof r("WAWebBotMsgSecretError")
+                          ? S.BotMsgMissingSecret
+                          : e instanceof r("WAWebBotMsgDecryptError")
+                            ? S.BotMsgDecryptFailure
+                            : S.Unknown;
     }
     function k(e) {
       return e instanceof o("WAWebHandleMsgError").MessageValidationError
@@ -128,7 +133,7 @@ __d(
           (r.e2eType === o("WAWebBackendJobs.flow").CiphertextType.Skmsg
             ? (n.skMsgFailedEnc = { enc: r, error: a, errorType: t })
             : (n.pkOrMsgFailedEnc = { enc: r, error: a, errorType: t }),
-            M(e, { enc: r, error: a, errorType: t }),
+            w(e, { enc: r, error: a, errorType: t }),
             o("WAWebGroupSenderKeyMissingCounter").countIfGroupSenderKeyMissing(
               e.msgInfo,
               r.e2eType,
@@ -185,7 +190,7 @@ __d(
           hasInactiveMsg: l,
           isOrphanAddon: s,
         };
-      (N(u, i), O(u, i, c));
+      (M(u, i), O(u, i, c));
       var p = d.enc,
         _ = d.error,
         f = d.errorType,
@@ -292,38 +297,62 @@ __d(
                         ? {
                             result: o("WAWebHandleMsgTypes").E2EProcessResult
                               .PARSE_ERROR,
-                            nackReason: $(),
+                            nackReason: P(),
                           }
                         : f === S.BotMsgDecryptFailure
                           ? {
                               result: o("WAWebHandleMsgTypes").E2EProcessResult
                                 .PARSE_ERROR,
-                              nackReason: P(u),
+                              nackReason: N(u),
                             }
-                          : f === S.Unknown
-                            ? {
-                                result: o("WAWebHandleMsgTypes")
-                                  .E2EProcessResult.PARSE_ERROR,
-                              }
-                            : (function () {
-                                throw Error(
-                                  "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                                    f,
-                                );
-                              })()
+                          : f === S.ReportingTokenDrop
+                            ? $(_)
+                            : f === S.Unknown
+                              ? {
+                                  result: o("WAWebHandleMsgTypes")
+                                    .E2EProcessResult.PARSE_ERROR,
+                                }
+                              : (function () {
+                                  throw Error(
+                                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                                      f,
+                                  );
+                                })()
       );
     }
-    function $() {
+    function $(e) {
+      return e instanceof o("WAWebHandleMsgError").ReportingTokenDropError
+        ? {
+            result: o("WAWebHandleMsgTypes").E2EProcessResult.PARSE_ERROR,
+            nackReason:
+              e.kind === o("WAWebHandleMsgError").ReportingTokenDropKind.Invalid
+                ? o("WAWebCreateNackFromStanza").NackReason
+                    .InvalidReportingToken
+                : e.kind ===
+                    o("WAWebHandleMsgError").ReportingTokenDropKind.Missing
+                  ? o("WAWebCreateNackFromStanza").NackReason
+                      .MissingReportingToken
+                  : (function () {
+                      throw Error(
+                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                          e.kind,
+                      );
+                    })(),
+            e2eFailureReason: e.e2eFailureReason,
+          }
+        : { result: o("WAWebHandleMsgTypes").E2EProcessResult.PARSE_ERROR };
+    }
+    function P() {
       return r("justknobx")._("1714")
         ? o("WAWebCreateNackFromStanza").NackReason.MissingMessageSecret
         : void 0;
     }
-    function P(e) {
+    function N(e) {
       return o("WAWebGroupAgentReceipts").isGroupAgentMsmsgDecryptNackEnabled(e)
         ? o("WAWebCreateNackFromStanza").NackReason.MissingMessageSecret
         : void 0;
     }
-    function N(e, t) {
+    function M(e, t) {
       var n = t.pkOrMsgFailedEnc,
         r = t.skMsgFailedEnc,
         a = e.msgBotInfo,
@@ -369,6 +398,29 @@ __d(
             });
             break;
           }
+          case S.ReportingTokenDrop: {
+            c instanceof o("WAWebHandleMsgError").ReportingTokenDropError &&
+              o(
+                "WAWebPostIncomingMessageDropMetric",
+              ).postIncomingMessageDropFromDecryptedMessageInfo(
+                { msgInfo: i, msgMeta: l, msgBotInfo: a, enc: u, error: c },
+                c.kind ===
+                  o("WAWebHandleMsgError").ReportingTokenDropKind.Invalid
+                  ? o("WAWebWamEnumMessageDropReasonType")
+                      .MESSAGE_DROP_REASON_TYPE.INVALID_REPORTING_TOKEN
+                  : c.kind ===
+                      o("WAWebHandleMsgError").ReportingTokenDropKind.Missing
+                    ? o("WAWebWamEnumMessageDropReasonType")
+                        .MESSAGE_DROP_REASON_TYPE.MISSING_REPORTING_TOKEN
+                    : (function () {
+                        throw Error(
+                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                            c.kind,
+                        );
+                      })(),
+              );
+            break;
+          }
           case S.BotMsgMissingSecret:
           case S.BotMsgDecryptFailure: {
             o(
@@ -393,14 +445,14 @@ __d(
         }
       }
     }
-    function M(e, t) {
+    function w(e, t) {
       var n,
         a = e.msgInfo,
         i = t.enc,
         l = t.error,
         C = t.errorType;
       switch (
-        (w(e, t),
+        (A(e, t),
         o("WALogger")
           .WARN(
             s ||
@@ -418,6 +470,7 @@ __d(
         C)
       ) {
         case S.SignalDuplicateMessage:
+        case S.ReportingTokenDrop:
           break;
         case S.SignalRetryable:
         case S.UnknownDevice: {
@@ -593,8 +646,8 @@ __d(
         }
       }
     }
-    function w(e, t) {
-      if (!F(t.error)) {
+    function A(e, t) {
+      if (t.errorType !== S.OrphanBotMsg) {
         var n = e.msgBotInfo,
           r = e.msgInfo,
           a = e.msgMeta;
@@ -604,15 +657,15 @@ __d(
           msgMeta: a,
           msgInfo: r,
           msgBotInfo: n,
-          e2eFailureReason: A(t),
+          e2eFailureReason: F(t),
         });
       }
     }
-    function A(e) {
+    function F(e) {
       var t,
         n = e.error,
         r = e.errorType;
-      return r === S.BotMsgMissingSecret || r === S.OrphanBotMsg
+      return r === S.BotMsgMissingSecret
         ? o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
             .MISSING_MESSAGE_SECRET
         : r === S.BotMsgDecryptFailure
@@ -625,11 +678,6 @@ __d(
             : (t = k(n)) == null
               ? void 0
               : t.e2eFailureReason;
-    }
-    function F(e) {
-      return (
-        e instanceof r("WAWebOrphanBotMsgError") && e.reason === "no-target-row"
-      );
     }
     function O(e, t, n) {
       var a = t.pkOrMsgFailedEnc,
@@ -656,6 +704,7 @@ __d(
             case S.BroadcastEphSettings:
             case S.UnknownDevice:
             case S.OrphanBotMsg:
+            case S.ReportingTokenDrop:
               break;
             case S.DeviceSentMessage:
             case S.InvalidProtobuf: {
@@ -665,7 +714,7 @@ __d(
             case S.BotMsgMissingSecret: {
               var c;
               u =
-                (c = $()) != null
+                (c = P()) != null
                   ? c
                   : o("WAWebCreateNackFromStanza").NackReason.ParsingError;
               break;
@@ -673,7 +722,7 @@ __d(
             case S.BotMsgDecryptFailure: {
               var d;
               u =
-                (d = P(e)) != null
+                (d = N(e)) != null
                   ? d
                   : o("WAWebCreateNackFromStanza").NackReason.ParsingError;
               break;

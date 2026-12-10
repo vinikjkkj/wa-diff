@@ -16,14 +16,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s = [
-        "business",
-        "datasets",
-        "audiences",
-        "catalogs",
-        "forms",
-        "campaigns",
-      ],
+      s = ["business", "datasets", "audiences", "catalogs", "forms"],
       u = ["business", "datasets", "audiences", "catalogs_and_forms"];
     function c(e) {
       return e === "business"
@@ -34,14 +27,12 @@ __d(
             ? "audiences"
             : e === "catalogs" || e === "forms"
               ? "catalogs_and_forms"
-              : e === "campaigns"
-                ? null
-                : (function () {
-                    throw Error(
-                      "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                        e,
-                    );
-                  })();
+              : (function () {
+                  throw Error(
+                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                      e,
+                  );
+                })();
     }
     var d = 10,
       m = 6e3,
@@ -100,7 +91,7 @@ __d(
           label: e.MAIBA_CONTEXT_ASSET_TYPE_LABELS.CAMPAIGN,
           icon: o("meta-brand-folder-outline-16")
             .metaBrandFolderCampaignTableOutline16,
-          tab: "campaigns",
+          tab: null,
         },
         FACEBOOK_PAGE: {
           label: e.MAIBA_CONTEXT_ASSET_TYPE_LABELS.FACEBOOK_PAGE,
@@ -199,7 +190,7 @@ __d(
           "lead gen",
           "leadgen",
         ],
-        CAMPAIGN: ["campaign", "campaigns"],
+        CAMPAIGN: [],
         FACEBOOK_PAGE: [
           "page",
           "pages",
@@ -248,27 +239,56 @@ __d(
           "link",
           "web",
         ],
-      };
-    function k(e) {
+      },
+      k = 4;
+    function I(e) {
+      var t = e.ownerBusinessName;
+      return t == null || t === ""
+        ? null
+        : e.type === "DATASET" ||
+            e.type === "FACEBOOK_PAGE" ||
+            e.type === "INSTAGRAM_ACCOUNT" ||
+            e.type === "CATALOG"
+          ? t
+          : null;
+    }
+    function T(e) {
       var t = e.detail,
-        n = S[e.type].label();
-      return t == null
-        ? n
+        n = S[e.type].label(),
+        r = I(e);
+      return r != null
+        ? e.type === "DATASET"
+          ? o(
+              "AdsQuickCreateMAIBAContextChipsStrings",
+            ).getContextAssetDatasetSecondaryLine(e.id.slice(-k), r)
+          : o(
+              "AdsQuickCreateMAIBAContextChipsStrings",
+            ).getContextAssetSecondaryLine(String(n), r)
+        : t == null || e.type === "INSTAGRAM_ACCOUNT"
+          ? n
+          : o(
+              "AdsQuickCreateMAIBAContextChipsStrings",
+            ).getContextAssetSecondaryLine(String(n), t);
+    }
+    function D(e) {
+      return e.type !== "DATASET" || I(e) == null
+        ? null
         : o(
             "AdsQuickCreateMAIBAContextChipsStrings",
-          ).getContextAssetSecondaryLine(String(n), t);
+          ).getContextAssetDatasetIdTooltip(e.id);
     }
-    function I(e) {
+    function x(e) {
       var t = S[e.type].label();
       return o(
         "AdsQuickCreateMAIBAContextChipsStrings",
       ).getContextAssetAccessibleName(String(t), e.name);
     }
-    function T(e) {
-      var t = S;
-      return Object.hasOwn(t, e) ? c(t[e].tab) : null;
+    function $(e) {
+      var t = S,
+        n = Object.hasOwn(t, e) ? t[e].tab : null;
+      return n == null ? null : c(n);
     }
-    function D(e) {
+    function P(e) {
       var t = S;
       return Object.hasOwn(t, e) ? t[e].icon : null;
     }
@@ -289,10 +309,11 @@ __d(
       (l.MAIBA_CONTEXT_ASSET_TYPE_META = S),
       (l.MAIBA_CONTEXT_CHIP_SENDABLE = L),
       (l.MAIBA_CONTEXT_TYPE_SYNONYMS = E),
-      (l.getMAIBAContextAssetSecondaryLine = k),
-      (l.getMAIBAContextAssetAccessibleName = I),
-      (l.getMAIBAContextPickerTabForAssetType = T),
-      (l.getMAIBAContextAssetTypeIcon = D));
+      (l.getMAIBAContextAssetSecondaryLine = T),
+      (l.getMAIBAContextAssetRowTooltip = D),
+      (l.getMAIBAContextAssetAccessibleName = x),
+      (l.getMAIBAContextPickerTabForAssetType = $),
+      (l.getMAIBAContextAssetTypeIcon = P));
   },
   98,
 );

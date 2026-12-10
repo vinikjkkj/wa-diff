@@ -38,7 +38,7 @@ __d(
     async function v(t, n, a) {
       var i;
       if (!r("WAWebHatchApprovalManager").hasCheckoutPaymentOption(t, n))
-        return (k(t, n), p("failed"), "unavailable");
+        return (k(t), p("failed"), "unavailable");
       var l = o("WAWebHatchCheckoutWalletGroups").fundingOptionId(
         r("WAWebHatchApprovalManager").getFundedCheckout(t),
       );
@@ -47,11 +47,9 @@ __d(
         e ||
           (e = babelHelpers.taggedTemplateLiteralLoose([
             "hatch-approval: selecting payment approvalId=",
-            " paymentId=",
             "",
           ])),
         t,
-        n,
       ),
         (g += 1));
       var d = g;
@@ -250,7 +248,7 @@ __d(
       var n = o("WAWebHatchJsonReaders").readString(e, t);
       return n == null || o("WAWebHatchJsonReaders").isBlankText(n) ? null : n;
     }
-    function k(e, t) {
+    function k(e) {
       if (r("WAWebHatchApprovalManager").getApproval(e) == null) {
         o("WALogger").LOG(
           p ||
@@ -267,11 +265,9 @@ __d(
           _ ||
             (_ = babelHelpers.taggedTemplateLiteralLoose([
               "hatch-approval: cannot fund approvalId=",
-              " with paymentId=",
-              "",
+              " with an option the checkout does not offer",
             ])),
           e,
-          t,
         )
         .sendLogs("hatch-payment-select-unknown-option");
     }

@@ -15,6 +15,7 @@ __d(
       "Labels",
       "TeamLink",
       "Appointments",
+      "CallSummaries",
     ]);
     i.BizToolsSteps = e;
   },

@@ -5,6 +5,7 @@ __d(
     "WAWebHatchJsonReaders",
     "WAWebHatchShoppingMoney",
     "WAWebHatchShoppingProductMetadata",
+    "WAWebHatchShoppingShippingData",
     "WAWebHatchShoppingVariants",
     "WAWebHatchShoppingVmCdnImage",
     "WAWebHatchUrl",
@@ -127,6 +128,9 @@ __d(
           productUrl: t.product.productUrl,
         }),
         description: f(r, "description"),
+        shippingReturns: o(
+          "WAWebHatchShoppingShippingData",
+        ).decodeShoppingShippingReturns(e),
         images: a,
         unavailable:
           o("WAWebHatchJsonReaders").readBool(r, "available") === !1 ||
@@ -186,6 +190,9 @@ __d(
         metadata: o(
           "WAWebHatchShoppingProductMetadata",
         ).decodeShoppingProductMetadata(e),
+        shippingReturns: o(
+          "WAWebHatchShoppingShippingData",
+        ).decodeShoppingShippingReturns(e),
         assurances: o("WAWebHatchJsonReaders")
           .readObjects(i, "arts")
           .map(function (e) {

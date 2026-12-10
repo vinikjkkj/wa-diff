@@ -139,12 +139,13 @@ __d(
       var t = await Promise.all([
           o(
             "WAWebApiVerifiedBusinessName",
-          ).getVerifiedBusinessNameRecordLidAware(e),
+          ).bulkGetVerifiedBusinessNameRecordsLidAware([e]),
           o("WAWebAeaAdvState").readAeaAdvState(e),
         ]),
         n = t[0],
-        r = t[1];
-      return { business: n, advState: r };
+        r = n[0],
+        a = t[1];
+      return { business: r, advState: a };
     }
     function C(e) {
       var t = e.advState,

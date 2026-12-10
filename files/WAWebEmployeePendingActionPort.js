@@ -7,7 +7,7 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e = "wa_employee_pending_actions",
-      s = [1e3, 2e3, 5e3, 1e4, 3e4],
+      s = [1e3, 2e3, 5e3],
       u = 1e4;
     function c(t) {
       var n = !1,

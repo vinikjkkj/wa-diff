@@ -3,9 +3,9 @@ __d(
   ["WorkerBundleResource", "WorkerClient", "WorkerMessagePort", "bx"],
   function (t, n, r, o, a, i, l) {
     var e = ["type", "__name"],
-      s = "75ca891264733819b754f44720709a3dd960ca97f7915da66d4871b37bea4fcc",
+      s = "2ae7e1b5b96bb735f91fc72f632df267c74361a1662f5b3b1a777015ecf5326c",
       u = null,
-      c = r("bx").getURL(r("bx")("32180"), { cacheBreaker: "1796799976982" }),
+      c = r("bx").getURL(r("bx")("32180"), { cacheBreaker: "1796873058905" }),
       d = (function (t) {
         var n =
           (t = globalThis.document) == null || (t = t.currentScript) == null
@@ -60,10 +60,10 @@ __d(
               navigator.userAgent.match(/Version\/(\d+\.?\d*\.?\d*)/)
                 ? o(navigator.userAgent.match(/Version\/(\d+\.?\d*\.?\d*)/)[1])
                 : i;
-            if (s < 150200)
+            if (s < 15e4)
               throw new Error(
                 "This emscripten-generated code requires Safari v" +
-                  a(150200) +
+                  a(15e4) +
                   " (detected v" +
                   s +
                   ")",
@@ -6699,7 +6699,7 @@ Originally allocated`,
             O("fetchSettings");
           }
           var La = {
-            1485122: function (t, n) {
+            1486466: function (t, n) {
               var e =
                 "voip: [WasmTimestampCalibration] backgrounding detected: skew_old=" +
                 t.toFixed(1) +
@@ -6713,10 +6713,10 @@ Originally allocated`,
                 message: e,
               });
             },
-            1485409: function () {
+            1486753: function () {
               return Date.now();
             },
-            1485432: function () {
+            1486776: function () {
               return typeof performance != "undefined" &&
                 performance.timeOrigin > 0
                 ? performance.timeOrigin + performance.now()

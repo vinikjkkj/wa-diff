@@ -12,125 +12,127 @@ __d(
       p = {},
       _ = new Map(),
       f = new Map(),
-      g = new Set(),
-      h = new Set(),
-      y = new Map(),
-      C = 0;
-    function b() {
-      return ((C += 1), C);
-    }
-    function v(e) {
-      return e == null || typeof e != "object" || Array.isArray(e) ? null : e;
-    }
-    function S(e) {
-      return Array.isArray(e) ? e : [];
+      g = new Map(),
+      h = null,
+      y = new Set(),
+      C = new Set(),
+      b = new Map(),
+      v = 0;
+    function S() {
+      return ((v += 1), v);
     }
     function R(e) {
-      return typeof e == "string" && e.trim() !== "" ? e : null;
+      return e == null || typeof e != "object" || Array.isArray(e) ? null : e;
     }
     function L(e) {
-      return typeof e == "number" && Number.isFinite(e) ? e : null;
+      return Array.isArray(e) ? e : [];
     }
     function E(e) {
-      var t = [];
-      for (var n of S(e)) typeof n == "string" && n !== "" && t.push(n);
-      return t;
+      return typeof e == "string" && e.trim() !== "" ? e : null;
     }
     function k(e) {
+      return typeof e == "number" && Number.isFinite(e) ? e : null;
+    }
+    function I(e) {
+      var t = [];
+      for (var n of L(e)) typeof n == "string" && n !== "" && t.push(n);
+      return t;
+    }
+    function T(e) {
       var t = typeof e == "number" ? String(e) : e;
       return typeof t == "string" && /^[1-9][0-9]*$/.test(t) ? t : null;
     }
-    function I(e) {
+    function D(e) {
       if (e == null || e.trim() === "") return null;
       try {
         var t = JSON.parse(e);
-        return v(t);
+        return R(t);
       } catch (e) {
         return null;
       }
     }
-    var T = "RETURN value from executing ";
-    function D(e) {
+    var x = "RETURN value from executing ";
+    function $(e) {
       var t = e.trim();
-      if (!t.startsWith(T)) return t;
+      if (!t.startsWith(x)) return t;
       var n = t.indexOf("\n)\n");
       if (n >= 0) return t.slice(n + 3).trim();
       var r = t.indexOf(")\n");
       return r >= 0 ? t.slice(r + 2).trim() : t;
     }
-    function x(e) {
+    function P(e) {
       var t,
-        n = I(e == null ? null : D(e));
+        n = D(e == null ? null : $(e));
       if (n == null) return null;
       var r = n.result;
-      return typeof r == "string" ? I(r) : (t = v(r)) != null ? t : n;
+      return typeof r == "string" ? D(r) : (t = R(r)) != null ? t : n;
     }
-    function $(e) {
+    function N(e) {
       return (e == null ? void 0 : e.toUpperCase()) === "AUCTION"
         ? "AUCTION"
         : "RESERVED";
     }
-    function P(e, t) {
+    function M(e, t) {
       var n,
         r,
         o,
         a,
-        i = (n = v(e)) != null ? n : p,
-        l = (r = v(t)) != null ? r : p,
+        i = (n = R(e)) != null ? n : p,
+        l = (r = R(t)) != null ? r : p,
         s = function (t) {
           var e;
           return (e = i[t]) != null ? e : l[t];
         };
       return {
-        ageMax: L(s("age_max")),
-        ageMin: L(s("age_min")),
-        budgetDollars: L(s("budget_dollars")),
-        countries: E(s("countries")),
-        endDate: R(s("end_date")),
-        name: R((o = s("ad_set_name")) != null ? o : s("name")),
-        reachGoal: L((a = s("reach")) != null ? a : s("reach_goal")),
-        startDate: R(s("start_date")),
+        ageMax: k(s("age_max")),
+        ageMin: k(s("age_min")),
+        budgetDollars: k(s("budget_dollars")),
+        countries: I(s("countries")),
+        endDate: E(s("end_date")),
+        name: E((o = s("ad_set_name")) != null ? o : s("name")),
+        reachGoal: k((a = s("reach")) != null ? a : s("reach_goal")),
+        startDate: E(s("start_date")),
       };
     }
-    function N(e, t, n) {
+    function w(e, t, n) {
       var r,
         o,
-        a = (r = v(e)) != null ? r : p,
-        i = (o = v(t)) != null ? o : p,
+        a = (r = R(e)) != null ? r : p,
+        i = (o = R(t)) != null ? o : p,
         l = function (t) {
           var e;
           return (e = a[t]) != null ? e : i[t];
         };
       return {
         adSets: n,
-        buyingType: R(l("buying_type")),
-        currency: R(l("currency")),
-        name: R(l("name")),
+        buyingType: E(l("buying_type")),
+        currency: E(l("currency")),
+        name: E(l("name")),
       };
     }
-    function M(e) {
-      return N(
+    function A(e) {
+      return w(
         e.stated,
         e.using_defaults,
-        S(e.ad_sets).map(function (e) {
-          var t = v(e);
-          return P(
+        L(e.ad_sets).map(function (e) {
+          var t = R(e);
+          return M(
             t == null ? void 0 : t.stated,
             t == null ? void 0 : t.using_defaults,
           );
         }),
       );
     }
-    function w(e) {
-      return N(
+    function F(e) {
+      return w(
         e,
         null,
-        S(e.ad_sets).map(function (e) {
-          return P(e, null);
+        L(e.ad_sets).map(function (e) {
+          return M(e, null);
         }),
       );
     }
-    function A(e, t) {
+    function O(e, t) {
       var n, r, o, a, i, l, s;
       return e == null
         ? t
@@ -145,13 +147,13 @@ __d(
             startDate: (s = t.startDate) != null ? s : e.startDate,
           };
     }
-    function F(e, t) {
+    function B(e, t) {
       var n, r, o;
       return {
         adSets:
           t.adSets.length > 0
             ? t.adSets.map(function (t, n) {
-                return A(e.adSets[n], t);
+                return O(e.adSets[n], t);
               })
             : e.adSets,
         buyingType: (n = t.buyingType) != null ? n : e.buyingType,
@@ -159,26 +161,26 @@ __d(
         name: (o = t.name) != null ? o : e.name,
       };
     }
-    function O(e) {
+    function W(e) {
       var t, n, r, o;
       if (e == null) return null;
-      var a = D(e),
-        i = x(a),
+      var a = $(e),
+        i = P(a),
         l =
           (t =
             (n =
-              (r = R(i == null ? void 0 : i.error)) != null
+              (r = E(i == null ? void 0 : i.error)) != null
                 ? r
-                : R(
-                    (o = v(i == null ? void 0 : i.error)) == null
+                : E(
+                    (o = R(i == null ? void 0 : i.error)) == null
                       ? void 0
                       : o.message,
                   )) != null
               ? n
-              : R(i == null ? void 0 : i.message)) != null
+              : E(i == null ? void 0 : i.message)) != null
             ? t
             : i == null
-              ? R(a)
+              ? E(a)
               : null;
       if (l == null) return null;
       var s = l.startsWith("ERROR during executing ") ? l.indexOf("): ") : -1,
@@ -187,59 +189,65 @@ __d(
         ? null
         : u.slice(0, d);
     }
-    function B(e, t) {
+    function q(e, t) {
       var n = e + ":" + t;
-      if (g.has(n)) return !1;
-      if ((g.add(n), g.size > c)) {
-        var r = g.values().next().value;
-        r != null && g.delete(r);
+      if (y.has(n)) return !1;
+      if ((y.add(n), y.size > c)) {
+        var r = y.values().next().value;
+        r != null && y.delete(r);
       }
       return !0;
     }
-    function W() {
-      y.clear();
-      for (var e of h) e();
+    function U() {
+      b.clear();
+      for (var e of C) e();
     }
-    function q(e) {
-      if ((_.delete(e.buildID), _.set(e.buildID, e), _.size > u)) {
-        var t = _.keys().next().value;
-        t != null && _.delete(t);
+    function V(e) {
+      (_.delete(e.buildID), _.set(e.buildID, e));
+      var t = h;
+      if (t != null && (g.delete(e.buildID), g.set(e.buildID, t), g.size > u)) {
+        var n = g.keys().next().value;
+        n != null && g.delete(n);
       }
-      W();
+      if (_.size > u) {
+        var r = _.keys().next().value;
+        r != null && _.delete(r);
+      }
+      U();
     }
-    function U(e, t, n) {
+    function H(e, t, n) {
       var r = n != null ? n : null,
         o = null;
       for (var a of _.values()) {
         var i;
         a.businessID === e &&
           (a.status === "draft" || a.status === "failed") &&
-          $(a.plan.buyingType) === $(t) &&
+          N(a.plan.buyingType) === N(t) &&
           ((i = a.conversationID) != null ? i : null) === r &&
           (o == null || a.sequence > o.sequence) &&
           (o = a);
       }
       return o;
     }
-    function V(e) {
+    function G(e) {
       var t = f.get(e);
       return t != null ? _.get(t) : null;
     }
-    function H(e, t) {
+    function z(e, t) {
       var n;
       if (t != null) {
-        var r = (n = V(e)) != null ? n : _.get(e);
+        var r = (n = G(e)) != null ? n : _.get(e);
         r == null ||
           r.conversationID != null ||
-          q(babelHelpers.extends({}, r, { conversationID: t }));
+          V(babelHelpers.extends({}, r, { conversationID: t }));
       }
     }
-    function G(e, t, n, r) {
+    function j(e, t, n, r) {
       var o, a, i;
-      if (B(e, "preview")) {
-        var l = M(n),
-          s = (o = V(e)) != null ? o : U(t, l.buyingType, r);
-        q({
+      if (q(e, "preview")) {
+        var l = A(n),
+          s = (o = G(e)) != null ? o : H(t, l.buyingType, r);
+        V({
           buildID: (a = s == null ? void 0 : s.buildID) != null ? a : e,
           businessID: t,
           conversationID:
@@ -249,19 +257,19 @@ __d(
           failureMessage: null,
           plan: l,
           planID: null,
-          sequence: b(),
+          sequence: S(),
           status: "draft",
         });
       }
     }
-    function z(e, t, n, r) {
+    function K(e, t, n, r) {
       var o, a;
-      if (B(e, "proposal")) {
-        var i = w(n),
-          l = U(t, i.buyingType, r),
+      if (q(e, "proposal")) {
+        var i = F(n),
+          l = H(t, i.buyingType, r),
           s = (o = l == null ? void 0 : l.buildID) != null ? o : e;
         (f.set(e, s),
-          q({
+          V({
             buildID: s,
             businessID: t,
             conversationID:
@@ -272,31 +280,31 @@ __d(
             failureMessage: null,
             plan: i,
             planID: null,
-            sequence: b(),
+            sequence: S(),
             status: "draft",
           }));
       }
     }
-    function j(e, t) {
-      var n = V(e);
+    function Q(e, t) {
+      var n = G(e);
       n == null ||
         n.status !== "draft" ||
-        !B(e, "finish") ||
-        q(
+        !q(e, "finish") ||
+        V(
           babelHelpers.extends({}, n, {
-            failureMessage: O(t),
+            failureMessage: W(t),
             status: "failed",
           }),
         );
     }
-    function K(e, t, n, r) {
+    function X(e, t, n, r) {
       var o, a;
       if (!f.has(e)) {
-        var i = w(n),
-          l = U(t, i.buyingType, r),
+        var i = F(n),
+          l = H(t, i.buyingType, r),
           s = (o = l == null ? void 0 : l.buildID) != null ? o : e;
         (f.set(e, s),
-          q({
+          V({
             buildID: s,
             businessID: t,
             conversationID:
@@ -305,92 +313,103 @@ __d(
                 ? a
                 : null,
             failureMessage: null,
-            plan: l != null ? F(l.plan, i) : i,
+            plan: l != null ? B(l.plan, i) : i,
             planID: null,
-            sequence: b(),
+            sequence: S(),
             status: "building",
           }));
       }
     }
-    function Q(e, t, n) {
-      var r = V(e);
-      if (!(r == null || !B(e, "finish"))) {
-        var a = t == null ? null : D(t),
+    function Y(e, t, n) {
+      var r = G(e);
+      if (!(r == null || !q(e, "finish"))) {
+        var a = t == null ? null : $(t),
           i =
             n || a == null
               ? null
               : o(
                   "MAIBAReachPlannerPlanCreation",
                 ).parseMAIBAReachPlannerCreatedPlan(a),
-          l = i != null ? x(a) : null;
+          l = i != null ? P(a) : null;
         if (i != null && l != null) {
-          q(
+          V(
             babelHelpers.extends({}, r, {
               businessID: i.businessID,
-              plan: F(r.plan, w(l)),
+              plan: B(r.plan, F(l)),
               planID: i.planID,
               status: "created",
             }),
           );
           return;
         }
-        q(
+        V(
           babelHelpers.extends({}, r, {
-            failureMessage: O(t),
+            failureMessage: W(t),
             status: "failed",
           }),
         );
       }
     }
-    function X(e) {
+    function J(e) {
+      h = e.toolCallID;
+      try {
+        ee(e);
+      } finally {
+        h = null;
+      }
+    }
+    function Z(e) {
+      return g.get(e);
+    }
+    function ee(e) {
       var t = e.args,
         n = e.conversationID,
         r = e.isCompleted,
         o = e.isFailed,
         a = e.result,
         i = e.toolCallID,
-        l = I(t),
-        s = k(l == null ? void 0 : l.business_id);
+        l = D(t),
+        s = T(l == null ? void 0 : l.business_id);
       if (!(i === "" || l == null || s == null)) {
-        H(i, n);
-        var u = R(l.confirmation_token) != null;
+        z(i, n);
+        var u = E(l.confirmation_token) != null;
         if (!r && !o) {
-          u ? K(i, s, l, n) : z(i, s, l, n);
+          u ? X(i, s, l, n) : K(i, s, l, n);
           return;
         }
         if (o && !u) {
-          j(i, a);
+          Q(i, a);
           return;
         }
         if (!(!o && a == null)) {
-          var c = o ? null : x(a),
+          var c = o ? null : P(a),
             d =
               (c == null ? void 0 : c.confirmation_required) === !0 ||
               (c == null ? void 0 : c.requires_confirmation) === !0
-                ? v(c == null ? void 0 : c.preview)
+                ? R(c == null ? void 0 : c.preview)
                 : null;
           if (d != null) {
-            G(i, s, d, n);
+            j(i, s, d, n);
             return;
           }
-          u && (K(i, s, l, n), Q(i, a, o));
+          u && (X(i, s, l, n), Y(i, a, o));
         }
       }
     }
-    function Y(e) {
-      _.delete(e) && W();
+    function te(e) {
+      _.delete(e) && U();
     }
-    function J(e) {
+    function ne(e) {
       return (
-        h.add(e),
+        C.add(e),
         function () {
-          h.delete(e);
+          C.delete(e);
         }
       );
     }
-    function Z(e) {
+    function re(e) {
       if (e == null) return m;
-      var t = y.get(e);
+      var t = b.get(e);
       if (t != null) return t;
       var n = Array.from(_.values())
           .filter(function (t) {
@@ -400,22 +419,23 @@ __d(
             return t.sequence - e.sequence;
           }),
         r = n.length > 0 ? n : m;
-      return (y.set(e, r), r);
+      return (b.set(e, r), r);
     }
-    function ee(e) {
+    function oe(e) {
       var t = e != null ? String(e) : null,
         n = function () {
-          return Z(t);
+          return re(t);
         };
-      return s(J, n, n);
+      return s(ne, n, n);
     }
-    function te() {
-      (_.clear(), f.clear(), g.clear(), (C = 0), W());
+    function ae() {
+      (_.clear(), f.clear(), g.clear(), y.clear(), (v = 0), U());
     }
-    ((l.announceMAIBAReachPlannerPlanBuildToolCall = X),
-      (l.dismissMAIBAReachPlannerPlanBuild = Y),
-      (l.useMAIBAReachPlannerPlanBuilds = ee),
-      (l.resetMAIBAReachPlannerPlanBuildsForTesting = te));
+    ((l.announceMAIBAReachPlannerPlanBuildToolCall = J),
+      (l.getMAIBAReachPlannerPlanBuildLastToolCallID = Z),
+      (l.dismissMAIBAReachPlannerPlanBuild = te),
+      (l.useMAIBAReachPlannerPlanBuilds = oe),
+      (l.resetMAIBAReachPlannerPlanBuildsForTesting = ae));
   },
   98,
 );

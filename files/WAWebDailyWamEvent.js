@@ -10,6 +10,7 @@ __d(
     "WAWebWamEnumContactsPermissionAuthorizationStatusType",
     "WAWebWamEnumEmailState",
     "WAWebWamEnumGalleryPermissionState",
+    "WAWebWamEnumGroupProximityScoreBackfillStateType",
     "WAWebWamEnumMediaAutoDownloadQuality",
     "WAWebWamEnumMediaQuality",
     "WAWebWamEnumMediaSizeSourceType",
@@ -121,6 +122,11 @@ __d(
                 164,
                 o("WAWebWamEnumGalleryPermissionState")
                   .GALLERY_PERMISSION_STATE,
+              ],
+              groupProximityScoreBackfillState: [
+                380,
+                o("WAWebWamEnumGroupProximityScoreBackfillStateType")
+                  .GROUP_PROXIMITY_SCORE_BACKFILL_STATE_TYPE,
               ],
               hasTextstatusEmojiModified24h: [175, e.TYPES.BOOLEAN],
               hasTextstatusModified24h: [176, e.TYPES.BOOLEAN],

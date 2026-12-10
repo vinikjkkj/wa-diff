@@ -100,10 +100,9 @@ __d(
         "items.variant_options",
       ]),
       d = ["checkout_provider"],
-      m = P([].concat(u, d)),
-      p = P([].concat(c, d)),
-      _ = 32,
-      f = new Set([
+      m = 32,
+      p = 32,
+      _ = new Set([
         "items",
         "totals",
         "legal_links",
@@ -114,18 +113,18 @@ __d(
         "lodging.price.fees",
         "lodging.payment.installments",
       ]),
-      g = new Set([
+      f = new Set([
         "items.variant_options",
         "lodging.trip.rooms.child_ages",
         "lodging.room.bed_options",
       ]),
-      h = new Set(["items.quantity"]),
-      y = new Set(["card_expires_in_ms"]),
-      C = new Set([
+      g = new Set(["items.quantity"]),
+      h = new Set(["card_expires_in_ms"]),
+      y = new Set([
         "lodging.cancellation.refundable",
         "lodging.cancellation.free_cancellation",
       ]),
-      b = new Set([
+      C = new Set([
         "version",
         "flow_id",
         "checkout_id",
@@ -134,7 +133,6 @@ __d(
         "items.total_amount",
         "items.currency",
         "items.product_url",
-        "items.variant_options",
         "payment_selection.payment_method",
         "payment_selection.payment_type",
         "payment_options.payment_type",
@@ -147,132 +145,144 @@ __d(
         "lodging.cancellation.penalties.nights",
         "lodging.cancellation.penalties.amount.amount",
         "lodging.cancellation.penalties.amount.currency",
-      ]);
-    function v(e, t) {
+      ]),
+      b = N(
+        [].concat(u, d),
+        C,
+        new Map(
+          [].concat(
+            Array.from(
+              o("WAWebHatchCheckoutLodgingDecoder").HATCH_LODGING_LIST_LIMITS,
+            ),
+            [["items.variant_options", m]],
+          ),
+        ),
+      ),
+      v = N(
+        [].concat(c, d),
+        new Set([].concat(Array.from(C), ["items.variant_options"])),
+        o("WAWebHatchCheckoutLodgingDecoder").HATCH_LODGING_LIST_LIMITS,
+      );
+    function S(e, t) {
       var n, r;
       return ((n = e.booking) == null ? void 0 : n.kind) === "opentable"
-        ? S(t, "", p)
+        ? R(t, "", v)
         : ((r = e.booking) == null ? void 0 : r.kind) === "hotel" ||
             o("WAWebHatchJsonReaders").readField(t, "lodging") != null
-          ? S(t, "", m)
+          ? R(t, "", b)
           : !1;
     }
-    function S(e, t, n) {
+    function R(e, t, n) {
       for (var r = [[e, t, 0]], o = r.pop(); o != null; o = r.pop()) {
-        var a = R(o, n);
+        var a = L(o, n);
         if (a == null) return !0;
         for (var i of a) r.push(i);
       }
       return !1;
     }
-    function R(e, t) {
+    function L(e, t) {
       var n = e[0],
         r = e[1],
         a = e[2],
-        i = a > _ ? null : L(n, r, t);
+        i = a > p ? null : E(n, r, t);
       if (i == null) return null;
       var l = [];
       for (var s of i)
-        for (var u of T(s)) {
+        for (var u of D(s)) {
           var c = r === "" ? u : r + "." + u;
           if (u.includes(".") || !t.all.has(c)) return null;
           l.push([o("WAWebHatchJsonReaders").readField(s, u), c, a + 1]);
         }
       return l;
     }
-    function L(e, t, n) {
-      return (function (n) {
+    function E(e, t, n) {
+      return (function (r) {
         return e == null
           ? []
-          : n === "objects" &&
+          : r === "objects" &&
               Array.isArray(e) &&
-              k(t, e, function (e) {
-                return D(t, e);
+              I(t, e, n, function (e) {
+                return x(t, e);
               })
             ? e.filter(Boolean)
-            : n === "scalars" &&
+            : r === "scalars" &&
                 Array.isArray(e) &&
-                k(t, e, function (e) {
-                  return $(t, e);
+                I(t, e, n, function (e) {
+                  return P(t, e, n);
                 })
               ? []
-              : n === "object" && o("WAWebHatchJsonReaders").isObject(e)
+              : r === "object" && o("WAWebHatchJsonReaders").isObject(e)
                 ? [e]
-                : n === "scalar" && $(t, e)
+                : r === "scalar" && P(t, e, n)
                   ? []
                   : null;
-      })(E(t, n));
+      })(k(t, n));
     }
-    function E(e, t) {
-      return f.has(e)
+    function k(e, t) {
+      return _.has(e)
         ? "objects"
-        : g.has(e)
+        : f.has(e)
           ? "scalars"
           : e === "" || t.containers.has(e)
             ? "object"
             : "scalar";
     }
-    function k(e, t, n) {
-      var r;
+    function I(e, t, n, r) {
+      var o;
       return (
-        t.length <=
-          ((r = o(
-            "WAWebHatchCheckoutLodgingDecoder",
-          ).HATCH_LODGING_LIST_LIMITS.get(e)) != null
-            ? r
-            : 1 / 0) &&
-        t.every(function (t, r) {
-          return t == null ? !I(e, r) : n(t);
+        t.length <= ((o = n.listLimits.get(e)) != null ? o : 1 / 0) &&
+        t.every(function (t, n) {
+          return t == null ? !T(e, n) : r(t);
         })
       );
     }
-    function I(e, t) {
+    function T(e, t) {
       return (
         e.startsWith("lodging.") &&
         (e !== "lodging.cancellation.penalties" || t === 0)
       );
     }
-    function T(e) {
+    function D(e) {
       return e != null && typeof e == "object" ? Object.keys(e) : [];
     }
-    function D(e, t) {
+    function x(e, t) {
       return t == null
         ? !0
         : o("WAWebHatchJsonReaders").isObject(t)
           ? e === "items"
-            ? x(t, "name")
+            ? $(t, "name")
             : e === "totals"
-              ? x(t, "display_text") && x(t, "amount")
+              ? $(t, "display_text") && $(t, "amount")
               : e === "legal_links"
-                ? x(t, "label") &&
+                ? $(t, "label") &&
                   r("WAWebURLUtils").isHttps(
                     o("WAWebHatchJsonReaders").readStringOrEmpty(t, "url"),
                   ) === !0
                 : e === "payment_options"
-                  ? x(t, "payment_method") && x(t, "payment_id")
+                  ? $(t, "payment_method") && $(t, "payment_id")
                   : !0
           : !1;
     }
-    function x(e, t) {
+    function $(e, t) {
       return !o("WAWebHatchJsonReaders").isBlankText(
         o("WAWebHatchJsonReaders").readStringOrEmpty(e, t),
       );
     }
-    function $(e, t) {
+    function P(e, t, n) {
       if (t == null) return !0;
-      if (h.has(e)) return typeof t == "string" || typeof t == "number";
-      if (y.has(e)) return typeof t == "number";
-      var n = o(
+      if (g.has(e)) return typeof t == "string" || typeof t == "number";
+      if (h.has(e)) return typeof t == "number";
+      var r = o(
         "WAWebHatchCheckoutLodgingDecoder",
       ).HATCH_LODGING_INTEGER_RANGES.get(e);
-      return n != null
+      return r != null
         ? typeof t == "number" &&
             Number.isInteger(t) &&
-            t >= n.min &&
-            t <= n.max
-        : C.has(e)
+            t >= r.min &&
+            t <= r.max
+        : y.has(e)
           ? typeof t == "boolean"
-          : b.has(e)
+          : n.unread.has(e)
             ? typeof t != "object"
             : e === "lodging.policies.taxes_and_fees_terms_url"
               ? typeof t == "string" &&
@@ -280,16 +290,22 @@ __d(
                   o("WAWebHatchUrl").toHttpsUrl(t) != null)
               : typeof t == "string";
     }
-    function P(e) {
-      var t = new Set();
-      for (var n of e)
-        for (var r = n.split("."), o = 1; o < r.length; o++)
-          t.add(r.slice(0, o).join("."));
-      return { all: new Set([].concat(Array.from(t), e)), containers: t };
+    function N(e, t, n) {
+      var r = new Set();
+      for (var o of e)
+        for (var a = o.split("."), i = 1; i < a.length; i++)
+          r.add(a.slice(0, i).join("."));
+      return {
+        all: new Set([].concat(Array.from(r), e)),
+        containers: r,
+        unread: t,
+        listLimits: n,
+      };
     }
     ((l.HATCH_HOTEL_CARD_KEY_PATHS = u),
       (l.HATCH_RESTAURANT_CARD_KEY_PATHS = c),
-      (l.hasUnknownBookingCardKeys = v));
+      (l.HATCH_BOOKING_TERMS_LIMIT = m),
+      (l.hasUnknownBookingCardKeys = S));
   },
   98,
 );

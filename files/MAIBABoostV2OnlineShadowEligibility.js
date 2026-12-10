@@ -33,16 +33,17 @@ __d(
         r("qex")._("792") === !0 &&
         r("qex")._("4075") === !0 &&
         r("qex")._("18") === !0;
-      if (e) return !0;
+      if (e) return "phase1";
       var t =
         r("qex")._("4899") === !0 &&
         r("qex")._("4961") === !0 &&
         r("qex")._("5051") === !0;
-      return t
-        ? !0
-        : r("qex")._("6224") === !0 &&
-            r("qex")._("6225") === !0 &&
-            r("qex")._("6226") === !0;
+      if (t) return "phase2";
+      var n =
+        r("qex")._("6224") === !0 &&
+        r("qex")._("6225") === !0 &&
+        r("qex")._("6226") === !0;
+      return n ? "phase2-hbt" : null;
     }
     function d(t, n) {
       if (n !== "MBS" || t == null || !e.has(t)) return !1;
@@ -52,10 +53,11 @@ __d(
       } catch (e) {
         o = !1;
       }
-      return o ? !1 : c();
+      return o ? !1 : c() != null;
     }
     ((l.isMBSBoostOnlineShadowEligible = s),
       (l.isMBSR23BoostConversation = u),
+      (l.getMBSBoostAxonTreatmentPhase = c),
       (l.isMBSBoostAxonOptimisticPreambleEnabled = d));
   },
   98,

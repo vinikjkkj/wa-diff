@@ -21,6 +21,16 @@ __d(
         subtype: "br_payment_receipt_added",
         isHidden: null,
       },
+      {
+        type: "notification",
+        subtype: "scheduled_message_deleted",
+        isHidden: null,
+      },
+      {
+        type: "notification_template",
+        subtype: "meta_ai_thread_created",
+        isHidden: null,
+      },
     ];
     i.default = e;
   },

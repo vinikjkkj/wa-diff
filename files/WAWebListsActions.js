@@ -564,14 +564,7 @@ __d(
                   (t = n == null ? void 0 : n.orderIndex) != null ? t : 0,
               };
             });
-          (o("WAWebBIzLabelReorderAction").reorderLabelsAction(e),
-            o("WAWebWamSmbListEventReporter").logSmbListEvent({
-              labelOperation: o("WAWebWamEnumLabelOperations").LABEL_OPERATIONS
-                .REORDER,
-              updateEntryPoint: o("WAWebWamEnumUpdateEntryPoint")
-                .UPDATE_ENTRY_POINT.LIST_SETTINGS,
-              currentListState: t.join("+"),
-            }));
+          o("WAWebBIzLabelReorderAction").reorderLabelsAction(e);
           try {
             var a = o("WAWebSyncdActionUtils").buildPendingMutation({
                 collection: o("WAWebSyncdConst").CollectionName.Regular,
@@ -623,7 +616,15 @@ __d(
                     ])),
                 )
                 .sendLogs("lists-reorder-persist-failed"));
+            return;
           }
+          o("WAWebWamSmbListEventReporter").logSmbListEvent({
+            labelOperation: o("WAWebWamEnumLabelOperations").LABEL_OPERATIONS
+              .REORDER,
+            updateEntryPoint: o("WAWebWamEnumUpdateEntryPoint")
+              .UPDATE_ENTRY_POINT.LIST_SETTINGS,
+            currentListState: t.join("+"),
+          });
         }
       }
     }

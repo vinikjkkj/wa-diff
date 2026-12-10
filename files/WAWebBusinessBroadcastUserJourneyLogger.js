@@ -197,6 +197,18 @@ __d(
           (t.forYouSuggestionViewed = function (t, n) {
             o("WAWebBBHomeLogs").forYouSuggestionViewed(this.$1, t, n);
           }),
+          (t.forYouCronExecuted = function (t) {
+            o("WAWebBBHomeLogs").forYouCronExecuted(this.$1, t);
+          }),
+          (t.reuseBroadcastClicked = function (t, n) {
+            o("WAWebBBHomeLogs").reuseBroadcastClicked(this.$1, t, n);
+          }),
+          (t.audienceSendBroadcastClicked = function (t, n) {
+            o("WAWebBBHomeLogs").audienceSendBroadcastClicked(this.$1, t, n);
+          }),
+          (t.forYouSuggestionDismissed = function (t, n) {
+            o("WAWebBBHomeLogs").forYouSuggestionDismissed(this.$1, t, n);
+          }),
           (t.forYouCustomizeClicked = function (t, n, r) {
             o("WAWebBBHomeLogs").forYouCustomizeClicked(this.$1, t, n, r);
           }),

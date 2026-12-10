@@ -4,10 +4,10 @@ __d(
     "WebBloksComponentContext",
     "WebBloksConstants",
     "WebBloksLegacyTraverser",
+    "WebBloksModel",
     "WebBloksPortal",
     "WebBloksStyle",
     "react",
-    "react-compiler-runtime",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -15,85 +15,57 @@ __d(
       u = e,
       c = u.useLayoutEffect,
       d = u.useRef,
-      m = "#",
-      p = "$",
-      _ = "&";
+      m = o("WebBloksModel").defineWebBloksAttributeKey("#"),
+      p = o("WebBloksModel").defineWebBloksAttributeKey("$"),
+      _ = o("WebBloksModel").defineWebBloksAttributeKey("&");
     function f(e) {
-      var t = o("react-compiler-runtime").c(16),
-        n = e.node,
-        a;
-      t[0] !== n ? ((a = n.get(p)), (t[0] = n), (t[1] = a)) : (a = t[1]);
-      var i = a,
-        l;
-      t[2] !== n ? ((l = n.get(_)), (t[2] = n), (t[3] = l)) : (l = t[3]);
-      var u = l,
-        f = n.getSubNodes(o("WebBloksConstants").CHILDREN_ATTRIBUTE_KEY),
-        h = n.get(m),
-        y = o("WebBloksComponentContext").useWebBloksContext(),
-        C = y.objectSet,
-        b = y.renderChildren,
-        v = y.treeManager,
-        S = d(),
-        R = o("WebBloksLegacyTraverser").findComponentByServerId(
-          v,
-          h,
-          C.environment.traversalKeys,
+      var t = e.node,
+        n = t.get(p),
+        a = t.get(_),
+        i = t.getSubNodes(o("WebBloksConstants").CHILDREN_ATTRIBUTE_KEY),
+        l = t.get(m),
+        u = o("WebBloksComponentContext").useWebBloksContext(),
+        f = u.objectSet,
+        h = u.renderChildren,
+        y = u.treeManager,
+        C = d(),
+        b = o("WebBloksLegacyTraverser").findComponentByServerId(
+          y,
+          l,
+          f.environment.traversalKeys,
         ),
-        L = C.environment.isRtl,
-        E,
-        k;
-      (t[4] !== R || t[5] !== L || t[6] !== i || t[7] !== u
-        ? ((E = function () {
+        v = f.environment.isRtl;
+      return (
+        c(
+          function () {
             var e;
-            if (R != null) {
+            if (b != null) {
               var t =
-                  (e = R.uiMutableContainer.domNode) == null
+                  (e = b.uiMutableContainer.domNode) == null
                     ? void 0
                     : e.current,
-                n = S.current;
-              if (!(t == null || n == null)) {
-                var r = t.getBoundingClientRect(),
-                  o = r.bottom + (u != null ? u : 0);
-                ((n.style.width = r.width + "px"),
-                  (n.style.top = o + "px"),
-                  L
-                    ? (n.style.right = r.right + (i != null ? i : 0) + "px")
-                    : (n.style.left = r.left + (i != null ? i : 0) + "px"));
-                var a = o - n.getBoundingClientRect().top;
-                a > 0 && (n.style.top = o + a + "px");
+                r = C.current;
+              if (!(t == null || r == null)) {
+                var o = t.getBoundingClientRect(),
+                  i = o.bottom + (a != null ? a : 0);
+                ((r.style.width = o.width + "px"),
+                  (r.style.top = i + "px"),
+                  v
+                    ? (r.style.right = o.right + (n != null ? n : 0) + "px")
+                    : (r.style.left = o.left + (n != null ? n : 0) + "px"));
+                var l = i - r.getBoundingClientRect().top;
+                l > 0 && (r.style.top = i + l + "px");
               }
             }
-          }),
-          (k = [R, L, i, u]),
-          (t[4] = R),
-          (t[5] = L),
-          (t[6] = i),
-          (t[7] = u),
-          (t[8] = E),
-          (t[9] = k))
-        : ((E = t[8]), (k = t[9])),
-        c(E, k));
-      var I = r("WebBloksPortal"),
-        T = g,
-        D = b(f),
-        x;
-      t[10] !== T.root || t[11] !== D
-        ? ((x = s.jsx("div", { ref: S, className: T.root, children: D })),
-          (t[10] = T.root),
-          (t[11] = D),
-          (t[12] = x))
-        : (x = t[12]);
-      var $;
-      return (
-        t[13] !== I || t[14] !== x
-          ? (($ = s.jsx(I, { children: x })),
-            (t[13] = I),
-            (t[14] = x),
-            (t[15] = $))
-          : ($ = t[15]),
-        $
+          },
+          [b, v, n, a],
+        ),
+        s.jsx(r("WebBloksPortal"), {
+          children: s.jsx("div", { ref: C, className: g.root, children: h(i) }),
+        })
       );
     }
+    f.displayName = f.name + " [from " + i.id + "]";
     var g = o("WebBloksStyle").createStyles({ root: { position: "fixed" } });
     l.default = f;
   },

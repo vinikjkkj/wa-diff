@@ -2,6 +2,7 @@ __d(
   "WAWebWamTimeSpentLogger",
   [
     "WAWebCmd",
+    "WAWebListenerEntry",
     "WAWebPathfinderLifecycle",
     "WAWebTimeSpentLoggingBitArray",
     "WAWebTimeSpentLoggingNavigation",
@@ -13,6 +14,7 @@ __d(
     "react",
     "useLazyRef",
     "useWAWebListener",
+    "useWAWebStableCallback",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -96,21 +98,20 @@ __d(
               "WAWebTimeSpentLoggingNavigation",
             ).setPendingBackgroundNavigation());
         };
-      return (
-        u(
-          function () {
-            return (
-              o("WAWebTimeSpentLoggingBitArray").flushBitarrays(
-                o("WAWebUserPrefsKeys").KEYS.USER_ACTIVITY_TIME_SPENT_EVENT,
-                p,
-              ),
-              function () {
-                i.current && (i.current.ship(), (i.current = null));
-              }
-            );
-          },
-          [i],
-        ),
+      (u(
+        function () {
+          return (
+            o("WAWebTimeSpentLoggingBitArray").flushBitarrays(
+              o("WAWebUserPrefsKeys").KEYS.USER_ACTIVITY_TIME_SPENT_EVENT,
+              p,
+            ),
+            function () {
+              i.current && (i.current.ship(), (i.current = null));
+            }
+          );
+        },
+        [i],
+      ),
         u(
           function () {
             return (
@@ -141,17 +142,17 @@ __d(
           window,
           "focus",
           o("WAWebTimeSpentLoggingNavigation").logTsForegroundNavigation,
-        ),
+        ));
+      var _ = r("useWAWebStableCallback")(s);
+      return (
         e.useListeners(
           m.map(function (e) {
             var t = e.name,
               n = e.source;
-            return {
-              source: n,
-              eventOrEvents: t,
-              callback: s,
-              opts: { passive: !0, capture: !0 },
-            };
+            return o("WAWebListenerEntry").listenerEntry(n, t, _, {
+              passive: !0,
+              capture: !0,
+            });
           }),
         ),
         null

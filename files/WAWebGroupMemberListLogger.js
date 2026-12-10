@@ -3,10 +3,12 @@ __d(
   [
     "GroupMemberListInteractionFalcoEvent",
     "WAWebABProps",
+    "WAWebBackendErrors",
     "WAWebGetMaybeChatById",
     "WAWebGroupMembersGating",
     "WAWebGroupMetadataTypeUtils",
     "WAWebGroupType",
+    "WAWebMiscErrors",
   ],
   function (t, n, r, o, a, i, l) {
     var e = 1,
@@ -52,26 +54,28 @@ __d(
       },
       c = 200,
       d = 207,
-      m = String(c);
-    function p(e, t, n) {
-      v(e, { surface: t, action: "open", entry_point: n });
+      m = String(c),
+      p = 0,
+      _ = -1;
+    function f(e, t, n) {
+      k(e, { surface: t, action: "open", entry_point: n });
     }
-    function _(e, t) {
+    function g(e, t) {
       var n = o("WAWebGetMaybeChatById").getMaybeChatById(e),
         r =
           n != null && o("WAWebGroupMembersGating").isGroupMembersViewEnabled(n)
             ? "manage_members"
             : "group_member_search";
-      p(e, r, t);
+      f(e, r, t);
     }
-    function f(t, n, r) {
+    function h(t, n, r) {
       e: {
         var o = r;
         if (
           ((typeof o == "object" && o !== null) || typeof o == "function") &&
           o.type === "open"
         ) {
-          g(t, n, "menu_open", e);
+          y(t, n, "menu_open", e);
           break e;
         }
         if (
@@ -80,7 +84,7 @@ __d(
           "item" in o
         ) {
           var a = o.item;
-          g(t, n, a, e);
+          y(t, n, a, e);
           break e;
         }
         if (
@@ -91,7 +95,7 @@ __d(
         ) {
           var i = o.change,
             l = o.response;
-          C(t, n, i, e, b(l, e));
+          v(t, n, i, e, S(l, e));
           break e;
         }
         throw Error(
@@ -100,21 +104,21 @@ __d(
         );
       }
     }
-    function g(e, t, n, r) {
-      v(e, {
+    function y(e, t, n, r) {
+      k(e, {
         surface: t,
         action: n,
         target_count: r != null ? String(r) : null,
       });
     }
-    function h(e) {
+    function C(e) {
       return s[e.column][e.direction];
     }
-    function y(e) {
+    function b(e) {
       return u[e.column][e.direction];
     }
-    function C(e, t, n, r, o, a) {
-      v(e, {
+    function v(e, t, n, r, o, a) {
+      k(e, {
         surface: t,
         action: n,
         target_count: String(r),
@@ -123,7 +127,7 @@ __d(
         error_code: a != null ? String(a) : null,
       });
     }
-    function b(e, t) {
+    function S(e, t) {
       return e != null && e.status === d
         ? e.participants.filter(function (e) {
             var t = e.code;
@@ -133,20 +137,40 @@ __d(
           ? 0
           : t;
     }
-    function v(e, t) {
+    function R(e, t) {
+      if (e == null) return L(t);
+      if (e.status !== d) return e.status === c ? null : e.status;
+      var n = e.participants.find(function (e) {
+        var t = e.code;
+        return t !== m;
+      });
+      return n == null ? null : E(n.code);
+    }
+    function L(e) {
+      return e instanceof o("WAWebBackendErrors").ServerStatusCodeError
+        ? e.statusCode
+        : e instanceof o("WAWebMiscErrors").ActionError
+          ? _
+          : p;
+    }
+    function E(e) {
+      var t = Number.parseInt(e, 10);
+      return Number.isNaN(t) ? p : t;
+    }
+    function k(e, t) {
       if (
         o("WAWebABProps").getABPropConfigValue(
           "web_group_member_list_logging_enabled",
         )
       ) {
         var n = o("WAWebGetMaybeChatById").getMaybeChatById(e),
-          a = n != null ? S(n) : null;
+          a = n != null ? I(n) : null;
         r("GroupMemberListInteractionFalcoEvent").log(function () {
           return babelHelpers.extends({}, t, a);
         });
       }
     }
-    function S(e) {
+    function I(e) {
       var t,
         n = e.groupMetadata;
       return {
@@ -154,13 +178,13 @@ __d(
           (t = n == null ? void 0 : n.participants.iAmAdmin()) != null
             ? t
             : null,
-        group_size: n != null ? String(R(n)) : null,
+        group_size: n != null ? String(T(n)) : null,
         new_view_enabled: o(
           "WAWebGroupMembersGating",
         ).isGroupMembersViewEnabled(e),
       };
     }
-    function R(e) {
+    function T(e) {
       var t = e.size;
       return o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(e) ===
         o("WAWebGroupType").GroupType.LINKED_ANNOUNCEMENT_GROUP &&
@@ -169,14 +193,15 @@ __d(
         ? t
         : e.participants.length;
     }
-    ((l.logGroupMemberListOpen = p),
-      (l.logGroupParticipantsFlowOpen = _),
-      (l.logGroupParticipantMenuEvent = f),
-      (l.logGroupMemberListTap = g),
-      (l.getGroupMembersSortTap = h),
-      (l.getGroupMembersRequestsSortTap = y),
-      (l.logGroupMemberListChange = C),
-      (l.countFailedMembers = b));
+    ((l.logGroupMemberListOpen = f),
+      (l.logGroupParticipantsFlowOpen = g),
+      (l.logGroupParticipantMenuEvent = h),
+      (l.logGroupMemberListTap = y),
+      (l.getGroupMembersSortTap = C),
+      (l.getGroupMembersRequestsSortTap = b),
+      (l.logGroupMemberListChange = v),
+      (l.countFailedMembers = S),
+      (l.getFailedMembersErrorCode = R));
   },
   98,
 );

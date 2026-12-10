@@ -16,6 +16,7 @@ __d(
     "WAWebMsgCollection",
     "WAWebMsgGetters",
     "WAWebStatusCollection",
+    "WAWebUserUtils",
     "getErrorSafe",
     "gkx",
   ],
@@ -182,7 +183,7 @@ __d(
           return babelHelpers.extends({}, e, {
             recvFresh: !0,
             isNewMsg: !0,
-            expiredTimestamp: v(e),
+            expiredTimestamp: S(e),
           });
         }),
         a,
@@ -252,10 +253,35 @@ __d(
       }
     }
     async function b(e) {
-      var t = o("WAWebMsgCollection").MsgCollection.get(e.id);
-      t != null && t.delete();
+      if (
+        !(
+          o("WAWebMsgGetters").getIsStatus(e) &&
+          !o("WAWebMsgGetters").getIsGroupStatus(e) &&
+          v(e)
+        )
+      ) {
+        var t = o("WAWebMsgCollection").MsgCollection.get(e.id);
+        t != null && t.delete();
+      }
     }
     function v(e) {
+      var t = e.id.fromMe
+          ? o("WAWebUserUtils").getMeLidUserOrThrow()
+          : e.author,
+        n =
+          t != null
+            ? o("WAWebStatusCollection").StatusCollection.getStatusModel(t, !0)
+            : null;
+      if (n == null || !n.containsMessage(e.id)) return !1;
+      var r = e.id.toString();
+      return (
+        n.isUnreadMessage(r) &&
+          n.set({ unreadCount: Math.max(0, n.unreadCount - 1) }),
+        n.revokeMsgs([r]),
+        !0
+      );
+    }
+    function S(e) {
       var t,
         n = e.afterReadDuration;
       if (

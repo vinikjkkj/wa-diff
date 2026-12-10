@@ -50,9 +50,10 @@ __d(
       x,
       $,
       P,
-      N = -1,
-      M = (e = n("cr:16754")) != null ? e : {},
-      w = M.VoipWinRTBridge;
+      N,
+      M = -1,
+      w = (e = n("cr:16754")) != null ? e : {},
+      A = w.VoipWinRTBridge;
     r("gkx")("4112") ||
       o("WALogger")
         .ERROR(
@@ -62,7 +63,7 @@ __d(
             ])),
         )
         .sendLogs("voip-stack-interface-windows-imported-without-gk");
-    function A() {
+    function F() {
       if (!r("WAWebEnvironment").isWindows)
         throw r("err")(
           "createWAWebVoipStackInterface: Attempted to create Windows stack in non-Windows environment",
@@ -251,7 +252,7 @@ __d(
                       "voip: transferCallStart: not supported by this native build",
                     ])),
                 ),
-                N)
+                M)
               : u;
           } catch (e) {
             return (
@@ -264,7 +265,7 @@ __d(
                 )
                 .catching(r("getErrorSafe")(e))
                 .sendLogs("voip-windows-transfer-call-start-failed"),
-              N
+              M
             );
           }
         },
@@ -307,7 +308,7 @@ __d(
               )) == null
                 ? void 0
                 : e.voip;
-          if (a != null && w != null && a instanceof w)
+          if (a != null && A != null && a instanceof A)
             try {
               a.simulateNativeAnr(t, n);
             } catch (e) {
@@ -752,11 +753,36 @@ __d(
               { invitee: o("WAWebWidFactory").createUserWidOrThrow(t) },
             );
           },
+          onScreeningVoicemail: function (t) {
+            try {
+              o("WAWebBackendApi").frontendFireAndForget(
+                "sendScreeningVoicemail",
+                {
+                  audio: new Uint8Array(o("WABase64").decodeB64(t.audio)),
+                  durationMs: t.durationMs,
+                  peerJid: o("WAWebWidFactory").createUserWidOrThrow(t.peerJid),
+                  waveformLevels: new Uint8Array(
+                    o("WABase64").decodeB64(t.waveformLevels),
+                  ),
+                },
+              );
+            } catch (e) {
+              o("WALogger")
+                .ERROR(
+                  N ||
+                    (N = babelHelpers.taggedTemplateLiteralLoose([
+                      "voip: onScreeningVoicemail: malformed voicemail from native",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e))
+                .sendLogs("voip-screening-voicemail-malformed");
+            }
+          },
         },
         parsers: r("WAWebWindowsNativeVoipParsers"),
       };
     }
-    l.createWAWebVoipStackInterface = A;
+    l.createWAWebVoipStackInterface = F;
   },
   98,
 );

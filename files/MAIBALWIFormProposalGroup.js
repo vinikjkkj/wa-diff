@@ -11,7 +11,7 @@ __d(
     "use strict";
     var e,
       s =
-        '{"actionable":[],"applied":[],"attempts":[],"deselected":[],"pressCount":0,"pressDone":null,"pressed":false,"pressOutcomes":[],"running":false,"undoCount":0,"undoDone":null,"undoOutcomes":[]}',
+        '{"actionable":[],"applied":[],"attempts":[],"deselected":[],"pressCount":0,"pressDone":null,"pressed":false,"pressOutcomes":[],"running":false,"runStartedAt":null,"undoCount":0,"undoDone":null,"undoOutcomes":[]}',
       u = new Map(),
       c = new Map(),
       d = new Set(),
@@ -22,31 +22,32 @@ __d(
       g = new Map(),
       h = new Map(),
       y = new Map(),
-      C = new Set();
-    function b() {
-      C.forEach(function (e) {
+      C = new Map(),
+      b = new Set();
+    function v() {
+      b.forEach(function (e) {
         return e();
       });
     }
-    function v(e, t) {
+    function S(e, t) {
       r("FBLogger")("maiba_lwi_form_sync").mustfix(
         "A proposal group %s threw %s",
         e,
         r("getErrorSafe")(t).name,
       );
     }
-    function S(e) {
+    function R(e) {
       return (
-        C.add(e),
+        b.add(e),
         function () {
-          C.delete(e);
+          b.delete(e);
         }
       );
     }
-    function R(e, t) {
+    function L(e, t) {
       return e + "\n" + t;
     }
-    function L(e) {
+    function E(e) {
       var t;
       return e.botResponseId != null && e.botResponseId !== ""
         ? e.botResponseId
@@ -54,7 +55,7 @@ __d(
           ? t
           : "";
     }
-    function E(e, t, n, r) {
+    function k(e, t, n, r) {
       var o,
         a = (o = u.get(e)) != null ? o : [],
         i = a.findIndex(function (e) {
@@ -67,9 +68,9 @@ __d(
           return e.index - t.index;
         }),
         u.set(e, a),
-        b());
+        v());
     }
-    function k(e, t, n, r) {
+    function I(e, t, n, r) {
       var o = u.get(e);
       if (o != null) {
         var a = o.findIndex(function (e) {
@@ -88,41 +89,41 @@ __d(
             });
             l.length === 0 ? u.delete(e) : u.set(e, l);
           } else ((o[a] = i), u.set(e, o));
-          b();
+          v();
         }
       }
     }
-    function I(e, t, n, r, o, a) {
-      E(e, t, n, {
+    function T(e, t, n, r, o, a) {
+      k(e, t, n, {
         dismiss: o,
         press: r != null ? r : void 0,
         pressForm: a != null ? a : void 0,
       });
     }
-    function T(e, t, n) {
-      k(e, t, ["dismiss", "press", "pressForm"], function (e) {
+    function D(e, t, n) {
+      I(e, t, ["dismiss", "press", "pressForm"], function (e) {
         return e.dismiss === n;
       });
     }
-    function D(e, t, n, r, o) {
-      E(e, t, n, { form: r, undo: o });
+    function x(e, t, n, r, o) {
+      k(e, t, n, { form: r, undo: o });
     }
-    function x(e, t, n) {
-      k(e, t, ["form", "undo"], function (e) {
+    function $(e, t, n) {
+      I(e, t, ["form", "undo"], function (e) {
         return e.undo === n;
       });
     }
-    function $(e, t) {
+    function P(e, t) {
       var n,
         r = (n = c.get(e)) != null ? n : new Set();
-      (r.has(t) ? r.delete(t) : r.add(t), c.set(e, r), b());
+      (r.has(t) ? r.delete(t) : r.add(t), c.set(e, r), v());
     }
-    function P(e) {
+    function N(e) {
       return [].concat(e).sort(function (e, t) {
         return e.index - t.index;
       });
     }
-    function N(e) {
+    function M(e) {
       var t,
         n,
         r,
@@ -131,42 +132,50 @@ __d(
         i,
         l,
         s,
-        C = (t = u.get(e)) != null ? t : [];
+        b,
+        v = (t = u.get(e)) != null ? t : [];
       return JSON.stringify({
-        actionable: C.filter(function (e) {
-          return e.dismiss != null;
-        }).map(function (e) {
-          return e.attempt;
-        }),
-        applied: C.filter(function (e) {
-          return e.undo != null;
-        }).map(function (e) {
-          return e.attempt;
-        }),
-        attempts: C.filter(function (e) {
-          return e.press != null;
-        }).map(function (e) {
-          return e.attempt;
-        }),
+        actionable: v
+          .filter(function (e) {
+            return e.dismiss != null;
+          })
+          .map(function (e) {
+            return e.attempt;
+          }),
+        applied: v
+          .filter(function (e) {
+            return e.undo != null;
+          })
+          .map(function (e) {
+            return e.attempt;
+          }),
+        attempts: v
+          .filter(function (e) {
+            return e.press != null;
+          })
+          .map(function (e) {
+            return e.attempt;
+          }),
         deselected: Array.from((n = c.get(e)) != null ? n : []).sort(),
         pressCount: (r = p.get(e)) != null ? r : 0,
         pressDone: (o = h.get(e)) != null ? o : null,
         pressed: m.has(e),
-        pressOutcomes: P((a = _.get(e)) != null ? a : []),
+        pressOutcomes: N((a = _.get(e)) != null ? a : []),
         running: d.has(e),
-        undoCount: (i = f.get(e)) != null ? i : 0,
-        undoDone: (l = y.get(e)) != null ? l : null,
-        undoOutcomes: P((s = g.get(e)) != null ? s : []),
+        runStartedAt: (i = C.get(e)) != null ? i : null,
+        undoCount: (l = f.get(e)) != null ? l : 0,
+        undoDone: (s = y.get(e)) != null ? s : null,
+        undoOutcomes: N((b = g.get(e)) != null ? b : []),
       });
     }
-    function M() {
+    function w() {
       var e = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway(),
         t = e.status === "OK" ? e.gateway : null,
         n = t == null ? void 0 : t.beginAudienceBatch,
         r = t == null ? void 0 : t.endAudienceBatch;
       return n == null || r == null ? null : n() ? r : null;
     }
-    function w(t, r) {
+    function A(t, r) {
       var a, i;
       r === void 0 && (r = null);
       var l = ((a = u.get(t)) != null ? a : []).filter(function (e) {
@@ -174,14 +183,14 @@ __d(
       });
       if (d.has(t) || l.length === 0)
         return (e || (e = n("Promise"))).resolve();
-      d.add(t);
+      (d.add(t), C.set(t, Date.now()));
       var s = !1,
         c = new Map();
-      (p.set(t, l.length), _.set(t, []), h.set(t, 0), b());
+      (p.set(t, l.length), _.set(t, []), h.set(t, 0), v());
       var f = (i = _.get(t)) != null ? i : [],
         g = function () {
           var e;
-          (h.set(t, ((e = h.get(t)) != null ? e : 0) + 1), b());
+          (h.set(t, ((e = h.get(t)) != null ? e : 0) + 1), v());
         };
       function y(e) {
         var n,
@@ -194,7 +203,7 @@ __d(
           try {
             i = a.press(r);
           } catch (e) {
-            v("press", e);
+            S("press", e);
             return;
           }
           return i.then(
@@ -203,30 +212,32 @@ __d(
                 e.isTaken && ((s = !0), c.set(a.attempt, a.pressForm)));
             },
             function (e) {
-              v("press", e);
+              S("press", e);
             },
           );
         }
       }
-      var C = (e || (e = n("Promise"))).resolve(),
-        S = M();
-      if (S == null) {
-        var R = function (t) {
-          C = C.then(function () {
-            return y(t);
-          }).then(g, g);
+      var b = (e || (e = n("Promise"))).resolve(),
+        R = w();
+      if (R == null) {
+        var L = function (t) {
+          b = b
+            .then(function () {
+              return y(t);
+            })
+            .then(g, g);
         };
-        for (var L of l) R(L);
+        for (var E of l) L(E);
       } else
         try {
-          var E = l.map(function (t) {
+          var k = l.map(function (t) {
             return (e || (e = n("Promise"))).resolve(y(t)).then(g, g);
           });
-          C = (e || (e = n("Promise"))).all(E).then(function () {});
+          b = (e || (e = n("Promise"))).all(k).then(function () {});
         } finally {
-          S();
+          R();
         }
-      var k = function () {
+      var I = function () {
         if (s) {
           var e = new Map();
           c.forEach(function (t, n) {
@@ -240,11 +251,11 @@ __d(
             o("MAIBALWIFormProposalForm").captureLWIFormApplySnapshot(e, t);
           });
         }
-        (s && m.add(t), h.delete(t), d.delete(t), b());
+        (s && m.add(t), h.delete(t), C.delete(t), d.delete(t), v());
       };
-      return C.then(k, k);
+      return b.then(I, I);
     }
-    function A(t, r) {
+    function F(t, r) {
       var a, i;
       if ((r === void 0 && (r = null), d.has(t)))
         return (e || (e = n("Promise"))).resolve();
@@ -262,15 +273,20 @@ __d(
         })
       )
         return (e || (e = n("Promise"))).resolve();
-      (d.add(t), f.set(t, l.length), g.set(t, []), y.set(t, 0), b());
+      (d.add(t),
+        C.set(t, Date.now()),
+        f.set(t, l.length),
+        g.set(t, []),
+        y.set(t, 0),
+        v());
       var s = (i = g.get(t)) != null ? i : [],
         c = function () {
           var e;
-          (y.set(t, ((e = y.get(t)) != null ? e : 0) + 1), b());
+          (y.set(t, ((e = y.get(t)) != null ? e : 0) + 1), v());
         },
         m = (e || (e = n("Promise"))).resolve(),
         p = !1,
-        _ = M();
+        _ = w();
       if (_ != null)
         try {
           var h = l.map(function (o) {
@@ -287,7 +303,7 @@ __d(
             } catch (t) {
               return (
                 (p = !0),
-                v("undo", t),
+                S("undo", t),
                 (e || (e = n("Promise"))).resolve().then(c)
               );
             }
@@ -297,7 +313,7 @@ __d(
                   s.push(babelHelpers.extends({}, e, { index: l.index }));
                 },
                 function (e) {
-                  v("undo", e);
+                  S("undo", e);
                 },
               )
               .then(c, c);
@@ -329,7 +345,7 @@ __d(
               try {
                 d = c(r);
               } catch (e) {
-                ((p = !0), v("undo", e));
+                ((p = !0), S("undo", e));
                 return;
               }
               return d.then(
@@ -338,14 +354,14 @@ __d(
                     e.isTaken || (p = !0));
                 },
                 function (e) {
-                  ((p = !0), v("undo", e));
+                  ((p = !0), S("undo", e));
                 },
               );
             }
           })),
             (m = m.then(c, c)));
         });
-      var C = function () {
+      var b = function () {
         for (var e of (n = u.get(t)) != null ? n : []) {
           var n;
           e.undo != null &&
@@ -355,11 +371,11 @@ __d(
               e.attempt,
             );
         }
-        (y.delete(t), d.delete(t), b());
+        (y.delete(t), C.delete(t), d.delete(t), v());
       };
-      return m.then(C, C);
+      return m.then(b, b);
     }
-    function F(e) {
+    function O(e) {
       if (d.has(e)) return 0;
       var t = 0;
       for (var n of [].concat((r = u.get(e)) != null ? r : [])) {
@@ -368,12 +384,12 @@ __d(
           try {
             (n.dismiss(), t++);
           } catch (e) {
-            v("dismiss", e);
+            S("dismiss", e);
           }
       }
       return t;
     }
-    function O() {
+    function B() {
       (u.clear(),
         c.clear(),
         p.clear(),
@@ -383,23 +399,24 @@ __d(
         f.clear(),
         g.clear(),
         y.clear(),
+        C.clear(),
         d.clear(),
-        C.clear());
+        b.clear());
     }
     ((l.EMPTY_LWI_PROPOSAL_GROUP_STATE = s),
-      (l.subscribeToLWIProposalGroups = S),
-      (l.getLWIProposalGroupKey = R),
-      (l.getLWIProposalReplyKey = L),
-      (l.registerLWIProposalGroupPress = I),
-      (l.unregisterLWIProposalGroupPress = T),
-      (l.registerLWIProposalGroupUndo = D),
-      (l.unregisterLWIProposalGroupUndo = x),
-      (l.toggleLWIProposalGroupRow = $),
-      (l.readLWIProposalGroupState = N),
-      (l.pressLWIProposalGroup = w),
-      (l.pressLWIProposalGroupUndo = A),
-      (l.dismissLWIProposalGroup = F),
-      (l.resetLWIProposalGroupsForTest = O));
+      (l.subscribeToLWIProposalGroups = R),
+      (l.getLWIProposalGroupKey = L),
+      (l.getLWIProposalReplyKey = E),
+      (l.registerLWIProposalGroupPress = T),
+      (l.unregisterLWIProposalGroupPress = D),
+      (l.registerLWIProposalGroupUndo = x),
+      (l.unregisterLWIProposalGroupUndo = $),
+      (l.toggleLWIProposalGroupRow = P),
+      (l.readLWIProposalGroupState = M),
+      (l.pressLWIProposalGroup = A),
+      (l.pressLWIProposalGroupUndo = F),
+      (l.dismissLWIProposalGroup = O),
+      (l.resetLWIProposalGroupsForTest = B));
   },
   98,
 );

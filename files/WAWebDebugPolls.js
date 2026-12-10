@@ -35,12 +35,11 @@ __d(
         a = e.autoUpdate,
         i = e.initialVotes,
         l = e.pollName,
-        s = e.pollOptions;
-      r("vulture")("fbLAMhJvEL5GpcbLx9lWNzc6G8g=");
-      var u =
-        (t = o("WAWebChatCollection").ChatCollection.getActive()) != null
-          ? t
-          : r("WAWebNewsletterCollection").getActive();
+        s = e.pollOptions,
+        u =
+          (t = o("WAWebChatCollection").ChatCollection.getActive()) != null
+            ? t
+            : r("WAWebNewsletterCollection").getActive();
       if (u == null) throw r("err")("You must open a chat first");
       var c = o("WAWebUserUtils").getMeUserOrThrow(),
         d = u.contact.id,

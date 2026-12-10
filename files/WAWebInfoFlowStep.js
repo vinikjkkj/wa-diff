@@ -49,6 +49,7 @@ __d(
       "GroupSettings",
       "MediaGallery",
       "GroupInviteLink",
+      "GroupInviteLinkQRCode",
       "GroupEmailInvites",
       "GroupPendingEmailInvites",
       "PendingParticipants",

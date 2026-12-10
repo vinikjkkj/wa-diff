@@ -5,6 +5,7 @@ __d(
     "WATheiaRaTls",
     "WAWebDebugTlsRecordParser",
     "WAWebTEENodeTokenFetcher",
+    "WAWebTeeConnectionPhase",
     "WAWebTeeRequestConfig",
     "err",
     "getErrorSafe",
@@ -16,40 +17,41 @@ __d(
       u,
       c,
       d,
-      m = new Uint8Array(0),
-      p = 100,
-      _ = 1e4,
-      f = 3e4,
-      g = 6e4,
-      h = 32,
-      y = Object.freeze({
+      m,
+      p = new Uint8Array(0),
+      _ = 100,
+      f = 1e4,
+      g = 3e4,
+      h = 6e4,
+      y = 32,
+      C = Object.freeze({
         0: "CONNECTING",
         1: "OPEN",
         2: "CLOSING",
         3: "CLOSED",
       }),
-      C = Object.freeze(
+      b = Object.freeze(
         ((e = {}),
-        (e[(d = o("WATheiaRaTls")).WATheiaRaTlsState.INIT.valueOf()] = "INIT"),
-        (e[d.WATheiaRaTlsState.CONNECTING.valueOf()] = "CONNECTING"),
-        (e[d.WATheiaRaTlsState.CONNECTED.valueOf()] = "CONNECTED"),
-        (e[d.WATheiaRaTlsState.CLOSED.valueOf()] = "CLOSED"),
-        (e[d.WATheiaRaTlsState.ERROR.valueOf()] = "ERROR"),
+        (e[(m = o("WATheiaRaTls")).WATheiaRaTlsState.INIT.valueOf()] = "INIT"),
+        (e[m.WATheiaRaTlsState.CONNECTING.valueOf()] = "CONNECTING"),
+        (e[m.WATheiaRaTlsState.CONNECTED.valueOf()] = "CONNECTED"),
+        (e[m.WATheiaRaTlsState.CLOSED.valueOf()] = "CLOSED"),
+        (e[m.WATheiaRaTlsState.ERROR.valueOf()] = "ERROR"),
         e),
       ),
-      b = "wss://teellm.meta.com?x-tee-node-token=<redacted>",
-      v = 1;
-    async function S(e) {
+      v = "wss://teellm.meta.com?x-tee-node-token=<redacted>",
+      S = 1;
+    async function R(e) {
       var t = e.clientPolicy,
-        n = await R(e),
+        n = await L(e),
         a = n.logPhase,
         i = n.metrics,
         l = n.session;
       try {
         a("attestation-and-transparency.inspect.start", null);
-        var c = w(l);
+        var c = A(l);
         a("attestation-and-transparency.inspect.complete", c);
-        var d = M(t, i, c);
+        var d = w(t, i, c);
         return (
           a("handshake.success", d),
           o("WALogger").LOG(
@@ -71,7 +73,7 @@ __d(
       } catch (e) {
         throw (
           a("handshake.failed", {
-            error: te(e),
+            error: ne(e),
             failedPhase: "attestation-and-transparency.inspect",
           }),
           o("WALogger")
@@ -89,116 +91,148 @@ __d(
         n.close();
       }
     }
-    async function R(e) {
+    async function L(e) {
       var t = e.clientPolicy,
         n = e.env,
         a = e.onPhase,
-        i = e.shouldVerifyCert,
-        l = v++,
-        s = U(l, a),
-        u = function (t, n) {
-          return V(s, t, n);
+        i = e.sendLogs,
+        l = i === void 0 ? !0 : i,
+        s = e.shouldVerifyCert,
+        u = S++,
+        m = V(u, a),
+        p = function (t, n) {
+          return H(m, t, n);
         },
-        d = null,
-        m = null,
-        h = null,
-        y = function () {
+        y = null,
+        C = null,
+        b = null,
+        v = function () {
           var e, t;
-          (V(s, "cleanup.start", { sessionState: z(d), socket: B(m) }),
-            (e = h) == null || e.dispose(),
-            (t = d) == null || t.close(),
-            A(m, l),
-            V(s, "cleanup.complete", { socket: B(m) }));
+          (H(m, "cleanup.start", { sessionState: j(y), socket: W(C) }),
+            (e = b) == null || e.dispose(),
+            (t = y) == null || t.close(),
+            F(C, u),
+            H(m, "cleanup.complete", { socket: W(C) }));
         };
-      V(s, "handshake.start", {
+      H(m, "handshake.start", {
         clientPolicy: t,
         env: n,
-        handshakeDeadlineMs: g,
-        maxHandshakeSteps: p,
-        openTimeoutMs: _,
-        serverFlightTimeoutMs: f,
-        shouldVerifyCert: i,
+        handshakeDeadlineMs: h,
+        maxHandshakeSteps: _,
+        openTimeoutMs: f,
+        serverFlightTimeoutMs: g,
+        shouldVerifyCert: s,
       });
       try {
-        var C;
-        V(s, "node-token.fetch.start", { env: n });
-        var b = await o("WAWebTEENodeTokenFetcher").fetchNodeToken(n),
-          S = b.chipId,
-          R = b.nodeToken,
-          I = b.serializedTrustedNode;
-        (V(s, "node-token.fetch.complete", {
-          chipIdLength: (C = S == null ? void 0 : S.length) != null ? C : 0,
-          nodeTokenLength: R.length,
-          serializedTrustedNodeLength: I.length,
+        var R;
+        H(
+          m,
+          o("WAWebTeeConnectionPhase").TEE_CONNECTION_PHASE
+            .NODE_TOKEN_FETCH_START,
+          { env: n },
+        );
+        var L = await o("WAWebTEENodeTokenFetcher").fetchNodeToken(n, {
+            sendLogs: l,
+          }),
+          T = L.chipId,
+          D = L.nodeToken,
+          x = L.serializedTrustedNode;
+        (H(m, "node-token.fetch.complete", {
+          chipIdLength: (R = T == null ? void 0 : T.length) != null ? R : 0,
+          nodeTokenLength: D.length,
+          serializedTrustedNodeLength: x.length,
         }),
-          V(s, "node-token.url-value.start", { nodeTokenLength: R.length }));
-        var T = new TextDecoder().decode(R);
-        V(s, "node-token.url-value.complete", {
-          nodeTokenQueryValueLength: T.length,
+          H(m, "node-token.url-value.start", { nodeTokenLength: D.length }));
+        var $ = new TextDecoder().decode(D);
+        H(m, "node-token.url-value.complete", {
+          nodeTokenQueryValueLength: $.length,
         });
-        var D = E(o("WAWebTeeRequestConfig").getTeeRequestConfig(n).teeHost, T);
-        V(s, "wasm.load.start", null);
-        var x = await o("WATheiaRaTls").loadWATheiaRaTls();
-        (V(s, "wasm.load.complete", null),
-          V(s, "session.create.start", {
+        var N = k(o("WAWebTeeRequestConfig").getTeeRequestConfig(n).teeHost, $);
+        H(
+          m,
+          o("WAWebTeeConnectionPhase").TEE_CONNECTION_PHASE.WASM_LOAD_START,
+          null,
+        );
+        var M = await o("WATheiaRaTls").loadWATheiaRaTls();
+        (H(m, "wasm.load.complete", null),
+          H(m, "session.create.start", {
             clientPolicy: t,
             enableTheiaV2Mode: !0,
             requestTransparencyReport: !0,
-            serializedTrustedNodeLength: I.length,
-            shouldVerifyCert: i,
+            serializedTrustedNodeLength: x.length,
+            shouldVerifyCert: s,
           }),
-          (d = x.createSession(t, {
+          (y = M.createSession(t, {
             enableTheiaV2Mode: !0,
             requestTransparencyReport: !0,
-            serializedTrustedNode: I,
-            shouldVerifyCert: i,
+            serializedTrustedNode: x,
+            shouldVerifyCert: s,
           })),
-          V(s, "session.create.complete", { sessionState: z(d) }),
-          V(s, "websocket.open.start", { endpoint: O(D) }),
-          (m = await L(D, l)),
-          (h = $(m, l)),
-          V(s, "websocket.open.complete", { socket: B(m) }),
-          V(s, "tls.handshake.start", { sessionState: z(d), socket: B(m) }));
-        var P = await k(d, m, h, l);
+          H(m, "session.create.complete", { sessionState: j(y) }),
+          H(
+            m,
+            o("WAWebTeeConnectionPhase").TEE_CONNECTION_PHASE
+              .WEBSOCKET_OPEN_START,
+            { endpoint: B(N) },
+          ),
+          (C = await E(N, u)),
+          (b = P(C, u)),
+          H(m, "websocket.open.complete", { socket: W(C) }),
+          H(
+            m,
+            o("WAWebTeeConnectionPhase").TEE_CONNECTION_PHASE
+              .TLS_HANDSHAKE_START,
+            { sessionState: j(y), socket: W(C) },
+          ));
+        var w = await I(y, C, b, u);
         return (
-          V(s, "tls.handshake.complete", {
-            metrics: W(P),
-            sessionState: z(d),
-            socket: B(m),
+          H(m, "tls.handshake.complete", {
+            metrics: q(w),
+            sessionState: j(y),
+            socket: W(C),
           }),
           {
-            close: y,
-            logPhase: u,
-            metrics: P,
-            reader: h,
-            session: d,
-            socket: m,
+            close: v,
+            logPhase: p,
+            metrics: w,
+            reader: b,
+            session: y,
+            socket: C,
           }
         );
       } catch (e) {
-        var N = s.currentPhase;
+        var A = m.currentPhase;
         throw (
-          V(s, "handshake.failed", {
-            error: te(e),
-            failedPhase: N,
-            sessionState: z(d),
-            socket: B(m),
+          H(m, "handshake.failed", {
+            error: ne(e),
+            failedPhase: A,
+            sessionState: j(y),
+            socket: W(C),
           }),
-          o("WALogger")
-            .ERROR(
-              c ||
-                (c = babelHelpers.taggedTemplateLiteralLoose([
-                  "[ratls-wasm] debug handshake failed",
-                ])),
-            )
-            .catching(r("getErrorSafe")(e))
-            .sendLogs("ratls-wasm-debug-handshake-failed"),
-          y(),
+          l
+            ? o("WALogger")
+                .ERROR(
+                  c ||
+                    (c = babelHelpers.taggedTemplateLiteralLoose([
+                      "[ratls-wasm] debug handshake failed",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e))
+                .sendLogs("ratls-wasm-debug-handshake-failed")
+            : o("WALogger")
+                .WARN(
+                  d ||
+                    (d = babelHelpers.taggedTemplateLiteralLoose([
+                      "[ratls-wasm] handshake failed",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e)),
+          v(),
           e
         );
       }
     }
-    function L(e, t) {
+    function E(e, t) {
       return new Promise(function (n, o) {
         var a = new WebSocket(e);
         a.binaryType = "arraybuffer";
@@ -219,20 +253,20 @@ __d(
               o(r("err")("RA-TLS WebSocket open failed")));
           },
           c = function (t) {
-            (r("vulture")("dzTyTjKzLuqvbll578jytu701nU="), l(), o(F(t)));
+            (r("vulture")("dzTyTjKzLuqvbll578jytu701nU="), l(), o(O(t)));
           };
         ((i = self.setTimeout(function () {
           (r("vulture")("23uYNgzMtwHJFLKkBScvgi7_4ek="),
             l(),
-            A(a, t),
+            F(a, t),
             o(r("err")("RA-TLS WebSocket open timed out")));
-        }, _)),
+        }, f)),
           a.addEventListener("open", s),
           a.addEventListener("error", u),
           a.addEventListener("close", c));
       });
     }
-    function E(e, t) {
+    function k(e, t) {
       return (
         "wss://teellm.meta.com/" +
         e +
@@ -240,16 +274,16 @@ __d(
         encodeURIComponent(t)
       );
     }
-    async function k(e, t, n, o) {
+    async function I(e, t, n, o) {
       r("vulture")("yaHOthay9An-g_dWhRIsoctxheA=");
       try {
-        var a = await I(e, t, n, o);
+        var a = await T(e, t, n, o);
         return a;
       } catch (e) {
         throw e;
       }
     }
-    async function I(e, t, n, o) {
+    async function T(e, t, n, o) {
       r("vulture")("R2xlebNzPs5GZXd--S1Mdj8JlzE=");
       var a = {
         finalAdditionalErrorCode: 0,
@@ -257,21 +291,21 @@ __d(
         receivedBytes: 0,
         sentBytes: 0,
       };
-      var i = e.performHandshake(m, m, m);
+      var i = e.performHandshake(p, p, p);
       return (
-        x({ handshakeID: o, metrics: a, result: i, session: e, socket: t }),
-        await T(e, t, n, a, o, Date.now() + g),
+        $({ handshakeID: o, metrics: a, result: i, session: e, socket: t }),
+        await D(e, t, n, a, o, Date.now() + h),
         a
       );
     }
-    async function T(e, t, n, a, i, l) {
+    async function D(e, t, n, a, i, l) {
       r("vulture")("bK4bGSuwTiH64GjKgVyKP8yB4G4=");
       var s = e.getState(),
         u = a.handshakeSteps;
       if (s === o("WATheiaRaTls").WATheiaRaTlsState.CONNECTED.valueOf()) {
         return;
       }
-      if (a.handshakeSteps >= p)
+      if (a.handshakeSteps >= _)
         throw r("err")(
           "RA-TLS handshake did not connect after " +
             String(a.handshakeSteps) +
@@ -280,21 +314,21 @@ __d(
       var c = u + 1;
       var d;
       try {
-        d = await D(n, l);
+        d = await x(n, l);
       } catch (n) {
-        throw (te(n), n);
+        throw (ne(n), n);
       }
-      ((a.receivedBytes += d.length), G(d));
-      var _ = e.performHandshake(m, d, m);
+      ((a.receivedBytes += d.length), z(d));
+      var m = e.performHandshake(p, d, p);
       return (
-        x({ handshakeID: i, metrics: a, result: _, session: e, socket: t }),
-        T(e, t, n, a, i, l)
+        $({ handshakeID: i, metrics: a, result: m, session: e, socket: t }),
+        D(e, t, n, a, i, l)
       );
     }
-    async function D(e, t) {
+    async function x(e, t) {
       var n = t - Date.now(),
-        o = n <= f,
-        a = Math.max(0, Math.min(f, n)),
+        o = n <= g,
+        a = Math.max(0, Math.min(g, n)),
         i = null,
         l = new Promise(function (e, t) {
           i = self.setTimeout(function () {
@@ -302,7 +336,7 @@ __d(
               o
                 ? r("err")(
                     "RA-TLS handshake exceeded its overall deadline of " +
-                      g +
+                      h +
                       " ms",
                   )
                 : r("err")(
@@ -319,7 +353,7 @@ __d(
         i != null && self.clearTimeout(i);
       }
     }
-    function x(e) {
+    function $(e) {
       var t = e.handshakeID,
         n = e.metrics,
         a = e.result,
@@ -331,20 +365,20 @@ __d(
       var s = n.handshakeSteps,
         u = i.getState();
       if (
-        (G(a.sendBuffer),
-        q(a),
-        (n.sentBytes += N(l, a.sendBuffer, t, s)),
+        (z(a.sendBuffer),
+        U(a),
+        (n.sentBytes += M(l, a.sendBuffer, t, s)),
         u === o("WATheiaRaTls").WATheiaRaTlsState.ERROR.valueOf())
       )
         throw (
-          q(a),
+          U(a),
           r("err")(
             "RA-TLS handshake failed with code " +
               String(a.additionalErrorCode),
           )
         );
     }
-    function $(e, t) {
+    function P(e, t) {
       r("vulture")("Nl4EFvwKOdG0PiRsZXVGSg5LlDw=");
       var n = [],
         o = [],
@@ -370,7 +404,7 @@ __d(
         },
         s = function (t) {
           (r("vulture")("UX3okXeZdNIUz8wqZFdnMTt0mwA="),
-            P(t.data)
+            N(t.data)
               .then(function (e) {
                 (r("vulture")("VjBSTxwglUmyWqUswrcJqgQ1N2I="),
                   e.length > 0 && (n.push(e), i()));
@@ -385,7 +419,7 @@ __d(
             l(r("err")("RA-TLS WebSocket read failed")));
         },
         c = function (t) {
-          (r("vulture")("WI8uadyTgdvSZ7r_WCeXbQgGZPk="), l(F(t)));
+          (r("vulture")("WI8uadyTgdvSZ7r_WCeXbQgGZPk="), l(O(t)));
         };
       return (
         e.addEventListener("message", s),
@@ -414,7 +448,7 @@ __d(
         }
       );
     }
-    async function P(e) {
+    async function N(e) {
       if (
         (r("vulture")("86n4XmaSgQHIVF55fZMUkRT21dI="), e instanceof ArrayBuffer)
       )
@@ -423,7 +457,7 @@ __d(
         return new Uint8Array(await e.arrayBuffer());
       throw r("err")("RA-TLS WebSocket returned non-binary data");
     }
-    function N(e, t, n, o) {
+    function M(e, t, n, o) {
       if ((r("vulture")("XssDGqQ_C1Fb5nwEaWmyTLzM_UY="), t.length === 0))
         return 0;
       try {
@@ -433,13 +467,13 @@ __d(
       }
       return t.length;
     }
-    function M(e, t, n) {
+    function w(e, t, n) {
       return (
         r("vulture")("UzwcWQ6b3D3RIBbujgODXffTr2U="),
         {
           attestationBundleCount: n.attestationBundleCount,
           clientPolicy: e,
-          endpoint: b,
+          endpoint: v,
           finalAdditionalErrorCode: t.finalAdditionalErrorCode,
           handshakeSteps: t.handshakeSteps,
           localServiceTransparencyStreamCount:
@@ -450,23 +484,23 @@ __d(
         }
       );
     }
-    function w(e) {
+    function A(e) {
       var t = e.getLocalServiceTransparencyReport();
       return {
         attestationBundleCount: e.getAttestationBundles().length,
         localServiceTransparencyStreamCount: Object.keys(t).length,
       };
     }
-    function A(e, t) {
+    function F(e, t) {
       e != null && e.readyState !== WebSocket.CLOSED && e.close();
     }
-    function F(e) {
+    function O(e) {
       return (
         r("vulture")("AI-uJmOC6CCmrr4R6_RGAuMQH0M="),
-        r("err")("RA-TLS WebSocket closed " + J(e))
+        r("err")("RA-TLS WebSocket closed " + Z(e))
       );
     }
-    function O(e) {
+    function B(e) {
       try {
         var t = new URL(e),
           n = [];
@@ -480,14 +514,14 @@ __d(
           nodeTokenPresent: r != null && r.length > 0,
           pathname: t.pathname,
           protocol: t.protocol,
-          redacted: b,
+          redacted: v,
           searchParamNames: n.sort(),
         };
       } catch (e) {
-        return { error: te(e), redacted: b };
+        return { error: ne(e), redacted: v };
       }
     }
-    function B(e) {
+    function W(e) {
       return (
         r("vulture")("Ns0V1JtATt1fhoe6I_osHWmV-QI="),
         e == null
@@ -496,12 +530,12 @@ __d(
               binaryType: e.binaryType,
               bufferedAmount: e.bufferedAmount,
               readyState: e.readyState,
-              readyStateName: Z(e.readyState),
-              url: b,
+              readyStateName: ee(e.readyState),
+              url: v,
             }
       );
     }
-    function W(e) {
+    function q(e) {
       return (
         r("vulture")("tqfx8Q70_07pBY8IqW9Uv-Xz5Ro="),
         {
@@ -512,20 +546,20 @@ __d(
         }
       );
     }
-    function q(e) {
+    function U(e) {
       return (
         r("vulture")("AFhW6LGW9qs_RTT7KIm-RiywfGg="),
         {
           additionalErrorCode: e.additionalErrorCode,
-          recvBuffer: K(e.recvBuffer),
-          sendBuffer: K(e.sendBuffer),
+          recvBuffer: Q(e.recvBuffer),
+          sendBuffer: Q(e.sendBuffer),
           state: e.state,
-          stateName: ee(e.state),
-          transparencyReportDataBuffer: K(e.transparencyReportDataBuffer),
+          stateName: te(e.state),
+          transparencyReportDataBuffer: Q(e.transparencyReportDataBuffer),
         }
       );
     }
-    function U(e, t) {
+    function V(e, t) {
       var n = Date.now();
       return {
         currentPhase: "created",
@@ -536,7 +570,7 @@ __d(
         startedAtMs: n,
       };
     }
-    function V(e, t, n) {
+    function H(e, t, n) {
       var r = Date.now(),
         o = r - e.phaseStartedAtMs,
         a = r - e.startedAtMs;
@@ -546,46 +580,46 @@ __d(
         (e.currentPhase = t),
         (e.phaseStartedAtMs = r));
     }
-    function H(e, t, n, r, o, a, i) {}
-    function G(e) {
+    function G(e, t, n, r, o, a, i) {}
+    function z(e) {
       return babelHelpers.extends(
-        { bytes: K(e) },
+        { bytes: Q(e) },
         o("WAWebDebugTlsRecordParser").parseTLSRecords(e),
       );
     }
-    function z(e) {
+    function j(e) {
       if (e == null) return null;
       try {
-        return j(e.getState());
+        return K(e.getState());
       } catch (e) {
-        return { error: te(e), state: null, stateName: "unavailable" };
+        return { error: ne(e), state: null, stateName: "unavailable" };
       }
     }
-    function j(e) {
-      return { state: e, stateName: ee(e) };
-    }
     function K(e) {
+      return { state: e, stateName: te(e) };
+    }
+    function Q(e) {
       r("vulture")("qHN_gqNAg98GSDNDPh1tmfBtN-Q=");
-      var t = Math.min(e.length, h);
-      if (e.length <= h)
-        return { length: e.length, previewHex: Q(e, 0, t), previewLength: t };
-      var n = Math.max(t, e.length - h);
+      var t = Math.min(e.length, y);
+      if (e.length <= y)
+        return { length: e.length, previewHex: X(e, 0, t), previewLength: t };
+      var n = Math.max(t, e.length - y);
       return {
         length: e.length,
-        previewHex: Q(e, 0, t),
+        previewHex: X(e, 0, t),
         previewLength: t,
-        tailHex: Q(e, n, e.length),
+        tailHex: X(e, n, e.length),
         tailLength: e.length - n,
         truncatedBytes: n - t,
       };
     }
-    function Q(e, t, n) {
+    function X(e, t, n) {
       r("vulture")("m1uCPLbe5rUd_U3-bH96sqlUDJg=");
       for (var o = [], a = t; a < n; a++)
         o.push(e[a].toString(16).padStart(2, "0"));
       return o.join("");
     }
-    function X(e) {
+    function Y(e) {
       return (
         r("vulture")("OjDg7AMacALjVx_3qe8iGrFMWsw="),
         e instanceof ArrayBuffer
@@ -595,7 +629,7 @@ __d(
             : typeof e
       );
     }
-    function Y(e) {
+    function J(e) {
       return (
         r("vulture")("SP5O8hczvOr2FSnm6WFjbdVHrUE="),
         CloseEvent !== void 0 && e instanceof CloseEvent
@@ -608,10 +642,10 @@ __d(
           : { type: e.type }
       );
     }
-    function J(e) {
+    function Z(e) {
       var t;
       r("vulture")("-ILB6KCusNt_azA0T9EKbVxmEBE=");
-      var n = Y(e);
+      var n = J(e);
       return n.code == null
         ? n.type
         : n.type +
@@ -622,23 +656,23 @@ __d(
             " reason=" +
             ((t = n.reason) != null ? t : "");
     }
-    function Z(e) {
+    function ee(e) {
       var t;
       return (
         r("vulture")("Hp89HkHB58cYcA7UN0SjsvUBqoA="),
-        (t = y[e]) != null ? t : "UNKNOWN"
+        (t = C[e]) != null ? t : "UNKNOWN"
       );
     }
-    function ee(e) {
-      var t;
-      return (t = C[e]) != null ? t : "UNKNOWN";
-    }
     function te(e) {
+      var t;
+      return (t = b[e]) != null ? t : "UNKNOWN";
+    }
+    function ne(e) {
       return e instanceof Error
         ? { message: e.message, name: e.name, stack: e.stack }
         : { message: String(e) };
     }
-    ((l.checkTheiaRaTlsHandshake = S), (l.openTheiaRaTlsConnection = R));
+    ((l.checkTheiaRaTlsHandshake = R), (l.openTheiaRaTlsConnection = L));
   },
   98,
 );

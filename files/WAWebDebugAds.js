@@ -35,9 +35,7 @@ __d(
     function c() {
       return o("WAWebFetchAdAccountToken")
         .fetchToken(!0)
-        .then(function (e) {
-          r("vulture")("s63jJ1PGqWTGm2bnH-f3p06vy78=");
-        });
+        .then(function (e) {});
     }
     ((c.doc = "Fetch ad account token"), (c.paramsToExecute = []));
     function d(e) {

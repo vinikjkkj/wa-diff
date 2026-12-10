@@ -1540,27 +1540,29 @@ __d(
       });
     }
     function Et(e, t) {
-      var n;
+      var n, o;
       r("AdsInterfacesLogger").log({
         data: babelHelpers.extends(
           {},
           St(e, "AdsConnectedSourcesLeadGenX2PShowProductsToggle", {
             is_enabled: t,
+            variant: (n = e.variant) != null ? n : void 0,
           }),
-          ((n = {}), (n.is_enabled = t), n),
+          ((o = {}), (o.is_enabled = t), o),
         ),
         eventName: "ads_connected_sources_x2p_show_products_state",
       });
     }
     function kt(e, t) {
-      var n;
+      var n, o;
       r("AdsInterfacesLogger").log({
         data: babelHelpers.extends(
           {},
           St(e, "AdsConnectedSourcesLeadGenX2PShowProductsToggle", {
             is_enabled: t,
+            variant: (n = e.variant) != null ? n : void 0,
           }),
-          ((n = {}), (n.is_enabled = t), n),
+          ((o = {}), (o.is_enabled = t), o),
         ),
         eventName: "ads_connected_sources_x2p_show_products_toggle",
       });

@@ -29,13 +29,14 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e,
       s,
-      u = 400,
-      c = "invalid-participant",
-      d = "missing-participant-result",
-      m = 0,
-      p = -1,
-      _ = -2,
-      f = (function (e) {
+      u,
+      c = 400,
+      d = "invalid-participant",
+      m = "missing-participant-result",
+      p = 0,
+      _ = -1,
+      f = -2,
+      g = (function (e) {
         function t(t, n) {
           var r;
           return (
@@ -47,7 +48,7 @@ __d(
         }
         return (babelHelpers.inheritsLoose(t, e), t);
       })(o("WACustomError").CustomError),
-      g = (function (e) {
+      h = (function (e) {
         function t(t, n) {
           var r;
           return (
@@ -59,20 +60,20 @@ __d(
         }
         return (babelHelpers.inheritsLoose(t, e), t);
       })(o("WACustomError").CustomError);
-    function h(e) {
+    function y(e) {
       return e instanceof o("WAWebMiscErrors").ActionError
-        ? p
-        : e instanceof g
-          ? e.message === c
-            ? p
-            : e.message === d
-              ? _
+        ? _
+        : e instanceof h
+          ? e.message === d
+            ? _
+            : e.message === m
+              ? f
               : e.status
-          : e instanceof f
+          : e instanceof g
             ? e.status
-            : m;
+            : p;
     }
-    async function y(e) {
+    async function C(e) {
       var t = o("WAWebStateUtils").unproxy(e),
         n = (
           await (
@@ -91,7 +92,7 @@ __d(
         merge: !0,
       });
     }
-    var C = async function (t, n, r) {
+    var b = async function (t, n, r) {
         var e = o("WAWebStateUtils").unproxy(t);
         try {
           var a = await (
@@ -102,7 +103,7 @@ __d(
                   ).membershipApprovalRequestAction
                 : o("WAWebGroupMembershipRequestsActionJob")
                     .membershipApprovalRequestAction
-            )(e.id, [S(e, n)], r),
+            )(e.id, [R(e, n)], r),
             i = a[0],
             l = i.error,
             s = i.phoneNumber,
@@ -111,7 +112,7 @@ __d(
           if (l != null) {
             var d = l.name,
               m = l.value;
-            throw new g(Number(m.error), d);
+            throw new h(Number(m.error), d);
           }
           var p = o(
             "WAWebUsernameGatingUtils",
@@ -151,18 +152,18 @@ __d(
             ]));
         } catch (e) {
           throw e instanceof o("WAWebBackendErrors").ServerStatusCodeError
-            ? new f(e.status, e.message)
+            ? new g(e.status, e.message)
             : e;
         }
       },
-      b = async function (n, a, i) {
+      v = async function (n, a, i) {
         var t = o("WAWebStateUtils").unproxy(n);
         try {
           var l = a.map(function (e) {
-              return v(t, e);
+              return S(t, e);
             }),
             s = l.filter(Boolean),
-            d =
+            u =
               s.length > 0
                 ? await (
                     o("WAWebBackendRuntime").isWebDiBackendEnabled()
@@ -175,19 +176,19 @@ __d(
                   )(t.id, s, i)
                 : [],
             m = new Map();
-          d.forEach(function (e) {
+          u.forEach(function (e) {
             (m.set(e.wid.toString(), e),
               e.phoneNumber != null && m.set(e.phoneNumber.toString(), e));
           });
           var p = a.map(function (e, t) {
             var n = l[t];
             if (n == null)
-              return { error: new g(u, c), request: e, response: null };
-            var r = d.length === 1 && a.length === 1 ? d[0] : E(m, n);
-            return { error: L(r), request: e, response: r };
+              return { error: new h(c, d), request: e, response: null };
+            var r = u.length === 1 && a.length === 1 ? u[0] : k(m, n);
+            return { error: E(r), request: e, response: r };
           });
           return (
-            await R(
+            await L(
               p
                 .map(function (e) {
                   var t = e.error,
@@ -214,13 +215,13 @@ __d(
           );
         } catch (e) {
           throw e instanceof o("WAWebBackendErrors").ServerStatusCodeError
-            ? new f(e.status, e.message)
+            ? new g(e.status, e.message)
             : e;
         }
       };
-    function v(e, t) {
+    function S(e, t) {
       try {
-        return S(e, t);
+        return R(e, t);
       } catch (e) {
         return (
           o("WALogger")
@@ -235,19 +236,29 @@ __d(
         );
       }
     }
-    function S(e, t) {
+    function R(e, t) {
       var n,
         r = o("WAWebWidFactory").asUserWidOrThrow(t.id);
-      return r.isFbidBot()
-        ? { phoneNumber: r }
-        : o("WAWebGroupMutationParticipantUtils").getGroupMutationParticipant(
-            t.contact,
-            ((n = e.groupMetadata) == null ? void 0 : n.isLidAddressingMode) ===
-              !0,
-            "membershipApprovalRequest",
-          );
+      if (r.isFbidBot()) return { phoneNumber: r };
+      var a = o(
+        "WAWebGroupMutationParticipantUtils",
+      ).lookUpGroupMutationParticipant(
+        t.contact,
+        ((n = e.groupMetadata) == null ? void 0 : n.isLidAddressingMode) === !0,
+      );
+      return a.type === "found"
+        ? a.participant
+        : (o("WALogger").WARN(
+            u ||
+              (u = babelHelpers.taggedTemplateLiteralLoose([
+                "membershipApprovalRequest: sending the requester's id alone, no ",
+                "",
+              ])),
+            a.identifier,
+          ),
+          r.isLid() ? { lid: r } : { phoneNumber: r });
     }
-    async function R(e) {
+    async function L(e) {
       if (e.length !== 0) {
         if (
           o("WAWebUsernameGatingUtils").lidGroupMigrationNonMemberIQEnabled()
@@ -297,12 +308,12 @@ __d(
           ));
       }
     }
-    function L(e) {
-      if (e == null) return new g(0, d);
+    function E(e) {
+      if (e == null) return new h(0, m);
       var t = e.error;
-      return t != null ? new g(Number(t.value.error), t.name) : null;
+      return t != null ? new h(Number(t.value.error), t.name) : null;
     }
-    function E(e, t) {
+    function k(e, t) {
       var n,
         r = t.lid,
         o = t.phoneNumber;
@@ -312,21 +323,21 @@ __d(
           ? e.get(o.toString())
           : null;
     }
-    async function k(e, t, n, r) {
+    async function I(e, t, n, r) {
       var a = await o(
           "WAWebSentGroupAgentRequests",
         ).recordSentGroupAgentRequests(e.id, [t.id], "approval"),
         i = self.performance.now(),
         l = !0;
       try {
-        await C(
+        await b(
           e,
           t,
           o("WAWebGroupMembershipRequestsActionJob")
             .MembershipApprovalRequestAction.Approve,
         );
       } catch (n) {
-        throw ((l = !1), x(e, a, [t.id], n), n);
+        throw ((l = !1), $(e, a, [t.id], n), n);
       } finally {
         var s = self.performance.now() - i;
         o("WAWebGroupJoinRequestMetricUtils").logMembershipRequestApprove({
@@ -346,7 +357,7 @@ __d(
         [t.id],
       );
     }
-    async function I(e, t, n, r, a) {
+    async function T(e, t, n, r, a) {
       var i = t.map(function (e) {
           var t = e.id;
           return t;
@@ -360,7 +371,7 @@ __d(
         u = null;
       try {
         return (
-          (u = await b(
+          (u = await v(
             e,
             t,
             o("WAWebGroupMembershipRequestsActionJob")
@@ -385,7 +396,7 @@ __d(
           u
         );
       } catch (t) {
-        throw (x(e, l, i, t), t);
+        throw ($(e, l, i, t), t);
       } finally {
         var c = self.performance.now() - s,
           d = u,
@@ -411,11 +422,11 @@ __d(
             });
       }
     }
-    async function T(e, t, n, r) {
+    async function D(e, t, n, r) {
       var a = self.performance.now(),
         i = !0;
       try {
-        await C(
+        await b(
           e,
           t,
           o("WAWebGroupMembershipRequestsActionJob")
@@ -434,12 +445,12 @@ __d(
         });
       }
     }
-    async function D(e, t, n, r, a) {
+    async function x(e, t, n, r, a) {
       var i = self.performance.now(),
         l = null;
       try {
         return (
-          (l = await b(
+          (l = await v(
             e,
             t,
             o("WAWebGroupMembershipRequestsActionJob")
@@ -471,13 +482,13 @@ __d(
             });
       }
     }
-    function x(e, t, n, r) {
-      (r instanceof f || r instanceof g) &&
+    function $(e, t, n, r) {
+      (r instanceof g || r instanceof h) &&
         o(
           "WAWebIncompatibleAgentRequestsRejectTriggers",
         ).startIncompatibleAgentRequestRejectsAfterAnswer(e.id, t, n, []);
     }
-    async function $(e) {
+    async function P(e) {
       var t = self.performance.now(),
         n = !0,
         r = o("WAWebUsernameGatingUtils").lidGroupMigrationNonMemberIQEnabled(),
@@ -499,13 +510,13 @@ __d(
         if (s != null) {
           var u = s.name,
             c = s.value;
-          throw new g(Number(c.error), u);
+          throw new h(Number(c.error), u);
         }
       } catch (e) {
         throw (
           (n = !1),
           e instanceof o("WAWebBackendErrors").ServerStatusCodeError
-            ? new f(e.status, e.message)
+            ? new g(e.status, e.message)
             : e
         );
       } finally {
@@ -517,15 +528,15 @@ __d(
         });
       }
     }
-    ((l.GroupError = f),
-      (l.RequestError = g),
-      (l.getJoinRequestDecisionErrorCode = h),
-      (l.readMembershipApprovalRequestsFromDB = y),
-      (l.approveMembershipApprovalRequest = k),
-      (l.approveMembershipApprovalRequests = I),
-      (l.rejectMembershipApprovalRequest = T),
-      (l.rejectMembershipApprovalRequests = D),
-      (l.cancelMembershipApprovalRequest = $));
+    ((l.GroupError = g),
+      (l.RequestError = h),
+      (l.getJoinRequestDecisionErrorCode = y),
+      (l.readMembershipApprovalRequestsFromDB = C),
+      (l.approveMembershipApprovalRequest = I),
+      (l.approveMembershipApprovalRequests = T),
+      (l.rejectMembershipApprovalRequest = D),
+      (l.rejectMembershipApprovalRequests = x),
+      (l.cancelMembershipApprovalRequest = P));
   },
   98,
 );

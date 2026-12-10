@@ -222,6 +222,7 @@ __d(
             {
               failureCount: t.length - fe(m, d),
               savedContacts: [],
+              savedRows: [],
               successCount: 0,
             },
           ),
@@ -442,28 +443,30 @@ __d(
       }
     }
     function B(e, t, n, a, i) {
-      var l = [],
-        s = i.failureCount,
-        u = i.successCount;
+      var l,
+        s = [],
+        u = [],
+        c = i.failureCount,
+        d = i.successCount;
       return (
         t.forEach(function (t, i) {
-          var c,
-            d = e[i],
-            m = d.rowIndex,
-            _ = (c = a.get(m)) != null ? c : 1;
+          var l,
+            m = e[i],
+            _ = m.rowIndex,
+            f = (l = a.get(_)) != null ? l : 1;
           if (t.status === "fulfilled") {
-            var f = n.get(d);
-            (f != null &&
-              (t.value.wasNewContact ||
-                (f.wasNewProfile && t.value.profileResult === "written")) &&
-              l.push({
-                chatJid: f.chatJid,
-                rowIndex: m,
+            var g = n.get(m);
+            if (g != null) {
+              var h = {
+                chatJid: g.chatJid,
+                rowIndex: _,
                 wasNewContact: t.value.wasNewContact,
                 wasNewProfile:
-                  f.wasNewProfile && t.value.profileResult === "written",
-              }),
-              (u += _));
+                  g.wasNewProfile && t.value.profileResult === "written",
+              };
+              (u.push(h), (h.wasNewContact || h.wasNewProfile) && s.push(h));
+            }
+            d += f;
             return;
           }
           (o("WALogger")
@@ -473,16 +476,17 @@ __d(
                   "[cm:import] save failed for row ",
                   "",
                 ])),
-              m,
+              _,
             )
             .catching(r("getErrorSafe")(t.reason))
             .sendLogs("cm-import-save-row-failed"),
-            (s += _));
+            (c += f));
         }),
         {
-          failureCount: s,
-          savedContacts: [].concat(i.savedContacts, l),
-          successCount: u,
+          failureCount: c,
+          savedContacts: [].concat(i.savedContacts, s),
+          savedRows: [].concat((l = i.savedRows) != null ? l : [], u),
+          successCount: d,
         }
       );
     }

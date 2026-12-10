@@ -1,6 +1,7 @@
 __d(
   "WAWebVoipInit",
   [
+    "WACustomError",
     "WALogger",
     "WAPromiseTimeout",
     "WAResolvable",
@@ -15,6 +16,7 @@ __d(
     "WAWebPageVisibilityRecency",
     "WAWebUserPrefsGeneral",
     "WAWebUserPrefsMeUser",
+    "WAWebVisibilityAwareTimeout",
     "WAWebVoipBackgroundWarmConditions",
     "WAWebVoipBootInitDecision",
     "WAWebVoipBrowserAudioStatus",
@@ -68,30 +70,35 @@ __d(
       T,
       D,
       x,
-      $ = (e = n("cr:17219")) != null ? e : {},
-      P = $.getWindowsBridge,
-      N = 1,
-      M = 5e3,
-      w = 60 * 1e3,
+      $,
+      P,
+      N = (e = n("cr:17219")) != null ? e : {},
+      M = N.getWindowsBridge,
+      w = 1,
       A = 5e3,
-      F,
-      O = "prewarm",
-      B = null,
-      W = null,
-      q = null,
-      U = null,
-      V = !1,
-      H = !1,
+      F = 300 * 1e3,
+      O = 1500 * 1e3,
+      B = 60 * 1e3,
+      W = 5e3,
+      q,
+      U = 0,
+      V = "prewarm",
+      H = null,
       G = null,
-      z = 0,
+      z = null,
       j = null,
-      K = null,
-      Q = 0,
-      X = !1,
-      Y = !1,
-      J = 0,
-      Z = null;
-    async function ee(e, t, n, r, a) {
+      K = !1,
+      Q = !1,
+      X = null,
+      Y = 0,
+      J = null,
+      Z = null,
+      ee = 0,
+      te = !1,
+      ne = !1,
+      re = 0,
+      oe = null;
+    async function ae(e, t, n, r, a) {
       e === void 0 && (e = "prewarm");
       var i = o("WAWebUserPrefsMeUser").getMaybeMeDeviceLid();
       if (i == null) {
@@ -101,111 +108,111 @@ __d(
               "voip: init skipped, selfLid not available yet",
             ])),
         ),
-          (V = !0),
+          (K = !0),
           o(
             "WAWebVoipInitEventEmitter",
           ).VoipInitEventEmitter.triggerVoipInitFailure());
         return;
       }
-      if (!i.equals(F))
-        ((F = i),
-          (O = e),
-          ve(),
-          (B = t),
-          (W = n),
-          (q = r),
-          (U = a),
-          await se(i));
+      if (!i.equals(q))
+        ((q = i),
+          (V = e),
+          Ie(),
+          (H = t),
+          (G = n),
+          (z = r),
+          (j = a),
+          await _e(i));
       else {
         if (t != null) {
-          var l = O === "prewarm" ? "prewarm_owned" : "intent_owned";
+          var l = V === "prewarm" ? "prewarm_owned" : "intent_owned";
           o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
             function () {
               o("WAWebCoreActionsODS").logCallVoipBootInitFired(l);
             },
           );
         }
-        le && (await le.promise, Be(e) && (await ee(e, t, n, r, a)));
+        me && (await me.promise, Ge(e) && (await ae(e, t, n, r, a)));
       }
     }
-    function te() {
+    function ie() {
       return (
         o(
           "WAWebVoipInitEventEmitter",
         ).VoipInitEventEmitter.getDidVoipInitError() &&
-        V &&
-        z < be()
+        K &&
+        Y < ke()
       );
     }
-    async function ne() {
-      if (K != null) return await K;
-      var e = ie();
-      K = e;
+    async function le() {
+      if (Z != null) return await Z;
+      var e = de();
+      Z = e;
       try {
         return await e;
       } finally {
-        K === e && (K = null);
+        Z === e && (Z = null);
       }
     }
-    async function re(e) {
+    async function se(e) {
       return o(
         "WAWebVoipInitEventEmitter",
       ).VoipInitEventEmitter.getIsVoipInited()
         ? !0
-        : (Xe(),
+        : (nt(),
           o(
             "WAWebVoipWasmArtifactRecoveryEvents",
           ).emitVoipWasmArtifactRecovered(),
-          await ae({ artifact_recovery_attempt: e }));
+          await ce({ artifact_recovery_attempt: e }));
     }
-    async function oe(e, t) {
+    async function ue(e, t) {
       return o(
         "WAWebVoipInitEventEmitter",
       ).VoipInitEventEmitter.getIsVoipInited()
         ? !0
-        : await ae({ init_recovery_attempt: e }, t);
+        : await ce({ init_recovery_attempt: e }, t);
     }
-    async function ae(e, t) {
+    async function ce(e, t) {
       if (
         (t === void 0 && (t = o("WAWebBoolFunc").returnTrue),
-        le != null &&
-          (await le.promise,
+        me != null &&
+          (await me.promise,
           o(
             "WAWebVoipInitEventEmitter",
           ).VoipInitEventEmitter.getIsVoipInited()))
       )
         return !0;
       if (!t()) return !1;
-      ((F = null),
+      ((q = null),
         o(
           "WAWebVoipInitEventEmitter",
         ).VoipInitEventEmitter.markVoipInitUntried(),
-        (G = e));
+        (X = e));
       try {
-        await ee(O);
+        await ae(V);
       } finally {
-        G = null;
+        X = null;
       }
       return o(
         "WAWebVoipInitEventEmitter",
       ).VoipInitEventEmitter.getIsVoipInited();
     }
-    async function ie() {
+    async function de() {
       if (
-        le &&
-        (await le.promise,
+        me &&
+        (await me.promise,
         o("WAWebVoipInitEventEmitter").VoipInitEventEmitter.getIsVoipInited())
       )
         return !0;
-      if (!te())
+      if (!ie())
         return o(
           "WAWebVoipInitEventEmitter",
         ).VoipInitEventEmitter.getIsVoipInited();
       var e = o("WAWebUserPrefsMeUser").getMaybeMeDeviceLid();
       if (e == null) return !1;
-      (z++,
+      (Y++,
         r("WAWebODS").incr("web.call.voip_init.retry_attempt"),
-        (F = e),
+        (q = e),
         o("WALogger").LOG(
           u ||
             (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -213,13 +220,13 @@ __d(
               " max=",
               "",
             ])),
-          z,
-          be(),
+          Y,
+          ke(),
         ));
-      var t = Q,
-        n = await je();
+      var t = ee,
+        n = await Ze();
       if (
-        t !== Q ||
+        t !== ee ||
         o("WAWebVoipInitEventEmitter").VoipInitEventEmitter.getIsVoipInited()
       ) {
         var a;
@@ -230,7 +237,7 @@ __d(
                 "voip: skip retry, a newer init started in idle wait",
               ])),
           ),
-          await ((a = le) == null ? void 0 : a.promise),
+          await ((a = me) == null ? void 0 : a.promise),
           o("WAWebVoipInitEventEmitter").VoipInitEventEmitter.getIsVoipInited()
         );
       }
@@ -245,7 +252,7 @@ __d(
           ),
           o("WAWebVoipInitEventEmitter").VoipInitEventEmitter.getIsVoipInited()
         );
-      await se(e, !0, n);
+      await _e(e, !0, n);
       var l = o(
         "WAWebVoipInitEventEmitter",
       ).VoipInitEventEmitter.getIsVoipInited();
@@ -253,17 +260,59 @@ __d(
         l
           ? r("WAWebODS").incr("web.call.voip_init.retry_success")
           : (r("WAWebODS").incr("web.call.voip_init.retry_failure"),
-            te() || r("WAWebODS").incr("web.call.voip_init.retry_exhausted")),
+            ie() || r("WAWebODS").incr("web.call.voip_init.retry_exhausted")),
         l
       );
     }
-    var le = null;
-    async function se(e, t, n) {
+    var me = null;
+    function pe(e, t) {
+      var n = !1;
+      return new Promise(function (a, i) {
+        var l = o("WAWebVisibilityAwareTimeout").startVisibilityAwareTimeout({
+          foregroundMs: F,
+          absoluteMs: O,
+          onTimeout: function () {
+            ((n = !0),
+              r("WAWebODS").incr("web.call.voip_init.backstop_timeout"),
+              i(
+                new (o("WACustomError").TimeoutError)(
+                  "voip: init backstop timeout",
+                ),
+              ));
+          },
+        });
+        e.then(
+          function (e) {
+            if (n) {
+              t();
+              return;
+            }
+            (l.cancel(), a(e));
+          },
+          function (e) {
+            if (n) {
+              o("WALogger")
+                .WARN(
+                  m ||
+                    (m = babelHelpers.taggedTemplateLiteralLoose([
+                      "voip: init rejected after backstop timeout, ignoring late failure",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e))
+                .sendLogs("voip-init-late-rejection-after-backstop");
+              return;
+            }
+            (l.cancel(), i(e));
+          },
+        );
+      });
+    }
+    async function _e(e, t, n) {
       if (
         (t === void 0 && (t = !1),
         o("WALogger").LOG(
-          m ||
-            (m = babelHelpers.taggedTemplateLiteralLoose([
+          p ||
+            (p = babelHelpers.taggedTemplateLiteralLoose([
               "voip: init after me_ready",
             ])),
         ),
@@ -274,8 +323,8 @@ __d(
         ))
       ) {
         if (
-          le &&
-          (await le.promise,
+          me &&
+          (await me.promise,
           o(
             "WAWebVoipInitEventEmitter",
           ).VoipInitEventEmitter.getIsVoipInited() ||
@@ -284,35 +333,36 @@ __d(
             ).VoipInitEventEmitter.getDidVoipInitError())
         ) {
           o("WALogger").LOG(
-            p ||
-              (p = babelHelpers.taggedTemplateLiteralLoose([
+            _ ||
+              (_ = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: init already done, ignoring duplicate call",
               ])),
           );
           return;
         }
-        le = new (o("WAResolvable").Resolvable)();
-        var a = B,
-          i = Ne(a, t);
+        me = new (o("WAResolvable").Resolvable)();
+        var a = ++U,
+          i = H,
+          l = Be(i, t);
         (!t &&
-          a != null &&
+          i != null &&
           o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
             function () {
-              o("WAWebCoreActionsODS").logCallVoipBootInitFired(a.reason);
+              o("WAWebCoreActionsODS").logCallVoipBootInitFired(i.reason);
             },
           ),
-          o("WAWebVoipQplHelpers").startVoipInitQpl(Te()),
-          i || o("WAWebVoipInitOutcomeLog").logVoipInitAttemptOnce(De(a)),
-          Se(t, n),
-          Re(),
-          Ee(t));
+          o("WAWebVoipQplHelpers").startVoipInitQpl(Me()),
+          l || o("WAWebVoipInitOutcomeLog").logVoipInitAttemptOnce(we(i)),
+          Te(t, n),
+          De(),
+          $e(t));
         try {
-          var l, s, u;
+          var s, u, c;
           if (
             (o(
               "WAWebVoipInitEventEmitter",
             ).VoipInitEventEmitter.markVoipInitAttemptStarted(
-              O === "prewarm" &&
+              V === "prewarm" &&
                 (!t ||
                   o(
                     "WAWebVoipInitEventEmitter",
@@ -320,12 +370,12 @@ __d(
             ),
             o(
               "WAWebVoipInitEventEmitter",
-            ).VoipInitEventEmitter.markVoipInitTrigger(De(a)),
+            ).VoipInitEventEmitter.markVoipInitTrigger(we(i)),
             o("WAWebVoipGatingUtils").isUnsupportedBrowserForWebCalling())
           ) {
             (o("WALogger").LOG(
-              _ ||
-                (_ = babelHelpers.taggedTemplateLiteralLoose([
+              f ||
+                (f = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: init skipped due to unsupported browser",
                 ])),
             ),
@@ -333,30 +383,30 @@ __d(
               o("WAWebVoipQplHelpers").endVoipInitQplFail(
                 "unsupported_browser",
               ),
-              (V = !1),
+              (K = !1),
               o(
                 "WAWebVoipInitEventEmitter",
               ).VoipInitEventEmitter.triggerVoipInitFailure());
             return;
           }
-          (Ue(),
+          (Ke(),
             o(
               "WAWebVoipBrowserAudioStatus",
             ).preDetectBrowserAudioCapabilities(),
-            Qe());
-          var c = await o("WAWebVoipStackInterface").getVoipStackInterface();
-          if ((c == null ? void 0 : c.type) === "windows") {
-            var d = null;
+            tt());
+          var d = await o("WAWebVoipStackInterface").getVoipStackInterface();
+          if ((d == null ? void 0 : d.type) === "windows") {
+            var m = null;
             try {
-              d = await o("WAPromiseTimeout").promiseTimeout(
+              m = await o("WAPromiseTimeout").promiseTimeout(
                 o("WAWebCountryCodeUtils").getMyCallingCode(),
-                M,
+                A,
               );
             } catch (e) {
               o("WALogger")
                 .WARN(
-                  f ||
-                    (f = babelHelpers.taggedTemplateLiteralLoose([
+                  g ||
+                    (g = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: getMyCallingCode failed or timed out, using fallback: ",
                       "",
                     ])),
@@ -365,12 +415,12 @@ __d(
                 .sendLogs("voip-get-self-country-code-failed");
             }
             try {
-              await c.setSelfCountryCode(d != null ? d : "");
+              await d.setSelfCountryCode(m != null ? m : "");
             } catch (e) {
               o("WALogger")
                 .WARN(
-                  g ||
-                    (g = babelHelpers.taggedTemplateLiteralLoose([
+                  h ||
+                    (h = babelHelpers.taggedTemplateLiteralLoose([
                       "voip: setSelfCountryCode failed, continuing init: ",
                       "",
                     ])),
@@ -379,150 +429,175 @@ __d(
                 .sendLogs("voip-set-self-country-code-failed");
             }
           }
-          var C = o("WAWebUserPrefsMeUser").getMaybeMeDevicePn(),
-            b = C != null && !C.isLid() ? C : null,
-            v = b != null ? o("WAWebWidFactory").asUserWidOrThrow(b) : null,
-            S =
-              c == null
+          var v = o("WAWebUserPrefsMeUser").getMaybeMeDevicePn(),
+            S = v != null && !v.isLid() ? v : null,
+            R = S != null ? o("WAWebWidFactory").asUserWidOrThrow(S) : null,
+            L =
+              d == null
                 ? void 0
-                : c.voipInit(
-                    (l = b == null ? void 0 : b.toString({ legacy: !0 })) !=
-                      null
-                      ? l
-                      : "",
-                    (s = v == null ? void 0 : v.toString({ legacy: !0 })) !=
+                : d.voipInit(
+                    (s = S == null ? void 0 : S.toString({ legacy: !0 })) !=
                       null
                       ? s
                       : "",
-                    e.toString({ legacy: !0 }),
-                  );
-          if (
-            (await Promise.all([
-              S,
-              c == null
-                ? void 0
-                : c.setHideMyIp(
-                    (u = o("WAWebUserPrefsGeneral").getUserPrivacySettings()
-                      .disallowAllP2p) != null
+                    (u = R == null ? void 0 : R.toString({ legacy: !0 })) !=
+                      null
                       ? u
+                      : "",
+                    e.toString({ legacy: !0 }),
+                  ),
+            E = !1,
+            k = function () {
+              if (!E) {
+                if (((E = !0), (d == null ? void 0 : d.type) === "web"))
+                  var e = new (o("WAWebCallWamEvent").CallWamEvent)(),
+                    t = new (o(
+                      "WAWebJoinableCallWamEvent",
+                    ).JoinableCallWamEvent)();
+                try {
+                  o("WAWebVoipNetworkMedium").startNetworkMediumMonitoring();
+                } catch (e) {
+                  o("WALogger").WARN(
+                    y ||
+                      (y = babelHelpers.taggedTemplateLiteralLoose([
+                        "voip: network medium monitoring failed to start: ",
+                        "",
+                      ])),
+                    e,
+                  );
+                }
+                if (
+                  ((d == null ? void 0 : d.type) === "web" &&
+                    o("WAWebVoipCrashRecovery").initCrashRecovery(),
+                  (d == null ? void 0 : d.type) === "windows")
+                ) {
+                  var n;
+                  M == null ||
+                    (n = M(
+                      r("WAWebWindowsHybridBridgeInitiator").WAWebVoipInit,
+                    )) == null ||
+                    (n = n.voip) == null ||
+                    n.setHandlers(d.callbacks);
+                }
+                (We(l),
+                  o("WAWebVoipInitOutcomeLog").logVoipInitReadyOnce(Ae(i)),
+                  Ie(),
+                  qe(l),
+                  o("WAWebVoipQplHelpers").endVoipInitQplSuccess({
+                    bool: { download_only: !1 },
+                  }));
+              }
+            };
+          (await pe(
+            Promise.all([
+              L,
+              d == null
+                ? void 0
+                : d.setHideMyIp(
+                    (c = o("WAWebUserPrefsGeneral").getUserPrivacySettings()
+                      .disallowAllP2p) != null
+                      ? c
                       : !1,
                   ),
             ]),
-            (c == null ? void 0 : c.type) === "web")
-          )
-            var R = new (o("WAWebCallWamEvent").CallWamEvent)(),
-              L = new (o("WAWebJoinableCallWamEvent").JoinableCallWamEvent)();
-          try {
-            o("WAWebVoipNetworkMedium").startNetworkMediumMonitoring();
-          } catch (e) {
-            o("WALogger").WARN(
-              h ||
-                (h = babelHelpers.taggedTemplateLiteralLoose([
-                  "voip: network medium monitoring failed to start: ",
-                  "",
-                ])),
-              e,
-            );
-          }
-          if (
-            ((c == null ? void 0 : c.type) === "web" &&
-              o("WAWebVoipCrashRecovery").initCrashRecovery(),
-            (c == null ? void 0 : c.type) === "windows")
-          ) {
-            var E;
-            P == null ||
-              (E = P(r("WAWebWindowsHybridBridgeInitiator").WAWebVoipInit)) ==
-                null ||
-              (E = E.voip) == null ||
-              E.setHandlers(c.callbacks);
-          }
-          (Me(i),
-            o("WAWebVoipInitOutcomeLog").logVoipInitReadyOnce(xe(a)),
-            ve(),
-            we(i),
-            o("WAWebVoipQplHelpers").endVoipInitQplSuccess({
-              bool: { download_only: !1 },
-            }));
+            function () {
+              if (a === U)
+                try {
+                  k();
+                } catch (e) {
+                  o("WALogger")
+                    .WARN(
+                      C ||
+                        (C = babelHelpers.taggedTemplateLiteralLoose([
+                          "voip: late init success setup failed",
+                        ])),
+                    )
+                    .catching(r("getErrorSafe")(e))
+                    .sendLogs("voip-late-init-success-setup-failed");
+                }
+            },
+          ),
+            k());
         } catch (e) {
-          o("WAWebVoipQplHelpers").endVoipInitQplFail("init_error", fe(e));
-          var k = e instanceof Error ? e.message : String(e),
-            I =
+          o("WAWebVoipQplHelpers").endVoipInitQplFail("init_error", ve(e));
+          var I = e instanceof Error ? e.message : String(e),
+            T =
               r("WAWebEnvironment").isWindows &&
-              k.includes(
+              I.includes(
                 "Attempted to create Web stack in Windows environment",
               );
-          if (I) {
+          if (T) {
             (o("WALogger").LOG(
-              y ||
-                (y = babelHelpers.taggedTemplateLiteralLoose([
+              b ||
+                (b = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: init skipped on Windows Hybrid due to mis-resolve",
                 ])),
             ),
-              (V = !1),
+              (K = !1),
               o(
                 "WAWebVoipInitEventEmitter",
               ).VoipInitEventEmitter.triggerVoipInitFailure());
             return;
           }
-          ((H = !0), Ae(t, i));
-          var T = ue(e);
-          (Ce(e, T, t), qe(e, i));
-          var D =
-            (T && me()) ||
+          ((Q = !0), Ue(t, l));
+          var D = fe(e);
+          (Ee(e, D, t), je(e, l));
+          var x =
+            (D && ye()) ||
             o(
               "WAWebVoipPthreadGlueFailureTracker",
             ).hasTerminalPthreadGlueFailure();
-          ((V = !D),
-            D &&
+          ((K = !x),
+            x &&
               o("WAWebBackendApi").frontendFireAndForget(
                 "markVoipWasmArtifactUnavailable",
               ),
-            Fe(i, T),
+            Ve(l, D),
             o(
               "WAWebVoipInitEventEmitter",
             ).VoipInitEventEmitter.getDidVoipInitError() &&
-              !te() &&
+              !ie() &&
               o("WAWebVoipInitOutcomeLog").logVoipInitDeadOnce(e),
-            Oe(e),
-            Ue());
+            He(e),
+            Ke());
         } finally {
-          var x;
+          var $;
           (o(
             "WAWebVoipInitEventEmitter",
           ).VoipInitEventEmitter.markVoipInitAttemptEnded(),
-            (x = le) == null || x.resolve(),
-            (le = null));
+            ($ = me) == null || $.resolve(),
+            (me = null));
         }
       }
     }
-    function ue(e) {
+    function fe(e) {
       var t = e instanceof Error ? e.name + ": " + e.message : String(e);
       return (
-        de(t) ||
+        he(t) ||
         t.includes("No EM_ASM constant found") ||
         t.includes(
           o("WAWebVoipWasmArtifactSkewErrors").WORKER_GLUE_BUILD_MISMATCH_TOKEN,
         )
       );
     }
-    var ce = [
+    var ge = [
       /function import requires a callable|imported function does not match the expected type|module is not an object or function/,
       /import object field \'[^\']*\' is not an? (?:Function|Object)|imported function \'[^\']*\' signature mismatch/,
       /import (?:function )?\S+ must be (?:callable|an object)|imported function \S+ signature doesn\'t match/,
     ];
-    function de(e) {
-      return ce.some(function (t) {
+    function he(e) {
+      return ge.some(function (t) {
         return t.test(e);
       });
     }
-    function me() {
+    function ye() {
       try {
         return r("justknobx")._("5809");
       } catch (e) {
         return !0;
       }
     }
-    function pe(e) {
+    function Ce(e) {
       return e.includes("stack interface load timed out")
         ? "stack_interface_load"
         : e.includes("timeout waiting for RPC ready")
@@ -539,11 +614,11 @@ __d(
               ? "worker_glue_load"
               : e.includes("No EM_ASM constant found")
                 ? "wasm_runtime"
-                : e.includes("LinkError") || e.includes("WebAssembly") || de(e)
+                : e.includes("LinkError") || e.includes("WebAssembly") || he(e)
                   ? "wasm_instantiate"
                   : "init";
     }
-    function _e(e) {
+    function be(e) {
       return e.includes(
         o("WAWebVoipWasmArtifactSkewErrors").WORKER_GLUE_BUILD_MISMATCH_TOKEN,
       )
@@ -561,22 +636,22 @@ __d(
                 ? "missing_invoke_trampoline"
                 : e.includes("No EM_ASM constant found")
                   ? "missing_em_asm"
-                  : de(e)
+                  : he(e)
                     ? "wasm_import_mismatch"
                     : e.includes("LinkError")
                       ? "linkerror_other"
                       : "other";
     }
-    function fe(e) {
+    function ve(e) {
       var t = e instanceof Error ? e.name + ": " + e.message : String(e);
       return {
         int: {
-          failure_fingerprint_code: he(_e(t)),
-          failure_phase_code: ge(pe(t)),
+          failure_fingerprint_code: Re(be(t)),
+          failure_phase_code: Se(Ce(t)),
         },
       };
     }
-    function ge(e) {
+    function Se(e) {
       return e === "stack_interface_load"
         ? 1
         : e === "worker_rpc_ready"
@@ -598,7 +673,7 @@ __d(
                         );
                       })();
     }
-    function he(e) {
+    function Re(e) {
       return e === "worker_glue_skew"
         ? 1
         : e === "worker_glue_pinned_load_failed"
@@ -624,7 +699,7 @@ __d(
                             );
                           })();
     }
-    function ye() {
+    function Le() {
       var e;
       return (e = o(
         "WAWebVoipWasmArtifactRegistry",
@@ -632,7 +707,7 @@ __d(
         ? e
         : "unknown";
     }
-    function Ce(e, t, n) {
+    function Ee(e, t, n) {
       var r = e instanceof Error ? e.name + ": " + e.message : String(e);
       (t &&
         !n &&
@@ -644,50 +719,50 @@ __d(
             "WAWebCoreActionsODS",
           ).logCallVoipInitWasmArtifactWorkerGlueSkewDetected()),
         o("WALogger").LOG(
-          C ||
-            (C = babelHelpers.taggedTemplateLiteralLoose([
+          v ||
+            (v = babelHelpers.taggedTemplateLiteralLoose([
               "voip: init failure artifacts phase=",
               " fingerprint=",
               " expectedWasmUri=",
               "",
             ])),
-          pe(r),
-          _e(r),
-          ye(),
+          Ce(r),
+          be(r),
+          Le(),
         ));
     }
-    function be() {
-      if (j == null)
+    function ke() {
+      if (J == null)
         try {
-          j = Math.max(0, r("justknobx")._("4786"));
+          J = Math.max(0, r("justknobx")._("4786"));
         } catch (e) {
           (o("WALogger").WARN(
-            b ||
-              (b = babelHelpers.taggedTemplateLiteralLoose([
+            S ||
+              (S = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: init retry count JK unavailable, using fallback=",
                 ": ",
                 "",
               ])),
-            N,
+            w,
             String(e),
           ),
-            (j = N));
+            (J = w));
         }
-      return j;
+      return J;
     }
-    function ve() {
-      (Q++,
-        (V = !1),
-        (z = 0),
-        (j = null),
-        (K = null),
-        (J = 0),
-        (B = null),
-        (W = null),
-        (q = null),
-        (U = null));
+    function Ie() {
+      (ee++,
+        (K = !1),
+        (Y = 0),
+        (J = null),
+        (Z = null),
+        (re = 0),
+        (H = null),
+        (G = null),
+        (z = null),
+        (j = null));
     }
-    function Se(e, t) {
+    function Te(e, t) {
       try {
         (o("WAWebVoipQplHelpers").voipInitQplAnnotateStart({
           bootDecision: o(
@@ -698,21 +773,21 @@ __d(
           ).getVoipBootInitDecisionReason(),
           isRetry: e,
         }),
-          o("WAWebVoipQplHelpers").voipInitQplAnnotateTrigger(Le(e)),
+          o("WAWebVoipQplHelpers").voipInitQplAnnotateTrigger(xe(e)),
           t != null &&
             o("WAWebVoipQplHelpers").voipInitQplAnnotateRetryIdleWait(t));
       } catch (e) {
         o("WALogger")
           .WARN(
-            v ||
-              (v = babelHelpers.taggedTemplateLiteralLoose([
+            R ||
+              (R = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: init start annotation failed",
               ])),
           )
           .catching(r("getErrorSafe")(e));
       }
     }
-    function Re() {
+    function De() {
       try {
         o("WAWebVoipLastCallLogging").logVoipLastCallAtInit(
           o("WAWebVoipLastCallStore").getBootLastCall(),
@@ -720,47 +795,47 @@ __d(
       } catch (e) {
         o("WALogger")
           .WARN(
-            S ||
-              (S = babelHelpers.taggedTemplateLiteralLoose([
+            L ||
+              (L = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: last call logging failed",
               ])),
           )
           .catching(r("getErrorSafe")(e));
       }
     }
-    function Le(e) {
+    function xe(e) {
       var t;
-      return (t = e ? null : U) != null
+      return (t = e ? null : j) != null
         ? t
         : o("WAWebPageVisibilityRecency").snapshotPageVisibility();
     }
-    function Ee(e) {
+    function $e(e) {
       o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
         function () {
           !e &&
             o("WAWebVoipBootInitDecision").getVoipBootInitDecision() ===
               "deferred" &&
-            o("WAWebCoreActionsODS").logCallVoipInitDeferredStart(ke());
+            o("WAWebCoreActionsODS").logCallVoipInitDeferredStart(Pe());
         },
       );
     }
-    function ke() {
-      return O === "call"
+    function Pe() {
+      return V === "call"
         ? "call"
-        : O === "incoming"
-          ? Ie(W)
-          : O === "prewarm"
-            ? B == null
+        : V === "incoming"
+          ? Ne(G)
+          : V === "prewarm"
+            ? H == null
               ? "prewarm_unscheduled"
               : "prewarm_scheduled"
             : (function () {
                 throw Error(
                   "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                    O,
+                    V,
                 );
               })();
     }
-    function Ie(e) {
+    function Ne(e) {
       return e == null
         ? "incoming_other"
         : e.isGroup
@@ -773,16 +848,16 @@ __d(
                 ? "incoming_offer_fresh"
                 : "incoming_offer_queued_30s_plus";
     }
-    function Te() {
-      var e = babelHelpers.extends({}, G, { trigger_code: $e(O) });
-      q != null && (e.intent_backend_load_ms = q);
-      var t = { trigger_source: O },
-        n = B;
+    function Me() {
+      var e = babelHelpers.extends({}, X, { trigger_code: Fe(V) });
+      z != null && (e.intent_backend_load_ms = z);
+      var t = { trigger_source: V },
+        n = H;
       n != null &&
         ((t.boot_defer_reason = n.reason),
-        (e.boot_defer_reason_code = Pe(n.reason)),
+        (e.boot_defer_reason_code = Oe(n.reason)),
         n.waitMs != null && (e.boot_defer_wait_ms = n.waitMs));
-      var r = W;
+      var r = G;
       return r == null
         ? { int: e, string: t }
         : ((e.incoming_msg_type = r.msgType),
@@ -799,27 +874,27 @@ __d(
             string: t,
           });
     }
-    function De(e) {
+    function we(e) {
       var t;
-      return O === "prewarm"
+      return V === "prewarm"
         ? (t = e == null ? void 0 : e.reason) != null
           ? t
           : "boot"
-        : O === "call"
+        : V === "call"
           ? "call"
-          : O === "incoming"
+          : V === "incoming"
             ? "incoming"
             : (function () {
                 throw Error(
                   "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                    O,
+                    V,
                 );
               })();
     }
-    function xe(e) {
-      return e != null ? "deferred" : O === "prewarm" ? "eager" : "intent";
+    function Ae(e) {
+      return e != null ? "deferred" : V === "prewarm" ? "eager" : "intent";
     }
-    function $e(e) {
+    function Fe(e) {
       return e === "prewarm"
         ? 1
         : e === "call"
@@ -833,7 +908,7 @@ __d(
                 );
               })();
     }
-    function Pe(e) {
+    function Oe(e) {
       return e === "deadline"
         ? 1
         : e === "scheduler_error"
@@ -847,33 +922,33 @@ __d(
                 );
               })();
     }
-    function Ne(e, t) {
+    function Be(e, t) {
       return !t && (e == null ? void 0 : e.reason) === "hidden_prewarm";
     }
-    function Me(e) {
+    function We(e) {
       (e &&
         o("WAWebVoipHiddenPrewarmIdleWork").watchTabFromHiddenPrewarmSuccess(),
         o(
           "WAWebVoipInitEventEmitter",
         ).VoipInitEventEmitter.triggerVoipInitSuccess(e));
     }
-    function we(e) {
-      (o("WAWebCoreActionsODS").logCallVoipInitSuccess(), e && We("success"));
+    function qe(e) {
+      (o("WAWebCoreActionsODS").logCallVoipInitSuccess(), e && ze("success"));
     }
-    function Ae(e, t) {
-      t ? We("failure") : e || o("WAWebCoreActionsODS").logCallVoipInitError();
+    function Ue(e, t) {
+      t ? ze("failure") : e || o("WAWebCoreActionsODS").logCallVoipInitError();
     }
-    function Fe(e, t) {
-      if (e && V) {
-        ((F = null),
+    function Ve(e, t) {
+      if (e && K) {
+        ((q = null),
           o(
             "WAWebVoipInitEventEmitter",
           ).VoipInitEventEmitter.markVoipInitUntried(),
           o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
             function () {
               o("WALogger").LOG(
-                R ||
-                  (R = babelHelpers.taggedTemplateLiteralLoose([
+                E ||
+                  (E = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [deferred-boot] hidden_prewarm init failed, VoIP left untried",
                   ])),
               );
@@ -887,15 +962,15 @@ __d(
         t ? "wasm_contract_mismatch" : null,
       );
     }
-    function Oe(e) {
+    function He(e) {
       o(
         "WAWebVoipInitEventEmitter",
       ).VoipInitEventEmitter.getDidVoipInitError() &&
-        (V && o("WAWebVoipInitFailureRecovery").isRecoverableVoipInitFailure(e)
-          ? o("WAWebVoipInitFailureRecovery").armVoipInitFailureRecovery(oe)
+        (K && o("WAWebVoipInitFailureRecovery").isRecoverableVoipInitFailure(e)
+          ? o("WAWebVoipInitFailureRecovery").armVoipInitFailureRecovery(ue)
           : o("WAWebVoipInitFailureRecovery").stopVoipInitFailureRecovery());
     }
-    function Be(e) {
+    function Ge(e) {
       return (
         e !== "prewarm" &&
         !o(
@@ -906,7 +981,7 @@ __d(
         ).VoipInitEventEmitter.getDidVoipInitError()
       );
     }
-    function We(e) {
+    function ze(e) {
       o("WAWebVoipDeferredBootLogging").safelyLogVoipDeferredBootEvent(
         function () {
           var t = !document.hidden && document.hasFocus();
@@ -920,8 +995,8 @@ __d(
                 document.hidden ? "hidden" : "visible",
               ),
             o("WALogger").LOG(
-              L ||
-                (L = babelHelpers.taggedTemplateLiteralLoose([
+              k ||
+                (k = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: [deferred-boot] hidden_prewarm init_end outcome=",
                   " visible_focused=",
                   "",
@@ -932,10 +1007,10 @@ __d(
         },
       );
     }
-    function qe(e, t) {
+    function je(e, t) {
       var n = o("WALogger").ERROR(
-          E ||
-            (E = babelHelpers.taggedTemplateLiteralLoose([
+          I ||
+            (I = babelHelpers.taggedTemplateLiteralLoose([
               "voip: init failed: ",
               "",
             ])),
@@ -944,19 +1019,19 @@ __d(
         r = t ? n.tags("non-sad") : n;
       r.sendLogs("voip: init-failed");
     }
-    function Ue() {
-      X ||
-        ((X = !0),
-        (Y = document.hidden),
+    function Ke() {
+      te ||
+        ((te = !0),
+        (ne = document.hidden),
         document.addEventListener("visibilitychange", function () {
-          var e = Y && !document.hidden;
-          ((Y = document.hidden),
+          var e = ne && !document.hidden;
+          ((ne = document.hidden),
             e &&
-              Ve().catch(function (e) {
+              Qe().catch(function (e) {
                 o("WALogger")
                   .ERROR(
-                    k ||
-                      (k = babelHelpers.taggedTemplateLiteralLoose([
+                    T ||
+                      (T = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: visibility init check failed",
                       ])),
                   )
@@ -965,20 +1040,20 @@ __d(
               }));
         }));
     }
-    async function Ve() {
-      if (Z != null) return await Z;
-      var e = He();
-      Z = e;
+    async function Qe() {
+      if (oe != null) return await oe;
+      var e = Xe();
+      oe = e;
       try {
         return await e;
       } finally {
-        Z === e && (Z = null);
+        oe === e && (oe = null);
       }
     }
-    async function He() {
+    async function Xe() {
       if (
         !document.hidden &&
-        (le && (await le.promise),
+        (me && (await me.promise),
         !(
           document.hidden ||
           o("WAWebVoipInitEventEmitter").VoipInitEventEmitter.getIsVoipInited()
@@ -987,72 +1062,72 @@ __d(
             "WAWebVoipInitEventEmitter",
           ).VoipInitEventEmitter.getDidVoipInitError())
       ) {
-        if (!Ge()) {
+        if (!Ye()) {
           o("WAWebCoreActionsODS").logCallVoipInitVisibilityRetrySuppressed();
           return;
         }
-        if (!te()) {
+        if (!ie()) {
           o("WAWebCoreActionsODS").logCallVoipInitVisibilityRetrySuppressed();
           return;
         }
-        var e = K != null;
+        var e = Z != null;
         if (e) {
           (o("WAWebCoreActionsODS").logCallVoipInitVisibilityRetrySuppressed(),
-            await ne());
+            await le());
           return;
         }
-        (ze(),
+        (Je(),
           o("WALogger").LOG(
-            I ||
-              (I = babelHelpers.taggedTemplateLiteralLoose([
+            D ||
+              (D = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: retrying init after tab became visible",
               ])),
           ),
           r("WAWebODS").incr("web.call.voip_init.visibility_retry_attempt"));
-        var t = await ne();
+        var t = await le();
         t && r("WAWebODS").incr("web.call.voip_init.visibility_retry_success");
       }
     }
-    function Ge() {
-      return J === 0 || Date.now() - J >= w;
+    function Ye() {
+      return re === 0 || Date.now() - re >= B;
     }
-    function ze() {
-      J = Date.now();
+    function Je() {
+      re = Date.now();
     }
-    async function je() {
+    async function Ze() {
       var e = document.hidden;
       e &&
         r("WAWebODS").incr("web.call.voip_init.retry_idle_wait.started_hidden");
       var t = self.performance.now();
-      await o("WAWebVoipBackgroundWarmConditions").waitForIdleCallback(Ke(e));
+      await o("WAWebVoipBackgroundWarmConditions").waitForIdleCallback(et(e));
       var n = {
         endedHidden: document.hidden,
         startedHidden: e,
         waitMs: Math.round(self.performance.now() - t),
       };
-      return (Ze(n), n);
+      return (at(n), n);
     }
-    function Ke(e) {
-      return e && Je()
+    function et(e) {
+      return e && ot()
         ? o("WAWebVoipHiddenPrewarmIdleWork").HIDDEN_TAB_IDLE_FALLBACK_MS
         : null;
     }
-    function Qe() {
-      H && Ye() && Xe();
+    function tt() {
+      Q && rt() && nt();
     }
-    function Xe() {
-      ((H = !1),
+    function nt() {
+      ((Q = !1),
         o("WAWebVoipWasmArtifactRecoveryEvents").requestVoipWasmReload());
     }
-    function Ye() {
+    function rt() {
       try {
         return o("WAWebVoipInitReliabilityGates").isVoipInitWasmEnvFixEnabled();
       } catch (e) {
         return (
           o("WALogger")
             .WARN(
-              T ||
-                (T = babelHelpers.taggedTemplateLiteralLoose([
+              x ||
+                (x = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: WASM reload gate failed",
                 ])),
             )
@@ -1061,7 +1136,7 @@ __d(
         );
       }
     }
-    function Je() {
+    function ot() {
       try {
         return o(
           "WAWebVoipBootInitDecision",
@@ -1070,8 +1145,8 @@ __d(
         return (
           o("WALogger")
             .WARN(
-              D ||
-                (D = babelHelpers.taggedTemplateLiteralLoose([
+              $ ||
+                ($ = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: hidden prewarm gate failed",
                 ])),
             )
@@ -1080,13 +1155,13 @@ __d(
         );
       }
     }
-    function Ze(e) {
+    function at(e) {
       var t = e.endedHidden,
         n = e.startedHidden,
         a = e.waitMs;
       (o("WALogger").LOG(
-        x ||
-          (x = babelHelpers.taggedTemplateLiteralLoose([
+        P ||
+          (P = babelHelpers.taggedTemplateLiteralLoose([
             "voip: init retry idle wait ms=",
             " started_hidden=",
             " ended_hidden=",
@@ -1100,15 +1175,15 @@ __d(
           (r("WAWebODS").incr(
             "web.call.voip_init.retry_idle_wait.hidden_ended",
           ),
-          a >= A &&
+          a >= W &&
             r("WAWebODS").incr(
               "web.call.voip_init.retry_idle_wait.hidden_long",
             )));
     }
-    ((l.initWAWebVoip = ee),
-      (l.canRetryWAWebVoipInitAfterFailure = te),
-      (l.retryWAWebVoipInitAfterFailure = ne),
-      (l.restartVoipInitAfterArtifactRecovery = re));
+    ((l.initWAWebVoip = ae),
+      (l.canRetryWAWebVoipInitAfterFailure = ie),
+      (l.retryWAWebVoipInitAfterFailure = le),
+      (l.restartVoipInitAfterArtifactRecovery = se));
   },
   98,
 );

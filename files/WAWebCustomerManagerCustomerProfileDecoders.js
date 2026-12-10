@@ -112,7 +112,7 @@ __d(
     }
     function C(e) {
       var t, n;
-      return e.fieldType === "TEXT"
+      return e.fieldType === "TEXT" || e.fieldType === "NOTES"
         ? (t = e.textValue) != null
           ? t
           : ""
@@ -125,10 +125,12 @@ __d(
               ? String(e.numericValue)
               : ""
             : e.fieldType === "MONEY"
-              ? R(e)
+              ? L(e)
               : e.fieldType === "ENUM"
-                ? S(e)
-                : "";
+                ? R(e)
+                : e.fieldType === "BOOLEAN"
+                  ? S(e.booleanValue)
+                  : "";
     }
     function b(e) {
       var t;
@@ -149,7 +151,7 @@ __d(
         a = Math.pow(10, Math.max(t - 2, 0)),
         i = Math.floor(r / a) + (r % a >= a / 2 ? 1 : 0),
         l = n < 0 && i !== 0 ? "-" : "",
-        s = L(i, o);
+        s = E(i, o);
       return o === 0
         ? "" + l + s + ".00"
         : o === 1
@@ -157,25 +159,28 @@ __d(
           : "" + l + s;
     }
     function S(e) {
+      return e == null ? "" : e ? "Yes" : "No";
+    }
+    function R(e) {
       var t,
         n = e.enumLabels,
         r = e.enumOptionKey,
         o = e.enumOptionKeys;
       return r == null ? "" : (t = n[o.indexOf(r)]) != null ? t : "";
     }
-    function R(e) {
+    function L(e) {
       var t = e.currencyDecimalPlaces,
         n = e.moneyAmount;
       if (n == null || t == null) return "";
       var r = n < 0 ? "-" : "";
-      return "" + r + L(Math.abs(n), t);
+      return "" + r + E(Math.abs(n), t);
     }
-    function L(e, t) {
+    function E(e, t) {
       if (t <= 0) return String(e);
       var n = String(e).padStart(t + 1, "0");
       return n.slice(0, -t) + "." + n.slice(-t);
     }
-    function E(e) {
+    function k(e) {
       var t,
         n,
         r,
@@ -198,8 +203,26 @@ __d(
             enumValues: [].concat((a = e.enum_values) != null ? a : []),
             id: e.id,
             name: e.name,
+            requiredDefault: I(e.id, e),
             type: i,
           };
+    }
+    function I(e, t) {
+      if (t.is_required !== !0) return null;
+      var n = e;
+      return t.default_boolean_value != null
+        ? { boolean_value: t.default_boolean_value, custom_field_id: n }
+        : t.default_date_value != null
+          ? { custom_field_id: n, date_value: t.default_date_value }
+          : t.default_enum_option_key != null
+            ? { custom_field_id: n, enum_option_key: t.default_enum_option_key }
+            : t.default_money_amount != null
+              ? { custom_field_id: n, money_amount: t.default_money_amount }
+              : t.default_numeric_value != null
+                ? { custom_field_id: n, numeric_value: t.default_numeric_value }
+                : t.default_text_value != null
+                  ? { custom_field_id: n, text_value: t.default_text_value }
+                  : null;
     }
     ((l.toLeadStageType = e),
       (l.isUnparsableLeadStage = s),
@@ -213,8 +236,9 @@ __d(
       (l.toOrderPreferenceSlotUpdates = h),
       (l.formatCustomFieldValue = C),
       (l.formatCustomFieldExportValue = b),
-      (l.formatAbsoluteMoneyValue = L),
-      (l.decodeCustomFieldDefinition = E));
+      (l.formatAbsoluteMoneyValue = E),
+      (l.decodeCustomFieldDefinition = k),
+      (l.decodeRequiredDefault = I));
   },
   98,
 );

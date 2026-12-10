@@ -8,10 +8,10 @@ __d(
     "WAWebEnvironment",
     "WAWebInboundMsgQueueGating",
     "WAWebNotificationBanner",
-    "WAWebNotificationConstants",
     "WAWebNotificationDeliveryWamEvent",
     "WAWebNotificationHelpers",
     "WAWebNotificationMuteReason",
+    "WAWebNotificationPermission",
     "WAWebNotificationTone",
     "WAWebPonyfillsCryptoRandomUUID",
     "WAWebWamEnumNotificationActionType",
@@ -209,9 +209,9 @@ __d(
                 "Aborted through abortController",
               );
             if (
-              !r("WAWebEnvironment").isWindows &&
-              window.Notification.permission !==
-                o("WAWebNotificationConstants").PERMISSION_ALLOWED
+              !o(
+                "WAWebNotificationPermission",
+              ).isNotificationPermissionGranted()
             )
               throw new (o("WAAbortError").AbortError)("Permission Denied");
             var i = new (r("WAWebNotificationBanner"))(

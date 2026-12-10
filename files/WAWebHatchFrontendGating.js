@@ -157,17 +157,11 @@ __d(
       });
     }
     function T() {
-      return Z({
-        abProp: "ai_hatch_hitl_purchase_preapproval_card_enabled",
-        primaryFeature: "ai_hatch_hitl_purchase_preapproval_card_enabled",
-      });
+      return Z({ abProp: "ai_hatch_hitl_purchase_preapproval_card_enabled" });
     }
     function D() {
       return (
         s() &&
-        o("WAWebPrimaryFeaturesModel").PrimaryFeatures.hasFeature(
-          "ai_hatch_hitl_purchase_preapproval_card_enabled",
-        ) &&
         o("WAWebABProps").getABPropConfigValue(
           "ai_hatch_hitl_purchase_preapproval_card_enabled",
           { suppressExposure: !0 },

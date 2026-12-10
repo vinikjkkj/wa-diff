@@ -49,6 +49,9 @@ __d(
       });
     }
     function m(e, t) {
+      return t <= 0 ? -1 : Math.min(e, t);
+    }
+    function p(e, t) {
       return (
         t != null &&
         !u(e, t) &&
@@ -59,7 +62,8 @@ __d(
     ((l.isLocalSettingOutdated = u),
       (l.shouldUpdateForOutgoingUserEphemeralSettingChange = c),
       (l.getUserJidForEphemeralSetting = d),
-      (l.shouldSendSyncResponse = m));
+      (l.capPeerEphemeralSettingTimestampMs = m),
+      (l.shouldSendSyncResponse = p));
   },
   98,
 );

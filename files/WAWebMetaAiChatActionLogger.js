@@ -24,20 +24,12 @@ __d(
             : null
         : null;
     }
-    function d(e, t, n) {
-      if (n != null) {
-        var r = c(e);
-        r != null &&
-          _().then(function (o) {
-            return o == null
-              ? void 0
-              : o.commitMetaAiChatListAction(
-                  { chatWid: e, chatType: r },
-                  t,
-                  p(n),
-                );
-          });
-      }
+    function d(e, t, n, r) {
+      _().then(function (o) {
+        return o == null
+          ? void 0
+          : o.commitMetaAiChatListAction({ chatWid: e, chatType: t }, n, p(r));
+      });
     }
     async function m(e, t, n) {
       try {
@@ -75,19 +67,14 @@ __d(
         );
       });
     }
-    function f(e) {
-      var t = c(e),
-        n =
-          t == null
-            ? Promise.resolve({})
-            : _().then(function (n) {
-                var r;
-                return (r =
-                  n == null ? void 0 : n.readMetaAiChatActionFields(e, t)) !=
-                  null
-                  ? r
-                  : {};
-              });
+    function f(e, t) {
+      var n = _().then(function (n) {
+        var r;
+        return (r = n == null ? void 0 : n.readMetaAiChatActionFields(e, t)) !=
+          null
+          ? r
+          : {};
+      });
       return {
         resolve: function () {
           return n;
@@ -95,9 +82,9 @@ __d(
       };
     }
     ((l.resolveMetaAiChatActionChatType = c),
-      (l.logMetaAiChatListAction = d),
+      (l.logConfirmedMetaAiChatListAction = d),
       (l.loadMetaAiConversationThreadId = m),
-      (l.captureMetaAiChatActionFields = f));
+      (l.captureConfirmedMetaAiChatActionFields = f));
   },
   98,
 );

@@ -27,6 +27,7 @@ __d(
     "WAWebMessageSecretErrorsWamEvent",
     "WAWebMessagingGatingUtils",
     "WAWebMsgGetters",
+    "WAWebMsgKeyUtils",
     "WAWebMsgType",
     "WAWebProtobufsE2E.pb",
     "WAWebReportingTokenConstants",
@@ -180,7 +181,8 @@ __d(
         (n === void 0 && (n = "send"),
         !o(
           "WAWebMessagePluginGenerateReportingTokenContent",
-        ).isMsgTypeReportingTokenCompatible(e.type, e.subtype))
+        ).isMsgTypeReportingTokenCompatible(e.type, e.subtype) ||
+          o("WAWebMsgKeyUtils").isNoteToSelf(e.id))
       )
         return null;
       var r = o("WAWebMessagingGatingUtils").getSenderReportingTokenVersion();
@@ -408,11 +410,13 @@ __d(
         var a = n.reportingToken,
           i = n.version,
           l = { msg: e, reportingTokenVersion: i };
-        if (a == null)
-          return (
-            await B(e, t, n.validationPolicy),
-            { res: !0, reportingTokenContent: null, reportingTokenKey: null }
+        if (a == null) {
+          var s = await W(e, t, n.validationPolicy);
+          return babelHelpers.extends(
+            { res: !0, reportingTokenContent: null, reportingTokenKey: null },
+            s != null && { failureReason: s },
           );
+        }
         if (
           !o(
             "WAWebMessagePluginGenerateReportingTokenContent",
@@ -423,128 +427,136 @@ __d(
             reportingTokenContent: null,
             reportingTokenKey: null,
           };
-        var s;
+        var p;
         if (
           (o("WAWebMsgGetters").getIsEdited(e) &&
-            (s = await H(e.protocolMessageKey)),
-          (s = s != null ? s : e.messageSecret),
-          s == null)
-        )
+            (p = await G(e.protocolMessageKey)),
+          (p = p != null ? p : e.messageSecret),
+          p == null)
+        ) {
+          o("WALogger")
+            .ERROR(
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
+                  "message secret cannot be null for validating reporting token info: ",
+                  "-",
+                  "",
+                ])),
+              e.type,
+              e.subtype,
+            )
+            .tags("messaging", "wa-ice", "report-token")
+            .sendLogs("report-token-null-message-secret", C);
+          var _ = o("WAWebWamEnumReportingTokenValidationFailureReason")
+            .REPORTING_TOKEN_VALIDATION_FAILURE_REASON.MISSING_MESSAGE_SECRET;
           return (
-            o("WALogger")
-              .ERROR(
-                u ||
-                  (u = babelHelpers.taggedTemplateLiteralLoose([
-                    "message secret cannot be null for validating reporting token info: ",
-                    "-",
-                    "",
-                  ])),
-                e.type,
-                e.subtype,
-              )
-              .tags("messaging", "wa-ice", "report-token")
-              .sendLogs("report-token-null-message-secret", C),
             o(
               "WAWebWamReportingTokenMismatchReporter",
             ).logReportingTokenValidationEvent(
-              babelHelpers.extends({}, l, {
-                reason: o("WAWebWamEnumReportingTokenValidationFailureReason")
-                  .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
-                  .MISSING_MESSAGE_SECRET,
-              }),
+              babelHelpers.extends({}, l, { reason: _ }),
             ),
-            { res: !1, reportingTokenContent: null, reportingTokenKey: null }
+            {
+              res: !1,
+              reportingTokenContent: null,
+              reportingTokenKey: null,
+              failureReason: _,
+            }
           );
-        var p =
+        }
+        var f =
           i == null
             ? new Uint8Array(0)
             : o("WAWebReportingTokenContent").calculateReportingTokenContent(
                 t,
                 i,
               );
-        if (p.length === 0)
+        if (f.length === 0) {
+          o("WALogger")
+            .ERROR(
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
+                  "reporting token content cannot be empty for validating reporting token info. Message: ",
+                  "-",
+                  "",
+                ])),
+              e.type,
+              e.subtype,
+            )
+            .tags("messaging", "wa-ice", "report-token")
+            .sendLogs("report-token-empty-reporting-token-content", C);
+          var g = V(i)
+            ? o("WAWebWamEnumReportingTokenValidationFailureReason")
+                .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
+                .EMPTY_REPORTING_TOKEN_CONTENT
+            : o("WAWebWamEnumReportingTokenValidationFailureReason")
+                .REPORTING_TOKEN_VALIDATION_FAILURE_REASON.UNSUPPORTED_VERSION;
           return (
-            o("WALogger")
-              .ERROR(
-                c ||
-                  (c = babelHelpers.taggedTemplateLiteralLoose([
-                    "reporting token content cannot be empty for validating reporting token info. Message: ",
-                    "-",
-                    "",
-                  ])),
-                e.type,
-                e.subtype,
-              )
-              .tags("messaging", "wa-ice", "report-token")
-              .sendLogs("report-token-empty-reporting-token-content", C),
             o(
               "WAWebWamReportingTokenMismatchReporter",
             ).logReportingTokenValidationEvent(
-              babelHelpers.extends({}, l, {
-                reason: U(i)
-                  ? o("WAWebWamEnumReportingTokenValidationFailureReason")
-                      .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
-                      .EMPTY_REPORTING_TOKEN_CONTENT
-                  : o("WAWebWamEnumReportingTokenValidationFailureReason")
-                      .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
-                      .UNSUPPORTED_VERSION,
-              }),
+              babelHelpers.extends({}, l, { reason: g }),
             ),
-            { res: !1, reportingTokenContent: null, reportingTokenKey: null }
+            {
+              res: !1,
+              reportingTokenContent: null,
+              reportingTokenKey: null,
+              failureReason: g,
+            }
           );
-        var _ = await W({
-          messageSecret: s,
+        }
+        var h = await q({
+          messageSecret: p,
           msg: e,
           receivedReportingToken: a,
-          derivedReportingTokenContent: p,
+          derivedReportingTokenContent: f,
         });
-        if (_.res === !0) return _;
+        if (h.res === !0) return h;
+        o("WALogger")
+          .ERROR(
+            d ||
+              (d = babelHelpers.taggedTemplateLiteralLoose([
+                "Franking tag doesn't match for message ",
+                ": ",
+                "-",
+                ". Received version: ",
+                "",
+              ])),
+            e.id.toString(),
+            e.type,
+            e.subtype,
+            i,
+          )
+          .tags("messaging", "wa-ice", "report-token")
+          .sendLogs("report-token-mismatch", C);
+        var b = V(i)
+          ? o("WAWebWamEnumReportingTokenValidationFailureReason")
+              .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
+              .MISMATCH_REPORTING_TOKEN
+          : o("WAWebWamEnumReportingTokenValidationFailureReason")
+              .REPORTING_TOKEN_VALIDATION_FAILURE_REASON.UNSUPPORTED_VERSION;
         if (
-          (o("WALogger")
-            .ERROR(
-              d ||
-                (d = babelHelpers.taggedTemplateLiteralLoose([
-                  "Franking tag doesn't match for message ",
-                  ": ",
-                  "-",
-                  ". Received version: ",
-                  "",
-                ])),
-              e.id.toString(),
-              e.type,
-              e.subtype,
-              i,
-            )
-            .tags("messaging", "wa-ice", "report-token")
-            .sendLogs("report-token-mismatch", C),
-          o(
+          (o(
             "WAWebWamReportingTokenMismatchReporter",
           ).logReportingTokenValidationEvent({
             msg: e,
-            reason: U(i)
-              ? o("WAWebWamEnumReportingTokenValidationFailureReason")
-                  .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
-                  .MISMATCH_REPORTING_TOKEN
-              : o("WAWebWamEnumReportingTokenValidationFailureReason")
-                  .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
-                  .UNSUPPORTED_VERSION,
+            reason: b,
             reportingTokenVersion: i,
           }),
-          q(i))
+          U(i))
         ) {
-          var f = V(e);
+          var v = H(e);
           o(
             "WAWebMessageInsertDebugPlaceholderWorkerCompatible",
           ).maybeInsertDebugPlaceholder({
-            externalId: f.externalId,
+            externalId: v.externalId,
             nackReason: o("WAWebCreateNackFromStanza").NackReason.ParsingError,
-            msgInfo: f,
+            msgInfo: v,
             offline: !1,
             additionalInfo:
               "reporting token validation failed for msg " + e.id.toString(),
           });
         }
-        return _;
+        return babelHelpers.extends({}, h, { failureReason: b });
       } catch (e) {
         return (
           o("WALogger")
@@ -563,57 +575,66 @@ __d(
       }
     }
     function O(e, t) {
-      return t !==
-        o("WAWebReportingTokenConstants").ReportingTokenValidationPolicy
-          .LogMissingReportingToken ||
-        e.type === o("WAWebMsgType").MSG_TYPE.UNKNOWN
+      return !B(e, t) || e.type === o("WAWebMsgType").MSG_TYPE.UNKNOWN
         ? !1
         : o(
             "WAWebMessagePluginGenerateReportingTokenContent",
           ).isMsgTypeReportingTokenCompatible(e.type, e.subtype);
     }
-    async function B(e, t, n) {
-      if (
-        !(
-          !O(e, n) ||
-          !o(
-            "WAWebMessagingGatingUtils",
-          ).isMissingReportingTokenDetectionEnabled()
-        )
-      ) {
-        var r = o(
-            "WAWebReportingTokenContent",
-          ).getLatestReportingTokenExclusionVersion(),
-          a = o("WAWebReportingTokenContent").calculateReportingTokenContent(
-            t,
-            r,
-          );
-        if (a.length !== 0) {
-          var i = null;
-          if (o("WAWebMsgGetters").getIsEdited(e)) {
-            var l = await G(e.protocolMessageKey);
-            if (l == null) return;
-            i = l.messageSecret;
-          }
-          var s = i != null ? i : e.messageSecret;
-          o(
-            "WAWebWamReportingTokenMismatchReporter",
-          ).logReportingTokenValidationEvent({
-            msg: e,
-            reason:
-              s != null
-                ? o("WAWebWamEnumReportingTokenValidationFailureReason")
-                    .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
-                    .MISSING_REPORTING_TOKEN
-                : o("WAWebWamEnumReportingTokenValidationFailureReason")
-                    .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
-                    .MISSING_REPORTING_TOKEN_SECRET,
-            reportingTokenVersion: r,
-          });
-        }
-      }
+    function B(e, t) {
+      return (
+        t ===
+          o("WAWebReportingTokenConstants").ReportingTokenValidationPolicy
+            .LogMissingReportingToken ||
+        (t ===
+          o("WAWebReportingTokenConstants").ReportingTokenValidationPolicy
+            .Reject &&
+          o("WAWebMsgGetters").getIsStatus(e))
+      );
     }
-    async function W(e) {
+    async function W(e, t, n) {
+      if (
+        !O(e, n) ||
+        !o(
+          "WAWebMessagingGatingUtils",
+        ).isMissingReportingTokenDetectionEnabled()
+      )
+        return null;
+      var r = o(
+          "WAWebReportingTokenContent",
+        ).getLatestReportingTokenExclusionVersion(),
+        a = o("WAWebReportingTokenContent").calculateReportingTokenContent(
+          t,
+          r,
+        );
+      if (a.length === 0) return null;
+      var i = null;
+      if (o("WAWebMsgGetters").getIsEdited(e)) {
+        var l = await z(e.protocolMessageKey);
+        if (l == null) return null;
+        i = l.messageSecret;
+      }
+      var s = i != null ? i : e.messageSecret,
+        u =
+          s != null
+            ? o("WAWebWamEnumReportingTokenValidationFailureReason")
+                .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
+                .MISSING_REPORTING_TOKEN
+            : o("WAWebWamEnumReportingTokenValidationFailureReason")
+                .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
+                .MISSING_REPORTING_TOKEN_SECRET;
+      return (
+        o(
+          "WAWebWamReportingTokenMismatchReporter",
+        ).logReportingTokenValidationEvent({
+          msg: e,
+          reason: u,
+          reportingTokenVersion: r,
+        }),
+        u
+      );
+    }
+    async function q(e) {
       var t = e.derivedReportingTokenContent,
         n = e.messageSecret,
         r = e.msg,
@@ -655,14 +676,14 @@ __d(
       }
       return { res: !1, reportingTokenContent: t, reportingTokenKey: l };
     }
-    function q(e) {
-      return U(e)
+    function U(e) {
+      return V(e)
         ? o(
             "WAWebMessagingGatingUtils",
           ).isReportingTokenValidationFailureDebugPlaceholderEnabled()
         : !1;
     }
-    function U(e) {
+    function V(e) {
       return e == null
         ? !1
         : e < o("WAWebReportingTokenConstants").REPORTING_TOKEN_VERSION.V3
@@ -672,7 +693,7 @@ __d(
               "WAWebReportingTokenContent",
             ).getLatestReportingTokenExclusionVersion();
     }
-    function V(e) {
+    function H(e) {
       var t,
         n,
         a = e.id.id + "DEBUG",
@@ -696,11 +717,11 @@ __d(
             type: o("WAWebHandleMsgTypes").MESSAGE_TYPE.CHAT,
           });
     }
-    async function H(e) {
-      var t = await G(e);
+    async function G(e) {
+      var t = await z(e);
       return t == null ? void 0 : t.messageSecret;
     }
-    async function G(e) {
+    async function z(e) {
       if (e == null) return null;
       var t = await o("WAWebAddonQueryUtils").getParentMsgsByMsgKey([e]);
       return t.get(e.toString());
@@ -718,9 +739,9 @@ __d(
       (l.genReportingTokenBodyForStanza = M),
       (l.genClientReportingTokenMixinArgs = w),
       (l.validateReportingTokenInfo = F),
-      (l.showDebugPlaceholderForReportingTokenMismatch = q),
-      (l.isSupportedReceiveVersion = U),
-      (l.genDebugMsgInfo = V));
+      (l.showDebugPlaceholderForReportingTokenMismatch = U),
+      (l.isSupportedReceiveVersion = V),
+      (l.genDebugMsgInfo = H));
   },
   98,
 );

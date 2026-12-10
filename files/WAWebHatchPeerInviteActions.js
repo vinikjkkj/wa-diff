@@ -84,7 +84,8 @@ __d(
     }
     async function T(e, t) {
       var n = o("WAWebHatchPeerInviteUrl").getHatchPeerInviteFragment(e);
-      if (n == null) return { museId: null, outcome: "invalid" };
+      if (n == null)
+        return { failureReason: null, museId: null, outcome: "invalid" };
       var r = await N(
           "accept",
           function (e, t) {
@@ -112,10 +113,17 @@ __d(
                   ])),
               )
               .sendLogs("hatch-peer-invite-accept-unacknowledged"),
-            { museId: null, outcome: a })
+            { failureReason: null, museId: null, outcome: a })
           : (B(o("WAWebHatchPeerInvite").readHatchPeerInvitePresentedIn(r)) &&
               W(),
-            { museId: i, outcome: a })
+            {
+              failureReason:
+                a === "failed"
+                  ? o("WAWebHatchPeerInvite").readHatchPeerFailureReason(r)
+                  : null,
+              museId: i,
+              outcome: a,
+            })
       );
     }
     async function D(e, t) {

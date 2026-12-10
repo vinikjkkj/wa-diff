@@ -218,6 +218,7 @@ __d(
             messageWriter: m == null ? void 0 : m.messageWriter,
             renderableMsgs: P,
             reparsing: s,
+            validation: m == null ? void 0 : m.reportingTokenValidation,
           },
         ),
           N == null || N());

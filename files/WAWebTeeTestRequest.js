@@ -1,12 +1,16 @@
 __d(
   "WAWebTeeTestRequest",
   [
+    "WACustomError",
     "WALogger",
+    "WAWebTeeConnectionPhase",
     "WAWebTeeEnums",
+    "WAWebTeeErrors",
     "WAWebTeeInnerHttp",
     "WAWebTeeRaTlsConnection",
     "WAWebTeeRequestConfig",
     "WAWebTeeTestRequestProto",
+    "WAWebWamEnumTeeResponseResult",
     "err",
     "getErrorSafe",
   ],
@@ -14,67 +18,133 @@ __d(
     "use strict";
     var e,
       s,
-      u = 6e4,
-      c = "latency";
-    async function d(t) {
-      var n = t.env,
-        a = t.maxTokens,
-        i = t.message,
-        l = t.onPhase,
-        s = await o("WAWebTeeRaTlsConnection").openTheiaRaTlsConnection({
-          clientPolicy: o("WAWebTeeRequestConfig").getTeeRequestConfig(n)
+      u,
+      c,
+      d,
+      m,
+      p = 6e4,
+      _ = "latency",
+      f =
+        ((e = {}),
+        (e[
+          (d = o(
+            "WAWebTeeConnectionPhase",
+          )).TEE_CONNECTION_PHASE.NODE_TOKEN_FETCH_START
+        ] = (m = o(
+          "WAWebWamEnumTeeResponseResult",
+        )).TEE_RESPONSE_RESULT.FAILURE_NODE_TOKEN_FETCH_FAILED),
+        (e[d.TEE_CONNECTION_PHASE.WASM_LOAD_START] =
+          m.TEE_RESPONSE_RESULT.FAILURE_SETUP_ERROR),
+        (e[d.TEE_CONNECTION_PHASE.WEBSOCKET_OPEN_START] =
+          m.TEE_RESPONSE_RESULT.FAILURE_NETWORK_ERROR),
+        (e[d.TEE_CONNECTION_PHASE.TLS_HANDSHAKE_START] =
+          m.TEE_RESPONSE_RESULT.FAILURE_HANDSHAKE_FAILED),
+        e);
+    async function g(e) {
+      var t = e.env,
+        n = e.maxTokens,
+        a = e.message,
+        i = e.onPhase,
+        l = e.sendLogs,
+        c = l === void 0 ? !0 : l,
+        d = {
+          failure: o("WAWebWamEnumTeeResponseResult").TEE_RESPONSE_RESULT
+            .FAILURE_SETUP_ERROR,
+          identifier: null,
+          requestBytes: null,
+        },
+        m = function (t) {
+          var e;
+          ((d.failure = (e = f[t.phase]) != null ? e : d.failure),
+            i == null || i(t));
+        },
+        p;
+      try {
+        p = await o("WAWebTeeRaTlsConnection").openTheiaRaTlsConnection({
+          clientPolicy: o("WAWebTeeRequestConfig").getTeeRequestConfig(t)
             .clientPolicy,
-          env: n,
-          onPhase: l,
+          env: t,
+          onPhase: m,
+          sendLogs: c,
           shouldVerifyCert: !0,
         });
+      } catch (e) {
+        throw b(e, d);
+      }
       try {
-        return await m({ connection: s, env: n, maxTokens: a, message: i });
-      } catch (t) {
+        return await h({
+          connection: p,
+          env: t,
+          maxTokens: n,
+          message: a,
+          progress: d,
+        });
+      } catch (e) {
         throw (
-          o("WALogger")
-            .ERROR(
-              e ||
-                (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "[TEE][test-request] failed",
-                ])),
-            )
-            .catching(r("getErrorSafe")(t))
-            .sendLogs("tee-test-request-failed"),
-          t
+          c
+            ? o("WALogger")
+                .ERROR(
+                  s ||
+                    (s = babelHelpers.taggedTemplateLiteralLoose([
+                      "[TEE][test-request] failed",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e))
+                .sendLogs("tee-test-request-failed")
+            : o("WALogger")
+                .WARN(
+                  u ||
+                    (u = babelHelpers.taggedTemplateLiteralLoose([
+                      "[TEE][test-request] failed",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e)),
+          b(e, d)
         );
       } finally {
-        s.close();
+        p.close();
       }
     }
-    async function m(e) {
+    async function h(e) {
       var t,
         n = e.connection,
         a = e.env,
         i = e.maxTokens,
         l = e.message,
+        s = e.progress,
         u = n.logPhase,
         d = n.reader,
         m = n.session,
-        _ = n.socket,
-        g = crypto.randomUUID(),
-        h = Date.now(),
-        y = o("WAWebTeeTestRequestProto").encodeTeeTestRequest({
-          identifier: g,
-          maxTokens: i,
-          message: l,
-          nowMs: h,
-          testCase: c,
-        }),
-        C = m.tlsEncapsulate(o("WAWebTeeInnerHttp").buildInferenceRequest(y));
+        p = n.socket,
+        f = crypto.randomUUID(),
+        g = Date.now();
+      s.failure = o(
+        "WAWebWamEnumTeeResponseResult",
+      ).TEE_RESPONSE_RESULT.FAILURE_OTHER_REASON;
+      var h = o("WAWebTeeTestRequestProto").encodeTeeTestRequest({
+        identifier: f,
+        maxTokens: i,
+        message: l,
+        nowMs: g,
+        testCase: _,
+      });
+      ((s.identifier = f),
+        (s.requestBytes = h.length),
+        (s.failure = o(
+          "WAWebWamEnumTeeResponseResult",
+        ).TEE_RESPONSE_RESULT.FAILURE_TLS_ENCAPSULATION_ERROR));
+      var C = m.tlsEncapsulate(o("WAWebTeeInnerHttp").buildInferenceRequest(h));
       if (C == null)
         throw r("err")(
           "RA-TLS session refused to encapsulate the test request",
         );
-      (_.send(C),
-        u("test-request.sent", { requestBytes: y.length, tlsBytes: C.length }));
-      var b = await p(m, d),
-        v = Date.now() - h;
+      (p.send(C),
+        (s.failure = o(
+          "WAWebWamEnumTeeResponseResult",
+        ).TEE_RESPONSE_RESULT.FAILURE_NO_RESPONSE),
+        u("test-request.sent", { requestBytes: h.length, tlsBytes: C.length }));
+      var b = await y(m, d),
+        v = Date.now() - g;
       if (
         (u("test-request.response", {
           bodyBytes: b.body.length,
@@ -82,53 +152,63 @@ __d(
         }),
         b.status !== 200)
       )
-        throw r("err")("TEE answered the test request with HTTP " + b.status);
-      var S = o("WAWebTeeTestRequestProto").decodeTeeTestResponse(b.body),
-        R = f({
+        throw (
+          (s.failure = o(
+            "WAWebWamEnumTeeResponseResult",
+          ).TEE_RESPONSE_RESULT.FAILURE_TEE_HTTP_RESPONSE_STATUS_CODE_ERROR),
+          r("err")("TEE answered the test request with HTTP " + b.status)
+        );
+      s.failure = o(
+        "WAWebWamEnumTeeResponseResult",
+      ).TEE_RESPONSE_RESULT.FAILURE_MALFORMED_RESPONSE_PROTO;
+      var R = o("WAWebTeeTestRequestProto").decodeTeeTestResponse(b.body),
+        L = S({
           env: a,
           httpStatus: b.status,
-          identifier: g,
-          response: S,
+          identifier: f,
+          response: R,
+          requestBytes: h.length,
+          responseBytes: b.body.length,
           roundTripMs: v,
         });
       return (
         o("WALogger").LOG(
-          s ||
-            (s = babelHelpers.taggedTemplateLiteralLoose([
+          c ||
+            (c = babelHelpers.taggedTemplateLiteralLoose([
               "[TEE][test-request] status=",
               " responseLength=",
               " roundTripMs=",
               "",
             ])),
-          (t = R.status) != null ? t : "none",
-          R.responseLength,
+          (t = L.status) != null ? t : "none",
+          L.responseLength,
           v,
         ),
-        R
+        L
       );
     }
-    async function p(e, t, n, a) {
-      var i;
-      (n === void 0 && (n = Date.now() + u),
-        a === void 0 && (a = new Uint8Array(0)));
-      var l = await _(t, n),
-        s = e.tlsDecapsulate(l),
-        c = s.data,
-        d = s.resultCode;
-      if (c == null) throw r("err")("RA-TLS decapsulate failed with code " + d);
-      var m = h(a, c);
-      return (i = o("WAWebTeeInnerHttp").parseInnerHttpResponse(m)) != null
-        ? i
-        : p(e, t, n, m);
+    async function y(e, t, n, r) {
+      var a;
+      (n === void 0 && (n = Date.now() + p),
+        r === void 0 && (r = new Uint8Array(0)));
+      var i = await C(t, n),
+        l = e.tlsDecapsulate(i),
+        s = l.data,
+        u = l.resultCode;
+      if (s == null) throw new (o("WAWebTeeErrors").TeeDecapsulationError)(u);
+      var c = L(r, s);
+      return (a = o("WAWebTeeInnerHttp").parseInnerHttpResponse(c)) != null
+        ? a
+        : y(e, t, n, c);
     }
-    async function _(e, t) {
+    async function C(e, t) {
       var n = null,
-        o = new Promise(function (e, o) {
+        r = new Promise(function (e, r) {
           n = self.setTimeout(
             function () {
-              return o(
-                r("err")(
-                  "TEE did not answer the test request within " + u + " ms",
+              return r(
+                new (o("WACustomError").TimeoutError)(
+                  "TEE did not answer the test request within " + p + " ms",
                 ),
               );
             },
@@ -136,42 +216,68 @@ __d(
           );
         });
       try {
-        return await Promise.race([e.read(), o]);
+        return await Promise.race([e.read(), r]);
       } finally {
         n != null && self.clearTimeout(n);
       }
     }
-    function f(e) {
+    function b(e, t) {
+      var n,
+        a = t.failure,
+        i = t.identifier,
+        l = t.requestBytes;
+      return new (o("WAWebTeeErrors").TeeTestRequestError)({
+        cause: e,
+        failure: (n = v(e)) != null ? n : a,
+        identifier: i,
+        message: r("getErrorSafe")(e).message,
+        requestBytes: l,
+      });
+    }
+    function v(e) {
+      return e instanceof o("WACustomError").TimeoutError
+        ? o("WAWebWamEnumTeeResponseResult").TEE_RESPONSE_RESULT
+            .FAILURE_NO_RESPONSE_TIMEOUT
+        : e instanceof o("WAWebTeeErrors").TeeDecapsulationError
+          ? o("WAWebWamEnumTeeResponseResult").TEE_RESPONSE_RESULT
+              .FAILURE_TLS_DECAPSULATION_ERROR
+          : null;
+    }
+    function S(e) {
       var t,
         n = e.env,
         r = e.httpStatus,
         o = e.identifier,
-        a = e.response,
-        i = e.roundTripMs,
-        l = (t = a.response) != null ? t : "";
+        a = e.requestBytes,
+        i = e.response,
+        l = e.responseBytes,
+        s = e.roundTripMs,
+        u = (t = i.response) != null ? t : "";
       return {
         env: n,
         httpStatus: r,
         identifier: o,
-        identifierMatches: a.identifier === o,
-        responseLength: l.length,
-        responsePreview: l.slice(0, 80),
-        roundTripMs: i,
-        status: g(a.status),
+        identifierMatches: i.identifier === o,
+        requestBytes: a,
+        responseBytes: l,
+        responseLength: u.length,
+        responsePreview: u.slice(0, 80),
+        roundTripMs: s,
+        status: R(i.status),
       };
     }
-    function g(e) {
+    function R(e) {
       if (e == null) return null;
       var t = o("WAWebTeeEnums").TEEResponseStatus.cast(e);
       return t == null
         ? String(e)
         : o("WAWebTeeEnums").TEEResponseStatus.getName(t);
     }
-    function h(e, t) {
+    function L(e, t) {
       var n = new Uint8Array(e.length + t.length);
       return (n.set(e), n.set(t, e.length), n);
     }
-    l.sendTeeTestRequest = d;
+    l.sendTeeTestRequest = g;
   },
   98,
 );

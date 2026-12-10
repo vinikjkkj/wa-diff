@@ -27,11 +27,12 @@ __d(
       u,
       c,
       d,
-      m = new Set([401, 403]),
-      p = r("JSResourceForInteraction")(
+      m = 60,
+      p = new Set([401, 403]),
+      _ = r("JSResourceForInteraction")(
         "WAWebMexFetchMembershipApprovalRequestsJob",
       ).__setRef("WAWebGroupGetMembershipApprovalRequestsJob");
-    async function _(e) {
+    async function f(e) {
       try {
         return await o(
           "WAWebGroupMembershipFormAnswersFetchGating",
@@ -51,19 +52,19 @@ __d(
         );
       }
     }
-    async function f(e, t) {
+    async function g(e, t) {
       if (
         !t &&
         !o(
           "WAWebGroupMembershipFormGating",
         ).isMexMembershipApprovalRequestsEnabled()
       )
-        return g(e);
-      var n = await p.load(),
+        return h(e);
+      var n = await _.load(),
         r = n.fetchMexMembershipApprovalRequests;
       return r(e, t);
     }
-    async function g(e) {
+    async function h(e) {
       var t = await o(
         "WASmaxGroupsGetMembershipApprovalRequestsRPC",
       ).sendGetMembershipApprovalRequestsRPC({
@@ -80,7 +81,7 @@ __d(
                   t: e.requestTime,
                   addedBy:
                     n != null ? o("WAWebJidToWid").userJidToUserWid(n) : t,
-                  requestMethod: h(e.requestMethod),
+                  requestMethod: y(e.requestMethod),
                   parentGroupId:
                     e.parentGroupJid != null
                       ? o("WAWebJidToWid").groupJidToWid(e.parentGroupJid)
@@ -120,13 +121,13 @@ __d(
           );
         case "GetMembershipApprovalRequestsResponseClientError": {
           var n = t.value.errorGetMembershipApprovalRequestsClientErrors;
-          return y(n.value);
+          return C(n.value);
         }
         default:
-          return (t.name, y(t.value.errorServerErrors.value));
+          return (t.name, C(t.value.errorServerErrors.value));
       }
     }
-    function h(e) {
+    function y(e) {
       return e === "invite_link"
         ? o("WAWebRequestMethodType").RequestMethod.InviteLink
         : e === "linked_group_join"
@@ -140,7 +141,7 @@ __d(
                 );
               })();
     }
-    function y(e) {
+    function C(e) {
       var t = e.code,
         n = e.text;
       return (
@@ -159,33 +160,33 @@ __d(
         )
       );
     }
-    function C(e) {
-      return b(
+    function b(e) {
+      return v(
         e.id,
         o(
           "WAWebGroupMembershipFormAnswersFetchGating",
         ).shouldFetchGroupMembershipFormAnswersForGroupInfo(e),
       );
     }
-    async function b(e, t) {
-      var n = await R(e, t),
-        r = n.requests,
-        a = n.staleRequestIds;
+    async function v(e, t, n) {
+      var r = await L(e, t, n),
+        a = r.requests,
+        i = r.staleRequestIds;
       (o("WAWebBackendApi").frontendFireAndForget(
         "removeMembershipApprovalRequests",
-        { groupId: e, requestIds: a },
+        { groupId: e, requestIds: i },
       ),
         o("WAWebBackendApi").frontendFireAndForget(
           "addMembershipApprovalRequests",
-          { groupId: e, requests: L(r) },
+          { groupId: e, requests: I(a) },
         ));
     }
-    async function v(e, t) {
+    async function S(e, t) {
       try {
-        var n = await R(e, t),
+        var n = await L(e, t),
           a = n.requests,
           i = n.staleRequestIds,
-          l = L(a);
+          l = I(a);
         return (
           await o("WAWebBackendApi").frontendSendAndReceive(
             "removeMembershipApprovalRequests",
@@ -203,7 +204,7 @@ __d(
           }
         );
       } catch (t) {
-        var s = S(t);
+        var s = R(t);
         return (
           s.kind === "unknown" &&
             o("WALogger")
@@ -221,18 +222,27 @@ __d(
         );
       }
     }
-    function S(e) {
+    function R(e) {
       return e instanceof o("WAWebBackendErrors").ServerStatusCodeError
         ? {
-            kind: m.has(e.status) ? "not_authorized" : "server",
+            kind: p.has(e.status) ? "not_authorized" : "server",
             status: e.status,
           }
         : { kind: "unknown", status: null };
     }
-    async function R(t, n) {
-      var r = n != null ? n : await _(t),
-        a = await f(t, r === !0),
-        i = a.map(function (t) {
+    async function L(t, n, r) {
+      var a =
+          (r == null ? void 0 : r.removesStaleRequestsOnly) === !0
+            ? {
+                queriedAt: o("WATimeUtils").unixTime(),
+                requests: await o(
+                  "WAWebApiMembershipApprovalRequestStore",
+                ).getMembershipApprovalRequests(t),
+              }
+            : null,
+        i = n != null ? n : await f(t),
+        l = await g(t, i === !0),
+        s = l.map(function (t) {
           var n = t.addedByPn,
             r = t.addedByUsername,
             o = t.phoneNumber,
@@ -240,30 +250,41 @@ __d(
             i = babelHelpers.objectWithoutPropertiesLoose(t, e);
           return i;
         }),
-        l = r == null ? await E(t, i) : i,
-        s = await o(
+        u = i == null ? await T(t, s) : s,
+        c = await o(
           "WAWebApiMembershipApprovalRequestStore",
         ).getMembershipApprovalRequests(t),
-        u = s.filter(function (e) {
-          return !l.some(function (t) {
-            return t.id.equals(e.id);
-          });
-        });
+        d =
+          a != null
+            ? {
+                requestsToStore: [],
+                staleRequests: E(a.requests, a.queriedAt, c, u),
+              }
+            : {
+                requestsToStore: u,
+                staleRequests: c.filter(function (e) {
+                  return !u.some(function (t) {
+                    return t.id.equals(e.id);
+                  });
+                }),
+              },
+        m = d.requestsToStore,
+        p = d.staleRequests;
       if (
         (await o(
           "WAWebApiMembershipApprovalRequestStore",
         ).removeMembershipApprovalRequests(
           t,
-          u.map(function (e) {
+          p.map(function (e) {
             return e.id;
           }),
         ),
         await o(
           "WAWebApiMembershipApprovalRequestStore",
-        ).addMembershipApprovalRequests(t, l),
+        ).addMembershipApprovalRequests(t, m),
         o("WAWebUsernameGatingUtils").lidGroupMigrationNonMemberIQEnabled())
       ) {
-        var c = a.reduce(function (e, t) {
+        var _ = l.reduce(function (e, t) {
           var n = t.addedBy,
             r = t.addedByPn,
             o = t.id,
@@ -284,10 +305,10 @@ __d(
         }, []);
         await o(
           "WAWebCreateOrReplaceDisplayNamesAndLidPnMappingsJob",
-        ).createOrReplaceDisplayNamesAndLidPnMappingsInBatches(c, !0);
+        ).createOrReplaceDisplayNamesAndLidPnMappingsInBatches(_, !0);
       }
       if (o("WAWebUsernameGatingUtils").usernameDisplayedEnabled()) {
-        var d = a.reduce(function (e, t) {
+        var h = l.reduce(function (e, t) {
           return (
             t.username != null &&
               e.push({
@@ -302,16 +323,26 @@ __d(
             e
           );
         }, []);
-        await o("WAWebSetUsernameJob").setUsernamesJob(d);
+        await o("WAWebSetUsernameJob").setUsernamesJob(h);
       }
       return {
-        requests: l,
-        staleRequestIds: u.map(function (e) {
+        requests: m,
+        staleRequestIds: p.map(function (e) {
           return e.id;
         }),
       };
     }
-    function L(e) {
+    function E(e, t, n, r) {
+      return n.filter(function (n) {
+        return n.t <= t - m && k(e, n.id) && !k(r, n.id);
+      });
+    }
+    function k(e, t) {
+      return e.some(function (e) {
+        return e.id.equals(t);
+      });
+    }
+    function I(e) {
       return e.map(function (e) {
         var t = e.membershipFormAnswers,
           n = babelHelpers.objectWithoutPropertiesLoose(e, s);
@@ -327,7 +358,7 @@ __d(
         });
       });
     }
-    async function E(e, t) {
+    async function T(e, t) {
       var n = await o(
         "WAWebApiMembershipApprovalRequestStore",
       ).getMembershipApprovalRequestsWithFormAnswers(e);
@@ -344,9 +375,9 @@ __d(
           : e;
       });
     }
-    ((l.queryAndUpdateGroupMembershipApprovalRequestsForGroupInfo = C),
-      (l.queryAndUpdateGroupMembershipApprovalRequests = b),
-      (l.fetchGroupMembershipApprovalRequestsSnapshot = v));
+    ((l.queryAndUpdateGroupMembershipApprovalRequestsForGroupInfo = b),
+      (l.queryAndUpdateGroupMembershipApprovalRequests = v),
+      (l.fetchGroupMembershipApprovalRequestsSnapshot = S));
   },
   98,
 );

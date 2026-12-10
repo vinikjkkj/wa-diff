@@ -54,10 +54,15 @@ __d(
         e.set(t, babelHelpers.extends({}, r, { isOnlyDictation: n }));
     }
     function d(t) {
+      var n = e.get(t);
+      n != null &&
+        e.set(t, babelHelpers.extends({}, n, { isExistingConversation: !0 }));
+    }
+    function m(t) {
       var n;
       return (n = e.get(t)) != null ? n : null;
     }
-    function m(t) {
+    function p(t) {
       var n,
         r = (n = e.get(t)) != null ? n : null;
       return (e.delete(t), r);
@@ -65,8 +70,9 @@ __d(
     ((l.setPendingWelcomeMessage = s),
       (l.buildMAIBAGeoPendingConsentInput = u),
       (l.setPendingWelcomeMessageDictationUsage = c),
-      (l.peekPendingWelcomeMessage = d),
-      (l.consumePendingWelcomeMessage = m));
+      (l.markPendingWelcomeMessageForExistingConversation = d),
+      (l.peekPendingWelcomeMessage = m),
+      (l.consumePendingWelcomeMessage = p));
   },
   98,
 );

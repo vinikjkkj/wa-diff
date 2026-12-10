@@ -76,53 +76,55 @@ __d(
         throw new (o("WAWebBackendErrors").ServerStatusCodeError)(d.errorCode);
     }
     function u(e) {
-      if (!r("justknobx")._("302"))
-        return { wireUsers: e, requestedEntries: null };
-      var t = e.map(function (e) {
-        return { user: e, wireWid: c(e.wid) };
-      });
+      var t = r("justknobx")._("9175"),
+        n = e.map(function (e) {
+          return { user: e, wireWid: c(e.wid, t) };
+        });
       if (
-        t.every(function (e) {
+        n.every(function (e) {
           var t = e.user,
             n = e.wireWid;
           return n.equals(t.wid);
         })
       )
         return { wireUsers: e, requestedEntries: null };
-      var n = t.some(function (e) {
+      var o = n.some(function (e) {
           var t = e.wireWid;
           return d(t);
         }),
-        o = t.some(function (e) {
+        a = n.some(function (e) {
           var t = e.wireWid;
           return m(t);
         });
-      if (n && o) return { wireUsers: e, requestedEntries: null };
-      var a = new Map(),
-        i = [];
-      for (var l of t) {
-        var s = l.user,
-          u = l.wireWid,
-          p = u.toString();
-        i.push({ wid: s.wid, wireKey: p });
-        var _ = a.get(p);
-        _ != null
-          ? _.tag !== s.tag && (_.tag = void 0)
-          : a.set(p, { wid: u, tag: s.tag });
+      if (o && a) return { wireUsers: e, requestedEntries: null };
+      var i = new Map(),
+        l = [];
+      for (var s of n) {
+        var u = s.user,
+          p = s.wireWid,
+          _ = p.toString();
+        l.push({ wid: u.wid, wireKey: _ });
+        var f = i.get(_);
+        f != null
+          ? f.tag !== u.tag && (f.tag = void 0)
+          : i.set(_, { wid: p, tag: u.tag });
       }
-      return { wireUsers: Array.from(a.values()), requestedEntries: i };
+      return { wireUsers: Array.from(i.values()), requestedEntries: l };
     }
-    function c(e) {
-      var t;
-      return !e.isRegularUserPn() ||
-        e.isHosted() ||
-        o("WAWebUserUtils").isMePnUser(e)
-        ? e
-        : (t = o("WAWebApiContact").getCurrentLid(
-              o("WAWebWidFactory").asUserWidOrThrow(e),
-            )) != null
-          ? t
+    function c(e, t) {
+      var n;
+      if (!e.isRegularUserPn() || e.isHosted()) return e;
+      if (o("WAWebUserUtils").isMePnUser(e)) {
+        var r;
+        return t && (r = o("WAWebUserUtils").getMaybeMeLidUser()) != null
+          ? r
           : e;
+      }
+      return (n = o("WAWebApiContact").getCurrentLid(
+        o("WAWebWidFactory").asUserWidOrThrow(e),
+      )) != null
+        ? n
+        : e;
     }
     function d(e) {
       return (e.isRegularUserPn() || e.isPnBot()) && !e.isHostedLid();

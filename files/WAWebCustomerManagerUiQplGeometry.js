@@ -17,7 +17,9 @@ __d(
     }
     function l() {
       return Array.from(
-        document.querySelectorAll('[role="dialog"][aria-modal="true"]'),
+        document.querySelectorAll(
+          '[role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"]',
+        ),
       ).some(function (e) {
         return e.closest('[hidden], [aria-hidden="true"]') == null && u(e);
       });

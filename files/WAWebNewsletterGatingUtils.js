@@ -755,7 +755,7 @@ __d(
       return (
         xt() &&
         o("WAWebABProps").getABPropConfigValue(
-          "channel_status_forwarding_enabled",
+          "channel_status_viewer_forwarding_enabled",
         )
       );
     }

@@ -61,6 +61,11 @@ __d(
       );
     }
     function f() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "smb_biz_ai_hub_chat_type_logging_enabled",
+      );
+    }
+    function g() {
       return (
         o(
           "WAWebBizAiWebDataDownloadsGateModel",
@@ -68,113 +73,113 @@ __d(
         o("WAWebABProps").getABPropConfigValue("biz_ai_enable_download")
       );
     }
-    function g() {
+    function h() {
       return r("justknobx")._("5395");
     }
-    function h() {
+    function y() {
       return r("justknobx")._("2083");
     }
-    function y() {
+    function C() {
       return o("WAWebABProps").getABPropConfigValue("biz_ai_auto_save_enabled");
     }
-    function C() {
+    function b() {
       return o(
         "WAWebBizAiWebEditingCoachingGateModel",
       ).isBizAiWebEditingCoachingGateEnabled();
     }
-    function b() {
+    function v() {
       return r("justknobx")._("3531");
     }
-    function v() {
-      return !b() && S();
-    }
     function S() {
+      return !v() && R();
+    }
+    function R() {
       return o(
         "WAWebBizAiSettingsSyncDeviceCapabilityCommon",
       ).getPrimarySupportsBizAiSettingsSync();
     }
-    function R() {
+    function L() {
       return o("WAWebABProps").getABPropConfigValue(
         "biz_ai_priority_list_item_expire_days",
       );
     }
-    var L = 0,
-      E = 1,
-      k = 2;
-    function I() {
+    var E = 0,
+      k = 1,
+      I = 2;
+    function T() {
       return o("WAWebABProps").getABPropConfigValue(
         "biz_ai_agent_3p_store_links_enabled",
       );
     }
-    function T() {
-      return I() !== L;
-    }
     function D() {
+      return T() !== E;
+    }
+    function x() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "ai_maiba_wass_migration_sending",
         ) === !0
       );
     }
-    function x() {
+    function $() {
       return (
         o("WAWebABProps").getABPropConfigValue("biz_ai_web_gdrive_enabled") ===
         !0
       );
     }
-    function $() {
+    function P() {
       return r("justknobx")._("6984");
     }
-    function P() {
+    function N() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "biz_ai_web_integration_hub_enabled",
         ) === !0
       );
     }
-    function N() {
+    function M() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "biz_ai_web_appointments_enabled",
         ) === !0
       );
     }
-    function M() {
+    function w() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "biz_ai_web_checkout_enabled",
         ) === !0
       );
     }
-    function w() {
+    function A() {
       return (
-        M() &&
+        w() &&
         o("WAWebABProps").getABPropConfigValue(
           "biz_ai_web_checkout_partners_enabled",
         ) === !0
       );
     }
-    function A() {
+    function F() {
       return r("justknobx")._("8689");
     }
-    function F() {
+    function O() {
       return r("justknobx")._("8796");
     }
-    function O() {
+    function B() {
       return (
         o(
           "WAWebBizAiWebOnboardingDeviceCapabilityCommon",
-        ).getPrimarySupportsBizAiWebOnboarding() && B()
+        ).getPrimarySupportsBizAiWebOnboarding() && W()
       );
     }
-    function B() {
+    function W() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "biz_ai_web_onboarding_notification_dispatch_enabled",
         ) === !0
       );
     }
-    function W() {
+    function q() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_smb_meta_one_dialog_preload_enabled",
       );
@@ -187,32 +192,33 @@ __d(
       (l.isSmartComposerCoachingEnabled = m),
       (l.getBizAiHubMediaUploadCountLimit = p),
       (l.isBizAIHubChatNavItemEnabled = _),
-      (l.isBizAIDownloadEnabled = f),
-      (l.isBizAiWebAgentChatDisabled = g),
-      (l.isBizAIQEClientEnabled = h),
-      (l.isAiAgentAutoSaveEnabled = y),
-      (l.isAiAgentMessageEditingEnabled = C),
-      (l.isSmartComposerAiListsEmergencyDisabled = b),
-      (l.isAiListsWebUIEnabled = v),
-      (l.isHandoffRemovalTimingSyncEnabled = S),
-      (l.getHandoffListExpireDays = R),
-      (l.MULTI_WEBSITE_DISABLED = L),
-      (l.MULTI_WEBSITE_BRAZIL = E),
-      (l.MULTI_WEBSITE_LATAM = k),
-      (l.getMultiWebsiteMode = I),
-      (l.isMultiWebsiteEnabled = T),
-      (l.isMaibaWASSSendingEnabled = D),
-      (l.isGoogleDriveEnabled = x),
-      (l.isGoogleDriveReconnectDisabled = $),
-      (l.isIntegrationHubEnabled = P),
-      (l.isAppointmentsEnabled = N),
-      (l.isCheckoutEnabled = M),
-      (l.isCheckoutPartnersEnabled = w),
-      (l.isCheckoutSuggestionActionDisabled = A),
-      (l.isAutoSuggestionsModeSyncDisabled = F),
-      (l.isWebOnboardingSendToPhoneEnabled = O),
-      (l.isWebOnboardingNotificationDispatchEnabled = B),
-      (l.isMetaOneDialogPreloadEnabled = W));
+      (l.isBizAiHubChatTypeLoggingEnabled = f),
+      (l.isBizAIDownloadEnabled = g),
+      (l.isBizAiWebAgentChatDisabled = h),
+      (l.isBizAIQEClientEnabled = y),
+      (l.isAiAgentAutoSaveEnabled = C),
+      (l.isAiAgentMessageEditingEnabled = b),
+      (l.isSmartComposerAiListsEmergencyDisabled = v),
+      (l.isAiListsWebUIEnabled = S),
+      (l.isHandoffRemovalTimingSyncEnabled = R),
+      (l.getHandoffListExpireDays = L),
+      (l.MULTI_WEBSITE_DISABLED = E),
+      (l.MULTI_WEBSITE_BRAZIL = k),
+      (l.MULTI_WEBSITE_LATAM = I),
+      (l.getMultiWebsiteMode = T),
+      (l.isMultiWebsiteEnabled = D),
+      (l.isMaibaWASSSendingEnabled = x),
+      (l.isGoogleDriveEnabled = $),
+      (l.isGoogleDriveReconnectDisabled = P),
+      (l.isIntegrationHubEnabled = N),
+      (l.isAppointmentsEnabled = M),
+      (l.isCheckoutEnabled = w),
+      (l.isCheckoutPartnersEnabled = A),
+      (l.isCheckoutSuggestionActionDisabled = F),
+      (l.isAutoSuggestionsModeSyncDisabled = O),
+      (l.isWebOnboardingSendToPhoneEnabled = B),
+      (l.isWebOnboardingNotificationDispatchEnabled = W),
+      (l.isMetaOneDialogPreloadEnabled = q));
   },
   98,
 );

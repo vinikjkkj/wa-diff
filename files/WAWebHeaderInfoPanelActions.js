@@ -65,7 +65,6 @@ __d(
                     : void 0,
                   threadId: u,
                   skipFocusOnMount: i,
-                  skipEnterAnimation: a,
                 }
               : s.jsx(
                   o("WAWebInfoFlowLoadable").InfoFlowLoadable,
@@ -79,7 +78,6 @@ __d(
                       : void 0,
                     threadId: u,
                     skipFocusOnMount: i,
-                    skipEnterAnimation: a,
                   },
                   "info-" + r.id.toString(),
                 ),

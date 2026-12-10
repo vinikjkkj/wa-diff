@@ -457,45 +457,58 @@ __d(
           ),
           l,
         );
-      return s.length === 0 ||
+      if (
+        s.length === 0 ||
         !o(
           "WAWebStatusGatingUtils",
         ).isStatusCompanionReadSyncEnabledWithoutExposure()
-        ? []
-        : (await Promise.all(
-            t.map(function (e) {
-              var t = e.msgKeys,
-                n = e.ts,
-                a = s.filter(function (e) {
-                  return B(e, t);
+      )
+        return [];
+      var u = new Map();
+      for (var c of s) {
+        var d,
+          m = B(c);
+        u.set(m, [].concat((d = u.get(m)) != null ? d : [], [c]));
+      }
+      return (
+        await Promise.all(
+          t.map(function (e) {
+            var t = e.msgKeys,
+              n = e.ts,
+              a = new Set(
+                t.map(function (e) {
+                  return B(r("WAWebMsgKey").fromString(e));
+                }),
+              ),
+              i = Array.from(a).flatMap(function (e) {
+                var t;
+                return (t = u.get(e)) != null ? t : [];
+              });
+            if (i.length !== 0)
+              return o("WAWebMessageReceiptUtils")
+                .markStatusesReadFromPeer(i, n)
+                .catch(function (e) {
+                  o("WALogger")
+                    .ERROR(
+                      y ||
+                        (y = babelHelpers.taggedTemplateLiteralLoose([
+                          "updatePeerReceipts: failed to mark statuses read",
+                        ])),
+                    )
+                    .catching(r("getErrorSafe")(e))
+                    .sendLogs("update-peer-receipts-mark-statuses-fail");
                 });
-              if (a.length !== 0)
-                return o("WAWebMessageReceiptUtils")
-                  .markStatusesReadFromPeer(a, n)
-                  .catch(function (e) {
-                    o("WALogger")
-                      .ERROR(
-                        y ||
-                          (y = babelHelpers.taggedTemplateLiteralLoose([
-                            "updatePeerReceipts: failed to mark statuses read",
-                          ])),
-                      )
-                      .catching(r("getErrorSafe")(e))
-                      .sendLogs("update-peer-receipts-mark-statuses-fail");
-                  });
-            }),
-          ),
-          s.map(function (e) {
-            return { id: e.toString(), ack: o("WAWebAck").ACK.READ };
-          }));
+          }),
+        ),
+        s.map(function (e) {
+          return { id: e.toString(), ack: o("WAWebAck").ACK.READ };
+        })
+      );
     }
-    function B(e, t) {
-      return t.some(function (t) {
-        var n = r("WAWebMsgKey").fromString(t),
-          o = n.id,
-          a = n.remote;
-        return o === e.id && a.equals(e.remote);
-      });
+    function B(e) {
+      var t = e.id,
+        n = e.remote;
+      return n.toString() + "_" + t;
     }
     function W(e) {
       var t = r("WAWebMsgKey").fromString(e),

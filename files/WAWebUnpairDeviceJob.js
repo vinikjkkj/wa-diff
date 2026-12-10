@@ -7,7 +7,6 @@ __d(
     "WAWebABProps",
     "WAWebCommsWapMd",
     "WAWebUserUtils",
-    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     var e = new (r("WADeprecatedWapParser"))("unpairResponse", function (e) {
@@ -20,13 +19,12 @@ __d(
       );
     });
     async function s(t, n) {
-      var a,
-        i =
-          r("justknobx")._("1516") &&
-          (a = o("WAWebUserUtils").getMaybeMeDeviceLid(!1)) != null
-            ? a
+      var r,
+        a =
+          (r = o("WAWebUserUtils").getMaybeMeDeviceLid(!1)) != null
+            ? r
             : o("WAWebUserUtils").getMeDevicePnLessOrFallback_DO_NOT_USE(),
-        l = o("WAWap").wap(
+        i = o("WAWap").wap(
           "iq",
           {
             to: o("WAWap").S_WHATSAPP_NET,
@@ -35,7 +33,7 @@ __d(
             xmlns: "md",
           },
           o("WAWap").wap("remove-companion-device", {
-            jid: o("WAWebCommsWapMd").DEVICE_JID(i),
+            jid: o("WAWebCommsWapMd").DEVICE_JID(a),
             reason: o("WAWap").CUSTOM_STRING(t),
             trigger:
               n != null &&
@@ -46,8 +44,8 @@ __d(
                 : o("WAWap").DROP_ATTR,
           }),
         ),
-        s = await o("WADeprecatedSendIq").deprecatedSendIq(l, e);
-      return s.success ? { status: s.result.status } : { status: s.errorCode };
+        l = await o("WADeprecatedSendIq").deprecatedSendIq(i, e);
+      return l.success ? { status: l.result.status } : { status: l.errorCode };
     }
     l.unpairDevice = s;
   },

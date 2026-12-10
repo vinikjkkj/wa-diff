@@ -58,11 +58,11 @@ __d(
                 n = t.callId,
                 r = t.payload,
                 i = t.peerJid;
-              a.$13({ callId: n, payload: r, peerJid: i });
+              a.$14({ callId: n, payload: r, peerJid: i });
             }),
             (this.$8 = function (e) {
               var t = m(e, "signalingXmppJsonEvent");
-              t != null && a.$13(t);
+              t != null && a.$14(t);
             }),
             (this.handleCallEvent = function (e) {
               var t = o("WAWebWindowsHybridBridgeTrace").traceBridgeRead(
@@ -78,11 +78,11 @@ __d(
                 n = t.eventDataJson,
                 r = t.eventType,
                 i = t.userData;
-              a.$14({ eventDataJson: n, eventType: r, userData: i });
+              a.$15({ eventDataJson: n, eventType: r, userData: i });
             }),
             (this.$7 = function (e) {
               var t = m(e, "voipCallEventJsonEvent");
-              t != null && a.$14(t);
+              t != null && a.$15(t);
             }),
             (this.requestOpenChat = function (e) {
               var t;
@@ -146,11 +146,11 @@ __d(
                 ),
                 n = t.isVideoCall,
                 r = t.peerJid;
-              a.$15({ isVideoCall: n, peerJid: r });
+              a.$16({ isVideoCall: n, peerJid: r });
             }),
             (this.$9 = function (e) {
               var t = m(e, "callAgainJsonEvent");
-              t != null && a.$15(t);
+              t != null && a.$16(t);
             }),
             (this.handleLidCallerDisplayInfo = function (e) {
               var t;
@@ -220,6 +220,14 @@ __d(
                   t.onParticipantAdded == null ||
                   t.onParticipantAdded(n.participantJid));
             }),
+            (this.$13 = function (e) {
+              var t,
+                n = m(e, "screeningVoicemailJsonEvent");
+              n != null &&
+                ((t = a.$3) == null ||
+                  t.onScreeningVoicemail == null ||
+                  t.onScreeningVoicemail(n));
+            }),
             (this.$1 = t),
             (this.$2 = n),
             this.$1.addEventListener(
@@ -272,6 +280,7 @@ __d(
               this.$11,
             ),
             this.$1.addEventListener("participantAddedJsonEvent", this.$12),
+            this.$1.addEventListener("screeningVoicemailJsonEvent", this.$13),
             this.$1.subscribe(null));
         }
         var n = t.prototype;
@@ -336,9 +345,13 @@ __d(
               this.$1.removeEventListener(
                 "participantAddedJsonEvent",
                 this.$12,
+              ),
+              this.$1.removeEventListener(
+                "screeningVoicemailJsonEvent",
+                this.$13,
               ));
           }),
-          (n.$13 = function (t) {
+          (n.$14 = function (t) {
             var e,
               n = t.callId,
               r = t.payload,
@@ -361,7 +374,7 @@ __d(
             ),
               (e = this.$3) == null || e.onSignalingXmpp(a, n, r));
           }),
-          (n.$14 = function (t) {
+          (n.$15 = function (t) {
             var e,
               n = t.eventDataJson,
               r = t.eventType,
@@ -414,7 +427,7 @@ __d(
               )
             );
           }),
-          (n.$15 = function (t) {
+          (n.$16 = function (t) {
             var e,
               n = t.isVideoCall,
               r = t.peerJid;

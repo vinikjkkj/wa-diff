@@ -35,7 +35,7 @@ __d(
           typeof t._qplInl == "object" &&
           t._qplInl.getPoints &&
           typeof t._qplInl.getPoints == "function";
-      if (n) {
+      if (n === !0) {
         var o = t._qplInl.getPoints().client;
         o &&
           Object.keys(o).forEach(function (t) {

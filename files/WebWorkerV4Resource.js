@@ -68,15 +68,16 @@ __d(
               .then(function (e) {
                 var t = e.data;
                 (s == null || s.addPoint("worker_read_hrp_end"),
-                  s == null || s.addPoint("worker_hrp_init_start"),
-                  f.postMessage({
-                    type: "ww-hrp-init",
-                    hrp: t.hrp,
-                    js_env: t.js_env,
-                    is_dev: !1,
-                    tiered: !0,
-                    defer_tiers: u === !0,
-                  }));
+                  s == null || s.addPoint("worker_hrp_init_start"));
+                var n = {
+                  type: "ww-hrp-init",
+                  hrp: t.hrp,
+                  js_env: t.js_env,
+                  is_dev: !1,
+                  tiered: !0,
+                  defer_tiers: u === !0,
+                };
+                f.postMessage(n);
               })
               .catch(n));
         });

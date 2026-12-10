@@ -3,7 +3,11 @@ __d(
   ["WALogger", "WAWebWamEnumEntryPoint", "getErrorSafe"],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = { bundle_end: "bundle_start", write_end: "write_start" },
+      s = {
+        bundle_end: "bundle_start",
+        roster_end: "roster_start",
+        write_end: "write_start",
+      },
       u = new Set([
         "customer_manager_list",
         "customer_manager_pipeline",
@@ -15,58 +19,97 @@ __d(
         "name",
         "email",
         "address",
-        "dob",
+        "birthday",
+        "source",
+        "acquisition_date",
+        "last_order_date",
         "confirmed_appointment_date",
-        "last_order",
         "order_preferences",
-        "acquisition_source",
         "lead_stage",
+        "custom_field",
       ]),
       d = new Set([
         o("WAWebWamEnumEntryPoint").ENTRY_POINT.BUSINESS_TOOLS,
         o("WAWebWamEnumEntryPoint").ENTRY_POINT.NAV_BAR,
+      ]),
+      m = new Set([
+        "lists",
+        "notes",
+        "email",
+        "phone_number",
+        "username",
+        "address",
+        "birthday",
+        "last_order_date",
+        "last_message_date",
+        "source",
       ]);
-    function m(e) {
+    function p(e) {
       return {
         int: {
           entry_point:
             e.entryPoint != null && d.has(e.entryPoint) ? e.entryPoint : void 0,
+          requested_count: h(e.requestedCount),
         },
         string: {
           action: e.action,
-          field: p(c, e.field),
+          enabled_fields: g(e.enabledFields),
+          field: f(c, e.field),
           onboarding_step: e.onboardingStep,
+          receipt_grain: e.receiptGrain,
           scope: e.scope,
-          surface: p(u, e.surface),
+          selection_type: e.selectionType,
+          surface: f(u, e.surface),
           transition: e.transition,
+          visibility_operation: e.visibilityOperation,
           write_origin: e.writeOrigin,
         },
       };
     }
-    function p(e, t) {
+    function _(e) {
+      if (e != null)
+        return {
+          confirmed_count: h(e.confirmedCount),
+          customer_count: h(e.customerCount),
+          result_count: h(e.resultCount),
+        };
+    }
+    function f(e, t) {
       return t != null && e.has(t) ? t : void 0;
     }
-    function _(e) {
+    function g(e) {
+      return e != null &&
+        (e === "" ||
+          e.split(",").every(function (e) {
+            return m.has(e);
+          }))
+        ? e
+        : void 0;
+    }
+    function h(e) {
+      return e != null && Number.isInteger(e) && e >= 0 ? e : void 0;
+    }
+    function y(e) {
       return Number.isFinite(e) && e >= 0;
     }
-    function f(e) {
+    function C(e) {
       return Number.isFinite(e) && e > 0;
     }
-    function g(e, t, n) {
+    function b(e, t, n) {
       return (
-        _(e) &&
+        y(e) &&
         e >= t &&
         Array.from(n.values()).every(function (t) {
           return t <= e;
         })
       );
     }
-    function h(e, t, n, r) {
+    function v(e, t, n, r) {
       var o = s[e],
         a = o == null ? n : r.get(o);
       return a != null && t >= a;
     }
-    function y(t) {
+    function S(t) {
       try {
         return t();
       } catch (t) {
@@ -84,12 +127,13 @@ __d(
         );
       }
     }
-    ((l.contextAnnotations = m),
-      (l.validTime = _),
-      (l.validTimeout = f),
-      (l.validEnd = g),
-      (l.validPoint = h),
-      (l.observeCustomerManagerQpl = y));
+    ((l.contextAnnotations = p),
+      (l.countAnnotations = _),
+      (l.validTime = y),
+      (l.validTimeout = C),
+      (l.validEnd = b),
+      (l.validPoint = v),
+      (l.observeCustomerManagerQpl = S));
   },
   98,
 );

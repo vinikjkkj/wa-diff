@@ -677,13 +677,10 @@ __d(
             : r("justknobx")._("7643")
               ? o(
                   "AdsMetadataSpecBuilderMutators",
-                ).WebsiteMediaSpecBuilder.withEnrollment(
-                  o(
-                    "AdsMetadataSpecBuilderMutators",
-                  ).WebsiteMediaSpecBuilder.markDataAvailable(e),
-                  "OPT_IN",
-                  "MANUAL",
-                )
+                ).WebsiteMediaSpecBuilder.buildDataAvailableSpec(e, {
+                  status: "OPT_IN",
+                  type: "MANUAL",
+                })
               : o("AdsMutators").chain(
                   C.website_media_spec.enroll_status.set("OPT_IN"),
                   C.website_media_spec.action_metadata.type.set("MANUAL"),

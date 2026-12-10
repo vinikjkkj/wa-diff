@@ -105,10 +105,12 @@ __d(
       var s = o("MAWJids").threadIdToChatJid(e.message.threadId),
         u = e.message.senderId,
         c = (n = l.ephemeralExpiration) != null ? n : 0,
-        d =
+        d = o("MAWEphemeralUtil").capPeerEphemeralSettingTimestampMs(
           (r = o("WALongInt").maybeNumber(l.ephemeralSettingTimestamp)) != null
             ? r
             : 0,
+          e.message.timestampMs,
+        ),
         m = {
           author: u,
           chatJid: s,

@@ -458,6 +458,7 @@ __d(
       (l.postIncomingMessageDropInternalError = p),
       (l.postIncomingMessageDropDBOperationFailed = _),
       (l.postIncomingMessageDropForCoexV2RelayOrHostedCompanion = f),
+      (l.postIncomingMessageDropFromDecryptedMessageInfo = g),
       (l.postIncomingMessageDropOldCounter = b),
       (l.postIncomingMessageDropDuplicateMessage = v),
       (l.postIncomingMessageDropInvalidProtobuf = S),

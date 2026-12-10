@@ -12,34 +12,37 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e = null;
-    function s() {
-      var t = (function (e) {
-        if (e === "canceled_notification")
-          return o("WAWebWamEnumEventV2ListEntryPoint")
-            .EVENT_V2_LIST_ENTRY_POINT.EVENT_CANCELED_PUSH_NOTIFICATION;
-        if (e === "nav_bar")
-          return o("WAWebWamEnumEventV2ListEntryPoint")
-            .EVENT_V2_LIST_ENTRY_POINT.NAV_BAR_EVENTS_TAB;
-        if (e === "onboarding_nux")
-          return o("WAWebWamEnumEventV2ListEntryPoint")
-            .EVENT_V2_LIST_ENTRY_POINT.EVENT_CREATION_NUX;
-        if (e == null) return null;
-        throw Error(
-          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            e,
-        );
-      })(
-        o(
-          "WAWebSharableEventListNavBarOpen",
-        ).consumeSharableEventListOpeningSource(),
-      );
+    function s(t) {
+      var n =
+        t != null
+          ? t
+          : (function (e) {
+              if (e === "canceled_notification")
+                return o("WAWebWamEnumEventV2ListEntryPoint")
+                  .EVENT_V2_LIST_ENTRY_POINT.EVENT_CANCELED_PUSH_NOTIFICATION;
+              if (e === "nav_bar")
+                return o("WAWebWamEnumEventV2ListEntryPoint")
+                  .EVENT_V2_LIST_ENTRY_POINT.NAV_BAR_EVENTS_TAB;
+              if (e === "onboarding_nux")
+                return o("WAWebWamEnumEventV2ListEntryPoint")
+                  .EVENT_V2_LIST_ENTRY_POINT.EVENT_CREATION_NUX;
+              if (e == null) return null;
+              throw Error(
+                "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                  e,
+              );
+            })(
+              o(
+                "WAWebSharableEventListNavBarOpen",
+              ).consumeSharableEventListOpeningSource(),
+            );
       (e != null &&
         _(
           o("WAWebWamEnumEventV2ListActionType").EVENT_V2_LIST_ACTION_TYPE
             .LIST_PAGE_DISMISSED,
         ),
         (e = {
-          entryPoint: t,
+          entryPoint: n,
           hasLoggedListPageShown: !1,
           id: r("WAWebPonyfillsCryptoRandomUUID")(),
         }),

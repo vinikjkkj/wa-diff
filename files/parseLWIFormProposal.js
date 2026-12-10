@@ -1,6 +1,6 @@
 __d(
   "parseLWIFormProposal",
-  ["md5"],
+  ["getLWICurrencyDecimals", "md5"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = ["also"],
@@ -22,51 +22,44 @@ __d(
         audience_age: {
           shape: _,
           toCommand: function (t) {
-            return U(t, "audience_age");
+            return q(t, "audience_age");
           },
         },
         audience_custom: {
           shape: y,
           toCommand: function (t) {
-            return U(t, "audience_custom");
+            return q(t, "audience_custom");
           },
         },
         audience_gender: {
           shape: f,
           toCommand: function (t) {
-            return U(t, "audience_gender");
+            return q(t, "audience_gender");
           },
         },
         audience_interests: {
           shape: h,
           toCommand: function (t) {
-            return U(t, "audience_interests");
+            return q(t, "audience_interests");
           },
         },
         audience_location: {
           shape: g,
           toCommand: function (t) {
-            return U(t, "audience_location");
+            return q(t, "audience_location");
           },
         },
-        cta: { shape: p, toCommand: w },
-        daily_budget: { shape: s, toCommand: x },
+        cta: { shape: p, toCommand: M },
+        daily_budget: { shape: s, toCommand: D },
         duration_days: {
           isSamePair: function (t, n) {
             return t === "continuous" && n === "continuous";
           },
           shape: c,
-          toCommand: function (t) {
-            return P(t);
-          },
+          toCommand: $,
         },
-        goal: { shape: m, toCommand: M },
-        start_date: {
-          shape: d,
-          toCommand: function (t) {
-            return N(t);
-          },
-        },
+        goal: { shape: m, toCommand: N },
+        start_date: { shape: d, toCommand: P },
       };
     function v(e, t, n) {
       var r = b[e];
@@ -164,19 +157,16 @@ __d(
             return babelHelpers.extends({}, r, { to: e });
           });
     }
-    function I(e) {
-      return /^10*$/.test(String(e)) ? String(e).length - 1 : null;
-    }
-    function T(e, t) {
+    function I(e, t) {
       var n,
-        r = /^(\d{1,10})(?:\.(\d{1,3}))?$/.exec(e),
-        o = I(t),
-        a = (n = r == null ? void 0 : r[2]) != null ? n : "";
-      return r == null || o == null || a.length > o
+        o = /^(\d{1,10})(?:\.(\d{1,3}))?$/.exec(e),
+        a = r("getLWICurrencyDecimals")(t),
+        i = (n = o == null ? void 0 : o[2]) != null ? n : "";
+      return o == null || a == null || i.length > a
         ? null
-        : Number(r[1] + a.padEnd(o, "0"));
+        : Number(o[1] + i.padEnd(a, "0"));
     }
-    function D(e, t, n) {
+    function T(e, t, n) {
       var o,
         a = t.field,
         i = t.form,
@@ -186,9 +176,9 @@ __d(
         c = [n, e, i, a, l, u, s].join("|");
       return ((o = r("md5")(c)) != null ? o : "").slice(0, 16);
     }
-    function x(e, t) {
-      var n = T(e.from, t),
-        r = T(e.to, t);
+    function D(e, t) {
+      var n = I(e.from, t),
+        r = I(e.to, t);
       return n == null || r == null
         ? null
         : {
@@ -200,19 +190,19 @@ __d(
             toMinor: r,
           };
     }
-    function $(e) {
+    function x(e) {
       return e === "continuous" ? "continuous" : Number(e);
     }
-    function P(e) {
+    function $(e) {
       return {
         field: "duration_days",
         form: e.form,
-        fromDays: $(e.from),
+        fromDays: x(e.from),
         kind: "propose",
-        toDays: $(e.to),
+        toDays: x(e.to),
       };
     }
-    function N(e) {
+    function P(e) {
       return {
         field: "start_date",
         form: e.form,
@@ -221,7 +211,7 @@ __d(
         toDate: e.to,
       };
     }
-    function M(e) {
+    function N(e) {
       return {
         field: "goal",
         form: e.form,
@@ -230,7 +220,7 @@ __d(
         toGoal: e.to,
       };
     }
-    function w(e) {
+    function M(e) {
       return {
         field: "cta",
         form: e.form,
@@ -239,42 +229,42 @@ __d(
         toCTA: e.to,
       };
     }
-    function A(e, t) {
+    function w(e, t) {
       return babelHelpers.extends({}, e, {
         fromCTA: t,
         kind: "undo",
         toCTA: e.fromCTA,
       });
     }
-    function F(e, t) {
+    function A(e, t) {
       return babelHelpers.extends({}, e, {
         fromMinor: t,
         kind: "undo",
         toMinor: e.fromMinor,
       });
     }
-    function O(e, t) {
+    function F(e, t) {
       return babelHelpers.extends({}, e, {
         fromDays: t,
         kind: "undo",
         toDays: e.fromDays,
       });
     }
-    function B(e, t) {
+    function O(e, t) {
       return babelHelpers.extends({}, e, {
         fromDate: t,
         kind: "undo",
         toDate: e.fromDate,
       });
     }
-    function W(e, t) {
+    function B(e, t) {
       return babelHelpers.extends({}, e, {
         fromGoal: t,
         kind: "undo",
         toGoal: e.fromGoal,
       });
     }
-    function q(e, t, n, r) {
+    function W(e, t, n, r) {
       return babelHelpers.extends(
         {},
         e,
@@ -282,13 +272,13 @@ __d(
         r === !0 ? { undoesSwitch: !0 } : null,
       );
     }
-    function U(e, t) {
+    function q(e, t) {
       return babelHelpers.extends(
         { field: t, form: e.form, from: e.from, kind: "propose", to: e.to },
         e.refs == null ? null : { toRefs: e.refs },
       );
     }
-    function V(e, t) {
+    function U(e, t) {
       var n, r;
       return (n = (r = b[e.field]) == null ? void 0 : r.toCommand(e, t)) != null
         ? n
@@ -296,21 +286,21 @@ __d(
     }
     ((l.parseLWIFormProposal = L),
       (l.getLWIBudgetChoices = k),
-      (l.toLWIMinorUnits = T),
-      (l.getLWIFormProposalAttempt = D),
-      (l.toLWIBudgetCommand = x),
-      (l.toLWIDurationCommand = P),
-      (l.toLWIStartDateCommand = N),
-      (l.toLWIGoalCommand = M),
-      (l.toLWICTACommand = w),
-      (l.toLWICTAUndoCommand = A),
-      (l.toLWIUndoCommand = F),
-      (l.toLWIDurationUndoCommand = O),
-      (l.toLWIStartDateUndoCommand = B),
-      (l.toLWIGoalUndoCommand = W),
-      (l.toLWIAudienceUndoCommand = q),
-      (l.toLWIAudienceCommand = U),
-      (l.toLWIFieldCommand = V));
+      (l.toLWIMinorUnits = I),
+      (l.getLWIFormProposalAttempt = T),
+      (l.toLWIBudgetCommand = D),
+      (l.toLWIDurationCommand = $),
+      (l.toLWIStartDateCommand = P),
+      (l.toLWIGoalCommand = N),
+      (l.toLWICTACommand = M),
+      (l.toLWICTAUndoCommand = w),
+      (l.toLWIUndoCommand = A),
+      (l.toLWIDurationUndoCommand = F),
+      (l.toLWIStartDateUndoCommand = O),
+      (l.toLWIGoalUndoCommand = B),
+      (l.toLWIAudienceUndoCommand = W),
+      (l.toLWIAudienceCommand = q),
+      (l.toLWIFieldCommand = U));
   },
   98,
 );

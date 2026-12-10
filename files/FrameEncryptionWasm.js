@@ -9,8 +9,8 @@ __d(
     "FrameEncryptionWasmTypes",
     "QuickPerformanceLogger",
     "RequestStreamBodyUtils",
+    "ThriftxRealtimeMultiwayCommonCryptoWasmThriftWasmLoggingConsoleLogLevelDefinitionSchema",
     "WASignalKeys",
-    "WasmLoggingSerializers",
     "WebAssemblyMemorySingleton",
     "ZenonGenericWasmHelper",
     "bx",
@@ -954,10 +954,9 @@ __d(
         );
       return (
         e._byteBuffer_free(t),
-        o("CompactSerializer").deserialize(
-          n,
-          o("WasmLoggingSerializers").deserializeConsoleLogLevelDefinition,
-        )
+        r(
+          "ThriftxRealtimeMultiwayCommonCryptoWasmThriftWasmLoggingConsoleLogLevelDefinitionSchema",
+        ).fromUint8Array(n)
       );
     }
     function R(e, t) {

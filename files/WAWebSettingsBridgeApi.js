@@ -298,21 +298,36 @@ __d(
               B(a);
               return;
             case "isPhotosAutodownloadEnabled":
-              o("WAWebUserPrefsGeneral").setAutoDownloadPhotos(!!a);
+              (o("WAWebUserPrefsGeneral").setAutoDownloadPhotos(!!a),
+                r("WAWebSettingsSyncEventEmitter").trigger(
+                  "mediaAutoDownloadSynced",
+                ));
               return;
             case "isAudiosAutodownloadEnabled":
-              o("WAWebUserPrefsGeneral").setAutoDownloadAudio(!!a);
+              (o("WAWebUserPrefsGeneral").setAutoDownloadAudio(!!a),
+                r("WAWebSettingsSyncEventEmitter").trigger(
+                  "mediaAutoDownloadSynced",
+                ));
               return;
             case "isVideosAutodownloadEnabled":
-              o("WAWebUserPrefsGeneral").setAutoDownloadVideos(!!a);
+              (o("WAWebUserPrefsGeneral").setAutoDownloadVideos(!!a),
+                r("WAWebSettingsSyncEventEmitter").trigger(
+                  "mediaAutoDownloadSynced",
+                ));
               return;
             case "isDocumentsAutodownloadEnabled":
-              o("WAWebUserPrefsGeneral").setAutoDownloadDocuments(!!a);
+              (o("WAWebUserPrefsGeneral").setAutoDownloadDocuments(!!a),
+                r("WAWebSettingsSyncEventEmitter").trigger(
+                  "mediaAutoDownloadSynced",
+                ));
               return;
             case "mediaAutoDownloadQuality":
-              o(
+              (o(
                 "WAWebMediaAutoDownloadQualitySync",
-              ).applySyncedMediaAutoDownloadQuality(a);
+              ).applySyncedMediaAutoDownloadQuality(a),
+                r("WAWebSettingsSyncEventEmitter").trigger(
+                  "mediaAutoDownloadQualitySynced",
+                ));
               return;
             case "disableLinkPreviews":
               return;

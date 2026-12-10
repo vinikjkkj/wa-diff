@@ -10,6 +10,7 @@ __d(
     "WAWebChatGetters",
     "WAWebCmd",
     "WAWebContactsAndGroupsOneByOne",
+    "WAWebDisappearingMessagesMuseAgentBlock",
     "WAWebFrontendChatGetters",
     "WAWebMuteGetters",
     "WAWebNoop",
@@ -77,7 +78,10 @@ __d(
             o("WAWebChatEphemerality").shouldShowEphemeralSetting(e) &&
             ((t = e.groupMetadata) == null
               ? void 0
-              : t.canSetEphemeralSetting()) === !0
+              : t.canSetEphemeralSetting()) === !0 &&
+            !o(
+              "WAWebDisappearingMessagesMuseAgentBlock",
+            ).isDisappearingMessagesBlockedByMuseAgent(e)
           );
         })
       );

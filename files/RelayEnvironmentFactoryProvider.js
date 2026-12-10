@@ -1,11 +1,6 @@
 __d(
   "RelayEnvironmentFactoryProvider",
-  [
-    "CometRelayEnvironmentFactory",
-    "FBLogger",
-    "react",
-    "react-compiler-runtime",
-  ],
+  ["CometRelayEnvironmentFactory", "FBLogger", "react"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -21,46 +16,20 @@ __d(
     }
     var d = s.createContext(null);
     function m() {
-      var e = o("react-compiler-runtime").c(1),
-        t = u(d);
-      if (t) return t;
-      var n;
-      return (
-        e[0] === Symbol.for("react.memo_cache_sentinel")
-          ? ((n = c()), (e[0] = n))
-          : (n = e[0]),
-        n
-      );
+      var e = u(d);
+      return e || c();
     }
     function p(e) {
-      var t = o("react-compiler-runtime").c(1),
-        n = u(d);
-      if (n) return n;
-      if (e) return e;
-      var r;
-      return (
-        t[0] === Symbol.for("react.memo_cache_sentinel")
-          ? ((r = c()), (t[0] = r))
-          : (r = t[0]),
-        r
-      );
+      var t = u(d);
+      return t || e || c();
     }
     function _(e) {
-      var t = o("react-compiler-runtime").c(3),
-        n = e.children,
-        r = e.factory,
-        a;
-      return (
-        t[0] !== n || t[1] !== r
-          ? ((a = s.jsx(d.Provider, { value: r, children: n })),
-            (t[0] = n),
-            (t[1] = r),
-            (t[2] = a))
-          : (a = t[2]),
-        a
-      );
+      var t = e.children,
+        n = e.factory;
+      return s.jsx(d.Provider, { value: n, children: t });
     }
-    ((l.useRelayEnvironmentFactory = m),
+    ((_.displayName = _.name + " [from " + i.id + "]"),
+      (l.useRelayEnvironmentFactory = m),
       (l.useRelayEnvironmentFactoryWithFallback = p),
       (l.RelayEnvironmentFactoryProvider = _));
   },

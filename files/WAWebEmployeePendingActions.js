@@ -13,14 +13,16 @@ __d(
     "WAWebEmployeePendingSendAction",
     "WAWebExecApiCmd",
     "WAWebLinkActionParam",
+    "WAWebNoop",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
       s,
       u = "offline_delivery_end_from_bridge",
-      c = null;
-    function d() {
+      c = null,
+      d = new Set();
+    function m() {
       if (c == null) {
         var e = o("WAWebLinkActionParam").takeStrippedLinkAction(),
           t =
@@ -31,18 +33,18 @@ __d(
           o("WAWebEmployeePendingDraftSnapshot").startDraftSnapshot(),
           t != null &&
             o("WAWebEmployeePendingActionBusy").tryHoldTab(t.nonce) &&
-            g(t, "url"),
-          (c = p(function () {
+            C(t, "url"),
+          (c = _(function () {
             return o("WAWebEmployeePendingActionPort").connectPendingActionPort(
-              _,
+              f,
             );
           })));
       }
     }
-    function m() {
-      (c == null || c(), (c = null));
+    function p() {
+      (c == null || c(), (c = null), d.clear());
     }
-    function p(e) {
+    function _(e) {
       var t = null,
         n = function () {
           t = e();
@@ -56,35 +58,49 @@ __d(
         }
       );
     }
-    function _(t, n) {
-      if (!o("WAWebEmployeePendingActionBusy").tryHoldTab(t.nonce)) {
+    function f(e, t) {
+      e.kind === "group" ? y(e, t) : g(e, t);
+    }
+    function g(t, n) {
+      var a = function () {
         (o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
-          t.kind === "group" ? "meeting_group" : "dialog_send",
+          "dialog_send",
           "port",
           "edited",
         ),
           n(!1));
+      };
+      if (o("WAWebEmployeePendingActionBusy").isTabBusyWith(t.nonce)) {
+        a();
         return;
       }
-      if (t.kind === "group") {
-        g(t, "port", n);
-        return;
-      }
-      o("WAWebEmployeePendingSendAction")
-        .runDeliveredSend(t, n, f)
-        .catch(function (t) {
-          o("WALogger")
-            .ERROR(
-              e ||
-                (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "[employee_pending_actions] delivered send failed",
-                ])),
-            )
-            .catching(r("getErrorSafe")(t))
-            .sendLogs("employee-pending-send-delivered-failed");
+      var i = Date.now();
+      o("WAWebEmployeePendingActionBusy")
+        .holdTabWhenFree(
+          t.nonce,
+          o("WAWebEmployeePendingActionStore").getDeliveredTimeLeft(i),
+        )
+        .then(function (l) {
+          if (!l) {
+            a();
+            return;
+          }
+          o("WAWebEmployeePendingSendAction")
+            .runDeliveredSend(t, n, h, i)
+            .catch(function (t) {
+              o("WALogger")
+                .ERROR(
+                  e ||
+                    (e = babelHelpers.taggedTemplateLiteralLoose([
+                      "[employee_pending_actions] delivered send failed",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(t))
+                .sendLogs("employee-pending-send-delivered-failed");
+            });
         });
     }
-    function f(e, t) {
+    function h(e, t) {
       r("WAWebExecApiCmd")({
         cmdData: {
           resultType: o("WAWebApi").APICmd.MSG_SEND,
@@ -93,29 +109,46 @@ __d(
         isExternal: !1,
       });
     }
-    function g(e, t, n) {
-      var a = Date.now();
+    function y(e, t) {
+      var n = e.nonce;
+      if (d.has(n) || o("WAWebEmployeePendingActionBusy").isTabBusyWith(n)) {
+        (o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
+          "meeting_group",
+          "port",
+          "edited",
+        ),
+          t(!1));
+        return;
+      }
+      (d.add(n),
+        C(e, "port", t, function () {
+          return d.delete(n);
+        }));
+    }
+    function C(e, t, n, a) {
+      a === void 0 && (a = r("WAWebNoop"));
+      var i = Date.now();
       if (e.kind !== "group") {
         o("WAWebEmployeePendingActionStore").setPendingAction(
-          babelHelpers.extends({}, e, { transport: t, capturedAt: a }),
+          babelHelpers.extends({}, e, { transport: t, capturedAt: i }),
         );
         return;
       }
-      (o("WAWebEmployeePendingActionStore").setPendingAction(
-        babelHelpers.extends({}, e, {
-          transport: t,
-          capturedAt: a,
-          onClaimResult: n,
-        }),
-      ),
-        o("WAWebEmployeePendingGroupAction")
-          .runPendingGroupAction()
-          .then(
-            function (t) {
-              t || o("WAWebEmployeePendingActionBusy").releaseTab(e.nonce);
-            },
-            function (t) {
-              (o("WALogger")
+      o("WAWebEmployeePendingGroupAction")
+        .runPendingGroupAction(
+          babelHelpers.extends({}, e, {
+            transport: t,
+            capturedAt: i,
+            onClaimResult: n,
+          }),
+        )
+        .then(
+          function (t) {
+            (a(), t || o("WAWebEmployeePendingActionBusy").releaseTab(e.nonce));
+          },
+          function (t) {
+            (a(),
+              o("WALogger")
                 .ERROR(
                   s ||
                     (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -124,11 +157,11 @@ __d(
                 )
                 .catching(r("getErrorSafe")(t))
                 .sendLogs("employee-pending-group-failed"),
-                o("WAWebEmployeePendingActionBusy").releaseTab(e.nonce));
-            },
-          ));
+              o("WAWebEmployeePendingActionBusy").releaseTab(e.nonce));
+          },
+        );
     }
-    ((l.startEmployeePendingActions = d), (l.stopEmployeePendingActions = m));
+    ((l.startEmployeePendingActions = m), (l.stopEmployeePendingActions = p));
   },
   98,
 );

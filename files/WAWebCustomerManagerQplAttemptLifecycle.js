@@ -58,13 +58,13 @@ __d(
             : !0
           : !1;
       }
-      function b(n, a, i, l) {
+      function b(n, a, i, l, p) {
         if (C()) {
-          var p = i != null ? i : c();
+          var f = i != null ? i : c();
           if (
             (g(),
-            p == null ||
-              !o("WAWebCustomerManagerQplAttemptGuards").validEnd(p, r, m))
+            f == null ||
+              !o("WAWebCustomerManagerQplAttemptGuards").validEnd(f, r, m))
           ) {
             d(e, t);
             return;
@@ -72,13 +72,14 @@ __d(
           u(
             e,
             t,
-            p >= s
+            f >= s
               ? { outcome: "timeout", timestamp: s, wasBackgrounded: _ }
               : {
                   accessOutcome: l,
+                  counts: n === "timeout" ? void 0 : p,
                   errorCategory: a,
                   outcome: n,
-                  timestamp: p,
+                  timestamp: f,
                   wasBackgrounded: _,
                 },
           );
@@ -154,6 +155,9 @@ __d(
             t,
             {
               bool: { was_backgrounded: r.wasBackgrounded },
+              int: o("WAWebCustomerManagerQplAttemptGuards").countAnnotations(
+                r.counts,
+              ),
               string: {
                 access_outcome: r.accessOutcome,
                 error_category: (e = r.errorCategory) != null ? e : null,

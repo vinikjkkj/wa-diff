@@ -623,16 +623,20 @@ __d(
                 children: o(
                   "WAWebCustomerManagerCustomFieldDisplay",
                 ).formatCustomFieldDisplayValue(
-                  n.item.customFieldValues.find(function (t) {
-                    return t.fieldId === e.id;
-                  }),
+                  o(
+                    "WAWebCustomerManagerCustomFieldDisplay",
+                  ).getShownCustomFieldValue(
+                    n.item.customFieldValues,
+                    e,
+                    n.item.hasProfile === !0,
+                  ),
                   e,
                 ),
               });
             },
             key: t,
-            renderHeader: f(n, t),
-            sortable: !0,
+            renderHeader: e.type === "NOTES" ? T(n, t, a, p, _) : f(n, t),
+            sortable: e.type !== "NOTES",
             width: o("WAWebCustomerManagerListViewColumnWidths")
               .customFieldColumnWidth,
           };

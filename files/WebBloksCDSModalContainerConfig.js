@@ -39,6 +39,11 @@ __d(
             (a = i.navbar) != null ? a : this.navbar,
           );
         }),
+        (n.inheritForPush = function (n) {
+          return n instanceof t
+            ? new t(this.backgroundOverlayColor, n.mode, this.navbar)
+            : this;
+        }),
         (n.getIsOverlay = function () {
           return this.mode == null
             ? !0

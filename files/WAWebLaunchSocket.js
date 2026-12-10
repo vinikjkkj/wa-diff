@@ -130,7 +130,7 @@ __d(
         o("WAWebCallsOnlyGating").isCallsOnlyModeEnabled() ||
           o("WAWebFtsClient").ftsClient.initialize(),
         o("WAWebStartBackend").setupStartBackendListeners(),
-        o("WAWebStartBackendWorker").startBackendWorker(),
+        o("WAWebStartBackendWorker").ensureBackendWorkerStarted(),
         o("WAWebDbRolloutUtil")
           .loadSchemaVersions()
           .then(function () {

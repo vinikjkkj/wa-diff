@@ -659,10 +659,15 @@ __d(
               : Promise.reject(r("err")("MediaPrep not available"));
           }),
           (a.$AttachMediaImpl$p_25 = function (t) {
-            t.provenanceDetectionPromise != null &&
+            if (
+              t.provenanceDetectionPromise != null &&
               o("WAWebAttachMediaGetters").getPreviewable(this) === !0 &&
-              r("justknobx")._("9032") &&
-              (t.addEvenWhilePreparing = !0);
+              r("justknobx")._("9032")
+            ) {
+              var e;
+              ((t.addEvenWhilePreparing = !0),
+                (e = t.type) != null || (t.type = this.type));
+            }
           }),
           (a.startProvenanceDetection = function (t, n) {
             T({

@@ -20,7 +20,7 @@ __d(
     }
     function h() {
       var e = p;
-      return (e == null ? void 0 : e.kind) !== "group" || !M(e)
+      return (e == null ? void 0 : e.kind) !== "group" || !w(e)
         ? null
         : ((p = null), e);
     }
@@ -30,32 +30,36 @@ __d(
     }
     function C() {
       var e = p;
-      return (e == null ? void 0 : e.kind) === "send" && M(e) ? e : null;
+      return (e == null ? void 0 : e.kind) === "send" && w(e) ? e : null;
     }
     function b(e) {
+      var t = _;
+      return (t == null ? void 0 : t.nonce) !== e ? null : ((_ = null), t);
+    }
+    function v(e) {
       ((_ = e),
         f.forEach(function (e) {
           return e();
         }));
     }
-    function v(e) {
+    function S(e) {
       var t = _;
       return t != null && t.groupId.equals(e) && Date.now() - t.createdAt <= m
         ? t
         : null;
     }
-    function S(e) {
-      var t = v(e);
+    function R(e) {
+      var t = S(e);
       return (t != null && (_ = null), t);
     }
-    function R() {
+    function L() {
       var e;
       return ((e = p) == null ? void 0 : e.kind) === "send" ? p.phone : null;
     }
-    function L(t) {
+    function E(t) {
       return t + e - Date.now();
     }
-    function E(e) {
+    function k(e) {
       return (
         f.add(e),
         function () {
@@ -63,26 +67,26 @@ __d(
         }
       );
     }
-    function k(e) {
-      var t = $(e);
+    function I(e) {
+      var t = P(e);
       if (t == null || e.value == null) return null;
-      var n = P(t);
-      return T({
+      var n = N(t);
+      return D({
         kind: n ? "send" : "group",
         nonce: e.value,
-        phone: n ? N(t) : null,
+        phone: n ? M(t) : null,
         text: e.text,
       });
     }
-    function I(e) {
+    function T(e) {
       return e == null ||
         typeof e != "object" ||
         e.type !== "pending_action" ||
         e.v !== 1
         ? null
-        : T({ kind: e.kind, nonce: e.nonce, phone: e.phone, text: e.text });
+        : D({ kind: e.kind, nonce: e.nonce, phone: e.phone, text: e.text });
     }
-    function T(e) {
+    function D(e) {
       var t = e.kind,
         n = e.nonce,
         r = e.phone,
@@ -90,56 +94,59 @@ __d(
       return typeof n != "string" || !l.test(n)
         ? null
         : t === "group"
-          ? D(n, r, o)
-          : t === "send" && typeof r == "string" && s.test(r) && x(o)
+          ? x(n, r, o)
+          : t === "send" && typeof r == "string" && s.test(r) && $(o)
             ? { kind: t, nonce: n, phone: r, text: o }
             : null;
     }
-    function D(e, t, n) {
+    function x(e, t, n) {
       return t != null
         ? null
         : n == null || n === ""
           ? { kind: "group", nonce: e }
-          : x(n)
+          : $(n)
             ? { kind: "group", nonce: e, text: n }
             : null;
     }
-    function x(e) {
+    function $(e) {
       return typeof e == "string" && e !== "" && Array.from(e).length <= c;
     }
-    function $(e) {
+    function P(e) {
       try {
         return new URL(e.href);
       } catch (e) {
         return null;
       }
     }
-    function P(e) {
+    function N(e) {
       return e.pathname.replace(/\/+$/, "") === u;
     }
-    function N(e) {
+    function M(e) {
       var t;
       return ((t = e.searchParams.get("phone")) != null ? t : "").replace(
         /\D/g,
         "",
       );
     }
-    function M(e) {
+    function w(e) {
       return Date.now() - e.capturedAt <= d;
     }
-    ((i.PENDING_ACTION_TTL_MS = d),
+    ((i.DELIVERED_CLAIM_TIMEOUT_MS = e),
+      (i.PENDING_ACTION_TTL_MS = d),
+      (i.GROUP_MESSAGE_TTL_MS = m),
       (i.setPendingAction = g),
       (i.takePendingGroupAction = h),
       (i.takePendingSendAction = y),
       (i.peekPendingSendAction = C),
-      (i.setPendingGroupMessage = b),
-      (i.peekPendingGroupMessage = v),
-      (i.takePendingGroupMessage = S),
-      (i.getPendingSendPhone = R),
-      (i.getDeliveredTimeLeft = L),
-      (i.subscribeToPendingAction = E),
-      (i.readLinkAction = k),
-      (i.readDeliveredAction = I));
+      (i.takeUntakenGroupMessage = b),
+      (i.setPendingGroupMessage = v),
+      (i.peekPendingGroupMessage = S),
+      (i.takePendingGroupMessage = R),
+      (i.getPendingSendPhone = L),
+      (i.getDeliveredTimeLeft = E),
+      (i.subscribeToPendingAction = k),
+      (i.readLinkAction = I),
+      (i.readDeliveredAction = T));
   },
   66,
 );

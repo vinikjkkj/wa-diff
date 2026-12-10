@@ -20,6 +20,7 @@ __d(
     "WAWebNotificationHelpers",
     "WAWebNotificationIconUtils",
     "WAWebNotificationMuteReason",
+    "WAWebNotificationPermission",
     "WAWebNotificationTone",
     "WAWebParticipantListUtils",
     "WAWebPushNotificationsGatingUtils",
@@ -346,13 +347,14 @@ __d(
       );
     })(o("WAWebBaseNotification").WABaseNotification);
     function g() {
-      var e,
-        t = (e = window.Notification) == null ? void 0 : e.permission;
-      return t == null
+      var e = o(
+        "WAWebNotificationPermission",
+      ).getBrowserNotificationPermission();
+      return e == null
         ? o("WAWebWamEnumIncomingCallNotificationStateType")
             .INCOMING_CALL_NOTIFICATION_STATE_TYPE
             .INCOMING_CALL_NOTIFICATION_STATE_UNSUPPORTED
-        : t !== o("WAWebNotificationConstants").PERMISSION_ALLOWED
+        : e !== o("WAWebNotificationConstants").PERMISSION_ALLOWED
           ? o("WAWebWamEnumIncomingCallNotificationStateType")
               .INCOMING_CALL_NOTIFICATION_STATE_TYPE
               .INCOMING_CALL_NOTIFICATION_STATE_NOTIFICATIONS_NOT_ALLOWED_IN_BROWSER

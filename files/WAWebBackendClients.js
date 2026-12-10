@@ -528,12 +528,12 @@ __d(
             },
           );
         },
-        queryAndUpdateGroupMembershipApprovalRequests: function (n) {
+        queryAndUpdateGroupMembershipApprovalRequests: function (n, r) {
           return e(
             o("WAWebGroupMembershipRequestsService")
               .GroupMembershipRequestsService,
             function (e) {
-              return e.queryAndUpdateGroupMembershipApprovalRequests(n);
+              return e.queryAndUpdateGroupMembershipApprovalRequests(n, r);
             },
           );
         },
@@ -1202,6 +1202,14 @@ __d(
             o("WAWebScheduledMessageService").ScheduledMessageService,
             function (e) {
               return e.getScheduledMessageCount(n, r);
+            },
+          );
+        },
+        finishScheduledMessageDeletion: function (n, r) {
+          return e(
+            o("WAWebScheduledMessageService").ScheduledMessageService,
+            function (e) {
+              return e.finishScheduledMessageDeletion(n, r);
             },
           );
         },

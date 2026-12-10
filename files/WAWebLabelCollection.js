@@ -4,6 +4,7 @@ __d(
     "fbt",
     "$InternalEnum",
     "InsecureRandom",
+    "Promise",
     "WALogger",
     "WAWebActionToast.react",
     "WAWebAddToFavoritesAction",
@@ -33,16 +34,17 @@ __d(
       d,
       m = ["id"],
       p,
-      _ = p || (p = o("react")),
-      f = n("$InternalEnum").Mirrored(["CREATE", "EDIT", "DELETE"]),
-      g = n("$InternalEnum").Mirrored(["IN_PROGRESS", "SUCCESS", "ERROR"]);
-    function h(e, t, n) {
-      if (n === f.CREATE)
-        return e === g.IN_PROGRESS
+      _,
+      f = _ || (_ = o("react")),
+      g = n("$InternalEnum").Mirrored(["CREATE", "EDIT", "DELETE"]),
+      h = n("$InternalEnum").Mirrored(["IN_PROGRESS", "SUCCESS", "ERROR"]);
+    function y(e, t, n) {
+      if (n === g.CREATE)
+        return e === h.IN_PROGRESS
           ? s._(/*BTDS*/ "")
-          : e === g.SUCCESS
+          : e === h.SUCCESS
             ? s._(/*BTDS*/ "")
-            : e === g.ERROR
+            : e === h.ERROR
               ? s._(/*BTDS*/ "")
               : (function () {
                   throw Error(
@@ -52,39 +54,39 @@ __d(
                 })();
       if (t)
         switch (e) {
-          case g.IN_PROGRESS:
+          case h.IN_PROGRESS:
             return s._(/*BTDS*/ "");
-          case g.SUCCESS:
+          case h.SUCCESS:
             return s._(/*BTDS*/ "");
-          case g.ERROR:
+          case h.ERROR:
             return s._(/*BTDS*/ "");
         }
       else
         switch (e) {
-          case g.IN_PROGRESS:
+          case h.IN_PROGRESS:
             return s._(/*BTDS*/ "");
-          case g.SUCCESS:
+          case h.SUCCESS:
             return s._(/*BTDS*/ "");
-          case g.ERROR:
+          case h.ERROR:
             return s._(/*BTDS*/ "");
         }
     }
-    var y = (function (t) {
-      function n() {
+    var C = (function (t) {
+      function a() {
         var e;
         return (
           (e = t.call(this) || this),
           (e.$LabelCollectionImpl$p_1 = new Map()),
           (e.$LabelCollectionImpl$p_2 = new Set()),
           (e.$LabelCollectionImpl$p_3 = new Set()),
-          e.listenTo(e, "remove", C),
+          e.listenTo(e, "remove", b),
           e
         );
       }
-      babelHelpers.inheritsLoose(n, t);
-      var a = n.prototype;
+      babelHelpers.inheritsLoose(a, t);
+      var i = a.prototype;
       return (
-        (a.initializeFromCache = function (t) {
+        (i.initializeFromCache = function (t) {
           var e = this,
             n = t.filter(function (t) {
               var n = t.type === o("WAWebSchemaLabel").ListType.SERVER_ASSIGNED;
@@ -105,7 +107,7 @@ __d(
             });
           this.add(r);
         }),
-        (a.initializeAssociationsFromCache = function (t) {
+        (i.initializeAssociationsFromCache = function (t) {
           t.forEach(function (e) {
             var t = e.associationId,
               n = e.labelId;
@@ -116,7 +118,7 @@ __d(
             );
           });
         }),
-        (a.removeAllLabelsMD = function (t) {
+        (i.removeAllLabelsMD = function (t) {
           return this.addOrRemoveLabelsMD(
             (t.labels || []).map(function (e) {
               return { type: "remove", id: e };
@@ -124,7 +126,7 @@ __d(
             [t],
           );
         }),
-        (a.addOrRemoveLabelsMD = function (t, n) {
+        (i.addOrRemoveLabelsMD = function (t, n) {
           t.forEach(function (e) {
             var t = e.id,
               a = e.listType,
@@ -147,34 +149,63 @@ __d(
             });
           });
         }),
-        (a.addOrRemoveLabels = function (n, a, i) {
+        (i.addOrRemoveLabels = function (t, n, r) {
+          this.addOrRemoveLabelsWithResult(t, n, r);
+        }),
+        (i.addOrRemoveLabelsWithResult = function (a, i, l) {
           var t = this;
-          if (!(n.length === 0 || a.length === 0)) {
-            var l = i == null ? void 0 : i.listUpdateMode,
-              s = (i == null ? void 0 : i.suppressSuccessToast) === !0,
-              d = n.every(function (e) {
-                return e.type === "add";
+          if (a.length === 0 || i.length === 0)
+            return (p || (p = n("Promise"))).resolve([]);
+          var s = a.map(function (e) {
+              var t = e.id,
+                n = e.listType,
+                r = e.type;
+              return {
+                id: t,
+                type: r,
+                writtenCount:
+                  r === "add" || n === o("WAWebSchemaLabel").ListType.FAVORITES
+                    ? i.length
+                    : i.filter(function (e) {
+                        var n;
+                        return ((n = e.labels) != null ? n : []).includes(t);
+                      }).length,
+              };
+            }),
+            d = l == null ? void 0 : l.listUpdateMode,
+            m = (l == null ? void 0 : l.suppressSuccessToast) === !0,
+            _ = a.every(function (e) {
+              return e.type === "add";
+            }),
+            g = i.some(function (e) {
+              return e instanceof r("WAWebContactModel");
+            });
+          g &&
+            o("WALogger")
+              .ERROR(
+                e ||
+                  (e = babelHelpers.taggedTemplateLiteralLoose([
+                    "contact model is invalid for editLabelAssociation",
+                  ])),
+              )
+              .sendLogs("contact model is invalid for editLabelAssociation");
+          var C = y(h.ERROR, _, d),
+            b = o("WAWebEditLabelAssociationBridge")
+              .editLabelAssociation(this.$LabelCollectionImpl$p_4(a), i)
+              .then(function () {
+                t.addOrRemoveLabelsMD(a, i);
               }),
-              m = a.some(function (e) {
-                return e instanceof r("WAWebContactModel");
-              });
-            m &&
-              o("WALogger")
-                .ERROR(
-                  e ||
-                    (e = babelHelpers.taggedTemplateLiteralLoose([
-                      "contact model is invalid for editLabelAssociation",
-                    ])),
-                )
-                .sendLogs("contact model is invalid for editLabelAssociation");
-            var p = h(g.ERROR, d, l),
-              f = o("WAWebEditLabelAssociationBridge")
-                .editLabelAssociation(this.$LabelCollectionImpl$p_4(n), a)
-                .then(function () {
-                  t.addOrRemoveLabelsMD(n, a);
-                });
-            if (s) {
-              f.catch(function (e) {
+            v = b.then(
+              function () {
+                return s;
+              },
+              function () {
+                return null;
+              },
+            );
+          if (m)
+            return (
+              b.catch(function (e) {
                 (o("WALogger").WARN(
                   u ||
                     (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -182,42 +213,44 @@ __d(
                     ])),
                 ),
                   o("WAWebToastManager").ToastManager.open(
-                    _.jsx(o("WAWebToast.react").Toast, { msg: p }),
+                    f.jsx(o("WAWebToast.react").Toast, { msg: C }),
                   ));
-              });
-              return;
-            }
-            var y = o("WAWebActionToast.react").genId(),
-              C = new (o("WAWebActionToast.react").ActionType)(
-                h(g.IN_PROGRESS, d, l),
-              ),
-              b = f
-                .then(function () {
-                  return new (o("WAWebActionToast.react").ActionType)(
-                    h(g.SUCCESS, d, l),
-                  );
-                })
-                .catch(function (e) {
-                  return (
-                    o("WALogger").WARN(
-                      c ||
-                        (c = babelHelpers.taggedTemplateLiteralLoose([
-                          "addingNewLabel dropped",
-                        ])),
-                    ),
-                    new (o("WAWebActionToast.react").ActionType)(p)
-                  );
-                });
-            o("WAWebToastManager").ToastManager.open(
-              _.jsx(o("WAWebActionToast.react").ActionToast, {
-                id: y,
-                initialAction: C,
-                pendingAction: b,
               }),
+              v
             );
-          }
+          var S = o("WAWebActionToast.react").genId(),
+            R = new (o("WAWebActionToast.react").ActionType)(
+              y(h.IN_PROGRESS, _, d),
+            ),
+            L = b
+              .then(function () {
+                return new (o("WAWebActionToast.react").ActionType)(
+                  y(h.SUCCESS, _, d),
+                );
+              })
+              .catch(function (e) {
+                return (
+                  o("WALogger").WARN(
+                    c ||
+                      (c = babelHelpers.taggedTemplateLiteralLoose([
+                        "addingNewLabel dropped",
+                      ])),
+                  ),
+                  new (o("WAWebActionToast.react").ActionType)(C)
+                );
+              });
+          return (
+            o("WAWebToastManager").ToastManager.open(
+              f.jsx(o("WAWebActionToast.react").ActionToast, {
+                id: S,
+                initialAction: R,
+                pendingAction: L,
+              }),
+            ),
+            v
+          );
         }),
-        (a.$LabelCollectionImpl$p_4 = function (t) {
+        (i.$LabelCollectionImpl$p_4 = function (t) {
           return t
             .map(function (e) {
               if (e.type === "remove") {
@@ -237,7 +270,7 @@ __d(
             })
             .flat(1);
         }),
-        (a.getLabelsForModel = function (t, n) {
+        (i.getLabelsForModel = function (t, n) {
           return this.filter(function (e) {
             return e.labelItemCollection.get(
               o("WAWebBizLabelUtils").createLabelItemId(t, e.id, n),
@@ -246,7 +279,7 @@ __d(
             return e.id;
           });
         }),
-        (a.getNextAvailableColor = function () {
+        (i.getNextAvailableColor = function () {
           if (o("WAWebListsGatingUtils").isListsChatListRowPillEnabled()) {
             var e = new Set();
             this.forEach(function (t) {
@@ -278,7 +311,7 @@ __d(
               ? l.length
               : Math.floor(r("InsecureRandom").random() * a.length);
         }),
-        (a.getChatLabelsWithUnarchivedAssociations = function () {
+        (i.getChatLabelsWithUnarchivedAssociations = function () {
           return this.filter(function (e) {
             return e.count === 0
               ? !1
@@ -300,12 +333,12 @@ __d(
                 });
           });
         }),
-        (a.getActiveLists = function () {
+        (i.getActiveLists = function () {
           return this.filter(function (e) {
             return e.isActive !== !1;
           });
         }),
-        (a.getNextOrderIndex = function () {
+        (i.getNextOrderIndex = function () {
           var e = 0;
           return (
             this.forEach(function (t) {
@@ -314,7 +347,7 @@ __d(
             e + 1
           );
         }),
-        (a.getInactivePresetLists = function () {
+        (i.getInactivePresetLists = function () {
           return this.filter(function (e) {
             return (
               e.isActive === !1 &&
@@ -324,7 +357,7 @@ __d(
             );
           });
         }),
-        (a.getChatLists = function () {
+        (i.getChatLists = function () {
           return this.filter(function (e) {
             return e.labelItemCollection.length === 0
               ? !0
@@ -344,27 +377,27 @@ __d(
                 });
           });
         }),
-        (a.getCustomLists = function () {
+        (i.getCustomLists = function () {
           return this.filter(function (e) {
             return e.type === o("WAWebSchemaLabel").ListType.CUSTOM;
           });
         }),
-        (a.hideIfLegacyLeadList = function (t) {
+        (i.hideIfLegacyLeadList = function (t) {
           return t.predefinedId !==
             o("WAWebLeadListConstants").LEGACY_LEAD_LIST_PREDEFINED_ID
             ? !1
             : (this.$LabelCollectionImpl$p_2.add(t.id), this.remove(t.id), !0);
         }),
-        (a.isLegacyLeadListId = function (t) {
+        (i.isLegacyLeadListId = function (t) {
           return this.$LabelCollectionImpl$p_2.has(t);
         }),
-        (a.isUnknownTypeListId = function (t) {
+        (i.isUnknownTypeListId = function (t) {
           return this.$LabelCollectionImpl$p_3.has(t);
         }),
-        (a.getServerAssignedLabelIdMap = function () {
+        (i.getServerAssignedLabelIdMap = function () {
           return this.$LabelCollectionImpl$p_1;
         }),
-        (a.addToServerAssignedLabelIdMap = function (t, n) {
+        (i.addToServerAssignedLabelIdMap = function (t, n) {
           n != null && !this.$LabelCollectionImpl$p_1.has(t)
             ? this.$LabelCollectionImpl$p_1.set(t, n)
             : n == null &&
@@ -375,11 +408,11 @@ __d(
                   ])),
               );
         }),
-        n
+        a
       );
     })(o("WAWebStaleBaseCollection").StaleBaseCollection);
-    y.model = o("WAWebLabelModel").Label;
-    function C(e) {
+    C.model = o("WAWebLabelModel").Label;
+    function b(e) {
       var t = e.labelItemCollection;
       t.toArray().forEach(function (e) {
         var t = e.labelId,
@@ -394,8 +427,8 @@ __d(
         }
       });
     }
-    var b = new y();
-    ((l.ListUpdateMode = f), (l.LabelCollection = b));
+    var v = new C();
+    ((l.ListUpdateMode = g), (l.LabelCollection = v));
   },
   226,
 );

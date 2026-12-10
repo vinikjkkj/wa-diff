@@ -6,27 +6,34 @@ __d(
     function e(e) {
       return e === "TEXT"
         ? s._(/*BTDS*/ "")
-        : e === "NUMERIC"
+        : e === "NOTES"
           ? s._(/*BTDS*/ "")
-          : e === "MONEY"
+          : e === "NUMERIC"
             ? s._(/*BTDS*/ "")
-            : e === "DATE"
+            : e === "MONEY"
               ? s._(/*BTDS*/ "")
-              : e === "ENUM"
+              : e === "DATE"
                 ? s._(/*BTDS*/ "")
-                : (function () {
-                    throw Error(
-                      "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                        e,
-                    );
-                  })();
+                : e === "ENUM"
+                  ? s._(/*BTDS*/ "")
+                  : e === "BOOLEAN"
+                    ? s._(/*BTDS*/ "")
+                    : (function () {
+                        throw Error(
+                          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                            e,
+                        );
+                      })();
     }
     function u(e) {
+      return e ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
+    }
+    function c(e) {
       return e.type === "MONEY" && e.currency != null
         ? e.name + " (" + e.currency + ")"
         : e.name;
     }
-    function c() {
+    function d() {
       return s._(/*BTDS*/ "", [
         s._param(
           "limit",
@@ -35,8 +42,9 @@ __d(
       ]);
     }
     ((l.getCustomFieldTypeLabel = e),
-      (l.getCustomFieldColumnLabel = u),
-      (l.getCustomFieldLimitReachedLabel = c));
+      (l.getBooleanValueLabel = u),
+      (l.getCustomFieldColumnLabel = c),
+      (l.getCustomFieldLimitReachedLabel = d));
   },
   226,
 );

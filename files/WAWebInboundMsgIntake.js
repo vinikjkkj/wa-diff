@@ -224,6 +224,7 @@ __d(
               encIndex: t,
               plaintext: n.decodedPlaintext,
               quarantineAction: n.quarantineAction,
+              reportingTokenValidation: n.reportingTokenValidation,
               scheduledMsgViewMode: n.scheduledMsgViewMode,
             };
           }),

@@ -99,12 +99,11 @@ __d(
           u = S(s);
         if (!(u == null || a.has(s) || !n.has(u.host))) {
           a.add(s);
-          var c =
-            s === o
-              ? r.dictionary
-              : (l = r[b(u.pathname)]) != null
-                ? l
-                : r.other;
+          var c = o.has("" + u.host + u.pathname)
+            ? r.dictionary
+            : (l = r[b(u.pathname)]) != null
+              ? l
+              : r.other;
           y(c, i);
         }
       }
@@ -147,8 +146,15 @@ __d(
         (e.transferSize += +t.transferSize));
     }
     function C() {
-      var e = (s || (s = r("Env"))).wa_web_rsrc_shared_dictionary_url;
-      return e == null ? null : R(e);
+      var e = new Set();
+      for (var t of [
+        (s || (s = r("Env"))).wa_web_rsrc_shared_dictionary_url,
+        (s || (s = r("Env"))).wa_web_rsrc_shared_dictionary_css_url,
+      ]) {
+        var n = t != null ? S(t) : null;
+        n != null && e.add("" + n.host + n.pathname);
+      }
+      return e;
     }
     function b(e) {
       var t,
@@ -158,6 +164,7 @@ __d(
     function v(e) {
       return {
         static_css_count: e.css.count,
+        static_css_dcb_count: e.css.dcbCount,
         static_css_decoded_body_size: e.css.decodedBodySize,
         static_css_encoded_body_size: e.css.encodedBodySize,
         static_css_transfer_size: e.css.transferSize,

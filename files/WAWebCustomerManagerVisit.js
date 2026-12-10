@@ -28,10 +28,13 @@ __d(
       c > 0 && (u = !0);
     }
     function f() {
+      return u;
+    }
+    function g() {
       var e = u;
       return ((u = !1), e);
     }
-    function g() {
+    function h() {
       var t = e;
       return (
         (e = null),
@@ -42,8 +45,9 @@ __d(
       (l.getCustomerManagerVisitCount = m),
       (l.mountCustomerManagerRoot = p),
       (l.markCustomerManagerHandOff = _),
-      (l.consumeCustomerManagerHandOff = f),
-      (l.endCustomerManagerVisit = g));
+      (l.isCustomerManagerHandOffPending = f),
+      (l.consumeCustomerManagerHandOff = g),
+      (l.endCustomerManagerVisit = h));
   },
   98,
 );

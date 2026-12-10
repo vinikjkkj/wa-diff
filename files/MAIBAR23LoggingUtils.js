@@ -6,15 +6,20 @@ __d(
     "AdsInterfacesLogger",
     "MAIBAInlinedContext",
     "react",
+    "requireDeferred",
     "useAdsALCustomEventLogger",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e,
+    var e = ["operationId"],
       s,
-      u = (s || (s = o("react"))).useCallback,
-      c = "website_media";
-    function d() {
+      u,
+      c = (u || (u = o("react"))).useCallback,
+      d = r("requireDeferred")("MAIBAR23CreativeP0LoggingUtils").__setRef(
+        "MAIBAR23LoggingUtils",
+      ),
+      m = "website_media";
+    function p() {
       var e;
       return ((e = o("MAIBAInlinedContext").getInlinedContext()) == null
         ? void 0
@@ -22,15 +27,15 @@ __d(
         ? "quick_create"
         : "organic_chat";
     }
-    function m() {
+    function _() {
       var e;
       return (
         ((e = o("MAIBAInlinedContext").getInlinedContext()) == null
           ? void 0
-          : e.seed_media_source) === c
+          : e.seed_media_source) === m
       );
     }
-    var p = {
+    var f = {
         e2e_seed_media_impression: "e2e_seed_media_impression",
         e2e_seed_media_picker_opened: "e2e_seed_media_picker_opened",
         e2e_seed_media_removed: "e2e_seed_media_removed",
@@ -39,12 +44,12 @@ __d(
         e2e_seed_media_uploaded: "e2e_seed_media_uploaded",
         e2e_seed_media_selection_failed: "e2e_seed_media_selection_failed",
       },
-      _ = {
+      g = {
         e2e_creative_gen_selection_failed: "e2e_creative_gen_selection_failed",
         e2e_creative_gen_suggestion_shown: "e2e_creative_gen_suggestion_shown",
         e2e_creative_gen_variant_selected: "e2e_creative_gen_variant_selected",
       },
-      f = {
+      h = {
         ad_step: "e2e_recommended_media_ad_step",
         ad_viewed: "e2e_recommended_media_ad_viewed",
         add_media_click: "e2e_recommended_media_add_media_click",
@@ -61,7 +66,7 @@ __d(
         tile_toggled: "e2e_recommended_media_tile_toggled",
         variant_step: "e2e_recommended_media_variant_step",
       };
-    function g(e) {
+    function y(e) {
       return e === "ad_account"
         ? "ad_account"
         : e === "facebook_page"
@@ -72,12 +77,12 @@ __d(
               ? "website"
               : "unknown";
     }
-    function h(e) {
+    function C(e) {
       var t = new Map();
       return (
         e.forEach(function (e) {
           var n,
-            r = g(e);
+            r = y(e);
           t.set(r, ((n = t.get(r)) != null ? n : 0) + 1);
         }),
         t.size === 0
@@ -96,7 +101,7 @@ __d(
               .join(",")
       );
     }
-    var y = {
+    var b = {
         adCount: "maiba:rec_media_ad_count",
         addedCount: "maiba:rec_media_added_count",
         adIndex: "maiba:rec_media_ad_index",
@@ -138,7 +143,7 @@ __d(
         videoCount: "maiba:rec_media_video_count",
         withReasonCount: "maiba:rec_media_with_reason_count",
       },
-      C = {
+      v = {
         add_media_click: "e2e_website_media_add_media_click",
         applied: "e2e_website_media_applied",
         consent_toggled: "e2e_website_media_consent_toggled",
@@ -154,23 +159,23 @@ __d(
           "e2e_website_media_variant_ad_selector_shown",
         variants_shown: "e2e_website_media_variants_shown",
       },
-      b = babelHelpers.extends({}, y, {
+      S = babelHelpers.extends({}, b, {
         adCount: "maiba:website_media_ad_count",
         availableOptions: "maiba:website_media_available_options",
         selectedCount: "maiba:website_media_selected_count",
         shownCount: "maiba:website_media_shown_count",
         urlSource: "maiba:website_media_url_source",
       }),
-      v = {
+      R = {
         add_media_click: "e2e_upload_media_add_media_click",
         confirmed: "e2e_upload_media_confirmed",
         failed: "e2e_upload_media_failed",
         option_clicked: "e2e_upload_media_option_clicked",
         picker_shown: "e2e_upload_media_picker_shown",
       };
-    function S(e) {
+    function L(e) {
       var t,
-        n = ((t = {}), (t["maiba:seed_media_flow"] = d()), t);
+        n = ((t = {}), (t["maiba:seed_media_flow"] = p()), t);
       return (
         e.adAccountID != null && (n["maiba:ad_account_id"] = e.adAccountID),
         e.botResponseID != null &&
@@ -180,14 +185,14 @@ __d(
         n
       );
     }
-    function R(e, t) {
+    function E(e, t) {
       var n = {},
         r = {},
-        o = S(e);
+        o = L(e);
       for (var a of Object.entries(t)) {
         var i = a[0],
           l = a[1],
-          s = y[i];
+          s = b[i];
         s == null ||
           l == null ||
           (typeof l == "boolean"
@@ -198,33 +203,33 @@ __d(
       }
       return { bool: n, int: r, string: o };
     }
-    var L =
-      ((e = {}),
-      (e.ad_account_id = "maiba:ad_account_id"),
-      (e.adgroup_id = "adgroup_id"),
-      (e.caller = "maiba:caller"),
-      (e.campaign_group_id = "campaign_group_id"),
-      (e.campaign_id = "campaign_id"),
-      (e.created_ad_object_ids = "maiba:created_ad_object_ids"),
-      (e.draft_id = "maiba:draft_id"),
-      (e.eligible_ad_object_ids = "maiba:eligible_ad_object_ids"),
-      (e.error_name = "maiba:error_name"),
-      (e.experiment_variant = "maiba:experiment_variant"),
-      (e.is_enabled = "maiba:is_enabled"),
-      (e.item_count = "maiba:item_count"),
-      (e.message = "maiba:message"),
-      (e.message_id = "maiba:conversation_id"),
-      (e.module_name = "maiba:module_name"),
-      (e.qe_universe_name = "maiba:qe_universe_name"),
-      (e.recommendation_rank = "maiba:recommendation_rank"),
-      (e.selected_ad_object_ids = "maiba:selected_ad_object_ids"),
-      (e.selected_category_id = "maiba:selected_category_id"),
-      (e.source = "maiba:source"),
-      (e.stack_trace = "maiba:error_stacktrace"),
-      (e.sub_event = "maiba:sub_event"),
-      (e.sub_session_id = "maiba:bot_response_id"),
-      e);
-    function E(e, t) {
+    var k =
+      ((s = {}),
+      (s.ad_account_id = "maiba:ad_account_id"),
+      (s.adgroup_id = "adgroup_id"),
+      (s.caller = "maiba:caller"),
+      (s.campaign_group_id = "campaign_group_id"),
+      (s.campaign_id = "campaign_id"),
+      (s.created_ad_object_ids = "maiba:created_ad_object_ids"),
+      (s.draft_id = "maiba:draft_id"),
+      (s.eligible_ad_object_ids = "maiba:eligible_ad_object_ids"),
+      (s.error_name = "maiba:error_name"),
+      (s.experiment_variant = "maiba:experiment_variant"),
+      (s.is_enabled = "maiba:is_enabled"),
+      (s.item_count = "maiba:item_count"),
+      (s.message = "maiba:message"),
+      (s.message_id = "maiba:conversation_id"),
+      (s.module_name = "maiba:module_name"),
+      (s.qe_universe_name = "maiba:qe_universe_name"),
+      (s.recommendation_rank = "maiba:recommendation_rank"),
+      (s.selected_ad_object_ids = "maiba:selected_ad_object_ids"),
+      (s.selected_category_id = "maiba:selected_category_id"),
+      (s.source = "maiba:source"),
+      (s.stack_trace = "maiba:error_stacktrace"),
+      (s.sub_event = "maiba:sub_event"),
+      (s.sub_session_id = "maiba:bot_response_id"),
+      s);
+    function I(e, t) {
       if (r("AdsInterfacesLogger").get() != null) {
         t === !0
           ? r("AdsInterfacesLogger").logOnce(e)
@@ -238,7 +243,7 @@ __d(
         var s,
           u = l[0],
           c = l[1],
-          d = L[u];
+          d = k[u];
         d == null ||
           c == null ||
           (typeof c == "boolean"
@@ -252,7 +257,7 @@ __d(
         ? o("AdsALCustomEvent").AdsALCustomEventLogger.logOnce("maiba_r23", m)
         : o("AdsALCustomEvent").AdsALCustomEventLogger.log("maiba_r23", m);
     }
-    function k(e) {
+    function T(e) {
       var t,
         n = o("ALToolTab").getCurrentToolTab(),
         r = {
@@ -277,9 +282,9 @@ __d(
             (t.to_tab = n.tab),
             t),
         };
-      E(r, e.logOnce);
+      I(r, e.logOnce);
     }
-    function I(e) {
+    function D(e) {
       var t,
         n = o("ALToolTab").getCurrentToolTab(),
         r = {
@@ -303,11 +308,11 @@ __d(
             (t.to_tab = n.tab),
             t),
         };
-      E(r, e.logOnce);
+      I(r, e.logOnce);
     }
-    function T(e, t, n, r, o) {
+    function x(e, t, n, r, o) {
       var a;
-      E(
+      I(
         {
           eventName: "maiba_r23",
           data:
@@ -324,9 +329,9 @@ __d(
         !0,
       );
     }
-    function D(e) {
+    function $(e) {
       var t;
-      E(
+      I(
         {
           eventName: "maiba_r23",
           data:
@@ -339,9 +344,9 @@ __d(
         !0,
       );
     }
-    function x() {
+    function P() {
       var e = r("useAdsALCustomEventLogger")();
-      return u(
+      return c(
         function (t) {
           var n = {};
           ((n["maiba:seed_media_flow"] = t.flow),
@@ -361,14 +366,14 @@ __d(
               (n["maiba:seed_media_failure_stage"] = t.failureStage));
           var r = {};
           (t.count != null && (r["maiba:seed_media_count"] = String(t.count)),
-            e.log(p[t.event], { int: r, string: n }));
+            e.log(f[t.event], { int: r, string: n }));
         },
         [e],
       );
     }
-    function $() {
+    function N() {
       var e = r("useAdsALCustomEventLogger")();
-      return u(
+      return c(
         function (t) {
           var n = {};
           ((n["maiba:seed_media_flow"] = t.flow),
@@ -383,53 +388,65 @@ __d(
           var r = {};
           (t.selectedCount != null &&
             (r["maiba:creative_gen_selected_count"] = String(t.selectedCount)),
-            e.log(_[t.event], { int: r, string: n }));
+            e.log(g[t.event], { int: r, string: n }));
         },
         [e],
       );
     }
-    function P(e) {
-      var t = r("useAdsALCustomEventLogger")(),
-        n = e.adAccountID,
-        o = e.botResponseID,
-        a = e.conversationID;
-      return u(
-        function (e, r) {
-          (r === void 0 && (r = {}),
-            t.log(
-              f[e],
-              R({ adAccountID: n, botResponseID: o, conversationID: a }, r),
-            ));
+    function M(t) {
+      var n = r("useAdsALCustomEventLogger")(),
+        o = t.adAccountID,
+        a = t.botResponseID,
+        i = t.conversationID;
+      return c(
+        function (t, r) {
+          var l;
+          r === void 0 && (r = {});
+          var s = r,
+            u = s.operationId,
+            c = babelHelpers.objectWithoutPropertiesLoose(s, e),
+            d = E({ adAccountID: o, botResponseID: a, conversationID: i }, c),
+            m =
+              typeof u == "string" && u.length > 0 && u.length <= 128
+                ? babelHelpers.extends({}, d, {
+                    string: babelHelpers.extends(
+                      {},
+                      d.string,
+                      ((l = {}), (l["maiba:execution_operation_id"] = u), l),
+                    ),
+                  })
+                : d;
+          n.log(h[t], m);
         },
-        [n, o, a, t],
+        [o, a, i, n],
       );
     }
-    function N(e) {
+    function w(e) {
       var t = r("useAdsALCustomEventLogger")(),
         n = e.adAccountID,
         o = e.botResponseID,
         a = e.conversationID;
-      return u(
+      return c(
         function (e, r) {
           r === void 0 && (r = {});
           var i = {},
             l = {},
-            s = S({ adAccountID: n, botResponseID: o, conversationID: a });
-          s["maiba:seed_media_source"] = c;
+            s = L({ adAccountID: n, botResponseID: o, conversationID: a });
+          s["maiba:seed_media_source"] = m;
           for (var u of Object.entries(r)) {
-            var d = u[0],
-              m = u[1],
-              p = b[d];
+            var c = u[0],
+              d = u[1],
+              p = S[c];
             p == null ||
-              m == null ||
-              (typeof m == "boolean"
-                ? (i[p] = m)
-                : typeof m == "number"
-                  ? (l[p] = String(m))
-                  : (s[p] = String(m)));
+              d == null ||
+              (typeof d == "boolean"
+                ? (i[p] = d)
+                : typeof d == "number"
+                  ? (l[p] = String(d))
+                  : (s[p] = String(d)));
           }
           t.log(
-            C[e],
+            v[e],
             Object.keys(i).length > 0
               ? { bool: i, int: l, string: s }
               : { int: l, string: s },
@@ -438,35 +455,59 @@ __d(
         [n, o, a, t],
       );
     }
-    function M(e) {
+    function A(e) {
       var t = r("useAdsALCustomEventLogger")(),
         n = e.adAccountID,
         o = e.botResponseID,
         a = e.conversationID;
-      return u(
+      return c(
+        function (e, r) {
+          try {
+            d.onReady(function (i) {
+              i.logCreativeP0EventFailOpen(
+                function (e, n) {
+                  return t.log(e, n);
+                },
+                e,
+                { adAccountID: n, botResponseID: o, conversationID: a },
+                r,
+              );
+            });
+          } catch (e) {}
+        },
+        [n, o, a, t],
+      );
+    }
+    function F(e) {
+      var t = r("useAdsALCustomEventLogger")(),
+        n = e.adAccountID,
+        o = e.botResponseID,
+        a = e.conversationID;
+      return c(
         function (e, r) {
           (r === void 0 && (r = {}),
             t.log(
-              v[e],
-              R({ adAccountID: n, botResponseID: o, conversationID: a }, r),
+              R[e],
+              E({ adAccountID: n, botResponseID: o, conversationID: a }, r),
             ));
         },
         [n, o, a, t],
       );
     }
-    ((l.getMAIBAR23SeedMediaFlow = d),
-      (l.isMAIBAR23WebsiteMediaSeedSource = m),
-      (l.getRecommendedMediaSourceLogKey = g),
-      (l.formatRecommendedMediaSourceCounts = h),
-      (l.logMAIBAR23Event = k),
-      (l.logMAIBAR23Error = I),
-      (l.logMAIBAR23Exposure = T),
-      (l.logMAIBAR23E2EODAXDefaultOn = D),
-      (l.useLogMAIBAR23SeedMediaEvent = x),
-      (l.useLogMAIBAR23CreativeGenEvent = $),
-      (l.useLogMAIBAR23RecommendedMediaEvent = P),
-      (l.useLogMAIBAR23WebsiteMediaEvent = N),
-      (l.useLogMAIBAR23UploadMediaEvent = M));
+    ((l.getMAIBAR23SeedMediaFlow = p),
+      (l.isMAIBAR23WebsiteMediaSeedSource = _),
+      (l.getRecommendedMediaSourceLogKey = y),
+      (l.formatRecommendedMediaSourceCounts = C),
+      (l.logMAIBAR23Event = T),
+      (l.logMAIBAR23Error = D),
+      (l.logMAIBAR23Exposure = x),
+      (l.logMAIBAR23E2EODAXDefaultOn = $),
+      (l.useLogMAIBAR23SeedMediaEvent = P),
+      (l.useLogMAIBAR23CreativeGenEvent = N),
+      (l.useLogMAIBAR23RecommendedMediaEvent = M),
+      (l.useLogMAIBAR23WebsiteMediaEvent = w),
+      (l.useLogMAIBAR23CreativeP0Event = A),
+      (l.useLogMAIBAR23UploadMediaEvent = F));
   },
   98,
 );

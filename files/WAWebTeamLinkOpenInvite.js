@@ -15,30 +15,29 @@ __d(
           .load();
       }, "TeamLinkOpenInviteAction");
     function c(e) {
-      var t = d(e);
-      return t == null ? !1 : (m(t), !0);
+      return d(e) ? (m(), !0) : !1;
     }
     function d(t) {
       var n,
         r = (n = t.match(e)) == null ? void 0 : n[1];
-      if (r == null) return null;
+      if (r == null) return !1;
       var o = new URLSearchParams(r),
         a = o.get("provider_id");
-      return o.get("is_authorized_agent") !== "true" ||
-        o.get("v") !== "3" ||
-        a == null ||
-        !/^\d+$/.test(a)
-        ? null
-        : a;
+      return (
+        o.get("is_authorized_agent") === "true" &&
+        o.get("v") === "3" &&
+        a != null &&
+        /^\d+$/.test(a)
+      );
     }
-    async function m(e) {
-      var t = !1;
+    async function m() {
+      var e = !1;
       try {
-        var n = await u(),
-          r = n.openTeamLinkInvite;
-        t = await r(e);
+        var t = await u(),
+          n = t.openTeamLinkInvite;
+        e = n();
       } catch (e) {}
-      t ||
+      e ||
         o("WDSToastImperativeHost").showWDSToast({
           message: s._(/*BTDS*/ ""),
           testid: "teamlink-invite-open-failed-toast",

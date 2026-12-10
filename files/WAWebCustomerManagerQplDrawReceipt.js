@@ -34,7 +34,47 @@ __d(
         }
       );
     }
-    l.awaitCustomerManagerQplDraw = e;
+    function s(e, t) {
+      var n = null;
+      function r() {
+        if (((n = null), !!e.isActive()))
+          e: {
+            var a = t();
+            if (a === "waiting") {
+              n = self.requestAnimationFrame(r);
+              break e;
+            }
+            if (a === "drawn") {
+              var i;
+              e.end(
+                "success",
+                void 0,
+                (i = o(
+                  "WAWebCustomerManagerQplAttempt",
+                ).captureCustomerManagerQplTimestamp(!1)) != null
+                  ? i
+                  : Number.NaN,
+              );
+              break e;
+            }
+            if (a === "gone") {
+              e.end("cancelled");
+              break e;
+            }
+            throw Error(
+              "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                a,
+            );
+          }
+      }
+      return (
+        (n = self.requestAnimationFrame(r)),
+        function () {
+          n != null && (self.cancelAnimationFrame(n), (n = null));
+        }
+      );
+    }
+    ((l.awaitCustomerManagerQplDraw = e), (l.awaitCustomerManagerQplFrame = s));
   },
   98,
 );

@@ -55,12 +55,12 @@ __d(
       return u.length > 0 ? { kind: "invalid" } : g(l);
     }
     function p(e, t, n) {
-      var r = S(e),
+      var r = R(e),
         o = v(t);
       return r != null && o != null ? { line: n, name: r, phone: o } : null;
     }
     function _(e) {
-      return S(e) != null;
+      return R(e) != null;
     }
     function f(e) {
       return v(e) != null;
@@ -120,32 +120,39 @@ __d(
       var r = e.length === 2 ? e : b((n = e[0]) != null ? n : ""),
         o = r[0],
         a = r[1],
-        i = S(o),
+        i = R(o),
         l = v(a);
       return i != null && l != null
         ? { kind: "row", row: { line: t, name: i, phone: l } }
         : {
             fix: {
               line: t,
-              name: o.trim().slice(0, y),
+              name: S(o).slice(0, y),
               needsName: i == null,
               needsPhone: l == null,
-              phone: a.trim(),
+              phone: S(a),
+              sourceName: S(o),
             },
             kind: "fix",
           };
     }
     function b(e) {
-      return /^\+?[\d(). -]+$/.test(e.trim()) ? ["", e] : [e, ""];
+      return /^\+?[\d(). -]+$/.test(S(e)) ? ["", e] : [e, ""];
     }
     function v(e) {
-      var t = e.trim();
+      var t = S(e);
       if (!/^\+[\d(). -]+$/.test(t)) return null;
       var n = t.replace(/[(). -]/g, "");
-      return R(n) ? n : null;
+      return L(n) ? n : null;
     }
     function S(e) {
-      var t = e.trim();
+      return e
+        .trim()
+        .replace(/^\'(?=[\t\r\+\x2D=@])/, "")
+        .trim();
+    }
+    function R(e) {
+      var t = S(e);
       if (t === "" || t.length > y || /[@\r\n]/.test(t)) return null;
       var n = o("WAWebContactImportValidationUtils").sanitizeName(t);
       if (
@@ -157,7 +164,7 @@ __d(
       var r = n.value.trim();
       return r !== "" ? r : null;
     }
-    function R(t) {
+    function L(t) {
       if (!/^\+[1-9]\d{6,14}$/.test(t)) return !1;
       try {
         var n = o(

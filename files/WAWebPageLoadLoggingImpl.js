@@ -84,16 +84,26 @@ __d(
       if ((m || (m = r("Env"))).wa_web_rsrc_shared_dictionary != null) {
         var t = o("WAWebSharedDictionaryLink").getSharedDictionaryState(),
           n = t.downloadAgeHours,
-          a = t.state;
-        (e = _) == null ||
-          e.annotate(
-            babelHelpers.extends(
-              { string: { wa_web_rsrc_shared_dictionary_state: a } },
-              n != null
-                ? { int: { wa_web_rsrc_shared_dictionary_download_age_h: n } }
-                : {},
+          a = t.linkAttempts,
+          i = t.state;
+        if (
+          ((e = _) == null ||
+            e.annotate(
+              babelHelpers.extends(
+                { string: { wa_web_rsrc_shared_dictionary_state: i } },
+                n != null
+                  ? { int: { wa_web_rsrc_shared_dictionary_download_age_h: n } }
+                  : {},
+              ),
             ),
-          );
+          a != null)
+        ) {
+          var l;
+          (l = _) == null ||
+            l.annotate({
+              int: { wa_web_rsrc_shared_dictionary_link_attempts: a },
+            });
+        }
       }
     }
     function k() {

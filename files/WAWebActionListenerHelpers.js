@@ -105,7 +105,7 @@ __d(
           s._(/*BTDS*/ "", [s._plural(c)]),
         ),
         _ = o("WAWebChatSendMessages")
-          .sendStarMsgs(e, t, !0, {
+          .sendStarMsgs(e, [].concat(t), !0, {
             onSuccess: function () {
               return o("WAWebStarMessageLogger").logStarMessages(t, i);
             },
@@ -184,7 +184,7 @@ __d(
           s._(/*BTDS*/ "", [s._plural(l)]),
         ),
         d = o("WAWebChatSendMessages")
-          .sendStarMsgs(e, t, !1)
+          .sendStarMsgs(e, [].concat(t), !1)
           .then(function () {
             return new (o("WAWebActionToast.react").ActionType)(
               s._(/*BTDS*/ "", [s._plural(l, "count")]),

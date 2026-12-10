@@ -118,11 +118,34 @@ __d(
           (n.getRecordWithStrongID = function (t) {
             var e = t.fbid,
               n = t.type;
-            return typeof e != "string" ||
+            if (
+              typeof e != "string" ||
               e === "" ||
               n !== r("AdsObjectTypes").CAMPAIGN_GROUP
-              ? r("LoadObject").empty({ creatorModuleID: i.id })
-              : this.getRecord(e);
+            ) {
+              var a = (function (e) {
+                {
+                  var t = e;
+                  if (typeof t != "string")
+                    return o("AdsStrongIDRejectionLogger")
+                      .StrongIDRejectionReason.InvalidFBIDType;
+                }
+                return e === ""
+                  ? o("AdsStrongIDRejectionLogger").StrongIDRejectionReason
+                      .EmptyFBID
+                  : o("AdsStrongIDRejectionLogger").StrongIDRejectionReason
+                      .WrongLevel;
+              })(e);
+              return (
+                o("AdsStrongIDRejectionLogger").logStrongIDRejection(
+                  o("AdsStrongIDRejectionLogger").StrongIDReadAPI
+                    .CampaignFullRecord,
+                  a,
+                ),
+                r("LoadObject").empty({ creatorModuleID: i.id })
+              );
+            }
+            return this.getRecord(e);
           }),
           (n.getAllByFields = function (n, a) {
             return (

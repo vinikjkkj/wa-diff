@@ -42,10 +42,17 @@ __d(
         ).decodeCustomFieldDefinition({
           currency: i.currency,
           currency_decimal_places: i.currency_decimal_places,
+          default_boolean_value: i.default_boolean_value,
+          default_date_value: i.default_date_value,
+          default_enum_option_key: i.default_enum_option_key,
+          default_money_amount: i.default_money_amount,
+          default_numeric_value: i.default_numeric_value,
+          default_text_value: i.default_text_value,
           enum_option_keys: i.enum_option_keys,
           enum_values: i.enum_values,
           field_type: i.field_type,
           id: i.id,
+          is_required: i.is_required,
           name: i.name,
         });
         c != null && t.push(c);

@@ -10,12 +10,21 @@ __d(
       d = u.useEffect;
     function m() {
       var e = null,
-        t = new Set();
-      function n() {
-        ((e = null), t.clear());
+        t = null,
+        n = new Set();
+      function r() {
+        ((e = null), (t = null), n.clear());
       }
       return {
         registerDialogDismissHandler: function (n) {
+          return (
+            (t = n),
+            function () {
+              t === n && (t = null);
+            }
+          );
+        },
+        registerDialogDismissFallback: function (n) {
           return (
             (e = n),
             function () {
@@ -23,23 +32,23 @@ __d(
             }
           );
         },
-        registerDialogDismissBlocker: function (n) {
+        registerDialogDismissBlocker: function (t) {
           return (
-            t.add(n),
+            n.add(t),
             function () {
-              t.delete(n);
+              n.delete(t);
             }
           );
         },
         isDialogDismissBlocked: function () {
-          return Array.from(t).some(function (e) {
+          return Array.from(n).some(function (e) {
             return e();
           });
         },
-        clearDialogDismissHandler: n,
+        clearDialogDismissHandler: r,
         takeDialogDismissHandler: function () {
-          var t = e;
-          return (n(), t);
+          var n = t != null ? t : e;
+          return (r(), n);
         },
       };
     }

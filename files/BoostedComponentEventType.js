@@ -466,6 +466,7 @@ __d(
         "wa_deferred_validation_gate_cleared",
       WA_DEFERRED_SPEND_INFO: "wa_deferred_spend_info",
       WA_DEFERRED_MEDIA_UPLOAD_FAILURE: "wa_deferred_media_upload_failure",
+      WA_SUBMIT_STATE: "wa_submit_state",
       WA_PAGELESS_IDENTITY_REFRESH: "wa_pageless_identity_refresh",
       WA_RECREATE_PREFETCH: "wa_recreate_prefetch",
       WA_SMBI_CAROUSEL_PREVIEW_IMPRESSION:
@@ -900,6 +901,8 @@ __d(
         "unused_budget_reallocation_upsell_sheet_disappear",
       UNUSED_BUDGET_REALLOCATION_ONLINE_QUALITY_SHADOW:
         "unused_budget_reallocation_online_quality_shadow",
+      UNUSED_BUDGET_REALLOCATION_SPEND_ONLY_SHADOW:
+        "unused_budget_reallocation_spend_only_shadow",
       UNUSED_BUDGET_REALLOCATION_UPSELL_SUPPRESSED:
         "unused_budget_reallocation_upsell_suppressed",
       UPDATED_ASL_NOTICE_IMPRESSION: "updated_asl_notice_impression",
@@ -2022,6 +2025,7 @@ __d(
       MAIBA_COPILOT_CONVERSATION_FAILED: "maiba_copilot_conversation_failed",
       MAIBA_COPILOT_ENTRY_POINT_PROMPT_LAUNCHED:
         "maiba_copilot_entry_point_prompt_launched",
+      MAIBA_COPILOT_APPLY_DISMISSED: "maiba_copilot_apply_dismissed",
       PROACTIVE_RESULTS_DELIVERY_SCHEDULED:
         "proactive_results_delivery_scheduled",
       PROACTIVE_RESULTS_DELIVERY_SKIPPED_NOT_OPTED_IN:
@@ -2065,6 +2069,8 @@ __d(
       AD_LIMITS_REMOVED_NOTICE_DISMISS: "ad_limits_removed_notice_dismiss",
       AD_LIMITS_REMOVED_NOTICE_OK_CLICK: "ad_limits_removed_notice_ok_click",
       GENAI_TEXT_TO_AUDIENCE_SHEET_OPEN: "genai_text_to_audience_sheet_open",
+      GENAI_TEXT_TO_AUDIENCE_DESCRIPTION_STARTED:
+        "genai_text_to_audience_description_started",
       GENAI_TEXT_TO_AUDIENCE_GENERATE_CLICK:
         "genai_text_to_audience_generate_click",
       GENAI_TEXT_TO_AUDIENCE_GENERATE_SUCCESS:
@@ -2077,6 +2083,8 @@ __d(
       GENAI_TEXT_TO_AUDIENCE_SAVE_FAILURE:
         "genai_text_to_audience_save_failure",
       GENAI_TEXT_TO_AUDIENCE_EDIT_CLICK: "genai_text_to_audience_edit_click",
+      GENAI_TEXT_TO_AUDIENCE_GO_BACK_CLICK:
+        "genai_text_to_audience_go_back_click",
       GENAI_TEXT_TO_AUDIENCE_CREATE_MANUALLY_CLICK:
         "genai_text_to_audience_create_manually_click",
       GENAI_TEXT_TO_AUDIENCE_DISMISS: "genai_text_to_audience_dismiss",

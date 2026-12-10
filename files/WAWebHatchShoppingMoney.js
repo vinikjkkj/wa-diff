@@ -22,19 +22,21 @@ __d(
     }
     function u(e, t) {
       var n = t === void 0 ? {} : t,
-        r = n.normalizeCurrency,
+        r = n.allowZero,
         a = r === void 0 ? !1 : r,
-        i = o("WAWebHatchJsonReaders").readInteger(e, "amount"),
-        l = o("WAWebHatchJsonReaders").readString(e, "currency"),
-        s = a ? (l == null ? void 0 : l.toUpperCase()) : l;
-      return i == null || s == null
+        i = n.normalizeCurrency,
+        l = i === void 0 ? !1 : i,
+        s = o("WAWebHatchJsonReaders").readInteger(e, "amount"),
+        u = o("WAWebHatchJsonReaders").readString(e, "currency"),
+        c = l ? (u == null ? void 0 : u.toUpperCase()) : u;
+      return s == null || c == null
         ? null
         : [
-              Number.isSafeInteger(i),
-              i > 0,
-              o("WAWebCurrencyUtils").isSupportedCurrency(s),
+              Number.isSafeInteger(s),
+              s > 0 || (a && s === 0),
+              o("WAWebCurrencyUtils").isSupportedCurrency(c),
             ].every(Boolean)
-          ? { amount: i, currency: s }
+          ? { amount: s, currency: c }
           : null;
     }
     function c(t) {

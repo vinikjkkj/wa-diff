@@ -12,8 +12,12 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e = ["type", "__name"],
-      s = "75ca891264733819b754f44720709a3dd960ca97f7915da66d4871b37bea4fcc",
+      s = "2ae7e1b5b96bb735f91fc72f632df267c74361a1662f5b3b1a777015ecf5326c",
       u = {
+        "2ae7e1b5b96bb735f91fc72f632df267c74361a1662f5b3b1a777015ecf5326c":
+          function () {
+            return r("bx")("111851");
+          },
         "75ca891264733819b754f44720709a3dd960ca97f7915da66d4871b37bea4fcc":
           function () {
             return r("bx")("30999");
@@ -74,12 +78,8 @@ __d(
           function () {
             return r("bx")("111099");
           },
-        "898cc150d5a0069f1a2313b7c0d429c14768def128a0d6aa8d4e1d49ab829fa7":
-          function () {
-            return r("bx")("111017");
-          },
       },
-      c = u["75ca891264733819b754f44720709a3dd960ca97f7915da66d4871b37bea4fcc"],
+      c = u["2ae7e1b5b96bb735f91fc72f632df267c74361a1662f5b3b1a777015ecf5326c"],
       d = null,
       m = null;
     try {
@@ -88,6 +88,10 @@ __d(
       d = e;
     }
     var p = {
+        "2ae7e1b5b96bb735f91fc72f632df267c74361a1662f5b3b1a777015ecf5326c":
+          function () {
+            return r("bx")("111850");
+          },
         "75ca891264733819b754f44720709a3dd960ca97f7915da66d4871b37bea4fcc":
           function () {
             return r("bx")("30998");
@@ -148,16 +152,12 @@ __d(
           function () {
             return r("bx")("111098");
           },
-        "898cc150d5a0069f1a2313b7c0d429c14768def128a0d6aa8d4e1d49ab829fa7":
-          function () {
-            return r("bx")("111016");
-          },
       },
-      _ = p["75ca891264733819b754f44720709a3dd960ca97f7915da66d4871b37bea4fcc"],
+      _ = p["2ae7e1b5b96bb735f91fc72f632df267c74361a1662f5b3b1a777015ecf5326c"],
       f = null,
       g;
     try {
-      g = r("bx").getURL(_(), { cacheBreaker: "1796799976982" });
+      g = r("bx").getURL(_(), { cacheBreaker: "1796873058905" });
     } catch (e) {
       f = e;
     }
@@ -212,10 +212,10 @@ __d(
             navigator.userAgent.match(/Version\/(\d+\.?\d*\.?\d*)/)
               ? o(navigator.userAgent.match(/Version\/(\d+\.?\d*\.?\d*)/)[1])
               : i;
-          if (s < 150200)
+          if (s < 15e4)
             throw new Error(
               "This emscripten-generated code requires Safari v" +
-                a(150200) +
+                a(15e4) +
                 " (detected v" +
                 s +
                 ")",
@@ -252,7 +252,7 @@ __d(
         var c = t;
         if (
           (o("WAWebVoipWasmArtifactRegistry").recordSelectedVoipWasmUri(
-            "/wasm/whatsapp/versioned/75ca891264733819b754f44720709a3dd960ca97f7915da66d4871b37bea4fcc/wa_voip_shared.wasm",
+            "/wasm/whatsapp/versioned/2ae7e1b5b96bb735f91fc72f632df267c74361a1662f5b3b1a777015ecf5326c/wa_voip_shared.wasm",
           ),
           f != null)
         )
@@ -6839,7 +6839,7 @@ Originally allocated`,
           W("fetchSettings");
         }
         var ka = {
-          1485122: function (t, n) {
+          1486466: function (t, n) {
             var e =
               "voip: [WasmTimestampCalibration] backgrounding detected: skew_old=" +
               t.toFixed(1) +
@@ -6853,10 +6853,10 @@ Originally allocated`,
               message: e,
             });
           },
-          1485409: function () {
+          1486753: function () {
             return Date.now();
           },
-          1485432: function () {
+          1486776: function () {
             return typeof performance != "undefined" &&
               performance.timeOrigin > 0
               ? performance.timeOrigin + performance.now()
@@ -7585,7 +7585,7 @@ Originally allocated`,
         if (f == null && d == null) return { hadError: !1, wasm: !0, glue: !0 };
         if (f != null)
           try {
-            ((g = r("bx").getURL(_(), { cacheBreaker: "1796799976982" })),
+            ((g = r("bx").getURL(_(), { cacheBreaker: "1796873058905" })),
               (f = null));
           } catch (e) {
             return ((f = e), { hadError: !0, wasm: !1, glue: d == null });

@@ -5,8 +5,8 @@ __d(
     "WALogger",
     "WATimeUtils",
     "WAWebNoop",
+    "WAWebNotificationPermission",
     "WAWebNotificationWorkerBackend",
-    "WAWebPushNotificationsGatingUtils",
     "WAWebSwResources",
     "WAWebWamEnumLogType",
     "WAWebWamWorkerInterface",
@@ -83,8 +83,8 @@ __d(
         a = e.title;
       if (
         !o(
-          "WAWebPushNotificationsGatingUtils",
-        ).isNotificationPermissionGranted()
+          "WAWebNotificationPermission",
+        ).isBrowserNotificationPermissionGranted()
       ) {
         (o("WALogger").LOG(
           u ||

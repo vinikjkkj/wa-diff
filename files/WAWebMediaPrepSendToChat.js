@@ -2,6 +2,7 @@ __d(
   "WAWebMediaPrepSendToChat",
   [
     "JSResourceForInteraction",
+    "WAAbortError",
     "WABackoffDelay",
     "WALogger",
     "WAPromiseBackoffs",
@@ -12,6 +13,7 @@ __d(
     "WAWebChatEphemerality",
     "WAWebChatGetters",
     "WAWebCoreActionsODS",
+    "WAWebMediaCancelUploadMsg",
     "WAWebMediaCryptoEligibilityUtils",
     "WAWebMediaEntry",
     "WAWebMediaGetUploadOriginForChat",
@@ -60,10 +62,9 @@ __d(
       y = r("requireDeferred")("WAWebSendStatusMsgAction").__setRef(
         "WAWebMediaPrepSendToChat",
       ),
-      C = new AbortController().signal,
-      b = r("err")("upload failed: retryable, auto-retrying"),
-      v = 3;
-    async function S(e) {
+      C = r("err")("upload failed: retryable, auto-retrying"),
+      b = 3;
+    async function v(e) {
       var t,
         n = e.isNewsletterMsg === !0 || e.isNewsletterStatus === !0;
       if (e.provenanceDetectionPromise == null || !n) return e.aiProvenance;
@@ -72,7 +73,7 @@ __d(
       );
       return (t = r == null ? void 0 : r.provenance) != null ? t : null;
     }
-    function R(e) {
+    function S(e) {
       var t = e.baseProps,
         n = e.chat,
         a = e.options,
@@ -87,7 +88,7 @@ __d(
         r("WAWebMediaPrepMediaProps")(i, a)
       );
     }
-    async function L(t) {
+    async function R(t) {
       var n,
         a,
         i = t.chat,
@@ -102,7 +103,7 @@ __d(
           ])),
         i.id.toLogString(),
       );
-      var L = o(
+      var R = o(
         "WAWebPathfinderAccountToken",
       ).resolvePathfinderCaptureAccountToken(f.pathfinderAccountToken);
       try {
@@ -260,9 +261,9 @@ __d(
         X = "idle";
       async function Y(e) {
         ((j = e), (X = "preparing"));
-        var t = await S(f);
+        var t = await v(f);
         ((X = "uploading"),
-          k(function () {
+          E(function () {
             return o("WAWebMediaUploadEvents").MediaUploadEvents.trigger(
               "upload_start",
               e.unsafe(),
@@ -287,46 +288,57 @@ __d(
             jitter: 0.5,
           });
         s();
-        var u = await o("WABackoffDelay").backoff(
-            {
-              delay: function () {
-                return s();
+        var u = new AbortController(),
+          c = u.signal;
+        o("WAWebMediaCancelUploadMsg").registerUploadRetry(n, u);
+        var d = await o("WABackoffDelay")
+            .backoff(
+              {
+                delay: function () {
+                  return s();
+                },
+                signal: c,
+                retries: b,
               },
-              signal: C,
-              retries: v,
-            },
-            async function (e, t) {
-              var r,
-                i,
-                l = (r = n == null ? void 0 : n.loadedSize) != null ? r : 0,
-                s = await a(),
-                u = (i = n == null ? void 0 : n.loadedSize) != null ? i : 0,
-                c = u > l;
-              return !s.mediaResult.mediaEntry &&
-                s.mediaResult.kind ===
-                  o("WAWebMediaMmsV4Upload").UploadMediaResultKind.ERROR &&
-                (n == null ? void 0 : n.uploadStage) ===
-                  o("WAWebMediaTypes").UploadStage.NEED_UPLOAD &&
-                c
-                ? (t < v &&
-                    (n == null ||
-                      n.consolidate({
-                        uploadStage: o("WAWebMediaTypes").UploadStage.UPLOADING,
-                      })),
-                  e(b))
-                : s;
-            },
-          ),
-          c = u.body,
-          d = u.mediaResult,
-          m = d.kind,
-          p = d.mediaEntry,
-          _ = u.mmsThumbnailData;
-        if (((K = m), !p))
+              async function (e, t) {
+                var r, i;
+                if (c.aborted) throw new (o("WAAbortError").AbortError)();
+                var l = (r = n == null ? void 0 : n.loadedSize) != null ? r : 0,
+                  s = await a(),
+                  u = (i = n == null ? void 0 : n.loadedSize) != null ? i : 0,
+                  d = u > l;
+                return !s.mediaResult.mediaEntry &&
+                  s.mediaResult.kind ===
+                    o("WAWebMediaMmsV4Upload").UploadMediaResultKind.ERROR &&
+                  (n == null ? void 0 : n.uploadStage) ===
+                    o("WAWebMediaTypes").UploadStage.NEED_UPLOAD &&
+                  d
+                  ? (t < b &&
+                      (n == null ||
+                        n.consolidate({
+                          uploadStage:
+                            o("WAWebMediaTypes").UploadStage.UPLOADING,
+                        })),
+                    e(C))
+                  : s;
+              },
+            )
+            .catch(function (t) {
+              return k({ error: t, mediaObject: n, msg: e, signal: c });
+            })
+            .finally(function () {
+              return o("WAWebMediaCancelUploadMsg").unregisterUploadRetry(n, u);
+            }),
+          m = d.body,
+          p = d.mediaResult,
+          _ = p.kind,
+          g = p.mediaEntry,
+          h = d.mmsThumbnailData;
+        if (((K = _), !g))
           throw r("err")("upload failed: media entry was not created");
         return (
           (X = "uploaded"),
-          k(function () {
+          E(function () {
             return o("WAWebMediaUploadEvents").MediaUploadEvents.trigger(
               "upload_end",
               j.unsafe(),
@@ -337,39 +349,39 @@ __d(
             babelHelpers.extends(
               {
                 aiProvenance: t,
-                deprecatedMms3Url: p.deprecatedMms3Url,
-                directPath: p.directPath,
-                mediaKey: p.getMediaKey(),
-                mediaKeyTimestamp: p.getMediaKeyTimestamp(),
+                deprecatedMms3Url: g.deprecatedMms3Url,
+                directPath: g.directPath,
+                mediaKey: g.getMediaKey(),
+                mediaKeyTimestamp: g.getMediaKeyTimestamp(),
                 filehash: r("nullthrows")(n).filehash,
-                encFilehash: p.getEncfilehash(),
+                encFilehash: g.getEncfilehash(),
                 size: r("nullthrows")(n).size,
-                streamingSidecar: p.sidecar,
-                firstFrameSidecar: p.firstFrameSidecar,
-                body: c,
+                streamingSidecar: g.sidecar,
+                firstFrameSidecar: g.firstFrameSidecar,
+                body: m,
                 stickerSentTs: o("WATimeUtils").unixTimeMs(),
                 mediaHandle:
-                  p instanceof o("WAWebMediaEntry").UnencryptedMediaEntry
-                    ? p.handle
+                  g instanceof o("WAWebMediaEntry").UnencryptedMediaEntry
+                    ? g.handle
                     : null,
                 metadataUrl:
-                  p instanceof o("WAWebMediaEntry").UnencryptedMediaEntry &&
-                  p.metadataUrl != null &&
+                  g instanceof o("WAWebMediaEntry").UnencryptedMediaEntry &&
+                  g.metadataUrl != null &&
                   o(
                     "WAWebChannelVideoServerTranscodeGating",
                   ).isChannelVideoServerTranscodeUploadEnabled()
-                    ? p.metadataUrl
+                    ? g.metadataUrl
                     : null,
                 dashManifestUrl:
-                  p instanceof o("WAWebMediaEntry").UnencryptedMediaEntry &&
-                  p.dashManifestUrl != null &&
+                  g instanceof o("WAWebMediaEntry").UnencryptedMediaEntry &&
+                  g.dashManifestUrl != null &&
                   o(
                     "WAWebChannelVideoServerTranscodeGating",
                   ).isChannelVideoServerTranscodeUploadEnabled()
-                    ? p.dashManifestUrl
+                    ? g.dashManifestUrl
                     : void 0,
               },
-              _,
+              h,
             ),
           ),
           j
@@ -383,7 +395,7 @@ __d(
             return (
               (j = t),
               (X = "preparing"),
-              R({ baseProps: G, chat: i, options: f, prep: g })
+              S({ baseProps: G, chat: i, options: f, prep: g })
                 .then(function (e) {
                   return r("WAWebMediaUpdateMsg")(
                     j,
@@ -424,10 +436,10 @@ __d(
                 });
               }))
             : (J = o("WAWebSendMsgChatAction").addAndSendMsgToChat(i, ee, te, {
-                pathfinderAccountToken: L,
+                pathfinderAccountToken: R,
               })[1]);
       } else {
-        var ne = R({ baseProps: G, chat: i, options: f, prep: g }).then(
+        var ne = S({ baseProps: G, chat: i, options: f, prep: g }).then(
           function (e) {
             var t = f.useBasePropsType === !0 ? G.type : e.type;
             return babelHelpers.extends({}, G, e, { type: t });
@@ -470,10 +482,10 @@ __d(
                   i,
                   await ne,
                   Y,
-                  { pathfinderAccountToken: L },
+                  { pathfinderAccountToken: R },
                 )[1])
               : (J = o("WAWebSendMsgChatAction").addAndSendMsgToChat(i, ne, Y, {
-                  pathfinderAccountToken: L,
+                  pathfinderAccountToken: R,
                 })[1]);
       }
       return J.then(function (e) {
@@ -508,9 +520,9 @@ __d(
               ? void 0
               : t.uploadStage;
           if (
-            (k(function () {
+            (E(function () {
               var e, t;
-              return E({
+              return L({
                 error: n,
                 phase: X,
                 request:
@@ -634,7 +646,7 @@ __d(
                 });
         });
     }
-    function E(e) {
+    function L(e) {
       var t = e.error,
         n = e.phase,
         r = e.request,
@@ -665,7 +677,7 @@ __d(
           );
       }
     }
-    function k(e) {
+    function E(e) {
       try {
         e();
       } catch (e) {
@@ -679,6 +691,27 @@ __d(
           .catching(r("getErrorSafe")(e))
           .sendLogs("media-send-upload-listener-failed");
       }
+    }
+    function k(e) {
+      var t = e.error,
+        n = e.mediaObject,
+        r = e.msg,
+        a = e.signal;
+      if (!a.aborted || !(t instanceof o("WAAbortError").AbortError)) throw t;
+      return (
+        n == null ||
+          n.consolidate({
+            uploadStage: o("WAWebMediaTypes").UploadStage.NEED_UPLOAD,
+          }),
+        {
+          body: r.body,
+          mediaResult: {
+            kind: o("WAWebMediaMmsV4Upload").UploadMediaResultKind.CANCELLATION,
+          },
+          mmsThumbnailData: null,
+          fbid: null,
+        }
+      );
     }
     function I(e, t) {
       try {
@@ -695,7 +728,7 @@ __d(
           .sendLogs("media-send-on-msg-key-created-failed");
       }
     }
-    l.default = L;
+    l.default = R;
   },
   98,
 );

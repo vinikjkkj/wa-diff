@@ -181,6 +181,9 @@ __d(
             onSuccess: function () {
               (p(), h());
             },
+            onSuppressed: function () {
+              s.delete(g);
+            },
           }));
       } catch (e) {
         if ((s.delete(g), e instanceof Error))

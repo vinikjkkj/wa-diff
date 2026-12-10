@@ -3,7 +3,7 @@ __d(
   [],
   function (t, n, r, o, a, i) {
     "use strict";
-    var e = ["TEXT", "NUMERIC", "MONEY", "DATE", "ENUM"];
+    var e = ["TEXT", "NOTES", "NUMERIC", "MONEY", "DATE", "ENUM", "BOOLEAN"];
     function l(e) {
       return e === "NUMERIC"
         ? "NUMERIC"
@@ -11,11 +11,15 @@ __d(
           ? "MONEY"
           : e === "TEXT"
             ? "TEXT"
-            : e === "DATE"
-              ? "DATE"
-              : e === "ENUM"
-                ? "ENUM"
-                : null;
+            : e === "NOTES"
+              ? "NOTES"
+              : e === "DATE"
+                ? "DATE"
+                : e === "ENUM"
+                  ? "ENUM"
+                  : e === "BOOLEAN"
+                    ? "BOOLEAN"
+                    : null;
     }
     function s(e, t) {
       return e.length !== t.length
@@ -34,12 +38,17 @@ __d(
       return e.startsWith(p) && e.length > p.length ? e.slice(p.length) : null;
     }
     var g = 100,
-      h = Math.pow(2, 31) - 1,
-      y = 1e4,
-      C = Math.pow(2, 53) - 1,
-      b = /^(\d{4})-(\d{2})-(\d{2})$/;
-    function v(e) {
-      var t = b.exec(e);
+      h = 2048,
+      y = Math.pow(2, 31) - 1,
+      C = 1e4,
+      b = 900719925474,
+      v = Math.pow(2, 53) - 1;
+    function S(e) {
+      return e === "NOTES" ? h : g;
+    }
+    var R = /^(\d{4})-(\d{2})-(\d{2})$/;
+    function L(e) {
+      var t = R.exec(e);
       if (t == null) return !1;
       var n = Number(t[1]),
         r = Number(t[2]),
@@ -53,20 +62,20 @@ __d(
           a.getUTCDate() === o
       );
     }
-    var S = /^-?(\d+(\.\d*)?|\.\d+)$/;
-    function R(e) {
-      if (!S.test(e)) return null;
+    var E = /^-?(\d+(\.\d*)?|\.\d+)$/;
+    function k(e) {
+      if (!E.test(e)) return null;
       var t = Number(e);
       return t === 0 ? 0 : t;
     }
-    function L(e) {
+    function I(e) {
       if (!Number.isFinite(e)) return !1;
-      var t = e * y;
-      if (Math.abs(t) > C) return !1;
+      var t = e * C;
+      if (Math.abs(t) > v) return !1;
       var n = Math.sign(t) * Math.round(Math.abs(t));
-      return n / y === e;
+      return n / C === e;
     }
-    function E(e, t) {
+    function T(e, t) {
       var n, r;
       if (t == null) return null;
       var o = e.match(/^(\d*)(?:\.(\d*))?$/),
@@ -74,32 +83,36 @@ __d(
         i = (r = o == null ? void 0 : o[2]) != null ? r : "";
       if (o == null || (a === "" && i === "")) return null;
       var l = Number(a + i.padEnd(t, "0").slice(0, t));
-      return !Number.isSafeInteger(l) || l > h ? null : l;
+      return !Number.isSafeInteger(l) || l > y ? null : l;
     }
-    function k(e, t) {
+    function D(e, t) {
       var n = t.trim();
       if (n === "") return null;
       var r = e.id;
       e: {
-        if (e.type === "TEXT")
-          return new TextEncoder().encode(n).length <= g
+        if (e.type === "TEXT" || e.type === "NOTES")
+          return new TextEncoder().encode(n).length <= S(e.type)
             ? { custom_field_id: r, text_value: n }
             : null;
         if (e.type === "DATE")
-          return v(n) ? { custom_field_id: r, date_value: n } : null;
+          return L(n) ? { custom_field_id: r, date_value: n } : null;
         if (e.type === "NUMERIC") {
-          var o = R(n);
-          return o != null && L(o)
+          var o = k(n);
+          return o != null && I(o)
             ? { custom_field_id: r, numeric_value: o }
             : null;
         }
         if (e.type === "MONEY") {
-          var a = E(n, e.currencyDecimalPlaces);
+          var a = T(n, e.currencyDecimalPlaces);
           return a == null ? null : { custom_field_id: r, money_amount: a };
         }
         if (e.type === "ENUM")
           return e.enumOptionKeys.includes(n)
             ? { custom_field_id: r, enum_option_key: n }
+            : null;
+        if (e.type === "BOOLEAN")
+          return n === "true" || n === "false"
+            ? { custom_field_id: r, boolean_value: n === "true" }
             : null;
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -107,10 +120,25 @@ __d(
         );
       }
     }
-    function I(e, t) {
-      var n = k(e, t),
+    function x(e, t) {
+      if (P(e, t)) return null;
+      var n = D(e, t),
         r = n == null ? void 0 : n.numeric_value;
-      return r != null && !Number.isInteger(r) ? null : n;
+      return r != null && (!Number.isInteger(r) || Math.abs(r) > b) ? null : n;
+    }
+    function $(e) {
+      return { custom_field_id: e.id };
+    }
+    function P(e, t) {
+      var n,
+        r,
+        o =
+          (n = t.trim().split(".")[1]) == null ? void 0 : n.replace(/0+$/, "");
+      return (
+        e.type === "MONEY" &&
+        o != null &&
+        o.length > ((r = e.currencyDecimalPlaces) != null ? r : 0)
+      );
     }
     ((i.CUSTOM_FIELD_TYPES = e),
       (i.toCustomFieldType = l),
@@ -123,11 +151,15 @@ __d(
       (i.customFieldKey = _),
       (i.customFieldIdFromKey = f),
       (i.MAX_CUSTOM_FIELD_TEXT_LENGTH = g),
-      (i.MAX_CUSTOM_FIELD_MONEY_AMOUNT = h),
-      (i.CUSTOM_FIELD_NUMERIC_SCALE = y),
-      (i.MAX_CUSTOM_FIELD_NUMERIC_SCALED = C),
-      (i.toServerCustomFieldFilter = k),
-      (i.toServerCustomFieldValue = I));
+      (i.MAX_CUSTOM_FIELD_NOTES_LENGTH = h),
+      (i.MAX_CUSTOM_FIELD_MONEY_AMOUNT = y),
+      (i.CUSTOM_FIELD_NUMERIC_SCALE = C),
+      (i.MAX_CUSTOM_FIELD_NUMERIC_VALUE = b),
+      (i.MAX_CUSTOM_FIELD_NUMERIC_SCALED = v),
+      (i.getMaxTextLength = S),
+      (i.toServerCustomFieldFilter = D),
+      (i.toServerCustomFieldValue = x),
+      (i.toServerCustomFieldClear = $));
   },
   66,
 );

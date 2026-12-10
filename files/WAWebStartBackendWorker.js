@@ -764,21 +764,28 @@ __d(
     async function N(e) {
       return (
         (P = P.catch(r("WAWebNoop")).then(function () {
-          return W(e);
+          return V(e);
         })),
         P
       );
     }
-    var M,
-      w,
-      A = null,
-      F = !1;
-    function O() {
-      (B(),
-        M != null && M.abort(),
+    var M = !1;
+    function w() {
+      M || ((M = !0), N());
+    }
+    function A() {
+      r("justknobx")._("9181") && w();
+    }
+    var F,
+      O,
+      B = null,
+      W = !1;
+    function q() {
+      (U(),
+        F != null && F.abort(),
         o("WAWebCommsWorkerReady").setCommsWorkerReady(!1),
         T(k, "tab taken over"),
-        w != null && w.terminate(),
+        O != null && O.terminate(),
         globalThis.navigator.locks != null &&
           globalThis.navigator.locks.request(
             y + "-kill-switch-lock",
@@ -788,8 +795,8 @@ __d(
             },
           ));
     }
-    function B() {
-      var e = A;
+    function U() {
+      var e = B;
       e == null ||
         !e.isActive() ||
         (e.addPoint("worker_terminated_tab_takeover", {
@@ -797,11 +804,11 @@ __d(
         }),
         e.endCancel());
     }
-    async function W(e) {
+    async function V(e) {
       var t, n;
       (o("WAWebPageLoadLogging").startPageLoadQplMeasure("backendWorker"),
-        M != null && M.abort(),
-        (M = new AbortController()));
+        F != null && F.abort(),
+        (F = new AbortController()));
       var a = (t = e == null ? void 0 : e.retryStart) != null ? t : 0,
         i =
           (n = e == null ? void 0 : e.qpl) != null
@@ -817,10 +824,10 @@ __d(
                 },
                 timeoutInMs: 12e4,
               });
-      A = i;
+      B = i;
       try {
         i.addPoint("create_worker_start");
-        var l = q(),
+        var l = H(),
           s = r("justknobx")._("9038"),
           u = o("WebWorkerV4Resource").createDedicatedV4WebWorker(
             r("WAWebBackendWorkerV2Resource"),
@@ -833,11 +840,11 @@ __d(
           c = u.initReady,
           f = u.worker;
         (i.addAnnotations({ bool: { classic_worker: l, defer_tiers: s } }),
-          (w = f),
+          (O = f),
           i.addPoint("worker_connect_start"),
           i.addPoint("worker_init_start"),
           i.addPoint("worker_ready_start"),
-          await j(f, c, i),
+          await X(f, c, i),
           i.addPoint("worker_connect_end"));
         var g;
         o("WAWebBackendWorkerClient").isBackendWorkerBridgeReady()
@@ -863,9 +870,9 @@ __d(
           "comms",
         ])),
           T(v, "backend worker restarted"),
-          V(),
-          H(),
-          G(),
+          z(),
+          j(),
+          K(),
           o("WAWebBackendWorkerClient")
             .getBackendWorkerBridge()
             .then(
@@ -914,7 +921,7 @@ __d(
             globalThis.navigator.locks
               .request(
                 y + "-kill-switch-lock",
-                { signal: M.signal },
+                { signal: F.signal },
                 function () {
                   (o("WAWebCommsWorkerReady").setCommsWorkerReady(!1),
                     T(k, "backend worker stopped"),
@@ -926,7 +933,7 @@ __d(
         var E,
           I = r("getErrorSafe")(t);
         if (
-          (U(I),
+          (G(I),
           globalThis.navigator.locks != null &&
             (await globalThis.navigator.locks.request(
               y + "-kill-switch-lock",
@@ -963,21 +970,21 @@ __d(
             });
       }
     }
-    function q() {
+    function H() {
       return (
-        F ||
+        W ||
         !r("supportsModuleWorker")(!1) ||
         (o("WAWebUA").UA.isFirefox &&
           parseInt(o("WAWebUA").UA.browserVersion.split(".")[0], 10) <= 115)
       );
     }
-    function U(e) {
-      (w != null && w.terminate(),
+    function G(e) {
+      (O != null && O.terminate(),
         e.message.startsWith(
           o("WAWebBackendWorkerInitErrorWatcher").BACKEND_WORKER_INIT_FAILED,
-        ) && (F = !0));
+        ) && (W = !0));
     }
-    function V() {
+    function z() {
       o("WAWebBackendWorkerClient")
         .getBackendWorkerBridge()
         .then(function (e) {
@@ -1006,7 +1013,7 @@ __d(
             .sendLogs("media-hosts-sync-failed");
         });
     }
-    function H() {
+    function j() {
       o("WAWebBackendWorkerClient")
         .getBackendWorkerBridge()
         .then(function (e) {
@@ -1029,17 +1036,17 @@ __d(
             .sendLogs("cross-portal-state-sync-failed");
         });
     }
-    function G() {
-      (window.addEventListener("online", z),
-        window.addEventListener("offline", z),
-        z());
+    function K() {
+      (window.addEventListener("online", Q),
+        window.addEventListener("offline", Q),
+        Q());
     }
-    function z() {
+    function Q() {
       o("WAWebNetworkStatusStateManager").browserOnLineStateManager.set(
         window.navigator.onLine,
       );
     }
-    async function j(e, t, n) {
+    async function X(e, t, n) {
       var r = o(
           "WAWebBackendWorkerInitErrorWatcher",
         ).watchBackendWorkerInitErrors(e, n),
@@ -1053,7 +1060,7 @@ __d(
           t.then(function () {
             n.addPoint("worker_init_end");
           }),
-          K(e).then(function () {
+          Y(e).then(function () {
             n.addPoint("worker_ready_end");
           }),
         ]);
@@ -1062,7 +1069,7 @@ __d(
         (a(), l());
       }
     }
-    function K(e) {
+    function Y(e) {
       return new Promise(function (t, n) {
         var r = function (a) {
           var o = a.data,
@@ -1075,7 +1082,10 @@ __d(
         e.addEventListener("message", r);
       });
     }
-    ((l.startBackendWorker = N), (l.terminateBackendWorker = O));
+    ((l.startBackendWorker = N),
+      (l.ensureBackendWorkerStarted = w),
+      (l.startBackendWorkerBeforeTabMutex = A),
+      (l.terminateBackendWorker = q));
   },
   98,
 );

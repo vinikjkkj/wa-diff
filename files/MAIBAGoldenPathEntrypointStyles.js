@@ -1,1 +1,71 @@
-__d("MAIBAGoldenPathEntrypointStyles",[],(function(t,n,r,o,a,i,l){"use strict";var e={buttonPadding:{paddingTop:"xm7lytj",paddingBottom:"x1ykpatu",paddingInlineStart:"x1iwz3mf",paddingInlineEnd:"x1kukv79",paddingLeft:null,paddingRight:null,$$css:!0},gradientBorderWrapperBase:{display:"x1rg5ohu",paddingTop:"x4p5aij",paddingBottom:"x1j85h84",paddingInlineStart:"x18pi947",paddingInlineEnd:"x1ccui7m",paddingLeft:null,paddingRight:null,borderStartStartRadius:"xjwep3j",borderStartEndRadius:"x1t39747",borderEndEndRadius:"x1wcsgtt",borderEndStartRadius:"x1pczhz8",background:"xmd1qub",$$css:!0},buttonContent:{backgroundColor:"x12peec7 xvddfa1",borderStartStartRadius:"x1fqc64z",borderStartEndRadius:"xs83zq4",borderEndEndRadius:"xt6ovg4",borderEndStartRadius:"x1ru8ea5",$$css:!0}},s={buttonPadding:e.buttonPadding,gradientBorderWrapper:e.gradientBorderWrapperBase,buttonContent:e.buttonContent};l.goldenPathEntrypointButtonStyles=s}),98);
+__d(
+  "MAIBAGoldenPathEntrypointStyles",
+  [],
+  function (t, n, r, o, a, i, l) {
+    "use strict";
+    var e = {
+        buttonPadding: {
+          paddingTop: "xm7lytj",
+          paddingBottom: "x1ykpatu",
+          paddingInlineStart: "x1iwz3mf",
+          paddingInlineEnd: "x1kukv79",
+          paddingLeft: null,
+          paddingRight: null,
+          $$css: !0,
+        },
+        gradientBorderWrapperBase: {
+          display: "x1rg5ohu",
+          paddingTop: "x4p5aij",
+          paddingBottom: "x1j85h84",
+          paddingInlineStart: "x18pi947",
+          paddingInlineEnd: "x1ccui7m",
+          paddingLeft: null,
+          paddingRight: null,
+          borderStartStartRadius: "xjwep3j",
+          borderStartEndRadius: "x1t39747",
+          borderEndEndRadius: "x1wcsgtt",
+          borderEndStartRadius: "x1pczhz8",
+          background: "xmd1qub",
+          $$css: !0,
+        },
+        buttonContent: {
+          backgroundColor: "x12peec7 xvddfa1",
+          borderStartStartRadius: "x1fqc64z",
+          borderStartEndRadius: "xs83zq4",
+          borderEndEndRadius: "xt6ovg4",
+          borderEndStartRadius: "x1ru8ea5",
+          $$css: !0,
+        },
+        gradientBorderFrame: {
+          display: "x1rg5ohu",
+          borderTopColor: "x1v8p93f",
+          borderInlineEndColor: "x1o3jo1z",
+          borderBottomColor: "x16stqrj",
+          borderInlineStartColor: "xv5lvn5",
+          borderTopStyle: "x13fuv20",
+          borderInlineEndStyle: "x18b5jzi",
+          borderBottomStyle: "x1q0q8m5",
+          borderInlineStartStyle: "x1t7ytsu",
+          borderTopWidth: "x178xt8z",
+          borderInlineEndWidth: "x1lun4ml",
+          borderBottomWidth: "xso031l",
+          borderInlineStartWidth: "xpilrb4",
+          borderStartStartRadius: "xjwep3j",
+          borderStartEndRadius: "x1t39747",
+          borderEndEndRadius: "x1wcsgtt",
+          borderEndStartRadius: "x1pczhz8",
+          background: "xmd1qub",
+          backgroundOrigin: "x1gqfdwy",
+          $$css: !0,
+        },
+      },
+      s = {
+        buttonPadding: e.buttonPadding,
+        gradientBorderFrame: e.gradientBorderFrame,
+        gradientBorderWrapper: e.gradientBorderWrapperBase,
+        buttonContent: e.buttonContent,
+      };
+    l.goldenPathEntrypointButtonStyles = s;
+  },
+  98,
+);

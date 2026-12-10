@@ -25,9 +25,10 @@ __d(
       f = 500,
       g = 2e3,
       h = 404,
-      y = 500;
-    async function C(t, n, a) {
-      var i = S(n),
+      y = 500,
+      C = 412;
+    async function b(t, n, a) {
+      var i = R(n),
         l = [],
         u = [],
         c = [],
@@ -36,23 +37,24 @@ __d(
         p = 0,
         f = 0,
         g = null,
-        C = null,
-        v = null,
-        L = !1;
+        b = null,
+        S = null,
+        E = !1,
+        k = !1;
       return (
         await o("WAConcurrentIterate").concurrentIterate(
           i.length,
           async function (n) {
-            if (L) {
+            if (E) {
               f += i[n].length;
               return;
             }
             u.push.apply(u, i[n]);
             try {
-              var S = await b(t, i[n], a, function (e) {
+              var R = await v(t, i[n], a, function (e) {
                 l.push(e);
               });
-              S.forEach(function (t) {
+              R.forEach(function (t) {
                 var n = t.error,
                   r = t.request,
                   a = t.wid;
@@ -69,10 +71,11 @@ __d(
                   n.status === h
                     ? m.push(r)
                     : n.status === y
-                      ? ((L = !0), (C = n.status), (v = n.status))
-                      : (C != null || (C = n.status),
-                        v != null ||
-                          (v = o(
+                      ? ((E = !0), (b = n.status), (S = n.status))
+                      : (k || (k = n.status === C),
+                        b != null || (b = n.status),
+                        S != null ||
+                          (S = o(
                             "WAWebMembershipApprovalRequestAction",
                           ).getJoinRequestDecisionErrorCode(n))),
                   o("WALogger").WARN(
@@ -85,7 +88,7 @@ __d(
                   ));
               });
             } catch (e) {
-              ((L = !0),
+              ((E = !0),
                 (g =
                   e instanceof
                   o("WAWebMembershipApprovalRequestAction").GroupError
@@ -104,7 +107,7 @@ __d(
           },
           1,
         ),
-        R(u, l),
+        L(u, l),
         f > 0 &&
           (o("WAWebBackendRuntime").isWebDiBackendEnabled()
             ? o("WAWebBackendRuntime").runtime(
@@ -117,15 +120,16 @@ __d(
           alreadyAdded: d,
           approved: c,
           approvedCount: p,
+          communityFull: k,
           failedCount: f,
           gone: m,
           groupErrorStatus: g,
-          requestErrorCode: v,
-          requestErrorStatus: C,
+          requestErrorCode: S,
+          requestErrorStatus: b,
         }
       );
     }
-    async function b(e, t, n, r) {
+    async function v(e, t, n, r) {
       var a = [];
       try {
         await o(
@@ -137,7 +141,7 @@ __d(
           e,
           t,
           function (t) {
-            return E(t, e);
+            return k(t, e);
           },
           n,
           function (e) {
@@ -151,7 +155,7 @@ __d(
             i instanceof o("WAWebMembershipApprovalRequestAction").GroupError
           ) ||
           i.status !== f ||
-          !v(e) ||
+          !S(e) ||
           (o("WALogger").WARN(
             u ||
               (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -159,7 +163,7 @@ __d(
               ])),
           ),
           await o("WAPromiseDelays").delayMs(g),
-          !v(e))
+          !S(e))
         )
           throw (a.forEach(r), i);
         return (
@@ -172,7 +176,7 @@ __d(
             e,
             t,
             function (t) {
-              return E(t, e);
+              return k(t, e);
             },
             n,
             r,
@@ -180,18 +184,18 @@ __d(
         );
       }
     }
-    function v(e) {
+    function S(e) {
       var t = e.groupMetadata;
       return (
         t != null && !t.terminated && !t.suspended && t.participants.iAmAdmin()
       );
     }
-    function S(e) {
+    function R(e) {
       for (var t = [], n = 0; n < e.length; n += m) t.push(e.slice(n, n + m));
       return t;
     }
-    async function R(e, t) {
-      (await L(e, 0),
+    async function L(e, t) {
+      (await E(e, 0),
         t.forEach(function (e) {
           try {
             e();
@@ -208,7 +212,7 @@ __d(
           }
         }));
     }
-    async function L(e, t) {
+    async function E(e, t) {
       if (!(t >= e.length)) {
         await o("WAPromiseDelays").delayMs(0);
         try {
@@ -229,10 +233,10 @@ __d(
             )
             .catching(r("getErrorSafe")(e));
         }
-        return L(e, t + p);
+        return E(e, t + p);
       }
     }
-    function E(e, t) {
+    function k(e, t) {
       var n, r;
       return (n =
         (r = o("WAWebFrontendContactGetters").getCommonGroups(e.contact)) ==
@@ -246,8 +250,9 @@ __d(
     }
     ((l.REQUEST_GONE_STATUS = h),
       (l.GROUP_FULL_STATUS = y),
-      (l.approveAllMembershipApprovalRequests = C),
-      (l.loadGroupsInCommonThenLog = R));
+      (l.COMMUNITY_FULL_STATUS = C),
+      (l.approveAllMembershipApprovalRequests = b),
+      (l.loadGroupsInCommonThenLog = L));
   },
   98,
 );

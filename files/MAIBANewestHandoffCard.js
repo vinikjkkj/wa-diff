@@ -1,6 +1,6 @@
 __d(
   "MAIBANewestHandoffCard",
-  ["MAIBAMessageContext", "react"],
+  ["A2UIHandoffReviewReplyInFlightContext", "MAIBAMessageContext", "react"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
@@ -8,27 +8,51 @@ __d(
       u = e,
       c = u.createContext,
       d = u.useContext,
-      m = /\"type\"\s*:\s*\"handoff_review\"/,
-      p = "[System: A2UI] ",
-      _ = p + "Handoff review submitted: ",
-      f = new Map(),
-      g = c(null),
-      h = c(f);
-    function y(e) {
+      m = u.useMemo,
+      p = /\"type\"\s*:\s*\"handoff_review\"/,
+      _ = "[System: A2UI] ",
+      f = _ + "Handoff review submitted: ",
+      g = new Map(),
+      h = c(null),
+      y = c(g),
+      C = c(!1);
+    function b(e) {
       var t = e.children,
-        n = e.rowIndexFromBottom,
-        r = e.submissions,
-        o = r === void 0 ? f : r;
-      return s.jsx(g.Provider, {
-        value: n,
-        children: s.jsx(h.Provider, { value: o, children: t }),
+        n = e.isReplyInFlight,
+        r = n === void 0 ? !1 : n,
+        o = e.rowIndexFromBottom,
+        a = e.submissions,
+        i = a === void 0 ? g : a;
+      return s.jsx(h.Provider, {
+        value: o,
+        children: s.jsx(y.Provider, {
+          value: i,
+          children: s.jsx(C.Provider, { value: r, children: t }),
+        }),
       });
     }
-    y.displayName = y.name + " [from " + i.id + "]";
-    function C(e) {
-      return e != null && m.test(e);
+    b.displayName = b.name + " [from " + i.id + "]";
+    function v(e) {
+      var t = e.children,
+        n = d(C),
+        a = o("MAIBAMessageContext").useMAIBAMessageContext(),
+        i = a.offlineThreadingId,
+        l = m(
+          function () {
+            return { isReplyInFlight: n, messageKey: i };
+          },
+          [n, i],
+        );
+      return s.jsx(r("A2UIHandoffReviewReplyInFlightContext").Provider, {
+        value: l,
+        children: t,
+      });
     }
-    function b(e, t, n) {
+    v.displayName = v.name + " [from " + i.id + "]";
+    function S(e) {
+      return e != null && p.test(e);
+    }
+    function R(e, t, n) {
       for (var r = e.length - 1; r >= 0; r--)
         if (
           !n.has(r) &&
@@ -36,51 +60,52 @@ __d(
             var t;
             return (
               e.role !== "USER" &&
-              C((t = e.content) == null ? void 0 : t.snippet)
+              S((t = e.content) == null ? void 0 : t.snippet)
             );
           })
         )
           return t[r];
       return null;
     }
-    function v(e) {
+    function L(e) {
       var t = new Map(),
         n = null;
       for (var r of e) {
         var o,
           a = (o = r.content) == null ? void 0 : o.snippet;
         if (r.role !== "USER") {
-          if (C(a)) {
+          if (S(a)) {
             var i;
             n = (i = r.offline_threading_id) != null ? i : null;
           }
         } else
           n != null &&
             a != null &&
-            a.startsWith(_) &&
-            (t.set(n, a.slice(p.length)), (n = null));
+            a.startsWith(f) &&
+            (t.set(n, a.slice(_.length)), (n = null));
       }
       return t;
     }
-    function S() {
+    function E() {
       var e = o("MAIBAMessageContext").useMAIBAMessageContext(),
         t = e.rowIndexFromBottom,
-        n = d(g);
+        n = d(h);
       return t == null || n == null ? !1 : t > n;
     }
-    function R() {
+    function k() {
       var e,
         t = o("MAIBAMessageContext").useMAIBAMessageContext(),
         n = t.offlineThreadingId,
-        r = d(h);
+        r = d(y);
       return n == null ? null : (e = r.get(n)) != null ? e : null;
     }
-    ((l.MAIBANewestHandoffCardProvider = y),
-      (l.hasHandoffReviewCard = C),
-      (l.findNewestHandoffCardRow = b),
-      (l.findHandoffCardSubmissions = v),
-      (l.useIsHandoffCardSuperseded = S),
-      (l.useHandoffCardSubmission = R));
+    ((l.MAIBANewestHandoffCardProvider = b),
+      (l.MAIBAHandoffCardReplyInFlightBoundary = v),
+      (l.hasHandoffReviewCard = S),
+      (l.findNewestHandoffCardRow = R),
+      (l.findHandoffCardSubmissions = L),
+      (l.useIsHandoffCardSuperseded = E),
+      (l.useHandoffCardSubmission = k));
   },
   98,
 );

@@ -34,7 +34,7 @@ __d(
                   }),
                 );
               ((t = e.map(function (e, t) {
-                return N(e, a[t]);
+                return A(e, a[t]);
               })),
                 await o.bulkCreateOrReplace(t));
             },
@@ -74,12 +74,12 @@ __d(
                     return !s.has(e);
                   });
               ((t = e.map(function (e) {
-                return N(e, u.get(e.orgId));
+                return A(e, u.get(e.orgId));
               })),
                 t.length > 0 && (await a.bulkCreateOrReplace(t)),
                 await Promise.all(
                   c.map(function (e) {
-                    return Promise.all([a.remove(e), $(i, e)]);
+                    return Promise.all([a.remove(e), M(i, e)]);
                   }),
                 ));
             },
@@ -98,7 +98,7 @@ __d(
               r = t[1],
               o = n,
               a = r;
-            (await o.remove(e), await $(a, e));
+            (await o.remove(e), await M(a, e));
           },
           "removeOrg",
         );
@@ -117,11 +117,11 @@ __d(
                 a = r,
                 i = o,
                 l = await a.bulkGet(e);
-              ((t = l.filter(Boolean).map(L)),
+              ((t = l.filter(Boolean).map(I)),
                 await a.bulkCreateOrReplace(t),
                 await Promise.all(
                   e.map(function (e) {
-                    return $(i, e);
+                    return M(i, e);
                   }),
                 ));
             },
@@ -163,7 +163,60 @@ __d(
         n
       );
     }
-    async function b(e, t, n, a, i) {
+    async function b(e) {
+      if (e.length === 0) return new Map();
+      var t = new Map();
+      return (
+        await o("WAWebModelStorageUtils")
+          .getStorage()
+          .lock(
+            [s, u],
+            async function (n) {
+              var r = n[0],
+                o = n[1],
+                a = r,
+                i = o;
+              t = v(e, await a.all(), await D(i, e));
+            },
+            "readOrgCoMemberships",
+          ),
+        t
+      );
+    }
+    function v(e, t, n) {
+      var r = new Set(
+          t.map(function (e) {
+            return e.orgId;
+          }),
+        ),
+        o = new Set(
+          n
+            .filter(function (e) {
+              return r.has(e.orgId);
+            })
+            .map(function (e) {
+              return e.lid;
+            }),
+        ),
+        a = t.length > 0 && t.every(S) ? "not_member" : "unavailable";
+      return new Map(
+        e.map(function (e) {
+          return [e, o.has(e) ? "member" : a];
+        }),
+      );
+    }
+    function S(e) {
+      var t = e.directoryIsComplete,
+        n = e.memberListTsUsec,
+        r = e.memberUpdatedTsUsec;
+      return (
+        t === !0 &&
+        n != null &&
+        r != null &&
+        o("WAWebOrgOrder").compareUnsignedDecimalStrings(n, r) >= 0
+      );
+    }
+    async function R(e, t, n, a, i) {
       var l = { org: null, rows: [] };
       return (
         await o("WAWebModelStorageUtils")
@@ -185,16 +238,16 @@ __d(
                     return [e.lid, e];
                   }),
                 );
-              (await $(p, e),
+              (await M(p, e),
                 await p.bulkCreateOrReplace(
                   t.map(function (t) {
-                    return I(
+                    return x(
                       babelHelpers.extends({}, t, { orgId: e }),
                       h.get(t.lid),
                     );
                   }),
                 ));
-              var y = E(
+              var y = T(
                 babelHelpers.extends({}, f, {
                   directoryIsComplete: a,
                   memberCount: n,
@@ -212,14 +265,14 @@ __d(
                   }),
                 ),
               );
-              l = { org: y, rows: await k(p, Array.from(C)) };
+              l = { org: y, rows: await D(p, Array.from(C)) };
             },
             "replaceOrgRoster",
           ),
         l
       );
     }
-    async function v(e) {
+    async function L(e) {
       var t = Array.from(e.keys());
       if (t.length === 0) return [];
       var n = [];
@@ -233,16 +286,16 @@ __d(
                 a = o,
                 i = new Map(
                   (await a.anyOf(["lid"], t)).map(function (e) {
-                    return [T(e.orgId, e.lid), e];
+                    return [$(e.orgId, e.lid), e];
                   }),
                 );
               ((n = Array.from(e).flatMap(function (e) {
                 var t = e[0],
                   n = e[1];
                 return n.map(function (e) {
-                  return I(
+                  return x(
                     babelHelpers.extends({}, e, { lid: t }),
-                    i.get(T(e.orgId, t)),
+                    i.get($(e.orgId, t)),
                   );
                 });
               })),
@@ -254,7 +307,7 @@ __d(
         n
       );
     }
-    async function S(e) {
+    async function E(e) {
       if (e.length === 0) return [];
       var t = [];
       return (
@@ -274,22 +327,22 @@ __d(
                 ),
                 i = new Map(
                   (await o.anyOf(["lid"], a)).map(function (e) {
-                    return [T(e.orgId, e.lid), e];
+                    return [$(e.orgId, e.lid), e];
                   }),
                 );
               (await o.bulkCreateOrReplace(
                 e.map(function (e) {
-                  return I(e, i.get(T(e.orgId, e.lid)));
+                  return x(e, i.get($(e.orgId, e.lid)));
                 }),
               ),
-                (t = await k(o, a)));
+                (t = await D(o, a)));
             },
             "mergeOrgContacts",
           ),
         t
       );
     }
-    async function R(e, t, n) {
+    async function k(e, t, n) {
       var r = !1;
       return (
         await o("WAWebModelStorageUtils")
@@ -315,12 +368,12 @@ __d(
         r
       );
     }
-    function L(t) {
+    function I(t) {
       var n = t.memberListTsUsec,
         r = babelHelpers.objectWithoutPropertiesLoose(t, e);
       return babelHelpers.extends({}, r, { directoryIsComplete: !1 });
     }
-    function E(e, t) {
+    function T(e, t) {
       if (t == null) return e;
       var n =
         e.memberUpdatedTsUsec == null ||
@@ -335,10 +388,10 @@ __d(
         memberUpdatedTsUsec: n,
       });
     }
-    function k(e, t) {
+    function D(e, t) {
       return t.length === 0 ? Promise.resolve([]) : e.anyOf(["lid"], t);
     }
-    function I(e, t) {
+    function x(e, t) {
       var n,
         r,
         o,
@@ -349,7 +402,7 @@ __d(
                 firstName: (n = t.firstName) != null ? n : "",
               })
             : e;
-      return P({
+      return w({
         firstName: i.firstName,
         lastName: i.lastName,
         lid: e.lid,
@@ -363,10 +416,10 @@ __d(
           (a = e.username) != null ? a : t == null ? void 0 : t.username,
       });
     }
-    function T(e, t) {
+    function $(e, t) {
       return e + "" + t;
     }
-    async function D(e, t, n, r) {
+    async function P(e, t, n, r) {
       var a = !1,
         i = o("WAWebModelStorageUtils")
           .getStorage()
@@ -402,7 +455,7 @@ __d(
           );
       return (await i, a);
     }
-    async function x(e, t, n) {
+    async function N(e, t, n) {
       var r = !1,
         a = o("WAWebModelStorageUtils")
           .getStorage()
@@ -445,10 +498,10 @@ __d(
           );
       return (await a, r);
     }
-    async function $(e, t) {
+    async function M(e, t) {
       await e.bulkDeleteRange(["orgId", "lid"], [t, c], [t, d]);
     }
-    function P(e) {
+    function w(e) {
       var t = {
         orgId: e.orgId,
         lid: e.lid,
@@ -464,13 +517,13 @@ __d(
         t
       );
     }
-    function N(e, t) {
+    function A(e, t) {
       var n = { orgId: e.orgId, name: e.name };
-      (M(n, e), w(n, e, t));
-      var r = B(e, t);
+      (F(n, e), B(n, e, t));
+      var r = V(e, t);
       return (r != null && (n.directoryIsComplete = r), n);
     }
-    function M(e, t) {
+    function F(e, t) {
       (t.description != null && (e.description = t.description),
         t.isMemberDirectoryEnabled != null &&
           (e.isMemberDirectoryEnabled = t.isMemberDirectoryEnabled),
@@ -479,36 +532,41 @@ __d(
         t.iconHandle != null && (e.iconHandle = t.iconHandle),
         t.iconThumbUrl != null && (e.iconThumbUrl = t.iconThumbUrl),
         t.iconFullUrl != null && (e.iconFullUrl = t.iconFullUrl),
-        t.viewerRole != null && (e.viewerRole = t.viewerRole));
+        t.viewerRole != null && (e.viewerRole = t.viewerRole),
+        O(e, t));
     }
-    function w(e, t, n) {
-      var r = O(t.orgUpdatedTsUsec, n == null ? void 0 : n.orgUpdatedTsUsec);
+    function O(e, t) {
+      (t.coverPhotoHandle != null && (e.coverPhotoHandle = t.coverPhotoHandle),
+        t.coverPhotoUrl != null && (e.coverPhotoUrl = t.coverPhotoUrl));
+    }
+    function B(e, t, n) {
+      var r = U(t.orgUpdatedTsUsec, n == null ? void 0 : n.orgUpdatedTsUsec);
       r != null && (e.orgUpdatedTsUsec = r);
-      var o = O(
+      var o = U(
         t.memberUpdatedTsUsec,
         n == null ? void 0 : n.memberUpdatedTsUsec,
       );
       o != null && (e.memberUpdatedTsUsec = o);
-      var a = O(t.memberListTsUsec, n == null ? void 0 : n.memberListTsUsec);
+      var a = U(t.memberListTsUsec, n == null ? void 0 : n.memberListTsUsec);
       a != null && (e.memberListTsUsec = a);
-      var i = O(A(t.managedGroups), n == null ? void 0 : n.managedGroups);
+      var i = U(W(t.managedGroups), n == null ? void 0 : n.managedGroups);
       i != null && (e.managedGroups = i);
-      var l = O(t.managedChannels, n == null ? void 0 : n.managedChannels);
+      var l = U(t.managedChannels, n == null ? void 0 : n.managedChannels);
       l != null && (e.managedChannels = l);
     }
-    function A(e) {
-      return e == null ? e : e.map(F);
+    function W(e) {
+      return e == null ? e : e.map(q);
     }
-    function F(e) {
+    function q(e) {
       var t = o("WAJids").validateGroupJid(e);
       if (t == null)
         throw r("err")("Org managedGroups entry is not a group jid");
       return t;
     }
-    function O(e, t) {
+    function U(e, t) {
       return e === void 0 ? t : e;
     }
-    function B(e, t) {
+    function V(e, t) {
       if (
         e.directoryIsComplete != null ||
         (t == null ? void 0 : t.directoryIsComplete) == null
@@ -530,15 +588,16 @@ __d(
       (l.getOrgContacts = h),
       (l.getOrgContactsByLids = y),
       (l.readOrgDirectoryMembership = C),
-      (l.replaceCompleteOrgRoster = b),
-      (l.replaceOrgMembershipsForLids = v),
-      (l.mergeOrgContacts = S),
-      (l.markOrgDirectoryFresh = R),
-      (l.readRowsByLids = k),
-      (l.mergeOrgContactRow = I),
-      (l.updateOrgMemberRole = D),
-      (l.removeOrgMember = x),
-      (l.removeOrgRoster = $));
+      (l.readOrgCoMemberships = b),
+      (l.replaceCompleteOrgRoster = R),
+      (l.replaceOrgMembershipsForLids = L),
+      (l.mergeOrgContacts = E),
+      (l.markOrgDirectoryFresh = k),
+      (l.readRowsByLids = D),
+      (l.mergeOrgContactRow = x),
+      (l.updateOrgMemberRole = P),
+      (l.removeOrgMember = N),
+      (l.removeOrgRoster = M));
   },
   98,
 );

@@ -37,6 +37,7 @@ __d(
     "AdsMessengerDynamicAdsUtils",
     "AdsMessengerMarketingMessagesCatalogPreviewUtils",
     "AdsMessengerVisualEditorCustomerActionType",
+    "AdsPWMRead",
     "AdsPageLikeUtils",
     "AdsPlacementAssetCustomizationTypes",
     "AdsPlacementAssetEligibilityUtils",
@@ -67,6 +68,7 @@ __d(
     "immutable",
     "isEmpty",
     "isTruthy",
+    "justknobx",
     "observeRuntimeType",
     "react",
   ],
@@ -1373,27 +1375,40 @@ __d(
       );
     }
     function Oe(e) {
-      var t,
-        n = e.creative;
-      if (!n) return null;
-      if (n.page_welcome_message != null) return n.page_welcome_message;
-      var r = n.object_story_spec;
-      if (r) {
-        var o,
-          a,
-          i,
-          l,
-          s = [
-            (o = r.template_data) == null ? void 0 : o.page_welcome_message,
-            (a = r.link_data) == null ? void 0 : a.page_welcome_message,
-            (i = r.photo_data) == null ? void 0 : i.page_welcome_message,
-            (l = r.video_data) == null ? void 0 : l.page_welcome_message,
-          ];
-        for (var u of s) if (u != null) return u;
-      }
-      return (t = n.asset_feed_spec) == null || (t = t.additional_data) == null
-        ? void 0
-        : t.page_welcome_message;
+      var t = e.creative;
+      if (!t) return null;
+      var n = function (n) {
+        var e;
+        if (t.page_welcome_message != null) return t.page_welcome_message;
+        var r = t.object_story_spec;
+        if (r) {
+          var o,
+            a,
+            i,
+            l,
+            s = [
+              (o = r.template_data) == null ? void 0 : o.page_welcome_message,
+              (a = r.link_data) == null ? void 0 : a.page_welcome_message,
+              (i = r.photo_data) == null ? void 0 : i.page_welcome_message,
+              (l = r.video_data) == null ? void 0 : l.page_welcome_message,
+            ];
+          for (var u of s) if (u != null) return u;
+        }
+        return (e = t.asset_feed_spec) == null ||
+          (e = e.additional_data) == null
+          ? void 0
+          : e.page_welcome_message;
+      };
+      return r("justknobx")._("9176")
+        ? o("AdsPWMRead").readPWMJSONChecked(i.id, 1, e, n, "READ_ONLY", [
+            "creative",
+            "template",
+            "link",
+            "photo",
+            "video",
+            "assetFeed",
+          ])
+        : n(e);
     }
     function Be(e, t, n) {
       if (e == null) return !0;

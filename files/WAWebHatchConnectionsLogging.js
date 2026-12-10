@@ -2,6 +2,7 @@ __d(
   "WAWebHatchConnectionsLogging",
   [
     "WAWebBrokerGlobalAppState",
+    "WAWebHatchConnectionsAiSession",
     "WAWebHatchLogging",
     "WAWebHatchPeerInvite",
     "WAWebUnifiedSession",
@@ -185,11 +186,11 @@ __d(
     function b(e, t) {
       M(e, t);
     }
-    function v(e) {
+    function v(e, t) {
       w(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .CONNECTION_INTRO_IMPRESSION,
-        babelHelpers.extends({}, m[e], { fields: {} }),
+        babelHelpers.extends({}, m[e], { aiSessionId: t, fields: {} }),
       );
     }
     function S(e, t, n) {
@@ -209,6 +210,9 @@ __d(
       g.has(r) ||
         !M(
           babelHelpers.extends({}, t, { action: "connection_card_impression" }),
+          o(
+            "WAWebHatchConnectionsAiSession",
+          ).readHatchConnectionsCardAiSessionId(t.card_type, e),
         ) ||
         g.add(r);
     }
@@ -223,8 +227,8 @@ __d(
     function E(e) {
       return p[e];
     }
-    function k(e) {
-      return _[e];
+    function k(e, t) {
+      return t != null ? t : _[e];
     }
     function I(e) {
       return (function (e) {
@@ -257,8 +261,11 @@ __d(
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
           e.kind === "failed"
-        )
-          return "failed";
+        ) {
+          var r,
+            o = e;
+          return (r = o.reason) != null ? r : "failed";
+        }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             e,
@@ -266,24 +273,45 @@ __d(
       })(e);
     }
     function T(e, t) {
-      return t.kind === "ok"
-        ? e === "confirm"
-          ? "confirmed"
-          : "removed"
-        : t.kind === "conflict"
-          ? "conflict"
-          : t.kind === "gone"
-            ? "gone"
-            : t.kind === "not_ready"
-              ? "not_ready"
-              : t.kind === "failed" || t.kind === "unknown"
-                ? "failed"
-                : (function () {
-                    throw Error(
-                      "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                        t.kind,
-                    );
-                  })();
+      return (function (t) {
+        if (
+          ((typeof t == "object" && t !== null) || typeof t == "function") &&
+          t.kind === "ok"
+        )
+          return e === "confirm" ? "confirmed" : "removed";
+        if (
+          ((typeof t == "object" && t !== null) || typeof t == "function") &&
+          t.kind === "conflict"
+        )
+          return "conflict";
+        if (
+          ((typeof t == "object" && t !== null) || typeof t == "function") &&
+          t.kind === "gone"
+        )
+          return "gone";
+        if (
+          ((typeof t == "object" && t !== null) || typeof t == "function") &&
+          t.kind === "not_ready"
+        )
+          return "not_ready";
+        if (
+          ((typeof t == "object" && t !== null) || typeof t == "function") &&
+          t.kind === "failed"
+        ) {
+          var n,
+            r = t;
+          return (n = r.reason) != null ? n : "failed";
+        }
+        if (
+          ((typeof t == "object" && t !== null) || typeof t == "function") &&
+          t.kind === "unknown"
+        )
+          return "failed";
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            t,
+        );
+      })(t);
     }
     function D(e) {
       if (e.kind === "Failure" && e.reason === "TIMEOUT") return "no_answer";

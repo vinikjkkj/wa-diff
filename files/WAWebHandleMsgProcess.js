@@ -118,35 +118,37 @@ __d(
     async function D(e, t, n) {
       var a = n.preProcessingDone,
         i = n.quarantineAction,
-        l = e.bizInfo,
-        d = e.e2eInfo,
-        m = e.info,
-        p = e.msgMeta,
-        _ = e.paymentInfo,
-        f = e.reparsing === !0,
-        g = o("WAWebMsgProcessingApiUtils").getFrom(m),
-        h = H(m, d, f);
-      (await x(m, t.proto, a),
-        m.type === o("WAWebHandleMsgTypes").MESSAGE_TYPE.PEER_BROADCAST &&
-          d.retryCount > 0 &&
-          (await G(m)));
-      var y = await $(e, t, i),
-        C = y.parsed,
-        b = y.quarantineAction;
-      if (o("WAWebDeferrableProtocolMsg").isDeferrableProtocolMsg(C)) {
-        var v = o("WAWebDeferrableProtocolMsg").handleDeferrableProtocolMsg({
-          bizInfo: l,
-          from: g,
-          info: m,
-          parsed: C,
-          paymentInfo: _,
+        l = n.reportingTokenValidation,
+        d = l === void 0 ? null : l,
+        m = e.bizInfo,
+        p = e.e2eInfo,
+        _ = e.info,
+        f = e.msgMeta,
+        g = e.paymentInfo,
+        h = e.reparsing === !0,
+        y = o("WAWebMsgProcessingApiUtils").getFrom(_),
+        C = H(_, p, h);
+      (await x(_, t.proto, a),
+        _.type === o("WAWebHandleMsgTypes").MESSAGE_TYPE.PEER_BROADCAST &&
+          p.retryCount > 0 &&
+          (await G(_)));
+      var b = await $(e, t, i),
+        v = b.parsed,
+        S = b.quarantineAction;
+      if (o("WAWebDeferrableProtocolMsg").isDeferrableProtocolMsg(v)) {
+        var R = o("WAWebDeferrableProtocolMsg").handleDeferrableProtocolMsg({
+          bizInfo: m,
+          from: y,
+          info: _,
+          parsed: v,
+          paymentInfo: g,
           plaintext: t.plaintext,
         });
-        return (v != null && (await v), null);
+        return (R != null && (await R), null);
       }
-      if (C.securityNotificationEnabled)
+      if (v.securityNotificationEnabled)
         return (
-          g == null || !(g instanceof r("WAWebWid"))
+          y == null || !(y instanceof r("WAWebWid"))
             ? o("WALogger")
                 .ERROR(
                   s ||
@@ -155,9 +157,9 @@ __d(
                     ])),
                 )
                 .sendLogs("Handle security notification empty wid error")
-            : o("WAWebUserUtils").isMePrimary(g)
+            : o("WAWebUserUtils").isMePrimary(y)
               ? o("WAWebUserPrefsNotifications").setGlobalSecurityNotifications(
-                  C.securityNotificationEnabled.isEnabled,
+                  v.securityNotificationEnabled.isEnabled,
                 )
               : o("WALogger")
                   .ERROR(
@@ -169,14 +171,14 @@ __d(
                   .sendLogs("Handle security notification payload wid error"),
           null
         );
-      if (C.cloudApiThreadControlNotification)
+      if (v.cloudApiThreadControlNotification)
         return (
           r("WAWebHandleCloudApiThreadControlNotification")(
-            C.cloudApiThreadControlNotification,
+            v.cloudApiThreadControlNotification,
           ),
           null
         );
-      if (C.lidMigrationSyncMessage != null)
+      if (v.lidMigrationSyncMessage != null)
         return (
           o("WALogger")
             .ERROR(
@@ -186,35 +188,42 @@ __d(
                   "",
                 ])),
               o("WAWebGetPlatformFromStanzaId").getPlatformFromStanzaId(
-                m.externalId,
+                _.externalId,
               ),
             )
             .sendLogs(
-              o("WAWebUserUtils").isMeAccount(g)
+              o("WAWebUserUtils").isMeAccount(y)
                 ? "lid-migration-peer-stanza-received"
                 : "lid-migration-non-peer-stanza-received",
             ),
           null
         );
-      await N(C, e, t.proto, b, a);
-      var S = await M(C, m, t),
-        R = S.loggedRenderableMsgs,
-        L = S.renderableMsgs;
+      await N(v, e, t.proto, S, a);
+      var L = await M(v, _, t),
+        E = L.loggedRenderableMsgs,
+        k = L.renderableMsgs,
+        I =
+          h || a || K(k) !== "renderable"
+            ? d
+            : await o(
+                "WAWebHandleMsgValidate",
+              ).validateReportingTokenBeforeReceipt(k);
       return {
-        bizInfo: l,
+        bizInfo: m,
         decodedPlaintext: t.plaintext,
-        e2eInfo: d,
-        info: m,
-        loggedRenderableMsgs: R,
-        messageOverwriteOption: h,
-        msgMeta: p,
-        paymentInfo: _,
-        quarantineAction: b,
-        renderableMsgs: L,
-        reparsing: f,
-        rootSecretDistribute: C.rootSecretDistribute,
+        e2eInfo: p,
+        info: _,
+        loggedRenderableMsgs: E,
+        messageOverwriteOption: C,
+        msgMeta: f,
+        paymentInfo: g,
+        quarantineAction: S,
+        renderableMsgs: k,
+        reparsing: h,
+        reportingTokenValidation: I,
+        rootSecretDistribute: v.rootSecretDistribute,
         scheduledMsgViewMode: t.scheduledMsgViewMode,
-        senderKey: C.senderKey,
+        senderKey: v.senderKey,
       };
     }
     async function x(e, t, n) {
@@ -350,8 +359,9 @@ __d(
     }
     function w(e, t, n) {
       var r = n.quarantineAction,
-        a = n.scheduledMsgViewMode,
-        i = o("decodeProtobuf").decodeProtobuf(
+        a = n.reportingTokenValidation,
+        i = n.scheduledMsgViewMode,
+        l = o("decodeProtobuf").decodeProtobuf(
           o("WAWebProtobufsE2E.pb").MessageSpec,
           t,
         );
@@ -360,8 +370,12 @@ __d(
           decrypted: t.slice().buffer,
           isPadded: !1,
         }),
-        { plaintext: t, proto: i, scheduledMsgViewMode: a },
-        { quarantineAction: r, preProcessingDone: !0 },
+        { plaintext: t, proto: l, scheduledMsgViewMode: i },
+        {
+          quarantineAction: r,
+          preProcessingDone: !0,
+          reportingTokenValidation: a,
+        },
       );
     }
     function A(e) {
@@ -378,7 +392,8 @@ __d(
         i = e.paymentInfo,
         l = e.renderableMsgs,
         s = e.reparsing,
-        u = Q({
+        u = e.reportingTokenValidation,
+        c = Q({
           renderableMsgs: l,
           reparsing: s,
           bizInfo: n,
@@ -388,18 +403,19 @@ __d(
           messageOverwriteOption: o,
           callerHandles: t == null ? void 0 : t.callerHandles,
           messageWriter: t == null ? void 0 : t.messageWriter,
+          reportingTokenValidation: u,
         }),
-        c = u.hasInactiveMsg,
-        d = u.tasks,
-        m = await O(l),
-        p = Promise.all(B(e));
+        d = c.hasInactiveMsg,
+        m = c.tasks,
+        p = await O(l),
+        _ = Promise.all(B(e));
       J(r, a);
-      var _ = re(r.chat),
-        f = await Promise.all([Promise.all(d), p]),
-        g = f[0];
+      var f = re(r.chat),
+        g = await Promise.all([Promise.all(m), _]),
+        h = g[0];
       return (
-        await W(e, _),
-        { receipt: { hasInactiveMsg: c, isOrphanAddon: m }, staged: g[0] }
+        await W(e, f),
+        { receipt: { hasInactiveMsg: d, isOrphanAddon: p }, staged: h[0] }
       );
     }
     async function O(e) {
@@ -785,47 +801,48 @@ __d(
         s = e.paymentInfo,
         u = e.renderableMsgs,
         c = e.reparsing,
-        d = [],
-        m = (n == null ? void 0 : n.has("flush")) === !0,
-        p = u[0],
-        _ = K(u),
-        S = _ === "addon" ? (L == null ? void 0 : L(p)) : null;
+        d = e.reportingTokenValidation,
+        m = [],
+        p = (n == null ? void 0 : n.has("flush")) === !0,
+        _ = u[0],
+        S = K(u),
+        R = S === "addon" ? (L == null ? void 0 : L(_)) : null;
       return (
-        S != null
+        R != null
           ? (o("WALogger").LOG(
               f ||
                 (f = babelHelpers.taggedTemplateLiteralLoose([
                   "processMsgs: addon",
                 ])),
             ),
-            d.push(
+            m.push(
               te({
                 messageOverwriteOption: a,
                 messageWriter: i,
-                msg: S,
+                msg: R,
                 msgInfo: r,
                 reparsing: c,
-                flushedByCaller: m,
+                flushedByCaller: p,
               }),
             ))
-          : _ === "pollVote" &&
-              p != null &&
-              p.kind === o("WAWebMsgType").MsgKind.PollVoteEncrypted
+          : S === "pollVote" &&
+              _ != null &&
+              _.kind === o("WAWebMsgType").MsgKind.PollVoteEncrypted
             ? (o("WALogger").LOG(
                 g ||
                   (g = babelHelpers.taggedTemplateLiteralLoose([
                     "processMsgs: pollVote",
                   ])),
               ),
-              d.push(ee(p, r, c, m, i)))
-            : _ === "keepInChat"
+              m.push(ee(_, r, c, p, i)))
+            : S === "keepInChat"
               ? (o("WALogger").LOG(
                   h ||
                     (h = babelHelpers.taggedTemplateLiteralLoose([
                       "processMsgs: keepInChat",
                     ])),
                 ),
-                d.push(
+                m.push(
                   o("WAWebHandleMsgProcessUtils").processKeepInChatMsg({
                     messageWriter: i,
                     msg: u[0],
@@ -834,14 +851,14 @@ __d(
                     reparsing: c,
                   }),
                 ))
-              : _ === "messageEdit"
+              : S === "messageEdit"
                 ? (o("WALogger").LOG(
                     y ||
                       (y = babelHelpers.taggedTemplateLiteralLoose([
                         "processMsgs: messageEdit",
                       ])),
                   ),
-                  d.push(
+                  m.push(
                     o("WAWebHandleMsgProcessUtils").processEditProtocolMsg({
                       messageWriter: i,
                       msg: u[0],
@@ -850,14 +867,14 @@ __d(
                       reparsing: c,
                     }),
                   ))
-                : _ === "ephemeralSyncResponse"
+                : S === "ephemeralSyncResponse"
                   ? (o("WALogger").LOG(
                       C ||
                         (C = babelHelpers.taggedTemplateLiteralLoose([
                           "processMsgs: ephemeralSyncResponse",
                         ])),
                     ),
-                    d.push(
+                    m.push(
                       o(
                         "WAWebHandleMsgProcessUtils",
                       ).processEphemeralSyncResponseMsg({
@@ -868,18 +885,18 @@ __d(
                         reparsing: c,
                       }),
                     ))
-                  : _ === "renderable" &&
-                    (p != null &&
+                  : S === "renderable" &&
+                    (_ != null &&
                     o(
                       "WAWebMessagePluginSendsInactiveReceipt",
-                    ).sendsInactiveReceipt(p.type, p.subtype)
+                    ).sendsInactiveReceipt(_.type, _.subtype)
                       ? o("WALogger").LOG(
                           b ||
                             (b = babelHelpers.taggedTemplateLiteralLoose([
                               "processMsgs: inactive ",
                               "",
                             ])),
-                          p.type,
+                          _.type,
                         )
                       : o("WALogger").LOG(
                           v ||
@@ -887,15 +904,16 @@ __d(
                               "processMsgs: renderableMsgs",
                             ])),
                         ),
-                    d.push(
+                    m.push(
                       o(
                         "WAWebMessageProcessRenderable",
                       ).processRenderableMessages(u, r, s, t, l, a, c, {
                         callerHandles: n,
                         messageWriter: i,
+                        reportingTokenValidation: d,
                       }),
                     )),
-        { tasks: d, hasInactiveMsg: j(u) }
+        { tasks: m, hasInactiveMsg: j(u) }
       );
     }
     function X(e, t, n, r, a, i, l) {

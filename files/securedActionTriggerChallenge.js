@@ -12,8 +12,10 @@ __d(
     "FXAccountsCenterWYLILoggerQPL",
     "OutsideExceptionKeyCommandListener.react",
     "SecuredActionDialogRoot.entrypoint",
+    "SecuredActionExteriorFalcoEventLogger",
     "deferredLoadComponent",
     "isAccountsMetaDotComDomain.entrypointutils",
+    "justknobx",
     "react",
     "requireDeferredForDisplay",
     "securedActionChallengeToEntrypoints",
@@ -32,18 +34,56 @@ __d(
         r("requireDeferredForDisplay")(
           "SecuredActionTriggerWithAccountID.react",
         ).__setRef("securedActionTriggerChallenge"),
-      );
-    function m() {
+      ),
+      m = null,
+      p = 1e3,
+      _ = 60 * p;
+    function f(e) {
+      return (function (e) {
+        {
+          var t = e;
+          if (t < 5 * p) return "under_5s";
+        }
+        {
+          var n = e;
+          if (n < _) return "5s_to_1m";
+        }
+        {
+          var r = e;
+          if (r < 10 * _) return "1m_to_10m";
+        }
+        return "over_10m";
+      })(e);
+    }
+    function g(e) {
+      var t = f(Date.now() - e.openedAt);
+      e.loggedSuppressionAgeBuckets.has(t) ||
+        (e.loggedSuppressionAgeBuckets.add(t),
+        o(
+          "SecuredActionExteriorFalcoEventLogger",
+        ).SecuredActionExteriorFalcoEventLogger({
+          event: "challenge_open_suppressed",
+          extra_data: { overlay_age_bucket: t },
+        }));
+    }
+    function h() {
+      var e = { loggedSuppressionAgeBuckets: new Set(), openedAt: Date.now() };
+      return ((m = e), e);
+    }
+    function y(e) {
+      e != null && m === e && (m = null);
+    }
+    function C() {
       return (e || (e = r("ExecutionEnvironment"))).canUseDOM
         ? document.location.href.includes("accountscenter")
         : !1;
     }
-    function p(e, t) {
+    function b(e, t) {
       var n;
       if (e.metaAccount != null && t.account_type === "META_ACCOUNT")
         return e.metaAccount;
       var o = (n = t.force_cds) != null ? n : !1;
-      if (m() || r("isAccountsMetaDotComDomain.entrypointutils")() || o) {
+      if (C() || r("isAccountsMetaDotComDomain.entrypointutils")() || o) {
         if (t.account_type === "META_ACCOUNT") {
           var a, i;
           return (a = (i = e.metaCDS) != null ? i : e.CDS) != null
@@ -54,43 +94,54 @@ __d(
       }
       return e.default;
     }
-    function _(e, t) {
+    function v(e, t) {
       var n,
         r = (n = t.force_cds) != null ? n : !1;
-      return ((m() || r) && e.CDS) || e.default;
+      return ((C() || r) && e.CDS) || e.default;
     }
-    function f(e, t) {
-      var n = o("CometThemeInfraUtils").getCometThemeInfraThemesForApp();
-      (o("FXAccountsCenterWYLILoggerQPL").addPoint(
-        o("FXAccountsCenterWYLILoggerQPL").FXAccountsCenterWYLILoggerPoint
-          .SECURED_ACTION_CHALLENGE_TRIGGERED,
-      ),
-        e.challenge_type === "2fac" ? C(t, e, n) : g(t, e, n));
+    function S(e, t) {
+      var n = e.use_xfac === !0 && r("justknobx")._("332"),
+        a = o("CometThemeInfraUtils").getCometThemeInfraThemesForApp();
+      return (
+        o("FXAccountsCenterWYLILoggerQPL").addPoint(
+          o("FXAccountsCenterWYLILoggerQPL").FXAccountsCenterWYLILoggerPoint
+            .SECURED_ACTION_CHALLENGE_TRIGGERED,
+        ),
+        e.challenge_type === "2fac" ? k(t, e, a, n) : R(t, e, a, n)
+      );
     }
-    function g(e, t, n) {
-      return b(n, e, function (e) {
-        var n = e.onBack,
-          r = e.onCancel,
-          o = e.onExit,
-          a = e.onFailure,
-          i = e.onSuccess,
-          l = e.onVerified,
-          s = t.challenge_type;
-        switch (s) {
-          case "reauth":
-            return h(
-              s,
-              t,
-              o,
-              i,
-              t.retry_before_passkey_upsell === !0 ? l : void 0,
-            );
-          default:
-            return y(s, t, o, i, r, a, n);
-        }
-      });
+    function R(e, t, n, r) {
+      return (
+        r === void 0 && (r = !1),
+        I(
+          n,
+          e,
+          function (e) {
+            var n = e.onBack,
+              r = e.onCancel,
+              o = e.onExit,
+              a = e.onFailure,
+              i = e.onSuccess,
+              l = e.onVerified,
+              s = t.challenge_type;
+            switch (s) {
+              case "reauth":
+                return L(
+                  s,
+                  t,
+                  o,
+                  i,
+                  t.retry_before_passkey_upsell === !0 ? l : void 0,
+                );
+              default:
+                return E(s, t, o, i, r, a, n);
+            }
+          },
+          r,
+        )
+      );
     }
-    function h(e, t, n, a, i) {
+    function L(e, t, n, a, i) {
       var l,
         s,
         d = o(
@@ -106,7 +157,7 @@ __d(
         );
       return u.jsx(c, {
         encryptedContext: (l = t.encrypted_context) != null ? l : "",
-        entrypoint: _(d, t),
+        entrypoint: v(d, t),
         flow: "secured_action",
         onExit: n,
         onSuccess: a,
@@ -115,8 +166,8 @@ __d(
         xfacConfig: "XFAC_ORGANIC_SENSITIVE_ACTIONS",
       });
     }
-    h.displayName = h.name + " [from " + i.id + "]";
-    function y(e, t, n, a, i, l, s) {
+    L.displayName = L.name + " [from " + i.id + "]";
+    function E(e, t, n, a, i, l, s) {
       var c = o(
         "securedActionChallengeToEntrypoints",
       ).securedActionChallengeToEntrypointsWithAccountID(e);
@@ -133,7 +184,7 @@ __d(
         accountType: t.account_type,
         categoryName: t.category_name,
         context: t.context,
-        entrypoint: p(c, t),
+        entrypoint: b(c, t),
         onBack: s,
         onCancel: i,
         onExit: n,
@@ -143,100 +194,163 @@ __d(
         sensitiveAction: t.sensitive_action,
       });
     }
-    y.displayName = y.name + " [from " + i.id + "]";
-    function C(e, t, n) {
-      return b(n, e, function (e) {
-        var n,
-          o = e.onExit,
-          a = e.onSuccess,
-          i = t.encrypted_context;
-        if (i === void 0)
-          throw (
-            o(),
-            r("FBLogger")("secured_action").mustfixThrow(
-              "two_factor challenge was thrown without a context",
-            )
-          );
-        return u.jsx(c, {
-          encryptedContext: i,
-          entrypoint: r("SecuredActionDialogRoot.entrypoint"),
-          flow: "secured_action",
-          onExit: o,
-          onSuccess: a,
-          useXFAC: (n = t.use_xfac) != null ? n : !1,
-          xfacConfig: "XFAC_SENSITIVE_ACTIONS_2FA",
-        });
-      });
-    }
-    function b(e, t, n) {
-      var a = t.onBack,
-        i = t.onCancel,
-        l = t.onExit,
-        s = t.onFailure,
-        c = t.onSuccess;
-      return o("CometErrorOverlay").injectComponent(function (t) {
-        var d = null,
-          m = function () {
-            (d == null || d(), (d = null), t());
-          },
-          p =
-            a == null
-              ? null
-              : function () {
-                  (a(), m());
-                },
-          _ = !1,
-          f = function () {
-            _ || ((_ = !0), c());
-          },
-          g = {
-            onBack: p,
-            onCancel: function () {
-              i == null || i();
-            },
-            onExit: function () {
-              (_ || l(), m());
-            },
-            onFailure: function () {
-              s == null || s();
-            },
-            onSuccess: function () {
-              (f(), m());
-            },
-            onVerified: function () {
-              (f(),
-                d == null &&
-                  (d = o(
-                    "CometReauthChallengeListener",
-                  ).addReauthChallengeListener(function (e) {
-                    e === "challenged" && m();
-                  })));
-            },
-          },
-          h = (e == null ? void 0 : e.auto) != null;
-        return h
-          ? u.jsx(r("CometRelayEnvironmentProvider"), {
-              children: u.jsx(r("OutsideExceptionKeyCommandListener.react"), {
-                children:
-                  e != null &&
-                  u.jsx(r("CometThemeInfraBaseTheme.react"), {
-                    themes: e,
-                    children: u.jsx(r("CometTransientDialogProvider.react"), {
-                      children: n(g),
-                    }),
-                  }),
-              }),
-            })
-          : u.jsx(r("CometRelayEnvironmentProvider"), {
-              children: u.jsx(r("OutsideExceptionKeyCommandListener.react"), {
-                children: u.jsx(r("CometTransientDialogProvider.react"), {
-                  children: n(g),
-                }),
-              }),
+    E.displayName = E.name + " [from " + i.id + "]";
+    function k(e, t, n, o) {
+      return (
+        o === void 0 && (o = !1),
+        I(
+          n,
+          e,
+          function (e) {
+            var n,
+              o = e.onExit,
+              a = e.onSuccess,
+              i = t.encrypted_context;
+            if (i === void 0)
+              throw (
+                o(),
+                r("FBLogger")("secured_action").mustfixThrow(
+                  "two_factor challenge was thrown without a context",
+                )
+              );
+            return u.jsx(c, {
+              encryptedContext: i,
+              entrypoint: r("SecuredActionDialogRoot.entrypoint"),
+              flow: "secured_action",
+              onExit: o,
+              onSuccess: a,
+              useXFAC: (n = t.use_xfac) != null ? n : !1,
+              xfacConfig: "XFAC_SENSITIVE_ACTIONS_2FA",
             });
-      });
+          },
+          o,
+        )
+      );
     }
-    l.default = f;
+    function I(e, t, n, r) {
+      r === void 0 && (r = !1);
+      var o = null;
+      if (r) {
+        var a = m;
+        if (a != null) {
+          (t.onSuppressed != null ? t.onSuppressed() : t.onExit(), g(a));
+          return;
+        }
+        o = h();
+      }
+      var i = function () {
+          return y(o);
+        },
+        l;
+      try {
+        l = T(e, t, n, i);
+      } catch (e) {
+        throw (i(), e);
+      }
+      if (l == null) {
+        i();
+        return;
+      }
+      var s = l;
+      return function () {
+        try {
+          s();
+        } finally {
+          i();
+        }
+      };
+    }
+    function T(e, t, n, a) {
+      var i = t.onBack,
+        l = t.onCancel,
+        s = t.onExit,
+        c = t.onFailure,
+        d = t.onSuccess,
+        m = null,
+        p = !1,
+        _ = function (t) {
+          if (!p) {
+            p = !0;
+            try {
+              m == null || m();
+            } finally {
+              m = null;
+              try {
+                t();
+              } finally {
+                a();
+              }
+            }
+          }
+        },
+        f = o("CometErrorOverlay").injectComponent(function (t) {
+          var a = function () {
+              return _(t);
+            },
+            f =
+              i == null
+                ? null
+                : function () {
+                    (i(), a());
+                  },
+            g = !1,
+            h = function () {
+              g || ((g = !0), d());
+            },
+            y = {
+              onBack: f,
+              onCancel: function () {
+                l == null || l();
+              },
+              onExit: function () {
+                (g || s(), a());
+              },
+              onFailure: function () {
+                c == null || c();
+              },
+              onSuccess: function () {
+                (h(), a());
+              },
+              onVerified: function () {
+                (h(),
+                  !p &&
+                    m == null &&
+                    (m = o(
+                      "CometReauthChallengeListener",
+                    ).addReauthChallengeListener(function (e) {
+                      e === "challenged" && a();
+                    })));
+              },
+            },
+            C = (e == null ? void 0 : e.auto) != null;
+          return C
+            ? u.jsx(r("CometRelayEnvironmentProvider"), {
+                children: u.jsx(r("OutsideExceptionKeyCommandListener.react"), {
+                  children:
+                    e != null &&
+                    u.jsx(r("CometThemeInfraBaseTheme.react"), {
+                      themes: e,
+                      children: u.jsx(r("CometTransientDialogProvider.react"), {
+                        children: n(y),
+                      }),
+                    }),
+                }),
+              })
+            : u.jsx(r("CometRelayEnvironmentProvider"), {
+                children: u.jsx(r("OutsideExceptionKeyCommandListener.react"), {
+                  children: u.jsx(r("CometTransientDialogProvider.react"), {
+                    children: n(y),
+                  }),
+                }),
+              });
+        });
+      return f == null
+        ? f
+        : function () {
+            return _(f);
+          };
+    }
+    l.default = S;
   },
   98,
 );

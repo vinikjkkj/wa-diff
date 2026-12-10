@@ -192,6 +192,11 @@ __d(
           quotedMsgThumbnailIcon: null,
         },
         {
+          type: "notification_template",
+          subtype: "meta_ai_thread_created",
+          quotedMsgThumbnailIcon: null,
+        },
+        {
           type: "order",
           subtype: void 0,
           quotedMsgThumbnailIcon: r("WAWebOrderQuotedMsgThumbnailIcon"),

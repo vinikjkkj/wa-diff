@@ -35,10 +35,9 @@ __d(
     }
     _.doc = "get an ABProp config value from cache";
     function f(e, t) {
-      r("vulture")("hfKLkFw0neIDid2f0bskAgADjPQ=");
       var n = o("WAWebWidFactory").createWid(e),
-        a = o("WAWebWidToJid").widToGroupJid(n);
-      return o("WAWebGroupABProps").getGroupABPropConfigValue(a, t);
+        r = o("WAWebWidToJid").widToGroupJid(n);
+      return o("WAWebGroupABProps").getGroupABPropConfigValue(r, t);
     }
     f.doc =
       'get a group ABProp config value from cache for a given group JID (e.g., "120363023305337144@g.us")';
@@ -156,36 +155,37 @@ __d(
     }
     L.doc = "set global expo key";
     async function E(e, t, n) {
-      var a, i, l;
-      r("vulture")("NCo7ldpW2-M9PrS19KwxxMGWNhM=");
-      var s = o("WAWebWidFactory").createWid(e),
-        c = o("WAWebWidToJid").widToGroupJid(s),
-        d = o("WAWebGroupABPropsConfigs").ABPropConfigs[t][0],
-        m = await o("WAWebSchemaGroupAbPropConfig")
+      var r,
+        a,
+        i,
+        l = o("WAWebWidFactory").createWid(e),
+        s = o("WAWebWidToJid").widToGroupJid(l),
+        c = o("WAWebGroupABPropsConfigs").ABPropConfigs[t][0],
+        d = await o("WAWebSchemaGroupAbPropConfig")
           .getGroupAbpropConfigsTable()
-          .equals(["groupJid", "configCode"], [c, String(d)]),
-        p = m[0],
-        _ = {
-          groupJid: c,
-          configCode: String(d),
+          .equals(["groupJid", "configCode"], [s, String(c)]),
+        m = d[0],
+        p = {
+          groupJid: s,
+          configCode: String(c),
           configValue:
-            (a = p == null ? void 0 : p.configValue) != null ? a : null,
+            (r = m == null ? void 0 : m.configValue) != null ? r : null,
           configExpoKey:
-            (i = p == null ? void 0 : p.configExpoKey) != null ? i : null,
+            (a = m == null ? void 0 : m.configExpoKey) != null ? a : null,
           hasAccessed:
-            (l = p == null ? void 0 : p.hasAccessed) != null ? l : !1,
+            (i = m == null ? void 0 : m.hasAccessed) != null ? i : !1,
           overriddenConfigValue: String(n),
         };
       await o("WAWebSchemaGroupAbPropConfig")
         .getGroupAbpropConfigsTable()
-        .createOrReplace(_);
-      var f = await o("WAWebSchemaGroupAbPropConfig")
+        .createOrReplace(p);
+      var _ = await o("WAWebSchemaGroupAbPropConfig")
         .getGroupAbpropConfigsTable()
-        .equals(["groupJid"], [c]);
+        .equals(["groupJid"], [s]);
       return (
         o("WAWebGroupABPropsUpdateFromStorage").updateSingleGroupABPropsCache(
-          c,
-          f,
+          s,
+          _,
         ),
         o("WALogger").LOG(
           u ||

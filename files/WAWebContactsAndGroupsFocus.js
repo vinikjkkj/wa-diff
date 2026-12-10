@@ -6,7 +6,7 @@ __d(
     function l() {
       var e = document,
         t = e.activeElement;
-      return t == null || t === document.body;
+      return t == null || t === document.body || t.closest("[inert]") != null;
     }
     var s =
       'a[href], button, input:not([type="hidden"]), select, textarea, [tabindex]';

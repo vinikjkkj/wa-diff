@@ -157,6 +157,7 @@ __d(
         case "status_quick_replies":
         case "email_invite_new_badge":
         case "web_lab_welcome":
+        case "web_calling_effects_nux":
           return 3;
         case "web_ui_refresh":
           return 2;

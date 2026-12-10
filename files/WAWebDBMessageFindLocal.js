@@ -435,9 +435,13 @@ __d(
         n = e.chat,
         r = e.count,
         a = o("WAWebModelStorageUtils").getStorage();
-      return n != null &&
-        a.doesLocalSchemaIncludeVersion(a.versions.version(152))
-        ? o("WAWebDBGetEventMessagesForChat").getEventMessagesForChat(n, r, t)
+      return a.doesLocalSchemaIncludeVersion(a.versions.version(152))
+        ? n != null
+          ? o("WAWebDBGetEventMessagesForChat").getEventMessagesForChat(n, r, t)
+          : o("WAWebDBGetEventMessagesForChat").getEventMessagesAcrossChats(
+              r,
+              t,
+            )
         : M(r, t);
     }
     async function M(e, t) {

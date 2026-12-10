@@ -262,8 +262,6 @@ __d(
               o("WAWebFrontendMsgGetters").getChat(t),
               { type: "message", list: e },
               !1,
-              null,
-              null,
             );
           };
         if (f != null) {

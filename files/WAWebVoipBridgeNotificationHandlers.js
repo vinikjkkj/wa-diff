@@ -11,14 +11,17 @@ __d(
     "WAWebCallCollection",
     "WAWebCallLogUtils",
     "WAWebGroupMetadataCollection",
+    "WAWebMsgGetters",
     "WAWebNotificationBackend",
     "WAWebNotificationsCallNotification",
     "WAWebNotificationsMissedCallTracker",
     "WAWebParticipantListUtils",
+    "WAWebUserUtils",
     "WAWebVoipCallSurveyState",
     "WAWebVoipGatingUtils",
     "WAWebVoipLinkPreviewCallLink",
     "WAWebVoipNackHandlers",
+    "WAWebVoipOngoingCallCollection",
     "WAWebVoipScreeningPrompt",
     "WAWebVoipStartCall",
     "WAWebVoipWaCallEnums",
@@ -28,8 +31,8 @@ __d(
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
-    var e, u, c, d, m, p, _, f, g;
-    function h(t, n) {
+    var e, u, c, d, m, p, _, f, g, h, y;
+    function C(t, n) {
       var a = s._(/*BTDS*/ "").toString();
       try {
         if (t != null) {
@@ -57,7 +60,7 @@ __d(
         );
       }
     }
-    function y(e, t) {
+    function b(e, t) {
       if (
         t === o("WAWebVoipWaCallEnums").CallLogResult.AcceptedElsewhere &&
         e.isGroup &&
@@ -70,7 +73,7 @@ __d(
         if (n != null) {
           var r,
             a = (r = e.groupCallParticipants) != null ? r : [],
-            i = h(e.groupJid, a),
+            i = C(e.groupJid, a),
             l = {
               callId: n,
               groupJid: e.groupJid,
@@ -95,7 +98,101 @@ __d(
         }
       }
     }
-    var C = {
+    function v(e) {
+      if (!(e.isLightweight && !e.isVideoCall)) {
+        var t = e.participants
+          .map(function (e) {
+            return o("WAWebWidFactory").createUserWidOrThrow(
+              e.jid.user,
+              e.jid.server,
+            );
+          })
+          .filter(function (e) {
+            return !o("WAWebUserUtils").isMeAccount(e);
+          });
+        if (t.length !== 0) {
+          var n = e.callId;
+          o(
+            "WAWebVoipOngoingCallCollection",
+          ).WAWebVoipOngoingCallCollection.getByCallId(n) != null &&
+            (S(n),
+            o("WAWebNotificationBackend")
+              .showGroupCallReminderNotification({
+                callId: n,
+                isVideo: e.isVideoCall,
+                participantWids: t,
+                onJoinCall: function () {
+                  o("WAWebVoipStartCall")
+                    .joinOngoingCallByCallId(
+                      n,
+                      o("WAWebWamEnumLobbyEntryPointType")
+                        .LOBBY_ENTRY_POINT_TYPE.SECOND_NOTIFICATION,
+                      !1,
+                    )
+                    .catch(function (e) {
+                      o("WALogger")
+                        .ERROR(
+                          c ||
+                            (c = babelHelpers.taggedTemplateLiteralLoose([
+                              "voip: failed to join ongoing call from group call reminder",
+                            ])),
+                        )
+                        .catching(r("getErrorSafe")(e))
+                        .sendLogs("voip-group-call-reminder-join-failed");
+                    });
+                },
+              })
+              .catch(function (e) {
+                o("WALogger")
+                  .ERROR(
+                    d ||
+                      (d = babelHelpers.taggedTemplateLiteralLoose([
+                        "voip: failed to show ongoing group call reminder notification",
+                      ])),
+                  )
+                  .catching(r("getErrorSafe")(e))
+                  .sendLogs("voip-group-call-reminder-notification-failed");
+              }));
+        }
+      }
+    }
+    function S(e) {
+      function t() {
+        (o("WAWebVoipOngoingCallCollection").WAWebVoipOngoingCallCollection.off(
+          "remove",
+          n,
+        ),
+          o(
+            "WAWebVoipOngoingCallCollection",
+          ).WAWebVoipOngoingCallCollection.off(
+            "change:selfOtherDeviceConnected",
+            n,
+          ),
+          r("WAWebCallCollection").off("change:activeCall", a),
+          o("WAWebNotificationBackend").removeGroupCallReminderNotification(e));
+      }
+      function n() {
+        var n = o(
+          "WAWebVoipOngoingCallCollection",
+        ).WAWebVoipOngoingCallCollection.getByCallId(e);
+        (n == null ||
+          o("WAWebMsgGetters").getSelfOtherDeviceConnected(n) === !0) &&
+          t();
+      }
+      function a(n) {
+        (n == null ? void 0 : n.id) === e && t();
+      }
+      (o("WAWebVoipOngoingCallCollection").WAWebVoipOngoingCallCollection.on(
+        "remove",
+        n,
+      ),
+        o("WAWebVoipOngoingCallCollection").WAWebVoipOngoingCallCollection.on(
+          "change:selfOtherDeviceConnected",
+          n,
+        ),
+        r("WAWebCallCollection").on("change:activeCall", a));
+    }
+    var R = {
       cancelCallNotification: function (t) {
         var e = t.wid;
         o("WAWebNotificationsCallNotification").cancelCallNotification(e);
@@ -105,8 +202,8 @@ __d(
           n = t.connectTime,
           a = t.userRatingInterval;
         o("WALogger").LOG(
-          c ||
-            (c = babelHelpers.taggedTemplateLiteralLoose([
+          m ||
+            (m = babelHelpers.taggedTemplateLiteralLoose([
               "voip: handleCallEndingForSurvey - connectTime: ",
               ", userRatingInterval: ",
               ", callLogResult: ",
@@ -118,8 +215,8 @@ __d(
         );
         var i = r("WAWebCallCollection").lastActiveCall;
         (o("WALogger").LOG(
-          d ||
-            (d = babelHelpers.taggedTemplateLiteralLoose([
+          p ||
+            (p = babelHelpers.taggedTemplateLiteralLoose([
               "voip: handleCallEndingForSurvey - lastActiveCall exists: ",
               ", callLogResult value: ",
               "",
@@ -131,14 +228,14 @@ __d(
             e != null &&
             ((i.callLogResult = e),
             o("WALogger").LOG(
-              m ||
-                (m = babelHelpers.taggedTemplateLiteralLoose([
+              _ ||
+                (_ = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: handleCallEndingForSurvey - stored callLogResult: ",
                   " on lastActiveCall",
                 ])),
               e,
             ),
-            y(i, e)),
+            b(i, e)),
           e === o("WAWebVoipWaCallEnums").CallLogResult.Missed &&
             document.hidden &&
             o("WAWebNotificationsMissedCallTracker").markCallMissedWhileHidden(
@@ -146,17 +243,23 @@ __d(
             ),
           o("WAWebVoipCallSurveyState").shouldShowSurveyBasedOnInterval(a)
             ? (o("WALogger").LOG(
-                p ||
-                  (p = babelHelpers.taggedTemplateLiteralLoose([
+                f ||
+                  (f = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: Showing post-call survey based on call ending event (fallback)",
                   ])),
               ),
               r(
                 "WAWebCallCollection",
               ).setShouldShowPostCallSurveyOnLastActiveCall(!0))
-            : a >= 0 && b());
+            : a >= 0 && L());
       },
       handleGroupCallReminder: function (t) {
+        if (
+          t.reminderType === o("WAWebVoipWaCallEnums").ServerReminderType.Legacy
+        ) {
+          v(t);
+          return;
+        }
         var e = t.linkToken;
         if (e != null) {
           if (
@@ -250,8 +353,8 @@ __d(
                   .catch(function (e) {
                     o("WALogger")
                       .ERROR(
-                        _ ||
-                          (_ = babelHelpers.taggedTemplateLiteralLoose([
+                        g ||
+                          (g = babelHelpers.taggedTemplateLiteralLoose([
                             "voip: failed to join ongoing call from wave notification",
                           ])),
                       )
@@ -264,8 +367,8 @@ __d(
           .catch(function (e) {
             o("WALogger")
               .ERROR(
-                f ||
-                  (f = babelHelpers.taggedTemplateLiteralLoose([
+                h ||
+                  (h = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: failed to show voice chat wave notification",
                   ])),
               )
@@ -298,7 +401,7 @@ __d(
         (e = r("WAWebCallCollection").activeCall) == null || e.markPeerBusy();
       },
     };
-    function b() {
+    function L() {
       r("JSResourceForInteraction")(
         "WAWebVoipHandleNativeCallEventFieldstatsHandlers",
       )
@@ -312,8 +415,8 @@ __d(
           function (e) {
             o("WALogger")
               .WARN(
-                g ||
-                  (g = babelHelpers.taggedTemplateLiteralLoose([
+                y ||
+                  (y = babelHelpers.taggedTemplateLiteralLoose([
                     "voip: [Fieldstats] send module not loaded",
                   ])),
               )
@@ -321,7 +424,7 @@ __d(
           },
         );
     }
-    l.VoipBridgeNotificationHandlers = C;
+    l.VoipBridgeNotificationHandlers = R;
   },
   226,
 );

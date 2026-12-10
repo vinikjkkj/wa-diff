@@ -2,9 +2,9 @@ __d(
   "WAWebDeleteSelectedChatsAction",
   [
     "fbt",
+    "WAWebAiChatActionLogger",
     "WAWebBulkChatAction",
     "WAWebDeleteChatAction",
-    "WAWebMetaAiChatActionLogger",
     "WAWebNoop",
     "WAWebQbmThreadLevelActionLogEventLazy",
     "WAWebWamChatActionEventsLogger",
@@ -25,9 +25,7 @@ __d(
             t,
             "DELETE",
           );
-          var e = o(
-              "WAWebMetaAiChatActionLogger",
-            ).captureMetaAiChatActionFields(t.id),
+          var e = o("WAWebAiChatActionLogger").captureAiChatActionFields(t.id),
             n = o("WAWebDeleteChatAction").sendDeleteWithStatus(t, !1);
           t.addPendingAction(n.then(r("WAWebNoop")));
           var i = await n;
@@ -35,7 +33,7 @@ __d(
             i &&
               o(
                 "WAWebWamChatActionEventsLogger",
-              ).logChatActionEventWithMetaAiFields(
+              ).logChatActionEventWithCapturedFields(
                 {
                   chatActionEntryPoint: a,
                   chatActionType: o("WAWebWamEnumChatActionType")

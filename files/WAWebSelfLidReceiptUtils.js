@@ -1,14 +1,13 @@
 __d(
   "WAWebSelfLidReceiptUtils",
-  ["WAWebApiContact", "WAWebUserUtils", "WAWebWidFactory", "justknobx"],
+  ["WAWebApiContact", "WAWebUserUtils", "WAWebWidFactory"],
   function (t, n, r, o, a, i, l) {
     function e(e, t) {
-      if (!r("justknobx")._("424")) return { to: e, recipient: t };
       var n = s(e),
-        o = u(t, e);
-      return o != null && m(n, o)
+        r = u(t, e);
+      return r != null && m(n, r)
         ? { to: e, recipient: t }
-        : { to: n, recipient: o };
+        : { to: n, recipient: r };
     }
     function s(e) {
       if (!o("WAWebUserUtils").isMePnUser(e)) return e;
@@ -52,7 +51,9 @@ __d(
     function m(e, t) {
       return (c(e) && d(t)) || (d(e) && c(t));
     }
-    l.resolveSelfLidReceiptWids = e;
+    ((l.resolveSelfLidReceiptWids = e),
+      (l.resolveSelfLidDeviceWid = s),
+      (l.isPnUserWid = c));
   },
   98,
 );

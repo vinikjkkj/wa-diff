@@ -29,12 +29,13 @@ __d(
     "WAWebCopyTextWithToast",
     "WAWebCouponCodeHelper",
     "WAWebDrawerManager",
+    "WAWebEnvironment",
     "WAWebExternalLink.react",
     "WAWebExternalLinkPopup.react",
-    "WAWebFbtAppName",
     "WAWebFbtCommon",
     "WAWebFrontendMsgGetters",
     "WAWebGetGalaxyFlowsActionFromButton",
+    "WAWebHatchJoinCtaOpen",
     "WAWebHsmGatingUtils",
     "WAWebInAppSignupConfirmation",
     "WAWebInteractiveMessagesNativeFlowName",
@@ -202,14 +203,9 @@ __d(
             label: e.data.label,
             onClick: function () {
               r("WAWebShowMessageActionFallbackErrorAction")({
-                title: s._(/*BTDS*/ "", [
-                  s._implicitParam(
-                    "=m1",
-                    f.jsx(o("WAWebFbtAppName").WAWebAppShortName, {
-                      children: s._(/*BTDS*/ ""),
-                    }),
-                  ),
-                ]),
+                title: r("WAWebEnvironment").isWindows
+                  ? s._(/*BTDS*/ "")
+                  : s._(/*BTDS*/ ""),
                 body: s._(/*BTDS*/ ""),
               });
             },
@@ -470,12 +466,18 @@ __d(
       )
         L({ btn: t, chat: n, ctaLink: r, hasShownDisclosure: i, msg: l });
       else {
+        var s;
         if (r == null) return;
-        (o("WAWebExternalLink.react").openExternalLink(r), P(t, l));
-        var s = l.unsafe();
-        (U(t, s, n),
+        var u = o("WAWebHatchJoinCtaOpen").getHatchJoinCtaOpen(r);
+        (o("WAWebExternalLink.react").openExternalLink(
+          (s = u == null ? void 0 : u.url) != null ? s : r,
+        ),
+          u == null || u.logSignupStarted(),
+          P(t, l));
+        var c = l.unsafe();
+        (U(t, c, n),
           o("WAWebQbmMessageClickLogEvent").logQbmMessageClick({
-            msg: s,
+            msg: c,
             chat: n,
             buttonClickedType: o("WAWebWamEnumQbmMessageClickButtonClickedType")
               .QBM_MESSAGE_CLICK_BUTTON_CLICKED_TYPE.URL,
@@ -487,16 +489,16 @@ __d(
             eventType: o("WAWebWamEnumDisclosureEventType")
               .DISCLOSURE_EVENT_TYPE.CTA_URL_CLICK,
             linkTypeIndex: t.index,
-            msg: s,
+            msg: c,
             chat: n,
             hasShownDisclosure: i,
             isCloudApiNativeClick: o(
               "WAWebMmSignalSharingUIUtils",
-            ).isCloudApiNativeClickTap(s, n),
-            mmCarouselCardIndex: M(s),
+            ).isCloudApiNativeClickTap(c, n),
+            mmCarouselCardIndex: M(c),
           }),
           o("WAWebQbmMessageLevelActionEvent").logQbmMessageLevelAction({
-            msg: s,
+            msg: c,
             chat: n,
             messageLevelAction: o("WAWebWamEnumMessageLevelAction")
               .MESSAGE_LEVEL_ACTION.BUTTON_CLICK,
@@ -508,48 +510,56 @@ __d(
     function L(e) {
       var t,
         n,
-        a = e.btn,
-        i = e.chat,
-        l = e.ctaLink,
-        s = e.hasShownDisclosure,
-        u = e.msg;
+        a,
+        i = e.btn,
+        l = e.chat,
+        s = e.ctaLink,
+        u = e.hasShownDisclosure,
+        c = e.msg,
+        d = o("WAWebHatchJoinCtaOpen").getHatchJoinCtaOpen(s);
       o("WAWebModalManager").ModalManager.open(
         f.jsx(r("WAWebExternalLinkPopup.react"), {
-          url: o("WAWebMuseCtaLinkOverride").overrideCtaUrlIfNeeded(l),
-          merchantUrl:
-            (t = (n = a.data.merchantUrl) != null ? n : a.data.url) != null
+          url:
+            (t = d == null ? void 0 : d.url) != null
               ? t
-              : "",
-          verifyTrackableLink: o("WAWebMsgGetters").getIsMarketingMessage(u),
+              : o("WAWebMuseCtaLinkOverride").overrideCtaUrlIfNeeded(s),
+          merchantUrl:
+            d != null
+              ? o("WAWebMuseCtaLinkOverride").overrideCtaUrlIfNeeded(s)
+              : (n = (a = i.data.merchantUrl) != null ? a : i.data.url) != null
+                ? n
+                : "",
+          verifyTrackableLink:
+            d == null && o("WAWebMsgGetters").getIsMarketingMessage(c),
           onOkClick: function () {
-            P(a, u);
-            var e = u.unsafe();
-            (U(a, e, i),
+            (d == null || d.logSignupStarted(), P(i, c));
+            var e = c.unsafe();
+            (U(i, e, l),
               o("WAWebQbmMessageClickLogEvent").logQbmMessageClick({
                 msg: e,
-                chat: i,
+                chat: l,
                 buttonClickedType: o(
                   "WAWebWamEnumQbmMessageClickButtonClickedType",
                 ).QBM_MESSAGE_CLICK_BUTTON_CLICKED_TYPE.URL,
-                nativeFlowName: a.name,
+                nativeFlowName: i.name,
               }),
               o(
                 "WAWebMmSignalSharingLoggingEvents",
               ).logMmSignalSharingLinkClickEvent({
                 eventType: o("WAWebWamEnumDisclosureEventType")
                   .DISCLOSURE_EVENT_TYPE.CTA_URL_CLICK,
-                linkTypeIndex: a.index,
+                linkTypeIndex: i.index,
                 msg: e,
-                chat: i,
-                hasShownDisclosure: s,
+                chat: l,
+                hasShownDisclosure: u,
                 isCloudApiNativeClick: o(
                   "WAWebMmSignalSharingUIUtils",
-                ).isCloudApiNativeClickTap(e, i),
+                ).isCloudApiNativeClickTap(e, l),
                 mmCarouselCardIndex: M(e),
               }),
               o("WAWebQbmMessageLevelActionEvent").logQbmMessageLevelAction({
                 msg: e,
-                chat: i,
+                chat: l,
                 messageLevelAction: o("WAWebWamEnumMessageLevelAction")
                   .MESSAGE_LEVEL_ACTION.BUTTON_CLICK,
                 messageActionEntryPoint: o(

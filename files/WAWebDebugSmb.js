@@ -301,7 +301,6 @@ __d(
       }
     }
     async function B() {
-      r("vulture")("lmsYjGY8SLqaL4bIQsHLwdUTvEE=");
       var e = [
         {
           id: "WA_PREMIUM_1",
@@ -404,10 +403,9 @@ __d(
     H.doc =
       "Stand in for the Customer Manager education feed: no argument seeds the fixture on the small clip, 'login_hq' on the large one, null clears it. Reopen Customer Manager to pick up the change.";
     var G = function () {
-      (r("vulture")("PYqA_8qsJoy-fHeXOWOuW_RL3bs="),
-        o("WAWebModalManager").ModalManager.open(
-          R.jsx(r("WAWebContactInfoFieldsNuxModal.react"), {}),
-        ));
+      o("WAWebModalManager").ModalManager.open(
+        R.jsx(r("WAWebContactInfoFieldsNuxModal.react"), {}),
+      );
     };
     ((G.doc = "Opens the new contact info fields NUX Modal"),
       (G.paramsToExecute = []));

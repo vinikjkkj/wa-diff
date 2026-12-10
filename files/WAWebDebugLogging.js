@@ -170,14 +170,11 @@ __d(
     S.doc =
       "Set a filter pattern for logs (string or regex). Only matching logs will be shown. Pass null to clear the filter.";
     function R() {
-      return (
-        r("vulture")("9qVWqcATgvuuoikcqsI0tEdJWMY="),
-        r("WAWebLocalStorage") == null
-          ? null
-          : r("WAWebLocalStorage").getItem(
-              o("WAWebLoggerDev").LOG_FILTER_STORAGE_KEY,
-            )
-      );
+      return r("WAWebLocalStorage") == null
+        ? null
+        : r("WAWebLocalStorage").getItem(
+            o("WAWebLoggerDev").LOG_FILTER_STORAGE_KEY,
+          );
     }
     R.doc = "Get the current log filter pattern, or null if not set";
     function L(e) {

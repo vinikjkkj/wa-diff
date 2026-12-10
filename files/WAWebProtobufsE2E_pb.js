@@ -1965,6 +1965,7 @@ __d(
           e.TYPES.MESSAGE,
           (u = o("WAWebProtobufsAICommon.pb")).BotAgentMetadataSpec,
         ],
+        activationVariant: [4, e.TYPES.UINT32],
       }),
       (Hr.name = "Message$ChatAnimatedWallpaper"),
       (Hr.internalSpec = {

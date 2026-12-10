@@ -17,7 +17,6 @@ __d(
     "WAWebNoop",
     "WAWebOfflineHandler",
     "WAWebSchemaMessage",
-    "getErrorSafe",
     "promiseDone",
   ],
   function (t, n, r, o, a, i, l) {
@@ -82,11 +81,11 @@ __d(
     function L(t) {
       var n = b(t);
       if (n != null) return Promise.resolve(n);
-      var a = t.id.toString(),
-        i = _.get(a);
-      if (i != null) {
-        var l,
-          s = function () {
+      var r = t.id.toString(),
+        a = _.get(r);
+      if (a != null) {
+        var i,
+          l = function () {
             var e;
             return L(
               (e = o("WAWebChatCollection").ChatCollection.get(t.id)) != null
@@ -95,66 +94,63 @@ __d(
             );
           };
         return (
-          (l = i.queued) != null ||
-            (i.queued = i.promise.then(
+          (i = a.queued) != null ||
+            (a.queued = a.promise.then(
               function (e) {
-                return g() ? e : s();
+                return g() ? e : l();
               },
               function (e) {
-                return g() ? Promise.reject(e) : s();
+                return g() ? Promise.reject(e) : l();
               },
             )),
-          i.queued
+          a.queued
         );
       }
-      var u = {
+      var s = {
         promise: Promise.resolve()
           .then(function () {
-            f.delete(a);
+            f.delete(r);
             var n = T(t),
-              i = { chatT: t.t, loadedZapsAtChatT: N(t, t.t), gateKey: D() },
-              l = I(a),
-              s = t.unreadCount;
-            return x(t, l).then(
+              a = { chatT: t.t, loadedZapsAtChatT: N(t, t.t), gateKey: D() },
+              i = I(r),
+              l = t.unreadCount;
+            return x(t, i).then(
               function (e) {
                 return (
-                  l === I(a) &&
+                  i === I(r) &&
                     o("WAWebChatCollection").ChatCollection.get(t.id) === t &&
                     (c.set(
-                      a,
-                      babelHelpers.extends({}, i, {
-                        generation: l,
+                      r,
+                      babelHelpers.extends({}, a, {
+                        generation: i,
                         unconsumedInstantCount: e.unconsumedInstantCount,
                         nextInstantExpiryTs: e.nextInstantExpiryTs,
                       }),
                     ),
-                    E(a, { key: n, generation: l, unreadCount: s, counts: e })),
+                    E(r, { key: n, generation: i, unreadCount: l, counts: e })),
                   e
                 );
               },
               function (t) {
                 throw (
-                  k(a),
-                  o("WALogger")
-                    .WARN(
-                      e ||
-                        (e = babelHelpers.taggedTemplateLiteralLoose([
-                          "instants: counting a chat's Zaps failed",
-                        ])),
-                    )
-                    .catching(r("getErrorSafe")(t))
-                    .sendLogs("instants-chat-instant-count-failed"),
+                  k(r),
+                  o("WALogger").WARN(
+                    e ||
+                      (e = babelHelpers.taggedTemplateLiteralLoose([
+                        "instants: counting a chat's Zaps failed",
+                      ])),
+                  ),
                   t
                 );
               },
             );
           })
           .finally(function () {
-            _.delete(a);
+            _.delete(r);
           }),
         queued: null,
       };
-      return (_.set(a, u), u.promise);
+      return (_.set(r, s), s.promise);
     }
     function E(e, t) {
       (m ||

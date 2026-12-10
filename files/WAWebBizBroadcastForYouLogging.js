@@ -9,7 +9,7 @@ __d(
       ],
       u = new WeakSet();
     function c(e, t) {
-      var n = f(e);
+      var n = e.creationAttribution;
       n == null ||
         u.has(e) ||
         (u.add(e),
@@ -18,9 +18,9 @@ __d(
         ).BusinessBroadcastUserJourneyLogger.forYouSuggestionViewed(n, t));
     }
     function d(e, t) {
-      var n = f(e);
+      var n = e.creationAttribution;
       if (n != null) {
-        if (_()) {
+        if (f()) {
           var r, a;
           o(
             "WAWebBusinessBroadcastUserJourneyLogger",
@@ -49,26 +49,33 @@ __d(
       }
     }
     function m(e, t) {
+      var n = e.creationAttribution;
+      n != null &&
+        o(
+          "WAWebBusinessBroadcastUserJourneyLogger",
+        ).BusinessBroadcastUserJourneyLogger.forYouSuggestionDismissed(n, t);
+    }
+    function p(e, t) {
       return async function (n) {
         var r = await t(n);
         return (
           r != null &&
             !n.aborted &&
-            !_() &&
+            !f() &&
             (o(
               "WAWebBusinessBroadcastUserJourneyLogger",
             ).BusinessBroadcastUserJourneyLogger.setEntryPointDetails(e),
-            n.addEventListener("abort", p, { once: !0 })),
+            n.addEventListener("abort", _, { once: !0 })),
           r
         );
       };
     }
-    function p() {
+    function _() {
       o(
         "WAWebBusinessBroadcastUserJourneyLogger",
       ).BusinessBroadcastUserJourneyLogger.dropEntryPointDetails(e);
     }
-    function _() {
+    function f() {
       var t = o(
         "WAWebBusinessBroadcastUserJourneyLogger",
       ).BusinessBroadcastUserJourneyLogger.getEntryPointDetails();
@@ -81,14 +88,11 @@ __d(
         (t != null && !e.includes(t))
       );
     }
-    function f(e) {
-      var t;
-      return (t = e.creationAttribution) == null ? void 0 : t.forYouSegment;
-    }
     ((l.logForYouSuggestionViewed = c),
       (l.logForYouCustomizeClicked = d),
-      (l.withForYouEntryPointDetails = m),
-      (l.endForYouEntryPointDetails = p));
+      (l.logForYouSuggestionDismissed = m),
+      (l.withForYouEntryPointDetails = p),
+      (l.endForYouEntryPointDetails = _));
   },
   98,
 );

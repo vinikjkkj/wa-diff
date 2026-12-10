@@ -118,40 +118,79 @@ __d(
       },
       c = { withoutFooter: { paddingBottom: "xvg22vi", $$css: !0 } },
       d = {
-        sm: { width: "xdtcc9p", $$css: !0 },
+        body: {
+          paddingInlineStart: "x1phvje8",
+          paddingInlineEnd: "xcldk2z",
+          paddingLeft: null,
+          paddingRight: null,
+          $$css: !0,
+        },
+        footer: {
+          paddingBottom: "xv6tirj",
+          paddingInlineStart: "x1phvje8",
+          paddingInlineEnd: "xcldk2z",
+          paddingLeft: null,
+          paddingRight: null,
+          $$css: !0,
+        },
+        header: {
+          paddingInlineStart: "x1phvje8",
+          paddingInlineEnd: "xcldk2z",
+          paddingLeft: null,
+          paddingRight: null,
+          paddingTop: "x1h678fw",
+          $$css: !0,
+        },
+        withoutFooter: { paddingBottom: "xv6tirj", $$css: !0 },
+      },
+      m = {
+        sm: { width: "x1foszjk", $$css: !0 },
         md: { width: "x3qjwna", $$css: !0 },
         lg: { width: "xql66rd", $$css: !0 },
         xl: { width: "x1vwlgnz", $$css: !0 },
       };
-    function m(t, n, r, o, a) {
+    function p(t, n, r, o, a, i) {
       (n === void 0 && (n = "functional"),
         r === void 0 && (r = "functional"),
         o === void 0 && (o = !0),
-        a === void 0 && (a = !0));
-      var i = r === "expressive";
-      return n === "expressive"
-        ? {
-            body: [e.body, i && s.body, u.body],
-            container: [e.container, d[t], u.container],
-            footer: [e.footer, u.footer],
-            header: [e.header, u.header, i && s.header],
-            headerAfterMedia: [e.headerAfterMedia, i && s.header],
-            headerMedia: e.headerMedia,
-            titleWrapper: [e.titleWrapper, i && s.titleWrapper],
-            topBar: [e.topBar, i && s.topBar],
-          }
-        : {
-            body: [e.body, i && s.body, !o && c.withoutFooter],
-            container: [e.container, d[t], !o && !a && c.withoutFooter],
-            footer: [e.footer],
-            header: [e.header, i && s.header],
-            headerAfterMedia: [e.headerAfterMedia, i && s.header],
-            headerMedia: e.headerMedia,
-            titleWrapper: [e.titleWrapper, i && s.titleWrapper],
-            topBar: [e.topBar, i && s.topBar],
-          };
+        a === void 0 && (a = !0),
+        i === void 0 && (i = "standard"));
+      var l = r === "expressive";
+      if (n === "expressive")
+        return {
+          body: [e.body, l && s.body, u.body],
+          container: [e.container, m[t], u.container],
+          footer: [e.footer, u.footer],
+          header: [e.header, u.header, l && s.header],
+          headerAfterMedia: [e.headerAfterMedia, l && s.header],
+          headerMedia: e.headerMedia,
+          titleWrapper: [e.titleWrapper, l && s.titleWrapper],
+          topBar: [e.topBar, l && s.topBar],
+        };
+      var p = i === "compact";
+      return {
+        body: [
+          e.body,
+          l && s.body,
+          !o && c.withoutFooter,
+          p && d.body,
+          p && !o && d.withoutFooter,
+        ],
+        container: [
+          e.container,
+          m[t],
+          !o && !a && c.withoutFooter,
+          p && !o && !a && d.withoutFooter,
+        ],
+        footer: [e.footer, p && d.footer],
+        header: [e.header, l && s.header, p && d.header],
+        headerAfterMedia: [e.headerAfterMedia, l && s.header],
+        headerMedia: e.headerMedia,
+        titleWrapper: [e.titleWrapper, l && s.titleWrapper],
+        topBar: [e.topBar, l && s.topBar],
+      };
     }
-    l.getDialogStyles = m;
+    l.getDialogStyles = p;
   },
   98,
 );

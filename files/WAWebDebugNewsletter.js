@@ -144,7 +144,6 @@ __d(
         e != null && o("WAWebCmd").Cmd.openCreatedNewsletter(e);
       },
       inviteUserToAdminChannel: async function (t, n) {
-        r("vulture")("VIo16TExC4GDZLNxl-AkOK43fqA=");
         var e = o("WAWebContactCollection").ContactCollection.getModelsArray(),
           a = e.find(function (e) {
             return e.searchMatchExact(n, n) != null;

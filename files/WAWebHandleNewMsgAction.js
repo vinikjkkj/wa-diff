@@ -139,12 +139,13 @@ __d(
           o("WAWebCommonMsgUtils").EventType.IGNORE)
       )
         return Promise.resolve();
-      var a = !1;
+      var a = !1,
+        i = !1;
       return n
         .then(async function () {
           var n = {},
-            i = o("WAWebBizAiHandoffRemoval").computeHandoffRemovalExpiry(e);
-          (i !== void 0 && (n.aiHandoffRemovalExpiry = i),
+            l = o("WAWebBizAiHandoffRemoval").computeHandoffRemovalExpiry(e);
+          (l !== void 0 && (n.aiHandoffRemovalExpiry = l),
             e.promises.updateSortTime &&
               e.promises.updateSortTime.abortController.abort(),
             o("WAWebMsgGetters").getIsSentByMeFromWeb(t) &&
@@ -180,10 +181,10 @@ __d(
                 : o("WAWebDBUpdateChatTable").updateChatTable
             )(e.id, n);
           } catch (t) {
-            var l = await o("WAWebSchemaChat")
+            var s = await o("WAWebSchemaChat")
                 .getChatTable()
                 .get(e.id.toString()),
-              s = l != null;
+              f = s != null;
             throw (
               o("WALogger")
                 .ERROR(
@@ -194,26 +195,26 @@ __d(
                       "",
                     ])),
                   e.id.toLogString(),
-                  s,
+                  f,
                 )
                 .catching(r("getErrorSafe")(t))
                 .sendLogs("handle-new-msg-cannot-update-chat"),
               t
             );
           }
-          var f = babelHelpers.extends({}, n);
+          var g = babelHelpers.extends({}, n);
           try {
-            var g;
+            var h;
             if (
               C() &&
               (o("WAWebViewModeUtils").isViewModeVisibleInSurface(
                 o("WAWebViewMode.flow").ViewModeSurface.CHAT,
                 t.viewMode,
               ) ||
-                ((g = o("WAWebInvisiblePlaceholderViewModeProcessor")
+                ((h = o("WAWebInvisiblePlaceholderViewModeProcessor")
                   .InvisiblePlaceholderViewModeProcessor
                   .compatibleMessageTypes) != null &&
-                  g.includes(t.type)) ||
+                  h.includes(t.type)) ||
                 o(
                   "WAWebViewModeUtils",
                 ).isOfflineResumeCallLogPlaceholderViewMode(t.viewMode))
@@ -226,14 +227,14 @@ __d(
                   ])),
                 e.id.toLogString(),
               );
-              var h =
+              var y =
                 e.chatViewMode !==
                   o("WAWebChatViewMode.flow").ChatViewModeType
                     .ONLY_MARKETING_FROM_SELF &&
                 o(
                   "WAWebBizBroadcastProHiddenChatClassifier",
                 ).isBizBroadcastProMarketingPeerCopy(t, e.id);
-              (h || (f.t = t.t),
+              (y || ((g.t = t.t), (i = !0)),
                 (o("WAWebFrontendMsgGetters").getEventType(t) ===
                   o("WAWebCommonMsgUtils").EventType.AMBIENT ||
                   o("WAWebFrontendMsgGetters").getEventType(t) ===
@@ -248,13 +249,13 @@ __d(
                         e.set({ activeUnreadCount: e.activeUnreadCount + 1 }))
                     : (a = !0)));
             } else {
-              var y = await o("WAWebApiChat").getChatMeta(e.id),
-                v = y.timestamp,
-                S = y.unreadCount;
-              ((f.unreadCount = S),
-                (f.t = v),
+              var v = await o("WAWebApiChat").getChatMeta(e.id),
+                S = v.timestamp,
+                R = v.unreadCount;
+              ((g.unreadCount = R),
+                (g.t = S),
                 e.activeUnreadCount > 0 &&
-                  (f.activeUnreadCount =
+                  (g.activeUnreadCount =
                     e.activeUnreadCount +
                     Number(
                       o("WAWebViewModeUtils").isViewModeVisibleInSurface(
@@ -263,9 +264,9 @@ __d(
                       ),
                     )));
             }
-            f.unreadDividerOffset = 0;
+            g.unreadDividerOffset = 0;
           } catch (t) {
-            var R = r("getErrorSafe")(t);
+            var L = r("getErrorSafe")(t);
             if (
               (o("WALogger")
                 .ERROR(
@@ -276,22 +277,22 @@ __d(
                     ])),
                   e.id.toLogString(),
                 )
-                .catching(R),
+                .catching(L),
               !b)
             ) {
-              var L, E;
+              var E, k;
               b = !0;
-              var k = await o("WAWebSchemaChat")
+              var I = await o("WAWebSchemaChat")
                   .getChatTable()
                   .get(e.id.toString()),
-                I = e.accountLid
+                T = e.accountLid
                   ? await o("WAWebSchemaChat")
                       .getChatTable()
-                      .get((L = e.accountLid) == null ? void 0 : L.toString())
+                      .get((E = e.accountLid) == null ? void 0 : E.toString())
                   : null;
               o("WAWebLidMigrationLogging").logLidMetadata();
-              var T = k != null,
-                D = I != null;
+              var D = I != null,
+                x = T != null;
               (o("WALogger")
                 .LOG(
                   p ||
@@ -303,9 +304,9 @@ __d(
                       "",
                     ])),
                   e.id.toLogString(),
-                  (E = e.accountLid) == null ? void 0 : E.toLogString(),
-                  T,
+                  (k = e.accountLid) == null ? void 0 : k.toLogString(),
                   D,
+                  x,
                 )
                 .tags("missing-lid"),
                 o("WALogger")
@@ -317,19 +318,20 @@ __d(
                       ])),
                     e.id.toLogString(),
                   )
-                  .catching(R)
+                  .catching(L)
                   .sendLogs(
                     "onNewMsg: unable to find metadata from chat table",
                   ));
             }
           }
-          return f;
+          return g;
         })
         .then(async function (n) {
-          (a &&
-            ((n.unreadCount = e.unreadCount + 1 || 1),
-            e.activeUnreadCount > 0 &&
-              (n.activeUnreadCount = e.activeUnreadCount + 1)),
+          (E(e, n, i),
+            a &&
+              ((n.unreadCount = e.unreadCount + 1 || 1),
+              e.activeUnreadCount > 0 &&
+                (n.activeUnreadCount = e.activeUnreadCount + 1)),
             e.set(n),
             n.aiHandoffRemovalExpiry !== void 0 &&
               o("WAWebBizAiHandoffRemoval").armHandoffRemovalEvictionTimer(e),
@@ -346,36 +348,36 @@ __d(
               o(
                 "WAWebCommonCTWALogging",
               ).maybeSetCtwaMessageReceivedInUserPreferenceStore(t)));
-          var i = t.ctwaContext;
+          var l = t.ctwaContext;
           if (
-            i != null &&
+            l != null &&
             !(
               t.type ===
                 o("WAWebMsgType").MSG_TYPE.AUTOMATED_GREETING_MESSAGE &&
               o("WAWebCTWAGatingUtils").isCtwaConversionCreationSkipAgmEnabled()
             )
           ) {
-            var l = i.conversionData,
-              s = i.conversionDelaySeconds,
-              u = i.conversionSource,
-              c = i.ctwaSignals,
-              d = i.sourceId,
-              m =
-                s != null &&
-                s > 0 &&
+            var s = l.conversionData,
+              u = l.conversionDelaySeconds,
+              c = l.conversionSource,
+              d = l.ctwaSignals,
+              m = l.sourceId,
+              p =
+                u != null &&
+                u > 0 &&
                 o(
                   "WAWebCTWAGatingUtils",
                 ).isCtwaConversionCreationFromDelayEnabled()
-                  ? s
+                  ? u
                   : 0;
             r("WAWebConversionTupleCollection").add(
               {
-                conversionSource: u,
-                conversionData: l,
-                ctwaSignals: c,
-                sourceId: d,
+                conversionSource: c,
+                conversionData: s,
+                ctwaSignals: d,
+                sourceId: m,
                 id: e.id,
-                timestamp: o("WATimeUtils").unixTime() - m,
+                timestamp: o("WATimeUtils").unixTime() - p,
                 fromMe: t.id.fromMe,
               },
               { merge: !0 },
@@ -405,26 +407,26 @@ __d(
                           .CUSTOMER,
                   ));
             });
-          var p = o("WAWebUserPrefsMeUser").getMaybeMePnUser(),
-            _ = o("WAWebUserUtils").getMeLidUserOrThrow();
+          var _ = o("WAWebUserPrefsMeUser").getMaybeMePnUser(),
+            b = o("WAWebUserUtils").getMeLidUserOrThrow();
           if (R(t)) {
-            var b =
-              p != null &&
+            var v =
+              _ != null &&
               !o(
                 "WAWebBeyondPhoneNumberGatingUtils",
               ).removePnDependenciesEnabled()
-                ? p
-                : _;
+                ? _
+                : b;
             r("WAWebGroupMetadataCollection").trigger(
-              "group_participant_change_" + b.toString(),
+              "group_participant_change_" + v.toString(),
               { gid: e.id },
             );
           }
           if (o("WAWebMsgGetters").getIsSentByMe(t)) {
             if (e.unreadCount > 0 || e.markedUnread) {
-              var k,
-                I,
-                T = e.id.toString() === t.id.remote.toString();
+              var T,
+                D,
+                x = e.id.toString() === t.id.remote.toString();
               o("WALogger").LOG(
                 y ||
                   (y = babelHelpers.taggedTemplateLiteralLoose([
@@ -443,13 +445,13 @@ __d(
                 e.id.isLid(),
                 t.id.remote.toLogString(),
                 t.id.remote.isLid(),
-                T,
+                x,
                 e.unreadCount,
                 e.activeUnreadCount,
                 e.markedUnread,
-                (k = (I = e.accountLid) == null ? void 0 : I.toLogString()) !=
+                (T = (D = e.accountLid) == null ? void 0 : D.toLogString()) !=
                   null
-                  ? k
+                  ? T
                   : "none",
               );
             }
@@ -507,15 +509,15 @@ __d(
                 )
                   return;
                 o("WAWebCmd").Cmd.alertNewMsg(t);
-                var v =
-                  p != null &&
+                var S =
+                  _ != null &&
                   !o(
                     "WAWebBeyondPhoneNumberGatingUtils",
                   ).removePnDependenciesEnabled()
-                    ? p
-                    : _;
+                    ? _
+                    : b;
                 r("WAWebGroupMetadataCollection").trigger(
-                  "group_participant_change_" + v.toString(),
+                  "group_participant_change_" + S.toString(),
                   { gid: e.id },
                 );
                 break;
@@ -523,10 +525,10 @@ __d(
               default:
                 break;
             }
-            var S = t.mediaData;
+            var L = t.mediaData;
             if (
-              (S &&
-                (S.type === "image" || S.type === "video") &&
+              (L &&
+                (L.type === "image" || L.type === "video") &&
                 o("WAWebCmd").Cmd.newMediaMsg(t),
               n.unreadCount != null &&
                 n.unreadCount > 0 &&
@@ -548,27 +550,27 @@ __d(
                   }),
               o("WAWebMsgGetters").getIsImportantMessage(t) && t.read !== !0)
             ) {
-              var L = new (r("WAWebUnreadMentionModel"))({
+              var k = new (r("WAWebUnreadMentionModel"))({
                 id: t.id.toString(),
                 timestamp: t.t,
               });
               if (
                 (e.unreadMentionMetadata.addUnreadMentions(
-                  L,
+                  k,
                   o("WAWebGroupUnreadMessageType").UnreadMessageType
                     .NEW_MESSAGE,
                 ),
                 e.archiveAtMentionViewedInDrawer)
               ) {
-                var E = new Map();
-                (E.set(e.id.toString(), !1),
+                var I = new Map();
+                (I.set(e.id.toString(), !1),
                   o("WALogger").LOG(
                     h ||
                       (h = babelHelpers.taggedTemplateLiteralLoose([
                         "handleNewMsgForChat: will mark chat for archive",
                       ])),
                   ),
-                  await o("WAWebApiChat").updateChatArchiveDrawer(E),
+                  await o("WAWebApiChat").updateChatArchiveDrawer(I),
                   (e.archiveAtMentionViewedInDrawer = !1));
               }
             }
@@ -603,6 +605,15 @@ __d(
         o("WAWebMsgGetters").getIsSentByMe(e) &&
         o("WAWebChatTrust").isUserSendForChatTrust(e)
       );
+    }
+    function E(e, t, n) {
+      var r,
+        o = t.t;
+      if (o == null || Number.isNaN(o)) {
+        delete t.t;
+        return;
+      }
+      n && ((r = e.t) != null ? r : 0) > o && delete t.t;
     }
     l.handleNewMsgForChat = S;
   },

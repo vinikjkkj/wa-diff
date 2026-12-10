@@ -131,43 +131,57 @@ __d(
           d,
           m,
           p,
-          _ = t(c, r),
-          f = _.custom_field_definition,
-          g = f == null ? void 0 : f.id,
-          h = f == null ? void 0 : f.name,
-          y = f == null ? void 0 : f.field_type;
-        if (!(f == null || g == null || h == null || y == null)) {
-          var C = y;
+          _,
+          f = t(c, r),
+          g = f.custom_field_definition,
+          h = g == null ? void 0 : g.id,
+          y = g == null ? void 0 : g.name,
+          C = g == null ? void 0 : g.field_type;
+        if (!(g == null || h == null || y == null || C == null)) {
+          var b = C;
           n.push({
-            currency: f.currency,
+            booleanValue: (a = f.boolean_value) != null ? a : null,
+            currency: g.currency,
             currencyDecimalPlaces:
-              (a = f.currency_decimal_places) != null ? a : null,
-            dateValue: (i = _.date_value) != null ? i : null,
-            enumOptionKey: (l = _.enum_option_key) != null ? l : null,
+              (i = g.currency_decimal_places) != null ? i : null,
+            dateValue: (l = f.date_value) != null ? l : null,
+            enumOptionKey: (s = f.enum_option_key) != null ? s : null,
             enumOptionKeys: [].concat(
-              (s = f.enum_option_keys) != null ? s : [],
+              (u = g.enum_option_keys) != null ? u : [],
             ),
-            enumValues: [].concat((u = f.enum_values) != null ? u : []),
-            fieldId: g,
-            fieldName: h,
+            enumValues: [].concat((d = g.enum_values) != null ? d : []),
+            fieldId: h,
+            fieldName: y,
             fieldType: o(
               "WAWebCustomerManagerCustomFieldTypes",
-            ).toCustomFieldType(C),
-            moneyAmount: (d = _.money_amount) != null ? d : null,
-            numericValue: (m = _.numeric_value) != null ? m : null,
-            textValue: (p = _.text_value) != null ? p : null,
+            ).toCustomFieldType(b),
+            moneyAmount: (m = f.money_amount) != null ? m : null,
+            numericValue: (p = f.numeric_value) != null ? p : null,
+            requiredDefault: o(
+              "WAWebCustomerManagerCustomerProfileDecoders",
+            ).decodeRequiredDefault(h, {
+              default_boolean_value: g.default_boolean_value,
+              default_date_value: g.default_date_value,
+              default_enum_option_key: g.default_enum_option_key,
+              default_money_amount: g.default_money_amount,
+              default_numeric_value: g.default_numeric_value,
+              default_text_value: g.default_text_value,
+              is_required: g.is_required,
+            }),
+            textValue: (_ = f.text_value) != null ? _ : null,
             value: o(
               "WAWebCustomerManagerCustomerProfileDecoders",
             ).formatCustomFieldExportValue({
-              currencyDecimalPlaces: f.currency_decimal_places,
-              dateValue: _.date_value,
-              enumLabels: f.enum_values,
-              enumOptionKey: _.enum_option_key,
-              enumOptionKeys: f.enum_option_keys,
-              fieldType: C,
-              moneyAmount: _.money_amount,
-              numericValue: _.numeric_value,
-              textValue: _.text_value,
+              booleanValue: f.boolean_value,
+              currencyDecimalPlaces: g.currency_decimal_places,
+              dateValue: f.date_value,
+              enumLabels: g.enum_values,
+              enumOptionKey: f.enum_option_key,
+              enumOptionKeys: g.enum_option_keys,
+              fieldType: b,
+              moneyAmount: f.money_amount,
+              numericValue: f.numeric_value,
+              textValue: f.text_value,
             }),
           });
         }
@@ -192,6 +206,7 @@ __d(
                     : []
                   ).map(function (e) {
                     return {
+                      boolean_value: e.boolean_value,
                       custom_field_id: e.custom_field_id,
                       date_value: e.date_value,
                       enum_option_key: e.enum_option_key,
