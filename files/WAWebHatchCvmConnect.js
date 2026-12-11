@@ -9,6 +9,7 @@ __d(
     "WAWebHatchCvmSecretPref",
     "WAWebHatchFrontendGating",
     "WAWebHatchLinkedStatusManager",
+    "WAWebHatchVmConnectTimeline",
     "WAWebHatchVmCredentials",
     "WAWebHatchVmSession",
     "WAWebUserUtils",
@@ -28,46 +29,50 @@ __d(
       var n = t.acceptLanguage,
         a = t.credentials,
         i = t.isStillWanted,
-        l = t.wakeBeforeDial,
-        u = o("WAWebUserUtils").getMeLidUserOrThrow(),
-        c = await o("WAWebHatchCvmSecretPref").readHatchCvmSecret();
-      if (c == null)
+        l = t.timeline,
+        u = t.wakeBeforeDial,
+        c = o("WAWebUserUtils").getMeLidUserOrThrow(),
+        d = await o("WAWebHatchCvmSecretPref").readHatchCvmSecret();
+      if (d == null)
         return {
           cause: "cvm_key_not_found",
           detail: "No CVM secret on this device",
         };
       if (!i()) return p;
-      var d = await v({
+      var m = await v({
         acceptLanguage: n,
         credentials: a,
-        secret: c.key,
-        wakeBeforeDial: l,
+        secret: d.key,
+        timeline: l,
+        wakeBeforeDial: u,
       });
-      if ((d == null ? void 0 : d.cause) !== "cvm_key_rejected") return g(d);
+      if ((m == null ? void 0 : m.cause) !== "cvm_key_rejected") return g(m);
       if (!i()) return p;
       o("WAWebHatchVmCredentials").waWebHatchVmCredentials.refreshVm(a);
-      var m = await o(
+      var _ = await o(
         "WAWebHatchVmCredentials",
       ).waWebHatchVmCredentials.resolve();
       if (!i()) return p;
-      if (m.kind !== "ok") return d;
-      if (m.credentials.confidential !== !0)
+      if (_.kind !== "ok") return m;
+      if (_.credentials.confidential !== !0)
         return (
-          C(m.credentials),
+          C(_.credentials),
           {
             cause: "cvm_downgrade_refused",
             detail: "The refetched VM is not confidential",
           }
         );
-      b(m.credentials);
-      var _ = await v({
+      b(_.credentials);
+      var f = await v({
         acceptLanguage: n,
-        credentials: m.credentials,
-        secret: c.key,
-        wakeBeforeDial: m.wakeBeforeDial,
+        credentials: _.credentials,
+        cvmKeyRetry: !0,
+        secret: d.key,
+        timeline: l,
+        wakeBeforeDial: _.wakeBeforeDial,
       });
       return (
-        (_ == null ? void 0 : _.cause) === "cvm_key_rejected" &&
+        (f == null ? void 0 : f.cause) === "cvm_key_rejected" &&
           (o("WALogger")
             .LOG(
               e ||
@@ -80,7 +85,7 @@ __d(
             "noise_cvm_key_rejected",
           ),
           await o("WAWebHatchCvmSecretPref")
-            .removeHatchCvmSecret({ generation: c.generation, ownerLid: u })
+            .removeHatchCvmSecret({ generation: d.generation, ownerLid: c })
             .catch(function (e) {
               o("WALogger")
                 .WARN(
@@ -92,7 +97,7 @@ __d(
                 .catching(r("getErrorSafe")(e))
                 .sendLogs("hatch-cvm-key-remove-failed");
             })),
-        g(_)
+        g(f)
       );
     }
     function f() {
@@ -177,11 +182,13 @@ __d(
     async function v(e) {
       var t = e.acceptLanguage,
         n = e.credentials,
-        r = e.secret,
-        a = e.wakeBeforeDial,
-        i = {
+        r = e.cvmKeyRetry,
+        a = e.secret,
+        i = e.timeline,
+        l = e.wakeBeforeDial,
+        s = {
           resolveRvKey: function () {
-            return o("WAWebHatchCvmKey").deriveCvmRvKey(r, n.vmId);
+            return o("WAWebHatchCvmKey").deriveCvmRvKey(a, n.vmId);
           },
           verifyAttestation: async function (t) {
             var e = await o(
@@ -192,43 +199,54 @@ __d(
             );
           },
         },
-        l = await o(
+        u = o("WAWebHatchVmConnectTimeline").startHatchVmDialLog({
+          credentials: n,
+          cvmKeyRetry: r,
+          timeline: i,
+          wakeBeforeDial: l,
+        }),
+        c = await o(
           "WAWebHatchVmSession",
         ).waWebHatchVmSession.connectConfidential({
           acceptLanguage: t,
           credentials: n,
-          privateAuth: i,
+          privateAuth: s,
         });
       e: {
-        var s = l;
+        var d = c;
         if (
-          ((typeof s == "object" && s !== null) || typeof s == "function") &&
-          s.kind === "Ready"
+          ((typeof d == "object" && d !== null) || typeof d == "function") &&
+          d.kind === "Ready"
         ) {
           return (
+            u("ready"),
             o("WAWebHatchCvmAttestedVms").markHatchCvmVmAttested(n.vmId),
             null
           );
           break e;
         }
         if (
-          ((typeof s == "object" && s !== null) || typeof s == "function") &&
-          s.kind === "Failure" &&
-          "cause" in s &&
-          "detail" in s
+          ((typeof d == "object" && d !== null) || typeof d == "function") &&
+          d.kind === "Failure" &&
+          "cause" in d &&
+          "detail" in d
         ) {
-          var u = s.cause,
-            c = s.detail;
-          return {
-            cause: u,
-            detail: c,
-            preOpenFailure: l.preOpenFailure,
-            wakeBeforeDial: a,
-          };
+          var p = d.cause,
+            _ = d.detail;
+          return (
+            u(p),
+            {
+              cause: p,
+              detail: _,
+              preOpenFailure: c.preOpenFailure,
+              wakeBeforeDial: l,
+            }
+          );
+          break e;
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            s,
+            d,
         );
       }
     }

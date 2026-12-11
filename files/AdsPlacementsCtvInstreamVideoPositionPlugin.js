@@ -61,35 +61,24 @@ __d(
           return !e.includes(n.objective);
         },
         getIneligibilityReason: function (n) {
-          if (!r("gkx")("23904"))
-            return o("AdsPlacementIneligibilityReason").createGenericReason();
-          if (!e.includes(n.objective))
-            return o("AdsPlacementIneligibilityReason").createObjectiveReason(
-              n.objective,
-            );
-          if (n.buyingType !== r("AdsBuyingTypes").AUCTION)
-            return o("AdsPlacementIneligibilityReason").createBuyingTypeReason(
-              n.buyingType,
-              d.key,
-            );
-          if (
-            n.spec != null &&
-            !o("AdsPlacementAPISpecReaderUtils").isActiveDevicePlatform(
-              n.spec,
-              r("AdsAPIDevicePlatform").CONNECTED_TV,
-            )
-          ) {
-            var t = o("AdsPlacementAPISpecReaderUtils").isActiveDevicePlatform(
-              n.spec,
-              r("AdsAPIDevicePlatform").DESKTOP,
-            )
-              ? r("AdsAPIDevicePlatform").DESKTOP
-              : r("AdsAPIDevicePlatform").MOBILE;
-            return o(
-              "AdsPlacementIneligibilityReason",
-            ).createDevicePlatformReason(t);
-          }
-          return null;
+          return r("gkx")("23904")
+            ? e.includes(n.objective)
+              ? n.buyingType !== r("AdsBuyingTypes").AUCTION
+                ? o("AdsPlacementIneligibilityReason").createBuyingTypeReason(
+                    n.buyingType,
+                    d.key,
+                  )
+                : n.spec != null &&
+                    !o("AdsPlacementAPISpecReaderUtils").isActiveDevicePlatform(
+                      n.spec,
+                      r("AdsAPIDevicePlatform").CONNECTED_TV,
+                    )
+                  ? o("AdsPlacementIneligibilityReason").createCTVDeviceReason()
+                  : null
+              : o("AdsPlacementIneligibilityReason").createObjectiveReason(
+                  n.objective,
+                )
+            : o("AdsPlacementIneligibilityReason").createGenericReason();
         },
         isActive: function (t) {
           return o("AdsPlacementAPISpecReaderUtils").isActivePosition(

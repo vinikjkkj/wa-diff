@@ -5,7 +5,7 @@ __d(
     function e(e) {
       return new (r("FbtPureStringResult"))(e.contents, e.errorListener);
     }
-    i.exports = e;
+    l.default = e;
   },
-  34,
+  98,
 );

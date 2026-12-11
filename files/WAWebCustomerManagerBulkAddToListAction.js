@@ -2,9 +2,9 @@ __d(
   "WAWebCustomerManagerBulkAddToListAction",
   [
     "WALogger",
-    "WAWebCustomerManagerListChangeOperationId",
+    "WAWebCustomerManagerListChangeOperation",
     "WAWebCustomerManagerMembershipSaveQpl",
-    "WAWebCustomerManagerSMBUserJourneyLogger",
+    "WAWebCustomerManagerWamLogging",
     "WAWebFindChatAction",
     "WAWebLabelCollection",
     "WAWebWidFactory",
@@ -13,23 +13,9 @@ __d(
     var e;
     async function s(t, n) {
       var r = o(
-          "WAWebCustomerManagerListChangeOperationId",
-        ).nextListChangeOperationId(),
-        a = function (n, a, i) {
-          return o(
-            "WAWebCustomerManagerSMBUserJourneyLogger",
-          ).CustomerManagerUserJourneyLogger.listChangeResult({
-            action_status: n,
-            affected_customer_count: t.length,
-            failure_count: i,
-            membership_operation: "add",
-            operation_id: r,
-            operation_source: "bulk_add_to_list",
-            success_count: a,
-          });
-        };
-      a("attempt", null, null);
-      var i = await Promise.allSettled(
+          "WAWebCustomerManagerWamLogging",
+        ).captureCustomerManagerJourneyAttribution(),
+        a = await Promise.allSettled(
           t.map(function (e) {
             return o("WAWebFindChatAction")
               .findOrCreateLatestChat(
@@ -42,41 +28,69 @@ __d(
               });
           }),
         ),
+        i = [],
         l = [];
-      for (var s of i) s.status === "fulfilled" && l.push(s.value);
-      var u = i.length - l.length;
-      if (
-        (u > 0 &&
-          o("WALogger")
-            .WARN(
-              e ||
-                (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "[customer_manager] bulkAddToList: ",
-                  " of ",
-                  " find-or-create calls failed",
-                ])),
-              u,
-              i.length,
-            )
-            .sendLogs(
-              "customer_manager_bulk_add_to_list_find_or_create_failed",
-            ),
-        l.length === 0)
-      ) {
-        a("failure", 0, u);
+      for (var s of a)
+        s.status === "fulfilled" ? i.push(s.value) : l.push(s.reason);
+      var c = l.length;
+      c > 0 &&
+        o("WALogger")
+          .WARN(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "[customer_manager] bulkAddToList: ",
+                " of ",
+                " find-or-create calls failed",
+              ])),
+            c,
+            a.length,
+          )
+          .sendLogs("customer_manager_bulk_add_to_list_find_or_create_failed");
+      var d = i.filter(function (e) {
+          var t;
+          return !((t = e.labels) != null ? t : []).includes(n);
+        }).length,
+        m = o(
+          "WAWebCustomerManagerListChangeOperation",
+        ).beginCustomerManagerListChange({
+          affectedCustomerCount: c + d,
+          attribution: r,
+          membershipOperation: "add",
+          source: "bulk_add_to_list",
+        });
+      if (i.length === 0) {
+        m == null ||
+          m.settle({ error: l[0], failureCount: c, successCount: 0 });
         return;
       }
-      var c = [{ id: n, type: "add" }];
+      var p = [{ id: n, type: "add" }],
+        _ = o(
+          "WAWebLabelCollection",
+        ).LabelCollection.addOrRemoveLabelsWithResult(p, i);
       (o(
         "WAWebCustomerManagerMembershipSaveQpl",
       ).observeCustomerManagerMembershipWrite({
-        changes: o(
-          "WAWebLabelCollection",
-        ).LabelCollection.addOrRemoveLabelsWithResult(c, l),
-        labels: c,
+        changes: _,
+        labels: p,
         targetCount: t.length,
       }),
-        a(u > 0 ? "partial_success" : "success", l.length, u));
+        _.then(function (e) {
+          return u(m, e, {
+            joiningCount: d,
+            resolveError: l[0],
+            unresolvedCount: c,
+          });
+        }));
+    }
+    function u(e, t, n) {
+      var r = n.joiningCount,
+        o = n.resolveError,
+        a = n.unresolvedCount;
+      if (t == null) {
+        e == null || e.settle({ failureCount: a + r, successCount: 0 });
+        return;
+      }
+      e == null || e.settle({ error: o, failureCount: a, successCount: r });
     }
     l.bulkAddCustomersToList = s;
   },

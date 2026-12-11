@@ -3,6 +3,7 @@ __d(
   [
     "WAByteArray",
     "WAKaleidoscopeClassify",
+    "WAKaleidoscopeClassifyRoute",
     "WAKaleidoscopeLogger",
     "WAKaleidoscopeProvenance",
     "WAResultOrError",
@@ -25,26 +26,21 @@ __d(
       f = 67108864,
       g = 64 * 1024 * 1024,
       h = 80,
-      y = 16,
-      C = 2,
-      b = 4,
-      v = 65536,
-      S = 4194304,
-      R = 1073741824;
-    async function L(t, n, r, a) {
+      y = 16;
+    async function C(t, n, r, a) {
       if (t.byteLength > f)
         return o("WAResultOrError").makeError("input-over-limit");
-      var i = o("WAKaleidoscopeClassify").kaleidoscopeClassifyRoute(n, r),
+      var i = o("WAKaleidoscopeClassifyRoute").kaleidoscopeClassifyRoute(n, r),
         l = o("WAKaleidoscopeClassify").kaleidoscopeInitFlags(a),
-        s = V(i, a),
-        u = await P(async function (n) {
+        s = o("WAKaleidoscopeClassifyRoute").kaleidoscopeClassifyFlags(i, a),
+        u = await I(async function (n) {
           var r;
           try {
-            var a = await O(n, l),
-              u = await q(n, i.allowedMimeTypes, s);
+            var a = await N(n, l),
+              u = await A(n, i.allowedMimeTypes, s);
             r = await a.classifyBufWith(new Uint8Array(t), u);
           } catch (t) {
-            var c = j(t);
+            var c = q(t);
             if (c == null) throw t;
             return (
               o("WAKaleidoscopeLogger")
@@ -72,7 +68,7 @@ __d(
               r.extension != null && r.extension !== "" ? r.extension : null,
             score: r.score,
             reason: Number(r.reason),
-            memoryBytes: F(n),
+            memoryBytes: P(n),
           };
           return {
             value: o("WAResultOrError").makeResult(d),
@@ -81,10 +77,10 @@ __d(
         });
       return u.success ? u.value : u;
     }
-    async function E(e) {
+    async function b(e) {
       return e.byteLength > f
         ? o("WAResultOrError").makeError("input-over-limit")
-        : await P(async function (t) {
+        : await I(async function (t) {
             try {
               var n = await t.exports.mediaUtils.mp4RepairMux(
                 new Uint8Array(e),
@@ -97,7 +93,7 @@ __d(
                 discard: !1,
               };
             } catch (e) {
-              var r = j(e);
+              var r = q(e);
               if (r == null) throw e;
               return (
                 o("WAKaleidoscopeLogger")
@@ -120,13 +116,13 @@ __d(
             }
           });
     }
-    async function k(e, t, n, r) {
+    async function v(e, t, n, r) {
       if (e.byteLength > f)
         return o("WAResultOrError").makeError("input-over-limit");
       var a = r == null || r.trim() === "" ? null : r;
       t == null || t.addPoint("extraction_start");
-      var i = await P(async function (r) {
-        var i = await H(r, e, n, a);
+      var i = await I(async function (r) {
+        var i = await O(r, e, n, a);
         return (
           i.refusedAllowlists &&
             (o("WAKaleidoscopeLogger")
@@ -137,7 +133,7 @@ __d(
                     "detectAiProvenance: the component refused the allowlists",
                   ])),
               ),
-            (i = await H(r, e, n, null))),
+            (i = await O(r, e, n, null))),
           {
             value: o("WAKaleidoscopeProvenance").provenanceOutcomeFromReport(
               i.report,
@@ -149,7 +145,7 @@ __d(
       });
       return i;
     }
-    async function I(e) {
+    async function S(e) {
       var t = e.fields,
         n = e.hints,
         r = e.input,
@@ -157,11 +153,11 @@ __d(
         i = a === void 0 ? !0 : a;
       return r.byteLength > f
         ? o("WAResultOrError").makeError("input-over-limit")
-        : await P(async function (e) {
+        : await I(async function (e) {
             try {
               var a = await e.exports.provenance.write(
                 new Uint8Array(r),
-                z(t),
+                W(t),
                 [].concat(n != null ? n : []),
               );
               return {
@@ -171,7 +167,7 @@ __d(
                 discard: !1,
               };
             } catch (e) {
-              var l = j(e);
+              var l = q(e);
               if (l == null) throw e;
               var s = l === "unsupported" || l === "refused";
               return (
@@ -207,30 +203,30 @@ __d(
             }
           }, i);
     }
-    async function T() {
-      await $(async function () {
-        await N();
+    async function R() {
+      await k(async function () {
+        await T();
       });
     }
-    var D = null,
-      x = Promise.resolve();
-    function $(e) {
-      var t = x.then(e);
+    var L = null,
+      E = Promise.resolve();
+    function k(e) {
+      var t = E.then(e);
       return (
-        (x = t.then(
+        (E = t.then(
           function () {},
           function () {},
         )),
         t
       );
     }
-    async function P(e, t) {
+    async function I(e, t) {
       return (
         t === void 0 && (t = !0),
-        await $(async function () {
+        await k(async function () {
           var n;
           try {
-            n = await N();
+            n = await T();
           } catch (e) {
             return (
               t &&
@@ -252,12 +248,12 @@ __d(
               i = a.discard,
               l = a.value;
             return (
-              (i || F(n) > g) && M(n, t),
+              (i || P(n) > g) && D(n, t),
               o("WAResultOrError").makeResult(l)
             );
           } catch (e) {
             return (
-              M(n, t),
+              D(n, t),
               t &&
                 o("WAKaleidoscopeLogger")
                   .ksLogger()
@@ -275,19 +271,19 @@ __d(
         })
       );
     }
-    function N() {
+    function T() {
       return (
-        D == null &&
-          (D = A().catch(function (e) {
-            throw ((D = null), e);
+        L == null &&
+          (L = $().catch(function (e) {
+            throw ((L = null), e);
           })),
-        D
+        L
       );
     }
-    function M(e, t) {
-      D = null;
+    function D(e, t) {
+      L = null;
       try {
-        w(e);
+        x(e);
       } catch (e) {
         t &&
           o("WAKaleidoscopeLogger")
@@ -302,7 +298,7 @@ __d(
             );
       }
     }
-    function w(e) {
+    function x(e) {
       var t = Reflect.get(e.exports, "_util"),
         n = typeof t == "object" && t != null ? Reflect.get(t, "stop") : void 0;
       if (typeof n != "function")
@@ -311,53 +307,53 @@ __d(
         );
       n.call(t);
     }
-    async function A() {
+    async function $() {
       var e = [],
         t = await o("kaleidoscope").instantiate(
           async function (e) {
-            var t = Q()[e];
+            var t = V()[e];
             if (t == null) throw r("err")("Unknown core module: " + e);
             return await o("WAWasmModuleCache").loadWasmModule(t);
           },
-          re,
+          Y,
           async function (t, n) {
             var r = await WebAssembly.instantiate(t, n);
             for (var o of Object.values(r.exports))
               o instanceof WebAssembly.Memory && e.push(o);
             return r;
           },
-          { shim: { globals: { WebAssembly: oe() } } },
+          { shim: { globals: { WebAssembly: J() } } },
         );
       return { exports: t, memories: e, handle: null, matchers: new Map() };
     }
-    function F(e) {
+    function P(e) {
       return e.memories.reduce(function (e, t) {
         return e + t.buffer.byteLength;
       }, 0);
     }
-    async function O(e, t) {
+    async function N(e, t) {
       var n = e.handle;
       if (n != null && n.initFlags === t) return n.handle;
-      n != null && ((e.handle = null), W(n.handle));
+      n != null && ((e.handle = null), w(n.handle));
       var r = await e.exports.classifier.createHandle(t);
       return ((e.handle = { initFlags: t, handle: r }), r);
     }
-    var B =
+    var M =
       (typeof Symbol == "function" ? Symbol.dispose : "@@dispose") ||
       Symbol.for("dispose");
-    function W(e) {
-      var t = Reflect.get(e, B);
+    function w(e) {
+      var t = Reflect.get(e, M);
       if (typeof t != "function")
         throw r("err")(
           "a Kaleidoscope component resource has no dispose method",
         );
       t.call(e);
     }
-    async function q(e, t, n) {
+    async function A(e, t, n) {
       var r = JSON.stringify([n, t]),
         o = e.matchers.get(r);
       if (o != null) return (e.matchers.delete(r), e.matchers.set(r, o), o);
-      e.matchers.size >= y && U(e.matchers);
+      e.matchers.size >= y && F(e.matchers);
       var a = await new e.exports.classifier.Matcher();
       return (
         await t.reduce(function (e, t) {
@@ -370,35 +366,24 @@ __d(
         a
       );
     }
-    function U(e) {
+    function F(e) {
       for (var t of e) {
         var n = t[0],
           r = t[1];
-        (e.delete(n), W(r));
+        (e.delete(n), w(r));
         return;
       }
     }
-    function V(e, t) {
-      var n = t.claimedTypeValidationEnabled,
-        r = t.withStreamCheck;
-      return (
-        (e.withMimetypeIgnoreParameters ? C : 0) +
-        (e.withMimetypeFuzzyMatch ? b : 0) +
-        (e.withEnforceStrictMimetypeMatch ? v : 0) +
-        (n ? S : 0) +
-        (r === !0 ? R : 0)
-      );
-    }
-    async function H(e, t, n, r) {
+    async function O(e, t, n, r) {
       try {
         var o = await e.exports.provenance.read(
           new Uint8Array(t),
           [].concat(n),
           r,
         );
-        return { report: G(o), refusedAllowlists: !1 };
+        return { report: B(o), refusedAllowlists: !1 };
       } catch (e) {
-        var a = j(e);
+        var a = q(e);
         if (a === "invalid-allowlists" && r != null)
           return { report: null, refusedAllowlists: !0 };
         if (a === "engine-error")
@@ -406,14 +391,14 @@ __d(
             report: {
               iptc: { created_with_genai: !1, edited_with_genai: !1 },
               c2pa: { created_with_genai: !1, edited_with_genai: !1 },
-              error_code: K(e),
+              error_code: U(e),
             },
             refusedAllowlists: !1,
           };
         throw e;
       }
     }
-    function G(e) {
+    function B(e) {
       var t = e.mapped;
       return {
         iptc: {
@@ -442,7 +427,7 @@ __d(
               ),
       };
     }
-    function z(e) {
+    function W(e) {
       var t, n, r, o, a;
       return {
         digitalSourceType: e.digitalSourceType,
@@ -457,7 +442,7 @@ __d(
         }),
       };
     }
-    function j(e) {
+    function q(e) {
       return typeof e == "object" &&
         e != null &&
         !(e instanceof Error) &&
@@ -465,10 +450,10 @@ __d(
         ? e.tag
         : null;
     }
-    function K(e) {
+    function U(e) {
       return typeof e == "object" && e != null ? e.val : void 0;
     }
-    function Q() {
+    function V() {
       var e;
       return {
         "kaleidoscope.core.wasm": (e = r("bx")).getURL(e("88106")),
@@ -476,13 +461,13 @@ __d(
         "kaleidoscope.core3.wasm": e.getURL(e("88108")),
       };
     }
-    var X = function () {},
-      Y = function () {},
-      J = function () {};
-    function Z() {
+    var H = function () {},
+      G = function () {},
+      z = function () {};
+    function j() {
       return Promise.resolve({ tag: "ok", val: void 0 });
     }
-    async function ee(e) {
+    async function K(e) {
       var t = !1,
         n = !1,
         r;
@@ -504,31 +489,31 @@ __d(
       }
       return { tag: "ok", val: void 0 };
     }
-    function te() {
-      return ne.apply(this, arguments);
+    function Q() {
+      return X.apply(this, arguments);
     }
-    function ne() {
+    function X() {
       return (
-        (ne = babelHelpers.wrapAsyncGenerator(function* () {})),
-        ne.apply(this, arguments)
+        (X = babelHelpers.wrapAsyncGenerator(function* () {})),
+        X.apply(this, arguments)
       );
     }
-    var re = {
+    var Y = {
       "wasi:cli/environment": {
         getArguments: function () {
           return [];
         },
       },
       "wasi:cli/exit": { exitWithCode: function (t) {} },
-      "wasi:cli/stderr": { writeViaStream: ee },
+      "wasi:cli/stderr": { writeViaStream: K },
       "wasi:cli/stdin": {
         readViaStream: function () {
-          return [te(), Z()];
+          return [Q(), j()];
         },
       },
-      "wasi:cli/stdout": { writeViaStream: ee },
-      "wasi:cli/terminal-input": { TerminalInput: X },
-      "wasi:cli/terminal-output": { TerminalOutput: Y },
+      "wasi:cli/stdout": { writeViaStream: K },
+      "wasi:cli/terminal-input": { TerminalInput: H },
+      "wasi:cli/terminal-output": { TerminalOutput: G },
       "wasi:cli/terminal-stderr": { getTerminalStderr: function () {} },
       "wasi:cli/terminal-stdin": { getTerminalStdin: function () {} },
       "wasi:cli/terminal-stdout": { getTerminalStdout: function () {} },
@@ -538,14 +523,14 @@ __d(
           return [];
         },
       },
-      "wasi:filesystem/types": { Descriptor: J },
+      "wasi:filesystem/types": { Descriptor: z },
       "wasi:random/insecure-seed": {
         getInsecureSeed: function () {
           return [0, 0];
         },
       },
     };
-    function oe() {
+    function J() {
       var e = Object.create(WebAssembly);
       return (
         Object.defineProperty(e, "Suspending", {
@@ -582,11 +567,11 @@ __d(
         e
       );
     }
-    ((l.componentClassifyByMediaType = L),
-      (l.componentMp4RepairMux = E),
-      (l.componentDetectAiProvenance = k),
-      (l.componentProvenanceWrite = I),
-      (l.prewarmKaleidoscopeComponent = T));
+    ((l.componentClassifyByMediaType = C),
+      (l.componentMp4RepairMux = b),
+      (l.componentDetectAiProvenance = v),
+      (l.componentProvenanceWrite = S),
+      (l.prewarmKaleidoscopeComponent = R));
   },
   98,
 );

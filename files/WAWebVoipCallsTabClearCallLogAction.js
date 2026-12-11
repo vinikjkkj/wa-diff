@@ -21,10 +21,23 @@ __d(
       c,
       d = 100,
       m = 200;
-    async function p() {
+    async function p(e) {
+      var t = await o("WAWebMsgQueryUtils").getVoipCallLogMsgs(d, void 0),
+        n = t[t.length - 1];
+      if (n == null) return !1;
+      if (t.some(y)) return !0;
+      if (e.aborted) return null;
+      var r = await o("WAWebMsgQueryUtils").getVoipCallLogMsgs(d, n.id);
+      return r.some(y)
+        ? !0
+        : r.length === 1 && r[0].id.equals(n.id)
+          ? !1
+          : null;
+    }
+    async function _() {
       var t;
       try {
-        t = await f();
+        t = await g();
       } catch (t) {
         o("WALogger")
           .ERROR(
@@ -44,11 +57,11 @@ __d(
           o("WAWebVoipOngoingCallCollection").getOneCallLogPerCall(t),
         ).length,
       ),
-        await _(t));
+        await f(t));
     }
-    async function _(e) {
+    async function f(e) {
       try {
-        var t = y(e);
+        var t = C(e);
         await Array.from(t).reduce(function (e, t) {
           var n = t[0],
             a = t[1];
@@ -80,10 +93,10 @@ __d(
           ));
       }
     }
-    function f() {
-      return g(void 0, [], new Set(), 0);
+    function g() {
+      return h(void 0, [], new Set(), 0);
     }
-    async function g(e, t, n, r) {
+    async function h(e, t, n, r) {
       var a = await o("WAWebMsgQueryUtils").getVoipCallLogMsgs(d, e),
         i = a.filter(function (e) {
           return !n.has(e.id.toString());
@@ -92,7 +105,7 @@ __d(
         i.forEach(function (e) {
           return n.add(e.id.toString());
         }),
-        t.push.apply(t, i.filter(h)),
+        t.push.apply(t, i.filter(y)),
         i.length === 0
           ? (e != null &&
               !a.some(function (t) {
@@ -117,10 +130,10 @@ __d(
                 )
                 .sendLogs("clear-call-log-walk-capped"),
               t)
-            : g(a[a.length - 1].id, t, n, r + 1)
+            : h(a[a.length - 1].id, t, n, r + 1)
       );
     }
-    function h(e) {
+    function y(e) {
       var t = o("WAWebFrontendMsgGetters").getAsCallLog(e);
       return (
         t != null &&
@@ -129,7 +142,7 @@ __d(
         o("WAWebVoipCallsTabCallInfoUtils").getShouldShowInCallsTabCallLog(e)
       );
     }
-    function y(e) {
+    function C(e) {
       var t = new Map();
       for (var n of e) {
         var r = o("WAWebFrontendMsgGetters").getMaybeChat(n);
@@ -140,7 +153,9 @@ __d(
       }
       return t;
     }
-    ((l.clearAllCallLogs = p), (l.deleteCallLogMsgs = _));
+    ((l.hasClearableCallLogs = p),
+      (l.clearAllCallLogs = _),
+      (l.deleteCallLogMsgs = f));
   },
   98,
 );

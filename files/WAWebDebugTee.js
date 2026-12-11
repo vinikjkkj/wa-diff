@@ -3,6 +3,7 @@ __d(
   [
     "WAHex",
     "WAWebTEENodeTokenFetcher",
+    "WAWebTeePrekeyBundleFetch",
     "WAWebTeeRequestConfig",
     "WAWebTeeTestRequest",
   ],
@@ -35,8 +36,20 @@ __d(
     ((d.doc =
       "RT1 + RA-TLS handshake, then one TEE TestRequest over the session. Optional args: env (default rc), message, maxTokens."),
       (d.paramsToExecute = []));
-    var m = { fetchNodeToken: c, sendTestRequest: d };
-    l.default = m;
+    async function m(t, n) {
+      return o("WAWebTeePrekeyBundleFetch").fetchTeePrekeyBundle({
+        deviceIdentityToken:
+          n == null
+            ? new Uint8Array(0)
+            : new Uint8Array(o("WAHex").parseHex(n)),
+        env: t != null ? t : e,
+      });
+    }
+    ((m.doc =
+      "RT1 last step: fetch the TEE Signal prekey bundle over the RA-TLS session and build the node lease. Optional args: env (rc, debug, prod; default rc), deviceIdentityTokenHex (Web cannot mint one yet; without it the TEE refuses)."),
+      (m.paramsToExecute = []));
+    var p = { fetchNodeToken: c, fetchPrekeyBundle: m, sendTestRequest: d };
+    l.default = p;
   },
   98,
 );

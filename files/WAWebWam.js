@@ -58,18 +58,21 @@ __d(
       _,
       f,
       g,
-      h = r("requireDeferred")("WAWebUploadPrivateStatsBackend").__setRef(
+      h,
+      y,
+      C,
+      b = r("requireDeferred")("WAWebUploadPrivateStatsBackend").__setRef(
         "WAWebWam",
       ),
-      y,
-      C = [],
-      b = [],
-      v = !1,
-      S = "1",
-      R = { commit: E(F), set: E(U), resumeJobs: E(z), initialize: E(V) };
-    function L() {
+      v,
+      S = [],
+      R = [],
+      L = !1,
+      E = "1",
+      k = { commit: T(J), set: T(re), resumeJobs: T(le), initialize: T(oe) };
+    function I() {
       for (
-        C = o("WAWebWamGlobals").PrivateStatsAllIds.map(function (e) {
+        S = o("WAWebWamGlobals").PrivateStatsAllIds.map(function (e) {
           return e.key;
         }),
           o("WAWebWamPrivateStats")
@@ -83,7 +86,7 @@ __d(
               );
             }),
           o("WAWebWamInterop").startWamStore(),
-          y = new (o("WAShiftTimer").ShiftTimer)(function (e) {
+          v = new (o("WAShiftTimer").ShiftTimer)(function (e) {
             var t =
               !r("WAWebEnvironment").isGuest &&
               !o("WAWebUserPrefsTabMutex").currentTabHasMutex() &&
@@ -97,48 +100,136 @@ __d(
               );
               return;
             }
-            j(e).catch(function (e) {
-              o("WALogger").LOG(
-                u ||
-                  (u = babelHelpers.taggedTemplateLiteralLoose([
-                    "[WAM] failed to execute pending jobs for wam runtime ",
-                  ])),
-              );
-            });
+            U(
+              se(e).catch(function (e) {
+                o("WALogger").LOG(
+                  u ||
+                    (u = babelHelpers.taggedTemplateLiteralLoose([
+                      "[WAM] failed to execute pending jobs for wam runtime ",
+                    ])),
+                );
+              }),
+            );
           }),
-          o("WAWebWamRuntimeProvider").setWamRuntime(R);
-        b.length;
+          o("WAWebWamRuntimeProvider").setWamRuntime(k);
+        R.length;
       ) {
-        var t = b.pop();
+        var t = R.pop();
         t && t();
       }
-      v = !0;
+      L = !0;
     }
-    function E(e) {
+    function T(e) {
       return function () {
         for (var t = arguments.length, n = new Array(t), r = 0; r < t; r++)
           n[r] = arguments[r];
-        if (v) return e.apply(void 0, n);
-        b.push(function () {
+        if (L) return e.apply(void 0, n);
+        R.push(function () {
           e.apply(void 0, n);
         });
       };
     }
-    var k = {},
-      I = 0,
-      T = [],
-      D = !1,
-      x = !1,
-      $ = null;
-    function P() {
+    var D = {},
+      x = 0,
+      $ = [],
+      P = !1,
+      N = !1,
+      M = null;
+    function w() {
       var e,
-        t = (e = $) == null ? void 0 : e.abKey2;
+        t = (e = M) == null ? void 0 : e.abKey2;
       return t == null ? null : String(t);
     }
-    var N = new (o("WAResolvable").Resolvable)(),
-      M = !1,
-      w = !1;
-    function A(e, t) {
+    function A() {
+      return $.filter(function (e) {
+        return !Array.isArray(e);
+      }).length;
+    }
+    var F = new Set();
+    function O(e) {
+      return (
+        F.add(e),
+        function () {
+          F.delete(e);
+        }
+      );
+    }
+    var B = new Set(),
+      W = !1,
+      q = !1;
+    function U(e) {
+      B.add(e);
+      var t = function () {
+        return B.delete(e);
+      };
+      e.then(t, t);
+    }
+    async function V() {
+      for (; B.size > 0; ) await Promise.allSettled(Array.from(B));
+      if (!q || A() === 0) return { writeFailed: !1 };
+      W = !0;
+      var e = se(null)
+        .then(function (e) {
+          var t = e.writeFailed;
+          return { writeFailed: t };
+        })
+        .catch(function (e) {
+          return (
+            o("WALogger")
+              .WARN(
+                c ||
+                  (c = babelHelpers.taggedTemplateLiteralLoose([
+                    "[wam] save-only pass failed",
+                  ])),
+              )
+              .catching(r("getErrorSafe")(e)),
+            { writeFailed: !0 }
+          );
+        })
+        .finally(function () {
+          W = !1;
+        });
+      return (U(e), await e);
+    }
+    var H = null;
+    function G(e) {
+      H = e;
+    }
+    function z() {
+      if (W) return !1;
+      try {
+        var e;
+        return (e = H == null ? void 0 : H()) != null ? e : !0;
+      } catch (e) {
+        return (
+          o("WALogger").WARN(
+            d ||
+              (d = babelHelpers.taggedTemplateLiteralLoose([
+                "[wam] upload allowed check failed",
+              ])),
+          ),
+          !1
+        );
+      }
+    }
+    function j(e) {
+      F.forEach(function (t) {
+        try {
+          t(e);
+        } catch (e) {
+          o("WALogger").WARN(
+            m ||
+              (m = babelHelpers.taggedTemplateLiteralLoose([
+                "[wam] pass listener failed",
+              ])),
+          );
+        }
+      });
+    }
+    var K = new (o("WAResolvable").Resolvable)(),
+      Q = !1,
+      X = !1;
+    function Y(e, t) {
       if (!o("WAWebWamFalcoABProps").isFalcoLoggingEnabled())
         return { handled: !1, shouldUseLegacyBridge: !1 };
       var n = o("WAWebWamFalcoBatchRouter").resolveWamFalcoRoute(e);
@@ -154,15 +245,15 @@ __d(
               shouldUseLegacyBridge: !1,
             };
     }
-    function F(e, t) {
+    function J(e, t) {
       var n;
       if (
         (t === void 0 && (t = !1), e.commitTime != null && e.commitTime !== 0)
       )
         return (
           o("WALogger").WARN(
-            c ||
-              (c = babelHelpers.taggedTemplateLiteralLoose([
+            p ||
+              (p = babelHelpers.taggedTemplateLiteralLoose([
                 "wam:commit redundant commit! ",
                 "",
               ])),
@@ -171,8 +262,8 @@ __d(
           Promise.resolve()
         );
       e.wamChannel;
-      var a = A(e, t);
-      if (a.handled) return (W(e), Promise.resolve());
+      var a = Y(e, t);
+      if (a.handled) return (te(e), Promise.resolve());
       var i =
           (n = o("WAWebEventSampling").getClientEventSamplingWeight(e.id)) !=
           null
@@ -189,7 +280,7 @@ __d(
             o("WATimeUtils").unixTimeWithoutClockSkewCorrection()),
           Promise.resolve()
         );
-      (B(e), W(e), o("WAWebWamUtils").maybeForwardWamEventToJestE2e(e));
+      (ee(e), te(e), o("WAWebWamUtils").maybeForwardWamEventToJestE2e(e));
       var s;
       return (
         e.wamChannel === "realtime"
@@ -197,24 +288,24 @@ __d(
           : r("WAWebEnvironment").isGuest || t
             ? (s = "all")
             : (s = "none"),
-        H({ job: e, flushWamBuffers: s })
+        ae({ job: e, flushWamBuffers: s })
       );
     }
-    var O = new Set([462]);
-    function B(e) {
+    var Z = new Set([462]);
+    function ee(e) {
       e.wamChannel !== "private" &&
         o("WAWebWamCodegenUtils").getWamDedupKeyFieldId(e.id) != null &&
-        (O.has(e.id) ||
+        (Z.has(e.id) ||
           (o("WAWebABPropsCache").isABPropConfigsReady() &&
             o("WAWebWamFalcoABProps").getWamFalcoMode() ===
               o("WAWebWamFalcoModes").FALCO_MODE_WAM_OR_FALCO)) &&
         e.setWamDedupKey(r("WAWebFalcoCanonicalDedupKey")() - Math.pow(2, 52));
     }
-    function W(e, t) {
+    function te(e, t) {
       e.commitTime =
         t != null ? t : o("WATimeUtils").unixTimeWithoutClockSkewCorrection();
     }
-    function q(e, t) {
+    function ne(e, t) {
       e.name === "memClass"
         ? o("WAWebBrowserApi").setMemClassOverride(
             typeof t == "number" ? t : null,
@@ -224,16 +315,16 @@ __d(
             typeof t == "string" ? t : null,
           );
     }
-    function U(e, t) {
+    function re(e, t) {
       return (
         o("WAWebWamUtils").maybeForwardWamAttributeToJestE2e(e.name, String(t)),
-        q(e, t),
-        H({ job: [e, t], flushWamBuffers: "none" })
+        ne(e, t),
+        ae({ job: [e, t], flushWamBuffers: "none" })
       );
     }
-    async function V() {
+    async function oe() {
       var e;
-      if ($) return Promise.resolve($);
+      if (M) return Promise.resolve(M);
       var t = r("WAWebBrowserInfo")(),
         n = babelHelpers.extends(
           {
@@ -241,7 +332,7 @@ __d(
               .VERSION_BASE_WITH_WINDOWS_BUILD,
             appBuild: o("WAWebWamUtils").getAppBuild(),
             platform: o("WAWebWamEnumPlatformType").PLATFORM_TYPE.WEBCLIENT,
-            webcWebArch: ne(),
+            webcWebArch: ye(),
             appIsBetaRelease: await o("WAWebWamUtils").getAppIsBetaRelease(),
             browser: t.name || null,
             browserVersion: t.ua || null,
@@ -266,9 +357,9 @@ __d(
             : {},
         );
       return (
-        ($ = n),
+        (M = n),
         (o("WAWebWamGlobals").Global.commitOnSet = !1),
-        o("WAWebWamGlobals").Global.set($),
+        o("WAWebWamGlobals").Global.set(M),
         (o("WAWebWamGlobals").Global.commitOnSet = !0),
         Object.keys(n).forEach(function (e) {
           return o("WAWebWamUtils").maybeForwardWamAttributeToJestE2e(
@@ -279,52 +370,53 @@ __d(
         n
       );
     }
-    function H(e) {
+    function ae(e) {
       var t = e.flushWamBuffers,
         n = e.job;
       return (
-        T.push(n),
-        D
+        $.push(n),
+        P
           ? t !== "none"
-            ? ((M = !1),
-              (w = !0),
+            ? ((Q = !1),
+              (X = !0),
               self.setTimeout(function () {
-                return y.forceRunNow(t);
+                return v.forceRunNow(t);
               }, 1))
-            : y.onOrBefore(
+            : v.onOrBefore(
                 o("WAWebWamUtils").getInMemoryBufferingDurationInSecs() * 1e3,
               )
           : t === "realtime" && r("justknobx")._("3237")
             ? self.setTimeout(function () {
-                return y.forceRunNow("realtime");
+                return v.forceRunNow("realtime");
               }, 1)
-            : t !== "none" && (y.cancel(), (M = !0), (w = !1)),
-        N.promise
+            : t !== "none" && (v.cancel(), (Q = !0), (X = !1)),
+        K.promise
       );
     }
-    function G() {
-      ((D = !1), y.cancel());
-      var e = N;
-      return ((N = new (o("WAResolvable").Resolvable)()), e);
+    function ie() {
+      ((P = !1), v.cancel());
+      var e = K;
+      return ((K = new (o("WAResolvable").Resolvable)()), e);
     }
-    function z() {
-      ((D = !0),
-        (w = !1),
-        T.length > 0 &&
-          y.onOrBefore(
+    function le() {
+      ((P = !0),
+        (q = !0),
+        (X = !1),
+        $.length > 0 &&
+          v.onOrBefore(
             o("WAWebWamUtils").getInMemoryBufferingDurationInSecs() * 1e3,
           ),
-        M && ((M = !1), (w = !0), y.forceRunNow()));
+        Q && ((Q = !1), (X = !0), v.forceRunNow()));
     }
-    async function j(e) {
-      var t = w,
+    async function se(e) {
+      var t = X,
         n = !(e === "realtime" && r("justknobx")._("3237")),
-        a = n ? G() : null,
+        a = n ? ie() : null,
         i,
         l;
       if (e === "realtime") {
         i = ["realtime"];
-        var s = T.reduce(
+        var s = $.reduce(
           function (e, t) {
             var n = e[0],
               r = e[1];
@@ -337,169 +429,196 @@ __d(
           },
           [[], []],
         );
-        ((l = s[0]), (T = s[1]));
+        ((l = s[0]), ($ = s[1]));
       } else
-        ((i = ["regular", "realtime", "none"].concat(C)),
-          (l = [].concat(T)),
-          (T = []));
+        ((i = ["regular", "realtime", "none"].concat(S)),
+          (l = [].concat($)),
+          ($ = []));
       try {
-        var u = await V();
+        var u = await oe();
         if (e !== "realtime") {
           var c = await o("WAWebWamPrivateStats").maybeRotatePsIds();
           await Promise.all(
             c.map(function (e) {
-              return K(e, u);
+              return ue(e, u);
             }),
           );
         }
-        await Promise.all(
-          i.map(function (e) {
-            return Y({
-              forceFlushBuffers: t,
-              key: e,
-              localScopeLockedInGlobals: u,
-              toBeExecuted: l,
-            });
-          }),
+        var d = {
+          persistedEventCount: 0,
+          uploadEventCount: 0,
+          uploadStarted: !1,
+          writeFailed: !1,
+        };
+        return (
+          await Promise.all(
+            i.map(function (e) {
+              return me({
+                forceFlushBuffers: t,
+                key: e,
+                localScopeLockedInGlobals: u,
+                passCounts: d,
+                toBeExecuted: l,
+              });
+            }),
+          ),
+          j(d),
+          d
         );
       } finally {
-        n && (a == null || a.resolve(), z());
+        n && (a == null || a.resolve(), le());
       }
     }
-    async function K(e, t) {
-      return (await J(e, t), (k[e] = await Q(e, t)), k[e]);
+    async function ue(e, t, n) {
+      var r = await _e(e, t);
+      return (n == null || n(r), (D[e] = await ce(e, t)), D[e]);
     }
-    async function Q(e, t) {
+    async function ce(e, t) {
       return new (o("WAWebWamLibContext").WamContext)(
         e,
-        await r("WAWebWamStorage").getNextSequenceNumberForStream(S),
+        await r("WAWebWamStorage").getNextSequenceNumberForStream(E),
         t,
       );
     }
-    async function X(e, t) {
+    async function de(e, t) {
       var n,
-        r = (n = k[e]) != null ? n : await Q(e, t);
-      return ((k[e] = r), r);
+        r = (n = D[e]) != null ? n : await ce(e, t);
+      return ((D[e] = r), r);
     }
-    async function Y(e) {
+    async function me(e) {
       var t = e.forceFlushBuffers,
         n = e.key,
         a = e.localScopeLockedInGlobals,
-        i = e.toBeExecuted,
-        l = o("WAWebWamUtils").getChannelFromBufferKey(n),
-        s;
+        i = e.passCounts,
+        l = e.toBeExecuted,
+        s = o("WAWebWamUtils").getChannelFromBufferKey(n),
+        u;
       try {
-        s = await X(n, a);
+        u = await de(n, a);
       } catch (e) {
-        var u,
-          c = r("getErrorSafe")(e);
-        o("WALogger").WARN(
-          d ||
-            (d = babelHelpers.taggedTemplateLiteralLoose([
+        var c,
+          d = r("getErrorSafe")(e);
+        (o("WALogger").WARN(
+          _ ||
+            (_ = babelHelpers.taggedTemplateLiteralLoose([
               "[wam] executePendingForContext failed to get context ",
               "",
             ])),
-          String((u = c.stack) != null ? u : c),
-        );
+          String((c = d.stack) != null ? c : d),
+        ),
+          (i.writeFailed = !0));
         return;
       }
+      var m = 0,
+        p = 0,
+        g = function (t) {
+          ((i.persistedEventCount += t ? p : 0),
+            (i.writeFailed = i.writeFailed || !t),
+            (p = 0));
+        };
       try {
-        for (var p = 0; p < i.length; p++) {
-          if (s.size() > o("WAWebWamConstants").WAM_MAX_BUFFER_SIZE) {
-            var _ = await K(n, a);
-            if (_ == null) break;
-            s = _;
+        for (var h = 0; h < l.length; h++) {
+          if (u.size() > o("WAWebWamConstants").WAM_MAX_BUFFER_SIZE) {
+            var y = await ue(n, a, g);
+            if (y == null) break;
+            u = y;
           }
-          var f = i[p];
-          if (Array.isArray(f)) {
-            var h = f[0],
-              y = f[1],
-              C = l === "realtime" ? "regular" : l;
-            h.channels.includes(C) &&
-              ((a[h.name] = y), s.set(h.id, y), q(h, y));
+          var C = l[h];
+          if (Array.isArray(C)) {
+            var v = C[0],
+              S = C[1],
+              R = s === "realtime" ? "regular" : s;
+            v.channels.includes(R) &&
+              ((a[v.name] = S), u.set(v.id, S), ne(v, S));
           } else {
-            var g = f;
-            (((g.wamChannel === "regular" || g.wamChannel === "realtime") &&
-              g.wamChannel === l) ||
-              (g.wamChannel === "private" &&
+            var b = C;
+            (((b.wamChannel === "regular" || b.wamChannel === "realtime") &&
+              b.wamChannel === s) ||
+              (b.wamChannel === "private" &&
                 n ===
                   o("WAWebWamPrivateStats").getPrivateStatsKeyFromInt(
-                    g.privateStatsIdInt,
+                    b.privateStatsIdInt,
                   ))) &&
-              s.write(g);
+              (u.write(b), m++, p++);
           }
         }
-        var b = o("WATimeUtils").unixTimeWithoutClockSkewCorrection();
-        if (
-          s.eventsWritten > 0 &&
-          (t ||
-            s.size() > o("WAWebWamConstants").WAM_MAX_BUFFER_SIZE ||
-            b >= I + o("WAWebWamUtils").getBufferRotateIntervalInSecs() ||
-            !x)
-        ) {
-          var v = o("WAWebUserPrefsIsLoggedIn").isLoggedIn();
-          if (!v) {
-            s.buffer.size() > o("WAWebWamConstants").WAM_MAX_BUFFER_SIZE
-              ? (k[n] = null)
-              : await J(n, a);
+        if (pe(u, t)) {
+          var L = o("WAWebUserPrefsIsLoggedIn").isLoggedIn();
+          if (!L) {
+            u.buffer.size() > o("WAWebWamConstants").WAM_MAX_BUFFER_SIZE
+              ? ((D[n] = null), (i.writeFailed = !0))
+              : await _e(n, a);
             return;
           }
-          await Z(n);
-        } else await J(n, a);
+          ((i.uploadStarted = !0), (i.uploadEventCount += m), await fe(n));
+        } else g(await _e(n, a));
       } catch (e) {
-        var S,
-          R = r("getErrorSafe")(e);
+        var E,
+          k = r("getErrorSafe")(e);
         (o("WALogger").WARN(
-          m ||
-            (m = babelHelpers.taggedTemplateLiteralLoose([
+          f ||
+            (f = babelHelpers.taggedTemplateLiteralLoose([
               "[wam] _executePending error ",
               "",
             ])),
-          String((S = R.stack) != null ? S : R),
+          String((E = k.stack) != null ? E : k),
         ),
           o("WAWebCrashlog").upload({ reason: "wam-error" }),
           new (o("WAWebWamClientErrorsWamEvent").WamClientErrorsWamEvent)({
             wamClientBufferDropErrorCount: 1,
           }).commit(),
-          (k[n] = null));
+          (D[n] = null),
+          (i.writeFailed = !0));
       }
     }
-    async function J(e, t) {
-      if (k[e]) {
-        var n = k[e].stringBuffer();
-        if (n) {
-          var a = r("nullthrows")(k[e]).unsavedPortion;
-          if (!(a && a.eventsWritten === 0)) {
-            var i = r("nullthrows")(k[e]).saveKey;
-            try {
-              if (a) {
-                var l = await r("WAWebWamStorage").update(i, e, n);
-                if (!k[e]) return;
-                if (l) r("nullthrows")(k[e]).unsavedPortion = await Q(e, t);
-                else {
-                  ((k[e] = k[e].unsavedPortion), await J(e, t));
-                  return;
-                }
-              } else {
-                if ((await r("WAWebWamStorage").add(i, e, n), !k[e])) return;
-                r("nullthrows")(k[e]).unsavedPortion = await Q(e, t);
-              }
-            } catch (e) {
-              var s = r("getErrorSafe")(e);
-              o("WALogger").WARN(
-                p ||
-                  (p = babelHelpers.taggedTemplateLiteralLoose([
-                    "[wam] save WamStorage failed to save ",
-                    "",
-                  ])),
-                String(s),
-              );
-            }
-          }
+    function pe(e, t) {
+      var n = o("WATimeUtils").unixTimeWithoutClockSkewCorrection();
+      return (
+        e.eventsWritten > 0 &&
+        (t ||
+          e.size() > o("WAWebWamConstants").WAM_MAX_BUFFER_SIZE ||
+          n >= x + o("WAWebWamUtils").getBufferRotateIntervalInSecs() ||
+          !N) &&
+        z()
+      );
+    }
+    async function _e(e, t) {
+      if (!D[e]) return !0;
+      var n = D[e].stringBuffer();
+      if (!n) return !0;
+      var a = r("nullthrows")(D[e]).unsavedPortion;
+      if (a && a.eventsWritten === 0) return !0;
+      var i = r("nullthrows")(D[e]).saveKey;
+      try {
+        if (a) {
+          var l = await r("WAWebWamStorage").update(i, e, n);
+          if (!D[e]) return l;
+          if (l) r("nullthrows")(D[e]).unsavedPortion = await ce(e, t);
+          else return ((D[e] = D[e].unsavedPortion), await _e(e, t));
+        } else {
+          var s = await r("WAWebWamStorage").add(i, e, n);
+          return (
+            D[e] && (r("nullthrows")(D[e]).unsavedPortion = await ce(e, t)),
+            s
+          );
         }
+        return !0;
+      } catch (e) {
+        var u = r("getErrorSafe")(e);
+        return (
+          o("WALogger").WARN(
+            g ||
+              (g = babelHelpers.taggedTemplateLiteralLoose([
+                "[wam] save WamStorage failed to save ",
+                "",
+              ])),
+            String(u),
+          ),
+          !1
+        );
       }
     }
-    async function Z(e) {
+    async function fe(e) {
       var t;
       try {
         t = await r("WAWebWamStorage").deleteAll(e);
@@ -507,8 +626,8 @@ __d(
         var n = r("getErrorSafe")(e);
         ((t = {}),
           o("WALogger").WARN(
-            _ ||
-              (_ = babelHelpers.taggedTemplateLiteralLoose([
+            h ||
+              (h = babelHelpers.taggedTemplateLiteralLoose([
                 "[wam] sendAllLogs failed to read because ",
                 "",
               ])),
@@ -516,26 +635,26 @@ __d(
           ));
       }
       var a = t;
-      if (k[e]) {
-        k[e].unsavedPortion &&
-          !(k[e].saveKey in a) &&
-          (k[e] = k[e].unsavedPortion);
-        var i = r("nullthrows")(k[e]).saveKey;
-        a[i] = r("nullthrows")(k[e]).stringBuffer();
+      if (D[e]) {
+        D[e].unsavedPortion &&
+          !(D[e].saveKey in a) &&
+          (D[e] = D[e].unsavedPortion);
+        var i = r("nullthrows")(D[e]).saveKey;
+        a[i] = r("nullthrows")(D[e]).stringBuffer();
       }
       var l = await Promise.all(
           Object.entries(a).map(function (t) {
             var n = t[0],
               r = t[1];
-            return ee(r, n, o("WAWebWamUtils").getChannelFromBufferKey(e));
+            return ge(r, n, o("WAWebWamUtils").getChannelFromBufferKey(e));
           }),
         ),
         s = l.filter(Boolean);
       if (
         (s.length !== l.length &&
-          ((I = o("WATimeUtils").unixTimeWithoutClockSkewCorrection()),
-          (x = !0)),
-        k[e] && !s.includes(k[e].saveKey) && (k[e] = null),
+          ((x = o("WATimeUtils").unixTimeWithoutClockSkewCorrection()),
+          (N = !0)),
+        D[e] && !s.includes(D[e].saveKey) && (D[e] = null),
         s.length !== 0)
       ) {
         var u = r("sumBy")(s, function (e) {
@@ -548,21 +667,21 @@ __d(
                   await r("WAWebWamStorage").add(t, e, a[t]);
                 } catch (e) {
                   o("WALogger").WARN(
-                    f ||
-                      (f = babelHelpers.taggedTemplateLiteralLoose([
+                    y ||
+                      (y = babelHelpers.taggedTemplateLiteralLoose([
                         "sendAllLogs: adding to WamStorage failed",
                       ])),
                   );
                 }
               }),
             )
-          : ((k[e] = null),
+          : ((D[e] = null),
             new (o("WAWebWamClientErrorsWamEvent").WamClientErrorsWamEvent)({
               wamClientBufferDropErrorCount: 1,
             }).commit(),
             o("WALogger").WARN(
-              g ||
-                (g = babelHelpers.taggedTemplateLiteralLoose([
+              C ||
+                (C = babelHelpers.taggedTemplateLiteralLoose([
                   "wam dropped ",
                   " buffers! (",
                   " bytes)",
@@ -572,7 +691,7 @@ __d(
             ));
       }
     }
-    async function ee(e, t, n) {
+    async function ge(e, t, n) {
       return e === "" || e[0] === "["
         ? Promise.resolve(void 0)
         : o("WAWebWamUtils").isWamBufferTooBigToUpload(e)
@@ -581,30 +700,34 @@ __d(
             }).commit(),
             Promise.resolve(void 0))
           : n === "private"
-            ? h.load().then(function (n) {
+            ? b.load().then(function (n) {
                 return n(e, t);
               })
             : r("WAWebUploadStatsBackend")(e, t);
     }
-    var te = new Map([
+    var he = new Map([
       ["sandcastle", "dev"],
       ["trunkstable", "C1"],
     ]);
-    function ne() {
+    function ye() {
       var e = r("gkx")("26256");
       if (e) return "jest-e2e";
       if (!r("isStringNullOrEmpty")(o("WAWebBuildConstants").PUSH_PHASE)) {
         var t;
-        return (t = te.get(o("WAWebBuildConstants").PUSH_PHASE)) != null
+        return (t = he.get(o("WAWebBuildConstants").PUSH_PHASE)) != null
           ? t
           : o("WAWebBuildConstants").PUSH_PHASE;
       }
     }
-    ((l.Wam = R),
-      (l.initWamRuntime = L),
-      (l.getSerializedAbKey2 = P),
-      (l.sendAllLogs = Z),
-      (l.getPushPhase = ne));
+    ((l.Wam = k),
+      (l.initWamRuntime = I),
+      (l.getSerializedAbKey2 = w),
+      (l.getPendingWamEventCount = A),
+      (l.addWamPassListener = O),
+      (l.saveWamQueueWithoutUpload = V),
+      (l.setWamUploadAllowedCheck = G),
+      (l.sendAllLogs = fe),
+      (l.getPushPhase = ye));
   },
   98,
 );

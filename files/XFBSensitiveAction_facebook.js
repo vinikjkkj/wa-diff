@@ -66,6 +66,7 @@ __d(
         "IAF_RESTRICTION",
         "IDENTITY_VAULT_UPDATE",
         "IDV_SUBMISSION",
+        "IG_STORY_MEDIA_CREATED",
         "IG_USER_CHANGE_PRIVACY",
         "LLM_DECISION",
         "LOCALE_CHANGE",

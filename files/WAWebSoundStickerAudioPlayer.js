@@ -9,50 +9,56 @@ __d(
     "WAWebMediaLoad",
     "WAWebMmsMediaTypes",
     "WAWebMsgModelPropUtils",
+    "WAWebNewsletterMetadataCollection",
+    "WAWebNewsletterMetadataGetters",
     "WAWebPttAudioChannels",
     "WAWebSoundStickerAudioValidation",
     "WAWebSoundStickerGating",
     "WAWebSoundStickerLimits",
     "WAWebSoundStickerUtils",
     "WAWebStartMediaDownloadQpl",
+    "WAWebStickerSoundDuration",
     "WAWebUserPrefsGeneral",
+    "WAWebWamEnumDownloadOriginType",
     "err",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
       s,
-      u = 20,
-      c = 300 * 1e3,
-      d = 500,
-      m = new Set(),
-      p = new Map(),
+      u,
+      c = 20,
+      d = 300 * 1e3,
+      m = 500,
+      p = new Set(),
       _ = new Map(),
       f = new Map(),
       g = new Map(),
-      h = null,
-      y = 0,
-      C = null;
-    function b() {
-      return h;
+      h = new Map(),
+      y = new Map(),
+      C = null,
+      b = 0,
+      v = null;
+    function S() {
+      return C;
     }
-    function v(e) {
+    function R(e) {
       return (
-        m.add(e),
+        p.add(e),
         function () {
-          m.delete(e);
+          p.delete(e);
         }
       );
     }
-    function S(t, n) {
+    function L(t, n) {
       var a = n.onStart,
         i = n.onUnavailable,
         l = t.id.toString();
-      if (h === l) {
-        E();
+      if (C === l) {
+        P();
         return;
       }
-      E();
+      P();
       var s = t.stickerAudio,
         u = s == null ? void 0 : s.filehash;
       if (
@@ -64,21 +70,21 @@ __d(
         i();
         return;
       }
-      var c = ++y,
+      var c = ++b,
         d = new Audio();
-      k(l);
+      M(l);
       var m = function () {
-          c === y && (E(), i());
+          c === b && (P(), i());
         },
-        p = _.get(u);
+        p = f.get(u);
       if (p != null) {
-        I({ attempt: c, audio: d, url: p, onStart: a, fail: m });
+        w({ attempt: c, audio: d, url: p, onStart: a, fail: m });
         return;
       }
       (d.load(),
-        T(t, s, { isPreload: !1 }).then(
+        F(s, babelHelpers.extends({}, A(t), { isPreload: !1 })).then(
           function (e) {
-            c === y && I({ attempt: c, audio: d, url: e, onStart: a, fail: m });
+            c === b && w({ attempt: c, audio: d, url: e, onStart: a, fail: m });
           },
           function (t) {
             (o("WALogger")
@@ -95,196 +101,318 @@ __d(
           },
         ));
     }
-    function R(e) {
+    function E(e, t, n) {
+      var a = n.onStart,
+        i = n.onUnavailable;
+      if (C === e) {
+        P();
+        return;
+      }
+      if (
+        (P(), !o("WAWebSoundStickerGating").isSoundStickerPlaybackEnabled())
+      ) {
+        i();
+        return;
+      }
+      var l = ++b,
+        u = new Audio();
+      M(e);
+      var c = function () {
+        l === b && (P(), i());
+      };
+      (u.load(),
+        o("WAWebMediaLoad")
+          .transcode(
+            t.blob,
+            t.mimetype,
+            o("WAWebSoundStickerLimits").getSoundStickerFallbackDecodeOptions(),
+          )
+          .then(
+            function (e) {
+              var t = URL.createObjectURL(e);
+              if (l !== b) {
+                URL.revokeObjectURL(t);
+                return;
+              }
+              w({
+                attempt: l,
+                audio: u,
+                url: t,
+                onStart: a,
+                fail: c,
+                revokeUrlOnRelease: !0,
+              });
+            },
+            function (e) {
+              (o("WALogger")
+                .WARN(
+                  s ||
+                    (s = babelHelpers.taggedTemplateLiteralLoose([
+                      "[sound-sticker] imported clip unavailable: ",
+                      "",
+                    ])),
+                  r("getErrorSafe")(e).message,
+                )
+                .sendLogs("sound-sticker-imported-clip-unavailable", {
+                  sampling: 0.01,
+                }),
+                c());
+            },
+          ));
+    }
+    function k(e) {
       var t = e.stickerAudio,
         n = t == null ? void 0 : t.filehash;
       t == null ||
         n == null ||
-        $(n) ||
+        W(n) ||
         !o("WAWebSoundStickerGating").isSoundStickerPlaybackEnabled() ||
         !o("WAWebSoundStickerUtils").isSoundStickerPlayable(e) ||
         !o("WAWebUserPrefsGeneral").getAutoDownloadAudio() ||
-        e.id.remote.isNewsletter() ||
         t.size <= 0 ||
         t.size >=
           o("WAWebMediaAutoDownloadQueue").AUDIO_AUTO_DOWNLOAD_SIZE_LIMIT ||
         !o("WAWebMsgModelPropUtils").isTrustedForAutoDownload(e) ||
-        T(e, t, { isPreload: !0 }).catch(function (e) {
-          (o("WALogger")
-            .WARN(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
-                  "[sound-sticker] prefetch failed: ",
-                  "",
-                ])),
-              r("getErrorSafe")(e).message,
-            )
-            .sendLogs("sound-sticker-prefetch-failed", { sampling: 0.01 }),
-            f.set(n, o("WATimeUtils").unixTimeMs()));
-        });
+        !x(e) ||
+        F(t, babelHelpers.extends({}, A(e), { isPreload: !0 })).catch(
+          function (e) {
+            (o("WALogger")
+              .WARN(
+                u ||
+                  (u = babelHelpers.taggedTemplateLiteralLoose([
+                    "[sound-sticker] prefetch failed: ",
+                    "",
+                  ])),
+                r("getErrorSafe")(e).message,
+              )
+              .sendLogs("sound-sticker-prefetch-failed", { sampling: 0.01 }),
+              h.set(n, o("WATimeUtils").unixTimeMs()));
+          },
+        );
     }
-    function L(e) {
+    async function I(e) {
+      var t = e.stickerAudio,
+        n = t == null ? void 0 : t.filehash;
+      if (t == null || n == null) throw r("err")("missing sticker audio");
+      return (
+        await F(t, babelHelpers.extends({}, A(e), { isPreload: !1 })),
+        D(n)
+      );
+    }
+    async function T(e) {
+      var t = e.filehash;
+      if (t == null) throw r("err")("missing sticker audio filehash");
+      return (
+        await F(e, {
+          type: o("WAWebSoundStickerUtils").isChannelStickerAudio(e)
+            ? o("WAWebMmsMediaTypes").MEDIA_TYPES.NEWSLETTER_AUDIO
+            : o("WAWebMmsMediaTypes").MEDIA_TYPES.AUDIO,
+          downloadOrigin: o("WAWebWamEnumDownloadOriginType")
+            .DOWNLOAD_ORIGIN_TYPE.STICKER_PICKER,
+          isPreload: !1,
+        }),
+        D(t)
+      );
+    }
+    function D(e) {
+      var t = g.get(e);
+      if (t == null) throw r("err")("missing checked sticker audio");
+      var n = o("WAWebStickerSoundDuration").readStickerSoundDurationMs(
+        new Uint8Array(t.audio),
+        t.mimetype,
+      );
+      if (n == null || n <= 0) throw r("err")("invalid clip duration");
+      return {
+        blob: new Blob([t.audio], { type: t.mimetype }),
+        filehash: e,
+        mimetype: t.mimetype,
+        durationMs: n,
+      };
+    }
+    function x(e) {
+      if (!e.id.remote.isNewsletter()) return !0;
+      var t = r("WAWebNewsletterMetadataCollection").get(e.id.remote);
+      return (
+        t != null &&
+        o("WAWebNewsletterMetadataGetters").getIsSubscribedOrOwned(t)
+      );
+    }
+    function $(e) {
       var t;
       return (
-        g.set(e, ((t = g.get(e)) != null ? t : 0) + 1),
+        y.set(e, ((t = y.get(e)) != null ? t : 0) + 1),
         function () {
           var t,
-            n = ((t = g.get(e)) != null ? t : 1) - 1;
+            n = ((t = y.get(e)) != null ? t : 1) - 1;
           if (n > 0) {
-            g.set(e, n);
+            y.set(e, n);
             return;
           }
-          (g.delete(e), h === e && E());
+          (y.delete(e), C === e && P());
         }
       );
     }
-    function E() {
-      y++;
-      var e = C;
-      ((C = null), e == null || e.release(), k(null));
+    function P() {
+      b++;
+      var e = v;
+      ((v = null), e == null || e.release(), M(null));
     }
-    function k(e) {
-      h !== e &&
-        ((h = e),
-        m.forEach(function (e) {
+    function N(e) {
+      C === e && P();
+    }
+    function M(e) {
+      C !== e &&
+        ((C = e),
+        p.forEach(function (e) {
           return e();
         }));
     }
-    function I(e) {
+    function w(e) {
       var t = e.attempt,
         n = e.audio,
         r = e.fail,
         a = e.onStart,
-        i = e.url,
-        l = o("WAWebPttAudioChannels").MainAudioChannel.registerMedia(n),
-        s = null,
-        u = function () {
+        i = e.revokeUrlOnRelease,
+        l = i === void 0 ? !1 : i,
+        s = e.url,
+        u = o("WAWebPttAudioChannels").MainAudioChannel.registerMedia(n),
+        c = null,
+        d = function () {
           var e;
-          ((e = C) == null ? void 0 : e.attempt) === t && E();
+          ((e = v) == null ? void 0 : e.attempt) === t && P();
         },
-        c = function () {
-          s == null &&
-            (s = self.setTimeout(
-              u,
-              o("WAWebSoundStickerUtils").getMaxStickerSoundDurationMs() + d,
+        p = function () {
+          c == null &&
+            (c = self.setTimeout(
+              d,
+              o("WAWebSoundStickerUtils").getMaxStickerSoundDurationMs() + m,
             ));
         };
-      (n.addEventListener("playing", c),
-        n.addEventListener("ended", u),
-        n.addEventListener("pause", u),
+      (n.addEventListener("playing", p),
+        n.addEventListener("ended", d),
+        n.addEventListener("pause", d),
         n.addEventListener("error", r),
-        (C = {
+        (v = {
           attempt: t,
           audio: n,
           release: function () {
-            (s != null && self.clearTimeout(s),
-              n.removeEventListener("playing", c),
-              n.removeEventListener("ended", u),
-              n.removeEventListener("pause", u),
+            (c != null && self.clearTimeout(c),
+              n.removeEventListener("playing", p),
+              n.removeEventListener("ended", d),
+              n.removeEventListener("pause", d),
               n.removeEventListener("error", r),
               n.pause(),
-              l());
+              u(),
+              l && URL.revokeObjectURL(s));
           },
         }),
-        (n.src = i),
+        (n.src = s),
         a(),
         n.play().catch(r));
     }
-    function T(e, t, n) {
-      var o = n.isPreload,
-        a = t.filehash;
-      if (a == null) return Promise.reject(r("err")("missing filehash"));
-      var i = p.get(a);
-      if (i != null)
-        return i.isPreload && !o
-          ? i.promise.catch(function () {
-              return T(e, t, { isPreload: !1 });
+    function A(e) {
+      return {
+        type: e.id.remote.isNewsletter()
+          ? o("WAWebMmsMediaTypes").MEDIA_TYPES.NEWSLETTER_AUDIO
+          : o("WAWebMmsMediaTypes").MEDIA_TYPES.AUDIO,
+        downloadOrigin: r("WAWebMediaGetDownloadOriginForMsg")(e),
+      };
+    }
+    function F(e, t) {
+      var n = t.downloadOrigin,
+        o = t.isPreload,
+        a = t.type,
+        i = e.filehash;
+      if (i == null) return Promise.reject(r("err")("missing filehash"));
+      var l = _.get(i);
+      if (l != null)
+        return l.isPreload && !o
+          ? l.promise.catch(function () {
+              return F(e, { downloadOrigin: n, type: a, isPreload: !1 });
             })
-          : i.promise;
-      var l = D(e, t, a, o).then(function (e) {
-        return (f.delete(a), _.set(a, e), P(), e);
+          : l.promise;
+      var s = O(e, i, o, a, n).then(function (e) {
+        return (h.delete(i), f.set(i, e), q(), e);
       });
       return (
-        l.catch(function () {
+        s.catch(function () {
           var e;
-          ((e = p.get(a)) == null ? void 0 : e.promise) === l && p.delete(a);
+          ((e = _.get(i)) == null ? void 0 : e.promise) === s && _.delete(i);
         }),
-        p.set(a, { isPreload: o, promise: l }),
-        l
+        _.set(i, { isPreload: o, promise: s }),
+        s
       );
     }
-    async function D(e, t, n, a) {
-      if (t.size > o("WAWebSoundStickerUtils").MAX_STICKER_AUDIO_BYTES)
+    async function O(e, t, n, a, i) {
+      if (e.size > o("WAWebSoundStickerUtils").MAX_STICKER_AUDIO_BYTES)
         throw r("err")("clip too large");
-      var i = o("WAWebStartMediaDownloadQpl").startMediaDownloadQpl({
+      var l = o("WAWebStartMediaDownloadQpl").startMediaDownloadQpl({
           entryPoint: "DownloadSoundStickerAudio",
         }),
-        l;
+        s;
       try {
-        l = await o(
+        s = await o(
           "WAWebDownloadManager",
         ).downloadManager.downloadAndMaybeDecrypt({
-          directPath: t.directPath,
-          encFilehash: t.encFilehash,
-          filehash: n,
-          mediaKey: t.mediaKey,
-          mediaKeyTimestamp: t.mediaKeyTimestamp,
-          mimetype: t.mimetype,
+          directPath: e.directPath,
+          encFilehash: e.encFilehash,
+          filehash: t,
+          mediaKey: e.mediaKey,
+          mediaKeyTimestamp: e.mediaKeyTimestamp,
+          mimetype: e.mimetype,
           isMimetypeAllowed: o("WAWebSoundStickerUtils")
             .isSoundStickerAudioMimetype,
           maxBytes: o(
             "WAWebSoundStickerLimits",
-          ).getStickerAudioDownloadMaxBytes(t.size),
+          ).getStickerAudioDownloadMaxBytes(e.size),
           signal: new AbortController().signal,
-          type: e.id.remote.isNewsletter()
-            ? o("WAWebMmsMediaTypes").MEDIA_TYPES.NEWSLETTER_AUDIO
-            : o("WAWebMmsMediaTypes").MEDIA_TYPES.AUDIO,
+          type: a,
           userDownloadAttemptCount: 0,
-          isPreload: a,
-          downloadQpl: i,
-          downloadOrigin: r("WAWebMediaGetDownloadOriginForMsg")(e),
+          isPreload: n,
+          downloadQpl: l,
+          downloadOrigin: i,
         });
       } catch (e) {
         throw (
-          i.endFailWithError("download_failed", r("getErrorSafe")(e).message),
+          l.endFailWithError("download_failed", r("getErrorSafe")(e).message),
           e
         );
       }
-      if (l.byteLength > o("WAWebSoundStickerUtils").MAX_STICKER_AUDIO_BYTES)
+      if (s.byteLength > o("WAWebSoundStickerUtils").MAX_STICKER_AUDIO_BYTES)
         throw (
-          i.endFail("invalid_sticker_audio", {
+          l.endFail("invalid_sticker_audio", {
             string: { earlyExitReason: "invalid_sticker_audio" },
           }),
           r("err")("invalid clip")
         );
-      var s;
+      var u;
       try {
-        s = await o("WAWebSoundStickerAudioValidation").checkSoundStickerAudio({
-          input: l,
-          mimetype: t.mimetype,
-          downloadQpl: i,
+        u = await o("WAWebSoundStickerAudioValidation").checkSoundStickerAudio({
+          input: s,
+          mimetype: e.mimetype,
+          downloadQpl: l,
         });
       } catch (e) {
         throw (
-          i.endFailWithError(
+          l.endFailWithError(
             "invalid_sticker_audio",
             r("getErrorSafe")(e).message,
           ),
           e
         );
       }
-      var u;
+      var c;
       try {
-        u = await x(s);
+        c = await B(u);
       } catch (e) {
         throw (
-          i.endFailWithError("transcode_failed", r("getErrorSafe")(e).message),
+          l.endFailWithError("transcode_failed", r("getErrorSafe")(e).message),
           e
         );
       }
-      return (i.endSuccess(), URL.createObjectURL(u));
+      return (g.set(t, u), l.endSuccess(), URL.createObjectURL(c));
     }
-    function x(e) {
+    function B(e) {
       var t = e.audio,
         n = e.mimetype;
       return o("WAWebMediaLoad").transcode(
@@ -293,20 +421,20 @@ __d(
         o("WAWebSoundStickerLimits").getSoundStickerFallbackDecodeOptions(),
       );
     }
-    function $(e) {
-      var t = f.get(e);
-      return t != null && o("WATimeUtils").unixTimeMs() - t < c;
+    function W(e) {
+      var t = h.get(e);
+      return t != null && o("WATimeUtils").unixTimeMs() - t < d;
     }
-    function P() {
-      for (var e of _) {
+    function q() {
+      for (var e of f) {
         var t = e[0],
           n = e[1];
-        if (_.size <= u) return;
-        (p.delete(t), _.delete(t), N(n));
+        if (f.size <= c) return;
+        (_.delete(t), f.delete(t), g.delete(t), U(n));
       }
     }
-    function N(e) {
-      var t = C;
+    function U(e) {
+      var t = v;
       if (t == null || t.audio.src !== e) {
         URL.revokeObjectURL(e);
         return;
@@ -319,12 +447,16 @@ __d(
       (t.audio.addEventListener("ended", n),
         t.audio.addEventListener("pause", n));
     }
-    ((l.getPlayingSoundStickerKey = b),
-      (l.subscribeToSoundStickerPlayback = v),
-      (l.toggleSoundSticker = S),
-      (l.prefetchSoundSticker = R),
-      (l.retainSoundStickerView = L),
-      (l.stopSoundSticker = E));
+    ((l.getPlayingSoundStickerKey = S),
+      (l.subscribeToSoundStickerPlayback = R),
+      (l.toggleSoundSticker = L),
+      (l.toggleSoundStickerClip = E),
+      (l.prefetchSoundSticker = k),
+      (l.getSoundStickerClipForUpload = I),
+      (l.getSavedSoundStickerClipForUpload = T),
+      (l.retainSoundStickerView = $),
+      (l.stopSoundSticker = P),
+      (l.stopSoundStickerIfPlaying = N));
   },
   98,
 );

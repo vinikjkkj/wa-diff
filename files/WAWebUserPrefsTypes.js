@@ -69,20 +69,25 @@ __d(
         e.KEYS.GLOBAL_STATUS_SOUNDS_ENABLED,
       ],
       f = s.Mirrored(["CPF", "CNPJ", "EMAIL", "PHONE", "EVP"]),
-      g = s.Mirrored(["PEER", "HISTORY"]),
-      h = s({
+      g = s({
         PIX_KEY: "pix_key",
         CLABE: "CLABE",
         ID_PAYMENT_ACCOUNT: "IDPAYMENTACCOUNT",
       }),
-      y = s.Mirrored(["ACTIVE", "INACTIVE"]),
-      C = s.Mirrored(["HIDDEN", "VISIBLE"]),
-      b = s.Mirrored(["NONE", "FIRST_WARNING", "SECOND_WARNING", "CAPPED"]),
-      v = s.Mirrored([
+      h = s.Mirrored(["ACTIVE", "INACTIVE"]),
+      y = s.Mirrored(["HIDDEN", "VISIBLE"]),
+      C = s.Mirrored(["NONE", "FIRST_WARNING", "SECOND_WARNING", "CAPPED"]),
+      b = s.Mirrored([
         "NOT_ELIGIBLE",
         "ELIGIBLE",
         "ACTIVE_IN_CURRENT_CYCLE",
         "EXHAUSTED",
+      ]),
+      v = s.Mirrored([
+        "NOT_ELIGIBLE",
+        "NOT_ACTIVE",
+        "ACTIVE",
+        "ACTIVE_UPGRADE_AVAILABLE",
       ]),
       S = s.Mirrored([
         "NOT_ELIGIBLE",
@@ -90,14 +95,8 @@ __d(
         "ACTIVE",
         "ACTIVE_UPGRADE_AVAILABLE",
       ]),
-      R = s.Mirrored([
-        "NOT_ELIGIBLE",
-        "NOT_ACTIVE",
-        "ACTIVE",
-        "ACTIVE_UPGRADE_AVAILABLE",
-      ]),
-      L = s.Mirrored(["UNKNOWN", "MP4B"]),
-      E = s.Mirrored([
+      R = s.Mirrored(["UNKNOWN", "MP4B"]),
+      L = s.Mirrored([
         "DEFAULT",
         "BIZ_QUALITY",
         "BIZ_COMMERCE_VIOLATION_ADULT",
@@ -118,7 +117,7 @@ __d(
         "WEB_COMPANION_ONLY",
         "RESTRICT_ALL_COMPANIONS",
       ]),
-      k = s.Mirrored(["BR_PAY_PRIVACY_POLICY"]);
+      E = s.Mirrored(["BR_PAY_PRIVACY_POLICY"]);
     ((l.NonCriticalDataSyncStatusType = u),
       (l.RecentStickerInitializedStatusType = c),
       (l.HistorySyncSingleChunkStatusType = d),
@@ -126,17 +125,16 @@ __d(
       (l.TS_PRESERVE_KEYS = p),
       (l.LS_PRESERVE_USER_KEYS = _),
       (l.PixKeyType = f),
-      (l.LidMigrationSource = g),
-      (l.WACustomPaymentMethodType = h),
-      (l.PaymentPartnerStatusType = y),
-      (l.ReachoutTimelockState = C),
-      (l.NewChatMessageCappingStatusType = b),
-      (l.NewChatMessageCappingOTEStatusType = v),
-      (l.NewChatMessageCappingMVStatusType = S),
-      (l.NewChatMessageCappingSubscriptionStatusType = R),
-      (l.NewChatMessageCappingSubscriptionName = L),
-      (l.ReachoutTimelockEnforcementType = E),
-      (l.PaymentNotice = k));
+      (l.WACustomPaymentMethodType = g),
+      (l.PaymentPartnerStatusType = h),
+      (l.ReachoutTimelockState = y),
+      (l.NewChatMessageCappingStatusType = C),
+      (l.NewChatMessageCappingOTEStatusType = b),
+      (l.NewChatMessageCappingMVStatusType = v),
+      (l.NewChatMessageCappingSubscriptionStatusType = S),
+      (l.NewChatMessageCappingSubscriptionName = R),
+      (l.ReachoutTimelockEnforcementType = L),
+      (l.PaymentNotice = E));
   },
   98,
 );

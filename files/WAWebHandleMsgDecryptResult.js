@@ -32,19 +32,20 @@ __d(
         m = t.node,
         p = t.releaseCheckpointHold,
         _ = p === void 0 ? r("WAWebNoop") : p,
-        f = s.encs,
-        g = s.msgBotInfo,
-        h = s.msgInfo,
-        y = s.msgMeta,
-        C = h.externalId,
-        b = 1;
+        f = t.windowsIngressSocketId,
+        g = s.encs,
+        h = s.msgBotInfo,
+        y = s.msgInfo,
+        C = s.msgMeta,
+        b = y.externalId,
+        v = 1;
       if (a.result === o("WAWebHandleMsgTypes").E2EProcessResult.DEFERRED)
         return (
           _(),
           o("WAWebDBReportingTokenUtils").maybeStoreReportingTag({
             msgKey: d,
-            stanzaId: h.externalId,
-            msgTs: h.ts,
+            stanzaId: y.externalId,
+            msgTs: y.ts,
             incomingMsgReportingTokenInfo: s.reportingTokenInfo,
           }),
           await o("WAWebHandleDeferredBotOrphan").handleDeferredBotOrphan({
@@ -55,31 +56,31 @@ __d(
           }),
           !1
         );
-      (h.offline != null &&
+      (y.offline != null &&
         o(
           "WAWebOfflineHandler",
         ).OfflineMessageHandler.processMessageDecryptResult(a.result),
         n("cr:22371") == null ||
-          n("cr:22371").noteWindowsDecryptResult(h, a.result, f),
+          n("cr:22371").noteWindowsDecryptResult(y, a.result, g, f),
         a.result !== o("WAWebHandleMsgTypes").E2EProcessResult.SUCCESS &&
           o("WAWebDBReportingTokenUtils").maybeStoreReportingTag({
             msgKey: d,
-            stanzaId: h.externalId,
-            msgTs: h.ts,
+            stanzaId: y.externalId,
+            msgTs: y.ts,
             incomingMsgReportingTokenInfo: s.reportingTokenInfo,
           }));
-      var v = c(s);
+      var S = c(s);
       e: {
-        var S = o("WAWebIncomingMsgReceiptPlan").getIncomingMsgReceiptPlan({
-          canNack: v,
+        var R = o("WAWebIncomingMsgReceiptPlan").getIncomingMsgReceiptPlan({
+          canNack: S,
           decryptResult: a,
           deferCheckpointUntilMessageStaged: l,
-          msgInfo: h,
-          msgMeta: y,
+          msgInfo: y,
+          msgMeta: C,
           sendsGroupAgentDeliveryReceipt: u(s, a),
         });
         if (
-          S ===
+          R ===
           o("WAWebIncomingMsgReceiptPlan").IncomingMsgReceiptPlan
             .AggregateDuplicateCheck
         ) {
@@ -89,36 +90,36 @@ __d(
               [
                 {
                   duplicateMsgReceiptInfo: {
-                    externalId: h.externalId,
-                    from: o("WAWebMsgProcessingApiUtils").getFrom(h),
-                    author: h.author,
-                    msgInfo: h,
-                    msgMeta: y,
-                    msgBotInfo: g,
-                    enc: a.failedEnc || f[0],
-                    hasHideFailEnc: f.some(function (e) {
+                    externalId: y.externalId,
+                    from: o("WAWebMsgProcessingApiUtils").getFrom(y),
+                    author: y.author,
+                    msgInfo: y,
+                    msgMeta: C,
+                    msgBotInfo: h,
+                    enc: a.failedEnc || g[0],
+                    hasHideFailEnc: g.some(function (e) {
                       return e.hideFail;
                     }),
-                    msgReceivedTimes: b,
+                    msgReceivedTimes: v,
                   },
                 },
               ],
-              h.offline == null,
+              y.offline == null,
             );
           break e;
         }
         if (
-          S === o("WAWebIncomingMsgReceiptPlan").IncomingMsgReceiptPlan.SendNow
+          R === o("WAWebIncomingMsgReceiptPlan").IncomingMsgReceiptPlan.SendNow
         ) {
           l &&
             o("WAWebGetMessageCache")
               .getMessageCache()
               .releaseCheckpointHoldsOfStagedRow(d);
-          var R = o("WAWebMessageReceiveFlow")
+          var L = o("WAWebMessageReceiveFlow")
             .trackMessageReceiveReceipt(
-              C,
-              o("WAWebHandleMsgSendReceipt").sendReceipt(h, y, a, {
-                canNack: v,
+              b,
+              o("WAWebHandleMsgSendReceipt").sendReceipt(y, C, a, {
+                canNack: S,
                 sendsGroupAgentDeliveryReceipt: u(s, a),
               }),
               a.result,
@@ -137,11 +138,11 @@ __d(
                 !1
               );
             });
-          if (l && !(await R)) return !0;
+          if (l && !(await L)) return !0;
           break e;
         }
         if (
-          S ===
+          R ===
           o("WAWebIncomingMsgReceiptPlan").IncomingMsgReceiptPlan
             .AggregateDeliveryReceipt
         ) {
@@ -151,14 +152,14 @@ __d(
               [
                 {
                   receiptInfo: {
-                    externalId: h.externalId,
-                    from: o("WAWebMsgProcessingApiUtils").getFrom(h),
-                    author: h.author,
+                    externalId: y.externalId,
+                    from: o("WAWebMsgProcessingApiUtils").getFrom(y),
+                    author: y.author,
                     receiptClass: o(
                       "WAWebDeliveryReceiptClassUtils",
                     ).getDeliveryReceiptClass(
-                      o("WAWebMsgProcessingApiUtils").getFrom(h),
-                      y,
+                      o("WAWebMsgProcessingApiUtils").getFrom(y),
+                      C,
                     ),
                   },
                 },
@@ -168,7 +169,7 @@ __d(
           break e;
         }
         if (
-          S ===
+          R ===
           o("WAWebIncomingMsgReceiptPlan").IncomingMsgReceiptPlan
             .AggregateRetryReceipt
         ) {
@@ -179,13 +180,13 @@ __d(
                 {
                   retryReceiptInfo: {
                     decryptResult: a,
-                    externalId: h.externalId,
-                    msgInfo: h,
-                    msgMeta: y,
+                    externalId: y.externalId,
+                    msgInfo: y,
+                    msgMeta: C,
                     send: function (t) {
                       return o("WAWebHandleMsgSendReceipt").sendReceipt(
-                        h,
                         y,
+                        C,
                         a,
                         t,
                       );
@@ -199,7 +200,7 @@ __d(
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            S,
+            R,
         );
       }
       return !1;

@@ -15,46 +15,50 @@ __d(
     var e,
       s,
       u = s || (s = o("react"));
-    function c(t, n, a, i, l) {
+    function c(t, n, a, i, l, s) {
       if (
         (l === void 0 &&
           (l = o("WAWebHatchFrontendGating").isHatchPeerPairingCardEnabled),
-        !!l())
+        !l())
       ) {
-        var s = m(),
-          c = s.identity;
-        if (c == null) {
-          o("WALogger").WARN(
-            e ||
-              (e = babelHelpers.taggedTemplateLiteralLoose([
-                "[hatch-peer-invite] connect step skipped: linked Muse unknown",
-              ])),
-          );
-          return;
-        }
-        var d = function () {
-          return l() && p(s, m());
-        };
-        if (
-          o("WAWebHatchPeerInviteLocalState").hasSeenHatchPeerConnectIntro(c)
-        ) {
-          i(d);
-          return;
-        }
-        (o("WDSDialogBridge").openWDSDialog(
-          u.jsx(r("WAWebHatchPeerConnectIntroDialog.react"), {
-            museName: t,
-            onGetStarted: function () {
-              d() &&
-                (o(
-                  "WAWebHatchPeerInviteLocalState",
-                ).markHatchPeerConnectIntroSeen(c),
-                i(d));
-            },
-          }),
-        ),
-          o("WAWebHatchConnectionsLogging").logHatchConnectionIntro(n, a));
+        s == null || s("other");
+        return;
       }
+      var c = m(),
+        d = c.identity;
+      if (d == null) {
+        o("WALogger").WARN(
+          e ||
+            (e = babelHelpers.taggedTemplateLiteralLoose([
+              "[hatch-peer-invite] connect step skipped: linked Muse unknown",
+            ])),
+        );
+        return;
+      }
+      var _ = function () {
+        return l() && p(c, m());
+      };
+      if (o("WAWebHatchPeerInviteLocalState").hasSeenHatchPeerConnectIntro(d)) {
+        i(_);
+        return;
+      }
+      (o("WDSDialogBridge").openWDSDialog(
+        u.jsx(r("WAWebHatchPeerConnectIntroDialog.react"), {
+          museName: t,
+          onGetStarted: function () {
+            if (!l()) {
+              s == null || s("cancelled");
+              return;
+            }
+            _() &&
+              (o(
+                "WAWebHatchPeerInviteLocalState",
+              ).markHatchPeerConnectIntroSeen(d),
+              i(_));
+          },
+        }),
+      ),
+        o("WAWebHatchConnectionsLogging").logHatchConnectionIntro(n, a));
     }
     function d(e) {
       return (

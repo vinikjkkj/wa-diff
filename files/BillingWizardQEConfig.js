@@ -1,11 +1,11 @@
 __d(
   "BillingWizardQEConfig",
-  ["getBillingQEUniverses"],
-  function (t, n, r, o, a, i, l) {
+  [],
+  function (t, n, r, o, a, i) {
     "use strict";
     var e = { defaultValue: !1, launched: !1 },
-      s = { defaultValue: !0, launched: !1 },
-      u = {
+      l = { defaultValue: !0, launched: !1 },
+      s = {
         ads_agency_verification: { params: { is_sdc_default: e } },
         ads_br_cc_prepay_targeting_universe: {
           params: { enable_prepay_cc: e },
@@ -32,7 +32,7 @@ __d(
           params: { add_card_trusted_device_signal_enabled: e },
         },
         ama4a_trusted_device_signal_add_card_logging: {
-          params: { logging_param: s },
+          params: { logging_param: l },
         },
         ama4a_trusted_device_signal_add_fund: {
           params: { add_card_trusted_device_signal_enabled: e },
@@ -47,7 +47,7 @@ __d(
           params: { add_card_trusted_device_signal_enabled: e },
         },
         amaios_trusted_device_signal_add_card_logging: {
-          params: { logging_param: s },
+          params: { logging_param: l },
         },
         amaios_trusted_device_signal_add_fund: {
           params: { add_card_trusted_device_signal_enabled: e },
@@ -56,10 +56,14 @@ __d(
           params: { pay_now_trusted_device_signal_enabled: e },
         },
         amaios_trusted_device_signal_pay_now_logging: {
-          params: { logging_param: s },
+          params: { logging_param: l },
         },
         asl_first_time_user_setup: {
           params: { show_warning: e },
+          type: "PAYMENT_ACCOUNT",
+        },
+        async_add_funds: {
+          params: { allow_add_after_screen: e },
           type: "PAYMENT_ACCOUNT",
         },
         attempt_to_fix_stale_wizard_queries_univser: { params: { enabled: e } },
@@ -95,7 +99,7 @@ __d(
           type: "PAYMENT_ACCOUNT",
         },
         billing_aware_onboarding: {
-          params: { in_option_1: e, in_option_2: e },
+          params: { in_option_1: e },
           type: "PAYMENT_ACCOUNT",
         },
         billing_card_type_not_supported_banner: {
@@ -153,17 +157,35 @@ __d(
           params: { enabled: e },
           type: "PAYMENT_ACCOUNT",
         },
+        billing_pay_now_partial_payment_warning_v1: {
+          params: {
+            route_failed_payment_to_add_credential: e,
+            show_partial_payment_warning: e,
+          },
+          type: "PAYMENT_ACCOUNT",
+        },
         billing_pay_now_redesign_and_overpayments: {
           params: { allow_overpayments: e, redesigned_wizard: e },
           type: "PAYMENT_ACCOUNT",
         },
         billing_pm_ranking_expansion: { params: { should_rank: e } },
-        billing_postpay_one_click_upgrade: {
-          params: { skip_intro_details: e },
-          type: "PAYMENT_ACCOUNT",
-        },
         billing_prepay_unsupported_card_inline_warning: {
           params: { enabled: e },
+          type: "PAYMENT_ACCOUNT",
+        },
+        billing_preventable_errors: {
+          params: {
+            enable_add_funds_range_parity: e,
+            enable_billing_permission_gate: e,
+            enable_card_limit_precheck: e,
+            enable_card_save_ptt_fix: e,
+            enable_card_save_sca_fix: e,
+            enable_card_save_tax_country_fix: e,
+            enable_direct_debit_blik_fixes: e,
+            enable_expired_card_precheck: e,
+            enable_prepay_aware_bin_check: e,
+            enable_unusable_pm_precheck: e,
+          },
           type: "PAYMENT_ACCOUNT",
         },
         billing_react_native_android_instagram_xmds_migration: {
@@ -191,14 +213,6 @@ __d(
           params: { dummy_param: e },
           type: "PAYMENT_ACCOUNT",
         },
-        billing_terms_outstanding_balance: {
-          params: { use_outstanding_balance: e },
-          type: "PAYMENT_ACCOUNT",
-        },
-        billing_terms_outstanding_balance_v2: {
-          params: { use_outstanding_balance: e },
-          type: "PAYMENT_ACCOUNT",
-        },
         billing_upi_2025: {
           params: {
             app_select_with_qr: e,
@@ -217,7 +231,7 @@ __d(
           type: "PAYMENT_ACCOUNT",
         },
         billing_wizard_alr_for_failed_payment: {
-          params: { enabled: s },
+          params: { enabled: l },
           type: "USER_ACCOUNT",
         },
         bns_credential_sharing: {
@@ -244,11 +258,11 @@ __d(
           params: { enable: e },
           type: "PAYMENT_ACCOUNT",
         },
-        credit_card_sharing_metapay_to_ads_billing: { params: { enabled: e } },
-        cvv_less_card_save_eea_h1_26: {
-          params: { hide_cvv_field: e },
-          type: "PAYMENT_ACCOUNT",
+        credential_sharing_v3_hbt_dummy_universe: {
+          params: { share_credential: e },
+          type: "BUSINESS_ID",
         },
+        credit_card_sharing_metapay_to_ads_billing: { params: { enabled: e } },
         cvv_less_routing_for_payu_india_v1: {
           params: { cvv_less_for_payu_india_param: e },
           type: "PAYMENT_ACCOUNT",
@@ -259,10 +273,6 @@ __d(
         },
         direct_debit_bundle: {
           params: { enabled: e },
-          type: "PAYMENT_ACCOUNT",
-        },
-        direct_debit_for_high_cas: {
-          params: { use_trustly: e },
           type: "PAYMENT_ACCOUNT",
         },
         direct_debit_upsell: {
@@ -290,20 +300,28 @@ __d(
         guidedexperience_error_optimization_catch_all: {
           params: { enable_error_recovery: e },
         },
+        h2_2026_train5_noharm_business_id_universe: {
+          params: { enabled: e },
+          type: "BUSINESS_ID",
+        },
         iap_location_info_optimization_fb: {
           params: { on_iap_location_info_optimization_fb: e },
         },
         iap_location_info_optimization_ig: {
           params: { on_iap_location_info_optimization_ig: e },
         },
+        ig_app_deprecate_bpat_for_billing_wizards_universe: {
+          params: { use_x_universe_delegation: e },
+          type: "PAYMENT_ACCOUNT",
+        },
+        ig_boost_add_funds_verified_card_retry_ad_account: {
+          params: { should_ignore_stale_risk_info: e },
+          type: "PAYMENT_ACCOUNT",
+        },
         ig_fb_shared_iap_us_steering_rollout: {
           params: { is_steering_enabled_with_friction: e },
         },
         increase_min_account_spending_limit: { params: { enabled: e } },
-        india_billing_pmt_unknown_card_type_allow: {
-          params: { enabled: e },
-          type: "PAYMENT_ACCOUNT",
-        },
         jit_funding_source_v2_sorter: {
           params: { use_card_scores: e },
           type: "PAYMENT_ACCOUNT",
@@ -314,10 +332,6 @@ __d(
         },
         l5_credential_sharing_high_cas: {
           params: { enable_l5_cc_as_backup_ui_improvement_high_cas: e },
-          type: "PAYMENT_ACCOUNT",
-        },
-        location_verification_urgency_content_update: {
-          params: { content_update: e },
           type: "PAYMENT_ACCOUNT",
         },
         lwi_subscription_mvp_universe: {
@@ -364,10 +378,6 @@ __d(
           params: { hide_finance_admin_ux: e },
           type: "BUSINESS_ID",
         },
-        mv4b_copy_card: {
-          params: { allow_copy_card: s },
-          type: "USER_ACCOUNT",
-        },
         native_fpx_improvement: {
           params: { enabled: e },
           type: "PAYMENT_ACCOUNT",
@@ -388,10 +398,6 @@ __d(
         },
         save_add_funds_combined_india__logging: { params: { dummy_param: e } },
         save_and_add_funds_combined_global: { params: { enable: e } },
-        scheduled_payments_universe: {
-          params: { one_time_schedule_enabled: e },
-          type: "PAYMENT_ACCOUNT",
-        },
         seb_ux_updates_h1_26: {
           params: { enable_ux_improvements: e },
           type: "PAYMENT_ACCOUNT",
@@ -415,9 +421,13 @@ __d(
           type: "PAYMENT_ACCOUNT",
         },
         trustly_sepa_bacs: { params: { use_trustly: e } },
-        unblock_low_future_spend_advertiser_preauth: { params: { enabled: s } },
+        unblock_low_future_spend_advertiser_preauth: { params: { enabled: l } },
         unblock_low_future_spend_advertiser_preauth_global: {
-          params: { is_enabled: s },
+          params: { is_enabled: l },
+        },
+        upsell_migrated_biz_card: {
+          params: { inline_upsell_l5: e },
+          type: "BUSINESS_ID",
         },
         usability_flow107_t213933791: {
           params: { update_default: e },
@@ -432,9 +442,8 @@ __d(
           params: { inline: e },
           type: "BUSINESS_ID",
         },
-      },
-      c = r("getBillingQEUniverses")(u);
-    ((l.BillingWizardQEConfig = u), (l.BillingWizardQEUniverses = c));
+      };
+    i.BillingWizardQEConfig = s;
   },
-  98,
+  66,
 );

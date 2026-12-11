@@ -130,8 +130,6 @@ __d(
         "checkout_id",
         "contact.country_code",
         "items.id",
-        "items.total_amount",
-        "items.currency",
         "items.product_url",
         "payment_selection.payment_method",
         "payment_selection.payment_type",
@@ -160,7 +158,7 @@ __d(
       ),
       v = N(
         [].concat(c, d),
-        new Set([].concat(Array.from(C), ["items.variant_options"])),
+        C,
         o("WAWebHatchCheckoutLodgingDecoder").HATCH_LODGING_LIST_LIMITS,
       );
     function S(e, t) {

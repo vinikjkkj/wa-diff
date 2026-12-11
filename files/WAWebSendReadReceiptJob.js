@@ -5,6 +5,7 @@ __d(
     "WALogger",
     "WAPromiseQueue",
     "WATimeUtils",
+    "WAWebABProps",
     "WAWebAck",
     "WAWebApiChat",
     "WAWebBotGroupGatingUtils",
@@ -540,13 +541,16 @@ __d(
       var t = e.botEditType,
         n = e.chat,
         r = e.sender;
-      return (
-        (t === o("WAWebBotTypes").BotMsgEditType.FIRST ||
-          t === o("WAWebBotTypes").BotMsgEditType.INNER) &&
-        n.isGroup() &&
-        r.isBot() &&
-        o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled()
-      );
+      return t !== o("WAWebBotTypes").BotMsgEditType.FIRST &&
+        t !== o("WAWebBotTypes").BotMsgEditType.INNER
+        ? !1
+        : n.isGroup()
+          ? r.isBot() &&
+            o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled()
+          : o("WAWebBotUtils").isHatchBot(n) &&
+            o("WAWebABProps").getABPropConfigValue(
+              "hatch_stream_read_receipt_after_last_enabled",
+            ) === !0;
     }
     function q(e) {
       return (

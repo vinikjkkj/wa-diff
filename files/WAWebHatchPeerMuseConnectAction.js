@@ -113,35 +113,38 @@ __d(
       return e + "|" + t;
     }
     function S(e) {
-      return e.isSent ? "sent" : "not_sent";
+      return { kind: e.isSent ? "sent" : "not_sent" };
     }
     async function R(e, t, n) {
-      var a = await o("WAWebHatchPeerConnectionsActions")
-        .requestHatchPeerPersonConnection(e)
-        .catch(function (e) {
-          return (
-            o("WALogger")
-              .WARN(
-                s ||
-                  (s = babelHelpers.taggedTemplateLiteralLoose([
-                    "hatch-peer-connections: muse connect request threw",
-                  ])),
-              )
-              .catching(r("getErrorSafe")(e))
-              .sendLogs("hatch-peer-connections-muse-connect-request-threw"),
-            { kind: "failed" }
-          );
-        });
-      if (
-        t !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration() ||
-        !o("WAWebHatchFrontendGating").isHatchPeerConnectionsSendEnabled()
-      )
-        return "stale";
-      if (a.kind !== "ok") return a.kind === "gone" ? "expired" : "failed";
-      var i = a.value;
-      return i == null
-        ? "unreadable"
-        : ((m += 1), u.set(n, { at: m, request: i }), S(i));
+      var a = o("WAWebHatchFrontendGating").isHatchPeerConnectionsSendEnabled(),
+        i = await o("WAWebHatchPeerConnectionsActions")
+          .requestHatchPeerPersonConnection(e)
+          .catch(function (e) {
+            return (
+              o("WALogger")
+                .WARN(
+                  s ||
+                    (s = babelHelpers.taggedTemplateLiteralLoose([
+                      "hatch-peer-connections: muse connect request threw",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e))
+                .sendLogs("hatch-peer-connections-muse-connect-request-threw"),
+              { kind: "failed" }
+            );
+          });
+      if (t !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration())
+        return { kind: "stale" };
+      if (!o("WAWebHatchFrontendGating").isHatchPeerConnectionsSendEnabled())
+        return { failureClass: a ? "cancelled" : "other", kind: "stale" };
+      if (i.kind !== "ok")
+        return i.kind === "gone"
+          ? { kind: "expired" }
+          : { failureClass: i.failureClass, kind: "failed" };
+      var l = i.value;
+      return l == null
+        ? { failureClass: "malformed", kind: "unreadable" }
+        : ((m += 1), u.set(n, { at: m, request: l }), S(l));
     }
     ((l.connectHatchPeerMuse = _),
       (l.cancelHatchPeerMuseRequest = f),

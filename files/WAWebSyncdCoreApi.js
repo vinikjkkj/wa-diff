@@ -114,28 +114,34 @@ __d(
           ));
       }
     }
-    function h(e, t, n, r) {
-      var a = [].concat(e, p, ["chat", "sync-actions"]),
-        i = o("WAWebModelStorageUtils")
+    function h(e, t, n, r, a) {
+      var i = [].concat(e, p, ["chat", "sync-actions"]),
+        l = !1,
+        s = o("WAWebModelStorageUtils")
           .getStorage()
           .lock(
-            a,
+            i,
             async function (e) {
-              var r = await y(t);
-              return Promise.all([
-                o("WAWebSyncdDb").appendPendingMutationsRows(t.concat(r)),
-                n(e),
-              ]);
+              if (!(a != null && !(await a()))) {
+                l = !0;
+                var r = await y(t);
+                return Promise.all([
+                  o("WAWebSyncdDb").appendPendingMutationsRows(t.concat(r)),
+                  n(e),
+                ]);
+              }
             },
             r,
           )
           .then(function () {
-            var e = t.map(function (e) {
-              return e.collection;
-            });
-            o("WAWebSyncd").markCollectionsForSync(e);
+            if (!(a != null && !l)) {
+              var e = t.map(function (e) {
+                return e.collection;
+              });
+              o("WAWebSyncd").markCollectionsForSync(e);
+            }
           });
-      return Promise.resolve(i);
+      return Promise.resolve(s);
     }
     async function y(e) {
       var t = 0,

@@ -8,6 +8,7 @@ __d(
     "WAOpusRecorderPlayer",
     "WAPromiseDelays",
     "WAPromiseTimeout",
+    "WAWebCreateMediaBlobUrl",
     "WAWebMediaFileErrors",
     "WAWebMediaLoadErrors",
     "WAWebMimeTypes",
@@ -198,7 +199,7 @@ __d(
               var n = S(i);
               r(new (o("WAWebMediaLoadErrors").UnableToPlayVideoError)(n));
             }),
-            (i.src = l = window.URL.createObjectURL(t)),
+            (i.src = l = o("WAWebCreateMediaBlobUrl").createMediaBlobUrl(t)),
             o("WAWebUA").UA.isSafari)
           ) {
             a = document.createElement("div");

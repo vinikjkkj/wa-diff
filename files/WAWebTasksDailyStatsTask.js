@@ -37,7 +37,6 @@ __d(
     "WAWebHistorySyncLidChatGating",
     "WAWebInactiveGroupLidMigration",
     "WAWebKeepInChatNotifWamEvent",
-    "WAWebLid1X1MigrationGating",
     "WAWebLidAwareContactsDB",
     "WAWebLidMigrationDailyWamEvent",
     "WAWebLidMigrationUtils",
@@ -64,12 +63,10 @@ __d(
     "WAWebUserPrefsNotifications",
     "WAWebUserPrefsPhoneNumberHidingThreadPromotionMigration",
     "WAWebUserPrefsScreenLock",
-    "WAWebUserPrefsTypes",
     "WAWebUserPrefsUsername",
     "WAWebUserUtils",
     "WAWebUsernameTypes",
     "WAWebWaFsSingleEmojiMessageDailyWamEvent",
-    "WAWebWamEnumLidMigrationSourceType",
     "WAWebWamEnumNotificationSettingType",
     "WAWebWamEnumNotificationSoundTone",
     "WAWebWamEnumPrivacyHighlightCategoryEnum",
@@ -787,19 +784,10 @@ __d(
           e,
         );
       }
-      var T =
-          o(
-            "WAWebLid1X1MigrationGating",
-          ).Lid1X1MigrationUtils.lidMigrationSource() ===
-          o("WAWebUserPrefsTypes").LidMigrationSource.HISTORY
-            ? o("WAWebWamEnumLidMigrationSourceType").LID_MIGRATION_SOURCE_TYPE
-                .HISTORY
-            : o("WAWebWamEnumLidMigrationSourceType").LID_MIGRATION_SOURCE_TYPE
-                .PEER,
-        D = 0,
-        x = 0;
+      var T = 0,
+        D = 0;
       try {
-        for (var $ of b) $.isLidAddressingMode === !0 ? x++ : D++;
+        for (var x of b) x.isLidAddressingMode === !0 ? D++ : T++;
         o("WAWebCurrentUser").isEmployee() &&
           (o("WALogger").LOG(
             g ||
@@ -807,7 +795,7 @@ __d(
                 "getLidMigrationStatus: numberOfPnGroups: ",
                 "",
               ])),
-            D,
+            T,
           ),
           o("WALogger").LOG(
             h ||
@@ -815,7 +803,7 @@ __d(
                 "getLidMigrationStatus: numberOfLidGroups: ",
                 "",
               ])),
-            x,
+            D,
           ));
       } catch (e) {
         o("WALogger").ERROR(
@@ -827,42 +815,41 @@ __d(
           e,
         );
       }
-      var P =
+      var $ =
           u &&
           o("WAWebABProps").getABPropConfigValue(
             "lid_migration_daily_group_composition_enabled",
           )
             ? await F(b)
             : null,
-        N = babelHelpers.extends(
+        P = babelHelpers.extends(
           {
             completedMigrations: c.join(","),
             numberOfPnChatsWithoutMapping:
               (t = (n = v) == null ? void 0 : n.length) != null ? t : -1,
             numberOfUserChatsWithoutAccountLid:
               (a = (i = S) == null ? void 0 : i.length) != null ? a : -1,
-            lidMigrationSource: T,
-            numberOfPnGroups: D,
-            numberOfLidGroups: x,
+            numberOfPnGroups: T,
+            numberOfLidGroups: D,
           },
           R,
           { numberOfRegularPnChats: L },
         );
       return (
-        P != null &&
-          ((N.numberOfPnOnlyGroups = P.numberOfPnOnlyGroups),
-          (N.numberOfLidOnlyGroups = P.numberOfLidOnlyGroups),
-          (N.numberOfMixedPnLidGroups = P.numberOfMixedPnLidGroups),
-          (N.numberOfCagGroups = P.numberOfCagGroups),
-          (N.numberOfCagLidGroups = P.numberOfCagLidGroups),
-          (N.numberOfPnOnlyGroupsNotMember = P.numberOfPnOnlyGroupsNotMember),
-          (N.numberOfPnOnlyGroupsNotMemberAllMapped =
-            P.numberOfPnOnlyGroupsNotMemberAllMapped),
-          (N.numberOfPnOnlyGroupsNotMemberUnmappedContacts =
-            P.numberOfPnOnlyGroupsNotMemberUnmappedContacts),
-          (N.numberOfPnOnlyGroupsNotMemberUnmappedOutContacts =
-            P.numberOfPnOnlyGroupsNotMemberUnmappedOutContacts)),
-        N
+        $ != null &&
+          ((P.numberOfPnOnlyGroups = $.numberOfPnOnlyGroups),
+          (P.numberOfLidOnlyGroups = $.numberOfLidOnlyGroups),
+          (P.numberOfMixedPnLidGroups = $.numberOfMixedPnLidGroups),
+          (P.numberOfCagGroups = $.numberOfCagGroups),
+          (P.numberOfCagLidGroups = $.numberOfCagLidGroups),
+          (P.numberOfPnOnlyGroupsNotMember = $.numberOfPnOnlyGroupsNotMember),
+          (P.numberOfPnOnlyGroupsNotMemberAllMapped =
+            $.numberOfPnOnlyGroupsNotMemberAllMapped),
+          (P.numberOfPnOnlyGroupsNotMemberUnmappedContacts =
+            $.numberOfPnOnlyGroupsNotMemberUnmappedContacts),
+          (P.numberOfPnOnlyGroupsNotMemberUnmappedOutContacts =
+            $.numberOfPnOnlyGroupsNotMemberUnmappedOutContacts)),
+        P
       );
     }
     async function A() {

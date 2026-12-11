@@ -15,6 +15,7 @@ __d(
       NAV_BAR_EVENTS_TAB: 10,
       OVERFLOW_MENU: 11,
       DEEP_LINK: 12,
+      CHAT_LIST_BANNER: 13,
     });
     i.EVENT_V2_LIST_ENTRY_POINT = e;
   },

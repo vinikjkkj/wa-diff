@@ -12,9 +12,10 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = 5;
-    function s(e, t, n, r, o) {
-      var a = m(e, t, n, r, o);
-      return a;
+    function s(e, t, n, r, o, a) {
+      if (a !== void 0) return p(a, t, n, r, o);
+      var i = m(e, t, n, r, o);
+      return i;
     }
     function u(e, t) {
       if (r("isStringNullOrEmpty")(e)) return null;
@@ -36,12 +37,14 @@ __d(
       var n = u(e, t);
       return n ? n.inbox_faq_automation : null;
     }
-    function d(t) {
-      var n = c(t, "getInboxFAQs"),
-        r = n == null ? void 0 : n.eligible_faq_response_pairs;
-      return !n || !r
+    function d(t, n) {
+      if (n !== void 0)
+        return o("AdsDefaultIceBreakersDataUtils").getInboxFAQsFromPage(n);
+      var r = c(t, "getInboxFAQs"),
+        a = r == null ? void 0 : r.eligible_faq_response_pairs;
+      return !r || !a
         ? []
-        : r.slice(0, e).map(function (e) {
+        : a.slice(0, e).map(function (e) {
             var t;
             return {
               title: e.custom_question,
@@ -88,16 +91,22 @@ __d(
               return { title: t };
             });
     }
-    function _(e) {
-      var t = c(e, "getAutomationIDFromInbox");
-      return t == null ? void 0 : t.automation_id;
+    function _(e, t) {
+      if (t !== void 0)
+        return o("AdsDefaultIceBreakersDataUtils").getAutomationIDFromPage(t);
+      var n = c(e, "getAutomationIDFromInbox");
+      return n == null ? void 0 : n.automation_id;
     }
-    function f(t) {
-      var n = c(t, "isInboxFAQsFiltered"),
-        r = n == null ? void 0 : n.eligible_faq_response_pairs;
-      if (!n || !r) return !1;
-      var o = n == null ? void 0 : n.skipped_faq_with_media_or_button;
-      return o || r.length > e;
+    function f(t, n) {
+      if (n !== void 0)
+        return o("AdsDefaultIceBreakersDataUtils").isInboxFAQsFilteredFromPage(
+          n,
+        );
+      var r = c(t, "isInboxFAQsFiltered"),
+        a = r == null ? void 0 : r.eligible_faq_response_pairs;
+      if (!r || !a) return !1;
+      var i = r == null ? void 0 : r.skipped_faq_with_media_or_button;
+      return i || a.length > e;
     }
     ((l.getDefaultIceBreakers = s),
       (l.getInboxFAQs = d),

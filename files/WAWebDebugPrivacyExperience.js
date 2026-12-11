@@ -81,25 +81,21 @@ __d(
     m.doc =
       "Deletes all information related with LID (displayName, shareOwnPn, lidXPn mapping, requestedPnTimestamp)";
     async function p(e) {
-      (r("vulture")("wtMeeOX9mRjEqseGOKIzeysM-v4="),
-        await o("WAWebSetUsernameJob").setUsernamesJob(
-          e.map(function (e) {
-            return (
-              r("vulture")("RTiCebPsrXhX2mPAgDazHTAsTBA="),
-              e.username != null
-                ? {
-                    userId: e.userId,
-                    username: o("WAWebUsernameTypes").asUsername(e.username),
-                    usernameCountryCode: e.usernameCountryCode,
-                  }
-                : {
-                    userId: e.userId,
-                    deleteUsername: !0,
-                    usernameCountryCode: e.usernameCountryCode,
-                  }
-            );
-          }),
-        ));
+      await o("WAWebSetUsernameJob").setUsernamesJob(
+        e.map(function (e) {
+          return e.username != null
+            ? {
+                userId: e.userId,
+                username: o("WAWebUsernameTypes").asUsername(e.username),
+                usernameCountryCode: e.usernameCountryCode,
+              }
+            : {
+                userId: e.userId,
+                deleteUsername: !0,
+                usernameCountryCode: e.usernameCountryCode,
+              };
+        }),
+      );
     }
     async function _(e, t) {
       var n,

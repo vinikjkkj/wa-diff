@@ -86,6 +86,31 @@ __d(
         }
       }
       function v(n) {
+        if (C()) {
+          var r = c();
+          if (
+            r == null ||
+            !o("WAWebCustomerManagerQplAttemptGuards").validTime(r)
+          ) {
+            b("unknown", void 0, Number.NaN);
+            return;
+          }
+          if (r >= s) {
+            b("timeout", void 0, s);
+            return;
+          }
+          o("WAWebCustomerManagerQplAttemptGuards").observeCustomerManagerQpl(
+            function () {
+              return o("WAWebQplFlowWrapper").QPL.markerAnnotate(
+                e,
+                o("WAWebCustomerManagerQplAttemptGuards").attemptAnnotations(n),
+                { instanceKey: t },
+              );
+            },
+          );
+        }
+      }
+      function S(n) {
         C() &&
           o("WAWebCustomerManagerQplAttemptGuards").observeCustomerManagerQpl(
             function () {
@@ -97,7 +122,7 @@ __d(
             },
           );
       }
-      function S(n, a) {
+      function R(n, a) {
         if (!(!C() || m.has(n))) {
           var i = a != null ? a : c();
           if (
@@ -123,7 +148,7 @@ __d(
             ));
         }
       }
-      var R = !1;
+      var L = !1;
       try {
         (o("WAWebQplFlowWrapper").QPL.markerAnnotate(
           e,
@@ -132,19 +157,26 @@ __d(
         ),
           document.addEventListener("visibilitychange", h),
           i && window.addEventListener("pagehide", y));
-        var L = o("WAWebQplFlowWrapper").QPL.currentTimestamp();
-        return !o("WAWebCustomerManagerQplAttemptGuards").validTime(L) || L < r
+        var E = o("WAWebQplFlowWrapper").QPL.currentTimestamp();
+        return !o("WAWebCustomerManagerQplAttemptGuards").validTime(E) || E < r
           ? null
           : ((f = self.setTimeout(
               function () {
                 return b("timeout", void 0, s);
               },
-              Math.max(0, Math.ceil(s - L)),
+              Math.max(0, Math.ceil(s - E)),
             )),
-            (R = !0),
-            { annotateOnboardingStep: v, end: b, isActive: C, point: S });
+            (L = !0),
+            {
+              annotate: v,
+              annotateOnboardingStep: S,
+              end: b,
+              instanceKey: t,
+              isActive: C,
+              point: R,
+            });
       } finally {
-        R || g();
+        L || g();
       }
     }
     function u(t, n, r) {

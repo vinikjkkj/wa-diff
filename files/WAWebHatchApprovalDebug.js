@@ -121,18 +121,27 @@ __d(
           name: "Nike Air Zoom Pegasus 41",
           quantity: 1,
           unit_amount: "$129.00",
+          variant_options: ["Black", "US 10"],
         },
         {
           name: "Merino wool socks (3-pack)",
           quantity: 2,
           unit_amount: "$24.00",
+          variant_options: ["Grey", "M"],
+          total_amount: "48.00",
+          currency: "USD",
         },
         {
           name: "Insulated water bottle, 750ml",
           quantity: 1,
           unit_amount: "$18.50",
         },
-        { name: "Reflective running cap", quantity: 1, unit_amount: "$22.00" },
+        {
+          name: "Reflective running cap",
+          quantity: 1,
+          unit_amount: "$22.00",
+          variant_options: ["One size"],
+        },
       ],
       h = 24,
       y = 60;

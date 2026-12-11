@@ -279,7 +279,7 @@ __d(
           return !!(
             (((h === 0 && b === 0) || (i !== 0 && e.unreadCount >= i)) && v) ||
             (h > 0 &&
-              o("WAWebMsgGetters").getIsUnreadType(a) &&
+              o("WAWebMsgGetters").countsTowardChatUnread(a) &&
               ((h -= 1), h === 0 && ((g = a.id.toString()), b === 0)))
           );
         };

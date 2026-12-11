@@ -92,6 +92,7 @@ __d(
           chatWid: o("WAWebUserUtils").getMeLidUserOrThrow(),
           isOffline: p,
           msgCategory: null,
+          waitForAllChatsDrain: !0,
           action: async function () {
             try {
               var e = await o(

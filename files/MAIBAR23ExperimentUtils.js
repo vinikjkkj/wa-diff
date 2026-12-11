@@ -41,7 +41,8 @@ __d(
     function d(t) {
       var n = t.callsite,
         a = t.logExposure;
-      if ((e(a), r("gkx")("19952"))) return !0;
+      if ((e(a), r("gkx")("19952")))
+        return o("AdsAIUtils").getIsAdsAIBetaM2AvailableOnCurrentSurface(n, !1);
       if (!o("AdsAIUtils").getIsAdsAIBetaM2AvailableOnCurrentSurface(n) || !c())
         return !1;
       s(a);

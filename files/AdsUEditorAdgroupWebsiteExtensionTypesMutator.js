@@ -123,7 +123,12 @@ __d(
         if (t.length > 1)
           i = o(
             "AdsUEditorUnifiedCreationAdgroupMutators",
-          ).clearPageWelcomeMessage(i);
+          ).clearPageWelcomeMessage(
+            i,
+            o("AdsUEditorUnifiedCreationAdgroupMutators").isPWMM11LaneOn()
+              ? "DESTINATION_CHANGE"
+              : null,
+          );
         else {
           var s =
             t[0] === "messenger"
@@ -311,7 +316,13 @@ __d(
             );
             return o(
               "AdsUEditorUnifiedCreationAdgroupMutators",
-            ).setWelcomeMessageForAdgroup(e, l);
+            ).setWelcomeMessageForAdgroup(
+              e,
+              l,
+              o("AdsUEditorUnifiedCreationAdgroupMutators").isPWMM11LaneOn()
+                ? "DESTINATION_CHANGE"
+                : null,
+            );
           }
           break;
         case "whatsapp":
@@ -330,7 +341,13 @@ __d(
             );
             return o(
               "AdsUEditorUnifiedCreationAdgroupMutators",
-            ).setWelcomeMessageForAdgroup(e, s);
+            ).setWelcomeMessageForAdgroup(
+              e,
+              s,
+              o("AdsUEditorUnifiedCreationAdgroupMutators").isPWMM11LaneOn()
+                ? "DESTINATION_CHANGE"
+                : null,
+            );
           }
           break;
         case "instagram_direct":
@@ -354,7 +371,13 @@ __d(
             );
             return o(
               "AdsUEditorUnifiedCreationAdgroupMutators",
-            ).setWelcomeMessageForAdgroup(e, u);
+            ).setWelcomeMessageForAdgroup(
+              e,
+              u,
+              o("AdsUEditorUnifiedCreationAdgroupMutators").isPWMM11LaneOn()
+                ? "DESTINATION_CHANGE"
+                : null,
+            );
           }
           break;
         default:
@@ -380,6 +403,9 @@ __d(
         )
         ? o("AdsUEditorUnifiedCreationAdgroupMutators").clearPageWelcomeMessage(
             e,
+            o("AdsUEditorUnifiedCreationAdgroupMutators").isPWMM11LaneOn()
+              ? "DESTINATION_CHANGE"
+              : null,
           )
         : e;
     }

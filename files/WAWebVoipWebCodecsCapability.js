@@ -24,19 +24,19 @@ __d(
       c,
       d,
       m,
-      p = { dec: null, encCamera: null, encScreenShare: null },
-      _ = { camera: !1, probed: !1, screenShare: !1 };
-    async function f(t) {
+      p,
+      _,
+      f = { dec: null, encCamera: null, encScreenShare: null },
+      g = { camera: !1, probed: !1, screenShare: !1 };
+    async function h(t) {
       var n = o("WAWebVoipDynamicVideoCodecGate").initDynamicVideoCodecGate(t),
-        r = o(
-          "WAWebVoipVideoWebCodecsRenderer",
-        ).WAWebVoipVideoWebCodecsRenderer.hasAvailabilityProbe(),
-        a = n ? g() : p,
+        r = y(),
+        a = n ? b() : f,
         i = !1,
-        l = _;
+        l = g;
       try {
-        var c = await y(a.dec, n);
-        ((i = c.decoder), (l = await R(c, a, n)));
+        var c = await S(a.dec, n);
+        ((i = c.decoder), (l = await I(c, a, n)));
       } catch (t) {
         o("WALogger").WARN(
           e ||
@@ -47,16 +47,17 @@ __d(
           t,
         );
       }
-      (await S(r),
+      (await k(r),
         n &&
-          (o(
-            "WAWebVoipQplHelpers",
-          ).voipInitQplAnnotateWebCodecsCapabilitySource(
+          (C(
+            "webcodecs_capability_source",
+            o("WAWebVoipQplHelpers")
+              .voipInitQplAnnotateWebCodecsCapabilitySource,
             a.dec == null || l.probed ? "probe" : "cache",
           ),
           o(
             "WAWebVoipSoftwareVideoCodecPreference",
-          ).addSoftwareVideoCodecPipelines(h(a))));
+          ).addSoftwareVideoCodecPipelines(v(a))));
       var d = l.camera || l.screenShare;
       return (
         o("WALogger").LOG(
@@ -86,7 +87,42 @@ __d(
         }
       );
     }
-    function g() {
+    function y() {
+      try {
+        return o(
+          "WAWebVoipVideoWebCodecsRenderer",
+        ).WAWebVoipVideoWebCodecsRenderer.hasAvailabilityProbe();
+      } catch (e) {
+        return (
+          o("WALogger")
+            .LOG(
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
+                  "voip: WebCodecs renderer without the probe accessors",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e)),
+          null
+        );
+      }
+    }
+    function C(e, t, n) {
+      try {
+        t(n);
+      } catch (t) {
+        o("WALogger")
+          .LOG(
+            d ||
+              (d = babelHelpers.taggedTemplateLiteralLoose([
+                "voip: skipped the ",
+                " annotation",
+              ])),
+            e,
+          )
+          .catching(r("getErrorSafe")(t));
+      }
+    }
+    function b() {
       var e = {
         dec: o(
           "WAWebVoipWebCodecsCapabilityCache",
@@ -106,7 +142,7 @@ __d(
         e
       );
     }
-    function h(e) {
+    function v(e) {
       var t = e.dec,
         n = e.encCamera,
         r = e.encScreenShare,
@@ -118,8 +154,8 @@ __d(
         o
       );
     }
-    async function y(e, t) {
-      var n = t && e == null ? await C() : null,
+    async function S(e, t) {
+      var n = t && e == null ? await R() : null,
         r = e != null ? e : n;
       return (
         await o("WAWebVoipVideoRendererRegistry").videoRendererRegistry.init({
@@ -142,20 +178,20 @@ __d(
         }
       );
     }
-    async function C() {
+    async function R() {
       try {
         var e = await o(
             "WAWebVoipVideoWebCodecsRenderer",
           ).WAWebVoipVideoWebCodecsRenderer.probeAvailability(!0),
           t = e.finalResult,
           n = e.result;
-        return (n === "timeout" && b(t), v(n) ? n === "pass" : null);
+        return (n === "timeout" && L(t), E(n) ? n === "pass" : null);
       } catch (e) {
         return (
           o("WALogger")
             .WARN(
-              c ||
-                (c = babelHelpers.taggedTemplateLiteralLoose([
+              m ||
+                (m = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: WebCodecs decoder probe failed",
                 ])),
             )
@@ -164,11 +200,11 @@ __d(
         );
       }
     }
-    async function b(e) {
+    async function L(e) {
       var t = await e;
       (o("WALogger").LOG(
-        d ||
-          (d = babelHelpers.taggedTemplateLiteralLoose([
+        p ||
+          (p = babelHelpers.taggedTemplateLiteralLoose([
             "voip: WebCodecs decoder probe ended after its timeout: ",
             "",
           ])),
@@ -180,30 +216,32 @@ __d(
             t === "pass",
           ));
     }
-    function v(e) {
+    function E(e) {
       return e !== "timeout" && e !== "threw";
     }
-    async function S(e) {
-      if (!e) {
+    async function k(e) {
+      if (e === !1) {
         var t = o(
           "WAWebVoipVideoWebCodecsRenderer",
         ).WAWebVoipVideoWebCodecsRenderer.getAvailabilityResult();
         t != null &&
-          o("WAWebVoipQplHelpers").voipInitQplAnnotateWebCodecsDecoderProbe(
+          C(
+            "webcodecs_decoder_probe_result",
+            o("WAWebVoipQplHelpers").voipInitQplAnnotateWebCodecsDecoderProbe,
             await t.catch(function () {
               return "threw";
             }),
           );
       }
     }
-    async function R(e, t, n) {
+    async function I(e, t, n) {
       var r,
         a,
         i,
         l,
         s = e.decoder,
         u = e.decoderWorks;
-      if (!L()) return _;
+      if (!T()) return g;
       n &&
         (o("WAWebVoipVideoCodecODS").logWebCodecsCapabilityCacheLookup(
           "enc_cam",
@@ -213,12 +251,12 @@ __d(
           "enc_ss",
           t.encScreenShare,
         ));
-      var c = E(t);
+      var c = D(t);
       if (c != null) return babelHelpers.extends({}, c, { probed: !1 });
       var d = u !== !1,
-        m = d ? await k(s, n) : null;
+        m = d ? await x(s, n) : null;
       return (
-        n && m != null && T(t, m),
+        n && m != null && P(t, m),
         {
           camera: (r = (a = t.encCamera) != null ? a : m) != null ? r : !1,
           probed: d,
@@ -227,7 +265,7 @@ __d(
         }
       );
     }
-    function L() {
+    function T() {
       return (
         !o(
           "WAWebVoipWebCodecsEncoderBrowserGating",
@@ -237,14 +275,14 @@ __d(
         ) === !0
       );
     }
-    function E(e) {
+    function D(e) {
       var t = e.encCamera,
         n = e.encScreenShare;
       return t !== !0 && n !== !0 && (t == null || n == null)
         ? null
         : { camera: t != null ? t : !0, screenShare: n != null ? n : !0 };
     }
-    async function k(e, t) {
+    async function x(e, t) {
       try {
         return !e &&
           !(await o(
@@ -259,13 +297,13 @@ __d(
                 "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
                   e,
               );
-            })(await I(t));
+            })(await $(t));
       } catch (e) {
         return (
           o("WALogger")
             .WARN(
-              m ||
-                (m = babelHelpers.taggedTemplateLiteralLoose([
+              _ ||
+                (_ = babelHelpers.taggedTemplateLiteralLoose([
                   "voip: WebCodecs encoder probe failed",
                 ])),
             )
@@ -274,17 +312,21 @@ __d(
         );
       }
     }
-    async function I(e) {
+    async function $(e) {
       var t = await o("WAWebVoipWebCodecsEncoderState").checkEncoderSupport(
         o("WAWebVoipWebCodecsEncoderODS").logWebCodecsEncoderEncodeCheck,
         e,
       );
       return (
-        o("WAWebVoipQplHelpers").voipInitQplAnnotateWebCodecsEncoderCheck(t),
+        C(
+          "webcodecs_encoder_check_result",
+          o("WAWebVoipQplHelpers").voipInitQplAnnotateWebCodecsEncoderCheck,
+          t,
+        ),
         t
       );
     }
-    function T(e, t) {
+    function P(e, t) {
       var n = e.encCamera,
         r = e.encScreenShare;
       (n == null &&
@@ -298,7 +340,7 @@ __d(
             t,
           ));
     }
-    function D(e) {
+    function N(e) {
       var t = e.decoder,
         n = e.dynamicVideoCodec,
         r = e.encoder;
@@ -312,8 +354,8 @@ __d(
         },
       };
     }
-    ((l.initWebCodecsVideoCapabilities = f),
-      (l.getWebCodecsABPropOverrides = D));
+    ((l.initWebCodecsVideoCapabilities = h),
+      (l.getWebCodecsABPropOverrides = N));
   },
   98,
 );

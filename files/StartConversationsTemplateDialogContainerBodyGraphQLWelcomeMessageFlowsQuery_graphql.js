@@ -75,7 +75,13 @@ __d(
                           kind: "InlineFragment",
                           selections: [
                             {
-                              args: null,
+                              args: [
+                                {
+                                  kind: "Literal",
+                                  name: "includeInboxFAQText",
+                                  value: !0,
+                                },
+                              ],
                               kind: "FragmentSpread",
                               name: "useAdsDefaultIceBreakersPageData_page",
                             },
@@ -176,7 +182,23 @@ __d(
                           kind: "LinkedField",
                           name: "eligible_faq_response_pairs",
                           plural: !0,
-                          selections: [i],
+                          selections: [
+                            i,
+                            {
+                              alias: null,
+                              args: null,
+                              kind: "ScalarField",
+                              name: "custom_question",
+                              storageKey: null,
+                            },
+                            {
+                              alias: null,
+                              args: null,
+                              kind: "ScalarField",
+                              name: "saved_response",
+                              storageKey: null,
+                            },
+                          ],
                           storageKey: null,
                         },
                         {
@@ -261,7 +283,7 @@ __d(
           ],
         },
         params: {
-          id: "30063160909957801",
+          id: "30193265000281626",
           metadata: {},
           name: "StartConversationsTemplateDialogContainerBodyGraphQLWelcomeMessageFlowsQuery",
           operationKind: "query",

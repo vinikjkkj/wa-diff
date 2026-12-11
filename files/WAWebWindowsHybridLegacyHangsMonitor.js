@@ -1,7 +1,6 @@
 __d(
   "WAWebWindowsHybridLegacyHangsMonitor",
   [
-    "WAWebWindowsHybridBridgeDebugFeatures.v2638",
     "WAWebWindowsHybridBridgeDebugFeatures.v2639",
     "WAWebWindowsHybridBridgeFactory",
     "WAWebWindowsHybridBridgeInitiator",
@@ -17,13 +16,9 @@ __d(
           )) == null
             ? void 0
             : e.getDebugFeatures();
-      (t instanceof
-        o("WAWebWindowsHybridBridgeDebugFeatures.v2638")
-          .WindowsHybridBridgeDebugFeatures_v2638 ||
-        t instanceof
-          o("WAWebWindowsHybridBridgeDebugFeatures.v2639")
-            .WindowsHybridBridgeDebugFeatures_v2639) &&
-        t.startHangsMonitor();
+      t instanceof
+        o("WAWebWindowsHybridBridgeDebugFeatures.v2639")
+          .WindowsHybridBridgeDebugFeatures_v2639 && t.startHangsMonitor();
     }
     l.startLegacyNativeWebHangsMonitor = e;
   },

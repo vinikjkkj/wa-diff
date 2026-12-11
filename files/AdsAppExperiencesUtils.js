@@ -118,7 +118,7 @@ __d(
         (t = t.creative_sourcing_spec) == null
           ? void 0
           : t.associated_product_set_id) != null ||
-        (z() && f(e))
+        (j() && f(e))
       );
     }
     function h(e) {
@@ -290,7 +290,7 @@ __d(
       var r = y(e, C(t == null ? void 0 : t.objective)),
         a = c(e),
         i =
-          X(!0) &&
+          Y(!0) &&
           Object.values(r).some(function (e) {
             return e === !0;
           }),
@@ -414,6 +414,27 @@ __d(
       var t,
         n,
         r,
+        o =
+          e == null || (t = e.creative) == null
+            ? void 0
+            : t.creative_sourcing_spec;
+      return (
+        (D(e) &&
+          d(
+            o == null || (n = o.website_media_spec) == null ? void 0 : n.media,
+          )) ||
+        (x(e) &&
+          d(
+            o == null || (r = o.featured_offering_spec) == null
+              ? void 0
+              : r.media,
+          ))
+      );
+    }
+    function P(e) {
+      var t,
+        n,
+        r,
         o,
         a =
           (t = e.creative) == null ||
@@ -436,7 +457,7 @@ __d(
         s = (o = a == null ? void 0 : a.length) != null ? o : 0;
       return i !== "OPT_OUT" && (s > 0 || l === "OPT_IN");
     }
-    function P(e) {
+    function N(e) {
       var t,
         n,
         r,
@@ -466,10 +487,10 @@ __d(
           : 0) > 0
       );
     }
-    function N(e, t) {
+    function M(e, t) {
       switch (e) {
         case "website_media":
-          return P(t) && (D(t) || x(t));
+          return N(t) && (D(t) || x(t));
         case "app_info":
           return k(t);
         case "app_reviews":
@@ -477,12 +498,12 @@ __d(
         case "products":
           return T(t);
         case "site_links":
-          return $(t);
+          return P(t);
         default:
           return !1;
       }
     }
-    function M(e) {
+    function w(e) {
       var t,
         n =
           e == null ||
@@ -490,35 +511,35 @@ __d(
           (t = t.creative_sourcing_spec) == null
             ? void 0
             : t.featured_offering_spec;
-      return w(
+      return A(
         n == null ? void 0 : n.enroll_status,
         n == null ? void 0 : n.media,
       );
     }
-    function w(e, t) {
+    function A(e, t) {
       return e === "OPT_IN" && d(t);
     }
-    function A(e) {
-      return e ? F() : !1;
-    }
     function F(e) {
+      return e ? O() : !1;
+    }
+    function O(e) {
       return (
         e === void 0 && (e = !1),
-        O() ? !0 : e ? r("qex")._("3086") === !0 : r("qex")._("3140") === !0
+        B() ? !0 : e ? r("qex")._("3086") === !0 : r("qex")._("3140") === !0
       );
     }
-    function O() {
+    function B() {
       return r("gkx")("18538") === !0;
     }
-    function B() {
+    function W() {
       return r("qex")._("1752") === !0 ? "two_card" : "single";
     }
-    function W(e, t, n, r) {
+    function q(e, t, n, r) {
       return e.filter(function (e) {
         return t.has(e) && n(e) === r;
       });
     }
-    function q(e, t, n) {
+    function U(e, t, n) {
       var r,
         o = function (r) {
           return t.has(r) && n[r] === !0;
@@ -528,44 +549,44 @@ __d(
         ((r = e.mandatorySourceKeys) != null ? r : []).every(o)
       );
     }
-    function U(e) {
+    function V(e) {
       return (e === "ad_extensions" || e === "collection") &&
-        B() === "two_card" &&
-        !O()
+        W() === "two_card" &&
+        !B()
         ? ["ad_extensions", "collection"]
         : [e];
     }
-    function V(e, t) {
+    function H(e, t) {
       return e === "show_landing_page_preview" && t === "website_summaries";
     }
-    function H() {
+    function G() {
       return o(
         "AdsNonEcommDlpLandingPagePreviewGating",
       ).isLandingPagePreviewSurfaceEnabled();
     }
-    function G() {
+    function z() {
       return r("justknobx")._("7625");
     }
-    function z() {
+    function j() {
       return !0;
     }
-    function j() {
-      var e;
-      return Q() ? !1 : (e = r("qex")._("2851")) != null ? e : !0;
-    }
     function K() {
-      return (X() && r("qex")._("4348") === !0) || Q();
+      var e;
+      return X() ? !1 : (e = r("qex")._("2851")) != null ? e : !0;
     }
     function Q() {
-      return X() && r("qex")._("5799") === !0;
+      return (Y() && r("qex")._("4348") === !0) || X();
     }
-    function X(e) {
+    function X() {
+      return Y() && r("qex")._("5799") === !0;
+    }
+    function Y(e) {
       return (
         e === void 0 && (e = !1),
         e ? r("gkx")("27228") === !0 : r("gkx")("27230") === !0
       );
     }
-    function Y(e) {
+    function J(e) {
       var t,
         n,
         r,
@@ -583,7 +604,7 @@ __d(
         })
       );
     }
-    function J(e) {
+    function Z(e) {
       var t,
         n,
         r,
@@ -600,7 +621,7 @@ __d(
         (i != null && i !== "")
       );
     }
-    function Z(e) {
+    function ee(e) {
       var t,
         n,
         r =
@@ -611,9 +632,6 @@ __d(
           e == null || (n = e.ratings_and_reviews) == null ? void 0 : n.ratings;
       return (r != null && r !== "") || (o != null && o !== "");
     }
-    function ee(e) {
-      return Y(e);
-    }
     function te(e) {
       return J(e);
     }
@@ -621,6 +639,9 @@ __d(
       return Z(e);
     }
     function re(e) {
+      return ee(e);
+    }
+    function oe(e) {
       var t, n;
       return (
         ((t =
@@ -633,24 +654,24 @@ __d(
           : 0) > 0
       );
     }
-    function oe(e) {
+    function ae(e) {
       var t,
         n,
         r =
           ((e == null || (t = e.media) == null ? void 0 : t.enroll_status) ===
             "OPT_IN" &&
-            Y(e)) ||
+            J(e)) ||
           ((e == null || (n = e.app_information) == null
             ? void 0
             : n.enroll_status) === "OPT_IN" &&
-            J(e)) ||
-          (E(e) && Z(e));
+            Z(e)) ||
+          (E(e) && ee(e));
       return L(e) && r;
     }
-    function ae(e) {
-      return Y(e) || J(e) || Z(e);
-    }
     function ie(e) {
+      return J(e) || Z(e) || ee(e);
+    }
+    function le(e) {
       var t, n;
       return (
         L(e) ||
@@ -662,10 +683,10 @@ __d(
         E(e)
       );
     }
-    function le(e) {
-      return re(e) || Z(e);
+    function se(e) {
+      return oe(e) || ee(e);
     }
-    function se(e, t, n, a) {
+    function ue(e, t, n, a) {
       var i = n === "website_screenshot" || n === "website_form";
       if (
         (i && !a) ||
@@ -678,7 +699,7 @@ __d(
         (t === "ad_extensions" || t === "collection") &&
         (n === "website_media" || n === "site_links")
       ) {
-        var l = O();
+        var l = B();
         return l && n === "website_media"
           ? e.website_media
           : e.aplusSiteExtensions != null
@@ -691,7 +712,7 @@ __d(
         t === "show_landing_page_preview" &&
         n === "website_media" &&
         e.isWebsiteMediaSpecOptedOut === !0 &&
-        G()
+        z()
       )
         return !1;
       var s =
@@ -723,7 +744,7 @@ __d(
                 ? e.website_media
                 : n === "website_screenshot" || n === "website_form";
     }
-    function ue(e, t) {
+    function ce(e, t) {
       return t === "details_to_ad_layout"
         ? babelHelpers.extends({}, e, { aplusAdsWithBenefits: null })
         : t === "reveal_details"
@@ -737,8 +758,8 @@ __d(
                 })
               : e;
     }
-    var ce = 1440 * 60 * 1e3;
-    function de(e, t) {
+    var de = 1440 * 60 * 1e3;
+    function me(e, t) {
       if (e == null || t || !r("justknobx")._("6768")) return e;
       var n = r("DateTime").now(0).getUnixTimestamp(),
         o = {};
@@ -746,13 +767,13 @@ __d(
         o[a] = {};
         for (var i of Object.keys(e[a])) {
           var l = e[a][i],
-            s = l.status === "OPT_OUT" && n - l.timestamp * 1e3 >= ce;
+            s = l.status === "OPT_OUT" && n - l.timestamp * 1e3 >= de;
           s || (o[a][i] = l);
         }
       }
       return o;
     }
-    function me(e) {
+    function pe(e) {
       var t;
       return (
         (e == null ||
@@ -764,10 +785,10 @@ __d(
             })) === !0
       );
     }
-    function pe(e, t, n, r, o, a) {
+    function _e(e, t, n, r, o, a) {
       var i, l, s, u;
       if (o === "website_summaries") return !1;
-      if (o === "ugc") return t.ugc === !0 && !me(e);
+      if (o === "ugc") return t.ugc === !0 && !pe(e);
       var c =
           r === "details_to_ad_layout"
             ? e == null
@@ -782,12 +803,12 @@ __d(
                   ? void 0
                   : e.show_spotlights
                 : r === "ad_extensions"
-                  ? O()
+                  ? B()
                     ? e == null
                       ? void 0
                       : e.ad_extensions
                     : null
-                  : r === "collection" && O()
+                  : r === "collection" && B()
                     ? e == null
                       ? void 0
                       : e.collection
@@ -801,7 +822,7 @@ __d(
         m =
           (d == null || (l = d.action_metadata) == null ? void 0 : l.type) ===
           "MANUAL";
-      if (!se(m ? ue(t, r) : t, r, o, a)) return !1;
+      if (!ue(m ? ce(t, r) : t, r, o, a)) return !1;
       if (
         m ||
         (d == null || (s = d.action_metadata) == null ? void 0 : s.type) ===
@@ -818,7 +839,7 @@ __d(
           ? d.enroll_status === "OPT_IN"
           : !0;
     }
-    function _e(e) {
+    function fe(e) {
       var t,
         n = e.apluscShowSummaryStatus,
         r = e.apSellingPointsStatus,
@@ -828,7 +849,7 @@ __d(
         l = (t = a != null ? a : o) != null ? t : i ? "OPT_IN" : n;
       return l !== "OPT_IN" ? !1 : r != null ? r === "OPT_IN" : !0;
     }
-    function fe(e, t, n) {
+    function ge(e, t, n) {
       return e
         ? t == null || (t === "OPT_OUT" && n === "DEFAULT")
           ? "OPT_IN"
@@ -837,8 +858,8 @@ __d(
           ? "OPT_OUT"
           : null;
     }
-    var ge = new Set(["website_media", "app_info", "app_reviews", "products"]);
-    function he(e, t) {
+    var he = new Set(["website_media", "app_info", "app_reviews", "products"]);
+    function ye(e, t) {
       var n = [];
       for (var r of Object.keys(
         o("appExperienceContainerSourceManifest")
@@ -846,7 +867,7 @@ __d(
       ))
         for (var a of o("appExperienceContainerSourceManifest")
           .APP_EXPERIENCE_CONTAINER_SOURCES[r])
-          ge.has(a) && !N(a, e) && N(a, t) && n.push([r, a]);
+          he.has(a) && !M(a, e) && M(a, t) && n.push([r, a]);
       return n;
     }
     ((l.isAdSetupEligibleForAppExperiences = u),
@@ -863,44 +884,45 @@ __d(
       (l.isCatalogOptedIn = T),
       (l.isWebsiteMediaOptedIn = D),
       (l.isFeaturedOfferingOptedIn = x),
-      (l.isSESiteLinksConsented = $),
-      (l.hasWebsiteMediaData = P),
-      (l.isAdditionalSourceOptedIn = N),
-      (l.isFeaturedOfferingDataOptedIn = M),
-      (l.isFeaturedOfferingDataOptedInFromSpec = w),
-      (l.isAdgroupEligibleForAdExtensionsL1AEMigration = A),
-      (l.isADUToL1AEPhase1Enabled = F),
-      (l.isADUToL1AEPhase2Enabled = O),
-      (l.getADUToL1AECardVariant = B),
-      (l.collectAppExperienceKeysForState = W),
-      (l.isAppExperienceEnabled = q),
-      (l.getAppExperienceKeysSharingConsent = U),
-      (l.isLandingPageSectionsExperienceSource = V),
-      (l.isNonEcommDlpLandingPagePreviewEnabled = H),
-      (l.isLandingPagePreviewWebsiteMediaOptOutEnabled = G),
-      (l.isAppExperiencesVirtualProductSetEnabled = z),
-      (l.isAppExperiencesM4ContainerGranularControlEnabled = j),
-      (l.isEligibleForL1AEM4 = K),
-      (l.isEligibleForL1AEM41 = Q),
-      (l.isAppExperiencesM4Enabled = X),
-      (l.appInfoHasMediaContent = Y),
-      (l.appInfoHasOverviewContent = J),
-      (l.appInfoHasRatingsContent = Z),
-      (l.appInfoHasMedia = ee),
-      (l.appInfoHasOverview = te),
-      (l.appInfoHasRatings = ne),
-      (l.appInfoHasTopReviews = re),
-      (l.appInfoSpecHasData = oe),
-      (l.appInfoSpecHasAvailableData = ae),
-      (l.appInfoSpecIsEnrolled = ie),
-      (l.appReviewsSpecHasAvailableData = le),
-      (l.applyL1AEContainerStickyCooldown = de),
-      (l.hasUGCExtendAdOptOut = me),
-      (l.resolveAdditionalSourceEnrollStatus = pe),
-      (l.resolveWebsiteSummariesEnrollStatus = _e),
-      (l.computeAdditionalSourceCascadeEnrollStatus = fe),
-      (l.CONSENT_DRIVEN_ADDITIONAL_SOURCES = ge),
-      (l.getReadoptedAdditionalSourcePairs = he));
+      (l.hasConsentedWebsiteHighlights = $),
+      (l.isSESiteLinksConsented = P),
+      (l.hasWebsiteMediaData = N),
+      (l.isAdditionalSourceOptedIn = M),
+      (l.isFeaturedOfferingDataOptedIn = w),
+      (l.isFeaturedOfferingDataOptedInFromSpec = A),
+      (l.isAdgroupEligibleForAdExtensionsL1AEMigration = F),
+      (l.isADUToL1AEPhase1Enabled = O),
+      (l.isADUToL1AEPhase2Enabled = B),
+      (l.getADUToL1AECardVariant = W),
+      (l.collectAppExperienceKeysForState = q),
+      (l.isAppExperienceEnabled = U),
+      (l.getAppExperienceKeysSharingConsent = V),
+      (l.isLandingPageSectionsExperienceSource = H),
+      (l.isNonEcommDlpLandingPagePreviewEnabled = G),
+      (l.isLandingPagePreviewWebsiteMediaOptOutEnabled = z),
+      (l.isAppExperiencesVirtualProductSetEnabled = j),
+      (l.isAppExperiencesM4ContainerGranularControlEnabled = K),
+      (l.isEligibleForL1AEM4 = Q),
+      (l.isEligibleForL1AEM41 = X),
+      (l.isAppExperiencesM4Enabled = Y),
+      (l.appInfoHasMediaContent = J),
+      (l.appInfoHasOverviewContent = Z),
+      (l.appInfoHasRatingsContent = ee),
+      (l.appInfoHasMedia = te),
+      (l.appInfoHasOverview = ne),
+      (l.appInfoHasRatings = re),
+      (l.appInfoHasTopReviews = oe),
+      (l.appInfoSpecHasData = ae),
+      (l.appInfoSpecHasAvailableData = ie),
+      (l.appInfoSpecIsEnrolled = le),
+      (l.appReviewsSpecHasAvailableData = se),
+      (l.applyL1AEContainerStickyCooldown = me),
+      (l.hasUGCExtendAdOptOut = pe),
+      (l.resolveAdditionalSourceEnrollStatus = _e),
+      (l.resolveWebsiteSummariesEnrollStatus = fe),
+      (l.computeAdditionalSourceCascadeEnrollStatus = ge),
+      (l.CONSENT_DRIVEN_ADDITIONAL_SOURCES = he),
+      (l.getReadoptedAdditionalSourcePairs = ye));
   },
   98,
 );

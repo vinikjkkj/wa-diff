@@ -56,7 +56,7 @@ __d(
         n = null,
         r = o("WAWebFrontendMsgGetters").getChat(e),
         a = o("WAWebElevatedPushNamesFlag").elevatedPushNamesM2Enabled(r),
-        i = o("WAWebMsgGetters").getNewsletterAdminProfile(e),
+        i = o("WAWebMsgGetters").getDisplayedNewsletterAdminProfile(e),
         l;
       if (
         o("WAWebMsgGetters").getIsGroupMsg(e) ||

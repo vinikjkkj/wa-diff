@@ -12,9 +12,7 @@ __d(
     "WAWebSyncdCryptoUtils",
     "WAWebSyncdDb",
     "WAWebSyncdDbCallbacksApi",
-    "WAWebUserPrefsTypes",
     "WAWebWamEnumIsPureSyncdSessionEnum",
-    "WAWebWamEnumLidMigrationStageEnum",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -184,17 +182,7 @@ __d(
           t,
       );
     }
-    function p() {
-      return o(
-        "WAWebLid1X1MigrationGating",
-      ).Lid1X1MigrationUtils.lidMigrationSource() ===
-        o("WAWebUserPrefsTypes").LidMigrationSource.PEER
-        ? o("WAWebWamEnumLidMigrationStageEnum").LID_MIGRATION_STAGE_ENUM
-            .PEER_MIGRATED
-        : o("WAWebWamEnumLidMigrationStageEnum").LID_MIGRATION_STAGE_ENUM
-            .HISTORY_MIGRATED;
-    }
-    async function _() {
+    async function p() {
       var e = o(
         "WAWebLid1X1MigrationGating",
       ).Lid1X1MigrationUtils.isPureLidSyncDSession();
@@ -234,8 +222,7 @@ __d(
     }
     ((l.checkLtHash = d),
       (l.reportCollectionInconsistency = m),
-      (l.getLidMigrationStage = p),
-      (l.getPureSyncDSessionDetails = _));
+      (l.getPureSyncDSessionDetails = p));
   },
   98,
 );

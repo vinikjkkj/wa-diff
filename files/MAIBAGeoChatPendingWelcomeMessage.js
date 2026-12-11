@@ -4,7 +4,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = new Map();
-    function s(t, n, r, o, a, i, l, s, u, c, d, m, p) {
+    function s(t, n, r, o, a, i, l, s, u, c, d, m, p, _) {
       e.set(t, {
         adAccountID: d,
         displayMessage: m,
@@ -18,6 +18,7 @@ __d(
         onSuccess: p,
         promptIndex: s,
         promptSource: u,
+        selectedText: _,
       });
     }
     function u(e, t) {

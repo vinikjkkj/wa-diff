@@ -59,16 +59,21 @@ __d(
         u = t.withAccessToken,
         c = t.xControllerAuth,
         d = function (t, n, r, o) {
-          return u(function (e) {
-            return R({
-              accessToken: e,
-              environmentType: l,
-              operation: t,
-              uploadables: o,
-              variables: n,
-              xControllerAuth: c,
-            });
-          });
+          return (
+            r === void 0 && (r = {}),
+            u(function (e) {
+              var a;
+              return R({
+                accessToken: e,
+                environmentType: l,
+                operation: t,
+                signal: (a = r.metadata) == null ? void 0 : a.waAbortSignal,
+                uploadables: o,
+                variables: n,
+                xControllerAuth: c,
+              });
+            })
+          );
         };
       return new n(
         babelHelpers.extends({}, s != null ? { log: s } : {}, {
@@ -197,36 +202,43 @@ __d(
       var t,
         n = e.auth,
         a = e.docId,
-        i = e.variables,
-        l = n.endpoint,
-        u = n.headers,
-        c = n.params,
-        d = { variables: JSON.stringify(i) };
-      a != null && (d.doc_id = a);
-      var m = await o("WAWebXControllerFetchUtils").fetchFromXController(l, {
-          additionalParams: d,
-          auth: { headers: u, params: c },
-          method: "POST",
-        }),
-        p = await o("WAWebXControllerFetchUtils").extractJsonFromResponse(m);
-      if (p == null)
+        i = e.signal,
+        l = e.variables,
+        u = n.endpoint,
+        c = n.headers,
+        d = n.params,
+        m = { variables: JSON.stringify(l) };
+      a != null && (m.doc_id = a);
+      var p = await o("WAWebXControllerFetchUtils").fetchFromXController(
+          u,
+          babelHelpers.extends(
+            {
+              additionalParams: m,
+              auth: { headers: c, params: d },
+              method: "POST",
+            },
+            i != null ? { signal: i } : null,
+          ),
+        ),
+        _ = await o("WAWebXControllerFetchUtils").extractJsonFromResponse(p);
+      if (_ == null)
         throw new (o("WAWebGraphQLServerError").GraphQLServerError)({
           errors: [{ code: 0, message: "Failed to parse GraphQL response" }],
         });
-      var _ = (t = p.payload) != null ? t : p;
-      if (!m.ok) {
-        if ((_ == null ? void 0 : _.error) != null)
+      var f = (t = _.payload) != null ? t : _;
+      if (!p.ok) {
+        if ((f == null ? void 0 : f.error) != null)
           throw new (o("WAWebGraphQLServerError").GraphQLServerError)({
-            errors: [_.error],
-            httpStatus: m.status,
+            errors: [f.error],
+            httpStatus: p.status,
           });
-        C(m);
+        C(p);
       }
-      if ((_ == null ? void 0 : _.errors) != null) {
-        var f = new (o("WAWebGraphQLServerError").GraphQLServerError)({
-            errors: _.errors,
+      if ((f == null ? void 0 : f.errors) != null) {
+        var g = new (o("WAWebGraphQLServerError").GraphQLServerError)({
+            errors: f.errors,
           }),
-          g = _.errors.some(function (e) {
+          h = f.errors.some(function (e) {
             return (
               e.code ===
               o("WAWebGraphQLConstants")
@@ -234,7 +246,7 @@ __d(
             );
           });
         throw (
-          g &&
+          h &&
             a !==
               o("WAWebGraphQLPersistedQueries").PersistedQueries
                 .WAWebCanonicalUserValidQuery &&
@@ -248,120 +260,126 @@ __d(
                     "; endpoint=",
                     "",
                   ])),
-                o("WAWebGraphQLServerError").formatGraphQLServerError(f),
+                o("WAWebGraphQLServerError").formatGraphQLServerError(g),
                 o("WAWebCanonicalUtils").isCanonicalPresent(),
-                l,
+                u,
               )
               .sendLogs("canonical-gql-error", { sampling: 0.1 }),
-          f
+          g
         );
       }
-      return _;
+      return f;
     }
     async function R(e) {
       var t,
         n = e.accessToken,
         a = e.environmentType,
         i = e.operation,
-        l = e.uploadables,
-        s = e.variables,
-        u = e.xControllerAuth,
-        c =
+        l = e.signal,
+        s = e.uploadables,
+        u = e.variables,
+        c = e.xControllerAuth,
+        d =
           (t = o("WAWebGraphQLPersistedQueries").PersistedQueries[i.name]) !=
           null
             ? t
             : i.id;
       if (a === "whatsapp_web")
-        return S({ auth: u != null ? u : await _(), docId: c, variables: s });
-      var d = {
+        return S({
+          auth: c != null ? c : await _(),
+          docId: d,
+          signal: l instanceof AbortSignal ? l : void 0,
+          variables: u,
+        });
+      var m = {
         Accept: "application/json",
         "Content-Type": "application/json",
       };
       if (a === "facebook" && o("WAWebMobilePlatforms").isSMB()) {
-        var m = o("WAWebDeviceIdHeader").getDeviceIdHeaderValue();
-        m != null && (d["X-WA-Device-ID"] = m);
+        var p = o("WAWebDeviceIdHeader").getDeviceIdHeaderValue();
+        p != null && (m["X-WA-Device-ID"] = p);
       }
-      var p = y(a),
-        f = await g();
+      var f = y(a),
+        R = await g();
       if (a === "whatsapp_guest" && n == null)
         throw new (o("WAWebGraphQLServerError").GraphQLServerError)({
           errors: [
             { code: 0, message: "Missing WhatsApp guest GraphQL access token" },
           ],
         });
-      var R = babelHelpers.extends(
+      var L = babelHelpers.extends(
           {
             access_token:
               n != null
                 ? n
                 : o("WAWebGraphQLConstants")
                     .WHATSAPP_GRAPHQL_CATALOG_ACCESS_TOKEN,
-            doc_id: c,
-            variables: s,
+            doc_id: d,
+            variables: u,
           },
-          p === "lang" ? { lang: f } : { locale: f },
+          f === "lang" ? { lang: R } : { locale: R },
         ),
-        L;
-      if (l != null && Object.keys(l).length > 0) {
-        var E;
-        delete d["Content-Type"];
-        var k = new FormData();
-        (k.append("access_token", R.access_token),
-          R.doc_id != null && k.append("doc_id", R.doc_id),
-          k.append(
+        E;
+      if (s != null && Object.keys(s).length > 0) {
+        var k;
+        delete m["Content-Type"];
+        var I = new FormData();
+        (I.append("access_token", L.access_token),
+          L.doc_id != null && I.append("doc_id", L.doc_id),
+          I.append(
             "variables",
-            JSON.stringify((E = R.variables) != null ? E : {}),
+            JSON.stringify((k = L.variables) != null ? k : {}),
           ),
-          R.lang != null && k.append("lang", R.lang),
-          R.locale != null && k.append("locale", R.locale),
-          Object.keys(l).forEach(function (e) {
-            k.append(e, l[e]);
+          L.lang != null && I.append("lang", L.lang),
+          L.locale != null && I.append("locale", L.locale),
+          Object.keys(s).forEach(function (e) {
+            I.append(e, s[e]);
           }),
-          (L = k));
-      } else L = JSON.stringify(R);
-      var I = h(a),
-        T = await o("WAWebGraphQLFetchFailure").trackGraphQLFetchFailure(
+          (E = I));
+      } else E = JSON.stringify(L);
+      var T = h(a),
+        D = await o("WAWebGraphQLFetchFailure").trackGraphQLFetchFailure(
           "request",
           function () {
-            return self.fetch(I, { method: "POST", headers: d, body: L });
+            return self.fetch(T, { method: "POST", headers: m, body: E });
           },
         );
-      if (!T.ok) {
-        var D, x;
+      if (!D.ok) {
+        var x, $;
         try {
-          x = await T.json();
+          $ = await D.json();
         } catch (e) {
-          C(T);
+          C(D);
         }
-        if (((D = x) == null ? void 0 : D.error) != null)
+        if (((x = $) == null ? void 0 : x.error) != null)
           throw new (o("WAWebGraphQLServerError").GraphQLServerError)({
-            errors: [x.error],
-            httpStatus: T.status,
+            errors: [$.error],
+            httpStatus: D.status,
           });
-        C(T);
+        C(D);
       }
       if (a === "facebook" && !r("justknobx")._("1636")) {
-        var $ = b(
+        var P = b(
           await o("WAWebGraphQLFetchFailure").trackGraphQLFetchFailure(
             "response_body",
             function () {
-              return T.text();
+              return D.text();
             },
           ),
         );
-        return (v($), $);
+        return (v(P), P);
       }
-      var P = await o("WAWebGraphQLFetchFailure").trackGraphQLFetchFailure(
+      var N = await o("WAWebGraphQLFetchFailure").trackGraphQLFetchFailure(
         "response_body",
         function () {
-          return T.json();
+          return D.json();
         },
       );
-      if ((P == null ? void 0 : P.errors) != null)
+      if ((N == null ? void 0 : N.errors) != null)
         throw new (o("WAWebGraphQLServerError").GraphQLServerError)({
-          errors: P.errors,
+          errors: N.errors,
         });
-      return P;
+      return N;
     }
     var L = new Map(),
       E = new Map();

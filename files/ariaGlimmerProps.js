@@ -4,7 +4,7 @@ __d(
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e = {
-      "aria-valuetext": s._(/*BTDS*/ "Loading..."),
+      "aria-valuetext": s._(/*BTDS*/ ""),
       role: "progressbar",
       tabIndex: 0,
     };

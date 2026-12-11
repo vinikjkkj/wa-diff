@@ -8,6 +8,7 @@ __d(
     "WAWebCommsConnection",
     "WAWebCommsUnifiedSessionId",
     "WAWebCommsWorkerReady",
+    "WAWebLoginTimings",
     "WAWebUserPrefsMultiDevice",
     "err",
     "getErrorSafe",
@@ -274,7 +275,11 @@ __d(
       e.fireAndForget(
         "comms",
         "createComms",
-        babelHelpers.extends({}, t, { openSocket: n, routingInfo: h() }),
+        babelHelpers.extends({}, t, {
+          openSocket: n,
+          postedAt: o("WAWebLoginTimings").crossRealmNow(),
+          routingInfo: h(),
+        }),
       );
     }
     function h() {

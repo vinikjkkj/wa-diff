@@ -11,6 +11,7 @@ __d(
     "WAWebCheckChatExistsOrCreate",
     "WAWebCurrentUser",
     "WAWebDBProcessMessage",
+    "WAWebHandleMessageTcToken",
     "WAWebHandleMsgCommon",
     "WAWebHandleMsgTypes",
     "WAWebLimitSharingAcp2HideReceivedMsgs",
@@ -162,38 +163,50 @@ __d(
               : c.has("flush")) === !0,
             l,
           ),
-          T = (
+          T =
             (p = n == null ? void 0 : n.messageWriter) != null
               ? p
-              : o("WAWebMessageProcessorCache").messageProcessorCache
-          )
-            .addMessages(
-              R.map(function (e) {
-                return { msg: e };
-              }),
-              I.flushImmediately,
-            )
-            .then(function () {
-              o(
-                "WAWebWamWorkerOfflineProcessReporter",
-              ).WorkerOfflineResumeReporter.updateProcessedMessageCount();
-            });
+              : o("WAWebMessageProcessorCache").messageProcessorCache;
+        t.type === o("WAWebMsgType").MSG_TYPE.CIPHERTEXT &&
+          o("WAWebHandleMessageTcToken").queueSenderTcToken(a, t.msgMeta, T);
+        var D = T.addMessages(
+            R.map(function (e) {
+              return { msg: e };
+            }),
+            I.flushImmediately,
+          ).then(function () {
+            o(
+              "WAWebWamWorkerOfflineProcessReporter",
+            ).WorkerOfflineResumeReporter.updateProcessedMessageCount();
+          }),
+          x = R.filter(function (e) {
+            return (
+              e.type === o("WAWebMsgType").MSG_TYPE.CIPHERTEXT &&
+              e.kind !== o("WAWebMsgType").MsgKind.PlaceholderAddon
+            );
+          }).map(function (e) {
+            return e.id;
+          });
         if (
-          ((u = { written: T }),
+          ((u = { msgKeys: x, written: D }),
           !o("WAWebBackendEventBus").BackendEventBus.isMainStreamReadyMd)
         )
-          return { rendered: !1, written: T };
+          return { msgKeys: x, rendered: !1, written: D };
         if (
           (n == null || (g = n.callerHandles) == null
             ? void 0
             : g.has("ui")) === !0
         ) {
-          var D = m(R, i);
-          return { rendered: D != null, uiUpdate: D, written: T };
+          var $ = m(R, i);
+          return { msgKeys: x, rendered: $ != null, uiUpdate: $, written: D };
         }
-        return { rendered: await d(R, i, T, I.awaited), written: T };
+        return {
+          msgKeys: x,
+          rendered: await d(R, i, D, I.awaited),
+          written: D,
+        };
       } catch (e) {
-        var x;
+        var P;
         if (
           (o("WALogger")
             .ERROR(
@@ -209,9 +222,9 @@ __d(
             .tags("messaging")
             .sendLogs("handle_msg: error storing/processing single message"),
           u == null &&
-            (n == null || (x = n.callerHandles) == null
+            (n == null || (P = n.callerHandles) == null
               ? void 0
-              : x.has("errors")) === !0)
+              : P.has("errors")) === !0)
         )
           throw e;
         return u == null ? null : babelHelpers.extends({}, u, { rendered: !1 });

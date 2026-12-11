@@ -4,7 +4,9 @@ __d(
     "ALToolTab",
     "AdsALCustomEvent",
     "AdsInterfacesLogger",
+    "FBLogger",
     "MAIBAInlinedContext",
+    "getErrorSafe",
     "react",
     "requireDeferred",
     "useAdsALCustomEventLogger",
@@ -462,18 +464,11 @@ __d(
         a = e.conversationID;
       return c(
         function (e, r) {
-          try {
-            d.onReady(function (i) {
-              i.logCreativeP0EventFailOpen(
-                function (e, n) {
-                  return t.log(e, n);
-                },
-                e,
-                { adAccountID: n, botResponseID: o, conversationID: a },
-                r,
-              );
-            });
-          } catch (e) {}
+          (r === void 0 && (r = {}),
+            t.log(
+              R[e],
+              E({ adAccountID: n, botResponseID: o, conversationID: a }, r),
+            ));
         },
         [n, o, a, t],
       );
@@ -484,12 +479,23 @@ __d(
         o = e.botResponseID,
         a = e.conversationID;
       return c(
-        function (e, r) {
-          (r === void 0 && (r = {}),
-            t.log(
-              R[e],
-              E({ adAccountID: n, botResponseID: o, conversationID: a }, r),
-            ));
+        function (e, i) {
+          try {
+            d.onReady(function (r) {
+              r.logCreativeP0EventFailOpen(
+                function (e, n) {
+                  return t.log(e, n);
+                },
+                e,
+                { adAccountID: n, botResponseID: o, conversationID: a },
+                i,
+              );
+            });
+          } catch (t) {
+            r("FBLogger")("maiba")
+              .catching(r("getErrorSafe")(t))
+              .warn("Creative P0 logger failed to load for %s", e);
+          }
         },
         [n, o, a, t],
       );
@@ -506,8 +512,8 @@ __d(
       (l.useLogMAIBAR23CreativeGenEvent = N),
       (l.useLogMAIBAR23RecommendedMediaEvent = M),
       (l.useLogMAIBAR23WebsiteMediaEvent = w),
-      (l.useLogMAIBAR23CreativeP0Event = A),
-      (l.useLogMAIBAR23UploadMediaEvent = F));
+      (l.useLogMAIBAR23UploadMediaEvent = A),
+      (l.useLogMAIBAR23CreativeP0Event = F));
   },
   98,
 );

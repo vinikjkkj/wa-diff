@@ -29,6 +29,7 @@ __d(
     "WAWebGetBusinessNameFromMsg",
     "WAWebGroupAgentPrivacyNoticeKind",
     "WAWebGroupHistoryPostJoinEligibility",
+    "WAWebGroupMusePrivacyNoticeText",
     "WAWebHostedGroupUtils",
     "WAWebLabelConstants",
     "WAWebLimitSharingUIUtils",
@@ -1319,6 +1320,9 @@ __d(
             .MUSE ||
           n ===
             o("WAWebGroupAgentPrivacyNoticeKind").GroupAgentPrivacyNoticeKind
+              .GROUP_MUSE ||
+          n ===
+            o("WAWebGroupAgentPrivacyNoticeKind").GroupAgentPrivacyNoticeKind
               .GENERIC) &&
         o(
           "WAWebSystemMessageGatingUtils",
@@ -1348,12 +1352,22 @@ __d(
             )
           : a ===
                 o("WAWebGroupAgentPrivacyNoticeKind")
-                  .GroupAgentPrivacyNoticeKind.MUSE ||
-              a ===
-                o("WAWebGroupAgentPrivacyNoticeKind")
-                  .GroupAgentPrivacyNoticeKind.GENERIC
-            ? ne(i)
-            : s._(/*BTDS*/ "");
+                  .GroupAgentPrivacyNoticeKind.GROUP_MUSE &&
+              o("WAWebGroupAgentPrivacyNoticeKind").isGroupMuseNoticeRendered()
+            ? o(
+                "WAWebGroupMusePrivacyNoticeText",
+              ).formatGroupMusePrivacyNoticeText(i)
+            : a ===
+                  o("WAWebGroupAgentPrivacyNoticeKind")
+                    .GroupAgentPrivacyNoticeKind.MUSE ||
+                a ===
+                  o("WAWebGroupAgentPrivacyNoticeKind")
+                    .GroupAgentPrivacyNoticeKind.GROUP_MUSE ||
+                a ===
+                  o("WAWebGroupAgentPrivacyNoticeKind")
+                    .GroupAgentPrivacyNoticeKind.GENERIC
+              ? ne(i)
+              : s._(/*BTDS*/ "");
     }
     function ee(e, t) {
       return t != null ? te(e, t) : e ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");

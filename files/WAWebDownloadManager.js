@@ -969,8 +969,6 @@ __d(
         case o("WAWebWamEnumDownloadOriginType").DOWNLOAD_ORIGIN_TYPE
           .STATUS_ADS:
         case o("WAWebWamEnumDownloadOriginType").DOWNLOAD_ORIGIN_TYPE
-          .PRODUCT_CATALOG:
-        case o("WAWebWamEnumDownloadOriginType").DOWNLOAD_ORIGIN_TYPE
           .MESSAGE_HISTORY_SYNC:
         case o("WAWebWamEnumDownloadOriginType").DOWNLOAD_ORIGIN_TYPE.GDPR:
           return !1;

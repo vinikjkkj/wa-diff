@@ -4,68 +4,108 @@ __d(
   function (t, n, r, o, a, i) {
     "use strict";
     var e = (function () {
-      var e = [
-        {
+      var e = {
           alias: null,
           args: null,
-          concreteType: "XFBWhatsAppBizLinkedAccountsResponse",
+          kind: "ScalarField",
+          name: "id",
+          storageKey: null,
+        },
+        t = {
+          alias: null,
+          args: null,
+          concreteType: "XFBWaBizLinkedAccountsAdStatus",
           kind: "LinkedField",
-          name: "xfb_wa_biz_linked_accounts",
+          name: "ad_status",
           plural: !1,
           selections: [
             {
               alias: null,
               args: null,
-              concreteType: "XFBWhatsAppBizLinkedAccounts",
+              kind: "ScalarField",
+              name: "has_created_ad",
+              storageKey: null,
+            },
+          ],
+          storageKey: null,
+        },
+        r = {
+          alias: null,
+          args: null,
+          concreteType: "XFBWaBizLinkedAccountsFBPage",
+          kind: "LinkedField",
+          name: "fb_page",
+          plural: !1,
+          selections: [
+            e,
+            {
+              alias: null,
+              args: null,
+              kind: "ScalarField",
+              name: "display_name",
+              storageKey: null,
+            },
+            {
+              alias: null,
+              args: null,
+              kind: "ScalarField",
+              name: "shown_on_profile",
+              storageKey: null,
+            },
+            {
+              alias: null,
+              args: null,
+              concreteType: "XFBWaBizLinkedAccountsProfilePicture",
               kind: "LinkedField",
-              name: "linked_accounts",
+              name: "profile_picture",
               plural: !1,
               selections: [
                 {
                   alias: null,
                   args: null,
-                  concreteType: "XFBWaBizLinkedAccountsFBPage",
+                  kind: "ScalarField",
+                  name: "url",
+                  storageKey: null,
+                },
+              ],
+              storageKey: null,
+            },
+            t,
+          ],
+          storageKey: null,
+        };
+      return {
+        fragment: {
+          argumentDefinitions: [],
+          kind: "Fragment",
+          metadata: null,
+          name: "WAWebBizProfileLinkedFacebookPageJobQuery",
+          selections: [
+            {
+              alias: null,
+              args: null,
+              concreteType: "XFBWhatsAppBizLinkedAccountsResponse",
+              kind: "LinkedField",
+              name: "xfb_wa_biz_linked_accounts",
+              plural: !1,
+              selections: [
+                {
+                  alias: null,
+                  args: null,
+                  concreteType: "XFBWhatsAppBizLinkedAccounts",
                   kind: "LinkedField",
-                  name: "fb_page",
+                  name: "linked_accounts",
                   plural: !1,
                   selections: [
+                    r,
                     {
                       alias: null,
                       args: null,
-                      kind: "ScalarField",
-                      name: "id",
-                      storageKey: null,
-                    },
-                    {
-                      alias: null,
-                      args: null,
-                      kind: "ScalarField",
-                      name: "display_name",
-                      storageKey: null,
-                    },
-                    {
-                      alias: null,
-                      args: null,
-                      kind: "ScalarField",
-                      name: "shown_on_profile",
-                      storageKey: null,
-                    },
-                    {
-                      alias: null,
-                      args: null,
-                      concreteType: "XFBWaBizLinkedAccountsProfilePicture",
+                      concreteType: "XFBWaBizLinkedAccountsWAAdIdentity",
                       kind: "LinkedField",
-                      name: "profile_picture",
+                      name: "wa_ad_identity",
                       plural: !1,
-                      selections: [
-                        {
-                          alias: null,
-                          args: null,
-                          kind: "ScalarField",
-                          name: "url",
-                          storageKey: null,
-                        },
-                      ],
+                      selections: [t],
                       storageKey: null,
                     },
                   ],
@@ -75,16 +115,6 @@ __d(
               storageKey: null,
             },
           ],
-          storageKey: null,
-        },
-      ];
-      return {
-        fragment: {
-          argumentDefinitions: [],
-          kind: "Fragment",
-          metadata: null,
-          name: "WAWebBizProfileLinkedFacebookPageJobQuery",
-          selections: e,
           type: "Query",
           abstractKey: null,
         },
@@ -93,7 +123,41 @@ __d(
           argumentDefinitions: [],
           kind: "Operation",
           name: "WAWebBizProfileLinkedFacebookPageJobQuery",
-          selections: e,
+          selections: [
+            {
+              alias: null,
+              args: null,
+              concreteType: "XFBWhatsAppBizLinkedAccountsResponse",
+              kind: "LinkedField",
+              name: "xfb_wa_biz_linked_accounts",
+              plural: !1,
+              selections: [
+                {
+                  alias: null,
+                  args: null,
+                  concreteType: "XFBWhatsAppBizLinkedAccounts",
+                  kind: "LinkedField",
+                  name: "linked_accounts",
+                  plural: !1,
+                  selections: [
+                    r,
+                    {
+                      alias: null,
+                      args: null,
+                      concreteType: "XFBWaBizLinkedAccountsWAAdIdentity",
+                      kind: "LinkedField",
+                      name: "wa_ad_identity",
+                      plural: !1,
+                      selections: [t, e],
+                      storageKey: null,
+                    },
+                  ],
+                  storageKey: null,
+                },
+              ],
+              storageKey: null,
+            },
+          ],
         },
         params: {
           id: n(

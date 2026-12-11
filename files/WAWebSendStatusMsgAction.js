@@ -254,7 +254,12 @@ __d(
           i,
           "status-send-status-id-failed",
         );
-      c.logPostStatusRequest(d, u, n == null ? void 0 : n.entryPoint, m);
+      c.logPostStatusRequest({
+        contentType: d,
+        entryPoint: n == null ? void 0 : n.entryPoint,
+        retryCount: u,
+        statusId: m,
+      });
       var p = {
         type: o("WAWebSendMsgTypes").SendMessageRecordType.Message,
         data: i,

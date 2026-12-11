@@ -8,6 +8,7 @@ __d(
     "WAWebComposeBoxActions",
     "WAWebDebugHatchDirectSend",
     "WAWebFindChatAction",
+    "WAWebHatchConnectionsLogging",
     "WAWebHatchPeerConnectionsActions",
     "WAWebHatchVmConnection",
     "WAWebWidFactory",
@@ -24,17 +25,21 @@ __d(
         n = await o("WAWebHatchPeerConnectionsActions").mintHatchPeerInviteLink(
           e.key,
         );
-      if (
-        n.kind !== "ok" ||
-        t !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration()
-      )
-        return "failed";
+      if (n.kind !== "ok")
+        return {
+          failureClass: o(
+            "WAWebHatchConnectionsLogging",
+          ).hatchConnectionResultFailureClass(n),
+          kind: "failed",
+        };
+      if (t !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration())
+        return { failureClass: "cancelled", kind: "failed" };
       var r = await g(e.wid, n.value);
       return r
         ? (s.add(y(t, e.key)),
           (c = { atMs: Date.now(), generation: t }),
-          "invited")
-        : "failed";
+          { kind: "invited" })
+        : { kind: "failed" };
     }
     function m() {
       var e = y(o("WAWebHatchVmConnection").getHatchVmAccountGeneration(), "");

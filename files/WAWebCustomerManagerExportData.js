@@ -30,20 +30,19 @@ __d(
         m = o("WAWebCustomerContactResolver").resolveCustomerContact(
           o("WAWebWidFactory").createWid(s),
         ),
-        p = (r = t.get(s)) != null ? r : null,
-        _ = Array.from(
+        p = Array.from(
           new Set(
             [].concat(
               o("WAWebBizLabelUtils").getLabelsForModelAnyAddressingMode(
                 s,
                 o("WAWebListItemParentType").LabelItemParentType.Chat,
               ),
-              (a = m == null ? void 0 : m.labels) != null ? a : [],
+              (r = m == null ? void 0 : m.labels) != null ? r : [],
               o("WAWebCustomerContactResolver").resolveCustomerLabelIds(s),
             ),
           ),
         ),
-        f = _.flatMap(function (e) {
+        _ = p.flatMap(function (e) {
           var t,
             n =
               (t = o("WAWebLabelCollection").LabelCollection.get(e)) == null
@@ -67,7 +66,7 @@ __d(
         email: e.email,
         leadStage: e.leadStage,
         acquisitionSource: e.acquisitionSource,
-        notes: p,
+        notes: (a = t.get(s)) != null ? a : null,
         birthday: e.birthday,
         birthdayIso: e.birthdayIso,
         lastOrderDescription: e.lastOrderDescription,
@@ -83,7 +82,7 @@ __d(
         address: e.address,
         altPhoneNumbers:
           e.altPhoneNumbers != null ? u(e.altPhoneNumbers) : null,
-        lists: f,
+        lists: _,
         createdAt: e.createdAt,
         modifiedAt: e.modifiedAt,
         customFieldValues: n,

@@ -9,38 +9,38 @@ __d(
     "WAWebWidFactory",
   ],
   function (t, n, r, o, a, i, l) {
-    async function e(e) {
-      var t = await s(),
-        n = new Map(),
-        r = new Map();
-      for (var a of e) {
-        var i,
-          l,
-          d = c(a),
-          m =
-            (i = (l = n.get(a)) != null ? l : d != null ? n.get(d) : null) !=
+    async function e(e, t) {
+      var n = t != null ? t : await s(),
+        r = new Map(),
+        a = new Map();
+      for (var i of e) {
+        var l,
+          d,
+          m = c(i),
+          p =
+            (l = (d = r.get(i)) != null ? d : m != null ? r.get(m) : null) !=
             null
-              ? i
-              : a;
-        (n.set(a, m), d != null && n.set(d, m));
-        var p = u(t, a),
-          _ = r.get(m);
-        (_ == null || (_.stage == null && p != null)) &&
-          r.set(m, { jid: a, stage: p });
+              ? l
+              : i;
+        (r.set(i, p), m != null && r.set(m, p));
+        var _ = u(n, i),
+          f = a.get(p);
+        (f == null || (f.stage == null && _ != null)) &&
+          a.set(p, { jid: i, stage: _ });
       }
-      var f = new Map(
+      var g = new Map(
         o("WAWebLeadStage").ALL_LEAD_STAGES.map(function (e) {
           return [e, []];
         }),
       );
-      for (var g of r.values()) {
-        var h,
-          y = g.jid,
-          C = g.stage;
-        (h = f.get(o("WAWebLeadStage").getLeadStageForGrouping(C))) == null ||
-          h.push(y);
+      for (var h of a.values()) {
+        var y,
+          C = h.jid,
+          b = h.stage;
+        (y = g.get(o("WAWebLeadStage").getLeadStageForGrouping(b))) == null ||
+          y.push(C);
       }
-      return f;
+      return g;
     }
     async function s() {
       var e = new Map();

@@ -79,7 +79,7 @@ __d(
         duration: Math.ceil(e.durationMs / 1e3),
       };
     }
-    l.maybeUploadImportedStickerSound = s;
+    ((l.maybeUploadImportedStickerSound = s), (l.uploadStickerSound = c));
   },
   98,
 );

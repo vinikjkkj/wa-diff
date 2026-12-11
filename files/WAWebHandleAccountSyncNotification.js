@@ -9,7 +9,6 @@ __d(
     "WAWebAccountSyncJob",
     "WAWebAdvHandlerApi",
     "WAWebApiPendingDeviceSync",
-    "WAWebBackendEventBus",
     "WAWebBizBroadcastDeviceRemovalCleanup",
     "WAWebBizCoexUtils",
     "WAWebCommsWapMd",
@@ -20,12 +19,11 @@ __d(
     "WAWebOfflineDeviceCache",
     "WAWebOfflineHandler",
     "WAWebPDFNTypes",
+    "WAWebPrivacyAccountSyncNotification",
     "WAWebSetUsernameJob",
     "WAWebTextStatusAccountSyncNotification",
-    "WAWebUpdateAllPrivacySettings",
     "WAWebUpdateDisappearingModeForContact",
     "WAWebUserDisclosureCollection",
-    "WAWebUserPrefsGeneral",
     "WAWebUserPrefsMeUser",
     "WAWebUserPrefsMultiDevice",
     "WAWebUserUtils",
@@ -348,7 +346,9 @@ __d(
         if (n.type === o("WAWebAccountSyncJob").AccountSyncType.COVER_PHOTO)
           break e;
         if (n.type === o("WAWebAccountSyncJob").AccountSyncType.PRIVACY) {
-          await y(n.from);
+          await o(
+            "WAWebPrivacyAccountSyncNotification",
+          ).handlePrivacyAccountSync(n.from);
           break e;
         }
         if (n.type === o("WAWebAccountSyncJob").AccountSyncType.BLOCKLIST) {
@@ -372,7 +372,7 @@ __d(
         if (
           n.type === o("WAWebAccountSyncJob").AccountSyncType.DISAPPEARING_MODE
         ) {
-          await C(n);
+          await y(n);
           break e;
         }
         if (n.type === o("WAWebAccountSyncJob").AccountSyncType.NOTICE) {
@@ -493,16 +493,6 @@ __d(
       }
     }
     async function y(e) {
-      var t = await o(
-        "WAWebUpdateAllPrivacySettings",
-      ).forceUpdateAllPrivacySettings(e);
-      o("WAWebBackendEventBus").BackendEventBus.triggerAccountSyncForPrivacy(
-        babelHelpers.extends({}, t, {
-          privacySettings: o("WAWebUserPrefsGeneral").getUserPrivacySettings(),
-        }),
-      );
-    }
-    async function C(e) {
       var t = e.action,
         n = e.from,
         r = e.disappearingModeDuration,

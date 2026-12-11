@@ -100,7 +100,14 @@ __d(
             });
         }
     }
-    l.handleIncomingTcToken = c;
+    function m(e) {
+      var t = e.chatId,
+        n = e.tcToken,
+        r = e.tcTokenTimestamp,
+        a = o("WAWebChatCollection").ChatCollection.get(t);
+      a != null && a.set({ tcToken: n, tcTokenTimestamp: r });
+    }
+    ((l.handleIncomingTcToken = c), (l.syncTcTokenChat = m));
   },
   98,
 );

@@ -195,6 +195,8 @@ __d(
         AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED: 95,
         AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED: 96,
         RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING: 97,
+        AI_MUSE_WALLET_SETUP_UR_ENABLED: 98,
+        AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED: 99,
       }),
       I = u({ DEFAULT_MODE: 0, THINK_HARD_MODE: 1 }),
       T = u({ UNKNOWN_FEATURE: 0, REASONING_FEATURE: 1 }),
@@ -338,7 +340,8 @@ __d(
       gt = {},
       ht = {},
       yt = {},
-      Ct = {};
+      Ct = {},
+      bt = {};
     ((H.name = "BotPluginMetadata"),
       (H.internalSpec = {
         provider: [1, (e = o("WAProtoConst")).TYPES.ENUM, d],
@@ -638,7 +641,7 @@ __d(
       (Oe.name = "AIMetadataOperation"),
       (Oe.internalSpec = {
         hatchMetadataSync: [1, e.TYPES.MESSAGE, Fe],
-        bizAiMetadataSync: [2, e.TYPES.MESSAGE, ht],
+        bizAiMetadataSync: [2, e.TYPES.MESSAGE, yt],
       }),
       (Be.name = "BotCommandMetadata"),
       (Be.internalSpec = {
@@ -658,8 +661,10 @@ __d(
         targetPromptMessageId: [1, e.TYPES.STRING],
         foldedPromptMessageIds: [2, e.FLAGS.REPEATED | e.TYPES.STRING],
       }),
-      (Ve.name = "BotMetadata"),
-      (Ve.internalSpec = {
+      (Ve.name = "BotResponsePartMetadata"),
+      (Ve.internalSpec = { morePartsExpected: [1, e.TYPES.BOOL] }),
+      (He.name = "BotMetadata"),
+      (He.internalSpec = {
         personaId: [2, e.TYPES.STRING],
         pluginMetadata: [3, e.TYPES.MESSAGE, H],
         suggestedPromptMetadata: [4, e.TYPES.MESSAGE, G],
@@ -690,51 +695,52 @@ __d(
         botMessageOriginMetadata: [29, e.TYPES.MESSAGE, Ie],
         inThreadSurveyMetadata: [30, e.TYPES.MESSAGE, Re],
         botThreadInfo: [31, e.TYPES.MESSAGE, Pe],
-        regenerateMetadata: [32, e.TYPES.MESSAGE, lt],
-        sessionTransparencyMetadata: [33, e.TYPES.MESSAGE, st],
-        botDocumentMessageMetadata: [34, e.TYPES.MESSAGE, ut],
-        botGroupMetadata: [35, e.TYPES.MESSAGE, Ge],
-        botRenderingConfigMetadata: [36, e.TYPES.MESSAGE, je],
-        botInfrastructureDiagnostics: [37, e.TYPES.MESSAGE, mt],
+        regenerateMetadata: [32, e.TYPES.MESSAGE, st],
+        sessionTransparencyMetadata: [33, e.TYPES.MESSAGE, ut],
+        botDocumentMessageMetadata: [34, e.TYPES.MESSAGE, ct],
+        botGroupMetadata: [35, e.TYPES.MESSAGE, ze],
+        botRenderingConfigMetadata: [36, e.TYPES.MESSAGE, Ke],
+        botInfrastructureDiagnostics: [37, e.TYPES.MESSAGE, pt],
         aiMediaCollectionMetadata: [38, e.TYPES.MESSAGE, we],
         commandMetadata: [39, e.TYPES.MESSAGE, Be],
         resolvedToolCallMetadata: [40, e.TYPES.MESSAGE, We],
-        subscriptionUpsellMetadata: [41, e.TYPES.MESSAGE, He],
+        subscriptionUpsellMetadata: [41, e.TYPES.MESSAGE, Ge],
         pttPromptMetadata: [42, e.TYPES.MESSAGE, qe],
-        botHistoryShareMetadata: [43, e.TYPES.MESSAGE, ze],
+        botHistoryShareMetadata: [43, e.TYPES.MESSAGE, je],
         responseStoppedByUser: [44, e.TYPES.BOOL],
         interjectionMetadata: [45, e.TYPES.MESSAGE, Ue],
+        responsePartMetadata: [46, e.TYPES.MESSAGE, Ve],
         internalMetadata: [999, e.TYPES.BYTES],
       }),
-      (He.name = "AISubscriptionUpsellMetadata"),
-      (He.internalSpec = { requestType: [1, e.TYPES.ENUM, M] }),
-      (Ge.name = "BotGroupMetadata"),
-      (Ge.internalSpec = {
-        participantsMetadata: [1, e.FLAGS.REPEATED | e.TYPES.MESSAGE, Ke],
-      }),
-      (ze.name = "BotHistoryShareMetadata"),
+      (Ge.name = "AISubscriptionUpsellMetadata"),
+      (Ge.internalSpec = { requestType: [1, e.TYPES.ENUM, M] }),
+      (ze.name = "BotGroupMetadata"),
       (ze.internalSpec = {
-        participantsMetadata: [1, e.FLAGS.REPEATED | e.TYPES.MESSAGE, Ke],
+        participantsMetadata: [1, e.FLAGS.REPEATED | e.TYPES.MESSAGE, Qe],
       }),
-      (je.name = "BotRenderingConfigMetadata"),
+      (je.name = "BotHistoryShareMetadata"),
       (je.internalSpec = {
+        participantsMetadata: [1, e.FLAGS.REPEATED | e.TYPES.MESSAGE, Qe],
+      }),
+      (Ke.name = "BotRenderingConfigMetadata"),
+      (Ke.internalSpec = {
         bloksVersioningId: [1, e.TYPES.STRING],
         pixelDensity: [2, e.TYPES.DOUBLE],
       }),
-      (Ke.name = "BotGroupParticipantMetadata"),
-      (Ke.internalSpec = { botFbid: [1, e.TYPES.STRING] }),
-      (Qe.name = "BotFeedbackMessage"),
-      (Qe.internalSpec = {
+      (Qe.name = "BotGroupParticipantMetadata"),
+      (Qe.internalSpec = { botFbid: [1, e.TYPES.STRING] }),
+      (Xe.name = "BotFeedbackMessage"),
+      (Xe.internalSpec = {
         messageKey: [1, e.TYPES.MESSAGE, s.MessageKeySpec],
         kind: [2, e.TYPES.ENUM, O],
         text: [3, e.TYPES.STRING],
         kindNegative: [4, e.TYPES.UINT64],
         kindPositive: [5, e.TYPES.UINT64],
         kindReport: [6, e.TYPES.ENUM, w],
-        sideBySideSurveyMetadata: [7, e.TYPES.MESSAGE, Xe],
+        sideBySideSurveyMetadata: [7, e.TYPES.MESSAGE, Ye],
       }),
-      (Xe.name = "BotFeedbackMessage$SideBySideSurveyMetadata"),
-      (Xe.internalSpec = {
+      (Ye.name = "BotFeedbackMessage$SideBySideSurveyMetadata"),
+      (Ye.internalSpec = {
         selectedRequestId: [1, e.TYPES.STRING],
         surveyId: [2, e.TYPES.UINT32],
         simonSessionFbid: [3, e.TYPES.STRING],
@@ -742,87 +748,87 @@ __d(
         responseTimestampMsString: [5, e.TYPES.STRING],
         isSelectedResponsePrimary: [6, e.TYPES.BOOL],
         messageIdToEdit: [7, e.TYPES.STRING],
-        analyticsData: [8, e.TYPES.MESSAGE, rt],
-        metaAiAnalyticsData: [9, e.TYPES.MESSAGE, Ye],
+        analyticsData: [8, e.TYPES.MESSAGE, ot],
+        metaAiAnalyticsData: [9, e.TYPES.MESSAGE, Je],
       }),
-      (Ye.name =
+      (Je.name =
         "BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData"),
-      (Ye.internalSpec = {
+      (Je.internalSpec = {
         surveyId: [1, e.TYPES.UINT32],
         primaryResponseId: [2, e.TYPES.STRING],
         testArmName: [3, e.TYPES.STRING],
         timestampMsString: [4, e.TYPES.STRING],
-        ctaImpressionEvent: [5, e.TYPES.MESSAGE, nt],
-        ctaClickEvent: [6, e.TYPES.MESSAGE, tt],
-        cardImpressionEvent: [7, e.TYPES.MESSAGE, et],
-        responseEvent: [8, e.TYPES.MESSAGE, Ze],
-        abandonEvent: [9, e.TYPES.MESSAGE, Je],
+        ctaImpressionEvent: [5, e.TYPES.MESSAGE, rt],
+        ctaClickEvent: [6, e.TYPES.MESSAGE, nt],
+        cardImpressionEvent: [7, e.TYPES.MESSAGE, tt],
+        responseEvent: [8, e.TYPES.MESSAGE, et],
+        abandonEvent: [9, e.TYPES.MESSAGE, Ze],
       }),
-      (Je.name =
-        "BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyAbandonEventData"),
-      (Je.internalSpec = { abandonDwellTimeMsString: [1, e.TYPES.STRING] }),
       (Ze.name =
+        "BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyAbandonEventData"),
+      (Ze.internalSpec = { abandonDwellTimeMsString: [1, e.TYPES.STRING] }),
+      (et.name =
         "BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyResponseEventData"),
-      (Ze.internalSpec = {
+      (et.internalSpec = {
         responseDwellTimeMsString: [1, e.TYPES.STRING],
         selectedResponseId: [2, e.TYPES.STRING],
       }),
-      (et.name =
-        "BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyCardImpressionEventData"),
-      (et.internalSpec = {}),
       (tt.name =
+        "BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyCardImpressionEventData"),
+      (tt.internalSpec = {}),
+      (nt.name =
         "BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyCTAClickEventData"),
-      (tt.internalSpec = {
+      (nt.internalSpec = {
         isSurveyExpired: [1, e.TYPES.BOOL],
         clickDwellTimeMsString: [2, e.TYPES.STRING],
       }),
-      (nt.name =
-        "BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyCTAImpressionEventData"),
-      (nt.internalSpec = { isSurveyExpired: [1, e.TYPES.BOOL] }),
       (rt.name =
+        "BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyCTAImpressionEventData"),
+      (rt.internalSpec = { isSurveyExpired: [1, e.TYPES.BOOL] }),
+      (ot.name =
         "BotFeedbackMessage$SideBySideSurveyMetadata$SideBySideSurveyAnalyticsData"),
-      (rt.internalSpec = {
+      (ot.internalSpec = {
         tessaEvent: [1, e.TYPES.STRING],
         tessaSessionFbid: [2, e.TYPES.STRING],
         simonSessionFbid: [3, e.TYPES.STRING],
       }),
-      (ot.name = "ForwardedAIBotMessageInfo"),
-      (ot.internalSpec = {
+      (at.name = "ForwardedAIBotMessageInfo"),
+      (at.internalSpec = {
         botName: [1, e.TYPES.STRING],
         botJid: [2, e.TYPES.STRING],
         creatorName: [3, e.TYPES.STRING],
       }),
-      (at.name = "BotMessageSharingInfo"),
-      (at.internalSpec = {
+      (it.name = "BotMessageSharingInfo"),
+      (it.internalSpec = {
         botEntryPointOrigin: [1, e.TYPES.ENUM, f],
         forwardScore: [2, e.TYPES.UINT32],
       }),
-      (it.name = "AIRichResponseUnifiedResponse"),
-      (it.internalSpec = {
+      (lt.name = "AIRichResponseUnifiedResponse"),
+      (lt.internalSpec = {
         data: [1, e.TYPES.BYTES],
         gzipData: [2, e.TYPES.BYTES],
       }),
-      (lt.name = "AIRegenerateMetadata"),
-      (lt.internalSpec = {
+      (st.name = "AIRegenerateMetadata"),
+      (st.internalSpec = {
         messageKey: [1, e.TYPES.MESSAGE, s.MessageKeySpec],
         responseTimestampMs: [2, e.TYPES.INT64],
       }),
-      (st.name = "SessionTransparencyMetadata"),
-      (st.internalSpec = {
+      (ut.name = "SessionTransparencyMetadata"),
+      (ut.internalSpec = {
         disclaimerText: [1, e.TYPES.STRING],
         hcaId: [2, e.TYPES.STRING],
         sessionTransparencyType: [3, e.TYPES.ENUM, q],
       }),
-      (ut.name = "BotDocumentMessageMetadata"),
-      (ut.internalSpec = { pluginType: [1, e.TYPES.ENUM, B] }),
-      (ct.name = "AIHomeState"),
-      (ct.internalSpec = {
-        lastFetchTime: [1, e.TYPES.INT64],
-        capabilityOptions: [2, e.FLAGS.REPEATED | e.TYPES.MESSAGE, dt],
-        conversationOptions: [3, e.FLAGS.REPEATED | e.TYPES.MESSAGE, dt],
-      }),
-      (dt.name = "AIHomeState$AIHomeOption"),
+      (ct.name = "BotDocumentMessageMetadata"),
+      (ct.internalSpec = { pluginType: [1, e.TYPES.ENUM, B] }),
+      (dt.name = "AIHomeState"),
       (dt.internalSpec = {
+        lastFetchTime: [1, e.TYPES.INT64],
+        capabilityOptions: [2, e.FLAGS.REPEATED | e.TYPES.MESSAGE, mt],
+        conversationOptions: [3, e.FLAGS.REPEATED | e.TYPES.MESSAGE, mt],
+      }),
+      (mt.name = "AIHomeState$AIHomeOption"),
+      (mt.internalSpec = {
         type: [1, e.TYPES.ENUM, W],
         title: [2, e.TYPES.STRING],
         promptText: [3, e.TYPES.STRING],
@@ -832,42 +838,42 @@ __d(
         imageBackgroundColor: [7, e.TYPES.STRING],
         cardTypeId: [8, e.TYPES.STRING],
       }),
-      (mt.name = "BotInfrastructureDiagnostics"),
-      (mt.internalSpec = {
+      (pt.name = "BotInfrastructureDiagnostics"),
+      (pt.internalSpec = {
         botBackend: [1, e.TYPES.ENUM, U],
         toolsUsed: [2, e.FLAGS.REPEATED | e.TYPES.STRING],
         isThinking: [3, e.TYPES.BOOL],
       }),
-      (pt.name = "BotAgentMetadata"),
-      (pt.internalSpec = { deepLinkMetadata: [1, e.TYPES.MESSAGE, _t] }),
-      (_t.name = "BotAgentDeepLinkMetadata"),
-      (_t.internalSpec = {
+      (_t.name = "BotAgentMetadata"),
+      (_t.internalSpec = { deepLinkMetadata: [1, e.TYPES.MESSAGE, ft] }),
+      (ft.name = "BotAgentDeepLinkMetadata"),
+      (ft.internalSpec = {
         token: [1, e.TYPES.STRING],
         clientPublicKey: [2, e.TYPES.BYTES],
       }),
-      (ft.name = "AIProvenance"),
-      (ft.internalSpec = {
-        c2PaMetadata: [1, e.TYPES.MESSAGE, gt],
-        iptcMetadata: [2, e.TYPES.MESSAGE, gt],
-      }),
-      (gt.name = "AIProvenance$Metadata"),
+      (gt.name = "AIProvenance"),
       (gt.internalSpec = {
+        c2PaMetadata: [1, e.TYPES.MESSAGE, ht],
+        iptcMetadata: [2, e.TYPES.MESSAGE, ht],
+      }),
+      (ht.name = "AIProvenance$Metadata"),
+      (ht.internalSpec = {
         createdWithGenAi: [1, e.TYPES.BOOL],
         editedWithGenAi: [2, e.TYPES.BOOL],
       }),
-      (ht.name = "BizAIMetadataSync"),
-      (ht.internalSpec = {
-        serverEvent: [1, e.TYPES.MESSAGE, yt],
+      (yt.name = "BizAIMetadataSync"),
+      (yt.internalSpec = {
+        serverEvent: [1, e.TYPES.MESSAGE, Ct],
         __oneofs__: { operation: ["serverEvent"] },
       }),
-      (yt.name = "BizAIMetadataSync$ServerEvent"),
-      (yt.internalSpec = {
+      (Ct.name = "BizAIMetadataSync$ServerEvent"),
+      (Ct.internalSpec = {
         protocolEvent: [1, e.TYPES.ENUM, V],
-        agentOnboardingStarted: [2, e.TYPES.MESSAGE, Ct],
+        agentOnboardingStarted: [2, e.TYPES.MESSAGE, bt],
         __oneofs__: { event: ["protocolEvent", "agentOnboardingStarted"] },
       }),
-      (Ct.name = "BizAIMetadataSync$ServerEvent$AgentOnboardingStarted"),
-      (Ct.internalSpec = { composerBlockDurationSecs: [1, e.TYPES.INT64] }),
+      (bt.name = "BizAIMetadataSync$ServerEvent$AgentOnboardingStarted"),
+      (bt.internalSpec = { composerBlockDurationSecs: [1, e.TYPES.INT64] }),
       (l.BotPluginMetadata$PluginType = c),
       (l.BotPluginMetadata$SearchProvider = d),
       (l.BotLinkedAccount$BotLinkedAccountType = m),
@@ -961,44 +967,45 @@ __d(
       (l.BotResolvedToolCallMetadataSpec = We),
       (l.BotPttPromptMetadataSpec = qe),
       (l.BotInterjectionMetadataSpec = Ue),
-      (l.BotMetadataSpec = Ve),
-      (l.AISubscriptionUpsellMetadataSpec = He),
-      (l.BotGroupMetadataSpec = Ge),
-      (l.BotHistoryShareMetadataSpec = ze),
-      (l.BotRenderingConfigMetadataSpec = je),
-      (l.BotGroupParticipantMetadataSpec = Ke),
-      (l.BotFeedbackMessageSpec = Qe),
-      (l.BotFeedbackMessage$SideBySideSurveyMetadataSpec = Xe),
+      (l.BotResponsePartMetadataSpec = Ve),
+      (l.BotMetadataSpec = He),
+      (l.AISubscriptionUpsellMetadataSpec = Ge),
+      (l.BotGroupMetadataSpec = ze),
+      (l.BotHistoryShareMetadataSpec = je),
+      (l.BotRenderingConfigMetadataSpec = Ke),
+      (l.BotGroupParticipantMetadataSpec = Qe),
+      (l.BotFeedbackMessageSpec = Xe),
+      (l.BotFeedbackMessage$SideBySideSurveyMetadataSpec = Ye),
       (l.BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsDataSpec =
-        Ye),
-      (l.BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyAbandonEventDataSpec =
         Je),
-      (l.BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyResponseEventDataSpec =
+      (l.BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyAbandonEventDataSpec =
         Ze),
-      (l.BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyCardImpressionEventDataSpec =
+      (l.BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyResponseEventDataSpec =
         et),
-      (l.BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyCTAClickEventDataSpec =
+      (l.BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyCardImpressionEventDataSpec =
         tt),
-      (l.BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyCTAImpressionEventDataSpec =
+      (l.BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyCTAClickEventDataSpec =
         nt),
-      (l.BotFeedbackMessage$SideBySideSurveyMetadata$SideBySideSurveyAnalyticsDataSpec =
+      (l.BotFeedbackMessage$SideBySideSurveyMetadata$SidebySideSurveyMetaAiAnalyticsData$SideBySideSurveyCTAImpressionEventDataSpec =
         rt),
-      (l.ForwardedAIBotMessageInfoSpec = ot),
-      (l.BotMessageSharingInfoSpec = at),
-      (l.AIRichResponseUnifiedResponseSpec = it),
-      (l.AIRegenerateMetadataSpec = lt),
-      (l.SessionTransparencyMetadataSpec = st),
-      (l.BotDocumentMessageMetadataSpec = ut),
-      (l.AIHomeStateSpec = ct),
-      (l.AIHomeState$AIHomeOptionSpec = dt),
-      (l.BotInfrastructureDiagnosticsSpec = mt),
-      (l.BotAgentMetadataSpec = pt),
-      (l.BotAgentDeepLinkMetadataSpec = _t),
-      (l.AIProvenanceSpec = ft),
-      (l.AIProvenance$MetadataSpec = gt),
-      (l.BizAIMetadataSyncSpec = ht),
-      (l.BizAIMetadataSync$ServerEventSpec = yt),
-      (l.BizAIMetadataSync$ServerEvent$AgentOnboardingStartedSpec = Ct));
+      (l.BotFeedbackMessage$SideBySideSurveyMetadata$SideBySideSurveyAnalyticsDataSpec =
+        ot),
+      (l.ForwardedAIBotMessageInfoSpec = at),
+      (l.BotMessageSharingInfoSpec = it),
+      (l.AIRichResponseUnifiedResponseSpec = lt),
+      (l.AIRegenerateMetadataSpec = st),
+      (l.SessionTransparencyMetadataSpec = ut),
+      (l.BotDocumentMessageMetadataSpec = ct),
+      (l.AIHomeStateSpec = dt),
+      (l.AIHomeState$AIHomeOptionSpec = mt),
+      (l.BotInfrastructureDiagnosticsSpec = pt),
+      (l.BotAgentMetadataSpec = _t),
+      (l.BotAgentDeepLinkMetadataSpec = ft),
+      (l.AIProvenanceSpec = gt),
+      (l.AIProvenance$MetadataSpec = ht),
+      (l.BizAIMetadataSyncSpec = yt),
+      (l.BizAIMetadataSync$ServerEventSpec = Ct),
+      (l.BizAIMetadataSync$ServerEvent$AgentOnboardingStartedSpec = bt));
   },
   98,
 );

@@ -12,6 +12,7 @@ __d(
     "WAWebUserUtils",
     "WAWebWidFactory",
     "cr:17537",
+    "cr:35113",
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
@@ -112,19 +113,28 @@ __d(
       return { wireUsers: Array.from(i.values()), requestedEntries: l };
     }
     function c(e, t) {
-      var n;
-      if (!e.isRegularUserPn() || e.isHosted()) return e;
+      if (e.isHosted()) return e;
+      if (!e.isRegularUserPn())
+        return (
+          e.isPnBot() &&
+            (n("cr:35113") == null ||
+              n("cr:35113").incr("web.biz_profile.peer_pn_fallback.pn_bot")),
+          e
+        );
       if (o("WAWebUserUtils").isMePnUser(e)) {
         var r;
         return t && (r = o("WAWebUserUtils").getMaybeMeLidUser()) != null
           ? r
           : e;
       }
-      return (n = o("WAWebApiContact").getCurrentLid(
+      var a = o("WAWebApiContact").getCurrentLid(
         o("WAWebWidFactory").asUserWidOrThrow(e),
-      )) != null
-        ? n
-        : e;
+      );
+      return a != null
+        ? a
+        : (n("cr:35113") == null ||
+            n("cr:35113").incr("web.biz_profile.peer_pn_fallback.unmapped"),
+          e);
     }
     function d(e) {
       return (e.isRegularUserPn() || e.isPnBot()) && !e.isHostedLid();

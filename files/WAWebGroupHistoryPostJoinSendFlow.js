@@ -617,7 +617,7 @@ __d(
         g = p.nonHistoryReceivers;
       if (_.length !== 0) {
         var h = o("WAWebWidToJid").widToGroupJid(a),
-          y = W(t, r, _.length, c);
+          y = W(t, r, _, c);
         try {
           var C = await o(
               "WAWebSendHistoryBundleAction",
@@ -680,7 +680,7 @@ __d(
             ),
             h = t.length - 1,
             y = o("WAWebWidToJid").widToGroupJid(e),
-            C = W(a, l, m.length, i);
+            C = W(a, l, m, i);
           try {
             var b = await o(
                 "WAWebSendHistoryBundleAction",
@@ -732,9 +732,12 @@ __d(
       return e == null
         ? null
         : {
+            bundleRecipientType: o(
+              "WAWebGroupHistorySenderUserJourneyLogger",
+            ).getBundleRecipientType(n),
             bundleSendSource: e,
             groupHistorySystemMessageType: t,
-            recipientCount: n,
+            recipientCount: n.length,
             uiSurface: r,
           };
     }

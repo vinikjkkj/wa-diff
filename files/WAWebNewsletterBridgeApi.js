@@ -14,6 +14,7 @@ __d(
     "WAWebMsgCollection",
     "WAWebMsgModelFromData",
     "WAWebMsgType",
+    "WAWebNewsletterAdminProfileReplacements",
     "WAWebNewsletterBridgeMsgAddOnsUtils",
     "WAWebNewsletterChatsMigrationBanners",
     "WAWebNewsletterCollection",
@@ -36,6 +37,7 @@ __d(
     "WAWebUserPrefsNewsletter",
     "WAWebWidFactory",
     "filterObject",
+    "getErrorSafe",
     "requireDeferred",
   ],
   function (t, n, r, o, a, i, l) {
@@ -50,28 +52,38 @@ __d(
       f,
       g,
       h,
-      y = r("requireDeferred")("WAWebNewsletterRouteBridgeApi").__setRef(
+      y,
+      C = r("requireDeferred")("WAWebNewsletterRouteBridgeApi").__setRef(
         "WAWebNewsletterBridgeApi",
       ),
-      C = r("WAWebLazyLoadedRetriable")(async function () {
+      b = r("WAWebLazyLoadedRetriable")(async function () {
         return r("JSResourceForInteraction")(
           "WAWebQuestionResponseLikedNotification",
         )
           .__setRef("WAWebNewsletterBridgeApi")
           .load();
       }, "QuestionResponseLikedNotification"),
-      b = r("WAWebLazyLoadedRetriable")(async function () {
+      v = r("WAWebLazyLoadedRetriable")(async function () {
         return r("JSResourceForInteraction")(
           "WAWebNewsletterLiveUpdatesManager",
         )
           .__setRef("WAWebNewsletterBridgeApi")
           .load();
-      }, "NewsletterLiveUpdatesManager");
-    function v(e, t, n) {
+      }, "NewsletterLiveUpdatesManager"),
+      S = r("WAWebLazyLoadedRetriable")(async function () {
+        var e = await r("JSResourceForInteraction")(
+            "WAWebNewsletterAdminProfileHydration",
+          )
+            .__setRef("WAWebNewsletterBridgeApi")
+            .load(),
+          t = e.createNewsletterAdminProfileHydration;
+        return t();
+      }, "NewsletterAdminProfileHydration");
+    function R(e, t, n) {
       var o = r("WAWebNewsletterCollection").get(e);
       o == null || o.mute.setMute(t, !1, !0, n);
     }
-    function S(e, t) {
+    function L(e, t) {
       var n,
         r,
         a = new Set(
@@ -97,7 +109,7 @@ __d(
         o("WAWebStarredMsgCollection").AllStarredMsgsCollection.remove(i),
         e == null || (r = e.starredMsgs) == null || r.remove(i));
     }
-    function R(e) {
+    function E(e) {
       o("WALogger")
         .ERROR(
           p ||
@@ -107,7 +119,7 @@ __d(
         )
         .sendLogs("newsletter-route-bridge-load-failed");
     }
-    var L = {
+    var k = {
       updateNewsletterMessageUI: function (t) {
         var e = t.chatID,
           n = t.isOrphan,
@@ -151,7 +163,7 @@ __d(
             (s.membershipType = o(
               "WAWebCommonNewsletterEnums",
             ).NewsletterMembershipType.Guest),
-            S(l, n),
+            L(l, n),
             o("WAWebDeleteStatusAction").clearStatusForRemovedContact());
           return;
         }
@@ -224,7 +236,7 @@ __d(
         var e = t.fromMultiselect,
           n = t.id,
           r = t.muteExpirationValue;
-        v(n, r, e);
+        R(n, r, e);
       },
       toggleNewsletterFollowerActivityMuteState: function (t) {
         var e,
@@ -372,7 +384,7 @@ __d(
       handleNewsletterLiveUpdatePostIds: async function (t) {
         var e = t.id,
           n = t.serverIds,
-          r = await b(),
+          r = await v(),
           o = r.LiveUpdatesManager;
         o.catchUpPostsNamedByLiveUpdate(e, n);
       },
@@ -500,11 +512,30 @@ __d(
           .set({ hasProfilePictureDeletionAlerts: !0 }, { merge: !0 });
       },
       replaceNewsletterAdminProfile: function (t) {
-        y.load()
-          .then(function (e) {
-            return e.NewsletterRouteBridgeApi.replaceNewsletterAdminProfile(t);
-          })
-          .catch(R);
+        return (
+          o(
+            "WAWebNewsletterGatingUtils",
+          ).isNewsletterAdminProfilesIdOnlyResolutionEnabled() &&
+            o(
+              "WAWebNewsletterAdminProfileReplacements",
+            ).applyNewsletterAdminProfileReplacement(
+              o("WAWebNewsletterValidationUtils").toNewsletterJidOrThrow(
+                t.id.toString(),
+              ),
+              t.adminProfile,
+            ),
+          o(
+            "WAWebNewsletterGatingUtils",
+          ).isNewsletterStatusAdminProfileReceiverEnabled()
+            ? C.load()
+                .then(function (e) {
+                  return e.NewsletterRouteBridgeApi.replaceNewsletterAdminProfile(
+                    t,
+                  );
+                })
+                .catch(E)
+            : Promise.resolve()
+        );
       },
       updateNewsletterAdminProfile: function (t) {
         var e = t.adminProfile,
@@ -519,6 +550,23 @@ __d(
         r("WAWebNewsletterMetadataCollection")
           .gadd(n)
           .set({ adminProfilesSettingEnabled: e }, { merge: !0 });
+      },
+      startNewsletterAdminProfileHydration: function () {
+        return S()
+          .then(function (e) {
+            return e.start();
+          })
+          .catch(function (e) {
+            o("WALogger")
+              .ERROR(
+                g ||
+                  (g = babelHelpers.taggedTemplateLiteralLoose([
+                    "[newsletter][admin-profiles] failed to start admin profile hydration",
+                  ])),
+              )
+              .catching(r("getErrorSafe")(e))
+              .sendLogs("newsletter-admin-profile-hydration-start-failed");
+          });
       },
       getActiveNewsletter: function () {
         var e;
@@ -612,7 +660,7 @@ __d(
         ).showNewsletterMilestoneNotification(t);
       },
       displayQuestionResponseLikedNotification: async function (t) {
-        var e = await C(),
+        var e = await b(),
           n = e.showQuestionResponseLikedNotification;
         await n(t);
       },
@@ -712,52 +760,52 @@ __d(
           ).updateModelsForLastAddOnPreview(r));
       },
       updateNewsletterReports: function (t) {
-        y.load()
+        C.load()
           .then(function (e) {
             return e.NewsletterRouteBridgeApi.updateNewsletterReports(t);
           })
-          .catch(R);
+          .catch(E);
       },
       updateNewsletterReport: function (t) {
-        y.load()
+        C.load()
           .then(function (e) {
             return e.NewsletterRouteBridgeApi.updateNewsletterReport(t);
           })
-          .catch(R);
+          .catch(E);
       },
       updateNewsletterEnforcementAlerts: function (t) {
-        y.load()
+        C.load()
           .then(function (e) {
             return e.NewsletterRouteBridgeApi.updateNewsletterEnforcementAlerts(
               t,
             );
           })
-          .catch(R);
+          .catch(E);
       },
       updateNewsletterQuestionResponses: function (t) {
-        y.load()
+        C.load()
           .then(function (e) {
             return e.NewsletterRouteBridgeApi.updateNewsletterQuestionResponses(
               t,
             );
           })
-          .catch(R);
+          .catch(E);
       },
       hideNewsletterQuestionResponse: function (t) {
-        y.load()
+        C.load()
           .then(function (e) {
             return e.NewsletterRouteBridgeApi.hideNewsletterQuestionResponse(t);
           })
-          .catch(R);
+          .catch(E);
       },
       updateNewsletterQuestionResponseStarredState: function (t) {
-        y.load()
+        C.load()
           .then(function (e) {
             return e.NewsletterRouteBridgeApi.updateNewsletterQuestionResponseStarredState(
               t,
             );
           })
-          .catch(R);
+          .catch(E);
       },
       updateMyNewsletterMembershipRole: async function (t) {
         var e = t.newRole,
@@ -765,8 +813,8 @@ __d(
           a = n.newsletterMetadata;
         if (a == null) {
           o("WALogger").ERROR(
-            g ||
-              (g = babelHelpers.taggedTemplateLiteralLoose([
+            h ||
+              (h = babelHelpers.taggedTemplateLiteralLoose([
                 "[updateNewsletterMembershipRole] newsletterMetadata=null",
               ])),
           );
@@ -783,8 +831,8 @@ __d(
           i = a.newsletterMetadata;
         if (i == null) {
           o("WALogger").ERROR(
-            h ||
-              (h = babelHelpers.taggedTemplateLiteralLoose([
+            y ||
+              (y = babelHelpers.taggedTemplateLiteralLoose([
                 "[updateNewsletterMembershipRole] newsletterMetadata=null",
               ])),
           );
@@ -831,7 +879,7 @@ __d(
         });
       },
       updateNewsletterInsights: function (t) {
-        return y.load().then(function (e) {
+        return C.load().then(function (e) {
           return e.NewsletterRouteBridgeApi.updateNewsletterInsights(t);
         });
       },
@@ -857,7 +905,7 @@ __d(
         }
       },
     };
-    l.NewsletterBridgeApi = L;
+    l.NewsletterBridgeApi = k;
   },
   98,
 );

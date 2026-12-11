@@ -1,6 +1,7 @@
 __d(
   "WebBloksNavigationManagerV2",
   [
+    "InsecureRandom",
     "WebBloksErrors",
     "WebBloksNavigationCounter",
     "WebBloksRenderDiagnostics",
@@ -41,7 +42,9 @@ __d(
       };
       (l.committed.then(d).catch(d), l.finished.catch(s));
     }
-    var d = Date.now().toString(36) + Math.random().toString(36).substring(2),
+    var d =
+        Date.now().toString(36) +
+        r("InsecureRandom").random().toString(36).substring(2),
       m = (function () {
         function t(e, t, n, r, a) {
           var i = this;

@@ -55,7 +55,6 @@ __d(
         ROW_WORK_DIRECTORY_ERROR: "ROW_WORK_DIRECTORY_ERROR",
         ROW_WORK_DIRECTORY_LOADING: "ROW_WORK_DIRECTORY_LOADING",
         ROW_OUT_CONTACTS: "ROW_OUT_CONTACTS",
-        ROW_PINNED_DIVIDER: "ROW_PINNED_DIVIDER",
       }),
       s = "calls-tab-add-favorite",
       u = Object.freeze({ id: s });

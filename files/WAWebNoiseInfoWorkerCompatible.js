@@ -12,8 +12,8 @@ __d(
     function c() {
       return u().getNoiseInfo();
     }
-    function d() {
-      return u().getNoiseInfoForLogin();
+    function d(e) {
+      return u().getNoiseInfoForLogin(e);
     }
     function m(e) {
       return u().setCertificateChain(e);

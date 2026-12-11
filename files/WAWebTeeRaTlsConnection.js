@@ -135,37 +135,38 @@ __d(
             sendLogs: l,
           }),
           T = L.chipId,
-          D = L.nodeToken,
-          x = L.serializedTrustedNode;
+          D = L.fetchedAtMs,
+          x = L.nodeToken,
+          $ = L.serializedTrustedNode;
         (H(m, "node-token.fetch.complete", {
           chipIdLength: (R = T == null ? void 0 : T.length) != null ? R : 0,
-          nodeTokenLength: D.length,
-          serializedTrustedNodeLength: x.length,
+          nodeTokenLength: x.length,
+          serializedTrustedNodeLength: $.length,
         }),
-          H(m, "node-token.url-value.start", { nodeTokenLength: D.length }));
-        var $ = new TextDecoder().decode(D);
+          H(m, "node-token.url-value.start", { nodeTokenLength: x.length }));
+        var N = new TextDecoder().decode(x);
         H(m, "node-token.url-value.complete", {
-          nodeTokenQueryValueLength: $.length,
+          nodeTokenQueryValueLength: N.length,
         });
-        var N = k(o("WAWebTeeRequestConfig").getTeeRequestConfig(n).teeHost, $);
+        var M = k(o("WAWebTeeRequestConfig").getTeeRequestConfig(n).teeHost, N);
         H(
           m,
           o("WAWebTeeConnectionPhase").TEE_CONNECTION_PHASE.WASM_LOAD_START,
           null,
         );
-        var M = await o("WATheiaRaTls").loadWATheiaRaTls();
+        var w = await o("WATheiaRaTls").loadWATheiaRaTls();
         (H(m, "wasm.load.complete", null),
           H(m, "session.create.start", {
             clientPolicy: t,
             enableTheiaV2Mode: !0,
             requestTransparencyReport: !0,
-            serializedTrustedNodeLength: x.length,
+            serializedTrustedNodeLength: $.length,
             shouldVerifyCert: s,
           }),
-          (y = M.createSession(t, {
+          (y = w.createSession(t, {
             enableTheiaV2Mode: !0,
             requestTransparencyReport: !0,
-            serializedTrustedNode: x,
+            serializedTrustedNode: $,
             shouldVerifyCert: s,
           })),
           H(m, "session.create.complete", { sessionState: j(y) }),
@@ -173,9 +174,9 @@ __d(
             m,
             o("WAWebTeeConnectionPhase").TEE_CONNECTION_PHASE
               .WEBSOCKET_OPEN_START,
-            { endpoint: B(N) },
+            { endpoint: B(M) },
           ),
-          (C = await E(N, u)),
+          (C = await E(M, u)),
           (b = P(C, u)),
           H(m, "websocket.open.complete", { socket: W(C) }),
           H(
@@ -184,28 +185,30 @@ __d(
               .TLS_HANDSHAKE_START,
             { sessionState: j(y), socket: W(C) },
           ));
-        var w = await I(y, C, b, u);
+        var A = await I(y, C, b, u);
         return (
           H(m, "tls.handshake.complete", {
-            metrics: q(w),
+            metrics: q(A),
             sessionState: j(y),
             socket: W(C),
           }),
           {
             close: v,
             logPhase: p,
-            metrics: w,
+            metrics: A,
+            nodeToken: N,
+            nodeTokenFetchedAtMs: D,
             reader: b,
             session: y,
             socket: C,
           }
         );
       } catch (e) {
-        var A = m.currentPhase;
+        var O = m.currentPhase;
         throw (
           H(m, "handshake.failed", {
             error: ne(e),
-            failedPhase: A,
+            failedPhase: O,
             sessionState: j(y),
             socket: W(C),
           }),

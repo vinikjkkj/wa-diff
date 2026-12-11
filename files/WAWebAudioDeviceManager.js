@@ -113,9 +113,12 @@ __d(
           e.slice(0, 8),
         ));
     }
-    async function ce(e) {
+    function ce(e, t) {
+      (ue(e, t), le(e));
+    }
+    async function de(e) {
       try {
-        var t = await _e(e);
+        var t = await fe(e);
         if (t.length === 0)
           return (
             o("WALogger").ERROR(
@@ -189,9 +192,9 @@ __d(
         );
       }
     }
-    async function de(e, t, n, r) {
+    async function me(e, t, n, r) {
       try {
-        var a = await pe({
+        var a = await _e({
           allowPermissionPrompt: r,
           isInActiveCall: n,
           skipPermissionRequest: t,
@@ -312,14 +315,14 @@ __d(
         );
       }
     }
-    function me(e) {
+    function pe(e) {
       return e.sort(function (e, t) {
         var n = e.deviceId === "default",
           r = t.deviceId === "default";
         return n && !r ? -1 : !n && r ? 1 : 0;
       });
     }
-    async function pe(e) {
+    async function _e(e) {
       var t = e === void 0 ? {} : e,
         n = t.allowPermissionPrompt,
         r = t.isInActiveCall,
@@ -377,7 +380,7 @@ __d(
             }
         }
         var h = await re(u),
-          y = me(
+          y = pe(
             h
               .filter(function (e) {
                 return e.kind === "audioinput";
@@ -385,7 +388,7 @@ __d(
               .map(function (e) {
                 return {
                   deviceId: e.deviceId,
-                  groupId: he(e),
+                  groupId: ye(e),
                   label: e.label || "Microphone " + e.deviceId.slice(0, 8),
                 };
               }),
@@ -399,7 +402,7 @@ __d(
                 "",
               ])),
             y.length,
-            y.map(fe),
+            y.map(ge),
           ),
           y
         );
@@ -418,7 +421,7 @@ __d(
         );
       }
     }
-    async function _e(e, t) {
+    async function fe(e, t) {
       try {
         var n,
           r,
@@ -458,7 +461,7 @@ __d(
               return n.indexOf(e) === t;
             }),
         );
-        var s = me(
+        var s = pe(
           l
             .filter(function (e) {
               return e.kind === "audiooutput";
@@ -466,7 +469,7 @@ __d(
             .map(function (e) {
               return {
                 deviceId: e.deviceId,
-                groupId: he(e),
+                groupId: ye(e),
                 label: e.label || "Speaker " + e.deviceId.slice(0, 8),
               };
             }),
@@ -480,7 +483,7 @@ __d(
                 "",
               ])),
             s.length,
-            s.map(fe),
+            s.map(ge),
           ),
           s
         );
@@ -498,22 +501,22 @@ __d(
         );
       }
     }
-    function fe(e) {
+    function ge(e) {
       var t = e.groupId == null ? "none" : e.groupId.slice(0, 8);
       return e.label + " (" + e.deviceId.slice(0, 8) + ", group " + t + ")";
     }
-    function ge(e, t, n) {
+    function he(e, t, n) {
       return e != null
         ? (e.label || "unlabeled") + " (" + e.deviceId.slice(0, 8) + ")"
         : t != null
           ? "(not in device list: " + t.slice(0, 8) + ")"
           : n;
     }
-    function he(e) {
+    function ye(e) {
       var t = e == null ? void 0 : e.groupId;
       return t != null && t !== "" ? t : null;
     }
-    async function ye(e, t, n, r) {
+    async function Ce(e, t, n, r) {
       try {
         var a = navigator.mediaDevices;
         if (!(a != null && a.enumerateDevices)) return;
@@ -545,11 +548,11 @@ __d(
           t,
           l.length,
           s.length,
-          ge(u, n, "(none)"),
-          ge(c, r, "(browser default)"),
+          he(u, n, "(none)"),
+          he(c, r, "(browser default)"),
         );
-        var d = he(u),
-          m = he(c);
+        var d = ye(u),
+          m = ye(c);
         d == null || m == null
           ? o("WALogger").LOG(
               D ||
@@ -603,7 +606,7 @@ __d(
         );
       }
     }
-    async function Ce(e) {
+    async function be(e) {
       o("WALogger").LOG(
         N ||
           (N = babelHelpers.taggedTemplateLiteralLoose([
@@ -645,7 +648,7 @@ __d(
                   "voip: [AV:switchAudioInputDeviceInternal] successfully switched to new device",
                 ])),
             ),
-            ye(
+            Ce(
               "AV:switchAudioInputDeviceInternal",
               "input-switch",
               e.deviceId,
@@ -675,7 +678,7 @@ __d(
         );
       }
     }
-    async function be(e, t, n) {
+    async function ve(e, t, n) {
       var r = e.setSinkId;
       if (typeof r != "function")
         return (
@@ -829,11 +832,11 @@ __d(
         !1
       );
     }
-    async function ve(e, t) {
-      var n = await Se(e, t);
+    async function Se(e, t) {
+      var n = await Re(e, t);
       return (
         n != null && (ie = n),
-        ye(
+        Ce(
           t,
           "call-start",
           o("WAWebAudioDeviceSelectedState").getCurrentSelectedAudioDevice(),
@@ -842,7 +845,7 @@ __d(
         n != null
       );
     }
-    async function Se(e, t) {
+    async function Re(e, t) {
       var n = se();
       if (
         (o("WALogger").LOG(
@@ -857,10 +860,10 @@ __d(
         ),
         n != null)
       ) {
-        var r = await be(e, n, t);
+        var r = await ve(e, n, t);
         if (r) return n;
       }
-      var a = await ce();
+      var a = await de();
       if (a != null && a !== n) {
         o("WALogger").LOG(
           j ||
@@ -872,12 +875,12 @@ __d(
           t,
           a.slice(0, 8),
         );
-        var i = await be(e, a, t);
+        var i = await ve(e, a, t);
         return i ? a : null;
       }
       return null;
     }
-    async function Re(e, t, n, r) {
+    async function Le(e, t, n, r) {
       var a, i, l;
       if (
         (o("WALogger").LOG(
@@ -945,7 +948,7 @@ __d(
             r !== !0 && ue(e, n),
             !1
           );
-        if (Le(t, e, r))
+        if (Ee(t, e, r))
           return (
             o("WALogger").LOG(
               J ||
@@ -955,10 +958,10 @@ __d(
                 ])),
               n,
             ),
-            Ee(e, n, r),
+            ke(e, n, r),
             !0
           );
-        var d = await be(t, e, n);
+        var d = await ve(t, e, n);
         return (
           d &&
             (o("WALogger").LOG(
@@ -971,7 +974,7 @@ __d(
               n,
               e.slice(0, 8),
             ),
-            Ee(e, n, r)),
+            ke(e, n, r)),
           d
         );
       } catch (t) {
@@ -998,39 +1001,40 @@ __d(
         );
       }
     }
-    function Le(e, t, n) {
+    function Ee(e, t, n) {
       return (
         n === !0 &&
         t === "default" &&
         (e.sinkId === "" || e.sinkId === "default")
       );
     }
-    function Ee(e, t, n) {
+    function ke(e, t, n) {
       (n !== !0 && o("WAWebUserPrefsVoip").setSelectedAudioOutputDevice(e),
         le(e),
         (ie = e),
-        ye(
+        Ce(
           t,
           "output-switch",
           o("WAWebAudioDeviceSelectedState").getCurrentSelectedAudioDevice(),
           e,
         ));
     }
-    async function ke(e, t, n) {
-      return Re(e, t, "AV:switchAudioOutputDeviceInternal", n);
+    async function Ie(e, t, n) {
+      return Le(e, t, "AV:switchAudioOutputDeviceInternal", n);
     }
     ((l.coalescedEnumerateDevices = re),
       (l.isAnonymizedDeviceList = oe),
       (l.getCurrentSelectedAudioOutputDevice = se),
       (l.saveAudioOutputDevicePreference = ue),
-      (l.selectAudioOutputDevice = ce),
-      (l.selectAudioDevice = de),
-      (l.getAvailableAudioDevices = pe),
-      (l.getAvailableAudioOutputDevices = _e),
-      (l.switchAudioInputDeviceInternal = Ce),
-      (l.applyPreferredAudioOutputSink = ve),
-      (l.switchAudioOutputSinkIdInternal = Re),
-      (l.switchAudioOutputDeviceInternal = ke));
+      (l.preferAudioOutputDevice = ce),
+      (l.selectAudioOutputDevice = de),
+      (l.selectAudioDevice = me),
+      (l.getAvailableAudioDevices = _e),
+      (l.getAvailableAudioOutputDevices = fe),
+      (l.switchAudioInputDeviceInternal = be),
+      (l.applyPreferredAudioOutputSink = Se),
+      (l.switchAudioOutputSinkIdInternal = Le),
+      (l.switchAudioOutputDeviceInternal = Ie));
   },
   98,
 );

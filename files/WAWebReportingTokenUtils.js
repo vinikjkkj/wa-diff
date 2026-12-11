@@ -100,7 +100,7 @@ __d(
       if (t == null) return [];
       var n = e.id.remote.isRegularUser();
       if (!n || o("WAWebMsgGetters").getBroadcastId(e) != null) {
-        var r = A(e),
+        var r = B(e),
           a = S(e),
           i = R(e);
         return [
@@ -153,7 +153,7 @@ __d(
     }
     function k(e) {
       return o("WAJids").extractFromJid(
-        o("WAWebWidToJid").widToJidWithType(A(e)),
+        o("WAWebWidToJid").widToJidWithType(B(e)),
       );
     }
     function I(e) {
@@ -176,37 +176,45 @@ __d(
         self.crypto.getRandomValues(new Uint8Array(i.length))
       );
     }
-    async function D(e, t, n) {
+    async function D(e, t, n, r) {
       if (
         (n === void 0 && (n = "send"),
+        r === void 0 && (r = 0),
         !o(
           "WAWebMessagePluginGenerateReportingTokenContent",
         ).isMsgTypeReportingTokenCompatible(e.type, e.subtype) ||
           o("WAWebMsgKeyUtils").isNoteToSelf(e.id))
       )
         return null;
-      var r = o("WAWebMessagingGatingUtils").getSenderReportingTokenVersion();
-      if (r <= 0) return null;
-      var a = I(e),
-        i = a.jidType,
-        l = a.remoteJid;
-      if (i === "interopUser" || l == null) return null;
-      var s = e.reportingTokenContentInfo;
-      if (s == null) {
-        if (b.has(e.type)) return null;
-        var u = o("encodeProtobuf").encodeProtobuf(
+      var a = o("WAWebMessagingGatingUtils").getSenderReportingTokenVersion();
+      if (a <= 0) return null;
+      var i = I(e),
+        l = i.jidType,
+        s = i.remoteJid;
+      if (l === "interopUser" || s == null) return null;
+      var u = e.reportingTokenContentInfo;
+      if (u == null) {
+        if (b.has(e.type))
+          return (
+            new (o("WAWebCriticalEventWamEvent").CriticalEventWamEvent)({
+              name: "reporting_token_missing_content_at_send",
+              context: N(e, n, r),
+            }).commit(),
+            null
+          );
+        var c = o("encodeProtobuf").encodeProtobuf(
             o("WAWebProtobufsE2E.pb").MessageSpec,
             t,
           ),
-          c = u.readByteArrayView();
-        s = P(c, r);
+          d = c.readByteArrayView();
+        u = w(d, a);
       }
-      var d = s,
-        m = d.content,
-        p = d.version;
-      if (m.length === 0) return null;
-      var f = x(e, t);
-      if (f == null)
+      var m = u,
+        p = m.content,
+        f = m.version;
+      if (p.length === 0) return null;
+      var g = x(e, t);
+      if (g == null)
         return (
           new (o(
             "WAWebMessageSecretErrorsWamEvent",
@@ -219,24 +227,24 @@ __d(
           }).commit(),
           new (o("WAWebCriticalEventWamEvent").CriticalEventWamEvent)({
             name: "reporting_token_missing_fk_at_send",
-            context: $(e, n, e.messageSecret != null),
+            context: P(e, n, e.messageSecret != null),
           }).commit(),
           null
         );
-      var g = await E({
-          messageSecret: f,
+      var h = await E({
+          messageSecret: g,
           stanzaId: e.id.id,
           senderJid: o("WAWebWidToJid").widToUserJid(
             o("WAWebUserUtils").getMeLidUserOrThrow(),
           ),
-          remoteJid: l,
+          remoteJid: s,
         }),
-        h = await o("WACryptoHmac").hmacSha256(
-          new Uint8Array(g),
-          m != null ? m : new Uint8Array(0),
+        y = await o("WACryptoHmac").hmacSha256(
+          new Uint8Array(h),
+          p != null ? p : new Uint8Array(0),
           _,
         );
-      return { version: p, reportingToken: new Uint8Array(h) };
+      return { version: f, reportingToken: new Uint8Array(y) };
     }
     function x(e, t) {
       var n,
@@ -248,24 +256,55 @@ __d(
           ? o
           : a;
     }
-    function $(e, t, n) {
-      var r,
-        o,
-        a = e.local === !0 ? 1 : 0,
-        i =
-          "type=" +
-          e.type +
-          ";subtype=" +
-          ((r = e.subtype) != null ? r : "") +
-          ";origin=" +
-          t +
-          ";ack=" +
-          ((o = e.ack) != null ? o : "") +
-          ";local=" +
-          a;
-      return n ? "secret_not_in_proto;" + i : i;
+    function $(e, t) {
+      var n,
+        r,
+        o = e.local === !0 ? 1 : 0;
+      return (
+        "type=" +
+        e.type +
+        ";subtype=" +
+        ((n = e.subtype) != null ? n : "") +
+        ";origin=" +
+        t +
+        ";ack=" +
+        ((r = e.ack) != null ? r : "") +
+        ";local=" +
+        o
+      );
     }
-    function P(e, t) {
+    function P(e, t, n) {
+      var r = $(e, t);
+      return n ? "secret_not_in_proto;" + r : r;
+    }
+    function N(e, t, n) {
+      var r = e.messageSecret != null ? 1 : 0;
+      return (
+        $(e, t) +
+        ";count=" +
+        n +
+        ";secret=" +
+        r +
+        ";age=" +
+        M(e.t) +
+        ";chat=" +
+        e.id.remote.server
+      );
+    }
+    function M(e) {
+      if (e == null) return "";
+      var t = o("WATimeUtils").unixTime() - e;
+      return t < o("WATimeUtils").MINUTE_SECONDS
+        ? "lt1m"
+        : t < o("WATimeUtils").HOUR_SECONDS
+          ? "lt1h"
+          : t < o("WATimeUtils").DAY_SECONDS
+            ? "lt1d"
+            : t < o("WATimeUtils").WEEK_SECONDS
+              ? "lt7d"
+              : "ge7d";
+    }
+    function w(e, t) {
       var n = o("WAWebReportingTokenContent").calculateReportingTokenContent(
         e,
         t,
@@ -285,27 +324,27 @@ __d(
           }
         : { content: n, version: t };
     }
-    async function N(t, n, r) {
-      r === void 0 && (r = "send");
+    async function A(t, n, r, a) {
+      (r === void 0 && (r = "send"), a === void 0 && (a = 0));
       try {
-        var a;
+        var i;
         if (
           o("WAWebSendMsgCommonApi").getEditAttrValue(n, t.subtype) ===
           o("WAWebAck").EDIT_ATTR.SENDER_REVOKE
         )
           return null;
-        var i = (a = await D(t, n, r)) != null ? a : {},
-          l = i.reportingToken,
-          s = i.version;
-        return l == null || s == null
+        var l = (i = await D(t, n, r, a)) != null ? i : {},
+          s = l.reportingToken,
+          u = l.version;
+        return s == null || u == null
           ? null
           : o("WAWap").wap(
               "reporting",
               null,
               o("WAWap").wap(
                 "reporting_token",
-                { v: o("WAWap").CUSTOM_STRING(String(s)) },
-                l,
+                { v: o("WAWap").CUSTOM_STRING(String(u)) },
+                s,
               ),
             );
       } catch (t) {
@@ -325,9 +364,10 @@ __d(
         );
       }
     }
-    async function M(e, t, n, r) {
+    async function F(e, t, n, r, a) {
       if (
         (r === void 0 && (r = "send"),
+        a === void 0 && (a = 0),
         e.type === o("WAWebMsgType").MSG_TYPE.MESSAGE_HISTORY_BUNDLE)
       ) {
         if (
@@ -337,19 +377,19 @@ __d(
             o("WAWebMsgGetters").getRemote(e),
           )
         ) {
-          var a = await o(
+          var i = await o(
             "WAWebGroupHistoryReportingTokenDBUtils",
           ).getGroupHistoryReportingTokenInfosForBundle(n);
-          if (a != null)
+          if (i != null)
             return o(
               "WAWebGroupHistoryReportingTokenUtils",
-            ).buildGroupHistoryReportingMessageStanza(a);
+            ).buildGroupHistoryReportingMessageStanza(i);
         }
         return null;
       }
-      return N(e, t, r);
+      return A(e, t, r, a);
     }
-    async function w(e, t, n) {
+    async function O(e, t, n) {
       n === void 0 && (n = "send");
       try {
         var r,
@@ -376,7 +416,7 @@ __d(
         );
       }
     }
-    function A(e) {
+    function B(e) {
       var t = o("WAWebMsgGetters").getBroadcastId(e);
       if (t != null) return t;
       var n = e.id.remote;
@@ -386,7 +426,7 @@ __d(
           : o("WAWebUserUtils").getMeUserOrThrow()
         : n;
     }
-    async function F(e, t) {
+    async function W(e, t) {
       try {
         if (!o("WAWebMessagingGatingUtils").isReportingTokenReceivingEnabled())
           return {
@@ -411,7 +451,7 @@ __d(
           i = n.version,
           l = { msg: e, reportingTokenVersion: i };
         if (a == null) {
-          var s = await W(e, t, n.validationPolicy);
+          var s = await V(e, t, n.validationPolicy);
           return babelHelpers.extends(
             { res: !0, reportingTokenContent: null, reportingTokenKey: null },
             s != null && { failureReason: s },
@@ -430,7 +470,7 @@ __d(
         var p;
         if (
           (o("WAWebMsgGetters").getIsEdited(e) &&
-            (p = await G(e.protocolMessageKey)),
+            (p = await K(e.protocolMessageKey)),
           (p = p != null ? p : e.messageSecret),
           p == null)
         ) {
@@ -484,7 +524,7 @@ __d(
             )
             .tags("messaging", "wa-ice", "report-token")
             .sendLogs("report-token-empty-reporting-token-content", C);
-          var g = V(i)
+          var g = z(i)
             ? o("WAWebWamEnumReportingTokenValidationFailureReason")
                 .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
                 .EMPTY_REPORTING_TOKEN_CONTENT
@@ -504,7 +544,7 @@ __d(
             }
           );
         }
-        var h = await q({
+        var h = await H({
           messageSecret: p,
           msg: e,
           receivedReportingToken: a,
@@ -528,7 +568,7 @@ __d(
           )
           .tags("messaging", "wa-ice", "report-token")
           .sendLogs("report-token-mismatch", C);
-        var b = V(i)
+        var b = z(i)
           ? o("WAWebWamEnumReportingTokenValidationFailureReason")
               .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
               .MISMATCH_REPORTING_TOKEN
@@ -542,9 +582,9 @@ __d(
             reason: b,
             reportingTokenVersion: i,
           }),
-          U(i))
+          G(i))
         ) {
-          var v = H(e);
+          var v = j(e);
           o(
             "WAWebMessageInsertDebugPlaceholderWorkerCompatible",
           ).maybeInsertDebugPlaceholder({
@@ -574,14 +614,14 @@ __d(
         );
       }
     }
-    function O(e, t) {
-      return !B(e, t) || e.type === o("WAWebMsgType").MSG_TYPE.UNKNOWN
+    function q(e, t) {
+      return !U(e, t) || e.type === o("WAWebMsgType").MSG_TYPE.UNKNOWN
         ? !1
         : o(
             "WAWebMessagePluginGenerateReportingTokenContent",
           ).isMsgTypeReportingTokenCompatible(e.type, e.subtype);
     }
-    function B(e, t) {
+    function U(e, t) {
       return (
         t ===
           o("WAWebReportingTokenConstants").ReportingTokenValidationPolicy
@@ -592,9 +632,9 @@ __d(
           o("WAWebMsgGetters").getIsStatus(e))
       );
     }
-    async function W(e, t, n) {
+    async function V(e, t, n) {
       if (
-        !O(e, n) ||
+        !q(e, n) ||
         !o(
           "WAWebMessagingGatingUtils",
         ).isMissingReportingTokenDetectionEnabled()
@@ -610,7 +650,7 @@ __d(
       if (a.length === 0) return null;
       var i = null;
       if (o("WAWebMsgGetters").getIsEdited(e)) {
-        var l = await z(e.protocolMessageKey);
+        var l = await Q(e.protocolMessageKey);
         if (l == null) return null;
         i = l.messageSecret;
       }
@@ -634,7 +674,7 @@ __d(
         u
       );
     }
-    async function q(e) {
+    async function H(e) {
       var t = e.derivedReportingTokenContent,
         n = e.messageSecret,
         r = e.msg,
@@ -676,14 +716,14 @@ __d(
       }
       return { res: !1, reportingTokenContent: t, reportingTokenKey: l };
     }
-    function U(e) {
-      return V(e)
+    function G(e) {
+      return z(e)
         ? o(
             "WAWebMessagingGatingUtils",
           ).isReportingTokenValidationFailureDebugPlaceholderEnabled()
         : !1;
     }
-    function V(e) {
+    function z(e) {
       return e == null
         ? !1
         : e < o("WAWebReportingTokenConstants").REPORTING_TOKEN_VERSION.V3
@@ -693,7 +733,7 @@ __d(
               "WAWebReportingTokenContent",
             ).getLatestReportingTokenExclusionVersion();
     }
-    function H(e) {
+    function j(e) {
       var t,
         n,
         a = e.id.id + "DEBUG",
@@ -717,11 +757,11 @@ __d(
             type: o("WAWebHandleMsgTypes").MESSAGE_TYPE.CHAT,
           });
     }
-    async function G(e) {
-      var t = await z(e);
+    async function K(e) {
+      var t = await Q(e);
       return t == null ? void 0 : t.messageSecret;
     }
-    async function z(e) {
+    async function Q(e) {
       if (e == null) return null;
       var t = await o("WAWebAddonQueryUtils").getParentMsgsByMsgKey([e]);
       return t.get(e.toString());
@@ -734,14 +774,14 @@ __d(
       (l.getRemoteJidOnReceiverSide = k),
       (l.getMediaReportingTokenContent = T),
       (l.genReportingToken = D),
-      (l.calculateSenderReportingTokenContent = P),
-      (l.genReportingTokenBody = N),
-      (l.genReportingTokenBodyForStanza = M),
-      (l.genClientReportingTokenMixinArgs = w),
-      (l.validateReportingTokenInfo = F),
-      (l.showDebugPlaceholderForReportingTokenMismatch = U),
-      (l.isSupportedReceiveVersion = V),
-      (l.genDebugMsgInfo = H));
+      (l.calculateSenderReportingTokenContent = w),
+      (l.genReportingTokenBody = A),
+      (l.genReportingTokenBodyForStanza = F),
+      (l.genClientReportingTokenMixinArgs = O),
+      (l.validateReportingTokenInfo = W),
+      (l.showDebugPlaceholderForReportingTokenMismatch = G),
+      (l.isSupportedReceiveVersion = z),
+      (l.genDebugMsgInfo = j));
   },
   98,
 );

@@ -335,6 +335,7 @@ __d(
         ORIGINAL_VIDEO_CHILD: 13,
         ORIGINAL_IMAGE_CHILD: 14,
         STREAMED_HEVC_VIDEO_CHILD: 15,
+        AVIF_IMAGE_CHILD: 16,
       }),
       $e = d({
         NONE: 0,
@@ -375,6 +376,7 @@ __d(
         ORIGINAL_VIDEO_DUAL_UPLOAD: 23,
         ORIGINAL_IMAGE_DUAL_UPLOAD: 24,
         STREAMED_HEVC_VIDEO_DUAL_UPLOAD: 25,
+        AVIF_IMAGE_DUAL_UPLOAD: 26,
       }),
       Oe = d({ UNKNOWN: 0, VIEW_REPLIES: 1, AI_THREAD: 2 }),
       Be = d({ WEBVIEW: 0, SYSTEM: 1 }),

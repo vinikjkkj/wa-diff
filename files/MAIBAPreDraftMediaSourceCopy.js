@@ -3,15 +3,19 @@ __d(
   ["fbt", "MAIBASelectableCardsCreationConfirmation"],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
-    var e = "pre_draft_media_source";
-    function u() {
+    var e = "pre_draft_media_source",
+      u = "pre_draft_media_source_recovery";
+    function c(t) {
+      return t === e || t === u;
+    }
+    function d() {
       return {
         heading: String(s._(/*BTDS*/ "")),
         introduction: String(s._(/*BTDS*/ "")),
         menuHeading: String(s._(/*BTDS*/ "")),
       };
     }
-    function c(e) {
+    function m(e) {
       if (e == null) return null;
       switch (
         o("MAIBASelectableCardsCreationConfirmation").normalizeOptionID(e)
@@ -41,8 +45,10 @@ __d(
       }
     }
     ((l.PRE_DRAFT_MEDIA_SOURCE_VARIANT = e),
-      (l.getPreDraftMediaSourceSectionCopy = u),
-      (l.getPreDraftMediaSourceOptionCopy = c));
+      (l.PRE_DRAFT_MEDIA_SOURCE_RECOVERY_VARIANT = u),
+      (l.isPreDraftMediaSourceVariant = c),
+      (l.getPreDraftMediaSourceSectionCopy = d),
+      (l.getPreDraftMediaSourceOptionCopy = m));
   },
   226,
 );

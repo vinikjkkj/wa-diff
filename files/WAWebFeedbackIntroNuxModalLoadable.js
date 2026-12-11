@@ -9,6 +9,7 @@ __d(
     "WAWebTimeSpentLoggingNavigation",
     "WDSButtonGroup.react",
     "WDSDialog.react",
+    "WDSDialogBridge",
     "WDSDialogDismissRegistry",
     "WDSSpinner.react",
     "react",
@@ -117,13 +118,17 @@ __d(
           var e,
             t = n.current;
           if (!(t == null || !t.isConnected || t.closest("[inert]") != null)) {
-            var r = t.closest('[role="dialog"][tabindex="-1"]');
-            r instanceof HTMLElement &&
+            var r = o("WDSDialogBridge").getWDSDialogContentContainer(t);
+            r != null &&
               ((r.contains(document.activeElement) &&
-                document.activeElement !== r) ||
-                ((e = o("tabbable").tabbable(t)[0]) != null ? e : r).focus({
-                  preventScroll: !0,
-                }));
+                !o("WDSDialogBridge").isWDSDialogFocusPlaceholder(
+                  r,
+                  document.activeElement,
+                )) ||
+                ((e = o("tabbable").tabbable(t)[0]) != null
+                  ? e
+                  : o("WDSDialogBridge").getWDSDialogFocusFallback(r)
+                ).focus({ preventScroll: !0 }));
           }
         }),
         u.jsx("div", {

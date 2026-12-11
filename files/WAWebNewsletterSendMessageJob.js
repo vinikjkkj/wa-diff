@@ -244,6 +244,8 @@ __d(
         case o("WAWebMessageAssociation.flow").MessageAssociationType
           .STREAMED_HEVC_VIDEO_DUAL_UPLOAD:
         case o("WAWebMessageAssociation.flow").MessageAssociationType
+          .AVIF_IMAGE_DUAL_UPLOAD:
+        case o("WAWebMessageAssociation.flow").MessageAssociationType
           .POLL_ADD_OPTION:
         case o("WAWebMessageAssociation.flow").MessageAssociationType
           .STICKER_ANNOTATION:

@@ -14,7 +14,6 @@ __d(
     "err",
     "nullthrows",
     "react",
-    "vulture",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -132,7 +131,6 @@ __d(
     d.doc =
       "Clear usernames for org contacts with known phone numbers, keeping display names. Loads organizations automatically and defaults to the first org. Changes are in memory; restore with restoreOrgContactsAfterPhoneNumberFallback.";
     function m() {
-      r("vulture")("XTjODGJfhNus1LXtyHbv4MLcDpI=");
       var e = u;
       ((u = []),
         e.reverse().forEach(function (e) {

@@ -14,12 +14,14 @@ __d(
     "WAWebStickerModel",
     "WAWebStickerPremiumStatus",
     "WAWebStickerSoundLink",
+    "WAWebUploadChannelFavoriteSoundLoadable",
     "WAWebUploadExternalStickerAction",
     "getErrorSafe",
+    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c, d, m, p, _;
-    function f(t) {
+    var e, s, u, c, d, m, p, _, f;
+    function g(t) {
       var n = t
         .filter(function (e) {
           return (
@@ -51,30 +53,63 @@ __d(
             stickerAudio: o("WAWebStickerSoundLink").getLinkedStickerAudio(e),
           });
         });
-        for (var i of n) C(i);
-        (o("WALogger").LOG(
+        for (var i of n) b(i);
+        o("WALogger").LOG(
           e ||
             (e = babelHelpers.taggedTemplateLiteralLoose([
               "Favorite Stickers: add favorite sticker by starring msgs.",
             ])),
-        ),
-          o("WAWebFavoriteStickerJob")
-            .sendFavoriteStickerMutation(a, !0, o("WATimeUtils").unixTimeMs())
-            .catch(function (e) {
+        );
+        var l = o("WATimeUtils").unixTimeMs();
+        o("WAWebFavoriteStickerJob")
+          .sendFavoriteStickerMutation(a, !0, l)
+          .then(
+            function () {
+              return Promise.all(
+                n.map(function (e, t) {
+                  var n = a[t];
+                  return !r("justknobx")._("9233") ||
+                    !e.id.remote.isNewsletter() ||
+                    (n == null ? void 0 : n.stickerAudio) == null ||
+                    o("WAWebSoundStickerUtils").isCompleteStickerAudio(
+                      n.stickerAudio,
+                    )
+                    ? Promise.resolve()
+                    : o("WAWebUploadChannelFavoriteSoundLoadable")
+                        .uploadChannelFavoriteSound(e, n, l)
+                        .catch(function (e) {
+                          o("WALogger")
+                            .WARN(
+                              s ||
+                                (s = babelHelpers.taggedTemplateLiteralLoose([
+                                  "[sound-sticker] channel favorite sound upload failed",
+                                ])),
+                            )
+                            .catching(r("getErrorSafe")(e))
+                            .sendLogs(
+                              "sound-sticker-channel-favorite-upload-failed",
+                              { sampling: 0.01 },
+                            );
+                        });
+                }),
+              );
+            },
+            function (e) {
               o("WALogger")
                 .ERROR(
-                  s ||
-                    (s = babelHelpers.taggedTemplateLiteralLoose([
+                  u ||
+                    (u = babelHelpers.taggedTemplateLiteralLoose([
                       "Favorite Stickers: failed to add favorite sticker by starring msgs: ",
                       "",
                     ])),
                   e,
                 )
                 .sendLogs("favorite-sticker-add-from-msgs-failed");
-            }));
+            },
+          );
       }
     }
-    function g(e) {
+    function h(e) {
       if (e.externalUrl != null) {
         o("WAWebUploadExternalStickerAction")
           .withExternalStickerSelection(e, async function (e) {
@@ -83,13 +118,13 @@ __d(
             );
             var t = new (o("WAWebStickerModel").StickerModel)(e.toDbData());
             ((t.mediaData.accessibilityLabel = e.mediaData.accessibilityLabel),
-              g(t));
+              h(t));
           })
           .catch(function (e) {
             (o("WALogger")
               .ERROR(
-                u ||
-                  (u = babelHelpers.taggedTemplateLiteralLoose([
+                c ||
+                  (c = babelHelpers.taggedTemplateLiteralLoose([
                     "External sticker favorite failed",
                   ])),
               )
@@ -104,7 +139,7 @@ __d(
       r("WAWebAuraGating").canUsePremiumSticker(
         e.mediaData.stickerPremiumStatus,
       ) &&
-        (y(e),
+        (C(e),
         o("WAWebMiscGatingUtils").isFavoriteStickersEnabled()
           ? o("WAWebFavoriteStickerJob")
               .sendFavoriteStickerMutation(
@@ -115,8 +150,8 @@ __d(
               .catch(function (e) {
                 o("WALogger")
                   .ERROR(
-                    c ||
-                      (c = babelHelpers.taggedTemplateLiteralLoose([
+                    d ||
+                      (d = babelHelpers.taggedTemplateLiteralLoose([
                         "Favorite Stickers: failed to add favorite sticker: ",
                         "",
                       ])),
@@ -145,8 +180,8 @@ __d(
               .catch(function (e) {
                 o("WALogger")
                   .ERROR(
-                    d ||
-                      (d = babelHelpers.taggedTemplateLiteralLoose([
+                    m ||
+                      (m = babelHelpers.taggedTemplateLiteralLoose([
                         "Favorite Stickers: failed to add favorite sticker locally: ",
                         "",
                       ])),
@@ -155,15 +190,15 @@ __d(
                   .sendLogs("favorite-sticker-local-add-failed");
               }));
     }
-    function h(e) {
+    function y(e) {
       o("WAWebMiscGatingUtils").isFavoriteStickersEnabled()
         ? o("WAWebFavoriteStickerJob")
             .sendFavoriteStickerMutation([e], !1, o("WATimeUtils").unixTimeMs())
             .catch(function (e) {
               o("WALogger")
                 .ERROR(
-                  m ||
-                    (m = babelHelpers.taggedTemplateLiteralLoose([
+                  p ||
+                    (p = babelHelpers.taggedTemplateLiteralLoose([
                       "Favorite Stickers: failed to remove favorite sticker: ",
                       "",
                     ])),
@@ -175,7 +210,7 @@ __d(
             "WAWebFavoriteStickerCollection",
           ).FavoriteStickerCollection.removeAndSave(e.filehash);
     }
-    function y(e) {
+    function C(e) {
       var t, n, r, a;
       new (o("WAWebStickerAddToFavoriteWamEvent").StickerAddToFavoriteWamEvent)(
         {
@@ -190,7 +225,7 @@ __d(
         },
       ).commit();
     }
-    function C(e) {
+    function b(e) {
       var t, n, r, a;
       new (o("WAWebStickerAddToFavoriteWamEvent").StickerAddToFavoriteWamEvent)(
         {
@@ -207,7 +242,7 @@ __d(
         },
       ).commit();
     }
-    function b(e) {
+    function v(e) {
       var t = new (o("WAWebStickerModel").StickerModel)({
         id: e.filehash,
         mimetype: e.mimetype,
@@ -220,8 +255,8 @@ __d(
         mediaKeyTimestamp: e.mediaKeyTimestamp,
       });
       (o("WALogger").LOG(
-        p ||
-          (p = babelHelpers.taggedTemplateLiteralLoose([
+        _ ||
+          (_ = babelHelpers.taggedTemplateLiteralLoose([
             "Favorite Stickers: remove favorite sticker with msg.",
           ])),
       ),
@@ -230,8 +265,8 @@ __d(
           .catch(function (e) {
             o("WALogger")
               .ERROR(
-                _ ||
-                  (_ = babelHelpers.taggedTemplateLiteralLoose([
+                f ||
+                  (f = babelHelpers.taggedTemplateLiteralLoose([
                     "Favorite Stickers: failed to remove favorite sticker from msg: ",
                     "",
                   ])),
@@ -240,17 +275,17 @@ __d(
               .sendLogs("favorite-sticker-remove-from-msg-failed");
           }));
     }
-    function v(e) {
+    function S(e) {
       return (
         o("WAWebFavoriteStickerCollection").FavoriteStickerCollection.get(e) !=
         null
       );
     }
-    ((l.addStickerMsgsToFavorites = f),
-      (l.addStickerToFavorites = g),
-      (l.removeStickerFromFavorites = h),
-      (l.removeStickerMsgFromFavorites = b),
-      (l.isStickerFilehashFavorited = v));
+    ((l.addStickerMsgsToFavorites = g),
+      (l.addStickerToFavorites = h),
+      (l.removeStickerFromFavorites = y),
+      (l.removeStickerMsgFromFavorites = v),
+      (l.isStickerFilehashFavorited = S));
   },
   98,
 );

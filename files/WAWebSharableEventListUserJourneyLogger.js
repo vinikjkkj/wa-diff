@@ -20,6 +20,9 @@ __d(
               if (e === "canceled_notification")
                 return o("WAWebWamEnumEventV2ListEntryPoint")
                   .EVENT_V2_LIST_ENTRY_POINT.EVENT_CANCELED_PUSH_NOTIFICATION;
+              if (e === "chat_list_banner")
+                return o("WAWebWamEnumEventV2ListEntryPoint")
+                  .EVENT_V2_LIST_ENTRY_POINT.CHAT_LIST_BANNER;
               if (e === "nav_bar")
                 return o("WAWebWamEnumEventV2ListEntryPoint")
                   .EVENT_V2_LIST_ENTRY_POINT.NAV_BAR_EVENTS_TAB;

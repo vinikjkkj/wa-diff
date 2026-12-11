@@ -428,45 +428,48 @@ __d(
       return u(0x59b95996f855e);
     }
     function Mt() {
-      return u(0x55f94b56578b1);
+      return u(0x59b95996f855e);
     }
     function wt() {
-      return u(0x804bec3ee93f0);
+      return u(0x55f94b56578b1);
     }
     function At() {
-      return u(0x86a9e572bfaa1);
+      return u(0x804bec3ee93f0);
     }
     function Ft() {
-      return u(0x405337740b131);
+      return u(0x86a9e572bfaa1);
     }
     function Ot() {
-      return u(0x46cf699c0b6e0);
+      return u(0x405337740b131);
     }
     function Bt() {
-      return u(0x3bbd1c8f1c2a8);
+      return u(0x46cf699c0b6e0);
     }
     function Wt() {
-      return u(0x56aefcbc25d3f);
+      return u(0x3bbd1c8f1c2a8);
     }
     function qt() {
-      return u(0x3d9560cc40da6);
+      return u(0x56aefcbc25d3f);
     }
     function Ut() {
-      return u(8122483904494954);
+      return u(0x3d9560cc40da6);
     }
     function Vt() {
-      return u(0x566e31f78e0b2);
+      return u(8122483904494954);
     }
     function Ht() {
-      return u(0x769e543c0aed3);
+      return u(0x566e31f78e0b2);
     }
     function Gt() {
-      return u(0x548d90f8cf00c);
+      return u(0x769e543c0aed3);
     }
     function zt() {
-      return u(502161774931737);
+      return u(0x548d90f8cf00c);
     }
     function jt() {
+      return u(502161774931737);
+    }
+    function Kt() {
       return u(0x59132db60167f);
     }
     ((l.FAQ_BASE_URL = e),
@@ -604,20 +607,21 @@ __d(
       (l.getTeeGroupLearnMoreUrl = $t),
       (l.getMuseGroupSecurityLearnMoreUrl = Pt),
       (l.getGenericGroupAgentSecurityLearnMoreUrl = Nt),
-      (l.getPaidPartnershipLabelFaqUrl = Mt),
-      (l.getBotSessionTransparencyUrl = wt),
-      (l.getManusLearnMoreUrl = At),
-      (l.getHatchLearnMoreUrl = Ft),
-      (l.getStandardBotProfileLearnMoreUrl = Ot),
-      (l.getThirdPartyAgentLearnMoreUrl = Bt),
-      (l.getBusinessBroadcastsLearnMoreUrl = Wt),
-      (l.getBusinessBroadcastsProLearnMoreUrl = qt),
-      (l.getFirstTimeSMBCoexCallingLearnMoreUrl = Ut),
-      (l.getFirstTimeConsumerCoexCallingLearnMoreUrl = Vt),
-      (l.getCloseFriendLearnMoreUrl = Ht),
-      (l.getNewsletterStatusIntroFaqUrl = Gt),
-      (l.getStatusReshareFaqUrl = zt),
-      (l.getPasskeySecurityCheckFaqUrl = jt));
+      (l.getGroupMuseNoticeLearnMoreUrl = Mt),
+      (l.getPaidPartnershipLabelFaqUrl = wt),
+      (l.getBotSessionTransparencyUrl = At),
+      (l.getManusLearnMoreUrl = Ft),
+      (l.getHatchLearnMoreUrl = Ot),
+      (l.getStandardBotProfileLearnMoreUrl = Bt),
+      (l.getThirdPartyAgentLearnMoreUrl = Wt),
+      (l.getBusinessBroadcastsLearnMoreUrl = qt),
+      (l.getBusinessBroadcastsProLearnMoreUrl = Ut),
+      (l.getFirstTimeSMBCoexCallingLearnMoreUrl = Vt),
+      (l.getFirstTimeConsumerCoexCallingLearnMoreUrl = Ht),
+      (l.getCloseFriendLearnMoreUrl = Gt),
+      (l.getNewsletterStatusIntroFaqUrl = zt),
+      (l.getStatusReshareFaqUrl = jt),
+      (l.getPasskeySecurityCheckFaqUrl = Kt));
   },
   98,
 );

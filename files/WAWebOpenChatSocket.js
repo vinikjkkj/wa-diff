@@ -17,6 +17,7 @@ __d(
     "WAWebCryptoCurve25519",
     "WAWebGetClientPayloadForLogin",
     "WAWebGetClientPayloadForRegistration",
+    "WAWebLoginTimings",
     "WAWebNoiseInfoWorkerCompatible",
     "WAWebOfflineResumeHandshakeLogging",
     "WAWebOpenSocket",
@@ -72,11 +73,12 @@ __d(
       return o("WAWebOpenSocket").openWebSocket(e);
     }
     var q = (function () {
-      function e(e, t) {
+      function e(e, t, n) {
         ((this.$1 = self.performance.now()),
           (this.$2 = 0),
           (this.$3 = e),
-          (this.$4 = t));
+          (this.$4 = t),
+          (this.loginTimings = n));
       }
       var t = e.prototype;
       return (
@@ -92,72 +94,72 @@ __d(
         e
       );
     })();
-    async function U(e, t, n, r) {
-      var a = ee(e),
-        i = await r(),
-        l = i ? i.edgeRouting : null,
-        s = l ? o("WABase64").encodeB64UrlSafe(l) : null,
-        u = await o("WAWebCryptoCurve25519").keyPair();
-      return (
-        o("WAWebPageLoadLogging").startPageLoadQplMeasure("socket_open"),
-        W(s).then(async function (r) {
-          var i,
-            s = void 0;
-          if (
-            (o("WAWebPageLoadLogging").endPageLoadQplMeasure("socket_open"),
-            t.markWebcSocketConnectDuration(),
-            (t.webcSocketConnectReason = o(
-              "WAWebPageLoadLogging",
-            ).wasPageLoadQplLogged()
-              ? o("WAWebWamEnumWebcSocketConnectReasonType")
-                  .WEBC_SOCKET_CONNECT_REASON_TYPE.RECONNECT
-              : o("WAWebWamEnumWebcSocketConnectReasonType")
-                  .WEBC_SOCKET_CONNECT_REASON_TYPE.PAGE_LOAD),
-            l)
-          ) {
-            var c = new (o("WABinary").Binary)();
-            (c.write("ED", 0, 1),
-              c.writeUint8(l.byteLength >> 16),
-              c.writeUint16(l.byteLength & 65535),
-              c.writeBuffer(l),
-              (s = c.readByteArrayView()));
-          }
-          var d = s ? o("WABinary").Binary.build(s, w).readByteArrayView() : w,
-            m = new (o("WAFrameSocket").FrameSocket)(r, d),
-            p = (i = await a) != null ? i : B,
-            _ = p.noise,
-            f = p.screenLockEnabled,
-            g = e && !f ? te(_, Y) : null;
-          (o("WAWebPageLoadLogging").startPageLoadQplMeasure("auth_handshake"),
-            t.startWebcAuthHandshakeDuration());
-          var h = new q(f, _);
-          if (g != null) {
-            (o("WAWebPageLoadLogging").addPageLoadQplAnnotationNow({
-              handshake_path: "resume",
-            }),
-              o("WAWebPageLoadLogging").startPageLoadQplMeasure(
-                "hs_noise_read",
-              ));
-            var y = await h.readNoiseInfo();
-            o("WAWebPageLoadLogging").endPageLoadQplMeasure("hs_noise_read");
-            var C = await H({
-              authKeyPair: y == null ? void 0 : y.staticKeyPair,
-              clientEphemeralKeyPair: u,
-              handshakeTimer: h,
-              isRegistered: e,
-              serverKey: g,
-              socket: m,
-              socketOpenOptions: n,
-            });
-            return { handshakeTimer: h, noiseSocket: C };
-          }
-          o("WAWebPageLoadLogging").addPageLoadQplAnnotationNow({
-            handshake_path: "full",
+    async function U(e, t, n, r, a) {
+      var i = ee(e, a),
+        l = await r(),
+        s = l ? l.edgeRouting : null,
+        u = s ? o("WABase64").encodeB64UrlSafe(s) : null;
+      (o("WAWebPageLoadLogging").startPageLoadQplMeasure("socket_open"),
+        a.socketOpenStarted());
+      var c = W(u),
+        d = o("WAWebCryptoCurve25519").keyPair();
+      return c.then(async function (r) {
+        var l;
+        a.socketOpened();
+        var u = void 0;
+        if (
+          (o("WAWebPageLoadLogging").endPageLoadQplMeasure("socket_open"),
+          t.markWebcSocketConnectDuration(),
+          (t.webcSocketConnectReason = o(
+            "WAWebPageLoadLogging",
+          ).wasPageLoadQplLogged()
+            ? o("WAWebWamEnumWebcSocketConnectReasonType")
+                .WEBC_SOCKET_CONNECT_REASON_TYPE.RECONNECT
+            : o("WAWebWamEnumWebcSocketConnectReasonType")
+                .WEBC_SOCKET_CONNECT_REASON_TYPE.PAGE_LOAD),
+          s)
+        ) {
+          var c = new (o("WABinary").Binary)();
+          (c.write("ED", 0, 1),
+            c.writeUint8(s.byteLength >> 16),
+            c.writeUint16(s.byteLength & 65535),
+            c.writeBuffer(s),
+            (u = c.readByteArrayView()));
+        }
+        var m = u ? o("WABinary").Binary.build(u, w).readByteArrayView() : w,
+          p = new (o("WAFrameSocket").FrameSocket)(r, m),
+          _ = (l = await i) != null ? l : B,
+          f = _.noise,
+          g = _.screenLockEnabled,
+          h = e && !g ? te(f, Y) : null,
+          y = await d;
+        (o("WAWebPageLoadLogging").startPageLoadQplMeasure("auth_handshake"),
+          t.startWebcAuthHandshakeDuration());
+        var C = new q(g, f, a);
+        if (h != null) {
+          (o("WAWebPageLoadLogging").addPageLoadQplAnnotationNow({
+            handshake_path: "resume",
+          }),
+            o("WAWebPageLoadLogging").startPageLoadQplMeasure("hs_noise_read"));
+          var b = await C.readNoiseInfo();
+          o("WAWebPageLoadLogging").endPageLoadQplMeasure("hs_noise_read");
+          var v = await H({
+            authKeyPair: b == null ? void 0 : b.staticKeyPair,
+            clientEphemeralKeyPair: y,
+            handshakeTimer: C,
+            isRegistered: e,
+            serverKey: h,
+            socket: p,
+            socketOpenOptions: n,
           });
-          var b = await V(m, u, e, n, h);
-          return { handshakeTimer: h, noiseSocket: b };
-        })
-      );
+          return { handshakeTimer: C, noiseSocket: v };
+        }
+        o("WAWebPageLoadLogging").addPageLoadQplAnnotationNow({
+          handshake_path: "full",
+        });
+        var S = await V(p, y, e, n, C);
+        return { handshakeTimer: C, noiseSocket: S };
+      });
     }
     function V(t, n, r, a, i) {
       var l = new (o("WANoiseHandshake").NoiseHandshake)(t);
@@ -172,7 +174,7 @@ __d(
           .tags("handshake"),
         l.authenticate(n.pubKey));
       var s = { clientHello: { ephemeral: n.pubKey } };
-      return G(l, t, s).then(function (e) {
+      return G(l, t, s, i.loginTimings).then(function (e) {
         return K({
           clientEphemeralKeyPair: n,
           handshake: l,
@@ -292,9 +294,11 @@ __d(
           )
           .tags("handshake");
         var d = {
-          clientHello: ((l = { ephemeral: s, payload: u }), (l.static = c), l),
-        };
-        return G(R, v, d).then(function (e) {
+            clientHello:
+              ((l = { ephemeral: s, payload: u }), (l.static = c), l),
+          },
+          m = a.loginTimings;
+        return G(R, v, d, m).then(function (e) {
           o("WALogger")
             .LOG(
               h ||
@@ -368,17 +372,22 @@ __d(
         });
       });
     }
-    function G(e, t, n) {
-      var r = e.sendAndReceive(
-        o("encodeProtobuf")
-          .encodeProtobuf(o("WAWebProtobufsWa6.pb").HandshakeMessageSpec, n)
-          .readByteArrayView(),
-      );
+    function G(e, t, n, r) {
+      r.helloSent();
+      var a = e
+        .sendAndReceive(
+          o("encodeProtobuf")
+            .encodeProtobuf(o("WAWebProtobufsWa6.pb").HandshakeMessageSpec, n)
+            .readByteArrayView(),
+        )
+        .then(function (e) {
+          return (r.serverHelloReceived(), e);
+        });
       return o("WAWebABProps").getABPropConfigValue(
         "web_socket_handshake_timeout_enabled",
       )
         ? o("WAPromiseTimeout")
-            .promiseTimeout(r, z())
+            .promiseTimeout(a, z())
             .catch(function (e) {
               return (
                 e instanceof o("WACustomError").TimeoutError &&
@@ -389,7 +398,7 @@ __d(
                 Promise.reject(e)
               );
             })
-        : r;
+        : a;
     }
     function z() {
       var e =
@@ -549,9 +558,14 @@ __d(
     function Z() {
       return J;
     }
-    function ee(e) {
+    function ee(e, t) {
       return e
-        ? o("WAWebNoiseInfoWorkerCompatible").getNoiseInfoForLogin().catch(ne)
+        ? o("WAWebNoiseInfoWorkerCompatible")
+            .getNoiseInfoForLogin(t.noiseSent)
+            .then(function (e) {
+              return (t.noiseArrived(e.timing), e);
+            })
+            .catch(ne)
         : null;
     }
     function te(e, t) {
@@ -618,30 +632,33 @@ __d(
       );
     }
     async function re(e, t, n) {
+      var a = new (o("WAWebLoginTimings").LoginTimings)();
       try {
-        var a = e || { passive: !1, pull: !0 },
-          i = new (o(
+        var i = e || { passive: !1, pull: !0 },
+          l = new (o(
             "WAWebWebcSocketConnectWamEvent",
           ).WebcSocketConnectWamEvent)(),
-          l = await U(t, i, a, n),
-          s = l.handshakeTimer,
-          u = l.noiseSocket;
+          s = await U(t, l, i, n, a),
+          u = s.handshakeTimer,
+          c = s.noiseSocket;
         return (
           o("WAWebPageLoadLogging").endPageLoadQplMeasure("auth_handshake"),
-          i.markWebcAuthHandshakeDuration(),
+          l.markWebcAuthHandshakeDuration(),
           o("WAWebOfflineResumeHandshakeLogging").logOfflineResumeHandshakeT(
-            s.durationMs(),
+            u.durationMs(),
           ),
-          i.commit(),
+          a.annotateFirstLogin(),
+          l.commit(),
           (Y = 0),
           (J = null),
-          o("WAResultOrError").makeResult(u)
+          o("WAResultOrError").makeResult(c)
         );
       } catch (e) {
-        var c = r("getErrorSafe")(e);
-        ((J = { error: c, atMs: Date.now() }),
-          o("WAWebPageLoadLogging").incrementPageLoadQplSocketError());
-        var d = oe();
+        var d = r("getErrorSafe")(e);
+        ((J = { error: d, atMs: Date.now() }),
+          o("WAWebPageLoadLogging").incrementPageLoadQplSocketError(),
+          a.annotateFirstFailure(d));
+        var m = oe();
         return (
           o("WALogger")
             .LOG(
@@ -652,12 +669,12 @@ __d(
                   ", network: ",
                   "",
                 ])),
-              c.name,
-              c.message,
-              d,
+              d.name,
+              d.message,
+              m,
             )
             .tags("handshake"),
-          d &&
+          m &&
             (Y++,
             o("WALogger")
               .ERROR(

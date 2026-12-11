@@ -17,7 +17,7 @@ __d(
       o("WAWebSharableEventGatingUtils").isEventsV2OnCompanionEnabledForAction(
         "open-create",
       ) &&
-        f({
+        h({
           entryPoint: o("WAWebWamEnumEventV2CreationEntryPoint")
             .EVENT_V2_CREATION_ENTRY_POINT.EVENTS_LIST_PAGE,
         });
@@ -26,32 +26,50 @@ __d(
       o("WAWebSharableEventGatingUtils").isEventsV2OnCompanionEnabledForAction(
         "open-create",
       ) &&
-        f({
+        h({
           entryPoint: o("WAWebWamEnumEventV2CreationEntryPoint")
             .EVENT_V2_CREATION_ENTRY_POINT.NEW_CHAT,
         });
     }
-    function d(e) {
+    function d() {
+      o("WAWebSharableEventGatingUtils").isEventsV2OnCompanionEnabledForAction(
+        "open-create",
+      ) &&
+        h({
+          entryPoint: o("WAWebWamEnumEventV2CreationEntryPoint")
+            .EVENT_V2_CREATION_ENTRY_POINT.INTRO_PANEL_CARD,
+        });
+    }
+    function m() {
+      o("WAWebSharableEventGatingUtils").isEventsV2OnCompanionEnabledForAction(
+        "open-create",
+      ) &&
+        h({
+          entryPoint: o("WAWebWamEnumEventV2CreationEntryPoint")
+            .EVENT_V2_CREATION_ENTRY_POINT.INTRO_PANEL_TILE,
+        });
+    }
+    function p(e) {
       o("WAWebSharableEventGatingUtils").isEventsV2OnCompanionEnabledForAction(
         "open-create-from-chat",
-      ) && f({ chat: e, entryPoint: h(e) });
-    }
-    function m(e, t) {
-      o("WAWebSharableEventGatingUtils").isEventsV2OnCompanionEnabledForAction(
-        "open-create-for-org",
-      ) && f({ entryPoint: null, managingOrgId: e, onFinish: t });
-    }
-    function p(e, t) {
-      o("WAWebSharableEventGatingUtils").isEventsV2OnCompanionEnabledForAction(
-        "open-schedule-call",
-      ) && f({ chat: t, entryPoint: e, isScheduledCall: !0 });
+      ) && h({ chat: e, entryPoint: C(e) });
     }
     function _(e, t) {
       o("WAWebSharableEventGatingUtils").isEventsV2OnCompanionEnabledForAction(
-        "open-edit",
-      ) && f({ editSource: t, editedEventId: e, entryPoint: null });
+        "open-create-for-org",
+      ) && h({ entryPoint: null, managingOrgId: e, onFinish: t });
     }
-    function f(e) {
+    function f(e, t) {
+      o("WAWebSharableEventGatingUtils").isEventsV2OnCompanionEnabledForAction(
+        "open-schedule-call",
+      ) && h({ chat: t, entryPoint: e, isScheduledCall: !0 });
+    }
+    function g(e, t) {
+      o("WAWebSharableEventGatingUtils").isEventsV2OnCompanionEnabledForAction(
+        "open-edit",
+      ) && h({ editSource: t, editedEventId: e, entryPoint: null });
+    }
+    function h(e) {
       o("WAWebModalManager").ModalManager.open(
         s.jsx(
           r("WAWebSharableEventCreateStepperDialogLoadable"),
@@ -62,7 +80,7 @@ __d(
         { blockClose: !0 },
       );
     }
-    function g() {
+    function y() {
       o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
         o("WAWebAdaptiveLayoutGatingUtils").shouldUseDrawerDescriptor()
           ? { descriptorType: "sharable_event_home" }
@@ -70,7 +88,7 @@ __d(
         { disableRotateFocus: !0, focusOnUnMount: !0, transition: "none" },
       );
     }
-    function h(e) {
+    function C(e) {
       return e.id.isGroup()
         ? o("WAWebWamEnumEventV2CreationEntryPoint")
             .EVENT_V2_CREATION_ENTRY_POINT.GROUP_CHAT_ATTACHMENT_TRAY
@@ -79,11 +97,13 @@ __d(
     }
     ((l.openSharableEventCreateDialog = u),
       (l.openSharableEventCreateDialogFromNewChat = c),
-      (l.openSharableEventCreateDialogForChat = d),
-      (l.openSharableEventCreateDialogForOrg = m),
-      (l.openSharableEventScheduleCallDialog = p),
-      (l.openSharableEventEditDialog = _),
-      (l.reopenSharableEventHome = g));
+      (l.openSharableEventCreateDialogFromIntroPanelCard = d),
+      (l.openSharableEventCreateDialogFromIntroPanelTile = m),
+      (l.openSharableEventCreateDialogForChat = p),
+      (l.openSharableEventCreateDialogForOrg = _),
+      (l.openSharableEventScheduleCallDialog = f),
+      (l.openSharableEventEditDialog = g),
+      (l.reopenSharableEventHome = y));
   },
   98,
 );

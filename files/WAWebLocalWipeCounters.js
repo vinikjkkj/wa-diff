@@ -218,6 +218,46 @@ __d(
           },
         ],
         [
+          "login_stale_wipe.guest_session",
+          {
+            yes: function () {
+              return r("WAWebODS").incr(
+                "web.local_wipe.login_stale_wipe.guest_session.push_yes",
+              );
+            },
+            no: function () {
+              return r("WAWebODS").incr(
+                "web.local_wipe.login_stale_wipe.guest_session.push_no",
+              );
+            },
+            unknown: function () {
+              return r("WAWebODS").incr(
+                "web.local_wipe.login_stale_wipe.guest_session.push_unknown",
+              );
+            },
+          },
+        ],
+        [
+          "login_stale_wipe.guest_session_failed",
+          {
+            yes: function () {
+              return r("WAWebODS").incr(
+                "web.local_wipe.login_stale_wipe.guest_session_failed.push_yes",
+              );
+            },
+            no: function () {
+              return r("WAWebODS").incr(
+                "web.local_wipe.login_stale_wipe.guest_session_failed.push_no",
+              );
+            },
+            unknown: function () {
+              return r("WAWebODS").incr(
+                "web.local_wipe.login_stale_wipe.guest_session_failed.push_unknown",
+              );
+            },
+          },
+        ],
+        [
           "start_logout.stream_error_516",
           {
             yes: function () {

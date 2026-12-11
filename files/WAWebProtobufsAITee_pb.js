@@ -272,7 +272,7 @@ __d(
       (F.internalSpec = {
         chatJid: [1, e.TYPES.STRING],
         orfThreadId: [2, e.TYPES.BYTES],
-        message_keys: [3, e.TYPES.MAP, [e.TYPES.UINT64, e.TYPES.BYTES]],
+        messageKeys: [3, e.TYPES.MAP, [e.TYPES.UINT64, e.TYPES.BYTES]],
         threadKey: [4, e.TYPES.STRING],
       }),
       (O.name = "TEEModelConfig"),
@@ -353,12 +353,12 @@ __d(
       (z.name = "TEEToolCallInfo"),
       (z.internalSpec = {
         name: [1, e.TYPES.STRING],
-        extra_fields: [2, e.TYPES.MAP, [e.TYPES.STRING, e.TYPES.STRING]],
+        extraFields: [2, e.TYPES.MAP, [e.TYPES.STRING, e.TYPES.STRING]],
       }),
       (j.name = "TEETelemetry"),
       (j.internalSpec = {
         toolCalls: [1, e.FLAGS.REPEATED | e.TYPES.MESSAGE, z],
-        extra_fields: [2, e.TYPES.MAP, [e.TYPES.STRING, e.TYPES.STRING]],
+        extraFields: [2, e.TYPES.MAP, [e.TYPES.STRING, e.TYPES.STRING]],
       }),
       (K.name = "TEEResponseMetadata"),
       (K.internalSpec = {
@@ -493,7 +493,7 @@ __d(
       (ae.internalSpec = {
         messages: [1, e.FLAGS.REPEATED | e.TYPES.MESSAGE, re],
         addAttribution: [2, e.TYPES.BOOL],
-        config_overrides: [3, e.TYPES.MAP, [e.TYPES.STRING, He]],
+        configOverrides: [3, e.TYPES.MAP, [e.TYPES.STRING, He]],
         conversations: [4, e.FLAGS.REPEATED | e.TYPES.MESSAGE, We],
       }),
       (ie.name = "CheckIntegrityRequest"),
@@ -646,7 +646,7 @@ __d(
         numSuggestions: [3, e.TYPES.INT32],
         quotedMessage: [4, e.TYPES.MESSAGE, re],
         conversationContext: [5, e.TYPES.MESSAGE, We],
-        config_overrides: [6, e.TYPES.MAP, [e.TYPES.STRING, He]],
+        configOverrides: [6, e.TYPES.MAP, [e.TYPES.STRING, He]],
       }),
       (Ie.name = "WriteWithAIResponse"),
       (Ie.internalSpec = {
@@ -662,7 +662,7 @@ __d(
       (De.internalSpec = {
         message: [1, e.TYPES.STRING],
         maxTokens: [2, e.TYPES.INT32],
-        config_overrides: [3, e.TYPES.MAP, [e.TYPES.STRING, He]],
+        configOverrides: [3, e.TYPES.MAP, [e.TYPES.STRING, He]],
       }),
       (xe.name = "VoiceSessionRequest"),
       (xe.internalSpec = { requestBytes: [1, e.TYPES.BYTES] }),
@@ -695,7 +695,7 @@ __d(
         message: [1, e.TYPES.MESSAGE, re],
         conversationHistory: [2, e.TYPES.MESSAGE, We],
         additionalContext: [3, e.TYPES.MESSAGE, Ve],
-        config_overrides: [4, e.TYPES.MAP, [e.TYPES.STRING, He]],
+        configOverrides: [4, e.TYPES.MAP, [e.TYPES.STRING, He]],
         aiPersonaMetadata: [5, e.TYPES.MESSAGE, ct],
         clientToolSpecs: [6, e.FLAGS.REPEATED | e.TYPES.MESSAGE, Qe],
         clientSkills: [7, e.FLAGS.REPEATED | e.TYPES.MESSAGE, Xe],
@@ -763,7 +763,7 @@ __d(
           e.TYPES.MESSAGE,
           s.AIRichResponseUnifiedResponseSpec,
         ],
-        config_overrides: [3, e.TYPES.MAP, [e.TYPES.STRING, He]],
+        configOverrides: [3, e.TYPES.MAP, [e.TYPES.STRING, He]],
         clientToolRequest: [4, e.TYPES.MESSAGE, je],
         clientToolRequests: [10, e.FLAGS.REPEATED | e.TYPES.MESSAGE, je],
         messageId: [5, e.TYPES.STRING],
@@ -803,7 +803,7 @@ __d(
       (Ye.name = "AISuggestedPromptsRequest"),
       (Ye.internalSpec = {
         conversations: [1, e.FLAGS.REPEATED | e.TYPES.MESSAGE, We],
-        config_overrides: [2, e.TYPES.MAP, [e.TYPES.STRING, He]],
+        configOverrides: [2, e.TYPES.MAP, [e.TYPES.STRING, He]],
         quotedMessageId: [3, e.TYPES.STRING],
         conversationHistory: [4, e.TYPES.MESSAGE, We],
         additionalContext: [5, e.TYPES.MESSAGE, Ve],
@@ -817,7 +817,7 @@ __d(
           e.TYPES.MESSAGE,
           s.AIRichResponseUnifiedResponseSpec,
         ],
-        config_overrides: [3, e.TYPES.MAP, [e.TYPES.STRING, He]],
+        configOverrides: [3, e.TYPES.MAP, [e.TYPES.STRING, He]],
       }),
       (Ze.name = "ViolationState"),
       (Ze.internalSpec = {
@@ -865,7 +865,7 @@ __d(
         conversation: [3, e.TYPES.MESSAGE, lt],
         additionalConversations: [4, e.FLAGS.REPEATED | e.TYPES.MESSAGE, lt],
         deviceIdentityToken: [5, e.TYPES.BYTES],
-        config_overrides: [6, e.TYPES.MAP, [e.TYPES.STRING, He]],
+        configOverrides: [6, e.TYPES.MAP, [e.TYPES.STRING, He]],
         aiPersonaMetadata: [7, e.TYPES.MESSAGE, ct],
         clientToolSpecs: [8, e.FLAGS.REPEATED | e.TYPES.MESSAGE, Qe],
         clientSkills: [9, e.FLAGS.REPEATED | e.TYPES.MESSAGE, Xe],
@@ -940,7 +940,7 @@ __d(
       (dt.internalSpec = {
         message: [1, e.TYPES.MESSAGE, re],
         conversationHistory: [2, e.TYPES.MESSAGE, We],
-        config_overrides: [3, e.TYPES.MAP, [e.TYPES.STRING, He]],
+        configOverrides: [3, e.TYPES.MAP, [e.TYPES.STRING, He]],
         aiPersonaMetadata: [4, e.TYPES.MESSAGE, ct],
         teeChatRequest: [5, e.TYPES.MESSAGE, Oe],
       }),

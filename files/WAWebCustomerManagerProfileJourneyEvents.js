@@ -4,11 +4,17 @@ __d(
     "WAWebCustomerManagerProfileWamLogging",
     "WAWebCustomerManagerSMBUserJourneyTypes",
     "WAWebCustomerManagerWamLogging",
+    "WAWebWamEnumEntryPoint",
     "WAWebWamEnumSmbUserActionTypeEnum",
     "WAWebWamEnumSurfaceType",
   ],
   function (t, n, r, o, a, i, l) {
-    function e(e) {
+    var e = {
+      entryPoint: o("WAWebWamEnumEntryPoint").ENTRY_POINT.CHAT_INFO_PAGE,
+      stickyEntryPoint: !1,
+      surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE.CONTACT_INFO,
+    };
+    function s(e) {
       o("WAWebCustomerManagerProfileWamLogging").logProfileAction({
         extraAttributes: { field: e },
         userActionTarget: "profile_field_edit_pencil",
@@ -16,7 +22,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function s(e, t) {
+    function u(e, t) {
       o("WAWebCustomerManagerProfileWamLogging").logProfileAction({
         extraAttributes: { dismiss_method: t, field: e },
         userActionTarget: "profile_field_edit",
@@ -24,7 +30,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.DISMISS,
       });
     }
-    function u(e) {
+    function c(e) {
       o("WAWebCustomerManagerProfileWamLogging").logProfileAction({
         extraAttributes: { field: e, reason: "invalid_format" },
         userActionTarget: "customer_manager_field_validation_blocked",
@@ -32,7 +38,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.VALIDATION,
       });
     }
-    function c(e) {
+    function d(e) {
       o("WAWebCustomerManagerProfileWamLogging").logProfileAction({
         extraAttributes: { action: e },
         userActionTarget: "profile_source_dropdown",
@@ -40,7 +46,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function d(e) {
+    function m(e) {
       o("WAWebCustomerManagerProfileWamLogging").logProfileAction({
         extraAttributes: { dismiss_method: e },
         userActionTarget: "note_edit",
@@ -48,7 +54,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.DISMISS,
       });
     }
-    function m(e) {
+    function p(e) {
       o("WAWebCustomerManagerProfileWamLogging").logProfileAction({
         extraAttributes: { dismiss_method: e },
         userActionTarget: "contact_info_fields_nux",
@@ -56,7 +62,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.DISMISS,
       });
     }
-    function p(e) {
+    function _(e) {
       o("WAWebCustomerManagerProfileWamLogging").logProfileAction(
         babelHelpers.extends(
           {},
@@ -69,21 +75,21 @@ __d(
         ),
       );
     }
-    function _() {
+    function f() {
       o("WAWebCustomerManagerProfileWamLogging").logProfileAction({
         userActionTarget: "lists_intro_continue",
         userActionType: o("WAWebWamEnumSmbUserActionTypeEnum")
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function f() {
+    function g() {
       o("WAWebCustomerManagerProfileWamLogging").logProfileAction({
         userActionTarget: "profile_birthday_calendar",
         userActionType: o("WAWebWamEnumSmbUserActionTypeEnum")
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function g(e, t) {
+    function h(e, t) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: {
           ai_field_count: e,
@@ -96,7 +102,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.VIEW,
       });
     }
-    function h() {
+    function y() {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
           .CUSTOMER_MANAGER_PROFILE_DRAWER,
@@ -106,7 +112,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.DISMISS,
       });
     }
-    function y(e, t, n) {
+    function C(e, t, n) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: { change: n, field: e, prior_source: t },
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
@@ -116,17 +122,81 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.EDIT,
       });
     }
-    function C(e, t) {
-      o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
-        extraAttributes: babelHelpers.extends({ field: e }, t),
-        surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
-          .CUSTOMER_MANAGER_PROFILE_DRAWER,
-        userActionTarget: "customer_manager_field_save_result",
-        userActionType: o("WAWebWamEnumSmbUserActionTypeEnum")
-          .SMB_USER_ACTION_TYPE_ENUM.WRITE,
-      });
+    function b(e, t, n) {
+      o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney(
+        babelHelpers.extends({}, S(e), {
+          extraAttributes: babelHelpers.extends({}, n, {
+            change: E(n.change),
+            field: R(t),
+          }),
+          userActionTarget: "customer_manager_field_save_click",
+          userActionType: o("WAWebWamEnumSmbUserActionTypeEnum")
+            .SMB_USER_ACTION_TYPE_ENUM.CLICK,
+        }),
+      );
     }
-    function b(e) {
+    function v(e, t, n) {
+      o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney(
+        babelHelpers.extends({}, S(e), {
+          extraAttributes: babelHelpers.extends({}, n, {
+            change: E(n.change),
+            field: R(t),
+            prior_source: L(n.prior_source),
+            write_owner: "customer_profile",
+          }),
+          userActionTarget: "customer_manager_field_save_result",
+          userActionType: o("WAWebWamEnumSmbUserActionTypeEnum")
+            .SMB_USER_ACTION_TYPE_ENUM.API,
+        }),
+      );
+    }
+    function S(t) {
+      return t == null
+        ? e
+        : {
+            surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
+              .CUSTOMER_MANAGER_PROFILE_DRAWER,
+          };
+    }
+    function R(e) {
+      return (function (e) {
+        if (e === "dob") return "birthday";
+        if (e === "acquisition_source") return "source";
+        {
+          var t = e;
+          return t;
+        }
+      })(e);
+    }
+    function L(e) {
+      return e === "ai"
+        ? "ai"
+        : e === "human"
+          ? "manual"
+          : e === "unknown"
+            ? "unknown"
+            : (function () {
+                throw Error(
+                  "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                    e,
+                );
+              })();
+    }
+    function E(e) {
+      return e === "cleared"
+        ? "clear"
+        : e === "edited"
+          ? "update"
+          : e === "filled"
+            ? "create"
+            : (function () {
+                throw Error(
+                  "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                    e,
+                );
+              })();
+    }
+    function k(e) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: e,
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
@@ -136,7 +206,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function v(e) {
+    function I(e) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: e,
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
@@ -146,21 +216,44 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.WRITE,
       });
     }
-    ((l.clickProfileFieldEdit = e),
-      (l.dismissProfileFieldEdit = s),
-      (l.profileFieldValidationBlocked = u),
-      (l.clickProfileSourceDropdown = c),
-      (l.dismissNoteEdit = d),
-      (l.dismissContactInfoFieldsNux = m),
-      (l.clickEditListsPencil = p),
-      (l.clickListsIntroContinueProfile = _),
-      (l.clickProfileBirthdayCalendar = f),
-      (l.viewProfileDrawer = g),
-      (l.dismissProfileDrawer = h),
-      (l.editCustomerField = y),
-      (l.customerFieldSaveResult = C),
-      (l.noteSaveClick = b),
-      (l.noteSaveResult = v));
+    function T(t) {
+      o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney(
+        babelHelpers.extends({}, e, {
+          extraAttributes: t,
+          userActionTarget: "customer_manager_notes_save_click",
+          userActionType: o("WAWebWamEnumSmbUserActionTypeEnum")
+            .SMB_USER_ACTION_TYPE_ENUM.CLICK,
+        }),
+      );
+    }
+    function D(t) {
+      o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney(
+        babelHelpers.extends({}, e, {
+          extraAttributes: t,
+          userActionTarget: "customer_manager_notes_save_result",
+          userActionType: o("WAWebWamEnumSmbUserActionTypeEnum")
+            .SMB_USER_ACTION_TYPE_ENUM.WRITE,
+        }),
+      );
+    }
+    ((l.clickProfileFieldEdit = s),
+      (l.dismissProfileFieldEdit = u),
+      (l.profileFieldValidationBlocked = c),
+      (l.clickProfileSourceDropdown = d),
+      (l.dismissNoteEdit = m),
+      (l.dismissContactInfoFieldsNux = p),
+      (l.clickEditListsPencil = _),
+      (l.clickListsIntroContinueProfile = f),
+      (l.clickProfileBirthdayCalendar = g),
+      (l.viewProfileDrawer = h),
+      (l.dismissProfileDrawer = y),
+      (l.editCustomerField = C),
+      (l.customerFieldSaveClick = b),
+      (l.customerFieldSaveResult = v),
+      (l.noteSaveClick = k),
+      (l.noteSaveResult = I),
+      (l.contactInfoNoteSaveClick = T),
+      (l.contactInfoNoteSaveResult = D));
   },
   98,
 );

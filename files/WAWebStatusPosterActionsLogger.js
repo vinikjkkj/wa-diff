@@ -168,14 +168,18 @@ __d(
               .COMPOSER_XOUT_TAPPED,
           });
         }),
-        (n.logPostStatusRequest = function (t, n, r, a) {
+        (n.logPostStatusRequest = function (t) {
+          var e = t.contentType,
+            n = t.entryPoint,
+            r = t.retryCount,
+            a = t.statusId;
           this.logEvent({
             statusEventType: o("WAWebWamEnumStatusEventType").STATUS_EVENT_TYPE
               .POST_STATUS_REQUEST,
-            statusContentType: t,
-            statusCreationEntryPoint: r,
+            statusContentType: e,
+            statusCreationEntryPoint: n,
             statusId: a,
-            retryCount: n,
+            retryCount: r,
           });
         }),
         (n.logPostStatusSuccess = function (t, n, r) {

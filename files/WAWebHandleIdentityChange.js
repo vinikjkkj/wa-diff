@@ -105,6 +105,8 @@ __d(
           chatWid: g,
           isOffline: y,
           msgCategory: null,
+          dropOnDisconnect: !0,
+          waitForAllChatsDrain: !0,
           action: async function () {
             var e = p ? o("WAWebWidFactory").asUserLidOrThrow(p) : null;
             await o(
@@ -156,7 +158,10 @@ __d(
                 o(
                   "WAWebMarkBroadcastSenderKeyRotateForUser",
                 ).markBroadcastSenderKeyRotateForUser(g),
-                (!y || o("WAWebAeaRollout").isAeaMonitoringEnabled()) &&
+                (!y ||
+                  o(
+                    "WAWebAeaRollout",
+                  ).shouldAeaRefetchOfflineIdentityChange()) &&
                   o("WAWebManageE2ESessionsJob")
                     .ensureE2ESessions({
                       identityChanged: !0,

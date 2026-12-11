@@ -52,8 +52,9 @@ __d(
         e.postMessage(
           o("CometDevToolsRelayEvents").EVENTS.GET_NETWORK_LOGGER,
           o("RelayFBNetworkLoggerController").isEnabled(),
-        ),
-        e.postMessage(o("CometDevToolsRelayEvents").EVENTS.GET_IS_DEV, !1));
+        ));
+      var t = !1;
+      e.postMessage(o("CometDevToolsRelayEvents").EVENTS.GET_IS_DEV, t);
     }
     var d = "relay";
     function m(e) {

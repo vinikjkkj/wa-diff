@@ -47,19 +47,25 @@ __d(
     function p(e) {
       return {
         int: {
+          attempt_number: y(e.attemptNumber),
           entry_point:
             e.entryPoint != null && d.has(e.entryPoint) ? e.entryPoint : void 0,
-          requested_count: h(e.requestedCount),
+          load_id: y(e.loadId),
+          page_number: y(e.pageNumber),
+          requested_count: y(e.requestedCount),
         },
         string: {
           action: e.action,
-          enabled_fields: g(e.enabledFields),
-          field: f(c, e.field),
+          enabled_fields: h(e.enabledFields),
+          field: g(c, e.field),
+          load_scope: e.loadScope,
           onboarding_step: e.onboardingStep,
           receipt_grain: e.receiptGrain,
+          request_kind: e.requestKind,
           scope: e.scope,
           selection_type: e.selectionType,
-          surface: f(u, e.surface),
+          surface: g(u, e.surface),
+          sync_domain: e.syncDomain,
           transition: e.transition,
           visibility_operation: e.visibilityOperation,
           write_origin: e.writeOrigin,
@@ -69,15 +75,26 @@ __d(
     function _(e) {
       if (e != null)
         return {
-          confirmed_count: h(e.confirmedCount),
-          customer_count: h(e.customerCount),
-          result_count: h(e.resultCount),
+          confirmed_count: y(e.confirmedCount),
+          customer_count: y(e.customerCount),
+          result_count: y(e.resultCount),
         };
     }
-    function f(e, t) {
+    function f(e) {
+      return {
+        bool: {
+          accepted_current_generation: e.acceptedCurrentGeneration,
+          has_more_pages: e.hasMorePages,
+          is_last_requested_page: e.isLastRequestedPage,
+        },
+        int: { load_id: y(e.loadId), returned_count: y(e.returnedCount) },
+        string: { response_completeness: e.responseCompleteness },
+      };
+    }
+    function g(e, t) {
       return t != null && e.has(t) ? t : void 0;
     }
-    function g(e) {
+    function h(e) {
       return e != null &&
         (e === "" ||
           e.split(",").every(function (e) {
@@ -86,30 +103,30 @@ __d(
         ? e
         : void 0;
     }
-    function h(e) {
+    function y(e) {
       return e != null && Number.isInteger(e) && e >= 0 ? e : void 0;
     }
-    function y(e) {
+    function C(e) {
       return Number.isFinite(e) && e >= 0;
     }
-    function C(e) {
+    function b(e) {
       return Number.isFinite(e) && e > 0;
     }
-    function b(e, t, n) {
+    function v(e, t, n) {
       return (
-        y(e) &&
+        C(e) &&
         e >= t &&
         Array.from(n.values()).every(function (t) {
           return t <= e;
         })
       );
     }
-    function v(e, t, n, r) {
+    function S(e, t, n, r) {
       var o = s[e],
         a = o == null ? n : r.get(o);
       return a != null && t >= a;
     }
-    function S(t) {
+    function R(t) {
       try {
         return t();
       } catch (t) {
@@ -129,11 +146,12 @@ __d(
     }
     ((l.contextAnnotations = p),
       (l.countAnnotations = _),
-      (l.validTime = y),
-      (l.validTimeout = C),
-      (l.validEnd = b),
-      (l.validPoint = v),
-      (l.observeCustomerManagerQpl = S));
+      (l.attemptAnnotations = f),
+      (l.validTime = C),
+      (l.validTimeout = b),
+      (l.validEnd = v),
+      (l.validPoint = S),
+      (l.observeCustomerManagerQpl = R));
   },
   98,
 );

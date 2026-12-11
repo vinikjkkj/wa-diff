@@ -282,59 +282,65 @@ __d(
             "WAWebHandleMsgDecryptResult",
           ).sendsGroupAgentDeliveryReceipt(e, t),
         });
-      return a ===
+      if (
+        a ===
         o("WAWebIncomingMsgReceiptPlan").IncomingMsgReceiptPlan
           .AggregateDeliveryReceipt
-        ? {
-            kind: "aggregated",
-            receiptInfo: {
-              author: n.author,
-              externalId: n.externalId,
-              from: o("WAWebMsgProcessingApiUtils").getFrom(n),
-              receiptClass: o(
-                "WAWebDeliveryReceiptClassUtils",
-              ).getDeliveryReceiptClass(
-                o("WAWebMsgProcessingApiUtils").getFrom(n),
-                r,
-              ),
+      )
+        return {
+          kind: "aggregated",
+          receiptInfo: {
+            author: n.author,
+            externalId: n.externalId,
+            from: o("WAWebMsgProcessingApiUtils").getFrom(n),
+            receiptClass: o(
+              "WAWebDeliveryReceiptClassUtils",
+            ).getDeliveryReceiptClass(
+              o("WAWebMsgProcessingApiUtils").getFrom(n),
+              r,
+            ),
+          },
+        };
+      if (
+        a ===
+          o("WAWebIncomingMsgReceiptPlan").IncomingMsgReceiptPlan
+            .AggregateRetryReceipt &&
+        n.type !== o("WAWebHandleMsgTypes").MESSAGE_TYPE.PEER_BROADCAST
+      )
+        return {
+          kind: "retry",
+          retryReceiptInfo: {
+            decryptResult: t,
+            externalId: n.externalId,
+            msgInfo: n,
+            msgMeta: r,
+            send: function (a) {
+              return o("WAWebHandleMsgSendReceipt").sendReceipt(n, r, t, a);
             },
-          }
-        : a ===
-              o("WAWebIncomingMsgReceiptPlan").IncomingMsgReceiptPlan
-                .AggregateRetryReceipt &&
-            n.type !== o("WAWebHandleMsgTypes").MESSAGE_TYPE.PEER_BROADCAST
-          ? {
-              kind: "retry",
-              retryReceiptInfo: {
-                decryptResult: t,
-                externalId: n.externalId,
-                msgInfo: n,
-                msgMeta: r,
-                send: function (a) {
-                  return o("WAWebHandleMsgSendReceipt").sendReceipt(n, r, t, a);
-                },
-              },
-            }
-          : {
-              kind: "immediate",
-              onceDrained:
-                n.type ===
-                  o("WAWebHandleMsgTypes").MESSAGE_TYPE.PEER_BROADCAST &&
-                t.result === o("WAWebHandleMsgTypes").E2EProcessResult.RETRY,
-              send: function () {
-                return o("WAWebMessageReceiveFlow").trackMessageReceiveReceipt(
-                  n.externalId,
-                  o("WAWebHandleMsgSendReceipt").sendReceipt(n, r, t, {
-                    canNack: o("WAWebHandleMsgDecryptResult").canNackMessage(e),
-                    sendsGroupAgentDeliveryReceipt: o(
-                      "WAWebHandleMsgDecryptResult",
-                    ).sendsGroupAgentDeliveryReceipt(e, t),
-                  }),
-                  t.result,
-                  "inbound_commit",
-                );
-              },
-            };
+          },
+        };
+      var i =
+        n.type === o("WAWebHandleMsgTypes").MESSAGE_TYPE.PEER_BROADCAST &&
+        t.result === o("WAWebHandleMsgTypes").E2EProcessResult.RETRY;
+      return {
+        isRetry:
+          t.result === o("WAWebHandleMsgTypes").E2EProcessResult.RETRY && !i,
+        kind: "immediate",
+        onceDrained: i,
+        send: function () {
+          return o("WAWebMessageReceiveFlow").trackMessageReceiveReceipt(
+            n.externalId,
+            o("WAWebHandleMsgSendReceipt").sendReceipt(n, r, t, {
+              canNack: o("WAWebHandleMsgDecryptResult").canNackMessage(e),
+              sendsGroupAgentDeliveryReceipt: o(
+                "WAWebHandleMsgDecryptResult",
+              ).sendsGroupAgentDeliveryReceipt(e, t),
+            }),
+            t.result,
+            "inbound_commit",
+          );
+        },
+      };
     }
     l.intakeInboundMsg = s;
   },

@@ -485,7 +485,7 @@ __d(
                 (await this.$27(),
                 await o(
                   "WAWebWindowsDrainIncomingMessages",
-                ).drainIncomingMessagesBeforeSocketClose(),
+                ).drainIncomingMessagesBeforeSocketClose({ isRelogin: !0 }),
                 await o("WAWebWindowsLoginOfflineDelivery").waitForPingAnswer(),
                 ((e = o("WAComms").getComms()) == null
                   ? void 0

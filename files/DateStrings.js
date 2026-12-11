@@ -7,13 +7,13 @@ __d(
       return (
         p ||
           (p = [
-            s._(/*BTDS*/ "Sunday"),
-            s._(/*BTDS*/ "Monday"),
-            s._(/*BTDS*/ "Tuesday"),
-            s._(/*BTDS*/ "Wednesday"),
-            s._(/*BTDS*/ "Thursday"),
-            s._(/*BTDS*/ "Friday"),
-            s._(/*BTDS*/ "Saturday"),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
           ]),
         p[e]
       );
@@ -22,13 +22,13 @@ __d(
       return (
         f ||
           (f = [
-            s._(/*BTDS*/ "SUNDAY"),
-            s._(/*BTDS*/ "MONDAY"),
-            s._(/*BTDS*/ "TUESDAY"),
-            s._(/*BTDS*/ "WEDNESDAY"),
-            s._(/*BTDS*/ "THURSDAY"),
-            s._(/*BTDS*/ "FRIDAY"),
-            s._(/*BTDS*/ "SATURDAY"),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
           ]),
         f[e]
       );
@@ -37,13 +37,13 @@ __d(
       return (
         _ ||
           (_ = [
-            s._(/*BTDS*/ "Sun"),
-            s._(/*BTDS*/ "Mon"),
-            s._(/*BTDS*/ "Tue"),
-            s._(/*BTDS*/ "Wed"),
-            s._(/*BTDS*/ "Thu"),
-            s._(/*BTDS*/ "Fri"),
-            s._(/*BTDS*/ "Sat"),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
           ]),
         _[e]
       );
@@ -52,31 +52,31 @@ __d(
       return (
         g ||
           (g = [
-            s._(/*BTDS*/ "SUN"),
-            s._(/*BTDS*/ "MON"),
-            s._(/*BTDS*/ "TUE"),
-            s._(/*BTDS*/ "WED"),
-            s._(/*BTDS*/ "THU"),
-            s._(/*BTDS*/ "FRI"),
-            s._(/*BTDS*/ "SAT"),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
           ]),
         g[e]
       );
     }
     function v() {
       e = [
-        s._(/*BTDS*/ "January"),
-        s._(/*BTDS*/ "February"),
-        s._(/*BTDS*/ "March"),
-        s._(/*BTDS*/ "April"),
-        s._(/*BTDS*/ "May"),
-        s._(/*BTDS*/ "June"),
-        s._(/*BTDS*/ "July"),
-        s._(/*BTDS*/ "August"),
-        s._(/*BTDS*/ "September"),
-        s._(/*BTDS*/ "October"),
-        s._(/*BTDS*/ "November"),
-        s._(/*BTDS*/ "December"),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
+        s._(/*BTDS*/ ""),
       ];
     }
     function S(t) {
@@ -101,18 +101,18 @@ __d(
       return (
         d ||
           (d = [
-            s._(/*BTDS*/ "JANUARY"),
-            s._(/*BTDS*/ "FEBRUARY"),
-            s._(/*BTDS*/ "MARCH"),
-            s._(/*BTDS*/ "APRIL"),
-            s._(/*BTDS*/ "MAY"),
-            s._(/*BTDS*/ "JUNE"),
-            s._(/*BTDS*/ "JULY"),
-            s._(/*BTDS*/ "AUGUST"),
-            s._(/*BTDS*/ "SEPTEMBER"),
-            s._(/*BTDS*/ "OCTOBER"),
-            s._(/*BTDS*/ "NOVEMBER"),
-            s._(/*BTDS*/ "DECEMBER"),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
           ]),
         d[e - 1]
       );
@@ -121,18 +121,18 @@ __d(
       return (
         u ||
           (u = [
-            s._(/*BTDS*/ "Jan"),
-            s._(/*BTDS*/ "Feb"),
-            s._(/*BTDS*/ "Mar"),
-            s._(/*BTDS*/ "Apr"),
-            s._(/*BTDS*/ "May"),
-            s._(/*BTDS*/ "Jun"),
-            s._(/*BTDS*/ "Jul"),
-            s._(/*BTDS*/ "Aug"),
-            s._(/*BTDS*/ "Sep"),
-            s._(/*BTDS*/ "Oct"),
-            s._(/*BTDS*/ "Nov"),
-            s._(/*BTDS*/ "Dec"),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
           ]),
         u[e - 1]
       );
@@ -141,18 +141,18 @@ __d(
       return (
         c ||
           (c = [
-            s._(/*BTDS*/ "JAN"),
-            s._(/*BTDS*/ "FEB"),
-            s._(/*BTDS*/ "MAR"),
-            s._(/*BTDS*/ "APR"),
-            s._(/*BTDS*/ "MAY"),
-            s._(/*BTDS*/ "JUN"),
-            s._(/*BTDS*/ "JUL"),
-            s._(/*BTDS*/ "AUG"),
-            s._(/*BTDS*/ "SEP"),
-            s._(/*BTDS*/ "OCT"),
-            s._(/*BTDS*/ "NOV"),
-            s._(/*BTDS*/ "DEC"),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
           ]),
         c[e - 1]
       );
@@ -162,37 +162,37 @@ __d(
         m ||
           (m = [
             "",
-            s._(/*BTDS*/ "st"),
-            s._(/*BTDS*/ "nd"),
-            s._(/*BTDS*/ "rd"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "st"),
-            s._(/*BTDS*/ "nd"),
-            s._(/*BTDS*/ "rd"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "th"),
-            s._(/*BTDS*/ "st"),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
+            s._(/*BTDS*/ ""),
           ]),
         m[e]
       );
@@ -200,67 +200,67 @@ __d(
     function T(e) {
       switch (e) {
         case 1:
-          return s._(/*BTDS*/ "1st");
+          return s._(/*BTDS*/ "");
         case 2:
-          return s._(/*BTDS*/ "2nd");
+          return s._(/*BTDS*/ "");
         case 3:
-          return s._(/*BTDS*/ "3rd");
+          return s._(/*BTDS*/ "");
         case 4:
-          return s._(/*BTDS*/ "4th");
+          return s._(/*BTDS*/ "");
         case 5:
-          return s._(/*BTDS*/ "5th");
+          return s._(/*BTDS*/ "");
         case 6:
-          return s._(/*BTDS*/ "6th");
+          return s._(/*BTDS*/ "");
         case 7:
-          return s._(/*BTDS*/ "7th");
+          return s._(/*BTDS*/ "");
         case 8:
-          return s._(/*BTDS*/ "8th");
+          return s._(/*BTDS*/ "");
         case 9:
-          return s._(/*BTDS*/ "9th");
+          return s._(/*BTDS*/ "");
         case 10:
-          return s._(/*BTDS*/ "10th");
+          return s._(/*BTDS*/ "");
         case 11:
-          return s._(/*BTDS*/ "11th");
+          return s._(/*BTDS*/ "");
         case 12:
-          return s._(/*BTDS*/ "12th");
+          return s._(/*BTDS*/ "");
         case 13:
-          return s._(/*BTDS*/ "13th");
+          return s._(/*BTDS*/ "");
         case 14:
-          return s._(/*BTDS*/ "14th");
+          return s._(/*BTDS*/ "");
         case 15:
-          return s._(/*BTDS*/ "15th");
+          return s._(/*BTDS*/ "");
         case 16:
-          return s._(/*BTDS*/ "16th");
+          return s._(/*BTDS*/ "");
         case 17:
-          return s._(/*BTDS*/ "17th");
+          return s._(/*BTDS*/ "");
         case 18:
-          return s._(/*BTDS*/ "18th");
+          return s._(/*BTDS*/ "");
         case 19:
-          return s._(/*BTDS*/ "19th");
+          return s._(/*BTDS*/ "");
         case 20:
-          return s._(/*BTDS*/ "20th");
+          return s._(/*BTDS*/ "");
         case 21:
-          return s._(/*BTDS*/ "21st");
+          return s._(/*BTDS*/ "");
         case 22:
-          return s._(/*BTDS*/ "22nd");
+          return s._(/*BTDS*/ "");
         case 23:
-          return s._(/*BTDS*/ "23rd");
+          return s._(/*BTDS*/ "");
         case 24:
-          return s._(/*BTDS*/ "24th");
+          return s._(/*BTDS*/ "");
         case 25:
-          return s._(/*BTDS*/ "25th");
+          return s._(/*BTDS*/ "");
         case 26:
-          return s._(/*BTDS*/ "26th");
+          return s._(/*BTDS*/ "");
         case 27:
-          return s._(/*BTDS*/ "27th");
+          return s._(/*BTDS*/ "");
         case 28:
-          return s._(/*BTDS*/ "28th");
+          return s._(/*BTDS*/ "");
         case 29:
-          return s._(/*BTDS*/ "29th");
+          return s._(/*BTDS*/ "");
         case 30:
-          return s._(/*BTDS*/ "30th");
+          return s._(/*BTDS*/ "");
         case 31:
-          return s._(/*BTDS*/ "31st");
+          return s._(/*BTDS*/ "");
         default: {
           var t = new Error("Invalid day of month.");
           throw (t.stack, t);
@@ -268,40 +268,40 @@ __d(
       }
     }
     function D() {
-      return s._(/*BTDS*/ "Day:");
+      return s._(/*BTDS*/ "");
     }
     function x() {
-      return s._(/*BTDS*/ "Month:");
+      return s._(/*BTDS*/ "");
     }
     function $() {
-      return s._(/*BTDS*/ "Year:");
+      return s._(/*BTDS*/ "");
     }
     function P() {
-      return s._(/*BTDS*/ "Hour:");
+      return s._(/*BTDS*/ "");
     }
     function N() {
-      return s._(/*BTDS*/ "Minute:");
+      return s._(/*BTDS*/ "");
     }
     function M() {
-      return s._(/*BTDS*/ "dd");
+      return s._(/*BTDS*/ "");
     }
     function w() {
-      return s._(/*BTDS*/ "mm");
+      return s._(/*BTDS*/ "");
     }
     function A() {
-      return s._(/*BTDS*/ "yyyy");
+      return s._(/*BTDS*/ "");
     }
     function F() {
-      return s._(/*BTDS*/ "h");
+      return s._(/*BTDS*/ "");
     }
     function O() {
-      return s._(/*BTDS*/ "m");
+      return s._(/*BTDS*/ "");
     }
     function B(e) {
-      return e < 12 ? s._(/*BTDS*/ "am") : s._(/*BTDS*/ "pm");
+      return e < 12 ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
     function W(e) {
-      return e < 12 ? s._(/*BTDS*/ "AM") : s._(/*BTDS*/ "PM");
+      return e < 12 ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
     ((l.getWeekdayName = h),
       (l.getUppercaseWeekdayName = y),

@@ -2,6 +2,7 @@ __d(
   "WAWebPowerAdminHubPeopleGroupsFilterOptions",
   [
     "fbt",
+    "WAWebClock",
     "WAWebPowerAdminHubPeopleGroupsCell.react",
     "WAWebWidToJid",
     "intlNumUtils",
@@ -19,12 +20,14 @@ __d(
           var n,
             a,
             i,
-            l = o("WAWebWidToJid").widToGroupJid(e.id);
+            l,
+            s = o("WAWebWidToJid").widToGroupJid(e.id);
           return {
-            count: (n = r.get(l)) != null ? n : 0,
-            id: l,
+            count: (n = r.get(s)) != null ? n : 0,
+            creation: (a = e.groupMetadata) == null ? void 0 : a.creation,
+            id: s,
             name:
-              (a = (i = t.get(l)) == null ? void 0 : i.name) != null ? a : "",
+              (i = (l = t.get(s)) == null ? void 0 : l.name) != null ? i : "",
           };
         })
         .sort(function (e, t) {
@@ -33,7 +36,27 @@ __d(
           ).comparePeopleGroupNames(e.name, t.name);
         });
     }
-    function u(e, t, n) {
+    function u(e) {
+      var t = new Set(),
+        n = new Set();
+      return (
+        e.forEach(function (e) {
+          var r = e.name;
+          (t.has(r) && n.add(r), t.add(r));
+        }),
+        n
+      );
+    }
+    function c(e, t) {
+      var n = e.creation,
+        r = e.name;
+      return t.has(r) && n != null && n > 0
+        ? s._(/*BTDS*/ "", [
+            s._param("date", o("WAWebClock").Clock.monthDayYearStr(n)),
+          ])
+        : null;
+    }
+    function d(e, t, n) {
       var o,
         a = e.ids,
         i = e.requiresMatch;
@@ -49,7 +72,10 @@ __d(
             ),
           ]);
     }
-    ((l.getPeopleGroupOptions = e), (l.getPeopleGroupsChipLabel = u));
+    ((l.getPeopleGroupOptions = e),
+      (l.getSharedPeopleGroupNames = u),
+      (l.getPeopleGroupOptionSubtitle = c),
+      (l.getPeopleGroupsChipLabel = d));
   },
   226,
 );

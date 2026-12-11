@@ -152,7 +152,7 @@ __d(
                 ],
                 concreteType: null,
                 kind: "LinkedField",
-                name: "billable_account_by_asset_id",
+                name: "pay_billable_account_by_asset_id",
                 plural: !1,
                 selections: [
                   {
@@ -160,6 +160,13 @@ __d(
                     args: null,
                     kind: "ScalarField",
                     name: "__typename",
+                    storageKey: null,
+                  },
+                  {
+                    alias: null,
+                    args: null,
+                    kind: "ScalarField",
+                    name: "application_type",
                     storageKey: null,
                   },
                 ],
@@ -170,7 +177,7 @@ __d(
                 args: e,
                 concreteType: "BillingGKInitCheckResponse",
                 kind: "LinkedField",
-                name: "billing_gk_fetch_all",
+                name: "pay_billing_gk_fetch_all",
                 plural: !1,
                 selections: [
                   {
@@ -213,7 +220,7 @@ __d(
                 args: e,
                 concreteType: "BillingQEInitCheckResponse",
                 kind: "LinkedField",
-                name: "billing_qe_fetch_all",
+                name: "pay_billing_qe_fetch_all",
                 plural: !1,
                 selections: a,
                 storageKey: null,
@@ -229,7 +236,7 @@ __d(
                 ],
                 concreteType: "XFBEligibilityForAdsManagerAppPaymentHubUpsell",
                 kind: "LinkedField",
-                name: "xfb_is_eligible_for_ads_manager_app_payment_hub_upsell",
+                name: "pay_is_eligible_for_ads_manager_app_payment_hub_upsell",
                 plural: !1,
                 selections: [
                   {
@@ -266,7 +273,7 @@ __d(
                 ],
                 concreteType: "BillingQEInitCheckResponse",
                 kind: "LinkedField",
-                name: "billing_qe_fetch_all",
+                name: "pay_billing_qe_fetch_all",
                 plural: !1,
                 selections: a,
                 storageKey: null,

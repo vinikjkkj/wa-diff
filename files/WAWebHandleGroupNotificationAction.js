@@ -699,6 +699,7 @@ __d(
                   var t = e.id;
                   return t;
                 }),
+              addedParticipants: a,
               meta: n,
             }),
         s = await o("WAWebGroupAgentAddSystemMsgs").genGroupAddNotificationMsgs(

@@ -81,6 +81,22 @@ __d(
       ],
       d = [
         {
+          tab: "WA Messaging Campaigns",
+          matcher: function (t) {
+            return /^\/latest\/whatsapp_manager\/message_campaigns\/?$/.test(
+              t.pathname,
+            );
+          },
+        },
+        {
+          tab: "WA Messaging Audience",
+          matcher: function (t) {
+            return /^\/latest\/whatsapp_manager\/message_audiences\/?$/.test(
+              t.pathname,
+            );
+          },
+        },
+        {
           tab: "WA Messaging Campaign Creation",
           matcher: function (t) {
             return /^\/latest\/whatsapp_manager\/marketing_campaign\/?$/.test(

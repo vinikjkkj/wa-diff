@@ -1,6 +1,6 @@
 __d(
   "WAWebLabelWriteObserverContext",
-  ["WALogger", "getErrorSafe", "react"],
+  ["WALogger", "WAWebNullFunc", "getErrorSafe", "react"],
   function (t, n, r, o, a, i, l) {
     var e,
       s,
@@ -11,14 +11,9 @@ __d(
         t == null ||
           t.onLabelCreate == null ||
           t.onLabelCreate(
-            n.then(
-              function (e) {
-                return e == null ? null : String(e);
-              },
-              function () {
-                return null;
-              },
-            ),
+            n.then(function (e) {
+              return e == null ? null : String(e);
+            }, o("WAWebNullFunc").returnNull),
           );
       } catch (t) {
         o("WALogger")

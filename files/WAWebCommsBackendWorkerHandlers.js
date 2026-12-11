@@ -12,12 +12,13 @@ __d(
     "WAWebCommsConfigBase",
     "WAWebCommsConfigWorker",
     "WAWebCommsUnifiedSessionId",
+    "WAWebLoginTimings",
     "WAWebPageLoadLogging",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = ["openSocket", "routingInfo"],
+    var e = ["openSocket", "postedAt", "routingInfo"],
       s;
     function u(e, t) {
       var n = function (n) {
@@ -183,6 +184,11 @@ __d(
           },
         ),
         createComms: u("createComms", async function (n) {
+          var a = n.openSocket,
+            s = n.postedAt,
+            u = n.routingInfo,
+            c = babelHelpers.objectWithoutPropertiesLoose(n, e),
+            d = o("WAWebLoginTimings").annotateCreateCommsReceived(s);
           (o("WAWebBackendWorkerRegistrationState").markRegistered(),
             o("WAWebPageLoadLogging").startPageLoadQplMeasure(
               "createCommsWaitForWorkerState",
@@ -190,11 +196,9 @@ __d(
             await r,
             o("WAWebPageLoadLogging").endPageLoadQplMeasure(
               "createCommsWaitForWorkerState",
-            ));
-          var a = n.openSocket,
-            s = n.routingInfo,
-            u = babelHelpers.objectWithoutPropertiesLoose(n, e),
-            c = i(u, s);
+            ),
+            o("WAWebLoginTimings").annotateCommsGatePassed(d));
+          var m = i(c, u);
           o("WAComms").startComms(
             async function (e, n, r, a) {
               var i = a != null ? a : o("WAWap").encodeStanzaWithoutHeader(e),
@@ -211,7 +215,7 @@ __d(
                 ? o("WAWap").decodeStanza(s, l)
                 : s;
             },
-            c,
+            m,
             function (e) {
               return Promise.resolve(o("WAGzip").inflate(e));
             },

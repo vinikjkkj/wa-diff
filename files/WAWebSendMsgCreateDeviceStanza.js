@@ -387,6 +387,7 @@ __d(
                 _,
                 T.toString(),
                 v.type === u.Retry ? "retry" : "send",
+                k,
               )
             : null,
         le,

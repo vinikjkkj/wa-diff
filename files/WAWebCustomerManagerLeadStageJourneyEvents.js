@@ -40,10 +40,19 @@ __d(
       );
     }
     function c(e) {
-      return e === "profile_change_list"
-        ? o("WAWebWamEnumSurfaceType").SURFACE_TYPE
-            .CUSTOMER_MANAGER_PROFILE_DRAWER
-        : o("WAWebWamEnumSurfaceType").SURFACE_TYPE.CUSTOMER_MANAGER_LIST;
+      return e === "pipeline_drag"
+        ? o("WAWebWamEnumSurfaceType").SURFACE_TYPE.CUSTOMER_MANAGER_PIPELINE
+        : e === "profile_change_list"
+          ? o("WAWebWamEnumSurfaceType").SURFACE_TYPE
+              .CUSTOMER_MANAGER_PROFILE_DRAWER
+          : e === "bulk_change_list" || e === "row_change_list"
+            ? o("WAWebWamEnumSurfaceType").SURFACE_TYPE.CUSTOMER_MANAGER_LIST
+            : (function () {
+                throw Error(
+                  "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                    e,
+                );
+              })();
     }
     function d(e, t) {
       return t === 0 ? "success" : e === 0 ? "failure" : "partial_success";

@@ -17,6 +17,7 @@ __d(
       "ORIGINAL_VIDEO_DUAL_UPLOAD",
       "ORIGINAL_IMAGE_DUAL_UPLOAD",
       "STREAMED_HEVC_VIDEO_DUAL_UPLOAD",
+      "AVIF_IMAGE_DUAL_UPLOAD",
       "STICKER_ANNOTATION",
     ]);
     function l(e) {

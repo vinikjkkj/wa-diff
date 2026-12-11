@@ -7,6 +7,7 @@ __d(
     "WAWebCustomerManagerCustomerProfileDecoders",
     "WAWebCustomerManagerImportMappingUtils",
     "WAWebCustomerManagerImportTemplateUtils",
+    "WAWebCustomerManagerSearchValueMatcher",
     "WAWebCustomerProfileBirthday",
     "WAWebLeadStage",
     "err",
@@ -16,7 +17,10 @@ __d(
     function u(e) {
       return e == null || e <= 0
         ? ""
-        : new Date(e * 1e3).toISOString().slice(0, 10);
+        : o("WAWebCustomerManagerSearchValueMatcher").formatSearchDateIso(
+            new Date(e * 1e3),
+            "instant",
+          );
     }
     function c(e) {
       return e.birthday == null
@@ -260,12 +264,90 @@ __d(
         return t != null ? [C(t)] : [];
       });
     }
+    function S(e, t, n, r) {
+      var a = R(n),
+        i = Array.from(
+          a.keys(),
+          o("WAWebCustomerManagerCustomFieldTypes").customFieldKey,
+        ),
+        l = new Set(e),
+        s = new Set(
+          [].concat(
+            t,
+            i.filter(function (e) {
+              return !r(e);
+            }),
+          ),
+        ),
+        u = ["customer"].concat(
+          []
+            .concat(
+              e,
+              i.filter(function (e) {
+                return !l.has(e);
+              }),
+            )
+            .filter(function (e) {
+              return e !== "customer" && s.has(e);
+            }),
+        );
+      return u.flatMap(function (e) {
+        var t = o("WAWebCustomerManagerCustomFieldTypes").customFieldIdFromKey(
+          e,
+        );
+        if (t != null) {
+          var n = a.get(t);
+          return n != null ? [n] : [];
+        }
+        var r = b(e);
+        return r != null ? [C(r)] : [];
+      });
+    }
+    function R(e) {
+      var t = new Map();
+      for (var n of e)
+        for (var r of n.customFieldValues)
+          r.fieldType != null && !t.has(r.fieldId) && t.set(r.fieldId, h(r));
+      return new Map(
+        Array.from(t)
+          .sort(function (e, t) {
+            var n = e[0],
+              r = t[0];
+            return o("WAWebCustomerManagerCustomFieldTypes").compareFieldIds(
+              n,
+              r,
+            );
+          })
+          .map(function (e) {
+            var t = e[0],
+              n = e[1];
+            return [
+              t,
+              {
+                header: n,
+                getValue: function (n) {
+                  var e, r;
+                  return (e =
+                    (r = n.customFieldValues.find(function (e) {
+                      return e.fieldId === t;
+                    })) == null
+                      ? void 0
+                      : r.value) != null
+                    ? e
+                    : "";
+                },
+              },
+            ];
+          }),
+      );
+    }
     ((l.EXPORT_COLUMNS = p),
       (l.getExportHeaders = _),
       (l.getExportRow = f),
       (l.getCustomFieldExportColumns = g),
       (l.getExportColumnById = C),
-      (l.getVisibleExportColumns = v));
+      (l.getVisibleExportColumns = v),
+      (l.getVisibleExportColumnsWithCustomFields = S));
   },
   226,
 );

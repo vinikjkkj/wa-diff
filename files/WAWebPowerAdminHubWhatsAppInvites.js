@@ -9,9 +9,30 @@ __d(
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e;
-    async function s(e) {
-      var t = await Promise.all(e.map(d));
+    var e,
+      s = { revoked: new Map(), revoking: new Set() },
+      u = new Set();
+    function c() {
+      return s;
+    }
+    function d(e) {
+      return (
+        u.add(e),
+        function () {
+          u.delete(e);
+        }
+      );
+    }
+    function m(e, t) {
+      var n = new Set(s.revoking);
+      (t ? n.add(e) : n.delete(e),
+        y(babelHelpers.extends({}, s, { revoking: n })));
+    }
+    function p(e, t) {
+      y(babelHelpers.extends({}, s, { revoked: new Map(s.revoked).set(e, t) }));
+    }
+    async function _(e) {
+      var t = await Promise.all(e.map(h));
       return {
         complete: t.every(function (e) {
           return e != null;
@@ -22,45 +43,49 @@ __d(
         updatedAtMs: o("WATimeUtils").unixTimeMs(),
       };
     }
-    function u(e, t, n, r) {
+    function f(e, t, n, r, a) {
       return e.flatMap(function (e) {
-        var r = e.chat,
-          a = e.expireTs,
-          i = e.wid;
+        var a,
+          i = e.chat,
+          l = e.expireTs,
+          s = e.wid,
+          u = o("WAWebWidToJid").widToGroupJid(i.id),
+          c = g(u, s);
         if (
           o("WAWebPendingEmailInviteUtils").isEmailInviteExpired(
-            { expireTs: a },
-            n,
+            { expireTs: l },
+            r,
           ) ||
-          !t.has(r) ||
-          m(r, i)
+          !t.has(i) ||
+          l <= ((a = n.revoked.get(c)) != null ? a : 0) ||
+          C(i, s)
         )
           return [];
-        var l = o("WAWebPendingEmailInviteUtils").isEmailInviteExpiringSoon(
-            { expireTs: a },
-            n,
-            o("WATimeUtils").DAY_MILLISECONDS,
-          )
-            ? "expiring_soon"
-            : "active",
-          s = o("WAWebWidToJid").widToGroupJid(r.id);
+        var d = o("WAWebPendingEmailInviteUtils").isEmailInviteExpiringSoon(
+          { expireTs: l },
+          r,
+          o("WATimeUtils").DAY_MILLISECONDS,
+        )
+          ? "expiring_soon"
+          : "active";
         return [
           {
-            chat: r,
-            expireTs: a,
-            groupJid: s,
-            key: c(s, i),
+            chat: i,
+            expireTs: l,
+            groupJid: u,
+            key: c,
             kind: "whatsapp",
-            status: l,
-            wid: i,
+            revoking: n.revoking.has(c),
+            status: d,
+            wid: s,
           },
         ];
       });
     }
-    function c(e, t) {
+    function g(e, t) {
       return JSON.stringify(["whatsapp", e, t.toString()]);
     }
-    async function d(t) {
+    async function h(t) {
       try {
         var n = await o(
             "WAWebApiGroupInviteV4Store",
@@ -97,7 +122,13 @@ __d(
         );
       }
     }
-    function m(e, t) {
+    function y(e) {
+      ((s = e),
+        u.forEach(function (e) {
+          return e();
+        }));
+    }
+    function C(e, t) {
       var n;
       return (
         ((n = e.groupMetadata) == null
@@ -107,9 +138,13 @@ __d(
     }
     ((l.HUB_WHATSAPP_INVITE_EXPIRING_SOON_MS =
       o("WATimeUtils").DAY_MILLISECONDS),
-      (l.readHubWhatsAppInviteRecords = s),
-      (l.toHubWhatsAppInvites = u),
-      (l.getHubWhatsAppInviteKey = c));
+      (l.getHubWhatsAppInviteRevokes = c),
+      (l.subscribeHubWhatsAppInviteRevokes = d),
+      (l.markHubWhatsAppInviteRevoking = m),
+      (l.markHubWhatsAppInviteRevoked = p),
+      (l.readHubWhatsAppInviteRecords = _),
+      (l.toHubWhatsAppInvites = f),
+      (l.getHubWhatsAppInviteKey = g));
   },
   98,
 );

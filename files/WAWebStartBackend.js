@@ -12,6 +12,7 @@ __d(
     "WAWebABPropsCache",
     "WAWebABPropsWamGlobals",
     "WAWebAdvDeviceInfoCheckJob",
+    "WAWebAeaRollout",
     "WAWebAfterReadSendingRollbackListener",
     "WAWebApiContact",
     "WAWebAuthAgentFeatureControlLifecycle",
@@ -108,6 +109,7 @@ __d(
     "WAWebSignalStoreApi",
     "WAWebSocketModel",
     "WAWebStartBackendLoginListeners",
+    "WAWebStartNewsletterAdminProfileHydrationWhenEnabled",
     "WAWebStartPersistedJobs",
     "WAWebStartWorkerWamReplay",
     "WAWebStoreSpecialAbProps",
@@ -327,6 +329,7 @@ __d(
             ])),
           o("WAWebUserUtils").getMeDeviceLidOrThrow(),
         ),
+        o("WAWebAeaRollout").logAeaOfflineIdentityRefetchSplitExposure(),
         n("cr:21431") == null || n("cr:21431").startLabyrinthShadowTriggers(),
         r("WAWebEnvironment").isWindows)
       ) {
@@ -787,7 +790,10 @@ __d(
               e,
             );
           }),
-        o("WAWebFtsBackgroundPauseBridge").setupFtsBackgroundPause());
+        o("WAWebFtsBackgroundPauseBridge").setupFtsBackgroundPause(),
+        o(
+          "WAWebStartNewsletterAdminProfileHydrationWhenEnabled",
+        ).startNewsletterAdminProfileHydrationWhenEnabled());
       var e = Promise.resolve();
       (o("WAWebNewsletterCommonGatingUtils").isNewsletterEnabled()
         ? (e = Z()

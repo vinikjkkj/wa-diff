@@ -7,10 +7,10 @@ __d(
     "WAWebContactManagerCustomerProfilesQuery_customFieldValue.graphql",
     "WAWebCustomerManagerCustomFieldTypes",
     "WAWebCustomerManagerCustomerProfileDecoders",
+    "WAWebCustomerManagerMissingContainerError",
     "WAWebCustomerManagerProfileRequest",
     "WAWebCustomerProfileBirthday",
     "WAWebRelayClient",
-    "err",
     "nullthrows",
   ],
   function (t, n, r, o, a, i, l) {
@@ -30,36 +30,39 @@ __d(
       m = 50,
       p = 21,
       _ = (p - 1) * m,
-      f = { cursor: null, records: [] };
-    async function g(e) {
-      return h(await y(e), e.candidateLids != null);
+      f = { cursor: null, records: [] },
+      g = { cursor: null, isMissingContainer: !0, records: [] };
+    async function h(e) {
+      return y(await C(e), e.candidateLids != null);
     }
-    function h(e, t) {
+    function y(e, t) {
       if (e == null && t)
-        throw r("err")(
+        throw new (o(
+          "WAWebCustomerManagerMissingContainerError",
+        ).CustomerManagerMissingContainerError)(
           "[CustomerManager] fetchCustomerProfilePage: no scoped profile response",
         );
-      return e != null ? e : f;
+      return e != null ? e : g;
     }
-    async function y(e) {
-      return e.candidateLids != null && e.candidateLids.length === 0 ? f : L(e);
+    async function C(e) {
+      return e.candidateLids != null && e.candidateLids.length === 0 ? f : E(e);
     }
-    function C(e) {
-      return v(e != null ? e : {}, e == null ? void 0 : e.cursor, 0, []).then(
+    function b(e) {
+      return S(e != null ? e : {}, e == null ? void 0 : e.cursor, 0, []).then(
         function (e) {
           return e.records;
         },
       );
     }
-    function b(e) {
-      return v(e != null ? e : {}, e == null ? void 0 : e.cursor, 0, []).then(
+    function v(e) {
+      return S(e != null ? e : {}, e == null ? void 0 : e.cursor, 0, []).then(
         function (e) {
           return e.isComplete ? e.records : null;
         },
       );
     }
-    async function v(e, t, n, r) {
-      var a = await y(babelHelpers.extends({}, e, { cursor: t }));
+    async function S(e, t, n, r) {
+      var a = await C(babelHelpers.extends({}, e, { cursor: t }));
       return a == null
         ? { isComplete: !1, records: r }
         : (r.push.apply(r, a.records),
@@ -77,9 +80,9 @@ __d(
                   )
                   .sendLogs("customer_manager_profiles_page_cap_hit"),
                 { isComplete: !1, records: r })
-              : v(e, a.cursor, n + 1, r));
+              : S(e, a.cursor, n + 1, r));
     }
-    function S(e, t) {
+    function R(e, t) {
       var n = [];
       for (var r of (a = e == null ? void 0 : e.profiles) != null ? a : []) {
         var a,
@@ -98,7 +101,7 @@ __d(
             ),
             birthdayIso: r.dob,
             chatJid: i,
-            customFieldValues: R(r.custom_field_values, t),
+            customFieldValues: L(r.custom_field_values, t),
             email: r.email,
             hasUnparsableLeadStage: o(
               "WAWebCustomerManagerCustomerProfileDecoders",
@@ -120,7 +123,7 @@ __d(
       }
       return n;
     }
-    function R(e, t) {
+    function L(e, t) {
       var n = [];
       for (var r of e != null ? e : []) {
         var a,
@@ -188,13 +191,14 @@ __d(
       }
       return n;
     }
-    async function L(e) {
-      var t = null,
-        n = await o(
+    async function E(e) {
+      var t,
+        n = null,
+        a = await o(
           "WAWebCustomerManagerProfileRequest",
         ).runCustomerProfileRequest(
           "fetchCustomerProfiles",
-          function (n) {
+          function (t) {
             var r, a, i, l;
             return o("WAWebRelayClient").fetchQuery(
               d,
@@ -208,9 +212,15 @@ __d(
                     return {
                       boolean_value: e.boolean_value,
                       custom_field_id: e.custom_field_id,
+                      date_max: e.date_max,
+                      date_min: e.date_min,
                       date_value: e.date_value,
                       enum_option_key: e.enum_option_key,
                       money_amount: e.money_amount,
+                      money_amount_max: e.money_amount_max,
+                      money_amount_min: e.money_amount_min,
+                      numeric_max: e.numeric_max,
+                      numeric_min: e.numeric_min,
                       numeric_value: e.numeric_value,
                       text_value: e.text_value,
                     };
@@ -227,31 +237,32 @@ __d(
                 },
                 includeCustomFields: e.includeCustomFields === !0,
               },
-              babelHelpers.extends({}, n, {
-                getInlineDataReader: function (n) {
-                  t = n;
+              babelHelpers.extends({}, t, {
+                getInlineDataReader: function (t) {
+                  n = t;
                 },
               }),
             );
           },
           { rateLimitSurface: "read" },
         ),
-        a = n == null ? void 0 : n.xfb_wa_customer_profiles;
-      return a == null
+        i = a == null ? void 0 : a.xfb_wa_customer_profiles;
+      return i == null
         ? null
         : {
-            cursor: a.cursor,
-            records: S(
-              a,
-              r("nullthrows")(t, "fetchQuery resolved without a data reader"),
+            cursor: i.cursor,
+            records: R(
+              i,
+              r("nullthrows")(n, "fetchQuery resolved without a data reader"),
             ),
+            returnedCount: ((t = i.profiles) != null ? t : []).length,
           };
     }
     ((l.MAX_COMPLETE_PROFILE_RECORDS = _),
-      (l.fetchCustomerProfilePage = g),
-      (l.fetchCustomerProfileRecords = C),
-      (l.fetchCompleteCustomerProfileRecords = b),
-      (l.decodeCustomFieldValues = R));
+      (l.fetchCustomerProfilePage = h),
+      (l.fetchCustomerProfileRecords = b),
+      (l.fetchCompleteCustomerProfileRecords = v),
+      (l.decodeCustomFieldValues = L));
   },
   98,
 );

@@ -79,11 +79,24 @@ __d(
       return {
         selections: t,
         details: i && r.kind === "Ok" ? r.details : null,
-        selectionFailure: i ? null : "Failed",
+        selectionFailure: i ? null : d(r),
         autoSelectedAlternate: !0,
       };
     }
-    l.readInitialShoppingDetails = s;
+    function d(e) {
+      return (function (e) {
+        if (
+          ((typeof e == "object" && e !== null) || typeof e == "function") &&
+          e.kind === "Failed" &&
+          "unavailableReason" in e
+        ) {
+          var t = e.unavailableReason;
+          return t != null ? t : "Failed";
+        }
+        return "Failed";
+      })(e);
+    }
+    ((l.readInitialShoppingDetails = s), (l.getShoppingVariantReadFailure = d));
   },
   98,
 );

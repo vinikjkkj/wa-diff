@@ -529,7 +529,8 @@ __d(
         }),
         (a.$28 = function (t, n, r) {
           return r.length > c - n.bodySize
-            ? (this.$27(t, "VM response exceeds size limit", p), !1)
+            ? (this.$27(t, "VM response exceeds size limit", p, "TOO_LARGE"),
+              !1)
             : ((n.bodySize += r.length), n.bodyParts.push(r.slice()), !0);
         }),
         (a.$29 = function (t, n) {
@@ -547,11 +548,12 @@ __d(
           for (var a of n.bodyParts) (r.set(a, o), (o += a.length));
           this.$17(t, { body: r, kind: "response", statusCode: e });
         }),
-        (a.$27 = function (t, n, r) {
-          var e,
-            o = (e = this.$4.get(t)) == null ? void 0 : e.service;
-          (this.$17(t, { detail: n, kind: "failure", reason: "TRANSPORT" }),
-            o != null && this.$14(t, o, r, n));
+        (a.$27 = function (t, n, r, o) {
+          var e;
+          o === void 0 && (o = "TRANSPORT");
+          var a = (e = this.$4.get(t)) == null ? void 0 : e.service;
+          (this.$17(t, { detail: n, kind: "failure", reason: o }),
+            a != null && this.$14(t, a, r, n));
         }),
         (a.$17 = function (t, r) {
           var e = this.$4.get(t);

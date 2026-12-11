@@ -89,6 +89,7 @@ __d(
         u.MessageAssociationType.ORIGINAL_VIDEO_DUAL_UPLOAD,
         u.MessageAssociationType.ORIGINAL_IMAGE_DUAL_UPLOAD,
         u.MessageAssociationType.STREAMED_HEVC_VIDEO_DUAL_UPLOAD,
+        u.MessageAssociationType.AVIF_IMAGE_DUAL_UPLOAD,
         u.MessageAssociationType.MEDIA_POLL,
         u.MessageAssociationType.POLL_ADD_OPTION,
       ]);

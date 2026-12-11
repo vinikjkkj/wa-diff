@@ -53,7 +53,6 @@ __d(
     "WAWebUserPrefsMeUser",
     "WAWebUserPrefsMultiDevice",
     "WAWebUserPrefsScreenLock",
-    "WAWebUserPrefsTypes",
     "WAWebWamDeviceLinkReporter",
     "WAWebWamEnumMdLinkDeviceCompanionStage",
     "WAWebWamEnumMigrationStageEnum",
@@ -365,11 +364,7 @@ __d(
         u &&
           (await o(
             "WAWebLid1X1MigrationGating",
-          ).Lid1X1MigrationUtils.setIsLidMigrated(
-            !0,
-            o("WAWebUserPrefsTypes").LidMigrationSource.HISTORY,
-            i,
-          ),
+          ).Lid1X1MigrationUtils.setIsLidMigrated(!0, i),
           new (o(
             "WAWebLid11MigrationLifecycleWamEvent",
           ).Lid11MigrationLifecycleWamEvent)({

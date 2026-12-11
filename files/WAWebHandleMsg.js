@@ -33,6 +33,7 @@ __d(
     "WAWebSessionScope",
     "WAWebStatusSessionGatingUtils",
     "WAWebUnavailableFanoutPlaceholderType",
+    "cr:22371",
     "cr:34852",
     "cr:4122",
     "getErrorSafe",
@@ -80,9 +81,13 @@ __d(
         T = L.msgInfo,
         D = L.msgMeta;
       T.clientReceivedTsMillis = o("WATimeUtils").unixTimeMs();
-      var x = T.offline != null;
+      var x =
+          n("cr:22371") == null
+            ? void 0
+            : n("cr:22371").getWindowsIngressSocketId(),
+        $ = T.offline != null;
       if (
-        (x &&
+        ($ &&
           (o(
             "WAWebOfflineHandler",
           ).OfflineMessageHandler.addOfflinePendingMessage(),
@@ -109,16 +114,16 @@ __d(
           }),
           null
         );
-      var $ = !!L.msgInfo.offline,
-        P = T.externalId,
-        N = o("WAWebMessageQueue").isWorkerOnlineMessageQueueTrackingEnabled();
+      var P = !!L.msgInfo.offline,
+        N = T.externalId,
+        M = o("WAWebMessageQueue").isWorkerOnlineMessageQueueTrackingEnabled();
       return o("WAWebMessageReceiveFlow").trackMessageReceive(
         {
           chatType: T.type,
-          isOffline: $,
+          isOffline: P,
           queueDepth: o("WAWebMessageQueue").getMessageQueueDepth(),
           queueImpl: o("WAWebMessageQueueImpl").getMessageQueueImpl(),
-          stanzaId: P,
+          stanzaId: N,
           stanzaType: D.type,
         },
         function (e, t) {
@@ -126,7 +131,8 @@ __d(
           return o("WAWebMessageQueue")
             .onMessageQueue({
               chatWid: T.chat,
-              isOffline: $,
+              dropOnDisconnect: !0,
+              isOffline: P,
               msgCategory: T.category,
               action: e,
               onInboundDrainWaited: n,
@@ -140,7 +146,7 @@ __d(
         },
         async function () {
           var a;
-          (y(x, T.category),
+          (y($, T.category),
             o("WALogger")
               .LOG(
                 e ||
@@ -183,13 +189,13 @@ __d(
             (await o(
               "WAWebLearnUsernamesFromIncomingMsg",
             ).storeUsernamesLearnedFromIncomingMsg(R));
-          var $ = o("WAWebMsgProcessingApiUtils").messageInfoToKey(T);
+          var P = o("WAWebMsgProcessingApiUtils").messageInfoToKey(T);
           if (
             (k != null &&
               k.length > 0 &&
               (await o(
                 "WAWebGroupHistoryReportingTokenDBUtils",
-              ).storeGroupHistoryReportingTokenInfos($.toString(), k, !1),
+              ).storeGroupHistoryReportingTokenInfos(P.toString(), k, !1),
               o("WALogger")
                 .LOG(
                   s ||
@@ -199,13 +205,13 @@ __d(
                       "",
                     ])),
                   k.length,
-                  $.toString(),
+                  P.toString(),
                 )
                 .tags("messaging", "wa-ice", "group-history")),
             D.isUnavailable)
           ) {
             (o("WAWebDBReportingTokenUtils").maybeStoreReportingTag({
-              msgKey: $,
+              msgKey: P,
               stanzaId: T.externalId,
               msgTs: T.ts,
               incomingMsgReportingTokenInfo: L.reportingTokenInfo,
@@ -220,24 +226,24 @@ __d(
                   T.externalId,
                 )
                 .tags("messaging"));
-            var M = o(
+            var w = o(
                 "WAWebUnavailableFanoutPlaceholderType",
               ).getUnavailableFanoutPlaceholderType({
                 msgBotInfo: I,
                 msgMeta: D,
               }),
-              w = await p.load(),
-              A = w.processPlaceholderMsg;
+              A = await p.load(),
+              F = A.processPlaceholderMsg;
             return (
-              await A({
+              await F({
                 type: o("WAWebMsgType").MSG_TYPE.CIPHERTEXT,
                 msgMeta: D,
                 msgInfo: T,
-                placeholderType: M,
+                placeholderType: w,
               }),
               o("WAWebMessageReceiveFlow")
                 .trackMessageReceiveReceipt(
-                  P,
+                  N,
                   o("WAWebHandleMsgSendReceipt").sendReceipt(T, D, {
                     result: o("WAWebHandleMsgTypes").E2EProcessResult.BACKFILL,
                   }),
@@ -267,10 +273,10 @@ __d(
                   isStatusStanza: S,
                 })) === !0
           ) {
-            var F = await p.load(),
-              O = F.processPlaceholderMsg;
+            var O = await p.load(),
+              B = O.processPlaceholderMsg;
             return (
-              await O({
+              await B({
                 type: o("WAWebMsgType").MSG_TYPE.CIPHERTEXT,
                 msgMeta: D,
                 msgInfo: T,
@@ -296,28 +302,28 @@ __d(
               null
             );
           }
-          var B = o("WAWebMsgProcessingApiUtils").getFrom(T),
-            W = o(
+          var W = o("WAWebMsgProcessingApiUtils").getFrom(T),
+            q = o(
               "WAWebStatusSessionGatingUtils",
             ).isIncomingStatusSessionContext({
-              from: B,
+              from: W,
               isGroupStatus: D.isGroupStatus,
               metaSessionScope: D.metaSessionScope,
             }),
-            q;
+            U;
           if (
-            (W
-              ? (q = o(
+            (q
+              ? (U = o(
                   "WAWebStatusSessionGatingUtils",
                 ).shouldUseStatusSessionForIncomingMessage(D.metaSessionScope)
                   ? o("WAWebSessionScope").SessionScope.STATUS
                   : void 0)
               : E.some(function (e) {
                   return e.sessionType === "pq";
-                }) && (q = o("WAWebSessionScope").SessionScope.PQ),
-            B.isStatus() || D.isGroupStatus === !0)
+                }) && (U = o("WAWebSessionScope").SessionScope.PQ),
+            W.isStatus() || D.isGroupStatus === !0)
           ) {
-            var U;
+            var V;
             o("WALogger")
               .LOG(
                 m ||
@@ -328,45 +334,46 @@ __d(
                     "",
                   ])),
                 String(D.isGroupStatus === !0),
-                q != null ? q : o("WAWebSessionScope").SessionScope.DEFAULT,
-                (U = D.metaSessionScope) != null ? U : "none",
+                U != null ? U : o("WAWebSessionScope").SessionScope.DEFAULT,
+                (V = D.metaSessionScope) != null ? V : "none",
               )
               .tags("messaging");
           }
-          var V = await p.load(),
-            H = V.processDecryptedMessageProto,
-            G = N ? g($) : r("WAWebNoop");
-          if (G == null) return null;
-          var z = !1;
+          var H = await p.load(),
+            G = H.processDecryptedMessageProto,
+            z = M ? g(P) : r("WAWebNoop");
+          if (z == null) return null;
+          var j = !1;
           try {
-            var j = await o("WAWebMsgProcessingDecryptApi").decryptE2EPayload(
+            var K = await o("WAWebMsgProcessingDecryptApi").decryptE2EPayload(
               L,
-              H,
-              q,
+              G,
+              U,
               {
                 awaitMessageWrites:
                   o("WAWebMessageQueueImpl").getMessageQueueImpl() ===
                   "one_queue",
-                deferCheckpointUntilMessageStaged: N,
+                deferCheckpointUntilMessageStaged: M,
               },
             );
             return (
-              (N &&
+              (M &&
                 o("WAWebGetMessageCache").getMessageCache().isFailClosed()) ||
-                (z = await o("WAWebHandleMsgDecryptResult").handleDecryptResult(
+                (j = await o("WAWebHandleMsgDecryptResult").handleDecryptResult(
                   {
-                    decryptResult: j,
-                    deferCheckpointUntilMessageStaged: N,
+                    decryptResult: K,
+                    deferCheckpointUntilMessageStaged: M,
                     input: L,
-                    msgKey: $,
+                    msgKey: P,
                     node: t,
-                    releaseCheckpointHold: G,
+                    releaseCheckpointHold: z,
+                    windowsIngressSocketId: x,
                   },
                 )),
               null
             );
           } finally {
-            z || G();
+            j || z();
           }
         },
       );

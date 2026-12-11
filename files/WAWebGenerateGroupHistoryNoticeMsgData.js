@@ -56,7 +56,7 @@ __d(
           kind: o("WAWebMsgType").MsgKind.MessageHistoryNotice,
           viewMode: o(
             "WAWebGroupHistoryAgentBundleFilter",
-          ).isAgentHistoryBundle(a.historyReceivers)
+          ).isMuseAgentHistoryNotice(a.historyReceivers)
             ? o("WAWebViewMode.flow").ViewModeType.VISIBLE
             : o("WAWebViewMode.flow").ViewModeType.HIDDEN,
           t: o("WATimeUtils").unixTime(),

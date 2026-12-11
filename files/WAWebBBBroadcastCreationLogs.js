@@ -380,11 +380,13 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.CHOOSE_AUDIENCE_BUTTON,
       });
     }
-    function F(e, t, n) {
+    function F(e, t, n, r) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VIEW,
         entryPoint: n,
-        extraAttributes: { has_existing_audiences: t },
+        extraAttributes: r
+          ? { has_existing_audiences: t, is_auto_opened: !0 }
+          : { has_existing_audiences: t },
         surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_CAMPAIGN_DRAFT,
         userActionTarget: o("WAWebBBLoggerTypes").UserActionTarget.MENU,
       });

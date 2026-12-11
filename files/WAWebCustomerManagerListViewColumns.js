@@ -38,10 +38,9 @@ __d(
       u,
       c = u || (u = o("react")),
       d = u,
-      m = d.useMemo,
-      p = d.useRef,
-      _ = d.useState,
-      f = {
+      m = d.useRef,
+      p = d.useState,
+      _ = {
         alignItems: "x6s0dn4",
         display: "x78zum5",
         flexShrink: "x2lah0s",
@@ -49,10 +48,10 @@ __d(
         marginInlineStart: "x15w1vwp",
         $$css: !0,
       },
-      g = {
+      f = {
         center: function (t) {
           return [
-            f,
+            _,
             t !== void 0 && { width: t != null ? "x5lhr3w" : "", $$css: !0 },
             {
               "--x-width": (function (e) {
@@ -63,7 +62,7 @@ __d(
         },
         header: { height: "xn3w4p2", marginTop: "xe3kor7", $$css: !0 },
       },
-      h = {
+      g = {
         wrapper: {
           alignItems: "x6s0dn4",
           color: "xhslqc4",
@@ -96,8 +95,8 @@ __d(
         draggable: { cursor: "x1jm3nie", $$css: !0 },
         dragging: { opacity: "xti2d7y", $$css: !0 },
       };
-    function y(e, t, n, r) {
-      return r == null || $.includes(e)
+    function h(e, t, n, r) {
+      return r == null || x.includes(e)
         ? null
         : {
             draggable: !0,
@@ -120,7 +119,7 @@ __d(
                   "WAWebCustomerManagerCustomFieldTypes",
                 ).customFieldIdFromKey(i),
                 s =
-                  (n = P.find(function (e) {
+                  (n = $.find(function (e) {
                     return e === i;
                   })) != null
                     ? n
@@ -145,8 +144,8 @@ __d(
             },
           };
     }
-    function C() {
-      var e = p(null),
+    function y() {
+      var e = m(null),
         t = o("useWAWebHover").useWAWebHover(e),
         n = r("useWAWebFocusState")(),
         a = n[0],
@@ -154,10 +153,10 @@ __d(
         l = r("useMergeRefs")(e, a);
       return { revealed: t || i, setHeaderRef: l };
     }
-    function b() {
+    function C() {
       return s._(/*BTDS*/ "");
     }
-    function v(e) {
+    function b(e) {
       var t = e.announcement;
       return c.jsx("span", {
         className:
@@ -167,20 +166,20 @@ __d(
         children: t,
       });
     }
-    v.displayName = v.name + " [from " + i.id + "]";
-    function S(e, t, n, a, i, l) {
-      var u = _(!1),
+    b.displayName = b.name + " [from " + i.id + "]";
+    function v(e, t, n, a, i, l) {
+      var u = p(!1),
         c = u[0],
         d = u[1],
-        m = p(null),
-        f = p(0);
+        _ = m(null),
+        f = m(0);
       function g(e) {
         f.current += 1;
         var t = f.current % 2 === 0 ? "" : "\u200B";
         i(String(e) + t);
       }
       function h(e) {
-        ((m.current = e),
+        ((_.current = e),
           d(!0),
           g(
             s._(/*BTDS*/ "", [
@@ -191,21 +190,21 @@ __d(
           ));
       }
       function y(e) {
-        var t = m.current;
+        var t = _.current;
         (t != null &&
           t !== e &&
           o(
             "WAWebCustomerManagerSMBUserJourneyLogger",
           ).CustomerManagerUserJourneyLogger.editColumnReorderKeyboard(t, e),
           d(!1),
-          (m.current = null),
+          (_.current = null),
           g(s._(/*BTDS*/ "")));
       }
       function C(t) {
-        var r = m.current;
+        var r = _.current;
         (r != null && r !== t && l != null && l(e, n[r]),
           d(!1),
-          (m.current = null),
+          (_.current = null),
           g(s._(/*BTDS*/ "")));
       }
       function b(e) {
@@ -251,7 +250,7 @@ __d(
       }
       return { handleReorderBlur: R, handleReorderKeyDown: L };
     }
-    function R(e) {
+    function S(e) {
       var t = e.revealed;
       return c.jsx(
         "div",
@@ -278,8 +277,8 @@ __d(
         ),
       );
     }
-    R.displayName = R.name + " [from " + i.id + "]";
-    function L(e) {
+    S.displayName = S.name + " [from " + i.id + "]";
+    function R(e) {
       var t = e.direction;
       return t == null
         ? null
@@ -299,18 +298,18 @@ __d(
                   }),
           });
     }
-    L.displayName = L.name + " [from " + i.id + "]";
-    function E(e) {
+    R.displayName = R.name + " [from " + i.id + "]";
+    function L(e) {
       return e === "asc" ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
-    function k(e, t) {
+    function E(e, t) {
       return t == null
         ? e
         : t === "asc"
           ? s._(/*BTDS*/ "", [s._param("column name", e)])
           : s._(/*BTDS*/ "", [s._param("column name", e)]);
     }
-    function I(t) {
+    function k(t) {
       var n = t.columnKey,
         a = t.label,
         i = t.onColumnReorder,
@@ -318,16 +317,16 @@ __d(
         s = t.onSort,
         u = t.reorderableColumnKeys,
         d = t.sortConfig,
-        m = _(!1),
-        p = m[0],
+        m = p(!1),
+        _ = m[0],
         f = m[1],
-        g = y(n, u, f, i),
-        v = String(a),
-        E = g != null && u.includes(n),
-        I = C(),
+        b = h(n, u, f, i),
+        L = String(a),
+        k = b != null && u.includes(n),
+        I = y(),
         T = I.revealed,
         D = I.setHeaderRef,
-        x = S(n, v, u, E, l, i),
+        x = v(n, L, u, k, l, i),
         $ = x.handleReorderBlur,
         P = x.handleReorderKeyDown,
         N = d != null && d.key === n ? d.direction : null;
@@ -340,7 +339,7 @@ __d(
             (e.key === "Enter" || e.key === " ") &&
             (e.preventDefault(), s(n)));
       }
-      return s == null && !E
+      return s == null && !k
         ? c.jsx("div", {
             className: "x6s0dn4 xhslqc4 x1trrmfo x78zum5 x193iq5w x1n2onr6",
             children: c.jsx(r("WDSText.react"), {
@@ -355,42 +354,42 @@ __d(
             babelHelpers.extends(
               { ref: D },
               (e || (e = r("stylex"))).props(
-                h.wrapper,
-                s != null && h.sortable,
-                h.fullCellTarget,
+                g.wrapper,
+                s != null && g.sortable,
+                g.fullCellTarget,
                 o("WDSFocusStateStyles").WDSFocusStateStyles.genericFocus,
-                s == null && h.draggable,
-                p && h.dragging,
+                s == null && g.draggable,
+                _ && g.dragging,
               ),
               {
-                "aria-label": s != null ? String(k(a, N)) : v,
+                "aria-label": s != null ? String(E(a, N)) : L,
                 role: "button",
                 tabIndex: 0,
-                "aria-roledescription": E ? String(b()) : void 0,
+                "aria-roledescription": k ? String(C()) : void 0,
               },
-              g != null ? g : {},
+              b != null ? b : {},
               {
                 onBlur: $,
                 onClick: s != null ? M : void 0,
                 onKeyDown: w,
                 children: [
-                  E && c.jsx(R, { revealed: T }),
+                  k && c.jsx(S, { revealed: T }),
                   c.jsx(r("WDSText.react"), {
                     maxLines: 1,
                     type: "Body2Emphasized",
                     colorName: "contentDeemphasized",
                     children: a,
                   }),
-                  s != null && c.jsx(L, { direction: N }),
+                  s != null && c.jsx(R, { direction: N }),
                 ],
               },
             ),
           );
     }
-    I.displayName = I.name + " [from " + i.id + "]";
-    function T(e, t, n, r, o, a, i) {
+    k.displayName = k.name + " [from " + i.id + "]";
+    function I(e, t, n, r, o, a, i) {
       return function () {
-        return c.jsx(I, {
+        return c.jsx(k, {
           label: e,
           columnKey: t,
           sortConfig: i,
@@ -401,14 +400,9 @@ __d(
         });
       };
     }
-    function D(e) {
+    function T(e) {
       var t = e.chatJid,
-        n = m(
-          function () {
-            return o("WAWebContactCollection").ContactCollection.get(t);
-          },
-          [t],
-        ),
+        n = o("WAWebContactCollection").ContactCollection.get(t),
         a =
           n != null
             ? o("WAWebFrontendContactGetters").getFormattedPhoneAndType(n)
@@ -421,8 +415,8 @@ __d(
         children: a,
       });
     }
-    D.displayName = D.name + " [from " + i.id + "]";
-    function x(e) {
+    T.displayName = T.name + " [from " + i.id + "]";
+    function D(e) {
       var t,
         n = e.chatJid,
         a = o("WAWebContactCollection").ContactCollection.get(n),
@@ -446,9 +440,9 @@ __d(
         children: l,
       });
     }
-    x.displayName = x.name + " [from " + i.id + "]";
-    var $ = ["select", "customer", "actions"],
-      P = [
+    D.displayName = D.name + " [from " + i.id + "]";
+    var x = ["select", "customer", "actions"],
+      $ = [
         "customer",
         "phone",
         "username",
@@ -462,7 +456,7 @@ __d(
         "notes",
         "actions",
       ],
-      N = [
+      P = [
         "customer",
         "phone",
         "username",
@@ -473,13 +467,13 @@ __d(
         "birthday",
         "lastMessage",
       ],
-      M = P;
-    function w(e, t) {
+      N = $;
+    function M(e, t) {
       return e.filter(function (e) {
-        return !$.includes(e) && t.includes(e);
+        return !x.includes(e) && t.includes(e);
       });
     }
-    function A(e, t) {
+    function w(e, t) {
       var n = o("WAWebCustomerManagerCustomFieldTypes").customFieldIdFromKey(e);
       if (n != null) {
         var r = t == null ? void 0 : t.get(n);
@@ -517,10 +511,10 @@ __d(
                                 ? s._(/*BTDS*/ "")
                                 : e;
     }
-    function F(e) {
+    function A(e) {
       return e.isAllSelected ? !0 : e.isIndeterminate ? "indeterminate" : !1;
     }
-    function O(t) {
+    function F(t) {
       return {
         cell: function (a) {
           var n = o("WAWebContactCollection").ContactCollection.get(
@@ -536,7 +530,7 @@ __d(
             babelHelpers.extends(
               {},
               (e || (e = r("stylex"))).props(
-                g.center(
+                f.center(
                   o("WAWebCustomerManagerListViewColumnWidths")
                     .SELECT_COLUMN_WIDTH_PX,
                 ),
@@ -565,11 +559,11 @@ __d(
             babelHelpers.extends(
               {},
               (e || (e = r("stylex"))).props(
-                g.center(
+                f.center(
                   o("WAWebCustomerManagerListViewColumnWidths")
                     .SELECT_COLUMN_WIDTH_PX,
                 ),
-                g.header,
+                f.header,
               ),
               {
                 children: c.jsx(r("WDSBaseCheckbox.react"), {
@@ -578,7 +572,7 @@ __d(
                     return t.toggleAll();
                   },
                   testid: "customer_manager_select_all",
-                  value: F(t),
+                  value: A(t),
                 }),
               },
             ),
@@ -589,11 +583,11 @@ __d(
           .customerManagerColumnWidths.select,
       };
     }
-    function B(e, t, n, a, i, l, u, d, m) {
+    function O(e, t, n, a, i, l, u, d, m) {
       var p = l != null ? l : [],
         _ = u != null ? u : r("WAWebNoop"),
         f = function (r, o) {
-          return n != null ? T(r, o, a, p, _, n, t) : void 0;
+          return n != null ? I(r, o, a, p, _, n, t) : void 0;
         },
         g = function (t, n, r) {
           return {
@@ -606,7 +600,7 @@ __d(
               .customerManagerColumnWidths[t],
           };
         },
-        h = i != null ? O(i) : null,
+        h = i != null ? F(i) : null,
         y = (m != null ? m : []).map(function (e) {
           var t = o("WAWebCustomerManagerCustomFieldTypes").customFieldKey(
               e.id,
@@ -635,7 +629,7 @@ __d(
               });
             },
             key: t,
-            renderHeader: e.type === "NOTES" ? T(n, t, a, p, _) : f(n, t),
+            renderHeader: e.type === "NOTES" ? I(n, t, a, p, _) : f(n, t),
             sortable: e.type !== "NOTES",
             width: o("WAWebCustomerManagerListViewColumnWidths")
               .customFieldColumnWidth,
@@ -650,10 +644,10 @@ __d(
               });
             }),
             g("phone", s._(/*BTDS*/ ""), function (e) {
-              return c.jsx(D, { chatJid: e.item.chatJid });
+              return c.jsx(T, { chatJid: e.item.chatJid });
             }),
             g("username", s._(/*BTDS*/ ""), function (e) {
-              return c.jsx(x, { chatJid: e.item.chatJid });
+              return c.jsx(D, { chatJid: e.item.chatJid });
             }),
             g("list", s._(/*BTDS*/ ""), function (e) {
               return c.jsx(r("WAWebCustomerManagerListCell.react"), {
@@ -732,7 +726,7 @@ __d(
               },
               header: s._(/*BTDS*/ ""),
               key: "lastOrder",
-              renderHeader: T(s._(/*BTDS*/ ""), "lastOrder", a, p, _),
+              renderHeader: I(s._(/*BTDS*/ ""), "lastOrder", a, p, _),
               width: o("WAWebCustomerManagerListViewColumnWidths")
                 .customerManagerColumnWidths.lastOrder,
             },
@@ -744,7 +738,7 @@ __d(
               },
               header: s._(/*BTDS*/ ""),
               key: "notes",
-              renderHeader: T(s._(/*BTDS*/ ""), "notes", a, p, _),
+              renderHeader: I(s._(/*BTDS*/ ""), "notes", a, p, _),
               width: o("WAWebCustomerManagerListViewColumnWidths")
                 .customerManagerColumnWidths.notes,
             },
@@ -774,15 +768,15 @@ __d(
         });
       });
     }
-    ((l.ColumnReorderAnnouncer = v),
-      (l.getSortDirectionLabel = E),
-      (l.ALWAYS_VISIBLE_COLUMNS = $),
-      (l.ALL_COLUMN_KEYS = P),
-      (l.SORTABLE_COLUMN_KEYS = N),
-      (l.DEFAULT_VISIBLE_COLUMNS = M),
-      (l.getOrderedReorderableColumnKeys = w),
-      (l.getColumnLabel = A),
-      (l.getCustomerManagerListColumns = B));
+    ((l.ColumnReorderAnnouncer = b),
+      (l.getSortDirectionLabel = L),
+      (l.ALWAYS_VISIBLE_COLUMNS = x),
+      (l.ALL_COLUMN_KEYS = $),
+      (l.SORTABLE_COLUMN_KEYS = P),
+      (l.DEFAULT_VISIBLE_COLUMNS = N),
+      (l.getOrderedReorderableColumnKeys = M),
+      (l.getColumnLabel = w),
+      (l.getCustomerManagerListColumns = O));
   },
   226,
 );

@@ -8,25 +8,35 @@ __d(
         e !== void 0
           ? e
           : (e = n("WAWebBPAccessTokenAndSessionCookiesMutation.graphql"));
-    async function u(e) {
-      var t = await o("WAWebRelayClient").commitMutation(
+    async function u(e, t) {
+      var n = t === void 0 ? {} : t,
+        r = n.includeSessionCookies,
+        a = r === void 0 ? !0 : r,
+        i = n.signal,
+        l = await o("WAWebRelayClient").commitMutation(
           s,
           {
             application_id: 656096963291760,
             code: e != null ? { sensitive_string_value: e } : null,
+            includeSessionCookies: a,
           },
-          { environmentType: "whatsapp_web" },
+          babelHelpers.extends(
+            { environmentType: "whatsapp_web" },
+            i != null
+              ? { cacheConfig: { metadata: { waAbortSignal: i } } }
+              : null,
+          ),
         ),
-        n = t == null ? void 0 : t.xwa_bp_access_token_and_session_cookies;
-      return n == null
+        u = l == null ? void 0 : l.xwa_bp_access_token_and_session_cookies;
+      return u == null
         ? null
         : {
-            access_token: n.access_token,
-            access_token_type: n.access_token_type,
-            bp_id: n.bp_id,
-            email_attr: n.email_attr,
-            session_cookies: n.session_cookies,
-            status: n.status,
+            access_token: u.access_token,
+            access_token_type: u.access_token_type,
+            bp_id: u.bp_id,
+            email_attr: u.email_attr,
+            session_cookies: u.session_cookies,
+            status: u.status,
           };
     }
     l.fetchBPAccessTokenAndSessionCookies = u;

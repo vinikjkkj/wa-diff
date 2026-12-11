@@ -13,7 +13,7 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = "(?<=([^0-9p{Sc}]))([0-9\\.() \\-]+)([0-9])(?![0-9@])",
+    var e = /([^0-9p{Sc}])([0-9.() -]+)([0-9])(?![0-9@])/,
       s = (function () {
         function t() {}
         var n = t.prototype;
@@ -42,7 +42,7 @@ __d(
                 r("AdsMessengerPhoneNumberUpdateAction").dispatch(
                   { rawPhoneNumber: t, phoneNumberView: c },
                   {
-                    line: "57",
+                    line: "56",
                     module: "AdsMessengerPhoneNumberDataManager.js",
                     moduleID: i.id,
                   },
@@ -65,7 +65,7 @@ __d(
                   r("AdsMessengerPhoneNumberSwitchToggleAction").dispatch(
                     { isPhoneNumberEnabled: t != null },
                     {
-                      line: "80",
+                      line: "79",
                       module: "AdsMessengerPhoneNumberDataManager.js",
                       moduleID: i.id,
                     },
@@ -87,7 +87,7 @@ __d(
                 isPhoneNumberEnabled: !1,
               },
               {
-                line: "97",
+                line: "96",
                 module: "AdsMessengerPhoneNumberDataManager.js",
                 moduleID: i.id,
               },
@@ -96,7 +96,7 @@ __d(
           (n.getPhoneNumberFromAdText = function (n) {
             if (n == null) return null;
             var t = n.match(e);
-            return t == null || t.length === 0 ? null : t[0];
+            return t == null || t.length === 0 ? null : t[2] + t[3];
           }),
           t
         );

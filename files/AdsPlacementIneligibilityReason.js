@@ -10,6 +10,7 @@ __d(
     "AdsAPIObjectives",
     "AdsBuyingTypeNames",
     "AdsBwIConstants",
+    "AdsCTVUtils",
     "AdsODAXObjectiveStrings",
     "AdsODAXUtils",
     "AdsPlacementIneligibilityTrafficReasons",
@@ -117,86 +118,89 @@ __d(
     function N(e) {
       return { type: "DEVICE_PLATFORM", devicePlatform: e };
     }
-    function M(e, t) {
+    function M() {
+      return { type: "CTV_DEVICE" };
+    }
+    function w(e, t) {
       return { type: "BUYING_TYPE", buyingType: e, placementPlugin: t };
     }
-    function w() {
+    function A() {
       return { type: "WINDOWS_APP" };
     }
-    function A() {
+    function F() {
       return { type: "OPTIMIZATION_GOAL" };
     }
-    function F() {
+    function O() {
       return { type: "SPECIAL_ADS_CATEGORY" };
     }
-    function O(e) {
+    function B(e) {
       return { type: "OFFER_OPTION", objective: e };
     }
-    function B() {
+    function W() {
       return { type: "AD_ACCOUNT_TRUST_TIER" };
     }
-    function W(e) {
+    function q(e) {
       return { type: "CUSTOM", message: e };
     }
-    function q() {
-      return W(s._(/*BTDS*/ ""));
-    }
     function U() {
-      return { type: "DIRECT_INSTALL" };
+      return q(s._(/*BTDS*/ ""));
     }
     function V() {
-      return { type: "DCO" };
+      return { type: "DIRECT_INSTALL" };
     }
     function H() {
+      return { type: "DCO" };
+    }
+    function G() {
       return { type: "OMNICHANNEL" };
     }
-    function G(e) {
+    function z(e) {
       return { type: "WHATSAPP", objective: e };
     }
-    function z() {
+    function j() {
       return { type: "IG_LOGIN" };
     }
-    function j() {
+    function K() {
       return { type: "INSTANT_GAME" };
     }
-    function K() {
+    function Q() {
       return { type: "PHONE_CALL_LEAD" };
     }
-    function Q() {
+    function X() {
       return { type: "PHONE_CALL_TRAFFIC" };
     }
-    function X() {
+    function Y() {
       return { type: "PHONE_CALL_CONVERSIONS_OR_SALES" };
     }
-    function Y() {
+    function J() {
       return { type: "DONATION" };
     }
-    function J() {
+    function Z() {
       return { type: "GROUP" };
     }
-    function Z() {
+    function ee() {
       return { type: "REMINDER" };
     }
-    function ee() {
+    function te() {
       return { type: "IMAGINATION" };
     }
-    function te() {
+    function ne() {
       return { type: "GROWTH_APP_STORE" };
     }
-    function ne() {
+    function re() {
       return { type: "INSTAGRAM_LIVE" };
     }
-    function re() {
+    function oe() {
       return { type: "FACEBOOK_LIVE" };
     }
-    function oe(e, t) {
+    function ae(e, t) {
       return {
         type: "ACCOUNT_CONTROL_PLACEMENT_EXCLUSION",
         ad_account_id: e,
         objective: t,
       };
     }
-    function ae(e, t, n, r, o) {
+    function ie(e, t, n, r, o) {
       return {
         type: "OCULUS",
         placementPlugin: e,
@@ -206,20 +210,11 @@ __d(
         objectStoreURL: o,
       };
     }
-    function ie() {
+    function le() {
       return { type: "LEAD_FORM_MESSENGER" };
     }
-    function le() {
+    function se() {
       return { type: "TARGET_FREQUENCY_AUCTION" };
-    }
-    function se(e) {
-      switch (e) {
-        case "GROUP":
-          return s._(/*BTDS*/ "");
-        case "PLATFORM":
-          return s._(/*BTDS*/ "");
-      }
-      u(0, 159);
     }
     function ue(e) {
       switch (e) {
@@ -365,7 +360,16 @@ __d(
       }
       u(0, 159);
     }
-    function Ee(e, t) {
+    function Ee(e) {
+      switch (e) {
+        case "GROUP":
+          return s._(/*BTDS*/ "");
+        case "PLATFORM":
+          return s._(/*BTDS*/ "");
+      }
+      u(0, 159);
+    }
+    function ke(e, t) {
       var n = null;
       switch (
         (t.objective === r("AdsAPIObjectives").LINK_CLICKS
@@ -394,7 +398,7 @@ __d(
       }
       u(0, 159);
     }
-    function ke(e, t) {
+    function Ie(e, t) {
       switch (e) {
         case "GROUP":
           return s._(/*BTDS*/ "", [s._param("objective", t.objectiveName)]);
@@ -403,7 +407,7 @@ __d(
       }
       u(0, 159);
     }
-    function Ie(e) {
+    function Te(e) {
       switch (e) {
         case r("AdsAPIDevicePlatform").MOBILE:
           return s._(/*BTDS*/ "");
@@ -415,8 +419,8 @@ __d(
           return e;
       }
     }
-    function Te(e, t) {
-      var n = Ie(t.devicePlatform);
+    function De(e, t) {
+      var n = Te(t.devicePlatform);
       switch (e) {
         case "GROUP":
           return s._(/*BTDS*/ "", [s._param("device platform", n)]);
@@ -425,7 +429,13 @@ __d(
       }
       u(0, 159);
     }
-    function De(e, t) {
+    function xe(e) {
+      return e === "GROUP" || o("AdsCTVUtils").isCTVBetaEnabled()
+        ? s._(/*BTDS*/ "")
+        : s._(/*BTDS*/ "");
+    }
+    xe.displayName = xe.name + " [from " + i.id + "]";
+    function $e(e, t) {
       var n = r("AdsBuyingTypeNames")[t.buyingType],
         o =
           t.placementPlugin ===
@@ -440,7 +450,7 @@ __d(
       }
       u(0, 159);
     }
-    function xe(e) {
+    function Pe(e) {
       switch (e) {
         case "GROUP":
           return s._(/*BTDS*/ "");
@@ -449,26 +459,26 @@ __d(
       }
       u(0, 159);
     }
-    function $e(e) {
-      switch (e) {
-        case "GROUP":
-          return s._(/*BTDS*/ "");
-        case "PLATFORM":
-          return s._(/*BTDS*/ "");
-      }
-      u(0, 159);
-    }
-    var Pe = s._(/*BTDS*/ "");
     function Ne(e) {
       switch (e) {
         case "GROUP":
-          return Pe;
+          return s._(/*BTDS*/ "");
         case "PLATFORM":
           return s._(/*BTDS*/ "");
       }
       u(0, 159);
     }
-    function Me(e, t) {
+    var Me = s._(/*BTDS*/ "");
+    function we(e) {
+      switch (e) {
+        case "GROUP":
+          return Me;
+        case "PLATFORM":
+          return s._(/*BTDS*/ "");
+      }
+      u(0, 159);
+    }
+    function Ae(e, t) {
       var n = r("AdsAPIObjectiveStringsStatic").result[t.objective].name;
       switch (e) {
         case "GROUP":
@@ -478,7 +488,7 @@ __d(
       }
       u(0, 159);
     }
-    function we(e, t) {
+    function Fe(e) {
       switch (e) {
         case "GROUP":
           return s._(/*BTDS*/ "");
@@ -487,7 +497,7 @@ __d(
       }
       u(0, 159);
     }
-    function Ae(e, t) {
+    function Oe(e) {
       switch (e) {
         case "GROUP":
           return s._(/*BTDS*/ "");
@@ -496,26 +506,8 @@ __d(
       }
       u(0, 159);
     }
-    function Fe(e, t) {
-      return t.message;
-    }
-    function Oe(e, t) {
-      switch (e) {
-        case "GROUP":
-          return s._(/*BTDS*/ "");
-        case "PLATFORM":
-          return s._(/*BTDS*/ "");
-      }
-      u(0, 159);
-    }
-    function Be(e, t) {
-      switch (e) {
-        case "GROUP":
-          return s._(/*BTDS*/ "");
-        case "PLATFORM":
-          return s._(/*BTDS*/ "");
-      }
-      u(0, 159);
+    function Be(e) {
+      return e.message;
     }
     function We(e) {
       switch (e) {
@@ -526,7 +518,25 @@ __d(
       }
       u(0, 159);
     }
-    function qe() {
+    function qe(e) {
+      switch (e) {
+        case "GROUP":
+          return s._(/*BTDS*/ "");
+        case "PLATFORM":
+          return s._(/*BTDS*/ "");
+      }
+      u(0, 159);
+    }
+    function Ue(e) {
+      switch (e) {
+        case "GROUP":
+          return s._(/*BTDS*/ "");
+        case "PLATFORM":
+          return s._(/*BTDS*/ "");
+      }
+      u(0, 159);
+    }
+    function Ve() {
       return s._(/*BTDS*/ "", [
         s._param(
           "conversion_location",
@@ -543,8 +553,8 @@ __d(
         s._param("whatsapp", o("WAMOLabelStrings").WHATSAPP),
       ]);
     }
-    qe.displayName = qe.name + " [from " + i.id + "]";
-    function Ue(e) {
+    Ve.displayName = Ve.name + " [from " + i.id + "]";
+    function He(e) {
       var t = e.objective;
       switch (t) {
         case r("AdsAPIObjectives").OUTCOME_ENGAGEMENT:
@@ -616,7 +626,7 @@ __d(
           ]);
       }
     }
-    function Ve() {
+    function Ge() {
       return s._(/*BTDS*/ "", [
         s._param(
           "whatsapp",
@@ -630,43 +640,35 @@ __d(
         ),
       ]);
     }
-    Ve.displayName = Ve.name + " [from " + i.id + "]";
-    function He() {
-      return s._(/*BTDS*/ "");
-    }
-    He.displayName = He.name + " [from " + i.id + "]";
-    function Ge() {
-      return s._(/*BTDS*/ "", [
-        s._implicitParam(
-          "=m2",
-          d.jsx(r("AHGHelpTrayLink2.react"), {
-            helpCenterID:
-              o("AdsUniqueMetricsID").ABOUT_SPECIAL_AD_CATEGORY_CMS_ID,
-            children: s._(/*BTDS*/ ""),
-          }),
-        ),
-      ]);
-    }
     Ge.displayName = Ge.name + " [from " + i.id + "]";
     function ze() {
-      return s._(/*BTDS*/ "", [
-        s._implicitParam(
-          "=m2",
-          d.jsx(r("AHGHelpTrayLink2.react"), {
-            helpCenterID:
-              o("AdsUniqueMetricsID").ABOUT_SPECIAL_AD_CATEGORY_CMS_ID,
-            children: s._(/*BTDS*/ ""),
-          }),
-        ),
-      ]);
+      return s._(/*BTDS*/ "");
     }
     ze.displayName = ze.name + " [from " + i.id + "]";
     function je() {
-      return s._(/*BTDS*/ "");
+      return s._(/*BTDS*/ "", [
+        s._implicitParam(
+          "=m2",
+          d.jsx(r("AHGHelpTrayLink2.react"), {
+            helpCenterID:
+              o("AdsUniqueMetricsID").ABOUT_SPECIAL_AD_CATEGORY_CMS_ID,
+            children: s._(/*BTDS*/ ""),
+          }),
+        ),
+      ]);
     }
     je.displayName = je.name + " [from " + i.id + "]";
     function Ke() {
-      return s._(/*BTDS*/ "");
+      return s._(/*BTDS*/ "", [
+        s._implicitParam(
+          "=m2",
+          d.jsx(r("AHGHelpTrayLink2.react"), {
+            helpCenterID:
+              o("AdsUniqueMetricsID").ABOUT_SPECIAL_AD_CATEGORY_CMS_ID,
+            children: s._(/*BTDS*/ ""),
+          }),
+        ),
+      ]);
     }
     Ke.displayName = Ke.name + " [from " + i.id + "]";
     function Qe() {
@@ -678,6 +680,14 @@ __d(
     }
     Xe.displayName = Xe.name + " [from " + i.id + "]";
     function Ye() {
+      return s._(/*BTDS*/ "");
+    }
+    Ye.displayName = Ye.name + " [from " + i.id + "]";
+    function Je() {
+      return s._(/*BTDS*/ "");
+    }
+    Je.displayName = Je.name + " [from " + i.id + "]";
+    function Ze() {
       return s._(/*BTDS*/ "", [
         s._param(
           "traffic",
@@ -689,8 +699,8 @@ __d(
         ),
       ]);
     }
-    Ye.displayName = Ye.name + " [from " + i.id + "]";
-    function Je(e) {
+    Ze.displayName = Ze.name + " [from " + i.id + "]";
+    function et(e) {
       var t = e.isAppPromotionLinkClicks,
         n = e.isEUAdvertiser,
         a = e.isLPVEligible,
@@ -1084,7 +1094,7 @@ __d(
           ]);
       }
     }
-    function Ze(e, t) {
+    function tt(e, t) {
       var n = null;
       switch (
         (t.objective === r("AdsAPIObjectives").LINK_CLICKS
@@ -1107,7 +1117,7 @@ __d(
       }
       u(0, 159);
     }
-    function et(e, t) {
+    function nt(e, t) {
       var n = null;
       switch (
         (t.objective === r("AdsAPIObjectives").MESSAGES ||
@@ -1129,7 +1139,7 @@ __d(
       }
       u(0, 159);
     }
-    function tt(e, t) {
+    function rt(e, t) {
       var n = null;
       switch (
         ((t.objective === r("AdsAPIObjectives").OUTCOME_LEADS ||
@@ -1145,7 +1155,7 @@ __d(
       }
       u(0, 159);
     }
-    function nt(e, t) {
+    function ot(e, t) {
       var n = m[t.planType];
       switch (e) {
         case "GROUP":
@@ -1155,7 +1165,7 @@ __d(
       }
       u(0, 159);
     }
-    function rt(e) {
+    function at(e) {
       switch (e) {
         case "GROUP":
           return s._(/*BTDS*/ "");
@@ -1164,7 +1174,7 @@ __d(
       }
       u(0, 159);
     }
-    function ot(e, t) {
+    function it(e, t) {
       switch (e) {
         case "GROUP":
           switch (t.placementPlugin) {
@@ -1186,7 +1196,7 @@ __d(
       }
       u(0, 159);
     }
-    function at(e, t) {
+    function lt(e, t) {
       var n;
       switch (e) {
         case "GROUP":
@@ -1197,14 +1207,9 @@ __d(
             o("AdsBwIConstants").inelligiblePlacementPlatformLevelReasonBwI(t);
           break;
       }
-      return n != null
-        ? n
-        : Ae(
-            e,
-            o("AdsPlacementIneligibilityTrafficReasons").createGenericReason(),
-          );
+      return n != null ? n : Oe(e);
     }
-    function it(e, t) {
+    function st(e, t) {
       switch (e) {
         case "GROUP":
         case "PLATFORM":
@@ -1222,22 +1227,6 @@ __d(
               ).accountControlInfoPlacementPositionIneligibilityReason(
                 t.ad_account_id,
               );
-      }
-      u(0, 159);
-    }
-    function lt(e) {
-      switch (e) {
-        case "GROUP":
-        case "PLATFORM":
-          return s._(/*BTDS*/ "");
-      }
-      u(0, 159);
-    }
-    function st(e) {
-      switch (e) {
-        case "GROUP":
-        case "PLATFORM":
-          return s._(/*BTDS*/ "");
       }
       u(0, 159);
     }
@@ -1260,7 +1249,6 @@ __d(
     function dt(e) {
       switch (e) {
         case "GROUP":
-          return s._(/*BTDS*/ "");
         case "PLATFORM":
           return s._(/*BTDS*/ "");
       }
@@ -1269,17 +1257,34 @@ __d(
     function mt(e) {
       switch (e) {
         case "GROUP":
+        case "PLATFORM":
+          return s._(/*BTDS*/ "");
+      }
+      u(0, 159);
+    }
+    function pt(e) {
+      switch (e) {
+        case "GROUP":
           return s._(/*BTDS*/ "");
         case "PLATFORM":
           return s._(/*BTDS*/ "");
       }
       u(0, 159);
     }
-    function pt() {
+    function _t(e) {
+      switch (e) {
+        case "GROUP":
+          return s._(/*BTDS*/ "");
+        case "PLATFORM":
+          return s._(/*BTDS*/ "");
+      }
+      u(0, 159);
+    }
+    function ft() {
       return s._(/*BTDS*/ "");
     }
-    pt.displayName = pt.name + " [from " + i.id + "]";
-    function _t() {
+    ft.displayName = ft.name + " [from " + i.id + "]";
+    function gt() {
       return s._(/*BTDS*/ "", [
         s._param(
           "Ad sequencing",
@@ -1287,8 +1292,8 @@ __d(
         ),
       ]);
     }
-    _t.displayName = _t.name + " [from " + i.id + "]";
-    function ft(e) {
+    gt.displayName = gt.name + " [from " + i.id + "]";
+    function ht(e) {
       switch (e) {
         case "GROUP":
         case "PLATFORM":
@@ -1296,7 +1301,7 @@ __d(
       }
       u(0, 159);
     }
-    function gt(e, t) {
+    function yt(e, t) {
       var n = t.parentPositionPluginKey;
       return n == null
         ? o("AdsPlacementParentPositionTooltipUtils")
@@ -1312,132 +1317,134 @@ __d(
               );
             })();
     }
-    function ht(e, t, n) {
+    function Ct(e, t, n) {
       switch (t.type) {
         case "M2_MMC_PRESENT_IN_ADGROUP":
-          return ft(e);
+          return ht(e);
         case "PARENT_NOT_IN_TARGET_SPEC_OR_SOFT_OPT_OUT_SPEC":
-          return gt(e, t);
+          return yt(e, t);
         case "APP":
-          return ve(e);
-        case "MOBILE_APP":
-          return Re(e);
-        case "CANVAS_APP":
-          return Le(e);
-        case "MESSENGER":
-          return Ee(e, t);
-        case "OBJECTIVE":
-          return ke(e, t);
-        case "DEVICE_PLATFORM":
-          return Te(e, t);
-        case "BUYING_TYPE":
-          return De(e, t);
-        case "WINDOWS_APP":
-          return xe(e);
-        case "OPTIMIZATION_GOAL":
-          return $e(e);
-        case "SPECIAL_ADS_CATEGORY":
-          return Ne(e);
-        case "OFFER_OPTION":
-          return Me(e, t);
-        case "AD_ACCOUNT_TRUST_TIER":
-          return we(e, t);
-        case "GENERIC":
-          return Ae(e, t);
-        case "GROUP":
-          return he(e);
-        case "REMINDER":
-          return be(e);
-        case "IMAGINATION":
-          return ye(e);
-        case "CUSTOM":
-          return Fe(e, t);
-        case "DIRECT_INSTALL":
-          return Be(e, t);
-        case "DCO":
-          return We(e);
-        case "WHATSAPP":
-          return Ze(e, t);
-        case "PLAN_TYPE":
-          return nt(e, t);
-        case "INSTANT_GAME":
-          return rt(e);
-        case "OMNICHANNEL":
           return Se(e);
-        case "INSTAGRAM":
-          return et(e, t);
-        case "INSTAGRAM_DIRECT_LEAD_GEN":
-          return tt(e, t);
-        case "IG_LOGIN":
-          return fe(e);
-        case "IG_PROFILE_VISIT_TRAFFIC":
-          return me(e);
-        case "FB_PAGE_VISIT_TRAFFIC":
-          return pe(e);
-        case "IG_PROFILE_AND_FB_PAGE_VISIT_TRAFFIC":
-          return _e(e);
-        case "PHONE_CALL_LEAD":
-          return ue(e);
-        case "PHONE_CALL_TRAFFIC":
-          return ce(e);
-        case "PHONE_CALL_CONVERSIONS_OR_SALES":
-          return de(e);
-        case "OCULUS":
-          return ot(e, t);
-        case "DONATION":
-          return ge(e);
-        case "GROWTH_APP_STORE":
+        case "MOBILE_APP":
+          return Le(e);
+        case "CANVAS_APP":
+          return Ee(e);
+        case "MESSENGER":
+          return ke(e, t);
+        case "OBJECTIVE":
+          return Ie(e, t);
+        case "DEVICE_PLATFORM":
+          return De(e, t);
+        case "CTV_DEVICE":
+          return xe(e);
+        case "BUYING_TYPE":
+          return $e(e, t);
+        case "WINDOWS_APP":
+          return Pe(e);
+        case "OPTIMIZATION_GOAL":
+          return Ne(e);
+        case "SPECIAL_ADS_CATEGORY":
+          return we(e);
+        case "OFFER_OPTION":
+          return Ae(e, t);
+        case "AD_ACCOUNT_TRUST_TIER":
+          return Fe(e);
+        case "GENERIC":
+          return Oe(e);
+        case "GROUP":
+          return ye(e);
+        case "REMINDER":
+          return ve(e);
+        case "IMAGINATION":
           return Ce(e);
-        case "BWI":
-          return at(e, n);
-        case "ACCOUNT_CONTROL_PLACEMENT_EXCLUSION":
+        case "CUSTOM":
+          return Be(t);
+        case "DIRECT_INSTALL":
+          return qe(e);
+        case "DCO":
+          return Ue(e);
+        case "WHATSAPP":
+          return tt(e, t);
+        case "PLAN_TYPE":
+          return ot(e, t);
+        case "INSTANT_GAME":
+          return at(e);
+        case "OMNICHANNEL":
+          return Re(e);
+        case "INSTAGRAM":
+          return nt(e, t);
+        case "INSTAGRAM_DIRECT_LEAD_GEN":
+          return rt(e, t);
+        case "IG_LOGIN":
+          return ge(e);
+        case "IG_PROFILE_VISIT_TRAFFIC":
+          return pe(e);
+        case "FB_PAGE_VISIT_TRAFFIC":
+          return _e(e);
+        case "IG_PROFILE_AND_FB_PAGE_VISIT_TRAFFIC":
+          return fe(e);
+        case "PHONE_CALL_LEAD":
+          return ce(e);
+        case "PHONE_CALL_TRAFFIC":
+          return de(e);
+        case "PHONE_CALL_CONVERSIONS_OR_SALES":
+          return me(e);
+        case "OCULUS":
           return it(e, t);
+        case "DONATION":
+          return he(e);
+        case "GROWTH_APP_STORE":
+          return be(e);
+        case "BWI":
+          return lt(e, n);
+        case "ACCOUNT_CONTROL_PLACEMENT_EXCLUSION":
+          return st(e, t);
         case "WAMO_STATUS_DESTINATION":
-          return qe();
-        case "WAMO_STATUS_CONVERSION_LOCATION":
-          return Ue(t);
-        case "WAMO_STATUS_DESTINATION_IN_LEAD_OBJECTIVE":
           return Ve();
-        case "PROMO_CHANNEL_DESTINATION":
-          return He();
-        case "WAMO_STATUS_SAC":
+        case "WAMO_STATUS_CONVERSION_LOCATION":
+          return He(t);
+        case "WAMO_STATUS_DESTINATION_IN_LEAD_OBJECTIVE":
           return Ge();
-        case "WAMO_STATUS_SIEP":
+        case "PROMO_CHANNEL_DESTINATION":
           return ze();
-        case "WAMO_STATUS_AB_TEST":
+        case "WAMO_STATUS_SAC":
           return je();
-        case "WAMO_STATUS_PRODUCT_CATALOG":
+        case "WAMO_STATUS_SIEP":
           return Ke();
-        case "WAMO_STATUS_CREATION_PACKAGE":
+        case "WAMO_STATUS_AB_TEST":
           return Qe();
-        case "WAMO_STATUS_CUSTOM_AUDIENCE":
+        case "WAMO_STATUS_PRODUCT_CATALOG":
           return Xe();
-        case "WAMO_STATUS_EU_OBJECTIVE":
+        case "WAMO_STATUS_CREATION_PACKAGE":
           return Ye();
+        case "WAMO_STATUS_CUSTOM_AUDIENCE":
+          return Je();
+        case "WAMO_STATUS_EU_OBJECTIVE":
+          return Ze();
         case "WAMO_STATUS_OPTIMIZATION_GOAL":
-          return Je(t);
+          return et(t);
         case "PAGELESS_CTWA_ADS":
-          return se(e);
+          return ue(e);
         case "LEAD_FORM_MESSENGER":
-          return lt(e);
-        case "PUBLISHER_PLATFORM":
-          return st(e);
-        case "INSTAGRAM_LIVE":
           return ut(e);
-        case "FACEBOOK_LIVE":
+        case "PUBLISHER_PLATFORM":
           return ct(e);
+        case "INSTAGRAM_LIVE":
+          return dt(e);
+        case "FACEBOOK_LIVE":
+          return mt(e);
         case "MM_ACTIVATION_INELIGIBLE":
           return t.message;
         case "MM_NOT_HIGH_TRUST":
-          return Oe(e, t);
+          return We(e);
         case "TARGET_FREQUENCY_AUCTION":
-          return dt(e);
+          return pt(e);
         case "REELS_TRENDING_ADS":
-          return mt(e);
+          return _t(e);
         case "AD_SEQUENCING":
-          return _t();
+          return gt();
         case "META_MOMENT_MAKER":
-          return pt();
+          return ft();
       }
       u(0, 22846);
     }
@@ -1468,38 +1475,39 @@ __d(
       (l.createWAMOStatusEUObjectiveReason = $),
       (l.createWAMOIneligibilityOptimizationGoalReason = P),
       (l.createDevicePlatformReason = N),
-      (l.createBuyingTypeReason = M),
-      (l.createWindowsAppReason = w),
-      (l.createOptimizationGoalReason = A),
-      (l.createSACReason = F),
-      (l.createOfferOptionReason = O),
-      (l.createAdAccountTrustTierReason = B),
-      (l.createCustomReason = W),
-      (l.createIOS14Reason = q),
-      (l.createDirectInstallReason = U),
-      (l.createDCOReason = V),
-      (l.createOmnichannelReason = H),
-      (l.createWhatsAppReason = G),
-      (l.createIGLoginReason = z),
-      (l.createInstantGameReason = j),
-      (l.createPhoneCallLeadReason = K),
-      (l.createPhoneCallTrafficReason = Q),
-      (l.createPhoneCallConversionsOrSalesReason = X),
-      (l.createDonationReason = Y),
-      (l.createGroupPromotionReason = J),
-      (l.createReminderPromotionReason = Z),
-      (l.createImaginationReason = ee),
-      (l.createGrowthAppStoreReason = te),
-      (l.createInstagramLiveReason = ne),
-      (l.createFacebookLiveReason = re),
-      (l.createAccountControlPlacementExclusionReason = oe),
-      (l.createOculusReason = ae),
-      (l.createLeadFormMessengerReason = ie),
-      (l.createTargetFrequencyAuctionReason = le),
-      (l.contentForSpecialAdsCategoryReason = Pe),
-      (l.renderReelsTrendingAdsReason = mt),
-      (l.renderM2MMCINAdgroup = ft),
-      (l.renderReason = ht));
+      (l.createCTVDeviceReason = M),
+      (l.createBuyingTypeReason = w),
+      (l.createWindowsAppReason = A),
+      (l.createOptimizationGoalReason = F),
+      (l.createSACReason = O),
+      (l.createOfferOptionReason = B),
+      (l.createAdAccountTrustTierReason = W),
+      (l.createCustomReason = q),
+      (l.createIOS14Reason = U),
+      (l.createDirectInstallReason = V),
+      (l.createDCOReason = H),
+      (l.createOmnichannelReason = G),
+      (l.createWhatsAppReason = z),
+      (l.createIGLoginReason = j),
+      (l.createInstantGameReason = K),
+      (l.createPhoneCallLeadReason = Q),
+      (l.createPhoneCallTrafficReason = X),
+      (l.createPhoneCallConversionsOrSalesReason = Y),
+      (l.createDonationReason = J),
+      (l.createGroupPromotionReason = Z),
+      (l.createReminderPromotionReason = ee),
+      (l.createImaginationReason = te),
+      (l.createGrowthAppStoreReason = ne),
+      (l.createInstagramLiveReason = re),
+      (l.createFacebookLiveReason = oe),
+      (l.createAccountControlPlacementExclusionReason = ae),
+      (l.createOculusReason = ie),
+      (l.createLeadFormMessengerReason = le),
+      (l.createTargetFrequencyAuctionReason = se),
+      (l.contentForSpecialAdsCategoryReason = Me),
+      (l.renderReelsTrendingAdsReason = _t),
+      (l.renderM2MMCINAdgroup = ht),
+      (l.renderReason = Ct));
   },
   226,
 );

@@ -5,6 +5,8 @@ __d(
     "TWAWebBizAdCreationSpec",
     "WAWebBizAdCreationContinuousDurationUtils",
     "WAWebBizAdCreationCurrencyUtils",
+    "WAWebBizAdCreationEntryMode",
+    "WAWebBizNativeAdsGatingUtils",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -13,17 +15,39 @@ __d(
       var t = Number(e);
       return Number.isFinite(t) && t > 0 ? t : null;
     }
-    function s(e, t, n) {
+    var s = "WA_SMB_BUDGET_REC_MODEL_V1";
+    function u(t, n) {
+      var r = t != null && t === s;
+      return !o(
+        "WAWebBizNativeAdsGatingUtils",
+      ).ctwaBudgetRecommendationEnabled() && !r
+        ? null
+        : e(n);
+    }
+    var c = "ctwa_web_currency_refetch_existing_ad";
+    function d(e, t) {
+      return {
+        ad_account_id: t,
+        client_spec_override:
+          e.entryMode === r("WAWebBizAdCreationEntryMode").NEW
+            ? null
+            : btoa(JSON.stringify({ entry_point: c })),
+        flow_id: e.flowID,
+        page_id: e.pageID,
+        product: e.product,
+      };
+    }
+    function m(e, t, n) {
       return Math.min(Math.max(e, t != null ? t : 0), n != null ? n : 1 / 0);
     }
-    function u(e) {
+    function p(e) {
       if (e == null)
         throw r("FBLogger")("wa_ctwa_web").mustfixThrow(
           "Budget options are missing for the boosted component",
         );
       return e;
     }
-    function c(e, t) {
+    function _(e, t) {
       var n,
         r,
         o = Number((n = e.offsetAmount) != null ? n : 0),
@@ -52,7 +76,7 @@ __d(
         d
       );
     }
-    function d(e, t, n) {
+    function f(e, t, n) {
       var a = r("WAWebBizAdCreationCurrencyUtils").getCurrencyOffset(n);
       if (a === 0) return null;
       var i = o(
@@ -61,20 +85,21 @@ __d(
         l = i ? e : e * t;
       return { amount: (l / a).toString(), currency: n };
     }
-    function m(e, t, n) {
+    function g(e, t, n) {
       var r = t === o("TWAWebBizAdCreationSpec").CONTINUOUS_DURATION;
       return {
         boost_duration_in_days: r ? null : t,
-        budget: d(e, t, n),
-        daily_budget_payment_amount: d(e, 1, n),
+        budget: f(e, t, n),
+        daily_budget_payment_amount: f(e, 1, n),
       };
     }
-    ((l.parseValidRecommendation = e),
-      (l.clampBudget = s),
-      (l.requireBudgetWrapperData = u),
-      (l.createBudgetSpec = c),
-      (l.getBudgetForBillingApi = d),
-      (l.getBillingInfoQueryArgs = m));
+    ((l.selectBudgetRecommendation = u),
+      (l.getBudgetRefetchQueryInput = d),
+      (l.clampBudget = m),
+      (l.requireBudgetWrapperData = p),
+      (l.createBudgetSpec = _),
+      (l.getBudgetForBillingApi = f),
+      (l.getBillingInfoQueryArgs = g));
   },
   98,
 );

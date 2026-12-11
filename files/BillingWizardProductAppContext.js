@@ -41,34 +41,35 @@ __d(
     function m() {
       var e = u(c),
         t = u(o("BillingWizardContext").BillingContext);
-      return t != null ? t.getProduct : e != null ? e.getProduct : p;
+      return t != null
+        ? t.getProduct
+        : e != null
+          ? e.getProduct
+          : function () {
+              return "DEFAULT";
+            };
     }
     function p() {
-      return "DEFAULT";
-    }
-    function _() {
       var e = u(c),
         t = u(o("BillingWizardContext").BillingContext),
         n = m(),
         r = n();
       return r === "WORKPLACE" || r === "WHATSAPP" || r === "CAM"
-        ? g
+        ? function () {
+            return "DEFAULT";
+          }
         : t != null
           ? t.getApp
           : e != null
             ? e.getApp
-            : f;
-    }
-    function f() {
-      return "DEFAULT";
-    }
-    function g() {
-      return "DEFAULT";
+            : function () {
+                return "DEFAULT";
+              };
     }
     ((l.BillingWizardProductAppContext = c),
       (l.getProductFromTypename = d),
       (l.useBillingWizardProduct = m),
-      (l.useBillingWizardApp = _));
+      (l.useBillingWizardApp = p));
   },
   98,
 );

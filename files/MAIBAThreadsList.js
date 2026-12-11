@@ -4,6 +4,7 @@ __d(
     "fbt",
     "AdsAIEntrypointEnum",
     "MAIBAConversationStoreUpdaters",
+    "MAIBAHostConversationTimingContext",
     "MAIBAInFlightMessageHandler",
     "MAIBAL4AdAccountContext",
     "MAIBARecommendationInbox",
@@ -28,86 +29,91 @@ __d(
       d,
       m = d || (d = o("react")),
       p = d,
-      _ = p.useEffect,
-      f = p.useState,
-      g = p.useTransition;
-    function h(e) {
+      _ = p.useContext,
+      f = p.useEffect,
+      g = p.useState,
+      h = p.useTransition;
+    function y(e) {
       return { kind: "thread", thread: e, thread_ts: e.thread_ts };
     }
-    function y(t) {
+    function C(t) {
       var a,
         i,
         l,
         d,
         p = t.activeThreadId,
-        y = t.additionalEntryPoint,
-        C = t.entryPoint,
-        b = t.includeRecommendationInbox,
-        v = b === void 0 ? !1 : b,
-        S = t.isInfiniteScrollDisabled,
-        R = t.isUnreadIndicatorEnabled,
-        L = R === void 0 ? !1 : R,
-        E = t.onOpenNewThread,
-        k = t.onRecommendationUnreadChange,
-        I = t.onSelectThread,
-        T = o("MAIBAL4AdAccountContext").useMAIBAL4AdAccountContext(),
-        D = T.selectedAdAccount,
-        x = o(
+        C = t.additionalEntryPoint,
+        b = t.entryPoint,
+        v = t.includeRecommendationInbox,
+        S = v === void 0 ? !1 : v,
+        R = t.isInfiniteScrollDisabled,
+        L = t.isUnreadIndicatorEnabled,
+        E = L === void 0 ? !1 : L,
+        k = t.onOpenNewThread,
+        I = t.onRecommendationUnreadChange,
+        T = t.onSelectThread,
+        D = _(
+          o("MAIBAHostConversationTimingContext")
+            .MAIBAHostConversationTimingContext,
+        ),
+        x = o("MAIBAL4AdAccountContext").useMAIBAL4AdAccountContext(),
+        $ = x.selectedAdAccount,
+        P = o(
           "MAIBARecommendationInboxRefresh",
         ).useMAIBARecommendationInboxRefreshKey(),
-        $ = f(function () {
+        N = g(function () {
           return Date.now();
         }),
-        P = $[0],
-        N = o("RelayHooks").useLazyLoadQuery(
+        M = N[0],
+        w = o("RelayHooks").useLazyLoadQuery(
           e !== void 0 ? e : (e = n("MAIBAThreadsList_Query.graphql")),
           {
-            additionalEntryPoint: y,
+            additionalEntryPoint: C,
             count: o("MAIBAThreadsInboxConstants").INBOX_FETCH_SIZE,
-            currentAdAccountID: D.id,
-            entryPoint: C,
-            includeAdditionalEntryPoint: y != null,
-            includeRecommendations: v,
-            recommendationAdAccountID: D.id,
+            currentAdAccountID: $.id,
+            entryPoint: b,
+            includeAdditionalEntryPoint: C != null,
+            includeRecommendations: S,
+            recommendationAdAccountID: $.id,
           },
-          v && x > 0
-            ? { fetchKey: x, fetchPolicy: "store-and-network" }
+          S && P > 0
+            ? { fetchKey: P, fetchPolicy: "store-and-network" }
             : { fetchPolicy: "store-or-network" },
         ),
-        M = o("RelayHooks").usePaginationFragment(
+        A = o("RelayHooks").usePaginationFragment(
           u !== void 0 ? u : (u = n("MAIBAThreadsListNew_fragment.graphql")),
-          N,
+          w,
         ),
-        w = M.data,
-        A = M.hasNext,
-        F = M.isLoadingNext,
-        O = M.loadNext,
-        B = M.refetch,
-        W = y != null,
-        q = o("RelayHooks").usePaginationFragment(
+        F = A.data,
+        O = A.hasNext,
+        B = A.isLoadingNext,
+        W = A.loadNext,
+        q = A.refetch,
+        U = C != null,
+        V = o("RelayHooks").usePaginationFragment(
           c !== void 0
             ? c
             : (c = n("MAIBAThreadsList_additionalEntryPointThreads.graphql")),
-          N.additionalEntryPointThreads,
+          w.additionalEntryPointThreads,
         ),
-        U = q.data,
-        V = q.hasNext,
-        H = q.isLoadingNext,
-        G = q.loadNext,
-        z = q.refetch,
-        j = []
+        H = V.data,
+        G = V.hasNext,
+        z = V.isLoadingNext,
+        j = V.loadNext,
+        K = V.refetch,
+        Q = []
           .concat(
             (a =
-              w == null ||
-              (i = w.maiba_viewer) == null ||
+              F == null ||
+              (i = F.maiba_viewer) == null ||
               (i = i.maiba_thread_list) == null
                 ? void 0
                 : i.edges) != null
               ? a
               : [],
             (l =
-              U == null ||
-              (d = U.maiba_viewer) == null ||
+              H == null ||
+              (d = H.maiba_viewer) == null ||
               (d = d.additional_entry_point_thread_list) == null
                 ? void 0
                 : d.edges) != null
@@ -134,65 +140,63 @@ __d(
               }) === t
             );
           }),
-        K = o("MAIBARecommendationInbox").useMAIBARecommendationInboxData(N),
-        Q = v ? K : [],
-        X = Q.some(function (e) {
+        X = o("MAIBARecommendationInbox").useMAIBARecommendationInboxData(w),
+        Y = S ? X : [],
+        J = Y.some(function (e) {
           return e.read_time == null;
         });
-      _(
+      f(
         function () {
-          k == null || k(X);
+          I == null || I(J);
         },
-        [X, k],
+        [J, I],
       );
-      var Y = o(
+      var Z = o(
           "MAIBAInFlightMessageHandler",
         ).useMAIBAInFlightConversationIds(),
-        J = o("RelayHooks").useRelayEnvironment(),
-        Z = D.id,
-        ee = j
-          .map(function (e) {
-            return e.external_conversation_id;
-          })
-          .join(" ");
-      _(
+        ee = o("RelayHooks").useRelayEnvironment(),
+        te = $.id,
+        ne = Q.map(function (e) {
+          return e.external_conversation_id;
+        }).join(" ");
+      f(
         function () {
-          var e = ee === "" ? new Set() : new Set(ee.split(" "));
-          for (var t of Y)
+          var e = ne === "" ? new Set() : new Set(ne.split(" "));
+          for (var t of Z)
             e.has(t) ||
               o(
                 "MAIBAConversationStoreUpdaters",
-              ).ensureNewConversationInThreadListOnSend(J, {
-                adAccountId: Z,
+              ).ensureNewConversationInThreadListOnSend(ee, {
+                adAccountId: te,
                 conversationId: t,
               });
         },
-        [Z, J, Y, ee],
+        [te, ee, Z, ne],
       );
-      var te = g(),
-        ne = te[0],
-        re = te[1],
-        oe = function () {
-          ne ||
-            re(function () {
-              (B(
+      var re = h(),
+        oe = re[0],
+        ae = re[1],
+        ie = function () {
+          oe ||
+            ae(function () {
+              (q(
                 { count: o("MAIBAThreadsInboxConstants").INBOX_FETCH_SIZE },
                 { fetchPolicy: "network-only" },
               ),
-                W &&
-                  z(
+                U &&
+                  K(
                     { count: o("MAIBAThreadsInboxConstants").INBOX_FETCH_SIZE },
                     { fetchPolicy: "network-only" },
                   ));
             });
         },
-        ae = A || (W && V),
-        ie = F || (W && H),
-        le = function (t) {
+        le = O || (U && G),
+        se = B || (U && z),
+        ue = function (t) {
           var e = [];
           return (
-            A && !F && e.push(O(t)),
-            W && V && !H && e.push(G(t)),
+            O && !B && e.push(W(t)),
+            U && G && !z && e.push(j(t)),
             {
               dispose: function () {
                 e.forEach(function (e) {
@@ -202,100 +206,100 @@ __d(
             }
           );
         },
-        se = function (t) {
-          return j.filter(function (e) {
+        ce = function (t) {
+          return Q.filter(function (e) {
             return e.thread_status === t;
           });
         },
-        ue = o("MAIBARecommendationInbox").withoutRecommendationThreads(
-          se("ACTIVE"),
-          Q,
+        de = o("MAIBARecommendationInbox").withoutRecommendationThreads(
+          ce("ACTIVE"),
+          Y,
         ),
-        ce = se("PINNED"),
-        de = se("ARCHIVED"),
-        me = []
+        me = ce("PINNED"),
+        pe = ce("ARCHIVED"),
+        _e = []
           .concat(
-            ue.map(h),
-            Q.map(function (e) {
+            de.map(y),
+            Y.map(function (e) {
               return {
                 kind: "recommendation",
                 notification: e,
-                thread_ts: e.creation_time == null ? P : e.creation_time * 1e3,
+                thread_ts: e.creation_time == null ? M : e.creation_time * 1e3,
               };
             }),
           )
           .sort(function (e, t) {
             return t.thread_ts - e.thread_ts;
           }),
-        pe = o("MAIBAThreadsTimeframeUtils").groupThreadsByTimeframe(me),
-        _e = pe.last30DaysThreads,
-        fe = pe.monthThreads,
-        ge = pe.thisWeekThreads,
-        he = pe.todayThreads,
-        ye = pe.yearThreads,
-        Ce = function (t) {
+        fe = o("MAIBAThreadsTimeframeUtils").groupThreadsByTimeframe(_e),
+        ge = fe.last30DaysThreads,
+        he = fe.monthThreads,
+        ye = fe.thisWeekThreads,
+        Ce = fe.todayThreads,
+        be = fe.yearThreads,
+        ve = function (t) {
           return (
-            (L ||
+            (E ||
               t.is_handover_active === !0 ||
               r("AdsAIEntrypointEnum").cast(t.entry_point) ===
                 "MAIBA_ASYNC_TASK") &&
             t.is_unread === !0
           );
         },
-        be = function (t) {
+        Se = function (t) {
           return t.some(function (e) {
             return e.kind === "recommendation"
               ? e.notification.read_time == null
-              : Ce(e.thread);
+              : ve(e.thread);
           });
         },
-        ve = me.length === 0 && ce.length === 0,
-        Se = [
+        Re = _e.length === 0 && me.length === 0,
+        Le = [
           [
             {
               dataTestId: "maiba-pinned-threads-section",
-              hasUnread: ce.some(Ce),
-              items: ce.map(h),
+              hasUnread: me.some(ve),
+              items: me.map(y),
               title: s._(/*BTDS*/ ""),
             },
           ],
           [
             {
               dataTestId: "maiba-today-threads-section",
-              hasUnread: be(he),
-              items: he,
+              hasUnread: Se(Ce),
+              items: Ce,
               title: s._(/*BTDS*/ ""),
             },
             {
               dataTestId: "maiba-this-week-threads-section",
-              hasUnread: be(ge),
-              items: ge,
+              hasUnread: Se(ye),
+              items: ye,
               title: s._(/*BTDS*/ ""),
             },
             {
               dataTestId: "maiba-last-30-days-threads-section",
-              hasUnread: be(_e),
-              items: _e,
+              hasUnread: Se(ge),
+              items: ge,
               title: s._(/*BTDS*/ ""),
             },
           ].concat(
-            Array.from(fe.entries()).map(function (e) {
+            Array.from(he.entries()).map(function (e) {
               var t = e[0],
                 n = e[1];
               return {
                 dataTestId:
                   "maiba-" + String(t).toLowerCase() + "-threads-section",
-                hasUnread: be(n),
+                hasUnread: Se(n),
                 items: n,
                 title: t,
               };
             }),
-            Array.from(ye.entries()).map(function (e) {
+            Array.from(be.entries()).map(function (e) {
               var t = e[0],
                 n = e[1];
               return {
                 dataTestId: "maiba-" + t + "-threads-section",
-                hasUnread: be(n),
+                hasUnread: Se(n),
                 items: n,
                 title: String(t),
               };
@@ -304,23 +308,23 @@ __d(
           [
             {
               dataTestId: "maiba-archived-threads-section",
-              hasUnread: de.some(Ce),
-              items: de.map(h),
+              hasUnread: pe.some(ve),
+              items: pe.map(y),
               title: s._(/*BTDS*/ ""),
             },
           ],
         ];
       return m.jsx(r("MAIBAThreadsBaseSectionList.react"), {
         "data-testid": void 0,
-        groupedSections: Se,
-        hasMore: ae && !S,
-        header: ve
+        groupedSections: Le,
+        hasMore: le && !R,
+        header: Re
           ? m.jsx(r("MAIBAThreadsListEmptyState.react"), {
-              isImageHidden: de.length > 0,
+              isImageHidden: pe.length > 0,
             })
           : null,
-        isLoading: ie,
-        isRefreshing: ne,
+        isLoading: se,
+        isRefreshing: oe,
         keyExtractor: function (t, n) {
           var e, r;
           return t.kind === "recommendation"
@@ -333,30 +337,34 @@ __d(
                   : n)
             : "thread:" + t.thread.external_conversation_id;
         },
-        loadMore: W ? le : O,
-        onRefresh: oe,
+        loadMore: U ? ue : W,
+        onRefresh: ie,
         renderItem: function (t) {
           if (t.kind === "recommendation")
             return m.jsx(r("MAIBARecommendationThreadListItem.react"), {
-              entryPoint: C,
+              entryPoint: b,
               isActive: p === t.notification.conversation_id,
               notification: t.notification,
-              onOpenNewThread: E,
+              onOpenNewThread: k,
             });
           var e = t.thread;
           return m.jsx(r("MAIBAThreadListItem.react"), {
             isActive: p === e.external_conversation_id,
-            isUnread: Ce(e),
+            isUnread: ve(e),
             maibaThreadItem: e,
-            onOpenNewThread: E,
+            onOpenNewThread: k,
             onSelect: function () {
-              return I(e);
+              (p !== e.external_conversation_id &&
+                (D == null ||
+                  D.onSelected == null ||
+                  D.onSelected(e.external_conversation_id)),
+                T(e));
             },
           });
         },
       });
     }
-    ((y.displayName = y.name + " [from " + i.id + "]"), (l.default = y));
+    ((C.displayName = C.name + " [from " + i.id + "]"), (l.default = C));
   },
   226,
 );

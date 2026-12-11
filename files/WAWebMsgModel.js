@@ -347,6 +347,10 @@ __d(
             (e.hasReaction = o("WAWebBaseModel").prop(!1)),
             (e.newsletterAdminProfile = o("WAWebBaseModel").prop(null)),
             (e.newsletterAdminProfileId = o("WAWebBaseModel").prop(null)),
+            (e.resolvedNewsletterAdminProfile =
+              o("WAWebBaseModel").session(null)),
+            (e.newsletterAdminProfileReplacement =
+              o("WAWebBaseModel").session(null)),
             (e.paymentCurrency = o("WAWebBaseModel").prop()),
             (e.paymentAmount1000 = o("WAWebBaseModel").prop()),
             (e.paymentMessageReceiverJid = o("WAWebBaseModel").prop()),

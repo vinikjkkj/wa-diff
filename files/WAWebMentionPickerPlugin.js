@@ -45,6 +45,7 @@ __d(
     "stylex",
     "useWAWebChatValues",
     "useWAWebLexicalTypeAhead",
+    "useWAWebMentionOwnMuseAgentOffer",
     "useWAWebOrgMentionNames",
   ],
   function (t, n, r, o, a, i, l, s) {
@@ -110,7 +111,7 @@ __d(
         p = t.source,
         f = o("LexicalComposerContext").useLexicalComposerContext(),
         D = f[0],
-        N =
+        $ =
           (a = o("useWAWebChatValues").useOptionalChatValues(i, [
             o("WAWebFrontendChatGetters").getGroupMetadata,
             o("WAWebFrontendChatGetters").getAcp2Setting,
@@ -118,26 +119,26 @@ __d(
           ])) != null
             ? a
             : [null, null, null],
-        M = N[0],
-        w = N[1],
-        A = N[2],
-        F = h(!1),
-        O = F[0],
-        B = F[1],
-        W = I(M),
-        q = T(M),
-        U = o("useWAWebLexicalTypeAhead").useTypeAhead(
+        w = $[0],
+        A = $[1],
+        F = $[2],
+        O = h(!1),
+        B = O[0],
+        W = O[1],
+        q = I(w),
+        U = T(w),
+        V = o("useWAWebLexicalTypeAhead").useTypeAhead(
           D,
           o("WAWebRichTextInputConst").AT_SYMBOL,
-          { enabled: W || q, maxQueryLength: R, boundary: !0 },
+          { enabled: q || U, maxQueryLength: R, boundary: !0 },
         ),
-        V = U.leadOffset,
-        H = U.omitQuery,
-        G = U.query,
-        z = U.replaceQuery,
-        j = r("useWAWebOrgMentionNames")(M, G != null && W),
-        K = function (t) {
-          z(
+        H = V.leadOffset,
+        G = V.omitQuery,
+        z = V.query,
+        j = V.replaceQuery,
+        K = r("useWAWebOrgMentionNames")(w, z != null && q),
+        Q = function (t) {
+          j(
             function () {
               return new (o("Lexical").TextNode)(
                 o("WAWebMentionSuggestionsUtils").formatMention(t),
@@ -146,7 +147,7 @@ __d(
             { trailingSpace: !0 },
           );
         },
-        Q = async function () {
+        X = async function () {
           var t = o("WAWebGetMaybeChatById").getMaybeChatById(i);
           if (t == null) {
             o("WALogger").WARN(
@@ -162,7 +163,7 @@ __d(
               t,
               1,
             ),
-            z(
+            j(
               function () {
                 return new (o("WAWebNonJidMentionNode").NonJidMentionNode)({
                   text: "@all",
@@ -175,16 +176,16 @@ __d(
               o("WAWebWamEnumMentionType").MENTION_TYPE.EVERYONE,
             ));
         },
-        X = function (t) {
+        Y = function (t) {
           return (
             t.type === "group" ||
             t.type === "contact" ||
             t.type === "mention_all"
           );
         },
-        Y = function (t) {
+        J = function (t) {
           if (t.type === "mention_all") {
-            Q();
+            X();
             return;
           }
           if (t.type === "contact" || t.type === "group") {
@@ -207,7 +208,7 @@ __d(
                 e,
               );
             else {
-              K(t.id);
+              Q(t.id);
               var n =
                 t.type === "contact"
                   ? o("WAWebWamEnumMentionType").MENTION_TYPE.REGULAR_USER
@@ -219,21 +220,21 @@ __d(
             }
           }
         },
-        J = function (t) {
+        Z = function (t) {
           if (
             !(
               t.type === "contact" &&
               o("WAWebBotUtils").isWidTeeGroupMetaBotFbidWid(t.id)
             ) &&
-            X(t)
+            Y(t)
           ) {
             if (t.type === "mention_all") {
-              Y(t);
+              J(t);
               return;
             }
             if (t.type !== "contact" && t.type !== "group") return;
             var e = t;
-            if (x(e.id)) {
+            if (P(e.id)) {
               var a,
                 l = o("WAWebGetMaybeChatById").getMaybeChatById(i);
               if (l == null) {
@@ -257,7 +258,7 @@ __d(
                   botEntryPoint: o("WAWebBotLogging").BotEntryPointType.Invoke,
                   chat: l,
                   wamEntryPoint:
-                    M != null
+                    w != null
                       ? o("WAWebWamEnumBotEntryPointType").BOT_ENTRY_POINT_TYPE
                           .INVOKE_META_AI_GROUP
                       : o("WAWebWamEnumBotEntryPointType").BOT_ENTRY_POINT_TYPE
@@ -267,16 +268,16 @@ __d(
                   },
                 })
                 .then(function () {
-                  Y(e);
+                  J(e);
                 })
                 .catch(r("WAWebNoop"));
-            } else Y(e);
+            } else J(e);
           }
         },
-        Z = function () {
-          H();
+        ee = function () {
+          G();
         },
-        ee = function (t, n) {
+        te = function (t, n) {
           switch (t.type) {
             case "contact": {
               var e = t,
@@ -284,11 +285,11 @@ __d(
                 u = o(
                   "WAWebLimitSharingUIUtils",
                 ).isLimitSharingReceiverEnabledForUsersFor(
-                  { acp2Setting: w, chatId: i, limitSharing: A },
+                  { acp2Setting: A, chatId: i, limitSharing: F },
                   [e.id],
                 ),
                 c = a || u;
-              return x(e.id) &&
+              return P(e.id) &&
                 !o("WAWebBotTos").hasSeenMasterBotTos() &&
                 !o("WAWebBotTos").hasSeenInvokeTos() &&
                 !c
@@ -302,7 +303,7 @@ __d(
                       theme: null,
                       selected: n,
                       disabled: c,
-                      disabledCTA: $(a, u),
+                      disabledCTA: N(a, u),
                       elevatedPushNamesEnabled: l,
                     },
                     e.contact.id.toString(),
@@ -333,12 +334,13 @@ __d(
                 {
                   contact: f.contact,
                   chatId: i,
+                  confirmBeforeAdd: f.confirmBeforeAdd,
                   term: f.query,
                   theme: null,
                   selected: n,
                   elevatedPushNamesEnabled: l,
                   onAddConfirmed: function (t) {
-                    (B(!1), K(t.id));
+                    (W(!1), Q(t.id));
                     var e = o("WAWebGetMaybeChatById").getMaybeChatById(i);
                     if (e == null) {
                       o("WALogger").WARN(
@@ -358,10 +360,10 @@ __d(
                     );
                   },
                   onAddCancelled: function () {
-                    (B(!1), D.focus());
+                    (W(!1), D.focus());
                   },
                   onAddDialogShown: function () {
-                    B(!0);
+                    W(!0);
                   },
                 },
                 f.contact.id.toString(),
@@ -393,14 +395,14 @@ __d(
               );
           }
         },
-        te = g(
+        ne = g(
           function () {
             var e = o(
               "WAWebTextStatusGatingUtils",
             ).receiveTextStatusForNewSurfacesEnabled()
               ? v
               : b;
-            if (G == null || M == null) return null;
+            if (z == null || w == null) return null;
             var t = D.getEditorState().read(function () {
               var e = o("WAWebLexicalUtils").$getRangeSelection();
               if (!e) return !1;
@@ -409,30 +411,30 @@ __d(
             });
             if (t) return null;
             var n = [],
-              r = W && q;
-            (M == null ? void 0 : M.id) != null &&
-              P({ groupMetadata: M, query: G, source: p }) &&
+              r = q && U;
+            (w == null ? void 0 : w.id) != null &&
+              M({ groupMetadata: w, query: z, source: p }) &&
               n.push({
                 type: "mention_all",
                 selectable: !0,
                 index: n.length,
                 itemKey: "mention-all",
                 height: e,
-                contentKey: G,
-                id: M.id,
-                query: G,
+                contentKey: z,
+                id: w.id,
+                query: z,
               });
             var a = [];
-            W &&
-              ((a = o("WAWebMentionsPluginUtil").getUserResults(G, M, j)),
+            q &&
+              ((a = o("WAWebMentionsPluginUtil").getUserResults(z, w, K)),
               p === "forward-append-message" &&
                 (a = a.filter(function (e) {
                   return !e.id.isBot();
                 })));
             var i = [];
-            q &&
-              M != null &&
-              (i = o("WAWebMentionsPluginUtil").getSubgroupResults(G, M));
+            U &&
+              w != null &&
+              (i = o("WAWebMentionsPluginUtil").getSubgroupResults(z, w));
             var l = Math.min(i.length, k),
               s = r && l !== 0 ? 1 : 0,
               u = E - n.length - l - s,
@@ -459,9 +461,9 @@ __d(
                     id: t.id,
                     height: e,
                     itemKey: t.id.toString(),
-                    contentKey: G,
+                    contentKey: z,
                     index: _ + n,
-                    query: G,
+                    query: z,
                   };
                 }),
               );
@@ -488,32 +490,32 @@ __d(
                     id: t.id,
                     height: e,
                     itemKey: t.id.toString(),
-                    contentKey: G,
+                    contentKey: z,
                     index: h + n,
-                    query: G,
+                    query: z,
                   };
                 }),
               );
             }
             return n.length ? n : null;
           },
-          [G, M, D, j, W, q, p],
+          [z, w, D, K, q, U, p],
         ),
-        ne = g(
+        re = g(
           function () {
             if (
               !o("WAWebABProps").getABPropConfigValue(
                 "enhanced_mention_suggestions_non_group_members_enabled",
               ) ||
-              M == null ||
+              w == null ||
               p !== "chat-composer" ||
-              o("WAWebGroupMetadataGetters").getGroupType(M) ===
+              o("WAWebGroupMetadataGetters").getGroupType(w) ===
                 o("WAWebGroupType").GroupType.LINKED_ANNOUNCEMENT_GROUP ||
-              !M.participants.canAdd()
+              !w.participants.canAdd()
             )
               return !1;
-            var e = M.parentGroup;
-            if (e != null && !M.participants.iAmAdmin()) {
+            var e = w.parentGroup;
+            if (e != null && !w.participants.iAmAdmin()) {
               var t = r("WAWebGroupMetadataCollection").get(e),
                 n = o(
                   "WAWebCommunityAnnouncementGroupUtils",
@@ -527,12 +529,15 @@ __d(
             }
             return !0;
           },
-          [M, p],
+          [w, p],
         ),
-        re = g(
+        oe = x(i, z, re, ne),
+        ae = oe[0],
+        ie = oe[1],
+        le = g(
           function () {
-            if (G == null || !ne) return !1;
-            var e = r("countWhere")(te != null ? te : [], function (e) {
+            if (z == null || !re) return !1;
+            var e = r("countWhere")(ne != null ? ne : [], function (e) {
               return e.selectable;
             });
             if (e > 0) return !1;
@@ -543,26 +548,26 @@ __d(
             var n = o("WAWebABProps").getABPropConfigValue(
               "enhanced_mention_suggestions_min_mention_char_count",
             );
-            return !(n > 0 && G.length < n);
+            return !(n > 0 && z.length < n);
           },
-          [G, ne, te],
+          [z, re, ne],
         ),
-        oe = g(
+        se = g(
           function () {
-            return !re || M == null
+            return !le || w == null
               ? null
-              : o("WAWebMentionsPluginUtil").getNonParticipantCandidates(M);
+              : o("WAWebMentionsPluginUtil").getNonParticipantCandidates(w);
           },
-          [re, M],
+          [le, w],
         ),
-        ae = g(
+        ue = g(
           function () {
-            if (G == null || oe == null) return null;
+            if (z == null || se == null) return null;
             var e = o("WAWebABProps").getABPropConfigValue(
               "enhanced_mention_limit",
             );
             if (e <= 0) return null;
-            var t = o("WAWebMentionsPluginUtil").filterContactsByQuery(G, oe);
+            var t = o("WAWebMentionsPluginUtil").filterContactsByQuery(z, se);
             if (t.length === 0) return null;
             var n = o(
                 "WAWebTextStatusGatingUtils",
@@ -585,32 +590,35 @@ __d(
                 id: e.id,
                 height: n,
                 itemKey: "non-participant-" + e.id.toString(),
-                contentKey: G,
+                contentKey: z,
                 index: t + 1,
-                query: G,
+                query: z,
               };
             });
             return (r.push.apply(r, a), r);
           },
-          [G, oe],
+          [z, se],
         ),
-        ie = g(
+        ce = g(
           function () {
-            if (te == null && ae == null) return null;
             var e = [];
-            if ((te != null && e.push.apply(e, te), ae != null)) {
-              var t = ae.filter(function (e) {
+            if (
+              (ne != null && e.push.apply(e, ne),
+              e.push.apply(e, ae),
+              ue != null)
+            ) {
+              var t = ue.filter(function (e) {
                 return e.type !== "non_participant_separator";
               });
               e.push.apply(e, t);
             }
             return e.length > 0 ? e : null;
           },
-          [te, ae],
+          [ne, ae, ue],
         ),
-        le = O
+        de = B
           ? []
-          : (ie != null ? ie : []).map(function (e) {
+          : (ce != null ? ce : []).map(function (e) {
               var t,
                 n =
                   e.type === "contact_header" ||
@@ -620,10 +628,10 @@ __d(
                     o("WAWebBotUtils").isWidTeeGroupMetaBotFbidWid(e.id));
               return {
                 renderFn: function (n) {
-                  return ee(e, n);
+                  return te(e, n);
                 },
                 onSelect: function () {
-                  return J(e);
+                  return Z(e);
                 },
                 width: 360,
                 height: (t = e.height) != null ? t : b,
@@ -631,24 +639,67 @@ __d(
                 disabled: n,
               };
             }),
-        se = le.findIndex(function (e) {
+        me = de.findIndex(function (e) {
           return e.skipKeyboardNav === !1;
         });
-      return _.jsx(r("WAWebLexicalTypeAheadList.react"), {
-        leadOffset: V,
-        items: le,
-        onCancel: Z,
-        startingIndex: se,
+      return _.jsxs(_.Fragment, {
+        children: [
+          ie,
+          _.jsx(r("WAWebLexicalTypeAheadList.react"), {
+            leadOffset: H,
+            items: de,
+            onCancel: ee,
+            startingIndex: me,
+          }),
+        ],
       });
     }
     D.displayName = D.name + " [from " + i.id + "]";
-    function x(e) {
+    function x(e, t, n, o) {
+      var a = r("useWAWebMentionOwnMuseAgentOffer")(e, t, n, o),
+        i = a[0],
+        l = a[1],
+        s = g(
+          function () {
+            return $(e, t, i);
+          },
+          [e, t, i],
+        );
+      return [s, l];
+    }
+    function $(e, t, n) {
+      return t == null ||
+        n == null ||
+        !n.chatId.equals(e) ||
+        o("WAWebMentionsPluginUtil").filterContactsByQuery(t, [n.contact])
+          .length === 0
+        ? []
+        : [
+            {
+              type: "non_participant_contact",
+              selectable: !0,
+              contact: n.contact,
+              confirmBeforeAdd: n.confirmBeforeAdd,
+              id: n.contact.id,
+              height: o(
+                "WAWebTextStatusGatingUtils",
+              ).receiveTextStatusForNewSurfacesEnabled()
+                ? v
+                : b,
+              itemKey: "non-participant-" + n.contact.id.toString(),
+              contentKey: t,
+              index: 0,
+              query: t,
+            },
+          ];
+    }
+    function P(e) {
       return e.isBot()
         ? o("WAWebBotUtils").isMetaAiBot(e) ||
             !o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled()
         : !1;
     }
-    function $(e, t) {
+    function N(e, t) {
       return e
         ? _.jsx("div", { className: "xhslqc4", children: s._(/*BTDS*/ "") })
         : t
@@ -658,8 +709,8 @@ __d(
             })
           : null;
     }
-    $.displayName = $.name + " [from " + i.id + "]";
-    function P(e) {
+    N.displayName = N.name + " [from " + i.id + "]";
+    function M(e) {
       var t,
         n,
         r = e.groupMetadata,

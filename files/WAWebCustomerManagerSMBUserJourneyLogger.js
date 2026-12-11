@@ -7,6 +7,7 @@ __d(
     "WAWebCustomerManagerEntryExitJourneyEvents",
     "WAWebCustomerManagerFilterJourneyEvents",
     "WAWebCustomerManagerListJourneyEvents",
+    "WAWebCustomerManagerOnboardingJourneyEvents",
     "WAWebCustomerManagerPipelineJourneyEvents",
     "WAWebCustomerManagerProfileJourneyEvents",
     "WAWebCustomerManagerTrialJourneyEvents",
@@ -262,6 +263,9 @@ __d(
           (t.clickChat = function (t) {
             o("WAWebCustomerManagerListJourneyEvents").clickChat(t);
           }),
+          (t.clickCall = function (t, n) {
+            o("WAWebCustomerManagerListJourneyEvents").clickCall(t, n);
+          }),
           (t.clickRowSelectCheckbox = function (t) {
             o("WAWebCustomerManagerListJourneyEvents").clickRowSelectCheckbox(
               t,
@@ -343,14 +347,21 @@ __d(
           (t.dismissActionsMenu = function () {
             o("WAWebCustomerManagerListJourneyEvents").dismissActionsMenu();
           }),
-          (t.listChangeResult = function (t) {
-            o("WAWebCustomerManagerListJourneyEvents").listChangeResult(t);
+          (t.listChange = function (t, n) {
+            o("WAWebCustomerManagerListJourneyEvents").listChange(t, n);
           }),
-          (t.filterApply = function (t, n) {
-            o("WAWebCustomerManagerFilterJourneyEvents").filterApply(t, n);
+          (t.listChangeResult = function (t, n) {
+            o("WAWebCustomerManagerListJourneyEvents").listChangeResult(t, n);
           }),
-          (t.filterResultView = function (t, n) {
-            o("WAWebCustomerManagerFilterJourneyEvents").filterResultView(t, n);
+          (t.filterApply = function (t, n, r) {
+            o("WAWebCustomerManagerFilterJourneyEvents").filterApply(t, n, r);
+          }),
+          (t.filterResultView = function (t, n, r) {
+            o("WAWebCustomerManagerFilterJourneyEvents").filterResultView(
+              t,
+              n,
+              r,
+            );
           }),
           (t.editColumnReorderDrag = function (t, n) {
             o("WAWebCustomerManagerColumnJourneyEvents").editColumnReorderDrag(
@@ -582,16 +593,29 @@ __d(
               r,
             );
           }),
-          (t.customerFieldSaveResult = function (t, n) {
+          (t.customerFieldSaveClick = function (t, n, r) {
             o(
               "WAWebCustomerManagerProfileJourneyEvents",
-            ).customerFieldSaveResult(t, n);
+            ).customerFieldSaveClick(t, n, r);
           }),
-          (t.noteSaveClick = function (t) {
-            o("WAWebCustomerManagerProfileJourneyEvents").noteSaveClick(t);
+          (t.customerFieldSaveResult = function (t, n, r) {
+            o(
+              "WAWebCustomerManagerProfileJourneyEvents",
+            ).customerFieldSaveResult(t, n, r);
           }),
-          (t.noteSaveResult = function (t) {
-            o("WAWebCustomerManagerProfileJourneyEvents").noteSaveResult(t);
+          (t.noteSaveClick = function (t, n) {
+            t == null
+              ? o(
+                  "WAWebCustomerManagerProfileJourneyEvents",
+                ).contactInfoNoteSaveClick(n)
+              : o("WAWebCustomerManagerProfileJourneyEvents").noteSaveClick(n);
+          }),
+          (t.noteSaveResult = function (t, n) {
+            t == null
+              ? o(
+                  "WAWebCustomerManagerProfileJourneyEvents",
+                ).contactInfoNoteSaveResult(n)
+              : o("WAWebCustomerManagerProfileJourneyEvents").noteSaveResult(n);
           }),
           (t.viewTrialNux = function (t) {
             o("WAWebCustomerManagerTrialJourneyEvents").viewTrialNux(t);
@@ -666,6 +690,26 @@ __d(
             o(
               "WAWebCustomerManagerTrialJourneyEvents",
             ).clickMetaOnePhoneSignupHelp(t);
+          }),
+          (t.onboardingStart = function (t) {
+            o("WAWebCustomerManagerOnboardingJourneyEvents").onboardingStart(t);
+          }),
+          (t.onboardingView = function (t, n) {
+            o("WAWebCustomerManagerOnboardingJourneyEvents").onboardingView(
+              t,
+              n,
+            );
+          }),
+          (t.onboardingAction = function (t, n) {
+            o("WAWebCustomerManagerOnboardingJourneyEvents").onboardingAction(
+              t,
+              n,
+            );
+          }),
+          (t.onboardingErrorView = function (t, n) {
+            o(
+              "WAWebCustomerManagerOnboardingJourneyEvents",
+            ).onboardingErrorView(t, n);
           }),
           (t.accessStateLoadFailed = function (t) {
             o("WAWebCustomerManagerTrialJourneyEvents").accessStateLoadFailed(

@@ -6,6 +6,7 @@ __d(
     "WATimeUtils",
     "WAWebContactManagerHiddenError",
     "WAWebCustomerManagerSMBUserJourneyLogger",
+    "WAWebCustomerManagerVisibilityQpl",
     "WAWebSetContactManagerHiddenAction",
     "WAWebToast.react",
     "WAWebToastManager",
@@ -18,33 +19,38 @@ __d(
       c = u || (u = o("react"));
     function d(t, n, a) {
       var i = n ? "hide_contact" : "unhide_contact",
-        l = o("WATimeUtils").monotonicTime();
+        l = o("WATimeUtils").monotonicTime(),
+        u = o(
+          "WAWebCustomerManagerVisibilityQpl",
+        ).startCustomerManagerVisibilitySave(t.metadataJid, n);
       o("WAWebSetContactManagerHiddenAction")
         .setContactManagerHidden(t.metadataJid, n)
         .then(function () {
-          (o(
-            "WAWebCustomerManagerSMBUserJourneyLogger",
-          ).CustomerManagerUserJourneyLogger.hideContactResult(i, {
-            action_status: "success",
-            duration_ms: o("WATimeUtils").monotonicTimeSince(l),
-            error_name: null,
-            failure_reason: null,
-          }),
+          (u == null || u.confirm(),
+            o(
+              "WAWebCustomerManagerSMBUserJourneyLogger",
+            ).CustomerManagerUserJourneyLogger.hideContactResult(i, {
+              action_status: "success",
+              duration_ms: o("WATimeUtils").monotonicTimeSince(l),
+              error_name: null,
+              failure_reason: null,
+            }),
             a());
         })
         .catch(function (t) {
-          (o(
-            "WAWebCustomerManagerSMBUserJourneyLogger",
-          ).CustomerManagerUserJourneyLogger.hideContactResult(i, {
-            action_status: "failure",
-            duration_ms: o("WATimeUtils").monotonicTimeSince(l),
-            error_name: r("getErrorSafe")(t).name,
-            failure_reason:
-              t instanceof
-              o("WAWebContactManagerHiddenError").ContactManagerHiddenError
-                ? t.reason
-                : null,
-          }),
+          (u == null || u.fail(t),
+            o(
+              "WAWebCustomerManagerSMBUserJourneyLogger",
+            ).CustomerManagerUserJourneyLogger.hideContactResult(i, {
+              action_status: "failure",
+              duration_ms: o("WATimeUtils").monotonicTimeSince(l),
+              error_name: r("getErrorSafe")(t).name,
+              failure_reason:
+                t instanceof
+                o("WAWebContactManagerHiddenError").ContactManagerHiddenError
+                  ? t.reason
+                  : null,
+            }),
             o("WALogger")
               .WARN(
                 e ||

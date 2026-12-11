@@ -39,11 +39,20 @@ __d(
         )
       );
     }
+    function m() {
+      return (
+        e() &&
+        o("WAWebABProps").getABPropConfigValue(
+          "sound_stickers_channels_send_enabled",
+        )
+      );
+    }
     ((l.isSoundStickerConsumptionEnabled = e),
       (l.isSoundStickerCreationEnabled = s),
       (l.isSoundStickerPlaybackEnabled = u),
       (l.isStickerPackSoundEnabled = c),
-      (l.isChannelStickerPackSoundEnabled = d));
+      (l.isChannelStickerPackSoundEnabled = d),
+      (l.isChannelSoundStickerSendingEnabled = m));
   },
   98,
 );

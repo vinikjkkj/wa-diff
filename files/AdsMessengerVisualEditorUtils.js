@@ -39,19 +39,20 @@ __d(
     "use strict";
     var e,
       u = e || (e = o("react"));
-    function c(e, t, n, a, i, l) {
-      var s = o(
+    function c(e, t, n, a, i, l, s) {
+      var u = o(
         "ClickToMessageCTMPerformanceFeatureGating",
-      ).isEligibleForLeveragingInboxFAQsInAM(t, e, i, l);
+      ).isEligibleForLeveragingInboxFAQsInAM(t, e, i, l, s);
       return r("AdsGetStandardTemplateDefaultJSONHelper")(
         e,
         t,
         i === "messenger" ? l : null,
         n,
         a,
-        s,
+        u,
         void 0,
         i,
+        s,
       );
     }
     function d(e, t) {
@@ -244,7 +245,7 @@ __d(
       });
     }
     b.displayName = b.name + " [from " + i.id + "]";
-    function v(e, t, n, o, a) {
+    function v(e, t, n, o, a, i) {
       if (t)
         try {
           return JSON.parse(t);
@@ -256,6 +257,10 @@ __d(
             null,
             null,
             a,
+            void 0,
+            void 0,
+            void 0,
+            i,
           );
         }
       else
@@ -266,6 +271,10 @@ __d(
           null,
           null,
           a,
+          void 0,
+          void 0,
+          void 0,
+          i,
         );
     }
     function S(e, t) {
@@ -300,11 +309,11 @@ __d(
                 : o("AdsMessengerPartialAutomatedCreationTypes")
                     .CreateNewSelectorValue.CREATE_NEW;
     }
-    function L(e, t, n, o, a) {
+    function L(e, t, n, o, a, i) {
       return (
         n === void 0 && (n = r("AdsMessengerJSONMediaFormatType").IMAGE),
         o === void 0 && (o = r("AdCampaignDestination").MESSENGER),
-        k(e, t, n, o, a)
+        k(e, t, n, o, a, i)
       );
     }
     function E(e) {
@@ -316,94 +325,101 @@ __d(
         return { title: e, content_type: "text" };
       });
     }
-    function k(e, t, n, a, i) {
-      var l, s, u, c, d, m, p, _, f, g, h, y, C, b, v;
+    function k(e, t, n, a, i, l) {
+      var s, u, c, d, m, p, _, f, g, h, y, C, b, v, S;
       n === void 0 && (n = r("AdsMessengerJSONMediaFormatType").IMAGE);
-      var S = I(e),
-        R = o("AdsGetDefaultIceBreakers").getDefaultIceBreakers(e, a),
-        L = o("AdsGetDefaultGreetingText").getDefaultGreetingText(e, a),
-        k = E(S),
-        T =
+      var R = I(e),
+        L = o("AdsGetDefaultIceBreakers").getDefaultIceBreakers(
+          e,
+          a,
+          void 0,
+          void 0,
+          void 0,
+          l,
+        ),
+        k = o("AdsGetDefaultGreetingText").getDefaultGreetingText(e, a),
+        T = E(R),
+        D =
           a === r("AdCampaignDestination").WHATSAPP
-            ? ((u = {}),
-              (u.text_format =
-                ((s = {}),
-                (s.customer_action_type = r(
+            ? ((c = {}),
+              (c.text_format =
+                ((u = {}),
+                (u.customer_action_type = r(
                   "AdsMessengerVisualEditorCustomerActionType",
                 ).ICE_BREAKERS),
-                (s.message = ((l = {}), (l.ice_breakers = R), (l.text = L), l)),
-                s)),
-              u)
-            : ((b = {}),
-              (b.image_format =
-                ((_ = {}),
-                (_.customer_action_type = r(
+                (u.message = ((s = {}), (s.ice_breakers = L), (s.text = k), s)),
+                u)),
+              c)
+            : ((v = {}),
+              (v.image_format =
+                ((f = {}),
+                (f.customer_action_type = r(
                   "AdsMessengerVisualEditorCustomerActionType",
                 ).QUICK_REPLIES),
-                (_.message =
-                  ((p = {}),
-                  (p.attachment =
-                    ((m = {}),
-                    (m.type = "template"),
-                    (m.payload =
-                      ((d = {}),
-                      (d.template_type = r(
+                (f.message =
+                  ((_ = {}),
+                  (_.attachment =
+                    ((p = {}),
+                    (p.type = "template"),
+                    (p.payload =
+                      ((m = {}),
+                      (m.template_type = r(
                         "AdsMessengerJSONTemplateType",
                       ).GENERIC),
-                      (d.elements = [
-                        ((c = {}), (c.title = ""), (c.buttons = []), c),
+                      (m.elements = [
+                        ((d = {}), (d.title = ""), (d.buttons = []), d),
                       ]),
-                      d)),
-                    m)),
-                  (p.quick_replies = k),
-                  (p.text = L),
-                  p)),
-                _)),
-              (b.text_format =
-                ((g = {}),
-                (g.customer_action_type = r(
+                      m)),
+                    p)),
+                  (_.quick_replies = T),
+                  (_.text = k),
+                  _)),
+                f)),
+              (v.text_format =
+                ((h = {}),
+                (h.customer_action_type = r(
                   "AdsMessengerVisualEditorCustomerActionType",
                 ).QUICK_REPLIES),
-                (g.message =
-                  ((f = {}), (f.quick_replies = k), (f.text = L), f)),
-                g)),
-              (b.video_format =
-                ((C = {}),
-                (C.customer_action_type = r(
+                (h.message =
+                  ((g = {}), (g.quick_replies = T), (g.text = k), g)),
+                h)),
+              (v.video_format =
+                ((b = {}),
+                (b.customer_action_type = r(
                   "AdsMessengerVisualEditorCustomerActionType",
                 ).QUICK_REPLIES),
-                (C.message =
-                  ((y = {}),
-                  (y.attachment =
-                    ((h = {}),
-                    (h.type = r("AdsMessengerJSONMediaFormatType").VIDEO),
-                    (h.payload = {}),
-                    h)),
-                  (y.quick_replies = k),
-                  (y.text = L),
-                  y)),
-                C)),
-              (b.is_eligible_for_customized_greeting = !1),
-              b),
-        D = babelHelpers.extends(
-          ((v = {}),
-          (v.type = "VISUAL_EDITOR"),
-          (v.version = 2),
-          (v.landing_screen_type = r(
+                (b.message =
+                  ((C = {}),
+                  (C.attachment =
+                    ((y = {}),
+                    (y.type = r("AdsMessengerJSONMediaFormatType").VIDEO),
+                    (y.payload = {}),
+                    y)),
+                  (C.quick_replies = T),
+                  (C.text = k),
+                  C)),
+                b)),
+              (v.is_eligible_for_customized_greeting = !1),
+              v),
+        x = babelHelpers.extends(
+          ((S = {}),
+          (S.type = "VISUAL_EDITOR"),
+          (S.version = 2),
+          (S.landing_screen_type = r(
             "AdsMessengerVisualEditorLandingScreenType",
           ).WELCOME_MESSAGE),
-          (v.media_type = n),
-          (v.user_edit = !1),
-          (v.surface = t),
-          v),
-          T,
+          (S.media_type = n),
+          (S.user_edit = !1),
+          (S.surface = t),
+          S),
+          D,
         );
       return (
         o(
           "ClickToMessageCTMPerformanceFeatureGating",
         ).enableCTMPersonalizedIcebreakers(i) &&
-          (D.personalized_icebreakers_enabled = !0),
-        D
+          (x.personalized_icebreakers_enabled = !0),
+        x
       );
     }
     function I(e) {

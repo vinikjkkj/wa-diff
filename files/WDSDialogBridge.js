@@ -5,20 +5,33 @@ __d(
     "WDSDialogDismissRegistry",
     "WDSPresentationObservers",
     "getErrorSafe",
+    "tabbable",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
       s = 150,
-      u = "[data-wds-dialog-overlay]";
-    function c(e, t, n) {
+      u = "[data-wds-dialog-overlay]",
+      c = "[data-wds-dialog-content]",
+      d = '[aria-modal="true"]';
+    function m(e) {
+      return e.closest(c);
+    }
+    function p(e) {
+      var t = e.querySelector(d);
+      return t != null && o("tabbable").isFocusable(t) ? t : e;
+    }
+    function _(e, t) {
+      return t === e || (t != null && t === e.querySelector(d));
+    }
+    function f(e, t, n) {
       n == null
         ? e(t.element)
         : n.openOptions == null
           ? e(t.element, t.returnFocusTo, !0)
           : e(t.element, t.returnFocusTo, !0, n.openOptions);
     }
-    function d(e) {
+    function g(e) {
       e === void 0 &&
         (e = o("WDSDialogDismissRegistry").createWDSDialogDismissRegistry());
       var t = null,
@@ -28,52 +41,52 @@ __d(
         i = null,
         l = 0,
         u = !1,
-        d = 0,
-        p = null,
-        _ = new Set(),
-        f = !1;
-      function g() {
+        c = 0,
+        d = null,
+        m = new Set(),
+        p = !1;
+      function _() {
         l++;
       }
-      function h() {
-        ((p = d), b());
+      function g() {
+        ((d = c), b());
       }
       function y() {
-        return d > 0 && p !== d;
+        return c > 0 && d !== c;
       }
       function C(e) {
         return (
-          _.add(e),
+          m.add(e),
           function () {
-            _.delete(e);
+            m.delete(e);
           }
         );
       }
       function b() {
         var e = y();
-        if (e !== f) {
-          f = e;
-          for (var t of _)
+        if (e !== p) {
+          p = e;
+          for (var t of m)
             try {
               t();
             } catch (e) {
-              m(e);
+              h(e);
             }
         }
       }
       function v(e, n) {
-        (l++, d++, (u = !0));
+        (l++, c++, (u = !0));
         var s = i;
         i = n;
         try {
           ((a = o("WDSPresentationObservers").captureWDSPresentationContext()),
-            t != null ? c(t, e, n) : (r = e));
+            t != null ? f(t, e, n) : (r = e));
         } finally {
           (s == null || s.onClose(), b());
         }
       }
       function S(t) {
-        (g(), (u = !1), h());
+        (_(), (u = !1), g());
         var o = i;
         ((i = null),
           e.clearDialogDismissHandler(),
@@ -116,29 +129,29 @@ __d(
           return S();
         },
         getWDSDialogOpenCount: function () {
-          return d;
+          return c;
         },
         isWDSDialogOpen: y,
         subscribeToWDSDialogOpenState: C,
         closeWDSDialogThen: function (t, n) {
-          d !== t ||
-            p === t ||
+          c !== t ||
+            d === t ||
             (S(),
             self.setTimeout(function () {
-              d === t && n();
+              c === t && n();
             }, s));
         },
-        noteDialogClosed: h,
-        noteHostDismissRequest: g,
-        registerDialogManager: function (a, s, d) {
+        noteDialogClosed: g,
+        noteHostDismissRequest: _,
+        registerDialogManager: function (a, s, c) {
           if (((t = a), (n = s), r != null)) {
             var o = r;
-            ((r = null), c(a, o, i));
-          } else d === !0 && (l++, (u = !0), (p = null), b());
+            ((r = null), f(a, o, i));
+          } else c === !0 && (l++, (u = !0), (d = null), b());
           return function () {
             if (!(t !== a || n !== s)) {
-              (g(),
-                h(),
+              (_(),
+                g(),
                 (u = !1),
                 (t = null),
                 (n = null),
@@ -154,7 +167,7 @@ __d(
         },
       };
     }
-    function m(t) {
+    function h(t) {
       try {
         o("WALogger")
           .ERROR(
@@ -167,33 +180,36 @@ __d(
           .sendLogs("wds-dialog-open-state-listener-error");
       } catch (e) {}
     }
-    var p = d(o("WDSDialogDismissRegistry").defaultWDSDialogDismissRegistry),
-      _ = p.captureWDSDialogRequestCheckpoint,
-      f = p.closeWDSDialog,
-      g = p.closeWDSDialogThen,
-      h = p.getWDSDialogOpenCount,
-      y = p.isWDSDialogOpen,
-      C = p.noteDialogClosed,
-      b = p.openWDSDialog,
-      v = p.openWDSDialogWithLifetime,
-      S = p.registerDialogManager,
-      R = p.subscribeToWDSDialogOpenState,
-      L = p.takeOpenedDialogPresentationContext;
+    var y = g(o("WDSDialogDismissRegistry").defaultWDSDialogDismissRegistry),
+      C = y.captureWDSDialogRequestCheckpoint,
+      b = y.closeWDSDialog,
+      v = y.closeWDSDialogThen,
+      S = y.getWDSDialogOpenCount,
+      R = y.isWDSDialogOpen,
+      L = y.noteDialogClosed,
+      E = y.openWDSDialog,
+      k = y.openWDSDialogWithLifetime,
+      I = y.registerDialogManager,
+      T = y.subscribeToWDSDialogOpenState,
+      D = y.takeOpenedDialogPresentationContext;
     ((l.DIALOG_EXIT_ANIMATION_DURATION = s),
       (l.WDS_DIALOG_OVERLAY_SELECTOR = u),
-      (l.createWDSDialogBridge = d),
-      (l.defaultWDSDialogBridge = p),
-      (l.captureWDSDialogRequestCheckpoint = _),
-      (l.closeWDSDialog = f),
-      (l.closeWDSDialogThen = g),
-      (l.getWDSDialogOpenCount = h),
-      (l.isWDSDialogOpen = y),
-      (l.noteDialogClosed = C),
-      (l.openWDSDialog = b),
-      (l.openWDSDialogWithLifetime = v),
-      (l.registerDialogManager = S),
-      (l.subscribeToWDSDialogOpenState = R),
-      (l.takeOpenedDialogPresentationContext = L));
+      (l.getWDSDialogContentContainer = m),
+      (l.getWDSDialogFocusFallback = p),
+      (l.isWDSDialogFocusPlaceholder = _),
+      (l.createWDSDialogBridge = g),
+      (l.defaultWDSDialogBridge = y),
+      (l.captureWDSDialogRequestCheckpoint = C),
+      (l.closeWDSDialog = b),
+      (l.closeWDSDialogThen = v),
+      (l.getWDSDialogOpenCount = S),
+      (l.isWDSDialogOpen = R),
+      (l.noteDialogClosed = L),
+      (l.openWDSDialog = E),
+      (l.openWDSDialogWithLifetime = k),
+      (l.registerDialogManager = I),
+      (l.subscribeToWDSDialogOpenState = T),
+      (l.takeOpenedDialogPresentationContext = D));
   },
   98,
 );

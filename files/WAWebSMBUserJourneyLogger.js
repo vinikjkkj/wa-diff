@@ -22,6 +22,9 @@ __d(
         }
         var t = e.prototype;
         return (
+          (t.getSessionId = function () {
+            return this.$1;
+          }),
           (t.setEntryPoint = function (t, n) {
             (this.$4.delete(n), this.$3.set(n, t));
           }),

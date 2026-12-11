@@ -478,62 +478,61 @@ __d(
           i = t.callToActionType,
           l = t.campaignGroupPromotedPageID,
           s = t.objective,
-          u = t.page,
-          c = t.prefillPhoneNumber,
-          d = t.prefillPhoneNumberSource,
-          m = t.promotedObjectType,
-          f = t.specPlugin,
-          g = o("AdsAdgroupSpecUtils").isCTALinkCustomizable(
+          u = t.prefillPhoneNumber,
+          c = t.prefillPhoneNumberSource,
+          d = t.promotedObjectType,
+          m = t.specPlugin,
+          f = o("AdsAdgroupSpecUtils").isCTALinkCustomizable(
             n,
             s,
             l,
-            m,
-            p(n, f),
+            d,
+            p(n, m),
           );
         if (i === "DIAL_CODE" && e != null) {
-          var h = o("AdsUssdCodeUtils").getAdAccountDefaultUSSDCodeLink(
+          var g = o("AdsUssdCodeUtils").getAdAccountDefaultUSSDCodeLink(
             e.account_id,
           );
           return _({
-            link: r("isTruthy")(h) ? h : void 0,
+            link: r("isTruthy")(g) ? g : void 0,
             adgroup: n,
-            specPlugin: f,
+            specPlugin: m,
           });
         }
-        if (!g && r("isFalsey")(a))
-          return _({ link: void 0, adgroup: n, specPlugin: f });
-        if (r("isTruthy")(a)) return _({ link: a, adgroup: n, specPlugin: f });
-        var y = o("AdsLocalAwarenessUtils").isDynamicLocalAwareness(s, l);
-        if (i === "CALL_NOW" && !y) {
-          var C;
+        if (!f && r("isFalsey")(a))
+          return _({ link: void 0, adgroup: n, specPlugin: m });
+        if (r("isTruthy")(a)) return _({ link: a, adgroup: n, specPlugin: m });
+        var h = o("AdsLocalAwarenessUtils").isDynamicLocalAwareness(s, l);
+        if (i === "CALL_NOW" && !h) {
+          var y;
           if (
             (r("AdsInterfacesLogger").log({
               eventName: "call_ads_phone_number_prefill_eligible",
-              data: ((C = {}), (C.objective = s), C),
+              data: ((y = {}), (y.objective = s), y),
             }),
-            r("isTruthy")(c))
+            r("isTruthy")(u))
           ) {
-            var b, v, S;
+            var C, b, v;
             return (
               r("AdsInterfacesLogger").log({
                 eventName: "call_ads_phone_number_prefill_success",
                 data: babelHelpers.extends(
-                  ((v = {}),
-                  (v.objective = s),
-                  (v.page_id =
-                    (b = n.creative) == null ||
-                    (b = b.object_story_spec) == null
+                  ((b = {}),
+                  (b.objective = s),
+                  (b.page_id =
+                    (C = n.creative) == null ||
+                    (C = C.object_story_spec) == null
                       ? void 0
-                      : b.page_id),
-                  v),
-                  d != null ? ((S = {}), (S.source = d), S) : {},
+                      : C.page_id),
+                  b),
+                  c != null ? ((v = {}), (v.source = c), v) : {},
                 ),
               }),
-              _({ link: c, adgroup: n, specPlugin: f })
+              _({ link: u, adgroup: n, specPlugin: m })
             );
           }
         }
-        return _({ link: "", adgroup: n, specPlugin: f });
+        return _({ link: "", adgroup: n, specPlugin: m });
       },
       y = function (t, n) {
         return r("isTruthy")(n)

@@ -18,6 +18,7 @@ __d(
     "WAWebBroadcastODS",
     "WAWebChatCollection",
     "WAWebChatGroupUtils",
+    "WAWebCreateMediaBlobUrl",
     "WAWebDBMessageSerialization",
     "WAWebFileUtils",
     "WAWebGetAllInsightsMap",
@@ -213,7 +214,7 @@ __d(
           n.type,
         )
           ? b(n)
-          : URL.createObjectURL(n);
+          : o("WAWebCreateMediaBlobUrl").createMediaBlobUrl(n);
       }
       if (e != null) {
         var r,
@@ -873,6 +874,56 @@ __d(
         message: i,
       };
     }
+    async function W(e, t) {
+      var n = await o(
+        "WAWebBizBroadcastCampaignAPI",
+      ).getBizBroadcastCampaignByKey(e);
+      if (n == null || t.aborted) return null;
+      var r = await T(n),
+        a = r != null ? await U(e, r, t) : await B(e, t);
+      return a != null
+        ? babelHelpers.extends({}, a, {
+            creationAttribution: q,
+            isDuplicateBroadcast: !0,
+            isSendToMoreAudiences: !0,
+          })
+        : null;
+    }
+    var q = { creationSource: "after_party_send_to_more_audiences" };
+    async function U(e, t, n) {
+      var r;
+      if (n.aborted) return null;
+      var o = await V(t),
+        a = L(null, t),
+        i = (r = R(null, t)) != null ? r : g(o);
+      return n.aborted || !H(a, o, i)
+        ? (G(o), null)
+        : {
+            attachmentData: o,
+            campaignId: e,
+            ctaButtonData: i,
+            isDuplicateBroadcast: !0,
+            message: a,
+          };
+    }
+    async function V(e) {
+      var t;
+      if (e.catalogWid != null) return y(null, e);
+      var n = e.mediaFile;
+      return n != null &&
+        (t = await o(
+          "WAWebBizBroadcastContextualEntrypointUtils",
+        ).getAttachmentDataFromFile(n)) != null
+        ? t
+        : null;
+    }
+    function H(e, t, n) {
+      return e.trim() !== "" || t != null || n != null;
+    }
+    function G(e) {
+      var t = e == null ? void 0 : e.previewUrl;
+      t != null && t.startsWith("blob:") && URL.revokeObjectURL(t);
+    }
     ((l.getThumbnailUrl = C),
       (l.deriveCampaignStatus = v),
       (l.getDisplayMessageBody = L),
@@ -888,7 +939,8 @@ __d(
       (l.fetchCampaignMediaContext = P),
       (l.resolveAttachmentDataForCampaign = N),
       (l.getCoreCampaignReusePreview = O),
-      (l.prepareCoreCampaignReuse = B));
+      (l.prepareCoreCampaignReuse = B),
+      (l.prepareCoreCampaignSendToMore = W));
   },
   98,
 );

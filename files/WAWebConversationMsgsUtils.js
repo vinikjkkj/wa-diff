@@ -117,7 +117,7 @@ __d(
       ) {
         var l = a
             .filter(function (e) {
-              return o("WAWebMsgGetters").getIsUnreadType(e);
+              return o("WAWebMsgGetters").countsTowardChatUnread(e);
             })
             .reverse()
             .slice(0, i),

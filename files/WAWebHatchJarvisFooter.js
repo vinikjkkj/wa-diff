@@ -1,6 +1,7 @@
 __d(
   "WAWebHatchJarvisFooter",
   [
+    "WAWebHatchJarvisIdeaCardData",
     "WAWebHatchJarvisMuseFileLink",
     "WAWebHatchJarvisOpenInMuse",
     "WAWebHatchShoppingMessageMeta",
@@ -35,21 +36,35 @@ __d(
           return !0;
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
+          e.type === "idea_card" &&
+          "card" in e &&
+          "isReadOnly" in e
+        ) {
+          var r = e.card,
+            a = e.isReadOnly;
+          return o("WAWebHatchJarvisIdeaCardData").canRunHatchJarvisIdea(
+            r,
+            a,
+            !1,
+          );
+        }
+        if (
+          ((typeof e == "object" && e !== null) || typeof e == "function") &&
           e.type === "file" &&
           "embedUrl" in e &&
           "file" in e &&
           "fileExtension" in e
         ) {
-          var r = e.embedUrl,
-            a = e.file,
-            i = e.fileExtension;
+          var i = e.embedUrl,
+            l = e.file,
+            s = e.fileExtension;
           return (
             t === 1 &&
             n &&
             o("WAWebHatchJarvisOpenInMuse").getHatchJarvisOpenInMuseUrl(
-              a,
-              i,
-              o("WAWebHatchJarvisMuseFileLink").getHatchMuseFileUrl(r),
+              l,
+              s,
+              o("WAWebHatchJarvisMuseFileLink").getHatchMuseFileUrl(i),
             ) != null
           );
         }

@@ -17,6 +17,7 @@ __d(
     "WAWebMediaCryptoEligibilityUtils",
     "WAWebMediaEntry",
     "WAWebMediaGetUploadOriginForChat",
+    "WAWebMediaHandleUtils",
     "WAWebMediaMmsV4Upload",
     "WAWebMediaPrepHelpers",
     "WAWebMediaPrepMediaProps",
@@ -211,6 +212,10 @@ __d(
           isAvatar: f.isAvatar,
           isAiSticker: f.isAiSticker,
           stickerAudio: f.stickerAudio,
+          mediaHandle: o("WAWebMediaHandleUtils").combineMediaHandles(
+            null,
+            f.stickerAudioMediaHandle,
+          ),
           viewMode: f.viewMode,
           parentMsgKey: f.parentMsgKey,
           associationType: f.associationType,
@@ -360,10 +365,12 @@ __d(
                 firstFrameSidecar: g.firstFrameSidecar,
                 body: m,
                 stickerSentTs: o("WATimeUtils").unixTimeMs(),
-                mediaHandle:
+                mediaHandle: o("WAWebMediaHandleUtils").combineMediaHandles(
                   g instanceof o("WAWebMediaEntry").UnencryptedMediaEntry
                     ? g.handle
                     : null,
+                  f.stickerAudioMediaHandle,
+                ),
                 metadataUrl:
                   g instanceof o("WAWebMediaEntry").UnencryptedMediaEntry &&
                   g.metadataUrl != null &&

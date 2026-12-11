@@ -6,6 +6,7 @@ __d(
     "WAWebContactExternalUserState",
     "WAWebDBOrg",
     "WAWebLidAwareContactsDB",
+    "WAWebNullFunc",
     "WAWebOrgGatingUtils",
     "WAWebOrgMemberLidEligibility",
     "WAWebUserUtils",
@@ -16,9 +17,7 @@ __d(
       var t = e.map(s),
         n = await o("WAWebDBOrg").readOrgCoMemberships(c(t));
       if (!d(n) || !o("WAWebOrgGatingUtils").isOrgsEnabled())
-        return e.map(function () {
-          return null;
-        });
+        return e.map(o("WAWebNullFunc").returnNull);
       var r = await m(t);
       return t.map(function (e) {
         return e == null || r.has(e.user) ? null : g(n.get(e.user));

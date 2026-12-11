@@ -6,9 +6,7 @@ __d(
     "ClickToMessageAdCaptionEligibilityUtils",
     "ClickToMessageCTDAdPreviewGating",
     "ClickToMessageCTDHeadlineGating",
-    "CtxAdvertiserQeHbtExposureFalcoEvent",
     "CtxBudgetGuidanceLongTermHoldoutUtils",
-    "CurrentAdAccount",
     "gkx",
     "justknobx",
     "qex",
@@ -112,27 +110,9 @@ __d(
       return r("gkx")("10397") === !0;
     }
     function S() {
-      var e = r("gkx")("11835");
-      if (e) return !0;
-      var t = r("gkx")("21216") === !0;
-      return (
-        r("CtxAdvertiserQeHbtExposureFalcoEvent").log(function () {
-          var e;
-          return {
-            condition: t ? "test" : "control",
-            feature_name: "smb_am_cta_defaulting",
-            hbt_name: "h126_wave4_ctx_automation_hbt",
-            unit_id: (e = r("CurrentAdAccount").getID()) != null ? e : "",
-            unit_type: "ad_account_id",
-          };
-        }),
-        t
-      );
-    }
-    function R() {
       return r("gkx")("11155") === !0;
     }
-    function L(e, t) {
+    function R(e, t) {
       t === void 0 && (t = {});
       var n = t,
         o = n.shouldLogExposure,
@@ -159,9 +139,8 @@ __d(
         "ClickToMessageCTDAdPreviewGating",
       ).shouldApplyCTDAdPreviewFixes),
       (l.isMTMLIGPostCTADefaultingEnabled = v),
-      (l.isCTADefaultingEnabled = S),
-      (l.isExistingPostCTAGuidanceCardRemovalEnabled = R),
-      (l.enableCTDProductExtensionsIGPlacement = L));
+      (l.isExistingPostCTAGuidanceCardRemovalEnabled = S),
+      (l.enableCTDProductExtensionsIGPlacement = R));
   },
   98,
 );

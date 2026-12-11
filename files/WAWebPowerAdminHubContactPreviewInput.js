@@ -125,14 +125,17 @@ __d(
       return i != null && l != null
         ? { kind: "row", row: { line: t, name: i, phone: l } }
         : {
-            fix: {
-              line: t,
-              name: S(o).slice(0, y),
-              needsName: i == null,
-              needsPhone: l == null,
-              phone: S(a),
-              sourceName: S(o),
-            },
+            fix: babelHelpers.extends(
+              {
+                line: t,
+                name: S(o).slice(0, y),
+                needsName: i == null,
+                needsPhone: l == null,
+                phone: S(a),
+                sourceName: S(o),
+              },
+              e.length < 2 ? { singleCell: !0 } : null,
+            ),
             kind: "fix",
           };
     }

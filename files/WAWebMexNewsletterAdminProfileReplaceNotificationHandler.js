@@ -4,19 +4,21 @@ __d(
     "WALogger",
     "WAWebBackendApi",
     "WAWebJidToWid",
+    "WAWebNewsletterAdminProfileStore",
     "WAWebNewsletterGatingUtils",
     "WAWebNewsletterValidationUtils",
+    "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e;
-    async function s(t, n) {
-      var r,
-        a,
-        i = n.xwa2_notify_newsletter_on_admin_profile_replace,
-        l = i == null ? void 0 : i.id,
-        s = i == null ? void 0 : i.admin_profile,
-        u = s == null ? void 0 : s.name;
-      if (l == null || s == null || s.id === "" || u == null || u === "") {
+    var e, s;
+    async function u(t, n) {
+      var a,
+        i,
+        l = n.xwa2_notify_newsletter_on_admin_profile_replace,
+        u = l == null ? void 0 : l.id,
+        c = l == null ? void 0 : l.admin_profile,
+        d = c == null ? void 0 : c.name;
+      if (u == null || c == null || c.id === "" || d == null || d === "") {
         o("WALogger")
           .WARN(
             e ||
@@ -28,26 +30,49 @@ __d(
           .sendLogs("newsletter-mex-admin-profile-replace-incomplete");
         return;
       }
-      o(
+      var m = o(
         "WAWebNewsletterGatingUtils",
-      ).isNewsletterStatusAdminProfileReceiverEnabled() &&
-        o("WAWebBackendApi").frontendFireAndForget(
-          "replaceNewsletterAdminProfile",
-          {
-            id: o("WAWebJidToWid").newsletterJidToWid(
-              o("WAWebNewsletterValidationUtils").toNewsletterJidOrThrow(l),
-            ),
-            adminProfile: {
-              id: s.id,
-              name: u,
-              pictureId: (r = s.picture) == null ? void 0 : r.id,
-              pictureDirectPath:
-                (a = s.picture) == null ? void 0 : a.direct_path,
-            },
-          },
-        );
+      ).isNewsletterAdminProfilesIdOnlyResolutionEnabled();
+      if (
+        !(
+          !m &&
+          !o(
+            "WAWebNewsletterGatingUtils",
+          ).isNewsletterStatusAdminProfileReceiverEnabled()
+        )
+      ) {
+        var p = o("WAWebNewsletterValidationUtils").toNewsletterJidOrThrow(u),
+          _ = {
+            id: c.id,
+            name: d,
+            pictureId: (a = c.picture) == null ? void 0 : a.id,
+            pictureDirectPath: (i = c.picture) == null ? void 0 : i.direct_path,
+          };
+        if (
+          (o("WAWebBackendApi").frontendFireAndForget(
+            "replaceNewsletterAdminProfile",
+            { id: o("WAWebJidToWid").newsletterJidToWid(p), adminProfile: _ },
+          ),
+          m)
+        )
+          try {
+            await o(
+              "WAWebNewsletterAdminProfileStore",
+            ).storeNewsletterAdminProfileReplacement(p, _);
+          } catch (e) {
+            o("WALogger")
+              .WARN(
+                s ||
+                  (s = babelHelpers.taggedTemplateLiteralLoose([
+                    "[newsletter][admin-profiles] could not store replacement",
+                  ])),
+              )
+              .catching(r("getErrorSafe")(e))
+              .sendLogs("newsletter-admin-profile-replacement-store-failed");
+          }
+      }
     }
-    l.mexHandleNewsletterAdminProfileReplaceNotification = s;
+    l.mexHandleNewsletterAdminProfileReplaceNotification = u;
   },
   98,
 );

@@ -7,23 +7,27 @@ __d(
       e = "nav_bar";
     }
     function s() {
-      e = "onboarding_nux";
+      e = "chat_list_banner";
     }
     function u() {
-      e = "canceled_notification";
+      e = "onboarding_nux";
     }
     function c() {
-      e === "nav_bar" && (e = null);
+      e = "canceled_notification";
     }
     function d() {
+      e === "nav_bar" && (e = null);
+    }
+    function m() {
       var t = e;
       return ((e = null), t);
     }
     ((i.noteSharableEventListOpeningFromNavBar = l),
-      (i.noteSharableEventListOpeningFromOnboardingNux = s),
-      (i.noteSharableEventListOpeningFromCanceledNotification = u),
-      (i.clearSharableEventListOpeningFromNavBar = c),
-      (i.consumeSharableEventListOpeningSource = d));
+      (i.noteSharableEventListOpeningFromChatListBanner = s),
+      (i.noteSharableEventListOpeningFromOnboardingNux = u),
+      (i.noteSharableEventListOpeningFromCanceledNotification = c),
+      (i.clearSharableEventListOpeningFromNavBar = d),
+      (i.consumeSharableEventListOpeningSource = m));
   },
   66,
 );

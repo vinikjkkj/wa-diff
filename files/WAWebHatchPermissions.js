@@ -317,7 +317,9 @@ __d(
           ? "timeout"
           : ((typeof e == "object" && e !== null) || typeof e == "function") &&
               e.kind === "Failure" &&
-              (e.reason === "NO_CHANNEL" || e.reason === "TRANSPORT")
+              (e.reason === "NO_CHANNEL" ||
+                e.reason === "TOO_LARGE" ||
+                e.reason === "TRANSPORT")
             ? "offline"
             : "generic";
       })(e);

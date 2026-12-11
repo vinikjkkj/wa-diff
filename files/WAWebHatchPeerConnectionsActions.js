@@ -6,6 +6,7 @@ __d(
     "WAPromiseDelays",
     "WAWebBoolFunc",
     "WAWebHatchAttestationBytes",
+    "WAWebHatchConnectionsLogging",
     "WAWebHatchFrontendGating",
     "WAWebHatchJsonReaders",
     "WAWebHatchPeerConnectionsDecoder",
@@ -379,11 +380,20 @@ __d(
             },
           );
           if ((Je(t) && Ye(i, l), t.kind !== "Ok"))
-            return Ke(t) ? { kind: "failed" } : Ze("mint-invite", t);
+            return Ke(t)
+              ? { failureClass: "rejected", kind: "failed" }
+              : Ze(
+                  "mint-invite",
+                  t,
+                  null,
+                  o("WAWebHatchConnectionsLogging").hatchConnectionFailureClass(
+                    t,
+                  ),
+                );
           var r = n(t.value);
           return r != null
             ? { kind: "ok", value: r }
-            : et("mint-invite", "malformed");
+            : et("mint-invite", "malformed", null, "malformed");
         });
       } finally {
         ie.delete(l);
@@ -413,6 +423,7 @@ __d(
             "accept-read",
             i,
             o("WAWebHatchPeerInvite").readHatchPeerFailureReason(i),
+            o("WAWebHatchConnectionsLogging").hatchConnectionFailureClass(i),
           );
         var u = Ce(i.value, l, s != null ? s : new Set());
         return (function (e) {
@@ -433,7 +444,7 @@ __d(
             ((typeof e == "object" && e !== null) || typeof e == "function") &&
             e.kind === "malformed"
           )
-            return et("accept-read", "malformed");
+            return et("accept-read", "malformed", null, "malformed");
           throw Error(
             "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
               e,
@@ -445,18 +456,19 @@ __d(
       var i = await o(
           "WAWebHatchPeerInviteActions",
         ).acceptHatchPeerInviteWithMuseId(a.value, r),
-        l = i.failureReason,
-        s = i.outcome;
-      return r() ? fe(s, l) : { kind: "failed" };
+        l = i.failureClass,
+        s = i.failureReason,
+        u = i.outcome;
+      return r() ? fe(u, s, l) : { kind: "failed" };
     }
-    function fe(e, t) {
+    function fe(e, t, n) {
       e: {
-        var n = e;
-        if (n === "requested" || n === "connected" || n === "already_paired") {
-          var r = n;
-          return { kind: "ok", value: r };
+        var r = e;
+        if (r === "requested" || r === "connected" || r === "already_paired") {
+          var a = r;
+          return { kind: "ok", value: a };
         }
-        if (n === "conflict") {
+        if (r === "conflict") {
           return (
             o("WALogger").LOG(
               s ||
@@ -468,15 +480,15 @@ __d(
           );
           break e;
         }
-        if (n === "expired" || n === "invalid" || n === "no_chat") {
-          var a = n;
-          return (et("accept", a), { kind: "refused", outcome: a });
+        if (r === "expired" || r === "invalid" || r === "no_chat") {
+          var i = r;
+          return (et("accept", i), { kind: "refused", outcome: i });
           break e;
         }
-        if (n === "failed") return et("accept", e, t);
+        if (r === "failed") return et("accept", e, t, n);
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            n,
+            r,
         );
       }
     }
@@ -601,10 +613,23 @@ __d(
         return { complete: !1, failed: !0, items: s };
       var c = await e.peerContacts(f, i);
       if (c.kind !== "Ok")
-        return (Ze(t, c), { complete: !1, failed: !0, items: s });
+        return (
+          Ze(t, c),
+          {
+            complete: !1,
+            failed: !0,
+            failureClass: o(
+              "WAWebHatchConnectionsLogging",
+            ).hatchConnectionFailureClass(c),
+            items: s,
+          }
+        );
       var d = n(c.value);
       if (d == null)
-        return (et(t, "malformed"), { complete: !1, failed: !0, items: s });
+        return (
+          et(t, "malformed"),
+          { complete: !1, failed: !0, failureClass: "malformed", items: s }
+        );
       var m = [].concat(s, d),
         p = o("WAWebHatchPeerInvite").readHatchPeerContactsCursor(c.value);
       return p == null || (r == null ? void 0 : r(m)) === !0
@@ -636,7 +661,7 @@ __d(
         a = o("WAWebHatchVmTransport").JarvisPaths.PEERS_REQUEST_SAS_CONFIRM(n);
       if (r == null || a == null) return et("confirm", "invalid_id");
       if (t !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration())
-        return { kind: "failed" };
+        return { failureClass: "cancelled", kind: "failed" };
       var i = o("WAWebHatchVmRun").createHatchVmCurrentCheck(
           o("WAWebHatchFrontendGating").isHatchPeerPairingCardEnabled,
         ),
@@ -654,18 +679,22 @@ __d(
         });
       return l.kind !== "ok"
         ? l
-        : l.value === "confirmed"
-          ? { kind: "ok", value: null }
-          : l.value === "not_ready"
-            ? { kind: "not_ready" }
-            : l.value === "unknown"
-              ? { kind: "unknown" }
-              : (function () {
-                  throw Error(
-                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                      l.value,
-                  );
-                })();
+        : (function (e) {
+            if (e === "confirmed") return { kind: "ok", value: null };
+            if (e === "not_ready") return { kind: "not_ready" };
+            if (
+              ((typeof e == "object" && e !== null) ||
+                typeof e == "function") &&
+              e.kind === "unknown"
+            ) {
+              var t = e;
+              return t;
+            }
+            throw Error(
+              "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                e,
+            );
+          })(l.value);
     }
     async function Le(e, t) {
       t === void 0 &&
@@ -677,7 +706,7 @@ __d(
       return n == null
         ? et("remove", "invalid_id")
         : t !== o("WAWebHatchVmConnection").getHatchVmAccountGeneration()
-          ? { kind: "failed" }
+          ? { failureClass: "cancelled", kind: "failed" }
           : je("remove", async function (e) {
               var t = await e.request("DELETE", n, {
                 responseShape: "flat-or-envelope",
@@ -699,7 +728,7 @@ __d(
         );
         return i != null
           ? { kind: "ok", value: { ceremonyId: i, kind: "open" } }
-          : et("confirm-read-code", "malformed");
+          : et("confirm-read-code", "malformed", null, "malformed");
       }
       return Te(a)
         ? { kind: "ok", value: { kind: "confirmed" } }
@@ -755,7 +784,10 @@ __d(
       return i == null
         ? a.complete
           ? { kind: "gone" }
-          : { kind: "ok", value: "unknown" }
+          : {
+              kind: "ok",
+              value: { failureClass: a.failureClass, kind: "unknown" },
+            }
         : i.isVerified
           ? { kind: "ok", value: "confirmed" }
           : i.generationId !== t.relationship.generationId
@@ -780,7 +812,12 @@ __d(
           t.statusCode === $ ||
           (t.statusCode === D && t.errorCode === q))
         ? { kind: "gone" }
-        : Ze(e, t, o("WAWebHatchPeerInvite").readHatchPeerFailureReason(t));
+        : Ze(
+            e,
+            t,
+            o("WAWebHatchPeerInvite").readHatchPeerFailureReason(t),
+            o("WAWebHatchConnectionsLogging").hatchConnectionFailureClass(t),
+          );
     }
     function $e() {
       var e = o("WAWebHatchVmConnection").getHatchVmAccountGeneration(),
@@ -877,7 +914,14 @@ __d(
             return t.kind === "Rejected" && t.errorCode === B
               ? { kind: "ok", value: null }
               : t.kind !== "Ok"
-                ? Ze("remove-rule", t)
+                ? Ze(
+                    "remove-rule",
+                    t,
+                    null,
+                    o(
+                      "WAWebHatchConnectionsLogging",
+                    ).hatchConnectionFailureClass(t),
+                  )
                 : tt(t.value, "accepted")
                   ? { kind: "ok", value: null }
                   : et("remove-rule", "not_applied");
@@ -1015,10 +1059,17 @@ __d(
       return (
         n === void 0 && (n = o("WAWebBoolFunc").returnTrue),
         je(e, async function (r) {
-          var o = await t(r);
-          return o.kind !== "Ok"
-            ? Ze(e, o)
-            : n(o.value)
+          var a = await t(r);
+          return a.kind !== "Ok"
+            ? Ze(
+                e,
+                a,
+                null,
+                o("WAWebHatchConnectionsLogging").hatchConnectionFailureClass(
+                  a,
+                ),
+              )
+            : n(a.value)
               ? { kind: "ok", value: null }
               : et(e, "not_applied");
         })
@@ -1046,12 +1097,12 @@ __d(
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           t.kind === "no_vm"
         )
-          return et(e, "no_vm");
+          return et(e, "no_vm", null, "no_channel");
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
           t.kind === "stale"
         )
-          return { kind: "failed" };
+          return { failureClass: "cancelled", kind: "failed" };
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             t,
@@ -1088,12 +1139,12 @@ __d(
         (e.kind === "Rejected" && (e.statusCode === D || L.has(e.errorCode)))
       );
     }
-    function Ze(e, t, n) {
+    function Ze(e, t, n, r) {
       return t.kind === "Rejected" && t.statusCode === D
         ? { kind: "conflict" }
-        : et(e, t.kind.toLowerCase(), n);
+        : et(e, t.kind.toLowerCase(), n, r);
     }
-    function et(e, t, n) {
+    function et(e, t, n, r) {
       return (
         o("WALogger")
           .WARN(
@@ -1107,7 +1158,9 @@ __d(
             t,
           )
           .sendLogs("hatch-peer-connections-failed"),
-        n == null ? { kind: "failed" } : { kind: "failed", reason: n }
+        n == null
+          ? { failureClass: r, kind: "failed" }
+          : { failureClass: r, kind: "failed", reason: n }
       );
     }
     function tt(e, t) {
@@ -1145,7 +1198,13 @@ __d(
           { kind: "gone" }
         );
       }
-      if (e.kind !== "Ok") return et("person-invite", e.kind.toLowerCase());
+      if (e.kind !== "Ok")
+        return et(
+          "person-invite",
+          e.kind.toLowerCase(),
+          null,
+          o("WAWebHatchConnectionsLogging").hatchConnectionFailureClass(e),
+        );
       var n = lt(e.value, "delivery");
       return n == null
         ? (o("WALogger")

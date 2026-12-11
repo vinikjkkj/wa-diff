@@ -35,6 +35,8 @@ __d(
           .STREAMED_HD_VIDEO_DUAL_UPLOAD,
         o("WAWebMessageAssociation.flow").MessageAssociationType
           .STREAMED_HEVC_VIDEO_DUAL_UPLOAD,
+        o("WAWebMessageAssociation.flow").MessageAssociationType
+          .AVIF_IMAGE_DUAL_UPLOAD,
       ]);
     function p(e) {
       var t = o("WAWebMessageAssociation.flow").MessageAssociationType.cast(
@@ -67,6 +69,8 @@ __d(
           .ORIGINAL_IMAGE_DUAL_UPLOAD:
         case o("WAWebMessageAssociation.flow").MessageAssociationType
           .STREAMED_HEVC_VIDEO_DUAL_UPLOAD:
+        case o("WAWebMessageAssociation.flow").MessageAssociationType
+          .AVIF_IMAGE_DUAL_UPLOAD:
         case o("WAWebMessageAssociation.flow").MessageAssociationType
           .POLL_ADD_OPTION:
         case o("WAWebMessageAssociation.flow").MessageAssociationType
@@ -107,6 +111,8 @@ __d(
           .ORIGINAL_IMAGE_DUAL_UPLOAD:
         case o("WAWebMessageAssociation.flow").MessageAssociationType
           .STREAMED_HEVC_VIDEO_DUAL_UPLOAD:
+        case o("WAWebMessageAssociation.flow").MessageAssociationType
+          .AVIF_IMAGE_DUAL_UPLOAD:
         case o("WAWebMessageAssociation.flow").MessageAssociationType
           .POLL_ADD_OPTION:
         case o("WAWebMessageAssociation.flow").MessageAssociationType

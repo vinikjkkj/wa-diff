@@ -1,1 +1,55 @@
-__d("WAWebNewsletterMetadataCollection",["Promise","WALogger","WAWebCollectionUtils","WAWebNewsletterMetadataModel","WAWebStaleBaseCollection","WAWebWid","err"],(function(t,n,r,o,a,i,l){var e,s,u=(function(t){function a(){for(var a,i=arguments.length,l=new Array(i),u=0;u<i;u++)l[u]=arguments[u];return a=t.call.apply(t,[this].concat(l))||this,a.byInviteCode=o("WAWebCollectionUtils").aggregated(function(e){return e.inviteCode}),a.findImpl=function(t){return r("WAWebWid").isNewsletter(t)?(s||(s=n("Promise"))).resolve({id:t}):(o("WALogger").LOG(e||(e=babelHelpers.taggedTemplateLiteralLoose(["newsletterMetadata:find trying to fetch non-newsletter wid ",""])),t.toString()),(s||(s=n("Promise"))).reject(r("err")("newsletterMetadata:find trying to fetch non-newsletter  wid "+t.toString())))},babelHelpers.assertThisInitialized(a)||babelHelpers.assertThisInitialized(a)}return babelHelpers.inheritsLoose(a,t),a})(o("WAWebStaleBaseCollection").StaleBaseCollection);u.model=o("WAWebNewsletterMetadataModel").NewsletterMetadata;var c=new u;l.default=c}),98);
+__d(
+  "WAWebNewsletterMetadataCollection",
+  [
+    "WALogger",
+    "WAWebCollectionUtils",
+    "WAWebNewsletterMetadataModel",
+    "WAWebStaleBaseCollection",
+    "WAWebWid",
+    "WAWebWidFactory",
+    "err",
+  ],
+  function (t, n, r, o, a, i, l) {
+    var e,
+      s = (function (t) {
+        function n() {
+          for (var n, a = arguments.length, i = new Array(a), l = 0; l < a; l++)
+            i[l] = arguments[l];
+          return (
+            (n = t.call.apply(t, [this].concat(i)) || this),
+            (n.byInviteCode = o("WAWebCollectionUtils").aggregated(
+              function (e) {
+                return e.inviteCode;
+              },
+            )),
+            (n.findImpl = async function (t) {
+              var n = t.toString();
+              if (r("WAWebWid").isNewsletter(n))
+                return { id: o("WAWebWidFactory").createWid(n) };
+              throw (
+                o("WALogger").LOG(
+                  e ||
+                    (e = babelHelpers.taggedTemplateLiteralLoose([
+                      "newsletterMetadata:find trying to fetch non-newsletter wid ",
+                      "",
+                    ])),
+                  n,
+                ),
+                r("err")(
+                  "newsletterMetadata:find trying to fetch non-newsletter  wid " +
+                    n,
+                )
+              );
+            }),
+            babelHelpers.assertThisInitialized(n) ||
+              babelHelpers.assertThisInitialized(n)
+          );
+        }
+        return (babelHelpers.inheritsLoose(n, t), n);
+      })(o("WAWebStaleBaseCollection").StaleBaseCollection);
+    s.model = o("WAWebNewsletterMetadataModel").NewsletterMetadata;
+    var u = new s();
+    l.default = u;
+  },
+  98,
+);

@@ -545,6 +545,9 @@ __d(
               return e.$AttachMediaCollection$p_5(n, t);
             }));
         }),
+        (n.isStillToApplyQualityToAll = function (t, n) {
+          return t.hdEligible && t.quality !== n && c(t);
+        }),
         (n.$AttachMediaCollection$p_5 = function (t, n) {
           var e,
             r = this;

@@ -20,13 +20,27 @@ __d(
       n === void 0 && (n = "all");
       try {
         var r =
-            n === "all"
+            n === "visible"
+              ? {
+                  columnOrder: o(
+                    "WAWebCustomerManagerUserPrefs",
+                  ).getColumnOrder(),
+                  hiddenColumnKeys: new Set(
+                    o("WAWebCustomerManagerUserPrefs").getHiddenColumns(),
+                  ),
+                  visibleColumnKeys: o(
+                    "WAWebCustomerManagerUserPrefs",
+                  ).getVisibleColumns(),
+                }
+              : null,
+          a =
+            r == null
               ? o("WAWebCustomerManagerExportColumns").EXPORT_COLUMNS
               : o("WAWebCustomerManagerExportColumns").getVisibleExportColumns(
-                  o("WAWebCustomerManagerUserPrefs").getColumnOrder(),
-                  o("WAWebCustomerManagerUserPrefs").getVisibleColumns(),
+                  r.columnOrder,
+                  r.visibleColumnKeys,
                 ),
-          a = r.some(function (e) {
+          i = a.some(function (e) {
             return e.id === "notes";
           })
             ? await o(
@@ -38,31 +52,40 @@ __d(
               )
             : o("WAWebCustomerManagerSearchNoteContents")
                 .EMPTY_SEARCH_NOTE_CONTENTS,
-          i = n === "all" ? await d(t) : new Map(),
-          l = o("WAWebCustomerManagerExportData").buildCustomerExportRecords(
+          l = await d(t),
+          s = o("WAWebCustomerManagerExportData").buildCustomerExportRecords(
             t,
-            a,
             i,
+            l,
           ),
-          s =
-            n === "all"
+          u =
+            r == null
               ? [].concat(
-                  r,
+                  a,
                   o(
                     "WAWebCustomerManagerExportColumns",
-                  ).getCustomFieldExportColumns(l),
+                  ).getCustomFieldExportColumns(s),
                 )
-              : r,
-          u = o("WAWebCustomerManagerExportColumns").getExportHeaders(s),
-          c = l.map(function (e) {
-            return o("WAWebCustomerManagerExportColumns").getExportRow(e, s);
+              : o(
+                  "WAWebCustomerManagerExportColumns",
+                ).getVisibleExportColumnsWithCustomFields(
+                  r.columnOrder,
+                  r.visibleColumnKeys,
+                  s,
+                  function (e) {
+                    return r.hiddenColumnKeys.has(e);
+                  },
+                ),
+          c = o("WAWebCustomerManagerExportColumns").getExportHeaders(u),
+          m = s.map(function (e) {
+            return o("WAWebCustomerManagerExportColumns").getExportRow(e, u);
           }),
-          m = await o(
+          p = await o(
             "WAWebCustomerManagerExportCsvUtils",
-          ).buildCustomerManagerCsv(u, c);
+          ).buildCustomerManagerCsv(c, m);
         await o(
           "WAWebCustomerManagerExportCsvUtils",
-        ).downloadCustomerManagerCsv(m, "customer_manager_export");
+        ).downloadCustomerManagerCsv(p, "customer_manager_export");
       } catch (t) {
         throw (
           o("WALogger")

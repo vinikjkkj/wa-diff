@@ -46,6 +46,7 @@ __d(
     "ClickToMessageCTMAdoptionFeatureGating",
     "ClickToMessagingStrings",
     "adsAssetFeedGetCallToActionValue",
+    "gkx",
     "immutable",
     "isFalsey",
     "isStringNullOrEmpty",
@@ -55,7 +56,14 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    function e(e, t) {
+    function e() {
+      try {
+        return r("justknobx")._("9240") && r("gkx")("30655");
+      } catch (e) {
+        return !1;
+      }
+    }
+    function s(e, t) {
       if (!t) {
         var n = function (t) {
           return r(
@@ -76,35 +84,35 @@ __d(
       }
       return e;
     }
-    var s = "MESSENGER",
-      u = "WHATSAPP",
-      c = "INSTAGRAM_DIRECT",
-      d = "MESSAGE_PAGE",
-      m = "WHATSAPP_MESSAGE",
-      p = "INSTAGRAM_MESSAGE",
-      _ = function (t) {
+    var u = "MESSENGER",
+      c = "WHATSAPP",
+      d = "INSTAGRAM_DIRECT",
+      m = "MESSAGE_PAGE",
+      p = "WHATSAPP_MESSAGE",
+      _ = "INSTAGRAM_MESSAGE",
+      f = function (t) {
         var e = t.adgroup,
           n = t.campaignGroupPromotedPageID,
           a = t.destinationType,
           i = t.isExistingPostAd,
           l = t.isL1MultiDestination,
-          c = t.objective,
-          p = t.page,
+          s = t.objective,
+          d = t.page,
           _ = t.promotedObjectType,
-          g = t.specPlugin,
+          f = t.specPlugin,
           h = t.welcomeMessage,
-          C =
+          y =
             a !==
             r("AdCampaignDestination").MESSAGING_INSTAGRAM_DIRECT_WHATSAPP,
-          b = C ? d : m;
+          b = y ? m : p;
         o("CallPromptFeatureGating").eligibleForCallPromptUpdateCTA(
           b,
-          p,
-          c,
+          d,
+          s,
           h,
           "AdsUEditorUnifiedCreationAdgroupMutators.setMultiDestinationCTAFields",
         ) && (b = "CONTACT_US");
-        var v = C ? s : u,
+        var v = y ? u : c,
           S = o("AdsMutators").chain(
             function (e) {
               return i
@@ -115,9 +123,9 @@ __d(
                     cachedCallToActionLink: null,
                     adgroup: e,
                     campaignGroupPromotedPageID: n,
-                    objective: c,
+                    objective: s,
                     promotedObjectType: _,
-                    specPlugin: g,
+                    specPlugin: f,
                   });
             },
             function (e) {
@@ -125,14 +133,14 @@ __d(
                 ? e
                 : o(
                     "AdsUEditorCallToActionMutators",
-                  ).setCallToActionValueAppDestination(e, g, v);
+                  ).setCallToActionValueAppDestination(e, f, v);
             },
             function (e) {
-              return !i && C
+              return !i && y
                 ? o("AdsUEditorCallToActionMutators").setCallToActionLink({
                     link: o("AdsMessengerConstants").EMPTY_MESSENGER_LINK,
                     adgroup: e,
-                    specPlugin: g,
+                    specPlugin: f,
                   })
                 : e;
             },
@@ -140,9 +148,9 @@ __d(
               return !i &&
                 !o("AdsUEditorUnifiedCreationUtils").isMultiDestinationPAC(e)
                 ? r("AdsAdgroupSemanticFields").linkURL.set(
-                    g,
+                    f,
                     e,
-                    C
+                    y
                       ? o("AdsMessengerConstants").EMPTY_MESSENGER_LINK
                       : o("AdsWhatsAppConstants").WHATSAPP_API_LINK,
                   )
@@ -165,13 +173,13 @@ __d(
               );
             },
             function (e) {
-              return x(e, g);
+              return $(e, f);
             },
             function (e) {
-              return $(e, c, g);
+              return P(e, s, f);
             },
             function (e) {
-              return y(e, a, null, n);
+              return C(e, a, null, n);
             },
             function (e) {
               return o("AdsAssetFeedUtils").isPACAdgroupFromRecord(e)
@@ -182,7 +190,7 @@ __d(
             },
             function (e) {
               return l
-                ? w(
+                ? A(
                     e,
                     o(
                       "AdsUEditorUnifiedCreationAwarenessUtils",
@@ -192,13 +200,13 @@ __d(
             },
             function (e) {
               return l && o("AdsAutomaticFlowUtils").isIGExistingPostAd(e)
-                ? f(e, a)
+                ? g(e, a)
                 : e;
             },
           );
         return S(e);
       };
-    function f(e, t) {
+    function g(e, t) {
       var n = e;
       return (
         (n = r(
@@ -225,7 +233,7 @@ __d(
         )
       );
     }
-    function g(e) {
+    function h(e) {
       switch (e) {
         case r("AdCampaignDestination").MESSAGING_MESSENGER_WHATSAPP:
           return [!0, !0, !1];
@@ -246,20 +254,20 @@ __d(
           return [!0, !0, !1];
       }
     }
-    function h(e, t, n) {
+    function y(e, t, n) {
       var r = 0,
         o = 0,
         a = e ? 1 : 0;
       return (t && ((r = a), a++), n && (o = a), [r, o]);
     }
-    function y(e, t, n, r) {
-      var o = g(t),
+    function C(e, t, n, r) {
+      var o = h(t),
         a = o[0],
         i = o[1],
         l = o[2];
-      return R(e, a, i, l, n, r);
+      return L(e, a, i, l, n, r);
     }
-    function C(e, t, n) {
+    function b(e, t, n) {
       return (
         r("observeRuntimeType")(
           n,
@@ -267,24 +275,24 @@ __d(
         ),
         e
           .setIn([t, "type"], n)
-          .setIn([t, "value", "app_destination"], s)
+          .setIn([t, "value", "app_destination"], u)
           .setIn(
             [t, "value", "link"],
             o("AdsMessengerConstants").EMPTY_MESSENGER_LINK,
           )
       );
     }
-    function b(e, t, n) {
+    function v(e, t, n) {
       return e
         .setIn([t, "type"], n)
-        .setIn([t, "value", "app_destination"], u)
+        .setIn([t, "value", "app_destination"], c)
         .setIn([t, "value", "link"], o("AdsWhatsAppUtils").getDefaultCTALink())
         .deleteIn([t, "value", "app_link"]);
     }
-    function v(e, t, n, a, i) {
+    function S(e, t, n, a, i) {
       var l = e
           .setIn([t, "type"], n)
-          .setIn([t, "value", "app_destination"], c)
+          .setIn([t, "value", "app_destination"], d)
           .setIn([t, "value", "link"], "https://www.instagram.com"),
         s = i;
       if (s == null) {
@@ -295,22 +303,22 @@ __d(
             : u.page_id;
       }
       if (s != null) {
-        var d,
+        var c,
           m,
           p = r("AdsPageStore").getLoadObject(s).getValue(),
           _ =
-            (d =
+            (c =
               p == null || (m = p.connected_instagram_account) == null
                 ? void 0
                 : m.user_igid) != null
-              ? d
+              ? c
               : "",
           f = o("AdsUEditorInstagramUtils").getAppLinkForInstagramDirect(_);
         l = l.setIn([t, "value", "app_link"], f);
       }
       return l;
     }
-    function S(e, t, n, o, a, i, l) {
+    function R(e, t, n, o, a, i, l) {
       (r("observeRuntimeType")(
         a,
         "AdsUEditorUnifiedCreationAdgroupMutators.updateExistingCTATypes.callToActionType",
@@ -319,19 +327,19 @@ __d(
           o,
           "AdsUEditorUnifiedCreationAdgroupMutators.updateExistingCTATypes.hasInstagramCTA",
         ));
-      var s = a === d || a === m,
+      var s = a === m || a === p,
         u = e;
       if ((t && (u = u.setIn([0, "type"], a)), n)) {
-        var c = s ? m : a;
+        var c = s ? p : a;
         u = u.setIn([i, "type"], c);
       }
       if (o) {
-        var _ = s ? p : a;
-        u = u.setIn([l, "type"], _);
+        var d = s ? _ : a;
+        u = u.setIn([l, "type"], d);
       }
       return u;
     }
-    function R(e, t, n, a, i, l) {
+    function L(e, t, n, a, i, l) {
       var s,
         u = r("immutable").List(),
         c = r("immutable").List(
@@ -339,35 +347,35 @@ __d(
             ? void 0
             : s.call_to_actions,
         ),
-        _ =
+        d =
           r("isFalsey")(i) ||
           o("AdsAssetFeedUtils").isPACAdgroupFromRecord(e) ||
           c.size === 0,
-        f = O(e, i, c.size),
-        g = _ ? u : c,
-        y = h(t, n, a),
-        R = y[0],
-        L = y[1];
-      if (_) {
+        f = B(e, i, c.size),
+        g = d ? u : c,
+        h = y(t, n, a),
+        C = h[0],
+        L = h[1];
+      if (d) {
         if (t) {
-          var E = f ? i : d;
-          g = C(g, u.size, E);
+          var E = f ? i : m;
+          g = b(g, u.size, E);
         }
         if (n) {
-          var k = f ? i : m,
-            I = u.size + R;
-          g = b(g, I, k);
+          var k = f ? i : p,
+            I = u.size + C;
+          g = v(g, I, k);
         }
         if (a) {
-          var T = f ? i : p;
-          g = v(g, u.size + L, T, e, l);
+          var T = f ? i : _;
+          g = S(g, u.size + L, T, e, l);
         }
-      } else g = S(g, t, n, a, i, R, L);
+      } else g = R(g, t, n, a, i, C, L);
       return r(
         "AdsAdgroupRecordAccessors",
       ).creative.asset_feed_spec.call_to_actions.set(g, e);
     }
-    function L(e, t, n) {
+    function E(e, t, n) {
       var a,
         i = r("immutable").List(
           (a = e.creative) == null || (a = a.asset_feed_spec) == null
@@ -408,10 +416,10 @@ __d(
         ).creative.asset_feed_spec.call_to_actions.set(s, e)
       );
     }
-    function E(e) {
+    function k(e) {
       return r("AdsAdgroupRecordAccessors").creative.asset_feed_spec.delete(e);
     }
-    function k(e) {
+    function I(e) {
       return o("AdsUEditorMessagingDestinationUtils").isMultiDestination(e)
         ? o("ClickToMessagingStrings").DEFAULT_HEADLINE.toString()
         : e === r("AdCampaignDestination").WHATSAPP
@@ -421,11 +429,11 @@ __d(
             ? o("AdsInstagramConstants").DEFAULT_HEADLINE.toString()
             : o("AdsMessengerConstants").DEFAULT_HEADLINE.toString();
     }
-    function I(e, t, n) {
-      var r = k(t);
-      return T(e, n, r);
-    }
     function T(e, t, n) {
+      var r = I(t);
+      return D(e, n, r);
+    }
+    function D(e, t, n) {
       if (o("AdsAPIAdgroupRecordUtils").isExistingPostAd(e)) return e;
       if (o("AdsAssetFeedUtils").isPACAdgroupFromRecord(e))
         return o("AdsAssetFeedMutationUtils").setAssetFieldAtIndex(
@@ -445,7 +453,7 @@ __d(
       }
       return r("AdsAdgroupSemanticFields").headline.set(t, a, n);
     }
-    function D(e, t) {
+    function x(e, t) {
       if (o("AdsAssetFeedUtils").isPACAdgroupFromRecord(e))
         return o("AdsAssetFeedMutationUtils").setAssetFieldAtIndex(
           e,
@@ -480,7 +488,7 @@ __d(
       }
       return r("AdsAdgroupSemanticFields").headline.delete(t, n);
     }
-    function x(e, t) {
+    function $(e, t) {
       var n;
       return (n = o("AdsUEditorInstagramUtils").getApplink(e)) != null &&
         n.startsWith("instagram://direct")
@@ -490,7 +498,7 @@ __d(
           )
         : e;
     }
-    function $(e, t, n) {
+    function P(e, t, n) {
       var a,
         i =
           (a = e.creative) == null ||
@@ -506,7 +514,7 @@ __d(
           ).deleteCallToActionValueAppDestinationPageID(e, n)
         : e;
     }
-    function P(e, t, n, a) {
+    function N(e, t, n, a) {
       return (
         (n === r("AdsAPIObjectives").MESSAGES || a === !0) &&
         !r("isStringNullOrEmpty")(t) &&
@@ -515,17 +523,17 @@ __d(
         !o("AdsAdgroupTypeUtils").isVideoAd(e)
       );
     }
-    function N(e, t, n, o, a) {
-      return P(e, t, n, a)
+    function M(e, t, n, o, a) {
+      return N(e, t, n, a)
         ? r("AdsAdgroupSemanticFields").imageHash.set(o, e, t)
         : e;
     }
-    function M(e, t, n, o, a) {
-      return P(e, t, n, a)
+    function w(e, t, n, o, a) {
+      return N(e, t, n, a)
         ? r("AdsAdgroupSemanticFields").message.set(o, e, t)
         : e;
     }
-    function w(e, t) {
+    function A(e, t) {
       var n,
         a =
           (n = e.creative) == null || (n = n.asset_feed_spec) == null
@@ -551,7 +559,7 @@ __d(
       }
       return e;
     }
-    function A(e, t) {
+    function F(e, t) {
       if (o("AdsAssetFeedUtils").isPACAdgroupFromRecord(e)) {
         var n,
           a = o(
@@ -577,17 +585,17 @@ __d(
       }
       return e;
     }
-    function F(e) {
-      return e !== d && e !== m && e !== p;
+    function O(e) {
+      return e !== m && e !== p && e !== _;
     }
-    function O(e, t, n) {
+    function B(e, t, n) {
       return (
         r("isTruthy")(t) &&
-        F(t) &&
+        O(t) &&
         (o("AdsAssetFeedUtils").isPACAdgroupFromRecord(e) || n === 0)
       );
     }
-    function B(e) {
+    function W(e) {
       var t = r(
           "AdsAdgroupRecordAccessors",
         ).creative.asset_feed_spec.call_to_actions.get(e),
@@ -607,11 +615,11 @@ __d(
               });
       if (n != null) {
         var o = r("adsAssetFeedGetCallToActionValue")(e, n, "link");
-        if (o != null) return w(e, o);
+        if (o != null) return A(e, o);
       }
       return e;
     }
-    function W(e, t) {
+    function q(e, t) {
       var n = r(
           "AdsAdgroupRecordAccessors",
         ).creative.asset_feed_spec.call_to_actions.get(e),
@@ -625,25 +633,25 @@ __d(
       return (
         o != null &&
         o.find(function (e) {
-          return e === d;
+          return e === m;
         })
-          ? (a = d)
+          ? (a = m)
           : o != null &&
               o.find(function (e) {
-                return e === m;
+                return e === p;
               })
-            ? (a = m)
+            ? (a = p)
             : o != null &&
               o.find(function (e) {
-                return e === p;
+                return e === _;
               }) &&
-              (a = p),
+              (a = _),
         a != null
           ? babelHelpers.extends({}, t, { call_to_action_types: [a] })
           : t
       );
     }
-    function q(e) {
+    function U(e) {
       var t = e;
       return (
         o(
@@ -665,7 +673,7 @@ __d(
         t
       );
     }
-    function U(e) {
+    function V(e) {
       if (e == null)
         return { enableAIGenIcebreakers: !1, existingAIGenIcebreakers: null };
       try {
@@ -692,7 +700,7 @@ __d(
       }
       return { enableAIGenIcebreakers: !1, existingAIGenIcebreakers: null };
     }
-    function V(e, t) {
+    function H(e, t) {
       var n = e;
       return (
         (n = o(
@@ -707,7 +715,7 @@ __d(
         n
       );
     }
-    function H(e, t) {
+    function G(e, t) {
       var n = e;
       if (o("AdsAssetFeedUtils").isPACAdgroupFromRecord(n))
         return (
@@ -723,7 +731,7 @@ __d(
       }
       return n;
     }
-    function G(e, t) {
+    function z(e, t) {
       var n = e;
       return o("AdsAssetFeedUtils").isPACAdgroupFromRecord(n)
         ? ((n = o(
@@ -733,64 +741,64 @@ __d(
         : ((n = r("AdsAdgroupSemanticFields").callToActionType.delete(t, n)),
           n);
     }
-    function z(e, t, n, a, i, l, s, u) {
-      var c;
+    function j(t, n, a, i, l, s, u, c) {
+      var d;
       if (
         !(
-          (o("AdsBrandAwarenessUtils").isBrandObjective(i) && a) ||
+          (o("AdsBrandAwarenessUtils").isBrandObjective(l) && i) ||
           o(
             "ClickToMessageCTMAdoptionFeatureGating",
-          ).isEligibleForCTXL1EngagementVideoViews(s, i) ||
+          ).isEligibleForCTXL1EngagementVideoViews(u, l) ||
           o(
             "ClickToMessageCTMAdoptionFeatureGating",
-          ).isEligibleForCTXL1EngagementPostEngagement(u, i)
+          ).isEligibleForCTXL1EngagementPostEngagement(c, l)
         )
       )
         return r("observeRuntimeType")(
-          e,
+          t,
           "AdsUEditorUnifiedCreationAdgroupMutators.clearMessagingAppsFields.return",
         );
-      var d = e;
+      var m = t;
       return (
-        o("AdsAssetFeedUtils").isDofMessagingDestinationAdgroupFromSpec(d) &&
-          (d = r("AdsAdgroupRecordAccessors").creative.asset_feed_spec.delete(
-            d,
+        o("AdsAssetFeedUtils").isDofMessagingDestinationAdgroupFromSpec(m) &&
+          (m = r("AdsAdgroupRecordAccessors").creative.asset_feed_spec.delete(
+            m,
           )),
-        (d = H(d, t)),
-        (d = G(d, t)),
-        n && (d = V(d, t)),
-        (d = J(d)),
-        (d = D(d, t)),
-        l !== !1 &&
-          (d = d.withMutations(function (e) {
+        (m = G(m, n)),
+        (m = z(m, n)),
+        a && (m = H(m, n)),
+        (m = Z(m, e() ? "DESTINATION_CHANGE" : null)),
+        (m = x(m, n)),
+        s !== !1 &&
+          (m = m.withMutations(function (e) {
             return e.deleteIn(
               r("AdsAPIAdgroupPaths").CREATIVE.OBJECT_STORY_SPEC.LINK_DATA.LINK,
             );
           })),
-        ((c = d.creative) == null || (c = c.branded_content) == null
+        ((d = m.creative) == null || (d = d.branded_content) == null
           ? void 0
-          : c.promoted_page_id) != null &&
-          (d = r(
+          : d.promoted_page_id) != null &&
+          (m = r(
             "AdsAdgroupRecordAccessors",
-          ).creative.branded_content.promoted_page_id.delete(d)),
-        (d = o("AdsAssetFeedUtils").hasPlacementCustomizationFromRecord(e)
+          ).creative.branded_content.promoted_page_id.delete(m)),
+        (m = o("AdsAssetFeedUtils").hasPlacementCustomizationFromRecord(t)
           ? o(
               "AdsUEditorAdgroupAssetFeedMutators",
-            ).removeMissingAdlabelsFromCustomizationRules(d)
-          : d),
+            ).removeMissingAdlabelsFromCustomizationRules(m)
+          : m),
         r("observeRuntimeType")(
-          d,
+          m,
           "AdsUEditorUnifiedCreationAdgroupMutators.clearMessagingAppsFields.return",
         )
       );
     }
-    function j(e, t, n, a, i) {
+    function K(e, t, n, a, i) {
       var l = e,
         s = o(
           "AdsUEditorUnifiedCreationAwarenessUtils",
         ).messageTypeStringToAdCampaignDestinationType(n);
       if (o("AdsAutomaticFlowUtils").isIGExistingPostAd(e) && s != null)
-        return f(l, s);
+        return g(l, s);
       var u =
         r("AdsAdgroupSemanticFields").callToActionValue.get(t, l) ||
         o(
@@ -803,14 +811,14 @@ __d(
         r("AdsAdgroupSemanticFields").callToActionType.set(t, l, i)
       );
     }
-    function K(e, t, n, r, a, l) {
+    function Q(e, t, n, r, a, l) {
       return r != null
         ? o("AdsPWM").writePWMJSONChecked(i.id, e, t, n, r, a, l)
         : n(t);
     }
-    function Q(e, t, n) {
+    function X(e, t, n) {
       var a, i, l;
-      if (o("AdsAssetFeedUtils").isPACAdgroupFromRecord(e)) return X(e, t, n);
+      if (o("AdsAssetFeedUtils").isPACAdgroupFromRecord(e)) return Y(e, t, n);
       var s = e,
         u =
           (a = s.creative) == null || (a = a.object_story_spec) == null
@@ -831,7 +839,7 @@ __d(
       ) {
         if (o("AdsAPIAdgroupRecordUtils").isExistingPostAd(e))
           return (
-            (s = K(
+            (s = Q(
               2,
               s,
               function (e) {
@@ -851,7 +859,7 @@ __d(
           );
         if (o("AdsDynamicAdsUtils").isDynamicAd(e))
           return (
-            (s = K(
+            (s = Q(
               3,
               s,
               function (e) {
@@ -875,7 +883,7 @@ __d(
       }
       return (
         u &&
-          ((s = K(
+          ((s = Q(
             4,
             s,
             function (e) {
@@ -895,7 +903,7 @@ __d(
             t,
           )),
         c &&
-          ((s = K(
+          ((s = Q(
             5,
             s,
             function (e) {
@@ -915,7 +923,7 @@ __d(
             t,
           )),
         d &&
-          ((s = K(
+          ((s = Q(
             6,
             s,
             function (e) {
@@ -937,13 +945,13 @@ __d(
         s
       );
     }
-    function X(e, t, n) {
+    function Y(e, t, n) {
       return (
         o("CTXTemplateIdPendingStampUtils").markPageWelcomeMessageWritten(
           e.id,
           t,
         ),
-        K(
+        Q(
           7,
           e,
           function (e) {
@@ -960,26 +968,26 @@ __d(
         )
       );
     }
-    function Y(e, t, n, a) {
-      var i = o("AdsWebsiteExtensionTypeUtils").getSelectedMessageExtensiontype(
+    function J(e, t, n, a, i) {
+      var l = o("AdsWebsiteExtensionTypeUtils").getSelectedMessageExtensiontype(
           e,
         ),
-        l = o("AdsAPIAdgroupRecordUtils").getPageID(e, n),
-        s = JSON.stringify(
+        s = o("AdsAPIAdgroupRecordUtils").getPageID(e, n),
+        u = JSON.stringify(
           r("AdsGetStandardTemplateDefaultJSONWithDestination")(
-            l,
+            s,
             t,
             void 0,
             null,
             null,
-            i,
+            l,
           ),
         );
-      return a === !0 ? X(e, s) : Q(e, s);
+      return a === !0 ? Y(e, u, i) : X(e, u, i);
     }
-    function J(e, t) {
+    function Z(e, t) {
       if (o("AdsAssetFeedUtils").isPACAdgroupFromRecord(e))
-        return K(
+        return Q(
           8,
           e,
           function (e) {
@@ -1001,7 +1009,7 @@ __d(
       ) {
         if (o("AdsAPIAdgroupRecordUtils").isExistingPostAd(e))
           return (
-            (n = K(
+            (n = Q(
               9,
               n,
               function (e) {
@@ -1017,7 +1025,7 @@ __d(
           );
         if (o("AdsDynamicAdsUtils").isDynamicAd(e))
           return (
-            (n = K(
+            (n = Q(
               10,
               n,
               function (e) {
@@ -1035,7 +1043,7 @@ __d(
           );
       }
       return (
-        (n = K(
+        (n = Q(
           11,
           n,
           function (e) {
@@ -1049,7 +1057,7 @@ __d(
           !1,
           "video",
         )),
-        (n = K(
+        (n = Q(
           12,
           n,
           function (e) {
@@ -1063,7 +1071,7 @@ __d(
           !1,
           "link",
         )),
-        (n = K(
+        (n = Q(
           13,
           n,
           function (e) {
@@ -1080,7 +1088,7 @@ __d(
         n
       );
     }
-    function Z(e, t) {
+    function ee(e, t) {
       var n,
         o = e,
         a =
@@ -1096,12 +1104,12 @@ __d(
         o
       );
     }
-    function ee(e, t, n) {
+    function te(e, t, n) {
       if (o("AdsAPIAdgroupRecordUtils").isExistingPostAd(e)) return e;
       var a = e;
       return ((a = r("AdsAdgroupSemanticFields").headline.set(n, a, t)), a);
     }
-    function te(e, t, n, r, a, i, l) {
+    function ne(e, t, n, r, a, i, l) {
       var s = o(
         "AdsUEditorAdgroupChildAttachmentsMutators",
       ).mutateChildAttachments(t, e, function (e) {
@@ -1121,7 +1129,7 @@ __d(
         s
       );
     }
-    function ne(e, t) {
+    function re(e, t) {
       var n = e;
       return (
         o("AdsAPIAdgroupRecordUtils").isTemplateCreative(e)
@@ -1132,55 +1140,58 @@ __d(
         n
       );
     }
-    function re(e, t, n, a, i, l, s, u, c, d, m, p) {
-      var _, f, g;
+    function oe(t, n, a, i, l, s, u, c, d, m, p, _) {
+      var f, g, h;
       if (
         !(
-          (o("AdsBrandAwarenessUtils").isBrandObjective(a) && n) ||
+          (o("AdsBrandAwarenessUtils").isBrandObjective(i) && a) ||
           o(
             "ClickToMessageCTMAdoptionFeatureGating",
-          ).isEligibleForCTXL1EngagementVideoViews(m, a) ||
+          ).isEligibleForCTXL1EngagementVideoViews(p, i) ||
           o(
             "ClickToMessageCTMAdoptionFeatureGating",
-          ).isEligibleForCTXL1EngagementPostEngagement(p, a) ||
-          ((_ = e.creative) == null ? void 0 : _.source_instagram_media_id) !=
+          ).isEligibleForCTXL1EngagementPostEngagement(_, i) ||
+          ((f = t.creative) == null ? void 0 : f.source_instagram_media_id) !=
             null
         )
       )
-        return e;
-      var h = e;
+        return t;
+      var y = t;
       return (
-        (h = ne(h, t)),
-        o("AdsAssetFeedUtils").hasPlacementCustomizationFromRecord(e)
-          ? ((h = T(h, t, d)),
+        (y = re(y, n)),
+        o("AdsAssetFeedUtils").hasPlacementCustomizationFromRecord(t)
+          ? ((y = D(y, n, m)),
             o(
               "AdsUEditorMessagingAppsAdgroupMutators",
-            ).placementCustomizationAdToMessagingAppsLink(h, t, l, s, u, c))
-          : (o("AdsAPIAdgroupRecordUtils").isExistingPostAd(h) || (h = Z(h, c)),
-            !i &&
-              !o("AdsAssetFeedUtils").isTextOnlyDofAdgroupFromSpec(h) &&
-              (h = ee(h, d, t)),
-            (h = j(h, t, l, s, u)),
-            i && (h = te(h, t, l, s, u, c, d)),
-            (l === "INSTAGRAM_DIRECT" || l === "MESSENGER") &&
-              (h = Y(
-                h,
-                l === "INSTAGRAM_DIRECT"
+            ).placementCustomizationAdToMessagingAppsLink(y, n, s, u, c, d))
+          : (o("AdsAPIAdgroupRecordUtils").isExistingPostAd(y) ||
+              (y = ee(y, d)),
+            !l &&
+              !o("AdsAssetFeedUtils").isTextOnlyDofAdgroupFromSpec(y) &&
+              (y = te(y, m, n)),
+            (y = K(y, n, s, u, c)),
+            l && (y = ne(y, n, s, u, c, d, m)),
+            (s === "INSTAGRAM_DIRECT" || s === "MESSENGER") &&
+              (y = J(
+                y,
+                s === "INSTAGRAM_DIRECT"
                   ? r("AdCampaignDestination").INSTAGRAM_DIRECT
                   : r("AdCampaignDestination").MESSENGER,
-                t,
+                n,
+                void 0,
+                e() ? "DESTINATION_CHANGE" : null,
               )),
-            ((f = h.creative) == null ? void 0 : f.branded_content) != null &&
-              ((g = h.creative) == null || (g = g.branded_content) == null
+            ((g = y.creative) == null ? void 0 : g.branded_content) != null &&
+              ((h = y.creative) == null || (h = h.branded_content) == null
                 ? void 0
-                : g.promoted_page_id) == null &&
-              (h = o(
+                : h.promoted_page_id) == null &&
+              (y = o(
                 "AdsInstagramBrandedContentUtils",
-              ).setPromotedPageIDforL1Ads(h)),
-            h)
+              ).setPromotedPageIDforL1Ads(y)),
+            y)
       );
     }
-    function oe(e, t, n, a, i, l, s) {
+    function ae(e, t, n, a, i, l, s) {
       var u,
         c = (u = o(
           "AdsUEditorUnifiedCreationAwarenessUtils",
@@ -1189,7 +1200,7 @@ __d(
           r("ApiAdObjectTypes").SHARE,
           e,
         );
-      return re(
+      return oe(
         d,
         t,
         n,
@@ -1204,7 +1215,7 @@ __d(
         s,
       );
     }
-    function ae(e) {
+    function ie(e) {
       var t,
         n =
           (t = e.creative) == null ||
@@ -1215,39 +1226,40 @@ __d(
             : t.get("hash");
       return typeof n == "string" && r("isTruthy")(n) ? n : null;
     }
-    function ie(e, t) {
-      var n = ae(e);
+    function le(e, t) {
+      var n = ie(e);
       return n == null ||
         !r("AdsAdgroupSemanticFields").imageHash.isSupported(t, e)
         ? e
         : r("AdsAdgroupSemanticFields").imageHash.set(t, e, n);
     }
-    ((l.maybeDeletePageWelcomeMessage = e),
-      (l.setMultiDestinationCTAFields = _),
-      (l.setCTAValues = y),
-      (l.setInstagramValues = L),
-      (l.deleteAssetFeedSpec = E),
-      (l.updateDefaultHeadline = I),
-      (l.deleteHeadline = D),
-      (l.deleteAppLink = x),
-      (l.deleteAppDestinationPageID = $),
-      (l.preserveImageHash = N),
-      (l.preserveMessage = M),
-      (l.updateAssetFeedSpecLinkURL = w),
-      (l.filterPacAfsCtaByAppDestination = A),
-      (l.isCustomizedCTA = F),
-      (l.initializeAFSLinkURLFromMultiDestCTAs = B),
-      (l.initializeAFSCTATypeFromMultiDestCTAs = W),
-      (l.cleanUpMessagingRelatedSpecForAwareness = q),
-      (l.parseAIGenIcebreakersFromWelcomeMessage = U),
-      (l.clearMessagingAppsFields = z),
-      (l.setWelcomeMessageForAdgroup = Q),
-      (l.setDefaultPageWelcomeMessage = Y),
-      (l.clearPageWelcomeMessage = J),
-      (l.setMessagingAppFields = re),
-      (l.setToplineMessagingLinkDataForMultiDest = oe),
-      (l.getPrimaryMultiDestImageHash = ae),
-      (l.setToplineMessagingImageForMultiDest = ie));
+    ((l.isPWMM11LaneOn = e),
+      (l.maybeDeletePageWelcomeMessage = s),
+      (l.setMultiDestinationCTAFields = f),
+      (l.setCTAValues = C),
+      (l.setInstagramValues = E),
+      (l.deleteAssetFeedSpec = k),
+      (l.updateDefaultHeadline = T),
+      (l.deleteHeadline = x),
+      (l.deleteAppLink = $),
+      (l.deleteAppDestinationPageID = P),
+      (l.preserveImageHash = M),
+      (l.preserveMessage = w),
+      (l.updateAssetFeedSpecLinkURL = A),
+      (l.filterPacAfsCtaByAppDestination = F),
+      (l.isCustomizedCTA = O),
+      (l.initializeAFSLinkURLFromMultiDestCTAs = W),
+      (l.initializeAFSCTATypeFromMultiDestCTAs = q),
+      (l.cleanUpMessagingRelatedSpecForAwareness = U),
+      (l.parseAIGenIcebreakersFromWelcomeMessage = V),
+      (l.clearMessagingAppsFields = j),
+      (l.setWelcomeMessageForAdgroup = X),
+      (l.setDefaultPageWelcomeMessage = J),
+      (l.clearPageWelcomeMessage = Z),
+      (l.setMessagingAppFields = oe),
+      (l.setToplineMessagingLinkDataForMultiDest = ae),
+      (l.getPrimaryMultiDestImageHash = ie),
+      (l.setToplineMessagingImageForMultiDest = le));
   },
   98,
 );

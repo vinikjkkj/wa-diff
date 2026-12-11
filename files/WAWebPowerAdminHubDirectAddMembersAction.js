@@ -175,7 +175,7 @@ __d(
       var l = new Map();
       a.participants.forEach(function (e) {
         return l.set(
-          b(o("WAWebWidFactory").asUserWidOrThrow(e.userWid)),
+          b(o("WAWebWidFactory").asUserWidOrThrow(e.userWid)).toString(),
           e.code,
         );
       });
@@ -183,24 +183,24 @@ __d(
       return (
         (n = a.invitedOutContacts) == null ||
           n.forEach(function (e) {
-            return u.set(b(e.phoneNumberWid), e.code);
+            return u.set(b(e.phoneNumberWid).toString(), e.code);
           }),
         t.map(function (e) {
           var t,
             n = e.key,
             r = e.params,
             o = e.wid,
-            a = l.get(n);
+            a = l.get(n.toString());
           if (a != null) {
             var i;
             return v(o, (i = c[a]) != null ? i : "failed", a);
           }
           var s =
-            (t = u.get(n)) != null
+            (t = u.get(n.toString())) != null
               ? t
               : r.phoneNumber == null
                 ? null
-                : u.get(b(r.phoneNumber));
+                : u.get(b(r.phoneNumber).toString());
           return s == null ? v(o, "unknown", null) : v(o, "failed", s);
         })
       );

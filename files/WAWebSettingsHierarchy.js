@@ -656,7 +656,6 @@ __d(
               String(o("WAWebSettingsFBT").chatlistDensityTitle()),
               String(o("WAWebSettingsFBT").chatlistDensityDefaultLabel()),
               String(o("WAWebSettingsFBT").chatlistDensityCompactLabel()),
-              String(o("WAWebSettingsFBT").chatlistDensitySingleLineLabel()),
             ]
               .join(" ")
               .toLowerCase(),

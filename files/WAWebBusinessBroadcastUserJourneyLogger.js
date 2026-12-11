@@ -604,12 +604,11 @@ __d(
               "WAWebBBBroadcastCreationLogs",
             ).createBroadcastChooseAudienceClicked(this.$1, t, n);
           }),
-          (t.createBroadcastAudienceMenuViewed = function (t, n) {
-            o("WAWebBBBroadcastCreationLogs").createBroadcastAudienceMenuViewed(
-              this.$1,
-              t,
-              n,
-            );
+          (t.createBroadcastAudienceMenuViewed = function (t, n, r) {
+            (r === void 0 && (r = !1),
+              o(
+                "WAWebBBBroadcastCreationLogs",
+              ).createBroadcastAudienceMenuViewed(this.$1, t, n, r));
           }),
           (t.createBroadcastAudienceMenuExistingAudiencesClicked = function (
             t,

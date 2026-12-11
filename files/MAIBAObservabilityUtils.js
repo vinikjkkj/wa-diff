@@ -22,7 +22,7 @@ __d(
     }
     function m() {
       d();
-      var e = P();
+      var e = N();
       if (e != null) {
         var t = r("AdsPerfInteractionsController").getActiveInteractionTraceAPI(
           e,
@@ -54,10 +54,10 @@ __d(
       return r("qpl")._(324746643, "3506");
     }
     function h() {
-      return F(p());
+      return O(p());
     }
     function y() {
-      return F("maiba.workspace.load");
+      return O("maiba.workspace.load");
     }
     function C(e) {
       r("AdsPerfInteractionsController").startInteraction(
@@ -125,16 +125,34 @@ __d(
           (e || (e = r("performanceNow")))(),
         ));
     }
-    var I = 1e3,
-      T = new Map();
-    function D(e, t) {
+    function I(t, n) {
+      var o = r("InteractionTracingMetrics").get(t);
+      o == null ||
+        o.qplAction != null ||
+        o.wasCanceled ||
+        o.markerPoints.r21_preamble_displayed != null ||
+        (r("InteractionTracingMetrics").addAnnotation(
+          t,
+          "r21_preamble_semantics",
+          "server_message_update_v1",
+        ),
+        r("InteractionTracingMetrics").addFirstMarkerPoint(
+          t,
+          "r21_preamble_displayed",
+          "AppTiming",
+          n != null ? n : (e || (e = r("performanceNow")))(),
+        ));
+    }
+    var T = 1e3,
+      D = new Map();
+    function x(e, t) {
       var n = e == null ? null : r("InteractionTracingMetrics").get(e);
       if (e == null || n == null || n.qplAction != null) return !1;
-      var o = T.get(e);
+      var o = D.get(e);
       if (o != null && (o === t || o !== "SUCCESS")) return !1;
-      if ((T.set(e, t), T.size > I)) {
-        var a = T.keys().next().value;
-        a != null && T.delete(a);
+      if ((D.set(e, t), D.size > T)) {
+        var a = D.keys().next().value;
+        a != null && D.delete(a);
       }
       return (
         r("InteractionTracingMetrics").addAnnotation(
@@ -150,18 +168,18 @@ __d(
         !0
       );
     }
-    function x(e, t) {
+    function $(e, t) {
       var n = h();
       n != null && r("InteractionTracingMetrics").addAnnotation(n, e, t);
     }
-    function $(e, t) {
+    function P(e, t) {
       var n = h();
       n != null && r("InteractionTracingMetrics").addAnnotationBoolean(n, e, t);
     }
-    function P() {
+    function N() {
       var e, t, n;
       return (e =
-        (t = F("maiba.chat.open")) != null
+        (t = O("maiba.chat.open")) != null
           ? t
           : (n = c) == null
             ? void 0
@@ -169,17 +187,17 @@ __d(
         ? e
         : null;
     }
-    function N(e, t) {
-      var n = P();
+    function M(e, t) {
+      var n = N();
       n != null && r("InteractionTracingMetrics").addAnnotation(n, e, t);
     }
-    function M(e, t) {
-      var n = P();
+    function w(e, t) {
+      var n = N();
       n != null && r("InteractionTracingMetrics").addAnnotationBoolean(n, e, t);
     }
-    function w(e) {
+    function A(e) {
       var t,
-        n = P();
+        n = N();
       (n != null &&
         ((t = r("InteractionTracingMetrics").get(n)) == null
           ? void 0
@@ -187,9 +205,9 @@ __d(
         r("InteractionTracingMetrics").addMarkerPoint(n, e, "AppTiming"),
         e === "first_token_displayed" && d());
     }
-    function A(e) {
+    function F(e) {
       var t,
-        n = P(),
+        n = N(),
         o = "null_state_primary_content_visible";
       n == null ||
         ((t = r("InteractionTracingMetrics").get(n)) == null
@@ -202,7 +220,7 @@ __d(
         ),
         r("InteractionTracingMetrics").addMarkerPoint(n, o, "AppTiming"));
     }
-    function F(e) {
+    function O(e) {
       var t = r("AdsPerfInteractionsController").getAllOngoingInteraction();
       if (t.size > 0 && t.get(e)) {
         var n;
@@ -225,14 +243,15 @@ __d(
       (l.failMAIBAWorkspaceLoadInteraction = L),
       (l.addMAIBASendMessageMarkerPoint = E),
       (l.addMAIBAFirstTokenDisplayedForInteraction = k),
-      (l.annotateR21TerminalOutcome = D),
-      (l.addMAIBASendMessageAnnotation = x),
-      (l.addMAIBASendMessageBooleanAnnotation = $),
-      (l.getActiveHeroTracingOpenMaibaChatInteractionID = P),
-      (l.addMAIBAOpenChatAnnotation = N),
-      (l.addMAIBAOpenChatBooleanAnnotation = M),
-      (l.addMAIBAOpenChatMarkerPoint = w),
-      (l.addMAIBANullStatePrimaryContentVisible = A));
+      (l.addMAIBAPreambleDisplayedForInteraction = I),
+      (l.annotateR21TerminalOutcome = x),
+      (l.addMAIBASendMessageAnnotation = $),
+      (l.addMAIBASendMessageBooleanAnnotation = P),
+      (l.getActiveHeroTracingOpenMaibaChatInteractionID = N),
+      (l.addMAIBAOpenChatAnnotation = M),
+      (l.addMAIBAOpenChatBooleanAnnotation = w),
+      (l.addMAIBAOpenChatMarkerPoint = A),
+      (l.addMAIBANullStatePrimaryContentVisible = F));
   },
   98,
 );

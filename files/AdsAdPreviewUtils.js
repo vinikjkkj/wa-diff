@@ -77,18 +77,13 @@ __d(
     var e,
       d,
       m,
-      p = m || (m = o("react")),
-      _ = new Set([
-        "USER_ENROLLED_NON_DCO",
-        "DISABLED",
-        "USER_ENROLLED_AUTOFLOW",
-      ]);
-    function f(e, t, n, a, i, l) {
+      p = m || (m = o("react"));
+    function _(e, t, n, a, i, l) {
       var s,
         u = [];
       o("AdsDynamicAdsUtils").isDynamicAd(e) &&
         !o("WAMOStatusAdsManagerUtils").isAdAccountEligibleForDPACreation() &&
-        u.push(ut());
+        u.push(st());
       var c = a == null ? void 0 : a.catalogVertical;
       if (
         (((s = e.creative) == null ? void 0 : s.product_set_id) != null &&
@@ -97,14 +92,14 @@ __d(
           !o(
             "WAMOStatusAdsManagerUtils",
           ).isCatalogVerticalSupportedForDPACreation(c) &&
-          u.push(ct()),
-        o("AdsCollectionsAdUtils").isCollectionsAd(e.creative) && u.push(it()),
+          u.push(ut()),
+        o("AdsCollectionsAdUtils").isCollectionsAd(e.creative) && u.push(at()),
         n != null &&
           !o("AdsUEditorMessagingDestinationUtils").destinationIncludesWhatsApp(
             r("AdCampaignDestination")[n],
           ) &&
-          u.push(i === !0 ? yt() : ht()),
-        !l && Ae(e, t))
+          u.push(i === !0 ? ht() : gt()),
+        !l && we(e, t))
       ) {
         var d = o("AdsDynamicAdsUtils").isDynamicAd(e);
         if (
@@ -112,7 +107,7 @@ __d(
           (a == null ? void 0 : a.objective) ===
             r("AdsAPIObjectives").OUTCOME_TRAFFIC
         )
-          u.push(gt());
+          u.push(ft());
         else {
           var m,
             p =
@@ -128,12 +123,12 @@ __d(
                 (p === r("AdsPromotedObjectTypes").WEBSITE ||
                   p === r("AdsPromotedObjectTypes").PIXEL))
             );
-          u.push(_t(_));
+          u.push(pt(_));
         }
       }
       return u;
     }
-    function g(e, t, n, a, i, l, s, u, c, d) {
+    function f(e, t, n, a, i, l, s, u, c, d) {
       var m,
         p = [];
       if (!o("WAMOStatusAdsManagerUtils").isAdAccountEligibleForWAMOStatus())
@@ -146,73 +141,73 @@ __d(
             r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
           ),
         );
-      var _ = o(
+      var f = o(
         "AdsUEditorUnifiedCreationAwarenessUtils",
       ).getSelectedMessagingType(t);
       (o("AdsSphericalPhotoErrorUtils").isAnySphericalPhotoAd(e, n) &&
-        p.push(et(i)),
-        Me(e) &&
+        p.push(Ze(i)),
+        Ne(e) &&
           (o(
             "WAMOStatusAdsManagerUtils",
           ).isAdAccountEligibleForCarouselExpansion()
-            ? we(e) && p.push(at())
-            : p.push(rt())),
+            ? Me(e) && p.push(ot())
+            : p.push(nt())),
         o(
           "AdsAPIAdgroupRecordUtils",
         ).isExistingPostMultiPhotoAdsOrPublishedStatus(e) &&
           !o(
             "WAMOStatusAdsManagerUtils",
           ).isAdAccountEligibleForCarouselExpansion() &&
-          p.push(ot()),
+          p.push(rt()),
         o("AdsAPIAdgroupRecordUtils").isFlexibleFormatAdOrCreativeAssetGroup(
           e,
-        ) && p.push(lt()));
-      var g =
+        ) && p.push(it()));
+      var h =
           (m = u == null ? void 0 : u.conversionLocations) != null
             ? m
             : u == null
               ? void 0
               : u.promotedObjectType,
         y =
-          g === r("AdsPromotedObjectTypes").MOBILE_APP &&
+          h === r("AdsPromotedObjectTypes").MOBILE_APP &&
           r("AdsAppUtils").isAppEngagementObjective(
             u == null ? void 0 : u.objective,
-            g,
+            h,
           ) &&
           !o("AdsDynamicAdsUtils").isDynamicAd(e) &&
           o("AdsCanvasAdUtils").isCanvasAd(e) &&
           r("gkx")("25014");
       return (
         o("WAMOStatusAdsManagerUtils").isAdAccountEligibleForCTWEBExpansion() &&
-          p.push.apply(p, f(e, t, _, u, c, y)),
-        y && p.push(ft()),
-        Fe(e) && p.push(dt()),
+          p.push.apply(p, _(e, t, f, u, c, y)),
+        y && p.push(_t()),
+        Ae(e) && p.push(ct()),
         o("AdsAutomaticFlowUtils").isStaticSingleImageOrVideoFormat(e) &&
-          p.push.apply(p, h(e, a, l, s, u)),
+          p.push.apply(p, g(e, a, l, s, u)),
         o("AdsAdgroupUtils").isPartnershipAd(e) &&
           !o(
             "WAMOStatusAdsManagerUtils",
           ).isAdAccountEligibleForPartnershipAdsExpansion() &&
-          p.push(pt()),
+          p.push(mt()),
         p
       );
     }
-    function h(e, t, n, r, a) {
-      var i = qe(e);
+    function g(e, t, n, r, a) {
+      var i = We(e);
       return i === "video" &&
         !o(
           "WAMOStatusMediaValidationUtils",
         ).isSingleVideoValidForStatusFromPlacementAssetSpec(r)
         ? [
             o("WAMOStatusAdsManagerUtils").isAdAccountEligibleForLPVExpansion()
-              ? nt()
-              : tt(),
+              ? tt()
+              : et(),
           ]
-        : i === "image" && !Be(n, t, a)
-          ? [mt()]
+        : i === "image" && !Oe(n, t, a)
+          ? [dt()]
           : [];
     }
-    function y(t, n, a, i, l, s, u) {
+    function h(t, n, a, i, l, s, u) {
       var c = [],
         d = null,
         m = o(
@@ -281,8 +276,8 @@ __d(
         c
       );
     }
-    function C(e, t, n, r) {
-      return y(
+    function y(e, t, n, r) {
+      return h(
         e,
         t,
         n,
@@ -294,7 +289,7 @@ __d(
         ).getMarketingMessageButtonBlockerErrors(e),
       );
     }
-    function b(e, t) {
+    function C(e, t) {
       if (
         !o(
           "AdsUEditorAdgroupMessageMarketingLiquidityUtils",
@@ -304,24 +299,24 @@ __d(
       var n = o(
         "AdsMessengerMarketingMessagesCatalogPreviewUtils",
       ).getMessengerMarketingMessagesCatalogUnsupportedErrors(e, t);
-      return (o("AdsAdgroupUtils").isPartnershipAd(e) && n.push(st()), n);
+      return (o("AdsAdgroupUtils").isPartnershipAd(e) && n.push(lt()), n);
     }
-    function v(e, t, n, o, a, i) {
+    function b(e, t, n, o, a, i) {
       var l,
         s = [];
       if (
-        Ce(e, {
+        ye(e, {
           format: n,
           hasIGArEffect:
             (l = i == null ? void 0 : i.effectSupportsIG) != null ? l : !1,
         })
       )
-        s.push(et(o));
-      else if (Xe(t, n, "video")) {
+        s.push(Ze(o));
+      else if (Qe(t, n, "video")) {
         if (n === "INSTAGRAM_REELS") return s;
-        s.push(vt(2238167, a));
+        s.push(Ct(2238167, a));
       } else
-        Ye(e) &&
+        Xe(e) &&
           s.push(
             new (r("AdsError"))(
               1443431,
@@ -332,12 +327,12 @@ __d(
           );
       return s;
     }
-    function S(e, t, n, o, a, i, l) {
+    function v(e, t, n, o, a, i, l) {
       var s,
         c = [];
       return (
-        Pe(e, o, (s = l == null ? void 0 : l.effectSupportsFB) != null ? s : !1)
-          ? Ye(e) &&
+        $e(e, o, (s = l == null ? void 0 : l.effectSupportsFB) != null ? s : !1)
+          ? Xe(e) &&
             c.push(
               new (r("AdsError"))(
                 1443426,
@@ -346,11 +341,11 @@ __d(
                 }, {}),
               ),
             )
-          : c.push(et(a)),
+          : c.push(Ze(a)),
         c
       );
     }
-    function R(e, t, n, a, i, l, s, c) {
+    function S(e, t, n, a, i, l, s, c) {
       var d = [],
         m =
           a === "INSTREAM_VIDEO_DESKTOP"
@@ -360,9 +355,9 @@ __d(
                 n,
               );
       return (
-        Ee(e, a, i, n)
-          ? ke(e, i, c)
-            ? Xe(t, a, "video") && d.push(vt(1699053, s))
+        Le(e, a, i, n)
+          ? Ee(e, i, c)
+            ? Qe(t, a, "video") && d.push(Ct(1699053, s))
             : d.push(
                 o("AdsInstreamVideoErrorUtils").getWrongLengthError(
                   r("AdsError").Level.WARN,
@@ -382,31 +377,31 @@ __d(
         d
       );
     }
-    function L(e) {
-      return me(e.adgroup, e.effectiveObjective, e.accountID)
+    function R(e) {
+      return de(e.adgroup, e.effectiveObjective, e.accountID)
         ? []
-        : [et(e.apiFormatLabel)];
+        : [Ze(e.apiFormatLabel)];
     }
-    function E(e) {
+    function L(e) {
       var t, n;
-      return pe(
+      return me(
         e.adgroup,
         (t = (n = e.arEffectInfo) == null ? void 0 : n.effectSupportsFB) != null
           ? t
           : !0,
       )
         ? []
-        : [et(e.apiFormatLabel)];
+        : [Ze(e.apiFormatLabel)];
+    }
+    function E(e) {
+      return pe(e.adgroup, e.accountID) ? [] : [Ze(e.apiFormatLabel)];
     }
     function k(e) {
-      return _e(e.adgroup, e.accountID) ? [] : [et(e.apiFormatLabel)];
+      return _e(e.adgroup, e.accountID) ? [] : [Ze(e.apiFormatLabel)];
     }
     function I(e) {
-      return fe(e.adgroup, e.accountID) ? [] : [et(e.apiFormatLabel)];
-    }
-    function T(e) {
       var t;
-      return ge(
+      return fe(
         e.format,
         e.adgroup,
         e.effectiveObjective,
@@ -416,20 +411,20 @@ __d(
           : t.isCTXAdvantageCatalogEnabled,
       )
         ? []
-        : [et(e.apiFormatLabel)];
+        : [Ze(e.apiFormatLabel)];
     }
-    function D(e) {
+    function T(e) {
       return e.assetType ===
         o("AdsPlacementAssetCustomizationTypes")
           .AdsPlacementCustomizationMediaFormatVideo
-        ? [bt(e.apiFormatLabel)]
-        : he(e.adgroup, e.previewMedia, e.accountID)
+        ? [yt(e.apiFormatLabel)]
+        : ge(e.adgroup, e.previewMedia, e.accountID)
           ? []
-          : [et(e.apiFormatLabel)];
+          : [Ze(e.apiFormatLabel)];
     }
-    function x(e) {
+    function D(e) {
       var t, n, r;
-      return ye(
+      return he(
         e.adgroup,
         e.accountID,
         {
@@ -445,9 +440,9 @@ __d(
           : r.isCTXAdvantageCatalogEnabled,
       )
         ? []
-        : [et(e.apiFormatLabel)];
+        : [Ze(e.apiFormatLabel)];
     }
-    function $(e) {
+    function x(e) {
       var t, n;
       if (
         o(
@@ -455,7 +450,7 @@ __d(
         ).shouldEnableIGSearchFeedAdsInReelsChainCreation()
       ) {
         var r,
-          a = ve(
+          a = be(
             e.adgroup,
             e.adgroupRecord,
             e.format,
@@ -465,7 +460,7 @@ __d(
           );
         return a != null ? [a] : [];
       }
-      return be(e.adgroup, e.accountID, {
+      return Ce(e.adgroup, e.accountID, {
         format: e.format,
         hasIGArEffect:
           (t = (n = e.arEffectInfo) == null ? void 0 : n.effectSupportsIG) !=
@@ -474,11 +469,11 @@ __d(
             : !0,
       })
         ? []
-        : [et(e.apiFormatLabel)];
+        : [Ze(e.apiFormatLabel)];
     }
-    function P(e) {
+    function $(e) {
       var t, n, r;
-      return be(
+      return Ce(
         e.adgroup,
         e.accountID,
         {
@@ -494,11 +489,11 @@ __d(
           : r.isCTXAdvantageCatalogEnabled,
       )
         ? []
-        : [et(e.apiFormatLabel)];
+        : [Ze(e.apiFormatLabel)];
     }
-    function N(e) {
+    function P(e) {
       var t, n;
-      return Se(e.adgroup, e.accountID, {
+      return ve(e.adgroup, e.accountID, {
         format: e.format,
         hasIGArEffect:
           (t = (n = e.arEffectInfo) == null ? void 0 : n.effectSupportsIG) !=
@@ -507,16 +502,16 @@ __d(
             : !0,
       })
         ? []
-        : [et(e.apiFormatLabel)];
+        : [Ze(e.apiFormatLabel)];
     }
-    function M(e) {
+    function N(e) {
       var t,
         n,
         o,
         a,
         i = [];
       return (
-        Re(
+        Se(
           e.adgroup,
           e.accountID,
           {
@@ -550,16 +545,16 @@ __d(
                 r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
               ),
             )
-          : i.push(et(e.apiFormatLabel)),
+          : i.push(Ze(e.apiFormatLabel)),
         i
       );
     }
-    function w(e) {
+    function M(e) {
       return o("AdsArLinkUtils").isArAdCreative(e.adgroup)
-        ? [et(e.apiFormatLabel)]
+        ? [Ze(e.apiFormatLabel)]
         : [];
     }
-    function A(e) {
+    function w(e) {
       var t = [];
       return (
         e.assetType ===
@@ -568,27 +563,27 @@ __d(
           !o(
             "AdsInstagramSearchGridAdPreviewUtils",
           ).passSearchGridVideoAdsGK() &&
-          t.push(St()),
+          t.push(bt()),
         o("AdsArLinkUtils").isArAdCreative(e.adgroup) &&
-          t.push(et(e.apiFormatLabel)),
+          t.push(Ze(e.apiFormatLabel)),
         t
       );
     }
-    function F(e) {
+    function A(e) {
       var t = [];
       return (
         e.assetType ===
           o("AdsPlacementAssetCustomizationTypes")
             .AdsPlacementCustomizationMediaFormatVideo &&
-          t.push(bt(e.apiFormatLabel)),
+          t.push(yt(e.apiFormatLabel)),
         o("AdsArLinkUtils").isArAdCreative(e.adgroup) &&
-          t.push(et(e.apiFormatLabel)),
+          t.push(Ze(e.apiFormatLabel)),
         t
       );
     }
-    function O(e) {
+    function F(e) {
       var t;
-      return Xe(e.adgroupRecord, e.format, "video") &&
+      return Qe(e.adgroupRecord, e.format, "video") &&
         !((t = e.isThreadsCarouselVideoEnabled) != null
           ? t
           : o(
@@ -604,9 +599,9 @@ __d(
           ]
         : [];
     }
-    function B(e) {
+    function O(e) {
       var t;
-      return v(
+      return b(
         e.adgroup,
         e.adgroupRecord,
         e.format,
@@ -615,8 +610,8 @@ __d(
         (t = e.arEffectInfo) != null ? t : void 0,
       );
     }
-    function W(e) {
-      return Le(e.adgroup, e.format, e.effectiveObjective)
+    function B(e) {
+      return Re(e.adgroup, e.format, e.effectiveObjective)
         ? []
         : [
             r("AdsError").createError(
@@ -628,8 +623,8 @@ __d(
             ),
           ];
     }
-    function q(e) {
-      return R(
+    function W(e) {
+      return S(
         e.adgroup,
         e.adgroupRecord,
         e.effectiveObjective,
@@ -640,36 +635,34 @@ __d(
         e.instreamVideoLength,
       );
     }
-    function U(e) {
-      if (
-        e.assetType !==
-          o("AdsPlacementAssetCustomizationTypes")
-            .AdsPlacementCustomizationMediaFormatVideo &&
+    function q(e) {
+      return e.assetType !==
+        o("AdsPlacementAssetCustomizationTypes")
+          .AdsPlacementCustomizationMediaFormatVideo &&
         e.assetType !==
           o("AdsPlacementAssetCustomizationTypes")
             .AdsPlacementCustomizationMediaFormatCarousel
-      ) {
-        var t = r("gkx")("8857");
-        return t ? [] : [Ct(e.apiFormatLabel)];
-      }
-      return Ie(e.adgroup, e.assetType) ? [] : [et(e.apiFormatLabel)];
+        ? []
+        : ke(e.adgroup, e.assetType)
+          ? []
+          : [Ze(e.apiFormatLabel)];
+    }
+    function U(e) {
+      return Te(e.adgroup, e.assetType, e.effectiveObjective)
+        ? []
+        : [Ze(e.apiFormatLabel)];
     }
     function V(e) {
       return De(e.adgroup, e.assetType, e.effectiveObjective)
         ? []
-        : [et(e.apiFormatLabel)];
+        : [Ze(e.apiFormatLabel)];
     }
     function H(e) {
-      return xe(e.adgroup, e.assetType, e.effectiveObjective)
-        ? []
-        : [et(e.apiFormatLabel)];
+      return He(e.adgroup, e.accountID) ? [] : [Ze(e.apiFormatLabel)];
     }
     function G(e) {
-      return Ge(e.adgroup, e.accountID) ? [] : [et(e.apiFormatLabel)];
-    }
-    function z(e) {
       var t;
-      return ze(
+      return Ge(
         e.adgroup,
         e.accountID,
         (t = e.eligibilityInformation) == null
@@ -677,21 +670,21 @@ __d(
           : t.isCTXAdvantageCatalogEnabled,
       )
         ? []
-        : [et(e.apiFormatLabel)];
+        : [Ze(e.apiFormatLabel)];
+    }
+    function z(e) {
+      return ze(e.adgroup, e.accountID) ? [] : [Ze(e.apiFormatLabel)];
     }
     function j(e) {
-      return je(e.adgroup, e.accountID) ? [] : [et(e.apiFormatLabel)];
+      return je(e.adgroup, e.accountID) ? [] : [Ze(e.apiFormatLabel)];
     }
     function K(e) {
-      return Ke(e.adgroup, e.accountID) ? [] : [et(e.apiFormatLabel)];
-    }
-    function Q(e) {
       var t,
         n,
         o,
         a = [];
       return (
-        $e(
+        xe(
           e.adgroup,
           e.accountID,
           (t = (n = e.arEffectInfo) == null ? void 0 : n.effectSupportsFB) !=
@@ -702,27 +695,27 @@ __d(
             ? void 0
             : o.isCTXAdvantageCatalogEnabled,
         )
-          ? Xe(e.adgroupRecord, e.format, "video") &&
+          ? Qe(e.adgroupRecord, e.format, "video") &&
             !r("gkx")("21303") &&
-            a.push(vt(2490122, e.positionNameLabel))
-          : a.push(et(e.apiFormatLabel)),
+            a.push(Ct(2490122, e.positionNameLabel))
+          : a.push(Ze(e.apiFormatLabel)),
         a
       );
     }
-    function X(e) {
+    function Q(e) {
       return e.assetType ===
         o("AdsPlacementAssetCustomizationTypes")
           .AdsPlacementCustomizationMediaFormatVideo
-        ? [bt(e.apiFormatLabel)]
-        : Ne(e.adgroup, e.accountID)
+        ? [yt(e.apiFormatLabel)]
+        : Pe(e.adgroup, e.accountID)
           ? []
-          : [et(e.apiFormatLabel)];
+          : [Ze(e.apiFormatLabel)];
+    }
+    function X(e) {
+      return Ke(e.adgroup, e.accountID) ? [] : [Ze(e.apiFormatLabel)];
     }
     function Y(e) {
-      return Qe(e.adgroup, e.accountID) ? [] : [et(e.apiFormatLabel)];
-    }
-    function J(e) {
-      return g(
+      return f(
         e.adgroup,
         e.adgroupRecord,
         e.accountID,
@@ -735,29 +728,29 @@ __d(
         e.leadGenWAMOUnsupportedMessage,
       );
     }
-    function Z(e) {
+    function J(e) {
       var t;
-      return Ue(
+      return qe(
         e.adgroup,
         (t = e.eligibilityInformation) == null
           ? void 0
           : t.isCTXAdvantageCatalogEnabled,
       )
         ? []
-        : [et(e.apiFormatLabel)];
+        : [Ze(e.apiFormatLabel)];
+    }
+    function Z(e) {
+      return Ue(e.adgroup) ? [] : [Ze(e.apiFormatLabel)];
     }
     function ee(e) {
-      return Ve(e.adgroup) ? [] : [et(e.apiFormatLabel)];
+      return Ve(e.adgroup) ? [] : [Ze(e.apiFormatLabel)];
     }
     function te(e) {
-      return He(e.adgroup) ? [] : [et(e.apiFormatLabel)];
+      return Ie(e.adgroup) ? [] : [Ze(e.apiFormatLabel)];
     }
     function ne(e) {
-      return Te(e.adgroup) ? [] : [et(e.apiFormatLabel)];
-    }
-    function re(e) {
       var t;
-      return S(
+      return v(
         e.adgroup,
         e.adgroupRecord,
         e.format,
@@ -767,33 +760,33 @@ __d(
         (t = e.arEffectInfo) != null ? t : void 0,
       );
     }
-    function oe(e) {
+    function re(e) {
       return e.effectiveObjective === r("AdsAPIObjectives").VIDEO_VIEWS ||
         e.effectiveObjective === r("AdsAPIObjectives").REACH ||
         e.effectiveObjective === r("AdsAPIObjectives").BRAND_AWARENESS ||
         e.effectiveObjective === r("AdsAPIObjectives").LEAD_GENERATION ||
         o("AdsArLinkUtils").isArAdCreative(e.adgroup)
-        ? [et(e.apiFormatLabel)]
+        ? [Ze(e.apiFormatLabel)]
         : [];
     }
-    function ae(e) {
+    function oe(e) {
       return o("AdsArLinkUtils").isArAdCreative(e.adgroup)
-        ? [et(e.apiFormatLabel)]
-        : Xe(e.adgroupRecord, e.format, "video")
-          ? [vt(1699096, e.positionNameLabel)]
+        ? [Ze(e.apiFormatLabel)]
+        : Qe(e.adgroupRecord, e.format, "video")
+          ? [Ct(1699096, e.positionNameLabel)]
           : [];
     }
-    function ie(e) {
-      return C(
+    function ae(e) {
+      return y(
         e.adgroup,
         e.messageMarketingAdgroupIntegrityData,
         e.messageMarketingSourceAdgroupIntegrityData,
         e.messageMarketingAdgroupWABAIntegrityData,
       );
     }
-    function le(e) {
-      var t = b(e.adgroup, e.eligibilityInformation);
-      return y(
+    function ie(e) {
+      var t = C(e.adgroup, e.eligibilityInformation);
+      return h(
         e.adgroup,
         null,
         null,
@@ -802,62 +795,62 @@ __d(
         t.length > 0 ? t : null,
       );
     }
-    var se = new Map([
-      ["DESKTOP_FEED_STANDARD", L],
-      ["MOBILE_FEED_STANDARD", E],
-      ["FACEBOOK_PROFILE_FEED_MOBILE", k],
-      ["FACEBOOK_PROFILE_REELS_MOBILE", I],
-      ["MOBILE_BANNER", T],
-      ["MOBILE_INTERSTITIAL", T],
-      ["MOBILE_MEDIUM_RECTANGLE", T],
-      ["MOBILE_NATIVE", T],
-      ["AUDIENCE_NETWORK_MEDIUM_RECTANGLE_DESKTOP", T],
-      ["RIGHT_COLUMN_STANDARD", D],
-      ["INSTAGRAM_STANDARD", x],
-      ["INSTAGRAM_SEARCH_CHAIN", $],
-      ["INSTAGRAM_PROFILE_FEED", P],
-      ["INSTAGRAM_EXPLORE_CONTEXTUAL", P],
-      ["INSTAGRAM_EXPLORE_IMMERSIVE", N],
-      ["INSTAGRAM_STORY", M],
-      ["INSTAGRAM_EXPLORE_GRID_HOME", w],
-      ["INSTAGRAM_SEARCH_GRID", A],
-      ["INSTAGRAM_SHOP", F],
-      ["THREADS_STREAM", O],
-      ["INSTAGRAM_REELS", B],
-      ["INSTAGRAM_PROFILE_REELS", B],
-      ["INSTREAM_BANNER_DESKTOP", W],
-      ["INSTREAM_BANNER_MOBILE", W],
-      ["INSTREAM_BANNER_FULLSCREEN_MOBILE", W],
-      ["INSTREAM_BANNER_FULLSCREEN_IOS", W],
-      ["INSTREAM_VIDEO_MOBILE", q],
-      ["INSTREAM_VIDEO_FULLSCREEN_IOS", q],
-      ["INSTREAM_VIDEO_FULLSCREEN_MOBILE", q],
-      ["INSTREAM_VIDEO_IMAGE", q],
-      ["INSTREAM_VIDEO_DESKTOP", q],
-      ["AUDIENCE_NETWORK_REWARDED_VIDEO", U],
-      ["SUGGESTED_VIDEO_MOBILE", V],
-      ["SUGGESTED_VIDEO_DESKTOP", V],
-      ["WATCH_FEED_MOBILE", H],
-      ["MARKETPLACE_SEARCH_ADS_DESKTOP", G],
-      ["MARKETPLACE_SEARCH_ADS_MOBILE", z],
-      ["SEARCH_SERP_ADS_MOBILE", j],
-      ["SEARCH_SERP_ADS_DESKTOP", K],
-      ["FACEBOOK_STORY_MOBILE", Q],
-      ["FACEBOOK_GROUP_TAB", X],
-      ["MESSENGER_MOBILE_STORY_MEDIA", Y],
-      ["WHATSAPP_STATUS_MEDIA", J],
-      ["MARKETPLACE_MOBILE", Z],
-      ["MARKETPLACE_DESKTOP", ee],
-      ["MARKETPLACE_MOBILE_PDP", te],
-      ["MARKETPLACE_DESKTOP_PDP", te],
-      ["BIZ_DISCO_FEED_MOBILE", ne],
-      ["FACEBOOK_REELS_MOBILE", re],
-      ["FACEBOOK_REELS_STICKER", oe],
-      ["FACEBOOK_REELS_BANNER", ae],
-      ["WHATSAPP_MARKETING_MESSAGES_MEDIA", ie],
-      ["MESSENGER_MARKETING_MESSAGES_MEDIA", le],
+    var le = new Map([
+      ["DESKTOP_FEED_STANDARD", R],
+      ["MOBILE_FEED_STANDARD", L],
+      ["FACEBOOK_PROFILE_FEED_MOBILE", E],
+      ["FACEBOOK_PROFILE_REELS_MOBILE", k],
+      ["MOBILE_BANNER", I],
+      ["MOBILE_INTERSTITIAL", I],
+      ["MOBILE_MEDIUM_RECTANGLE", I],
+      ["MOBILE_NATIVE", I],
+      ["AUDIENCE_NETWORK_MEDIUM_RECTANGLE_DESKTOP", I],
+      ["RIGHT_COLUMN_STANDARD", T],
+      ["INSTAGRAM_STANDARD", D],
+      ["INSTAGRAM_SEARCH_CHAIN", x],
+      ["INSTAGRAM_PROFILE_FEED", $],
+      ["INSTAGRAM_EXPLORE_CONTEXTUAL", $],
+      ["INSTAGRAM_EXPLORE_IMMERSIVE", P],
+      ["INSTAGRAM_STORY", N],
+      ["INSTAGRAM_EXPLORE_GRID_HOME", M],
+      ["INSTAGRAM_SEARCH_GRID", w],
+      ["INSTAGRAM_SHOP", A],
+      ["THREADS_STREAM", F],
+      ["INSTAGRAM_REELS", O],
+      ["INSTAGRAM_PROFILE_REELS", O],
+      ["INSTREAM_BANNER_DESKTOP", B],
+      ["INSTREAM_BANNER_MOBILE", B],
+      ["INSTREAM_BANNER_FULLSCREEN_MOBILE", B],
+      ["INSTREAM_BANNER_FULLSCREEN_IOS", B],
+      ["INSTREAM_VIDEO_MOBILE", W],
+      ["INSTREAM_VIDEO_FULLSCREEN_IOS", W],
+      ["INSTREAM_VIDEO_FULLSCREEN_MOBILE", W],
+      ["INSTREAM_VIDEO_IMAGE", W],
+      ["INSTREAM_VIDEO_DESKTOP", W],
+      ["AUDIENCE_NETWORK_REWARDED_VIDEO", q],
+      ["SUGGESTED_VIDEO_MOBILE", U],
+      ["SUGGESTED_VIDEO_DESKTOP", U],
+      ["WATCH_FEED_MOBILE", V],
+      ["MARKETPLACE_SEARCH_ADS_DESKTOP", H],
+      ["MARKETPLACE_SEARCH_ADS_MOBILE", G],
+      ["SEARCH_SERP_ADS_MOBILE", z],
+      ["SEARCH_SERP_ADS_DESKTOP", j],
+      ["FACEBOOK_STORY_MOBILE", K],
+      ["FACEBOOK_GROUP_TAB", Q],
+      ["MESSENGER_MOBILE_STORY_MEDIA", X],
+      ["WHATSAPP_STATUS_MEDIA", Y],
+      ["MARKETPLACE_MOBILE", J],
+      ["MARKETPLACE_DESKTOP", Z],
+      ["MARKETPLACE_MOBILE_PDP", ee],
+      ["MARKETPLACE_DESKTOP_PDP", ee],
+      ["BIZ_DISCO_FEED_MOBILE", te],
+      ["FACEBOOK_REELS_MOBILE", ne],
+      ["FACEBOOK_REELS_STICKER", re],
+      ["FACEBOOK_REELS_BANNER", oe],
+      ["WHATSAPP_MARKETING_MESSAGES_MEDIA", ae],
+      ["MESSENGER_MARKETING_MESSAGES_MEDIA", ie],
     ]);
-    function ue(
+    function se(
       e,
       t,
       n,
@@ -887,7 +880,7 @@ __d(
       var D,
         x = [],
         $ = r("adsPreviewGetPositionFromFormat")(i),
-        P = Ze(t, i, l),
+        P = Je(t, i, l),
         N = {
           accountCapabilities: e,
           accountID: m,
@@ -914,7 +907,7 @@ __d(
           studiesByAdObject: R != null ? R : null,
           videoPlacementAssetInfo: _,
         },
-        M = se.get(i);
+        M = le.get(i);
       if (
         (M != null && x.push.apply(x, M(N)),
         o("AdsAssetFeedUtils").isPACAdgroupFromRecord(t) &&
@@ -947,7 +940,7 @@ __d(
             ),
           )),
         g != null &&
-          ce(t, g, i) &&
+          ue(t, g, i) &&
           x.push(
             r("AdsError").createError(
               2016104,
@@ -1007,7 +1000,7 @@ __d(
       }
       return x;
     }
-    function ce(e, t, n) {
+    function ue(e, t, n) {
       var r,
         a =
           (r = e.creative) == null || (r = r.asset_feed_spec) == null
@@ -1019,7 +1012,7 @@ __d(
         a.includes(t)
       );
     }
-    function de(e, t) {
+    function ce(e, t) {
       var n,
         r =
           (n = e.creative) == null || (n = n.asset_feed_spec) == null
@@ -1027,7 +1020,7 @@ __d(
             : n.autotranslate;
       return r == null ? !1 : t != null && r.includes(t);
     }
-    function me(e, t, n) {
+    function de(e, t, n) {
       return (
         !o("AdsLocalAwarenessUtils").isLocalAwarenessAndHasCallNowCallToAction(
           e,
@@ -1039,10 +1032,10 @@ __d(
         !o("AdsArLinkUtils").isArAdCreative(e)
       );
     }
-    function pe(e, t) {
+    function me(e, t) {
       return !o("AdsArLinkUtils").isArAdCreative(e) || t;
     }
-    function _e(e, t) {
+    function pe(e, t) {
       return o("AdsCanvasAdUtils").isCanvasAd(e) ||
         o("AdsCollectionsAdUtils").isCollectionsAd(e.creative) ||
         o("AdsAdgroupTypeUtils").isDPA(e)
@@ -1052,7 +1045,7 @@ __d(
             !o("AdsArLinkUtils").isArAdCreative(e) &&
             !o("AdsSphericalPhotoErrorUtils").isAnySphericalPhotoAd(e, t);
     }
-    function fe(e, t) {
+    function _e(e, t) {
       return (
         !o("AdsChildAttachmentsUtils").isStaticCarouselAd(e) &&
         !o("AdsChildAttachmentsUtils").isCarouselAd(e) &&
@@ -1065,7 +1058,7 @@ __d(
         !o("AdsSphericalPhotoErrorUtils").isAnySphericalPhotoAd(e, t)
       );
     }
-    function ge(e, t, n, a, i) {
+    function fe(e, t, n, a, i) {
       return n === r("AdsAPIObjectives").BRAND_AWARENESS &&
         !o("AdsAdgroupTypeUtils").isVideoAd(t)
         ? !1
@@ -1087,11 +1080,11 @@ __d(
               i !== !0
             );
     }
-    function he(e, t, n, a) {
+    function ge(e, t, n, a) {
       var i =
           r("isTruthy")(a) &&
           o("AdsSphericalPhotoErrorUtils").isAnySphericalPhotoAd(e, a),
-        l = Ze(e, "RIGHT_COLUMN_STANDARD", t);
+        l = Je(e, "RIGHT_COLUMN_STANDARD", t);
       return (
         !o("AdsPageLikeUtils").isPageLikeVideo(e, n) &&
         !o("AdsCanvasAdUtils").isCanvasAd(e) &&
@@ -1108,18 +1101,18 @@ __d(
         !o("AdsWhatsappDynamicAdsUtils").isWhatsAppDynamicAds(e)
       );
     }
-    function ye(e, t, n, a) {
+    function he(e, t, n, a) {
       var i =
           r("isTruthy")(t) &&
           o("AdsSphericalPhotoErrorUtils").isAnySphericalPhotoAd(e, t),
-        l = Ce(e, n);
+        l = ye(e, n);
       return (
         !i &&
         !l &&
         !(o("AdsMessengerDynamicAdsUtils").isMessengerDynamicAds(e) && !a)
       );
     }
-    function Ce(e, t) {
+    function ye(e, t) {
       if (t == null || !o("AdsArLinkUtils").isArAdCreative(e)) return !1;
       if (t.hasIGArEffect === !1) return !0;
       var n =
@@ -1128,20 +1121,20 @@ __d(
         t.format !== "INSTAGRAM_REELS";
       return n;
     }
-    function be(e, t, n, r) {
-      return ye(e, t, n, r);
+    function Ce(e, t, n, r) {
+      return he(e, t, n, r);
     }
-    function ve(e, t, n, o, a, i) {
+    function be(e, t, n, o, a, i) {
       var l;
-      return Ce(e, {
+      return ye(e, {
         format: n,
         hasIGArEffect:
           (l = o == null ? void 0 : o.effectSupportsIG) != null ? l : !1,
       })
-        ? et(a)
-        : Xe(t, n, "video")
-          ? vt(2238286, i)
-          : Ye(e)
+        ? Ze(a)
+        : Qe(t, n, "video")
+          ? Ct(2238286, i)
+          : Xe(e)
             ? new (r("AdsError"))(
                 1443478,
                 u._(function (e, t) {
@@ -1150,21 +1143,21 @@ __d(
               )
             : null;
     }
-    function Se(e, t, n) {
+    function ve(e, t, n) {
       return (
-        !o("AdsCollectionsAdUtils").isCollectionsAd(e.creative) && ye(e, t, n)
+        !o("AdsCollectionsAdUtils").isCollectionsAd(e.creative) && he(e, t, n)
       );
     }
-    function Re(e, t, n, r) {
+    function Se(e, t, n, r) {
       var a = o("AdsWhatsappDynamicAdsUtils").isWhatsAppDynamicAds(e);
       return (
         (!o("AdsCollectionsAdUtils").isCollectionsAd(e.creative) &&
-          ye(e, t, n, r) &&
+          he(e, t, n, r) &&
           !(a && r !== !0)) ||
         o("AdsCollectionsAdUtils").isCollectionsAd(e.creative)
       );
     }
-    function Le(e, t, n) {
+    function Re(e, t, n) {
       return (
         !o("AdsCanvasAdUtils").isCanvasAd(e) &&
         !o("AdsCollectionsAdUtils").isCollectionsAd(e.creative) &&
@@ -1183,7 +1176,7 @@ __d(
             ).isEligibleForMobileInstreamNonInterruptiveAds(n))
       );
     }
-    function Ee(e, t, n, r) {
+    function Le(e, t, n, r) {
       var a = o(
           "AdsInstreamCapabilityUtils",
         ).isEligibleForInstreamCollectionAds(r),
@@ -1201,7 +1194,7 @@ __d(
         !o("AdsArLinkUtils").isArAdCreative(e)
       );
     }
-    function ke(e, t, n) {
+    function Ee(e, t, n) {
       if (
         (o("AdsAdgroupTypeUtils").isVideoAd(e) ||
           t ===
@@ -1220,7 +1213,7 @@ __d(
       }
       return !0;
     }
-    function Ie(e, t) {
+    function ke(e, t) {
       return (
         (t ===
           o("AdsPlacementAssetCustomizationTypes")
@@ -1234,7 +1227,7 @@ __d(
         !o("AdsWhatsappDynamicAdsUtils").isWhatsAppDynamicAds(e)
       );
     }
-    function Te(e) {
+    function Ie(e) {
       var t,
         n,
         r = !1,
@@ -1265,7 +1258,7 @@ __d(
         f
       );
     }
-    function De(e, t, n) {
+    function Te(e, t, n) {
       var a = n === r("AdsAPIObjectives").LEAD_GENERATION,
         i =
           t ===
@@ -1290,7 +1283,7 @@ __d(
         (d && o("AdsCanvasAdUtils").isCanvasAd(e))
       );
     }
-    function xe(e, t, n) {
+    function De(e, t, n) {
       var a = n === r("AdsAPIObjectives").LEAD_GENERATION,
         i =
           o("AdsChildAttachmentsUtils").isStaticCarouselAd(e) ||
@@ -1309,7 +1302,7 @@ __d(
         (o("AdsCanvasAdUtils").isCanvasAd(e) && c)
       );
     }
-    function $e(e, t, n, r) {
+    function xe(e, t, n, r) {
       var a = o("AdsArLinkUtils").isArAdCreative(e) && !n;
       return (
         !o("AdsSphericalPhotoErrorUtils").isAnySphericalPhotoAd(e, t) &&
@@ -1317,7 +1310,7 @@ __d(
         !(o("AdsMessengerDynamicAdsUtils").isMessengerDynamicAds(e) && r !== !0)
       );
     }
-    function Pe(e, t, n) {
+    function $e(e, t, n) {
       var r =
           t ===
           o("AdsPlacementAssetCustomizationTypes")
@@ -1335,7 +1328,7 @@ __d(
         u = o("AdsArLinkUtils").isArAdCreative(e) && !n;
       return (r || s) && !u;
     }
-    function Ne(e, t) {
+    function Pe(e, t) {
       return (
         !o("AdsCollectionsAdUtils").isCollectionsAd(e.creative) &&
         !o("AdsSphericalPhotoErrorUtils").isAnySphericalPhotoAd(e, t) &&
@@ -1343,13 +1336,13 @@ __d(
         !o("AdsDynamicAdsUtils").isDynamicAd(e)
       );
     }
-    function Me(e) {
+    function Ne(e) {
       return (
         o("AdsChildAttachmentsUtils").isStaticCarouselAd(e) ||
         o("AdsChildAttachmentsUtils").isCarouselAd(e)
       );
     }
-    function we(e) {
+    function Me(e) {
       var t = o("AdsChildAttachmentsUtils").getChildAttachments(e);
       return t == null
         ? !1
@@ -1357,13 +1350,13 @@ __d(
             return e.video_id != null;
           });
     }
-    function Ae(e, t) {
+    function we(e, t) {
       if (o("AdsCanvasAdUtils").isCanvasAd(e)) return !0;
       var n = o("AdsCallToActionTypesUtils").getCTATypeFromAdgroup(t);
       return n === "BUY_TICKETS" || n === "CALL_NOW";
     }
-    function Fe(e) {
-      var t = Oe(e);
+    function Ae(e) {
+      var t = Fe(e);
       if (t == null) return !1;
       var n = JSON.parse(t),
         a = n == null ? void 0 : n.text_format;
@@ -1374,7 +1367,7 @@ __d(
         !o("WAMOStatusAdsManagerUtils").isAdAccountEligibleForWAFlowExpansion()
       );
     }
-    function Oe(e) {
+    function Fe(e) {
       var t = e.creative;
       if (!t) return null;
       var n = function (n) {
@@ -1410,7 +1403,7 @@ __d(
           ])
         : n(e);
     }
-    function Be(e, t, n) {
+    function Oe(e, t, n) {
       if (e == null) return !0;
       var a = e.assetGroupsByAsset,
         i = e.assets,
@@ -1461,10 +1454,10 @@ __d(
       var f = p[0],
         g = i.get(f);
       return g && g.format === "image"
-        ? We(g, l == null ? void 0 : l.get(f))
+        ? Be(g, l == null ? void 0 : l.get(f))
         : !0;
     }
-    function We(e, t) {
+    function Be(e, t) {
       var n = 0,
         o = 0;
       if (t != null) {
@@ -1492,7 +1485,7 @@ __d(
         c = r("AdImageSpecs").WHATSAPP_STATUS_CROP.aspectRatioTolerance;
       return u == null || c == null ? !0 : s < u + c;
     }
-    function qe(e) {
+    function We(e) {
       var t,
         n = o("AdsAutomaticFlowUtils").isStaticSingleVideoFormat(e),
         r = o("AdsAutomaticFlowUtils").isSingleImageFormat(e);
@@ -1521,24 +1514,24 @@ __d(
       }
       return n ? "video" : r ? "image" : null;
     }
-    function Ue(e, t) {
+    function qe(e, t) {
       return (
         !o("AdsDynamicAdsUtils").isDynamicAdForRetail(e) &&
         !o("AdsArLinkUtils").isArAdCreative(e) &&
         !(o("AdsMessengerDynamicAdsUtils").isMessengerDynamicAds(e) && t !== !0)
       );
     }
-    function Ve(e) {
+    function Ue(e) {
       return (
         !o("AdsArLinkUtils").isArAdCreative(e) &&
         !o("AdsMessengerDynamicAdsUtils").isMessengerDynamicAds(e) &&
         !o("AdsWhatsappDynamicAdsUtils").isWhatsAppDynamicAds(e)
       );
     }
-    function He(e) {
+    function Ve(e) {
       return !o("AdsArLinkUtils").isArAdCreative(e);
     }
-    function Ge(e, t) {
+    function He(e, t) {
       return (
         !o("AdsCollectionsAdUtils").isCollectionsAd(e.creative) &&
         !o("AdsSphericalPhotoErrorUtils").isAnySphericalPhotoAd(e, t) &&
@@ -1548,7 +1541,7 @@ __d(
         !o("AdsWhatsappDynamicAdsUtils").isWhatsAppDynamicAds(e)
       );
     }
-    function ze(e, t, n) {
+    function Ge(e, t, n) {
       return (
         !o("AdsCollectionsAdUtils").isCollectionsAd(e.creative) &&
         !o("AdsSphericalPhotoErrorUtils").isAnySphericalPhotoAd(e, t) &&
@@ -1559,7 +1552,7 @@ __d(
         !(o("AdsWhatsappDynamicAdsUtils").isWhatsAppDynamicAds(e) && n !== !0)
       );
     }
-    function je(e, t) {
+    function ze(e, t) {
       return (
         !o("AdsCollectionsAdUtils").isCollectionsAd(e.creative) &&
         !o("AdsSphericalPhotoErrorUtils").isAnySphericalPhotoAd(e, t) &&
@@ -1568,7 +1561,7 @@ __d(
         !o("AdsWhatsappDynamicAdsUtils").isWhatsAppDynamicAds(e)
       );
     }
-    function Ke(e, t) {
+    function je(e, t) {
       return (
         !o("AdsCollectionsAdUtils").isCollectionsAd(e.creative) &&
         !o("AdsSphericalPhotoErrorUtils").isAnySphericalPhotoAd(e, t) &&
@@ -1578,7 +1571,7 @@ __d(
         !o("AdsWhatsappDynamicAdsUtils").isWhatsAppDynamicAds(e)
       );
     }
-    function Qe(e, t) {
+    function Ke(e, t) {
       return (
         !o("AdsCollectionsAdUtils").isCollectionsAd(e.creative) &&
         !o("AdsChildAttachmentsUtils").isStaticCarouselAd(e) &&
@@ -1591,7 +1584,7 @@ __d(
         !o("AdsDynamicAdsFormatUtils").getIsDynamicAdSingleMediaFormat(e)
       );
     }
-    function Xe(e, t) {
+    function Qe(e, t) {
       if (!o("AdsChildAttachmentsUtils").isCarouselAd(e)) return !1;
       for (
         var n = r("adsGetCarouselCardFormatsForPreviewFormat")(e, t),
@@ -1609,7 +1602,7 @@ __d(
         })
       );
     }
-    function Ye(e) {
+    function Xe(e) {
       var t;
       if (!o("AdsDynamicAdsUtils").isDynamicAd(e)) return !1;
       var n =
@@ -1622,14 +1615,14 @@ __d(
           : t.type;
       return n === "NO_BUTTON";
     }
-    function Je(e) {
+    function Ye(e) {
       if (e == null) return null;
       var t = r("ads-lib-urllib").getDomain(e);
       return t != null && t.startsWith("www.") && t.lastIndexOf(".") > 4
         ? t.substring(4)
         : t;
     }
-    function Ze(e, t, n) {
+    function Je(e, t, n) {
       if (n != null)
         return n.assetType === "image"
           ? o("AdsPlacementAssetCustomizationTypes")
@@ -1664,7 +1657,7 @@ __d(
         : o("AdsPlacementAssetCustomizationTypes")
             .AdsPlacementCustomizationMediaFormatImage;
     }
-    function et(e) {
+    function Ze(e) {
       return r("AdsError").createError(
         1699032,
         u._(
@@ -1676,7 +1669,7 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function tt() {
+    function et() {
       return r("AdsError").createError(
         4829018,
         c._(/*BTDS*/ "", [
@@ -1686,7 +1679,7 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function nt() {
+    function tt() {
       return r("AdsError").createError(
         4829057,
         c._(/*BTDS*/ "", [
@@ -1696,7 +1689,7 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function rt() {
+    function nt() {
       return r("AdsError").createError(
         4829002,
         c._(/*BTDS*/ "", [
@@ -1708,21 +1701,21 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function ot() {
+    function rt() {
       return r("AdsError").createError(
         4829074,
         c._(/*BTDS*/ ""),
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function at() {
+    function ot() {
       return r("AdsError").createError(
         4829060,
         c._(/*BTDS*/ ""),
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function it() {
+    function at() {
       return r("AdsError").createError(
         4829003,
         c._(/*BTDS*/ "", [
@@ -1734,7 +1727,7 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function lt() {
+    function it() {
       return r("AdsError").createError(
         4829034,
         c._(/*BTDS*/ "", [
@@ -1746,14 +1739,14 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function st() {
+    function lt() {
       return r("AdsError").createError(
         4017184,
         c._(/*BTDS*/ ""),
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function ut() {
+    function st() {
       return r("AdsError").createError(
         4829010,
         c._(/*BTDS*/ "", [
@@ -1765,7 +1758,7 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function ct() {
+    function ut() {
       return r("AdsError").createError(
         4829055,
         c._(/*BTDS*/ "", [
@@ -1779,7 +1772,7 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function dt() {
+    function ct() {
       return r("AdsError").createError(
         4829021,
         c._(/*BTDS*/ "", [
@@ -1793,7 +1786,7 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function mt() {
+    function dt() {
       return r("AdsError").createError(
         4829019,
         c._(/*BTDS*/ "", [
@@ -1803,7 +1796,7 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function pt() {
+    function mt() {
       return r("AdsError").createError(
         4829022,
         c._(/*BTDS*/ "", [
@@ -1815,7 +1808,7 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function _t(e) {
+    function pt(e) {
       return r("AdsError").createError(
         4829051,
         e
@@ -1840,7 +1833,7 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function ft() {
+    function _t() {
       return r("AdsError").createError(
         4829051,
         c._(/*BTDS*/ "", [
@@ -1856,7 +1849,7 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function gt() {
+    function ft() {
       return r("AdsError").createError(
         4829051,
         c._(/*BTDS*/ "", [
@@ -1870,7 +1863,7 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function ht() {
+    function gt() {
       return r("AdsError").createError(
         4829051,
         c._(/*BTDS*/ "", [
@@ -1888,7 +1881,7 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function yt() {
+    function ht() {
       return r("AdsError").createError(
         4829051,
         c._(/*BTDS*/ "", [
@@ -1900,19 +1893,7 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function Ct(e) {
-      return r("AdsError").createError(
-        1699043,
-        u._(
-          function (e, t) {
-            return e._(/*BTDS*/ "", [e._param("placement", t.placement)]);
-          },
-          { placement: e },
-        ),
-        r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
-      );
-    }
-    function bt(e) {
+    function yt(e) {
       return r("AdsError").createError(
         1699042,
         u._(
@@ -1924,14 +1905,14 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function vt(e, t) {
+    function Ct(e, t) {
       return r("AdsError").createError(
         e,
         c._(/*BTDS*/ "", [c._param("placement", t)]),
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function St() {
+    function bt() {
       return r("AdsError").createError(
         1699042,
         u._(function (e, t) {
@@ -1940,7 +1921,7 @@ __d(
         r("AdPreview.react").PREVIEW_MESSAGE_FIELD_NAME,
       );
     }
-    function Rt(e, t) {
+    function vt(e, t) {
       var n,
         r = e != null && e.length > 0 ? e : [null];
       return (n = r.reduce(function (e, n) {
@@ -1958,14 +1939,14 @@ __d(
         ? n
         : [];
     }
-    ((l.getErrorsForAdgroup = ue),
-      (l.shouldRenderAutotranslateInfoCard = de),
-      (l.adgroupSupportsRightColumn = he),
-      (l.getPageWelcomeMessage = Oe),
-      (l.sanitiseUrl = Je),
-      (l.getAssetTypeForFormat = Ze),
+    ((l.getErrorsForAdgroup = se),
+      (l.shouldRenderAutotranslateInfoCard = ce),
+      (l.adgroupSupportsRightColumn = ge),
+      (l.getPageWelcomeMessage = Fe),
+      (l.sanitiseUrl = Ye),
+      (l.getAssetTypeForFormat = Je),
       (l.getTextWidth = o("AdsGetTextWidth").getTextWidth),
-      (l.getConsistentErrorsForPreviewMediaList = Rt));
+      (l.getConsistentErrorsForPreviewMediaList = vt));
   },
   226,
 );

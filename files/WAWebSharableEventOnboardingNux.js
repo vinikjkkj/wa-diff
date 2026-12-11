@@ -87,7 +87,13 @@ __d(
                 .EVENT_V2_CREATION_ENTRY_POINT.SCHEDULED_CALL_NEW_CALL_PICKER ||
             e ===
               o("WAWebWamEnumEventV2CreationEntryPoint")
-                .EVENT_V2_CREATION_ENTRY_POINT.DUPLICATE_EVENT
+                .EVENT_V2_CREATION_ENTRY_POINT.DUPLICATE_EVENT ||
+            e ===
+              o("WAWebWamEnumEventV2CreationEntryPoint")
+                .EVENT_V2_CREATION_ENTRY_POINT.INTRO_PANEL_CARD ||
+            e ===
+              o("WAWebWamEnumEventV2CreationEntryPoint")
+                .EVENT_V2_CREATION_ENTRY_POINT.INTRO_PANEL_TILE
           ? !1
           : (function () {
               throw Error(

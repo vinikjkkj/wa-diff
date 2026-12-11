@@ -23,6 +23,7 @@ __d(
     "WAWebGroupType",
     "WAWebLidAwareContactsDB",
     "WAWebLidMigrationUtils",
+    "WAWebNullFunc",
     "WAWebSchemaBusinessProfile",
     "WAWebSchemaParticipant",
     "WAWebSchemaProfilePicThumb",
@@ -711,9 +712,7 @@ __d(
           return (e == null ? void 0 : e.accountLid) != null;
         })
       )
-        return e.map(function () {
-          return null;
-        });
+        return e.map(o("WAWebNullFunc").returnNull);
       try {
         var t = await _.load();
         return await t.getOrgCoMemberThreads(e.map(b));
@@ -730,9 +729,7 @@ __d(
             .sendLogs(
               "chatThreadLoggingEventStore-org-co-membership-read-failed",
             ),
-          e.map(function () {
-            return null;
-          })
+          e.map(o("WAWebNullFunc").returnNull)
         );
       }
     }

@@ -7,6 +7,7 @@ __d(
     "WAWebLeadStage",
     "WAWebLeadStageMembership",
     "WAWebLeadSublistChangeNotifier",
+    "err",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
@@ -24,81 +25,107 @@ __d(
       c = new Map(),
       d = null,
       m = null,
-      p = 0,
-      _ = new Set();
-    function f(e) {
+      p = !1,
+      _ = null,
+      f = 0,
+      g = new Set();
+    function h(e) {
       var t;
-      return (t = b(c, e)) != null ? t : b(u, e);
-    }
-    function g(e) {
-      return b(c, e);
-    }
-    function h(e, t) {
-      c.get(e) !== t && (c.set(e, t), v());
+      return (t = R(c, e)) != null ? t : R(u, e);
     }
     function y(e) {
-      c.delete(e) && v();
+      return R(c, e);
     }
-    function C(e) {
+    function C(e, t) {
+      c.get(e) !== t && (c.set(e, t), E());
+    }
+    function b(e) {
+      c.delete(e) && E();
+    }
+    function v(e) {
+      var t = function () {
+        return e();
+      };
       return (
-        _.add(e),
-        m == null &&
-          (m = o(
+        g.add(t),
+        _ == null &&
+          (_ = o(
             "WAWebLeadSublistChangeNotifier",
-          ).subscribeToLeadSublistChanges(k)),
-        S(),
+          ).subscribeToLeadSublistChanges(x)),
+        k(),
         function () {
-          (_.delete(e),
-            _.size === 0 && (m == null || m(), (m = null), (d = null)));
+          (g.delete(t),
+            g.size === 0 &&
+              (_ == null || _(),
+              (_ = null),
+              (d = null),
+              (p = !1),
+              (m = null),
+              f++));
         }
       );
     }
-    function b(e, t) {
+    async function S() {
+      if (g.size === 0)
+        throw r("err")(
+          "readCommittedLeadStages needs a lead stage store subscription",
+        );
+      if ((await L(k()), m != null)) throw m;
+      return u;
+    }
+    function R(e, t) {
       var n = e.get(t);
       if (n != null) return n;
       var r = o("WAWebLeadStageMembership").alternateSpelling(t);
       return r != null ? e.get(r) : null;
     }
-    function v() {
-      for (var e of _) e();
+    async function L(e) {
+      await e;
+      var t = d;
+      if (!p && t != null && t !== e) return L(t);
     }
-    function S() {
-      return (d == null && (d = R()), d);
+    function E() {
+      for (var e of g) e();
     }
-    async function R() {
-      var t = ++p,
-        n = null;
+    function k() {
+      return (d == null && (d = I()), d);
+    }
+    async function I() {
+      var t = ++f;
+      m = null;
+      var n = null,
+        a = null;
       try {
-        n = E(await o("WAWebDBLabelSublistDatabaseApi").getAllLabelSublist());
+        n = D(await o("WAWebDBLabelSublistDatabaseApi").getAllLabelSublist());
       } catch (t) {
-        var a = r("getErrorSafe")(t),
-          i = o("WALogger")
-            .WARN(
-              e ||
-                (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "[CustomerManager] lead stage store read failed",
-                ])),
-            )
-            .catching(a);
+        a = r("getErrorSafe")(t);
+        var i = o("WALogger")
+          .WARN(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "[CustomerManager] lead stage store read failed",
+              ])),
+          )
+          .catching(a);
         s.has(a.name) ||
           i.sendLogs("customer_manager_lead_stage_store_read_failed");
       }
-      if (t === p) {
+      if (t === f) {
         if (n == null) {
-          d = null;
+          ((m = a), (d = null));
           return;
         }
-        ((u = n), L(), v());
+        ((m = null), (p = !0), (u = n), T(), E());
       }
     }
-    function L() {
+    function T() {
       for (var e of c) {
         var t = e[0],
           n = e[1];
-        b(u, t) === n && c.delete(t);
+        R(u, t) === n && c.delete(t);
       }
     }
-    function E(e) {
+    function D(e) {
       var t = new Map();
       for (var n of e)
         if (
@@ -109,14 +136,15 @@ __d(
         }
       return t;
     }
-    function k() {
-      d = R();
+    function x() {
+      d = I();
     }
-    ((l.getLeadStageFromStore = f),
-      (l.getPendingLeadStage = g),
-      (l.publishPendingLeadStage = h),
-      (l.clearPendingLeadStage = y),
-      (l.subscribeToLeadStageStore = C));
+    ((l.getLeadStageFromStore = h),
+      (l.getPendingLeadStage = y),
+      (l.publishPendingLeadStage = C),
+      (l.clearPendingLeadStage = b),
+      (l.subscribeToLeadStageStore = v),
+      (l.readCommittedLeadStages = S));
   },
   98,
 );

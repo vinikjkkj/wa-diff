@@ -47,8 +47,9 @@ __d(
         }).format(Number(o("WALongInt").longIntToDecimalString(s)) * 1e3),
         c = (n = l.historyReceivers) != null ? n : [],
         h = c.map(function (t) {
-          var n = o("WAWebContactCollection").ContactCollection.get(t);
-          return n ? e(n) : t.toString();
+          return o(
+            "WAWebFormatMessageHistoryBundleBody",
+          ).getHistoryReceiverName(t, e);
         }),
         y = o("WAWebContactCollection").ContactCollection.get(i),
         C = y ? e(y) : i.toString(),
@@ -108,10 +109,12 @@ __d(
       ]);
     }
     function g(t) {
-      if (t.length === 0) return null;
-      var n = t[0],
-        r = o("WAWebContactCollection").ContactCollection.get(n);
-      return r ? e(r) : n.toString();
+      return t.length === 0
+        ? null
+        : o("WAWebFormatMessageHistoryBundleBody").getHistoryReceiverName(
+            t[0],
+            e,
+          );
     }
     ((l.formatMessageHistoryNoticeBody = u),
       (l.formatMessageHistoryNoticeBodyFor = c));

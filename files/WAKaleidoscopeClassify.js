@@ -2,6 +2,7 @@ __d(
   "WAKaleidoscopeClassify",
   [
     "WAGetKaleidoscopeWasm",
+    "WAKaleidoscopeClassifyRoute",
     "WAKaleidoscopeLogger",
     "WAResultOrError",
     "WASI",
@@ -25,72 +26,8 @@ __d(
       b = 1048576,
       v = 4194304,
       S = 8388608,
-      R = 67108864,
-      L = {
-        allowedMimeTypes: ["video/mp4", "video/quicktime"],
-        withEnforceStrictMimetypeMatch: !0,
-        withMimetypeIgnoreParameters: !0,
-        withMimetypeFuzzyMatch: !1,
-      },
-      E = {
-        allowedMimeTypes: [
-          "image/jpeg",
-          "image/png",
-          "image/webp",
-          "image/gif",
-        ],
-        withEnforceStrictMimetypeMatch: !0,
-        withMimetypeIgnoreParameters: !0,
-        withMimetypeFuzzyMatch: !1,
-      },
-      k = {
-        allowedMimeTypes: [
-          "audio/ogg; codecs=opus",
-          "audio/m4a",
-          "audio/x-m4a",
-        ],
-        withEnforceStrictMimetypeMatch: !1,
-        withMimetypeIgnoreParameters: !1,
-        withMimetypeFuzzyMatch: !0,
-      },
-      I = {
-        allowedMimeTypes: ["application/zip", "image/webp", "application/was"],
-        withEnforceStrictMimetypeMatch: !0,
-        withMimetypeIgnoreParameters: !0,
-        withMimetypeFuzzyMatch: !1,
-      },
-      T = {
-        allowedMimeTypes: ["audio/ogg; codecs=opus", "audio/m4a"],
-        withEnforceStrictMimetypeMatch: !1,
-        withMimetypeIgnoreParameters: !0,
-        withMimetypeFuzzyMatch: !0,
-      };
-    function D(e, t) {
-      return e === "audio"
-        ? k
-        : e === "sticker-pack"
-          ? I
-          : e === "sound-sticker-audio"
-            ? T
-            : e === "image"
-              ? E
-              : e === "video" || e === "gif"
-                ? L
-                : e === "document"
-                  ? {
-                      allowedMimeTypes: t != null ? [t] : [],
-                      withEnforceStrictMimetypeMatch: !1,
-                      withMimetypeIgnoreParameters: !1,
-                      withMimetypeFuzzyMatch: !1,
-                    }
-                  : (function () {
-                      throw Error(
-                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                          e,
-                      );
-                    })();
-    }
-    function x(e) {
+      R = 67108864;
+    function L(e) {
       var t = e.allowAv1VideoCodec,
         n = e.strictAacAdtsValidationEnabled,
         r = e.strictHeifValidationEnabled,
@@ -108,13 +45,28 @@ __d(
         (n ? R : 0)
       );
     }
-    async function $(e, t, n, r) {
-      return await N(babelHelpers.extends({ input: e }, D(t, n), r));
+    async function E(e, t, n, r) {
+      return await I(
+        babelHelpers.extends(
+          { input: e },
+          o("WAKaleidoscopeClassifyRoute").kaleidoscopeClassifyRoute(t, n),
+          r,
+        ),
+      );
     }
-    async function P(e, t) {
-      return await N(babelHelpers.extends({ input: e }, L, t));
+    async function k(e, t) {
+      return await I(
+        babelHelpers.extends(
+          { input: e },
+          o("WAKaleidoscopeClassifyRoute").kaleidoscopeClassifyRoute(
+            "video",
+            null,
+          ),
+          t,
+        ),
+      );
     }
-    async function N(t) {
+    async function I(t) {
       var n,
         a,
         i,
@@ -133,16 +85,16 @@ __d(
         E = t.withMimetypeFuzzyMatch,
         k = t.withMimetypeIgnoreParameters,
         I = t.withStreamCheck,
-        T = I === void 0 ? !1 : I,
-        D = t.zipArchiveCheckEnabled,
-        x = o("WASI").createWasi(
-          M({
+        D = I === void 0 ? !1 : I,
+        x = t.zipArchiveCheckEnabled,
+        $ = o("WASI").createWasi(
+          T({
             input: y,
             mimetypeHints: f,
             strictJpegScanValidationEnabled: v,
             strictMp4ValidationEnabled: S,
             strictOggOpusValidationEnabled: R,
-            zipArchiveCheckEnabled: D,
+            zipArchiveCheckEnabled: x,
             allowAv1VideoCodec: _,
             claimedTypeValidationEnabled: h,
             strictAacAdtsValidationEnabled: C,
@@ -150,7 +102,7 @@ __d(
             withEnforceStrictMimetypeMatch: L,
             withMimetypeIgnoreParameters: k,
             withMimetypeFuzzyMatch: E,
-            withStreamCheck: T,
+            withStreamCheck: D,
             stderr: function (n) {
               o("WAKaleidoscopeLogger")
                 .ksLogger()
@@ -169,11 +121,11 @@ __d(
             },
           }),
         ),
-        $ = x.getImportObject,
-        P = x.start,
-        N = await o("WAGetKaleidoscopeWasm").getKaleidoscopeWasm(),
-        w = await WebAssembly.instantiate(N, $()),
-        A = P(w),
+        P = $.getImportObject,
+        N = $.start,
+        M = await o("WAGetKaleidoscopeWasm").getKaleidoscopeWasm(),
+        w = await WebAssembly.instantiate(M, P()),
+        A = N(w),
         F = A.exitCode,
         O = A.fs;
       if (F !== 0)
@@ -242,7 +194,7 @@ __d(
                 : 0,
           });
     }
-    function M(e) {
+    function T(e) {
       var t,
         n = e.allowAv1VideoCodec,
         r = e.claimedTypeValidationEnabled,
@@ -261,7 +213,7 @@ __d(
         b = e.withStreamCheck,
         v = e.zipArchiveCheckEnabled,
         S = ["kaleidoscope"],
-        R = x({
+        R = L({
           strictJpegScanValidationEnabled: c,
           strictOggOpusValidationEnabled: m,
           strictMp4ValidationEnabled: d,
@@ -278,7 +230,7 @@ __d(
         C && S.push("--with-mimetype-ignore-parameters"),
         b && S.push("--with-stream-check"),
         r && S.push("--with-claimed-type-validation"));
-      for (var L of a) S.push("--mimetype-hints=" + L);
+      for (var E of a) S.push("--mimetype-hints=" + E);
       return (
         S.push(p),
         {
@@ -312,10 +264,9 @@ __d(
         }
       );
     }
-    ((l.kaleidoscopeClassifyRoute = D),
-      (l.kaleidoscopeInitFlags = x),
-      (l.kaleidoscopeClassifyByMediaType = $),
-      (l.kaleidoscopeClassifyVideo = P));
+    ((l.kaleidoscopeInitFlags = L),
+      (l.kaleidoscopeClassifyByMediaType = E),
+      (l.kaleidoscopeClassifyVideo = k));
   },
   98,
 );

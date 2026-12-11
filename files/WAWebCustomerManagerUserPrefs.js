@@ -60,6 +60,9 @@ __d(
       return n.includes(t);
     }
     function y() {
+      return o("WAWebUICustomizationStore").getCustomization(e, g, []);
+    }
+    function C() {
       var t = new Set(
         o("WAWebUICustomizationStore").getCustomization(e, g, []),
       );
@@ -73,7 +76,7 @@ __d(
         },
       );
     }
-    function C(t, n) {
+    function b(t, n) {
       var r = new Set(t),
         a = new Set(n != null ? n : []),
         i = []
@@ -97,7 +100,7 @@ __d(
       }
       o("WAWebUICustomizationStore").saveCustomization(e, i);
     }
-    function b(e) {
+    function v(e) {
       var t = f(e);
       if (t == null) return null;
       var n = new Set(t),
@@ -108,17 +111,17 @@ __d(
         );
       return r.length === 0 ? t : [].concat(t, r);
     }
-    function v() {
+    function S() {
       return o("WAWebUICustomizationStore").getCustomization(
         s,
-        b,
+        v,
         o("WAWebCustomerManagerListViewColumns").ALL_COLUMN_KEYS,
       );
     }
-    function S(e) {
+    function R(e) {
       o("WAWebUICustomizationStore").saveCustomization(s, [].concat(e));
     }
-    function R(e) {
+    function L(e) {
       if (!Array.isArray(e) || e.length !== 2) return null;
       var t = e[0],
         n = e[1],
@@ -142,16 +145,16 @@ __d(
         ? null
         : { direction: n, key: i };
     }
-    function L() {
-      return o("WAWebUICustomizationStore").getCustomization(u, R, null);
+    function E() {
+      return o("WAWebUICustomizationStore").getCustomization(u, L, null);
     }
-    function E(e) {
+    function k(e) {
       o("WAWebUICustomizationStore").saveCustomization(
         u,
         e == null ? null : [e.key, e.direction],
       );
     }
-    function k(e) {
+    function I(e) {
       if (!Array.isArray(e)) return null;
       var t = new Map();
       for (var n of e)
@@ -167,13 +170,13 @@ __d(
         }
       return Array.from(t);
     }
-    function I() {
-      return o("WAWebUICustomizationStore").getCustomization(c, k, []);
+    function T() {
+      return o("WAWebUICustomizationStore").getCustomization(c, I, []);
     }
-    function T(e) {
+    function D(e) {
       o("WAWebUICustomizationStore").saveCustomization(c, [].concat(e));
     }
-    function D(t) {
+    function x(t) {
       var n,
         r = o("WAWebCustomerManagerCustomFieldTypes").customFieldKey(t),
         a = o("WAWebUICustomizationStore").getCustomization(e, g, []);
@@ -184,73 +187,74 @@ __d(
             return e !== r;
           }),
         );
-      var i = v();
+      var i = S();
       i.includes(r) &&
-        S(
+        R(
           i.filter(function (e) {
             return e !== r;
           }),
         );
-      var l = I();
+      var l = T();
       (l.some(function (e) {
         var t = e[0];
         return t === r;
       }) &&
-        T(
+        D(
           l.filter(function (e) {
             var t = e[0];
             return t !== r;
           }),
         ),
-        ((n = L()) == null ? void 0 : n.key) === r && E(null));
+        ((n = E()) == null ? void 0 : n.key) === r && k(null));
     }
-    function x(e) {
+    function $(e) {
       return e === "trial_halfway" || e === "trial_ending" ? e : null;
     }
-    function $() {
-      return o("WAWebUICustomizationStore").getCustomization(d, x, null);
-    }
-    function P(e) {
-      o("WAWebUICustomizationStore").saveCustomization(d, e);
+    function P() {
+      return o("WAWebUICustomizationStore").getCustomization(d, $, null);
     }
     function N(e) {
+      o("WAWebUICustomizationStore").saveCustomization(d, e);
+    }
+    function M(e) {
       if (!Array.isArray(e) || e.length !== 3) return null;
       var t = e[0],
         n = e[1],
         r = e[2],
-        o = x(t);
+        o = $(t);
       return o != null && typeof n == "number" && typeof r == "string"
         ? { count: n, lastDay: r, stage: o }
         : null;
     }
-    function M() {
-      return o("WAWebUICustomizationStore").getCustomization(m, N, null);
+    function w() {
+      return o("WAWebUICustomizationStore").getCustomization(m, M, null);
     }
-    function w(e) {
+    function A(e) {
       var t = e.count,
         n = e.lastDay,
         r = e.stage;
       o("WAWebUICustomizationStore").saveCustomization(m, [r, t, n]);
     }
-    function A() {
+    function F() {
       (o("WAWebUICustomizationStore").saveCustomization(d, null),
         o("WAWebUICustomizationStore").saveCustomization(m, null));
     }
     ((l.isColumnHidden = h),
-      (l.getVisibleColumns = y),
-      (l.saveVisibleColumns = C),
-      (l.getColumnOrder = v),
-      (l.saveColumnOrder = S),
-      (l.getSortConfig = L),
-      (l.saveSortConfig = E),
-      (l.getColumnWidths = I),
-      (l.saveColumnWidths = T),
-      (l.forgetCustomFieldColumn = D),
-      (l.getDismissedTrialBanner = $),
-      (l.saveDismissedTrialBanner = P),
-      (l.getTrialBannerViewDays = M),
-      (l.saveTrialBannerViewDays = w),
-      (l.resetTrialBanner = A));
+      (l.getHiddenColumns = y),
+      (l.getVisibleColumns = C),
+      (l.saveVisibleColumns = b),
+      (l.getColumnOrder = S),
+      (l.saveColumnOrder = R),
+      (l.getSortConfig = E),
+      (l.saveSortConfig = k),
+      (l.getColumnWidths = T),
+      (l.saveColumnWidths = D),
+      (l.forgetCustomFieldColumn = x),
+      (l.getDismissedTrialBanner = P),
+      (l.saveDismissedTrialBanner = N),
+      (l.getTrialBannerViewDays = w),
+      (l.saveTrialBannerViewDays = A),
+      (l.resetTrialBanner = F));
   },
   98,
 );

@@ -1,6 +1,7 @@
 __d(
   "BillingContextFactory",
   [
+    "BillingAbstractUPLogger",
     "BillingContextFactoryFragment_fragment.graphql",
     "BillingContextFactoryQuery.graphql",
     "BillingContextUtils",
@@ -10,7 +11,6 @@ __d(
     "BillingWizardProductAppContext",
     "RelayHooks",
     "react",
-    "react-compiler-runtime",
     "useBillingRelay",
   ],
   function (t, n, r, o, a, i, l) {
@@ -39,7 +39,7 @@ __d(
         i,
         l = [].concat(
           (t =
-            e == null || (n = e.billing_qe_fetch_all) == null
+            e == null || (n = e.pay_billing_qe_fetch_all) == null
               ? void 0
               : n.results) != null
             ? t
@@ -102,7 +102,7 @@ __d(
               product: o(
                 "BillingWizardProductAppContext",
               ).getProductFromTypename(
-                (i = e.billable_account_by_asset_id) == null
+                (i = e.pay_billable_account_by_asset_id) == null
                   ? void 0
                   : i.__typename,
               ),
@@ -113,7 +113,7 @@ __d(
       var t,
         n,
         r =
-          e == null || (t = e.billing_gk_fetch_all) == null
+          e == null || (t = e.pay_billing_gk_fetch_all) == null
             ? void 0
             : t.results;
       if (r == null || r.length === 0) return null;
@@ -145,7 +145,7 @@ __d(
               product: o(
                 "BillingWizardProductAppContext",
               ).getProductFromTypename(
-                (n = e.billable_account_by_asset_id) == null
+                (n = e.pay_billable_account_by_asset_id) == null
                   ? void 0
                   : n.__typename,
               ),
@@ -166,33 +166,47 @@ __d(
           S = o("RelayHooks").useRefetchableFragment(C, u),
           R = S[0],
           L = S[1],
-          E = R.billable_account_by_asset_id,
-          k = R.xfb_is_eligible_for_ads_manager_app_payment_hub_upsell,
-          I = g(L);
+          E = R.pay_billable_account_by_asset_id,
+          k = R.pay_is_eligible_for_ads_manager_app_payment_hub_upsell,
+          I = E == null ? void 0 : E.application_type;
         _(
           function () {
-            I.current = L;
+            var e = r("BillingAbstractUPLogger").qplApplicationType;
+            return (
+              (r("BillingAbstractUPLogger").qplApplicationType =
+                I != null ? I : null),
+              function () {
+                r("BillingAbstractUPLogger").qplApplicationType = e;
+              }
+            );
+          },
+          [I],
+        );
+        var T = g(L);
+        _(
+          function () {
+            T.current = L;
           },
           [L],
         );
-        var T = h(m),
-          D = T[0],
-          x = T[1],
-          $ = o("BillingQELogExposure").getLogQEExposure(e, D, y),
-          P = o("BillingGKLogExposure").getLogGKExposure(t, D, y),
-          N = f(
+        var D = h(m),
+          x = D[0],
+          $ = D[1],
+          P = o("BillingQELogExposure").getLogQEExposure(e, x, y),
+          N = o("BillingGKLogExposure").getLogGKExposure(t, x, y),
+          M = f(
             function () {
               return v(R);
             },
             [R],
           ),
-          M = f(
+          w = f(
             function () {
               return b(R);
             },
             [R],
           ),
-          w = f(
+          A = f(
             function () {
               var n;
               return {
@@ -209,22 +223,22 @@ __d(
                 },
                 gkContext: o("BillingContextUtils").buildGKContext(
                   t,
-                  P,
                   N,
-                  D,
+                  M,
                   x,
+                  $,
                 ),
                 qeContext: o("BillingContextUtils").buildQEContext(
                   e,
-                  $,
-                  M,
-                  D,
+                  P,
+                  w,
                   x,
+                  $,
                 ),
                 updatePaymentAccountID: function (t) {
-                  t !== D &&
-                    (x(t),
-                    I.current(
+                  t !== x &&
+                    ($(t),
+                    T.current(
                       { paymentAccountID: t },
                       { fetchPolicy: "store-or-network" },
                     ));
@@ -236,17 +250,17 @@ __d(
               };
             },
             [
-              D,
+              x,
               i,
               l,
               E == null ? void 0 : E.__typename,
-              x,
+              $,
               k == null ? void 0 : k.enabled,
-              N,
               M,
+              w,
             ],
           );
-        return c.jsx(n.Provider, { value: w, children: s });
+        return c.jsx(n.Provider, { value: A, children: s });
       }
       a.displayName = a.name + " [from " + i.id + "]";
       function l() {
@@ -275,55 +289,46 @@ __d(
       }
       function u() {
         var e = p(n);
-        return e == null ? d : e.getProduct;
+        return e == null
+          ? function () {
+              return "DEFAULT";
+            }
+          : e.getProduct;
       }
       function d() {
-        return "DEFAULT";
+        var e = p(n);
+        return e == null
+          ? function () {
+              return "unknown";
+            }
+          : e.getBillingEntryPoint;
       }
       function y() {
         var e = p(n);
-        return e == null ? S : e.getBillingEntryPoint;
-      }
-      function S() {
-        return "unknown";
-      }
-      function R() {
-        var e = p(n);
-        if (e == null) return E;
+        if (e == null)
+          return function () {
+            return "DEFAULT";
+          };
         var t = e.getProduct();
         return t === "WORKPLACE" || t === "WHATSAPP" || t === "CAM"
-          ? L
+          ? function () {
+              return "DEFAULT";
+            }
           : e.getApp;
       }
-      function L() {
-        return "DEFAULT";
-      }
-      function E() {
-        return "DEFAULT";
-      }
-      function k() {
-        var e = o("react-compiler-runtime").c(1),
-          t = p(n);
-        if (t == null) {
-          var r;
-          return (
-            e[0] === Symbol.for("react.memo_cache_sentinel")
-              ? ((r = { adsManagerAppUpsell: !1 }), (e[0] = r))
-              : (r = e[0]),
-            r
-          );
-        }
-        return t.upsells;
+      function S() {
+        var e = p(n);
+        return e == null ? { adsManagerAppUpsell: !1 } : e.upsells;
       }
       return {
         BillingContext: n,
         BillingContextProvider: a,
         useBillingGK: s,
         useBillingQE: l,
-        useBillingWizardApp: R,
-        useBillingWizardEntryPoint: y,
+        useBillingWizardApp: y,
+        useBillingWizardEntryPoint: d,
         useBillingWizardProduct: u,
-        useBillingWizardUpsells: k,
+        useBillingWizardUpsells: S,
       };
     }
     ((l.BillingContextFactoryQuery = y),

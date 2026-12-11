@@ -53,12 +53,12 @@ __d(
           });
           this.logEvent(e);
         }),
-        (n.logWizardInitLoadEvent = function (t, n, r, o, a) {
+        (n.logWizardInitLoadEvent = function (t, n, r, o, a, i) {
           var e = this.metadata.wizard_session_id;
           if (!this.$BillingWizardUPLoggerImpl$p_2.has(e)) {
             this.$BillingWizardUPLoggerImpl$p_2.add(e);
-            var i = t,
-              l;
+            var l = t,
+              s;
             switch (t) {
               case "ADD_PM":
               case "ADD_PM_NUX":
@@ -66,62 +66,65 @@ __d(
               case "ADD_PM_PUX_EP":
               case "ADD_PM_NUX_EP":
               case "ADD_PM_NUX_EP_V2":
+              case "ADD_PM_UPI_FIRST_CCT_FIRST_EP":
+              case "ADD_PM_UPI_FIRST_ANCHORED_CHECKBOX_EP":
               case "ADD_PM_UPI_FIRST_EP":
-                l = "billingaddpm";
+                s = "billingaddpm";
                 break;
               case "ADD_FUNDS":
               case "ADD_FUNDS_EP":
               case "IAP_ADD_FUNDS":
-                l = "billingaddfunds";
+                s = "billingaddfunds";
                 break;
               case "PAY_NOW":
               case "PAY_NOW_EP":
-                l = "billingpaynow";
+                s = "billingpaynow";
                 break;
               case "COLLECT_ACCOUNT_INFO":
-                l = "billingaccountinfo";
+                s = "billingaccountinfo";
                 break;
               case "RESOLVE_SDC_FRICTION":
-                l = "billingselfresolution";
+                s = "billingselfresolution";
                 break;
               case "CHANGE_CARD_AVAILABILITY":
               case "EDIT_CREDIT_CARD":
-                l = "billingcreditcard";
+                s = "billingcreditcard";
                 break;
               case "ASSIGN_AD_CREDITS":
-                l = "billingcoupon";
+                s = "billingcoupon";
                 break;
               case "UPDATE_ACCOUNT_SPEND_LIMIT":
-                l = "billingspendlimits";
+                s = "billingspendlimits";
                 break;
               case "VERIFY_COUNTRY":
-                l = "billingverifycountry";
+                s = "billingverifycountry";
                 break;
               case "MI_ONBOARDING":
               case "MI_MANDATE":
               case "SHARE_MONTHLY_INVOICING":
-                l = "billingmonthlyinvoicing";
+                s = "billingmonthlyinvoicing";
                 break;
               default:
-                l = "billingdefault";
+                s = "billingdefault";
                 break;
             }
             this.appendMetadataIfNotNull({
-              context: l,
+              billing_notification_id: i,
+              context: s,
               entry_point: r,
               external_flow_id: o,
               payment_account_id: n,
               surface_name: a,
               view_name: "NONE",
-              wizard_name: i,
+              wizard_name: l,
             });
-            var s = {
+            var u = {
               event_action: "execute",
               event_result: "init",
               event_side: "client",
               target_name: t,
             };
-            this.logEvent(s);
+            this.logEvent(u);
           }
         }),
         (n.exitWizard = function (t) {
@@ -516,6 +519,11 @@ __d(
             this.screenMetadata,
             e,
           );
+        }),
+        (n.clearCredentialMetadata = function () {
+          (delete this.screenMetadata.credential_id,
+            delete this.screenMetadata.network_id,
+            delete this.metadata.credential_id);
         }),
         (n.appendMetadataIfNotNull = function (n) {
           var t = {};

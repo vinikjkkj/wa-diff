@@ -12,11 +12,13 @@ __d(
             void 0,
           );
         },
-        getNoiseInfoForLogin: function () {
+        getNoiseInfoForLogin: function (n) {
           return e.sendAndReceive(
             "mainthread_noiseInfo",
             "getNoiseInfoForLogin",
             void 0,
+            !1,
+            { onSend: n },
           );
         },
         setCertificateChain: function (n) {

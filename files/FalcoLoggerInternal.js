@@ -72,10 +72,10 @@ __d(
       );
     }
     function y() {
-      return (
-        (u || (u = r("performanceAbsoluteNow")))() -
-        o("ServerTime").getOffsetMillis()
-      );
+      return r("justknobx")._("9193")
+        ? o("ServerTime").getMillis()
+        : (u || (u = r("performanceAbsoluteNow")))() -
+            o("ServerTime").getOffsetMillis();
     }
     function C(e, t, n, o, a) {
       if ((s || (s = r("AnalyticsCoreData"))).enable_observer) {

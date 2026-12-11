@@ -10,6 +10,7 @@ __d(
     "WAWebHatchCvmSecretPref",
     "WAWebHatchLinkedStatusManager",
     "WAWebHatchVmBackgroundRedial",
+    "WAWebHatchVmConnectTimeline",
     "WAWebHatchVmCredentials",
     "WAWebHatchVmSession",
     "WAWebL10N",
@@ -240,13 +241,14 @@ __d(
         _ = function () {
           return l.signal.aborted || U !== i;
         },
-        f = { attempts: 0, lastFailureCause: null },
-        g = function (t, r) {
+        f = o("WAWebHatchVmConnectTimeline").hatchVmTimelineNow(),
+        g = { attempts: 0, cycleStartedAtMs: f, lastFailureCause: null },
+        h = function (t, r) {
           return !n && ce(t, { failCount: r, slowWake: m });
         },
-        h;
+        y;
       try {
-        h = await o("WAExponentialBackoff").exponentialBackoff(
+        y = await o("WAExponentialBackoff").exponentialBackoff(
           {
             factor: C,
             jitter: b,
@@ -264,15 +266,18 @@ __d(
               d = o;
             }
             if (_()) return d;
-            f.attempts = t + 1;
-            var a = await ue(l.signal, t + 1);
+            g.attempts = t + 1;
+            var a = await ue(l.signal, {
+              attempt: g.attempts,
+              cycleStartedAtMs: f,
+            });
             if (
-              (fe(f, a.result),
+              (fe(g, a.result),
               (d = a.result),
               d.kind === "ready" ||
                 ((m =
                   m || ((n = a.failure) == null ? void 0 : n.slowWake) === !0),
-                _() || !g(d, t)))
+                _() || !h(d, t)))
             )
               return d;
             if (c == null || (m && !c.slow)) {
@@ -296,24 +301,24 @@ __d(
               Ge(t),
             )
             .sendLogs("hatch-vm-connect-retry-threw"),
-          (h = d));
+          (y = d));
       } finally {
-        var y;
-        ((y = c) == null || y.clear(), t.removeEventListener("abort", s), u());
+        var k;
+        ((k = c) == null || k.clear(), t.removeEventListener("abort", s), u());
       }
-      var k = { answer: h, isAbandoned: t.aborted, isStale: U !== i };
+      var I = { answer: y, isAbandoned: t.aborted, isStale: U !== i };
       return (
-        n || (ge(f, k), he(f, k)),
-        a(ve(f, k)),
-        h.kind === "ready"
-          ? h
+        n || (ge(g, I), he(g, I)),
+        a(ve(g, I)),
+        y.kind === "ready"
+          ? y
           : t.aborted
             ? M
             : U !== i
               ? A
-              : m && ce(h, { failCount: 0, slowWake: m })
+              : m && ce(y, { failCount: 0, slowWake: m })
                 ? F
-                : h
+                : y
       );
     }
     function ue(e, t) {
@@ -447,13 +452,21 @@ __d(
     }
     function he(e, t) {
       try {
+        var n = Re(e, t);
+        o("WAWebHatchVmConnectTimeline").logHatchVmCycleTimeline(
+          babelHelpers.extends({}, e, {
+            isAbandoned: t.isAbandoned,
+            isStale: t.isStale,
+            result: n,
+          }),
+        );
         e: {
-          var n = Re(e, t);
-          if (n == null || n === "recovered") return;
+          var a = n;
+          if (a == null || a === "recovered") return;
           {
-            var a = n,
-              i = e.attempts,
-              l = Le(e, t.answer);
+            var i = a,
+              l = e.attempts,
+              s = Le(e, t.answer);
             o("WALogger")
               .LOG(
                 c ||
@@ -463,11 +476,11 @@ __d(
                     " cause=",
                     "",
                   ])),
-                a,
                 i,
                 l,
+                s,
               )
-              .sendLogs(Ee(a, i));
+              .sendLogs(Ee(i, l));
             break e;
           }
         }
@@ -583,12 +596,13 @@ __d(
     function Ie(e) {
       if (B == null) {
         var t = {
-            attempt: e,
+            attempt: e.attempt,
             cause: null,
             credentials: null,
             current: null,
             detail: null,
             slowWake: !1,
+            timeline: e,
           },
           n = { waiters: 0 },
           r = Te(t, n).finally(function () {
@@ -648,6 +662,7 @@ __d(
         var a = await Ne({
           credentials: r,
           isStillWanted: t,
+          timeline: e.timeline,
           wakeBeforeDial: n.wakeBeforeDial,
         });
         if (a === N)
@@ -687,52 +702,67 @@ __d(
     async function we(e) {
       var t = e.credentials,
         n = e.isStillWanted,
-        a = e.wakeBeforeDial;
+        a = e.timeline,
+        i = e.wakeBeforeDial;
       if (!n()) return P;
-      var i = await o("WAWebHatchCvmConnect").connectHatchConfidentialVm({
+      var l = await o("WAWebHatchCvmConnect").connectHatchConfidentialVm({
         acceptLanguage: r("WAWebL10N").getFullLocale(),
         credentials: t,
         isStillWanted: n,
-        wakeBeforeDial: a,
+        timeline: a,
+        wakeBeforeDial: i,
       });
-      return (i == null ? void 0 : i.cause) === "superseded" ? P : i;
+      return (l == null ? void 0 : l.cause) === "superseded" ? P : l;
     }
     async function Ae(e) {
       var t = e.credentials,
         n = e.isStillWanted,
-        a = e.wakeBeforeDial;
+        a = e.timeline,
+        i = e.wakeBeforeDial;
       if (!n()) return P;
       o("WAWebHatchCvmConnect").reportHatchStandardDialWithStoredCvmKey();
-      var i = await o("WAWebHatchVmSession").waWebHatchVmSession.connect({
-        acceptLanguage: r("WAWebL10N").getFullLocale(),
-        credentials: t,
-      });
-      return (function (e) {
+      var l = o("WAWebHatchVmConnectTimeline").startHatchVmDialLog({
+          credentials: t,
+          timeline: a,
+          wakeBeforeDial: i,
+        }),
+        s = await o("WAWebHatchVmSession").waWebHatchVmSession.connect({
+          acceptLanguage: r("WAWebL10N").getFullLocale(),
+          credentials: t,
+        });
+      e: {
+        var u = s;
         if (
-          ((typeof e == "object" && e !== null) || typeof e == "function") &&
-          e.kind === "Ready"
-        )
-          return null;
-        if (
-          ((typeof e == "object" && e !== null) || typeof e == "function") &&
-          e.kind === "Failure" &&
-          "cause" in e &&
-          "detail" in e
+          ((typeof u == "object" && u !== null) || typeof u == "function") &&
+          u.kind === "Ready"
         ) {
-          var t = e.cause,
-            n = e.detail;
-          return {
-            cause: t,
-            detail: n,
-            preOpenFailure: i.preOpenFailure,
-            wakeBeforeDial: a,
-          };
+          return (l("ready"), null);
+          break e;
+        }
+        if (
+          ((typeof u == "object" && u !== null) || typeof u == "function") &&
+          u.kind === "Failure" &&
+          "cause" in u &&
+          "detail" in u
+        ) {
+          var c = u.cause,
+            d = u.detail;
+          return (
+            l(c),
+            {
+              cause: c,
+              detail: d,
+              preOpenFailure: s.preOpenFailure,
+              wakeBeforeDial: i,
+            }
+          );
+          break e;
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            e,
+            u,
         );
-      })(i);
+      }
     }
     function Fe(e) {
       var t = e.cause,

@@ -744,6 +744,12 @@ __d(
           customType: "Boolean",
           required: !1,
         },
+        av_regulation: {
+          type: "String",
+          flowType: "?string",
+          customType: "String",
+          required: !1,
+        },
         show_ama_app_download_modal: {
           type: "String",
           flowType: "?boolean",

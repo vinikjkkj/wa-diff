@@ -116,7 +116,6 @@ __d(
       call_info_optimizations_ahgc_call_link: [31096, "bool", !1, !1],
       call_info_optimizations_lgc: [31094, "bool", !1, !1],
       call_info_optimizations_version: [27483, "int", 0, 0],
-      call_offer_failed_soft_landing_screen_version: [10559, "int", 0, 1],
       call_screen_share_dual_stream_app_update_dialog_enabled: [
         31922,
         "bool",
@@ -219,6 +218,7 @@ __d(
       early_audio_driver_pre_buffering: [13168, "bool", !1, !1],
       early_bot_connect_event_bitmap: [14200, "int", 0, 0],
       enable_1on1_call_transfer_entry_point: [36841, "bool", !1, !1],
+      enable_1on1_call_transfer_entry_point_recovery: [46683, "bool", !1, !1],
       enable_1on1_call_transfer_switchable: [39975, "bool", !1, !1],
       enable_3p_contacts_share_hybrid: [20849, "bool", !1, !0],
       enable_audio_device_async_start: [13231, "bool", !1, !1],

@@ -2,6 +2,7 @@ __d(
   "WAWebMediaEditorToolbarMain",
   [
     "fbt",
+    "WAWebAccessibility.react",
     "WAWebAttachMediaModel",
     "WAWebDropdown.react",
     "WAWebDropdownItem.react",
@@ -34,6 +35,7 @@ __d(
     "WDSIconWdsIcHdSettings.react",
     "WDSIconWdsIcSticker.react",
     "WDSIconWdsIcWand.react",
+    "WDSSpinner.react",
     "react",
   ],
   function (t, n, r, o, a, i, l, s) {
@@ -62,80 +64,82 @@ __d(
         i = e.inOutlineMode,
         l = e.inPaintMode,
         c = e.inTextEditingMode,
-        _ = e.isSendHQPhotoEnabledProp,
-        g = _ === void 0 ? !0 : _,
-        h = e.metadataByQuality,
-        y = e.onBlurSelect,
-        C = e.onChangeQuality,
-        b = e.onCropRotateSelect,
-        v = e.onEmojiSelect,
-        S = e.onFilterSelect,
-        R = e.onOutlineSelect,
-        L = e.onPaintSelect,
-        E = e.onShapeSelect,
-        k = e.onStickerSelect,
-        I = e.onTextSelect,
-        T = e.onToggleEmojiPanel,
-        D = e.onToggleShapePanel,
-        x = e.onToggleStickerPanel,
-        $ = e.selectedLayer,
-        P = e.selectedQuality,
-        N = e.showOutline,
-        M = m(),
-        w = M[0],
-        A = M[1],
-        F = m(),
-        O = F[0],
-        B = F[1],
-        W = m(),
-        q = W[0],
-        U = W[1],
-        V = d({
+        _ = e.isChangingQuality,
+        g = _ === void 0 ? !1 : _,
+        h = e.isSendHQPhotoEnabledProp,
+        y = h === void 0 ? !0 : h,
+        C = e.metadataByQuality,
+        b = e.onBlurSelect,
+        v = e.onChangeQuality,
+        S = e.onCropRotateSelect,
+        R = e.onEmojiSelect,
+        L = e.onFilterSelect,
+        E = e.onOutlineSelect,
+        k = e.onPaintSelect,
+        I = e.onShapeSelect,
+        T = e.onStickerSelect,
+        D = e.onTextSelect,
+        x = e.onToggleEmojiPanel,
+        $ = e.onToggleShapePanel,
+        P = e.onToggleStickerPanel,
+        N = e.selectedLayer,
+        M = e.selectedQuality,
+        w = e.showOutline,
+        A = m(),
+        F = A[0],
+        O = A[1],
+        B = m(),
+        W = B[0],
+        q = B[1],
+        U = m(),
+        V = U[0],
+        H = U[1],
+        G = d({
           inPaintMode: l,
-          onEmojiSelect: v,
-          onPaintSelect: L,
-          onShapeSelect: E,
-          onStickerSelect: k,
+          onEmojiSelect: R,
+          onPaintSelect: k,
+          onShapeSelect: I,
+          onStickerSelect: T,
         }),
-        H = function () {
-          n ? b() : a ? S() : l ? L() : i && R();
-        },
-        G = function (t) {
-          (t == null || t.preventDefault(), l || H(), L());
-        },
-        z = function (t) {
-          (t == null || t.preventDefault(), H(), I());
+        z = function () {
+          n ? S() : a ? L() : l ? k() : i && E();
         },
         j = function (t) {
-          (t == null || t.preventDefault(), n || H(), b());
+          (t == null || t.preventDefault(), l || z(), k());
         },
         K = function (t) {
-          (t == null || t.preventDefault(), a || H(), S());
+          (t == null || t.preventDefault(), z(), D());
         },
         Q = function (t) {
-          (t == null || t.preventDefault(), i || H(), R());
+          (t == null || t.preventDefault(), n || z(), S());
         },
         X = function (t) {
-          (t == null || t.preventDefault(), H(), y());
+          (t == null || t.preventDefault(), a || z(), L());
         },
-        Y = function () {
-          (A(null), T(!1));
+        Y = function (t) {
+          (t == null || t.preventDefault(), i || z(), E());
         },
         J = function (t) {
+          (t == null || t.preventDefault(), z(), b());
+        },
+        Z = function () {
+          (O(null), x(!1));
+        },
+        ee = function (t) {
           (t == null || t.preventDefault(),
             t == null || t.stopPropagation(),
-            H());
+            z());
           var e = function (t) {
-              (V.current.inPaintMode && V.current.onPaintSelect(),
-                V.current.onEmojiSelect(t),
-                Y());
+              (G.current.inPaintMode && G.current.onPaintSelect(),
+                G.current.onEmojiSelect(t),
+                Z());
             },
             n = u.jsx(r("WAWebEmojiPanel.react"), {
               onEmoji: e,
-              onFocusNext: Y,
-              onFocusPrev: Y,
+              onFocusNext: Z,
+              onFocusPrev: Z,
             });
-          (A({
+          (O({
             menu: n,
             dirY: o("WAWebDropdown.react").DirY.TOP,
             type:
@@ -144,20 +148,20 @@ __d(
                 : o("WAWebDropdown.react").MenuType.EmojiPicker,
             anchor: t == null ? void 0 : t.target,
           }),
-            T(!0));
+            x(!0));
         },
-        Z = function () {
-          (B(null), D(!1));
+        te = function () {
+          (q(null), $(!1));
         },
-        ee = function (t) {
-          (V.current.inPaintMode && V.current.onPaintSelect(),
-            V.current.onShapeSelect(t),
-            Z());
+        ne = function (t) {
+          (G.current.inPaintMode && G.current.onPaintSelect(),
+            G.current.onShapeSelect(t),
+            te());
         },
-        te = function (t) {
+        re = function (t) {
           (t == null || t.preventDefault(),
             t == null || t.stopPropagation(),
-            H());
+            z());
           var e = u.jsx("div", {
             className: "xrvj5dj x1lj1f8w x1qvou4u x1s70e7g",
             children: Array.from(
@@ -170,7 +174,7 @@ __d(
                   {
                     testid: String(e).toLowerCase() + "-shape-button",
                     action: function () {
-                      return ee(e);
+                      return ne(e);
                     },
                     children: u.jsx(o("WAWebFlex.react").FlexRow, {
                       xstyle: p.shapeIconSlot,
@@ -186,33 +190,33 @@ __d(
               },
             ),
           });
-          (B({
+          (q({
             menu: e,
             dirY: o("WAWebDropdown.react").DirY.TOP,
             offsetX: -5,
             anchor: t == null ? void 0 : t.target,
           }),
-            D(!0));
+            $(!0));
         },
-        ne = function () {
-          (U(null), x(!1));
+        oe = function () {
+          (H(null), P(!1));
         },
-        re = function (t) {
+        ae = function (t) {
           (t == null || t.preventDefault(),
             t == null || t.stopPropagation(),
-            H());
+            z());
           var e = function (t) {
-              (V.current.inPaintMode && V.current.onPaintSelect(),
-                V.current.onStickerSelect(t),
-                ne());
+              (G.current.inPaintMode && G.current.onPaintSelect(),
+                G.current.onStickerSelect(t),
+                oe());
             },
             n = u.jsx(r("WAWebStickerPanel.react"), {
               onSticker: e,
-              onFocusNext: ne,
-              onFocusPrev: ne,
+              onFocusNext: oe,
+              onFocusPrev: oe,
             });
           n &&
-            (U({
+            (H({
               menu: n,
               dirY: o("WAWebDropdown.react").DirY.TOP,
               type:
@@ -221,25 +225,32 @@ __d(
                   : o("WAWebDropdown.react").MenuType.StickerPicker,
               anchor: t == null ? void 0 : t.target,
             }),
-            x(!0));
+            P(!0));
         },
-        oe;
-      g &&
+        ie;
+      y &&
         (t
-          ? (oe = u.jsx(
+          ? (ie = u.jsx(
               o("WAWebMenuBar.react").MenuBarItem,
               {
-                icon:
-                  P === o("WAWebAttachMediaModel").MediaQuality.HD
-                    ? u.jsx(r("WDSIconWdsIcHdCheckFilled.react"), {})
-                    : u.jsx(r("WDSIconWdsIcHdSettings.react"), {}),
+                icon: (function (e) {
+                  return g
+                    ? u.jsx(r("WDSSpinner.react"), {
+                        embedded: !0,
+                        size: 24,
+                        testid: "hd-settings-spinner",
+                      })
+                    : M === o("WAWebAttachMediaModel").MediaQuality.HD
+                      ? u.jsx(r("WDSIconWdsIcHdCheckFilled.react"), {})
+                      : u.jsx(r("WDSIconWdsIcHdSettings.react"), {});
+                })(!0),
                 testid: "wds-ic-hd-settings",
                 title: s._(/*BTDS*/ ""),
                 dropdownMenu: {
                   menu: u.jsx(r("WAWebHDPhotoMediaEditorDropdown.react"), {
-                    onChangeQuality: C,
-                    selectedQuality: P,
-                    metadataByQuality: h,
+                    onChangeQuality: v,
+                    selectedQuality: M,
+                    metadataByQuality: C,
                   }),
                   flipOnRTL: !0,
                   type:
@@ -251,7 +262,7 @@ __d(
               },
               "hd-settings",
             ))
-          : (oe = u.jsx(
+          : (ie = u.jsx(
               o("WAWebMenuBar.react").MenuBarItem,
               {
                 icon: u.jsx(r("WDSIconWdsIcHdSettings.react"), {
@@ -266,8 +277,8 @@ __d(
               },
               "hd-settings",
             )));
-      var ae =
-          N &&
+      var le =
+          w &&
           u.jsx(
             o("WAWebMenuBar.react").MenuBarItem,
             {
@@ -277,142 +288,150 @@ __d(
               }),
               testid: "outline-button",
               title: s._(/*BTDS*/ ""),
-              onClick: Q,
+              onClick: Y,
               selected: i,
             },
             "outline",
           ),
-        ie = u.jsx(
+        se = u.jsx(
           o("WAWebMenuBar.react").MenuBarItem,
           {
             icon: u.jsx(r("WDSIconIcCropRotate.react"), {}),
             testid: "crop-rotate-button",
             title: s._(/*BTDS*/ ""),
-            onClick: j,
+            onClick: Q,
             selected: n,
           },
           "crop-rotate",
         ),
-        le = u.jsx(
+        ue = u.jsx(
           o("WAWebMenuBar.react").MenuBarItem,
           {
             icon: u.jsx(r("WDSIconWdsIcWand.react"), {}),
             testid: "filter-button",
             title: s._(/*BTDS*/ ""),
-            onClick: K,
+            onClick: X,
             selected: a,
           },
           "filter",
         ),
-        se = u.jsx(
+        ce = u.jsx(
           o("WAWebMenuBar.react").MenuBarItem,
           {
             icon: u.jsx(r("WDSIconIcEdit.react"), {}),
             testid: "paint-button",
             title: s._(/*BTDS*/ ""),
-            onClick: G,
+            onClick: j,
             selected: l,
           },
           "paint",
         ),
-        ue = u.jsx(
+        de = u.jsx(
           o("WAWebMenuBar.react").MenuBarItem,
           {
             icon: u.jsx(r("WDSIconIcMatchCase.react"), {}),
             testid: "text-button",
             title: s._(/*BTDS*/ ""),
-            onClick: z,
+            onClick: K,
             selected:
-              c || $ instanceof o("WAWebMediaEditorLayersText").TextLayer,
+              c || N instanceof o("WAWebMediaEditorLayersText").TextLayer,
           },
           "text",
         ),
-        ce = u.jsx(
+        me = u.jsx(
           o("WAWebMenuBar.react").MenuBarItem,
           {
             icon: u.jsx(r("WDSIconIcBlurOn.react"), {}),
             testid: "blur-button",
             title: s._(/*BTDS*/ ""),
-            onClick: X,
+            onClick: J,
             selected:
-              $ instanceof o("WAWebMediaEditorLayersShape").ShapeLayer &&
-              $.isBlur(),
+              N instanceof o("WAWebMediaEditorLayersShape").ShapeLayer &&
+              N.isBlur(),
           },
           "blur",
         ),
-        de = u.jsx(
+        pe = u.jsx(
           o("WAWebMenuBar.react").MenuBarItem,
           {
             icon: u.jsx(r("WDSIconIcCropSquare.react"), {}),
             testid: "shape-button",
             title: s._(/*BTDS*/ ""),
-            onClick: te,
+            onClick: re,
             selected:
-              !!O ||
-              ($ instanceof o("WAWebMediaEditorLayersShape").ShapeLayer &&
-                !$.isBlur()),
+              !!W ||
+              (N instanceof o("WAWebMediaEditorLayersShape").ShapeLayer &&
+                !N.isBlur()),
           },
           "shapes",
         ),
-        me = u.jsx(
+        _e = u.jsx(
           o("WAWebMenuBar.react").MenuBarItem,
           {
             icon: u.jsx(r("WDSIconIcMood.react"), {}),
             testid: "emoji-button",
             title: s._(/*BTDS*/ ""),
-            onClick: J,
+            onClick: ee,
             selected:
-              !!w ||
-              ($ instanceof o("WAWebMediaEditorLayersImage").ImageLayer &&
-                $.isEmoji()),
+              !!F ||
+              (N instanceof o("WAWebMediaEditorLayersImage").ImageLayer &&
+                N.isEmoji()),
           },
           "emoji",
         ),
-        pe = u.jsx(
+        fe = u.jsx(
           o("WAWebMenuBar.react").MenuBarItem,
           {
             icon: u.jsx(r("WDSIconWdsIcSticker.react"), {}),
             testid: "sticker-button",
             title: s._(/*BTDS*/ ""),
-            onClick: re,
+            onClick: ae,
             selected:
-              !!q ||
-              ($ instanceof o("WAWebMediaEditorLayersImage").ImageLayer &&
-                $.isSticker()),
+              !!V ||
+              (N instanceof o("WAWebMediaEditorLayersImage").ImageLayer &&
+                N.isSticker()),
           },
           "sticker",
         ),
-        _e = [ae, ie, le, se, ue, de, ce, me, pe, oe];
+        ge = [le, se, ue, ce, de, pe, me, _e, fe, ie];
       return u.jsxs(o("WAWebMenuBar.react").MenuBar, {
         theme: "media-editor",
         children: [
-          _e,
-          O &&
+          ge,
+          u.jsx("span", {
+            "data-testid": "photo-quality-change-status",
+            className: "x10l6tqk",
+            children: u.jsx(
+              o("WAWebAccessibility.react").InvisibleAnnouncement,
+              { text: y && t && g ? s._(/*BTDS*/ "") : "" },
+            ),
+          }),
+          W &&
             u.jsx(o("WAWebUimUie.react").UIE, {
               displayName: "ShapePicker",
               escapable: !0,
               popable: !0,
               dismissOnWindowResize: !0,
-              requestDismiss: Z,
-              children: u.jsx(r("WAWebUimUieMenu.react"), { contextMenu: O }),
+              requestDismiss: te,
+              children: u.jsx(r("WAWebUimUieMenu.react"), { contextMenu: W }),
             }),
-          q &&
+          V &&
             u.jsx(o("WAWebUimUie.react").UIE, {
               displayName: "StickerPicker",
               escapable: !0,
               popable: !0,
               dismissOnWindowResize: !0,
-              requestDismiss: ne,
-              children: u.jsx(r("WAWebUimUieMenu.react"), { contextMenu: q }),
+              requestDismiss: oe,
+              children: u.jsx(r("WAWebUimUieMenu.react"), { contextMenu: V }),
             }),
-          w &&
+          F &&
             u.jsx(o("WAWebUimUie.react").UIE, {
               displayName: "EmojiPicker",
               escapable: !0,
               popable: !0,
               dismissOnWindowResize: !0,
-              requestDismiss: Y,
-              children: u.jsx(r("WAWebUimUieMenu.react"), { contextMenu: w }),
+              requestDismiss: Z,
+              children: u.jsx(r("WAWebUimUieMenu.react"), { contextMenu: F }),
             }),
         ],
       });

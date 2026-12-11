@@ -65,7 +65,7 @@ __d(
               .MessageHistoryNotice,
             viewMode: o(
               "WAWebGroupHistoryAgentBundleFilter",
-            ).isAgentHistoryBundle(
+            ).isMuseAgentHistoryNotice(
               (p = c == null ? void 0 : c.historyReceivers) != null ? p : [],
             )
               ? o("WAWebViewMode.flow").ViewModeType.VISIBLE

@@ -184,22 +184,22 @@ __d(
       y = new Set(),
       C = new Set();
     function b(e, t) {
-      M(e, t);
+      F(e, t);
     }
     function v(e, t) {
-      w(
+      O(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .CONNECTION_INTRO_IMPRESSION,
         babelHelpers.extends({}, m[e], { aiSessionId: t, fields: {} }),
       );
     }
-    function S(e, t, n) {
-      w(
+    function S(e, t, n, r) {
+      O(
         o("WAWebWamEnumHatchActionType").HATCH_ACTION_TYPE
           .CONNECTION_ACCEPT_RESULT,
         babelHelpers.extends({}, m[t], {
           aiSessionId: n,
-          fields: { accept_status: e },
+          fields: { accept_status: e, failure_reason: D(e, r) },
         }),
       );
     }
@@ -208,7 +208,7 @@ __d(
       n !== h && (g.clear(), (h = n));
       var r = t.card_type + "|" + e;
       g.has(r) ||
-        !M(
+        !F(
           babelHelpers.extends({}, t, { action: "connection_card_impression" }),
           o(
             "WAWebHatchConnectionsAiSession",
@@ -217,15 +217,24 @@ __d(
         g.add(r);
     }
     function L(e, t, n) {
-      var r = D(t),
+      var r = P(t),
         o = r === "no_answer" ? C : y;
       y.has(e) ||
         o.has(e) ||
-        !M({ action: "connection_invite_link_result", open_status: r }, n) ||
+        !F(
+          {
+            action: "connection_invite_link_result",
+            failure_reason: D(r, $(t)),
+            open_status: r,
+          },
+          n,
+        ) ||
         o.add(e);
     }
     function E(e) {
-      return p[e];
+      return e.kind === "stale" && e.failureClass != null
+        ? "failed"
+        : p[e.kind];
     }
     function k(e, t) {
       return t != null ? t : _[e];
@@ -313,7 +322,73 @@ __d(
         );
       })(t);
     }
-    function D(e) {
+    function D(e, t) {
+      return e === "failed" || e === "no_answer"
+        ? t != null
+          ? t
+          : "other"
+        : null;
+    }
+    function x(e) {
+      return (function (e) {
+        if (
+          ((typeof e == "object" && e !== null) || typeof e == "function") &&
+          e.kind === "failed"
+        ) {
+          var t = e;
+          return t.failureClass;
+        }
+        if (
+          ((typeof e == "object" && e !== null) || typeof e == "function") &&
+          e.kind === "conflict"
+        )
+          return "rejected";
+        if (
+          (((typeof e == "object" && e !== null) || typeof e == "function") &&
+            e.kind === "ok") ||
+          (((typeof e == "object" && e !== null) || typeof e == "function") &&
+            e.kind === "gone")
+        )
+          return null;
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            e,
+        );
+      })(e);
+    }
+    function $(e) {
+      return ((typeof e == "object" && e !== null) || typeof e == "function") &&
+        e.kind === "Failure" &&
+        e.reason === "TIMEOUT"
+        ? "timed_out"
+        : ((typeof e == "object" && e !== null) || typeof e == "function") &&
+            e.kind === "Failure" &&
+            e.reason === "NO_CHANNEL"
+          ? "no_channel"
+          : ((typeof e == "object" && e !== null) || typeof e == "function") &&
+              e.kind === "Failure" &&
+              e.reason === "TRANSPORT"
+            ? "unreachable"
+            : ((typeof e == "object" && e !== null) ||
+                  typeof e == "function") &&
+                e.kind === "Failure"
+              ? "other"
+              : ((typeof e == "object" && e !== null) ||
+                    typeof e == "function") &&
+                  e.kind === "Rejected"
+                ? "rejected"
+                : ((typeof e == "object" && e !== null) ||
+                      typeof e == "function") &&
+                    (e.kind === "Ok" || e.kind === "Unreadable")
+                  ? "malformed"
+                  : (function () {
+                      throw Error(
+                        "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                          e,
+                      );
+                    })();
+    }
+    function P(e) {
       if (e.kind === "Failure" && e.reason === "TIMEOUT") return "no_answer";
       var t = o("WAWebHatchPeerInvite").decodeHatchPeerInviteOpenResult(e),
         n = t.outcome,
@@ -322,14 +397,14 @@ __d(
         ? "pending_request"
         : f[n];
     }
-    function x(e) {
+    function N(e) {
       return e === "remove_from_directory"
         ? "remove"
         : e === "stop_conversation"
           ? "stop_conversation"
           : "disconnect";
     }
-    function $(e) {
+    function M(e) {
       return e.kind === "ok"
         ? "done"
         : e.kind === "gone"
@@ -343,7 +418,7 @@ __d(
                 );
               })();
     }
-    function P(e) {
+    function w(e) {
       return e.kind === "ok"
         ? "removed"
         : e.kind === "gone"
@@ -357,7 +432,7 @@ __d(
                 );
               })();
     }
-    function N(e, t) {
+    function A(e, t) {
       return e === "ok"
         ? t > 0
           ? "has_items"
@@ -371,21 +446,21 @@ __d(
               );
             })();
     }
-    function M(e, t) {
+    function F(e, t) {
       var n = d[e.action];
-      return w(
+      return O(
         n.actionType,
-        babelHelpers.extends({}, n.columns, { aiSessionId: t, fields: A(e) }),
+        babelHelpers.extends({}, n.columns, { aiSessionId: t, fields: B(e) }),
       );
     }
-    function w(e, t) {
+    function O(e, t) {
       return (
         !r("WAWebBrokerGlobalAppState").isLogoutInProgress &&
         o("WAWebUserPrefsHasLoggedIn").hasLoggedInLightweight() &&
         o("WAWebHatchLogging").logHatchConnectionsJourney(e, t)
       );
     }
-    function A(e) {
+    function B(e) {
       var t = {};
       for (var n of Object.entries(e)) {
         var r = n[0],
@@ -405,11 +480,14 @@ __d(
       (l.hatchConnectionAcceptStatus = k),
       (l.hatchConnectionPendingAcceptStatus = I),
       (l.hatchConnectionConfirmStatus = T),
-      (l.hatchConnectionOpenStatus = D),
-      (l.hatchConnectionDisconnectEffect = x),
-      (l.hatchConnectionDisconnectStatus = $),
-      (l.hatchConnectionRemoveStatus = P),
-      (l.hatchConnectionHistoryListState = N));
+      (l.hatchConnectionFailureReason = D),
+      (l.hatchConnectionResultFailureClass = x),
+      (l.hatchConnectionFailureClass = $),
+      (l.hatchConnectionOpenStatus = P),
+      (l.hatchConnectionDisconnectEffect = N),
+      (l.hatchConnectionDisconnectStatus = M),
+      (l.hatchConnectionRemoveStatus = w),
+      (l.hatchConnectionHistoryListState = A));
   },
   98,
 );

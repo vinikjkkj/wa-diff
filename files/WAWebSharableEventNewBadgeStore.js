@@ -23,20 +23,21 @@ __d(
       m = 1440 * 60,
       p = 30 * m,
       _ = 0,
-      f = new Set();
-    function g(e) {
+      f = new Set(),
+      g = new Set();
+    function h(e) {
       var t,
         n,
         r,
-        a = E(),
+        a = T(),
         i = o("WATimeUtils").unixTime(),
-        l = S(e, a);
-      return L(a, i) ||
+        l = E(e, a);
+      return I(a, i) ||
         l == null ||
         ((t = a.counts[l.countKey]) != null ? t : 0) >= l.maxCount ||
         !o("WAWebSharableEventGatingUtils").isEventsV2OnCompanionEnabled()
         ? s.None
-        : (k(
+        : (D(
             babelHelpers.extends({}, a, {
               counts: babelHelpers.extends(
                 {},
@@ -51,23 +52,29 @@ __d(
           ),
           l.impression);
     }
-    function h() {
-      var e = E();
+    function y() {
+      var e = T();
       e.hasCreatedEvent ||
-        (k(babelHelpers.extends({}, e, { hasCreatedEvent: !0 })),
+        (D(babelHelpers.extends({}, e, { hasCreatedEvent: !0 })),
         f.forEach(function (e) {
           return e();
         }));
     }
-    function y() {
-      var e = E();
-      e.hasOpenedEventsTab ||
-        k(babelHelpers.extends({}, e, { hasOpenedEventsTab: !0 }));
-    }
     function C() {
-      return E().hasCreatedEvent;
+      var e = T();
+      e.hasOpenedEventsTab ||
+        (D(babelHelpers.extends({}, e, { hasOpenedEventsTab: !0 })),
+        g.forEach(function (e) {
+          return e();
+        }));
     }
-    function b(e) {
+    function b() {
+      return T().hasOpenedEventsTab;
+    }
+    function v() {
+      return T().hasCreatedEvent;
+    }
+    function S(e) {
       return (
         f.add(e),
         function () {
@@ -75,7 +82,15 @@ __d(
         }
       );
     }
-    function v(e, t) {
+    function R(e) {
+      return (
+        g.add(e),
+        function () {
+          g.delete(e);
+        }
+      );
+    }
+    function L(e, t) {
       return e === s.None
         ? !1
         : e === s.BeforeCreation
@@ -89,7 +104,7 @@ __d(
                 );
               })();
     }
-    function S(t, n) {
+    function E(t, n) {
       var r = n.hasCreatedEvent,
         o = n.hasOpenedEventsTab;
       return t === e.EventsTab && o
@@ -102,9 +117,9 @@ __d(
                 maxCount: d,
               }
             : null
-          : { countKey: R(t), impression: s.BeforeCreation, maxCount: c };
+          : { countKey: k(t), impression: s.BeforeCreation, maxCount: c };
     }
-    function R(t) {
+    function k(t) {
       return t === e.AttachmentTray
         ? "attachmentTray"
         : t === e.EventsTab
@@ -118,10 +133,10 @@ __d(
                 );
               })();
     }
-    function L(e, t) {
+    function I(e, t) {
       return e.windowStartSec !== _ && t - e.windowStartSec >= p;
     }
-    function E() {
+    function T() {
       var e = r("WAWebUserPrefsStore").get(u);
       return e == null || typeof e != "object" || Array.isArray(e)
         ? {
@@ -132,17 +147,17 @@ __d(
           }
         : {
             counts: {
-              attachmentTray: I(e.attachmentTray),
-              eventsTab: I(e.eventsTab),
-              eventsTabAfter: I(e.eventsTabAfter),
-              newChat: I(e.newChat),
+              attachmentTray: x(e.attachmentTray),
+              eventsTab: x(e.eventsTab),
+              eventsTabAfter: x(e.eventsTabAfter),
+              newChat: x(e.newChat),
             },
             hasCreatedEvent: e.hasCreatedEvent === !0,
             hasOpenedEventsTab: e.hasOpenedEventsTab === !0,
-            windowStartSec: I(e.windowStartSec),
+            windowStartSec: x(e.windowStartSec),
           };
     }
-    function k(e) {
+    function D(e) {
       r("WAWebUserPrefsStore").set(
         u,
         babelHelpers.extends({}, e.counts, {
@@ -152,17 +167,19 @@ __d(
         }),
       );
     }
-    function I(e) {
+    function x(e) {
       return typeof e == "number" && Number.isFinite(e) && e > 0 ? e : 0;
     }
     ((l.SharableEventNewBadgeEntryPoint = e),
       (l.SharableEventNewBadgeImpression = s),
-      (l.recordSharableEventNewBadgeImpression = g),
-      (l.recordSharableEventCreatedForNewBadge = h),
-      (l.recordSharableEventsTabOpenedForNewBadge = y),
-      (l.hasCreatedSharableEventForNewBadge = C),
-      (l.subscribeToSharableEventCreatedForNewBadge = b),
-      (l.isSharableEventNewBadgeShown = v));
+      (l.recordSharableEventNewBadgeImpression = h),
+      (l.recordSharableEventCreatedForNewBadge = y),
+      (l.recordSharableEventsTabOpenedForNewBadge = C),
+      (l.hasOpenedSharableEventsTabForNewBadge = b),
+      (l.hasCreatedSharableEventForNewBadge = v),
+      (l.subscribeToSharableEventCreatedForNewBadge = S),
+      (l.subscribeToSharableEventsTabOpenedForNewBadge = R),
+      (l.isSharableEventNewBadgeShown = L));
   },
   98,
 );

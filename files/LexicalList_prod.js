@@ -510,10 +510,10 @@ __d(
         !0
       );
     }
-    var k = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/;
-    function E(e, t) {
+    var E = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/;
+    function k(e, t) {
       if ("number" == typeof e) return Number.isFinite(e) ? e : t;
-      if ("string" != typeof e || !k.test(e)) return t;
+      if ("string" != typeof e || !E.test(e)) return t;
       var n = Number(e);
       return Number.isFinite(n) ? n : t;
     }
@@ -577,10 +577,10 @@ __d(
           var o = t.format;
           ((e.__format = "string" == typeof o && o in r ? r[o] : i),
             (e.__indent = (function (e) {
-              var t = E(e, 0);
+              var t = k(e, 0);
               return t >= 0 && t <= Infinity && Number.isInteger(t) ? t : 0;
             })(t.indent)),
-            (e.__textFormat = E(t.textFormat, 0)));
+            (e.__textFormat = k(t.textFormat, 0)));
           var l = t.textStyle;
           e.__textStyle = "string" == typeof l ? l : "";
           var c = t.listType;
@@ -592,7 +592,7 @@ __d(
                   ? c
                   : "number",
             ),
-            (e.__start = E(t.start, 1)),
+            (e.__start = k(t.start, 1)),
             e
           );
         },
@@ -652,7 +652,7 @@ __d(
             ((e.__format = "string" == typeof s && s in r ? r[s] : i),
               e.setIndent(
                 (function (e) {
-                  var t = E(e, NaN);
+                  var t = k(e, NaN);
                   return Number.isFinite(t) && Number.isInteger(t)
                     ? t < 0
                       ? 0
@@ -662,14 +662,14 @@ __d(
                     : 0;
                 })(t.indent),
               ),
-              (e.__textFormat = E(t.textFormat, 0)));
+              (e.__textFormat = k(t.textFormat, 0)));
             var o = t.textStyle;
             e.__textStyle = "string" == typeof o ? o : "";
             var l = t.checked;
             return (
               (e.__checked =
                 void 0 === l ? void 0 : "boolean" == typeof l && l),
-              (e.__value = E(t.value, 1)),
+              (e.__value = k(t.value, 1)),
               e
             );
           },
@@ -1989,7 +1989,20 @@ __d(
       ye = _require_Lexical.createCommand("INSERT_UNORDERED_LIST_COMMAND"),
       Ne = _require_Lexical.createCommand("INSERT_ORDERED_LIST_COMMAND"),
       Se = _require_Lexical.createCommand("REMOVE_LIST_COMMAND");
-    function Ce(e, n) {
+    function Ce(e) {
+      if (!e.isCollapsed()) return null;
+      var t = e.anchor;
+      if (0 !== t.offset) return null;
+      var n = t.getNode();
+      for (; !X(n); ) {
+        if (null !== n.getPreviousSibling()) return null;
+        var _e29 = n.getParent();
+        if (null === _e29) return null;
+        n = _e29;
+      }
+      return n;
+    }
+    function Te(e, n) {
       var _require_Lexical;
       return (_require_Lexical = require("Lexical")).mergeRegister(
         e.registerCommand(
@@ -2037,20 +2050,26 @@ __d(
           _require_Lexical.KEY_BACKSPACE_COMMAND,
           function (e) {
             var n = require("Lexical").$getSelection();
-            if (!require("Lexical").$isRangeSelection(n) || !n.isCollapsed())
-              return !1;
-            var r = n.anchor;
-            if (0 !== r.offset) return !1;
-            var i = r.getNode();
-            for (; !X(i); ) {
-              if (null !== i.getPreviousSibling()) return !1;
-              var _e29 = i.getParent();
-              if (null === _e29) return !1;
-              i = _e29;
-            }
-            return !(!X(i) || !i.collapseAtStart(n) || (e.preventDefault(), 0));
+            if (!require("Lexical").$isRangeSelection(n)) return !1;
+            var r = Ce(n);
+            return !(
+              null === r ||
+              !r.collapseAtStart(n) ||
+              (e.preventDefault(), 0)
+            );
           },
           _require_Lexical.COMMAND_PRIORITY_BEFORE_EDITOR,
+        ),
+        e.registerCommand(
+          _require_Lexical.DELETE_CHARACTER_COMMAND,
+          function (n, r) {
+            if (!n || r !== e) return !1;
+            var i = require("Lexical").$getSelection();
+            if (!require("Lexical").$isRangeSelection(i)) return !1;
+            var s = Ce(i);
+            return null !== s && s.collapseAtStart(i);
+          },
+          _require_Lexical.COMMAND_PRIORITY_BEFORE_LOW,
         ),
         e.registerNodeTransform(_z, function (e) {
           var n = e.getFirstChild();
@@ -2082,7 +2101,7 @@ __d(
         }),
       );
     }
-    function Te(e) {
+    function ve(e) {
       var n = function n(e) {
         var n = e.getParent();
         if (K(e.getFirstChild()) || !K(n)) return;
@@ -2125,7 +2144,7 @@ __d(
         }
       });
     }
-    var ve = {
+    var xe = {
         build: function build(e, t, n) {
           return require("LexicalExtensionNamedSignals").namedSignals(t);
         },
@@ -2142,47 +2161,47 @@ __d(
           var s = i.getOutput();
           return require("Lexical").mergeRegister(
             require("LexicalExtensionSignals").effect(function () {
-              return Ce(e, {
+              return Te(e, {
                 restoreNumbering: s.shouldPreserveNumbering.value,
               });
             }),
             require("LexicalExtensionSignals").effect(function () {
-              return s.hasStrictIndent.value ? Te(e) : void 0;
+              return s.hasStrictIndent.value ? ve(e) : void 0;
             }),
           );
         },
       },
-      xe = {
+      Le = {
         build: function build(e, t) {
           return require("LexicalExtensionNamedSignals").namedSignals(t);
         },
         config: { disableTakeFocusOnClick: !1 },
-        dependencies: [ve],
+        dependencies: [xe],
         name: "@lexical/list/CheckList",
         register: function register(e, t, n) {
           return te(e, n.getOutput());
         },
       },
-      Le = /^MsoListParagraph(CxSp(First|Middle|Last))?$/,
-      $e = /^[A-Za-z0-9]+[.)]/,
+      $e = /^MsoListParagraph(CxSp(First|Middle|Last))?$/,
+      Ee = /^[A-Za-z0-9]+[.)]/,
       ke = /Microsoft Word/i,
-      Ee = "data-mso-list";
-    function be(e) {
-      var t = (e.getAttribute(Ee) || "").match(/level(\d+)/);
+      be = "data-mso-list";
+    function Oe(e) {
+      var t = (e.getAttribute(be) || "").match(/level(\d+)/);
       return t ? parseInt(t[1], 10) : 1;
     }
-    function Oe(e) {
-      return e.querySelector("span[" + Ee + '="Ignore"]');
-    }
     function Ae(e) {
-      var t = Oe(e);
-      return t ? (t.textContent || "").trim() : "";
+      return e.querySelector("span[" + be + '="Ignore"]');
     }
     function Me(e) {
-      return $e.test(e) ? "number" : "bullet";
+      var t = Ae(e);
+      return t ? (t.textContent || "").trim() : "";
     }
     function Ie(e) {
-      var t = Oe(e);
+      return Ee.test(e) ? "number" : "bullet";
+    }
+    function Fe(e) {
+      var t = Ae(e);
       if (!t) return;
       var n = t;
       for (
@@ -2194,20 +2213,20 @@ __d(
         n = n.parentElement;
       n.remove();
     }
-    function Fe(e) {
-      return require("Lexical").isHTMLElement(e) && Le.test(e.className);
+    function Pe(e) {
+      return require("Lexical").isHTMLElement(e) && $e.test(e.className);
     }
-    function Pe(e, t) {
-      var n = w(Me(t[0].marker)),
+    function Re(e, t) {
+      var n = w(Ie(t[0].marker)),
         r = [{ level: t[0].level, list: n }];
       for (var _n21 of t) {
         for (; r.length > 1 && r[r.length - 1].level > _n21.level; ) r.pop();
         if (_n21.level > r[r.length - 1].level) {
-          var _e33 = w(Me(_n21.marker));
+          var _e33 = w(Ie(_n21.marker));
           (r[r.length - 1].list.append(V().append(_e33)),
             r.push({ level: _n21.level, list: _e33 }));
         }
-        (Ie(_n21.el),
+        (Fe(_n21.el),
           r[r.length - 1].list.append(
             V().splice(
               0,
@@ -2220,17 +2239,17 @@ __d(
       }
       return n;
     }
-    var Re = _require_LexicalHtml.createImportState(
+    var De = _require_LexicalHtml.createImportState(
         "@lexical/list/word-consumed-list-items",
         function () {
           return null;
         },
       ),
-      De = {
+      we = {
         $import: function $import(e, t) {
-          var n = e.session.get(Re);
+          var n = e.session.get(De);
           if (
-            (null === n && ((n = new WeakSet()), e.session.set(Re, n)),
+            (null === n && ((n = new WeakSet()), e.session.set(De, n)),
             n.has(t))
           )
             return [];
@@ -2239,14 +2258,14 @@ __d(
           for (
             ;
             i &&
-            Fe(i) &&
+            Pe(i) &&
             (n.add(i),
-            r.push({ el: i, level: be(i), marker: Ae(i) }),
+            r.push({ el: i, level: Oe(i), marker: Me(i) }),
             !i.classList.contains("MsoListParagraphCxSpLast") &&
               "MsoListParagraph" !== i.className);
           )
             i = i.nextElementSibling;
-          return [Pe(e, r)];
+          return [Re(e, r)];
         },
         match: _require_LexicalHtml.sel
           .tag("p")
@@ -2258,17 +2277,17 @@ __d(
           ),
         name: "@lexical/list/word-list-paragraph",
       },
-      we = {
+      Ke = {
         $import: function $import() {
           return [];
         },
         match: _require_LexicalHtml.sel.tag("o:p"),
         name: "@lexical/list/word-o-p",
       },
-      Ke = _require_LexicalHtml.defineOverlayRules([we, De]),
-      We = {
+      We = _require_LexicalHtml.defineOverlayRules([Ke, we]),
+      Be = {
         dependencies: [
-          ve,
+          xe,
           [
             _require_LexicalHtml.DOMImportExtension,
             {
@@ -2282,12 +2301,12 @@ __d(
                       var _e34 = require("Lexical").getStyleObjectFromCSS(
                         _n22.getAttribute("style") || "",
                       )["mso-list"];
-                      _e34 && _n22.setAttribute(Ee, _e34);
+                      _e34 && _n22.setAttribute(be, _e34);
                     }
                     n.session.update(
                       require("LexicalHtml").ImportOverlays,
                       function (e) {
-                        return [].concat(Array.from(e), [Ke]);
+                        return [].concat(Array.from(e), [We]);
                       },
                     );
                   }
@@ -2309,21 +2328,21 @@ __d(
       (exports.$isListNode = K),
       (exports.$removeList = T),
       (exports.$setTaskListItemChecked = J),
-      (exports.CheckListExtension = xe),
+      (exports.CheckListExtension = Le),
       (exports.INSERT_CHECK_LIST_COMMAND = ee),
       (exports.INSERT_ORDERED_LIST_COMMAND = Ne),
       (exports.INSERT_UNORDERED_LIST_COMMAND = ye),
-      (exports.ListExtension = ve),
+      (exports.ListExtension = xe),
       (exports.ListImportRules = me),
       (exports.ListItemNode = _z),
       (exports.ListNode = _P),
       (exports.ListSchema = pe),
       (exports.REMOVE_LIST_COMMAND = Se),
       (exports.UPDATE_LIST_START_COMMAND = _e),
-      (exports.WordListImportExtension = We),
+      (exports.WordListImportExtension = Be),
       (exports.registerCheckList = te),
-      (exports.registerList = Ce),
-      (exports.registerListStrictIndentTransform = Te));
+      (exports.registerList = Te),
+      (exports.registerListStrictIndentTransform = ve));
   },
   null,
 );

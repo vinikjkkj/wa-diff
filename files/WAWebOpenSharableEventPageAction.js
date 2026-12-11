@@ -4,6 +4,7 @@ __d(
     "WAWebAdaptiveLayoutGatingUtils",
     "WAWebCmd",
     "WAWebDrawerManager",
+    "WAWebDrawerManagerGlobalContext",
     "WAWebFocusTracer",
     "WAWebMarkSharableEventSeenAction",
     "WAWebMidDrawerEmptyState.react",
@@ -32,12 +33,23 @@ __d(
         u.get() === e ||
         ((d = t != null ? t : null),
         (m = n == null ? null : { eventId: e, source: n }),
-        E(e),
+        k(e),
         o("WAWebDrawerManager").DrawerManager.openDrawerMid(
           o("WAWebAdaptiveLayoutGatingUtils").shouldUseDrawerDescriptor()
             ? { descriptorType: "sharable_event_page", eventId: e }
             : s.jsx(r("WAWebSharableEventPageLoadable"), { eventId: e }, e),
-          { disableRotateFocus: !0, transition: "none" },
+          {
+            disableRotateFocus: !0,
+            onDrawerIdAssigned: function (n) {
+              o("WAWebDrawerManagerGlobalContext").registerDrawerExit(
+                n,
+                function () {
+                  return R(e);
+                },
+              );
+            },
+            transition: "none",
+          },
         ),
         o("WAWebMarkSharableEventSeenAction").markSharableEventSeen(e),
         o("WAWebSharableEventPageLoadAction").loadSharableEventPage(e));
@@ -66,20 +78,29 @@ __d(
         o("WAWebNavBarTypes").NavBarItems.Events &&
         (o(
           "WAWebSharableEventListNavBarOpen",
-        ).noteSharableEventListOpeningFromOnboardingNux(),
+        ).noteSharableEventListOpeningFromChatListBanner(),
         g(),
-        b());
+        v());
     }
     function y() {
+      o("WAWebSideNavButtonsActivityModel").getLastActiveButton() !==
+        o("WAWebNavBarTypes").NavBarItems.Events &&
+        (o(
+          "WAWebSharableEventListNavBarOpen",
+        ).noteSharableEventListOpeningFromOnboardingNux(),
+        g(),
+        v());
+    }
+    function C() {
       (o("WAWebSideNavButtonsActivityModel").getLastActiveButton() !==
         o("WAWebNavBarTypes").NavBarItems.Events &&
         (o(
           "WAWebSharableEventListNavBarOpen",
         ).noteSharableEventListOpeningFromCanceledNotification(),
         g()),
-        C());
+        b());
     }
-    function C() {
+    function b() {
       var e = d;
       ((d = null), (m = null));
       var t = u.get();
@@ -87,12 +108,12 @@ __d(
         o("WAWebSharableEventPageLoadAction").clearSharableEventPageLoadState(
           t,
         ),
-        E(null),
-        b(),
+        k(null),
+        v(),
         (e == null ? void 0 : e.isConnected) === !0 &&
           r("WAWebFocusTracer").focus(e));
     }
-    function b() {
+    function v() {
       o("WAWebDrawerManager").DrawerManager.openDrawerMid(
         o("WAWebAdaptiveLayoutGatingUtils").shouldUseDrawerDescriptor()
           ? {
@@ -105,20 +126,20 @@ __d(
         { disableRotateFocus: !0, transition: "none" },
       );
     }
-    function v(e) {
-      E(e);
-    }
     function S(e) {
-      (o("WAWebSharableEventPageLoadAction").clearSharableEventPageLoadState(e),
-        u.get() === e && ((d = null), (m = null), E(null)));
+      k(e);
     }
-    function R() {
+    function R(e) {
+      (o("WAWebSharableEventPageLoadAction").clearSharableEventPageLoadState(e),
+        u.get() === e && ((d = null), (m = null), k(null)));
+    }
+    function L() {
       return u.get();
     }
-    function L(e) {
+    function E(e) {
       return u.subscribe(e);
     }
-    function E(e) {
+    function k(e) {
       u.get() !== e &&
         (c == null || c(),
         (c =
@@ -133,13 +154,15 @@ __d(
       (l.openSharableEventInEventsHome = _),
       (l.getSharableEventPageSource = f),
       (l.openSharableEventHome = g),
-      (l.openSharableEventHomeFromOnboardingNux = h),
-      (l.openSharableEventHomeFromCanceledNotification = y),
-      (l.closeSharableEventPage = C),
-      (l.keepSharableEventPageOpen = v),
-      (l.releaseSharableEventPage = S),
-      (l.getSelectedSharableEventId = R),
-      (l.subscribeToSelectedSharableEventId = L));
+      (l.openSharableEventHomeFromChatListBanner = h),
+      (l.openSharableEventHomeFromOnboardingNux = y),
+      (l.openSharableEventHomeFromCanceledNotification = C),
+      (l.closeSharableEventPage = b),
+      (l.openSharableEventEmptyMidDrawer = v),
+      (l.keepSharableEventPageOpen = S),
+      (l.releaseSharableEventPage = R),
+      (l.getSelectedSharableEventId = L),
+      (l.subscribeToSelectedSharableEventId = E));
   },
   98,
 );

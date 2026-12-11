@@ -18,6 +18,7 @@ __d(
       ["STREAMED_HEVC_VIDEO_CHILD", "STREAMED_HEVC_VIDEO_CHILD"],
       ["ORIGINAL_VIDEO_CHILD", "ORIGINAL_VIDEO_CHILD"],
       ["ORIGINAL_IMAGE_CHILD", "ORIGINAL_IMAGE_CHILD"],
+      ["AVIF_IMAGE_CHILD", "AVIF_IMAGE_CHILD"],
     ]);
     function l(t) {
       return e.get(t);

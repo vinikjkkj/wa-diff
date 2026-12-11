@@ -19,6 +19,7 @@ __d(
         STREAMED_HEVC_VIDEO_CHILD: e.MSG_TYPE.VIDEO,
         ORIGINAL_VIDEO_CHILD: e.MSG_TYPE.VIDEO,
         ORIGINAL_IMAGE_CHILD: e.MSG_TYPE.IMAGE,
+        AVIF_IMAGE_CHILD: e.MSG_TYPE.IMAGE,
       };
     function u(e) {
       var t = e.msgType,

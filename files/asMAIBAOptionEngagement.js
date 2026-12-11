@@ -3,30 +3,31 @@ __d(
   [],
   function (t, n, r, o, a, i) {
     "use strict";
-    function e(e) {
+    var e = ["notable"];
+    function l(e) {
       return typeof e == "number" && Number.isSafeInteger(e) && e >= 0
         ? e
         : null;
     }
-    var l = ["like", "love", "care", "haha", "wow"];
-    function s(t) {
-      if (t == null || typeof t != "object" || Array.isArray(t)) return null;
-      var n = {},
-        r = function () {
-          var t = a[0],
-            r = a[1],
-            o = l.find(function (e) {
-              return e === t;
-            }),
-            i = e(r);
-          if (o == null || i == null) return { v: null };
-          n[o] = i;
-        },
-        o;
-      for (var a of Object.entries(t)) if (((o = r()), o)) return o.v;
-      return n;
-    }
+    var s = ["like", "love", "care", "haha", "wow"];
     function u(e) {
+      if (e == null || typeof e != "object" || Array.isArray(e)) return null;
+      var t = {},
+        n = function () {
+          var e = o[0],
+            n = o[1],
+            r = s.find(function (t) {
+              return t === e;
+            }),
+            a = l(n);
+          if (r == null || a == null) return { v: null };
+          t[r] = a;
+        },
+        r;
+      for (var o of Object.entries(e)) if (((r = n()), r)) return r.v;
+      return t;
+    }
+    function c(e) {
       if (typeof e != "string" || !/^\d{4}-\d{2}-\d{2}$/.test(e)) return null;
       var t = e.split("-").map(Number),
         n = t[0],
@@ -39,53 +40,58 @@ __d(
         ? e
         : null;
     }
-    function c(e) {
-      if (e == null || typeof e != "object") return null;
-      var t = e,
-        n = d(t),
-        r = d(t.also);
-      return n == null
-        ? r
-        : r != null && r.platform !== n.platform
-          ? babelHelpers.extends({}, n, { also: r })
-          : n;
-    }
     function d(t) {
       if (t == null || typeof t != "object") return null;
       var n = t,
-        r = n.platform,
-        o = { comments: e(n.comments), likes: e(n.likes), shares: e(n.shares) },
-        a = n.since_posted === !0,
-        i = u(n.start),
-        l = u(n.end),
-        c = i != null && l != null && i <= l;
+        r = m(n),
+        o = m(n.also);
+      if (r == null) {
+        if (o == null) return null;
+        var a = o.notable,
+          i = babelHelpers.objectWithoutPropertiesLoose(o, e);
+        return i;
+      }
+      return o != null && o.platform !== r.platform
+        ? babelHelpers.extends({}, r, { also: o })
+        : r;
+    }
+    function m(e) {
+      if (e == null || typeof e != "object") return null;
+      var t = e,
+        n = t.platform,
+        r = { comments: l(t.comments), likes: l(t.likes), shares: l(t.shares) },
+        o = t.since_posted === !0,
+        a = c(t.start),
+        i = c(t.end),
+        s = a != null && i != null && a <= i;
       if (
-        (r !== "facebook" && r !== "instagram") ||
-        Object.values(o).every(function (e) {
+        (n !== "facebook" && n !== "instagram") ||
+        Object.values(r).every(function (e) {
           return e == null;
         }) ||
-        (r === "instagram" && !a) ||
-        (!a && !c)
+        (n === "instagram" && !o) ||
+        (!o && !s)
       )
         return null;
-      var d = r === "facebook" ? s(n.reaction_types) : null,
-        m = r === "facebook" && n.post_only === !0,
+      var d = n === "facebook" ? u(t.reaction_types) : null,
+        m = n === "facebook" && t.post_only === !0,
         p = babelHelpers.extends(
           {},
-          o,
+          r,
           d == null ? null : { reaction_types: d },
           {
-            boosted: n.boosted === !0,
-            end: a ? null : l,
-            photo: r === "facebook" && a && n.photo === !0 && !m,
-            platform: r,
-            since_posted: a,
-            start: a ? null : i,
+            boosted: t.boosted === !0,
+            end: o ? null : i,
+            photo: n === "facebook" && o && t.photo === !0 && !m,
+            platform: n,
+            since_posted: o,
+            start: o ? null : a,
           },
-        );
-      return m ? babelHelpers.extends({}, p, { post_only: !0 }) : p;
+        ),
+        _ = t.notable === !0 ? babelHelpers.extends({}, p, { notable: !0 }) : p;
+      return m ? babelHelpers.extends({}, _, { post_only: !0 }) : _;
     }
-    i.default = c;
+    i.default = d;
   },
   66,
 );

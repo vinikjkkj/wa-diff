@@ -19,6 +19,7 @@ __d(
     "WAWebListUtils",
     "WAWebListsGatingUtils",
     "WAWebNoop",
+    "WAWebNullFunc",
     "WAWebRemoveFromFavoritesAction",
     "WAWebSchemaLabel",
     "WAWebStaleBaseCollection",
@@ -195,14 +196,9 @@ __d(
               .then(function () {
                 t.addOrRemoveLabelsMD(a, i);
               }),
-            v = b.then(
-              function () {
-                return s;
-              },
-              function () {
-                return null;
-              },
-            );
+            v = b.then(function () {
+              return s;
+            }, o("WAWebNullFunc").returnNull);
           if (m)
             return (
               b.catch(function (e) {

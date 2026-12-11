@@ -171,9 +171,11 @@ __d(
           return I(t);
         }
         if (
-          ((typeof e == "object" && e !== null) || typeof e == "function") &&
-          e.type === "file" &&
-          (e.fileExtension === "htm" || e.fileExtension === "html")
+          (((typeof e == "object" && e !== null) || typeof e == "function") &&
+            e.type === "shopping_cart") ||
+          (((typeof e == "object" && e !== null) || typeof e == "function") &&
+            e.type === "file" &&
+            (e.fileExtension === "htm" || e.fileExtension === "html"))
         )
           return null;
         if (
@@ -194,7 +196,10 @@ __d(
           return [];
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
-          (e.type === "options" ||
+          (e.type === "idea_card" ||
+            e.type === "letter" ||
+            e.type === "map" ||
+            e.type === "options" ||
             e.type === "pairing_launcher" ||
             e.type === "pairing_share")
         )

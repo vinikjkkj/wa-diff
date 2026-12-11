@@ -39,6 +39,13 @@ __d(
           );
           break e;
         }
+        if (e === "waiting_chat") {
+          r("WAWebODS").incr(
+            "web.inbound_msg_queue.cop.rows_drained.waiting_chat",
+            t,
+          );
+          break e;
+        }
         if (e === "live_chat") {
           r("WAWebODS").incr(
             "web.inbound_msg_queue.cop.rows_drained.live_chat",
@@ -86,54 +93,158 @@ __d(
     function g() {
       r("WAWebODS").incr("web.inbound_msg_queue.dead_letter");
     }
-    function h() {
-      r("WAWebODS").incr("web.inbound_msg_queue.dead_letter_undecodable");
+    function h(e) {
+      e: {
+        if (e === "individual") {
+          r("WAWebODS").incr(
+            "web.inbound_msg_queue.dead_letter.chat_type.individual",
+          );
+          break e;
+        }
+        if (e === "group") {
+          r("WAWebODS").incr(
+            "web.inbound_msg_queue.dead_letter.chat_type.group",
+          );
+          break e;
+        }
+        if (e === "status") {
+          r("WAWebODS").incr(
+            "web.inbound_msg_queue.dead_letter.chat_type.status",
+          );
+          break e;
+        }
+        if (e === "other") {
+          r("WAWebODS").incr(
+            "web.inbound_msg_queue.dead_letter.chat_type.other",
+          );
+          break e;
+        }
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            e,
+        );
+      }
     }
     function y() {
-      r("WAWebODS").incr("web.inbound_msg_queue.drain_stalled");
+      r("WAWebODS").incr("web.inbound_msg_queue.dead_letter_undecodable");
     }
     function C() {
-      r("WAWebODS").incr("web.inbound_msg_queue.drain_pause_timed_out");
+      r("WAWebODS").incr("web.inbound_msg_queue.drain_stalled");
     }
     function b() {
-      r("WAWebODS").incr("web.inbound_msg_queue.drain_step_timed_out");
+      r("WAWebODS").incr("web.inbound_msg_queue.drain_pause_timed_out");
     }
-    function v() {
+    var v = {
+      ack_rows: function () {
+        return r("WAWebODS").incr(
+          "web.inbound_msg_queue.drain_step_timed_out.ack_rows",
+        );
+      },
+      apply_row: function () {
+        return r("WAWebODS").incr(
+          "web.inbound_msg_queue.drain_step_timed_out.apply_row",
+        );
+      },
+      dead_letter: function () {
+        return r("WAWebODS").incr(
+          "web.inbound_msg_queue.drain_step_timed_out.dead_letter",
+        );
+      },
+      flush_applied_rows: function () {
+        return r("WAWebODS").incr(
+          "web.inbound_msg_queue.drain_step_timed_out.flush_applied_rows",
+        );
+      },
+      flush_lid_pn: function () {
+        return r("WAWebODS").incr(
+          "web.inbound_msg_queue.drain_step_timed_out.flush_lid_pn",
+        );
+      },
+      put_retry: function () {
+        return r("WAWebODS").incr(
+          "web.inbound_msg_queue.drain_step_timed_out.put_retry",
+        );
+      },
+      read_after_delivery: function () {
+        return r("WAWebODS").incr(
+          "web.inbound_msg_queue.drain_step_timed_out.read_after_delivery",
+        );
+      },
+      read_chat_rows: function () {
+        return r("WAWebODS").incr(
+          "web.inbound_msg_queue.drain_step_timed_out.read_chat_rows",
+        );
+      },
+      read_rows: function () {
+        return r("WAWebODS").incr(
+          "web.inbound_msg_queue.drain_step_timed_out.read_rows",
+        );
+      },
+      update_ui: function () {
+        return r("WAWebODS").incr(
+          "web.inbound_msg_queue.drain_step_timed_out.update_ui",
+        );
+      },
+      write_lid_metadata: function () {
+        return r("WAWebODS").incr(
+          "web.inbound_msg_queue.drain_step_timed_out.write_lid_metadata",
+        );
+      },
+    };
+    function S(e) {
+      (r("WAWebODS").incr("web.inbound_msg_queue.drain_step_timed_out"),
+        v[e]());
+    }
+    function R() {
       r("WAWebODS").incr(
         "web.inbound_msg_queue.dead_letter_placeholder_failed",
       );
     }
-    function S(e) {
+    function L(e) {
       r("WAWebODS").incr("web.inbound_msg_queue.rows_left_at_start", e);
     }
-    function R() {
+    function E() {
       r("WAWebODS").incr("web.inbound_msg_queue.open_failed");
     }
-    function L() {
+    function k() {
       r("WAWebODS").incr("web.inbound_msg_queue.registration_timeout");
     }
-    function E() {
+    function I() {
       r("WAWebODS").incr("web.inbound_msg_queue.registration_failed");
     }
-    function k() {
+    function T() {
       r("WAWebODS").incr("web.inbound_msg_queue.signal_state_held");
     }
-    function I() {
-      r("WAWebODS").incr("web.inbound_msg_queue.commits_keep_failing");
-    }
-    function T(e) {
-      (r("WAWebODS").incr("web.inbound_msg_queue.stopped"), D(e));
-    }
-    function D(e) {
-      r("WAWebODS").incr("web.inbound_msg_queue.stopped_rows_dropped", e);
+    function D() {
+      r("WAWebODS").incr(
+        "web.inbound_msg_queue.started_after_signal_state_held",
+      );
     }
     function x(e) {
-      r("WAWebODS").incr("web.inbound_msg_queue.duplicate_deferred", e);
+      r("WAWebODS").incr("web.inbound_msg_queue.retry_receipt_sent", e);
     }
     function $(e) {
+      r("WAWebODS").incr(
+        "web.inbound_msg_queue.retry_receipt_before_placeholder_drained",
+        e,
+      );
+    }
+    function P() {
+      r("WAWebODS").incr("web.inbound_msg_queue.commits_keep_failing");
+    }
+    function N(e) {
+      (r("WAWebODS").incr("web.inbound_msg_queue.stopped"), M(e));
+    }
+    function M(e) {
+      r("WAWebODS").incr("web.inbound_msg_queue.stopped_rows_dropped", e);
+    }
+    function w(e) {
+      r("WAWebODS").incr("web.inbound_msg_queue.duplicate_deferred", e);
+    }
+    function A(e) {
       r("WAWebODS").incr("web.inbound_msg_queue.duplicate_nacked", e);
     }
-    function P(e) {
+    function F(e) {
       r("WAWebODS").incr("web.inbound_msg_queue.duplicate_receipt_failed", e);
     }
     ((l.logInboundMsgsCommitted = e),
@@ -146,22 +257,26 @@ __d(
       (l.logInboundMsgRowRetried = _),
       (l.logInboundMsgRowSetAside = f),
       (l.logInboundMsgDeadLetter = g),
-      (l.logInboundMsgDeadLetterUndecodable = h),
-      (l.logInboundMsgDrainStalled = y),
-      (l.logInboundMsgDrainPauseTimedOut = C),
-      (l.logInboundMsgDrainStepTimedOut = b),
-      (l.logInboundMsgDeadLetterPlaceholderFailed = v),
-      (l.logInboundMsgRowsLeftAtStart = S),
-      (l.logInboundMsgQueueOpenFailed = R),
-      (l.logInboundMsgQueueRegistrationTimeout = L),
-      (l.logInboundMsgQueueRegistrationFailed = E),
-      (l.logInboundMsgSignalStateHeld = k),
-      (l.logInboundMsgCommitsKeepFailing = I),
-      (l.logInboundMsgQueueStopped = T),
-      (l.logInboundMsgStoppedRowsDropped = D),
-      (l.logInboundMsgDuplicatesDeferred = x),
-      (l.logInboundMsgDuplicatesNacked = $),
-      (l.logInboundMsgDuplicateReceiptsFailed = P));
+      (l.logInboundMsgDeadLetterChatType = h),
+      (l.logInboundMsgDeadLetterUndecodable = y),
+      (l.logInboundMsgDrainStalled = C),
+      (l.logInboundMsgDrainPauseTimedOut = b),
+      (l.logInboundMsgDrainStepTimedOut = S),
+      (l.logInboundMsgDeadLetterPlaceholderFailed = R),
+      (l.logInboundMsgRowsLeftAtStart = L),
+      (l.logInboundMsgQueueOpenFailed = E),
+      (l.logInboundMsgQueueRegistrationTimeout = k),
+      (l.logInboundMsgQueueRegistrationFailed = I),
+      (l.logInboundMsgSignalStateHeld = T),
+      (l.logInboundMsgStartedAfterSignalStateHeld = D),
+      (l.logInboundMsgRetryReceiptSent = x),
+      (l.logInboundMsgRetryReceiptBeforeDrain = $),
+      (l.logInboundMsgCommitsKeepFailing = P),
+      (l.logInboundMsgQueueStopped = N),
+      (l.logInboundMsgStoppedRowsDropped = M),
+      (l.logInboundMsgDuplicatesDeferred = w),
+      (l.logInboundMsgDuplicatesNacked = A),
+      (l.logInboundMsgDuplicateReceiptsFailed = F));
   },
   98,
 );

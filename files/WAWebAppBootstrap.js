@@ -64,6 +64,7 @@ __d(
     "cr:17219",
     "cr:17677",
     "cr:34988",
+    "cr:35326",
     "cr:5203",
     "getErrorSafe",
     "gkx",
@@ -117,7 +118,7 @@ __d(
       );
     }
     async function g() {
-      var e, t, a, i;
+      var e, t, a, i, l;
       (o("WAWebIdbQplImpl").setIdbQplImpl(),
         r("WAWebODS").incr("web.app.bootstrap"),
         o("WAWebLocalWipeRecord").countRecordedLocalWipe(),
@@ -144,24 +145,27 @@ __d(
         o("WAWebPageLoadLoggingImpl").setPageLoadLoggingImpl(),
         o("WAWebABPropsCache").initializeABPropsCache(),
         o("WAWebClientFeatureFlags").overwriteDebugFeatures());
-      var l =
+      var s =
           (e = n("cr:17219")) == null
             ? void 0
             : e.getWindowsBridge(
                 r("WAWebWindowsHybridBridgeInitiator").WAWebAppBootstrap,
               ),
-        s = (t = n("cr:34988")) != null ? t : {},
-        m = s.initializeWindowsSettingChangeHandlers;
-      (m == null || m(),
+        m = (t = n("cr:34988")) != null ? t : {},
+        _ = m.initializeWindowsSettingChangeHandlers;
+      (_ == null || _(),
         r("WAWebEnvironment").isWindows &&
           o("WAWebUserPrefsBase").userPreferencesStoreBase.set(
             o("WAWebUserPrefsKeys").UserPrefs.WindowsIsAdaptiveLayoutEnabled,
             !0,
           ),
-        l == null || (a = l.abProps) == null || a.initialize(),
+        s == null || (a = s.abProps) == null || a.initialize(),
         o("WAWebEventSamplingCache").initializeEventSamplingCache(),
         o("WAWebWam").initWamRuntime(),
-        l == null || (i = l.wam) == null || i.initialize(),
+        s == null || (i = s.wam) == null || i.initialize());
+      var f = (l = n("cr:35326")) != null ? l : {},
+        g = f.startWamProcessingInWindowsBackgroundRun;
+      (g == null || g(),
         o(
           "WAWebMetricsAttributionObservers",
         ).initializeMetricsAttributionObservers(),
@@ -176,7 +180,7 @@ __d(
       try {
         o("WAWebEmojiKeywordToUnicode").updateEmojiTrie();
       } catch (e) {
-        var _ = r("getErrorSafe")(e);
+        var h = r("getErrorSafe")(e);
         o("WALogger")
           .WARN(
             u ||
@@ -186,10 +190,10 @@ __d(
                 "",
               ])),
             e,
-            _.stack,
+            h.stack,
           )
           .sendLogs(
-            "[emoji-trie] EmojiKeywordToUnicode setup failed: " + _.message,
+            "[emoji-trie] EmojiKeywordToUnicode setup failed: " + h.message,
           );
       }
       (o("WAWebFrontendL10nHelpers").extendWAWebLocalePrefCookieTtl(),
@@ -201,16 +205,16 @@ __d(
         o(
           "WAWebDesktopUpsellUtils",
         ).isWebUserOnSupportedWindowsOSForUWPAsync());
-      var f = o("WAWebUserPrefsMeUser").getMaybeMeDevicePn(),
-        g = o("WAWebUserPrefsMeUser").getMaybeMeDeviceLid(!1),
-        h = o("WAWebWidToJid").widToMyJids(f);
+      var y = o("WAWebUserPrefsMeUser").getMaybeMeDevicePn(),
+        C = o("WAWebUserPrefsMeUser").getMaybeMeDeviceLid(!1),
+        b = o("WAWebWidToJid").widToMyJids(y);
       (o("WAWebGlobals").setGlobals({
         jidUtils: o("WAJids").createJidUtils({ platform: "whatsapp" }),
-        myJids: h,
-        lidDeviceJid: g == null ? void 0 : g.toString(),
+        myJids: b,
+        lidDeviceJid: C == null ? void 0 : C.toString(),
         runInTransaction: o("WAWebRunInTransaction").runInTransaction,
       }),
-        (h != null || g != null) &&
+        (b != null || C != null) &&
           o("WAWebBackendWorkerInitState").resolveJidsReady(),
         o("WAWebCacheStoreGatingUtil").initStorageOptimizationFlags(),
         o("WAWebAppSwInitializer").initializeSw({

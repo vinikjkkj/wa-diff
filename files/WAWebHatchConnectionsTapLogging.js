@@ -21,32 +21,49 @@ __d(
         t
       );
     }
-    function s(e, t) {
-      t.accountGeneration ===
-        o("WAWebHatchVmConnection").getHatchVmAccountGeneration() &&
-        o("WAWebHatchConnectionsLogging").logHatchConnections(e, t.aiSessionId);
+    function s(e, t, n) {
+      var r = u(t) ? n : e;
+      r != null &&
+        o("WAWebHatchConnectionsLogging").logHatchConnections(r, t.aiSessionId);
     }
-    function u(t) {
+    function u(e) {
+      return (
+        e.accountGeneration !==
+        o("WAWebHatchVmConnection").getHatchVmAccountGeneration()
+      );
+    }
+    function c(t) {
       var n = e(
         t === "confirm"
           ? { action: "connection_confirm_tap" }
           : { action: "connection_not_them_tap" },
       );
       return function (e) {
-        return s(
+        var r = o("WAWebHatchConnectionsLogging").hatchConnectionConfirmStatus(
+          t,
+          e,
+        );
+        s(
           {
             action: "connection_confirm_result",
-            confirm_status: o(
+            confirm_status: r,
+            failure_reason: o(
               "WAWebHatchConnectionsLogging",
-            ).hatchConnectionConfirmStatus(t, e),
+            ).hatchConnectionFailureReason(r, e.failureClass),
           },
           n,
+          {
+            action: "connection_confirm_result",
+            confirm_status: "failed",
+            failure_reason: "cancelled",
+          },
         );
       };
     }
     ((l.logHatchConnectionsTap = e),
       (l.logHatchConnectionsTapResult = s),
-      (l.logHatchConnectionConfirmTap = u));
+      (l.hasHatchVmAccountChangedSince = u),
+      (l.logHatchConnectionConfirmTap = c));
   },
   98,
 );

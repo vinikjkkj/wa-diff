@@ -6,31 +6,42 @@ __d(
     async function s(t) {
       var r,
         a,
-        i = await o("WAWebRelayClient").fetchQuery(
+        i,
+        l,
+        s = await o("WAWebRelayClient").fetchQuery(
           e !== void 0
             ? e
             : (e = n("WAWebBizProfileLinkedFacebookPageJobQuery.graphql")),
           {},
           { accessToken: t, environmentType: "facebook" },
         ),
-        l =
-          i == null || (r = i.xfb_wa_biz_linked_accounts) == null
+        c =
+          s == null || (r = s.xfb_wa_biz_linked_accounts) == null
             ? void 0
             : r.linked_accounts;
-      if (l == null) return { type: "unresolved" };
-      var s = l.fb_page,
-        u = s == null ? void 0 : s.id;
-      if (s == null || u == null || u === "") return { type: "not_linked" };
-      var c = (a = s.profile_picture) == null ? void 0 : a.url;
+      if (c == null) return { type: "unresolved" };
+      var d = c.fb_page,
+        m = d == null ? void 0 : d.id;
+      if (d == null || m == null || m === "") return { type: "not_linked" };
+      var p = (a = d.profile_picture) == null ? void 0 : a.url;
       return {
         page: {
-          displayName: s.display_name,
-          pageId: u,
-          pictureUrl: c === "" ? null : c,
-          shownOnProfile: s.shown_on_profile,
+          displayName: d.display_name,
+          hasCreatedAd: u(
+            (i = d.ad_status) == null ? void 0 : i.has_created_ad,
+            (l = c.wa_ad_identity) == null || (l = l.ad_status) == null
+              ? void 0
+              : l.has_created_ad,
+          ),
+          pageId: m,
+          pictureUrl: p === "" ? null : p,
+          shownOnProfile: d.shown_on_profile,
         },
         type: "linked",
       };
+    }
+    function u(e, t) {
+      return e === !0 || t === !0 ? !0 : e == null && t == null ? null : !1;
     }
     l.queryLinkedFacebookPage = s;
   },

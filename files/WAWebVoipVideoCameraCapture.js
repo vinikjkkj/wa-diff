@@ -770,6 +770,12 @@ __d(
           (n.isStackCaptureWanted = function () {
             return this.__stackCaptureWanted;
           }),
+          (n.preferDevice = function (t) {
+            (o("WAWebUserPrefsVoip").setSelectedVideoInputDevice(t),
+              this.currentDeviceId !== t &&
+                ((this.currentDeviceId = t),
+                ke.trigger("deviceSelectionChanged", t)));
+          }),
           (n.switchVideoDevice = async function (t, n) {
             var e = "voip: switchVideoDevice (" + this.name + ")";
             o("WALogger").LOG(

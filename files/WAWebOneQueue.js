@@ -10,6 +10,7 @@ __d(
     "WAPullMode",
     "WAWebABProps",
     "WAWebBoolFunc",
+    "WAWebCommsConnection",
     "WAWebDanglingReceiptQueue",
     "WAWebEventsWaitForReadyForOffline",
     "WAWebInboundMsgPersistedQueueAdapter",
@@ -17,8 +18,10 @@ __d(
     "WAWebMessageQueueImpl",
     "WAWebNoop",
     "WAWebOfflineResumeCounters",
+    "WAWebOneQueueConnectionAbortGuard",
     "WAWebOneQueuePromiseScheduler",
     "WAWebOneQueueWork",
+    "WAWebRuntimeEnvironmentUtils",
     "WAWebSignalStateOneQueueFlushable",
     "getErrorSafe",
     "qex",
@@ -28,42 +31,44 @@ __d(
       s,
       u,
       c,
-      d = 1,
-      m = 200,
+      d = ["dropOnDisconnect"],
+      m = 1,
       p = 200,
-      _ = "waweb",
-      f = 2e4,
-      g = null,
+      _ = 200,
+      f = "waweb",
+      g = 2e4,
       h = null,
       y = null,
       C = null,
-      b = 0,
+      b = null,
       v = 0,
-      S = new Map(),
-      R = 0,
-      L = !1,
-      E = -1 / 0,
-      k = null,
-      I = new Set(),
-      T = new Set(),
-      D = Promise.resolve(),
-      x = Promise.resolve(),
+      S = 0,
+      R = new Map(),
+      L = new WeakMap(),
+      E = 0,
+      k = !1,
+      I = -1 / 0,
+      T = null,
+      D = new Set(),
+      x = new Set(),
       $ = Promise.resolve(),
       P = Promise.resolve(),
-      N = 0;
+      N = Promise.resolve(),
+      M = Promise.resolve(),
+      w = 0;
     o("WAWebOneQueueWork").oneQueueWork.current = {
-      hasWork: re,
-      waitUntilDrained: ve,
+      hasWork: se,
+      waitUntilDrained: De,
     };
-    function M() {
+    function A() {
       return (
-        g != null ||
-          (g = new (o("WAOneQueue").WAOneQueue)({
+        h != null ||
+          (h = new (o("WAOneQueue").WAOneQueue)({
             castAcks: function (t) {
               return (
-                (L = !1),
+                (k = !1),
                 Promise.all([
-                  me(t),
+                  Ce(t),
                   o(
                     "WAWebInboundMsgPersistedQueueAdapter",
                   ).sendInboundMsgPersistedQueueReceipts(),
@@ -71,7 +76,7 @@ __d(
               );
             },
             context: {},
-            danglingQueue: o("WAWebDanglingReceiptQueue").danglingReceiptQueue,
+            danglingQueue: { clear: ye },
             enqueuePriority: o("TaskSchedulerPriority").NORMAL_PRIORITY,
             flushables: [
               o("WAWebInboundMsgPersistedQueueAdapter")
@@ -91,126 +96,211 @@ __d(
             scheduler: o(
               "WAWebOneQueuePromiseScheduler",
             ).makeOneQueuePromiseScheduler({
-              lifecycleListener: se,
-              name: _,
-              timeoutMs: f,
+              lifecycleListener: pe,
+              name: f,
+              timeoutMs: g,
             }),
           })),
-        g
+        h
       );
-    }
-    function w(e) {
-      var t = e.action,
-        n = e.inboundMsgOrder,
-        r = e.isOffline,
-        a = e.waitForAdmission,
-        i = function () {
-          var e = M().enqueue(
-            function () {
-              return t(ue());
-            },
-            { flush: !r, operationType: "wa_web_message_queue" },
-          );
-          return (r && (D = e), e);
-        },
-        l = ee(i, a, n, r);
-      return l.catch(function (e) {
-        throw (
-          e instanceof o("TaskSchedulerError").TaskSchedulerTimeoutError &&
-            o("WAWebMessageDeliveryCounters").logMessageQueueTimeout(
-              r ? "offline" : "online",
-              "one_queue",
-            ),
-          e
-        );
-      });
-    }
-    function A(e) {
-      var t = e.handler,
-        n = e.inboundMsgOrder,
-        r = e.isOffline,
-        a = e.props,
-        i = e.waitForAdmission,
-        l = function () {
-          var e = M().handleStanza(async function () {
-            var e = await t(ue());
-            return (e !== "NO_ACK" && e !== "CLOSE_SOCKET" && (L = !0), e);
-          }, a);
-          return (a.offline != null && (D = e), e);
-        };
-      return ee(l, i, n, r).catch(function (e) {
-        throw (
-          e instanceof o("TaskSchedulerError").TaskSchedulerTimeoutError &&
-            o("WAWebMessageDeliveryCounters").logMessageQueueTimeout(
-              a.offline != null ? "offline" : "online",
-              "one_queue",
-            ),
-          e
-        );
-      });
     }
     function F(e) {
-      var t = e.attrs.offline;
-      if (!t) return W;
-      var n = O();
-      if (n == null) return W;
-      var r = parseInt(String(t), 10);
-      n.isOfflineProcessReady ? q(r) : n.offlineCountsBeforeReady.push(r);
-      var o = function () {
-        return V(n);
-      };
-      return e.tag === "message" || e.tag === "status" ? o : (o(), W);
+      return B(e, null, null);
     }
-    function O() {
-      var e,
-        t,
+    function O(e) {
+      var t = e.dropOnDisconnect,
+        n = babelHelpers.objectWithoutPropertiesLoose(e, d),
+        r = he(n.isOffline, t === !0, n.connection);
+      return B(
         n,
-        r = (e = o("WAComms").getComms()) == null ? void 0 : e.socketId;
-      return (
-        r !== h &&
-          ((t = C) == null ? void 0 : t.socketId) !== r &&
-          o("WAWebMessageQueueImpl").isOneQueueAdoptionEnabled() &&
-          (C = B(r)),
-        ((n = C) == null ? void 0 : n.socketId) === r ? C : null
+        r,
+        r != null
+          ? function () {
+              return null;
+            }
+          : null,
       );
     }
-    function B(e) {
-      return {
-        hasOfflinePreview: !1,
-        isOfflineProcessReady: !1,
-        offlineCountsBeforeReady: [],
-        processedBeforeReady: 0,
-        socketId: e,
-      };
+    function B(e, t, n) {
+      var r,
+        a = e.action,
+        i = e.inboundMsgOrder,
+        l = e.isOffline,
+        s = e.waitForAdmission,
+        u = o(
+          "WAWebOneQueueConnectionAbortGuard",
+        ).trackOneQueueConnectionAbortSkip(t, n),
+        c = function () {
+          var e = A().enqueue(
+            function () {
+              return u != null &&
+                o("WAWebCommsConnection").isInboundConnectionStale(t)
+                ? (_e(), Promise.resolve(u.skipOnAbort()))
+                : (u == null || u.markStarted(), a(_e()));
+            },
+            { flush: !l, operationType: "wa_web_message_queue" },
+          );
+          return (l && ($ = e), e);
+        },
+        d = ae(
+          c,
+          s,
+          i,
+          l,
+          (r = u == null ? void 0 : u.skipOnAbort) != null ? r : n,
+          t,
+        );
+      return d
+        .finally(function () {
+          return u == null ? void 0 : u.markStarted();
+        })
+        .catch(function (e) {
+          throw (
+            e instanceof o("TaskSchedulerError").TaskSchedulerTimeoutError &&
+              o("WAWebMessageDeliveryCounters").logMessageQueueTimeout(
+                l ? "offline" : "online",
+                "one_queue",
+              ),
+            e
+          );
+        });
     }
-    function W() {}
+    function W(e) {
+      var t,
+        n = e.connection,
+        r = e.dropOnDisconnect,
+        a = e.handler,
+        i = e.inboundMsgOrder,
+        l = e.isOffline,
+        s = e.props,
+        u = e.waitForAdmission,
+        c =
+          n != null ? n : o("WAWebCommsConnection").getInboundCommsConnection(),
+        d = he(l, r === !0, c),
+        m =
+          d != null
+            ? function () {
+                return "NO_ACK";
+              }
+            : null,
+        p = o(
+          "WAWebOneQueueConnectionAbortGuard",
+        ).trackOneQueueConnectionAbortSkip(d, m),
+        _ = function () {
+          var e = A().handleStanza(async function () {
+            if (
+              p != null &&
+              o("WAWebCommsConnection").isInboundConnectionStale(d)
+            )
+              return (_e(), p.skipOnAbort());
+            p == null || p.markStarted();
+            var e = await a(_e());
+            return (
+              e !== "NO_ACK" && e !== "CLOSE_SOCKET" && (L.set(e, c), (k = !0)),
+              e
+            );
+          }, s);
+          return (s.offline != null && ($ = e), e);
+        };
+      return ae(
+        _,
+        u,
+        i,
+        l,
+        (t = p == null ? void 0 : p.skipOnAbort) != null ? t : m,
+        d,
+      )
+        .finally(function () {
+          return p == null ? void 0 : p.markStarted();
+        })
+        .catch(function (e) {
+          throw (
+            e instanceof o("TaskSchedulerError").TaskSchedulerTimeoutError &&
+              o("WAWebMessageDeliveryCounters").logMessageQueueTimeout(
+                s.offline != null ? "offline" : "online",
+                "one_queue",
+              ),
+            e
+          );
+        });
+    }
     function q(e) {
-      (z().stanzaArrived(e), U(e));
+      var t = e.attrs.offline;
+      if (!t) return G;
+      var n = U();
+      if (n == null) return G;
+      var r = parseInt(String(t), 10);
+      n.isOfflineProcessReady ? z(r) : n.offlineCountsBeforeReady.push(r);
+      var o = function () {
+        return K(n);
+      };
+      return e.tag === "message" || e.tag === "status" ? o : (o(), G);
     }
-    function U(e) {
-      (b > 0 && v >= b) || (v++, z().stanzaReceived(e));
+    function U() {
+      var e = o("WAWebCommsConnection").getInboundCommsConnection();
+      return (
+        V(e) && (b = H(e)),
+        b != null &&
+        !o("WAWebCommsConnection").isInboundConnectionStale(b.connection) &&
+        o("WAWebCommsConnection").isSameCommsConnection(b.connection, e)
+          ? b
+          : null
+      );
     }
     function V(e) {
-      if (H(e)) {
+      return o("WAWebCommsConnection").isInboundConnectionStale(e) ||
+        (b != null &&
+          !o("WAWebCommsConnection").isInboundConnectionStale(b.connection) &&
+          o("WAWebCommsConnection").isSameCommsConnection(b.connection, e))
+        ? !1
+        : (y == null ||
+            o("WAWebCommsConnection").isInboundConnectionStale(y) ||
+            !o("WAWebCommsConnection").isSameCommsConnection(y, e)) &&
+            o("WAWebMessageQueueImpl").isOneQueueAdoptionEnabled();
+    }
+    function H(e) {
+      return (
+        e === void 0 &&
+          (e = o("WAWebCommsConnection").getInboundCommsConnection()),
+        {
+          connection: e,
+          hasOfflinePreview: !1,
+          isOfflineProcessReady: !1,
+          offlineCountsBeforeReady: [],
+          processedBeforeReady: 0,
+        }
+      );
+    }
+    function G() {}
+    function z(e) {
+      (Y().stanzaArrived(e), j(e));
+    }
+    function j(e) {
+      (v > 0 && S >= v) || (S++, Y().stanzaReceived(e));
+    }
+    function K(e) {
+      if (Q(e)) {
         if (!e.isOfflineProcessReady) {
           e.processedBeforeReady++;
           return;
         }
-        var t = z();
-        (t.stanzaProcessed(), t.shouldFlash() && G());
+        var t = Y();
+        (t.stanzaProcessed(), t.shouldFlash() && X());
       }
     }
-    function H(e) {
-      var t;
+    function Q(e) {
       return (
-        e === C &&
-        e.socketId ===
-          ((t = o("WAComms").getComms()) == null ? void 0 : t.socketId)
+        e === b &&
+        !o("WAWebCommsConnection").isInboundConnectionStale(e.connection) &&
+        o("WAWebCommsConnection").isSameCommsConnection(
+          e.connection,
+          o("WAWebCommsConnection").getCommsConnection(),
+        )
       );
     }
-    function G() {
-      Z(T, function () {
-        return M().enqueue(
+    function X() {
+      oe(x, function () {
+        return A().enqueue(
           function () {
             return Promise.resolve();
           },
@@ -232,45 +322,54 @@ __d(
           .sendLogs("one-queue-offline-batch-flush-failed", { sampling: 0.01 });
       });
     }
-    function z() {
+    function Y() {
       return (
-        y != null ||
-          (y = new (o("WAPullMode").PullMode)(
+        C != null ||
+          (C = new (o("WAPullMode").PullMode)(
             function (e) {
               var t = Math.max(
-                d,
-                Math.min(o("WAPullMode").defaultOfflineBatchSize(e), j()),
+                m,
+                Math.min(o("WAPullMode").defaultOfflineBatchSize(e), J()),
               );
-              return ((b += t), t);
+              return ((v += t), t);
             },
-            { delayCount: p, isAdaptiveLowWatermarkEnabled: K },
+            { delayCount: _, isAdaptiveLowWatermarkEnabled: Z },
           )),
-        y
+        C
       );
     }
-    function j() {
+    function J() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "web_message_processing_cache_size",
       );
-      return b === 0 ? Math.min(e, m) : e;
+      return v === 0 ? Math.min(e, p) : e;
     }
-    function K() {
+    function Z() {
       return r("qex")._("6062") === !0;
     }
-    function Q(e) {
-      var t = X();
+    function ee(e) {
+      var t = te();
       if (!(e > 0 && (t == null ? void 0 : t.hasOfflinePreview) === !0)) {
-        var n = e > 0 ? (t != null ? t : B(h)) : null;
-        ((C = n),
-          (b = 0),
+        var n =
+          e > 0
+            ? t != null
+              ? t
+              : H(
+                  y != null
+                    ? y
+                    : o("WAWebCommsConnection").getCommsConnection(),
+                )
+            : null;
+        ((b = n),
           (v = 0),
-          z().offlineStart(),
+          (S = 0),
+          Y().offlineStart(),
           n != null &&
             ((n.hasOfflinePreview = !0),
             o("WAWebEventsWaitForReadyForOffline")
               .waitForOfflineProcessReady()
               .then(function () {
-                return Y(n);
+                return ne(n);
               })
               .catch(function (e) {
                 o("WALogger")
@@ -285,92 +384,125 @@ __d(
               })));
       }
     }
-    function X() {
-      var e = C;
-      return e != null && !e.isOfflineProcessReady && e.socketId === h
+    function te() {
+      var e = b;
+      return e != null &&
+        !o("WAWebCommsConnection").isInboundConnectionStale(e.connection) &&
+        !e.isOfflineProcessReady &&
+        y != null &&
+        o("WAWebCommsConnection").isSameCommsConnection(e.connection, y)
         ? e
         : null;
     }
-    function Y(e) {
-      if (((e.isOfflineProcessReady = !0), !!H(e))) {
-        e.offlineCountsBeforeReady.forEach(q);
-        for (var t = z(), n = !1, r = 0; r < e.processedBeforeReady; r++)
+    function ne(e) {
+      if (((e.isOfflineProcessReady = !0), !!Q(e))) {
+        e.offlineCountsBeforeReady.forEach(z);
+        for (var t = Y(), n = !1, r = 0; r < e.processedBeforeReady; r++)
           (t.stanzaProcessed(), (n = t.shouldFlash() || n));
-        n && G();
+        n && X();
       }
     }
-    function J() {
+    function re() {
       var e;
-      ((C = null), (e = y) == null || e.clear());
+      ((b = null), (e = C) == null || e.clear());
     }
-    function Z(e, t) {
+    function oe(e, t) {
       return e.size === 0 ? t() : Promise.allSettled(Array.from(e)).then(t);
     }
-    function ee(e, t, n, r) {
-      return n != null ? te(e, t, n, r) : t == null ? e() : ie(t, e, r);
+    function ae(e, t, n, r, a, i) {
+      return a != null && o("WAWebCommsConnection").isInboundConnectionStale(i)
+        ? Promise.resolve(a())
+        : n != null
+          ? ie(e, t, n, r, a, i)
+          : t == null
+            ? e()
+            : de(t, e, r, void 0, a, i);
     }
-    function te(e, t, n, o) {
-      var a = n.mustWaitForEarlierInboundMsgs,
-        i = n.waitForEarlierInboundMsgs,
-        l = Promise.all([P, o ? null : $, t == null ? void 0 : t()]),
-        s = Promise.all([x, l]).then(async function () {
-          a() && (await ae(), await i());
+    function ie(e, t, n, a, i, l) {
+      var s = n.mustWaitForEarlierInboundMsgs,
+        u = n.waitForEarlierInboundMsgs,
+        c = Promise.all([M, a ? null : N, t == null ? void 0 : t()]),
+        d = Promise.all([P, c]).then(async function () {
+          if (
+            !(
+              i != null && o("WAWebCommsConnection").isInboundConnectionStale(l)
+            ) &&
+            s()
+          ) {
+            if (
+              (await ce(),
+              i != null &&
+                o("WAWebCommsConnection").isInboundConnectionStale(l))
+            )
+              return;
+            await u();
+          }
         });
-      N++;
-      var u = ie(
+      w++;
+      var m = de(
           function () {
-            return s;
+            return d;
           },
           e,
-          o,
+          a,
+          c,
+          i,
           l,
         ),
-        c = function () {
-          N--;
+        p = function () {
+          w--;
         };
       return (
-        s.then(c, c),
-        o
-          ? ((x = s.catch(r("WAWebNoop"))), (P = l.catch(r("WAWebNoop"))))
-          : ($ = s.catch(r("WAWebNoop"))),
-        u
+        d.then(p, p),
+        a
+          ? ((P = d.catch(r("WAWebNoop"))), (M = c.catch(r("WAWebNoop"))))
+          : (N = d.catch(r("WAWebNoop"))),
+        m
       );
     }
-    function ne() {
-      return S.size > 0;
+    function le() {
+      return R.size > 0;
     }
-    function re() {
+    function se() {
       return (
-        R > 0 ||
+        E > 0 ||
         o(
           "WAWebInboundMsgPersistedQueueAdapter",
         ).hasUnflushedInboundMsgWork() ||
-        L
+        k
       );
     }
-    function oe() {
-      return N > 0;
+    function ue() {
+      return w > 0;
     }
-    function ae() {
-      return M().enqueue(
+    function ce() {
+      return A().enqueue(
         function () {
           return Promise.resolve();
         },
         { flush: !1, operationType: "wa_web_inbound_msg_barrier" },
       );
     }
-    function ie(e, t, n, r) {
-      var o = e();
-      return (n && (le(I, o), le(T, r != null ? r : o)), o.then(t));
+    function de(e, t, n, r, a, i) {
+      var l = e();
+      return (
+        n && (me(D, l), me(x, r != null ? r : l)),
+        l.then(function () {
+          return a != null &&
+            o("WAWebCommsConnection").isInboundConnectionStale(i)
+            ? a()
+            : t();
+        })
+      );
     }
-    function le(e, t) {
+    function me(e, t) {
       e.add(t);
       var n = function () {
         e.delete(t);
       };
       t.then(n, n);
     }
-    function se(e) {
+    function pe(e) {
       var t = self.performance.now();
       e: {
         var n = e;
@@ -380,7 +512,7 @@ __d(
           "taskId" in n
         ) {
           var r = n.taskId;
-          (S.set(r, t), R++);
+          (R.set(r, t), E++);
           break e;
         }
         if (
@@ -390,8 +522,8 @@ __d(
         ) {
           var o,
             a = n.taskId,
-            i = Math.max((o = S.get(a)) != null ? o : t, E);
-          (S.delete(a), (k = { gateWaitMs: Math.max(t - i, 0), grantedAt: t }));
+            i = Math.max((o = R.get(a)) != null ? o : t, I);
+          (R.delete(a), (T = { gateWaitMs: Math.max(t - i, 0), grantedAt: t }));
           break e;
         }
         if (
@@ -402,7 +534,7 @@ __d(
           (((typeof n == "object" && n !== null) || typeof n == "function") &&
             n.type === "stuck")
         ) {
-          ((E = t), R--);
+          ((I = t), E--);
           break e;
         }
         if (
@@ -416,10 +548,10 @@ __d(
         );
       }
     }
-    function ue() {
-      var e = k;
+    function _e() {
+      var e = T;
       return (
-        (k = null),
+        (T = null),
         e == null
           ? null
           : {
@@ -428,10 +560,13 @@ __d(
             }
       );
     }
-    function ce(e) {
+    function fe(e) {
       if (o("WAWebMessageQueueImpl").isOneQueueAdoptionEnabled()) {
-        var t = M();
-        (pe(t),
+        o(
+          "WAWebOneQueueConnectionAbortGuard",
+        ).bumpOneQueueOfflinePreviewToken();
+        var t = A();
+        (be(t),
           t.handleOfflineStartStanza({
             appdata: 0,
             count: e.count,
@@ -439,52 +574,87 @@ __d(
             notification: e.notification,
             receipt: e.receipt,
           }),
-          Q(e.count));
+          ee(e.count));
       }
     }
-    function de() {
-      var e;
-      if (o("WAWebMessageQueueImpl").isOneQueueAdoptionEnabled()) {
-        var t = M();
-        (h !== ((e = o("WAComms").getComms()) == null ? void 0 : e.socketId) &&
-          pe(t),
-          J(),
-          fe(t));
+    function ge() {
+      if (
+        o("WAWebMessageQueueImpl").isOneQueueAdoptionEnabled() &&
+        !o("WAWebCommsConnection").isInboundConnectionStale(
+          o("WAWebCommsConnection").getInboundCommsConnection(),
+        )
+      ) {
+        var e = A();
+        ((y == null ||
+          !o("WAWebCommsConnection").isSameCommsConnection(
+            y,
+            o("WAWebCommsConnection").getCommsConnection(),
+          )) &&
+          be(e),
+          re(),
+          Se(e));
       }
     }
-    function me(e) {
-      var t,
-        n = (t = o("WAComms").getComms()) == null ? void 0 : t.socketId,
-        r = [];
+    function he(e, t, n) {
+      return !o("WAWebRuntimeEnvironmentUtils").isServiceWorker() && e && t
+        ? n != null
+          ? n
+          : o("WAWebCommsConnection").getInboundCommsConnection()
+        : null;
+    }
+    function ye() {
+      return y != null && !o("WAWebCommsConnection").isCommsConnectionOpen(y)
+        ? Promise.resolve()
+        : o("WAWebDanglingReceiptQueue").danglingReceiptQueue.clear();
+    }
+    function Ce(e) {
+      var t = o("WAWebCommsConnection").getCommsConnection(),
+        n = [];
       return (
         e.forEach(function (e) {
-          var t = e.response,
-            a = e.socketId;
-          t === "NO_ACK" ||
-            t === "CLOSE_SOCKET" ||
-            (a === n ? o("WAComms").castSmaxStanza(t) : r.push(t));
+          var r,
+            a = e.response,
+            i = e.socketId;
+          if (!(a === "NO_ACK" || a === "CLOSE_SOCKET")) {
+            var l =
+              (r = L.get(a)) != null
+                ? r
+                : { rebuildCount: t.rebuildCount, socketId: i };
+            o("WAWebCommsConnection").isCommsConnectionOpen(l)
+              ? o("WAComms").castSmaxStanza(a)
+              : n.push(a);
+          }
         }),
-        o("WAWebDanglingReceiptQueue").keepAcksInDanglingQueue(r)
+        o("WAWebDanglingReceiptQueue").keepAcksInDanglingQueue(n)
       );
     }
-    function pe(e) {
-      var t;
-      (e.newConnection(),
-        (h = (t = o("WAComms").getComms()) == null ? void 0 : t.socketId));
+    function be(e) {
+      (e.newConnection(), (y = o("WAWebCommsConnection").getCommsConnection()));
     }
-    function _e() {
+    function ve() {
       var e;
       o("WAWebMessageQueueImpl").isOneQueueAdoptionEnabled() &&
-        (((e = C) == null ? void 0 : e.isOfflineProcessReady) !== !1 && J(),
-        fe(M()));
+        (((e = b) == null ? void 0 : e.isOfflineProcessReady) !== !1 && re(),
+        Se(A()));
     }
-    function fe(e) {
-      var t = h;
-      Z(I, function () {
-        return e.handleOfflineEndStanza(t);
+    function Se(e) {
+      var t = y;
+      oe(D, function () {
+        return Re(t) || o("WAWebCommsConnection").isInboundConnectionStale(t)
+          ? e.enqueue(
+              function () {
+                return Promise.resolve();
+              },
+              {
+                flush: !0,
+                flushReason: "endOfOQ",
+                operationType: "wa_web_offline_drain",
+              },
+            )
+          : e.handleOfflineEndStanza(t == null ? void 0 : t.socketId);
       })
         .then(function () {
-          return ge(t);
+          return Le(t);
         })
         .catch(function (e) {
           o("WALogger").ERROR(
@@ -497,33 +667,39 @@ __d(
           );
         });
     }
-    function ge(e) {
-      var t = e != null && e !== h ? "replaced" : "dropped",
-        n = M().waitForWAInfraOfflineSyncEnd();
-      return he(n).then(function (e) {
+    function Re(e) {
+      return (
+        (e == null ? void 0 : e.socketId) != null &&
+        (y == null || !o("WAWebCommsConnection").isSameCommsConnection(e, y))
+      );
+    }
+    function Le(e) {
+      var t = Re(e) ? "replaced" : "dropped",
+        n = A().waitForWAInfraOfflineSyncEnd();
+      return Ee(n).then(function (e) {
         e &&
           o("WAWebOfflineResumeCounters").logOneQueueOfflineEndNotResolved(t);
       });
     }
-    function he(e) {
+    function Ee(e) {
       var t = {};
       return Promise.race([e, Promise.resolve(t)]).then(function (e) {
         return e === t;
       }, o("WAWebBoolFunc").returnFalse);
     }
-    function ye() {
-      return M().waitForWAInfraOfflineSyncEnd();
+    function ke() {
+      return A().waitForWAInfraOfflineSyncEnd();
     }
-    async function Ce() {
-      (I.size > 0 && (await Promise.allSettled(Array.from(I))),
-        await D.catch(W));
+    async function Ie() {
+      (D.size > 0 && (await Promise.allSettled(Array.from(D))),
+        await $.catch(G));
     }
-    async function be() {
-      (I.size > 0 && (await Promise.allSettled(Array.from(I))), await ve());
+    async function Te() {
+      (D.size > 0 && (await Promise.allSettled(Array.from(D))), await De());
     }
-    async function ve() {
+    async function De() {
       try {
-        await M().enqueue(
+        await A().enqueue(
           function () {
             return Promise.resolve();
           },
@@ -541,19 +717,20 @@ __d(
           .sendLogs("one-queue-offline-drain-failed", { sampling: 0.01 });
       }
     }
-    ((l.getWAWebOneQueue = M),
-      (l.enqueueOnOneQueue = w),
-      (l.handleStanzaOnOneQueue = A),
-      (l.countOfflineStanzaForPullMode = F),
-      (l.hasQueuedOneQueueTasks = ne),
-      (l.hasOneQueueWork = re),
-      (l.hasOrderedAdmissionsWaiting = oe),
-      (l.handleOneQueueOfflineStart = ce),
-      (l.handleOneQueueOfflineIb = de),
-      (l.handleOneQueueOfflineEnd = _e),
-      (l.waitForOneQueueOfflineEnd = ye),
-      (l.waitForOneQueueOfflineWorkProcessed = Ce),
-      (l.waitForOneQueueOfflineWorkDrained = be));
+    ((l.getWAWebOneQueue = A),
+      (l.enqueueOnOneQueue = F),
+      (l.enqueueDroppableOnOneQueue = O),
+      (l.handleStanzaOnOneQueue = W),
+      (l.countOfflineStanzaForPullMode = q),
+      (l.hasQueuedOneQueueTasks = le),
+      (l.hasOneQueueWork = se),
+      (l.hasOrderedAdmissionsWaiting = ue),
+      (l.handleOneQueueOfflineStart = fe),
+      (l.handleOneQueueOfflineIb = ge),
+      (l.handleOneQueueOfflineEnd = ve),
+      (l.waitForOneQueueOfflineEnd = ke),
+      (l.waitForOneQueueOfflineWorkProcessed = Ie),
+      (l.waitForOneQueueOfflineWorkDrained = Te));
   },
   98,
 );

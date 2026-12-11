@@ -349,10 +349,16 @@ __d(
                 (this.$6(e), this.offlineStage.logSocketConnect(e)));
           }),
           (t.$6 = function (t) {
+            var e = this;
             if (!this.isInitialSync) {
-              var e;
+              var n;
               o("WAWebOfflineSyncQplSession").OfflineSyncQpl.begin({
                 entryPoint: this.$4,
+                getIsBlockingResume: function () {
+                  return e.offlineResume != null
+                    ? e.isBlockingOfflineResume(e.offlineResume)
+                    : null;
+                },
                 guestExperienceType: this.$5,
                 mode:
                   this.$3 === y.ResumeFromOpentab
@@ -362,18 +368,18 @@ __d(
                         .FromRestart,
                 sessionId: this.offlineSessionId,
               });
-              var n =
-                (e = this.offlineResume) == null
+              var r =
+                (n = this.offlineResume) == null
                   ? void 0
-                  : e.isResumeStartedInForeground;
-              n != null &&
+                  : n.isResumeStartedInForeground;
+              r != null &&
                 o("WAWebOfflineSyncQplSession").OfflineSyncQpl.addAnnotations({
-                  bool: { isResumeStartedInForeground: n },
+                  bool: { isResumeStartedInForeground: r },
                 });
-              var r = this.getPageLoadId();
-              (r != null &&
+              var a = this.getPageLoadId();
+              (a != null &&
                 o("WAWebOfflineSyncQplSession").OfflineSyncQpl.addAnnotations({
-                  string: { page_load_id: r },
+                  string: { page_load_id: a },
                 }),
                 t != null &&
                   o("WAWebOfflineSyncQplSession").OfflineSyncQpl.addAnnotations(

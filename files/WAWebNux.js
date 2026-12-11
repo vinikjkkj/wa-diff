@@ -84,6 +84,7 @@ __d(
         "sharable_scheduled_call_onboarding_chat",
       SHARABLE_SCHEDULED_CALL_ONBOARDING_GENERIC:
         "sharable_scheduled_call_onboarding_generic",
+      WEB_SHARABLE_EVENTS_NAV_NUX: "web_sharable_events_nav_nux",
       WEB_POWER_ADMIN_HUB_NAV_NUX: "web_power_admin_hub_nav_nux",
       NEW_CALL_LINK_AWARENESS_PROMO: "new_call_link_awareness_promo",
     };
@@ -153,6 +154,8 @@ __d(
           "sharable_scheduled_call_onboarding_chat",
         SHARABLE_SCHEDULED_CALL_ONBOARDING_GENERIC:
           "sharable_scheduled_call_onboarding_generic",
+        WEB_SHARABLE_EVENTS_ACTIVATION_BANNER:
+          "web_sharable_events_activation_banner",
       }),
       g = {
         COOL_OFF_NUX: {
@@ -244,6 +247,7 @@ __d(
           SHARABLE_SCHEDULED_CALL_ONBOARDING_GENERIC:
             "sharable_scheduled_call_onboarding_generic",
           NEW_CALL_LINK_AWARENESS_PROMO: "new_call_link_awareness_promo",
+          WEB_SHARABLE_EVENTS_NAV_NUX: "web_sharable_events_nav_nux",
         },
       },
       h = {

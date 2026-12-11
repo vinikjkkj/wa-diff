@@ -13,7 +13,9 @@ __d(
               ? o("WAWebBotProduct").BotProduct.MANUS.valueOf()
               : e === "MUSE"
                 ? o("WAWebBotProduct").BotProduct.MUSE.valueOf()
-                : e;
+                : e === "GROUP_MUSE"
+                  ? o("WAWebBotProduct").BotProduct.GROUP_MUSE.valueOf()
+                  : e;
     }
     function s(t) {
       var n, r;

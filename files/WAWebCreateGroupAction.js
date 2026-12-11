@@ -66,8 +66,11 @@ __d(
     async function C(e, t, r, a, i) {
       r === void 0 && (r = y);
       var l = i === void 0 ? {} : i,
-        s = l.offerRetry,
-        u = s === void 0 ? !0 : s;
+        s = l.getCreatedAction,
+        u = l.offerRetry,
+        c = u === void 0 ? !0 : u,
+        d = l.openChat,
+        m = d === void 0 ? !0 : d;
       return (
         o("WAWebWorkFeature").isWork() &&
           (await (n("cr:25113") == null
@@ -75,8 +78,10 @@ __d(
             : n("cr:25113").resolveWorkGroupMutationIdentifiers(t, !0))),
         L({
           createGroupArgs: e,
+          getCreatedAction: s,
           groupCreateEntryPoint: a,
-          offerRetry: u,
+          offerRetry: c,
+          openChat: m,
           outContacts: r,
           participants: t,
         })
@@ -247,19 +252,21 @@ __d(
     }
     function L(e) {
       var t = e.createGroupArgs,
-        n = e.groupCreateEntryPoint,
-        a = e.offerRetry,
-        i = e.outContacts,
-        l = e.participants,
-        u = e.toastId,
-        c = u === void 0 ? o("WAWebActionToast.react").genId() : u,
-        d = t.full,
-        m = t.parentGroupId,
-        p = t.thumb,
-        _ = t.title,
-        g;
+        n = e.getCreatedAction,
+        a = e.groupCreateEntryPoint,
+        i = e.offerRetry,
+        l = e.openChat,
+        u = e.outContacts,
+        c = e.participants,
+        d = e.toastId,
+        m = d === void 0 ? o("WAWebActionToast.react").genId() : d,
+        p = t.full,
+        _ = t.parentGroupId,
+        g = t.thumb,
+        y = t.title,
+        C;
       try {
-        g = l.map(R);
+        C = c.map(R);
       } catch (e) {
         return (
           o("WAWebCoreActionsODS").logGroupCreateError(),
@@ -269,36 +276,40 @@ __d(
           Promise.resolve(void 0)
         );
       }
-      var y = i.map(function (e) {
+      var b = u.map(function (e) {
           return o("WAWebJidToWid").userJidToUserWid(e.id);
         }),
-        C = (
+        v = (
           o("WAWebBackendRuntime").isWebDiBackendEnabled()
             ? o("WAWebBackendRuntime").runtime(
                 o("WAWebGroupLifecycleService").GroupLifecycleService,
               ).createGroup
             : o("WAWebGroupCreateJob").createGroup
-        )(t, g, y).then(function (e) {
-          var r = o("WAWebWidFactory").asGroupWidOrThrow(e.wid);
+        )(t, C, b).then(function (e) {
+          var n = o("WAWebWidFactory").asGroupWidOrThrow(e.wid);
           return (
             o("WAWebCoreActionsODS").logGroupCreate(),
-            n != null &&
+            a != null &&
               new (o("WAWebGroupCreateWamEvent").GroupCreateWamEvent)({
                 ephemeralityDuration: t.ephemeralDuration,
-                groupCreateEntryPoint: n,
-                hasGroupName: _.trim().length > 0,
+                groupCreateEntryPoint: a,
+                hasGroupName: y.trim().length > 0,
               }).commit(),
             {
-              gid: r,
+              gid: n,
               participants: k(e.participants),
               invitedOutContacts: e.invitedOutContacts,
             }
           );
         }),
-        b = new (o("WAWebActionToast.react").ActionType)(s._(/*BTDS*/ "")),
-        v = C.then(function (e) {
-          return new (o("WAWebActionToast.react").ActionType)(s._(/*BTDS*/ ""));
-        })
+        S = new (o("WAWebActionToast.react").ActionType)(s._(/*BTDS*/ "")),
+        T = v
+          .then(function (e) {
+            var t;
+            return (t = n == null ? void 0 : n(e.gid)) != null
+              ? t
+              : new (o("WAWebActionToast.react").ActionType)(s._(/*BTDS*/ ""));
+          })
           .catch(
             o("WAFilteredCatch").filteredCatch(
               o("WAWebBackendErrors").ServerStatusCodeError,
@@ -362,14 +373,16 @@ __d(
               }
             return new (o("WAWebActionToast.react").ActionType)(
               s._(/*BTDS*/ ""),
-              E(a, function () {
+              E(i, function () {
                 return L({
                   createGroupArgs: t,
-                  groupCreateEntryPoint: n,
-                  offerRetry: a,
-                  outContacts: i,
-                  participants: l,
-                  toastId: c,
+                  getCreatedAction: n,
+                  groupCreateEntryPoint: a,
+                  offerRetry: i,
+                  openChat: l,
+                  outContacts: u,
+                  participants: c,
+                  toastId: m,
                 });
               }),
             );
@@ -377,112 +390,118 @@ __d(
       return (
         o("WAWebToastManager").ToastManager.open(
           h.jsx(o("WAWebActionToast.react").ActionToast, {
-            id: c,
-            initialAction: b,
-            pendingAction: v,
+            id: m,
+            initialAction: S,
+            pendingAction: T,
           }),
         ),
-        C.then(async function (e) {
-          var t,
-            n = (t = e.invitedOutContacts) != null ? t : [],
-            a = e.participants.some(function (e) {
-              return e.code === "403";
-            }),
-            l = function () {
-              var t = o("WAWebGroupOutContactInvite").inviteGroupOutContacts({
-                  entryPoint: o("WAWebWamEnumCompanionInviteOriginType")
-                    .COMPANION_INVITE_ORIGIN_TYPE
-                    .GROUPS_CREATE_PARTICIPANT_SELECTOR,
-                  groupJid: o("WAWebWidToJid").widToGroupJid(e.gid),
-                  groupName: _,
-                  invitedOutContacts: n,
-                  isStandaloneGroup: m == null,
-                  outContacts: i,
-                }),
-                r = t.uninvitedCount;
-              I(r);
-            };
-          if (
-            (o("WAWebGroupAddResultDialogs.react").runAfterAddResultDialogs(
-              {
-                agentConflictWids: o(
-                  "WAWebGroupAgentConflictAddResult",
-                ).getAgentConflictRejectedWids(e.participants),
-                hasIncompatibleDeviceRejection: o(
-                  "WAWebGroupIncompatibleDeviceAddResult",
-                ).hasAgentIncompatibleDeviceRejection(e.participants),
-                metaAiIncompatibleVersionWids: o(
-                  "WAWebGroupIncompatibleDeviceAddResult",
-                ).getMetaAiIncompatibleVersionRejectedWids(e.participants),
-              },
-              function () {
-                a
-                  ? o("WAWebSendForNeededAddRequest").sendForNeededAddRequest({
-                      groupAddResponse: e,
-                      groupDesc: void 0,
-                      onFinish: l,
-                      subject: _,
-                    })
-                  : l();
-              },
-            ),
-            m == null &&
-              e.gid &&
-              o("WAWebFindChatAction")
-                .findOrCreateLatestChat(e.gid, "createGroupAction")
-                .then(function (t) {
-                  var n = t.chat;
-                  (o("WAWebCmd")
-                    .Cmd.openChatBottom({
-                      chat: n,
-                      chatEntryPoint: o("WAWebChatEntryPoint").ChatEntryPoint
-                        .NewGroupCreation,
-                    })
-                    .then(function (e) {
-                      e &&
-                        o("WAWebComposeBoxActions").ComposeBoxActions.focus(n);
-                    }),
-                    (o("WAWebBackendRuntime").isWebDiBackendEnabled()
-                      ? o("WAWebBackendRuntime").runtime(
-                          o("WAWebGroupQueryService").GroupQueryService,
-                        ).sendQueryGroup
-                      : o("WAWebGroupQueryBridge").sendQueryGroup)(
-                      e.gid,
-                    ).finally(r("WAWebNoop")));
-                }),
-            p != null && d != null)
-          ) {
-            var s = o(
-              "WAWebProfilePicThumbCollection",
-            ).ProfilePicThumbCollection.gadd(e.gid);
-            await o("WAWebProfilePicThumbAction")
-              .setProfilePic({ full: d, profilePicThumb: s, thumb: p })
-              .then(function () {
-                return e.gid;
-              });
-          }
-          if (o("WAWebUsernameGatingUtils").usernameDisplayedEnabled()) {
-            var u = e.participants.reduce(function (e, t) {
-              return (
-                t.username != null &&
-                  e.push({
-                    username: o("WAWebUsernameTypes").asUsername(t.username),
-                    userId: o("WAWebWidFactory").asUserWidOrThrow(t.userWid),
+        v
+          .then(async function (e) {
+            var t,
+              n = (t = e.invitedOutContacts) != null ? t : [],
+              a = e.participants.some(function (e) {
+                return e.code === "403";
+              }),
+              i = function () {
+                var t = o("WAWebGroupOutContactInvite").inviteGroupOutContacts({
+                    entryPoint: o("WAWebWamEnumCompanionInviteOriginType")
+                      .COMPANION_INVITE_ORIGIN_TYPE
+                      .GROUPS_CREATE_PARTICIPANT_SELECTOR,
+                    groupJid: o("WAWebWidToJid").widToGroupJid(e.gid),
+                    groupName: y,
+                    invitedOutContacts: n,
+                    isStandaloneGroup: _ == null,
+                    outContacts: u,
                   }),
-                e
-              );
-            }, []);
-            u.length > 0 &&
-              (await (
-                o("WAWebBackendRuntime").isWebDiBackendEnabled()
-                  ? o("WAWebBackendRuntime").runtime(
-                      o("WAWebLidMappingService").LidMappingService,
-                    ).setUsernamesJob
-                  : o("WAWebSetUsernameJob").setUsernamesJob
-              )(u));
-          }
-          return e.gid;
-        })
+                  r = t.uninvitedCount;
+                I(r);
+              };
+            if (
+              (o("WAWebGroupAddResultDialogs.react").runAfterAddResultDialogs(
+                {
+                  agentConflictWids: o(
+                    "WAWebGroupAgentConflictAddResult",
+                  ).getAgentConflictRejectedWids(e.participants),
+                  hasIncompatibleDeviceRejection: o(
+                    "WAWebGroupIncompatibleDeviceAddResult",
+                  ).hasAgentIncompatibleDeviceRejection(e.participants),
+                  metaAiIncompatibleVersionWids: o(
+                    "WAWebGroupIncompatibleDeviceAddResult",
+                  ).getMetaAiIncompatibleVersionRejectedWids(e.participants),
+                },
+                function () {
+                  a
+                    ? o("WAWebSendForNeededAddRequest").sendForNeededAddRequest(
+                        {
+                          groupAddResponse: e,
+                          groupDesc: void 0,
+                          onFinish: i,
+                          subject: y,
+                        },
+                      )
+                    : i();
+                },
+              ),
+              _ == null &&
+                e.gid &&
+                o("WAWebFindChatAction")
+                  .findOrCreateLatestChat(e.gid, "createGroupAction")
+                  .then(function (t) {
+                    var n = t.chat;
+                    (l &&
+                      o("WAWebCmd")
+                        .Cmd.openChatBottom({
+                          chat: n,
+                          chatEntryPoint: o("WAWebChatEntryPoint")
+                            .ChatEntryPoint.NewGroupCreation,
+                        })
+                        .then(function (e) {
+                          e &&
+                            o("WAWebComposeBoxActions").ComposeBoxActions.focus(
+                              n,
+                            );
+                        }),
+                      (o("WAWebBackendRuntime").isWebDiBackendEnabled()
+                        ? o("WAWebBackendRuntime").runtime(
+                            o("WAWebGroupQueryService").GroupQueryService,
+                          ).sendQueryGroup
+                        : o("WAWebGroupQueryBridge").sendQueryGroup)(
+                        e.gid,
+                      ).finally(r("WAWebNoop")));
+                  }),
+              g != null && p != null)
+            ) {
+              var s = o(
+                "WAWebProfilePicThumbCollection",
+              ).ProfilePicThumbCollection.gadd(e.gid);
+              await o("WAWebProfilePicThumbAction")
+                .setProfilePic({ full: p, profilePicThumb: s, thumb: g })
+                .then(function () {
+                  return e.gid;
+                });
+            }
+            if (o("WAWebUsernameGatingUtils").usernameDisplayedEnabled()) {
+              var c = e.participants.reduce(function (e, t) {
+                return (
+                  t.username != null &&
+                    e.push({
+                      username: o("WAWebUsernameTypes").asUsername(t.username),
+                      userId: o("WAWebWidFactory").asUserWidOrThrow(t.userWid),
+                    }),
+                  e
+                );
+              }, []);
+              c.length > 0 &&
+                (await (
+                  o("WAWebBackendRuntime").isWebDiBackendEnabled()
+                    ? o("WAWebBackendRuntime").runtime(
+                        o("WAWebLidMappingService").LidMappingService,
+                      ).setUsernamesJob
+                    : o("WAWebSetUsernameJob").setUsernamesJob
+                )(c));
+            }
+            return e.gid;
+          })
           .catch(
             o("WAFilteredCatch").filteredCatch(
               o("WAWebBackendErrors").ServerStatusCodeError,

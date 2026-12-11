@@ -5,33 +5,33 @@ __d(
     "use strict";
     var e,
       s = o("BrowserTools").getInstance();
-    function u(t, n, a) {
-      var i = Array.from(new Set(t.filter(Boolean))),
-        l = i.map(function (e) {
+    function u(t, n, r) {
+      var a = Array.from(new Set(t.filter(Boolean))),
+        i = a.map(function (e) {
           return e.namespace;
         });
-      o("BrowserToolsMetaInterop").init(s, n, a, l);
+      o("BrowserToolsMetaInterop").init(s, n, r, i);
       for (
-        var u = function () {
-            var t = i[c];
+        var l = function () {
+            var t = a[u];
             t &&
-              (e || (e = r("JSScheduler"))).scheduleLoggingPriCallback(
+              (e || (e = o("JSScheduler"))).scheduleLoggingPriCallback(
                 function () {
                   s.connectOrFail(
                     {
                       namespace: t.namespace,
-                      connectFromIFrame: a != null ? a : !1,
+                      connectFromIFrame: r != null ? r : !1,
                     },
                     t.onConnection,
                   );
                 },
               );
           },
-          c = 0;
-        c < i.length;
-        c++
+          u = 0;
+        u < a.length;
+        u++
       )
-        u();
+        l();
     }
     l.loadModules = u;
   },

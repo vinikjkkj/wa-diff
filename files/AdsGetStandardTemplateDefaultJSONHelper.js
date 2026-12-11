@@ -1,1 +1,231 @@
-__d("AdsGetStandardTemplateDefaultJSONHelper",["fbt","AdsAIGenIcebreakersValidationUtils","AdsGetDefaultGreetingText","AdsGetDefaultIceBreakers","AdsMessengerJSONMediaFormatType","AdsMessengerJSONTemplateType","AdsMessengerVisualEditorCustomerActionType","AdsMessengerVisualEditorLandingScreenType","ClickToMessageCTMPerformanceFeatureGating","isFalsey","isTruthy"],(function(t,n,r,o,a,i,l,s){"use strict";function e(e,t,n,a,i,l,u,c){var d,m,p,_,f,g,h,y,C,b,v,S,R,L,E,k,I,T,D=a==null?void 0:a.icebreakers,x=(d=a==null?void 0:a.welcomeMessage)!=null?d:o("AdsGetDefaultGreetingText").getDefaultGreetingText(e,t),$=(m=D==null?void 0:D.icebreakers)!=null?m:o("AdsGetDefaultIceBreakers").getDefaultIceBreakers(e,t,void 0,c,n),P=[(p={},p.title=s._(/*BTDS*/"").toString(),p.content_type="text",p.response_type=null,p)],N=r("isFalsey")(D)&&r("isTruthy")(l),M=r("isFalsey")(D)&&o("ClickToMessageCTMPerformanceFeatureGating").isEligibleForLeveragingInboxFAQsInAM(t,e,c,n);if(u===!0){var w,A,F,O,B,W,q,U,V,H,G,z;return z={},z.type="VISUAL_EDITOR",z.version=2,z.landing_screen_type=r("AdsMessengerVisualEditorLandingScreenType").WELCOME_MESSAGE,z.media_type=r("AdsMessengerJSONMediaFormatType").TEXT,z.text_format=(A={},A.customer_action_type=r("AdsMessengerVisualEditorCustomerActionType").WHATSAPP_FLOW,A.message=(w={},w.text=x,w),A),z.image_format=(q={},q.customer_action_type=r("AdsMessengerVisualEditorCustomerActionType").NONE,q.message=(W={},W.attachment=(B={},B.type="template",B.payload=(O={},O.template_type=r("AdsMessengerJSONTemplateType").GENERIC,O.elements=[(F={},F.title="",F.buttons=[],F.image_hash="",F)],O),B),W.text="",W),q),z.video_format=(G={},G.customer_action_type=r("AdsMessengerVisualEditorCustomerActionType").NONE,G.message=(H={},H.attachment=(V={},V.type=r("AdsMessengerJSONMediaFormatType").VIDEO,V.payload=(U={},U.attachment_id="",U),V),H.text="",H),G),z.user_edit=!1,z.surface="visual_editor_new",z.is_eligible_for_customized_greeting=!1,z.is_user_editing=!1,z.is_eligible_for_leveraging_inbox_faqs=M,z}return babelHelpers.extends({},o("ClickToMessageCTMPerformanceFeatureGating").enableCTMPersonalizedIcebreakers(t)?{personalized_icebreakers_enabled:!0}:{},(T={},T.type="VISUAL_EDITOR",T.version=2,T.landing_screen_type=r("AdsMessengerVisualEditorLandingScreenType").WELCOME_MESSAGE,T.media_type=r("AdsMessengerJSONMediaFormatType").TEXT,T.text_format=(f={},f.customer_action_type=r("isTruthy")(N)?r("AdsMessengerVisualEditorCustomerActionType").INBOX_FAQS:r("AdsMessengerVisualEditorCustomerActionType").ICE_BREAKERS,f.message=(_={},_.ice_breakers=$.map(function(e){var t,n;return{title:(t=e.title)==null?void 0:t.toString(),response:(n=e.response)==null?void 0:n.toString()}}),_.quick_replies=[],_.text=x,_),f),T.image_format=(b={},b.customer_action_type=r("AdsMessengerVisualEditorCustomerActionType").QUICK_REPLIES,b.message=(C={},C.attachment=(y={},y.type="template",y.payload=(h={},h.template_type=r("AdsMessengerJSONTemplateType").GENERIC,h.elements=[(g={},g.title="",g.buttons=[],g.image_hash="",g)],h),y),C.quick_replies=P,C.text=x,C),b),T.video_format=(L={},L.customer_action_type=r("AdsMessengerVisualEditorCustomerActionType").QUICK_REPLIES,L.message=(R={},R.attachment=(S={},S.type=r("AdsMessengerJSONMediaFormatType").VIDEO,S.payload=(v={},v.attachment_id="",v),S),R.quick_replies=P,R.text=x,R),L),T.user_edit=!1,T.surface="visual_editor_new",T.ai_generated_icebreaker_toggle_enabled=r("isTruthy")(i)?!o("AdsAIGenIcebreakersValidationUtils").didIcebreakersFetchFailOrNotEligible(D==null?void 0:D.icebreakers):null,T.ai_gen_conversation_model_version=D==null||(E=D.modelVersion)==null?void 0:E.valueOf(),T.ai_gen_welcome_message_model_version=(k=a==null?void 0:a.welcomeMessageModelVersion)!=null?k:null,T.ai_gen_nudge_model_version=(I=a==null?void 0:a.nudgeModelVersion)!=null?I:null,T.is_eligible_for_customized_greeting=!1,T.is_user_editing=!1,T.is_eligible_for_leveraging_inbox_faqs=M,T))}l.default=e}),226);
+__d(
+  "AdsGetStandardTemplateDefaultJSONHelper",
+  [
+    "fbt",
+    "AdsAIGenIcebreakersValidationUtils",
+    "AdsGetDefaultGreetingText",
+    "AdsGetDefaultIceBreakers",
+    "AdsMessengerJSONMediaFormatType",
+    "AdsMessengerJSONTemplateType",
+    "AdsMessengerVisualEditorCustomerActionType",
+    "AdsMessengerVisualEditorLandingScreenType",
+    "ClickToMessageCTMPerformanceFeatureGating",
+    "isFalsey",
+    "isTruthy",
+  ],
+  function (t, n, r, o, a, i, l, s) {
+    "use strict";
+    function e(e, t, n, a, i, l, u, c, d) {
+      var m,
+        p,
+        _,
+        f,
+        g,
+        h,
+        y,
+        C,
+        b,
+        v,
+        S,
+        R,
+        L,
+        E,
+        k,
+        I,
+        T,
+        D,
+        x = a == null ? void 0 : a.icebreakers,
+        $ =
+          (m = a == null ? void 0 : a.welcomeMessage) != null
+            ? m
+            : o("AdsGetDefaultGreetingText").getDefaultGreetingText(e, t),
+        P =
+          (p = x == null ? void 0 : x.icebreakers) != null
+            ? p
+            : o("AdsGetDefaultIceBreakers").getDefaultIceBreakers(
+                e,
+                t,
+                void 0,
+                c,
+                n,
+                d,
+              ),
+        N = [
+          ((_ = {}),
+          (_.title = s._(/*BTDS*/ "").toString()),
+          (_.content_type = "text"),
+          (_.response_type = null),
+          _),
+        ],
+        M = r("isFalsey")(x) && r("isTruthy")(l),
+        w =
+          r("isFalsey")(x) &&
+          o(
+            "ClickToMessageCTMPerformanceFeatureGating",
+          ).isEligibleForLeveragingInboxFAQsInAM(t, e, c, n, d);
+      if (u === !0) {
+        var A, F, O, B, W, q, U, V, H, G, z, j;
+        return (
+          (j = {}),
+          (j.type = "VISUAL_EDITOR"),
+          (j.version = 2),
+          (j.landing_screen_type = r(
+            "AdsMessengerVisualEditorLandingScreenType",
+          ).WELCOME_MESSAGE),
+          (j.media_type = r("AdsMessengerJSONMediaFormatType").TEXT),
+          (j.text_format =
+            ((F = {}),
+            (F.customer_action_type = r(
+              "AdsMessengerVisualEditorCustomerActionType",
+            ).WHATSAPP_FLOW),
+            (F.message = ((A = {}), (A.text = $), A)),
+            F)),
+          (j.image_format =
+            ((U = {}),
+            (U.customer_action_type = r(
+              "AdsMessengerVisualEditorCustomerActionType",
+            ).NONE),
+            (U.message =
+              ((q = {}),
+              (q.attachment =
+                ((W = {}),
+                (W.type = "template"),
+                (W.payload =
+                  ((B = {}),
+                  (B.template_type = r("AdsMessengerJSONTemplateType").GENERIC),
+                  (B.elements = [
+                    ((O = {}),
+                    (O.title = ""),
+                    (O.buttons = []),
+                    (O.image_hash = ""),
+                    O),
+                  ]),
+                  B)),
+                W)),
+              (q.text = ""),
+              q)),
+            U)),
+          (j.video_format =
+            ((z = {}),
+            (z.customer_action_type = r(
+              "AdsMessengerVisualEditorCustomerActionType",
+            ).NONE),
+            (z.message =
+              ((G = {}),
+              (G.attachment =
+                ((H = {}),
+                (H.type = r("AdsMessengerJSONMediaFormatType").VIDEO),
+                (H.payload = ((V = {}), (V.attachment_id = ""), V)),
+                H)),
+              (G.text = ""),
+              G)),
+            z)),
+          (j.user_edit = !1),
+          (j.surface = "visual_editor_new"),
+          (j.is_eligible_for_customized_greeting = !1),
+          (j.is_user_editing = !1),
+          (j.is_eligible_for_leveraging_inbox_faqs = w),
+          j
+        );
+      }
+      return babelHelpers.extends(
+        {},
+        o(
+          "ClickToMessageCTMPerformanceFeatureGating",
+        ).enableCTMPersonalizedIcebreakers(t)
+          ? { personalized_icebreakers_enabled: !0 }
+          : {},
+        ((D = {}),
+        (D.type = "VISUAL_EDITOR"),
+        (D.version = 2),
+        (D.landing_screen_type = r(
+          "AdsMessengerVisualEditorLandingScreenType",
+        ).WELCOME_MESSAGE),
+        (D.media_type = r("AdsMessengerJSONMediaFormatType").TEXT),
+        (D.text_format =
+          ((g = {}),
+          (g.customer_action_type = r("isTruthy")(M)
+            ? r("AdsMessengerVisualEditorCustomerActionType").INBOX_FAQS
+            : r("AdsMessengerVisualEditorCustomerActionType").ICE_BREAKERS),
+          (g.message =
+            ((f = {}),
+            (f.ice_breakers = P.map(function (e) {
+              var t, n;
+              return {
+                title: (t = e.title) == null ? void 0 : t.toString(),
+                response: (n = e.response) == null ? void 0 : n.toString(),
+              };
+            })),
+            (f.quick_replies = []),
+            (f.text = $),
+            f)),
+          g)),
+        (D.image_format =
+          ((v = {}),
+          (v.customer_action_type = r(
+            "AdsMessengerVisualEditorCustomerActionType",
+          ).QUICK_REPLIES),
+          (v.message =
+            ((b = {}),
+            (b.attachment =
+              ((C = {}),
+              (C.type = "template"),
+              (C.payload =
+                ((y = {}),
+                (y.template_type = r("AdsMessengerJSONTemplateType").GENERIC),
+                (y.elements = [
+                  ((h = {}),
+                  (h.title = ""),
+                  (h.buttons = []),
+                  (h.image_hash = ""),
+                  h),
+                ]),
+                y)),
+              C)),
+            (b.quick_replies = N),
+            (b.text = $),
+            b)),
+          v)),
+        (D.video_format =
+          ((E = {}),
+          (E.customer_action_type = r(
+            "AdsMessengerVisualEditorCustomerActionType",
+          ).QUICK_REPLIES),
+          (E.message =
+            ((L = {}),
+            (L.attachment =
+              ((R = {}),
+              (R.type = r("AdsMessengerJSONMediaFormatType").VIDEO),
+              (R.payload = ((S = {}), (S.attachment_id = ""), S)),
+              R)),
+            (L.quick_replies = N),
+            (L.text = $),
+            L)),
+          E)),
+        (D.user_edit = !1),
+        (D.surface = "visual_editor_new"),
+        (D.ai_generated_icebreaker_toggle_enabled = r("isTruthy")(i)
+          ? !o(
+              "AdsAIGenIcebreakersValidationUtils",
+            ).didIcebreakersFetchFailOrNotEligible(
+              x == null ? void 0 : x.icebreakers,
+            )
+          : null),
+        (D.ai_gen_conversation_model_version =
+          x == null || (k = x.modelVersion) == null ? void 0 : k.valueOf()),
+        (D.ai_gen_welcome_message_model_version =
+          (I = a == null ? void 0 : a.welcomeMessageModelVersion) != null
+            ? I
+            : null),
+        (D.ai_gen_nudge_model_version =
+          (T = a == null ? void 0 : a.nudgeModelVersion) != null ? T : null),
+        (D.is_eligible_for_customized_greeting = !1),
+        (D.is_user_editing = !1),
+        (D.is_eligible_for_leveraging_inbox_faqs = w),
+        D),
+      );
+    }
+    l.default = e;
+  },
+  226,
+);

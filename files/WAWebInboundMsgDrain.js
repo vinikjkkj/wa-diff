@@ -7,23 +7,21 @@ __d(
     "TaskSchedulerPriority",
     "WAArrayChunk",
     "WACustomError",
+    "WAJids",
     "WALogger",
     "WAPromiseDelays",
     "WAPromiseReduce",
     "WAPromiseTimeout",
     "WAResolvable",
     "WATimeUtils",
-    "WAWap",
     "WAWebBackendEventBus",
     "WAWebCommsConnection",
     "WAWebDBCreateLidPnMappings",
     "WAWebEventsWaitForMainStreamReadyMd",
-    "WAWebHandleMsgCommon",
-    "WAWebHandleMsgParser",
     "WAWebHandleMsgProcess",
-    "WAWebHandleMsgTypes",
     "WAWebHandleOrphansForNewMsg",
     "WAWebInboundMsgChatIndex",
+    "WAWebInboundMsgDeadLetter",
     "WAWebInboundMsgDrainActiveChat",
     "WAWebInboundMsgDrainOrder",
     "WAWebInboundMsgDrainUIUpdate",
@@ -46,7 +44,6 @@ __d(
     "WAWebProcessMsgInfoForLid",
     "WAWebStorageErrorHandlingUtils",
     "WAWormQueueDef",
-    "err",
     "getErrorSafe",
     "justknobx",
   ],
@@ -62,158 +59,176 @@ __d(
       f,
       g,
       h,
-      y,
-      C,
-      b,
-      v,
-      S,
-      R,
-      L = 5,
-      E = 1e3,
-      k = 3e4,
-      I = 50,
-      T = 5,
-      D = 3,
-      x = 6e4,
-      $ = "inbound drain step timed out",
-      P = 1e3,
-      N = 3e4,
-      M = "inbound drain pause timed out",
-      w = {
+      y = 5,
+      C = 1e3,
+      b = 3e4,
+      v = 50,
+      S = 5,
+      R = 3,
+      L = 3,
+      E = 6e4,
+      k = "inbound drain step timed out",
+      I = 1e3,
+      T = 3e4,
+      D = "inbound drain pause timed out",
+      x = {
         tick: function () {
           return Promise.resolve();
         },
       },
-      A = 1e3,
-      F = 0.01,
-      O = 300,
-      B = ["visible", "backlog", "retry", "pause"],
-      W = { chatKeys: [], tier: "retry" },
-      q = "notStarted",
-      U = !1,
-      V = r("WAWebNoop"),
-      H = { backlog: null, pause: null, retry: null, visible: null },
-      G = null,
-      z = 0,
-      j = 0,
+      $ = 1e3,
+      P = 0.01,
+      N = 300,
+      M = 20,
+      w = 16,
+      A = ["visible", "backlog", "retry", "pause"],
+      F = { chatKeys: [], tier: "retry" },
+      O = "notStarted",
+      B = !1,
+      W = r("WAWebNoop"),
+      q = { backlog: null, pause: null, retry: null, visible: null },
+      U = null,
+      V = 0,
+      H = 0,
+      G = new Map(),
+      z = new Map(),
+      j = new Map(),
       K = new Map(),
       Q = new Map(),
-      X = new Map(),
-      Y = null,
-      J = !1,
-      Z = new Set(),
-      ee = new Map(),
-      te = new Set();
-    function ne(e) {
+      X = null,
+      Y = !1,
+      J = new Set(),
+      Z = new Map(),
+      ee = new Set();
+    function te(e) {
       (e === void 0 && (e = r("WAWebNoop")),
-        q === "notStarted" &&
-          ((q = "running"),
-          (V = e),
+        O === "notStarted" &&
+          ((O = "running"),
+          (W = e),
           o(
             "WAWebInboundMsgDrainActiveChat",
           ).setInboundMsgDrainChatOpenedListener(function () {
-            Re(o("TaskSchedulerPriority").HIGH_PRIORITY);
+            ke(o("TaskSchedulerPriority").HIGH_PRIORITY);
           }),
           o("WAWebBackendEventBus").BackendEventBus.onOfflineDeliveryEnd(
             function () {
-              _e("backlog", o("TaskSchedulerPriority").BACKGROUND_PRIORITY);
+              ge("backlog", o("TaskSchedulerPriority").BACKGROUND_PRIORITY);
             },
           ),
-          _e("backlog", o("TaskSchedulerPriority").BACKGROUND_PRIORITY)));
+          ke(o("TaskSchedulerPriority").NORMAL_PRIORITY),
+          ge("backlog", o("TaskSchedulerPriority").BACKGROUND_PRIORITY)));
     }
-    function re() {
-      ((q = "stopped"),
-        ee.clear(),
+    function ne() {
+      ((O = "stopped"),
+        o("WAWebInboundMsgDeadLetter").clearPendingPlaceholderResends(),
+        Z.clear(),
+        G.clear(),
+        z.clear(),
         K.clear(),
         Q.clear(),
-        X.clear(),
-        (Y = null),
-        B.forEach(function (e) {
+        j.clear(),
+        (X = null),
+        A.forEach(function (e) {
           var t,
-            n = H[e];
-          ((H[e] = null),
+            n = q[e];
+          ((q[e] = null),
             n == null || (t = n.handle) == null || t.cancel(),
             n == null || n.started.resolve());
         }),
-        Pe());
+        we());
     }
-    async function oe(e) {
+    async function re(e) {
       (o("WAWebInboundMsgMessageWriter").drainMessageWriter.createSnapshot(),
         await Promise.all(e));
     }
-    function ae(e, t) {
+    function oe(e, t) {
       (t == null ||
         t.forEach(function (e, t) {
-          q !== "stopped" && le(t, e);
+          O !== "stopped" && ie(t, e);
         }),
         o("WAWebInboundMsgChatIndex").addQueuedInboundMsgs(e),
-        ie(),
-        Re(o("TaskSchedulerPriority").NORMAL_PRIORITY),
-        _e("backlog", o("TaskSchedulerPriority").BACKGROUND_PRIORITY));
+        ae(),
+        ke(o("TaskSchedulerPriority").NORMAL_PRIORITY),
+        ge("backlog", o("TaskSchedulerPriority").BACKGROUND_PRIORITY));
     }
-    function ie() {
+    function ae() {
       var e = o("WAWebCommsConnection").getCommsConnection();
-      X.size === 0 ||
-        o("WAWebCommsConnection").isSameCommsConnection(Y, e) ||
-        ((Y = e), X.clear());
+      j.size === 0 ||
+        o("WAWebCommsConnection").isSameCommsConnection(X, e) ||
+        ((X = e), j.clear());
     }
-    function le(e, t) {
-      if (ee.size >= A) {
-        var n = ee.keys().next().value;
-        n != null && ee.delete(n);
+    function ie(e, t) {
+      if (Z.size >= $) {
+        var n = Z.keys().next().value;
+        n != null && Z.delete(n);
       }
-      ee.set(e, t);
+      Z.set(e, t);
+    }
+    function le() {
+      return !Pe() || j.size > 0;
     }
     function se() {
-      return !De() || X.size > 0;
+      return Ne(Pe).promise;
     }
-    function ue() {
-      return xe(De).promise;
+    function ue(e) {
+      return !de(e);
     }
     function ce(e) {
-      o("WAWebInboundMsgDrainOrder").takeInboundMsgDrainStartupChats();
-      var t = xe(function () {
-          return (
-            De() ||
-            !o(
-              "WAWebInboundMsgDrainOrder",
-            ).hasQueuedInboundMsgDrainStartupChats()
-          );
+      if (e.length === 0) return se();
+      var t = Ne(function () {
+          return de(e);
         }),
         n = t.promise,
-        a = t.waiter;
-      return a == null
+        r = t.waiter;
+      return r == null
         ? n
-        : (Re(o("TaskSchedulerPriority").HIGH_PRIORITY),
-          o("WAPromiseTimeout")
-            .promiseTimeout(n, e)
-            .catch(r("WAWebNoop"))
-            .finally(function () {
-              te.delete(a);
-            }));
+        : (o("WAWebInboundMsgDrainOrder").addInboundMsgDrainWaitingChats(e),
+          ke(o("TaskSchedulerPriority").HIGH_PRIORITY),
+          n.finally(function () {
+            o("WAWebInboundMsgDrainOrder").removeInboundMsgDrainWaitingChats(e);
+          }));
     }
-    function de() {
+    function de(e) {
+      return Pe()
+        ? !0
+        : !Re() ||
+            o("WAWebInboundMsgChatIndex").getOldestUnkeyedInboundMsg() != null
+          ? !1
+          : e.every(function (e) {
+              return (
+                !o("WAWebInboundMsgChatIndex").hasQueuedInboundMsgs(e) && !Bt(e)
+              );
+            });
+    }
+    function me() {
+      fe() ||
+        (o("WAWebInboundMsgDrainOrder").takeInboundMsgDrainStartupChats(),
+        O !== "notStarted" &&
+          !Pe() &&
+          ke(o("TaskSchedulerPriority").HIGH_PRIORITY));
+    }
+    function pe() {
       var e, t;
       return o("WAWebBackendEventBus").BackendEventBus.isMainStreamReadyMd ||
-        G === "pause"
+        U === "pause"
         ? Promise.resolve()
         : (e =
-              (t = _e("pause", o("TaskSchedulerPriority").BLOCKING_PRIORITY)) ==
+              (t = ge("pause", o("TaskSchedulerPriority").BLOCKING_PRIORITY)) ==
               null
                 ? void 0
                 : t.started.promise) != null
           ? e
           : Promise.resolve();
     }
-    function me() {
-      return q === "stalled" || q === "stopped";
+    function _e() {
+      return O === "stalled" || O === "stopped";
     }
-    function pe() {
-      return q === "stopped";
+    function fe() {
+      return O === "stopped";
     }
-    function _e(e, t) {
-      if (!fe(e)) return null;
-      var n = H[e];
+    function ge(e, t) {
+      if (!he(e)) return null;
+      var n = q[e];
       if (n != null) {
         if (t < n.priority) {
           var r;
@@ -228,14 +243,14 @@ __d(
         started: new (o("WAResolvable").Resolvable)(),
       };
       return (
-        (H[e] = a),
-        ge(e).then(function (t) {
-          H[e] === a &&
-            !pe() &&
+        (q[e] = a),
+        ye(e).then(function (t) {
+          q[e] === a &&
+            !fe() &&
             ((a.backedOffUntil = t),
-            (a.handle = Ut().run(
+            (a.handle = Kt().run(
               function () {
-                return he(e, a);
+                return Ce(e, a);
               },
               { name: "drain_" + e, priority: a.priority },
             )));
@@ -243,13 +258,13 @@ __d(
         a
       );
     }
-    function fe(e) {
-      return e === "pause" ? !pe() : q === "running" || q === "stalled";
+    function he(e) {
+      return e === "pause" ? !fe() : O === "running" || O === "stalled";
     }
-    async function ge(e) {
-      if (e === "pause") return z;
+    async function ye(e) {
+      if (e === "pause") return V;
       await (e === "retry"
-        ? o("WAPromiseDelays").delayMs(kt())
+        ? o("WAPromiseDelays").delayMs(At())
         : e === "visible"
           ? o("NativeSchedulerTickStrategy")
               .makeNativeSchedulerTickStrategy()
@@ -264,25 +279,25 @@ __d(
                     e,
                 );
               })());
-      var t = z,
-        n = t - Ie();
+      var t = V,
+        n = t - xe();
       return (n > 0 && (await o("WAPromiseDelays").delayMs(n)), t);
     }
-    async function he(e, t) {
-      if ((H[e] === t && (H[e] = null), t.started.resolve(), !pe())) {
-        if (e !== "pause" && z > t.backedOffUntil && z > Ie()) {
-          _e(e, t.priority);
+    async function Ce(e, t) {
+      if ((q[e] === t && (q[e] = null), t.started.resolve(), !fe())) {
+        if (e !== "pause" && V > t.backedOffUntil && V > xe()) {
+          ge(e, t.priority);
           return;
         }
-        G = e;
-        var n = e === "pause" ? await Ce() : await ye(e);
-        ((G = null), Le(e, n));
+        U = e;
+        var n = e === "pause" ? await ve() : await be(e);
+        ((U = null), Ie(e, n));
       }
     }
-    async function ye(e) {
+    async function be(e) {
       try {
-        var t = be(e);
-        return t == null ? null : await Ne(e, t);
+        var t = Se(e);
+        return t == null ? null : await Ae(e, t);
       } catch (e) {
         return (
           o("WALogger")
@@ -294,15 +309,15 @@ __d(
             )
             .catching(r("getErrorSafe")(e))
             .tags("messaging")
-            .sendLogs("inbound-msg-drain-failed", { sampling: F }),
+            .sendLogs("inbound-msg-drain-failed", { sampling: P }),
           "failed"
         );
       }
     }
-    async function Ce() {
+    async function ve() {
       return (
         await o("WAPromiseTimeout")
-          .promiseTimeout(r("WAWebEventsWaitForMainStreamReadyMd")(), N, M)
+          .promiseTimeout(r("WAWebEventsWaitForMainStreamReadyMd")(), T, D)
           .catch(function (e) {
             (o("WAWebInboundMsgQueueODS").logInboundMsgDrainPauseTimedOut(),
               o("WALogger")
@@ -318,13 +333,13 @@ __d(
         null
       );
     }
-    function be(e) {
+    function Se(e) {
       return e === "visible"
-        ? ve()
+        ? Le()
         : e === "backlog"
-          ? Se()
+          ? Ee()
           : e === "retry"
-            ? W
+            ? F
             : (function () {
                 throw Error(
                   "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -332,45 +347,50 @@ __d(
                 );
               })();
     }
-    function ve() {
-      return U
-        ? o("WAWebInboundMsgDrainOrder").selectInboundMsgDrainVisibleChats(Dt)
+    function Re() {
+      return (
+        B || o("WAWebInboundMsgQueueStore").hasConfirmedNoLeftoverInboundMsgs()
+      );
+    }
+    function Le() {
+      return Re()
+        ? o("WAWebInboundMsgDrainOrder").selectInboundMsgDrainVisibleChats(Bt)
         : null;
     }
-    function Se() {
-      return U
-        ? o("WAWebInboundMsgDrainOrder").selectInboundMsgDrainBacklogChats(Dt)
+    function Ee() {
+      return Re()
+        ? o("WAWebInboundMsgDrainOrder").selectInboundMsgDrainBacklogChats(Bt)
         : o("WAWebInboundMsgDrainOrder").FIFO_SELECTOR;
     }
-    function Re(e) {
-      ve() != null && _e("visible", e);
+    function ke(e) {
+      Le() != null && ge("visible", e);
     }
-    function Le(e, t) {
+    function Ie(e, t) {
       (e !== "pause" &&
         t != null &&
-        (Ee(t),
+        (Te(t),
         t !== "empty" &&
-          _e(
+          ge(
             e,
             e === "backlog"
               ? o("TaskSchedulerPriority").BACKGROUND_PRIORITY
               : o("TaskSchedulerPriority").NORMAL_PRIORITY,
           )),
-        $e());
+        Me());
     }
-    function Ee(e) {
+    function Te(e) {
       if (e === "failed") {
-        ke();
+        De();
         return;
       }
-      ((j = 0), q === "stalled" && (q = "running"));
+      ((H = 0), O === "stalled" && (O = "running"));
     }
-    function ke() {
-      (j++,
-        (z = Ie() + Te(j)),
-        j >= T &&
-          q === "running" &&
-          ((q = "stalled"),
+    function De() {
+      (H++,
+        (V = xe() + $e(H)),
+        H >= S &&
+          O === "running" &&
+          ((O = "stalled"),
           o("WAWebInboundMsgQueueODS").logInboundMsgDrainStalled(),
           o("WALogger")
             .ERROR(
@@ -381,26 +401,26 @@ __d(
             )
             .tags("messaging")
             .sendLogs("inbound-msg-drain-stalled"),
-          Pe()));
+          we()));
     }
-    function Ie() {
+    function xe() {
       return globalThis.performance.now();
     }
-    function Te(e) {
-      return Math.min(E * Math.pow(2, e - 1), k);
+    function $e(e) {
+      return Math.min(C * Math.pow(2, e - 1), b);
     }
-    function De() {
+    function Pe() {
       return (
-        q !== "notStarted" &&
-        H.visible == null &&
-        H.backlog == null &&
-        G !== "visible" &&
-        G !== "backlog" &&
-        !xt()
+        O !== "notStarted" &&
+        q.visible == null &&
+        q.backlog == null &&
+        U !== "visible" &&
+        U !== "backlog" &&
+        !Wt()
       );
     }
-    function xe(e) {
-      if (me() || e()) return { promise: Promise.resolve(), waiter: null };
+    function Ne(e) {
+      if (_e() || e()) return { promise: Promise.resolve(), waiter: null };
       var t = new (o("WAResolvable").Resolvable)(),
         n = {
           holds: e,
@@ -408,109 +428,127 @@ __d(
             return t.resolve();
           },
         };
-      return (te.add(n), { promise: t.promise, waiter: n });
+      return (ee.add(n), { promise: t.promise, waiter: n });
     }
-    function $e() {
-      (De() &&
+    function Me() {
+      (Pe() &&
         o("WAWebInboundMsgDrainOrder").clearInboundMsgDrainStartupChats(),
-        se() || (Z = new Set()),
-        te.forEach(function (e) {
-          e.holds() && (te.delete(e), e.resolve());
+        le() || (J = new Set()),
+        ee.forEach(function (e) {
+          e.holds() && (ee.delete(e), e.resolve());
         }));
     }
-    function Pe() {
+    function we() {
       (o("WAWebInboundMsgDrainOrder").clearInboundMsgDrainStartupChats(),
-        te.forEach(function (e) {
+        o("WAWebInboundMsgDrainOrder").clearInboundMsgDrainWaitingChats(),
+        ee.forEach(function (e) {
           return e.resolve();
         }),
-        te.clear());
+        ee.clear());
     }
-    function Ne(e, t) {
+    function Ae(e, t) {
       var n = o("QPLFlow").startQPLFlow(
           o("WAWebPersistedQueueQpl").PERSISTED_QUEUE_EVENT,
           {
             annotations: {
-              bool: { isPQ: !0 },
+              bool: { isPQ: !0, is_hidden: Be() },
               string: { drainTier: t.tier, operationType: "inbound_drain" },
             },
             timeoutInMs:
-              (x * Ve()) / o("WAWormQueueDef").WA_WORM_QUEUE_DRAIN_LIMIT,
+              (E * Ke()) / o("WAWormQueueDef").WA_WORM_QUEUE_DRAIN_LIMIT,
           },
         ),
         r = { flow: n, kind: e, oneQueueYieldMs: 0, selector: t };
       return o("QPLFlow").endWith(n, function () {
-        return (e === "retry" ? ft(r) : Ae(r)).finally(function () {
+        return (e === "retry" ? vt(r) : qe(r)).finally(function () {
           n.addAnnotations({
             int: { oneQueueYieldMs: Math.round(r.oneQueueYieldMs) },
           });
         });
       });
     }
-    function Me(e) {
+    function Fe(e, t, n) {
       return o("WAPromiseTimeout")
-        .promiseTimeout(e, x, $)
+        .promiseTimeout(e, E, k)
         .catch(function (e) {
-          throw (
-            e instanceof o("WACustomError").TimeoutError &&
-              e.message === $ &&
-              we(),
-            e
-          );
+          throw (Oe(e) && We(t, n), e);
         });
     }
-    function we() {
-      pe() ||
-        (o("WAWebInboundMsgQueueODS").logInboundMsgDrainStepTimedOut(),
-        o("WALogger")
-          .ERROR(
-            d ||
-              (d = babelHelpers.taggedTemplateLiteralLoose([
-                "[inbound-msg-queue] a drain step timed out",
-              ])),
-          )
-          .tags("messaging")
-          .sendLogs("inbound-msg-drain-stuck"),
-        q === "running" &&
-          ((q = "stalled"),
-          o("WAWebInboundMsgQueueODS").logInboundMsgDrainStalled()),
-        Pe());
+    function Oe(e) {
+      return e instanceof o("WACustomError").TimeoutError && e.message === k;
     }
-    async function Ae(e) {
+    function Be() {
+      var e;
+      return ((e = globalThis.document) == null ? void 0 : e.hidden) === !0;
+    }
+    function We(e, t) {
+      if (!fe()) {
+        var n = Be();
+        (t == null ||
+          t.addAnnotations({
+            bool: { is_hidden_at_timeout: n },
+            string: { timed_out_step: e },
+          }),
+          o("WAWebInboundMsgQueueODS").logInboundMsgDrainStepTimedOut(e),
+          o("WALogger")
+            .ERROR(
+              d ||
+                (d = babelHelpers.taggedTemplateLiteralLoose([
+                  "[inbound-msg-queue] drain step ",
+                  " timed out (hidden=",
+                  ")",
+                ])),
+              e,
+              String(n),
+            )
+            .tags("messaging")
+            .sendLogs("inbound-msg-drain-stuck"),
+          O === "running" &&
+            ((O = "stalled"),
+            o("WAWebInboundMsgQueueODS").logInboundMsgDrainStalled()),
+          we());
+      }
+    }
+    async function qe(e) {
       var t = e.selector.chatKeys;
-      if (t.length > 0) return Fe(e, t);
-      var n = await Me(
-        qe(e.flow, o("WAWebInboundMsgQueueRow").InboundRowDrainRule.DEFAULT),
+      if (t.length > 0) return Ue(e, t);
+      var n = await Fe(
+        ze(e.flow, o("WAWebInboundMsgQueueRow").InboundRowDrainRule.DEFAULT),
+        "read_rows",
+        e.flow,
       );
-      return pe()
+      return fe()
         ? "empty"
-        : (!$t() &&
+        : (!qt() &&
             (n.length === 0 ||
               !o("WAWebInboundMsgQueueStore").isLeftoverInboundMsg(
                 n[0].queueId,
               )) &&
-            Be(),
-          n.length > 0 ? ze(e, n) : ((G = "afterDeliveryEnd"), $e(), We(e)));
+            He(),
+          n.length > 0 ? Ye(e, n) : ((U = "afterDeliveryEnd"), Me(), Ge(e)));
     }
-    async function Fe(e, t) {
-      var n = await Me(
+    async function Ue(e, t) {
+      var n = await Fe(
         o("WAWebInboundMsgQueueStore").readInboundMsgsForChats(
           e.flow,
           t,
           o("WAWebInboundMsgChatIndex").getChatRowRange(),
-          Ve(),
-          He,
+          Ke(),
+          Qe,
         ),
+        "read_chat_rows",
+        e.flow,
       );
-      if (pe()) return "empty";
+      if (fe()) return "empty";
       (n.forEach(function (e, t) {
         e.length === 0 &&
           o("WAWebInboundMsgChatIndex").forgetQueuedInboundMsgChat(t);
       }),
-        $e());
+        Me());
       var r = Array.from(n.values()).flat();
-      return r.length === 0 ? "more" : ze(e, r);
+      return r.length === 0 ? "more" : Ye(e, r);
     }
-    function Oe(e) {
+    function Ve(e) {
       o("WAPromiseReduce").promiseReduce(
         o("WAArrayChunk").chunk(
           e,
@@ -535,65 +573,67 @@ __d(
               )
               .catching(r("getErrorSafe")(e))
               .tags("messaging")
-              .sendLogs("inbound-msg-orphan-replay-failed", { sampling: F });
+              .sendLogs("inbound-msg-orphan-replay-failed", { sampling: P });
           }
         },
         void 0,
       );
     }
-    function Be() {
-      U || ((U = !0), Re(o("TaskSchedulerPriority").NORMAL_PRIORITY));
+    function He() {
+      B || ((B = !0), ke(o("TaskSchedulerPriority").NORMAL_PRIORITY));
     }
-    async function We(e) {
+    async function Ge(e) {
       if (!o("WAWebBackendEventBus").BackendEventBus.isOfflineDeliveryEnd)
         return "empty";
-      var t = await Me(
-        qe(
+      var t = await Fe(
+        ze(
           e.flow,
           o("WAWebInboundMsgQueueRow").InboundRowDrainRule
             .AFTER_OFFLINE_DELIVERY_END,
         ),
+        "read_after_delivery",
+        e.flow,
       );
       return t.length > 0
-        ? ze(e, t)
-        : (!pe() && K.size === 0 && X.size === 0 && V(), "empty");
+        ? Ye(e, t)
+        : (!fe() && G.size === 0 && j.size === 0 && W(), "empty");
     }
-    function qe(e, t) {
+    function ze(e, t) {
       var n = !1;
       return o("WAWebInboundMsgQueueStore").readInboundMsgs(
         e,
         t,
-        Ve(),
+        Ke(),
         function (e) {
-          return n || !It(e) ? !n : ((n = Ue(e)), !1);
+          return n || !Ft(e) ? !n : ((n = je(e)), !1);
         },
         function () {
           return n;
         },
       );
     }
-    function Ue(e) {
+    function je(e) {
       return (
         e.chatKey == null ||
-        Pt(function (t) {
+        Ut(function (t) {
           return (
             t.chatKey == null &&
-            (t.priority === e.priority || He(t)) &&
+            (t.priority === e.priority || Qe(t)) &&
             t.queueId <= e.queueId
           );
         })
       );
     }
-    function Ve() {
+    function Ke() {
       return o("WAWebInboundMsgQueueGating").isWAWebPersistedQueueEnabled()
-        ? O
+        ? N
         : o("WAWormQueueDef").WA_WORM_QUEUE_DRAIN_LIMIT;
     }
-    function He(e) {
+    function Qe(e) {
       var t = e.priority;
       return t === o("WAWebInboundMsgQueueRow").InboundRowDrainRule.DEFAULT;
     }
-    function Ge(e) {
+    function Xe(e) {
       var t = e.row;
       return t.kind === "message"
         ? t.version === 1 || t.version === 2
@@ -603,97 +643,110 @@ __d(
               t.handler,
             );
     }
-    async function ze(e, t) {
+    async function Ye(e, t) {
+      e.flow.addAnnotations({ int: { batch_size: t.length } });
       var n = o("WAWebInboundMsgQueueGating").isWAWebPersistedQueueEnabled(),
-        r = await Qe(e, t, n),
+        r = await tt(e, t, n),
         a = r.applied,
         i = r.failed,
         l = r.failure,
-        s = await Me(tt(a));
+        s = await Fe(lt(a), "flush_applied_rows", e.flow);
       if (n) {
-        await Me(o("WAWebDBCreateLidPnMappings").flushLidPnMappingsToDb());
+        await Fe(
+          o("WAWebDBCreateLidPnMappings").flushLidPnMappingsToDb(),
+          "flush_lid_pn",
+          e.flow,
+        );
         var u = a.slice(0, s.written.length);
-        (await Me(
+        (await Fe(
           o("WAWebInboundMsgDrainUIUpdate").updateUIOfDrainedBatch(
             u.flatMap(function (e) {
               var t = e.postprocess;
               return t;
             }),
           ),
+          "update_ui",
+          e.flow,
         ),
-          Oe(
+          Ve(
             u.flatMap(function (e) {
               var t = e.msgsForOrphanDrain;
               return t;
             }),
           ));
       }
-      (await Me(_t(e, s.written))) &&
-        (Ye(s.written),
+      (await Fe(bt(e, s.written), "ack_rows", e.flow)) &&
+        (rt(s.written),
         o("WAWebInboundMsgQueueODS").logInboundMsgCopRowsDrained(
           e.selector.tier,
           s.written.length,
         ),
         e.flow.addAnnotations({ int: { rowCount: s.written.length } }),
-        Xe(a.slice(0, s.written.length)));
+        nt(a.slice(0, s.written.length)));
       var c = s.written.length + s.failed.length === a.length,
-        d = Ke(i != null && c ? [].concat(s.failed, [i]) : s.failed);
+        d = et(i != null && c ? [].concat(s.failed, [i]) : s.failed);
       return (
         s.failed.forEach(function (e, t) {
-          return je(e, s.reasons[t]);
+          return Je(e, s.reasons[t]);
         }),
-        i != null && je(i, l),
+        i != null && Je(i, l),
         d
       );
     }
-    function je(e, t) {
-      K.has(e.queueId) && (Lt(t) ? vt(e, t) : St(e));
+    function Je(e, t) {
+      G.has(e.queueId) &&
+        (Ze(e.queueId, t), Mt(t) ? xt(e, t) : Oe(t) ? $t(e) : Pt(e));
     }
-    function Ke(e) {
-      if (e.length === 0 || pe()) return "more";
-      var t = I - K.size;
+    function Ze(e, t) {
+      t != null && Q.set(e, r("getErrorSafe")(t).name || "Error");
+    }
+    function et(e) {
+      if (e.length === 0 || fe()) return "more";
+      var t = v - G.size;
       return t <= 0
         ? "failed"
         : (e.slice(0, t).forEach(function (e) {
-            K.set(e.queueId, e);
+            G.set(e.queueId, e);
           }),
-          _e("retry", o("TaskSchedulerPriority").NORMAL_PRIORITY),
+          ge("retry", o("TaskSchedulerPriority").NORMAL_PRIORITY),
           "more");
     }
-    async function Qe(e, t, n) {
-      if (!n) return Je(e, t, !1);
-      var r = await Je(e, t, !0);
+    async function tt(e, t, n) {
+      if (!n) return ot(e, t, !1);
+      var r = await ot(e, t, !0);
       return (
-        await Me(
+        await Fe(
           o("WAWebInboundMsgLidMetadata").writeInboundMsgLidMetadata(
             r.applied.flatMap(function (e) {
               var t = e.lidMetadataUpdates;
               return t;
             }),
           ),
+          "write_lid_metadata",
+          e.flow,
         ),
         r
       );
     }
-    function Xe(e) {
+    function nt(e) {
       (e.forEach(function (e) {
         var t = e.addOnParentIds;
         t.forEach(function (e) {
-          return Z.add(e);
+          return J.add(e);
         });
       }),
-        Oe(
+        Ve(
           e
             .flatMap(function (e) {
               var t = e.msgsForOrphanReplay;
               return t;
             })
             .filter(function (e) {
-              return Z.has(e.id.id);
+              return J.has(e.id.id);
             }),
         ));
     }
-    function Ye(e) {
+    function rt(e) {
       o("WAWebInboundMsgQueueODS").logInboundMsgsDrained(e.length);
       var t = e.filter(function (e) {
         var t = e.queueId;
@@ -701,20 +754,25 @@ __d(
       }).length;
       t > 0 && o("WAWebInboundMsgQueueODS").logInboundMsgRowsLeftAtStart(t);
     }
-    async function Je(e, t, n) {
+    async function ot(e, t, n) {
       var a = [],
         i = new Set(),
         l = !1,
         s,
-        u = await o("WAPromiseReduce").promiseReduce(
+        u = xe(),
+        c = await o("WAPromiseReduce").promiseReduce(
           t,
-          async function (t, u) {
-            if (t != null || l || pe()) return t;
-            if ((await Ze(e), pe())) return null;
+          async function (t, c, d) {
+            if (t != null || l || fe()) return t;
+            if ((at(e, d, u) && (await it(e), (u = xe())), fe())) return null;
             try {
-              var c = await Me(nt(u, { batched: n, batchMsgIds: i }));
-              if (c == null) return ((l = !0), null);
-              a.push(babelHelpers.extends({ entity: u }, c));
+              var m = await Fe(
+                st(c, { batched: n, batchMsgIds: i }),
+                "apply_row",
+                e.flow,
+              );
+              if (m == null) return ((l = !0), null);
+              a.push(babelHelpers.extends({ entity: c }, m));
             } catch (e) {
               return (
                 o("WALogger")
@@ -727,34 +785,30 @@ __d(
                   .catching(r("getErrorSafe")(e))
                   .tags("messaging"),
                 (s = e),
-                u
+                c
               );
             }
             return null;
           },
           null,
         );
-      return { applied: a, failed: u, failure: s };
+      return { applied: a, failed: c, failure: s };
     }
-    async function Ze(e) {
-      if (
-        !(
-          e.kind !== "backlog" ||
-          !o(
-            "WAWebInboundMsgPersistedQueueAdapter",
-          ).hasStanzasWaitingForIntake()
-        )
-      ) {
-        var t = globalThis.performance.now();
-        (await et(), (e.oneQueueYieldMs += globalThis.performance.now() - t));
-      }
+    function at(e, t, n) {
+      return t === 0 ||
+        e.kind !== "backlog" ||
+        !o("WAWebInboundMsgPersistedQueueAdapter").hasStanzasWaitingForIntake()
+        ? !1
+        : t % M === 0 || xe() - n >= w;
     }
-    function et() {
-      return o("NativeSchedulerTickStrategy")
+    async function it(e) {
+      var t = xe();
+      (await o("NativeSchedulerTickStrategy")
         .makeNativeSchedulerTickStrategy()
-        .tick(o("TaskSchedulerPriority").NORMAL_PRIORITY);
+        .tick(o("TaskSchedulerPriority").NORMAL_PRIORITY),
+        (e.oneQueueYieldMs += xe() - t));
     }
-    async function tt(e) {
+    async function lt(e) {
       o("WAWebInboundMsgMessageWriter").drainMessageWriter.createSnapshot();
       var t = e.map(function (e) {
         var t = e.entity;
@@ -797,17 +851,17 @@ __d(
         written: t.slice(0, a),
       };
     }
-    async function nt(e, t) {
+    async function st(e, t) {
       var n = e.addedAtMs,
         r = e.queueId,
         a = e.row,
         i = t.batched,
         l = t.batchMsgIds;
-      if (a.kind === "stanza") return rt(await ct(a));
-      var s = dt(r, n),
-        u = s != null ? s : await mt(a, r, n, i);
-      if (i && ot(u, l)) return null;
-      (it(u, l),
+      if (a.kind === "stanza") return ut(await gt(a));
+      var s = ht(r, n),
+        u = s != null ? s : await yt(a, r, n, i);
+      if (i && ct(u, l)) return null;
+      (mt(u, l),
         o("WAWebInboundMsgQueueODS").logInboundMsgRowApplied(
           s != null ? "prepared" : "replayed",
         ));
@@ -825,7 +879,7 @@ __d(
         (await o("WAPromiseReduce").promiseReduce(
           _,
           async function (e, t) {
-            var n = st(t.info, i),
+            var n = _t(t.info, i),
               r = n.flushedByCaller,
               a = n.info,
               l = await o("WAWebHandleMsgProcess").applyPreparedMessage(
@@ -835,16 +889,16 @@ __d(
                   { info: a },
                 ),
                 {
-                  callerHandles: ut(r, i),
+                  callerHandles: ft(r, i),
                   messageWriter: o("WAWebInboundMsgMessageWriter")
                     .drainMessageWriter,
                 },
               ),
               s = l.staged;
-            (lt(s, C, y),
+            (pt(s, C, y),
               r && f.push.apply(f, t.renderableMsgs),
               i &&
-                !st(t.info, !1).flushedByCaller &&
+                !_t(t.info, !1).flushedByCaller &&
                 g.push.apply(g, t.renderableMsgs),
               t.renderableMsgs.forEach(function (e) {
                 var t = o("WAWebHandleMsgProcess").getOrphanCheckParentKey(e);
@@ -855,7 +909,7 @@ __d(
         ),
         p != null)
       ) {
-        var b = st(d, i),
+        var b = _t(d, i),
           v = b.flushedByCaller,
           S = b.info,
           R = await o(
@@ -863,12 +917,12 @@ __d(
           ).processPlaceholderMessage(
             o("WAWebInboundMsgRowPlaceholder").toPlaceholderParams(p, S, m),
             {
-              callerHandles: ut(v, i),
+              callerHandles: ft(v, i),
               messageWriter: o("WAWebInboundMsgMessageWriter")
                 .drainMessageWriter,
             },
           );
-        lt(R, C, y);
+        pt(R, C, y);
       }
       return {
         addOnParentIds: h,
@@ -879,7 +933,7 @@ __d(
         writes: C,
       };
     }
-    function rt(e) {
+    function ut(e) {
       return {
         addOnParentIds: [],
         lidMetadataUpdates: [],
@@ -889,7 +943,7 @@ __d(
         writes: e == null ? [] : [e.written],
       };
     }
-    function ot(e, t) {
+    function ct(e, t) {
       var n = e.prepared;
       return n.some(function (e) {
         var n = e.renderableMsgs;
@@ -906,7 +960,7 @@ __d(
                       e,
                     )) != null
                       ? i
-                      : at(e)) != null
+                      : dt(e)) != null
                     ? a
                     : e.paymentRequestMessageKey) == null
                   ? void 0
@@ -917,14 +971,14 @@ __d(
         });
       });
     }
-    function at(e) {
+    function dt(e) {
       return e.type !== o("WAWebMsgType").MSG_TYPE.PROTOCOL
         ? null
         : e.subtype === "sender_revoke" || e.subtype === "admin_revoke"
           ? e.protocolMessageKey
           : null;
     }
-    function it(e, t) {
+    function mt(e, t) {
       var n = e.msgInfo,
         r = e.prepared;
       (t.add(n.externalId),
@@ -935,11 +989,11 @@ __d(
           });
         }));
     }
-    function lt(e, t, n) {
+    function pt(e, t, n) {
       e != null &&
         (t.push(e.written), e.uiUpdate != null && n.push(e.uiUpdate));
     }
-    function st(e, t) {
+    function _t(e, t) {
       if (t) return { info: e, flushedByCaller: !0 };
       var n = o("WAWebBackendEventBus").BackendEventBus.isOfflineDeliveryEnd,
         r =
@@ -955,20 +1009,20 @@ __d(
         ).shouldFlushMessageImmediately(r.offline != null, n),
       };
     }
-    function ut(e, t) {
+    function ft(e, t) {
       var n = ["errors"];
       return (e && n.push("flush"), t && n.push("ui"), new Set(n));
     }
-    async function ct(e) {
+    async function gt(e) {
       return o("WAWebInboundStanzaRowHandlers").applyInboundStanza(
         e.handler,
         await o("WAWebInboundMsgRowCodec").decodeInboundStanzaRow(e),
       );
     }
-    function dt(e, t) {
-      var n = ee.get(e);
+    function ht(e, t) {
+      var n = Z.get(e);
       if (n == null) return null;
-      ee.delete(e);
+      Z.delete(e);
       var r = babelHelpers.extends({}, n.msgInfo);
       return (
         (r.msgProcessEndTsMillis = t),
@@ -980,7 +1034,7 @@ __d(
         })
       );
     }
-    async function mt(e, t, n, r) {
+    async function yt(e, t, n, r) {
       var a = await o("WAWebInboundMsgRowCodec").decodeInboundMsgRow(e),
         i = a.input,
         l = a.parts,
@@ -1037,10 +1091,10 @@ __d(
         msgInfo: m,
         msgMeta: p,
         placeholder: s,
-        prepared: g ? y.map(pt) : y,
+        prepared: g ? y.map(Ct) : y,
       };
     }
-    function pt(t) {
+    function Ct(t) {
       return babelHelpers.extends({}, t, {
         renderableMsgs: t.renderableMsgs.map(function (t) {
           if (t.isOffline !== !1) return t;
@@ -1050,8 +1104,8 @@ __d(
         }),
       });
     }
-    async function _t(e, t) {
-      return t.length === 0 || pe()
+    async function bt(e, t) {
+      return t.length === 0 || fe()
         ? !1
         : (await o("WAWebInboundMsgQueueStore").ackInboundMsgs(
             e.flow,
@@ -1061,64 +1115,95 @@ __d(
             }),
           ),
           o("WAWebInboundMsgChatIndex").removeQueuedInboundMsgs(t),
-          $e(),
+          Me(),
           !0);
     }
-    async function ft(e) {
-      return (
+    async function vt(e) {
+      try {
         await o("WAPromiseReduce").promiseReduce(
-          Array.from(K.values()),
+          Array.from(G.values()),
           async function (t, n) {
-            return t || pe() || !(await gt(e, n));
+            return t || fe() || !(await St(e, n));
           },
           !1,
-        ),
-        K.size === 0 ? "empty" : "more"
-      );
+        );
+      } finally {
+        fe()
+          ? o("WAWebInboundMsgDeadLetter").clearPendingPlaceholderResends()
+          : o("WAWebInboundMsgDeadLetter").flushPendingPlaceholderResends();
+      }
+      return G.size === 0 ? "empty" : "more";
     }
-    async function gt(e, t) {
+    async function St(e, t) {
       try {
-        var n;
-        return ((n = Q.get(t.queueId)) == null ? void 0 : n.isLast) === !0
-          ? await yt(e, t)
-          : await ht(e, t);
+        return Rt(t.queueId) ? await It(e, t) : await Lt(e, t);
       } catch (e) {
-        if (!Lt(e)) throw e;
-        return (vt(t, e), !1);
+        if (Mt(e)) return (xt(t, e), !1);
+        if (Oe(e)) return ($t(t), !1);
+        throw e;
       }
     }
-    async function ht(e, t) {
-      var n = Ge(t) ? t.attemptCount + 1 : Math.max(t.attemptCount + 1, L),
+    function Rt(e) {
+      var t, n;
+      return (
+        ((t = z.get(e)) == null ? void 0 : t.isLast) === !0 ||
+        ((n = K.get(e)) == null ? void 0 : n.isLast) === !0
+      );
+    }
+    async function Lt(e, t) {
+      var n = Xe(t) ? t.attemptCount + 1 : Math.max(t.attemptCount + 1, y),
         r = babelHelpers.extends({}, t, {
           attemptCount: n,
           changedAtMs: o("WATimeUtils").unixTimeMs(),
         });
-      return n >= L && (await Me(wt(e, t, n)))
-        ? (bt(t), !0)
-        : (await Me(o("WAWebInboundMsgQueueStore").putInboundMsgs(e.flow, [r])),
-          pe() || (K.set(t.queueId, r), n >= L || !(await Ct(e, r)))
-            ? !1
-            : (bt(t), !0));
+      return n >= y
+        ? Et(e, t, r)
+        : !(await kt(e, r)) || !(await Tt(e, r))
+          ? !1
+          : (Dt(t), !0);
     }
-    async function yt(e, t) {
-      return (await Ct(e, t)) ? (bt(t), !0) : (St(t), !1);
+    async function Et(e, t, n) {
+      try {
+        if (await Fe(Gt(e, t, n.attemptCount), "dead_letter", e.flow))
+          return (Dt(t), !0);
+      } catch (t) {
+        throw (Mt(t) || Oe(t) || (await kt(e, n)), t);
+      }
+      return (await kt(e, n), !1);
     }
-    async function Ct(e, t) {
+    async function kt(e, t) {
+      return (
+        await Fe(
+          o("WAWebInboundMsgQueueStore").putInboundMsgs(e.flow, [t]),
+          "put_retry",
+          e.flow,
+        ),
+        fe() ? !1 : (G.set(t.queueId, t), !0)
+      );
+    }
+    async function It(e, t) {
+      return (await Tt(e, t)) ? (Dt(t), !0) : (Pt(t), !1);
+    }
+    async function Tt(e, t) {
       o("WAWebInboundMsgQueueODS").logInboundMsgRowRetried();
       var n;
       try {
-        var a = await Me(nt(t, { batched: !1, batchMsgIds: new Set() }));
+        var a = await Fe(
+          st(t, { batched: !1, batchMsgIds: new Set() }),
+          "apply_row",
+          e.flow,
+        );
         if (a == null) return !1;
         n = babelHelpers.extends({ entity: t }, a);
-        var i = await Me(tt([n])),
+        var i = await Fe(lt([n]), "flush_applied_rows", e.flow),
           l = i.reasons,
           s = i.written;
         if (s.length === 0) {
-          if (Lt(l[0])) throw r("getErrorSafe")(l[0]);
+          if ((Ze(t.queueId, l[0]), Mt(l[0]))) throw r("getErrorSafe")(l[0]);
           return !1;
         }
       } catch (e) {
-        if (Lt(e)) throw e;
+        if ((Ze(t.queueId, e), Mt(e) || Oe(e))) throw e;
         return (
           o("WALogger")
             .WARN(
@@ -1135,48 +1220,66 @@ __d(
         );
       }
       return (
-        await Me(o("WAWebDBCreateLidPnMappings").flushLidPnMappingsToDb()),
-        (await Me(_t(e, [t]))) &&
-          (Ye([t]),
+        await Fe(
+          o("WAWebDBCreateLidPnMappings").flushLidPnMappingsToDb(),
+          "flush_lid_pn",
+          e.flow,
+        ),
+        (await Fe(bt(e, [t]), "ack_rows", e.flow)) &&
+          (rt([t]),
           o("WAWebInboundMsgQueueODS").logInboundMsgCopRowsDrained("retry", 1),
-          Xe([n])),
+          nt([n])),
         !0
       );
     }
-    function bt(e) {
+    function Dt(e) {
       var t = e.queueId;
-      (K.delete(t),
+      (G.delete(t),
+        z.delete(t),
+        K.delete(t),
         Q.delete(t),
-        Re(o("TaskSchedulerPriority").NORMAL_PRIORITY),
-        _e("backlog", o("TaskSchedulerPriority").BACKGROUND_PRIORITY));
+        ke(o("TaskSchedulerPriority").NORMAL_PRIORITY),
+        ge("backlog", o("TaskSchedulerPriority").BACKGROUND_PRIORITY));
     }
-    function vt(e, t) {
+    function xt(e, t) {
       var n, r;
-      if ((Et(t), !pe())) {
+      if ((wt(t), !fe())) {
         var o =
-          ((n = (r = Q.get(e.queueId)) == null ? void 0 : r.count) != null
+          ((n = (r = z.get(e.queueId)) == null ? void 0 : r.count) != null
             ? n
             : 0) + 1;
-        (Q.set(e.queueId, { count: o, isLast: !0 }), o >= D && Rt(e));
+        (z.set(e.queueId, { count: o, isLast: !0 }), o >= R && Nt(e));
       }
     }
-    function St(e) {
-      var t = e.queueId,
-        n = Q.get(t);
-      n != null && Q.set(t, babelHelpers.extends({}, n, { isLast: !1 }));
+    function $t(e) {
+      var t, n;
+      if (!fe()) {
+        var r =
+          ((t = (n = K.get(e.queueId)) == null ? void 0 : n.count) != null
+            ? t
+            : 0) + 1;
+        (K.set(e.queueId, { count: r, isLast: !0 }), r >= L && Nt(e));
+      }
     }
-    function Rt(e) {
-      (X.set(e.queueId, e),
-        K.forEach(function (e) {
-          Nt(function (t) {
-            return Tt(t, e);
-          }) && (K.delete(e.queueId), X.set(e.queueId, e));
+    function Pt(e) {
+      var t = e.queueId,
+        n = z.get(t);
+      n != null && z.set(t, babelHelpers.extends({}, n, { isLast: !1 }));
+      var r = K.get(t);
+      r != null && K.set(t, babelHelpers.extends({}, r, { isLast: !1 }));
+    }
+    function Nt(e) {
+      (j.set(e.queueId, e),
+        G.forEach(function (e) {
+          Vt(function (t) {
+            return Ot(t, e);
+          }) && (G.delete(e.queueId), j.set(e.queueId, e));
         }),
         o("WAWebInboundMsgQueueODS").logInboundMsgRowSetAside(),
-        Re(o("TaskSchedulerPriority").NORMAL_PRIORITY),
-        _e("backlog", o("TaskSchedulerPriority").BACKGROUND_PRIORITY));
+        ke(o("TaskSchedulerPriority").NORMAL_PRIORITY),
+        ge("backlog", o("TaskSchedulerPriority").BACKGROUND_PRIORITY));
     }
-    function Lt(e) {
+    function Mt(e) {
       return (
         e != null &&
         r("justknobx")._("8944") &&
@@ -1185,9 +1288,9 @@ __d(
         )
       );
     }
-    function Et(e) {
-      J ||
-        ((J = !0),
+    function wt(e) {
+      Y ||
+        ((Y = !0),
         o("WALogger")
           .ERROR(
             g ||
@@ -1199,261 +1302,140 @@ __d(
           .tags("messaging")
           .sendLogs("inbound-msg-drain-storage-full"));
     }
-    function kt() {
+    function At() {
       var e,
         t,
         n =
           (e =
-            (t = K.values().next().value) == null ? void 0 : t.attemptCount) !=
+            (t = G.values().next().value) == null ? void 0 : t.attemptCount) !=
           null
             ? e
             : 0;
-      return E * Math.pow(2, Math.min(n, L - 2));
+      return C * Math.pow(2, Math.min(n, y - 2));
     }
-    function It(e) {
-      return Pt(function (t) {
-        return Tt(t, e);
+    function Ft(e) {
+      return Ut(function (t) {
+        return Ot(t, e);
       });
     }
-    function Tt(e, t) {
+    function Ot(e, t) {
       return (
         e.queueId <= t.queueId &&
-        (e.priority === t.priority || He(e)) &&
+        (e.priority === t.priority || Qe(e)) &&
         (e.chatKey === t.chatKey || e.chatKey == null || t.chatKey == null)
       );
     }
-    function Dt(e) {
-      return Pt(function (t) {
-        return He(t) && (t.chatKey === e || t.chatKey == null);
+    function Bt(e) {
+      return Ut(function (t) {
+        return Qe(t) && (t.chatKey === e || t.chatKey == null);
       });
     }
-    function xt() {
-      return Mt(He);
+    function Wt() {
+      return Ht(Qe);
     }
-    function $t() {
-      return Pt(function (e) {
+    function qt() {
+      return Ut(function (e) {
         var t = e.queueId;
         return o("WAWebInboundMsgQueueStore").isLeftoverInboundMsg(t);
       });
     }
-    function Pt(e) {
-      return Mt(e) || Nt(e);
+    function Ut(e) {
+      return Ht(e) || Vt(e);
     }
-    function Nt(e) {
-      for (var t of X.values()) if (e(t)) return !0;
+    function Vt(e) {
+      for (var t of j.values()) if (e(t)) return !0;
       return !1;
     }
-    function Mt(e) {
-      if (K.size === 0) return !1;
-      for (var t of K.values()) if (e(t)) return !0;
+    function Ht(e) {
+      if (G.size === 0) return !1;
+      for (var t of G.values()) if (e(t)) return !0;
       return !1;
     }
-    async function wt(e, t, n) {
-      o("WAWebInboundMsgQueueODS").logInboundMsgDeadLetter();
-      var r = t.row;
-      return r.kind === "stanza"
-        ? (await Ft(e, t, r), !0)
-        : (await At(r, n))
-          ? (await _t(e, [t]), !0)
+    async function Gt(e, t, n) {
+      var r,
+        a = zt(t),
+        i = t.row;
+      return i.kind === "stanza"
+        ? ((await jt(e, t, i)) &&
+            (o("WAWebInboundMsgQueueODS").logInboundMsgDeadLetter(),
+            o("WAWebInboundMsgQueueODS").logInboundMsgDeadLetterChatType(a)),
+          !0)
+        : (await o("WAWebInboundMsgDeadLetter").replaceWithPlaceholder(
+              i,
+              n,
+              {
+                confirmWrites: re,
+                isStopped: fe,
+                isStorageFull: Mt,
+                maxAttempts: y,
+                toCallerHandles: ft,
+                toDrainWrite: _t,
+              },
+              {
+                chatType: a,
+                errorName: (r = Q.get(t.queueId)) != null ? r : "unknown",
+              },
+            ))
+          ? ((await bt(e, [t])) &&
+              (o("WAWebInboundMsgQueueODS").logInboundMsgDeadLetter(),
+              o("WAWebInboundMsgQueueODS").logInboundMsgDeadLetterChatType(a)),
+            !0)
           : !1;
     }
-    async function At(e, t) {
-      var n = t < 2 * L ? await Ot(e) : null;
-      return n != null && !(await qt(n, e.placeholder))
-        ? !1
-        : (o("WALogger")
-            .ERROR(
-              h ||
-                (h = babelHelpers.taggedTemplateLiteralLoose([
-                  "[inbound-msg-queue] dead-lettered a row after ",
-                  " attempts",
-                ])),
-              t,
-            )
-            .tags("messaging")
-            .sendLogs("inbound-msg-dead-letter"),
-          !0);
+    function zt(e) {
+      if (e.row.kind === "message" && e.row.isStatusStanza) return "status";
+      var t = e.chatKey;
+      return t == null
+        ? "other"
+        : (function (e) {
+            return e === "phoneUser" ||
+              e === "lidUser" ||
+              e === "msgrUser" ||
+              e === "interopUser" ||
+              e === "bot"
+              ? "individual"
+              : e === "group"
+                ? "group"
+                : e === "status"
+                  ? "status"
+                  : "other";
+          })(o("WAJids").interpretAndValidateJid(t).jidType);
     }
-    async function Ft(e, t, n) {
+    async function jt(e, t, n) {
       var r = n.handler;
-      (o("WALogger")
-        .ERROR(
-          y ||
-            (y = babelHelpers.taggedTemplateLiteralLoose([
-              "[inbound-msg-queue] dropping a ",
-              " row after ",
-              " attempts",
-            ])),
-          r,
-          L,
-        )
-        .tags("messaging")
-        .sendLogs("inbound-msg-dead-letter-stanza"),
-        await _t(e, [t]));
-    }
-    async function Ot(e) {
-      var t,
-        n = (t = await Bt(e)) != null ? t : await Wt(e);
-      if (n == null)
-        return (
-          o("WAWebInboundMsgQueueODS").logInboundMsgDeadLetterUndecodable(),
-          o("WALogger")
-            .ERROR(
-              C ||
-                (C = babelHelpers.taggedTemplateLiteralLoose([
-                  "[inbound-msg-queue] dropping a row that cannot be decoded",
-                ])),
-            )
-            .tags("messaging")
-            .sendLogs("inbound-msg-dead-letter-undecodable"),
-          null
-        );
-      try {
-        await o("WAWebProcessMsgInfoForLid").maybeProcessMsgInfoForLid({
-          entryPoint: "pq-handle-message",
-          msgInfo: n.msgInfo,
-          msgMeta: n.msgMeta,
-        });
-      } catch (e) {
+      return (
         o("WALogger")
-          .WARN(
-            b ||
-              (b = babelHelpers.taggedTemplateLiteralLoose([
-                "[inbound-msg-queue] could not resolve the chat of a dead-lettered row",
+          .ERROR(
+            h ||
+              (h = babelHelpers.taggedTemplateLiteralLoose([
+                "[inbound-msg-queue] dropping a ",
+                " row after ",
+                " attempts",
               ])),
+            r,
+            y,
           )
-          .catching(r("getErrorSafe")(e))
-          .tags("messaging");
-      }
-      return n;
-    }
-    async function Bt(e) {
-      try {
-        var t = await o("WAWebInboundMsgRowCodec").decodeInboundMsgRow(e),
-          n = t.input;
-        return { msgInfo: n.msgInfo, msgMeta: n.msgMeta };
-      } catch (e) {
-        return (
-          o("WALogger")
-            .WARN(
-              v ||
-                (v = babelHelpers.taggedTemplateLiteralLoose([
-                  "[inbound-msg-queue] dead-lettered row no longer parses",
-                ])),
-            )
-            .catching(r("getErrorSafe")(e))
-            .tags("messaging"),
-          null
-        );
-      }
-    }
-    async function Wt(e) {
-      try {
-        var t,
-          n,
-          a,
-          i = await o("WAWap").decodeStanza(e.stanza.slice(), function () {
-            return Promise.reject(r("err")("persisted stanza is compressed"));
-          }),
-          l = o("WAWebHandleMsgParser").incomingMsgParserForAckOnly.parse(i),
-          s = (t = l.success) == null ? void 0 : t.msgInfo;
-        if (s == null) return null;
-        o("WAWebInboundMsgRowCodec").applyInboundMsgIntakeState(s, e.intake);
-        var u = {
-          appdata: null,
-          isUnavailable: !1,
-          origin: null,
-          pollType: null,
-          rawTs: String(s.ts),
-          type:
-            (n = (a = l.success) == null ? void 0 : a.type) != null
-              ? n
-              : o("WAWebHandleMsgCommon").STANZA_MSG_TYPES.text,
-          urlNumber: !1,
-          urlText: !1,
-        };
-        return (
-          e.isGroupStatusStanza && (u.isGroupStatus = !0),
-          e.isStatusStanza && (u.isStatusStanza = !0),
-          { msgInfo: s, msgMeta: u }
-        );
-      } catch (e) {
-        return (
-          o("WALogger")
-            .WARN(
-              S ||
-                (S = babelHelpers.taggedTemplateLiteralLoose([
-                  "[inbound-msg-queue] dead-lettered row has no readable stanza",
-                ])),
-            )
-            .catching(r("getErrorSafe")(e))
-            .tags("messaging"),
-          null
-        );
-      }
-    }
-    async function qt(e, t) {
-      var n = e.msgInfo,
-        a = e.msgMeta;
-      try {
-        var i = st(n, !1),
-          l = i.flushedByCaller,
-          s = i.info,
-          u = await o(
-            "WAWebMessageProcessPlaceholder",
-          ).processPlaceholderMessage(
-            t == null
-              ? {
-                  msgInfo: s,
-                  msgMeta: a,
-                  placeholderType: o("WAWebHandleMsgTypes").PlaceholderType.E2E,
-                  type: o("WAWebMsgType").MSG_TYPE.CIPHERTEXT,
-                }
-              : o("WAWebInboundMsgRowPlaceholder").toPlaceholderParams(t, s, a),
-            {
-              callerHandles: ut(l, !1),
-              messageWriter: o("WAWebInboundMsgMessageWriter")
-                .drainMessageWriter,
-            },
-          );
-        await oe(u == null ? [] : [u.written]);
-      } catch (e) {
-        if (Lt(e)) throw e;
-        return (
-          o(
-            "WAWebInboundMsgQueueODS",
-          ).logInboundMsgDeadLetterPlaceholderFailed(),
-          o("WALogger")
-            .ERROR(
-              R ||
-                (R = babelHelpers.taggedTemplateLiteralLoose([
-                  "[inbound-msg-queue] the placeholder of a dead-lettered row failed",
-                ])),
-            )
-            .catching(r("getErrorSafe")(e))
-            .tags("messaging")
-            .sendLogs("inbound-msg-dead-letter-placeholder-failed", {
-              sampling: F,
-            }),
-          !1
-        );
-      }
-      return !0;
-    }
-    function Ut() {
-      return o("TaskScheduler").taskScheduler(
-        "waweb-inbound-msg-drain",
-        { concurrency: 1, detached: !0, promotionTimeoutMs: P },
-        w,
+          .tags("messaging")
+          .sendLogs("inbound-msg-dead-letter-stanza"),
+        bt(e, [t])
       );
     }
-    ((l.startInboundMsgDrain = ne),
-      (l.stopInboundMsgDrain = re),
-      (l.onInboundMsgCommitted = ae),
-      (l.hasUndrainedInboundMsgs = se),
-      (l.waitForInboundMsgDrainIdle = ue),
-      (l.waitForInboundMsgStartupChatsDrained = ce),
-      (l.pauseInboundMsgDrainUntilMainStreamReady = de));
+    function Kt() {
+      return o("TaskScheduler").taskScheduler(
+        "waweb-inbound-msg-drain",
+        { concurrency: 1, detached: !0, promotionTimeoutMs: I },
+        x,
+      );
+    }
+    ((l.startInboundMsgDrain = te),
+      (l.stopInboundMsgDrain = ne),
+      (l.onInboundMsgCommitted = oe),
+      (l.hasUndrainedInboundMsgs = le),
+      (l.waitForInboundMsgDrainIdle = se),
+      (l.hasUndrainedInboundMsgsForChats = ue),
+      (l.waitForInboundMsgChatDrained = ce),
+      (l.promoteInboundMsgStartupChats = me),
+      (l.pauseInboundMsgDrainUntilMainStreamReady = pe));
   },
   98,
 );

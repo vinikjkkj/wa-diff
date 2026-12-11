@@ -19,8 +19,9 @@ __d(
         o("WAWebInboundMsgQueueRow").InboundRowDrainRule
           .AFTER_OFFLINE_DELIVERY_END,
       ],
-      u = null;
-    function c(e, t) {
+      u = null,
+      c = !1;
+    function d(e, t) {
       return o("WAWebLazyPersistedQueue")
         .whenPersistedQueuesReadyDuringResume(e)
         .then(async function () {
@@ -30,12 +31,12 @@ __d(
               var t = e.queueId;
               return t;
             }),
-            d,
+            m,
           ),
             await o("WAWebInboundMsgQueueDef").INBOUND_MSG_QUEUE.put(t));
         });
     }
-    async function d(e) {
+    async function m(e) {
       var t = new Set(e),
         n = [].concat(e).sort(),
         r = n[0],
@@ -55,26 +56,26 @@ __d(
         return t.has(n);
       }).length;
     }
-    function m(e, t) {
+    function p(e, t) {
       return o("WAWebLazyPersistedQueue")
         .whenPersistedQueuesReadyDuringResume(e)
         .then(function () {
           return o("WAWebInboundMsgQueueDef").INBOUND_MSG_QUEUE.put(t);
         });
     }
-    function p(e, t) {
+    function _(e, t) {
       return o("WAWebLazyPersistedQueue")
         .whenPersistedQueuesReadyDuringResume(e)
         .then(function () {
           return o("WAWebInboundMsgQueueDef").INBOUND_MSG_QUEUE.ack(t);
         });
     }
-    function _(e, t, n, r, a) {
+    function f(e, t, n, r, a) {
       return o("WAWebLazyPersistedQueue")
         .whenPersistedQueuesReadyDuringResume(e)
         .then(function () {
           return o("WAWebInboundMsgQueueGating").isWAWebPersistedQueueEnabled()
-            ? v(
+            ? R(
                 function (e, n) {
                   return o(
                     "WAWebInboundMsgQueueDef",
@@ -97,14 +98,14 @@ __d(
               );
         });
     }
-    function f(e, t, n, r, a) {
+    function g(e, t, n, r, a) {
       return o("WAWebLazyPersistedQueue")
         .whenPersistedQueuesReadyDuringResume(e)
         .then(function () {
-          return C(t, n, r, a, new Map());
+          return v(t, n, r, a, new Map());
         });
     }
-    function g(e, t) {
+    function h(e, t) {
       var n = u;
       return n == null || (t != null && t >= n)
         ? Promise.resolve([])
@@ -133,10 +134,13 @@ __d(
             e,
           );
     }
-    function h(e) {
+    function y() {
+      return c && u == null;
+    }
+    function C(e) {
       return u != null && e <= u;
     }
-    function y() {
+    function b() {
       var t = o("QPLFlow").startQPLFlow(
         o("WAWebPersistedQueueQpl").PERSISTED_QUEUE_EVENT,
         {
@@ -157,7 +161,7 @@ __d(
               order: "desc",
             }),
             n = e[0];
-          u = n == null ? void 0 : n.queueId;
+          ((u = n == null ? void 0 : n.queueId), (c = !0));
         })
         .then(o("WAWebBoolFunc").returnTrue, function (t) {
           return (
@@ -175,23 +179,23 @@ __d(
           );
         });
     }
-    async function C(e, t, n, r, a) {
+    async function v(e, t, n, r, a) {
       if (e.length === 0 || n <= 0) return a;
       var i = e[0],
         l = babelHelpers.arrayLikeToArray(e).slice(1),
         s = o("WAWebInboundMsgQueueGating").isWAWebPersistedQueueEnabled()
-          ? await v(
+          ? await R(
               function (e, n) {
-                return S(i, t, e, n);
+                return L(i, t, e, n);
               },
               n,
               r,
               null,
             )
-          : await b(i, t, { filter: r, limit: n, order: "asc" });
-      return (a.set(i, s), C(l, t, n - s.length, r, a));
+          : await S(i, t, { filter: r, limit: n, order: "asc" });
+      return (a.set(i, s), v(l, t, n - s.length, r, a));
     }
-    function b(e, t, n) {
+    function S(e, t, n) {
       var r = t.before,
         a = t.upTo;
       return r != null
@@ -212,7 +216,7 @@ __d(
               n,
             );
     }
-    async function v(e, t, n, r, o, a) {
+    async function R(e, t, n, r, o, a) {
       (o === void 0 && (o = null), a === void 0 && (a = []));
       var i = t - a.length,
         l = await e(o, i),
@@ -223,9 +227,9 @@ __d(
         s.length >= t ||
         (r == null ? void 0 : r()) === !0
         ? s
-        : v(e, t, n, r, u.queueId, s);
+        : R(e, t, n, r, u.queueId, s);
     }
-    function S(e, t, n, r) {
+    function L(e, t, n, r) {
       var a = t.before,
         i = t.upTo,
         l = a != null ? a : i;
@@ -259,14 +263,15 @@ __d(
                 r,
               );
     }
-    ((l.putNewInboundMsgs = c),
-      (l.putInboundMsgs = m),
-      (l.ackInboundMsgs = p),
-      (l.readInboundMsgs = _),
-      (l.readInboundMsgsForChats = f),
-      (l.readLeftoverInboundMsgs = g),
-      (l.isLeftoverInboundMsg = h),
-      (l.preloadInboundMsgQueue = y));
+    ((l.putNewInboundMsgs = d),
+      (l.putInboundMsgs = p),
+      (l.ackInboundMsgs = _),
+      (l.readInboundMsgs = f),
+      (l.readInboundMsgsForChats = g),
+      (l.readLeftoverInboundMsgs = h),
+      (l.hasConfirmedNoLeftoverInboundMsgs = y),
+      (l.isLeftoverInboundMsg = C),
+      (l.preloadInboundMsgQueue = b));
   },
   98,
 );

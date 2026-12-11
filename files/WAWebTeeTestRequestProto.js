@@ -26,9 +26,7 @@ __d(
           testRequest: {
             message: a,
             maxTokens: r,
-            config_overrides: new Map([
-              ["test_case", { stringConfigValue: l }],
-            ]),
+            configOverrides: new Map([["test_case", { stringConfigValue: l }]]),
           },
         })
         .readByteArrayView();

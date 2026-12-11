@@ -373,7 +373,12 @@ __d(
           o("WAWebHandleMsgError").MessageProtobufMismatchErrorCode
             .INVALID_APPDATA_STANZA
         )
-          q(l == null ? void 0 : l.appdata, c.type, a);
+          q({
+            appdata: l == null ? void 0 : l.appdata,
+            msgType: c.type,
+            msgSubtype: c.subtype,
+            hasParsedSenderKey: a,
+          });
         else if (d != null)
           throw new (o("WAWebHandleMsgError").MessageProtobufMismatchError)(
             d.errorCode,
@@ -490,7 +495,11 @@ __d(
         );
       }
     }
-    function q(e, t, n) {
+    function q(e) {
+      var t = e.appdata,
+        n = e.hasParsedSenderKey,
+        a = e.msgSubtype,
+        i = e.msgType;
       if (
         (o("WALogger")
           .WARN(
@@ -498,11 +507,13 @@ __d(
               (y = babelHelpers.taggedTemplateLiteralLoose([
                 "appdata ",
                 " does not match payload ",
+                "; subtype=",
                 "; hasParsedSenderKey=",
                 "",
               ])),
-            e != null ? e : "",
-            t,
+            t != null ? t : "",
+            i,
+            a != null ? a : "none",
             n != null ? n : "unknown",
           )
           .sendLogs("appdata-mismatch", { sampling: 0.01 }),
@@ -634,7 +645,13 @@ __d(
                     .EphemeralSyncResponse ||
                   t.subtype ===
                     o("WAWebCommonMsgSubtypeTypes").MsgSubtype
-                      .BotMemuOnboarding))
+                      .BotMemuOnboarding ||
+                  t.subtype ===
+                    o("WAWebCommonMsgSubtypeTypes").MsgSubtype
+                      .HatchMetadataSync ||
+                  t.subtype ===
+                    o("WAWebCommonMsgSubtypeTypes").MsgSubtype
+                      .BizAIMetadataSync))
             );
           },
           errorCode: L.MessageProtobufMismatchErrorCode.INVALID_APPDATA_STANZA,
@@ -728,7 +745,12 @@ __d(
               : n
             ).messageHistoryNotice != null
           ) &&
-          q(a, o("WAWebMsgType").MSG_TYPE.QUARANTINED);
+          q({
+            appdata: a,
+            msgType: o("WAWebMsgType").MSG_TYPE.QUARANTINED,
+            msgSubtype: null,
+            hasParsedSenderKey: null,
+          });
       }
     }
     function Q(e, t, n) {

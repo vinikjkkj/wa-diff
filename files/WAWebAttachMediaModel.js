@@ -11,6 +11,7 @@ __d(
     "WAWebAttachMediaGetters",
     "WAWebBaseModel",
     "WAWebChatGetters",
+    "WAWebCreateMediaBlobUrl",
     "WAWebFileUtils",
     "WAWebHDMediaUtils",
     "WAWebMediaDataUtils",
@@ -283,6 +284,7 @@ __d(
                           ])),
                         b,
                       ),
+                      t.trigger("quality-switch-export-timed-out", t),
                       (t.isEditedExportStale = !1)));
               }, b)));
           }),
@@ -520,8 +522,12 @@ __d(
                   b = C.documentPreview,
                   v =
                     C.mediaBlob instanceof r("WAWebMediaOpaqueData")
-                      ? window.URL.createObjectURL(C.mediaBlob.forceToBlob())
-                      : window.URL.createObjectURL(C.mediaBlob),
+                      ? o("WAWebCreateMediaBlobUrl").createMediaBlobUrl(
+                          C.mediaBlob.forceToBlob(),
+                        )
+                      : o("WAWebCreateMediaBlobUrl").createMediaBlobUrl(
+                          C.mediaBlob,
+                        ),
                   S = {
                     file: C.mediaBlob,
                     fullPreview: v,

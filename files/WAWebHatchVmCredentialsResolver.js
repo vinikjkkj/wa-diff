@@ -4,6 +4,7 @@ __d(
     "WALogger",
     "WAWebBoolFunc",
     "WAWebHatchAuthCredentials",
+    "WAWebHatchVmConnectTimeline",
     "WAWebHatchVmFetcher",
     "justknobx",
   ],
@@ -220,26 +221,30 @@ __d(
                 detail: "Confidential access was turned off during the resolve",
                 kind: "failure",
               };
-            var o = I(r),
-              a = M(r),
-              i = {
-                credentials: o,
+            var a = I(r);
+            o("WAWebHatchVmConnectTimeline").noteHatchVmWakeTimeline(
+              a,
+              t.wakeTimeline,
+            );
+            var i = M(r),
+              l = {
+                credentials: a,
                 expiresAtMs: r.notaryExpiresAtMs,
-                slowWake: a,
+                slowWake: i,
               };
             return (
-              (this.$3 = i),
+              (this.$3 = l),
               (this.$6 = null),
               t.wake.then(function (t) {
                 t.kind !== "ok" &&
-                  e.$3 === i &&
-                  !e.$5.has(o) &&
-                  ((e.$3 = null), (e.$6 = i));
+                  e.$3 === l &&
+                  !e.$5.has(a) &&
+                  ((e.$3 = null), (e.$6 = l));
               }),
               {
-                credentials: o,
+                credentials: a,
                 kind: "ok",
-                slowWake: a,
+                slowWake: i,
                 wakeBeforeDial: t.wakeBeforeDial,
               }
             );
@@ -390,9 +395,11 @@ __d(
               a = t.isForced,
               i = t.token,
               l = this.$8,
-              s = (e = this.$18.get(r.vmId)) != null ? e : this.$38(i, r.vmId);
+              s = (e = this.$18.get(r.vmId)) != null ? e : this.$38(i, r.vmId),
+              u = s.wake,
+              c = s.wakeTimeline;
             return (
-              s.then(function (e) {
+              u.then(function (e) {
                 return n.$39({
                   epoch: l,
                   generation: o,
@@ -401,18 +408,32 @@ __d(
                   woke: e,
                 });
               }),
-              { entry: r, kind: "ok", wake: s, wakeBeforeDial: "requested" }
+              {
+                entry: r,
+                kind: "ok",
+                wake: u,
+                wakeBeforeDial: "requested",
+                wakeTimeline: c,
+              }
             );
           }),
           (n.$38 = function (t, n) {
             var e = this,
-              r = this.$7.wake(t, n).catch(function () {
+              r = {
+                startedAtMs: o(
+                  "WAWebHatchVmConnectTimeline",
+                ).hatchVmTimelineNow(),
+                settled: null,
+              },
+              a = this.$7.wake(t, n).catch(function () {
                 return S;
-              });
+              }),
+              i = { wake: a, wakeTimeline: { source: "shared", timing: r } };
             return (
-              this.$18.set(n, r),
-              r.then(function (t) {
-                (e.$18.get(n) === r && e.$18.delete(n),
+              this.$18.set(n, i),
+              a.then(function (t) {
+                (o("WAWebHatchVmConnectTimeline").settleHatchVmWakeTiming(r, t),
+                  e.$18.get(n) === i && e.$18.delete(n),
                   (t.kind === "failure" || t.kind === "not_found") &&
                     o("WALogger")
                       .WARN(
@@ -423,7 +444,7 @@ __d(
                       )
                       .sendLogs("hatch-vm-credentials-wake-failed"));
               }),
-              r
+              { wake: a, wakeTimeline: { source: "sent", timing: r } }
             );
           }),
           (n.$33 = function (t, n) {

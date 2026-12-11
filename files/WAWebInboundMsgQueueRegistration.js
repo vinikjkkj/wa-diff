@@ -16,13 +16,20 @@ __d(
     "WAWebOneQueue",
   ],
   function (t, n, r, o, a, i, l) {
-    var e;
-    async function s() {
+    var e,
+      s = null;
+    async function u(e) {
       if (
-        (o("WAWebInboundMsgPersistedQueueAdapter").setInboundMsgQueueStop(u),
+        (o("WAWebInboundMsgPersistedQueueAdapter").setInboundMsgQueueStop(c),
+        o(
+          "WAWebInboundMsgQueuePref",
+        ).consumeInboundMsgSignalStateHeldFromPriorSession() &&
+          o(
+            "WAWebInboundMsgQueueODS",
+          ).logInboundMsgStartedAfterSignalStateHeld(),
         !o("WAWebInboundMsgQueueGating").isWAWebPersistedQueueEnabled())
       ) {
-        m();
+        h();
         return;
       }
       if (!(await o("WAWebInboundMsgQueueStore").preloadInboundMsgQueue())) {
@@ -38,13 +45,12 @@ __d(
       (await o(
         "WAWebInboundMsgLeftoverLidPnMappings",
       ).learnLeftoverInboundMsgLidPnMappings(),
-        await d(),
-        o("WAWebInboundMsgDrain").startInboundMsgDrain(),
+        await g(e == null ? void 0 : e.isMainScreenStorageRestored),
         o(
           "WAWebInboundMsgPersistedQueueAdapter",
         ).settleInboundMsgQueueRegistration());
     }
-    function u() {
+    function c() {
       (o("WALogger")
         .LOG(
           e ||
@@ -53,23 +59,70 @@ __d(
             ])),
         )
         .tags("messaging"),
+        s == null || s(),
+        (s = null),
         o("WAWebInboundMsgQueueGating").isWAWebPersistedQueueEnabled() &&
           o("WAWebInboundMsgPersistedQueue").stopInboundMsgCommits(),
         o("WAWebInboundMsgDrain").stopInboundMsgDrain());
     }
-    function c() {
+    function d(e) {
+      if (
+        (e == null ? void 0 : e()) === !0 ||
+        o("WAWebBackendEventBus").BackendEventBus.isOfflineDeliveryEnd
+      ) {
+        o("WAWebInboundMsgDrain").startInboundMsgDrain();
+        return;
+      }
+      var t = function () {
+        (s == null || s(),
+          (s = null),
+          o("WAWebInboundMsgDrain").startInboundMsgDrain());
+      };
+      ((s = function () {
+        var e;
+        ((e = o("WAWebBackendEventBus")).BackendEventBus.off(
+          e.BackendEvent.MAIN_SCREEN_STORAGE_RESTORED,
+          t,
+        ),
+          e.BackendEventBus.off(e.BackendEvent.OFFLINE_DELIVERY_END, t));
+      }),
+        o("WAWebBackendEventBus").BackendEventBus.once(
+          o("WAWebBackendEventBus").BackendEvent.MAIN_SCREEN_STORAGE_RESTORED,
+          t,
+        ),
+        o("WAWebBackendEventBus").BackendEventBus.onceOfflineDeliveryEnd(t));
+    }
+    function m() {
+      s != null &&
+        (s(), (s = null), o("WAWebInboundMsgDrain").startInboundMsgDrain());
+    }
+    function p() {
+      return (
+        m(),
+        o("WAWebInboundMsgPersistedQueue").waitForEarlierInboundMsgs()
+      );
+    }
+    function _(e) {
+      return o("WAWebInboundMsgPersistedQueue").hasEarlierInboundMsgsForChats(e)
+        ? (m(),
+          o("WAWebInboundMsgPersistedQueue").waitForEarlierInboundMsgsForChats(
+            e,
+          ))
+        : Promise.resolve();
+    }
+    function f() {
       o("WAWebInboundMsgDrain").hasUndrainedInboundMsgs() ||
         o("WAWebInboundMsgQueuePref").clearInboundMsgQueueMayHaveRows();
     }
-    function d() {
+    function g(e) {
       return o("WAWebOneQueue")
         .getWAWebOneQueue()
         .enqueue(
           async function () {
-            var e = !o(
+            var t = !o(
               "WAWebInboundMsgPersistedQueueAdapter",
             ).hasInboundMsgQueueRegistrationTimedOut();
-            (e &&
+            (t &&
               o("WAWebInboundMsgQueuePref").markInboundMsgQueueMayHaveRows(),
               o(
                 "WAWebInboundMsgMessageWriter",
@@ -83,19 +136,35 @@ __d(
                 o("WAWebOneQueue").hasQueuedOneQueueTasks,
               ),
               o(
+                "WAWebInboundMsgPersistedQueue",
+              ).setInboundMsgCommitRetryTrigger(function () {
+                return o("WAWebOneQueue")
+                  .getWAWebOneQueue()
+                  .enqueue(
+                    function () {
+                      return Promise.resolve();
+                    },
+                    {
+                      flush: !0,
+                      operationType: "wa_web_inbound_msg_commit_retry",
+                    },
+                  );
+              }),
+              d(e),
+              o(
                 "WAWebInboundMsgPersistedQueueAdapter",
               ).setInboundMsgPersistedQueueHooks({
                 flushable: o("WAWebInboundMsgPersistedQueue")
                   .inboundMsgPersistedQueueFlushable,
                 hasUnflushedWork: o("WAWebInboundMsgPersistedQueue")
                   .hasUnflushedInboundMsgs,
-                intake: e ? o("WAWebInboundMsgIntake").intakeInboundMsg : null,
+                intake: t ? o("WAWebInboundMsgIntake").intakeInboundMsg : null,
                 sendReceipts: o("WAWebInboundMsgPersistedQueue")
                   .sendCommittedInboundMsgReceipts,
-                waitForDrainIdle: o("WAWebInboundMsgPersistedQueue")
-                  .waitForEarlierInboundMsgs,
-                waitForStartupChatsDrained: o("WAWebInboundMsgDrain")
-                  .waitForInboundMsgStartupChatsDrained,
+                waitForChatDrained: _,
+                waitForDrainIdle: p,
+                promoteStartupChats: o("WAWebInboundMsgDrain")
+                  .promoteInboundMsgStartupChats,
                 pauseDrainUntilMainStreamReady: o("WAWebInboundMsgDrain")
                   .pauseInboundMsgDrainUntilMainStreamReady,
               }));
@@ -103,12 +172,12 @@ __d(
           { flush: !1, operationType: "wa_web_inbound_msg_queue_registration" },
         );
     }
-    function m() {
+    function h() {
       var e = function () {
         o("WAWebInboundMsgQueueStore")
           .preloadInboundMsgQueue()
           .then(function () {
-            o("WAWebInboundMsgDrain").startInboundMsgDrain(c);
+            o("WAWebInboundMsgDrain").startInboundMsgDrain(f);
           });
       };
       if (o("WAWebBackendEventBus").BackendEventBus.isOfflineDeliveryEnd) {
@@ -117,7 +186,7 @@ __d(
       }
       o("WAWebBackendEventBus").BackendEventBus.onceOfflineDeliveryEnd(e);
     }
-    l.registerInboundMsgQueue = s;
+    l.registerInboundMsgQueue = u;
   },
   98,
 );

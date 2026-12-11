@@ -39,26 +39,30 @@ __d(
       );
     }
     function h(t) {
-      return e.has(t.apply) || e.has(t.undo);
+      var n = e.get(t);
+      return (n == null ? void 0 : n.action) === "apply" ? n : null;
     }
-    function y(e, t) {
-      var n = c.get(e);
-      return (n == null && c.set(e, t), (n != null ? n : t) === t);
+    function y(t) {
+      return e.has(t.apply) || e.has(t.undo);
     }
     function C(e, t) {
       var n = c.get(e);
-      return n != null && n !== t;
+      return (n == null && c.set(e, t), (n != null ? n : t) === t);
     }
     function b(e, t) {
+      var n = c.get(e);
+      return n != null && n !== t;
+    }
+    function v(e, t) {
       (d.set(e, t),
         m.forEach(function (e) {
           return e();
         }));
     }
-    function v(e) {
+    function S(e) {
       return d.get(e);
     }
-    function S(e) {
+    function R(e) {
       return (
         m.add(e),
         function () {
@@ -66,10 +70,10 @@ __d(
         }
       );
     }
-    function R() {
+    function L() {
       (p.clear(), e.clear(), s.clear(), c.clear(), d.clear());
     }
-    function L(e) {
+    function E(e) {
       var t = r("emptyFunction"),
         n = function () {
           t();
@@ -83,13 +87,48 @@ __d(
         },
       );
       return (
-        k.add(e),
+        D.add(e),
         function () {
-          (a(), t(), k.delete(e));
+          (a(), t(), D.delete(e));
         }
       );
     }
-    function E(e, t) {
+    function k(e) {
+      var t = r("emptyFunction"),
+        n = function () {
+          var n;
+          t();
+          var a = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway();
+          t =
+            a.status === "OK" &&
+            (n =
+              a.gateway.subscribeToShimmer == null
+                ? void 0
+                : a.gateway.subscribeToShimmer(e)) != null
+              ? n
+              : r("emptyFunction");
+        };
+      n();
+      var a = o("LWIMAIBAFormGateway").subscribeToLWIMAIBAFormGateways(
+        function () {
+          (n(), e());
+        },
+      );
+      return function () {
+        (a(), t());
+      };
+    }
+    function I(e) {
+      var t = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway(),
+        n = t.status === "OK" ? t.gateway.isShimmering : null;
+      return (
+        n != null &&
+        e.some(function (e) {
+          return n(e);
+        })
+      );
+    }
+    function T(e, t) {
       var n,
         r = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway(),
         a = r.status === "OK" ? r.gateway : null;
@@ -108,8 +147,8 @@ __d(
         ? "null"
         : JSON.stringify(i != null ? i : null);
     }
-    var k = new Set();
-    function I(e, t, n, r) {
+    var D = new Set();
+    function x(e, t, n, r) {
       var o;
       (p.set(t, {
         form: e,
@@ -121,18 +160,18 @@ __d(
             : r,
         snapshot: n,
       }),
-        k.forEach(function (e) {
+        D.forEach(function (e) {
           return e();
         }));
     }
-    function T(e) {
+    function $(e) {
       return e.status !== "refused" &&
         e.field === "goal" &&
         e.budgetSideEffect != null
         ? e.budgetSideEffect.toMinor
         : null;
     }
-    function D(e) {
+    function P(e) {
       var t = e.adAccountData;
       return o("Currency").getOffset(
         t != null &&
@@ -143,7 +182,7 @@ __d(
           : "",
       );
     }
-    function x(e, t) {
+    function N(e, t) {
       var n = e.budgetData;
       if (n == null || typeof n != "object" || Array.isArray(n)) return null;
       var r = n.budget_minor;
@@ -155,7 +194,7 @@ __d(
           ? o("parseLWIFormProposal").toLWIMinorUnits(a.amount, t)
           : null;
     }
-    function $(e, t) {
+    function M(e, t) {
       var n = e.budgetData,
         r = t.budgetData;
       if (
@@ -195,21 +234,21 @@ __d(
             }),
           });
     }
-    var P = new Set([
+    var w = new Set([
       "hasSimilarAdvertiserBudgetRecommendationFetchSucceeded",
       "similarAdvertiserBudget",
       "similarAdvertiserConversion",
       "zeroOutcomesBudget",
     ]);
-    function N(e) {
+    function A(e) {
       return Object.fromEntries(
         Object.entries(e).filter(function (e) {
           var t = e[0];
-          return !P.has(t);
+          return !w.has(t);
         }),
       );
     }
-    function M(e, t, n) {
+    function F(e, t, n) {
       var r, o;
       try {
         o = JSON.parse(t);
@@ -225,20 +264,20 @@ __d(
         Array.isArray(a)
       )
         return !1;
-      var i = JSON.stringify(N(a));
-      if (JSON.stringify(N(e.spec)) === i) return !0;
-      if (n == null || x(e.spec, D(e.spec)) !== n || x(a, D(a)) === n)
+      var i = JSON.stringify(A(a));
+      if (JSON.stringify(A(e.spec)) === i) return !0;
+      if (n == null || N(e.spec, P(e.spec)) !== n || N(a, P(a)) === n)
         return !1;
-      var l = $(e.spec, a);
-      return l != null && JSON.stringify(N(l)) === i;
+      var l = M(e.spec, a);
+      return l != null && JSON.stringify(A(l)) === i;
     }
-    function w(e, t) {
+    function O(e, t) {
       var n = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway(),
         a = n.status === "OK" && n.gateway.form === e ? n.gateway : null;
       if (a == null) return !1;
       try {
         var i = a.getSanitizedSpec();
-        return i == null ? !1 : (I(e, t, JSON.stringify(i)), !0);
+        return i == null ? !1 : (x(e, t, JSON.stringify(i)), !0);
       } catch (e) {
         return (
           r("FBLogger")("maiba_lwi_form_sync").mustfix(
@@ -249,7 +288,7 @@ __d(
         );
       }
     }
-    function A(e, t) {
+    function B(e, t) {
       var n = p.get(t);
       if (n == null || n.form !== e) return !1;
       var r = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway(),
@@ -263,22 +302,22 @@ __d(
       }
       return i == null || JSON.stringify(i) === n.snapshot
         ? !1
-        : !M(i, n.snapshot, n.sideEffectBudgetToMinor);
+        : !F(i, n.snapshot, n.sideEffectBudgetToMinor);
     }
-    function F(e) {
+    function W(e) {
       var t = p.get(e);
-      return t == null ? !1 : A(t.form, e);
+      return t == null ? !1 : B(t.form, e);
     }
-    function O(e, t) {
+    function q(e, t) {
       var n = window.setTimeout(e, t);
       return function () {
         return window.clearTimeout(n);
       };
     }
-    var B = 250,
-      W = 3e3;
-    function q(e, t, n, a) {
-      n === void 0 && (n = O);
+    var U = 250,
+      V = 3e3;
+    function H(e, t, n, a) {
+      n === void 0 && (n = q);
       var i = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway(),
         l = i.status === "OK" && i.gateway.form === e ? i.gateway : null;
       if (l != null) {
@@ -302,25 +341,25 @@ __d(
           p = r("emptyFunction"),
           _ = r("emptyFunction"),
           f = function () {
-            d || ((d = !0), m(), p(), _(), c() && I(e, t, s, a));
+            d || ((d = !0), m(), p(), _(), c() && x(e, t, s, a));
           },
           g = function () {
             ((s = u()), f());
           };
-        ((m = n(g, B)),
+        ((m = n(g, U)),
           (p = n(function () {
             ((s = u()), f());
-          }, W)),
+          }, V)),
           (_ = l.subscribe(function () {
             if (!c()) {
               f();
               return;
             }
-            ((s = u()), m(), (m = n(g, B)));
+            ((s = u()), m(), (m = n(g, U)));
           })));
       }
     }
-    function U(t, n, r) {
+    function G(t, n, r) {
       var a,
         i = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway(),
         l = i.status === "OK" && i.gateway.form === t ? i.gateway : null,
@@ -346,22 +385,25 @@ __d(
     ((l.rememberLWIFormProposalResult = _),
       (l.markLWIFormProposalDismissed = f),
       (l.wasLWIFormProposalDismissed = g),
-      (l.wasLWIFormProposalHandled = h),
-      (l.claimLWIDirectProposal = y),
-      (l.isLWIDirectProposalClaimedByAnother = C),
-      (l.rememberLWIDirectFallback = b),
-      (l.getLWIDirectFallback = v),
-      (l.subscribeToLWIDirectFallbacks = S),
-      (l.resetLWIFormProposalResultsForTest = R),
-      (l.subscribeToLWIFormProposalForm = L),
-      (l.readLWIFormProposalForm = E),
-      (l.rememberLWIFormApplySnapshot = I),
-      (l.getLWIApplySideEffectBudgetToMinor = T),
-      (l.refreshLWIFormApplySnapshot = w),
-      (l.isLWIFormDirtySinceApply = A),
-      (l.isLWIApplySnapshotDirty = F),
-      (l.captureLWIFormApplySnapshot = q),
-      (l.getStoredLWIFormProposalResult = U));
+      (l.getRememberedLWIFormProposalApply = h),
+      (l.wasLWIFormProposalHandled = y),
+      (l.claimLWIDirectProposal = C),
+      (l.isLWIDirectProposalClaimedByAnother = b),
+      (l.rememberLWIDirectFallback = v),
+      (l.getLWIDirectFallback = S),
+      (l.subscribeToLWIDirectFallbacks = R),
+      (l.resetLWIFormProposalResultsForTest = L),
+      (l.subscribeToLWIFormProposalForm = E),
+      (l.subscribeToLWIFormShimmer = k),
+      (l.isLWIFormShimmering = I),
+      (l.readLWIFormProposalForm = T),
+      (l.rememberLWIFormApplySnapshot = x),
+      (l.getLWIApplySideEffectBudgetToMinor = $),
+      (l.refreshLWIFormApplySnapshot = O),
+      (l.isLWIFormDirtySinceApply = B),
+      (l.isLWIApplySnapshotDirty = W),
+      (l.captureLWIFormApplySnapshot = H),
+      (l.getStoredLWIFormProposalResult = G));
   },
   98,
 );

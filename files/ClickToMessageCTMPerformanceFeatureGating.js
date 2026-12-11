@@ -168,10 +168,11 @@ __d(
         )
       );
     }
-    function R(e, t, n, r) {
-      return (
-        S(e, n, r) && o("AdsGetDefaultIceBreakers").getInboxFAQs(t).length > 0
-      );
+    function R(e, t, n, r, a) {
+      return a !== void 0
+        ? L(e, a, n, r)
+        : S(e, n, r) &&
+            o("AdsGetDefaultIceBreakers").getInboxFAQs(t).length > 0;
     }
     function L(e, t, n, r) {
       return (

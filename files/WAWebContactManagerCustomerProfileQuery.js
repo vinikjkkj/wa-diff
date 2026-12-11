@@ -5,6 +5,7 @@ __d(
     "WAWebContactManagerCustomerProfileQuery.graphql",
     "WAWebContactManagerCustomerProfilesQuery",
     "WAWebCustomerManagerCustomerProfileDecoders",
+    "WAWebCustomerManagerMissingContainerError",
     "WAWebCustomerManagerProfileRequest",
     "WAWebCustomerOrderPreferences",
     "WAWebCustomerProfileBirthday",
@@ -50,7 +51,9 @@ __d(
           },
         );
       if (d == null || d.xfb_wa_customer_profile === void 0)
-        throw r("err")(
+        throw new (o(
+          "WAWebCustomerManagerMissingContainerError",
+        ).CustomerManagerMissingContainerError)(
           "[CustomerManager] fetchCustomerProfile: incomplete response",
         );
       var m = d.xfb_wa_customer_profile;

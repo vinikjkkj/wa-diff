@@ -1,9 +1,11 @@
 __d(
   "WAWebHatchJarvisCopyText",
   [
+    "WAWebHatchJarvisMarkdownText",
     "WAWebHatchJarvisPayload",
     "WAWebHatchJarvisRender",
     "WAWebHatchJarvisReplyGate",
+    "WAWebHatchJarvisWidgets",
     "WAWebHatchShoppingData",
     "WAWebMsgGetters",
     "WAWebMuseResponsePlainText",
@@ -24,35 +26,39 @@ __d(
       );
     }
     function s(e) {
-      var t = e.unifiedResponse;
-      if (t == null) return null;
-      var n = o("WAWebHatchJarvisReplyGate").getHatchJarvisDrawMode({
+      var t,
+        n = e.unifiedResponse;
+      if (n == null) return null;
+      var r = o("WAWebHatchJarvisReplyGate").getHatchJarvisDrawMode({
         chatId: e.id.remote,
         hasForwardedAttribution:
           o("WAWebMsgGetters").getForwardedAiBotMessageInfo(e) != null,
         isForwarded: o("WAWebMsgGetters").getIsForwarded(e),
         isFromMe: e.id.fromMe,
-        unifiedResponse: t,
+        unifiedResponse: n,
       });
-      if (n === "none") return null;
-      var r = o("WAWebHatchJarvisPayload").getHatchJarvisPayload(t);
-      if (r == null) return null;
-      var a = o("WAWebHatchJarvisRender").isHatchShoppingRenderable(
-          r,
-          e.id,
-          n === "forwarded",
+      if (r === "none") return null;
+      var a = o("WAWebHatchJarvisPayload").getHatchJarvisPayload(n);
+      if (a == null) return null;
+      var i =
+          ((t = a.presentation) == null ? void 0 : t.kind) !==
+            "shopping_cart" &&
+          o("WAWebHatchJarvisRender").isHatchShoppingRenderable(
+            a,
+            e.id,
+            r === "forwarded",
+          ),
+        l = o("WAWebHatchJarvisRender").buildHatchJarvisRender(
+          a,
+          n.response_id,
+          { readOnly: r === "forwarded", shoppingEnabled: i },
         ),
-        i = o("WAWebHatchJarvisRender").buildHatchJarvisRender(
-          r,
-          t.response_id,
-          { readOnly: n === "forwarded", shoppingEnabled: a },
-        ),
-        l = i.items,
-        s = i.unifiedResponse;
+        s = l.items,
+        c = l.unifiedResponse;
       return o("WAWebMuseResponsePlainText").getResponsePlainText(
-        s,
+        c,
         function (e) {
-          return u(l.get(e), a);
+          return u(s.get(e), i);
         },
       );
     }
@@ -101,8 +107,19 @@ __d(
               var u = n.list;
               return [u.title, u.subtitle]
                 .concat(
-                  u.rows.flatMap(function (e) {
-                    return [e.title, e.body, e.metaText];
+                  u.rows.flatMap(function (e, t) {
+                    var n, r, a;
+                    return [
+                      e.section !==
+                      ((n = u.rows[t - 1]) == null ? void 0 : n.section)
+                        ? e.section
+                        : null,
+                      o("WAWebHatchJarvisWidgets").hatchJarvisListRowTitle(e),
+                      e.body,
+                      (r = e.trailing) == null ? void 0 : r.primary,
+                      (a = e.trailing) == null ? void 0 : a.secondary,
+                      e.metaText,
+                    ];
                   }),
                 )
                 .filter(Boolean)
@@ -160,6 +177,35 @@ __d(
             ) {
               var _ = n.card;
               return _.body;
+            }
+            if (
+              ((typeof n == "object" && n !== null) ||
+                typeof n == "function") &&
+              n.type === "letter" &&
+              "letter" in n
+            ) {
+              var f = n.letter;
+              return [f.title, f.byline].filter(Boolean).join("\n");
+            }
+            if (
+              ((typeof n == "object" && n !== null) ||
+                typeof n == "function") &&
+              n.type === "idea_card" &&
+              "card" in n
+            ) {
+              var g = n.card;
+              return [g.title, g.summary].filter(Boolean).join("\n");
+            }
+            if (
+              ((typeof n == "object" && n !== null) ||
+                typeof n == "function") &&
+              n.type === "map" &&
+              "placesMarkdown" in n
+            ) {
+              var h = n.placesMarkdown;
+              return o(
+                "WAWebHatchJarvisMarkdownText",
+              ).getPlainTextFromJarvisMarkdown(h);
             }
             return "";
           })(e);

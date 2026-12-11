@@ -202,27 +202,26 @@ __d(
       },
     ];
     function R(e) {
-      var t = null;
-      t =
-        r(
-          "AdsAdgroupRecordAccessors",
-        ).creative.object_story_spec.link_data.call_to_action.value.app_destination.get(
-          e,
-        ) ||
-        r(
-          "AdsAdgroupRecordAccessors",
-        ).creative.object_story_spec.video_data.call_to_action.value.app_destination.get(
-          e,
-        ) ||
-        r(
-          "AdsAdgroupRecordAccessors",
-        ).creative.object_story_spec.photo_data.call_to_action.value.app_destination.get(
-          e,
+      var t =
+          r(
+            "AdsAdgroupRecordAccessors",
+          ).creative.object_story_spec.link_data.call_to_action.value.app_destination.get(
+            e,
+          ) ||
+          r(
+            "AdsAdgroupRecordAccessors",
+          ).creative.object_story_spec.video_data.call_to_action.value.app_destination.get(
+            e,
+          ) ||
+          r(
+            "AdsAdgroupRecordAccessors",
+          ).creative.object_story_spec.photo_data.call_to_action.value.app_destination.get(
+            e,
+          ),
+        n = e.getIn(
+          o("AdsUEditorUnifiedCreationAwarenessConstants")
+            .CALL_TO_ACTION_ASSET_FEED_SPEC,
         );
-      var n = e.getIn(
-        o("AdsUEditorUnifiedCreationAwarenessConstants")
-          .CALL_TO_ACTION_ASSET_FEED_SPEC,
-      );
       if (n != null) {
         if (t == null && n.size === 1) {
           var a;

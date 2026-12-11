@@ -562,7 +562,16 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function ue(e) {
+    function ue(e, t) {
+      o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
+        extraAttributes: { call_type: t, operation_source: "profile" },
+        surface: o("WAWebCustomerManagerWamLogging").viewSurface(e),
+        userActionTarget: "customer_manager_call_click",
+        userActionType: o("WAWebWamEnumSmbUserActionTypeEnum")
+          .SMB_USER_ACTION_TYPE_ENUM.CLICK,
+      });
+    }
+    function ce(e) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: { is_selected: e },
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
@@ -572,7 +581,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function ce(e) {
+    function de(e) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: { selected_count: e },
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
@@ -582,7 +591,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function de(e) {
+    function me(e) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: { selected_count: e },
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
@@ -592,7 +601,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function me(e) {
+    function pe(e) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: { selected_count: e },
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
@@ -602,7 +611,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function pe(e) {
+    function _e(e) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: { selected_count: e },
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
@@ -612,7 +621,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function _e(e) {
+    function fe(e) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         surface: o("WAWebCustomerManagerWamLogging").viewSurface(e),
         userActionTarget: o("WAWebCustomerManagerSMBUserJourneyTypes")
@@ -621,7 +630,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.VIEW,
       });
     }
-    function fe(e) {
+    function ge(e) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         surface: o("WAWebCustomerManagerWamLogging").viewSurface(e),
         userActionTarget: o("WAWebCustomerManagerSMBUserJourneyTypes")
@@ -630,7 +639,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.DISMISS,
       });
     }
-    function ge(e, t) {
+    function he(e, t) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: { from_view: e },
         surface: o("WAWebCustomerManagerWamLogging").viewSurface(e),
@@ -644,7 +653,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function he(e, t, n) {
+    function ye(e, t, n) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: { query_length: e, result_count: t },
         surface: o("WAWebCustomerManagerWamLogging").viewSurface(n),
@@ -654,7 +663,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.SEARCH,
       });
     }
-    function ye(e, t) {
+    function Ce(e, t) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: t,
         surface: o("WAWebCustomerManagerWamLogging").viewSurface(e),
@@ -663,7 +672,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.SEARCH,
       });
     }
-    function Ce(e, t, n) {
+    function be(e, t, n) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: {
           new_stage: t,
@@ -677,7 +686,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.EDIT,
       });
     }
-    function be(e) {
+    function ve(e) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: e,
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
@@ -687,7 +696,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.API,
       });
     }
-    function ve(e, t) {
+    function Se(e, t) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: t,
         surface: o("WAWebCustomerManagerWamLogging").viewSurface(e),
@@ -696,7 +705,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.VIEW,
       });
     }
-    function Se() {
+    function Re() {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
           .CUSTOMER_MANAGER_LIST,
@@ -705,7 +714,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function Re() {
+    function Le() {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
           .CUSTOMER_MANAGER_LIST,
@@ -714,7 +723,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function Le(e) {
+    function Ee(e) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: { dismiss_method: e },
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
@@ -724,7 +733,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.DISMISS,
       });
     }
-    function Ee(e) {
+    function ke(e) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         surface: o("WAWebCustomerManagerWamLogging").viewSurface(e),
         userActionTarget: "lists_editor",
@@ -732,7 +741,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.DISMISS,
       });
     }
-    function ke(e, t) {
+    function Ie(e, t) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: { direction: e, page_index: t },
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
@@ -742,7 +751,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function Ie() {
+    function Te() {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
           .CUSTOMER_MANAGER_ACTIONS_MENU,
@@ -750,7 +759,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.VIEW,
       });
     }
-    function Te(e) {
+    function De(e) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: { option: e },
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
@@ -760,7 +769,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.CLICK,
       });
     }
-    function De(e, t) {
+    function xe(e, t) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         extraAttributes: t,
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
@@ -770,7 +779,7 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.API,
       });
     }
-    function xe() {
+    function $e() {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
           .CUSTOMER_MANAGER_ACTIONS_MENU,
@@ -778,15 +787,40 @@ __d(
           .SMB_USER_ACTION_TYPE_ENUM.DISMISS,
       });
     }
-    function $e(e) {
+    function Pe(e, t) {
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
+        attribution: t,
         extraAttributes: e,
-        surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
-          .CUSTOMER_MANAGER_LIST,
+        surface: Me(e.operation_source),
         userActionTarget: "customer_manager_list_change",
+        userActionType: o("WAWebWamEnumSmbUserActionTypeEnum")
+          .SMB_USER_ACTION_TYPE_ENUM.CLICK,
+      });
+    }
+    function Ne(e, t) {
+      o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
+        attribution: t,
+        extraAttributes: e,
+        surface: Me(e.operation_source),
+        userActionTarget: "customer_manager_list_change_result",
         userActionType: o("WAWebWamEnumSmbUserActionTypeEnum")
           .SMB_USER_ACTION_TYPE_ENUM.WRITE,
       });
+    }
+    function Me(e) {
+      return e === "bulk_add_to_list" ||
+        e === "bulk_change_list" ||
+        e === "row_change_list"
+        ? o("WAWebWamEnumSurfaceType").SURFACE_TYPE.CUSTOMER_MANAGER_LIST
+        : e === "profile_change_list"
+          ? o("WAWebWamEnumSurfaceType").SURFACE_TYPE
+              .CUSTOMER_MANAGER_PROFILE_DRAWER
+          : (function () {
+              throw Error(
+                "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                  e,
+              );
+            })();
     }
     ((l.viewList = e),
       (l.viewListError = s),
@@ -844,29 +878,31 @@ __d(
       (l.dismissHeaderMenu = ie),
       (l.clickProfile = le),
       (l.clickChat = se),
-      (l.clickRowSelectCheckbox = ue),
-      (l.clickSelectAllCheckbox = ce),
-      (l.clickBulkAddToList = de),
-      (l.clickBulkAddToListPick = me),
-      (l.clickBulkSelectStage = pe),
-      (l.viewViewSwitcher = _e),
-      (l.dismissViewSwitcher = fe),
-      (l.clickToggleView = ge),
-      (l.searchList = he),
-      (l.clearSearch = ye),
-      (l.editLeadStage = Ce),
-      (l.leadStageSaveResult = be),
-      (l.leadStageConsistency = ve),
-      (l.clickListsIntroContinueList = Se),
-      (l.clickListsIntroSettings = Re),
-      (l.dismissListsIntro = Le),
-      (l.dismissListsEditor = Ee),
-      (l.clickListPager = ke),
-      (l.viewActionsMenu = Ie),
-      (l.clickActionsMenuOption = Te),
-      (l.hideContactResult = De),
-      (l.dismissActionsMenu = xe),
-      (l.listChangeResult = $e));
+      (l.clickCall = ue),
+      (l.clickRowSelectCheckbox = ce),
+      (l.clickSelectAllCheckbox = de),
+      (l.clickBulkAddToList = me),
+      (l.clickBulkAddToListPick = pe),
+      (l.clickBulkSelectStage = _e),
+      (l.viewViewSwitcher = fe),
+      (l.dismissViewSwitcher = ge),
+      (l.clickToggleView = he),
+      (l.searchList = ye),
+      (l.clearSearch = Ce),
+      (l.editLeadStage = be),
+      (l.leadStageSaveResult = ve),
+      (l.leadStageConsistency = Se),
+      (l.clickListsIntroContinueList = Re),
+      (l.clickListsIntroSettings = Le),
+      (l.dismissListsIntro = Ee),
+      (l.dismissListsEditor = ke),
+      (l.clickListPager = Ie),
+      (l.viewActionsMenu = Te),
+      (l.clickActionsMenuOption = De),
+      (l.hideContactResult = xe),
+      (l.dismissActionsMenu = $e),
+      (l.listChange = Pe),
+      (l.listChangeResult = Ne));
   },
   98,
 );

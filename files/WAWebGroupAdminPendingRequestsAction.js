@@ -4,6 +4,7 @@ __d(
     "WALogger",
     "WAWebApiMembershipApprovalRequestStore",
     "WAWebBackendRuntime",
+    "WAWebBoolFunc",
     "WAWebChatCollection",
     "WAWebGroupGetMembershipApprovalRequestsJob",
     "WAWebGroupMembershipApprovalRequestModel",
@@ -58,24 +59,19 @@ __d(
           : o(
               "WAWebGroupGetMembershipApprovalRequestsJob",
             ).queryAndUpdateGroupMembershipApprovalRequests(e, void 0, t)
-      ).then(
-        function () {
-          return !0;
-        },
-        function (e) {
-          return (
-            o("WALogger")
-              .WARN(
-                s ||
-                  (s = babelHelpers.taggedTemplateLiteralLoose([
-                    "refreshGroupPendingRequests: failed to query join requests",
-                  ])),
-              )
-              .catching(r("getErrorSafe")(e)),
-            !1
-          );
-        },
-      );
+      ).then(o("WAWebBoolFunc").returnTrue, function (e) {
+        return (
+          o("WALogger")
+            .WARN(
+              s ||
+                (s = babelHelpers.taggedTemplateLiteralLoose([
+                  "refreshGroupPendingRequests: failed to query join requests",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e)),
+          !1
+        );
+      });
     }
     function f(e) {
       return (

@@ -6,7 +6,7 @@ __d(
     "WAWebDBReportingTokenUtils",
     "WAWebGetGroupAddressingMode",
     "WAWebGroupDatabaseJob",
-    "WAWebHandleMessageTypes",
+    "WAWebHandleMessageTcToken",
     "WAWebHandleMsgCommon",
     "WAWebIdbTransactionCounter",
     "WAWebKeepAndApplyBrazilPaymentStateUpdates",
@@ -50,17 +50,13 @@ __d(
         ));
     }
     function p(e) {
-      var t = e
-        .filter(function (e) {
-          return (
-            e.type ===
-            o("WAWebHandleMessageTypes").MsgAdditionalInfoType.ReportingInfo
-          );
-        })
-        .map(function (e) {
-          return e.data;
-        });
-      o("WAWebDBReportingTokenUtils").handleAddReportingInfos(t);
+      var t = [],
+        n = [];
+      (e.forEach(function (e) {
+        e.senderTcToken != null ? n.push(e.senderTcToken) : t.push(e.data);
+      }),
+        o("WAWebDBReportingTokenUtils").handleAddReportingInfos(t),
+        o("WAWebHandleMessageTcToken").storeSenderTcTokens(n));
     }
     async function _(e, t) {
       var n = new Map();

@@ -9,17 +9,24 @@ __d(
     "WAWebGroupAgentProfileRouting",
   ],
   function (t, n, r, o, a, i, l) {
-    function e(e) {
+    var e = new Set(["GROUP_MUSE", "group_muse"]);
+    function s(e) {
       return (
         o("WAWebBotGroupGatingUtils").isMuseGroupAgentRenderingEnabled() &&
         (e == null
           ? void 0
           : e.participants.some(function (e) {
-              return s(e.id);
+              return c(e.id);
             })) === !0
       );
     }
-    function s(e) {
+    function u(e) {
+      return (
+        (c(e) || d(e)) &&
+        o("WAWebBotGroupGatingUtils").isMuseGroupAgentRenderingEnabled()
+      );
+    }
+    function c(e) {
       if (
         !o("WAWebBotUtils").isWidStandardGroupAgentFbidWid(e) ||
         o("WAWebBotStaticProfiles").isStaticProfile(e)
@@ -34,7 +41,15 @@ __d(
         )
       );
     }
-    l.hasMuseGroupAgent = e;
+    function d(t) {
+      var n;
+      return e.has(
+        (n = o("WAWebBotProfileCollection").BotProfileCollection.get(t)) == null
+          ? void 0
+          : n.product,
+      );
+    }
+    ((l.hasMuseGroupAgent = s), (l.isMuseGroupAgent = u));
   },
   98,
 );

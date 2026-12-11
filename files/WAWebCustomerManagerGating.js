@@ -14,7 +14,7 @@ __d(
     function u() {
       return (
         o("WAWebMobilePlatforms").isSMB() &&
-        (S() ||
+        (R() ||
           o("WAWebABProps").getABPropConfigValue(
             "wa_contact_manager_meta_one_rollout_enabled",
             { suppressExposure: !0 },
@@ -26,8 +26,8 @@ __d(
         e === void 0 && (e = o("WAWebMetaOneGating").getMetaOneEligibility()),
         o("WAWebMobilePlatforms").isSMB() &&
           o("WAWebMetaOneGating").isMetaOneEligible(e) &&
-          (S() ||
-            (R() &&
+          (R() ||
+            (L() &&
               o("WAWebABProps").getABPropConfigValue(
                 "wa_contact_manager_meta_one_rollout_enabled",
               )))
@@ -97,9 +97,12 @@ __d(
     }
     function b(e) {
       var t = e.id;
-      return t != null && !o("WAWebContactGetters").getIsMe(e) && v(t);
+      return t != null && v(t, o("WAWebContactGetters").getIsMe(e));
     }
-    function v(e) {
+    function v(e, t) {
+      return !t && S(e);
+    }
+    function S(e) {
       return (
         e.isUser() &&
         !o("WAWebUserUtils").isMeAccount(e) &&
@@ -112,7 +115,7 @@ __d(
         !e.isBot()
       );
     }
-    function S() {
+    function R() {
       return (
         o("WAWebABProps").getABPropConfigValue("contact_manager_mvp_enabled") ||
         o("WAWebABProps").getABPropConfigValue(
@@ -120,7 +123,7 @@ __d(
         )
       );
     }
-    function R() {
+    function L() {
       var e = o("WAWebMobilePlatforms").getMaybeMobilePlatform(),
         t = e == null ? null : s[e];
       return (
@@ -139,7 +142,8 @@ __d(
       (l.customerManagerEducationBannerMaxViewDays = y),
       (l.customerManagerLeadStagesSuggestedActionEnabled = C),
       (l.isEligibleForCustomerFields = b),
-      (l.isWidEligibleForCustomerFields = v));
+      (l.isEligibleForCustomerFieldsFor = v),
+      (l.isWidEligibleForCustomerFields = S));
   },
   98,
 );

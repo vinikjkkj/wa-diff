@@ -677,10 +677,12 @@ __d(
         r,
       ),
         (i == null ? void 0 : i.appdata) != null &&
-          o("WAWebHandleMsgValidate").rejectAppdataMismatch(
-            i.appdata,
-            "conditional_reveal",
-          ));
+          o("WAWebHandleMsgValidate").rejectAppdataMismatch({
+            appdata: i.appdata,
+            msgType: "conditional_reveal",
+            msgSubtype: null,
+            hasParsedSenderKey: null,
+          }));
       var s = await o(
         "WAWebScheduledMsgReceivePreProcess",
       ).preProcessIncomingScheduledMsg({

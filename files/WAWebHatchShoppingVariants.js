@@ -4,37 +4,52 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e, t) {
-      if (!e.variantsValid || t.size !== e.groups.length) return null;
-      var n = e.groups.map(function (e) {
-        return e.options.find(function (n) {
-          return n.value === t.get(e.dimension);
-        });
-      });
+      var n = u(e, t);
       if (
+        n == null ||
         n.some(function (e) {
-          return e == null || !e.available;
+          return !e.available;
         })
       )
         return null;
-      var r = n.filter(Boolean).map(function (e) {
+      var r = c(e.id, n);
+      return r == null ||
+        h(e.variantStock.get(r)) ||
+        (r === e.id && (e.available === !1 || h(e.stockStatus)))
+        ? null
+        : d(e, r);
+    }
+    function s(e, t) {
+      var n = u(e, t);
+      return n == null ? null : c(e.id, n);
+    }
+    function u(e, t) {
+      if (!e.variantsValid || t.size !== e.groups.length) return null;
+      var n = e.groups
+        .map(function (e) {
+          return e.options.find(function (n) {
+            return n.value === t.get(e.dimension);
+          });
+        })
+        .filter(Boolean);
+      return n.length === e.groups.length ? n : null;
+    }
+    function c(e, t) {
+      var n = t.map(function (e) {
           return e.productIds;
         }),
-        o =
-          r.length === 0
-            ? [e.id]
-            : r[0].filter(function (e) {
-                return r.every(function (t) {
+        r =
+          n.length === 0
+            ? [e]
+            : n[0].filter(function (e) {
+                return n.every(function (t) {
                   return t.includes(e);
                 });
               }),
-        a = p(o, e.id);
-      return !c(a) ||
-        _(e.variantStock.get(a)) ||
-        (a === e.id && (e.available === !1 || _(e.stockStatus)))
-        ? null
-        : s(e, a);
+        o = g(r, e);
+      return p(o) ? o : null;
     }
-    function s(e, t) {
+    function d(e, t) {
       var n,
         r,
         a =
@@ -47,16 +62,16 @@ __d(
           (n = a == null ? void 0 : a.current) != null ? n : null,
           (r = a == null ? void 0 : a.original) != null ? r : null,
         ),
-        images: u(e, t),
+        images: m(e, t),
       };
     }
-    function u(e, t) {
+    function m(e, t) {
       var n;
       if (t === e.id && e.images.length > 1) return e.images;
       var r = (n = e.variantImages.get(t)) != null ? n : [];
       return r.length > 0 || t !== e.id ? r : e.images;
     }
-    function c(e, t) {
+    function p(e, t) {
       return (
         t === void 0 && (t = 512),
         e == null
@@ -69,15 +84,15 @@ __d(
             ].every(Boolean)
       );
     }
-    function d(e) {
+    function _(e) {
       var t,
-        n = f(e, "dimension"),
-        r = f(e, "display_name"),
+        n = y(e, "dimension"),
+        r = y(e, "display_name"),
         a =
           (t = o("WAWebHatchJsonReaders").readArray(e, "options")) != null
             ? t
             : [],
-        i = a.map(m).filter(Boolean),
+        i = a.map(f).filter(Boolean),
         l =
           new Set(
             i.map(function (e) {
@@ -101,8 +116,8 @@ __d(
         ? { dimension: n, label: r, options: i }
         : null;
     }
-    function m(e) {
-      var t = f(e, "label"),
+    function f(e) {
+      var t = y(e, "label"),
         n = o("WAWebHatchJsonReaders").readString(e, "value"),
         r = o("WAWebHatchJsonReaders").readArray(e, "product_ids");
       if (r == null) return null;
@@ -117,7 +132,7 @@ __d(
           o("WAWebHatchJsonReaders").readBool(e, "is_available") !== !1) ||
         a.length !== r.length ||
         !a.every(function (e) {
-          return c(e);
+          return p(e);
         })
         ? null
         : {
@@ -128,16 +143,16 @@ __d(
             productIds: Array.from(new Set(a)),
           };
     }
-    function p(e, t) {
+    function g(e, t) {
       return e.includes(t) ? t : e.length === 1 ? e[0] : null;
     }
-    function _(e) {
+    function h(e) {
       var t;
       return ["OUT_OF_STOCK", "NOT_AVAILABLE"].includes(
         (t = e == null ? void 0 : e.toUpperCase()) != null ? t : "",
       );
     }
-    function f(e, t) {
+    function y(e, t) {
       var n,
         r =
           (n = o("WAWebHatchJsonReaders").readString(e, t)) == null
@@ -146,9 +161,10 @@ __d(
       return r === "" ? null : r != null ? r : null;
     }
     ((l.resolveShoppingVariant = e),
-      (l.isShoppingId = c),
-      (l.decodeGroup = d),
-      (l.outOfStock = _));
+      (l.resolveSelectedShoppingSkuId = s),
+      (l.isShoppingId = p),
+      (l.decodeGroup = _),
+      (l.outOfStock = h));
   },
   98,
 );

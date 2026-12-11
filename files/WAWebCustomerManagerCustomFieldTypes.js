@@ -121,15 +121,60 @@ __d(
       }
     }
     function x(e, t) {
-      if (P(e, t)) return null;
+      var n = t.trim();
+      if (e.type === "MONEY")
+        return w(e, n) ? null : T(n, e.currencyDecimalPlaces);
+      var r = k(n);
+      return r != null && I(r) ? r : null;
+    }
+    function $(e, t) {
+      var n = t.min.trim() !== "",
+        r = t.max.trim() !== "";
+      if (!n && !r) return null;
+      var o = n ? x(e, t.min) : null,
+        a = r ? x(e, t.max) : null;
+      if (
+        (n && o == null) ||
+        (r && a == null) ||
+        (o != null && a != null && o > a)
+      )
+        return "invalid";
+      var i = e.id;
+      return o != null && o === a
+        ? e.type === "MONEY"
+          ? { custom_field_id: i, money_amount: o }
+          : { custom_field_id: i, numeric_value: o }
+        : e.type === "MONEY"
+          ? {
+              custom_field_id: i,
+              money_amount_max: a != null ? a : void 0,
+              money_amount_min: o != null ? o : void 0,
+            }
+          : {
+              custom_field_id: i,
+              numeric_max: a != null ? a : void 0,
+              numeric_min: o != null ? o : void 0,
+            };
+    }
+    function P(e, t, n) {
+      if (e.type !== "DATE" || !L(t) || !L(n)) return null;
+      var r = e.id;
+      return t === n
+        ? { custom_field_id: r, date_value: t }
+        : t < n
+          ? { custom_field_id: r, date_max: n, date_min: t }
+          : { custom_field_id: r, date_max: t, date_min: n };
+    }
+    function N(e, t) {
+      if (w(e, t)) return null;
       var n = D(e, t),
         r = n == null ? void 0 : n.numeric_value;
       return r != null && (!Number.isInteger(r) || Math.abs(r) > b) ? null : n;
     }
-    function $(e) {
+    function M(e) {
       return { custom_field_id: e.id };
     }
-    function P(e, t) {
+    function w(e, t) {
       var n,
         r,
         o =
@@ -158,8 +203,10 @@ __d(
       (i.MAX_CUSTOM_FIELD_NUMERIC_SCALED = v),
       (i.getMaxTextLength = S),
       (i.toServerCustomFieldFilter = D),
-      (i.toServerCustomFieldValue = x),
-      (i.toServerCustomFieldClear = $));
+      (i.toServerCustomFieldRangeFilter = $),
+      (i.toServerCustomFieldDateRangeFilter = P),
+      (i.toServerCustomFieldValue = N),
+      (i.toServerCustomFieldClear = M));
   },
   66,
 );

@@ -1,6 +1,7 @@
 __d(
   "WAWebCustomerManagerDataLoadQpl",
   [
+    "WAWebCustomerManagerFilterQplContext",
     "WAWebCustomerManagerListSettle",
     "WAWebCustomerManagerQplAttempt",
     "WAWebCustomerManagerUiQplStore",
@@ -22,13 +23,12 @@ __d(
     }
     function c(e) {
       var t = s;
-      t == null ||
-        !t.awaitsRoster ||
-        ((t.awaitsRoster = !1),
-        t.attempt.point("roster_end"),
-        e
-          ? p(t.latestOutcome)
-          : h(t.queryKey === C() ? "failure" : "cancelled"));
+      if (!(t == null || !t.awaitsRoster)) {
+        ((t.awaitsRoster = !1), t.attempt.point("roster_end"));
+        var n = t.filterKey === b();
+        (e && n && t.attempt.point("local_roster_ready"),
+          e ? p(t.latestOutcome) : h(n ? "failure" : "cancelled"));
+      }
     }
     var d = { onReadEnd: c, onReadStart: u };
     function m() {
@@ -38,7 +38,7 @@ __d(
       var t = s;
       t != null &&
         ((t.latestOutcome = e),
-        t.queryKey !== C()
+        t.filterKey !== b()
           ? h("cancelled")
           : e != null && (!t.awaitsRoster || !y(e)) && h(e));
     }
@@ -77,7 +77,7 @@ __d(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             n,
         );
-      })(o("WAWebCustomerManagerListSettle").classifyListSettle(e));
+      })(o("WAWebCustomerManagerListSettle").classifyListSettle(C(e)));
     }
     function g(t, n, a) {
       var i;
@@ -103,8 +103,8 @@ __d(
         (s = {
           attempt: l,
           awaitsRoster: n,
+          filterKey: b(),
           latestOutcome: null,
-          queryKey: C(),
         });
     }
     function h(e) {
@@ -114,12 +114,19 @@ __d(
     function y(e) {
       return e === "success" || e === "partial";
     }
-    function C() {
+    function C(e) {
+      return e.localPaging
+        ? e
+        : babelHelpers.extends({}, e, { visibleRowsAnnounced: !0 });
+    }
+    function b() {
       var e = o("WAWebCustomerManagerUiQplStore").customerManagerUiQplState
         .context;
       return e == null
         ? null
-        : JSON.stringify([e.contactType, e.searchOptions]);
+        : o(
+            "WAWebCustomerManagerFilterQplContext",
+          ).customerManagerFilterContextKey(e);
     }
     ((l.beginCustomerManagerRosterRead = u),
       (l.endCustomerManagerRosterRead = c),

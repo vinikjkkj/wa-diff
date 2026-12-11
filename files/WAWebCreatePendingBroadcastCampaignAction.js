@@ -67,27 +67,28 @@ __d(
             .BusinessBroadcastCampaignStatus.PROCESSING,
         },
         b = r("WAWebBroadcastCampaignSync").getCampaignMutation(m, C, y);
-      (await o("WAWebBizBroadcastCampaignStorageUtils").updateCampaignWithSync(
-        m,
-        {
-          adGroupId: n,
-          adId: null,
-          broadcastJid: a,
-          campaignId: m,
-          campaignName: i,
-          createdTimestamp: y,
-          deviceId: p,
-          isDuplicate: s != null ? s : null,
-          msgId: null,
-          pendingBroadcastMessageId: _,
-          reservedQuota: l != null ? l : null,
-          scheduledTimestamp: c != null ? c : null,
-          sourceCampaignId: d != null ? d : null,
-          status: o("WAWebSchemaBusinessBroadcastCampaign")
-            .BusinessBroadcastCampaignStatus.PROCESSING,
-        },
-        [b],
-      ),
+      return (
+        await o("WAWebBizBroadcastCampaignStorageUtils").updateCampaignWithSync(
+          m,
+          {
+            adGroupId: n,
+            adId: null,
+            broadcastJid: a,
+            campaignId: m,
+            campaignName: i,
+            createdTimestamp: y,
+            deviceId: p,
+            isDuplicate: s != null ? s : null,
+            msgId: null,
+            pendingBroadcastMessageId: _,
+            reservedQuota: l != null ? l : null,
+            scheduledTimestamp: c != null ? c : null,
+            sourceCampaignId: d != null ? d : null,
+            status: o("WAWebSchemaBusinessBroadcastCampaign")
+              .BusinessBroadcastCampaignStatus.PROCESSING,
+          },
+          [b],
+        ),
         r("WAWebBizBroadcastCampaignCollection").add(
           {
             adGroupId: n,
@@ -115,7 +116,9 @@ __d(
               "",
             ])),
           m,
-        ));
+        ),
+        m
+      );
     }
     async function _(e) {
       o("WALogger").LOG(
@@ -178,6 +181,7 @@ __d(
               ])),
           ),
           {
+            createdCampaignIds: [],
             failedCampaignCount: n,
             pendingBroadcastResult: {
               message: "No valid ad_group_ids returned from campaign creation",
@@ -187,40 +191,40 @@ __d(
           }
         );
       try {
-        await Promise.all(
-          t.map(function (t) {
-            return (
-              o("WALogger").LOG(
-                d ||
-                  (d = babelHelpers.taggedTemplateLiteralLoose([
-                    "[broadcast:pending-campaign] merged campaign jid=",
-                    " ag=",
-                    "",
-                  ])),
-                t.broadcastJid,
-                t.adGroupId,
-              ),
-              p({
-                adGroupId: t.adGroupId,
-                broadcastJid: t.broadcastJid,
-                campaignName: e.campaignInput.campaign_name,
-                freeReservedMsgs: t.freeReservedMsgs,
-                isDuplicate: e.isDuplicate,
-                messageContent: e.messageContent,
-                sendTimestamp: e.sendTimestamp,
-                sourceCampaignId: e.sourceCampaignId,
-              })
-            );
-          }),
-        );
-        var f = new Set(
-          t.map(function (e) {
-            return e.broadcastJid;
-          }),
-        );
+        var f = await Promise.all(
+            t.map(function (t) {
+              return (
+                o("WALogger").LOG(
+                  d ||
+                    (d = babelHelpers.taggedTemplateLiteralLoose([
+                      "[broadcast:pending-campaign] merged campaign jid=",
+                      " ag=",
+                      "",
+                    ])),
+                  t.broadcastJid,
+                  t.adGroupId,
+                ),
+                p({
+                  adGroupId: t.adGroupId,
+                  broadcastJid: t.broadcastJid,
+                  campaignName: e.campaignInput.campaign_name,
+                  freeReservedMsgs: t.freeReservedMsgs,
+                  isDuplicate: e.isDuplicate,
+                  messageContent: e.messageContent,
+                  sendTimestamp: e.sendTimestamp,
+                  sourceCampaignId: e.sourceCampaignId,
+                })
+              );
+            }),
+          ),
+          g = new Set(
+            t.map(function (e) {
+              return e.broadcastJid;
+            }),
+          );
         return (
           await Promise.all(
-            Array.from(f, function (e) {
+            Array.from(g, function (e) {
               return o(
                 "WAWebBizBroadcastSystemMessageManager",
               ).updateBizBroadcastSystemMessage(e);
@@ -236,6 +240,7 @@ __d(
               ])),
           ),
           {
+            createdCampaignIds: f,
             failedCampaignCount: n,
             pendingBroadcastResult: {
               type: o("WAWebPendingBusinessBroadcastAPI")
@@ -244,13 +249,14 @@ __d(
           }
         );
       } catch (e) {
-        var g = e instanceof Error ? e.message : String(e);
+        var h = e instanceof Error ? e.message : String(e);
         return (
           (n = t.length),
           {
+            createdCampaignIds: [],
             failedCampaignCount: n,
             pendingBroadcastResult: {
-              message: g,
+              message: h,
               type: o("WAWebPendingBusinessBroadcastAPI")
                 .CreatePendingBroadcastStatus.FAILURE,
             },

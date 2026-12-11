@@ -78,6 +78,9 @@ __d(
                   .STREAMED_HEVC_VIDEO_DUAL_UPLOAD ||
               e ===
                 o("WAWebMessageAssociation.flow").MessageAssociationType
+                  .AVIF_IMAGE_DUAL_UPLOAD ||
+              e ===
+                o("WAWebMessageAssociation.flow").MessageAssociationType
                   .MEDIA_POLL ||
               e ===
                 o("WAWebMessageAssociation.flow").MessageAssociationType

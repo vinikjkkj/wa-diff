@@ -378,27 +378,23 @@ __d(
       );
     }
     function Y(e) {
-      return o("WAWebABProps").getABPropConfigValue(
-        "web_calling_missed_call_banner",
-        e,
+      return Math.max(
+        0,
+        o("WAWebABProps").getABPropConfigValue(
+          "missed_callback_button_timeout",
+          e,
+        ) * o("WATimeUtils").HOUR_SECONDS,
       );
     }
-    function J(e) {
+    function J() {
       return o("WAWebABProps").getABPropConfigValue(
-        "web_calling_missed_call_banner",
-        e,
+        "web_voip_missed_callback_button_dismiss",
       );
     }
-    function Z(e) {
-      return Y(e)
-        ? Math.max(
-            0,
-            o("WAWebABProps").getABPropConfigValue(
-              "missed_callback_button_timeout",
-              e,
-            ) * o("WATimeUtils").HOUR_SECONDS,
-          )
-        : 0;
+    function Z() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "web_voip_missed_callback_button_dismiss_on_chat_open",
+      );
     }
     function ee() {
       var e = x() && !D();
@@ -619,9 +615,9 @@ __d(
       (l.isWebIntroPanelCallingChangeEnabled = K),
       (l.isWhatsNewCallingHighlightEnabled = Q),
       (l.isChatlistCallingBannerEnabled = X),
-      (l.isChatlistMissedCallCallbackEnabled = Y),
-      (l.isChatlistIncomingCallAcceptEnabled = J),
-      (l.getChatlistMissedCallCallbackWindowSeconds = Z),
+      (l.getChatlistMissedCallCallbackWindowSeconds = Y),
+      (l.isChatlistMissedCallCallbackDismissEnabled = J),
+      (l.isChatlistMissedCallCallbackDismissOnChatOpenEnabled = Z),
       (l.isCallsTabEmptyStateUpdateEnabled = ee),
       (l.isVoipDownloadEnabled = te),
       (l.markCurrentCallAsFna = re),

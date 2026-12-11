@@ -36,8 +36,9 @@ __d(
       c,
       d,
       m,
-      p = m || (m = o("react"));
-    async function _(e, t, n) {
+      p,
+      _ = p || (p = o("react"));
+    async function f(e, t, n) {
       var a,
         i,
         l,
@@ -51,7 +52,7 @@ __d(
         return (
           o("WAWebCmd").Cmd.closeExpressionPanels(),
           o("WAWebModalManager").ModalManager.openAlert(
-            p.jsx(o("WAWebConfirmPopup.react").ConfirmPopup, {
+            _.jsx(o("WAWebConfirmPopup.react").ConfirmPopup, {
               title: s._(/*BTDS*/ ""),
               onOK: function () {
                 return o("WAWebModalManager").ModalManager.closeAlert();
@@ -70,15 +71,15 @@ __d(
         m = (l = t.mediaData) == null ? void 0 : l.filehash;
       if (d && m != null && m !== "")
         try {
-          var _ = new (o(
+          var p = new (o(
             "WAWebWaPlusBenefitJourneyLogger",
           ).WaPlusBenefitJourneyLogger)({
             benefitType: o("WAWebWamEnumWpbujBenefitType").WPBUJ_BENEFIT_TYPE
               .STICKERS,
             surface: o("WAWebWamEnumWpbujSurface").WPBUJ_SURFACE.STICKER_TRAY,
           });
-          (_.logSelect({ success: !0, actionTarget: m }),
-            _.logApply({ success: !0, actionTarget: m }));
+          (p.logSelect({ success: !0, actionTarget: m }),
+            p.logApply({ success: !0, actionTarget: m }));
         } catch (e) {
           o("WALogger")
             .ERROR(
@@ -93,12 +94,12 @@ __d(
       return o("WAWebUploadExternalStickerAction").withExternalStickerSelection(
         t,
         function (e) {
-          return f(c, e, n);
+          return g(c, e, n);
         },
       );
     }
-    async function f(t, n, a) {
-      var i, l;
+    async function g(t, n, a) {
+      var i, l, s, u;
       if (n.externalUrl != null)
         try {
           await o("WAWebUploadExternalStickerAction").uploadExternalSticker(n);
@@ -119,64 +120,103 @@ __d(
             }
           );
         }
+      var d = n.stickerAudio,
+        m = await h(t, d),
+        p = m.failure,
+        _ = m.uploadedSound;
+      if (p != null) return p;
       if (
-        (o("WAWebImportedStickerSound").hasSendableImportedStickerSound(
+        ((d = (i = _ == null ? void 0 : _.stickerAudio) != null ? i : d),
+        o("WAWebImportedStickerSound").hasSendableImportedStickerSound(
           n,
           t.id,
-        ) && (await g(t, n)),
+        ) && (await y(t, n), (d = n.stickerAudio)),
         o("WAWebImportedStickerSound").requiresStickerSound(n) &&
-          !o("WAWebSoundStickerUtils").canSendStickerAudio(
-            n.stickerAudio,
-            t.id,
-          ))
+          !o("WAWebSoundStickerUtils").canSendStickerAudio(d, t.id))
       )
         return (
-          h(),
+          b(),
           {
             messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult
               .ERROR_CANCELLED,
           }
         );
-      var s =
+      var f =
         n.externalUrl != null
           ? new (o("WAWebStickerModel").StickerModel)(n.toDbData())
           : n;
-      ((s.mediaData.accessibilityLabel = n.mediaData.accessibilityLabel),
-        o("WAWebRecentStickerCollection").RecentStickerCollection.enqueue([s]),
+      ((f.mediaData.accessibilityLabel = n.mediaData.accessibilityLabel),
+        o("WAWebRecentStickerCollection").RecentStickerCollection.enqueue([f]),
         n.mediaData &&
           n.mediaData.mediaBlob instanceof r("WAWebMediaOpaqueData") &&
           n.mediaData.mediaBlob.retain());
-      var u = a.stickerSendOrigin,
-        d = babelHelpers.objectWithoutPropertiesLoose(a, e),
-        m = await o("WAWebMediaStickers")
+      var g = a.stickerSendOrigin,
+        C = babelHelpers.objectWithoutPropertiesLoose(a, e),
+        v = await o("WAWebMediaStickers")
           .prepSticker(n)
           .sendToChat({
             chat: t,
-            options: babelHelpers.extends({}, d, {
-              stickerAudio: o("WAWebSoundStickerUtils").getSendableStickerAudio(
-                n.stickerAudio,
-                t.id,
-              ),
+            options: babelHelpers.extends({}, C, {
+              stickerAudio:
+                (l = _ == null ? void 0 : _.stickerAudio) != null
+                  ? l
+                  : o("WAWebSoundStickerUtils").getSendableStickerAudio(
+                      d,
+                      t.id,
+                    ),
+              stickerAudioMediaHandle: _ == null ? void 0 : _.mediaHandle,
             }),
           }),
-        p = {
-          stickerSendOrigin: u,
+        S = {
+          stickerSendOrigin: g,
           stickerIsAi: !!n.mediaData.isAiSticker,
           stickerIsAnimated: !!n.mediaData.isAnimated,
           stickerIsFirstParty: !!n.mediaData.isFirstParty,
           stickerIsFromStickerMaker: !!n.mediaData.isFromStickerMaker,
-          stickerIsLottie: !!((i = n.mediaData) != null && i.isLottie),
+          stickerIsLottie: !!((s = n.mediaData) != null && s.isLottie),
           stickerIsPremium:
-            ((l = n.mediaData) == null ? void 0 : l.stickerPremiumStatus) ===
+            ((u = n.mediaData) == null ? void 0 : u.stickerPremiumStatus) ===
             o("WAWebStickerPremiumStatus").StickerPremiumStatus.PREMIUM,
         },
-        _ = new (o("WAWebStickerSendWamEvent").StickerSendWamEvent)(p),
-        f = o("WAWebWebpMetadata").getStickerMakerSourceType(
+        R = new (o("WAWebStickerSendWamEvent").StickerSendWamEvent)(S),
+        L = o("WAWebWebpMetadata").getStickerMakerSourceType(
           n.mediaData.stickerMakerSourceType,
         );
-      return (f != null && (_.stickerMakerSourceType = f), _.commit(), m);
+      return (L != null && (R.stickerMakerSourceType = L), R.commit(), v);
     }
-    async function g(e, t) {
+    async function h(e, t) {
+      if (
+        !e.id.isNewsletter() ||
+        t == null ||
+        !o("WAWebSoundStickerUtils").canSendStickerAudio(t, e.id)
+      )
+        return {};
+      try {
+        return { uploadedSound: await C(t) };
+      } catch (e) {
+        return (
+          o("WALogger")
+            .WARN(
+              d ||
+                (d = babelHelpers.taggedTemplateLiteralLoose([
+                  "[sound-sticker] Channel sound upload failed",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("sound-sticker-channel-upload-failed", {
+              sampling: 0.01,
+            }),
+          b(),
+          {
+            failure: {
+              messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult
+                .ERROR_UPLOAD,
+            },
+          }
+        );
+      }
+    }
+    async function y(e, t) {
       try {
         var n = await r("JSResourceForInteraction")(
             "WAWebUploadImportedStickerSound",
@@ -188,8 +228,8 @@ __d(
       } catch (e) {
         o("WALogger")
           .WARN(
-            d ||
-              (d = babelHelpers.taggedTemplateLiteralLoose([
+            m ||
+              (m = babelHelpers.taggedTemplateLiteralLoose([
                 "[sound-sticker] imported sound upload step failed",
               ])),
           )
@@ -199,15 +239,23 @@ __d(
           });
       }
     }
-    function h() {
+    async function C(e) {
+      var t = await r("JSResourceForInteraction")(
+        "WAWebUploadChannelStickerSound",
+      )
+        .__setRef("WAWebSendStickerAction")
+        .load();
+      return t.uploadChannelStickerSound(e);
+    }
+    function b() {
       o("WAWebToastManager").ToastManager.open(
-        p.jsx(o("WAWebToast.react").Toast, {
+        _.jsx(o("WAWebToast.react").Toast, {
           id: "sound-sticker-not-sent-without-sound",
           msg: s._(/*BTDS*/ ""),
         }),
       );
     }
-    l.sendStickerToChat = _;
+    l.sendStickerToChat = f;
   },
   226,
 );

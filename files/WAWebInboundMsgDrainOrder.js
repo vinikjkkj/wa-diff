@@ -11,55 +11,73 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e = { chatKeys: [], tier: "fifo" },
       s = 20,
-      u = [];
-    function c(e) {
+      u = [],
+      c = new Map();
+    function d(e) {
       var t = o(
         "WAWebInboundMsgDrainActiveChat",
       ).getInboundMsgDrainActiveChat();
-      if (t != null && f(t) && !e(t))
+      if (t != null && y(t) && !e(t))
         return { chatKeys: [t], tier: "active_chat" };
-      var n = o("WAWebInboundMsgChatIndex")
+      var n = Array.from(c.keys()).filter(function (t) {
+        return y(t) && !e(t);
+      });
+      if (n.length > 0) return { chatKeys: n, tier: "waiting_chat" };
+      var r = o("WAWebInboundMsgChatIndex")
         .getChatsWithLiveInboundMsgs()
         .filter(function (t) {
-          return h(t) && !e(t);
+          return b(t) && !e(t);
         });
-      if (n.length > 0) return { chatKeys: n, tier: "live_chat" };
-      var r = u.filter(function (t) {
-        return f(t) && !e(t);
+      if (r.length > 0) return { chatKeys: r, tier: "live_chat" };
+      var a = u.filter(function (t) {
+        return y(t) && !e(t);
       });
-      return r.length > 0 ? { chatKeys: r, tier: "startup_chat" } : null;
+      return a.length > 0 ? { chatKeys: a, tier: "startup_chat" } : null;
     }
-    function d(t) {
-      var n = g().filter(function (e) {
+    function m(e) {
+      e.forEach(function (e) {
+        var t;
+        c.set(e, ((t = c.get(e)) != null ? t : 0) + 1);
+      });
+    }
+    function p(e) {
+      e.forEach(function (e) {
+        var t,
+          n = ((t = c.get(e)) != null ? t : 0) - 1;
+        n <= 0 ? c.delete(e) : c.set(e, n);
+      });
+    }
+    function _() {
+      c.clear();
+    }
+    function f(t) {
+      var n = C().filter(function (e) {
         return !t(e);
       });
       return n.length === 0 ? e : { chatKeys: n, tier: "recent_chat" };
     }
-    function m() {
+    function g() {
       u = Array.from(
         new Set(
           [].concat(
             o("WAWebInboundMsgChatIndex")
               .getChatsWithLiveInboundMsgs()
-              .filter(h),
-            g().slice(0, s),
+              .filter(b),
+            C().slice(0, s),
           ),
         ),
       );
     }
-    function p() {
-      return u.some(o("WAWebInboundMsgChatIndex").hasQueuedInboundMsgs);
-    }
-    function _() {
+    function h() {
       u = [];
     }
-    function f(e) {
+    function y(e) {
       return (
         o("WAWebInboundMsgChatIndex").hasQueuedInboundMsgs(e) &&
         o("WAWebInboundMsgChatIndex").precedesUnkeyedInboundMsgs(e)
       );
     }
-    function g() {
+    function C() {
       var e,
         t =
           (e = o("WAWebThreadMetadata").getOfflineThreadMetaPreview()) == null
@@ -70,7 +88,7 @@ __d(
       for (var r of o(
         "WAWebInboundMsgChatIndex",
       ).getChatsWithQueuedInboundMsgs()) {
-        var a = h(r) ? y(t, r) : null;
+        var a = b(r) ? v(t, r) : null;
         a != null && n.push({ chatKey: r, timestamp: a });
       }
       return n
@@ -82,13 +100,13 @@ __d(
           return t;
         });
     }
-    function h(e) {
+    function b(e) {
       if (!o("WAWebInboundMsgChatIndex").precedesUnkeyedInboundMsgs(e))
         return !1;
       var t = o("WAWebWidFactory").createWid(e);
       return !o("WAWebBotUtils").isHatchBot(t) && !t.isStatus();
     }
-    function y(e, t) {
+    function v(e, t) {
       var n,
         r = o("WAWebWidFactory").createWid(t),
         a = o("WAWebLidMigrationUtils").shouldHaveAccountLid(r)
@@ -99,11 +117,13 @@ __d(
         : e[r.toString({ legacy: !0 })];
     }
     ((l.FIFO_SELECTOR = e),
-      (l.selectInboundMsgDrainVisibleChats = c),
-      (l.selectInboundMsgDrainBacklogChats = d),
-      (l.takeInboundMsgDrainStartupChats = m),
-      (l.hasQueuedInboundMsgDrainStartupChats = p),
-      (l.clearInboundMsgDrainStartupChats = _));
+      (l.selectInboundMsgDrainVisibleChats = d),
+      (l.addInboundMsgDrainWaitingChats = m),
+      (l.removeInboundMsgDrainWaitingChats = p),
+      (l.clearInboundMsgDrainWaitingChats = _),
+      (l.selectInboundMsgDrainBacklogChats = f),
+      (l.takeInboundMsgDrainStartupChats = g),
+      (l.clearInboundMsgDrainStartupChats = h));
   },
   98,
 );

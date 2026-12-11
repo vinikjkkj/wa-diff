@@ -5,28 +5,40 @@ __d(
     var e = r("requireDeferred")("WAWebTeeScheduledTestRequest").__setRef(
         "WAWebTeeTestRequestTask",
       ),
-      s = o("WATimeUtils").DAY_SECONDS / 4,
-      u = 10 * o("WATimeUtils").MINUTE_SECONDS;
-    async function c(t) {
+      s = 1,
+      u = 4,
+      c = 10 * o("WATimeUtils").MINUTE_SECONDS;
+    async function d(t) {
       var n = t.isFirstRun;
-      if (n) return u;
+      if (n) return c;
+      await o("WAWebABPropsCache").waitForABPropConfigsReady();
+      var r = m();
       if (
-        (await o("WAWebABPropsCache").waitForABPropConfigsReady(),
         o("WAWebABProps").getABPropConfigValue(
           "ai_infra_tee_test_request_enabled",
-        ) !== !0)
+        ) !== !0
       )
-        return o("WATimeUtils").DAY_SECONDS;
-      var r = await e.load(),
-        a = r.sendScheduledTeeTestRequest;
-      return (await a(), d());
+        return r;
+      var a = await e.load(),
+        i = a.sendScheduledTeeTestRequest;
+      return (await i(), p(r));
     }
-    function d() {
-      var e = crypto.getRandomValues(new Uint32Array(1)),
-        t = e[0];
-      return o("WATimeUtils").DAY_SECONDS - s + (t % (2 * s + 1));
+    function m() {
+      var e = Math.max(
+        s,
+        o("WAWebABProps").getABPropConfigValue(
+          "ai_infra_tee_test_request_interval_hours",
+        ),
+      );
+      return e * o("WATimeUtils").HOUR_SECONDS;
     }
-    l.runTeeTestRequestTask = c;
+    function p(e) {
+      var t = Math.floor(e / u),
+        n = crypto.getRandomValues(new Uint32Array(1)),
+        r = n[0];
+      return e - t + (r % (2 * t + 1));
+    }
+    l.runTeeTestRequestTask = d;
   },
   98,
 );

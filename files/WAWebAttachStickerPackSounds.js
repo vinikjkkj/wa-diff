@@ -4,6 +4,7 @@ __d(
     "WABase64",
     "WALogger",
     "WAWebImportedStickerSound",
+    "WAWebPreviewImportedStickerSound",
     "WAWebStickerPackSounds",
     "WAWebStickerSoundClipCheck",
     "getErrorSafe",
@@ -38,7 +39,7 @@ __d(
             mimetype: n.mimetype,
           });
         });
-      c.forEach(function (e, n) {
+      (c.forEach(function (e, n) {
         var a = d[n];
         if (a != null)
           for (var i of e) {
@@ -53,7 +54,13 @@ __d(
                 m(s),
               );
           }
-      });
+      }),
+        d.some(function (e) {
+          return e != null;
+        }) &&
+          (await o(
+            "WAWebPreviewImportedStickerSound",
+          ).prepareImportedStickerSoundPreview()));
     }
     function m(e) {
       if (e != null) {

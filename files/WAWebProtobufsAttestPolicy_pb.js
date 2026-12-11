@@ -45,7 +45,7 @@ __d(
       (m.internalSpec = {
         vmpl: [1, e.TYPES.UINT32],
         guestPolicy: [2, e.TYPES.MESSAGE, c],
-        minimum_tcb_policies: [3, e.TYPES.MAP, [e.TYPES.STRING, u]],
+        minimumTcbPolicies: [3, e.TYPES.MAP, [e.TYPES.STRING, u]],
         platformPolicy: [4, e.TYPES.MESSAGE, d],
       }),
       (p.name = "TransparencyPolicy"),
@@ -106,7 +106,7 @@ __d(
       (L.name = "AppraisalPolicy"),
       (L.internalSpec = {
         tcbs: [1, e.FLAGS.REPEATED | e.TYPES.MESSAGE, R],
-        artifact_policies: [2, e.TYPES.MAP, [e.TYPES.STRING, S]],
+        artifactPolicies: [2, e.TYPES.MAP, [e.TYPES.STRING, S]],
         allowUnknownArtifacts: [3, e.TYPES.BOOL],
       }),
       (l.NodeIdentityType = s),

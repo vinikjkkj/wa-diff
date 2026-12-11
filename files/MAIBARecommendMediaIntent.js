@@ -112,10 +112,7 @@ __d(
       var t;
       return ((t = p(e)) == null ? void 0 : t.action) === "retry";
     }
-    function f() {
-      return String(s._(/*BTDS*/ ""));
-    }
-    function g(e, t, n) {
+    function f(e, t, n) {
       var r = new Map(
           e.map(function (e) {
             return [e.id, e];
@@ -264,13 +261,13 @@ __d(
           });
       return { needsImport: o, selections: a, variants: i };
     }
-    function h(t, n, r, o) {
+    function g(t, n, r, o) {
       if (
         (o === void 0 && (o = new Set()),
         t == null || !/^[1-9][0-9]{0,19}$/.test(t))
       )
         return null;
-      var a = g(n, r, o),
+      var a = f(n, r, o),
         i = a.needsImport,
         l = a.selections,
         s = a.variants;
@@ -292,9 +289,9 @@ __d(
             )
         : null;
     }
-    function y(e, t, n) {
+    function h(e, t, n) {
       n === void 0 && (n = new Set());
-      var r = g(e, t, n),
+      var r = f(e, t, n),
         o = r.selections,
         a = r.variants;
       return {
@@ -306,9 +303,9 @@ __d(
         variantAdCount: a.length,
       };
     }
-    function C(e, t, n, r) {
+    function y(e, t, n, r) {
       var o,
-        a = h((o = p(e)) == null ? void 0 : o.draft_id, t, n, r);
+        a = g((o = p(e)) == null ? void 0 : o.draft_id, t, n, r);
       return a == null
         ? null
         : { displayMessage: String(s._(/*BTDS*/ "")), message: a };
@@ -319,10 +316,9 @@ __d(
       (l.buildRecommendMediaIntent = m),
       (l.parseRecommendMediaIntent = p),
       (l.isRecommendMediaRetry = _),
-      (l.getRecommendMediaRetryLabel = f),
-      (l.buildRecommendMediaAddIntent = h),
-      (l.getRecommendMediaAddMedia = y),
-      (l.getRecommendMediaAdd = C));
+      (l.buildRecommendMediaAddIntent = g),
+      (l.getRecommendMediaAddMedia = h),
+      (l.getRecommendMediaAdd = y));
   },
   226,
 );

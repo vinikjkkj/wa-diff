@@ -30,6 +30,8 @@ __d(
       CLEANUP_REPORTING_TABLE: "cleanupReportingTable",
       CLEANUP_GROUP_HISTORY_REPORTING_TOKEN_TABLE:
         "cleanupGroupHistoryReportingTokenTable",
+      SWEEP_GROUP_MEMBERSHIP_FORM_MEMBER_ANSWERS:
+        "sweepGroupMembershipFormMemberAnswers",
       CLEANUP_SCHEDULED_MSG_REVEAL_KEYS: "cleanupScheduledMsgRevealKeys",
       CLEANUP_COEXV2_MESSAGING_STORES: "cleanupCoexV2MessagingStores",
       CLEANUP_3PD_SIGNALS_TABLE: "cleanup3PDSignalsTable",
@@ -45,6 +47,8 @@ __d(
       CLEANUP_STALE_CAMPAIGNS: "cleanupStaleCampaigns",
       CLEAN_EXPIRED_QUARANTINE_DATA: "cleanExpiredQuarantineData",
       CLEAN_EXPIRED_MUSIC_LYRICS: "cleanExpiredMusicLyrics",
+      CLEAN_EXPIRED_NEWSLETTER_ADMIN_PROFILES:
+        "cleanExpiredNewsletterAdminProfiles",
       PURGE_QPL_STORAGE: "purgeQplStorage",
       OPUS_MIGRATION: "opusMigration",
       PQ_SESSION_UPGRADE: "pqSessionUpgrade",

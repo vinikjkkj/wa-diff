@@ -870,6 +870,7 @@ __d(
         "simplified_pixel_creation_developer_instructions_send_to_em_click",
       PIXEL_CREATION_UPSELL_CLICKED: "pixel_creation_upsell_clicked",
       FIX_INACTIVE_PIXEL_CLICKED: "fix_inactive_pixel_clicked",
+      TEAL_V2_FUNNEL: "teal_v2_funnel",
       PIXEL_DOMAINS_CTA_WEBSITE_CHECK: "pixel_domains_cta_website_check",
       CATALOG_SETUP_CATALOG_CREATION_FAIL:
         "catalog_setup_catalog_creation_fail",
@@ -1603,6 +1604,8 @@ __d(
         "boosted_post_image_gen_first_three_ready",
       BOOSTED_POST_IMAGE_GEN_FIRST_THREE_VISIBLE:
         "boosted_post_image_gen_first_three_visible",
+      BOOSTED_POST_IMAGE_GEN_FIRST_IMAGE_VISIBLE:
+        "boosted_post_image_gen_first_image_visible",
       BOOSTED_POST_IMAGE_GEN_TOGGLE_IMPRESSION:
         "boosted_post_image_gen_toggle_impression",
       BOOSTED_POST_IMAGE_GEN_TOGGLE_OFF: "boosted_post_image_gen_toggle_off",

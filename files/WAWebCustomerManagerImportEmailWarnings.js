@@ -2,7 +2,6 @@ __d(
   "WAWebCustomerManagerImportEmailWarnings",
   [
     "$InternalEnum",
-    "WAWebContactImportTemplateParsingUtils",
     "WAWebCustomerManagerImportTemplateUtils",
     "WAWebValidationUtils",
   ],
@@ -34,13 +33,9 @@ __d(
         .filter(function (e) {
           return (
             /\d/.test(e.phone) &&
-            o("WAWebContactImportTemplateParsingUtils").readRawRowColumn(
-              e.rawRow,
-              [
-                "Username",
-                o("WAWebCustomerManagerImportTemplateUtils").FBT_USERNAME,
-              ],
-            ) != null
+            o(
+              "WAWebCustomerManagerImportTemplateUtils",
+            ).readCustomerManagerImportColumn(e, "username") != null
           );
         })
         .map(function (t) {

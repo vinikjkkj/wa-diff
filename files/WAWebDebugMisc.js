@@ -58,10 +58,7 @@ __d(
     ((_.doc = "Resets the currently selected emoji skin tones"),
       (_.paramsToExecute = []));
     function f() {
-      return (
-        r("vulture")("7Gh9JZLNiA-nIqKsGv8fjqyhQc0="),
-        o("WAWebDebugUtils").getSelectedChat().id.toString()
-      );
+      return o("WAWebDebugUtils").getSelectedChat().id.toString();
     }
     ((f.doc = "Copies the current chat's ID to the clipboard"),
       (f.paramsToExecute = []),

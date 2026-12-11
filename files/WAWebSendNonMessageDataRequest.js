@@ -598,49 +598,48 @@ __d(
     }
     function O(e) {
       var t = e.msgKeys;
-      return t == null || t.length === 0
-        ? null
-        : (o("WAWebCurrentUser").isEmployee() &&
-            o("WALogger").LOG(
-              b ||
-                (b = babelHelpers.taggedTemplateLiteralLoose([
-                  "[rdu] send placeholder message backfill request for ",
-                  "",
-                ])),
-              t.map(function (e) {
-                return e.toString();
-              }),
-            ),
-          t
-            .filter(function (e) {
-              return !o(
-                "WAWebNonMessageDataRequestPlaceholderMessageResendUtils",
-              ).inFlightPlaceholderResendRequests.has(e.id);
-            })
-            .map(function (e) {
-              W({
-                inFlightRequests: o(
-                  "WAWebNonMessageDataRequestPlaceholderMessageResendUtils",
-                ).inFlightPlaceholderResendRequests,
-                key: e.id,
-                requestType: o("WAWebProtobufsE2E.pb")
-                  .Message$PeerDataOperationRequestType
-                  .PLACEHOLDER_MESSAGE_RESEND,
-              });
-              var t = e.remote.isRegularUser()
-                  ? o("WAWebLidMigrationUtils").toUserLid(e.remote)
-                  : null,
-                n = e.remote.isRegularUser()
-                  ? new (r("WAWebMsgKey"))({
-                      id: e.id,
-                      fromMe: e.fromMe,
-                      remote: t != null ? t : e.remote,
-                    })
-                  : e;
-              return {
-                messageKey: o("WAWebProtobufMsgKeyUtils").msgKeyToProtobuf(n),
-              };
-            }));
+      if (t == null || t.length === 0) return null;
+      o("WAWebCurrentUser").isEmployee() &&
+        o("WALogger").LOG(
+          b ||
+            (b = babelHelpers.taggedTemplateLiteralLoose([
+              "[rdu] send placeholder message backfill request for ",
+              "",
+            ])),
+          t.map(function (e) {
+            return e.toString();
+          }),
+        );
+      var n = t
+        .filter(function (e) {
+          return !o(
+            "WAWebNonMessageDataRequestPlaceholderMessageResendUtils",
+          ).inFlightPlaceholderResendRequests.has(e.id);
+        })
+        .map(function (e) {
+          W({
+            inFlightRequests: o(
+              "WAWebNonMessageDataRequestPlaceholderMessageResendUtils",
+            ).inFlightPlaceholderResendRequests,
+            key: e.id,
+            requestType: o("WAWebProtobufsE2E.pb")
+              .Message$PeerDataOperationRequestType.PLACEHOLDER_MESSAGE_RESEND,
+          });
+          var t = e.remote.isRegularUser()
+              ? o("WAWebLidMigrationUtils").toUserLid(e.remote)
+              : null,
+            n = e.remote.isRegularUser()
+              ? new (r("WAWebMsgKey"))({
+                  id: e.id,
+                  fromMe: e.fromMe,
+                  remote: t != null ? t : e.remote,
+                })
+              : e;
+          return {
+            messageKey: o("WAWebProtobufMsgKeyUtils").msgKeyToProtobuf(n),
+          };
+        });
+      return n.length > 0 ? n : null;
     }
     function B(e, t) {
       switch (e) {

@@ -97,6 +97,7 @@ __d(
       var n = o("WAWebFrontendContactGetters").getFormattedNameAndType(e),
         r = o("WAWebPowerAdminHubPeopleDisplayName").getPeopleDisplayName({
           formattedName: n.displayName,
+          formattedNameType: n.type,
           isMyContact: o("WAWebFrontendContactGetters").getIsMyContact(e),
           notifyName: o("WAWebContactGetters").getNotifyName(e),
           usernameOrPhone: o(

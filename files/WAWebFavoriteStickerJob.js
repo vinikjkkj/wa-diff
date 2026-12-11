@@ -1,43 +1,104 @@
 __d(
   "WAWebFavoriteStickerJob",
   [
-    "Promise",
     "WAWebFavoriteStickerCollection",
+    "WAWebProtobufSyncAction.pb",
     "WAWebStickersFavoriteSyncAction",
     "WAWebSyncdCoreApi",
+    "WAWebSyncdDb",
+    "decodeProtobuf",
   ],
   function (t, n, r, o, a, i, l) {
-    var e;
-    function s(t, a, i) {
-      var l = t.map(function (e) {
-        return r(
-          "WAWebStickersFavoriteSyncAction",
-        ).generateFavoriteSyncMutation(e, a, i);
-      });
+    function e(e, t, n, a) {
+      var i = e.map(function (e) {
+          return r(
+            "WAWebStickersFavoriteSyncAction",
+          ).generateFavoriteSyncMutation(e, t, n);
+        }),
+        l = !0;
       return o("WAWebSyncdCoreApi")
         .lockForSync(
           [],
-          l,
+          i,
           function () {
-            return (e || (e = n("Promise"))).resolve();
+            return Promise.resolve();
           },
           "setStickersFavorite",
+          a == null
+            ? void 0
+            : async function () {
+                if (
+                  o(
+                    "WAWebFavoriteStickerCollection",
+                  ).FavoriteStickerCollection.get(a.id) !== a
+                )
+                  return ((l = !1), !1);
+                var e = await Promise.all(
+                  i.map(function (e) {
+                    return o("WAWebSyncdDb").getPendingMutationsRowsByIndex(
+                      ["index"],
+                      e.index,
+                    );
+                  }),
+                );
+                return o(
+                  "WAWebFavoriteStickerCollection",
+                ).FavoriteStickerCollection.get(a.id) !== a
+                  ? ((l = !1), !1)
+                  : ((l = !e.some(function (e) {
+                      return e.some(function (e) {
+                        var t;
+                        return (
+                          e.timestamp > n ||
+                          (e.timestamp === n &&
+                            ((t = o("decodeProtobuf").decodeProtobuf(
+                              o("WAWebProtobufSyncAction.pb")
+                                .SyncActionValueSpec,
+                              e.binarySyncAction,
+                            ).stickerAction) == null
+                              ? void 0
+                              : t.isFavorite) === !1)
+                        );
+                      });
+                    })),
+                    l);
+              },
         )
         .then(function () {
-          if (a)
-            return o(
+          if (l) {
+            if (t) {
+              var r = e.filter(function (e) {
+                var t = o(
+                  "WAWebFavoriteStickerCollection",
+                ).FavoriteStickerCollection.get(e.filehash);
+                return a != null && t !== a
+                  ? !1
+                  : t == null
+                    ? !0
+                    : (e.stickerAudio != null &&
+                        o(
+                          "WAWebFavoriteStickerCollection",
+                        ).FavoriteStickerCollection.updateFavoriteStickerAudio(
+                          e.filehash,
+                          e.stickerAudio,
+                        ),
+                      !1);
+              });
+              return o(
+                "WAWebFavoriteStickerCollection",
+              ).FavoriteStickerCollection.addOrUpdateStickers(r, n);
+            }
+            o(
               "WAWebFavoriteStickerCollection",
-            ).FavoriteStickerCollection.addOrUpdateStickers(t, i);
-          o(
-            "WAWebFavoriteStickerCollection",
-          ).FavoriteStickerCollection.removeAndSave(
-            t.map(function (e) {
-              return e.filehash;
-            }),
-          );
+            ).FavoriteStickerCollection.removeAndSave(
+              e.map(function (e) {
+                return e.filehash;
+              }),
+            );
+          }
         });
     }
-    l.sendFavoriteStickerMutation = s;
+    l.sendFavoriteStickerMutation = e;
   },
   98,
 );

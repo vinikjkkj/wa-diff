@@ -7,6 +7,7 @@ __d(
     "WAWebDrawerManagerGlobalContext",
     "WAWebNewsletterCollection",
     "WAWebOpenLastActiveChatAction",
+    "WAWebOrgAdminNavigation",
     "WAWebToast.react",
     "WAWebToastManager",
     "react",
@@ -19,36 +20,39 @@ __d(
         a,
         i,
         l = r("WAWebNewsletterCollection").get(e);
-      if (l != null) {
-        var c = null;
-        (t.then(function (e) {
-          c = e;
-        }),
-          o("WAWebToastManager").ToastManager.open(
-            u.jsx(o("WAWebToast.react").Toast, {
-              action: {
-                actionText: s._(/*BTDS*/ ""),
-                onAction: function () {
-                  return d(e, c);
-                },
-                testid: "power_admin_hub_channel_created_view",
-              },
-              msg: s._(/*BTDS*/ "", [
-                s._param(
-                  "channel name",
-                  (n =
-                    (a =
-                      (i = l.newsletterMetadata) == null ? void 0 : i.name) !=
-                    null
-                      ? a
-                      : l.formattedTitle) != null
-                    ? n
-                    : "",
-                ),
-              ]),
-            }),
-          ));
+      if (l == null) {
+        o("WAWebToastManager").ToastManager.open(
+          u.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
+        );
+        return;
       }
+      o("WAWebToastManager").ToastManager.open(
+        u.jsx(o("WAWebToast.react").Toast, {
+          action: {
+            actionText: s._(/*BTDS*/ ""),
+            onAction: function () {
+              return o("WAWebOrgAdminNavigation").leaveOrgAdminPage(
+                function () {
+                  return void d(e, t);
+                },
+              );
+            },
+            testid: "power_admin_hub_channel_created_view",
+          },
+          msg: s._(/*BTDS*/ "", [
+            s._param(
+              "channel name",
+              (n =
+                (a = (i = l.newsletterMetadata) == null ? void 0 : i.name) !=
+                null
+                  ? a
+                  : l.formattedTitle) != null
+                ? n
+                : "",
+            ),
+          ]),
+        }),
+      );
     }
     async function d(e, t) {
       var n,

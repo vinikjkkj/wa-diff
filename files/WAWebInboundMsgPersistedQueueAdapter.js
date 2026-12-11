@@ -120,18 +120,22 @@ __d(
           : m.promise.then(function () {
               return d.waitForDrainIdle();
             });
-      return e.catch(V);
+      return e.catch(H);
     }
     function q(e) {
-      var t;
-      return (t =
-        d.waitForStartupChatsDrained == null
-          ? void 0
-          : d.waitForStartupChatsDrained(e)) != null
-        ? t
-        : (s || (s = n("Promise"))).resolve();
+      if (e.length === 0) return W();
+      var t = function () {
+          return d.waitForChatDrained != null
+            ? d.waitForChatDrained(e)
+            : d.waitForDrainIdle();
+        },
+        n = m == null ? t() : m.promise.then(t);
+      return n.catch(H);
     }
     function U() {
+      d.promoteStartupChats == null || d.promoteStartupChats();
+    }
+    function V() {
       var e;
       return (e =
         d.pauseDrainUntilMainStreamReady == null
@@ -140,7 +144,7 @@ __d(
         ? e
         : (s || (s = n("Promise"))).resolve();
     }
-    function V(t) {
+    function H(t) {
       o("WALogger")
         .WARN(
           e ||
@@ -174,8 +178,9 @@ __d(
       (l.getInboundMsgIntake = O),
       (l.sendInboundMsgPersistedQueueReceipts = B),
       (l.waitForInboundMsgDrainIdle = W),
-      (l.waitForInboundMsgStartupChatsDrained = q),
-      (l.pauseInboundMsgDrainUntilMainStreamReady = U));
+      (l.waitForInboundMsgChatDrained = q),
+      (l.promoteInboundMsgStartupChats = U),
+      (l.pauseInboundMsgDrainUntilMainStreamReady = V));
   },
   98,
 );

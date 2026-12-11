@@ -4,8 +4,13 @@ __d(
     "fbt",
     "WALongInt",
     "WAWeb-moment",
+    "WAWebBotGroupGatingUtils",
+    "WAWebBotProfileCollection",
+    "WAWebBotStaticProfiles",
+    "WAWebBotUtils",
     "WAWebContactCollection",
     "WAWebFrontendContactGetters",
+    "WAWebGroupAgentAuthorName",
     "WAWebGroupHistoryMsgData.flow",
     "WAWebL10N",
     "WAWebUserUtils",
@@ -24,11 +29,11 @@ __d(
         u = function (t) {
           return o("WAWebFrontendContactGetters").getDisplayName(t);
         },
-        R =
+        L =
           l != null
             ? o("WAWebContactCollection").ContactCollection.get(l)
             : null,
-        L = R ? u(R) : (n = l == null ? void 0 : l.toString()) != null ? n : "";
+        E = L ? u(L) : (n = l == null ? void 0 : l.toString()) != null ? n : "";
       if (
         t ===
           o("WAWebGroupHistoryMsgData.flow").MessageHistoryBundleProcessState
@@ -37,13 +42,13 @@ __d(
           o("WAWebGroupHistoryMsgData.flow").MessageHistoryBundleProcessState
             .FAILED_NO_RETRY
       )
-        return d(L);
+        return d(E);
       if (
         t ===
         o("WAWebGroupHistoryMsgData.flow").MessageHistoryBundleProcessState
           .DEDUPED
       )
-        return m(L);
+        return m(E);
       if (
         t ===
           o("WAWebGroupHistoryMsgData.flow").MessageHistoryBundleProcessState
@@ -52,43 +57,42 @@ __d(
           o("WAWebGroupHistoryMsgData.flow").MessageHistoryBundleProcessState
             .PROCESSING
       )
-        return p(L);
-      var E = s == null ? void 0 : s.oldestMessageTimestampInWindow;
-      if (s == null || E == null) return c();
-      var k = Intl.DateTimeFormat(r("WAWeb-moment").locale(), {
+        return p(E);
+      var k = s == null ? void 0 : s.oldestMessageTimestampInWindow;
+      if (s == null || k == null) return c();
+      var I = Intl.DateTimeFormat(r("WAWeb-moment").locale(), {
           month: "short",
           day: "numeric",
           year: "numeric",
           hour: "numeric",
           minute: "2-digit",
-        }).format(Number(o("WALongInt").longIntToDecimalString(E)) * 1e3),
-        I = (a = s.historyReceivers) != null ? a : [],
-        T = I.map(function (e) {
-          var t = o("WAWebContactCollection").ContactCollection.get(e);
-          return t ? u(t) : e.toString();
+        }).format(Number(o("WALongInt").longIntToDecimalString(k)) * 1e3),
+        T = (a = s.historyReceivers) != null ? a : [],
+        D = T.map(function (e) {
+          return R(e, u);
         }),
-        D = T[0] || "",
-        x = (i = s.nonHistoryReceivers) != null ? i : [],
-        $ = S(x, u);
+        x = D[0] || "",
+        $ = (i = s.nonHistoryReceivers) != null ? i : [],
+        P = S($, u);
       if (l != null && o("WAWebUserUtils").isMeAccount(l)) {
-        if (I.length === 1) return $ != null ? C(D, k, $) : _(D, k);
-        if (I.length === 2) {
-          var P = T[1] || "";
-          return $ != null ? b(D, P, k, $) : f(D, P, k);
+        if (T.length === 1) return P != null ? C(x, I, P) : _(x, I);
+        if (T.length === 2) {
+          var N = D[1] || "";
+          return P != null ? b(x, N, I, P) : f(x, N, I);
         }
-        return $ != null
-          ? v(D, I.length - 1, k, $)
+        return P != null
+          ? v(x, T.length - 1, I, P)
           : g({
-              firstReceiverName: D,
-              otherReceiverCount: I.length - 1,
-              timestampString: k,
+              firstReceiverName: x,
+              otherReceiverCount: T.length - 1,
+              timestampString: I,
             });
       }
       return t ===
         o("WAWebGroupHistoryMsgData.flow").MessageHistoryBundleProcessState
           .INJECTED_PARTIAL
-        ? h(L, k)
-        : y(L, k);
+        ? h(E, I)
+        : y(E, I);
     }
     function c() {
       return s._(/*BTDS*/ "");
@@ -161,13 +165,40 @@ __d(
       ]);
     }
     function S(e, t) {
-      if (e.length === 0) return null;
-      var n = e[0],
-        r = o("WAWebContactCollection").ContactCollection.get(n);
-      return r ? t(r) : n.toString();
+      return e.length === 0 ? null : R(e[0], t);
+    }
+    function R(e, t) {
+      if (
+        E(e) &&
+        o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled()
+      )
+        return L(e);
+      var n = o("WAWebContactCollection").ContactCollection.get(e);
+      return n != null
+        ? t(n)
+        : E(e) &&
+            o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled()
+          ? L(e)
+          : e.toString();
+    }
+    function L(e) {
+      var t = o("WAWebBotProfileCollection").BotProfileCollection.get(e);
+      return o("WAWebGroupAgentAuthorName").getGroupAgentAuthorName({
+        agentWid: e,
+        product: t == null ? void 0 : t.product,
+        profileName: t == null ? void 0 : t.name,
+        pushname: null,
+      });
+    }
+    function E(e) {
+      return (
+        o("WAWebBotUtils").isWidGroupAgentFbidWid(e) &&
+        !o("WAWebBotStaticProfiles").isStaticProfile(e)
+      );
     }
     ((l.formatMessageHistoryBundleBody = e),
-      (l.formatMessageHistoryBundleBodyFor = u));
+      (l.formatMessageHistoryBundleBodyFor = u),
+      (l.getHistoryReceiverName = R));
   },
   226,
 );

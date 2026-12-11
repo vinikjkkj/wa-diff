@@ -593,9 +593,6 @@ __d(
               isPureSyncdSession: await o(
                 "WAWebSyncdAntiTamperingLtHash",
               ).getPureSyncDSessionDetails(),
-              lidMigrationStage: o(
-                "WAWebSyncdAntiTamperingLtHash",
-              ).getLidMigrationStage(),
               recoveryStatus: D.reason,
             },
             x,

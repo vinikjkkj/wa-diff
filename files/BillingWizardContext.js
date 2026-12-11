@@ -6,7 +6,6 @@ __d(
     "BillingWizardQEConfig",
     "RelayHooks",
     "react",
-    "react-compiler-runtime",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -25,37 +24,25 @@ __d(
       g = u.useBillingWizardProduct,
       h = u.useBillingWizardUpsells;
     function y(e) {
-      var t = o("react-compiler-runtime").c(6),
-        n = e.appType,
-        r = e.billingEntryPoint,
-        a = e.children,
-        i = e.paymentAccountID,
-        l = e.queryRef,
-        u = o("RelayHooks").usePreloadedQuery(
+      var t = e.appType,
+        n = e.billingEntryPoint,
+        r = e.children,
+        a = e.paymentAccountID,
+        i = e.queryRef,
+        l = o("RelayHooks").usePreloadedQuery(
           o("BillingContextFactory").BillingContextFactoryQuery,
-          l,
-        ),
-        c;
-      return (
-        t[0] !== n || t[1] !== r || t[2] !== a || t[3] !== u || t[4] !== i
-          ? ((c = s.jsx(d, {
-              appType: n,
-              billingEntryPoint: r,
-              fragment: u,
-              paymentAccountID: i,
-              children: a,
-            })),
-            (t[0] = n),
-            (t[1] = r),
-            (t[2] = a),
-            (t[3] = u),
-            (t[4] = i),
-            (t[5] = c))
-          : (c = t[5]),
-        c
-      );
+          i,
+        );
+      return s.jsx(d, {
+        appType: t,
+        billingEntryPoint: n,
+        fragment: l,
+        paymentAccountID: a,
+        children: r,
+      });
     }
-    ((l.BillingContext = c),
+    ((y.displayName = y.name + " [from " + i.id + "]"),
+      (l.BillingContext = c),
       (l.BillingContextProvider = d),
       (l.useBillingGK = m),
       (l.useBillingQE = p),

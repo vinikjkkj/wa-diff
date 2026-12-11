@@ -5,6 +5,7 @@ __d(
     "WAWebAttachMediaGetters",
     "WAWebBizBroadcastMediaProcessor",
     "WAWebBusinessBroadcastUserJourneyLogger",
+    "WAWebCreateMediaBlobUrl",
     "WAWebFileUtils",
     "WAWebMediaInMemoryBlobCache",
     "WAWebMediaOpaqueData",
@@ -83,7 +84,7 @@ __d(
             mimetype: _.mimetype,
             pageCount: (p = _.pageCount) != null ? p : 0,
             previewSize: { width: _.fullWidth, height: _.fullHeight },
-            previewUrl: URL.createObjectURL(h),
+            previewUrl: o("WAWebCreateMediaBlobUrl").createMediaBlobUrl(h),
           };
         }
         return a;

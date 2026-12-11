@@ -1,6 +1,7 @@
 __d(
   "hasMAIBAPlatformResponseText",
   [
+    "MAIBAGeoPreambleLayout",
     "RelayHooks",
     "getMAIBANotificationSnippetFromResponse",
     "hasMAIBAPlatformResponseText_response.graphql",
@@ -12,18 +13,23 @@ __d(
         e !== void 0
           ? e
           : (e = n("hasMAIBAPlatformResponseText_response.graphql"));
-    function u(e) {
+    function u(e, t) {
       return e.some(function (e) {
-        var t, n;
+        var n, a;
         return (
-          ((t =
-            (n = r("getMAIBANotificationSnippetFromResponse")(
+          ((t == null ? void 0 : t.excludeServerPreamble) !== !0 ||
+            !o("MAIBAGeoPreambleLayout").isMAIBAGeoPreambleOnlyResponse(
+              e.response_json,
+              e.texts_with_entities,
+            )) &&
+          ((n =
+            (a = r("getMAIBANotificationSnippetFromResponse")(
               e.response_json,
               e.texts_with_entities,
             )) == null
               ? void 0
-              : n.trim().length) != null
-            ? t
+              : a.trim().length) != null
+            ? n
             : 0) > 0
         );
       });
@@ -31,7 +37,7 @@ __d(
     function c(e) {
       return o("RelayHooks").readInlineData(s, e).response_json;
     }
-    function d(e) {
+    function d(e, t) {
       return u(
         e.map(function (e) {
           var t = o("RelayHooks").readInlineData(s, e);
@@ -56,6 +62,7 @@ __d(
             }),
           };
         }),
+        t,
       );
     }
     ((l.hasMAIBAPlatformResponseTextInSources = u),

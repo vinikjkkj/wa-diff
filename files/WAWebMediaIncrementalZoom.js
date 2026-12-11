@@ -3,6 +3,8 @@ __d(
   [
     "fbt",
     "$InternalEnum",
+    "WALogger",
+    "WAWebCurrentUser",
     "WAWebIncrementalZoomUtils",
     "WAWebMediaDataGetters",
     "WAWebMsgGetters",
@@ -12,22 +14,24 @@ __d(
     "WDSMenuBarItem.react",
     "react",
     "stylex",
+    "useWAWebDebouncedCallback",
     "useWAWebMediaDataValues",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e,
       u,
-      c = u || (u = o("react")),
-      d = u,
-      m = d.useCallback,
-      p = d.useContext,
-      _ = d.useEffect,
-      f = d.useLayoutEffect,
-      g = d.useMemo,
-      h = d.useRef,
-      y = d.useState,
-      C = {
+      c,
+      d = c || (c = o("react")),
+      m = c,
+      p = m.useCallback,
+      _ = m.useContext,
+      f = m.useEffect,
+      g = m.useLayoutEffect,
+      h = m.useMemo,
+      y = m.useRef,
+      C = m.useState,
+      b = {
         top: "x13vifvy",
         left: "xu96u03",
         insetInlineStart: null,
@@ -40,7 +44,7 @@ __d(
         transform: "xsqj5wx",
         $$css: !0,
       },
-      b = {
+      v = {
         position: "x10l6tqk",
         height: "x16ye13r",
         width: "x5lhr3w",
@@ -50,10 +54,10 @@ __d(
         pointerEvents: "x47corl",
         $$css: !0,
       },
-      v = {
+      S = {
         image: function (t) {
           return [
-            C,
+            b,
             {
               "--x-height": (function (e) {
                 return typeof e == "number" ? e + "px" : e != null ? e : void 0;
@@ -83,7 +87,7 @@ __d(
         },
         addonBubbleContainer: function (t, n, r, o) {
           return [
-            b,
+            v,
             {
               "--x-height": (function (e) {
                 return typeof e == "number" ? e + "px" : e != null ? e : void 0;
@@ -100,30 +104,31 @@ __d(
         },
         zoomIconDisabled: { color: "x18cpw0e", $$css: !0 },
       },
-      S = 0.07,
-      R = 0.03,
-      L = 1.5,
-      E = ["=", "+"],
-      k = ["-", "_"],
-      I = [].concat(E, k),
-      T = 1,
-      D = 5,
-      x = [1, 2, 3, 4, 5];
-    function $(e) {
-      return x.reduce(function (t, n) {
+      R = 0.07,
+      L = 0.03,
+      E = 1.5,
+      k = 500,
+      I = ["=", "+"],
+      T = ["-", "_"],
+      D = [].concat(I, T),
+      x = 1,
+      $ = 5,
+      P = [1, 2, 3, 4, 5];
+    function N(e) {
+      return P.reduce(function (t, n) {
         return Math.abs(n - e) < Math.abs(t - e) ? n : t;
       });
     }
-    function P(e, t) {
-      var n = Math.log(e / t) / Math.log(L) + 1;
-      return $(n);
+    function M(e, t) {
+      var n = Math.log(e / t) / Math.log(E) + 1;
+      return N(n);
     }
-    function N(e, t) {
-      var n = $(e),
-        r = t * Math.pow(L, n - 1);
+    function w(e, t) {
+      var n = N(e),
+        r = t * Math.pow(E, n - 1);
       return { scale: r, zoomLevel: n };
     }
-    function M(e, t) {
+    function A(e, t) {
       return !e || !t
         ? null
         : {
@@ -133,7 +138,7 @@ __d(
             imageH: t.offsetHeight,
           };
     }
-    function w(e) {
+    function F(e) {
       if (!e) return 1;
       var t = e.containerH,
         n = e.containerW,
@@ -141,24 +146,24 @@ __d(
         o = e.imageW;
       return Math.min(n / o, t / r);
     }
-    function A(e, t) {
+    function O(e, t) {
       var n = e.containerH,
         r = e.containerW,
         o = e.imageH,
         a = e.imageW;
       return { x: (r - a * t) / 2, y: (n - o * t) / 2 };
     }
-    function F(e) {
+    function B(e) {
       var t = e.container,
         n = e.currentScale,
         r = e.getMinScaleToFit,
         o = e.zoomIn,
         a = r(),
         i = a,
-        l = Math.log(n / i) / Math.log(L) + 1,
-        s = $(l),
+        l = Math.log(n / i) / Math.log(E) + 1,
+        s = N(l),
         u = o ? s + 1 : s - 1,
-        c = N(u, i),
+        c = w(u, i),
         d = c.scale,
         m = c.zoomLevel,
         p = t.getBoundingClientRect(),
@@ -166,28 +171,28 @@ __d(
         f = p.top + p.height / 2;
       return { scale: d, centerX: _, centerY: f, zoomLevel: m };
     }
-    function O(e) {
-      var t = h(0),
-        n = y(!1),
+    function W(e) {
+      var t = y(0),
+        n = C(!1),
         r = n[0],
         a = n[1],
-        i = y(1),
+        i = C(1),
         l = i[0],
         s = i[1],
-        u = y(1),
-        d = u[0],
+        u = C(1),
+        c = u[0],
         m = u[1],
-        p = y(!1),
+        p = C(!1),
         _ = p[0],
         f = p[1],
-        C = h(null),
+        g = y(null),
         b = o("useWAWebMediaDataValues").useMediaDataValues(
           e.activeMsg.mediaData,
           [o("WAWebMediaDataGetters").getType],
         ),
         v = b[0],
         S = v === "image",
-        R = g(
+        R = h(
           function () {
             return {
               msgId: o("WAWebMsgGetters").getId(e.activeMsg).toString(),
@@ -196,7 +201,7 @@ __d(
               isEnabled: S,
               currentImageScale: l,
               setCurrentImageScale: s,
-              currentZoomLevel: d,
+              currentZoomLevel: c,
               setCurrentZoomLevel: m,
               hasOverflownThumbnailSection: _,
               setHasOverflownThumbnailSection: f,
@@ -207,19 +212,19 @@ __d(
                 t.current = n;
               },
               getHandler: function () {
-                return C.current;
+                return g.current;
               },
               setHandler: function (t) {
-                C.current = t;
+                g.current = t;
               },
             };
           },
-          [l, d, _, S, r, e.activeMsg],
+          [l, c, _, S, r, e.activeMsg],
         );
-      return c.jsx(B.Provider, { value: R, children: e.children });
+      return d.jsx(q.Provider, { value: R, children: e.children });
     }
-    O.displayName = O.name + " [from " + i.id + "]";
-    var B = c.createContext({
+    W.displayName = W.name + " [from " + i.id + "]";
+    var q = d.createContext({
       msgId: "",
       isEnabled: !1,
       currentImageScale: 1,
@@ -237,59 +242,59 @@ __d(
       hasOverflownThumbnailSection: !1,
       setHasOverflownThumbnailSection: function () {},
     });
-    function W(t) {
+    function U(t) {
       var n = t.addonBubble,
         a = t.image,
         i = t.size,
-        l = y(null),
+        l = C(null),
         s = l[0],
-        u = l[1],
-        d = p(B),
-        g = h(null),
-        C = h(null),
-        b = y({ x: 0, y: 0 }),
-        L = b[0],
-        k = b[1],
-        T = y(!1),
-        x = T[0],
-        $ = T[1],
-        O = y({ x: 0, y: 0 }),
-        W = O[0],
-        q = O[1],
-        U = y({ x: 0, y: 0 }),
-        V = U[0],
-        H = U[1],
-        G = y(0),
-        z = G[0],
-        j = G[1],
-        K = m(function () {
-          return M(g.current, C.current);
+        c = l[1],
+        m = _(q),
+        h = y(null),
+        b = y(null),
+        v = C({ x: 0, y: 0 }),
+        E = v[0],
+        T = v[1],
+        x = C(!1),
+        P = x[0],
+        N = x[1],
+        W = C({ x: 0, y: 0 }),
+        U = W[0],
+        V = W[1],
+        H = C({ x: 0, y: 0 }),
+        G = H[0],
+        z = H[1],
+        j = C(0),
+        K = j[0],
+        Q = j[1],
+        X = p(function () {
+          return A(h.current, b.current);
         }, []);
       o("WAWebIncrementalZoomUtils").useThumbnailOverflow({
-        panOffset: L,
-        getContainerAndImageDimensions: K,
+        panOffset: E,
+        getContainerAndImageDimensions: X,
       });
-      var Q = m(
+      var Y = p(
         function () {
-          return w(K());
+          return F(X());
         },
-        [K],
+        [X],
       );
-      _(function () {
-        var e = M(g.current, C.current);
-        j(w(e));
+      f(function () {
+        var e = A(h.current, b.current);
+        Q(F(e));
       }, []);
-      var X = function () {
-          var e = M(g.current, C.current);
+      var J = function () {
+          var e = A(h.current, b.current);
           if (e) {
-            var t = w(e);
-            (d.setCurrentImageScale(t), k(A(e, t)), d.setCurrentZoomLevel(1));
+            var t = F(e);
+            (m.setCurrentImageScale(t), T(O(e, t)), m.setCurrentZoomLevel(1));
           }
         },
-        Y = m(
+        Z = p(
           function (e, t, n) {
-            n === void 0 && (n = d.currentImageScale);
-            var r = K();
+            n === void 0 && (n = m.currentImageScale);
+            var r = X();
             if (!r) return { x: e, y: t };
             var a = r.containerH,
               i = r.containerW,
@@ -297,311 +302,350 @@ __d(
               s = r.imageW,
               u = s * n,
               c = l * n,
-              m = function (t, n, r) {
+              d = function (t, n, r) {
                 if (t <= n) return [(n - t) / 2, (n - t) / 2];
                 var e = n - t;
                 return (
-                  d.hasOverflownThumbnailSection &&
+                  m.hasOverflownThumbnailSection &&
                     r === "y" &&
                     (e +=
                       o("WAWebIncrementalZoomUtils").THUMBNAIL_SECTION_HEIGHT +
-                      d.getCaptionHeight()),
+                      m.getCaptionHeight()),
                   [e, 0]
                 );
               },
               p = function (t, n, r) {
                 return Math.min(n, Math.max(t, r));
               },
-              _ = m(u, i, "x"),
+              _ = d(u, i, "x"),
               f = _[0],
               g = _[1],
-              h = m(c, a, "y"),
+              h = d(c, a, "y"),
               y = h[0],
               C = h[1];
             return { x: p(f, g, e), y: p(y, C, t) };
           },
-          [d, K],
+          [m, X],
         ),
-        J = m(
+        ee = p(
           function (e) {
-            d.currentImageScale !== z &&
+            m.currentImageScale !== K &&
               (e.preventDefault(),
-              $(!0),
-              q({ x: e.clientX, y: e.clientY }),
-              H({ x: L.x, y: L.y }));
+              N(!0),
+              V({ x: e.clientX, y: e.clientY }),
+              z({ x: E.x, y: E.y }));
           },
-          [z, L.x, L.y, d.currentImageScale],
+          [K, E.x, E.y, m.currentImageScale],
         ),
-        Z = m(function () {
-          $(!1);
+        te = p(function () {
+          N(!1);
         }, []),
-        ee = m(
+        ne = p(
           function (e) {
-            var t = Q(),
-              n = N(D, t),
+            var t = Y(),
+              n = w($, t),
               r = n.scale;
             return Math.min(r, Math.max(t, e));
           },
-          [Q],
+          [Y],
         ),
-        te = m(
+        re = p(
           function (e) {
             var t = e.scale,
               n = e.x,
               r = e.y,
-              o = K();
+              o = X();
             if (o) {
               var a = o.containerH,
                 i = o.containerW,
                 l = o.imageH,
                 s = o.imageW,
-                u = g.current;
+                u = h.current;
               if (u) {
-                var c = ee(t),
-                  m = s * c,
+                var c = ne(t),
+                  d = s * c,
                   p = l * c,
-                  _ = m <= i,
+                  _ = d <= i,
                   f = p <= a,
-                  h = d.currentImageScale;
+                  g = m.currentImageScale;
                 if (n == null || r == null || (_ && f)) {
-                  var y = (i - m) / 2,
+                  var y = (i - d) / 2,
                     C = (a - p) / 2;
-                  (d.setCurrentImageScale(c), k({ x: y, y: C }));
+                  (m.setCurrentImageScale(c), T({ x: y, y: C }));
                   return;
                 }
                 var b = u.getBoundingClientRect(),
                   v = n - b.left,
                   S = r - b.top,
-                  R = (v - L.x) / h,
-                  E = (S - L.y) / h,
-                  I = v - R * c,
-                  T = S - E * c;
-                (_ && (I = (i - m) / 2), f && (T = (a - p) / 2));
-                var D = Y(I, T, c);
-                (k(D), d.setCurrentImageScale(c));
+                  R = (v - E.x) / g,
+                  L = (S - E.y) / g,
+                  k = v - R * c,
+                  I = S - L * c;
+                (_ && (k = (i - d) / 2), f && (I = (a - p) / 2));
+                var D = Z(k, I, c);
+                (T(D), m.setCurrentImageScale(c));
               }
             }
           },
-          [d, L, Y, K, ee],
+          [m, E, Z, X, ne],
         ),
-        ne = m(
+        oe = p(
           function (e) {
-            if (x) {
-              var t = e.clientX - W.x,
-                n = e.clientY - W.y,
-                r = V.x + t,
-                o = V.y + n,
-                a = Y(r, o, d.currentImageScale);
-              k(a);
+            if (P) {
+              var t = e.clientX - U.x,
+                n = e.clientY - U.y,
+                r = G.x + t,
+                o = G.y + n,
+                a = Z(r, o, m.currentImageScale);
+              T(a);
             }
           },
-          [x, W, V, Y, d.currentImageScale],
+          [P, U, G, Z, m.currentImageScale],
         ),
-        re = m(
+        ae = p(
           function (e, t) {
             var n = e.deltaY || e.detail,
               r = Math.abs(n) < 10,
               o = function () {
-                var e = r ? R : S;
+                var e = r ? L : R;
                 return 1 + (n > 0 ? -e : e);
               };
-            return ee(t * o());
+            return ne(t * o());
           },
-          [ee],
+          [ne],
         ),
-        oe = m(
+        ie = p(
           function (e) {
             e.preventDefault();
-            var t = re(e, d.currentImageScale);
-            (te({ scale: t, x: e.clientX, y: e.clientY }),
-              d.setCurrentZoomLevel(P(t, Q())));
+            var t = ae(e, m.currentImageScale);
+            (re({ scale: t, x: e.clientX, y: e.clientY }),
+              m.setCurrentZoomLevel(M(t, Y())));
           },
-          [re, d, te, Q],
+          [ae, m, re, Y],
         ),
-        ae = m(
+        le = p(
           function (e) {
-            if (d.isEnabled) {
+            if (m.isEnabled) {
               var t = e.key;
               if (
                 !(
                   !o("WAWebIncrementalZoomUtils").isPrimaryZoomKey(e) ||
-                  !I.includes(t)
+                  !D.includes(t)
                 )
               ) {
                 e.preventDefault();
-                var n = E.includes(e.key),
-                  r = g.current;
+                var n = I.includes(e.key),
+                  r = h.current;
                 if (r) {
-                  var a = F({
-                      currentScale: d.currentImageScale,
+                  var a = B({
+                      currentScale: m.currentImageScale,
                       zoomIn: n,
                       container: r,
-                      getMinScaleToFit: Q,
+                      getMinScaleToFit: Y,
                     }),
                     i = a.centerX,
                     l = a.centerY,
                     s = a.scale,
                     u = a.zoomLevel;
-                  (te({ scale: s, x: i, y: l }), d.setCurrentZoomLevel(u));
+                  (re({ scale: s, x: i, y: l }), m.setCurrentZoomLevel(u));
                 }
               }
             }
           },
-          [d, Q, te],
+          [m, Y, re],
         );
-      (f(
+      (g(
         function () {
-          if (d.isEnabled)
+          if (m.isEnabled)
             return (
-              document.addEventListener("keydown", ae),
+              document.addEventListener("keydown", le),
               function () {
-                document.removeEventListener("keydown", ae);
+                document.removeEventListener("keydown", le);
               }
             );
         },
-        [ae, d.isEnabled],
+        [le, m.isEnabled],
       ),
-        f(function () {
-          X();
+        g(function () {
+          J();
         }, []),
-        _(
+        f(
           function () {
-            var e = M(g.current, C.current);
-            u(w(e));
+            var e = A(h.current, b.current);
+            c(F(e));
           },
           [i],
         ));
-      var ie = m(
-        function () {
-          te({ scale: d.currentImageScale });
-        },
-        [te, d.currentImageScale],
-      );
-      (_(
+      var se = r("useWAWebDebouncedCallback")(function () {
+          var t = X();
+          o("WALogger").LOG(
+            e ||
+              (e = babelHelpers.taggedTemplateLiteralLoose([
+                "[media-viewer] viewer-state scale=",
+                " fit=",
+                " level=",
+                " boxWidth=",
+                " boxHeight=",
+                " viewerWidth=",
+                " viewerHeight=",
+                " viewportWidth=",
+                " viewportHeight=",
+                " dpr=",
+                "",
+              ])),
+            m.currentImageScale,
+            Y(),
+            m.currentZoomLevel,
+            i.width,
+            i.height,
+            t == null ? void 0 : t.containerW,
+            t == null ? void 0 : t.containerH,
+            window.innerWidth,
+            window.innerHeight,
+            window.devicePixelRatio,
+          );
+        }, k),
+        ue = p(
+          function () {
+            (o("WAWebCurrentUser").isEmployee() && se(),
+              re({ scale: m.currentImageScale }));
+          },
+          [se, re, m.currentImageScale],
+        );
+      (f(
         function () {
           return (
-            window.addEventListener("resize", ie),
+            window.addEventListener("resize", ue),
             function () {
-              window.removeEventListener("resize", ie);
+              window.removeEventListener("resize", ue);
             }
           );
         },
-        [ie],
+        [ue],
       ),
-        _(
+        f(
           function () {
             var e = {
               performZoom: function (t) {
-                var e = Q(),
-                  n = N(t, e),
+                var e = Y(),
+                  n = w(t, e),
                   r = n.scale,
                   o = n.zoomLevel;
-                (te({ scale: r }), d.setCurrentZoomLevel(o));
+                (re({ scale: r }), m.setCurrentZoomLevel(o));
               },
             };
             return (
-              d.setHandler(e),
+              m.setHandler(e),
               function () {
-                d.setHandler(null);
+                m.setHandler(null);
               }
             );
           },
-          [Q, te, d],
+          [Y, re, m],
         ));
-      var le = d.currentImageScale,
-        se = s != null && le > s;
-      _(
+      var ce = m.currentImageScale,
+        de = s != null && ce > s,
+        me = y(null);
+      (f(
         function () {
-          d.isZoomedIn !== se && d.setIsZoomedIn(se);
+          me.current !== ce &&
+            o("WAWebCurrentUser").isEmployee() &&
+            ((me.current = ce), se());
         },
-        [se, d],
-      );
-      var ue = m(
+        [ce, se],
+      ),
+        f(
+          function () {
+            m.isZoomedIn !== de && m.setIsZoomedIn(de);
+          },
+          [de, m],
+        ));
+      var pe = p(
           function (e) {
-            var t = Q(),
+            var t = Y(),
               n = 1,
               r = 2,
-              o = ee(1 / 0),
+              o = ne(1 / 0),
               a = 1e-4,
               i = [t];
             n > t + a && i.push(n);
             var l = Math.min(r, o);
             l > i[i.length - 1] + a && i.push(l);
-            var s = d.currentImageScale,
+            var s = m.currentImageScale,
               u = i[0];
             for (var c of i)
               if (c > s + a) {
                 u = c;
                 break;
               }
-            (te({ scale: u, x: e.clientX, y: e.clientY }),
-              d.setCurrentZoomLevel(P(u, t)));
+            (re({ scale: u, x: e.clientX, y: e.clientY }),
+              m.setCurrentZoomLevel(M(u, t)));
           },
-          [Q, d, te, ee],
+          [Y, m, re, ne],
         ),
-        ce = o("WAWebIncrementalZoomUtils").useCursorStyles({
-          isDragging: x,
+        _e = o("WAWebIncrementalZoomUtils").useCursorStyles({
+          isDragging: P,
           defaultSizeScale: s,
         }),
-        de = {
+        fe = {
           height: i.height,
           width: i.width,
-          x: L.x,
-          y: L.y,
-          scale: d.currentImageScale,
+          x: E.x,
+          y: E.y,
+          scale: m.currentImageScale,
         },
-        me = (e || (e = r("stylex"))).props(v.image(de), ce),
-        pe = d.currentImageScale,
-        _e = e.props(
-          v.addonBubbleContainer(i.height * pe, i.width * pe, L.x, L.y),
+        ge = (u || (u = r("stylex"))).props(S.image(fe), _e),
+        he = m.currentImageScale,
+        ye = u.props(
+          S.addonBubbleContainer(i.height * he, i.width * he, E.x, E.y),
         );
-      return c.jsxs("div", {
+      return d.jsxs("div", {
         className: "x1n2onr6 xh8yej3 x5yr21d",
-        ref: g,
-        onWheel: oe,
+        ref: h,
+        onWheel: ie,
         children: [
-          c.jsx(
+          d.jsx(
             "div",
-            babelHelpers.extends({}, me, {
-              ref: C,
-              onMouseDown: J,
-              onMouseMove: ne,
-              onMouseUp: Z,
-              onMouseLeave: Z,
-              onDoubleClick: ue,
+            babelHelpers.extends({}, ge, {
+              ref: b,
+              onMouseDown: ee,
+              onMouseMove: oe,
+              onMouseUp: te,
+              onMouseLeave: te,
+              onDoubleClick: pe,
               role: "img",
               children: a,
             }),
           ),
-          c.jsx(
+          d.jsx(
             "div",
-            babelHelpers.extends({}, _e, {
-              children: c.jsx("div", { className: "x67bb7w", children: n }),
+            babelHelpers.extends({}, ye, {
+              children: d.jsx("div", { className: "x67bb7w", children: n }),
             }),
           ),
         ],
       });
     }
-    W.displayName = W.name + " [from " + i.id + "]";
-    var q = n("$InternalEnum")({ IN: "in", OUT: "out" });
-    function U(e) {
+    U.displayName = U.name + " [from " + i.id + "]";
+    var V = n("$InternalEnum")({ IN: "in", OUT: "out" });
+    function H(e) {
       var t = e.direction,
-        n = p(B),
+        n = _(q),
         o =
-          (t === q.OUT && n.currentZoomLevel === T) ||
-          (t === q.IN && n.currentZoomLevel === D),
-        a = V(t, o),
-        i = t === q.IN ? s._(/*BTDS*/ "") : s._(/*BTDS*/ ""),
-        l = t === q.IN ? "media-zoom-in-button" : "media-zoom-out-button",
+          (t === V.OUT && n.currentZoomLevel === x) ||
+          (t === V.IN && n.currentZoomLevel === $),
+        a = G(t, o),
+        i = t === V.IN ? s._(/*BTDS*/ "") : s._(/*BTDS*/ ""),
+        l = t === V.IN ? "media-zoom-in-button" : "media-zoom-out-button",
         u = function () {
           var e = n.getHandler();
           if (e) {
             var r =
-              t === q.IN ? n.currentZoomLevel + 1 : n.currentZoomLevel - 1;
+              t === V.IN ? n.currentZoomLevel + 1 : n.currentZoomLevel - 1;
             e.performZoom(r);
           }
         };
-      return c.jsx(r("WDSMenuBarItem.react"), {
+      return d.jsx(r("WDSMenuBarItem.react"), {
         disabled: o,
         icon: a,
         title: i,
@@ -609,21 +653,21 @@ __d(
         testid: l,
       });
     }
-    U.displayName = U.name + " [from " + i.id + "]";
-    function V(e, t) {
-      var n = { iconXstyle: [t ? v.zoomIconDisabled : null] },
+    H.displayName = H.name + " [from " + i.id + "]";
+    function G(e, t) {
+      var n = { iconXstyle: [t ? S.zoomIconDisabled : null] },
         o =
-          e === q.IN ? r("WDSIconIcZoomIn.react") : r("WDSIconIcZoomOut.react");
+          e === V.IN ? r("WDSIconIcZoomIn.react") : r("WDSIconIcZoomOut.react");
       return function () {
-        return c.jsx(o, babelHelpers.extends({}, n));
+        return d.jsx(o, babelHelpers.extends({}, n));
       };
     }
-    ((l.ZOOM_KEYS = I),
-      (l.MediaIncrementalZoomCtxProvider = O),
-      (l.MediaIncrementalZoomCtx = B),
-      (l.IncrementalImageRenderer = W),
-      (l.ZoomDirection = q),
-      (l.ZoomButton = U));
+    ((l.ZOOM_KEYS = D),
+      (l.MediaIncrementalZoomCtxProvider = W),
+      (l.MediaIncrementalZoomCtx = q),
+      (l.IncrementalImageRenderer = U),
+      (l.ZoomDirection = V),
+      (l.ZoomButton = H));
   },
   226,
 );

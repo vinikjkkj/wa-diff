@@ -82,8 +82,8 @@ __d(
           p = m.dehydratedPaymentNode,
           _ = m.paymentInfo,
           f = x(e),
-          g = N(e),
-          h = M(e, a),
+          g = M(e),
+          h = w(e, a),
           y =
             (t =
               (n = e.maybeChild("rcat")) == null ? void 0 : n.contentBytes()) !=
@@ -218,7 +218,7 @@ __d(
             ),
             offline: l.maybeAttrString("offline"),
             arrivedOffline: l.hasAttr("offline") ? !0 : void 0,
-            senderCountryCode: w(l.maybeChild("meta")),
+            senderCountryCode: A(l.maybeChild("meta")),
           },
           _ != null ? { serverStoreTimeMicros: _ } : null,
         ),
@@ -355,14 +355,14 @@ __d(
           )
         );
       } else if (g.isGroup()) {
-        var A;
+        var w;
         if (h == null) return l.throw("group message with no participant");
         var F =
-          (A = l.maybeAttrEnum(
+          (w = l.maybeAttrEnum(
             "addressing_mode",
             o("WAWebHandleMsgCommon").STANZA_MSG_ADDRESSING_MODE,
           )) != null
-            ? A
+            ? w
             : void 0;
         try {
           !o("WAWebUsernameGatingUtils").usernameDisplayedEnabled() &&
@@ -630,7 +630,9 @@ __d(
             ? void 0
             : p.maybeAttrEnum("appdata", o("WAWebHandleMsgCommon").APPDATA),
       };
-      (k(g, t),
+      k(g, t);
+      var h = P(e);
+      (h != null && (g.senderTcToken = h),
         e.hasChild("automated") && (g.isSmbAutomated = !0),
         p &&
           p.hasAttr(o("WAWebHandleMsgCommon").BIZ_SOURCE_ATTR) &&
@@ -687,32 +689,32 @@ __d(
         p &&
           p.maybeAttrString("is_group_status") === "true" &&
           (g.isGroupStatus = !0));
-      var h = p == null ? void 0 : p.maybeAttrString("session_scope");
+      var y = p == null ? void 0 : p.maybeAttrString("session_scope");
       if (
-        (h != null &&
-          (g.metaSessionScope = o("WAWebSessionScope").SessionScope.cast(h)),
+        (y != null &&
+          (g.metaSessionScope = o("WAWebSessionScope").SessionScope.cast(y)),
         p &&
           p.maybeAttrString("type") ===
             o("WAWebScheduledMsgConstants").SCHEDULED_MSG_META_TYPE)
       ) {
-        var y = p.maybeAttrInt("st"),
-          C = p.maybeChild("key"),
-          b = C == null ? void 0 : C.maybeAttrString("rkid");
-        if (y == null || C == null || b == null)
+        var C = p.maybeAttrInt("st"),
+          b = p.maybeChild("key"),
+          v = b == null ? void 0 : b.maybeAttrString("rkid");
+        if (C == null || b == null || v == null)
           throw new (o("WAParsableWapNode").XmppParsingFailure)(
             "parseMessageMeta",
             "scheduled_message stanza missing st/key/rkid",
           );
-        var v = I(C.contentBytes());
-        if (v == null)
+        var S = I(b.contentBytes());
+        if (S == null)
           throw new (o("WAParsableWapNode").XmppParsingFailure)(
             "parseMessageMeta",
             "scheduled_message reveal-key content has unexpected length",
           );
         g.scheduledMsgMeta = {
-          scheduledTimestampS: y,
-          revealKeyId: b,
-          revealKey: v,
+          scheduledTimestampS: C,
+          revealKeyId: v,
+          revealKey: S,
         };
       }
       return g;
@@ -902,12 +904,21 @@ __d(
       },
     );
     function P(e) {
+      var t,
+        n = e.maybeChild("tctoken");
+      if (n == null || !n.hasContent()) return null;
+      var r = Number((t = n.maybeAttrString("t")) != null ? t : NaN);
+      return Number.isSafeInteger(r)
+        ? { timestamp: r, token: n.contentBytes() }
+        : null;
+    }
+    function N(e) {
       var t = e.maybeAttrString("v");
       if (t == null) return null;
       var n = parseInt(t, 10);
       return Number.isNaN(n) ? null : n;
     }
-    function N(e) {
+    function M(e) {
       if (!o("WAWebMessagingGatingUtils").isReportingTokenReceivingEnabled())
         return null;
       var t = e.maybeChild("reporting");
@@ -916,7 +927,7 @@ __d(
         r = t.maybeChild("reporting_token"),
         a = t.maybeChild("reporting_tag");
       if (r != null) {
-        var i = P(r);
+        var i = N(r);
         i != null && ((n.reportingToken = r.contentBytes()), (n.version = i));
       }
       a != null && (n.reportingTag = a.contentBytes());
@@ -938,7 +949,7 @@ __d(
       }
       return n;
     }
-    function M(e, t) {
+    function w(e, t) {
       if (!o("WAWebMessagingGatingUtils").isReportingTokenReceivingEnabled())
         return null;
       var n = t.some(function (e) {
@@ -989,7 +1000,7 @@ __d(
           _ = d.maybeChild("reporting_tag"),
           f = _ != null ? new Uint8Array(_.contentBytes()) : null,
           g = { stanzaId: m, reportingTag: f, sendTs: i, validationPolicy: s },
-          h = p != null ? P(p) : null;
+          h = p != null ? N(p) : null;
         if (p != null && h != null) {
           var C = p.contentBytes();
           c.push(
@@ -1008,7 +1019,7 @@ __d(
       }
       return c;
     }
-    function w(e) {
+    function A(e) {
       var t = e == null ? void 0 : e.maybeAttrString("sender_country_code");
       if (t != null)
         try {
