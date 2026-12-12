@@ -10,6 +10,7 @@ __d(
     "WAWebAck",
     "WAWebBizSystemMsgSubtypes",
     "WAWebBotTypes",
+    "WAWebBotUtils",
     "WAWebBusinessHSMTypes",
     "WAWebCallLogMsgData.flow",
     "WAWebCoexV2BotWid",
@@ -1231,7 +1232,7 @@ __d(
           var t = e[0],
             n = e[1];
           if (t != null) {
-            if (t.fromMe) return o("WAWebUserPrefsMeUser").getMaybeMePnUser();
+            if (t.fromMe) return o("WAWebUserUtils").getMeUserOrThrow();
             if (n && t.participant != null)
               return o("WAWebWidFactory").asUserWidOrThrow(t.participant);
             if (!n) return o("WAWebWidFactory").asUserWidOrThrow(t.remote);
@@ -1622,11 +1623,19 @@ __d(
         function (e) {
           var t = e[0],
             n = e[1];
+          return !n && t != null && o("WAWebBotUtils").isHatchBot(t);
+        },
+        [_t, Zo],
+      ),
+      fa = _(
+        function (e) {
+          var t = e[0],
+            n = e[1];
           return !!(t && o("WAWebUserUtils").isMeAccount(n));
         },
         [pa, Te],
       ),
-      fa = _(
+      ga = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1634,7 +1643,7 @@ __d(
         },
         [k, pa],
       ),
-      ga = _(
+      ha = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1643,23 +1652,23 @@ __d(
         },
         [pa, ta, na],
       ),
-      ha = _(
+      ya = _(
         function (e) {
           var t = e[0];
           return !t.fromMe && t.remote.isAiHub();
         },
         [k],
       ),
-      ya = _(
+      Ca = _(
         function (e) {
           var t = e[0],
             n = e[1],
             r = e[2];
           return t || n || r;
         },
-        [pa, na, ha],
+        [pa, na, ya],
       ),
-      Ca = _(
+      ba = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1676,9 +1685,9 @@ __d(
             )
           );
         },
-        [bn, Ft, ya, ea, $e],
+        [bn, Ft, Ca, ea, $e],
       ),
-      ba = _(
+      va = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1688,31 +1697,31 @@ __d(
         },
         [R, L],
       ),
-      va = f("hsmTag"),
-      Sa = _(
+      Sa = f("hsmTag"),
+      Ra = _(
         function (e) {
           var t = e[0];
           return t === o("WAWebBusinessHSMTypes").HSM_TAG_TYPE.AUTHENTICATION;
         },
-        [va],
+        [Sa],
       ),
-      Ra = _(
+      La = _(
         function (e) {
           var t = e[0];
           return t === o("WAWebBusinessHSMTypes").HSM_TAG_TYPE.MARKETING;
         },
-        [va],
+        [Sa],
       ),
-      La = f("botRespOrInvocationRevokeBotWid"),
-      Ea = _(
+      Ea = f("botRespOrInvocationRevokeBotWid"),
+      ka = _(
         function (e) {
           var t = e[0],
             n = e[1];
           return !!(t != null && t.isBot() && n);
         },
-        [La, Lr],
+        [Ea, Lr],
       ),
-      ka = _(
+      Ia = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1728,28 +1737,28 @@ __d(
         },
         [la, pa],
       ),
-      Ia = f("botPluginMaybeParent"),
-      Ta = f("botReelPluginThumbnailCdnUrl"),
-      Da = _(
+      Ta = f("botPluginMaybeParent"),
+      Da = f("botReelPluginThumbnailCdnUrl"),
+      xa = _(
         function (e) {
           var t = e[0];
           return t === o("WAWebMsgType").MSG_TYPE.BIZ_CONTENT_PLACEHOLDER;
         },
         [R],
       ),
-      xa = f("statusMentioned"),
-      $a = f("isWamoSub"),
-      Pa = f("hasPaidPartnershipLabel"),
-      Na = f("aiProvenance"),
-      Ma = _(
+      $a = f("statusMentioned"),
+      Pa = f("isWamoSub"),
+      Na = f("hasPaidPartnershipLabel"),
+      Ma = f("aiProvenance"),
+      wa = _(
         function (e) {
           var t = e[0];
           return o("WAWebMsgAIProvenance").hasAIProvenanceSignal(t);
         },
-        [Na],
+        [Ma],
       ),
-      wa = f("isVideoCall"),
-      Aa = _(
+      Aa = f("isVideoCall"),
+      Fa = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1759,9 +1768,9 @@ __d(
             (n === "miss_video" || n === "miss_group_video" || r === !0)
           );
         },
-        [R, L, wa],
+        [R, L, Aa],
       ),
-      Fa = _(
+      Oa = _(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -1769,9 +1778,9 @@ __d(
         },
         [R, k],
       ),
-      Oa = f("callOutcome"),
-      Ba = f("callSilenceReason"),
-      Wa = _(
+      Ba = f("callOutcome"),
+      Wa = f("callSilenceReason"),
+      qa = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1781,9 +1790,9 @@ __d(
             (n === "silence" || r != null)
           );
         },
-        [R, L, Ba],
+        [R, L, Wa],
       ),
-      qa = _(
+      Ua = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1800,10 +1809,10 @@ __d(
               !C.includes(r))
           );
         },
-        [R, L, Oa, _t],
+        [R, L, Ba, _t],
       ),
-      Ua = f("callDuration"),
-      Va = _(
+      Va = f("callDuration"),
+      Ha = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1821,12 +1830,12 @@ __d(
             r > 0
           );
         },
-        [R, w, Ua],
+        [R, w, Va],
       ),
-      Ha = f("bytesSent"),
-      Ga = f("bytesReceived"),
-      za = f("callParticipants"),
-      ja = _(
+      Ga = f("bytesSent"),
+      za = f("bytesReceived"),
+      ja = f("callParticipants"),
+      Ka = _(
         function (e) {
           var t = e[0];
           if (t == null) return t;
@@ -1844,14 +1853,14 @@ __d(
             return r.has(t) ? !1 : (r.add(t), !0);
           });
         },
-        [za],
+        [ja],
       ),
-      Ka = f("isCallLink"),
-      Qa = f("callLinkToken"),
-      Xa = f("selfOtherDeviceConnected"),
-      Ya = f("isVoiceChat"),
-      Ja = f("screenedElsewhere"),
-      Za = _(
+      Qa = f("isCallLink"),
+      Xa = f("callLinkToken"),
+      Ya = f("selfOtherDeviceConnected"),
+      Ja = f("isVoiceChat"),
+      Za = f("screenedElsewhere"),
+      ei = _(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -1865,60 +1874,60 @@ __d(
                 }) > 1))
           );
         },
-        [st, ja, Qa],
+        [st, Ka, Xa],
       ),
-      ei = _(
+      ti = _(
         function (e) {
           var t = e[0],
             n = e[1];
           return t || n;
         },
-        [st, Za],
+        [st, ei],
       ),
-      ti = f("finalCallOutcome"),
-      ni = f("groupHistoryBundleMessageKey"),
-      ri = f("groupHistoryLastCountedMessageTimestamp", { default: null }),
-      oi = f("groupHistoryBundleMetadata"),
-      ai = f("groupHistoryIndividualMessageInfo"),
-      ii = _(
+      ni = f("finalCallOutcome"),
+      ri = f("groupHistoryBundleMessageKey"),
+      oi = f("groupHistoryLastCountedMessageTimestamp", { default: null }),
+      ai = f("groupHistoryBundleMetadata"),
+      ii = f("groupHistoryIndividualMessageInfo"),
+      li = _(
         function (e) {
           var t,
             n = e[0],
             r = e[1];
           return (t = n == null ? void 0 : n.bundleMessageKey) != null ? t : r;
         },
-        [ai, ni],
-      ),
-      li = _(
-        function (e) {
-          var t = e[0];
-          return t == null ? void 0 : t.isEditedAfterReceivedAsHistory;
-        },
-        [ai],
+        [ii, ri],
       ),
       si = _(
         function (e) {
           var t = e[0];
-          return t == null ? void 0 : t.bundleSender;
+          return t == null ? void 0 : t.isEditedAfterReceivedAsHistory;
         },
-        [ai],
+        [ii],
       ),
       ui = _(
+        function (e) {
+          var t = e[0];
+          return t == null ? void 0 : t.bundleSender;
+        },
+        [ii],
+      ),
+      ci = _(
         function (e) {
           var t = e[0],
             n = e[1];
           return t != null && r("WAWebWid").equals(t.remote, n);
         },
-        [ii, M],
+        [li, M],
       );
-    function ci(e) {
+    function di(e) {
       return (
-        Va(e) ||
-        (di(e) &&
+        Ha(e) ||
+        (mi(e) &&
           L(e) !== o("WAWebCommonMsgSubtypeTypes").MsgSubtype.ContactInfoCard)
       );
     }
-    function di(e) {
+    function mi(e) {
       var t =
         R(e) === o("WAWebMsgType").MSG_TYPE.GROUPS_V4_INVITE &&
         o("WAWebUserUtils").isMeAccount(D(e));
@@ -2228,52 +2237,53 @@ __d(
       (l.getUnifiedResponseMutationMediaList = da),
       (l.getIsBotSearchResponse = ma),
       (l.getIsMetaBotResponse = pa),
-      (l.isMetaBotResponseToMyInvoke = _a),
-      (l.getIsMetaBotInvokeResponse = fa),
-      (l.getIsBotResponse = ga),
-      (l.getShouldShowEditedIndicator = Ca),
-      (l.getIsBotFeedbackMessage = ba),
-      (l.getHsmTag = va),
-      (l.getIsAuthenticationMessage = Sa),
-      (l.getIsMarketingTemplateTag = Ra),
-      (l.getIsRevokeForMsgFromOrDeliveredToBot = Ea),
-      (l.getIsBotPluginCarouselMsg = ka),
-      (l.getBotPluginMaybeParent = Ia),
-      (l.getBotReelPluginThumbnailCdnUrl = Ta),
-      (l.getIsBizContentPlaceholder = Da),
-      (l.getStatusMentioned = xa),
-      (l.getIsWamoSub = $a),
-      (l.getHasPaidPartnershipLabel = Pa),
-      (l.getAiProvenance = Na),
-      (l.getIsAiContent = Ma),
-      (l.getIsVideoCall = Aa),
-      (l.getCallId = Fa),
-      (l.getCallOutcome = Oa),
-      (l.getCallSilenceReason = Ba),
-      (l.getIsCallSilenced = Wa),
-      (l.getIsMissedCall = qa),
-      (l.getCallDuration = Ua),
-      (l.getIsVisibleCallLog = Va),
-      (l.getBytesSent = Ha),
-      (l.getBytesReceived = Ga),
-      (l.getCallParticipants = ja),
-      (l.getIsCallLink = Ka),
-      (l.getCallLinkToken = Qa),
-      (l.getSelfOtherDeviceConnected = Xa),
-      (l.getIsVoiceChat = Ya),
-      (l.getScreenedElsewhere = Ja),
-      (l.getIsAdHocGroupCall = Za),
-      (l.getIsGroupCall = ei),
-      (l.getFinalCallOutcome = ti),
-      (l.getGroupHistoryLastCountedMessageTimestamp = ri),
-      (l.getGroupHistoryBundleMetadata = oi),
-      (l.getGroupHistoryIndividualMessageInfo = ai),
-      (l.getGroupHistoryBundleMessageKey = ii),
-      (l.getIsEditedAfterReceivedAsHistory = li),
-      (l.getGroupHistoryBundleSender = si),
-      (l.getIsGroupHistoryMessageInOwnChat = ui),
-      (l.isLocalChatListActivity = ci),
-      (l.isRealMessage = di));
+      (l.getIsHatchBotResponse = _a),
+      (l.isMetaBotResponseToMyInvoke = fa),
+      (l.getIsMetaBotInvokeResponse = ga),
+      (l.getIsBotResponse = ha),
+      (l.getShouldShowEditedIndicator = ba),
+      (l.getIsBotFeedbackMessage = va),
+      (l.getHsmTag = Sa),
+      (l.getIsAuthenticationMessage = Ra),
+      (l.getIsMarketingTemplateTag = La),
+      (l.getIsRevokeForMsgFromOrDeliveredToBot = ka),
+      (l.getIsBotPluginCarouselMsg = Ia),
+      (l.getBotPluginMaybeParent = Ta),
+      (l.getBotReelPluginThumbnailCdnUrl = Da),
+      (l.getIsBizContentPlaceholder = xa),
+      (l.getStatusMentioned = $a),
+      (l.getIsWamoSub = Pa),
+      (l.getHasPaidPartnershipLabel = Na),
+      (l.getAiProvenance = Ma),
+      (l.getIsAiContent = wa),
+      (l.getIsVideoCall = Fa),
+      (l.getCallId = Oa),
+      (l.getCallOutcome = Ba),
+      (l.getCallSilenceReason = Wa),
+      (l.getIsCallSilenced = qa),
+      (l.getIsMissedCall = Ua),
+      (l.getCallDuration = Va),
+      (l.getIsVisibleCallLog = Ha),
+      (l.getBytesSent = Ga),
+      (l.getBytesReceived = za),
+      (l.getCallParticipants = Ka),
+      (l.getIsCallLink = Qa),
+      (l.getCallLinkToken = Xa),
+      (l.getSelfOtherDeviceConnected = Ya),
+      (l.getIsVoiceChat = Ja),
+      (l.getScreenedElsewhere = Za),
+      (l.getIsAdHocGroupCall = ei),
+      (l.getIsGroupCall = ti),
+      (l.getFinalCallOutcome = ni),
+      (l.getGroupHistoryLastCountedMessageTimestamp = oi),
+      (l.getGroupHistoryBundleMetadata = ai),
+      (l.getGroupHistoryIndividualMessageInfo = ii),
+      (l.getGroupHistoryBundleMessageKey = li),
+      (l.getIsEditedAfterReceivedAsHistory = si),
+      (l.getGroupHistoryBundleSender = ui),
+      (l.getIsGroupHistoryMessageInOwnChat = ci),
+      (l.isLocalChatListActivity = di),
+      (l.isRealMessage = mi));
   },
   98,
 );

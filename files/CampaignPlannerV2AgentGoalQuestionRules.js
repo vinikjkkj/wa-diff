@@ -6,7 +6,7 @@ __d(
     var e = { enabled: !0 },
       s = "campaign-planner-v2-agent-goal-question-card";
     function u() {
-      return e.enabled && r("gkx")("29367") && !r("gkx")("22975");
+      return e.enabled && r("gkx")("17677") && !r("gkx")("22975");
     }
     var c = 3e4,
       d = 35e3,

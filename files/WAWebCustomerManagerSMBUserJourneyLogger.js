@@ -4,12 +4,15 @@ __d(
     "WAWebCustomerManagerAddCustomerJourneyEvents",
     "WAWebCustomerManagerChatHeaderJourneyLogger",
     "WAWebCustomerManagerColumnJourneyEvents",
+    "WAWebCustomerManagerEducationJourneyEvents",
     "WAWebCustomerManagerEntryExitJourneyEvents",
     "WAWebCustomerManagerFilterJourneyEvents",
     "WAWebCustomerManagerListJourneyEvents",
+    "WAWebCustomerManagerListLoadJourneyEvents",
     "WAWebCustomerManagerOnboardingJourneyEvents",
     "WAWebCustomerManagerPipelineJourneyEvents",
     "WAWebCustomerManagerProfileJourneyEvents",
+    "WAWebCustomerManagerSuggestedActionJourneyEvents",
     "WAWebCustomerManagerTrialJourneyEvents",
   ],
   function (t, n, r, o, a, i, l) {
@@ -46,19 +49,22 @@ __d(
           (t.viewList = function (t, n) {
             o("WAWebCustomerManagerListJourneyEvents").viewList(t, n);
           }),
-          (t.viewListError = function (t) {
-            o("WAWebCustomerManagerListJourneyEvents").viewListError(t);
+          (t.listLoadStart = function (t, n) {
+            o("WAWebCustomerManagerListLoadJourneyEvents").listLoadStart(t, n);
           }),
-          (t.clickListRetry = function (t) {
-            o("WAWebCustomerManagerListJourneyEvents").clickListRetry(t);
+          (t.listLoadResult = function (t, n) {
+            o("WAWebCustomerManagerListLoadJourneyEvents").listLoadResult(t, n);
           }),
-          (t.viewListRetry = function (t) {
-            o("WAWebCustomerManagerListJourneyEvents").viewListRetry(t);
+          (t.viewListLoadRetry = function (t) {
+            o("WAWebCustomerManagerListLoadJourneyEvents").viewListLoadRetry(t);
           }),
-          (t.clickHiddenContactRetry = function () {
-            o(
-              "WAWebCustomerManagerListJourneyEvents",
-            ).clickHiddenContactRetry();
+          (t.clickListLoadRetry = function (t) {
+            o("WAWebCustomerManagerListLoadJourneyEvents").clickListLoadRetry(
+              t,
+            );
+          }),
+          (t.viewListLoadError = function (t) {
+            o("WAWebCustomerManagerListLoadJourneyEvents").viewListLoadError(t);
           }),
           (t.clickAddCustomerOnList = function (t) {
             o("WAWebCustomerManagerListJourneyEvents").clickAddCustomerOnList(
@@ -236,10 +242,20 @@ __d(
               t,
             );
           }),
-          (t.dismissSuggestedActionCard = function (t) {
+          (t.viewSuggestedAction = function (t, n) {
             o(
-              "WAWebCustomerManagerListJourneyEvents",
-            ).dismissSuggestedActionCard(t);
+              "WAWebCustomerManagerSuggestedActionJourneyEvents",
+            ).viewSuggestedAction(t, n);
+          }),
+          (t.clickSuggestedAction = function (t, n) {
+            o(
+              "WAWebCustomerManagerSuggestedActionJourneyEvents",
+            ).clickSuggestedAction(t, n);
+          }),
+          (t.dismissSuggestedAction = function (t, n) {
+            o(
+              "WAWebCustomerManagerSuggestedActionJourneyEvents",
+            ).dismissSuggestedAction(t, n);
           }),
           (t.clickEmptyStateAddCustomer = function (t) {
             o(
@@ -649,19 +665,21 @@ __d(
           (t.clickLockCard = function (t) {
             o("WAWebCustomerManagerTrialJourneyEvents").clickLockCard(t);
           }),
-          (t.viewTrialBanner = function (t, n) {
-            o("WAWebCustomerManagerTrialJourneyEvents").viewTrialBanner(t, n);
-          }),
-          (t.clickTrialBannerSubscribe = function (t, n) {
-            o(
-              "WAWebCustomerManagerTrialJourneyEvents",
-            ).clickTrialBannerSubscribe(t, n);
-          }),
-          (t.dismissTrialBanner = function (t, n) {
-            o("WAWebCustomerManagerTrialJourneyEvents").dismissTrialBanner(
+          (t.viewTrialReminderBanner = function (t, n) {
+            o("WAWebCustomerManagerTrialJourneyEvents").viewTrialReminderBanner(
               t,
               n,
             );
+          }),
+          (t.clickTrialReminderBannerSubscribe = function (t, n) {
+            o(
+              "WAWebCustomerManagerTrialJourneyEvents",
+            ).clickTrialReminderBannerSubscribe(t, n);
+          }),
+          (t.dismissTrialReminderBanner = function (t, n) {
+            o(
+              "WAWebCustomerManagerTrialJourneyEvents",
+            ).dismissTrialReminderBanner(t, n);
           }),
           (t.metaOneResult = function (t, n) {
             o("WAWebCustomerManagerTrialJourneyEvents").metaOneResult(t, n);
@@ -691,6 +709,49 @@ __d(
               "WAWebCustomerManagerTrialJourneyEvents",
             ).clickMetaOnePhoneSignupHelp(t);
           }),
+          (t.viewEducationBanner = function (t) {
+            o("WAWebCustomerManagerEducationJourneyEvents").viewEducationBanner(
+              t,
+            );
+          }),
+          (t.clickEducationBanner = function (t) {
+            o(
+              "WAWebCustomerManagerEducationJourneyEvents",
+            ).clickEducationBanner(t);
+          }),
+          (t.dismissEducationBanner = function () {
+            o(
+              "WAWebCustomerManagerEducationJourneyEvents",
+            ).dismissEducationBanner();
+          }),
+          (t.viewEducationDialog = function (t, n) {
+            o("WAWebCustomerManagerEducationJourneyEvents").viewEducationDialog(
+              t,
+              n,
+            );
+          }),
+          (t.clickEducationDialog = function (t, n) {
+            o(
+              "WAWebCustomerManagerEducationJourneyEvents",
+            ).clickEducationDialog(t, n);
+          }),
+          (t.dismissEducationDialog = function (t, n) {
+            o(
+              "WAWebCustomerManagerEducationJourneyEvents",
+            ).dismissEducationDialog(t, n);
+          }),
+          (t.clickEducationVideo = function (t, n) {
+            o("WAWebCustomerManagerEducationJourneyEvents").clickEducationVideo(
+              t,
+              n,
+            );
+          }),
+          (t.viewEducationVideo = function (t, n) {
+            o("WAWebCustomerManagerEducationJourneyEvents").viewEducationVideo(
+              t,
+              n,
+            );
+          }),
           (t.onboardingStart = function (t) {
             o("WAWebCustomerManagerOnboardingJourneyEvents").onboardingStart(t);
           }),
@@ -710,6 +771,11 @@ __d(
             o(
               "WAWebCustomerManagerOnboardingJourneyEvents",
             ).onboardingErrorView(t, n);
+          }),
+          (t.onboardingTrialResult = function (t, n, r) {
+            o(
+              "WAWebCustomerManagerOnboardingJourneyEvents",
+            ).onboardingTrialResult(t, n, r);
           }),
           (t.accessStateLoadFailed = function (t) {
             o("WAWebCustomerManagerTrialJourneyEvents").accessStateLoadFailed(

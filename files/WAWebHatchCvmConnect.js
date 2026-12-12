@@ -233,16 +233,13 @@ __d(
         ) {
           var p = d.cause,
             _ = d.detail;
-          return (
-            u(p),
-            {
-              cause: p,
-              detail: _,
-              preOpenFailure: c.preOpenFailure,
-              wakeBeforeDial: l,
-            }
-          );
-          break e;
+          return {
+            cause: p,
+            detail: _,
+            dialDiagnostics: u(p),
+            preOpenFailure: c.preOpenFailure,
+            wakeBeforeDial: l,
+          };
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +

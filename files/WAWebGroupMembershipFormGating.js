@@ -34,7 +34,7 @@ __d(
     }
     function p() {
       var e;
-      return (e = k("group_membership_form_join_enabled")) != null
+      return (e = I("group_membership_form_join_enabled")) != null
         ? e
         : o("WAWebABProps").getABPropConfigValue(
             "group_membership_form_join_enabled",
@@ -54,62 +54,67 @@ __d(
       );
     }
     function h() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "group_membership_form_logging_enabled",
+      );
+    }
+    function y() {
       var e,
         t =
-          (e = I("group_membership_form_max_questions")) != null
+          (e = T("group_membership_form_max_questions")) != null
             ? e
             : o("WAWebABProps").getABPropConfigValue(
                 "group_membership_form_max_questions",
               );
       return Math.max(d, Math.floor(t));
     }
-    function y() {
+    function C() {
       var e;
       return Math.floor(
-        (e = I("group_membership_form_question_max_length")) != null
+        (e = T("group_membership_form_question_max_length")) != null
           ? e
           : o("WAWebABProps").getABPropConfigValue(
               "group_membership_form_question_max_length",
             ),
       );
     }
-    function C() {
+    function b() {
       return o("WAWebABProps").getABPropConfigValue("mex_group_join");
     }
-    function b() {
+    function v() {
       var e;
-      return (e = k("mex_group_get_group_info_by_invite_code")) != null
+      return (e = I("mex_group_get_group_info_by_invite_code")) != null
         ? e
         : o("WAWebABProps").getABPropConfigValue(
             "mex_group_get_group_info_by_invite_code",
           );
     }
-    function v() {
+    function S() {
       return o("WAWebABProps").getABPropConfigValue(
         "mex_group_get_group_info_by_add_request",
       );
     }
-    function S() {
+    function R() {
       var e;
-      return (e = k("mex_group_get_linked_group_info_enabled")) != null
+      return (e = I("mex_group_get_linked_group_info_enabled")) != null
         ? e
         : o("WAWebABProps").getABPropConfigValue(
             "mex_group_get_linked_group_info_enabled",
           );
     }
-    function R() {
+    function L() {
       var e;
-      return (e = k("groups_mex_fetch_membership_approval_requests_enabled")) !=
+      return (e = I("groups_mex_fetch_membership_approval_requests_enabled")) !=
         null
         ? e
         : o("WAWebABProps").getABPropConfigValue(
             "groups_mex_fetch_membership_approval_requests_enabled",
           );
     }
-    function L(t, n) {
+    function E(t, n) {
       var o;
-      if (T()) {
-        var a = D(),
+      if (D()) {
+        var a = x(),
           i = a[t],
           l = babelHelpers.objectWithoutPropertiesLoose(a, [t].map(e)),
           s =
@@ -119,21 +124,21 @@ __d(
         r("WAWebUserPrefsStore").set(c, Object.keys(s).length === 0 ? null : s);
       }
     }
-    function E() {
-      return T() ? D() : {};
-    }
-    function k(e) {
-      var t = E()[e];
-      return typeof t == "boolean" ? t : null;
+    function k() {
+      return D() ? x() : {};
     }
     function I(e) {
-      var t = E()[e];
+      var t = k()[e];
+      return typeof t == "boolean" ? t : null;
+    }
+    function T(e) {
+      var t = k()[e];
       return typeof t == "number" && Number.isFinite(t) ? t : null;
     }
-    function T() {
+    function D() {
       return !r("gkx")("26258") || r("gkx")("16539");
     }
-    function D() {
+    function x() {
       var e = r("WAWebUserPrefsStore").get(c);
       if (e == null || typeof e != "object" || Array.isArray(e)) return {};
       var t = {};
@@ -150,15 +155,16 @@ __d(
       (l.isGroupMembershipFormReviewEnabled = _),
       (l.isGroupEncKeyEnabled = f),
       (l.isGroupMembershipFormGemEnabled = g),
-      (l.getGroupMembershipFormMaxQuestions = h),
-      (l.getGroupMembershipFormQuestionMaxLength = y),
-      (l.isMexGroupJoinEnabled = C),
-      (l.isMexGroupInviteInfoEnabled = b),
-      (l.isMexGroupAddRequestInfoEnabled = v),
-      (l.isMexLinkedGroupInfoEnabled = S),
-      (l.isMexMembershipApprovalRequestsEnabled = R),
-      (l.updateGroupMembershipFormPlaceholderOverride = L),
-      (l.getGroupMembershipFormPlaceholderOverrides = E));
+      (l.isGroupMembershipFormLoggingEnabled = h),
+      (l.getGroupMembershipFormMaxQuestions = y),
+      (l.getGroupMembershipFormQuestionMaxLength = C),
+      (l.isMexGroupJoinEnabled = b),
+      (l.isMexGroupInviteInfoEnabled = v),
+      (l.isMexGroupAddRequestInfoEnabled = S),
+      (l.isMexLinkedGroupInfoEnabled = R),
+      (l.isMexMembershipApprovalRequestsEnabled = L),
+      (l.updateGroupMembershipFormPlaceholderOverride = E),
+      (l.getGroupMembershipFormPlaceholderOverrides = k));
   },
   98,
 );

@@ -28,13 +28,13 @@ __d(
           e.endAtMs != null && e.endAtMs !== e.startAtMs
             ? new Date(e.endAtMs)
             : null,
-        a = T(n, t),
-        i = r != null ? T(r, t) : a;
+        a = k(n, t),
+        i = r != null ? k(r, t) : a;
       if (r != null && a !== i) {
-        var l = !L(n, r, t);
-        return I(y(E(n, t, l), a), y(E(r, t, l), i));
+        var l = !S(n, r, t);
+        return E(g(R(n, t, l), a), g(R(r, t, l), i));
       }
-      return y(h(n, r, t), a);
+      return g(f(n, r, t), a);
     }
     function c(e) {
       var t;
@@ -98,24 +98,18 @@ __d(
         s = Number(l === "" ? "0" : l);
       return n ? -s : s;
     }
-    function f(e) {
-      return e.cardLast4 != null || e.paymentMethodLabel != null;
+    function f(e, t, n) {
+      if (t == null || t.getTime() === e.getTime()) return R(e, n, !1);
+      if (v(e, t, n)) return L(h(e, n, !1), E(b(e, n), b(t, n)));
+      var r = !S(e, t, n);
+      return E(R(e, n, r), R(t, n, r));
     }
-    function g(e) {
-      return f(e) || e.isSavedFromProvider;
-    }
-    function h(e, t, n) {
-      if (t == null || t.getTime() === e.getTime()) return E(e, n, !1);
-      if (R(e, t, n)) return k(C(e, n, !1), I(S(e, n), S(t, n)));
-      var r = !L(e, t, n);
-      return I(E(e, n, r), E(t, n, r));
-    }
-    function y(e, t) {
+    function g(e, t) {
       return t == null
         ? e
         : String(s._(/*BTDS*/ "", [s._param("time", e), s._param("zone", t)]));
     }
-    function C(e, t, n) {
+    function h(e, t, n) {
       return new Intl.DateTimeFormat(
         r("WAWebL10N").getFullLocale(),
         babelHelpers.extends(
@@ -124,7 +118,7 @@ __d(
         ),
       ).format(e);
     }
-    function b(e, t) {
+    function y(e, t) {
       var n = new Intl.DateTimeFormat("en", {
           day: "2-digit",
           month: "2-digit",
@@ -144,14 +138,14 @@ __d(
         };
       return { day: r("day"), month: r("month"), year: r("year") };
     }
-    function v(e, t) {
-      var n = b(e, t),
+    function C(e, t) {
+      var n = y(e, t),
         r = n.day,
         o = n.month,
         a = n.year;
       return a + "-" + o + "-" + r;
     }
-    function S(e, t) {
+    function b(e, t) {
       return new Intl.DateTimeFormat(r("WAWebL10N").getFullLocale(), {
         hour: "numeric",
         hourCycle: o("WAWebClock").Clock.getIs24Hour() ? "h23" : "h12",
@@ -159,24 +153,24 @@ __d(
         timeZone: t,
       }).format(e);
     }
+    function v(e, t, n) {
+      return C(e, n) === C(t, n);
+    }
+    function S(e, t, n) {
+      return y(e, n).year === y(t, n).year;
+    }
     function R(e, t, n) {
-      return v(e, n) === v(t, n);
+      return L(h(e, t, n), b(e, t));
     }
-    function L(e, t, n) {
-      return b(e, n).year === b(t, n).year;
-    }
-    function E(e, t, n) {
-      return k(C(e, t, n), S(e, t));
-    }
-    function k(e, t) {
+    function L(e, t) {
       return String(
         s._(/*BTDS*/ "", [s._param("day", e), s._param("time", t)]),
       );
     }
-    function I(e, t) {
+    function E(e, t) {
       return String(s._(/*BTDS*/ "", [s._param("from", e), s._param("to", t)]));
     }
-    function T(e, t) {
+    function k(e, t) {
       var n,
         o = new Intl.DateTimeFormat(r("WAWebL10N").getFullLocale(), {
           hour: "numeric",
@@ -194,9 +188,7 @@ __d(
       (l.hatchDeliveryStopAddress = c),
       (l.hatchDeliveryStopSchedule = d),
       (l.hatchDeliveryStopSummary = m),
-      (l.hatchDeliveryPriceLines = p),
-      (l.hatchDeliveryHasCard = f),
-      (l.hatchDeliveryHasPaymentRow = g));
+      (l.hatchDeliveryPriceLines = p));
   },
   226,
 );

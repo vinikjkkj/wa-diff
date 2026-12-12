@@ -188,6 +188,12 @@ __d(
           (t.homeBroadcastsTabClicked = function (t) {
             o("WAWebBBHomeLogs").homeBroadcastsTabClicked(this.$1, t);
           }),
+          (t.accountPerformanceViewed = function (t) {
+            o("WAWebBBHomeLogs").accountPerformanceViewed(this.$1, t);
+          }),
+          (t.accountPerformanceWindowChanged = function (t, n) {
+            o("WAWebBBHomeLogs").accountPerformanceWindowChanged(this.$1, t, n);
+          }),
           (t.eligibilityCheckResult = function (t, n, r) {
             o("WAWebBBHomeLogs").eligibilityCheckResult(this.$1, t, n, r);
           }),
@@ -604,11 +610,11 @@ __d(
               "WAWebBBBroadcastCreationLogs",
             ).createBroadcastChooseAudienceClicked(this.$1, t, n);
           }),
-          (t.createBroadcastAudienceMenuViewed = function (t, n, r) {
+          (t.createBroadcastAudienceMenuViewed = function (t, n, r, a) {
             (r === void 0 && (r = !1),
               o(
                 "WAWebBBBroadcastCreationLogs",
-              ).createBroadcastAudienceMenuViewed(this.$1, t, n, r));
+              ).createBroadcastAudienceMenuViewed(this.$1, t, n, r, a));
           }),
           (t.createBroadcastAudienceMenuExistingAudiencesClicked = function (
             t,
@@ -645,6 +651,17 @@ __d(
               t,
               n,
             );
+          }),
+          (t.afterPartyViewed = function (t) {
+            o("WAWebBBBroadcastCreationLogs").afterPartyViewed(this.$1, t);
+          }),
+          (t.afterPartySendToMoreClicked = function () {
+            o("WAWebBBBroadcastCreationLogs").afterPartySendToMoreClicked(
+              this.$1,
+            );
+          }),
+          (t.afterPartyDismissed = function () {
+            o("WAWebBBBroadcastCreationLogs").afterPartyDismissed(this.$1);
           }),
           (t.createBroadcastSendClicked = function (
             t,

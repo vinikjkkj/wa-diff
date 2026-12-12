@@ -8,7 +8,6 @@ __d(
     "gkx",
     "immutable",
     "justknobx",
-    "qex",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -111,65 +110,52 @@ __d(
     function C(e) {
       return e ? r("gkx")("21801") : r("gkx")("21802");
     }
-    function b() {
-      return r("gkx")("20635");
-    }
-    function v(e) {
+    function b(e) {
       return e ? r("gkx")("9323") : r("gkx")("9347");
     }
-    function S(e) {
+    function v(e) {
       return e !== !0 ? !1 : r("gkx")("1342");
     }
-    function R(e) {
-      return e !== !0 ? !1 : r("gkx")("7811");
-    }
-    function L() {
-      var e = r("qex")._("1566");
-      return e != null ? e : 0;
-    }
-    function E() {
+    function S() {
       return C("silent");
     }
-    function k(e) {
+    function R(e) {
       return e ? r("gkx")("16196") : r("gkx")("23154");
     }
-    function I() {
+    function L() {
       return r("gkx")("23155");
     }
-    function T(e) {
+    function E(e) {
       return e ? r("gkx")("5123") : r("gkx")("5352");
     }
-    function D() {
+    function k() {
       return r("gkx")("23928");
     }
-    function x() {
+    function I() {
       return !1;
     }
-    function $() {
+    function T() {
       return !0;
     }
-    function P() {
-      return x() ? !1 : D();
+    function D() {
+      return I() ? !1 : k();
     }
-    function N() {
+    function x() {
       return !r("justknobx")._("4949");
     }
-    function M(e) {
-      return e !== !0 ? !1 : r("gkx")("25342");
-    }
-    function w(e) {
+    function $(e) {
       return e ? r("gkx")("25991") : r("gkx")("25992");
     }
-    function A() {
+    function P() {
       return !r("justknobx")._("3220");
     }
-    function F(e) {
+    function N(e) {
       return e ? r("gkx")("6223") : r("gkx")("6315");
     }
-    function O(e, t) {
-      return !e || !A() ? !1 : F(t);
+    function M(e, t) {
+      return !e || !P() ? !1 : N(t);
     }
-    function B(e, t, n, r) {
+    function w(e, t, n, r) {
       var a,
         i,
         l =
@@ -244,12 +230,12 @@ __d(
                 .filter(Boolean);
       return { images: l, videos: u };
     }
-    function W(e, t) {
+    function A(e, t) {
       return e.filter(function (e) {
         return e != null && (e == null ? void 0 : e.type) === t;
       });
     }
-    function q(e) {
+    function F(e) {
       var t, n;
       return (e == null ? void 0 : e.type) === "image"
         ? (t = o("AdsImageIDUtils").getImageHashFromID(
@@ -263,7 +249,7 @@ __d(
           ? void 0
           : e.id;
     }
-    function U(e) {
+    function O(e) {
       return e;
     }
     ((l.areImageIDsEqual = s),
@@ -278,25 +264,21 @@ __d(
       (l.isSingleMultiMediaBulkEditEnabled = h),
       (l.isEligibleForImageSmartCrop = y),
       (l.isEligibleForAdoptionFixes = C),
-      (l.isEligibleForLocalVideoCartTile = b),
-      (l.isEligibleForOptimizationGuidancePill = v),
-      (l.isEligibleForDeleteInterceptionExperiment = S),
-      (l.isEligibleForPlaceholderScalingExperiment = R),
-      (l.getMultiMediaAccordionButtonArm = L),
-      (l.isEligibleForCartAnimation = E),
-      (l.isEligibleForCropColumnDesign = k),
-      (l.isEligibleForCropPreview = I),
-      (l.isEligibleForMultiPreview = T),
-      (l.isMediaRecommendationToastKilled = $),
-      (l.isEligibleForMultiMediaThumbnail = P),
-      (l.isEligibleForMultiMediaThumbnailUpload = N),
-      (l.isEligibleForLocalUploadsAutoSelect = M),
-      (l.isEligibleForVariantMapping = w),
-      (l.isEligibleForPerVariantPlacements = O),
-      (l.getMultiMediaAssetsFromMediaSourcingSpecType = B),
-      (l.getSelectedMultiMediaWithSpecificType = W),
-      (l.getAssetID = q),
-      (l.isMMVariantMappingShadowModeEnabled = U));
+      (l.isEligibleForOptimizationGuidancePill = b),
+      (l.isEligibleForDeleteInterceptionExperiment = v),
+      (l.isEligibleForCartAnimation = S),
+      (l.isEligibleForCropColumnDesign = R),
+      (l.isEligibleForCropPreview = L),
+      (l.isEligibleForMultiPreview = E),
+      (l.isMediaRecommendationToastKilled = T),
+      (l.isEligibleForMultiMediaThumbnail = D),
+      (l.isEligibleForMultiMediaThumbnailUpload = x),
+      (l.isEligibleForVariantMapping = $),
+      (l.isEligibleForPerVariantPlacements = M),
+      (l.getMultiMediaAssetsFromMediaSourcingSpecType = w),
+      (l.getSelectedMultiMediaWithSpecificType = A),
+      (l.getAssetID = F),
+      (l.isMMVariantMappingShadowModeEnabled = O));
   },
   98,
 );

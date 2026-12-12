@@ -54,14 +54,21 @@ __d(
     function p(e, t, n) {
       return e ? (t ? (n ? s : u) : c) : null;
     }
-    var _ = "250ms",
-      f = 284,
-      g = 240,
-      h = 150,
-      y = 16,
-      C = "@media (max-width: " + (f + h + y) + "px)",
-      b = "x1jn504y-B",
-      v = {
+    var _ =
+        "max(" +
+        o("WAWebVoipWindowConstants.stylex.const").drawerDimensions
+          .minContentWidth +
+        ", calc(100% - " +
+        e.CHAT_PANEL_WIDTH +
+        "))",
+      f = "250ms",
+      g = 284,
+      h = 240,
+      y = 150,
+      C = 16,
+      b = "@media (max-width: " + (g + y + C) + "px)",
+      v = "x1jn504y-B",
+      S = {
         voipContainer: {
           height: "x5yr21d",
           width: "xh8yej3",
@@ -186,8 +193,9 @@ __d(
         callControlsRow: { marginTop: "xr1yuqi", $$css: !0 },
       };
     ((l.getCallWidths = m),
-      (l.AUDIO_TO_VIDEO_FADE_OUT_DURATION = _),
-      (l.WAWebVoipUiBodyStyles = v));
+      (l.WIDTH_BESIDE_CHAT_PANEL = _),
+      (l.AUDIO_TO_VIDEO_FADE_OUT_DURATION = f),
+      (l.WAWebVoipUiBodyStyles = S));
   },
   98,
 );

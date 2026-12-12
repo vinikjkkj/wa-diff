@@ -10,6 +10,7 @@ __d(
     "WAWebWamEnumChatFilterActionTypes",
     "WAWebWamEnumMetaAiActionEntryPoint",
     "WAWebWamEnumThreadActionTypes",
+    "isStringNullOrEmpty",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -475,22 +476,51 @@ __d(
             "WAWebBotJourneyLogger",
           ).BotJourneyLogger.getThreadBotMetricsMetadata(t)) != null
             ? n
-            : void 0;
+            : C(e, { chatId: t });
         }
-        var r = o("WAWebBotJourneyLogger").BotJourneyLogger.getDestinationId();
-        if (r != null) {
-          var a = o(
-            "WAWebBotJourneyLogger",
-          ).BotJourneyLogger.getBotMetricsEntryPoint();
-          if (a == null) {
-            var i = o("WAWebBotJourneyLogger").BotJourneyLogger.getEntryPoint();
-            i != null && (a = m(i));
-          }
-          if (a != null) return { destinationId: r, destinationEntryPoint: a };
-        }
+        var r = o("WAWebBotJourneyLogger").BotJourneyLogger.getDestinationId(),
+          a = y(t);
+        return r != null && a != null
+          ? { destinationId: r, destinationEntryPoint: a }
+          : C(e, { chatId: t, chatOpenEntryPoint: a, destinationId: r });
       }
     }
     function y(e) {
+      var t = o(
+        "WAWebBotJourneyLogger",
+      ).BotJourneyLogger.getBotMetricsEntryPoint(e);
+      if (t == null) {
+        var n = o("WAWebBotJourneyLogger").BotJourneyLogger.getEntryPoint();
+        n != null && (t = m(n));
+      }
+      return t != null ? t : void 0;
+    }
+    function C(e, t) {
+      var n = t.chatId,
+        a = t.chatOpenEntryPoint,
+        i = t.destinationId;
+      if (
+        !(!r("isStringNullOrEmpty")(e.quotedStanzaID) || e.isForwarded === !0)
+      ) {
+        var l =
+          a != null
+            ? a
+            : o(
+                "WAWebBotJourneyLogger",
+              ).BotJourneyLogger.getLastBotMetricsEntryPoint(n);
+        if (l != null)
+          return {
+            destinationId:
+              i != null
+                ? i
+                : o(
+                    "WAWebBotJourneyLogger",
+                  ).BotJourneyLogger.getOrCreateChatDestinationId(n),
+            destinationEntryPoint: l,
+          };
+      }
+    }
+    function b(e) {
       return e == null
         ? "undefined"
         : e ===
@@ -528,7 +558,7 @@ __d(
                           );
                         })();
     }
-    var C =
+    var v =
       ((c = {}),
       (c[
         (d = o("WAWebWamEnumBotEntryPointType")).BOT_ENTRY_POINT_TYPE.WA_CHAT
@@ -592,11 +622,11 @@ __d(
         "AI_WEB_NAVIGATION_BAR"),
       (c[d.BOT_ENTRY_POINT_TYPE.AI_WEB_INTRO_PANEL] = "AI_WEB_INTRO_PANEL"),
       c);
-    function b(e) {
+    function S(e) {
       var t;
-      return e == null ? "undefined" : (t = C[e]) != null ? t : "undefined";
+      return e == null ? "undefined" : (t = v[e]) != null ? t : "undefined";
     }
-    function v(e) {
+    function R(e) {
       return e === o("WAWebWamEnumThreadActionTypes").THREAD_ACTION_TYPES.PIN
         ? "PIN"
         : e === o("WAWebWamEnumThreadActionTypes").THREAD_ACTION_TYPES.UNPIN
@@ -748,11 +778,11 @@ __d(
                                                                       );
                                                                     })();
     }
-    var S = null;
-    function R(e) {
+    var L = null;
+    function E(e) {
       var t;
       if (e == null) return "undefined";
-      if (S == null) {
+      if (L == null) {
         var n = new Map();
         for (var r of Object.entries(
           o("WAWebWamEnumChatFilterActionTypes").CHAT_FILTER_ACTION_TYPES,
@@ -761,9 +791,9 @@ __d(
             i = r[1];
           typeof i == "number" && n.set(i, a);
         }
-        S = n;
+        L = n;
       }
-      return (t = S.get(e)) != null ? t : String(e);
+      return (t = L.get(e)) != null ? t : String(e);
     }
     ((l.getBotMetricsEntryPointFromBotEntryPoint = m),
       (l.getBotMetricsEntryPointFromChatEntryPoint = p),
@@ -771,10 +801,10 @@ __d(
       (l.getBotEntryPoint = f),
       (l.resolveBotEntryPoint = g),
       (l.maybeGetBotMetricsMetadata = h),
-      (l.getMetaAiActionEntryPointName = y),
-      (l.getBotEntryPointTypeName = b),
-      (l.getThreadActionTypeName = v),
-      (l.getChatFilterActionTypeName = R));
+      (l.getMetaAiActionEntryPointName = b),
+      (l.getBotEntryPointTypeName = S),
+      (l.getThreadActionTypeName = R),
+      (l.getChatFilterActionTypeName = E));
   },
   98,
 );

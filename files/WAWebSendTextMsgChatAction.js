@@ -23,6 +23,7 @@ __d(
     "WAWebGroupMetadataGetters",
     "WAWebHatchCommandMetadataUtils",
     "WAWebLidMigrationFrontendUtils",
+    "WAWebLimitSharingGatingUtils",
     "WAWebLimitSharingPropMappingUtils",
     "WAWebMaybeGetAppendedAiThreadAttributes",
     "WAWebMaybeGetAppendedViewRepliesThreadId",
@@ -61,12 +62,12 @@ __d(
     "requireDeferred",
   ],
   function (t, n, r, o, a, i, l) {
-    var e = ["initiatedBy"],
+    var e,
       s,
       u,
       c,
       d,
-      m,
+      m = ["initiatedBy"],
       p = r("requireDeferred")("WAWebProductCatalogLogEvents").__setRef(
         "WAWebSendTextMsgChatAction",
       );
@@ -81,7 +82,7 @@ __d(
         a = o(
           "WAWebPathfinderAccountToken",
         ).resolvePathfinderCaptureAccountToken(n.pathfinderAccountToken),
-        i = await g(r, t, n);
+        i = await h(r, t, n);
       if (i) {
         await o("WAWebBizBotTosUtils").maybeShowBizBot1pTos(r);
         var l = await o(
@@ -89,20 +90,51 @@ __d(
           ).maybeDisableEphemeralityForMsg(r, i),
           s = l.msgData,
           u = l.systemMsgs;
-        return h(r, s, u, {
+        return y(r, s, u, {
           skipRichTextFormatLogging: n.skipRichTextFormatLogging,
           onMsgKeyCreated: n.onMsgKeyCreated,
           pathfinderAccountToken: a,
         });
       }
     }
-    async function g(t, n, a) {
-      var i, l, d, m, _, f;
+    function g(e) {
+      var t = e.limitSharing;
+      if (t != null) {
+        var n =
+          !r("WAWebWid").isUser(e.id) ||
+          o("WAWebLimitSharingGatingUtils").isImplausiblyFutureTimestamp(
+            t.limitSharingSettingTimestamp,
+          );
+        if (
+          !(
+            n &&
+            o(
+              "WAWebLimitSharingGatingUtils",
+            ).isLimitSharingGroupProtoUpdateEnabled()
+          )
+        ) {
+          var a = t.initiatedBy,
+            i = babelHelpers.objectWithoutPropertiesLoose(t, m),
+            l =
+              r("WAWebWid").isGroup(e.id) && typeof i.trigger == "string"
+                ? o(
+                    "WAWebLimitSharingPropMappingUtils",
+                  ).getLimitSharingTriggerFromGroupSettingsChange(i.trigger)
+                : i.trigger;
+          return babelHelpers.extends({}, i, {
+            trigger: l,
+            initiatedByMe: o("WAWebUserUtils").isMeAccount(a),
+          });
+        }
+      }
+    }
+    async function h(t, n, a) {
+      var i, l, c, d, m, _;
       a === void 0 && (a = {});
-      var g = (n || "").trim();
-      if (g === "") return null;
+      var f = (n || "").trim();
+      if (f === "") return null;
       var h = a,
-        C = h.aiMediaCollectionInfo,
+        y = h.aiMediaCollectionInfo,
         b = h.aiThreadInfo,
         v = h.ctwaContext,
         S = h.encryptedCommentFields,
@@ -142,8 +174,8 @@ __d(
           return (
             o("WALogger")
               .ERROR(
-                s ||
-                  (s = babelHelpers.taggedTemplateLiteralLoose([
+                e ||
+                  (e = babelHelpers.taggedTemplateLiteralLoose([
                     "[questions] Unsupported question message type: ",
                     "",
                   ])),
@@ -167,8 +199,8 @@ __d(
           return (
             o("WALogger")
               .ERROR(
-                u ||
-                  (u = babelHelpers.taggedTemplateLiteralLoose([
+                s ||
+                  (s = babelHelpers.taggedTemplateLiteralLoose([
                     "[questions] Unsupported question reply message type: ",
                     "",
                   ])),
@@ -181,36 +213,23 @@ __d(
               ),
             null
           );
-      var B;
-      if (t.limitSharing != null) {
-        var W = t.limitSharing,
-          q = W.initiatedBy,
-          U = babelHelpers.objectWithoutPropertiesLoose(W, e);
-        ((B = babelHelpers.extends({}, U, {
-          initiatedByMe: o("WAWebUserUtils").isMeAccount(q),
-        })),
-          r("WAWebWid").isGroup(t.id) &&
-            typeof B.trigger == "string" &&
-            (B.trigger = o(
-              "WAWebLimitSharingPropMappingUtils",
-            ).getLimitSharingTriggerFromGroupSettingsChange(B.trigger)));
-      }
-      var V = babelHelpers.extends({}, k),
-        H = babelHelpers.extends(
+      var B = g(t),
+        W = babelHelpers.extends({}, k),
+        q = babelHelpers.extends(
           {},
-          V,
+          W,
           O,
           {
             mentionedJidList: I,
             groupMentions: R,
             ctwaContext: v,
-            body: g,
+            body: f,
             isSpoiler:
-              o("WAWebSpoilerFormatRegex").hasSpoilerMarkup(g) &&
+              o("WAWebSpoilerFormatRegex").hasSpoilerMarkup(f) &&
               o("WAWebABProps").getABPropConfigValue(
                 "is_spoiler_rich_format_sender_enabled",
               ),
-            subtype: r("isEmptyObject")(V) ? null : "url",
+            subtype: r("isEmptyObject")(W) ? null : "url",
             urlText: t.urlText,
             urlNumber: t.urlNumber,
             botMsgBodyType: a.botMsgBodyType,
@@ -221,119 +240,119 @@ __d(
             limitSharing: B,
             threadIds: F,
             aiThreadInfo: b,
-            aiMediaCollectionInfo: C,
+            aiMediaCollectionInfo: y,
           },
           o("WAWebGetEphemeralFieldsMsgActionsUtils").getEphemeralFields(t),
         ),
-        G = await o(
+        U = await o(
           "WAWebMaybeGetAppendedAiThreadAttributes",
-        ).maybeGetAppendedAiThreadAttributes(H),
-        z = G[0],
-        j = G[1];
+        ).maybeGetAppendedAiThreadAttributes(q),
+        V = U[0],
+        H = U[1];
       (o("WAWebBotFrontendLoggingUtils").maybeLogFirstPromptSentInAiThread(
         t,
-        babelHelpers.extends({}, H, { threadIds: z }),
+        babelHelpers.extends({}, q, { threadIds: V }),
       ),
-        (H.threadIds = z),
-        (H.aiThreadInfo = j),
-        (H.threadIds =
+        (q.threadIds = V),
+        (q.aiThreadInfo = H),
+        (q.threadIds =
           (i = o(
             "WAWebMaybeGetAppendedViewRepliesThreadId",
-          ).maybeGetAppendedViewRepliesThreadId(H)) != null
+          ).maybeGetAppendedViewRepliesThreadId(q)) != null
             ? i
-            : H.threadIds),
-        (H.botModeSelection =
-          (l = H.botModeSelection) != null
+            : q.threadIds),
+        (q.botModeSelection =
+          (l = q.botModeSelection) != null
             ? l
             : o("WAWebMaybeGetBotModeSelection").maybeGetBotModeSelection(
                 t,
-                H,
+                q,
               )),
-        (H.botModeOverride =
-          (d = H.botModeOverride) != null
-            ? d
+        (q.botModeOverride =
+          (c = q.botModeOverride) != null
+            ? c
             : o(
                 "WAWebMaybeGetBotModeSelection",
-              ).maybeGetBotDynamicModeSelection(t, H)),
+              ).maybeGetBotDynamicModeSelection(t, q)),
         t.urlText && (t.urlText = void 0),
         t.urlNumber && (t.urlNumber = void 0),
         A != null &&
-          ((H.type = "template_button_reply"),
-          (H.selectedId = w),
-          (H.selectedIndex = A),
-          (H.selectedCarouselCardIndex = M)));
-      var K = o("WAWebPrivacyMode_WORKER_INCOMPATIBLE").getPrivacyModeFromModel(
+          ((q.type = "template_button_reply"),
+          (q.selectedId = w),
+          (q.selectedIndex = A),
+          (q.selectedCarouselCardIndex = M)));
+      var G = o("WAWebPrivacyMode_WORKER_INCOMPATIBLE").getPrivacyModeFromModel(
         t.id,
       );
       if (
-        (K != null && (H.privacyModeWhenSent = K),
-        (H.agentId = o("WAWebBizAgentAction").getAgentId(H)),
+        (G != null && (q.privacyModeWhenSent = G),
+        (q.agentId = o("WAWebBizAgentAction").getAgentId(q)),
         o("WAWebBotBaseGating").isBotEnabled() &&
           (!o("WAWebBotGroupGatingUtils").isOpenGroupBotSendEnabled() ||
-            ((m = t.groupMetadata) == null ? void 0 : m.isOpenBotGroup) !== !0))
+            ((d = t.groupMetadata) == null ? void 0 : d.isOpenBotGroup) !== !0))
       ) {
-        var Q = y(t, I);
-        if (Q != null) {
-          H.invokedBotWid = Q;
-          var X = x == null ? void 0 : x.botTargetSenderJid;
-          X != null &&
-            !o("WAWebUserUtils").isMeAccount(X) &&
-            (H.botTargetSenderJid = x == null ? void 0 : x.botTargetSenderJid);
+        var z = C(t, I);
+        if (z != null) {
+          q.invokedBotWid = z;
+          var j = x == null ? void 0 : x.botTargetSenderJid;
+          j != null &&
+            !o("WAWebUserUtils").isMeAccount(j) &&
+            (q.botTargetSenderJid = x == null ? void 0 : x.botTargetSenderJid);
         }
       }
-      var Y = t.isCAGAdmin(),
-        J = H.subtype === "url",
-        Z = !!(
+      var K = t.isCAGAdmin(),
+        Q = q.subtype === "url",
+        X = !!(
           o("WAWebBotBaseGating").isBotEnabled() &&
-          (_ = H.invokedBotWid) != null &&
-          _.isBot()
+          (m = q.invokedBotWid) != null &&
+          m.isBot()
         ),
-        ee = !!(
-          H.to.isBot() &&
-          (o("WAWebBotBaseGating").isBotEnabled() || H.to.isSupportAgentBot())
+        Y = !!(
+          q.to.isBot() &&
+          (o("WAWebBotBaseGating").isBotEnabled() || q.to.isSupportAgentBot())
         ),
-        te =
+        J =
           o("WAWebMessagingGatingUtils").isReportingTokenSendingEnabled() &&
           o(
             "WAWebMessagePluginGenerateReportingTokenContent",
-          ).isMsgTypeReportingTokenCompatible(H.type, H.subtype),
-        ne =
-          H.messageSecret == null &&
+          ).isMsgTypeReportingTokenCompatible(q.type, q.subtype),
+        Z =
+          q.messageSecret == null &&
           (await o("WAWebCoexV2RelayEligibility").genIsCoexV2RelayEligibleSend(
-            H.to,
+            q.to,
           ));
-      ((Y || J || Z || ee || te || ne) &&
-        (H.messageSecret = self.crypto.getRandomValues(new Uint8Array(32))),
-        (Z ||
+      ((K || Q || X || Y || J || Z) &&
+        (q.messageSecret = self.crypto.getRandomValues(new Uint8Array(32))),
+        (X ||
           (o("WAWebBotGroupGatingUtils").isOpenGroupBotSendEnabled() &&
-            ((f = t.groupMetadata) == null ? void 0 : f.isOpenBotGroup) ===
+            ((_ = t.groupMetadata) == null ? void 0 : _.isOpenBotGroup) ===
               !0)) &&
-          (H.botMessageSecret = await o(
+          (q.botMessageSecret = await o(
             "WAWebBotMessageSecret",
-          ).genBotMsgSecretFromMsgSecret(H.messageSecret)));
-      var re = o("WAWebBotGroupGatingUtils").getSendGroupBotParticipant(
+          ).genBotMsgSecretFromMsgSecret(q.messageSecret)));
+      var ee = o("WAWebBotGroupGatingUtils").getSendGroupBotParticipant(
         t.groupMetadata,
       );
-      if ((re != null && (H.botGroupParticipant = re), Z || ee)) {
-        var oe;
-        if ((Z ? (oe = H.invokedBotWid) : ee && (oe = H.to), oe != null)) {
-          var ae,
-            ie =
-              (ae = o("WAWebBotProfileCollection").BotProfileCollection.get(
-                oe,
+      if ((ee != null && (q.botGroupParticipant = ee), X || Y)) {
+        var te;
+        if ((X ? (te = q.invokedBotWid) : Y && (te = q.to), te != null)) {
+          var ne,
+            re =
+              (ne = o("WAWebBotProfileCollection").BotProfileCollection.get(
+                te,
               )) == null
                 ? void 0
-                : ae.personaId;
-          ie != null && (H.botPersonaId = ie);
+                : ne.personaId;
+          re != null && (q.botPersonaId = re);
         }
       }
-      var le = o("WAWebBotLoggingUtils").maybeGetBotMetricsMetadata(H);
-      H.botMetricsMetadata = le;
-      var se = o("WAWebHatchCommandMetadataUtils").resolveHatchCommandMetadata(
-        g,
+      var oe = o("WAWebBotLoggingUtils").maybeGetBotMetricsMetadata(q);
+      q.botMetricsMetadata = oe;
+      var ae = o("WAWebHatchCommandMetadataUtils").resolveHatchCommandMetadata(
+        f,
         t.id,
       );
-      (se != null && (H.botCommandMetadata = se),
+      (ae != null && (q.botCommandMetadata = ae),
         x &&
           x.type === o("WAWebMsgType").MSG_TYPE.PRODUCT &&
           p
@@ -344,8 +363,8 @@ __d(
             .catch(function (e) {
               o("WALogger")
                 .ERROR(
-                  c ||
-                    (c = babelHelpers.taggedTemplateLiteralLoose([
+                  u ||
+                    (u = babelHelpers.taggedTemplateLiteralLoose([
                       "[send-text-msg] failed to load catalog log events: ",
                       "",
                     ])),
@@ -354,43 +373,43 @@ __d(
                 .sendLogs("send-text-msg-catalog-log-load-failed");
             }),
         S &&
-          ((H.type = o("WAWebMsgType").MSG_TYPE.COMMENT),
-          (H.encIv = S == null ? void 0 : S.encIv),
-          (H.encPayload = S == null ? void 0 : S.encPayload),
-          (H.targetMessageKey = S == null ? void 0 : S.targetMessageKey)),
+          ((q.type = o("WAWebMsgType").MSG_TYPE.COMMENT),
+          (q.encIv = S == null ? void 0 : S.encIv),
+          (q.encPayload = S == null ? void 0 : S.encPayload),
+          (q.targetMessageKey = S == null ? void 0 : S.targetMessageKey)),
         E === !0 &&
           o("WAWebChatGetters").getIsNewsletter(t) &&
           o(
             "WAWebNewsletterGatingUtils",
           ).isWamoSubCreatorExperienceSupported() &&
-          (H.isWamoSub = !0));
-      var ue = 0;
+          (q.isWamoSub = !0));
+      var ie = 0;
       return (
         a.maybeNonJidMentioned === !0 &&
-          /@all\b/g.test(g) &&
-          (ue |= r("WAWebNonJidMentionType").MENTION_ALL),
-        ue > 0 && (H.nonJidMentions = ue),
+          /@all\b/g.test(f) &&
+          (ie |= r("WAWebNonJidMentionType").MENTION_ALL),
+        ie > 0 && (q.nonJidMentions = ie),
         a.hatchRequest != null &&
-          (H.hatchMetadataSync = {
+          (q.hatchMetadataSync = {
             type: "req",
-            requestId: H.id.id,
+            requestId: q.id.id,
             request: a.hatchRequest,
           }),
-        H
+        q
       );
     }
-    async function h(e, t, n, a) {
+    async function y(e, t, n, a) {
       var i, l, s, u;
       (a === void 0 && (a = {}),
         o("WALogger").LOG(
-          d ||
-            (d = babelHelpers.taggedTemplateLiteralLoose([
+          c ||
+            (c = babelHelpers.taggedTemplateLiteralLoose([
               "addAndSendTextMsg chat: ",
               "",
             ])),
           e.id.toLogString(),
         ));
-      var c = o(
+      var d = o(
         "WAWebPathfinderAccountToken",
       ).resolvePathfinderCaptureAccountToken(a.pathfinderAccountToken);
       await o("WAWebLidMigrationFrontendUtils").validateMissingAccountLid(
@@ -399,7 +418,7 @@ __d(
         "addAndSendTextMsg",
       );
       var m = new (o("WAWebMsgModel").Msg)(t);
-      b(a.onMsgKeyCreated, m.id);
+      v(a.onMsgKeyCreated, m.id);
       var p =
           a.skipRichTextFormatLogging === !0
             ? null
@@ -460,7 +479,7 @@ __d(
               ? function () {
                   return o("WAWebBackendRuntime")
                     .runtime(o("WAWebMessageSendService").MessageSendService)
-                    .storeAndSend(m, y, e.id, { pathfinderAccountToken: c });
+                    .storeAndSend(m, y, e.id, { pathfinderAccountToken: d });
                 }
               : async function () {
                   var n, r;
@@ -471,7 +490,7 @@ __d(
                       r.postSavedStage(),
                     o(
                       "WAWebPathfinderMessageSent",
-                    ).recordPathfinderMessageSentAfterCommit(m, c),
+                    ).recordPathfinderMessageSentAfterCommit(m, d),
                     o("WAWebThreadMsgUtils").isThreadMsg(t) &&
                       (await o(
                         "WAWebDBThreadMetadataBulkHelper",
@@ -489,14 +508,14 @@ __d(
         C
       );
     }
-    function y(e, t) {
+    function C(e, t) {
       return t == null
         ? void 0
         : t.find(function (t) {
-            return t.isBot() && C(e, t);
+            return t.isBot() && b(e, t);
           });
     }
-    function C(e, t) {
+    function b(e, t) {
       if (!e.id.isGroup()) return !0;
       var n = e.groupMetadata;
       return o("WAWebBotGroupGatingUtils").isGroupBotInvokeAllowed(
@@ -506,14 +525,14 @@ __d(
           o("WAWebGroupMetadataGetters").getIsCag(n),
       );
     }
-    function b(e, t) {
+    function v(e, t) {
       try {
         e == null || e(t);
       } catch (e) {
         o("WALogger")
           .WARN(
-            m ||
-              (m = babelHelpers.taggedTemplateLiteralLoose([
+            d ||
+              (d = babelHelpers.taggedTemplateLiteralLoose([
                 "addAndSendTextMsg: onMsgKeyCreated failed (",
                 ")",
               ])),
@@ -524,9 +543,9 @@ __d(
     }
     ((l.maybeCreateTextMsgRichTextFormatSendCommit = _),
       (l.sendTextMsgToChat = f),
-      (l.createTextMsgData = g),
-      (l.addAndSendTextMsg = h),
-      (l.getInvokedBotWid = y));
+      (l.createTextMsgData = h),
+      (l.addAndSendTextMsg = y),
+      (l.getInvokedBotWid = C));
   },
   98,
 );

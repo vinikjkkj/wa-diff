@@ -1180,12 +1180,14 @@ __d(
     async function ke(e) {
       var t = e === void 0 ? {} : e,
         n = t.isInActiveCall,
-        r = t.skipPermissionRequest,
-        a = t.targetWindow;
+        r = t.onEnumerationError,
+        a = t.skipPermissionRequest,
+        i = t.targetWindow;
       return o("WAWebVoipVideoDeviceEnumerationService").enumerateVideoDevices({
         isInActiveCall: n,
-        skipPermissionRequest: r,
-        targetWindow: a,
+        onEnumerationError: r,
+        skipPermissionRequest: a,
+        targetWindow: i,
       });
     }
     async function Ie(e) {

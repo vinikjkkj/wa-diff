@@ -156,6 +156,7 @@ __d(
           "sharable_scheduled_call_onboarding_generic",
         WEB_SHARABLE_EVENTS_ACTIVATION_BANNER:
           "web_sharable_events_activation_banner",
+        WEB_CONTACTS_AND_GROUPS_INTRO: "web_contacts_and_groups_intro",
       }),
       g = {
         COOL_OFF_NUX: {

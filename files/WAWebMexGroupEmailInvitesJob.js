@@ -26,26 +26,24 @@ __d(
         u !== void 0
           ? u
           : (u = n("WAWebMexGroupEmailInvitesJobRemindMutation.graphql"));
-    async function y(e, t) {
-      var n,
-        r = await o("WAWebMexClient").fetchQuery(f, {
-          input: { emails: [].concat(t), group_jid: e },
-        }),
-        a = r.xwa2_group_create_email_invites;
-      if (a == null || a.group_jid !== e)
+    async function y(e, t, n) {
+      var r,
+        a = await o("WAWebMexClient").fetchQuery(f, { input: v(e, t, n) }),
+        i = a.xwa2_group_create_email_invites;
+      if (i == null || i.group_jid !== e)
         throw new (o("WACustomError").CustomError)(
           "email invite create response for another group",
         );
-      return ((n = a.participant_responses) != null ? n : []).flatMap(
+      return ((r = i.participant_responses) != null ? r : []).flatMap(
         function (e) {
           var t = e == null ? void 0 : e.email;
           return t == null
             ? []
             : [
                 {
-                  code: S(e == null ? void 0 : e.error_code),
+                  code: R(e == null ? void 0 : e.error_code),
                   inputEmail: t,
-                  invite: L(e == null ? void 0 : e.invite),
+                  invite: E(e == null ? void 0 : e.invite),
                 },
               ];
         },
@@ -66,7 +64,7 @@ __d(
           "email invite list is missing",
         );
       return r.map(function (e) {
-        var t = R(e);
+        var t = L(e);
         if (t == null)
           throw new (o("WACustomError").CustomError)(
             "email invite list contains an incomplete invite",
@@ -81,11 +79,11 @@ __d(
         r = n.xwa2_group_remind_email_invite;
       return (function (e) {
         return e === "OK"
-          ? { code: "OK", invite: v(R(r == null ? void 0 : r.invite), t) }
+          ? { code: "OK", invite: S(L(r == null ? void 0 : r.invite), t) }
           : e === "SEND_FAILED"
             ? {
                 code: "SEND_FAILED",
-                invite: v(R(r == null ? void 0 : r.invite), t),
+                invite: S(L(r == null ? void 0 : r.invite), t),
               }
             : e === "NOT_ALLOWED"
               ? { code: "NOT_ALLOWED", invite: null }
@@ -96,10 +94,15 @@ __d(
                   : { code: "UNKNOWN", invite: null };
       })(r == null ? void 0 : r.code);
     }
-    function v(e, t) {
+    function v(e, t, n) {
+      return n != null
+        ? { emails: [].concat(t), entry_point: n, group_jid: e }
+        : { emails: [].concat(t), group_jid: e };
+    }
+    function S(e, t) {
       return (e == null ? void 0 : e.inviteId) === t ? e : null;
     }
-    function S(e) {
+    function R(e) {
       return e == null
         ? "OK"
         : e === c
@@ -114,24 +117,24 @@ __d(
                   ? "SEND_FAILED"
                   : "UNKNOWN";
     }
-    function R(e) {
-      var t = L(e),
+    function L(e) {
+      var t = E(e),
         n = e == null ? void 0 : e.email;
       return t == null || n == null || n === ""
         ? null
         : babelHelpers.extends({}, t, {
             email: n,
-            remindersCount: E(e == null ? void 0 : e.reminders_count),
+            remindersCount: k(e == null ? void 0 : e.reminders_count),
           });
     }
-    function L(e) {
+    function E(e) {
       var t = e == null ? void 0 : e.invite_id,
         n = Number(e == null ? void 0 : e.expiration_time_in_sec);
       return t == null || t === "" || !Number.isFinite(n) || n <= 0
         ? null
         : { expireTs: n, inviteId: t };
     }
-    function E(e) {
+    function k(e) {
       return e != null && Number.isInteger(e) && e >= 0 ? e : null;
     }
     ((l.mexCreateGroupEmailInvites = y),

@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WAWebBotInteractionQPLEvents",
+    "WAWebFrontendMsgGetters",
     "WAWebMediaUploadEvents",
     "WAWebMessageEditEvents",
     "WAWebMsgCollection",
@@ -120,26 +121,48 @@ __d(
     }
     function y(e) {
       h(function () {
-        e.recvFresh === !0 &&
-          o("WAWebBotInteractionQPLEvents").recordBotInteractionResponse(
-            e.unsafe(),
-          );
+        if (!(e.recvFresh !== !0 || e.botResponseTargetId == null)) {
+          var t = e.clientReceivedTsMillis;
+          b(e)
+            ? o("WAWebBotInteractionQPLEvents").recordBotInteractionResponse(
+                e.unsafe(),
+                { clientReceivedTsMillis: t },
+              )
+            : o(
+                "WAWebBotInteractionQPLEvents",
+              ).recordUnrenderedBotInteractionResponse(e.unsafe(), {
+                clientReceivedTsMillis: t,
+              });
+        }
       });
     }
     function C(e) {
       var t = e.messageEdit,
-        n = t.editedMsgData,
-        r = t.parentMsg,
-        a = e.msg;
+        n = t.clientReceivedTsMillis,
+        r = t.editedMsgData,
+        a = t.parentMsg,
+        i = e.msg;
       h(function () {
-        a != null
+        i != null && b(i)
           ? o("WAWebBotInteractionQPLEvents").recordBotInteractionResponse(
-              a.unsafe(),
+              i.unsafe(),
+              { clientReceivedTsMillis: n },
             )
           : o(
               "WAWebBotInteractionQPLEvents",
-            ).recordUnrenderedBotInteractionResponse(r, { content: n });
+            ).recordUnrenderedBotInteractionResponse(a, {
+              clientReceivedTsMillis: n,
+              content: r,
+            });
       });
+    }
+    function b(e) {
+      var t;
+      return (
+        ((t = o("WAWebFrontendMsgGetters").getMaybeChat(e)) == null
+          ? void 0
+          : t.active) === !0
+      );
     }
     l.startBotInteractionQplObservers = u;
   },

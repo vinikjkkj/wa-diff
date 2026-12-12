@@ -46,10 +46,8 @@ __d(
       (o("WALogger").LOG(
         e ||
           (e = babelHelpers.taggedTemplateLiteralLoose([
-            "hatch-approval: selecting payment approvalId=",
-            "",
+            "hatch-approval: selecting payment",
           ])),
-        t,
       ),
         (g += 1));
       var d = g;
@@ -129,10 +127,8 @@ __d(
                   .ERROR(
                     s ||
                       (s = babelHelpers.taggedTemplateLiteralLoose([
-                        "hatch-approval: payment select threw approvalId=",
-                        "",
+                        "hatch-approval: payment select threw",
                       ])),
-                    t,
                   )
                   .catching(r("getErrorSafe")(e))
                   .sendLogs("hatch-payment-select-threw"),
@@ -152,11 +148,9 @@ __d(
               .ERROR(
                 u ||
                   (u = babelHelpers.taggedTemplateLiteralLoose([
-                    "hatch-approval: payment select refused approvalId=",
-                    " outcome=",
+                    "hatch-approval: payment select refused outcome=",
                     "",
                   ])),
-                t,
                 e.outcome,
               )
               .sendLogs("hatch-payment-select-failed"),
@@ -168,10 +162,8 @@ __d(
               .ERROR(
                 c ||
                   (c = babelHelpers.taggedTemplateLiteralLoose([
-                    "hatch-approval: payment select superseded approvalId=",
-                    "",
+                    "hatch-approval: payment select superseded",
                   ])),
-                t,
               )
               .sendLogs("hatch-payment-select-superseded"),
             "superseded"
@@ -200,12 +192,8 @@ __d(
             .ERROR(
               d ||
                 (d = babelHelpers.taggedTemplateLiteralLoose([
-                  "hatch-approval: payment select ack named approvalId=",
-                  " for approvalId=",
-                  "",
+                  "hatch-approval: payment select ack named another approval",
                 ])),
-              i.ackApprovalId,
-              t,
             )
             .sendLogs("hatch-payment-select-ack-mismatch"),
           null)
@@ -219,10 +207,8 @@ __d(
               .ERROR(
                 m ||
                   (m = babelHelpers.taggedTemplateLiteralLoose([
-                    "hatch-approval: payment select ack named an unoffered card approvalId=",
-                    "",
+                    "hatch-approval: payment select ack named an unoffered card",
                   ])),
-                t,
               )
               .sendLogs("hatch-payment-select-ack-unoffered"),
             null)
@@ -234,7 +220,7 @@ __d(
         r = e.body,
         a = e.requestedPaymentId,
         i = E(r, "approval_id");
-      if (i != null && i !== n) return { kind: "mismatch", ackApprovalId: i };
+      if (i != null && i !== n) return { kind: "mismatch" };
       var l =
         (t = E(
           o("WAWebHatchJsonReaders").readField(r, "payment_selection"),
@@ -253,10 +239,8 @@ __d(
         o("WALogger").LOG(
           p ||
             (p = babelHelpers.taggedTemplateLiteralLoose([
-              "hatch-approval: payment select dropped, approval gone approvalId=",
-              "",
+              "hatch-approval: payment select dropped, approval gone",
             ])),
-          e,
         );
         return;
       }
@@ -264,10 +248,8 @@ __d(
         .ERROR(
           _ ||
             (_ = babelHelpers.taggedTemplateLiteralLoose([
-              "hatch-approval: cannot fund approvalId=",
-              " with an option the checkout does not offer",
+              "hatch-approval: cannot fund with an option the checkout does not offer",
             ])),
-          e,
         )
         .sendLogs("hatch-payment-select-unknown-option");
     }

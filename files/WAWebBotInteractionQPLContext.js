@@ -1,6 +1,7 @@
 __d(
   "WAWebBotInteractionQPLContext",
   [
+    "WAWebBotInteractionQPLEvents",
     "WAWebBotUtils",
     "WAWebMsgType",
     "WAWebProtobufsAICommon.pb",
@@ -38,16 +39,28 @@ __d(
           };
     }
     function s(e) {
-      return y(e.id.remote, e.id.id);
+      return o(
+        "WAWebBotInteractionQPLEvents",
+      ).getBotInteractionQplCorrelationKey(e.id.remote, e.id.id);
     }
     function u(e) {
       var t = e.botResponseTargetId;
-      return t == null ? null : y(e.id.remote, t);
+      return t == null
+        ? null
+        : o("WAWebBotInteractionQPLEvents").getBotInteractionQplCorrelationKey(
+            e.id.remote,
+            t,
+          );
     }
     function c(e) {
       var t,
         n = (t = e.aiMediaCollectionInfo) == null ? void 0 : t.collectionId;
-      return n == null ? null : y(e.id.remote, n);
+      return n == null
+        ? null
+        : o("WAWebBotInteractionQPLEvents").getBotInteractionQplCorrelationKey(
+            e.id.remote,
+            n,
+          );
     }
     function d(e) {
       var t = e.aiMediaCollectionInfo;
@@ -141,9 +154,6 @@ __d(
         e.type === o("WAWebMsgType").MSG_TYPE.CHAT
         ? o("WAWebWamEnumMediaType").MEDIA_TYPE.TEXT
         : n;
-    }
-    function y(e, t) {
-      return e.toString() + ":" + t;
     }
     ((l.getBotInteractionQplRequestContext = e),
       (l.getBotInteractionQplRequestKey = s),

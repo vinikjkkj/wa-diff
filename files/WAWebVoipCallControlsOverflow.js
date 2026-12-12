@@ -28,20 +28,25 @@ __d(
     }
     function p(e) {
       var t = e.hasAddPeopleAction,
-        n = e.hasLayoutToggleAction,
-        r = e.hasParticipantsAction,
-        o = e.isGroupCall,
-        a = e.level;
-      if (a < 1) return [];
-      if (a >= 6) return [];
-      var i = [];
+        n = e.hasChatPanelAction,
+        r = n === void 0 ? !1 : n,
+        o = e.hasLayoutToggleAction,
+        a = e.hasParticipantsAction,
+        i = e.isGroupCall,
+        l = e.level;
+      if (l < 1) return [];
+      if (l >= 6) return [];
+      var s = [];
       return (
-        a >= 2 && i.push("screen-share"),
-        a >= 3 && o && i.push("raise-hand"),
-        a >= 4 && (r && i.push("participants"), t && i.push("add-people")),
-        i.push("return-to-whatsapp"),
-        n && i.push("layout-toggle"),
-        i
+        l >= 2 && s.push("screen-share"),
+        l >= 3 && i && s.push("raise-hand"),
+        l >= 4 &&
+          (a && s.push("participants"),
+          t && s.push("add-people"),
+          r && s.push("chat")),
+        s.push("return-to-whatsapp"),
+        o && s.push("layout-toggle"),
+        s
       );
     }
     var _ = 16,

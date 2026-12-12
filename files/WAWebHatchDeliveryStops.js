@@ -66,10 +66,18 @@ __d(
     }
     function v(e) {
       var t = o("WAWebHatchJsonReaders").optString(e, "handoff");
-      if (t == null) return null;
-      if (t !== "meet_at_door" && t !== "leave_at_door")
-        throw new (o("WAWebHatchJsonReaders").HatchMalformedJsonError)();
-      return t;
+      return (function (e) {
+        if (
+          e === "meet_at_door" ||
+          e === "leave_at_door" ||
+          e === "curbside" ||
+          e === "leave_in_lobby"
+        ) {
+          var t = e;
+          return t;
+        }
+        return null;
+      })(t);
     }
     function S(e) {
       if (

@@ -50,6 +50,7 @@ __d(
             (e.isOfflineDeliveryEnd = !1),
             (e.hasReceivedInitialChatHistory = !1),
             (e.$CmdImpl$p_1 = null),
+            (e.$CmdImpl$p_2 = null),
             o(
               "WAWebUiIdleEventBus",
             ).UiIdleEventBus.setDeferUntilDocumentFlushed(S),
@@ -59,6 +60,19 @@ __d(
         babelHelpers.inheritsLoose(n, t);
         var a = n.prototype;
         return (
+          (a.setSurfaceInterceptor = function (t) {
+            this.$CmdImpl$p_2 = t;
+          }),
+          (a.clearSurfaceInterceptor = function (t) {
+            this.$CmdImpl$p_2 === t && (this.$CmdImpl$p_2 = null);
+          }),
+          (a.$CmdImpl$p_3 = function (t) {
+            var e;
+            return (
+              ((e = this.$CmdImpl$p_2) == null ? void 0 : e.call(this, t)) ===
+              !0
+            );
+          }),
           (a.muteAllReactions = function (t, n, r) {
             this.trigger("mute_all_reactions", t, n, r);
           }),
@@ -193,17 +207,19 @@ __d(
             this.trigger("galaxy_flows_drawer", e, n, r, o);
           }),
           (a.chatInfoDrawer = function (t, n) {
-            this.trigger(
-              "chat_info_drawer",
-              o("WAWebStateUtils").unproxy(t),
-              n == null ? void 0 : n.showFullGroupDescription,
-              n == null ? void 0 : n.scrollToParticipantList,
-              n == null ? void 0 : n.sourceGroupChatOrNewsletter,
-              n == null ? void 0 : n.focusNewsletterDescriptionOnMount,
-              n == null ? void 0 : n.focusGroupSubjectOnMount,
-              n == null ? void 0 : n.focusGroupDescriptionOnMount,
-              n == null ? void 0 : n.threadId,
-            );
+            var e = o("WAWebStateUtils").unproxy(t);
+            this.$CmdImpl$p_3({ type: "chat_info", chat: e }) ||
+              this.trigger(
+                "chat_info_drawer",
+                e,
+                n == null ? void 0 : n.showFullGroupDescription,
+                n == null ? void 0 : n.scrollToParticipantList,
+                n == null ? void 0 : n.sourceGroupChatOrNewsletter,
+                n == null ? void 0 : n.focusNewsletterDescriptionOnMount,
+                n == null ? void 0 : n.focusGroupSubjectOnMount,
+                n == null ? void 0 : n.focusGroupDescriptionOnMount,
+                n == null ? void 0 : n.threadId,
+              );
           }),
           (a.newsletterDeleteDrawer = function (t) {
             this.trigger(
@@ -277,7 +293,7 @@ __d(
                       c = s.validAttachments;
                     (i(u),
                       c.length !== 0 &&
-                        e.$CmdImpl$p_2(
+                        e.$CmdImpl$p_4(
                           babelHelpers.extends({}, t, {
                             attachments: c.map(function (e) {
                               return e;
@@ -289,10 +305,10 @@ __d(
                   return;
                 }
               }
-              this.$CmdImpl$p_2(t, n);
+              this.$CmdImpl$p_4(t, n);
             }
           }),
-          (a.$CmdImpl$p_2 = function (t, n) {
+          (a.$CmdImpl$p_4 = function (t, n) {
             var e = function (r) {
                 (r.length > 0 &&
                   o("WAWebComposeBoxActions").ComposeBoxActions.setTextContent(
@@ -304,7 +320,8 @@ __d(
                   t.onCancel == null || t.onCancel());
               },
               r = babelHelpers.extends({}, t, { chat: n, onCancel: e });
-            this.trigger("attach_media_drawer", r);
+            this.$CmdImpl$p_3({ type: "attach_media", args: r }) ||
+              this.trigger("attach_media_drawer", r);
           }),
           (a.attachProduct = function (t) {
             this.trigger("attach_product", t);
@@ -319,14 +336,15 @@ __d(
               o = t.msg,
               a = t.shouldShowAllMedia,
               i = t.shouldShowNumberText;
-            this.trigger("media_viewer_modal", {
-              msg: o,
-              getZoomNode: n,
-              currentTime: e,
-              highlightedMsgIds: r,
-              shouldShowNumberText: i,
-              shouldShowAllMedia: a,
-            });
+            this.$CmdImpl$p_3({ type: "media_viewer", opts: t }) ||
+              this.trigger("media_viewer_modal", {
+                msg: o,
+                getZoomNode: n,
+                currentTime: e,
+                highlightedMsgIds: r,
+                shouldShowNumberText: i,
+                shouldShowAllMedia: a,
+              });
           }),
           (a.openMediaViewerForAlbumMedia = function (t) {
             this.trigger("open_media_viewer_for_album_media", t);
@@ -436,7 +454,7 @@ __d(
               r,
             );
           }),
-          (a.$CmdImpl$p_3 = function (n) {
+          (a.$CmdImpl$p_5 = function (n) {
             var t = this,
               a = n.chat,
               i = n.chatEntryPoint,
@@ -511,15 +529,32 @@ __d(
               a = t.msgContext,
               i = t.noFocus,
               l = t.onSuccess,
-              s = t.threadId,
-              u = o("WAWebStateUtils").unproxy(n);
-            if (!a) return this.openChatBottom({ chat: u, chatEntryPoint: r });
+              s = t.skipSurfaceInterceptor,
+              u = t.threadId,
+              c = o("WAWebStateUtils").unproxy(n);
+            if (!a)
+              return this.openChatBottom({
+                chat: c,
+                chatEntryPoint: r,
+                skipSurfaceInterceptor: s,
+              });
+            if (
+              s !== !0 &&
+              this.$CmdImpl$p_3({
+                type: "open_chat",
+                chat: c,
+                atMsg: !0,
+                msgContext: a,
+                threadId: u,
+              })
+            )
+              return Promise.resolve(!1);
             o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!0);
-            var c = this.$CmdImpl$p_3({
-              chat: u,
+            var d = this.$CmdImpl$p_5({
+              chat: c,
               msgContext: a,
               chatEntryPoint: r,
-              threadId: s,
+              threadId: u,
             })
               .then(async function (t) {
                 var n,
@@ -528,13 +563,13 @@ __d(
                 if (t)
                   if (t.wasVisible)
                     ((n = function () {
-                      return e.$CmdImpl$p_4({
+                      return e.$CmdImpl$p_6({
                         pos: "offset",
                         offset: t.offset,
                       });
                     }),
                       (r = function () {
-                        return e.$CmdImpl$p_4({
+                        return e.$CmdImpl$p_6({
                           pos: "center",
                           animate: o,
                           duration: b,
@@ -544,7 +579,7 @@ __d(
                   else
                     switch (
                       ((n = function () {
-                        return e.$CmdImpl$p_4({
+                        return e.$CmdImpl$p_6({
                           pos: t.alignAt,
                           scrollIfNeeded: !0,
                         });
@@ -554,7 +589,7 @@ __d(
                       case "top":
                       case "bottom":
                         r = function () {
-                          return e.$CmdImpl$p_4({
+                          return e.$CmdImpl$p_6({
                             pos: "center",
                             animate: o,
                             duration: b,
@@ -570,7 +605,7 @@ __d(
                     }
                 else
                   ((n = function () {
-                    return e.$CmdImpl$p_4({ pos: "center" });
+                    return e.$CmdImpl$p_6({ pos: "center" });
                   }),
                     (r = function () {
                       return Promise.resolve();
@@ -611,12 +646,12 @@ __d(
                 return !0;
               })
               .then(function (t) {
-                return (e.$CmdImpl$p_5(a), t);
+                return (e.$CmdImpl$p_7(a), t);
               })
               .catch(
                 o("WAAbortError").catchAbort(o("WAWebBoolFunc").returnFalse),
               );
-            return c.finally(function () {
+            return d.finally(function () {
               o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!1);
             });
           }),
@@ -625,12 +660,23 @@ __d(
               n = t.chat,
               a = t.chatEntryPoint,
               i = t.isSuperseded,
-              l = t.threadId,
-              s = o("WAWebStateUtils").unproxy(n);
+              l = t.skipSurfaceInterceptor,
+              s = t.threadId,
+              c = o("WAWebStateUtils").unproxy(n);
+            if (
+              l !== !0 &&
+              this.$CmdImpl$p_3({
+                type: "open_chat",
+                chat: c,
+                atMsg: !1,
+                threadId: s,
+              })
+            )
+              return Promise.resolve(!1);
             if (!r("gkx")("26258")) {
-              window.chat = s;
-              var c =
-                (s.unreadMsgAnchor && s.unreadMsgAnchor.id.toString()) ||
+              window.chat = c;
+              var d =
+                (c.unreadMsgAnchor && c.unreadMsgAnchor.id.toString()) ||
                 "No unreadMsgAnchor found";
               o("WALogger").LOG(
                 u ||
@@ -639,47 +685,48 @@ __d(
                     " unread=",
                     "",
                   ])),
-                c,
-                s.unreadCount,
+                d,
+                c.unreadCount,
               );
             }
-            var d,
-              m = o("WAWebThreadModelResolver").resolveThreadOrChat(s, l);
+            var m,
+              p = o("WAWebThreadModelResolver").resolveThreadOrChat(c, s);
             if (
-              (m.unreadMsgAnchor &&
-                (d = {
-                  collection: m.unreadMsgAnchor.getMsgChunk(
-                    m !== s ? l : void 0,
+              (p.unreadMsgAnchor &&
+                (m = {
+                  collection: p.unreadMsgAnchor.getMsgChunk(
+                    p !== c ? s : void 0,
                   ),
                   promise: Promise.resolve(),
-                  msg: m.unreadMsgAnchor,
-                  isUnreadDivider: s.shouldShowUnreadDivider(),
+                  msg: p.unreadMsgAnchor,
+                  isUnreadDivider: c.shouldShowUnreadDivider(),
                 }),
-              d || s.unreadCount > 0)
+              m || c.unreadCount > 0)
             ) {
               o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!0);
-              var p = this.$CmdImpl$p_3({
-                chat: s,
-                msgContext: d,
+              var _ = this.$CmdImpl$p_5({
+                chat: c,
+                msgContext: m,
                 chatEntryPoint: a,
                 isSuperseded: i,
-                threadId: l,
+                threadId: s,
               })
                 .then(function () {
-                  return e.$CmdImpl$p_4({ pos: "top", offset: -120 });
+                  return e.$CmdImpl$p_6({ pos: "top", offset: -120 });
                 })
                 .then(o("WAWebBoolFunc").returnTrue)
                 .catch(
                   o("WAAbortError").catchAbort(o("WAWebBoolFunc").returnFalse),
                 );
-              return p.finally(function () {
+              return _.finally(function () {
                 o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!1);
               });
             }
             return this.openChatBottom({
-              chat: s,
+              chat: c,
               chatEntryPoint: a,
               isSuperseded: i,
+              skipSurfaceInterceptor: l,
             });
           }),
           (a.openChatBottom = function (t) {
@@ -687,15 +734,17 @@ __d(
               n = t.chat,
               r = t.chatEntryPoint,
               a = t.isSuperseded,
-              i = t.threadId,
-              l = o("WAWebStateUtils").unproxy(n);
-            (o("WALogger").LOG(
-              c ||
-                (c = babelHelpers.taggedTemplateLiteralLoose([
-                  "openChatBottom",
-                ])),
-            ),
-              l.id.isLid() &&
+              i = t.skipSurfaceInterceptor,
+              l = t.threadId,
+              s = o("WAWebStateUtils").unproxy(n);
+            if (
+              (o("WALogger").LOG(
+                c ||
+                  (c = babelHelpers.taggedTemplateLiteralLoose([
+                    "openChatBottom",
+                  ])),
+              ),
+              s.id.isLid() &&
                 o("WALogger").LOG(
                   d ||
                     (d = babelHelpers.taggedTemplateLiteralLoose([
@@ -704,27 +753,36 @@ __d(
                     ])),
                   r,
                 ),
-              o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!0));
-            var s,
-              u = o("WAWebThreadModelResolver").resolveThreadOrChat(l, i),
-              m = u.msgs;
-            if (m.length > 0) {
-              var p;
-              (u !== l
-                ? (p = m.last())
-                : i != null
-                  ? (p = l.msgs.findLast(function (e) {
-                      return o("WAWebThreadMsgUtils").isMsgInThread(e, i);
+              i !== !0 &&
+                this.$CmdImpl$p_3({
+                  type: "open_chat",
+                  chat: s,
+                  atMsg: !1,
+                  threadId: l,
+                }))
+            )
+              return Promise.resolve(!1);
+            o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!0);
+            var u,
+              m = o("WAWebThreadModelResolver").resolveThreadOrChat(s, l),
+              p = m.msgs;
+            if (p.length > 0) {
+              var _;
+              (m !== s
+                ? (_ = p.last())
+                : l != null
+                  ? (_ = s.msgs.findLast(function (e) {
+                      return o("WAWebThreadMsgUtils").isMsgInThread(e, l);
                     }))
-                  : (p = l.msgs.last()),
-                (s = { collection: m, msg: p, isUnreadDivider: !1 }));
+                  : (_ = s.msgs.last()),
+                (u = { collection: p, msg: _, isUnreadDivider: !1 }));
             }
-            var _ = this.$CmdImpl$p_3({
-              chat: l,
-              msgContext: s,
+            var f = this.$CmdImpl$p_5({
+              chat: s,
+              msgContext: u,
               chatEntryPoint: r,
               isSuperseded: a,
-              threadId: i,
+              threadId: l,
             })
               .then(function () {
                 return e.scrollChatToBottom({ isChatOpen: !0 });
@@ -733,11 +791,11 @@ __d(
               .catch(
                 o("WAAbortError").catchAbort(o("WAWebBoolFunc").returnFalse),
               );
-            return _.finally(function () {
+            return f.finally(function () {
               o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!1);
             });
           }),
-          (a.$CmdImpl$p_4 = function (t) {
+          (a.$CmdImpl$p_6 = function (t) {
             var e = this;
             return new Promise(function (n) {
               e.trigger("scroll_to_focused_msg", n, t);
@@ -1121,7 +1179,7 @@ __d(
           (a.typingIndicatorVisibilityChange = function (t) {
             this.trigger("typing_indicator_visibility_change", t);
           }),
-          (a.$CmdImpl$p_5 = function (t) {
+          (a.$CmdImpl$p_7 = function (t) {
             t.highlightTerms != null &&
               t.highlightTerms.length > 0 &&
               this.trigger("set_msg_highlight_terms", t.highlightTerms, t.key);

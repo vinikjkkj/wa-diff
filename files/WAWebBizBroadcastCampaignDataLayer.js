@@ -875,17 +875,35 @@ __d(
       };
     }
     async function W(e, t) {
-      var n = await o(
+      var n = e[0],
+        r = babelHelpers.arrayLikeToArray(e).slice(1);
+      if (n == null) return null;
+      var a = await o(
         "WAWebBizBroadcastCampaignAPI",
-      ).getBizBroadcastCampaignByKey(e);
-      if (n == null || t.aborted) return null;
-      var r = await T(n),
-        a = r != null ? await U(e, r, t) : await B(e, t);
-      return a != null
-        ? babelHelpers.extends({}, a, {
+      ).getBizBroadcastCampaignByKey(n);
+      if (a == null || t.aborted) return null;
+      var i = await Promise.all([
+          T(a),
+          Promise.all(
+            r.map(
+              o("WAWebBizBroadcastCampaignAPI").getBizBroadcastCampaignByKey,
+            ),
+          ),
+        ]),
+        l = i[0],
+        s = i[1],
+        u = l != null ? await U(n, l, t) : await B(n, t);
+      return u != null
+        ? babelHelpers.extends({}, u, {
             creationAttribution: q,
             isDuplicateBroadcast: !0,
             isSendToMoreAudiences: !0,
+            sentAudienceJids: [a]
+              .concat(s)
+              .filter(Boolean)
+              .map(function (e) {
+                return e.broadcastJid;
+              }),
           })
         : null;
     }

@@ -13,58 +13,59 @@ __d(
     var e;
     async function s(t, n, r, a) {
       a === void 0 && (a = !0);
-      var i = o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(t);
+      var i = o(
+        "WAWebPendingEmailInvitesStore",
+      ).capturePendingEmailInvitesAccess(t);
       if (
-        i.listState === "forbidden" ||
-        i.remindingInviteIds.has(n) ||
-        i.remindUnavailableInviteIds.has(n) ||
-        i.removedInviteIds.has(n) ||
-        i.unconfirmedRemindInviteIds.has(n)
+        i == null ||
+        !u(
+          t,
+          o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(t),
+          n,
+        )
       )
         return null;
-      var l = i.accessGeneration,
-        s = function () {
-          return (
-            o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(t)
-              .accessGeneration === l
-          );
-        };
+      var l = function () {
+        return o(
+          "WAWebPendingEmailInvitesStore",
+        ).isPendingEmailInvitesAccessCurrent(t, i);
+      };
       o("WAWebPendingEmailInvitesStore").updatePendingEmailInvitesState(
         t,
         function (e) {
           return babelHelpers.extends({}, e, {
-            remindingInviteIds: m(e.remindingInviteIds, n),
+            remindingInviteIds: p(e.remindingInviteIds, n),
           });
         },
       );
-      var c, d;
+      var s, d;
       try {
-        var p = await o(
+        var m = await o(
           "WAWebMexGroupEmailInvitesJob",
         ).mexRemindGroupEmailInvite(t, n);
-        if (!s()) return null;
-        ((d = p.invite),
-          (c =
-            p.code === "OK"
+        if (!l()) return null;
+        ((d = m.invite),
+          (s =
+            m.code === "OK"
               ? "reminded"
-              : p.code === "NOT_ALLOWED"
+              : m.code === "NOT_ALLOWED"
                 ? "not_allowed"
-                : p.code === "NOT_FOUND"
+                : m.code === "NOT_FOUND"
                   ? "not_found"
-                  : p.code === "REMIND_LIMIT_REACHED"
+                  : m.code === "REMIND_LIMIT_REACHED"
                     ? "limit_reached"
-                    : p.code === "SEND_FAILED"
+                    : m.code === "SEND_FAILED"
                       ? "send_failed"
-                      : p.code === "UNKNOWN"
+                      : m.code === "UNKNOWN"
                         ? "failed"
                         : (function () {
                             throw Error(
                               "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                                p.code,
+                                m.code,
                             );
                           })()));
       } catch (n) {
-        if (!s()) return null;
+        if (!l()) return null;
         if (
           (o("WALogger")
             .WARN(
@@ -76,7 +77,7 @@ __d(
               o("WAWebEmailInviteRequestErrors").getEmailInviteStatusForLog(n),
             )
             .sendLogs("group-email-invites-remind-failed"),
-          (c = o("WAWebEmailInviteRequestErrors").getEmailInviteRequestFailure(
+          (s = o("WAWebEmailInviteRequestErrors").getEmailInviteRequestFailure(
             n,
           )),
           o("WAWebEmailInviteRequestErrors").isEmailInviteAccessDenied(n))
@@ -84,17 +85,17 @@ __d(
           return (
             o("WAWebPendingEmailInvitesActions").revokePendingEmailInviteAccess(
               t,
-              c === "not_admin" ? "not_admin" : "unavailable",
+              s === "not_admin" ? "not_admin" : "unavailable",
             ),
-            c
+            s
           );
       }
-      var _ = c === "reminded" || c === "send_failed" ? d : null;
+      var _ = s === "reminded" || s === "send_failed" ? d : null;
       return (
         o("WAWebPendingEmailInvitesStore").updatePendingEmailInvitesState(
           t,
           function (e) {
-            return u(e, n, c, _);
+            return c(e, n, s, _);
           },
         ),
         a
@@ -104,35 +105,47 @@ __d(
           : o(
               "WAWebPendingEmailInvitesActions",
             ).supersedePendingEmailInviteLoads(t),
-        c
+        s
       );
     }
-    function u(e, t, n, r) {
+    function u(e, t, n) {
+      return (
+        !o("WAWebPendingEmailInvitesStore").isPendingEmailInvitesReauthRequired(
+          e,
+        ) &&
+        t.listState !== "forbidden" &&
+        !t.remindingInviteIds.has(n) &&
+        !t.remindUnavailableInviteIds.has(n) &&
+        !t.removedInviteIds.has(n) &&
+        !t.unconfirmedRemindInviteIds.has(n)
+      );
+    }
+    function c(e, t, n, r) {
       var o = new Set(e.remindingInviteIds);
       return (
         o.delete(t),
         e.listState === "forbidden"
           ? babelHelpers.extends({}, e, { remindingInviteIds: o })
-          : babelHelpers.extends({}, c(e, t, n, r), {
+          : babelHelpers.extends({}, d(e, t, n, r), {
               remindingInviteIds: o,
               remindUnavailableInviteIds:
                 n === "limit_reached"
-                  ? m(e.remindUnavailableInviteIds, t)
+                  ? p(e.remindUnavailableInviteIds, t)
                   : e.remindUnavailableInviteIds,
-              unconfirmedRemindInviteIds: d(n, r)
-                ? m(e.unconfirmedRemindInviteIds, t)
+              unconfirmedRemindInviteIds: m(n, r)
+                ? p(e.unconfirmedRemindInviteIds, t)
                 : e.unconfirmedRemindInviteIds,
             })
       );
     }
-    function c(e, t, n, r) {
+    function d(e, t, n, r) {
       return n === "not_found"
         ? babelHelpers.extends({}, e, {
             invites: e.invites.filter(function (e) {
               return e.inviteId !== t;
             }),
             invitesUpdatedAtMs: o("WATimeUtils").unixTimeMs(),
-            removedInviteIds: m(e.removedInviteIds, t),
+            removedInviteIds: p(e.removedInviteIds, t),
           })
         : r == null
           ? e
@@ -147,14 +160,14 @@ __d(
               invitesUpdatedAtMs: o("WATimeUtils").unixTimeMs(),
             });
     }
-    function d(e, t) {
+    function m(e, t) {
       return (
         e === "failed" ||
         ((e === "reminded" || e === "send_failed") &&
           (t == null ? void 0 : t.remindersCount) == null)
       );
     }
-    function m(e, t) {
+    function p(e, t) {
       var n = new Set(e);
       return (n.add(t), n);
     }

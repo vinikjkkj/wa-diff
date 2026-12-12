@@ -211,10 +211,8 @@ __d(
           .LOG(
             f ||
               (f = babelHelpers.taggedTemplateLiteralLoose([
-                "hatch-approval: record removed approvalId=",
-                "",
+                "hatch-approval: record removed",
               ])),
-            e.approvalId,
           )
           .sendLogs("hatch-approval-record-removed"),
         r("WAWebHatchApprovalManager").settleApproval(e.approvalId));
@@ -384,11 +382,9 @@ __d(
         (o("WALogger").LOG(
           y ||
             (y = babelHelpers.taggedTemplateLiteralLoose([
-              "hatch-approval: received terminal record approvalId=",
-              " decision=",
+              "hatch-approval: received terminal record decision=",
               "",
             ])),
-          t,
           i,
         ),
           r("WAWebHatchApprovalManager").settleApproval(t, n));
@@ -398,10 +394,8 @@ __d(
         (o("WALogger").LOG(
           C ||
             (C = babelHelpers.taggedTemplateLiteralLoose([
-              "hatch-approval: dropping undecidable pending request approvalId=",
-              "",
+              "hatch-approval: dropping undecidable pending request",
             ])),
-          t,
         ),
           r("WAWebHatchApprovalManager").resolveApproval(t));
         return;
@@ -409,10 +403,8 @@ __d(
       (o("WALogger").LOG(
         b ||
           (b = babelHelpers.taggedTemplateLiteralLoose([
-            "hatch-approval: received pending request approvalId=",
-            "",
+            "hatch-approval: received pending request",
           ])),
-        t,
       ),
         r("WAWebHatchApprovalManager").upsertApproval(a));
     }

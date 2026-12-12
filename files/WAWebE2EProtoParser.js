@@ -62,8 +62,9 @@ __d(
       C,
       b,
       v,
-      S = 3;
-    function R(t) {
+      S,
+      R = 3;
+    function L(t) {
       var n = t.bizInfo,
         r = t.bizSource,
         a = t.depth,
@@ -71,16 +72,17 @@ __d(
         l = t.editAttr,
         s = t.finalLocation,
         u = t.historyLidPnMappings,
-        c = t.message,
-        d = t.messageProtobuf,
-        m = t.msgBotInfo,
-        p = t.msgContext,
-        _ = t.msgMeta,
-        f = t.paymentInfo,
-        g = t.quotedMsgSender,
-        h = t.quotedPaymentInfo,
-        y = t.rcat;
-      d ||
+        c = t.isUntrustedHistoryBundle,
+        d = t.message,
+        m = t.messageProtobuf,
+        p = t.msgBotInfo,
+        _ = t.msgContext,
+        f = t.msgMeta,
+        g = t.paymentInfo,
+        h = t.quotedMsgSender,
+        y = t.quotedPaymentInfo,
+        C = t.rcat;
+      m ||
         o("WALogger")
           .ERROR(
             e ||
@@ -89,33 +91,34 @@ __d(
               ])),
           )
           .sendLogs("null-message");
-      var C = d.messageContextInfo,
-        b = L({
-          messageProtobuf: d,
-          message: c,
-          msgContext: p,
-          paymentInfo: f,
+      var b = m.messageContextInfo,
+        v = E({
+          messageProtobuf: m,
+          message: d,
+          msgContext: _,
+          paymentInfo: g,
           finalLocation: s,
-          quotedPaymentInfo: h,
+          quotedPaymentInfo: y,
           bizInfo: n,
           editAttr: l,
-          rcat: y,
+          rcat: C,
           bizSource: r,
-          msgMeta: _,
-          msgBotInfo: m,
+          msgMeta: f,
+          msgBotInfo: p,
           historyLidPnMappings: u,
+          isUntrustedHistoryBundle: c,
           depth: i,
-          quotedMsgSender: g,
+          quotedMsgSender: h,
         }),
-        v = b.contextInfo,
-        S = b.msgData;
+        S = v.contextInfo,
+        R = v.msgData;
       return (
-        $({ contextInfo: v, message: S, msgContext: p, quotedPaymentInfo: h }),
-        O(S, C, p),
-        S
+        M({ contextInfo: S, message: R, msgContext: _, quotedPaymentInfo: y }),
+        q(R, b, _),
+        R
       );
     }
-    function L(e) {
+    function E(e) {
       var t,
         n = e.bizInfo,
         r = e.bizSource,
@@ -124,98 +127,100 @@ __d(
         l = e.editAttr,
         c = e.finalLocation,
         d = e.historyLidPnMappings,
-        m = e.message,
-        p = e.messageProtobuf,
-        _ = e.msgBotInfo,
-        f = e.msgContext,
-        g = e.msgMeta,
-        h = e.paymentInfo,
-        y = e.quotedMsgSender,
-        C = e.quotedPaymentInfo,
-        b = e.rcat,
-        v = p.callLogMesssage,
-        S = o(
+        m = e.isUntrustedHistoryBundle,
+        p = e.message,
+        _ = e.messageProtobuf,
+        f = e.msgBotInfo,
+        g = e.msgContext,
+        h = e.msgMeta,
+        y = e.paymentInfo,
+        C = e.quotedMsgSender,
+        b = e.quotedPaymentInfo,
+        v = e.rcat,
+        S = _.callLogMesssage,
+        R = o(
           "WAWebAssociationProtoUtils",
         ).validateMessageAssociationInMessageContextInfo(
-          m,
-          p.messageContextInfo,
-          f,
+          p,
+          _.messageContextInfo,
+          g,
           d,
         ),
-        R =
-          S != null
+        L =
+          R != null
             ? o(
                 "WAWebAssociationProtoUtils",
               ).getValidatedAssociationFieldsFromProto({
-                baseMessage: m,
-                messageAssociation: S,
-                msgContext: f,
+                baseMessage: p,
+                messageAssociation: R,
+                msgContext: g,
               })
             : null;
       if (
-        R != null &&
-        R.associationType ===
+        L != null &&
+        L.associationType ===
           o("WAWebMessageAssociation.flow").MessageAssociationType.UNKNOWN
       )
         return {
           contextInfo: null,
-          msgData: I({
-            baseMessage: m,
-            associationType: R.associationType,
-            parentMsgKey: R.associationParentMsgKey,
-            viewMode: R.viewMode,
+          msgData: x({
+            baseMessage: p,
+            associationType: L.associationType,
+            parentMsgKey: L.associationParentMsgKey,
+            viewMode: L.viewMode,
           }),
         };
-      var L = o("WAWebMessagePluginParseProtobuf").parseProtobuf({
-        messageProtobuf: p,
-        baseMessage: m,
-        msgContext: f,
-        paymentInfo: h,
-        quotedPaymentInfo: C,
+      var E = o("WAWebMessagePluginParseProtobuf").parseProtobuf({
+        messageProtobuf: _,
+        baseMessage: p,
+        msgContext: g,
+        paymentInfo: y,
+        quotedPaymentInfo: b,
         editAttr: l,
         bizInfo: n,
         finalLocation: c,
-        rcat: b,
+        rcat: v,
         bizSource: r,
-        msgMeta: g,
-        messageAssociation: S,
-        msgBotInfo: _,
-        quotedMsgSender: y,
+        msgMeta: h,
+        messageAssociation: R,
+        msgBotInfo: f,
+        isUntrustedHistoryBundle: m,
+        quotedMsgSender: C,
       });
-      if (L) {
-        var $ =
-          (L == null ? void 0 : L.msgData.type) ===
+      if (E) {
+        var I =
+          (E == null ? void 0 : E.msgData.type) ===
             o("WAWebMsgType").MSG_TYPE.UNKNOWN &&
-          (L == null ? void 0 : L.msgData.futureproofType) != null;
-        if (E(L.msgData, f)) return { contextInfo: null, msgData: k(m) };
+          (E == null ? void 0 : E.msgData.futureproofType) != null;
+        if (T(E.msgData, g)) return { contextInfo: null, msgData: D(p) };
         if (
-          !$ &&
-          (o("WAWebQuestionsProtoUtils").shouldFutureProofQuestionMessage(L) ||
-            T(L))
+          !I &&
+          (o("WAWebQuestionsProtoUtils").shouldFutureProofQuestionMessage(E) ||
+            $(E))
         ) {
-          var P = m,
-            N = babelHelpers.extends({}, P, {
+          var M = p,
+            w = babelHelpers.extends({}, M, {
               type: o("WAWebMsgType").MSG_TYPE.UNKNOWN,
               kind: "unknown",
               subtype: void 0,
             });
-          return { contextInfo: null, msgData: N };
+          return { contextInfo: null, msgData: w };
         }
-        if (S != null) {
-          var O = o(
+        if (R != null) {
+          var A = o(
             "WAWebAssociationProtoUtils",
           ).convertAssociationTypeFromProtoToClientSupportedAssociationType(
-            S.associationType,
+            R.associationType,
           );
           if (
-            !$ &&
-            O !==
+            !I &&
+            A !==
               o("WAWebMessageAssociation.flow").MessageAssociationType
                 .BOT_PLUGIN &&
-            (L == null ? void 0 : L.msgData.associationType) !== O &&
-            !D(p)
+            (E == null ? void 0 : E.msgData.associationType) !== A &&
+            !P(_)
           ) {
-            var B;
+            var q;
             throw (
               o("WALogger")
                 .WARN(
@@ -232,17 +237,17 @@ __d(
                       ", botEditType: ",
                       "",
                     ])),
-                  L == null ? void 0 : L.msgData.type,
-                  O,
-                  L == null ? void 0 : L.msgData.associationType,
+                  E == null ? void 0 : E.msgData.type,
+                  A,
+                  E == null ? void 0 : E.msgData.associationType,
                   l,
-                  p == null || (B = p.protocolMessage) == null
+                  _ == null || (q = _.protocolMessage) == null
                     ? void 0
-                    : B.type,
-                  g == null ? void 0 : g.type,
-                  g == null ? void 0 : g.pollType,
-                  g == null ? void 0 : g.eventType,
-                  _ == null ? void 0 : _.botEditType,
+                    : q.type,
+                  h == null ? void 0 : h.type,
+                  h == null ? void 0 : h.pollType,
+                  h == null ? void 0 : h.eventType,
+                  f == null ? void 0 : f.botEditType,
                 )
                 .tags("messaging")
                 .sendLogs("parseMsgProto-association-type-mismatch", {
@@ -259,46 +264,30 @@ __d(
             );
           }
         }
-        return (
-          o("WAWebLimitSharingProtoUtils").parseLimitSharingFromMessage(
-            m,
-            p,
-            f,
-          ),
-          o("WAWebLimitSharingGatingUtils").isAcp2Enabled()
-            ? o("WAWebLimitSharingProtoUtils").parseAcp2SettingFromMessage(
-                m,
-                p,
-                f,
-              )
-            : o(
-                "WAWebLimitSharingProtoUtils",
-              ).updateExistingAcp2SettingFromMessage(m, p, f),
-          x(L.msgData),
-          L
-        );
+        return (k(p, p, _, g, E.contextInfo, m), N(E.msgData), E);
       }
-      var W = p.deviceSentMessage;
-      (W && M(m, W, f, i), v && A(m, v));
-      var q = p.groupStatusMessageV2;
-      q != null && F(m, q, f, i);
-      var U = o("WAWebFutureproofProtoUtils").maybeGetFutureproofMessage(p, {
+      var U = _.deviceSentMessage;
+      (U && F(p, U, g, i, m), S && B(p, S));
+      var V = _.groupStatusMessageV2;
+      V != null && W(p, V, g, i, m);
+      var H = o("WAWebFutureproofProtoUtils").maybeGetFutureproofMessage(_, {
         isNewsletter:
-          ((t = m.id) == null || (t = t.remote) == null
+          ((t = p.id) == null || (t = t.remote) == null
             ? void 0
             : t.isNewsletter()) === !0,
       });
-      if (U != null)
-        w({
+      if (H != null)
+        O({
           depth: i,
-          message: m,
-          futureproofMessage: U,
-          msgContext: f,
-          topLevelMessageContextInfo: p.messageContextInfo,
+          message: p,
+          futureproofMessage: H,
+          msgContext: g,
+          topLevelMessageContextInfo: _.messageContextInfo,
           editAttr: l,
+          isUntrustedHistoryBundle: m,
         });
       else {
-        if (R != null && p.associatedChildMessage != null)
+        if (L != null && _.associatedChildMessage != null)
           return (
             o("WALogger")
               .WARN(
@@ -309,9 +298,9 @@ __d(
                     ", viewMode: ",
                     "",
                   ])),
-                R.associationType,
-                f,
-                R.viewMode,
+                L.associationType,
+                g,
+                L.viewMode,
               )
               .tags("messaging")
               .sendLogs("parseMsgProto-unopened-associated-child", {
@@ -319,21 +308,49 @@ __d(
               }),
             {
               contextInfo: null,
-              msgData: I({
-                baseMessage: m,
+              msgData: x({
+                baseMessage: p,
                 associationType: o("WAWebMessageAssociation.flow")
                   .MessageAssociationType.UNKNOWN,
-                parentMsgKey: R.associationParentMsgKey,
+                parentMsgKey: L.associationParentMsgKey,
                 viewMode: o("WAWebViewMode.flow").ViewModeType.HIDDEN,
               }),
             }
           );
-        if (p.botForwardedMessage != null)
-          return { contextInfo: null, msgData: k(m) };
+        if (_.botForwardedMessage != null)
+          return { contextInfo: null, msgData: D(p) };
       }
-      return { contextInfo: null, msgData: m };
+      return { contextInfo: null, msgData: p };
     }
-    function E(e, t) {
+    function k(e, t, n, r, a, i) {
+      (i === !0 &&
+        o(
+          "WAWebLimitSharingGatingUtils",
+        ).isLimitSharingGroupProtoUpdateEnabled()) ||
+        (o("WAWebLimitSharingProtoUtils").parseLimitSharingFromMessage(
+          e,
+          n,
+          r,
+          I(a),
+        ),
+        o("WAWebLimitSharingGatingUtils").isAcp2Enabled()
+          ? o("WAWebLimitSharingProtoUtils").parseAcp2SettingFromMessage(
+              t,
+              n,
+              r,
+            )
+          : o(
+              "WAWebLimitSharingProtoUtils",
+            ).updateExistingAcp2SettingFromMessage(t, n, r));
+    }
+    function I(e) {
+      var t;
+      return (
+        (e == null ? void 0 : e.isForwarded) === !0 ||
+        ((t = e == null ? void 0 : e.forwardingScore) != null ? t : 0) > 0
+      );
+    }
+    function T(e, t) {
       var n, r;
       if (
         e.type !== o("WAWebMsgType").MSG_TYPE.RICH_RESPONSE ||
@@ -351,7 +368,7 @@ __d(
         !o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled()
       );
     }
-    function k(e) {
+    function D(e) {
       return babelHelpers.extends({}, e, {
         type: o("WAWebMsgType").MSG_TYPE.UNKNOWN,
         kind: "unknown",
@@ -359,7 +376,7 @@ __d(
         futureproofType: o("WAWebMsgType").MSG_TYPE.RICH_RESPONSE,
       });
     }
-    function I(e) {
+    function x(e) {
       var t = e.associationType,
         n = e.baseMessage,
         r = e.parentMsgKey,
@@ -372,7 +389,7 @@ __d(
         viewMode: a,
       });
     }
-    function T(e) {
+    function $(e) {
       var t = e.msgData;
       return r("WAWebNewsletterIsNewsletterMsg")(t)
         ? t.isFromTemplate === !0 ||
@@ -382,7 +399,7 @@ __d(
             t.carouselCardsParsed != null
         : !1;
     }
-    function D(e) {
+    function P(e) {
       var t, n;
       return (
         (e == null || (t = e.protocolMessage) == null ? void 0 : t.type) ===
@@ -394,7 +411,7 @@ __d(
             .MESSAGE_EDIT
       );
     }
-    function x(e) {
+    function N(e) {
       e.isViewOnce === !0 &&
         ([
           "body",
@@ -426,16 +443,16 @@ __d(
           ).isChannelVideoServerTranscodeUploadEnabled() &&
           (e.metadataUrl = void 0));
     }
-    function $(e) {
+    function M(e) {
       var t = e.contextInfo,
         n = e.message,
         r = e.msgContext,
         a = e.quotedPaymentInfo;
       t &&
-        (P(n, t, r, a),
+        (w(n, t, r, a),
         o("WAWebE2EProtoParserForCtwaContext").parseCtwaContextProto(n, t));
     }
-    function P(e, t, n, a) {
+    function w(e, t, n, a) {
       var i = t.quotedMessage,
         l = t.mentionedJid,
         s = t.groupMentions;
@@ -572,7 +589,7 @@ __d(
           t.statusAttributions.length > 0 &&
           (e.statusAttributions = t.statusAttributions),
         t.statusAudienceMetadata != null &&
-          N(t.statusAudienceMetadata) &&
+          A(t.statusAudienceMetadata) &&
           (e.statusAudienceMetadata = t.statusAudienceMetadata));
       var C = t.featureEligibilities;
       ((C == null ? void 0 : C.cannotBeRanked) != null &&
@@ -580,7 +597,7 @@ __d(
         (C == null ? void 0 : C.canBeReshared) != null &&
           (e.canBeReshared = C.canBeReshared));
     }
-    function N(e) {
+    function A(e) {
       return (
         o("WAWebStatusGatingUtils").isStatusCloseFriendsViewerSideEnabled() ||
         ((e.audienceType ===
@@ -590,8 +607,8 @@ __d(
           o("WAWebOrgGatingUtils").isOrgStatusReceiverEnabled())
       );
     }
-    function M(e, t, n, a) {
-      if ((a === void 0 && (a = 0), r("justknobx")._("2451") && a >= S)) {
+    function F(e, t, n, a, i) {
+      if ((a === void 0 && (a = 0), r("justknobx")._("2451") && a >= R)) {
         o("WALogger")
           .WARN(
             p ||
@@ -599,7 +616,7 @@ __d(
                 "parseDeviceSentMessage: nesting depth exceeded limit of ",
                 "",
               ])),
-            S,
+            R,
           )
           .tags("messaging")
           .sendLogs("parse-device-sent-msg-max-depth");
@@ -615,64 +632,82 @@ __d(
           )
           .tags("messaging")
           .sendLogs("parse-device-sent-msg-relay-destination-ignored");
-      else {
-        var i = o("WAWebDecodeJid").decodeJid(t.destinationJid);
-        ((e.id.remote = i), (e.to = i));
-      }
-      Object.assign(
-        e,
-        R({
-          messageProtobuf: t.message,
-          message: e,
-          msgContext: n,
-          depth: a + 1,
-        }),
-      );
-    }
-    function w(e) {
-      var t = e.depth,
-        n = t === void 0 ? 0 : t,
-        a = e.editAttr,
-        i = e.futureproofMessage,
-        l = e.message,
-        s = e.msgContext,
-        u = e.topLevelMessageContextInfo;
-      if (r("justknobx")._("2451") && n >= S) {
+      else if (
+        i === !0 &&
+        o(
+          "WAWebLimitSharingGatingUtils",
+        ).isLimitSharingGroupProtoUpdateEnabled()
+      )
         o("WALogger")
           .WARN(
             f ||
               (f = babelHelpers.taggedTemplateLiteralLoose([
+                "parseDeviceSentMessage: ignoring destinationJid in untrusted group-history bundle",
+              ])),
+          )
+          .tags("messaging")
+          .sendLogs("parse-device-sent-msg-bundle-destination-ignored");
+      else {
+        var l = o("WAWebDecodeJid").decodeJid(t.destinationJid);
+        ((e.id.remote = l), (e.to = l));
+      }
+      Object.assign(
+        e,
+        L({
+          messageProtobuf: t.message,
+          message: e,
+          msgContext: n,
+          depth: a + 1,
+          isUntrustedHistoryBundle: i,
+        }),
+      );
+    }
+    function O(e) {
+      var t = e.depth,
+        n = t === void 0 ? 0 : t,
+        a = e.editAttr,
+        i = e.futureproofMessage,
+        l = e.isUntrustedHistoryBundle,
+        s = e.message,
+        u = e.msgContext,
+        c = e.topLevelMessageContextInfo;
+      if (r("justknobx")._("2451") && n >= R) {
+        o("WALogger")
+          .WARN(
+            g ||
+              (g = babelHelpers.taggedTemplateLiteralLoose([
                 "parseFutureproofMessageProto: nesting depth exceeded limit of ",
                 "",
               ])),
-            S,
+            R,
           )
           .tags("messaging")
           .sendLogs("parse-futureproof-msg-max-depth");
         return;
       }
-      var c = r("nullthrows")(i.message),
-        d = [],
-        m =
-          u == null
-            ? babelHelpers.extends({}, c.messageContextInfo, { threadId: d })
-            : babelHelpers.extends({}, c.messageContextInfo, u, {
-                threadId: d,
+      var d = r("nullthrows")(i.message),
+        m = [],
+        p =
+          c == null
+            ? babelHelpers.extends({}, d.messageContextInfo, { threadId: m })
+            : babelHelpers.extends({}, d.messageContextInfo, c, {
+                threadId: m,
               });
       Object.assign(
-        l,
-        R({
-          messageProtobuf: babelHelpers.extends({}, c, {
-            messageContextInfo: m,
+        s,
+        L({
+          messageProtobuf: babelHelpers.extends({}, d, {
+            messageContextInfo: p,
           }),
-          message: l,
-          msgContext: s,
+          message: s,
+          msgContext: u,
           editAttr: a,
           depth: n + 1,
+          isUntrustedHistoryBundle: l,
         }),
       );
     }
-    function A(e, t) {
+    function B(e, t) {
       e.type = o("WAWebMsgType").MSG_TYPE.CALL_LOG;
       var n = !!t.isVideo;
       t.participants.length > 1
@@ -683,16 +718,16 @@ __d(
             ? o("WAWebCommonMsgSubtypeTypes").MsgSubtype.MissVideo
             : o("WAWebCommonMsgSubtypeTypes").MsgSubtype.Miss);
     }
-    function F(e, t, n, a) {
-      if ((a === void 0 && (a = 0), r("justknobx")._("2451") && a >= S)) {
+    function W(e, t, n, a, i) {
+      if ((a === void 0 && (a = 0), r("justknobx")._("2451") && a >= R)) {
         o("WALogger")
           .WARN(
-            g ||
-              (g = babelHelpers.taggedTemplateLiteralLoose([
+            h ||
+              (h = babelHelpers.taggedTemplateLiteralLoose([
                 "parseGroupStatusMessageV2: nesting depth exceeded limit of ",
                 "",
               ])),
-            S,
+            R,
           )
           .tags("messaging")
           .sendLogs("parse-group-status-msg-max-depth");
@@ -702,23 +737,24 @@ __d(
         ? ((e.isGroupStatus = !0),
           Object.assign(
             e,
-            R({
+            L({
               messageProtobuf: t.message,
               message: e,
               msgContext: n,
               depth: a + 1,
+              isUntrustedHistoryBundle: i,
             }),
           ))
         : o("WALogger")
             .WARN(
-              h ||
-                (h = babelHelpers.taggedTemplateLiteralLoose([
+              y ||
+                (y = babelHelpers.taggedTemplateLiteralLoose([
                   "[parseGroupStatusMessageV2] Unable to parse possible group status message",
                 ])),
             )
             .sendLogs("parse-group-status-message-skipped");
     }
-    function O(e, t, n) {
+    function q(e, t, n) {
       var a, i, l, s;
       if (t) {
         t.messageSecret != null &&
@@ -735,7 +771,7 @@ __d(
         if (
           (u
             ? o("WAWebBotMetadataProtoUtils").parseBotMetadataProto(e, t)
-            : B(e.id, t) &&
+            : U(e.id, t) &&
               o("WAWebBotMetadataProtoUtils").parseBotMetadataProto(e, t, !0),
           (t == null || (l = t.botMetadata) == null
             ? void 0
@@ -770,8 +806,8 @@ __d(
             if (c.ticket_id != null && c.ticket_id !== "no_ticket_created") {
               var d = 864e5;
               o("WALogger").LOG(
-                y ||
-                  (y = babelHelpers.taggedTemplateLiteralLoose([
+                C ||
+                  (C = babelHelpers.taggedTemplateLiteralLoose([
                     "InAppSupport: Uploading logs for ticketId=",
                     "",
                   ])),
@@ -790,16 +826,16 @@ __d(
                 .then(function (e) {
                   e == null
                     ? o("WALogger").LOG(
-                        C ||
-                          (C = babelHelpers.taggedTemplateLiteralLoose([
+                        b ||
+                          (b = babelHelpers.taggedTemplateLiteralLoose([
                             "InAppSupport: Logs upload failed for ticketId=",
                             "",
                           ])),
                         c.ticket_id,
                       )
                     : o("WALogger").LOG(
-                        b ||
-                          (b = babelHelpers.taggedTemplateLiteralLoose([
+                        v ||
+                          (v = babelHelpers.taggedTemplateLiteralLoose([
                             "InAppSupport: Logs upload complete for ticketId=",
                             ", logsId=",
                             "",
@@ -810,8 +846,8 @@ __d(
                 });
             } else
               o("WALogger").LOG(
-                v ||
-                  (v = babelHelpers.taggedTemplateLiteralLoose([
+                S ||
+                  (S = babelHelpers.taggedTemplateLiteralLoose([
                     "InAppSupport: Could not upload logs. No ticketId was provided.",
                   ])),
               );
@@ -831,7 +867,7 @@ __d(
           ).maybeAddHistoricalAiThreadForMetaAi(e, n));
       }
     }
-    function B(e, t) {
+    function U(e, t) {
       var n,
         r,
         a,
@@ -846,10 +882,10 @@ __d(
         )
       );
     }
-    ((l.parseMsgProto = R),
-      (l.parseContextInfo = $),
-      (l.parseContextInfoProto = P),
-      (l.parseMessageContextInfoProto = O));
+    ((l.parseMsgProto = L),
+      (l.parseContextInfo = M),
+      (l.parseContextInfoProto = w),
+      (l.parseMessageContextInfoProto = q));
   },
   98,
 );

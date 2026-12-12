@@ -1,15 +1,25 @@
 __d(
   "WAWebMediaCancelUploadMsg",
-  ["WAAbortError", "WALogger", "WAWebMediaMmsV4Upload"],
+  [
+    "WAAbortError",
+    "WALogger",
+    "WAWebMediaMmsV4Upload",
+    "WAWebMediaUploadCancellationDiagnostics",
+  ],
   function (t, n, r, o, a, i, l) {
     var e,
       s = new WeakMap();
-    function u(e, t) {
-      var n;
-      if (e != null) {
-        var r = (n = s.get(e)) != null ? n : new Set();
-        (r.add(t), s.set(e, r));
+    function u(e) {
+      var t = e.controller,
+        n = e.mediaObject,
+        r = e.pairedMediaType,
+        o = { pairedMediaType: r, backoffPhase: null };
+      if (n != null) {
+        var a,
+          i = (a = s.get(n)) != null ? a : new Map();
+        (i.set(t, o), s.set(n, i));
       }
+      return o;
     }
     function c(e, t) {
       if (e != null) {
@@ -21,8 +31,17 @@ __d(
       var n = s.get(e);
       (s.delete(e),
         n == null ||
-          n.forEach(function (e) {
-            return e.abort(new (o("WAAbortError").AbortError)());
+          n.forEach(function (e, n) {
+            var r = e.backoffPhase,
+              a = e.pairedMediaType;
+            (n.abort(new (o("WAAbortError").AbortError)()),
+              o(
+                "WAWebMediaUploadCancellationDiagnostics",
+              ).logPairedMediaUploadCancellation({
+                origin: t,
+                pairedMediaType: a,
+                phase: r,
+              }));
           }),
         o("WAWebMediaMmsV4Upload").cancelUploadMedia(e, t));
     }

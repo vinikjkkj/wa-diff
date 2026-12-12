@@ -348,10 +348,73 @@ __d(
           alias: null,
           args: null,
           kind: "ScalarField",
-          name: "__id",
+          name: "external_conversation_id",
           storageKey: null,
         },
         H = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "user_type",
+          storageKey: null,
+        },
+        G = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "message_origin",
+          storageKey: null,
+        },
+        z = [W],
+        j = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "ig_boost_active_goal_request_id",
+          storageKey: null,
+        },
+        K = {
+          alias: "card_variant",
+          args: null,
+          kind: "ScalarField",
+          name: "variant",
+          storageKey: null,
+        },
+        Q = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "request_id",
+          storageKey: null,
+        },
+        X = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "selection_mode",
+          storageKey: null,
+        },
+        Y = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "target_asset",
+          storageKey: null,
+        },
+        J = {
+          kind: "InlineFragment",
+          selections: [K, Q, X, Y],
+          type: "MAIBASelectableCardsObject",
+          abstractKey: null,
+        },
+        Z = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "__id",
+          storageKey: null,
+        },
+        ee = {
           kind: "InlineDataFragmentSpread",
           name: "MAIBAChatMessageList_Message",
           selections: [
@@ -442,6 +505,121 @@ __d(
               storageKey: null,
             },
             {
+              kind: "InlineDataFragmentSpread",
+              name: "MAIBAIGBoostClarificationCard_message",
+              selections: [
+                V,
+                P,
+                M,
+                H,
+                G,
+                $,
+                {
+                  alias: null,
+                  args: null,
+                  concreteType: "XFBMAIBASelectedAsset",
+                  kind: "LinkedField",
+                  name: "selected_assets",
+                  plural: !0,
+                  selections: z,
+                  storageKey: null,
+                },
+                {
+                  alias: null,
+                  args: null,
+                  concreteType: "XFBMAIBAUserMediaAttachment",
+                  kind: "LinkedField",
+                  name: "user_media_attachments",
+                  plural: !0,
+                  selections: z,
+                  storageKey: null,
+                },
+                {
+                  alias: null,
+                  args: null,
+                  concreteType: "XFBToolCallObject",
+                  kind: "LinkedField",
+                  name: "tool_calls",
+                  plural: !0,
+                  selections: z,
+                  storageKey: null,
+                },
+                {
+                  alias: null,
+                  args: null,
+                  concreteType: "XFBMAIBAMessageMetadata",
+                  kind: "LinkedField",
+                  name: "metadata",
+                  plural: !1,
+                  selections: [j],
+                  storageKey: null,
+                },
+                {
+                  alias: null,
+                  args: null,
+                  concreteType: null,
+                  kind: "LinkedField",
+                  name: "content",
+                  plural: !1,
+                  selections: [
+                    {
+                      kind: "InlineFragment",
+                      selections: [
+                        {
+                          alias: null,
+                          args: null,
+                          concreteType: "XFBMAIBAComposedBlockWithEntities",
+                          kind: "LinkedField",
+                          name: "composed_text",
+                          plural: !1,
+                          selections: [
+                            {
+                              alias: null,
+                              args: null,
+                              concreteType: null,
+                              kind: "LinkedField",
+                              name: "content",
+                              plural: !0,
+                              selections: [
+                                {
+                                  alias: null,
+                                  args: null,
+                                  concreteType: "ComposedEntityAtRange",
+                                  kind: "LinkedField",
+                                  name: "entity_ranges",
+                                  plural: !0,
+                                  selections: [
+                                    {
+                                      alias: null,
+                                      args: null,
+                                      concreteType: null,
+                                      kind: "LinkedField",
+                                      name: "entity",
+                                      plural: !1,
+                                      selections: [W, J],
+                                      storageKey: null,
+                                    },
+                                  ],
+                                  storageKey: null,
+                                },
+                              ],
+                              storageKey: null,
+                            },
+                          ],
+                          storageKey: null,
+                        },
+                      ],
+                      type: "XFBMAIBAMessageComposedTextContent",
+                      abstractKey: null,
+                    },
+                  ],
+                  storageKey: null,
+                },
+              ],
+              args: null,
+              argumentDefinitions: [],
+            },
+            {
               args: null,
               kind: "FragmentSpread",
               name: "MAIBAChatResponse_fragment",
@@ -456,19 +634,19 @@ __d(
               kind: "FragmentSpread",
               name: "MAIBAComparisonView_comparisonStreaming",
             },
-            { kind: "ClientExtension", selections: [V] },
+            { kind: "ClientExtension", selections: [Z] },
           ],
           args: null,
           argumentDefinitions: [],
         },
-        G = {
+        te = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "is_final",
           storageKey: null,
         },
-        z = {
+        ne = {
           alias: null,
           args: null,
           concreteType: "XFBMAIBAMessageMetadata",
@@ -477,6 +655,7 @@ __d(
           plural: !1,
           selections: [
             A,
+            j,
             {
               alias: null,
               args: null,
@@ -501,49 +680,49 @@ __d(
           ],
           storageKey: null,
         },
-        j = {
+        re = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "tool_call_id",
           storageKey: null,
         },
-        K = {
+        oe = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "tool_result",
           storageKey: null,
         },
-        Q = {
+        ae = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "tool_call_args",
           storageKey: null,
         },
-        X = {
+        ie = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "progress_phase",
           storageKey: null,
         },
-        Y = {
+        le = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "progress_title",
           storageKey: null,
         },
-        J = {
+        se = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "progress_summary",
           storageKey: null,
         },
-        Z = {
+        ue = {
           alias: null,
           args: null,
           concreteType: "XFBToolCallObject",
@@ -555,10 +734,10 @@ __d(
             O,
             B,
             L,
-            j,
-            K,
             W,
-            Q,
+            re,
+            oe,
+            ae,
             {
               alias: null,
               args: null,
@@ -566,403 +745,396 @@ __d(
               name: "governed_action_json",
               storageKey: null,
             },
-            X,
-            Y,
-            J,
+            ie,
+            le,
+            se,
           ],
           storageKey: null,
         },
-        ee = [L],
-        te = {
+        ce = [L],
+        de = {
           kind: "InlineFragment",
-          selections: ee,
+          selections: ce,
           type: "Node",
           abstractKey: "__isNode",
         },
-        ne = {
+        me = {
           kind: "InlineFragment",
-          selections: ee,
+          selections: ce,
           type: "XFBTopicTag",
           abstractKey: null,
         },
-        re = {
+        pe = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "block_type",
           storageKey: null,
         },
-        oe = {
+        _e = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "data",
           storageKey: null,
         },
-        ae = {
+        fe = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "depth",
           storageKey: null,
         },
-        ie = {
+        ge = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "entity_type",
           storageKey: null,
         },
-        le = {
+        he = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "url",
           storageKey: null,
         },
-        se = {
+        ye = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "title",
           storageKey: null,
         },
-        ue = {
+        Ce = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "subtitle",
           storageKey: null,
         },
-        ce = {
+        be = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "label",
           storageKey: null,
         },
-        de = {
+        ve = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "value",
           storageKey: null,
         },
-        me = {
+        Se = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "icon",
           storageKey: null,
         },
-        pe = {
+        Re = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "total_budget",
           storageKey: null,
         },
-        _e = {
+        Le = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "summary",
           storageKey: null,
         },
-        fe = {
+        Ee = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "name",
           storageKey: null,
         },
-        ge = {
+        ke = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "recommendation_id",
           storageKey: null,
         },
-        he = {
+        Ie = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "ad_object_ids",
           storageKey: null,
         },
-        ye = {
+        Te = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "ad_object_type",
           storageKey: null,
         },
-        Ce = {
+        De = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "display_text",
           storageKey: null,
         },
-        be = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "request_id",
-          storageKey: null,
-        },
-        ve = {
+        xe = {
           kind: "InlineFragment",
-          selections: [he, ye, Ce, be],
+          selections: [Ie, Te, De, Q],
           type: "XFBAdObject",
           abstractKey: null,
         },
-        Se = {
+        $e = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "benchmark",
           storageKey: null,
         },
-        Re = {
+        Pe = {
           alias: "sparkline_label",
           args: null,
           kind: "ScalarField",
           name: "label",
           storageKey: null,
         },
-        Le = {
+        Ne = {
           alias: "sparkline_object_ids",
           args: null,
           kind: "ScalarField",
           name: "charted_object_ids",
           storageKey: null,
         },
-        Ee = {
+        Me = {
           alias: "sparkline_object_name",
           args: null,
           kind: "ScalarField",
           name: "charted_object_name",
           storageKey: null,
         },
-        ke = {
+        we = {
           alias: "sparkline_object_type",
           args: null,
           kind: "ScalarField",
           name: "charted_object_type",
           storageKey: null,
         },
-        Ie = {
+        Ae = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "delta",
           storageKey: null,
         },
-        Te = {
+        Fe = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "sentiment",
           storageKey: null,
         },
-        De = {
+        Oe = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "series",
           storageKey: null,
         },
-        xe = {
+        Be = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "dates",
           storageKey: null,
         },
-        $e = {
+        We = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "maiba_recommendation_id",
           storageKey: null,
         },
-        Pe = {
+        qe = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "business_id",
           storageKey: null,
         },
-        Ne = {
+        Ue = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "progress_subscription_id",
           storageKey: null,
         },
-        Me = {
+        Ve = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "ad_account_id",
           storageKey: null,
         },
-        we = {
+        He = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "is_loading",
           storageKey: null,
         },
-        Ae = {
+        Ge = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "asset_id",
           storageKey: null,
         },
-        Fe = {
+        ze = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "asset_type",
           storageKey: null,
         },
-        Oe = {
+        je = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "widget_status",
           storageKey: null,
         },
-        Be = {
+        Ke = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "widget_data",
           storageKey: null,
         },
-        We = {
+        Qe = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "business_avatar_uri",
           storageKey: null,
         },
-        qe = {
+        Xe = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "business_name",
           storageKey: null,
         },
-        Ue = {
+        Ye = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "body",
           storageKey: null,
         },
-        Ve = {
+        Je = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "metadata",
           storageKey: null,
         },
-        He = {
+        Ze = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "age_min",
           storageKey: null,
         },
-        Ge = {
+        et = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "age_max",
           storageKey: null,
         },
-        ze = {
+        tt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "gender",
           storageKey: null,
         },
-        je = {
+        nt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "interests",
           storageKey: null,
         },
-        Ke = {
+        rt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "tooltip",
           storageKey: null,
         },
-        Qe = {
+        ot = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "creation_lifecycle_identity",
           storageKey: null,
         },
-        Xe = {
+        at = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "attributes_json",
           storageKey: null,
         },
-        Ye = {
+        it = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "data_viz_type",
           storageKey: null,
         },
-        Je = {
+        lt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "description",
           storageKey: null,
         },
-        Ze = {
+        st = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "type",
           storageKey: null,
         },
-        et = {
+        ut = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "metric_name",
           storageKey: null,
         },
-        tt = {
+        ct = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "length",
           storageKey: null,
         },
-        nt = {
+        dt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "offset",
           storageKey: null,
         },
-        rt = {
+        mt = {
           alias: null,
           args: null,
           concreteType: "InlineStyleAtRange",
@@ -977,19 +1149,19 @@ __d(
               name: "inline_style",
               storageKey: null,
             },
-            tt,
-            nt,
+            ct,
+            dt,
           ],
           storageKey: null,
         },
-        ot = {
+        pt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "text",
           storageKey: null,
         },
-        at = [
+        _t = [
           {
             alias: null,
             args: null,
@@ -999,9 +1171,9 @@ __d(
             plural: !0,
             selections: [
               W,
-              re,
-              oe,
-              ae,
+              pe,
+              _e,
+              fe,
               {
                 alias: null,
                 args: null,
@@ -1010,7 +1182,7 @@ __d(
                 name: "entity_ranges",
                 plural: !0,
                 selections: [
-                  ie,
+                  ge,
                   {
                     alias: null,
                     args: null,
@@ -1018,388 +1190,388 @@ __d(
                     kind: "LinkedField",
                     name: "entity",
                     plural: !1,
-                    selections: [W, ve, te, ne],
+                    selections: [W, xe, de, me],
                     storageKey: null,
                   },
-                  tt,
-                  nt,
+                  ct,
+                  dt,
                 ],
                 storageKey: null,
               },
-              rt,
-              ot,
+              mt,
+              pt,
             ],
             storageKey: null,
           },
         ],
-        it = {
+        ft = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "values",
           storageKey: null,
         },
-        lt = {
+        gt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "is_streaming",
           storageKey: null,
         },
-        st = {
+        ht = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "error_message",
           storageKey: null,
         },
-        ut = {
+        yt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "expression",
           storageKey: null,
         },
-        ct = {
+        Ct = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "image_url",
           storageKey: null,
         },
-        dt = {
+        bt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "caption",
           storageKey: null,
         },
-        mt = {
+        vt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "creation_time",
           storageKey: null,
         },
-        pt = {
+        St = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "page_id",
           storageKey: null,
         },
-        _t = {
+        Rt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "state",
           storageKey: null,
         },
-        ft = {
+        Lt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "post_id",
           storageKey: null,
         },
-        gt = {
+        Et = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "platform",
           storageKey: null,
         },
-        ht = {
+        kt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "node_id",
           storageKey: null,
         },
-        yt = {
+        It = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "next",
           storageKey: null,
         },
-        Ct = {
+        Tt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "target",
           storageKey: null,
         },
-        bt = {
+        Dt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "status",
           storageKey: null,
         },
-        vt = {
+        xt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "reasoning",
           storageKey: null,
         },
-        St = {
+        $t = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "display_name",
           storageKey: null,
         },
-        Rt = {
+        Pt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "mime_type",
           storageKey: null,
         },
-        Lt = {
+        Nt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "page_name",
           storageKey: null,
         },
-        Et = {
+        Mt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "video_aspect_ratio",
           storageKey: null,
         },
-        kt = {
+        wt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "video_id",
           storageKey: null,
         },
-        It = {
+        At = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "video_url",
           storageKey: null,
         },
-        Tt = {
+        Ft = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "format",
           storageKey: null,
         },
-        Dt = {
+        Ot = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "review_header",
           storageKey: null,
         },
-        xt = {
+        Bt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "secondary_message",
           storageKey: null,
         },
-        $t = {
+        Wt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "media_type",
           storageKey: null,
         },
-        Pt = {
+        qt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "ad_id",
           storageKey: null,
         },
-        Nt = {
+        Ut = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "ad_library_url",
           storageKey: null,
         },
-        Mt = {
+        Vt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "page_profile_pic_url",
           storageKey: null,
         },
-        wt = {
+        Ht = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "cta_text",
           storageKey: null,
         },
-        At = {
+        Gt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "cta_type",
           storageKey: null,
         },
-        Ft = {
+        zt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "link_description",
           storageKey: null,
         },
-        Ot = {
+        jt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "adgroup_id",
           storageKey: null,
         },
-        Bt = {
+        Kt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "unit_id",
           storageKey: null,
         },
-        Wt = {
+        Qt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "concept_id",
           storageKey: null,
         },
-        qt = {
+        Xt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "is_recommended",
           storageKey: null,
         },
-        Ut = {
+        Yt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "business_asset_ig_user_id",
           storageKey: null,
         },
-        Vt = {
+        Jt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "business_asset_page_id",
           storageKey: null,
         },
-        Ht = {
+        Zt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "search_filters_json",
           storageKey: null,
         },
-        Gt = {
+        en = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "search_label",
           storageKey: null,
         },
-        zt = {
+        tn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "total_count",
           storageKey: null,
         },
-        jt = {
+        nn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "fbid",
           storageKey: null,
         },
-        Kt = {
+        rn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "explanation",
           storageKey: null,
         },
-        Qt = {
+        on = {
           alias: "widget_variant",
           args: null,
           kind: "ScalarField",
           name: "variant",
           storageKey: null,
         },
-        Xt = {
+        an = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "prompt",
           storageKey: null,
         },
-        Yt = {
+        ln = {
           alias: null,
           args: null,
           concreteType: "XFBMAIBAComposedBlockWithEntities",
           kind: "LinkedField",
           name: "prompt_composed_text",
           plural: !1,
-          selections: at,
+          selections: _t,
           storageKey: null,
         },
-        Jt = {
+        sn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "options_json",
           storageKey: null,
         },
-        Zt = {
+        un = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "action_button_label",
           storageKey: null,
         },
-        en = {
+        cn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "eyebrow_text",
           storageKey: null,
         },
-        tn = {
+        dn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "eyebrow_image_url",
           storageKey: null,
         },
-        nn = {
+        mn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "show_creative_terms",
           storageKey: null,
         },
-        rn = {
+        pn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "action_button_caption",
           storageKey: null,
         },
-        on = {
+        _n = {
           alias: null,
           args: null,
           concreteType: null,
@@ -1447,11 +1619,12 @@ __d(
                               selections: [
                                 W,
                                 U,
-                                te,
-                                ne,
+                                de,
+                                me,
+                                J,
                                 {
                                   kind: "InlineFragment",
-                                  selections: [j, F, Q, K, O, X, Y, J],
+                                  selections: [re, F, ae, oe, O, ie, le, se],
                                   type: "XFBToolCallObject",
                                   abstractKey: null,
                                 },
@@ -1491,7 +1664,7 @@ __d(
                   kind: "LinkedField",
                   name: "composed_text",
                   plural: !1,
-                  selections: [W],
+                  selections: z,
                   storageKey: null,
                 },
               ],
@@ -1529,9 +1702,9 @@ __d(
                           kind: "TypeDiscriminator",
                           abstractKey: "__isComposedBlockWithEntities",
                         },
-                        re,
-                        oe,
-                        ae,
+                        pe,
+                        _e,
+                        fe,
                         {
                           alias: null,
                           args: null,
@@ -1554,7 +1727,7 @@ __d(
                           name: "entity_ranges",
                           plural: !0,
                           selections: [
-                            ie,
+                            ge,
                             {
                               alias: null,
                               args: null,
@@ -1564,12 +1737,12 @@ __d(
                               plural: !1,
                               selections: [
                                 W,
-                                le,
+                                he,
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    se,
-                                    ue,
+                                    ye,
+                                    Ce,
                                     {
                                       alias: null,
                                       args: null,
@@ -1586,8 +1759,8 @@ __d(
                                       name: "metrics",
                                       plural: !0,
                                       selections: [
-                                        ce,
-                                        de,
+                                        be,
+                                        ve,
                                         {
                                           alias: null,
                                           args: null,
@@ -1612,8 +1785,8 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    se,
-                                    ue,
+                                    ye,
+                                    Ce,
                                     {
                                       alias: null,
                                       args: null,
@@ -1623,7 +1796,7 @@ __d(
                                       name: "insights",
                                       plural: !0,
                                       selections: [
-                                        me,
+                                        Se,
                                         {
                                           alias: null,
                                           args: null,
@@ -1662,8 +1835,8 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    se,
-                                    pe,
+                                    ye,
+                                    Re,
                                     {
                                       alias: null,
                                       args: null,
@@ -1671,7 +1844,7 @@ __d(
                                       name: "quarter",
                                       storageKey: null,
                                     },
-                                    _e,
+                                    Le,
                                     {
                                       alias: null,
                                       args: null,
@@ -1715,7 +1888,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "forecasted_results",
                                       plural: !0,
-                                      selections: [ce, de, ue],
+                                      selections: [be, ve, Ce],
                                       storageKey: null,
                                     },
                                     {
@@ -1734,7 +1907,7 @@ __d(
                                           name: "id",
                                           storageKey: null,
                                         },
-                                        fe,
+                                        Ee,
                                         {
                                           alias: null,
                                           args: null,
@@ -1843,12 +2016,12 @@ __d(
                                       name: "ple_text",
                                       storageKey: null,
                                     },
-                                    ge,
+                                    ke,
                                   ],
                                   type: "XFBPLEObject",
                                   abstractKey: null,
                                 },
-                                ve,
+                                xe,
                                 {
                                   kind: "InlineFragment",
                                   selections: [
@@ -1859,7 +2032,7 @@ __d(
                                       name: "points",
                                       storageKey: null,
                                     },
-                                    ge,
+                                    ke,
                                   ],
                                   type: "XFBOSScoreObject",
                                   abstractKey: null,
@@ -1867,11 +2040,11 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    Se,
-                                    Re,
-                                    Le,
-                                    Ee,
-                                    ke,
+                                    $e,
+                                    Pe,
+                                    Ne,
+                                    Me,
+                                    we,
                                     {
                                       alias: null,
                                       args: null,
@@ -1879,10 +2052,10 @@ __d(
                                       name: "metric_value",
                                       storageKey: null,
                                     },
-                                    Ie,
-                                    Te,
-                                    De,
-                                    xe,
+                                    Ae,
+                                    Fe,
+                                    Oe,
+                                    Be,
                                   ],
                                   type: "XFBSparklineMetricObject",
                                   abstractKey: null,
@@ -1946,7 +2119,7 @@ __d(
                                       name: "max_value",
                                       storageKey: null,
                                     },
-                                    Te,
+                                    Fe,
                                   ],
                                   type: "XFBHeatBarObject",
                                   abstractKey: null,
@@ -1954,9 +2127,9 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    Le,
-                                    Ee,
-                                    ke,
+                                    Ne,
+                                    Me,
+                                    we,
                                     {
                                       alias: null,
                                       args: null,
@@ -1966,8 +2139,8 @@ __d(
                                       name: "metrics",
                                       plural: !0,
                                       selections: [
-                                        Se,
-                                        Re,
+                                        $e,
+                                        Pe,
                                         {
                                           alias: "metric_value",
                                           args: null,
@@ -1975,10 +2148,10 @@ __d(
                                           name: "value",
                                           storageKey: null,
                                         },
-                                        Ie,
-                                        Te,
-                                        De,
-                                        xe,
+                                        Ae,
+                                        Fe,
+                                        Oe,
+                                        Be,
                                       ],
                                       storageKey: null,
                                     },
@@ -1988,13 +2161,13 @@ __d(
                                 },
                                 {
                                   kind: "InlineFragment",
-                                  selections: [ge, be, $e],
+                                  selections: [ke, Q, We],
                                   type: "XFBOSCTAObject",
                                   abstractKey: null,
                                 },
                                 {
                                   kind: "InlineFragment",
-                                  selections: [me],
+                                  selections: [Se],
                                   type: "XFBIconObject",
                                   abstractKey: null,
                                 },
@@ -2190,7 +2363,7 @@ __d(
                                       name: "data_set_id",
                                       storageKey: null,
                                     },
-                                    Pe,
+                                    qe,
                                     {
                                       alias: null,
                                       args: null,
@@ -2233,10 +2406,10 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    be,
-                                    Ne,
-                                    Me,
-                                    we,
+                                    Q,
+                                    Ue,
+                                    Ve,
+                                    He,
                                     {
                                       alias: null,
                                       args: null,
@@ -2258,9 +2431,9 @@ __d(
                                       name: "ads_checker_action",
                                       storageKey: null,
                                     },
-                                    Ae,
-                                    Fe,
-                                    Pe,
+                                    Ge,
+                                    ze,
+                                    qe,
                                     {
                                       alias: null,
                                       args: null,
@@ -2289,9 +2462,9 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    be,
-                                    Me,
-                                    Ne,
+                                    Q,
+                                    Ve,
+                                    Ue,
                                     {
                                       alias: null,
                                       args: null,
@@ -2306,7 +2479,7 @@ __d(
                                       name: "upper_limit",
                                       storageKey: null,
                                     },
-                                    we,
+                                    He,
                                   ],
                                   type: "XFBDslTrackerObject",
                                   abstractKey: null,
@@ -2335,8 +2508,8 @@ __d(
                                       name: "symptom",
                                       storageKey: null,
                                     },
-                                    Oe,
-                                    Be,
+                                    je,
+                                    Ke,
                                   ],
                                   type: "XFBAssetSelectorObject",
                                   abstractKey: null,
@@ -2378,7 +2551,7 @@ __d(
                                 },
                                 {
                                   kind: "InlineFragment",
-                                  selections: [We, Pe, qe],
+                                  selections: [Qe, qe, Xe],
                                   type: "XFBGP8BusinessSetupCompleteObject",
                                   abstractKey: null,
                                 },
@@ -2392,9 +2565,9 @@ __d(
                                       name: "error_phase",
                                       storageKey: null,
                                     },
-                                    Pe,
-                                    se,
-                                    Ue,
+                                    qe,
+                                    ye,
+                                    Ye,
                                     {
                                       alias: null,
                                       args: null,
@@ -2409,9 +2582,9 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    We,
-                                    Pe,
+                                    Qe,
                                     qe,
+                                    Xe,
                                     {
                                       alias: null,
                                       args: null,
@@ -2426,8 +2599,8 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
+                                    Xe,
                                     qe,
-                                    Pe,
                                     {
                                       alias: null,
                                       args: null,
@@ -2458,8 +2631,8 @@ __d(
                                           name: "is_required",
                                           storageKey: null,
                                         },
-                                        ce,
-                                        fe,
+                                        be,
+                                        Ee,
                                         {
                                           alias: null,
                                           args: null,
@@ -2484,7 +2657,7 @@ __d(
                                       ],
                                       storageKey: null,
                                     },
-                                    be,
+                                    Q,
                                     {
                                       alias: null,
                                       args: null,
@@ -2513,8 +2686,8 @@ __d(
                                       name: "post_confirm_description",
                                       storageKey: null,
                                     },
-                                    Oe,
-                                    Be,
+                                    je,
+                                    Ke,
                                   ],
                                   type: "XFBConfirmFormObject",
                                   abstractKey: null,
@@ -2522,8 +2695,8 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    he,
-                                    ye,
+                                    Ie,
+                                    Te,
                                     {
                                       alias: null,
                                       args: null,
@@ -2531,7 +2704,7 @@ __d(
                                       name: "action",
                                       storageKey: null,
                                     },
-                                    ce,
+                                    be,
                                     {
                                       alias: null,
                                       args: null,
@@ -2546,11 +2719,11 @@ __d(
                                       name: "variant",
                                       storageKey: null,
                                     },
-                                    Ve,
-                                    He,
-                                    Ge,
-                                    ze,
-                                    je,
+                                    Je,
+                                    Ze,
+                                    et,
+                                    tt,
+                                    nt,
                                     {
                                       alias: null,
                                       args: null,
@@ -2565,7 +2738,7 @@ __d(
                                       name: "section",
                                       storageKey: null,
                                     },
-                                    Ke,
+                                    rt,
                                     {
                                       alias: null,
                                       args: null,
@@ -2573,7 +2746,7 @@ __d(
                                       name: "case_id",
                                       storageKey: null,
                                     },
-                                    $e,
+                                    We,
                                     {
                                       alias: null,
                                       args: null,
@@ -2588,7 +2761,7 @@ __d(
                                       name: "compass_insight_unit_id",
                                       storageKey: null,
                                     },
-                                    Qe,
+                                    ot,
                                     {
                                       alias: null,
                                       args: null,
@@ -2624,7 +2797,7 @@ __d(
                                       name: "server_formatted_text",
                                       storageKey: null,
                                     },
-                                    Xe,
+                                    at,
                                   ],
                                   type: "XFBMAIBAClientValue",
                                   abstractKey: null,
@@ -2632,9 +2805,9 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    Ye,
-                                    se,
-                                    Je,
+                                    it,
+                                    ye,
+                                    lt,
                                     {
                                       alias: null,
                                       args: null,
@@ -2644,10 +2817,10 @@ __d(
                                       name: "data_config",
                                       plural: !0,
                                       selections: [
-                                        ce,
-                                        Je,
-                                        Ze,
-                                        et,
+                                        be,
+                                        lt,
+                                        st,
+                                        ut,
                                         {
                                           alias: null,
                                           args: null,
@@ -2656,7 +2829,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "composed_text_label",
                                           plural: !1,
-                                          selections: at,
+                                          selections: _t,
                                           storageKey: null,
                                         },
                                       ],
@@ -2671,7 +2844,7 @@ __d(
                                       name: "data_entries",
                                       plural: !0,
                                       selections: [
-                                        it,
+                                        ft,
                                         {
                                           alias: null,
                                           args: null,
@@ -2680,14 +2853,14 @@ __d(
                                           kind: "LinkedField",
                                           name: "composed_text_values",
                                           plural: !0,
-                                          selections: at,
+                                          selections: _t,
                                           storageKey: null,
                                         },
                                       ],
                                       storageKey: null,
                                     },
-                                    lt,
-                                    st,
+                                    gt,
+                                    ht,
                                   ],
                                   type: "XFBMAIBADataVizObject",
                                   abstractKey: null,
@@ -2708,7 +2881,7 @@ __d(
                                 },
                                 {
                                   kind: "InlineFragment",
-                                  selections: [ut],
+                                  selections: [yt],
                                   type: "XFBMathObject",
                                   abstractKey: null,
                                 },
@@ -2799,7 +2972,7 @@ __d(
                                       name: "is_continuous_duration",
                                       storageKey: null,
                                     },
-                                    be,
+                                    Q,
                                     {
                                       alias: null,
                                       args: null,
@@ -2850,8 +3023,8 @@ __d(
                                       plural: !1,
                                       selections: [
                                         L,
-                                        ct,
-                                        dt,
+                                        Ct,
+                                        bt,
                                         {
                                           alias: null,
                                           args: null,
@@ -2859,8 +3032,8 @@ __d(
                                           name: "content_type",
                                           storageKey: null,
                                         },
-                                        mt,
-                                        pt,
+                                        vt,
+                                        St,
                                         {
                                           alias: null,
                                           args: null,
@@ -2887,8 +3060,8 @@ __d(
                                           name: "destination",
                                           storageKey: null,
                                         },
-                                        Ze,
-                                        ce,
+                                        st,
+                                        be,
                                       ],
                                       storageKey: null,
                                     },
@@ -2908,8 +3081,8 @@ __d(
                                           name: "fragment_ids",
                                           storageKey: null,
                                         },
-                                        _t,
-                                        Ke,
+                                        Rt,
+                                        rt,
                                       ],
                                       storageKey: null,
                                     },
@@ -2952,7 +3125,7 @@ __d(
                                           name: "taxes",
                                           plural: !0,
                                           selections: [
-                                            ce,
+                                            be,
                                             {
                                               alias: null,
                                               args: null,
@@ -2991,7 +3164,7 @@ __d(
                                           name: "total_amount",
                                           storageKey: null,
                                         },
-                                        pe,
+                                        Re,
                                         {
                                           alias: null,
                                           args: null,
@@ -3084,9 +3257,9 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    ft,
-                                    dt,
-                                    ct,
+                                    Lt,
+                                    bt,
+                                    Ct,
                                     {
                                       alias: null,
                                       args: null,
@@ -3101,7 +3274,7 @@ __d(
                                       name: "boost_message",
                                       storageKey: null,
                                     },
-                                    gt,
+                                    Et,
                                     {
                                       alias: null,
                                       args: null,
@@ -3158,7 +3331,7 @@ __d(
                                       name: "conclusion",
                                       storageKey: null,
                                     },
-                                    lt,
+                                    gt,
                                     {
                                       alias: null,
                                       args: null,
@@ -3171,8 +3344,8 @@ __d(
                                         {
                                           kind: "InlineFragment",
                                           selections: [
-                                            ht,
-                                            Ze,
+                                            kt,
+                                            st,
                                             {
                                               alias: null,
                                               args: null,
@@ -3180,7 +3353,7 @@ __d(
                                               name: "request",
                                               storageKey: null,
                                             },
-                                            yt,
+                                            It,
                                           ],
                                           type: "XFBDAGActionNode",
                                           abstractKey: null,
@@ -3188,9 +3361,9 @@ __d(
                                         {
                                           kind: "InlineFragment",
                                           selections: [
-                                            ht,
-                                            Ze,
-                                            Je,
+                                            kt,
+                                            st,
+                                            lt,
                                             {
                                               alias: null,
                                               args: null,
@@ -3198,7 +3371,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "parallel_paths",
                                               plural: !0,
-                                              selections: [Ct],
+                                              selections: [Tt],
                                               storageKey: null,
                                             },
                                             {
@@ -3215,8 +3388,8 @@ __d(
                                         {
                                           kind: "InlineFragment",
                                           selections: [
-                                            ht,
-                                            Ze,
+                                            kt,
+                                            st,
                                             {
                                               alias: null,
                                               args: null,
@@ -3239,8 +3412,8 @@ __d(
                                                   name: "condition",
                                                   storageKey: null,
                                                 },
-                                                Je,
-                                                Ct,
+                                                lt,
+                                                Tt,
                                               ],
                                               storageKey: null,
                                             },
@@ -3251,8 +3424,8 @@ __d(
                                         {
                                           kind: "InlineFragment",
                                           selections: [
-                                            ht,
-                                            Ze,
+                                            kt,
+                                            st,
                                             {
                                               alias: null,
                                               args: null,
@@ -3260,7 +3433,7 @@ __d(
                                               name: "depends_on",
                                               storageKey: null,
                                             },
-                                            yt,
+                                            It,
                                           ],
                                           type: "XFBDAGJoinNode",
                                           abstractKey: null,
@@ -3275,7 +3448,7 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    ht,
+                                    kt,
                                     {
                                       alias: null,
                                       args: null,
@@ -3283,9 +3456,9 @@ __d(
                                       name: "node_type",
                                       storageKey: null,
                                     },
-                                    Ze,
-                                    bt,
-                                    _e,
+                                    st,
+                                    Dt,
+                                    Le,
                                     {
                                       alias: null,
                                       args: null,
@@ -3293,7 +3466,7 @@ __d(
                                       name: "error",
                                       storageKey: null,
                                     },
-                                    lt,
+                                    gt,
                                     {
                                       alias: null,
                                       args: null,
@@ -3350,7 +3523,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "paths_completed",
                                       plural: !0,
-                                      selections: [L, _e, bt],
+                                      selections: [L, Le, Dt],
                                       storageKey: null,
                                     },
                                     {
@@ -3368,7 +3541,7 @@ __d(
                                           name: "ref",
                                           storageKey: null,
                                         },
-                                        bt,
+                                        Dt,
                                       ],
                                       storageKey: null,
                                     },
@@ -3400,7 +3573,7 @@ __d(
                                       name: "condition_matched",
                                       storageKey: null,
                                     },
-                                    vt,
+                                    xt,
                                     {
                                       alias: null,
                                       args: null,
@@ -3422,14 +3595,14 @@ __d(
                                       name: "tool_call_batch_id",
                                       storageKey: null,
                                     },
-                                    j,
+                                    re,
                                     F,
-                                    K,
-                                    Q,
+                                    oe,
+                                    ae,
                                     O,
                                     B,
-                                    Y,
-                                    J,
+                                    le,
+                                    se,
                                   ],
                                   type: "XFBToolCallObject",
                                   abstractKey: null,
@@ -3444,10 +3617,10 @@ __d(
                                       name: "raw_json",
                                       storageKey: null,
                                     },
-                                    Ct,
+                                    Tt,
                                     q,
-                                    lt,
-                                    st,
+                                    gt,
+                                    ht,
                                   ],
                                   type: "XFBMAIBAA2UIObject",
                                   abstractKey: null,
@@ -3455,7 +3628,7 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    se,
+                                    ye,
                                     {
                                       alias: null,
                                       args: null,
@@ -3477,9 +3650,9 @@ __d(
                                       name: "cdn_url",
                                       storageKey: null,
                                     },
-                                    St,
-                                    Rt,
-                                    Ve,
+                                    $t,
+                                    Pt,
+                                    Je,
                                   ],
                                   type: "XFBMAIBAArtifactObject",
                                   abstractKey: null,
@@ -3487,12 +3660,12 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    Lt,
-                                    Et,
-                                    kt,
-                                    It,
-                                    dt,
-                                    ct,
+                                    Nt,
+                                    Mt,
+                                    wt,
+                                    At,
+                                    bt,
+                                    Ct,
                                     {
                                       alias: null,
                                       args: null,
@@ -3507,7 +3680,7 @@ __d(
                                       name: "media_layout",
                                       storageKey: null,
                                     },
-                                    ft,
+                                    Lt,
                                     {
                                       alias: null,
                                       args: null,
@@ -3522,7 +3695,7 @@ __d(
                                       name: "links",
                                       storageKey: null,
                                     },
-                                    gt,
+                                    Et,
                                     {
                                       alias: null,
                                       args: null,
@@ -3537,8 +3710,8 @@ __d(
                                       name: "scheduled_time",
                                       storageKey: null,
                                     },
-                                    Tt,
-                                    Dt,
+                                    Ft,
+                                    Ot,
                                     {
                                       alias: null,
                                       args: null,
@@ -3567,7 +3740,7 @@ __d(
                                       name: "secondary_label",
                                       storageKey: null,
                                     },
-                                    xt,
+                                    Bt,
                                     {
                                       alias: null,
                                       args: null,
@@ -3576,7 +3749,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "per_platform",
                                       plural: !0,
-                                      selections: [gt, dt, ct],
+                                      selections: [Et, bt, Ct],
                                       storageKey: null,
                                     },
                                   ],
@@ -3586,12 +3759,12 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    ct,
-                                    Et,
-                                    kt,
-                                    It,
-                                    dt,
-                                    ft,
+                                    Ct,
+                                    Mt,
+                                    wt,
+                                    At,
+                                    bt,
+                                    Lt,
                                     {
                                       alias: null,
                                       args: null,
@@ -3599,8 +3772,8 @@ __d(
                                       name: "photo_id",
                                       storageKey: null,
                                     },
-                                    $t,
-                                    Dt,
+                                    Wt,
+                                    Ot,
                                   ],
                                   type: "MediaCardObject",
                                   abstractKey: null,
@@ -3608,19 +3781,19 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    Pt,
-                                    Lt,
-                                    ct,
-                                    Ue,
-                                    se,
+                                    qt,
                                     Nt,
-                                    gt,
-                                    pt,
-                                    Mt,
-                                    wt,
-                                    At,
-                                    dt,
-                                    Ft,
+                                    Ct,
+                                    Ye,
+                                    ye,
+                                    Ut,
+                                    Et,
+                                    St,
+                                    Vt,
+                                    Ht,
+                                    Gt,
+                                    bt,
+                                    zt,
                                   ],
                                   type: "XFBAdLibraryPreviewObject",
                                   abstractKey: null,
@@ -3643,19 +3816,19 @@ __d(
                                       name: "previews",
                                       plural: !0,
                                       selections: [
-                                        Pt,
-                                        Lt,
-                                        ct,
-                                        Ue,
-                                        se,
+                                        qt,
                                         Nt,
-                                        gt,
-                                        pt,
-                                        Mt,
-                                        wt,
-                                        At,
-                                        dt,
-                                        Ft,
+                                        Ct,
+                                        Ye,
+                                        ye,
+                                        Ut,
+                                        Et,
+                                        St,
+                                        Vt,
+                                        Ht,
+                                        Gt,
+                                        bt,
+                                        zt,
                                         L,
                                       ],
                                       storageKey: null,
@@ -3667,8 +3840,8 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    be,
-                                    se,
+                                    Q,
+                                    ye,
                                     {
                                       alias: null,
                                       args: null,
@@ -3677,7 +3850,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "specs",
                                       plural: !0,
-                                      selections: [fe, Je],
+                                      selections: [Ee, lt],
                                       storageKey: null,
                                     },
                                     {
@@ -3701,7 +3874,7 @@ __d(
                                       name: "campaign_id",
                                       storageKey: null,
                                     },
-                                    Ot,
+                                    jt,
                                     {
                                       alias: null,
                                       args: null,
@@ -3716,8 +3889,8 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    Bt,
-                                    Ot,
+                                    Kt,
+                                    jt,
                                     {
                                       alias: null,
                                       args: null,
@@ -3741,9 +3914,9 @@ __d(
                                       name: "ideas",
                                       plural: !0,
                                       selections: [
-                                        Wt,
-                                        Ze,
-                                        se,
+                                        Qt,
+                                        st,
+                                        ye,
                                         {
                                           alias: null,
                                           args: null,
@@ -3751,7 +3924,7 @@ __d(
                                           name: "rationale",
                                           storageKey: null,
                                         },
-                                        vt,
+                                        xt,
                                         {
                                           alias: null,
                                           args: null,
@@ -3785,11 +3958,11 @@ __d(
                                           name: "creative_id",
                                           storageKey: null,
                                         },
+                                        Qt,
+                                        jt,
+                                        Ct,
+                                        At,
                                         Wt,
-                                        Ot,
-                                        ct,
-                                        It,
-                                        $t,
                                       ],
                                       storageKey: null,
                                     },
@@ -3800,8 +3973,8 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    Bt,
-                                    Ot,
+                                    Kt,
+                                    jt,
                                     {
                                       alias: null,
                                       args: null,
@@ -3825,9 +3998,9 @@ __d(
                                           name: "section_key",
                                           storageKey: null,
                                         },
-                                        se,
-                                        me,
-                                        Ue,
+                                        ye,
+                                        Se,
+                                        Ye,
                                         {
                                           alias: null,
                                           args: null,
@@ -3836,9 +4009,9 @@ __d(
                                           name: "data_viz",
                                           plural: !1,
                                           selections: [
-                                            Ye,
-                                            se,
-                                            Je,
+                                            it,
+                                            ye,
+                                            lt,
                                             {
                                               alias: null,
                                               args: null,
@@ -3847,7 +4020,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "data_config",
                                               plural: !0,
-                                              selections: [ce, Je, Ze, et],
+                                              selections: [be, lt, st, ut],
                                               storageKey: null,
                                             },
                                             {
@@ -3858,7 +4031,7 @@ __d(
                                               kind: "LinkedField",
                                               name: "data_entries",
                                               plural: !0,
-                                              selections: [it],
+                                              selections: [ft],
                                               storageKey: null,
                                             },
                                             L,
@@ -3882,7 +4055,7 @@ __d(
                                       name: "spec_type",
                                       storageKey: null,
                                     },
-                                    he,
+                                    Ie,
                                     {
                                       alias: null,
                                       args: null,
@@ -3891,10 +4064,10 @@ __d(
                                       kind: "LinkedField",
                                       name: "options",
                                       plural: !0,
-                                      selections: [se, Je, He, Ge, ze, je, qt],
+                                      selections: [ye, lt, Ze, et, tt, nt, Xt],
                                       storageKey: null,
                                     },
-                                    be,
+                                    Q,
                                   ],
                                   type: "SuggestionCardsObject",
                                   abstractKey: null,
@@ -3902,13 +4075,7 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    {
-                                      alias: null,
-                                      args: null,
-                                      kind: "ScalarField",
-                                      name: "selection_mode",
-                                      storageKey: null,
-                                    },
+                                    X,
                                     {
                                       alias: null,
                                       args: null,
@@ -3923,13 +4090,7 @@ __d(
                                       name: "heading_subtitle",
                                       storageKey: null,
                                     },
-                                    {
-                                      alias: "card_variant",
-                                      args: null,
-                                      kind: "ScalarField",
-                                      name: "variant",
-                                      storageKey: null,
-                                    },
+                                    K,
                                     {
                                       alias: null,
                                       args: null,
@@ -3947,8 +4108,8 @@ __d(
                                       plural: !0,
                                       selections: [
                                         L,
-                                        se,
-                                        ue,
+                                        ye,
+                                        Ce,
                                         {
                                           alias: null,
                                           args: null,
@@ -3956,7 +4117,7 @@ __d(
                                           name: "subtitle_value",
                                           storageKey: null,
                                         },
-                                        Je,
+                                        lt,
                                         {
                                           alias: null,
                                           args: null,
@@ -3964,7 +4125,7 @@ __d(
                                           name: "thumbnail_url",
                                           storageKey: null,
                                         },
-                                        qt,
+                                        Xt,
                                       ],
                                       storageKey: null,
                                     },
@@ -3989,15 +4150,9 @@ __d(
                                       name: "secondary_button_label",
                                       storageKey: null,
                                     },
-                                    xt,
-                                    be,
-                                    {
-                                      alias: null,
-                                      args: null,
-                                      kind: "ScalarField",
-                                      name: "target_asset",
-                                      storageKey: null,
-                                    },
+                                    Bt,
+                                    Q,
+                                    Y,
                                     {
                                       alias: null,
                                       args: null,
@@ -4005,7 +4160,7 @@ __d(
                                       name: "single_apply_uses_template",
                                       storageKey: null,
                                     },
-                                    Qe,
+                                    ot,
                                   ],
                                   type: "MAIBASelectableCardsObject",
                                   abstractKey: null,
@@ -4020,10 +4175,10 @@ __d(
                                       name: "content_id",
                                       storageKey: null,
                                     },
-                                    Pe,
-                                    pt,
-                                    Ut,
-                                    Vt,
+                                    qe,
+                                    St,
+                                    Yt,
+                                    Jt,
                                     {
                                       alias: null,
                                       args: null,
@@ -4031,7 +4186,7 @@ __d(
                                       name: "thumbnail_uri",
                                       storageKey: null,
                                     },
-                                    mt,
+                                    vt,
                                     {
                                       alias: null,
                                       args: null,
@@ -4041,7 +4196,7 @@ __d(
                                       name: "author",
                                       plural: !1,
                                       selections: [
-                                        St,
+                                        $t,
                                         {
                                           alias: null,
                                           args: null,
@@ -4092,7 +4247,7 @@ __d(
                                       ],
                                       storageKey: null,
                                     },
-                                    be,
+                                    Q,
                                   ],
                                   type: "MAIBAContentCardObject",
                                   abstractKey: null,
@@ -4100,13 +4255,13 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    Ht,
-                                    Gt,
-                                    zt,
-                                    Pe,
-                                    pt,
-                                    Ut,
-                                    Vt,
+                                    Zt,
+                                    en,
+                                    tn,
+                                    qe,
+                                    St,
+                                    Yt,
+                                    Jt,
                                     {
                                       alias: null,
                                       args: null,
@@ -4114,7 +4269,7 @@ __d(
                                       name: "thumbnails",
                                       storageKey: null,
                                     },
-                                    be,
+                                    Q,
                                   ],
                                   type: "MAIBAContentSearchChipObject",
                                   abstractKey: null,
@@ -4131,7 +4286,7 @@ __d(
                                       name: "creators",
                                       plural: !0,
                                       selections: [
-                                        jt,
+                                        nn,
                                         {
                                           alias: null,
                                           args: null,
@@ -4139,7 +4294,7 @@ __d(
                                           name: "username",
                                           storageKey: null,
                                         },
-                                        fe,
+                                        Ee,
                                         {
                                           alias: null,
                                           args: null,
@@ -4147,7 +4302,7 @@ __d(
                                           name: "profile_pic_url",
                                           storageKey: null,
                                         },
-                                        Kt,
+                                        rn,
                                       ],
                                       storageKey: null,
                                     },
@@ -4159,7 +4314,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "workspace_creators",
                                       plural: !0,
-                                      selections: [jt, Kt],
+                                      selections: [nn, rn],
                                       storageKey: null,
                                     },
                                     {
@@ -4176,10 +4331,10 @@ __d(
                                       name: "brand_page_id",
                                       storageKey: null,
                                     },
-                                    Ht,
-                                    Gt,
-                                    zt,
-                                    be,
+                                    Zt,
+                                    en,
+                                    tn,
+                                    Q,
                                   ],
                                   type: "MAIBACreatorCardsObject",
                                   abstractKey: null,
@@ -4187,15 +4342,15 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    Qt,
-                                    Xt,
-                                    Yt,
-                                    Jt,
-                                    Zt,
-                                    en,
-                                    tn,
-                                    nn,
-                                    rn,
+                                    on,
+                                    an,
+                                    ln,
+                                    sn,
+                                    un,
+                                    cn,
+                                    dn,
+                                    mn,
+                                    pn,
                                   ],
                                   type: "XFBMAIBADisambiguationObject",
                                   abstractKey: null,
@@ -4203,10 +4358,10 @@ __d(
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    Qt,
-                                    Xt,
-                                    Yt,
-                                    Jt,
+                                    on,
+                                    an,
+                                    ln,
+                                    sn,
                                     {
                                       alias: null,
                                       args: null,
@@ -4228,11 +4383,11 @@ __d(
                                       name: "show_select_all",
                                       storageKey: null,
                                     },
-                                    Zt,
-                                    en,
-                                    tn,
-                                    nn,
-                                    rn,
+                                    un,
+                                    cn,
+                                    dn,
+                                    mn,
+                                    pn,
                                     {
                                       alias: null,
                                       args: null,
@@ -4260,14 +4415,14 @@ __d(
                                 },
                                 {
                                   kind: "InlineFragment",
-                                  selections: [be],
+                                  selections: [Q],
                                   type: "XFBNDPCertificationObject",
                                   abstractKey: null,
                                 },
                                 {
                                   kind: "InlineFragment",
                                   selections: [
-                                    Ce,
+                                    De,
                                     {
                                       alias: null,
                                       args: null,
@@ -4317,9 +4472,9 @@ __d(
                                       name: "is_pill_hidden",
                                       storageKey: null,
                                     },
-                                    se,
-                                    ue,
-                                    Xe,
+                                    ye,
+                                    Ce,
+                                    at,
                                     {
                                       alias: null,
                                       args: null,
@@ -4327,7 +4482,7 @@ __d(
                                       name: "blocks_json",
                                       storageKey: null,
                                     },
-                                    be,
+                                    Q,
                                   ],
                                   type: "XFBMAIBAWorkspaceObject",
                                   abstractKey: null,
@@ -4374,18 +4529,18 @@ __d(
                                   type: "XFBMAIBAAdImageObject",
                                   abstractKey: null,
                                 },
-                                te,
-                                ne,
+                                de,
+                                me,
                               ],
                               storageKey: null,
                             },
-                            tt,
-                            nt,
+                            ct,
+                            dt,
                           ],
                           storageKey: null,
                         },
-                        rt,
-                        ot,
+                        mt,
+                        pt,
                       ],
                       storageKey: null,
                     },
@@ -4399,154 +4554,6 @@ __d(
           ],
           storageKey: null,
         },
-        an = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "external_conversation_id",
-          storageKey: null,
-        },
-        ln = {
-          alias: null,
-          args: null,
-          concreteType: "XFBMAIBAFollowUpPrompt",
-          kind: "LinkedField",
-          name: "follow_up_prompts",
-          plural: !0,
-          selections: [W, ot, Ze],
-          storageKey: null,
-        },
-        sn = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "user_type",
-          storageKey: null,
-        },
-        un = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "sender_name",
-          storageKey: null,
-        },
-        cn = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "thought",
-          storageKey: null,
-        },
-        dn = {
-          alias: null,
-          args: null,
-          kind: "ScalarField",
-          name: "loading_states",
-          storageKey: null,
-        },
-        mn = {
-          alias: null,
-          args: null,
-          concreteType: "XFBMAIBAAdminTextAttachment",
-          kind: "LinkedField",
-          name: "admin_text",
-          plural: !1,
-          selections: [
-            W,
-            {
-              alias: null,
-              args: null,
-              concreteType: "XFBShibaSMAGXMAT",
-              kind: "LinkedField",
-              name: "render_payload",
-              plural: !1,
-              selections: [
-                ot,
-                {
-                  alias: null,
-                  args: null,
-                  concreteType: "XFBMAIBACTA",
-                  kind: "LinkedField",
-                  name: "cta",
-                  plural: !1,
-                  selections: [
-                    W,
-                    se,
-                    {
-                      alias: null,
-                      args: null,
-                      kind: "ScalarField",
-                      name: "action_url",
-                      storageKey: null,
-                    },
-                    {
-                      alias: null,
-                      args: null,
-                      kind: "ScalarField",
-                      name: "postback_action_text",
-                      storageKey: null,
-                    },
-                    {
-                      alias: null,
-                      args: null,
-                      kind: "ScalarField",
-                      name: "postback_payload",
-                      storageKey: null,
-                    },
-                  ],
-                  storageKey: null,
-                },
-              ],
-              storageKey: null,
-            },
-          ],
-          storageKey: null,
-        },
-        pn = {
-          alias: null,
-          args: null,
-          concreteType: "XFBMAIBASelectedTextOutput",
-          kind: "LinkedField",
-          name: "selected_text",
-          plural: !1,
-          selections: [
-            {
-              alias: null,
-              args: null,
-              kind: "ScalarField",
-              name: "selected_text",
-              storageKey: null,
-            },
-          ],
-          storageKey: null,
-        },
-        _n = {
-          alias: null,
-          args: null,
-          concreteType: "XFBMAIBAContextChip",
-          kind: "LinkedField",
-          name: "context_chips",
-          plural: !0,
-          selections: [
-            ie,
-            {
-              alias: null,
-              args: null,
-              kind: "ScalarField",
-              name: "entity_id",
-              storageKey: null,
-            },
-            St,
-            {
-              alias: null,
-              args: null,
-              kind: "ScalarField",
-              name: "matched_text",
-              storageKey: null,
-            },
-          ],
-          storageKey: null,
-        },
         fn = {
           alias: null,
           args: null,
@@ -4555,7 +4562,8 @@ __d(
           name: "selected_assets",
           plural: !0,
           selections: [
-            Ae,
+            W,
+            Ge,
             {
               alias: null,
               args: null,
@@ -4563,7 +4571,7 @@ __d(
               name: "asset_name",
               storageKey: null,
             },
-            Fe,
+            ze,
           ],
           storageKey: null,
         },
@@ -4575,6 +4583,7 @@ __d(
           name: "user_media_attachments",
           plural: !0,
           selections: [
+            W,
             {
               alias: null,
               args: null,
@@ -4582,7 +4591,7 @@ __d(
               name: "media_id",
               storageKey: null,
             },
-            $t,
+            Wt,
             {
               alias: null,
               args: null,
@@ -4618,7 +4627,7 @@ __d(
               name: "media_url",
               storageKey: null,
             },
-            Rt,
+            Pt,
             {
               alias: null,
               args: null,
@@ -4657,44 +4666,171 @@ __d(
         hn = {
           alias: null,
           args: null,
-          kind: "ScalarField",
-          name: "fetch_id",
+          concreteType: "XFBMAIBAFollowUpPrompt",
+          kind: "LinkedField",
+          name: "follow_up_prompts",
+          plural: !0,
+          selections: [W, pt, st],
           storageKey: null,
         },
         yn = {
           alias: null,
           args: null,
           kind: "ScalarField",
-          name: "message_origin",
+          name: "sender_name",
           storageKey: null,
         },
         Cn = {
           alias: null,
           args: null,
           kind: "ScalarField",
-          name: "key",
+          name: "thought",
           storageKey: null,
         },
         bn = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "loading_states",
+          storageKey: null,
+        },
+        vn = {
+          alias: null,
+          args: null,
+          concreteType: "XFBMAIBAAdminTextAttachment",
+          kind: "LinkedField",
+          name: "admin_text",
+          plural: !1,
+          selections: [
+            W,
+            {
+              alias: null,
+              args: null,
+              concreteType: "XFBShibaSMAGXMAT",
+              kind: "LinkedField",
+              name: "render_payload",
+              plural: !1,
+              selections: [
+                pt,
+                {
+                  alias: null,
+                  args: null,
+                  concreteType: "XFBMAIBACTA",
+                  kind: "LinkedField",
+                  name: "cta",
+                  plural: !1,
+                  selections: [
+                    W,
+                    ye,
+                    {
+                      alias: null,
+                      args: null,
+                      kind: "ScalarField",
+                      name: "action_url",
+                      storageKey: null,
+                    },
+                    {
+                      alias: null,
+                      args: null,
+                      kind: "ScalarField",
+                      name: "postback_action_text",
+                      storageKey: null,
+                    },
+                    {
+                      alias: null,
+                      args: null,
+                      kind: "ScalarField",
+                      name: "postback_payload",
+                      storageKey: null,
+                    },
+                  ],
+                  storageKey: null,
+                },
+              ],
+              storageKey: null,
+            },
+          ],
+          storageKey: null,
+        },
+        Sn = {
+          alias: null,
+          args: null,
+          concreteType: "XFBMAIBASelectedTextOutput",
+          kind: "LinkedField",
+          name: "selected_text",
+          plural: !1,
+          selections: [
+            {
+              alias: null,
+              args: null,
+              kind: "ScalarField",
+              name: "selected_text",
+              storageKey: null,
+            },
+          ],
+          storageKey: null,
+        },
+        Rn = {
+          alias: null,
+          args: null,
+          concreteType: "XFBMAIBAContextChip",
+          kind: "LinkedField",
+          name: "context_chips",
+          plural: !0,
+          selections: [
+            ge,
+            {
+              alias: null,
+              args: null,
+              kind: "ScalarField",
+              name: "entity_id",
+              storageKey: null,
+            },
+            $t,
+            {
+              alias: null,
+              args: null,
+              kind: "ScalarField",
+              name: "matched_text",
+              storageKey: null,
+            },
+          ],
+          storageKey: null,
+        },
+        Ln = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "fetch_id",
+          storageKey: null,
+        },
+        En = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "key",
+          storageKey: null,
+        },
+        kn = {
           alias: null,
           args: null,
           concreteType: null,
           kind: "LinkedField",
           name: "children",
           plural: !0,
-          selections: [W, Cn],
+          selections: [W, En],
           storageKey: null,
         },
-        vn = [Cn, bn],
-        Sn = {
+        In = [En, kn],
+        Tn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "tag",
           storageKey: null,
         },
-        Rn = [Cn],
-        Ln = {
+        Dn = [En],
+        xn = {
           alias: null,
           args: null,
           concreteType: "ComposedTextInstance",
@@ -4721,7 +4857,7 @@ __d(
                       kind: "LinkedField",
                       name: "node",
                       plural: !1,
-                      selections: vn,
+                      selections: In,
                       storageKey: null,
                     },
                   ],
@@ -4753,7 +4889,7 @@ __d(
                       kind: "LinkedField",
                       name: "node",
                       plural: !1,
-                      selections: [Cn, ot, Tt],
+                      selections: [En, pt, Ft],
                       storageKey: null,
                     },
                   ],
@@ -4785,7 +4921,7 @@ __d(
                       kind: "LinkedField",
                       name: "node",
                       plural: !1,
-                      selections: vn,
+                      selections: In,
                       storageKey: null,
                     },
                   ],
@@ -4818,7 +4954,7 @@ __d(
                       kind: "LinkedField",
                       name: "node",
                       plural: !1,
-                      selections: [Cn, Sn, bn],
+                      selections: [En, Tn, kn],
                       storageKey: null,
                     },
                   ],
@@ -4851,7 +4987,7 @@ __d(
                       name: "node",
                       plural: !1,
                       selections: [
-                        Cn,
+                        En,
                         {
                           alias: null,
                           args: null,
@@ -4880,7 +5016,7 @@ __d(
                           name: "frozen_row_count",
                           storageKey: null,
                         },
-                        bn,
+                        kn,
                       ],
                       storageKey: null,
                     },
@@ -4914,7 +5050,7 @@ __d(
                       name: "node",
                       plural: !1,
                       selections: [
-                        Cn,
+                        En,
                         {
                           alias: null,
                           args: null,
@@ -4922,7 +5058,7 @@ __d(
                           name: "height",
                           storageKey: null,
                         },
-                        bn,
+                        kn,
                       ],
                       storageKey: null,
                     },
@@ -4956,7 +5092,7 @@ __d(
                       name: "node",
                       plural: !1,
                       selections: [
-                        Cn,
+                        En,
                         {
                           alias: null,
                           args: null,
@@ -4999,7 +5135,7 @@ __d(
                           name: "vertical_align",
                           storageKey: null,
                         },
-                        bn,
+                        kn,
                       ],
                       storageKey: null,
                     },
@@ -5034,7 +5170,7 @@ __d(
                       name: "node",
                       plural: !1,
                       selections: [
-                        Cn,
+                        En,
                         {
                           alias: null,
                           args: null,
@@ -5042,7 +5178,7 @@ __d(
                           name: "list_type",
                           storageKey: null,
                         },
-                        Sn,
+                        Tn,
                         {
                           alias: null,
                           args: null,
@@ -5050,7 +5186,7 @@ __d(
                           name: "start",
                           storageKey: null,
                         },
-                        bn,
+                        kn,
                       ],
                       storageKey: null,
                     },
@@ -5084,8 +5220,8 @@ __d(
                       name: "node",
                       plural: !1,
                       selections: [
-                        Cn,
-                        de,
+                        En,
+                        ve,
                         {
                           alias: null,
                           args: null,
@@ -5093,7 +5229,7 @@ __d(
                           name: "checked",
                           storageKey: null,
                         },
-                        bn,
+                        kn,
                       ],
                       storageKey: null,
                     },
@@ -5126,7 +5262,7 @@ __d(
                       kind: "LinkedField",
                       name: "node",
                       plural: !1,
-                      selections: vn,
+                      selections: In,
                       storageKey: null,
                     },
                   ],
@@ -5159,7 +5295,7 @@ __d(
                       kind: "LinkedField",
                       name: "node",
                       plural: !1,
-                      selections: Rn,
+                      selections: Dn,
                       storageKey: null,
                     },
                   ],
@@ -5191,7 +5327,7 @@ __d(
                       kind: "LinkedField",
                       name: "node",
                       plural: !1,
-                      selections: Rn,
+                      selections: Dn,
                       storageKey: null,
                     },
                   ],
@@ -5225,9 +5361,9 @@ __d(
                       name: "node",
                       plural: !1,
                       selections: [
-                        Cn,
-                        le,
-                        Ct,
+                        En,
+                        he,
+                        Tt,
                         {
                           alias: null,
                           args: null,
@@ -5235,8 +5371,8 @@ __d(
                           name: "rel",
                           storageKey: null,
                         },
-                        se,
-                        bn,
+                        ye,
+                        kn,
                       ],
                       storageKey: null,
                     },
@@ -5270,7 +5406,7 @@ __d(
                       name: "node",
                       plural: !1,
                       selections: [
-                        Cn,
+                        En,
                         {
                           alias: null,
                           args: null,
@@ -5318,7 +5454,7 @@ __d(
                       kind: "LinkedField",
                       name: "node",
                       plural: !1,
-                      selections: [Cn, ut],
+                      selections: [En, yt],
                       storageKey: null,
                     },
                   ],
@@ -5351,7 +5487,7 @@ __d(
                       name: "node",
                       plural: !1,
                       selections: [
-                        Cn,
+                        En,
                         {
                           alias: null,
                           args: null,
@@ -5366,7 +5502,7 @@ __d(
                           name: "alt",
                           storageKey: null,
                         },
-                        se,
+                        ye,
                       ],
                       storageKey: null,
                     },
@@ -5400,7 +5536,7 @@ __d(
                       name: "node",
                       plural: !1,
                       selections: [
-                        Cn,
+                        En,
                         {
                           alias: null,
                           args: null,
@@ -5408,7 +5544,7 @@ __d(
                           name: "custom_type",
                           storageKey: null,
                         },
-                        _t,
+                        Rt,
                       ],
                       storageKey: null,
                     },
@@ -5437,7 +5573,7 @@ __d(
           ],
           storageKey: null,
         },
-        En = {
+        $n = {
           alias: null,
           args: null,
           concreteType: "XFBMAIBARelayRefetchHint",
@@ -5452,7 +5588,7 @@ __d(
               name: "scope",
               storageKey: null,
             },
-            ie,
+            ge,
             {
               alias: null,
               args: null,
@@ -5470,21 +5606,21 @@ __d(
           ],
           storageKey: null,
         },
-        kn = {
+        Pn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "message_id",
           storageKey: null,
         },
-        In = {
+        Nn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "feedback_response",
           storageKey: null,
         },
-        Tn = {
+        Mn = {
           kind: "ClientExtension",
           selections: [
             {
@@ -5512,10 +5648,10 @@ __d(
               ],
               storageKey: null,
             },
-            V,
+            Z,
           ],
         },
-        Dn = {
+        wn = {
           condition: "shouldFetchMessageDebugInfo",
           kind: "Condition",
           passingValue: !0,
@@ -5537,7 +5673,7 @@ __d(
                   name: "agent_session_conversation_id",
                   storageKey: null,
                 },
-                an,
+                V,
                 {
                   alias: null,
                   args: null,
@@ -5619,7 +5755,7 @@ __d(
             },
           ],
         },
-        xn = [
+        An = [
           {
             kind: "Variable",
             name: "connections",
@@ -5687,7 +5823,7 @@ __d(
                       kind: "LinkedField",
                       name: "bot_response_messages",
                       plural: !0,
-                      selections: [T, D, x, $, H],
+                      selections: [T, D, x, $, ee],
                       storageKey: null,
                     },
                     {
@@ -5697,10 +5833,10 @@ __d(
                       kind: "LinkedField",
                       name: "user_request_message",
                       plural: !1,
-                      selections: [H],
+                      selections: [ee],
                       storageKey: null,
                     },
-                    G,
+                    te,
                   ],
                   storageKey: null,
                 },
@@ -5780,29 +5916,29 @@ __d(
                         N,
                         M,
                         w,
-                        z,
-                        Z,
-                        on,
-                        an,
-                        ln,
-                        sn,
-                        un,
-                        cn,
-                        dn,
-                        mn,
-                        L,
-                        pn,
+                        ne,
+                        ue,
                         _n,
+                        V,
+                        H,
+                        G,
                         fn,
                         gn,
                         hn,
                         yn,
+                        Cn,
+                        bn,
+                        vn,
+                        L,
+                        Sn,
+                        Rn,
                         Ln,
-                        En,
-                        kn,
-                        In,
-                        Tn,
-                        Dn,
+                        xn,
+                        $n,
+                        Pn,
+                        Nn,
+                        Mn,
+                        wn,
                       ],
                       storageKey: null,
                     },
@@ -5814,7 +5950,7 @@ __d(
                       key: "",
                       kind: "LinkedHandle",
                       name: "bot_response_messages",
-                      handleArgs: xn,
+                      handleArgs: An,
                     },
                     {
                       alias: null,
@@ -5828,33 +5964,33 @@ __d(
                         N,
                         M,
                         w,
-                        z,
-                        Z,
-                        on,
-                        T,
-                        an,
+                        ne,
+                        ue,
+                        _n,
+                        V,
+                        H,
+                        G,
                         $,
-                        ln,
-                        sn,
-                        un,
-                        cn,
-                        dn,
-                        mn,
+                        fn,
+                        gn,
+                        T,
+                        hn,
+                        yn,
+                        Cn,
+                        bn,
+                        vn,
                         D,
                         L,
                         x,
-                        pn,
-                        _n,
-                        fn,
-                        gn,
-                        hn,
-                        yn,
+                        Sn,
+                        Rn,
                         Ln,
-                        En,
-                        kn,
-                        In,
-                        Tn,
-                        Dn,
+                        xn,
+                        $n,
+                        Pn,
+                        Nn,
+                        Mn,
+                        wn,
                       ],
                       storageKey: null,
                     },
@@ -5866,9 +6002,9 @@ __d(
                       key: "",
                       kind: "LinkedHandle",
                       name: "user_request_message",
-                      handleArgs: xn,
+                      handleArgs: An,
                     },
-                    G,
+                    te,
                     I,
                   ],
                   storageKey: null,
@@ -5878,7 +6014,7 @@ __d(
           ],
         },
         params: {
-          id: "29446855874972127",
+          id: "29900361256269689",
           metadata: {},
           name: "MAIBAGraphQLSendMessageV2QueryMutation",
           operationKind: "mutation",

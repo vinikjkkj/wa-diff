@@ -17,7 +17,8 @@ __d(
       var t = e.onDismiss,
         n = e.onLoadFailure,
         a = e.onSendToMore,
-        i = u(function () {
+        i = e.onShow,
+        l = u(function () {
           var e;
           return (e = d.getModuleIfRequired()) != null
             ? e
@@ -39,8 +40,8 @@ __d(
                 renderLoadingImmediately: !0,
               });
         }),
-        l = i[0];
-      return s.jsx(l, { onDismiss: t, onSendToMore: a });
+        c = l[0];
+      return s.jsx(c, { onDismiss: t, onSendToMore: a, onShow: i });
     }
     c.displayName = c.name + " [from " + i.id + "]";
     var d = r("JSResourceForInteraction")(

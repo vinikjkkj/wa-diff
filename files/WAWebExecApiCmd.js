@@ -1346,6 +1346,7 @@ __d(
                     chat: t,
                     chatEntryPoint: o("WAWebChatEntryPoint").ChatEntryPoint
                       .Deeplink,
+                    skipSurfaceInterceptor: !0,
                   })
                   .then(function (e) {
                     (e &&

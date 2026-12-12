@@ -16,6 +16,7 @@ __d(
     "WAWebGroupHistoryProtoUtils",
     "WAWebGroupHistoryStoredHint",
     "WAWebHistorySyncScheduledMsgInnerProtoBuilder",
+    "WAWebLimitSharingGatingUtils",
     "WAWebLoggerUtils",
     "WAWebMessagingGatingUtils",
     "WAWebMsgHistorySyncExtensions",
@@ -55,20 +56,22 @@ __d(
         d,
         m,
         p,
-        g,
-        y = a === void 0 ? {} : a,
-        v = y.fromOwnHistorySync,
-        S = v === void 0 ? !1 : v,
-        R = t.key,
-        L = o("WAWebDecodeJid").decodeJidAndValidate(R.remoteJid, "remoteJid"),
-        E = o("WAWebParseWebMessageInfoUtils").getMeJid(t),
-        k = R.fromMe === !0 ? L : E,
-        I = R.fromMe === !0 ? E : L,
-        T = o("WAWebParseWebMessageInfoUtils").buildMsgKey(t, R);
-      if (T != null) {
-        var D = T.author,
-          x = T.msgKey;
-        if (k === "broadcast") {
+        y,
+        b = a === void 0 ? {} : a,
+        R = b.fromOwnHistorySync,
+        L = R === void 0 ? !1 : R,
+        E = b.isUntrustedHistoryBundle,
+        k = E === void 0 ? !1 : E,
+        I = t.key,
+        T = o("WAWebDecodeJid").decodeJidAndValidate(I.remoteJid, "remoteJid"),
+        D = o("WAWebParseWebMessageInfoUtils").getMeJid(t),
+        x = I.fromMe === !0 ? T : D,
+        $ = I.fromMe === !0 ? D : T,
+        P = o("WAWebParseWebMessageInfoUtils").buildMsgKey(t, I);
+      if (P != null) {
+        var N = P.author,
+          M = P.msgKey;
+        if (x === "broadcast") {
           o("WALogger").WARN(
             e ||
               (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -77,25 +80,25 @@ __d(
           );
           return;
         }
-        var $ = !1;
-        $ = t.reactions.some(function (e) {
+        var w = !1;
+        w = t.reactions.some(function (e) {
           return e.text != null;
         });
-        var P = babelHelpers.extends(
+        var A = babelHelpers.extends(
           {
-            id: x,
-            from: I,
-            to: k,
-            participant: x.participant,
+            id: M,
+            from: $,
+            to: x,
+            participant: M.participant,
             type: o("WAWebMsgType").MSG_TYPE.UNKNOWN,
             viewMode: o("WAWebViewMode.flow").ViewModeType.VISIBLE,
             kind: o("WAWebMsgType").MsgKind.Unknown,
             t: (i = t.messageTimestamp) != null ? i : 0,
             ack: t.status - 1,
-            author: D,
+            author: N,
             invis: !!t.ignore,
             star: !!t.starred,
-            broadcast: R.fromMe === !0 && t.broadcast,
+            broadcast: I.fromMe === !0 && t.broadcast,
             notifyName: t.pushName || "",
             encFilehash: t.mediaCiphertextSha256
               ? o("WABase64").encodeB64(t.mediaCiphertextSha256)
@@ -110,7 +113,7 @@ __d(
             bizPrivacyStatus: t.bizPrivacyStatus,
             verifiedBizName: t.verifiedBizName,
             reactions: t.reactions,
-            hasReaction: $,
+            hasReaction: w,
             agentId: t.agentId,
             revokeTimestamp: t.revokeMessageTimestamp,
             kicKey: void 0,
@@ -158,27 +161,27 @@ __d(
                 : null,
             groupHistoryBundleInfo: t.groupHistoryBundleInfo,
             hsmTag: (p = t.hsmTag) != null ? p : void 0,
-            decisionId: (g = t.decisionId) != null ? g : void 0,
+            decisionId: (y = t.decisionId) != null ? y : void 0,
           },
         );
         if (
-          (r("WAWebWid").isCAPISupportAccount(x.remote) &&
+          (r("WAWebWid").isCAPISupportAccount(M.remote) &&
             (t.isSupportAiMessage != null &&
               o("WAWebABPropsSaga").getIsSagaProtobufAIStardustEnabled() &&
-              (P.isSupportAIMessage = t.isSupportAiMessage),
+              (A.isSupportAIMessage = t.isSupportAiMessage),
             t.supportAiCitations != null &&
               t.supportAiCitations.length > 0 &&
-              (P.supportCitations = t.supportAiCitations)),
+              (A.supportCitations = t.supportAiCitations)),
           o("WAWebMessagingGatingUtils").isReportingTagSyncingEnabled())
         ) {
-          var N;
-          P.reportingTokenInfo =
+          var F;
+          A.reportingTokenInfo =
             t.reportingTokenInfo != null
               ? {
                   reportingTag:
-                    (N = t.reportingTokenInfo) == null
+                    (F = t.reportingTokenInfo) == null
                       ? void 0
-                      : N.reportingTag,
+                      : F.reportingTag,
                   version: o("WAWebReportingTokenConstants")
                     .REPORTING_TOKEN_VERSION.HISTORY_SYNC,
                 }
@@ -186,10 +189,10 @@ __d(
         }
         if (t.keepInChat != null)
           try {
-            var M = o(
+            var O = o(
               "WAWebEphemeralKeepInChat",
             ).parseKeepInChatHistorySyncMessage(t);
-            M != null && (P = babelHelpers.extends({}, P, M));
+            O != null && (A = babelHelpers.extends({}, A, O));
           } catch (e) {
             o("WALogger").WARN(
               s ||
@@ -198,42 +201,66 @@ __d(
                 ])),
             );
           }
-        var w = o(
+        var B = o(
           "WAWebGroupHistoryProtoUtils",
         ).getGroupHistoryIndividualMessageInfoMetadataFromProto(
           t.groupHistoryIndividualMessageInfo,
         );
-        w != null && (P.groupHistoryIndividualMessageInfo = w);
-        var A = f(P, t);
+        B != null && (A.groupHistoryIndividualMessageInfo = B);
+        var W = h(A, t);
         if (t.message) {
-          var F = o("WAWebE2EProtoParser").parseMsgProto({
+          var q = o("WAWebE2EProtoParser").parseMsgProto({
             messageProtobuf: t.message,
-            message: P,
+            message: A,
             msgContext: "history",
             paymentInfo: t.paymentInfo,
             finalLocation: t.finalLiveLocation,
             quotedPaymentInfo: t.quotedPaymentInfo,
-            bizSource: P.bizSource,
+            bizSource: A.bizSource,
             historyLidPnMappings: n,
+            isUntrustedHistoryBundle: k,
           });
-          return (C(t, F), b(t, F), h(t, F, A), F);
+          return (v(t, q), S(t, q), C(t, q, W), q);
         }
         if (
-          (o(
-            "WAWebParseLimitSharingHistorySyncProto",
-          ).parseLimitSharingFromProtocolHistorySyncMessage(t, P),
+          (f(t, A, k),
           t.messageStubType ===
             o("WAWebProtobufsWeb.pb").WebMessageInfo$StubType
               .SCHEDULED_MESSAGE_DELETED)
         )
-          return _(t, P, S);
-        var O = o("WAWebParseWebMessageInfoUtils").parseMsgStubProto(t, P);
-        return o(
-          "WAWebGroupHistoryStoredHint",
-        ).maybeRestoreGroupHistoryStoredHint(O, t);
+          return g(t, A, L);
+        var U = o("WAWebParseWebMessageInfoUtils").parseMsgStubProto(t, A);
+        return (
+          _(t, U, k),
+          o("WAWebGroupHistoryStoredHint").maybeRestoreGroupHistoryStoredHint(
+            U,
+            t,
+          )
+        );
       }
     }
     function _(e, t, n) {
+      n &&
+        e.messageStubType ===
+          o("WAWebProtobufsWeb.pb").WebMessageInfo$StubType
+            .CHANGE_ACP2_SETTING &&
+        t != null &&
+        o(
+          "WAWebLimitSharingGatingUtils",
+        ).isLimitSharingGroupProtoUpdateEnabled() &&
+        ((t.viewMode = o("WAWebViewMode.flow").ViewModeType.HIDDEN),
+        (t.acp2Setting = void 0));
+    }
+    function f(e, t, n) {
+      (n &&
+        o(
+          "WAWebLimitSharingGatingUtils",
+        ).isLimitSharingGroupProtoUpdateEnabled()) ||
+        o(
+          "WAWebParseLimitSharingHistorySyncProto",
+        ).parseLimitSharingFromProtocolHistorySyncMessage(e, t);
+    }
+    function g(e, t, n) {
       return !n ||
         e.key.fromMe !== !1 ||
         e.key.participant != null ||
@@ -255,21 +282,21 @@ __d(
             viewMode: o("WAWebViewMode.flow").ViewModeType.VISIBLE,
           };
     }
-    function f(e, t) {
-      var n = t.message != null ? g(t) : null;
+    function h(e, t) {
+      var n = t.message != null ? y(t) : null;
       return (n != null && (e.messageSecret = n), n);
     }
-    function g(e) {
+    function y(e) {
       var t = e.messageSecret;
       if (!(t == null || !r("justknobx")._("7525"))) {
         if (t.byteLength !== d) {
-          y("invalid_length");
+          b("invalid_length");
           return;
         }
         return new Uint8Array(t);
       }
     }
-    function h(e, t, n) {
+    function C(e, t, n) {
       var r,
         a,
         i,
@@ -286,13 +313,13 @@ __d(
           ? void 0
           : i.messageSecret) == null &&
         o("WACryptoUtils").uint8ArraysEqual(t.messageSecret, n) &&
-        y("fallback_used");
+        b("fallback_used");
     }
-    function y(e) {
+    function b(e) {
       o("WAWebLoggerUtils").passesSampling(m) &&
         r("WAWebODS").incr("web.history_sync.wmi_message_secret." + e, 1 / m);
     }
-    function C(e, t) {
+    function v(e, t) {
       var n,
         a,
         i,
@@ -351,7 +378,7 @@ __d(
                     ? t.disappearingModeInitiatedByMe
                     : null,
               };
-            (S({
+            (L({
               msgId: f,
               chatId: g,
               revealKeyId: m,
@@ -379,7 +406,7 @@ __d(
         }
       }
     }
-    function b(e, t) {
+    function S(e, t) {
       var n;
       if (e.scheduledMessageMetadata == null) {
         var a = (n = e.message) == null ? void 0 : n.conditionalRevealMessage;
@@ -396,7 +423,7 @@ __d(
                 var d = s.remote,
                   m = s.id;
                 if (!(d == null || m == null)) {
-                  var p = v(d, s.participant),
+                  var p = R(d, s.participant),
                     _ = o("WAWebScheduledMsgOutgoingMsgKey")
                       .buildScheduledMsgIncomingMsgKey(m, d, p)
                       .toString();
@@ -438,14 +465,14 @@ __d(
         }
       }
     }
-    function v(e, t) {
+    function R(e, t) {
       return e.isGroup()
         ? t != null && !o("WAWebUserUtils").isMeAccount(t)
           ? t.toString()
           : null
         : e.toString();
     }
-    async function S(e) {
+    async function L(e) {
       var t = o(
           "WAWebHistorySyncScheduledMsgInnerProtoBuilder",
         ).buildHistorySyncInnerProto({
@@ -474,8 +501,8 @@ __d(
       if (!s) throw r("err")("per-chat scheduled message limit reached");
     }
     ((l.parseWebMessageInfo = p),
-      (l.getWebMessageInfoSecret = g),
-      (l.maybeCountWebMessageInfoSecretFallback = h));
+      (l.getWebMessageInfoSecret = y),
+      (l.maybeCountWebMessageInfoSecretFallback = C));
   },
   98,
 );

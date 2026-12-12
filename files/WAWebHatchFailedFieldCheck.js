@@ -2,6 +2,7 @@ __d(
   "WAWebHatchFailedFieldCheck",
   [
     "WAWebHatchApprovalManager",
+    "WAWebHatchDeliveryPaymentFacts",
     "WAWebHatchDenyOnlyKeys",
     "WAWebHatchFrontendGating",
     "WAWebHatchJsonReaders",
@@ -43,7 +44,7 @@ __d(
       I = [];
     function T() {
       var e = r("WAWebHatchApprovalManager").getPendingApprovals(),
-        t = e.some(X) && Y(),
+        t = e.some(J) && Z(),
         n =
           e.some(function (e) {
             return e.flightCheckout != null;
@@ -57,7 +58,7 @@ __d(
             return e.connectorOrder != null;
           }) && !o("WAWebHatchFrontendGating").isHatchOrderCardsEnabled(),
         l =
-          e.some(Q) &&
+          e.some(Y) &&
           !o(
             "WAWebHatchFrontendGating",
           ).isHatchPurchasePreapprovalCardEnabled(),
@@ -66,7 +67,7 @@ __d(
             return e.reservationCheckout != null;
           }) && !o("WAWebHatchFrontendGating").isHatchReservationCardEnabled(),
         u =
-          e.some(H) &&
+          e.some(z) &&
           !o("WAWebHatchFrontendGating").isHatchBookingCardsEnabled(),
         c = o("WAWebHatchDenyOnlyKeys").readHatchDenyOnlyKeys().raw;
       return (
@@ -131,27 +132,27 @@ __d(
         a = r.some(function (e) {
           return e.connectorOrder != null;
         })
-          ? r.flatMap(F)
+          ? r.flatMap(O)
           : r,
         i = a.some(function (e) {
           return e.reservationCheckout != null;
         })
-          ? a.flatMap(q)
+          ? a.flatMap(V)
           : a,
-        l = i.some(G) ? i.flatMap(U) : i;
-      return !l.some(X) && !l.some(Q)
+        l = i.some(j) ? i.flatMap(H) : i;
+      return !l.some(J) && !l.some(Y)
         ? l
         : l.flatMap(function (t) {
             var n, r;
             if (
-              Q(t) &&
+              Y(t) &&
               !o(
                 "WAWebHatchFrontendGating",
               ).isHatchPurchasePreapprovalCardEnabled()
             )
-              return K(t);
-            if (!X(t) || !Y()) return [t];
-            var a = j(t, "variant_unknown");
+              return X(t);
+            if (!J(t) || !Z()) return [t];
+            var a = Q(t, "variant_unknown");
             if (a.decisionOptions.length === 0) return [];
             var i = t.credentialSelection,
               l = t.shopifyCheckout,
@@ -226,22 +227,31 @@ __d(
           : babelHelpers.extends({}, e, { isExclusive: !0 });
       var t = e.flightCheckout,
         n = babelHelpers.objectWithoutPropertiesLoose(e, c);
-      return babelHelpers.extends({}, n, j(e, "gate_off"));
+      return babelHelpers.extends({}, n, Q(e, "gate_off"));
     }
     function A(e) {
-      if (e.deliveryCheckout == null) return e;
-      if (o("WAWebHatchFrontendGating").isHatchOrderCardsEnabled())
+      var t = e.deliveryCheckout;
+      if (t == null) return e;
+      var n = F(t);
+      if (n == null)
         return e.isExclusive
           ? e
           : babelHelpers.extends({}, e, { isExclusive: !0 });
-      var t = e.deliveryCheckout,
-        n = babelHelpers.objectWithoutPropertiesLoose(e, d);
-      return babelHelpers.extends({}, n, j(e, "gate_off"));
+      var r = e.deliveryCheckout,
+        o = babelHelpers.objectWithoutPropertiesLoose(e, d);
+      return babelHelpers.extends({}, o, Q(e, n));
     }
     function F(e) {
+      return o("WAWebHatchFrontendGating").isHatchOrderCardsEnabled()
+        ? o("WAWebHatchDeliveryPaymentFacts").hatchDeliveryHasPaymentRow(e)
+          ? null
+          : "missing_facts"
+        : "gate_off";
+    }
+    function O(e) {
       var t = e.connectorOrder;
       if (t == null) return [e];
-      if (o("WAWebHatchFrontendGating").isHatchOrderCardsEnabled() && O(t))
+      if (o("WAWebHatchFrontendGating").isHatchOrderCardsEnabled() && B(t))
         return [
           e.isExclusive ? e : babelHelpers.extends({}, e, { isExclusive: !0 }),
         ];
@@ -255,9 +265,9 @@ __d(
         ];
       var r = e.connectorOrder,
         a = babelHelpers.objectWithoutPropertiesLoose(e, m);
-      return [babelHelpers.extends({}, a, j(e, "gate_off"))];
+      return [babelHelpers.extends({}, a, Q(e, "gate_off"))];
     }
-    function O(e) {
+    function B(e) {
       var t,
         n,
         r = e.cardLast4 != null || e.paymentLabel != null,
@@ -268,17 +278,20 @@ __d(
         r &&
         o &&
         e.fulfillments.every(function (t) {
-          return W(e, t);
+          return q(e, t);
         })
       );
     }
-    var B = 3;
-    function W(e, t) {
-      if (e.version !== B && t.method !== "pickup") return !0;
-      var n = t.arrivals.length > 0 || t.window != null;
-      return t.address != null && n;
+    var W = 3;
+    function q(e, t) {
+      return e.version !== W && t.method !== "pickup"
+        ? !0
+        : t.address != null && (t.method === "delivery" || U(t));
     }
-    function q(e) {
+    function U(e) {
+      return e.arrivals.length > 0 || e.window != null;
+    }
+    function V(e) {
       if (e.reservationCheckout == null) return [e];
       if (
         o("WAWebHatchTypedReservationDrawing").canDrawHatchTypedReservation(e)
@@ -297,7 +310,7 @@ __d(
         babelHelpers.extends(
           {},
           a,
-          j(
+          Q(
             e,
             o("WAWebHatchFrontendGating").isHatchReservationCardEnabled()
               ? "missing_facts"
@@ -306,8 +319,8 @@ __d(
         ),
       ];
     }
-    function U(e) {
-      var t = G(e) ? V(e) : null;
+    function H(e) {
+      var t = j(e) ? G(e) : null;
       if (t == null) return [e];
       var n = e.decisionOptions.filter(function (e) {
         return g.has(e.kind);
@@ -324,7 +337,7 @@ __d(
         }),
       ];
     }
-    function V(e) {
+    function G(e) {
       var t = e.shopifyCheckout;
       return (t == null ? void 0 : t.booking) == null &&
         (t == null ? void 0 : t.bookingNotDecoded) !== !0
@@ -333,7 +346,7 @@ __d(
           ? null
           : "gate_off";
     }
-    function H(e) {
+    function z(e) {
       var t = e.shopifyCheckout;
       return (
         t != null &&
@@ -341,21 +354,21 @@ __d(
         (t.booking != null || t.bookingNotDecoded === !0)
       );
     }
-    function G(e) {
+    function j(e) {
       var t = e.shopifyCheckout;
       return (
         t != null &&
         e.reservationCheckout == null &&
-        (t.booking != null || t.bookingNotDecoded === !0 || z(e))
+        (t.booking != null || t.bookingNotDecoded === !0 || K(e))
       );
     }
-    function z(e) {
+    function K(e) {
       var t;
       return h.has(
         ((t = e.checkoutProvider) != null ? t : "").trim().toLowerCase(),
       );
     }
-    function j(e, t) {
+    function Q(e, t) {
       var n,
         r = e.decisionOptions.filter(function (e) {
           return g.has(e.kind);
@@ -367,7 +380,7 @@ __d(
           }
         : { decisionOptions: r };
     }
-    function K(e) {
+    function X(e) {
       var t,
         n = e.decisionOptions.filter(function (e) {
           return e.kind === "deny";
@@ -385,17 +398,17 @@ __d(
           : babelHelpers.extends({}, o, { decisionOptions: n }),
       ];
     }
-    function Q(e) {
+    function Y(e) {
       return e.purchasePreapproval != null;
     }
-    function X(e) {
+    function J(e) {
       var t = e.shopifyCheckout;
       return (
         (t == null ? void 0 : t.hasUnknownBookingCardKeys) === !0 ||
         (t == null ? void 0 : t.bookingNotDecoded) === !0
       );
     }
-    function Y() {
+    function Z() {
       return (
         o("WAWebHatchFrontendGating").isHatchBookingCardsEnabled() &&
         (!o("WAWebHatchDenyOnlyKeys").readHatchDenyOnlyKeys().isAllOff ||

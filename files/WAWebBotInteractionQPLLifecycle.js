@@ -3,6 +3,7 @@ __d(
   [
     "WAWebBotGenTypingIndicatorMsg",
     "WAWebBotInteractionQPLClock",
+    "WAWebBotInteractionQPLEvents",
     "WAWebBotInteractionQPLResponsePhases",
     "WAWebBotInteractionQPLUploads",
     "WAWebBotTypes",
@@ -18,12 +19,17 @@ __d(
         upload_failure: "MEDIA_UPLOAD_FAILED",
       },
       s = 600 * 1e3,
-      u = 512,
-      c = new Set(),
-      d = new Map();
-    function m(e) {
+      u = 5e3,
+      c = 512,
+      d = new Set(),
+      m = new Map();
+    function p(e) {
       var t = e.requestKey;
-      if (!(d.has(t) || c.has(t))) {
+      if (!m.has(t)) {
+        if (d.has(t)) {
+          o("WAWebBotInteractionQPLEvents").markBotInteractionRequestEnded(t);
+          return;
+        }
         var n = o(
             "WAWebBotInteractionQPLClock",
           ).getBotInteractionEventTimestamp(),
@@ -35,6 +41,7 @@ __d(
         var a = {
           collectionKey: e.collectionKey,
           flow: r,
+          isDeadlineFromArrival: !1,
           latestActivityTimestamp: null,
           progressReceived: !1,
           responsePhases: o(
@@ -43,32 +50,41 @@ __d(
           responseReceived: !1,
           requestAcked: !1,
           requestSent: !1,
+          startTimestamp:
+            n != null
+              ? n
+              : o(
+                  "WAWebBotInteractionQPLClock",
+                ).captureBotInteractionEventTime().timestamp,
           timeoutDeadline: null,
           timeoutId: null,
           uploads: o(
             "WAWebBotInteractionQPLUploads",
           ).createBotInteractionQplUploads(e.expectedMediaCount),
         };
-        (d.set(t, a),
+        (m.set(t, a),
           o("WAWebBotInteractionQPLUploads").rememberCollectionRequestKey({
             collectionKey: e.collectionKey,
             expectedMediaCount: e.expectedMediaCount,
             requestKey: t,
           }),
-          A(t, a));
+          O(t, a));
       }
     }
-    function p(e) {
+    function _(e) {
+      return m.has(e);
+    }
+    function f(e) {
       var t = e.collectionKey,
         n = e.uploadRequestKey,
-        r = D({ collectionKey: t, uploadRequestKey: n });
+        r = $({ collectionKey: t, uploadRequestKey: n });
       if (r != null) {
         var a = o("WAWebBotInteractionQPLUploads").claimUploadStart(
           r.interaction.uploads,
           r.uploadRequestKey,
         );
         a == null ||
-          !A(r.requestKey, r.interaction) ||
+          O(r.requestKey, r.interaction) == null ||
           (a.isFirstUpload &&
             r.interaction.flow.addPoint("MEDIA_UPLOAD_START", void 0, {
               timestamp: o(
@@ -77,128 +93,136 @@ __d(
             }));
       }
     }
-    function _(e) {
+    function g(e) {
       var t = e.collectionKey,
         n = e.uploadRequestKey,
-        r = D({ collectionKey: t, uploadRequestKey: n });
+        r = $({ collectionKey: t, uploadRequestKey: n });
       r == null ||
         !o("WAWebBotInteractionQPLUploads").claimUploadEnd(
           r.interaction.uploads,
           r.uploadRequestKey,
         ) ||
-        !A(r.requestKey, r.interaction) ||
+        O(r.requestKey, r.interaction) == null ||
         r.interaction.flow.addPoint("MEDIA_UPLOAD_END", void 0, {
           timestamp: o(
             "WAWebBotInteractionQPLClock",
           ).getBotInteractionEventTimestamp(),
         });
     }
-    function f(e) {
+    function h(e) {
       var t = e.collectionKey,
         n = e.failReason,
         r = e.requestKey,
-        o = D({ collectionKey: t, uploadRequestKey: r });
+        o = $({ collectionKey: t, uploadRequestKey: r });
       if (o != null) {
         var a = o.interaction.requestAcked;
         (a && o.requestKey === r) ||
-          (E(o.requestKey, { failReason: n, outcome: "send_failure" }),
-          a || c.delete(o.requestKey));
+          (I(o.requestKey, { failReason: n, outcome: "send_failure" }),
+          a || d.delete(o.requestKey));
       }
     }
-    function g(e) {
+    function y(e) {
       var t = e.collectionKey,
         n = e.failReason,
         r = e.uploadRequestKey;
-      E(T({ collectionKey: t, uploadRequestKey: r }), {
+      I(x({ collectionKey: t, uploadRequestKey: r }), {
         failReason: n,
         outcome: "upload_failure",
       });
     }
-    function h(e) {
+    function C(e) {
       var t = e.cancelReason,
         n = e.collectionKey,
         r = e.uploadRequestKey;
-      k(T({ collectionKey: n, uploadRequestKey: r }), { cancelReason: t });
+      T(x({ collectionKey: n, uploadRequestKey: r }), { cancelReason: t });
     }
-    function y(e) {
-      var t = d.get(e);
+    function b(e) {
+      var t = m.get(e);
       t == null ||
         t.requestSent ||
         ((t.requestSent = !0),
-        A(e, t) &&
+        O(e, t) != null &&
           t.flow.addPoint("REQUEST_PREPARED", void 0, {
             timestamp: o(
               "WAWebBotInteractionQPLClock",
             ).getBotInteractionEventTimestamp(),
           }));
     }
-    function C(e, t) {
+    function v(e, t) {
       var n = t === void 0 ? {} : t,
         r = n.isAccepted,
         a = r === void 0 ? !0 : r,
-        i = d.get(e);
+        i = m.get(e);
       i == null ||
         i.requestAcked ||
         ((i.requestAcked = a),
-        A(e, i) &&
+        O(e, i) != null &&
           i.flow.addPoint("REQUEST_RECV", void 0, {
             timestamp: o(
               "WAWebBotInteractionQPLClock",
             ).getBotInteractionEventTimestamp(),
           }));
     }
-    function b(e) {
-      if (e != null) {
-        var t = d.get(e);
-        t != null && (A(e, t), (t.progressReceived = !0));
-      }
-    }
-    function v(e, t) {
-      var n = t === void 0 ? {} : t,
-        r = n.phase;
-      if (e != null) {
-        var a = d.get(e);
-        a != null &&
-          (!A(e, a) ||
-            a.responseReceived ||
-            ((a.responseReceived = !0),
-            r != null &&
-              $(a, r) &&
-              a.flow.addPointLocal("FIRST_RESPONSE", void 0, {
-                timestamp: o(
-                  "WAWebBotInteractionQPLClock",
-                ).getBotInteractionEventTimestamp(),
-              })));
-      }
-    }
     function S(e, t) {
-      var n = t.getAnnotations,
-        r = t.phase;
-      if ((v(e, { phase: r }), !(e == null || r == null))) {
-        var a = d.get(e);
-        if (a != null) {
-          var i = o("WAWebBotInteractionQPLResponsePhases").claimResponsePoint(
-            a.responsePhases,
-            r,
-          );
-          i != null &&
-            (a.flow.addPointLocal(i.pointName, n(i.point), {
-              timestamp: o(
-                "WAWebBotInteractionQPLClock",
-              ).getBotInteractionEventTimestamp(),
-            }),
-            x(a, i.point, r),
-            o(
-              "WAWebBotInteractionQPLResponsePhases",
-            ).maybeRecordTerminalResponsePhase(a.responsePhases, r));
-        }
+      var n = t === void 0 ? {} : t,
+        r = n.timestamp;
+      if (e != null) {
+        var o = m.get(e);
+        o != null && (O(e, o, { timestamp: r }), (o.progressReceived = !0));
       }
     }
     function R(e, t) {
+      var n = t === void 0 ? {} : t,
+        r = n.phase,
+        o = n.timestamp;
+      if (e != null) {
+        var a = m.get(e);
+        if (a != null) {
+          var i = O(e, a, { timestamp: o });
+          i == null ||
+            a.responseReceived ||
+            ((a.responseReceived = !0),
+            r != null &&
+              N(a, r) &&
+              a.flow.addPointLocal("FIRST_RESPONSE", void 0, { timestamp: i }));
+        }
+      }
+    }
+    function L(e, t) {
+      var n = t.getAnnotations,
+        r = t.phase,
+        a = t.timestamp;
+      if ((R(e, { phase: r, timestamp: a }), !(e == null || r == null))) {
+        var i = m.get(e);
+        if (i != null) {
+          var l = o("WAWebBotInteractionQPLResponsePhases").claimResponsePoint(
+            i.responsePhases,
+            r,
+          );
+          l != null &&
+            (i.flow.addPointLocal(l.pointName, n(l.point), {
+              timestamp: q({ interaction: i, timestamp: a }),
+            }),
+            P(i, l.point, r),
+            o(
+              "WAWebBotInteractionQPLResponsePhases",
+            ).maybeRecordTerminalResponsePhase(i.responsePhases, r));
+        }
+      }
+    }
+    function E(e, t) {
       var n = t.responsePhase;
       if (!(e == null || n == null)) {
-        var r = d.get(e);
-        if (r != null && !F({ interaction: r, requestKey: e })) {
+        var r = m.get(e);
+        if (
+          r != null &&
+          !B({
+            eventTimestamp: q({ interaction: r }),
+            hasArrivalTime: !1,
+            interaction: r,
+            requestKey: e,
+          })
+        ) {
           var a = o("WAWebBotInteractionQPLResponsePhases").claimRenderEnd(
             r.responsePhases,
             n,
@@ -209,57 +233,56 @@ __d(
                 "WAWebBotInteractionQPLClock",
               ).getBotInteractionEventTimestamp(),
             }),
-            a.isTerminal && P(e));
+            a.isTerminal && M(e));
         }
       }
     }
-    function L(e, t) {
+    function k(e, t) {
       var n = t.getAnnotations,
         r = t.isVisible,
         a = t.reason,
-        i = t.responsePhase;
-      if ((v(e, { phase: i }), !(e == null || i == null))) {
-        var l = d.get(e);
-        if (l != null) {
-          var s = o("WAWebBotInteractionQPLResponsePhases").claimResponsePoint(
-            l.responsePhases,
-            i,
-          );
-          (s != null &&
-            l.flow.addPointLocal(s.pointName, n(s.point), {
-              timestamp: o(
-                "WAWebBotInteractionQPLClock",
-              ).getBotInteractionEventTimestamp(),
-            }),
+        i = t.responsePhase,
+        l = t.timestamp;
+      if ((R(e, { phase: i, timestamp: l }), !(e == null || i == null))) {
+        var s = m.get(e);
+        if (s != null) {
+          var u = q({ interaction: s, timestamp: l }),
+            c = o("WAWebBotInteractionQPLResponsePhases").claimResponsePoint(
+              s.responsePhases,
+              i,
+            );
+          (c != null &&
+            s.flow.addPointLocal(c.pointName, n(c.point), { timestamp: u }),
             o("WAWebBotInteractionQPLResponsePhases").isTerminalResponsePhase(
               i,
             ) &&
-              ((l.responsePhases.terminalResponsePhase = i),
-              l.flow.addPointLocal(
+              ((s.responsePhases.terminalResponsePhase = i),
+              s.flow.addPointLocal(
                 o(
                   "WAWebBotInteractionQPLResponsePhases",
                 ).getRenderUnavailablePointName(i),
                 { string: { reason: a } },
-                {
-                  timestamp: o(
-                    "WAWebBotInteractionQPLClock",
-                  ).getBotInteractionEventTimestamp(),
-                },
+                { timestamp: u },
               ),
               r
-                ? M(e, { failReason: a, outcome: "response_without_render" })
-                : N(e)));
+                ? A(e, {
+                    failReason: a,
+                    outcome: "response_without_render",
+                    timestamp: l,
+                  })
+                : w(e, { timestamp: l })));
         }
       }
     }
-    function E(e, t) {
+    function I(e, t) {
       var n = t.failReason,
-        r = t.outcome;
-      M(e, { failReason: n, outcome: r });
+        r = t.outcome,
+        o = t.timestamp;
+      A(e, { failReason: n, outcome: r, timestamp: o });
     }
-    function k(e, t) {
+    function T(e, t) {
       var n = t.cancelReason,
-        r = B(e);
+        r = V(e);
       r == null ||
         r.flow.endCancel(
           void 0,
@@ -271,13 +294,13 @@ __d(
           },
         );
     }
-    function I(e) {
-      for (var t of d.keys()) k(t, { cancelReason: e });
+    function D(e) {
+      for (var t of m.keys()) T(t, { cancelReason: e });
     }
-    function T(e) {
+    function x(e) {
       var t = e.collectionKey,
         n = e.uploadRequestKey,
-        r = D({ collectionKey: t, uploadRequestKey: n });
+        r = $({ collectionKey: t, uploadRequestKey: n });
       return r != null &&
         o("WAWebBotInteractionQPLUploads").canFailUpload(
           r.interaction.uploads,
@@ -286,20 +309,20 @@ __d(
         ? r.requestKey
         : null;
     }
-    function D(e) {
+    function $(e) {
       var t = e.collectionKey,
         n = e.uploadRequestKey,
         r =
-          d.has(n) || t == null
+          m.has(n) || t == null
             ? n
             : o("WAWebBotInteractionQPLUploads").getCollectionRequestKey(t);
       if (r == null) return null;
-      var a = d.get(r);
+      var a = m.get(r);
       return a == null
         ? null
         : { interaction: a, requestKey: r, uploadRequestKey: n };
     }
-    function x(e, t, n) {
+    function P(e, t, n) {
       var r = o(
         "WAWebBotInteractionQPLResponsePhases",
       ).claimRenderStartPointName(e.responsePhases, t, n);
@@ -310,13 +333,13 @@ __d(
           ).getBotInteractionEventTimestamp(),
         });
     }
-    function $(e, t) {
+    function N(e, t) {
       return e.progressReceived
         ? t === o("WAWebBotTypes").BotMsgEditType.INNER
         : o("WAWebBotInteractionQPLResponsePhases").isStreamingResponsePhase(t);
     }
-    function P(e) {
-      var t = W(e);
+    function M(e) {
+      var t = H(e);
       t == null ||
         t.flow.endSuccess(
           { string: { outcome: "rendered_success" } },
@@ -327,34 +350,30 @@ __d(
           },
         );
     }
-    function N(e) {
-      var t = W(e);
-      t == null ||
-        t.flow.endSuccess(
+    function w(e, t) {
+      var n = t.timestamp,
+        r = H(e);
+      r != null &&
+        r.flow.endSuccess(
           { string: { outcome: "received_not_visible" } },
-          {
-            timestamp: o(
-              "WAWebBotInteractionQPLClock",
-            ).getBotInteractionEventTimestamp(),
-          },
+          { timestamp: q({ interaction: r, timestamp: n }) },
         );
     }
-    function M(t, n) {
+    function A(t, n) {
       var r = n.failReason,
-        a = n.outcome,
-        i = B(t);
+        o = n.outcome,
+        a = n.timestamp,
+        i = V(t, { timestamp: a });
       i != null &&
-        (i.flow.addAnnotations({ string: { outcome: a } }),
-        i.flow.endFailWithError(e[a], r, void 0, {
-          timestamp: o(
-            "WAWebBotInteractionQPLClock",
-          ).getBotInteractionEventTimestamp(),
+        (i.flow.addAnnotations({ string: { outcome: o } }),
+        i.flow.endFailWithError(e[o], r, void 0, {
+          timestamp: q({ interaction: i, timestamp: a }),
         }));
     }
-    function w(e, t, n) {
+    function F(e, t, n) {
       var r = n.timestamp;
-      if (d.get(e) === t) {
-        var o = W(e);
+      if (m.get(e) === t) {
+        var o = H(e);
         o != null &&
           (o.flow.addPoint(
             o.responsePhases.terminalResponsePhase == null
@@ -369,64 +388,99 @@ __d(
           ));
       }
     }
-    function A(e, t) {
-      var n, r;
-      if (F({ interaction: t, requestKey: e })) return !1;
-      t.timeoutId != null && self.clearTimeout(t.timeoutId);
-      var a = o("WAWebBotInteractionQPLClock").captureBotInteractionEventTime()
+    function O(e, t, n) {
+      var r,
+        a = n === void 0 ? {} : n,
+        i = a.timestamp,
+        l = o("WAWebBotInteractionQPLClock").captureBotInteractionEventTime()
           .timestamp,
-        i =
-          (n = o(
-            "WAWebBotInteractionQPLClock",
-          ).getBotInteractionEventTimestamp()) != null
-            ? n
-            : a,
-        l = Math.max((r = t.latestActivityTimestamp) != null ? r : -1 / 0, i);
-      t.latestActivityTimestamp = l;
-      var s = l + O(t);
+        s = q({ interaction: t, now: l, timestamp: i });
+      if (
+        B({
+          eventTimestamp: s,
+          hasArrivalTime: i != null,
+          interaction: t,
+          requestKey: e,
+        })
+      )
+        return null;
+      t.timeoutId != null && self.clearTimeout(t.timeoutId);
+      var c = Math.max((r = t.latestActivityTimestamp) != null ? r : -1 / 0, s);
+      t.latestActivityTimestamp = c;
+      var d = c + U(t);
       return (
-        (t.timeoutDeadline = s),
+        (t.timeoutDeadline = d),
+        (t.isDeadlineFromArrival = i != null),
         (t.timeoutId = self.setTimeout(
           function () {
-            w(e, t, { timestamp: s });
+            F(e, t, { timestamp: d });
           },
-          Math.max(0, s - a),
+          Math.max(0, d + u - l),
         )),
-        !0
+        s
       );
     }
-    function F(e) {
+    function B(e) {
+      var t = e.eventTimestamp,
+        n = e.hasArrivalTime,
+        r = e.interaction,
+        o = e.requestKey,
+        a = r.timeoutDeadline;
+      return a == null || t < a + W({ hasArrivalTime: n, interaction: r })
+        ? !1
+        : (F(o, r, { timestamp: a }), !0);
+    }
+    function W(e) {
+      var t = e.hasArrivalTime,
+        n = e.interaction;
+      return t || !n.isDeadlineFromArrival ? 0 : u;
+    }
+    function q(e) {
       var t,
         n = e.interaction,
-        r = e.requestKey,
-        a = n.timeoutDeadline,
-        i =
+        r = e.now,
+        a =
+          r === void 0
+            ? o("WAWebBotInteractionQPLClock").captureBotInteractionEventTime()
+                .timestamp
+            : r,
+        i = e.timestamp,
+        l =
           (t = o(
             "WAWebBotInteractionQPLClock",
           ).getBotInteractionEventTimestamp()) != null
             ? t
-            : o("WAWebBotInteractionQPLClock").captureBotInteractionEventTime()
-                .timestamp;
-      return a == null || i < a ? !1 : (w(r, n, { timestamp: a }), !0);
+            : a;
+      return i == null ? l : Math.min(Math.max(i, n.startTimestamp), l);
     }
-    function O(e) {
+    function U(e) {
       return o("WAWebBotInteractionQPLUploads").hasPendingUploads(e.uploads)
         ? s
         : o("WAWebBotGenTypingIndicatorMsg").getBotTypingIndicatorTimeout();
     }
-    function B(e) {
-      var t = e == null ? null : d.get(e);
-      return e == null || t == null || F({ interaction: t, requestKey: e })
+    function V(e, t) {
+      var n = t === void 0 ? {} : t,
+        r = n.timestamp,
+        o = e == null ? null : m.get(e);
+      return e == null ||
+        o == null ||
+        B({
+          eventTimestamp: q({ interaction: o, timestamp: r }),
+          hasArrivalTime: r != null,
+          interaction: o,
+          requestKey: e,
+        })
         ? null
-        : W(e);
+        : H(e);
     }
-    function W(e) {
+    function H(e) {
       if (e == null) return null;
-      var t = d.get(e);
+      var t = m.get(e);
       return t == null
         ? null
-        : (d.delete(e),
-          q(e),
+        : (m.delete(e),
+          o("WAWebBotInteractionQPLEvents").markBotInteractionRequestEnded(e),
+          G(e),
           o("WAWebBotInteractionQPLUploads").clearCollectionRequestKey({
             collectionKey: t.collectionKey,
             requestKey: e,
@@ -434,29 +488,30 @@ __d(
           t.timeoutId != null && self.clearTimeout(t.timeoutId),
           t);
     }
-    function q(e) {
-      if (c.size >= u) {
-        var t = c.values().next().value;
-        t != null && c.delete(t);
+    function G(e) {
+      if (d.size >= c) {
+        var t = d.values().next().value;
+        t != null && d.delete(t);
       }
-      c.add(e);
+      d.add(e);
     }
-    ((l.maybeStartBotInteractionQplLifecycle = m),
-      (l.markBotInteractionQplUploadStart = p),
-      (l.markBotInteractionQplUploadEnd = _),
-      (l.failBotInteractionQplRequest = f),
-      (l.failBotInteractionQplUpload = g),
-      (l.cancelBotInteractionQplUpload = h),
-      (l.markBotInteractionQplRequestSent = y),
-      (l.markBotInteractionQplRequestAck = C),
-      (l.markBotInteractionQplProgressReceived = b),
-      (l.markBotInteractionQplResponseReceived = v),
-      (l.markBotInteractionQplResponsePoint = S),
-      (l.markBotInteractionQplRenderEnd = R),
-      (l.markBotInteractionQplRenderUnavailable = L),
-      (l.failBotInteractionQpl = E),
-      (l.cancelBotInteractionQpl = k),
-      (l.cancelAllBotInteractionQplLifecycles = I));
+    ((l.maybeStartBotInteractionQplLifecycle = p),
+      (l.hasBotInteractionQplLifecycle = _),
+      (l.markBotInteractionQplUploadStart = f),
+      (l.markBotInteractionQplUploadEnd = g),
+      (l.failBotInteractionQplRequest = h),
+      (l.failBotInteractionQplUpload = y),
+      (l.cancelBotInteractionQplUpload = C),
+      (l.markBotInteractionQplRequestSent = b),
+      (l.markBotInteractionQplRequestAck = v),
+      (l.markBotInteractionQplProgressReceived = S),
+      (l.markBotInteractionQplResponseReceived = R),
+      (l.markBotInteractionQplResponsePoint = L),
+      (l.markBotInteractionQplRenderEnd = E),
+      (l.markBotInteractionQplRenderUnavailable = k),
+      (l.failBotInteractionQpl = I),
+      (l.cancelBotInteractionQpl = T),
+      (l.cancelAllBotInteractionQplLifecycles = D));
   },
   98,
 );

@@ -556,6 +556,10 @@ __d(
         return "/spaces/share/" + n;
       },
       SPACES_CATALOG: "/spaces/v2",
+      WALLET_PAYMENT_VERIFICATION_CALLBACK:
+        "/api/wallet/payment-verification/callback",
+      WALLET_PAYMENT_VERIFICATION_START:
+        "/api/wallet/payment-verification/start",
       WORKSPACE_DELETE: "/fs/delete",
       WORKSPACE_LIBRARY: "/fs/library",
       WORKSPACE_RAW: function (t) {

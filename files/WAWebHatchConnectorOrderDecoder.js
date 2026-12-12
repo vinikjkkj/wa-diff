@@ -4,20 +4,24 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = new Set([2, 3]),
-      s = 3,
-      u = "provider_account",
-      c = 200,
-      d = 1e6,
-      m = 20,
-      p = 16,
-      _ = 2048,
-      f = 30;
-    function g(e, t) {
+      s = 2,
+      u = 3,
+      c = "instacart",
+      d = 32,
+      m = 2e3,
+      p = "provider_account",
+      _ = 200,
+      f = 1e6,
+      g = 20,
+      h = 16,
+      y = 2048,
+      C = 30;
+    function b(e, t) {
       return o("WAWebHatchJsonReaders").decodeOrNull(function () {
-        return h(e, t);
+        return v(e, t);
       });
     }
-    function h(t, n) {
+    function v(t, n) {
       var r = o("WAWebHatchJsonReaders").optText(n, "display_name"),
         a = o("WAWebHatchJsonReaders").readField(
           t,
@@ -25,7 +29,7 @@ __d(
         ),
         i = o("WAWebHatchJsonReaders").readField(a, "version");
       if (r == null || typeof i != "number" || !e.has(i)) return null;
-      var l = W(a, n, i);
+      var l = K(a, n, i);
       if (l == null) return null;
       var s = l.consent,
         u = l.fulfillments,
@@ -46,51 +50,83 @@ __d(
           var t = e[1];
           return t;
         }),
+        itemsFooter: L(t, a, i, "items_footer"),
         legalUrls: d,
         limitNote: o("WAWebHatchJsonReaders").optText(a, "limit_note"),
         merchant: r,
+        originalTotal: S(t, a, i),
         paymentFromProviderAccount: m.fromProviderAccount,
         paymentLabel: m.label,
+        priceDetailsFooter: R(t, a, i),
         priceLines: p,
-        substitutions: k(a),
+        substitutions: M(a),
         total: _,
         totalNote: o("WAWebHatchJsonReaders").optText(a, "total_note"),
         version: i,
       };
     }
-    var y = 200,
-      C = m + 1,
-      b = c + y,
-      v = "total";
-    function S(e) {
+    function S(e, t, n) {
+      if (!E(e, n)) return null;
+      var r = o("WAWebHatchJsonReaders").optString(t, "original_total");
+      if (r == null) return null;
+      var a = o("WAWebHatchJsonReaders").trimToNull(r);
+      if (a == null || Array.from(r).length > d)
+        throw new (o("WAWebHatchJsonReaders").HatchMalformedJsonError)();
+      return a;
+    }
+    function R(e, t, n) {
+      var r = L(e, t, n, "price_details_footer");
+      return r === o("WAWebHatchJsonReaders").optText(t, "total_note")
+        ? null
+        : r;
+    }
+    function L(e, t, n, r) {
+      if (!E(e, n)) return null;
+      var a = o("WAWebHatchJsonReaders").optString(t, r);
+      if (a != null && Array.from(a).length > m)
+        throw new (o("WAWebHatchJsonReaders").HatchMalformedJsonError)();
+      return o("WAWebHatchJsonReaders").trimToNull(a != null ? a : "");
+    }
+    function E(e, t) {
+      var n = o("WAWebHatchJsonReaders").readField(
+        o("WAWebHatchJsonReaders").readField(e, "connector_payload"),
+        "host",
+      );
+      return t === s && n === c;
+    }
+    var k = 200,
+      I = g + 1,
+      T = _ + k,
+      D = "total";
+    function x(e) {
       return o("WAWebHatchJsonReaders").optList(
         e,
         "price_lines",
-        y,
+        k,
         function (e) {
           return {
             amount: o("WAWebHatchJsonReaders").requireText(e, "amount"),
-            info: L(e, !1),
-            kind: I(e),
-            label: K(e, "label"),
+            info: P(e, !1),
+            kind: w(e),
+            label: ne(e, "label"),
           };
         },
       );
     }
-    function R(e) {
+    function $(e) {
       var t = o("WAWebHatchJsonReaders").readField(e, "pricing");
       if (
         t == null ||
         o("WAWebHatchJsonReaders").requireText(t, "status") !== "quoted"
       )
         return null;
-      var n = o("WAWebHatchJsonReaders").optList(t, "lines", y, function (e) {
+      var n = o("WAWebHatchJsonReaders").optList(t, "lines", k, function (e) {
         return {
           amount: o("WAWebHatchJsonReaders").requireText(
             o("WAWebHatchJsonReaders").readField(e, "amount"),
             "formatted",
           ),
-          info: L(e, !0),
+          info: P(e, !0),
           kind: null,
           label: o("WAWebHatchJsonReaders").requireText(e, "label"),
         };
@@ -105,24 +141,24 @@ __d(
             ),
           };
     }
-    function L(e, t) {
+    function P(e, t) {
       var n = o("WAWebHatchJsonReaders").readField(e, "info");
       if (n == null) return null;
-      var r = E(n, "body"),
-        a = E(n, "title");
+      var r = N(n, "body"),
+        a = N(n, "title");
       if (r == null || a == null) {
         if (t) throw new (o("WAWebHatchJsonReaders").HatchMalformedJsonError)();
         return null;
       }
       return { body: r, title: a };
     }
-    function E(e, t) {
+    function N(e, t) {
       var n = o("WAWebHatchJsonReaders").readField(e, t);
       return typeof n == "string"
         ? o("WAWebHatchJsonReaders").trimToNull(n)
         : null;
     }
-    function k(e) {
+    function M(e) {
       var t = o("WAWebHatchJsonReaders").readField(e, "substitutions"),
         n = o("WAWebHatchJsonReaders").readField(t, "enabled");
       if (!o("WAWebHatchJsonReaders").isObject(t) || typeof n != "boolean")
@@ -138,7 +174,7 @@ __d(
         ),
       };
     }
-    function I(e) {
+    function w(e) {
       var t = (function (e) {
         return e === "discount"
           ? "discount"
@@ -156,7 +192,7 @@ __d(
         throw new (o("WAWebHatchJsonReaders").HatchMalformedJsonError)();
       return t;
     }
-    function T(e, t) {
+    function A(e, t) {
       var n = o("WAWebHatchJsonReaders").readField(
         e,
         "request_preview_document",
@@ -166,7 +202,7 @@ __d(
         o("WAWebHatchJsonReaders").optBool(n, "truncated") === !0
       )
         return !1;
-      var r = o("WAWebHatchJsonReaders").optList(n, "blocks", C, function (e) {
+      var r = o("WAWebHatchJsonReaders").optList(n, "blocks", I, function (e) {
           return e;
         }),
         a = [];
@@ -174,25 +210,25 @@ __d(
         for (var l of o("WAWebHatchJsonReaders").optList(
           i,
           "rows",
-          b,
+          T,
           function (e) {
             return e;
           },
         ))
-          o("WAWebHatchJsonReaders").readField(l, "key") === v &&
+          o("WAWebHatchJsonReaders").readField(l, "key") === D &&
             a.push(o("WAWebHatchJsonReaders").optText(l, "value"));
       return a.length === 1 && a[0] === t;
     }
-    var D = new Set(["\\", "[", "]"]),
-      x = new Set(["privacy_policy", "return_policy", "terms_of_service"]),
-      $ = 3,
-      P = 4096,
-      N = 64;
-    function M(e) {
+    var F = new Set(["\\", "[", "]"]),
+      O = new Set(["privacy_policy", "return_policy", "terms_of_service"]),
+      B = 3,
+      W = 4096,
+      q = 64;
+    function U(e) {
       var t = o("WAWebHatchJsonReaders").optList(
           e,
           "legal_links",
-          $,
+          B,
           function (e) {
             return e;
           },
@@ -202,7 +238,7 @@ __d(
         var a = o("WAWebHatchJsonReaders").requireText(r, "role"),
           i = o("WAWebHatchJsonReaders").requireText(r, "url");
         if (
-          !x.has(a) ||
+          !O.has(a) ||
           n[a] != null ||
           o("WAWebHatchUrl").toHttpsUrl(i) == null
         )
@@ -211,23 +247,23 @@ __d(
       }
       return n;
     }
-    function w(e) {
+    function V(e) {
       var t = o("WAWebHatchJsonReaders").optString(e, "legal_consent");
       if (t == null) return null;
-      if (t.length > P) return !1;
+      if (t.length > W) return !1;
       if (t.trim() === "") return null;
-      var n = A(t);
-      return n.length > N ? !1 : n;
+      var n = H(t);
+      return n.length > q ? !1 : n;
     }
-    function A(e) {
+    function H(e) {
       for (var t = [], n = "", r = 0; r < e.length; ) {
         var o = e[r],
           a = r + 1 < e.length ? e[r + 1] : null;
-        if (o === "\\" && a != null && D.has(a)) {
+        if (o === "\\" && a != null && F.has(a)) {
           ((n += a), (r += 2));
           continue;
         }
-        var i = o === "[" ? F(e, r) : null;
+        var i = o === "[" ? G(e, r) : null;
         if (i == null) {
           ((n += o), r++);
           continue;
@@ -238,8 +274,8 @@ __d(
       }
       return (n !== "" && t.push({ text: n, url: null }), t);
     }
-    function F(e, t) {
-      var n = O(e, t);
+    function G(e, t) {
+      var n = z(e, t);
       if (n == null || e[n.end + 1] !== "(") return null;
       var r = e.indexOf(")", n.end + 2);
       if (r < 0 || n.label === "") return null;
@@ -250,39 +286,39 @@ __d(
           ? { end: r + 1, label: n.label, url: a }
           : null;
     }
-    function O(e, t) {
+    function z(e, t) {
       for (var n = "", r = t + 1; r < e.length && e[r] !== "]"; ) {
         var o = e[r];
         if (o === "[") return null;
         if (o === "\\") {
           var a = r + 1 < e.length ? e[r + 1] : null;
           if (a == null) return null;
-          ((n += D.has(a) ? a : "" + o + a), r++);
+          ((n += F.has(a) ? a : "" + o + a), r++);
         } else n += o;
         r++;
       }
       return { end: r, label: n };
     }
-    function B(e, t) {
+    function j(e, t) {
       return t
-        ? R(e)
+        ? $(e)
         : {
-            lines: S(e),
+            lines: x(e),
             total: o("WAWebHatchJsonReaders").requireText(e, "total"),
           };
     }
-    function W(e, t, n) {
-      var r = n === s,
-        o = q(e, r),
-        a = U(e, o, r),
-        i = z(e, n),
-        l = B(e, r);
+    function K(e, t, n) {
+      var r = n === u,
+        o = Q(e, r),
+        a = X(e, o, r),
+        i = ee(e, n),
+        l = j(e, r);
       if (o == null || a == null || i == null || l == null) return null;
-      var u = l.lines,
+      var s = l.lines,
         c = l.total,
-        d = M(e),
-        m = w(e);
-      return d == null || m === !1 || !T(t, c) || !j(e)
+        d = U(e),
+        m = V(e);
+      return d == null || m === !1 || !A(t, c) || !te(e)
         ? null
         : {
             consent: m,
@@ -290,12 +326,12 @@ __d(
             items: o,
             legalUrls: d,
             payment: i,
-            priceLines: u,
+            priceLines: s,
             total: c,
           };
     }
-    function q(e, t) {
-      var n = o("WAWebHatchJsonReaders").optList(e, "items", c, function (e) {
+    function Q(e, t) {
+      var n = o("WAWebHatchJsonReaders").optList(e, "items", _, function (e) {
         return e;
       });
       if (n.length === 0) return null;
@@ -304,31 +340,31 @@ __d(
       for (var i of n) {
         var l = o("WAWebHatchJsonReaders").requireText(i, "id"),
           s = o("WAWebHatchJsonReaders").readField(i, "quantity");
-        if (r.has(l) || !o("WAWebHatchJsonReaders").isIntegerIn(s, 1, d))
+        if (r.has(l) || !o("WAWebHatchJsonReaders").isIntegerIn(s, 1, f))
           return null;
         (r.add(l),
           a.push([
             l,
             {
-              imageUrl: Q(i),
-              choices: t ? X(i) : [],
+              imageUrl: re(i),
+              choices: t ? oe(i) : [],
               name: o("WAWebHatchJsonReaders").requireText(i, "name"),
-              previousPrice: Y(i, "previous_price"),
-              price: K(i, "price"),
-              priceChangeText: Y(i, "price_change_text"),
+              previousPrice: ae(i, "previous_price"),
+              price: ne(i, "price"),
+              priceChangeText: ae(i, "price_change_text"),
               quantity: Number(s),
-              unitPrice: Y(i, "unit_price"),
+              unitPrice: ae(i, "unit_price"),
             },
           ]));
       }
       return a;
     }
-    function U(e, t, n) {
+    function X(e, t, n) {
       if (t == null) return null;
       var r = o("WAWebHatchJsonReaders").optList(
         e,
         "fulfillments",
-        m,
+        g,
         function (e) {
           return e;
         },
@@ -342,7 +378,7 @@ __d(
         l = new Set(),
         s = [];
       for (var u of r) {
-        var c = V(u, a, l, i, n);
+        var c = Y(u, a, l, i, n);
         if (c == null) return null;
         s.push(c);
       }
@@ -358,42 +394,42 @@ __d(
             ]
           : s;
     }
-    function V(e, t, n, r, a) {
-      var i = H(o("WAWebHatchJsonReaders").requireText(e, "method")),
+    function Y(e, t, n, r, a) {
+      var i = J(o("WAWebHatchJsonReaders").requireText(e, "method")),
         l = o("WAWebHatchJsonReaders").requireText(e, "id");
       if (i == null || r.has(l)) return null;
       r.add(l);
       var s = o("WAWebHatchJsonReaders")
         .optList(e, "item_ids", t.length, function (e) {
-          return J(e);
+          return ie(e);
         })
         .map(function (e) {
           return t.indexOf(e);
         });
-      for (var c of s) {
-        if (c < 0 || n.has(c)) return null;
-        n.add(c);
+      for (var u of s) {
+        if (u < 0 || n.has(u)) return null;
+        n.add(u);
       }
       return {
-        address: K(e, "address"),
+        address: ne(e, "address"),
         arrivals: o("WAWebHatchJsonReaders").optList(
           e,
           "arrivals",
-          p,
+          h,
           function (e) {
-            return J(e);
+            return ie(e);
           },
         ),
-        delivery: G(e, i),
+        delivery: Z(e, i),
         fromProviderAccount:
-          a && o("WAWebHatchJsonReaders").readField(e, "source") === u,
-        fee: K(e, "fee"),
+          a && o("WAWebHatchJsonReaders").readField(e, "source") === p,
+        fee: ne(e, "fee"),
         itemIndexes: s,
         method: i,
         window: o("WAWebHatchJsonReaders").optText(e, "window"),
       };
     }
-    function H(e) {
+    function J(e) {
       return e === "delivery"
         ? "delivery"
         : e === "pickup"
@@ -402,7 +438,7 @@ __d(
             ? "shipping"
             : null;
     }
-    function G(e, t) {
+    function Z(e, t) {
       if (t !== "delivery") return null;
       var n = o("WAWebHatchJsonReaders").readField(e, "details");
       if (n == null) return null;
@@ -414,7 +450,7 @@ __d(
         ? null
         : { dropoffLabel: r, footer: a, instructions: i, mode: l };
     }
-    function z(e, t) {
+    function ee(e, t) {
       var n = o("WAWebHatchJsonReaders").readField(e, "payment");
       if (n == null)
         return {
@@ -423,14 +459,14 @@ __d(
           label: null,
           last4: null,
         };
-      if (t === s) {
+      if (t === u) {
         var r = o("WAWebHatchJsonReaders").optText(n, "label");
         return r == null
           ? null
           : {
               brand: null,
               fromProviderAccount:
-                o("WAWebHatchJsonReaders").readField(n, "source") === u,
+                o("WAWebHatchJsonReaders").readField(n, "source") === p,
               label: r,
               last4: null,
             };
@@ -439,13 +475,13 @@ __d(
       return a == null || !/^\d{4}$/.test(a)
         ? null
         : {
-            brand: K(n, "card_brand"),
+            brand: ne(n, "card_brand"),
             fromProviderAccount: !1,
             label: null,
             last4: a,
           };
     }
-    function j(e) {
+    function te(e) {
       var t = o("WAWebHatchJsonReaders").readField(e, "contact");
       if (t == null) return !0;
       if (!o("WAWebHatchJsonReaders").isObject(t)) return !1;
@@ -457,42 +493,42 @@ __d(
         ? !1
         : n != null || r != null;
     }
-    function K(e, t) {
+    function ne(e, t) {
       var n = o("WAWebHatchJsonReaders").readField(e, t),
         r = o("WAWebHatchJsonReaders").optText(e, t);
       if (n != null && r == null)
         throw new (o("WAWebHatchJsonReaders").HatchMalformedJsonError)();
       return r;
     }
-    function Q(e) {
+    function re(e) {
       var t = o("WAWebHatchJsonReaders").readString(e, "image_url");
       return t == null ||
-        t.length > _ ||
+        t.length > y ||
         o("WAWebHatchUrl").toHttpsUrl(t) == null
         ? null
         : t;
     }
-    function X(e) {
+    function oe(e) {
       return o("WAWebHatchJsonReaders").optList(
         e,
         "selection_summary",
-        f,
+        C,
         function (e) {
-          return J(e);
+          return ie(e);
         },
       );
     }
-    function Y(e, t) {
+    function ae(e, t) {
       return o("WAWebHatchJsonReaders").trimToNull(
         o("WAWebHatchJsonReaders").readStringOrEmpty(e, t),
       );
     }
-    function J(e) {
+    function ie(e) {
       if (typeof e != "string" || e.trim() === "")
         throw new (o("WAWebHatchJsonReaders").HatchMalformedJsonError)();
       return e.trim();
     }
-    l.decodeHatchConnectorOrder = g;
+    l.decodeHatchConnectorOrder = b;
   },
   98,
 );

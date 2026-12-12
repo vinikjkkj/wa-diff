@@ -702,7 +702,31 @@ __d(
       var e = "\n\n";
       return s._(/*BTDS*/ "", [s._param("blank line", e)]);
     }
-    ((sn.displayName = sn.name + " [from " + i.id + "]"),
+    sn.displayName = sn.name + " [from " + i.id + "]";
+    function un() {
+      return s._(/*BTDS*/ "");
+    }
+    un.displayName = un.name + " [from " + i.id + "]";
+    function cn() {
+      return s._(/*BTDS*/ "");
+    }
+    cn.displayName = cn.name + " [from " + i.id + "]";
+    function dn() {
+      return s._(/*BTDS*/ "");
+    }
+    dn.displayName = dn.name + " [from " + i.id + "]";
+    function mn(e) {
+      return s._(/*BTDS*/ "", [s._plural(e, "days")]);
+    }
+    mn.displayName = mn.name + " [from " + i.id + "]";
+    function pn(e) {
+      return s._(/*BTDS*/ "", [s._plural(e, "days")]);
+    }
+    pn.displayName = pn.name + " [from " + i.id + "]";
+    function _n() {
+      return s._(/*BTDS*/ "");
+    }
+    ((_n.displayName = _n.name + " [from " + i.id + "]"),
       (l.getHomeForYouTitle = c),
       (l.getHomeCreateBroadcastFromTitle = d),
       (l.getBroadcastColumnHeader = m),
@@ -862,7 +886,13 @@ __d(
       (l.getSendHighQualityMessagesHelpLink = on),
       (l.getForYouVisitWebsiteLabel = an),
       (l.getForYouLearnMoreLabel = ln),
-      (l.getForYouGenericMessage = sn));
+      (l.getForYouGenericMessage = sn),
+      (l.getAccountPerformanceTitle = un),
+      (l.getAccountPerformanceSubtitle = cn),
+      (l.getAccountPerformanceWindowGroupLabel = dn),
+      (l.getAccountPerformanceWindowLabel = mn),
+      (l.getAccountPerformanceEmptyLabel = pn),
+      (l.getAccountPerformanceLoadFailedMessage = _n));
   },
   226,
 );

@@ -1,6 +1,11 @@
 __d(
   "WAWebEmailInviteGating",
-  ["WAWebABProps", "WAWebGroupType", "WAWebWorkFeature"],
+  [
+    "WAWebABProps",
+    "WAWebEmailInviteM3Gating",
+    "WAWebGroupType",
+    "WAWebWorkFeature",
+  ],
   function (t, n, r, o, a, i, l) {
     var e = ["canSendEmailInvites"];
     function s() {
@@ -17,18 +22,13 @@ __d(
       return f(r) && s() && (!d() || n);
     }
     function d() {
-      return o("WAWebABProps").getABPropConfigValue(
-        "web_email_invites_server_send_enabled",
-      );
+      return o("WAWebEmailInviteM3Gating").isEmailInviteServerSendEnabled();
     }
     function m(e, t) {
       return e === o("WAWebGroupType").GroupType.DEFAULT && t !== !0;
     }
     function p() {
-      return (
-        d() &&
-        o("WAWebABProps").getABPropConfigValue("web_email_invites_m3_enabled")
-      );
+      return o("WAWebEmailInviteM3Gating").isEmailInviteM3Enabled();
     }
     function _(e, t) {
       var n;

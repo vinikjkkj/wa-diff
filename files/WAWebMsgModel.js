@@ -22,6 +22,7 @@ __d(
     "WAWebContactCollection",
     "WAWebDBUpdateMessageTable",
     "WAWebDebounce",
+    "WAWebDualUploadsAssociationTypes",
     "WAWebEventsWaitForBbEvent",
     "WAWebFrontendMsgGetters",
     "WAWebInteractiveMessageCarouselConstants",
@@ -51,6 +52,7 @@ __d(
     "WAWebSendMsgRecordAction",
     "WAWebStarredMsgCollection",
     "WAWebSuspendedGroupMediaDownloadFailureModalLoadable",
+    "WAWebUnsentPhoneMsgModal.react",
     "WAWebViewMode.flow",
     "WAWebViewModeUtils",
     "WAWebViewOnceState",
@@ -60,6 +62,7 @@ __d(
     "WDSDialogBridge",
     "getErrorSafe",
     "gkx",
+    "justknobx",
     "react",
   ],
   function (t, n, r, o, a, i, l) {
@@ -99,8 +102,9 @@ __d(
       p,
       _,
       f,
-      g = f || (f = o("react")),
-      h = (function (t) {
+      g,
+      h = g || (g = o("react")),
+      y = (function (t) {
         function n() {
           for (var e, n = arguments.length, a = new Array(n), i = 0; i < n; i++)
             a[i] = arguments[i];
@@ -964,11 +968,26 @@ __d(
             }
             return (
               this.isUnsentPhoneMsg() &&
-                (o("WAWebBackendRuntime").isWebDiBackendEnabled()
-                  ? o("WAWebBackendRuntime").runtime(
-                      o("WAWebMessageSendService").MessageSendService,
-                    ).sendMsgRecord
-                  : o("WAWebSendMsgRecordAction").sendMsgRecord)(this),
+                (r("justknobx")._("1230")
+                  ? o(
+                      "WAWebDualUploadsAssociationTypes",
+                    ).isDualUploadAssociationType(this.associationType) ||
+                    (o("WALogger").LOG(
+                      c ||
+                        (c = babelHelpers.taggedTemplateLiteralLoose([
+                          "resumeRemoteUpload: ",
+                          " unsent on the phone, asking the user to send it from there",
+                        ])),
+                      this.type,
+                    ),
+                    o("WAWebModalManager").ModalManager.openAlert(
+                      h.jsx(r("WAWebUnsentPhoneMsgModal.react"), {}),
+                    ))
+                  : (o("WAWebBackendRuntime").isWebDiBackendEnabled()
+                      ? o("WAWebBackendRuntime").runtime(
+                          o("WAWebMessageSendService").MessageSendService,
+                        ).sendMsgRecord
+                      : o("WAWebSendMsgRecordAction").sendMsgRecord)(this)),
               this.forceDownloadMediaEvenIfExpensive()
             );
           }),
@@ -981,8 +1000,8 @@ __d(
                 o("WAWebMediaTypes").MediaDataStage.NEED_UPLOAD &&
                 o("WALogger")
                   .ERROR(
-                    c ||
-                      (c = babelHelpers.taggedTemplateLiteralLoose([
+                    d ||
+                      (d = babelHelpers.taggedTemplateLiteralLoose([
                         "resumeUpload called while state was ",
                         "",
                       ])),
@@ -1018,10 +1037,10 @@ __d(
               s = t.rmrReason,
               u = t.shouldSequenceDownload,
               c = t.shouldThrowAbortError,
-              m = t.sourceMsg;
+              d = t.sourceMsg;
             if (
               !l &&
-              !o("WAWebMsgModelPropUtils").isTrustedForAutoDownload(this, m)
+              !o("WAWebMsgModelPropUtils").isTrustedForAutoDownload(this, d)
             )
               return Promise.resolve(void 0);
             if (
@@ -1036,7 +1055,7 @@ __d(
                 l &&
                   (o("WAWebModalManager").ModalManager.close(),
                   o("WDSDialogBridge").openWDSDialog(
-                    g.jsx(
+                    h.jsx(
                       o("WAWebSuspendedGroupMediaDownloadFailureModalLoadable")
                         .SuspendedGroupMediaDownloadFailureModalLoadable,
                       {},
@@ -1048,8 +1067,8 @@ __d(
               (o("WAWebFrontendMsgGetters").getAsMms(this) ||
                 o("WALogger")
                   .ERROR(
-                    d ||
-                      (d = babelHelpers.taggedTemplateLiteralLoose([
+                    m ||
+                      (m = babelHelpers.taggedTemplateLiteralLoose([
                         "id: ",
                         " type: ",
                         "",
@@ -1127,8 +1146,8 @@ __d(
                     !o("WAWebCommonMsgUtils").isQuarantinedMsg(this.type) &&
                     o("WALogger")
                       .ERROR(
-                        m ||
-                          (m = babelHelpers.taggedTemplateLiteralLoose([
+                        p ||
+                          (p = babelHelpers.taggedTemplateLiteralLoose([
                             "updated ",
                             " from ",
                             " to ",
@@ -1155,8 +1174,8 @@ __d(
               throw (
                 o("WALogger")
                   .ERROR(
-                    p ||
-                      (p = babelHelpers.taggedTemplateLiteralLoose(["error"])),
+                    _ ||
+                      (_ = babelHelpers.taggedTemplateLiteralLoose(["error"])),
                   )
                   .catching(r("getErrorSafe")(e))
                   .sendLogs("preregister-error"),
@@ -1169,8 +1188,8 @@ __d(
             e &&
               this.mediaData == null &&
               (o("WALogger").ERROR(
-                _ ||
-                  (_ = babelHelpers.taggedTemplateLiteralLoose([
+                f ||
+                  (f = babelHelpers.taggedTemplateLiteralLoose([
                     "Msg: waitForPrep called while mediaData was null. id: ",
                     `
             createdMediaDataOnInit: `,
@@ -1427,11 +1446,11 @@ __d(
           n
         );
       })(o("WAWebBaseModel").BaseModel);
-    ((h.Proxy = "msg"),
-      (h.idClass = r("WAWebMsgKey")),
-      (h.kind = "__MOCKED_KIND__"));
-    var y = o("WAWebBaseModel").defineModel(h);
-    l.Msg = y;
+    ((y.Proxy = "msg"),
+      (y.idClass = r("WAWebMsgKey")),
+      (y.kind = "__MOCKED_KIND__"));
+    var C = o("WAWebBaseModel").defineModel(y);
+    l.Msg = C;
   },
   98,
 );

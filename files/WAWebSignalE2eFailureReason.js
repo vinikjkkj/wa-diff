@@ -112,19 +112,22 @@ __d(
           e.E2E_FAILURE_REASON.DECRYPTION_FAILED,
         ],
       ]),
-      u = new Map([
+      u = "no-shared-prekey-bundle",
+      c = new Map([
         ["errSignalInvalidKey", e.E2E_FAILURE_REASON.NO_SESSION_AVAILABLE],
         ["sender-key-no-session", e.E2E_FAILURE_REASON.NO_SESSION_AVAILABLE],
         ["errLoadSenderKeySession", e.E2E_FAILURE_REASON.NO_SESSION_AVAILABLE],
+        [u, e.E2E_FAILURE_REASON.NO_SESSION_AVAILABLE],
       ]);
-    function c(e) {
+    function d(e) {
       return s.get(e);
     }
-    function d(e) {
-      return u.get(e);
+    function m(e) {
+      return c.get(e);
     }
-    ((l.getSignalDecryptE2eFailureReason = c),
-      (l.getSignalEncryptE2eFailureReason = d));
+    ((l.NO_SHARED_PREKEY_BUNDLE_ERROR = u),
+      (l.getSignalDecryptE2eFailureReason = d),
+      (l.getSignalEncryptE2eFailureReason = m));
   },
   98,
 );

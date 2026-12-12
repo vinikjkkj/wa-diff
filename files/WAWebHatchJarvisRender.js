@@ -69,7 +69,7 @@ __d(
         i = [].concat(
           a.length > 0 ? a : v(t, r),
           t.inlineWidgets.flatMap(P),
-          Z(t.citations),
+          ee(t.citations),
         ),
         l = new Map(),
         s = [];
@@ -157,7 +157,7 @@ __d(
           (e !== "" && n.push({ text: e, type: "markdown" }), (r = []));
         },
         s = function () {
-          (n.push.apply(n, U(a)), (a = []));
+          (n.push.apply(n, V(a)), (a = []));
         };
       for (var u of e.trim().split("\n")) {
         o("WAWebHatchJarvisText").isHatchJarvisCodeFence(u) && (i = !i);
@@ -428,13 +428,13 @@ __d(
               ]
             : [];
         }
-        if (e.kind === "shopping_cart") return q(l, a, i);
+        if (e.kind === "shopping_cart") return U(l, a, i);
         if (e.kind === "generic_list") {
           var d = o("WAWebHatchJarvisWidgets").list(l);
           return d != null
-            ? J(d, e.id, n)
-            : V(
-                H(
+            ? Z(d, e.id, n)
+            : H(
+                G(
                   o("WAWebHatchJsonReaders").readString(l, "title"),
                   o("WAWebHatchJsonReaders").readString(l, "subtitle"),
                 ),
@@ -468,121 +468,125 @@ __d(
                 kind: "image",
                 label: C != null ? C : "",
               });
-            var v = C != null ? C : y != null ? Y(y) : null;
+            var v = C != null ? C : y != null ? J(y) : null;
             v != null && g.push(v);
           }
-          return [].concat(U(f), V(z(g)));
+          return [].concat(V(f), H(j(g)));
         }
         if (e.kind === "podcast") return w(l, n);
-        if (e.kind === "voice_options")
-          return V(
-            z(
-              o("WAWebHatchJsonReaders")
-                .readObjects(l, "options")
-                .map(function (e) {
-                  return o("WAWebHatchJarvisWidgets").text(
-                    o("WAWebHatchJsonReaders").readString(e, "name"),
-                  );
-                })
-                .filter(Boolean),
-            ),
-          );
+        if (e.kind === "voice_options") {
+          var S = q(l, e.id);
+          return S != null
+            ? [{ item: S, type: "item" }]
+            : H(
+                j(
+                  o("WAWebHatchJsonReaders")
+                    .readObjects(l, "options")
+                    .map(function (e) {
+                      return o("WAWebHatchJarvisWidgets").text(
+                        o("WAWebHatchJsonReaders").readString(e, "name"),
+                      );
+                    })
+                    .filter(Boolean),
+                ),
+              );
+        }
         if (e.kind === "avatar_share") return M(l);
         if (e.kind === "navigation")
-          return V(
-            H(
+          return H(
+            G(
               o("WAWebHatchJsonReaders").readString(l, "title"),
               o("WAWebHatchJsonReaders").readString(l, "summary"),
             ),
           );
         if (e.kind === "idea_group") {
-          var S = o("WAWebHatchJsonReaders").readObject(l, "navigation");
-          return V(
-            H(
-              o("WAWebHatchJsonReaders").readString(S, "title"),
-              o("WAWebHatchJsonReaders").readString(S, "summary"),
+          var L = o("WAWebHatchJsonReaders").readObject(l, "navigation");
+          return H(
+            G(
+              o("WAWebHatchJsonReaders").readString(L, "title"),
+              o("WAWebHatchJsonReaders").readString(L, "summary"),
             ),
           );
         }
-        if (e.kind === "local_map") return j(l, n, !a);
-        if (e.kind === "marketplace_map") return j(l, n, !1);
+        if (e.kind === "local_map") return K(l, n, !a);
+        if (e.kind === "marketplace_map") return K(l, n, !1);
         if (e.kind === "html") {
-          var L,
-            E = o("WAWebHatchJarvisWidgets").text(
+          var E,
+            k = o("WAWebHatchJarvisWidgets").text(
               o("WAWebHatchJsonReaders").readString(l, "fallback_text"),
             ),
-            k = o("WAWebHatchJarvisWidgets").text(
+            I = o("WAWebHatchJarvisWidgets").text(
               o("WAWebHatchJsonReaders").readString(l, "html_file"),
             ),
-            I = V(E != null ? [E] : []);
+            T = H(k != null ? [k] : []);
           if (
-            k == null ||
-            !k.startsWith(o("WAWebHatchJarvisText").HATCH_JARVIS_SANDBOX_PREFIX)
+            I == null ||
+            !I.startsWith(o("WAWebHatchJarvisText").HATCH_JARVIS_SANDBOX_PREFIX)
           )
-            return I;
-          var T = R({ label: "", url: k }, (L = n.get(k)) != null ? L : null);
-          return T.type === "file"
-            ? [].concat(I, [{ item: T, type: "item" }])
-            : I;
+            return T;
+          var D = R({ label: "", url: I }, (E = n.get(I)) != null ? E : null);
+          return D.type === "file"
+            ? [].concat(T, [{ item: D, type: "item" }])
+            : T;
         }
         if (e.kind === "space_build_completed") {
-          var D = o("WAWebHatchJarvisWidgets").spaceCard(l);
-          return D != null
-            ? [{ primitive: D, type: "primitive" }]
-            : V(
-                H(
+          var x = o("WAWebHatchJarvisWidgets").spaceCard(l);
+          return x != null
+            ? [{ primitive: x, type: "primitive" }]
+            : H(
+                G(
                   o("WAWebHatchJsonReaders").readString(l, "display_name"),
                   o("WAWebHatchJsonReaders").readString(l, "summary"),
                 ),
               );
         }
-        if (e.kind === "letter") return G(l, a);
+        if (e.kind === "letter") return z(l, a);
         if (e.kind === "external_link") {
-          var x = o("WAWebHatchJarvisWidgets").linkCard(l, t);
-          return x != null
+          var $ = o("WAWebHatchJarvisWidgets").linkCard(l, t);
+          return $ != null
             ? [
                 {
-                  item: { card: x, fileMetadata: n, type: "link_card" },
+                  item: { card: $, fileMetadata: n, type: "link_card" },
                   type: "item",
                 },
               ]
             : [];
         }
         if (e.kind === "idea" || e.kind === "discovery_pool_idea_id")
-          return ee(l, a);
+          return te(l, a);
         if (
           e.kind === "text_with_button" ||
           e.kind === "complimentary_subscription"
         ) {
-          var $ = o("WAWebHatchJarvisWidgets").text(
+          var P = o("WAWebHatchJarvisWidgets").text(
               o("WAWebHatchJsonReaders").readString(l, "text"),
             ),
-            P = o("WAWebHatchJarvisWidgets").actionButtons(X(l));
+            N = o("WAWebHatchJarvisWidgets").actionButtons(Y(l));
           return [].concat(
-            V($ != null ? [$] : []),
-            P.length > 0
-              ? [{ item: { buttons: P, type: "buttons" }, type: "item" }]
+            H(P != null ? [P] : []),
+            N.length > 0
+              ? [{ item: { buttons: N, type: "buttons" }, type: "item" }]
               : [],
           );
         }
         if (e.kind === "pairing_launcher") return A(l, t);
         if (e.kind === "internal_link_action_card") {
-          var N,
-            F =
-              (N = o("WAWebHatchJarvisWidgets").connectorCard(l, e.id)) != null
-                ? N
+          var F,
+            O =
+              (F = o("WAWebHatchJarvisWidgets").connectorCard(l, e.id)) != null
+                ? F
                 : o("WAWebHatchJarvisWidgets").secureCredential(
                     l,
                     r != null ? r : e.id,
                   );
-          if (F != null) return [{ primitive: F, type: "primitive" }];
-          var O = o("WAWebHatchJarvisWidgets").text(
+          if (O != null) return [{ primitive: O, type: "primitive" }];
+          var B = o("WAWebHatchJarvisWidgets").text(
               o("WAWebHatchJsonReaders").readString(l, "title"),
             ),
-            B = o("WAWebHatchJarvisWidgets").text(
+            Q = o("WAWebHatchJarvisWidgets").text(
               o("WAWebHatchJsonReaders").readString(l, "subtitle"),
             ),
-            K =
+            X =
               o("WAWebHatchJsonReaders").readString(l, "type") === c
                 ? null
                 : o("WAWebHatchUrl").toWebUrl(
@@ -591,18 +595,18 @@ __d(
                       "url",
                     ),
                   );
-          return V(
-            [O != null && K != null ? "[" + O + "](" + K + ")" : O, B].filter(
+          return H(
+            [B != null && X != null ? "[" + B + "](" + X + ")" : B, Q].filter(
               Boolean,
             ),
           );
         }
         if (e.kind === "node_card") {
-          var Q = o("WAWebHatchJarvisNodeCard").hatchJarvisNodeCard(l);
-          return Q != null
+          var ee = o("WAWebHatchJarvisNodeCard").hatchJarvisNodeCard(l);
+          return ee != null
             ? [
                 {
-                  item: { fileMetadata: n, list: Q, type: "list" },
+                  item: { fileMetadata: n, list: ee, type: "list" },
                   type: "item",
                 },
               ]
@@ -612,14 +616,14 @@ __d(
       }
     }
     function M(e) {
-      var t = H(
+      var t = G(
         o("WAWebHatchJsonReaders").readString(e, "title"),
         o("WAWebHatchJsonReaders").readString(e, "subtitle"),
       );
       return t.length === 0 ||
         !o("WAWebHatchFrontendGating").isHatchSpaceEnabled()
-        ? V(t)
-        : [].concat(V(t), [
+        ? H(t)
+        : [].concat(H(t), [
             {
               item: {
                 buttons: [
@@ -710,7 +714,7 @@ __d(
           : [];
     }
     function O(e, t) {
-      var n = H(
+      var n = G(
           o("WAWebHatchJsonReaders").readString(e, "title"),
           o("WAWebHatchJsonReaders").readString(e, "body"),
         ),
@@ -749,11 +753,38 @@ __d(
         : {
             customInputPlaceholder: a,
             options: r,
+            remembersPick: !0,
             type: "options",
             widgetId: t,
           };
     }
-    function q(e, t, n) {
+    function q(e, t) {
+      if (o("WAWebHatchJsonReaders").readBool(e, "switch_voice") === !1)
+        return null;
+      var n = o("WAWebHatchJsonReaders")
+        .readObjects(e, "options")
+        .map(function (e) {
+          var t;
+          return (t = o("WAWebHatchJarvisWidgets").text(
+            o("WAWebHatchJsonReaders").readString(e, "label"),
+          )) != null
+            ? t
+            : o("WAWebHatchJarvisWidgets").text(
+                o("WAWebHatchJsonReaders").readString(e, "name"),
+              );
+        })
+        .filter(Boolean);
+      return n.length === 0
+        ? null
+        : {
+            customInputPlaceholder: null,
+            options: n,
+            remembersPick: !1,
+            type: "options",
+            widgetId: t,
+          };
+    }
+    function U(e, t, n) {
       var r = t ? null : o("WAWebHatchShoppingCart").decodeHatchShoppingCart(e);
       return r == null ||
         !(n != null
@@ -762,7 +793,7 @@ __d(
         ? []
         : [{ item: { cart: r, type: "shopping_cart" }, type: "item" }];
     }
-    function U(e) {
+    function V(e) {
       if (
         e.length > 0 &&
         e.every(function (e) {
@@ -777,10 +808,10 @@ __d(
         });
       return t;
     }
-    function V(e) {
+    function H(e) {
       return e.length > 0 ? [{ text: e.join("\n"), type: "markdown" }] : [];
     }
-    function H(e, t) {
+    function G(e, t) {
       var n = o("WAWebHatchJarvisWidgets").text(e),
         r = o("WAWebHatchJarvisWidgets").text(t);
       return [].concat(
@@ -788,23 +819,23 @@ __d(
         r != null ? [r] : [],
       );
     }
-    function G(e, t) {
+    function z(e, t) {
       var n = o("WAWebHatchJarvisWidgets").letter(e);
       if (n == null) return [];
       if (!t) return [{ item: { letter: n, type: "letter" }, type: "item" }];
       var r = "**" + n.title + "**";
-      return V(
+      return H(
         [n.emoji != null ? n.emoji + " " + r : r].concat(
           n.byline != null ? [n.byline] : [],
         ),
       );
     }
-    function z(e) {
+    function j(e) {
       return e.map(function (e, t) {
         return t + 1 + ". " + e;
       });
     }
-    function j(e, t, n) {
+    function K(e, t, n) {
       var r = o("WAWebHatchJsonReaders").readObject(e, "typed_data"),
         a = o("WAWebHatchJarvisWidgets").text(
           o("WAWebHatchJsonReaders").readString(r, "motivation"),
@@ -812,7 +843,7 @@ __d(
         i = a != null ? [a] : [],
         l = o("WAWebHatchJsonReaders")
           .readObjects(r, "elements")
-          .map(K)
+          .map(Q)
           .filter(Boolean),
         s = n ? o("WAWebHatchJarvisWidgets").localMap(e, t) : null,
         u =
@@ -822,7 +853,7 @@ __d(
             null
             ? s
             : null;
-      if (u == null) return V([].concat(i, l));
+      if (u == null) return H([].concat(i, l));
       var c = o("WAWebHatchJarvisText").toHatchJarvisWhatsAppEmphasis(
         l.join("\n"),
       );
@@ -831,9 +862,9 @@ __d(
           item: { fileMetadata: t, map: u, placesMarkdown: c, type: "map" },
           type: "item",
         },
-      ].concat(V(i));
+      ].concat(H(i));
     }
-    function K(e) {
+    function Q(e) {
       e: {
         var t = o("WAWebHatchJsonReaders").readString(e, "kind");
         if (t === "rich_place") {
@@ -841,7 +872,7 @@ __d(
             o("WAWebHatchJsonReaders").readString(e, "name"),
           );
           return n != null
-            ? Q("**" + n + "**", [
+            ? X("**" + n + "**", [
                 o("WAWebHatchJsonReaders").readString(e, "category"),
                 o("WAWebHatchJsonReaders").readString(e, "description"),
               ])
@@ -852,7 +883,7 @@ __d(
             o("WAWebHatchJsonReaders").readString(e, "title"),
           );
           return r != null
-            ? Q(r, [o("WAWebHatchJsonReaders").readString(e, "subtitle")])
+            ? X(r, [o("WAWebHatchJsonReaders").readString(e, "subtitle")])
             : null;
         }
         if (t === "marketplace_listing") {
@@ -864,7 +895,7 @@ __d(
           var l = o("WAWebHatchUrl").toWebUrl(
             o("WAWebHatchJsonReaders").readString(e, "url"),
           );
-          return Q(l != null ? "[" + i + "](" + l + ")" : i, [
+          return X(l != null ? "[" + i + "](" + l + ")" : i, [
             (a = o("WAWebHatchJsonReaders").readString(e, "sale_price")) != null
               ? a
               : o("WAWebHatchJsonReaders").readString(e, "price"),
@@ -873,22 +904,22 @@ __d(
         return null;
       }
     }
-    function Q(e, t) {
+    function X(e, t) {
       var n = t.map(o("WAWebHatchJarvisWidgets").text).filter(Boolean);
       return n.length > 0 ? "- " + e + ": " + n.join(" \xB7 ") : "- " + e;
     }
-    function X(e) {
+    function Y(e) {
       var t = o("WAWebHatchJsonReaders").readObject(e, "button");
       return [].concat(
         t != null ? [t] : [],
         o("WAWebHatchJsonReaders").readObjects(e, "secondary_buttons"),
       );
     }
-    function Y(e) {
+    function J(e) {
       var t;
       return (t = e.split("/").pop()) != null ? t : e;
     }
-    function J(e, t, n) {
+    function Z(e, t, n) {
       var r = [],
         a = e.rows.filter(function (e) {
           var n = o("WAWebHatchJarvisWidgets").connectorCardForRow(e, t);
@@ -900,7 +931,7 @@ __d(
       return r.length === 0
         ? [{ item: { fileMetadata: n, list: e, type: "list" }, type: "item" }]
         : [].concat(
-            V(H(e.title, e.subtitle)),
+            H(G(e.title, e.subtitle)),
             r,
             a.length > 0
               ? [
@@ -916,7 +947,7 @@ __d(
               : [],
           );
     }
-    function Z(e) {
+    function ee(e) {
       var t = e.map(function (e) {
         var t,
           n = o("WAWebHatchUrl").toWebUrl(e.uri);
@@ -949,7 +980,7 @@ __d(
           ]
         : [];
     }
-    function ee(e, t) {
+    function te(e, t) {
       var n = o("WAWebHatchJarvisIdeaCardData").parseHatchJarvisIdeaCard(e);
       return n != null
         ? [

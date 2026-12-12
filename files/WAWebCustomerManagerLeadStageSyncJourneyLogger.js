@@ -39,6 +39,7 @@ __d(
     function u(e) {
       var t = {
         applied: 0,
+        cleared: 0,
         failed: 0,
         gate_off: 0,
         ineligible: 0,

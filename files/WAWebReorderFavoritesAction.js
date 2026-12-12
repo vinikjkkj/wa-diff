@@ -42,7 +42,7 @@ __d(
             h(i));
           var l = await r("WAWebFavoritesSync").getFavoritesMutation(
             i,
-            o("WATimeUtils").unixTime(),
+            o("WATimeUtils").unixTimeMs(),
           );
           (o("WALogger").LOG(
             e ||

@@ -7,6 +7,7 @@ __d(
     "WAWebBizBroadcastAfterPartyModalLoadable",
     "WAWebBizBroadcastHomeSuggestionStrings",
     "WAWebBizBroadcastsCreationStrings",
+    "WAWebBusinessBroadcastUserJourneyLogger",
     "WAWebToast.react",
     "WAWebToastManager",
     "WDSDialogBridge",
@@ -38,29 +39,31 @@ __d(
       }
     }
     function m(e, t, n) {
-      var a = e == null ? void 0 : e.createdCampaignIds[0];
       if (
-        a == null ||
+        e == null ||
         !o(
           "WAWebBizBroadcastAfterPartyEligibility",
         ).isBizBroadcastAfterPartyEligible(e)
       )
         return { showsOwnConfirmation: !1 };
+      var a = e.createdCampaignIds;
+      if (a.length === 0) return { showsOwnConfirmation: !1 };
       var i = !0,
-        l = function () {
-          ((i = !1), u.close());
+        l = !1,
+        u = function () {
+          ((i = !1), d.close());
         },
-        u = o("WDSDialogBridge").openWDSDialogWithLifetime(
+        d = o("WDSDialogBridge").openWDSDialogWithLifetime(
           c.jsx(
             o("WAWebBizBroadcastAfterPartyModalLoadable")
               .WAWebBizBroadcastAfterPartyModalLoadable,
             {
               onDismiss: function () {
-                u.close();
+                d.close();
               },
               onLoadFailure: function () {
                 ((i = !1),
-                  u.close() &&
+                  d.close() &&
                     o("WAWebToastManager").ToastManager.open(
                       c.jsx(o("WAWebToast.react").Toast, {
                         msg: o(
@@ -70,8 +73,11 @@ __d(
                     ));
               },
               onSendToMore: function () {
-                ((i = !1),
-                  u.close(),
+                (o(
+                  "WAWebBusinessBroadcastUserJourneyLogger",
+                ).BusinessBroadcastUserJourneyLogger.afterPartySendToMoreClicked(),
+                  (i = !1),
+                  d.close(),
                   t(a, n).then(
                     function (e) {
                       e === !1 && p();
@@ -92,20 +98,32 @@ __d(
                     },
                   ));
               },
+              onShow: function () {
+                ((l = !0),
+                  o(
+                    "WAWebBusinessBroadcastUserJourneyLogger",
+                  ).BusinessBroadcastUserJourneyLogger.afterPartyViewed(
+                    a.length,
+                  ));
+              },
             },
           ),
           function () {
-            (n.removeEventListener("abort", l),
+            (n.removeEventListener("abort", u),
               i &&
-                o(
+                (o(
                   "WAWebBizBroadcastAfterPartyCooldown",
-                ).recordBizBroadcastAfterPartyDismiss());
+                ).recordBizBroadcastAfterPartyDismiss(),
+                l &&
+                  o(
+                    "WAWebBusinessBroadcastUserJourneyLogger",
+                  ).BusinessBroadcastUserJourneyLogger.afterPartyDismissed()));
           },
           null,
           { dismissOnWindowResize: !1 },
         );
       return (
-        n.addEventListener("abort", l, { once: !0 }),
+        n.addEventListener("abort", u, { once: !0 }),
         { showsOwnConfirmation: !0 }
       );
     }

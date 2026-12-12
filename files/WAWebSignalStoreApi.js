@@ -38,6 +38,9 @@ __d(
               });
             await Promise.all(n);
           }),
+          (n.removeMeta = function (t) {
+            return o("WAWebSchemaMeta").getTable().remove(t);
+          }),
           (n.setServerHasPreKeys = function (t) {
             this.putMeta([
               { key: o("WAWebSignalConst").META_KEYS.SERVER_HAS_KEY, value: t },

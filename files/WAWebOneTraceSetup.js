@@ -20,9 +20,10 @@ __d(
         var t;
         ((e = !0),
           r("one-trace").subscribe("trace-start", function (e) {
-            o("OneTraceQPLLogger").initQPL(d(e), e);
+            o("OneTraceQPLLogger").initQPL(m(e), e);
           }),
           r("one-trace").subscribe("trace-end", function (e) {
+            var t = m(e);
             (r("one-trace").addAnnotations(e.annotations, {
               string: babelHelpers.extends(
                 {
@@ -39,11 +40,11 @@ __d(
                     "WAWebLoggedOutSeparationGating",
                   ).getLoggedOutSeparationExperiment(),
                 },
-                c(e.traceType),
+                d(e.traceType, t),
               ),
               bool: { is_compiler_enabled: r("gkx")("7685") },
             }),
-              o("OneTraceQPLLogger").logQPL(d(e), e));
+              o("OneTraceQPLLogger").logQPL(t, e));
           }),
           r("one-trace").setup({
             Image: { enableTracking: !1 },
@@ -73,9 +74,10 @@ __d(
           }));
       }
     }
-    var u = Object.freeze({});
-    function c(e) {
-      return e !== "INP" && e !== "LONG_ANIMATION_FRAME"
+    var u = Object.freeze({}),
+      c = new Set(["INP", "LONG_ANIMATION_FRAME"]);
+    function d(e, t) {
+      return t == null || !c.has(e)
         ? u
         : {
             pf_composer_events: r("justknobx")._("8647")
@@ -86,7 +88,7 @@ __d(
               : "reply_off",
           };
     }
-    function d(e) {
+    function m(e) {
       var t;
       switch (e.traceType) {
         case "IMAGE":

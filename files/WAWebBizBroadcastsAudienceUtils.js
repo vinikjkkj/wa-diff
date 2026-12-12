@@ -67,6 +67,14 @@ __d(
       });
     }
     function d(e) {
+      var t = c();
+      if (e == null) return t;
+      var n = new Set(e);
+      return t.filter(function (e) {
+        return !n.has(e.broadcastJid);
+      });
+    }
+    function m(e) {
       var t = e.action,
         n = e.audienceListItem,
         a = e.onRefreshAudienceList,
@@ -103,14 +111,14 @@ __d(
         message: l,
       });
     }
-    function m() {
+    function p() {
       o("WDSToastImperativeHost").showWDSToast({
         message: o(
           "WAWebBizBroadcastsCreationStrings",
         ).getAudienceCreatedToastLabel(),
       });
     }
-    function p(e, t, n, a) {
+    function _(e, t, n, a) {
       o("WDSToastImperativeHost").showWDSToast({
         action: {
           label: r("WAWebFbtCommon")("Undo"),
@@ -127,7 +135,7 @@ __d(
         ).getAudienceUpdatedToastLabel(),
       });
     }
-    function _(e, t) {
+    function f(e, t) {
       o("WDSToastImperativeHost").showWDSToast({
         action: { label: r("WAWebFbtCommon")("Undo"), onPress: t },
         message: o(
@@ -135,7 +143,7 @@ __d(
         ).getEditErrorSuccessToastLabel(e),
       });
     }
-    function f(e, t) {
+    function g(e, t) {
       o("WDSToastImperativeHost").showWDSToast({
         action: { label: r("WAWebFbtCommon")("Undo"), onPress: t },
         message: o(
@@ -143,7 +151,7 @@ __d(
         ).getDeleteAllErrorsSuccessToastLabel(e),
       });
     }
-    function g(e, t) {
+    function h(e, t) {
       o("WDSToastImperativeHost").showWDSToast({
         action: { label: r("WAWebFbtCommon")("Undo"), onPress: t },
         message: o(
@@ -151,7 +159,7 @@ __d(
         ).getDeleteErrorSuccessToastLabel(e),
       });
     }
-    function h(e, t) {
+    function y(e, t) {
       if (e == null) return "";
       var n = o("WAWebBizBroadcastsAudienceStrings").getDurationLabelForDays(t);
       return e === "inactive_chats"
@@ -164,7 +172,7 @@ __d(
               .toString()
           : "";
     }
-    function y(e) {
+    function C(e) {
       if (e == null || e.length === 0) return "";
       var t = [];
       for (var n of e) {
@@ -188,7 +196,7 @@ __d(
             .toString()
         : t.join(", ");
     }
-    async function C(t, n) {
+    async function b(t, n) {
       var a = [],
         i = [],
         l = o(
@@ -200,7 +208,7 @@ __d(
         await t.reduce(async function (t, l) {
           return (
             await t,
-            b(l, s, n)
+            v(l, s, n)
               .then(function (e) {
                 i.push(e);
               })
@@ -224,7 +232,7 @@ __d(
         { failedAudiences: a, savedAudiences: i }
       );
     }
-    async function b(e, t, n) {
+    async function v(e, t, n) {
       var r = e.contacts.map(function (e) {
           return { lid: e.lid, phone: e.phone };
         }),
@@ -245,15 +253,16 @@ __d(
     }
     ((l.MAX_AUDIENCE_NAME_LENGTH = u),
       (l.getBroadcastChatsAsAudiences = c),
-      (l.showCreateAudienceSuccessToast = d),
-      (l.showAudienceCreatedWithoutChatToast = m),
-      (l.showUpdateAudienceSuccessToast = p),
-      (l.showImportAudienceEditContactSuccessToast = _),
-      (l.showImportAudienceDeleteAllContactsSuccessToast = f),
-      (l.showImportAudienceDeleteErrorSuccessToast = g),
-      (l.buildAudienceNameForCard = h),
-      (l.buildAudienceNameFromRecipients = y),
-      (l.persistAudienceDraftsSequentially = C));
+      (l.getBroadcastChatsAsAudiencesExcept = d),
+      (l.showCreateAudienceSuccessToast = m),
+      (l.showAudienceCreatedWithoutChatToast = p),
+      (l.showUpdateAudienceSuccessToast = _),
+      (l.showImportAudienceEditContactSuccessToast = f),
+      (l.showImportAudienceDeleteAllContactsSuccessToast = g),
+      (l.showImportAudienceDeleteErrorSuccessToast = h),
+      (l.buildAudienceNameForCard = y),
+      (l.buildAudienceNameFromRecipients = C),
+      (l.persistAudienceDraftsSequentially = b));
   },
   226,
 );

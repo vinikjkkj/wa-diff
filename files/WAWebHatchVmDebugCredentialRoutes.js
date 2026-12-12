@@ -81,6 +81,8 @@ __d(
           e.JarvisPaths.PEERS_INVITES_OPEN,
           e.JarvisPaths.PEERS_INVITES_OPENED,
           e.JarvisPaths.PEERS_MAILBOX_SEND,
+          e.JarvisPaths.WALLET_PAYMENT_VERIFICATION_CALLBACK,
+          e.JarvisPaths.WALLET_PAYMENT_VERIFICATION_START,
         ].map(e.serializeJarvisPath),
       );
     function d(e, t) {

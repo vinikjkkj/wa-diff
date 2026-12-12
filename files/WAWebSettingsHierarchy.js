@@ -5,6 +5,7 @@ __d(
     "WAWebBizAiAgentStatusUtils",
     "WAWebBizToolsGatingUtils",
     "WAWebBotBaseGating",
+    "WAWebCallingSettingsGating",
     "WAWebChatAssignmentGatingUtils",
     "WAWebChatThemeGatingUtils",
     "WAWebChatlistAppearanceSettingsGating",
@@ -104,6 +105,13 @@ __d(
       ].concat(
         t ? [{ appearance: E }] : [],
         [
+          {
+            calling_settings: [
+              "calling_settings_audio",
+              "calling_settings_video",
+              "calling_settings_notifications",
+            ],
+          },
           {
             device_settings: [
               "microphone_setting",
@@ -265,12 +273,76 @@ __d(
           .toLowerCase(),
         title: o("WAWebSettingsFBT").mediaAutoDownloadQualityTitle,
         testid: "li-media-auto-download-quality",
+      },
+      A = {
+        step: o("WAWebSettingsConst").SettingsSteps.CallingSettings,
+        id: "calling_settings",
+        isAvailable: function () {
+          return o("WAWebCallingSettingsGating").isCallingSettingsEnabled();
+        },
+        searchCriteria: [
+          String(o("WAWebSettingsFBT").callingSettingsTitle()),
+          String(o("WAWebSettingsFBT").callingSettingsSecondaryTitle()),
+        ]
+          .join(" ")
+          .toLowerCase(),
+        secondaryTitle: o("WAWebSettingsFBT").callingSettingsSecondaryTitle,
+        title: o("WAWebSettingsFBT").callingSettingsTitle,
+        testid: "li-calling-settings",
+      },
+      F = {
+        step: o("WAWebSettingsConst").SettingsSteps.CallingSettings,
+        id: "calling_settings_audio",
+        isAvailable: function () {
+          return o("WAWebCallingSettingsGating").isCallingSettingsEnabled();
+        },
+        searchCriteria: [
+          String(o("WAWebSettingsFBT").callingSettingsAudioTitle()),
+          String(o("WAWebSettingsFBT").callingSettingsAudioSecondaryTitle()),
+        ]
+          .join(" ")
+          .toLowerCase(),
+        secondaryTitle:
+          o("WAWebSettingsFBT").callingSettingsAudioSecondaryTitle,
+        title: o("WAWebSettingsFBT").callingSettingsAudioTitle,
+        testid: "li-calling-settings-audio",
+      },
+      O = {
+        step: o("WAWebSettingsConst").SettingsSteps.CallingSettingsVideo,
+        id: "calling_settings_video",
+        isAvailable: function () {
+          return o("WAWebCallingSettingsGating").isCallingSettingsEnabled();
+        },
+        searchCriteria: [
+          String(o("WAWebSettingsFBT").callingSettingsVideoTitle()),
+          String(o("WAWebSettingsFBT").callingSettingsVideoSecondaryTitle()),
+        ]
+          .join(" ")
+          .toLowerCase(),
+        secondaryTitle:
+          o("WAWebSettingsFBT").callingSettingsVideoSecondaryTitle,
+        title: o("WAWebSettingsFBT").callingSettingsVideoTitle,
+        testid: "li-calling-settings-video",
+      },
+      B = {
+        step: o("WAWebSettingsConst").SettingsSteps
+          .CallingSettingsNotifications,
+        id: "calling_settings_notifications",
+        isAvailable: function () {
+          return o("WAWebCallingSettingsGating").isCallingSettingsEnabled();
+        },
+        searchCriteria: String(
+          o("WAWebSettingsFBT").callingSettingsNotificationsTitle(),
+        ).toLowerCase(),
+        title: o("WAWebSettingsFBT").callingSettingsNotificationsTitle,
+        testid: "li-calling-settings-notifications",
       };
-    function A(e) {
+    function W(e) {
       var t;
       e === void 0 && (e = !1);
       var n = o("WAWebBizToolsGatingUtils").isBizToolsDrawerEnabled(),
-        a = [
+        a = o("WAWebCallingSettingsGating").isCallingSettingsEnabled(),
+        i = [
           {
             step: o("WAWebSettingsConst").SettingsSteps.BusinessTools,
             id: "business_tools",
@@ -414,7 +486,10 @@ __d(
             ).toLowerCase(),
           },
           {
-            step: o("WAWebSettingsConst").SettingsSteps.Notifications,
+            step: a
+              ? o("WAWebSettingsConst").SettingsSteps
+                  .CallingSettingsNotifications
+              : o("WAWebSettingsConst").SettingsSteps.Notifications,
             id: "show-calls-notification",
             isAvailable: function () {
               return o("WAWebVoipGatingUtils").isCallingEnabled();
@@ -425,12 +500,7 @@ __d(
             ).toLowerCase(),
           },
           {
-            step:
-              o("WAWebABProps").getABPropConfigValue(
-                "wa_web_enable_granular_notifications",
-              ) === !0
-                ? o("WAWebSettingsConst").SettingsSteps.Calls
-                : o("WAWebSettingsConst").SettingsSteps.Notifications,
+            step: q(a),
             id: "offline-call-notifications",
             isAvailable: function () {
               return (
@@ -451,7 +521,10 @@ __d(
             ).toLowerCase(),
           },
           {
-            step: o("WAWebSettingsConst").SettingsSteps.Notifications,
+            step: a
+              ? o("WAWebSettingsConst").SettingsSteps
+                  .CallingSettingsNotifications
+              : o("WAWebSettingsConst").SettingsSteps.Notifications,
             id: "option-play-call-ringtone",
             isAvailable: function () {
               return o("WAWebVoipGatingUtils").isCallingEnabled();
@@ -622,6 +695,10 @@ __d(
             title: o("WAWebSettingsFBT").agentsTitle,
             testid: "li-agents",
           },
+          A,
+          F,
+          O,
+          B,
           {
             step: o("WAWebSettingsConst").SettingsSteps.Language,
             id: "language",
@@ -1006,24 +1083,33 @@ __d(
             ],
           )
           .filter(Boolean),
-        i = a.reduce(function (e, t) {
+        l = i.reduce(function (e, t) {
           return (e.set(t.id, t), e);
         }, new Map()),
-        l = [];
-      function s(e, t) {
+        s = [];
+      function u(e, t) {
         for (var n of t)
           if (typeof n == "string") {
-            var r = i.get(n);
-            r != null && ((r.parentId = e), l.push(r));
+            var r = l.get(n);
+            r != null && ((r.parentId = e), s.push(r));
           } else
             for (var o of Object.getOwnPropertyNames(n)) {
-              var a = i.get(o);
-              (a != null && ((a.parentId = e), l.push(a)), s(o, n[o]));
+              var a = l.get(o);
+              (a != null && ((a.parentId = e), s.push(a)), u(o, n[o]));
             }
       }
-      return (s(null, k(e)), l);
+      return (u(null, k(e)), s);
     }
-    function F(e) {
+    function q(e) {
+      return e
+        ? o("WAWebSettingsConst").SettingsSteps.CallingSettingsNotifications
+        : o("WAWebABProps").getABPropConfigValue(
+              "wa_web_enable_granular_notifications",
+            ) === !0
+          ? o("WAWebSettingsConst").SettingsSteps.Calls
+          : o("WAWebSettingsConst").SettingsSteps.Notifications;
+    }
+    function U(e) {
       var t = {};
       return e.map(function (e) {
         var n = babelHelpers.extends({}, e);
@@ -1049,8 +1135,12 @@ __d(
       (l.MediaAutoDownloadSettingsItem = N),
       (l.MediaUploadQualitySettingsItem = M),
       (l.MediaAutoDownloadQualitySettingsItem = w),
-      (l.getSettingsSearchHierarchy = A),
-      (l.buildSearchableHierarchy = F));
+      (l.CallingSettingsItem = A),
+      (l.CallingSettingsAudioItem = F),
+      (l.CallingSettingsVideoItem = O),
+      (l.CallingSettingsNotificationsItem = B),
+      (l.getSettingsSearchHierarchy = W),
+      (l.buildSearchableHierarchy = U));
   },
   98,
 );

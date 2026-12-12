@@ -16,6 +16,7 @@ __d(
     "WAWebReleaseToEventLoop",
     "WAWebRunInBatches",
     "WAWebSessionScope",
+    "WAWebSharedPrekeyBundle",
     "WAWebSignal",
     "WAWebSignalCommonUtils",
     "justknobx",
@@ -106,10 +107,16 @@ __d(
         P = 0,
         N = 0,
         M = [],
-        w = [];
+        w = [],
+        A = h.filter(function (e) {
+          return !o(
+            "WAWebSharedPrekeyBundle",
+          ).shouldEncryptWithSharedPrekeyBundle(e);
+        });
+      o("WAWebSharedPrekeyBundle").warmSharedPrekeyBundleForAgentWids(h);
       try {
         if (
-          (h.forEach(function (e) {
+          (A.forEach(function (e) {
             var t, r;
             if (!e.isUserNotPSA()) {
               $++;
@@ -151,21 +158,21 @@ __d(
             ),
           x.length > 0)
         ) {
-          var A = [];
+          var F = [];
           await o("WAWebRunInBatches").runInBatches(
             x,
             async function (e) {
               var t = await T(e, l);
-              A.push.apply(A, t);
+              F.push.apply(F, t);
             },
             { batchSize: b.SESSION_CHECK },
           );
-          var F = [];
+          var O = [];
           if (
             (x.forEach(function (e, t) {
-              if (!A[t]) {
+              if (!F[t]) {
                 var n = o("WAWebSignalCommonUtils").resolveLidDeviceWid(e);
-                n != null && (w.push(e), F.push(n));
+                n != null && (w.push(e), O.push(n));
               }
             }),
             w.length > 0)
@@ -180,7 +187,7 @@ __d(
               h.length,
               w.length,
             );
-            var O = new Map(
+            var B = new Map(
                 w.map(function (e) {
                   return [
                     o("WAWebSignalCommonUtils").createSignalAddress(e),
@@ -188,11 +195,11 @@ __d(
                   ];
                 }),
               ),
-              B = await o("WAWebFetchPrekeysJob").fetchPrekeys(F, a, void 0, {
+              W = await o("WAWebFetchPrekeysJob").fetchPrekeys(O, a, void 0, {
                 pqSupport: l === o("WAWebSessionScope").SessionScope.PQ,
               }),
-              W = B.errors,
-              q = B.prekeyBundles;
+              q = W.errors,
+              U = W.prekeyBundles;
             o("WALogger").LOG(
               d ||
                 (d = babelHelpers.taggedTemplateLiteralLoose([
@@ -204,15 +211,15 @@ __d(
                 ])),
               h.length,
               w.length,
+              U.length,
               q.length,
-              W.length,
             );
-            var U = await D(
-              q.map(function (e) {
+            var V = await D(
+              U.map(function (e) {
                 var t;
                 return babelHelpers.extends({}, e, {
                   wid:
-                    (t = O.get(
+                    (t = B.get(
                       o("WAWebSignalCommonUtils").createSignalAddress(e.wid),
                     )) != null
                       ? t
@@ -223,7 +230,7 @@ __d(
               n,
             );
             if (
-              ((N += U.depletedPrekeyCount),
+              ((N += V.depletedPrekeyCount),
               o("WALogger").LOG(
                 m ||
                   (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -233,13 +240,13 @@ __d(
                     " E2E sessions +",
                   ])),
                 h.length,
-                U.processedPrekeyCount,
+                V.processedPrekeyCount,
                 h.length,
               ),
-              U.aeaSkippedPrimaries.length > 0)
+              V.aeaSkippedPrimaries.length > 0)
             )
-              throw new R(U.aeaSkippedPrimaries, W[0]);
-            if (W.length > 0) throw W[0];
+              throw new R(V.aeaSkippedPrimaries, q[0]);
+            if (q.length > 0) throw q[0];
             P = w.length;
           }
         }
@@ -282,23 +289,23 @@ __d(
             e,
           ),
             v.resolve(e));
-          var V = e;
+          var H = e;
           throw (
             (n == null ? void 0 : n.isBeforeEnforcedSendDecision) === !0 &&
               o("WAWebAeaRollout").isAeaEnforcementEnabled() &&
-              (E(I, v.promise), (V = await S(L, k, e))),
+              (E(I, v.promise), (H = await S(L, k, e))),
             o("WAWebAppTracker").AppTracker.stop(
               o("WAWebAppTracker").AppTrackerType.PreKeyProcessing,
             ),
-            V
+            H
           );
         }
       } finally {
         E(I, v.promise);
       }
       try {
-        var H = await S(L, k);
-        if (H != null) throw H;
+        var G = await S(L, k);
+        if (G != null) throw G;
       } catch (e) {
         throw (
           o("WALogger").WARN(

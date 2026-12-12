@@ -24,26 +24,30 @@ __d(
       h = s.createUserWidOrThrow("2942131436135992@bot"),
       y = s.createUserWidOrThrow("867051314767696555@bot"),
       C = s.createUserWidOrThrow("103242709127222@lid"),
-      b = [_];
-    function v(e) {
+      b = s.createUserWidOrThrow("1@bot"),
+      v = [_];
+    function S(e) {
       return e.equals(u) || e.equals(c);
     }
-    function S(e) {
+    function R(e) {
       return e.equals(d) || e.equals(m);
     }
-    function R(e) {
+    function L(e) {
       return e.equals(h) || e.equals(y);
     }
-    function L(e) {
-      return e.equals(p) || R(e);
-    }
     function E(e) {
-      return v(e) || D(e) || e.equals(p) || R(e);
+      return e.equals(p) || L(e);
     }
     function k(e) {
+      return e.isFbidBot() && !E(e);
+    }
+    function I(e) {
+      return S(e) || $(e) || e.equals(p) || L(e);
+    }
+    function T(e) {
       return (
-        E(e) ||
-        S(e) ||
+        I(e) ||
+        R(e) ||
         e.isPSA() ||
         e.isIAS() ||
         e.isOfficialBizAccount() ||
@@ -52,24 +56,24 @@ __d(
         e.isAiHub()
       );
     }
-    function I(e) {
+    function D(e) {
       return e.equals(_);
     }
-    function T(e) {
+    function x(e) {
       return e.equals(f);
     }
-    function D(e) {
-      return b.some(function (t) {
+    function $(e) {
+      return v.some(function (t) {
         return e.equals(t);
       });
     }
-    function x(e) {
+    function P(e) {
       var t = e.botResponseTargetId;
       return t == null
         ? null
         : new (r("WAWebMsgKey"))({ fromMe: !0, remote: e.id.remote, id: t });
     }
-    function $(e) {
+    function N(e) {
       var t = e.botResponseTargetId,
         n = e.botTargetSenderJid;
       if (t == null || t === "") return null;
@@ -86,41 +90,41 @@ __d(
         ),
       );
     }
-    function P(e) {
+    function M(e) {
       return e instanceof r("WAWebWid")
         ? e == null
           ? void 0
           : e.equals(c)
         : !1;
     }
-    function N(e) {
+    function w(e) {
       return e instanceof r("WAWebWid")
         ? e == null
           ? void 0
           : e.equals(p)
         : !1;
     }
-    function M(e) {
-      return P(e) || N(e);
-    }
-    function w(e) {
-      return e instanceof r("WAWebWid") && e.isFbidBot() && !P(e) && !N(e);
-    }
     function A(e) {
-      return e instanceof r("WAWebWid") && e.isFbidBot();
+      return M(e) || w(e);
     }
     function F(e) {
+      return e instanceof r("WAWebWid") && e.isFbidBot() && !M(e) && !w(e);
+    }
+    function O(e) {
+      return e instanceof r("WAWebWid") && e.isFbidBot();
+    }
+    function B(e) {
       return o("WAWebDebugHiddenBotChats").isShowHiddenBotChatsEnabled()
         ? !1
         : e instanceof r("WAWebWid")
-          ? e.equals(p) || R(e) || e.equals(C)
+          ? e.equals(p) || L(e) || e.equals(C)
           : !1;
     }
-    function O(t) {
+    function W(t) {
       var n = !1;
       for (var r of t) {
-        var a = P(r.id),
-          i = N(r.id);
+        var a = M(r.id),
+          i = w(r.id);
         if (a)
           return (
             n &&
@@ -138,7 +142,7 @@ __d(
       }
       return { includeOpenMetabot: !1, includeTeeMetabot: n };
     }
-    function B(e) {
+    function q(e) {
       return (
         e === o("WAWebBotTypes").BotMsgEditType.LAST ||
         e === o("WAWebBotTypes").BotMsgEditType.FULL
@@ -155,25 +159,27 @@ __d(
       (l.META_BOT_SIDECHAT_FBID_WID = h),
       (l.META_BOT_SIDECHAT_LEGACY_FBID_WID = y),
       (l.META_BOT_LID_WID = C),
-      (l.isMetaAiBot = v),
-      (l.isBusinessAssistantBot = S),
-      (l.isSideChatBotWid = R),
-      (l.isTeeBotWid = L),
-      (l.isAnyMetaAiBot = E),
-      (l.isMetaOperatedAccount = k),
-      (l.isHatchBot = I),
-      (l.isMaibaAiHubFbid = T),
-      (l.isBotChannelFBID = D),
-      (l.getBotResponseTargetMsgKey = x),
-      (l.getBotPromptMsgKey = $),
-      (l.isWidOpenGroupMetaBotFbidWid = P),
-      (l.isWidTeeGroupMetaBotFbidWid = N),
-      (l.isWidOpenOrTeeGroupMetaBotFbidWid = M),
-      (l.isWidStandardGroupAgentFbidWid = w),
-      (l.isWidGroupAgentFbidWid = A),
-      (l.isHiddenBotWid = F),
-      (l.participantListIncludeOpenOrTeeGroupBotWid = O),
-      (l.isFinalBotEditType = B));
+      (l.SHARED_PREKEY_BUNDLE_WID = b),
+      (l.isMetaAiBot = S),
+      (l.isBusinessAssistantBot = R),
+      (l.isSideChatBotWid = L),
+      (l.isTeeBotWid = E),
+      (l.isSimpleSignalBotWid = k),
+      (l.isAnyMetaAiBot = I),
+      (l.isMetaOperatedAccount = T),
+      (l.isHatchBot = D),
+      (l.isMaibaAiHubFbid = x),
+      (l.isBotChannelFBID = $),
+      (l.getBotResponseTargetMsgKey = P),
+      (l.getBotPromptMsgKey = N),
+      (l.isWidOpenGroupMetaBotFbidWid = M),
+      (l.isWidTeeGroupMetaBotFbidWid = w),
+      (l.isWidOpenOrTeeGroupMetaBotFbidWid = A),
+      (l.isWidStandardGroupAgentFbidWid = F),
+      (l.isWidGroupAgentFbidWid = O),
+      (l.isHiddenBotWid = B),
+      (l.participantListIncludeOpenOrTeeGroupBotWid = W),
+      (l.isFinalBotEditType = q));
   },
   98,
 );

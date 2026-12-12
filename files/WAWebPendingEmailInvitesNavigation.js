@@ -10,6 +10,8 @@ __d(
     "WAWebPendingEmailInvitesEligibility",
     "WAWebPendingEmailInvitesPreload",
     "WAWebPendingEmailInvitesStore",
+    "WAWebSocketConstants",
+    "WAWebSocketModel",
     "WAWebStateUtils",
     "WAWebUIListener",
     "WAWebUserUtils",
@@ -30,13 +32,23 @@ __d(
           if (!n.hasJoined()) {
             o("WAWebPendingEmailInvitesEligibility").isGroupInfoMetadataReady(
               n,
-            ) &&
-              n.participants.iAmAdmin() &&
-              o("WAWebPendingEmailInvitesPreload").preloadPendingEmailInvites(
-                n,
-                !1,
-                t,
-              );
+            ) && n.participants.iAmAdmin()
+              ? o("WAWebPendingEmailInvitesPreload").preloadPendingEmailInvites(
+                  n,
+                  !1,
+                  t,
+                )
+              : !n.participants.iAmAdmin() &&
+                o(
+                  "WAWebPendingEmailInvitesStore",
+                ).isPendingEmailInvitesReauthRequired(
+                  o("WAWebWidToJid").widToGroupJid(n.id),
+                ) &&
+                o(
+                  "WAWebPendingEmailInvitesStore",
+                ).clearPendingEmailInvitesOnRoleLoss(
+                  o("WAWebWidToJid").widToGroupJid(n.id),
+                );
             return;
           }
           return u(e, n, t);
@@ -46,12 +58,7 @@ __d(
     function u(e, t, n) {
       var r = o("WAWebUserUtils").getMaybeMeLidUser();
       if (r == null) return;
-      var a = {
-          disposed: !1,
-          requestedPromotionRoster: !1,
-          started: !1,
-          wasAdmin: t.participants.iAmAdmin(),
-        },
+      var a = c(t),
         i = function () {
           return (
             !a.disposed &&
@@ -65,29 +72,37 @@ __d(
             t,
             "change:awaitingFreshGroupInfoParticipants change:groupInfoRoleVerificationFailed",
             function () {
-              return m(t, a, i);
+              return _(t, a, i);
             },
           ),
           new (o("WAWebUIListener").Listener)(
             t,
             "own_participant_promoted",
             function () {
-              return p(t, a, i);
+              return f(t, a, i);
             },
           ),
           new (o("WAWebUIListener").Listener)(
             t.participants,
             "change:isAdmin bulk_add bulk_remove reset",
             function () {
-              return d(t, a);
+              return p(t, a);
+            },
+          ),
+          new (o("WAWebUIListener").Listener)(
+            o("WAWebSocketModel").Socket,
+            "change:stream",
+            function () {
+              return g(t, a, i);
             },
           ),
         ],
-        s = _(n, u);
+        s = C(n, u);
       (l.forEach(function (e) {
         return e.engage();
       }),
-        c(t, a, i));
+        m(t),
+        d(t, a, i));
       function u() {
         ((a.disposed = !0),
           l.forEach(function (e) {
@@ -97,8 +112,37 @@ __d(
       }
       return u;
     }
-    function c(e, t, n) {
-      t.started ||
+    function c(e) {
+      var t = o("WAWebWidToJid").widToGroupJid(e.id),
+        n = o(
+          "WAWebPendingEmailInvitesStore",
+        ).isPendingEmailInvitesReauthRequired(t),
+        r =
+          o("WAWebSocketModel").Socket.stream ===
+          o("WAWebSocketConstants").SOCKET_STREAM.DISCONNECTED,
+        a =
+          r &&
+          (n ||
+            o(
+              "WAWebPendingEmailInvitesStore",
+            ).getPendingEmailInvitesDisconnectEpoch() > 0),
+        i = e.participants.iAmAdmin();
+      return {
+        disconnected: a,
+        disposed: !1,
+        needsReconnectRefresh:
+          r && (i || e.awaitingFreshGroupInfoParticipants || n),
+        needsRoleRefreshOnReconnect:
+          a && (e.stale || e.awaitingFreshGroupInfoParticipants),
+        requestedPromotionRoster: !1,
+        sawDisconnect: r,
+        started: !1,
+        wasAdmin: i,
+      };
+    }
+    function d(e, t, n) {
+      t.disconnected ||
+        t.started ||
         !n() ||
         !o("WAWebPendingEmailInvitesEligibility").canManagePendingEmailInvites(
           e,
@@ -110,34 +154,139 @@ __d(
           n,
         ));
     }
-    function d(e, t) {
-      var n = e.participants.iAmAdmin();
+    function m(e) {
+      var t = o("WAWebWidToJid").widToGroupJid(e.id);
+      o("WAWebPendingEmailInvitesEligibility").isGroupInfoMetadataReady(e) &&
+        !e.participants.iAmAdmin() &&
+        o("WAWebPendingEmailInvitesStore").isPendingEmailInvitesReauthRequired(
+          t,
+        ) &&
+        o("WAWebPendingEmailInvitesStore").clearPendingEmailInvitesOnRoleLoss(
+          t,
+        );
+    }
+    function p(e, t) {
+      var n = e.participants.iAmAdmin(),
+        r = o("WAWebWidToJid").widToGroupJid(e.id);
       (!n &&
-        (t.wasAdmin || t.started) &&
+        (t.wasAdmin ||
+          t.started ||
+          o(
+            "WAWebPendingEmailInvitesStore",
+          ).isPendingEmailInvitesReauthRequired(r)) &&
         ((t.started = !1),
         (t.requestedPromotionRoster = !1),
+        (t.needsReconnectRefresh = !1),
+        (t.needsRoleRefreshOnReconnect = !1),
         o("WAWebPendingEmailInvitesStore").clearPendingEmailInvitesOnRoleLoss(
-          o("WAWebWidToJid").widToGroupJid(e.id),
+          r,
         )),
         (t.wasAdmin = n));
     }
-    function m(e, t, n) {
+    function _(e, t, n) {
       o("WAWebPendingEmailInvitesEligibility").isGroupInfoMetadataReady(e)
-        ? ((t.requestedPromotionRoster = !1), c(e, t, n))
+        ? ((t.requestedPromotionRoster = !1), m(e), d(e, t, n))
         : !e.awaitingFreshGroupInfoParticipants &&
           e.groupInfoRoleVerificationFailed &&
           (t.requestedPromotionRoster = !1);
     }
-    function p(e, t, n) {
-      t.started ||
-        !n() ||
-        (o("WAWebPendingEmailInvitesEligibility").isGroupInfoMetadataReady(e)
-          ? c(e, t, n)
+    function f(e, t, n) {
+      if (!(t.started || !n())) {
+        if (t.disconnected) {
+          ((t.needsReconnectRefresh = !0),
+            (t.needsRoleRefreshOnReconnect =
+              t.needsRoleRefreshOnReconnect ||
+              !o(
+                "WAWebPendingEmailInvitesEligibility",
+              ).isGroupInfoMetadataReady(e)));
+          return;
+        }
+        o("WAWebPendingEmailInvitesEligibility").isGroupInfoMetadataReady(e)
+          ? d(e, t, n)
           : !t.requestedPromotionRoster &&
             e.hasJoined() &&
-            ((t.requestedPromotionRoster = !0), f(e)));
+            ((t.requestedPromotionRoster = !0), b(e));
+      }
     }
-    function _(e, t) {
+    function g(e, t, n) {
+      if (
+        o("WAWebSocketModel").Socket.stream ===
+        o("WAWebSocketConstants").SOCKET_STREAM.DISCONNECTED
+      ) {
+        h(e, t);
+        return;
+      }
+      if (
+        !(
+          o("WAWebSocketModel").Socket.stream !==
+            o("WAWebSocketConstants").SOCKET_STREAM.CONNECTED ||
+          !t.sawDisconnect
+        )
+      ) {
+        var r = t.needsReconnectRefresh;
+        if (
+          ((t.disconnected = !1),
+          (t.sawDisconnect = !1),
+          (t.needsReconnectRefresh = !1),
+          r)
+        ) {
+          var a = o("WAWebWidToJid").widToGroupJid(e.id);
+          ((o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(a)
+            .listState !== "loaded" ||
+            o(
+              "WAWebPendingEmailInvitesStore",
+            ).isPendingEmailInvitesReauthRequired(a)) &&
+            (t.started = !1),
+            y(e, t, n));
+        }
+      }
+    }
+    function h(e, t) {
+      var n = o("WAWebWidToJid").widToGroupJid(e.id),
+        r = e.awaitingFreshGroupInfoParticipants;
+      r && e.invalidateGroupInfoMetadataRequest();
+      var a =
+        t.needsReconnectRefresh ||
+        t.wasAdmin ||
+        t.started ||
+        r ||
+        o("WAWebPendingEmailInvitesStore").isPendingEmailInvitesReauthRequired(
+          n,
+        );
+      ((t.needsReconnectRefresh = a),
+        (t.needsRoleRefreshOnReconnect =
+          t.needsRoleRefreshOnReconnect || (a && (r || e.stale))),
+        (t.disconnected = !0),
+        (t.sawDisconnect = !0),
+        (t.started = !1),
+        (t.requestedPromotionRoster = !1));
+    }
+    function y(e, t, n) {
+      if (
+        !(!n() || !o("WAWebEmailInviteGating").isEmailInviteM3Enabled()) &&
+        o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(
+          o("WAWebWidToJid").widToGroupJid(e.id),
+        ).listState !== "forbidden"
+      ) {
+        var r = t.needsRoleRefreshOnReconnect;
+        if (
+          ((t.needsRoleRefreshOnReconnect = !1),
+          !r &&
+            o("WAWebPendingEmailInvitesEligibility").isGroupInfoMetadataReady(
+              e,
+            ))
+        ) {
+          d(e, t, n);
+          return;
+        }
+        !t.requestedPromotionRoster &&
+          !e.awaitingFreshGroupInfoParticipants &&
+          e.hasJoined() &&
+          ((t.requestedPromotionRoster = !0),
+          b(e, "email-invites-reconnect-roster-refresh-failed"));
+      }
+    }
+    function C(e, t) {
       if (e != null)
         return o(
           "WAWebDrawerManagerGlobalContext",
@@ -147,8 +296,9 @@ __d(
           });
         });
     }
-    function f(t) {
-      var n = t.beginGroupInfoMetadataRequest();
+    function b(t, n) {
+      n === void 0 && (n = "email-invites-promotion-roster-refresh-failed");
+      var a = t.beginGroupInfoMetadataRequest();
       (t.claimGroupInfoMetadataRequest(),
         (o("WAWebBackendRuntime").isWebDiBackendEnabled()
           ? o("WAWebBackendRuntime").runtime(
@@ -157,19 +307,19 @@ __d(
           : o("WAWebGroupQueryJob").queryAndUpdateGroupMetadataById)({
           id: t.id,
           request: "enter_group_info",
-          groupInfoMetadataRequestId: n,
+          groupInfoMetadataRequestId: a,
           requireFullParticipantRoles: !0,
-        }).catch(function (a) {
+        }).catch(function (i) {
           (o("WALogger")
             .WARN(
               e ||
                 (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "[email-invites] could not refresh roles after admin promotion",
+                  "[email-invites] could not refresh group roles for pending invites",
                 ])),
             )
-            .catching(r("getErrorSafe")(a))
-            .sendLogs("email-invites-promotion-roster-refresh-failed"),
-            t.failGroupInfoMetadataRequest(n));
+            .catching(r("getErrorSafe")(i))
+            .sendLogs(n),
+            t.failGroupInfoMetadataRequest(a));
         }));
     }
     l.preloadGroupInfoPendingEmailInvites = s;

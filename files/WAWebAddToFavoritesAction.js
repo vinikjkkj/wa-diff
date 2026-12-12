@@ -78,7 +78,7 @@ __d(
             n.entryPoint,
           );
         var _ = i.concat(s),
-          f = o("WATimeUtils").unixTime(),
+          f = o("WATimeUtils").unixTimeMs(),
           g = await r("WAWebFavoritesSync").getFavoritesMutation(_, f);
         o("WALogger").LOG(
           e ||

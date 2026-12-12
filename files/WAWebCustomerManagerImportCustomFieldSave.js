@@ -49,22 +49,20 @@ __d(
     }
     function m(e, t, n) {
       if (n.length === 0) return [];
-      var r = new Map(
-        o("WAWebCustomerManagerImportPhoneRowMerge")
-          .mergeImportedPhoneRows(e)
-          .contacts.map(function (e) {
-            return [e.rowIndex, e];
-          }),
-      );
+      var r = o(
+          "WAWebCustomerManagerImportCustomFieldValues",
+        ).createImportedCustomFieldReader(n),
+        a = new Map(
+          o("WAWebCustomerManagerImportPhoneRowMerge")
+            .mergeImportedPhoneRows(e)
+            .contacts.map(function (e) {
+              return [e.rowIndex, e];
+            }),
+        );
       return t.flatMap(function (e) {
-        var t = r.get(e.rowIndex),
-          a =
-            t != null
-              ? o(
-                  "WAWebCustomerManagerImportCustomFieldValues",
-                ).readImportedCustomFieldValues(t, n).values
-              : [];
-        return a.length > 0 ? [{ saved: e, values: a }] : [];
+        var t = a.get(e.rowIndex),
+          n = t != null ? r(t).values : [];
+        return n.length > 0 ? [{ saved: e, values: n }] : [];
       });
     }
     async function p(t, n) {

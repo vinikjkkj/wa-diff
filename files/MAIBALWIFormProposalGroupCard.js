@@ -53,51 +53,73 @@ __d(
         ? void 0
         : t.audienceSwitch;
     }
-    function C(e) {
+    function C(e, t, n, r, a) {
+      var i = [];
+      if (n) {
+        var l = r
+            ? o("MAIBALWIFormProposalResult").describeLWIAudienceSwitch(
+                y(t),
+                "undo",
+              )
+            : o("MAIBALWIFormProposalResult").describeLWIAudienceSwitch(
+                e,
+                "apply",
+              ),
+          s = a
+            ? o("MAIBALWIFormProposalResult").describeLWIAudienceSwitch(
+                e,
+                "undoOffer",
+              )
+            : null;
+        for (var u of [l, s]) u != null && i.push(u);
+      }
+      return i;
+    }
+    function b(e) {
       var t,
         n,
         a,
         i,
         l,
         c,
-        C,
         b,
         v,
         S,
-        R = e.attributesJsons,
-        L = o("MAIBAMessageContext").useMAIBAMessageContext(),
-        E = L.externalConversationId,
-        k = o("MAIBALWIFormProposalGroup").getLWIProposalReplyKey(L),
-        I =
-          L.isFromHistory === !0 ||
-          r("getLWIMessageFinality")(L.streamingState) !== "pending",
+        R,
+        L = e.attributesJsons,
+        E = o("MAIBAMessageContext").useMAIBAMessageContext(),
+        k = E.externalConversationId,
+        I = o("MAIBALWIFormProposalGroup").getLWIProposalReplyKey(E),
         T =
-          E == null || k === "" || !I
+          E.isFromHistory === !0 ||
+          r("getLWIMessageFinality")(E.streamingState) !== "pending",
+        D =
+          k == null || I === "" || !T
             ? null
-            : o("MAIBALWIFormProposalGroup").getLWIProposalGroupKey(E, k),
-        D = r("useMAIBASendMessageFromInsideChat")(),
-        x = _(
+            : o("MAIBALWIFormProposalGroup").getLWIProposalGroupKey(k, I),
+        x = r("useMAIBASendMessageFromInsideChat")(),
+        $ = _(
           o("MAIBALWIFormProposalGroup").subscribeToLWIProposalGroups,
           function () {
-            return T == null
+            return D == null
               ? o("MAIBALWIFormProposalGroup").EMPTY_LWI_PROPOSAL_GROUP_STATE
-              : o("MAIBALWIFormProposalGroup").readLWIProposalGroupState(T);
+              : o("MAIBALWIFormProposalGroup").readLWIProposalGroupState(D);
           },
         ),
-        $ = r("useJSON")(x),
-        P = p(!1),
-        N = P[0],
-        M = P[1],
-        w = p(!1),
-        A = w[0],
-        F = w[1],
-        O = p(null),
-        B = O[0],
-        W = O[1],
-        q = m(null),
-        U = d(
+        P = r("useJSON")($),
+        N = p(!1),
+        M = N[0],
+        w = N[1],
+        A = p(!1),
+        F = A[0],
+        O = A[1],
+        B = p(null),
+        W = B[0],
+        q = B[1],
+        U = m(null),
+        V = d(
           function () {
-            return R.map(function (e) {
+            return L.map(function (e) {
               var t, n;
               return (t =
                 (n = o("parseLWIFormProposal").parseLWIFormProposal(e)) == null
@@ -107,151 +129,133 @@ __d(
                 : "";
             });
           },
-          [R],
-        ),
-        V = d(
-          function () {
-            var e;
-            return (e = $ == null ? void 0 : $.applied) != null ? e : [];
-          },
-          [$],
+          [L],
         ),
         H = d(
           function () {
             var e;
+            return (e = P == null ? void 0 : P.applied) != null ? e : [];
+          },
+          [P],
+        ),
+        G = d(
+          function () {
+            var e;
             return new Set(
-              (e = $ == null ? void 0 : $.deselected) != null ? e : [],
+              (e = P == null ? void 0 : P.deselected) != null ? e : [],
             );
           },
-          [$],
+          [P],
         ),
-        G = (t = $ == null ? void 0 : $.attempts.length) != null ? t : 0,
-        z = (n = $ == null ? void 0 : $.pressDone) != null ? n : null,
-        j = r("useLWIFormProposalShimmerHold")(z != null, U),
-        K = (a = $ == null ? void 0 : $.pressCount) != null ? a : 0,
-        Q = ($ == null ? void 0 : $.pressed) === !0,
-        X = Q || j,
-        Y = X
+        z = (t = P == null ? void 0 : P.attempts.length) != null ? t : 0,
+        j = (n = P == null ? void 0 : P.pressDone) != null ? n : null,
+        K = r("useLWIFormProposalShimmerHold")(j != null, V),
+        Q = (a = P == null ? void 0 : P.pressCount) != null ? a : 0,
+        X = (P == null ? void 0 : P.pressed) === !0,
+        Y = X || K,
+        J = Y
           ? 0
-          : (i = $ == null ? void 0 : $.actionable.length) != null
+          : (i = P == null ? void 0 : P.actionable.length) != null
             ? i
             : 0,
-        J = N || A || ($ == null ? void 0 : $.running) === !0,
-        Z = K > 0 && X,
-        ee = (l = $ == null ? void 0 : $.undoDone) != null ? l : null,
-        te = r("useLWIFormProposalShimmerHold")(ee != null, U),
-        ne = (c = $ == null ? void 0 : $.undoCount) != null ? c : 0,
-        re = ne > 0,
-        oe = (C = $ == null ? void 0 : $.pressOutcomes) != null ? C : [],
-        ae = (b = $ == null ? void 0 : $.undoOutcomes) != null ? b : [],
-        ie = h(K, oe),
-        le = Z && !j && ie,
-        se = re && !te && ie && h(ne, ae),
-        ue = !j && !te && !(re ? se : le),
-        ce = V.length > 0 && !j && !te,
-        de = y(oe),
-        me = [];
-      if (ue) {
-        var pe = re
-            ? o("MAIBALWIFormProposalResult").describeLWIAudienceSwitch(
-                y(ae),
-                "undo",
-              )
-            : o("MAIBALWIFormProposalResult").describeLWIAudienceSwitch(
-                de,
-                "apply",
-              ),
-          _e = ce
-            ? o("MAIBALWIFormProposalResult").describeLWIAudienceSwitch(
-                de,
-                "undoOffer",
-              )
-            : null;
-        for (var fe of [pe, _e]) fe != null && me.push(fe);
-      }
-      var ge = _(
+        Z = M || F || (P == null ? void 0 : P.running) === !0,
+        ee = Q > 0 && Y,
+        te = (l = P == null ? void 0 : P.undoDone) != null ? l : null,
+        ne = r("useLWIFormProposalShimmerHold")(te != null, V),
+        re = (c = P == null ? void 0 : P.undoCount) != null ? c : 0,
+        oe = re > 0,
+        ae = (b = P == null ? void 0 : P.pressOutcomes) != null ? b : [],
+        ie = (v = P == null ? void 0 : P.undoOutcomes) != null ? v : [],
+        le = h(Q, ae),
+        se = ee && !K && le,
+        ue = oe && !ne && le && h(re, ie),
+        ce = !K && !ne && !(oe ? ue : se),
+        de = H.length > 0 && !K && !ne,
+        me = y(ae),
+        pe = C(me, ie, ce, oe, de),
+        _e = _(
           o("MAIBALWIFormProposalForm").subscribeToLWIFormProposalForm,
           function () {
-            return V.some(function (e) {
+            return H.some(function (e) {
               return o("MAIBALWIFormProposalForm").isLWIApplySnapshotDirty(e);
             });
           },
         ),
-        he = d(
+        fe = d(
           function () {
-            return T == null
+            return D == null
               ? null
-              : { group_id: k, group_size: String(R.length) };
+              : { group_id: I, group_size: String(L.length) };
           },
-          [R.length, T, k],
+          [L.length, D, I],
         ),
-        ye = {
-          "bot-response-id": (v = L.botResponseId) != null ? v : "",
-          "external-conversation-id": E != null ? E : "",
+        ge = {
+          "bot-response-id": (S = E.botResponseId) != null ? S : "",
+          "external-conversation-id": k != null ? k : "",
           "log-source": f,
-          "offline-threading-id": (S = L.offlineThreadingId) != null ? S : "",
-          "option-count": String(R.length),
+          "offline-threading-id": (R = E.offlineThreadingId) != null ? R : "",
+          "option-count": String(L.length),
           "selection-mode": "multi",
         },
-        Ce = function () {
+        he = function () {
           var e;
-          T == null ||
-            J ||
-            G === 0 ||
-            (M(!0),
-            (e = q.current) == null || e.focus(),
+          D == null ||
+            Z ||
+            z === 0 ||
+            (w(!0),
+            (e = U.current) == null || e.focus(),
             o("MAIBALWIFormProposalGroup")
               .pressLWIProposalGroup(
-                T,
-                babelHelpers.extends({}, he, {
-                  group_selected: String(G),
+                D,
+                babelHelpers.extends({}, fe, {
+                  group_selected: String(z),
                   trigger: "group",
                 }),
               )
               .then(function () {
-                return M(!1);
+                return w(!1);
               }));
         },
-        be = function () {
+        ye = function () {
           var e;
-          T == null ||
-            J ||
-            (F(!0),
-            (e = q.current) == null || e.focus(),
+          D == null ||
+            Z ||
+            (O(!0),
+            (e = U.current) == null || e.focus(),
             o("MAIBALWIFormProposalGroup")
               .pressLWIProposalGroupUndo(
-                T,
-                babelHelpers.extends({}, he, {
-                  group_selected: String(V.length),
+                D,
+                babelHelpers.extends({}, fe, {
+                  group_selected: String(H.length),
                   trigger: "group",
                 }),
               )
               .then(function () {
-                return F(!1);
+                return O(!1);
               }));
         },
-        ve = function () {
-          T == null ||
-            E == null ||
-            o("MAIBALWIFormProposalGroup").dismissLWIProposalGroup(T) === 0 ||
-            D({
-              externalConversationId: E,
+        Ce = function () {
+          D == null ||
+            k == null ||
+            o("MAIBALWIFormProposalGroup").dismissLWIProposalGroup(D) === 0 ||
+            x({
+              externalConversationId: k,
               isSentFromOutOfChat: !1,
               message: r("fbs")._(/*BTDS*/ "").toString(),
               originComponent: "MAIBALWIFormProposalGroupCard",
             });
         };
       return u.jsxs(r("AdsALSurface"), {
-        metadata: ye,
+        metadata: ge,
         subsurface: o("AdsALSubsurface").getDynamicSubsurface(
           r("MAIBASubsurfaces").SELECTABLE_CARDS +
             ":" +
             f +
             ":" +
-            (k === "" ? "unknown" : k),
+            (I === "" ? "unknown" : I),
         ),
         surface: r("AdsALSurfaceMAIBAPlugin"),
-        uiEventMetadata: { click: babelHelpers.extends({}, ye) },
+        uiEventMetadata: { click: babelHelpers.extends({}, ge) },
         children: [
           u.jsxs(
             o("MAIBASelectableCardsLayout.react").MAIBASelectableCardsCard,
@@ -263,44 +267,44 @@ __d(
                     .MAIBASelectableCardsHeader,
                   { heading: s._(/*BTDS*/ "") },
                 ),
-                R.map(function (e, t) {
+                L.map(function (e, t) {
                   return u.jsx(
                     r("AdsALSurface"),
                     {
                       subsurface: o("AdsALSubsurface").getDynamicSubsurface(
                         r("MAIBASubsurfaces").SELECTABLE_CARDS +
                           "_option_" +
-                          U[t],
+                          V[t],
                       ),
                       surface: r("AdsALSurfaceMAIBAPlugin"),
                       uiEventMetadata: {
-                        click: babelHelpers.extends({}, ye, { action: U[t] }),
+                        click: babelHelpers.extends({}, ge, { action: V[t] }),
                       },
                       children: u.jsx(r("MAIBALWIFormProposalCard"), {
                         attributesJson: e,
                         row: {
-                          groupKey: T,
+                          groupKey: D,
                           index: t,
-                          isLast: t === R.length - 1 && Y === 0,
-                          isLocked: X,
-                          isRunning: J,
-                          isSelected: !H.has(e),
-                          logExtra: he,
+                          isLast: t === L.length - 1 && J === 0,
+                          isLocked: Y,
+                          isRunning: Z,
+                          isSelected: !G.has(e),
+                          logExtra: fe,
                           onToggle: function () {
-                            T != null &&
-                              !J &&
+                            D != null &&
+                              !Z &&
                               o(
                                 "MAIBALWIFormProposalGroup",
-                              ).toggleLWIProposalGroupRow(T, e);
+                              ).toggleLWIProposalGroupRow(D, e);
                           },
-                          receiptTarget: B,
+                          receiptTarget: W,
                         },
                       }),
                     },
                     e,
                   );
                 }),
-                Y > 0
+                J > 0
                   ? u.jsxs(
                       o("MAIBASelectableCardsLayout.react")
                         .MAIBASelectableCardsActions,
@@ -308,22 +312,22 @@ __d(
                         children: [
                           u.jsx(r("GeoButton.react"), {
                             "data-testid": void 0,
-                            isDisabled: J || G === 0,
+                            isDisabled: Z || z === 0,
                             label:
-                              G > 0
-                                ? s._(/*BTDS*/ "", [s._plural(G, "number")])
+                              z > 0
+                                ? s._(/*BTDS*/ "", [s._plural(z, "number")])
                                 : s._(/*BTDS*/ ""),
                             loggingName: "MAIBALWIFormProposalGroupApply",
-                            onClick: Ce,
+                            onClick: he,
                             variant: "primary",
                           }),
                           u.jsx(r("GeoButton.react"), {
                             "data-testid": void 0,
-                            isDisabled: J,
+                            isDisabled: Z,
                             label: s._(/*BTDS*/ ""),
                             loggingName:
                               "MAIBALWIFormProposalGroupSeeOtherOptions",
-                            onClick: ve,
+                            onClick: Ce,
                             variant: "default",
                           }),
                         ],
@@ -334,30 +338,30 @@ __d(
             },
           ),
           u.jsxs(r("MAIBALWIFormProposalPressTimeline"), {
-            actions: ce
+            actions: de
               ? u.jsx(r("GeoButton.react"), {
                   "data-testid": void 0,
-                  isDisabled: J || ge,
+                  isDisabled: Z || _e,
                   label: s._(/*BTDS*/ ""),
                   loggingName: "MAIBALWIFormProposalGroupUndo",
-                  onClick: be,
+                  onClick: ye,
                   variant: "default",
                 })
               : null,
             presses: [
-              Z
+              ee
                 ? {
                     label: r("fbs")
-                      ._(/*BTDS*/ "", [r("fbs")._plural(K, "number")])
+                      ._(/*BTDS*/ "", [r("fbs")._plural(Q, "number")])
                       .toString(),
-                    progress: j
+                    progress: K
                       ? {
                           easeOverMs: g,
-                          startedAt: $ == null ? void 0 : $.runStartedAt,
+                          startedAt: P == null ? void 0 : P.runStartedAt,
                           title: s._(/*BTDS*/ ""),
                         }
                       : null,
-                    result: le
+                    result: se
                       ? u.jsx("div", {
                           className: "x78zum5 xdt5ytf x14vqqas xp1r0qw",
                           children: u.jsx(r("GeoText.react"), {
@@ -367,17 +371,17 @@ __d(
                       : null,
                   }
                 : null,
-              re
+              oe
                 ? {
                     label: r("fbs")._(/*BTDS*/ "").toString(),
-                    progress: te
+                    progress: ne
                       ? {
                           easeOverMs: g,
-                          startedAt: $ == null ? void 0 : $.runStartedAt,
+                          startedAt: P == null ? void 0 : P.runStartedAt,
                           title: s._(/*BTDS*/ ""),
                         }
                       : null,
-                    result: se
+                    result: ue
                       ? u.jsxs("div", {
                           "data-testid": void 0,
                           className: "x78zum5 xdt5ytf x14vqqas xp1r0qw",
@@ -403,7 +407,7 @@ __d(
                             u.jsx("ul", {
                               className:
                                 "x78zum5 xdt5ytf xtaz4m5 xat24cr xdj266r x106a9eq x1r0jzty",
-                              children: ae.map(function (e) {
+                              children: ie.map(function (e) {
                                 return u.jsxs(
                                   "li",
                                   {
@@ -446,19 +450,19 @@ __d(
                   }
                 : null,
             ],
-            ref: q,
+            ref: U,
             children: [
               u.jsx(
                 "div",
                 babelHelpers.extends(
-                  { hidden: !ue, ref: W },
-                  { 0: {}, 1: { className: "xg87l8a" } }[!!(Z || re) << 0],
+                  { hidden: !ce, ref: q },
+                  { 0: {}, 1: { className: "xg87l8a" } }[!!(ee || oe) << 0],
                 ),
               ),
-              me.length > 0
+              pe.length > 0
                 ? u.jsx("div", {
                     className: "x78zum5 xdt5ytf x14vqqas xp1r0qw",
-                    children: me.map(function (e, t) {
+                    children: pe.map(function (e, t) {
                       return u.jsxs(
                         u.Fragment,
                         {
@@ -477,7 +481,7 @@ __d(
         ],
       });
     }
-    ((C.displayName = C.name + " [from " + i.id + "]"), (l.default = C));
+    ((b.displayName = b.name + " [from " + i.id + "]"), (l.default = b));
   },
   226,
 );

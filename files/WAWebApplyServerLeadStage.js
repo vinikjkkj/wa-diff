@@ -12,6 +12,7 @@ __d(
     "WAWebSchemaChat",
     "WAWebSchemaLabel",
     "WAWebSchemaLabelAssociation",
+    "WAWebSchemaLabelSublist",
     "WAWebSyncBootstrap",
     "WAWebSyncdCoreApi",
     "WAWebWid",
@@ -23,26 +24,123 @@ __d(
         return "gate_off";
       if (r("WAWebSyncBootstrap").isSyncDBootstrapInProcess())
         return "labels_syncing";
+      if (t === "") return u(e);
       var n = o("WAWebLeadStage").getLeadStageFromServerId(t);
       if (n == null) return "unknown_stage";
+      var a = await s(e);
+      if (a.kind === "rejected") return a.outcome;
+      var i = a.chatJid,
+        l = await m();
+      if (l == null) return "no_lead_list";
+      var c = await p(i, n, l);
+      return c == null
+        ? "unchanged"
+        : (await _({ chatJid: i, manualLabelId: l, threadLid: e, write: c }),
+          "applied");
+    }
+    async function s(e) {
       if (
         !r("WAWebWid").isWid(e) ||
         !o("WAWebCustomerManagerGating").isWidEligibleForCustomerFields(
           o("WAWebWidFactory").createWid(e),
         )
       )
-        return "ineligible";
-      var a = await r("WAWebLabelSublistSync").resolveChatJid(e);
-      if (a == null) return "unresolved_chat";
-      var i = await s();
-      if (i == null) return "no_lead_list";
-      var l = await u(a, n, i);
-      return l == null
-        ? "unchanged"
-        : (await c({ chatJid: a, manualLabelId: i, threadLid: e, write: l }),
-          "applied");
+        return { kind: "rejected", outcome: "ineligible" };
+      var t = await r("WAWebLabelSublistSync").resolveChatJid(e);
+      return t == null
+        ? { kind: "rejected", outcome: "unresolved_chat" }
+        : { kind: "resolved", chatJid: t };
     }
-    async function s() {
+    async function u(e) {
+      var t = await s(e);
+      if (t.kind === "rejected") return t.outcome;
+      var n = t.chatJid;
+      if (!(await c(n))) return "unchanged";
+      var r = await m();
+      return (
+        r != null &&
+          o("WAWebBackendApi").frontendFireAndForget(
+            "applyLabelAssociationChanges",
+            {
+              removals: [{ parentId: n, labelId: r, parentType: await d(n) }],
+              additions: [],
+            },
+          ),
+        o("WAWebBackendApi").frontendFireAndForget("serverLeadStageApplied", {
+          profileChatJid: e,
+        }),
+        "cleared"
+      );
+    }
+    async function c(e) {
+      var t = !1;
+      return (
+        await o("WAWebSyncdCoreApi").lockForSync(
+          ["label-association", "label_sublist", "label"],
+          [],
+          async function () {
+            var n = new Set(
+                (await o("WAWebSchemaLabel").getLabelTable().all())
+                  .filter(function (e) {
+                    return o("WAWebLeadListConstants").isLeadListPredefinedId(
+                      e.predefinedId,
+                    );
+                  })
+                  .map(function (e) {
+                    return e.id;
+                  }),
+              ),
+              r = await o(
+                "WAWebDBLabelAssociationDatabaseApi",
+              ).queryLocalLabelAssociations([
+                {
+                  associationId: e,
+                  type: o("WAWebSchemaLabelAssociation").LabelAssociationType
+                    .Jid,
+                },
+              ]),
+              a = r
+                .map(function (e) {
+                  return e.labelId;
+                })
+                .filter(function (e) {
+                  return n.has(e);
+                });
+            (a.length > 0 &&
+              (await o(
+                "WAWebDBLabelAssociationDatabaseApi",
+              ).removeLabelAssociations(
+                a.map(function (t) {
+                  return o(
+                    "WAWebSchemaLabelAssociation",
+                  ).createLabelAssociationPrimaryKey({
+                    labelId: t,
+                    associationId: e,
+                    type: o("WAWebSchemaLabelAssociation").LabelAssociationType
+                      .Jid,
+                  });
+                }),
+              ),
+              (t = !0)),
+              await o("WAWebDBLabelSublistDatabaseApi").removeLabelSublist(
+                o("WAWebSchemaLabelSublist").createLabelSublistPrimaryKey({
+                  predefinedId: o("WAWebLeadListConstants")
+                    .LEAD_LIST_PREDEFINED_ID,
+                  chatJid: e,
+                }),
+              ));
+          },
+          "clearLeadStage",
+        ),
+        t
+      );
+    }
+    async function d(e) {
+      return (await o("WAWebSchemaChat").getChatTable().get(e, !1)) != null
+        ? o("WAWebListItemParentType").LabelItemParentType.Chat
+        : o("WAWebListItemParentType").LabelItemParentType.Contact;
+    }
+    async function m() {
       var e;
       return (e = (await o("WAWebSchemaLabel").getLabelTable().all()).find(
         function (e) {
@@ -55,7 +153,7 @@ __d(
         ? void 0
         : e.id;
     }
-    async function u(e, t, n) {
+    async function p(e, t, n) {
       var r = null;
       return (
         await o("WAWebSyncdCoreApi").lockForSync(
@@ -117,32 +215,22 @@ __d(
         r
       );
     }
-    async function c(e) {
+    async function _(e) {
       var t = e.chatJid,
         n = e.manualLabelId,
         r = e.threadLid,
         a = e.write;
-      if (a.addedMembership) {
-        var i = (await o("WAWebSchemaChat").getChatTable().get(t, !1)) != null;
+      (a.addedMembership &&
         o("WAWebBackendApi").frontendFireAndForget(
           "applyLabelAssociationChanges",
           {
             removals: [],
-            additions: [
-              {
-                parentId: t,
-                labels: [n],
-                parentType: i
-                  ? o("WAWebListItemParentType").LabelItemParentType.Chat
-                  : o("WAWebListItemParentType").LabelItemParentType.Contact,
-              },
-            ],
+            additions: [{ parentId: t, labels: [n], parentType: await d(t) }],
           },
-        );
-      }
-      o("WAWebBackendApi").frontendFireAndForget("serverLeadStageApplied", {
-        profileChatJid: r,
-      });
+        ),
+        o("WAWebBackendApi").frontendFireAndForget("serverLeadStageApplied", {
+          profileChatJid: r,
+        }));
     }
     l.applyServerLeadStage = e;
   },

@@ -54,50 +54,54 @@ __d(
         l = t.wakeBeforeDial,
         s = l === "requested" ? u.get(n) : void 0,
         c = m(),
-        d = g(s);
+        d = h(s, l);
       return function (t) {
         var n, r, u;
         if (!(i == null || (t === "ready" && i.attempt === 1 && !a))) {
-          var m = i.attempt,
+          var p = i.attempt,
             _ = i.cycleStartedAtMs,
             f = a ? "cvm_key_retry" : "normal",
-            y =
+            g =
               (n = (r = s == null ? void 0 : s.source) != null ? r : l) != null
                 ? n
                 : "unknown",
-            C = h(s == null ? void 0 : s.timing.startedAtMs, _),
-            b = h(
+            C = b(s == null ? void 0 : s.timing.startedAtMs, _),
+            v = b(
               s == null || (u = s.timing.settled) == null ? void 0 : u.atMs,
               _,
             ),
-            v = Math.round(c - _),
-            S = p(_),
-            R = g(s);
-          o("WALogger").LOG(
-            e ||
-              (e = babelHelpers.taggedTemplateLiteralLoose([
-                "hatch-vm: dial timeline attempt=",
-                " outcome=",
-                " wake_source=",
-                " wake_start_ms=",
-                " wake_finish_ms=",
-                " wake_at_dial=",
-                " wake_at_end=",
-                " dial_start_ms=",
-                " dial_end_ms=",
-                " dial_kind=",
-                "",
-              ])),
-            m,
-            t,
-            y,
-            C,
-            b,
-            d,
-            R,
-            v,
-            S,
-            f,
+            S = Math.round(c - _),
+            R = m(),
+            L = Math.round(R - _),
+            E = h(s, l);
+          return (
+            o("WALogger").LOG(
+              e ||
+                (e = babelHelpers.taggedTemplateLiteralLoose([
+                  "hatch-vm: dial timeline attempt=",
+                  " outcome=",
+                  " wake_source=",
+                  " wake_start_ms=",
+                  " wake_finish_ms=",
+                  " wake_at_dial=",
+                  " wake_at_end=",
+                  " dial_start_ms=",
+                  " dial_end_ms=",
+                  " dial_kind=",
+                  "",
+                ])),
+              p,
+              t,
+              g,
+              C,
+              v,
+              d,
+              E,
+              S,
+              L,
+              f,
+            ),
+            y({ durationMs: R - c, outcome: t, wakeAtDial: d, wakeAtEnd: E })
           );
         }
       };
@@ -158,15 +162,38 @@ __d(
         );
       }
     }
-    function g(e) {
-      var t, n;
+    var g = {
+      cached: "none",
+      not_requested: "none",
+      requested: "unknown",
+      unknown: "unknown",
+    };
+    function h(e, t) {
+      var n, r;
       return e == null
-        ? "none"
-        : (t = (n = e.timing.settled) == null ? void 0 : n.outcome) != null
-          ? t
+        ? g[t != null ? t : "unknown"]
+        : (n = (r = e.timing.settled) == null ? void 0 : r.outcome) != null
+          ? n
           : "pending";
     }
-    function h(e, t) {
+    function y(e) {
+      var t = e.durationMs,
+        n = e.outcome,
+        r = e.wakeAtDial,
+        o = e.wakeAtEnd;
+      if (n === "unreachable")
+        return { duration: C(t), wakeAtDial: r, wakeAtEnd: o };
+    }
+    function C(e) {
+      return e < 250
+        ? "lt_250ms"
+        : e < 1e3
+          ? "lt_1s"
+          : e < 5e3
+            ? "lt_5s"
+            : "gte_5s";
+    }
+    function b(e, t) {
       return e == null ? null : Math.round(e - t);
     }
     ((l.noteHatchVmWakeTimeline = c),

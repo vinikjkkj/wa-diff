@@ -2,6 +2,7 @@ __d(
   "WAWebBotInteractionQPLManager",
   [
     "WAWebBotInteractionQPLContext",
+    "WAWebBotInteractionQPLEvents",
     "WAWebBotInteractionQPLLifecycle",
     "WAWebBotInteractionQPLResponsePhases",
     "WAWebBotResponseQPLUtils",
@@ -15,12 +16,22 @@ __d(
       var t = o(
         "WAWebBotInteractionQPLContext",
       ).getBotInteractionQplRequestContext(e);
-      t != null &&
-        o(
-          "WAWebBotInteractionQPLLifecycle",
-        ).maybeStartBotInteractionQplLifecycle(t);
+      if (t == null) {
+        o("WAWebBotInteractionQPLEvents").markBotInteractionRequestEnded(
+          o("WAWebBotInteractionQPLContext").getBotInteractionQplRequestKey(e),
+        );
+        return;
+      }
+      o("WAWebBotInteractionQPLLifecycle").maybeStartBotInteractionQplLifecycle(
+        t,
+      );
     }
-    function s(t) {
+    function s(e) {
+      return o("WAWebBotInteractionQPLLifecycle").hasBotInteractionQplLifecycle(
+        e,
+      );
+    }
+    function u(t) {
       (e(t),
         o("WAWebBotInteractionQPLLifecycle").markBotInteractionQplUploadStart({
           collectionKey: o(
@@ -31,7 +42,7 @@ __d(
           ).getBotInteractionQplRequestKey(t),
         }));
     }
-    function u(e) {
+    function c(e) {
       o("WAWebBotInteractionQPLLifecycle").markBotInteractionQplUploadEnd({
         collectionKey: o(
           "WAWebBotInteractionQPLContext",
@@ -41,7 +52,7 @@ __d(
         ).getBotInteractionQplRequestKey(e),
       });
     }
-    function c(t, n) {
+    function d(t, n) {
       (e(t),
         o("WAWebBotInteractionQPLLifecycle").failBotInteractionQplUpload({
           collectionKey: o(
@@ -53,7 +64,7 @@ __d(
           ).getBotInteractionQplRequestKey(t),
         }));
     }
-    function d(e, t) {
+    function m(e, t) {
       o("WAWebBotInteractionQPLLifecycle").cancelBotInteractionQplUpload({
         cancelReason: t,
         collectionKey: o(
@@ -64,13 +75,13 @@ __d(
         ).getBotInteractionQplRequestKey(e),
       });
     }
-    function m(t) {
+    function p(t) {
       (e(t),
         o("WAWebBotInteractionQPLLifecycle").markBotInteractionQplRequestSent(
           o("WAWebBotInteractionQPLContext").getBotInteractionQplRequestKey(t),
         ));
     }
-    function p(e, t) {
+    function _(e, t) {
       var n = t === void 0 ? {} : t,
         r = n.isAccepted,
         a = r === void 0 ? !0 : r;
@@ -79,7 +90,7 @@ __d(
         { isAccepted: a },
       );
     }
-    function _(e, t) {
+    function f(e, t) {
       o("WAWebBotInteractionQPLLifecycle").failBotInteractionQplRequest({
         collectionKey: o(
           "WAWebBotInteractionQPLContext",
@@ -90,25 +101,37 @@ __d(
         ).getBotInteractionQplRequestKey(e),
       });
     }
-    function f(e) {
-      if (o("WAWebBotResponseQPLUtils").isTerminalUnparsedBotResponse(e)) {
-        v(e, "rich_response_unparsed");
+    function g(e, t) {
+      if (
+        (t === void 0 && (t = {}),
+        o("WAWebBotResponseQPLUtils").isTerminalUnparsedBotResponse(e))
+      ) {
+        S(e, "rich_response_unparsed", t);
         return;
       }
       if (e.reportsRenderEnd) {
-        y(e);
+        C(e, t);
         return;
       }
-      b(e, { reason: "render_end_not_reported" });
-    }
-    function g(e) {
-      if (o("WAWebBotResponseQPLUtils").isTerminalUnparsedBotResponse(e)) {
-        v(e, "rich_response_unparsed");
-        return;
-      }
-      b(e, { isVisible: !1, reason: "message_not_rendered" });
+      v(e, babelHelpers.extends({}, t, { reason: "render_end_not_reported" }));
     }
     function h(e, t) {
+      if (
+        (t === void 0 && (t = {}),
+        o("WAWebBotResponseQPLUtils").isTerminalUnparsedBotResponse(e))
+      ) {
+        S(e, "rich_response_unparsed", t);
+        return;
+      }
+      v(
+        e,
+        babelHelpers.extends({}, t, {
+          isVisible: !1,
+          reason: "message_not_rendered",
+        }),
+      );
+    }
+    function y(e, t) {
       o(
         "WAWebBotInteractionQPLLifecycle",
       ).markBotInteractionQplResponseReceived(
@@ -118,109 +141,140 @@ __d(
         { phase: t },
       );
     }
-    function y(e) {
-      var t = o(
+    function C(e, t) {
+      var n = t === void 0 ? {} : t,
+        r = n.arrivalTimestamp,
+        a = o(
           "WAWebBotInteractionQPLContext",
         ).getBotInteractionQplRequestKeyForResponse(e),
-        n = e.botEditType;
-      if (!L(e, t, n)) {
-        if (n == null) {
+        i = e.botEditType,
+        l = r != null ? r : void 0;
+      if (!E(e, a, i, { timestamp: l })) {
+        if (i == null) {
           o(
             "WAWebBotInteractionQPLLifecycle",
-          ).markBotInteractionQplResponseReceived(t, { phase: n });
+          ).markBotInteractionQplResponseReceived(a, {
+            phase: i,
+            timestamp: l,
+          });
           return;
         }
         o("WAWebBotInteractionQPLLifecycle").markBotInteractionQplResponsePoint(
-          t,
+          a,
           {
             getAnnotations: function (n) {
-              return E(e, n);
+              return I(e, n);
             },
-            phase: n,
+            phase: i,
+            timestamp: l,
           },
         );
       }
     }
-    function C(e, t) {
+    function b(e, t) {
       var n = t === void 0 ? {} : t,
         r = n.responsePhase,
-        a = o(
-          "WAWebBotInteractionQPLContext",
-        ).getBotInteractionQplRequestKeyForResponse(e),
-        i = r != null ? r : e.botEditType;
-      L(e, a, i) ||
-        o("WAWebBotInteractionQPLLifecycle").markBotInteractionQplRenderEnd(a, {
-          responsePhase: i,
-        });
-    }
-    function b(e, t) {
-      var n = t.isVisible,
-        r = n === void 0 ? !0 : n,
-        a = t.reason,
+        a = n.unifiedResponse,
         i = o(
           "WAWebBotInteractionQPLContext",
         ).getBotInteractionQplRequestKeyForResponse(e),
-        l = e.botEditType;
-      L(e, i, l) ||
-        o(
-          "WAWebBotInteractionQPLLifecycle",
-        ).markBotInteractionQplRenderUnavailable(i, {
-          getAnnotations: function (n) {
-            return E(e, n);
-          },
-          isVisible: r,
-          reason: a,
+        l = r !== void 0 ? r : e.botEditType;
+      E(k(e, a), i, l) ||
+        o("WAWebBotInteractionQPLLifecycle").markBotInteractionQplRenderEnd(i, {
           responsePhase: l,
         });
     }
     function v(e, t) {
-      var n = o(
-        "WAWebBotInteractionQPLContext",
-      ).getBotInteractionQplRequestKeyForResponse(e);
-      (o(
-        "WAWebBotInteractionQPLLifecycle",
-      ).markBotInteractionQplResponseReceived(n, { phase: e.botEditType }),
-        o("WAWebBotInteractionQPLLifecycle").failBotInteractionQpl(n, {
-          failReason: t,
-          outcome: "parse_failure",
-        }));
-    }
-    function S(e, t) {
-      o("WAWebBotInteractionQPLLifecycle").failBotInteractionQpl(
-        o(
+      var n = t.arrivalTimestamp,
+        r = t.isVisible,
+        a = r === void 0 ? !0 : r,
+        i = t.reason,
+        l = o(
           "WAWebBotInteractionQPLContext",
         ).getBotInteractionQplRequestKeyForResponse(e),
-        { failReason: t, outcome: "render_failure" },
-      );
+        s = e.botEditType,
+        u = n != null ? n : void 0;
+      E(e, l, s, { timestamp: u }) ||
+        o(
+          "WAWebBotInteractionQPLLifecycle",
+        ).markBotInteractionQplRenderUnavailable(l, {
+          getAnnotations: function (n) {
+            return I(e, n);
+          },
+          isVisible: a,
+          reason: i,
+          responsePhase: s,
+          timestamp: u,
+        });
     }
-    function R(e, t) {
+    function S(e, t, n) {
+      var r = n === void 0 ? {} : n,
+        a = r.arrivalTimestamp,
+        i = o(
+          "WAWebBotInteractionQPLContext",
+        ).getBotInteractionQplRequestKeyForResponse(e),
+        l = a != null ? a : void 0;
+      (o(
+        "WAWebBotInteractionQPLLifecycle",
+      ).markBotInteractionQplResponseReceived(i, {
+        phase: e.botEditType,
+        timestamp: l,
+      }),
+        o("WAWebBotInteractionQPLLifecycle").failBotInteractionQpl(i, {
+          failReason: t,
+          outcome: "parse_failure",
+          timestamp: l,
+        }));
+    }
+    function R(e, t, n) {
+      var r = n === void 0 ? {} : n,
+        a = r.responsePhase,
+        i = r.unifiedResponse,
+        l = o(
+          "WAWebBotInteractionQPLContext",
+        ).getBotInteractionQplRequestKeyForResponse(e);
+      E(k(e, i), l, a !== void 0 ? a : e.botEditType) ||
+        o("WAWebBotInteractionQPLLifecycle").failBotInteractionQpl(l, {
+          failReason: t,
+          outcome: "render_failure",
+        });
+    }
+    function L(e, t) {
       return (
         o("WAWebBotUtils").isHatchBot(e) &&
         t != null &&
         o("WAWebUnifiedResponseUtils").isHatchProgressStatusOnly(t)
       );
     }
-    function L(e, t, n) {
+    function E(e, t, n, r) {
+      var a = r === void 0 ? {} : r,
+        i = a.timestamp;
       return n == null ||
         !o("WAWebBotInteractionQPLResponsePhases").isStreamingResponsePhase(
           n,
         ) ||
-        !R(e.id.remote, e.unifiedResponse)
+        !L(e.id.remote, e.unifiedResponse)
         ? !1
         : (o(
             "WAWebBotInteractionQPLLifecycle",
-          ).markBotInteractionQplProgressReceived(t),
+          ).markBotInteractionQplProgressReceived(t, { timestamp: i }),
           !0);
     }
-    function E(e, t) {
+    function k(e, t) {
+      return {
+        id: e.id,
+        unifiedResponse: t === void 0 ? e.unifiedResponse : t,
+      };
+    }
+    function I(e, t) {
       var n = {
-          bool: { is_streaming: k(t) },
+          bool: { is_streaming: T(t) },
           int: { media_type: e.mediaType },
         },
-        r = I(t, e.unifiedResponse);
+        r = D(t, e.unifiedResponse);
       return (r.length > 0 && (n.int_array = { response_content_types: r }), n);
     }
-    function k(e) {
+    function T(e) {
       return (
         e ===
           o("WAWebBotInteractionQPLResponsePhases")
@@ -230,10 +284,10 @@ __d(
             .BotInteractionQplResponsePoint.InnerResponse
       );
     }
-    function I(e, t) {
+    function D(e, t) {
       return t == null
         ? []
-        : T(
+        : x(
               e,
               o(
                 "WAWebBotUnifiedResponseGating",
@@ -242,7 +296,7 @@ __d(
           ? o("WAWebBotResponseQPLUtils").getResponseContentTypes(t)
           : [];
     }
-    function T(e, t) {
+    function x(e, t) {
       return t ===
         o("WAWebBotUnifiedResponseGating").AiRichResponseContentTypesLoggingMode
           .Off
@@ -250,13 +304,13 @@ __d(
         : t ===
             o("WAWebBotUnifiedResponseGating")
               .AiRichResponseContentTypesLoggingMode.TerminalReplies
-          ? D(e)
+          ? $(e)
           : t ===
               o("WAWebBotUnifiedResponseGating")
                 .AiRichResponseContentTypesLoggingMode.FirstAndTerminalReplies
             ? e ===
                 o("WAWebBotInteractionQPLResponsePhases")
-                  .BotInteractionQplResponsePoint.FirstContentResponse || D(e)
+                  .BotInteractionQplResponsePoint.FirstContentResponse || $(e)
             : t ===
                 o("WAWebBotUnifiedResponseGating")
                   .AiRichResponseContentTypesLoggingMode.AllReplies
@@ -268,7 +322,7 @@ __d(
                   );
                 })();
     }
-    function D(e) {
+    function $(e) {
       return (
         e ===
           o("WAWebBotInteractionQPLResponsePhases")
@@ -279,22 +333,23 @@ __d(
       );
     }
     ((l.maybeStartBotInteractionQpl = e),
-      (l.markBotInteractionUploadStart = s),
-      (l.markBotInteractionUploadEnd = u),
-      (l.failBotInteractionUpload = c),
-      (l.cancelBotInteractionUpload = d),
-      (l.markBotInteractionRequestSent = m),
-      (l.markBotInteractionRequestAck = p),
-      (l.failBotInteractionRequest = _),
-      (l.recordBotInteractionResponse = f),
-      (l.recordUnrenderedBotInteractionResponse = g),
-      (l.markBotInteractionResponseReceived = h),
-      (l.markBotInteractionResponsePoint = y),
-      (l.markBotInteractionRenderEnd = C),
-      (l.markBotInteractionRenderUnavailable = b),
-      (l.failBotInteractionResponseParse = v),
-      (l.failBotInteractionResponseRender = S),
-      (l.isBotInteractionResponseSuppressed = R));
+      (l.hasBotInteraction = s),
+      (l.markBotInteractionUploadStart = u),
+      (l.markBotInteractionUploadEnd = c),
+      (l.failBotInteractionUpload = d),
+      (l.cancelBotInteractionUpload = m),
+      (l.markBotInteractionRequestSent = p),
+      (l.markBotInteractionRequestAck = _),
+      (l.failBotInteractionRequest = f),
+      (l.recordBotInteractionResponse = g),
+      (l.recordUnrenderedBotInteractionResponse = h),
+      (l.markBotInteractionResponseReceived = y),
+      (l.markBotInteractionResponsePoint = C),
+      (l.markBotInteractionRenderEnd = b),
+      (l.markBotInteractionRenderUnavailable = v),
+      (l.failBotInteractionResponseParse = S),
+      (l.failBotInteractionResponseRender = R),
+      (l.isBotInteractionResponseSuppressed = L));
   },
   98,
 );

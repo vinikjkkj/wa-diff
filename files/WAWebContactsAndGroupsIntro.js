@@ -3,47 +3,73 @@ __d(
   [
     "WALogger",
     "WAWebContactsAndGroupsLastSeen",
+    "WAWebNux",
+    "WAWebNuxSync",
+    "WAWebUserPrefsNuxPreferences",
     "WAWebUserPrefsStore",
     "getErrorSafe",
     "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = "WAContactsAndGroupsIntroSeen",
-      u = !0;
-    function c() {
-      return !m() || r("WAWebUserPrefsStore").getUser(s) === !0
-        ? !1
-        : (r("WAWebUserPrefsStore").setUser(s, !0),
-          d(
-            o(
-              "WAWebContactsAndGroupsLastSeen",
-            ).getContactsAndGroupsLastSeenBeforeThisVisit() > 0,
-            u,
-          ));
+      s,
+      u = "WAContactsAndGroupsIntroSeen",
+      c = !0;
+    function d() {
+      if (!_()) return !1;
+      var e = r("WAWebUserPrefsStore").getUser(u) === !0,
+        t = o("WAWebUserPrefsNuxPreferences").nuxExistsInNuxSync(
+          o("WAWebNux").NuxSyncKey.WEB_CONTACTS_AND_GROUPS_INTRO,
+        );
+      return (
+        t || p(),
+        e || t
+          ? (r("WAWebUserPrefsStore").setUser(u, !0), !1)
+          : (r("WAWebUserPrefsStore").setUser(u, !0),
+            m(
+              o(
+                "WAWebContactsAndGroupsLastSeen",
+              ).getContactsAndGroupsLastSeenBeforeThisVisit() > 0,
+              c,
+            ))
+      );
     }
-    function d(e, t) {
+    function m(e, t) {
       return t || !e;
     }
-    function m() {
-      try {
-        return r("justknobx")._("9174");
-      } catch (t) {
-        return (
+    function p() {
+      r("WAWebNuxSync")
+        .acknowledgeNux(o("WAWebNux").NuxSyncKey.WEB_CONTACTS_AND_GROUPS_INTRO)
+        .catch(function (t) {
           o("WALogger")
             .WARN(
               e ||
                 (e = babelHelpers.taggedTemplateLiteralLoose([
+                  "[contacts-and-groups] intro seen not synced",
+                ])),
+            )
+            .catching(r("getErrorSafe")(t));
+        });
+    }
+    function _() {
+      try {
+        return r("justknobx")._("9174");
+      } catch (e) {
+        return (
+          o("WALogger")
+            .WARN(
+              s ||
+                (s = babelHelpers.taggedTemplateLiteralLoose([
                   "[contacts-and-groups] intro knob unreadable, no intro",
                 ])),
             )
-            .catching(r("getErrorSafe")(t)),
+            .catching(r("getErrorSafe")(e)),
           !1
         );
       }
     }
-    ((l.takeContactsAndGroupsIntroTurn = c),
-      (l.shouldShowContactsAndGroupsIntro = d));
+    ((l.takeContactsAndGroupsIntroTurn = d),
+      (l.shouldShowContactsAndGroupsIntro = m));
   },
   98,
 );

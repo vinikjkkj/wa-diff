@@ -4,9 +4,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e() {
-      return (
-        r("gkx")("28628") && r("qex")._("5997") === "maiba_2_0_lwi_gp1_p00"
-      );
+      return r("gkx")("28628") && r("qex")._("2584") === !0;
     }
     function s(e) {
       return e === !0 || r("qex")._("5807") !== !0;

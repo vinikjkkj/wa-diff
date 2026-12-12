@@ -4,14 +4,11 @@ __d(
     "fbt",
     "WAJids",
     "WAWebContactImportFileProcessor",
-    "WAWebCustomerManagerImportDateParsingUtils",
-    "WAWebCustomerManagerImportEmailWarnings",
     "WAWebCustomerManagerImportRecordInput",
     "WAWebCustomerManagerImportTemplateUtils",
-    "WAWebCustomerProfileAcquisitionSourceNames",
+    "WAWebCustomerManagerImportedProfileFields",
     "WAWebGetNotesByChatJidsJob",
     "WAWebJidToWid",
-    "WAWebLeadStageNames",
     "WAWebWidFactory",
     "WAWebWidToJid",
     "err",
@@ -115,9 +112,7 @@ __d(
         u,
         c,
         d,
-        m,
-        f,
-        g =
+        m =
           (a =
             (i = t == null ? void 0 : t.address) != null
               ? i
@@ -126,73 +121,37 @@ __d(
                 : n.address) == null
             ? void 0
             : a.trim(),
-        h =
-          (l =
-            (s = o(
-              "WAWebCustomerManagerImportTemplateUtils",
-            ).readCustomerManagerImportColumn(e, "email")) == null
-              ? void 0
-              : s.trim()) != null
-            ? l
-            : "",
-        y = o(
-          "WAWebCustomerManagerImportTemplateUtils",
-        ).readCustomerManagerImportColumn(e, "leadStage"),
-        C = y != null ? o("WAWebLeadStageNames").getLeadStageFromName(y) : null,
-        b = o(
-          "WAWebCustomerManagerImportTemplateUtils",
-        ).readCustomerManagerImportColumn(e, "acquisitionSource"),
-        v = [
+        f = o(
+          "WAWebCustomerManagerImportedProfileFields",
+        ).readImportedCustomerProfileFields(e),
+        g = [
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_ADDRESS,
-            imported:
-              (u = o(
-                "WAWebCustomerManagerImportTemplateUtils",
-              ).readCustomerManagerImportColumn(e, "address")) == null
-                ? void 0
-                : u.trim(),
-            stored: g,
+            imported: (l = f.address) == null ? void 0 : l.trim(),
+            stored: m,
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_EMAIL,
-            imported: o(
-              "WAWebCustomerManagerImportEmailWarnings",
-            ).isValidImportEmail(h)
-              ? h
-              : "",
-            stored: t == null || (c = t.email) == null ? void 0 : c.trim(),
+            imported: f.email,
+            stored: t == null || (s = t.email) == null ? void 0 : s.trim(),
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_LEAD_STAGE,
-            imported: C,
+            imported: f.leadStage,
             stored: r,
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils")
               .FBT_ACQUISITION_SOURCE,
-            imported:
-              b != null
-                ? o(
-                    "WAWebCustomerProfileAcquisitionSourceNames",
-                  ).getProfileAcquisitionSourceIdFromLabel(b)
-                : null,
+            imported: f.acquisitionSource,
             stored: t == null ? void 0 : t.acquisitionSource,
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_BIRTHDAY,
-            imported: _(
-              o(
-                "WAWebCustomerManagerImportDateParsingUtils",
-              ).readValidCustomerManagerImportDate(
-                o(
-                  "WAWebCustomerManagerImportTemplateUtils",
-                ).readCustomerManagerImportColumn(e, "birthday"),
-                "birthday",
-              ),
-            ),
+            imported: _(f.birthday),
             stored: _(
-              (d = t == null ? void 0 : t.birthday) != null
-                ? d
+              (u = t == null ? void 0 : t.birthday) != null
+                ? u
                 : n == null
                   ? void 0
                   : n.birthday,
@@ -200,19 +159,14 @@ __d(
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_LAST_ORDER,
-            imported:
-              (m = o(
-                "WAWebCustomerManagerImportTemplateUtils",
-              ).readCustomerManagerImportColumn(e, "lastOrder")) == null
-                ? void 0
-                : m.trim(),
+            imported: (c = f.lastOrderDescription) == null ? void 0 : c.trim(),
             stored:
-              t == null || (f = t.lastOrderDescription) == null
+              t == null || (d = t.lastOrderDescription) == null
                 ? void 0
-                : f.trim(),
+                : d.trim(),
           },
         ];
-      return v
+      return g
         .filter(function (e) {
           var t = e.imported,
             n = e.stored;

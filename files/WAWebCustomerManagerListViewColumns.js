@@ -600,8 +600,7 @@ __d(
               .customerManagerColumnWidths[t],
           };
         },
-        h = i != null ? F(i) : null,
-        y = (m != null ? m : []).map(function (e) {
+        h = (m != null ? m : []).map(function (e) {
           var t = o("WAWebCustomerManagerCustomFieldTypes").customFieldKey(
               e.id,
             ),
@@ -635,8 +634,8 @@ __d(
               .customFieldColumnWidth,
           };
         }),
-        C = [].concat(
-          h != null ? [h] : [],
+        y = [].concat(
+          i != null ? [F(i)] : [],
           [
             g("customer", s._(/*BTDS*/ ""), function (e) {
               return c.jsx(r("WAWebCustomerManagerCustomerCell.react"), {
@@ -743,7 +742,7 @@ __d(
                 .customerManagerColumnWidths.notes,
             },
           ],
-          y,
+          h,
           [
             {
               cell: function (n) {
@@ -760,7 +759,7 @@ __d(
             },
           ],
         );
-      return C.map(function (e) {
+      return y.map(function (e) {
         return babelHelpers.extends({}, e, {
           headerInteractive:
             (e.sortable === !0 && n != null) ||

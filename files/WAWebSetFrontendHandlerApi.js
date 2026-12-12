@@ -28,6 +28,7 @@ __d(
     "WAWebDebugBridgeApi",
     "WAWebDeviceInfoBridgeApi",
     "WAWebDeviceSwitchingBridgeApi",
+    "WAWebEmailInvitesBridgeApi",
     "WAWebFavoritesBridgeApi",
     "WAWebGalaxyFlowBridgeApi",
     "WAWebGroupBridgeApi",
@@ -133,6 +134,7 @@ __d(
             o("WAWebProfilePicThumbBridgeApi").ProfilePicThumbBridgeApi,
             o("WAWebQuickReplyBridgeApi").QuickReplyBridgeApi,
             o("WAWebDeviceSwitchingBridgeApi").DeviceSwitchingBridgeApi,
+            o("WAWebEmailInvitesBridgeApi").EmailInvitesBridgeApi,
             o("WAWebPrivacyBridgeApi").PrivacyBridgeApi,
             o("WAWebPaymentInfoSyncBridgeApi").PaymentInfoSyncBridgeApi,
             o("WAWebCustomPaymentMethodsSyncBridgeApi")

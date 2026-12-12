@@ -1,9 +1,11 @@
 __d(
   "WAWebUseBotMessageWithAnimation",
   [
+    "WAWebBotInteractionQPLEvents",
     "WAWebBotTypes",
     "WAWebCmd",
     "WAWebMsgGetters",
+    "WAWebRichResponse.flow",
     "isStringNullOrEmpty",
     "react",
     "useWAWebMsgValues",
@@ -14,101 +16,151 @@ __d(
       s = e || (e = o("react")),
       u = s.useEffect,
       c = s.useEffectEvent,
-      d = s.useRef,
-      m = s.useState,
-      p = 50,
-      _ = 100,
-      f = 5,
-      g = 1;
-    function h(e) {
-      var t,
-        n = o("useWAWebMsgValues").useMsgValues(e.id, [
-          (t = o("WAWebMsgGetters")).getActiveBotMsgStreamingInProgress,
-          t.getBody,
-          t.getBotEditType,
-          t.getLastBotEditBodyLength,
+      d = s.useLayoutEffect,
+      m = s.useRef,
+      p = s.useState,
+      _ = 50,
+      f = 100,
+      g = 5,
+      h = 1;
+    function y(e, t) {
+      var n,
+        a = t.animatesText,
+        i = o("useWAWebMsgValues").useMsgValues(e.id, [
+          (n = o("WAWebMsgGetters")).getActiveBotMsgStreamingInProgress,
+          n.getBody,
+          n.getBotEditType,
+          n.getLastBotEditBodyLength,
+          n.getRichResponse,
         ]),
-        a = n[0],
-        i = n[1],
-        l = n[2],
-        s = n[3],
-        h = d([]),
-        C = m(0),
-        b = C[0],
-        v = C[1],
-        S = o("WAWebMsgGetters").getIsMetaBotResponse(e.unsafe()) && a === !0,
-        R = i;
-      S && (R = s != null ? i.slice(0, s) : i);
-      var L = m(R),
+        l = i[0],
+        s = i[1],
+        y = i[2],
+        v = i[3],
+        S = i[4],
+        R = m([]),
+        L = p(0),
         E = L[0],
         k = L[1],
-        I = d(0),
-        T = d(null),
-        D = d(null),
-        x = c(function () {
-          D.current = null;
+        I =
+          a &&
+          o("WAWebMsgGetters").getIsMetaBotResponse(e.unsafe()) &&
+          l === !0,
+        T = s;
+      I && (T = v != null ? s.slice(0, v) : s);
+      var D = p(T),
+        x = D[0],
+        $ = D[1],
+        P = m(0),
+        N = m(null),
+        M = m(null),
+        w = c(function () {
+          M.current = null;
           var e =
-              l === o("WAWebBotTypes").BotMsgEditType.LAST
-                ? h.current.length
-                : b + g,
-            t = h.current.slice(b, e).join(" ");
-          (k(function (e) {
+              y === o("WAWebBotTypes").BotMsgEditType.LAST
+                ? R.current.length
+                : E + h,
+            t = R.current.slice(E, e).join(" ");
+          ($(function (e) {
             return e.trim() + " " + t.trim();
           }),
-            v(e));
+            k(e));
         }),
-        $ = c(function () {
-          D.current = self.setTimeout(function () {
-            x();
-          }, p);
+        A = c(function () {
+          M.current = self.setTimeout(function () {
+            w();
+          }, _);
         });
+      u(
+        function () {
+          if (I)
+            return function () {
+              M.current != null &&
+                (self.clearTimeout(M.current), (M.current = null));
+            };
+        },
+        [I],
+      );
+      var F = m(null),
+        O = S == null ? void 0 : S.parseState;
       return (
-        u(
+        d(
           function () {
-            if (S)
-              return function () {
-                D.current != null &&
-                  (self.clearTimeout(D.current), (D.current = null));
-              };
+            I ||
+              b(e, {
+                botEditType: y,
+                recordedRenderPhase: F,
+                richResponseParseState: O,
+              });
           },
-          [S],
+          [y, e, O, I],
+        ),
+        d(
+          function () {
+            a || C(e, { activeBotMsgStreamingInProgress: l, botEditType: y });
+          },
+          [l, a, y, e],
         ),
         u(
           function () {
-            if (S) {
-              if (s != null && I.current !== s) {
+            if (I) {
+              if (v != null && P.current !== v) {
                 var t;
-                I.current = s;
-                var n = i
-                  .slice((t = T.current) != null ? t : s)
+                P.current = v;
+                var n = s
+                  .slice((t = N.current) != null ? t : v)
                   .trim()
                   .split(" ");
-                ((T.current = i.length),
-                  (h.current = h.current.concat(n).filter(function (e) {
+                ((N.current = s.length),
+                  (R.current = R.current.concat(n).filter(function (e) {
                     return !r("isStringNullOrEmpty")(e) && e !== " ";
                   })));
               }
-              if (s != null && b < h.current.length) {
-                if (D.current != null) return;
-                ($(), b % f && o("WAWebCmd").Cmd.scrollChatHeight(_));
+              if (v != null && E < R.current.length) {
+                if (M.current != null) return;
+                (A(), E % g && o("WAWebCmd").Cmd.scrollChatHeight(f));
                 return;
               }
-              y(e, { activeBotMsgStreamingInProgress: a, botEditType: l });
+              (b(e, {
+                botEditType: y,
+                recordedRenderPhase: F,
+                richResponseParseState: O,
+              }),
+                C(e, { activeBotMsgStreamingInProgress: l, botEditType: y }));
             }
           },
-          [a, b, i, l, s, e, S],
+          [l, E, s, y, v, e, O, I],
         ),
-        S ? E : i
+        I ? x : s
       );
     }
-    function y(e, t) {
+    function C(e, t) {
       var n = t.activeBotMsgStreamingInProgress,
         r = t.botEditType;
       r === o("WAWebBotTypes").BotMsgEditType.LAST &&
         n === !0 &&
         (e.unsafe().activeBotMsgStreamingInProgress = !1);
     }
-    l.useBotMessageWithAnimation = h;
+    function b(e, t) {
+      var n = t.botEditType,
+        r = t.recordedRenderPhase,
+        a = t.richResponseParseState;
+      n == null ||
+        n === r.current ||
+        a === o("WAWebRichResponse.flow").RichResponseParseState.Unparsed ||
+        (n === o("WAWebBotTypes").BotMsgEditType.LAST &&
+          r.current == null &&
+          o("WAWebBotInteractionQPLEvents").markBotInteractionRenderEnd(
+            e.unsafe(),
+            { responsePhase: o("WAWebBotTypes").BotMsgEditType.FIRST },
+          ),
+        (r.current = n),
+        o("WAWebBotInteractionQPLEvents").markBotInteractionRenderEnd(
+          e.unsafe(),
+          { responsePhase: n },
+        ));
+    }
+    l.useBotMessageWithAnimation = y;
   },
   98,
 );

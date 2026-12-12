@@ -2,7 +2,7 @@ __d(
   "WAWebPowerAdminHubPeopleGroupsFilterOptions",
   [
     "fbt",
-    "WAWebClock",
+    "WAWebPowerAdminHubDate",
     "WAWebPowerAdminHubPeopleGroupsCell.react",
     "WAWebWidToJid",
     "intlNumUtils",
@@ -52,7 +52,10 @@ __d(
         r = e.name;
       return t.has(r) && n != null && n > 0
         ? s._(/*BTDS*/ "", [
-            s._param("date", o("WAWebClock").Clock.monthDayYearStr(n)),
+            s._param(
+              "date",
+              o("WAWebPowerAdminHubDate").formatPowerAdminHubDate(n),
+            ),
           ])
         : null;
     }

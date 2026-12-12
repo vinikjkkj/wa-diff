@@ -101,6 +101,7 @@ __d(
       MARKETING_MESSAGES_SHADOW_ADS: "marketing_messages_shadow_ads",
       MARKETPLACE_COMMERCE_OPTIMIZATION: "marketplace_commerce_optimization",
       MEDIA_RECOMPOSITION: "media_recomposition",
+      MMU_MAAD_SIBLING_MEDIA: "mmu_maad_sibling_media",
       MULTI_MEDIA_CUSTOMIZATION_MVP: "multi_media_customization_mvp",
       MULTI_MEDIA_DA_INTRO_CARD: "multi_media_da_intro_card",
       MULTI_POST_TO_SINGLE_POST_PRE_TEST: "multi_post_to_single_post_pre_test",

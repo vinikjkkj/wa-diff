@@ -49,12 +49,14 @@ __d(
                     m() && (l = t(n, m));
                   })
                   .catch(function () {
-                    (o("WALogger").WARN(
-                      e ||
-                        (e = babelHelpers.taggedTemplateLiteralLoose([
-                          "[email-invites] Group Info preload could not start",
-                        ])),
-                    ),
+                    (o("WALogger")
+                      .WARN(
+                        e ||
+                          (e = babelHelpers.taggedTemplateLiteralLoose([
+                            "[email-invites] Group Info preload could not start",
+                          ])),
+                      )
+                      .sendLogs("group-email-invites-preload-start-failed"),
                       m() &&
                         (u = o(
                           "WAWebPendingEmailInvitesNavigationFailure",

@@ -21,7 +21,7 @@ __d(
       };
     }
     function s(e) {
-      m(
+      p(
         e,
         o("WAWebWamEnumSmbUserActionTypeEnum").SMB_USER_ACTION_TYPE_ENUM.ENTER,
         "customer_manager_onboarding_start",
@@ -29,7 +29,7 @@ __d(
       );
     }
     function u(e, t) {
-      m(
+      p(
         e,
         o("WAWebWamEnumSmbUserActionTypeEnum").SMB_USER_ACTION_TYPE_ENUM.VIEW,
         "customer_manager_onboarding_view",
@@ -37,7 +37,7 @@ __d(
       );
     }
     function c(e, t) {
-      m(
+      p(
         e,
         o("WAWebWamEnumSmbUserActionTypeEnum").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         "customer_manager_onboarding_action",
@@ -45,14 +45,26 @@ __d(
       );
     }
     function d(e, t) {
-      m(
+      p(
         e,
         o("WAWebWamEnumSmbUserActionTypeEnum").SMB_USER_ACTION_TYPE_ENUM.VIEW,
         "customer_manager_onboarding_error_view",
         t,
       );
     }
-    function m(e, t, n, r) {
+    function m(e, t, n) {
+      p(
+        e,
+        o("WAWebWamEnumSmbUserActionTypeEnum").SMB_USER_ACTION_TYPE_ENUM.API,
+        "customer_manager_onboarding_result",
+        {
+          action_status: _(n) ? "success" : "failure",
+          completion_attempt_id: t,
+          onboarding_path: "trial",
+        },
+      );
+    }
+    function p(e, t, n, r) {
       var a;
       o("WAWebSMBUserJourneyLogger").SMBUserJourneyLogger.log({
         entryPoint: (a = e.entryPoint) != null ? a : void 0,
@@ -68,11 +80,29 @@ __d(
         userActionType: t,
       });
     }
+    function _(e) {
+      return e === "ACCESS_NOT_REQUIRED" ||
+        e === "PAID_ACCESS" ||
+        e === "TRIAL_ACTIVE"
+        ? !0
+        : e === "CM_UNAVAILABLE" ||
+            e === "TRIAL_AVAILABLE" ||
+            e === "TRIAL_EXPIRED" ||
+            e === "TRIAL_UNAVAILABLE"
+          ? !1
+          : (function () {
+              throw Error(
+                "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                  e,
+              );
+            })();
+    }
     ((l.captureCustomerManagerOnboardingOrigin = e),
       (l.onboardingStart = s),
       (l.onboardingView = u),
       (l.onboardingAction = c),
-      (l.onboardingErrorView = d));
+      (l.onboardingErrorView = d),
+      (l.onboardingTrialResult = m));
   },
   98,
 );

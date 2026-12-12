@@ -3,7 +3,6 @@ __d(
   [
     "WALogger",
     "WAPromiseQueue",
-    "WATimeUtils",
     "WAWebCommonMsgSubtypeTypes",
     "WAWebLimitSharingGatingUtils",
     "WAWebLimitSharingModelUtils",
@@ -23,24 +22,25 @@ __d(
       u,
       c,
       d,
-      m = 6e4,
-      p = new (o("WAPromiseQueue").PromiseQueueMap)(m),
-      _ = new Map(),
-      f = 10080 * 60 * 1e3,
-      g = 50,
-      h = new Map(),
-      y = new Map();
-    function C(e) {
+      m,
+      p,
+      _ = 6e4,
+      f = new (o("WAPromiseQueue").PromiseQueueMap)(_),
+      g = new Map(),
+      h = 50,
+      y = new Map(),
+      C = new Map();
+    function b(e) {
       var t = e == null ? void 0 : e.acp2Setting;
       return t == null ||
-        !ie(t) ||
+        !ge(t) ||
         !o("WAWebLimitSharingGatingUtils").isAcp2Enabled()
         ? null
         : o(
             "WAWebParseLimitSharingHistorySyncProto",
           ).getAcp2SettingFromEnvelope(t);
     }
-    function b(e, t, n) {
+    function v(e, t, n) {
       return e == null ||
         !o("WAWebLimitSharingGatingUtils").isAcp2EnabledForWid(t)
         ? !1
@@ -51,10 +51,10 @@ __d(
             );
           });
     }
-    function v(e, t) {
+    function S(e, t) {
       var n,
         r = e == null ? void 0 : e.acp2Setting;
-      if (r == null || !ie(r)) return !1;
+      if (r == null || !ge(r)) return !1;
       var a = e == null ? void 0 : e.id;
       if (
         a == null ||
@@ -74,13 +74,13 @@ __d(
           o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type.ACP2_SETTING
       );
     }
-    function S(t) {
+    function R(t) {
       return Promise.all(
         Array.from(t, function (t) {
           var n = t[0],
             a = t[1];
-          return Y(n, function () {
-            return R(n, a);
+          return ie(n, function () {
+            return L(n, a);
           }).catch(function (t) {
             o("WALogger")
               .ERROR(
@@ -95,18 +95,18 @@ __d(
         }),
       ).then(r("WAWebNoop"));
     }
-    async function R(e, t) {
-      if (!ne(t)) {
+    async function L(e, t) {
+      if (!de(t)) {
         var n = await o("WAWebLimitSharingModelUtils").getChat(e);
         n == null ||
-          !oe(t, n) ||
+          !_e(t, n) ||
           (await o("WAWebLimitSharingModelUtils").updateChatAcp2Setting(
             o("WAWebWidFactory").createWid(n.id),
             t,
           ));
       }
     }
-    function L(e) {
+    function E(e) {
       return {
         sharingLimited: e.limitSharing,
         trigger: o(
@@ -118,28 +118,60 @@ __d(
         limitSharingSettingTimestamp: e.limitSharingSettingTimestamp,
       };
     }
-    async function E(e, t, n) {
-      var r, a;
+    async function k(e, t, n, r) {
+      var a;
       if (
-        !o("WAWebLimitSharingGatingUtils").isOpusEnabled() &&
         !(
           t == null ||
           (e == null ? void 0 : e.from) == null ||
-          (e == null || (r = e.id) == null ? void 0 : r.remote) == null
+          (e == null || (a = e.id) == null ? void 0 : a.remote) == null ||
+          !I(t)
         )
       ) {
-        var i = se(t);
+        if (
+          !o(
+            "WAWebLimitSharingGatingUtils",
+          ).isLimitSharingGroupProtoUpdateEnabled()
+        ) {
+          await T(e, t, n);
+          return;
+        }
+        await x(e, t, n, r);
+      }
+    }
+    function I(e) {
+      var t, n, r;
+      return (
+        ((t = o(
+          "WAWebParseLimitSharingHistorySyncProto",
+        ).getLimitSharingEnvelopeFromProtobuf(e)) == null
+          ? void 0
+          : t.limitSharing) != null ||
+        ((n = e.messageContextInfo) == null ? void 0 : n.limitSharingV2) !=
+          null ||
+        ((r = e.messageContextInfo) == null ? void 0 : r.acp2Setting) != null
+      );
+    }
+    async function T(e, t, n) {
+      var r, a;
+      if (!o("WAWebLimitSharingGatingUtils").isOpusEnabled()) {
+        var i =
+          (r = o(
+            "WAWebParseLimitSharingHistorySyncProto",
+          ).getLimitSharingEnvelopeFromProtobuf(t)) == null
+            ? void 0
+            : r.limitSharing;
         if (i) {
-          await k(e, i);
+          await D(e, i);
           return;
         }
         var l = (a = t.messageContextInfo) == null ? void 0 : a.limitSharingV2,
-          s = e.id.remote.isUser() && j(t) != null,
-          u = s ? null : I(e, t, n);
-        (l != null || u != null) && (await T(e, l, u, n, !s));
+          s = e.id.remote.isUser() && te(t) != null,
+          u = s ? null : w(e, t, n, !1);
+        (l != null || u != null) && (await A(e, l, u, n, !s));
       }
     }
-    async function k(e, t) {
+    async function D(e, t) {
       var n = o(
         "WAWebParseLimitSharingHistorySyncProto",
       ).getLimitSharingFromEnvelope(
@@ -151,25 +183,76 @@ __d(
           "WAWebCommonMsgSubtypeTypes",
         ).MsgSubtype.LimitSharingSystemMessage),
         (e.limitSharing = n),
-        await A(e.id.remote.toString(), n));
+        await H(e.id.remote.toString(), n));
     }
-    function I(e, t, n) {
+    async function x(e, t, n, r) {
+      if (P(e, n)) {
+        var o = be(t);
+        if (o) {
+          await M(e, o, n);
+          return;
+        }
+        r !== !0 && (await N(e, t, n));
+      }
+    }
+    function $(e) {
+      return e === "quoted" || e === "history_quoted";
+    }
+    function P(e, t) {
+      return $(t) || !e.id.remote.isUser()
+        ? !1
+        : !o("WAWebLimitSharingGatingUtils").isOpusEnabled();
+    }
+    async function N(e, t, n) {
       var r,
-        a,
-        i = (r = t.messageContextInfo) == null ? void 0 : r.acp2Setting;
-      return (i == null ? void 0 : i.enabled) !== !0 ||
-        Number((a = i.settingTimestamp) != null ? a : 0) <= 0 ||
+        o = (r = t.messageContextInfo) == null ? void 0 : r.limitSharingV2,
+        a = pe(o == null ? void 0 : o.limitSharingSettingTimestamp, e.t, n)
+          ? o
+          : null,
+        i = te(t),
+        l = i != null && (n === "history" || pe(i.settingTimestamp, e.t, n)),
+        s = l ? null : w(e, t, n, !0);
+      (a != null || s != null) && (await A(e, a, s, n, !l));
+    }
+    async function M(e, t, n) {
+      var r = o(
+        "WAWebParseLimitSharingHistorySyncProto",
+      ).getLimitSharingFromEnvelope(
+        t,
+        o("WAWebWidFactory").createWid(e.from.toString()),
+      );
+      pe(r.limitSharingSettingTimestamp, e.t, n) &&
+        ((e.type = o("WAWebMsgType").MSG_TYPE.NOTIFICATION_TEMPLATE),
+        (e.subtype = o(
+          "WAWebCommonMsgSubtypeTypes",
+        ).MsgSubtype.LimitSharingSystemMessage),
+        (e.limitSharing = r),
+        await H(e.id.remote.toString(), r));
+    }
+    function w(e, t, n, r) {
+      var a, i;
+      r === void 0 && (r = !0);
+      var l = (a = t.messageContextInfo) == null ? void 0 : a.acp2Setting,
+        s = r
+          ? pe(l == null ? void 0 : l.settingTimestamp, e.t, n)
+          : !(
+              Number(
+                (i = l == null ? void 0 : l.settingTimestamp) != null ? i : 0,
+              ) <= 0
+            );
+      return (l == null ? void 0 : l.enabled) !== !0 ||
+        !s ||
         n === "history" ||
         !e.id.remote.isUser() ||
         !o("WAWebLimitSharingGatingUtils").isAcp2Enabled()
         ? null
         : {
             enabled: !0,
-            trigger: i.trigger,
-            settingTimestamp: i.settingTimestamp,
+            trigger: l.trigger,
+            settingTimestamp: l.settingTimestamp,
           };
     }
-    async function T(e, t, n, r, a) {
+    async function A(e, t, n, r, a) {
       var i = {
           limitSharing:
             t != null
@@ -183,70 +266,70 @@ __d(
         l = e.id.remote.toString(),
         s = r === "history" ? null : e.id.toString(),
         u = function () {
-          return D(l, i, s);
+          return F(l, i, s);
         };
-      n != null ? await Y(l, u) : await p.enqueue(l, u);
+      n != null ? await ie(l, u) : await f.enqueue(l, u);
     }
-    async function D(e, t, n) {
+    async function F(e, t, n) {
       var r = await o("WAWebLimitSharingModelUtils").getChat(e);
       if (r == null) {
-        n != null && P(h, n, t);
+        n != null && W(y, n, t);
         return;
       }
       var a = o("WAWebWidFactory").createWid(r.id);
-      if (!U(r, a)) {
+      if (!X(r, a)) {
         var i = t.acp2Rider,
           l = t.limitSharing;
-        if (i != null && (await x(r, a, i))) {
-          await W(
+        if (i != null && (await O(r, a, i))) {
+          await K(
             babelHelpers.extends({}, r, { acp2Setting: i }),
             a,
-            l != null ? l : $(i),
+            l != null ? l : B(i),
             "onValueChange",
           );
           return;
         }
         l != null &&
-          (await W(r, a, l, t.addsNotice ? "onValueChange" : void 0));
+          (await K(r, a, l, t.addsNotice ? "onValueChange" : void 0));
       }
     }
-    async function x(e, t, n) {
+    async function O(e, t, n) {
       return !o("WAWebLimitSharingGatingUtils").isAcp2EnabledForWid(t) ||
-        ne(n) ||
-        !ee(n, e)
+        de(n) ||
+        !ue(n, e)
         ? !1
         : (o("WAWebLimitSharingModelUtils").noteDatedAcp2Write(t),
           await o("WAWebLimitSharingModelUtils").updateChatAcp2Setting(t, n),
           await o("WAWebLimitSharingModelUtils").genAcp2SystemMessage(t, n),
           !0);
     }
-    function $(e) {
+    function B(e) {
       return {
         sharingLimited: !0,
         trigger: e.trigger,
         limitSharingSettingTimestamp: e.settingTimestamp,
       };
     }
-    function P(e, t, n) {
-      if (e.size >= g) {
+    function W(e, t, n) {
+      if (e.size >= h) {
         var r = e.keys().next().value;
         r != null && e.delete(r);
       }
       e.set(t, n);
     }
-    function N(e) {
-      if (!(y.size === 0 && h.size === 0))
+    function q(e) {
+      if (!(C.size === 0 && y.size === 0))
         for (var t of e) {
           var n = t.id.toString(),
             r = t.id.remote.toString();
-          (w(r, n), M(r, n));
+          (V(r, n), U(r, n));
         }
     }
-    function M(e, t) {
-      var n = y.get(t);
+    function U(e, t) {
+      var n = C.get(t);
       n != null &&
-        (y.delete(t),
-        G(e, n).catch(function (e) {
+        (C.delete(t),
+        Z(e, n).catch(function (e) {
           o("WALogger")
             .ERROR(
               s ||
@@ -258,14 +341,14 @@ __d(
             .sendLogs("acp2-held-setting-apply-failed");
         }));
     }
-    function w(e, t) {
-      var n = h.get(t);
+    function V(e, t) {
+      var n = y.get(t);
       n != null &&
-        (h.delete(t),
+        (y.delete(t),
         !o("WAWebLimitSharingGatingUtils").isOpusEnabled() &&
-          p
+          f
             .enqueue(e, function () {
-              return D(e, n, null);
+              return F(e, n, null);
             })
             .catch(function (e) {
               o("WALogger")
@@ -279,36 +362,38 @@ __d(
                 .sendLogs("acp2-held-riders-apply-failed");
             }));
     }
-    async function A(e, t, n) {
+    async function H(e, t, n) {
       if (!o("WAWebLimitSharingGatingUtils").isOpusEnabled())
-        return p.enqueue(e, function () {
-          return B(e, t, n);
+        return f.enqueue(e, function () {
+          return j(e, t, n);
         });
     }
-    async function F(e, t, n) {
+    async function G(e, t, n) {
       return n == null
-        ? A(e, t, "onValueChange")
+        ? t == null
+          ? void 0
+          : H(e, t, "onValueChange")
         : o("WAWebLimitSharingGatingUtils").isAcp2GroupEnabled()
-          ? Y(e, function () {
-              return O(e, t, n);
+          ? ie(e, function () {
+              return z(e, t, n);
             })
-          : (await K(e, n), A(e, t, "onValueChange"));
+          : (await ne(e, n), t == null ? void 0 : H(e, t, "onValueChange"));
     }
-    async function O(e, t, n) {
-      var r = n.enabled === t.sharingLimited,
-        a = await Z(e, n, r ? "onValueChange" : void 0);
-      if (!o("WAWebLimitSharingGatingUtils").isOpusEnabled()) {
+    async function z(e, t, n) {
+      var r = t == null || n.enabled === t.sharingLimited,
+        a = await se(e, n, r ? "onValueChange" : void 0);
+      if (!(t == null || o("WAWebLimitSharingGatingUtils").isOpusEnabled())) {
         var i = !a && n.enabled !== !0;
-        await B(e, t, i ? "onValueChange" : void 0);
+        await j(e, t, i ? "onValueChange" : void 0);
       }
     }
-    async function B(e, t, n) {
+    async function j(e, t, n) {
       var r = await o("WAWebLimitSharingModelUtils").getChat(e);
-      r != null && (await W(r, o("WAWebWidFactory").createWid(r.id), t, n));
+      r != null && (await K(r, o("WAWebWidFactory").createWid(r.id), t, n));
     }
-    async function W(e, t, n, r) {
+    async function K(e, t, n, r) {
       var a, i;
-      if (le(n, e)) {
+      if (!ye(n, e)) {
         var l =
             t.isUser() &&
             e.acp2Setting != null &&
@@ -322,7 +407,8 @@ __d(
                 (((i = e.limitSharing) == null ? void 0 : i.sharingLimited) ===
                   !0) !=
                   (n.sharingLimited === !0)));
-        (await q(e, t, n),
+        (await Q(e, t, n),
+          o("WAWebLimitSharingModelUtils").noteDatedLimitSharingWrite(t),
           await o("WAWebLimitSharingModelUtils").updateChat(t, n),
           s &&
             (await o(
@@ -330,26 +416,26 @@ __d(
             ).genLimitSharingSystemMessage(t, n)));
       }
     }
-    async function q(e, t, n) {
+    async function Q(e, t, n) {
       var r;
       n.sharingLimited !== !1 ||
         !t.isUser() ||
         ((r = e.acp2Setting) == null ? void 0 : r.enabled) !== !0 ||
-        (await Z(e.id, {
+        (await se(e.id, {
           enabled: !1,
           trigger: n.trigger,
           settingTimestamp: n.limitSharingSettingTimestamp,
           initiatedBy: n.initiatedBy,
         }));
     }
-    function U(e, t) {
+    function X(e, t) {
       var n;
       return (
         ((n = e.acp2Setting) == null ? void 0 : n.enabled) === !0 &&
         o("WAWebLimitSharingGatingUtils").isAcp2EnabledForWid(t)
       );
     }
-    async function V(e, t, n) {
+    async function Y(e, t, n) {
       var r;
       if (
         !(
@@ -359,33 +445,43 @@ __d(
         ) &&
         e.id.remote.isUser()
       ) {
-        var o = ae(t);
-        o && (await H(e, o, n));
+        var a = fe(t);
+        a != null &&
+          (($(n) &&
+            o(
+              "WAWebLimitSharingGatingUtils",
+            ).isLimitSharingGroupProtoUpdateEnabled()) ||
+            (await J(e, a, n)));
       }
     }
-    async function H(e, t, n) {
+    async function J(e, t, n) {
       var r = o(
         "WAWebParseLimitSharingHistorySyncProto",
       ).getAcp2SettingFromEnvelope(
         t,
         o("WAWebWidFactory").createWid(e.from.toString()),
       );
-      ((e.type = o("WAWebMsgType").MSG_TYPE.NOTIFICATION_TEMPLATE),
+      (n !== "history" &&
+        o(
+          "WAWebLimitSharingGatingUtils",
+        ).isLimitSharingGroupProtoUpdateEnabled() &&
+        !pe(r.settingTimestamp, e.t, n)) ||
+        ((e.type = o("WAWebMsgType").MSG_TYPE.NOTIFICATION_TEMPLATE),
         (e.subtype = o(
           "WAWebCommonMsgSubtypeTypes",
         ).MsgSubtype.Acp2SystemMessage),
         (e.acp2Setting = r),
         n !== "history" &&
-          (await G(e.id.remote.toString(), r, void 0, e.id.toString())));
+          (await Z(e.id.remote.toString(), r, void 0, e.id.toString())));
     }
-    function G(e, t, n, r) {
+    function Z(e, t, n, r) {
       return o("WAWebLimitSharingGatingUtils").isAcp2Enabled()
-        ? Y(e, async function () {
-            await Z(e, t, n, r);
+        ? ie(e, async function () {
+            await se(e, t, n, r);
           })
         : Promise.resolve();
     }
-    async function z(e, t, n) {
+    async function ee(e, t, n) {
       var a,
         i = e == null || (a = e.id) == null ? void 0 : a.remote;
       if (
@@ -397,10 +493,10 @@ __d(
           n === "history"
         )
       ) {
-        var l = j(t);
-        if (l != null)
+        var l = te(t);
+        if (!(l == null || he(l, e, n)))
           try {
-            await K(
+            await ne(
               i.toString(),
               o(
                 "WAWebParseLimitSharingHistorySyncProto",
@@ -421,7 +517,7 @@ __d(
           }
       }
     }
-    function j(e) {
+    function te(e) {
       var t = o(
         "WAWebParseLimitSharingHistorySyncProto",
       ).getAcp2EnvelopeFromProtobuf(e);
@@ -432,41 +528,44 @@ __d(
           ? void 0
           : t.acp2Setting;
     }
-    function K(e, t) {
-      return p.enqueue(e, async function () {
+    function ne(e, t) {
+      return f.enqueue(e, async function () {
         var n = await o("WAWebLimitSharingModelUtils").getChat(e);
-        (n == null ? void 0 : n.acp2Setting) != null && (await Z(e, t));
+        (n == null ? void 0 : n.acp2Setting) != null && (await se(e, t));
       });
     }
-    function Q(e) {
-      return p.waitIfPending(e);
+    function re(e) {
+      return f.waitIfPending(e);
     }
-    function X(e) {
-      return _.has(e) ? p.waitIfPending(e) : null;
+    function oe(e, t) {
+      return f.enqueue(e, t);
     }
-    function Y(e, t) {
+    function ae(e) {
+      return g.has(e) ? f.waitIfPending(e) : null;
+    }
+    function ie(e, t) {
       return (
-        J(e, 1),
-        p.enqueue(e, async function () {
+        le(e, 1),
+        f.enqueue(e, async function () {
           try {
             return await t();
           } finally {
-            J(e, -1);
+            le(e, -1);
           }
         })
       );
     }
-    function J(e, t) {
+    function le(e, t) {
       var n,
-        r = ((n = _.get(e)) != null ? n : 0) + t;
-      r > 0 ? _.set(e, r) : _.delete(e);
+        r = ((n = g.get(e)) != null ? n : 0) + t;
+      r > 0 ? g.set(e, r) : g.delete(e);
     }
-    async function Z(e, t, n, r) {
+    async function se(e, t, n, r) {
       var a, i;
-      if (ne(t)) return !1;
+      if (de(t)) return !1;
       var l = await o("WAWebLimitSharingModelUtils").getChat(e);
-      if (l == null) return (r != null && P(y, r, t), !1);
-      if (!ee(t, l)) return !1;
+      if (l == null) return (r != null && W(C, r, t), !1);
+      if (!ue(t, l)) return !1;
       var s = o("WAWebWidFactory").createWid(l.id),
         u =
           l.limitSharing != null &&
@@ -490,25 +589,37 @@ __d(
         c
       );
     }
-    function ee(e, t) {
-      return oe(e, t) && !te(e, t);
+    function ue(e, t) {
+      return _e(e, t) && !ce(e, t);
     }
-    function te(e, t) {
+    function ce(e, t) {
       var n,
         r,
-        o =
+        a =
           (n = t.limitSharing) == null
             ? void 0
-            : n.limitSharingSettingTimestamp;
+            : n.limitSharingSettingTimestamp,
+        i = o(
+          "WAWebLimitSharingGatingUtils",
+        ).isLimitSharingGroupProtoUpdateEnabled()
+          ? o(
+              "WAWebLimitSharingModelUtils",
+            ).isPoisonedStoredLimitSharingTimestamp(
+              o("WAWebWidFactory").createWid(t.id),
+              a,
+            )
+          : o("WAWebLimitSharingGatingUtils").isImplausiblyFutureTimestamp(a);
       return (
         e.enabled === !0 &&
-        !re(o) &&
+        !i &&
         Number((r = e.settingTimestamp) != null ? r : 0) <
-          Number(o != null ? o : 0)
+          Number(a != null ? a : 0)
       );
     }
-    function ne(e) {
-      return re(e.settingTimestamp)
+    function de(e) {
+      return o("WAWebLimitSharingGatingUtils").isImplausiblyFutureTimestamp(
+        e.settingTimestamp,
+      )
         ? (o("WALogger").WARN(
             d ||
               (d = babelHelpers.taggedTemplateLiteralLoose([
@@ -518,10 +629,34 @@ __d(
           !0)
         : !1;
     }
-    function re(e) {
-      return Number(e != null ? e : 0) > o("WATimeUtils").unixTimeMs() + f;
+    function me(e) {
+      return o("WAWebLimitSharingGatingUtils").isImplausiblyFutureTimestamp(
+        e.limitSharingSettingTimestamp,
+      )
+        ? (o("WALogger").WARN(
+            m ||
+              (m = babelHelpers.taggedTemplateLiteralLoose([
+                "[limit-sharing] ignoring a setting dated more than the drift allowance ahead",
+              ])),
+          ),
+          !0)
+        : !1;
     }
-    function oe(e, t) {
+    function pe(e, t, n) {
+      return o(
+        "WAWebLimitSharingGatingUtils",
+      ).isValidIncomingLimitSharingTimestamp(e, t, n)
+        ? !0
+        : (e != null &&
+            o("WALogger").WARN(
+              p ||
+                (p = babelHelpers.taggedTemplateLiteralLoose([
+                  "[limit-sharing] ignoring an incoming setting with invalid or future timestamp",
+                ])),
+            ),
+          !1);
+    }
+    function _e(e, t) {
       var n,
         r,
         o,
@@ -535,57 +670,101 @@ __d(
             : 0;
       return Number(a) > Number(i);
     }
-    function ae(e) {
-      return o("WAWebLimitSharingGatingUtils").isAcp2Enabled() ? j(e) : null;
+    function fe(e) {
+      return o("WAWebLimitSharingGatingUtils").isAcp2Enabled() ? te(e) : null;
     }
-    function ie(e) {
+    function ge(e) {
       var t;
       return (
         e.enabled === !0 && Number((t = e.settingTimestamp) != null ? t : 0) > 0
       );
     }
-    function le(e, t) {
+    function he(e, t, n) {
+      return o(
+        "WAWebLimitSharingGatingUtils",
+      ).isLimitSharingGroupProtoUpdateEnabled()
+        ? $(n) || !pe(e.settingTimestamp, t.t, n)
+        : !1;
+    }
+    function ye(e, t) {
+      if (
+        !o(
+          "WAWebLimitSharingGatingUtils",
+        ).isLimitSharingGroupProtoUpdateEnabled()
+      ) {
+        var n,
+          r,
+          a,
+          i = (n = e.limitSharingSettingTimestamp) != null ? n : 0,
+          l =
+            (r =
+              t == null || (a = t.limitSharing) == null
+                ? void 0
+                : a.limitSharingSettingTimestamp) != null
+              ? r
+              : 0;
+        return !(Number(i) > Number(l));
+      }
+      return me(e) || !Ce(e, t);
+    }
+    function Ce(e, t) {
       var n,
         r,
-        o,
-        a =
+        a,
+        i = Number(
           (n = e == null ? void 0 : e.limitSharingSettingTimestamp) != null
             ? n
             : 0,
-        i =
+        );
+      if (!Number.isFinite(i) || i <= 0) return !1;
+      var l = Number(
           (r =
-            t == null || (o = t.limitSharing) == null
+            t == null || (a = t.limitSharing) == null
               ? void 0
-              : o.limitSharingSettingTimestamp) != null
+              : a.limitSharingSettingTimestamp) != null
             ? r
-            : 0;
-      return Number(a) > Number(i);
+            : 0,
+        ),
+        s =
+          t != null
+            ? o(
+                "WAWebLimitSharingModelUtils",
+              ).isPoisonedStoredLimitSharingTimestamp(
+                o("WAWebWidFactory").createWid(t.id),
+                l,
+              )
+            : o("WAWebLimitSharingGatingUtils").isImplausiblyFutureTimestamp(l);
+      return s ? !0 : i > l;
     }
-    function se(e) {
-      var t;
-      return (t = o(
+    function be(e) {
+      var t = o(
         "WAWebParseLimitSharingHistorySyncProto",
-      ).getLimitSharingEnvelopeFromProtobuf(e)) == null
-        ? void 0
-        : t.limitSharing;
+      ).getLimitSharingEnvelopeFromProtobuf(e);
+      return (t == null ? void 0 : t.type) !==
+        o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type.LIMIT_SHARING
+        ? null
+        : t == null
+          ? void 0
+          : t.limitSharing;
     }
-    ((l.getAcp2SettingFromProtocolHistorySyncConversation = C),
-      (l.shouldInjectAcp2HistorySyncNotice = b),
-      (l.shouldWithholdHistorySyncMessage = v),
-      (l.applyAcp2HistorySyncAdoptions = S),
-      (l.getLimitSharingFromProtocolHistorySyncConversation = L),
-      (l.parseLimitSharingFromMessage = E),
-      (l.applyLimitSharingHeldForStoredMsgs = N),
-      (l.updateChatWithLimitSharingIfNewer = A),
-      (l.updateGroupWithLimitSharingIfNewer = F),
-      (l.parseAcp2SettingFromMessage = V),
-      (l.updateChatWithAcp2IfNewer = G),
-      (l.updateExistingAcp2SettingFromMessage = z),
-      (l.getPendingLimitSharingUpdate = Q),
-      (l.getPendingAcp2Update = X),
-      (l.enqueueAcp2Update = Y),
-      (l.isApplicableAcp2Setting = ee),
-      (l.isImplausiblyFutureAcp2Setting = ne));
+    ((l.getAcp2SettingFromProtocolHistorySyncConversation = b),
+      (l.shouldInjectAcp2HistorySyncNotice = v),
+      (l.shouldWithholdHistorySyncMessage = S),
+      (l.applyAcp2HistorySyncAdoptions = R),
+      (l.getLimitSharingFromProtocolHistorySyncConversation = E),
+      (l.parseLimitSharingFromMessage = k),
+      (l.applyLimitSharingHeldForStoredMsgs = q),
+      (l.updateChatWithLimitSharingIfNewer = H),
+      (l.updateGroupWithLimitSharingIfNewer = G),
+      (l.parseAcp2SettingFromMessage = Y),
+      (l.updateChatWithAcp2IfNewer = Z),
+      (l.updateExistingAcp2SettingFromMessage = ee),
+      (l.getPendingLimitSharingUpdate = re),
+      (l.enqueueLimitSharingUpdate = oe),
+      (l.getPendingAcp2Update = ae),
+      (l.enqueueAcp2Update = ie),
+      (l.isApplicableAcp2Setting = ue),
+      (l.isImplausiblyFutureAcp2Setting = de));
   },
   98,
 );

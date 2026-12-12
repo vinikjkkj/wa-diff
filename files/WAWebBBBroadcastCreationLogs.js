@@ -19,7 +19,7 @@ __d(
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: n,
-        extraAttributes: K(t),
+        extraAttributes: Y(t),
         surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_HOME,
         userActionTarget: "create_from_media",
       });
@@ -34,7 +34,7 @@ __d(
       });
     }
     function c(e, t, n, r) {
-      var a = r != null ? babelHelpers.extends({}, n, K(r)) : n;
+      var a = r != null ? babelHelpers.extends({}, n, Y(r)) : n;
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VIEW,
         entryPoint: t,
@@ -88,7 +88,7 @@ __d(
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
         entryPoint: t,
-        extraAttributes: babelHelpers.extends({}, i, K(l), {
+        extraAttributes: babelHelpers.extends({}, i, Y(l), {
           attachment_type: a != null ? a : void 0,
           recipient_count: n != null ? n : void 0,
           scheduled: r,
@@ -103,7 +103,7 @@ __d(
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.API,
         entryPoint: t,
-        extraAttributes: babelHelpers.extends({}, c, K(d), {
+        extraAttributes: babelHelpers.extends({}, c, Y(d), {
           attachment_type: i != null ? i : void 0,
           error_codes: u,
           error_type: l,
@@ -280,7 +280,7 @@ __d(
     }
     function $(e, t, n, r, a, i, l, s, u, c, d, m, p, _, f) {
       _ === void 0 && (_ = "campaign_creation");
-      var g = babelHelpers.extends({}, K(f), {
+      var g = babelHelpers.extends({}, Y(f), {
         contact_count: t,
         phase: _,
         save_result: n,
@@ -380,13 +380,15 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.CHOOSE_AUDIENCE_BUTTON,
       });
     }
-    function F(e, t, n, r) {
+    function F(e, t, n, r, a) {
       e({
         action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VIEW,
         entryPoint: n,
-        extraAttributes: r
-          ? { has_existing_audiences: t, is_auto_opened: !0 }
-          : { has_existing_audiences: t },
+        extraAttributes: {
+          has_existing_audiences: t,
+          hidden_audience_count: a != null ? a : void 0,
+          is_auto_opened: r ? !0 : void 0,
+        },
         surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_CAMPAIGN_DRAFT,
         userActionTarget: o("WAWebBBLoggerTypes").UserActionTarget.MENU,
       });
@@ -428,7 +430,7 @@ __d(
     }
     function U(e, t, n, r, a, i, l, s, u, c, d) {
       var m = t.length,
-        p = babelHelpers.extends({}, K(d), {
+        p = babelHelpers.extends({}, Y(d), {
           audience_count: m,
           audience_id: t.join(","),
           is_multi_audience: m > 1,
@@ -513,7 +515,33 @@ __d(
           o("WAWebBBLoggerTypes").UserActionTarget.EXISTING_AUDIENCES_MODAL,
       });
     }
-    function K(e) {
+    function K(e, t) {
+      e({
+        action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.VIEW,
+        extraAttributes: { audience_count: t },
+        surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_AFTER_PARTY,
+        userActionTarget:
+          o("WAWebBBLoggerTypes").UserActionTarget.AFTER_PARTY_DIALOG,
+      });
+    }
+    function Q(e) {
+      e({
+        action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.CLICK,
+        surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_AFTER_PARTY,
+        userActionTarget:
+          o("WAWebBBLoggerTypes").UserActionTarget
+            .SEND_TO_MORE_AUDIENCES_BUTTON,
+      });
+    }
+    function X(e) {
+      e({
+        action: o("WAWebBBLoggerTypes").SMB_USER_ACTION_TYPE_ENUM.DISMISS,
+        surface: o("WAWebBBLoggerTypes").SURFACE_TYPE.BB_AFTER_PARTY,
+        userActionTarget:
+          o("WAWebBBLoggerTypes").UserActionTarget.AFTER_PARTY_DIALOG,
+      });
+    }
+    function Y(e) {
       if (e == null) return {};
       var t = { creation_source: e.creationSource };
       return (
@@ -567,7 +595,10 @@ __d(
       (l.createBroadcastExitConfirmationConfirmed = G),
       (l.existingAudiencesModalViewed = z),
       (l.existingAudiencesModalSaved = j),
-      (l.getCreationAttributes = K));
+      (l.afterPartyViewed = K),
+      (l.afterPartySendToMoreClicked = Q),
+      (l.afterPartyDismissed = X),
+      (l.getCreationAttributes = Y));
   },
   98,
 );

@@ -8,10 +8,12 @@ __d(
     "WAWebChatEntryPoint",
     "WAWebChatGroupUtils",
     "WAWebCmd",
+    "WAWebComposeBoxActions",
     "WAWebContactsAndGroupsGroupTitle",
     "WAWebCreateGroupAction",
     "WAWebDrawerManager",
     "WAWebEmployeePendingGroupNotAdded",
+    "WAWebFindChatAction",
     "WAWebGetMaybeChatById",
     "WAWebGroupInfoEntry",
     "WAWebGroupInviteUtils.react",
@@ -32,43 +34,68 @@ __d(
       m = 2,
       p = 32,
       _ = 0,
-      f = new Set();
-    function g(e) {
-      return f.has(e);
+      f = 1500,
+      g = new Set();
+    function h(e) {
+      return g.has(e);
     }
-    function h(e, t) {
+    function y(e, t) {
       return e !== "" && t >= m && t <= p;
     }
-    function y(e, t, n) {
+    function C(e, t, n) {
       var r = o("WAWebGroupsWithSameMembers")
           .findGroupsWithSameMembers(n)
           .filter(function (e) {
-            return v(e) && !S(e);
+            return R(e) && !L(e);
           }),
-        a = r.filter(k).sort(function (e, n) {
-          return R(e, n, t);
+        a = r.filter(T).sort(function (e, n) {
+          return E(e, n, t);
         }),
         i = a[0];
       return i == null
         ? { group: null, hasDisappearingMatch: r.length > 0 }
-        : (f.add(e),
+        : (g.add(e),
           {
             group: {
               id: o("WAWebWidFactory").asGroupWidOrThrow(i.id),
-              name: E(i),
+              name: I(i),
             },
             hasDisappearingMatch: !1,
           });
     }
-    function C(e, t, n) {
+    function b(e, t, n) {
       return (
-        f.add(e),
-        o("WAWebCreateGroupAction").createGroup(I(t), n, void 0, void 0, {
+        g.add(e),
+        o("WAWebCreateGroupAction").createGroup(D(t), n, void 0, void 0, {
           offerRetry: !1,
+          openChat: !1,
         })
       );
     }
-    function b(e, t) {
+    async function v(e, t) {
+      var n = await o("WAWebFindChatAction").findOrCreateLatestChat(
+          e,
+          "createGroupAction",
+        ),
+        r = n.chat;
+      await P(r, f);
+      var a = function () {
+        return o("WAWebChatCollection").ChatCollection.getActive() !== t;
+      };
+      if (!a()) {
+        var i = await o("WAWebCmd").Cmd.openChatBottom({
+            chat: r,
+            chatEntryPoint: o("WAWebChatEntryPoint").ChatEntryPoint
+              .NewGroupCreation,
+            isSuperseded: a,
+          }),
+          l = o("WAWebChatCollection").ChatCollection.getActive();
+        i &&
+          (l == null || l === t || l === r) &&
+          o("WAWebComposeBoxActions").ComposeBoxActions.focus(r);
+      }
+    }
+    function S(e, t) {
       var n = o("WAWebEmployeePendingGroupNotAdded").getNotAddedAfterCreateText(
         e,
       );
@@ -78,14 +105,14 @@ __d(
           action: {
             label: s._(/*BTDS*/ ""),
             onPress: function () {
-              return T(t);
+              return x(t);
             },
             testid: "employee-meeting-group-invite-link-action",
           },
           testid: "employee-meeting-group-not-added-toast",
         });
     }
-    function v(e) {
+    function R(e) {
       var t = e.participants;
       return (
         t.iAmMember() &&
@@ -96,7 +123,7 @@ __d(
         (!e.announce || t.iAmAdmin())
       );
     }
-    function S(e) {
+    function L(e) {
       var t;
       return (
         ((t = o("WAWebChatCollection").ChatCollection.get(e.id)) == null
@@ -104,11 +131,11 @@ __d(
           : t.isLocked) === !0
       );
     }
-    function R(e, t, n) {
+    function E(e, t, n) {
       var r = +(t.subject === n) - +(e.subject === n);
-      return r !== 0 ? r : L(t) - L(e);
+      return r !== 0 ? r : k(t) - k(e);
     }
-    function L(e) {
+    function k(e) {
       var t, n;
       return (t =
         (n = o("WAWebChatCollection").ChatCollection.get(e.id)) == null
@@ -117,16 +144,16 @@ __d(
         ? t
         : 0;
     }
-    function E(e) {
+    function I(e) {
       return e.subject !== ""
         ? e.subject
         : o("WAWebContactsAndGroupsGroupTitle").getMemberNamesTitle(e);
     }
-    function k(e) {
+    function T(e) {
       var t;
       return ((t = e.ephemeralDuration) != null ? t : _) === _;
     }
-    function I(e) {
+    function D(e) {
       return {
         title: e,
         thumb: null,
@@ -139,7 +166,7 @@ __d(
         membershipApprovalMode: !1,
       };
     }
-    function T(t) {
+    function x(t) {
       var n = o("WAWebGetMaybeChatById").getMaybeChatById(t);
       if (n == null) {
         o("WALogger").WARN(
@@ -169,7 +196,7 @@ __d(
         })
         .then(
           function (e) {
-            e && D(n);
+            e && $(n);
           },
           function (e) {
             o("WALogger")
@@ -183,7 +210,7 @@ __d(
           },
         );
     }
-    function D(e) {
+    function $(e) {
       o("WAWebDrawerManager").DrawerManager.openDrawerRight(
         o("WAWebAdaptiveLayoutGatingUtils").shouldUseDrawerDescriptor()
           ? {
@@ -207,12 +234,26 @@ __d(
         ),
       );
     }
+    function P(e, t) {
+      return e.formattedTitle != null
+        ? Promise.resolve()
+        : new Promise(function (n) {
+            var r = function () {
+                (window.clearTimeout(o),
+                  e.off("change:formattedTitle", r),
+                  n());
+              },
+              o = window.setTimeout(r, t);
+            e.on("change:formattedTitle", r);
+          });
+    }
     ((l.MEETING_GROUP_EPHEMERAL_DURATION = _),
-      (l.isGroupNonceSpent = g),
-      (l.canCreateGroupDirectly = h),
-      (l.findGroupToOffer = y),
-      (l.createGroupDirectly = C),
-      (l.showNotAddedAfterDirectCreate = b));
+      (l.isGroupNonceSpent = h),
+      (l.canCreateGroupDirectly = y),
+      (l.findGroupToOffer = C),
+      (l.createGroupDirectly = b),
+      (l.openCreatedGroupChat = v),
+      (l.showNotAddedAfterDirectCreate = S));
   },
   226,
 );

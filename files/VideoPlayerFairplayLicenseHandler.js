@@ -51,7 +51,7 @@ __d(
               o = this.$VideoPlayerFairplayLicenseHandler$p_1;
             if (o != null) {
               var a = new Uint16Array(t.buffer),
-                i = String.fromCharCode.apply(null, a).substring(8),
+                i = String.fromCharCode.apply(String, a).substring(8),
                 l = null;
               if (o.webkitKeys == null) {
                 if (
@@ -128,7 +128,7 @@ __d(
           (a.$VideoPlayerFairplayLicenseHandler$p_8 = function (r, o) {
             var t = this,
               a = window.btoa(
-                String.fromCharCode.apply(null, new Uint8Array(o)),
+                String.fromCharCode.apply(String, new Uint8Array(o)),
               );
             if (r.contentId == null || r.contentId === "") {
               this.$VideoPlayerFairplayLicenseHandler$p_9();

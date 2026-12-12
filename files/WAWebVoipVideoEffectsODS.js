@@ -50,8 +50,58 @@ __d(
           r("WAWebODS").incr("web.call.video_effects.worker_init_failed.error");
           break e;
         }
+        if (e === "worker_unsupported_no_api") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.worker_unsupported.no_api",
+          );
+          break e;
+        }
+        if (e === "worker_unsupported_no_simd") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.worker_unsupported.no_simd",
+          );
+          break e;
+        }
+        if (e === "worker_unsupported_no_webgl2") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.worker_unsupported.no_webgl2",
+          );
+          break e;
+        }
         if (e === "worker_idle_stop") {
           r("WAWebODS").incr("web.call.video_effects.worker_idle_stop");
+          break e;
+        }
+        if (e === "model_size_full") {
+          r("WAWebODS").incr("web.call.video_effects.model_size.full");
+          break e;
+        }
+        if (e === "model_size_medium") {
+          r("WAWebODS").incr("web.call.video_effects.model_size.medium");
+          break e;
+        }
+        if (e === "model_size_small") {
+          r("WAWebODS").incr("web.call.video_effects.model_size.small");
+          break e;
+        }
+        if (e === "warm_up_under_15") {
+          r("WAWebODS").incr("web.call.video_effects.warm_up.under_15");
+          break e;
+        }
+        if (e === "warm_up_15_to_25") {
+          r("WAWebODS").incr("web.call.video_effects.warm_up.15_to_25");
+          break e;
+        }
+        if (e === "warm_up_25_to_40") {
+          r("WAWebODS").incr("web.call.video_effects.warm_up.25_to_40");
+          break e;
+        }
+        if (e === "warm_up_40_to_55") {
+          r("WAWebODS").incr("web.call.video_effects.warm_up.40_to_55");
+          break e;
+        }
+        if (e === "warm_up_over_55") {
+          r("WAWebODS").incr("web.call.video_effects.warm_up.over_55");
           break e;
         }
         if (e === "stopped_start_timeout") {

@@ -8,36 +8,36 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e, t, n, r, a) {
-      var i = t.clientFilterKeys,
-        l = t.options,
-        s = t.query;
-      if (
-        i.length === 0 &&
-        !o("WAWebCustomerManagerProfileQueryPlan").isSearchQueryActive(s)
-      )
-        return e;
-      var u = i.map(function (e) {
+      return o("WAWebCustomerManagerProfileQueryPlan").hasResidual(t)
+        ? e.filter(s(t, n, r, a))
+        : e;
+    }
+    function s(e, t, n, r) {
+      var a = e.clientFilterKeys,
+        i = e.options,
+        l = e.query,
+        s = a.map(function (e) {
           return o("WAWebCustomerManagerFilterRegistry")
             .getFilterSpec(e)
-            .matcher(l);
+            .matcher(i);
         }),
-        c = o(
+        u = o(
           "WAWebCustomerManagerLocalSearch",
-        ).createCustomerSearchQueryMatcher(s, r);
-      return e.filter(function (e) {
+        ).createCustomerSearchQueryMatcher(l, n);
+      return function (e) {
         return (
-          u.every(function (t) {
+          s.every(function (t) {
             return t(e);
           }) &&
-          c(
+          u(
             e,
-            n == null ? void 0 : n.get(String(e.chatJid)),
-            a == null ? void 0 : a.get(String(e.chatJid)),
+            t == null ? void 0 : t.get(String(e.chatJid)),
+            r == null ? void 0 : r.get(String(e.chatJid)),
           )
         );
-      });
+      };
     }
-    l.filterCustomersByResidual = e;
+    ((l.filterCustomersByResidual = e), (l.createCustomerResidualMatcher = s));
   },
   98,
 );

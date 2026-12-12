@@ -27,7 +27,7 @@ __d(
       if (l == null) return null;
       var s = o(
           "WAWebBotJourneyLogger",
-        ).BotJourneyLogger.getLastBotMetricsEntryPoint(),
+        ).BotJourneyLogger.getLastBotMetricsEntryPoint(l.id.remote),
         p =
           o("WAWebUserPrefsBot").getOrCreateMetaAiSessionId("response_journey"),
         g = d(l, t),

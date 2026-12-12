@@ -124,7 +124,7 @@ __d(
       });
     }
     function J(e) {
-      if ((We(), (e == null ? void 0 : e.aborted) === !0))
+      if ((Ue(), (e == null ? void 0 : e.aborted) === !0))
         return Promise.resolve(M);
       var t = o("WAWebHatchVmSession").waWebHatchVmSession.connectedApi();
       return t != null ? Promise.resolve({ kind: "ready", api: t }) : Z(e);
@@ -190,7 +190,7 @@ __d(
     }
     function re(e) {
       if (
-        (We(),
+        (Ue(),
         o("WAWebHatchVmSession").waWebHatchVmSession.connectedApi() != null)
       )
         return Promise.resolve("recovered");
@@ -226,14 +226,14 @@ __d(
       e != null && !oe(e.isEligible) && ((q = null), e.controller.abort());
     }
     async function se(t, n, a) {
-      if ((We(), Ce(), t.aborted)) return M;
+      if ((Ue(), Ce(), t.aborted)) return M;
       var i = U,
         l = new AbortController(),
         s = function () {
           return l.abort();
         };
       t.addEventListener("abort", s, { once: !0 });
-      var u = Ue(s),
+      var u = He(s),
         c = null,
         d = M,
         m = !1,
@@ -298,7 +298,7 @@ __d(
                   "hatch-vm: connect retry threw name=",
                   "",
                 ])),
-              Ge(t),
+              je(t),
             )
             .sendLogs("hatch-vm-connect-retry-threw"),
           (y = d));
@@ -523,7 +523,7 @@ __d(
                     "hatch-vm: a cycle end listener failed name=",
                     "",
                   ])),
-                Ge(e),
+                je(e),
               )
               .sendLogs("hatch-vm-cycle-end-listener-failed");
           }
@@ -621,14 +621,14 @@ __d(
       });
       if (U !== n)
         return (
-          V === n && je(),
+          V === n && Qe(),
           (e.current = "stale_generation"),
           (e.cause = null),
           null
         );
       if (r == null) {
         var o;
-        (Fe(e), De(e), (o = e.current) != null || (e.current = "no_api"));
+        (Be(e), De(e), (o = e.current) != null || (e.current = "no_api"));
       } else G = !0;
       return r;
     }
@@ -675,6 +675,7 @@ __d(
         if (a === P) return Me(e, "aborted", null, null);
         if (a != null)
           return (
+            (e.dialDiagnostics = a.dialDiagnostics),
             (e.preOpenFailure = a.preOpenFailure),
             (e.wakeBeforeDial = a.wakeBeforeDial),
             Me(e, "channel", a.detail, a.cause)
@@ -747,16 +748,13 @@ __d(
         ) {
           var c = u.cause,
             d = u.detail;
-          return (
-            l(c),
-            {
-              cause: c,
-              detail: d,
-              preOpenFailure: s.preOpenFailure,
-              wakeBeforeDial: i,
-            }
-          );
-          break e;
+          return {
+            cause: c,
+            detail: d,
+            dialDiagnostics: l(c),
+            preOpenFailure: s.preOpenFailure,
+            wakeBeforeDial: i,
+          };
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -764,20 +762,33 @@ __d(
         );
       }
     }
-    function Fe(e) {
+    var Fe = {
+      duration: "unknown",
+      wakeAtDial: "unknown",
+      wakeAtEnd: "unknown",
+    };
+    function Oe(e) {
+      return e != null ? e : Fe;
+    }
+    function Be(e) {
       var t = e.cause,
         n = e.current,
         r = e.detail,
         a = e.wakeBeforeDial;
       if (!(n == null || n === "aborted")) {
-        var i = Oe(),
+        var i = We(),
           l = i.host,
           s = i.navOnline,
           u = i.online,
           c = i.reconnect,
           d = i.visible,
           m = e.attempt,
-          g = (function (e) {
+          g = e.dialDiagnostics,
+          h = Oe(g),
+          y = h.duration,
+          C = h.wakeAtDial,
+          b = h.wakeAtEnd,
+          v = (function (e) {
             if (
               ((typeof e == "object" && e !== null) ||
                 typeof e == "function") &&
@@ -828,6 +839,9 @@ __d(
                     " host=",
                     " socket_event=",
                     " wake_before_dial=",
+                    " wake_at_dial=",
+                    " wake_at_failure=",
+                    " dial_duration=",
                     "",
                   ])),
                 n,
@@ -840,6 +854,9 @@ __d(
                 l,
                 r,
                 a,
+                C,
+                b,
+                y,
               );
             }
             return o("WALogger").WARN(
@@ -865,13 +882,13 @@ __d(
               l,
             );
           })(e);
-        g.sendLogs("hatch-vm-connect-failed");
+        v.sendLogs("hatch-vm-connect-failed");
       }
     }
-    function Oe() {
+    function We() {
       var e, t;
       return {
-        host: Be(),
+        host: qe(),
         navOnline:
           ((e = self.navigator) == null ? void 0 : e.onLine) === !1 ? 0 : 1,
         online: r("WAWebNetworkStatus").online ? 1 : 0,
@@ -883,7 +900,7 @@ __d(
             : 0,
       };
     }
-    function Be() {
+    function qe() {
       try {
         return (function (e) {
           return e === "WEB"
@@ -898,18 +915,18 @@ __d(
         return "other";
       }
     }
-    function We() {
+    function Ue() {
       z ||
         ((z = !0),
-        (H = ze() !== D.Unlinked),
+        (H = Ke() !== D.Unlinked),
         r("WAWebHatchLinkedStatusManager").subscribeToLinkedStatus(function () {
-          var e = ze();
+          var e = Ke();
           if (e !== D.Unknown) {
             var t = H;
             if (((H = e === D.Linked), t && !H)) {
               (U++,
                 o("WAWebHatchVmBackgroundRedial").stopHatchVmBackgroundRedial(),
-                je(),
+                Qe(),
                 o("WAWebHatchCvmSecretPref").clearHatchCvmState(),
                 o("WALogger").LOG(
                   g ||
@@ -917,24 +934,24 @@ __d(
                       "hatch-vm: cleared on unlink",
                     ])),
                 ));
-              for (var n of Array.from(j)) Ve(n);
+              for (var n of Array.from(j)) Ge(n);
             }
           }
         }));
     }
-    function qe() {
-      return (We(), U);
+    function Ve() {
+      return (Ue(), U);
     }
-    function Ue(e) {
+    function He(e) {
       return (
-        We(),
+        Ue(),
         j.add(e),
         function () {
           j.delete(e);
         }
       );
     }
-    function Ve(e) {
+    function Ge(e) {
       try {
         e();
       } catch (e) {
@@ -945,12 +962,12 @@ __d(
                 "hatch-vm: an account change listener failed name=",
                 "",
               ])),
-            Ge(e),
+            je(e),
           )
           .sendLogs("hatch-vm-account-listener-failed");
       }
     }
-    var He = new Set([
+    var ze = new Set([
       "AggregateError",
       "Error",
       "EvalError",
@@ -960,7 +977,7 @@ __d(
       "TypeError",
       "URIError",
     ]);
-    function Ge(e) {
+    function je(e) {
       if (!(e instanceof Error)) return typeof e;
       var t;
       try {
@@ -968,9 +985,9 @@ __d(
       } catch (e) {
         return "Error";
       }
-      return typeof t == "string" && He.has(t) ? t : "Error";
+      return typeof t == "string" && ze.has(t) ? t : "Error";
     }
-    function ze() {
+    function Ke() {
       return (function (e) {
         if (e === "linked") return D.Linked;
         if (e === "unlinked") return D.Unlinked;
@@ -983,7 +1000,7 @@ __d(
         r("WAWebHatchLinkedStatusManager").getLastConfirmedLinkedStatusState(),
       );
     }
-    function je() {
+    function Qe() {
       ((B = null), (W = null));
       var e = q;
       (e != null && e.generation !== U && ((q = null), e.controller.abort()),
@@ -997,8 +1014,8 @@ __d(
       (l.redialHatchVmOnce = re),
       (l.isHatchVmConnecting = ae),
       (l.subscribeToHatchVmCycleEnd = ye),
-      (l.getHatchVmAccountGeneration = qe),
-      (l.subscribeToHatchVmAccountChange = Ue));
+      (l.getHatchVmAccountGeneration = Ve),
+      (l.subscribeToHatchVmAccountChange = He));
   },
   98,
 );

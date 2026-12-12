@@ -6,7 +6,6 @@ __d(
     "WAWebPendingEmailInvitesEligibility",
     "WAWebPendingEmailInvitesStore",
     "WAWebUIListener",
-    "WAWebUserUtils",
     "WAWebWidToJid",
     "react",
   ],
@@ -20,99 +19,100 @@ __d(
         "WAWebPendingEmailInvitesPreloadList",
       ).__setRef("WAWebPendingEmailInvitesPreload"),
       p = new Map(),
-      _ = new Set();
-    function f(t, n, r) {
-      n === void 0 && (n = !1);
-      var a = o("WAWebUserUtils").getMaybeMeLidUser();
+      _ = new Set(),
+      f = null;
+    function g(t, n, r) {
       if (
+        (n === void 0 && (n = !1),
         !(
-          a == null ||
           (r == null ? void 0 : r()) === !1 ||
           !o(
             "WAWebPendingEmailInvitesEligibility",
           ).canManagePendingEmailInvites(t)
-        )
+        ))
       ) {
-        var i = o("WAWebWidToJid").widToGroupJid(t.id),
-          l = o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(i),
-          s = l.accessGeneration,
-          u = p.get(i);
-        if (
-          !(
-            !n &&
-            u != null &&
-            u.actor === a &&
-            u.accessGeneration === s &&
-            u.canReuse()
-          )
-        ) {
-          var c = g(t),
-            d = !1,
-            _ = function () {
+        var a = o("WAWebWidToJid").widToGroupJid(t.id),
+          i = o(
+            "WAWebPendingEmailInvitesStore",
+          ).capturePendingEmailInvitesAccess(a);
+        if (!(i == null || (!n && h(a, i)))) {
+          var l = y(t),
+            s = !1,
+            u = function () {
               return (
-                p.get(i) === C &&
-                o("WAWebUserUtils").getMaybeMeLidUser() === a &&
-                o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(
-                  i,
-                ).accessGeneration === s &&
-                c.isCurrent() &&
+                p.get(a) === _ &&
+                o(
+                  "WAWebPendingEmailInvitesStore",
+                ).isPendingEmailInvitesAccessCurrent(a, i) &&
+                l.isCurrent() &&
                 o(
                   "WAWebPendingEmailInvitesEligibility",
                 ).canManagePendingEmailInvites(t)
               );
             },
-            f = function () {
-              return (r == null ? void 0 : r()) !== !1 && _();
+            c = function () {
+              return (r == null ? void 0 : r()) !== !1 && u();
             },
-            h = Promise.resolve().then(async function () {
-              if (f())
+            d = Promise.resolve().then(async function () {
+              if (c())
                 try {
                   var t = await m.load(),
                     n = t.loadPreloadedPendingEmailInvites;
-                  f() && ((d = !0), await n(i, _, c.isCurrent));
+                  c() && ((s = !0), await n(a, u, l.isCurrent));
                 } catch (t) {
-                  (o("WALogger").WARN(
-                    e ||
-                      (e = babelHelpers.taggedTemplateLiteralLoose([
-                        "[email-invites] pending invite preload failed",
-                      ])),
-                  ),
-                    f() &&
+                  (o("WALogger")
+                    .WARN(
+                      e ||
+                        (e = babelHelpers.taggedTemplateLiteralLoose([
+                          "[email-invites] pending invite preload failed",
+                        ])),
+                    )
+                    .sendLogs("group-email-invites-preload-failed"),
+                    c() &&
                       o(
                         "WAWebPendingEmailInvitesStore",
-                      ).updatePendingEmailInvitesState(i, function (e) {
+                      ).updatePendingEmailInvitesState(a, function (e) {
                         return e.listState === "idle"
                           ? babelHelpers.extends({}, e, { listState: "error" })
                           : e;
                       }));
                 }
             }),
-            C = {
-              accessGeneration: s,
-              actor: a,
+            _ = {
+              access: i,
               canReuse: function () {
                 return (
-                  c.isCurrent() && (d || (r == null ? void 0 : r()) !== !1)
+                  l.isCurrent() && (s || (r == null ? void 0 : r()) !== !1)
                 );
               },
-              finished: h,
-              isCurrentRole: c.isCurrent,
+              finished: d,
+              isCurrentRole: l.isCurrent,
             };
-          (p.set(i, C),
-            y(),
-            h.then(function () {
-              (c.dispose(), p.get(i) === C && (p.delete(i), y()));
+          (p.set(a, _),
+            v(),
+            d.then(function () {
+              (l.dispose(), p.get(a) === _ && (p.delete(a), v()));
             }));
         }
       }
     }
-    function g(e) {
+    function h(e, t) {
+      var n = p.get(e);
+      return (
+        n != null &&
+        n.access.actor === t.actor &&
+        n.access.accessGeneration === t.accessGeneration &&
+        n.access.disconnectEpoch === t.disconnectEpoch &&
+        n.canReuse()
+      );
+    }
+    function y(e) {
       var t = !1,
         n = new (o("WAWebUIListener").Listener)(
           e.participants,
           "change:isAdmin bulk_add bulk_remove reset",
           function () {
-            !t && !e.participants.iAmAdmin() && ((t = !0), y());
+            !t && !e.participants.iAmAdmin() && ((t = !0), v());
           },
         );
       return (
@@ -127,40 +127,55 @@ __d(
         }
       );
     }
-    function h(e) {
-      var t = o("WAWebUserUtils").getMaybeMeLidUser(),
-        n = c(
-          function () {
-            var n = p.get(e),
-              r = o(
-                "WAWebPendingEmailInvitesStore",
-              ).getPendingEmailInvitesState(e),
-              a = r.accessGeneration;
-            return n != null &&
-              n.actor === t &&
-              n.accessGeneration === a &&
-              n.isCurrentRole()
-              ? n.finished
-              : void 0;
-          },
-          [t, e],
-        );
-      return d(C, n);
+    function C(e) {
+      var t = c(
+        function () {
+          var t = p.get(e);
+          return t != null &&
+            o(
+              "WAWebPendingEmailInvitesStore",
+            ).isPendingEmailInvitesAccessCurrent(e, t.access) &&
+            t.isCurrentRole()
+            ? t.finished
+            : void 0;
+        },
+        [e],
+      );
+      return d(S, t);
     }
-    function y() {
+    function b() {
+      var e = o(
+          "WAWebPendingEmailInvitesStore",
+        ).getPendingEmailInvitesDisconnectEpoch(),
+        t = !1;
+      (p.forEach(function (n, r) {
+        n.access.disconnectEpoch !== e &&
+          (p.delete(r),
+          o(
+            "WAWebPendingEmailInvitesStore",
+          ).markPendingEmailInvitesReauthRequired(r),
+          (t = !0));
+      }),
+        t && v());
+    }
+    function v() {
       _.forEach(function (e) {
         return e();
       });
     }
-    function C(e) {
+    function S(e) {
       return (
+        _.size === 0 &&
+          (f = o(
+            "WAWebPendingEmailInvitesStore",
+          ).subscribePendingEmailInvitesDisconnect(b)),
         _.add(e),
         function () {
-          _.delete(e);
+          (_.delete(e), _.size === 0 && (f == null || f(), (f = null)));
         }
       );
     }
-    ((l.preloadPendingEmailInvites = f), (l.usePendingEmailInvitesPreload = h));
+    ((l.preloadPendingEmailInvites = g), (l.usePendingEmailInvitesPreload = C));
   },
   98,
 );

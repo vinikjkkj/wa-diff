@@ -6,6 +6,7 @@ __d(
     "WAWebBotLoggingUtils",
     "WAWebGetSharedSessionId",
     "WAWebHatchLinkedStatusManager",
+    "WAWebPonyfillsCryptoRandomUUID",
     "WAWebUserPrefsBot",
     "WAWebWamEnumBotEntryPointType",
     "WAWebWamEnumChatFilterActionTypes",
@@ -27,7 +28,7 @@ __d(
     }
     var d = (function () {
         function t() {
-          this.$1 = null;
+          ((this.$1 = null), (this.$3 = new Map()));
         }
         var n = t.prototype;
         return (
@@ -37,29 +38,40 @@ __d(
           (n.getEntryPoint = function () {
             return this.$1;
           }),
-          (n.setBotMetricsEntryPoint = function (t) {
-            ((this.$2 = t),
-              o("WAWebUserPrefsBot").storeBotMetricsEntryPoint(t));
+          (n.setBotMetricsEntryPoint = function (t, n) {
+            o("WAWebUserPrefsBot").storeBotMetricsEntryPoint(t, n);
           }),
-          (n.getBotMetricsEntryPoint = function () {
-            return this.$2;
+          (n.getBotMetricsEntryPoint = function (t) {
+            return o("WAWebUserPrefsBot").getStoredBotMetricsEntryPoint(t);
           }),
-          (n.getLastBotMetricsEntryPoint = function () {
-            var e;
-            return (e = this.getBotMetricsEntryPoint()) != null
+          (n.getLastBotMetricsEntryPoint = function (t) {
+            var e, n;
+            return (e = this.getBotMetricsEntryPoint(t)) != null
               ? e
-              : o("WAWebUserPrefsBot").getStoredBotMetricsEntryPoint();
+              : (n = this.getThreadBotMetricsMetadata(t)) == null
+                ? void 0
+                : n.destinationEntryPoint;
           }),
           (n.recordThreadBotMetrics = function (t, n) {
-            this.$3 = { chatId: t, metadata: n };
+            this.$2 = { chatId: t, metadata: n };
           }),
           (n.clearThreadBotMetrics = function (t) {
             var e;
-            ((e = this.$3) == null ? void 0 : e.chatId.equals(t)) === !0 &&
-              (this.$3 = null);
+            ((e = this.$2) == null ? void 0 : e.chatId.equals(t)) === !0 &&
+              (this.$2 = null);
+          }),
+          (n.getOrCreateChatDestinationId = function (t) {
+            var e = t.toString(),
+              n = this.$3.get(e);
+            if (n != null) return n;
+            var o = r("WAWebPonyfillsCryptoRandomUUID")();
+            return (this.$3.set(e, o), o);
+          }),
+          (n.endChatDestination = function (t) {
+            this.$3.delete(t.toString());
           }),
           (n.getThreadBotMetricsMetadata = function (t) {
-            var e = this.$3;
+            var e = this.$2;
             return e == null || !e.chatId.equals(t) ? null : e.metadata;
           }),
           (n.setDestinationId = function (t) {

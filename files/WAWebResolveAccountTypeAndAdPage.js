@@ -3,6 +3,7 @@ __d(
   [
     "FBLogger",
     "WAWebBizNativeAdsGatingUtils",
+    "WAWebBizUseLinkedPageForAdsUserPrefs",
     "WAWebCreateWhatsAppAdsIdentity",
     "WAWebFetchAdAccountToken",
     "WAWebGetAccountNonce",
@@ -83,38 +84,54 @@ __d(
     function _(e, t, n) {
       var r = n.canCreateAdsOnWAPage,
         o = n.fbAccountPages,
-        a = t.fbPageId,
-        i = t.waPageId;
+        a = n.prefersWAAdsIdentityPage,
+        i = t.fbPageId,
+        l = t.waPageId;
       return e === "WAA"
-        ? i != null
-          ? { pageId: i, pageType: "wa_ads_identity_page" }
+        ? l != null
+          ? { pageId: l, pageType: "wa_ads_identity_page" }
           : null
-        : a != null
+        : i != null && !a
           ? (o == null
               ? void 0
               : o.some(function (e) {
-                  return e.id === a;
+                  return e.id === i;
                 })) === !0
-            ? { pageId: a, pageType: "linked_fb_page" }
+            ? { pageId: i, pageType: "linked_fb_page" }
             : null
-          : i != null && r === !0
-            ? { pageId: i, pageType: "wa_ads_identity_page" }
+          : l != null && r === !0
+            ? { pageId: l, pageType: "wa_ads_identity_page" }
             : null;
     }
     async function f(e, t) {
-      return e.type === "WAA"
-        ? { canCreateAdsOnWAPage: null, fbAccountPages: null }
-        : t.fbPageId != null
+      if (e.type === "WAA")
+        return {
+          canCreateAdsOnWAPage: null,
+          fbAccountPages: null,
+          prefersWAAdsIdentityPage: !1,
+        };
+      var n =
+        t.fbPageId != null &&
+        o(
+          "WAWebBizUseLinkedPageForAdsUserPrefs",
+        ).prefersWhatsAppAdsIdentityPageForAds(t.waAdsIdentityPageHasCreatedAd);
+      return t.fbPageId != null && !n
+        ? {
+            canCreateAdsOnWAPage: null,
+            fbAccountPages: await r("WAWebGetFBAccountPages")(e),
+            prefersWAAdsIdentityPage: n,
+          }
+        : t.waPageId != null
           ? {
-              canCreateAdsOnWAPage: null,
-              fbAccountPages: await r("WAWebGetFBAccountPages")(e),
+              canCreateAdsOnWAPage: await d(e, t.waPageId),
+              fbAccountPages: null,
+              prefersWAAdsIdentityPage: n,
             }
-          : t.waPageId != null
-            ? {
-                canCreateAdsOnWAPage: await d(e, t.waPageId),
-                fbAccountPages: null,
-              }
-            : { canCreateAdsOnWAPage: null, fbAccountPages: null };
+          : {
+              canCreateAdsOnWAPage: null,
+              fbAccountPages: null,
+              prefersWAAdsIdentityPage: n,
+            };
     }
     async function g(e, t) {
       if (!u.has(t)) {

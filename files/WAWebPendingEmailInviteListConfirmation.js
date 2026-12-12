@@ -2,44 +2,45 @@ __d(
   "WAWebPendingEmailInviteListConfirmation",
   ["WATimeUtils", "WAWebPendingEmailInviteListUpdates"],
   function (t, n, r, o, a, i, l) {
-    function e(e, t, n, r) {
-      var a = t.filter(function (t) {
+    function e(e, t, n, r, a) {
+      a === void 0 && (a = []);
+      var i = t.filter(function (t) {
           var n = t.inviteId;
           return !e.removedInviteIds.has(n) || r.has(n);
         }),
-        i = new Set(
-          a.map(function (e) {
+        l = new Set(
+          i.map(function (e) {
             var t = e.inviteId;
             return t;
           }),
         ),
-        l = new Map(
+        c = new Map(
           e.invites.map(function (e) {
             return [e.inviteId, e];
           }),
         ),
-        u = e.unconfirmedRemindInviteIds;
+        m = e.unconfirmedRemindInviteIds;
       return babelHelpers.extends({}, e, {
         forbiddenReason: null,
         hasUnconfirmedCreate: !1,
-        invites: a.map(function (e) {
-          return c(e, l.get(e.inviteId));
+        invites: i.map(function (e) {
+          return d(e, c.get(e.inviteId));
         }),
         invitesUpdatedAtMs: o("WATimeUtils").unixTimeMs(),
-        lastConfirmedList: { inviteIds: i, loadId: n },
+        lastConfirmedList: { inviteIds: l, loadId: n },
         listState: "loaded",
         notSent: o("WAWebPendingEmailInviteListUpdates").withoutEmails(
-          e.notSent,
-          a.map(function (e) {
+          s(e.notSent, a),
+          i.map(function (e) {
             var t = e.email;
             return t;
           }),
         ),
-        removedInviteIds: s(e, i),
+        removedInviteIds: u(e, l),
         unconfirmedRemindInviteIds: new Set(
-          a
+          i
             .filter(function (e) {
-              return e.remindersCount == null && u.has(e.inviteId);
+              return e.remindersCount == null && m.has(e.inviteId);
             })
             .map(function (e) {
               var t = e.inviteId;
@@ -49,6 +50,22 @@ __d(
       });
     }
     function s(e, t) {
+      return t.length === 0
+        ? e
+        : e.length === 0
+          ? t
+          : [].concat(
+              o("WAWebPendingEmailInviteListUpdates").withoutEmails(
+                t,
+                e.map(function (e) {
+                  var t = e.email;
+                  return t;
+                }),
+              ),
+              e,
+            );
+    }
+    function u(e, t) {
       var n = new Set(e.removedInviteIds);
       return (
         e.invites.forEach(function (e) {
@@ -61,7 +78,7 @@ __d(
         n
       );
     }
-    function u(e, t) {
+    function c(e, t) {
       return (
         t === void 0 && (t = "not_admin"),
         babelHelpers.extends({}, e, {
@@ -80,7 +97,7 @@ __d(
         })
       );
     }
-    function c(e, t) {
+    function d(e, t) {
       var n = t == null ? void 0 : t.remindersCount;
       return t != null && n != null && e.remindersCount != null
         ? n > e.remindersCount
@@ -91,8 +108,8 @@ __d(
           : e;
     }
     ((l.applyConfirmedEmailInviteList = e),
-      (l.clearInaccessibleEmailInviteList = u),
-      (l.preserveReminderCount = c));
+      (l.clearInaccessibleEmailInviteList = c),
+      (l.preserveReminderCount = d));
   },
   98,
 );

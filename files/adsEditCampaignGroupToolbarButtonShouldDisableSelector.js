@@ -1,7 +1,7 @@
 __d(
   "adsEditCampaignGroupToolbarButtonShouldDisableSelector",
   [
-    "AdsCampaignGroupBulkStore",
+    "AdsUEditorEditingIsPublishingSelectors",
     "adsCreateSelector",
     "adsUEditorSelectedCampaignGroupIDsSelector",
   ],
@@ -9,16 +9,12 @@ __d(
     "use strict";
     var e = r("adsCreateSelector")(
         [
-          r("AdsCampaignGroupBulkStore").getDerivedRawSpecs,
+          o("AdsUEditorEditingIsPublishingSelectors").campaignGroup,
           o("adsUEditorSelectedCampaignGroupIDsSelector")
             .adsUEditorSelectedCampaignGroupStrongIDsSelector,
         ],
         function (t, n) {
-          return (
-            t.some(function (e) {
-              return e.isLocked;
-            }) || n.length === 0
-          );
+          return t || n.length === 0;
         },
         {
           name:

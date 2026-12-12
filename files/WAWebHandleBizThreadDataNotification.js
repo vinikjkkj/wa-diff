@@ -135,9 +135,9 @@ __d(
     function g(e) {
       try {
         var t = JSON.parse(e);
-        if (t != null && typeof t == "object") {
+        if (t != null && typeof t == "object" && "lead_stage_id" in t) {
           var n = t.lead_stage_id;
-          return typeof n == "string" ? n : null;
+          return n == null ? "" : typeof n == "string" ? n : null;
         }
       } catch (e) {
         return null;

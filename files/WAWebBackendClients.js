@@ -908,11 +908,11 @@ __d(
             },
           );
         },
-        prepareChatForMessageSending: function (n) {
+        prepareChatForMessageSending: function (n, r) {
           return e(
             o("WAWebMessageSendService").MessageSendService,
             function (e) {
-              return e.prepareChatForMessageSending(n);
+              return e.prepareChatForMessageSending(n, r);
             },
           );
         },

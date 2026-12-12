@@ -4,6 +4,7 @@ __d(
     "Promise",
     "WADeprecatedWapParser",
     "WALogger",
+    "WATimeUtils",
     "WAWebAsISOCountryCode",
     "WAWebCurrentUser",
     "WAWebEphemeralityTypes",
@@ -337,110 +338,120 @@ __d(
         h = C(p, _),
         v = o("WAWebGroupsQueryApi").extractLinkedParent(p),
         S = o("WAWebUsernameGatingUtils").usernameDisplayedEnabled(),
-        L = {
-          subject: p.attrString("subject"),
-          restrict: p.hasChild("locked"),
-          announce: p.hasChild("announcement"),
-          noFrequentlyForwarded: p.hasChild("no_frequently_forwarded"),
-          ephemeralDuration: h ? h.ephemeralDuration : void 0,
-          disappearingModeTrigger:
-            h && h.disappearingModeTrigger != null
-              ? h.disappearingModeTrigger
+        L = babelHelpers.extends(
+          {
+            subject: p.attrString("subject"),
+            restrict: p.hasChild("locked"),
+            announce: p.hasChild("announcement"),
+            noFrequentlyForwarded: p.hasChild("no_frequently_forwarded"),
+            ephemeralDuration: h ? h.ephemeralDuration : void 0,
+            disappearingModeTrigger:
+              h && h.disappearingModeTrigger != null
+                ? h.disappearingModeTrigger
+                : void 0,
+            disappearingModeInitiatedByMe: h
+              ? h.disappearingModeInitiatedByMe
               : void 0,
-          disappearingModeInitiatedByMe: h
-            ? h.disappearingModeInitiatedByMe
-            : void 0,
-          owner: p.hasAttr("creator")
-            ? o("WAWebJidToWid").userJidToUserWid(p.attrUserJid("creator"))
-            : void 0,
-          creatorPn: p.hasAttr("creator_pn")
-            ? o("WAWebJidToWid").userJidToUserWid(p.attrUserJid("creator_pn"))
-            : null,
-          creatorCountryCode:
-            S && p.hasAttr("creator_country_code")
-              ? o("WAWebAsISOCountryCode").asISOCountryCode(
-                  p.attrString("creator_country_code"),
-                )
-              : null,
-          creatorUsername:
-            S && p.hasAttr("creator_username")
-              ? p.attrString("creator_username")
-              : null,
-          creation: p.attrTime("creation"),
-          participants: f,
-          desc: g ? g.content : void 0,
-          descId: g ? g.id : void 0,
-          subjectOwner: p.hasAttr("s_o")
-            ? o("WAWebJidToWid").userJidToUserWid(p.attrUserJid("s_o"))
-            : void 0,
-          subjectOwnerPn: p.hasAttr("s_o_pn")
-            ? o("WAWebJidToWid").userJidToUserWid(p.attrUserJid("s_o_pn"))
-            : void 0,
-          subjectOwnerUsername: S ? p.maybeAttrString("s_o_username") : void 0,
-          subjectTime: (a = p.maybeAttrTime("s_t")) != null ? a : void 0,
-          support: p.hasChild("support"),
-          isParentGroup: p.hasChild("parent"),
-          isParentGroupClosed:
-            ((i = p.maybeChild("parent")) == null
-              ? void 0
-              : i.maybeAttrString("default_membership_approval_mode")) ===
-            "request_required",
-          parentGroup: v ? v.parentGroup : void 0,
-          defaultSubgroup: p.hasChild("default_sub_group"),
-          generalSubgroup: p.hasChild("general_chat"),
-          size: (l = p.maybeAttrInt("size")) != null ? l : void 0,
-          membershipApprovalMode:
-            (p == null ||
-            (s = p.maybeChild("membership_approval_mode")) == null ||
-            (s = s.maybeChild("group_join")) == null
-              ? void 0
-              : s.maybeAttrString("state")) === "on",
-          allowNonAdminSubGroupCreation:
-            p == null
-              ? void 0
-              : p.hasChild("allow_non_admin_sub_group_creation"),
-          generalChatAutoAddDisabled:
-            (u = t.hasChild("auto_add_disabled")) != null ? u : void 0,
-          hiddenSubgroup: p == null ? void 0 : p.hasChild("hidden_group"),
-          groupSafetyCheck:
-            p == null ? void 0 : p.hasChild("group_safety_check"),
-          groupAdder: n || void 0,
-          hasCapi: p == null ? void 0 : p.hasChild("capi"),
-          limitSharingEnabled: o("WAWebLimitSharingGatingUtils").isOpusEnabled()
-            ? !1
-            : p.hasChild("limit_sharing_enabled"),
-          memberLinkMode: (function (e) {
-            if (
-              e === o("WAWebGroupMemberLinkMode").MemberLinkMode.ALL_MEMBER_LINK
-            )
-              return o("WAWebGroupMemberLinkMode").MemberLinkMode
-                .ALL_MEMBER_LINK;
-            if (e === o("WAWebGroupMemberLinkMode").MemberLinkMode.ADMIN_LINK)
-              return o("WAWebGroupMemberLinkMode").MemberLinkMode.ADMIN_LINK;
-          })(
-            (c = p.maybeChild("member_link_mode")) == null
-              ? void 0
-              : c.contentString(),
-          ),
-          groupReactionSettings:
-            r("justknobx")._("7606") && p.hasChild("group_reaction_settings")
-              ? o("WAWebGroupReactionSettings").parseGroupReactionSettings(
-                  p.child("group_reaction_settings"),
-                )
+            owner: p.hasAttr("creator")
+              ? o("WAWebJidToWid").userJidToUserWid(p.attrUserJid("creator"))
               : void 0,
-          memberAddMode: o("WAWebSchemaGroupMetadata").MemberAddMode.cast(
-            (d = p.maybeChild("member_add_mode")) == null
-              ? void 0
-              : d.contentString(),
-          ),
-          memberShareGroupHistoryMode: o(
-            "WAWebGroupHistoryShareMode",
-          ).MemberShareGroupHistoryMode.cast(
-            (m = p.maybeChild("member_share_group_history_mode")) == null
-              ? void 0
-              : m.contentString(),
-          ),
-        };
+            creatorPn: p.hasAttr("creator_pn")
+              ? o("WAWebJidToWid").userJidToUserWid(p.attrUserJid("creator_pn"))
+              : null,
+            creatorCountryCode:
+              S && p.hasAttr("creator_country_code")
+                ? o("WAWebAsISOCountryCode").asISOCountryCode(
+                    p.attrString("creator_country_code"),
+                  )
+                : null,
+            creatorUsername:
+              S && p.hasAttr("creator_username")
+                ? p.attrString("creator_username")
+                : null,
+            creation: p.attrTime("creation"),
+            participants: f,
+            desc: g ? g.content : void 0,
+            descId: g ? g.id : void 0,
+            subjectOwner: p.hasAttr("s_o")
+              ? o("WAWebJidToWid").userJidToUserWid(p.attrUserJid("s_o"))
+              : void 0,
+            subjectOwnerPn: p.hasAttr("s_o_pn")
+              ? o("WAWebJidToWid").userJidToUserWid(p.attrUserJid("s_o_pn"))
+              : void 0,
+            subjectOwnerUsername: S
+              ? p.maybeAttrString("s_o_username")
+              : void 0,
+            subjectTime: (a = p.maybeAttrTime("s_t")) != null ? a : void 0,
+            support: p.hasChild("support"),
+            isParentGroup: p.hasChild("parent"),
+            isParentGroupClosed:
+              ((i = p.maybeChild("parent")) == null
+                ? void 0
+                : i.maybeAttrString("default_membership_approval_mode")) ===
+              "request_required",
+            parentGroup: v ? v.parentGroup : void 0,
+            defaultSubgroup: p.hasChild("default_sub_group"),
+            generalSubgroup: p.hasChild("general_chat"),
+            size: (l = p.maybeAttrInt("size")) != null ? l : void 0,
+            membershipApprovalMode:
+              (p == null ||
+              (s = p.maybeChild("membership_approval_mode")) == null ||
+              (s = s.maybeChild("group_join")) == null
+                ? void 0
+                : s.maybeAttrString("state")) === "on",
+            allowNonAdminSubGroupCreation:
+              p == null
+                ? void 0
+                : p.hasChild("allow_non_admin_sub_group_creation"),
+            generalChatAutoAddDisabled:
+              (u = t.hasChild("auto_add_disabled")) != null ? u : void 0,
+            hiddenSubgroup: p == null ? void 0 : p.hasChild("hidden_group"),
+            groupSafetyCheck:
+              p == null ? void 0 : p.hasChild("group_safety_check"),
+            groupAdder: n || void 0,
+            hasCapi: p == null ? void 0 : p.hasChild("capi"),
+            limitSharingEnabled: o(
+              "WAWebLimitSharingGatingUtils",
+            ).isOpusEnabled()
+              ? !1
+              : p.hasChild("limit_sharing_enabled"),
+          },
+          M(p),
+          {
+            memberLinkMode: (function (e) {
+              if (
+                e ===
+                o("WAWebGroupMemberLinkMode").MemberLinkMode.ALL_MEMBER_LINK
+              )
+                return o("WAWebGroupMemberLinkMode").MemberLinkMode
+                  .ALL_MEMBER_LINK;
+              if (e === o("WAWebGroupMemberLinkMode").MemberLinkMode.ADMIN_LINK)
+                return o("WAWebGroupMemberLinkMode").MemberLinkMode.ADMIN_LINK;
+            })(
+              (c = p.maybeChild("member_link_mode")) == null
+                ? void 0
+                : c.contentString(),
+            ),
+            groupReactionSettings:
+              r("justknobx")._("7606") && p.hasChild("group_reaction_settings")
+                ? o("WAWebGroupReactionSettings").parseGroupReactionSettings(
+                    p.child("group_reaction_settings"),
+                  )
+                : void 0,
+            memberAddMode: o("WAWebSchemaGroupMetadata").MemberAddMode.cast(
+              (d = p.maybeChild("member_add_mode")) == null
+                ? void 0
+                : d.contentString(),
+            ),
+            memberShareGroupHistoryMode: o(
+              "WAWebGroupHistoryShareMode",
+            ).MemberShareGroupHistoryMode.cast(
+              (m = p.maybeChild("member_share_group_history_mode")) == null
+                ? void 0
+                : m.contentString(),
+            ),
+          },
+        );
       return {
         actionType: o("WAWebHandleGroupNotificationConst")
           .GROUP_NOTIFICATION_TAG.CREATE,
@@ -1186,34 +1197,56 @@ __d(
       },
     );
     function M(e) {
-      var t = e.content;
-      if (t != null && Array.isArray(t) && t.length > 0) {
-        var r = t[0],
-          a = r.tag;
-        if (a === "groups_dirty")
+      return o(
+        "WAWebLimitSharingGatingUtils",
+      ).isLimitSharingGroupProtoUpdateEnabled()
+        ? { acp2Enabled: e.hasChild("limit_companion_sharing_enabled") }
+        : {};
+    }
+    function w(e, t) {
+      var n = e.actions.some(function (e) {
+        return (
+          e.actionType ===
+          o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG.CREATE
+        );
+      });
+      return !n ||
+        !o(
+          "WAWebLimitSharingGatingUtils",
+        ).isLimitSharingGroupProtoUpdateEnabled()
+        ? e
+        : babelHelpers.extends({}, e, { receivedAtMs: t });
+    }
+    function A(e) {
+      var t = o("WATimeUtils").unixTimeMs(),
+        r = e.content;
+      if (r != null && Array.isArray(r) && r.length > 0) {
+        var a = r[0],
+          i = a.tag;
+        if (i === "groups_dirty")
           return (g || (g = n("Promise"))).resolve(
             o(
               "WAWebHandleGroupsDirtyNotification",
             ).handleGroupsDirtyNotificationJob(e),
           );
       }
-      var i = N.parse(e);
-      return i.error
+      var l = N.parse(e);
+      return l.error
         ? (o("WALogger").ERROR(
             f ||
               (f = babelHelpers.taggedTemplateLiteralLoose([
                 "Parsing Error: ",
                 "",
               ])),
-            i.error.toString(),
+            l.error.toString(),
           ),
-          (g || (g = n("Promise"))).reject(i.error))
+          (g || (g = n("Promise"))).reject(l.error))
         : o("WAWebHandleParsedGroupNotification").handleParsedGroupNotification(
-            i.success,
+            w(l.success, t),
             { dropOnDisconnect: !0 },
           );
     }
-    l.handleGroupNotification = M;
+    l.handleGroupNotification = A;
   },
   98,
 );

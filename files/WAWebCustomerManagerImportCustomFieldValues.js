@@ -9,64 +9,76 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e, t) {
-      var n = [],
-        r = [];
-      for (var a of t) {
-        var i,
-          l,
-          s =
-            (i =
-              (l = e.rawRow) == null ||
-              (l =
-                l[
-                  o("WAWebCustomerManagerCustomFieldTypes").customFieldKey(a.id)
-                ]) == null
-                ? void 0
-                : l.trim()) != null
-              ? i
-              : "";
-        if (s !== "") {
-          var c = u(a, s),
-            d =
-              c != null
-                ? o(
-                    "WAWebCustomerManagerCustomFieldTypes",
-                  ).toServerCustomFieldValue(a, c)
-                : null;
-          d == null ? r.push(a.id) : n.push(d);
-        }
-      }
-      return { invalidFieldIds: r, values: n };
+      return s(t)(e);
     }
-    function s(t, n) {
-      return n.length === 0
-        ? []
-        : t.flatMap(function (t) {
-            return e(t, n).invalidFieldIds.map(function (e) {
-              return {
-                fieldId: e,
-                rowIndex: t.rowIndex,
-                warningType: o("WAWebCustomerManagerImportEmailWarnings")
-                  .CustomerManagerImportWarning.INVALID_CUSTOM_FIELD_VALUE,
-              };
-            });
-          });
+    function s(e) {
+      var t = e.map(function (e) {
+        return {
+          definition: e,
+          key: o("WAWebCustomerManagerCustomFieldTypes").customFieldKey(e.id),
+          normalize: c(e),
+        };
+      });
+      return function (e) {
+        var n = [],
+          r = [];
+        for (var a of t) {
+          var i,
+            l,
+            s = a.definition,
+            u = a.key,
+            c = a.normalize,
+            d =
+              (i =
+                (l = e.rawRow) == null || (l = l[u]) == null
+                  ? void 0
+                  : l.trim()) != null
+                ? i
+                : "";
+          if (d !== "") {
+            var m = c(d),
+              p =
+                m != null
+                  ? o(
+                      "WAWebCustomerManagerCustomFieldTypes",
+                    ).toServerCustomFieldValue(s, m)
+                  : null;
+            p == null ? r.push(s.id) : n.push(p);
+          }
+        }
+        return { invalidFieldIds: r, values: n };
+      };
     }
     function u(e, t) {
+      if (t.length === 0) return [];
+      var n = s(t);
+      return e.flatMap(function (e) {
+        return n(e).invalidFieldIds.map(function (t) {
+          return {
+            fieldId: t,
+            rowIndex: e.rowIndex,
+            warningType: o("WAWebCustomerManagerImportEmailWarnings")
+              .CustomerManagerImportWarning.INVALID_CUSTOM_FIELD_VALUE,
+          };
+        });
+      });
+    }
+    function c(e) {
       return e.type === "TEXT" || e.type === "NOTES"
-        ? t
+        ? function (e) {
+            return e;
+          }
         : e.type === "MONEY"
-          ? c(e, t)
+          ? d(e.currency)
           : e.type === "NUMERIC"
-            ? d(t)
+            ? m
             : e.type === "DATE"
-              ? o(
-                  "WAWebCustomerManagerImportDateParsingUtils",
-                ).parseCustomerManagerImportIsoDate(t)
+              ? o("WAWebCustomerManagerImportDateParsingUtils")
+                  .parseCustomerManagerImportIsoDate
               : e.type === "ENUM"
-                ? p(e, t)
+                ? _(e)
                 : e.type === "BOOLEAN"
-                  ? m(t)
+                  ? p()
                   : (function () {
                       throw Error(
                         "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -74,22 +86,24 @@ __d(
                       );
                     })();
     }
-    function c(e, t) {
-      var n = e.currency,
-        r =
-          n != null && /^[A-Z]{3}$/.test(n)
-            ? t.replace(new RegExp("^" + n + "|" + n + "$", "gi"), "")
-            : t;
-      return d(
-        r
-          .trim()
-          .replace(
-            /^([\+\x2D]?)[\t-\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*(?:[\$\xA2-\xA5\u058F\u060B\u07FE\u07FF\u09F2\u09F3\u09FB\u0AF1\u0BF9\u0E3F\u17DB\u20A0-\u20C1\uA838\uFDFC\uFE69\uFF04\uFFE0\uFFE1\uFFE5\uFFE6]|\uD807[\uDFDD-\uDFE0]|\uD838\uDEFF|\uD83B\uDCB0)|(?:[\$\xA2-\xA5\u058F\u060B\u07FE\u07FF\u09F2\u09F3\u09FB\u0AF1\u0BF9\u0E3F\u17DB\u20A0-\u20C1\uA838\uFDFC\uFE69\uFF04\uFFE0\uFFE1\uFFE5\uFFE6]|\uD807[\uDFDD-\uDFE0]|\uD838\uDEFF|\uD83B\uDCB0)$/g,
-            "$1",
-          ),
-      );
-    }
     function d(e) {
+      var t =
+        e != null && /^[A-Z]{3}$/.test(e)
+          ? new RegExp("^" + e + "|" + e + "$", "gi")
+          : null;
+      return function (e) {
+        var n = t != null ? e.replace(t, "") : e;
+        return m(
+          n
+            .trim()
+            .replace(
+              /^([\+\x2D]?)[\t-\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*(?:[\$\xA2-\xA5\u058F\u060B\u07FE\u07FF\u09F2\u09F3\u09FB\u0AF1\u0BF9\u0E3F\u17DB\u20A0-\u20C1\uA838\uFDFC\uFE69\uFF04\uFFE0\uFFE1\uFFE5\uFFE6]|\uD807[\uDFDD-\uDFE0]|\uD838\uDEFF|\uD83B\uDCB0)|(?:[\$\xA2-\xA5\u058F\u060B\u07FE\u07FF\u09F2\u09F3\u09FB\u0AF1\u0BF9\u0E3F\u17DB\u20A0-\u20C1\uA838\uFDFC\uFE69\uFF04\uFFE0\uFFE1\uFFE5\uFFE6]|\uD807[\uDFDD-\uDFE0]|\uD838\uDEFF|\uD83B\uDCB0)$/g,
+              "$1",
+            ),
+        );
+      };
+    }
+    function m(e) {
       var t = e
         .trim()
         .replace(/^([+-])\s+/, "$1")
@@ -100,51 +114,63 @@ __d(
           ? t.replace(/[, ]/g, "").replace(/^\+/, "")
           : null;
     }
-    function m(e) {
-      var t = e.toLowerCase();
-      return [
-        "yes",
-        "y",
-        "true",
-        "1",
-        String(
-          o("WAWebCustomerManagerCustomFieldLabels").getBooleanValueLabel(!0),
-        ).toLowerCase(),
-      ].includes(t)
-        ? "true"
-        : [
-              "no",
-              "n",
-              "false",
-              "0",
-              String(
-                o("WAWebCustomerManagerCustomFieldLabels").getBooleanValueLabel(
-                  !1,
-                ),
-              ).toLowerCase(),
-            ].includes(t)
-          ? "false"
-          : null;
+    function p() {
+      var e = new Set([
+          "yes",
+          "y",
+          "true",
+          "1",
+          String(
+            o("WAWebCustomerManagerCustomFieldLabels").getBooleanValueLabel(!0),
+          ).toLowerCase(),
+        ]),
+        t = new Set([
+          "no",
+          "n",
+          "false",
+          "0",
+          String(
+            o("WAWebCustomerManagerCustomFieldLabels").getBooleanValueLabel(!1),
+          ).toLowerCase(),
+        ]);
+      return function (n) {
+        var r = n.toLowerCase();
+        return e.has(r) ? "true" : t.has(r) ? "false" : null;
+      };
     }
-    function p(e, t) {
-      if (e.enumOptionKeys.includes(t)) return t;
-      var n = e.enumValues.map(function (e) {
+    function _(e) {
+      var t = new Set(e.enumOptionKeys),
+        n = e.enumValues.map(function (e) {
           return e.trim();
         }),
-        r = n.indexOf(t);
-      if (r !== -1) {
-        var o;
-        return (o = e.enumOptionKeys[r]) != null ? o : null;
-      }
-      var a = t.toLowerCase(),
-        i = e.enumOptionKeys.filter(function (e, t) {
-          var r;
-          return ((r = n[t]) == null ? void 0 : r.toLowerCase()) === a;
-        });
-      return i.length === 1 ? i[0] : null;
+        r = new Map();
+      n.forEach(function (t, n) {
+        if (!r.has(t)) {
+          var o;
+          r.set(t, (o = e.enumOptionKeys[n]) != null ? o : null);
+        }
+      });
+      var o = new Map();
+      return (
+        e.enumOptionKeys.forEach(function (e, t) {
+          var r,
+            a = (r = n[t]) == null ? void 0 : r.toLowerCase();
+          a != null && o.set(a, o.has(a) ? null : e);
+        }),
+        function (e) {
+          var n;
+          if (t.has(e)) return e;
+          if (r.has(e)) {
+            var a;
+            return (a = r.get(e)) != null ? a : null;
+          }
+          return (n = o.get(e.toLowerCase())) != null ? n : null;
+        }
+      );
     }
     ((l.readImportedCustomFieldValues = e),
-      (l.detectInvalidCustomFieldValues = s));
+      (l.createImportedCustomFieldReader = s),
+      (l.detectInvalidCustomFieldValues = u));
   },
   98,
 );

@@ -81,7 +81,34 @@ __d(
                 ).createReminderPromotionReason()
               : null;
     }
-    var p = {
+    function p(e, t) {
+      return t === r("AdsAPIObjectives").APP_INSTALLS &&
+        e.promotedObjectType === r("AdsPromotedObjectTypes").MOBILE_APP
+        ? o("AdsPlacementIneligibilityReason").createMobileAppReason()
+        : o("AdsPromotedObjectAppUtils").isAppType(e.promotedObjectType) &&
+            t === r("AdsAPIObjectives").CONVERSIONS
+          ? o("AdsPlacementIneligibilityReason").createAppReason()
+          : e.promotedObjectType === r("AdsPromotedObjectTypes").MESSENGER
+            ? o("AdsPlacementIneligibilityReason").createMessengerReason(
+                e.objective,
+              )
+            : e.promotedObjectType === r("AdsPromotedObjectTypes").INSTAGRAM &&
+                (t === r("AdsAPIObjectives").CONVERSIONS ||
+                  e.objective === r("AdsAPIObjectives").LINK_CLICKS)
+              ? o(
+                  "AdsPlacementIneligibilityReason",
+                ).createInstagramDirectReason(e.objective)
+              : o(
+                    "AdsInstagramLeadGenPlacementUtils",
+                  ).isInstagramLeadGenDestinationSelected(
+                    babelHelpers.extends({}, e, { objective: t }),
+                  )
+                ? o(
+                    "AdsPlacementIneligibilityReason",
+                  ).createInstagramLeadGenReason(e.objective)
+                : null;
+    }
+    var _ = {
         type: "placements/position",
         key: "facebook/right_column",
         name: r("AdsPlacementPositionLabelConstant").right_hand_column,
@@ -122,7 +149,7 @@ __d(
           if (n) return n;
           var a = o(
             "getFilteredPositionsWithParentEligibleParentPlacementAndSoftOptOut",
-          ).getSOOBundleParentIneligibilityReason(p, t);
+          ).getSOOBundleParentIneligibilityReason(_, t);
           if (a != null) return a;
           var i = o("AdsODAXUtils").maybeTranslateObjective(
               t.objective,
@@ -158,38 +185,8 @@ __d(
             babelHelpers.extends({}, t, { objective: i }),
           );
           if (s !== null) return s;
-          if (
-            i === r("AdsAPIObjectives").APP_INSTALLS &&
-            t.promotedObjectType === r("AdsPromotedObjectTypes").MOBILE_APP
-          )
-            return o("AdsPlacementIneligibilityReason").createMobileAppReason();
-          if (
-            o("AdsPromotedObjectAppUtils").isAppType(t.promotedObjectType) &&
-            i === r("AdsAPIObjectives").CONVERSIONS
-          )
-            return o("AdsPlacementIneligibilityReason").createAppReason();
-          if (t.promotedObjectType === r("AdsPromotedObjectTypes").MESSENGER)
-            return o("AdsPlacementIneligibilityReason").createMessengerReason(
-              t.objective,
-            );
-          if (
-            t.promotedObjectType === r("AdsPromotedObjectTypes").INSTAGRAM &&
-            (i === r("AdsAPIObjectives").CONVERSIONS ||
-              t.objective === r("AdsAPIObjectives").LINK_CLICKS)
-          )
-            return o(
-              "AdsPlacementIneligibilityReason",
-            ).createInstagramDirectReason(t.objective);
-          if (
-            o(
-              "AdsInstagramLeadGenPlacementUtils",
-            ).isInstagramLeadGenDestinationSelected(
-              babelHelpers.extends({}, t, { objective: i }),
-            )
-          )
-            return o(
-              "AdsPlacementIneligibilityReason",
-            ).createInstagramLeadGenReason(t.objective);
+          var u = p(t, i);
+          if (u != null) return u;
           if (
             o(
               "adsIGLoginPlacementUtils",
@@ -247,8 +244,8 @@ __d(
             return o("AdsPlacementIneligibilityReason").createOfferOptionReason(
               t.objective,
             );
-          var u = m(t);
-          if (u != null) return u;
+          var f = m(t);
+          if (f != null) return f;
           if (
             o(
               "AdsClickToCallAdsUtils",
@@ -279,9 +276,9 @@ __d(
             return o(
               "AdsPlacementIneligibilityReason",
             ).createPhoneCallConversionsOrSalesReason();
-          var _ = d(t, i);
-          return _ != null
-            ? _
+          var g = d(t, i);
+          return g != null
+            ? g
             : o(
                   "AdsVideoBuyingStoreUtils",
                 ).checkIfDevicePlatformValidForBuyingOption(
@@ -379,8 +376,8 @@ __d(
           return t;
         },
       },
-      _ = p;
-    l.default = _;
+      f = _;
+    l.default = f;
   },
   226,
 );

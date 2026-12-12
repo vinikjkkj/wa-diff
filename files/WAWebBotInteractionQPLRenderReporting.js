@@ -1,12 +1,13 @@
 __d(
   "WAWebBotInteractionQPLRenderReporting",
-  [],
-  function (t, n, r, o, a, i) {
+  ["WAWebMsgType"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
-      return !1;
+      var t = e.type;
+      return t === o("WAWebMsgType").MSG_TYPE.CHAT;
     }
-    i.reportsRenderEnd = e;
+    l.reportsRenderEnd = e;
   },
-  66,
+  98,
 );

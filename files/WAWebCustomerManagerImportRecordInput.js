@@ -3,12 +3,9 @@ __d(
   [
     "WAJids",
     "WAWebContactImportFileProcessor",
-    "WAWebCustomerManagerImportDateParsingUtils",
-    "WAWebCustomerManagerImportEmailWarnings",
     "WAWebCustomerManagerImportTemplateUtils",
-    "WAWebCustomerProfileAcquisitionSourceNames",
+    "WAWebCustomerManagerImportedProfileFields",
     "WAWebJidToWid",
-    "WAWebLeadStageNames",
     "err",
   ],
   function (t, n, r, o, a, i, l) {
@@ -17,30 +14,19 @@ __d(
         n = e.lid;
       if (n == null)
         throw r("err")("Imported contact missing lid; cannot resolve chatJid");
+      var a = o(
+        "WAWebCustomerManagerImportedProfileFields",
+      ).readImportedCustomerProfileFields(e);
       return {
-        acquisitionSource: m(e),
-        address:
-          (t = o(
-            "WAWebCustomerManagerImportTemplateUtils",
-          ).readCustomerManagerImportColumn(e, "address")) != null
-            ? t
-            : "",
-        birthday: o(
-          "WAWebCustomerManagerImportDateParsingUtils",
-        ).readValidCustomerManagerImportDate(
-          o(
-            "WAWebCustomerManagerImportTemplateUtils",
-          ).readCustomerManagerImportColumn(e, "birthday"),
-          "birthday",
-        ),
+        acquisitionSource: a.acquisitionSource,
+        address: (t = a.address) != null ? t : "",
+        birthday: a.birthday,
         chatJid: n,
-        email: c(e),
+        email: a.email,
         firstName: e.firstName,
         lastName: e.lastName,
-        leadStage: d(e),
-        lastOrderDescription: o(
-          "WAWebCustomerManagerImportTemplateUtils",
-        ).readCustomerManagerImportColumn(e, "lastOrder"),
+        leadStage: a.leadStage,
+        lastOrderDescription: a.lastOrderDescription,
         note: o(
           "WAWebCustomerManagerImportTemplateUtils",
         ).readCustomerManagerImportColumn(e, "note"),
@@ -66,36 +52,6 @@ __d(
           )
             .trim()
             .replace(/\s+/g, " ");
-    }
-    function c(e) {
-      var t,
-        n =
-          (t = o(
-            "WAWebCustomerManagerImportTemplateUtils",
-          ).readCustomerManagerImportColumn(e, "email")) != null
-            ? t
-            : "";
-      return o("WAWebCustomerManagerImportEmailWarnings").isValidImportEmail(n)
-        ? n
-        : "";
-    }
-    function d(e) {
-      var t = o(
-        "WAWebCustomerManagerImportTemplateUtils",
-      ).readCustomerManagerImportColumn(e, "leadStage");
-      return t != null
-        ? o("WAWebLeadStageNames").getLeadStageFromName(t)
-        : null;
-    }
-    function m(e) {
-      var t = o(
-        "WAWebCustomerManagerImportTemplateUtils",
-      ).readCustomerManagerImportColumn(e, "acquisitionSource");
-      return t != null
-        ? o(
-            "WAWebCustomerProfileAcquisitionSourceNames",
-          ).getProfileAcquisitionSourceIdFromLabel(t)
-        : null;
     }
     ((l.buildCustomerRecordInput = e),
       (l.getImportedInternationalPhoneNumber = s),

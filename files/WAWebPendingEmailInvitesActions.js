@@ -35,16 +35,16 @@ __d(
         ));
     }
     async function p(t, n, r) {
-      var a = o("WAWebUserUtils").getMaybeMeLidUser();
+      var a = o(
+        "WAWebPendingEmailInvitesStore",
+      ).capturePendingEmailInvitesAccess(t);
       if (!(a == null || (n == null ? void 0 : n()) === !1)) {
         var i = c(t) + 1,
           l = o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(t),
           s = function () {
-            return (
-              o("WAWebUserUtils").getMaybeMeLidUser() === a &&
-              o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(t)
-                .accessGeneration === l.accessGeneration
-            );
+            return o(
+              "WAWebPendingEmailInvitesStore",
+            ).isPendingEmailInvitesAccessCurrent(t, a);
           };
         (u.set(t, i),
           o("WAWebPendingEmailInvitesStore").updatePendingEmailInvitesState(
@@ -106,12 +106,13 @@ __d(
           return;
         }
         d() &&
-          o("WAWebPendingEmailInvitesStore").updatePendingEmailInvitesState(
+          o("WAWebPendingEmailInvitesStore").confirmPendingEmailInvitesList(
             t,
-            function (e) {
+            a.actor,
+            function (e, t) {
               return o(
                 "WAWebPendingEmailInviteListConfirmation",
-              ).applyConfirmedEmailInviteList(e, p, i, l.removedInviteIds);
+              ).applyConfirmedEmailInviteList(e, p, i, l.removedInviteIds, t);
             },
           );
       }
@@ -126,36 +127,38 @@ __d(
           ? e
           : babelHelpers.extends({}, e, { listState: "error" });
     }
-    async function f(e, t, n, r) {
-      var a, i, l, u;
+    async function f(e, t, n, r, a) {
+      var i, l, u, d;
       n === void 0 && (n = "composer");
-      var d = o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(e);
-      if (d.listState === "forbidden") {
-        var p;
+      var p = o(
+          "WAWebPendingEmailInvitesStore",
+        ).capturePendingEmailInvitesAccess(e),
+        _ = o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(e),
+        f = g(e, _, p);
+      if (f != null || p == null)
         return {
           kind: "request_failed",
-          reason: (p = d.forbiddenReason) != null ? p : "not_admin",
+          reason: f != null ? f : "unavailable",
         };
-      }
-      var _ = c(e),
-        f =
-          (a = (i = d.lastConfirmedList) == null ? void 0 : i.loadId) != null
-            ? a
+      var S = c(e),
+        R =
+          (i = (l = _.lastConfirmedList) == null ? void 0 : l.loadId) != null
+            ? i
             : 0,
-        b = function () {
-          return (
-            o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(e)
-              .accessGeneration === d.accessGeneration
-          );
+        L = function () {
+          return o(
+            "WAWebPendingEmailInvitesStore",
+          ).isPendingEmailInvitesAccessCurrent(e, p);
         },
-        v;
+        E;
       try {
-        v = await o("WAWebMexGroupEmailInvitesJob").mexCreateGroupEmailInvites(
+        E = await o("WAWebMexGroupEmailInvitesJob").mexCreateGroupEmailInvites(
           e,
           t,
+          a,
         );
       } catch (a) {
-        if (!b()) return { kind: "request_failed", reason: "unavailable" };
+        if (!L()) return { kind: "request_failed", reason: h(e, p) };
         o("WALogger")
           .WARN(
             s ||
@@ -166,30 +169,30 @@ __d(
             o("WAWebEmailInviteRequestErrors").getEmailInviteStatusForLog(a),
           )
           .sendLogs("group-email-invites-create-failed");
-        var S = o("WAWebEmailInviteRequestErrors").getEmailInviteRequestFailure(
+        var k = o("WAWebEmailInviteRequestErrors").getEmailInviteRequestFailure(
           a,
         );
         return (
           o("WAWebEmailInviteRequestErrors").isEmailInviteAccessDenied(a)
-            ? m(e, S === "not_admin" ? "not_admin" : "unavailable")
-            : S === "failed" &&
+            ? m(e, k === "not_admin" ? "not_admin" : "unavailable")
+            : k === "failed" &&
               (o(
                 "WAWebPendingEmailInvitesStore",
               ).updatePendingEmailInvitesState(e, function (e) {
-                return h(e, t, f, n);
+                return C(e, t, R, n);
               }),
-              g(e, r)),
-          { kind: "request_failed", reason: S }
+              y(e, r)),
+          { kind: "request_failed", reason: k }
         );
       }
-      if (!b()) return { kind: "request_failed", reason: "unavailable" };
-      var R = o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(e),
-        L = o("WAWebPendingEmailInviteListUpdates").reconcileCreateSummary(
-          o("WAWebPendingEmailInviteListUpdates").summarizeCreateResults(t, v),
-          y(R, f),
-          ((l = (u = R.lastConfirmedList) == null ? void 0 : u.loadId) != null
-            ? l
-            : 0) > _,
+      if (!L()) return { kind: "request_failed", reason: h(e, p) };
+      var I = o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(e),
+        T = o("WAWebPendingEmailInviteListUpdates").reconcileCreateSummary(
+          o("WAWebPendingEmailInviteListUpdates").summarizeCreateResults(t, E),
+          b(I, R),
+          ((u = (d = I.lastConfirmedList) == null ? void 0 : d.loadId) != null
+            ? u
+            : 0) > S,
         );
       return (
         o("WAWebPendingEmailInvitesStore").updatePendingEmailInvitesState(
@@ -197,24 +200,47 @@ __d(
           function (e) {
             return o("WAWebPendingEmailInviteListUpdates").applyCreateSummary(
               e,
-              L,
-              d.invites,
-              _,
+              T,
+              _.invites,
+              S,
             );
           },
         ),
-        g(e, r),
-        C(L)
+        y(e, r),
+        v(T)
       );
     }
-    function g(e, t) {
+    function g(e, t, n) {
+      if (t.listState === "forbidden") {
+        var r;
+        return (r = t.forbiddenReason) != null ? r : "not_admin";
+      }
+      return n == null
+        ? "unavailable"
+        : o(
+              "WAWebPendingEmailInvitesStore",
+            ).isPendingEmailInvitesReauthRequired(e)
+          ? "failed"
+          : null;
+    }
+    function h(e, t) {
+      return o(
+        "WAWebPendingEmailInvitesStore",
+      ).getPendingEmailInvitesDisconnectEpoch() !== t.disconnectEpoch &&
+        o("WAWebUserUtils").getMaybeMeLidUser() === t.actor &&
+        o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(e)
+          .accessGeneration === t.accessGeneration
+        ? "failed"
+        : "unavailable";
+    }
+    function y(e, t) {
       o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(e)
         .listState !== "forbidden" && p(e, t);
     }
-    function h(e, t, n, r) {
+    function C(e, t, n, r) {
       if (e.listState === "forbidden") return e;
       var a = new Set(
-        y(e, n).map(function (e) {
+        b(e, n).map(function (e) {
           var t = e.email;
           return o("WAWebEmailInviteRecipientKey").getEmailInviteRecipientKey(
             t,
@@ -233,7 +259,7 @@ __d(
         ),
       });
     }
-    function y(e, t) {
+    function b(e, t) {
       var n = e.lastConfirmedList;
       return n == null || n.loadId <= t
         ? []
@@ -242,7 +268,7 @@ __d(
             return n.inviteIds.has(t);
           });
     }
-    function C(e) {
+    function v(e) {
       var t = e.notSent.filter(function (e) {
         var t = e.reason;
         return t === "unknown";
@@ -256,15 +282,24 @@ __d(
         unconfirmedCount: t,
       };
     }
-    async function b(e, t, n) {
+    async function S(e, t, n, r) {
       n === void 0 && (n = o("WAWebBoolFunc").returnTrue);
-      var r = o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(e);
-      if (r.resending || t.length === 0) return null;
-      var a = function () {
-        return (
-          o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(e)
-            .accessGeneration === r.accessGeneration
-        );
+      var a = o(
+        "WAWebPendingEmailInvitesStore",
+      ).capturePendingEmailInvitesAccess(e);
+      if (
+        a == null ||
+        !R(
+          e,
+          o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(e),
+          t,
+        )
+      )
+        return null;
+      var i = function () {
+        return o(
+          "WAWebPendingEmailInvitesStore",
+        ).isPendingEmailInvitesAccessCurrent(e, a);
       };
       o("WAWebPendingEmailInvitesStore").updatePendingEmailInvitesState(
         e,
@@ -272,41 +307,63 @@ __d(
           return babelHelpers.extends({}, e, { resending: !0 });
         },
       );
-      var i = await v(e, t, null, function () {
-        return a() && n();
-      });
-      return a()
+      var l = await E(
+        e,
+        t,
+        null,
+        function () {
+          return i() && n();
+        },
+        r,
+      );
+      return i()
         ? (o("WAWebPendingEmailInvitesStore").updatePendingEmailInvitesState(
             e,
             function (e) {
               return babelHelpers.extends({}, e, { resending: !1 });
             },
           ),
-          i)
-        : i.kind === "request_failed"
-          ? i
+          l)
+        : L(a, l);
+    }
+    function R(e, t, n) {
+      return (
+        !t.resending &&
+        n.length > 0 &&
+        !o("WAWebPendingEmailInvitesStore").isPendingEmailInvitesReauthRequired(
+          e,
+        )
+      );
+    }
+    function L(e, t) {
+      return o(
+        "WAWebPendingEmailInvitesStore",
+      ).getPendingEmailInvitesDisconnectEpoch() !== e.disconnectEpoch
+        ? null
+        : t.kind === "request_failed"
+          ? t
           : null;
     }
-    async function v(e, t, n, r) {
-      if (!r()) return S(n, e, t, "unavailable");
-      var a = t.slice(
+    async function E(e, t, n, r, a) {
+      if (!r()) return k(n, e, t, "unavailable");
+      var i = t.slice(
           0,
           o("WAWebEmailInviteCSVParser").MAX_EMAIL_INVITE_RECIPIENTS,
         ),
-        i = t.slice(o("WAWebEmailInviteCSVParser").MAX_EMAIL_INVITE_RECIPIENTS),
-        l = await f(e, a, "resend", r);
-      if (l.kind === "request_failed") return S(n, e, t, l.reason);
-      var s = L(n, l);
-      return i.length === 0 ? s : v(e, i, s, r);
+        l = t.slice(o("WAWebEmailInviteCSVParser").MAX_EMAIL_INVITE_RECIPIENTS),
+        s = await f(e, i, "resend", r, a);
+      if (s.kind === "request_failed") return k(n, e, t, s.reason);
+      var u = T(n, s);
+      return l.length === 0 ? u : E(e, l, u, r, a);
     }
-    function S(e, t, n, r) {
+    function k(e, t, n, r) {
       return e == null ||
         o("WAWebPendingEmailInvitesStore").getPendingEmailInvitesState(t)
           .listState === "forbidden"
         ? { kind: "request_failed", reason: r }
-        : R(e, t, n);
+        : I(e, t, n);
     }
-    function R(e, t, n) {
+    function I(e, t, n) {
       var r = new Map(
           o("WAWebPendingEmailInvitesStore")
             .getPendingEmailInvitesState(t)
@@ -338,7 +395,7 @@ __d(
         })
       );
     }
-    function L(e, t) {
+    function T(e, t) {
       return e == null
         ? t
         : {
@@ -350,26 +407,33 @@ __d(
             unconfirmedCount: e.unconfirmedCount + t.unconfirmedCount,
           };
     }
-    function E(e, t) {
+    function D(e, t) {
       o("WAWebPendingEmailInvitesStore").updatePendingEmailInvitesState(
         e,
-        function (e) {
-          return babelHelpers.extends({}, e, {
-            notSent: o("WAWebPendingEmailInviteListUpdates").withoutEmails(
-              e.notSent,
-              t,
-            ),
-          });
+        function (n) {
+          return x(e, n, t);
         },
       );
+    }
+    function x(e, t, n) {
+      return o(
+        "WAWebPendingEmailInvitesStore",
+      ).isPendingEmailInvitesReauthRequired(e)
+        ? t
+        : babelHelpers.extends({}, t, {
+            notSent: o("WAWebPendingEmailInviteListUpdates").withoutEmails(
+              t.notSent,
+              n,
+            ),
+          });
     }
     ((l.getPendingEmailInvitesLoadId = c),
       (l.supersedePendingEmailInviteLoads = d),
       (l.revokePendingEmailInviteAccess = m),
       (l.loadPendingEmailInvites = p),
       (l.createGroupEmailInvites = f),
-      (l.resendNotSentEmailInvites = b),
-      (l.dismissNotSentEmailInvites = E));
+      (l.resendNotSentEmailInvites = S),
+      (l.dismissNotSentEmailInvites = D));
   },
   98,
 );

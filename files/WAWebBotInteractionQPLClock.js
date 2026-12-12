@@ -1,15 +1,13 @@
 __d(
   "WAWebBotInteractionQPLClock",
-  [],
-  function (t, n, r, o, a, i) {
+  ["WAWebQplAbsoluteTime"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
     var e = null;
-    function l() {
-      return {
-        timestamp: self.performance.timeOrigin + self.performance.now(),
-      };
+    function s() {
+      return { timestamp: o("WAWebQplAbsoluteTime").getQplAbsoluteTimestamp() };
     }
-    function s(t, n) {
+    function u(t, n) {
       var r = e;
       e = t;
       try {
@@ -18,13 +16,13 @@ __d(
         e = r;
       }
     }
-    function u() {
+    function c() {
       var t;
       return (t = e) == null ? void 0 : t.timestamp;
     }
-    ((i.captureBotInteractionEventTime = l),
-      (i.runAtBotInteractionEventTime = s),
-      (i.getBotInteractionEventTimestamp = u));
+    ((l.captureBotInteractionEventTime = s),
+      (l.runAtBotInteractionEventTime = u),
+      (l.getBotInteractionEventTimestamp = c));
   },
-  66,
+  98,
 );

@@ -157,6 +157,14 @@ __d(
     function L() {
       return R();
     }
+    function E() {
+      return (
+        R() &&
+        o("WAWebABProps").getABPropConfigValue(
+          "smb_business_broadcast_pro_account_insights_enabled",
+        )
+      );
+    }
     ((l.isBizBroadcastContactImportEnabled = s),
       (l.isBizBroadcastSendWebEnabled = u),
       (l.isBizBroadcastSendWebEnabledNoExposure = c),
@@ -172,7 +180,8 @@ __d(
       (l.isBizBroadcastCreateFromEnabled = v),
       (l.isBizBroadcastForYouEnabled = S),
       (l.isBizBroadcastProUser = R),
-      (l.isBizBroadcastProSmartAudiencesEnabled = L));
+      (l.isBizBroadcastProSmartAudiencesEnabled = L),
+      (l.isBizBroadcastProAccountInsightsEnabled = E));
   },
   98,
 );

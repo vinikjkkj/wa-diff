@@ -83,7 +83,7 @@ __d(
       return o(
         "WAWebUserPrefsLabelAssociationsLidMigration",
       ).isLabelAssociationsMigrationComplete()
-        ? C(t)
+        ? S(t)
         : t;
     }
     async function m(e) {
@@ -105,7 +105,7 @@ __d(
       return o(
         "WAWebUserPrefsLabelAssociationsLidMigration",
       ).isLabelAssociationsMigrationComplete()
-        ? C(n)
+        ? S(n)
         : n;
     }
     function p(e) {
@@ -144,71 +144,72 @@ __d(
       return t;
     }
     async function g(e) {
-      var t = new Set(
-          e
-            .filter(function (e) {
-              return (
-                o(
-                  "WAWebSchemaLabelAssociation",
-                ).getAssociationTypeFromPrimaryKey(e) ===
-                o("WAWebSchemaLabelAssociation").LabelAssociationType.Jid
-              );
-            })
-            .map(
-              o("WAWebSchemaLabelAssociation").getAssociationIdFromPrimaryKey,
-            ),
-        ),
-        n = await o("WAWebLidMigrationDbUtils").findAccountLidsForPnChatIds(
-          Array.from(t),
-        );
+      var t = await v(
+        e,
+        o("WAWebSchemaLabelAssociation").getAssociationIdFromPrimaryKey,
+        o("WAWebSchemaLabelAssociation").getAssociationTypeFromPrimaryKey,
+      );
       return e.map(function (e) {
-        var t = n.get(
+        var n = t.get(
           o("WAWebSchemaLabelAssociation").getAssociationIdFromPrimaryKey(e),
         );
-        return t == null
+        return n == null
           ? e
           : o("WAWebSchemaLabelAssociation").replaceAssociationIdInPrimaryKey(
               e,
-              t,
+              n,
             );
       });
     }
     async function h(e) {
-      var t = e.map(
-          o("WAWebSchemaLabelAssociation").createLabelAssociationPrimaryKey,
-        ),
-        n = await g(t);
+      var t = e.map(C),
+        n = await b(t);
       return n.map(function (t, n) {
-        return babelHelpers.extends({}, e[n], {
-          associationId: o(
-            "WAWebSchemaLabelAssociation",
-          ).getAssociationIdFromPrimaryKey(t),
-        });
+        return babelHelpers.extends({}, e[n], { associationId: t });
       });
     }
     async function y(e) {
-      var t = e.map(function (e) {
-          return o(
-            "WAWebSchemaLabelAssociation",
-          ).createLabelAssociationPrimaryKey({
-            associationId: e.associationId,
-            type: e.type,
-            labelId: "1",
-          });
-        }),
-        n = await g(t);
-      return n.map(function (e) {
-        return {
-          associationId: o(
-            "WAWebSchemaLabelAssociation",
-          ).getAssociationIdFromPrimaryKey(e),
-          type: o(
-            "WAWebSchemaLabelAssociation",
-          ).getAssociationTypeFromPrimaryKey(e),
-        };
+      var t = e.map(C),
+        n = await b(t);
+      return n.map(function (e, n) {
+        return { associationId: e, type: t[n].type };
       });
     }
-    async function C(e) {
+    function C(e) {
+      var t = e.associationId,
+        n = e.type;
+      return { associationId: t, type: n };
+    }
+    async function b(e) {
+      var t = await v(
+        e,
+        function (e) {
+          return e.associationId;
+        },
+        function (e) {
+          return e.type;
+        },
+      );
+      return e.map(function (e) {
+        var n;
+        return (n = t.get(e.associationId)) != null ? n : e.associationId;
+      });
+    }
+    function v(e, t, n) {
+      var r = new Set(
+        e
+          .filter(function (e) {
+            return (
+              n(e) === o("WAWebSchemaLabelAssociation").LabelAssociationType.Jid
+            );
+          })
+          .map(t),
+      );
+      return o("WAWebLidMigrationDbUtils").findAccountLidsForPnChatIds(
+        Array.from(r),
+      );
+    }
+    async function S(e) {
       var t = new Set(
           e
             .filter(function (e) {

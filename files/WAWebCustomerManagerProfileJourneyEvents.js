@@ -2,7 +2,6 @@ __d(
   "WAWebCustomerManagerProfileJourneyEvents",
   [
     "WAWebCustomerManagerProfileWamLogging",
-    "WAWebCustomerManagerSMBUserJourneyTypes",
     "WAWebCustomerManagerWamLogging",
     "WAWebWamEnumEntryPoint",
     "WAWebWamEnumSmbUserActionTypeEnum",
@@ -98,6 +97,7 @@ __d(
         },
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
           .CUSTOMER_MANAGER_PROFILE_DRAWER,
+        userActionTarget: "customer_manager_profile_view",
         userActionType: o("WAWebWamEnumSmbUserActionTypeEnum")
           .SMB_USER_ACTION_TYPE_ENUM.VIEW,
       });
@@ -106,8 +106,7 @@ __d(
       o("WAWebCustomerManagerWamLogging").logCustomerManagerJourney({
         surface: o("WAWebWamEnumSurfaceType").SURFACE_TYPE
           .CUSTOMER_MANAGER_PROFILE_DRAWER,
-        userActionTarget: o("WAWebCustomerManagerSMBUserJourneyTypes")
-          .UserActionTarget.CLOSE_BUTTON,
+        userActionTarget: "customer_manager_profile_dismiss",
         userActionType: o("WAWebWamEnumSmbUserActionTypeEnum")
           .SMB_USER_ACTION_TYPE_ENUM.DISMISS,
       });

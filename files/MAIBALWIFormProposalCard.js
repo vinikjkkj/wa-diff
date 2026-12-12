@@ -55,7 +55,7 @@ __d(
       ]),
       C = 5e3;
     function b(e) {
-      var t, n, r;
+      var t, n, r, o;
       return {
         adAccountID:
           (t = e.getAdAccountID == null ? void 0 : e.getAdAccountID()) != null
@@ -65,8 +65,9 @@ __d(
           (n = e.getEntryPoint == null ? void 0 : e.getEntryPoint()) != null
             ? n
             : null,
+        flow: (r = e.getFlow == null ? void 0 : e.getFlow()) != null ? r : null,
         flowID:
-          (r = e.getFlowID == null ? void 0 : e.getFlowID()) != null ? r : null,
+          (o = e.getFlowID == null ? void 0 : e.getFlowID()) != null ? o : null,
         product: e.product,
       };
     }

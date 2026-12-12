@@ -823,6 +823,8 @@ __d(
             botMessageInvokerJid: void 0,
           }),
         ),
+        void 0,
+        { isUntrustedHistoryBundle: !0 },
       );
       if (!E) return null;
       var k = i.author;

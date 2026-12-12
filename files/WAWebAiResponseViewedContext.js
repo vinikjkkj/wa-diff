@@ -52,11 +52,10 @@ __d(
     }
     function m(e) {
       if (e.id.fromMe || o("WAWebMsgGetters").getIsCoexV2Relay(e)) return !1;
-      var t = o("WAWebMsgGetters").getSender(e),
-        n =
-          o("WAWebMsgGetters").getIsMetaBotResponse(e) ||
-          (t != null && o("WAWebBotUtils").isHatchBot(t));
-      return n && f(e) && e.isForwarded !== !0;
+      var t =
+        o("WAWebMsgGetters").getIsMetaBotResponse(e) ||
+        o("WAWebMsgGetters").getIsHatchBotResponse(e);
+      return t && f(e) && e.isForwarded !== !0;
     }
     function p(e, t) {
       return o("WAWebBotUtils").isTeeBotWid(t)
@@ -187,7 +186,7 @@ __d(
         return null;
       var l = o(
         "WAWebBotJourneyLogger",
-      ).BotJourneyLogger.getBotMetricsEntryPoint();
+      ).BotJourneyLogger.getBotMetricsEntryPoint(e.id.remote);
       return l != null
         ? o("WAWebBotLoggingUtils").getBotOriginFromBotMetricsEntryPoint(l)
         : null;

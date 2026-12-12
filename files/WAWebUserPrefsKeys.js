@@ -325,6 +325,8 @@ __d(
             WA_WEB_META_AI_SESSION_ID: "WAWebMetaAISessionId",
             WA_WEB_LAST_BOT_METRICS_ENTRY_POINT:
               "WAWebLastBotMetricsEntryPoint",
+            WA_WEB_BOT_METRICS_ENTRY_POINTS_BY_CHAT:
+              "WAWebBotMetricsEntryPointsByChat",
             WA_WEB_CACHED_META_AI_NULL_STATE_PROMPTS:
               "WAWebCachedMetaAiNullStatePrompts",
             WINDOWS_PENDING_CLIENT_KEY_SETUP:

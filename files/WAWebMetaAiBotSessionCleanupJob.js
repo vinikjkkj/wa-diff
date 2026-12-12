@@ -8,6 +8,7 @@ __d(
     "WAWebBotBaseGating",
     "WAWebBotUtils",
     "WAWebDBDeviceListFanout",
+    "WAWebSharedPrekeyBundle",
     "WAWebSignalProtocolStore",
     "WAWebSignalSessionApi",
     "WAWebUserPrefsBot",
@@ -67,6 +68,7 @@ __d(
         );
         try {
           (await y(),
+            await o("WAWebSharedPrekeyBundle").deleteSharedPrekeyBundle(),
             await o("WAWebUserPrefsBot").setMetaAiBotSessionLastCleanupTs(
               o("WATimeUtils").unixTimeMs(),
             ));

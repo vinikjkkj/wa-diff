@@ -3,6 +3,7 @@ __d(
   [
     "fbt",
     "WALogger",
+    "WAWebBotBaseGating",
     "WAWebChatGetMessage",
     "WAWebChatGetters",
     "WAWebCreateMediaBlobUrl",
@@ -15,11 +16,13 @@ __d(
     "WAWebMsgEditCapability",
     "WAWebPonyfillsFetch",
     "WAWebQuestions.flow",
+    "WAWebRichTextInputConst",
     "WAWebStopEvent",
     "WAWebTimeSpentLoggingNavigation",
     "WAWebToast.react",
     "WAWebToastManager",
     "WAWebURLUtils",
+    "WAWebWidFactory",
     "WDSButtonGroup.react",
     "WDSDialog.react",
     "WDSDialogBridge",
@@ -159,13 +162,28 @@ __d(
         ? s._(/*BTDS*/ "", [s._param("chatName", e.formattedTitle)])
         : s._(/*BTDS*/ "", [s._param("chatName", e.formattedTitle)]);
     }
+    function C(e) {
+      var t,
+        n = (t = e.getComposeContents()) == null ? void 0 : t.text;
+      if (n == null || !o("WAWebBotBaseGating").isBotEnabled()) return !1;
+      for (
+        var r = new RegExp(o("WAWebRichTextInputConst").userJidRegexStr, "g"),
+          a = r.exec(n);
+        a != null;
+      ) {
+        if (o("WAWebWidFactory").createWid(a[1]).isBot()) return !0;
+        a = r.exec(n);
+      }
+      return !1;
+    }
     ((l.getCachedPreview = d),
       (l.fetchGif = m),
       (l.handleMaxPasteExceeded = p),
       (l.editLastMessage = f),
       (l.getComposeBoxPlaceholderText = g),
       (l.getMediaCaptionPlaceholderText = h),
-      (l.getComposeBoxAriaLabelText = y));
+      (l.getComposeBoxAriaLabelText = y),
+      (l.composeTextMentionsBot = C));
   },
   226,
 );

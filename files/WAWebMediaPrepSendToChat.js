@@ -294,13 +294,17 @@ __d(
           });
         s();
         var u = new AbortController(),
-          c = u.signal;
-        o("WAWebMediaCancelUploadMsg").registerUploadRetry(n, u);
-        var d = await o("WABackoffDelay")
+          c = u.signal,
+          d = o("WAWebMediaCancelUploadMsg").registerUploadRetry({
+            controller: u,
+            mediaObject: n,
+            pairedMediaType: e.pairedMediaType,
+          }),
+          m = await o("WABackoffDelay")
             .backoff(
               {
                 delay: function () {
-                  return s();
+                  return ((d.backoffPhase = "retry_backoff"), s());
                 },
                 signal: c,
                 retries: b,
@@ -308,16 +312,17 @@ __d(
               async function (e, t) {
                 var r, i;
                 if (c.aborted) throw new (o("WAAbortError").AbortError)();
+                d.backoffPhase = null;
                 var l = (r = n == null ? void 0 : n.loadedSize) != null ? r : 0,
                   s = await a(),
                   u = (i = n == null ? void 0 : n.loadedSize) != null ? i : 0,
-                  d = u > l;
+                  m = u > l;
                 return !s.mediaResult.mediaEntry &&
                   s.mediaResult.kind ===
                     o("WAWebMediaMmsV4Upload").UploadMediaResultKind.ERROR &&
                   (n == null ? void 0 : n.uploadStage) ===
                     o("WAWebMediaTypes").UploadStage.NEED_UPLOAD &&
-                  d
+                  m
                   ? (t < b &&
                       (n == null ||
                         n.consolidate({
@@ -334,12 +339,12 @@ __d(
             .finally(function () {
               return o("WAWebMediaCancelUploadMsg").unregisterUploadRetry(n, u);
             }),
-          m = d.body,
-          p = d.mediaResult,
-          _ = p.kind,
-          g = p.mediaEntry,
-          h = d.mmsThumbnailData;
-        if (((K = _), !g))
+          p = m.body,
+          _ = m.mediaResult,
+          g = _.kind,
+          h = _.mediaEntry,
+          y = m.mmsThumbnailData;
+        if (((K = g), !h))
           throw r("err")("upload failed: media entry was not created");
         return (
           (X = "uploaded"),
@@ -354,41 +359,41 @@ __d(
             babelHelpers.extends(
               {
                 aiProvenance: t,
-                deprecatedMms3Url: g.deprecatedMms3Url,
-                directPath: g.directPath,
-                mediaKey: g.getMediaKey(),
-                mediaKeyTimestamp: g.getMediaKeyTimestamp(),
+                deprecatedMms3Url: h.deprecatedMms3Url,
+                directPath: h.directPath,
+                mediaKey: h.getMediaKey(),
+                mediaKeyTimestamp: h.getMediaKeyTimestamp(),
                 filehash: r("nullthrows")(n).filehash,
-                encFilehash: g.getEncfilehash(),
+                encFilehash: h.getEncfilehash(),
                 size: r("nullthrows")(n).size,
-                streamingSidecar: g.sidecar,
-                firstFrameSidecar: g.firstFrameSidecar,
-                body: m,
+                streamingSidecar: h.sidecar,
+                firstFrameSidecar: h.firstFrameSidecar,
+                body: p,
                 stickerSentTs: o("WATimeUtils").unixTimeMs(),
                 mediaHandle: o("WAWebMediaHandleUtils").combineMediaHandles(
-                  g instanceof o("WAWebMediaEntry").UnencryptedMediaEntry
-                    ? g.handle
+                  h instanceof o("WAWebMediaEntry").UnencryptedMediaEntry
+                    ? h.handle
                     : null,
                   f.stickerAudioMediaHandle,
                 ),
                 metadataUrl:
-                  g instanceof o("WAWebMediaEntry").UnencryptedMediaEntry &&
-                  g.metadataUrl != null &&
+                  h instanceof o("WAWebMediaEntry").UnencryptedMediaEntry &&
+                  h.metadataUrl != null &&
                   o(
                     "WAWebChannelVideoServerTranscodeGating",
                   ).isChannelVideoServerTranscodeUploadEnabled()
-                    ? g.metadataUrl
+                    ? h.metadataUrl
                     : null,
                 dashManifestUrl:
-                  g instanceof o("WAWebMediaEntry").UnencryptedMediaEntry &&
-                  g.dashManifestUrl != null &&
+                  h instanceof o("WAWebMediaEntry").UnencryptedMediaEntry &&
+                  h.dashManifestUrl != null &&
                   o(
                     "WAWebChannelVideoServerTranscodeGating",
                   ).isChannelVideoServerTranscodeUploadEnabled()
-                    ? g.dashManifestUrl
+                    ? h.dashManifestUrl
                     : void 0,
               },
-              h,
+              y,
             ),
           ),
           j

@@ -70,8 +70,7 @@ __d(
     }
     ((d.doc = "Make everyone in the group an admin"), (d.paramsToExecute = []));
     function m(e, t, n) {
-      (n === void 0 && (n = "Test"),
-        r("vulture")("Fn4TsxVth1N_6ANdeSE9ayaDrVk="));
+      n === void 0 && (n = "Test");
       for (
         var a = self.performance.now(),
           i = t.map(function (e) {
@@ -90,9 +89,7 @@ __d(
             i,
           ),
         );
-      return Promise.all(l).then(function () {
-        r("vulture")("dC89giV7vuIaHCpxcVX7cjxHl2w=");
-      });
+      return Promise.all(l).then(function () {});
     }
     m.doc = "Create [n] groups, each with the given [members]";
     async function p(e, t, n) {

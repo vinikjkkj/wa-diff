@@ -1,6 +1,6 @@
 __d(
   "WAWebEmployeePendingGroupNotAdded",
-  ["fbt", "WAWebFbtIntlList", "WDSToastImperativeHost"],
+  ["fbt", "WAWebFbtIntlList"],
   function (t, n, r, o, a, i, l, s) {
     var e = 3,
       u = 64,
@@ -32,11 +32,7 @@ __d(
       return { names: l, unnamed: i.length - l.length };
     }
     function b(e) {
-      D(e) > 0 &&
-        o("WDSToastImperativeHost").showWDSToast({
-          message: x(e),
-          testid: "employee-meeting-group-not-found-toast",
-        });
+      return D(e) === 0 ? null : x(e);
     }
     function v(e) {
       return D(e) === 0 ? null : $(e);
@@ -221,7 +217,7 @@ __d(
             : { kind: "listed", names: o.slice(0, -1), last: i };
     }
     ((l.getNotAddedPeople = C),
-      (l.showNotAddedBeforeCreate = b),
+      (l.getNotAddedBeforeCreateText = b),
       (l.getNotAddedAfterCreateText = v));
   },
   226,

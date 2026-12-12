@@ -53,7 +53,7 @@ __d(
             var t = e.id;
             return !a.includes(t);
           }),
-          p = o("WATimeUtils").unixTime(),
+          p = o("WATimeUtils").unixTimeMs(),
           _ = await r("WAWebFavoritesSync").getFavoritesMutation(u, p);
         o("WALogger").LOG(
           e ||

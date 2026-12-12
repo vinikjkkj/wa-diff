@@ -10,6 +10,7 @@ __d(
     "WAWebInfoFlowLoadable",
     "WAWebInfoFlowStep",
     "WAWebKeyboardTabUtils",
+    "WAWebNoop",
     "WDSDialogBridge",
     "react",
   ],
@@ -28,18 +29,27 @@ __d(
         ),
         n = t.route;
       if (n === "panel") {
-        c(e);
+        d(e);
         return;
       }
-      o("WDSDialogBridge").openWDSDialog(
+      c();
+    }
+    function c(e) {
+      var t = o("WDSDialogBridge").openWDSDialogWithLifetime(
         s.jsx(
           o("WAWebHatchApprovalReviewDialogLoadable")
             .WAWebHatchApprovalReviewDialogLoadable,
-          { onClose: o("WDSDialogBridge").closeWDSDialog },
+          {
+            onClose: function () {
+              return t.close();
+            },
+            savedLogin: e,
+          },
         ),
+        r("WAWebNoop"),
       );
     }
-    function c(e) {
+    function d(e) {
       (o(
         "WAWebHatchApprovalHistoryOpen",
       ).markHatchApprovalHistoryOpenFromChat(),
@@ -62,7 +72,7 @@ __d(
           { focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE },
         ));
     }
-    l.openHatchApprovalReview = u;
+    ((l.openHatchApprovalReview = u), (l.openHatchApprovalReviewDialog = c));
   },
   98,
 );

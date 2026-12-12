@@ -28,6 +28,7 @@ __d(
     "WAWebMediaStore",
     "WAWebMediaStoreLruImpl",
     "WAWebMediaTypes",
+    "WAWebMediaUploadCancellationDiagnostics",
     "WAWebMmsClientErrors",
     "WAWebMmsConst",
     "WAWebMmsMediaTypes",
@@ -489,7 +490,14 @@ __d(
                         "MediaAlgo.uploadMedia: canceled",
                       ])),
                   ),
-                  N(b, P))
+                  N(b, P),
+                  o(
+                    "WAWebMediaUploadCancellationDiagnostics",
+                  ).logPairedMediaUploadCancellation({
+                    origin: P,
+                    pairedMediaType: E,
+                    phase: "upload",
+                  }))
                 : (o("WAWebPhotoSendPrepDiagnostics").logPhotoSendPrepFailure({
                     originalMsgType: R,
                     forwardedFromWeb: f,

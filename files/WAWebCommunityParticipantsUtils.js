@@ -60,15 +60,17 @@ __d(
                   : (d.push(e.contact), m.add(e.id.toString())));
           }));
       var _ = function (t) {
-        var e;
-        return (
-          !m.has(t.toString()) &&
-          !c.has(t.toString()) &&
-          !t.equals((e = s) == null ? void 0 : e.id) &&
-          !o("WAWebUserUtils").isMeAccount(t) &&
-          r === t.isLid()
-        );
-      };
+          var e;
+          return (
+            m.has(t.toString()) ||
+            c.has(t.toString()) ||
+            t.equals((e = s) == null ? void 0 : e.id) ||
+            o("WAWebUserUtils").isMeAccount(t)
+          );
+        },
+        f = function (t) {
+          return !_(t) && r === t.isLid();
+        };
       i != null &&
         i.iAmAdmin() &&
         (n == null ||
@@ -76,18 +78,16 @@ __d(
             var t = e.contact,
               n = o("WAWebWidFactory").asUserWidOrThrow(t.id),
               r = o("WAWebApiContact").getAlternateUserWid(n),
-              a = _(n),
-              i = r ? _(r) : !0,
-              l = a && i;
-            l && (d.push(t), m.add(n.toString()));
+              a = f(n) && (r == null || !_(r));
+            a && (d.push(t), m.add(n.toString()));
           }));
-      var f = [];
-      a.length &&
-        (f = e(a, function (e) {
-          return e.id.isUser() && _(e.id);
-        }));
       var g = [];
-      return (l && g.push(l), s && g.push(s), (g = g.concat(u, d, f)), g);
+      a.length &&
+        (g = e(a, function (e) {
+          return e.id.isUser() && f(e.id);
+        }));
+      var h = [];
+      return (l && h.push(l), s && h.push(s), (h = h.concat(u, d, g)), h);
     }
     ((l.getMembersMyselfSharesSubgroupsWith = e),
       (l.mergeAndSortCommunityParticipants = s));

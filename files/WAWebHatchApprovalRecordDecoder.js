@@ -131,7 +131,7 @@ __d(
         m = (u = o("WAWebHatchJsonReaders")).readField(e, "display"),
         _ = u.readField(e, "payload"),
         f = u.readStringOrEmpty(_, "type"),
-        h = Me(f),
+        h = we(f),
         y = u.readStringOrEmpty(m, "presentation_kind") === p,
         C = V(e, _),
         b = babelHelpers.extends(
@@ -145,7 +145,7 @@ __d(
           oe(y && h === "browser_task_confirmation" ? _ : null, m),
         ),
         v = te(y && h === "purchase_preapproval" ? m : null),
-        S = xe(o("WAWebHatchJsonReaders").readArray(e, "decision_options")),
+        S = $e(o("WAWebHatchJsonReaders").readArray(e, "decision_options")),
         R = o(
           "WAWebHatchCredentialSelection",
         ).readHatchCredentialSelectionMarker(_),
@@ -177,11 +177,9 @@ __d(
             .WARN(
               s ||
                 (s = babelHelpers.taggedTemplateLiteralLoose([
-                  "hatch-approval: dropping record without decision options approvalId=",
-                  " payloadType=",
+                  "hatch-approval: dropping record without decision options payloadType=",
                   "",
                 ])),
-              t,
               f,
             )
             .sendLogs("hatch-approval-no-decision-options"),
@@ -256,7 +254,11 @@ __d(
                 m,
                 "rich_explanation",
               ),
-              detailRows: $e(
+              scopeSummary: o("WAWebHatchJsonReaders").readStringOrEmpty(
+                m,
+                "scope_summary",
+              ),
+              detailRows: Pe(
                 o("WAWebHatchJsonReaders").readArray(m, "detail_rows"),
               ),
               requestPreview: o(
@@ -292,7 +294,7 @@ __d(
                   })
                 : null,
             ),
-            Pe(h, _),
+            Ne(h, _),
             {
               connectorHost: o("WAWebHatchJsonReaders").readStringOrEmpty(
                 o("WAWebHatchJsonReaders").readObject(_, "connector_payload"),
@@ -585,7 +587,7 @@ __d(
           n,
           "browser_action_label",
         ),
-        screenshot: De(o("WAWebHatchJsonReaders").readField(n, "screenshot")),
+        screenshot: xe(o("WAWebHatchJsonReaders").readField(n, "screenshot")),
       };
       return ae(t, r) ? { browserTaskConfirmation: r } : {};
     }
@@ -665,8 +667,8 @@ __d(
         a = (r = o("WAWebHatchJsonReaders")).readField(e, "merchant"),
         i = r.readField(e, "delivery"),
         l = r.readField(e, "contact"),
-        s = Ie(e),
-        u = Te(r.readArray(e, "payment_options"));
+        s = Te(e),
+        u = De(r.readArray(e, "payment_options"));
       return babelHelpers.extends(
         {
           merchantName: r.readStringOrEmpty(a, "name"),
@@ -699,7 +701,7 @@ __d(
               : 0,
           paymentId: s,
           paymentOptions: u,
-          paymentProvider: ke(e, s, u),
+          paymentProvider: Ie(e, s, u),
           legalLinks: ye(
             o("WAWebHatchJsonReaders").readArray(e, "legal_links"),
           ),
@@ -876,10 +878,10 @@ __d(
       var i = o("WAWebHatchJsonReaders").readField(a, "tab"),
         l =
           t === "browser_checkout"
-            ? Le(o("WAWebHatchJsonReaders").readObject(a, "reconfirmation"))
+            ? Ee(o("WAWebHatchJsonReaders").readObject(a, "reconfirmation"))
             : null,
-        s = Ie(a),
-        u = Te(o("WAWebHatchJsonReaders").readArray(a, "payment_options"));
+        s = Te(a),
+        u = De(o("WAWebHatchJsonReaders").readArray(a, "payment_options"));
       return babelHelpers.extends(
         {
           merchantUrl: o("WAWebHatchJsonReaders").readStringOrEmpty(
@@ -913,15 +915,23 @@ __d(
           ),
           tabTitle: o("WAWebHatchJsonReaders").readStringOrEmpty(i, "title"),
           tabDomain: o("WAWebHatchJsonReaders").readStringOrEmpty(i, "domain"),
-          screenshot: De(o("WAWebHatchJsonReaders").readField(a, "screenshot")),
+          screenshot: xe(o("WAWebHatchJsonReaders").readField(a, "screenshot")),
           paymentId: s,
           paymentOptions: u,
-          paymentProvider: Ee(ke(a, s, u), t),
+          paymentProvider: ke(Ie(a, s, u), t),
         },
         l != null ? { reconfirmation: l } : {},
+        Le(a, t),
       );
     }
-    function Le(e) {
+    function Le(e, t) {
+      return t === "browser_checkout" &&
+        o("WAWebHatchJsonReaders").readBool(e, "opens_payment_verification") ===
+          !0
+        ? { opensPaymentVerification: !0 }
+        : {};
+    }
+    function Ee(e) {
       return e == null
         ? null
         : {
@@ -933,10 +943,10 @@ __d(
             ),
           };
     }
-    function Ee(e, t) {
+    function ke(e, t) {
       return e === "" && t === "stripe_link_checkout" ? "stripe_link" : e;
     }
-    function ke(e, t, n) {
+    function Ie(e, t, n) {
       var r,
         a,
         i = o("WAWebHatchJsonReaders").readTrimmedString(
@@ -959,7 +969,7 @@ __d(
         ? r
         : "";
     }
-    function Ie(e) {
+    function Te(e) {
       var t = o("WAWebHatchJsonReaders")
         .readStringOrEmpty(
           o("WAWebHatchJsonReaders").readField(e, "payment_selection"),
@@ -970,7 +980,7 @@ __d(
         ? t
         : o("WAWebHatchJsonReaders").readStringOrEmpty(e, "payment_id").trim();
     }
-    function Te(e) {
+    function De(e) {
       if (e == null) return [];
       var t = [];
       for (var n of e) {
@@ -998,7 +1008,7 @@ __d(
       }
       return t;
     }
-    function De(e) {
+    function xe(e) {
       var t,
         n,
         r = o("WAWebHatchJsonReaders").readStringOrEmpty(e, "url");
@@ -1014,7 +1024,7 @@ __d(
         l = a > 0 && i > 0;
       return { url: r, width: l ? a : d, height: l ? i : m };
     }
-    function xe(e) {
+    function $e(e) {
       if (e == null) return [];
       var t = [];
       for (var n of e) {
@@ -1033,7 +1043,7 @@ __d(
       }
       return t;
     }
-    function $e(e) {
+    function Pe(e) {
       if (e == null) return [];
       var t = [];
       for (var n of e) {
@@ -1045,14 +1055,14 @@ __d(
       }
       return t;
     }
-    function Pe(e, t) {
+    function Ne(e, t) {
       if (e !== "device") return {};
       var n = o("WAWebHatchJsonReaders").readObject(t, "device_payload"),
         r = o("WAWebHatchJsonReaders").readTrimmedString(n, "host"),
         a = o("WAWebHatchJsonReaders").readTrimmedString(n, "policy_subject");
-      return { device: { host: r, policySubject: a, command: Ne(r, a) } };
+      return { device: { host: r, policySubject: a, command: Me(r, a) } };
     }
-    function Ne(e, t) {
+    function Me(e, t) {
       var n = t.toLowerCase(),
         r = "device." + e.toLowerCase() + ".";
       if (!o("WAWebHatchJsonReaders").isBlankText(e) && n.startsWith(r))
@@ -1060,7 +1070,7 @@ __d(
       var a = n.split(".");
       return a[0] === "device" ? a.slice(2).join(".").trim() : "";
     }
-    function Me(e) {
+    function we(e) {
       return e === "connector"
         ? "connector"
         : e === "network"

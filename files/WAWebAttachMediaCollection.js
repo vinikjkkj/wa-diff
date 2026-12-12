@@ -47,11 +47,27 @@ __d(
           )),
           (n.isStickerMaker = !1),
           (n.$AttachMediaCollection$p_1 = null),
-          (n.$AttachMediaCollection$p_2 = function (e, t) {
+          (n.$AttachMediaCollection$p_2 = null),
+          (n.$AttachMediaCollection$p_3 = !1),
+          (n.$AttachMediaCollection$p_4 = function (e, t) {
             (t === "focus" || t === !1) && n.trigger("active-change");
           }),
+          (n.$AttachMediaCollection$p_10 = function (e) {
+            var t = n.$AttachMediaCollection$p_2;
+            t == null ||
+              e.quality !== t.quality ||
+              !t.qualities.has(e) ||
+              ((n.$AttachMediaCollection$p_2 = null),
+              (n.$AttachMediaCollection$p_1 = t.qualityForAll),
+              t.qualities.forEach(function (t, r) {
+                r !== e &&
+                  n.get(r.id) === r &&
+                  r.quality !== t &&
+                  r.updateQuality(t);
+              }));
+          }),
           (n.mediaPickerStatsLogger.chatRecipients = a),
-          n.listenTo(n.selection, "all", n.$AttachMediaCollection$p_2),
+          n.listenTo(n.selection, "all", n.$AttachMediaCollection$p_4),
           n
         );
       }
@@ -120,7 +136,7 @@ __d(
             var u = new (o("WAWebAttachMediaModel").AttachMedia)({
               id: t,
               caption: l,
-              file: this.$AttachMediaCollection$p_3(n),
+              file: this.$AttachMediaCollection$p_5(n),
               quality: r,
               supportedTypes: a,
             });
@@ -185,26 +201,26 @@ __d(
           var c = o("WAWebBotUtils").isMetaAiBot(r.id)
               ? o("WAWebBotGating").getMetaAiVideoUploadSizeLimitBytes()
               : null,
-            d = await this.$AttachMediaCollection$p_4(t, n, e, s, i, u, c);
+            d = await this.$AttachMediaCollection$p_6(t, n, e, s, i, u, c);
           o("WAWebMediaInputEvents").emitMediaInputEvent({
             type: "attachments_processed",
             chat: r,
-            mediaTypes: d.map(_),
+            mediaTypes: d.map(p),
             origin: n,
-            tooLargeTypes: f(d),
+            tooLargeTypes: _(d),
           });
         }),
         (n.processAttachments = async function (t, n, r, o, a, i, l) {
-          await this.$AttachMediaCollection$p_4(t, n, r, o, a, i, l);
+          await this.$AttachMediaCollection$p_6(t, n, r, o, a, i, l);
         }),
-        (n.$AttachMediaCollection$p_4 = async function (t, n, a, i, l, s, u) {
+        (n.$AttachMediaCollection$p_6 = async function (t, n, a, i, l, s, u) {
           var e = this,
             c = this.getPreviewableMedias().length,
             d = t.length + c > i ? Math.max(i - c, 0) : t.length,
             m = t.length - d;
           d === 0 ? m && this.trigger("max_upload_limit", m) : this.ignore(m);
           var p = t.slice(0, d).map(function (t) {
-            var i = e.$AttachMediaCollection$p_3(t);
+            var i = e.$AttachMediaCollection$p_5(t);
             (s != null &&
               (i = i.then(function (e) {
                 if (
@@ -262,7 +278,7 @@ __d(
           var _ = this.$AttachMediaCollection$p_1;
           _ != null &&
             p.forEach(function (t) {
-              return e.$AttachMediaCollection$p_5(t, _);
+              return e.$AttachMediaCollection$p_7(t, _);
             });
           var f = this.getActive();
           return (
@@ -272,12 +288,12 @@ __d(
                 t,
                 o("WAWebAttachMediaGetters").PREVIEWABLE_ROOT_EVENTS,
                 function () {
-                  e.$AttachMediaCollection$p_6(p, f);
+                  e.$AttachMediaCollection$p_8(p, f);
                 },
               );
             }),
             Promise.all(t).then(function () {
-              e.$AttachMediaCollection$p_6(p, f);
+              e.$AttachMediaCollection$p_8(p, f);
             }),
             await Promise.all(
               p.map(function (e) {
@@ -286,13 +302,13 @@ __d(
             ),
             l && l(),
             p.forEach(function (t) {
-              return e.$AttachMediaCollection$p_7(t, n);
+              return e.$AttachMediaCollection$p_9(t, n);
             }),
-            this.$AttachMediaCollection$p_6(p, f),
+            this.$AttachMediaCollection$p_8(p, f),
             p
           );
         }),
-        (n.$AttachMediaCollection$p_6 = function (t, n) {
+        (n.$AttachMediaCollection$p_8 = function (t, n) {
           if (
             !this.getActive() &&
             !this.getModelsArray().some(function (e) {
@@ -312,13 +328,13 @@ __d(
               e && this.setActive(e));
           }
         }),
-        (n.$AttachMediaCollection$p_7 = function (t, n) {
+        (n.$AttachMediaCollection$p_9 = function (t, n) {
           if (n != null) {
             var e = t.isGif ? "gif" : t.type;
             this.mediaPickerStatsLogger.logAdd(t.id, e, n);
           }
         }),
-        (n.$AttachMediaCollection$p_3 = function (t) {
+        (n.$AttachMediaCollection$p_5 = function (t) {
           return Promise.resolve(t).then(function (e) {
             return (
               (e.filename == null || e.filename === "") &&
@@ -346,7 +362,7 @@ __d(
             u = 0,
             c = 0,
             d = null,
-            m = 0,
+            p = 0,
             _ = 0,
             f = 0,
             g = 0,
@@ -392,7 +408,7 @@ __d(
                       break;
                     case o("WAWebFileUtils").FILETYPE.DOCUMENT:
                       e.isVcardOverMmsDocument
-                        ? (m += e.documentPageCount)
+                        ? (p += e.documentPageCount)
                         : ((c += 1), (d = e.exception.uploadLimit));
                       break;
                   }
@@ -400,7 +416,7 @@ __d(
                   e.exception instanceof
                   o("WAWebMediaFileErrors").MediaFileEmpty
                 )
-                  switch (p(e)) {
+                  switch (m(e)) {
                     case o("WAWebFileUtils").FILETYPE.IMAGE:
                       _ += 1;
                       break;
@@ -471,8 +487,8 @@ __d(
             );
           }
           if (
-            (m > 0 &&
-              e.push(s._(/*BTDS*/ "", [s._plural(m), s._param("maxSize", S)])),
+            (p > 0 &&
+              e.push(s._(/*BTDS*/ "", [s._plural(p), s._param("maxSize", S)])),
             _ > 0 && e.push(s._(/*BTDS*/ "", [s._plural(_, "number")])),
             f > 0 &&
               e.push(s._(/*BTDS*/ "", [s._plural(f, "number"), s._plural(f)])),
@@ -515,7 +531,7 @@ __d(
         }),
         (n.canSendMedia = function (t) {
           if (t.isWaitingToPrepare) return !1;
-          var e = m(t);
+          var e = d(t);
           return e != null &&
             o("WAWebMimeTypes").isPdfDocument(e) &&
             t.state !==
@@ -533,44 +549,60 @@ __d(
           });
         }),
         (n.isGettingPhotosReady = function () {
-          return this.getModelsArray().some(d);
+          return this.getModelsArray().some(c);
         }),
         (n.hasQualityForAll = function () {
           return this.$AttachMediaCollection$p_1 != null;
         }),
-        (n.applyQualityToAll = function (t) {
+        (n.applyQualityToAll = function (t, n) {
           var e = this;
-          ((this.$AttachMediaCollection$p_1 = t),
+          (this.$AttachMediaCollection$p_3 ||
+            ((this.$AttachMediaCollection$p_3 = !0),
+            this.on("quality-switch-failed", this.$AttachMediaCollection$p_10)),
+            (this.$AttachMediaCollection$p_2 = {
+              quality: t,
+              qualityForAll: this.$AttachMediaCollection$p_1,
+              qualities: new Map(),
+            }),
+            (this.$AttachMediaCollection$p_1 = t),
+            n != null &&
+              (this.$AttachMediaCollection$p_2.qualities.set(n, n.quality),
+              n.updateQuality(t)),
             this.getModelsArray().forEach(function (n) {
-              return e.$AttachMediaCollection$p_5(n, t);
+              return e.$AttachMediaCollection$p_7(n, t);
             }));
         }),
         (n.isStillToApplyQualityToAll = function (t, n) {
-          return t.hdEligible && t.quality !== n && c(t);
+          return t.hdEligible && t.quality !== n && u(t);
         }),
-        (n.$AttachMediaCollection$p_5 = function (t, n) {
+        (n.$AttachMediaCollection$p_7 = function (t, n) {
           var e,
             r = this;
           if (((t.hasSetFromPrefs = !0), t.hdEligible)) {
-            u(t, n);
+            this.$AttachMediaCollection$p_11(t, n);
             return;
           }
           (e = t.processPromise) == null ||
             e.then(function () {
-              if (r.get(t.id) === t && t.hdEligible) {
-                var e;
-                u(t, (e = r.$AttachMediaCollection$p_1) != null ? e : n);
-              }
+              var e = r.$AttachMediaCollection$p_1;
+              e != null &&
+                r.get(t.id) === t &&
+                t.hdEligible &&
+                r.$AttachMediaCollection$p_11(t, e);
             });
+        }),
+        (n.$AttachMediaCollection$p_11 = function (t, n) {
+          if (!(t.quality === n || !u(t))) {
+            var e = this.$AttachMediaCollection$p_2;
+            (e != null && !e.qualities.has(t) && e.qualities.set(t, t.quality),
+              t.updateQuality(n));
+          }
         }),
         t
       );
     })(o("WAWebBaseCollection").BaseCollection);
     e.model = o("WAWebAttachMediaModel").AttachMedia;
-    function u(e, t) {
-      e.quality !== t && c(e) && e.updateQuality(t);
-    }
-    function c(e) {
+    function u(e) {
       return (
         !e.mediaEditorData.hasEdits() ||
         o(
@@ -578,30 +610,30 @@ __d(
         ).isMediaEditorKeepEditsOnQualitySwitchEnabled()
       );
     }
-    function d(e) {
+    function c(e) {
       return (
         (e.isSwitchingQuality === !0 || e.isEditedExportStale === !0) &&
         r("justknobx")._("4491")
       );
     }
-    function m(e) {
+    function d(e) {
       if (e.mimetype != null && e.mimetype !== "") return e.mimetype;
       var t = e.file;
       return t instanceof File ? t.type : null;
     }
-    function p(e) {
+    function m(e) {
       var t = e.file;
       if (!(t instanceof Blob || t instanceof File))
         throw r("err")("expected file to be a Blob or File");
       return o("WAWebFileUtils").typeFromMimetype(t.type);
     }
-    function _(e) {
+    function p(e) {
       var t = e.exception;
       return t instanceof r("WAWebMediaFileTooLargeError")
         ? t.mediaType
         : e.type;
     }
-    function f(e) {
+    function _(e) {
       var t = [];
       for (var n of e) {
         var o = n.exception;

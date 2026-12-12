@@ -21,6 +21,8 @@ __d(
     "WAWebSendMsgQueueMap",
     "WAWebSendRetryMsgJob",
     "WAWebSessionScope",
+    "WAWebSharedPrekeyBundle",
+    "WAWebSharedPrekeyBundleGating",
     "WAWebSignal",
     "WAWebSignalCommonUtils",
     "WAWebSignalProtocolStore",
@@ -263,7 +265,10 @@ __d(
         : t == null || t !== (n == null ? void 0 : n.identityKey) || r;
     }
     function S(e) {
-      return e.equals(o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID);
+      return (
+        e.equals(o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID) ||
+        o("WAWebSharedPrekeyBundle").shouldEncryptWithSharedPrekeyBundle(e)
+      );
     }
     function R(e, t) {
       var n = e.retryCount,
@@ -467,6 +472,12 @@ __d(
     }
     async function I(e, t, n, r) {
       var a;
+      if (o("WAWebSharedPrekeyBundleGating").isSharedPrekeyBundleAgent(n)) {
+        await o(
+          "WAWebSharedPrekeyBundle",
+        ).applyRetryReceiptToSharedPrekeyBundle(t);
+        return;
+      }
       if (!S(n)) {
         await o("WAWebUpdateLocalSignalSession").updateLocalSignalSession(
           e,
