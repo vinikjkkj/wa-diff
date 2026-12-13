@@ -1,6 +1,10 @@
 __d(
   "WAWebPowerAdminHubReloadState",
-  ["WAWebTemporaryStorage"],
+  [
+    "WAWebPowerAdminHubChannelsAvailable",
+    "WAWebPowerAdminHubEventsGating",
+    "WAWebTemporaryStorage",
+  ],
   function (t, n, r, o, a, i, l) {
     var e = "wa_power_admin_hub_reload_state";
     function s(e) {
@@ -44,6 +48,19 @@ __d(
           var t = e;
           return t;
         }
+        if (
+          e === "channels" &&
+          o(
+            "WAWebPowerAdminHubChannelsAvailable",
+          ).isPowerAdminHubChannelsAvailable()
+        )
+          return "channels";
+        if (e === "events")
+          return o(
+            "WAWebPowerAdminHubEventsGating",
+          ).isPowerAdminHubEventsEnabled()
+            ? "events"
+            : "home";
       })(e);
     }
     function g(e) {

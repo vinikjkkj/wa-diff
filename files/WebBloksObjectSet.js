@@ -41,6 +41,7 @@ __d(
             e.enableCometRouter,
             e.enableScrollRestoration,
             e.traverseHistoryStepsByKey,
+            e.onHistoryBack,
           )),
           (this.toastManager =
             (a = t == null ? void 0 : t.toastManager) != null

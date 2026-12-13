@@ -34,7 +34,11 @@ __d(
       };
     }
     function s(e, t) {
-      return e != null && !u(e.version, t.version) ? e : null;
+      return e != null &&
+        !u(e.version, t.version) &&
+        !u(e.updatedAtMs, t.updatedAtMs)
+        ? e
+        : null;
     }
     function u(e, t) {
       return e != null && t != null && e < t;

@@ -439,16 +439,15 @@ __d(
         );
       },
       Q = function (t) {
-        (r("vulture")("9o4hSAZFGJYyC0NFJk4XvkW3FRo="),
-          o("WAWebModalManager").ModalManager.open(
-            R.jsx(r("WAWebSmbPerCustomerDataSharingOptInModal"), {
-              accountLids: [t],
-              entryPoint: o(
-                "WAWebWamEnumSmbPerCustomerDataSharingControlEntryPoint",
-              ).SMB_PER_CUSTOMER_DATA_SHARING_CONTROL_ENTRY_POINT
-                .CONTACT_INFO_CARD,
-            }),
-          ));
+        o("WAWebModalManager").ModalManager.open(
+          R.jsx(r("WAWebSmbPerCustomerDataSharingOptInModal"), {
+            accountLids: [t],
+            entryPoint: o(
+              "WAWebWamEnumSmbPerCustomerDataSharingControlEntryPoint",
+            ).SMB_PER_CUSTOMER_DATA_SHARING_CONTROL_ENTRY_POINT
+              .CONTACT_INFO_CARD,
+          }),
+        );
       };
     async function X(e, t) {
       var n = o("WAJids").unsafeCoerceToChatJid(e);

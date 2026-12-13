@@ -309,7 +309,24 @@ __d(
       var t = e.regulated;
       return t != null && (t.adjusted.length > 0 || t.wiped.length > 0);
     }
-    function F(t) {
+    function F(e, t, n, r) {
+      var a =
+          (e == null ? void 0 : e.action) === "undo" ||
+          (t == null ? void 0 : t.action) === "undo"
+            ? o("MAIBALWIFormProposalForm").getRememberedLWIFormProposalApply(n)
+            : null,
+        i =
+          a != null
+            ? a
+            : (t == null ? void 0 : t.action) === "apply"
+              ? t
+              : null;
+      return {
+        apply: i != null && i.isDirect !== !0 ? { isChoice: r } : null,
+        undone: a,
+      };
+    }
+    function O(t) {
       var a,
         i,
         l,
@@ -318,179 +335,162 @@ __d(
         y = o("MAIBAMessageContext").useMAIBAMessageContext(),
         C = y.externalConversationId,
         L = r("useMAIBASendMessageFromInsideChat")(),
-        F = p(
+        O = p(
           function () {
             return o("parseLWIFormProposal").getLWIBudgetChoices(s);
           },
           [s],
         ),
-        O = f(function () {
-          return F == null ? null : T(C != null ? C : "", F);
+        B = f(function () {
+          return O == null ? null : T(C != null ? C : "", O);
         }),
-        B = O[0],
-        W = O[1],
-        q = o("parseLWIFormProposal").getLWIFormProposalAttempt(
+        W = B[0],
+        q = B[1],
+        U = o("parseLWIFormProposal").getLWIFormProposalAttempt(
           C != null ? C : "",
           s,
           "apply",
         ),
-        U = g(
+        V = g(
           o("MAIBALWIFormProposalForm").subscribeToLWIDirectFallbacks,
           function () {
-            return o("MAIBALWIFormProposalForm").getLWIDirectFallback(q);
+            return o("MAIBALWIFormProposalForm").getLWIDirectFallback(U);
           },
         ),
-        V = p(
+        H = p(
           function () {
-            return B != null
-              ? B
-              : (U == null ? void 0 : U.from) == null
+            return W != null
+              ? W
+              : (V == null ? void 0 : V.from) == null
                 ? s
-                : babelHelpers.extends({}, s, { from: U.from });
+                : babelHelpers.extends({}, s, { from: V.from });
           },
-          [B, U, s],
+          [W, V, s],
         ),
-        H = _(!1),
-        G = r("getLWIMessageFinality")(y.streamingState),
-        z = y.rowIndexFromBottom === 0,
-        j = (a = y.offlineThreadingId) != null ? a : "",
-        K = [y.botResponseId, j].filter(Boolean),
-        Q =
+        G = _(!1),
+        z = r("getLWIMessageFinality")(y.streamingState),
+        j = y.rowIndexFromBottom === 0,
+        K = (a = y.offlineThreadingId) != null ? a : "",
+        Q = [y.botResponseId, K].filter(Boolean),
+        X =
           y.botResponseId != null && y.botResponseId !== ""
             ? y.botResponseId
-            : j,
-        X = V.currency,
-        Y = V.field,
-        J = V.form,
-        Z = o("Currency").getOffset(X),
-        ee = o("parseLWIFormProposal").toLWIFieldCommand(V, Z),
-        te = o("parseLWIFormProposal").getLWIFormProposalAttempt(
-          C != null ? C : "",
-          V,
-          "apply",
-        ),
+            : K,
+        Y = H.currency,
+        J = H.field,
+        Z = H.form,
+        ee = o("Currency").getOffset(Y),
+        te = o("parseLWIFormProposal").toLWIFieldCommand(H, ee),
         ne = o("parseLWIFormProposal").getLWIFormProposalAttempt(
           C != null ? C : "",
-          V,
+          H,
+          "apply",
+        ),
+        re = o("parseLWIFormProposal").getLWIFormProposalAttempt(
+          C != null ? C : "",
+          H,
           "undo",
         ),
-        re = { apply: te, undo: ne },
-        oe = g(
-          o("MAIBALWIFormProposalForm").subscribeToLWIFormProposalForm,
-          function () {
-            return o("MAIBALWIFormProposalForm").isLWIFormDirtySinceApply(
-              J,
-              re.apply,
-            );
-          },
-        ),
+        oe = { apply: ne, undo: re },
         ae = g(
           o("MAIBALWIFormProposalForm").subscribeToLWIFormProposalForm,
           function () {
-            return o("MAIBALWIFormProposalForm").readLWIFormProposalForm(J, ee);
+            return o("MAIBALWIFormProposalForm").isLWIFormDirtySinceApply(
+              Z,
+              oe.apply,
+            );
           },
         ),
-        ie = r("useJSON")(ae || "null"),
-        le = g(
+        ie = g(
           o("MAIBALWIFormProposalForm").subscribeToLWIFormProposalForm,
           function () {
-            return F == null || B != null
+            return o("MAIBALWIFormProposalForm").readLWIFormProposalForm(Z, te);
+          },
+        ),
+        le = r("useJSON")(ie || "null"),
+        se = g(
+          o("MAIBALWIFormProposalForm").subscribeToLWIFormProposalForm,
+          function () {
+            return O == null || W != null
               ? "[]"
               : "[" +
-                  F.map(function (e) {
+                  O.map(function (e) {
                     return (
                       o("MAIBALWIFormProposalForm").readLWIFormProposalForm(
-                        J,
-                        o("parseLWIFormProposal").toLWIFieldCommand(e, Z),
+                        Z,
+                        o("parseLWIFormProposal").toLWIFieldCommand(e, ee),
                       ) || "null"
                     );
                   }).join(",") +
                   "]";
           },
         ),
-        se = r("useJSON")(le),
-        ue = f(function () {
+        ue = r("useJSON")(se),
+        ce = f(function () {
           return o("MAIBALWIFormProposalForm").getStoredLWIFormProposalResult(
+            Z,
             J,
-            Y,
-            re,
+            oe,
           );
         }),
-        ce = ue[0],
-        de = ue[1],
-        me = f(function () {
+        de = ce[0],
+        me = ce[1],
+        pe = f(function () {
           return (
-            ce == null &&
-            o("MAIBALWIFormProposalForm").wasLWIFormProposalHandled(re)
+            de == null &&
+            o("MAIBALWIFormProposalForm").wasLWIFormProposalHandled(oe)
           );
         }),
-        pe = me[0],
-        _e = f(function () {
-          return I(te, ne);
+        _e = pe[0],
+        fe = f(function () {
+          return I(ne, re);
         }),
-        fe = _e[0],
-        ge = f(function () {
-          var e =
-              (fe == null ? void 0 : fe.action) === "undo" ||
-              (ce == null ? void 0 : ce.action) === "undo"
-                ? o(
-                    "MAIBALWIFormProposalForm",
-                  ).getRememberedLWIFormProposalApply(te)
-                : null,
-            t =
-              e != null
-                ? e
-                : (ce == null ? void 0 : ce.action) === "apply"
-                  ? ce
-                  : null;
-          return {
-            apply:
-              t != null && t.isDirect !== !0 ? { isChoice: F != null } : null,
-            undone: e,
-          };
+        ge = fe[0],
+        he = f(function () {
+          return F(ge, de, ne, O != null);
         }),
-        he = ge[0],
-        ye = ge[1],
-        Ce = f(function () {
-          return fe != null
+        ye = he[0],
+        Ce = he[1],
+        be = f(function () {
+          return ge != null
             ? "pressed"
-            : ce == null &&
-                o("MAIBALWIFormProposalForm").wasLWIFormProposalDismissed(re, K)
+            : de == null &&
+                o("MAIBALWIFormProposalForm").wasLWIFormProposalDismissed(oe, Q)
               ? "dismissed"
               : null;
         }),
-        be = Ce[0],
-        ve = Ce[1],
-        Se = r("useLWIFormProposalShimmerHold")(
-          be === "pressed" || be === "locked",
-          [Y],
+        ve = be[0],
+        Se = be[1],
+        Re = r("useLWIFormProposalShimmerHold")(
+          ve === "pressed" || ve === "locked",
+          [J],
         ),
-        Re = f(null),
-        Le = Re[0],
-        Ee = Re[1],
-        ke = _(!1),
-        Ie = _(null),
+        Le = f(null),
+        Ee = Le[0],
+        ke = Le[1],
+        Ie = _(!1),
         Te = _(null),
-        De = (ce == null ? void 0 : ce.action) === "apply" ? ce.receipt : null,
-        xe = D(De),
-        $e =
-          (ie == null ? void 0 : ie.status) === "refused" && h.has(ie.reason)
-            ? ie.reason
+        De = _(null),
+        xe = (de == null ? void 0 : de.action) === "apply" ? de.receipt : null,
+        $e = D(xe),
+        Pe =
+          (le == null ? void 0 : le.status) === "refused" && h.has(le.reason)
+            ? le.reason
             : null,
-        Pe = ae !== "" && C != null && be == null && !pe;
+        Ne = ie !== "" && C != null && ve == null && !_e;
       (d(
         function () {
-          if (be === "locked") {
+          if (ve === "locked") {
             var e = function () {
               var e = o(
                 "MAIBALWIFormProposalForm",
-              ).getStoredLWIFormProposalResult(J, Y, { apply: te, undo: ne });
+              ).getStoredLWIFormProposalResult(Z, J, { apply: ne, undo: re });
               (e != null ||
                 !o("LWIMAIBAFormGateway").isAnyLWIMAIBAFormApplying()) &&
-                (de(function (t) {
+                (me(function (t) {
                   return e != null ? e : t;
                 }),
-                ve(null));
+                Se(null));
             };
             return (
               e(),
@@ -498,27 +498,27 @@ __d(
             );
           }
         },
-        [te, Y, J, be, ne],
+        [ne, J, Z, ve, re],
       ),
         d(
           function () {
-            if (fe != null) {
+            if (ge != null) {
               var e = !0;
               return (
-                fe.press.then(function (t) {
+                ge.press.then(function (t) {
                   if (e) {
-                    var n = E(fe.action, t);
-                    (ve(n === "locked" ? "locked" : null),
+                    var n = E(ge.action, t);
+                    (Se(n === "locked" ? "locked" : null),
                       n === "retry"
-                        ? Ee(t.result)
-                        : n === "result" && de(t.result),
-                      fe.action === "apply" &&
+                        ? ke(t.result)
+                        : n === "result" && me(t.result),
+                      ge.action === "apply" &&
                         t.result.isDirect !== !0 &&
-                        ye(function (e) {
+                        Ce(function (e) {
                           return e.apply != null
                             ? e
                             : babelHelpers.extends({}, e, {
-                                apply: { isChoice: F != null },
+                                apply: { isChoice: O != null },
                               });
                         }));
                   }
@@ -529,44 +529,44 @@ __d(
               );
             }
           },
-          [F, fe],
+          [O, ge],
         ));
-      var Ne = function (r, a, i, l, s) {
+      var Me = function (r, a, i, l, s) {
           if (
             (a === void 0 && (a = !1),
-            i === void 0 && (i = V),
+            i === void 0 && (i = H),
             l === void 0 && (l = !0),
             s === void 0 && (s = null),
-            ke.current || C == null)
+            Ie.current || C == null)
           )
             return (e || (e = n("Promise"))).resolve(M(i.field, null));
           var t =
               r === "apply"
-                ? A(ie)
-                : w(ce == null ? void 0 : ce.receipt).length > 0,
+                ? A(le)
+                : w(de == null ? void 0 : de.receipt).length > 0,
             u = k(
               r,
-              i === V ? ee : o("parseLWIFormProposal").toLWIFieldCommand(i, Z),
-              xe,
+              i === H ? te : o("parseLWIFormProposal").toLWIFieldCommand(i, ee),
+              $e,
               a,
             ),
-            c = (r === "apply" ? a : (ce == null ? void 0 : ce.isDirect) === !0)
+            c = (r === "apply" ? a : (de == null ? void 0 : de.isDirect) === !0)
               ? S
               : v,
             d =
-              i === V
-                ? re[r]
+              i === H
+                ? oe[r]
                 : o("parseLWIFormProposal").getLWIFormProposalAttempt(C, i, r);
-          if (((ke.current = !0), ve("pressed"), Ee(null), !a && l)) {
+          if (((Ie.current = !0), Se("pressed"), ke(null), !a && l)) {
             var m;
-            (m = Te.current) == null || m.focus();
+            (m = De.current) == null || m.focus();
           }
           var p = o("LWIFormSyncState").holdLWIFormSyncDeltas(C),
             _ =
               r === "undo" &&
               o("MAIBALWIFormProposalForm").isLWIFormDirtySinceApply(
-                J,
-                re.apply,
+                Z,
+                oe.apply,
               )
                 ? (e || (e = n("Promise"))).resolve({
                     isReplay: !1,
@@ -577,7 +577,7 @@ __d(
                     },
                   })
                 : o("MAIBALWIFormProposalPress").applyLWIFormProposal(
-                    J,
+                    Z,
                     u,
                     r,
                     d,
@@ -589,18 +589,18 @@ __d(
             (r === "apply" &&
               n.status !== "refused" &&
               o("MAIBALWIFormProposalForm").captureLWIFormApplySnapshot(
-                J,
+                Z,
                 d,
                 void 0,
                 o(
                   "MAIBALWIFormProposalForm",
                 ).getLWIApplySideEffectBudgetToMinor(n),
               ),
-              (ke.current = !1));
+              (Ie.current = !1));
             var a = E(r, e);
             if (
-              (ve(a === "locked" ? "locked" : null),
-              a === "retry" ? Ee(e.result) : a === "result" && de(e.result),
+              (Se(a === "locked" ? "locked" : null),
+              a === "retry" ? ke(e.result) : a === "result" && me(e.result),
               a !== "locked" && !e.isReplay)
             ) {
               var l = o("MAIBALWIFormProposalResult").toLWIFormSyncReceipt(
@@ -608,122 +608,122 @@ __d(
                 d,
                 i,
                 u,
-                Z,
+                ee,
                 n,
                 c,
               );
-              o("LWIFormSyncState").queueLWIFormSyncReceipt(C, J, l);
+              o("LWIFormSyncState").queueLWIFormSyncReceipt(C, Z, l);
             }
             return M(i.field, a === "result" ? e.result : null, t);
           }).finally(p);
         },
-        Me = m(function () {
+        we = m(function () {
           if (
             !(
-              H.current ||
-              U != null ||
+              G.current ||
+              V != null ||
               C == null ||
-              ee == null ||
-              ee.field !== "daily_budget" ||
-              j === "" ||
-              ce != null ||
-              pe ||
-              fe != null ||
+              te == null ||
+              te.field !== "daily_budget" ||
+              K === "" ||
+              de != null ||
+              _e ||
+              ge != null ||
               !o("LWIMAIBACopilotGating").isCopilotEntryEnabled()
             )
           ) {
-            var e = o("LWIFormSyncState").peekLWITypedAmounts(C, j);
-            if (!x(V, ee, e)) {
+            var e = o("LWIFormSyncState").peekLWITypedAmounts(C, K);
+            if (!x(H, te, e)) {
               o("MAIBALWIFormProposalForm").isLWIDirectProposalClaimedByAnother(
-                Q,
-                q,
+                X,
+                U,
               ) &&
-                o("MAIBALWIFormProposalForm").rememberLWIDirectFallback(q, {
+                o("MAIBALWIFormProposalForm").rememberLWIDirectFallback(U, {
                   from: null,
                   reason: "MULTIPLE_DIRECT",
                 });
               return;
             }
-            H.current = !0;
-            var t = $(V, re, K, z, ee, e, G === "final"),
+            G.current = !0;
+            var t = $(H, oe, Q, j, te, e, z === "final"),
               n = t.input,
               r = t.liveMinor,
               a = o("getLWIDirectApplyDecision").getLWIDirectApplyDecision(n);
-            if (P(a, Q, V, r, Z, q, C, j)) {
-              Ne("apply", !0);
+            if (P(a, X, H, r, ee, U, C, K)) {
+              Me("apply", !0);
               return;
             }
           }
         });
       d(
         function () {
-          G !== "pending" && !y.isFromHistory && j !== "" && Me();
+          z !== "pending" && !y.isFromHistory && K !== "" && we();
         },
-        [G, y.isFromHistory, j],
+        [z, y.isFromHistory, K],
       );
-      var we = !1,
-        Ae = null;
+      var Ae = !1,
+        Fe = null;
       if (
-        ce == null &&
-        U == null &&
-        be == null &&
-        fe == null &&
-        !pe &&
+        de == null &&
+        V == null &&
+        ve == null &&
+        ge == null &&
+        !_e &&
         !y.isFromHistory &&
         C != null &&
-        ee != null &&
-        ee.field === "daily_budget" &&
-        (G === "pending" || G === "final") &&
+        te != null &&
+        te.field === "daily_budget" &&
+        (z === "pending" || z === "final") &&
         o("LWIMAIBACopilotGating").isCopilotEntryEnabled()
       ) {
-        var Fe,
-          Oe =
-            j === ""
-              ? o("LWIFormSyncState").peekLatestLWITypedAmounts(C)
-              : o("LWIFormSyncState").peekLWITypedAmounts(C, j),
+        var Oe,
           Be =
-            x(V, ee, Oe) &&
+            K === ""
+              ? o("LWIFormSyncState").peekLatestLWITypedAmounts(C)
+              : o("LWIFormSyncState").peekLWITypedAmounts(C, K),
+          We =
+            x(H, te, Be) &&
             o("getLWIDirectApplyDecision").getLWIDirectApplyDecision(
-              $(V, re, K, z, ee, Oe, !0).input,
+              $(H, oe, Q, j, te, Be, !0).input,
             ).kind === "direct";
-        ((Ae =
-          Be && (Fe = Oe == null ? void 0 : Oe.sentAt) != null ? Fe : null),
-          (we = Ae != null));
+        ((Fe =
+          We && (Oe = Be == null ? void 0 : Be.sentAt) != null ? Oe : null),
+          (Ae = Fe != null));
       }
-      var We = G === "final" && j === "";
+      var qe = z === "final" && K === "";
       d(
         function () {
-          return N(Ae, We, q);
+          return N(Fe, qe, U);
         },
-        [Ae, We, q],
+        [Fe, qe, U],
       );
-      var qe = !we && Pe && (ce == null || R(ce.receipt)) && !$e,
-        Ue = Pe && xe != null && $e !== "STALE_FORM",
-        Ve = function (t) {
-          ke.current ||
+      var Ue = !Ae && Ne && (de == null || R(de.receipt)) && !Pe,
+        Ve = Ne && $e != null && Pe !== "STALE_FORM",
+        He = function (t) {
+          Ie.current ||
             C == null ||
-            (W(t),
-            ye(function (e) {
+            (q(t),
+            Ce(function (e) {
               return e.apply != null
                 ? e
                 : babelHelpers.extends({}, e, { apply: { isChoice: !0 } });
             }),
-            Ne("apply", !1, t));
+            Me("apply", !1, t));
         },
-        He =
-          F == null || B != null || ce != null || be != null || pe
+        Ge =
+          O == null || W != null || de != null || ve != null || _e
             ? null
-            : F.map(function (e, t) {
-                var n = se[t],
-                  r = o("parseLWIFormProposal").toLWIFieldCommand(e, Z),
+            : O.map(function (e, t) {
+                var n = ue[t],
+                  r = o("parseLWIFormProposal").toLWIFieldCommand(e, ee),
                   a =
                     (n == null ? void 0 : n.status) === "refused" &&
                     h.has(n.reason);
                 return {
                   onApply:
-                    Pe && !a && r != null
+                    Ne && !a && r != null
                       ? function () {
-                          return Ve(e);
+                          return He(e);
                         }
                       : null,
                   toMinor:
@@ -732,175 +732,175 @@ __d(
                       : null,
                 };
               }),
-        Ge = _(!1),
-        ze = _(null),
-        je =
-          (!we && Pe && (ce == null || R(ce.receipt)) && !$e) ||
+        ze = _(!1),
+        je = _(null),
+        Ke =
+          (!Ae && Ne && (de == null || R(de.receipt)) && !Pe) ||
           ((i =
-            He == null
+            Ge == null
               ? void 0
-              : He.some(function (e) {
+              : Ge.some(function (e) {
                   return e.onApply != null;
                 })) != null
             ? i
             : !1),
-        Ke = c != null && c.groupKey == null,
-        Qe = c == null ? void 0 : c.logExtra,
-        Xe =
-          ee != null
-            ? ee
-            : F == null
+        Qe = c != null && c.groupKey == null,
+        Xe = c == null ? void 0 : c.logExtra,
+        Ye =
+          te != null
+            ? te
+            : O == null
               ? void 0
-              : F.map(function (e) {
-                  return o("parseLWIFormProposal").toLWIFieldCommand(e, Z);
+              : O.map(function (e) {
+                  return o("parseLWIFormProposal").toLWIFieldCommand(e, ee);
                 }).find(function (e) {
                   return e != null;
                 }),
-        Ye = Xe != null ? r("getLWIFieldCommandValues")(Xe) : null,
-        Je = Ye == null ? void 0 : Ye.from,
-        Ze = Ye == null ? void 0 : Ye.requested,
-        et =
-          He == null
+        Je = Ye != null ? r("getLWIFieldCommandValues")(Ye) : null,
+        Ze = Je == null ? void 0 : Je.from,
+        et = Je == null ? void 0 : Je.requested,
+        tt =
+          Ge == null
             ? null
-            : He.flatMap(function (e) {
+            : Ge.flatMap(function (e) {
                 return e.toMinor == null ? [] : [String(e.toMinor)];
               }).join(","),
-        tt = p(
+        nt = p(
           function () {
-            var e = babelHelpers.extends({}, Qe, {
-              attempt: te,
-              field: Y,
-              form: J,
+            var e = babelHelpers.extends({}, Xe, {
+              attempt: ne,
+              field: J,
+              form: Z,
             });
             return (
-              Je != null && (e.from = Je),
-              Ze != null && (e.requested = Ze),
-              et != null && et !== "" && (e.requested_options = et),
+              Ze != null && (e.from = Ze),
+              et != null && (e.requested = et),
+              tt != null && tt !== "" && (e.requested_options = tt),
               e
             );
           },
-          [te, Y, J, et, Je, Ze, Qe],
+          [ne, J, Z, tt, Ze, et, Xe],
         );
       d(
         function () {
-          if (!(!je || Ge.current || Ke)) {
+          if (!(!Ke || ze.current || Qe)) {
             var e = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway();
             if (e.status === "OK") {
-              Ge.current = !0;
+              ze.current = !0;
               var t = b(e.gateway);
-              ((ze.current = e.gateway.form === J ? t : null),
+              ((je.current = e.gateway.form === Z ? t : null),
                 o("LWIMAIBACopilotEventLog").logLWIMAIBACopilotEvent(
                   "maiba_copilot_apply_rendered",
                   babelHelpers.extends({}, t, {
                     action: "render",
                     conversationID: C,
-                    extra_data: tt,
+                    extra_data: nt,
                   }),
                 ));
             }
           }
         },
-        [C, J, je, Ke, tt],
+        [C, Z, Ke, Qe, nt],
       );
-      var nt = function () {
+      var rt = function () {
           var e = o("LWIMAIBAFormGateway").resolveLWIMAIBAFormGateway(),
             t =
-              e.status === "OK" && e.gateway.form === J
+              e.status === "OK" && e.gateway.form === Z
                 ? b(e.gateway)
-                : ze.current;
+                : je.current;
           t != null &&
             o("LWIMAIBACopilotEventLog").logLWIMAIBACopilotEvent(
               "maiba_copilot_apply_dismissed",
               babelHelpers.extends({}, t, {
                 conversationID: C,
-                extra_data: tt,
+                extra_data: nt,
               }),
             );
         },
-        rt = c == null ? void 0 : c.groupKey,
-        ot = (l = c == null ? void 0 : c.index) != null ? l : 0,
-        at = (c == null ? void 0 : c.isSelected) !== !1,
-        it = m(function (e) {
-          return Ne("apply", !1, V, !1, e);
-        }),
+        ot = c == null ? void 0 : c.groupKey,
+        at = (l = c == null ? void 0 : c.index) != null ? l : 0,
+        it = (c == null ? void 0 : c.isSelected) !== !1,
         lt = m(function (e) {
-          return Ne("undo", !1, V, !1, e);
+          return Me("apply", !1, H, !1, e);
         }),
-        st = m(function () {
-          (nt(),
-            o("MAIBALWIFormProposalForm").markLWIFormProposalDismissed(re, K),
-            ve("dismissed"));
+        st = m(function (e) {
+          return Me("undo", !1, H, !1, e);
+        }),
+        ut = m(function () {
+          (rt(),
+            o("MAIBALWIFormProposalForm").markLWIFormProposalDismissed(oe, Q),
+            Se("dismissed"));
         });
       return (
         d(
           function () {
-            if (!(rt == null || !qe || be === "dismissed"))
+            if (!(ot == null || !Ue || ve === "dismissed"))
               return (
                 o("MAIBALWIFormProposalGroup").registerLWIProposalGroupPress(
-                  rt,
-                  te,
                   ot,
-                  at ? it : null,
-                  st,
-                  J,
+                  ne,
+                  at,
+                  it ? lt : null,
+                  ut,
+                  Z,
                 ),
                 function () {
                   return o(
                     "MAIBALWIFormProposalGroup",
-                  ).unregisterLWIProposalGroupPress(rt, te, st);
+                  ).unregisterLWIProposalGroupPress(ot, ne, ut);
                 }
               );
           },
-          [te, qe, J, rt, at, be, ot],
+          [ne, Ue, Z, ot, it, ve, at],
         ),
         d(
           function () {
-            if (!(rt == null || !Ue))
+            if (!(ot == null || !Ve))
               return (
                 o("MAIBALWIFormProposalGroup").registerLWIProposalGroupUndo(
-                  rt,
-                  te,
                   ot,
-                  J,
-                  lt,
+                  ne,
+                  at,
+                  Z,
+                  st,
                 ),
                 function () {
                   return o(
                     "MAIBALWIFormProposalGroup",
-                  ).unregisterLWIProposalGroupUndo(rt, te, lt);
+                  ).unregisterLWIProposalGroupUndo(ot, ne, st);
                 }
               );
           },
-          [te, Ue, J, rt, ot],
+          [ne, Ve, Z, ot, at],
         ),
         u.jsx(r("MAIBALWIFormProposalCardView"), {
-          choices: c == null ? He : null,
-          command: ee,
-          isDismissed: be === "dismissed",
-          isDowngraded: U != null && V.mode === "direct",
-          isHandledEarlier: pe,
-          isPending: we,
-          isPressed: Se,
-          isUndoDisabled: oe,
+          choices: c == null ? Ge : null,
+          command: te,
+          isDismissed: ve === "dismissed",
+          isDowngraded: V != null && H.mode === "direct",
+          isHandledEarlier: _e,
+          isPending: Ae,
+          isPressed: Re,
+          isUndoDisabled: ae,
           onApply:
-            qe && c == null
+            Ue && c == null
               ? function () {
-                  (ye(function (e) {
+                  (Ce(function (e) {
                     return e.apply != null
                       ? e
                       : babelHelpers.extends({}, e, {
                           apply: { isChoice: !1 },
                         });
                   }),
-                    Ne("apply"));
+                    Me("apply"));
                 }
               : null,
           onSeeOtherOptions: function (t) {
             var e;
-            (nt(),
-              o("MAIBALWIFormProposalForm").markLWIFormProposalDismissed(re, K),
-              ve("dismissed"),
-              (e = Ie.current) == null || e.focus(),
+            (rt(),
+              o("MAIBALWIFormProposalForm").markLWIFormProposalDismissed(oe, Q),
+              Se("dismissed"),
+              (e = Te.current) == null || e.focus(),
               C != null &&
                 L({
                   externalConversationId: C,
@@ -910,41 +910,41 @@ __d(
                 }));
           },
           onUndo:
-            Ue && c == null && !Se
+            Ve && c == null && !Re
               ? function () {
-                  (ye(function (e) {
+                  (Ce(function (e) {
                     return e.undone != null
                       ? e
-                      : babelHelpers.extends({}, e, { undone: ce });
+                      : babelHelpers.extends({}, e, { undone: de });
                   }),
-                    Ne("undo"));
+                    Me("undo"));
                 }
               : null,
-          presses: c == null ? he : null,
-          preview: ie,
-          proposal: V,
-          refused: $e,
-          result: ce,
-          retry: Le,
+          presses: c == null ? ye : null,
+          preview: le,
+          proposal: H,
+          refused: Pe,
+          result: de,
+          retry: Ee,
           row:
             c == null
               ? null
               : {
-                  isCheckable: rt != null && (c.isLocked || qe),
-                  isChecked: at,
-                  isDisabled: c.isLocked || c.isRunning || be != null,
+                  isCheckable: ot != null && (c.isLocked || Ue),
+                  isChecked: it,
+                  isDisabled: c.isLocked || c.isRunning || ve != null,
                   isLast: c.isLast,
-                  isUndoOffered: rt != null && Ue,
+                  isUndoOffered: ot != null && Ve,
                   onToggle: c.onToggle,
                   receiptTarget: c.receiptTarget,
                 },
-          textRef: Ie,
-          timelineRef: Te,
+          textRef: Te,
+          timelineRef: De,
         })
       );
     }
-    F.displayName = F.name + " [from " + i.id + "]";
-    function O(e) {
+    O.displayName = O.name + " [from " + i.id + "]";
+    function B(e) {
       var t = e.attributesJson,
         n = e.row,
         r = n === void 0 ? null : n,
@@ -958,9 +958,9 @@ __d(
         ((a.field === "duration_days" || a.field === "start_date") &&
           !o("LWIMAIBACopilotGating").isCopilotEntryEnabled())
         ? null
-        : u.jsx(F, { proposal: a, row: r }, t);
+        : u.jsx(O, { proposal: a, row: r }, t);
     }
-    ((O.displayName = O.name + " [from " + i.id + "]"), (l.default = O));
+    ((B.displayName = B.name + " [from " + i.id + "]"), (l.default = B));
   },
   98,
 );

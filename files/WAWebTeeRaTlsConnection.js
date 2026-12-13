@@ -241,8 +241,7 @@ __d(
         a.binaryType = "arraybuffer";
         var i = null,
           l = function () {
-            (r("vulture")("nSy2xNeY8_iJ4UPisS6QSY2VVhE="),
-              i != null && self.clearTimeout(i),
+            (i != null && self.clearTimeout(i),
               a.removeEventListener("open", s),
               a.removeEventListener("error", u),
               a.removeEventListener("close", c));
@@ -251,9 +250,7 @@ __d(
             (r("vulture")("hMqjgfwRdh5x6MN3y0CTkA9tOQE="), l(), n(a));
           },
           u = function (t) {
-            (r("vulture")("DfPDBBKz2Y3UguYuAN8gEm4-2VQ="),
-              l(),
-              o(r("err")("RA-TLS WebSocket open failed")));
+            (l(), o(r("err")("RA-TLS WebSocket open failed")));
           },
           c = function (t) {
             (r("vulture")("dzTyTjKzLuqvbll578jytu701nU="), l(), o(O(t)));
@@ -525,18 +522,15 @@ __d(
       }
     }
     function W(e) {
-      return (
-        r("vulture")("Ns0V1JtATt1fhoe6I_osHWmV-QI="),
-        e == null
-          ? null
-          : {
-              binaryType: e.binaryType,
-              bufferedAmount: e.bufferedAmount,
-              readyState: e.readyState,
-              readyStateName: ee(e.readyState),
-              url: v,
-            }
-      );
+      return e == null
+        ? null
+        : {
+            binaryType: e.binaryType,
+            bufferedAmount: e.bufferedAmount,
+            readyState: e.readyState,
+            readyStateName: ee(e.readyState),
+            url: v,
+          };
     }
     function q(e) {
       return (

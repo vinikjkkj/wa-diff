@@ -629,7 +629,10 @@ __d(
         ).getNewsletterContextForForwardedMsg(e)),
         (d.forwardedAiBotMessageInfo = o(
           "WAWebGetAiBotContextForForwardedMsg",
-        ).getAiBotContextForForwardedMsg(e)),
+        ).getAiBotContextForForwardedMsg(
+          e,
+          m ? o("WAWebMsgType").MSG_TYPE.CHAT : e.type,
+        )),
         !(
           ((a = e.id.remote) != null && a.isBot()) ||
           ((i = e.mentionedJidList) == null

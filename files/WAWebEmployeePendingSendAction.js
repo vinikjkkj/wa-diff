@@ -66,10 +66,10 @@ __d(
           );
           return;
         }
-        var u = e.claimed != null ? e.claimed.source : await z(e, n);
+        var u = e.claimed != null ? e.claimed.source : await j(e, n);
         if (u === void 0) return;
         l = !0;
-        var c = j(t, a, n);
+        var c = K(t, a, n);
         if (c != null) {
           o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
             p,
@@ -92,10 +92,10 @@ __d(
           "pending_action_done",
         ),
           o("WAWebToastManager").ToastManager.open(
-            m.jsx(o("WAWebToast.react").Toast, { msg: K(u) }),
+            m.jsx(o("WAWebToast.react").Toast, { msg: Q(u) }),
           ));
       } catch (e) {
-        Q(i, l ? "send_error" : "claim_error", e);
+        X(i, l ? "send_error" : "claim_error", e);
       }
     }
     async function L(e, t, n, r, a) {
@@ -133,7 +133,7 @@ __d(
             m.jsx(o("WAWebToast.react").Toast, { msg: N(i) }),
           ));
       } catch (e) {
-        Q(s, "send_error", e);
+        X(s, "send_error", e);
       } finally {
         u && o("WAWebEmployeePendingActionBusy").releaseTab(e.nonce);
       }
@@ -157,7 +157,7 @@ __d(
           .sendLogs("employee-pending-group-message-no-chat");
         return;
       }
-      var m = U(d),
+      var m = V(d),
         _ = T(i != null ? i : d.title());
       if (m.text !== "" && m.text !== s) {
         $(D(_, i != null));
@@ -197,7 +197,7 @@ __d(
     function I(e, t) {
       var n = o("WAWebChatCollection").ChatCollection.get(e);
       if (n == null) return !1;
-      var r = U(n);
+      var r = V(n);
       return r.text === "" && (r.isComposerOpen || n.draftMessage !== t);
     }
     function T(e) {
@@ -250,14 +250,14 @@ __d(
             return s(!1);
           }, t);
         n.addEventListener("abort", u);
-        var m = e.current().find(F);
+        var m = e.current().find(O);
         if (m != null) {
           var p;
           c((p = m.t) != null ? p : 0);
           return;
         }
         l = e.onAdd(function (e) {
-          if (F(e)) {
+          if (O(e)) {
             var t;
             c((t = e.t) != null ? t : 0);
           }
@@ -273,18 +273,33 @@ __d(
       return t.readText() !== "" ||
         (t.fill(e, n), !(await t.waitForText(e, y, n)))
         ? "edited"
-        : X(e)
+        : Y(e)
           ? (await r(C, n))
-            ? j(t, e, n)
+            ? K(t, e, n)
             : n.aborted
               ? "edited"
               : "timeout"
           : "not_plain_text";
     }
-    function w(e, t, n, r, o) {
-      return e.existingGroupName == null ? P(t, r, o) : A(n, r, o);
+    function w(e) {
+      return {
+        current: function () {
+          return e.msgs.getModelsArray();
+        },
+        onAdd: function (n) {
+          return (
+            e.msgs.on("add", n),
+            function () {
+              e.msgs.off("add", n);
+            }
+          );
+        },
+      };
     }
-    function A(e, t, n) {
+    function A(e, t, n, r, o) {
+      return e.existingGroupName == null ? P(t, r, o) : F(n, r, o);
+    }
+    function F(e, t, n) {
       return new Promise(function (r) {
         if (n.aborted) {
           r(!1);
@@ -316,17 +331,17 @@ __d(
         l();
       });
     }
-    function F(e) {
+    function O(e) {
       return (
         e.type === o("WAWebMsgType").MSG_TYPE.GP2 && e.subtype === "create"
       );
     }
-    async function O(e, t, n, r) {
+    async function B(e, t, n, r) {
       r === void 0 && (r = Date.now());
       var a = !1,
         i = !1;
       try {
-        if (W(e.phone)) {
+        if (q(e.phone)) {
           o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
             p,
             "port",
@@ -334,13 +349,13 @@ __d(
           );
           return;
         }
-        var l = await z(
+        var l = await j(
           babelHelpers.extends({}, e, { transport: "port" }),
           null,
           r,
         );
         if (l === void 0) return;
-        if (((a = !0), W(e.phone))) {
+        if (((a = !0), q(e.phone))) {
           o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
             p,
             "port",
@@ -359,12 +374,12 @@ __d(
           (i = !0));
       } catch (t) {
         (o("WAWebEmployeePendingActionStore").takePendingSendAction(e.nonce),
-          Q("port", a ? "send_error" : "claim_error", t));
+          X("port", a ? "send_error" : "claim_error", t));
       } finally {
         (i || o("WAWebEmployeePendingActionBusy").releaseTab(e.nonce), t(i));
       }
     }
-    function B(e, t) {
+    function W(e, t) {
       var n = { chatId: e, readText: t };
       return (
         (h = n),
@@ -373,16 +388,16 @@ __d(
         }
       );
     }
-    function W(e) {
+    function q(e) {
       var t = o("WAWebChatCollection").ChatCollection.getLatestChatForWid(
         o("WAWebWidFactory").createUserWidOrThrow(e + "@c.us"),
       );
-      return t != null && q(t);
-    }
-    function q(e) {
-      return U(e).text !== "";
+      return t != null && U(t);
     }
     function U(e) {
+      return V(e).text !== "";
+    }
+    function V(e) {
       var t,
         n,
         r = h;
@@ -396,13 +411,13 @@ __d(
             isComposerOpen: !1,
           };
     }
-    function V(e, t) {
+    function H(e, t) {
       return (
         e.claimed == null &&
         o("WAWebEmployeePendingDraftSnapshot").hadDraftBeforeLink(t)
       );
     }
-    async function H(e, t, n) {
+    async function G(e, t, n) {
       (await Promise.resolve(),
         !(t.aborted || !n()) &&
           (o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
@@ -412,18 +427,18 @@ __d(
           ),
           o("WAWebEmployeePendingActionBusy").releaseTab(e.nonce)));
     }
-    function G(e, t) {
+    function z(e, t) {
       if (!e.isRegularUser()) return !1;
       var n = o("WAWebLidMigrationUtils").toPn(e);
       return n != null && !n.isLid() && n.user === t;
     }
-    async function z(e, t, n) {
+    async function j(e, t, n) {
       var r,
         a = e.nonce,
         i = e.phone,
         l = e.text,
         s = e.transport;
-      if (!X(l)) {
+      if (!Y(l)) {
         o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
           p,
           s,
@@ -450,7 +465,7 @@ __d(
           kind: "send",
           nonce: a,
           recipient: "+" + i,
-          textSha256: await Z(l),
+          textSha256: await ee(l),
         },
         d =
           n != null
@@ -492,7 +507,7 @@ __d(
         (r = m.source) != null ? r : null
       );
     }
-    function j(e, t, n) {
+    function K(e, t, n) {
       return n.aborted ||
         !e.isChatActive() ||
         e.hasQuotedMsg() ||
@@ -500,14 +515,14 @@ __d(
         ? "edited"
         : null;
     }
-    function K(e) {
+    function Q(e) {
       return e === "calendar"
         ? s._(/*BTDS*/ "")
         : e === "dialog" || e === "profile"
           ? s._(/*BTDS*/ "")
           : s._(/*BTDS*/ "");
     }
-    function Q(e, t, n) {
+    function X(e, t, n) {
       (o("WALogger")
         .ERROR(
           c ||
@@ -519,19 +534,19 @@ __d(
         .sendLogs("employee-pending-send-failed"),
         o("WAWebEmployeePendingActionUsage").logPendingActionFallback(p, e, t));
     }
-    function X(e) {
+    function Y(e) {
       var t = Array.from(e);
       return (
         t.length > 0 &&
         t.length <= _ &&
-        !t.some(Y) &&
+        !t.some(J) &&
         o("WAWebSlashCommandsInput").parseSlashCommandInput(
           e,
           o("WAWebSlashCommandsRegistry").SLASH_COMMANDS,
         ) == null
       );
     }
-    function Y(e) {
+    function J(e) {
       var t,
         n = (t = e.codePointAt(0)) != null ? t : 0,
         r = (n < 32 && n !== f && n !== g) || (n >= 127 && n <= 159),
@@ -539,11 +554,11 @@ __d(
         a = n >= 8294 && n <= 8297;
       return r || o || a;
     }
-    function J(e, t) {
+    function Z(e, t) {
       var n;
       return e.id.fromMe && e.local === !0 && ((n = e.t) != null ? n : 0) >= t;
     }
-    async function Z(e) {
+    async function ee(e) {
       var t = await window.crypto.subtle.digest(
         "SHA-256",
         new TextEncoder().encode(e),
@@ -552,22 +567,25 @@ __d(
         return e.toString(16).padStart(2, "0");
       }).join("");
     }
-    ((l.runPendingSend = S),
+    ((l.GROUP_READY_TIMEOUT_MS = C),
+      (l.runPendingSend = S),
       (l.runGroupFirstMessage = L),
       (l.keepGroupMessageAsDraft = E),
       (l.shortenGroupName = T),
       (l.getDraftKeptText = D),
       (l.waitForCreatedCard = P),
-      (l.waitForGroupReady = w),
-      (l.waitForLoadedHistory = A),
-      (l.runDeliveredSend = O),
-      (l.registerActiveComposer = B),
-      (l.hasDraftInChat = q),
-      (l.refusesLinkSendOverDraft = V),
-      (l.refuseLinkSendOverDraft = H),
-      (l.isPendingSendChatId = G),
-      (l.isComposerSend = J),
-      (l.sha256Hex = Z));
+      (l.getGroupChatMsgs = w),
+      (l.waitForGroupReady = A),
+      (l.waitForLoadedHistory = F),
+      (l.runDeliveredSend = B),
+      (l.registerActiveComposer = W),
+      (l.hasDraftInChat = U),
+      (l.refusesLinkSendOverDraft = H),
+      (l.refuseLinkSendOverDraft = G),
+      (l.isPendingSendChatId = z),
+      (l.isPlainMessageText = Y),
+      (l.isComposerSend = Z),
+      (l.sha256Hex = ee));
   },
   226,
 );

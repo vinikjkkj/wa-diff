@@ -565,7 +565,10 @@ __d(
           }
         },
         rejectCallWithEndReason: async function (t) {
-          o("WAWebVoipLobbyEntryPointStore").resetLobbyEntryPoint();
+          o("WAWebVoipLobbyEntryPointStore").resetLobbyEntryPointOnReject(
+            o("WAWebVoipLocalCallStateStore").getLocalCallState() ===
+              o("WAWebVoipWaCallEnums").CallState.Rejoining,
+          );
           var e = await l;
           try {
             e.rejectCallWithEndReason(t);

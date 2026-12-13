@@ -44,6 +44,7 @@ __d(
       S = {
         NackCallerCountry: 401,
         NackCallerNotEnabled: 403,
+        NackCallNotFound: 404,
         NackCalleeCountry: 405,
         NackCalleePlatform: 406,
         NackUnknownReason: 409,
@@ -244,16 +245,18 @@ __d(
       }
     }
     x.displayName = x.name + " [from " + i.id + "]";
-    async function $() {
+    async function $(e) {
       o("WALogger").LOG(
         g ||
           (g = babelHelpers.taggedTemplateLiteralLoose([
-            "voip: handleLobbyNacked: ending call",
+            "voip: handleLobbyNacked: ending call, errorCode: ",
+            "",
           ])),
+        String(e),
       );
-      var e = await o("WAWebVoipStackInterface").getVoipStackInterface();
-      (e != null && e.type === "web"
-        ? await e.endCall(
+      var t = await o("WAWebVoipStackInterface").getVoipStackInterface();
+      (t != null && t.type === "web"
+        ? await t.endCall(
             o("WAWebVoipSignalingEnums").EndCallReason.Unknown,
             !0,
           )
@@ -263,9 +266,16 @@ __d(
           callEnded: !0,
           surveyInteracted: !1,
         }),
-        R(s._(/*BTDS*/ "")));
+        R(P(e)));
     }
-    async function P() {
+    function P(e) {
+      return e === S.NackCallNotFound &&
+        o("WAWebVoipGatingUtils").isEndedCallJoinGuardEnabled()
+        ? s._(/*BTDS*/ "")
+        : s._(/*BTDS*/ "");
+    }
+    P.displayName = P.name + " [from " + i.id + "]";
+    async function N() {
       o("WALogger").LOG(
         h ||
           (h = babelHelpers.taggedTemplateLiteralLoose([
@@ -286,7 +296,7 @@ __d(
         }),
         R(s._(/*BTDS*/ "")));
     }
-    function N(e) {
+    function M(e) {
       o("WALogger").LOG(
         y ||
           (y = babelHelpers.taggedTemplateLiteralLoose([
@@ -314,7 +324,7 @@ __d(
         s._(/*BTDS*/ ""),
       );
     }
-    function M(e) {
+    function w(e) {
       var t;
       try {
         t = o("WAWebWidFactory").createWid(e);
@@ -341,9 +351,9 @@ __d(
       (l.handleCallOfferNacked = I),
       (l.handleCallLinkNacked = D),
       (l.handleLobbyNacked = $),
-      (l.handleLobbyTimeout = P),
-      (l.showUserRemovedDialog = N),
-      (l.showParticipantRemovedToast = M));
+      (l.handleLobbyTimeout = N),
+      (l.showUserRemovedDialog = M),
+      (l.showParticipantRemovedToast = w));
   },
   226,
 );

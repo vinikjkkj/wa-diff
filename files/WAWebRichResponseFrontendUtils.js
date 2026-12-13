@@ -1,1 +1,30 @@
-__d("WAWebRichResponseFrontendUtils",["WAWebBotTypes","WAWebForwardedBotMessageUtils","WAWebGetPlainTextFromBotMsg","WAWebMsgType"],function(t,n,r,o,a,i,l){function e(e){return e.botEditType===o("WAWebBotTypes").BotMsgEditType.FIRST||e.botEditType===o("WAWebBotTypes").BotMsgEditType.INNER||o("WAWebForwardedBotMessageUtils").isMaskedForwardedBotCopy(e)?!1:u(e)}function s(e){return e.type===o("WAWebMsgType").MSG_TYPE.RICH_RESPONSE&&o("WAWebForwardedBotMessageUtils").isMaskedForwardedBotCopy(e)}function u(e){var t=o("WAWebGetPlainTextFromBotMsg").getPlainTextFromBotMsg(e);return t!=null&&t.trim().length>0}l.canReplyRichResponse=e,l.isHiddenForwardedRichResponse=s,l.botMsgHasExtractableText=u},98);
+__d(
+  "WAWebRichResponseFrontendUtils",
+  [
+    "WAWebBotTypes",
+    "WAWebForwardedBotMessageUtils",
+    "WAWebFrontendMsgGetters",
+    "WAWebGetPlainTextFromBotMsg",
+  ],
+  function (t, n, r, o, a, i, l) {
+    function e(e) {
+      return e.botEditType === o("WAWebBotTypes").BotMsgEditType.FIRST ||
+        e.botEditType === o("WAWebBotTypes").BotMsgEditType.INNER
+        ? !1
+        : u(e);
+    }
+    function s(t) {
+      return o("WAWebForwardedBotMessageUtils").isMaskedForwardedBotCopy(t)
+        ? !1
+        : o("WAWebFrontendMsgGetters").getAsRichResponse(t) == null || e(t);
+    }
+    function u(e) {
+      var t = o("WAWebGetPlainTextFromBotMsg").getPlainTextFromBotMsg(e);
+      return t != null && t.trim().length > 0;
+    }
+    ((l.canReplyRichResponse = e),
+      (l.canQuoteBotContent = s),
+      (l.botMsgHasExtractableText = u));
+  },
+  98,
+);

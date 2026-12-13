@@ -1081,7 +1081,10 @@ __d(
                 }));
             },
             rejectCallWithEndReason: async function (t) {
-              (o("WAWebVoipLobbyEntryPointStore").resetLobbyEntryPoint(),
+              (o("WAWebVoipLobbyEntryPointStore").resetLobbyEntryPointOnReject(
+                o("WAWebVoipLocalCallStateStore").getLocalCallState() ===
+                  o("WAWebVoipWaCallEnums").CallState.Rejoining,
+              ),
                 await he("rejectCallWithEndReason", { endReason: t }));
             },
           },

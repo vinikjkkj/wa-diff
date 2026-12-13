@@ -36,22 +36,23 @@ __d(
       b,
       v,
       S,
-      R = [],
-      L = 2e3,
-      E = "busy",
-      k = 5e3,
-      I = null,
+      R,
+      L = [],
+      E = 2e3,
+      k = "busy",
+      I = 5e3,
       T = null,
-      D = new Set();
-    function x() {
-      (T != null && (window.clearTimeout(T), (T = null)),
-        I != null &&
-          (window.clearTimeout(I),
-          (I = null),
+      D = null,
+      x = new Set();
+    function $() {
+      (D != null && (window.clearTimeout(D), (D = null)),
+        T != null &&
+          (window.clearTimeout(T),
+          (T = null),
           o("WAWebBackendApi").frontendFireAndForget("stopBusyTone", {})),
-        D.clear());
+        x.clear());
     }
-    async function $(t) {
+    async function P(t) {
       var n = r("nullthrows")(
           await o("WAWebVoipStackInterface").getVoipStackInterface(),
         ),
@@ -102,9 +103,9 @@ __d(
                       return e.participant.toString();
                     })) != null
               ? s
-              : R,
+              : L,
           m = d.some(function (e) {
-            return !D.has(e);
+            return !x.has(e);
           });
         if (m) {
           var p = await n.getCallInfo();
@@ -114,11 +115,11 @@ __d(
             f &&
               _.videoEnabled &&
               (d.forEach(function (e) {
-                return D.add(e);
+                return x.add(e);
               }),
-              T != null && window.clearTimeout(T),
-              (T = window.setTimeout(function () {
-                ((T = null),
+              D != null && window.clearTimeout(D),
+              (D = window.setTimeout(function () {
+                ((D = null),
                   n.broadcastVideoState().catch(function (t) {
                     o("WALogger")
                       .WARN(
@@ -129,15 +130,15 @@ __d(
                       )
                       .catching(r("getErrorSafe")(t));
                   }));
-              }, L)));
+              }, E)));
           }
         }
       }
     }
-    var P = 50,
-      N = o("WAThrottle").throttle(
+    var N = 50,
+      M = o("WAThrottle").throttle(
         function () {
-          A().catch(function (e) {
+          F().catch(function (e) {
             o("WALogger")
               .ERROR(
                 s ||
@@ -149,15 +150,15 @@ __d(
               .sendLogs("voip-grid-ranking-dispatch-failed");
           });
         },
-        P,
+        N,
         { leading: !0, trailing: !0 },
       ),
-      M = 0;
-    function w() {
-      N();
+      w = 0;
+    function A() {
+      M();
     }
-    async function A() {
-      var e = ++M,
+    async function F() {
+      var e = ++w,
         t = r("nullthrows")(
           await o("WAWebVoipStackInterface").getVoipStackInterface(),
         );
@@ -167,7 +168,7 @@ __d(
           details: "grid_ranking",
         });
         var n = await t.getCallInfo();
-        if (n !== "" && e === M) {
+        if (n !== "" && e === w) {
           var a = t.parsers.parseCallInfo(n);
           o("WAWebBackendApi").frontendFireAndForget(
             "handleCallGridRankingChanged",
@@ -176,7 +177,7 @@ __d(
         }
       }
     }
-    async function F(e) {
+    async function O(e) {
       var t = r("nullthrows")(
         await o("WAWebVoipStackInterface").getVoipStackInterface(),
       );
@@ -188,7 +189,7 @@ __d(
         );
       }
     }
-    async function O(e) {
+    async function B(e) {
       var t = r("nullthrows")(
         await o("WAWebVoipStackInterface").getVoipStackInterface(),
       );
@@ -200,7 +201,7 @@ __d(
         );
       }
     }
-    async function B(e) {
+    async function W(e) {
       var t = r("nullthrows")(
         await o("WAWebVoipStackInterface").getVoipStackInterface(),
       );
@@ -228,7 +229,7 @@ __d(
         );
       }
     }
-    async function W(e) {
+    async function q(e) {
       var t = r("nullthrows")(
         await o("WAWebVoipStackInterface").getVoipStackInterface(),
       );
@@ -243,7 +244,7 @@ __d(
           ));
       }
     }
-    async function q(e) {
+    async function U(e) {
       var t = r("nullthrows")(
         await o("WAWebVoipStackInterface").getVoipStackInterface(),
       );
@@ -292,18 +293,39 @@ __d(
             .sendLogs("voip-refresh-group-info-on-mismatch-windows");
         }
     }
-    function U() {
+    function V(e) {
       (o("WAWebCoreActionsODS").logCallGroupJoinError(),
-        o("WAWebBackendApi").frontendFireAndForget("handleLobbyNacked", {}));
+        o("WAWebBackendApi").frontendFireAndForget("handleLobbyNacked", {
+          errorCode: H(e),
+        }));
     }
-    function V() {
+    function H(e) {
+      try {
+        var t,
+          n = (t = JSON.parse(e)) == null ? void 0 : t.error_code;
+        return typeof n == "number" ? n : null;
+      } catch (e) {
+        return (
+          o("WALogger")
+            .WARN(
+              m ||
+                (m = babelHelpers.taggedTemplateLiteralLoose([
+                  "voip: handleLobbyNacked: malformed payload",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e)),
+          null
+        );
+      }
+    }
+    function G() {
       (o("WAWebCoreActionsODS").logCallGroupJoinError(),
         o("WAWebBackendApi").frontendFireAndForget("handleLobbyTimeout", {}));
     }
-    async function H() {
+    async function z() {
       o("WAWebBackendApi").frontendFireAndForget("handleWaitingRoomDenied", {});
     }
-    async function G() {
+    async function j() {
       var e = r("nullthrows")(
         await o("WAWebVoipStackInterface").getVoipStackInterface(),
       );
@@ -328,15 +350,15 @@ __d(
         );
       }
     }
-    async function z(e) {
+    async function K(e) {
       var t = r("nullthrows")(
         await o("WAWebVoipStackInterface").getVoipStackInterface(),
       );
       if (t.type === "web") {
         var n = t.parsers.parseCallRejectReceivedData(e);
         o("WALogger").LOG(
-          m ||
-            (m = babelHelpers.taggedTemplateLiteralLoose([
+          p ||
+            (p = babelHelpers.taggedTemplateLiteralLoose([
               "voip: handleCallRejectReceived: callId=",
               ", reason=",
               "",
@@ -347,8 +369,8 @@ __d(
         var a = await t.getCallInfo();
         if (a === "") {
           (o("WALogger").LOG(
-            p ||
-              (p = babelHelpers.taggedTemplateLiteralLoose([
+            _ ||
+              (_ = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: handleCallRejectReceived: no call info, ending",
               ])),
           ),
@@ -362,34 +384,34 @@ __d(
           l = i.isGroupCall === !0;
         if (l) {
           o("WALogger").LOG(
-            _ ||
-              (_ = babelHelpers.taggedTemplateLiteralLoose([
+            f ||
+              (f = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: handleCallRejectReceived: skip endCall (group)",
               ])),
           );
           return;
         }
-        if (n.reason === E) {
+        if (n.reason === k) {
           (o("WALogger").LOG(
-            f ||
-              (f = babelHelpers.taggedTemplateLiteralLoose([
+            g ||
+              (g = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: handleCallRejectReceived: peer busy, showing busy UI",
               ])),
           ),
             o("WAWebBackendApi").frontendFireAndForget("setPeerBusy", {}),
             o("WAWebBackendApi").frontendFireAndForget("playBusyTone", {}),
-            I != null && window.clearTimeout(I));
+            T != null && window.clearTimeout(T));
           var s = n.callId;
-          I = window.setTimeout(function () {
-            ((I = null),
+          T = window.setTimeout(function () {
+            ((T = null),
               o("WAWebBackendApi").frontendFireAndForget("stopBusyTone", {}),
               (async function () {
                 try {
                   var e = await t.getCallInfo();
                   if (e === "") {
                     o("WALogger").LOG(
-                      g ||
-                        (g = babelHelpers.taggedTemplateLiteralLoose([
+                      h ||
+                        (h = babelHelpers.taggedTemplateLiteralLoose([
                           "voip: handleCallRejectReceived: no active call at busy timeout, skipping endCall for callId=",
                           "",
                         ])),
@@ -400,8 +422,8 @@ __d(
                   var n = t.parsers.parseCallInfo(e).callId;
                   if (n !== s) {
                     o("WALogger").LOG(
-                      h ||
-                        (h = babelHelpers.taggedTemplateLiteralLoose([
+                      y ||
+                        (y = babelHelpers.taggedTemplateLiteralLoose([
                           "voip: handleCallRejectReceived: active call changed, skipping endCall for callId=",
                           "",
                         ])),
@@ -410,8 +432,8 @@ __d(
                     return;
                   }
                   (o("WALogger").LOG(
-                    y ||
-                      (y = babelHelpers.taggedTemplateLiteralLoose([
+                    C ||
+                      (C = babelHelpers.taggedTemplateLiteralLoose([
                         "voip: handleCallRejectReceived: busy tone timeout, ending callId=",
                         "",
                       ])),
@@ -424,8 +446,8 @@ __d(
                 } catch (e) {
                   o("WALogger")
                     .ERROR(
-                      C ||
-                        (C = babelHelpers.taggedTemplateLiteralLoose([
+                      b ||
+                        (b = babelHelpers.taggedTemplateLiteralLoose([
                           "voip: handleCallRejectReceived: busy timeout callback failed",
                         ])),
                     )
@@ -433,21 +455,21 @@ __d(
                     .sendLogs("voip-busy-timeout-failed");
                 }
               })());
-          }, k);
+          }, I);
           return;
         }
         await t.endCall(o("WAWebVoipSignalingEnums").EndCallReason.Unknown, !1);
       }
     }
-    async function j(e) {
+    async function Q(e) {
       var t = r("nullthrows")(
         await o("WAWebVoipStackInterface").getVoipStackInterface(),
       );
       if (t.type === "web") {
         var n = t.parsers.parseCallFatalData(e);
         (o("WALogger").LOG(
-          b ||
-            (b = babelHelpers.taggedTemplateLiteralLoose([
+          v ||
+            (v = babelHelpers.taggedTemplateLiteralLoose([
               "voip: handleCallFatal: reason_code=",
               "",
             ])),
@@ -467,7 +489,7 @@ __d(
         await t.endCall(a, !0);
       }
     }
-    async function K(e) {
+    async function X(e) {
       var t = r("nullthrows")(
         await o("WAWebVoipStackInterface").getVoipStackInterface(),
       );
@@ -480,7 +502,7 @@ __d(
           !1,
         ));
     }
-    async function Q(e) {
+    async function Y(e) {
       var t = r("nullthrows")(
         await o("WAWebVoipStackInterface").getVoipStackInterface(),
       );
@@ -498,7 +520,7 @@ __d(
           ));
       }
     }
-    async function X(e) {
+    async function J(e) {
       var t = r("nullthrows")(
         await o("WAWebVoipStackInterface").getVoipStackInterface(),
       );
@@ -514,7 +536,7 @@ __d(
           o("WAWebVoipP2PConnectionManager").handleRemoteCandidate(a);
       }
     }
-    async function Y(e) {
+    async function Z(e) {
       var t = r("nullthrows")(
         await o("WAWebVoipStackInterface").getVoipStackInterface(),
       );
@@ -526,7 +548,7 @@ __d(
         );
       }
     }
-    async function J(e) {
+    async function ee(e) {
       var t = r("nullthrows")(
         await o("WAWebVoipStackInterface").getVoipStackInterface(),
       );
@@ -537,8 +559,8 @@ __d(
             i = n.removerJid,
             l = (a = i == null ? void 0 : i.toString()) != null ? a : null;
           (o("WALogger").LOG(
-            v ||
-              (v = babelHelpers.taggedTemplateLiteralLoose([
+            S ||
+              (S = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: User was removed from call by ",
                 "",
               ])),
@@ -555,8 +577,8 @@ __d(
         } else {
           var s = n.removeeJid;
           (o("WALogger").LOG(
-            S ||
-              (S = babelHelpers.taggedTemplateLiteralLoose([
+            R ||
+              (R = babelHelpers.taggedTemplateLiteralLoose([
                 "voip: Participant ",
                 " was removed from call",
               ])),
@@ -569,25 +591,25 @@ __d(
         }
       }
     }
-    ((l.resetCallLinkHandlerState = x),
-      (l.handleGroupInfoChanged = $),
-      (l.handleCallGridRankingChanged = w),
-      (l.handleRxTrafficStateForPeerChanged = F),
-      (l.handleNetHealthStatusChanged = O),
-      (l.handleCallLinkStateChanged = B),
-      (l.handleCallLinkNacked = W),
-      (l.handleCallOfferNacked = q),
-      (l.handleLobbyNacked = U),
-      (l.handleLobbyTimeout = V),
-      (l.handleWaitingRoomDenied = H),
-      (l.handleWaitingRoomStateChanged = G),
-      (l.handleCallRejectReceived = z),
-      (l.handleCallFatal = j),
-      (l.handleRTCPByeReceived = K),
-      (l.handleRelayBindsFailed = Q),
-      (l.handleP2PTransportUpdate = X),
-      (l.handleGroupCallReminder = Y),
-      (l.handleUserRemoved = J));
+    ((l.resetCallLinkHandlerState = $),
+      (l.handleGroupInfoChanged = P),
+      (l.handleCallGridRankingChanged = A),
+      (l.handleRxTrafficStateForPeerChanged = O),
+      (l.handleNetHealthStatusChanged = B),
+      (l.handleCallLinkStateChanged = W),
+      (l.handleCallLinkNacked = q),
+      (l.handleCallOfferNacked = U),
+      (l.handleLobbyNacked = V),
+      (l.handleLobbyTimeout = G),
+      (l.handleWaitingRoomDenied = z),
+      (l.handleWaitingRoomStateChanged = j),
+      (l.handleCallRejectReceived = K),
+      (l.handleCallFatal = Q),
+      (l.handleRTCPByeReceived = X),
+      (l.handleRelayBindsFailed = Y),
+      (l.handleP2PTransportUpdate = J),
+      (l.handleGroupCallReminder = Z),
+      (l.handleUserRemoved = ee));
   },
   98,
 );

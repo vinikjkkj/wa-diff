@@ -608,6 +608,11 @@ __d(
     function We() {
       return x() && r("justknobx")._("4943");
     }
+    function qe() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "web_voip_ended_call_join_guard",
+      );
+    }
     ((l.isWebKitBrowser = b),
       (l.shouldUsePortalModeForSafari = S),
       (l.shouldUsePortalMode = R),
@@ -673,7 +678,8 @@ __d(
       (l.isDocPipEnabled = Fe),
       (l.isAutoPopoutVideoEnabled = Oe),
       (l.isAutoPopoutVideoBrowser = Be),
-      (l.areRichCallNotificationsEnabled = We));
+      (l.areRichCallNotificationsEnabled = We),
+      (l.isEndedCallJoinGuardEnabled = qe));
   },
   98,
 );

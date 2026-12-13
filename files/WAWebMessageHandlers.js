@@ -14,6 +14,7 @@ __d(
     "WAWebDisplayType",
     "WAWebFbtCommon",
     "WAWebForwardMessageFlowLoadable",
+    "WAWebForwardedBotMessageUtils",
     "WAWebFrontendChatGetters",
     "WAWebFrontendMsgGetters",
     "WAWebGetDisplayType",
@@ -24,7 +25,6 @@ __d(
     "WAWebMultiSelectBarConstants",
     "WAWebPathfinderQuotedMessage",
     "WAWebQuotedMessageUserJourneyLogger",
-    "WAWebRichResponseFrontendUtils",
     "WAWebStateUtils",
     "WAWebTimeSpentLoggingNavigation",
     "WDSButtonGroup.react",
@@ -100,7 +100,7 @@ __d(
       if (
         !(
           o("WAWebDeactivatedContactUtils").isDeactivatedChatReplyBlocked(e) ||
-          o("WAWebRichResponseFrontendUtils").isHiddenForwardedRichResponse(t)
+          o("WAWebForwardedBotMessageUtils").isMaskedForwardedBotCopy(t)
         )
       )
         if (

@@ -38,7 +38,6 @@ __d(
     "err",
     "getErrorSafe",
     "gkx",
-    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -456,8 +455,7 @@ __d(
         e.isAiHub() ||
         o("WAWebBotUtils").isBotChannelFBID(e) ||
         o("WAWebBotUtils").isWidTeeGroupMetaBotFbidWid(e) ||
-        e.isFbidBot() ||
-        (e.isPnBot() && r("justknobx")._("9207"))
+        e.isBot()
       );
     }
     function h() {

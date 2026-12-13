@@ -4,7 +4,9 @@ __d(
     "$InternalEnum",
     "WAAbortError",
     "WALogger",
+    "WAWebAlbumsHdCopies",
     "WAWebMediaTransferStages",
+    "WAWebMediaTypes",
     "WAWebMsgCollection",
     "WAWebMsgType",
     "WAWebWamEnumWebcRmrReasonCode",
@@ -13,30 +15,36 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = n("$InternalEnum").Mirrored(["Downloading", "NeedsDownload", "Done"]),
-      u = n("$InternalEnum").Mirrored(["Photos", "Videos", "Items"]);
+      s = n("$InternalEnum").Mirrored([
+        "Downloading",
+        "NeedsDownload",
+        "NeedsHdDownload",
+        "Done",
+      ]),
+      u = n("$InternalEnum").Mirrored([
+        "Photos",
+        "Videos",
+        "Items",
+        "HdPhotos",
+      ]);
     function c(e) {
-      var t = R(e);
-      return t.some(b)
+      var t = $(e),
+        n = o("WAWebAlbumsHdCopies").getAlbumDownloadHdCopies(t);
+      return t.some(E) || n.some(D)
         ? s.Downloading
-        : t.some(function (e) {
-              return o("WAWebMediaTransferStages").needsDownloadStage(
-                e.mediaData.mediaStage,
-              );
-            })
+        : t.some(I)
           ? s.NeedsDownload
-          : s.Done;
+          : n.some(I)
+            ? s.NeedsHdDownload
+            : s.Done;
     }
     function d(e) {
-      var t = S(e);
-      return {
-        count: t.length,
-        kind: v(t),
-        size: t.reduce(function (e, t) {
-          var n;
-          return e + ((n = t.mediaData.size) != null ? n : 0);
-        }, 0),
-      };
+      var t = R(e);
+      if (t.length === 0) {
+        var n = L(e);
+        return { count: n.length, kind: u.HdPhotos, size: T(n) };
+      }
+      return { count: t.length, kind: S(t), size: T(t) };
     }
     var m = new WeakMap(),
       p = new WeakMap();
@@ -59,20 +67,42 @@ __d(
             return e();
           }));
     }
-    function g(t) {
-      S(t).forEach(function (t) {
-        var n;
-        y(t);
-        var a = { cancelled: !1 };
-        (m.set(t, a),
-          (n = p.get(t)) == null ||
-            n.forEach(function (e) {
+    function g(e) {
+      C(R(e), "album-item-download-failed");
+    }
+    function h(e) {
+      C(L(e), "album-hd-copy-download-failed");
+    }
+    function y(e) {
+      var t = $(e),
+        n = o("WAWebAlbumsHdCopies")
+          .getAlbumDownloadHdCopies(t)
+          .filter(function (e) {
+            return (
+              e.mediaData.mediaStage !==
+              o("WAWebMediaTypes").MediaDataStage.PROGRESSIVE_READY
+            );
+          }),
+        r = [].concat(t.filter(k), n.filter(D));
+      [].concat(t, n).forEach(function (e) {
+        var t = b(e);
+        (t != null || r.includes(e)) && e.cancelDownload();
+      });
+    }
+    function C(t, n) {
+      t.forEach(function (t) {
+        var a;
+        b(t);
+        var i = { cancelled: !1 };
+        (m.set(t, i),
+          (a = p.get(t)) == null ||
+            a.forEach(function (e) {
               return e();
             }),
-          C(t, a)
+          v(t, i)
             .catch(function (t) {
-              var n = r("getErrorSafe")(t);
-              n.name !== o("WAAbortError").ABORT_ERROR &&
+              var a = r("getErrorSafe")(t);
+              a.name !== o("WAAbortError").ABORT_ERROR &&
                 o("WALogger")
                   .ERROR(
                     e ||
@@ -80,29 +110,19 @@ __d(
                         "[albums] failed to download an album item",
                       ])),
                   )
-                  .catching(n)
-                  .sendLogs("album-item-download-failed");
+                  .catching(a)
+                  .sendLogs(n);
             })
             .finally(function () {
-              m.get(t) === a && f(t);
+              m.get(t) === i && f(t);
             }));
       });
     }
-    function h(e) {
-      R(e).forEach(function (e) {
-        var t = y(e);
-        (t != null ||
-          o("WAWebMediaTransferStages").isDownloadingStage(
-            e.mediaData.mediaStage,
-          )) &&
-          e.cancelDownload();
-      });
-    }
-    function y(e) {
+    function b(e) {
       var t = m.get(e);
       return (t != null && ((t.cancelled = !0), f(e)), t);
     }
-    async function C(e, t) {
+    async function v(e, t) {
       if (
         (e.mediaObject != null &&
           (await e.mediaObject.getPendingProcess("fromDisk")),
@@ -117,13 +137,7 @@ __d(
           shouldThrowAbortError: !0,
         });
     }
-    function b(e) {
-      return (
-        m.has(e) ||
-        o("WAWebMediaTransferStages").isDownloadingStage(e.mediaData.mediaStage)
-      );
-    }
-    function v(e) {
+    function S(e) {
       return e.every(function (e) {
         return e.type === o("WAWebMsgType").MSG_TYPE.IMAGE;
       })
@@ -134,14 +148,57 @@ __d(
           ? u.Videos
           : u.Items;
     }
-    function S(e) {
-      return R(e).filter(function (e) {
-        return o("WAWebMediaTransferStages").needsDownloadStage(
-          e.mediaData.mediaStage,
-        );
-      });
-    }
     function R(e) {
+      return $(e).filter(I);
+    }
+    function L(e) {
+      return o("WAWebAlbumsHdCopies").getAlbumDownloadHdCopies($(e)).filter(I);
+    }
+    function E(e) {
+      return m.has(e) || k(e);
+    }
+    function k(e) {
+      return o("WAWebMediaTransferStages").isDownloadingStage(
+        e.mediaData.mediaStage,
+      );
+    }
+    function I(e) {
+      return o("WAWebMediaTransferStages").needsDownloadStage(
+        e.mediaData.mediaStage,
+      );
+    }
+    function T(e) {
+      var t = e.map(function (e) {
+        return e.mediaData.size;
+      });
+      return t.every(function (e) {
+        return e != null && e > 0;
+      })
+        ? t.reduce(function (e, t) {
+            return e + t;
+          }, 0)
+        : null;
+    }
+    function D(e) {
+      var t = e.mediaData.mediaStage;
+      return (
+        (E(e) || x(e)) &&
+        t !== o("WAWebMediaTypes").MediaDataStage.PROGRESSIVE_READY
+      );
+    }
+    function x(e) {
+      var t;
+      return (
+        e.mediaData.mediaStage ===
+          o("WAWebMediaTypes").MediaDataStage.PREPARING &&
+        ((t = e.mediaObject) == null
+          ? void 0
+          : t.getDownloadPromises().some(function (e) {
+              return e != null;
+            })) === !0
+      );
+    }
+    function $(e) {
       return r("compactMap")(e, function (e) {
         return o("WAWebMsgCollection").MsgCollection.get(e);
       });
@@ -152,7 +209,8 @@ __d(
       (l.getAlbumDownloadSummary = d),
       (l.subscribeToAlbumDownloadRequest = _),
       (l.downloadAlbumMedia = g),
-      (l.cancelAlbumDownloads = h));
+      (l.downloadAlbumHdMedia = h),
+      (l.cancelAlbumDownloads = y));
   },
   98,
 );

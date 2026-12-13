@@ -269,8 +269,7 @@ __d(
       (l.hasCustomFieldDraftErrors = u),
       (l.planCustomFieldEdits = c),
       (l.withSavedOptionKey = d),
-      (l.hasRemovedOptions = m),
-      (l.requiredDefaultFromDraft = p));
+      (l.hasRemovedOptions = m));
   },
   98,
 );

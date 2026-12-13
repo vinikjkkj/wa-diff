@@ -129,34 +129,34 @@ __d(
         updatedAtMs: a,
       };
     }
-    function L(e, t) {
+    function L(e, t, n) {
       if (e.status === "unconfirmed") return s;
-      var n = new Set(),
-        r = e.records
+      var r = new Set(),
+        o = e.records
           .filter(function (e) {
             var t = e.invite,
-              r = e.source,
-              o = S(r.groupJid, t.inviteId),
-              a = !n.has(o);
-            return (n.add(o), a);
+              n = e.source,
+              o = S(n.groupJid, t.inviteId),
+              a = !r.has(o);
+            return (r.add(o), a);
           })
           .map(function (e) {
-            var n = e.canRemind,
-              r = e.invite,
-              o = e.reminding,
-              a = e.source;
+            var r = e.canRemind,
+              o = e.invite,
+              a = e.reminding,
+              i = e.source;
             return {
-              canRemind: n,
-              chat: a.chat,
-              email: r.email,
-              expireTs: r.expireTs,
-              groupJid: a.groupJid,
-              inviteId: r.inviteId,
-              key: S(a.groupJid, r.inviteId),
+              canRemind: r,
+              chat: i.chat,
+              email: o.email,
+              expireTs: o.expireTs,
+              groupJid: i.groupJid,
+              inviteId: o.inviteId,
+              key: S(i.groupJid, o.inviteId),
               kind: "email",
-              reminding: o,
-              remindersCount: r.remindersCount,
-              status: E(r, t),
+              reminding: a,
+              remindersCount: o.remindersCount,
+              status: E(o, t, n),
             };
           })
           .sort(function (e, t) {
@@ -166,16 +166,16 @@ __d(
           });
       return {
         complete: e.complete,
-        invites: r,
+        invites: o,
         nowMs: t,
         pending: e.pending,
         status: "confirmed",
       };
     }
-    function E(e, t) {
+    function E(e, t, n) {
       return o("WAWebPendingEmailInviteUtils").isEmailInviteExpired(e, t)
         ? "expired"
-        : o("WAWebPendingEmailInviteUtils").isEmailInviteExpiringSoon(e, t)
+        : o("WAWebPendingEmailInviteUtils").isEmailInviteExpiringSoon(e, t, n)
           ? "expiring_soon"
           : "active";
     }

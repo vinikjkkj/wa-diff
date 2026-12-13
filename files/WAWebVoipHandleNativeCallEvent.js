@@ -668,7 +668,9 @@ __d(
                                                                       .LobbyNacked
                                                                   ? o(
                                                                       "WAWebVoipHandleNativeCallEventCallLinkHandlers",
-                                                                    ).handleLobbyNacked()
+                                                                    ).handleLobbyNacked(
+                                                                      t,
+                                                                    )
                                                                   : e ===
                                                                       o(
                                                                         "WAWebVoipWaCallEnums",

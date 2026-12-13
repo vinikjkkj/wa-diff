@@ -45,6 +45,7 @@ __d(
         prefetchSubqueriesOnCacheHit: !1,
         deferSSRStackedScreenHistoryEntries: !1,
         traverseHistoryStepsByKey: !1,
+        onHistoryBack: null,
         renderCollectionStartOnServer: !1,
         appLoader: null,
         logger: new (r("WebBloksLogger"))(),
@@ -206,7 +207,8 @@ __d(
         B,
         W,
         q,
-        U;
+        U,
+        V;
       return t
         ? {
             analytics: (n = t.analytics) != null ? n : e.analytics,
@@ -285,48 +287,49 @@ __d(
               (R = t.traverseHistoryStepsByKey) != null
                 ? R
                 : e.traverseHistoryStepsByKey,
+            onHistoryBack: (L = t.onHistoryBack) != null ? L : e.onHistoryBack,
             renderCollectionStartOnServer:
-              (L = t.renderCollectionStartOnServer) != null
-                ? L
+              (E = t.renderCollectionStartOnServer) != null
+                ? E
                 : e.renderCollectionStartOnServer,
             enableBindInstrumentation:
-              (E = t.enableBindInstrumentation) != null
-                ? E
+              (k = t.enableBindInstrumentation) != null
+                ? k
                 : e.enableBindInstrumentation,
             loadingFallback:
-              (k = t.loadingFallback) != null ? k : e.loadingFallback,
+              (I = t.loadingFallback) != null ? I : e.loadingFallback,
             dataModulesStore: f(e.dataModulesStore, t.dataModulesStore),
             navigationTrackingUtils:
-              (I = t.navigationTrackingUtils) != null
-                ? I
+              (T = t.navigationTrackingUtils) != null
+                ? T
                 : e.navigationTrackingUtils,
-            logger: (T = t.logger) != null ? T : e.logger,
+            logger: (D = t.logger) != null ? D : e.logger,
             disableErrorBoundary:
-              (D = t.disableErrorBoundary) != null ? D : e.disableErrorBoundary,
-            AssetRenderer: (x = t.AssetRenderer) != null ? x : e.AssetRenderer,
-            staticAssets: ($ = t.staticAssets) != null ? $ : e.staticAssets,
+              (x = t.disableErrorBoundary) != null ? x : e.disableErrorBoundary,
+            AssetRenderer: ($ = t.AssetRenderer) != null ? $ : e.AssetRenderer,
+            staticAssets: (P = t.staticAssets) != null ? P : e.staticAssets,
             globalStateStore:
-              (P = t.globalStateStore) != null ? P : e.globalStateStore,
+              (N = t.globalStateStore) != null ? N : e.globalStateStore,
             fontFamilyMappings:
-              (N = t.fontFamilyMappings) != null ? N : e.fontFamilyMappings,
-            timeoutIDS: (M = t.timeoutIDS) != null ? M : e.timeoutIDS,
+              (M = t.fontFamilyMappings) != null ? M : e.fontFamilyMappings,
+            timeoutIDS: (w = t.timeoutIDS) != null ? w : e.timeoutIDS,
             screenQueryTemplate:
-              (w = t.screenQueryTemplate) != null ? w : e.screenQueryTemplate,
+              (A = t.screenQueryTemplate) != null ? A : e.screenQueryTemplate,
             accessibilityModule:
-              (A = t.accessibilityModule) != null ? A : e.accessibilityModule,
-            gkx: (F = t.gkx) != null ? F : e.gkx,
+              (F = t.accessibilityModule) != null ? F : e.accessibilityModule,
+            gkx: (O = t.gkx) != null ? O : e.gkx,
             enableSameControllerReporting:
-              (O = t.enableSameControllerReporting) != null
-                ? O
+              (B = t.enableSameControllerReporting) != null
+                ? B
                 : e.enableSameControllerReporting,
             controllerNavigationLogger:
-              (B = t.controllerNavigationLogger) != null
-                ? B
+              (W = t.controllerNavigationLogger) != null
+                ? W
                 : e.controllerNavigationLogger,
-            versioningID: (W = t.versioningID) != null ? W : e.versioningID,
-            onInteraction: (q = t.onInteraction) != null ? q : e.onInteraction,
+            versioningID: (q = t.versioningID) != null ? q : e.versioningID,
+            onInteraction: (U = t.onInteraction) != null ? U : e.onInteraction,
             renderDiagnostics:
-              (U = t.renderDiagnostics) != null ? U : e.renderDiagnostics,
+              (V = t.renderDiagnostics) != null ? V : e.renderDiagnostics,
           }
         : e;
     }

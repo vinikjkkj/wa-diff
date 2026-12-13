@@ -4,6 +4,7 @@ __d(
     "$InternalEnum",
     "WALogger",
     "WAWebAck",
+    "WAWebAlbumsHdCopies",
     "WAWebFrontendMsgGetters",
     "WAWebMediaDataGetters",
     "WAWebMediaTransferStages",
@@ -15,70 +16,89 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = n("$InternalEnum").Mirrored(["Uploading", "Failed", "Done"]);
+      s = n("$InternalEnum").Mirrored([
+        "Uploading",
+        "Failed",
+        "HdFailed",
+        "Done",
+      ]);
     function u(e) {
-      var t = g(e);
-      return t.some(p)
+      var t = b(e),
+        n = o("WAWebAlbumsHdCopies").getAlbumHdCopies(t);
+      return [].concat(t, n).some(f)
         ? s.Uploading
-        : t.some(function (e) {
-              return o("WAWebMediaTransferStages").isUploadFailedStage(m(e));
-            })
+        : t.some(h)
           ? s.Failed
-          : s.Done;
+          : n.some(h)
+            ? s.HdFailed
+            : s.Done;
     }
     function c(e) {
-      g(e)
-        .filter(p)
+      var t = b(e);
+      []
+        .concat(t, o("WAWebAlbumsHdCopies").getAlbumHdCopies(t))
+        .filter(f)
         .forEach(function (e) {
-          m(e) === o("WAWebMediaTypes").MediaDataStage.PREPARING
-            ? f(e)
+          _(e) === o("WAWebMediaTypes").MediaDataStage.PREPARING
+            ? C(e)
             : e.cancelUpload();
         });
     }
-    function d(t) {
-      g(t)
-        .filter(function (e) {
-          return o("WAWebMediaTransferStages").isUploadFailedStage(m(e));
-        })
-        .forEach(function (t) {
-          t.resumeUpload().catch(function (t) {
-            o("WALogger")
-              .ERROR(
-                e ||
-                  (e = babelHelpers.taggedTemplateLiteralLoose([
-                    "[albums] failed to resume an album item upload",
-                  ])),
-              )
-              .catching(r("getErrorSafe")(t))
-              .sendLogs("album-item-resume-upload-failed");
-          });
-        });
+    function d(e) {
+      p(b(e).filter(h), "album-item-resume-upload-failed");
     }
     function m(e) {
+      var t = o("WAWebAlbumsHdCopies").getAlbumHdCopies(b(e));
+      p(t.filter(h), "album-hd-copy-resume-upload-failed");
+    }
+    function p(t, n) {
+      t.forEach(function (t) {
+        t.resumeUpload().catch(function (t) {
+          o("WALogger")
+            .ERROR(
+              e ||
+                (e = babelHelpers.taggedTemplateLiteralLoose([
+                  "[albums] failed to resume an album media upload",
+                ])),
+            )
+            .catching(r("getErrorSafe")(t))
+            .sendLogs(n);
+        });
+      });
+    }
+    function _(e) {
       return o("WAWebMediaDataGetters").getMediaStage(
         o("WAWebFrontendMsgGetters").getMediaData(e),
       );
     }
-    function p(e) {
-      var t = m(e);
+    function f(e) {
+      var t = _(e);
       return t === o("WAWebMediaTypes").MediaDataStage.PREPARING
-        ? o("WAWebMsgGetters").getAck(e) !== o("WAWebAck").ACK.FAILED
+        ? g(e)
         : o("WAWebMediaTransferStages").isUploadingStage(t);
     }
-    var _ = new WeakSet();
-    function f(e) {
-      if (!_.has(e)) {
-        _.add(e);
+    function g(e) {
+      return (
+        e.local && o("WAWebMsgGetters").getAck(e) === o("WAWebAck").ACK.CLOCK
+      );
+    }
+    function h(e) {
+      return o("WAWebMediaTransferStages").isUploadFailedStage(_(e));
+    }
+    var y = new WeakSet();
+    function C(e) {
+      if (!y.has(e)) {
+        y.add(e);
         var t = e.mediaData,
           n = function () {
             (o("WAWebMediaDataGetters").getMediaStage(t) ===
               o("WAWebMediaTypes").MediaDataStage.PREPARING &&
-              o("WAWebMsgGetters").getAck(e) !== o("WAWebAck").ACK.FAILED) ||
+              g(e)) ||
               (e.off("change:ack", n),
               e.off("change:mediaData", r),
               t.off("change:mediaStage", n),
-              _.delete(e),
-              p(e) && e.cancelUpload());
+              y.delete(e),
+              f(e) && e.cancelUpload());
           },
           r = function () {
             (t.off("change:mediaStage", n),
@@ -91,7 +111,7 @@ __d(
           t.on("change:mediaStage", n));
       }
     }
-    function g(e) {
+    function b(e) {
       return r("compactMap")(e, function (e) {
         return e.fromMe ? o("WAWebMsgCollection").MsgCollection.get(e) : null;
       });
@@ -99,7 +119,8 @@ __d(
     ((l.AlbumUploadState = s),
       (l.getAlbumUploadState = u),
       (l.cancelAlbumUploads = c),
-      (l.retryAlbumUploads = d));
+      (l.retryAlbumUploads = d),
+      (l.retryAlbumHdUploads = m));
   },
   98,
 );

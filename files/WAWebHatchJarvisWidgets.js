@@ -247,6 +247,7 @@ __d(
                 )) != null
             ? t
             : f(a.pageTitle),
+        updated_at_ms: a.updatedAtMs,
         version: (r = a.version) != null ? r : 0,
       };
     }

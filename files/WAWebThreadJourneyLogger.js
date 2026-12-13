@@ -133,22 +133,6 @@ __d(
               threadId: t,
             });
           }),
-          (n.logThreadPin = function (t, n) {
-            this.log({
-              threadActionType: o("WAWebWamEnumThreadActionTypes")
-                .THREAD_ACTION_TYPES.PIN,
-              threadCreationTs: n == null ? void 0 : n.toString(),
-              threadId: t,
-            });
-          }),
-          (n.logThreadUnpin = function (t, n) {
-            this.log({
-              threadActionType: o("WAWebWamEnumThreadActionTypes")
-                .THREAD_ACTION_TYPES.UNPIN,
-              threadCreationTs: n == null ? void 0 : n.toString(),
-              threadId: t,
-            });
-          }),
           (n.logThreadDelete = function (t, n) {
             var e = this;
             (async function () {

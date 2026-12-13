@@ -13,56 +13,60 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e;
-    async function s(t, n, a) {
-      a === void 0 && (a = o("WAWebBoolFunc").returnTrue);
-      var i = n == null ? void 0 : n.drawerId,
-        l = function () {
-          return (
-            o("WAWebChatCollection").ChatCollection.get(t.id) !== t ||
-            !o("WAWebGroupAdminChats").isAdminGroupChat(t)
-          );
-        },
+    async function s(t, n, a, i) {
+      (a === void 0 && (a = o("WAWebBoolFunc").returnTrue),
+        i === void 0 && (i = u));
+      var l = n == null ? void 0 : n.drawerId,
         s = function () {
+          return !i(t);
+        },
+        c = function () {
           return (
             !a() ||
-            (i != null && (n == null ? void 0 : n.isCurrentDrawer(i)) !== !0) ||
-            l()
+            (l != null && (n == null ? void 0 : n.isCurrentDrawer(l)) !== !0) ||
+            s()
           );
         };
-      if (!s())
+      if (!c())
         try {
-          var u =
+          var d =
             o("WAWebFrontendChatGetters").getActive(t) ||
             (await o("WAWebCmd").Cmd.openChatFromUnread({
               chat: t,
               chatEntryPoint: o("WAWebChatEntryPoint").ChatEntryPoint
                 .InfoDrawer,
-              isSuperseded: s,
+              isSuperseded: c,
             }));
           if (
-            !u ||
+            !d ||
             !a() ||
-            i == null ||
+            l == null ||
             n == null ||
-            (n.isCurrentDrawer(i) && !l() && !(await n.closeDrawer(i)))
+            (n.isCurrentDrawer(l) && !s() && !(await n.closeDrawer(l)))
           )
             return;
           a() &&
             n.getCurrentDrawerId() == null &&
             o("WAWebFrontendChatGetters").getActive(t) &&
-            !l() &&
+            !s() &&
             o("WAWebComposeBoxActions").ComposeBoxActions.focus(t);
         } catch (t) {
           o("WALogger")
             .WARN(
               e ||
                 (e = babelHelpers.taggedTemplateLiteralLoose([
-                  "[power-admin-hub] Failed to open the group chat",
+                  "[power-admin-hub] Failed to open the chat",
                 ])),
             )
             .catching(r("getErrorSafe")(t))
             .sendLogs("power-admin-hub-open-chat-failed");
         }
+    }
+    function u(e) {
+      return (
+        o("WAWebChatCollection").ChatCollection.get(e.id) === e &&
+        o("WAWebGroupAdminChats").isAdminGroupChat(e)
+      );
     }
     l.openPowerAdminHubChat = s;
   },

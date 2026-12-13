@@ -82,18 +82,20 @@ __d(
       var a = function () {
         return o("WAWebChatCollection").ChatCollection.getActive() !== t;
       };
-      if (!a()) {
-        var i = await o("WAWebCmd").Cmd.openChatBottom({
-            chat: r,
-            chatEntryPoint: o("WAWebChatEntryPoint").ChatEntryPoint
-              .NewGroupCreation,
-            isSuperseded: a,
-          }),
-          l = o("WAWebChatCollection").ChatCollection.getActive();
-        i &&
-          (l == null || l === t || l === r) &&
-          o("WAWebComposeBoxActions").ComposeBoxActions.focus(r);
-      }
+      if (a()) return "moved_on";
+      var i = await o("WAWebCmd").Cmd.openChatBottom({
+        chat: r,
+        chatEntryPoint: o("WAWebChatEntryPoint").ChatEntryPoint
+          .NewGroupCreation,
+        isSuperseded: a,
+      });
+      if (!i) return a() ? "moved_on" : "not_opened";
+      var l = o("WAWebChatCollection").ChatCollection.getActive();
+      return (
+        (l == null || l === t || l === r) &&
+          o("WAWebComposeBoxActions").ComposeBoxActions.focus(r),
+        "opened"
+      );
     }
     function S(e, t) {
       var n = o("WAWebEmployeePendingGroupNotAdded").getNotAddedAfterCreateText(

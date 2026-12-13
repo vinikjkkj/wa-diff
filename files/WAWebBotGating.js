@@ -340,30 +340,22 @@ __d(
       );
     }
     function X() {
-      return (
-        L() &&
-        o("WAWebABProps").getABPropConfigValue(
-          "ai_chat_threads_pin_enabled",
-        ) === !0
-      );
-    }
-    function Y() {
       return o("WAWebABProps").getABPropConfigValue(
         "ai_chat_threads_pin_max_count",
       );
     }
-    function J() {
+    function Y() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_bot_orphan_logic_enabled",
       );
     }
-    function Z() {
+    function J() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "ai_file_upload_size_limit_mb",
       );
       return e * 1024 * 1024;
     }
-    function ee() {
+    function Z() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "ai_video_upload_size_limit_mb",
       );
@@ -409,11 +401,10 @@ __d(
       (l.getImplicitThreadRoutingStrategy = j),
       (l.isImplicitThreadRoutingEnabled = K),
       (l.isDefaultThreadRoutingEnabled = Q),
-      (l.isAiThreadPinEnabled = X),
-      (l.getAiThreadPinMaxCount = Y),
-      (l.isBotOrphanMsgEnabled = J),
-      (l.getMetaAiDocumentUploadSizeLimitBytes = Z),
-      (l.getMetaAiVideoUploadSizeLimitBytes = ee));
+      (l.getAiThreadPinMaxCount = X),
+      (l.isBotOrphanMsgEnabled = Y),
+      (l.getMetaAiDocumentUploadSizeLimitBytes = J),
+      (l.getMetaAiVideoUploadSizeLimitBytes = Z));
   },
   98,
 );

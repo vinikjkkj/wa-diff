@@ -5,6 +5,7 @@ __d(
     "WAWebHatchBrowserTask",
     "WAWebHatchBrowserTaskCompletionSafety",
     "WAWebHatchBrowserTaskDisplay",
+    "WAWebHatchBrowserTaskPresentationStore",
     "WAWebHatchBrowserTaskSnapshotStore",
     "WAWebHatchBrowserTaskState",
     "WAWebHatchLinkedAccountEpoch",
@@ -25,7 +26,7 @@ __d(
       m = new Set(),
       p = new Map(),
       _ = new Map(),
-      f = new Set(),
+      f = new Map(),
       g = null,
       h = !1,
       y = 0;
@@ -35,8 +36,9 @@ __d(
         o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch()
       );
     }
-    function b(e) {
-      return f.has(E(e));
+    function b(e, t) {
+      var n = f.get(E(e));
+      return n != null && (t == null || n.has(t));
     }
     function v(e, t) {
       var n;
@@ -49,7 +51,7 @@ __d(
       };
       return (
         o.add(a),
-        q(a),
+        U(a),
         function () {
           (o.delete(a), o.size === 0 && _.get(r) === o && _.delete(r));
         }
@@ -60,7 +62,7 @@ __d(
       var n = { onUpdate: t, taskID: E(e) };
       return (
         m.add(n),
-        w(n),
+        A(n),
         g == null && T(),
         function () {
           if (m.delete(n) && m.size === 0) {
@@ -76,14 +78,21 @@ __d(
       );
     }
     function R(e) {
-      var t = E(e);
-      f.add(t);
-      var n = p.get(t);
-      if (n != null) {
-        var r = o("WAWebHatchBrowserTaskDisplay").withLocalBrowserTaskStop(n);
-        (p.set(t, r), F(t, r));
+      var t,
+        n = E(e),
+        r = (t = f.get(n)) != null ? t : new Set();
+      (r.add(
+        o(
+          "WAWebHatchBrowserTaskPresentationStore",
+        ).newestHatchBrowserTaskCardGeneration(n),
+      ),
+        f.set(n, r));
+      var a = p.get(n);
+      if (a != null) {
+        var i = o("WAWebHatchBrowserTaskDisplay").withLocalBrowserTaskStop(a);
+        (p.set(n, i), O(n, i));
       }
-      W(t);
+      q(n);
     }
     function L(e) {
       return p.get(E(e));
@@ -111,7 +120,7 @@ __d(
         ).resetBrowserTaskCompletionSafetyForAccount(
           o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch(),
         ),
-        B(),
+        W(),
         e != null && m.size > 0 && g == null && T());
     }
     function T() {
@@ -186,7 +195,7 @@ __d(
     }
     function $(e, t, n) {
       if (g === t) {
-        var r = A(t);
+        var r = F(t);
         P(e);
         for (var o of e) if (!M(o, t, r, n)) return;
       }
@@ -206,16 +215,24 @@ __d(
       var i = E(e.browserTaskID);
       if (N(e.version, (a = p.get(i)) == null ? void 0 : a.version, r))
         return !0;
-      var l = f.has(i)
+      var l = w(i)
         ? o("WAWebHatchBrowserTaskDisplay").withLocalBrowserTaskStop(e)
         : e;
-      return (p.set(i, l), F(i, l), !0);
+      return (p.set(i, l), O(i, l), !0);
     }
     function w(e) {
-      var t = p.get(e.taskID);
-      t != null && O(e, t);
+      return b(
+        e,
+        o(
+          "WAWebHatchBrowserTaskPresentationStore",
+        ).newestHatchBrowserTaskCardGeneration(e),
+      );
     }
     function A(e) {
+      var t = p.get(e.taskID);
+      t != null && B(e, t);
+    }
+    function F(e) {
       var t = o("WAWebHatchLinkedAccountEpoch").getHatchLinkedAccountEpoch(),
         n = y;
       return function () {
@@ -227,10 +244,10 @@ __d(
         );
       };
     }
-    function F(e, t) {
-      for (var n of Array.from(m)) n.taskID === e && O(n, t);
-    }
     function O(e, t) {
+      for (var n of Array.from(m)) n.taskID === e && B(n, t);
+    }
+    function B(e, t) {
       try {
         m.has(e) && p.get(e.taskID) === t && e.onUpdate(t);
       } catch (e) {
@@ -244,15 +261,15 @@ __d(
           .catching(r("getErrorSafe")(e));
       }
     }
-    function B() {
-      for (var e of Array.from(_.keys())) W(e);
-    }
-    function W(e) {
-      var t = _.get(e);
-      for (var n of Array.from(t != null ? t : []))
-        t != null && t.has(n) && q(n);
+    function W() {
+      for (var e of Array.from(_.keys())) q(e);
     }
     function q(e) {
+      var t = _.get(e);
+      for (var n of Array.from(t != null ? t : []))
+        t != null && t.has(n) && U(n);
+    }
+    function U(e) {
       try {
         e();
       } catch (e) {

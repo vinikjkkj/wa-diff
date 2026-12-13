@@ -17,6 +17,7 @@ __d(
     "WAWebEmployeePendingActionGate",
     "WAWebEmployeePendingActionStore",
     "WAWebEmployeePendingActionUsage",
+    "WAWebEmployeePendingGroupBackgroundSend",
     "WAWebEmployeePendingGroupDirectCreate",
     "WAWebEmployeePendingGroupNotAdded",
     "WAWebEmployeePendingNewGroupFlow.react",
@@ -45,33 +46,34 @@ __d(
       d,
       m,
       p,
-      _ = p || (p = o("react")),
-      f = "meeting_group",
-      g = "offline_delivery_end_from_bridge",
-      h = 300 * 1e3,
-      y = 10,
-      C = 256;
-    function b(e) {
-      return v(
+      _,
+      f = _ || (_ = o("react")),
+      g = "meeting_group",
+      h = "offline_delivery_end_from_bridge",
+      y = 300 * 1e3,
+      C = 10,
+      b = 256;
+    function v(e) {
+      return S(
         e != null
           ? e
           : o("WAWebEmployeePendingActionStore").takePendingGroupAction(),
       );
     }
-    async function v(t) {
+    async function S(t) {
       if (t == null) return !1;
-      var n = await R(t);
+      var n = await L(t);
       if ((t.onClaimResult == null || t.onClaimResult(n != null), n == null))
         return !1;
       var a = t.transport;
       o("WAWebEmployeePendingActionUsage").logPendingActionUsage(
-        f,
+        g,
         a,
         "pending_action_claimed",
       );
       var i = Array.from(new Set(n.participants));
-      if (i.length > C) return (H(a, "too_many"), !1);
-      var l = await E(i, n).catch(function (t) {
+      if (i.length > b) return (G(a, "too_many"), !1);
+      var l = await k(i, n).catch(function (t) {
         return (
           o("WALogger")
             .ERROR(
@@ -86,14 +88,14 @@ __d(
         );
       });
       return l == null
-        ? (H(a, "create_error"), !1)
+        ? (G(a, "create_error"), !1)
         : l.contacts.length === 0
-          ? (H(a, "no_participants"), !1)
-          : (await S(t))
-            ? T(V(n.subject), l, t)
-            : (H(a, "timeout"), !1);
+          ? (G(a, "no_participants"), !1)
+          : (await R(t))
+            ? D(H(n.subject), l, t)
+            : (G(a, "timeout"), !1);
     }
-    function S(e) {
+    function R(e) {
       var t = e.capturedAt,
         n = e.nonce,
         r = e.transport;
@@ -106,7 +108,7 @@ __d(
               Date.now(),
           );
     }
-    async function R(e) {
+    async function L(e) {
       var t = e.nonce,
         n = e.text,
         r = e.transport,
@@ -115,11 +117,11 @@ __d(
           return (
             a
               ? o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
-                  f,
+                  g,
                   r,
                   t,
                 )
-              : H(r, t),
+              : G(r, t),
             null
           );
         },
@@ -128,9 +130,9 @@ __d(
             ? o("WAWebEmployeePendingActionStore").getDeliveredTimeLeft(
                 e.capturedAt,
               )
-            : h;
+            : y;
         };
-      if (!(await L(l()))) return a ? i("timeout") : null;
+      if (!(await E(l()))) return a ? i("timeout") : null;
       var s = await o(
         "WAWebEmployeePendingActionGate",
       ).checkPendingActionGate();
@@ -139,13 +141,13 @@ __d(
       if (o("WAWebReachoutTimelockUtils").isUserReachoutTimelocked())
         return (
           o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
-            f,
+            g,
             r,
             "not_allowed",
           ),
           a ||
             o("WAWebModalManager").ModalManager.open(
-              _.jsx(
+              f.jsx(
                 o("WAWebReachoutTimelockRestrictedModalLoadable")
                   .ReachoutTimelockRestrictedModalLoadable,
                 {},
@@ -181,7 +183,7 @@ __d(
           )
         : c;
     }
-    function L(e) {
+    function E(e) {
       return o("WAWebCmd").Cmd.isOfflineDeliveryEnd
         ? Promise.resolve(!0)
         : new Promise(function (t) {
@@ -189,13 +191,13 @@ __d(
                 (window.clearTimeout(r), t(!0));
               },
               r = window.setTimeout(function () {
-                (o("WAWebCmd").Cmd.off(g, n), t(!1));
+                (o("WAWebCmd").Cmd.off(h, n), t(!1));
               }, e);
-            o("WAWebCmd").Cmd.once(g, n);
+            o("WAWebCmd").Cmd.once(h, n);
           });
     }
-    async function E(e, t) {
-      var n = await k(e),
+    async function k(e, t) {
+      var n = await I(e),
         r = n.filter(Boolean).filter(function (e) {
           return !o("WAWebUserUtils").isMeAccount(e);
         });
@@ -212,15 +214,15 @@ __d(
         skipped: e.length - n.filter(Boolean).length,
       };
     }
-    function k(e) {
-      for (var t = [], n = 0; n < e.length; n += y) t.push(e.slice(n, n + y));
+    function I(e) {
+      for (var t = [], n = 0; n < e.length; n += C) t.push(e.slice(n, n + C));
       return t.reduce(function (e, t) {
         return e.then(async function (e) {
-          return [].concat(e, await Promise.all(t.map(I)));
+          return [].concat(e, await Promise.all(t.map(T)));
         });
       }, Promise.resolve([]));
     }
-    async function I(e) {
+    async function T(e) {
       var t = o("WAWebBackendRuntime").isWebDiBackendEnabled()
           ? o("WAWebBackendRuntime").runtime(
               o("WAWebContactQueryService").ContactQueryService,
@@ -235,12 +237,12 @@ __d(
         ? null
         : o("WAWebWidFactory").createUserWidOrThrow(r.toString());
     }
-    function T(e, t, n) {
+    function D(e, t, n) {
       return o("WAWebEmployeePendingGroupDirectCreate").isGroupNonceSpent(
         n.nonce,
       )
         ? (o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
-            f,
+            g,
             n.transport,
             "not_found",
           ),
@@ -249,11 +251,11 @@ __d(
             e,
             t.contacts.length,
           )
-            ? D(e, t, n)
-            : F(e, t, n),
+            ? x(e, t, n)
+            : O(e, t, n),
           !0);
     }
-    function D(e, t, n) {
+    function x(e, t, n) {
       var r = o("WAWebEmployeePendingGroupDirectCreate").findGroupToOffer(
           n.nonce,
           e,
@@ -262,10 +264,10 @@ __d(
         a = r.group,
         i = r.hasDisappearingMatch;
       a != null
-        ? x(a, e, t, n)
-        : A(e, t, n, i ? "existing_group_disappearing" : void 0);
+        ? $(a, e, t, n)
+        : F(e, t, n, i ? "existing_group_disappearing" : void 0);
     }
-    function x(e, t, n, a) {
+    function $(e, t, n, a) {
       var i = !1,
         l = function (t) {
           return function () {
@@ -277,20 +279,20 @@ __d(
           };
         },
         s = l(function () {
-          return $(a);
+          return P(a);
         }),
         u = l(function () {
-          return M(e, t, n, a);
+          return w(e, t, n, a);
         }),
         c = l(function () {
-          return A(t, n, a, "new_group_despite_match");
+          return F(t, n, a, "new_group_despite_match");
         });
       (o("WAWebModalManager").ModalManager.on("close_alert", s),
         o("WAWebModalManager").ModalManager.openAlert(
-          _.jsx(r("WAWebUnnamedNewGroupAlreadyExistsModal.react"), {
+          f.jsx(r("WAWebUnnamedNewGroupAlreadyExistsModal.react"), {
             existingUnnamedGroup: e.id,
-            description: P(e.name),
-            viewGroupText: a.text != null ? N(e.name) : void 0,
+            description: N(e.name),
+            viewGroupText: a.text != null ? M(e.name) : void 0,
             onViewGroup: u,
             onCreateNewGroupClick: c,
             onCancel: s,
@@ -298,20 +300,20 @@ __d(
           }),
         ));
     }
-    function $(e) {
+    function P(e) {
       var t = e.nonce,
         n = e.transport;
       (o("WAWebEmployeePendingActionUsage").logPendingActionUsage(
-        f,
+        g,
         n,
         "pending_action_cancelled",
       ),
         o("WAWebEmployeePendingActionBusy").releaseTab(t));
     }
-    function P(e) {
+    function N(e) {
       return s._(/*BTDS*/ "", [s._param("group name", e)]);
     }
-    function N(e) {
+    function M(e) {
       return s._(/*BTDS*/ "", [
         s._param(
           "group name",
@@ -319,7 +321,7 @@ __d(
         ),
       ]);
     }
-    function M(e, t, n, a) {
+    function w(e, t, n, a) {
       var i = e.id,
         l = e.name,
         s = function (i) {
@@ -332,9 +334,9 @@ __d(
             )
             .catching(r("getErrorSafe")(i))
             .sendLogs("employee-pending-group-reuse-open-failed"),
-            F(t, n, a));
+            O(t, n, a));
         };
-      (B(),
+      (W(),
         o("WAWebFindChatAction")
           .findOrCreateLatestChat(i, "existingMeetingGroup")
           .then(function (e) {
@@ -355,85 +357,105 @@ __d(
               return;
             }
             (o("WAWebComposeBoxActions").ComposeBoxActions.focus(e),
-              w(e, l, n.skipped, a));
+              A(e, l, n.skipped, a));
           }, s));
     }
-    function w(e, t, n, r) {
+    function A(e, t, n, r) {
       var a = r.nonce,
         i = r.text,
         l = r.transport;
       if (
-        (n > 0 && Q(U(n)),
+        (n > 0 && X(V(n)),
         i != null && o("WAWebEmployeePendingSendAction").hasDraftInChat(e))
       ) {
         (o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
-          f,
+          g,
           l,
           "edited",
         ),
           o("WAWebEmployeePendingActionBusy").releaseTab(a),
-          Q(o("WAWebEmployeePendingSendAction").getDraftKeptText(t, !0)));
+          X(o("WAWebEmployeePendingSendAction").getDraftKeptText(t, !0)));
         return;
       }
       (o("WAWebEmployeePendingActionUsage").logPendingActionUsage(
-        f,
+        g,
         l,
         "pending_action_done",
         { result: "existing_group" },
       ),
-        i == null && Q(q(t)),
-        W(o("WAWebWidFactory").asGroupWidOrThrow(e.id), r, t));
+        i == null && X(U(t)),
+        q(o("WAWebWidFactory").asGroupWidOrThrow(e.id), r, t));
     }
-    function A(e, t, n, a) {
+    function F(e, t, n, a) {
       var i = n.nonce,
         l = n.transport;
-      B();
+      W();
       var s = o("WAWebChatCollection").ChatCollection.getActive();
       o("WAWebEmployeePendingGroupDirectCreate")
         .createGroupDirectly(i, e, t.contacts)
         .then(
           function (i) {
             if (i == null) {
-              F(e, t, n);
+              O(e, t, n);
               return;
             }
             (o("WAWebEmployeePendingActionUsage").logPendingActionUsage(
-              f,
+              g,
               l,
               "pending_action_done",
               { result: a },
             ),
-              W(i, n),
+              q(i, n),
               o("WAWebEmployeePendingGroupDirectCreate")
                 .openCreatedGroupChat(i, s)
-                .catch(function (e) {
-                  o("WALogger")
-                    .WARN(
-                      c ||
-                        (c = babelHelpers.taggedTemplateLiteralLoose([
-                          "[employee_pending_actions] new group chat did not open",
-                        ])),
-                    )
-                    .catching(r("getErrorSafe")(e));
-                }),
+                .then(
+                  function (e) {
+                    e === "moved_on" &&
+                      o("WAWebEmployeePendingGroupBackgroundSend")
+                        .sendGroupMessageInBackground(i)
+                        .catch(function (e) {
+                          o("WALogger")
+                            .ERROR(
+                              c ||
+                                (c = babelHelpers.taggedTemplateLiteralLoose([
+                                  "[employee_pending_actions] background group message rejected",
+                                ])),
+                            )
+                            .catching(r("getErrorSafe")(e))
+                            .sendLogs(
+                              "employee-pending-group-message-background-rejected",
+                            );
+                        });
+                  },
+                  function (e) {
+                    o("WALogger")
+                      .WARN(
+                        d ||
+                          (d = babelHelpers.taggedTemplateLiteralLoose([
+                            "[employee_pending_actions] new group chat did not open",
+                          ])),
+                      )
+                      .catching(r("getErrorSafe")(e));
+                  },
+                ),
               t.notAdded != null
                 ? o(
                     "WAWebEmployeePendingGroupDirectCreate",
                   ).showNotAddedAfterDirectCreate(t.notAdded, i)
-                : t.skipped > 0 && Q(U(t.skipped)));
+                : t.skipped > 0 && X(V(t.skipped)));
           },
           function (e) {
             (o("WALogger")
               .ERROR(
-                d ||
-                  (d = babelHelpers.taggedTemplateLiteralLoose([
+                m ||
+                  (m = babelHelpers.taggedTemplateLiteralLoose([
                     "[employee_pending_actions] group create unconfirmed",
                   ])),
               )
               .catching(r("getErrorSafe")(e))
               .sendLogs("employee-pending-group-create-unconfirmed"),
               o("WAWebEmployeePendingActionUsage").logPendingActionFallback(
-                f,
+                g,
                 l,
                 "create_error",
               ),
@@ -443,8 +465,8 @@ __d(
         .catch(function (e) {
           (o("WALogger")
             .ERROR(
-              m ||
-                (m = babelHelpers.taggedTemplateLiteralLoose([
+              p ||
+                (p = babelHelpers.taggedTemplateLiteralLoose([
                   "[employee_pending_actions] direct group create failed",
                 ])),
             )
@@ -453,7 +475,7 @@ __d(
             o("WAWebEmployeePendingActionBusy").releaseTab(i));
         });
     }
-    function F(e, t, n) {
+    function O(e, t, n) {
       var r = t.contacts,
         a = t.notAdded,
         i = t.skipped,
@@ -466,11 +488,11 @@ __d(
               e != null &&
                 ((u = !0),
                 o("WAWebEmployeePendingActionUsage").logPendingActionUsage(
-                  f,
+                  g,
                   s,
                   "pending_action_done",
                 ),
-                W(e, n));
+                q(e, n));
             },
             function () {},
           ),
@@ -480,19 +502,19 @@ __d(
           (o("WAWebDrawerManager").closeDrawerLeft(),
             u ||
               (o("WAWebEmployeePendingActionUsage").logPendingActionUsage(
-                f,
+                g,
                 s,
                 "pending_action_cancelled",
               ),
               o("WAWebEmployeePendingActionBusy").releaseTab(l)));
         };
-      (B(),
+      (W(),
         o("WAWebDrawerManager").DrawerManager.openDrawerLeft(
-          _.jsx(
+          f.jsx(
             o("WAWebEmployeePendingNewGroupFlow.react")
               .EmployeePendingNewGroupFlow,
             {
-              notice: O(a, i),
+              notice: B(a, i),
               initialEphemeralDuration: o(
                 "WAWebEmployeePendingGroupDirectCreate",
               ).MEETING_GROUP_EPHEMERAL_DURATION,
@@ -506,7 +528,7 @@ __d(
           { focusType: o("WAWebKeyboardTabUtils").FocusType.TABBABLE },
         ),
         o("WAWebEmployeePendingActionUsage").logPendingActionUsage(
-          f,
+          g,
           s,
           "pending_action_opened",
           {
@@ -517,14 +539,14 @@ __d(
           },
         ));
     }
-    function O(e, t) {
+    function B(e, t) {
       return e != null
         ? o("WAWebEmployeePendingGroupNotAdded").getNotAddedBeforeCreateText(e)
         : t > 0
           ? s._(/*BTDS*/ "", [s._plural(t, "number")])
           : null;
     }
-    function B() {
+    function W() {
       (o("WAWebCmd").Cmd.closeStatusViewer(),
         o("WAWebDrawerManager").DrawerManager.closeDrawerLeft(),
         o("WAWebDrawerManager").DrawerManager.closeDrawerMid(),
@@ -532,7 +554,7 @@ __d(
           o("WAWebNavBarTypes").NavBarItems.Chats,
         ));
     }
-    function W(e, t, n) {
+    function q(e, t, n) {
       var r = t.nonce,
         a = t.text,
         i = t.transport;
@@ -560,13 +582,13 @@ __d(
             o("WAWebEmployeePendingActionBusy").releaseTab(r));
         }, o("WAWebEmployeePendingActionStore").GROUP_MESSAGE_TTL_MS));
     }
-    function q(e) {
+    function U(e) {
       return s._(/*BTDS*/ "", [s._param("group name", e)]);
     }
-    function U(e) {
+    function V(e) {
       return s._(/*BTDS*/ "", [s._plural(e, "number")]);
     }
-    function V(e) {
+    function H(e) {
       var t = o("WAWebGroupGatingUtils").getGroupMaxSubject(),
         n = "";
       for (var r of Array.from(e.trim())) {
@@ -575,42 +597,42 @@ __d(
       }
       return n;
     }
-    function H(e, t) {
-      (o("WAWebEmployeePendingActionUsage").logPendingActionFallback(f, e, t),
-        Q(G(t)));
+    function G(e, t) {
+      (o("WAWebEmployeePendingActionUsage").logPendingActionFallback(g, e, t),
+        X(z(t)));
     }
-    function G(e) {
+    function z(e) {
       return e === "no_participants"
         ? s._(/*BTDS*/ "")
         : e === "too_many"
           ? s._(/*BTDS*/ "")
           : e === "no_extension"
-            ? z()
+            ? j()
             : e === "disabled"
-              ? j()
-              : K();
+              ? K()
+              : Q();
     }
-    function z() {
+    function j() {
       return (function (e) {
-        return e === "off" ? j() : e === "no_answer" ? K() : s._(/*BTDS*/ "");
+        return e === "off" ? K() : e === "no_answer" ? Q() : s._(/*BTDS*/ "");
       })(
         o(
           "WAWebEmployeeCommandExtensionTransport",
         ).getEmployeeCommandExtensionState(),
       );
     }
-    function j() {
-      return s._(/*BTDS*/ "");
-    }
     function K() {
       return s._(/*BTDS*/ "");
     }
-    function Q(e) {
+    function Q() {
+      return s._(/*BTDS*/ "");
+    }
+    function X(e) {
       o("WAWebToastManager").ToastManager.open(
-        _.jsx(o("WAWebToast.react").Toast, { msg: e }),
+        f.jsx(o("WAWebToast.react").Toast, { msg: e }),
       );
     }
-    l.runPendingGroupAction = b;
+    l.runPendingGroupAction = v;
   },
   226,
 );
