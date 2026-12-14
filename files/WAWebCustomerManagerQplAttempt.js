@@ -4,6 +4,7 @@ __d(
     "WAWebCustomerManagerQplAttemptGuards",
     "WAWebCustomerManagerQplAttemptLifecycle",
     "WAWebCustomerManagerQplGating",
+    "WAWebEncryptedRid",
     "WAWebQplFlowWrapper",
   ],
   function (t, n, r, o, a, i, l) {
@@ -100,8 +101,24 @@ __d(
               });
             },
           ),
+        a === !0 &&
+          o("WAWebCustomerManagerQplAttemptGuards").observeCustomerManagerQpl(
+            function () {
+              return m(e, t);
+            },
+          ),
         a === !0
       );
+    }
+    function m(e, t) {
+      var n = o("WAWebEncryptedRid").getEncryptedRid();
+      n != null &&
+        n !== "" &&
+        o("WAWebQplFlowWrapper").QPL.markerAnnotate(
+          e,
+          { string: { encrypted_rid: n } },
+          { instanceKey: t },
+        );
     }
     ((l.captureCustomerManagerQplTimestamp = s),
       (l.startCustomerManagerQplAttempt = u));

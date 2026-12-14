@@ -12,6 +12,7 @@ __d(
     "WAWebMmSignalSharingGatingUtils",
     "WAWebMsgKey",
     "WAWebMuteCollection",
+    "WAWebOutContactUserPrefs",
     "WAWebRemoveDeletedMsgsFromChat",
     "WAWebRestoreChatsAndMessages",
     "WAWebSetTcTokenChatAction",
@@ -311,7 +312,11 @@ __d(
               (t.changeNumberOldJid =
                 e.changeNumberOldJid != null
                   ? o("WAWebWidFactory").createWid(e.changeNumberOldJid)
-                  : void 0));
+                  : void 0),
+              t.accountLid != null &&
+                o(
+                  "WAWebOutContactUserPrefs",
+                ).clearDeactivatedStatusRefreshTimestamp(t.accountLid));
           });
         },
       };

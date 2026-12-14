@@ -1,11 +1,16 @@
 __d(
   "WAWebContactsAndGroupsNewMediaRules",
   [
+    "WAWebBotUtils",
+    "WAWebChatTrustReason",
+    "WAWebContactGetters",
     "WAWebContactsAndGroupsMyGroups",
     "WAWebFrontendChatGetters",
+    "WAWebFrontendContactGetters",
     "WAWebMsgGetters",
     "WAWebMsgType",
     "WAWebMuteGetters",
+    "WAWebUserUtils",
     "WAWebViewMode.flow",
   ],
   function (t, n, r, o, a, i, l) {
@@ -27,10 +32,12 @@ __d(
             : null;
     }
     function u(t, n, r) {
-      var a = o("WAWebMsgGetters").getEphemeralExpirationTimestamp(t);
+      var a = o("WAWebMsgGetters").getEphemeralExpirationTimestamp(t),
+        i = o("WAWebMsgGetters").getId(t),
+        l = i.remote;
       return (
         s(t) != null &&
-        o("WAWebMsgGetters").getId(t).remote.isGroup() &&
+        (l.isGroup() || l.isRegularUser()) &&
         !o("WAWebMsgGetters").getIsSentByMe(t) &&
         !o("WAWebMsgGetters").getIsViewOnce(t) &&
         !e.has(t.viewMode) &&
@@ -39,18 +46,48 @@ __d(
       );
     }
     function c(e) {
+      return (
+        !e.archive &&
+        !o("WAWebMuteGetters").getIsMuted(e.mute) &&
+        (m(e) || p(e))
+      );
+    }
+    function d(e) {
+      return (
+        o("WAWebFrontendContactGetters").getIsMyContact(e.contact) ||
+        (e.notSpam &&
+          e.notSpamReason != null &&
+          e.notSpamReason !==
+            o("WAWebChatTrustReason").ChatTrustReason.Restored)
+      );
+    }
+    function m(e) {
       var t;
       return (
         o("WAWebContactsAndGroupsMyGroups").isMyGroup(e) &&
         !o("WAWebFrontendChatGetters").getIsCommunity(e) &&
-        !e.archive &&
-        !o("WAWebMuteGetters").getIsMuted(e.mute) &&
         ((t = e.groupMetadata) == null
           ? void 0
           : t.participants.iAmMember()) === !0
       );
     }
-    ((l.getNewMediaKind = s), (l.isNewMediaMsg = u), (l.isNewMediaGroup = c));
+    function p(e) {
+      var t = e.contact,
+        n = e.id;
+      return (
+        n.isRegularUser() &&
+        !o("WAWebUserUtils").isMeAccount(n) &&
+        !o("WAWebBotUtils").isMetaOperatedAccount(n) &&
+        !e.isLocked &&
+        o("WAWebFrontendChatGetters").getShouldAppearInList(e) &&
+        !o("WAWebContactGetters").getIsBusiness(t) &&
+        !o("WAWebFrontendContactGetters").getIsContactBlocked(t)
+      );
+    }
+    ((l.getNewMediaKind = s),
+      (l.isNewMediaMsg = u),
+      (l.isNewMediaChat = c),
+      (l.hasNewMediaPersonTrust = d));
   },
   98,
 );

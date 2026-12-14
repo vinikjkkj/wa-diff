@@ -360,7 +360,7 @@ __d(
         useFixedWidth: q,
         testid: x,
         children: p.jsxs(r("WAWebMessageBubbleHiddenText.react"), {
-          contact: U,
+          contactId: U.id,
           msgKey: c,
           children: [
             !W &&

@@ -3,7 +3,6 @@ __d(
   [
     "WALogger",
     "WAPromiseTimeout",
-    "WAWebABProps",
     "WAWebBizBroadcastContextualEntrypointUtils",
     "WAWebBizBroadcastForYouLocalCohorts",
     "WAWebBizBroadcastForYouNetworkSuggestionAction",
@@ -27,57 +26,44 @@ __d(
       f = 15e3,
       g = null;
     function h() {
-      var e = w();
-      return e != null ? b(e) : Promise.resolve(null);
+      var e = M();
+      return e != null ? C(e) : Promise.resolve(null);
     }
     async function y() {
-      if ((await h(), !!C())) {
-        var t = await o("WAWebBizBroadcastForYouStore")
-          .readForYouSuggestion()
-          .catch(function (t) {
-            return (
-              o("WALogger")
-                .WARN(
-                  e ||
-                    (e = babelHelpers.taggedTemplateLiteralLoose([
-                      "BB For You scheduled refresh failed to read the saved suggestion",
-                    ])),
-                )
-                .catching(r("getErrorSafe")(t))
-                .sendLogs("bb-for-you-scheduled-refresh-failed"),
-              null
-            );
-          });
-        o(
-          "WAWebBusinessBroadcastUserJourneyLogger",
-        ).BusinessBroadcastUserJourneyLogger.forYouCronExecuted(
-          t != null && t.record.source !== "none" ? t.record.segment : null,
-        );
-      }
-    }
-    function C() {
-      return (
-        o("WAWebABProps").getABPropConfigValue(
-          "smb_web_business_broadcast_home_redesign",
-          { suppressExposure: !0 },
-        ) &&
-        o("WAWebABProps").getABPropConfigValue(
-          "smb_web_bb_home_for_you_enabled",
-          { suppressExposure: !0 },
-        )
+      await h();
+      var t = await o("WAWebBizBroadcastForYouStore")
+        .readForYouSuggestion()
+        .catch(function (t) {
+          return (
+            o("WALogger")
+              .WARN(
+                e ||
+                  (e = babelHelpers.taggedTemplateLiteralLoose([
+                    "BB For You scheduled refresh failed to read the saved suggestion",
+                  ])),
+              )
+              .catching(r("getErrorSafe")(t))
+              .sendLogs("bb-for-you-scheduled-refresh-failed"),
+            null
+          );
+        });
+      o(
+        "WAWebBusinessBroadcastUserJourneyLogger",
+      ).BusinessBroadcastUserJourneyLogger.forYouCronExecuted(
+        t != null && t.record.source !== "none" ? t.record.segment : null,
       );
     }
-    function b(e) {
+    function C(e) {
       var t = g;
       if (t != null)
         return t.ownerId === e
           ? t.promise
           : t.promise.then(function () {
-              return M(e) ? b(e) : null;
+              return N(e) ? C(e) : null;
             });
-      var n = v(e)
+      var n = b(e)
         .then(function (t) {
-          return M(e) ? t : null;
+          return N(e) ? t : null;
         })
         .catch(function (e) {
           return (
@@ -98,7 +84,7 @@ __d(
         });
       return ((g = { ownerId: e, promise: n }), n);
     }
-    async function v(e) {
+    async function b(e) {
       var t,
         n = await Promise.all([
           o(
@@ -136,9 +122,9 @@ __d(
         i = n[1],
         l = n[2],
         s = n[3],
-        d = S(a, i),
+        d = v(a, i),
         m = l.ok ? l.button : s == null ? void 0 : s.record.button,
-        p = await E(d, s, m, e);
+        p = await L(d, s, m, e);
       return (
         o("WALogger").LOG(
           c ||
@@ -153,7 +139,7 @@ __d(
         p
       );
     }
-    function S(e, t) {
+    function v(e, t) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -181,13 +167,13 @@ __d(
         return ((typeof e == "object" && e !== null) ||
           typeof e == "function") &&
           e.outcome === "none"
-          ? R(t)
+          ? S(t)
           : t.status === "found"
-            ? { replacesSaved: !1, type: "winner", winner: L(t.candidate) }
+            ? { replacesSaved: !1, type: "winner", winner: R(t.candidate) }
             : { type: "keep" };
       })(e);
     }
-    function R(e) {
+    function S(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -197,7 +183,7 @@ __d(
         ) {
           var t = e.candidate,
             n = e.higherUnavailable;
-          return { replacesSaved: !n, type: "winner", winner: L(t) };
+          return { replacesSaved: !n, type: "winner", winner: R(t) };
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -215,7 +201,7 @@ __d(
         );
       })(e);
     }
-    function L(e) {
+    function R(e) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -256,7 +242,7 @@ __d(
         );
       })(e);
     }
-    function E(e, t, n, r) {
+    function L(e, t, n, r) {
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -267,7 +253,7 @@ __d(
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
           e.type === "none"
         )
-          return D(r);
+          return T(r);
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
           e.type === "winner" &&
@@ -275,7 +261,7 @@ __d(
           "winner" in e
         ) {
           var o = e.winner;
-          return t != null ? Promise.resolve(null) : I(o, n, r);
+          return t != null ? Promise.resolve(null) : k(o, n, r);
         }
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
@@ -284,7 +270,7 @@ __d(
           "winner" in e
         ) {
           var a = e.winner;
-          return t != null && $(t.record, a) ? k(t, a, n) : I(a, n, r);
+          return t != null && x(t.record, a) ? E(t, a, n) : k(a, n, r);
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -292,45 +278,45 @@ __d(
         );
       })(e);
     }
-    async function k(e, t, n) {
+    async function E(e, t, n) {
       var r = babelHelpers.extends({}, e.record, {
         button: n,
         fetchedAtMs: Date.now(),
         text: t.text,
       });
-      return M(r.ownerId)
-        ? (await x(function () {
+      return N(r.ownerId)
+        ? (await D(function () {
             return o("WAWebBizBroadcastForYouStore").updateForYouRecord(r);
           }),
           { bytes: e.bytes, record: r })
         : null;
     }
-    async function I(e, t, n) {
-      var r = await A(e);
-      return r == null || !M(n) ? null : T(P(e, t, r.mimetype, n), r.bytes);
+    async function k(e, t, n) {
+      var r = await w(e);
+      return r == null || !N(n) ? null : I($(e, t, r.mimetype, n), r.bytes);
     }
-    async function T(e, t) {
-      return M(e.ownerId)
-        ? (await x(function () {
+    async function I(e, t) {
+      return N(e.ownerId)
+        ? (await D(function () {
             return o("WAWebBizBroadcastForYouStore").saveForYouSuggestion(e, t);
           }),
           { bytes: t, record: babelHelpers.extends({}, e, { imageKey: null }) })
         : null;
     }
-    async function D(e) {
-      return M(e)
-        ? (await x(function () {
+    async function T(e) {
+      return N(e)
+        ? (await D(function () {
             return o("WAWebBizBroadcastForYouStore").clearForYouSuggestion(e);
           }),
           {
             bytes: null,
-            record: babelHelpers.extends({}, P(null, null, null, e), {
+            record: babelHelpers.extends({}, $(null, null, null, e), {
               imageKey: null,
             }),
           })
         : null;
     }
-    async function x(e) {
+    async function D(e) {
       try {
         await e();
       } catch (e) {
@@ -345,10 +331,10 @@ __d(
           .sendLogs("bb-for-you-save-failed");
       }
     }
-    function $(e, t) {
+    function x(e, t) {
       return e.source === t.source && e.assetId === t.assetId;
     }
-    function P(e, t, n, r) {
+    function $(e, t, n, r) {
       var o,
         a = (o = e == null ? void 0 : e.source) != null ? o : "none";
       return {
@@ -357,13 +343,13 @@ __d(
         fetchedAtMs: Date.now(),
         mimetype: n,
         ownerId: r,
-        segment: N(a),
+        segment: P(a),
         source: a,
         text: e == null ? void 0 : e.text,
         version: 1,
       };
     }
-    function N(e) {
+    function P(e) {
       return e === "native_ad"
         ? "native_ads"
         : e === "facebook" || e === "instagram"
@@ -382,10 +368,10 @@ __d(
                   );
                 })();
     }
-    function M(e) {
-      return w() === e;
+    function N(e) {
+      return M() === e;
     }
-    function w() {
+    function M() {
       try {
         return o("WAWebBizBroadcastForYouStore").getForYouOwnerId();
       } catch (e) {
@@ -403,12 +389,12 @@ __d(
         );
       }
     }
-    async function A(e) {
+    async function w(e) {
       var t = !1;
       try {
         return await o("WAPromiseTimeout").promiseTimeout(
-          F(e).then(async function (e) {
-            return t ? null : B(e);
+          A(e).then(async function (e) {
+            return t ? null : O(e);
           }),
           _,
           "For You image acquisition timed out",
@@ -432,8 +418,8 @@ __d(
         t = !0;
       }
     }
-    async function F(e) {
-      if (e.image.type === "url") return O(e.image.url);
+    async function A(e) {
+      if (e.image.type === "url") return F(e.image.url);
       var t = e.image.msg,
         n = await o(
           "WAWebBizBroadcastContextualEntrypointUtils",
@@ -446,7 +432,7 @@ __d(
       if (a == null) throw r("err")("For You Status image is not available");
       return a;
     }
-    async function O(e) {
+    async function F(e) {
       var t = new AbortController(),
         n = window.setTimeout(function () {
           return t.abort();
@@ -466,7 +452,7 @@ __d(
         window.clearTimeout(n);
       }
     }
-    async function B(e) {
+    async function O(e) {
       if (e.size > o("WAWebMediaGatingUtils").getUploadLimit("image", null))
         throw r("err")("For You image is over the media upload limit");
       var t = await createImageBitmap(e);

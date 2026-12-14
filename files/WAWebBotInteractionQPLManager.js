@@ -106,24 +106,24 @@ __d(
         (t === void 0 && (t = {}),
         o("WAWebBotResponseQPLUtils").isTerminalUnparsedBotResponse(e))
       ) {
-        S(e, "rich_response_unparsed", t);
+        R(e, "rich_response_unparsed", t);
         return;
       }
-      if (e.reportsRenderEnd) {
+      if (e.reportsBotInteractionRenderEnd) {
         C(e, t);
         return;
       }
-      v(e, babelHelpers.extends({}, t, { reason: "render_end_not_reported" }));
+      S(e, babelHelpers.extends({}, t, { reason: "render_end_not_reported" }));
     }
     function h(e, t) {
       if (
         (t === void 0 && (t = {}),
         o("WAWebBotResponseQPLUtils").isTerminalUnparsedBotResponse(e))
       ) {
-        S(e, "rich_response_unparsed", t);
+        R(e, "rich_response_unparsed", t);
         return;
       }
-      v(
+      S(
         e,
         babelHelpers.extends({}, t, {
           isVisible: !1,
@@ -149,7 +149,7 @@ __d(
         ).getBotInteractionQplRequestKeyForResponse(e),
         i = e.botEditType,
         l = r != null ? r : void 0;
-      if (!E(e, a, i, { timestamp: l })) {
+      if (!k(e, a, i, { timestamp: l })) {
         if (i == null) {
           o(
             "WAWebBotInteractionQPLLifecycle",
@@ -163,7 +163,7 @@ __d(
           a,
           {
             getAnnotations: function (n) {
-              return I(e, n);
+              return T(e, n);
             },
             phase: i,
             timestamp: l,
@@ -179,12 +179,22 @@ __d(
           "WAWebBotInteractionQPLContext",
         ).getBotInteractionQplRequestKeyForResponse(e),
         l = r !== void 0 ? r : e.botEditType;
-      E(k(e, a), i, l) ||
+      k(I(e, a), i, l) ||
         o("WAWebBotInteractionQPLLifecycle").markBotInteractionQplRenderEnd(i, {
           responsePhase: l,
         });
     }
-    function v(e, t) {
+    function v(e) {
+      var t = e.response,
+        n = e.stage;
+      o("WAWebBotInteractionQPLLifecycle").markBotInteractionQplJarvisLoadPoint(
+        o(
+          "WAWebBotInteractionQPLContext",
+        ).getBotInteractionQplRequestKeyForResponse(t),
+        { stage: n },
+      );
+    }
+    function S(e, t) {
       var n = t.arrivalTimestamp,
         r = t.isVisible,
         a = r === void 0 ? !0 : r,
@@ -194,12 +204,12 @@ __d(
         ).getBotInteractionQplRequestKeyForResponse(e),
         s = e.botEditType,
         u = n != null ? n : void 0;
-      E(e, l, s, { timestamp: u }) ||
+      k(e, l, s, { timestamp: u }) ||
         o(
           "WAWebBotInteractionQPLLifecycle",
         ).markBotInteractionQplRenderUnavailable(l, {
           getAnnotations: function (n) {
-            return I(e, n);
+            return T(e, n);
           },
           isVisible: a,
           reason: i,
@@ -207,7 +217,7 @@ __d(
           timestamp: u,
         });
     }
-    function S(e, t, n) {
+    function R(e, t, n) {
       var r = n === void 0 ? {} : n,
         a = r.arrivalTimestamp,
         i = o(
@@ -226,55 +236,55 @@ __d(
           timestamp: l,
         }));
     }
-    function R(e, t, n) {
+    function L(e, t, n) {
       var r = n === void 0 ? {} : n,
         a = r.responsePhase,
         i = r.unifiedResponse,
         l = o(
           "WAWebBotInteractionQPLContext",
         ).getBotInteractionQplRequestKeyForResponse(e);
-      E(k(e, i), l, a !== void 0 ? a : e.botEditType) ||
+      k(I(e, i), l, a !== void 0 ? a : e.botEditType) ||
         o("WAWebBotInteractionQPLLifecycle").failBotInteractionQpl(l, {
           failReason: t,
           outcome: "render_failure",
         });
     }
-    function L(e, t) {
+    function E(e, t) {
       return (
         o("WAWebBotUtils").isHatchBot(e) &&
         t != null &&
         o("WAWebUnifiedResponseUtils").isHatchProgressStatusOnly(t)
       );
     }
-    function E(e, t, n, r) {
+    function k(e, t, n, r) {
       var a = r === void 0 ? {} : r,
         i = a.timestamp;
       return n == null ||
         !o("WAWebBotInteractionQPLResponsePhases").isStreamingResponsePhase(
           n,
         ) ||
-        !L(e.id.remote, e.unifiedResponse)
+        !E(e.id.remote, e.unifiedResponse)
         ? !1
         : (o(
             "WAWebBotInteractionQPLLifecycle",
           ).markBotInteractionQplProgressReceived(t, { timestamp: i }),
           !0);
     }
-    function k(e, t) {
+    function I(e, t) {
       return {
         id: e.id,
         unifiedResponse: t === void 0 ? e.unifiedResponse : t,
       };
     }
-    function I(e, t) {
+    function T(e, t) {
       var n = {
-          bool: { is_streaming: T(t) },
+          bool: { is_streaming: D(t) },
           int: { media_type: e.mediaType },
         },
-        r = D(t, e.unifiedResponse);
+        r = x(t, e.unifiedResponse);
       return (r.length > 0 && (n.int_array = { response_content_types: r }), n);
     }
-    function T(e) {
+    function D(e) {
       return (
         e ===
           o("WAWebBotInteractionQPLResponsePhases")
@@ -284,10 +294,10 @@ __d(
             .BotInteractionQplResponsePoint.InnerResponse
       );
     }
-    function D(e, t) {
+    function x(e, t) {
       return t == null
         ? []
-        : x(
+        : $(
               e,
               o(
                 "WAWebBotUnifiedResponseGating",
@@ -296,7 +306,7 @@ __d(
           ? o("WAWebBotResponseQPLUtils").getResponseContentTypes(t)
           : [];
     }
-    function x(e, t) {
+    function $(e, t) {
       return t ===
         o("WAWebBotUnifiedResponseGating").AiRichResponseContentTypesLoggingMode
           .Off
@@ -304,13 +314,13 @@ __d(
         : t ===
             o("WAWebBotUnifiedResponseGating")
               .AiRichResponseContentTypesLoggingMode.TerminalReplies
-          ? $(e)
+          ? P(e)
           : t ===
               o("WAWebBotUnifiedResponseGating")
                 .AiRichResponseContentTypesLoggingMode.FirstAndTerminalReplies
             ? e ===
                 o("WAWebBotInteractionQPLResponsePhases")
-                  .BotInteractionQplResponsePoint.FirstContentResponse || $(e)
+                  .BotInteractionQplResponsePoint.FirstContentResponse || P(e)
             : t ===
                 o("WAWebBotUnifiedResponseGating")
                   .AiRichResponseContentTypesLoggingMode.AllReplies
@@ -322,7 +332,7 @@ __d(
                   );
                 })();
     }
-    function $(e) {
+    function P(e) {
       return (
         e ===
           o("WAWebBotInteractionQPLResponsePhases")
@@ -346,10 +356,11 @@ __d(
       (l.markBotInteractionResponseReceived = y),
       (l.markBotInteractionResponsePoint = C),
       (l.markBotInteractionRenderEnd = b),
-      (l.markBotInteractionRenderUnavailable = v),
-      (l.failBotInteractionResponseParse = S),
-      (l.failBotInteractionResponseRender = R),
-      (l.isBotInteractionResponseSuppressed = L));
+      (l.markBotInteractionJarvisLoadPoint = v),
+      (l.markBotInteractionRenderUnavailable = S),
+      (l.failBotInteractionResponseParse = R),
+      (l.failBotInteractionResponseRender = L),
+      (l.isBotInteractionResponseSuppressed = E));
   },
   98,
 );

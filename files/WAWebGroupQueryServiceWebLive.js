@@ -10,9 +10,9 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e = o("WAWebGroupQueryService").GroupQueryService.make(function* () {
       var e = {
-        sendQueryGroup: function (t) {
+        sendQueryGroup: function (t, n) {
           return o("WebDi.Async").fromPromise(function () {
-            return o("WAWebGroupQueryBridge").sendQueryGroup(t);
+            return o("WAWebGroupQueryBridge").sendQueryGroup(t, n);
           });
         },
         sendQueryGroupInvite: function (t) {

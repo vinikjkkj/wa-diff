@@ -18,14 +18,17 @@ __d(
       u,
       c,
       d,
-      m;
-    async function p(e) {
-      var t = null,
-        n = null,
-        a = r("WAWebNoop"),
-        i = r("WAWebGroupMetadataCollection").get(e);
-      if (i) {
-        if (i.participantQueryPromise)
+      m,
+      p,
+      _ = new WeakSet();
+    async function f(e, t) {
+      var n = null,
+        a = null,
+        i = r("WAWebNoop"),
+        l = r("WAWebGroupMetadataCollection").get(e);
+      if (l) {
+        var m = g(l, t);
+        if (m != null)
           return (
             o("WALogger").LOG(
               u ||
@@ -35,13 +38,13 @@ __d(
                 ])),
               e,
             ),
-            i.participantQueryPromise.then(function () {
+            m.then(function () {
               return { id: e };
             })
           );
-        a = _(i);
+        i = h(l, t);
       } else {
-        if (((t = await f(e)), !t))
+        if (((n = await y(e)), !n))
           return (
             o("WALogger").LOG(
               s ||
@@ -51,13 +54,13 @@ __d(
                 ])),
               e,
             ),
-            h(e)
+            b(e, t)
           );
-        t.subject != null &&
-          o("WAWebGroupQueryBridge").updateSubject(e, t.subject);
+        n.subject != null &&
+          o("WAWebGroupQueryBridge").updateSubject(e, n.subject);
       }
       try {
-        return (!i || i.stale) && ((n = await g(e)), !n)
+        return (!l || l.stale) && ((a = await C(e)), !a)
           ? (o("WALogger").LOG(
               c ||
                 (c = babelHelpers.taggedTemplateLiteralLoose([
@@ -66,8 +69,8 @@ __d(
                 ])),
               e,
             ),
-            h(e))
-          : await y(e, t, n);
+            b(e, t))
+          : await v(e, n, a, t);
       } catch (t) {
         throw (
           o("WALogger").ERROR(
@@ -83,21 +86,39 @@ __d(
           t
         );
       } finally {
-        a();
+        i();
       }
     }
-    function _(e) {
-      var t = function () {};
+    function g(e, t) {
+      var n = e.participantQueryPromise;
+      return t == null || (n != null && _.has(n)) ? n : null;
+    }
+    function h(e, t) {
+      if (e.participantQueryPromise != null)
+        return (
+          o("WALogger").LOG(
+            m ||
+              (m = babelHelpers.taggedTemplateLiteralLoose([
+                "findGroupMetadata: ",
+                " - not joining the pending participant query",
+              ])),
+            e.id,
+          ),
+          r("WAWebNoop")
+        );
+      var n = function () {},
+        a = new Promise(function (e) {
+          n = e;
+        });
       return (
-        (e.participantQueryPromise = new Promise(function (e) {
-          t = e;
-        })),
+        t != null && _.add(a),
+        (e.participantQueryPromise = a),
         function () {
-          (t(), (e.participantQueryPromise = null));
+          (n(), (e.participantQueryPromise = null));
         }
       );
     }
-    function f(e) {
+    function y(e) {
       return (
         o("WAWebBackendRuntime").isWebDiBackendEnabled()
           ? o("WAWebBackendRuntime").runtime(
@@ -106,7 +127,7 @@ __d(
           : o("WAWebGroupDatabaseJob").getGroupMetadataJob
       )(e);
     }
-    function g(e) {
+    function C(e) {
       return (
         o("WAWebBackendRuntime").isWebDiBackendEnabled()
           ? o("WAWebBackendRuntime").runtime(
@@ -115,24 +136,24 @@ __d(
           : o("WAWebGroupDatabaseJob").getGroupParticipantJob
       )(e);
     }
-    function h(e) {
+    function b(e, t) {
       return (
         o("WAWebBackendRuntime").isWebDiBackendEnabled()
           ? o("WAWebBackendRuntime").runtime(
               o("WAWebGroupQueryService").GroupQueryService,
             ).sendQueryGroup
           : o("WAWebGroupQueryBridge").sendQueryGroup
-      )(e);
+      )(e, t);
     }
-    async function y(t, n, a) {
-      var i;
+    async function v(t, n, a, i) {
+      var l;
       if (n) {
-        var l = n.groupJoinContext,
-          s = n.hasIncompleteParticipantInformation,
-          u = babelHelpers.objectWithoutPropertiesLoose(n, e);
-        i = u;
+        var s = n.groupJoinContext,
+          u = n.hasIncompleteParticipantInformation,
+          c = babelHelpers.objectWithoutPropertiesLoose(n, e);
+        l = c;
       }
-      var c = babelHelpers.extends({ id: t }, i, {
+      var d = babelHelpers.extends({ id: t }, l, {
         participants: a == null ? void 0 : a.participants,
         pastParticipants: a == null ? void 0 : a.pastParticipants,
         deviceStale: a
@@ -149,20 +170,20 @@ __d(
         o("WAWebDBParticipantTypes").STALE_TYPES.PARTICIPANT
       ) {
         o("WALogger").LOG(
-          m ||
-            (m = babelHelpers.taggedTemplateLiteralLoose([
+          p ||
+            (p = babelHelpers.taggedTemplateLiteralLoose([
               "findGroupMetadata: ",
               " - query stale group participant",
             ])),
           t,
         );
-        var d = await h(t);
-        (d == null ? void 0 : d.participants) != null &&
-          (c.participants = d.participants);
+        var m = await b(t, i);
+        (m == null ? void 0 : m.participants) != null &&
+          (d.participants = m.participants);
       }
-      return c;
+      return d;
     }
-    l.findGroupMetadata = p;
+    l.findGroupMetadata = f;
   },
   98,
 );

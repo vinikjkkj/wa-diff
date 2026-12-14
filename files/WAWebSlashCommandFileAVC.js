@@ -2,11 +2,11 @@ __d(
   "WAWebSlashCommandFileAVC",
   [
     "fbt",
+    "WAWebEmployeeCommandExtensionTransport",
     "WAWebEmployeeCommandHandoff",
     "WAWebEmployeeCommandLimits",
     "WAWebExternalLink.react",
     "WAWebLexicalUtils",
-    "WAWebSlashCommandCoworkers",
     "WAWebSlashCommandHandBack",
     "WAWebSlashCommandsToolText",
     "WAWebSlashCommandsUsageLogger",
@@ -113,10 +113,9 @@ __d(
               fallbackOpened: l,
             }));
         },
-        onResult: function (r, o, a) {
-          return g(e, t, r, i, a);
+        onResult: function (r) {
+          return g(e, t, r, i);
         },
-        shortLink: o("WAWebSlashCommandCoworkers").isEveryoneElseACoworker(r),
         startUrl: u,
         windowName: "wa_employee_vc_" + a,
       });
@@ -158,22 +157,22 @@ __d(
         text: { failed: s._(/*BTDS*/ ""), blocked: s._(/*BTDS*/ ""), open: i },
       });
     }
-    function g(e, t, n, r, a) {
-      var i = e.chat,
-        l =
+    function g(e, t, n, r) {
+      var a = e.chat,
+        i =
           s._(/*BTDS*/ "", [s._param("meeting title", t)]).toString() +
           "\n" +
           n,
-        u = o("WAWebSlashCommandHandBack").putDraftInChat(e, l),
-        c = o("WAWebSlashCommandHandBack").withCommandToken("fileavc", n);
+        l = o("WAWebSlashCommandHandBack").putDraftInChat(e, i),
+        u = o("WAWebSlashCommandHandBack").withCommandToken("fileavc", n);
       o("WAWebSlashCommandHandBack")
-        .sendResultInChat(e, u, n, c)
+        .sendResultInChat(e, l, n, u)
         .then(function (e) {
           var t = s._(/*BTDS*/ "");
           (o("WAWebSlashCommandHandBack").showHandBackOutcomeToast({
-            chat: i,
+            chat: a,
             link: n,
-            outcome: u,
+            outcome: l,
             progress: r,
             sent: e,
             testid: "slash-command-zoom",
@@ -187,10 +186,14 @@ __d(
             },
           }),
             o("WAWebSlashCommandsUsageLogger").logFileAVCResult({
-              chat: i,
-              outcome: u,
+              chat: a,
+              outcome: l,
               sent: e,
-              shortLink: a,
+              shortLink: o(
+                "WAWebEmployeeCommandExtensionTransport",
+              ).isEmployeeCommandExtensionShortening("vc")
+                ? "not_applicable"
+                : null,
             }));
         });
     }

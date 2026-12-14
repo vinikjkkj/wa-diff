@@ -181,6 +181,9 @@ __d(
           o("WAWebHatchJsonReaders").optObject(e, "stops"),
           "display",
         ),
+        subtitle: o("WAWebHatchJsonReaders").decodeOrNull(function () {
+          return o("WAWebHatchJsonReaders").optText(e, "subtitle");
+        }),
       };
     }
     function x(e) {

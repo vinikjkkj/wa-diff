@@ -10,102 +10,116 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = { revoked: new Map(), revoking: new Set() },
-      u = new Set();
-    function c() {
-      return s;
+      s = 30,
+      u = s * o("WATimeUtils").DAY_SECONDS,
+      c = { revoked: new Map(), revoking: new Set() },
+      d = new Set();
+    function m() {
+      return c;
     }
-    function d(e) {
+    function p(e) {
       return (
-        u.add(e),
+        d.add(e),
         function () {
-          u.delete(e);
+          d.delete(e);
         }
       );
     }
-    function m(e, t) {
-      var n = new Set(s.revoking);
+    function _(e, t) {
+      var n = new Set(c.revoking);
       (t ? n.add(e) : n.delete(e),
-        y(babelHelpers.extends({}, s, { revoking: n })));
+        v(babelHelpers.extends({}, c, { revoking: n })));
     }
-    function p(e, t) {
-      y(babelHelpers.extends({}, s, { revoked: new Map(s.revoked).set(e, t) }));
+    function f(e, t) {
+      v(babelHelpers.extends({}, c, { revoked: new Map(c.revoked).set(e, t) }));
     }
-    async function _(e) {
-      var t = await Promise.all(e.map(h));
+    async function g(e, t) {
+      var n = await Promise.all(
+        e.map(function (e) {
+          return b(e, t);
+        }),
+      );
       return {
-        complete: t.every(function (e) {
+        complete: n.every(function (e) {
           return e != null;
         }),
-        records: t.flatMap(function (e) {
+        records: n.flatMap(function (e) {
           return e != null ? e : [];
         }),
         updatedAtMs: o("WATimeUtils").unixTimeMs(),
       };
     }
-    function f(e, t, n, r, a) {
+    function h(e, t, n, r, a, i) {
       return e.flatMap(function (e) {
         var a,
-          i = e.chat,
-          l = e.expireTs,
-          s = e.wid,
-          u = o("WAWebWidToJid").widToGroupJid(i.id),
-          c = g(u, s);
-        if (
-          o("WAWebPendingEmailInviteUtils").isEmailInviteExpired(
-            { expireTs: l },
-            r,
-          ) ||
-          !t.has(i) ||
-          l <= ((a = n.revoked.get(c)) != null ? a : 0) ||
-          C(i, s)
-        )
-          return [];
-        var d = o("WAWebPendingEmailInviteUtils").isEmailInviteExpiringSoon(
-          { expireTs: l },
-          r,
-          o("WATimeUtils").DAY_MILLISECONDS,
-        )
-          ? "expiring_soon"
-          : "active";
-        return [
-          {
-            chat: i,
-            expireTs: l,
-            groupJid: u,
-            key: c,
-            kind: "whatsapp",
-            revoking: n.revoking.has(c),
-            status: d,
-            wid: s,
-          },
-        ];
+          l = e.chat,
+          s = e.expireTs,
+          u = e.wid,
+          c = o("WAWebWidToJid").widToGroupJid(l.id),
+          d = y(c, u),
+          m = C(s, r, i);
+        return m == null ||
+          !t.has(l) ||
+          s <= ((a = n.revoked.get(d)) != null ? a : 0) ||
+          S(l, u)
+          ? []
+          : [
+              {
+                chat: l,
+                expireTs: s,
+                groupJid: c,
+                key: d,
+                kind: "whatsapp",
+                revoking: n.revoking.has(d),
+                status: m,
+                wid: u,
+              },
+            ];
       });
     }
-    function g(e, t) {
+    function y(e, t) {
       return JSON.stringify(["whatsapp", e, t.toString()]);
     }
-    async function h(t) {
+    function C(e, t, n) {
+      return o("WAWebPendingEmailInviteUtils").isEmailInviteExpired(
+        { expireTs: e },
+        t,
+      )
+        ? n && e > o("WATimeUtils").castMilliSecondsToUnixTime(t) - u
+          ? "expired"
+          : null
+        : o("WAWebPendingEmailInviteUtils").isEmailInviteExpiringSoon(
+              { expireTs: e },
+              t,
+              o("WATimeUtils").DAY_MILLISECONDS,
+            )
+          ? "expiring_soon"
+          : "active";
+    }
+    async function b(t, n) {
       try {
-        var n = await o(
-            "WAWebApiGroupInviteV4Store",
-          ).getPendingGroupInvitesV4DB(t.id),
-          a = new Map();
+        var a = await (n
+            ? o("WAWebApiGroupInviteV4Store").getRecentGroupInvitesV4DB(
+                t.id,
+                o("WATimeUtils").pastUnixTime(u),
+              )
+            : o("WAWebApiGroupInviteV4Store").getPendingGroupInvitesV4DB(t.id)),
+          i = new Map();
         return (
-          n.forEach(function (e) {
+          a.forEach(function (e) {
             var n,
               r,
               o = e.expiration,
-              i = e.to,
+              a = e.to,
               l = Math.max(
                 o,
-                (n = (r = a.get(i)) == null ? void 0 : r.expireTs) != null
+                (n = (r = i.get(a)) == null ? void 0 : r.expireTs) != null
                   ? n
                   : 0,
               );
-            a.set(i, { chat: t, expireTs: l, wid: i });
+            i.set(a, { chat: t, expireTs: l, wid: a });
           }),
-          Array.from(a.values())
+          Array.from(i.values())
         );
       } catch (t) {
         return (
@@ -122,13 +136,13 @@ __d(
         );
       }
     }
-    function y(e) {
-      ((s = e),
-        u.forEach(function (e) {
+    function v(e) {
+      ((c = e),
+        d.forEach(function (e) {
           return e();
         }));
     }
-    function C(e, t) {
+    function S(e, t) {
       var n;
       return (
         ((n = e.groupMetadata) == null
@@ -138,13 +152,13 @@ __d(
     }
     ((l.HUB_WHATSAPP_INVITE_EXPIRING_SOON_MS =
       o("WATimeUtils").DAY_MILLISECONDS),
-      (l.getHubWhatsAppInviteRevokes = c),
-      (l.subscribeHubWhatsAppInviteRevokes = d),
-      (l.markHubWhatsAppInviteRevoking = m),
-      (l.markHubWhatsAppInviteRevoked = p),
-      (l.readHubWhatsAppInviteRecords = _),
-      (l.toHubWhatsAppInvites = f),
-      (l.getHubWhatsAppInviteKey = g));
+      (l.getHubWhatsAppInviteRevokes = m),
+      (l.subscribeHubWhatsAppInviteRevokes = p),
+      (l.markHubWhatsAppInviteRevoking = _),
+      (l.markHubWhatsAppInviteRevoked = f),
+      (l.readHubWhatsAppInviteRecords = g),
+      (l.toHubWhatsAppInvites = h),
+      (l.getHubWhatsAppInviteKey = y));
   },
   98,
 );

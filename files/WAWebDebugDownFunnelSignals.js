@@ -270,7 +270,6 @@ __d(
       "DFS - Fetches the SMB Data Sharing setting (value + disclosure version) from the server"),
       (pe.paramsToExecute = []));
     var _e = function () {
-      r("vulture")("3cr-4VOoTfEmqsZZWQyDP62KhH8=");
       var e = {
         value: o("WAWebCTWADataSharingModel").CTWADataSharingModel.getValue(),
         version: o(

@@ -98,19 +98,21 @@ __d(
                 ).getCustomFieldColumnLabel(v),
               ),
             ]),
-            n = e.find(function (e) {
+            n = o("WAWebCustomerManagerCustomFieldTypes").customFieldKey(v.id),
+            r = e.find(function (e) {
               return (
                 e.trim() !== "" &&
                 !y.has(e) &&
                 !Array.from(C.values()).includes(e) &&
-                t.has(
-                  o("WAWebContactImportSmartColumnDetection").normalizeHeader(
-                    e,
-                  ),
-                )
+                (e === n ||
+                  t.has(
+                    o("WAWebContactImportSmartColumnDetection").normalizeHeader(
+                      e,
+                    ),
+                  ))
               );
             });
-          n != null && C.set(v.id, n);
+          r != null && C.set(v.id, r);
         };
       for (var v of t) b();
       return babelHelpers.extends({}, C.size > 0 ? { customFields: C } : {}, {
@@ -244,7 +246,12 @@ __d(
             i = a.read(n, { type: "array" }),
             l = i.Sheets[i.SheetNames[0]],
             s = a.utils
-              .sheet_to_json(l, { header: 1, raw: !1 })
+              .sheet_to_json(
+                P(l, function (e) {
+                  return a.SSF.format(0, e);
+                }),
+                { header: 1, raw: !1 },
+              )
               .map(function (e) {
                 return e.map(function (e) {
                   return e != null ? String(e) : "";
@@ -399,11 +406,18 @@ __d(
         l = a.Sheets[i],
         s = l["!ref"],
         u = typeof s == "string" ? o.utils.decode_range(s).s : { c: 0, r: 0 },
-        c = o.utils.sheet_to_json(l, { header: 1, raw: !1 }).map(function (e) {
-          return e.map(function (e) {
-            return e != null ? String(e) : "";
-          });
-        }),
+        c = o.utils
+          .sheet_to_json(
+            P(l, function (e) {
+              return o.SSF.format(0, e);
+            }),
+            { header: 1, raw: !1 },
+          )
+          .map(function (e) {
+            return e.map(function (e) {
+              return e != null ? String(e) : "";
+            });
+          }),
         d = C(c);
       if (d == null) return e;
       ($(l, function (e) {
@@ -432,7 +446,22 @@ __d(
           (e[r] = { t: "s", v: o.w, w: o.w });
       }
     }
-    async function P(e, t) {
+    function P(e, t) {
+      var n = babelHelpers.extends({}, e),
+        r = Object.keys(e);
+      for (var o of r) {
+        var a = e[o];
+        if (!(a == null || typeof a != "object" || a.t !== "n")) {
+          var i = a.v;
+          typeof i == "number" &&
+            Number.isSafeInteger(i) &&
+            a.w === t(i) &&
+            (n[o] = { t: "n", v: i, w: String(i) });
+        }
+      }
+      return n;
+    }
+    async function N(e, t) {
       return u(e) === o("WAWebContactImportFileTypeValidator").FileType.EXCEL
         ? x(e, t)
         : D(e, t);
@@ -449,7 +478,7 @@ __d(
       (l.extractImportHeaders = L),
       (l.withUsableCustomFields = E),
       (l.renameHeaderRow = k),
-      (l.applyMappingToFile = P));
+      (l.applyMappingToFile = N));
   },
   98,
 );

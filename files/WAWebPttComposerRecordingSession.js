@@ -31,6 +31,7 @@ __d(
     "WAWebMmsClientUploadStreamer",
     "WAWebMmsMediaTypes",
     "WAWebModalManager",
+    "WAWebMsgCollection",
     "WAWebNoop",
     "WAWebPrepRawMedia",
     "WAWebPresenceChatAction",
@@ -102,6 +103,7 @@ __d(
                 .NOT_STARTED,
             )),
             (e._hasStreamingUploadFailed = o("WAWebBaseModel").prop(!1)),
+            (e._sentMsgKey = null),
             (e._draftPreviewSeen = o("WAWebBaseModel").prop(!1)),
             (e._draftPlayCount = o("WAWebBaseModel").prop(0)),
             (e._draftSeekCount = o("WAWebBaseModel").prop(0)),
@@ -178,6 +180,9 @@ __d(
                 forwardedFromWeb: !1,
                 isViewOnce: !1,
                 uploadQpl: this._uploadQpl,
+                getMessageKeyHash: function () {
+                  return t._getSentMessageKeyHash();
+                },
               }),
               i = a.handleEncryptionStart,
               l = a.handleEncryptionSuccess,
@@ -657,16 +662,17 @@ __d(
             return F;
           }),
           (a.send = async function (t) {
-            var e = t.isQuestion,
-              n = e === void 0 ? !1 : e,
-              a = t.isViewOnce,
-              i = a === void 0 ? !1 : a,
-              l = t.isWamoSub,
-              s = t.onMsgKeyCreated,
-              u = t.questionReplyQuotedMessage,
-              c = t.threadId;
+            var e = this,
+              n = t.isQuestion,
+              a = n === void 0 ? !1 : n,
+              i = t.isViewOnce,
+              l = i === void 0 ? !1 : i,
+              s = t.isWamoSub,
+              u = t.onMsgKeyCreated,
+              c = t.questionReplyQuotedMessage,
+              d = t.threadId;
             try {
-              var d, m;
+              var m, p;
               (o("WALogger").LOG(
                 b ||
                   (b = babelHelpers.taggedTemplateLiteralLoose([
@@ -674,10 +680,10 @@ __d(
                     ", isWamoSub=",
                     "",
                   ])),
-                i,
                 l,
+                s,
               ),
-                (d = this._handleSendMessageStart) == null || d.call(this, i),
+                (m = this._handleSendMessageStart) == null || m.call(this, l),
                 this._recorder ||
                   o("WALogger").ERROR(
                     v ||
@@ -685,22 +691,22 @@ __d(
                         "WAWebPttComposerRecordingSession: Recorder is null in send method",
                       ])),
                   ));
-              var p = r("nullthrows")(this._recorder),
-                _ = this._chat;
+              var _ = r("nullthrows")(this._recorder),
+                f = this._chat;
               o("WALogger").LOG(
                 S ||
                   (S = babelHelpers.taggedTemplateLiteralLoose([
                     "WAWebPttComposerRecordingSession: Getting data for sending",
                   ])),
               );
-              var f = r("WAPromiseRaceAbort")(
+              var g = r("WAPromiseRaceAbort")(
                   this._getDataForSending(),
-                  _.getDeleteSignal(),
+                  f.getDeleteSignal(),
                 ),
-                g =
-                  ((m = _.getComposeContents()) == null
+                h =
+                  ((p = f.getComposeContents()) == null
                     ? void 0
-                    : m.ctwaContext) || void 0;
+                    : p.ctwaContext) || void 0;
               o("WALogger").LOG(
                 R ||
                   (R = babelHelpers.taggedTemplateLiteralLoose([
@@ -708,15 +714,15 @@ __d(
                     ", waveform samples=",
                     "",
                   ])),
-                Math.floor(p.getDuration()),
+                Math.floor(_.getDuration()),
                 this.getScaledWaveformSamples().length,
               );
-              var h;
+              var y;
               try {
-                ((h = o("WAWebPrepRawMedia").prepRawMedia(f, {
+                ((y = o("WAWebPrepRawMedia").prepRawMedia(g, {
                   isPtt: !0,
                   precomputedFields: {
-                    duration: Math.floor(p.getDuration()),
+                    duration: Math.floor(_.getDuration()),
                     waveform: new Uint8Array(this.getScaledWaveformSamples()),
                   },
                 })),
@@ -745,31 +751,33 @@ __d(
                   ])),
                 this._earlyUploadPromise ? "exists" : "null",
               );
-              var y = null;
-              if (o("WAWebBotUtils").isMetaAiBot(_.id)) {
-                var C;
-                y =
-                  (C = o("WAWebBotProfileCollection").BotProfileCollection.get(
-                    _.id,
+              var C = null;
+              if (o("WAWebBotUtils").isMetaAiBot(f.id)) {
+                var M;
+                C =
+                  (M = o("WAWebBotProfileCollection").BotProfileCollection.get(
+                    f.id,
                   )) == null
                     ? void 0
-                    : C.personaId;
+                    : M.personaId;
               }
               try {
-                (h.sendToChat({
-                  chat: _,
+                (y.sendToChat({
+                  chat: f,
                   earlyUpload: this._earlyUploadPromise,
                   options: {
-                    quotedMsg: _.composeQuotedMsg || void 0,
-                    addEvenWhilePreparing: !i,
-                    ctwaContext: g,
-                    isViewOnce: i,
-                    isWamoSub: l,
-                    isQuestion: n,
-                    questionReplyQuotedMessage: u != null ? u : void 0,
-                    botPersonaId: y,
-                    threadId: c,
-                    onMsgKeyCreated: s,
+                    quotedMsg: f.composeQuotedMsg || void 0,
+                    addEvenWhilePreparing: !l,
+                    ctwaContext: h,
+                    isViewOnce: l,
+                    isWamoSub: s,
+                    isQuestion: a,
+                    questionReplyQuotedMessage: c != null ? c : void 0,
+                    botPersonaId: C,
+                    threadId: d,
+                    onMsgKeyCreated: function (n) {
+                      ((e._sentMsgKey = n), u == null || u(n));
+                    },
                   },
                 }),
                   o("WALogger").LOG(
@@ -789,7 +797,7 @@ __d(
                   e
                 );
               }
-              ((_.composeQuotedMsg = null),
+              ((f.composeQuotedMsg = null),
                 o("WALogger").LOG(
                   D ||
                     (D = babelHelpers.taggedTemplateLiteralLoose([
@@ -801,7 +809,7 @@ __d(
                     .RecordingSessionStopReason.SENT,
                 ));
               try {
-                (await f.catch(o("WAAbortError").catchAbort(r("WAWebNoop"))),
+                (await g.catch(o("WAAbortError").catchAbort(r("WAWebNoop"))),
                   o("WALogger").LOG(
                     x ||
                       (x = babelHelpers.taggedTemplateLiteralLoose([
@@ -835,6 +843,16 @@ __d(
                 e
               );
             }
+          }),
+          (a._getSentMessageKeyHash = function () {
+            var e,
+              t = this._sentMsgKey;
+            return t == null
+              ? null
+              : (e = o("WAWebMsgCollection").MsgCollection.get(t)) == null ||
+                  (e = e.wamMessageSendReporter) == null
+                ? void 0
+                : e.getMessageKeyHash();
           }),
           (a._sendPttWamEvent = async function (t) {
             var e,

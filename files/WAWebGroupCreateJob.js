@@ -12,8 +12,10 @@ __d(
     "WAWebEphemeralityUtils",
     "WAWebGroupApiConst",
     "WAWebGroupCreateCWamEvent",
+    "WAWebGroupMembershipFormGating",
     "WAWebGroupsPrivacyTokenUtils",
     "WAWebJidToWid",
+    "WAWebMexGroupCreateJob",
     "WAWebSchemaChat",
     "WAWebUserUtils",
     "WAWebWidFactory",
@@ -59,12 +61,33 @@ __d(
         (l = o("WAWebGroupsPrivacyTokenUtils").getPermissionTokenMap(i, a));
       var s = t.ephemeralDuration,
         u = s === void 0 ? 0 : s,
-        c = await v(u),
-        d = await o("WASmaxGroupsCreateRPC").sendCreateRPC(
-          f(t, c, _(a, n, r, l)),
-          { timeoutSeconds: 10 },
+        c = t.membershipForm,
+        d = await v(u);
+      if (
+        c != null ||
+        o("WAWebGroupMembershipFormGating").isMexGroupCreateEnabled()
+      ) {
+        var m = await o("WAWebMexGroupCreateJob").mexCreateGroupJob({
+            createGroupArgs: t,
+            ephemeralArgs: d,
+            membershipForm: c,
+            outContactPhoneNumberWids: r,
+            participants: n,
+            permissionTokenMap: l,
+          }),
+          p = m.group,
+          h = m.lidPnMappings;
+        return (
+          new (o("WAWebGroupCreateCWamEvent").GroupCreateCWamEvent)().commit(),
+          await S(h),
+          p
         );
-      return g(d);
+      }
+      var y = await o("WASmaxGroupsCreateRPC").sendCreateRPC(
+        f(t, d, _(a, n, r, l)),
+        { timeoutSeconds: 10 },
+      );
+      return g(y);
     }
     function _(e, t, n, r) {
       return [].concat(

@@ -5,6 +5,7 @@ __d(
     "ALToolTab",
     "AdsAISurfaceToGKMap",
     "AdsHelpTrayUILoggerStoreUtils",
+    "MAIBACoreSurfacesUtils",
     "gkx",
     "qex",
   ],
@@ -41,11 +42,11 @@ __d(
     function _(e, t) {
       var n = f(e, t);
       if (n != null) return n;
-      var o = g(e, t);
-      if (o != null) return o;
-      var a = h(e, t);
-      return a != null
-        ? a
+      var a = g(e, t);
+      if (a != null) return a;
+      var i = o("MAIBACoreSurfacesUtils").checkMaibaCoreSurfaceGK(e, t);
+      return i != null
+        ? i
         : e === "an_product_support_maiba"
           ? t
             ? r("gkx")("28080") || r("gkx")("28406")
@@ -64,7 +65,7 @@ __d(
                   : r("gkx")("25901")
                 : e === "maiba_bizm_subagent_tool"
                   ? r("gkx")("16918")
-                  : y(e, t);
+                  : h(e, t);
     }
     function f(e, t) {
       return e === "signals_ai_agent_em"
@@ -85,29 +86,6 @@ __d(
           : null;
     }
     function h(e, t) {
-      return e === "maiba_on_bsh"
-        ? t
-          ? r("gkx")("15070")
-          : r("gkx")("15468")
-        : e === "maiba_on_creator_marketing_hub"
-          ? t
-            ? r("gkx")("6096")
-            : r("gkx")("6139")
-          : e === "maiba_bhc_home"
-            ? t
-              ? r("gkx")("10351")
-              : r("gkx")("16474")
-            : e === "maiba_direct_support_platform_rollout"
-              ? t
-                ? r("gkx")("15832")
-                : r("gkx")("15837")
-              : e === "maiba_fb_lwi"
-                ? t
-                  ? r("gkx")("761")
-                  : r("gkx")("16530")
-                : null;
-    }
-    function y(e, t) {
       return e === "bizapp_maiba_support_h2_2026"
         ? t
           ? r("gkx")("16169")
@@ -122,7 +100,7 @@ __d(
               : r("gkx")("28073")
             : null;
     }
-    function C(e, t) {
+    function y(e, t) {
       var n = _(e, t);
       if (n != null) return n;
       if (e === "metaai_business_assistant_eligibility") return p(t);
@@ -153,12 +131,12 @@ __d(
         s(0, 107710, e);
       }
     }
-    function b(e, t, n) {
+    function C(e, t, n) {
       t === void 0 && (t = !0);
       var o = t ? r("gkx")("9842") : r("gkx")("9845");
       if (o) return !1;
       var a = r("AdsAISurfaceToGKMap"),
-        i = S(n);
+        i = v(n);
       if (i == null) return !1;
       var l = a[i];
       if (l == null) return !1;
@@ -168,34 +146,34 @@ __d(
         ),
         u = !1;
       for (var c of l) {
-        var d = C(c, t);
-        ((u = u || d), R(c, t, d, s, e, n));
+        var d = y(c, t);
+        ((u = u || d), S(c, t, d, s, e, n));
       }
       return u;
     }
-    function v(e) {
+    function b(e) {
       if (r("gkx")("9845")) return "excluded_user";
       var t = r("AdsAISurfaceToGKMap"),
-        n = S(e);
+        n = v(e);
       if (n == null) return "no_surface";
       var o = t[n];
       return o == null
         ? "no_surface_gates"
         : o.some(function (e) {
-              return C(e, !1);
+              return y(e, !1);
             })
           ? null
           : o.length === 1 && o[0] === "metaai_business_assistant_eligibility"
             ? "eligibility_gate_off"
             : "surface_gates_off";
     }
-    function S(e) {
+    function v(e) {
       var t = r("AdsAISurfaceToGKMap");
       return e != null && t[e] != null
         ? e
         : o("ALToolTab").getCurrentToolTab().tool;
     }
-    function R(t, n, r, a, i, l) {
+    function S(t, n, r, a, i, l) {
       var s = {
           experiment_group: r ? "true" : "false",
           experiment_name: t,
@@ -212,7 +190,7 @@ __d(
         ),
         e.add(u));
     }
-    function L(e) {
+    function R(e) {
       return e === "ACCOUNT_QUALITY"
         ? "Business Support"
         : "Ads Manager (Campaigns)";
@@ -220,10 +198,10 @@ __d(
     ((l.getCurrentAutoLoggingTool = u),
       (l.ADS_MANAGER_SURFACES = c),
       (l.IG_SURFACES = m),
-      (l.getIsAdsAIBetaM2AvailableOnCurrentSurface = b),
-      (l.getAdsAIBetaM2UnavailableReason = v),
-      (l.getEffectiveAdsAIBetaM2Surface = S),
-      (l.getSurfaceFromToolType = L));
+      (l.getIsAdsAIBetaM2AvailableOnCurrentSurface = C),
+      (l.getAdsAIBetaM2UnavailableReason = b),
+      (l.getEffectiveAdsAIBetaM2Surface = v),
+      (l.getSurfaceFromToolType = R));
   },
   98,
 );

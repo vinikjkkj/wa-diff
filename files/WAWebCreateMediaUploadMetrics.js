@@ -20,109 +20,114 @@ __d(
     function e(e) {
       var t = e.fileOrigin,
         n = e.forwardedFromWeb,
-        a = e.isHdPhoto,
-        i = a === void 0 ? !1 : a,
-        l = e.isViewOnce,
-        u = e.pairedMediaType,
-        c = e.type,
-        d = e.uploadOrigin,
-        m = e.uploadQpl,
-        p = m === void 0 ? null : m,
-        _ = e.userUploadAttemptCount,
-        f = o("WAWebWamMediaMetricUtils").generateMediaEventId(),
-        g = new (o("WAWebMediaUpload2WamEvent").MediaUpload2WamEvent)({
-          mediaId: f,
+        a = e.getMessageKeyHash,
+        i = e.isHdPhoto,
+        l = i === void 0 ? !1 : i,
+        u = e.isViewOnce,
+        c = e.pairedMediaType,
+        d = e.type,
+        m = e.uploadOrigin,
+        p = e.uploadQpl,
+        _ = p === void 0 ? null : p,
+        f = e.userUploadAttemptCount,
+        g = o("WAWebWamMediaMetricUtils").generateMediaEventId(),
+        h = new (o("WAWebMediaUpload2WamEvent").MediaUpload2WamEvent)({
+          mediaId: g,
           connectionType: o("WAWebWamEnumConnectionType").CONNECTION_TYPE
             .HOSTNAME,
-          overallMediaType: o("WAWebWamMediaMetricUtils").getMetricMediaType(c),
+          overallMediaType: o("WAWebWamMediaMetricUtils").getMetricMediaType(d),
           overallMmsVersion: 4,
-          overallAttemptCount: _,
+          overallAttemptCount: f,
           networkStack: o("WAWebWamEnumNetworkStackType").NETWORK_STACK_TYPE
             .NATIVE,
           overallUploadMode: o(
             "WAWebWamMediaMetricUtils",
-          ).getMetricOverallUploadModeType(c),
+          ).getMetricOverallUploadModeType(d),
           overallIsForward: n,
-          overallUploadOrigin: d,
+          overallUploadOrigin: m,
           uploadSource: r("WAWebMapFileOriginToUploadOrigin")(t, n),
-          isViewOnce: l,
+          isViewOnce: u,
           overallUserVisibleT: 0,
         });
       if (
         (o("WAWebAppTracker").AppTracker.start(
           o("WAWebAppTracker").AppTrackerType.MediaUL,
         ),
-        c === o("WAWebMmsMediaTypes").MEDIA_TYPES.IMAGE)
+        d === o("WAWebMmsMediaTypes").MEDIA_TYPES.IMAGE)
       ) {
-        var h = i
+        var y = l
           ? o("WAWebWamEnumMediaQuality").MEDIA_QUALITY.HIGHEST_QUALITY
           : o("WAWebWamEnumMediaQuality").MEDIA_QUALITY.DATA_SAVER;
-        g.set({
-          photoQualitySetting: h,
+        h.set({
+          photoQualitySetting: y,
           pairedMediaType: o(
             "WAWebPairedMediaTypeWamUtils",
           ).pairedMediaTypeToWam(
             o("WAWebPairedMediaTypeUtils").getPairedMediaTypeForMsgType({
-              msgType: c,
-              pairedMediaType: u,
+              msgType: d,
+              pairedMediaType: c,
             }),
           ),
         });
       }
-      function y(e) {
-        (g.set({ overallMediaSize: e }),
-          p == null ||
-            p.addPoint("handle_array_buffer_created", {
+      function C(e) {
+        var t = a == null ? void 0 : a();
+        (t != null && e.set({ messageKeyHash: t }), e.commit());
+      }
+      function b(e) {
+        (h.set({ overallMediaSize: e }),
+          _ == null ||
+            _.addPoint("handle_array_buffer_created", {
               int: { overall_media_size: s(e) },
             }));
       }
-      function C(e) {
+      function v(e) {
         var t = null;
         e instanceof o("WAWebHttpErrors").HttpStatusCodeError &&
-          (g.set({ resumeHttpCode: e.status }), (t = e.status));
+          (h.set({ resumeHttpCode: e.status }), (t = e.status));
         var n = {};
         (t != null && (n.check_existing_http_status = t),
-          p == null ||
-            p.addPoint("handle_check_existing_error", {
+          _ == null ||
+            _.addPoint("handle_check_existing_error", {
               string: { check_existing_error_name: e.name },
               int: n,
             }));
       }
-      function b() {
-        (g.set({
+      function S() {
+        (h.set({
           overallUploadResult: o("WAWebWamEnumMediaUploadResultType")
             .MEDIA_UPLOAD_RESULT_TYPE.DUPLICATE,
           overallIsFinal: !0,
           resumeHttpCode: 200,
         }),
-          g.markOverallCumT(),
+          h.markOverallCumT(),
           o("WAWebAppTracker").AppTracker.stop(
             o("WAWebAppTracker").AppTrackerType.MediaUL,
           ),
-          o("WAWebAppTracker").attachWAMAppContext(g, g.overallCumT),
-          g.commit(),
-          p == null ||
-            p.addPoint("handle_check_existing_success", {
+          o("WAWebAppTracker").attachWAMAppContext(h, h.overallCumT),
+          C(h),
+          _ == null ||
+            _.addPoint("handle_check_existing_success", {
               bool: { check_existing_dedupe_hit: !0 },
             }));
       }
-      function v(e) {
+      function R(e) {
         var t = e.failCount,
           n = e.hostClass,
           r = e.hostName;
-        (g.set({
+        (h.set({
           overallDomain: r,
           overallConnectionClass: n,
           overallRetryCount: t,
         }),
-          p == null ||
-            p.addPoint("handle_upload_host_found", {
+          _ == null ||
+            _.addPoint("handle_upload_host_found", {
               string: { host_name: r, host_class: n },
               int: { upload_host_attempt: t },
             }));
       }
-      function S() {
-        (g.set({
+      function L() {
+        (h.set({
           resumeHttpCode: 404,
           overallUploadResult: o("WAWebWamEnumMediaUploadResultType")
             .MEDIA_UPLOAD_RESULT_TYPE.OK,
@@ -130,26 +135,26 @@ __d(
           uploadHttpCode: 200,
           finalizeHttpCode: 200,
         }),
-          g.markOverallCumT(),
+          h.markOverallCumT(),
           o("WAWebAppTracker").AppTracker.stop(
             o("WAWebAppTracker").AppTrackerType.MediaUL,
           ),
-          o("WAWebAppTracker").attachWAMAppContext(g, g.overallCumT),
-          g.commit(),
+          o("WAWebAppTracker").attachWAMAppContext(h, h.overallCumT),
+          C(h),
           r("WAWebODS").incr("web.media.upload.success"));
       }
-      function R(e) {
+      function E(e) {
         var t = o("WAWebWamMediaMetricUtils").getMetricUploadErrorResultType(e);
-        g.set({ overallUploadResult: t, overallIsFinal: !0 });
+        h.set({ overallUploadResult: t, overallIsFinal: !0 });
         var n = o("WAWebWamMediaMetricUtils").getStatusCode(e);
-        (n != null && ((g.uploadHttpCode = n), (g.finalizeHttpCode = n)),
-          g.markOverallCumT(),
+        (n != null && ((h.uploadHttpCode = n), (h.finalizeHttpCode = n)),
+          h.markOverallCumT(),
           o("WAWebAppTracker").AppTracker.stop(
             o("WAWebAppTracker").AppTrackerType.MediaUL,
           ),
-          o("WAWebAppTracker").attachWAMAppContext(g, g.overallCumT),
-          g.commit(),
-          o("WAWebWamMediaMetricUtils").logErrorUnknownDetails(g, e),
+          o("WAWebAppTracker").attachWAMAppContext(h, h.overallCumT),
+          C(h),
+          o("WAWebWamMediaMetricUtils").logErrorUnknownDetails(h, e),
           t !==
             o("WAWebWamEnumMediaUploadResultType").MEDIA_UPLOAD_RESULT_TYPE
               .ERROR_CANCEL &&
@@ -163,16 +168,16 @@ __d(
                     .MEDIA_UPLOAD_RESULT_TYPE.ERROR_UPLOAD &&
                 r("WAWebODS").incr("web.media.upload.error.network")));
       }
-      function L(e) {
-        (g.set({ overallT: e }),
-          p == null || p.addPoint("handle_upload_attempt_success"));
+      function k(e) {
+        (h.set({ overallT: e }),
+          _ == null || _.addPoint("handle_upload_attempt_success"));
       }
-      var E = function (t) {
+      var I = function (t) {
         var e = t.error,
           n = t.failCount,
           r = t.overallLastUploadRetryPhase,
           a = t.overallT,
-          i = new (o("WAWebMediaUpload2WamEvent").MediaUpload2WamEvent)(g.all),
+          i = new (o("WAWebMediaUpload2WamEvent").MediaUpload2WamEvent)(h.all),
           l = o("WAWebWamMediaMetricUtils").getStatusCode(e),
           s =
             r ===
@@ -191,51 +196,51 @@ __d(
           overallLastUploadRetryPhase: r,
           finalizeHttpCode: s,
         }),
-          l != null && (g.uploadHttpCode = l),
-          g.markOverallCumT(),
+          l != null && (h.uploadHttpCode = l),
+          h.markOverallCumT(),
           o("WAWebAppTracker").AppTracker.stop(
             o("WAWebAppTracker").AppTrackerType.MediaUL,
           ),
-          o("WAWebAppTracker").attachWAMAppContext(g, g.overallCumT),
-          i.commit(),
-          o("WAWebWamMediaMetricUtils").logErrorUnknownDetails(g, e),
-          p == null ||
-            p.addPoint("handle_upload_attempt_error", {
+          o("WAWebAppTracker").attachWAMAppContext(h, h.overallCumT),
+          C(i),
+          o("WAWebWamMediaMetricUtils").logErrorUnknownDetails(h, e),
+          _ == null ||
+            _.addPoint("handle_upload_attempt_error", {
               string: { upload_error_name: e.name },
               int: { upload_attempt: n, upload_retry_phase: r },
             }));
       };
-      function k() {
-        (g.startOverallEncryptT(), p == null || p.addPoint("encrypt_start"));
-      }
-      function I() {
-        (g.markOverallEncryptT(), p == null || p.addPoint("encrypt_end"));
-      }
       function T() {
-        (g.set({ uploadIsStreaming: !0 }),
-          p == null || p.addPoint("streaming_upload_start"));
+        (h.startOverallEncryptT(), _ == null || _.addPoint("encrypt_start"));
       }
-      function D(e) {
-        g.set({ uploadBytesTransferred: e });
+      function D() {
+        (h.markOverallEncryptT(), _ == null || _.addPoint("encrypt_end"));
       }
-      function x(e) {
-        (e != null && g.set({ isViewOnce: e }), g.markOverallUserVisibleT());
+      function x() {
+        (h.set({ uploadIsStreaming: !0 }),
+          _ == null || _.addPoint("streaming_upload_start"));
+      }
+      function $(e) {
+        h.set({ uploadBytesTransferred: e });
+      }
+      function P(e) {
+        (e != null && h.set({ isViewOnce: e }), h.markOverallUserVisibleT());
       }
       return {
-        handleStreamUploadStart: T,
-        handleArrayBufferCreated: y,
-        handleCheckExistingError: C,
-        handleCheckExistingSuccess: b,
-        handleUploadHostFound: v,
-        handleUploadSuccess: S,
-        handleUploadError: R,
-        handleUploadAttemptSuccess: L,
-        handleUploadAttemptError: E,
-        mediaId: f,
-        handleEncryptionStart: k,
-        handleEncryptionSuccess: I,
-        handleUploadProgress: D,
-        handleSendMessageStart: x,
+        handleStreamUploadStart: x,
+        handleArrayBufferCreated: b,
+        handleCheckExistingError: v,
+        handleCheckExistingSuccess: S,
+        handleUploadHostFound: R,
+        handleUploadSuccess: L,
+        handleUploadError: E,
+        handleUploadAttemptSuccess: k,
+        handleUploadAttemptError: I,
+        mediaId: g,
+        handleEncryptionStart: T,
+        handleEncryptionSuccess: D,
+        handleUploadProgress: $,
+        handleSendMessageStart: P,
       };
     }
     function s(e) {

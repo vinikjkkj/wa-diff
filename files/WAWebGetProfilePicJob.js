@@ -1,6 +1,7 @@
 __d(
   "WAWebGetProfilePicJob",
   [
+    "WABatcher",
     "WAJids",
     "WALogger",
     "WASmaxProfilePictureGetRPC",
@@ -8,6 +9,7 @@ __d(
     "WAWebBackendErrors",
     "WAWebODS",
     "WAWebUserUtils",
+    "WAWebWidFactory",
     "WAWebWidToJid",
     "getErrorSafe",
     "justknobx",
@@ -16,13 +18,20 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e,
       s,
-      u = r("requireDeferred")("WAWebLidAwareContactsDB").__setRef(
+      u,
+      c,
+      d = (c = r("requireDeferred"))("WAWebDBCreateLidPnMappings").__setRef(
         "WAWebGetProfilePicJob",
       ),
-      c = r("requireDeferred")("WAWebSimpleSignalPNToFBIDMigration").__setRef(
+      m = c("WAWebLidAwareContactsDB").__setRef("WAWebGetProfilePicJob"),
+      p = c("WAWebSimpleSignalPNToFBIDMigration").__setRef(
         "WAWebGetProfilePicJob",
-      );
-    async function d(t, n) {
+      ),
+      _ = c("WAWebUsync").__setRef("WAWebGetProfilePicJob"),
+      f = c("WAWebUsyncUser").__setRef("WAWebGetProfilePicJob"),
+      g = 50,
+      h = 100;
+    async function y(t, n) {
       if (t.isStatus() || t.isBroadcast())
         return (
           o("WALogger")
@@ -48,64 +57,141 @@ __d(
         l = n.preview,
         s = l === void 0 ? !0 : l,
         u = n.tcToken,
-        d = t.isPnBot()
-          ? (await c.load()).maybeReplaceDeprecatedBotPnWithFbid(t)
+        c = t.isPnBot()
+          ? (await p.load()).maybeReplaceDeprecatedBotPnWithFbid(t)
           : t,
-        p = await o("WASmaxProfilePictureGetRPC").sendGetRPC({
-          iqTarget: m(d),
+        d = await C(c),
+        m = await o("WASmaxProfilePictureGetRPC").sendGetRPC({
+          iqTarget: d,
           pictureType: s ? "preview" : "image",
           pictureId: i != null ? String(i) : void 0,
           pictureQuery: "url",
           pictureInvite: a,
-          tCTokenMixinArgs: f(u),
-          pictureCommonGid: g(r),
+          tCTokenMixinArgs: L(u),
+          pictureCommonGid: E(r),
         });
-      switch (p.name) {
+      switch (m.name) {
         case "GetResponseSuccessPictureURL": {
-          var _ = p.value,
-            h = _.pictureDirectPath,
-            y = _.pictureHash,
-            C = _.pictureId,
-            b = _.pictureType,
-            v = _.pictureUrl;
-          return { tag: C, type: b, eurl: v, directPath: h, filehash: y };
+          var _ = m.value,
+            f = _.pictureDirectPath,
+            g = _.pictureHash,
+            h = _.pictureId,
+            y = _.pictureType,
+            b = _.pictureUrl;
+          return { tag: h, type: y, eurl: b, directPath: f, filehash: g };
         }
         case "GetResponseError": {
-          var S = p.value.errorProfilePictureGetErrors.value;
+          var v = m.value.errorProfilePictureGetErrors.value;
           return Promise.reject(
             new (o("WAWebBackendErrors").ServerStatusCodeError)(
-              Number(S.code),
-              S.text,
+              Number(v.code),
+              v.text,
             ),
           );
         }
         case "GetResponseSuccessAvatarURLs":
         case "GetResponseSuccessNoData":
         case "GetResponseSuccessPictureBlob":
-          return Promise.reject(p.value.type);
+          return Promise.reject(m.value.type);
       }
     }
-    function m(e) {
-      if (o("WAWebUserUtils").isMePnUser(e))
-        return o("WAWebWidToJid").widToChatJid(
-          r("justknobx")._("8806")
-            ? o("WAWebUserUtils").getMeLidUserOrThrow()
-            : e,
+    async function C(e) {
+      return o("WAWebUserUtils").isMePnUser(e)
+        ? o("WAWebWidToJid").widToChatJid(
+            r("justknobx")._("8806")
+              ? o("WAWebUserUtils").getMeLidUserOrThrow()
+              : e,
+          )
+        : S(e)
+          ? b(e)
+          : o("WAWebWidToJid").widToChatJid(e);
+    }
+    async function b(e) {
+      var t = o("WAWebApiContact").getCurrentLid(e);
+      if (t != null) return o("WAWebWidToJid").widToChatJid(t);
+      if (!r("justknobx")._("1147"))
+        return (R(e), o("WAWebWidToJid").widToChatJid(e));
+      var n = await v(e);
+      if (n != null)
+        return (
+          r("WAWebODS").incr("web.profile_pic.peer_lid_usync.hit"),
+          o("WAWebWidToJid").widToChatJid(n)
         );
-      if (p(e)) {
-        var t = o("WAWebApiContact").getCurrentLid(e);
-        return t != null
-          ? o("WAWebWidToJid").widToChatJid(t)
-          : (_(e), o("WAWebWidToJid").widToChatJid(e));
-      }
-      return o("WAWebWidToJid").widToChatJid(e);
+      throw (
+        r("WAWebODS").incr("web.profile_pic.peer_lid_usync.miss"),
+        new (o("WAWebBackendErrors").ServerStatusCodeError)(
+          404,
+          "no LID for profile picture",
+        )
+      );
     }
-    function p(e) {
+    var v = o("WABatcher").batch(
+      { delayMs: g, maxSize: h },
+      async function (e) {
+        var t = await Promise.all([_.load(), f.load()]),
+          n = t[0].USyncQuery,
+          a = t[1].USyncUser,
+          i = new Map(
+            e.map(function (e) {
+              return [e.toString(), e];
+            }),
+          ),
+          l = new n()
+            .withContext("background")
+            .withMode("query")
+            .withLidProtocol();
+        for (var u of i.values()) l.withUser(new a().withId(u));
+        var c = await l.execute();
+        if (c.error.all != null || c.error.lid != null)
+          throw new (o("WAWebBackendErrors").ServerStatusCodeError)(
+            500,
+            "lid usync error",
+          );
+        var m = new Map(),
+          p = [];
+        for (var g of c.list) {
+          var h = g.lid,
+            y = g.id != null ? i.get(g.id.toString()) : null;
+          if (y != null && typeof h == "string") {
+            var C = o("WAWebWidFactory").createUserLidOrThrow(h);
+            (m.set(y.toString(), C), p.push({ pn: y, lid: C }));
+          }
+        }
+        return (
+          p.length > 0 &&
+            d
+              .load()
+              .then(function (e) {
+                var t = e.createLidPnMappings;
+                return t({
+                  mappings: p,
+                  write: "now",
+                  learningSource: "usync",
+                });
+              })
+              .catch(function (e) {
+                o("WALogger")
+                  .WARN(
+                    s ||
+                      (s = babelHelpers.taggedTemplateLiteralLoose([
+                        "lookupPeerLidBatched: persist mapping failed",
+                      ])),
+                  )
+                  .catching(r("getErrorSafe")(e));
+              }),
+          e.map(function (e) {
+            var t;
+            return (t = m.get(e.toString())) != null ? t : null;
+          })
+        );
+      },
+    );
+    function S(e) {
       return e.isRegularUserPn() && !e.isHosted() && !e.isCompanion();
     }
-    async function _(e) {
+    async function R(e) {
       try {
-        var t = await u.load(),
+        var t = await m.load(),
           n = await t.anyOfPhysicalPhoneMappingRows([e.toString()]);
         if (n.length > 0) {
           r("WAWebODS").incr("web.profile_pic.peer_pn_fallback.in_db");
@@ -114,16 +200,16 @@ __d(
         var a = await t.bulkGetPhysicalPhoneRows([e.toJid(), e.toString()], !1),
           i = a[0],
           l = a[1],
-          c = i != null ? i : l;
-        c == null
+          s = i != null ? i : l;
+        s == null
           ? r("WAWebODS").incr(
               "web.profile_pic.peer_pn_fallback.unmapped.no_contact_row",
             )
-          : c.isAddressBookContact !== 1
+          : s.isAddressBookContact !== 1
             ? r("WAWebODS").incr(
                 "web.profile_pic.peer_pn_fallback.unmapped.non_address_book",
               )
-            : c.isContactSyncCompleted === 1
+            : s.isContactSyncCompleted === 1
               ? r("WAWebODS").incr(
                   "web.profile_pic.peer_pn_fallback.unmapped.address_book_synced",
                 )
@@ -134,8 +220,8 @@ __d(
         (r("WAWebODS").incr("web.profile_pic.peer_pn_fallback.db_error"),
           o("WALogger")
             .WARN(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
                   "trackPeerPnFallback: DB lookup failed",
                 ])),
             )
@@ -145,7 +231,7 @@ __d(
             }));
       }
     }
-    function f(e) {
+    function L(e) {
       var t;
       return (
         e != null &&
@@ -157,10 +243,10 @@ __d(
         t
       );
     }
-    function g(e) {
+    function E(e) {
       return e != null ? o("WAJids").toGroupJid(e.toString()) : null;
     }
-    l.getProfilePic = d;
+    l.getProfilePic = y;
   },
   98,
 );

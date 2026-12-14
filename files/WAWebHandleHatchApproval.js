@@ -62,7 +62,7 @@ __d(
       var n,
         a,
         i = e.approvalId;
-      U(e);
+      V(e);
       var l = (n = e.record) == null ? void 0 : n.cardPayload;
       if (l != null) {
         P(e, N(e, l), function (e) {
@@ -83,16 +83,16 @@ __d(
           ? void 0
           : a.bookingPayload) == null
       ) {
-        (T.delete(i), V(e));
+        (T.delete(i), H(e));
         return;
       }
       if (!t()) {
-        (T.delete(i), V(q(e)));
+        (T.delete(i), H(U(e)));
         return;
       }
       P(
         e,
-        F(e).catch(function (t) {
+        O(e).catch(function (t) {
           return (
             o("WALogger")
               .ERROR(
@@ -129,14 +129,14 @@ __d(
             T.get(o) === e &&
               (T.delete(o),
               !(a && r("WAWebHatchApprovalManager").isDecisionTaken(o)) &&
-                V(t));
+                H(t));
           })
           .catch(n));
     }
     async function N(t, n) {
       var a = t.record;
       if (a == null) return t;
-      var i = await W(t.approvalId, n.card),
+      var i = await q(t.approvalId, n.card),
         l = null;
       try {
         ((l = i == null ? void 0 : i(n.raw)),
@@ -217,8 +217,12 @@ __d(
           .sendLogs("hatch-approval-record-removed"),
         r("WAWebHatchApprovalManager").settleApproval(e.approvalId));
     }
-    async function F(e) {
-      var t = await O(e.approvalId),
+    function F(e) {
+      var t;
+      return (t = T.get(e)) == null ? void 0 : t.record;
+    }
+    async function O(e) {
+      var t = await B(e.approvalId),
         n = e.record,
         r = n == null ? void 0 : n.shopifyCheckout;
       return n == null || r == null
@@ -231,7 +235,7 @@ __d(
               }),
             });
     }
-    function O(e) {
+    function B(e) {
       var t = D.get(e);
       if (t != null) return t;
       var n = o("WAPromiseTimeout")
@@ -273,7 +277,7 @@ __d(
         );
       return (D.set(e, n), n);
     }
-    function B(e) {
+    function W(e) {
       return e === "delivery"
         ? L().then(function (e) {
             return function (t) {
@@ -314,11 +318,11 @@ __d(
                   );
                 })();
     }
-    function W(e, t) {
+    function q(e, t) {
       var n = x.get(e);
       if (n != null) return n;
       var a = o("WAPromiseTimeout")
-        .promiseTimeout(B(t), S, "hatch card decoder deadline")
+        .promiseTimeout(W(t), S, "hatch card decoder deadline")
         .then(
           function (t) {
             return (x.delete(e), t);
@@ -338,12 +342,12 @@ __d(
             var i = function () {
               x.get(e) === a && x.delete(e);
             };
-            return (r("promiseDone")(B(t), i, i), null);
+            return (r("promiseDone")(W(t), i, i), null);
           },
         );
       return (x.set(e, a), a);
     }
-    function q(e) {
+    function U(e) {
       var t = e.record,
         n = t == null ? void 0 : t.shopifyCheckout;
       if (t == null || n == null) return e;
@@ -357,7 +361,7 @@ __d(
         }),
       });
     }
-    function U(e) {
+    function V(e) {
       var t = e.approvalId,
         n = e.record,
         a = e.resolvedDecision;
@@ -373,7 +377,7 @@ __d(
           museConversationId: n.threadId,
         });
     }
-    function V(e) {
+    function H(e) {
       var t = e.approvalId,
         n = e.outcomeLabel,
         a = e.record,
@@ -409,7 +413,8 @@ __d(
         r("WAWebHatchApprovalManager").upsertApproval(a));
     }
     ((l.handleHatchApprovalRecord = $),
-      (l.handleRemovedHatchApprovalRecord = A));
+      (l.handleRemovedHatchApprovalRecord = A),
+      (l.getHatchApprovalAwaitingDecode = F));
   },
   98,
 );

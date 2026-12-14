@@ -54,15 +54,30 @@ __d(
     async function u(e) {
       var t = await s(e);
       if (t.kind === "rejected") return t.outcome;
-      var n = t.chatJid;
-      if (!(await c(n))) return "unchanged";
-      var r = await m();
+      var n = t.chatJid,
+        r = await c(n),
+        a = r.removedRow,
+        i = r.wasMember;
+      if (!i)
+        return (
+          a &&
+            o("WAWebBackendApi").frontendFireAndForget(
+              "removeLeadSublistFromCollection",
+              {
+                predefinedId: o("WAWebLeadListConstants")
+                  .LEAD_LIST_PREDEFINED_ID,
+                chatJid: n,
+              },
+            ),
+          "unchanged"
+        );
+      var l = await m();
       return (
-        r != null &&
+        l != null &&
           o("WAWebBackendApi").frontendFireAndForget(
             "applyLabelAssociationChanges",
             {
-              removals: [{ parentId: n, labelId: r, parentType: await d(n) }],
+              removals: [{ parentId: n, labelId: l, parentType: await d(n) }],
               additions: [],
             },
           ),
@@ -73,13 +88,14 @@ __d(
       );
     }
     async function c(e) {
-      var t = !1;
+      var t = !1,
+        n = !1;
       return (
         await o("WAWebSyncdCoreApi").lockForSync(
           ["label-association", "label_sublist", "label"],
           [],
           async function () {
-            var n = new Set(
+            var r = new Set(
                 (await o("WAWebSchemaLabel").getLabelTable().all())
                   .filter(function (e) {
                     return o("WAWebLeadListConstants").isLeadListPredefinedId(
@@ -90,7 +106,7 @@ __d(
                     return e.id;
                   }),
               ),
-              r = await o(
+              a = await o(
                 "WAWebDBLabelAssociationDatabaseApi",
               ).queryLocalLabelAssociations([
                 {
@@ -99,18 +115,18 @@ __d(
                     .Jid,
                 },
               ]),
-              a = r
+              i = a
                 .map(function (e) {
                   return e.labelId;
                 })
                 .filter(function (e) {
-                  return n.has(e);
+                  return r.has(e);
                 });
-            (a.length > 0 &&
+            (i.length > 0 &&
               (await o(
                 "WAWebDBLabelAssociationDatabaseApi",
               ).removeLabelAssociations(
-                a.map(function (t) {
+                i.map(function (t) {
                   return o(
                     "WAWebSchemaLabelAssociation",
                   ).createLabelAssociationPrimaryKey({
@@ -122,6 +138,13 @@ __d(
                 }),
               ),
               (t = !0)),
+              (n =
+                (await o(
+                  "WAWebDBLabelSublistDatabaseApi",
+                ).getLabelSublistByChat(
+                  o("WAWebLeadListConstants").LEAD_LIST_PREDEFINED_ID,
+                  e,
+                )) != null),
               await o("WAWebDBLabelSublistDatabaseApi").removeLabelSublist(
                 o("WAWebSchemaLabelSublist").createLabelSublistPrimaryKey({
                   predefinedId: o("WAWebLeadListConstants")
@@ -132,7 +155,7 @@ __d(
           },
           "clearLeadStage",
         ),
-        t
+        { removedRow: n, wasMember: t }
       );
     }
     async function d(e) {

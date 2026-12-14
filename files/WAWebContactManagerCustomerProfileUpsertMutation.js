@@ -5,6 +5,7 @@ __d(
     "WAWebContactManagerCustomerProfileQuery",
     "WAWebContactManagerCustomerProfileUpsertInput",
     "WAWebContactManagerCustomerProfileUpsertMutation.graphql",
+    "WAWebCustomerManagerCustomerProfileDecoders",
     "WAWebCustomerManagerProfileRequest",
     "WAWebRelayClient",
     "err",
@@ -45,7 +46,7 @@ __d(
         throw r("err")(
           "[CustomerManager] customer profile import: duplicate LID",
         );
-      var a = await R(t);
+      var a = await L(t);
       if (
         (a == null ? void 0 : a.profiles) == null ||
         a.conflicts == null ||
@@ -170,7 +171,8 @@ __d(
         ).buildFieldUpdateInput(e, t),
         i = await b([a]),
         l = i.confirmedSingleWrite,
-        u = (function (e) {
+        u = i.savedVersion,
+        c = (function (e) {
           return Object.keys(a).length === 1
             ? "no_change"
             : l
@@ -178,7 +180,7 @@ __d(
               : "unknown";
         })(!0);
       try {
-        n == null || n(u);
+        n == null || n(c);
       } catch (e) {
         o("WALogger")
           .WARN(
@@ -190,6 +192,7 @@ __d(
           .catching(r("getErrorSafe")(e))
           .sendLogs("customer_manager_profile_receipt_observer_failed");
       }
+      return u;
     }
     async function y(e) {
       e.length !== 0 &&
@@ -210,22 +213,23 @@ __d(
       var t,
         n,
         a,
-        i = await R(e),
-        l = e.length === 1 ? e[0] : null;
+        i,
+        l = await L(e),
+        s = e.length === 1 ? e[0] : null;
       if (
-        l != null &&
-        l.if_match != null &&
-        !S(
-          i == null ? void 0 : i.profiles,
-          i == null ? void 0 : i.conflicts,
-          l.lid,
+        s != null &&
+        s.if_match != null &&
+        !R(
+          l == null ? void 0 : l.profiles,
+          l == null ? void 0 : l.conflicts,
+          s.lid,
         )
       )
         throw r("err")(
           "[CustomerManager] customer profile upsert: no confirmed profile write",
         );
       if (
-        ((t = i == null || (n = i.conflicts) == null ? void 0 : n.length) !=
+        ((t = l == null || (n = l.conflicts) == null ? void 0 : n.length) !=
         null
           ? t
           : 0) > 0
@@ -238,34 +242,49 @@ __d(
           throw r("err")(
             "[CustomerManager] customer profile upsert: conflict without version precondition",
           );
-        return { confirmedSingleWrite: !1, synced: !1 };
+        return { confirmedSingleWrite: !1, savedVersion: void 0, synced: !1 };
       }
       if (
-        (i == null || (a = i.profiles) == null ? void 0 : a.length) !== e.length
+        (l == null || (a = l.profiles) == null ? void 0 : a.length) !== e.length
       )
         throw r("err")(
           "[CustomerManager] customer profile upsert: no confirmed profile write",
         );
-      return (
-        o("WALogger").LOG(
-          u ||
-            (u = babelHelpers.taggedTemplateLiteralLoose([
-              "[CustomerManager] customer profile upsert: synced ",
-              " profiles",
-            ])),
-          e.length,
-        ),
-        { confirmedSingleWrite: v(i, l), synced: !0 }
+      o("WALogger").LOG(
+        u ||
+          (u = babelHelpers.taggedTemplateLiteralLoose([
+            "[CustomerManager] customer profile upsert: synced ",
+            " profiles",
+          ])),
+        e.length,
       );
+      var c = S(l, s);
+      return {
+        confirmedSingleWrite: c,
+        savedVersion: c
+          ? v(l == null || (i = l.profiles) == null ? void 0 : i[0])
+          : void 0,
+        synced: !0,
+      };
     }
-    function v(e, t) {
+    function v(e) {
+      var t = e == null ? void 0 : e.last_updates;
+      if (t != null)
+        return o("WAWebCustomerManagerCustomerProfileDecoders").latestUpdateTs(
+          t.map(function (e) {
+            var t = e.ts;
+            return t;
+          }),
+        );
+    }
+    function S(e, t) {
       var n;
       return t == null || e == null
         ? !1
         : ((n = e.unresolved_lids) != null ? n : []).length === 0 &&
-            S(e.profiles, e.conflicts, t.lid);
+            R(e.profiles, e.conflicts, t.lid);
     }
-    function S(e, t, n) {
+    function R(e, t, n) {
       var r;
       if (e == null || t == null) return !1;
       var o = (r = e[0]) != null ? r : t[0];
@@ -273,7 +292,7 @@ __d(
         e.length + t.length === 1 && (o == null ? void 0 : o.lid_jid) === n
       );
     }
-    async function R(e) {
+    async function L(e) {
       return o("WAWebCustomerManagerProfileRequest").runCustomerProfileRequest(
         "customer profile upsert",
         async function (t) {

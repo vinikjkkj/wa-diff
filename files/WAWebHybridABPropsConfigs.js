@@ -701,7 +701,6 @@ __d(
       ],
       win_hybrid_bridge_ui_thread_completion_enabled: [39187, "bool", !1, !1],
       win_hybrid_bridge_work_off_ui_thread_enabled: [40495, "bool", !1, !1],
-      win_hybrid_bt_enabled: [30041, "bool", !1, !0],
       win_hybrid_contact_activities_enabled: [42680, "bool", !1, !0],
       win_hybrid_contacts_invalid_chunked_commit_enabled: [
         41970,

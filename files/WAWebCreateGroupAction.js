@@ -44,6 +44,7 @@ __d(
     "WAWebWidFactory",
     "WAWebWidToJid",
     "WAWebWorkFeature",
+    "WDSToastImperativeHost",
     "cr:25113",
     "err",
     "fbs",
@@ -540,13 +541,14 @@ __d(
     }
     function I(e) {
       e !== 0 &&
-        o("WAWebToastManager").ToastManager.open(
-          h.jsx(o("WAWebToast.react").Toast, {
-            msg: o(
-              "WAWebOutContactInviteUtils",
-            ).getGroupInviteAddFailedToastText(e),
-          }),
-        );
+        o("WDSToastImperativeHost").showWDSToast({
+          testid: "toast-body",
+          align: "start",
+          type: "error",
+          message: o(
+            "WAWebOutContactInviteUtils",
+          ).getGroupInviteAddFailedToastText(e),
+        });
     }
     ((l.createGroup = C),
       (l.DEFAULT_ORG_ADMIN_GROUP_PERMISSIONS = v),

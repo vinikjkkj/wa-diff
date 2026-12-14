@@ -30,6 +30,7 @@ __d(
     "WAWebDeprecatedSendIqWorker",
     "WAWebDeprecatedSendIqWorkerCompatible",
     "WAWebDeviceSyncBackendWorker",
+    "WAWebEphemeralKeyPairPrefetch",
     "WAWebFBLoggerWorker",
     "WAWebGetMessageCache",
     "WAWebGlobals",
@@ -39,6 +40,7 @@ __d(
     "WAWebIdentityChangeApiWorkerCompatible",
     "WAWebJobsMigrationGating",
     "WAWebLogger",
+    "WAWebLoginTimings",
     "WAWebMaybeInsertDebugPlaceholderWorker",
     "WAWebMediaWorkerHandlers",
     "WAWebMessageInsertDebugPlaceholderWorkerCompatible",
@@ -242,20 +244,25 @@ __d(
             },
           },
         ]);
-        (o("WAComms").setCommsFactory(function (e, t, n) {
-          return new (o("WAComms").Comms)(e, t, n, function (e, t) {
-            a.fireAndForget("mainthread_comms", "onSocketStateChange", {
-              isConnected: e,
-              socketId: t,
+        (o("WAWebLoginTimings").measureLoopDelayDuringLoginAttempts(),
+          o("WAComms").setCommsFactory(function (e, t, n) {
+            return new (o("WAComms").Comms)(e, t, n, function (e, t) {
+              a.fireAndForget("mainthread_comms", "onSocketStateChange", {
+                isConnected: e,
+                socketId: t,
+              });
             });
-          });
-        }),
+          }),
           a.setHandlers(
             "comms",
             o("WAWebCommsBackendWorkerHandlers").createCommsWorkerHandlers(a, {
+              abPropsReady: g,
               commsReady: h.promise,
               storageReady: C.promise,
             }),
+          ),
+          o("WAWebEphemeralKeyPairPrefetch").prefetchEphemeralKeyPairWhenReady(
+            g.promise,
           ),
           o("WAWebBackendWorkerBridge").attachBridgeToPortal(a, S(), [
             "abPropsExposure",

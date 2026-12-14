@@ -3,10 +3,12 @@ __d(
   ["WAWebContactsAndGroupsFocus"],
   function (t, n, r, o, a, i, l) {
     var e = '[role="listitem"]',
-      s = "[data-todo-decisions]",
-      u = "aside",
-      c = "[data-todo-caught-up-heading]";
-    function d(t) {
+      s = '[role="list"]',
+      u = ':scope > * > [role="listitem"]',
+      c = "[data-todo-decisions]",
+      d = "aside",
+      m = "[data-todo-caught-up-heading]";
+    function p(t) {
       var n,
         r,
         a = document.activeElement,
@@ -19,16 +21,17 @@ __d(
       )
         return null;
       var l = o("WAWebContactsAndGroupsFocus").getButtons(t).indexOf(a),
-        c = Array.from(
-          (n = (r = i.parentElement) == null ? void 0 : r.children) != null
+        m = Array.from(
+          (n = (r = i.closest(s)) == null ? void 0 : r.querySelectorAll(u)) !=
+            null
             ? n
             : [],
         ),
-        d = c.indexOf(i),
-        m = o("WAWebContactsAndGroupsFocus")
-          .getItemsAfterThenBefore(c, d)
+        p = m.indexOf(i),
+        _ = o("WAWebContactsAndGroupsFocus")
+          .getItemsAfterThenBefore(m, p)
           .map(function (e) {
-            var t = e.querySelector(s);
+            var t = e.querySelector(c);
             return t != null
               ? o("WAWebContactsAndGroupsFocus").getButtons(t)[l]
               : null;
@@ -36,10 +39,10 @@ __d(
           .find(function (e) {
             return e != null;
           }),
-        p = m != null ? m : i.closest(u);
-      return (p == null || p.focus(), { buttonIndex: l, movedTo: p });
+        f = _ != null ? _ : i.closest(d);
+      return (f == null || f.focus(), { buttonIndex: l, movedTo: f });
     }
-    function m(e, t) {
+    function _(e, t) {
       var n,
         r = document.activeElement;
       e == null ||
@@ -49,18 +52,18 @@ __d(
           null ||
         n.focus();
     }
-    function p(e) {
+    function f(e) {
       var t, n;
-      (t = (n = e == null ? void 0 : e.querySelector(c)) != null ? n : e) ==
+      (t = (n = e == null ? void 0 : e.querySelector(m)) != null ? n : e) ==
         null || t.focus();
     }
-    function _(e) {
-      return e instanceof HTMLElement && e.matches(c);
+    function g(e) {
+      return e instanceof HTMLElement && e.matches(m);
     }
-    ((l.moveFocusOffTodoItem = d),
-      (l.takeBackTodoFocus = m),
-      (l.focusTodoPanelOrCaughtUp = p),
-      (l.isTodoCaughtUpHeading = _));
+    ((l.moveFocusOffTodoItem = p),
+      (l.takeBackTodoFocus = _),
+      (l.focusTodoPanelOrCaughtUp = f),
+      (l.isTodoCaughtUpHeading = g));
   },
   98,
 );

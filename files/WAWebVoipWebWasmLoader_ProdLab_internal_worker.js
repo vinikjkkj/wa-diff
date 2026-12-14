@@ -3,9 +3,9 @@ __d(
   ["WorkerBundleResource", "WorkerClient", "WorkerMessagePort", "bx"],
   function (t, n, r, o, a, i, l) {
     var e = ["type", "__name"],
-      s = "8c3fba8e35b3142c5bc0d7603300581740ce4a82665caa10b24756e51f1677cb",
+      s = "1855bb8d5fba23cdc4c97bace0bddcc7ab2b13b28efca3c9096dafa90eda2110",
       u = null,
-      c = r("bx").getURL(r("bx")("78864"), { cacheBreaker: "1796972593297" }),
+      c = r("bx").getURL(r("bx")("78864"), { cacheBreaker: "1797267964057" }),
       d = (function (t) {
         var n =
           (t = globalThis.document) == null || (t = t.currentScript) == null
@@ -6714,7 +6714,7 @@ Originally allocated`,
             O("fetchSettings");
           }
           var ka = {
-            1545042: function (t, n) {
+            1542562: function (t, n) {
               var e =
                 "voip: [WasmTimestampCalibration] backgrounding detected: skew_old=" +
                 t.toFixed(1) +
@@ -6728,15 +6728,15 @@ Originally allocated`,
                 message: e,
               });
             },
-            1545329: function () {
+            1542849: function () {
               return Date.now();
             },
-            1545352: function () {
+            1542872: function () {
               typeof Ft != "undefined" &&
                 Ft.syncfs &&
                 Ft.syncfs(!1, function (e) {});
             },
-            1545597: function () {
+            1543117: function () {
               return typeof performance != "undefined" &&
                 performance.timeOrigin > 0
                 ? performance.timeOrigin + performance.now()
@@ -6820,7 +6820,35 @@ Originally allocated`,
               { jid: t },
             );
           }
-          function Ma(e, t, n, r, o, a, i, l, s, u) {
+          function Ma(e, t, n, r) {
+            var o = (V(), Q),
+              a = new Uint8Array(r);
+            a.set(o.subarray(n, n + r));
+            var i = nt(t),
+              l = nt(e);
+            self.WhatsAppVoipWasmWorkerCompatibleCallbacks.onSignalingXmpp({
+              peerJid: l,
+              callId: i,
+              xmlPayload: a,
+            });
+          }
+          function wa(e, t) {
+            var n = t ? nt(t).trim() : "";
+            self.WhatsAppVoipWasmWorkerCompatibleCallbacks.loggingCallback({
+              level: e,
+              message: n,
+            });
+          }
+          function Aa(e, t, n, r, o) {
+            var a = (V(), Q),
+              i = a.length;
+            if (e < 0 || e >= i || t < 0 || e + t > i) return -1;
+            var l = a.subarray(e, e + t);
+            return self.WhatsAppVoipWasmWorkerCompatibleCallbacks.sendDataToRelay(
+              { data: l, len: t, ip: nt(n), port: r, copyBeforePost: o !== 0 },
+            );
+          }
+          function Fa(e, t, n, r, o, a, i, l, s, u) {
             if (
               !self.WhatsAppVoipWasmWorkerCompatibleCallbacks ||
               !self.WhatsAppVoipWasmWorkerCompatibleCallbacks
@@ -6846,34 +6874,6 @@ Originally allocated`,
                 },
               ),
               0
-            );
-          }
-          function wa(e, t, n, r) {
-            var o = (V(), Q),
-              a = new Uint8Array(r);
-            a.set(o.subarray(n, n + r));
-            var i = nt(t),
-              l = nt(e);
-            self.WhatsAppVoipWasmWorkerCompatibleCallbacks.onSignalingXmpp({
-              peerJid: l,
-              callId: i,
-              xmlPayload: a,
-            });
-          }
-          function Aa(e, t) {
-            var n = t ? nt(t).trim() : "";
-            self.WhatsAppVoipWasmWorkerCompatibleCallbacks.loggingCallback({
-              level: e,
-              message: n,
-            });
-          }
-          function Fa(e, t, n, r, o) {
-            var a = (V(), Q),
-              i = a.length;
-            if (e < 0 || e >= i || t < 0 || e + t > i) return -1;
-            var l = a.subarray(e, e + t);
-            return self.WhatsAppVoipWasmWorkerCompatibleCallbacks.sendDataToRelay(
-              { data: l, len: t, ip: nt(n), port: r, copyBeforePost: o !== 0 },
             );
           }
           function Oa(e, t, n, r, o, a) {
@@ -7222,7 +7222,7 @@ Originally allocated`,
               _tzset_js: To,
               call_init_capture_driver_js_sync: Oa,
               call_init_playback_driver_js_sync: qa,
-              call_sendto: Fa,
+              call_sendto: Aa,
               call_start_capture_js_sync: Ba,
               call_start_desktop_capture_js_sync: Ga,
               call_start_playback_js_sync: Ua,
@@ -7260,14 +7260,14 @@ Originally allocated`,
               get_ml_model_path_for_type_js: $a,
               get_random_bytes_js: Pa,
               is_participant_known_contact_js: Na,
-              loggingCallback_js_sync: Aa,
+              loggingCallback_js_sync: wa,
               memory: Ze,
               on_call_event_js_sync: Ia,
               proc_exit: Be,
               query_browser_audio_processing_status_js_sync: Ha,
               random_get: ya,
-              renderVideoFrame_js: Ma,
-              sendSignalingXMPP_js_sync: wa,
+              renderVideoFrame_js: Fa,
+              sendSignalingXMPP_js_sync: Ma,
               set_ml_inference_flag: Ta,
               write_persistent_directory_path_js: Da,
             };

@@ -159,7 +159,7 @@ __d(
               }
             }
           : null,
-        N = r("useWAWebContactFormattedUsernameOrPhoneByChat")(x, u),
+        N = r("useWAWebContactFormattedUsernameOrPhoneByChat")(x.id, u.id),
         M = N.formattedUsernameOrPhone,
         w = o("WAWebElevatedPushNamesFlag").elevatedPushNamesM2Enabled(x),
         A =

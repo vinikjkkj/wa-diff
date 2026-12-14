@@ -53,39 +53,41 @@ __d(
             : o("WAWebCustomerManagerSearchNoteContents")
                 .EMPTY_SEARCH_NOTE_CONTENTS,
           l = await d(t),
-          s = o("WAWebCustomerManagerExportData").buildCustomerExportRecords(
+          s = l.definitions,
+          u = l.valuesByChatJid,
+          c = o("WAWebCustomerManagerExportData").buildCustomerExportRecords(
             t,
             i,
-            l,
+            u,
           ),
-          u =
+          m =
             r == null
               ? [].concat(
                   a,
                   o(
                     "WAWebCustomerManagerExportColumns",
-                  ).getCustomFieldExportColumns(s),
+                  ).getCustomFieldExportColumns(c, s),
                 )
               : o(
                   "WAWebCustomerManagerExportColumns",
                 ).getVisibleExportColumnsWithCustomFields(
                   r.columnOrder,
                   r.visibleColumnKeys,
-                  s,
+                  c,
                   function (e) {
                     return r.hiddenColumnKeys.has(e);
                   },
                 ),
-          c = o("WAWebCustomerManagerExportColumns").getExportHeaders(u),
-          m = s.map(function (e) {
-            return o("WAWebCustomerManagerExportColumns").getExportRow(e, u);
+          p = o("WAWebCustomerManagerExportColumns").getExportHeaders(m),
+          _ = c.map(function (e) {
+            return o("WAWebCustomerManagerExportColumns").getExportRow(e, m);
           }),
-          p = await o(
+          f = await o(
             "WAWebCustomerManagerExportCsvUtils",
-          ).buildCustomerManagerCsv(c, m);
+          ).buildCustomerManagerCsv(p, _);
         await o(
           "WAWebCustomerManagerExportCsvUtils",
-        ).downloadCustomerManagerCsv(p, "customer_manager_export");
+        ).downloadCustomerManagerCsv(f, "customer_manager_export");
       } catch (t) {
         throw (
           o("WALogger")
@@ -106,7 +108,7 @@ __d(
     var c = 1e3;
     async function d(e) {
       if (!o("WAWebCustomerManagerGating").customerManagerCustomFieldsEnabled())
-        return new Map();
+        return { definitions: [], valuesByChatJid: new Map() };
       var t = await Promise.all([
           o("WAWebCustomerManagerCustomerProfileCustomFieldsQuery")
             .fetchCustomerProfileCustomFields()
@@ -128,19 +130,22 @@ __d(
         ]),
         n = t[0],
         a = t[1];
-      return new Map(
-        a.map(function (e) {
-          var t = e[0],
-            r = e[1];
-          return [
-            t,
-            o("WAWebCustomerManagerCustomFieldDisplay").withRequiredDefaults(
-              r,
-              n,
-            ),
-          ];
-        }),
-      );
+      return {
+        definitions: n,
+        valuesByChatJid: new Map(
+          a.map(function (e) {
+            var t = e[0],
+              r = e[1];
+            return [
+              t,
+              o("WAWebCustomerManagerCustomFieldDisplay").withRequiredDefaults(
+                r,
+                n,
+              ),
+            ];
+          }),
+        ),
+      };
     }
     async function m(e, t) {
       if (t >= e.length) return [];

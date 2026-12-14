@@ -18,7 +18,6 @@ __d(
     "WAWebDBMessageUtils",
     "WAWebDBStoreEncryptedMsgs",
     "WAWebDBStoreNewsletterEncryptedMsgs",
-    "WAWebLidMigrationLogging",
     "WAWebLidMigrationUtils",
     "WAWebModelStorageUtils",
     "WAWebMsgDataUtils",
@@ -417,8 +416,7 @@ __d(
       var p = r("justknobx")._("310"),
         _ = [],
         f = [],
-        g = !1,
-        h = m.map(function (e, r) {
+        g = m.map(function (e, r) {
           var a,
             i,
             l,
@@ -426,59 +424,58 @@ __d(
             u = t.get(s),
             c = (u == null ? void 0 : u.unread) || 0,
             m = Math.max(0, e ? e.unreadCount : 0),
-            h = (u == null ? void 0 : u.t) || void 0;
+            g = (u == null ? void 0 : u.t) || void 0;
           if (
-            (e && e.t != null && (h == null || e.t > h) && (h = e.t),
+            (e && e.t != null && (g == null || e.t > g) && (g = e.t),
             e != null && !n.has(s))
           )
-            return { id: s, t: h };
-          var y = [],
-            C =
+            return { id: s, t: g };
+          var h = [],
+            y =
               (a = e == null ? void 0 : e.archiveAtMentionViewedInDrawer) !=
               null
                 ? a
                 : !1,
-            b =
+            C =
               (i = u == null ? void 0 : u.unreadMentionsOfMe) != null ? i : [],
-            v =
+            b =
               (l = e == null ? void 0 : e.unreadMentionsOfMe) != null ? l : [];
-          (b.length > 0 && (C = !1), (y = b.concat(v)));
-          var S = {
+          (C.length > 0 && (y = !1), (h = C.concat(b)));
+          var v = {
             id: s,
             unreadCount: m + c,
-            t: h,
-            unreadMentionsOfMe: y,
-            archiveAtMentionViewedInDrawer: C,
+            t: g,
+            unreadMentionsOfMe: h,
+            archiveAtMentionViewedInDrawer: y,
           };
           p &&
             e == null &&
             (u == null ? void 0 : u.broadcast) === !0 &&
-            (S.createdLocally = !0);
-          var R = o("WAWebWidFactory").createWid(s),
-            L = u == null ? void 0 : u.capiCallingPermissionType;
+            (v.createdLocally = !0);
+          var S = o("WAWebWidFactory").createWid(s),
+            R = u == null ? void 0 : u.capiCallingPermissionType;
           return (
-            L != null &&
-              ((S.capiCallingPermissionType = L),
-              _.push({ chatId: R, capiCallingPermissionType: L })),
-            o("WAWebLidMigrationUtils").shouldHaveAccountLid(R) &&
+            R != null &&
+              ((v.capiCallingPermissionType = R),
+              _.push({ chatId: S, capiCallingPermissionType: R })),
+            o("WAWebLidMigrationUtils").shouldHaveAccountLid(S) &&
               (e == null
-                ? ((S.accountLid = o("WAWebLidMigrationUtils")
-                    .toUserLidOrThrow(R)
+                ? ((v.accountLid = o("WAWebLidMigrationUtils")
+                    .toUserLidOrThrow(S)
                     .toString()),
-                  R.isLid() &&
-                    (o("WAWebApiContact").getPhoneNumber(R) != null ||
+                  S.isLid() &&
+                    (o("WAWebApiContact").getPhoneNumber(S) != null ||
                     o(
                       "WAWebUserPrefsPhoneNumberHidingThreadPromotionMigration",
                     ).hasPhoneNumberHidingThreadPromotionMigrationStarted()
-                      ? (S.lidOriginType =
+                      ? (v.lidOriginType =
                           o("WAWebUsernameTypes").LidOriginType.GENERAL)
-                      : (S.lidOriginType =
+                      : (v.lidOriginType =
                           o("WAWebUsernameTypes").LidOriginType.PNH_CTWA)))
                 : e.accountLid == null &&
-                  (g ||
-                    (o("WAWebLidMigrationLogging").logLidMetadata(), (g = !0)),
-                  f.length < 3 && f.push(R.toLogString()))),
-            S
+                  f.length < 3 &&
+                  f.push(S.toLogString())),
+            v
           );
         });
       (f.length > 0 &&
@@ -501,25 +498,25 @@ __d(
               "[offline-resume][msg-cache]: storing chat updates for ",
               " chats",
             ])),
-          h.length,
+          g.length,
         ));
-      var v = m.some(function (e) {
+      var h = m.some(function (e) {
         return e == null;
       });
-      if (v) {
-        var S = new Set(
+      if (h) {
+        var v = new Set(
             m.map(function (e) {
               return e == null ? void 0 : e.id;
             }),
           ),
-          R = r("countWhere")(d, function (e) {
-            return r("WAWebWid").isRegularUserNoImply(e) && !S.has(e);
+          S = r("countWhere")(d, function (e) {
+            return r("WAWebWid").isRegularUserNoImply(e) && !v.has(e);
           });
-        R > 0 &&
+        S > 0 &&
           (new (o("WAWebWebcChatCreateWamEvent").WebcChatCreateWamEvent)({
             creationMethod: o("WAWebWamEnumWebcChatCreateCreationMethod")
               .WEBC_CHAT_CREATE_CREATION_METHOD.MISSING_WHEN_SAVING_MESSAGE,
-            noCreated: R,
+            noCreated: S,
           }).commit(),
           o("WALogger")
             .ERROR(
@@ -528,7 +525,7 @@ __d(
                   "[offline-resume][msg-cache]: missing chats when saving message: ",
                   "",
                 ])),
-              R,
+              S,
             )
             .sendLogs("missing-chats-when-saving-message", {
               sampling: r("gkx")("26258")
@@ -536,8 +533,8 @@ __d(
                 : 1,
             }));
       }
-      if (!l) return { chatUpdates: h, capiCallingPermissionUpdates: _ };
-      var L = h.map(function (e, t) {
+      if (!l) return { chatUpdates: g, capiCallingPermissionUpdates: _ };
+      var R = g.map(function (e, t) {
         return k(m[t], e, i, a);
       });
       return (
@@ -545,9 +542,9 @@ __d(
           var n = c[s.length + t];
           (n == null ? void 0 : n.chatViewMode) ===
             o("WAWebChatViewMode.flow").ChatViewModeType
-              .ONLY_MARKETING_FROM_SELF && L.push(k(n, { id: e }, i, a));
+              .ONLY_MARKETING_FROM_SELF && R.push(k(n, { id: e }, i, a));
         }),
-        { chatUpdates: L, capiCallingPermissionUpdates: _ }
+        { chatUpdates: R, capiCallingPermissionUpdates: _ }
       );
     }
     function k(e, t, n, r) {

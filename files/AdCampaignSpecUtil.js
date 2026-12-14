@@ -469,6 +469,9 @@ __d(
           is_sequenced_conversion_creation: o(
             "TypeCoercionUtils",
           ).coerceOptionalValue(e.is_sequenced_conversion_creation),
+          is_social_engagement_optimized: o(
+            "TypeCoercionUtils",
+          ).coerceOptionalValue(e.is_social_engagement_optimized),
           is_unified_attribution_window: o(
             "TypeCoercionUtils",
           ).coerceOptionalValue(e.is_unified_attribution_window),

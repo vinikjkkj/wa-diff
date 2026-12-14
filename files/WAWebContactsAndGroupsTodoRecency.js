@@ -54,7 +54,9 @@ __d(
         }
         if (
           ((typeof t == "object" && t !== null) || typeof t == "function") &&
-          (t.kind === "newMedia" || t.kind === "mediaAlbum") &&
+          (t.kind === "newMedia" ||
+            t.kind === "mediaAlbum" ||
+            t.kind === "personMediaAlbum") &&
           "sentAt" in t
         ) {
           var c = t.sentAt;

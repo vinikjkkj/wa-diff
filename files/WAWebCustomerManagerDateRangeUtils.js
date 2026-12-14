@@ -1,12 +1,12 @@
 __d(
   "WAWebCustomerManagerDateRangeUtils",
-  [],
-  function (t, n, r, o, a, i) {
+  ["WAWebCustomerManagerDateFormatUtils"],
+  function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e, t) {
       return t < e ? { start: t, end: e } : { start: e, end: t };
     }
-    function l(t, n) {
+    function s(t, n) {
       if (t == null || n == null) return [];
       for (
         var r = e(t, n), o = r.end, a = r.start, i = [], l = new Date(a);
@@ -15,17 +15,23 @@ __d(
         (i.push(new Date(l)), l.setDate(l.getDate() + 1));
       return i;
     }
-    function s(e) {
-      return new Intl.DateTimeFormat(void 0, {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      }).format(e);
+    var u;
+    function c(e) {
+      return (
+        (u = o(
+          "WAWebCustomerManagerDateFormatUtils",
+        ).getWAWebLocaleDateFormatter(u, {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        })),
+        u.formatter.format(e)
+      );
     }
-    function u(e, t) {
-      return s(e) + " \u2013 " + s(t);
+    function d(e, t) {
+      return c(e) + " \u2013 " + c(t);
     }
-    function c(t, n) {
+    function m(t, n) {
       var r = e(t, n),
         o = r.end,
         a = r.start,
@@ -53,11 +59,11 @@ __d(
         );
       return { endSec: l, startSec: i };
     }
-    ((i.normalizeRange = e),
-      (i.getRangeHighlightDates = l),
-      (i.formatDateLocalized = s),
-      (i.formatRangeLocalized = u),
-      (i.getCustomRangeSecondsBounds = c));
+    ((l.normalizeRange = e),
+      (l.getRangeHighlightDates = s),
+      (l.formatDateLocalized = c),
+      (l.formatRangeLocalized = d),
+      (l.getCustomRangeSecondsBounds = m));
   },
-  66,
+  98,
 );

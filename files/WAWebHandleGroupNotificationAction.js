@@ -9,6 +9,7 @@ __d(
     "WAWebBotGroupGatingUtils",
     "WAWebBotUtils",
     "WAWebDBGroupsGroupMetadata",
+    "WAWebEmailInviteGroupAddNotificationHandler",
     "WAWebGetMessageCache",
     "WAWebGroupAgentAddSystemMsgs",
     "WAWebGroupAgentDeletedChat",
@@ -353,6 +354,9 @@ __d(
                   "WAWebUpdateDbForGroupActionApi",
                 ).updateDBForGroupAction(i, t, a),
                 S(i, t)),
+            o(
+              "WAWebEmailInviteGroupAddNotificationHandler",
+            ).notifyEmailInviteAccepted(i.chatId, t),
             W.length || t.reason)
           ) {
             var U = await v({

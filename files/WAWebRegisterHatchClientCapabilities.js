@@ -85,7 +85,7 @@ __d(
           ? ["delivery_checkout_payload", "connector_checkout_payload"]
           : [],
         o("WAWebHatchFrontendGating").isHatchReservationCardEnabled()
-          ? ["reservation_checkout_payload"]
+          ? ["reservation_checkout_payload", "reservation_checkout_v2"]
           : [],
       );
     }

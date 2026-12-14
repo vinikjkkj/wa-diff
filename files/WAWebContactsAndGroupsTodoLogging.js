@@ -16,6 +16,7 @@ __d(
         newMedia: "new_media",
         openPoll: "open_poll",
         pastEvent: "past_event",
+        personMediaAlbum: "media_album_person",
         pollResults: "poll_results",
         restrictedChats: "restricted_chats",
         saveContact: "save_suggestion",

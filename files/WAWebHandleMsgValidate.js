@@ -183,7 +183,9 @@ __d(
             : (n = t.directPeerStatusBclParticipants) != null
               ? n
               : [],
-        a = await o("WAWebPhashUtils").phashV2(r);
+        a = e.startsWith("3:")
+          ? await o("WAWebPhashUtils").phashV3(r)
+          : await o("WAWebPhashUtils").phashV2(r);
       return a !== e
         ? (o("WALogger")
             .ERROR(

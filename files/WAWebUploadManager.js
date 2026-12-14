@@ -7,44 +7,48 @@ __d(
     "gkx",
   ],
   function (t, n, r, o, a, i, l) {
-    var e = (function () {
-        function e() {}
-        var t = e.prototype;
+    var e = ["getMessageKeyHash"],
+      s = (function () {
+        function t() {}
+        var n = t.prototype;
         return (
-          (t.encryptAndUpload = function (t) {
-            var e = r("WAWebCreateMediaUploadMetrics")({
-                type: t.type,
-                uploadOrigin: t.uploadOrigin,
-                fileOrigin: t.fileOrigin,
-                userUploadAttemptCount: t.userUploadAttemptCount,
-                forwardedFromWeb: t.forwardedFromWeb,
-                isViewOnce: t.isViewOnce,
-                isHdPhoto: t.isHdPhoto,
-                pairedMediaType: t.pairedMediaType,
-                uploadQpl: t.uploadQpl,
+          (n.encryptAndUpload = function (n) {
+            var t = n.getMessageKeyHash,
+              o = babelHelpers.objectWithoutPropertiesLoose(n, e),
+              a = r("WAWebCreateMediaUploadMetrics")({
+                type: o.type,
+                uploadOrigin: o.uploadOrigin,
+                fileOrigin: o.fileOrigin,
+                userUploadAttemptCount: o.userUploadAttemptCount,
+                forwardedFromWeb: o.forwardedFromWeb,
+                isViewOnce: o.isViewOnce,
+                isHdPhoto: o.isHdPhoto,
+                getMessageKeyHash: t,
+                pairedMediaType: o.pairedMediaType,
+                uploadQpl: o.uploadQpl,
               }),
-              n = r("gkx")("28987");
-            t.uploadQpl.addAnnotations({
-              string: { upload_path: n ? "worker" : "main" },
+              i = r("gkx")("28987");
+            o.uploadQpl.addAnnotations({
+              string: { upload_path: i ? "worker" : "main" },
             });
-            var o = r(
-              n
+            var l = r(
+              i
                 ? "WAWebUploadManagerWorkerBridge"
                 : "WAWebUploadManagerMainThread",
             );
-            return o.encryptAndUpload(t, e);
+            return l.encryptAndUpload(o, a);
           }),
-          (t.unencryptedUpload = function (t) {
+          (n.unencryptedUpload = function (t) {
             return r("WAWebUploadManagerMainThread").unencryptedUpload(t);
           }),
-          (t.uploadCoverPhoto = function (t) {
+          (n.uploadCoverPhoto = function (t) {
             return r("WAWebUploadManagerMainThread").uploadCoverPhoto(t);
           }),
-          e
+          t
         );
       })(),
-      s = new e();
-    l.default = s;
+      u = new s();
+    l.default = u;
   },
   98,
 );

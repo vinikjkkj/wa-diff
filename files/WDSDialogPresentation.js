@@ -9,85 +9,90 @@ __d(
       d = c.useContext,
       m = c.useLayoutEffect,
       p = u.createContext(null);
-    function _(t, r, a) {
-      var i = { confirmation: 0, content: 0 },
-        l = !1,
-        s = null,
-        u = !1,
-        c = null,
+    function _(t, r, a, i) {
+      i === void 0 &&
+        (i = function (t) {
+          return t();
+        });
+      var l = { confirmation: 0, content: 0 },
+        s = !1,
+        u = null,
+        c = !1,
         d = null,
         m = null,
-        p = !1,
-        _ = function () {
-          l = !1;
-          var e = h(i);
-          !p &&
-            s == null &&
+        p = null,
+        _ = !1,
+        f = function () {
+          s = !1;
+          var e = h(l);
+          !_ &&
+            u == null &&
             e != null &&
-            ((s = o("WDSPresentationObservers").notifyWDSDialogPresented(
+            ((u = o("WDSPresentationObservers").notifyWDSDialogPresented(
               t,
               e,
               r(),
-              e === "confirmation" ? d : null,
+              e === "confirmation" ? m : null,
             )),
             a == null || a());
         },
-        f = {
+        g = {
+          closeToPerform: i,
           declare: function (r, o) {
-            p ||
-              ((i[r] += 1),
-              o != null && (d = o),
-              !l &&
-                s == null &&
-                ((l = !0), (e || (e = n("Promise"))).resolve().then(_)));
+            _ ||
+              ((l[r] += 1),
+              o != null && (m = o),
+              !s &&
+                u == null &&
+                ((s = !0), (e || (e = n("Promise"))).resolve().then(f)));
           },
           withdraw: function (t) {
-            i[t] = Math.max(0, i[t] - 1);
+            l[t] = Math.max(0, l[t] - 1);
           },
           runAsUserDismissal: function (t) {
-            u = !0;
+            c = !0;
             try {
               t();
             } finally {
-              u = !1;
+              c = !1;
             }
           },
           runAsButtonPress: function (t, n) {
-            c = t;
+            d = t;
             try {
               n();
             } finally {
-              c = null;
+              d = null;
             }
           },
         };
       return {
-        handle: f,
+        handle: g,
         noteCloseRequest: function () {
-          m == null &&
-            !p &&
-            (m = {
-              buttonRole: c,
+          p == null &&
+            !_ &&
+            (p = {
+              buttonRole: d,
               context: o(
                 "WDSPresentationObservers",
               ).captureWDSPresentationContext(),
-              dismissal: u ? "user_dismissed" : "closed",
+              dismissal: c ? "user_dismissed" : "closed",
             });
         },
         end: function () {
-          p ||
-            ((p = !0),
-            s != null &&
-              (m != null
+          _ ||
+            ((_ = !0),
+            u != null &&
+              (p != null
                 ? o("WDSPresentationObservers").notifyWDSDialogDismissed(
-                    s,
-                    m.context,
-                    m.dismissal,
+                    u,
+                    p.context,
+                    p.dismissal,
                     "request",
-                    m.buttonRole,
+                    p.buttonRole,
                   )
                 : o("WDSPresentationObservers").notifyWDSDialogDismissed(
-                    s,
+                    u,
                     o(
                       "WDSPresentationObservers",
                     ).captureWDSPresentationContext(),

@@ -493,10 +493,19 @@ __d(
           return "/api/peers/invites/" + t;
         });
       },
+      PEERS_INVITE_DELIVERY: function (t) {
+        return G([t], function (e) {
+          var t = e[0];
+          return "/api/peers/invites/" + t + "/delivery";
+        });
+      },
       PEERS_INVITES: "/api/peers/invites",
       PEERS_INVITES_ACCEPT: "/api/peers/invites/accept",
       PEERS_INVITES_OPEN: "/api/peers/invites/open",
       PEERS_INVITES_OPENED: "/api/peers/invites/opened",
+      PEERS_INVITES_PAGE: function (t, n) {
+        return l("/api/peers/invites", { cursor: n, limit: String(t) });
+      },
       PEERS_MAILBOX_SEND: "/api/peers/mailbox/send",
       PEERS_REQUEST_BANNER: "/api/peers/request_banner",
       PEERS_REQUEST_SAS: function (t) {

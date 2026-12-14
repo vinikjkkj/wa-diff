@@ -203,11 +203,17 @@ __d(
         u.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
       );
     }
+    function y() {
+      o("WAWebToastManager").ToastManager.open(
+        u.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
+      );
+    }
     ((l.showCouldNotPlaceCallModal = m),
       (l.showNoConnectionModalIfOffline = p),
       (l.showVoipInitUnavailableModal = f),
       (l.showCallBlockedModalIfNeeded = g),
-      (l.showEndCurrentCallToast = h));
+      (l.showEndCurrentCallToast = h),
+      (l.showCouldNotJoinCallToast = y));
   },
   226,
 );

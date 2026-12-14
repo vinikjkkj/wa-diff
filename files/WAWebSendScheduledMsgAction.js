@@ -15,7 +15,6 @@ __d(
     "WAWebLidMigrationFrontendUtils",
     "WAWebMessageSendPerfReporter",
     "WAWebMessageSendReporter",
-    "WAWebMessageSendReporterFrontendDeps",
     "WAWebMessageSendService",
     "WAWebMessageStoreService",
     "WAWebMsgCollection",
@@ -36,6 +35,7 @@ __d(
     "WAWebSendMsgResultAction",
     "WAWebSendTextMsgChatAction",
     "WAWebStateUtils",
+    "WAWebUserMessageSendReporterFrontendDeps",
     "WAWebViewMode.flow",
     "WAWebWamMsgUtils",
     "WAWebWidToJid",
@@ -152,8 +152,8 @@ __d(
         ).MessageSendReporter)(
           T,
           babelHelpers.extends({}, x, {
-            frontendDeps: o("WAWebMessageSendReporterFrontendDeps")
-              .MAIN_WEB_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
+            frontendDeps: o("WAWebUserMessageSendReporterFrontendDeps")
+              .USER_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
           }),
         )),
           (T.wamMessageSendPerfReporter = new (o(

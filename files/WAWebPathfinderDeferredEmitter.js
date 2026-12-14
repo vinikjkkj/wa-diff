@@ -12,25 +12,26 @@ __d(
       _ = 6e5;
     function f(t, a, i, l) {
       l === void 0 && (l = c);
-      var d = [],
-        f = !1,
-        C = 0,
+      var d = null,
+        f = [],
+        C = !1,
         b = 0,
-        v = !1,
-        S = 0,
-        R = p,
-        L = new Set();
-      function E(t, n, a) {
-        if (!(!f || t !== C)) {
-          f = !1;
-          var l = d.length;
-          ((d = []),
-            (b += l),
-            I(),
-            (S = self.performance.now() + R),
-            (R = Math.min(R * 2, _)),
-            !L.has(n) &&
-              (L.add(n),
+        v = 0,
+        S = !1,
+        R = 0,
+        L = p,
+        E = new Set();
+      function k(t, n, a) {
+        if (!(!C || t !== b)) {
+          C = !1;
+          var l = f.length;
+          ((f = []),
+            (v += l),
+            T(),
+            (R = self.performance.now() + L),
+            (L = Math.min(L * 2, _)),
+            !E.has(n) &&
+              (E.add(n),
               o("WALogger")
                 .WARN(
                   e ||
@@ -46,12 +47,12 @@ __d(
                 .sendLogs(i)));
         }
       }
-      function k() {
-        f = !0;
-        var e = ++C;
+      function I() {
+        C = !0;
+        var e = ++b;
         try {
           var r = self.setTimeout(function () {
-            E(e, "timeout", g());
+            k(e, "timeout", g());
           }, m);
           (u || (u = n("Promise")))
             .resolve()
@@ -60,31 +61,31 @@ __d(
             })
             .then(
               function (t) {
-                (self.clearTimeout(r), e === C && (f = !1), (R = p), (S = 0));
-                var n = d;
-                d = [];
+                (self.clearTimeout(r), (d = t), e === b && (C = !1));
+                var n = f;
+                f = [];
                 for (var o of n) a(t, o);
-                I();
+                T();
               },
               function (t) {
-                (self.clearTimeout(r), E(e, "load", t));
+                (self.clearTimeout(r), k(e, "load", t));
               },
             );
         } catch (t) {
-          E(e, "load", t);
-        }
-      }
-      function I() {
-        if (b !== 0) {
-          var e = b;
-          ((b = 0), h(e));
+          k(e, "load", t);
         }
       }
       function T() {
-        if ((b++, !v)) {
-          v = !0;
+        if (v !== 0) {
+          var e = v;
+          ((v = 0), h(e));
+        }
+      }
+      function D() {
+        if ((v++, !S)) {
+          S = !0;
           try {
-            self.addEventListener("pagehide", I);
+            self.addEventListener("pagehide", T);
           } catch (e) {
             o("WALogger")
               .WARN(
@@ -98,20 +99,20 @@ __d(
         }
       }
       return function (e) {
-        var n = y(t);
+        var n = d != null ? d : y(t);
         if (n != null) {
-          a(n, e);
+          ((d = n), a(n, e));
           return;
         }
-        if (d.length >= l) {
-          T();
+        if (f.length >= l) {
+          D();
           return;
         }
-        if (!f && S > 0 && self.performance.now() < S) {
-          T();
+        if (!C && R > 0 && self.performance.now() < R) {
+          D();
           return;
         }
-        (d.push(e), f || k());
+        (f.push(e), C || I());
       };
     }
     function g() {
@@ -125,7 +126,7 @@ __d(
     }
     function y(e) {
       try {
-        return e.getModuleIfRequireable();
+        return e.getModuleIfRequired();
       } catch (e) {
         return null;
       }

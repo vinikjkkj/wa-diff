@@ -26,10 +26,11 @@ __d(
           y = t.renotify,
           C = t.requireInteraction,
           b = t.showViaServiceWorker,
-          v = t.suppressBanner,
-          S = t.tag,
-          R = t.title,
-          L = t.wid;
+          v = t.silent,
+          S = t.suppressBanner,
+          R = t.tag,
+          L = t.title,
+          E = t.wid;
         return (
           e.call(this, {
             key: p,
@@ -53,11 +54,12 @@ __d(
               renotify: y,
               requireInteraction: C,
               showViaServiceWorker: b,
-              suppressBanner: v,
-              title: o("WAWebEmoji").EmojiUtil.normalizeAllEmojis(R),
+              silent: v,
+              suppressBanner: S,
+              title: o("WAWebEmoji").EmojiUtil.normalizeAllEmojis(L),
             },
-            tag: S,
-            wid: L,
+            tag: R,
+            wid: E,
           }) || this
         );
       }

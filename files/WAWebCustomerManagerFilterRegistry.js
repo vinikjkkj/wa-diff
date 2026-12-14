@@ -138,21 +138,21 @@ __d(
             return e === o("WAWebCustomerManagerSearchUtils").NO_LABEL_FILTER_ID
               ? o("WAWebBizLabelUtils").getLabelsForModelAnyAddressingMode(
                   r,
-                  o("WAWebListItemParentType").LabelItemParentType.Chat,
+                  o("WAWebListItemParentType").LabelItemParentType.Contact,
                 ).length === 0
               : e ===
                   o("WAWebCustomerManagerSearchUtils").NO_OTHER_LIST_FILTER_ID
                 ? o("WAWebBizLabelUtils")
                     .getLabelsForModelAnyAddressingMode(
                       r,
-                      o("WAWebListItemParentType").LabelItemParentType.Chat,
+                      o("WAWebListItemParentType").LabelItemParentType.Contact,
                     )
                     .every(function (e) {
                       return n.has(e);
                     })
                 : o("WAWebBizLabelUtils").hasLabelForModelAnyAddressingMode(
                     r,
-                    o("WAWebListItemParentType").LabelItemParentType.Chat,
+                    o("WAWebListItemParentType").LabelItemParentType.Contact,
                     e,
                   );
           };

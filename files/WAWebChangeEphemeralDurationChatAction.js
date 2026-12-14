@@ -156,7 +156,7 @@ __d(
           : o("WAWebGroupModifyInfoJob").setEphemeralGroupProperty
       )({ ephemeralExpiration: t, groupWid: e.id, trigger: n });
     }
-    async function d(e, t, n, a) {
+    async function d(e, t, n, a, i) {
       if (!o("WAWebChatEphemerality").shouldShowEphemeralSetting(e))
         throw r("err")(
           "user cannot change group ephemeral duration for chat " +
@@ -172,11 +172,11 @@ __d(
           "a Muse agent keeps disappearing messages off in chat " +
             e.id.toLogString(),
         );
-      var i = o("WAWebChatEphemerality").calculateEphemeralDurationForChat(e);
-      if (i !== t) {
-        var l = o(
+      var l = o("WAWebChatEphemerality").calculateEphemeralDurationForChat(e);
+      if (l !== t) {
+        var s = o(
           "WAWebPathfinderAccountToken",
-        ).getPathfinderCaptureAccountToken();
+        ).resolvePathfinderCaptureAccountToken(i);
         (o("WAWebChatGetters").getIsGroup(e)
           ? await c(e, t, a)
           : await u(e, t, a),
@@ -184,65 +184,67 @@ __d(
             "WAWebPathfinderDisappearingMessagesSetting",
           ).recordChatDisappearingMessagesSettingChange({
             chat: e,
-            previousDuration: i,
+            previousDuration: l,
             newDuration: t,
             entryPoint: n,
-            accountTokenAtCapture: l,
+            accountTokenAtCapture: s,
           }));
       }
-      var s =
+      var d =
           o("WAWebAfterReadUtils").isAfterReadDuration(t) &&
           o("WAWebAfterReadUtils").isAfterReadEnabled(),
-        d = {
-          chatEphemeralityDuration: s ? void 0 : t,
+        m = {
+          chatEphemeralityDuration: d ? void 0 : t,
           threadId: await o("WAWebChatThreadLogging").getChatThreadID(
             e.id.toJid(),
           ),
           ephemeralSettingEntryPoint: n,
-          isAfterRead: s,
-          afterReadDuration: s ? t : void 0,
+          isAfterRead: d,
+          afterReadDuration: d ? t : void 0,
         };
       if (
-        (i != null &&
-          ((d.previousEphemeralityDuration = i),
-          i > 0 &&
-            (d.previousEphemeralityType = o(
+        (l != null &&
+          ((m.previousEphemeralityDuration = l),
+          l > 0 &&
+            (m.previousEphemeralityType = o(
               "WAWebAfterReadUtils",
-            ).isAfterReadDuration(i)
+            ).isAfterReadDuration(l)
               ? o("WAWebWamEnumPreviousEphemeralityType")
                   .PREVIOUS_EPHEMERALITY_TYPE.AFTER_READ
               : o("WAWebWamEnumPreviousEphemeralityType")
                   .PREVIOUS_EPHEMERALITY_TYPE.DISAPPEARING_MESSAGE)),
         o("WAWebChatGetters").getIsGroup(e))
       ) {
-        var m, p;
-        d.ephemeralSettingGroupSize = o(
+        var p, _;
+        m.ephemeralSettingGroupSize = o(
           "WAWebWamNumberToPreciseSizeBucket",
         ).numberToPreciseSizeBucket(
-          (m =
-            (p = e.groupMetadata) == null ? void 0 : p.participants.length) !=
+          (p =
+            (_ = e.groupMetadata) == null ? void 0 : _.participants.length) !=
             null
-            ? m
+            ? p
             : 0,
         );
       }
       new (o(
         "WAWebEphemeralSettingChangeWamEvent",
-      ).EphemeralSettingChangeWamEvent)(d).commit();
+      ).EphemeralSettingChangeWamEvent)(m).commit();
     }
     function m(e) {
       var t = e.chats,
         n = e.entryPoint,
         r = e.newDuration,
-        a = t.map(function (e) {
+        a = e.pathfinderAccountToken,
+        i = t.map(function (e) {
           return d(
             e,
             r,
             n,
             o("WAWebEphemeralityTypes").DisappearingModeTrigger.BulkChange,
+            a,
           );
         });
-      return Promise.allSettled(a);
+      return Promise.allSettled(i);
     }
     ((l.changeEphemeralDuration = d), (l.bulkChangeEphemeralDuration = m));
   },

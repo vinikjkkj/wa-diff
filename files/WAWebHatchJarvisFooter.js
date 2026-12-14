@@ -29,7 +29,8 @@ __d(
       return (function (e) {
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
-          (e.type === "buttons" ||
+          (e.type === "avatar_share" ||
+            e.type === "buttons" ||
             e.type === "pairing_launcher" ||
             e.type === "pairing_share")
         )

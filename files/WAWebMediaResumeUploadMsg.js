@@ -62,6 +62,12 @@ __d(
           ),
           fileOrigin: null,
           isViewOnce: !!t.isViewOnce,
+          getMessageKeyHash: function () {
+            var e;
+            return (e = t.wamMessageSendReporter) == null
+              ? void 0
+              : e.getMessageKeyHash();
+          },
         }).then(async function (e) {
           var n = e.mediaEntry;
           if (

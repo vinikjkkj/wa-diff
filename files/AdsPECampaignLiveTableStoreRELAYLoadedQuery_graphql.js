@@ -2267,6 +2267,13 @@ __d(
                             alias: null,
                             args: null,
                             kind: "ScalarField",
+                            name: "is_social_engagement_optimized",
+                            storageKey: null,
+                          },
+                          {
+                            alias: null,
+                            args: null,
+                            kind: "ScalarField",
                             name: "is_organic_ad_joint_optimized",
                             storageKey: null,
                           },

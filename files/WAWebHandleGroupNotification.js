@@ -318,7 +318,19 @@ __d(
           null)
         : { actionType: i, groupDatas: r };
     }
-    function x(e, t, n) {
+    function x(e, t, n, r) {
+      var a = t.maybeAttrString("email_invite_id");
+      return babelHelpers.extends(
+        {
+          actionType: o("WAWebGroupType").GROUP_ACTIONS.ADD,
+          participants: b(e, t, n),
+          reason: t.hasAttr("reason") ? L(t.attrString("reason")) : null,
+          isLidAddressingMode: r,
+        },
+        a != null && a !== "" ? { emailInviteId: a } : null,
+      );
+    }
+    function $(e, t, n) {
       var a,
         i,
         l,
@@ -416,7 +428,7 @@ __d(
               ? !1
               : p.hasChild("limit_sharing_enabled"),
           },
-          M(p),
+          w(p),
           {
             memberLinkMode: (function (e) {
               if (
@@ -467,17 +479,17 @@ __d(
         isNewGroup: _,
       };
     }
-    var $ = Object.keys(
+    var P = Object.keys(
       o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG,
     ).map(function (e) {
       return o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG[e];
     });
-    function P(e) {
-      return $.find(function (t) {
+    function N(e) {
+      return P.find(function (t) {
         return t === e;
       });
     }
-    var N = new (r("WADeprecatedWapParser"))(
+    var M = new (r("WADeprecatedWapParser"))(
       "groupNotificationParser",
       function (e) {
         if ((e.assertTag("notification"), e.hasAttr("to"))) {
@@ -543,9 +555,9 @@ __d(
           };
         }
         var R,
-          $ = e
+          L = e
             .mapChildren(function (t) {
-              var n = P(t.tag());
+              var n = N(t.tag());
               if (n == null)
                 throw e.createParseError(
                   "Unrecognized group action " + t.tag(),
@@ -556,20 +568,13 @@ __d(
                   o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG
                     .CREATE
                 )
-                  return x(u, t, c);
+                  return $(u, t, c);
                 if (
                   n ===
                   o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG
                     .ADD
                 )
-                  return {
-                    actionType: o("WAWebGroupType").GROUP_ACTIONS.ADD,
-                    participants: b(u, t, n),
-                    reason: t.hasAttr("reason")
-                      ? L(t.attrString("reason"))
-                      : null,
-                    isLidAddressingMode: h,
-                  };
+                  return x(u, t, n, h);
                 if (
                   n ===
                   o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG
@@ -1191,19 +1196,19 @@ __d(
           ts: e.attrTime("t"),
           pushname: e.maybeAttrString("notify"),
           offline: e.maybeAttrString("offline"),
-          actions: $,
+          actions: L,
           hasIncompleteParticipantInformation: f && R === !0,
         };
       },
     );
-    function M(e) {
+    function w(e) {
       return o(
         "WAWebLimitSharingGatingUtils",
       ).isLimitSharingGroupProtoUpdateEnabled()
         ? { acp2Enabled: e.hasChild("limit_companion_sharing_enabled") }
         : {};
     }
-    function w(e, t) {
+    function A(e, t) {
       var n = e.actions.some(function (e) {
         return (
           e.actionType ===
@@ -1217,7 +1222,7 @@ __d(
         ? e
         : babelHelpers.extends({}, e, { receivedAtMs: t });
     }
-    function A(e) {
+    function F(e) {
       var t = o("WATimeUtils").unixTimeMs(),
         r = e.content;
       if (r != null && Array.isArray(r) && r.length > 0) {
@@ -1230,7 +1235,7 @@ __d(
             ).handleGroupsDirtyNotificationJob(e),
           );
       }
-      var l = N.parse(e);
+      var l = M.parse(e);
       return l.error
         ? (o("WALogger").ERROR(
             f ||
@@ -1242,11 +1247,11 @@ __d(
           ),
           (g || (g = n("Promise"))).reject(l.error))
         : o("WAWebHandleParsedGroupNotification").handleParsedGroupNotification(
-            w(l.success, t),
+            A(l.success, t),
             { dropOnDisconnect: !0 },
           );
     }
-    l.handleGroupNotification = A;
+    l.handleGroupNotification = F;
   },
   98,
 );

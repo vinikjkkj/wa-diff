@@ -23,7 +23,6 @@ __d(
     "WAWebHandleSingleMsgWorkerCompatible",
     "WAWebHistorySyncLidChatGating",
     "WAWebLid1X1MigrationGating",
-    "WAWebLidMigrationLogging",
     "WAWebLidMigrationUtils",
     "WAWebMexUpdateGroupPropertyJob",
     "WAWebMsgKeyNewId",
@@ -487,18 +486,13 @@ __d(
     }
     te.doc = "Configure this client to be Lid migrated";
     function ne() {
-      (r("vulture")("jcpulNusjjYD7yUbnBkduayjMTo="),
-        o("WAWebLidMigrationLogging").logLidMetadata());
-    }
-    ne.doc = "Log metadata about lid migration";
-    function re() {
       return (
         r("vulture")("wqnyxl0NEj4lbxEVvhxrr9Zb75k="),
         o("WAWebBlocklistMigration").isBlocklistMigrated()
       );
     }
-    re.doc = "Check if blocklist is migrated to lid";
-    function oe(e) {
+    ne.doc = "Check if blocklist is migrated to lid";
+    function re(e) {
       (e === void 0 && (e = "158913843221@lid"),
         r("vulture")("ibRxCCVHmfOpi79GTwSsX0TWn_Q="));
       var t = o("WAWebContactSystemMsg").genNotificationMsg(
@@ -517,9 +511,9 @@ __d(
         preserveOrder: !1,
       });
     }
-    oe.doc =
+    re.doc =
       "Generates a CTWA system message, used for E2E testing purposes as this system message is only generated on phone devices, but we need to test the functionality of the system message";
-    async function ae(e) {
+    async function oe(e) {
       r("vulture")("kNk99BeweJOevPG4d4iZgXIAx9w=");
       var t = o("WAWebDebugUtils").getSelectedChat(),
         n = t.id;
@@ -537,10 +531,10 @@ __d(
         preserveOrder: !1,
       });
     }
-    ((ae.doc =
+    ((oe.doc =
       "Generates a change_lid system message in the active 1-1 chat, using the given new LID and the current chat LID as the old LID"),
-      (ae.paramsToExecute = ["newLid"]));
-    async function ie(e, t) {
+      (oe.paramsToExecute = ["newLid"]));
+    async function ae(e, t) {
       var n =
           e.indexOf("@lid") > 0
             ? o("WAWebWidFactory").createWid(e)
@@ -593,8 +587,8 @@ __d(
             ));
         });
     }
-    ie.doc = "Send a text message";
-    function le(e) {
+    ae.doc = "Send a text message";
+    function ie(e) {
       r("vulture")("dJmcVI1OcNi9QO7Gz-Qk0o7OaIg=");
       var t = o("WAWebWidFactory").createWid(e),
         n = o("WATimeUtils").unixTime();
@@ -604,16 +598,16 @@ __d(
         n,
       );
     }
-    le.doc =
+    ie.doc =
       "Sends a iq to the server, that will issue a tcToken for the given chatId";
-    function se(e) {
+    function le(e) {
       o("WAWebQueryExistsJob").queryWidExists(
         o("WAWebWidFactory").createWid(e),
         o("WAWebContactSyncLogger").SYNC_REQUEST_ORIGIN.DEBUG_TOOL,
       );
     }
-    se.doc = "Performs a usync query on the given number or lid";
-    function ue() {
+    le.doc = "Performs a usync query on the given number or lid";
+    function se() {
       return (
         r("vulture")("NUXYrxzuTekRw7V9gvjya0J1DGQ="),
         o(
@@ -621,8 +615,8 @@ __d(
         ).migrateFavoritesDatabaseToLid()
       );
     }
-    ((ue.doc = "Migrate favorites database to lid"), (ue.paramsToExecute = []));
-    function ce() {
+    ((se.doc = "Migrate favorites database to lid"), (se.paramsToExecute = []));
+    function ue() {
       return (
         r("vulture")("f7AGe8AS8OudBBqLTLSkB1w9reo="),
         o(
@@ -630,16 +624,16 @@ __d(
         ).migrateLabelAssociationsDatabaseToLid()
       );
     }
-    ((ce.doc = "Migrate label associations database to lid"),
-      (ce.paramsToExecute = []));
-    function de() {
+    ((ue.doc = "Migrate label associations database to lid"),
+      (ue.paramsToExecute = []));
+    function ce() {
       return (
         r("vulture")("P08zhzK9HiGMR2CpJoIV5SE5XBw="),
         o("WAWebCartDbLidMigration").migrateCartDbLid()
       );
     }
-    ((de.doc = "Migrate Cart database to lid"), (de.paramsToExecute = []));
-    function me() {
+    ((ce.doc = "Migrate Cart database to lid"), (ce.paramsToExecute = []));
+    function de() {
       return (
         r("vulture")("mOAUf7LaFqK9FxgeGmaOsjFzqdk="),
         o(
@@ -647,9 +641,9 @@ __d(
         ).migratePhoneNumberHidingThreadsToGeneralLid()
       );
     }
-    ((me.doc = "Migrate Phone Number Hiding threads to General LID"),
-      (me.paramsToExecute = []));
-    async function pe(e, t) {
+    ((de.doc = "Migrate Phone Number Hiding threads to General LID"),
+      (de.paramsToExecute = []));
+    async function me(e, t) {
       var n;
       r("vulture")("uBVEwibnaTU4jJW9dGpWeiWkxBI=");
       var a = Math.round(Date.now() / 1e3),
@@ -706,9 +700,9 @@ __d(
         );
       }
     }
-    pe.doc =
+    me.doc =
       "Simulate receiving a LID change notification for debugging purposes";
-    async function _e(e) {
+    async function pe(e) {
       (r("vulture")("HVmPWN5kgT5dkib97DnGq_Te_jU="),
         o("WALogger").LOG(
           k ||
@@ -760,9 +754,9 @@ __d(
         );
       }
     }
-    ((_e.doc = "Convert a given chat to have lidOriginType CTWA"),
-      (_e.paramsToExecute = ["chatId"]));
-    function fe(e) {
+    ((pe.doc = "Convert a given chat to have lidOriginType CTWA"),
+      (pe.paramsToExecute = ["chatId"]));
+    function _e(e) {
       if ((r("vulture")("Z1H_dg8MQuzTXKdzjbZdgv8oJmQ="), !e.isRegularUser()))
         return !1;
       var t = A == null ? void 0 : A.get(e);
@@ -770,8 +764,8 @@ __d(
         t != null && o("WAWebFrontendContactGetters").getIsUsernameContact(t)
       );
     }
-    fe.doc = "get is username contact for a LID";
-    async function ge(e) {
+    _e.doc = "get is username contact for a LID";
+    async function fe(e) {
       if (
         (r("vulture")("dTkFvMC4pY6Du1d59YdRO97FeL8="),
         o("WAWebHistorySyncLidChatGating").isForcedHistoryLidChat())
@@ -868,9 +862,9 @@ __d(
         t
       );
     }
-    ge.doc =
+    fe.doc =
       "Create a PN (phone number) chat even when LID migrated. Returns null if chat already exists. Uses fake LID if contact LID is already used.";
-    var he = {
+    var ge = {
       toggleAddressingModeForGroups: F,
       printGroup: O,
       toggleAddressingModeForActiveGroupChat: B,
@@ -891,26 +885,24 @@ __d(
       createCTWALidChat: Z,
       createGeneralLidChatWithText: ee,
       setIsLidMigrated: te,
-      generateCtwaSystemMessage: oe,
-      generateChangeLidSystemMessage: ae,
-      sendTextMsg: ie,
-      sendTcToken: le,
-      queryWidExists: se,
+      generateCtwaSystemMessage: re,
+      generateChangeLidSystemMessage: oe,
+      sendTextMsg: ae,
+      sendTcToken: ie,
+      queryWidExists: le,
       getMaybeMeLidUser: o("WAWebUserPrefsMeUser").getMaybeMeLidUser,
-      migrateFavoritesDatabaseToLid: ue,
-      migrateLabelAssociationsDatabaseToLid: ce,
-      migrateCartDatabaseToLid: de,
-      migratePhoneNumberHidingThreadsToGeneralLid: me,
-      setChatLidOriginTypeToCTWA: _e,
+      migrateFavoritesDatabaseToLid: se,
+      migrateLabelAssociationsDatabaseToLid: ue,
+      migrateCartDatabaseToLid: ce,
+      migratePhoneNumberHidingThreadsToGeneralLid: de,
+      setChatLidOriginTypeToCTWA: pe,
       isFakeLid: U,
-      logLidMetadata: o("WAWebLidMigrationLogging").logLidMetadata,
-      logLidMetadataInfo: ne,
-      isBlocklistMigrated: re,
-      simulateLidChangeNotification: pe,
-      isUsernameContact: fe,
-      createPnChat: ge,
+      isBlocklistMigrated: ne,
+      simulateLidChangeNotification: me,
+      isUsernameContact: _e,
+      createPnChat: fe,
     };
-    l.default = he;
+    l.default = ge;
   },
   98,
 );

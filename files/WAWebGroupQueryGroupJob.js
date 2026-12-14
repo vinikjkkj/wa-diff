@@ -28,6 +28,7 @@ __d(
     "WAWebLimitSharingProtoUtils",
     "WAWebMexFetchGroupInfoIncludBotsJob",
     "WAWebMexFetchGroupInfoJob",
+    "WAWebNoop",
     "WAWebOrchestratorNonPersistedJob",
     "WAWebSchemaParticipant",
     "WAWebSetUsernameJob",
@@ -123,8 +124,9 @@ __d(
           snapshotRequestedAtMs: a,
         }));
     }
-    var S = 403;
-    async function R(e) {
+    var S = 403,
+      R = new Map();
+    async function L(e) {
       var t = o(
         "WAWebBotGroupGatingUtils",
       ).isOpenGroupBotParticipantAddEnabled();
@@ -172,382 +174,447 @@ __d(
         throw n;
       }
     }
-    function L(e, t, n) {
-      var a = n === void 0 ? {} : n,
-        i = a.preserveLocalMembership,
-        l = i === void 0 ? !1 : i,
-        s = a.requireFullParticipantRoles,
-        u = s === void 0 ? !1 : s,
-        g = a.updateGroupStateOnError,
-        h = g === void 0 ? !0 : g;
-      return o("WAWebOrchestratorNonPersistedJob")
-        .createNonPersistedJob(
-          "queryGroup",
-          async function () {
-            var n,
-              a,
-              i,
-              s,
-              g = await o("WAWebDBGroupsGroupMetadata").getGroupMetadata(e);
-            if ((g == null ? void 0 : g.terminated) === !0)
-              return (
-                o("WALogger").LOG(
-                  c ||
-                    (c = babelHelpers.taggedTemplateLiteralLoose([
-                      "groupQueryJob: group ",
-                      " does not exist",
-                    ])),
-                  e,
-                ),
-                { status: "terminated_local" }
-              );
-            var y = o("WAWebUsernameGatingUtils").usernameDisplayedEnabled(),
-              C = {
-                groupId: e.toString(),
-                includeMembershipForm: await T(e, g),
-                queryContext: t,
-              };
-            if (
-              (g == null ? void 0 : g.hasIncompleteParticipantInformation) ===
-                !0 &&
-              y
-            )
-              C.queryContext = "missing_participant_identification";
-            else if (t === "enter_group_info") {
-              var b = await E(e, u);
-              b != null && (C.participantsPhash = b);
-            }
-            var S = o(
-                "WAWebLimitSharingGatingUtils",
-              ).isLimitSharingGroupProtoUpdateEnabled()
-                ? o("WATimeUtils").unixTimeMs()
-                : Date.now(),
-              L = null,
-              x = !1;
-            try {
-              var $ = await R(C);
-              ((L = $.response), (x = $.listsAgents));
-            } catch (t) {
-              if (t instanceof o("WAWebBackendErrors").ServerStatusCodeError) {
-                if ((h && (await D(e, t)), t.statusCode === 404))
-                  return { status: "terminated" };
-                if (t.statusCode === 403) return { status: "not_member" };
-              }
-              throw (
-                o("WALogger").LOG(
-                  d ||
-                    (d = babelHelpers.taggedTemplateLiteralLoose([
-                      "groupQueryJob: rethrowing error for ",
-                      "",
-                    ])),
-                  e,
-                ),
-                t
-              );
-            }
-            var P = (n = L) == null ? void 0 : n.groupInfo;
-            if (P == null)
-              throw r("err")(
-                "groupQueryJob: group " +
-                  e.toString() +
-                  " returned empty response",
-              );
-            P = await I(e, P, l);
-            var N = ((a = L) == null ? void 0 : a.participantPhashMatch) === !0,
-              M = P,
-              w = M.creatorPn,
-              A = M.creatorUsername,
-              F = M.descOwner,
-              O = M.descOwnerUsername,
-              B = M.owner,
-              W = M.participants,
-              q = M.subjectOwner,
-              U = M.subjectOwnerPn,
-              V = M.subjectOwnerUsername,
-              H =
-                (i = W.map(function (e) {
-                  return {
-                    id: o("WAWebWidFactory").asUserWidOrThrow(e.id),
-                    lid: e.lid
-                      ? o("WAWebWidFactory").asUserWidOrThrow(e.lid)
-                      : null,
-                    displayName: e.displayName,
-                    phoneNumber: e.phoneNumber
-                      ? o("WAWebWidFactory").asUserWidOrThrow(e.phoneNumber)
-                      : null,
-                  };
-                })) != null
-                  ? i
-                  : [];
-            (B &&
-              w &&
-              H.push({
-                id: o("WAWebWidFactory").asUserWidOrThrow(B),
-                lid: o("WAWebWidFactory").asUserWidOrThrow(B),
-                phoneNumber: o("WAWebWidFactory").asUserWidOrThrow(w),
-              }),
-              q &&
-                U &&
-                H.push({
-                  id: o("WAWebWidFactory").asUserWidOrThrow(q),
-                  lid: o("WAWebWidFactory").asUserWidOrThrow(q),
-                  phoneNumber: o("WAWebWidFactory").asUserWidOrThrow(U),
-                }));
-            var G = [];
-            (B &&
-              A != null &&
-              G.push({
-                userId: o("WAWebWidFactory").asUserWidOrThrow(B),
-                username: o("WAWebUsernameTypes").asUsername(A),
-              }),
-              q &&
-                V != null &&
-                G.push({
-                  userId: o("WAWebWidFactory").asUserWidOrThrow(q),
-                  username: o("WAWebUsernameTypes").asUsername(V),
-                }),
-              F &&
-                O != null &&
-                G.push({
-                  userId: o("WAWebWidFactory").asUserWidOrThrow(F),
-                  username: o("WAWebUsernameTypes").asUsername(O),
-                }),
-              W.forEach(function (e) {
-                var t = e.id,
-                  n = e.username;
-                n != null &&
-                  G.push({
-                    userId: o("WAWebWidFactory").asUserWidOrThrow(t),
-                    username: o("WAWebUsernameTypes").asUsername(n),
-                  });
-              }));
-            var z = !1;
-            if (
-              o(
-                "WAWebBotGroupGatingUtils",
-              ).isOpenGroupBotParticipantAddEnabled() ||
-              o("WAWebBotGroupGatingUtils").isTEEGroupBotParticipantAddEnabled()
-            ) {
-              var j = await o(
-                "WAWebGroupAgentDeletedChat",
-              ).isBotGroupStateChangeInDeletedGroupChat({
-                chatId: e,
-                currentIsOpenBotGroupState: P.isOpenBotGroup,
-                currentIsTeeBotGroupState: P.isTeeBotGroup,
-                prevIsOpenBotGroupState: g == null ? void 0 : g.isOpenBotGroup,
-                prevIsTeeBotGroupState: g == null ? void 0 : g.isTeeBotGroup,
-              });
-              ((z = await o(
-                "WAWebBotGroupBackendUtils",
-              ).addGroupChangedToOpenBotGroupSystemMsgIfRequired({
-                currentIsOpenBotGroupState: P.isOpenBotGroup,
-                groupWid: e,
-                prevIsOpenBotGroupState: g == null ? void 0 : g.isOpenBotGroup,
-                skipSystemMsg: j,
-              })),
-                (z =
-                  (await o(
-                    "WAWebBotGroupBackendUtils",
-                  ).addGroupChangedToTeeBotGroupSystemMsgIfRequired({
-                    currentIsTeeBotGroupState: P.isTeeBotGroup,
-                    groupWid: e,
-                    prevIsTeeBotGroupState:
-                      g == null ? void 0 : g.isTeeBotGroup,
-                    skipSystemMsg: j,
-                  })) || z));
-            }
-            var K =
-                x && N !== !0
-                  ? await o("WAWebSchemaParticipant")
-                      .getParticipantTable()
-                      .get(e.toString())
-                  : null,
-              Q = await o("WAWebApiChat").injectAdditionalEphemeralInfoFromDB([
-                P,
-              ]),
-              X = Q[0],
-              Y = await Promise.all([
-                N === !0
-                  ? o("WAWebDBGroupParticipant").getGroupParticipant({
-                      groupWid: e,
-                    })
-                  : null,
-                o("WAWebDBGroupsGroupMetadata").updateGroupMetadataTable({
-                  groupInfos: [X],
-                }),
-                N !== !0 &&
-                  o("WAWebGroupsParticipantsApi").updateParticipants({
-                    group: P.id,
-                    participants: W,
-                    groupInfo: P,
-                  }),
-                o(
-                  "WAWebCreateOrReplaceDisplayNamesAndLidPnMappingsJob",
-                ).createOrReplaceDisplayNamesAndLidPnMappings(H, !0),
-                y &&
-                  G.length > 0 &&
-                  o("WAWebSetUsernameJob").setUsernamesJob(G),
-              ]),
-              J = Y[0],
-              Z = await o(
-                "WAWebGroupAgentDeletedChat",
-              ).getPrevParticipantIdsForMetadataAgentRows({
-                chatId: e,
-                currentParticipantIds: W.map(function (e) {
-                  var t = e.id;
-                  return t;
-                }),
-                prevParticipantIds: K == null ? void 0 : K.participants,
-              });
-            try {
-              var ee,
-                te = await o(
-                  "WAWebGroupAgentRemovalSystemMsgs",
-                ).genGroupAgentRemovalMsgsForMetadata({
-                  currentParticipants: W,
-                  groupWid: e,
-                  isLidAddressingMode:
-                    (ee = g == null ? void 0 : g.isLidAddressingMode) != null
-                      ? ee
-                      : P.isLidAddressingMode,
-                  previousParticipantIds: Z != null ? Z : [],
+    function E(e, t, n) {
+      return k(!0, e, t, n);
+    }
+    function k(e, t, n, a) {
+      var i = a === void 0 ? {} : a,
+        l = i.preserveLocalMembership,
+        s = l === void 0 ? !1 : l,
+        u = i.queryPriority,
+        g = i.requireFullParticipantRoles,
+        h = g === void 0 ? !1 : g,
+        y = i.updateGroupStateOnError,
+        C = y === void 0 ? !0 : y,
+        b = JSON.stringify([n != null ? n : null, s, h, C]),
+        S =
+          u == null
+            ? null
+            : I(t, b, e, function () {
+                return k(!1, t, n, {
+                  preserveLocalMembership: s,
+                  queryPriority: u,
+                  requireFullParticipantRoles: h,
+                  updateGroupStateOnError: C,
                 });
-              await Promise.all(
-                te.map(function (t) {
-                  return o(
-                    "WAWebHandleSingleMsgWorkerCompatible",
-                  ).handleSingleMsg({
-                    chatId: e,
-                    newMsg: t,
-                    handleSingleMsgOrigin: "botGroup",
-                  });
+              });
+      if (S != null) return S;
+      var R = T(t, b),
+        E = o("WAWebOrchestratorNonPersistedJob")
+          .createNonPersistedJob(
+            "queryGroup",
+            async function () {
+              var e, a, i, l;
+              R.markStarted();
+              var u = await o("WAWebDBGroupsGroupMetadata").getGroupMetadata(t);
+              if ((u == null ? void 0 : u.terminated) === !0)
+                return (
+                  o("WALogger").LOG(
+                    c ||
+                      (c = babelHelpers.taggedTemplateLiteralLoose([
+                        "groupQueryJob: group ",
+                        " does not exist",
+                      ])),
+                    t,
+                  ),
+                  { status: "terminated_local" }
+                );
+              var g = o("WAWebUsernameGatingUtils").usernameDisplayedEnabled(),
+                y = {
+                  groupId: t.toString(),
+                  includeMembershipForm: await N(t, u),
+                  queryContext: n,
+                };
+              if (
+                (u == null ? void 0 : u.hasIncompleteParticipantInformation) ===
+                  !0 &&
+                g
+              )
+                y.queryContext = "missing_participant_identification";
+              else if (n === "enter_group_info") {
+                var b = await x(t, h);
+                b != null && (y.participantsPhash = b);
+              }
+              var S = o(
+                  "WAWebLimitSharingGatingUtils",
+                ).isLimitSharingGroupProtoUpdateEnabled()
+                  ? o("WATimeUtils").unixTimeMs()
+                  : Date.now(),
+                E = null,
+                k = !1;
+              try {
+                var I = await L(y);
+                ((E = I.response), (k = I.listsAgents));
+              } catch (e) {
+                if (
+                  e instanceof o("WAWebBackendErrors").ServerStatusCodeError
+                ) {
+                  if ((C && (await M(t, e)), e.statusCode === 404))
+                    return { status: "terminated" };
+                  if (e.statusCode === 403) return { status: "not_member" };
+                }
+                throw (
+                  o("WALogger").LOG(
+                    d ||
+                      (d = babelHelpers.taggedTemplateLiteralLoose([
+                        "groupQueryJob: rethrowing error for ",
+                        "",
+                      ])),
+                    t,
+                  ),
+                  e
+                );
+              }
+              var T = (e = E) == null ? void 0 : e.groupInfo;
+              if (T == null)
+                throw r("err")(
+                  "groupQueryJob: group " +
+                    t.toString() +
+                    " returned empty response",
+                );
+              T = await P(t, T, s);
+              var D =
+                  ((a = E) == null ? void 0 : a.participantPhashMatch) === !0,
+                w = T,
+                A = w.creatorPn,
+                F = w.creatorUsername,
+                O = w.descOwner,
+                B = w.descOwnerUsername,
+                W = w.owner,
+                q = w.participants,
+                U = w.subjectOwner,
+                V = w.subjectOwnerPn,
+                H = w.subjectOwnerUsername,
+                G =
+                  (i = q.map(function (e) {
+                    return {
+                      id: o("WAWebWidFactory").asUserWidOrThrow(e.id),
+                      lid: e.lid
+                        ? o("WAWebWidFactory").asUserWidOrThrow(e.lid)
+                        : null,
+                      displayName: e.displayName,
+                      phoneNumber: e.phoneNumber
+                        ? o("WAWebWidFactory").asUserWidOrThrow(e.phoneNumber)
+                        : null,
+                    };
+                  })) != null
+                    ? i
+                    : [];
+              (W &&
+                A &&
+                G.push({
+                  id: o("WAWebWidFactory").asUserWidOrThrow(W),
+                  lid: o("WAWebWidFactory").asUserWidOrThrow(W),
+                  phoneNumber: o("WAWebWidFactory").asUserWidOrThrow(A),
                 }),
-              );
-            } catch (e) {
-              o("WALogger")
-                .ERROR(
-                  m ||
-                    (m = babelHelpers.taggedTemplateLiteralLoose([
-                      "groupQueryJob: failed to insert actorless agent removal rows",
-                    ])),
-                )
-                .catching(r("getErrorSafe")(e))
-                .sendLogs("group-query-agent-removal-rows-error");
-            }
-            return (
-              (o(
-                "WAWebBotGroupGatingUtils",
-              ).isOpenGroupBotParticipantAddEnabled() ||
+                U &&
+                  V &&
+                  G.push({
+                    id: o("WAWebWidFactory").asUserWidOrThrow(U),
+                    lid: o("WAWebWidFactory").asUserWidOrThrow(U),
+                    phoneNumber: o("WAWebWidFactory").asUserWidOrThrow(V),
+                  }));
+              var z = [];
+              (W &&
+                F != null &&
+                z.push({
+                  userId: o("WAWebWidFactory").asUserWidOrThrow(W),
+                  username: o("WAWebUsernameTypes").asUsername(F),
+                }),
+                U &&
+                  H != null &&
+                  z.push({
+                    userId: o("WAWebWidFactory").asUserWidOrThrow(U),
+                    username: o("WAWebUsernameTypes").asUsername(H),
+                  }),
+                O &&
+                  B != null &&
+                  z.push({
+                    userId: o("WAWebWidFactory").asUserWidOrThrow(O),
+                    username: o("WAWebUsernameTypes").asUsername(B),
+                  }),
+                q.forEach(function (e) {
+                  var t = e.id,
+                    n = e.username;
+                  n != null &&
+                    z.push({
+                      userId: o("WAWebWidFactory").asUserWidOrThrow(t),
+                      username: o("WAWebUsernameTypes").asUsername(n),
+                    });
+                }));
+              var j = !1;
+              if (
                 o(
                   "WAWebBotGroupGatingUtils",
-                ).isTEEGroupBotParticipantAddEnabled()) &&
-                ((z =
-                  (await o(
-                    "WAWebBotGroupBackendUtils",
-                  ).addBotGroupChangedToE2EEFSystemMsgIfRequired({
-                    currentIsOpenBotGroupState: P.isOpenBotGroup,
-                    currentIsTeeBotGroupState: P.isTeeBotGroup,
-                    groupWid: e,
-                    prevIsOpenBotGroupState:
-                      g == null ? void 0 : g.isOpenBotGroup,
-                    prevIsTeeBotGroupState:
-                      g == null ? void 0 : g.isTeeBotGroup,
-                  })) || z),
-                z &&
-                  P.isOpenBotGroup != null &&
-                  o("WAWebBackendApi").frontendFireAndForget(
-                    "updateGroupMetadataModelForAiGroupState",
-                    { group: P.id, isOpenBotGroup: P.isOpenBotGroup },
-                  )),
-              await o("WAWebGroupAgentPrivacyNotice")
-                .insertGroupAgentPrivacyNoticeForMetadataIfRequired({
-                  currentParticipantIds: W.map(function (e) {
-                    var t = e.id;
-                    return t;
-                  }),
-                  groupWid: e,
-                  prevParticipantIds: Z,
-                })
-                .catch(function (e) {
-                  o("WALogger")
-                    .ERROR(
-                      p ||
-                        (p = babelHelpers.taggedTemplateLiteralLoose([
-                          "groupQueryJob: failed to insert the group agent privacy notice",
-                        ])),
-                    )
-                    .catching(r("getErrorSafe")(e))
-                    .sendLogs("group-query-group-agent-privacy-notice-error");
-                }),
-              await o("WAWebBotGroupBackendUtils")
-                .addE2EESystemMsgAfterLastAgentRemovedIfRequired({
-                  currentParticipants: W,
-                  groupWid: e,
-                  prevParticipantIds: Z,
-                  responseListsAgents: x,
-                })
-                .catch(function (e) {
-                  o("WALogger")
-                    .ERROR(
-                      _ ||
-                        (_ = babelHelpers.taggedTemplateLiteralLoose([
-                          "groupQueryJob: failed to insert the agent removal notice",
-                        ])),
-                    )
-                    .catching(r("getErrorSafe")(e))
-                    .sendLogs("group-query-agent-removal-notice-error");
-                }),
-              J != null &&
-                (P = babelHelpers.extends({}, P, {
-                  participants: J.participants,
+                ).isOpenGroupBotParticipantAddEnabled() ||
+                o(
+                  "WAWebBotGroupGatingUtils",
+                ).isTEEGroupBotParticipantAddEnabled()
+              ) {
+                var K = await o(
+                  "WAWebGroupAgentDeletedChat",
+                ).isBotGroupStateChangeInDeletedGroupChat({
+                  chatId: t,
+                  currentIsOpenBotGroupState: T.isOpenBotGroup,
+                  currentIsTeeBotGroupState: T.isTeeBotGroup,
+                  prevIsOpenBotGroupState:
+                    u == null ? void 0 : u.isOpenBotGroup,
+                  prevIsTeeBotGroupState: u == null ? void 0 : u.isTeeBotGroup,
+                });
+                ((j = await o(
+                  "WAWebBotGroupBackendUtils",
+                ).addGroupChangedToOpenBotGroupSystemMsgIfRequired({
+                  currentIsOpenBotGroupState: T.isOpenBotGroup,
+                  groupWid: t,
+                  prevIsOpenBotGroupState:
+                    u == null ? void 0 : u.isOpenBotGroup,
+                  skipSystemMsg: K,
                 })),
-              o("WAWebSyncGroupBotSupportFields")
-                .maybeLazySyncGroupBotSupportFields(
-                  P.participants.map(function (e) {
+                  (j =
+                    (await o(
+                      "WAWebBotGroupBackendUtils",
+                    ).addGroupChangedToTeeBotGroupSystemMsgIfRequired({
+                      currentIsTeeBotGroupState: T.isTeeBotGroup,
+                      groupWid: t,
+                      prevIsTeeBotGroupState:
+                        u == null ? void 0 : u.isTeeBotGroup,
+                      skipSystemMsg: K,
+                    })) || j));
+              }
+              var Q =
+                  k && D !== !0
+                    ? await o("WAWebSchemaParticipant")
+                        .getParticipantTable()
+                        .get(t.toString())
+                    : null,
+                X = await o("WAWebApiChat").injectAdditionalEphemeralInfoFromDB(
+                  [T],
+                ),
+                Y = X[0],
+                J = await Promise.all([
+                  D === !0
+                    ? o("WAWebDBGroupParticipant").getGroupParticipant({
+                        groupWid: t,
+                      })
+                    : null,
+                  o("WAWebDBGroupsGroupMetadata").updateGroupMetadataTable({
+                    groupInfos: [Y],
+                  }),
+                  D !== !0 &&
+                    o("WAWebGroupsParticipantsApi").updateParticipants({
+                      group: T.id,
+                      participants: q,
+                      groupInfo: T,
+                    }),
+                  o(
+                    "WAWebCreateOrReplaceDisplayNamesAndLidPnMappingsJob",
+                  ).createOrReplaceDisplayNamesAndLidPnMappings(G, !0),
+                  g &&
+                    z.length > 0 &&
+                    o("WAWebSetUsernameJob").setUsernamesJob(z),
+                ]),
+                Z = J[0],
+                ee = await o(
+                  "WAWebGroupAgentDeletedChat",
+                ).getPrevParticipantIdsForMetadataAgentRows({
+                  chatId: t,
+                  currentParticipantIds: q.map(function (e) {
                     var t = e.id;
                     return t;
                   }),
-                  [],
-                  { sourceGroupWid: P.id },
+                  prevParticipantIds: Q == null ? void 0 : Q.participants,
+                });
+              try {
+                var te,
+                  ne = await o(
+                    "WAWebGroupAgentRemovalSystemMsgs",
+                  ).genGroupAgentRemovalMsgsForMetadata({
+                    currentParticipants: q,
+                    groupWid: t,
+                    isLidAddressingMode:
+                      (te = u == null ? void 0 : u.isLidAddressingMode) != null
+                        ? te
+                        : T.isLidAddressingMode,
+                    previousParticipantIds: ee != null ? ee : [],
+                  });
+                await Promise.all(
+                  ne.map(function (e) {
+                    return o(
+                      "WAWebHandleSingleMsgWorkerCompatible",
+                    ).handleSingleMsg({
+                      chatId: t,
+                      newMsg: e,
+                      handleSingleMsgOrigin: "botGroup",
+                    });
+                  }),
+                );
+              } catch (e) {
+                o("WALogger")
+                  .ERROR(
+                    m ||
+                      (m = babelHelpers.taggedTemplateLiteralLoose([
+                        "groupQueryJob: failed to insert actorless agent removal rows",
+                      ])),
+                  )
+                  .catching(r("getErrorSafe")(e))
+                  .sendLogs("group-query-agent-removal-rows-error");
+              }
+              return (
+                (o(
+                  "WAWebBotGroupGatingUtils",
+                ).isOpenGroupBotParticipantAddEnabled() ||
+                  o(
+                    "WAWebBotGroupGatingUtils",
+                  ).isTEEGroupBotParticipantAddEnabled()) &&
+                  ((j =
+                    (await o(
+                      "WAWebBotGroupBackendUtils",
+                    ).addBotGroupChangedToE2EEFSystemMsgIfRequired({
+                      currentIsOpenBotGroupState: T.isOpenBotGroup,
+                      currentIsTeeBotGroupState: T.isTeeBotGroup,
+                      groupWid: t,
+                      prevIsOpenBotGroupState:
+                        u == null ? void 0 : u.isOpenBotGroup,
+                      prevIsTeeBotGroupState:
+                        u == null ? void 0 : u.isTeeBotGroup,
+                    })) || j),
+                  j &&
+                    T.isOpenBotGroup != null &&
+                    o("WAWebBackendApi").frontendFireAndForget(
+                      "updateGroupMetadataModelForAiGroupState",
+                      { group: T.id, isOpenBotGroup: T.isOpenBotGroup },
+                    )),
+                await o("WAWebGroupAgentPrivacyNotice")
+                  .insertGroupAgentPrivacyNoticeForMetadataIfRequired({
+                    currentParticipantIds: q.map(function (e) {
+                      var t = e.id;
+                      return t;
+                    }),
+                    groupWid: t,
+                    prevParticipantIds: ee,
+                  })
+                  .catch(function (e) {
+                    o("WALogger")
+                      .ERROR(
+                        p ||
+                          (p = babelHelpers.taggedTemplateLiteralLoose([
+                            "groupQueryJob: failed to insert the group agent privacy notice",
+                          ])),
+                      )
+                      .catching(r("getErrorSafe")(e))
+                      .sendLogs("group-query-group-agent-privacy-notice-error");
+                  }),
+                await o("WAWebBotGroupBackendUtils")
+                  .addE2EESystemMsgAfterLastAgentRemovedIfRequired({
+                    currentParticipants: q,
+                    groupWid: t,
+                    prevParticipantIds: ee,
+                    responseListsAgents: k,
+                  })
+                  .catch(function (e) {
+                    o("WALogger")
+                      .ERROR(
+                        _ ||
+                          (_ = babelHelpers.taggedTemplateLiteralLoose([
+                            "groupQueryJob: failed to insert the agent removal notice",
+                          ])),
+                      )
+                      .catching(r("getErrorSafe")(e))
+                      .sendLogs("group-query-agent-removal-notice-error");
+                  }),
+                Z != null &&
+                  (T = babelHelpers.extends({}, T, {
+                    participants: Z.participants,
+                  })),
+                o("WAWebSyncGroupBotSupportFields")
+                  .maybeLazySyncGroupBotSupportFields(
+                    T.participants.map(function (e) {
+                      var t = e.id;
+                      return t;
+                    }),
+                    [],
+                    { sourceGroupWid: T.id },
+                  )
+                  .catch(function (e) {
+                    o("WALogger")
+                      .ERROR(
+                        f ||
+                          (f = babelHelpers.taggedTemplateLiteralLoose([
+                            "groupQueryJob: failed to refresh group agent profiles",
+                          ])),
+                      )
+                      .catching(r("getErrorSafe")(e))
+                      .sendLogs("group-query-refresh-agent-profiles-error");
+                  }),
+                o("WAWebApiParticipantStore").clearAdminshipCache(
+                  T.id.toString(),
+                ),
+                v(t, Y, S),
+                babelHelpers.extends(
+                  { status: "success", groupInfo: T },
+                  $({
+                    groupInfo: T,
+                    participantPhashMatch: D,
+                    requireFullParticipantRoles: h,
+                  }),
+                  {
+                    membershipForm: (l = E) == null ? void 0 : l.membershipForm,
+                  },
                 )
-                .catch(function (e) {
-                  o("WALogger")
-                    .ERROR(
-                      f ||
-                        (f = babelHelpers.taggedTemplateLiteralLoose([
-                          "groupQueryJob: failed to refresh group agent profiles",
-                        ])),
-                    )
-                    .catching(r("getErrorSafe")(e))
-                    .sendLogs("group-query-refresh-agent-profiles-error");
-                }),
-              o("WAWebApiParticipantStore").clearAdminshipCache(
-                P.id.toString(),
-              ),
-              v(e, X, S),
-              babelHelpers.extends(
-                { status: "success", groupInfo: P },
-                k({
-                  groupInfo: P,
-                  participantPhashMatch: N,
-                  requireFullParticipantRoles: u,
-                }),
-                { membershipForm: (s = L) == null ? void 0 : s.membershipForm },
-              )
-            );
-          },
-          r("WAWebEnvironment").isWindows
-            ? { priority: o("WAJobOrchestratorTypes").JobPriority.HIGH }
-            : null,
-        )
-        .waitUntilCompleted();
+              );
+            },
+            D(u),
+          )
+          .waitUntilCompleted();
+      return (R.setQuery(E), E);
     }
-    function E(e, t) {
+    function I(e, t, n, o) {
+      var a = R.get(e.toString());
+      return a == null
+        ? null
+        : a.config === t
+          ? a.query
+          : n
+            ? a.query.then(r("WAWebNoop"), r("WAWebNoop")).then(o)
+            : null;
+    }
+    function T(e, t) {
+      var n = e.toString(),
+        r = !1,
+        o = null;
+      function a() {
+        var e = o;
+        if (!(!r || e == null)) {
+          R.set(n, { config: t, query: e });
+          var a = function () {
+            var t;
+            ((t = R.get(n)) == null ? void 0 : t.query) === e && R.delete(n);
+          };
+          e.then(a, a);
+        }
+      }
+      return {
+        markStarted: function () {
+          ((r = !0), a());
+        },
+        setQuery: function (t) {
+          ((o = t), a());
+        },
+      };
+    }
+    function D(e) {
+      return e != null
+        ? { priority: e }
+        : r("WAWebEnvironment").isWindows
+          ? { priority: o("WAJobOrchestratorTypes").JobPriority.HIGH }
+          : null;
+    }
+    function x(e, t) {
       return t
         ? Promise.resolve(null)
         : o("WAWebDBGroupParticipant").computeGroupParticipantsHash(e);
     }
-    function k(e) {
+    function $(e) {
       var t = e.groupInfo,
         n = e.participantPhashMatch,
         r = e.requireFullParticipantRoles;
@@ -555,7 +622,7 @@ __d(
         ? { hasFreshParticipantRoles: !0 }
         : {};
     }
-    async function I(e, t, n) {
+    async function P(e, t, n) {
       if (
         !n ||
         t.participants.some(function (e) {
@@ -580,7 +647,7 @@ __d(
             participants: [].concat(t.participants, [a]),
           });
     }
-    async function T(e, t) {
+    async function N(e, t) {
       if (t == null || t.isParentGroup === !0 || t.defaultSubgroup === !0)
         return !1;
       try {
@@ -618,7 +685,7 @@ __d(
         );
       }
     }
-    async function D(e, t) {
+    async function M(e, t) {
       o("WALogger").LOG(
         h ||
           (h = babelHelpers.taggedTemplateLiteralLoose([
@@ -734,9 +801,9 @@ __d(
         throw t;
       }
     }
-    ((l.fetchGroupInfoWithBotFallback = R),
-      (l.queryGroupJob = L),
-      (l.handleGroupInfoError = D));
+    ((l.fetchGroupInfoWithBotFallback = L),
+      (l.queryGroupJob = E),
+      (l.handleGroupInfoError = M));
   },
   98,
 );

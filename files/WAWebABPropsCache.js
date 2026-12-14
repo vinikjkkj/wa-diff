@@ -324,6 +324,12 @@ __d(
       }
     }
     function q() {
+      o("WAWebRuntimeEnvironmentUtils").isWorker() ||
+        o("WAWebBackendWorkerInitState").recordInitAbPropsLoadFailed(
+          window.location.search,
+        );
+    }
+    function U() {
       (h.clear(),
         o("WAWebABPropsGlobals").accessedConfigs.clear(),
         o("WAWebABPropsGlobals").exposureKeys.clear(),
@@ -341,13 +347,14 @@ __d(
       (l.MAX_BUG_REPORT_ABPROPS_BYTES = A),
       (l.getABPropsJsonForBugReport = B),
       (l.bulkCreateOrReplaceABPropConfigs = W),
+      (l.recordABPropsLoadFailed = q),
       (l.isABPropConfigsReady = o(
         "WAWebABPropsReadyState",
       ).isABPropConfigsReady),
       (l.waitForABPropConfigsReady = o(
         "WAWebABPropsReadyState",
       ).waitForABPropConfigsReady),
-      (l.clearABPropConfigs = q));
+      (l.clearABPropConfigs = U));
   },
   98,
 );

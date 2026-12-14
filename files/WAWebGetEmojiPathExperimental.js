@@ -1,21 +1,18 @@
 __d(
   "WAWebGetEmojiPathExperimental",
-  ["gkx"],
-  function (t, n, r, o, a, i, l) {
-    var e =
-        r("gkx")("26258") && !r("gkx")("30253")
-          ? "https://web.whatsapp.com/emoji/v1"
-          : window.location.origin + "/emoji/v1",
-      s = 16,
-      u = 0,
-      c = 2,
-      d = [s, u, c];
-    function m(e, t, n, r) {
-      return p(e, n, t, "png", r);
+  [],
+  function (t, n, r, o, a, i) {
+    var e = window.location.origin + "/emoji/v1",
+      l = 16,
+      s = 0,
+      u = 2,
+      c = [l, s, u];
+    function d(e, t, n, r) {
+      return m(e, n, t, "png", r);
     }
-    function p(e, t, n, r, o) {
-      var a = _(e);
-      return g({
+    function m(e, t, n, r, o) {
+      var a = p(e);
+      return f({
         assetVersion:
           n === "APPLE" && t === 160
             ? o == null
@@ -28,29 +25,29 @@ __d(
         size: t,
       });
     }
-    function _(e) {
+    function p(e) {
       return Array.from(e, function (e) {
         return e.codePointAt(0).toString(16).padStart(6, "0");
       }).join("_");
     }
-    function f(e, t, n, r) {
-      return g({
+    function _(e, t, n, r) {
+      return f({
         emojiType: e,
         identifier: t + "." + r,
         packaging: "sprite",
         size: n,
       });
     }
-    function g(t) {
+    function f(t) {
       var n = t.assetVersion,
         r = t.emojiType,
         o = t.identifier,
         a = t.packaging,
         i = t.size,
-        l = n != null ? n : d;
+        l = n != null ? n : c;
       return [e].concat(l, [a, r.toLowerCase().slice(0, 1), i, o]).join("/");
     }
-    ((l.getGlyphExperimentalPath = m), (l.getEmojiSpritesExperimentalPath = f));
+    ((i.getGlyphExperimentalPath = d), (i.getEmojiSpritesExperimentalPath = _));
   },
-  98,
+  66,
 );

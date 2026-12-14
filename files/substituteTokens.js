@@ -35,7 +35,7 @@ __d(
         (d.push(a[m]), l[m + 1] !== "" && d.push(l[m + 1]));
       return d;
     }
-    i.exports = d;
+    l.default = d;
   },
-  34,
+  98,
 );

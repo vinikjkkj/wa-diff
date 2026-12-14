@@ -50,7 +50,7 @@ __d(
           "WAWebContactManagerCustomerProfileUpsertMutation",
         ).upsertCustomerProfilesToServer(
           t.map(function (e) {
-            return d(e, v(e.chatJid));
+            return d(e, S(e.chatJid));
           }),
         );
       } finally {
@@ -160,35 +160,42 @@ __d(
     async function y(e, t) {
       (await o(
         "WAWebContactManagerCustomerProfileUpsertMutation",
-      ).upsertCustomerProfileToServer(e, { leadStage: t, name: v(e) }),
+      ).upsertCustomerProfileToServer(e, { leadStage: t, name: S(e) }),
         o("WAWebCustomerProfileChangeNotifier").notifyCustomerProfileChanged(
           e,
         ));
     }
     async function C(e) {
-      (await o(
+      var t = await o(
         "WAWebContactManagerCustomerProfileUpsertMutation",
       ).upsertCustomerProfileFieldToServer(e, {
         field: "leadStage",
         value: null,
-      }),
-        o("WAWebCustomerProfileChangeNotifier").notifyCustomerProfileChanged(
-          e,
-        ));
+      });
+      v(e, t);
     }
     async function b(e, t, n) {
-      (n == null
-        ? await o(
-            "WAWebContactManagerCustomerProfileUpsertMutation",
-          ).upsertCustomerProfileFieldToServer(e, t)
-        : await o(
-            "WAWebContactManagerCustomerProfileUpsertMutation",
-          ).upsertCustomerProfileFieldToServer(e, t, n),
+      var r =
+        n == null
+          ? await o(
+              "WAWebContactManagerCustomerProfileUpsertMutation",
+            ).upsertCustomerProfileFieldToServer(e, t)
+          : await o(
+              "WAWebContactManagerCustomerProfileUpsertMutation",
+            ).upsertCustomerProfileFieldToServer(e, t, n);
+      v(e, r);
+    }
+    function v(e, t) {
+      (t != null &&
+        o("WAWebCustomerProfileChangeNotifier").noteCustomerProfileVersion(
+          e,
+          t,
+        ),
         o("WAWebCustomerProfileChangeNotifier").notifyCustomerProfileChanged(
           e,
         ));
     }
-    function v(e) {
+    function S(e) {
       var t = o("WAWebContactCollection").ContactCollection.get(e);
       return t != null
         ? o("WAWebFrontendContactGetters").getContactDisplayName(t)

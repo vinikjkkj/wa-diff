@@ -90,13 +90,15 @@ __d(
               r,
             );
           }),
-          (a.muteChatFromEntryPoint = function (t, n, r, a) {
+          (a.muteChatFromEntryPoint = function (t, n, r, a, i) {
             this.trigger(
               "mute_chat_from_entrypoint",
               o("WAWebStateUtils").unproxy(t),
               n,
               r,
               a,
+              void 0,
+              i,
             );
           }),
           (a.assignChat = function (t, n) {

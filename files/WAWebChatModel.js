@@ -273,6 +273,7 @@ __d(
             (e.parentCompanyName = o("WAWebBaseModel").prop()),
             (e.obaPhoneNumber = o("WAWebBaseModel").prop()),
             (e.toneId = o("WAWebBaseModel").prop()),
+            (e.newsletterShowInAll = o("WAWebBaseModel").prop()),
             (e.aiThreads = o("WAWebBaseModel").session(null)),
             (e.viewRepliesThreads = o("WAWebBaseModel").session(null)),
             (e.aiHandoffRemovalEvictionTimer =

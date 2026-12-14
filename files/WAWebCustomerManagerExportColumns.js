@@ -166,12 +166,14 @@ __d(
         })
       );
     }
-    function g(e) {
-      var t = new Map();
-      for (var n of e)
-        for (var r of n.customFieldValues)
-          t.has(r.fieldId) || t.set(r.fieldId, h(r));
-      return Array.from(t)
+    function g(e, t) {
+      t === void 0 && (t = []);
+      var n = new Map();
+      for (var r of e)
+        for (var a of r.customFieldValues)
+          n.has(a.fieldId) || n.set(a.fieldId, h(a.fieldName, a.currency));
+      for (var i of t) n.has(i.id) || n.set(i.id, h(i.name, i.currency));
+      return Array.from(n)
         .sort(function (e, t) {
           var n = e[0],
             r = t[0];
@@ -199,14 +201,11 @@ __d(
           };
         });
     }
-    function h(e) {
-      var t =
-        e.currency != null
-          ? e.fieldName + " (" + e.currency + ")"
-          : e.fieldName;
-      return y(t)
-        ? s._(/*BTDS*/ "", [s._param("custom field name", t)]).toString()
-        : t;
+    function h(e, t) {
+      var n = t != null ? e + " (" + t + ")" : e;
+      return y(n)
+        ? s._(/*BTDS*/ "", [s._param("custom field name", n)]).toString()
+        : n;
     }
     function y(e) {
       return (
@@ -215,17 +214,39 @@ __d(
           o("WAWebCustomerManagerImportMappingUtils").suggestImportMapping([e]),
         ).some(function (e) {
           return e != null;
+        }) ||
+        b.some(function (t) {
+          var n;
+          return (
+            o(
+              "WAWebCustomerManagerImportTemplateUtils",
+            ).readCustomerManagerImportRawRowColumn(
+              ((n = {}), (n[e] = e), n),
+              t,
+            ) != null
+          );
         })
       );
     }
-    function C(e) {
+    var C = {
+        acquisitionSource: !0,
+        address: !0,
+        birthday: !0,
+        email: !0,
+        lastOrder: !0,
+        leadStage: !0,
+        note: !0,
+        username: !0,
+      },
+      b = Object.keys(C);
+    function v(e) {
       var t = p.find(function (t) {
         return t.id === e;
       });
       if (t == null) throw r("err")("Unknown export column id");
       return t;
     }
-    function b(e) {
+    function S(e) {
       return e === "select" || e === "actions"
         ? null
         : e === "customer"
@@ -252,7 +273,7 @@ __d(
                               ? "notes"
                               : null;
     }
-    function v(e, t) {
+    function R(e, t) {
       var n = new Set(t),
         r = ["customer"].concat(
           e.filter(function (e) {
@@ -260,12 +281,12 @@ __d(
           }),
         );
       return r.flatMap(function (e) {
-        var t = b(e);
-        return t != null ? [C(t)] : [];
+        var t = S(e);
+        return t != null ? [v(t)] : [];
       });
     }
-    function S(e, t, n, r) {
-      var a = R(n),
+    function L(e, t, n, r) {
+      var a = E(n),
         i = Array.from(
           a.keys(),
           o("WAWebCustomerManagerCustomFieldTypes").customFieldKey,
@@ -299,15 +320,17 @@ __d(
           var n = a.get(t);
           return n != null ? [n] : [];
         }
-        var r = b(e);
-        return r != null ? [C(r)] : [];
+        var r = S(e);
+        return r != null ? [v(r)] : [];
       });
     }
-    function R(e) {
+    function E(e) {
       var t = new Map();
       for (var n of e)
         for (var r of n.customFieldValues)
-          r.fieldType != null && !t.has(r.fieldId) && t.set(r.fieldId, h(r));
+          r.fieldType != null &&
+            !t.has(r.fieldId) &&
+            t.set(r.fieldId, h(r.fieldName, r.currency));
       return new Map(
         Array.from(t)
           .sort(function (e, t) {
@@ -345,9 +368,9 @@ __d(
       (l.getExportHeaders = _),
       (l.getExportRow = f),
       (l.getCustomFieldExportColumns = g),
-      (l.getExportColumnById = C),
-      (l.getVisibleExportColumns = v),
-      (l.getVisibleExportColumnsWithCustomFields = S));
+      (l.getExportColumnById = v),
+      (l.getVisibleExportColumns = R),
+      (l.getVisibleExportColumnsWithCustomFields = L));
   },
   226,
 );

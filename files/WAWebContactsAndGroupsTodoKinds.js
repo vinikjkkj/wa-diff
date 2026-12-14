@@ -36,6 +36,7 @@ __d(
         "restrictedChats",
         "newMedia",
         "mediaAlbum",
+        "personMediaAlbum",
         "pollResults",
         "openPoll",
         "saveContact",
@@ -44,22 +45,25 @@ __d(
       _ = new Set(["joinRequests", "groupSuggestions"]);
     function f(e) {
       return [].concat(e).sort(function (e, t) {
-        return m.indexOf(e.kind) - m.indexOf(t.kind);
+        return g(e.kind) - g(t.kind);
       });
     }
-    function g(e, t) {
+    function g(e) {
+      return m.indexOf(e === "personMediaAlbum" ? "mediaAlbum" : e);
+    }
+    function h(e, t) {
       return (
         t === void 0 && (t = "current"),
         t === "current"
-          ? y(e, u, D)
+          ? C(e, u, x)
           : t === "fixed"
-            ? y(e, c, x)
+            ? C(e, c, $)
             : t === "sectionsByRecency"
-              ? C(e)
+              ? b(e)
               : t === "feed"
-                ? v(e)
+                ? S(e)
                 : t === "previewByType"
-                  ? S(e)
+                  ? R(e)
                   : (function () {
                       throw Error(
                         "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
@@ -68,10 +72,10 @@ __d(
                     })()
       );
     }
-    function h(e) {
+    function y(e) {
       return _.has(e);
     }
-    function y(e, t, n) {
+    function C(e, t, n) {
       return t
         .map(function (t) {
           return {
@@ -86,16 +90,16 @@ __d(
           return t.length > 0;
         });
     }
-    function C(e) {
-      return y(I(e), c, x).sort(function (e, t) {
-        return b(e.section) - b(t.section) || T(e.items[0], t.items[0]);
+    function b(e) {
+      return C(T(e), c, $).sort(function (e, t) {
+        return v(e.section) - v(t.section) || D(e.items[0], t.items[0]);
       });
     }
-    function b(e) {
+    function v(e) {
       return e === "joinRequests" ? -1 : e === "media" ? 1 : 0;
     }
-    function v(e) {
-      var t = I(e),
+    function S(e) {
+      var t = T(e),
         n = [
           {
             items: t.filter(function (e) {
@@ -117,20 +121,20 @@ __d(
         return t.length > 0;
       });
     }
-    function S(e) {
-      var t = I(e),
+    function R(e) {
+      var t = T(e),
         n = t
           .filter(function (e) {
             var t = e.kind;
             return t !== "joinRequests";
           })
           .sort(function (e, t) {
-            return L(e.kind) - L(t.kind) || E(e, t);
+            return E(e.kind) - E(t.kind) || k(e, t);
           }),
         o = r("compactMap")(p, function (e) {
           return n.find(function (t) {
             var n = t.kind;
-            return R(n) === e;
+            return L(n) === e;
           });
         }),
         a = [].concat(
@@ -155,8 +159,8 @@ __d(
         return t.length > 0;
       });
     }
-    function R(e) {
-      return e === "mediaAlbum" || e === "newMedia"
+    function L(e) {
+      return e === "mediaAlbum" || e === "personMediaAlbum" || e === "newMedia"
         ? "media"
         : e === "birthday"
           ? "birthdays"
@@ -166,7 +170,7 @@ __d(
               ? "events"
               : null;
     }
-    function L(e) {
+    function E(e) {
       return (function (e) {
         if (e === "media") return 0;
         if (e === "birthdays") return 1;
@@ -177,33 +181,33 @@ __d(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
             e,
         );
-      })(R(e));
+      })(L(e));
     }
-    function E(e, t) {
-      if (R(e.kind) !== "events" || R(t.kind) !== "events") return 0;
-      var n = k(e) - k(t);
+    function k(e, t) {
+      if (L(e.kind) !== "events" || L(t.kind) !== "events") return 0;
+      var n = I(e) - I(t);
       return n !== 0 || e.startTime == null || t.startTime == null
         ? n
         : e.kind === "event"
           ? e.startTime - t.startTime
           : t.startTime - e.startTime;
     }
-    function k(e) {
+    function I(e) {
       var t = e.kind,
         n = e.startTime;
       return n == null ? 2 : t === "event" ? 0 : 1;
     }
-    function I(e) {
-      return [].concat(e).sort(T);
+    function T(e) {
+      return [].concat(e).sort(D);
     }
-    function T(e, t) {
+    function D(e, t) {
       var n, r;
       return (
         ((n = t.time) != null ? n : -1 / 0) -
           ((r = e.time) != null ? r : -1 / 0) || 0
       );
     }
-    function D(e) {
+    function x(e) {
       return e === "joinRequests"
         ? "joinRequests"
         : e === "birthday"
@@ -221,7 +225,7 @@ __d(
                 ? "polls"
                 : e === "saveContact"
                   ? "suggestedContacts"
-                  : e === "mediaAlbum"
+                  : e === "mediaAlbum" || e === "personMediaAlbum"
                     ? "media"
                     : (function () {
                         throw Error(
@@ -230,19 +234,19 @@ __d(
                         );
                       })();
     }
-    function x(e) {
+    function $(e) {
       return e === "newMedia"
         ? "media"
         : e === "restrictedChats"
           ? "restrictedChats"
-          : D(e);
+          : x(e);
     }
     ((l.TODO_SECTION_ORDER = u),
       (l.TODO_ORDERS = d),
       (l.TODO_KIND_ORDER = m),
       (l.sortTodoItems = f),
-      (l.groupTodoItemsBySection = g),
-      (l.isTodoDecisionKind = h));
+      (l.groupTodoItemsBySection = h),
+      (l.isTodoDecisionKind = y));
   },
   98,
 );

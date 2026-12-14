@@ -1,6 +1,10 @@
 __d(
   "WAWebUserMessageSendReporterFrontendDeps",
-  ["WAWebFrontendWamBotProfile", "WAWebMessageSendReporterFrontendDeps"],
+  [
+    "WAWebChatThreadLogging",
+    "WAWebFrontendWamBotProfile",
+    "WAWebMessageSendReporterFrontendDeps",
+  ],
   function (t, n, r, o, a, i, l) {
     var e = babelHelpers.extends(
       {},
@@ -9,6 +13,7 @@ __d(
       {
         getWamBotProfile: o("WAWebFrontendWamBotProfile")
           .getFrontendWamBotProfile,
+        getMessageKeyHash: o("WAWebChatThreadLogging").getMessageIDHMAC,
       },
     );
     l.USER_MESSAGE_SEND_REPORTER_FRONTEND_DEPS = e;

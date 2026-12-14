@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WATimeUtils",
+    "WAWebLidMigrationUtils",
     "WAWebSchemaGroupInviteV4",
     "WAWebUserUtils",
     "WAWebWidFactory",
@@ -25,44 +26,64 @@ __d(
         n = e.from,
         r = e.groupId,
         a = e.to,
-        i = await o("WAWebSchemaGroupInviteV4")
-          .getGroupInviteV4Table()
-          .equals(["from", "to", "groupId"], [n, a, r])
-          .then(function (e) {
-            return e.filter(function (e) {
-              return !e.expired && e.expiration <= t;
+        i = h(),
+        l = i.some(function (e) {
+          return e.toString() === n;
+        })
+          ? _(a)
+          : null,
+        s = l == null ? [[n], [a]] : [C(i), C(y(l))],
+        u = s[0],
+        c = s[1],
+        d = await Promise.all(
+          u.flatMap(function (e) {
+            return c.map(function (t) {
+              return o("WAWebSchemaGroupInviteV4")
+                .getGroupInviteV4Table()
+                .equals(["from", "to", "groupId"], [e, t, r]);
             });
-          });
+          }),
+        ),
+        m = b(d.flat()).filter(function (e) {
+          return !e.expired && e.expiration <= t;
+        });
       return (
         await o("WAWebSchemaGroupInviteV4")
           .getGroupInviteV4Table()
           .bulkCreateOrReplace(
-            i.map(function (e) {
+            m.map(function (e) {
               return babelHelpers.extends({}, e, { expired: !0 });
             }),
           ),
-        i
+        m
       );
     }
-    function d(e) {
-      return _(e).then(function (e) {
-        return e.flatMap(function (e) {
-          var t = e.expiration,
-            n = e.to,
-            r = p(n);
-          return r == null ? [] : [{ expiration: t, to: r }];
-        });
-      });
+    async function d(e) {
+      var t = o("WATimeUtils").unixTime(),
+        n = await f(e);
+      return g(
+        n.filter(function (e) {
+          return !e.expired && t <= e.expiration;
+        }),
+      );
     }
-    function m(e) {
-      return _(e).then(function (e) {
+    async function m(e, t) {
+      var n = await f(e);
+      return g(
+        n.filter(function (e) {
+          return !e.expired && e.expiration > t;
+        }),
+      );
+    }
+    function p(e) {
+      return d(e).then(function (e) {
         return e.map(function (e) {
           var t = e.to;
-          return t;
+          return t.toString();
         });
       });
     }
-    function p(t) {
+    function _(t) {
       try {
         var n = o("WAWebWidFactory").createWid(t);
         return n.isUser() ? o("WAWebWidFactory").asUserWidOrThrow(n) : null;
@@ -81,22 +102,69 @@ __d(
         );
       }
     }
-    function _(e) {
-      var t = o("WAWebUserUtils").getMeLidUserOrThrow().toString();
-      return o("WAWebSchemaGroupInviteV4")
-        .getGroupInviteV4Table()
-        .equals(["from", "groupId"], [t, e.toString()])
-        .then(function (e) {
-          return e.filter(function (e) {
-            return !e.expired && o("WATimeUtils").unixTime() <= e.expiration;
-          });
-        });
+    async function f(e) {
+      var t = await Promise.all(
+        h().map(function (t) {
+          return o("WAWebSchemaGroupInviteV4")
+            .getGroupInviteV4Table()
+            .equals(["from", "groupId"], [t.toString(), e.toString()]);
+        }),
+      );
+      return b(t.flat());
+    }
+    function g(e) {
+      var t = new Map();
+      return (
+        e.forEach(function (e) {
+          var n,
+            r,
+            a,
+            i = e.expiration,
+            l = e.to,
+            s = _(l);
+          if (s != null) {
+            var u =
+              (n = o("WAWebLidMigrationUtils").toUserLid(s)) != null ? n : s;
+            i >
+              ((r = (a = t.get(u)) == null ? void 0 : a.expiration) != null
+                ? r
+                : -1 / 0) && t.set(u, { expiration: i, to: s });
+          }
+        }),
+        Array.from(t.values())
+      );
+    }
+    function h() {
+      var e = o("WAWebUserUtils").getMaybeMePnUser(),
+        t = o("WAWebUserUtils").getMeLidUserOrThrow();
+      return e == null ? [t] : [t, e];
+    }
+    function y(e) {
+      var t = e.isLid()
+        ? o("WAWebLidMigrationUtils").toPn(e)
+        : o("WAWebLidMigrationUtils").toLid(e);
+      return t == null ? [e] : [e, t];
+    }
+    function C(e) {
+      return e.map(function (e) {
+        return e.toString();
+      });
+    }
+    function b(e) {
+      return Array.from(
+        new Map(
+          e.map(function (e) {
+            return [e.id, e];
+          }),
+        ).values(),
+      );
     }
     ((l.persistGroupInviteV4Msg = s),
       (l.persistGroupInviteV4Msgs = u),
       (l.revokeGroupInvites = c),
       (l.getPendingGroupInvitesV4DB = d),
-      (l.getPendingParticipantsDB = m));
+      (l.getRecentGroupInvitesV4DB = m),
+      (l.getPendingParticipantsDB = p));
   },
   98,
 );

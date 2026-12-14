@@ -3,6 +3,7 @@ __d(
   [
     "WAWebCustomerManagerCustomFieldLabels",
     "WAWebCustomerManagerCustomerProfileDecoders",
+    "WAWebCustomerManagerDateFormatUtils",
   ],
   function (t, n, r, o, a, i, l) {
     "use strict";
@@ -51,19 +52,20 @@ __d(
       if (t == null) return null;
       var n = Number(t[2]) - 1,
         r = Number(t[3]),
-        o = Date.UTC(Number(t[1]), n, r),
-        a = new Date(o);
-      if (a.getUTCMonth() !== n || a.getUTCDate() !== r) return null;
-      var i =
-        s != null
-          ? s
-          : new Intl.DateTimeFormat(void 0, {
-              day: "numeric",
-              month: "short",
-              timeZone: "UTC",
-              year: "numeric",
-            });
-      return ((s = i), i.format(o));
+        a = new Date(0);
+      a.setUTCFullYear(Number(t[1]), n, r);
+      var i = a.getTime();
+      return a.getUTCMonth() !== n || a.getUTCDate() !== r
+        ? null
+        : ((s = o(
+            "WAWebCustomerManagerDateFormatUtils",
+          ).getWAWebLocaleDateFormatter(s, {
+            day: "numeric",
+            month: "short",
+            timeZone: "UTC",
+            year: "numeric",
+          })),
+          s.formatter.format(i));
     }
     function h(e) {
       if (e == null) return null;

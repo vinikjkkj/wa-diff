@@ -115,9 +115,11 @@ __d(
     }
     function _(e) {
       return (
-        o("WAWebContactsAndGroupsNewMediaRules").isNewMediaGroup(e) &&
+        o("WAWebContactsAndGroupsNewMediaRules").isNewMediaChat(e) &&
         !e.isSuspendedOrTerminated() &&
-        o("WAWebChatTrust").isChatTrustedForAutoDownload(e)
+        (e.id.isGroup()
+          ? o("WAWebChatTrust").isChatTrustedForAutoDownload(e)
+          : o("WAWebContactsAndGroupsNewMediaRules").hasNewMediaPersonTrust(e))
       );
     }
     function f(e) {

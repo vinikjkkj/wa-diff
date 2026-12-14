@@ -1,64 +1,66 @@
 __d(
   "WAWebServerLeadStageRepull",
   [
+    "WAJids",
     "WALogger",
     "WATimeUtils",
     "WAWebApplyServerLeadStageJob",
     "WAWebContactManagerCustomerProfilesQuery",
+    "WAWebContactsDbLidMigrationUtils",
     "WAWebCustomerManagerGating",
     "WAWebCustomerManagerLeadStageSyncJourneyLogger",
+    "WAWebLidAwareContactsDB",
     "WAWebUserPrefsStore",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
       s,
-      u = "WACustomerManagerLeadStageLastPull",
-      c = "WACustomerManagerLeadStageLastActive",
-      d = 3 * o("WATimeUtils").DAY_SECONDS,
-      m = new Set(["labels_syncing", "no_lead_list"]),
-      p = null,
-      _ = null;
-    function f() {
+      u,
+      c = "WACustomerManagerLeadStageLastPull",
+      d = "WACustomerManagerLeadStageLastActive",
+      m = 3 * o("WATimeUtils").DAY_SECONDS,
+      p = new Set(["labels_syncing", "no_lead_list"]),
+      _ = null,
+      f = null;
+    function g() {
       !o("WAWebCustomerManagerGating").customerManagerEnabled() ||
-        p != null ||
-        (h(),
-        (p = self.setInterval(function () {
-          h();
+        _ != null ||
+        (y(),
+        (_ = self.setInterval(function () {
+          y();
         }, o("WATimeUtils").HOUR_MILLISECONDS)));
     }
-    function g(e) {
+    function h(e) {
       return (
-        _ == null &&
-          (_ = C(e).finally(function () {
-            _ = null;
+        f == null &&
+          (f = b(e).finally(function () {
+            f = null;
           })),
-        _
+        f
       );
     }
-    async function h() {
+    async function y() {
       var e = o("WATimeUtils").unixTime(),
-        t = v(c);
-      (r("WAWebUserPrefsStore").setUser(c, e),
+        t = L(d);
+      (r("WAWebUserPrefsStore").setUser(d, e),
         !(
-          !o("WAWebCustomerManagerGating").customerManagerEnabled() || !y(e, t)
-        ) && (await g("timed")));
+          !o("WAWebCustomerManagerGating").customerManagerEnabled() || !C(e, t)
+        ) && (await h("timed")));
     }
-    function y(e, t) {
-      var n = v(u);
+    function C(e, t) {
+      var n = L(c);
       return (
         n == null ||
-        e - n > d ||
+        e - n > m ||
         (t != null && e - t > o("WATimeUtils").DAY_SECONDS)
       );
     }
-    async function C(t) {
+    async function b(t) {
       var n = o("WATimeUtils").unixTime(),
         a = o("WATimeUtils").monotonicTime();
       try {
-        var i = await o(
-          "WAWebContactManagerCustomerProfilesQuery",
-        ).fetchCompleteCustomerProfileRecords();
+        var i = await v();
         if (i == null) {
           o(
             "WAWebCustomerManagerLeadStageSyncJourneyLogger",
@@ -71,7 +73,7 @@ __d(
           });
           return;
         }
-        var l = await b(i);
+        var l = await R(i);
         if (
           (o("WALogger").LOG(
             e ||
@@ -91,11 +93,11 @@ __d(
             trigger: t,
           }),
           l.some(function (e) {
-            return m.has(e);
+            return p.has(e);
           }))
         )
           return;
-        r("WAWebUserPrefsStore").setUser(u, n);
+        r("WAWebUserPrefsStore").setUser(c, n);
       } catch (e) {
         (o("WALogger")
           .WARN(
@@ -116,32 +118,68 @@ __d(
           }));
       }
     }
-    function b(e) {
+    async function v() {
+      var e = o(
+          "WAWebContactsDbLidMigrationUtils",
+        ).maybeReplacePhoneNumbersWithLatestLids(
+          (await r("WAWebLidAwareContactsDB").all()).map(function (e) {
+            return e.id;
+          }),
+        ),
+        t = [];
+      for (var n of new Set(e)) {
+        var a = o("WAJids").validateLidUserJid(n);
+        a != null && t.push(a);
+      }
+      return t.length === 0 ? null : S(t, 0, []);
+    }
+    async function S(e, t, n) {
+      if (t >= e.length) return n;
+      var r =
+          t +
+          o("WAWebContactManagerCustomerProfilesQuery")
+            .MAX_COMPLETE_PROFILE_RECORDS,
+        a = await o(
+          "WAWebContactManagerCustomerProfilesQuery",
+        ).fetchCompleteCustomerProfileRecords({ candidateLids: e.slice(t, r) });
+      return a == null ? null : (n.push.apply(n, a), S(e, r, n));
+    }
+    function R(e) {
       var t = [];
       for (var n of e) {
-        var r = n.chatJid,
-          a = n.leadStage;
-        a != null &&
+        var a = n.chatJid,
+          i = n.leadStage;
+        i != null &&
           t.push(
             o("WAWebApplyServerLeadStageJob")
               .applyServerLeadStageJob({
-                threadLid: String(r),
-                leadStageId: String(a),
+                threadLid: String(a),
+                leadStageId: String(i),
               })
-              .catch(function () {
-                return "failed";
+              .catch(function (e) {
+                return (
+                  o("WALogger").WARN(
+                    u ||
+                      (u = babelHelpers.taggedTemplateLiteralLoose([
+                        "[customer_manager] lead stage re-pull apply failed: ",
+                        "",
+                      ])),
+                    r("getErrorSafe")(e).name,
+                  ),
+                  "failed"
+                );
               }),
           );
       }
       return Promise.all(t);
     }
-    function v(e) {
+    function L(e) {
       var t = r("WAWebUserPrefsStore").getUser(e);
       return typeof t == "number" ? t : null;
     }
-    ((l.startServerLeadStageRepull = f),
-      (l.repullServerLeadStages = g),
-      (l.maybeRepullServerLeadStages = h));
+    ((l.startServerLeadStageRepull = g),
+      (l.repullServerLeadStages = h),
+      (l.maybeRepullServerLeadStages = y));
   },
   98,
 );

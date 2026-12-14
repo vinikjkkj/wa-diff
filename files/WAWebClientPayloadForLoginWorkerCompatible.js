@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WAWebClientPayload",
+    "WAWebLoginTimings",
     "WAWebRegisterPassiveTasksForConnectWorkerCompatible",
   ],
   function (t, n, r, o, a, i, l) {
@@ -17,7 +18,8 @@ __d(
       return u != null ? u.prepareClientPayloadForLogin({ pull: t }) : m(t);
     }
     async function m(t) {
-      var n = self.performance.now();
+      var n = o("WAWebLoginTimings").crossRealmNow(),
+        r = self.performance.now();
       (await o(
         "WAWebRegisterPassiveTasksForConnectWorkerCompatible",
       ).registerPassiveTasksForConnect(),
@@ -28,15 +30,15 @@ __d(
                 "[comms] getClientPayloadForLogin reg passive tasks ",
                 "ms",
               ])),
-            Math.ceil(self.performance.now() - n),
+            Math.ceil(self.performance.now() - r),
           )
           .tags("launch-socket-chat"));
-      var r = await o(
+      var a = await o(
           "WAWebRegisterPassiveTasksForConnectWorkerCompatible",
         ).shouldConnectAsPassiveMode(),
-        a = self.performance.now(),
-        i = await o("WAWebClientPayload").getClientPayloadForLogin({
-          passive: r,
+        i = self.performance.now(),
+        l = await o("WAWebClientPayload").getClientPayloadForLogin({
+          passive: a,
           pull: t,
         });
       return (
@@ -47,10 +49,17 @@ __d(
                 "[comms] getClientPayloadForLogin generated payload in ",
                 "ms",
               ])),
-            Math.ceil(self.performance.now() - a),
+            Math.ceil(self.performance.now() - i),
           )
           .tags("launch-socket-chat"),
-        { passive: r, payload: i }
+        {
+          passive: a,
+          payload: l,
+          timing: {
+            mainReceivedAt: n,
+            mainDoneAt: o("WAWebLoginTimings").crossRealmNow(),
+          },
+        }
       );
     }
     ((l.setInstance = c), (l.prepareClientPayloadForLogin = d));

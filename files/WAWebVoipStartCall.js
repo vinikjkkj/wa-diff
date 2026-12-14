@@ -40,6 +40,7 @@ __d(
     "WAWebVoipCallIdProvider",
     "WAWebVoipCancelOutgoingCall",
     "WAWebVoipDeferredBootLogging",
+    "WAWebVoipDeferredJoinAccept",
     "WAWebVoipGatingUtils",
     "WAWebVoipInitEventEmitter",
     "WAWebVoipJoinVoiceChat",
@@ -1264,13 +1265,14 @@ __d(
         n,
         a = e.callId,
         i = e.chat,
-        l = e.isDeviceSwitch,
-        u = l === void 0 ? !1 : l,
-        c = e.isVideo,
-        d = e.joinAndAccept,
-        m = d === void 0 ? !1 : d,
-        p = e.lobbyEntryPoint,
-        _ = p === void 0 ? 0 : p;
+        l = e.directJoinSurface,
+        u = e.isDeviceSwitch,
+        c = u === void 0 ? !1 : u,
+        d = e.isVideo,
+        m = e.joinAndAccept,
+        p = m === void 0 ? !1 : m,
+        _ = e.lobbyEntryPoint,
+        f = _ === void 0 ? 0 : _;
       if (
         !o("WAWebShouldShowCallButtons").refusesRestrictedChatCall(
           i,
@@ -1280,11 +1282,19 @@ __d(
       ) {
         (o("WAWebVoipActivityTracker").startActivityTracking(),
           o("WAWebVoipActivityTracker").startUiActivityTracking());
-        var f = o("WAWebVoipTransferredGroupCallJoin").getGroupCallIdToJoin(a),
-          g = await o(
+        var g = o("WAWebVoipTransferredGroupCallJoin").getGroupCallIdToJoin(a),
+          h = o("WAWebVoipDeferredJoinAccept").planJoinAccept({
+            directJoinSurface: l,
+            isDeviceSwitch: c,
+            joinAndAccept: p,
+            ongoingCall: o(
+              "WAWebVoipOngoingCallCollection",
+            ).WAWebVoipOngoingCallCollection.getByCallId(a),
+          }),
+          y = await o(
             "WAWebVoipOngoingCallJoinDevices",
-          ).checkOngoingCallJoinDevices(f, c, m);
-        if (g == null) {
+          ).checkOngoingCallJoinDevices(g, d, h.skipsLobby);
+        if (y == null) {
           o("WAWebVoipActivityTracker").clearAllActivityTracking();
           return;
         }
@@ -1292,15 +1302,15 @@ __d(
           r("WAWebEnvironment").isWindows &&
           !o("WAWebVoipGatingUtils").isWinHybridPlusEnabled()
         ) {
-          var h,
-            y =
+          var C,
+            b =
               J == null ||
-              (h = J(
+              (C = J(
                 r("WAWebWindowsHybridBridgeInitiator").WAWebVoipStartCall,
               )) == null
                 ? void 0
-                : h.voip;
-          if (y == null) {
+                : C.voip;
+          if (b == null) {
             (o("WALogger")
               .LOG(
                 D ||
@@ -1313,7 +1323,7 @@ __d(
             return;
           }
           if (
-            !("joinOngoingCall" in y) ||
+            !("joinOngoingCall" in b) ||
             (o("WAWebBuildConstants").WINDOWS_BUILD != null &&
               o("WAWebBuildConstants").WINDOWS_BUILD.startsWith("2511")) ||
             (o("WAWebBuildConstants").WINDOWS_BUILD != null &&
@@ -1341,10 +1351,10 @@ __d(
             return;
           }
         }
-        var C = o(
+        var v = o(
           "WAWebVoipOngoingCallCollection",
         ).WAWebVoipOngoingCallCollection.getByCallId(a);
-        if (C == null) {
+        if (v == null) {
           (o("WALogger")
             .LOG(
               $ ||
@@ -1357,7 +1367,7 @@ __d(
             .color(K),
             o("WAWebVoipActivityTracker").clearAllActivityTracking());
           return;
-        } else if (C.callCreator == null) {
+        } else if (v.callCreator == null) {
           (o("WALogger")
             .LOG(
               P ||
@@ -1388,73 +1398,80 @@ __d(
           o("WAWebVoipActivityTracker").trackUiActivity(
             o("WAWebVoipActivityTracker").VoipUiActivity.USER_JOIN_ONGOING_CALL,
           ));
-        var b = C.isVoiceChat === !0,
-          v = b
+        var S = v.isVoiceChat === !0,
+          R = S
             ? o("WAWebVoipJoinVoiceChat").getVoiceChatJoinParticipants(
-                (t = C.callParticipants) != null ? t : [],
-                C.callCreator,
+                (t = v.callParticipants) != null ? t : [],
+                v.callCreator,
               )
-            : (n = C.callParticipants) != null
+            : (n = v.callParticipants) != null
               ? n
               : [],
-          S = v
-            .map(function (e) {
-              var t = o("WAWebLidMigrationUtils").toPn(e.participant);
-              return (
-                t == null &&
-                  o("WALogger")
-                    .ERROR(
-                      M ||
-                        (M = babelHelpers.taggedTemplateLiteralLoose([
-                          "voip: joinOngoingWAWebVoipGroupCallPN: participant dropped - toPn() returned null",
-                        ])),
-                    )
-                    .sendLogs(
-                      "voip: StartPNCall: group join participant toPn failed",
-                    ),
-                t
+          L = R.map(function (e) {
+            var t = o("WAWebLidMigrationUtils").toPn(e.participant);
+            return (
+              t == null &&
+                o("WALogger")
+                  .ERROR(
+                    M ||
+                      (M = babelHelpers.taggedTemplateLiteralLoose([
+                        "voip: joinOngoingWAWebVoipGroupCallPN: participant dropped - toPn() returned null",
+                      ])),
+                  )
+                  .sendLogs(
+                    "voip: StartPNCall: group join participant toPn failed",
+                  ),
+              t
+            );
+          }).filter(function (e) {
+            return e != null && !o("WAWebUserUtils").isMeAccount(e);
+          }),
+          E = await se({ isGroup: !0, isJoin: !0, isVideo: d });
+        if (E.status !== "not_ready") {
+          var k = E.abortController.signal;
+          k.addEventListener(
+            "abort",
+            function () {
+              return o("WAWebVoipDeferredJoinAccept").cancelDeferredJoinAccept(
+                g,
               );
-            })
-            .filter(function (e) {
-              return e != null && !o("WAWebUserUtils").isMeAccount(e);
-            }),
-          R = await se({ isGroup: !0, isJoin: !0, isVideo: c });
-        if (R.status !== "not_ready") {
-          var L = R.abortController.signal,
-            E = Promise.all([
-              o("WAWebVoipStackInterface").getVoipStackInterface(),
-              Pe(S, !0),
-              ae(
-                o("WAWebVoipUiLoadable").requireBundle,
-                "voip-join-group-call-preload-ui",
-              ),
-              c
-                ? ae(
-                    o("WAWebVoipUiVideoCallLoadable").requireBundle,
-                    "voip-join-group-call-preload-video",
-                  )
-                : void 0,
-              c
-                ? ae(
-                    o("WAWebVoipUiVideoGroupCallLoadable").requireBundle,
-                    "voip-join-group-call-preload-video-group",
-                  )
-                : void 0,
-            ]);
-          E.catch(r("WAWebNoop"));
+            },
+            { once: !0 },
+          );
+          var I = Promise.all([
+            o("WAWebVoipStackInterface").getVoipStackInterface(),
+            Pe(L, !0),
+            ae(
+              o("WAWebVoipUiLoadable").requireBundle,
+              "voip-join-group-call-preload-ui",
+            ),
+            d
+              ? ae(
+                  o("WAWebVoipUiVideoCallLoadable").requireBundle,
+                  "voip-join-group-call-preload-video",
+                )
+              : void 0,
+            d
+              ? ae(
+                  o("WAWebVoipUiVideoGroupCallLoadable").requireBundle,
+                  "voip-join-group-call-preload-video-group",
+                )
+              : void 0,
+          ]);
+          I.catch(r("WAWebNoop"));
           try {
-            var k = await r("WAPromiseRaceAbort")(E, L),
-              I = k[0],
-              T = k[1],
-              O = T.gcDeviceJidsCsv,
-              B = T.gcUserJids,
-              W = T.gcUserPnJids;
+            var T = await r("WAPromiseRaceAbort")(I, k),
+              O = T[0],
+              B = T[1],
+              W = B.gcDeviceJidsCsv,
+              q = B.gcUserJids,
+              U = B.gcUserPnJids;
             await Promise.all(
-              B.map(function (e) {
+              q.map(function (e) {
                 return o("WAWebSendTcTokenChatAction").sendTcToken(e);
               }),
             );
-            var q = i.id.isGroup() ? i.id.toString({ legacy: !0 }) : "";
+            var V = i.id.isGroup() ? i.id.toString({ legacy: !0 }) : "";
             if (
               (o("WALogger")
                 .LOG(
@@ -1463,10 +1480,10 @@ __d(
                       "voip: startWAWebVoipGroupCallPN: groupJid: ",
                       "",
                     ])),
-                  q,
+                  V,
                 )
                 .color(K),
-              L.aborted)
+              k.aborted)
             ) {
               o("WALogger")
                 .LOG(
@@ -1480,61 +1497,68 @@ __d(
             }
             (o("WAWebCoreActionsODS").logCallGroupJoin(),
               o("WAWebVoipTransferredGroupCallJoin").mapJoinedSegmentToRootCall(
-                C,
+                v,
               ));
-            var U = r("nullthrows")(C.callCreator).toString({
+            var H = r("nullthrows")(v.callCreator).toString({
                 legacy: !0,
                 formatIncludeDevice: !0,
               }),
-              V = W.map(function (e) {
+              G = U.map(function (e) {
                 var t;
                 return (t = e == null ? void 0 : e.toString({ legacy: !0 })) !=
                   null
                   ? t
                   : "";
               }),
-              H = B.map(function (e) {
+              z = q.map(function (e) {
                 return e.toString({ legacy: !0 });
               });
-            if (b)
+            if (S)
               await o("WAWebVoipJoinVoiceChat").joinOngoingVoiceChat({
-                callCreatorJid: U,
-                callId: f,
+                callCreatorJid: H,
+                callId: g,
                 chat: i,
-                groupParticipantsDeviceJidsCsv: O,
-                groupParticipantsLidUserJid: H,
-                groupParticipantsPnUserJid: V,
-                isDeviceSwitch: u,
-                lobbyEntryPoint: _,
-                signal: L,
-                voipStackInterface: I,
+                groupParticipantsDeviceJidsCsv: W,
+                groupParticipantsLidUserJid: z,
+                groupParticipantsPnUserJid: G,
+                isDeviceSwitch: c,
+                lobbyEntryPoint: f,
+                signal: k,
+                voipStackInterface: O,
               });
             else {
-              var G;
-              await (I == null
+              var Q;
+              await (O == null
                 ? void 0
-                : I.joinOngoingCall(
-                    f,
-                    U,
-                    "",
-                    V,
+                : O.joinOngoingCall(
+                    g,
                     H,
-                    O,
-                    c,
-                    q,
+                    "",
+                    G,
+                    z,
+                    W,
+                    d,
+                    V,
                     0,
                     !0,
-                    (G = C.callLinkToken) != null ? G : "",
+                    (Q = v.callLinkToken) != null ? Q : "",
                     !1,
                     "",
-                    m,
+                    o("WAWebVoipDeferredJoinAccept").startJoinAccept(
+                      h,
+                      g,
+                      O == null ? void 0 : O.type,
+                    ),
                     i.name || i.formattedTitle,
-                    _,
-                    u,
+                    f,
+                    c,
                   ));
             }
           } catch (e) {
-            if (L.aborted) {
+            if (
+              (o("WAWebVoipDeferredJoinAccept").cancelDeferredJoinAccept(g),
+              k.aborted)
+            ) {
               o("WALogger")
                 .LOG(
                   F ||
@@ -1550,7 +1574,7 @@ __d(
               e
             );
           }
-          g.afterJoin();
+          y.afterJoin();
         }
       }
     }

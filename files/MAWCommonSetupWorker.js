@@ -71,13 +71,9 @@ __d(
               )));
             var a = n("cr:19394");
             a != null &&
-              (r("gkx")("7156")
-                ? (u || (u = o("JSScheduler"))).scheduleNormalPriCallback(
-                    function () {
-                      return a.warm();
-                    },
-                  )
-                : (u || (u = o("JSScheduler"))).scheduleSpeculativeCallback(
+              (r("gkx")("6393")
+                ? a.warm()
+                : (u || (u = o("JSScheduler"))).scheduleNormalPriCallback(
                     function () {
                       return a.warm();
                     },

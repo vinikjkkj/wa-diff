@@ -300,23 +300,16 @@ __d(
       }
     }
     function z() {
-      var e = o("WebWorkerV4DedicatedTierOnePreload").getTierOnePreloadRecord();
-      if (!(_ == null || e == null)) {
-        (O({
-          worker_t1_preload_high_priority: e.highPriority,
-          worker_t1_preload_markup: e.markup,
-          worker_t1_preload_markup_fallback: e.markupFallback,
-        }),
-          I("worker_t1_preload_inserted", {
-            timestamp: Math.floor(e.insertedAt),
-          }));
-        var t = j(e.srcs);
-        t != null &&
+      if (_ != null) {
+        var e = j(
+          o("WebWorkerV4DedicatedTierOnePreload").getTierOnePreloadSrcs(),
+        );
+        e != null &&
           (I("worker_t1_preload_requested", {
-            timestamp: Math.floor(t.allRequestedAt),
+            timestamp: Math.floor(e.allRequestedAt),
           }),
           I("worker_t1_preload_loaded", {
-            timestamp: Math.floor(t.allLoadedAt),
+            timestamp: Math.floor(e.allLoadedAt),
           }));
       }
     }

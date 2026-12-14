@@ -829,6 +829,12 @@ __d(
           required: !1,
           defaultValue: !1,
         },
+        ads_slider_page_id: {
+          type: "String",
+          flowType: "?string",
+          customType: "String",
+          required: !1,
+        },
         reviewMode: {
           type: "String",
           flowType: "?boolean",

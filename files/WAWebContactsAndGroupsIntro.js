@@ -14,24 +14,24 @@ __d(
     var e,
       s,
       u = "WAContactsAndGroupsIntroSeen",
-      c = !0;
+      c = !1;
     function d() {
       if (!_()) return !1;
-      var e = r("WAWebUserPrefsStore").getUser(u) === !0,
-        t = o("WAWebUserPrefsNuxPreferences").nuxExistsInNuxSync(
-          o("WAWebNux").NuxSyncKey.WEB_CONTACTS_AND_GROUPS_INTRO,
-        );
+      var e = o("WAWebUserPrefsNuxPreferences").nuxExistsInNuxSync(
+        o("WAWebNux").NuxSyncKey.WEB_CONTACTS_AND_GROUPS_INTRO,
+      );
+      e || p();
+      var t = r("WAWebUserPrefsStore").getUser(u) === !0;
       return (
-        t || p(),
-        e || t
-          ? (r("WAWebUserPrefsStore").setUser(u, !0), !1)
-          : (r("WAWebUserPrefsStore").setUser(u, !0),
-            m(
+        r("WAWebUserPrefsStore").setUser(u, !0),
+        t || e
+          ? !1
+          : m(
               o(
                 "WAWebContactsAndGroupsLastSeen",
               ).getContactsAndGroupsLastSeenBeforeThisVisit() > 0,
               c,
-            ))
+            )
       );
     }
     function m(e, t) {

@@ -34,14 +34,15 @@ __d(
       }
       c();
     }
-    function c(e) {
-      var t = o("WDSDialogBridge").openWDSDialogWithLifetime(
+    function c(e, t) {
+      var n = o("WDSDialogBridge").openWDSDialogWithLifetime(
         s.jsx(
           o("WAWebHatchApprovalReviewDialogLoadable")
             .WAWebHatchApprovalReviewDialogLoadable,
           {
+            initialReviewingId: t,
             onClose: function () {
-              return t.close();
+              return n.close();
             },
             savedLogin: e,
           },

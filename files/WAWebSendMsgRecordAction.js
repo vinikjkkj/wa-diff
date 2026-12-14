@@ -3,6 +3,7 @@ __d(
   [
     "WAErrors",
     "WAFilteredCatch",
+    "WAJobOrchestratorTypes",
     "WALogger",
     "WATimeUtils",
     "WAWebAck",
@@ -199,7 +200,9 @@ __d(
         g = l.remote;
       r("WAWebWid").isGroup(g) &&
         (await N(e, "group_metadata_failure", function () {
-          return r("WAWebGroupMetadataCollection").find(g);
+          return r("WAWebGroupMetadataCollection").find(g, {
+            queryPriority: o("WAJobOrchestratorTypes").JobPriority.UI_ACTION,
+          });
         }));
       var h =
           a.type === o("WAWebMsgType").MSG_TYPE.PROTOCOL &&

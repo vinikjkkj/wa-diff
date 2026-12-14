@@ -60,6 +60,7 @@ __d(
           {
             cause: "cvm_downgrade_refused",
             detail: "The refetched VM is not confidential",
+            dialDiagnostics: m.dialDiagnostics,
           }
         );
       b(_.credentials);

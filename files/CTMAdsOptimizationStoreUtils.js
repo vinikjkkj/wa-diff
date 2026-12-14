@@ -1,6 +1,7 @@
 __d(
   "CTMAdsOptimizationStoreUtils",
   [
+    "AdCampaignDestination",
     "AdsPageStore",
     "CtxAdvertiserQeHbtExposureFalcoEvent",
     "CurrentAdAccount",
@@ -88,7 +89,28 @@ __d(
         : ((n = i == null ? void 0 : i.includes("tier2")) != null ? n : !1) ||
             ((o = i == null ? void 0 : i.includes("tier3")) != null ? o : !1);
     }
-    function m(e) {
+    var m = "ctx_restricted_data_suppressed";
+    function p(e) {
+      var t,
+        n,
+        o =
+          e != null
+            ? (t = r("AdsPageStore").getLoadObject(e)) == null
+              ? void 0
+              : t.getValue()
+            : null;
+      return (o == null || (n = o.ctx_default_optimization_goal_configs) == null
+        ? void 0
+        : n.some(function (e) {
+            return (
+              e.destination_type === r("AdCampaignDestination").MESSENGER &&
+              e.defaulting_source === m
+            );
+          })) === !0
+        ? !1
+        : _(e);
+    }
+    function _(e) {
       var t,
         n =
           e != null
@@ -119,7 +141,7 @@ __d(
       }
       return !1;
     }
-    function p(e, t) {
+    function f(e, t) {
       var n = r("gkx")("15923");
       if (n) {
         var o = r("gkx")("23790");
@@ -146,7 +168,7 @@ __d(
           !1
         );
     }
-    function _(e) {
+    function g(e) {
       if (e === !0) {
         var t = r("qex")._("2781") === !0,
           n = r("gkx")("28743");
@@ -156,7 +178,7 @@ __d(
         a = r("gkx")("28744");
       return o || a;
     }
-    function f(e) {
+    function h(e) {
       var t,
         n,
         o =
@@ -173,10 +195,10 @@ __d(
           ? n
           : !1;
     }
-    function g(e) {
-      return h(e);
+    function y(e) {
+      return C(e);
     }
-    function h(e) {
+    function C(e) {
       if (e) {
         var t = r("gkx")("27614"),
           n = r("gkx")("11835");
@@ -205,11 +227,12 @@ __d(
         c),
       (l.getIsCTMPurchaseConversionsOptimizationGoalDFOEverywhereEligibleTier2And3Only =
         d),
-      (l.getIsPhase2PurchaseConversionsOptimizationEligible = m),
-      (l.getIsPassingCTMPurchaseOptimizationDFOEverywhereTier2QE = p),
-      (l.getIsPassingCTMPurchaseOptimizationDFOEverywhereTier2And3QE = _),
-      (l.getIsCTMPurchaseConversionsOptimizationGoalPostUCDDOEligible = f),
-      (l.getIsPassingCTMPurchaseOptimizationPostUCDDOQE = g));
+      (l.getIsLegacyPhase2PurchaseDefaultingFallbackEligible = p),
+      (l.getIsPhase2PurchaseConversionsOptimizationEligible = _),
+      (l.getIsPassingCTMPurchaseOptimizationDFOEverywhereTier2QE = f),
+      (l.getIsPassingCTMPurchaseOptimizationDFOEverywhereTier2And3QE = g),
+      (l.getIsCTMPurchaseConversionsOptimizationGoalPostUCDDOEligible = h),
+      (l.getIsPassingCTMPurchaseOptimizationPostUCDDOQE = y));
   },
   98,
 );

@@ -127,6 +127,12 @@ __d(
                 fileOrigin: n.fileOrigin,
                 forwardedFromWeb: !!t.forwardedFromWeb,
                 isViewOnce: !!t.isViewOnce,
+                getMessageKeyHash: function () {
+                  var e;
+                  return (e = t.wamMessageSendReporter) == null
+                    ? void 0
+                    : e.getMessageKeyHash();
+                },
               })
             : Promise.resolve(null);
         },
@@ -145,6 +151,12 @@ __d(
               : o("WAWebWamEnumUploadOriginType").UPLOAD_ORIGIN_TYPE.UNKNOWN,
           fileOrigin: n.fileOrigin,
           isViewOnce: !!t.isViewOnce,
+          getMessageKeyHash: function () {
+            var e;
+            return (e = t.wamMessageSendReporter) == null
+              ? void 0
+              : e.getMessageKeyHash();
+          },
           earlyUpload: n.earlyUpload,
         },
         B =

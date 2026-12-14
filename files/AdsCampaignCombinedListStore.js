@@ -2,6 +2,7 @@ __d(
   "AdsCampaignCombinedListStore",
   [
     "invariant",
+    "AdsAdObjectIDUtils",
     "AdsBaseCombinedListStore",
     "AdsCampaignDraftFragmentStore",
     "AdsCampaignGroupDraftFragmentStore",
@@ -179,6 +180,12 @@ __d(
         }),
         (a.getForAccount = function (n) {
           return t.prototype.__getFor.call(this, n, "account", n);
+        }),
+        (a.getStrongForAccount = function (t) {
+          var e = this.getForAccount(t);
+          return babelHelpers.extends({}, e, {
+            list: e.list.map(o("AdsAdObjectIDUtils").fromCampaignFBID),
+          });
         }),
         (a.__getAllDraftIDsForAccount = function (t) {
           return r("AdsCampaignDraftFragmentStore").getNewIDsFor(t);

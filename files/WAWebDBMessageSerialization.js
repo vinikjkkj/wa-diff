@@ -314,8 +314,14 @@ __d(
         ((r = o.groupHistoryIndividualMessageInfo) == null
           ? void 0
           : r.bundleMessageKey) != null &&
-          (o.groupHistoryIndividualMessageInfo.bundleMessageKey =
-            o.groupHistoryIndividualMessageInfo.bundleMessageKey.toString()),
+          (o.groupHistoryIndividualMessageInfo = babelHelpers.extends(
+            {},
+            o.groupHistoryIndividualMessageInfo,
+            {
+              bundleMessageKey:
+                o.groupHistoryIndividualMessageInfo.bundleMessageKey.toString(),
+            },
+          )),
         delete o.notifyName,
         delete o.isNewMsg,
         delete o.clearMedia,

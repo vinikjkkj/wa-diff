@@ -1,1 +1,142 @@
-__d("WAWebVoipPopoutWindowState",["WALogger","WAWebEventEmitter"],(function(t,n,r,o,a,i,l){"use strict";var e,s=new(r("WAWebEventEmitter")),u="wa-web-main";function c(t,n,r){try{var a=t==null?void 0:t.open("#",u);return a==null||a.focus(),o("WALogger").LOG(e||(e=babelHelpers.taggedTemplateLiteralLoose(["voip: [","] "," permission prompt would open in the hidden main tab; focusing it so the prompt is visible"])),n,r),a!=null}catch(e){return!1}}var d=!1,m=null,p=!1,_=!1,f=!1,g=0,h=new Set;function y(){return d}function C(e){d!==e&&(d=e,s.trigger("callActiveInPopoutChanged",{isActive:e}))}function b(){return p}function v(e){p!==e&&(p=e,s.trigger("popoutWindowOpeningChanged",{isOpening:e}))}function S(){return _}function R(e){_!==e&&(_=e,s.trigger("autoPopoutPendingChanged",{isPending:e}))}function L(){return f}function E(){f=!0}function k(){f=!1}function I(){return h.size>0}function T(){var e=g++;return h.add(e),function(){h.delete(e)}}function D(){h.clear()}function x(){if(m==null||!d)return!1;try{return!(m.document.hidden||m.innerWidth<=0||m.innerHeight<=0)}catch(e){return!1}}function $(){return m}function P(e){m=e}function N(){if(m==null)return!1;try{return!M(m)}catch(e){return!1}}function M(e){return e!=null&&typeof e=="object"&&"closed"in e&&e.closed===!0}l.WAWebVoipUiPopoutWindowEventEmitter=s,l.MAIN_WINDOW_NAME=u,l.focusMainWindowForMediaPrompt=c,l.getIsCallActiveInPopoutWindow=y,l.setIsCallActiveInPopoutWindow=C,l.getIsPopoutWindowOpening=b,l.setIsPopoutWindowOpening=v,l.getIsAutoPopoutPending=S,l.setIsAutoPopoutPending=R,l.getIsPopoutUiReady=L,l.markPopoutUiReady=E,l.resetPopoutUiReady=k,l.getIsCameraStreamReacquisitionInProgress=I,l.beginCameraStreamReacquisition=T,l.resetCameraStreamReacquisitions=D,l.getIsPopoutWindowActiveAndVisible=x,l.getPopoutWindow=$,l.setPopoutWindow=P,l.isPopoutWindowAlive=N,l.isWindowClosed=M}),98);
+__d(
+  "WAWebVoipPopoutWindowState",
+  ["WALogger", "WAWebEventEmitter"],
+  function (t, n, r, o, a, i, l) {
+    "use strict";
+    var e,
+      s = new (r("WAWebEventEmitter"))(),
+      u = "wa-web-main";
+    function c(t, n, r) {
+      var a = d(t);
+      return (
+        o("WALogger").LOG(
+          e ||
+            (e = babelHelpers.taggedTemplateLiteralLoose([
+              "voip: [",
+              "] ",
+              " permission prompt would open in the hidden main tab; focused it so the prompt is visible: ",
+              "",
+            ])),
+          n,
+          r,
+          String(a),
+        ),
+        a
+      );
+    }
+    function d(e) {
+      if (e == null) return !1;
+      try {
+        var t = e.open("", u);
+        return t == null
+          ? !1
+          : t !== window
+            ? (t.location.href === "about:blank" && t.close(), !1)
+            : (t.focus(), !0);
+      } catch (e) {
+        return !1;
+      }
+    }
+    var m = !1,
+      p = null,
+      _ = !1,
+      f = !1,
+      g = !1,
+      h = 0,
+      y = new Set();
+    function C() {
+      return m;
+    }
+    function b(e) {
+      m !== e &&
+        ((m = e), s.trigger("callActiveInPopoutChanged", { isActive: e }));
+    }
+    function v() {
+      return _;
+    }
+    function S(e) {
+      _ !== e &&
+        ((_ = e), s.trigger("popoutWindowOpeningChanged", { isOpening: e }));
+    }
+    function R() {
+      return f;
+    }
+    function L(e) {
+      f !== e &&
+        ((f = e), s.trigger("autoPopoutPendingChanged", { isPending: e }));
+    }
+    function E() {
+      return g;
+    }
+    function k() {
+      g = !0;
+    }
+    function I() {
+      g = !1;
+    }
+    function T() {
+      return y.size > 0;
+    }
+    function D() {
+      var e = h++;
+      return (
+        y.add(e),
+        function () {
+          y.delete(e);
+        }
+      );
+    }
+    function x() {
+      y.clear();
+    }
+    function $() {
+      if (p == null || !m) return !1;
+      try {
+        return !(p.document.hidden || p.innerWidth <= 0 || p.innerHeight <= 0);
+      } catch (e) {
+        return !1;
+      }
+    }
+    function P() {
+      return p;
+    }
+    function N(e) {
+      p = e;
+    }
+    function M() {
+      if (p == null) return !1;
+      try {
+        return !w(p);
+      } catch (e) {
+        return !1;
+      }
+    }
+    function w(e) {
+      return (
+        e != null && typeof e == "object" && "closed" in e && e.closed === !0
+      );
+    }
+    ((l.WAWebVoipUiPopoutWindowEventEmitter = s),
+      (l.MAIN_WINDOW_NAME = u),
+      (l.focusMainWindowForMediaPrompt = c),
+      (l.bringMainWindowForward = d),
+      (l.getIsCallActiveInPopoutWindow = C),
+      (l.setIsCallActiveInPopoutWindow = b),
+      (l.getIsPopoutWindowOpening = v),
+      (l.setIsPopoutWindowOpening = S),
+      (l.getIsAutoPopoutPending = R),
+      (l.setIsAutoPopoutPending = L),
+      (l.getIsPopoutUiReady = E),
+      (l.markPopoutUiReady = k),
+      (l.resetPopoutUiReady = I),
+      (l.getIsCameraStreamReacquisitionInProgress = T),
+      (l.beginCameraStreamReacquisition = D),
+      (l.resetCameraStreamReacquisitions = x),
+      (l.getIsPopoutWindowActiveAndVisible = $),
+      (l.getPopoutWindow = P),
+      (l.setPopoutWindow = N),
+      (l.isPopoutWindowAlive = M),
+      (l.isWindowClosed = w));
+  },
+  98,
+);

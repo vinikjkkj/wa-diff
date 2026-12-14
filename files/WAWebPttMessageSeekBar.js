@@ -20,6 +20,7 @@ __d(
         onChange: e.onSeek,
         onCommit: e.onCommit,
         disabled: e.disabled,
+        testid: e.testid,
         theme: d(e),
       });
     }

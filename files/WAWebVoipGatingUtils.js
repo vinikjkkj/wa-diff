@@ -613,6 +613,16 @@ __d(
         "web_voip_ended_call_join_guard",
       );
     }
+    var Ue = ["off", "calls_tab", "everywhere"];
+    function Ve() {
+      var e;
+      return (e =
+        Ue[
+          o("WAWebABProps").getABPropConfigValue("web_voip_direct_join_mode")
+        ]) != null
+        ? e
+        : "off";
+    }
     ((l.isWebKitBrowser = b),
       (l.shouldUsePortalModeForSafari = S),
       (l.shouldUsePortalMode = R),
@@ -679,7 +689,8 @@ __d(
       (l.isAutoPopoutVideoEnabled = Oe),
       (l.isAutoPopoutVideoBrowser = Be),
       (l.areRichCallNotificationsEnabled = We),
-      (l.isEndedCallJoinGuardEnabled = qe));
+      (l.isEndedCallJoinGuardEnabled = qe),
+      (l.getDirectJoinMode = Ve));
   },
   98,
 );

@@ -168,6 +168,7 @@ __d(
             requestTransparencyReport: !0,
             serializedTrustedNode: $,
             shouldVerifyCert: s,
+            useFizzBackend: !0,
           })),
           H(m, "session.create.complete", { sessionState: j(y) }),
           H(

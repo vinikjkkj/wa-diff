@@ -9,37 +9,33 @@ __d(
     "WAWebFavoritesSync",
     "WAWebInboxFiltersGatingUtils",
     "WAWebSyncdCoreApi",
-    "WAWebToast.react",
-    "WAWebToastManager",
+    "WDSToastImperativeHost",
     "getErrorSafe",
-    "react",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
     var e,
       u,
-      c,
-      d = c || (c = o("react")),
-      m = Promise.resolve();
-    function p(e) {
+      c = Promise.resolve();
+    function d(e) {
       return (
-        (m = m.then(function () {
-          return _(e);
+        (c = c.then(function () {
+          return m(e);
         })),
-        m
+        c
       );
     }
-    async function _(t) {
+    async function m(t) {
       if (o("WAWebInboxFiltersGatingUtils").inboxFavoritesEnabled()) {
         var n = null;
         try {
           var a = await o("WAWebDBFavoriteDatabaseApi").getAllFavorites(),
-            i = f(a, t);
-          if (g(a, i)) return;
+            i = p(a, t);
+          if (_(a, i)) return;
           ((n = a.map(function (e) {
             return babelHelpers.extends({}, e);
           })),
-            h(i));
+            f(i));
           var l = await r("WAWebFavoritesSync").getFavoritesMutation(
             i,
             o("WATimeUtils").unixTimeMs(),
@@ -59,7 +55,7 @@ __d(
               "reorderFavorites",
             ));
         } catch (e) {
-          (n != null && h(n),
+          (n != null && f(n),
             o("WALogger")
               .ERROR(
                 u ||
@@ -69,13 +65,16 @@ __d(
               )
               .catching(r("getErrorSafe")(e))
               .sendLogs("favorites-reorder-failed"),
-            o("WAWebToastManager").ToastManager.open(
-              d.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
-            ));
+            o("WDSToastImperativeHost").showWDSToast({
+              testid: "toast-body",
+              align: "start",
+              type: "error",
+              message: s._(/*BTDS*/ ""),
+            }));
         }
       }
     }
-    function f(e, t) {
+    function p(e, t) {
       var n = new Map(
           e.map(function (e) {
             return [e.id, e];
@@ -87,7 +86,7 @@ __d(
       for (var a of n.values()) r.push({ id: a.id, orderIndex: r.length });
       return r;
     }
-    function g(e, t) {
+    function _(e, t) {
       var n = [].concat(e).sort(function (e, t) {
         return e.orderIndex - t.orderIndex;
       });
@@ -98,7 +97,7 @@ __d(
         })
       );
     }
-    function h(e) {
+    function f(e) {
       for (var t of e) {
         var n = t.id,
           r = t.orderIndex,
@@ -107,7 +106,7 @@ __d(
       }
       o("WAWebFavoriteCollection").FavoriteCollection.trigger("change");
     }
-    l.reorderFavoritesAction = p;
+    l.reorderFavoritesAction = d;
   },
   226,
 );

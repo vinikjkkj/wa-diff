@@ -10,7 +10,6 @@ __d(
     "WAWebEncryptAndSendStatusMsg",
     "WAWebLidStatusMigrationUtils",
     "WAWebMessageSendPerfReporter",
-    "WAWebMessageSendReporterFrontendDeps",
     "WAWebMessageStoreService",
     "WAWebMsgKey",
     "WAWebMsgModel",
@@ -24,6 +23,7 @@ __d(
     "WAWebStatusLoggingUtils",
     "WAWebStatusMsgDataUtils",
     "WAWebStatusPosterActionsLogger",
+    "WAWebUserMessageSendReporterFrontendDeps",
     "WAWebUserPrefsStatus",
     "WAWebUserPrefsStatusType",
     "WAWebUserUtils",
@@ -74,8 +74,8 @@ __d(
       });
       var f = o("WAWebSendMsgMetricReporter").createMsgModelMetricReporter(
         _,
-        o("WAWebMessageSendReporterFrontendDeps")
-          .MAIN_WEB_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
+        o("WAWebUserMessageSendReporterFrontendDeps")
+          .USER_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
       );
       return (
         (f.sendReporter =
@@ -156,8 +156,8 @@ __d(
       });
       var R = o("WAWebSendMsgMetricReporter").createMsgModelMetricReporter(
         b,
-        o("WAWebMessageSendReporterFrontendDeps")
-          .MAIN_WEB_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
+        o("WAWebUserMessageSendReporterFrontendDeps")
+          .USER_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
       );
       ((R.sendReporter =
         (t = R.sendReporter) != null ? t : R.createSendReporter()),

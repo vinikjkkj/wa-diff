@@ -143,18 +143,19 @@ __d(
         source: t,
       });
     }
-    function R(e, t, n) {
-      var r;
-      o("MAIBAR23LoggingUtils").logMAIBAR23Event({
-        data: c({
-          composer_id: e,
-          origin: (r = t.origin) != null ? r : "user",
-        }),
-        event: "e2e_context_chips_chip_removed",
-        itemCount: n,
-        selectedCategoryID: t.entity_type,
-        source: "composer",
-      });
+    function R(e, t, n, r) {
+      var a;
+      (r === void 0 && (r = "composer"),
+        o("MAIBAR23LoggingUtils").logMAIBAR23Event({
+          data: c({
+            composer_id: e,
+            origin: (a = t.origin) != null ? a : "user",
+          }),
+          event: "e2e_context_chips_chip_removed",
+          itemCount: n,
+          selectedCategoryID: t.entity_type,
+          source: r,
+        }));
     }
     function L(e, t, n) {
       o("MAIBAR23LoggingUtils").logMAIBAR23Event({

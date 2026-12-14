@@ -18,7 +18,7 @@ __d(
     function s() {
       return (
         o("WAWebMobilePlatforms").isSMB() &&
-        F(
+        w(
           "wa_native_ads_web_creation_rollout",
           "wa_native_ads_web_creation_dummy",
         )
@@ -51,13 +51,13 @@ __d(
     function p() {
       return !o("WAWebMobilePlatforms").isSMB() || !m()
         ? !1
-        : F(
+        : w(
             "wa_native_ads_web_add_media_rollout",
             "wa_native_ads_web_add_media_dummy",
           );
     }
     function _() {
-      return F(
+      return w(
         "ctwa_web_native_ads_catalog_media_enabled",
         "ctwa_web_native_ads_catalog_media_enabled_dummy",
       );
@@ -77,7 +77,7 @@ __d(
     function C() {
       return !h() || !(e() || s())
         ? !1
-        : F(
+        : w(
             "ctwa_web_native_ads_status_boost_enabled",
             "ctwa_web_native_ads_status_boost_enabled_dummy",
           );
@@ -91,7 +91,7 @@ __d(
     function S() {
       return !o("WAWebMobilePlatforms").isSMB() || !r("justknobx")._("5914")
         ? !1
-        : F(
+        : w(
             "wa_native_ads_web_advertise_badge_enabled",
             "wa_native_ads_web_advertise_badge_dummy_enabled",
           );
@@ -108,15 +108,12 @@ __d(
       return t > 0 && e === 1;
     }
     function L() {
-      return r("justknobx")._("5953");
-    }
-    function E() {
       return r("justknobx")._("1019");
     }
-    function k() {
+    function E() {
       return r("justknobx")._("6406");
     }
-    function I() {
+    function k() {
       return (
         o("WAWebMobilePlatforms").isSMB() &&
         o("WAWebABProps").getABPropConfigValue(
@@ -124,7 +121,7 @@ __d(
         )
       );
     }
-    function T() {
+    function I() {
       return (
         o("WAWebMobilePlatforms").isSMB() &&
         o("WAWebABProps").getABPropConfigValue(
@@ -132,27 +129,24 @@ __d(
         )
       );
     }
-    function D() {
+    function T() {
       return (
         o("WAWebMobilePlatforms").isSMB() &&
-        F(
+        w(
           "ctwa_smb_h2_2026_ofs_migration_enabled",
           "ctwa_smb_h2_2026_ofs_migration_dummy_enabled",
         )
       );
     }
-    function x() {
+    function D() {
       return r("justknobx")._("458");
     }
-    function $() {
-      return r("justknobx")._("5502");
-    }
-    function P() {
+    function x() {
       return o("WAWebABProps").getABPropConfigValue(
         "ctwa_web_native_ads_sabr_enabled",
       );
     }
-    function N() {
+    function $() {
       return (
         o("WAWebMobilePlatforms").isSMB() &&
         o("WAWebABProps").getABPropConfigValue(
@@ -160,19 +154,19 @@ __d(
         )
       );
     }
-    function M() {
+    function P() {
       return (
         o("WAWebMobilePlatforms").isSMB() &&
-        (P() ||
+        (x() ||
           o("WAWebABProps").getABPropConfigValue(
             "ctwa_web_native_ads_budget_recommendation_enabled",
           ))
       );
     }
-    function w() {
-      return P() || r("justknobx")._("1666");
+    function N() {
+      return x() || r("justknobx")._("1666");
     }
-    function A() {
+    function M() {
       var e = o("WAWebABProps")
         .getABPropConfigValue("ctwa_native_ads_inline_notice_modules")
         .split(",");
@@ -180,7 +174,7 @@ __d(
         return e.trim();
       });
     }
-    function F(e, t) {
+    function w(e, t) {
       var n = o("WAWebABProps").getABPropConfigValue(e),
         r = o("WAWebABProps").getABPropConfigValue(t);
       return n && r;
@@ -201,19 +195,17 @@ __d(
       (l.boostCreationLogsCatalogEntryPointEnabled = v),
       (l.nativeAdsWebAdvertiseBadgeEnabled = S),
       (l.nativeAdsWebAdvertiseSubcontentTestEnabled = R),
-      (l.nativeAdsLiveAdDetailsStatusTextEnabled = L),
-      (l.nativeAdsBlockRecreateNonMessagingGoalsEnabled = E),
-      (l.nativeAdsWAAAdsIdentityUpsertEnabled = k),
-      (l.nativeAdsCreationHawkToolEnabled = I),
-      (l.nativeAdsCreationTargetingModalHawkToolEnabled = T),
-      (l.nativeAdsOfsForecastEnabled = D),
-      (l.sendRunContinuouslyEnabled = x),
-      (l.nativeAdsCldrCurrencyFormattingEnabled = $),
-      (l.tempSabrQABackdoor = P),
-      (l.ctwaSabrEnabled = N),
-      (l.ctwaBudgetRecommendationEnabled = M),
-      (l.inlineNoticePartitionEnabled = w),
-      (l.ctwaInlineNoticeModules = A));
+      (l.nativeAdsBlockRecreateNonMessagingGoalsEnabled = L),
+      (l.nativeAdsWAAAdsIdentityUpsertEnabled = E),
+      (l.nativeAdsCreationHawkToolEnabled = k),
+      (l.nativeAdsCreationTargetingModalHawkToolEnabled = I),
+      (l.nativeAdsOfsForecastEnabled = T),
+      (l.sendRunContinuouslyEnabled = D),
+      (l.tempSabrQABackdoor = x),
+      (l.ctwaSabrEnabled = $),
+      (l.ctwaBudgetRecommendationEnabled = P),
+      (l.inlineNoticePartitionEnabled = N),
+      (l.ctwaInlineNoticeModules = M));
   },
   98,
 );

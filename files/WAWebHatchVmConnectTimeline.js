@@ -54,7 +54,7 @@ __d(
         l = t.wakeBeforeDial,
         s = l === "requested" ? u.get(n) : void 0,
         c = m(),
-        d = h(s, l);
+        d = C(s, l);
       return function (t) {
         var n, r, u;
         if (!(i == null || (t === "ready" && i.attempt === 1 && !a))) {
@@ -65,15 +65,15 @@ __d(
               (n = (r = s == null ? void 0 : s.source) != null ? r : l) != null
                 ? n
                 : "unknown",
-            C = b(s == null ? void 0 : s.timing.startedAtMs, _),
-            v = b(
+            h = S(s == null ? void 0 : s.timing.startedAtMs, _),
+            y = S(
               s == null || (u = s.timing.settled) == null ? void 0 : u.atMs,
               _,
             ),
-            S = Math.round(c - _),
+            v = Math.round(c - _),
             R = m(),
             L = Math.round(R - _),
-            E = h(s, l);
+            E = C(s, l);
           return (
             o("WALogger").LOG(
               e ||
@@ -93,15 +93,15 @@ __d(
               p,
               t,
               g,
-              C,
-              v,
+              h,
+              y,
               d,
               E,
-              S,
+              v,
               L,
               f,
             ),
-            y({ durationMs: R - c, outcome: t, wakeAtDial: d, wakeAtEnd: E })
+            b({ durationMs: R - c, outcome: t, wakeAtDial: d, wakeAtEnd: E })
           );
         }
       };
@@ -162,29 +162,84 @@ __d(
         );
       }
     }
-    var g = {
+    function g(e, t) {
+      return (function (e) {
+        return Array.isArray(e) && e.length === 2 && e[1] === "offline"
+          ? "network_wait"
+          : (Array.isArray(e) && e.length === 2 && e[0] === "credentials") ||
+              (Array.isArray(e) &&
+                e.length === 2 &&
+                e[0] === "channel" &&
+                (e[1] === "cvm_key_not_found" ||
+                  e[1] === "cvm_downgrade_refused"))
+            ? "credentials"
+            : Array.isArray(e) &&
+                e.length === 2 &&
+                e[0] === "channel" &&
+                e[1] === "unreachable"
+              ? "socket_open"
+              : Array.isArray(e) &&
+                  e.length === 2 &&
+                  e[0] === "channel" &&
+                  e[1] === "handshake_timeout"
+                ? "socket_or_handshake"
+                : Array.isArray(e) &&
+                    e.length === 2 &&
+                    e[0] === "channel" &&
+                    (e[1] === "attestation_rejected" ||
+                      e[1] === "cvm_enrollment_required" ||
+                      e[1] === "cvm_key_rejected" ||
+                      e[1] === "handshake_failed" ||
+                      e[1] === "ws_dropped")
+                  ? "handshake"
+                  : "unknown";
+      })([e, t]);
+    }
+    function h(e) {
+      var t = e.deadlineReached,
+        n = e.result,
+        r = e.retryThrew;
+      return (function (e) {
+        if (Array.isArray(e) && e.length === 3 && e[0] === "abandoned")
+          return "caller_abandoned";
+        if (Array.isArray(e) && e.length === 3 && e[0] === "stale")
+          return "account_changed";
+        if (Array.isArray(e) && e.length === 3 && e[1] === !0)
+          return "deadline";
+        if (Array.isArray(e) && e.length === 3 && e[2] === !0)
+          return "retry_error";
+        if (Array.isArray(e) && e.length === 3 && e[0] === "exhausted")
+          return "retry_limit";
+        if (Array.isArray(e) && e.length === 3 && e[0] === "failed")
+          return "non_retryable";
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            e,
+        );
+      })([n, t, r]);
+    }
+    var y = {
       cached: "none",
       not_requested: "none",
       requested: "unknown",
       unknown: "unknown",
     };
-    function h(e, t) {
+    function C(e, t) {
       var n, r;
       return e == null
-        ? g[t != null ? t : "unknown"]
+        ? y[t != null ? t : "unknown"]
         : (n = (r = e.timing.settled) == null ? void 0 : r.outcome) != null
           ? n
           : "pending";
     }
-    function y(e) {
+    function b(e) {
       var t = e.durationMs,
         n = e.outcome,
         r = e.wakeAtDial,
         o = e.wakeAtEnd;
-      if (n === "unreachable")
-        return { duration: C(t), wakeAtDial: r, wakeAtEnd: o };
+      if (n !== "ready") return { duration: v(t), wakeAtDial: r, wakeAtEnd: o };
     }
-    function C(e) {
+    function v(e) {
       return e < 250
         ? "lt_250ms"
         : e < 1e3
@@ -193,14 +248,16 @@ __d(
             ? "lt_5s"
             : "gte_5s";
     }
-    function b(e, t) {
+    function S(e, t) {
       return e == null ? null : Math.round(e - t);
     }
     ((l.noteHatchVmWakeTimeline = c),
       (l.settleHatchVmWakeTiming = d),
       (l.hatchVmTimelineNow = m),
       (l.startHatchVmDialLog = _),
-      (l.logHatchVmCycleTimeline = f));
+      (l.logHatchVmCycleTimeline = f),
+      (l.readHatchVmCycleFailureStage = g),
+      (l.readHatchVmCycleStopReason = h));
   },
   98,
 );

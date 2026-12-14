@@ -83,6 +83,7 @@ __d(
               r("aeaCooldownIdentityKey"),
               r("aeaDisclosedThreadState"),
               r("notSpamReason"),
+              r("newsletterShowInAll"),
             ])
             .version(n.chatAddDisappearingModeInitiator(), [
               r("disappearingModeInitiator"),

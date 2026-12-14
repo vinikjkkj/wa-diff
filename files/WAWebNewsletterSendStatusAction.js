@@ -7,7 +7,6 @@ __d(
     "WAWebBackendRuntime",
     "WAWebDBProcessMessage",
     "WAWebMessageSendReporter",
-    "WAWebMessageSendReporterFrontendDeps",
     "WAWebMessageStoreService",
     "WAWebMsgModel",
     "WAWebNewsletterGatingUtils",
@@ -21,6 +20,7 @@ __d(
     "WAWebStatusLoggingUtils",
     "WAWebStatusMsgDataUtils",
     "WAWebStatusPosterActionsLogger",
+    "WAWebUserMessageSendReporterFrontendDeps",
     "WAWebWamEnumMessageSendResultType",
     "WAWebWamEnumStatusContentType",
     "WAWebWidFactory",
@@ -73,8 +73,8 @@ __d(
       ((u.wamMessageSendReporter = new (o(
         "WAWebMessageSendReporter",
       ).MessageSendReporter)(u, {
-        frontendDeps: o("WAWebMessageSendReporterFrontendDeps")
-          .MAIN_WEB_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
+        frontendDeps: o("WAWebUserMessageSendReporterFrontendDeps")
+          .USER_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
       })),
         await o("WAWebStatusCollection").StatusCollection.addStatusMessages(e, [
           u,
@@ -165,8 +165,8 @@ __d(
       ((d.wamMessageSendReporter = new (o(
         "WAWebMessageSendReporter",
       ).MessageSendReporter)(d, {
-        frontendDeps: o("WAWebMessageSendReporterFrontendDeps")
-          .MAIN_WEB_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
+        frontendDeps: o("WAWebUserMessageSendReporterFrontendDeps")
+          .USER_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
       })),
         await o("WAWebStatusCollection").StatusCollection.addStatusMessages(a, [
           d,

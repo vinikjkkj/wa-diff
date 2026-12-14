@@ -7,6 +7,8 @@ __d(
     "WAWebHttpErrors",
     "WAWebMediaFileErrors",
     "WAWebMediaHostsErrors",
+    "WAWebMediaLoadErrors",
+    "WAWebMediaTypes",
     "WAWebMmsClientErrors",
     "WAWebMmsMediaTypes",
     "WAWebWamEnumBackendStoreType",
@@ -123,32 +125,46 @@ __d(
       }
     }
     function p(e) {
-      return e instanceof o("WAWebMmsClientErrors").MMSUnauthorizedError
+      var t = e.error,
+        n = e.uploadStage;
+      return n === o("WAWebMediaTypes").UploadStage.ERROR_MISSING
         ? o("WAWebWamEnumMediaUploadResultType").MEDIA_UPLOAD_RESULT_TYPE
-            .ERROR_NO_PERMISSIONS
-        : e instanceof o("WAWebMmsClientErrors").MediaTooLargeError
-          ? o("WAWebWamEnumMediaUploadResultType").MEDIA_UPLOAD_RESULT_TYPE
-              .ERROR_BAD_MEDIA
-          : e instanceof o("WAWebMmsClientErrors").MMSThrottleError
-            ? o("WAWebWamEnumMediaUploadResultType").MEDIA_UPLOAD_RESULT_TYPE
-                .ERROR_THROTTLE
-            : e instanceof o("WAWebHttpErrors").HttpStatusCodeError &&
-                e.status >= 500
-              ? o("WAWebWamEnumMediaUploadResultType").MEDIA_UPLOAD_RESULT_TYPE
-                  .ERROR_SERVER
-              : e instanceof o("WAWebMediaHostsErrors").NoMediaHostsError
-                ? o("WAWebWamEnumMediaUploadResultType")
-                    .MEDIA_UPLOAD_RESULT_TYPE.ERROR_MEDIA_CONN
-                : e.name === o("WAAbortError").ABORT_ERROR
-                  ? o("WAWebWamEnumMediaUploadResultType")
-                      .MEDIA_UPLOAD_RESULT_TYPE.ERROR_CANCEL
-                  : e instanceof o("WAWebHttpErrors").HttpNetworkError
-                    ? o("WAWebWamEnumMediaUploadResultType")
-                        .MEDIA_UPLOAD_RESULT_TYPE.ERROR_UPLOAD
-                    : o("WAWebWamEnumMediaUploadResultType")
-                        .MEDIA_UPLOAD_RESULT_TYPE.ERROR_UNKNOWN;
+            .ERROR_FNF
+        : t != null
+          ? _(t)
+          : o("WAWebWamEnumMediaUploadResultType").MEDIA_UPLOAD_RESULT_TYPE
+              .ERROR_UNKNOWN;
     }
     function _(e) {
+      return e instanceof o("WAWebMediaLoadErrors").FileNotReadableError
+        ? o("WAWebWamEnumMediaUploadResultType").MEDIA_UPLOAD_RESULT_TYPE
+            .ERROR_FNF
+        : e instanceof o("WAWebMmsClientErrors").MMSUnauthorizedError
+          ? o("WAWebWamEnumMediaUploadResultType").MEDIA_UPLOAD_RESULT_TYPE
+              .ERROR_NO_PERMISSIONS
+          : e instanceof o("WAWebMmsClientErrors").MediaTooLargeError
+            ? o("WAWebWamEnumMediaUploadResultType").MEDIA_UPLOAD_RESULT_TYPE
+                .ERROR_BAD_MEDIA
+            : e instanceof o("WAWebMmsClientErrors").MMSThrottleError
+              ? o("WAWebWamEnumMediaUploadResultType").MEDIA_UPLOAD_RESULT_TYPE
+                  .ERROR_THROTTLE
+              : e instanceof o("WAWebHttpErrors").HttpStatusCodeError &&
+                  e.status >= 500
+                ? o("WAWebWamEnumMediaUploadResultType")
+                    .MEDIA_UPLOAD_RESULT_TYPE.ERROR_SERVER
+                : e instanceof o("WAWebMediaHostsErrors").NoMediaHostsError
+                  ? o("WAWebWamEnumMediaUploadResultType")
+                      .MEDIA_UPLOAD_RESULT_TYPE.ERROR_MEDIA_CONN
+                  : e.name === o("WAAbortError").ABORT_ERROR
+                    ? o("WAWebWamEnumMediaUploadResultType")
+                        .MEDIA_UPLOAD_RESULT_TYPE.ERROR_CANCEL
+                    : e instanceof o("WAWebHttpErrors").HttpNetworkError
+                      ? o("WAWebWamEnumMediaUploadResultType")
+                          .MEDIA_UPLOAD_RESULT_TYPE.ERROR_UPLOAD
+                      : o("WAWebWamEnumMediaUploadResultType")
+                          .MEDIA_UPLOAD_RESULT_TYPE.ERROR_UNKNOWN;
+    }
+    function f(e) {
       if (e instanceof o("WAWebMmsClientErrors").MMSThrottleError)
         return o("WAWebWamEnumMediaDownloadResultType")
           .MEDIA_DOWNLOAD_RESULT_TYPE.ERROR_THROTTLE;
@@ -193,16 +209,16 @@ __d(
             : o("WAWebWamEnumMediaDownloadResultType")
                 .MEDIA_DOWNLOAD_RESULT_TYPE.ERROR_UNKNOWN;
     }
-    function f(e) {
+    function g(e) {
       if (e instanceof o("WAWebHttpErrors").HttpStatusCodeError)
         return e.status;
     }
-    function g() {
+    function h() {
       return (
         1 + Math.floor(Number.MAX_SAFE_INTEGER * r("InsecureRandom").random())
       );
     }
-    function h(e, t) {
+    function y(e, t) {
       if (t != null) {
         var n;
         (e.overallDownloadResult ===
@@ -226,7 +242,7 @@ __d(
             }).commit());
       }
     }
-    function y(t) {
+    function C(t) {
       if (t == null || t === "")
         return o("WAWebWamEnumBackendStoreType").BACKEND_STORE_TYPE
           .NON_DIRECT_PATH;
@@ -264,12 +280,13 @@ __d(
     ((l.getMetricOverallDownloadModeType = c),
       (l.getMetricOverallUploadModeType = d),
       (l.getMetricMediaType = m),
-      (l.getMetricUploadErrorResultType = p),
-      (l.getMetricDownloadErrorResultType = _),
-      (l.getStatusCode = f),
-      (l.generateMediaEventId = g),
-      (l.logErrorUnknownDetails = h),
-      (l.getMetricBackendStore = y));
+      (l.getMetricFailedUploadResultType = p),
+      (l.getMetricUploadErrorResultType = _),
+      (l.getMetricDownloadErrorResultType = f),
+      (l.getStatusCode = g),
+      (l.generateMediaEventId = h),
+      (l.logErrorUnknownDetails = y),
+      (l.getMetricBackendStore = C));
   },
   98,
 );

@@ -3,16 +3,17 @@ __d(
   [],
   function (t, n, r, o, a, i) {
     "use strict";
-    var e = 16,
-      l = 64,
-      s = 3,
-      u = "conditions_of_carriage",
-      c = new Map([
+    var e = ["sliceIndex"],
+      l = 16,
+      s = 64,
+      u = 3,
+      c = "conditions_of_carriage",
+      d = new Map([
         ["terms_of_service", 0],
         ["privacy_policy", 1],
         ["privacy_statement", 1],
       ]);
-    function d(e) {
+    function m(e) {
       var t = e.slices,
         n = t[0];
       if (
@@ -21,13 +22,13 @@ __d(
           return e.destination == null;
         })
       )
-        return t.length === 1 ? R(n) : null;
+        return t.length === 1 ? L(n) : null;
       var r = t.every(function (e, n) {
         return n === 0 || t[n - 1].destination === e.origin;
       });
       if (!r) {
         var o = t.flatMap(function (e) {
-          var t = R(e);
+          var t = L(e);
           return t != null ? [t] : [];
         });
         return o.length > 0 ? o.join(" / ") : null;
@@ -40,7 +41,7 @@ __d(
         )
         .join("-");
     }
-    function m(e) {
+    function p(e) {
       return e.slices.flatMap(function (e, t) {
         var n,
           r,
@@ -72,70 +73,71 @@ __d(
             ];
       });
     }
-    function p(e, t) {
-      var n, r;
-      return (n = (r = t.title) != null ? r : t.flight) != null ? n : R(e);
-    }
     function _(e, t) {
+      var n, r;
+      return (n = (r = t.title) != null ? r : t.flight) != null ? n : L(e);
+    }
+    function f(e, t) {
       var n = [];
       for (var r of [e.departure, e.flight])
         r != null && r !== t && !n.includes(r) && n.push(r);
       return n.length > 0 ? n.join(" \xB7 ") : null;
     }
-    function f(t) {
-      var n = t.flatMap(function (e) {
-        return e.segments.map(function (t) {
-          var n = p(e, t);
-          return { label: n, facts: k(t, n) };
+    function g(e) {
+      var t = e.flatMap(function (e, t) {
+        return e.segments.map(function (n) {
+          var r = _(e, n);
+          return { sliceIndex: t, label: r, facts: D(n, r) };
         });
       });
       if (
-        !n.some(function (e) {
+        !t.some(function (e) {
           return e.facts.length > 0;
         })
       )
         return null;
-      var r =
-          n.length <= e
-            ? n
-            : [].concat(n.slice(0, e - 1), [
+      var n =
+          t.length <= l
+            ? t
+            : [].concat(t.slice(0, l - 1), [
                 {
+                  sliceIndex: e.length - 1,
                   label: null,
-                  facts: n.slice(e - 1).flatMap(function (e) {
+                  facts: t.slice(l - 1).flatMap(function (e) {
                     var t = e.facts,
                       n = e.label;
-                    return [].concat(E(n), t);
+                    return [].concat(T(n), t);
                   }),
                 },
               ]),
-        o = r.reduce(function (e, t) {
+        r = n.reduce(function (e, t) {
           return e + t.facts.length;
         }, 0);
-      return { sections: r, merged: n.length > e || o > l };
-    }
-    function g(e) {
-      return e.fareRules.length > 0 || f([e]) != null;
+      return { sections: k(e, n), merged: t.length > l || r > s };
     }
     function h(e) {
+      return e.fareRules.length > 0 || g([e]) != null;
+    }
+    function y(e) {
       var t = e.slices,
-        n = I(t[0]);
+        n = x(t[0]);
       return n != null &&
         t.every(function (e) {
-          return I(e) === n;
+          return x(e) === n;
         })
         ? [{ route: null, rule: n }]
         : t.flatMap(function (e) {
             return e.fareRules.map(function (t) {
-              return { route: R(e), rule: t };
+              return { route: L(e), rule: t };
             });
           });
     }
-    function y(e) {
-      var t = h(e);
+    function C(e) {
+      var t = y(e);
       return t.length === 1 && t[0].route == null ? t[0].rule : null;
     }
-    function C(e, t) {
-      var n = T(e, t);
+    function b(e, t) {
+      var n = $(e, t);
       return e.slices.flatMap(function (e) {
         return e.segments.flatMap(function (t) {
           var r,
@@ -143,19 +145,19 @@ __d(
               var t = e.passenger;
               return n(t);
             }),
-            a = (r = L(t)) != null ? r : p(e, t);
+            a = (r = E(t)) != null ? r : _(e, t);
           return o != null && a != null
-            ? [{ label: a, designator: o.designator, subtitle: _(t, a) }]
+            ? [{ label: a, designator: o.designator, subtitle: f(t, a) }]
             : [];
         });
       });
     }
-    function b(e, t, n) {
+    function v(e, t, n) {
       var r,
-        o = T(e, t),
+        o = $(e, t),
         a = e.slices.flatMap(function (e) {
           return e.segments.length === 0
-            ? [{ flightLabel: R(e), quantity: null }]
+            ? [{ flightLabel: L(e), quantity: null }]
             : e.segments.map(function (t) {
                 var r = t.bags
                   .filter(function (e) {
@@ -165,7 +167,7 @@ __d(
                     return e.quantity;
                   });
                 return {
-                  flightLabel: p(e, t),
+                  flightLabel: _(e, t),
                   quantity:
                     r.length > 0 &&
                     r.every(function (e) {
@@ -188,39 +190,70 @@ __d(
           ? [{ flightLabel: null, quantity: i }]
           : a;
     }
-    function v(e) {
+    function S(e) {
       var t = function (t) {
         var e, n;
-        return (e = c.get((n = t.role) != null ? n : "")) != null ? e : c.size;
+        return (e = d.get((n = t.role) != null ? n : "")) != null ? e : d.size;
       };
       return []
         .concat(e.legalLinks)
         .sort(function (e, n) {
           return t(e) - t(n);
         })
-        .slice(0, s);
-    }
-    function S(e) {
-      return e.legalLinks.filter(function (e) {
-        return e.role === u;
-      });
+        .slice(0, u);
     }
     function R(e) {
+      return e.legalLinks.filter(function (e) {
+        return e.role === c;
+      });
+    }
+    function L(e) {
       return e == null
         ? null
         : e.origin != null && e.destination != null
           ? e.origin + "-" + e.destination
           : e.title;
     }
-    function L(e) {
+    function E(e) {
       var t = e.destinationCode,
         n = e.originCode;
       return n != null && t != null ? n + "-" + t : null;
     }
-    function E(e) {
+    function k(t, n) {
+      var r = t.length > 1,
+        o = [],
+        a = 0;
+      for (var i of n) {
+        for (
+          var l = i.sliceIndex,
+            s = babelHelpers.objectWithoutPropertiesLoose(i, e);
+          a <= l;
+        )
+          (o.push.apply(o, I(t[a], r)), a++);
+        o.push(s);
+      }
+      return [].concat(
+        o,
+        t.slice(a).flatMap(function (e) {
+          return I(e, r);
+        }),
+      );
+    }
+    function I(e, t) {
+      var n = e.subtitle;
+      return n != null
+        ? [
+            {
+              label: t ? L(e) : null,
+              facts: [{ kind: "leg_summary", value: n }],
+            },
+          ]
+        : [];
+    }
+    function T(e) {
       return e != null ? [{ kind: "flight_label", value: e }] : [];
     }
-    function k(e, t) {
+    function D(e, t) {
       var n,
         r = Array.from(
           new Set(
@@ -258,12 +291,12 @@ __d(
         return n != null ? [{ kind: t, value: n }] : [];
       });
     }
-    function I(e) {
+    function x(e) {
       return (e == null ? void 0 : e.fareRules.length) === 1
         ? e.fareRules[0]
         : null;
     }
-    function T(e, t) {
+    function $(e, t) {
       var n,
         r = (n = e.passengers[t]) == null ? void 0 : n.name,
         o =
@@ -275,20 +308,20 @@ __d(
         return e.index != null ? e.index === t : o && e.name === r;
       };
     }
-    ((i.MAX_ITINERARY_SECTIONS = e),
-      (i.MAX_ITINERARY_FACTS = l),
-      (i.hatchFlightRoute = d),
-      (i.hatchFlightRouteRows = m),
-      (i.hatchFlightSegmentLabel = p),
-      (i.hatchFlightSegmentSubtitle = _),
-      (i.hatchFlightItinerary = f),
-      (i.hatchFlightHasDetails = g),
-      (i.hatchFlightFareRuleRows = h),
-      (i.hatchFlightInlineFareRule = y),
-      (i.hatchFlightSeats = C),
-      (i.hatchFlightBaggageAllowances = b),
-      (i.hatchFlightConsentLinks = v),
-      (i.hatchFlightAirlineTerms = S));
+    ((i.MAX_ITINERARY_SECTIONS = l),
+      (i.MAX_ITINERARY_FACTS = s),
+      (i.hatchFlightRoute = m),
+      (i.hatchFlightRouteRows = p),
+      (i.hatchFlightSegmentLabel = _),
+      (i.hatchFlightSegmentSubtitle = f),
+      (i.hatchFlightItinerary = g),
+      (i.hatchFlightHasDetails = h),
+      (i.hatchFlightFareRuleRows = y),
+      (i.hatchFlightInlineFareRule = C),
+      (i.hatchFlightSeats = b),
+      (i.hatchFlightBaggageAllowances = v),
+      (i.hatchFlightConsentLinks = S),
+      (i.hatchFlightAirlineTerms = R));
   },
   66,
 );

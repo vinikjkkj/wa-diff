@@ -2,10 +2,12 @@ __d(
   "WAWebCustomerManagerApplyLeadLabelAction",
   [
     "WALogger",
+    "WAWebBizLabelUtils",
     "WAWebChatCollection",
     "WAWebFindChatAction",
     "WAWebLabelCollection",
     "WAWebLabelConstants",
+    "WAWebListItemParentType",
     "WAWebListsActions",
     "WAWebWidFactory",
   ],
@@ -13,14 +15,13 @@ __d(
     var e, s;
     async function u(t, n) {
       var r,
-        a,
-        i = o("WAWebLabelCollection").LabelCollection.findFirst(function (e) {
+        a = o("WAWebLabelCollection").LabelCollection.findFirst(function (e) {
           return (
             e.predefinedId ===
             o("WAWebLabelConstants").PREDEFINED_LABEL_IDS.LEAD
           );
         });
-      if (i == null) {
+      if (a == null) {
         o("WALogger").WARN(
           e ||
             (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -29,7 +30,7 @@ __d(
         );
         return;
       }
-      var l =
+      var i =
         (r = o("WAWebChatCollection").ChatCollection.get(t)) != null
           ? r
           : await o("WAWebFindChatAction")
@@ -55,13 +56,17 @@ __d(
                   null
                 );
               });
-      l != null &&
-        (((a = l.labels) != null ? a : []).includes(i.id) ||
+      i != null &&
+        (o("WAWebBizLabelUtils").hasManualLabelAssociation(
+          a,
+          i.id.toString(),
+          o("WAWebListItemParentType").LabelItemParentType.Chat,
+        ) ||
           (o("WAWebLabelCollection").LabelCollection.addOrRemoveLabels(
-            [{ id: i.id, type: "add" }],
-            [l],
+            [{ id: a.id, type: "add" }],
+            [i],
           ),
-          o("WAWebListsActions").logCtwaSignalsForChats([l], Number(i.id), n)));
+          o("WAWebListsActions").logCtwaSignalsForChats([i], Number(a.id), n)));
     }
     l.customerManagerApplyLeadLabelToChat = u;
   },

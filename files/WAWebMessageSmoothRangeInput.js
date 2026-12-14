@@ -31,43 +31,45 @@ __d(
         c = t.onChange,
         p = t.onCommit,
         _ = t.smallSkip,
-        g = t.theme,
-        h = t.value,
-        y = t.valueText,
-        C = m(null),
-        b = C[0],
-        v = C[1],
-        S = d(
-          function (e) {
-            (v(e), c == null || c(e));
-          },
-          [v, c],
-        ),
+        g = t.testid,
+        h = t.theme,
+        y = t.value,
+        C = t.valueText,
+        b = m(null),
+        v = b[0],
+        S = b[1],
         R = d(
           function (e) {
-            (v(null), p == null || p(e));
+            (S(e), c == null || c(e));
           },
-          [v, p],
+          [S, c],
         ),
-        L = b != null ? b : h,
-        E = 100 * r("clamp")((L - s) / (l - s), 0, 1),
-        k = { width: E + "%" },
-        I = { transform: "translateX(" + E + "%)" },
-        T = f(g),
-        D = T.progressStyle,
-        x = T.thumbStyle,
-        $ = T.trackStyle;
+        L = d(
+          function (e) {
+            (S(null), p == null || p(e));
+          },
+          [S, p],
+        ),
+        E = v != null ? v : y,
+        k = 100 * r("clamp")((E - s) / (l - s), 0, 1),
+        I = { width: k + "%" },
+        T = { transform: "translateX(" + k + "%)" },
+        D = f(h),
+        x = D.progressStyle,
+        $ = D.thumbStyle,
+        P = D.trackStyle;
       return u.jsx(r("WAWebPttComposerRangeInput.react"), {
         ariaLabel: n,
-        value: h,
-        valueText: y,
+        value: y,
+        valueText: C,
         min: 0,
         max: l,
         smallSkip: _,
         largeSkip: i,
-        onChange: S,
-        onCommit: R,
+        onChange: R,
+        onCommit: L,
         disabled: a,
+        testid: g,
         children: u.jsxs(
           "div",
           babelHelpers.extends(
@@ -83,7 +85,7 @@ __d(
                     {},
                     e.props(
                       o("WAWebMessageSmoothRangeInput.stylex").styles.track,
-                      $,
+                      P,
                     ),
                   ),
                 ),
@@ -93,26 +95,26 @@ __d(
                     {},
                     e.props(
                       o("WAWebMessageSmoothRangeInput.stylex").styles.progress,
-                      D,
+                      x,
                       a === !0 &&
                         o("WAWebMessageSmoothRangeInput.stylex").styles
                           .progressDisabled,
                     ),
-                    { style: k },
+                    { style: I },
                   ),
                 ),
                 u.jsx("div", {
                   className: "x78zum5 xh8yej3 xdj266r xmpx0yj xat24cr x1eiic4d",
                   children: u.jsx("div", {
                     className: "x1n2onr6 x1tcabb7 xh8yej3",
-                    style: I,
+                    style: T,
                     children: u.jsx(
                       "div",
                       babelHelpers.extends(
                         {},
                         e.props(
                           o("WAWebMessageSmoothRangeInput.stylex").styles.thumb,
-                          x,
+                          $,
                           a === !0 &&
                             o("WAWebMessageSmoothRangeInput.stylex").styles
                               .thumbDisabled,

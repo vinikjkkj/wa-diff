@@ -18,58 +18,59 @@ __d(
       }),
       s = n("$InternalEnum")({ HATCH_CHAT: "hatch_chat", NONE: "none" });
     function u(e, t, n) {
-      return (n === void 0 && (n = v(e)), c(e, t == null ? void 0 : t.id, n));
+      return (n === void 0 && (n = S(e)), c(e, t == null ? void 0 : t.id, n));
     }
     function c(e, t, n) {
-      return (n === void 0 && (n = v(e)), R(e, t) ? S(e, n) : null);
+      return (n === void 0 && (n = S(e)), L(e, t) ? R(e, n) : null);
     }
     function d(e, t) {
-      return (t === void 0 && (t = v(e)), L(e) ? S(e, t) : null);
+      return (t === void 0 && (t = S(e)), E(e) ? R(e, t) : null);
     }
     function m(e, t) {
-      if (!R(e, t == null ? void 0 : t.id)) return !1;
-      var n = v(e);
-      return x(e, E(n), n == null ? void 0 : n.creatorLid);
+      if (!L(e, t == null ? void 0 : t.id)) return !1;
+      var n = S(e);
+      return $(e, k(n), n == null ? void 0 : n.creatorLid);
     }
     function p(e) {
-      if (!L(e)) return !1;
-      var t = v(e);
-      return t == null || t.isDeleted === !0 || t.isDeprecated === !0
-        ? !1
-        : x(e, E(t), t.creatorLid);
+      return _(e, S(e));
     }
     function _(e, t) {
+      return !E(e) || t == null || t.isDeleted === !0 || t.isDeprecated === !0
+        ? !1
+        : $(e, k(t), t.creatorLid);
+    }
+    function f(e, t) {
       var n = o("WAWebBotProfileCollection").BotProfileCollection.get(e);
       if (
         (n == null ? void 0 : n.lastFetchedTimeMs) == null ||
         n.isDeleted === !0 ||
         n.isDeprecated === !0 ||
-        !R(e, t == null ? void 0 : t.id)
+        !L(e, t == null ? void 0 : t.id)
       )
         return !1;
       var r = o("WAWebBotProduct").groupAgentRenderedProduct(n.product);
       return r != null &&
         r !== o("WAWebBotProduct").BotProduct.THIRD_PARTY &&
-        !T(e, r)
+        !D(e, r)
         ? !1
         : o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled();
     }
-    function f(e, t, n) {
-      return g(e, t == null ? void 0 : t.id, n);
-    }
     function g(e, t, n) {
-      return h(c(e, t), n);
+      return h(e, t == null ? void 0 : t.id, n);
     }
-    function h(t, n) {
+    function h(e, t, n) {
+      return y(c(e, t), n);
+    }
+    function y(t, n) {
       return t == null ? null : { info: t === e.OWNER_CARD, remove: n };
     }
-    function y(e) {
+    function C(e) {
       return e.info || e.remove;
     }
-    function C(e, t) {
-      return b(e, t == null ? void 0 : t.id);
+    function b(e, t) {
+      return v(e, t == null ? void 0 : t.id);
     }
-    function b(t, n) {
+    function v(t, n) {
       return (function (t) {
         if (t === e.OWNER_CARD) return s.HATCH_CHAT;
         if (t === e.BASIC_CARD) return s.NONE;
@@ -80,7 +81,7 @@ __d(
         );
       })(c(t, n));
     }
-    function v(e) {
+    function S(e) {
       var t = o("WAWebBotProfileCollection").BotProfileCollection.get(e);
       return t == null
         ? null
@@ -92,50 +93,50 @@ __d(
             product: t.product,
           };
     }
-    function S(t, n) {
-      var r = E(n);
-      return (r != null && !T(t, r)) ||
+    function R(t, n) {
+      var r = k(n);
+      return (r != null && !D(t, r)) ||
         !o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled()
         ? null
-        : D(t, r, n == null ? void 0 : n.creatorLid)
+        : x(t, r, n == null ? void 0 : n.creatorLid)
           ? e.OWNER_CARD
           : e.BASIC_CARD;
     }
-    function R(e, t) {
-      return t == null ? !1 : t.isGroup() && L(e);
-    }
-    function L(e) {
-      return e.isFbidBot() && !o("WAWebBotStaticProfiles").isStaticProfile(e);
+    function L(e, t) {
+      return t == null ? !1 : t.isGroup() && E(e);
     }
     function E(e) {
+      return e.isFbidBot() && !o("WAWebBotStaticProfiles").isStaticProfile(e);
+    }
+    function k(e) {
       return e == null || e.lastFetchedTimeMs == null
         ? null
         : o("WAWebBotProduct").groupAgentRenderedProduct(e.product);
     }
-    function k(e, t) {
+    function I(e, t) {
       return o("WAWebBotProduct").isMuseAgentProduct(e, t);
     }
-    function I(e, t, n) {
+    function T(e, t, n) {
       return !o(
         "WAWebBotGroupGatingUtils",
       ).isStandardBotProfileGroupEnabled() ||
         !o("WAWebBotUtils").isWidStandardGroupAgentFbidWid(e) ||
         o("WAWebBotStaticProfiles").isStaticProfile(e)
         ? !1
-        : n == null || k(e, t);
+        : n == null || I(e, t);
     }
-    function T(e, t) {
-      return k(e, t);
-    }
-    function D(e, t, n) {
-      return (
-        x(e, t, n) && o("WAWebHatchFrontendGating").isHatchIntegrationEnabled()
-      );
+    function D(e, t) {
+      return I(e, t);
     }
     function x(e, t, n) {
+      return (
+        $(e, t, n) && o("WAWebHatchFrontendGating").isHatchIntegrationEnabled()
+      );
+    }
+    function $(e, t, n) {
       var r = o("WAWebUserPrefsMeUser").getMaybeMeLidUser();
       return (
-        k(e, t) &&
+        I(e, t) &&
         n != null &&
         r != null &&
         n === r.user &&
@@ -149,15 +150,16 @@ __d(
       (l.getMuseAgentProfileDestinationOutsideGroup = d),
       (l.isViewerOwnMuseGroupAgent = m),
       (l.isViewerOwnLiveMuseAgent = p),
-      (l.isOpenGroupAiAgent = _),
-      (l.getGroupAgentParticipantActions = f),
-      (l.getGroupAgentParticipantActionsFor = g),
-      (l.getGroupAgentParticipantActionsForDestination = h),
-      (l.hasGroupAgentParticipantAction = y),
-      (l.getGroupAgentOneToOneTarget = C),
-      (l.getGroupAgentOneToOneTargetFor = b),
-      (l.isMuseGroupAgentProfileProduct = k),
-      (l.isMuseGroupAgentProfileState = I));
+      (l.isViewerOwnLiveHatchAgentProfile = _),
+      (l.isOpenGroupAiAgent = f),
+      (l.getGroupAgentParticipantActions = g),
+      (l.getGroupAgentParticipantActionsFor = h),
+      (l.getGroupAgentParticipantActionsForDestination = y),
+      (l.hasGroupAgentParticipantAction = C),
+      (l.getGroupAgentOneToOneTarget = b),
+      (l.getGroupAgentOneToOneTargetFor = v),
+      (l.isMuseGroupAgentProfileProduct = I),
+      (l.isMuseGroupAgentProfileState = T));
   },
   98,
 );

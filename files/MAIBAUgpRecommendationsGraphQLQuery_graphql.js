@@ -1432,29 +1432,30 @@ __d(
         tt = {
           alias: null,
           args: null,
-          kind: "ScalarField",
-          name: "catalog_id",
-          storageKey: null,
-        },
-        nt = {
-          alias: null,
-          args: null,
           concreteType:
             "XFBAdAccountRecommendationAdvantagePlusCatalogAdsForGQLGen",
           kind: "LinkedField",
           name: "advantage_plus_catalog_ads",
           plural: !1,
-          selections: [tt],
+          selections: [
+            {
+              alias: null,
+              args: null,
+              kind: "ScalarField",
+              name: "catalog_id",
+              storageKey: null,
+            },
+          ],
           storageKey: null,
         },
-        rt = {
+        nt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "optimization_goal",
           storageKey: null,
         },
-        ot = {
+        rt = {
           alias: null,
           args: null,
           concreteType: "XFBAdAccountRecommendationCtxPrecreateForGQLGen",
@@ -1469,18 +1470,18 @@ __d(
               name: "messaging_apps",
               storageKey: null,
             },
-            rt,
+            nt,
           ],
           storageKey: null,
         },
-        at = {
+        ot = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "event_name",
           storageKey: null,
         },
-        it = {
+        at = {
           alias: null,
           args: null,
           concreteType:
@@ -1488,10 +1489,10 @@ __d(
           kind: "LinkedField",
           name: "signals_down_funnel_event_optimization_precreate",
           plural: !1,
-          selections: [at, je],
+          selections: [ot, je],
           storageKey: null,
         },
-        lt = {
+        it = {
           alias: null,
           args: null,
           concreteType: "XFBAdAccountRecommendationPartnershipAdsPCRForGQLGen",
@@ -1544,49 +1545,49 @@ __d(
           ],
           storageKey: null,
         },
-        st = {
+        lt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "app_id",
           storageKey: null,
         },
-        ut = {
+        st = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "app_name",
           storageKey: null,
         },
-        ct = {
+        ut = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "app_store",
           storageKey: null,
         },
-        dt = {
+        ct = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "is_iaa_creation_eligible",
           storageKey: null,
         },
-        mt = {
+        dt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "logo_url",
           storageKey: null,
         },
-        pt = {
+        mt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "object_store_url",
           storageKey: null,
         },
-        _t = {
+        pt = {
           alias: null,
           args: null,
           concreteType:
@@ -1595,8 +1596,8 @@ __d(
           name: "in_app_ad_impression_roas_android_pcr",
           plural: !1,
           selections: [
+            lt,
             st,
-            ut,
             {
               alias: null,
               args: null,
@@ -1604,16 +1605,16 @@ __d(
               kind: "LinkedField",
               name: "apps",
               plural: !0,
-              selections: [st, ut, ct, dt, mt, pt],
+              selections: [lt, st, ut, ct, dt, mt],
               storageKey: null,
             },
+            ut,
             ct,
-            dt,
-            pt,
+            mt,
           ],
           storageKey: null,
         },
-        ft = [
+        _t = [
           {
             alias: null,
             args: null,
@@ -1622,7 +1623,7 @@ __d(
             storageKey: null,
           },
         ],
-        gt = {
+        ft = {
           alias: null,
           args: null,
           concreteType:
@@ -1630,10 +1631,10 @@ __d(
           kind: "LinkedField",
           name: "offsite_conversion_leads_optimization_pcr",
           plural: !1,
-          selections: ft,
+          selections: _t,
           storageKey: null,
         },
-        ht = {
+        gt = {
           alias: null,
           args: null,
           concreteType:
@@ -1652,14 +1653,14 @@ __d(
           ],
           storageKey: null,
         },
-        yt = {
+        ht = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "is_iap_creation_eligible",
           storageKey: null,
         },
-        Ct = {
+        yt = {
           alias: null,
           args: null,
           concreteType: "XFBAdAccountRecommendationVoInAppPurchasePCRForGQLGen",
@@ -1667,10 +1668,10 @@ __d(
           name: "vo_in_app_purchase_pcr",
           plural: !1,
           selections: [
-            yt,
+            ht,
+            lt,
             st,
-            ut,
-            pt,
+            mt,
             {
               alias: null,
               args: null,
@@ -1679,20 +1680,20 @@ __d(
               kind: "LinkedField",
               name: "apps",
               plural: !0,
-              selections: [st, ut, ct, mt, yt, pt],
+              selections: [lt, st, ut, dt, ht, mt],
               storageKey: null,
             },
           ],
           storageKey: null,
         },
-        bt = {
+        Ct = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "estimated_conv",
           storageKey: null,
         },
-        vt = {
+        bt = {
           alias: null,
           args: null,
           concreteType:
@@ -1796,7 +1797,7 @@ __d(
                   plural: !0,
                   selections: [
                     Se,
-                    bt,
+                    Ct,
                     Re,
                     Le,
                     {
@@ -1815,7 +1816,7 @@ __d(
           ],
           storageKey: null,
         },
-        St = {
+        vt = {
           alias: null,
           args: null,
           concreteType:
@@ -1848,7 +1849,7 @@ __d(
           ],
           storageKey: null,
         },
-        Rt = {
+        St = {
           alias: null,
           args: null,
           concreteType: "XFBAdAccountRecommendationApluscMFRForGQLGen",
@@ -1878,7 +1879,7 @@ __d(
           ],
           storageKey: null,
         },
-        Lt = {
+        Rt = {
           alias: null,
           args: null,
           concreteType: "XFBAdAccountRecommendationGenMultiTextForGQLGen",
@@ -1928,49 +1929,49 @@ __d(
           ],
           storageKey: null,
         },
-        Et = {
+        Lt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "cas_segment",
           storageKey: null,
         },
-        kt = {
+        Et = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "has_spend_in_last_28_days",
           storageKey: null,
         },
-        It = {
+        kt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "root_cause_identifier_label",
           storageKey: null,
         },
-        Tt = {
+        It = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "custom_event_type_enum",
           storageKey: null,
         },
-        Dt = {
+        Tt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "owning_business_id",
           storageKey: null,
         },
-        xt = {
+        Dt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "can_enroll_free_capig",
           storageKey: null,
         },
-        $t = {
+        xt = {
           alias: null,
           args: null,
           concreteType: "XFBCapiAdoptionRecommendationProductForGQLGen",
@@ -1995,19 +1996,19 @@ __d(
           ],
           storageKey: null,
         },
-        Pt = {
+        $t = {
           kind: "InlineFragment",
           selections: S,
           type: "Node",
           abstractKey: "__isNode",
         },
-        Nt = {
+        Pt = {
           kind: "InlineFragment",
           selections: S,
           type: "XFBTopicTag",
           abstractKey: null,
         },
-        Mt = {
+        Nt = {
           alias: null,
           args: null,
           concreteType: "EntityAtRange",
@@ -2024,13 +2025,13 @@ __d(
               kind: "LinkedField",
               name: "entity",
               plural: !1,
-              selections: [y, C, b, Pt, Nt],
+              selections: [y, C, b, $t, Pt],
               storageKey: null,
             },
           ],
           storageKey: null,
         },
-        wt = {
+        Mt = {
           alias: null,
           args: null,
           concreteType: "ImageAtRange",
@@ -2048,7 +2049,7 @@ __d(
               selections: [
                 C,
                 P,
-                Pt,
+                $t,
                 {
                   kind: "InlineFragment",
                   selections: S,
@@ -2069,7 +2070,7 @@ __d(
           ],
           storageKey: null,
         },
-        At = {
+        wt = {
           kind: "InlineFragment",
           selections: [
             {
@@ -2129,8 +2130,8 @@ __d(
           type: "XFBHasCheckedQEs",
           abstractKey: "__isXFBHasCheckedQEs",
         },
-        Ft = [c, I, T, Mt, w, wt],
-        Ot = {
+        At = [c, I, T, Nt, w, Mt],
+        Ft = {
           alias: null,
           args: null,
           concreteType: "EntityAtRange",
@@ -2147,143 +2148,143 @@ __d(
               kind: "LinkedField",
               name: "entity",
               plural: !1,
-              selections: [y, b, C, Pt, Nt],
+              selections: [y, b, C, $t, Pt],
               storageKey: null,
             },
           ],
           storageKey: null,
         },
-        Bt = [c, I, T, Ot, w, wt],
-        Wt = {
+        Ot = [c, I, T, Ft, w, Mt],
+        Bt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "is_account_owned_pixel",
           storageKey: null,
         },
-        qt = {
+        Wt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "can_onboard_account_pixel",
           storageKey: null,
         },
-        Ut = {
+        qt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "match_keys",
           storageKey: null,
         },
-        Vt = {
+        Ut = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "data_source_id",
           storageKey: null,
         },
-        Ht = {
+        Vt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "data_source_type",
           storageKey: null,
         },
-        Gt = {
+        Ht = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "data_source_name",
           storageKey: null,
         },
-        zt = {
+        Gt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "campaign_category",
           storageKey: null,
         },
-        jt = {
+        zt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "suggested_budget_value",
           storageKey: null,
         },
-        Kt = {
+        jt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "base_budget_value",
           storageKey: null,
         },
-        Qt = {
+        Kt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "base_budget_value_lower_bound",
           storageKey: null,
         },
-        Xt = {
+        Qt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "base_budget_value_upper_bound",
           storageKey: null,
         },
-        Yt = {
+        Xt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "additional_bid_percent",
           storageKey: null,
         },
-        Jt = {
+        Yt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "estimated_volume_lift_percent",
           storageKey: null,
         },
-        Zt = {
+        Jt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "bid_strategy",
           storageKey: null,
         },
-        en = {
+        Zt = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "base_bid_value",
           storageKey: null,
         },
-        tn = {
+        en = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "child_recommendation_types",
           storageKey: null,
         },
-        nn = {
+        tn = {
           alias: null,
           args: null,
           concreteType: "AdPromotedObject",
           kind: "LinkedField",
           name: "promoted_object",
           plural: !1,
-          selections: [Tt, h],
+          selections: [It, h],
           storageKey: null,
         },
-        rn = {
+        nn = {
           alias: null,
           args: null,
           kind: "ScalarField",
           name: "lifetime_budget_safe_value_str",
           storageKey: null,
         },
-        on = {
+        rn = {
           alias: null,
           args: null,
           kind: "ScalarField",
@@ -2628,18 +2629,18 @@ __d(
                                     },
                                     Je,
                                     et,
-                                    nt,
-                                    ot,
+                                    tt,
+                                    rt,
+                                    at,
                                     it,
-                                    lt,
-                                    _t,
+                                    pt,
+                                    ft,
                                     gt,
-                                    ht,
-                                    Ct,
+                                    yt,
+                                    bt,
                                     vt,
                                     St,
                                     Rt,
-                                    Lt,
                                     {
                                       alias: null,
                                       args: null,
@@ -2648,7 +2649,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "zero_outcome_budget_mfr",
                                       plural: !1,
-                                      selections: [Et, kt],
+                                      selections: [Lt, Et],
                                       storageKey: null,
                                     },
                                   ],
@@ -2662,10 +2663,10 @@ __d(
                                   kind: "LinkedField",
                                   name: "root_cause_identifier",
                                   plural: !1,
-                                  selections: [It],
+                                  selections: [kt],
                                   storageKey: null,
                                 },
-                                rt,
+                                nt,
                                 {
                                   alias: null,
                                   args: null,
@@ -2673,7 +2674,7 @@ __d(
                                   kind: "LinkedField",
                                   name: "promoted_object",
                                   plural: !1,
-                                  selections: [Tt],
+                                  selections: [It],
                                   storageKey: null,
                                 },
                               ],
@@ -2705,15 +2706,15 @@ __d(
                                         je,
                                         {
                                           kind: "CatchField",
-                                          field: Dt,
+                                          field: Tt,
                                           to: "NULL",
                                         },
                                         {
                                           kind: "CatchField",
-                                          field: xt,
+                                          field: Dt,
                                           to: "NULL",
                                         },
-                                        $t,
+                                        xt,
                                       ],
                                       storageKey: null,
                                     },
@@ -2828,7 +2829,7 @@ __d(
                                   kind: "LinkedField",
                                   name: "tooltip",
                                   plural: !0,
-                                  selections: [c, Mt],
+                                  selections: [c, Nt],
                                   storageKey: null,
                                 },
                               ],
@@ -2874,14 +2875,14 @@ __d(
                                           kind: "LinkedField",
                                           name: "entity",
                                           plural: !1,
-                                          selections: [C, b, Pt, Nt],
+                                          selections: [C, b, $t, Pt],
                                           storageKey: null,
                                         },
                                       ],
                                       storageKey: null,
                                     },
+                                    Mt,
                                     wt,
-                                    At,
                                   ],
                                   storageKey: null,
                                 },
@@ -2895,7 +2896,7 @@ __d(
                               kind: "LinkedField",
                               name: "body",
                               plural: !0,
-                              selections: Ft,
+                              selections: At,
                               storageKey: null,
                             },
                             {
@@ -2905,7 +2906,7 @@ __d(
                               kind: "LinkedField",
                               name: "body_more_info",
                               plural: !0,
-                              selections: Ft,
+                              selections: At,
                               storageKey: null,
                             },
                             {
@@ -2923,7 +2924,7 @@ __d(
                                   kind: "LinkedField",
                                   name: "title",
                                   plural: !1,
-                                  selections: [c, I, T, x, $, f, At],
+                                  selections: [c, I, T, x, $, f, wt],
                                   storageKey: null,
                                 },
                                 {
@@ -2933,7 +2934,7 @@ __d(
                                   kind: "LinkedField",
                                   name: "lift",
                                   plural: !1,
-                                  selections: [c, I, T, Ot, w, wt, x, At],
+                                  selections: [c, I, T, Ft, w, Mt, x, wt],
                                   storageKey: null,
                                 },
                                 {
@@ -2943,7 +2944,7 @@ __d(
                                   kind: "LinkedField",
                                   name: "structured_lift",
                                   plural: !1,
-                                  selections: [O, B, W, x, At],
+                                  selections: [O, B, W, x, wt],
                                   storageKey: null,
                                 },
                                 {
@@ -2953,7 +2954,7 @@ __d(
                                   kind: "LinkedField",
                                   name: "footer",
                                   plural: !1,
-                                  selections: [I, c, T, Ot, w, wt],
+                                  selections: [I, c, T, Ft, w, Mt],
                                   storageKey: null,
                                 },
                                 {
@@ -2971,7 +2972,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "title",
                                       plural: !1,
-                                      selections: Bt,
+                                      selections: Ot,
                                       storageKey: null,
                                     },
                                     {
@@ -2981,7 +2982,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "body",
                                       plural: !0,
-                                      selections: Bt,
+                                      selections: Ot,
                                       storageKey: null,
                                     },
                                     {
@@ -2991,7 +2992,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "footer",
                                       plural: !1,
-                                      selections: Bt,
+                                      selections: Ot,
                                       storageKey: null,
                                     },
                                   ],
@@ -3023,7 +3024,7 @@ __d(
                           kind: "LinkedField",
                           name: "signals_growth_capi_v2_pcr_metadata",
                           plural: !1,
-                          selections: [je, Dt, xt, $t],
+                          selections: [je, Tt, Dt, xt],
                           storageKey: null,
                         },
                         U,
@@ -3116,11 +3117,11 @@ __d(
                                       plural: !1,
                                       selections: [
                                         Xe,
+                                        Bt,
                                         Wt,
-                                        qt,
-                                        Dt,
+                                        Tt,
                                         je,
-                                        at,
+                                        ot,
                                         He,
                                         {
                                           alias: null,
@@ -3164,18 +3165,18 @@ __d(
                                     },
                                     Je,
                                     et,
-                                    nt,
-                                    ot,
+                                    tt,
+                                    rt,
+                                    at,
                                     it,
-                                    lt,
-                                    _t,
+                                    pt,
+                                    ft,
                                     gt,
-                                    ht,
-                                    Ct,
+                                    yt,
+                                    bt,
                                     vt,
                                     St,
                                     Rt,
-                                    Lt,
                                     {
                                       alias: null,
                                       args: null,
@@ -3185,8 +3186,8 @@ __d(
                                       name: "zero_outcome_budget_mfr",
                                       plural: !1,
                                       selections: [
+                                        Lt,
                                         Et,
-                                        kt,
                                         {
                                           alias: null,
                                           args: null,
@@ -3428,7 +3429,7 @@ __d(
                                                   storageKey: null,
                                                 },
                                                 Re,
-                                                bt,
+                                                Ct,
                                               ],
                                               storageKey: null,
                                             },
@@ -3438,7 +3439,7 @@ __d(
                                             xe,
                                             Ie,
                                             Te,
-                                            rt,
+                                            nt,
                                           ],
                                           storageKey: null,
                                         },
@@ -3473,7 +3474,7 @@ __d(
                                       name: "capi_performance_match_key",
                                       plural: !1,
                                       selections: [
-                                        Dt,
+                                        Tt,
                                         {
                                           alias: null,
                                           args: null,
@@ -3491,7 +3492,7 @@ __d(
                                               name: "aly_acr_percentage",
                                               storageKey: null,
                                             },
-                                            at,
+                                            ot,
                                             {
                                               alias: null,
                                               args: null,
@@ -3500,7 +3501,7 @@ __d(
                                               storageKey: null,
                                             },
                                             He,
-                                            Ut,
+                                            qt,
                                           ],
                                           storageKey: null,
                                         },
@@ -3515,7 +3516,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "capi_performance_match_key_v2",
                                       plural: !1,
-                                      selections: [at, je, He, Ut, Dt],
+                                      selections: [ot, je, He, qt, Tt],
                                       storageKey: null,
                                     },
                                     {
@@ -3526,7 +3527,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "capi_performance_match_key_v3_mfr",
                                       plural: !1,
-                                      selections: [at, je, He, Ut],
+                                      selections: [ot, je, He, qt],
                                       storageKey: null,
                                     },
                                     {
@@ -3602,9 +3603,9 @@ __d(
                                       name: "signals_growth_capi_v2",
                                       plural: !1,
                                       selections: [
+                                        Bt,
                                         Wt,
-                                        qt,
-                                        Dt,
+                                        Tt,
                                         {
                                           alias: null,
                                           args: null,
@@ -3614,7 +3615,7 @@ __d(
                                         },
                                         je,
                                         He,
-                                        $t,
+                                        xt,
                                       ],
                                       storageKey: null,
                                     },
@@ -3626,7 +3627,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "signals_vo_using_co_model_mfr",
                                       plural: !1,
-                                      selections: [Vt, at, Ht, Gt],
+                                      selections: [Ut, ot, Vt, Ht],
                                       storageKey: null,
                                     },
                                     {
@@ -3638,9 +3639,9 @@ __d(
                                       name: "value_co_campaigns_low_purchase_dq_mfr",
                                       plural: !1,
                                       selections: [
-                                        Vt,
-                                        Gt,
+                                        Ut,
                                         Ht,
+                                        Vt,
                                         He,
                                         {
                                           alias: null,
@@ -3649,7 +3650,7 @@ __d(
                                           name: "issue_type",
                                           storageKey: null,
                                         },
-                                        at,
+                                        ot,
                                       ],
                                       storageKey: null,
                                     },
@@ -3662,7 +3663,7 @@ __d(
                                       name: "capi_crm_setup_mfr",
                                       plural: !1,
                                       selections: [
-                                        Vt,
+                                        Ut,
                                         He,
                                         {
                                           alias: null,
@@ -3703,7 +3704,7 @@ __d(
                                       kind: "LinkedField",
                                       name: "offsite_conversion_leads_optimization_mfr",
                                       plural: !1,
-                                      selections: ft,
+                                      selections: _t,
                                       storageKey: null,
                                     },
                                     {
@@ -3750,33 +3751,6 @@ __d(
                                           args: null,
                                           kind: "ScalarField",
                                           name: "is_using_video_only",
-                                          storageKey: null,
-                                        },
-                                      ],
-                                      storageKey: null,
-                                    },
-                                    {
-                                      alias: null,
-                                      args: null,
-                                      concreteType:
-                                        "XFBAdAccountRecommendationAutoCatSelectionEnhancementMFRForGQLGen",
-                                      kind: "LinkedField",
-                                      name: "auto_cat_selection_enhancement",
-                                      plural: !1,
-                                      selections: [
-                                        tt,
-                                        {
-                                          alias: null,
-                                          args: null,
-                                          kind: "ScalarField",
-                                          name: "catalog_name",
-                                          storageKey: null,
-                                        },
-                                        {
-                                          alias: null,
-                                          args: null,
-                                          kind: "ScalarField",
-                                          name: "external_catalog_url",
                                           storageKey: null,
                                         },
                                       ],
@@ -3838,16 +3812,16 @@ __d(
                                           name: "autobid_to_manual_bid_mapping",
                                           plural: !0,
                                           selections: [
-                                            zt,
+                                            Gt,
                                             ke,
                                             _e,
+                                            zt,
                                             jt,
                                             Kt,
                                             Qt,
                                             Xt,
+                                            nt,
                                             Yt,
-                                            rt,
-                                            Jt,
                                             {
                                               alias: null,
                                               args: null,
@@ -3855,7 +3829,7 @@ __d(
                                               name: "estimated_cpa_or_roas",
                                               storageKey: null,
                                             },
-                                            Zt,
+                                            Jt,
                                             {
                                               alias: null,
                                               args: null,
@@ -3895,10 +3869,10 @@ __d(
                                               kind: "LinkedField",
                                               name: "bid_recommendation_options",
                                               plural: !0,
-                                              selections: [Yt, en],
+                                              selections: [Xt, Zt],
                                               storageKey: null,
                                             },
-                                            Zt,
+                                            Jt,
                                             _e,
                                           ],
                                           storageKey: null,
@@ -3933,8 +3907,8 @@ __d(
                                               name: "bid_recommendation_options",
                                               plural: !0,
                                               selections: [
-                                                Yt,
-                                                en,
+                                                Xt,
+                                                Zt,
                                                 {
                                                   alias: null,
                                                   args: null,
@@ -3966,8 +3940,8 @@ __d(
                                               ],
                                               storageKey: null,
                                             },
-                                            Zt,
-                                            zt,
+                                            Jt,
+                                            Gt,
                                             ke,
                                             _e,
                                           ],
@@ -3987,14 +3961,14 @@ __d(
                                       selections: [
                                         _e,
                                         ke,
-                                        Zt,
-                                        rt,
-                                        Se,
                                         Jt,
+                                        nt,
+                                        Se,
+                                        Yt,
+                                        jt,
                                         Kt,
                                         Qt,
-                                        Xt,
-                                        jt,
+                                        zt,
                                       ],
                                       storageKey: null,
                                     },
@@ -4015,10 +3989,10 @@ __d(
                                           kind: "LinkedField",
                                           name: "adgroup_idto_child_recommendation_types",
                                           plural: !0,
-                                          selections: [he, tn],
+                                          selections: [he, en],
                                           storageKey: null,
                                         },
-                                        tn,
+                                        en,
                                       ],
                                       storageKey: null,
                                     },
@@ -4034,7 +4008,7 @@ __d(
                                   name: "root_cause_identifier",
                                   plural: !1,
                                   selections: [
-                                    It,
+                                    kt,
                                     {
                                       alias: null,
                                       args: null,
@@ -4049,8 +4023,8 @@ __d(
                                   ],
                                   storageKey: null,
                                 },
-                                rt,
-                                nn,
+                                nt,
+                                tn,
                                 {
                                   alias: null,
                                   args: null,
@@ -4076,7 +4050,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "nodes",
                                           plural: !0,
-                                          selections: [h, V, rt, rn, on, nn],
+                                          selections: [h, V, nt, nn, rn, tn],
                                           storageKey: null,
                                         },
                                       ],
@@ -4098,7 +4072,7 @@ __d(
                                           kind: "LinkedField",
                                           name: "nodes",
                                           plural: !0,
-                                          selections: [h, V, de, rn, on],
+                                          selections: [h, V, de, nn, rn],
                                           storageKey: null,
                                         },
                                       ],
@@ -4135,7 +4109,7 @@ __d(
           ],
         },
         params: {
-          id: "29148636651471705",
+          id: "29023576343991967",
           metadata: {},
           name: "MAIBAUgpRecommendationsGraphQLQuery",
           operationKind: "query",

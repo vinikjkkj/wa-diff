@@ -1,63 +1,72 @@
 __d(
   "WAWebContactImportCSVValidation",
-  ["WAWebContactImportCSVParsingUtils", "WAWebContactImportTypedError"],
+  [
+    "WALogger",
+    "WAWebContactImportCSVParsingUtils",
+    "WAWebContactImportTypedError",
+    "getErrorSafe",
+  ],
   function (t, n, r, o, a, i, l) {
     "use strict";
-    var e = (function (e) {
-      function t(t) {
-        var n;
-        return (
-          (n =
-            e.call(this, o("WAWebContactImportTypedError").FileError.FORMAT) ||
-            this),
-          (n.issue = t),
-          n
-        );
-      }
-      return (babelHelpers.inheritsLoose(t, e), t);
-    })(o("WAWebContactImportTypedError").WAWebContactImportTypedError);
-    async function s(e, t, n, r) {
-      if ((r === void 0 && (r = {}), !y(t)))
+    var e,
+      s = (function (e) {
+        function t(t) {
+          var n;
+          return (
+            (n =
+              e.call(
+                this,
+                o("WAWebContactImportTypedError").FileError.FORMAT,
+              ) || this),
+            (n.issue = t),
+            n
+          );
+        }
+        return (babelHelpers.inheritsLoose(t, e), t);
+      })(o("WAWebContactImportTypedError").WAWebContactImportTypedError);
+    async function u(e, t, n, r) {
+      if ((r === void 0 && (r = {}), !b(t)))
         return { result: t, separator: null };
       var a = r.fullFileProbe === !0,
-        i = a ? e : e.slice(0, _),
-        l = a ? void 0 : f,
+        i = a ? e : e.slice(0, g),
+        l = a ? void 0 : h,
         s = await Promise.all(
-          h.map(function (e) {
-            return u(i, e, l, n);
+          C.map(function (e) {
+            return c(i, e, l, n);
           }),
         ),
-        c = [],
-        d = [];
-      for (var m of s)
-        m.status === "failed"
-          ? d.push(m.error)
-          : m.candidate != null &&
-            c.push({ candidate: m.candidate, result: m.result });
-      if (d.length === s.length) throw d[0];
-      var p = c.length === 1 ? c[0] : null;
-      return p == null
+        u = [],
+        m = [];
+      for (var p of s)
+        p.status === "failed"
+          ? m.push(p.error)
+          : p.candidate != null &&
+            u.push({ candidate: p.candidate, result: p.result });
+      if (m.length === s.length) throw m[0];
+      d(m, s.length);
+      var _ = u.length === 1 ? u[0] : null;
+      return _ == null
         ? { result: t, separator: null }
         : {
             result: a
-              ? p.result
+              ? _.result
               : await o("WAWebContactImportCSVParsingUtils").loadPapaParse(
                   e,
-                  p.candidate.delimiter,
+                  _.candidate.delimiter,
                 ),
-            separator: p.candidate.separator,
+            separator: _.candidate.separator,
           };
     }
-    async function u(e, t, n, r) {
+    async function c(e, t, n, r) {
       try {
         var a = await o("WAWebContactImportCSVParsingUtils").loadPapaParse(
             e,
             t.delimiter,
             n,
           ),
-          i = r(a.data, t.delimiter, a.errors.some(p));
+          i = r(a.data, t.delimiter, a.errors.some(f));
         return {
-          candidate: i != null && i.data.length >= g ? t : null,
+          candidate: i != null && i.data.length >= y ? t : null,
           result: a,
           status: "completed",
         };
@@ -65,79 +74,100 @@ __d(
         return { error: e, status: "failed" };
       }
     }
-    function c(t, n) {
-      var r,
-        o = E(t),
-        a = C(o, n.meta.delimiter);
-      if (a != null) throw new e(a);
-      var i = n.errors.find(p);
-      if (i != null) {
-        var l = L(o, n.meta.delimiter),
-          s = i.index != null ? k(o.slice(0, i.index)) + 1 : 1,
-          u = i.row,
-          c = i.index == null && u != null && (r = l[u]) != null ? r : s;
-        throw new e(m(i, c));
+    function d(t, n) {
+      if (t.length !== 0) {
+        var a = t
+          .map(function (e) {
+            return r("getErrorSafe")(e).name;
+          })
+          .join(",");
+        o("WALogger").WARN(
+          e ||
+            (e = babelHelpers.taggedTemplateLiteralLoose([
+              "[contact-import] delimiter probe failed for ",
+              " of ",
+              " delimiters: ",
+              "",
+            ])),
+          t.length,
+          n,
+          a,
+        );
       }
     }
-    function d(t, n, r, o) {
-      o === void 0 && (o = null);
-      var a = n.data,
-        i = a[r];
-      if (i != null)
+    function m(e, t) {
+      var n,
+        r = I(e),
+        o = v(r, t.meta.delimiter);
+      if (o != null) throw new s(o);
+      var a = t.errors.find(f);
+      if (a != null) {
+        var i = k(r, t.meta.delimiter),
+          l = a.index != null ? T(r.slice(0, a.index)) + 1 : 1,
+          u = a.row,
+          c = a.index == null && u != null && (n = i[u]) != null ? n : l;
+        throw new s(_(a, c));
+      }
+    }
+    function p(e, t, n, r) {
+      r === void 0 && (r = null);
+      var o = t.data,
+        a = o[n];
+      if (a != null)
         for (
-          var l = E(t), s = L(l, n.meta.delimiter), u = r + 1;
-          u < a.length;
+          var i = I(e), l = k(i, t.meta.delimiter), u = n + 1;
+          u < o.length;
           u++
         ) {
           var c,
-            d = a[u];
-          if (!(I(d) || d.length === i.length)) {
-            var m = (c = s[u]) != null ? c : u + 1;
-            throw o != null
-              ? new e({
+            d = o[u];
+          if (!(D(d) || d.length === a.length)) {
+            var m = (c = l[u]) != null ? c : u + 1;
+            throw r != null
+              ? new s({
                   actualColumnCount: d.length,
-                  expectedColumnCount: i.length,
+                  expectedColumnCount: a.length,
                   physicalRow: m,
                   reason: "separator_column_count",
-                  separator: o,
+                  separator: r,
                 })
-              : new e({
+              : new s({
                   actualColumnCount: d.length,
-                  expectedColumnCount: i.length,
+                  expectedColumnCount: a.length,
                   physicalRow: m,
                   reason: "column_count",
                 });
           }
         }
     }
-    function m(e, t) {
+    function _(e, t) {
       return e.code === "InvalidQuotes"
         ? { physicalRow: t, reason: "invalid_quotes" }
         : e.code === "MissingQuotes"
           ? { physicalRow: t, reason: "missing_quotes" }
           : { physicalRow: t, reason: "parse_error" };
     }
-    function p(e) {
+    function f(e) {
       return e.type !== "FieldMismatch" && e.code !== "UndetectableDelimiter";
     }
-    var _ = 64 * 1024,
-      f = 100,
-      g = 2,
-      h = [
+    var g = 64 * 1024,
+      h = 100,
+      y = 2,
+      C = [
         { delimiter: "	", separator: "tab" },
         { delimiter: ";", separator: "semicolon" },
       ];
-    function y(e) {
+    function b(e) {
       return e.errors.some(function (e) {
         return e.code === "UndetectableDelimiter";
       });
     }
-    function C(e, t) {
+    function v(e, t) {
       for (var n = !0, r = null, o = 1, a = 0; a < e.length; a++) {
         var i = e[a];
         if (i === '"') {
           if (!n) return { physicalRow: o, reason: "invalid_quotes" };
-          var l = b(e, a + 1, o, t);
+          var l = S(e, a + 1, o, t);
           if (l.issue != null) return l.issue;
           ((a = l.endIndex), (o = l.physicalRow), (n = !1));
         } else if (
@@ -146,7 +176,7 @@ __d(
             `
 `
         ) {
-          var s = R(e, a);
+          var s = E(e, a);
           if (s.endIndex < e.length - 1) {
             if (r == null) r = s.lineEnding;
             else if (s.lineEnding !== r)
@@ -158,11 +188,11 @@ __d(
               };
           }
           ((a = s.endIndex), o++, (n = !0));
-        } else S(e, a, t) ? ((a += t.length - 1), (n = !0)) : (n = !1);
+        } else L(e, a, t) ? ((a += t.length - 1), (n = !0)) : (n = !1);
       }
       return null;
     }
-    function b(e, t, n, r) {
+    function S(e, t, n, r) {
       for (var o = n, a = t; a < e.length; a++) {
         var i = e[a];
         if (
@@ -171,16 +201,16 @@ __d(
             `
 `
         )
-          ((a = R(e, a).endIndex), o++);
+          ((a = E(e, a).endIndex), o++);
         else if (i === '"') {
           if (e[a + 1] === '"') {
             a++;
             continue;
           }
-          var l = v(e, a + 1, r),
+          var l = R(e, a + 1, r),
             s = e[l];
           return s != null &&
-            !S(e, l, r) &&
+            !L(e, l, r) &&
             s !== "\r" &&
             s !==
               `
@@ -199,14 +229,14 @@ __d(
         physicalRow: o,
       };
     }
-    function v(e, t, n) {
-      for (var r = t; !S(e, r, n) && (e[r] === " " || e[r] === "	"); ) r++;
+    function R(e, t, n) {
+      for (var r = t; !L(e, r, n) && (e[r] === " " || e[r] === "	"); ) r++;
       return r;
     }
-    function S(e, t, n) {
+    function L(e, t, n) {
       return n !== "" && e.startsWith(n, t);
     }
-    function R(e, t) {
+    function E(e, t) {
       return e[t] === "\r"
         ? e[t + 1] ===
           `
@@ -215,7 +245,7 @@ __d(
           : { endIndex: t, lineEnding: "CR" }
         : { endIndex: t, lineEnding: "LF" };
     }
-    function L(e, t) {
+    function k(e, t) {
       for (var n = [1], r = !0, o = !1, a = 1, i = 0; i < e.length; i++) {
         var l = e[i];
         o
@@ -227,34 +257,34 @@ __d(
                 l ===
                   `
 `) &&
-              ((i = R(e, i).endIndex), a++)
+              ((i = E(e, i).endIndex), a++)
           : l === "\r" ||
               l ===
                 `
 `
-            ? ((i = R(e, i).endIndex), a++, n.push(a), (r = !0))
+            ? ((i = E(e, i).endIndex), a++, n.push(a), (r = !0))
             : l === t
               ? (r = !0)
               : (l === '"' && r && (o = !0), (r = !1));
       }
       return n;
     }
-    function E(e) {
+    function I(e) {
       return e.charCodeAt(0) === 65279 ? e.slice(1) : e;
     }
-    function k(e) {
+    function T(e) {
       var t = e.match(/\r\n|\r|\n/g);
       return t == null ? 0 : t.length;
     }
-    function I(e) {
+    function D(e) {
       return e.every(function (e) {
         return e.trim() === "";
       });
     }
-    ((l.WAWebContactImportCSVFormatError = e),
-      (l.recoverUndetectableCSVDelimiter = s),
-      (l.validateCSVParseResult = c),
-      (l.validateCSVColumnCounts = d));
+    ((l.WAWebContactImportCSVFormatError = s),
+      (l.recoverUndetectableCSVDelimiter = u),
+      (l.validateCSVParseResult = m),
+      (l.validateCSVColumnCounts = p));
   },
   98,
 );

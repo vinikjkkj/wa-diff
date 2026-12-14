@@ -1,7 +1,6 @@
 __d(
   "WAWebSlashCommandCoworkers",
   [
-    "WAWebChatGetters",
     "WAWebContactCollection",
     "WAWebFrontendContactGetters",
     "WAWebLidMigrationUtils",
@@ -37,10 +36,10 @@ __d(
         : null;
     }
     function d(e) {
-      return y(e) ? b(o("WAWebLidMigrationUtils").toPn(e)) : null;
+      return g(e) ? y(o("WAWebLidMigrationUtils").toPn(e)) : null;
     }
     function m(e, t) {
-      var n = o("WAWebOrgGatingUtils").isOrgsEnabled() ? e.flatMap(h) : [];
+      var n = o("WAWebOrgGatingUtils").isOrgsEnabled() ? e.flatMap(f) : [];
       if (n.length === 0) return r("WAWebNoop");
       var a = !0;
       return (
@@ -69,41 +68,27 @@ __d(
       );
     }
     function p(e) {
-      var t = o("WAWebChatGetters").getIsGroup(e) ? _(e) : [e.id],
-        n = t.filter(f);
-      return n.length > 0 && n.every(y);
-    }
-    function _(e) {
-      var t = e.groupMetadata;
-      return t == null || t.stale
-        ? []
-        : t.participants.map(function (e) {
-            var t = e.id;
-            return t;
-          });
-    }
-    function f(e) {
       return (
         e != null && e.isRegularUser() && !o("WAWebUserUtils").isMeAccount(e)
       );
     }
-    function g(e) {
-      return C(
+    function _(e) {
+      return h(
         e
           .map(function (e) {
             var t = e.wid;
             return t;
           })
-          .filter(f),
+          .filter(p),
       );
     }
-    function h(e) {
-      if (d(e) != null || b(o("WAWebLidMigrationUtils").toPn(e)) == null)
+    function f(e) {
+      if (d(e) != null || y(o("WAWebLidMigrationUtils").toPn(e)) == null)
         return [];
       var t = o("WAWebLidMigrationUtils").toUserLid(e);
       return t != null ? [t] : [];
     }
-    function y(e) {
+    function g(e) {
       var t;
       return (
         ((t = o("WAWebOrgMemberContactName").getKnownOrgMember(
@@ -113,22 +98,21 @@ __d(
           : t.orgIds.includes(u)) === !0
       );
     }
-    function C(e) {
+    function h(e) {
       var t = new Set();
       return e.filter(function (e) {
         var n = e.toString();
         return t.has(n) ? !1 : (t.add(n), !0);
       });
     }
-    function b(e) {
+    function y(e) {
       return e != null && !e.isLid() ? "+" + e.user : null;
     }
     ((l.getContactName = c),
       (l.getCoworkerPhone = d),
       (l.watchCoworkers = m),
-      (l.isEveryoneElseACoworker = p),
-      (l.isOtherPerson = f),
-      (l.getMentionedPeople = g));
+      (l.isOtherPerson = p),
+      (l.getMentionedPeople = _));
   },
   98,
 );

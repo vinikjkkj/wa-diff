@@ -194,7 +194,7 @@ __d(
             uim: c,
           });
         },
-        y = function (t, n, a, i, l) {
+        y = function (t, n, a, i, l, u) {
           if ((i === void 0 && (i = !0), l === void 0 && (l = !0), n)) {
             var e = function (n, r, i) {
               var e =
@@ -236,11 +236,14 @@ __d(
                   threadLevelAction: "MUTE",
                 }));
             };
-            if (i) {
-              var u = s._(/*BTDS*/ "");
+            if (u != null)
+              (o("WAWebUserPrefsGeneral").setLastChatMuteDuration(u),
+                e(o("WAWebMuteExpirations").calculateMuteExpiration(u), u, a));
+            else if (i) {
+              var m = s._(/*BTDS*/ "");
               o("WAWebModalManager").ModalManager.open(
                 d.jsx(r("WAWebMutePopup.react"), {
-                  title: u,
+                  title: m,
                   mute: t.mute,
                   onMute: e,
                   entryPoint: a,
@@ -249,9 +252,9 @@ __d(
                 { transition: "modal", uim: c },
               );
             } else {
-              var m = Number.POSITIVE_INFINITY,
-                p = o("WAWebMuteExpirations").calculateMuteExpiration(m);
-              e(p, m, a != null ? a : 0);
+              var p = Number.POSITIVE_INFINITY,
+                f = o("WAWebMuteExpirations").calculateMuteExpiration(p);
+              e(f, p, a != null ? a : 0);
             }
           } else {
             (t.pendingAction++,
@@ -260,7 +263,7 @@ __d(
                 .finally(function () {
                   t.pendingAction--;
                 }));
-            var f =
+            var g =
               a === 1
                 ? o("WAWebWamEnumMuteEntryPoint").MUTE_ENTRY_POINT
                     .CHAT_LIST_SCREEN
@@ -270,22 +273,22 @@ __d(
                   : o("WAWebWamEnumMuteEntryPoint").MUTE_ENTRY_POINT
                       .CONVERSATION_SCREEN;
             (o("WAWebChatGetters").getIsPSA(t) && a !== 0
-              ? o("WAWebWamChatPSALogger").logChatPSAUnmute(f)
+              ? o("WAWebWamChatPSALogger").logChatPSAUnmute(g)
               : !o("WAWebChatGetters").getIsPSA(t) &&
                 !o("WAWebChatGetters").getIsNewsletter(t) &&
-                o("WAWebChatMuteLogger").logChatUnmute(t, f),
+                o("WAWebChatMuteLogger").logChatUnmute(t, g),
               (t.isBusinessGroup() || t.contact.isBusiness) &&
                 new (o(
                   "WAWebBusinessUnmuteWamEvent",
                 ).BusinessUnmuteWamEvent)().commit(),
-              _({ chat: t, muteEntryPoint: f, shouldMute: !1 }),
+              _({ chat: t, muteEntryPoint: g, shouldMute: !1 }),
               o(
                 "WAWebQbmThreadLevelActionLogEventLazy",
               ).logQbmThreadLevelAction({
                 chat: t,
                 threadActionEntryPoint: o(
                   "WAWebQbmThreadLevelActionLogEventLazy",
-                ).threadActionEntryPointFromMuteEntryPoint(f),
+                ).threadActionEntryPointFromMuteEntryPoint(g),
                 threadLevelAction: "UNMUTE",
               }));
           }

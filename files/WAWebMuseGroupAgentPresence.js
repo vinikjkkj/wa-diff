@@ -16,7 +16,7 @@ __d(
         (e == null
           ? void 0
           : e.participants.some(function (e) {
-              return c(e.id);
+              return c(e.id) || d(e.id);
             })) === !0
       );
     }

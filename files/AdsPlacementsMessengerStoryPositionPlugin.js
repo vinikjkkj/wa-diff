@@ -20,7 +20,6 @@ __d(
     "AdsMutators",
     "AdsODAXUtils",
     "AdsPlacementAPISpecReaderUtils",
-    "AdsPlacementAPISpecReaderUtilsShared",
     "AdsPlacementAPISpecWriterUtils",
     "AdsPlacementCopy",
     "AdsPlacementEligibilityInfoUtils",
@@ -306,9 +305,11 @@ __d(
                 );
         },
         isActive: function (t) {
-          return o(
-            "AdsPlacementAPISpecReaderUtilsShared",
-          ).isActiveMessengerPosition(t, "story");
+          return o("AdsPlacementAPISpecReaderUtils").isActivePosition(
+            t,
+            "messenger",
+            "story",
+          );
         },
         adsetValidators: [r("AdsCampaignMessengerStoryPositionValidator")],
         adsetReducer: function (t, n) {

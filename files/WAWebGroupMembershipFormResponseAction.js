@@ -7,6 +7,7 @@ __d(
     "WAWebGroupMembershipFormCryptoTypes",
     "WAWebGroupMembershipFormDevStore",
     "WAWebGroupMembershipFormGating",
+    "WAWebGroupMembershipFormHasResponse",
     "WAWebGroupMembershipRequestsService",
     "WAWebWidFactory",
     "getErrorSafe",
@@ -24,7 +25,9 @@ __d(
       if (
         !(
           t.membershipFormResponse != null ||
-          !v(e, t) ||
+          !o(
+            "WAWebGroupMembershipFormHasResponse",
+          ).hasGroupMembershipFormResponse(e, t) ||
           !o(
             "WAWebGroupMembershipFormGating",
           ).isGroupMembershipFormReviewEnabled()
@@ -87,7 +90,7 @@ __d(
         i = null,
         l = !1;
       try {
-        a = await b(S(e, t));
+        a = await b(v(e, t));
       } catch (e) {
         ((l = !0), (i = e));
       }
@@ -134,16 +137,6 @@ __d(
       }
     }
     function v(e, t) {
-      return o("WAWebGroupMembershipFormDevStore").isGMFDevMode()
-        ? e.isUser() || !t.id.isUser()
-          ? !1
-          : o("WAWebGroupMembershipFormDevStore").hasDevMembershipFormAnswers(
-              o("WAWebWidFactory").asGroupWidOrThrow(e),
-              o("WAWebWidFactory").asUserWidOrThrow(t.id),
-            )
-        : t.hasMembershipFormAnswers;
-    }
-    function S(e, t) {
       return o("WAWebGroupMembershipFormDevStore").isGMFDevMode()
         ? o("WAWebGroupMembershipFormDevStore")
             .loadDevMembershipFormAnswers(

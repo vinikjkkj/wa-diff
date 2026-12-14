@@ -4,28 +4,29 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e,
       s = e || (e = o("react"));
-    function u(e, t, n) {
-      var a = new AbortController(),
-        i = null;
+    function u(e, t, n, a) {
+      var i = new AbortController(),
+        l = null;
       return (
-        (i = o("WDSDialogBridge").openWDSDialogWithLifetime(
+        (l = o("WDSDialogBridge").openWDSDialogWithLifetime(
           s.jsx(r("WAWebPowerAdminHubNewEventDialog.react"), {
             eventId: e,
+            guestGroupIds: a,
             onClose: function () {
-              if (!a.signal.aborted) {
+              if (!i.signal.aborted) {
                 var e;
-                (e = i) == null || e.close();
+                (e = l) == null || e.close();
               }
             },
-            signal: a.signal,
+            signal: i.signal,
           }),
           function () {
-            (a.abort(), (i = null), n());
+            (i.abort(), (l = null), n());
           },
           t,
           { dismissOnWindowResize: !1 },
         )),
-        i
+        l
       );
     }
     l.openPowerAdminHubNewEventDialog = u;

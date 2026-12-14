@@ -7,6 +7,8 @@ __d(
     "WAWebBotUtils",
     "WAWebChatCollection",
     "WAWebFrontendChatGetters",
+    "WAWebHandleHatchApproval",
+    "WAWebHatchApprovalManager",
     "WAWebMuteCollection",
     "WAWebMuteGetters",
     "WAWebNotificationHelpers",
@@ -52,7 +54,7 @@ __d(
         (a.$WAWebHatchApprovalNotification$p_2 = function (t) {
           if (h(t))
             return r("WAWebNotificationMuteReason").HatchApprovalChatOnScreen;
-          var e = y();
+          var e = b();
           return e != null && o("WAWebMuteGetters").getIsMuted(e.mute)
             ? r("WAWebNotificationMuteReason").MutedChat
             : (e == null ? void 0 : e.archive) === !0
@@ -74,7 +76,7 @@ __d(
               ),
               !1
             );
-          var e = y(),
+          var e = b(),
             t =
               e != null &&
               o("WAWebNotificationHelpers").shouldEnableNotificationGranular(e);
@@ -91,16 +93,14 @@ __d(
           );
         }),
         (a.shouldPlaySound = function () {
-          var e = y();
           return (
             this.shouldShowBanner() &&
-            e != null &&
-            o("WAWebNotificationHelpers").shouldPlaySoundGranular(e) &&
+            y(this.notification.subjectId) &&
             t.prototype.shouldPlaySound.call(this)
           );
         }),
         (a.getBannerOptions = function () {
-          var e = y(),
+          var e = b(),
             t =
               !o("WAWebMuteCollection").MuteCollection.getGlobalPreviews() ||
               e == null ||
@@ -119,11 +119,12 @@ __d(
               tag: this.buildKey(),
               title: t ? f() : this.notification.title,
               body: t ? g() : this.notification.body,
+              silent: C(this.notification.subjectId),
             }
           );
         }),
         (a.getIcon = async function () {
-          var e = y();
+          var e = b();
           if (e == null) return "";
           var t = await o("WAWebNotificationIconUtils").getChatNotificationIcon(
             e,
@@ -145,7 +146,7 @@ __d(
           );
         }),
         (a.getChatKind = function () {
-          var e = y();
+          var e = b();
           return e == null ? null : o("WAWebFrontendChatGetters").getKind(e);
         }),
         (a.matchesChat = function (t) {
@@ -173,7 +174,25 @@ __d(
         (e == null ? void 0 : e.isChatsSurfaceActive) === !0
       );
     }
-    function y() {
+    function y(e) {
+      var t = b();
+      return (
+        !C(e) &&
+        t != null &&
+        o("WAWebNotificationHelpers").shouldPlaySoundGranular(t)
+      );
+    }
+    function C(e) {
+      var t,
+        n =
+          (t = o("WAWebHandleHatchApproval").getHatchApprovalAwaitingDecode(
+            e,
+          )) != null
+            ? t
+            : r("WAWebHatchApprovalManager").getApproval(e);
+      return (n == null ? void 0 : n.attentionMode) === "background";
+    }
+    function b() {
       return o("WAWebChatCollection").ChatCollection.get(
         o("WAWebBotUtils").HATCH_BOT_FBID_WID,
       );

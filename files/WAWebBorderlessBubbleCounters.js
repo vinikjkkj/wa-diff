@@ -1,0 +1,146 @@
+__d(
+  "WAWebBorderlessBubbleCounters",
+  ["WAWebODS"],
+  function (t, n, r, o, a, i, l) {
+    function e(e) {
+      e: {
+        if (e === "legacy_context") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.legacy_context");
+          break e;
+        }
+        if (e === "legacy_content") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.legacy_content");
+          break e;
+        }
+        if (e === "bot_streaming") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.bot_streaming");
+          break e;
+        }
+        if (e === "psa") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.psa");
+          break e;
+        }
+        if (e === "ctwa_context") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.ctwa_context");
+          break e;
+        }
+        if (e === "business_meta") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.business_meta");
+          break e;
+        }
+        if (e === "ephemeral_out_of_sync") {
+          r("WAWebODS").incr(
+            "web.borderless_bubbles.deny.ephemeral_out_of_sync",
+          );
+          break e;
+        }
+        if (e === "channel_meta") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.channel_meta");
+          break e;
+        }
+        if (e === "forwarded_attribution") {
+          r("WAWebODS").incr(
+            "web.borderless_bubbles.deny.forwarded_attribution",
+          );
+          break e;
+        }
+        if (e === "legacy_search_the_web") {
+          r("WAWebODS").incr(
+            "web.borderless_bubbles.deny.legacy_search_the_web",
+          );
+          break e;
+        }
+        if (e === "quote") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.quote");
+          break e;
+        }
+        if (e === "group_history") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.group_history");
+          break e;
+        }
+        if (e === "unsupported_content") {
+          r("WAWebODS").incr("web.borderless_bubbles.deny.unsupported_content");
+          break e;
+        }
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            e,
+        );
+      }
+    }
+    function s(e) {
+      e: {
+        if (e === "no_timestamp") {
+          r("WAWebODS").incr("web.borderless_bubbles.fallback.no_timestamp");
+          break e;
+        }
+        if (e === "replies_label") {
+          r("WAWebODS").incr("web.borderless_bubbles.fallback.replies_label");
+          break e;
+        }
+        if (e === "legacy_author") {
+          r("WAWebODS").incr("web.borderless_bubbles.fallback.legacy_author");
+          break e;
+        }
+        if (e === "quote") {
+          r("WAWebODS").incr("web.borderless_bubbles.fallback.quote");
+          break e;
+        }
+        if (e === "quote_sender") {
+          r("WAWebODS").incr("web.borderless_bubbles.fallback.quote_sender");
+          break e;
+        }
+        if (e === "media_no_preview") {
+          r("WAWebODS").incr(
+            "web.borderless_bubbles.fallback.media_no_preview",
+          );
+          break e;
+        }
+        if (e === "media_hd_pair") {
+          r("WAWebODS").incr("web.borderless_bubbles.fallback.media_hd_pair");
+          break e;
+        }
+        if (e === "media_no_duration") {
+          r("WAWebODS").incr(
+            "web.borderless_bubbles.fallback.media_no_duration",
+          );
+          break e;
+        }
+        if (e === "media_not_downloaded") {
+          r("WAWebODS").incr(
+            "web.borderless_bubbles.fallback.media_not_downloaded",
+          );
+          break e;
+        }
+        if (e === "media_gif_provider_logo") {
+          r("WAWebODS").incr(
+            "web.borderless_bubbles.fallback.media_gif_provider_logo",
+          );
+          break e;
+        }
+        if (e === "media_not_ready") {
+          r("WAWebODS").incr("web.borderless_bubbles.fallback.media_not_ready");
+          break e;
+        }
+        if (e === "media_pip") {
+          r("WAWebODS").incr("web.borderless_bubbles.fallback.media_pip");
+          break e;
+        }
+        if (e === "render_error") {
+          r("WAWebODS").incr("web.borderless_bubbles.fallback.render_error");
+          break e;
+        }
+        if (e === "routing") {
+          r("WAWebODS").incr("web.borderless_bubbles.fallback.routing");
+          break e;
+        }
+        throw Error(
+          "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+            e,
+        );
+      }
+    }
+    ((l.countBorderlessDeny = e), (l.countBorderlessFallback = s));
+  },
+  98,
+);

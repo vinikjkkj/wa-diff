@@ -7,6 +7,7 @@ __d(
     "WAPromiseTimeout",
     "WAWebODS",
     "WAWebPonyfillsIdleCallback",
+    "WAWebVoipAudioIoThreadODS",
     "WAWebVoipHiddenPrewarmIdleWork",
     "WAWebVoipPthreadGlueFailureTracker",
     "WAWebVoipPthreadHardening",
@@ -267,11 +268,11 @@ __d(
               ));
           }),
           (t.$17 = function () {
-            var e = this.$5,
-              t = this.$1.PThread.unusedWorkers,
-              n = this.getRunningWorkerCount(),
-              r = this.getTotalWorkerCount();
-            if (r <= e) {
+            var e = this.$1.PThread.unusedWorkers,
+              t = this.getRunningWorkerCount(),
+              n = this.getTotalWorkerCount(),
+              r = this.$20(n);
+            if (n <= r) {
               o("WALogger").LOG(
                 f ||
                   (f = babelHelpers.taggedTemplateLiteralLoose([
@@ -279,13 +280,13 @@ __d(
                     " <= target=",
                     "",
                   ])),
+                n,
                 r,
-                e,
               );
               return;
             }
-            var a = r - e,
-              i = Math.min(a, t.length);
+            var a = n - r,
+              i = Math.min(a, e.length);
             if (i <= 0) {
               o("WALogger").LOG(
                 g ||
@@ -294,8 +295,8 @@ __d(
                     " run=",
                     "",
                   ])),
-                t.length,
-                n,
+                e.length,
+                t,
               );
               return;
             }
@@ -307,8 +308,8 @@ __d(
                   " -",
                   "",
                 ])),
+              n,
               r,
-              e,
               i,
             );
             var l = this.$12();
@@ -317,7 +318,7 @@ __d(
               o("WAWebVoipQplHelpers").VoipWorkerSetupQplPoint.POOL_SHRINK,
             );
             for (var s = 0; s < i; s++) {
-              var u = t.pop();
+              var u = e.pop();
               u != null && u.close();
             }
             (o("WALogger").LOG(
@@ -333,6 +334,16 @@ __d(
               this.getRunningWorkerCount(),
             ),
               o("WAWebVoipQplHelpers").endVoipWorkerSetupQplSuccess(l));
+          }),
+          (t.$20 = function (t) {
+            return t <= this.$5 || !this.$21()
+              ? this.$5
+              : this.$5 +
+                  Number(
+                    o("WAWebVoipAudioIoThreadODS").isAudioIoThreadRunning(
+                      this.$1,
+                    ),
+                  );
           }),
           (t.$18 = function (t) {
             var e = this;
@@ -454,7 +465,7 @@ __d(
               h = [],
               y = d.map(function (t, n) {
                 var r = Date.now(),
-                  o = a ? e.$20(i, t) : e.$13(i, t);
+                  o = a ? e.$22(i, t) : e.$13(i, t);
                 return o.then(function () {
                   var e = Date.now() - r;
                   h.length < 3 &&
@@ -560,7 +571,7 @@ __d(
                 e.$3 = !1;
               });
           }),
-          (t.$20 = function (t, n) {
+          (t.$22 = function (t, n) {
             var e = this,
               r = this.$13(t, n),
               a = o("WAWebVoipPthreadWorkerFields").getPthreadWorkerID(n);
@@ -579,10 +590,10 @@ __d(
                 { workerID: a },
               )
               .catch(function (r) {
-                throw (e.$21(t, n, r), e.$22(t, n), r);
+                throw (e.$23(t, n, r), e.$24(t, n), r);
               });
           }),
-          (t.$21 = function (t, n, a) {
+          (t.$23 = function (t, n, a) {
             var e = a instanceof o("WACustomError").TimeoutError;
             e &&
               r("WAWebODS").incr(
@@ -591,7 +602,7 @@ __d(
             var i = String(
               o("WAWebVoipPthreadWorkerFields").getPthreadWorkerID(n),
             );
-            if (!this.$23(t, n)) {
+            if (!this.$25(t, n)) {
               o("WALogger").LOG(
                 D ||
                   (D = babelHelpers.taggedTemplateLiteralLoose([
@@ -606,7 +617,7 @@ __d(
             }
             if (
               a instanceof o("WACustomError").TimeoutError &&
-              (this.$24(n, a), !this.$23(t, n))
+              (this.$26(n, a), !this.$25(t, n))
             ) {
               o("WALogger").LOG(
                 x ||
@@ -618,7 +629,7 @@ __d(
               );
               return;
             }
-            (this.$25(t, n),
+            (this.$27(t, n),
               o("WALogger").LOG(
                 $ ||
                   ($ = babelHelpers.taggedTemplateLiteralLoose([
@@ -632,14 +643,14 @@ __d(
                 String(a),
               ));
           }),
-          (t.$23 = function (t, n) {
+          (t.$25 = function (t, n) {
             return (
               t.unusedWorkers.includes(n) &&
               !o("WAWebVoipPthreadWorkerFields").isPthreadWorkerLoaded(n) &&
               !o("WAWebVoipPthreadWorkerFields").isPthreadWorkerBound(n)
             );
           }),
-          (t.$22 = function (t, n) {
+          (t.$24 = function (t, n) {
             !t.unusedWorkers.includes(n) &&
               !o("WAWebVoipPthreadWorkerFields").isPthreadWorkerLoaded(n) &&
               !o("WAWebVoipPthreadWorkerFields").isPthreadWorkerBound(n) &&
@@ -654,9 +665,9 @@ __d(
           (t.$15 = function (t) {
             !o("WAWebVoipPthreadHardening").isVoipPoolHardeningEnabled() ||
               U(t.unusedWorkers) ||
-              this.$26(t);
+              this.$28(t);
           }),
-          (t.$26 = function (t) {
+          (t.$28 = function (t) {
             var e = t.unusedWorkers.at(-1);
             if (
               !(
@@ -685,10 +696,10 @@ __d(
                 );
                 return;
               }
-              this.$27(t);
+              this.$29(t);
             }
           }),
-          (t.$27 = function (t) {
+          (t.$29 = function (t) {
             try {
               (t.allocateUnusedWorker(), this.$9++);
               var e = t.unusedWorkers[t.unusedWorkers.length - 1];
@@ -753,7 +764,7 @@ __d(
                   ));
               }, j);
           }),
-          (t.$24 = function (t, n) {
+          (t.$26 = function (t, n) {
             if (Reflect.get(this.$1, "pinWorkerGlue") === !0)
               try {
                 o(
@@ -785,6 +796,7 @@ __d(
                 pin_worker_glue: Reflect.get(this.$1, "pinWorkerGlue") === !0,
               },
               int: {
+                audio_pipeline_v2: Number(this.$21()),
                 pool_available: e.unusedWorkers.length,
                 pool_running: e.runningWorkers.length,
                 pthread_hardening_level: o(
@@ -795,7 +807,15 @@ __d(
               },
             });
           }),
-          (t.$25 = function (t, n) {
+          (t.$21 = function () {
+            var e, t;
+            return (
+              ((e = (t = this.$1).isAudioPipelineV2Enabled) == null
+                ? void 0
+                : e.call(t)) === !0
+            );
+          }),
+          (t.$27 = function (t, n) {
             var e = t.unusedWorkers.indexOf(n);
             e >= 0 && t.unusedWorkers.splice(e, 1);
             try {

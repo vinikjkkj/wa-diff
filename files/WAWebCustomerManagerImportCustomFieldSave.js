@@ -16,10 +16,14 @@ __d(
       u,
       c = 50;
     async function d(e, t, n) {
-      var r = m(e, t, n);
-      if (r.length === 0) return 0;
-      var o = await _(
-          r
+      var r = p(e, t, n);
+      return m(r, 0);
+    }
+    async function m(e, t) {
+      if (t >= e.length) return 0;
+      var n = e.slice(t, t + c),
+        r = await f(
+          n
             .filter(function (e) {
               var t = e.saved;
               return !t.wasNewProfile;
@@ -30,24 +34,25 @@ __d(
             }),
           0,
         ),
-        a = r.filter(function (e) {
+        o = n.filter(function (e) {
           var t = e.saved;
-          return !t.wasNewProfile && !o.has(t.chatJid);
+          return !t.wasNewProfile && !r.has(t.chatJid);
         }).length,
-        i = r.flatMap(function (e) {
+        a = n.flatMap(function (e) {
           var t = e.saved,
             n = e.values;
           if (t.wasNewProfile) return [{ chatJid: t.chatJid, values: n }];
-          var r = o.get(t.chatJid);
-          if (r == null) return [];
+          var o = r.get(t.chatJid);
+          if (o == null) return [];
           var a = n.filter(function (e) {
-            return !r.has(e.custom_field_id);
+            return !o.has(e.custom_field_id);
           });
           return a.length > 0 ? [{ chatJid: t.chatJid, values: a }] : [];
-        });
-      return a + (await p(i, 0));
+        }),
+        i = o + (await _(a, 0));
+      return i + (await m(e, t + c));
     }
-    function m(e, t, n) {
+    function p(e, t, n) {
       if (n.length === 0) return [];
       var r = o(
           "WAWebCustomerManagerImportCustomFieldValues",
@@ -65,7 +70,7 @@ __d(
         return n.length > 0 ? [{ saved: e, values: n }] : [];
       });
     }
-    async function p(t, n) {
+    async function _(t, n) {
       if (n >= t.length) return 0;
       var a = t.slice(n, n + c),
         i = 0;
@@ -93,9 +98,9 @@ __d(
           .sendLogs("cm-import-custom-fields-write-failed"),
           (i = a.length));
       }
-      return i + (await p(t, n + c));
+      return i + (await _(t, n + c));
     }
-    async function _(e, t) {
+    async function f(e, t) {
       var n;
       if (t >= e.length) return new Map();
       var a = e.slice(t, t + c),
@@ -142,14 +147,14 @@ __d(
           .catching(r("getErrorSafe")(e))
           .sendLogs("cm-import-custom-fields-read-failed");
       }
-      var m = await _(e, t + c);
+      var m = await f(e, t + c);
       for (var p of a) d.has(String(p)) && m.set(p, new Set());
-      for (var f of l) {
+      for (var _ of l) {
         var g;
         m.set(
-          f.chatJid,
+          _.chatJid,
           new Set(
-            ((g = f.customFieldValues) != null ? g : []).map(function (e) {
+            ((g = _.customFieldValues) != null ? g : []).map(function (e) {
               return e.fieldId;
             }),
           ),
@@ -158,7 +163,7 @@ __d(
       return m;
     }
     ((l.saveImportedCustomFieldValues = d),
-      (l.savedRowsWithCustomFieldValues = m));
+      (l.savedRowsWithCustomFieldValues = p));
   },
   98,
 );

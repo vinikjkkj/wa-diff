@@ -4,9 +4,9 @@ __d(
     "JSResourceForInteraction",
     "Promise",
     "WALogger",
+    "WAWebCustomerManagerQplGating",
     "WAWebQplFlowWrapper",
     "getErrorSafe",
-    "gkx",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
@@ -83,7 +83,8 @@ __d(
           }));
     }
     function L() {
-      if (r("gkx")("26258")) return null;
+      if (!o("WAWebCustomerManagerQplGating").customerManagerQplEnabled())
+        return null;
       try {
         return o("WAWebQplFlowWrapper").QPL.currentTimestamp();
       } catch (e) {

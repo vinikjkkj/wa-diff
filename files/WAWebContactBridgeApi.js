@@ -22,6 +22,7 @@ __d(
         updatePushname: (e = o("WAWebContactMutator")).updatePushname,
         updateContactExternalUserState: e.updateContactExternalUserState,
         updateContactLearnedPnState: e.updateContactLearnedPnState,
+        devOnlyResetContactLearnedPnState: e.devOnlyResetContactLearnedPnState,
         seedContactsLearnedPnState: function (t) {
           var e = t.fills;
           e.forEach(function (e) {

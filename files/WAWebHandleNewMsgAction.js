@@ -36,7 +36,6 @@ __d(
     "WAWebGroupUnreadMessageType",
     "WAWebHandleMsgReceiptCommon",
     "WAWebInvisiblePlaceholderViewModeProcessor",
-    "WAWebLidMigrationLogging",
     "WAWebMmSignalSharingConversionTokenUtils",
     "WAWebMmSignalSharingLoggingEvents",
     "WAWebMsgGetters",
@@ -289,9 +288,8 @@ __d(
                   ? await o("WAWebSchemaChat")
                       .getChatTable()
                       .get((E = e.accountLid) == null ? void 0 : E.toString())
-                  : null;
-              o("WAWebLidMigrationLogging").logLidMetadata();
-              var D = I != null,
+                  : null,
+                D = I != null,
                 x = T != null;
               (o("WALogger")
                 .LOG(

@@ -40,6 +40,7 @@ __d(
         "notification",
         "renotify",
         "showViaServiceWorker",
+        "silent",
         "suppressBanner",
         "title",
       ],
@@ -258,11 +259,12 @@ __d(
               u = a.notification,
               c = a.renotify,
               d = a.showViaServiceWorker,
-              m = a.suppressBanner,
-              p = a.title,
-              _ = babelHelpers.objectWithoutPropertiesLoose(a, e);
-            _.body && _.body.charCodeAt(0) >= 128 && (_.body = " " + _.body);
-            var f = babelHelpers.extends(
+              m = a.silent,
+              p = a.suppressBanner,
+              _ = a.title,
+              f = babelHelpers.objectWithoutPropertiesLoose(a, e);
+            f.body && f.body.charCodeAt(0) >= 128 && (f.body = " " + f.body);
+            var g = babelHelpers.extends(
               {
                 tag: o,
                 renotify: c != null ? c : !!o,
@@ -270,24 +272,25 @@ __d(
                 lang: r("WAWebL10N").getNormalizedLocale(),
                 silent: !0,
               },
-              _,
+              f,
             );
             if (b)
               b({
                 key: n,
                 tag: o,
-                title: p,
-                body: f.body,
-                icon: f.icon,
+                title: _,
+                body: g.body,
+                icon: g.icon,
                 footer: l,
                 contextMenuItems: i,
                 isReplyable: s,
-                suppressBanner: m,
+                suppressBanner: p,
+                silent: m,
                 chat: this.chat,
               });
             else if (d === !0)
-              this.$14(babelHelpers.extends({}, f, { actions: t }), p);
-            else if (u != null) this.$15(u, p, f);
+              this.$14(babelHelpers.extends({}, g, { actions: t }), _);
+            else if (u != null) this.$15(u, _, g);
             else throw r("err")("Notifications API is unavailable");
             (this.msg && this.msg.on("change:type", this.$13),
               window.addEventListener("beforeunload", this.close),

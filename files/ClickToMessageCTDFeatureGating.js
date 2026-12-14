@@ -100,19 +100,15 @@ __d(
     }
     function C() {
       var e;
-      return (e = r("gkx")("9882")) != null ? e : !1;
-    }
-    function b() {
-      var e;
       return (e = r("gkx")("14726")) != null ? e : !1;
     }
-    function v() {
+    function b() {
       return r("gkx")("10397") === !0;
     }
-    function S() {
+    function v() {
       return r("gkx")("11155") === !0;
     }
-    function R(e, t) {
+    function S(e, t) {
       t === void 0 && (t = {});
       var n = t,
         o = n.shouldLogExposure,
@@ -130,17 +126,16 @@ __d(
       (l.enableCTDNudge = p),
       (l.hasLinkedInstagramAccount = h),
       (l.isEligibleForCommentToDM = y),
-      (l.isIGCTAEnabledForPostEngagementExistingPost = C),
-      (l.isCTDSingleDestCTAFixEnabled = b),
+      (l.isCTDSingleDestCTAFixEnabled = C),
       (l.shouldShowCTDCustomHeadline = o(
         "ClickToMessageCTDHeadlineGating",
       ).shouldShowCTDCustomHeadline),
       (l.shouldApplyCTDAdPreviewFixes = o(
         "ClickToMessageCTDAdPreviewGating",
       ).shouldApplyCTDAdPreviewFixes),
-      (l.isMTMLIGPostCTADefaultingEnabled = v),
-      (l.isExistingPostCTAGuidanceCardRemovalEnabled = S),
-      (l.enableCTDProductExtensionsIGPlacement = R));
+      (l.isMTMLIGPostCTADefaultingEnabled = b),
+      (l.isExistingPostCTAGuidanceCardRemovalEnabled = v),
+      (l.enableCTDProductExtensionsIGPlacement = S));
   },
   98,
 );

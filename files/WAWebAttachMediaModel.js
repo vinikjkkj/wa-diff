@@ -743,26 +743,27 @@ __d(
                 this.mediaEditorData);
           }),
           (a.undoMediaEditorData = function (t) {
-            if ((t === void 0 && (t = !0), this.canUndoMediaEditorData())) {
+            t === void 0 && (t = !0);
+            var e = this.$AttachMediaImpl$p_1.pop();
+            if (e != null) {
               t &&
                 this.$AttachMediaImpl$p_2.push([
                   this.mediaEditorData,
                   this.lastMediaEditorAction,
                 ]);
-              var e = this.$AttachMediaImpl$p_1.pop(),
-                n = e[0],
+              var n = e[0],
                 r = e[1];
               ((this.mediaEditorData = n), (this.lastMediaEditorAction = r));
             }
           }),
           (a.redoMediaEditorData = function () {
-            if (this.canRedoMediaEditorData()) {
+            var e = this.$AttachMediaImpl$p_2.pop();
+            if (e != null) {
               this.$AttachMediaImpl$p_1.push([
                 this.mediaEditorData,
                 this.lastMediaEditorAction,
               ]);
-              var e = this.$AttachMediaImpl$p_2.pop(),
-                t = e[0],
+              var t = e[0],
                 n = e[1];
               ((this.mediaEditorData = t), (this.lastMediaEditorAction = n));
             }

@@ -205,6 +205,7 @@ __d(
                   children: s.jsxs(r("WAWebUnstyledButton.react"), {
                     dataTab: o("WAWebTabOrder").TAB_ORDER.PTT_OOC_BUTTON,
                     xstyle: b.senderButton,
+                    testid: "ptt-ooc-open-chat-btn",
                     onClick: I,
                     children: [
                       s.jsx(E, { msg: n }),

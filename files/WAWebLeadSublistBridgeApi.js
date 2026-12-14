@@ -15,11 +15,17 @@ __d(
       u,
       c,
       d = {
-        syncLeadSublist: function () {
-          o("WAWebLeadSublistChangeNotifier").notifyLeadSublistChanged();
+        syncLeadSublist: function (t) {
+          var e = t.chatJid;
+          o("WAWebLeadSublistChangeNotifier").notifyLeadSublistChanged(
+            o("WAWebWidToJid").widToChatJid(o("WAWebWidFactory").createWid(e)),
+          );
         },
-        removeLeadSublistFromCollection: function () {
-          o("WAWebLeadSublistChangeNotifier").notifyLeadSublistChanged();
+        removeLeadSublistFromCollection: function (t) {
+          var e = t.chatJid;
+          o("WAWebLeadSublistChangeNotifier").notifyLeadSublistChanged(
+            o("WAWebWidToJid").widToChatJid(o("WAWebWidFactory").createWid(e)),
+          );
         },
         leadRemovedFromChat: function (n) {
           var t = n.chatJid;

@@ -68,7 +68,11 @@ __d(
         n = e.learnedPnState;
       m(d(t), { learnedPnState: n });
     }
-    function g(e, t) {
+    function g(e) {
+      var t = e.contactId;
+      m(d(t), { learnedPnState: void 0 });
+    }
+    function h(e, t) {
       var n,
         r,
         o = d(e);
@@ -76,7 +80,7 @@ __d(
         ((r = o.pnContact) == null ? void 0 : r.learnedPnState) == null &&
         m(o, { learnedPnState: t });
     }
-    function h(e) {
+    function y(e) {
       var t = e.pushnameUpdates;
       t.forEach(function (e) {
         var t = e.contactId,
@@ -84,7 +88,7 @@ __d(
         p({ contactId: t, pushname: n });
       });
     }
-    function y(e) {
+    function C(e) {
       var t = e.lidPhoneNumberMappings;
       (t.forEach(function (e) {
         var t = e.lid,
@@ -109,7 +113,7 @@ __d(
           "lid-pn-mapping-updated",
         ));
     }
-    function C(e) {
+    function b(e) {
       var t = e.lidContactDataMappings;
       t.forEach(function (e) {
         var t = e.displayNameLID,
@@ -123,7 +127,7 @@ __d(
           r != null && (i.requestedPnTimestamp = r));
       });
     }
-    function b(t) {
+    function v(t) {
       var n = t.contactId,
         r = t.disappearingModeDuration,
         a = t.disappearingModeSettingTimestamp,
@@ -144,7 +148,7 @@ __d(
           )
           .tags("contact"));
     }
-    function v(e) {
+    function S(e) {
       var t = e.contactId,
         n = e.textStatusEmoji,
         r = e.textStatusEphemeralDuration,
@@ -169,7 +173,7 @@ __d(
           )
           .tags("contact"));
     }
-    function S(e) {
+    function R(e) {
       var t = e.businessInfo,
         n = e.contactId;
       if (t != null) {
@@ -185,7 +189,7 @@ __d(
             .tags("contact"));
       }
     }
-    function R(e) {
+    function L(e) {
       var t = e.usernameUpdates;
       t.forEach(function (e) {
         var t = e.displayNameLID,
@@ -207,7 +211,7 @@ __d(
         }
       });
     }
-    function L(e) {
+    function E(e) {
       var t = e.advAccountType,
         n = e.contactId,
         r = t === o("WAWebProtobufsAdv.pb").ADVEncryptionType.HOSTED;
@@ -215,7 +219,7 @@ __d(
         .ContactCollection.gadd(n)
         .set(r ? { isHosted: !0, isOrHasBeenHosted: !0 } : { isHosted: !1 });
     }
-    function E(e) {
+    function k(e) {
       var t = e.showMe,
         n = e.showWithoutName;
       return o("WAWebContactCollectionUtils").getFilteredContacts(
@@ -223,7 +227,7 @@ __d(
         { showMe: t, showWithoutName: n },
       );
     }
-    function k(e) {
+    function I(e) {
       var t = e.id,
         n = e.usernameKey,
         r = d(o("WAWebWidFactory").createUserWidOrThrow(t)),
@@ -238,7 +242,7 @@ __d(
           )
           .tags("contact"));
     }
-    function I(e) {
+    function T(e) {
       var t = e.displayNameLID,
         n = e.isEphemeralityDisabled,
         r = e.isUsernameContact,
@@ -263,18 +267,19 @@ __d(
     ((l.updatePushname = p),
       (l.updateContactExternalUserState = _),
       (l.updateContactLearnedPnState = f),
-      (l.seedContactLearnedPnState = g),
-      (l.bulkUpdateContactPushnames = h),
-      (l.bulkUpdatePhoneNumberJids = y),
-      (l.bulkUpdateLidContactState = C),
-      (l.updateDisappearingMode = b),
-      (l.updateTextStatus = v),
-      (l.updateBusinessInfo = S),
-      (l.bulkUpdateUsernames = R),
-      (l.updateContactAdvAccountType = L),
-      (l.getFilteredContacts = E),
-      (l.updateUsernameKey = k),
-      (l.propagateAccountFieldsToLidContact = I));
+      (l.devOnlyResetContactLearnedPnState = g),
+      (l.seedContactLearnedPnState = h),
+      (l.bulkUpdateContactPushnames = y),
+      (l.bulkUpdatePhoneNumberJids = C),
+      (l.bulkUpdateLidContactState = b),
+      (l.updateDisappearingMode = v),
+      (l.updateTextStatus = S),
+      (l.updateBusinessInfo = R),
+      (l.bulkUpdateUsernames = L),
+      (l.updateContactAdvAccountType = E),
+      (l.getFilteredContacts = k),
+      (l.updateUsernameKey = I),
+      (l.propagateAccountFieldsToLidContact = T));
   },
   98,
 );

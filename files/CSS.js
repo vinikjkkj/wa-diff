@@ -45,6 +45,21 @@ __d(
     function v(e, t) {
       return f(e, s, !t);
     }
+    var S = {
+      supports: u,
+      setClass: c,
+      hasClass: d,
+      matchesSelector: m,
+      addClass: p,
+      removeClass: _,
+      conditionClass: f,
+      toggleClass: g,
+      shown: h,
+      hide: y,
+      show: C,
+      toggle: b,
+      conditionShow: v,
+    };
     ((l.supports = u),
       (l.setClass = c),
       (l.hasClass = d),
@@ -57,7 +72,8 @@ __d(
       (l.hide = y),
       (l.show = C),
       (l.toggle = b),
-      (l.conditionShow = v));
+      (l.conditionShow = v),
+      (l.CSS = S));
   },
   98,
 );

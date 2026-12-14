@@ -41,7 +41,9 @@ __d(
             ).WAWebPDFNMetaModalLoadable.preload(),
           ]),
           s = l[0];
-        return a && !(await o("WAWebModalManager").ModalManager.existsAsync())
+        return (a &&
+          !(await o("WAWebModalManager").ModalManager.existsAsync())) ||
+          (t == null || t.canShow == null ? void 0 : t.canShow()) === !1
           ? !1
           : await new Promise(function (e) {
               (f(a, function (t) {

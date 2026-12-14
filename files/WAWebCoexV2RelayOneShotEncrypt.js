@@ -18,42 +18,46 @@ __d(
     async function s(t) {
       var n = t.coexV2SelfHosted,
         a = t.editType,
-        i = t.msg,
-        l = t.msgProtobuf,
-        s = t.retryCount,
-        u = await o("WAWebSharedPrekeyBundle").getSharedPrekeyBundle(
-          s > 0 &&
+        i = t.metricParams,
+        l = i.destination,
+        s = i.receiverDevice,
+        u = t.msg,
+        c = t.msgProtobuf,
+        d = t.retryCount,
+        m = await o("WAWebSharedPrekeyBundle").getSharedPrekeyBundle(
+          d > 0 &&
             !o("WAWebSharedPrekeyBundleGating").isSharedPrekeyBundleEnabled(),
         ),
-        c = u.keyInfo,
-        d = {
+        p = m.keyInfo,
+        _ = {
           coexV2SelfHosted: n,
           editType: a,
-          msg: i,
-          retryCount: s,
+          msg: u,
+          receiverDevice: s,
+          retryCount: d,
           sessionScope: o("WAWebSessionScope").SessionScope.DEFAULT,
-          to: o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID,
+          to: l,
         };
       try {
-        var m = await o(
+        var f = await o(
           "WAWebSharedPrekeyBundle",
         ).encryptWithSharedPrekeyBundle({
-          keyInfo: c,
-          plaintext: o("WAWebSendMsgCommonApi").encodeAndPad(l),
+          keyInfo: p,
+          plaintext: o("WAWebSendMsgCommonApi").encodeAndPad(c),
           to: o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID,
         });
         return (
           o(
             "WAWebPostE2eMessageSendMetric",
           ).postSuccessDirectE2eMessageSendMetric(
-            babelHelpers.extends({}, d, {
+            babelHelpers.extends({}, _, {
               isPq: o("WAWebEncryptMsgProtobuf").isPqxdhCiphertext(
-                m.ciphertext,
+                f.ciphertext,
               ),
-              type: m.type,
+              type: f.type,
             }),
           ),
-          m
+          f
         );
       } catch (t) {
         throw (
@@ -67,7 +71,7 @@ __d(
             .catching(r("getErrorSafe")(t)),
           o(
             "WAWebPostE2eMessageSendMetric",
-          ).postFailureDirectE2eMessageSendMetric(babelHelpers.extends({}, d)),
+          ).postFailureDirectE2eMessageSendMetric(babelHelpers.extends({}, _)),
           t instanceof o("WAWebHandleMsgError").MessageValidationError
             ? t
             : r("err")(

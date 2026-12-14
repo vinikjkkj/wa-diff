@@ -3,6 +3,7 @@ __d(
   [
     "JSResourceForInteraction",
     "WALogger",
+    "WAWebBotReplyTimingContext",
     "WAWebLazyLoadFailureSignal.react",
     "WAWebLazyLoadedRetriable",
     "WAWebLoadable",
@@ -16,15 +17,18 @@ __d(
       c = s,
       d = c.createContext,
       m = c.useContext,
-      p = c.useMemo,
-      _ = d(null),
-      f = d(null),
-      g = r("JSResourceForInteraction")(
+      p = c.useLayoutEffect,
+      _ = c.useMemo,
+      f = "jarvis_renderer_load_failure",
+      g = d(null),
+      h = new Map(),
+      y = !1,
+      C = r("JSResourceForInteraction")(
         "WAWebHatchJarvisForwardSendPolicy",
       ).__setRef("WAWebHatchJarvisBubbleLoadable"),
-      h = r("WAWebLazyLoadedRetriable")(async function () {
+      b = r("WAWebLazyLoadedRetriable")(async function () {
         return (
-          g.load().catch(function (t) {
+          C.load().catch(function (t) {
             o("WALogger")
               .WARN(
                 e ||
@@ -40,66 +44,107 @@ __d(
             .load()
         );
       }, "HatchJarvisBubble"),
-      y = r("WAWebLoadable")({
-        loader: h,
+      v = r("WAWebLoadable")({
+        loader: function () {
+          return b().then(
+            function (e) {
+              return (
+                (y = !0),
+                L(function (e) {
+                  return e.markRendererLoadEnd == null
+                    ? void 0
+                    : e.markRendererLoadEnd();
+                }),
+                e
+              );
+            },
+            function (e) {
+              throw (
+                L(function (e) {
+                  return e.markRendererLoadFail == null
+                    ? void 0
+                    : e.markRendererLoadFail();
+                }),
+                e
+              );
+            },
+          );
+        },
         loading: function (t) {
           var e = t.error;
-          return u.jsx(b, { hasFailed: e != null });
+          return u.jsx(R, { hasFailed: e != null });
         },
         renderLoadingImmediately: !0,
       });
-    function C(e) {
-      var t = e.contentKey,
-        n = e.contentRef,
-        r = e.displayAuthor,
-        o = e.displayType,
-        a = e.errorFallback,
-        i = e.fallback,
-        l = e.isForwardedCopy,
-        s = e.msgKey,
-        c = e.onContentCommit,
-        d = e.onContentError,
-        m = p(
+    function S(e) {
+      var t = e.contentRef,
+        n = e.displayAuthor,
+        r = e.displayType,
+        o = e.errorFallback,
+        a = e.fallback,
+        i = e.isForwardedCopy,
+        l = e.msgKey,
+        s = e.onContentCommit,
+        c = e.unrenderableFallback,
+        d = _(
           function () {
-            return d == null ? null : { contentKey: t, onContentError: d };
+            return { fallback: a, msgId: l.toString() };
           },
-          [t, d],
+          [a, l],
         );
-      return u.jsx(_.Provider, {
-        value: i,
-        children: u.jsx(f.Provider, {
-          value: m,
-          children: u.jsx(y, {
-            contentRef: n,
-            displayAuthor: r,
-            displayType: o,
-            errorFallback: a,
-            fallback: i,
-            isForwardedCopy: l,
-            msgKey: s,
-            onContentCommit: c,
-          }),
+      return u.jsx(g.Provider, {
+        value: d,
+        children: u.jsx(v, {
+          contentRef: t,
+          displayAuthor: n,
+          displayType: r,
+          errorFallback: o,
+          fallback: a,
+          isForwardedCopy: i,
+          msgKey: l,
+          onContentCommit: s,
+          unrenderableFallback: c,
         }),
       });
     }
-    C.displayName = C.name + " [from " + i.id + "]";
-    function b(e) {
+    S.displayName = S.name + " [from " + i.id + "]";
+    function R(e) {
       var t = e.hasFailed,
-        n = m(_),
-        o = m(f);
+        n = m(g),
+        a = o("WAWebBotReplyTimingContext").useBotReplyTiming();
+      p(
+        function () {
+          var e = a == null ? void 0 : a.markRendererLoadStart;
+          t ||
+            y ||
+            n == null ||
+            a == null ||
+            e == null ||
+            (h.has(n.msgId) || e(), h.set(n.msgId, a));
+        },
+        [t, n, a],
+      );
+      var i = a == null ? void 0 : a.failRender;
       return u.jsxs(u.Fragment, {
         children: [
-          n,
-          t && o != null
+          n == null ? void 0 : n.fallback,
+          t && i != null
             ? u.jsx(r("WAWebLazyLoadFailureSignal.react"), {
-                contentKey: o.contentKey,
-                onLoadFailure: o.onContentError,
+                contentKey: a == null ? void 0 : a.contentKey,
+                onLoadFailure: function () {
+                  return i(f);
+                },
               })
             : null,
         ],
       });
     }
-    ((b.displayName = b.name + " [from " + i.id + "]"), (l.default = C));
+    R.displayName = R.name + " [from " + i.id + "]";
+    function L(e) {
+      var t = Array.from(h.values());
+      (h.clear(), t.forEach(e));
+    }
+    l.default = S;
   },
   98,
 );

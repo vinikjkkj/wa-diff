@@ -6,6 +6,7 @@ __d(
     "WAWebApiCoexV2RelayReceiptStore",
     "WAWebBackendJobs.flow",
     "WAWebBackendJobsCommon",
+    "WAWebCoexV2BotWid",
     "WAWebCoexV2ProtoSanitize",
     "WAWebCoexV2RelayEditProto",
     "WAWebCoexV2RelayOneShotEncrypt",
@@ -76,7 +77,10 @@ __d(
         u = i.selfIsCoexV2,
         c = i.selfLid,
         d = [c, s].filter(Boolean),
-        m = await _(r, l, n, d, null, u, t);
+        m = await _(r, l, n, d, null, u, t, {
+          destination: o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID,
+          receiverDevice: o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID,
+        });
       return m == null
         ? null
         : {
@@ -213,12 +217,13 @@ __d(
         type: S,
       };
     }
-    async function _(t, n, a, i, l, s, u) {
+    async function _(t, n, a, i, l, s, u, c) {
       try {
-        var c = await o(
+        var d = await o(
             "WAWebCoexV2RelayOneShotEncrypt",
           ).encryptSimpleSignalOneShot({
             coexV2SelfHosted: s,
+            metricParams: c,
             editType: a,
             msg: t,
             msgProtobuf: o(
@@ -226,26 +231,26 @@ __d(
             ).sanitizeCoexV2RelayMessage(n),
             retryCount: l != null ? l : 0,
           }),
-          d = c.ciphertext,
-          m = c.type,
-          p = o("WAWap").wap(
+          m = d.ciphertext,
+          p = d.type,
+          _ = o("WAWap").wap(
             "enc",
             {
               v: o("WAWap").CUSTOM_STRING(
                 o("WAWebBackendJobsCommon").CIPHERTEXT_VERSION.toString(),
               ),
-              type: o("WAWap").CUSTOM_STRING(m),
-              session_type: o("WAWebEncryptMsgProtobuf").isPqxdhCiphertext(d)
+              type: o("WAWap").CUSTOM_STRING(p),
+              session_type: o("WAWebEncryptMsgProtobuf").isPqxdhCiphertext(m)
                 ? o("WAWap").CUSTOM_STRING("pq")
                 : o("WAWap").DROP_ATTR,
               state:
-                m === o("WAWebBackendJobs.flow").CiphertextType.Pkmsg
+                p === o("WAWebBackendJobs.flow").CiphertextType.Pkmsg
                   ? o("WAWap").CUSTOM_STRING("false")
                   : o("WAWap").DROP_ATTR,
               count:
                 l != null && l > 0 ? o("WAWap").INT(l) : o("WAWap").DROP_ATTR,
             },
-            d,
+            m,
           );
         return {
           node: g({
@@ -254,11 +259,11 @@ __d(
             destinationWids: i,
             isFeedback: !1,
             personaType: null,
-            sharedEnc: p,
+            sharedEnc: _,
           }),
           shouldHaveIdentity:
-            m === o("WAWebBackendJobs.flow").CiphertextType.Pkmsg,
-          type: m,
+            p === o("WAWebBackendJobs.flow").CiphertextType.Pkmsg,
+          type: p,
         };
       } catch (t) {
         if (

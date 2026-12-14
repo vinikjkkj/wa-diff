@@ -64,18 +64,12 @@ __d(
               })
             : e.type === o("WAWebSchemaLabel").ListType.COMMUNITY
               ? o("WAWebChatCollection").ChatCollection.filter(function (e) {
-                  if (e.archive || e.isLocked) return !1;
-                  var t = o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(
-                    e.groupMetadata,
-                  );
                   return (
-                    o("WAWebChatGetters").getIsGroup(e) &&
-                    (t === o("WAWebGroupType").GroupType.COMMUNITY ||
-                      t ===
-                        o("WAWebGroupType").GroupType
-                          .LINKED_ANNOUNCEMENT_GROUP ||
-                      t === o("WAWebGroupType").GroupType.LINKED_SUBGROUP ||
-                      t === o("WAWebGroupType").GroupType.LINKED_GENERAL_GROUP)
+                    !e.archive &&
+                    o("WAWebChatMessageSearch").matchFilter(e, {
+                      kind: o("WAWebChatSearchFilters").SearchFilters.COMMUNITY,
+                    }) &&
+                    o("WAWebFrontendChatGetters").getShouldAppearInList(e)
                   );
                 })
               : e.type === o("WAWebSchemaLabel").ListType.META_AI_THREAD

@@ -25,7 +25,9 @@ __d(
         p = e.coexV2SelfHosted,
         _ = e.botProfile,
         f = e.e2eFailureReason,
-        g = new (o("WAWebE2eMessageSendWamEvent").E2eMessageSendWamEvent)({
+        g = e.receiverDevice,
+        h = g === void 0 ? t : g,
+        y = new (o("WAWebE2eMessageSendWamEvent").E2eMessageSendWamEvent)({
           e2eCiphertextVersion: o("WAWebBackendJobsCommon").CIPHERTEXT_VERSION,
           isLid: t.isLid(),
           retryCount: n,
@@ -38,30 +40,30 @@ __d(
           }),
           sessionScope: o("WAWebSessionScopeWamUtils").sessionScopeToWamType(m),
         }),
-        h = o("WAWebGetMetricE2eDestination").getMetricE2eDestination(s(t, i));
-      (h != null && (g.e2eDestination = h),
-        o("WAWebWamMsgUtils").setWamSimpleSignal(g, t));
-      var y = c(t, p);
-      y != null && (g.e2eReceiverDeviceType = y);
-      var C = u(t, p, i == null ? void 0 : i.id.remote);
+        C = o("WAWebGetMetricE2eDestination").getMetricE2eDestination(s(t, i));
+      (C != null && (y.e2eDestination = C),
+        o("WAWebWamMsgUtils").setWamSimpleSignal(y, h));
+      var b = c(h, p);
+      b != null && (y.e2eReceiverDeviceType = b);
+      var v = u(t, p, i == null ? void 0 : i.id.remote);
       return (
-        C != null && (g.encryptionType = C),
+        v != null && (y.encryptionType = v),
         r != null &&
-          (g.e2eCiphertextType = o(
+          (y.e2eCiphertextType = o(
             "WAWebBackendJobsCommon",
           ).getMetricE2eCiphertextType(r)),
-        f != null && (g.e2eFailureReason = f),
+        f != null && (y.e2eFailureReason = f),
         i &&
-          ((g.messageMediaType = o("WAWebWamMsgUtils").getWamMediaType(i)),
+          ((y.messageMediaType = o("WAWebWamMsgUtils").getWamMediaType(i)),
           t.isBot() &&
             (i.id.remote.isBot()
-              ? (g.agentEngagementType = o(
+              ? (y.agentEngagementType = o(
                   "WAWebWamEnumAgentEngagementEnumType",
                 ).AGENT_ENGAGEMENT_ENUM_TYPE.DIRECT_CHAT)
-              : (g.agentEngagementType = o(
+              : (y.agentEngagementType = o(
                   "WAWebWamEnumAgentEngagementEnumType",
                 ).AGENT_ENGAGEMENT_ENUM_TYPE.INVOKED))),
-        g
+        y
       );
     }
     function s(e, t) {

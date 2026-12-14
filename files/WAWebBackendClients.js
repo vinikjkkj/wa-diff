@@ -622,9 +622,9 @@ __d(
     }
     function k(e) {
       return {
-        sendQueryGroup: function (n) {
+        sendQueryGroup: function (n, r) {
           return e(o("WAWebGroupQueryService").GroupQueryService, function (e) {
-            return e.sendQueryGroup(n);
+            return e.sendQueryGroup(n, r);
           });
         },
         sendQueryGroupInvite: function (n) {

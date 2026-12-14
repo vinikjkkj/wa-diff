@@ -1,6 +1,6 @@
 __d(
   "WAWebCustomerManagerSearchUtils",
-  ["WAWebLeadListConstants"],
+  ["WAWebCustomerManagerProfileQueryPlan", "WAWebLeadListConstants"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e = "__no_label__",
@@ -12,7 +12,9 @@ __d(
     function d(e) {
       var t, n;
       return (
-        e.query.trim() !== "" ||
+        o("WAWebCustomerManagerProfileQueryPlan").isSearchQueryActive(
+          e.query,
+        ) ||
         e.leadStages.length > 0 ||
         e.labelId != null ||
         e.acquisitionSource != null ||

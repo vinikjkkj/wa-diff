@@ -407,7 +407,10 @@ __d(
               });
       return (i == null ? void 0 : i.whatsapp_smb_device) === "CAPI";
     }
-    function v(e, t, n) {
+    function v() {
+      return !1;
+    }
+    function S(e, t, n) {
       var o = {
         isRequired: !1,
         optimizationGoal: null,
@@ -415,7 +418,7 @@ __d(
       };
       if (r("gkx")("23590") !== !0) return o;
       var a = n == null || n === r("AdsAPIOptimizationGoals").LEAD_GENERATION;
-      return a && f(e, !1) && r("qex")._("4077") === !0
+      return v() && a && f(e, !1)
         ? {
             isRequired: !0,
             optimizationGoal: r("AdsAPIOptimizationGoals").LEAD_GENERATION,
@@ -432,7 +435,8 @@ __d(
       (l.getIsCTWALeadOptimizationGoalEligible = f),
       (l.logCTWADFODefaultingEvent = C),
       (l.getIsWhatsAppNumberCloudAPI = b),
-      (l.getCTWADataSharingTooltipStatus = v));
+      (l.getIsCTWALOEverywhereEnabled = v),
+      (l.getCTWADataSharingTooltipStatus = S));
   },
   98,
 );

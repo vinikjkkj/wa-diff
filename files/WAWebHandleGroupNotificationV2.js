@@ -9,6 +9,7 @@ __d(
     "WAWebBotGroupGatingUtils",
     "WAWebBotUtils",
     "WAWebCommsWapMd",
+    "WAWebEmailInviteGroupAddNotificationHandler",
     "WAWebGetMessageCache",
     "WAWebGroupAgentAddSystemMsgs",
     "WAWebGroupAgentDeletedChat",
@@ -211,14 +212,20 @@ __d(
                     action: n,
                   }))
                 ) {
-                  await o("WAWebGroupDatabaseJob").markGroupParticipantStaleJob(
-                    e.chatId,
-                  );
+                  (await o(
+                    "WAWebGroupDatabaseJob",
+                  ).markGroupParticipantStaleJob(e.chatId),
+                    o(
+                      "WAWebEmailInviteGroupAddNotificationHandler",
+                    ).notifyEmailInviteAccepted(e.chatId, n));
                   return;
                 }
-                await o(
+                (await o(
                   "WAWebUpdateDbForGroupActionApi",
-                ).updateDBForGroupAction(e, n, t);
+                ).updateDBForGroupAction(e, n, t),
+                  o(
+                    "WAWebEmailInviteGroupAddNotificationHandler",
+                  ).notifyEmailInviteAccepted(e.chatId, n));
                 var r = await o(
                   "WAWebGroupHistoryParticipantJob",
                 ).enrichGroupActionWithStoredHistoryState(e.chatId, n);

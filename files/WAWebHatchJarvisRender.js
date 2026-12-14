@@ -2,6 +2,7 @@ __d(
   "WAWebHatchJarvisRender",
   [
     "fbt",
+    "WAWebAIHatchIdentityStore",
     "WAWebHatchFrontendGating",
     "WAWebHatchJarvisIdeaCardData",
     "WAWebHatchJarvisMap.react",
@@ -64,6 +65,7 @@ __d(
                 t.messageId,
                 (r == null ? void 0 : r.readOnly) === !0,
                 r == null ? void 0 : r.shoppingEnabled,
+                r == null ? void 0 : r.avatarVideoVariants,
               )
             : [],
         i = [].concat(
@@ -399,27 +401,27 @@ __d(
       var t = W(e.data, e.id);
       return t != null ? [{ item: t, type: "item" }] : [];
     }
-    function N(e, t, n, r, a, i) {
-      var l = e.data;
+    function N(e, t, n, r, a, i, l) {
+      var s = e.data;
       e: {
         if (e.kind === "shopping_results" || e.kind === "shopping_results_v2") {
-          var s = o("WAWebHatchJarvisWidgets").productCards(l, n),
-            u =
+          var u = o("WAWebHatchJarvisWidgets").productCards(s, n),
+            d =
               !a &&
-              o("WAWebHatchShoppingData").decodeShoppingResults(l, n).products
+              o("WAWebHatchShoppingData").decodeShoppingResults(s, n).products
                 .length > 0 &&
               (i != null
                 ? i
                 : o(
                     "WAWebHatchShoppingGate.react",
                   ).isHatchShoppingRenderEnabled());
-          return s.length > 0 || u
+          return u.length > 0 || d
             ? [
                 {
                   item: {
                     fileMetadata: n,
-                    products: s,
-                    shoppingData: l,
+                    products: u,
+                    shoppingData: s,
                     widgetId: e.id,
                     type: "products",
                   },
@@ -428,60 +430,60 @@ __d(
               ]
             : [];
         }
-        if (e.kind === "shopping_cart") return U(l, a, i);
+        if (e.kind === "shopping_cart") return U(s, a, i);
         if (e.kind === "generic_list") {
-          var d = o("WAWebHatchJarvisWidgets").list(l);
-          return d != null
-            ? Z(d, e.id, n)
+          var m = o("WAWebHatchJarvisWidgets").list(s);
+          return m != null
+            ? Z(m, e.id, n)
             : H(
                 G(
-                  o("WAWebHatchJsonReaders").readString(l, "title"),
-                  o("WAWebHatchJsonReaders").readString(l, "subtitle"),
+                  o("WAWebHatchJsonReaders").readString(s, "title"),
+                  o("WAWebHatchJsonReaders").readString(s, "subtitle"),
                 ),
               );
         }
         if (e.kind === "browser_task") {
-          var m = o("WAWebHatchJarvisWidgets").browserTask(l);
-          return m != null ? [{ primitive: m, type: "primitive" }] : [];
+          var p = o("WAWebHatchJarvisWidgets").browserTask(s);
+          return p != null ? [{ primitive: p, type: "primitive" }] : [];
         }
         if (e.kind === "option") {
-          var p = W(l, e.id);
-          return p != null ? [{ item: p, type: "item" }] : [];
+          var _ = W(s, e.id);
+          return _ != null ? [{ item: _, type: "item" }] : [];
         }
         if (e.kind === "image_options") {
-          var _ = o("WAWebHatchJsonReaders").readObjects(l, "images"),
-            f = [],
-            g = [];
-          for (var h of _) {
-            var y = o("WAWebHatchJarvisWidgets").text(
-                o("WAWebHatchJsonReaders").readString(h, "path"),
+          var f = o("WAWebHatchJsonReaders").readObjects(s, "images"),
+            g = [],
+            h = [];
+          for (var y of f) {
+            var C = o("WAWebHatchJarvisWidgets").text(
+                o("WAWebHatchJsonReaders").readString(y, "path"),
               ),
-              C = o("WAWebHatchJarvisWidgets").text(
-                o("WAWebHatchJsonReaders").readString(h, "label"),
+              b = o("WAWebHatchJarvisWidgets").text(
+                o("WAWebHatchJsonReaders").readString(y, "label"),
               ),
-              b = y != null ? n.get(y) : null;
-            y != null &&
-              b != null &&
-              f.push({
-                embedUrl: y,
-                file: b,
+              v = C != null ? n.get(C) : null;
+            C != null &&
+              v != null &&
+              g.push({
+                embedUrl: C,
+                file: v,
                 kind: "image",
-                label: C != null ? C : "",
+                label: b != null ? b : "",
               });
-            var v = C != null ? C : y != null ? J(y) : null;
-            v != null && g.push(v);
+            var S = b != null ? b : C != null ? J(C) : null;
+            S != null && h.push(S);
           }
-          return [].concat(V(f), H(j(g)));
+          return [].concat(V(g), H(j(h)));
         }
-        if (e.kind === "podcast") return w(l, n);
+        if (e.kind === "podcast") return w(s, n);
         if (e.kind === "voice_options") {
-          var S = q(l, e.id);
-          return S != null
-            ? [{ item: S, type: "item" }]
+          var L = q(s, e.id);
+          return L != null
+            ? [{ item: L, type: "item" }]
             : H(
                 j(
                   o("WAWebHatchJsonReaders")
-                    .readObjects(l, "options")
+                    .readObjects(s, "options")
                     .map(function (e) {
                       return o("WAWebHatchJarvisWidgets").text(
                         o("WAWebHatchJsonReaders").readString(e, "name"),
@@ -491,122 +493,122 @@ __d(
                 ),
               );
         }
-        if (e.kind === "avatar_share") return M(l);
+        if (e.kind === "avatar_share") return M(s, l);
         if (e.kind === "navigation")
           return H(
             G(
-              o("WAWebHatchJsonReaders").readString(l, "title"),
-              o("WAWebHatchJsonReaders").readString(l, "summary"),
+              o("WAWebHatchJsonReaders").readString(s, "title"),
+              o("WAWebHatchJsonReaders").readString(s, "summary"),
             ),
           );
         if (e.kind === "idea_group") {
-          var L = o("WAWebHatchJsonReaders").readObject(l, "navigation");
+          var E = o("WAWebHatchJsonReaders").readObject(s, "navigation");
           return H(
             G(
-              o("WAWebHatchJsonReaders").readString(L, "title"),
-              o("WAWebHatchJsonReaders").readString(L, "summary"),
+              o("WAWebHatchJsonReaders").readString(E, "title"),
+              o("WAWebHatchJsonReaders").readString(E, "summary"),
             ),
           );
         }
-        if (e.kind === "local_map") return K(l, n, !a);
-        if (e.kind === "marketplace_map") return K(l, n, !1);
+        if (e.kind === "local_map") return K(s, n, !a);
+        if (e.kind === "marketplace_map") return K(s, n, !1);
         if (e.kind === "html") {
-          var E,
-            k = o("WAWebHatchJarvisWidgets").text(
-              o("WAWebHatchJsonReaders").readString(l, "fallback_text"),
-            ),
+          var k,
             I = o("WAWebHatchJarvisWidgets").text(
-              o("WAWebHatchJsonReaders").readString(l, "html_file"),
+              o("WAWebHatchJsonReaders").readString(s, "fallback_text"),
             ),
-            T = H(k != null ? [k] : []);
+            T = o("WAWebHatchJarvisWidgets").text(
+              o("WAWebHatchJsonReaders").readString(s, "html_file"),
+            ),
+            D = H(I != null ? [I] : []);
           if (
-            I == null ||
-            !I.startsWith(o("WAWebHatchJarvisText").HATCH_JARVIS_SANDBOX_PREFIX)
+            T == null ||
+            !T.startsWith(o("WAWebHatchJarvisText").HATCH_JARVIS_SANDBOX_PREFIX)
           )
-            return T;
-          var D = R({ label: "", url: I }, (E = n.get(I)) != null ? E : null);
-          return D.type === "file"
-            ? [].concat(T, [{ item: D, type: "item" }])
-            : T;
+            return D;
+          var x = R({ label: "", url: T }, (k = n.get(T)) != null ? k : null);
+          return x.type === "file"
+            ? [].concat(D, [{ item: x, type: "item" }])
+            : D;
         }
         if (e.kind === "space_build_completed") {
-          var x = o("WAWebHatchJarvisWidgets").spaceCard(l);
-          return x != null
-            ? [{ primitive: x, type: "primitive" }]
+          var $ = o("WAWebHatchJarvisWidgets").spaceCard(s);
+          return $ != null
+            ? [{ primitive: $, type: "primitive" }]
             : H(
                 G(
-                  o("WAWebHatchJsonReaders").readString(l, "display_name"),
-                  o("WAWebHatchJsonReaders").readString(l, "summary"),
+                  o("WAWebHatchJsonReaders").readString(s, "display_name"),
+                  o("WAWebHatchJsonReaders").readString(s, "summary"),
                 ),
               );
         }
-        if (e.kind === "letter") return z(l, a);
+        if (e.kind === "letter") return z(s, a);
         if (e.kind === "external_link") {
-          var $ = o("WAWebHatchJarvisWidgets").linkCard(l, t);
-          return $ != null
+          var P = o("WAWebHatchJarvisWidgets").linkCard(s, t);
+          return P != null
             ? [
                 {
-                  item: { card: $, fileMetadata: n, type: "link_card" },
+                  item: { card: P, fileMetadata: n, type: "link_card" },
                   type: "item",
                 },
               ]
             : [];
         }
         if (e.kind === "idea" || e.kind === "discovery_pool_idea_id")
-          return te(l, a);
+          return te(s, a);
         if (
           e.kind === "text_with_button" ||
           e.kind === "complimentary_subscription"
         ) {
-          var P = o("WAWebHatchJarvisWidgets").text(
-              o("WAWebHatchJsonReaders").readString(l, "text"),
+          var N = o("WAWebHatchJarvisWidgets").text(
+              o("WAWebHatchJsonReaders").readString(s, "text"),
             ),
-            N = o("WAWebHatchJarvisWidgets").actionButtons(Y(l));
+            F = o("WAWebHatchJarvisWidgets").actionButtons(Y(s));
           return [].concat(
-            H(P != null ? [P] : []),
-            N.length > 0
-              ? [{ item: { buttons: N, type: "buttons" }, type: "item" }]
+            H(N != null ? [N] : []),
+            F.length > 0
+              ? [{ item: { buttons: F, type: "buttons" }, type: "item" }]
               : [],
           );
         }
-        if (e.kind === "pairing_launcher") return A(l, t);
+        if (e.kind === "pairing_launcher") return A(s, t);
         if (e.kind === "internal_link_action_card") {
-          var F,
-            O =
-              (F = o("WAWebHatchJarvisWidgets").connectorCard(l, e.id)) != null
-                ? F
+          var O,
+            B =
+              (O = o("WAWebHatchJarvisWidgets").connectorCard(s, e.id)) != null
+                ? O
                 : o("WAWebHatchJarvisWidgets").secureCredential(
-                    l,
+                    s,
                     r != null ? r : e.id,
                   );
-          if (O != null) return [{ primitive: O, type: "primitive" }];
-          var B = o("WAWebHatchJarvisWidgets").text(
-              o("WAWebHatchJsonReaders").readString(l, "title"),
+          if (B != null) return [{ primitive: B, type: "primitive" }];
+          var Q = o("WAWebHatchJarvisWidgets").text(
+              o("WAWebHatchJsonReaders").readString(s, "title"),
             ),
-            Q = o("WAWebHatchJarvisWidgets").text(
-              o("WAWebHatchJsonReaders").readString(l, "subtitle"),
+            X = o("WAWebHatchJarvisWidgets").text(
+              o("WAWebHatchJsonReaders").readString(s, "subtitle"),
             ),
-            X =
-              o("WAWebHatchJsonReaders").readString(l, "type") === c
+            ee =
+              o("WAWebHatchJsonReaders").readString(s, "type") === c
                 ? null
                 : o("WAWebHatchUrl").toWebUrl(
                     o("WAWebHatchJsonReaders").readString(
-                      o("WAWebHatchJsonReaders").readObject(l, "data"),
+                      o("WAWebHatchJsonReaders").readObject(s, "data"),
                       "url",
                     ),
                   );
           return H(
-            [B != null && X != null ? "[" + B + "](" + X + ")" : B, Q].filter(
+            [Q != null && ee != null ? "[" + Q + "](" + ee + ")" : Q, X].filter(
               Boolean,
             ),
           );
         }
         if (e.kind === "node_card") {
-          var ee = o("WAWebHatchJarvisNodeCard").hatchJarvisNodeCard(l);
-          return ee != null
+          var ne = o("WAWebHatchJarvisNodeCard").hatchJarvisNodeCard(s);
+          return ne != null
             ? [
                 {
-                  item: { fileMetadata: n, list: ee, type: "list" },
+                  item: { fileMetadata: n, list: ne, type: "list" },
                   type: "item",
                 },
               ]
@@ -615,28 +617,36 @@ __d(
         return [];
       }
     }
-    function M(e) {
-      var t = G(
+    function M(e, t) {
+      var n = G(
         o("WAWebHatchJsonReaders").readString(e, "title"),
         o("WAWebHatchJsonReaders").readString(e, "subtitle"),
       );
-      return t.length === 0 ||
-        !o("WAWebHatchFrontendGating").isHatchSpaceEnabled()
-        ? H(t)
-        : [].concat(H(t), [
-            {
-              item: {
-                buttons: [
-                  {
-                    isDisabled: !1,
-                    label: s._(/*BTDS*/ "").toString(),
-                    url: m,
-                  },
-                ],
-                type: "buttons",
-              },
-              type: "item",
-            },
+      if (n.length === 0) return H(n);
+      var r = o("WAWebHatchFrontendGating").isHatchSpaceEnabled()
+          ? [{ isDisabled: !1, label: s._(/*BTDS*/ "").toString(), url: m }]
+          : [],
+        a = o("WAWebHatchJarvisWidgets").text(
+          o("WAWebHatchJsonReaders").readString(e, "video_variant"),
+        );
+      if (
+        a != null &&
+        o("WAWebAIHatchIdentityStore").getHatchSecureVideoVariant(t, a) != null
+      ) {
+        var i = {
+          openInMuseButtons: r,
+          shareLabel: o("WAWebHatchJarvisWidgets").text(
+            o("WAWebHatchJsonReaders").readString(e, "button_text"),
+          ),
+          type: "avatar_share",
+          videoVariant: a,
+        };
+        return [{ item: i, type: "item" }].concat(H(n));
+      }
+      return r.length === 0
+        ? H(n)
+        : [].concat(H(n), [
+            { item: { buttons: r, type: "buttons" }, type: "item" },
           ]);
     }
     function w(e, t) {

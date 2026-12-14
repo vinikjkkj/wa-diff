@@ -2,6 +2,7 @@ __d(
   "AdsAdgroupCombinedListStore",
   [
     "invariant",
+    "AdsAdObjectIDUtils",
     "AdsAdgroupDraftFragmentStore",
     "AdsAdgroupLiveListStore",
     "AdsBaseCombinedListStore",
@@ -124,6 +125,12 @@ __d(
           }),
           (a.getForAccount = function (n) {
             return t.prototype.__getFor.call(this, n, "account", n);
+          }),
+          (a.getStrongForAccount = function (t) {
+            var e = this.getForAccount(t);
+            return babelHelpers.extends({}, e, {
+              list: e.list.map(o("AdsAdObjectIDUtils").fromAdgroupFBID),
+            });
           }),
           (a.__getAllDraftIDsForAccount = function (t) {
             return r("AdsAdgroupDraftFragmentStore").getNewIDsFor(t);

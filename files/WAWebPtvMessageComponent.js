@@ -446,7 +446,7 @@ __d(
                 {
                   children: c.jsx(r("WAWebMessageAuthor.react"), {
                     msgKey: u,
-                    contact: V,
+                    contactId: V.id,
                     displayType: i,
                   }),
                 },

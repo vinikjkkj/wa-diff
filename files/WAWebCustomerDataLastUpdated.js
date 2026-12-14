@@ -4,13 +4,11 @@ __d(
   function (t, n, r, o, a, i, l, s) {
     var e = 30;
     function u(e, t) {
-      var n;
-      return e == null
-        ? null
-        : Math.max(
-            e.modifiedAt,
-            (n = t == null ? void 0 : t.modifiedAt) != null ? n : 0,
-          );
+      var n = [
+        e == null ? void 0 : e.modifiedAt,
+        t == null ? void 0 : t.modifiedAt,
+      ].filter(Boolean);
+      return n.length > 0 ? Math.max.apply(Math, n) : null;
     }
     function c(t) {
       var n = Math.max(0, o("WATimeUtils").unixTime() - t);

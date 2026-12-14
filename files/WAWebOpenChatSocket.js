@@ -15,6 +15,7 @@ __d(
     "WAWebCommonSocketPlatformDetails",
     "WAWebCoreActionsODS",
     "WAWebCryptoCurve25519",
+    "WAWebEphemeralKeyPairPrefetch",
     "WAWebGetClientPayloadForLogin",
     "WAWebGetClientPayloadForRegistration",
     "WAWebLoginTimings",
@@ -101,8 +102,15 @@ __d(
         u = s ? o("WABase64").encodeB64UrlSafe(s) : null;
       (o("WAWebPageLoadLogging").startPageLoadQplMeasure("socket_open"),
         a.socketOpenStarted());
-      var c = W(u),
-        d = o("WAWebCryptoCurve25519").keyPair();
+      var c = W(u);
+      a.keyPairRequested();
+      var d = o("WAWebEphemeralKeyPairPrefetch")
+        .takeEphemeralKeyPair()
+        .then(function (e) {
+          var t = e.isPrefetched,
+            n = e.keyPair;
+          return (a.keyPairReady(t), n);
+        });
       return c.then(async function (r) {
         var l;
         a.socketOpened();
@@ -127,13 +135,15 @@ __d(
             (u = c.readByteArrayView()));
         }
         var m = u ? o("WABinary").Binary.build(u, w).readByteArrayView() : w,
-          p = new (o("WAFrameSocket").FrameSocket)(r, m),
-          _ = (l = await i) != null ? l : B,
+          p = new (o("WAFrameSocket").FrameSocket)(r, m);
+        te(r, a);
+        var _ = (l = await i) != null ? l : B,
           f = _.noise,
           g = _.screenLockEnabled,
-          h = e && !g ? te(f, Y) : null,
+          h = e && !g ? ne(f, Y) : null,
           y = await d;
         (o("WAWebPageLoadLogging").startPageLoadQplMeasure("auth_handshake"),
+          a.handshakeStarted(),
           t.startWebcAuthHandshakeDuration());
         var C = new q(g, f, a);
         if (h != null) {
@@ -263,7 +273,10 @@ __d(
         .tags("handshake"),
         R.mixIntoKey(o("WAWebCryptoCurve25519").sharedSecret(l, t.privKey)));
       var E = i
-          ? o("WAWebGetClientPayloadForLogin").getClientPayloadForLogin(S)
+          ? o("WAWebGetClientPayloadForLogin").getClientPayloadForLogin(
+              S,
+              a.loginTimings,
+            )
           : o(
               "WAWebGetClientPayloadForRegistration",
             ).getClientPayloadForRegistration(S),
@@ -497,7 +510,10 @@ __d(
       }),
         await s);
       var c = i
-        ? o("WAWebGetClientPayloadForLogin").getClientPayloadForLogin(l)
+        ? o("WAWebGetClientPayloadForLogin").getClientPayloadForLogin(
+            l,
+            a.loginTimings,
+          )
         : o(
             "WAWebGetClientPayloadForRegistration",
           ).getClientPayloadForRegistration(l);
@@ -565,10 +581,16 @@ __d(
             .then(function (e) {
               return (t.noiseArrived(e.timing), e);
             })
-            .catch(ne)
+            .catch(re)
         : null;
     }
     function te(e, t) {
+      var n = e.onClose;
+      e.onClose = function (e, r) {
+        (t.socketClosed(e, r), n == null || n(e, r));
+      };
+    }
+    function ne(e, t) {
       if (t >= $)
         return (
           o("WALogger")
@@ -617,7 +639,7 @@ __d(
         );
       }
     }
-    function ne(e) {
+    function re(e) {
       return (
         o("WALogger")
           .ERROR(
@@ -631,7 +653,7 @@ __d(
         null
       );
     }
-    async function re(e, t, n) {
+    async function oe(e, t, n) {
       var a = new (o("WAWebLoginTimings").LoginTimings)();
       try {
         var i = e || { passive: !1, pull: !0 },
@@ -658,7 +680,7 @@ __d(
         ((J = { error: d, atMs: Date.now() }),
           o("WAWebPageLoadLogging").incrementPageLoadQplSocketError(),
           a.annotateFirstFailure(d));
-        var m = oe();
+        var m = ae();
         return (
           o("WALogger")
             .LOG(
@@ -691,13 +713,13 @@ __d(
         );
       }
     }
-    function oe() {
+    function ae() {
       return self.navigator != null ? self.navigator.onLine : !0;
     }
-    async function ae(e, t, n) {
-      return re(e, t, n);
+    async function ie(e, t, n) {
+      return oe(e, t, n);
     }
-    ((l.getLastChatSocketOpenError = Z), (l.openChatSocket = ae));
+    ((l.getLastChatSocketOpenError = Z), (l.openChatSocket = ie));
   },
   98,
 );

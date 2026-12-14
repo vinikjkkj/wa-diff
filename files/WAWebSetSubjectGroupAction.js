@@ -28,46 +28,53 @@ __d(
       c,
       d,
       m = d || (d = o("react"));
-    function p(e, t, n) {
+    function p(e, t, n, r) {
       return (
         t === void 0 && (t = ""),
         n === void 0 &&
           (n = o("WDSDialogBridge").captureWDSDialogRequestCheckpoint()),
-        _(o("WAWebStateUtils").unproxy(e), t, void 0, n)
+        _(
+          o("WAWebStateUtils").unproxy(e),
+          t,
+          void 0,
+          n,
+          r == null ? void 0 : r.showsProgress,
+        )
       );
     }
-    function _(t, a, i, l) {
+    function _(t, a, i, l, d) {
       (i === void 0 && (i = o("WAWebActionToast.react").genId()),
         l === void 0 &&
-          (l = o("WDSDialogBridge").captureWDSDialogRequestCheckpoint()));
-      var d = a.trim();
-      if (!d)
+          (l = o("WDSDialogBridge").captureWDSDialogRequestCheckpoint()),
+        d === void 0 && (d = !0));
+      var p = a.trim();
+      if (!p)
         return (c || (c = n("Promise"))).reject(
           new (o("WAWebMiscErrors").ActionError)(),
         );
       if (
         o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(t.groupMetadata) !==
           o("WAWebGroupType").GroupType.COMMUNITY &&
-        d === t.contact.name
+        p === t.contact.name
       )
         return (c || (c = n("Promise"))).reject(
           new (o("WAWebMiscErrors").ActionError)(),
         );
-      var p = (
+      var f = (
           o("WAWebBackendRuntime").isWebDiBackendEnabled()
             ? o("WAWebBackendRuntime").runtime(
                 o("WAWebGroupSettingsService").GroupSettingsService,
               ).setGroupSubject
             : o("WAWebGroupModifyInfoJob").setGroupSubject
-        )(t.id, d),
-        f = t.contact.name,
-        g;
+        )(t.id, p),
+        g = t.contact.name,
+        h;
       o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(t.groupMetadata) ===
       o("WAWebGroupType").GroupType.COMMUNITY
-        ? (g = new (o("WAWebActionToast.react").ActionType)(s._(/*BTDS*/ "")))
-        : (g = new (o("WAWebActionToast.react").ActionType)(s._(/*BTDS*/ "")));
-      var h = s._(/*BTDS*/ ""),
-        y = p
+        ? (h = new (o("WAWebActionToast.react").ActionType)(s._(/*BTDS*/ "")))
+        : (h = new (o("WAWebActionToast.react").ActionType)(s._(/*BTDS*/ "")));
+      var y = s._(/*BTDS*/ ""),
+        C = f
           .then(function () {
             if (
               o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(
@@ -75,17 +82,17 @@ __d(
               ) === o("WAWebGroupType").GroupType.COMMUNITY
             )
               return new (o("WAWebActionToast.react").ActionType)(
-                s._(/*BTDS*/ "", [s._param("community", d)]),
+                s._(/*BTDS*/ "", [s._param("community", p)]),
               );
-            var e = f.trim() === "";
+            var e = g.trim() === "";
             return new (o("WAWebActionToast.react").ActionType)(
-              s._(/*BTDS*/ "", [s._param("subject", d)]),
+              s._(/*BTDS*/ "", [s._param("subject", p)]),
               e
                 ? null
                 : {
                     actionText: s._(/*BTDS*/ ""),
                     actionHandler: function () {
-                      return _(t, f, i);
+                      return _(t, g, i);
                     },
                   },
             );
@@ -136,7 +143,7 @@ __d(
                       },
                     );
                   } else if (a.status >= 400)
-                    return new (o("WAWebActionToast.react").ActionType)(h);
+                    return new (o("WAWebActionToast.react").ActionType)(y);
                 }
                 if (a.status >= 400)
                   return new (o("WAWebActionToast.react").ActionType)(
@@ -156,13 +163,13 @@ __d(
               o("WAWebGroupMetadataTypeUtils").getMaybeGroupType(
                 t.groupMetadata,
               ) === o("WAWebGroupType").GroupType.COMMUNITY
-                ? new (o("WAWebActionToast.react").ActionType)(h)
+                ? new (o("WAWebActionToast.react").ActionType)(y)
                 : new (o("WAWebActionToast.react").ActionType)(
                     s._(/*BTDS*/ ""),
                     {
                       actionText: s._(/*BTDS*/ ""),
                       actionHandler: function () {
-                        return _(t, d, i);
+                        return _(t, p, i);
                       },
                     },
                   )
@@ -172,11 +179,11 @@ __d(
         o("WAWebToastManager").ToastManager.open(
           m.jsx(o("WAWebActionToast.react").ActionToast, {
             id: i,
-            initialAction: g,
-            pendingAction: y,
+            initialAction: d ? h : null,
+            pendingAction: C,
           }),
         ),
-        p
+        f
           .then(o("WAWebBoolFunc").returnTrue)
           .catch(
             o("WAFilteredCatch").filteredCatch(

@@ -13,13 +13,7 @@ __d(
         o("WAWebVoipUiManager").closeVoipUiPopoutWindow({ callEnded: !1 }));
     }
     function s(e) {
-      try {
-        var t;
-        e == null ||
-          (t = e.open("#", o("WAWebVoipPopoutWindowState").MAIN_WINDOW_NAME)) ==
-            null ||
-          t.focus();
-      } catch (e) {}
+      o("WAWebVoipPopoutWindowState").bringMainWindowForward(e);
     }
     function u(t, n, r) {
       (e(t), o("WAWebVoipActionRequestOpenChat").requestOpenChat(n, r));

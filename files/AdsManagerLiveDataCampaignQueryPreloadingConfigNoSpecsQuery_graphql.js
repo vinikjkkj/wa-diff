@@ -2318,6 +2318,13 @@ __d(
                                     alias: null,
                                     args: null,
                                     kind: "ScalarField",
+                                    name: "is_social_engagement_optimized",
+                                    storageKey: null,
+                                  },
+                                  {
+                                    alias: null,
+                                    args: null,
+                                    kind: "ScalarField",
                                     name: "is_organic_ad_joint_optimized",
                                     storageKey: null,
                                   },
@@ -4363,7 +4370,7 @@ __d(
           ],
         },
         params: {
-          id: "40496516383327972",
+          id: "28735832536090322",
           metadata: {},
           name: "AdsManagerLiveDataCampaignQueryPreloadingConfigNoSpecsQuery",
           operationKind: "query",

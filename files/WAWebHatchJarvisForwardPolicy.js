@@ -196,7 +196,8 @@ __d(
           return [];
         if (
           ((typeof e == "object" && e !== null) || typeof e == "function") &&
-          (e.type === "idea_card" ||
+          (e.type === "avatar_share" ||
+            e.type === "idea_card" ||
             e.type === "letter" ||
             e.type === "map" ||
             e.type === "options" ||

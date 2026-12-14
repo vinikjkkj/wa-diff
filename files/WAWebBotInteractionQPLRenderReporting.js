@@ -1,13 +1,19 @@
 __d(
   "WAWebBotInteractionQPLRenderReporting",
-  ["WAWebMsgType"],
+  ["WAWebMsgType", "WAWebUnifiedResponseUtils"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     function e(e) {
-      var t = e.type;
-      return t === o("WAWebMsgType").MSG_TYPE.CHAT;
+      var t = e.type,
+        n = e.unifiedResponse;
+      return (
+        t === o("WAWebMsgType").MSG_TYPE.CHAT ||
+        (t === o("WAWebMsgType").MSG_TYPE.RICH_RESPONSE &&
+          (n == null ||
+            o("WAWebUnifiedResponseUtils").hasWalkableUnifiedSections(n)))
+      );
     }
-    l.reportsRenderEnd = e;
+    l.canReportBotInteractionRenderEnd = e;
   },
   98,
 );

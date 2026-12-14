@@ -2,20 +2,23 @@ __d(
   "WAWebGetClientPayloadForLogin",
   ["WAWebClientPayloadForLoginWorkerCompatible", "WAWebPageLoadLogging"],
   function (t, n, r, o, a, i, l) {
-    async function e(e) {
-      var t,
-        n = e || { passive: !1, pull: !0 },
-        r = await o(
+    async function e(e, t) {
+      var n,
+        r = e || { passive: !1, pull: !0 };
+      t.payloadRequested();
+      var a = await o(
           "WAWebClientPayloadForLoginWorkerCompatible",
-        ).prepareClientPayloadForLogin({ pull: (t = n.pull) != null ? t : !1 }),
-        a = r.passive,
-        i = r.payload;
+        ).prepareClientPayloadForLogin({ pull: (n = r.pull) != null ? n : !1 }),
+        i = a.passive,
+        l = a.payload,
+        s = a.timing;
       return (
-        (n.passive = a),
+        t.payloadArrived(s),
+        (r.passive = i),
         o("WAWebPageLoadLogging").addPageLoadQplAnnotationNow({
-          passive_login_flag: a,
+          passive_login_flag: i,
         }),
-        i
+        l
       );
     }
     l.getClientPayloadForLogin = e;

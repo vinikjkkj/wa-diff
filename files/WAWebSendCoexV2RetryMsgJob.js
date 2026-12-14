@@ -147,6 +147,10 @@ __d(
             modeSelection: null,
             type: o("WAWebSendMsgBotStanza").getBotStanzaType(a),
           },
+          {
+            destination: o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID,
+            receiverDevice: o("WAWebCoexV2BotWid").COEX_V2_BOT_FBID_WID,
+          },
         );
       if (y == null)
         throw r("err")(
