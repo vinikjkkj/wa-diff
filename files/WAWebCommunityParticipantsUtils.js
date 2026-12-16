@@ -8,7 +8,6 @@ __d(
     "WAWebGroupMetadataCollection",
     "WAWebGroupMetadataGetters",
     "WAWebGroupType",
-    "WAWebUserPrefsMeUser",
     "WAWebUserUtils",
     "WAWebWidFactory",
   ],
@@ -43,33 +42,33 @@ __d(
         a = t.joinedSubgroups,
         i = t.parentGroupMembers,
         l,
-        s,
-        u = [],
-        c = new Set(),
-        d = [],
-        m = new Set(),
-        p = o("WAWebUserPrefsMeUser").getMaybeMePnUser();
-      (p && (l = o("WAWebContactCollection").ContactCollection.get(p)),
-        i == null ||
-          i.forEach(function (e) {
-            o("WAWebContactGetters").getIsMe(e.contact) ||
-              (e != null && e.isSuperAdmin
-                ? (s = e.contact)
-                : e != null && e.isAdmin
-                  ? (u.push(e.contact), c.add(e.id.toString()))
-                  : (d.push(e.contact), m.add(e.id.toString())));
-          }));
-      var _ = function (t) {
+        s = [],
+        u = new Set(),
+        c = [],
+        d = new Set(),
+        m = o("WAWebContactCollection").ContactCollection.get(
+          o("WAWebUserUtils").getMeUserOrThrow(),
+        );
+      i == null ||
+        i.forEach(function (e) {
+          o("WAWebContactGetters").getIsMe(e.contact) ||
+            (e != null && e.isSuperAdmin
+              ? (l = e.contact)
+              : e != null && e.isAdmin
+                ? (s.push(e.contact), u.add(e.id.toString()))
+                : (c.push(e.contact), d.add(e.id.toString())));
+        });
+      var p = function (t) {
           var e;
           return (
-            m.has(t.toString()) ||
-            c.has(t.toString()) ||
-            t.equals((e = s) == null ? void 0 : e.id) ||
+            d.has(t.toString()) ||
+            u.has(t.toString()) ||
+            t.equals((e = l) == null ? void 0 : e.id) ||
             o("WAWebUserUtils").isMeAccount(t)
           );
         },
-        f = function (t) {
-          return !_(t) && r === t.isLid();
+        _ = function (t) {
+          return !p(t) && r === t.isLid();
         };
       i != null &&
         i.iAmAdmin() &&
@@ -78,16 +77,16 @@ __d(
             var t = e.contact,
               n = o("WAWebWidFactory").asUserWidOrThrow(t.id),
               r = o("WAWebApiContact").getAlternateUserWid(n),
-              a = f(n) && (r == null || !_(r));
-            a && (d.push(t), m.add(n.toString()));
+              a = _(n) && (r == null || !p(r));
+            a && (c.push(t), d.add(n.toString()));
           }));
-      var g = [];
+      var f = [];
       a.length &&
-        (g = e(a, function (e) {
-          return e.id.isUser() && f(e.id);
+        (f = e(a, function (e) {
+          return e.id.isUser() && _(e.id);
         }));
-      var h = [];
-      return (l && h.push(l), s && h.push(s), (h = h.concat(u, d, g)), h);
+      var g = [];
+      return (m && g.push(m), l && g.push(l), (g = g.concat(s, c, f)), g);
     }
     ((l.getMembersMyselfSharesSubgroupsWith = e),
       (l.mergeAndSortCommunityParticipants = s));

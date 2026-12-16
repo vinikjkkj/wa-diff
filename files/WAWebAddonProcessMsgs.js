@@ -5,7 +5,6 @@ __d(
     "WAWebAddonConstants",
     "WAWebAddonCrossWindowUtils",
     "WAWebAddonEncryptAddonMsgData",
-    "WAWebAddonLogUtils",
     "WAWebAddonPlaceholderMsgsUtils",
     "WAWebAddonPluginProcessor",
     "WAWebAddonProcessMsgsUtils",
@@ -40,10 +39,15 @@ __d(
       for (var m of c)
         m.status === "fulfilled"
           ? u.push(m.value)
-          : d.length < 3 && d.push(m.reason);
+          : !(
+              m.reason instanceof
+              o("WAWebHandleMsgError").ReportingTokenDropError
+            ) &&
+            d.length < 3 &&
+            d.push(m.reason);
       return (
         d.length > 0 &&
-          o("WALogger").LOG(
+          (o("WALogger").LOG(
             e ||
               (e = babelHelpers.taggedTemplateLiteralLoose([
                 "Cannot decrypt ",
@@ -53,7 +57,6 @@ __d(
             d.length,
             d,
           ),
-        o("WAWebAddonLogUtils").hasSettledWithError(c) &&
           o("WALogger")
             .ERROR(
               s ||
@@ -62,7 +65,7 @@ __d(
                 ])),
             )
             .tags("messagings", "addons")
-            .sendLogs(String(a) + "-decription-failed", { sampling: 0.01 }),
+            .sendLogs(String(a) + "-decription-failed", { sampling: 0.01 })),
         u
       );
     }

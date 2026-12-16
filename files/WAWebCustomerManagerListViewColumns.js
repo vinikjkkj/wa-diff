@@ -608,25 +608,7 @@ __d(
               "WAWebCustomerManagerCustomFieldLabels",
             ).getCustomFieldColumnLabel(e);
           return {
-            cell: function (n) {
-              return c.jsx(r("WDSText.react"), {
-                type: "Body2",
-                colorName: "contentDefault",
-                maxLines: 1,
-                children: o(
-                  "WAWebCustomerManagerCustomFieldDisplay",
-                ).formatCustomFieldDisplayValue(
-                  o(
-                    "WAWebCustomerManagerCustomFieldDisplay",
-                  ).getShownCustomFieldValue(
-                    n.item.customFieldValues,
-                    e,
-                    n.item.hasProfile === !0,
-                  ),
-                  e,
-                ),
-              });
-            },
+            cell: B(e),
             key: t,
             renderHeader: e.type === "NOTES" ? I(n, t, a, p, _) : f(n, t),
             sortable: e.type !== "NOTES",
@@ -655,18 +637,15 @@ __d(
               });
             }),
             g("acquisitionSource", s._(/*BTDS*/ ""), function (e) {
-              var t = e.item.leadData.acquisitionSource,
-                n =
-                  t != null
-                    ? o(
-                        "WAWebCustomerProfileAcquisitionSourceNames",
-                      ).getProfileAcquisitionSourceLabel(t)
-                    : null;
               return c.jsx(r("WDSText.react"), {
                 type: "Body1",
                 colorName: "contentDeemphasized",
                 maxLines: 1,
-                children: n != null ? n : s._(/*BTDS*/ ""),
+                children: o(
+                  "WAWebCustomerProfileAcquisitionSourceNames",
+                ).getAcquisitionSourceCellLabel(
+                  e.item.leadData.acquisitionSource,
+                ),
               });
             }),
             g("email", s._(/*BTDS*/ ""), function (e) {
@@ -710,37 +689,37 @@ __d(
                 ).formatCustomerDate(t == null ? void 0 : t.t),
               });
             }),
-            {
-              cell: function (t) {
-                var e;
+            W(
+              "lastOrder",
+              s._(/*BTDS*/ ""),
+              function (e) {
+                var t;
                 return c.jsx(r("WDSText.react"), {
                   type: "Body1",
                   colorName: "contentDefault",
                   maxLines: 1,
                   children:
-                    (e = t.item.leadData.lastOrderDescription) != null
-                      ? e
+                    (t = e.item.leadData.lastOrderDescription) != null
+                      ? t
                       : "\u2014",
                 });
               },
-              header: s._(/*BTDS*/ ""),
-              key: "lastOrder",
-              renderHeader: I(s._(/*BTDS*/ ""), "lastOrder", a, p, _),
-              width: o("WAWebCustomerManagerListViewColumnWidths")
-                .customerManagerColumnWidths.lastOrder,
-            },
-            {
-              cell: function (t) {
+              a,
+              p,
+              _,
+            ),
+            W(
+              "notes",
+              s._(/*BTDS*/ ""),
+              function (e) {
                 return c.jsx(r("WAWebCustomerManagerNotesCell.react"), {
-                  chatJid: t.item.chatJid,
+                  chatJid: e.item.chatJid,
                 });
               },
-              header: s._(/*BTDS*/ ""),
-              key: "notes",
-              renderHeader: I(s._(/*BTDS*/ ""), "notes", a, p, _),
-              width: o("WAWebCustomerManagerListViewColumnWidths")
-                .customerManagerColumnWidths.notes,
-            },
+              a,
+              p,
+              _,
+            ),
           ],
           h,
           [
@@ -766,6 +745,37 @@ __d(
             (a != null && p.includes(e.key)),
         });
       });
+    }
+    function B(e) {
+      return function (t) {
+        return c.jsx(r("WDSText.react"), {
+          type: "Body2",
+          colorName: "contentDefault",
+          maxLines: 1,
+          children: o(
+            "WAWebCustomerManagerCustomFieldDisplay",
+          ).formatCustomFieldDisplayValue(
+            o(
+              "WAWebCustomerManagerCustomFieldDisplay",
+            ).getShownCustomFieldValue(
+              t.item.customFieldValues,
+              e,
+              t.item.hasProfile === !0,
+            ),
+            e,
+          ),
+        });
+      };
+    }
+    function W(e, t, n, r, a, i) {
+      return {
+        cell: n,
+        header: t,
+        key: e,
+        renderHeader: I(t, e, r, a, i),
+        width: o("WAWebCustomerManagerListViewColumnWidths")
+          .customerManagerColumnWidths[e],
+      };
     }
     ((l.ColumnReorderAnnouncer = b),
       (l.getSortDirectionLabel = L),

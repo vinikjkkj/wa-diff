@@ -29,7 +29,12 @@ __d(
       if (e == null || e === 0) return "\u2014";
       try {
         return (
-          (c = f(c, { day: "numeric", month: "short", timeZone: "UTC" })),
+          (c = f(c, {
+            calendar: "gregory",
+            day: "numeric",
+            month: "short",
+            timeZone: "UTC",
+          })),
           c.formatter.format(e * 1e3)
         );
       } catch (e) {
@@ -48,7 +53,7 @@ __d(
     }
     function _(e) {
       return (
-        (d = f(d, { month: "long", timeZone: "UTC" })),
+        (d = f(d, { calendar: "gregory", month: "long", timeZone: "UTC" })),
         d.formatter.format(Date.UTC(2e3, e - 1, 1))
       );
     }

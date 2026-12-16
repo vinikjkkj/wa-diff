@@ -398,6 +398,7 @@ __d(
         telemetry: [7, e.TYPES.MESSAGE, Y],
         isLastChunk: [8, e.TYPES.BOOL],
         admissionRefusalReason: [9, e.TYPES.ENUM, _],
+        agentStateRootStatus: [10, e.TYPES.ENUM, m],
       }),
       (Z.name = "TEEServerInitiatedSendRequest"),
       (Z.internalSpec = {
@@ -730,6 +731,7 @@ __d(
         clientToolResponses: [8, e.FLAGS.REPEATED | e.TYPES.MESSAGE, Je],
         personalizationInfo: [9, e.TYPES.MESSAGE, Ve],
         prefixCacheContext: [18, e.TYPES.MESSAGE, q],
+        agentStateRootKey: [20, e.TYPES.BYTES],
       }),
       (Ve.name = "PersonalizationInfo"),
       (Ve.internalSpec = {

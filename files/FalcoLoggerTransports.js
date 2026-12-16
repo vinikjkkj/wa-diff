@@ -5,7 +5,7 @@ __d(
     "Banzai",
     "ExecutionEnvironment",
     "FBLogger",
-    "FalcoBeaconTransport",
+    "FalcoRelayTransport",
     "FalcoUtils",
     "ODS",
     "PersistedQueue",
@@ -78,7 +78,7 @@ __d(
       G = 1,
       z = C > h ? C : h,
       j = C;
-    $e();
+    Be();
     for (var K of (Q = (m || (m = r("AnalyticsCoreData")))
       .stateful_events_list_for_br) != null
       ? Q
@@ -128,7 +128,7 @@ __d(
     }
     function oe(e) {
       var t;
-      return (t = e.getMetadata()) != null ? t : Ne(e.getQueueNameSuffix());
+      return (t = e.getMetadata()) != null ? t : qe(e.getQueueNameSuffix());
     }
     function ae(e, t) {
       var n = oe(e);
@@ -249,7 +249,7 @@ __d(
         case "rejected":
           (ve("event.non_critical_failure.beacon.rejected", o),
             r("FBLogger")("falco", "beacon_rejected").warn(
-              "Falco beacon upload rejected with HTTP %s; %s events dropped",
+              "Falco relay upload rejected with HTTP %s; %s events dropped",
               t.status,
               o.length,
             ));
@@ -285,7 +285,7 @@ __d(
     function me() {
       return (
         P == null &&
-          (P = o("FalcoBeaconTransport").createFalcoBeaconTransport({
+          (P = o("FalcoRelayTransport").createFalcoRelayTransport({
             getEvent: function (t) {
               return t.event;
             },
@@ -300,7 +300,7 @@ __d(
     }
     function pe() {
       if ($ == null) {
-        var e = o("FalcoBeaconTransport").createFalcoBeaconTransport({
+        var e = o("FalcoRelayTransport").createFalcoRelayTransport({
           getEvent: function (t) {
             var e = t[0],
               n = t[1];
@@ -433,8 +433,10 @@ __d(
       ve("event.uploaded", e);
     }
     function ve(e, t) {
-      for (var n of t)
-        n.name !== k && o("FalcoUtils").bumpODSMetrics(n.name, e, 1);
+      var n = 0;
+      for (var r of t)
+        r.name !== k && (o("FalcoUtils").bumpODSMetrics(r.name, e, 1), n++);
+      return n;
     }
     function Se(e, t) {
       var n =
@@ -459,7 +461,7 @@ __d(
       },
     };
     function Le(e) {
-      $e();
+      Be();
       var t = Ie(e, "banzai_data_loss", "log"),
         n = Ie(e, "banzai_data_loss", "logImmediately"),
         o = Ie(e, "banzai_data_loss", "logCritical"),
@@ -497,18 +499,14 @@ __d(
         Ee(e, ""));
     }
     function Ee(e, t) {
-      var n;
       if (
         !(
           !(_ || (_ = r("ExecutionEnvironment"))).canUseDOM ||
-          (_ || (_ = r("ExecutionEnvironment"))).isInWorker ||
-          ((n = (m || (m = r("AnalyticsCoreData"))).identity) == null
-            ? void 0
-            : n.appScopedIdentity) != null
+          (_ || (_ = r("ExecutionEnvironment"))).isInWorker
         )
       ) {
-        var o = me(),
-          a = function (o) {
+        var n = me(),
+          o = function (o) {
             return {
               event: babelHelpers.extends(
                 {},
@@ -518,9 +516,9 @@ __d(
               odsSuffix: t + o + "." + e,
             };
           };
-        (o.log(a("log")),
-          o.logImmediately(a("logImmediately")),
-          o.logCritical(a("logCritical")));
+        (n.log(o("log")),
+          n.logImmediately(o("logImmediately")),
+          n.logCritical(o("logCritical")));
       }
     }
     function ke() {
@@ -572,54 +570,179 @@ __d(
         (Te(), G <= 40 && De());
       }, L);
     }
-    function xe(e) {
-      S.start(function (t) {
-        var n = {
-          log: function (n, o) {
-            ve("event.info.streaming.queue_processing", n);
-            var t = JSON.stringify(fe(n));
-            e
-              ? (m || (m = r("AnalyticsCoreData"))).enable_ack
-                ? r("promiseDone")(
-                    e.amendWithAck(t),
+    var xe = 3e5,
+      $e = [
+        [5e3, "within_5s"],
+        [3e4, "within_30s"],
+        [6e4, "within_60s"],
+        [xe, "within_300s"],
+      ];
+    function Pe(e) {
+      return e.initGeneration === V;
+    }
+    function Ne(e) {
+      !e.sending ||
+        e.window != null ||
+        !Pe(e) ||
+        ((e.window = {
+          openTime: (p || (p = r("performanceAbsoluteNow")))(),
+          refusals: [],
+          foldedCount: 0,
+          countedLong: !1,
+        }),
+        o("FalcoUtils").bumpODSMetrics(
+          "",
+          "streaming.info.stopped_after_init",
+          1,
+        ));
+    }
+    function Me(e, t) {
+      var n = e.window;
+      if (!(n == null || !Pe(e))) {
+        ((e.window = null),
+          o("FalcoUtils").bumpODSMetrics(
+            "",
+            "streaming.info." + t + "_after_stop",
+            1,
+          ),
+          n.countedLong &&
+            o("FalcoUtils").bumpODSMetrics(
+              "",
+              "streaming.info.stopped_300s_closed",
+              1,
+            ));
+        var a = (p || (p = r("performanceAbsoluteNow")))(),
+          i = new Map(),
+          l = function () {
+            var e,
+              n,
+              r,
+              o = s.count,
+              l = s.time,
+              u =
+                (e =
+                  (n = $e.find(function (e) {
+                    var t = e[0];
+                    return a - l < t;
+                  })) == null
+                    ? void 0
+                    : n[1]) != null
+                  ? e
+                  : "after_300s",
+              c = t === "ended" ? "ended" : "restarted." + u;
+            i.set(c, ((r = i.get(c)) != null ? r : 0) + o);
+          };
+        for (var s of [{ time: -1 / 0, count: n.foldedCount }].concat(
+          n.refusals,
+        ))
+          l();
+        for (var u of i) {
+          var c = u[0],
+            d = u[1];
+          d > 0 &&
+            o("FalcoUtils").bumpODSMetrics(
+              "",
+              "event.info.streaming.stopped_refusal." + c,
+              d,
+            );
+        }
+      }
+    }
+    function we(e, t) {
+      ((e.stopped =
+        t ===
+        o("RequestStreamCommonRequestStreamCommonTypes").FlowStatus.Stopped),
+        e.stopped ? Ne(e) : Me(e, "restarted"));
+    }
+    function Ae(e, t) {
+      var n = ve(
+        "event.non_critical_failure.streaming.ack_failed." +
+          (e == null ? "while_started" : "while_stopped"),
+        t,
+      );
+      if (!(e == null || n === 0)) {
+        var a = (p || (p = r("performanceAbsoluteNow")))();
+        !e.countedLong &&
+          a - e.openTime >= xe &&
+          ((e.countedLong = !0),
+          o("FalcoUtils").bumpODSMetrics("", "streaming.info.stopped_300s", 1));
+        var i = Math.floor(a / 1e3),
+          l = e.refusals,
+          s = l[l.length - 1];
+        for (
+          s != null && Math.floor(s.time / 1e3) === i
+            ? (s.count += n)
+            : l.push({ time: a, count: n });
+          l.length > 0 && Math.floor(l[0].time / 1e3) <= i - xe / 1e3;
+        )
+          ((e.foldedCount += l[0].count), l.shift());
+      }
+    }
+    function Fe(e) {
+      var t = (function (e) {
+        return e === "inflight_amends_timeout"
+          ? "timeout"
+          : e === "dgw_stream_send_ack_failure"
+            ? "send_failed"
+            : "other";
+      })(e instanceof Error ? e.message : null);
+      return "event.non_critical_failure.streaming.ack_rejected." + t;
+    }
+    function Oe(e, t) {
+      ((t.sending = !0),
+        t.stopped && Ne(t),
+        S.start(function (n) {
+          var o = {
+            log: function (o, a) {
+              ve("event.info.streaming.queue_processing", o);
+              var n = JSON.stringify(fe(o));
+              if (e)
+                if ((m || (m = r("AnalyticsCoreData"))).enable_ack) {
+                  var i = t.window;
+                  r("promiseDone")(
+                    e.amendWithAck(n),
                     function (e) {
                       (e
-                        ? (ve("event.streamed.with_ack", n),
-                          ve("event.uploaded", n))
-                        : ve(
+                        ? (ve("event.streamed.with_ack", o),
+                          ve("event.uploaded", o))
+                        : (ve(
                             "event.non_critical_failure.streaming.ack_failed",
-                            n,
+                            o,
                           ),
-                        o(e));
+                          Ae(i, o)),
+                        a(e));
                     },
-                    function () {
+                    function (e) {
                       (ve(
                         "event.non_critical_failure.streaming.ack_rejected",
-                        n,
+                        o,
                       ),
-                        o(!1));
+                        ve(Fe(e), o),
+                        a(!1));
                     },
-                  )
-                : (e.amendWithoutAck(t),
-                  ve("event.streamed.without_ack", n),
-                  ve("event.uploaded", n))
-              : (ve(
+                  );
+                } else
+                  (e.amendWithoutAck(n),
+                    ve("event.streamed.without_ack", o),
+                    ve("event.uploaded", o));
+              else
+                (ve(
                   "event.non_critical_error.streaming.stream_not_available",
-                  n,
+                  o,
                 ),
-                o(!1));
-          },
-          logImmediately: function (t, r) {
-            n.log(t, r);
-          },
-          logCritical: function (t, r) {
-            n.log(t, r);
-          },
-        };
-        t(n);
-      });
+                  a(!1));
+            },
+            logImmediately: function (t, n) {
+              o.log(t, n);
+            },
+            logCritical: function (t, n) {
+              o.log(t, n);
+            },
+          };
+          n(o);
+        }));
     }
-    function $e() {
+    function Be() {
       A ||
         ((W = !1),
         X() &&
@@ -633,7 +756,8 @@ __d(
               a = !1,
               i = !1,
               l = V,
-              s = function () {
+              s = { initGeneration: l, sending: !1, stopped: !1, window: null },
+              u = function () {
                 !a ||
                   !i ||
                   W ||
@@ -644,33 +768,35 @@ __d(
                     "streaming.info.init_accepted",
                     1,
                   ),
-                  xe(n),
+                  Oe(n, s),
                   (W = !0),
                   (q = !1),
                   (z = h),
                   (j = y));
               },
-              u = {
+              c = {
                 onTermination: function (t) {
-                  t.message === "Stream closed"
-                    ? (J(), S.stop(!0), (W = !1), (A = !1))
-                    : (o("FalcoUtils").bumpODSMetrics(
-                        "",
-                        "streaming.non_critical_failure.rejected",
-                        1,
-                      ),
-                      (O = !1),
-                      ne());
+                  (Me(s, "ended"),
+                    t.message === "Stream closed"
+                      ? (J(), S.stop(!0), (W = !1), (A = !1))
+                      : (o("FalcoUtils").bumpODSMetrics(
+                          "",
+                          "streaming.non_critical_failure.rejected",
+                          1,
+                        ),
+                        (O = !1),
+                        ne()));
                 },
                 onFlowStatus: function (t) {
-                  b &&
-                    (t ===
-                      o("RequestStreamCommonRequestStreamCommonTypes")
-                        .FlowStatus.Accepted ||
-                      t ===
+                  (we(s, t),
+                    b &&
+                      (t ===
                         o("RequestStreamCommonRequestStreamCommonTypes")
-                          .FlowStatus.Started) &&
-                    ((i = !0), s());
+                          .FlowStatus.Accepted ||
+                        t ===
+                          o("RequestStreamCommonRequestStreamCommonTypes")
+                            .FlowStatus.Started) &&
+                      ((i = !0), u()));
                 },
               };
             r("promiseDone")(
@@ -678,15 +804,15 @@ __d(
                 .requestStream(
                   { method: "Falco" },
                   JSON.stringify(ge(o("WebSession").getId())),
-                  u,
+                  c,
                   { requestId: "" },
                 )
                 .then(function (e) {
                   if (((n = e), b)) {
-                    ((a = !0), s());
+                    ((a = !0), u());
                     return;
                   }
-                  (J(), xe(n), (W = !0), (q = !1), (z = h), (j = y));
+                  (J(), Oe(n, s), (W = !0), (q = !1), (z = h), (j = y));
                 })
                 .catch(function (e) {
                   (o("FalcoUtils").bumpODSMetrics(
@@ -705,7 +831,7 @@ __d(
           V++,
           te()));
     }
-    function Pe(e) {
+    function We(e) {
       var t,
         n = e.name;
       if (!X() || !O) return !1;
@@ -738,7 +864,7 @@ __d(
       }
       return !1;
     }
-    function Ne(e) {
+    function qe(e) {
       if (e === "" || o("FalcoUtils").isHashedIdentityString(e)) return null;
       if (I.has(e)) return I.get(e);
       var t = { claims: [] },
@@ -759,7 +885,7 @@ __d(
       }
       return t;
     }
-    function Me() {
+    function Ue() {
       if (F) return;
       ((F = !0),
         re("falco_queue_log", function (t) {
@@ -768,13 +894,13 @@ __d(
             (n = t.dequeueItem());
           )
             (function (n) {
-              Pe(n.item)
+              We(n.item)
                 ? (o("FalcoUtils").bumpODSMetrics(
                     n.item.name,
                     "event.info.upload_method.streaming.log",
                     1,
                   ),
-                  $e(),
+                  Be(),
                   M == null && (M = setTimeout(le, z)),
                   a && !e(r) && (n.item.identity = a),
                   ie(t, n))
@@ -798,13 +924,13 @@ __d(
             (n = t.dequeueItem());
           )
             (function (n) {
-              Pe(n.item)
+              We(n.item)
                 ? (o("FalcoUtils").bumpODSMetrics(
                     n.item.name,
                     "event.info.upload_method.streaming.log_immediately",
                     1,
                   ),
-                  $e(),
+                  Be(),
                   (M == null || !w) &&
                     (clearTimeout(M), (M = setTimeout(le, j)), (w = !0)),
                   (n.item.logImmediate = !0),
@@ -843,14 +969,14 @@ __d(
           )
             (function (n) {
               var i = n.item;
-              if (Pe(i))
+              if (We(i))
                 if (
                   (o("FalcoUtils").bumpODSMetrics(
                     n.item.name,
                     "event.info.upload_method.streaming.log_critical",
                     1,
                   ),
-                  $e(),
+                  Be(),
                   (i.logCritical = !0),
                   a && !e(r) && (i.identity = a),
                   !W && !Y())
@@ -908,7 +1034,7 @@ __d(
             })(n);
         }),
         (m || (m = r("AnalyticsCoreData"))).enable_dataloss_timer &&
-          ($e(),
+          (Be(),
           Te(),
           De(),
           (_ || (_ = r("ExecutionEnvironment"))).canUseDOM &&
@@ -933,7 +1059,7 @@ __d(
         }
       }
     }
-    l.attach = Me;
+    l.attach = Ue;
   },
   98,
 );

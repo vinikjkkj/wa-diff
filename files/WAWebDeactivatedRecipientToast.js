@@ -1,15 +1,16 @@
 __d(
   "WAWebDeactivatedRecipientToast",
-  ["fbt", "WAWebToast.react", "WAWebToastManager", "react"],
+  ["fbt", "WDSToastImperativeHost"],
   function (t, n, r, o, a, i, l, s) {
-    var e,
-      u = e || (e = o("react"));
-    function c() {
-      o("WAWebToastManager").ToastManager.open(
-        u.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
-      );
+    function e() {
+      o("WDSToastImperativeHost").showWDSToast({
+        testid: "toast-body",
+        align: "start",
+        type: "error",
+        message: s._(/*BTDS*/ ""),
+      });
     }
-    l.showDeactivatedRecipientToast = c;
+    l.showDeactivatedRecipientToast = e;
   },
   226,
 );

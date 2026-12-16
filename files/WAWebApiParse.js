@@ -46,7 +46,7 @@ __d(
       h = /^https?:\/\/chat\.whatsapp\.com\/(\w+)(?:\?.*)?$/i,
       y = /^whatsapp:\/\/chat\/?\?code=(\w+)(?:&.*)?$/i;
     function C(e) {
-      var t = mt(e),
+      var t = ft(e),
         n = e.match(f);
       if (n)
         return babelHelpers.extends(
@@ -249,11 +249,11 @@ __d(
           ),
         n.phone != null &&
           n.phone !== "" &&
-          ((n.phone = it(n.phone)),
+          ((n.phone = ut(n.phone)),
           n.ctwaContextLinkData && (n.ctwaContextLinkData.phone = n.phone)),
         n.ctwaContextLinkData == null)
       ) {
-        var i = st(t);
+        var i = dt(t);
         i != null && (n.partnertoken = i);
       }
       if (
@@ -271,8 +271,10 @@ __d(
       A = /^whatsapp:\/\/appOpen\/?(\?.*)?$/i,
       F = /^whatsapp:\/\/oidc_callback\/?(\?.*)?$/i,
       O = /^whatsapp-smb:\/\/biz_ai_oauth_callback\/?(\?.*)?$/i,
-      B = "https://b.whatsapp.com/oauth/biz_ai_redirect";
-    function W(e) {
+      B = "https://b.whatsapp.com/oauth/biz_ai_redirect",
+      W = "access_denied",
+      q = "zoho_bookings_no_account";
+    function U(e) {
       var t = e.match(M);
       if (!t) return null;
       var n = new URLSearchParams(t[1]),
@@ -288,12 +290,12 @@ __d(
         { resultType: o("WAWebApi").APICmd.CHAT_OPEN, data: s }
       );
     }
-    function q(e) {
+    function V(e) {
       return w.test(e)
         ? { resultType: o("WAWebApi").APICmd.CALL_ACTIVE }
         : null;
     }
-    function U(e) {
+    function H(e) {
       var t = e.match(A);
       if (!t) return null;
       var n = new URLSearchParams(t[1]),
@@ -303,7 +305,7 @@ __d(
         !r("isStringNullOrEmpty")(a) && { data: { session: a } },
       );
     }
-    function V(e) {
+    function G(e) {
       var t = e.match(F);
       if (!t) return null;
       var n = new URLSearchParams(t[1]),
@@ -316,7 +318,7 @@ __d(
             data: { code: a, state: i },
           };
     }
-    function H(e) {
+    function z(e) {
       var t = e.match(O);
       if (!t) return null;
       var n = new URLSearchParams(t[1]),
@@ -325,222 +327,241 @@ __d(
         l = n.get("state");
       if (r("isStringNullOrEmpty")(l))
         return { resultType: o("WAWebApi").APICmd.INVALID };
-      if (!r("isStringNullOrEmpty")(i))
-        return {
-          resultType: o("WAWebApi").APICmd.BIZ_AI_OAUTH_CALLBACK,
-          data: { code: null, error: i, state: l },
-        };
-      var s = G(n, l);
+      var s = j(n, l);
       return s != null
         ? {
             resultType: o("WAWebApi").APICmd.BIZ_AI_OAUTH_CALLBACK,
             data: { callbackUrl: s, code: null, error: null, state: l },
           }
-        : r("isStringNullOrEmpty")(a)
-          ? r("isStringNullOrEmpty")(n.get("plugin_id"))
-            ? { resultType: o("WAWebApi").APICmd.INVALID }
+        : r("isStringNullOrEmpty")(i)
+          ? r("isStringNullOrEmpty")(a)
+            ? r("isStringNullOrEmpty")(n.get("plugin_id"))
+              ? { resultType: o("WAWebApi").APICmd.INVALID }
+              : {
+                  resultType: o("WAWebApi").APICmd.BIZ_AI_OAUTH_CALLBACK,
+                  data: {
+                    code: null,
+                    error: "brokered_callback_incomplete",
+                    state: l,
+                  },
+                }
             : {
                 resultType: o("WAWebApi").APICmd.BIZ_AI_OAUTH_CALLBACK,
-                data: {
-                  code: null,
-                  error: "brokered_callback_incomplete",
-                  state: l,
-                },
+                data: { code: a, error: null, state: l },
               }
           : {
               resultType: o("WAWebApi").APICmd.BIZ_AI_OAUTH_CALLBACK,
-              data: { code: a, error: null, state: l },
+              data: { code: null, error: i, state: l },
             };
     }
-    function G(e, t) {
+    function j(e, t) {
       var n = e.get("plugin_id"),
         o = e.get("bizai_nonce"),
-        a = e.get("connection_id");
+        a = e.get("connection_id"),
+        i = e.get("error");
+      if (r("isStringNullOrEmpty")(n) || r("isStringNullOrEmpty")(a))
+        return null;
+      var l = !r("isStringNullOrEmpty")(i);
       if (
-        r("isStringNullOrEmpty")(n) ||
-        r("isStringNullOrEmpty")(o) ||
-        r("isStringNullOrEmpty")(a)
+        (r("isStringNullOrEmpty")(o) && !l) ||
+        (i === W && K(e.get("error_data")) !== q)
       )
         return null;
-      var i = new URL(B);
-      return (
-        i.searchParams.set("state", t),
-        i.searchParams.set("plugin_id", n),
-        i.searchParams.set("bizai_nonce", o),
-        i.searchParams.set("connectionId", a),
-        i.toString()
-      );
+      var s = new URL(B);
+      if (
+        (s.searchParams.set("state", t),
+        s.searchParams.set("plugin_id", n),
+        r("isStringNullOrEmpty")(o) || s.searchParams.set("bizai_nonce", o),
+        s.searchParams.set("connectionId", a),
+        !r("isStringNullOrEmpty")(i))
+      ) {
+        s.searchParams.set("error", i);
+        var u = e.get("error_data");
+        r("isStringNullOrEmpty")(u) || s.searchParams.set("errorData", u);
+      }
+      return s.toString();
     }
-    var z = /^whatsapp:\/\/newcall\/?(\?.*)?$/i,
-      j = new RegExp(
+    function K(e) {
+      if (r("isStringNullOrEmpty")(e)) return null;
+      try {
+        var t = JSON.parse(e);
+        return t != null && typeof t == "object" && typeof t.key == "string"
+          ? t.key
+          : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    var Q = /^whatsapp:\/\/newcall\/?(\?.*)?$/i,
+      X = new RegExp(
         "^" + _.ORIGIN + _.OPTIONAL_PATH_PART + "/forward/?\\?(.+)$",
         "i",
       ),
-      K = new RegExp(
+      Y = new RegExp(
         "^" + _.ORIGIN + _.OPTIONAL_PATH_PART + "/send/?\\?(.+)$",
         "i",
       ),
-      Q = /^https?:\/\/api\.whatsapp\.com\/send\/?\?(.+)$/i,
-      X = /^whatsapp:\/\/send\/?\?(.*)$/i,
-      Y =
-        /^https?:\/\/wa\.me\/([0-9.]{1,20})\/signup\/([^/?]+)\/?(?:\?(.+))?$/i,
-      J = /^https?:\/\/wa\.me\/?(?:([0-9.]{0,20}))\/?\??(.+)?$/i,
-      Z = /^https?:\/\/wa\.me\/?(?:([0-9a-z.]{5,35}))?\/?\??(.+)?$/i,
+      J = /^https?:\/\/api\.whatsapp\.com\/send\/?\?(.+)$/i,
+      Z = /^whatsapp:\/\/send\/?\?(.*)$/i,
       ee =
+        /^https?:\/\/wa\.me\/([0-9.]{1,20})\/signup\/([^/?]+)\/?(?:\?(.+))?$/i,
+      te = /^https?:\/\/wa\.me\/?(?:([0-9.]{0,20}))\/?\??(.+)?$/i,
+      ne = /^https?:\/\/wa\.me\/?(?:([0-9a-z.]{5,35}))?\/?\??(.+)?$/i,
+      re =
         /^https?:\/\/wa\.me\/?@?(?:([0-9a-z._]{3,30}))(?::([^?/]+))?(\/?\?(.*))?$/i,
-      te = /^https?:\/\/wa\.me\/settings\/?(?:\?.*)?$/i,
-      ne = /^https?:\/\/wa\.me\/p\/([0-9]{0,20})\/([0-9]{0,20})$/i,
-      re = /^whatsapp:\/\/product\/([0-9]{0,20})\/([0-9]{0,20})$/i,
-      oe = new RegExp(
+      oe = /^https?:\/\/wa\.me\/settings\/?(?:\?.*)?$/i,
+      ae = /^https?:\/\/wa\.me\/p\/([0-9]{0,20})\/([0-9]{0,20})$/i,
+      ie = /^whatsapp:\/\/product\/([0-9]{0,20})\/([0-9]{0,20})$/i,
+      le = new RegExp(
         "^" +
           _.ORIGIN +
           _.OPTIONAL_NON_CAPTURING_PATH_PART +
           "/product/([0-9]{0,20})/([0-9]{0,20})$",
         "i",
       ),
-      ae = /^https?:\/\/wa\.me\/p\/([0-9]{0,20})\/([0-9]{0,20})(\/?\?.*)$/i,
-      ie = /^whatsapp:\/\/product\/([0-9]{0,20})\/([0-9]{0,20})(\/?\?.*)$/i,
-      le = new RegExp(
+      se = /^https?:\/\/wa\.me\/p\/([0-9]{0,20})\/([0-9]{0,20})(\/?\?.*)$/i,
+      ue = /^whatsapp:\/\/product\/([0-9]{0,20})\/([0-9]{0,20})(\/?\?.*)$/i,
+      ce = new RegExp(
         "^" +
           _.ORIGIN +
           _.OPTIONAL_NON_CAPTURING_PATH_PART +
           "/product/([0-9]{0,20})/([0-9]{0,20})(/?.*)$",
         "i",
       ),
-      se = /^https?:\/\/wa\.me\/p\/([^\/]{0,200})\/([0-9]{0,20})$/i,
-      ue = /^whatsapp:\/\/product\/([^\/]{0,200})\/([0-9]{0,20})$/i,
-      ce = new RegExp(
+      de = /^https?:\/\/wa\.me\/p\/([^\/]{0,200})\/([0-9]{0,20})$/i,
+      me = /^whatsapp:\/\/product\/([^\/]{0,200})\/([0-9]{0,20})$/i,
+      pe = new RegExp(
         "^" +
           _.ORIGIN +
           _.OPTIONAL_NON_CAPTURING_PATH_PART +
           "/product/([^/]{0,200})/([0-9]{0,20})$",
         "i",
       ),
-      de = /^https?:\/\/wa\.me\/p\/([^\/]{0,200})\/([0-9]{0,20})(\/?\?.*)$/i,
-      me = /^whatsapp:\/\/product\/([^\/]{0,200})\/([0-9]{0,20})(\/?\?.*)$/i,
-      pe = new RegExp(
+      _e = /^https?:\/\/wa\.me\/p\/([^\/]{0,200})\/([0-9]{0,20})(\/?\?.*)$/i,
+      fe = /^whatsapp:\/\/product\/([^\/]{0,200})\/([0-9]{0,20})(\/?\?.*)$/i,
+      ge = new RegExp(
         "^" +
           _.ORIGIN +
           _.OPTIONAL_NON_CAPTURING_PATH_PART +
           "/product/([^/]{0,200})/([0-9]{0,20})(/?.*)$",
         "i",
       ),
-      _e = /^https?:\/\/wa\.me\/biz-add-product\/?(.+)$/i,
-      fe = /^whatsapp-smb:\/\/advertise\/?(.+)$/i,
-      ge = /^whatsapp-smb:\/\/manage-ads\/?(?:\?.*)?$/,
-      he = /^whatsapp-smb:\/\/pix\/?(?:\?.*)?$/i,
-      ye = /^https?:\/\/wa\.me\/pay\/br\/merchant\/pix\/add\/?(.+)$/i,
-      Ce = /^https?:\/\/faq\.whatsapp\.com\/1013401987232838\/?(.+)$/i,
-      be = new RegExp(
+      he = /^https?:\/\/wa\.me\/biz-add-product\/?(.+)$/i,
+      ye = /^whatsapp-smb:\/\/advertise\/?(.+)$/i,
+      Ce = /^whatsapp-smb:\/\/manage-ads\/?(?:\?.*)?$/,
+      be = /^whatsapp-smb:\/\/pix\/?(?:\?.*)?$/i,
+      ve = /^https?:\/\/wa\.me\/pay\/br\/merchant\/pix\/add\/?(.+)$/i,
+      Se = /^https?:\/\/faq\.whatsapp\.com\/1013401987232838\/?(.+)$/i,
+      Re = new RegExp(
         "^" +
           _.ORIGIN +
           _.OPTIONAL_PATH_PART +
           "/pay/br/merchant/pix/add/?(.+)$",
         "i",
       ),
-      ve = new RegExp(
+      Le = new RegExp(
         "^" +
           _.ORIGIN +
           _.OPTIONAL_NON_CAPTURING_PATH_PART +
           "/pay/br/add-pix-key/?(?:[?#].*)?$",
         "i",
       ),
-      Se = /^whatsapp:\/\/pay\/br\/add-pix-key\/?(?:[?#].*)?$/i,
-      Re = new RegExp(
+      Ee = /^whatsapp:\/\/pay\/br\/add-pix-key\/?(?:[?#].*)?$/i,
+      ke = new RegExp(
         "^" +
           _.ORIGIN +
           _.OPTIONAL_NON_CAPTURING_PATH_PART +
           "/pay/br/add-pix-key/([A-Za-z0-9_-]{1,64})/?(?:[?#].*)?$",
         "i",
       ),
-      Le =
+      Ie =
         /^whatsapp:\/\/pay\/br\/add-pix-key\/([A-Za-z0-9_-]{1,64})\/?(?:[?#].*)?$/i,
-      Ee = new RegExp(
+      Te = new RegExp(
         "^(?:" +
           _.ORIGIN +
           _.OPTIONAL_NON_CAPTURING_PATH_PART +
           "|whatsapp://)/?pay/br/add-pix-key/[^?#]+(?:[?#].*)?$",
         "i",
       ),
-      ke = /^whatsapp-smb:\/\/biztab\/manage-data-sharing\/?(?:\?.*)?$/i,
-      Ie = /^whatsapp-smb:\/\/biz-agents-onboarding\/?(?:\?.*)?$/i,
-      Te = /^whatsapp-smb:\/\/biz-broadcast-audience-modal\/?(?:\?.*)?$/i,
-      De = /^whatsapp-smb:\/\/biz-broadcast-home\/?(?:\?.*)?$/i,
-      xe = new RegExp("^" + _.ORIGIN + "/biz-broadcast-home/?(?:\\?.*)?$", "i"),
-      $e = /^[a-z0-9_]{1,64}$/i;
-    function Pe(e) {
-      return e != null && $e.test(e);
+      De = /^whatsapp-smb:\/\/biztab\/manage-data-sharing\/?(?:\?.*)?$/i,
+      xe = /^whatsapp-smb:\/\/biz-agents-onboarding\/?(?:\?.*)?$/i,
+      $e = /^whatsapp-smb:\/\/biz-broadcast-audience-modal\/?(?:\?.*)?$/i,
+      Pe = /^whatsapp-smb:\/\/biz-broadcast-home\/?(?:\?.*)?$/i,
+      Ne = new RegExp("^" + _.ORIGIN + "/biz-broadcast-home/?(?:\\?.*)?$", "i"),
+      Me = /^[a-z0-9_]{1,64}$/i;
+    function we(e) {
+      return e != null && Me.test(e);
     }
-    var Ne = /^whatsapp-smb:\/\/business-broadcast\/?(?:\?.*)?$/i,
-      Me = new RegExp("^" + _.ORIGIN + "/business-broadcast/?(?:\\?.*)?$", "i"),
-      we = /^whatsapp-smb:\/\/marketingmessages\/?(?:\?.*)?$/i,
-      Ae = new RegExp("^" + _.ORIGIN + "/marketingmessages/?(?:\\?.*)?$", "i"),
-      Fe = /^https?:\/\/wa\.me\/biz-catalog-settings\/?(.+)$/i,
-      Oe = /^https?:\/\/wa\.me\/biz-catalog-boost\/?(.+)$/i,
-      Be = /^whatsapp:\/\/message_yourself\/?(?:\?.*)?$/i,
-      We = /^https?:\/\/wa\.me\/message_yourself\/?(?:\?.*)?$/i,
-      qe = new RegExp(
+    var Ae = /^whatsapp-smb:\/\/business-broadcast\/?(?:\?.*)?$/i,
+      Fe = new RegExp("^" + _.ORIGIN + "/business-broadcast/?(?:\\?.*)?$", "i"),
+      Oe = /^whatsapp-smb:\/\/marketingmessages\/?(?:\?.*)?$/i,
+      Be = new RegExp("^" + _.ORIGIN + "/marketingmessages/?(?:\\?.*)?$", "i"),
+      We = /^https?:\/\/wa\.me\/biz-catalog-settings\/?(.+)$/i,
+      qe = /^https?:\/\/wa\.me\/biz-catalog-boost\/?(.+)$/i,
+      Ue = /^whatsapp:\/\/message_yourself\/?(?:\?.*)?$/i,
+      Ve = /^https?:\/\/wa\.me\/message_yourself\/?(?:\?.*)?$/i,
+      He = new RegExp(
         "^" + _.ORIGIN + _.OPTIONAL_PATH_PART + "/calluser/?\\?(.+)$",
         "i",
       ),
-      Ue = /^https?:\/\/wa\.me\/call\/([^/?]+)\/?(?:\?.*)?$/i,
-      Ve = new RegExp(
+      Ge = /^https?:\/\/wa\.me\/call\/([^/?]+)\/?(?:\?.*)?$/i,
+      ze = new RegExp(
         "^" +
           _.ORIGIN +
           _.OPTIONAL_NON_CAPTURING_PATH_PART +
           "/reg/wacom[/\\?]{0,2}(.*)$",
         "i",
       ),
-      He = [ne, re, se, ue],
-      Ge = [oe, ce],
-      ze = [le, pe],
       je = [ae, ie, de, me],
-      Ke = [].concat(He, Ge, ze, je);
-    function Qe(e, t) {
+      Ke = [le, pe],
+      Qe = [ce, ge],
+      Xe = [se, ue, _e, fe],
+      Ye = [].concat(je, Ke, Qe, Xe);
+    function Je(e, t) {
       for (var n = 0; n < t.length; n++) {
         var r = e.match(t[n]);
         if (r) return r;
       }
     }
-    function Xe(e) {
-      return Qe(e, Ke) != null;
+    function Ze(e) {
+      return Je(e, Ye) != null;
     }
-    var Ye = new RegExp(
+    var et = new RegExp(
         "^" + _.ORIGIN + _.OPTIONAL_NON_CAPTURING_PATH_PART + "/push/",
         "i",
       ),
-      Je = /^https?:\/\/wa\.me\/c\/([0-9]{0,20})(?:\?.*)?$/i,
-      Ze = /^whatsapp:\/\/catalog\/([0-9]{0,20})(?:\?.*)?$/i,
-      et = new RegExp(
+      tt = /^https?:\/\/wa\.me\/c\/([0-9]{0,20})(?:\?.*)?$/i,
+      nt = /^whatsapp:\/\/catalog\/([0-9]{0,20})(?:\?.*)?$/i,
+      rt = new RegExp(
         "^" +
           _.ORIGIN +
           _.OPTIONAL_NON_CAPTURING_PATH_PART +
           "/catalog/([0-9]{0,20})?$",
         "i",
       ),
-      tt = new RegExp(
+      ot = new RegExp(
         "^" +
           _.ORIGIN +
           _.OPTIONAL_NON_CAPTURING_PATH_PART +
           "/catalog/([0-9]{0,20})(/?.*)?$",
         "i",
       );
-    function nt(e) {
-      return [Je, Ze, et, tt].some(function (t) {
+    function at(e) {
+      return [tt, nt, rt, ot].some(function (t) {
         return e.match(t);
       });
     }
-    var rt = /^https?:\/\/wa\.me\/favorites\/?(?:\\?.*)?$/i,
-      ot = new RegExp(
+    var it = /^https?:\/\/wa\.me\/favorites\/?(?:\\?.*)?$/i,
+      lt = new RegExp(
         "^" +
           _.ORIGIN +
           _.OPTIONAL_NON_CAPTURING_PATH_PART +
           "/favorites/?(?:\\?.*)?$",
         "i",
       );
-    function at(e) {
+    function st(e) {
       if (o("WAWebUsernameGatingUtils").usernameSearchEnabled()) {
-        var t = e.match(ee);
+        var t = e.match(re);
         if (t) {
           var n = null;
           t[1] && (n = { username: t[1] });
@@ -558,25 +579,25 @@ __d(
             a != null && (n = babelHelpers.extends({}, n, a));
           }
           if (n != null) {
-            var i = st(e);
+            var i = dt(e);
             i != null && (n = babelHelpers.extends({}, n, { partnertoken: i }));
           }
           return n;
         }
       }
     }
-    function it(e) {
+    function ut(e) {
       return e.replace(/\D/g, "") + "@c.us";
     }
-    function lt(t) {
-      var n = t.match(K);
+    function ct(t) {
+      var n = t.match(Y);
       if (n) {
         var r = $(n[2], t);
         if (r) return ((r.url = n[1] || "/"), r);
       }
-      if (((n = t.match(Q)), n || ((n = t.match(X)), n))) return $(n[1], t);
-      if (((n = t.match(Y)), n)) {
-        var a = { phone: it(n[1]) },
+      if (((n = t.match(J)), n || ((n = t.match(Z)), n))) return $(n[1], t);
+      if (((n = t.match(ee)), n)) {
+        var a = { phone: ut(n[1]) },
           i = n[2];
         if ((L.test(i) && (a.signupId = i), n[3])) {
           var l = $(n[3], t);
@@ -586,35 +607,35 @@ __d(
             a = babelHelpers.extends({}, a, u);
           }
         }
-        var c = st(t);
+        var c = dt(t);
         return (c != null && (a.partnertoken = c), a);
       }
-      if (((n = t.match(J)), n)) {
+      if (((n = t.match(te)), n)) {
         var d,
-          m = t.match(Z);
+          m = t.match(ne);
         if (
           (n[1]
-            ? (d = { phone: it(n[1]) })
+            ? (d = { phone: ut(n[1]) })
             : m &&
               m[1] &&
               !m[2] &&
               ((d = { url: t, customUrl: m[1] }),
-              (d = babelHelpers.extends({}, d, at(t)))),
+              (d = babelHelpers.extends({}, d, st(t)))),
           n[2])
         ) {
           var p = $(n[2], t);
           p && (d = babelHelpers.extends({}, d, p));
         }
         if (d) {
-          var _ = st(t);
+          var _ = dt(t);
           _ != null && (d.partnertoken = _);
         }
         if (d != null || !o("WAWebUsernameGatingUtils").usernameSearchEnabled())
           return d;
       }
-      return at(t);
+      return st(t);
     }
-    function st(e) {
+    function dt(e) {
       var t = o("WAWebExternalCtxConfig").getExternalCtxUrlParamNames(),
         n = new URL(e);
       for (var r of t) {
@@ -623,20 +644,20 @@ __d(
       }
       return null;
     }
-    var ut = /^https?:\/\/wa\.me\/community\/create\/?(\?(.*))?$/i;
-    function ct(e) {
-      var t = e.match(ut);
+    var mt = /^https?:\/\/wa\.me\/community\/create\/?(\?(.*))?$/i;
+    function pt(e) {
+      var t = e.match(mt);
       if (t) {
         var n = new URLSearchParams(t[1]).get("entrypoint");
         return { url: "/", entrypointType: n };
       }
     }
-    function dt(e, t) {
+    function _t(e, t) {
       var n = { catalogOwnerJid: e[1] + "@s.whatsapp.net" },
-        r = st(t);
+        r = dt(t);
       return (r != null && (n.partnertoken = r), n);
     }
-    function mt(e) {
+    function ft(e) {
       var t = new URLSearchParams(e),
         n = t.get(b),
         r = t.get(v);
@@ -644,44 +665,44 @@ __d(
       var o = {};
       return (n != null && (o.source = n), r != null && (o.campaign = r), o);
     }
-    function pt(e) {
-      var t = e.match(Je) || e.match(Ze);
-      if (t) return dt(t, e);
-      if (((t = e.match(et)), t))
-        return babelHelpers.extends({}, dt(t, e), { url: "/" });
-      if (((t = e.match(tt)), t)) {
-        var n = mt(t[2]);
-        return babelHelpers.extends({}, dt(t, e), n != null && { utm: n }, {
-          url: "/",
-        });
-      }
-    }
-    function _t(e, t) {
-      var n = { productId: e[1], businessOwnerJid: e[2] + "@s.whatsapp.net" },
-        r = st(t);
-      return (r != null && (n.partnertoken = r), n);
-    }
-    function ft(e) {
-      var t = Qe(e, He);
+    function gt(e) {
+      var t = e.match(tt) || e.match(nt);
       if (t) return _t(t, e);
-      if (((t = Qe(e, Ge)), t))
+      if (((t = e.match(rt)), t))
         return babelHelpers.extends({}, _t(t, e), { url: "/" });
-      if (((t = Qe(e, ze)), t)) {
-        var n = mt(t[3]);
+      if (((t = e.match(ot)), t)) {
+        var n = ft(t[2]);
         return babelHelpers.extends({}, _t(t, e), n != null && { utm: n }, {
           url: "/",
         });
       }
-      if (((t = Qe(e, je)), t)) {
-        var r = mt(t[3]);
-        return babelHelpers.extends({}, _t(t, e), r != null && { utm: r });
+    }
+    function ht(e, t) {
+      var n = { productId: e[1], businessOwnerJid: e[2] + "@s.whatsapp.net" },
+        r = dt(t);
+      return (r != null && (n.partnertoken = r), n);
+    }
+    function yt(e) {
+      var t = Je(e, je);
+      if (t) return ht(t, e);
+      if (((t = Je(e, Ke)), t))
+        return babelHelpers.extends({}, ht(t, e), { url: "/" });
+      if (((t = Je(e, Qe)), t)) {
+        var n = ft(t[3]);
+        return babelHelpers.extends({}, ht(t, e), n != null && { utm: n }, {
+          url: "/",
+        });
+      }
+      if (((t = Je(e, Xe)), t)) {
+        var r = ft(t[3]);
+        return babelHelpers.extends({}, ht(t, e), r != null && { utm: r });
       }
     }
-    function gt(e) {
-      var t = e.match(Ye);
+    function Ct(e) {
+      var t = e.match(et);
       if (t) return { url: "/" };
     }
-    function ht(e) {
+    function bt(e) {
       var t = new URLSearchParams(e),
         n = t.get("wa_campaign_id");
       if (!(n == null || n === "")) {
@@ -691,19 +712,19 @@ __d(
           : { campaignId: n, campaignType: r };
       }
     }
-    function yt(e) {
-      var t = e.match(fe);
-      if (t) return ht(t[1]);
+    function vt(e) {
+      var t = e.match(ye);
+      if (t) return bt(t[1]);
     }
-    function Ct(e) {
-      var t = e.match(_e);
-      if (t) return ht(t[1]);
+    function St(e) {
+      var t = e.match(he);
+      if (t) return bt(t[1]);
     }
-    function bt(e) {
-      var t = e.match(ye),
+    function Rt(e) {
+      var t = e.match(ve),
         n = null;
-      if ((t ? (n = t[1]) : ((t = e.match(be)), t && (n = t[2])), n != null)) {
-        var r = ht(n);
+      if ((t ? (n = t[1]) : ((t = e.match(Re)), t && (n = t[2])), n != null)) {
+        var r = bt(n);
         if (r)
           return {
             resultType: "BRAZIL_PAYMENTS",
@@ -712,8 +733,8 @@ __d(
             }),
           };
       }
-      if (((t = e.match(Ce)), t)) {
-        var a = ht(t[1]);
+      if (((t = e.match(Se)), t)) {
+        var a = bt(t[1]);
         if (a)
           return {
             resultType: "BRAZIL_PAYMENTS",
@@ -724,16 +745,16 @@ __d(
       }
       return null;
     }
-    function vt(e) {
+    function Lt(e) {
       var t,
-        n = (t = e.match(Re)) != null ? t : e.match(Le);
+        n = (t = e.match(ke)) != null ? t : e.match(Ie);
       return n
-        ? St(n[1])
-        : Ee.test(e) || ve.test(e) || Se.test(e)
-          ? St(null)
+        ? Et(n[1])
+        : Te.test(e) || Le.test(e) || Ee.test(e)
+          ? Et(null)
           : null;
     }
-    function St(e) {
+    function Et(e) {
       return {
         resultType: "BRAZIL_ADD_PIX_KEY",
         data: babelHelpers.extends({}, e != null ? { code: e } : {}, {
@@ -741,19 +762,19 @@ __d(
         }),
       };
     }
-    function Rt(e) {
-      var t = e.match(Fe);
+    function kt(e) {
+      var t = e.match(We);
       if (t) {
-        var n = ht(t[1]);
+        var n = bt(t[1]);
         if ((n == null ? void 0 : n.campaignType) === "chat_psa")
           return {
             deepLinkType: o("WAWebWamEnumDeepLinkType").DEEP_LINK_TYPE
               .DEEP_LINK_CATALOG_SETTINGS,
           };
       }
-      var r = e.match(Oe);
+      var r = e.match(qe);
       if (r) {
-        var a = ht(r[1]);
+        var a = bt(r[1]);
         if ((a == null ? void 0 : a.campaignType) === "chat_psa")
           return {
             deepLinkType: o("WAWebWamEnumDeepLinkType").DEEP_LINK_TYPE
@@ -761,53 +782,53 @@ __d(
           };
       }
     }
-    function Lt(e) {
+    function It(e) {
       return o("WAWebPaymentLinkUrlMetaData").getPaymentLinkUrlMetaData(e);
     }
-    var Et = /^https?:\/\/wa\.me\/stickerpack\/meta-avatar$/i,
-      kt = /^https?:\/\/wa\.me\/edit-profile-picture$/i,
-      It =
+    var Tt = /^https?:\/\/wa\.me\/stickerpack\/meta-avatar$/i,
+      Dt = /^https?:\/\/wa\.me\/edit-profile-picture$/i,
+      xt =
         /^(?:https?:\/\/wa\.me\/set-about|whatsapp:\/\/set-about)\/?(?:\?.*)?$/i,
-      Tt =
+      $t =
         /^(?:https?:\/\/wa\.me\/profile\/username|whatsapp:\/\/profile\/username)(?:\?.*)?$/i,
-      Dt = /^https?:\/\/wa\.me\/stickerpack\/(?!meta-avatar)/i;
-    function xt(e) {
-      var t = e.match(Dt);
+      Pt = /^https?:\/\/wa\.me\/stickerpack\/(?!meta-avatar)/i;
+    function Nt(e) {
+      var t = e.match(Pt);
       return t != null;
     }
-    function $t(e) {
-      var t = e.match(Et);
+    function Mt(e) {
+      var t = e.match(Tt);
       return !!t;
     }
-    var Pt = /^https?:\/\/wa\.me\/ais\/(\d{14,20})\/?(\?.*)?$/i,
-      Nt = new RegExp(
+    var wt = /^https?:\/\/wa\.me\/ais\/(\d{14,20})\/?(\?.*)?$/i,
+      At = new RegExp(
         "^" +
           _.ORIGIN +
           _.OPTIONAL_NON_CAPTURING_PATH_PART +
           "/ais/(\\d{14,20})/?(\\?.*)?$",
         "i",
       );
-    function Mt(e) {
+    function Ft(e) {
       var t,
         n,
         r = (
-          (t = (n = e.match(Pt)) != null ? n : e.match(Nt)) != null ? t : []
+          (t = (n = e.match(wt)) != null ? n : e.match(At)) != null ? t : []
         )[1];
       return r
         ? { resultType: o("WAWebApi").APICmd.UGC_BOT, data: { fbid: r } }
         : null;
     }
-    var wt = /^https?:\/\/wa\.me\/(?:hatch|muse)\/link(?:\?(.*))?$/i,
-      At = new RegExp(
+    var Ot = /^https?:\/\/wa\.me\/(?:hatch|muse)\/link(?:\?(.*))?$/i,
+      Bt = new RegExp(
         "^" +
           _.ORIGIN +
           _.OPTIONAL_NON_CAPTURING_PATH_PART +
           "/(?:hatch|muse)/link(?:\\?(.*))?$",
         "i",
       );
-    function Ft(e) {
+    function Wt(e) {
       var t,
-        n = (t = e.match(wt)) != null ? t : e.match(At);
+        n = (t = e.match(Ot)) != null ? t : e.match(Bt);
       if (n != null) {
         var r = null;
         if (n[1] != null) {
@@ -821,8 +842,8 @@ __d(
       }
       return null;
     }
-    function Ot(e) {
-      if (xt(e)) {
+    function qt(e) {
+      if (Nt(e)) {
         var t = new URL(e),
           n = t.pathname.split("/"),
           r = n[0],
@@ -831,28 +852,28 @@ __d(
         return a;
       }
     }
-    function Bt(e) {
-      var t = e.match(Dt);
+    function Ut(e) {
+      var t = e.match(Pt);
       if (t) {
-        var n = Ot(e);
+        var n = qt(e);
         return { resultType: "STICKER_PACK", data: { url: n } };
       }
     }
-    var Wt = /^https:\/\/call\.whatsapp\.com\/(video|voice)\/(\w+)(?:\?.*)?$/i,
-      qt = /^whatsapp:\/\/call\/(video|voice)\/(\w+)(?:\?.*)?$/i,
-      Ut = new RegExp(
+    var Vt = /^https:\/\/call\.whatsapp\.com\/(video|voice)\/(\w+)(?:\?.*)?$/i,
+      Ht = /^whatsapp:\/\/call\/(video|voice)\/(\w+)(?:\?.*)?$/i,
+      Gt = new RegExp(
         "^" + _.ORIGIN + "/call/(video|voice)/(\\w+)(?:\\?.*)?$",
         "i",
       ),
-      Vt =
-        /^https:\/\/web\.whatsapp\.com\/call\/(video|voice)\/(\w+)(?:\?.*)?$/i,
-      Ht =
-        /^https:\/\/dev-web\.whatsapp\.com\/call\/(video|voice)\/(\w+)(?:\?.*)?$/i,
-      Gt =
-        /^https:\/\/call\.[^/]+\.whatsapp\.com\/(video|voice)\/(\w+)(?:\?.*)?$/i,
       zt =
+        /^https:\/\/web\.whatsapp\.com\/call\/(video|voice)\/(\w+)(?:\?.*)?$/i,
+      jt =
+        /^https:\/\/dev-web\.whatsapp\.com\/call\/(video|voice)\/(\w+)(?:\?.*)?$/i,
+      Kt =
+        /^https:\/\/call\.[^/]+\.whatsapp\.com\/(video|voice)\/(\w+)(?:\?.*)?$/i,
+      Qt =
         /^https:\/\/dev-web\.[^/]+\.whatsapp\.com\/call\/(video|voice)\/(\w+)(?:\?.*)?$/i;
-    function jt(e) {
+    function Xt(e) {
       var t = e.get("audio_device"),
         n = e.get("speaker_device"),
         r = e.get("video_device"),
@@ -870,7 +891,7 @@ __d(
         audioMuted: e.get("audio_muted") === "1",
       };
     }
-    function Kt(e) {
+    function Yt(e) {
       var t;
       try {
         t = new URL(e);
@@ -893,15 +914,15 @@ __d(
           ])),
         e,
       );
-      var l = jt(r);
+      var l = Xt(r);
       return {
         resultType: "CALL_LINK",
         data: babelHelpers.extends({ token: i, callType: a }, l),
       };
     }
-    function Qt(e) {
-      var t = e.match(Wt) || e.match(qt) || e.match(Ut) || e.match(Vt);
-      if ((t == null && r("gkx")("9092") && (t = e.match(Ht)), t))
+    function Jt(e) {
+      var t = e.match(Vt) || e.match(Ht) || e.match(Gt) || e.match(zt);
+      if ((t == null && r("gkx")("9092") && (t = e.match(jt)), t))
         return (
           o("WALogger").LOG(
             d ||
@@ -913,14 +934,14 @@ __d(
           ),
           { resultType: "CALL_LINK", data: { token: t[2], callType: t[1] } }
         );
-      var n = Kt(e);
+      var n = Yt(e);
       if (n != null) return n;
     }
-    function Xt(e) {
-      return Qt(e) != null;
+    function Zt(e) {
+      return Jt(e) != null;
     }
-    function Yt(e) {
-      var t = e.match(Ve);
+    function en(e) {
+      var t = e.match(ze);
       if (t && t[0]) {
         var n = new URL(e),
           r = new URLSearchParams(n.search),
@@ -959,13 +980,13 @@ __d(
         );
       }
     }
-    function Jt() {
+    function tn() {
       var e = new URLSearchParams(window.location.search),
         t = e.get("work_contact_sync_data");
       return t != null && t !== "" ? { compressedData: t } : null;
     }
-    function Zt(e) {
-      var t = e.match(j);
+    function nn(e) {
+      var t = e.match(X);
       if (!t) return null;
       var n = new URLSearchParams(t[2]);
       if (!n.has("session_id")) return null;
@@ -988,7 +1009,7 @@ __d(
         utmCampaign: a != null ? a : void 0,
       };
     }
-    function en(e) {
+    function rn(e) {
       var t;
       if (
         !o("WAWebABProps").getABPropConfigValue(
@@ -996,15 +1017,15 @@ __d(
         )
       )
         return null;
-      var n = e.match(Ue);
-      if (n == null && !qe.test(e)) return null;
+      var n = e.match(Ge);
+      if (n == null && !He.test(e)) return null;
       var r = new URL(e),
         a =
           n == null
             ? (t = r.searchParams.get("phone")) != null
               ? t
               : ""
-            : tn(n[1]),
+            : on(n[1]),
         i = o("WAWebPhoneNumberSearch").numberSearch(a) || void 0,
         l =
           r.searchParams.get("call_type") === "video" &&
@@ -1016,7 +1037,7 @@ __d(
         data: { url: "/", phone: i, video: l },
       };
     }
-    function tn(e) {
+    function on(e) {
       try {
         return decodeURIComponent(e);
       } catch (t) {
@@ -1037,19 +1058,19 @@ __d(
         );
       }
     }
-    function nn(e, t) {
+    function an(e, t) {
       if (typeof e != "string")
         return { resultType: o("WAWebApi").APICmd.INVALID };
       var n = C(e);
       if (n) return { resultType: o("WAWebApi").APICmd.GROUP_INVITE, data: n };
-      var a = pt(e);
+      var a = gt(e);
       if (a) return { resultType: o("WAWebApi").APICmd.CATALOG, data: a };
-      var i = ft(e);
+      var i = yt(e);
       if (i) return { resultType: o("WAWebApi").APICmd.PRODUCT, data: i };
-      var l = ct(e);
+      var l = pt(e);
       if (l)
         return { resultType: o("WAWebApi").APICmd.CREATE_COMMUNITY, data: l };
-      var s = $t(e);
+      var s = Mt(e);
       if (s) return { resultType: o("WAWebApi").APICmd.AVATAR_STICKERPACK };
       var u = o("WAWebNewsletterStatusApiParse").parseNewsletterStatusDeeplink(
         e,
@@ -1066,13 +1087,13 @@ __d(
       var m = o("WAWebNewsletterApiParse").parseNewsletter(e, t);
       if (m) return { resultType: o("WAWebApi").APICmd.NEWSLETTER, data: m };
       if (
-        [Be, We].some(function (t) {
+        [Ue, Ve].some(function (t) {
           return e.match(t);
         })
       )
         return { resultType: o("WAWebApi").APICmd.MESSAGE_YOURSELF };
       if (
-        [rt, ot].some(function (t) {
+        [it, lt].some(function (t) {
           return e.match(t);
         })
       )
@@ -1080,16 +1101,16 @@ __d(
           resultType: o("WAWebApi").APICmd.FAVORITES,
           data: { url: "/" },
         };
-      var p = Ct(e);
+      var p = St(e);
       if (p != null)
         return { resultType: o("WAWebApi").APICmd.OPEN_CATALOG, data: p };
-      var _ = Rt(e);
+      var _ = kt(e);
       if (_ != null)
         return {
           resultType: o("WAWebApi").APICmd.CATALOG_LINKING_CHAT_PSA,
           data: _,
         };
-      var f = Bt(e);
+      var f = Ut(e);
       if (f) {
         var g;
         return {
@@ -1097,13 +1118,13 @@ __d(
           data: { url: (g = f.data.url) != null ? g : "" },
         };
       }
-      var h = gt(e);
+      var h = Ct(e);
       if (h)
         return { resultType: o("WAWebApi").APICmd.PUSH_NOTIFICATION, data: h };
-      var y = yt(e);
+      var y = vt(e);
       if (y != null)
         return { resultType: o("WAWebApi").APICmd.ADVERTISE, data: y };
-      var b = Qt(e);
+      var b = Jt(e);
       if (b) return b;
       var v = o("WAWebSharableEventLinkApiParse").parseSharableEventLink(e);
       if (v != null)
@@ -1114,12 +1135,12 @@ __d(
       var S = o("WAWebOrgInviteLinkApiParse").parseOrgInviteLink(e);
       if (S != null)
         return { resultType: o("WAWebApi").APICmd.ORG_INVITE, data: S };
-      if (e.match(ge))
+      if (e.match(Ce))
         return {
           resultType: o("WAWebApi").APICmd.MANAGE_ADS,
           trigger: "chatListBanner",
         };
-      if (e.match(ke)) {
+      if (e.match(De)) {
         var R = new URL(e),
           L = R.searchParams.get("source");
         return {
@@ -1127,19 +1148,19 @@ __d(
           source: L != null ? L : "unknown",
         };
       }
-      if (e.match(Ie))
+      if (e.match(xe))
         return { resultType: o("WAWebApi").APICmd.BIZ_AGENTS_ONBOARDING };
-      if (e.match(Te))
+      if (e.match($e))
         return {
           resultType: o("WAWebApi").APICmd.BIZ_BROADCAST_AUDIENCE_MODAL,
         };
       if (
-        e.match(De) ||
-        e.match(xe) ||
+        e.match(Pe) ||
         e.match(Ne) ||
-        e.match(Me) ||
-        e.match(we) ||
-        e.match(Ae)
+        e.match(Ae) ||
+        e.match(Fe) ||
+        e.match(Oe) ||
+        e.match(Be)
       ) {
         var E = new URL(e),
           k = E.searchParams.get("source"),
@@ -1148,26 +1169,26 @@ __d(
           resultType: o("WAWebApi").APICmd.BIZ_BROADCAST_HOME,
           data: {
             source: k != null ? k : "unknown",
-            moment: Pe(I) ? I : void 0,
+            moment: we(I) ? I : void 0,
             url: "/",
           },
         };
       }
-      var T = H(e);
+      var T = z(e);
       if (T != null) return T;
-      var D = vt(e);
+      var D = Lt(e);
       if (D) return D;
-      var x = bt(e);
+      var x = Rt(e);
       if (x) return x;
-      if (he.test(e))
+      if (be.test(e))
         return {
           resultType: o("WAWebApi").APICmd.BRAZIL_PIX_HOME,
           data: { url: "/" },
         };
-      if (e.match(kt))
+      if (e.match(Dt))
         return { resultType: o("WAWebApi").APICmd.EDIT_PROFILE_PICTURE };
-      if (e.match(It)) return { resultType: o("WAWebApi").APICmd.SET_ABOUT };
-      var $ = e.match(Tt);
+      if (e.match(xt)) return { resultType: o("WAWebApi").APICmd.SET_ABOUT };
+      var $ = e.match($t);
       if ($) {
         var M,
           w = new URL(e.replace("whatsapp://", "https://")),
@@ -1177,70 +1198,70 @@ __d(
           data: { entryPoint: A },
         };
       }
-      var F = en(e);
+      var F = rn(e);
       if (F != null) return F;
-      var O = Lt(e);
+      var O = It(e);
       if (O != null)
         return { resultType: o("WAWebApi").APICmd.PAYMENT_LINK, data: O };
-      var B = Ft(e);
+      var B = Wt(e);
       if (B != null) return B;
-      var G = Mt(e);
-      if (G) return G;
-      if (te.test(e)) return { resultType: o("WAWebApi").APICmd.INVALID };
-      var j = lt(e);
-      if (j) return { resultType: o("WAWebApi").APICmd.MSG_SEND, data: j };
-      var K = Yt(e);
-      if (K != null)
+      var W = Ft(e);
+      if (W) return W;
+      if (oe.test(e)) return { resultType: o("WAWebApi").APICmd.INVALID };
+      var q = ct(e);
+      if (q) return { resultType: o("WAWebApi").APICmd.MSG_SEND, data: q };
+      var j = en(e);
+      if (j != null)
         return {
           resultType: o("WAWebApi").APICmd.WEB_REGISTRATION_CAMPAIGN,
-          data: K,
+          data: j,
         };
-      var Q = W(e);
-      if (Q != null) return Q;
-      var X = q(e);
+      var K = U(e);
+      if (K != null) return K;
+      var X = V(e);
       if (X != null) return X;
-      var Y = U(e);
+      var Y = H(e);
       if (Y != null) return Y;
-      var J = V(e);
+      var J = G(e);
       if (J != null) return J;
       if (e.match(P)) return { resultType: o("WAWebApi").APICmd.NEW_CHAT };
       if (N.test(e)) return { resultType: o("WAWebApi").APICmd.NEW_GROUP };
-      var Z = e.match(z);
+      var Z = e.match(Q);
       if (Z) {
         var ee = new URLSearchParams(Z[1]),
-          ne = ee.get("phone"),
-          re = ee.get("lid"),
-          oe = ee.get("video") === "true",
+          te = ee.get("phone"),
+          ne = ee.get("lid"),
+          re = ee.get("video") === "true",
           ae = ee.get("dp") === "1",
           ie = {};
-        (r("isStringNullOrEmpty")(ne) || (ie.phone = ne),
-          r("isStringNullOrEmpty")(re) || (ie.lid = re),
-          oe && (ie.video = oe),
+        (r("isStringNullOrEmpty")(te) || (ie.phone = te),
+          r("isStringNullOrEmpty")(ne) || (ie.lid = ne),
+          re && (ie.video = re),
           ae && (ie.fromDefaultProtocol = !0));
         var le =
-          !r("isStringNullOrEmpty")(ne) || !r("isStringNullOrEmpty")(re) || oe;
+          !r("isStringNullOrEmpty")(te) || !r("isStringNullOrEmpty")(ne) || re;
         return babelHelpers.extends(
           { resultType: o("WAWebApi").APICmd.NEW_CALL },
           le && { data: ie },
         );
       }
-      var se = r("gkx")("26258") ? null : Jt();
+      var se = r("gkx")("26258") ? null : tn();
       if (se)
         return { resultType: o("WAWebApi").APICmd.WORK_CONTACT_SYNC, data: se };
-      var ue = Zt(e);
+      var ue = nn(e);
       return ue
         ? { resultType: o("WAWebApi").APICmd.SEND_FILE, data: ue }
         : { resultType: o("WAWebApi").APICmd.INVALID };
     }
     ((l.parseConversionData = k),
       (l.parseCTWADeeplinkToken = D),
-      (l.matchProductUrl = Xe),
-      (l.matchCatalogUrl = nt),
-      (l.isStickerPackURL = xt),
-      (l.parseCallLinkDevicePrefs = jt),
-      (l.parseCallLink = Qt),
-      (l.isValidCallLink = Xt),
-      (l.parseAPICmd = nn));
+      (l.matchProductUrl = Ze),
+      (l.matchCatalogUrl = at),
+      (l.isStickerPackURL = Nt),
+      (l.parseCallLinkDevicePrefs = Xt),
+      (l.parseCallLink = Jt),
+      (l.isValidCallLink = Zt),
+      (l.parseAPICmd = an));
   },
   98,
 );

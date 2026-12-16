@@ -526,6 +526,7 @@ __d(
         o("WAWebInstantMsgTypes").isInstantMsgType(a.type) ||
         a.subtype === "view_once_unavailable_fanout" ||
         a.subtype === "acp_unavailable_fanout" ||
+        a.subtype === "reporting_token_drop" ||
         i.id.isBot()
       )
         return !1;

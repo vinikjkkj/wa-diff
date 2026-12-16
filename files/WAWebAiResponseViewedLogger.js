@@ -2,7 +2,6 @@ __d(
   "WAWebAiResponseViewedLogger",
   [
     "WALogger",
-    "WAWebAiResponseUserJourneyMsgUtils",
     "WAWebAiResponseViewedContext",
     "WAWebAiResponseViewedGenaiWamEvent",
     "WAWebAiResponseViewedStateStore",
@@ -121,8 +120,9 @@ __d(
           (t.$3 = function (t) {
             return (
               !o("WAWebBotBaseGating").isAiResponseLoggingKilled() &&
-              o("WAWebAiResponseUserJourneyMsgUtils").getBotResponseId(t) !=
-                null &&
+              o("WAWebAiResponseViewedContext").isAiResponseViewIdentifiable(
+                t,
+              ) &&
               v(t) &&
               o("WAWebAiResponseViewedContext").isEligibleAiResponseViewed(t)
             );
@@ -218,8 +218,8 @@ __d(
               s = l.events[r];
             if (!C(s))
               try {
-                var u = await this.$1.hashMessageId(a);
-                if (u == null || u === "") {
+                var u = a != null ? await this.$1.hashMessageId(a) : "";
+                if (u == null || (a != null && u === "")) {
                   this.$13(s, r);
                   return;
                 }
@@ -297,19 +297,20 @@ __d(
       };
     }
     function f(e) {
-      var t = e.context,
-        n = e.hashedAiSessionId;
+      var t,
+        n = e.context,
+        r = e.hashedAiSessionId;
       return {
         aiResponseViewedMoment: o("WAWebWamEnumAiResponseViewedMomentType")
           .AI_RESPONSE_VIEWED_MOMENT_TYPE.RESPONSE_VIEWED,
-        botPromptType: t.botPromptType,
-        botResponseId: t.botResponseId,
-        botResponseType: t.botResponseType,
-        botType: t.botType,
-        hashedAiSessionId: n,
+        botPromptType: n.botPromptType,
+        botResponseId: (t = n.botResponseId) != null ? t : "",
+        botResponseType: n.botResponseType,
+        botType: n.botType,
+        hashedAiSessionId: r,
         sElapsedSincePrompt: Math.max(
           0,
-          Math.floor(t.msElapsedSincePrompt / u),
+          Math.floor(n.msElapsedSincePrompt / u),
         ),
       };
     }

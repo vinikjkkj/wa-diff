@@ -25,7 +25,7 @@ __d(
         }).length,
         l = n.length - i;
       try {
-        var s, u, c, d, _, f, g, h, y, C;
+        var s, u, c, d, _, f, g, h, y, C, b, v;
         return (
           new (o(
             "WAWebAiResponseUserJourneyWamEvent",
@@ -45,6 +45,10 @@ __d(
               (c = t.conversationThreadId) != null ? c : void 0,
             currentGroupSize: (d = t.currentGroupSize) != null ? d : void 0,
             currentThreadType: t.currentThreadType,
+            destinationGroupSize:
+              (_ = t.destinationGroupSize) != null ? _ : void 0,
+            destinationThreadType:
+              (f = t.destinationThreadType) != null ? f : void 0,
             directForwardedResponseCnt: n.filter(function (e) {
               var t = e.forwardScore;
               return t === 1;
@@ -54,15 +58,15 @@ __d(
               return t === 0;
             }).length,
             forwardScore:
-              (_ = (f = n[0]) == null ? void 0 : f.forwardScore) != null
-                ? _
+              (g = (h = n[0]) == null ? void 0 : h.forwardScore) != null
+                ? g
                 : 0,
-            isCanonicalThread: (g = t.isCanonicalThread) != null ? g : void 0,
-            messageKeyHash: (h = t.messageKeyHash) != null ? h : void 0,
+            isCanonicalThread: (y = t.isCanonicalThread) != null ? y : void 0,
+            messageKeyHash: (C = t.messageKeyHash) != null ? C : void 0,
             metaAiConversationThreadId:
-              (y = t.metaAiConversationThreadId) != null ? y : void 0,
+              (b = t.metaAiConversationThreadId) != null ? b : void 0,
             nonSearchCnt: l,
-            rawBotEntryPoint: (C = t.rawBotEntryPoint) != null ? C : void 0,
+            rawBotEntryPoint: (v = t.rawBotEntryPoint) != null ? v : void 0,
             searchCnt: i,
             secondaryForwardedResponseCnt: n.filter(function (e) {
               var t = e.forwardScore;

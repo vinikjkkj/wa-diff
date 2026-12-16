@@ -136,20 +136,20 @@ __d(
             o("WAWebUserPrefsKeys").KEYS.WA_WEB_META_AI_SESSION_ID,
             a,
           )
-          .catch(N),
+          .catch(M),
         a
       );
     }
     function T(e) {
-      return x().get(e.toString());
+      return $().get(e.toString());
     }
     function D(e, t) {
       (o("WAWebUserPrefsIndexedDBStorage")
         .userPrefsIdb.set(
           o("WAWebUserPrefsKeys").KEYS.WA_WEB_BOT_METRICS_ENTRY_POINTS_BY_CHAT,
-          new Map(x()).set(e.toString(), t),
+          new Map($()).set(e.toString(), t),
         )
-        .catch(P),
+        .catch(N),
         o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.get(
           o("WAWebUserPrefsKeys").KEYS.WA_WEB_LAST_BOT_METRICS_ENTRY_POINT,
         ) != null &&
@@ -157,9 +157,24 @@ __d(
             .userPrefsIdb.remove(
               o("WAWebUserPrefsKeys").KEYS.WA_WEB_LAST_BOT_METRICS_ENTRY_POINT,
             )
-            .catch(P));
+            .catch(N));
     }
-    function x() {
+    function x(e) {
+      var t = $(),
+        n = e.toString();
+      if (t.has(n)) {
+        var r = new Map(t);
+        (r.delete(n),
+          o("WAWebUserPrefsIndexedDBStorage")
+            .userPrefsIdb.set(
+              o("WAWebUserPrefsKeys").KEYS
+                .WA_WEB_BOT_METRICS_ENTRY_POINTS_BY_CHAT,
+              r,
+            )
+            .catch(N));
+      }
+    }
+    function $() {
       var e;
       return (e = o("WAWebUserPrefsIndexedDBStorage").userPrefsIdb.get(
         o("WAWebUserPrefsKeys").KEYS.WA_WEB_BOT_METRICS_ENTRY_POINTS_BY_CHAT,
@@ -167,14 +182,14 @@ __d(
         ? e
         : new Map();
     }
-    function $() {
+    function P() {
       return o("WAWebUserPrefsIndexedDBStorage")
         .userPrefsIdb.remove(
           o("WAWebUserPrefsKeys").KEYS.WA_WEB_META_AI_SESSION_ID,
         )
-        .catch(N);
+        .catch(M);
     }
-    function P(e) {
+    function N(e) {
       o("WALogger")
         .WARN(
           s ||
@@ -185,7 +200,7 @@ __d(
         .catching(r("getErrorSafe")(e))
         .sendLogs("bot-last-entry-point-write-failed");
     }
-    function N(e) {
+    function M(e) {
       o("WALogger")
         .WARN(
           u ||
@@ -212,7 +227,8 @@ __d(
       (l.getOrCreateMetaAiSessionId = I),
       (l.getStoredBotMetricsEntryPoint = T),
       (l.storeBotMetricsEntryPoint = D),
-      (l.clearMetaAiSessionId = $));
+      (l.removeStoredBotMetricsEntryPoint = x),
+      (l.clearMetaAiSessionId = P));
   },
   98,
 );

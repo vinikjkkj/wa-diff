@@ -74,8 +74,7 @@ __d(
             { environmentType: "facebook", accessToken: e },
           )
           .catch(function (e) {
-            if (o("WAWebFetchAdAccountToken").hasGraphQLAuthError(e))
-              return { type: "auth-failure" };
+            if (f(e)) return { type: "auth-failure" };
             if (e instanceof o("WAWebGraphQLServerError").GraphQLServerError)
               return { type: "graphql-error", error: e };
           }),
@@ -87,8 +86,8 @@ __d(
           l == null || (n = l.xwa_get_subscriptions) == null
             ? void 0
             : n.feature_flags;
-      if (s == null || u == null) return c;
-      var m =
+      if (s == null || u == null) return g(l);
+      var c =
         (a =
           (i = u.find(function (e) {
             return (
@@ -111,7 +110,7 @@ __d(
               e.status,
             ),
             creationTime: (r = e.creation_time) != null ? r : null,
-            newMessageCappingEnabled: m,
+            newMessageCappingEnabled: c,
             tier: (a = e.tier) != null ? a : null,
             source: o("WAWebSubscriptionGraphQLValueMapper").mapSource(
               e.source,
@@ -128,6 +127,31 @@ __d(
           };
         }),
       };
+    }
+    function f(e) {
+      return (
+        e instanceof Error &&
+        o("WAWebFetchAdAccountToken").hasGraphQLAuthError(e)
+      );
+    }
+    function g(e) {
+      return (function (e) {
+        if (
+          ((typeof e == "object" && e !== null) || typeof e == "function") &&
+          e.type === "auth-failure"
+        )
+          return { type: "auth-failure" };
+        if (
+          ((typeof e == "object" && e !== null) || typeof e == "function") &&
+          e.type === "graphql-error" &&
+          "error" in e
+        ) {
+          var t = e.error;
+          if (t instanceof o("WAWebGraphQLServerError").GraphQLServerError)
+            return { type: "graphql-error", error: t };
+        }
+        return c;
+      })(e);
     }
     l.fetchSubscriptions = m;
   },

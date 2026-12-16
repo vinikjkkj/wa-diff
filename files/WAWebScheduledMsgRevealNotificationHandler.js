@@ -7,6 +7,10 @@ __d(
     "WATimeUtils",
     "WAWebAck",
     "WAWebAttachScheduledAssociationChildren",
+    "WAWebBackendApi",
+    "WAWebBackendEventBus",
+    "WAWebCommonMsgSubtypeTypes",
+    "WAWebDBReportingTokenUtils",
     "WAWebExtractAssociationFieldsFromScheduledMsg",
     "WAWebExtractEphemeralFieldsFromScheduledMsg",
     "WAWebExtractLinkPreviewFieldsFromScheduledMsg",
@@ -19,6 +23,8 @@ __d(
     "WAWebHandleSingleMsg",
     "WAWebLidMigrationUtils",
     "WAWebLimitSharingAcp2HideReceivedMsgs",
+    "WAWebMessageAssociation.flow",
+    "WAWebMessageProcessorCache",
     "WAWebMessageQueue",
     "WAWebMessageQueueTimeout",
     "WAWebMsgKey",
@@ -59,8 +65,9 @@ __d(
       T,
       D,
       x,
-      $;
-    async function P(t, n) {
+      $,
+      P;
+    async function N(t, n) {
       var r = n.xwa2_notify_scheduled_message_reveal;
       if (r == null) {
         o("WALogger")
@@ -94,9 +101,9 @@ __d(
             "[scheduled_msg][mex][reveal] received rkid",
           ])),
       );
-      var d = A(t);
+      var d = F(t);
       if (d == null) {
-        await N({
+        await M({
           mexScheduledTimestampS: c,
           notificationChatJid: a,
           rk: i,
@@ -116,7 +123,7 @@ __d(
           msgCategory: null,
           action: async function () {
             return (
-              await N({
+              await M({
                 mexScheduledTimestampS: c,
                 notificationChatJid: a,
                 rk: i,
@@ -133,13 +140,13 @@ __d(
           );
         });
     }
-    async function N(e) {
+    async function M(e) {
       var t = e.mexScheduledTimestampS,
         n = e.notificationChatJid,
         a = e.rk,
         i = e.rkid;
       try {
-        var l = O(a);
+        var l = B(a);
         o("WALogger").LOG(
           c ||
             (c = babelHelpers.taggedTemplateLiteralLoose([
@@ -149,7 +156,7 @@ __d(
         var s = await o(
           "WAWebScheduledMsgRevealKeyStore",
         ).getRevealKeyByRevealKeyId(i);
-        if (s != null && !M(n, s.chatId)) {
+        if (s != null && !w(n, s.chatId)) {
           o("WALogger")
             .WARN(
               d ||
@@ -161,8 +168,8 @@ __d(
           return;
         }
         s != null
-          ? await F({ mexScheduledTimestampS: t, record: s, revealKey: l })
-          : await K(i, l);
+          ? await O({ mexScheduledTimestampS: t, record: s, revealKey: l })
+          : await J(i, l);
       } catch (e) {
         o("WALogger")
           .ERROR(
@@ -175,16 +182,16 @@ __d(
           .sendLogs("mex-scheduled-msg-reveal-handler-failed");
       }
     }
-    function M(e, t) {
-      var n = w(t);
+    function w(e, t) {
+      var n = A(t);
       if (n == null) return !0;
-      var r = w(e);
+      var r = A(e);
       if (r == null) return !1;
       if (!n.isUser() || !r.isUser()) return r.equals(n);
       var a = o("WAWebLidMigrationUtils").toUserLid(n);
       return a != null && a.equals(o("WAWebLidMigrationUtils").toUserLid(r));
     }
-    function w(e) {
+    function A(e) {
       if (e == null || e === "") return null;
       try {
         return o("WAWebWidFactory").createWid(e);
@@ -192,7 +199,7 @@ __d(
         return null;
       }
     }
-    function A(e) {
+    function F(e) {
       try {
         return o("WAWebWidFactory").createWid(e.from.toString());
       } catch (e) {
@@ -210,7 +217,7 @@ __d(
         );
       }
     }
-    async function F(e) {
+    async function O(e) {
       var t = e.mexScheduledTimestampS,
         n = e.record,
         r = e.revealKey;
@@ -233,23 +240,23 @@ __d(
           ])),
         n.status,
       ),
-        await H(n, r, t));
+        await z(n, r, t));
     }
-    function O(e) {
+    function B(e) {
       return new Uint8Array(
         o("WABase64").decodeB64(
           o("WABase64UrlSafe").urlSafeBase64ToStandard(e),
         ),
       );
     }
-    function B(e, t) {
+    function W(e, t) {
       return e != null && e > 0
         ? o("WATimeUtils").castToUnixTime(e)
         : t > 0
           ? t
           : o("WATimeUtils").unixTime();
     }
-    function W(e) {
+    function q(e) {
       if (e == null) return !1;
       try {
         return o("WAWebUserUtils").isMeAccount(
@@ -259,7 +266,7 @@ __d(
         return !1;
       }
     }
-    async function q(e) {
+    async function U(e) {
       var t = e.encIv,
         n = e.encPayload,
         r = e.msgId,
@@ -271,7 +278,7 @@ __d(
         ? (await o("WAWebScheduledMsgRevealKeyStore").deleteRevealKey(r), null)
         : { innerProto: i.proto, protoBytes: i.protoBytes };
     }
-    async function U(e) {
+    async function V(e) {
       var t = e.chatId,
         n = e.encIv,
         r = e.encPayload,
@@ -300,7 +307,7 @@ __d(
             null)
           : { chatId: t, encPayload: r, encIv: n };
     }
-    async function V(e, t, n) {
+    async function H(e, t, n) {
       try {
         await o("WAWebHandleSingleMsg").handleSingleMsgImpl({
           chatId: e,
@@ -319,11 +326,14 @@ __d(
           .sendLogs("mex-scheduled-msg-reveal-insert-failed");
         return;
       }
-      await o(
+      (await o(
         "WAWebAttachScheduledAssociationChildren",
-      ).attachScheduledAssociationChildren(t.id, t.parentMsgKey);
+      ).attachScheduledAssociationChildren(t.id, t.parentMsgKey),
+        await G(n));
+    }
+    async function G(e) {
       try {
-        await o("WAWebScheduledMsgRevealKeyStore").deleteRevealKey(n);
+        await o("WAWebScheduledMsgRevealKeyStore").deleteRevealKey(e);
       } catch (e) {
         o("WALogger")
           .ERROR(
@@ -336,12 +346,12 @@ __d(
           .sendLogs("mex-scheduled-msg-reveal-delete-failed");
       }
     }
-    async function H(e, t, n) {
+    async function z(e, t, n) {
       var a,
         i = e.msgId,
         l = e.scheduledTimestampS,
         s = e.senderJid,
-        u = B(n, l);
+        u = W(n, l);
       if (e.status === "REVEALED") {
         (o("WALogger").LOG(
           b ||
@@ -352,7 +362,7 @@ __d(
           await o("WAWebScheduledMsgRevealKeyStore").deleteRevealKey(i));
         return;
       }
-      if (W(s)) {
+      if (q(s)) {
         (o("WALogger").LOG(
           v ||
             (v = babelHelpers.taggedTemplateLiteralLoose([
@@ -368,9 +378,9 @@ __d(
             "[scheduled_msg][mex][reveal] decrypting payload",
           ])),
       );
-      var c = await U(e);
+      var c = await V(e);
       if (c != null) {
-        var d = await q({
+        var d = await U({
           encIv: c.encIv,
           encPayload: c.encPayload,
           msgId: i,
@@ -413,7 +423,7 @@ __d(
               "WAWebScheduledMsgRevealChatUtils",
             ).resolveScheduledRevealChat(f, function (e) {
               return (
-                (g = j({
+                (g = Y({
                   type: "individual",
                   chatWid: e,
                   msgId: i,
@@ -486,8 +496,8 @@ __d(
               scheduledTimestampS: u,
               innerProto: m,
             };
-          var C = babelHelpers.extends({}, g != null ? g : j(h), {
-              messageSecret: G(m, e.outerMessageSecret),
+          var C = babelHelpers.extends({}, g != null ? g : Y(h), {
+              messageSecret: Q(m, e.outerMessageSecret),
             }),
             x = await o(
               "WAWebLimitSharingAcp2HideReceivedMsgs",
@@ -508,8 +518,12 @@ __d(
               await o("WAWebScheduledMsgRevealKeyStore").deleteRevealKey(i));
             return;
           }
-          (await V(f, C, i),
-            await z(C, e, p),
+          var $ = await X(C, e, p);
+          if (($ == null ? void 0 : $.dropKind) != null) {
+            await j(f, C, i, e);
+            return;
+          }
+          (await H(f, C, i),
             o("WALogger").LOG(
               D ||
                 (D = babelHelpers.taggedTemplateLiteralLoose([
@@ -519,33 +533,92 @@ __d(
         }
       }
     }
-    function G(e, t) {
+    async function j(e, t, n, r) {
+      var a = r.reportingStanzaTs,
+        i = r.reportingTag;
+      if (!o("WAWebMessageAssociation.flow").isAssociatedMsg(t)) {
+        var l,
+          s = K(t);
+        (o("WAWebDBReportingTokenUtils").maybeStoreReportingTag({
+          incomingMsgReportingTokenInfo: i != null ? { reportingTag: i } : null,
+          msgKey: s.id,
+          msgTs: (l = a != null ? a : t.t) != null ? l : 0,
+          stanzaId: t.id.id,
+        }),
+          await o(
+            "WAWebMessageProcessorCache",
+          ).messageProcessorCache.addMessages([{ msg: s }], !0),
+          o("WAWebBackendEventBus").BackendEventBus.isMainStreamReadyMd &&
+            (await o("WAWebBackendApi").frontendSendAndReceive(
+              "updateMessageUI",
+              { chatId: e, msg: s },
+            )));
+      }
+      (await G(n),
+        o("WALogger").LOG(
+          x ||
+            (x = babelHelpers.taggedTemplateLiteralLoose([
+              "[scheduled_msg][mex][reveal] dropped for its reporting token",
+            ])),
+        ));
+    }
+    function K(e) {
+      var t = e.author,
+        n = e.from,
+        r = e.id,
+        a = e.t,
+        i = e.to;
+      return {
+        id: r,
+        from: n,
+        to: i,
+        author: t,
+        t: a,
+        ack: o("WAWebAck").ACK.SENT,
+        invis: !1,
+        viewMode: o("WAWebViewMode.flow").ViewModeType.VISIBLE,
+        type: o("WAWebMsgType").MSG_TYPE.CIPHERTEXT,
+        kind: o("WAWebMsgType").MsgKind.PlaceholderMessage,
+        subtype: o("WAWebCommonMsgSubtypeTypes").MsgSubtype.ReportingTokenDrop,
+      };
+    }
+    function Q(e, t) {
       var n,
         r = (n = e.messageContextInfo) == null ? void 0 : n.messageSecret;
       return r != null ? new Uint8Array(r) : t != null ? t : void 0;
     }
-    async function z(e, t, n) {
+    async function X(e, t, n) {
       var r,
         a,
         i,
-        l = t.reportingTag;
-      if (l != null) {
-        var s = babelHelpers.extends({}, e, {
+        l,
+        s = t.reportingTag;
+      if (s == null) return null;
+      var u = babelHelpers.extends({}, e, {
           plainProtobufBytes: n,
           reportingTokenInfo: {
-            reportingTag: l,
+            reportingTag: s,
             reportingToken: (r = t.reportingToken) != null ? r : void 0,
             version: (a = t.reportingTokenVersion) != null ? a : void 0,
             stanzaTs: (i = t.reportingStanzaTs) != null ? i : void 0,
+            validationPolicy:
+              (l = t.reportingValidationPolicy) != null ? l : void 0,
           },
+        }),
+        c = await o("WAWebHandleMsgValidate").validateReportingToken(u, {
+          dropIfRejected: !0,
         });
-        await o("WAWebHandleMsgValidate").validateAndProcessReportingTokenInfo({
-          forceDualEncryptedValidation: !0,
-          renderableMsgs: [s],
-        });
-      }
+      return (
+        (c == null ? void 0 : c.dropKind) == null &&
+          o("WAWebHandleMsgValidate").maybeStoreReportingTokenInfo({
+            flushImmediately: !0,
+            msg: u,
+            validation: c,
+          }),
+        c
+      );
     }
-    function j(e) {
+    function Y(e) {
       var t,
         n = e.chatWid,
         a = e.innerProto,
@@ -639,10 +712,10 @@ __d(
         b,
       );
     }
-    async function K(e, t) {
+    async function J(e, t) {
       (o("WALogger").LOG(
-        x ||
-          (x = babelHelpers.taggedTemplateLiteralLoose([
+        $ ||
+          ($ = babelHelpers.taggedTemplateLiteralLoose([
             "[scheduled_msg][mex][reveal] no msg for rkid, storing orphan",
           ])),
       ),
@@ -652,13 +725,13 @@ __d(
           createdAt: o("WATimeUtils").unixTime(),
         }),
         o("WALogger").LOG(
-          $ ||
-            ($ = babelHelpers.taggedTemplateLiteralLoose([
+          P ||
+            (P = babelHelpers.taggedTemplateLiteralLoose([
               "[scheduled_msg][mex][reveal] orphan key stored",
             ])),
         ));
     }
-    l.mexHandleScheduledMsgReveal = P;
+    l.mexHandleScheduledMsgReveal = N;
   },
   98,
 );

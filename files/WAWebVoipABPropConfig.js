@@ -173,6 +173,11 @@ __d(
           wasmKey: "call_setup_definition_fix",
           type: "bool",
         },
+        {
+          abProp: "calling_rust_migration_scope1_bitmap",
+          wasmKey: "calling_rust_migration_scope1_bitmap",
+          type: "int",
+        },
         { abProp: "aigc_version", wasmKey: "aigc_version", type: "int" },
         {
           abProp: "call_admin_version",

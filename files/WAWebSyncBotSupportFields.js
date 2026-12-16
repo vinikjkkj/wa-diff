@@ -19,28 +19,31 @@ __d(
       var a = n === void 0 ? {} : n,
         i = a.groupJid,
         l = i === void 0 ? null : i,
-        u = a.tombstoneOnMissing,
-        c = u === void 0 ? !0 : u;
+        u = a.pauseOnGroupMembershipError,
+        c = u === void 0 ? !0 : u,
+        m = a.tombstoneOnMissing,
+        p = m === void 0 ? !0 : m;
       if (o("WAWebBotStaticProfiles").isStaticProfile(t)) return !1;
-      var m = o("WATimeUtils").unixTimeMs(),
-        p = await o("WAWebFetchWassBotProfileGQL").fetchWassBotProfileGQL(
+      var _ = o("WATimeUtils").unixTimeMs(),
+        f = await o("WAWebFetchWassBotProfileGQL").fetchWassBotProfileGQL(
           t.user,
           l,
         ),
-        _ = !0;
+        g = !0;
       e: {
-        var f = p;
+        var h = f;
         if (
-          (((typeof f == "object" && f !== null) || typeof f == "function") &&
-            f.type === "error") ||
-          (((typeof f == "object" && f !== null) || typeof f == "function") &&
-            f.type === "graphql-error")
+          (((typeof h == "object" && h !== null) || typeof h == "function") &&
+            h.type === "error") ||
+          (((typeof h == "object" && h !== null) || typeof h == "function") &&
+            h.type === "graphql-error")
         ) {
-          var g;
-          ((_ = !1),
-            p.type === "graphql-error" &&
+          var y;
+          ((g = !1),
+            f.type === "graphql-error" &&
               o("WAWebBotProfileFetchPause").isPausingBotProfileErrorCode(
-                (g = p.error.source) == null ? void 0 : g.errors,
+                (y = f.error.source) == null ? void 0 : y.errors,
+                { pauseOnGroupMembershipError: c },
               ) &&
               (await o("WAWebPersistBotProfiles").mergeBotSupportFields(t, {
                 fetchPauseUntilMs: o(
@@ -54,35 +57,35 @@ __d(
                     "[syncBotSupportFields] WASS fetch failed (",
                     ")",
                   ])),
-                p.type,
+                f.type,
               )
               .sendLogs("sbp-sync-fetch-failed"));
           break e;
         }
         if (
-          ((typeof f == "object" && f !== null) || typeof f == "function") &&
-          f.type === "exists" &&
-          "value" in f
+          ((typeof h == "object" && h !== null) || typeof h == "function") &&
+          h.type === "exists" &&
+          "value" in h
         ) {
-          var h = f.value;
+          var C = h.value;
           await o("WAWebPersistBotProfiles").mergeBotSupportFields(t, {
-            creatorLid: h.creatorLid,
+            creatorLid: C.creatorLid,
             fetchPauseUntilMs: null,
-            generatedEmoji: h.generatedEmoji,
-            hcaEntrypointId: h.hcaEntrypointId,
-            groupTosRequirements: h.groupTosRequirements,
-            name: h.name,
-            product: h.product,
-            isDeprecated: h.isDeprecated,
+            generatedEmoji: C.generatedEmoji,
+            hcaEntrypointId: C.hcaEntrypointId,
+            groupTosRequirements: C.groupTosRequirements,
+            name: C.name,
+            product: C.product,
+            isDeprecated: C.isDeprecated,
             isDeleted: !1,
             lastFetchedTimeMs: o("WATimeUtils").unixTimeMs(),
           });
           try {
             o("WAWebBotGroupGatingUtils").isStandardBotProfileGroupEnabled() &&
-            o("WAWebBotProduct").usesMuseGroupTosNotice(h.product)
+            o("WAWebBotProduct").usesMuseGroupTosNotice(C.product)
               ? await o("WAWebBotTos").refreshMuseGroupTosNotices()
               : await o("WAWebBotTos").refreshBotTosRequirements(
-                  h.groupTosRequirements,
+                  C.groupTosRequirements,
                 );
           } catch (e) {
             o("WALogger")
@@ -95,37 +98,37 @@ __d(
               .catching(r("getErrorSafe")(e))
               .sendLogs("sbp-sync-tos-refresh-failed");
           }
-          await d(t, h, m);
+          await d(t, C, _);
           break e;
         }
         if (
-          ((typeof f == "object" && f !== null) || typeof f == "function") &&
-          f.type === "deleted"
+          ((typeof h == "object" && h !== null) || typeof h == "function") &&
+          h.type === "deleted"
         ) {
-          var y = o("WATimeUtils").unixTimeMs(),
-            C = {
+          var b = o("WATimeUtils").unixTimeMs(),
+            v = {
               fetchPauseUntilMs: o(
                 "WAWebBotProfileFetchPause",
-              ).getBotProfileFetchPauseUntilMs(y),
+              ).getBotProfileFetchPauseUntilMs(b),
             };
           if (await o("WAWebPersistBotProfiles").hasStoredBotProfile(t)) {
-            var b = babelHelpers.extends({}, C, {
+            var S = babelHelpers.extends({}, v, {
               groupTosRequirements: null,
-              lastFetchedTimeMs: y,
+              lastFetchedTimeMs: b,
             });
             await o("WAWebPersistBotProfiles").mergeBotSupportFields(
               t,
-              c ? babelHelpers.extends({}, b, { isDeleted: !0 }) : b,
+              p ? babelHelpers.extends({}, S, { isDeleted: !0 }) : S,
             );
-          } else await o("WAWebPersistBotProfiles").mergeBotSupportFields(t, C);
+          } else await o("WAWebPersistBotProfiles").mergeBotSupportFields(t, v);
           break e;
         }
         throw Error(
           "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-            f,
+            h,
         );
       }
-      return _;
+      return g;
     }
     async function d(e, t, n) {
       try {

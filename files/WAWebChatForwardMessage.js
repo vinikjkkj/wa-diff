@@ -546,6 +546,7 @@ __d(
           "botTargetSenderJid",
           "bizBotType",
           "botPersonaId",
+          "botMetricsMetadata",
           "botRespOrInvocationRevokeBotWid",
           "botResponseTargetId",
           "botResponseId",

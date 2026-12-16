@@ -209,7 +209,7 @@ __d(
                     "WAWebShouldTriggerQueryGroupInfo",
                   ).shouldTriggerQueryGroupInfo({
                     groupWid: e.chatId,
-                    action: n,
+                    isLidAddressingMode: e.isLidAddressingMode,
                   }))
                 ) {
                   (await o(
@@ -296,7 +296,10 @@ __d(
               .REMOVE) &&
         (await o(
           "WAWebShouldTriggerQueryGroupInfo",
-        ).shouldTriggerQueryGroupInfo({ groupWid: e.chatId, action: t }))
+        ).shouldTriggerQueryGroupInfo({
+          groupWid: e.chatId,
+          isLidAddressingMode: e.isLidAddressingMode,
+        }))
       )
         return [];
       if (

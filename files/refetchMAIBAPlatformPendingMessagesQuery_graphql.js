@@ -250,6 +250,13 @@ __d(
           storageKey: null,
         },
         D = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "block_type",
+          storageKey: null,
+        },
+        x = {
           alias: "inline_block",
           args: null,
           concreteType: null,
@@ -260,22 +267,14 @@ __d(
             R,
             {
               kind: "InlineFragment",
-              selections: [
-                {
-                  alias: null,
-                  args: null,
-                  kind: "ScalarField",
-                  name: "block_type",
-                  storageKey: null,
-                },
-              ],
+              selections: [D],
               type: "MAIBATextEntityDataInlineBlock",
               abstractKey: null,
             },
           ],
           storageKey: null,
         },
-        x = {
+        $ = {
           alias: "verification_components",
           args: [{ kind: "Literal", name: "supported", value: "1rXldG" }],
           concreteType: null,
@@ -390,7 +389,7 @@ __d(
                               kind: "LinkedField",
                               name: "entities",
                               plural: !0,
-                              selections: [I, T, D],
+                              selections: [I, T, x],
                               storageKey: null,
                             },
                           ],
@@ -400,7 +399,7 @@ __d(
                       args: null,
                       argumentDefinitions: [],
                     },
-                    x,
+                    $,
                     {
                       args: null,
                       kind: "FragmentSpread",
@@ -591,7 +590,7 @@ __d(
                           selections: [
                             I,
                             T,
-                            D,
+                            x,
                             {
                               alias: null,
                               args: [
@@ -776,6 +775,33 @@ __d(
                               ],
                               storageKey: 'data(supported:"4qlxbD")',
                             },
+                            {
+                              alias: "lwi_inline_block",
+                              args: null,
+                              concreteType: null,
+                              kind: "LinkedField",
+                              name: "data",
+                              plural: !1,
+                              selections: [
+                                R,
+                                {
+                                  kind: "InlineFragment",
+                                  selections: [
+                                    D,
+                                    {
+                                      alias: null,
+                                      args: null,
+                                      kind: "ScalarField",
+                                      name: "properties_json",
+                                      storageKey: null,
+                                    },
+                                  ],
+                                  type: "MAIBATextEntityDataInlineBlock",
+                                  abstractKey: null,
+                                },
+                              ],
+                              storageKey: null,
+                            },
                           ],
                           storageKey: null,
                         },
@@ -783,7 +809,7 @@ __d(
                       storageKey: null,
                     },
                     k,
-                    x,
+                    $,
                     {
                       alias: null,
                       args: [

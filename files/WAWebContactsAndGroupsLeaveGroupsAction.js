@@ -15,8 +15,8 @@ __d(
     "WAWebFrontendChatGetters",
     "WAWebModalManager",
     "WAWebNoop",
-    "WAWebToast.react",
     "WAWebToastManager",
+    "WDSToastImperativeHost",
     "getErrorSafe",
     "react",
   ],
@@ -45,11 +45,12 @@ __d(
         }).length,
         i = e.length - n.length - a;
       if (n.length === 0) {
-        o("WAWebToastManager").ToastManager.open(
-          c.jsx(o("WAWebToast.react").Toast, {
-            msg: a > 0 ? s._(/*BTDS*/ "") : s._(/*BTDS*/ ""),
-          }),
-        );
+        o("WDSToastImperativeHost").showWDSToast({
+          testid: "toast-body",
+          align: "start",
+          type: "error",
+          message: a > 0 ? s._(/*BTDS*/ "") : s._(/*BTDS*/ ""),
+        });
         return;
       }
       o("WAWebModalManager").ModalManager.open(

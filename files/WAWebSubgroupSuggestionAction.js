@@ -13,6 +13,8 @@ __d(
     "WAWebSubgroupSuggestionsActionJob",
     "WAWebToast.react",
     "WAWebToastManager",
+    "WDSIconIcCancel.react",
+    "WDSToastImperativeHost",
     "getErrorSafe",
     "react",
   ],
@@ -156,11 +158,13 @@ __d(
         );
         var a = g(t, o("WAWebCellRequestState").State.Canceled);
         a > 0 &&
-          o("WAWebToastManager").ToastManager.open(
-            u.jsx(o("WAWebToast.react").Toast, {
-              msg: s._(/*BTDS*/ "", [s._plural(a, "number")]),
-            }),
-          );
+          o("WDSToastImperativeHost").showWDSToast({
+            testid: "toast-body",
+            align: "start",
+            type: "default",
+            Icon: r("WDSIconIcCancel.react"),
+            message: s._(/*BTDS*/ "", [s._plural(a, "number")]),
+          });
       } catch (e) {
         f(r("getErrorSafe")(e), t);
       }

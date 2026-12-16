@@ -14,21 +14,34 @@ __d(
     function s(e) {
       return e !== "" && o("WAWebValidationUtils").validateEmail(e);
     }
-    function u(t, n) {
+    function u(e) {
+      var t,
+        n =
+          (t = o(
+            "WAWebCustomerManagerImportTemplateUtils",
+          ).readCustomerManagerImportColumn(e, "email")) == null
+            ? void 0
+            : t
+                .replace(
+                  /(?:[\xAD\u0600-\u0605\u061C\u06DD\u070F\u0890\u0891\u08E2\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u206F\uFEFF\uFFF9-\uFFFB]|\uD804[\uDCBD\uDCCD]|\uD80D[\uDC30-\uDC3F]|\uD82F[\uDCA0-\uDCA3]|\uD834[\uDD73-\uDD7A]|\uDB40[\uDC01\uDC20-\uDC7F])/g,
+                  "",
+                )
+                .trim();
+      return n != null && n !== "" ? n : null;
+    }
+    function c(t, n) {
       return n != null && n.email == null
         ? []
         : t
             .filter(function (e) {
-              var t = o(
-                "WAWebCustomerManagerImportTemplateUtils",
-              ).readCustomerManagerImportColumn(e, "email");
+              var t = u(e);
               return t != null && !s(t);
             })
             .map(function (t) {
               return { rowIndex: t.rowIndex, warningType: e.INVALID_EMAIL };
             });
     }
-    function c(t) {
+    function d(t) {
       return t
         .filter(function (e) {
           return (
@@ -44,8 +57,9 @@ __d(
     }
     ((l.CustomerManagerImportWarning = e),
       (l.isValidImportEmail = s),
-      (l.detectInvalidEmails = u),
-      (l.detectSkippedUsernames = c));
+      (l.readImportEmail = u),
+      (l.detectInvalidEmails = c),
+      (l.detectSkippedUsernames = d));
   },
   98,
 );

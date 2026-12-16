@@ -1,1 +1,86 @@
-__d("WAWebCustomerProfileAcquisitionSourceNames",["fbt","WAWebCustomerManagerCustomerProfileDecoders","WAWebCustomerProfileAcquisitionSource"],function(t,n,r,o,a,i,l,s){function e(e){return e===o("WAWebCustomerProfileAcquisitionSource").PROFILE_ACQUISITION_SOURCE_CTWA?s._(/*BTDS*/""):e===o("WAWebCustomerProfileAcquisitionSource").PROFILE_ACQUISITION_SOURCE_ORGANIC?s._(/*BTDS*/""):e===o("WAWebCustomerProfileAcquisitionSource").PROFILE_ACQUISITION_SOURCE_REFERRAL?s._(/*BTDS*/""):e===o("WAWebCustomerProfileAcquisitionSource").PROFILE_ACQUISITION_SOURCE_UNKNOWN?s._(/*BTDS*/""):null}function u(t){var n=t.trim().toLowerCase();if(n==="")return null;for(var r of o("WAWebCustomerProfileAcquisitionSource").PROFILE_ACQUISITION_SOURCE_ORDER){var a;if(((a=o("WAWebCustomerManagerCustomerProfileDecoders").toAcquisitionSourceFilterText(r))==null?void 0:a.toLowerCase())===n)return r}for(var i of o("WAWebCustomerProfileAcquisitionSource").PROFILE_ACQUISITION_SOURCE_ORDER){var l=e(i);if(l!=null&&String(l).toLowerCase()===n)return i}for(var s of c()){var u=s[0],d=s[1],m=s[2];if(n===d||m.toString().toLowerCase()===n)return u}return null}function c(){return[[o("WAWebCustomerProfileAcquisitionSource").PROFILE_ACQUISITION_SOURCE_CTWA,"ctwa ad",s._(/*BTDS*/"")],[o("WAWebCustomerProfileAcquisitionSource").PROFILE_ACQUISITION_SOURCE_ORGANIC,"organic",s._(/*BTDS*/"")]]}l.getProfileAcquisitionSourceLabel=e,l.getProfileAcquisitionSourceIdFromLabel=u},226);
+__d(
+  "WAWebCustomerProfileAcquisitionSourceNames",
+  [
+    "fbt",
+    "WAWebCustomerManagerCustomerProfileDecoders",
+    "WAWebCustomerManagerLabelKey",
+    "WAWebCustomerProfileAcquisitionSource",
+  ],
+  function (t, n, r, o, a, i, l, s) {
+    function e(e) {
+      var t = e != null ? u(e) : null;
+      return t != null ? t : s._(/*BTDS*/ "");
+    }
+    function u(e) {
+      return e ===
+        o("WAWebCustomerProfileAcquisitionSource")
+          .PROFILE_ACQUISITION_SOURCE_CTWA
+        ? s._(/*BTDS*/ "")
+        : e ===
+            o("WAWebCustomerProfileAcquisitionSource")
+              .PROFILE_ACQUISITION_SOURCE_ORGANIC
+          ? s._(/*BTDS*/ "")
+          : e ===
+              o("WAWebCustomerProfileAcquisitionSource")
+                .PROFILE_ACQUISITION_SOURCE_REFERRAL
+            ? s._(/*BTDS*/ "")
+            : e ===
+                o("WAWebCustomerProfileAcquisitionSource")
+                  .PROFILE_ACQUISITION_SOURCE_UNKNOWN
+              ? s._(/*BTDS*/ "")
+              : null;
+    }
+    function c(e) {
+      var t = o("WAWebCustomerManagerLabelKey").toLabelKey(e);
+      if (t === "") return null;
+      for (var n of o("WAWebCustomerProfileAcquisitionSource")
+        .PROFILE_ACQUISITION_SOURCE_ORDER) {
+        var r = o(
+          "WAWebCustomerManagerCustomerProfileDecoders",
+        ).toAcquisitionSourceFilterText(n);
+        if (r != null && o("WAWebCustomerManagerLabelKey").toLabelKey(r) === t)
+          return n;
+      }
+      for (var a of o("WAWebCustomerProfileAcquisitionSource")
+        .PROFILE_ACQUISITION_SOURCE_ORDER) {
+        var i = u(a);
+        if (
+          i != null &&
+          o("WAWebCustomerManagerLabelKey").toLabelKey(String(i)) === t
+        )
+          return a;
+      }
+      for (var l of d()) {
+        var s = l[0],
+          c = l[1],
+          m = l[2];
+        if (
+          t === c ||
+          o("WAWebCustomerManagerLabelKey").toLabelKey(m.toString()) === t
+        )
+          return s;
+      }
+      return null;
+    }
+    function d() {
+      return [
+        [
+          o("WAWebCustomerProfileAcquisitionSource")
+            .PROFILE_ACQUISITION_SOURCE_CTWA,
+          "ctwa ad",
+          s._(/*BTDS*/ ""),
+        ],
+        [
+          o("WAWebCustomerProfileAcquisitionSource")
+            .PROFILE_ACQUISITION_SOURCE_ORGANIC,
+          "organic",
+          s._(/*BTDS*/ ""),
+        ],
+      ];
+    }
+    ((l.getAcquisitionSourceCellLabel = e),
+      (l.getProfileAcquisitionSourceLabel = u),
+      (l.getProfileAcquisitionSourceIdFromLabel = c));
+  },
+  226,
+);

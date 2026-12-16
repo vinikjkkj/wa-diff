@@ -34,23 +34,24 @@ __d(
       y,
       C,
       b,
-      v = r("requireDeferred")("WAPQRollbackProtocol").__setRef(
+      v,
+      S = r("requireDeferred")("WAPQRollbackProtocol").__setRef(
         "WAWebRegisterPassiveTasks",
       ),
-      S = r("requireDeferred")("WAWebKyberPreKeyStore").__setRef(
+      R = r("requireDeferred")("WAWebKyberPreKeyStore").__setRef(
         "WAWebRegisterPassiveTasks",
       ),
-      R = r("requireDeferred")("WAWebUploadPQPrekeysJob").__setRef(
+      L = r("requireDeferred")("WAWebUploadPQPrekeysJob").__setRef(
         "WAWebRegisterPassiveTasks",
       );
-    async function L() {
+    async function E() {
       var t = await o(
           "WAWebSignalStoreApi",
         ).waSignalStore.getServerHasPreKeys(),
         n = null;
       if (t) o("WAWebWamDeviceLinkReporter").reportSkippedPrekeyUpload();
       else {
-        (await E(),
+        (await k(),
           await o("WAWebWamDeviceLinkReporter").setDeviceLinkPairStage(
             o("WAWebWamEnumMdLinkDeviceCompanionStage")
               .MD_LINK_DEVICE_COMPANION_STAGE.UPLOAD_PREKEYS,
@@ -121,8 +122,27 @@ __d(
             },
           ));
       }
-      var b = o("WAWebPQGatingUtils").isPqKeysUploadEnabled();
-      b
+      var v = o("WAWebPQGatingUtils").isPqKeysUploadEnabled();
+      v &&
+      (n != null ||
+        (await R.load()
+          .then(async function (e) {
+            var t = e.isPQMigrated;
+            return !(await t());
+          })
+          .catch(function (e) {
+            return (
+              o("WALogger")
+                .WARN(
+                  d ||
+                    (d = babelHelpers.taggedTemplateLiteralLoose([
+                      "[passive] could not check PQ migration state",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e)),
+              !0
+            );
+          })))
         ? o("WAWebPassiveModeManager").PassiveTaskManager.registerPassiveTask(
             "PQKeyUpload",
             async function (e) {
@@ -130,8 +150,8 @@ __d(
                 var t = await n();
                 if (!t) {
                   o("WALogger").WARN(
-                    d ||
-                      (d = babelHelpers.taggedTemplateLiteralLoose([
+                    m ||
+                      (m = babelHelpers.taggedTemplateLiteralLoose([
                         "[passive] skip PQ key upload because legacy key upload failed",
                       ])),
                   );
@@ -140,28 +160,28 @@ __d(
               }
               return (
                 o("WALogger").LOG(
-                  m ||
-                    (m = babelHelpers.taggedTemplateLiteralLoose([
+                  p ||
+                    (p = babelHelpers.taggedTemplateLiteralLoose([
                       "[passive] start PQ key upload",
                     ])),
                 ),
-                R.load()
+                L.load()
                   .then(function (e) {
                     var t = e.generateAndUploadPQPreKeys;
                     return t();
                   })
                   .then(function () {
                     o("WALogger").LOG(
-                      p ||
-                        (p = babelHelpers.taggedTemplateLiteralLoose([
+                      _ ||
+                        (_ = babelHelpers.taggedTemplateLiteralLoose([
                           "[passive] PQ key upload complete",
                         ])),
                     );
                   })
                   .catch(function (e) {
                     o("WALogger").WARN(
-                      _ ||
-                        (_ = babelHelpers.taggedTemplateLiteralLoose([
+                      f ||
+                        (f = babelHelpers.taggedTemplateLiteralLoose([
                           "[passive] PQ key upload failed: ",
                           "",
                         ])),
@@ -171,36 +191,37 @@ __d(
               );
             },
           )
-        : o("WAWebPQGatingUtils").isPqKeyRollbackEnabled() &&
+        : !v &&
+          o("WAWebPQGatingUtils").isPqKeyRollbackEnabled() &&
           o("WAWebPassiveModeManager").PassiveTaskManager.registerPassiveTask(
             "PQKeyRollback",
             async function (e) {
-              var t = await S.load(),
+              var t = await R.load(),
                 n = t.clearKyberPreKeysAndMigrationState,
                 a = t.hasPQMigrationState;
               if (await a()) {
                 o("WALogger").LOG(
-                  f ||
-                    (f = babelHelpers.taggedTemplateLiteralLoose([
+                  g ||
+                    (g = babelHelpers.taggedTemplateLiteralLoose([
                       "[passive] start PQ key rollback",
                     ])),
                 );
                 try {
-                  var i = await v.load(),
+                  var i = await S.load(),
                     l = i.deletePQPreKeysProtocol,
                     s = await l();
                   s.success
                     ? (await n(),
                       o("WALogger").LOG(
-                        g ||
-                          (g = babelHelpers.taggedTemplateLiteralLoose([
+                        h ||
+                          (h = babelHelpers.taggedTemplateLiteralLoose([
                             "[passive] PQ key rollback complete",
                           ])),
                       ))
                     : o("WALogger")
                         .WARN(
-                          h ||
-                            (h = babelHelpers.taggedTemplateLiteralLoose([
+                          y ||
+                            (y = babelHelpers.taggedTemplateLiteralLoose([
                               "[passive] PQ key rollback failed",
                             ])),
                         )
@@ -208,8 +229,8 @@ __d(
                 } catch (e) {
                   o("WALogger")
                     .WARN(
-                      y ||
-                        (y = babelHelpers.taggedTemplateLiteralLoose([
+                      C ||
+                        (C = babelHelpers.taggedTemplateLiteralLoose([
                           "[passive] PQ key rollback failed",
                         ])),
                     )
@@ -219,14 +240,14 @@ __d(
               }
             },
           );
-      var L = !0;
-      ((L =
+      var E = !0;
+      ((E =
         r("gkx")("26259") ||
         !o("WAWebABPropsLocalStorage").isABPropsAfterFirstSync() ||
         (await o(
           "WAWebUserPrefsGeneral",
         ).getWhatsAppWebExternalBetaDirtyBitIdb())),
-        L &&
+        E &&
           (await o(
             "WAWebPassiveModeManager",
           ).PassiveTaskManager.registerPassiveTask("SyncABProps", function (e) {
@@ -235,8 +256,8 @@ __d(
               .catch(function (e) {
                 o("WALogger")
                   .WARN(
-                    C ||
-                      (C = babelHelpers.taggedTemplateLiteralLoose([
+                    b ||
+                      (b = babelHelpers.taggedTemplateLiteralLoose([
                         "error while sync ab props prekeys, ",
                         "",
                       ])),
@@ -248,7 +269,7 @@ __d(
           o("WAWebUserPrefsGeneral").setWhatsAppWebExternalBetaDirtyBitIdb(!1),
           o("WAWebABPropsWamGlobals").setAbPropDependingGlobalWamAttributes()));
     }
-    async function E() {
+    async function k() {
       var e = o("WAWebUserPrefsMultiDevice").getPairingTimestamp();
       if (
         !(
@@ -273,15 +294,15 @@ __d(
         } catch (e) {
           o("WALogger")
             .WARN(
-              b ||
-                (b = babelHelpers.taggedTemplateLiteralLoose([
+              v ||
+                (v = babelHelpers.taggedTemplateLiteralLoose([
                   "[passive] could not resume the device link event",
                 ])),
             )
             .catching(r("getErrorSafe")(e));
         }
     }
-    l.registerPassiveTaskForStartUp = L;
+    l.registerPassiveTaskForStartUp = E;
   },
   98,
 );

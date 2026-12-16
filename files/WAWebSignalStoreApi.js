@@ -11,8 +11,9 @@ __d(
     "WAWebSchemaSenderkey",
     "WAWebSchemaSession",
     "WAWebSchemaSignedPrekey",
-    "WAWebSignalCommonUtils",
     "WAWebSignalConst",
+    "WAWebSignalRegistrationCrypto",
+    "WAWebSignalRegistrationStoreApi",
     "WAWebSignalStorageUtils",
     "err",
   ],
@@ -21,15 +22,14 @@ __d(
       s = 1,
       u = (function () {
         function t() {
-          this.idToSignedPreKey = new Map();
+          this.idToSignedPreKey = o(
+            "WAWebSignalRegistrationStoreApi",
+          ).getSignedPreKeyCache();
         }
         var n = t.prototype;
         return (
           (n.getMeta = function (t) {
-            var e = o("WAWebSchemaMeta").getTable();
-            return e.get(t).then(function (e) {
-              return e ? e.value : null;
-            });
+            return o("WAWebSignalRegistrationStoreApi").getMeta(t);
           }),
           (n.putMeta = async function (t) {
             var e = o("WAWebSchemaMeta").getTable(),
@@ -83,21 +83,10 @@ __d(
             return e.merge(t, { isDirectDistribution: 1 });
           }),
           (n.getSignedPreKey = function () {
-            var e = this;
-            return this.getMeta(
-              o("WAWebSignalConst").META_KEYS.LAST_SPK_ID,
-            ).then(function (t) {
-              return e.getSignedPreKeyById(t);
-            });
+            return o("WAWebSignalRegistrationStoreApi").getSignedPreKey();
           }),
           (n.getSignedPreKeyById = function (t) {
-            var e = this;
-            if (this.idToSignedPreKey.has(t))
-              return Promise.resolve(this.idToSignedPreKey.get(t));
-            var n = o("WAWebSchemaSignedPrekey").getTable();
-            return n.get(t).then(function (n) {
-              return (e.idToSignedPreKey.set(t, n), n);
-            });
+            return o("WAWebSignalRegistrationStoreApi").getSignedPreKeyById(t);
           }),
           (n.putSignedPreKeys = async function (t) {
             var e = o("WAWebSchemaSignedPrekey").getTable(),
@@ -172,6 +161,28 @@ __d(
                   }
                 : null;
             });
+          }),
+          (n.writeAccountEncryptionState = function (t, n, r, a) {
+            return o("WAWebSignalStorageUtils")
+              .getStorage()
+              .lock(
+                ["identity-store"],
+                async function () {
+                  var e,
+                    i = o("WAWebSchemaIdentity").getTable(),
+                    l = await i.get(t);
+                  if (l == null) return "not_stored";
+                  if (l.identityKey !== n) return "other_key";
+                  var s = (e = l.accountEncryptionState) != null ? e : null;
+                  return s === a
+                    ? "stored"
+                    : s !== (r != null ? r : null)
+                      ? "conflict"
+                      : (await i.merge(t, { accountEncryptionState: a }),
+                        "stored");
+                },
+                "writeAccountEncryptionState",
+              );
           }),
           (n.bulkGetIdentityKeyWithRowId = function (t) {
             var e = o("WAWebSchemaIdentity").getTable();
@@ -250,7 +261,7 @@ __d(
             });
           }),
           (n.clearCredential = function () {
-            ((this.registrationInfo = null), this.idToSignedPreKey.clear());
+            o("WAWebSignalRegistrationStoreApi").clearRegistrationCache();
             var e = [
               o("WAWebSchemaIdentity").getTable(),
               o("WAWebSchemaMeta").getTable(),
@@ -265,45 +276,15 @@ __d(
             ).then(r("WAWebNoop"));
           }),
           (n.getRegistrationInfo = function () {
-            var e = this;
-            return this.registrationInfo != null
-              ? Promise.resolve(this.registrationInfo)
-              : Promise.all([
-                  this.getMeta(o("WAWebSignalConst").META_KEYS.REG_ID),
-                  this.getMeta(o("WAWebSignalConst").META_KEYS.STATIC_PUBKEY),
-                  this.getMeta(o("WAWebSignalConst").META_KEYS.STATIC_PRIVKEY),
-                ]).then(function (t) {
-                  var n = t[0],
-                    r = t[1],
-                    a = t[2];
-                  if (!(!n || !r || !a))
-                    return Promise.all([
-                      o("WAWebSignalCommonUtils").decryptRegistrationMaterial(
-                        r,
-                      ),
-                      o("WAWebSignalCommonUtils").decryptRegistrationMaterial(
-                        a,
-                      ),
-                    ]).then(function (t) {
-                      var r = t[0],
-                        o = t[1];
-                      return (
-                        (e.registrationInfo = {
-                          registrationId: n,
-                          identityKeyPair: { pubKey: r, privKey: o },
-                        }),
-                        e.registrationInfo
-                      );
-                    });
-                });
+            return o("WAWebSignalRegistrationStoreApi").getRegistrationInfo();
           }),
           (n.setRegistrationInfo = async function (t) {
             var e = this;
             (await Promise.all([
-              o("WAWebSignalCommonUtils").encryptRegistrationMaterial(
+              o("WAWebSignalRegistrationCrypto").encryptRegistrationMaterial(
                 t.identityKeyPair.pubKey,
               ),
-              o("WAWebSignalCommonUtils").encryptRegistrationMaterial(
+              o("WAWebSignalRegistrationCrypto").encryptRegistrationMaterial(
                 t.identityKeyPair.privKey,
               ),
             ]).then(function (n) {
@@ -326,7 +307,9 @@ __d(
                 ]),
               ]);
             }),
-              (this.registrationInfo = t));
+              o("WAWebSignalRegistrationStoreApi").setCachedRegistrationInfo(
+                t,
+              ));
           }),
           (n.getOrGenPreKeys = function (n, r) {
             var t = this;

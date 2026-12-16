@@ -913,8 +913,7 @@ __d(
           })
           .keySeq()
           .toArray(),
-        h = e,
-        y = null;
+        h = e;
       return (
         (i != null ? i : g).forEach(function (i) {
           var _ = o("AdsMetadataConnectedSourcesUtils").countL1SpecImageUrl(h),
@@ -923,20 +922,20 @@ __d(
               t === "site_links" &&
               (i === "carousel" ||
                 o("AdsFlexibleFormatAdexUtils").passGKForModalUX(!0)),
-            C = g ? c : l,
-            b = q(h, t, i, s === !0, a),
-            v = n && (i !== "carousel" || t !== "site_links" || V(e, u, _)),
-            S = b,
-            R = C,
-            L = null,
-            E =
+            y = g ? c : l,
+            C = q(h, t, i, s === !0, a),
+            b = n && (i !== "carousel" || t !== "site_links" || V(e, u, _)),
+            v = C,
+            S = y,
+            R = null,
+            L =
               t === "site_links" &&
               o("AdsSiteLinksSharedCooldownUtils").SE_A_PLUS_C_FORMATS.includes(
                 i,
               ) &&
               !g;
-          if (E) {
-            var k =
+          if (L) {
+            var E =
                 o(
                   "AdsMetadataConnectedSourcesUtils",
                 ).sitelinkShouldStickyOptOutUnderAlphaPause(
@@ -948,22 +947,22 @@ __d(
                 !o(
                   "AdsSiteLinksSharedCooldownUtils",
                 ).isSiteLinksPauseExemptByDataConsent(h),
-              I = o(
+              k = o(
                 "AdsSiteLinksSharedCooldownUtils",
               ).isSEFormatDefaultOnBlocklisted(),
-              T =
-                b === "OPT_OUT" &&
+              I =
+                C === "OPT_OUT" &&
                 !z(h, i, t) &&
                 (d === !0 ||
                   (o(
                     "AdsAdgroupSiteLinksAdvertiserFormatOffMutators",
                   ).isNewUncopiedAd(h) &&
                     !H(h, i, t))),
-              D =
-                T &&
-                !I &&
-                C !== !0 &&
-                v &&
+              T =
+                I &&
+                !k &&
+                y !== !0 &&
+                b &&
                 o(
                   "AdsSiteLinksFormatConsentRefresh",
                 ).isSEFormatConsentRefreshCutoffPassed() &&
@@ -985,45 +984,40 @@ __d(
                       i,
                       t,
                     ));
-            (k || I || T) &&
+            (E || k || I) &&
             o("AdsSiteLinksSharedCooldownGK").isSEAlphaPauseEnabled()
-              ? ((S = k ? "OPT_OUT" : T ? null : b),
-                (R = l === !0 || I),
-                (L = {
-                  blocklistReasons: I && m != null ? W() : [],
+              ? ((v = E ? "OPT_OUT" : I ? null : C),
+                (S = l === !0 || k),
+                (R = {
+                  blocklistReasons: k && m != null ? W() : [],
                   callerBlockedDefaultOn: l === !0,
-                  formatStickyOptOutBlocks: b === "OPT_OUT" && !T,
-                  formatStickyOptOutSetAside: T && !k,
-                  pauseActive: k,
+                  formatStickyOptOutBlocks: C === "OPT_OUT" && !I,
+                  formatStickyOptOutSetAside: I && !E,
+                  pauseActive: E,
                 }))
-              : D &&
-                (y == null &&
-                  (y = o(
-                    "AdsSiteLinksFormatConsentRefresh",
-                  ).isSEFormatConsentRefreshEnabled()),
-                y &&
-                  ((S = null),
-                  (L = {
-                    blocklistReasons: [],
-                    callerBlockedDefaultOn: l === !0,
-                    formatStickyOptOutBlocks: !1,
-                    formatStickyOptOutSetAside: !0,
-                    pauseActive: !1,
-                  })));
+              : T &&
+                ((v = null),
+                (R = {
+                  blocklistReasons: [],
+                  callerBlockedDefaultOn: l === !0,
+                  formatStickyOptOutBlocks: !1,
+                  formatStickyOptOutSetAside: !0,
+                  pauseActive: !1,
+                }));
           }
           h = ne(
             h,
             i,
             t,
-            S,
             v,
+            b,
             n,
             r.get(i),
-            R,
+            S,
             f && (i === "sa_collection" || i === "carousel"),
             m,
             p,
-            L,
+            R,
           );
         }),
         h

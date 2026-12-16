@@ -5,6 +5,7 @@ __d(
     "WDSIconIcError.react",
     "WDSSpinner.react",
     "WDSText.react",
+    "intlNumUtils",
     "react",
     "stylex",
   ],
@@ -232,7 +233,11 @@ __d(
                   selectable: !1,
                   xstyle: m.counter,
                   colorName: c,
-                  children: [s.length, "/", a],
+                  children: [
+                    r("intlNumUtils").formatNumber(s.length),
+                    "/",
+                    r("intlNumUtils").formatNumber(a),
+                  ],
                 }),
             ],
           })

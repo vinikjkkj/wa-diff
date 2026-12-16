@@ -5,7 +5,7 @@ __d(
     "WAByteArray",
     "WAMd5",
     "WAWebBackendApi",
-    "WAWebBotUtils",
+    "WAWebBotMaibaConstants",
     "WAWebBrowserInfo",
     "WAWebBuildConstants",
     "WAWebClientFeatureFlags",
@@ -15,7 +15,7 @@ __d(
     "WAWebOmittedConversationMetadataCapabilities",
     "WAWebProtobufsCompanionReg.pb",
     "WAWebProtobufsWa6.pb",
-    "WAWebSyncdMdSyncFieldstatMeta",
+    "WAWebSyncdStorageEstimation",
     "WAWebUserPrefsGeneral",
     "cr:17638",
     "encodeProtobuf",
@@ -121,7 +121,7 @@ __d(
           supportManusHistory: r("justknobx")._("2304"),
           supportHatchHistory: r("justknobx")._("2997"),
           supportedBotChannelFbids: r("justknobx")._("7225")
-            ? [o("WAWebBotUtils").MAIBA_AI_HUB_FBID_WID.user]
+            ? [o("WAWebBotMaibaConstants").MAIBA_AI_HUB_FBID_USER]
             : [],
         },
         i = o("WAWebClientFeatureFlags").isFeatureEnabled(
@@ -129,11 +129,9 @@ __d(
         );
       if (i) a = babelHelpers.extends({}, a, { fullSyncDaysLimit: 365 });
       else {
-        var l = await o(
-          "WAWebSyncdMdSyncFieldstatMeta",
-        ).MdSyncFieldStatsMeta.getStorageEstimation();
+        var l = await o("WAWebSyncdStorageEstimation").getStorageEstimation();
         l.mdStorageQuotaBytes !==
-          o("WAWebSyncdMdSyncFieldstatMeta").STORAGE_QUOTA_UNAVAILABLE &&
+          o("WAWebSyncdStorageEstimation").STORAGE_QUOTA_UNAVAILABLE &&
           (a = babelHelpers.extends({}, a, {
             storageQuotaMb: Math.trunc(l.mdStorageQuotaBytes / 1024 / 1024),
           }));

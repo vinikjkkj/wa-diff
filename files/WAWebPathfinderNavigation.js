@@ -8,6 +8,7 @@ __d(
     "WAWebPathfinderHeldBackSurface",
     "WAWebPathfinderLogger",
     "WAWebPathfinderScreenName",
+    "WAWebPathfinderTopSurface",
     "WAWebPathfinderUserTouch",
     "WAWebTimeSpentLoggingNavigation",
   ],
@@ -226,19 +227,25 @@ __d(
       }
     }
     function T() {
+      var e;
       ((b = !1), (v = !0));
-      var e = o("WAWebTimeSpentLoggingNavigation").addNavigationEnqueueListener(
-          D,
-        ),
-        t = o("WAWebTimeSpentLoggingNavigation").addNavigationListener(R);
+      var t = (e = o(
+          "WAWebTimeSpentLoggingNavigation",
+        )).addNavigationEnqueueListener(D),
+        n = e.addNavigationListener(R);
       return (
         o("WAWebPathfinderScreenName").registerTopScreenReader(
-          o("WAWebTimeSpentLoggingNavigation").getTopVisibleSurfaceViewName,
+          e.getTopVisibleSurfaceViewName,
         ),
+        o("WAWebPathfinderTopSurface").registerTopSurfaceReaders({
+          topId: e.getTopVisibleSurfaceId,
+          isVisible: e.isVisibleSurface,
+        }),
         function () {
-          (e(),
-            t(),
-            o("WAWebPathfinderScreenName").registerTopScreenReader(null));
+          (t(),
+            n(),
+            o("WAWebPathfinderScreenName").registerTopScreenReader(null),
+            o("WAWebPathfinderTopSurface").registerTopSurfaceReaders(null));
         }
       );
     }

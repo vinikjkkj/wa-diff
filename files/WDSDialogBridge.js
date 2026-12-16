@@ -10,240 +10,417 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s = 150,
-      u = "[data-wds-dialog-overlay]",
-      c = "[data-wds-dialog-content]",
-      d = '[aria-modal="true"]';
-    function m(e) {
-      return e.closest(c);
+      s,
+      u,
+      c = 150,
+      d = "[data-wds-dialog-overlay]",
+      m = "[data-wds-dialog-content]",
+      p = '[aria-modal="true"]';
+    function _(e) {
+      return e.closest(m);
     }
-    function p(e) {
-      var t = e.querySelector(d);
+    function f(e) {
+      var t = e.querySelector(p);
       return t != null && o("tabbable").isFocusable(t) ? t : e;
     }
-    function _(e, t) {
-      return t === e || (t != null && t === e.querySelector(d));
+    function g(e, t) {
+      return t === e || (t != null && t === e.querySelector(p));
     }
-    function f(e, t, n) {
+    var h = {
+      close: function () {
+        return !1;
+      },
+      isCurrent: function () {
+        return !1;
+      },
+    };
+    function y(e, t, n) {
       n == null
         ? e(t.element)
         : n.openOptions == null
           ? e(t.element, t.returnFocusTo, !0)
           : e(t.element, t.returnFocusTo, !0, n.openOptions);
     }
-    function g(e) {
-      e === void 0 &&
-        (e = o("WDSDialogDismissRegistry").createWDSDialogDismissRegistry());
-      var t = null,
-        n = null,
+    function C(t) {
+      t === void 0 &&
+        (t = o("WDSDialogDismissRegistry").createWDSDialogDismissRegistry());
+      var n = null,
         r = null,
         a = null,
         i = null,
-        l = new Set(),
+        l = null,
+        s = null,
         u = null,
-        c = 0,
-        d = !1,
-        m = 0,
-        p = null,
-        _ = new Set(),
-        g = !1;
-      function y() {
-        c++;
+        d = new Set(),
+        m = null,
+        p = new Set(),
+        _ = !1,
+        f = 0,
+        g = !1,
+        C = 0,
+        R = null,
+        L = new Set(),
+        E = !1;
+      function k() {
+        f++;
       }
-      function C() {
-        ((p = m), S());
+      function I() {
+        ((R = C), x());
       }
-      function b() {
-        return m > 0 && p !== m;
+      function T() {
+        return C > 0 && R !== C;
       }
-      function v(e) {
+      function D(e) {
         return (
-          _.add(e),
+          L.add(e),
           function () {
-            _.delete(e);
+            L.delete(e);
           }
         );
       }
-      function S() {
-        var e = b();
-        if (e !== g) {
-          g = e;
-          for (var t of _)
+      function x() {
+        var e = T();
+        if (e !== E) {
+          E = e;
+          for (var t of L)
             try {
               t();
             } catch (e) {
-              h(e);
+              v(e);
             }
         }
       }
-      function R(e, n) {
-        (c++, m++, (d = !0));
-        var l = i;
-        i = n;
+      function $(e, t) {
+        (f++, C++, (g = !0));
+        var r = l;
+        l = t;
         try {
-          ((a = o("WDSPresentationObservers").captureWDSPresentationContext()),
-            t != null ? f(t, e, n) : (r = e));
+          ((i = o("WDSPresentationObservers").captureWDSPresentationContext()),
+            n != null ? y(n, e, t) : (a = e));
         } finally {
-          (I(l), S());
+          try {
+            P(r);
+          } finally {
+            x();
+          }
         }
       }
-      function L(e, t) {
-        if (!(m !== e || !b())) {
-          var n = { isOwnerTold: !1, lifetime: i };
-          (l.add(n),
-            T(),
-            self.setTimeout(function () {
-              var r = u;
-              u = e;
-              try {
-                t();
-              } finally {
-                ((u = r), l.delete(n), k(n));
+      function P(e) {
+        try {
+          N();
+        } finally {
+          H(e);
+        }
+      }
+      function N() {
+        var e = u;
+        ((u = null), e == null || e.onClose());
+      }
+      function M(t, n, r) {
+        n === void 0 && (n = b);
+        var a = w(),
+          i = s;
+        if (i == null || a != null)
+          return (
+            o("WALogger").WARN(
+              e ||
+                (e = babelHelpers.taggedTemplateLiteralLoose([
+                  "[WDS] child dialog refused: ",
+                  "",
+                ])),
+              a != null ? a : "its host cannot show one",
+            ),
+            n(),
+            h
+          );
+        var l = { onClose: n };
+        u = l;
+        try {
+          i(t, r);
+        } catch (e) {
+          throw ((u = null), e);
+        }
+        return {
+          close: function () {
+            return u !== l ? !1 : (B(), !0);
+          },
+          isCurrent: function () {
+            return u === l;
+          },
+        };
+      }
+      function w() {
+        if (s == null || A() != null) return A();
+        var e = C;
+        return (O(), C === e ? A() : "its parent was replaced");
+      }
+      function A() {
+        return u != null
+          ? "a child dialog is already open"
+          : T()
+            ? null
+            : "no dialog is presented";
+      }
+      function F(e) {
+        if (u != null) {
+          var t = C,
+            n = function () {
+              if (p.delete(n)) {
+                var r = m;
+                m = t;
+                try {
+                  e();
+                } catch (e) {
+                  S(e);
+                } finally {
+                  m = r;
+                }
               }
-            }, s));
+            };
+          (p.add(n), B(n));
         }
       }
-      function E(e) {
-        for (var t of l) if (t.lifetime === e && !t.isOwnerTold) return t;
+      function O() {
+        for (var e of Array.from(p)) e();
+      }
+      function B(e) {
+        if (!(u == null && e == null))
+          try {
+            s == null ? e == null || e() : s(null, null, e);
+          } finally {
+            N();
+          }
+      }
+      function W() {
+        return (u == null ? 1 : 2) * c;
+      }
+      function q(e, t) {
+        if (!(C !== e || !T())) {
+          var n = { isOwnerTold: !1, lifetime: l };
+          d.add(n);
+          var r = W(),
+            o = !1;
+          try {
+            z(void 0, function () {
+              o = !0;
+            });
+          } finally {
+            o
+              ? self.setTimeout(function () {
+                  var r = m;
+                  m = e;
+                  try {
+                    t();
+                  } finally {
+                    ((m = r), d.delete(n), V(n));
+                  }
+                }, r)
+              : (d.delete(n), V(n));
+          }
+        }
+      }
+      function U(e) {
+        for (var t of d) if (t.lifetime === e && !t.isOwnerTold) return t;
         return null;
       }
-      function k(e) {
+      function V(e) {
         var t;
         e.isOwnerTold ||
           ((e.isOwnerTold = !0), (t = e.lifetime) == null || t.onClose());
       }
-      function I(e) {
-        e != null && E(e) == null && e.onClose();
+      function H(e) {
+        e != null && U(e) == null && e.onClose();
       }
-      function T(t) {
-        (y(), (d = !1), C());
-        var o = i;
-        ((i = null),
-          e.clearDialogDismissHandler(),
-          n != null
-            ? t == null
-              ? n()
-              : n(t)
-            : r != null && ((r = null), (a = null)),
-          I(o));
+      function G(e) {
+        var t = _;
+        _ = !0;
+        try {
+          e();
+        } finally {
+          _ = t;
+        }
+      }
+      function z(e, n) {
+        (k(), (g = !1), I());
+        var o = l;
+        ((l = null), t.clearDialogDismissHandler());
+        try {
+          (r != null
+            ? e == null
+              ? r()
+              : r(e)
+            : a != null && ((a = null), (i = null)),
+            n == null || n());
+        } finally {
+          P(o);
+        }
       }
       return {
-        dismissRegistry: e,
+        dismissRegistry: t,
         openWDSDialog: function (t) {
-          return R({ element: t, returnFocusTo: null }, null);
+          return $({ element: t, returnFocusTo: null }, null);
         },
         openWDSDialogWithLifetime: function (t, n, r, o) {
           var e = { onClose: n, openOptions: o };
           try {
-            R({ element: t, returnFocusTo: r }, e);
+            $({ element: t, returnFocusTo: r }, e);
           } catch (t) {
-            throw (i === e && (i = null), t);
+            throw (l === e && (l = null), t);
           }
           return {
             close: function (n) {
-              var t = E(e);
-              return t != null ? (k(t), !0) : i !== e ? !1 : (T(n), !0);
+              var t = U(e);
+              return t != null ? (V(t), !0) : l !== e ? !1 : (z(n), !0);
             },
             isCurrent: function () {
-              return i === e || E(e) != null;
+              return l === e || U(e) != null;
             },
           };
         },
         captureWDSDialogRequestCheckpoint: function () {
-          var e = c,
-            t = !d;
+          var e = f,
+            t = !g;
           return function () {
-            return t && e === c;
+            return t && e === f;
           };
         },
         closeWDSDialog: function () {
-          (u == null || u === m) && T();
+          _ ? B() : (m == null || m === C) && z();
+        },
+        runChildDialogDismissal: G,
+        closeWDSChildDialogToPerform: F,
+        openWDSChildDialog: M,
+        closeWDSChildDialog: function () {
+          return B();
         },
         getWDSDialogOpenCount: function () {
-          return m;
+          return C;
         },
-        isWDSDialogOpen: b,
-        subscribeToWDSDialogOpenState: v,
-        closeWDSDialogToPerform: L,
+        isWDSDialogOpen: T,
+        subscribeToWDSDialogOpenState: D,
+        closeWDSDialogToPerform: q,
         closeWDSDialogThen: function (t, n) {
-          m !== t ||
-            p === t ||
-            (T(),
-            self.setTimeout(function () {
-              m === t && n();
-            }, s));
+          if (!(C !== t || R === t)) {
+            if (_) {
+              B(function () {
+                if (C === t && R !== t)
+                  try {
+                    n();
+                  } catch (e) {
+                    S(e);
+                  }
+              });
+              return;
+            }
+            var e = W(),
+              r = !1;
+            try {
+              z(void 0, function () {
+                r = !0;
+              });
+            } finally {
+              r &&
+                self.setTimeout(function () {
+                  C === t && n();
+                }, e);
+            }
+          }
         },
-        noteDialogClosed: C,
-        noteHostDismissRequest: y,
-        registerDialogManager: function (a, l, s) {
-          if (((t = a), (n = l), r != null)) {
-            var o = r;
-            ((r = null), f(a, o, i));
-          } else s === !0 && (c++, (d = !0), (p = null), S());
+        noteDialogClosed: I,
+        noteHostDismissRequest: k,
+        registerDialogManager: function (o, i, u, c) {
+          if (((n = o), (r = i), (s = c), a != null)) {
+            var e = a;
+            ((a = null), y(o, e, l));
+          } else u === !0 && (f++, (g = !0), (R = null), x());
           return function () {
-            if (!(t !== a || n !== l)) {
-              (y(),
-                C(),
-                (d = !1),
-                (t = null),
+            if (!(n !== o || r !== i)) {
+              (k(),
+                I(),
+                (g = !1),
                 (n = null),
-                e.clearDialogDismissHandler());
-              var r = i;
-              ((i = null), I(r));
+                (r = null),
+                (s = null),
+                t.clearDialogDismissHandler());
+              var e = l;
+              l = null;
+              try {
+                P(e);
+              } finally {
+                O();
+              }
             }
           };
         },
         takeOpenedDialogPresentationContext: function () {
-          var e = a;
-          return ((a = null), e);
+          var e = i;
+          return ((i = null), e);
         },
       };
     }
-    function h(t) {
+    function b() {}
+    function v(e) {
       try {
         o("WALogger")
           .ERROR(
-            e ||
-              (e = babelHelpers.taggedTemplateLiteralLoose([
+            s ||
+              (s = babelHelpers.taggedTemplateLiteralLoose([
                 "[WDS] dialog open state listener threw",
               ])),
           )
-          .catching(r("getErrorSafe")(t))
+          .catching(r("getErrorSafe")(e))
           .sendLogs("wds-dialog-open-state-listener-error");
       } catch (e) {}
     }
-    var y = g(o("WDSDialogDismissRegistry").defaultWDSDialogDismissRegistry),
-      C = y.captureWDSDialogRequestCheckpoint,
-      b = y.closeWDSDialog,
-      v = y.closeWDSDialogThen,
-      S = y.closeWDSDialogToPerform,
-      R = y.getWDSDialogOpenCount,
-      L = y.isWDSDialogOpen,
-      E = y.noteDialogClosed,
-      k = y.openWDSDialog,
-      I = y.openWDSDialogWithLifetime,
-      T = y.registerDialogManager,
-      D = y.subscribeToWDSDialogOpenState,
-      x = y.takeOpenedDialogPresentationContext;
-    ((l.DIALOG_EXIT_ANIMATION_DURATION = s),
-      (l.WDS_DIALOG_OVERLAY_SELECTOR = u),
-      (l.getWDSDialogContentContainer = m),
-      (l.getWDSDialogFocusFallback = p),
-      (l.isWDSDialogFocusPlaceholder = _),
-      (l.createWDSDialogBridge = g),
-      (l.defaultWDSDialogBridge = y),
-      (l.captureWDSDialogRequestCheckpoint = C),
-      (l.closeWDSDialog = b),
-      (l.closeWDSDialogThen = v),
-      (l.closeWDSDialogToPerform = S),
-      (l.getWDSDialogOpenCount = R),
-      (l.isWDSDialogOpen = L),
-      (l.noteDialogClosed = E),
-      (l.openWDSDialog = k),
-      (l.openWDSDialogWithLifetime = I),
-      (l.registerDialogManager = T),
-      (l.subscribeToWDSDialogOpenState = D),
-      (l.takeOpenedDialogPresentationContext = x));
+    function S(e) {
+      try {
+        o("WALogger")
+          .ERROR(
+            u ||
+              (u = babelHelpers.taggedTemplateLiteralLoose([
+                "[WDS] closeWDSDialogThen callback threw",
+              ])),
+          )
+          .catching(r("getErrorSafe")(e))
+          .sendLogs("wds-dialog-after-exit-error");
+      } catch (e) {}
+    }
+    var R = C(o("WDSDialogDismissRegistry").defaultWDSDialogDismissRegistry),
+      L = R.captureWDSDialogRequestCheckpoint,
+      E = R.closeWDSChildDialog,
+      k = R.closeWDSDialog,
+      I = R.closeWDSDialogThen,
+      T = R.closeWDSDialogToPerform,
+      D = R.getWDSDialogOpenCount,
+      x = R.isWDSDialogOpen,
+      $ = R.noteDialogClosed,
+      P = R.openWDSChildDialog,
+      N = R.openWDSDialog,
+      M = R.openWDSDialogWithLifetime,
+      w = R.registerDialogManager,
+      A = R.subscribeToWDSDialogOpenState,
+      F = R.takeOpenedDialogPresentationContext;
+    ((l.DIALOG_EXIT_ANIMATION_DURATION = c),
+      (l.WDS_DIALOG_OVERLAY_SELECTOR = d),
+      (l.getWDSDialogContentContainer = _),
+      (l.getWDSDialogFocusFallback = f),
+      (l.isWDSDialogFocusPlaceholder = g),
+      (l.createWDSDialogBridge = C),
+      (l.defaultWDSDialogBridge = R),
+      (l.captureWDSDialogRequestCheckpoint = L),
+      (l.closeWDSChildDialog = E),
+      (l.closeWDSDialog = k),
+      (l.closeWDSDialogThen = I),
+      (l.closeWDSDialogToPerform = T),
+      (l.getWDSDialogOpenCount = D),
+      (l.isWDSDialogOpen = x),
+      (l.noteDialogClosed = $),
+      (l.openWDSChildDialog = P),
+      (l.openWDSDialog = N),
+      (l.openWDSDialogWithLifetime = M),
+      (l.registerDialogManager = w),
+      (l.subscribeToWDSDialogOpenState = A),
+      (l.takeOpenedDialogPresentationContext = F));
   },
   98,
 );

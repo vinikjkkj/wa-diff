@@ -6,6 +6,7 @@ __d(
     "WAWebAdvSyncDeviceListApi",
     "WAWebAuraRingtonePlayback",
     "WAWebBackendApi",
+    "WAWebCallScreeningJourneyLogger",
     "WAWebEnvironment",
     "WAWebLidMigrationUtils",
     "WAWebSendMsgDatabaseJob",
@@ -777,6 +778,11 @@ __d(
                 .catching(r("getErrorSafe")(e))
                 .sendLogs("voip-screening-voicemail-malformed");
             }
+          },
+          onCallScreeningJourneyStep: function (t) {
+            o(
+              "WAWebCallScreeningJourneyLogger",
+            ).CallScreeningJourneyLogger.onNativeStep(t);
           },
         },
         parsers: r("WAWebWindowsNativeVoipParsers"),

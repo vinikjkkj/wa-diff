@@ -5,7 +5,7 @@ __d(
     "WAWebMediaDataUtils",
     "WAWebMediaObject",
     "WAWebMediaStore",
-    "WAWebMmsMediaTypes",
+    "WAWebMmsMsgMediaType",
     "isStringNullOrEmpty",
   ],
   function (t, n, r, o, a, i, l) {
@@ -22,7 +22,7 @@ __d(
           (h(
             e.filehash,
             o("WAWebMediaDataUtils").shouldUseLruMediaStore(
-              o("WAWebMmsMediaTypes").getMsgMediaType(t),
+              o("WAWebMmsMsgMediaType").getMsgMediaType(t),
             ),
           ),
           e.delete()));

@@ -1,12 +1,11 @@
 __d(
   "MAIBAHostSendLoggerContext",
-  ["react"],
+  ["err", "react"],
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e,
-      s = e || (e = o("react")),
-      u = e.createContext,
-      c = [
+      s = (e || (e = o("react"))).createContext,
+      u = [
         "before_commit",
         "client_context_end",
         "client_context_start",
@@ -18,51 +17,50 @@ __d(
         "send_started",
         "v3_ack",
       ],
-      d = u(null);
-    function m(e, t) {
+      c = s(null);
+    function d(e, t) {
       var n = null,
-        r = function (r, o) {
+        o = function (r, o) {
           (o === void 0 && (o = {}),
             n != null &&
               t(babelHelpers.extends({}, n, { fields: o, type: r })));
         };
       return babelHelpers.extends({}, e, {
         logBeforeCommitMutation: function (n) {
-          (e.logBeforeCommitMutation(n), r("before_commit"));
+          (e.logBeforeCommitMutation(n), o("before_commit"));
         },
-        logCompleteResponseReceived: function (n, o) {
-          (e.logCompleteResponseReceived(n, o),
-            r("complete_response_received"));
+        logCompleteResponseReceived: function (n, r) {
+          (e.logCompleteResponseReceived(n, r),
+            o("complete_response_received"));
         },
         logFirstMutationResponse: function (n) {
-          (e.logFirstMutationResponse(n), r("first_response"));
+          (e.logFirstMutationResponse(n), o("first_response"));
         },
-        logGetClientContextEnd: function (n, o) {
-          (e.logGetClientContextEnd(n, o),
-            r("client_context_end", { fallback_reason: o != null ? o : null }));
+        logGetClientContextEnd: function (n, r) {
+          (e.logGetClientContextEnd(n, r),
+            o("client_context_end", { fallback_reason: r != null ? r : null }));
         },
         logGetClientContextStart: function (n) {
-          (e.logGetClientContextStart(n), r("client_context_start"));
+          (e.logGetClientContextStart(n), o("client_context_start"));
         },
         logMutationCancelled: function (n) {
-          (e.logMutationCancelled(n), r("mutation_cancelled"));
+          (e.logMutationCancelled(n), o("mutation_cancelled"));
         },
-        logMutationComplete: function (n, o, a, i) {
-          (e.logMutationComplete(n, o, a, i),
-            r("mutation_complete", {
-              outcome: o != null ? o : "SUCCESS",
+        logMutationComplete: function (n, r, a, i) {
+          (e.logMutationComplete(n, r, a, i),
+            o("mutation_complete", {
+              outcome: r != null ? r : "SUCCESS",
               reason: a != null ? a : null,
               wait_for_display: i === !0,
             }));
         },
-        logMutationError: function (n, o) {
-          (e.logMutationError(n, o),
-            r("mutation_error", {
-              error_message: n.message,
-              error_name: n.name,
-            }));
+        logMutationError: function (n, a) {
+          var t = r("err")("");
+          ((t.name = n.name),
+            e.logMutationError(t, a),
+            o("mutation_error", { error_name: n.name }));
         },
-        logSendMessageStart: function (o) {
+        logSendMessageStart: function (r) {
           var t,
             a,
             i,
@@ -70,43 +68,43 @@ __d(
             s,
             u,
             c,
-            d = e.logSendMessageStart(o);
+            d = e.logSendMessageStart(r);
           return (
             (n = {
-              externalConversationId: o.externalConversationId,
-              offlineThreadingId: o.offlineThreadingId,
+              externalConversationId: r.externalConversationId,
+              offlineThreadingId: r.offlineThreadingId,
             }),
-            r("send_started", {
-              contains_attachment: o.containsAttachment,
-              contains_quote: o.quoteData != null,
-              entrypoint: o.entrypoint != null ? o.entrypoint : null,
-              is_sent_from_out_of_chat: o.isSentFromOutOfChat,
-              is_v3_flow: o.isV3Flow === !0,
-              message_length: o.message.length,
-              message_type: (t = o.messageType) != null ? t : null,
+            o("send_started", {
+              contains_attachment: r.containsAttachment,
+              contains_quote: r.quoteData != null,
+              entrypoint: r.entrypoint != null ? r.entrypoint : null,
+              is_sent_from_out_of_chat: r.isSentFromOutOfChat,
+              is_v3_flow: r.isV3Flow === !0,
+              message_length: r.message.length,
+              message_type: (t = r.messageType) != null ? t : null,
               originating_mid_chat_prompt_bot_response_id:
-                (a = o.originatingMidChatPromptBotResponseId) != null
+                (a = r.originatingMidChatPromptBotResponseId) != null
                   ? a
                   : null,
-              prompt_id: (i = o.promptId) != null ? i : null,
-              prompt_index: (l = o.promptIndex) != null ? l : null,
-              prompt_source: (s = o.promptSource) != null ? s : null,
+              prompt_id: (i = r.promptId) != null ? i : null,
+              prompt_index: (l = r.promptIndex) != null ? l : null,
+              prompt_source: (s = r.promptSource) != null ? s : null,
               quote_from_page:
-                ((u = o.quoteData) == null ? void 0 : u.source) === "FROM_PAGE",
+                ((u = r.quoteData) == null ? void 0 : u.source) === "FROM_PAGE",
               send_message_version:
-                (c = o.sendMessageVersion) != null ? c : null,
+                (c = r.sendMessageVersion) != null ? c : null,
             }),
             d
           );
         },
         logV3MutationAck: function (n) {
-          (e.logV3MutationAck(n), r("v3_ack"));
+          (e.logV3MutationAck(n), o("v3_ack"));
         },
       });
     }
-    ((l.MAIBA_HOST_SEND_EVENT_TYPES = c),
-      (l.MAIBAHostSendLoggerContext = d),
-      (l.withMAIBAHostSendLogger = m));
+    ((l.MAIBA_HOST_SEND_EVENT_TYPES = u),
+      (l.MAIBAHostSendLoggerContext = c),
+      (l.withMAIBAHostSendLogger = d));
   },
   98,
 );

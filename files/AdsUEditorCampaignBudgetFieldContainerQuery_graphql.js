@@ -43,6 +43,9 @@ __d(
     "CombinedCampaign-resolvers",
     "relay-runtime/experimental",
     "CombinedCampaign____relay_model_instance.graphql",
+    "CombinedCampaign-draft_fragment_id-resolver",
+    "relay-runtime/experimental",
+    "CombinedCampaign____relay_model_instance.graphql",
     "CombinedCampaign-resolvers",
     "relay-runtime/experimental",
     "CombinedCampaign____relay_model_instance.graphql",
@@ -958,6 +961,25 @@ __d(
                                 !0,
                               ),
                               path: "selected_ad_account.combined_campaigns.budget_scaling_extra_budget",
+                            },
+                            {
+                              alias: null,
+                              args: null,
+                              fragment: s,
+                              kind: "RelayLiveResolver",
+                              name: "draft_fragment_id",
+                              resolverModule: n(
+                                "relay-runtime/experimental",
+                              ).resolverDataInjector(
+                                n(
+                                  "CombinedCampaign____relay_model_instance.graphql",
+                                ),
+                                n("CombinedCampaign-draft_fragment_id-resolver")
+                                  .draft_fragment_id,
+                                "__relay_model_instance",
+                                !0,
+                              ),
+                              path: "selected_ad_account.combined_campaigns.draft_fragment_id",
                             },
                             {
                               alias: null,
@@ -2933,6 +2955,14 @@ __d(
                             },
                             {
                               name: "budget_scaling_extra_budget_safe_value_str",
+                              args: null,
+                              fragment: N,
+                              kind: "RelayResolver",
+                              storageKey: null,
+                              isOutputType: !0,
+                            },
+                            {
+                              name: "draft_fragment_id",
                               args: null,
                               fragment: N,
                               kind: "RelayResolver",

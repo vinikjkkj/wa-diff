@@ -7,6 +7,7 @@ __d(
     "WAWebFrontendChatGetters",
     "WAWebMediaGatingUtils",
     "WAWebMmsMediaTypes",
+    "WAWebMmsMsgMediaType",
     "WAWebMsgGetters",
     "WAWebMsgType",
     "WAWebSendMsgResultAction",
@@ -33,7 +34,7 @@ __d(
               .CHAT_PERSONAL;
     }
     function c(e) {
-      var t = o("WAWebMmsMediaTypes").getMsgMediaType(e);
+      var t = o("WAWebMmsMsgMediaType").getMsgMediaType(e);
       return t === o("WAWebMmsMediaTypes").MEDIA_TYPES.DOCUMENT;
     }
     var d = [
@@ -41,7 +42,7 @@ __d(
       o("WAWebMmsMediaTypes").MEDIA_TYPES.IMAGE,
     ];
     function m(e) {
-      var t = o("WAWebMmsMediaTypes").getMsgMediaType(e);
+      var t = o("WAWebMmsMsgMediaType").getMsgMediaType(e);
       return d.includes(t);
     }
     function p(e) {

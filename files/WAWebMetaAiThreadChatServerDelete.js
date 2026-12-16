@@ -3,6 +3,7 @@ __d(
   [
     "WALogger",
     "WAWebABProps",
+    "WAWebBotJourneyLogger",
     "WAWebBotProduct",
     "WAWebMetaAiThreadServerDeleteJob",
     "WAWebPersistBotProfiles",
@@ -12,7 +13,11 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e, s;
     async function u(e, t) {
-      (await d(t)) && (await m(e));
+      (await d(t)) &&
+        (o("WAWebBotJourneyLogger").BotJourneyLogger.clearBotMetricsEntryPoint(
+          e,
+        ),
+        await m(e));
     }
     function c(e) {
       if (!e.isFbidBot()) return null;

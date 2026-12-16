@@ -158,10 +158,7 @@ __d(
                 o(
                   "WAWebMarkBroadcastSenderKeyRotateForUser",
                 ).markBroadcastSenderKeyRotateForUser(g),
-                (!y ||
-                  o(
-                    "WAWebAeaRollout",
-                  ).shouldAeaRefetchOfflineIdentityChange()) &&
+                (!y || o("WAWebAeaRollout").isAeaMonitoringEnabled()) &&
                   o("WAWebManageE2ESessionsJob")
                     .ensureE2ESessions({
                       identityChanged: !0,

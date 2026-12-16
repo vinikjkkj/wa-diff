@@ -111,8 +111,8 @@ __d(
       var n = new Set();
       return (
         e.forEach(function (e) {
-          var t = e.id.isRegularUser()
-            ? o("WAWebLidMigrationUtils").toUserLid(e.id)
+          var t = e.isRegularUser()
+            ? o("WAWebLidMigrationUtils").toUserLid(e)
             : null;
           t != null && n.add(t.user);
         }),

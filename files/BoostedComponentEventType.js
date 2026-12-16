@@ -963,6 +963,7 @@ __d(
       DRAFT_COUNTRY_CURRENCY_MISMATCH_EXCEPTION:
         "draft_country_currency_mismatch_exception",
       DRAFT_PUBLISH_SUCCESS: "draft_publish_success",
+      DRAFT_EXPEDITE_ELIGIBLE: "draft_expedite_eligible",
       MAIBA_DRAFT_VALIDATION_FAILURE: "maiba_draft_validation_failure",
       MAIBA_DRAFT_VALIDATION_SUCCESS: "maiba_draft_validation_success",
       MAIBA_CHAT_OPEN: "maiba_chat_open",

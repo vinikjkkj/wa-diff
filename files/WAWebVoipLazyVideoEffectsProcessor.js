@@ -2,6 +2,7 @@ __d(
   "WAWebVoipLazyVideoEffectsProcessor",
   [
     "JSResourceForInteraction",
+    "WACustomError",
     "WALogger",
     "WAPromiseTimeout",
     "WAWebUserPrefsVoip",
@@ -17,14 +18,23 @@ __d(
       d = 1e4,
       m = null,
       p = !1,
-      _ = "none",
-      f = -1 / 0,
-      g = -1 / 0,
-      h = {
+      _ = !1,
+      f = !1,
+      g = !1,
+      h = !1,
+      y = -1 / 0,
+      C = -1 / 0,
+      b = {
         shouldProcess: function () {
           if (m != null) return m.shouldProcess();
           var e = self.performance.now();
-          return ((g = e), !p && e - f >= s && ((f = e), b() && C()), !1);
+          return (
+            (C = e),
+            !p &&
+              e - y >= s &&
+              ((y = e), R() ? S({ isPreload: !1 }) : (_ = !1)),
+            !1
+          );
         },
         process: function (t) {
           return m != null ? m.process(t) : Promise.resolve(t);
@@ -38,38 +48,45 @@ __d(
           (e = m) == null || e.recordCallStart();
         },
       };
-    function y() {
-      m == null && !p && C();
+    function v() {
+      m == null && !p && !h && S({ isPreload: !0 });
     }
-    function C() {
-      var t = r("JSResourceForInteraction")(
+    function S(t) {
+      var n = t.isPreload,
+        a = r("JSResourceForInteraction")(
           "WAWebVoipVideoEffectsProcessor",
         ).__setRef("WAWebVoipLazyVideoEffectsProcessor"),
-        n = t.getModuleIfRequired();
-      if (n != null) {
-        m = n.videoEffectsProcessor;
+        i = a.getModuleIfRequired();
+      if (i != null) {
+        ((m = i.videoEffectsProcessor), (_ = !1), (g = !1), (h = !1));
         return;
       }
-      if (_ !== "none") {
-        S();
+      if (!n && (_ || g)) {
+        E();
         return;
       }
       ((p = !0),
         o("WAPromiseTimeout")
-          .promiseTimeout(t.load(), c)
+          .promiseTimeout(a.load(), c)
           .catch(async function (e) {
-            var n = await o(
+            var t = await o(
               "WAWebVoipWaitForRequiredModule",
-            ).waitForRequiredModule(t, d);
-            if (n == null) throw e;
-            return n;
+            ).waitForRequiredModule(a, d);
+            if (t == null) throw e;
+            return t;
           })
           .then(function (e) {
-            m = e.videoEffectsProcessor;
+            ((m = e.videoEffectsProcessor),
+              (p = !1),
+              (_ = !1),
+              (g = !1),
+              (h = !1));
           })
           .catch(function (t) {
-            ((p = !1),
-              (_ = "unreported"),
+            ((p = !1), (h = !0));
+            var n = t instanceof o("WACustomError").TimeoutError;
+            if (
+              (n || (g = !0),
               o("WALogger")
                 .ERROR(
                   e ||
@@ -81,12 +98,16 @@ __d(
                 .sendLogs("voip-effects-processor-load-failed", {
                   sampling: 0.1,
                 }),
-              self.performance.now() - g <= u && S());
+              !!R())
+            ) {
+              var a = self.performance.now() - C <= u;
+              (n && !a) || ((_ = !0), a && E());
+            }
           }));
     }
-    function b() {
+    function R() {
       var e,
-        t = v(),
+        t = L(),
         n =
           t != null
             ? t.isVideoEffectsRequested()
@@ -99,19 +120,23 @@ __d(
         ? e
         : !0;
     }
-    function v() {
+    function L() {
       return r("JSResourceForInteraction")("WAWebVoipVideoEffectsState")
         .__setRef("WAWebVoipLazyVideoEffectsProcessor")
         .getModuleIfRequired();
     }
-    function S() {
-      var e = v();
+    function E() {
+      var e = L();
       e == null ||
-        !b() ||
-        (e.stopVideoEffects("start_error", { isRepeat: _ === "reported" }),
-        (_ = "reported"));
+        !R() ||
+        ((_ = !1),
+        e.stopVideoEffects("start_error", {
+          detail: "stopped_start_error_chunk_load",
+          isRepeat: f,
+        }),
+        (f = !0));
     }
-    ((l.lazyVideoEffectsProcessor = h), (l.preloadVideoEffectsProcessor = y));
+    ((l.lazyVideoEffectsProcessor = b), (l.preloadVideoEffectsProcessor = v));
   },
   98,
 );

@@ -2,6 +2,7 @@ __d(
   "WAWebParticipantPickerDirectoryUtils",
   [
     "WAWebApiContact",
+    "WAWebContactCollection",
     "WAWebOrgGroupContactPolicy",
     "WAWebOrgTimelock",
     "WAWebParticipantPickerContactUtils",
@@ -13,7 +14,16 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     function e(e, t, n, r) {
-      return [].concat(r ? n : t, e);
+      return [].concat(
+        (r ? n : t).flatMap(function (e) {
+          var t;
+          return (t = o("WAWebContactCollection").ContactCollection.get(e)) !=
+            null
+            ? t
+            : [];
+        }),
+        e,
+      );
     }
     function s(e, t) {
       return t
@@ -61,7 +71,7 @@ __d(
             separateContacts: e.separateContacts,
             people: e.people,
             directoryContacts: e.directoryContacts,
-            participants: e.participants,
+            participantIds: e.participantIds,
             selectedOutContactIds: e.selectedOutContactIds,
             allowOutContacts: e.allowOutContacts,
             canSelectUnknown: e.canSelectUnknown && !e.unknownAlreadySelected,
@@ -99,7 +109,7 @@ __d(
       return !n ||
         o(
           "WAWebParticipantPickerContactUtils",
-        ).findSelectedParticipantPickerContactForWid(t, e.lid) != null
+        ).findSelectedParticipantPickerContact(t, e.lid) != null
         ? !1
         : !f(e.lid, r).allowed;
     }
@@ -107,7 +117,7 @@ __d(
       var t = e.directoryContact,
         n = e.isBusy,
         r = e.isDirectoryRecipientAllowed,
-        o = e.participants,
+        o = e.participantIds,
         a = e.retainSelected,
         i = e.selectedCount,
         l = e.selectionSizeLimit;
@@ -116,7 +126,7 @@ __d(
             directoryContact: t,
             isBusy: n,
             isDirectoryRecipientAllowed: r,
-            participants: o,
+            participantIds: o,
             selectedCount: i,
             selectionSizeLimit: l,
           })
@@ -128,9 +138,9 @@ __d(
         if (
           ((typeof n == "object" && n !== null) || typeof n == "function") &&
           n.kind === "remove" &&
-          "contact" in n
+          "contactId" in n
         ) {
-          var r = n.contact;
+          var r = n.contactId;
           t.onRemove(r);
           break e;
         }
@@ -175,7 +185,7 @@ __d(
           directoryContact: n,
           isBusy: e.isBusy,
           isDirectoryRecipientAllowed: e.isDirectoryRecipientAllowed,
-          participants: e.participants,
+          participantIds: e.participantIds,
           retainSelected: e.retainSelected,
           selectedCount: e.getSelectedCount(),
           selectionSizeLimit: e.selectionSizeLimit,
@@ -205,13 +215,13 @@ __d(
         n = e.directoryContact,
         r = e.isBusy,
         a = e.isDirectoryRecipientAllowed,
-        i = e.participants,
+        i = e.participantIds,
         l = e.selectedCount,
         s = e.selectionSizeLimit,
         u = o(
           "WAWebParticipantPickerContactUtils",
-        ).findSelectedParticipantPickerContactForWid(i, n.lid);
-      if (u != null) return { kind: "remove", contact: u };
+        ).findSelectedParticipantPickerContact(i, n.lid);
+      if (u != null) return { kind: "remove", contactId: u };
       if (r || k(n.lid)) return { kind: "none" };
       var c = f(n.lid, a);
       if (!c.allowed) return { kind: "none" };
@@ -230,7 +240,7 @@ __d(
         !n ||
         (o(
           "WAWebParticipantPickerContactUtils",
-        ).findSelectedParticipantPickerContactForWid(t, e) == null &&
+        ).findSelectedParticipantPickerContact(t, e) == null &&
           !k(e))
       );
     }

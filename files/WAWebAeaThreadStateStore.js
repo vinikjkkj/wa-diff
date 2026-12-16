@@ -56,7 +56,7 @@ __d(
     }
     async function y(e, t, n) {
       var r,
-        a = await A(e),
+        a = await F(e),
         i = a.accountState,
         l = a.identityKey;
       return (l != null ? l : null) !==
@@ -99,12 +99,12 @@ __d(
       )
         return !1;
       var d = o("WAWebLidMigrationUtils").toUserLidOrThrow(e);
-      return T(d, async function () {
-        if (s) return D(d, t, !0, !l);
+      return D(d, async function () {
+        if (s) return x(d, t, !0, !l);
         var e = await h(d);
         return t === o("WAWebAeaAccountState").AeaAccountState.E2EE && e == null
           ? !0
-          : D(
+          : x(
               d,
               t,
               c &&
@@ -122,7 +122,7 @@ __d(
           !o("WAWebAeaRollout").isAeaMonitoringEnabled()
         )
           return null;
-        var n = await A(o("WAWebLidMigrationUtils").toUserLidOrThrow(t)),
+        var n = await F(o("WAWebLidMigrationUtils").toUserLidOrThrow(t)),
           a = n.accountState;
         if (!o("WAWebAeaAccountState").isAeaNonE2eeAccountState(a)) return null;
         var i = await o("WAWebAeaAccountCategory").readAeaAccountGates(t),
@@ -152,7 +152,7 @@ __d(
         return null;
       try {
         var t = o("WAWebLidMigrationUtils").toUserLidOrThrow(e);
-        return await T(t, async function () {
+        return await D(t, async function () {
           var n = await h(t);
           if (n != null)
             return o("WAWebAeaAccountState").isAeaNonE2eeAccountState(n.state)
@@ -164,7 +164,7 @@ __d(
                 }
               : null;
           var r = await v(e);
-          return r != null && (await D(t, r.state, !1, !1)) ? r : null;
+          return r != null && (await x(t, r.state, !1, !1)) ? r : null;
         });
       } catch (e) {
         return (
@@ -190,7 +190,16 @@ __d(
         n = t[0];
       return n != null;
     }
-    function L(e, t, n) {
+    async function L(e) {
+      var t = o("WAWebLidMigrationUtils").toUserLid(e);
+      if (t == null) return !1;
+      var n = await o(
+          "WAWebGetChatRecordByAccountLid",
+        ).getChatRecordByAccountLid(t),
+        r = n[0];
+      return (r == null ? void 0 : r.aeaThreadState) == null;
+    }
+    function E(e, t, n) {
       b(e, t, n).catch(function (e) {
         o("WALogger")
           .WARN(
@@ -203,19 +212,19 @@ __d(
           .sendLogs("aea-thread-state-write-fail");
       });
     }
-    async function E(e, t, n) {
+    async function k(e, t, n) {
       var r = n === void 0 ? {} : n,
         a = r.shouldDisclose,
         i = a === void 0 ? !0 : a;
       if (!o("WAWebAeaAccountCategory").isAeaBotAccount(e)) {
         var l = o("WAWebLidMigrationUtils").toUserLidOrThrow(e);
-        k(await h(l), t) ||
+        I(await h(l), t) ||
           ((await o("WAWebAeaAccountCategory").isAeaReceiveEnabledForAccount(
             e,
           )) &&
-            (await T(l, async function () {
+            (await D(l, async function () {
               var e = await h(l);
-              if (!k(e, t)) {
+              if (!I(e, t)) {
                 if (e != null && e.cooldownRemainingMs > 0) {
                   (o("WALogger").LOG(
                     c ||
@@ -238,7 +247,7 @@ __d(
                     ));
                   return;
                 }
-                var n = await A(l),
+                var n = await F(l),
                   r = n.accountState;
                 if (
                   t === o("WAWebAeaAccountState").AeaAccountState.E2EE &&
@@ -258,23 +267,23 @@ __d(
                   );
                   return;
                 }
-                (await D(l, t, !1, i)) &&
+                (await x(l, t, !1, i)) &&
                   o("WAWebAeaTelemetry").reportAeaUnsignedThreadUpdate(t);
               }
             })));
       }
     }
-    function k(e, t) {
+    function I(e, t) {
       return (
         (e == null ? void 0 : e.state) === t ||
         (e == null && t === o("WAWebAeaAccountState").AeaAccountState.E2EE)
       );
     }
-    var I = new (o("WAPromiseQueue").PromiseQueueMap)();
-    function T(e, t) {
-      return I.enqueue(e.toString(), t);
+    var T = new (o("WAPromiseQueue").PromiseQueueMap)();
+    function D(e, t) {
+      return T.enqueue(e.toString(), t);
     }
-    async function D(e, t, n, a) {
+    async function x(e, t, n, a) {
       a === void 0 && (a = !0);
       var i = await o(
           "WAWebGetChatRecordByAccountLid",
@@ -287,7 +296,7 @@ __d(
       return (
         n &&
           ((c.aeaCooldownStartedAtMs = Date.now()),
-          (c.aeaCooldownIdentityKey = (await A(e)).identityKey)),
+          (c.aeaCooldownIdentityKey = (await F(e)).identityKey)),
         u || (c.aeaDisclosedThreadState = null),
         await o("WAWebSchemaChat").getChatTable().merge(l.id, c),
         o("WAWebBackendApi").frontendFireAndForget("chatCollectionUpdate", {
@@ -309,7 +318,7 @@ __d(
         ),
         u &&
           a &&
-          x(e).catch(function (e) {
+          $(e).catch(function (e) {
             o("WALogger")
               .WARN(
                 p ||
@@ -323,15 +332,15 @@ __d(
         !0
       );
     }
-    function x(e, t) {
+    function $(e, t) {
       if (o("WAWebAeaAccountCategory").isAeaBotAccount(e))
         return Promise.resolve();
       var n = o("WAWebLidMigrationUtils").toUserLidOrThrow(e);
-      return T(n, function () {
-        return $(n, t);
+      return D(n, function () {
+        return P(n, t);
       });
     }
-    async function $(e, t) {
+    async function P(e, t) {
       var n = await o(
           "WAWebGetChatRecordByAccountLid",
         ).getChatRecordByAccountLid(e),
@@ -358,7 +367,7 @@ __d(
           var l = await o(
             "WAWebApiVerifiedBusinessName",
           ).getVerifiedBusinessNameRecordLidAware(e);
-          if (await w(e, l)) {
+          if (await A(e, l)) {
             a.aeaDisclosedThreadState != null &&
               (await o("WAWebSchemaChat")
                 .getChatTable()
@@ -367,7 +376,7 @@ __d(
           }
           if (a.aeaDisclosedThreadState !== String(i)) {
             var s = o("WAWebWidFactory").createWid(a.id),
-              u = P(s, i, l);
+              u = N(s, i, l);
             if (u != null) {
               var c = u.id.toString();
               if (
@@ -395,13 +404,13 @@ __d(
                 e.toLogString(),
                 i,
               ),
-                await M(a.id, i));
+                await w(a.id, i));
             }
           }
         }
       }
     }
-    function P(e, t, n) {
+    function N(e, t, n) {
       return (n == null ? void 0 : n.isSmb) !== !0 &&
         (n == null ? void 0 : n.isApi) !== !0
         ? o("WAWebContactSystemMsg").genNonE2ENotificationMsg(
@@ -422,17 +431,17 @@ __d(
               "biz_privacy_mode_to_fb",
             );
     }
-    async function N(e, t, n) {
+    async function M(e, t, n) {
       try {
         var a = o("WAWebLidMigrationUtils").toUserLidOrThrow(e);
-        await T(a, async function () {
+        await D(a, async function () {
           var e = await o(
               "WAWebGetChatRecordByAccountLid",
             ).getChatRecordByAccountLid(a),
             r = e[0];
           r != null &&
             (await o("WAWebSchemaMessage").getMessageTable().get(n)) != null &&
-            (await M(r.id, t));
+            (await w(r.id, t));
         });
       } catch (e) {
         o("WALogger")
@@ -446,7 +455,7 @@ __d(
           .sendLogs("aea-non-e2ee-disclosure-record-fail");
       }
     }
-    async function M(e, t) {
+    async function w(e, t) {
       try {
         await o("WAWebSchemaChat")
           .getChatTable()
@@ -463,7 +472,7 @@ __d(
           .sendLogs("aea-non-e2ee-disclosure-record-fail");
       }
     }
-    async function w(e, t) {
+    async function A(e, t) {
       var n = await Promise.all([
           o("WAWebAeaAdvState").readAeaAdvState(e),
           o("WAWebApiContact").getContactRecord(e),
@@ -481,7 +490,7 @@ __d(
         );
       return i != null && o("WAWebAeaAccountState").isAeaNonE2eeAccountState(i);
     }
-    async function A(e) {
+    async function F(e) {
       var t = await o(
           "WAWebAeaIdentityChangeBaseline",
         ).readAeaStoredAccountAfterIdentityChange(e),
@@ -495,10 +504,11 @@ __d(
       (l.readNewChatNonE2eeState = v),
       (l.settleNewChatNonE2eeState = S),
       (l.hasAeaThreadStateChat = R),
-      (l.updateAeaThreadStateInBackground = L),
-      (l.updateAeaThreadStateFromUnsignedSource = E),
-      (l.ensureAeaNonE2eeDisclosure = x),
-      (l.recordAeaNewChatDisclosure = N));
+      (l.hasNoAeaThreadState = L),
+      (l.updateAeaThreadStateInBackground = E),
+      (l.updateAeaThreadStateFromUnsignedSource = k),
+      (l.ensureAeaNonE2eeDisclosure = $),
+      (l.recordAeaNewChatDisclosure = M));
   },
   98,
 );

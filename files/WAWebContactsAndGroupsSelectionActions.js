@@ -25,6 +25,8 @@ __d(
     "WAWebUsernameTypes",
     "WAWebWamEnumFavoritesUpdateEntryPoint",
     "WAWebWidFactory",
+    "WDSIconIcInfo.react",
+    "WDSToastImperativeHost",
     "compactMap",
     "getErrorSafe",
     "react",
@@ -93,11 +95,13 @@ __d(
         ).openListsEditorForChatsFromContactsAndGroups(t);
         var n = e.length - t.length;
         n > 0 &&
-          o("WAWebToastManager").ToastManager.open(
-            d.jsx(o("WAWebToast.react").Toast, {
-              msg: s._(/*BTDS*/ "", [s._plural(n, "count")]),
-            }),
-          );
+          o("WDSToastImperativeHost").showWDSToast({
+            testid: "toast-body",
+            align: "start",
+            type: "default",
+            Icon: r("WDSIconIcInfo.react"),
+            message: s._(/*BTDS*/ "", [s._plural(n, "count")]),
+          });
       }
     }
     function y(e) {
@@ -208,7 +212,9 @@ __d(
         ),
         o("WAWebModalManager").ModalManager.open(
           d.jsx(o("WAWebSendContactsModalLoadable").SendContactsModalLoadable, {
-            contacts: n,
+            contactIds: n.map(function (e) {
+              return e.id;
+            }),
             onContactsSent: function (n) {
               n != null && t();
             },

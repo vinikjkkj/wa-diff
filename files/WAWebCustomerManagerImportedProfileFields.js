@@ -10,10 +10,8 @@ __d(
   function (t, n, r, o, a, i, l) {
     function e(e) {
       return {
-        acquisitionSource: c(e),
-        address: o(
-          "WAWebCustomerManagerImportTemplateUtils",
-        ).readCustomerManagerImportColumn(e, "address"),
+        acquisitionSource: p(e),
+        address: c(e, "address"),
         birthday: o(
           "WAWebCustomerManagerImportDateParsingUtils",
         ).readValidCustomerManagerImportDate(
@@ -22,26 +20,36 @@ __d(
           ).readCustomerManagerImportColumn(e, "birthday"),
           "birthday",
         ),
-        email: s(e),
-        leadStage: u(e),
-        lastOrderDescription: o(
-          "WAWebCustomerManagerImportTemplateUtils",
-        ).readCustomerManagerImportColumn(e, "lastOrder"),
+        email: d(e),
+        leadStage: m(e),
+        lastOrderDescription: c(e, "lastOrder"),
       };
     }
-    function s(e) {
+    var s =
+      /^[\s\u200E\u200F\u061C\u202A-\u202E\u2066-\u2069]+|[\s\u200E\u200F\u061C\u202A-\u202E\u2066-\u2069]+$/g;
+    function u(e) {
+      return e.replace(s, "");
+    }
+    function c(e, t) {
+      var n = o(
+          "WAWebCustomerManagerImportTemplateUtils",
+        ).readCustomerManagerImportColumn(e, t),
+        r = n != null ? u(n) : null;
+      return r != null && r !== "" ? r : null;
+    }
+    function d(e) {
       var t,
         n =
-          (t = o(
-            "WAWebCustomerManagerImportTemplateUtils",
-          ).readCustomerManagerImportColumn(e, "email")) != null
+          (t = o("WAWebCustomerManagerImportEmailWarnings").readImportEmail(
+            e,
+          )) != null
             ? t
             : "";
       return o("WAWebCustomerManagerImportEmailWarnings").isValidImportEmail(n)
         ? n
         : "";
     }
-    function u(e) {
+    function m(e) {
       var t = o(
         "WAWebCustomerManagerImportTemplateUtils",
       ).readCustomerManagerImportColumn(e, "leadStage");
@@ -49,7 +57,7 @@ __d(
         ? o("WAWebLeadStageNames").getLeadStageFromName(t)
         : null;
     }
-    function c(e) {
+    function p(e) {
       var t = o(
         "WAWebCustomerManagerImportTemplateUtils",
       ).readCustomerManagerImportColumn(e, "acquisitionSource");
@@ -59,7 +67,8 @@ __d(
           ).getProfileAcquisitionSourceIdFromLabel(t)
         : null;
     }
-    l.readImportedCustomerProfileFields = e;
+    ((l.readImportedCustomerProfileFields = e),
+      (l.stripEdgeMarksAndSpaces = u));
   },
   98,
 );

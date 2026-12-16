@@ -1,9 +1,9 @@
 __d(
   "WAWebCustomerManagerListSort",
   [
-    "WAWebBizLabelUtils",
     "WAWebContactCollection",
     "WAWebContactGetters",
+    "WAWebCustomerContactResolver",
     "WAWebCustomerManagerChatResolver",
     "WAWebCustomerManagerContactName",
     "WAWebCustomerManagerCustomFieldDisplay",
@@ -11,7 +11,6 @@ __d(
     "WAWebCustomerProfileAcquisitionSourceNames",
     "WAWebFrontendContactGetters",
     "WAWebLabelCollection",
-    "WAWebListItemParentType",
     "WAWebUsernameGatingUtils",
   ],
   function (t, n, r, o, a, i, l) {
@@ -240,19 +239,17 @@ __d(
       return n != null && n !== "" ? n : null;
     }
     function E(e) {
-      var t = e.acquisitionSource;
-      if (t == null) return null;
-      var n = o(
-        "WAWebCustomerProfileAcquisitionSourceNames",
-      ).getProfileAcquisitionSourceLabel(t);
-      return n != null ? String(n) : null;
+      return String(
+        o(
+          "WAWebCustomerProfileAcquisitionSourceNames",
+        ).getAcquisitionSourceCellLabel(e.acquisitionSource),
+      );
     }
     function k(e) {
       var t,
         n,
-        r = o("WAWebBizLabelUtils").getLabelsForModelAnyAddressingMode(
+        r = o("WAWebCustomerContactResolver").resolveCustomerLabelIds(
           String(e.chatJid),
-          o("WAWebListItemParentType").LabelItemParentType.Chat,
         );
       return r.length === 0
         ? null

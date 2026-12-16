@@ -5,8 +5,6 @@ __d(
     "WALogger",
     "WAWebBoolFunc",
     "WAWebCallCollection",
-    "WAWebToast.react",
-    "WAWebToastManager",
     "WAWebVoipCallTransferEntryPointStore",
     "WAWebVoipSignalingEnums",
     "WAWebVoipStackInterface",
@@ -15,18 +13,11 @@ __d(
     "WAWebVoipWaCallEnums",
     "WDSToastImperativeHost",
     "getErrorSafe",
-    "react",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
-    var e,
-      u,
-      c,
-      d,
-      m,
-      p,
-      _ = p || (p = o("react"));
-    async function f(t) {
+    var e, u, c, d, m;
+    async function p(t) {
       var n,
         a = t.failure,
         i = t.rootCallCreatorJid,
@@ -42,13 +33,13 @@ __d(
           c,
         ) === l
       )
-        (b(l),
-          await g(c, a),
+        (y(l),
+          await _(c, a),
           o("WAWebVoipUiManager").closeAllVoipWindows({
             callEnded: !0,
             surveyInteracted: !1,
           }));
-      else if (C(l))
+      else if (h(l))
         (o("WALogger").LOG(
           e ||
             (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -61,7 +52,7 @@ __d(
             "WAWebVoipTransferredCallRegistry",
           ).markTransferredCallFailedForRoot(l),
           r("WAWebCallCollection").setPendingCallTransferLobby(null),
-          (await h(a, y)) &&
+          (await f(a, g)) &&
             o("WAWebVoipUiManager").closeAllVoipWindows({
               callEnded: !0,
               surveyInteracted: !1,
@@ -77,9 +68,9 @@ __d(
         );
         return;
       }
-      s ? S() : v();
+      s ? b() : C();
     }
-    async function g(e, t) {
+    async function _(e, t) {
       (o("WAWebVoipTransferredCallRegistry").markTransferredCallFailed(e),
         o("WALogger").LOG(
           c ||
@@ -89,9 +80,9 @@ __d(
             ])),
           t,
         ),
-        await h(t));
+        await f(t));
     }
-    async function h(e, t) {
+    async function f(e, t) {
       if ((t === void 0 && (t = o("WAWebBoolFunc").returnTrue), !t()))
         return !1;
       var n = e === o("WAWebVoipWaCallEnums").CallTransferFailure.Timeout;
@@ -128,33 +119,28 @@ __d(
       }
       return !0;
     }
-    function y() {
+    function g() {
       return (
         r("WAWebCallCollection").activeCall == null &&
         r("WAWebCallCollection").pendingOutgoingCall == null &&
         r("WAWebCallCollection").pendingCallLink == null
       );
     }
-    function C(e) {
+    function h(e) {
       var t = r("WAWebCallCollection").pendingCallTransferLobby;
       return (
         (t == null ? void 0 : t.isJoining) === !0 &&
         t.entryPoint.rootCallId === e
       );
     }
-    function b(e) {
+    function y(e) {
       var t;
       ((t = r("WAWebCallCollection").pendingCallTransferLobby) == null
         ? void 0
         : t.entryPoint.rootCallId) === e &&
         r("WAWebCallCollection").setPendingCallTransferLobby(null);
     }
-    function v() {
-      o("WAWebToastManager").ToastManager.open(
-        _.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
-      );
-    }
-    function S() {
+    function C() {
       o("WDSToastImperativeHost").showWDSToast({
         testid: "toast-body",
         align: "start",
@@ -162,8 +148,16 @@ __d(
         message: s._(/*BTDS*/ ""),
       });
     }
-    ((l.handleCallTransferFailed = f),
-      (l.showCallTransferCouldNotConnectToast = v));
+    function b() {
+      o("WDSToastImperativeHost").showWDSToast({
+        testid: "toast-body",
+        align: "start",
+        type: "error",
+        message: s._(/*BTDS*/ ""),
+      });
+    }
+    ((l.handleCallTransferFailed = p),
+      (l.showCallTransferCouldNotConnectToast = C));
   },
   226,
 );

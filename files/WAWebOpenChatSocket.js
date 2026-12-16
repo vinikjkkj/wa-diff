@@ -13,7 +13,6 @@ __d(
     "WAWebABProps",
     "WAWebAppCommsCloseReason",
     "WAWebCommonSocketPlatformDetails",
-    "WAWebCoreActionsODS",
     "WAWebCryptoCurve25519",
     "WAWebEphemeralKeyPairPrefetch",
     "WAWebGetClientPayloadForLogin",
@@ -22,6 +21,7 @@ __d(
     "WAWebNoiseInfoWorkerCompatible",
     "WAWebOfflineResumeHandshakeLogging",
     "WAWebOpenSocket",
+    "WAWebPageLoadErrorODS",
     "WAWebPageLoadLogging",
     "WAWebParseCertificateChain",
     "WAWebProcessCertificate",
@@ -529,8 +529,8 @@ __d(
                 ])),
             )
             .tags("launch-socket-chat", "handshake"),
-          o("WAWebCoreActionsODS").logPageLoadErrorForcedLogout(),
-          o("WAWebCoreActionsODS").logSessionForcedLogout(),
+          o("WAWebPageLoadErrorODS").logPageLoadErrorForcedLogout(),
+          o("WAWebPageLoadErrorODS").logSessionForcedLogout(),
           await o("WAWebSocketLogoutJob").socketLogout(),
           r("nullthrows")(d, "Unexpected null: noiseData")));
       var m = r("nullthrows")(d).staticKeyPair;

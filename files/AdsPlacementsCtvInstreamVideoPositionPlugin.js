@@ -7,6 +7,7 @@ __d(
     "AdsAPIObjectives",
     "AdsAPITargetFields",
     "AdsBuyingTypes",
+    "AdsCTVSwitchRestrictionUtils",
     "AdsCTVUtils",
     "AdsCampaignCtvInstreamVideoPositionValidator",
     "AdsCampaignPlacementAddDataActionFlux",
@@ -88,13 +89,15 @@ __d(
           );
         },
         isInactiveByDefault: function (t) {
-          return (
-            t.spec == null ||
-            !o("AdsPlacementAPISpecReaderUtils").isActiveDevicePlatform(
-              t.spec,
-              r("AdsAPIDevicePlatform").CONNECTED_TV,
-            )
-          );
+          return o("AdsCTVUtils").isCTVBetaEnabled()
+            ? o("AdsCTVSwitchRestrictionUtils").getCTVSettingIncompatibilities(
+                t,
+              ).length > 0
+            : t.spec == null ||
+                !o("AdsPlacementAPISpecReaderUtils").isActiveDevicePlatform(
+                  t.spec,
+                  r("AdsAPIDevicePlatform").CONNECTED_TV,
+                );
         },
         adsetValidators: [r("AdsCampaignCtvInstreamVideoPositionValidator")],
         getPreviews: function (t) {

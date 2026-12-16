@@ -18,7 +18,7 @@ __d(
     function s() {
       return (
         o("WAWebMobilePlatforms").isSMB() &&
-        w(
+        M(
           "wa_native_ads_web_creation_rollout",
           "wa_native_ads_web_creation_dummy",
         )
@@ -51,13 +51,13 @@ __d(
     function p() {
       return !o("WAWebMobilePlatforms").isSMB() || !m()
         ? !1
-        : w(
+        : M(
             "wa_native_ads_web_add_media_rollout",
             "wa_native_ads_web_add_media_dummy",
           );
     }
     function _() {
-      return w(
+      return M(
         "ctwa_web_native_ads_catalog_media_enabled",
         "ctwa_web_native_ads_catalog_media_enabled_dummy",
       );
@@ -77,7 +77,7 @@ __d(
     function C() {
       return !h() || !(e() || s())
         ? !1
-        : w(
+        : M(
             "ctwa_web_native_ads_status_boost_enabled",
             "ctwa_web_native_ads_status_boost_enabled_dummy",
           );
@@ -91,7 +91,7 @@ __d(
     function S() {
       return !o("WAWebMobilePlatforms").isSMB() || !r("justknobx")._("5914")
         ? !1
-        : w(
+        : M(
             "wa_native_ads_web_advertise_badge_enabled",
             "wa_native_ads_web_advertise_badge_dummy_enabled",
           );
@@ -132,21 +132,18 @@ __d(
     function T() {
       return (
         o("WAWebMobilePlatforms").isSMB() &&
-        w(
+        M(
           "ctwa_smb_h2_2026_ofs_migration_enabled",
           "ctwa_smb_h2_2026_ofs_migration_dummy_enabled",
         )
       );
     }
     function D() {
-      return r("justknobx")._("458");
-    }
-    function x() {
       return o("WAWebABProps").getABPropConfigValue(
         "ctwa_web_native_ads_sabr_enabled",
       );
     }
-    function $() {
+    function x() {
       return (
         o("WAWebMobilePlatforms").isSMB() &&
         o("WAWebABProps").getABPropConfigValue(
@@ -154,19 +151,19 @@ __d(
         )
       );
     }
-    function P() {
+    function $() {
       return (
         o("WAWebMobilePlatforms").isSMB() &&
-        (x() ||
+        (D() ||
           o("WAWebABProps").getABPropConfigValue(
             "ctwa_web_native_ads_budget_recommendation_enabled",
           ))
       );
     }
-    function N() {
-      return x() || r("justknobx")._("1666");
+    function P() {
+      return D() || r("justknobx")._("1666");
     }
-    function M() {
+    function N() {
       var e = o("WAWebABProps")
         .getABPropConfigValue("ctwa_native_ads_inline_notice_modules")
         .split(",");
@@ -174,7 +171,7 @@ __d(
         return e.trim();
       });
     }
-    function w(e, t) {
+    function M(e, t) {
       var n = o("WAWebABProps").getABPropConfigValue(e),
         r = o("WAWebABProps").getABPropConfigValue(t);
       return n && r;
@@ -200,12 +197,11 @@ __d(
       (l.nativeAdsCreationHawkToolEnabled = k),
       (l.nativeAdsCreationTargetingModalHawkToolEnabled = I),
       (l.nativeAdsOfsForecastEnabled = T),
-      (l.sendRunContinuouslyEnabled = D),
-      (l.tempSabrQABackdoor = x),
-      (l.ctwaSabrEnabled = $),
-      (l.ctwaBudgetRecommendationEnabled = P),
-      (l.inlineNoticePartitionEnabled = N),
-      (l.ctwaInlineNoticeModules = M));
+      (l.tempSabrQABackdoor = D),
+      (l.ctwaSabrEnabled = x),
+      (l.ctwaBudgetRecommendationEnabled = $),
+      (l.inlineNoticePartitionEnabled = P),
+      (l.ctwaInlineNoticeModules = N));
   },
   98,
 );

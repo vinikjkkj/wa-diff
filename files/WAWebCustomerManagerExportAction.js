@@ -77,6 +77,7 @@ __d(
                   function (e) {
                     return r.hiddenColumnKeys.has(e);
                   },
+                  s,
                 ),
           p = o("WAWebCustomerManagerExportColumns").getExportHeaders(m),
           _ = c.map(function (e) {

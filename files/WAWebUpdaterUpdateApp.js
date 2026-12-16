@@ -3,21 +3,16 @@ __d(
   [
     "fbt",
     "WALogger",
-    "WAWebToast.react",
-    "WAWebToastManager",
     "WAWebUpdater",
     "WAWebUpdaterDownloadStateType",
     "WDSIconIcDownload.react",
+    "WDSIconIcInfo.react",
     "WDSToastImperativeHost",
-    "react",
   ],
   function (t, n, r, o, a, i, l, s) {
-    var e,
-      u,
-      c,
-      d = c || (c = o("react"));
+    var e, u;
     window.updater = o("WAWebUpdater").Updater;
-    async function m() {
+    async function c() {
       o("WDSToastImperativeHost").showWDSToast({
         testid: "toast-body",
         align: "start",
@@ -34,9 +29,13 @@ __d(
                 "Got unsupported message but no newer release found",
               ])),
           ),
-          o("WAWebToastManager").ToastManager.open(
-            d.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
-          ))
+          o("WDSToastImperativeHost").showWDSToast({
+            testid: "toast-body",
+            align: "start",
+            type: "default",
+            Icon: r("WDSIconIcInfo.react"),
+            message: s._(/*BTDS*/ ""),
+          }))
         : t ===
             o("WAWebUpdaterDownloadStateType").DownloadState.UPDATE_DOWNLOADED
           ? await o("WAWebUpdater").Updater.restart()
@@ -47,7 +46,7 @@ __d(
                 ])),
             );
     }
-    l.updateApp = m;
+    l.updateApp = c;
   },
   226,
 );

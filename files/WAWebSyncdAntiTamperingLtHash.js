@@ -53,10 +53,8 @@ __d(
         l = 0;
       if (
         (i.map(function (e) {
-          var t = e.collection,
-            n = e.ltHash,
-            r = e.mutations;
-          l += r.length;
+          var t = e.mutations;
+          l += t.length;
         }),
         a !== void 0 && l > a)
       )

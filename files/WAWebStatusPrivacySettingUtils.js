@@ -5,18 +5,13 @@ __d(
     "WALogger",
     "WAWebStatusCustomListUtils",
     "WAWebStatusPrivacySettingAction",
-    "WAWebToast.react",
-    "WAWebToastManager",
     "WAWebUserPrefsStatusType",
+    "WDSToastImperativeHost",
     "getErrorSafe",
-    "react",
   ],
   function (t, n, r, o, a, i, l, s) {
-    var e,
-      u,
-      c,
-      d = c || (c = o("react"));
-    async function m(t, n, a, i) {
+    var e, u;
+    async function c(t, n, a, i) {
       try {
         (await o("WAWebStatusPrivacySettingAction").setStatusPrivacyContact(),
           t(
@@ -39,12 +34,15 @@ __d(
           .sendLogs(
             "PrivacySettingsStatusPostDrawer:failed to set privacy settings",
           ),
-          o("WAWebToastManager").ToastManager.open(
-            d.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
-          ));
+          o("WDSToastImperativeHost").showWDSToast({
+            testid: "toast-body",
+            align: "start",
+            type: "error",
+            message: s._(/*BTDS*/ ""),
+          }));
       }
     }
-    function p(e, t, n, a, i) {
+    function d(e, t, n, a, i) {
       if (a == null) {
         o("WAWebStatusPrivacySettingAction")
           .getStatusPrivacySetting()
@@ -72,7 +70,7 @@ __d(
         ).updateStatusCloseFriendsList(a, i),
       });
     }
-    ((l.handleContactClick = m), (l.handleCloseFriendsConfirm = p));
+    ((l.handleContactClick = c), (l.handleCloseFriendsConfirm = d));
   },
   226,
 );

@@ -357,6 +357,7 @@ __d(
             l10nBodyTextInstance: o(
               "WAWebFormatLinkNotification",
             ).formatLinkNotification({
+              asString: !1,
               author: c,
               clickable: a,
               subject: S,

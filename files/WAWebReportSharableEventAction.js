@@ -15,6 +15,7 @@ __d(
     "WDSDialogBridge",
     "WDSText.react",
     "WDSTextualLink.react",
+    "WDSToastImperativeHost",
     "react",
   ],
   function (t, n, r, o, a, i, l, s) {
@@ -128,9 +129,12 @@ __d(
             : o(
                 "WAWebSharableEventInviteeUserJourneyLogger",
               ).logSharableEventInviteeReportFailed(e, n, t),
-          o("WAWebToastManager").ToastManager.open(
-            u.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
-          ),
+          o("WDSToastImperativeHost").showWDSToast({
+            testid: "toast-body",
+            align: "start",
+            type: "error",
+            message: s._(/*BTDS*/ ""),
+          }),
           !1
         );
       }

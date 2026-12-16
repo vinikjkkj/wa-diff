@@ -468,34 +468,30 @@ __d(
       }
     }
     function h(e) {
-      var t = e.to;
-      if (t != null) {
-        if (!o("WAWebBotUtils").isMetaAiBot(t)) {
-          var n;
-          return (n = o(
+      var t,
+        n = e.to;
+      if (n != null) {
+        if (!o("WAWebBotUtils").isMetaAiBot(n)) {
+          var r;
+          return (r = o(
             "WAWebBotJourneyLogger",
-          ).BotJourneyLogger.getThreadBotMetricsMetadata(t)) != null
-            ? n
-            : C(e, { chatId: t });
+          ).BotJourneyLogger.getThreadBotMetricsMetadata(n)) != null
+            ? r
+            : y(e, { chatId: n });
         }
-        var r = o("WAWebBotJourneyLogger").BotJourneyLogger.getDestinationId(),
-          a = y(t);
-        return r != null && a != null
-          ? { destinationId: r, destinationEntryPoint: a }
-          : C(e, { chatId: t, chatOpenEntryPoint: a, destinationId: r });
+        var a = o("WAWebBotJourneyLogger").BotJourneyLogger.getDestinationId(),
+          i =
+            (t = o(
+              "WAWebBotJourneyLogger",
+            ).BotJourneyLogger.getBotMetricsEntryPoint(n)) != null
+              ? t
+              : void 0;
+        return a != null && i != null
+          ? { destinationId: a, destinationEntryPoint: i }
+          : y(e, { chatId: n, chatOpenEntryPoint: i, destinationId: a });
       }
     }
-    function y(e) {
-      var t = o(
-        "WAWebBotJourneyLogger",
-      ).BotJourneyLogger.getBotMetricsEntryPoint(e);
-      if (t == null) {
-        var n = o("WAWebBotJourneyLogger").BotJourneyLogger.getEntryPoint();
-        n != null && (t = m(n));
-      }
-      return t != null ? t : void 0;
-    }
-    function C(e, t) {
+    function y(e, t) {
       var n = t.chatId,
         a = t.chatOpenEntryPoint,
         i = t.destinationId;
@@ -520,7 +516,7 @@ __d(
           };
       }
     }
-    function b(e) {
+    function C(e) {
       return e == null
         ? "undefined"
         : e ===
@@ -558,7 +554,7 @@ __d(
                           );
                         })();
     }
-    var v =
+    var b =
       ((c = {}),
       (c[
         (d = o("WAWebWamEnumBotEntryPointType")).BOT_ENTRY_POINT_TYPE.WA_CHAT
@@ -622,11 +618,11 @@ __d(
         "AI_WEB_NAVIGATION_BAR"),
       (c[d.BOT_ENTRY_POINT_TYPE.AI_WEB_INTRO_PANEL] = "AI_WEB_INTRO_PANEL"),
       c);
-    function S(e) {
+    function v(e) {
       var t;
-      return e == null ? "undefined" : (t = v[e]) != null ? t : "undefined";
+      return e == null ? "undefined" : (t = b[e]) != null ? t : "undefined";
     }
-    function R(e) {
+    function S(e) {
       return e === o("WAWebWamEnumThreadActionTypes").THREAD_ACTION_TYPES.PIN
         ? "PIN"
         : e === o("WAWebWamEnumThreadActionTypes").THREAD_ACTION_TYPES.UNPIN
@@ -778,11 +774,11 @@ __d(
                                                                       );
                                                                     })();
     }
-    var L = null;
-    function E(e) {
+    var R = null;
+    function L(e) {
       var t;
       if (e == null) return "undefined";
-      if (L == null) {
+      if (R == null) {
         var n = new Map();
         for (var r of Object.entries(
           o("WAWebWamEnumChatFilterActionTypes").CHAT_FILTER_ACTION_TYPES,
@@ -791,9 +787,9 @@ __d(
             i = r[1];
           typeof i == "number" && n.set(i, a);
         }
-        L = n;
+        R = n;
       }
-      return (t = L.get(e)) != null ? t : String(e);
+      return (t = R.get(e)) != null ? t : String(e);
     }
     ((l.getBotMetricsEntryPointFromBotEntryPoint = m),
       (l.getBotMetricsEntryPointFromChatEntryPoint = p),
@@ -801,10 +797,10 @@ __d(
       (l.getBotEntryPoint = f),
       (l.resolveBotEntryPoint = g),
       (l.maybeGetBotMetricsMetadata = h),
-      (l.getMetaAiActionEntryPointName = b),
-      (l.getBotEntryPointTypeName = S),
-      (l.getThreadActionTypeName = R),
-      (l.getChatFilterActionTypeName = E));
+      (l.getMetaAiActionEntryPointName = C),
+      (l.getBotEntryPointTypeName = v),
+      (l.getThreadActionTypeName = S),
+      (l.getChatFilterActionTypeName = L));
   },
   98,
 );

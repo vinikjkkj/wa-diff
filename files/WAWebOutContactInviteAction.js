@@ -25,6 +25,7 @@ __d(
     "WAWebToastManager",
     "WAWebWidFactory",
     "WAWebWidToJid",
+    "WDSToastImperativeHost",
     "getErrorSafe",
     "react",
   ],
@@ -383,9 +384,12 @@ __d(
             ])),
           e,
         ),
-          o("WAWebToastManager").ToastManager.open(
-            $.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
-          ),
+          o("WDSToastImperativeHost").showWDSToast({
+            testid: "toast-body",
+            align: "start",
+            type: "error",
+            message: s._(/*BTDS*/ ""),
+          }),
           (u = String(e)),
           (i = o("WAWebOutContactInviteUtils").getInviteMessageText()));
       }

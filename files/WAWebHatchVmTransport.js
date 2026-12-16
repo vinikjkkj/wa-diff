@@ -569,6 +569,10 @@ __d(
         "/api/wallet/payment-verification/callback",
       WALLET_PAYMENT_VERIFICATION_START:
         "/api/wallet/payment-verification/start",
+      WALLET_PREFERENCE: function (t) {
+        return l("/wallet/preference", { approval_id: t });
+      },
+      WALLET_PREFERENCE_SAVE: "/wallet/preference",
       WORKSPACE_DELETE: "/fs/delete",
       WORKSPACE_LIBRARY: "/fs/library",
       WORKSPACE_RAW: function (t) {

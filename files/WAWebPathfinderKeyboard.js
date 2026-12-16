@@ -4,6 +4,7 @@ __d(
     "WAWebAppPortalContainers",
     "WAWebPathfinderAccountToken",
     "WAWebPathfinderEditKey",
+    "WAWebPathfinderEditingEndScreen",
     "WAWebPathfinderEditingStartBinding",
     "WAWebPathfinderFieldEmptiness",
     "WAWebPathfinderHealthReporter",
@@ -11,6 +12,7 @@ __d(
     "WAWebPathfinderHeldBackSurface",
     "WAWebPathfinderLogger",
     "WAWebPathfinderScreenName",
+    "WAWebPathfinderTopSurface",
     "WAWebUnifiedSession",
     "justknobx",
   ],
@@ -178,7 +180,11 @@ __d(
         }
         var r = o("WAWebPathfinderEditKey").getStableEditKey(t);
         if (r != null && !N(t, r)) {
-          ((f = r), (C = y++), h.set(t, C), (g = T(t)));
+          ((f = r),
+            o("WAWebPathfinderEditingEndScreen").beginEditStart(r),
+            (C = y++),
+            h.set(t, C),
+            (g = T(t)));
           var a = {
             eventType: "BEGIN_EDITING",
             heldBackSurface: g,
@@ -201,11 +207,19 @@ __d(
         ? ((e.screenName = o(
             "WAWebPathfinderScreenName",
           ).getEditingScreenName()),
-          o("WAWebPathfinderLogger").emitPathfinderEvent(e))
+          o("WAWebPathfinderEditingEndScreen").recordEditStart(
+            e,
+            o("WAWebPathfinderTopSurface").getTopSurfaceId(),
+            o("WAWebPathfinderLogger").emitPathfinderEvent(e),
+          ))
         : ((e.accountTokenAtCapture = o(
             "WAWebPathfinderAccountToken",
           ).getPathfinderCaptureAccountToken()),
-          o("WAWebPathfinderEditingStartBinding").deferEditingStart(e, w));
+          o("WAWebPathfinderEditingStartBinding").deferEditingStart(
+            e,
+            w,
+            o("WAWebPathfinderEditingEndScreen").recordEditStart,
+          ));
     }
     function w(e, t) {
       f === e && (g != null || (g = t));
@@ -231,21 +245,23 @@ __d(
             ? f
             : o("WAWebPathfinderEditKey").getStableEditKey(t);
         if (n == null) {
-          f = null;
+          ((f = null), o("WAWebPathfinderEditingEndScreen").clearEditStart());
           return;
         }
         if (f === n) {
-          var r = g;
+          var r = g,
+            a = o("WAWebPathfinderEditingEndScreen").getEditingEndScreenName(r);
           ((f = null),
             (C = null),
             (g = null),
+            o("WAWebPathfinderEditingEndScreen").clearEditStart(),
             o("WAWebPathfinderLogger").emitPathfinderEvent({
               eventType: "END_EDITING",
               heldBackSurface: r,
               isInputEmpty: o("WAWebPathfinderFieldEmptiness").getLoggedIsEmpty(
                 t,
               ),
-              screenName: o("WAWebPathfinderScreenName").getEditingScreenName(),
+              screenName: a,
               targetTrackingId: n,
               timestampMs: Date.now(),
             }));

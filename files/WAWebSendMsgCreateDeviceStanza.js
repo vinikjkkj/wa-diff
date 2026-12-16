@@ -305,6 +305,8 @@ __d(
           D,
           j,
           U,
+          void 0,
+          h.type === "group" ? h.identityKey : void 0,
         ),
         X = Q.ciphertext,
         Y = Q.type,

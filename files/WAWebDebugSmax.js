@@ -5,17 +5,23 @@ __d(
     "use strict";
     async function e(e) {
       var t,
-        n = e.mockFilePath,
-        o = e.mockName,
-        a = e.response,
-        i = e.variables,
-        l = await r("JSResourceForInteraction")("WAWebCommsE2ESmaxMockInjector")
+        n = e.failClosedOnOutgoingError,
+        o = e.mockFilePath,
+        a = e.mockName,
+        i = e.response,
+        l = e.variables,
+        s = await r("JSResourceForInteraction")("WAWebCommsE2ESmaxMockInjector")
           .__setRef("WAWebDebugSmax")
           .load(),
-        s = l,
-        u = a == null ? {} : ((t = {}), (t[o] = a), t);
-      (await s.init({ mockFilePaths: [n], responseMap: u, variables: i }),
-        s.start(o));
+        u = s,
+        c = i == null ? {} : ((t = {}), (t[a] = i), t);
+      (await u.init({
+        failClosedOnOutgoingError: n,
+        mockFilePaths: [o],
+        responseMap: c,
+        variables: l,
+      }),
+        u.start(a));
     }
     e.doc = "Initialize a smax runner instance in debug";
     async function s() {

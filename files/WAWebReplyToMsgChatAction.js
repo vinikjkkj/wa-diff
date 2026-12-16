@@ -12,6 +12,7 @@ __d(
     "WAWebFrontendMsgGetters",
     "WAWebGroupAgentOneToOneContact",
     "WAWebMsgModelUtils",
+    "WAWebPathfinderQuotedMessage",
     "nullthrows",
   ],
   function (t, n, r, o, a, i, l) {
@@ -55,6 +56,9 @@ __d(
                 ]);
               },
             }),
+            o(
+              "WAWebPathfinderQuotedMessage",
+            ).recordPathfinderQuotedMessageAdded(i, e, "reply_privately"),
             (i.composeQuotedMsg = o("WAWebMsgModelUtils").createMsgSnapshot(e)),
             o("WAWebFrontendMsgGetters").getChat(e) &&
               (i.composeQuotedMsgRemoteJid = o(

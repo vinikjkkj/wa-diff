@@ -13,7 +13,6 @@ __d(
     "WAWebWidFactory",
     "cr:17537",
     "cr:35113",
-    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     var e = new (r("WADeprecatedWapParser"))(
@@ -77,42 +76,41 @@ __d(
         throw new (o("WAWebBackendErrors").ServerStatusCodeError)(d.errorCode);
     }
     function u(e) {
-      var t = r("justknobx")._("9175"),
-        n = e.map(function (e) {
-          return { user: e, wireWid: c(e.wid, t) };
-        });
+      var t = e.map(function (e) {
+        return { user: e, wireWid: c(e.wid) };
+      });
       if (
-        n.every(function (e) {
+        t.every(function (e) {
           var t = e.user,
             n = e.wireWid;
           return n.equals(t.wid);
         })
       )
         return { wireUsers: e, requestedEntries: null };
-      var o = n.some(function (e) {
+      var n = t.some(function (e) {
           var t = e.wireWid;
           return d(t);
         }),
-        a = n.some(function (e) {
+        r = t.some(function (e) {
           var t = e.wireWid;
           return m(t);
         });
-      if (o && a) return { wireUsers: e, requestedEntries: null };
-      var i = new Map(),
-        l = [];
-      for (var s of n) {
-        var u = s.user,
-          p = s.wireWid,
-          _ = p.toString();
-        l.push({ wid: u.wid, wireKey: _ });
-        var f = i.get(_);
-        f != null
-          ? f.tag !== u.tag && (f.tag = void 0)
-          : i.set(_, { wid: p, tag: u.tag });
+      if (n && r) return { wireUsers: e, requestedEntries: null };
+      var o = new Map(),
+        a = [];
+      for (var i of t) {
+        var l = i.user,
+          s = i.wireWid,
+          u = s.toString();
+        a.push({ wid: l.wid, wireKey: u });
+        var p = o.get(u);
+        p != null
+          ? p.tag !== l.tag && (p.tag = void 0)
+          : o.set(u, { wid: s, tag: l.tag });
       }
-      return { wireUsers: Array.from(i.values()), requestedEntries: l };
+      return { wireUsers: Array.from(o.values()), requestedEntries: a };
     }
-    function c(e, t) {
+    function c(e) {
       if (e.isHosted()) return e;
       if (!e.isRegularUserPn())
         return (
@@ -122,16 +120,14 @@ __d(
           e
         );
       if (o("WAWebUserUtils").isMePnUser(e)) {
-        var r;
-        return t && (r = o("WAWebUserUtils").getMaybeMeLidUser()) != null
-          ? r
-          : e;
+        var t;
+        return (t = o("WAWebUserUtils").getMaybeMeLidUser()) != null ? t : e;
       }
-      var a = o("WAWebApiContact").getCurrentLid(
+      var r = o("WAWebApiContact").getCurrentLid(
         o("WAWebWidFactory").asUserWidOrThrow(e),
       );
-      return a != null
-        ? a
+      return r != null
+        ? r
         : (n("cr:35113") == null ||
             n("cr:35113").incr("web.biz_profile.peer_pn_fallback.unmapped"),
           e);

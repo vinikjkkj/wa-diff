@@ -57,6 +57,8 @@ __d(
       GROUP_REVOKE_PARTICIPANT_INVITE:
         "armadillo_group_revoke_participant_invite",
       GROUP_SKS_INVALID: "armadillo_group_sks_invalid",
+      GROUP_SKS_IDENTITY_CHANGE_CUTOFF:
+        "armadillo_group_sks_identity_change_cutoff",
       GROUP_SET_MEMBER_ADD_MODE: "armadillo_group_set_member_add_mode",
       GROUP_JOIN: "armadillo_group_join",
       GROUP_SET_SUBJECT: "armadillo_group_set_subject",

@@ -233,18 +233,21 @@ __d(
         : r("fbs")._(/*BTDS*/ "").toString();
     }
     var J = m(
-        function (e) {
-          var t = e[0],
-            n = e[1];
-          if (!t.isRegularUser()) return !1;
-          if (t.isLid()) return n;
-          var r = o("WAWebLidMigrationUtils").toUserLid(t),
-            a = r != null ? (c == null ? void 0 : c.get(r)) : null;
-          return a != null && a.isUsernameContact;
-        },
-        [o("WAWebContactGetters").getId, F],
-      ),
-      Z = m(
+      function (e) {
+        var t = e[0],
+          n = e[1];
+        return Z(t, n);
+      },
+      [o("WAWebContactGetters").getId, F],
+    );
+    function Z(e, t) {
+      if (!e.isRegularUser()) return !1;
+      if (e.isLid()) return t;
+      var n = o("WAWebLidMigrationUtils").toUserLid(e),
+        r = n != null ? (c == null ? void 0 : c.get(n)) : null;
+      return r != null && r.isUsernameContact;
+    }
+    var ee = m(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -257,15 +260,15 @@ __d(
           J,
         ],
       ),
-      ee = m(
+      te = m(
         function (e) {
           var t = e[0],
             n = e[1];
           return t && !n;
         },
-        [Z, J],
+        [ee, J],
       ),
-      te = m(
+      ne = m(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -281,12 +284,12 @@ __d(
               ))
           );
         },
-        [o("WAWebContactGetters").getIsBusiness, ee, b, w],
+        [o("WAWebContactGetters").getIsBusiness, te, b, w],
       ),
-      ne = p("orgMemberName"),
-      re = p("orgPrimaryId"),
-      oe = p("orgPrimaryTag"),
-      ae = m(
+      re = p("orgMemberName"),
+      oe = p("orgPrimaryId"),
+      ae = p("orgPrimaryTag"),
+      ie = m(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -301,7 +304,7 @@ __d(
           o("WAWebContactGetters").getVerifiedName,
         ],
       ),
-      ie = m(
+      le = m(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -318,31 +321,23 @@ __d(
               : n;
         },
         [
+          oe,
           re,
-          ne,
           o("WAWebContactGetters").getPushname,
-          Z,
-          ae,
+          ee,
+          ie,
           o("WAWebContactGetters").getIsBusiness,
         ],
       ),
-      le = p("directoryName"),
-      se = m(
+      se = p("directoryName"),
+      ue = m(
         function (e) {
           var t = e[0],
             n = e[1],
             o = e[2];
           return n || o || r("isStringNullOrEmpty")(t) ? null : t;
         },
-        [le, Z, ae],
-      ),
-      ue = m(
-        function (e) {
-          var t = e[0],
-            n = e[1];
-          return t != null ? t : n;
-        },
-        [se, ie],
+        [se, ee, ie],
       ),
       ce = m(
         function (e) {
@@ -350,10 +345,18 @@ __d(
             n = e[1];
           return t != null ? t : n;
         },
-        [se, ne],
+        [ue, le],
       ),
-      de = p("orgMemberFirstName"),
-      me = m(
+      de = m(
+        function (e) {
+          var t = e[0],
+            n = e[1];
+          return t != null ? t : n;
+        },
+        [ue, re],
+      ),
+      me = p("orgMemberFirstName"),
+      pe = m(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -367,16 +370,16 @@ __d(
           }
           return r("isStringNullOrEmpty")(a) ? n : a;
         },
-        [o("WAWebContactGetters").getShortName, ue, ce, de],
+        [o("WAWebContactGetters").getShortName, ce, de, me],
       ),
-      pe = m(
+      _e = m(
         function (e) {
           var t = e[0];
           return (t == null ? void 0 : t.isAuthorizedAgent) === !0;
         },
         [E],
       ),
-      _e = m(
+      fe = m(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -388,10 +391,10 @@ __d(
         [
           o("WAWebContactGetters").getIsBusiness,
           o("WAWebContactGetters").getVerifiedLevel,
-          Z,
+          ee,
         ],
       ),
-      fe = m(
+      ge = m(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -410,29 +413,29 @@ __d(
         [
           o("WAWebContactGetters").getName,
           o("WAWebContactGetters").getNotifyName,
-          _e,
+          fe,
           o("WAWebContactGetters").getVerifiedName,
           o("WAWebContactGetters").getVerifiedLevel,
-          pe,
+          _e,
         ],
       ),
-      ge = m(
+      he = m(
         function (e) {
           var t = e[0],
             n = e[1];
           return n != null ? n : t;
         },
-        [fe, ue],
+        [ge, ce],
       ),
-      he = Ce(ge),
-      ye = m(
+      ye = be(he),
+      Ce = m(
         function (e) {
           var t = e[0];
           return t.displayName;
         },
-        [Ce(fe)],
+        [be(ge)],
       );
-    function Ce(e) {
+    function be(e) {
       return m(
         function (e) {
           var t = e[0],
@@ -469,21 +472,21 @@ __d(
         ],
       );
     }
-    var be = m(
+    var ve = m(
         function (e) {
           var t = e[0];
           return t.displayName;
         },
-        [he],
+        [ye],
       ),
-      ve = m(
+      Se = m(
         function (e) {
           var t = e[0];
           return t.type;
         },
-        [he],
+        [ye],
       ),
-      Se = m(
+      Re = m(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -530,14 +533,14 @@ __d(
           v,
         ],
       ),
-      Re = m(
+      Le = m(
         function (e) {
           var t = e[0];
           return t != null ? t.displayName : null;
         },
-        [Se],
+        [Re],
       ),
-      Le = m(
+      Ee = m(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -592,22 +595,22 @@ __d(
           v,
         ],
       ),
-      Ee = Ae(Le),
-      ke = m(
+      ke = Fe(Ee),
+      Ie = m(
+        function (e) {
+          var t = e[0];
+          return t.displayName;
+        },
+        [ke],
+      ),
+      Te = m(
         function (e) {
           var t = e[0];
           return t.displayName;
         },
         [Ee],
       ),
-      Ie = m(
-        function (e) {
-          var t = e[0];
-          return t.displayName;
-        },
-        [Le],
-      ),
-      Te = m(
+      De = m(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -625,29 +628,29 @@ __d(
           return { displayName: l && l.replace(/\s/g, " "), type: n.type };
         },
         [
-          me,
-          Ee,
+          pe,
+          ke,
           o("WAWebContactGetters").getId,
           o("WAWebContactGetters").getIsMe,
           v,
         ],
       ),
-      De = m(
+      xe = m(
         function (e) {
           var t = e[0];
           return t.displayName;
         },
-        [Te],
+        [De],
       ),
-      xe = Pe(me, Ee),
-      $e = m(
+      $e = Ne(pe, ke),
+      Pe = m(
         function (e) {
           var t = e[0];
           return t.displayName;
         },
-        [Pe(o("WAWebContactGetters").getShortName, Le)],
+        [Ne(o("WAWebContactGetters").getShortName, Ee)],
       );
-    function Pe(e, t) {
+    function Ne(e, t) {
       return m(
         function (e) {
           var t = e[0],
@@ -675,14 +678,14 @@ __d(
         ],
       );
     }
-    var Ne = m(
+    var Me = m(
         function (e) {
           var t = e[0];
           return t.displayName;
         },
-        [xe],
+        [$e],
       ),
-      Me = m(
+      we = m(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -726,8 +729,8 @@ __d(
           v,
         ],
       ),
-      we = Ae(Me);
-    function Ae(e) {
+      Ae = Fe(we);
+    function Fe(e) {
       return m(
         function (e) {
           var t = e[0],
@@ -744,17 +747,17 @@ __d(
                       .OPPOSITE_VISIBLE_IDENTIFICATION_TYPE.SAVED_CONTACT_NAME,
               };
         },
-        [e, ue, ce],
+        [e, ce, de],
       );
     }
-    var Fe = m(
+    var Oe = m(
         function (e) {
           var t = e[0];
           return t.displayName;
         },
-        [we],
+        [Ae],
       ),
-      Oe = m(
+      Be = m(
         function (e) {
           var t = e[0],
             n = e[1];
@@ -776,26 +779,18 @@ __d(
           o("WAWebContactGetters").getName,
           o("WAWebContactGetters").getPushname,
         ],
-      ),
-      Be = m(
-        function (e) {
-          var t = e[0],
-            n = e[1],
-            r = e[2],
-            o = e[3],
-            a = e[4];
-          return t && !!r && o && n !== r && !a.isBot();
-        },
-        [
-          o("WAWebContactGetters").getIsBusiness,
-          o("WAWebContactGetters").getName,
-          o("WAWebContactGetters").getVerifiedName,
-          Z,
-          o("WAWebContactGetters").getId,
-        ],
-      ),
-      We = /^[^0-9]+$/,
-      qe = m(
+      );
+    function We(e, t) {
+      var n = t.isBusiness,
+        r = t.isUser,
+        o = t.isUsernameContact,
+        a = t.name,
+        i = t.verifiedName,
+        l = !!(r && ((a != null && a.length) || Z(e, o)));
+      return n && !!i && l && a !== i && !e.isBot();
+    }
+    var qe = /^[^0-9]+$/,
+      Ue = m(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -811,7 +806,7 @@ __d(
           o("WAWebContactGetters").getVerifiedName,
         ],
       ),
-      Ue = m(
+      Ve = m(
         function (e) {
           var t = e[0],
             n = e[1],
@@ -821,7 +816,7 @@ __d(
           function s(e) {
             var t = e.toLowerCase(),
               n = r("WAWebAlphaRegex").exec(t);
-            if ((n && n.index === 0) || (n && We.test(t.slice(n.index)))) {
+            if ((n && n.index === 0) || (n && qe.test(t.slice(n.index)))) {
               var a = n[0],
                 i = o("WAWebL10NRemoveAccents").removeAccents(a);
               return o("WAWebContactComparator").getCollator().compare(i, a)
@@ -847,7 +842,7 @@ __d(
           o("WAWebContactGetters").getVerifiedName,
           o("WAWebContactGetters").getVerifiedLevel,
           o("WAWebContactGetters").getNotifyName,
-          ue,
+          ce,
         ],
       );
     ((l.getContactModelUnsafe = _),
@@ -885,37 +880,37 @@ __d(
       (l.getMaskedPhoneLid = Q),
       (l.getFormattedUsernameOrPhone = X),
       (l.getIsUsernameContact = J),
-      (l.getIsMyContact = Z),
-      (l.getIsPhoneNumberContact = ee),
-      (l.getIsPnSharedWithMe = te),
-      (l.getOrgMemberName = ne),
-      (l.getOrgPrimaryId = re),
-      (l.getOrgPrimaryTag = oe),
-      (l.getShownOrgMemberName = ie),
-      (l.getShownMemberName = ue),
-      (l.getMemberName = ce),
-      (l.getOrgMemberFirstName = de),
-      (l.getIsNonVerified = _e),
-      (l.getDisplayNameAndType = he),
-      (l.getContactDisplayName = ye),
-      (l.getDisplayName = be),
-      (l.getDisplayNameType = ve),
-      (l.getSearchName = Re),
-      (l.getContactFormattedNameAndType = Le),
-      (l.getFormattedNameAndType = Ee),
-      (l.getFormattedName = ke),
-      (l.getContactFormattedName = Ie),
-      (l.getFormattedShortNameWithNonBreakingSpaces = De),
-      (l.getFormattedShortNameAndType = xe),
-      (l.getContactFormattedShortName = $e),
-      (l.getFormattedShortName = Ne),
-      (l.getContactFormattedUserAndType = Me),
-      (l.getFormattedUserAndType = we),
-      (l.getFormattedUser = Fe),
-      (l.getFormattedSavedNameOrPushnameWithType = Oe),
-      (l.getShowBiz3pBotVerifiedNameAsSecondary = Be),
-      (l.getSearchVerifiedName = qe),
-      (l.getHeader = Ue));
+      (l.getIsMyContact = ee),
+      (l.getIsPhoneNumberContact = te),
+      (l.getIsPnSharedWithMe = ne),
+      (l.getOrgMemberName = re),
+      (l.getOrgPrimaryId = oe),
+      (l.getOrgPrimaryTag = ae),
+      (l.getShownOrgMemberName = le),
+      (l.getShownMemberName = ce),
+      (l.getMemberName = de),
+      (l.getOrgMemberFirstName = me),
+      (l.getIsNonVerified = fe),
+      (l.getDisplayNameAndType = ye),
+      (l.getContactDisplayName = Ce),
+      (l.getDisplayName = ve),
+      (l.getDisplayNameType = Se),
+      (l.getSearchName = Le),
+      (l.getContactFormattedNameAndType = Ee),
+      (l.getFormattedNameAndType = ke),
+      (l.getFormattedName = Ie),
+      (l.getContactFormattedName = Te),
+      (l.getFormattedShortNameWithNonBreakingSpaces = xe),
+      (l.getFormattedShortNameAndType = $e),
+      (l.getContactFormattedShortName = Pe),
+      (l.getFormattedShortName = Me),
+      (l.getContactFormattedUserAndType = we),
+      (l.getFormattedUserAndType = Ae),
+      (l.getFormattedUser = Oe),
+      (l.getFormattedSavedNameOrPushnameWithType = Be),
+      (l.shouldShowBiz3pBotVerifiedNameAsSecondary = We),
+      (l.getSearchVerifiedName = Ue),
+      (l.getHeader = Ve));
   },
   226,
 );

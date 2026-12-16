@@ -10,6 +10,7 @@ __d(
     "WAWebCustomerManagerLeadStageSyncJourneyLogger",
     "WAWebLazyLoadedRetriable",
     "WAWebLidMigrationUtils",
+    "WAWebPendingLeadRemovals",
     "WAWebWidFactory",
     "WAWebWidToJid",
     "getErrorSafe",
@@ -146,7 +147,11 @@ __d(
       v = new Map();
     function S(e) {
       var t;
-      if (((t = b.get(e)) != null ? t : 0) > 0) return !0;
+      if (
+        o("WAWebPendingLeadRemovals").hasPendingLeadRemoval() ||
+        ((t = b.get(e)) != null ? t : 0) > 0
+      )
+        return !0;
       var n = v.get(e);
       return n == null
         ? !1

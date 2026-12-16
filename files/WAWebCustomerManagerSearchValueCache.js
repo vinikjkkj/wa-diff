@@ -7,6 +7,7 @@ __d(
     "WAWebCustomerManagerChatResolver",
     "WAWebCustomerManagerDateFormatUtils",
     "WAWebCustomerManagerSearchValueMatcher",
+    "WAWebCustomerProfileAcquisitionSource",
     "WAWebCustomerProfileAcquisitionSourceNames",
     "WAWebL10NAccentFold",
     "WAWebLabelCollection",
@@ -51,13 +52,16 @@ __d(
               i.leadStage !== t.leadStage ||
               i.noteContent !== n
             ) {
-              var l =
-                  t.acquisitionSource == null
-                    ? null
-                    : o(
-                        "WAWebCustomerProfileAcquisitionSourceNames",
-                      ).getProfileAcquisitionSourceLabel(t.acquisitionSource),
-                s = o("WAWebLeadStage").getLeadStageFromNumber(t.leadStage);
+              var l,
+                s = o(
+                  "WAWebCustomerProfileAcquisitionSourceNames",
+                ).getProfileAcquisitionSourceLabel(
+                  (l = t.acquisitionSource) != null
+                    ? l
+                    : o("WAWebCustomerProfileAcquisitionSource")
+                        .PROFILE_ACQUISITION_SOURCE_UNKNOWN,
+                ),
+                u = o("WAWebLeadStage").getLeadStageFromNumber(t.leadStage);
               ((i = {
                 acquisitionSource: t.acquisitionSource,
                 address: t.address,
@@ -70,10 +74,10 @@ __d(
                   [t.email, t.address, t.lastOrderDescription, n].concat(
                     p(t.altPhoneNumbers),
                     [
-                      l == null ? null : String(l),
-                      s == null
+                      s == null ? null : String(s),
+                      u == null
                         ? null
-                        : String(o("WAWebLeadStageNames").getLeadStageName(s)),
+                        : String(o("WAWebLeadStageNames").getLeadStageName(u)),
                     ],
                   ),
                 ),

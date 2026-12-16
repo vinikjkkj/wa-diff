@@ -135,31 +135,34 @@ __d(
       return $(o("WAWebWidFactory").createWid(e));
     }
     function $(e) {
-      return e == null || !A(e) ? !1 : N(e) || P(e);
+      return e == null || !F(e) ? !1 : M(e) || N(e);
     }
     function P(e) {
+      return e.isCompanion() && !e.isHosted() && !e.isBot() && !$(e);
+    }
+    function N(e) {
       var t = o("WAWebUserPrefsMeUser").getMaybeMePnUser();
       return t != null && e.isSameAccountAndAddressingMode(t);
     }
-    function N(e) {
+    function M(e) {
       var t = o("WAWebUserPrefsMeUser").getMaybeMeDeviceLid();
       return t != null && e.isSameAccountAndAddressingMode(t);
     }
-    function M(e) {
-      if (e == null || !A(e)) return !1;
+    function w(e) {
+      if (e == null || !F(e)) return !1;
       var t = o("WAWebUserPrefsMeUser").getMaybeMeDevicePn();
       if (t != null && e.equals(t)) return !0;
       var n = o("WAWebUserPrefsMeUser").getMaybeMeDeviceLid();
       return n != null && e.equals(n);
     }
-    function w(e) {
-      if (e == null || !A(e)) return !1;
+    function A(e) {
+      if (e == null || !F(e)) return !1;
       var t = o("WAWebUserPrefsMeUser").getMaybeMeLidUser();
       if (t != null && e.equals(t)) return !0;
       var n = o("WAWebUserPrefsMeUser").getMaybeMePnUser();
       return n != null && e.equals(n);
     }
-    function A(e) {
+    function F(e) {
       var t = e instanceof r("WAWebWid");
       if (!t)
         if (r("gkx")("26258"))
@@ -215,9 +218,10 @@ __d(
       (l.getMeDevicePnOrThrow_DO_NOT_USE = D),
       (l.isSerializedWidMe = x),
       (l.isMeAccount = $),
-      (l.isMePnUser = P),
-      (l.isMeDevice = M),
-      (l.isMePrimary = w));
+      (l.isContactCompanion = P),
+      (l.isMePnUser = N),
+      (l.isMeDevice = w),
+      (l.isMePrimary = A));
   },
   98,
 );

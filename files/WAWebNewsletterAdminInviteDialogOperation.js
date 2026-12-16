@@ -16,6 +16,8 @@ __d(
     "WAWebToast.react",
     "WAWebToastManager",
     "WDSDialogBridge",
+    "WDSIconIcPersonCancel.react",
+    "WDSToastImperativeHost",
     "getErrorSafe",
     "react",
   ],
@@ -173,8 +175,8 @@ __d(
             );
             return;
           }
-          var r = o("WAWebContactCollection").ContactCollection.get(t);
-          if (r == null) {
+          var a = o("WAWebContactCollection").ContactCollection.get(t);
+          if (a == null) {
             o("WALogger").WARN(
               d ||
                 (d = babelHelpers.taggedTemplateLiteralLoose([
@@ -185,10 +187,14 @@ __d(
           }
           (await o(
             "WAWebRevokeNewsletterAdminInviteAction",
-          ).revokeNewsletterAdminInviteAction(n, r),
-            o("WAWebToastManager").ToastManager.open(
-              p.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
-            ));
+          ).revokeNewsletterAdminInviteAction(n, a),
+            o("WDSToastImperativeHost").showWDSToast({
+              testid: "toast-body",
+              align: "start",
+              type: "default",
+              Icon: r("WDSIconIcPersonCancel.react"),
+              message: s._(/*BTDS*/ ""),
+            }));
         },
         function (e, n) {
           return o(

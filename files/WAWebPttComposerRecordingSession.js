@@ -32,6 +32,7 @@ __d(
     "WAWebMmsMediaTypes",
     "WAWebModalManager",
     "WAWebMsgCollection",
+    "WAWebNetworkStatus",
     "WAWebNoop",
     "WAWebPrepRawMedia",
     "WAWebPresenceChatAction",
@@ -226,7 +227,10 @@ __d(
                         "WAWebWamMediaMetricUtils",
                       ).generateMediaEventId(),
                     },
-                    { mediaHosts: o("WAWebMediaHosts").mediaHosts },
+                    {
+                      mediaHosts: o("WAWebMediaHosts").mediaHosts,
+                      networkStatus: r("WAWebNetworkStatus"),
+                    },
                   );
                 (L.startUploadFromClient(),
                   (this._encryptor = await o(

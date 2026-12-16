@@ -202,7 +202,8 @@ __d(
             e.type === "map" ||
             e.type === "options" ||
             e.type === "pairing_launcher" ||
-            e.type === "pairing_share")
+            e.type === "pairing_share" ||
+            e.type === "payment_handoff")
         )
           return null;
         throw Error(

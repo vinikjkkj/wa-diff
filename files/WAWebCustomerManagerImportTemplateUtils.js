@@ -3,9 +3,11 @@ __d(
   [
     "fbt",
     "WAWebContactImportTemplateParsingUtils",
+    "WAWebCustomerManagerExportCsvUtils",
     "WAWebCustomerManagerImportDateParsingUtils",
     "WAWebCustomerProfileAcquisitionSource",
     "WAWebCustomerProfileAcquisitionSourceNames",
+    "WAWebFbtIntlList",
     "WAWebLeadStage",
     "WAWebLeadStageNames",
   ],
@@ -39,7 +41,37 @@ __d(
         y[t],
       );
     }
-    function v(e, t) {
+    function v(e) {
+      var t = e.firstName,
+        n = e.lastName,
+        r = e.rawRow,
+        a = babelHelpers.extends({}, e);
+      return (
+        t != null &&
+          (a.firstName = o(
+            "WAWebCustomerManagerExportCsvUtils",
+          ).removeCustomerManagerCsvFormulaGuard(t)),
+        n != null &&
+          (a.lastName = o(
+            "WAWebCustomerManagerExportCsvUtils",
+          ).removeCustomerManagerCsvFormulaGuard(n)),
+        r != null ? babelHelpers.extends({}, a, { rawRow: S(r) }) : a
+      );
+    }
+    function S(e) {
+      var t = {};
+      for (var n of Object.keys(e)) {
+        var r = e[n];
+        t[n] =
+          typeof r == "string"
+            ? o(
+                "WAWebCustomerManagerExportCsvUtils",
+              ).removeCustomerManagerCsvFormulaGuard(r)
+            : r;
+      }
+      return t;
+    }
+    function R(e, t) {
       var n,
         r = {};
       for (var o of Object.entries(e)) {
@@ -49,7 +81,7 @@ __d(
       }
       return (n = b(r, t)) != null ? n : "";
     }
-    function S() {
+    function L() {
       return s
         ._(/*BTDS*/ "", [
           s._param("Birthday column header", g),
@@ -71,7 +103,7 @@ __d(
         ])
         .toString();
     }
-    function R() {
+    function E() {
       return s
         ._(/*BTDS*/ "", [
           s._param("Birthday column header", g),
@@ -88,36 +120,36 @@ __d(
         ])
         .toString();
     }
-    var L = [
+    var k = [
       s._(/*BTDS*/ "").toString(),
       s._(/*BTDS*/ "").toString(),
       s._(/*BTDS*/ "").toString(),
       s._(/*BTDS*/ "").toString(),
       s._(/*BTDS*/ "").toString(),
-      s._(/*BTDS*/ "", [s._param("lead stage values", x())]).toString(),
-      s._(/*BTDS*/ "", [s._param("source values", $())]).toString(),
+      s._(/*BTDS*/ "", [s._param("lead stage values", P())]).toString(),
+      s._(/*BTDS*/ "", [s._param("source values", N())]).toString(),
       s._(/*BTDS*/ "").toString(),
       s._(/*BTDS*/ "").toString(),
-      S(),
-      R(),
+      L(),
+      E(),
       s._(/*BTDS*/ "").toString(),
       s._(/*BTDS*/ "").toString(),
     ];
-    function E(e) {
+    function I(e) {
       return '"' + e.replace(/\"/g, '""') + '"';
     }
-    var k = [
+    var T = [
         "Ada Lovelace",
         "4155550123",
         "ada",
         "ada@example.com",
-        E("12 Baker St, London"),
-        E(
+        I("12 Baker St, London"),
+        I(
           o("WAWebLeadStageNames")
             .getLeadStageName(o("WAWebLeadStage").LeadStage.QUALIFIED)
             .toString(),
         ),
-        E(
+        I(
           (e =
             (u = o(
               "WAWebCustomerProfileAcquisitionSourceNames",
@@ -134,7 +166,7 @@ __d(
         "04/15/1990",
         "Two pizzas on Oct 3",
       ].join(","),
-      I = [
+      D = [
         o("WAWebContactImportTemplateParsingUtils").FBT_NAME,
         o("WAWebContactImportTemplateParsingUtils").FBT_PHONE,
         c,
@@ -146,36 +178,41 @@ __d(
         g,
         h,
       ]
-        .map(E)
+        .map(I)
         .join(","),
-      T = "\uFEFF" + L.map(E).join("\n") + "\n" + k + "\n\n" + I + "\n";
-    function D() {
+      x = "\uFEFF" + k.map(I).join("\n") + "\n" + T + "\n\n" + D + "\n";
+    function $() {
       return {
         download: "customer_manager_import_template.csv",
-        href: "data:text/csv;charset=utf-8," + encodeURI(T),
+        href: "data:text/csv;charset=utf-8," + encodeURI(x),
       };
     }
-    function x() {
-      return o("WAWebLeadStage")
-        .ALL_LEAD_STAGES.map(function (e) {
+    function P() {
+      return r("WAWebFbtIntlList")(
+        o("WAWebLeadStage").ALL_LEAD_STAGES.map(function (e) {
           return o("WAWebLeadStageNames").getLeadStageName(e).toString();
-        })
-        .join(", ");
+        }),
+        "NONE",
+        "COMMA",
+      );
     }
-    function $() {
-      return o("WAWebCustomerProfileAcquisitionSource")
-        .PROFILE_ACQUISITION_SOURCE_ORDER.map(function (e) {
-          var t;
-          return (t = o(
-            "WAWebCustomerProfileAcquisitionSourceNames",
-          ).getProfileAcquisitionSourceLabel(e)) == null
-            ? void 0
-            : t.toString();
-        })
-        .filter(function (e) {
-          return e != null;
-        })
-        .join(", ");
+    function N() {
+      return r("WAWebFbtIntlList")(
+        o("WAWebCustomerProfileAcquisitionSource")
+          .PROFILE_ACQUISITION_SOURCE_ORDER.map(function (e) {
+            var t;
+            return (t = o(
+              "WAWebCustomerProfileAcquisitionSourceNames",
+            ).getProfileAcquisitionSourceLabel(e)) == null
+              ? void 0
+              : t.toString();
+          })
+          .filter(function (e) {
+            return e != null;
+          }),
+        "NONE",
+        "COMMA",
+      );
     }
     ((l.FBT_USERNAME = c),
       (l.FBT_EMAIL = d),
@@ -187,10 +224,12 @@ __d(
       (l.FBT_LAST_ORDER = h),
       (l.readCustomerManagerImportColumn = C),
       (l.readCustomerManagerImportRawRowColumn = b),
-      (l.readCustomerManagerImportDisplayColumn = v),
-      (l.getCustomerManagerImportDateFormatInstruction = S),
-      (l.getCustomerManagerImportBirthdayFormatInstruction = R),
-      (l.getTemplateLinkProps = D));
+      (l.withoutCustomerManagerCsvFormulaGuards = v),
+      (l.withoutCustomerManagerCsvFormulaGuardsInRow = S),
+      (l.readCustomerManagerImportDisplayColumn = R),
+      (l.getCustomerManagerImportDateFormatInstruction = L),
+      (l.getCustomerManagerImportBirthdayFormatInstruction = E),
+      (l.getTemplateLinkProps = $));
   },
   226,
 );

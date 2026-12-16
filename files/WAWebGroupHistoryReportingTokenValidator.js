@@ -122,6 +122,10 @@ __d(
               .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
               .GROUP_HISTORY_MESSAGE_MISSING_FROM_PUBLIC_STANZA,
             null,
+            null,
+            o(
+              "WAWebGroupHistoryGating",
+            ).isGroupHistoryMissingFromPublicStanzaDropEnabled(),
           )
         );
       var l =
@@ -139,65 +143,80 @@ __d(
             failureReason: null,
           };
       }
-      if (s == null)
-        return (
-          o("WALogger")
-            .WARN(
-              c ||
-                (c = babelHelpers.taggedTemplateLiteralLoose([
-                  "[group-history] Missing message secret for message ",
+      if (s == null) {
+        o("WALogger")
+          .WARN(
+            c ||
+              (c = babelHelpers.taggedTemplateLiteralLoose([
+                "[group-history] Missing message secret for message ",
+                "",
+              ])),
+            a,
+          )
+          .tags("messaging");
+        var _ = o("WAWebWamEnumReportingTokenValidationFailureReason")
+            .REPORTING_TOKEN_VALIDATION_FAILURE_REASON.MISSING_MESSAGE_SECRET,
+          f = i[0].validationPolicy;
+        return y(
+          e,
+          n,
+          _,
+          l,
+          f,
+          o("WAWebReportingTokenUtils").getReportingTokenDropKind(e, _, f) !=
+            null,
+        );
+      }
+      var g = s.computedInfo,
+        S = s.match,
+        R = S.failureReason,
+        L = S.isValid,
+        E = S.receivedInfo;
+      if (E == null) return { row: null, failureReason: R };
+      var k =
+        R != null &&
+        o("WAWebReportingTokenUtils").getReportingTokenDropKind(
+          e,
+          R,
+          E.validationPolicy,
+        ) != null;
+      return (
+        R != null &&
+          (o("WALogger")
+            .ERROR(
+              d ||
+                (d = babelHelpers.taggedTemplateLiteralLoose([
+                  "[group-history] token validation failed for msg ",
                   "",
                 ])),
               a,
             )
             .tags("messaging"),
-          y(
-            e,
-            n,
-            o("WAWebWamEnumReportingTokenValidationFailureReason")
-              .REPORTING_TOKEN_VALIDATION_FAILURE_REASON.MISSING_MESSAGE_SECRET,
-            l,
-          )
-        );
-      var _ = s.computedInfo,
-        f = s.match,
-        g = f.failureReason,
-        S = f.isValid,
-        R = f.receivedInfo;
-      return R == null
-        ? { row: null, failureReason: g }
-        : (g != null &&
-            (o("WALogger")
-              .ERROR(
-                d ||
-                  (d = babelHelpers.taggedTemplateLiteralLoose([
-                    "[group-history] token validation failed for msg ",
-                    "",
-                  ])),
-                a,
-              )
-              .tags("messaging"),
-            o(
-              "WAWebWamReportingTokenMismatchReporter",
-            ).logReportingTokenValidationEvent({
-              msg: e,
-              reason: g,
-              reportingTokenVersion: l,
-              isPartOfGroupHistory: !0,
-              groupHistoryBundleMessageId: n.bundleMsgStanzaId,
-              senderOverride: n.bundleSenderWithDevice,
-            })),
-          {
-            row: b({
-              computedInfo: _,
-              ctx: n,
-              isValid: S,
-              parsedMsg: e,
-              receivedInfo: R,
-              stanzaId: a,
-            }),
-            failureReason: g,
-          });
+          o(
+            "WAWebWamReportingTokenMismatchReporter",
+          ).logReportingTokenValidationEvent({
+            msg: e,
+            reason: R,
+            reportingTokenVersion: l,
+            isPartOfGroupHistory: !0,
+            groupHistoryBundleMessageId: n.bundleMsgStanzaId,
+            senderOverride: n.bundleSenderWithDevice,
+            rejected: k,
+            validationPolicy: E.validationPolicy,
+          })),
+        {
+          row: b({
+            computedInfo: g,
+            ctx: n,
+            isValid: L,
+            parsedMsg: e,
+            receivedInfo: E,
+            stanzaId: a,
+          }),
+          failureReason: R,
+          rejected: k,
+        }
+      );
     }
     function h(e) {
       var t;
@@ -206,8 +225,9 @@ __d(
         ((t = e.receivedInfo) == null ? void 0 : t.reportingToken) != null
       );
     }
-    function y(e, t, n, r) {
+    function y(e, t, n, r, a, i) {
       return (
+        i === void 0 && (i = !1),
         o(
           "WAWebWamReportingTokenMismatchReporter",
         ).logReportingTokenValidationEvent({
@@ -217,8 +237,10 @@ __d(
           isPartOfGroupHistory: !0,
           groupHistoryBundleMessageId: t.bundleMsgStanzaId,
           senderOverride: t.bundleSenderWithDevice,
+          rejected: i,
+          validationPolicy: a,
         }),
-        { row: null, failureReason: n }
+        { row: null, failureReason: n, rejected: i }
       );
     }
     async function C(e, t, n, r, a) {
@@ -330,6 +352,8 @@ __d(
             isPartOfGroupHistory: !0,
             groupHistoryBundleMessageId: r.bundleMsgStanzaId,
             senderOverride: r.bundleSenderWithDevice,
+            rejected: !1,
+            validationPolicy: a.validationPolicy,
           }),
           a);
     }

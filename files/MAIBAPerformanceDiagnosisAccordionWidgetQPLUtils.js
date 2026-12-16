@@ -34,14 +34,14 @@ __d(
         n.annotate({ string: { insight_source: t } });
       }
     }
-    function d(e, t, n, r, o) {
+    function d(e, t, n, r) {
       if (e.current !== 0) {
-        var a = u(s, e.current);
-        (a.point("query_resolved"),
-          a.annotate({
+        var o = u(s, e.current);
+        (o.point("query_resolved"),
+          o.annotate({
             string: { insight_status: t, ad_object_level: n },
             int: { insights_count: r },
-            bool: { required_regeneration: o },
+            bool: { required_regeneration: !1 },
           }));
       }
     }

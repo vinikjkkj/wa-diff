@@ -10,7 +10,7 @@ __d(
   function (t, n, r, o, a, i, l) {
     async function e(e, t) {
       var n = await s(e);
-      await p(e);
+      e.skipContactSave !== !0 && (await _(e));
       var r = t == null ? void 0 : t(e);
       try {
         await u(e, n, r);
@@ -57,6 +57,7 @@ __d(
                 value: e.birthday,
               }
             : void 0,
+        clearFields: e.clearedFields,
         email: (l = (s = e.email) == null ? void 0 : s.trim()) != null ? l : "",
         lastOrderDescription:
           (u = e.lastOrderDescription) == null ? void 0 : u.trim(),
@@ -78,9 +79,25 @@ __d(
             content: r,
           }),
           !0)
-        : !1;
+        : await p(e);
     }
     async function p(e) {
+      var t = e.clearedNote;
+      if (t == null || t === "") return !1;
+      var n = await o("WAWebNoteAction").retrieveOnlyNoteForChatJid(e.chatJid);
+      return n == null || n.content !== t
+        ? !1
+        : (await o("WAWebNoteAction").addOrEditNoteAction({
+            actionType: "edit",
+            chatJid: e.chatJid,
+            content: "",
+            createdAt: n.createdAt,
+            id: n.id,
+            noteType: n.type,
+          }),
+          !0);
+    }
+    async function _(e) {
       var t,
         n,
         r,
@@ -120,7 +137,7 @@ __d(
       (l.readProfileForGuardedBirthday = s),
       (l.createCustomerChat = c),
       (l.buildCustomerProfileFields = d),
-      (l.saveCustomerContact = p));
+      (l.saveCustomerContact = _));
   },
   98,
 );

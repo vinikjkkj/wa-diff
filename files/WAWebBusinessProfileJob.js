@@ -111,10 +111,10 @@ __d(
         u = t.email,
         c = t.latitude,
         d = t.longitude,
-        m = t.priceTier,
-        p = t.serviceAreas,
-        _ = t.website,
-        f = (n = o("WAWap")).wap(
+        p = t.priceTier,
+        _ = t.serviceAreas,
+        f = t.website,
+        g = (n = o("WAWap")).wap(
           "iq",
           {
             to: n.S_WHATSAPP_NET,
@@ -125,17 +125,17 @@ __d(
           n.wap(
             "business_profile",
             { v: "3", mutation_type: "delta" },
-            r !== void 0 ? o("WAWap").wap("address", null, r) : null,
+            m("address", r),
             c !== void 0 ? o("WAWap").wap("latitude", null, String(c)) : null,
             d !== void 0 ? o("WAWap").wap("longitude", null, String(d)) : null,
-            l !== void 0 ? o("WAWap").wap("description", null, l) : null,
-            u !== void 0 ? o("WAWap").wap("email", null, u) : null,
-            _ && _.length === 0 ? o("WAWap").wap("website", null) : null,
-            _ && _.length > 0
-              ? o("WAWap").wap("website", null, _[0].url)
+            m("description", l),
+            m("email", u),
+            f && f.length === 0 ? o("WAWap").wap("website", null) : null,
+            f && f.length > 0
+              ? o("WAWap").wap("website", null, f[0].url)
               : null,
-            _ && _.length > 1
-              ? o("WAWap").wap("website", null, _[1].url)
+            f && f.length > 1
+              ? o("WAWap").wap("website", null, f[1].url)
               : null,
             i
               ? o("WAWap").wap(
@@ -149,12 +149,12 @@ __d(
                 )
               : null,
             a ? s(a) : null,
-            m !== void 0
+            p !== void 0
               ? (function () {
                   var e =
-                    m != null
+                    p != null
                       ? o("WAWebBizGetPriceTiersQuery").getCachedPriceTierById(
-                          m,
+                          p,
                         )
                       : { id: "0", symbol: "", description: "" };
                   return o("WAWap").wap(
@@ -167,11 +167,11 @@ __d(
                   );
                 })()
               : null,
-            p
+            _
               ? o("WAWap").wap(
                   "service_areas",
                   null,
-                  p.map(function (e) {
+                  _.map(function (e) {
                     var t;
                     return (t = o("WAWap")).wap(
                       "service_area",
@@ -190,11 +190,16 @@ __d(
               : null,
           ),
         ),
-        g = await o("WADeprecatedSendIq").deprecatedSendIq(f, e);
-      if (!g.success)
-        throw new (o("WAWebBackendErrors").ServerStatusCodeError)(g.errorCode);
+        h = await o("WADeprecatedSendIq").deprecatedSendIq(g, e);
+      if (!h.success)
+        throw new (o("WAWebBackendErrors").ServerStatusCodeError)(h.errorCode);
     }
-    async function m(t, n, r) {
+    function m(e, t) {
+      return t === void 0
+        ? null
+        : o("WAWap").makeWapNode(e, null, t != null ? t : void 0);
+    }
+    async function p(t, n, r) {
       var a,
         i = (a = o("WAWap")).wap(
           "iq",
@@ -219,7 +224,7 @@ __d(
       if (!l.success)
         throw new (o("WAWebBackendErrors").ServerStatusCodeError)(l.errorCode);
     }
-    async function p(t) {
+    async function _(t) {
       var n,
         r = (n = o("WAWap")).wap(
           "iq",
@@ -241,8 +246,8 @@ __d(
     }
     ((l.updateCartEnabled = c),
       (l.editBusinessProfile = d),
-      (l.sendCoverPhoto = m),
-      (l.deleteCoverPhoto = p));
+      (l.sendCoverPhoto = p),
+      (l.deleteCoverPhoto = _));
   },
   98,
 );

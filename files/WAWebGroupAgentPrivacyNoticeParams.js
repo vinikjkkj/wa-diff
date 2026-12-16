@@ -23,7 +23,15 @@ __d(
         ? t
         : null;
     }
-    function f(e) {
+    function f(t) {
+      var n = t == null ? void 0 : t[1];
+      return (t == null ? void 0 : t[0]) === e &&
+        n != null &&
+        typeof n != "string"
+        ? n
+        : null;
+    }
+    function g(e) {
       var t = e == null ? void 0 : e[0],
         n = typeof t == "string" ? o("WAWebDecodeJid").decodeJid(t) : t;
       return n != null &&
@@ -40,7 +48,8 @@ __d(
       (l.isGroupMusePrivacyNoticeParams = m),
       (l.isGenericGroupAgentPrivacyNoticeParams = p),
       (l.getThirdPartyGroupAgentPrivacyNoticeAgent = _),
-      (l.getSyncedGroupAgentPrivacyNoticeAgent = f));
+      (l.getMuseSharedHistoryPrivacyNoticeAgent = f),
+      (l.getSyncedGroupAgentPrivacyNoticeAgent = g));
   },
   98,
 );

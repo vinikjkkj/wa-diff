@@ -45,50 +45,45 @@ __d(
           }),
           (n.log = async function (n) {
             var t,
-              r = n.entryPoint,
-              a = n.hashedThreadId,
-              i = n.threadActionType,
-              l = n.threadCreationTs,
-              s = n.threadId,
-              u =
+              r = n.chatId,
+              a = n.entryPoint,
+              i = n.hashedThreadId,
+              l = n.threadActionType,
+              s = n.threadCreationTs,
+              u = n.threadId,
+              d =
                 o("WAWebUserPrefsBot").getOrCreateMetaAiSessionId(
                   "thread_journey",
                 ),
-              c = (t = r != null ? r : this.$1) != null ? t : void 0;
-            r != null && (this.$1 = r);
-            var d = o("WAWebBotJourneyLogger").BotJourneyLogger.getEntryPoint(),
-              m =
-                d != null
-                  ? o(
-                      "WAWebBotLoggingUtils",
-                    ).getBotMetricsEntryPointFromBotEntryPoint(d)
-                  : void 0,
-              p =
-                m != null
-                  ? o(
-                      "WAWebBotLoggingUtils",
-                    ).getBotOriginFromBotMetricsEntryPoint(m)
-                  : void 0,
+              m = (t = a != null ? a : this.$1) != null ? t : void 0;
+            a != null && (this.$1 = a);
+            var p = c(r != null ? r : u == null ? void 0 : u.key.remote),
               _ =
-                a != null
-                  ? a
-                  : s != null
-                    ? await o("WAWebChatThreadLogging").getThreadIDHMAC(s)
+                p != null
+                  ? o(
+                      "WAWebBotLoggingUtils",
+                    ).getBotOriginFromBotMetricsEntryPoint(p)
+                  : void 0,
+              f =
+                i != null
+                  ? i
+                  : u != null
+                    ? await o("WAWebChatThreadLogging").getThreadIDHMAC(u)
                     : void 0,
-              f = new (o(
+              g = new (o(
                 "WAWebAiThreadsUserJourneyWamEvent",
               ).AiThreadsUserJourneyWamEvent)({
-                aiSessionId: u,
+                aiSessionId: d,
                 appSessionId: o("WAWebGetSharedSessionId").getSharedSessionId(),
-                conversationThreadCreationTs: l != null ? l : void 0,
-                conversationThreadId: _ != null ? _ : void 0,
+                conversationThreadCreationTs: s != null ? s : void 0,
+                conversationThreadId: f != null ? f : void 0,
                 eventTsMs: Date.now(),
-                metaAiActionEntryPoint: c,
-                rawBotEntryPoint: p != null ? p : void 0,
-                threadActionType: i,
+                metaAiActionEntryPoint: m,
+                rawBotEntryPoint: _ != null ? _ : void 0,
+                threadActionType: l,
               }),
-              g = o("WAWebBotLoggingUtils").getMetaAiActionEntryPointName(c),
-              h = o("WAWebBotLoggingUtils").getThreadActionTypeName(i);
+              h = o("WAWebBotLoggingUtils").getMetaAiActionEntryPointName(m),
+              y = o("WAWebBotLoggingUtils").getThreadActionTypeName(l);
             (o("WALogger").LOG(
               e ||
                 (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -96,10 +91,10 @@ __d(
                   " actionType=",
                   "",
                 ])),
-              g,
               h,
+              y,
             ),
-              f.commit());
+              g.commit());
           }),
           (n.logNewChatClick = function (t) {
             this.log({
@@ -142,14 +137,15 @@ __d(
                 }),
               );
               await Promise.all(
-                r.map(function (t, r) {
-                  var a;
+                r.map(function (r, a) {
+                  var i;
                   return e.log({
-                    hashedThreadId: t,
+                    chatId: t[a].key.remote,
+                    hashedThreadId: r,
                     threadActionType: o("WAWebWamEnumThreadActionTypes")
                       .THREAD_ACTION_TYPES.DELETE,
                     threadCreationTs:
-                      n == null || (a = n[r]) == null ? void 0 : a.toString(),
+                      n == null || (i = n[a]) == null ? void 0 : i.toString(),
                   });
                 }),
               );
@@ -173,6 +169,18 @@ __d(
         );
       })(),
       u = new s();
+    function c(e) {
+      if (e != null)
+        return o(
+          "WAWebBotJourneyLogger",
+        ).BotJourneyLogger.getLastBotMetricsEntryPoint(e);
+      var t = o(
+        "WAWebBotJourneyLogger",
+      ).BotJourneyLogger.getMetaAiChatEntryPoint();
+      return t != null
+        ? o("WAWebBotLoggingUtils").getBotMetricsEntryPointFromBotEntryPoint(t)
+        : null;
+    }
     l.ThreadJourneyLogger = u;
   },
   98,

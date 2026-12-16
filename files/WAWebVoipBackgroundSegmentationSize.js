@@ -23,19 +23,30 @@ __d(
       }
       return { kind: "too_slow", times: t };
     }
-    function m(t, n, r) {
+    function m(e) {
+      var t;
+      return (t = l.find(function (t) {
+        return t < e;
+      })) != null
+        ? t
+        : null;
+    }
+    function p(e) {
+      return typeof e == "number" && l.includes(e);
+    }
+    function _(t, n, r) {
       if (t >= e) return 0;
       var o = Math.min(n, r) / t;
       return o < u ? 0 : Math.min(Math.round(o / 2), c);
     }
-    function p(t, n, r) {
+    function f(t, n, r) {
       if (t == null) return "unknown";
       var o = t.toFixed(1) + " ms";
       if (n == null || n === e) return o;
       var a = r != null ? ", " + r.toFixed(1) + " ms at full size" : "";
       return o + " at " + n + " px" + a;
     }
-    function _(e) {
+    function g(e) {
       return e
         .map(function (e) {
           var t = e.ms,
@@ -48,9 +59,11 @@ __d(
       (i.MAX_WARM_UP_MS = s),
       (i.MAX_MODEL_INPUT_BOX_TAPS = c),
       (i.pickSegmentationSize = d),
-      (i.getModelInputBoxTaps = m),
-      (i.describeModelTime = p),
-      (i.describeSegmentationTimes = _));
+      (i.getNextSmallerSegmentationSize = m),
+      (i.isValidSegmentationSize = p),
+      (i.getModelInputBoxTaps = _),
+      (i.describeModelTime = f),
+      (i.describeSegmentationTimes = g));
   },
   66,
 );

@@ -56,6 +56,11 @@ __d(
         },
         {
           type: "ciphertext",
+          subtype: "reporting_token_drop",
+          quotedMsgThumbnailIcon: null,
+        },
+        {
+          type: "ciphertext",
           subtype: "view_once_unavailable_fanout",
           quotedMsgThumbnailIcon: null,
         },

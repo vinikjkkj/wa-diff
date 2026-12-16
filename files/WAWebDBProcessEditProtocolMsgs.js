@@ -103,8 +103,12 @@ __d(
               o("WAWebOfflineResumeMsgProcessReporterWorkerCompatible")
                 .msgProcessReporter.stage.ProcessReportingTokenInfo,
             ),
-            C = await o("WAWebHandleMsgValidate").validateReportingToken(g);
+            C = await o("WAWebHandleMsgValidate").validateReportingToken(g, {
+              dropIfRejected: !0,
+              parentMessageSecret: h.messageSecret,
+            });
           if ((C == null ? void 0 : C.dropKind) != null) {
+            var b;
             (o("WALogger").WARN(
               s ||
                 (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -113,15 +117,17 @@ __d(
                 ])),
               g.id.id,
             ),
-              o("WAWebHandleMsgValidate").cleanUpAfterStatusDrop({ msg: g }),
+              o("WAWebHandleMsgValidate").cleanUpAfterStatusDrop({
+                failureReason:
+                  (b = C.result) == null ? void 0 : b.failureReason,
+                msg: g,
+              }),
               y == null || y());
             continue;
           }
-          (await o(
-            "WAWebHandleMsgValidate",
-          ).validateAndProcessReportingTokenInfo({
+          (o("WAWebHandleMsgValidate").maybeStoreReportingTokenInfo({
             messageWriter: a,
-            renderableMsgs: [g],
+            msg: g,
             validation: C,
           }),
             y == null || y(),
@@ -135,11 +141,11 @@ __d(
         }
       }
       await L(p);
-      var b = _.filter(function (e) {
+      var E = _.filter(function (e) {
         return e.isLatest;
       });
       return (
-        await v(_, b, { isReparsing: l }),
+        await v(_, E, { isReparsing: l }),
         l &&
           (await o(
             "WAWebDBMarkFutureproofMessagesReparsed",
@@ -154,7 +160,7 @@ __d(
         await o(
           "WAWebCoexV2MessageAckProjection",
         ).reconcileCoexV2ReceiptAcksAfterMessagePersisted(
-          b.map(function (e) {
+          E.map(function (e) {
             var t = e.protocolMsg;
             return t;
           }),
@@ -162,7 +168,7 @@ __d(
           null,
         ),
         {
-          latestMessageEdits: b,
+          latestMessageEdits: E,
           processedProtocolMsgs: m,
           consumedProtocolMsgs: _.map(function (e) {
             return e.protocolMsg;

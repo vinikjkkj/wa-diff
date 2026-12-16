@@ -16,7 +16,8 @@ __d(
       s,
       u,
       c,
-      d = (function () {
+      d,
+      m = (function () {
         function t(t, n) {
           var a = this;
           ((this.$4 = new (o(
@@ -58,11 +59,11 @@ __d(
                 n = t.callId,
                 r = t.payload,
                 i = t.peerJid;
-              a.$14({ callId: n, payload: r, peerJid: i });
+              a.$15({ callId: n, payload: r, peerJid: i });
             }),
             (this.$8 = function (e) {
-              var t = m(e, "signalingXmppJsonEvent");
-              t != null && a.$14(t);
+              var t = f(e, "signalingXmppJsonEvent");
+              t != null && a.$15(t);
             }),
             (this.handleCallEvent = function (e) {
               var t = o("WAWebWindowsHybridBridgeTrace").traceBridgeRead(
@@ -78,11 +79,11 @@ __d(
                 n = t.eventDataJson,
                 r = t.eventType,
                 i = t.userData;
-              a.$15({ eventDataJson: n, eventType: r, userData: i });
+              a.$16({ eventDataJson: n, eventType: r, userData: i });
             }),
             (this.$7 = function (e) {
-              var t = m(e, "voipCallEventJsonEvent");
-              t != null && a.$15(t);
+              var t = f(e, "voipCallEventJsonEvent");
+              t != null && a.$16(t);
             }),
             (this.requestOpenChat = function (e) {
               var t;
@@ -146,11 +147,11 @@ __d(
                 ),
                 n = t.isVideoCall,
                 r = t.peerJid;
-              a.$16({ isVideoCall: n, peerJid: r });
+              a.$17({ isVideoCall: n, peerJid: r });
             }),
             (this.$9 = function (e) {
-              var t = m(e, "callAgainJsonEvent");
-              t != null && a.$16(t);
+              var t = f(e, "callAgainJsonEvent");
+              t != null && a.$17(t);
             }),
             (this.handleLidCallerDisplayInfo = function (e) {
               var t;
@@ -198,7 +199,7 @@ __d(
             }),
             (this.$10 = function (e) {
               var t,
-                n = m(e, "callTransferStartedJsonEvent");
+                n = f(e, "callTransferStartedJsonEvent");
               n != null &&
                 ((t = a.$3) == null ||
                   t.onCallTransferStarted == null ||
@@ -206,7 +207,7 @@ __d(
             }),
             (this.$11 = function (e) {
               var t,
-                n = m(e, "callTransferStartFailedJsonEvent");
+                n = f(e, "callTransferStartFailedJsonEvent");
               n != null &&
                 ((t = a.$3) == null ||
                   t.onCallTransferStartFailed == null ||
@@ -214,7 +215,7 @@ __d(
             }),
             (this.$12 = function (e) {
               var t,
-                n = m(e, "participantAddedJsonEvent");
+                n = f(e, "participantAddedJsonEvent");
               n != null &&
                 ((t = a.$3) == null ||
                   t.onParticipantAdded == null ||
@@ -222,11 +223,34 @@ __d(
             }),
             (this.$13 = function (e) {
               var t,
-                n = m(e, "screeningVoicemailJsonEvent");
+                n = f(e, "screeningVoicemailJsonEvent");
               n != null &&
                 ((t = a.$3) == null ||
                   t.onScreeningVoicemail == null ||
                   t.onScreeningVoicemail(n));
+            }),
+            (this.$14 = function (e) {
+              var t,
+                n = f(e, "callScreeningJourneyJsonEvent");
+              if (n != null) {
+                var r = _(n.step);
+                if (typeof n.callId != "string" || r == null) {
+                  o("WALogger")
+                    .ERROR(
+                      s ||
+                        (s = babelHelpers.taggedTemplateLiteralLoose([
+                          "VoipWinRTBridge: invalid callScreeningJourney step ",
+                          "",
+                        ])),
+                      String(n.step),
+                    )
+                    .sendLogs("voip-bridge-json-event-malformed");
+                  return;
+                }
+                (t = a.$3) == null ||
+                  t.onCallScreeningJourneyStep == null ||
+                  t.onCallScreeningJourneyStep({ callId: n.callId, step: r });
+              }
             }),
             (this.$1 = t),
             (this.$2 = n),
@@ -281,6 +305,7 @@ __d(
             ),
             this.$1.addEventListener("participantAddedJsonEvent", this.$12),
             this.$1.addEventListener("screeningVoicemailJsonEvent", this.$13),
+            this.$1.addEventListener("callScreeningJourneyJsonEvent", this.$14),
             this.$1.subscribe(null));
         }
         var n = t.prototype;
@@ -349,9 +374,13 @@ __d(
               this.$1.removeEventListener(
                 "screeningVoicemailJsonEvent",
                 this.$13,
+              ),
+              this.$1.removeEventListener(
+                "callScreeningJourneyJsonEvent",
+                this.$14,
               ));
           }),
-          (n.$14 = function (t) {
+          (n.$15 = function (t) {
             var e,
               n = t.callId,
               r = t.payload,
@@ -363,8 +392,8 @@ __d(
                 );
               };
             (o("WALogger").LOG(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
                   "[VoipWinRTBridge] sendSignalingXmpp peer=",
                   " call=",
                   "",
@@ -374,7 +403,7 @@ __d(
             ),
               (e = this.$3) == null || e.onSignalingXmpp(a, n, r));
           }),
-          (n.$15 = function (t) {
+          (n.$16 = function (t) {
             var e,
               n = t.eventDataJson,
               r = t.eventType,
@@ -427,7 +456,7 @@ __d(
               )
             );
           }),
-          (n.$16 = function (t) {
+          (n.$17 = function (t) {
             var e,
               n = t.isVideoCall,
               r = t.peerJid;
@@ -1074,8 +1103,24 @@ __d(
           }),
           t
         );
-      })();
-    function m(e, t) {
+      })(),
+      p = [
+        "screening_started",
+        "prompt_started",
+        "prompt_started_fallback_en",
+        "prompt_completed",
+        "prompt_failed",
+        "self_timeout",
+        "self_ended",
+        "screening_left",
+        "screening_call_ended",
+      ];
+    function _(e) {
+      return p.find(function (t) {
+        return t === e;
+      });
+    }
+    function f(e, t) {
       var n;
       try {
         n = JSON.parse(e);
@@ -1083,8 +1128,8 @@ __d(
         return (
           o("WALogger")
             .ERROR(
-              u ||
-                (u = babelHelpers.taggedTemplateLiteralLoose([
+              c ||
+                (c = babelHelpers.taggedTemplateLiteralLoose([
                   "VoipWinRTBridge: malformed ",
                   " payload",
                 ])),
@@ -1098,8 +1143,8 @@ __d(
       return n == null || typeof n != "object" || Array.isArray(n)
         ? (o("WALogger")
             .ERROR(
-              c ||
-                (c = babelHelpers.taggedTemplateLiteralLoose([
+              d ||
+                (d = babelHelpers.taggedTemplateLiteralLoose([
                   "VoipWinRTBridge: ",
                   " payload is not an object",
                 ])),
@@ -1109,7 +1154,7 @@ __d(
           null)
         : n;
     }
-    l.VoipWinRTBridge = d;
+    l.VoipWinRTBridge = m;
   },
   98,
 );

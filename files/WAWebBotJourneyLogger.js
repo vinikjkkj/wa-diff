@@ -4,6 +4,7 @@ __d(
     "WALogger",
     "WAWebBotJourneyWamEvent",
     "WAWebBotLoggingUtils",
+    "WAWebBotUtils",
     "WAWebGetSharedSessionId",
     "WAWebHatchLinkedStatusManager",
     "WAWebPonyfillsCryptoRandomUUID",
@@ -28,21 +29,36 @@ __d(
     }
     var d = (function () {
         function t() {
-          ((this.$1 = null), (this.$3 = new Map()));
+          ((this.$1 = null), (this.$3 = new Map()), (this.$4 = new Map()));
         }
         var n = t.prototype;
         return (
-          (n.setEntryPoint = function (t) {
-            this.$1 = t;
+          (n.setEntryPoint = function (t, n) {
+            (this.$3.set(t.toString(), n), (this.$1 = n));
           }),
           (n.getEntryPoint = function () {
             return this.$1;
+          }),
+          (n.getChatEntryPoint = function (t) {
+            var e;
+            return (e = this.$3.get(t.toString())) != null ? e : null;
+          }),
+          (n.getMetaAiChatEntryPoint = function () {
+            var e;
+            return (e = this.getChatEntryPoint(
+              o("WAWebBotUtils").META_BOT_FBID_WID,
+            )) != null
+              ? e
+              : this.getChatEntryPoint(o("WAWebBotUtils").META_BOT_PN_WID);
           }),
           (n.setBotMetricsEntryPoint = function (t, n) {
             o("WAWebUserPrefsBot").storeBotMetricsEntryPoint(t, n);
           }),
           (n.getBotMetricsEntryPoint = function (t) {
             return o("WAWebUserPrefsBot").getStoredBotMetricsEntryPoint(t);
+          }),
+          (n.clearBotMetricsEntryPoint = function (t) {
+            o("WAWebUserPrefsBot").removeStoredBotMetricsEntryPoint(t);
           }),
           (n.getLastBotMetricsEntryPoint = function (t) {
             var e, n;
@@ -62,26 +78,26 @@ __d(
           }),
           (n.getOrCreateChatDestinationId = function (t) {
             var e = t.toString(),
-              n = this.$3.get(e);
+              n = this.$4.get(e);
             if (n != null) return n;
             var o = r("WAWebPonyfillsCryptoRandomUUID")();
-            return (this.$3.set(e, o), o);
+            return (this.$4.set(e, o), o);
           }),
           (n.endChatDestination = function (t) {
-            this.$3.delete(t.toString());
+            this.$4.delete(t.toString());
           }),
           (n.getThreadBotMetricsMetadata = function (t) {
             var e = this.$2;
             return e == null || !e.chatId.equals(t) ? null : e.metadata;
           }),
           (n.setDestinationId = function (t) {
-            this.$4 = t;
+            this.$5 = t;
           }),
           (n.getDestinationId = function () {
-            return this.$4;
+            return this.$5;
           }),
           (n.setBotPersonaId = function (t) {
-            this.$5 = t;
+            this.$6 = t;
           }),
           (n.log = function (n) {
             var t,
@@ -89,29 +105,38 @@ __d(
               a = n.actionType,
               i = n.additionalCategory,
               l = n.aiSessionId,
-              s = n.conversationStarterIndex,
-              u = n.conversationStarterName,
-              d = n.entryPoint,
-              m = n.eventTsMs,
-              p = n.originEntryPoint,
-              _ = n.uiSurface,
-              f = (t = d != null ? d : this.$1) != null ? t : void 0,
-              g = c(p !== void 0 ? p : f),
-              h = new (o("WAWebBotJourneyWamEvent").BotJourneyWamEvent)({
+              s = n.chatId,
+              u = n.conversationStarterIndex,
+              d = n.conversationStarterName,
+              m = n.entryPoint,
+              p = n.eventTsMs,
+              _ = n.originEntryPoint,
+              f = n.uiSurface,
+              g =
+                (t =
+                  m != null
+                    ? m
+                    : s != null
+                      ? this.getChatEntryPoint(s)
+                      : null) != null
+                  ? t
+                  : void 0,
+              h = c(_ !== void 0 ? _ : g),
+              y = new (o("WAWebBotJourneyWamEvent").BotJourneyWamEvent)({
                 appSessionId: o("WAWebGetSharedSessionId").getSharedSessionId(),
                 actionType: a,
-                botEntryPoint: f,
-                rawBotEntryPoint: g != null ? g : void 0,
-                botPersonaId: (r = this.$5) != null ? r : void 0,
-                uiSurface: _,
+                botEntryPoint: g,
+                rawBotEntryPoint: h != null ? h : void 0,
+                botPersonaId: (r = this.$6) != null ? r : void 0,
+                uiSurface: f,
                 aiSessionId: l,
-                eventTsMs: m,
+                eventTsMs: p,
                 additionalCategory: i,
-                conversationStarterName: u,
-                conversationStarterIndex: s,
+                conversationStarterName: d,
+                conversationStarterIndex: u,
               }),
-              y = o("WAWebBotLoggingUtils").getBotEntryPointTypeName(f),
-              C = o("WAWebBotLoggingUtils").getChatFilterActionTypeName(a);
+              C = o("WAWebBotLoggingUtils").getBotEntryPointTypeName(g),
+              b = o("WAWebBotLoggingUtils").getChatFilterActionTypeName(a);
             (o("WALogger").LOG(
               e ||
                 (e = babelHelpers.taggedTemplateLiteralLoose([
@@ -119,15 +144,16 @@ __d(
                   " actionType=",
                   "",
                 ])),
-              y,
               C,
+              b,
             ),
-              h.commit());
+              y.commit());
           }),
-          (n.logAiChatClick = function () {
+          (n.logAiChatClick = function (t) {
             this.log({
               actionType: o("WAWebWamEnumChatFilterActionTypes")
                 .CHAT_FILTER_ACTION_TYPES.AI_CHAT_CLICK,
+              chatId: t,
             });
           }),
           (n.logFabClick = function (t) {
@@ -213,18 +239,19 @@ __d(
               entryPoint: t,
             });
           }),
-          (n.logNullStatePromptSend = function (t, n) {
+          (n.logNullStatePromptSend = function (t, n, r) {
             var e = Date.now();
             (this.log({
               actionType: o("WAWebWamEnumChatFilterActionTypes")
                 .CHAT_FILTER_ACTION_TYPES.CONVERSATION_STARTER_TAP,
+              chatId: t,
               uiSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.META_AI_CHAT,
               aiSessionId:
                 o("WAWebUserPrefsBot").getOrCreateMetaAiSessionId(
                   "bot_journey",
                 ),
-              conversationStarterName: t != null ? t : void 0,
-              conversationStarterIndex: n,
+              conversationStarterName: n != null ? n : void 0,
+              conversationStarterIndex: r,
               eventTsMs: e,
             }),
               this.log({
@@ -232,7 +259,7 @@ __d(
                   .CHAT_FILTER_ACTION_TYPES.AI_NULL_STATE_PROMPT_SEND,
                 entryPoint: o("WAWebWamEnumBotEntryPointType")
                   .BOT_ENTRY_POINT_TYPE.AI_NULL_STATE,
-                originEntryPoint: this.$1,
+                originEntryPoint: this.getChatEntryPoint(t),
                 uiSurface: o("WAWebWamEnumTsSurface").TS_SURFACE.META_AI_CHAT,
                 aiSessionId:
                   o("WAWebUserPrefsBot").getOrCreateMetaAiSessionId(
@@ -241,16 +268,16 @@ __d(
                 eventTsMs: e,
               }));
           }),
-          (n.logModeSelectionImpression = function (t) {
-            t === void 0 &&
-              (t = o("WAWebWamEnumTsSurface").TS_SURFACE.META_AI_CHAT_COMPOSER);
-            var e = this.$1;
+          (n.logModeSelectionImpression = function (t, n) {
+            n === void 0 &&
+              (n = o("WAWebWamEnumTsSurface").TS_SURFACE.META_AI_CHAT_COMPOSER);
+            var e = this.getChatEntryPoint(t);
             e != null &&
               this.log({
                 actionType: o("WAWebWamEnumChatFilterActionTypes")
                   .CHAT_FILTER_ACTION_TYPES.MODE_SELECTION_IMPRESSION,
                 entryPoint: e,
-                uiSurface: t,
+                uiSurface: n,
                 aiSessionId:
                   o("WAWebUserPrefsBot").getOrCreateMetaAiSessionId(
                     "bot_journey",
@@ -258,15 +285,16 @@ __d(
                 eventTsMs: Date.now(),
               });
           }),
-          (n.logModeSelectionClick = function (t) {
-            (t === void 0 &&
-              (t = o("WAWebWamEnumTsSurface").TS_SURFACE
+          (n.logModeSelectionClick = function (t, n) {
+            (n === void 0 &&
+              (n = o("WAWebWamEnumTsSurface").TS_SURFACE
                 .META_AI_MODE_SELECTION_BOTTOM_SHEET),
-              this.$1 != null &&
+              this.getChatEntryPoint(t) != null &&
                 this.log({
                   actionType: o("WAWebWamEnumChatFilterActionTypes")
                     .CHAT_FILTER_ACTION_TYPES.MODE_SELECTION_CLICK,
-                  uiSurface: t,
+                  chatId: t,
+                  uiSurface: n,
                   aiSessionId:
                     o("WAWebUserPrefsBot").getOrCreateMetaAiSessionId(
                       "bot_journey",

@@ -7,6 +7,7 @@ __d(
     "WAWebContactCollection",
     "WAWebContactManagerCustomerProfileUpsertMutation",
     "WAWebCustomerManagerApplyLeadLabelAction",
+    "WAWebCustomerManagerOffline",
     "WAWebCustomerProfileChangeNotifier",
     "WAWebFrontendContactGetters",
     "err",
@@ -175,6 +176,10 @@ __d(
       v(e, t);
     }
     async function b(e, t, n) {
+      if (o("WAWebCustomerManagerOffline").isCustomerManagerKnownOffline())
+        throw new (o(
+          "WAWebCustomerManagerOffline",
+        ).CustomerManagerOfflineError)();
       var r =
         n == null
           ? await o(

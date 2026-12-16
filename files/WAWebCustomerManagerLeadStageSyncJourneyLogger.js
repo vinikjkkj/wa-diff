@@ -23,15 +23,16 @@ __d(
         userActionTarget: "customer_manager_lead_stage_mirror",
       });
     }
-    function s(e, t) {
-      var n =
+    function s(e, t, n) {
+      var r =
         t == null ? null : o("WAWebLeadStage").getLeadStageFromServerId(t);
       c({
         extraAttributes: {
           outcome: e,
           stage:
-            n == null ? null : o("WAWebLeadStage").getLeadStageCanonicalName(n),
+            r == null ? null : o("WAWebLeadStage").getLeadStageCanonicalName(r),
           stage_id: t,
+          trigger: n,
         },
         userActionTarget: "customer_manager_lead_stage_server_apply",
       });

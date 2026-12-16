@@ -30,7 +30,7 @@ __d(
         var o, a, i, l, s;
         if (!t.has(r.tool_call_id)) {
           var u = r.tool_name,
-            c = C(u);
+            c = v(u);
           if (!(c == null || u == null)) {
             var d = (o = c.headerRotationKey) != null ? o : u,
               m = Math.max(
@@ -64,7 +64,46 @@ __d(
         return !1;
       }
     }
-    function h(e, t, n, r) {
+    function h(e) {
+      if (e == null) return !1;
+      var t;
+      try {
+        t = JSON.parse(e);
+      } catch (e) {
+        return !1;
+      }
+      if (
+        t == null ||
+        typeof t != "object" ||
+        Array.isArray(t) ||
+        Object.keys(t).length !== 1
+      )
+        return !1;
+      var n = t.governed_review;
+      if (
+        n == null ||
+        typeof n != "object" ||
+        Array.isArray(n) ||
+        Object.keys(n).length !== 3
+      )
+        return !1;
+      var r = n.action_id,
+        o = n.conversation_id,
+        a = n.state_revision;
+      return (
+        typeof r == "string" &&
+        r !== "" &&
+        typeof o == "string" &&
+        o !== "" &&
+        typeof a == "number" &&
+        Number.isSafeInteger(a) &&
+        a > 0
+      );
+    }
+    function y(e) {
+      return h(e) ? s._(/*BTDS*/ "") : null;
+    }
+    function C(e, t, n, r) {
       var o, a;
       n === void 0 && (n = "running");
       var i = c(m);
@@ -73,24 +112,32 @@ __d(
       if (n === "completed") {
         var l,
           u,
-          d = [(l = e.completedName) != null ? l : s._(/*BTDS*/ "")].concat(
-            (u = e.alternateCompletedHeaders) != null ? u : [],
-          ),
-          p = t == null ? 0 : i.get(t);
-        return d[(p != null ? p : 0) % d.length];
+          d,
+          p = [
+            (l =
+              (u =
+                e.getCompletedName == null ? void 0 : e.getCompletedName(r)) !=
+              null
+                ? u
+                : e.completedName) != null
+              ? l
+              : s._(/*BTDS*/ ""),
+          ].concat((d = e.alternateCompletedHeaders) != null ? d : []),
+          _ = t == null ? 0 : i.get(t);
+        return p[(_ != null ? _ : 0) % p.length];
       }
       if (n === "failed") {
-        var _;
-        return (_ = e.failedName) != null ? _ : s._(/*BTDS*/ "");
+        var f;
+        return (f = e.failedName) != null ? f : s._(/*BTDS*/ "");
       }
-      var f = [e.name].concat((o = e.alternateHeaders) != null ? o : []),
-        h = t == null ? 0 : i.get(t);
-      return (a = f[h != null ? h : 0]) != null ? a : e.name;
+      var h = [e.name].concat((o = e.alternateHeaders) != null ? o : []),
+        y = t == null ? 0 : i.get(t);
+      return (a = h[y != null ? y : 0]) != null ? a : e.name;
     }
-    function y() {
+    function b() {
       return { description: s._(/*BTDS*/ ""), name: s._(/*BTDS*/ "") };
     }
-    function C(e) {
+    function v(e) {
       return e === "breakdown_insights"
         ? {
             completedName: s._(/*BTDS*/ ""),
@@ -713,22 +760,24 @@ __d(
                                                                                                                                 ),
                                                                                                                               }
                                                                                                                             : e ===
-                                                                                                                                  "get_user_catalogs" ||
-                                                                                                                                e ===
-                                                                                                                                  "get_catalog_info"
+                                                                                                                                "maiba_change_asset_permissions"
                                                                                                                               ? {
                                                                                                                                   description:
                                                                                                                                     s._(
                                                                                                                                       /*BTDS*/ "",
                                                                                                                                     ),
+                                                                                                                                  failedName:
+                                                                                                                                    s._(
+                                                                                                                                      /*BTDS*/ "",
+                                                                                                                                    ),
+                                                                                                                                  getCompletedName:
+                                                                                                                                    y,
                                                                                                                                   name: s._(
                                                                                                                                     /*BTDS*/ "",
                                                                                                                                   ),
                                                                                                                                 }
                                                                                                                               : e ===
-                                                                                                                                    "get_catalog_products" ||
-                                                                                                                                  e ===
-                                                                                                                                    "get_product_details"
+                                                                                                                                  "maiba_permission_list_users"
                                                                                                                                 ? {
                                                                                                                                     description:
                                                                                                                                       s._(
@@ -739,7 +788,7 @@ __d(
                                                                                                                                     ),
                                                                                                                                   }
                                                                                                                                 : e ===
-                                                                                                                                    "get_catalog_event_health"
+                                                                                                                                    "maiba_permission_list_asset_access"
                                                                                                                                   ? {
                                                                                                                                       description:
                                                                                                                                         s._(
@@ -750,7 +799,9 @@ __d(
                                                                                                                                       ),
                                                                                                                                     }
                                                                                                                                   : e ===
-                                                                                                                                      "cpas_catalog_health"
+                                                                                                                                        "get_user_catalogs" ||
+                                                                                                                                      e ===
+                                                                                                                                        "get_catalog_info"
                                                                                                                                     ? {
                                                                                                                                         description:
                                                                                                                                           s._(
@@ -761,11 +812,9 @@ __d(
                                                                                                                                         ),
                                                                                                                                       }
                                                                                                                                     : e ===
-                                                                                                                                          "list_lead_gen_forms" ||
+                                                                                                                                          "get_catalog_products" ||
                                                                                                                                         e ===
-                                                                                                                                          "create_lead_gen_form" ||
-                                                                                                                                        e ===
-                                                                                                                                          "check_lead_gen_tos"
+                                                                                                                                          "get_product_details"
                                                                                                                                       ? {
                                                                                                                                           description:
                                                                                                                                             s._(
@@ -776,19 +825,7 @@ __d(
                                                                                                                                           ),
                                                                                                                                         }
                                                                                                                                       : e ===
-                                                                                                                                            "get_business_context" ||
-                                                                                                                                          e ===
-                                                                                                                                            "advertiser_context" ||
-                                                                                                                                          e ===
-                                                                                                                                            "get_advertiser_business_profile" ||
-                                                                                                                                          e ===
-                                                                                                                                            "infer_business_setup_selection" ||
-                                                                                                                                          e ===
-                                                                                                                                            "list_ad_account_currencies" ||
-                                                                                                                                          e ===
-                                                                                                                                            "list_ad_account_timezones" ||
-                                                                                                                                          e ===
-                                                                                                                                            "resolve_business_name"
+                                                                                                                                          "get_catalog_event_health"
                                                                                                                                         ? {
                                                                                                                                             description:
                                                                                                                                               s._(
@@ -799,7 +836,7 @@ __d(
                                                                                                                                             ),
                                                                                                                                           }
                                                                                                                                         : e ===
-                                                                                                                                            "get_ig_profile_info"
+                                                                                                                                            "cpas_catalog_health"
                                                                                                                                           ? {
                                                                                                                                               description:
                                                                                                                                                 s._(
@@ -810,11 +847,11 @@ __d(
                                                                                                                                               ),
                                                                                                                                             }
                                                                                                                                           : e ===
-                                                                                                                                                "get_page_info" ||
+                                                                                                                                                "list_lead_gen_forms" ||
                                                                                                                                               e ===
-                                                                                                                                                "get_mbs_page_profile" ||
+                                                                                                                                                "create_lead_gen_form" ||
                                                                                                                                               e ===
-                                                                                                                                                "get_mbs_entity_info"
+                                                                                                                                                "check_lead_gen_tos"
                                                                                                                                             ? {
                                                                                                                                                 description:
                                                                                                                                                   s._(
@@ -825,7 +862,19 @@ __d(
                                                                                                                                                 ),
                                                                                                                                               }
                                                                                                                                             : e ===
-                                                                                                                                                "get_entity_info"
+                                                                                                                                                  "get_business_context" ||
+                                                                                                                                                e ===
+                                                                                                                                                  "advertiser_context" ||
+                                                                                                                                                e ===
+                                                                                                                                                  "get_advertiser_business_profile" ||
+                                                                                                                                                e ===
+                                                                                                                                                  "infer_business_setup_selection" ||
+                                                                                                                                                e ===
+                                                                                                                                                  "list_ad_account_currencies" ||
+                                                                                                                                                e ===
+                                                                                                                                                  "list_ad_account_timezones" ||
+                                                                                                                                                e ===
+                                                                                                                                                  "resolve_business_name"
                                                                                                                                               ? {
                                                                                                                                                   description:
                                                                                                                                                     s._(
@@ -836,7 +885,7 @@ __d(
                                                                                                                                                   ),
                                                                                                                                                 }
                                                                                                                                               : e ===
-                                                                                                                                                  "lwi_post_explorer"
+                                                                                                                                                  "get_ig_profile_info"
                                                                                                                                                 ? {
                                                                                                                                                     description:
                                                                                                                                                       s._(
@@ -847,7 +896,11 @@ __d(
                                                                                                                                                     ),
                                                                                                                                                   }
                                                                                                                                                 : e ===
-                                                                                                                                                    "page_insights"
+                                                                                                                                                      "get_page_info" ||
+                                                                                                                                                    e ===
+                                                                                                                                                      "get_mbs_page_profile" ||
+                                                                                                                                                    e ===
+                                                                                                                                                      "get_mbs_entity_info"
                                                                                                                                                   ? {
                                                                                                                                                       description:
                                                                                                                                                         s._(
@@ -858,7 +911,7 @@ __d(
                                                                                                                                                       ),
                                                                                                                                                     }
                                                                                                                                                   : e ===
-                                                                                                                                                      "inbox_insights"
+                                                                                                                                                      "get_entity_info"
                                                                                                                                                     ? {
                                                                                                                                                         description:
                                                                                                                                                           s._(
@@ -869,7 +922,7 @@ __d(
                                                                                                                                                         ),
                                                                                                                                                       }
                                                                                                                                                     : e ===
-                                                                                                                                                        "review_management"
+                                                                                                                                                        "lwi_post_explorer"
                                                                                                                                                       ? {
                                                                                                                                                           description:
                                                                                                                                                             s._(
@@ -880,7 +933,7 @@ __d(
                                                                                                                                                           ),
                                                                                                                                                         }
                                                                                                                                                       : e ===
-                                                                                                                                                          "get_mbs_contact_card"
+                                                                                                                                                          "page_insights"
                                                                                                                                                         ? {
                                                                                                                                                             description:
                                                                                                                                                               s._(
@@ -891,7 +944,7 @@ __d(
                                                                                                                                                             ),
                                                                                                                                                           }
                                                                                                                                                         : e ===
-                                                                                                                                                            "help_article_tool"
+                                                                                                                                                            "inbox_insights"
                                                                                                                                                           ? {
                                                                                                                                                               description:
                                                                                                                                                                 s._(
@@ -902,7 +955,7 @@ __d(
                                                                                                                                                               ),
                                                                                                                                                             }
                                                                                                                                                           : e ===
-                                                                                                                                                              "markdown_to_pdf"
+                                                                                                                                                              "review_management"
                                                                                                                                                             ? {
                                                                                                                                                                 description:
                                                                                                                                                                   s._(
@@ -913,7 +966,7 @@ __d(
                                                                                                                                                                 ),
                                                                                                                                                               }
                                                                                                                                                             : e ===
-                                                                                                                                                                "get_download_link"
+                                                                                                                                                                "get_mbs_contact_card"
                                                                                                                                                               ? {
                                                                                                                                                                   description:
                                                                                                                                                                     s._(
@@ -924,7 +977,7 @@ __d(
                                                                                                                                                                   ),
                                                                                                                                                                 }
                                                                                                                                                               : e ===
-                                                                                                                                                                  "read"
+                                                                                                                                                                  "help_article_tool"
                                                                                                                                                                 ? {
                                                                                                                                                                     description:
                                                                                                                                                                       s._(
@@ -935,7 +988,7 @@ __d(
                                                                                                                                                                     ),
                                                                                                                                                                   }
                                                                                                                                                                 : e ===
-                                                                                                                                                                    "write"
+                                                                                                                                                                    "markdown_to_pdf"
                                                                                                                                                                   ? {
                                                                                                                                                                       description:
                                                                                                                                                                         s._(
@@ -946,7 +999,7 @@ __d(
                                                                                                                                                                       ),
                                                                                                                                                                     }
                                                                                                                                                                   : e ===
-                                                                                                                                                                      "bash"
+                                                                                                                                                                      "get_download_link"
                                                                                                                                                                     ? {
                                                                                                                                                                         description:
                                                                                                                                                                           s._(
@@ -957,7 +1010,7 @@ __d(
                                                                                                                                                                         ),
                                                                                                                                                                       }
                                                                                                                                                                     : e ===
-                                                                                                                                                                        "playwright_cli"
+                                                                                                                                                                        "read"
                                                                                                                                                                       ? {
                                                                                                                                                                           description:
                                                                                                                                                                             s._(
@@ -968,26 +1021,8 @@ __d(
                                                                                                                                                                           ),
                                                                                                                                                                         }
                                                                                                                                                                       : e ===
-                                                                                                                                                                            "load_skill" ||
-                                                                                                                                                                          e ===
-                                                                                                                                                                            "load_skills" ||
-                                                                                                                                                                          e ===
-                                                                                                                                                                            "load_skill_resource" ||
-                                                                                                                                                                          e ===
-                                                                                                                                                                            "cfgr_load_skill" ||
-                                                                                                                                                                          e ===
-                                                                                                                                                                            "cfgr_load_skills" ||
-                                                                                                                                                                          e ===
-                                                                                                                                                                            "maiba_load_skills" ||
-                                                                                                                                                                          e ===
-                                                                                                                                                                            "app_state_patch" ||
-                                                                                                                                                                          e ===
-                                                                                                                                                                            "app_state_read"
+                                                                                                                                                                          "write"
                                                                                                                                                                         ? {
-                                                                                                                                                                            completedName:
-                                                                                                                                                                              s._(
-                                                                                                                                                                                /*BTDS*/ "",
-                                                                                                                                                                              ),
                                                                                                                                                                             description:
                                                                                                                                                                               s._(
                                                                                                                                                                                 /*BTDS*/ "",
@@ -997,7 +1032,7 @@ __d(
                                                                                                                                                                             ),
                                                                                                                                                                           }
                                                                                                                                                                         : e ===
-                                                                                                                                                                            "maiba_list_skills"
+                                                                                                                                                                            "bash"
                                                                                                                                                                           ? {
                                                                                                                                                                               description:
                                                                                                                                                                                 s._(
@@ -1008,15 +1043,7 @@ __d(
                                                                                                                                                                               ),
                                                                                                                                                                             }
                                                                                                                                                                           : e ===
-                                                                                                                                                                                "create_plan" ||
-                                                                                                                                                                              e ===
-                                                                                                                                                                                "commit_plan" ||
-                                                                                                                                                                              e ===
-                                                                                                                                                                                "advance_plan" ||
-                                                                                                                                                                              e ===
-                                                                                                                                                                                "subagent_tool_planner" ||
-                                                                                                                                                                              e ===
-                                                                                                                                                                                "transfer_to_subagent_planning"
+                                                                                                                                                                              "playwright_cli"
                                                                                                                                                                             ? {
                                                                                                                                                                                 description:
                                                                                                                                                                                   s._(
@@ -1027,8 +1054,26 @@ __d(
                                                                                                                                                                                 ),
                                                                                                                                                                               }
                                                                                                                                                                             : e ===
-                                                                                                                                                                                "read_team_plan"
+                                                                                                                                                                                  "load_skill" ||
+                                                                                                                                                                                e ===
+                                                                                                                                                                                  "load_skills" ||
+                                                                                                                                                                                e ===
+                                                                                                                                                                                  "load_skill_resource" ||
+                                                                                                                                                                                e ===
+                                                                                                                                                                                  "cfgr_load_skill" ||
+                                                                                                                                                                                e ===
+                                                                                                                                                                                  "cfgr_load_skills" ||
+                                                                                                                                                                                e ===
+                                                                                                                                                                                  "maiba_load_skills" ||
+                                                                                                                                                                                e ===
+                                                                                                                                                                                  "app_state_patch" ||
+                                                                                                                                                                                e ===
+                                                                                                                                                                                  "app_state_read"
                                                                                                                                                                               ? {
+                                                                                                                                                                                  completedName:
+                                                                                                                                                                                    s._(
+                                                                                                                                                                                      /*BTDS*/ "",
+                                                                                                                                                                                    ),
                                                                                                                                                                                   description:
                                                                                                                                                                                     s._(
                                                                                                                                                                                       /*BTDS*/ "",
@@ -1038,13 +1083,7 @@ __d(
                                                                                                                                                                                   ),
                                                                                                                                                                                 }
                                                                                                                                                                               : e ===
-                                                                                                                                                                                    "create_scheduled_task" ||
-                                                                                                                                                                                  e ===
-                                                                                                                                                                                    "create_scheduled_reminder" ||
-                                                                                                                                                                                  e ===
-                                                                                                                                                                                    "create_condition_based_task" ||
-                                                                                                                                                                                  e ===
-                                                                                                                                                                                    "create_async_task"
+                                                                                                                                                                                  "maiba_list_skills"
                                                                                                                                                                                 ? {
                                                                                                                                                                                     description:
                                                                                                                                                                                       s._(
@@ -1055,13 +1094,15 @@ __d(
                                                                                                                                                                                     ),
                                                                                                                                                                                   }
                                                                                                                                                                                 : e ===
-                                                                                                                                                                                      "list_tasks" ||
+                                                                                                                                                                                      "create_plan" ||
                                                                                                                                                                                     e ===
-                                                                                                                                                                                      "get_task" ||
+                                                                                                                                                                                      "commit_plan" ||
                                                                                                                                                                                     e ===
-                                                                                                                                                                                      "update_task" ||
+                                                                                                                                                                                      "advance_plan" ||
                                                                                                                                                                                     e ===
-                                                                                                                                                                                      "delete_task"
+                                                                                                                                                                                      "subagent_tool_planner" ||
+                                                                                                                                                                                    e ===
+                                                                                                                                                                                      "transfer_to_subagent_planning"
                                                                                                                                                                                   ? {
                                                                                                                                                                                       description:
                                                                                                                                                                                         s._(
@@ -1072,9 +1113,7 @@ __d(
                                                                                                                                                                                       ),
                                                                                                                                                                                     }
                                                                                                                                                                                   : e ===
-                                                                                                                                                                                        "transfer_to_subagent_performance_subagent" ||
-                                                                                                                                                                                      e ===
-                                                                                                                                                                                        "transfer_to_subagent_signals_subagent"
+                                                                                                                                                                                      "read_team_plan"
                                                                                                                                                                                     ? {
                                                                                                                                                                                         description:
                                                                                                                                                                                           s._(
@@ -1085,7 +1124,13 @@ __d(
                                                                                                                                                                                         ),
                                                                                                                                                                                       }
                                                                                                                                                                                     : e ===
-                                                                                                                                                                                        "transfer_to_subagent_ig_boost_executor_subagent"
+                                                                                                                                                                                          "create_scheduled_task" ||
+                                                                                                                                                                                        e ===
+                                                                                                                                                                                          "create_scheduled_reminder" ||
+                                                                                                                                                                                        e ===
+                                                                                                                                                                                          "create_condition_based_task" ||
+                                                                                                                                                                                        e ===
+                                                                                                                                                                                          "create_async_task"
                                                                                                                                                                                       ? {
                                                                                                                                                                                           description:
                                                                                                                                                                                             s._(
@@ -1096,7 +1141,13 @@ __d(
                                                                                                                                                                                           ),
                                                                                                                                                                                         }
                                                                                                                                                                                       : e ===
-                                                                                                                                                                                          "transfer_to_subagent_ad_creation_copilot_subagent"
+                                                                                                                                                                                            "list_tasks" ||
+                                                                                                                                                                                          e ===
+                                                                                                                                                                                            "get_task" ||
+                                                                                                                                                                                          e ===
+                                                                                                                                                                                            "update_task" ||
+                                                                                                                                                                                          e ===
+                                                                                                                                                                                            "delete_task"
                                                                                                                                                                                         ? {
                                                                                                                                                                                             description:
                                                                                                                                                                                               s._(
@@ -1107,11 +1158,9 @@ __d(
                                                                                                                                                                                             ),
                                                                                                                                                                                           }
                                                                                                                                                                                         : e ===
-                                                                                                                                                                                              "contact_support" ||
+                                                                                                                                                                                              "transfer_to_subagent_performance_subagent" ||
                                                                                                                                                                                             e ===
-                                                                                                                                                                                              "support_handoff" ||
-                                                                                                                                                                                            e ===
-                                                                                                                                                                                              "support_agent"
+                                                                                                                                                                                              "transfer_to_subagent_signals_subagent"
                                                                                                                                                                                           ? {
                                                                                                                                                                                               description:
                                                                                                                                                                                                 s._(
@@ -1122,7 +1171,7 @@ __d(
                                                                                                                                                                                               ),
                                                                                                                                                                                             }
                                                                                                                                                                                           : e ===
-                                                                                                                                                                                              "axon_human_handover"
+                                                                                                                                                                                              "transfer_to_subagent_ig_boost_executor_subagent"
                                                                                                                                                                                             ? {
                                                                                                                                                                                                 description:
                                                                                                                                                                                                   s._(
@@ -1133,7 +1182,7 @@ __d(
                                                                                                                                                                                                 ),
                                                                                                                                                                                               }
                                                                                                                                                                                             : e ===
-                                                                                                                                                                                                "sales_handoff_check"
+                                                                                                                                                                                                "transfer_to_subagent_ad_creation_copilot_subagent"
                                                                                                                                                                                               ? {
                                                                                                                                                                                                   description:
                                                                                                                                                                                                     s._(
@@ -1144,7 +1193,11 @@ __d(
                                                                                                                                                                                                   ),
                                                                                                                                                                                                 }
                                                                                                                                                                                               : e ===
-                                                                                                                                                                                                  "sales_handoff_complete"
+                                                                                                                                                                                                    "contact_support" ||
+                                                                                                                                                                                                  e ===
+                                                                                                                                                                                                    "support_handoff" ||
+                                                                                                                                                                                                  e ===
+                                                                                                                                                                                                    "support_agent"
                                                                                                                                                                                                 ? {
                                                                                                                                                                                                     description:
                                                                                                                                                                                                       s._(
@@ -1155,9 +1208,7 @@ __d(
                                                                                                                                                                                                     ),
                                                                                                                                                                                                   }
                                                                                                                                                                                                 : e ===
-                                                                                                                                                                                                      "transfer_to_subagent_main" ||
-                                                                                                                                                                                                    e ===
-                                                                                                                                                                                                      "transfer_to_subagent_support_subagent"
+                                                                                                                                                                                                    "axon_human_handover"
                                                                                                                                                                                                   ? {
                                                                                                                                                                                                       description:
                                                                                                                                                                                                         s._(
@@ -1168,7 +1219,7 @@ __d(
                                                                                                                                                                                                       ),
                                                                                                                                                                                                     }
                                                                                                                                                                                                   : e ===
-                                                                                                                                                                                                      "tool_group"
+                                                                                                                                                                                                      "sales_handoff_check"
                                                                                                                                                                                                     ? {
                                                                                                                                                                                                         description:
                                                                                                                                                                                                           s._(
@@ -1179,7 +1230,7 @@ __d(
                                                                                                                                                                                                         ),
                                                                                                                                                                                                       }
                                                                                                                                                                                                     : e ===
-                                                                                                                                                                                                        "noop"
+                                                                                                                                                                                                        "sales_handoff_complete"
                                                                                                                                                                                                       ? {
                                                                                                                                                                                                           description:
                                                                                                                                                                                                             s._(
@@ -1190,7 +1241,9 @@ __d(
                                                                                                                                                                                                           ),
                                                                                                                                                                                                         }
                                                                                                                                                                                                       : e ===
-                                                                                                                                                                                                          "create_multi_ad_objects"
+                                                                                                                                                                                                            "transfer_to_subagent_main" ||
+                                                                                                                                                                                                          e ===
+                                                                                                                                                                                                            "transfer_to_subagent_support_subagent"
                                                                                                                                                                                                         ? {
                                                                                                                                                                                                             description:
                                                                                                                                                                                                               s._(
@@ -1201,7 +1254,7 @@ __d(
                                                                                                                                                                                                             ),
                                                                                                                                                                                                           }
                                                                                                                                                                                                         : e ===
-                                                                                                                                                                                                            "get_advertiser_signals_v2"
+                                                                                                                                                                                                            "tool_group"
                                                                                                                                                                                                           ? {
                                                                                                                                                                                                               description:
                                                                                                                                                                                                                 s._(
@@ -1212,7 +1265,7 @@ __d(
                                                                                                                                                                                                               ),
                                                                                                                                                                                                             }
                                                                                                                                                                                                           : e ===
-                                                                                                                                                                                                              "resolve_special_ad_category_requirements"
+                                                                                                                                                                                                              "noop"
                                                                                                                                                                                                             ? {
                                                                                                                                                                                                                 description:
                                                                                                                                                                                                                   s._(
@@ -1223,7 +1276,7 @@ __d(
                                                                                                                                                                                                                 ),
                                                                                                                                                                                                               }
                                                                                                                                                                                                             : e ===
-                                                                                                                                                                                                                "update_scheduled_task"
+                                                                                                                                                                                                                "create_multi_ad_objects"
                                                                                                                                                                                                               ? {
                                                                                                                                                                                                                   description:
                                                                                                                                                                                                                     s._(
@@ -1234,7 +1287,7 @@ __d(
                                                                                                                                                                                                                   ),
                                                                                                                                                                                                                 }
                                                                                                                                                                                                               : e ===
-                                                                                                                                                                                                                  "update_condition_based_task"
+                                                                                                                                                                                                                  "get_advertiser_signals_v2"
                                                                                                                                                                                                                 ? {
                                                                                                                                                                                                                     description:
                                                                                                                                                                                                                       s._(
@@ -1245,7 +1298,7 @@ __d(
                                                                                                                                                                                                                     ),
                                                                                                                                                                                                                   }
                                                                                                                                                                                                                 : e ===
-                                                                                                                                                                                                                    "list_maiba_tasks"
+                                                                                                                                                                                                                    "resolve_special_ad_category_requirements"
                                                                                                                                                                                                                   ? {
                                                                                                                                                                                                                       description:
                                                                                                                                                                                                                         s._(
@@ -1256,7 +1309,7 @@ __d(
                                                                                                                                                                                                                       ),
                                                                                                                                                                                                                     }
                                                                                                                                                                                                                   : e ===
-                                                                                                                                                                                                                      "pause_maiba_task"
+                                                                                                                                                                                                                      "update_scheduled_task"
                                                                                                                                                                                                                     ? {
                                                                                                                                                                                                                         description:
                                                                                                                                                                                                                           s._(
@@ -1267,7 +1320,7 @@ __d(
                                                                                                                                                                                                                         ),
                                                                                                                                                                                                                       }
                                                                                                                                                                                                                     : e ===
-                                                                                                                                                                                                                        "resume_maiba_task"
+                                                                                                                                                                                                                        "update_condition_based_task"
                                                                                                                                                                                                                       ? {
                                                                                                                                                                                                                           description:
                                                                                                                                                                                                                             s._(
@@ -1278,7 +1331,7 @@ __d(
                                                                                                                                                                                                                           ),
                                                                                                                                                                                                                         }
                                                                                                                                                                                                                       : e ===
-                                                                                                                                                                                                                          "delete_maiba_task"
+                                                                                                                                                                                                                          "list_maiba_tasks"
                                                                                                                                                                                                                         ? {
                                                                                                                                                                                                                             description:
                                                                                                                                                                                                                               s._(
@@ -1289,9 +1342,7 @@ __d(
                                                                                                                                                                                                                             ),
                                                                                                                                                                                                                           }
                                                                                                                                                                                                                         : e ===
-                                                                                                                                                                                                                              "find_business_id" ||
-                                                                                                                                                                                                                            e ===
-                                                                                                                                                                                                                              "find_business_id_data"
+                                                                                                                                                                                                                            "pause_maiba_task"
                                                                                                                                                                                                                           ? {
                                                                                                                                                                                                                               description:
                                                                                                                                                                                                                                 s._(
@@ -1302,14 +1353,8 @@ __d(
                                                                                                                                                                                                                               ),
                                                                                                                                                                                                                             }
                                                                                                                                                                                                                           : e ===
-                                                                                                                                                                                                                                "get_pixel" ||
-                                                                                                                                                                                                                              e ===
-                                                                                                                                                                                                                                "get_pixel_data"
+                                                                                                                                                                                                                              "resume_maiba_task"
                                                                                                                                                                                                                             ? {
-                                                                                                                                                                                                                                completedName:
-                                                                                                                                                                                                                                  s._(
-                                                                                                                                                                                                                                    /*BTDS*/ "",
-                                                                                                                                                                                                                                  ),
                                                                                                                                                                                                                                 description:
                                                                                                                                                                                                                                   s._(
                                                                                                                                                                                                                                     /*BTDS*/ "",
@@ -1319,9 +1364,7 @@ __d(
                                                                                                                                                                                                                                 ),
                                                                                                                                                                                                                               }
                                                                                                                                                                                                                             : e ===
-                                                                                                                                                                                                                                  "get_capi" ||
-                                                                                                                                                                                                                                e ===
-                                                                                                                                                                                                                                  "get_capi_data"
+                                                                                                                                                                                                                                "delete_maiba_task"
                                                                                                                                                                                                                               ? {
                                                                                                                                                                                                                                   description:
                                                                                                                                                                                                                                     s._(
@@ -1332,7 +1375,9 @@ __d(
                                                                                                                                                                                                                                   ),
                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                               : e ===
-                                                                                                                                                                                                                                  "ask_signals_specialist"
+                                                                                                                                                                                                                                    "find_business_id" ||
+                                                                                                                                                                                                                                  e ===
+                                                                                                                                                                                                                                    "find_business_id_data"
                                                                                                                                                                                                                                 ? {
                                                                                                                                                                                                                                     description:
                                                                                                                                                                                                                                       s._(
@@ -1343,8 +1388,14 @@ __d(
                                                                                                                                                                                                                                     ),
                                                                                                                                                                                                                                   }
                                                                                                                                                                                                                                 : e ===
-                                                                                                                                                                                                                                    "list_claimable_pages"
+                                                                                                                                                                                                                                      "get_pixel" ||
+                                                                                                                                                                                                                                    e ===
+                                                                                                                                                                                                                                      "get_pixel_data"
                                                                                                                                                                                                                                   ? {
+                                                                                                                                                                                                                                      completedName:
+                                                                                                                                                                                                                                        s._(
+                                                                                                                                                                                                                                          /*BTDS*/ "",
+                                                                                                                                                                                                                                        ),
                                                                                                                                                                                                                                       description:
                                                                                                                                                                                                                                         s._(
                                                                                                                                                                                                                                           /*BTDS*/ "",
@@ -1354,7 +1405,9 @@ __d(
                                                                                                                                                                                                                                       ),
                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                   : e ===
-                                                                                                                                                                                                                                      "list_claimable_ad_accounts"
+                                                                                                                                                                                                                                        "get_capi" ||
+                                                                                                                                                                                                                                      e ===
+                                                                                                                                                                                                                                        "get_capi_data"
                                                                                                                                                                                                                                     ? {
                                                                                                                                                                                                                                         description:
                                                                                                                                                                                                                                           s._(
@@ -1365,7 +1418,7 @@ __d(
                                                                                                                                                                                                                                         ),
                                                                                                                                                                                                                                       }
                                                                                                                                                                                                                                     : e ===
-                                                                                                                                                                                                                                        "get_destination_portfolios"
+                                                                                                                                                                                                                                        "ask_signals_specialist"
                                                                                                                                                                                                                                       ? {
                                                                                                                                                                                                                                           description:
                                                                                                                                                                                                                                             s._(
@@ -1376,7 +1429,7 @@ __d(
                                                                                                                                                                                                                                           ),
                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                       : e ===
-                                                                                                                                                                                                                                          "check_page_claimability"
+                                                                                                                                                                                                                                          "list_claimable_pages"
                                                                                                                                                                                                                                         ? {
                                                                                                                                                                                                                                             description:
                                                                                                                                                                                                                                               s._(
@@ -1387,7 +1440,7 @@ __d(
                                                                                                                                                                                                                                             ),
                                                                                                                                                                                                                                           }
                                                                                                                                                                                                                                         : e ===
-                                                                                                                                                                                                                                            "maiba_gp8_get_asset_create_context"
+                                                                                                                                                                                                                                            "list_claimable_ad_accounts"
                                                                                                                                                                                                                                           ? {
                                                                                                                                                                                                                                               description:
                                                                                                                                                                                                                                                 s._(
@@ -1398,7 +1451,7 @@ __d(
                                                                                                                                                                                                                                               ),
                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                           : e ===
-                                                                                                                                                                                                                                              "maiba_gp8_get_page_ig_connect_context"
+                                                                                                                                                                                                                                              "get_destination_portfolios"
                                                                                                                                                                                                                                             ? {
                                                                                                                                                                                                                                                 description:
                                                                                                                                                                                                                                                   s._(
@@ -1409,17 +1462,9 @@ __d(
                                                                                                                                                                                                                                                 ),
                                                                                                                                                                                                                                               }
                                                                                                                                                                                                                                             : e ===
-                                                                                                                                                                                                                                                "mma_onboarding_status"
+                                                                                                                                                                                                                                                "check_page_claimability"
                                                                                                                                                                                                                                               ? {
-                                                                                                                                                                                                                                                  completedName:
-                                                                                                                                                                                                                                                    s._(
-                                                                                                                                                                                                                                                      /*BTDS*/ "",
-                                                                                                                                                                                                                                                    ),
                                                                                                                                                                                                                                                   description:
-                                                                                                                                                                                                                                                    s._(
-                                                                                                                                                                                                                                                      /*BTDS*/ "",
-                                                                                                                                                                                                                                                    ),
-                                                                                                                                                                                                                                                  failedName:
                                                                                                                                                                                                                                                     s._(
                                                                                                                                                                                                                                                       /*BTDS*/ "",
                                                                                                                                                                                                                                                     ),
@@ -1427,14 +1472,55 @@ __d(
                                                                                                                                                                                                                                                     /*BTDS*/ "",
                                                                                                                                                                                                                                                   ),
                                                                                                                                                                                                                                                 }
-                                                                                                                                                                                                                                              : null;
+                                                                                                                                                                                                                                              : e ===
+                                                                                                                                                                                                                                                  "maiba_gp8_get_asset_create_context"
+                                                                                                                                                                                                                                                ? {
+                                                                                                                                                                                                                                                    description:
+                                                                                                                                                                                                                                                      s._(
+                                                                                                                                                                                                                                                        /*BTDS*/ "",
+                                                                                                                                                                                                                                                      ),
+                                                                                                                                                                                                                                                    name: s._(
+                                                                                                                                                                                                                                                      /*BTDS*/ "",
+                                                                                                                                                                                                                                                    ),
+                                                                                                                                                                                                                                                  }
+                                                                                                                                                                                                                                                : e ===
+                                                                                                                                                                                                                                                    "maiba_gp8_get_page_ig_connect_context"
+                                                                                                                                                                                                                                                  ? {
+                                                                                                                                                                                                                                                      description:
+                                                                                                                                                                                                                                                        s._(
+                                                                                                                                                                                                                                                          /*BTDS*/ "",
+                                                                                                                                                                                                                                                        ),
+                                                                                                                                                                                                                                                      name: s._(
+                                                                                                                                                                                                                                                        /*BTDS*/ "",
+                                                                                                                                                                                                                                                      ),
+                                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                                                  : e ===
+                                                                                                                                                                                                                                                      "mma_onboarding_status"
+                                                                                                                                                                                                                                                    ? {
+                                                                                                                                                                                                                                                        completedName:
+                                                                                                                                                                                                                                                          s._(
+                                                                                                                                                                                                                                                            /*BTDS*/ "",
+                                                                                                                                                                                                                                                          ),
+                                                                                                                                                                                                                                                        description:
+                                                                                                                                                                                                                                                          s._(
+                                                                                                                                                                                                                                                            /*BTDS*/ "",
+                                                                                                                                                                                                                                                          ),
+                                                                                                                                                                                                                                                        failedName:
+                                                                                                                                                                                                                                                          s._(
+                                                                                                                                                                                                                                                            /*BTDS*/ "",
+                                                                                                                                                                                                                                                          ),
+                                                                                                                                                                                                                                                        name: s._(
+                                                                                                                                                                                                                                                          /*BTDS*/ "",
+                                                                                                                                                                                                                                                        ),
+                                                                                                                                                                                                                                                      }
+                                                                                                                                                                                                                                                    : null;
     }
     ((l.MAIBAToolActivityHeaderIndexProvider = p),
       (l.getMAIBAToolActivityHeaderIndexes = f),
       (l.isMAIBAUnconfirmedToolWrite = g),
-      (l.useMAIBAToolActivityHeader = h),
-      (l.getMAIBANeutralToolActivityCopy = y),
-      (l.getMAIBAToolActivityCopy = C));
+      (l.useMAIBAToolActivityHeader = C),
+      (l.getMAIBANeutralToolActivityCopy = b),
+      (l.getMAIBAToolActivityCopy = v));
   },
   226,
 );

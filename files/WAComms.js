@@ -1154,8 +1154,10 @@ __d(
     function be(e) {
       if (e.tag === "iq") {
         var t = e.attrs.type;
-        if (t === "result" || t === "error")
-          return o("WAWap").decodeAsString(e.attrs.id) || null;
+        if (t === "result" || t === "error") {
+          var n = e.attrs.id;
+          return n == null ? null : o("WAWap").decodeAsString(n) || null;
+        }
       }
       return null;
     }
@@ -1188,7 +1190,7 @@ __d(
       (l.waitForConnection = ce),
       (l.castSmaxStanza = de),
       (l.isActiveSocket = me),
-      (l._sendIq = pe),
+      (l.sendIq = pe),
       (l.sendSmaxStanza = _e),
       (l.sendPing = fe),
       (l.startHandlingRequests = ge),

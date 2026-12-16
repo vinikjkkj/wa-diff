@@ -145,6 +145,17 @@ __d(
             status: "committed_unsettled",
             to: p(g, n.field, n.fromCTA),
           };
+        } else if (n.field === "audience_advantage_plus") {
+          var k = p(g, n.field, n.from);
+          v = {
+            display: { from: n.from, requested: n.to, to: k },
+            field: "audience_advantage_plus",
+            from: n.from,
+            reason: "COMMIT_FAILED",
+            requested: n.to,
+            status: "committed_unsettled",
+            to: k,
+          };
         } else if (
           n.field === "audience_age" ||
           n.field === "audience_custom" ||
@@ -152,14 +163,14 @@ __d(
           n.field === "audience_interests" ||
           n.field === "audience_location"
         ) {
-          var k,
-            I =
-              ((k = C) == null ? void 0 : k.status) === "ok" &&
+          var I,
+            T =
+              ((I = C) == null ? void 0 : I.status) === "ok" &&
               C.field === n.field
                 ? C.display
                 : { from: n.from, requested: n.to, to: n.from };
           v = {
-            display: I,
+            display: T,
             field: n.field,
             from: n.from,
             reason: "COMMIT_FAILED",
@@ -197,14 +208,14 @@ __d(
                   })
                 : s(0, 184319, n.field);
       }
-      var T = c(C, v),
-        D = u(C, v),
-        x = n.mode === "direct",
-        $ = { action: r, isClamped: T, isDirect: x, isRounded: D, receipt: v };
+      var D = c(C, v),
+        x = u(C, v),
+        $ = n.mode === "direct",
+        P = { action: r, isClamped: D, isDirect: $, isRounded: x, receipt: v };
       return (
         v.status !== "refused" &&
-          o("MAIBALWIFormProposalForm").rememberLWIFormProposalResult(a, $),
-        { isReplay: !1, result: $ }
+          o("MAIBALWIFormProposalForm").rememberLWIFormProposalResult(a, P),
+        { isReplay: !1, result: P }
       );
     }
     ((l.isLWIRoundingOnly = u),

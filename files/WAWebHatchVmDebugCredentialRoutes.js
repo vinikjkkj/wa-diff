@@ -83,6 +83,7 @@ __d(
           e.JarvisPaths.PEERS_MAILBOX_SEND,
           e.JarvisPaths.WALLET_PAYMENT_VERIFICATION_CALLBACK,
           e.JarvisPaths.WALLET_PAYMENT_VERIFICATION_START,
+          e.JarvisPaths.WALLET_PREFERENCE_SAVE,
         ].map(e.serializeJarvisPath),
       );
     function d(e, t) {

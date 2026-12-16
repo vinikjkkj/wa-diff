@@ -72,6 +72,16 @@ __d(
           r("WAWebODS").incr("web.call.video_effects.worker_idle_stop");
           break e;
         }
+        if (e === "worker_recovery_context_lost") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.worker_recovery.context_lost",
+          );
+          break e;
+        }
+        if (e === "worker_recovery_timeout") {
+          r("WAWebODS").incr("web.call.video_effects.worker_recovery.timeout");
+          break e;
+        }
         if (e === "model_size_full") {
           r("WAWebODS").incr("web.call.video_effects.model_size.full");
           break e;
@@ -82,6 +92,18 @@ __d(
         }
         if (e === "model_size_small") {
           r("WAWebODS").incr("web.call.video_effects.model_size.small");
+          break e;
+        }
+        if (e === "model_size_step_down_medium") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.model_size.step_down.medium",
+          );
+          break e;
+        }
+        if (e === "model_size_step_down_small") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.model_size.step_down.small",
+          );
           break e;
         }
         if (e === "warm_up_under_15") {
@@ -126,6 +148,72 @@ __d(
         }
         if (e === "stopped_too_slow") {
           r("WAWebODS").incr("web.call.video_effects.stopped.too_slow");
+          break e;
+        }
+        if (e === "stopped_failed_context_lost") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.stopped.failed.context_lost",
+          );
+          break e;
+        }
+        if (e === "stopped_failed_frame_errors") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.stopped.failed.frame_errors",
+          );
+          break e;
+        }
+        if (e === "stopped_failed_post_error") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.stopped.failed.post_error",
+          );
+          break e;
+        }
+        if (e === "stopped_failed_timeout") {
+          r("WAWebODS").incr("web.call.video_effects.stopped.failed.timeout");
+          break e;
+        }
+        if (e === "stopped_failed_worker_error") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.stopped.failed.worker_error",
+          );
+          break e;
+        }
+        if (e === "stopped_overloaded_full") {
+          r("WAWebODS").incr("web.call.video_effects.stopped.overloaded.full");
+          break e;
+        }
+        if (e === "stopped_overloaded_medium") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.stopped.overloaded.medium",
+          );
+          break e;
+        }
+        if (e === "stopped_overloaded_small") {
+          r("WAWebODS").incr("web.call.video_effects.stopped.overloaded.small");
+          break e;
+        }
+        if (e === "stopped_start_error_chunk_load") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.stopped.start_error.chunk_load",
+          );
+          break e;
+        }
+        if (e === "stopped_start_error_context_lost") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.stopped.start_error.context_lost",
+          );
+          break e;
+        }
+        if (e === "stopped_start_error_init_failed") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.stopped.start_error.init_failed",
+          );
+          break e;
+        }
+        if (e === "stopped_start_error_worker_error") {
+          r("WAWebODS").incr(
+            "web.call.video_effects.stopped.start_error.worker_error",
+          );
           break e;
         }
         if (e === "custom_background_added") {

@@ -61,7 +61,6 @@ __d(
     "WAWebPersistedJobManagerWorkerCompatible",
     "WAWebRegisterPassiveTasksForConnectWorker",
     "WAWebRegisterPassiveTasksForConnectWorkerCompatible",
-    "WAWebRunInTransaction",
     "WAWebSchemaVersions",
     "WAWebSuspiciousLinkMetrics",
     "WAWebSyncdOrphanWorkerCompatible",
@@ -436,7 +435,6 @@ __d(
                         },
                   lidDeviceJid: (l = a.lidDeviceJid) != null ? l : "",
                   displayName: (u = a.displayName) != null ? u : "",
-                  runInTransaction: o("WAWebRunInTransaction").runInTransaction,
                 }),
                   o("WAWebGlobals").setAllowHistorySyncPutAllowDuplicate(
                     a.allowHistorySyncPutAllowDuplicate,

@@ -20,7 +20,7 @@ __d(
     }
     function d(e, t, n) {
       for (var r = [], o = t; o < n; ) {
-        var a = o + 8 <= n ? m(e, o, n) : null;
+        var a = m(e, o, n);
         if (a == null) return null;
         (r.push({
           type: e.getUint32(o + 4, !1),
@@ -32,6 +32,7 @@ __d(
       return r;
     }
     function m(e, t, n) {
+      if (t + 8 > n) return null;
       var r = e.getUint32(t, !1);
       if (r === 0) return { size: n - t, headerBytes: 8 };
       var o = r === 1,
@@ -51,6 +52,7 @@ __d(
       (i.findOnlyBox = u),
       (i.readChildren = c),
       (i.readBoxes = d),
+      (i.readBoxHeader = m),
       (i.readUint64 = p));
   },
   66,

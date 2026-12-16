@@ -20,6 +20,7 @@ __d(
         "due_at_property",
         "detail",
         "lodging_detail",
+        "earlier_booking",
       ]);
     function f(e, t) {
       var n,
@@ -83,7 +84,7 @@ __d(
         (n == null ? void 0 : n.maxGuests) != null &&
           a.push({ kind: "max_guests", count: n.maxGuests }),
         i("location", t.location),
-        L(e).forEach(function (e) {
+        E(e).forEach(function (e) {
           return i("note", e);
         }),
         a
@@ -94,9 +95,9 @@ __d(
         r,
         a,
         i,
-        l = x(e),
-        s = N(l, "total"),
-        u = E(l, t),
+        l = $(e),
+        s = M(l, "total"),
+        u = k(l, t),
         c = [],
         d = function (t, n, r) {
           var e = o("WAWebHatchJsonReaders").trimToNull(n != null ? n : ""),
@@ -104,31 +105,31 @@ __d(
               t.kind === "text" &&
               o("WAWebHatchJsonReaders").trimToNull(t.text) == null;
           e != null &&
-            !F(e) &&
+            !O(e) &&
             !a &&
             c.push({ label: t, amount: e, style: r, opensTaxesInfo: !1 });
         };
       return (
-        d(k(t), (n = N(l, "base_rate")) == null ? void 0 : n.amount, "item"),
+        d(I(t), (n = M(l, "base_rate")) == null ? void 0 : n.amount, "item"),
         d(
           { kind: "taxes_and_fees" },
-          (r = N(l, "taxes_and_fees")) == null ? void 0 : r.amount,
+          (r = M(l, "taxes_and_fees")) == null ? void 0 : r.amount,
           "item",
         ),
-        I(l).forEach(function (e) {
+        T(l).forEach(function (e) {
           return d({ kind: "text", text: e.text }, e.amount, "item");
         }),
         u.totalIsTheCharge ||
-          T(t, u.dueAtProperty).forEach(function (e) {
+          D(t, u.dueAtProperty).forEach(function (e) {
             return d(e.label, e.amount, "item");
           }),
         c.push({
-          label: P(s, e.currency),
+          label: N(s, e.currency),
           amount: u.totalAmount,
           style: "total",
           opensTaxesInfo: !1,
         }),
-        D(u) && d({ kind: "pay_now" }, u.payNow, "payment"),
+        x(u) && d({ kind: "pay_now" }, u.payNow, "payment"),
         ((a = (i = t.payment) == null ? void 0 : i.installments) != null
           ? a
           : []
@@ -136,7 +137,7 @@ __d(
           return d({ kind: "text", text: e.label }, e.amount, "payment");
         }),
         d({ kind: "due_at_property" }, u.dueAtProperty, "payment"),
-        t.policies == null ? c : $(c)
+        t.policies == null ? c : P(c)
       );
     }
     function b(e) {
@@ -191,12 +192,20 @@ __d(
             };
     }
     function L(e) {
-      return x(e).flatMap(function (e) {
+      return $(e).flatMap(function (e) {
+        return e.type === "earlier_booking" &&
+          !o("WAWebHatchJsonReaders").isBlankText(e.displayText)
+          ? [e.displayText]
+          : [];
+      });
+    }
+    function E(e) {
+      return $(e).flatMap(function (e) {
         var t = o("WAWebHatchJsonReaders").trimToNull(e.displayText);
         return e.type === "detail" && t != null ? [t] : [];
       });
     }
-    function E(e, t) {
+    function k(e, t) {
       var n,
         r,
         a,
@@ -205,15 +214,15 @@ __d(
         s,
         u,
         c,
-        d = N(e, "due_at_property");
+        d = M(e, "due_at_property");
       return {
         totalAmount: o("WAWebHatchJsonReaders").trimToNull(
-          (n = (r = N(e, "total")) == null ? void 0 : r.amount) != null
+          (n = (r = M(e, "total")) == null ? void 0 : r.amount) != null
             ? n
             : "",
         ),
         payNow: o("WAWebHatchJsonReaders").trimToNull(
-          (a = (i = N(e, "pay_now")) == null ? void 0 : i.amount) != null
+          (a = (i = M(e, "pay_now")) == null ? void 0 : i.amount) != null
             ? a
             : "",
         ),
@@ -237,11 +246,11 @@ __d(
           }),
       };
     }
-    function k(e) {
+    function I(e) {
       var t = e.trip != null ? g(e.trip) : null;
       return t != null ? { kind: "nights", count: t } : { kind: "base_rate" };
     }
-    function I(e) {
+    function T(e) {
       return e.flatMap(function (e) {
         var t = o("WAWebHatchJsonReaders").trimToNull(e.displayText);
         return !_.has(e.type) && t != null
@@ -249,7 +258,7 @@ __d(
           : [];
       });
     }
-    function T(e, t) {
+    function D(e, t) {
       var n,
         r,
         o = (n = (r = e.price) == null ? void 0 : r.fees) != null ? n : [];
@@ -259,17 +268,17 @@ __d(
           })
         : [{ label: { kind: "property_fees" }, amount: t }];
     }
-    function D(e) {
+    function x(e) {
       var t = e.payNow,
         n = e.totalAmount,
-        r = n != null && t != null && M(n, t);
+        r = n != null && t != null && w(n, t);
       return !(e.totalIsTheCharge && e.dueAtProperty != null && r);
     }
-    function x(e) {
+    function $(e) {
       var t;
       return (t = e.stayTotals) != null ? t : e.totals;
     }
-    function $(e) {
+    function P(e) {
       var t = e.findIndex(function (e) {
           return e.label.kind === "taxes_and_fees";
         }),
@@ -285,7 +294,7 @@ __d(
           : e;
       });
     }
-    function P(e, t) {
+    function N(e, t) {
       var n,
         r,
         a,
@@ -303,15 +312,15 @@ __d(
         ? { kind: "total_with_currency", currency: l.toUpperCase() }
         : { kind: "total" };
     }
-    function N(e, t) {
+    function M(e, t) {
       return e.find(function (e) {
         return e.type === t;
       });
     }
-    function M(e, t) {
+    function w(e, t) {
       if (e === t) return !0;
-      var n = w(e),
-        r = w(t);
+      var n = A(e),
+        r = A(t);
       return (
         n != null &&
         r != null &&
@@ -319,26 +328,26 @@ __d(
         n.currency === r.currency
       );
     }
-    function w(e) {
-      var t = c.exec(O(e).trim());
+    function A(e) {
+      var t = c.exec(B(e).trim());
       if (t == null) return null;
       var n = t[1],
         r = t[2],
         o = t[3],
         a = t[4],
-        i = A(o);
+        i = F(o);
       return i == null
         ? null
         : { value: r === "" ? i : -i, currency: n.trim() + "|" + a.trim() };
     }
-    function A(e) {
+    function F(e) {
       return d.test(e) || m.test(e) ? Number(e.replace(/,/g, "")) : null;
     }
-    function F(e) {
-      var t = O(e).replace(/\D/g, "");
+    function O(e) {
+      var t = B(e).replace(/\D/g, "");
       return t !== "" && /^0+$/.test(t);
     }
-    function O(e) {
+    function B(e) {
       return e.replace(
         /(?:[0-9\u0660-\u0669\u06F0-\u06F9\u07C0-\u07C9\u0966-\u096F\u09E6-\u09EF\u0A66-\u0A6F\u0AE6-\u0AEF\u0B66-\u0B6F\u0BE6-\u0BEF\u0C66-\u0C6F\u0CE6-\u0CEF\u0D66-\u0D6F\u0DE6-\u0DEF\u0E50-\u0E59\u0ED0-\u0ED9\u0F20-\u0F29\u1040-\u1049\u1090-\u1099\u17E0-\u17E9\u1810-\u1819\u1946-\u194F\u19D0-\u19D9\u1A80-\u1A89\u1A90-\u1A99\u1B50-\u1B59\u1BB0-\u1BB9\u1C40-\u1C49\u1C50-\u1C59\uA620-\uA629\uA8D0-\uA8D9\uA900-\uA909\uA9D0-\uA9D9\uA9F0-\uA9F9\uAA50-\uAA59\uABF0-\uABF9\uFF10-\uFF19]|\uD801[\uDCA0-\uDCA9]|[\uD803\uD818][\uDD30-\uDD39\uDD40-\uDD49]|\uD804[\uDC66-\uDC6F\uDCF0-\uDCF9\uDD36-\uDD3F\uDDD0-\uDDD9\uDEF0-\uDEF9]|\uD805[\uDC50-\uDC59\uDCD0-\uDCD9\uDE50-\uDE59\uDEC0-\uDEC9\uDED0-\uDEE3\uDF30-\uDF39]|\uD806[\uDCE0-\uDCE9\uDD50-\uDD59\uDFF0-\uDFF9]|\uD807[\uDC50-\uDC59\uDD50-\uDD59\uDDA0-\uDDA9\uDDE0-\uDDE9\uDF50-\uDF59]|\uD81A[\uDE60-\uDE69\uDEC0-\uDEC9\uDF50-\uDF59]|\uD81B[\uDD70-\uDD79]|\uD833[\uDCF0-\uDCF9]|\uD835[\uDFCE-\uDFFF]|\uD838[\uDD40-\uDD49\uDEF0-\uDEF9]|\uD839[\uDCF0-\uDCF9\uDDF1-\uDDFA]|\uD83A[\uDD50-\uDD59]|\uD83E[\uDFF0-\uDFF9])/g,
         function (e) {
@@ -360,7 +369,8 @@ __d(
       (l.hatchPartialRefundPolicy = v),
       (l.isHatchExpediaCheckout = S),
       (l.hatchBookingConsent = R),
-      (l.hatchDetailNotes = L));
+      (l.hatchHotelEarlierBookingNotices = L),
+      (l.hatchDetailNotes = E));
   },
   98,
 );

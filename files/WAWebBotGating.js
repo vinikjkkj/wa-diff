@@ -341,21 +341,16 @@ __d(
     }
     function X() {
       return o("WAWebABProps").getABPropConfigValue(
-        "ai_chat_threads_pin_max_count",
-      );
-    }
-    function Y() {
-      return o("WAWebABProps").getABPropConfigValue(
         "wa_web_bot_orphan_logic_enabled",
       );
     }
-    function J() {
+    function Y() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "ai_file_upload_size_limit_mb",
       );
       return e * 1024 * 1024;
     }
-    function Z() {
+    function J() {
       var e = o("WAWebABProps").getABPropConfigValue(
         "ai_video_upload_size_limit_mb",
       );
@@ -401,10 +396,9 @@ __d(
       (l.getImplicitThreadRoutingStrategy = j),
       (l.isImplicitThreadRoutingEnabled = K),
       (l.isDefaultThreadRoutingEnabled = Q),
-      (l.getAiThreadPinMaxCount = X),
-      (l.isBotOrphanMsgEnabled = Y),
-      (l.getMetaAiDocumentUploadSizeLimitBytes = J),
-      (l.getMetaAiVideoUploadSizeLimitBytes = Z));
+      (l.isBotOrphanMsgEnabled = X),
+      (l.getMetaAiDocumentUploadSizeLimitBytes = Y),
+      (l.getMetaAiVideoUploadSizeLimitBytes = J));
   },
   98,
 );

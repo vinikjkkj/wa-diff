@@ -222,14 +222,14 @@ __d(
           V = W.reportingInfoRows,
           H = W.skipReasonCounts,
           G = $[2],
-          z = G.addonPromises,
+          J = G.addonPromises,
           Z = G.parsedMessages,
           ee = G.reportingInfoRows,
           te = [].concat(A, U, Z),
-          ne = [].concat(M, q, z),
+          ne = [].concat(M, q, J),
           re = [].concat(O, V, ee);
         if (te.length === 0) {
-          var oe;
+          var oe, ae;
           (o("WALogger").WARN(
             s ||
               (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -261,12 +261,18 @@ __d(
                 uncountedCount: 0,
               },
             ),
-            ((oe = B.get(
+            (((oe = B.get(
               o("WAWebGroupHistoryReceiverFailureReason")
-                .SKIP_REASON_REPORTING_TOKEN_MISSING_FROM_PUBLIC_STANZA,
+                .SKIP_REASON_REPORTING_TOKEN,
             )) != null
               ? oe
-              : 0) > 0 &&
+              : 0) > 0 ||
+              ((ae = B.get(
+                o("WAWebGroupHistoryReceiverFailureReason")
+                  .SKIP_REASON_REPORTING_TOKEN_MISSING_FROM_PUBLIC_STANZA,
+              )) != null
+                ? ae
+                : 0) > 0) &&
               (await o(
                 "WAWebUpdateMessageHistoryBundleState",
               ).updateGroupHistoryBundleState(
@@ -286,40 +292,40 @@ __d(
           te.length,
           U.length,
         );
-        var ae = await j(te),
-          ie = new Set(
+        var ie = await z(te),
+          le = new Set(
             Z.map(function (e) {
               return e.id.toString();
             }),
           ),
-          le = N(await K(ae, a), ie),
-          se = await Q(ne, T),
-          ue =
-            le.filter(function (e) {
-              return !ie.has(e.id.toString());
+          se = N(await j(ie, a), le),
+          ue = await K(ne, T),
+          ce =
+            se.filter(function (e) {
+              return !le.has(e.id.toString());
             }).length <
             v.messages.length + _
               ? o("WAWebGroupHistoryMsgData.flow")
                   .MessageHistoryBundleProcessState.INJECTED_PARTIAL
               : o("WAWebGroupHistoryMsgData.flow")
                   .MessageHistoryBundleProcessState.INJECTED,
-          ce = new Set(
+          de = new Set(
             U.map(function (e) {
               return e.id.toString();
             }),
           ),
-          de = new Set(
-            ae.map(function (e) {
+          me = new Set(
+            ie.map(function (e) {
               return e.id.toString();
             }),
           ),
-          me = new Set(
-            le.map(function (e) {
+          pe = new Set(
+            se.map(function (e) {
               return e.id.toString();
             }),
           );
         if (
-          (await X(le, a, t.id, function (e) {
+          (await Q(se, a, t.id, function (e) {
             var t,
               n = new Set(
                 e.map(function (e) {
@@ -329,10 +335,10 @@ __d(
             ((g = !0),
               o("WAWebBackendApi").frontendFireAndForget(
                 "logGroupHistoryDbInserted",
-                babelHelpers.extends({}, Y(e, ce, ie, F), {
+                babelHelpers.extends({}, X(e, de, le, F), {
                   applyDurationMs: Math.round(self.performance.now() - i),
                   dbIgnoredOlderMessages:
-                    ue ===
+                    ce ===
                     o("WAWebGroupHistoryMsgData.flow")
                       .MessageHistoryBundleProcessState.INJECTED_PARTIAL,
                   groupId: l,
@@ -341,9 +347,9 @@ __d(
                   )).formatReceiverFailureReason(
                     t.mergeReasonCounts([
                       ["", B],
-                      ["", J(A, de, me, n)],
+                      ["", Y(A, me, pe, n)],
                       [t.OUT_WINDOW_PIN_REASON_PREFIX, H],
-                      [t.OUT_WINDOW_PIN_REASON_PREFIX, J(U, de, me, n)],
+                      [t.OUT_WINDOW_PIN_REASON_PREFIX, Y(U, me, pe, n)],
                     ]),
                   ),
                 }),
@@ -352,8 +358,8 @@ __d(
           re.length > 0)
         )
           try {
-            var pe = new Set(
-                le.flatMap(function (e) {
+            var _e = new Set(
+                se.flatMap(function (e) {
                   var t = [e.id.toString()];
                   return (
                     e.protocolMessageKey != null &&
@@ -362,12 +368,12 @@ __d(
                   );
                 }),
               ),
-              _e = re.filter(function (e) {
-                return pe.has(e.msgKey);
+              fe = re.filter(function (e) {
+                return _e.has(e.msgKey);
               });
-            _e.length > 0 &&
+            fe.length > 0 &&
               (await o("WAWebDBReportingTokenUtils").handleAddReportingInfos(
-                _e,
+                fe,
               ));
           } catch (e) {
             o("WALogger").WARN(
@@ -379,33 +385,33 @@ __d(
               r("WAWebSerializeError")(e),
             );
           }
-        (await o("WAWebMsgStoreExtensions").handleStoredSyncedMsgs(le),
-          le.length > 0 &&
+        (await o("WAWebMsgStoreExtensions").handleStoredSyncedMsgs(se),
+          se.length > 0 &&
             (await o("WAWebBackendApi").frontendSendAndReceive(
               "hydrateReactionsForMessages",
               {
-                messageIds: le.map(function (e) {
+                messageIds: se.map(function (e) {
                   return e.id.toString();
                 }),
               },
             ),
             await Promise.all(
-              le.map(function (e) {
+              se.map(function (e) {
                 return o("WAWebHandleOrphansForNewMsg").handleOrphansForNewMsg(
                   e,
                 );
               }),
             )),
-          se.length > 0 &&
+          ue.length > 0 &&
             (await o("WAWebAddonProcessMsgs").processMsgsAndGetOrphans(
-              se,
+              ue,
               null,
               o("WAWebAddonConstants").AddonProcessMode
                 .ProcessGroupHistoryBundle,
             )),
           await o(
             "WAWebUpdateMessageHistoryBundleState",
-          ).updateGroupHistoryBundleState(t.id, ue));
+          ).updateGroupHistoryBundleState(t.id, ce));
       } catch (e) {
         if (e instanceof r("WAWeb-dexie").BulkError) {
           (g ||
@@ -475,90 +481,92 @@ __d(
     }
     async function D(e) {
       for (
-        var t = e.baseMessage,
-          n = e.bundleMessageKey,
-          a = e.bundleProtoMessages,
-          i = e.chatId,
-          l = e.skipMessageTooOldCheck,
-          s = l === void 0 ? !1 : l,
-          u = e.validationCtx,
-          c = [],
-          d = new Set(),
+        var t,
+          n,
+          a = e.baseMessage,
+          i = e.bundleMessageKey,
+          l = e.bundleProtoMessages,
+          s = e.chatId,
+          u = e.skipMessageTooOldCheck,
+          c = u === void 0 ? !1 : u,
+          d = e.validationCtx,
           m = [],
-          C = [],
-          b = o("WATimeUtils").unixTime(),
-          v = { count: 0, ids: [] },
-          S = { count: 0, ids: [] },
+          C = new Set(),
+          b = [],
+          v = [],
+          S = o("WATimeUtils").unixTime(),
           R = { count: 0, ids: [] },
           L = { count: 0, ids: [] },
           E = { count: 0, ids: [] },
-          k = 0,
-          I = [],
-          T = o(
+          k = { count: 0, ids: [] },
+          I = { count: 0, ids: [] },
+          T = 0,
+          D = [],
+          P = o(
             "WAWebGroupHistoryGating",
           ).shouldSkipUnsupportedMessagesFromBundle(),
-          D =
-            u != null && r("justknobx")._("7544")
-              ? W(u.messageBytesArray)
+          N =
+            d != null && r("justknobx")._("7544")
+              ? W(d.messageBytesArray)
               : null,
-          P = 0;
-        P < a.length;
-        P++
+          M = 0;
+        M < l.length;
+        M++
       ) {
-        var N,
-          M = a[P],
-          w = (N = M.key) == null ? void 0 : N.id;
+        var w,
+          U = l[M],
+          V = (w = U.key) == null ? void 0 : w.id;
         try {
-          if (T && O(M)) {
-            var U, V;
+          if (P && O(U)) {
+            var z, j;
             B(
-              E,
-              (U = (V = M.key) == null ? void 0 : V.id) != null ? U : "unknown",
+              I,
+              (z = (j = U.key) == null ? void 0 : j.id) != null ? z : "unknown",
             );
             continue;
           }
-          var H = $({
-            baseMessage: t,
-            bundleMessageKey: n,
-            messageInfo: M,
-            scrubUnattestableFields: T,
+          var K = $({
+            baseMessage: a,
+            bundleMessageKey: i,
+            messageInfo: U,
+            scrubUnattestableFields: P,
           });
-          if (H == null) {
-            k++;
+          if (K == null) {
+            T++;
             continue;
           }
-          if (T && !F(H)) {
-            B(L, H.id);
+          if (P && !F(K)) {
+            B(k, K.id);
             continue;
           }
-          if (!A(H, i)) {
-            B(v, H.id);
+          if (!A(K, s)) {
+            B(R, K.id);
             continue;
           }
-          if (G(H, b)) {
-            B(S, H.id);
+          if (H(K, S)) {
+            B(L, K.id);
             continue;
           }
-          if (!s && z(H, b)) {
-            B(R, H.id);
+          if (!c && G(K, S)) {
+            B(E, K.id);
             continue;
           }
-          if (u != null) {
-            var j = u.messageBytesArray[P];
-            (D != null && (j = w == null ? null : D.get(w)),
-              I.push(q({ msgWithBytes: j, parsedMsg: H, validationCtx: u })));
+          if (d != null) {
+            var Q = d.messageBytesArray[M];
+            (N != null && (Q = V == null ? null : N.get(V)),
+              D.push(q({ msgWithBytes: Q, parsedMsg: K, validationCtx: d })));
           }
-          (c.push(H),
-            x(M) && d.add(H.id.toString()),
-            m.push(
+          (m.push(K),
+            x(U) && C.add(K.id.toString()),
+            b.push(
               o("WAWebAddonProcessMsgsUtils").parseHistorySyncMsg({
-                webMsgInfo: M,
-                parsedWebMsgInfo: H,
+                webMsgInfo: U,
+                parsedWebMsgInfo: K,
                 isFromCag: !1,
               }),
             ));
         } catch (e) {
-          (k++,
+          (T++,
             o("WALogger").WARN(
               p ||
                 (p = babelHelpers.taggedTemplateLiteralLoose([
@@ -566,19 +574,27 @@ __d(
                   ": ",
                   "",
                 ])),
-              P,
+              M,
               r("WAWebSerializeError")(e),
             ));
         }
       }
-      var K = new Set();
-      for (var Q of await Promise.all(I)) {
-        var X = Q.droppedMsgKey,
-          Y = Q.row;
-        (Y != null && C.push(Y), X != null && K.add(X));
+      var X = new Set(),
+        Y = new Map();
+      for (var J of await Promise.all(D)) {
+        var Z = J.dropped,
+          ee = J.row;
+        if ((ee != null && v.push(ee), Z != null)) {
+          var te;
+          (X.add(Z.msgKey),
+            Y.set(
+              Z.skipReason,
+              ((te = Y.get(Z.skipReason)) != null ? te : 0) + 1,
+            ));
+        }
       }
       return (
-        L.count > 0 &&
+        k.count > 0 &&
           o("WALogger").WARN(
             _ ||
               (_ = babelHelpers.taggedTemplateLiteralLoose([
@@ -586,10 +602,10 @@ __d(
                 " messages have an unsupported type => ",
                 "",
               ])),
-            L.count,
-            L.ids,
+            k.count,
+            k.ids,
           ),
-        E.count > 0 &&
+        I.count > 0 &&
           o("WALogger")
             .WARN(
               f ||
@@ -598,11 +614,11 @@ __d(
                   " messages are scheduled or reveal-pending => ",
                   "",
                 ])),
-              E.count,
-              E.ids,
+              I.count,
+              I.ids,
             )
             .sendLogs("group-history-bundle-scheduled-or-reveal-pending"),
-        v.count > 0 &&
+        R.count > 0 &&
           o("WALogger").WARN(
             g ||
               (g = babelHelpers.taggedTemplateLiteralLoose([
@@ -611,11 +627,11 @@ __d(
                 " => ",
                 "",
               ])),
-            v.count,
-            i.toLogString(),
-            v.ids,
+            R.count,
+            s.toLogString(),
+            R.ids,
           ),
-        S.count > 0 &&
+        L.count > 0 &&
           o("WALogger").WARN(
             h ||
               (h = babelHelpers.taggedTemplateLiteralLoose([
@@ -623,10 +639,10 @@ __d(
                 " messages are expired => ",
                 "",
               ])),
-            S.count,
-            S.ids,
+            L.count,
+            L.ids,
           ),
-        R.count > 0 &&
+        E.count > 0 &&
           o("WALogger").WARN(
             y ||
               (y = babelHelpers.taggedTemplateLiteralLoose([
@@ -634,45 +650,60 @@ __d(
                 " messages exceed message time limit => ",
                 "",
               ])),
-            R.count,
-            R.ids,
+            E.count,
+            E.ids,
           ),
         {
-          parsedMessages: c.filter(function (e) {
-            return !K.has(e.id.toString());
+          parsedMessages: m.filter(function (e) {
+            return !X.has(e.id.toString());
           }),
-          addonPromises: m,
-          reportingInfoRows: C,
-          pinnedMsgKeys: d,
+          addonPromises: b,
+          reportingInfoRows: v,
+          pinnedMsgKeys: C,
           skipReasonCounts: new Map([
             [
               o("WAWebGroupHistoryReceiverFailureReason")
                 .SKIP_REASON_NOT_SHAREABLE,
-              L.count + E.count,
+              k.count + I.count,
             ],
             [
               o("WAWebGroupHistoryReceiverFailureReason")
                 .SKIP_REASON_INVALID_JID,
-              v.count,
+              R.count,
             ],
             [
               o("WAWebGroupHistoryReceiverFailureReason").SKIP_REASON_EXPIRED,
-              S.count,
+              L.count,
             ],
             [
               o("WAWebGroupHistoryReceiverFailureReason")
                 .SKIP_REASON_TIMESTAMP_TOO_OLD,
-              R.count,
+              E.count,
             ],
             [
               o("WAWebGroupHistoryReceiverFailureReason")
                 .SKIP_REASON_PARSE_FAILED,
-              k,
+              T,
             ],
             [
               o("WAWebGroupHistoryReceiverFailureReason")
                 .SKIP_REASON_REPORTING_TOKEN_MISSING_FROM_PUBLIC_STANZA,
-              K.size,
+              (t = Y.get(
+                o("WAWebGroupHistoryReceiverFailureReason")
+                  .SKIP_REASON_REPORTING_TOKEN_MISSING_FROM_PUBLIC_STANZA,
+              )) != null
+                ? t
+                : 0,
+            ],
+            [
+              o("WAWebGroupHistoryReceiverFailureReason")
+                .SKIP_REASON_REPORTING_TOKEN,
+              (n = Y.get(
+                o("WAWebGroupHistoryReceiverFailureReason")
+                  .SKIP_REASON_REPORTING_TOKEN,
+              )) != null
+                ? n
+                : 0,
             ],
           ]),
         }
@@ -927,25 +958,40 @@ __d(
       var t = e.msgWithBytes,
         n = e.parsedMsg,
         a = e.validationCtx;
-      if (t == null) return { row: null, droppedMsgKey: null };
+      if (t == null) return { row: null, dropped: null };
       try {
         var i = await o(
             "WAWebGroupHistoryReportingTokenValidator",
           ).validateAndBuildReportingInfoRow(n, t, a),
           l = i.failureReason,
-          s = i.row;
-        return V(n, l)
-          ? { row: null, droppedMsgKey: n.id.toString() }
-          : (l != null &&
-              H(l) &&
-              U(
-                n,
-                "[ghs] reporting token validation failed (reason " +
-                  l +
-                  ") for msg " +
-                  n.id.toString(),
-              ),
-            { row: s, droppedMsgKey: null });
+          s = i.rejected,
+          u = s === void 0 ? !1 : s,
+          c = i.row,
+          d = V(n, l, u);
+        return (
+          d != null &&
+            o(
+              "WAWebMessagingGatingUtils",
+            ).isReportingTokenValidationFailureDebugPlaceholderEnabled() &&
+            U(n, d),
+          u
+            ? {
+                row: null,
+                dropped: {
+                  msgKey: n.id.toString(),
+                  skipReason:
+                    l ===
+                    o("WAWebWamEnumReportingTokenValidationFailureReason")
+                      .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
+                      .GROUP_HISTORY_MESSAGE_MISSING_FROM_PUBLIC_STANZA
+                      ? o("WAWebGroupHistoryReceiverFailureReason")
+                          .SKIP_REASON_REPORTING_TOKEN_MISSING_FROM_PUBLIC_STANZA
+                      : o("WAWebGroupHistoryReceiverFailureReason")
+                          .SKIP_REASON_REPORTING_TOKEN,
+                },
+              }
+            : { row: c, dropped: null }
+        );
       } catch (e) {
         return (
           o("WALogger").WARN(
@@ -958,7 +1004,7 @@ __d(
             n.id.toString(),
             r("WAWebSerializeError")(e),
           ),
-          { row: null, droppedMsgKey: null }
+          { row: null, dropped: null }
         );
       }
     }
@@ -974,43 +1020,26 @@ __d(
         additionalInfo: t,
       });
     }
-    function V(e, t) {
-      return t !==
-        o("WAWebWamEnumReportingTokenValidationFailureReason")
-          .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
-          .GROUP_HISTORY_MESSAGE_MISSING_FROM_PUBLIC_STANZA ||
-        !o(
-          "WAWebGroupHistoryGating",
-        ).isGroupHistoryMissingFromPublicStanzaDropEnabled()
-        ? !1
-        : (o(
-            "WAWebMessagingGatingUtils",
-          ).isReportingTokenValidationFailureDebugPlaceholderEnabled() &&
-            U(
-              e,
-              "[ghs] msg " +
-                e.id.toString() +
-                " was not added: missing from the public reporting stanza (reason " +
-                t +
-                ")",
-            ),
-          !0);
+    function V(e, t, n) {
+      if (t == null) return null;
+      var r = e.id.toString();
+      return n
+        ? "[ghs] msg " + r + " was not added (reason " + t + ")"
+        : t ===
+              o("WAWebWamEnumReportingTokenValidationFailureReason")
+                .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
+                .UNSUPPORTED_VERSION ||
+            t ===
+              o("WAWebWamEnumReportingTokenValidationFailureReason")
+                .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
+                .GROUP_HISTORY_MESSAGE_MISSING_FROM_PUBLIC_STANZA
+          ? null
+          : "[ghs] reporting token validation failed (reason " +
+            t +
+            ") for msg " +
+            r;
     }
-    function H(e) {
-      return (
-        e !==
-          o("WAWebWamEnumReportingTokenValidationFailureReason")
-            .REPORTING_TOKEN_VALIDATION_FAILURE_REASON.UNSUPPORTED_VERSION &&
-        e !==
-          o("WAWebWamEnumReportingTokenValidationFailureReason")
-            .REPORTING_TOKEN_VALIDATION_FAILURE_REASON
-            .GROUP_HISTORY_MESSAGE_MISSING_FROM_PUBLIC_STANZA &&
-        o(
-          "WAWebMessagingGatingUtils",
-        ).isReportingTokenValidationFailureDebugPlaceholderEnabled()
-      );
-    }
-    function G(e, t) {
+    function H(e, t) {
       var n,
         r = e.ephemeralDuration;
       if (r == null || r === 0) return !1;
@@ -1018,7 +1047,7 @@ __d(
         i = a + r;
       return !o("WAWebEphemeralKeepInChatUtils").isKept(e.kicState) && i <= t;
     }
-    function z(e, t) {
+    function G(e, t) {
       var n,
         r = (n = e.t) != null ? n : 0;
       if (r === 0) return !1;
@@ -1027,7 +1056,7 @@ __d(
       );
       return r + 2 * a < t;
     }
-    async function j(e) {
+    async function z(e) {
       for (
         var t = e.map(function (e) {
             return e.id.toString();
@@ -1054,7 +1083,7 @@ __d(
         return !n[t];
       });
     }
-    async function K(e, t) {
+    async function j(e, t) {
       var n = await o("WAWebDBGroupsGroupMetadata").getGroupMetadata(t);
       if (n == null) return e;
       var r = n.ephemeralDuration;
@@ -1067,7 +1096,7 @@ __d(
           : e;
       });
     }
-    async function Q(e, t) {
+    async function K(e, t) {
       var n,
         r = await Promise.all(e),
         a = (n = []).concat.apply(n, r);
@@ -1086,7 +1115,7 @@ __d(
         return babelHelpers.extends({}, e, r, { id: n });
       });
     }
-    async function X(e, t, n, a) {
+    async function Q(e, t, n, a) {
       var i = null;
       try {
         var l,
@@ -1104,7 +1133,7 @@ __d(
             "WAWebApiFilterAndReplaceMessages",
           ).filterAndReplaceMessages(e),
           f = _.newMsgs,
-          g = Z(f, p == null ? void 0 : p.t),
+          g = J(f, p == null ? void 0 : p.t),
           h = await o("WAWebDBEncryptMultipleMsgs").encryptMultipleDBMsgs(
             g,
             !1,
@@ -1160,7 +1189,7 @@ __d(
             return y.has(e.id.toString());
           }),
         ),
-          await ee(g, t, i));
+          await Z(g, t, i));
       } catch (e) {
         if (e instanceof r("WAWeb-dexie").BulkError) {
           var C = i != null ? i.anchorInChatMsgId - 1 : null,
@@ -1239,7 +1268,7 @@ __d(
         throw e;
       }
     }
-    function Y(e, t, n, o) {
+    function X(e, t, n, o) {
       var a = r("countWhere")(e, function (e) {
           return t.has(e.id.toString());
         }),
@@ -1255,7 +1284,7 @@ __d(
         uncountedCount: i,
       };
     }
-    function J(e, t, n, a) {
+    function Y(e, t, n, a) {
       var i = e.map(function (e) {
         return e.id.toString();
       });
@@ -1283,14 +1312,14 @@ __d(
         ],
       ]);
     }
-    function Z(e, t) {
+    function J(e, t) {
       var n = t != null ? t : 0;
       return e.filter(function (e) {
         var t;
         return ((t = e.t) != null ? t : 0) > n;
       });
     }
-    async function ee(e, t, n) {
+    async function Z(e, t, n) {
       var a,
         i =
           n != null && (a = n.anchorMessage) != null && a.id

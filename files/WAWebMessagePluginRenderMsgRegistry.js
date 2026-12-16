@@ -31,6 +31,7 @@ __d(
         subtype: "hosted_unavailable_fanout",
         renderMsg: null,
       },
+      { type: "ciphertext", subtype: "reporting_token_drop", renderMsg: null },
       {
         type: "ciphertext",
         subtype: "view_once_unavailable_fanout",

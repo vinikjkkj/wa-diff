@@ -15,14 +15,15 @@ __d(
     var e,
       s,
       u,
-      c =
+      c,
+      d =
         e !== void 0
           ? e
           : (e = n("WAWebContactManagerCustomerProfileUpsertMutation.graphql"));
-    async function d(e, t) {
-      await _([{ chatJid: e, profile: t }]);
+    async function m(e, t) {
+      await f([{ chatJid: e, profile: t }]);
     }
-    async function m(e) {
+    async function p(e) {
       if (e.length === 0) return [];
       var t = e.map(function (e) {
           var t = e.chatJid,
@@ -46,7 +47,7 @@ __d(
         throw r("err")(
           "[CustomerManager] customer profile import: duplicate LID",
         );
-      var a = await L(t);
+      var a = await E(t);
       if (
         (a == null ? void 0 : a.profiles) == null ||
         a.conflicts == null ||
@@ -86,12 +87,12 @@ __d(
         })
       );
     }
-    async function p(e, t, n) {
+    async function _(e, t, n) {
       if (n === "")
         throw r("err")(
           "[CustomerManager] customer profile patch requires an etag",
         );
-      return C([
+      return b([
         babelHelpers.extends(
           {},
           o("WAWebContactManagerCustomerProfileUpsertInput").buildUpsertInput(
@@ -102,14 +103,14 @@ __d(
         ),
       ]);
     }
-    async function _(e) {
+    async function f(e) {
       if (e.length !== 0) {
-        var t = e.length === 1 ? f(e[0].profile) : null;
+        var t = e.length === 1 ? g(e[0].profile) : null;
         if (t != null) {
-          await g(e[0].chatJid, e[0].profile, t);
+          await h(e[0].chatJid, e[0].profile, t);
           return;
         }
-        var n = await C(
+        var n = await b(
           e.map(function (e) {
             var t = e.chatJid,
               n = e.profile;
@@ -124,18 +125,18 @@ __d(
           );
       }
     }
-    function f(e) {
+    function g(e) {
       var t = e.birthday,
         n = t == null ? void 0 : t.ifMatch;
       return t != null && n != null
         ? babelHelpers.extends({}, t, { ifMatch: n })
         : null;
     }
-    async function g(e, t, n, a) {
+    async function h(e, t, n, a) {
       var i, l;
       if (
         (a === void 0 && (a = 1),
-        !(await C([
+        !(await b([
           o("WAWebContactManagerCustomerProfileUpsertInput").buildUpsertInput(
             e,
             babelHelpers.extends({}, t, { birthday: n }),
@@ -153,7 +154,7 @@ __d(
           throw r("err")(
             "[CustomerManager] customer profile birthday could not be verified after conflict",
           );
-        await g(
+        await h(
           e,
           t,
           babelHelpers.extends({}, n, {
@@ -165,11 +166,11 @@ __d(
         );
       }
     }
-    async function h(e, t, n) {
+    async function y(e, t, n) {
       var a = o(
           "WAWebContactManagerCustomerProfileUpsertInput",
         ).buildFieldUpdateInput(e, t),
-        i = await b([a]),
+        i = await v([a]),
         l = i.confirmedSingleWrite,
         u = i.savedVersion,
         c = (function (e) {
@@ -194,32 +195,74 @@ __d(
       }
       return u;
     }
-    async function y(e) {
-      e.length !== 0 &&
-        (await C(
-          e.map(function (e) {
-            var t = e.chatJid,
-              n = e.values;
-            return o(
-              "WAWebContactManagerCustomerProfileUpsertInput",
-            ).buildCustomFieldValuesInput(t, n);
-          }),
-        ));
-    }
     async function C(e) {
-      return (await b(e)).synced;
+      var t, n;
+      if (e.length === 0) return [];
+      var a = e.map(function (e) {
+          var t = e.chatJid,
+            n = e.ifMatch,
+            r = e.values;
+          return o(
+            "WAWebContactManagerCustomerProfileUpsertInput",
+          ).buildCustomFieldValuesInput(t, r, n);
+        }),
+        i = await E(a),
+        l = new Set(
+          ((t = i == null ? void 0 : i.conflicts) != null ? t : []).map(
+            function (e) {
+              var t = e.lid_jid;
+              return t;
+            },
+          ),
+        );
+      if (
+        a.some(function (e) {
+          var t = e.if_match,
+            n = e.lid;
+          return t == null && l.has(n);
+        })
+      )
+        throw r("err")(
+          "[CustomerManager] customer profile upsert: conflict without version precondition",
+        );
+      var s = i == null || (n = i.profiles) == null ? void 0 : n.length;
+      if (s == null || s + l.size !== a.length)
+        throw r("err")(
+          "[CustomerManager] customer profile upsert: no confirmed profile write",
+        );
+      return (
+        o("WALogger").LOG(
+          u ||
+            (u = babelHelpers.taggedTemplateLiteralLoose([
+              "[CustomerManager] customer profile upsert: synced ",
+              " profiles",
+            ])),
+          s,
+        ),
+        e
+          .filter(function (e, t) {
+            return l.has(a[t].lid);
+          })
+          .map(function (e) {
+            var t = e.chatJid;
+            return t;
+          })
+      );
     }
     async function b(e) {
+      return (await v(e)).synced;
+    }
+    async function v(e) {
       var t,
         n,
         a,
         i,
-        l = await L(e),
+        l = await E(e),
         s = e.length === 1 ? e[0] : null;
       if (
         s != null &&
         s.if_match != null &&
-        !R(
+        !L(
           l == null ? void 0 : l.profiles,
           l == null ? void 0 : l.conflicts,
           s.lid,
@@ -251,23 +294,23 @@ __d(
           "[CustomerManager] customer profile upsert: no confirmed profile write",
         );
       o("WALogger").LOG(
-        u ||
-          (u = babelHelpers.taggedTemplateLiteralLoose([
+        c ||
+          (c = babelHelpers.taggedTemplateLiteralLoose([
             "[CustomerManager] customer profile upsert: synced ",
             " profiles",
           ])),
         e.length,
       );
-      var c = S(l, s);
+      var u = R(l, s);
       return {
-        confirmedSingleWrite: c,
-        savedVersion: c
-          ? v(l == null || (i = l.profiles) == null ? void 0 : i[0])
+        confirmedSingleWrite: u,
+        savedVersion: u
+          ? S(l == null || (i = l.profiles) == null ? void 0 : i[0])
           : void 0,
         synced: !0,
       };
     }
-    function v(e) {
+    function S(e) {
       var t = e == null ? void 0 : e.last_updates;
       if (t != null)
         return o("WAWebCustomerManagerCustomerProfileDecoders").latestUpdateTs(
@@ -277,14 +320,14 @@ __d(
           }),
         );
     }
-    function S(e, t) {
+    function R(e, t) {
       var n;
       return t == null || e == null
         ? !1
         : ((n = e.unresolved_lids) != null ? n : []).length === 0 &&
-            R(e.profiles, e.conflicts, t.lid);
+            L(e.profiles, e.conflicts, t.lid);
     }
-    function R(e, t, n) {
+    function L(e, t, n) {
       var r;
       if (e == null || t == null) return !1;
       var o = (r = e[0]) != null ? r : t[0];
@@ -292,12 +335,12 @@ __d(
         e.length + t.length === 1 && (o == null ? void 0 : o.lid_jid) === n
       );
     }
-    async function L(e) {
+    async function E(e) {
       return o("WAWebCustomerManagerProfileRequest").runCustomerProfileRequest(
         "customer profile upsert",
         async function (t) {
           var n = await o("WAWebRelayClient").commitMutation(
-            c,
+            d,
             { input: e },
             t,
           );
@@ -306,12 +349,12 @@ __d(
         { rateLimitSurface: "write" },
       );
     }
-    ((l.upsertCustomerProfileToServer = d),
-      (l.createCustomerProfilesIfAbsent = m),
-      (l.updateCustomerProfileIfUnchanged = p),
-      (l.upsertCustomerProfilesToServer = _),
-      (l.upsertCustomerProfileFieldToServer = h),
-      (l.upsertCustomFieldValuesToServer = y));
+    ((l.upsertCustomerProfileToServer = m),
+      (l.createCustomerProfilesIfAbsent = p),
+      (l.updateCustomerProfileIfUnchanged = _),
+      (l.upsertCustomerProfilesToServer = f),
+      (l.upsertCustomerProfileFieldToServer = y),
+      (l.upsertCustomFieldValuesToServer = C));
   },
   98,
 );

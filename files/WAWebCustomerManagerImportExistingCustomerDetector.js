@@ -12,29 +12,30 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e, s, u, c, d;
-    async function m(t) {
-      var n = new Set(),
-        r = new Set(),
+    async function m(t, n) {
+      n === void 0 && (n = []);
+      var r = new Set(),
         a = new Set(),
-        i = new Map(),
-        l = [],
+        i = new Set(),
+        l = new Map(),
         u = [],
-        c = 0,
-        d = 0;
+        c = [],
+        d = 0,
+        m = 0;
       if (
         (t.forEach(function (e) {
           var t = e.lid,
-            s = o("WAWebContactImportFileProcessor").normalizePhoneNumber(
+            n = o("WAWebContactImportFileProcessor").normalizePhoneNumber(
               e.phone,
             );
-          if (t != null && s !== "") {
-            var m = o("WAJids").interpretAndValidateJid(
-                o("WAJids").toPhoneUserJid(s),
+          if (t != null && n !== "") {
+            var s = o("WAJids").interpretAndValidateJid(
+                o("WAJids").toPhoneUserJid(n),
               ),
               p = e.verifiedPhoneJid;
-            if (m.jidType !== "phoneUser") {
-              (c++,
-                u.push(
+            if (s.jidType !== "phoneUser") {
+              (d++,
+                c.push(
                   o(
                     "WAWebCustomerManagerImportErrorMessage",
                   ).toCustomerManagerImportErrorItem(
@@ -47,8 +48,8 @@ __d(
               return;
             }
             if (p == null) {
-              (d++,
-                u.push(
+              (m++,
+                c.push(
                   o(
                     "WAWebCustomerManagerImportErrorMessage",
                   ).toCustomerManagerImportErrorItem(
@@ -60,11 +61,11 @@ __d(
                 ));
               return;
             }
-            (i.set(e, [m.userJid, p]), r.add(s), a.add(p));
+            (l.set(e, [s.userJid, p]), a.add(n), i.add(p));
           }
-          (l.push(e), t != null && n.add(t));
+          (u.push(e), t != null && r.add(t));
         }),
-        c > 0 &&
+        d > 0 &&
           o("WALogger")
             .WARN(
               e ||
@@ -72,10 +73,10 @@ __d(
                   "[cm:import] verified phone identity malformed for ",
                   " rows; held for review",
                 ])),
-              c,
+              d,
             )
             .sendLogs("cm-import-verified-phone-identity-malformed"),
-        d > 0 &&
+        m > 0 &&
           o("WALogger")
             .WARN(
               s ||
@@ -83,22 +84,27 @@ __d(
                   "[cm:import] server-verified phone missing for ",
                   " rows; held for retry",
                 ])),
-              d,
+              m,
             )
             .sendLogs("cm-import-verified-phone-identity-missing"),
-        l.length === 0)
+        u.length === 0)
       )
         return {
-          errorList: u.sort(function (e, t) {
+          errorList: c.sort(function (e, t) {
             return e.rowIndex - t.rowIndex;
           }),
           validContacts: [],
         };
-      var m =
-          n.size > 0
+      var _ =
+          r.size > 0
             ? await o(
                 "WAWebCustomerManagerImportSavedDataLookup",
-              ).loadCustomerLookup(Array.from(n), Array.from(r), Array.from(a))
+              ).loadCustomerLookup(
+                Array.from(r),
+                Array.from(a),
+                Array.from(i),
+                n.length > 0,
+              )
             : {
                 complete: !1,
                 leadStagesByLid: new Map(),
@@ -107,15 +113,15 @@ __d(
                 profiles: new Map(),
                 savedNamesByContactRowId: new Map(),
               },
-        _ = await o(
+        f = await o(
           "WAWebCustomerManagerImportContactClassifier",
-        ).classifyContacts(l, m),
-        f = await p(_.validContacts, i);
+        ).classifyContacts(u, _, n),
+        g = await p(f.validContacts, l);
       return {
-        errorList: [].concat(u, _.errorList, f.errorList).sort(function (e, t) {
+        errorList: [].concat(c, f.errorList, g.errorList).sort(function (e, t) {
           return e.rowIndex - t.rowIndex;
         }),
-        validContacts: f.validContacts,
+        validContacts: g.validContacts,
       };
     }
     async function p(e, t) {

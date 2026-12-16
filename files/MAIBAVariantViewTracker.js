@@ -28,7 +28,8 @@ __d(
               this.$3.set(e.id, "render");
         }),
         (t.takeTerminal = function () {
-          var e = this;
+          var e = this,
+            t;
           if (
             !this.$4 ||
             this.$5 ||
@@ -37,27 +38,47 @@ __d(
             })
           )
             return null;
-          var t = this.$1.filter(function (t) {
-              return e.$3.get(t.id) === "loaded";
-            }).length,
-            n = "none";
-          return (
-            this.$2 === 0
-              ? (n = "empty")
-              : this.$1.length < this.$2 ||
-                  this.$1.some(function (e) {
-                    return e.image_url === "";
-                  })
-                ? (n = "unresolved")
-                : Array.from(this.$3.values()).includes("http")
-                  ? (n = "http")
-                  : Array.from(this.$3.values()).includes("decode")
-                    ? (n = "decode")
-                    : Array.from(this.$3.values()).includes("render") &&
-                      (n = "render"),
-            (this.$5 = !0),
-            { expectedCount: this.$2, loadedCount: t, failureType: n }
-          );
+          this.$5 = !0;
+          var n = (t = this.$6()) != null ? t : "none";
+          return {
+            expectedCount: this.$2,
+            failureType: n,
+            loadedCount: this.$7(),
+            outcome: n === "none" ? "success" : "failed",
+          };
+        }),
+        (t.takeCancelled = function () {
+          var e;
+          return this.$5
+            ? null
+            : ((this.$5 = !0),
+              {
+                expectedCount: this.$4 ? this.$2 : void 0,
+                failureType: (e = this.$6()) != null ? e : void 0,
+                loadedCount: this.$7(),
+                outcome: "cancelled",
+              });
+        }),
+        (t.$7 = function () {
+          var e = this;
+          return this.$1.filter(function (t) {
+            return e.$3.get(t.id) === "loaded";
+          }).length;
+        }),
+        (t.$6 = function () {
+          if (this.$4 && this.$2 === 0) return "empty";
+          if (
+            this.$4 &&
+            (this.$1.length < this.$2 ||
+              this.$1.some(function (e) {
+                return e.image_url === "";
+              }))
+          )
+            return "unresolved";
+          var e = Array.from(this.$3.values());
+          for (var t of ["http", "decode", "render"])
+            if (e.includes(t)) return t;
+          return null;
         }),
         e
       );

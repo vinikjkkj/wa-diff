@@ -8,8 +8,9 @@ __d(
       c = s,
       d = c.useContext,
       m = c.useLayoutEffect,
-      p = u.createContext(null);
-    function _(t, r, a, i) {
+      p = u.createContext(null),
+      _ = u.createContext(null);
+    function f(t, r, a, i) {
       i === void 0 &&
         (i = function (t) {
           return t();
@@ -24,7 +25,7 @@ __d(
         _ = !1,
         f = function () {
           s = !1;
-          var e = h(l);
+          var e = y(l);
           !_ &&
             u == null &&
             e != null &&
@@ -102,7 +103,7 @@ __d(
         },
       };
     }
-    function f(e, t, n) {
+    function g(e, t, n) {
       var r,
         o = d(p);
       return (
@@ -118,38 +119,39 @@ __d(
           },
           [n, o, t, e],
         ),
-        (r = o == null ? void 0 : o.runAsUserDismissal) != null ? r : C
+        (r = o == null ? void 0 : o.runAsUserDismissal) != null ? r : b
       );
     }
-    function g() {
+    function h() {
       var e,
         t = d(p);
-      return (e = t == null ? void 0 : t.runAsButtonPress) != null ? e : b;
+      return (e = t == null ? void 0 : t.runAsButtonPress) != null ? e : v;
     }
-    function h(e) {
+    function y(e) {
       return e.confirmation > 0
         ? "confirmation"
         : e.content > 0
           ? "content"
           : null;
     }
-    function y() {
+    function C() {
       var e, t;
       return (e = (t = d(p)) == null ? void 0 : t.runAsUserDismissal) != null
         ? e
-        : C;
+        : b;
     }
-    function C(e) {
+    function b(e) {
       e();
     }
-    function b(e, t) {
+    function v(e, t) {
       t();
     }
     ((l.WDSDialogPresentationContext = p),
-      (l.createWDSDialogPresentation = _),
-      (l.useWDSDialogPresentationDeclaration = f),
-      (l.useWDSDialogButtonPress = g),
-      (l.useWDSDialogUserDismissal = y));
+      (l.WDSDialogCoverContext = _),
+      (l.createWDSDialogPresentation = f),
+      (l.useWDSDialogPresentationDeclaration = g),
+      (l.useWDSDialogButtonPress = h),
+      (l.useWDSDialogUserDismissal = C));
   },
   98,
 );

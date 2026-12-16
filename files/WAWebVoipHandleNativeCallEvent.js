@@ -1357,6 +1357,7 @@ __d(
         o("WAWebVoipCallScreeningCaller").maybeStopScreeningPrompt({
           callState: l,
           previousCallState: u,
+          voipStackInterface: a,
         }));
       var _ = o(
         "WAWebVoipThreadPoolManagerRegistry",

@@ -27,7 +27,7 @@ __d(
     "WAWebMediaUploadMediaWithPrep",
     "WAWebMessagePluginGenerateReportingTokenContent",
     "WAWebMessagingGatingUtils",
-    "WAWebMmsMediaTypes",
+    "WAWebMmsMsgMediaType",
     "WAWebMsgDataUtils",
     "WAWebMsgType",
     "WAWebNewsletterCommonGatingUtils",
@@ -558,7 +558,7 @@ __d(
               });
             }),
             j &&
-              o("WAWebMmsMediaTypes").getMsgMediaType(j) ===
+              o("WAWebMmsMsgMediaType").getMsgMediaType(j) ===
                 o("WAWebMediaTypes").OUTWARD_TYPES.STICKER)
           ) {
             var i = a || "undefined";
@@ -653,7 +653,7 @@ __d(
                 ? babelHelpers.extends({}, r, { msg: j })
                 : r
               : (j &&
-                  o("WAWebMmsMediaTypes").getMsgMediaType(j) ===
+                  o("WAWebMmsMsgMediaType").getMsgMediaType(j) ===
                     o("WAWebMediaTypes").OUTWARD_TYPES.STICKER &&
                   o("WALogger")
                     .ERROR(

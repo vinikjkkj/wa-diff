@@ -37,6 +37,7 @@ __d(
     "WAWebSendMsgResultAction",
     "WAWebSendTextMsgChatAction",
     "WAWebStateUtils",
+    "WAWebUserMessageSendReporter",
     "WAWebUserMessageSendReporterFrontendDeps",
     "WAWebUserUtils",
     "WAWebViewMode.flow",
@@ -74,7 +75,8 @@ __d(
       var t = o("WAWebFrontendMsgGetters").getChat(e);
       return o("WAWebFrontendMsgGetters").getAsMms(e)
         ? Promise.resolve(void 0)
-        : E({ chat: t, msg: e, type: "text" });
+        : (o("WAWebUserMessageSendReporter").startManualRetrySendReport(e),
+          E({ chat: t, msg: e, type: "text" }));
     }
     function y(e, t, n) {
       if (!o("WAWebChatGetters").getIsNewsletter(e))
@@ -101,12 +103,14 @@ __d(
       });
     }
     function C(e) {
-      ((e.wamMessageSendReporter = new (o(
-        "WAWebMessageSendReporter",
-      ).MessageSendReporter)(e, {
-        frontendDeps: o("WAWebUserMessageSendReporterFrontendDeps")
-          .USER_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
-      })),
+      var t = e.wamMessageSendReporter;
+      ((t == null || !t.isManualRetry()) &&
+        (e.wamMessageSendReporter = new (o(
+          "WAWebMessageSendReporter",
+        ).MessageSendReporter)(e, {
+          frontendDeps: o("WAWebUserMessageSendReporterFrontendDeps")
+            .USER_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
+        })),
         (e.wamMessageSendPerfReporter = new (o(
           "WAWebMessageSendPerfReporter",
         ).MessageSendPerfReporter)({
@@ -390,8 +394,9 @@ __d(
         }
       } catch (e) {
         var $;
-        return (
-          e instanceof o("WAWebNewsletterErrors").MissingNewsletterServerIdError
+        if (
+          (e instanceof
+          o("WAWebNewsletterErrors").MissingNewsletterServerIdError
             ? o("WALogger")
                 .ERROR(
                   m ||
@@ -410,8 +415,12 @@ __d(
                 )
                 .tags("newsletter"),
           s.updateAck(o("WAAckLevel").ACK.FAILED, !0),
-          ($ = s.wamMessageSendReporter) == null ||
-            $.postFailure({
+          (($ = s.wamMessageSendReporter) == null ? void 0 : $.isPosted()) !==
+            !0)
+        ) {
+          var P;
+          (P = s.wamMessageSendReporter) == null ||
+            P.postFailure({
               result:
                 e instanceof
                 o("WAWebNewsletterErrors").NewsletterMediaUploadError
@@ -420,17 +429,18 @@ __d(
                   : o("WAWebWamEnumMessageSendResultType")
                       .MESSAGE_SEND_RESULT_TYPE.ERROR_UNKNOWN,
               isTerminal: !1,
-            }),
-          e instanceof o("WAWebNewsletterErrors").NewsletterMediaUploadError
-            ? {
-                messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult
-                  .ERROR_UPLOAD,
-              }
-            : {
-                messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult
-                  .ERROR_UNKNOWN,
-              }
-        );
+            });
+        }
+        return e instanceof
+          o("WAWebNewsletterErrors").NewsletterMediaUploadError
+          ? {
+              messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult
+                .ERROR_UPLOAD,
+            }
+          : {
+              messageSendResult: o("WAWebSendMsgResultAction").SendMsgResult
+                .ERROR_UNKNOWN,
+            };
       } finally {
         ((s.wamMessageSendReporter = null),
           (s.wamMessageSendPerfReporter = null));

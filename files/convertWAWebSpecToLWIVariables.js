@@ -5,7 +5,6 @@ __d(
     "WAWebBizAdCreationConsts",
     "WAWebBizAdCreationEUCountryUtils",
     "WAWebBizAdCreationUnknownAgeOptIn",
-    "WAWebBizNativeAdsGatingUtils",
     "serializeWAWebBizAdTargetingSpec",
   ],
   function (t, n, r, o, a, i, l) {
@@ -46,12 +45,9 @@ __d(
           placement_spec: {
             publisher_platforms: e.placementData.selectedPublisherPlatforms,
           },
-          run_continuously: o(
-            "WAWebBizNativeAdsGatingUtils",
-          ).sendRunContinuouslyEnabled()
-            ? e.durationData.durationInDays ===
-              o("TWAWebBizAdCreationSpec").CONTINUOUS_DURATION
-            : null,
+          run_continuously:
+            e.durationData.durationInDays ===
+            o("TWAWebBizAdCreationSpec").CONTINUOUS_DURATION,
           saved_audience_id:
             e.audienceData.audienceOption === "SAVED_AUDIENCE"
               ? e.audienceData.audienceID

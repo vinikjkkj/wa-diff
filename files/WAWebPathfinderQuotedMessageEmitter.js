@@ -12,30 +12,30 @@ __d(
     var e,
       s,
       u,
-      c =
+      c,
+      d =
         ((e = {}),
         (e[
-          (u = o(
+          (c = o(
             "WAWebWamEnumQuotedMessageUserJourneyEntryPoint",
           )).QUOTED_MESSAGE_USER_JOURNEY_ENTRY_POINT.CONTEXT_MENU_REPLY_BUTTON
         ] = "context_menu_reply_button"),
-        (e[u.QUOTED_MESSAGE_USER_JOURNEY_ENTRY_POINT.SWIPED_TO_REPLY] =
+        (e[c.QUOTED_MESSAGE_USER_JOURNEY_ENTRY_POINT.SWIPED_TO_REPLY] =
           "swiped_to_reply"),
-        (e[u.QUOTED_MESSAGE_USER_JOURNEY_ENTRY_POINT.AUTO] = "auto"),
-        (e[u.QUOTED_MESSAGE_USER_JOURNEY_ENTRY_POINT.MESSAGE_DOUBLE_TAP] =
+        (e[c.QUOTED_MESSAGE_USER_JOURNEY_ENTRY_POINT.AUTO] = "auto"),
+        (e[c.QUOTED_MESSAGE_USER_JOURNEY_ENTRY_POINT.MESSAGE_DOUBLE_TAP] =
           "message_double_tap"),
-        (e[u.QUOTED_MESSAGE_USER_JOURNEY_ENTRY_POINT.KEYBOARD_SHORTCUT] =
+        (e[c.QUOTED_MESSAGE_USER_JOURNEY_ENTRY_POINT.KEYBOARD_SHORTCUT] =
           "keyboard_shortcut"),
-        (e[u.QUOTED_MESSAGE_USER_JOURNEY_ENTRY_POINT.INTENT_BASED] =
+        (e[c.QUOTED_MESSAGE_USER_JOURNEY_ENTRY_POINT.INTENT_BASED] =
           "intent_based"),
         e),
-      d = "unknown";
-    function m(e) {
+      m = "unknown";
+    function p(e) {
       try {
-        var t;
-        if (e.capturedAt.unifiedSessionId !== p()) return;
-        var n = (t = c[e.entryPoint]) != null ? t : d,
-          r = o("WAWebPathfinderQuotedMessageType").getQuotedMessageTypeStr(
+        if (e.capturedAt.unifiedSessionId !== g()) return;
+        var t = f(e.entryPoint),
+          n = o("WAWebPathfinderQuotedMessageType").getQuotedMessageTypeStr(
             e.quotedMessage,
           );
         o("WAWebPathfinderCustomEvent").recordPathfinderCustomEvent({
@@ -45,9 +45,9 @@ __d(
             .PATHFINDER_TRACKING_ID.CHAT_BAR_QUOTED_PREVIEW,
           customEventType: e.customEventType,
           customMetadata:
-            r != null
-              ? { entry_point: n, quoted_message_type_str: r }
-              : { entry_point: n },
+            n != null
+              ? { entry_point: t, quoted_message_type_str: n }
+              : { entry_point: t },
           capturedAt: e.capturedAt,
         });
       } catch (e) {
@@ -58,19 +58,49 @@ __d(
                 "[pathfinder] quoted message event not recorded (",
                 ")",
               ])),
-            _(e),
+            h(e),
           )
           .sendLogs("pathfinder-quoted-message-record-failed");
       }
     }
-    function p() {
+    function _(e) {
+      try {
+        if (e.capturedAt.unifiedSessionId !== g()) return;
+        o("WAWebPathfinderCustomEvent").recordPathfinderCustomEvent({
+          eventName: "CONTENT_CHANGED",
+          targetType: "MessageBubble",
+          targetTrackingId: o("WAWebPathfinderTrackingId")
+            .PATHFINDER_TRACKING_ID.MESSAGE_BUBBLE_QUOTED_PREVIEW,
+          customEventType: 50,
+          customMetadata: { navigate_result: e.navigateResult },
+          capturedAt: e.capturedAt,
+        });
+      } catch (e) {
+        o("WALogger")
+          .WARN(
+            u ||
+              (u = babelHelpers.taggedTemplateLiteralLoose([
+                "[pathfinder] quoted message navigate result not recorded (",
+                ")",
+              ])),
+            h(e),
+          )
+          .sendLogs("pathfinder-quoted-message-navigate-record-failed");
+      }
+    }
+    function f(e) {
+      var t;
+      return typeof e == "string" ? e : (t = d[e]) != null ? t : m;
+    }
+    function g() {
       var e = o("WAWebUnifiedSession").UnifiedSessionManager.getSessionId();
       return e !== "" ? e : null;
     }
-    function _(e) {
+    function h(e) {
       return e instanceof Error ? e.name : typeof e;
     }
-    l.emitPathfinderQuotedMessage = m;
+    ((l.emitPathfinderQuotedMessage = p),
+      (l.emitPathfinderQuotedMessageNavigateResult = _));
   },
   98,
 );

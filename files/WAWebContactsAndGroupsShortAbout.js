@@ -48,10 +48,21 @@ __d(
         o("WAWebTextStatusUtils").shouldDisplayTextStatus(t)
         ? { emoji: t.textStatusEmoji, text: t.textStatusString }
         : r
-          ? g(e)
+          ? h(e)
           : null;
     }
-    function g(e) {
+    function g(e, t) {
+      var n = e.textStatusEphemeralDuration,
+        r = e.textStatusExpiryTs,
+        a =
+          o("WAWebTextStatusUtils").isEphemeralTextStatus(n) &&
+          r != null &&
+          r <= t;
+      return !a && o("WAWebTextStatusUtils").hasTextStatusSet(e)
+        ? { emoji: e.textStatusEmoji, text: e.textStatusString }
+        : null;
+    }
+    function h(e) {
       var t =
         o("WAWebContactsAndGroupsSampleData").getSampleDataSession() +
         ":" +
@@ -60,19 +71,20 @@ __d(
         ((d = o("WAWebContactsAndGroupsSampleData")
           .getSampleContacts()
           .map(function (e) {
-            return h(e.id);
+            return y(e.id);
           })),
         (m = t));
-      var n = d.indexOf(h(e));
+      var n = d.indexOf(y(e));
       return n < 0 || n % u !== c
         ? null
         : {
             emoji: null,
+            isSample: !0,
             text:
               Math.floor(n / u) % 2 === 0 ? s._(/*BTDS*/ "") : s._(/*BTDS*/ ""),
           };
     }
-    function h(e) {
+    function y(e) {
       var t;
       return (t = o("WAWebContactsAndGroupsGroupInteractions").getPersonKey(
         e,
@@ -83,7 +95,8 @@ __d(
     ((l.SHORT_ABOUT_CONTACT_EVENTS = e),
       (l.canShowShortAbout = p),
       (l.readTextStatus = _),
-      (l.getShortAbout = f));
+      (l.getShortAbout = f),
+      (l.getOwnAbout = g));
   },
   226,
 );

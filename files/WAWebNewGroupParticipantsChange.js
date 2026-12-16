@@ -6,11 +6,11 @@ __d(
       if (n > 0 || t.length !== e.length) return !0;
       var r = new Set(
         e.map(function (e) {
-          return e.id.toString();
+          return e.toString();
         }),
       );
       return t.some(function (e) {
-        return !r.has(e.id.toString());
+        return !r.has(e.toString());
       });
     }
     i.hasNewGroupParticipantsChanged = e;

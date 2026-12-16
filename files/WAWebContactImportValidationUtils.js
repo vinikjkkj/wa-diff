@@ -1,1 +1,108 @@
-__d("WAWebContactImportValidationUtils",["$InternalEnum","WALogger","WAPhoneFindCC","WAWebContactImportTypedError","WAWebLinkDevicePhoneNumberEntryInputFormatUtils","WAWebUserUtils"],function(t,n,r,o,a,i,l){var e,s=n("$InternalEnum").Mirrored(["VALID","INVALID"]),u=50;function c(e){var t=o("WAWebLinkDevicePhoneNumberEntryInputFormatUtils").cleanPhoneNumberInputValue(e),n=t.countryCodeIso,r=t.fullRawPhoneNumber,a=t.phoneNumberWithoutCountryCode;if(n==null||a.length===0)return null;var i=o("WAPhoneFindCC").findCC(r),l=o("WAWebLinkDevicePhoneNumberEntryInputFormatUtils").isPhoneNumberValid(Number(i),a),s="+"+i+" "+a;return{formattedPhoneNumber:s,isValid:l}}function d(t){try{var n=t.trim();if(!n.startsWith("+")){var r=o("WAWebUserUtils").getMePnUserOrThrow_DO_NOT_USE(),a=o("WAPhoneFindCC").findCC(r.user),i=o("WAPhoneFindCC").findCC(n);if(a!==i){var l="+"+a+n,u=c(l);if(u!=null&&u.isValid)n=l;else{var d="+"+n,m=c(d);m!=null&&m.isValid?n=d:n=l}}else n="+"+n}var p=c(n);return p!=null&&p.isValid?{status:s.VALID,value:p.formattedPhoneNumber}:{status:s.INVALID,type:o("WAWebContactImportTypedError").PhoneError.INVALID}}catch(n){return o("WALogger").ERROR(e||(e=babelHelpers.taggedTemplateLiteralLoose(['Phone number validation exception for input "','": ',""])),t,n).sendLogs("phone-number-validation-exception",{sampling:1}),{status:s.INVALID,type:o("WAWebContactImportTypedError").PhoneError.INVALID}}}function m(e){if(typeof e!="string")return{status:s.INVALID,type:o("WAWebContactImportTypedError").NameError.INVALID};var t=Array.from(e).slice(0,u).join("");return t.trim().length===0?{status:s.INVALID,type:o("WAWebContactImportTypedError").NameError.EMPTY}:{status:s.VALID,value:t}}l.ValidationStatus=s,l.validateAndFormatPhoneNumber=d,l.sanitizeName=m},98);
+__d(
+  "WAWebContactImportValidationUtils",
+  [
+    "$InternalEnum",
+    "WALogger",
+    "WAPhoneFindCC",
+    "WAWebContactImportTypedError",
+    "WAWebLinkDevicePhoneNumberEntryInputFormatUtils",
+    "WAWebUserUtils",
+  ],
+  function (t, n, r, o, a, i, l) {
+    var e,
+      s = n("$InternalEnum").Mirrored(["VALID", "INVALID"]),
+      u = 50;
+    function c(e) {
+      var t = o(
+          "WAWebLinkDevicePhoneNumberEntryInputFormatUtils",
+        ).cleanPhoneNumberInputValue(e),
+        n = t.countryCodeIso,
+        r = t.fullRawPhoneNumber,
+        a = t.phoneNumberWithoutCountryCode;
+      if (n == null || a.length === 0) return null;
+      var i = o("WAPhoneFindCC").findCC(r),
+        l = o(
+          "WAWebLinkDevicePhoneNumberEntryInputFormatUtils",
+        ).isPhoneNumberValid(Number(i), a),
+        s = "+" + i + " " + a;
+      return { formattedPhoneNumber: s, isValid: l };
+    }
+    function d(t) {
+      try {
+        var n = t.trim();
+        if (!n.startsWith("+")) {
+          var r = o("WAWebUserUtils").getMePnUserOrThrow_DO_NOT_USE(),
+            a = o("WAPhoneFindCC").findCC(r.user),
+            i = o("WAPhoneFindCC").findCC(n);
+          if (a !== i) {
+            var l = "+" + a + n,
+              u = c(l);
+            if (u != null && u.isValid) n = l;
+            else {
+              var d = "+" + n,
+                p = c(d);
+              p != null && p.isValid ? (n = d) : (n = l);
+            }
+          } else n = m(n, a);
+        }
+        var _ = c(n);
+        return _ != null && _.isValid
+          ? { status: s.VALID, value: _.formattedPhoneNumber }
+          : {
+              status: s.INVALID,
+              type: o("WAWebContactImportTypedError").PhoneError.INVALID,
+            };
+      } catch (n) {
+        return (
+          o("WALogger")
+            .ERROR(
+              e ||
+                (e = babelHelpers.taggedTemplateLiteralLoose([
+                  'Phone number validation exception for input "',
+                  '": ',
+                  "",
+                ])),
+              t,
+              n,
+            )
+            .sendLogs("phone-number-validation-exception", { sampling: 1 }),
+          {
+            status: s.INVALID,
+            type: o("WAWebContactImportTypedError").PhoneError.INVALID,
+          }
+        );
+      }
+    }
+    function m(e, t) {
+      var n,
+        r,
+        o = "+" + e;
+      if (((n = c(o)) == null ? void 0 : n.isValid) === !0) return o;
+      var a = "+" + t + e;
+      return ((r = c(a)) == null ? void 0 : r.isValid) === !0 ? a : o;
+    }
+    function p(e) {
+      if (typeof e != "string")
+        return {
+          status: s.INVALID,
+          type: o("WAWebContactImportTypedError").NameError.INVALID,
+        };
+      var t = Array.from(e).slice(0, u).join("");
+      return t
+        .replace(
+          /(?:[\0-\x1F\x7F-\x9F\xAD\u0300-\u036F\u0483-\u0487\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u0600-\u0605\u0610-\u061A\u061C\u064B-\u065F\u0670\u06D6-\u06DD\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED\u070F\u0711\u0730-\u074A\u07A6-\u07B0\u07EB-\u07F3\u07FD\u0816-\u0819\u081B-\u0823\u0825-\u0827\u0829-\u082D\u0859-\u085B\u0890\u0891\u0897-\u089F\u08CA-\u0902\u093A\u093C\u0941-\u0948\u094D\u0951-\u0957\u0962\u0963\u0981\u09BC\u09C1-\u09C4\u09CD\u09E2\u09E3\u09FE\u0A01\u0A02\u0A3C\u0A41\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A70\u0A71\u0A75\u0A81\u0A82\u0ABC\u0AC1-\u0AC5\u0AC7\u0AC8\u0ACD\u0AE2\u0AE3\u0AFA-\u0AFF\u0B01\u0B3C\u0B3F\u0B41-\u0B44\u0B4D\u0B55\u0B56\u0B62\u0B63\u0B82\u0BC0\u0BCD\u0C00\u0C04\u0C3C\u0C3E-\u0C40\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C62\u0C63\u0C81\u0CBC\u0CBF\u0CC6\u0CCC\u0CCD\u0CE2\u0CE3\u0D00\u0D01\u0D3B\u0D3C\u0D41-\u0D44\u0D4D\u0D62\u0D63\u0D81\u0DCA\u0DD2-\u0DD4\u0DD6\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\u0EB1\u0EB4-\u0EBC\u0EC8-\u0ECE\u0F18\u0F19\u0F35\u0F37\u0F39\u0F71-\u0F7E\u0F80-\u0F84\u0F86\u0F87\u0F8D-\u0F97\u0F99-\u0FBC\u0FC6\u102D-\u1030\u1032-\u1037\u1039\u103A\u103D\u103E\u1058\u1059\u105E-\u1060\u1071-\u1074\u1082\u1085\u1086\u108D\u109D\u115F\u1160\u135D-\u135F\u1712-\u1714\u1732\u1733\u1752\u1753\u1772\u1773\u17B4\u17B5\u17B7-\u17BD\u17C6\u17C9-\u17D3\u17DD\u180B-\u180F\u1885\u1886\u18A9\u1920-\u1922\u1927\u1928\u1932\u1939-\u193B\u1A17\u1A18\u1A1B\u1A56\u1A58-\u1A5E\u1A60\u1A62\u1A65-\u1A6C\u1A73-\u1A7C\u1A7F\u1AB0-\u1ABD\u1ABF-\u1ADD\u1AE0-\u1AEB\u1B00-\u1B03\u1B34\u1B36-\u1B3A\u1B3C\u1B42\u1B6B-\u1B73\u1B80\u1B81\u1BA2-\u1BA5\u1BA8\u1BA9\u1BAB-\u1BAD\u1BE6\u1BE8\u1BE9\u1BED\u1BEF-\u1BF1\u1C2C-\u1C33\u1C36\u1C37\u1CD0-\u1CD2\u1CD4-\u1CE0\u1CE2-\u1CE8\u1CED\u1CF4\u1CF8\u1CF9\u1DC0-\u1DFF\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u206F\u20D0-\u20DC\u20E1\u20E5-\u20F0\u2800\u2CEF-\u2CF1\u2D7F\u2DE0-\u2DFF\u302A-\u302D\u3099\u309A\u3164\uA66F\uA674-\uA67D\uA69E\uA69F\uA6F0\uA6F1\uA802\uA806\uA80B\uA825\uA826\uA82C\uA8C4\uA8C5\uA8E0-\uA8F1\uA8FF\uA926-\uA92D\uA947-\uA951\uA980-\uA982\uA9B3\uA9B6-\uA9B9\uA9BC\uA9BD\uA9E5\uAA29-\uAA2E\uAA31\uAA32\uAA35\uAA36\uAA43\uAA4C\uAA7C\uAAB0\uAAB2-\uAAB4\uAAB7\uAAB8\uAABE\uAABF\uAAC1\uAAEC\uAAED\uAAF6\uABE5\uABE8\uABED\uFB1E\uFE00-\uFE0F\uFE20-\uFE2F\uFEFF\uFFA0\uFFF9-\uFFFB]|\uD800[\uDDFD\uDEE0\uDF76-\uDF7A]|\uD802[\uDE01-\uDE03\uDE05\uDE06\uDE0C-\uDE0F\uDE38-\uDE3A\uDE3F\uDEE5\uDEE6]|\uD803[\uDD24-\uDD27\uDD69-\uDD6D\uDEAB\uDEAC\uDEFA-\uDEFF\uDF46-\uDF50\uDF82-\uDF85]|\uD804[\uDC01\uDC38-\uDC46\uDC70\uDC73\uDC74\uDC7F-\uDC81\uDCB3-\uDCB6\uDCB9\uDCBA\uDCBD\uDCC2\uDCCD\uDD00-\uDD02\uDD27-\uDD2B\uDD2D-\uDD34\uDD73\uDD80\uDD81\uDDB6-\uDDBE\uDDC9-\uDDCC\uDDCF\uDE2F-\uDE31\uDE34\uDE36\uDE37\uDE3E\uDE41\uDEDF\uDEE3-\uDEEA\uDF00\uDF01\uDF3B\uDF3C\uDF40\uDF66-\uDF6C\uDF70-\uDF74\uDFBB-\uDFC0\uDFCE\uDFD0\uDFD2\uDFE1\uDFE2]|\uD805[\uDC38-\uDC3F\uDC42-\uDC44\uDC46\uDC5E\uDCB3-\uDCB8\uDCBA\uDCBF\uDCC0\uDCC2\uDCC3\uDDB2-\uDDB5\uDDBC\uDDBD\uDDBF\uDDC0\uDDDC\uDDDD\uDE33-\uDE3A\uDE3D\uDE3F\uDE40\uDEAB\uDEAD\uDEB0-\uDEB5\uDEB7\uDF1D\uDF1F\uDF22-\uDF25\uDF27-\uDF2B]|\uD806[\uDC2F-\uDC37\uDC39\uDC3A\uDD3B\uDD3C\uDD3E\uDD43\uDDD4-\uDDD7\uDDDA\uDDDB\uDDE0\uDE01-\uDE0A\uDE33-\uDE38\uDE3B-\uDE3E\uDE47\uDE51-\uDE56\uDE59-\uDE5B\uDE8A-\uDE96\uDE98\uDE99\uDF60\uDF62-\uDF64\uDF66]|\uD807[\uDC30-\uDC36\uDC38-\uDC3D\uDC3F\uDC92-\uDCA7\uDCAA-\uDCB0\uDCB2\uDCB3\uDCB5\uDCB6\uDD31-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD45\uDD47\uDD90\uDD91\uDD95\uDD97\uDEF3\uDEF4\uDF00\uDF01\uDF36-\uDF3A\uDF40\uDF42\uDF5A]|\uD80D[\uDC30-\uDC40\uDC47-\uDC55]|\uD818[\uDD1E-\uDD29\uDD2D-\uDD2F]|\uD81A[\uDEF0-\uDEF4\uDF30-\uDF36]|\uD81B[\uDF4F\uDF8F-\uDF92\uDFE4]|\uD82F[\uDC9D\uDC9E\uDCA0-\uDCA3]|\uD833[\uDF00-\uDF2D\uDF30-\uDF46]|\uD834[\uDD67-\uDD69\uDD73-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A\uDC8F\uDD30-\uDD36\uDEAE\uDEEC-\uDEEF]|\uD839[\uDCEC-\uDCEF\uDDEE\uDDEF\uDEE3\uDEE6\uDEEE\uDEEF\uDEF5]|\uD83A[\uDCD0-\uDCD6\uDD44-\uDD4A]|\uDB40[\uDC01\uDC20-\uDC7F\uDD00-\uDDEF])/g,
+          "",
+        )
+        .trim() === ""
+        ? {
+            status: s.INVALID,
+            type: o("WAWebContactImportTypedError").NameError.EMPTY,
+          }
+        : { status: s.VALID, value: t };
+    }
+    ((l.ValidationStatus = s),
+      (l.validateAndFormatPhoneNumber = d),
+      (l.sanitizeName = p));
+  },
+  98,
+);

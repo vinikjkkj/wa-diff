@@ -132,27 +132,32 @@ __d(
         var a = t[r];
         a != null && a !== "" && (n[r] = a);
       }
-      var i = t.birthday;
-      i != null &&
+      for (var i of (l = t.clearFields) != null ? l : []) {
+        var l;
+        n[i] == null && (n[i] = null);
+      }
+      var s = t.birthday;
+      s != null &&
         ((n.dob = o("WAWebCustomerProfileBirthday").formatBirthdayToIso(
-          i.value,
-          i.storedDob,
+          s.value,
+          s.storedDob,
         )),
-        i.ifMatch != null && (n.if_match = i.ifMatch));
-      var l = t.lastOrderDescription;
-      l != null && !m(l) && (n.last_order = l);
-      var s = o(
+        s.ifMatch != null && (n.if_match = s.ifMatch));
+      var u = t.lastOrderDescription;
+      u != null && !m(u) && (n.last_order = u);
+      var c = o(
         "WAWebCustomerManagerCustomerProfileDecoders",
       ).fromProfileAcquisitionSourceId(t.acquisitionSource);
-      return (s != null && (n.acquisition_source = s), n);
+      return (c != null && (n.acquisition_source = c), n);
     }
-    function c(e, t) {
-      return {
+    function c(e, t, n) {
+      var r = {
         custom_field_values: t.map(function (e) {
           return babelHelpers.extends({}, e);
         }),
         lid: _(e),
       };
+      return (n != null && (r.if_match = n), r);
     }
     function d(e) {
       return e == null || e === "" ? null : e;

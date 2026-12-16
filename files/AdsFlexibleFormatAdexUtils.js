@@ -288,9 +288,10 @@ __d(
         r("IGAdsSensitiveVerticalsUtils").is_luxury_vertical
       );
     }
-    function W(e, t, n, a, i) {
+    function W(e, t, n, a, i, l) {
       return q(e, n) ||
         (i !== !0 &&
+          l !== !0 &&
           !o(
             "AdsMetadataConnectedSourcesUtils",
           ).isEligibleForCESCreativeSetupWithPE(e, t, n) &&

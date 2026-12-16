@@ -45,16 +45,31 @@ __d(
         };
       });
     }
-    function m(e) {
-      d("cta_render_attempted", "js_cta", e);
+    function m(e, t) {
+      var n = t.action,
+        r = t.businessId,
+        o = t.flowId,
+        a = t.pixelId;
+      try {
+        d(e, "js_cta", {
+          action: n,
+          businessId: r,
+          flowId: o,
+          pixelId: a,
+          renderSurface: "composed_text_v1_web",
+        });
+      } catch (e) {}
     }
     function p(e) {
-      d("cta_render_loading", "js_cta", e);
+      d("cta_render_attempted", "js_cta", e);
     }
     function _(e) {
+      d("cta_render_loading", "js_cta", e);
+    }
+    function f(e) {
       d("cta_rendered", "js_cta", e);
     }
-    function f(t) {
+    function g(t) {
       var n = t.reason,
         r = babelHelpers.objectWithoutPropertiesLoose(t, e);
       d(
@@ -63,10 +78,10 @@ __d(
         babelHelpers.extends({}, r, { errorCode: n }),
       );
     }
-    function g(e) {
+    function h(e) {
       d("cta_clicked", "js_cta", e);
     }
-    function h(e) {
+    function y(e) {
       var t = e.outcome,
         n = babelHelpers.objectWithoutPropertiesLoose(e, s);
       d(
@@ -75,48 +90,49 @@ __d(
         babelHelpers.extends({}, n, { status: t }),
       );
     }
-    function y(e) {
+    function C(e) {
       d(
         "synthetic_started",
         "js_bridge",
         babelHelpers.extends({}, e, { status: "started" }),
       );
     }
-    function C(e) {
+    function b(e) {
       d(
         "msh_complete",
         "js_bridge",
         babelHelpers.extends({}, e, { status: "complete" }),
       );
     }
-    function b(e) {
+    function v(e) {
       d(
         "msh_cancel",
         "js_bridge",
         babelHelpers.extends({}, e, { status: "cancel" }),
       );
     }
-    function v(e) {
+    function S(e) {
       d(
         "msh_error",
         "js_bridge",
         babelHelpers.extends({}, e, { status: "error" }),
       );
     }
-    function S(e) {
+    function R(e) {
       d("msh_dropped_invalid", "js_bridge", e);
     }
-    ((l.logMAIBAMSHFunnelCTARenderAttempted = m),
-      (l.logMAIBAMSHFunnelCTARenderLoading = p),
-      (l.logMAIBAMSHFunnelCTARendered = _),
-      (l.logMAIBAMSHFunnelCTARenderBlocked = f),
-      (l.logMAIBAMSHFunnelCTAClicked = g),
-      (l.logMAIBAMSHFunnelCTAActionOutcome = h),
-      (l.logMAIBAMSHFunnelSyntheticStarted = y),
-      (l.logMAIBAMSHFunnelMSHComplete = C),
-      (l.logMAIBAMSHFunnelMSHCancel = b),
-      (l.logMAIBAMSHFunnelMSHError = v),
-      (l.logMAIBAMSHFunnelMSHDroppedInvalid = S));
+    ((l.logMAIBARecommendationJourney = m),
+      (l.logMAIBAMSHFunnelCTARenderAttempted = p),
+      (l.logMAIBAMSHFunnelCTARenderLoading = _),
+      (l.logMAIBAMSHFunnelCTARendered = f),
+      (l.logMAIBAMSHFunnelCTARenderBlocked = g),
+      (l.logMAIBAMSHFunnelCTAClicked = h),
+      (l.logMAIBAMSHFunnelCTAActionOutcome = y),
+      (l.logMAIBAMSHFunnelSyntheticStarted = C),
+      (l.logMAIBAMSHFunnelMSHComplete = b),
+      (l.logMAIBAMSHFunnelMSHCancel = v),
+      (l.logMAIBAMSHFunnelMSHError = S),
+      (l.logMAIBAMSHFunnelMSHDroppedInvalid = R));
   },
   98,
 );

@@ -34,7 +34,7 @@ __d(
       var l = a.legacy,
         s = a.localLeadStage,
         c = a.profile,
-        _ = a.savedNames;
+        p = a.savedNames;
       if (!s.isResolved) throw new e("unresolved-lead-stage-owner");
       var f = o(
           "WAWebCustomerManagerImportRecordInput",
@@ -52,8 +52,8 @@ __d(
           return [e.toJid(), e.toString()].some(function (e) {
             var t,
               n =
-                (t = _.get(e)) == null ? void 0 : t.trim().replace(/\s+/g, " ");
-            return p(f, n);
+                (t = p.get(e)) == null ? void 0 : t.trim().replace(/\s+/g, " ");
+            return _(f, n);
           });
         })
           ? [u].concat(C)
@@ -65,7 +65,7 @@ __d(
       });
       if (
         v.some(function (e) {
-          return p(g, e.content.trim());
+          return _(g, e.content.trim());
         })
       )
         return {
@@ -110,48 +110,43 @@ __d(
         l,
         s,
         u,
-        c,
-        d,
-        m =
-          (a =
-            (i = t == null ? void 0 : t.address) != null
-              ? i
-              : n == null
-                ? void 0
-                : n.address) == null
-            ? void 0
-            : a.trim(),
-        f = o(
+        c = o(
           "WAWebCustomerManagerImportedProfileFields",
         ).readImportedCustomerProfileFields(e),
-        g = [
+        d = [
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_ADDRESS,
-            imported: (l = f.address) == null ? void 0 : l.trim(),
-            stored: m,
+            imported: (a = c.address) == null ? void 0 : a.trim(),
+            stored: p(
+              (i = t == null ? void 0 : t.address) != null
+                ? i
+                : n == null
+                  ? void 0
+                  : n.address,
+            ),
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_EMAIL,
-            imported: f.email,
-            stored: t == null || (s = t.email) == null ? void 0 : s.trim(),
+            imported: c.email,
+            stored: t == null || (l = t.email) == null ? void 0 : l.trim(),
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_LEAD_STAGE,
-            imported: f.leadStage,
+            imported: c.leadStage,
             stored: r,
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils")
               .FBT_ACQUISITION_SOURCE,
-            imported: f.acquisitionSource,
+            imported: c.acquisitionSource,
             stored: t == null ? void 0 : t.acquisitionSource,
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_BIRTHDAY,
-            imported: _(f.birthday),
-            stored: _(
-              (u = t == null ? void 0 : t.birthday) != null
-                ? u
+            imported: f(c.birthday),
+            stored: f(
+              (s = t == null ? void 0 : t.birthday) != null
+                ? s
                 : n == null
                   ? void 0
                   : n.birthday,
@@ -159,28 +154,36 @@ __d(
           },
           {
             label: o("WAWebCustomerManagerImportTemplateUtils").FBT_LAST_ORDER,
-            imported: (c = f.lastOrderDescription) == null ? void 0 : c.trim(),
-            stored:
-              t == null || (d = t.lastOrderDescription) == null
-                ? void 0
-                : d.trim(),
+            imported: (u = c.lastOrderDescription) == null ? void 0 : u.trim(),
+            stored: p(t == null ? void 0 : t.lastOrderDescription),
           },
         ];
-      return g
+      return d
         .filter(function (e) {
           var t = e.imported,
             n = e.stored;
-          return p(t, n);
+          return _(t, n);
         })
         .map(function (e) {
           var t = e.label;
           return t;
         });
     }
-    function p(e, t) {
+    function p(e) {
+      var t = e == null ? void 0 : e.trim();
+      return (
+        (t != null &&
+          t !== "" &&
+          o(
+            "WAWebCustomerManagerImportedProfileFields",
+          ).stripEdgeMarksAndSpaces(t)) ||
+        t
+      );
+    }
+    function _(e, t) {
       return e == null || e === "" || t == null || t === "" ? !1 : e !== t;
     }
-    function _(e) {
+    function f(e) {
       if (e == null) return null;
       var t = new Date(e * 1e3);
       return Number.isNaN(t.getTime()) ? null : t.toISOString().slice(5, 10);

@@ -3,13 +3,11 @@ __d(
   [
     "AdsAPIBidStrategies",
     "AdsAPIDevicePlatform",
-    "AdsAPIObjectives",
     "AdsAPIPacingType",
     "AdsBulkValueUtils",
     "AdsCTVDisabledStrings",
     "AdsCTVSwitchRestrictionUtils",
     "AdsMixedValue",
-    "AdsPromotedObjectTypes",
     "AdsTargetingCountryUtils",
     "AttributionSettingType",
     "DeepRecord",
@@ -170,112 +168,70 @@ __d(
             });
     }
     function y(t, n) {
-      var a,
-        i = n.attributionCountType,
-        l = n.attributionEngagedViewWindowDays,
-        s = n.attributionModel,
-        u = n.attributionViewWindowDays,
-        c = n.audienceSegmentReportingCustomAudienceGroups,
-        d = n.bidStrategy,
-        p = n.hasAudienceSegmentReportingSignal,
-        y = n.hasValueRules,
-        C = n.pacingType,
-        b = [],
-        v = o("AdsCTVSwitchRestrictionUtils").getCTVSwitchFeatureRestrictions(
+      var a = n.attributionCountType,
+        i = n.attributionEngagedViewWindowDays,
+        l = n.attributionModel,
+        s = n.attributionViewWindowDays,
+        u = n.audienceSegmentReportingCustomAudienceGroups,
+        c = n.bidStrategy,
+        d = n.hasAudienceSegmentReportingSignal,
+        p = n.hasValueRules,
+        y = n.pacingType,
+        C = o("AdsCTVSwitchRestrictionUtils").getCTVSettingIncompatibilities(t),
+        b = o("AdsCTVSwitchRestrictionUtils").getCTVSwitchFeatureRestrictions(
           t,
         );
-      ((v == null ? void 0 : v.is_ab_test_eligible) === !1 &&
-        (t.lightWeightSplitTest != null || t.isOptedIntoExperiments === !0) &&
-        b.push("ab_test"),
-        (v == null ? void 0 : v.is_audience_segment_reporting_eligible) ===
+      (b == null ? void 0 : b.is_siep_special_ad_category_eligible) === !1 &&
+        r("adsRegulatedCategoryIsPoliticalCategorySelected")(
+          t.specialAdCategories,
+        ) &&
+        C.push("siep_special_ad_category");
+      var v = b == null ? void 0 : b.eligible_countries;
+      (v != null && v.length > 0 && h(t, v) && C.push("audience_location"),
+        (b == null ? void 0 : b.is_audience_segment_reporting_eligible) ===
           !1 &&
-          _(p, c) &&
-          b.push("audience_segment_reporting"),
-        (v == null ? void 0 : v.is_siep_special_ad_category_eligible) === !1 &&
-          r("adsRegulatedCategoryIsPoliticalCategorySelected")(
-            t.specialAdCategories,
-          ) &&
-          b.push("siep_special_ad_category"));
-      var S = v == null ? void 0 : v.eligible_countries;
-      (S != null && S.length > 0 && h(t, S) && b.push("audience_location"),
-        (v == null ? void 0 : v.is_target_frequency_eligible) === !1 &&
-          t.isTargetFrequencyInAuctionEnabled === !0 &&
-          b.push("target_frequency"),
-        (v == null ? void 0 : v.is_cost_per_result_eligible) === !1 &&
-          d === r("AdsAPIBidStrategies").COST_CAP &&
-          b.push("cost_per_result"),
-        (v == null ? void 0 : v.is_value_rules_eligible) === !1 &&
-          y &&
-          b.push("value_rules"),
-        (v == null ? void 0 : v.is_dynamic_creative_eligible) === !1 &&
-          t.containsDCO === !0 &&
-          b.push("dynamic_creative"));
-      var R =
-        (a = t.ctvPlacementEligibility) == null
-          ? void 0
-          : a.eligible_buying_types;
-      t.buyingType != null &&
+          _(d, u) &&
+          C.push("audience_segment_reporting"),
+        (b == null ? void 0 : b.is_cost_per_result_eligible) === !1 &&
+          c === r("AdsAPIBidStrategies").COST_CAP &&
+          C.push("cost_per_result"),
+        (b == null ? void 0 : b.is_value_rules_eligible) === !1 &&
+          p &&
+          C.push("value_rules"));
+      var S = b == null ? void 0 : b.eligible_bid_strategies;
+      c != null &&
+        S != null &&
+        S.length > 0 &&
+        !S.includes(c) &&
+        C.push("bid_strategy");
+      var R = g(b == null ? void 0 : b.eligible_attribution_models);
+      (l != null &&
         R != null &&
         R.length > 0 &&
-        !R.includes(t.buyingType) &&
-        b.push("buying_type");
-      var L = v == null ? void 0 : v.eligible_bid_strategies;
-      d != null &&
+        !R.includes(l) &&
+        C.push("attribution_model"),
+        m(b == null ? void 0 : b.eligible_attribution_windows, s, i) &&
+          C.push("attribution_window"));
+      var L = b == null ? void 0 : b.eligible_attribution_count_types;
+      a != null &&
         L != null &&
         L.length > 0 &&
-        !L.includes(d) &&
-        b.push("bid_strategy");
-      var E =
-          t.promotedObjectType === r("AdsPromotedObjectTypes").PRODUCT_SET
-            ? t.conversionLocations
-            : t.promotedObjectType,
-        k = v == null ? void 0 : v.eligible_conversion_locations;
-      E != null &&
-        E !== r("AdsPromotedObjectTypes").NONE &&
-        k != null &&
-        k.length > 0 &&
-        !k.includes(E) &&
-        b.push("conversion_location");
-      var I = o("AdsCTVSwitchRestrictionUtils").getEligibleCTVOptimizationGoals(
-        t,
-      );
-      t.optimizationGoal != null &&
-        I != null &&
-        I.length > 0 &&
-        !I.includes(t.optimizationGoal) &&
-        b.push(
-          t.objective === r("AdsAPIObjectives").OUTCOME_AWARENESS
-            ? "performance_goal_awareness"
-            : "performance_goal",
-        );
-      var T = g(v == null ? void 0 : v.eligible_attribution_models);
-      (s != null &&
-        T != null &&
-        T.length > 0 &&
-        !T.includes(s) &&
-        b.push("attribution_model"),
-        m(v == null ? void 0 : v.eligible_attribution_windows, u, l) &&
-          b.push("attribution_window"));
-      var D = v == null ? void 0 : v.eligible_attribution_count_types;
-      i != null &&
-        D != null &&
-        D.length > 0 &&
-        !D.some(function (e) {
-          return e === i;
+        !L.some(function (e) {
+          return e === a;
         }) &&
-        b.push("attribution_count_type");
-      var x = f(
+        C.push("attribution_count_type");
+      var E = f(
           o("AdsCTVSwitchRestrictionUtils").getEligibleCTVDeliveryTypes(t),
         ),
-        $ =
-          C == null
+        k =
+          y == null
             ? void 0
-            : C.find(function (e) {
-                return x != null && !x.includes(e);
+            : y.find(function (e) {
+                return E != null && !E.includes(e);
               });
       return (
-        $ != null && x != null && x.length > 0 && b.push("delivery_type"),
-        b.sort(function (t, n) {
+        k != null && E != null && E.length > 0 && C.push("delivery_type"),
+        C.sort(function (t, n) {
           return e[t] - e[n];
         })
       );

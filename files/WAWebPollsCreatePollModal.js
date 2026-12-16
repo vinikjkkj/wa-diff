@@ -19,6 +19,7 @@ __d(
     "WAWebNewsletterWamoSubMessageType",
     "WAWebNewsletterWamoSubMessageTypePopup.react",
     "WAWebNewsletterWamoSubUtils",
+    "WAWebNoop",
     "WAWebPollAttachMediaPicker.react",
     "WAWebPollAttachMediaViewLoadable.react",
     "WAWebPollCreationUtils",
@@ -33,8 +34,13 @@ __d(
     "WAWebRichTextField.react",
     "WAWebRound.react",
     "WAWebSpoilerGating",
+    "WAWebTimeSpentLoggingNavigation",
     "WAWebToast.react",
     "WAWebToastManager",
+    "WDSConfirmDialog.react",
+    "WDSDialogBridge",
+    "WDSDialogDismissRegistry",
+    "WDSEntityDialog.react",
     "WDSIconIcSendFilled.react",
     "WDSMargins.stylex",
     "WDSPaddings.stylex",
@@ -148,9 +154,11 @@ __d(
         d = t.initialQuestion,
         C = t.initialQuizShuffleSenderMode,
         R = t.initialQuizShuffleToggleOn,
-        E = t.onSend,
-        k = t.pollType,
-        I = h(function () {
+        k = t.isEntityDialog,
+        I = k === void 0 ? !1 : k,
+        T = t.onSend,
+        D = t.pollType,
+        x = h(function () {
           var e, t;
           return (e =
             (t = i()) == null || (t = t.getTextContent()) == null
@@ -162,52 +170,52 @@ __d(
             ? e
             : "";
         }),
-        T = I[0],
-        D = h(T),
-        x = D[0],
-        $ = D[1],
-        P = h(!1),
+        $ = x[0],
+        P = h($),
         N = P[0],
         M = P[1],
-        w = h(l),
+        w = h(!1),
         A = w[0],
         F = w[1],
-        O = h(!1),
+        O = h(l),
         B = O[0],
         W = O[1],
-        q = h(null),
+        q = h(!1),
         U = q[0],
         V = q[1],
-        H = h(!1),
+        H = h(null),
         G = H[0],
         z = H[1],
-        j = r("useWAWebQuizShuffleSenderMode")(a.id, k, C),
-        K = h(R === !0),
-        Q = K[0],
-        X = K[1],
-        Y = g(),
-        J = h(void 0),
-        Z = J[0],
-        ee = J[1],
-        te = h(!1),
+        j = h(!1),
+        K = j[0],
+        Q = j[1],
+        X = r("useWAWebQuizShuffleSenderMode")(a.id, D, C),
+        Y = h(R === !0),
+        J = Y[0],
+        Z = Y[1],
+        ee = g(),
+        te = h(void 0),
         ne = te[0],
         re = te[1],
         oe = h(!1),
         ae = oe[0],
         ie = oe[1],
-        le = h(null),
+        le = h(!1),
         se = le[0],
         ue = le[1],
-        ce =
+        ce = h(null),
+        de = ce[0],
+        me = ce[1],
+        pe =
           (n = o("useWAWebChatValues").useOptionalChatValues(a.id, [
             o("WAWebChatGetters").getIsNewsletter,
             o("WAWebFrontendChatGetters").getNewsletterMetadata,
           ])) != null
             ? n
             : [!1, null],
-        de = ce[0],
-        me = ce[1],
-        pe = f(
+        _e = pe[0],
+        fe = pe[1],
+        ge = f(
           function () {
             var e = o(
               "WAWebChatEphemerality",
@@ -216,95 +224,97 @@ __d(
           },
           [a],
         ),
-        _e = o("WAWebPollsGatingUtils").getMaxPollOptionCount(),
-        fe = h(function () {
+        he = o("WAWebPollsGatingUtils").getMaxPollOptionCount(),
+        ye = h(function () {
           return o("WAWebPollOptionsRenderUtils").formatOptions(
             u != null ? u : [],
-            { maxOptionsCount: _e },
+            { maxOptionsCount: he },
           );
         }),
-        ge = fe[0],
-        he = fe[1],
-        ye = g(new Map()),
-        Ce = g(null),
-        be = g(),
-        ve = r("useWAWebUIM")(),
-        Se = m(
+        Ce = ye[0],
+        be = ye[1],
+        ve = g(new Map()),
+        Se = g(null),
+        Re = g(),
+        Le = r("useWAWebUIM")(),
+        Ee = m(
           function (e, t) {
-            he(
+            be(
               o("WAWebPollOptionsRenderUtils").formatOptions(e, {
-                maxOptionsCount: _e,
+                maxOptionsCount: he,
                 focusedKey: t,
               }),
             );
           },
-          [_e],
+          [he],
         ),
-        Re = r("useWAWebStableCallback")(function () {
+        ke = r("useWAWebStableCallback")(function () {
           o("WAWebPollsActionsMetricUtils").commitPollOpenCreationModal(a);
         });
       p(
         function () {
-          return Re();
+          return ke();
         },
-        [Re],
+        [ke],
       );
-      var Le = g(),
-        Ee = g(ge.length);
+      var Ie = g(),
+        Te = g(Ce.length);
       _(
         function () {
-          var e = Ce.current,
-            t = Ee.current,
-            n = ge.findIndex(function (e) {
-              return e.key === Le.current;
+          var e = Se.current,
+            t = Te.current,
+            n = Ce.findIndex(function (e) {
+              return e.key === Ie.current;
             });
           (e != null &&
-            t < ge.length &&
-            n === ge.length - 2 &&
-            ge[ge.length - 1].name === "" &&
+            t < Ce.length &&
+            n === Ce.length - 2 &&
+            Ce[Ce.length - 1].name === "" &&
             e.scroll({ top: e.scrollHeight, behavior: "smooth" }),
-            (Ee.current = ge.length));
+            (Te.current = Ce.length));
         },
-        [ge],
+        [Ce],
       );
-      var ke = function (t) {
+      var De = function (t) {
           var e = t.text;
-          $(e);
+          M(e);
         },
-        Ie = ge.some(function (e) {
+        xe = Ce.some(function (e) {
           return e.image != null;
         }),
-        Te = f(
+        $e = f(
           function () {
-            return o("WAWebPollOptionsRenderUtils").validateOptions(ge);
+            return o("WAWebPollOptionsRenderUtils").validateOptions(Ce);
           },
-          [ge],
+          [Ce],
         );
       (p(
         function () {
           a.set(
             "isComposingPoll",
-            x.length > 0 ||
-              ge.some(function (e) {
+            N.length > 0 ||
+              Ce.some(function (e) {
                 return e.name.length > 0;
               }),
           );
         },
-        [a, x, ge],
+        [a, N, Ce],
       ),
         r("useWAWebOnUnmount")(function () {
           a.set("isComposingPoll", !1);
         }));
-      var De = ge[_e - 2],
-        xe = ge[_e - 1],
-        $e =
-          ge.length === _e &&
-          !o("WAWebPollOptionsRenderUtils").isEmptyAfterTrimming(De) &&
-          o("WAWebPollOptionsRenderUtils").isEmptyAfterTrimming(xe),
-        Pe = g(),
-        Ne = function (t) {
+      var Pe = Ce[he - 2],
+        Ne = Ce[he - 1],
+        Me =
+          Ce.length === he &&
+          !o("WAWebPollOptionsRenderUtils").isEmptyAfterTrimming(Pe) &&
+          o("WAWebPollOptionsRenderUtils").isEmptyAfterTrimming(Ne),
+        we = g(),
+        Ae = function (t) {
           (t === void 0 && (t = !1),
-            o("WAWebModalManager").ModalManager.close(),
+            I
+              ? o("WDSDialogBridge").closeWDSDialog()
+              : o("WAWebModalManager").ModalManager.close(),
             t &&
               o(
                 "WAWebAttachmentMenuLogger",
@@ -313,38 +323,50 @@ __d(
                 o("WAWebAttachmentMenuLogger").AttachmentMenuTarget.POLL,
               ));
         },
-        Me =
-          x !== "" ||
-          ge.some(function (e) {
+        Fe = h(o("WDSDialogBridge").getWDSDialogOpenCount),
+        Oe = Fe[0],
+        Be = m(
+          function (e) {
+            o("WDSDialogBridge").closeWDSDialogThen(Oe, function () {
+              o("WAWebModalManager").ModalManager.openMedia(e, {
+                transition: "menu",
+              });
+            });
+          },
+          [Oe],
+        ),
+        We =
+          N !== "" ||
+          Ce.some(function (e) {
             return e.name !== "" || e.image;
           }),
-        we = j === o("WAWebQuizShuffleSenderMode").QuizShuffleSenderMode.Notice,
-        Ae = function () {
-          Me ? re(!0) : Ne(!0);
+        qe = X === o("WAWebQuizShuffleSenderMode").QuizShuffleSenderMode.Notice,
+        Ue = function () {
+          We ? ie(!0) : Ae(!0);
         },
-        Fe = function () {
-          Me ? ne || re(!0) : Ne(!0);
+        Ve = function () {
+          We ? ae || ie(!0) : Ae(!0);
         },
-        Oe = async function (t) {
+        He = async function (t) {
           var e;
-          (ie(!0),
-            Ne(!1),
+          (ue(!0),
+            Ae(!1),
             await o("WAWebBizBotTosUtils").maybeShowBizBot1pTos(a));
-          var n = ge.filter(function (e) {
+          var n = Ce.filter(function (e) {
               return !o("WAWebPollOptionsRenderUtils").isEmptyAfterTrimming(e);
             }),
             r = b({
-              correctOptionKey: A,
+              correctOptionKey: B,
               filteredOptions: n,
-              isPhotoPoll: Ie,
-              isSingleOption: N,
-              pollEndTime: B ? U : null,
-              pollType: k,
-              question: x,
-              hideVoterNames: G,
+              isPhotoPoll: xe,
+              isSingleOption: A,
+              pollEndTime: U ? G : null,
+              pollType: D,
+              question: N,
+              hideVoterNames: K,
               shuffleOptions: o("WAWebQuizShuffleSenderMode").shuffleOptionsFor(
-                j,
-                Q,
+                X,
+                J,
               ),
             });
           (o("WAWebPollsSendPollCreationMsgAction").sendPollCreation({
@@ -366,33 +388,33 @@ __d(
               o("WAWebAttachmentMenuLogger").AttachmentMenuTarget.POLL,
             ));
         },
-        Be = function () {
+        Ge = function () {
           if (
-            de &&
+            _e &&
             o("WAWebNewsletterWamoSubUtils").newsletterSupportsSubscriptions(
-              me,
+              fe,
             ) &&
-            be.current &&
+            Re.current &&
             o(
               "WAWebNewsletterGatingUtils",
             ).isWamoSubCreatorExperienceSupported()
           ) {
             var e = function (t) {
-              Oe(t);
+              He(t);
             };
-            ue({ popupAnchorEl: be.current, handleSelect: e });
-          } else Oe();
-          E == null || E();
+            me({ popupAnchorEl: Re.current, handleSelect: e });
+          } else He();
+          T == null || T();
         },
-        We = function () {
+        ze = function () {
           var e = o("WAWebPollOptionsRenderUtils").validatePoll({
-            question: x,
-            options: ge,
-            isPhotoPoll: Ie,
-            pollType: k,
-            correctOptionKey: A,
-            pollEndTimeEnabled: B,
-            pollEndTime: U,
+            question: N,
+            options: Ce,
+            isPhotoPoll: xe,
+            pollType: D,
+            correctOptionKey: B,
+            pollEndTimeEnabled: U,
+            pollEndTime: G,
           });
           if (e != null) {
             o("WAWebToastManager").ToastManager.open(
@@ -400,33 +422,33 @@ __d(
             );
             return;
           }
-          Be();
+          Ge();
         },
-        qe = f(
+        je = f(
           function () {
-            return { chat: a, getComposeBoxEditorRef: i, options: ge };
+            return { chat: a, getComposeBoxEditorRef: i, options: Ce };
           },
-          [a, i, ge],
+          [a, i, Ce],
         ),
-        Ue = m(
+        Ke = m(
           function (e, t) {
-            var n = [].concat(ge);
-            ((n[e] = babelHelpers.extends({}, ge[e], { image: void 0 })),
-              Se(n, t));
+            var n = [].concat(Ce);
+            ((n[e] = babelHelpers.extends({}, Ce[e], { image: void 0 })),
+              Ee(n, t));
           },
-          [ge, Se],
+          [Ce, Ee],
         ),
-        Ve = m(
+        Qe = m(
           function (e) {
-            var t = ge[e],
+            var t = Ce[e],
               n = babelHelpers.extends(
-                { question: x, allowMultipleMedia: !1, activeOptionIndex: e },
-                qe,
+                { question: N, allowMultipleMedia: !1, activeOptionIndex: e },
+                je,
                 {
-                  pollType: k,
-                  correctOptionKey: A,
-                  quizShuffleSenderMode: j,
-                  quizShuffleToggleOn: Q,
+                  pollType: D,
+                  correctOptionKey: B,
+                  quizShuffleSenderMode: X,
+                  quizShuffleToggleOn: J,
                 },
               );
             if (t.image) {
@@ -439,206 +461,251 @@ __d(
                   e.updateCaption(t.name);
                 }),
                 l.setActive(i),
-                ve == null || ve.requestDismiss());
+                I || Le == null || Le.requestDismiss());
               var s = c.jsx(
                 r("WAWebPollAttachMediaViewLoadable.react"),
                 babelHelpers.extends({ mediaCollection: l }, n),
               );
+              if (I) {
+                Be(s);
+                return;
+              }
               o("WAWebModalManager").ModalManager.openMedia(s, {
                 transition: "menu",
               });
             } else {
               var u;
-              (ee(e), (u = Y.current) == null || u.open());
+              (re(e), (u = ee.current) == null || u.open());
             }
           },
-          [a, A, qe, Q, ge, k, x, j, ve],
-        );
+          [a, B, je, I, J, Be, Ce, D, N, X, Le],
+        ),
+        Xe =
+          D === o("WAWebPollCreationUtils").PollType.QUIZ
+            ? s._(/*BTDS*/ "")
+            : s._(/*BTDS*/ ""),
+        Ye = s._(/*BTDS*/ ""),
+        Je = $e.size !== 0 || se || (U && G == null),
+        Ze =
+          D === o("WAWebPollCreationUtils").PollType.QUIZ
+            ? s._(/*BTDS*/ "")
+            : s._(/*BTDS*/ ""),
+        et = s._(/*BTDS*/ ""),
+        tt = s._(/*BTDS*/ ""),
+        nt = s._(/*BTDS*/ ""),
+        rt = c.jsxs(c.Fragment, {
+          children: [
+            c.jsx("span", {
+              className: "xlm9qay xk50ysn",
+              children: s._(/*BTDS*/ ""),
+            }),
+            c.jsx(o("WAWebRichTextField.react").RichTextField, {
+              ref: we,
+              testid: "poll-question-input",
+              focusOnMount: !0,
+              hideFloatingLabel: !0,
+              showRemaining: !0,
+              emojiBtnPosition: "side",
+              spoilerEnabled: o("WAWebSpoilerGating").isSpoilerSenderEnabled(),
+              textFormatEnabled: !0,
+              value: d != null ? d : $,
+              maxLength: o("WAWebPollsGatingUtils").getMaxPollNameLength(),
+              maxVisibleLines: 5,
+              maxCodeUnits: o("WAWebPollsGatingUtils")
+                .MAX_POLL_NAME_LENGTH_FOR_INCOMING_MESSAGES,
+              onChange: De,
+              placeholder: s._(/*BTDS*/ ""),
+            }),
+            c.jsx("span", {
+              className: "xlm9qay xk50ysn x1e1m7ul",
+              children: s._(/*BTDS*/ ""),
+            }),
+            c.jsxs(
+              "div",
+              babelHelpers.extends(
+                { ref: Se },
+                (e || (e = r("stylex"))).props(
+                  v.optionsContainer,
+                  o("WDSMargins.stylex").wdsMargins.marginTop2,
+                  y.marginBottom10,
+                ),
+                {
+                  children: [
+                    c.jsx(r("WAWebPollsOrderableList"), {
+                      items: Ce,
+                      onReordered: Ee,
+                      renderItem: function (t) {
+                        var e = t.index,
+                          n = t.item,
+                          o = t.startDrag;
+                        return c.jsx(r("WAWebPollsOptionInput"), {
+                          chat: a,
+                          onPhotoThumbnailClick: function () {
+                            Qe(e);
+                          },
+                          onPhotoIconClick: function () {
+                            var e;
+                            return (e = ee.current) == null ? void 0 : e.open();
+                          },
+                          initialText: n.name,
+                          error: $e.get(n.key),
+                          testid: "poll-option-input-" + e,
+                          onTextInputRef: function (t) {
+                            t
+                              ? ve.current.set(n.key, t)
+                              : ve.current.delete(n.key);
+                          },
+                          pollType: D,
+                          isPhotoPoll: xe,
+                          onChange: function (r) {
+                            var t = [].concat(Ce);
+                            ((t[e] = babelHelpers.extends({}, n, { name: r })),
+                              Ee(t, n.key));
+                          },
+                          onDeletePhoto: function () {
+                            Ke(e, n.key);
+                          },
+                          onDragThumbMouseDown: function (t) {
+                            t.button === 0 && o(n.key, t);
+                          },
+                          onInputFocus: function () {
+                            Ie.current = n.key;
+                          },
+                          onInputBlur: function () {
+                            Ie.current = null;
+                          },
+                          image: n.image,
+                          handleCheckBoxClick: function () {
+                            return n.key === B ? W(null) : W(n.key);
+                          },
+                          checked: n.key === B,
+                        });
+                      },
+                    }),
+                    D === o("WAWebPollCreationUtils").PollType.QUIZ &&
+                      !qe &&
+                      !We &&
+                      c.jsx("div", {
+                        "data-testid": "quiz-correct-answer-hint",
+                        className: "x889kno",
+                        children: c.jsx(r("WDSText.react"), {
+                          type: "Body2",
+                          colorName: "contentDeemphasized",
+                          children: s._(/*BTDS*/ ""),
+                        }),
+                      }),
+                  ],
+                },
+              ),
+            ),
+            qe && c.jsx(E, { isFormDirty: We }),
+            c.jsx(
+              "h3",
+              babelHelpers.extends(
+                { "data-testid": "poll-creation-one-more-option-hint" },
+                {
+                  0: { className: "x1nxh6w3" },
+                  1: { className: "x1nxh6w3 xlshs6z" },
+                }[!Me << 0],
+                { children: s._(/*BTDS*/ "") },
+              ),
+            ),
+            c.jsx(r("WAWebPollsSettingsSection"), {
+              chatId: a.id,
+              hideVoterNames: K,
+              isNewsletter: _e,
+              isSingleOption: A,
+              onEndTimeChange: z,
+              onEndTimeToggle: V,
+              onHideVoterNamesChange: Q,
+              onQuizShuffleOptionsChange: Z,
+              onSingleOptionChange: F,
+              pollEndTime: G,
+              pollEndTimeEnabled: U,
+              pollEndTimeMaxDurationMs: ge,
+              pollType: D,
+              quizShuffleOptions: J,
+              showQuizShuffleOptionsToggle:
+                X ===
+                o("WAWebQuizShuffleSenderMode").QuizShuffleSenderMode.Toggle,
+            }),
+          ],
+        }),
+        ot = c.jsx(r("WAWebPollAttachMediaPicker.react"), {
+          mediaPickerRef: ee,
+          chat: a,
+          options: Ce,
+          getComposeBoxEditorRef: i,
+          question: N,
+          allowMultipleMedia: !xe,
+          activeOptionIndex: ne != null ? ne : void 0,
+          pollType: D,
+          correctOptionKey: B,
+          quizShuffleSenderMode: X,
+          quizShuffleToggleOn: J,
+          onFileChooserClose: I ? r("WAWebNoop") : void 0,
+          openMediaView: I ? Be : void 0,
+        });
+      if (I) {
+        var at = function () {
+          o("WDSDialogBridge").openWDSChildDialog(
+            c.jsx(r("WDSConfirmDialog.react"), {
+              cancelLabel: et,
+              confirmLabel: tt,
+              description: nt,
+              destructive: !0,
+              onConfirm: function () {
+                return Ae(!0);
+              },
+              onDismiss: o("WDSDialogBridge").closeWDSChildDialog,
+              open: !0,
+              title: Ze,
+            }),
+          );
+        };
+        return c.jsx(L, {
+          content: c.jsx("div", { className: "x78zum5 xdt5ytf", children: rt }),
+          isFormDirty: We,
+          isSendDisabled: Je,
+          onAskToLeave: at,
+          onCancel: Ue,
+          onSend: ze,
+          sendLabel: Ye,
+          title: Xe,
+          children: ot,
+        });
+      }
       return c.jsxs(o("WAWebKeyboardHotKeys.react").HotKeys, {
         handlers: {
           esc: function (t) {
-            (t.stopPropagation(), Ae());
+            (t.stopPropagation(), Ue());
           },
         },
         children: [
           c.jsx(o("WAWebModal.react").Modal, {
             type: o("WAWebModal.react").ModalTheme.Tower,
             testid: "poll-creation-modal",
-            onOverlayClick: Fe,
+            onOverlayClick: Ve,
             tsNavigationData: S,
             children: c.jsxs(r("WAWebDrawer.react"), {
               xstyle: v.drawer,
               disableNavigationLogging: !0,
               children: [
                 c.jsx(o("WAWebDrawerHeader.react").DrawerHeader, {
-                  title:
-                    k === o("WAWebPollCreationUtils").PollType.QUIZ
-                      ? s._(/*BTDS*/ "")
-                      : s._(/*BTDS*/ ""),
+                  title: Xe,
                   type: o("WAWebDrawerHeader.react").DRAWER_HEADER_TYPE.POPUP,
-                  onCancel: Ae,
+                  onCancel: Ue,
                 }),
                 c.jsx(r("WAWebDrawerBody.react"), {
-                  children: c.jsxs(
+                  children: c.jsx(
                     "div",
                     babelHelpers.extends(
                       {},
-                      (e || (e = r("stylex"))).props(
+                      e.props(
                         v.bodyContainer,
                         o("WDSPaddings.stylex").wdsPaddings.paddingTop32,
                       ),
-                      {
-                        children: [
-                          c.jsx("span", {
-                            className: "xlm9qay xk50ysn",
-                            children: s._(/*BTDS*/ ""),
-                          }),
-                          c.jsx(o("WAWebRichTextField.react").RichTextField, {
-                            ref: Pe,
-                            testid: "poll-question-input",
-                            focusOnMount: !0,
-                            hideFloatingLabel: !0,
-                            showRemaining: !0,
-                            emojiBtnPosition: "side",
-                            spoilerEnabled:
-                              o("WAWebSpoilerGating").isSpoilerSenderEnabled(),
-                            textFormatEnabled: !0,
-                            value: d != null ? d : T,
-                            maxLength: o(
-                              "WAWebPollsGatingUtils",
-                            ).getMaxPollNameLength(),
-                            maxVisibleLines: 5,
-                            maxCodeUnits: o("WAWebPollsGatingUtils")
-                              .MAX_POLL_NAME_LENGTH_FOR_INCOMING_MESSAGES,
-                            onChange: ke,
-                            placeholder: s._(/*BTDS*/ ""),
-                          }),
-                          c.jsx("span", {
-                            className: "xlm9qay xk50ysn x1e1m7ul",
-                            children: s._(/*BTDS*/ ""),
-                          }),
-                          c.jsxs(
-                            "div",
-                            babelHelpers.extends(
-                              { ref: Ce },
-                              e.props(
-                                v.optionsContainer,
-                                o("WDSMargins.stylex").wdsMargins.marginTop2,
-                                y.marginBottom10,
-                              ),
-                              {
-                                children: [
-                                  c.jsx(r("WAWebPollsOrderableList"), {
-                                    items: ge,
-                                    onReordered: Se,
-                                    renderItem: function (t) {
-                                      var e = t.index,
-                                        n = t.item,
-                                        o = t.startDrag;
-                                      return c.jsx(r("WAWebPollsOptionInput"), {
-                                        chat: a,
-                                        onPhotoThumbnailClick: function () {
-                                          Ve(e);
-                                        },
-                                        onPhotoIconClick: function () {
-                                          var e;
-                                          return (e = Y.current) == null
-                                            ? void 0
-                                            : e.open();
-                                        },
-                                        initialText: n.name,
-                                        error: Te.get(n.key),
-                                        testid: "poll-option-input-" + e,
-                                        onTextInputRef: function (t) {
-                                          t
-                                            ? ye.current.set(n.key, t)
-                                            : ye.current.delete(n.key);
-                                        },
-                                        pollType: k,
-                                        isPhotoPoll: Ie,
-                                        onChange: function (r) {
-                                          var t = [].concat(ge);
-                                          ((t[e] = babelHelpers.extends({}, n, {
-                                            name: r,
-                                          })),
-                                            Se(t, n.key));
-                                        },
-                                        onDeletePhoto: function () {
-                                          Ue(e, n.key);
-                                        },
-                                        onDragThumbMouseDown: function (t) {
-                                          t.button === 0 && o(n.key, t);
-                                        },
-                                        onInputFocus: function () {
-                                          Le.current = n.key;
-                                        },
-                                        onInputBlur: function () {
-                                          Le.current = null;
-                                        },
-                                        image: n.image,
-                                        handleCheckBoxClick: function () {
-                                          return n.key === A
-                                            ? F(null)
-                                            : F(n.key);
-                                        },
-                                        checked: n.key === A,
-                                      });
-                                    },
-                                  }),
-                                  k ===
-                                    o("WAWebPollCreationUtils").PollType.QUIZ &&
-                                    !we &&
-                                    !Me &&
-                                    c.jsx("div", {
-                                      "data-testid": "quiz-correct-answer-hint",
-                                      className: "x889kno",
-                                      children: c.jsx(r("WDSText.react"), {
-                                        type: "Body2",
-                                        colorName: "contentDeemphasized",
-                                        children: s._(/*BTDS*/ ""),
-                                      }),
-                                    }),
-                                ],
-                              },
-                            ),
-                          ),
-                          we && c.jsx(L, { isFormDirty: Me }),
-                          c.jsx(
-                            "h3",
-                            babelHelpers.extends(
-                              {
-                                "data-testid":
-                                  "poll-creation-one-more-option-hint",
-                              },
-                              {
-                                0: { className: "x1nxh6w3" },
-                                1: { className: "x1nxh6w3 xlshs6z" },
-                              }[!$e << 0],
-                              { children: s._(/*BTDS*/ "") },
-                            ),
-                          ),
-                          c.jsx(r("WAWebPollsSettingsSection"), {
-                            chatId: a.id,
-                            hideVoterNames: G,
-                            isNewsletter: de,
-                            isSingleOption: N,
-                            onEndTimeChange: V,
-                            onEndTimeToggle: W,
-                            onHideVoterNamesChange: z,
-                            onQuizShuffleOptionsChange: X,
-                            onSingleOptionChange: M,
-                            pollEndTime: U,
-                            pollEndTimeEnabled: B,
-                            pollEndTimeMaxDurationMs: pe,
-                            pollType: k,
-                            quizShuffleOptions: Q,
-                            showQuizShuffleOptionsToggle:
-                              j ===
-                              o("WAWebQuizShuffleSenderMode")
-                                .QuizShuffleSenderMode.Toggle,
-                          }),
-                        ],
-                      },
+                      { children: rt },
                     ),
                   ),
                 }),
@@ -646,13 +713,13 @@ __d(
                   className:
                     "xh8yej3 x78zum5 x13a6bvl xwvwv9b x1jn9dgz x11fxgd9",
                   children: c.jsxs(o("WAWebRound.react").Round, {
-                    ref: be,
+                    ref: Re,
                     xstyle: [v.sendButton, v.sendButtonRefreshed],
                     theme: o("WAWebRound.react").RoundTheme.DrawerFooter,
                     large: !0,
-                    onClick: We,
-                    disabled: Te.size !== 0 || ae || (B && U == null),
-                    label: s._(/*BTDS*/ ""),
+                    onClick: ze,
+                    disabled: Je,
+                    label: Ye,
                     testid: "poll-send-button",
                     children: [
                       c.jsx(r("WDSIconIcSendFilled.react"), {
@@ -665,53 +732,76 @@ __d(
                     ],
                   }),
                 }),
-                se != null &&
+                de != null &&
                   c.jsx(r("WAWebNewsletterWamoSubMessageTypePopup.react"), {
-                    handleSelect: se.handleSelect,
-                    popupAnchorEl: se.popupAnchorEl,
+                    handleSelect: de.handleSelect,
+                    popupAnchorEl: de.popupAnchorEl,
                     onDismiss: function () {
-                      return ue(null);
+                      return me(null);
                     },
                   }),
               ],
             }),
           }),
-          ne &&
+          ae &&
             c.jsx(o("WAWebConfirmPopup.react").ConfirmPopup, {
-              title:
-                k === o("WAWebPollCreationUtils").PollType.QUIZ
-                  ? s._(/*BTDS*/ "")
-                  : s._(/*BTDS*/ ""),
-              okText: s._(/*BTDS*/ ""),
+              title: Ze,
+              okText: et,
               onOK: function () {
                 var e;
-                (re(!1), (e = Pe.current) == null || e.restoreFocus());
+                (ie(!1), (e = we.current) == null || e.restoreFocus());
               },
-              cancelText: s._(/*BTDS*/ ""),
+              cancelText: tt,
               onCancel: function () {
-                Ne(!0);
+                Ae(!0);
               },
-              onOverlayClick: Fe,
-              children: s._(/*BTDS*/ ""),
+              onOverlayClick: Ve,
+              children: nt,
             }),
-          c.jsx(r("WAWebPollAttachMediaPicker.react"), {
-            mediaPickerRef: Y,
-            chat: a,
-            options: ge,
-            getComposeBoxEditorRef: i,
-            question: x,
-            allowMultipleMedia: !Ie,
-            activeOptionIndex: Z != null ? Z : void 0,
-            pollType: k,
-            correctOptionKey: A,
-            quizShuffleSenderMode: j,
-            quizShuffleToggleOn: Q,
-          }),
+          ot,
         ],
       });
     }
     R.displayName = R.name + " [from " + i.id + "]";
     function L(e) {
+      var t = e.children,
+        n = e.content,
+        a = e.isFormDirty,
+        i = e.isSendDisabled,
+        l = e.onAskToLeave,
+        s = e.onCancel,
+        u = e.onSend,
+        d = e.sendLabel,
+        m = e.title;
+      return (
+        o("WAWebTimeSpentLoggingNavigation").useTsNavigation(S),
+        o("WDSDialogDismissRegistry").useWDSDialogDismissBlocker(
+          function () {
+            return a;
+          },
+          { onBlockedDismiss: l },
+        ),
+        c.jsxs(c.Fragment, {
+          children: [
+            c.jsx(r("WDSEntityDialog.react"), {
+              content: n,
+              entityState: "new",
+              onDismiss: s,
+              onPrimary: u,
+              open: !0,
+              primaryDisabled: i,
+              primaryLabel: d,
+              size: "lg",
+              testid: "poll-creation-modal",
+              title: m,
+            }),
+            t,
+          ],
+        })
+      );
+    }
+    L.displayName = L.name + " [from " + i.id + "]";
+    function E(e) {
       var t = e.isFormDirty;
       return c.jsx("div", {
         "data-testid": "quiz-option-order-notice",
@@ -722,7 +812,7 @@ __d(
         }),
       });
     }
-    ((L.displayName = L.name + " [from " + i.id + "]"),
+    ((E.displayName = E.name + " [from " + i.id + "]"),
       (l.CreatePollModal = R));
   },
   226,

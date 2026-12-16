@@ -8,6 +8,7 @@ __d(
     "WATimeUtils",
     "WAWebAeaAccountCategory",
     "WAWebAeaAccountStateStore",
+    "WAWebAeaSignalSaveOds",
     "WAWebEventsWaitForOfflineDeliveryEnd",
     "WAWebFetchPrekeysJob",
     "WAWebManageE2ESessionsJob",
@@ -153,8 +154,8 @@ __d(
         );
       }
     }
-    async function E(e, t, n) {
-      var r = await I(
+    async function E(e, t, n, r) {
+      var a = await T(
           e,
           n != null
             ? n
@@ -169,13 +170,14 @@ __d(
               o("WAWebWamEnumPrekeysFetchContext").PREKEYS_FETCH_CONTEXT
                 .AEA_SEND_TIME_RECONCILATION,
           },
+          r,
         ),
-        a = r.depletedPrekeyCount,
-        i = r.hasResolvedAeaPrimary,
-        l = r.isIdentityKeyChanged;
+        i = a.depletedPrekeyCount,
+        l = a.hasResolvedAeaPrimary,
+        s = a.isIdentityKeyChanged;
       return (
         o("WAWebPostPrekeysDepletionMetric").maybePostPrekeysDepletionMetric({
-          count: a,
+          count: i,
           prekeysFetchReason: t,
           messageType:
             t ===
@@ -185,7 +187,7 @@ __d(
               : null,
           deviceSizeBucket: null,
         }),
-        i ? y.RESOLVED : l ? y.IDENTITY_CHANGED : y.NO_ANSWER
+        l ? y.RESOLVED : s ? y.IDENTITY_CHANGED : y.NO_ANSWER
       );
     }
     async function k(e, t) {
@@ -247,13 +249,8 @@ __d(
               o("WAWebSignalCommonUtils").createSignalAddress(e)
               ? babelHelpers.extends({}, g, { wid: e })
               : g,
-          b = await E(C, t, a);
-        return (
-          await o("WAWebSignalProtocolStore")
-            .getPersistSignalProtocolStore()
-            .flushBufferToDiskIfNotMemOnlyMode(),
-          b === y.RESOLVED ? h.SUCCESS : h.FAILED
-        );
+          b = await I(C, t, a);
+        return b === y.RESOLVED ? h.SUCCESS : h.FAILED;
       } catch (e) {
         return (
           o("WALogger")
@@ -270,42 +267,73 @@ __d(
       }
     }
     async function I(e, t, n) {
-      var r = e.key == null ? 1 : 0,
-        a = await o("WAWebAeaAccountStateStore").readAeaStoredAccount(
+      var r = !1,
+        a = function () {
+          r = !0;
+        },
+        i = await E(
+          e,
+          t,
+          n,
+          t ===
+            o("WAWebWamEnumPrekeysFetchContext").PREKEYS_FETCH_CONTEXT
+              .AEA_GOSSIP_MISMATCH
+            ? a
+            : void 0,
+        );
+      return (
+        r ||
+          (o("WAWebAeaSignalSaveOds").incrAeaFullSignalSaveOds("refresh"),
+          await o("WAWebSignalProtocolStore")
+            .getPersistSignalProtocolStore()
+            .flushBufferToDiskIfNotMemOnlyMode()),
+        i
+      );
+    }
+    async function T(e, t, n, r) {
+      var a = e.key == null ? 1 : 0,
+        i = await o("WAWebAeaAccountStateStore").readAeaStoredAccount(
           o("WAWebWidFactory").asUserWidOrThrow(e.wid),
         ),
-        i = a.identityKey,
-        l = i === o("WAWebAeaAccountStateStore").toAeaIdentityKey(e.identity),
-        s = o("WAWebManageE2ESessionsJob").getPrekeyBundleSessionScope(
+        l = i.identityKey,
+        s = l === o("WAWebAeaAccountStateStore").toAeaIdentityKey(e.identity),
+        u = o("WAWebManageE2ESessionsJob").getPrekeyBundleSessionScope(
           e,
           o("WAWebPQGatingUtils").getOneToOneChatSessionScope(),
         );
-      if (t && !(l && (await T(e, s)))) {
-        var u = await o("WAWebProcessKeyBundle").processKeyBundles([e], s, n),
-          c = u.hasResolvedAeaPrimary === !0;
+      if (t && !(s && (await x(e, u)))) {
+        var c = await o("WAWebProcessKeyBundle").processKeyBundles([e], u, n),
+          d = c.hasResolvedAeaPrimary === !0;
         return {
-          depletedPrekeyCount: u.depletedPrekeyCount,
-          hasResolvedAeaPrimary: c,
-          isIdentityKeyChanged: !c && !l && i != null,
+          depletedPrekeyCount: c.depletedPrekeyCount,
+          hasResolvedAeaPrimary: d,
+          isIdentityKeyChanged: !d && !s && l != null,
         };
       }
-      if (!l)
+      if (!s)
         return {
-          depletedPrekeyCount: r,
+          depletedPrekeyCount: a,
           hasResolvedAeaPrimary: !1,
-          isIdentityKeyChanged: i != null,
+          isIdentityKeyChanged: l != null,
         };
-      var d = await o("WAWebProcessKeyBundle").prepareAeaKeyResponses([e]),
-        m = d[0];
+      var m = await o("WAWebProcessKeyBundle").prepareAeaKeyResponses([e]),
+        p = m[0];
       return {
-        depletedPrekeyCount: r,
-        hasResolvedAeaPrimary: await o(
-          "WAWebProcessKeyBundle",
-        ).commitAeaKeyResponse(m, n),
+        depletedPrekeyCount: a,
+        hasResolvedAeaPrimary: await D(p, n, r),
         isIdentityKeyChanged: !1,
       };
     }
-    async function T(e, t) {
+    async function D(e, t, n) {
+      if (n != null && e != null) {
+        var r = await o(
+          "WAWebProcessKeyBundle",
+        ).tryCommitInitialE2eeKeyResponse(e);
+        if (r !== "not_stored") return (n(), r === "persisted");
+      }
+      return o("WAWebProcessKeyBundle").commitAeaKeyResponse(e, t);
+    }
+    async function x(e, t) {
       return (
         (await o("WAWebSignal").Session.getRemoteRegId(e.wid, t)) === e.regId
       );

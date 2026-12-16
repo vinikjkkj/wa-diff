@@ -11,6 +11,7 @@ __d(
     "WAWebAeaRefresh",
     "WAWebAeaRollout",
     "WAWebAeaSendRules",
+    "WAWebAeaSignalSaveOds",
     "WAWebAeaTelemetry",
     "WAWebApiDeviceList",
     "WAWebEventsWaitForOfflineDeliveryEnd",
@@ -19,7 +20,9 @@ __d(
     "WAWebLidMigrationUtils",
     "WAWebRunInBatches",
     "WAWebSchemaVerifiedBusinessName",
+    "WAWebSignalCommonUtils",
     "WAWebSignalProtocolStore",
+    "WAWebUserUtils",
     "WAWebWamEnumPrekeysFetchContext",
     "WAWebWidFactory",
     "WAWebWidFromSignalAddress",
@@ -42,11 +45,13 @@ __d(
       y,
       C,
       b,
-      v = 50,
-      S = 10,
+      v,
+      S,
       R = 50,
-      L = 500;
-    async function E() {
+      L = 10,
+      E = 50,
+      k = 500;
+    async function I() {
       if (!o("WAWebAeaRollout").isAeaBackfillEnabled())
         return (
           o("WALogger").LOG(
@@ -64,16 +69,16 @@ __d(
         ).waitForOfflineDeliveryEnd(),
         !o("WAWebEventsWaitForOfflineDeliveryEnd").isOfflineDeliveryEnd())
       )
-        return k("offline_delivery_timeout", {
+        return T("offline_delivery_timeout", {
           incompleteReason: o("WAWebAeaConsumerBackfillRunHistory")
             .AeaBackfillRunResult.OFFLINE_DELIVERY_NOT_READY,
         });
       await o(
         "WAWebAeaIdentityChangeBaseline",
       ).restoreAeaIdentityChangeBaselines();
-      var t = await I(),
+      var t = await D(),
         n = t.suspectedNonE2eeAccounts,
-        r = await N(n, new Set());
+        r = await w(n, new Set(), new Set(), (await O()).stored);
       o("WALogger").LOG(
         s ||
           (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -84,49 +89,51 @@ __d(
         String(n.length),
         String(r.length),
       );
-      var a = await w(
-          r.map(function (e) {
-            var t = e.user;
-            return t;
-          }),
-        ),
-        i = a.refetchedLids,
-        l = a.unavailableLids,
-        c = await I(),
-        d = c.contactSyncedLids,
-        m = c.suspectedNonE2eeAccounts,
-        p = await Promise.all([N(m, i, l), F(M(m), d)]),
-        _ = p[0],
-        f = p[1],
-        g = f.identityCount,
-        h = f.leftUnset;
+      var a = r.map(function (e) {
+          var t = e.user;
+          return t;
+        }),
+        i = await o("WAWebAeaAccountStateStore").readAeaStoredAccounts(a),
+        l = await q(a),
+        c = l.refetchedLids,
+        d = l.unavailableLids;
+      await F(a, i, c);
+      var m = await D(),
+        p = m.contactSyncedLids,
+        _ = m.suspectedNonE2eeAccounts,
+        f = await O(),
+        g = await Promise.all([w(_, c, d, f.stored), V(A(_), p, f)]),
+        h = g[0],
+        y = g[1],
+        C = y.identityCount,
+        b = y.leftUnset;
       if (!o("WAWebEventsWaitForOfflineDeliveryEnd").isOfflineDeliveryEnd())
-        return k("offline_delivery_reset", {
+        return T("offline_delivery_reset", {
           incompleteReason: o("WAWebAeaConsumerBackfillRunHistory")
             .AeaBackfillRunResult.OFFLINE_DELIVERY_NOT_READY,
         });
-      var y = {
-        unconfirmedCount: _.length,
-        leftUnsetCount: h.length,
-        suspectedCount: m.length,
-        accountCount: g,
+      var v = {
+        unconfirmedCount: h.length,
+        leftUnsetCount: b.length,
+        suspectedCount: _.length,
+        accountCount: C,
       };
-      return _.length > 0 || h.length > 0
-        ? k(
+      return h.length > 0 || b.length > 0
+        ? T(
             "unconfirmed_non_e2ee=" +
-              String(_.length) +
+              String(h.length) +
               " left_unset=" +
-              String(h.length),
+              String(b.length),
             babelHelpers.extends(
               {
                 incompleteReason:
-                  _.length > 0
+                  h.length > 0
                     ? o("WAWebAeaConsumerBackfillRunHistory")
                         .AeaBackfillRunResult.PREKEY_FETCH_FAILED
                     : o("WAWebAeaConsumerBackfillRunHistory")
                         .AeaBackfillRunResult.CONTACTS_NOT_SYNCED,
               },
-              y,
+              v,
             ),
           )
         : (o("WALogger").LOG(
@@ -137,9 +144,9 @@ __d(
               ])),
             String(n.length),
           ),
-          babelHelpers.extends({ status: "complete" }, y));
+          babelHelpers.extends({ status: "complete" }, v));
     }
-    function k(e, t) {
+    function T(e, t) {
       return (
         o("WALogger").LOG(
           c ||
@@ -153,7 +160,7 @@ __d(
         babelHelpers.extends({ status: "incomplete" }, t)
       );
     }
-    async function I() {
+    async function D() {
       var e = await Promise.all([
           r("WAWebLidAwareContactsDB").all(),
           o("WAWebApiDeviceList").getAllDeviceLists(),
@@ -170,9 +177,9 @@ __d(
         await o("WAWebRunInBatches").runInBatches(
           n,
           async function (e) {
-            for (var t of e) D(t, i, l);
+            for (var t of e) $(t, i, l);
           },
-          { batchSize: L },
+          { batchSize: k },
         ),
         await o("WAWebRunInBatches").runInBatches(
           t,
@@ -181,10 +188,10 @@ __d(
               var e = n.id,
                 t = n.isContactSyncCompleted,
                 r = n.isHosted,
-                a = P(e, "contact", o("WAWebWidFactory").createWid);
+                a = M(e, "contact", o("WAWebWidFactory").createWid);
               if (a == null || !a.isRegularUser() || (t !== 1 && r !== !0))
                 return 1;
-              T(a, l, function (e) {
+              x(a, l, function (e) {
                 i.contacts.push({
                   user: e,
                   isContactSyncCompleted: t === 1,
@@ -194,7 +201,7 @@ __d(
             };
             for (var n of e) await t();
           },
-          { batchSize: L },
+          { batchSize: k },
         ),
         await o("WAWebRunInBatches").runInBatches(
           a,
@@ -219,21 +226,21 @@ __d(
                   continue;
                 }
                 s.isRegularUser() &&
-                  T(s, l, function (e) {
+                  x(s, l, function (e) {
                     i.nonE2eeBusinesses.push(e);
                   });
               }
             }
           },
-          { batchSize: L },
+          { batchSize: k },
         ),
         l.forEach(function (e) {
           return e();
         }),
-        x(i)
+        P(i)
       );
     }
-    function T(e, t, n) {
+    function x(e, t, n) {
       var r = o("WAWebLidMigrationUtils").toUserLid(e);
       if (r != null) {
         n(r);
@@ -244,8 +251,8 @@ __d(
         t != null && n(t);
       });
     }
-    function D(e, t, n) {
-      var r = P(
+    function $(e, t, n) {
+      var r = M(
           e.id,
           "device_list",
           o("WAWebWidFactory").createUserWidFromDeviceListPk,
@@ -256,11 +263,11 @@ __d(
         a == null ||
         (!r.isLid() &&
           !o("WAWebAeaAccountState").isAeaNonE2eeAccountState(a)) ||
-        T(r, n, function (e) {
+        x(r, n, function (e) {
           t.deviceLists.push({ user: e, advState: a });
         });
     }
-    async function x(e) {
+    async function P(e) {
       var t = e.contacts,
         n = e.deviceLists,
         r = e.nonE2eeBusinesses,
@@ -276,10 +283,10 @@ __d(
                 r = t.user;
               (i.add(r.toString()),
                 o("WAWebAeaAccountState").isAeaNonE2eeAccountState(n) &&
-                  $(a, r, n));
+                  N(a, r, n));
             }
           },
-          { batchSize: L },
+          { batchSize: k },
         ),
         await o("WAWebRunInBatches").runInBatches(
           t,
@@ -299,7 +306,7 @@ __d(
                   }));
             }
           },
-          { batchSize: L },
+          { batchSize: k },
         ),
         await o("WAWebRunInBatches").runInBatches(
           r,
@@ -312,7 +319,7 @@ __d(
                     .NON_E2EE,
                 });
           },
-          { batchSize: L },
+          { batchSize: k },
         ),
         {
           suspectedNonE2eeAccounts: Array.from(a.values()),
@@ -320,14 +327,14 @@ __d(
         }
       );
     }
-    function $(e, t, n) {
+    function N(e, t, n) {
       var r,
         a = t.toString();
       ((r = e.get(a)) == null ? void 0 : r.suspectedState) !==
         o("WAWebAeaAccountState").AeaAccountState.NON_E2EE &&
         e.set(a, { user: t, suspectedState: n });
     }
-    function P(e, t, n) {
+    function M(e, t, n) {
       try {
         return n(e);
       } catch (n) {
@@ -340,7 +347,7 @@ __d(
                 "",
               ])),
             t,
-            B(e),
+            G(e),
           ),
           o("WALogger")
             .WARN(
@@ -356,31 +363,34 @@ __d(
         );
       }
     }
-    async function N(e, t, n) {
-      n === void 0 && (n = new Set());
-      var r = await W(e, function (e) {
+    async function w(e, t, n, r) {
+      var a = await z(e, function (e) {
           var t = e.user;
           return t;
         }),
-        a = await o("WAWebAeaAccountStateStore").readAeaStoredAccounts(
-          r.map(function (e) {
+        i = await B(
+          a.map(function (e) {
             var t = e.user;
             return t;
           }),
+          r,
         );
-      return r.filter(function (e, r) {
-        var i = e.suspectedState,
+      return a.filter(function (e, r) {
+        var a = e.suspectedState,
           l = e.user,
-          s = a[r],
+          s = i[r],
           u = s.accountState,
-          c = s.identityKey;
-        return c == null || u === i || n.has(l.toString())
+          c = s.identityKey,
+          d = s.isCached,
+          m = l.toString();
+        return c == null || n.has(m)
           ? !1
-          : u === o("WAWebAeaAccountState").AeaAccountState.NOT_SET ||
-              !t.has(l.toString());
+          : t.has(m)
+            ? u === o("WAWebAeaAccountState").AeaAccountState.NOT_SET || !d
+            : u !== a;
       });
     }
-    function M(e) {
+    function A(e) {
       return new Set(
         e.map(function (e) {
           var t = e.user;
@@ -388,7 +398,121 @@ __d(
         }),
       );
     }
-    async function w(e) {
+    async function F(e, t, n) {
+      var a = await o("WAWebAeaAccountStateStore").readAeaStoredAccounts(e),
+        i = o("WAWebSignalProtocolStore").getPersistSignalProtocolStore();
+      await Promise.all(
+        e.map(async function (e, l) {
+          var s = a[l],
+            u = s.identityKey,
+            c = s.rawAccountState,
+            d = t[l];
+          if (
+            !(
+              !n.has(e.toString()) ||
+              u == null ||
+              c == null ||
+              d.identityKey !== u ||
+              d.rawAccountState === c
+            )
+          )
+            try {
+              var m = await o("WAWebAeaSignalSaveOds").countAeaFieldOnlyWrite(
+                "backfill",
+                function () {
+                  return i.recordAccountStateWithoutSessionWrite(
+                    o("WAWebSignalCommonUtils")
+                      .createSignalAddress(e)
+                      .toString(),
+                    u,
+                    d.rawAccountState,
+                    c,
+                    { cacheIfNotStored: !1 },
+                  );
+                },
+              );
+              m !== "persisted" &&
+                o("WALogger").LOG(
+                  _ ||
+                    (_ = babelHelpers.taggedTemplateLiteralLoose([
+                      "[aea][backfill] refetched state not saved result=",
+                      "",
+                    ])),
+                  m,
+                );
+            } catch (e) {
+              o("WALogger")
+                .WARN(
+                  f ||
+                    (f = babelHelpers.taggedTemplateLiteralLoose([
+                      "[aea][backfill] saving a refetched state failed",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(e))
+                .sendLogs("aea-consumer-backfill-state-save-fail");
+            }
+        }),
+      );
+    }
+    async function O() {
+      var e = o("WAWebSignalProtocolStore").getPersistSignalProtocolStore(),
+        t = e.getPendingIdentityRows(),
+        n = await e.getAllIdentityRows();
+      return {
+        stored: new Map(
+          n.map(function (e) {
+            return [e.identifier, e];
+          }),
+        ),
+        pending: t,
+      };
+    }
+    async function B(e, t) {
+      var n = await o("WAWebAeaAccountStateStore").readAeaStoredAccounts(e);
+      return n.map(function (n, r) {
+        var a,
+          i = n.identityKey,
+          l = n.rawAccountState,
+          s = t.get(
+            o("WAWebSignalCommonUtils").createSignalAddress(e[r]).toString(),
+          ),
+          u =
+            s != null && s.identityKey === i ? s.accountEncryptionState : null;
+        return {
+          identityKey: i,
+          accountState:
+            (a = o("WAWebAeaAccountState").AeaAccountState.cast(u)) != null
+              ? a
+              : o("WAWebAeaAccountState").AeaAccountState.NOT_SET,
+          isCached: (u != null ? u : null) === (l != null ? l : null),
+        };
+      });
+    }
+    function W(e) {
+      var t = e.pending,
+        n = e.stored,
+        r = Array.from(n.values()).filter(function (e) {
+          var n = e.identifier;
+          return !t.has(n);
+        });
+      return (
+        t.forEach(function (e, t) {
+          if (e != null) {
+            var o = n.get(t);
+            r.push(
+              babelHelpers.extends({}, e, {
+                accountEncryptionState:
+                  o != null && o.identityKey === e.identityKey
+                    ? o.accountEncryptionState
+                    : void 0,
+              }),
+            );
+          }
+        }),
+        r
+      );
+    }
+    async function q(e) {
       var t = new Set(),
         n = new Set();
       return (
@@ -396,8 +520,8 @@ __d(
           e,
           async function (a) {
             o("WALogger").LOG(
-              _ ||
-                (_ = babelHelpers.taggedTemplateLiteralLoose([
+              g ||
+                (g = babelHelpers.taggedTemplateLiteralLoose([
                   "[aea][backfill] prekey batch size=",
                   " total=",
                   "",
@@ -418,8 +542,8 @@ __d(
               l.length > 0 &&
                 o("WALogger")
                   .WARN(
-                    f ||
-                      (f = babelHelpers.taggedTemplateLiteralLoose([
+                    h ||
+                      (h = babelHelpers.taggedTemplateLiteralLoose([
                         "[aea][backfill] prekey errors=",
                         "",
                       ])),
@@ -429,7 +553,7 @@ __d(
               var u = s.filter(function (e) {
                 return !e.wid.isCompanion();
               });
-              if ((await A(u, t, n), l.length > 0)) return;
+              if ((await U(u, t, n), l.length > 0)) return;
               var c = new Set(
                 u.map(function (e) {
                   return o("WAWebWidFactory")
@@ -451,8 +575,8 @@ __d(
               }
               o("WALogger")
                 .WARN(
-                  g ||
-                    (g = babelHelpers.taggedTemplateLiteralLoose([
+                  y ||
+                    (y = babelHelpers.taggedTemplateLiteralLoose([
                       "[aea][backfill] prekey batch failed",
                     ])),
                 )
@@ -460,12 +584,12 @@ __d(
                 .sendLogs("aea-consumer-backfill-prekey-fetch-failed");
             }
           },
-          { batchSize: v },
+          { batchSize: R },
         ),
         n.size > 0 &&
           o("WALogger").LOG(
-            h ||
-              (h = babelHelpers.taggedTemplateLiteralLoose([
+            C ||
+              (C = babelHelpers.taggedTemplateLiteralLoose([
                 "[aea][backfill] unavailable=",
                 "",
               ])),
@@ -474,7 +598,7 @@ __d(
         { refetchedLids: t, unavailableLids: n }
       );
     }
-    async function A(e, t, n) {
+    async function U(e, t, n) {
       await o("WAWebRunInBatches").runInBatches(
         e,
         async function (e) {
@@ -492,8 +616,8 @@ __d(
             if (a.status === "rejected") {
               o("WALogger")
                 .WARN(
-                  y ||
-                    (y = babelHelpers.taggedTemplateLiteralLoose([
+                  b ||
+                    (b = babelHelpers.taggedTemplateLiteralLoose([
                       "[aea][backfill] processing a primary bundle failed",
                     ])),
                 )
@@ -508,52 +632,51 @@ __d(
                     .IDENTITY_CHANGED && n.add(l);
           });
         },
-        { batchSize: S },
+        { batchSize: L },
       );
     }
-    async function F(e, t) {
-      var n = await o("WAWebSignalProtocolStore")
-          .getPersistSignalProtocolStore()
-          .getAllIdentityRows(),
-        r = [],
+    async function V(e, t, n) {
+      var r = W(n),
         a = [],
-        i = 0;
+        i = [],
+        l = 0;
       (await o("WAWebRunInBatches").runInBatches(
-        n,
+        r,
         async function (n) {
-          var o = async function (o) {
-            var n = O(o);
+          var r = async function (r) {
+            var n = H(r);
             if (n == null) return 1;
-            T(n, a, function (n) {
-              i++;
-              var a = n.toString();
-              o.accountEncryptionState == null &&
-                !e.has(a) &&
-                !t.has(a) &&
-                r.push({ row: o, accountLid: n });
+            x(n, i, function (n) {
+              l++;
+              var i = n.toString();
+              r.accountEncryptionState == null &&
+                !o("WAWebUserUtils").isMeAccount(n) &&
+                !e.has(i) &&
+                !t.has(i) &&
+                a.push({ row: r, accountLid: n });
             });
           };
-          for (var l of n) await o(l);
+          for (var s of n) await r(s);
         },
-        { batchSize: L },
+        { batchSize: k },
       ),
-        a.forEach(function (e) {
+        i.forEach(function (e) {
           return e();
         }));
-      var l = await W(r, function (e) {
+      var s = await z(a, function (e) {
         var t = e.accountLid;
         return t;
       });
       return {
-        leftUnset: l.map(function (e) {
+        leftUnset: s.map(function (e) {
           var t = e.accountLid,
             n = e.row;
           return { row: n, accountLid: t.toString() };
         }),
-        identityCount: i,
+        identityCount: l,
       };
     }
-    function O(e) {
+    function H(e) {
       if (e.identifier.includes("@hosted")) return null;
       try {
         var t = o("WAWebWidFromSignalAddress").widFromSignalAddress(
@@ -568,17 +691,17 @@ __d(
         return (
           e.accountEncryptionState == null &&
             (o("WALogger").LOG(
-              C ||
-                (C = babelHelpers.taggedTemplateLiteralLoose([
+              v ||
+                (v = babelHelpers.taggedTemplateLiteralLoose([
                   "[aea][backfill] unparseable identity row identifier=",
                   "",
                 ])),
-              B(e.identifier),
+              G(e.identifier),
             ),
             o("WALogger")
               .WARN(
-                b ||
-                  (b = babelHelpers.taggedTemplateLiteralLoose([
+                S ||
+                  (S = babelHelpers.taggedTemplateLiteralLoose([
                     "[aea][backfill] skipped unparseable identity row",
                   ])),
               )
@@ -591,11 +714,11 @@ __d(
         );
       }
     }
-    function B(e) {
+    function G(e) {
       var t = r("justknobx")._("7009") ? r("gkx")("9092") : !r("gkx")("26258");
       return t ? e : e.replace(/\d+/g, "#");
     }
-    async function W(e, t) {
+    async function z(e, t) {
       var n = [];
       return (
         await o("WAWebRunInBatches").runInBatches(
@@ -612,12 +735,12 @@ __d(
               r[t] && n.push(e);
             });
           },
-          { batchSize: R },
+          { batchSize: E },
         ),
         n
       );
     }
-    ((l.runAeaConsumerBackfill = E), (l.aeaIdentifierForLog = B));
+    ((l.runAeaConsumerBackfill = I), (l.aeaIdentifierForLog = G));
   },
   98,
 );

@@ -9,6 +9,8 @@ __d(
     "WAWebMsgKeyUtils",
     "WAWebMsgType",
     "WAWebPollAddonProcessingUtils",
+    "WAWebPollCreationUtils",
+    "WAWebPollsGatingUtils",
     "WAWebPollsValidationError",
     "WAWebProcessBaseMsgInfo",
     "WAWebProtobufsE2E.pb",
@@ -17,18 +19,20 @@ __d(
     "nullthrows",
   ],
   function (t, n, r, o, a, i, l) {
-    function e(e, t, n) {
+    var e = 2;
+    function s(e, t, n) {
       var a,
         i,
         l,
         s,
-        u,
-        c = r("nullthrows")(
+        c,
+        d,
+        m = r("nullthrows")(
           e.protocolMessage,
           "[Poll][Edit] Missing protocol message",
         );
       if (
-        c.type !==
+        m.type !==
         o("WAWebProtobufsE2E.pb").Message$ProtocolMessage$Type.MESSAGE_EDIT
       )
         throw new (o("WAWebPollsValidationError").PollEditValidationError)(
@@ -37,16 +41,16 @@ __d(
           o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
             .EDIT_TYPE_AND_PROTOCOL_MISMATCH,
         );
-      var d = o("WAWebProcessBaseMsgInfo").msgDataToBaseMsgInfo(t),
-        m = r("nullthrows")(
+      var p = o("WAWebProcessBaseMsgInfo").msgDataToBaseMsgInfo(t),
+        _ = r("nullthrows")(
           o("WAWebE2EProtoUtils").translateRegularMessageKeyToLocalReference(
-            c.key,
-            d,
+            m.key,
+            p,
           ),
         );
       if (
         !o("WAWebPollAddonProcessingUtils").isSameMsgKeyInAnyAddressingMode(
-          m,
+          _,
           t.targetMessageKey,
         )
       )
@@ -71,62 +75,68 @@ __d(
             .OUTSIDE_EDIT_WINDOW,
           o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE,
         );
-      var p = c.editedMessage;
-      if (p == null)
+      var f = m.editedMessage;
+      if (f == null)
         throw new (o("WAWebPollsValidationError").PollEditValidationError)(
           o("WAWebPollsValidationError").PollEditValidationErrorCode
             .MISSING_EDITED_MESSAGE,
           o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE,
         );
-      var _ = o("WALongInt").maybeNumberOrThrowIfTooLarge(c.timestampMs);
-      if (_ == null)
+      var g = o("WALongInt").maybeNumberOrThrowIfTooLarge(m.timestampMs);
+      if (g == null)
         throw new (o("WAWebPollsValidationError").PollEditValidationError)(
           o("WAWebPollsValidationError").PollEditValidationErrorCode
             .MISSING_SENDER_TIMESTAMP,
           o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE,
         );
-      var f =
+      var h =
         (a =
           (i =
             (l =
-              (s = p.pollCreationMessageV6) != null
+              (s = f.pollCreationMessageV6) != null
                 ? s
-                : p.pollCreationMessageV5) != null
+                : f.pollCreationMessageV5) != null
               ? l
-              : p.pollCreationMessageV3) != null
+              : f.pollCreationMessageV3) != null
             ? i
-            : p.pollCreationMessageV2) != null
+            : f.pollCreationMessageV2) != null
           ? a
-          : p.pollCreationMessage;
-      if (f == null)
+          : f.pollCreationMessage;
+      if (h == null)
         throw new (o("WAWebPollsValidationError").PollEditValidationError)(
           o("WAWebPollsValidationError").PollEditValidationErrorCode
             .MISSING_POLL_CREATION_MESSAGE,
           o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE,
         );
-      if (f.name == null)
+      if (h.name == null)
         throw new (o("WAWebPollsValidationError").PollEditValidationError)(
           o("WAWebPollsValidationError").PollEditValidationErrorCode
             .INVALID_NAME,
           o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE,
         );
-      var g = f.name;
-      if (f.correctAnswer != null)
+      var y = h.name,
+        C = u(
+          ((c = h.options) != null ? c : []).map(function (e) {
+            return e.optionName;
+          }),
+          n,
+        );
+      if (h.correctAnswer != null)
         throw new (o("WAWebPollsValidationError").PollEditValidationError)(
           o("WAWebPollsValidationError").PollEditValidationErrorCode
             .INVALID_EDITS,
           o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE,
         );
-      var h = (u = n.pollEndTime) != null ? u : null,
-        y =
-          f.endTime != null
-            ? o("WALongInt").maybeNumberOrThrowIfTooLarge(f.endTime)
+      var b = (d = n.pollEndTime) != null ? d : null,
+        v =
+          h.endTime != null
+            ? o("WALongInt").maybeNumberOrThrowIfTooLarge(h.endTime)
             : null,
-        C = n.pollHideVoterNames === !0,
-        b = f.hideParticipantName === !0,
-        v = n.pollAllowAddOption === !0,
-        S = f.allowAddOption === !0;
-      if (h !== y || C !== b || v !== S)
+        S = n.pollHideVoterNames === !0,
+        R = h.hideParticipantName === !0,
+        L = n.pollAllowAddOption === !0,
+        E = h.allowAddOption === !0;
+      if (b !== v || S !== R || L !== E)
         throw new (o("WAWebPollsValidationError").PollEditValidationError)(
           o("WAWebPollsValidationError").PollEditValidationErrorCode
             .INVALID_EDITS,
@@ -140,25 +150,77 @@ __d(
         ),
         {
           id: t.id,
-          t: Math.floor(r("nullthrows")(_) / 1e3),
+          t: Math.floor(r("nullthrows")(g) / 1e3),
           type: o("WAWebMsgType").MSG_TYPE.PROTOCOL,
           subtype: "poll_edit_decrypted",
           viewMode: o("WAWebViewMode.flow").ViewModeType.VISIBLE,
           kind: o("WAWebMsgType").MsgKind.ProtocolPollEdit,
-          latestEditSenderTimestampMs: _,
+          latestEditSenderTimestampMs: g,
           latestEditMsgKey: t.id,
-          protocolMessageKey: m,
+          protocolMessageKey: _,
           editMsgType: o("WAWebMsgType").MSG_TYPE.POLL_CREATION,
-          pollName: g,
-          reportingTokenInfo: t.reportingTokenInfo,
+          pollName: y,
         },
+        C,
+        { reportingTokenInfo: t.reportingTokenInfo },
         o("WAWebMessageEditBotGroupMetadata").getReceivedEditBotGroupMetadata(
           t,
           e,
         ),
       );
     }
-    l.protobufToPollEditDecryptedMsgData = e;
+    function u(t, n) {
+      if (
+        !o("WAWebPollsGatingUtils").isPollEditOptionRemovalReceivingEnabled() ||
+        n.id.remote.isNewsletter() ||
+        n.pollContentType === o("WAWebPollCreationUtils").PollContentType.IMAGE
+      )
+        return {};
+      var r = o(
+        "WAWebPollsGatingUtils",
+      ).isPollRelaxedOptionCountReceivingEnabled()
+        ? 0
+        : e;
+      if (
+        t.length < r ||
+        t.length > o("WAWebPollsGatingUtils").getMaxPollOptionCount()
+      )
+        throw new (o("WAWebPollsValidationError").PollCreationValidationError)(
+          o("WAWebPollsValidationError").PollCreationValidationErrorCode
+            .INVALID_OPTIONS_COUNT,
+          o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON.INVALID_MESSAGE,
+        );
+      var a = new Set(),
+        i = t.map(function (e) {
+          if (
+            e == null ||
+            e.length === 0 ||
+            e.length >
+              o("WAWebPollsGatingUtils")
+                .MAX_POLL_OPTION_LENGTH_FOR_INCOMING_MESSAGES
+          )
+            throw new (o(
+              "WAWebPollsValidationError",
+            ).PollCreationValidationError)(
+              o("WAWebPollsValidationError").PollCreationValidationErrorCode
+                .INVALID_OPTION,
+              o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
+                .INVALID_MESSAGE,
+            );
+          if (a.has(e))
+            throw new (o(
+              "WAWebPollsValidationError",
+            ).PollCreationValidationError)(
+              o("WAWebPollsValidationError").PollCreationValidationErrorCode
+                .DUPLICATE_OPTIONS,
+              o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
+                .INVALID_MESSAGE,
+            );
+          return (a.add(e), e);
+        });
+      return { pollEditOriginalOptionNames: i };
+    }
+    l.protobufToPollEditDecryptedMsgData = s;
   },
   98,
 );

@@ -98,9 +98,7 @@ __d(
     async function C(e) {
       return o("WAWebUserUtils").isMePnUser(e)
         ? o("WAWebWidToJid").widToChatJid(
-            r("justknobx")._("8806")
-              ? o("WAWebUserUtils").getMeLidUserOrThrow()
-              : e,
+            o("WAWebUserUtils").getMeLidUserOrThrow(),
           )
         : S(e)
           ? b(e)

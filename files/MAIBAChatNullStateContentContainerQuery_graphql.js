@@ -158,13 +158,6 @@ __d(
                     alias: null,
                     args: null,
                     kind: "ScalarField",
-                    name: "waits_for_opening_message",
-                    storageKey: null,
-                  },
-                  {
-                    alias: null,
-                    args: null,
-                    kind: "ScalarField",
                     name: "recommendation_priority",
                     storageKey: null,
                   },
@@ -225,7 +218,7 @@ __d(
           selections: t,
         },
         params: {
-          id: "29588985844066204",
+          id: "41938936555704897",
           metadata: {},
           name: "MAIBAChatNullStateContentContainerQuery",
           operationKind: "query",

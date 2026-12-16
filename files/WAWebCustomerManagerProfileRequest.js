@@ -1,6 +1,7 @@
 __d(
   "WAWebCustomerManagerProfileRequest",
   [
+    "WAPromiseTimeout",
     "WAWebCustomerManagerRequestErrors",
     "WAWebFBLogger",
     "WAWebFetchAdAccountToken",
@@ -10,40 +11,45 @@ __d(
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    async function e(e, t, n) {
-      var a = n === void 0 ? {} : n,
-        i = a.onTokenSettled,
-        l = a.rateLimitSurface,
-        c = o("WAWebFetchAdAccountToken").fetchToken(),
-        d =
-          i == null
-            ? await c
-            : await c.finally(function () {
-                i();
+    var e = 3e4;
+    async function s(t, n, a) {
+      var i = a === void 0 ? {} : a,
+        l = i.onTokenSettled,
+        s = i.rateLimitSurface,
+        d = o("WAWebFetchAdAccountToken").fetchToken(),
+        m =
+          l == null
+            ? await d
+            : await d.finally(function () {
+                l();
               });
-      if (d.type !== "success")
+      if (m.type !== "success")
         throw r("err")(
-          "[CustomerManager] " + e + ": no access token (" + d.type + ")",
+          "[CustomerManager] " + t + ": no access token (" + m.type + ")",
         );
       await r("WAWebNetworkStatus").waitIfOffline();
       try {
-        return await s(
-          e,
-          function (e) {
-            return t({ accessToken: e, environmentType: "facebook" });
+        return await u(
+          t,
+          function (r) {
+            return o("WAPromiseTimeout").promiseTimeout(
+              n({ accessToken: r, environmentType: "facebook" }),
+              e,
+              "[CustomerManager] " + t + ": request timed out",
+            );
           },
-          d.token,
+          m.token,
         );
       } catch (e) {
         throw (
-          l != null && u(e, l),
+          s != null && c(e, s),
           o("WAWebCustomerManagerRequestErrors").asCustomerManagerRequestError(
             e,
           )
         );
       }
     }
-    async function s(e, t, n) {
+    async function u(e, t, n) {
       try {
         return await t(n);
       } catch (i) {
@@ -60,7 +66,7 @@ __d(
         return t(a.token);
       }
     }
-    function u(e, t) {
+    function c(e, t) {
       o("WAWebGraphQLServerError").isRateLimitError(e) &&
         o("WAWebFBLogger")
           .WAWebFBLogger()
@@ -70,7 +76,7 @@ __d(
             t,
           );
     }
-    l.runCustomerProfileRequest = e;
+    l.runCustomerProfileRequest = s;
   },
   98,
 );

@@ -2,6 +2,7 @@ __d(
   "WAWebVoipVideoWebCodecsRenderer",
   [
     "WAWebVoipAv1DecodeProbe",
+    "WAWebVoipH264DecodeProbe",
     "WAWebVoipMediaEnums",
     "WAWebVoipVideoFrameCtor",
     "WAWebVoipVideoRasterRenderer",
@@ -302,12 +303,15 @@ __d(
         (n.checkAvailabilityResult = async function () {
           return (await n.probeAvailability()).result;
         }),
-        (n.probeAvailability = function (t) {
+        (n.probeAvailability = function (t, r) {
+          t === void 0 && (t = !1);
+          var e = r === void 0 ? {} : r,
+            o = e.decodeStoredKeyFrame,
+            a = o === void 0 ? !1 : o;
           return (
-            t === void 0 && (t = !1),
             n.$WAWebVoipVideoWebCodecsRenderer$p_20 == null &&
               (n.$WAWebVoipVideoWebCodecsRenderer$p_20 =
-                n.$WAWebVoipVideoWebCodecsRenderer$p_21(t ? w : M)),
+                n.$WAWebVoipVideoWebCodecsRenderer$p_21(t ? w : M, a)),
             n.$WAWebVoipVideoWebCodecsRenderer$p_20
           );
         }),
@@ -322,18 +326,18 @@ __d(
         (n.resetAvailabilityForTests = function () {
           n.$WAWebVoipVideoWebCodecsRenderer$p_20 = null;
         }),
-        (n.$WAWebVoipVideoWebCodecsRenderer$p_21 = async function (t) {
+        (n.$WAWebVoipVideoWebCodecsRenderer$p_21 = async function (t, r) {
           var e = window.performance.now();
           if (
             typeof window == "undefined" ||
             typeof window.VideoDecoder != "function"
           )
             return B("unsupported_config");
-          var r = await window.VideoDecoder.isConfigSupported(
+          var a = await window.VideoDecoder.isConfigSupported(
               F(o("WAWebVoipWebCodecsEncoderState").WEBCODECS_H264_CODEC),
             ),
-            a = r.supported;
-          if (a == null || !a)
+            i = a.supported;
+          if (i == null || !i)
             return (
               o("WAWebVoipVideoRendererLogging").LOG(
                 d ||
@@ -345,7 +349,7 @@ __d(
               ),
               B("unsupported_config")
             );
-          if (typeof window.VideoEncoder != "function")
+          if (!r && typeof window.VideoEncoder != "function")
             return (
               o("WAWebVoipVideoRendererLogging").LOG(
                 m ||
@@ -357,27 +361,33 @@ __d(
               ),
               B("unsupported_config")
             );
-          var i = B("threw");
+          var l = B("threw");
           try {
-            i = await n.$WAWebVoipVideoWebCodecsRenderer$p_22(t);
+            l = r
+              ? await o("WAWebVoipH264DecodeProbe").probeStoredH264KeyFrame(
+                  F(o("WAWebVoipWebCodecsEncoderState").WEBCODECS_H264_CODEC),
+                  t,
+                  M,
+                )
+              : await n.$WAWebVoipVideoWebCodecsRenderer$p_22(t);
           } catch (e) {}
-          var l = Math.round(window.performance.now() - e);
-          return i.result !== "pass"
+          var s = Math.round(window.performance.now() - e);
+          return l.result !== "pass"
             ? (o("WAWebVoipVideoRendererLogging").LOG(
                 p || (p = babelHelpers.taggedTemplateLiteralLoose(["", ""])),
                 E +
                   "H264 decoder probe failed (" +
-                  i.result +
+                  l.result +
                   ") in " +
-                  l +
+                  s +
                   "ms \u2014 falling back to WASM decode",
               ),
-              i)
+              l)
             : (o("WAWebVoipVideoRendererLogging").LOG(
                 _ || (_ = babelHelpers.taggedTemplateLiteralLoose(["", ""])),
-                E + "H264 decoder supported and probe passed in " + l + "ms",
+                E + "H264 decoder supported and probe passed in " + s + "ms",
               ),
-              i);
+              l);
         }),
         (n.$WAWebVoipVideoWebCodecsRenderer$p_22 = async function (t) {
           var e = null,

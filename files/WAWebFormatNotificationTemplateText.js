@@ -27,8 +27,8 @@ __d(
     "WAWebFormatParticipantNames",
     "WAWebFrontendMsgGetters",
     "WAWebGetBusinessNameFromMsg",
+    "WAWebGroupAgentAuthorName",
     "WAWebGroupAgentPrivacyNoticeKind",
-    "WAWebGroupHistoryPostJoinEligibility",
     "WAWebGroupMusePrivacyNoticeText",
     "WAWebHostedGroupUtils",
     "WAWebLabelConstants",
@@ -888,9 +888,6 @@ __d(
                                                                                                                                                                                                                                               "group_transition_to_bot_group"
                                                                                                                                                                                                                                             ? Z(
                                                                                                                                                                                                                                                 a,
-                                                                                                                                                                                                                                                e
-                                                                                                                                                                                                                                                  .id
-                                                                                                                                                                                                                                                  .remote,
                                                                                                                                                                                                                                               )
                                                                                                                                                                                                                                             : i ===
                                                                                                                                                                                                                                                 "biz_broadcast_status"
@@ -1320,6 +1317,9 @@ __d(
             .MUSE ||
           n ===
             o("WAWebGroupAgentPrivacyNoticeKind").GroupAgentPrivacyNoticeKind
+              .MUSE_SHARED_HISTORY ||
+          n ===
+            o("WAWebGroupAgentPrivacyNoticeKind").GroupAgentPrivacyNoticeKind
               .GROUP_MUSE ||
           n ===
             o("WAWebGroupAgentPrivacyNoticeKind").GroupAgentPrivacyNoticeKind
@@ -1329,58 +1329,73 @@ __d(
         ).systemMessageActionTextStylingEnabled()
       );
     }
-    function Z(e, t) {
-      var n = o("WAWebGroupAgentPrivacyNoticeKind").getGroupAgentPrivacyNotice(
+    function Z(e) {
+      var t = o("WAWebGroupAgentPrivacyNoticeKind").getGroupAgentPrivacyNotice(
           e,
         ),
-        r = n.agent,
-        a = n.kind,
-        i = J(e);
-      return a ===
+        n = t.agent,
+        r = t.kind,
+        a = J(e);
+      return r ===
         o("WAWebGroupAgentPrivacyNoticeKind").GroupAgentPrivacyNoticeKind
-          .THIRD_PARTY && r != null
-        ? re(r)
-        : a ===
+          .THIRD_PARTY && n != null
+        ? oe(n)
+        : r ===
               o("WAWebGroupAgentPrivacyNoticeKind").GroupAgentPrivacyNoticeKind
-                .MUSE &&
+                .MUSE_SHARED_HISTORY &&
+            n != null &&
             o("WAWebBotGroupGatingUtils").isMuseGroupAgentRenderingEnabled()
-          ? ee(
-              i,
-              o(
-                "WAWebGroupHistoryPostJoinEligibility",
-              ).getNameOfMuseAgentWithSharedHistory(t),
-            )
-          : a ===
+          ? ne(a, te(n))
+          : r ===
                 o("WAWebGroupAgentPrivacyNoticeKind")
-                  .GroupAgentPrivacyNoticeKind.GROUP_MUSE &&
-              o("WAWebGroupAgentPrivacyNoticeKind").isGroupMuseNoticeRendered()
-            ? o(
-                "WAWebGroupMusePrivacyNoticeText",
-              ).formatGroupMusePrivacyNoticeText(i)
-            : a ===
+                  .GroupAgentPrivacyNoticeKind.MUSE &&
+              o("WAWebBotGroupGatingUtils").isMuseGroupAgentRenderingEnabled()
+            ? ee(a)
+            : r ===
                   o("WAWebGroupAgentPrivacyNoticeKind")
-                    .GroupAgentPrivacyNoticeKind.MUSE ||
-                a ===
-                  o("WAWebGroupAgentPrivacyNoticeKind")
-                    .GroupAgentPrivacyNoticeKind.GROUP_MUSE ||
-                a ===
-                  o("WAWebGroupAgentPrivacyNoticeKind")
-                    .GroupAgentPrivacyNoticeKind.GENERIC
-              ? ne(i)
-              : s._(/*BTDS*/ "");
+                    .GroupAgentPrivacyNoticeKind.GROUP_MUSE &&
+                o(
+                  "WAWebGroupAgentPrivacyNoticeKind",
+                ).isGroupMuseNoticeRendered()
+              ? o(
+                  "WAWebGroupMusePrivacyNoticeText",
+                ).formatGroupMusePrivacyNoticeText(a)
+              : r ===
+                    o("WAWebGroupAgentPrivacyNoticeKind")
+                      .GroupAgentPrivacyNoticeKind.MUSE ||
+                  r ===
+                    o("WAWebGroupAgentPrivacyNoticeKind")
+                      .GroupAgentPrivacyNoticeKind.MUSE_SHARED_HISTORY ||
+                  r ===
+                    o("WAWebGroupAgentPrivacyNoticeKind")
+                      .GroupAgentPrivacyNoticeKind.GROUP_MUSE ||
+                  r ===
+                    o("WAWebGroupAgentPrivacyNoticeKind")
+                      .GroupAgentPrivacyNoticeKind.GENERIC
+                ? re(a)
+                : s._(/*BTDS*/ "");
     }
-    function ee(e, t) {
-      return t != null ? te(e, t) : e ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
+    function ee(e) {
+      return e ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
-    function te(e, t) {
+    function te(e) {
+      var t = o("WAWebBotProfileCollection").BotProfileCollection.get(e);
+      return o("WAWebGroupAgentAuthorName").getGroupAgentAuthorName({
+        agentWid: e,
+        product: t == null ? void 0 : t.product,
+        profileName: t == null ? void 0 : t.name,
+        pushname: null,
+      });
+    }
+    function ne(e, t) {
       return e
         ? s._(/*BTDS*/ "", [s._param("museName", t)])
         : s._(/*BTDS*/ "", [s._param("museName", t)]);
     }
-    function ne(e) {
+    function re(e) {
       return e ? s._(/*BTDS*/ "") : s._(/*BTDS*/ "");
     }
-    function re(e) {
+    function oe(e) {
       var t,
         n =
           (t = o("WAWebBotProfileCollection").BotProfileCollection.get(e)) ==

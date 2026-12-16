@@ -53,7 +53,7 @@ __d(
         ((this.$3 = null), (this.$1 = e), (this.$2 = t));
       }
       e.create = async function (n, r) {
-        var t = await Promise.all([D(n.modelUrl), x(n, r)]),
+        var t = await Promise.all([P(n.modelUrl), N(n, r)]),
           o = t[0],
           a = t[1];
         return new e(a, a.Module.load(o));
@@ -269,22 +269,48 @@ __d(
         )
           n[f + h] = (r[_ + h] + r[f + h] + r[g + h]) / 9;
     }
-    async function D(t) {
-      var n = await self.fetch(t);
-      if (!n.ok)
+    var D = 500;
+    function x() {
+      return new Promise(function (e) {
+        self.setTimeout(e, D);
+      });
+    }
+    async function $(e, t) {
+      var n;
+      try {
+        n = await self.fetch(e);
+      } catch (n) {
+        if (!t) throw n;
+        return (await x(), $(e, !1));
+      }
+      if (!n.ok) {
+        if (n.status >= 500 && t) return (await x(), $(e, !1));
         throw r("err")("background segmenter: model fetch failed: " + n.status);
-      var o = new Uint8Array(await n.arrayBuffer()),
-        a = new Uint8Array(await self.crypto.subtle.digest("SHA-256", o)),
-        i = Array.from(a, function (e) {
+      }
+      try {
+        return await n.arrayBuffer();
+      } catch (n) {
+        if (!t) throw n;
+        return (await x(), $(e, !1));
+      }
+    }
+    async function P(t) {
+      var n = await $(t, !0),
+        o = new Uint8Array(await self.crypto.subtle.digest("SHA-256", n)),
+        a = Array.from(o, function (e) {
           return e.toString(16).padStart(2, "0");
         }).join("");
-      if (i !== e)
-        throw r("err")("background segmenter: unexpected model SHA-256 " + i);
-      return o;
+      if (a !== e)
+        throw r("err")("background segmenter: unexpected model SHA-256 " + a);
+      return new Uint8Array(n);
     }
-    async function x(e, t) {
-      self.createWAWebVoipSegmentationRuntime == null &&
-        self.importScripts(e.wasmLoaderUrl);
+    async function N(e, t) {
+      if (self.createWAWebVoipSegmentationRuntime == null)
+        try {
+          self.importScripts(e.wasmLoaderUrl);
+        } catch (t) {
+          (await x(), self.importScripts(e.wasmLoaderUrl));
+        }
       var n = self.createWAWebVoipSegmentationRuntime;
       if (typeof n != "function")
         throw r("err")(

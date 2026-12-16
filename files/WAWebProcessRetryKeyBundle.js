@@ -10,6 +10,7 @@ __d(
     "WAWebCoexV2RetryAuthorization",
     "WAWebDBMessageSerialization",
     "WAWebE2eRetryRejectWamEvent",
+    "WAWebIdentityCutoffCounters",
     "WAWebLidMigrationUtils",
     "WAWebManageE2ESessionsJob",
     "WAWebMsgGetters",
@@ -18,7 +19,9 @@ __d(
     "WAWebMsgType",
     "WAWebPQGatingUtils",
     "WAWebProcessKeyBundle",
+    "WAWebQueuedSendGate",
     "WAWebSchemaMessage",
+    "WAWebSendIdentityCutoff",
     "WAWebSendMsgTypes",
     "WAWebSessionScope",
     "WAWebSessionScopeWamUtils",
@@ -93,14 +96,15 @@ __d(
     async function R(t) {
       var n = t.chat,
         r = t.identity,
-        a = t.isPq,
-        i = t.loadedSentMessage,
-        l = t.originalMsgId,
-        c = t.requester,
-        d = t.retryCount,
-        m = t.sessionScope,
-        p = i != null ? i : await v(n, l);
-      if (p == null)
+        a = t.isAlternateRequester,
+        i = t.isPq,
+        l = t.loadedSentMessage,
+        c = t.originalMsgId,
+        d = t.requester,
+        m = t.retryCount,
+        p = t.sessionScope,
+        _ = l != null ? l : await v(n, c);
+      if (_ == null)
         return (
           o("WALogger").WARN(
             e ||
@@ -108,22 +112,22 @@ __d(
                 "getMsgIfAuthorized: can not find msg ",
                 ".",
               ])),
-            l,
+            c,
           ),
           null
         );
-      var _ = p.messageRowId,
-        f = p.msgKey,
-        g = p.msgRecord,
-        h =
-          g.type === o("WAWebSendMsgTypes").SendMessageRecordType.Addon
+      var f = _.messageRowId,
+        g = _.msgKey,
+        h = _.msgRecord,
+        y =
+          h.type === o("WAWebSendMsgTypes").SendMessageRecordType.Addon
             ? r == null
               ? void 0
               : r.sentAddonRowId
             : r == null
               ? void 0
               : r.rowId;
-      if (_ == null)
+      if (f == null)
         return (
           o("WALogger").WARN(
             s ||
@@ -131,122 +135,156 @@ __d(
                 "getMsgIfAuthorized: msg missing rowId ",
                 ".",
               ])),
-            f.toString(),
+            g.toString(),
           ),
           null
         );
-      var y = await o(
+      var C = await o(
           "WAWebCoexV2RetryAuthorization",
-        ).getCoexV2RelayRetryEligibility(c, l),
-        C =
-          y != null
-            ? { hasAdditionalRetryTargets: !1, retryEligibility: y }
+        ).getCoexV2RelayRetryEligibility(d, c),
+        b =
+          C != null
+            ? { hasAdditionalRetryTargets: !1, retryEligibility: C }
             : await o(
                 "WAWebApiMessageInfoStore",
               ).getRetryEligibilityWithMetadata({
-                identityRowId: h,
-                messageRowId: _,
-                msgKey: f,
-                receiver: c,
+                identityRowId: y,
+                messageRowId: f,
+                msgKey: g,
+                receiver: d,
               }),
-        b = C.hasAdditionalRetryTargets,
-        S = C.retryEligibility,
-        R =
-          S ===
+        S = b.hasAdditionalRetryTargets,
+        R = b.retryEligibility,
+        E =
+          R ===
           o("WAWebApiMessageInfoStore").RetryEligibilityResult
             .INELIGIBLE_RECORD_MISSING,
-        E = R
+        k = E
           ? o("WAWebApiContact").getAlternateDeviceWid(
-              o("WAWebWidFactory").createDeviceWidFromWidOrThrow(c),
+              o("WAWebWidFactory").createDeviceWidFromWidOrThrow(d),
             )
           : null;
-      if (E) {
-        var k = await o(
+      if (k) {
+        var I = await o(
           "WAWebApiMessageInfoStore",
         ).getRetryEligibilityWithMetadata({
-          identityRowId: h,
-          messageRowId: _,
-          msgKey: f,
-          receiver: E,
+          identityRowId: y,
+          messageRowId: f,
+          msgKey: g,
+          receiver: k,
         });
-        ((b = k.hasAdditionalRetryTargets), (S = k.retryEligibility));
+        ((S = I.hasAdditionalRetryTargets), (R = I.retryEligibility));
       }
-      (g.type === o("WAWebSendMsgTypes").SendMessageRecordType.Message &&
-        (await g.data.waitForPrep()),
-        (S = L(S, g)),
-        o("WALogger")
-          .LOG(
-            u ||
-              (u = babelHelpers.taggedTemplateLiteralLoose([
-                "getMsgIfAuthorized: ",
-                ", ",
-                " retry eligibility ",
-                "",
-              ])),
-            l,
-            String(c),
-            S,
-          )
-          .tags("messaging"));
-      var I = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON.OTHER,
-        T = !1;
+      (h.type === o("WAWebSendMsgTypes").SendMessageRecordType.Message &&
+        (await h.data.waitForPrep()),
+        (R = L(R, h)));
+      var T;
+      if (R === o("WAWebApiMessageInfoStore").RetryEligibilityResult.ELIGIBLE) {
+        var D,
+          x = await o("WAWebSendIdentityCutoff").decideRetryIdentity(
+            n,
+            d,
+            r == null ? void 0 : r.identityKey,
+            {
+              kind:
+                h.type === o("WAWebSendMsgTypes").SendMessageRecordType.Addon
+                  ? "addon"
+                  : "message",
+              rowId:
+                (D =
+                  h.type ===
+                  o("WAWebSendMsgTypes").SendMessageRecordType.Message
+                    ? o("WAWebQueuedSendGate").getClickRowId(String(h.data.id))
+                    : null) != null
+                  ? D
+                  : f,
+            },
+          );
+        (x.refused &&
+          (a !== !0 &&
+            o("WAWebIdentityCutoffCounters").incrIdentityCutoffCounter(
+              "web.e2e.identity_cutoff.retry_refused",
+            ),
+          (R = o("WAWebApiMessageInfoStore").RetryEligibilityResult
+            .INELIGIBLE_CHANGED_IDENTITY)),
+          (T = x.identityPin));
+      }
+      o("WALogger")
+        .LOG(
+          u ||
+            (u = babelHelpers.taggedTemplateLiteralLoose([
+              "getMsgIfAuthorized: ",
+              ", ",
+              " retry eligibility ",
+              "",
+            ])),
+          c,
+          String(d),
+          R,
+        )
+        .tags("messaging");
+      var $ = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON.OTHER,
+        P = !1;
       switch (
-        (g.data.type === o("WAWebMsgType").MSG_TYPE.REVOKED &&
-          ((T = !0),
-          (g.data.type = "protocol"),
-          (g.data.subtype =
-            g.data.subtype === "admin" ? "admin_revoke" : "sender_revoke")),
-        S)
+        (h.data.type === o("WAWebMsgType").MSG_TYPE.REVOKED &&
+          ((P = !0),
+          (h.data.type = "protocol"),
+          (h.data.subtype =
+            h.data.subtype === "admin" ? "admin_revoke" : "sender_revoke")),
+        R)
       ) {
         case o("WAWebApiMessageInfoStore").RetryEligibilityResult.ELIGIBLE:
-          return {
-            msgRecord: g,
-            retryContext: { hasAdditionalRetryTargets: b },
-            isIdentityChangedSinceSend: y == null && (h == null || _ < h),
-          };
+          return babelHelpers.extends(
+            {
+              msgRecord: h,
+              retryContext: { hasAdditionalRetryTargets: S },
+              isIdentityChangedSinceSend: C == null && (y == null || f < y),
+            },
+            T != null ? { identityPin: T } : null,
+          );
         case o("WAWebApiMessageInfoStore").RetryEligibilityResult
           .INELIGIBLE_ALREADY_DELIVERED:
-          I = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
+          $ = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
             .DOUBLE_CHECKMARK;
           break;
         case o("WAWebApiMessageInfoStore").RetryEligibilityResult
           .INELIGIBLE_CHANGED_IDENTITY:
-          I = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
+          $ = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
             .IDENTITY_CHANGE;
           break;
         case o("WAWebApiMessageInfoStore").RetryEligibilityResult
           .INELIGIBLE_NOT_SENDING_DEVICE:
-          I = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
+          $ = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON
             .DEVICE_NOT_RECIPIENT;
           break;
         default:
-          I = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON.OTHER;
+          $ = o("WAWebWamEnumRetryRejectReason").RETRY_REJECT_REASON.OTHER;
           break;
       }
-      var D = new (o("WAWebE2eRetryRejectWamEvent").E2eRetryRejectWamEvent)({
-          isPq: a === !0,
+      var N = new (o("WAWebE2eRetryRejectWamEvent").E2eRetryRejectWamEvent)({
+          isPq: i === !0,
           pqFallbackReason:
-            a === !1
+            i === !1
               ? o("WAWebWamEnumPqFallbackReason").PQ_FALLBACK_REASON
                   .PQ_NO_SESSION_REGULAR_FALLBACK
               : void 0,
-          senderDeviceType: c.isCompanion()
+          senderDeviceType: d.isCompanion()
             ? o("WAWebWamEnumDeviceType").DEVICE_TYPE.COMPANION
             : o("WAWebWamEnumDeviceType").DEVICE_TYPE.PRIMARY,
-          messageType: o("WAWebWamMsgUtils").getWamMessageType(g.data),
-          msgRetryCount: d,
-          retryRevoke: T,
-          retryRejectReason: I,
-          sessionScope: o("WAWebSessionScopeWamUtils").sessionScopeToWamType(m),
+          messageType: o("WAWebWamMsgUtils").getWamMessageType(h.data),
+          msgRetryCount: m,
+          retryRevoke: P,
+          retryRejectReason: $,
+          sessionScope: o("WAWebSessionScopeWamUtils").sessionScopeToWamType(p),
         }),
-        x = o("WAWebWamMsgUtils").getWamE2eSenderType(c);
+        M = o("WAWebWamMsgUtils").getWamE2eSenderType(d);
       return (
-        x != null && (D.e2eSenderType = x),
-        c.isHosted() &&
-          (D.encryptionType = o(
+        M != null && (N.e2eSenderType = M),
+        d.isHosted() &&
+          (N.encryptionType = o(
             "WAWebWamEnumEncryptionTypeCode",
           ).ENCRYPTION_TYPE_CODE.COEX),
-        D.commit(),
+        N.commit(),
         null
       );
     }
@@ -535,7 +573,8 @@ __d(
     ((l.loadGroupSentMessage = S),
       (l.getMsgIfAuthorized = R),
       (l.processKeyBundle = E),
-      (l.isReusePendingPreKeySessionOnRetryOn = N));
+      (l.isReusePendingPreKeySessionOnRetryOn = N),
+      (l.isKeepIdentityOnRetryResetOn = M));
   },
   98,
 );

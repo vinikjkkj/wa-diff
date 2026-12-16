@@ -36,6 +36,8 @@ __d(
     "WAWebMsgKey",
     "WAWebMsgType",
     "WAWebMsmsgMsgSecretCache",
+    "WAWebMuseSharedHistoryPrivacyNoticeTriggers",
+    "WAWebNoop",
     "WAWebOfflineHandler",
     "WAWebOfflineResumeCounters",
     "WAWebOfflineResumeMsgProcessReporterWorkerCompatible",
@@ -211,21 +213,28 @@ __d(
           N = P.newMsgs;
         k == null || k();
         var M = o(
-          "WAWebOfflineResumeMsgProcessReporterWorkerCompatible",
-        ).msgProcessReporter.startMarker(
-          o("WAWebOfflineResumeMsgProcessReporterWorkerCompatible")
-            .msgProcessReporter.stage.ProcessReportingTokenInfo,
-        );
-        (await o("WAWebHandleMsgValidate").validateAndProcessReportingTokenInfo(
-          {
+            "WAWebOfflineResumeMsgProcessReporterWorkerCompatible",
+          ).msgProcessReporter.startMarker(
+            o("WAWebOfflineResumeMsgProcessReporterWorkerCompatible")
+              .msgProcessReporter.stage.ProcessReportingTokenInfo,
+          ),
+          w = N[0];
+        if (w != null) {
+          var A = m == null ? void 0 : m.reportingTokenValidation;
+          o("WAWebHandleMsgValidate").maybeStoreReportingTokenInfo({
             messageWriter: m == null ? void 0 : m.messageWriter,
-            renderableMsgs: N,
+            msg: w,
             reparsing: s,
-            validation: m == null ? void 0 : m.reportingTokenValidation,
-          },
-        ),
-          M == null || M());
-        var w = o(
+            validation:
+              (A == null ? void 0 : A.msgKey) === w.id.toString()
+                ? A
+                : await o("WAWebHandleMsgValidate").validateReportingToken(w, {
+                    dropIfRejected: !1,
+                  }),
+          });
+        }
+        M == null || M();
+        var F = o(
           "WAWebOfflineResumeMsgProcessReporterWorkerCompatible",
         ).msgProcessReporter.startMarker(
           o("WAWebOfflineResumeMsgProcessReporterWorkerCompatible")
@@ -240,45 +249,45 @@ __d(
               t.statusSetting,
             );
         });
-        for (var A = null, F = [], O = [], B = 0; B < N.length; B++) {
-          var W,
-            q,
-            U,
-            V = N[B],
-            H = V.messageSecret,
-            G =
-              (W = (q = V.invokedBotWid) == null ? void 0 : q.isBot()) != null
-                ? W
+        for (var O = null, B = [], W = [], q = 0; q < N.length; q++) {
+          var U,
+            V,
+            H,
+            G = N[q],
+            z = G.messageSecret,
+            j =
+              (U = (V = G.invokedBotWid) == null ? void 0 : V.isBot()) != null
+                ? U
                 : !1,
-            z = V.botGroupParticipant,
-            j = V.id.participant,
-            K = o("WAWebMsmsgMsgSecretCache").createBotGroupGossipData(
-              V.botGroupParticipants,
-              z,
+            K = G.botGroupParticipant,
+            Q = G.id.participant,
+            X = o("WAWebMsmsgMsgSecretCache").createBotGroupGossipData(
+              G.botGroupParticipants,
+              K,
             ),
-            Q = (U = K == null ? void 0 : K.participants) != null ? U : [];
-          (O.push.apply(
-            O,
-            Q.filter(function (e) {
+            Y = (H = X == null ? void 0 : X.participants) != null ? H : [];
+          (W.push.apply(
+            W,
+            Y.filter(function (e) {
               return e instanceof r("WAWebWid");
             }),
           ),
-            H && G && V.isForwarded !== !0 && (A = V),
-            T(V),
-            V.id.remote.isGroup() &&
-              K != null &&
-              C(j, K, $, s) &&
-              F.push({
-                groupWid: V.id.remote,
-                participantWids: K.participants,
+            z && j && G.isForwarded !== !0 && (O = G),
+            T(G),
+            G.id.remote.isGroup() &&
+              X != null &&
+              C(Q, X, $, s) &&
+              B.push({
+                groupWid: G.id.remote,
+                participantWids: X.participants,
               }),
-            (N[B] = await o(
+            (N[q] = await o(
               "WAWebBotSignatureVerificationPostProcessor",
-            ).verifyForwardedBotMessage(V)));
+            ).verifyForwardedBotMessage(G)));
         }
         if (
           (o("WAWebSyncGroupBotSupportFields")
-            .maybeLazySyncGroupBotSupportFields(O, F, {
+            .maybeLazySyncGroupBotSupportFields(W, B, {
               sourceGroupWid: x.isGroup() ? x : void 0,
             })
             .catch(function (e) {
@@ -292,17 +301,17 @@ __d(
                 .catching(r("getErrorSafe")(e))
                 .sendLogs("handle-msg-refresh-group-agent-profiles-error");
             }),
-          A != null)
+          O != null)
         ) {
-          var X = await o(
+          var J = await o(
             "WAWebBotIncomingInvokeSystemMsg",
-          ).createSysMsgForIncomingBotInvoke(A);
-          X && N.unshift(X);
+          ).createSysMsgForIncomingBotInvoke(O);
+          J && N.unshift(J);
         }
-        var Y;
+        var Z;
         if (
           (x.isUser() &&
-            (Y = await o(
+            (Z = await o(
               "WAWebHandlePrivacyModeChange",
             ).handlePrivacyModeChangeAndCreateChat({
               msgs: N,
@@ -313,45 +322,45 @@ __d(
             })),
           o("WAWebBotBaseGating").isBotEnabled())
         ) {
-          var J = N.filter(y);
-          if (J.length) {
-            var Z = await o("WAWebHandleBizBotMsgs").handleBizBotMsgs(x, J);
-            N.unshift.apply(N, Z);
+          var ee = N.filter(y);
+          if (ee.length) {
+            var te = await o("WAWebHandleBizBotMsgs").handleBizBotMsgs(x, ee);
+            N.unshift.apply(N, te);
           }
         }
-        var ee = await I(N, x);
+        var ne = await I(N, x);
         if (
-          (ee != null && N.unshift(ee),
+          (ne != null && N.unshift(ne),
           r("WAWebWid").isCAPISupportAccount(x) && !x.isSupportAgentBot())
         ) {
-          var te = N.some(function (e) {
+          var re = N.some(function (e) {
             return e.shouldShowSupportAISystemMessage === !0;
           });
-          te === !0 &&
+          re === !0 &&
             (await o("WAWebHandleSingleMsgWorkerCompatible").handleSingleMsg({
               chatId: x,
               newMsg: o("WAWebSagaSystemMsg").genSagaInitSystemMsg(x),
               handleSingleMsgOrigin: "supportSagaInit",
             }));
         }
-        var ne = {
+        var oe = {
             msgInfo: t,
             messageOverwriteOption: l,
             msgs: N,
             isOffline: $,
-            latestPrivacyMode: (h = Y) == null ? void 0 : h.latestPrivacyMode,
+            latestPrivacyMode: (h = Z) == null ? void 0 : h.latestPrivacyMode,
             shouldQueryContactInfo:
-              (v = (S = Y) == null ? void 0 : S.shouldQueryContactInfo) != null
+              (v = (S = Z) == null ? void 0 : S.shouldQueryContactInfo) != null
                 ? v
                 : !1,
           },
-          re = o("WAWebBackendEventBus").BackendEventBus.isOfflineDeliveryEnd,
-          oe =
+          ae = o("WAWebBackendEventBus").BackendEventBus.isOfflineDeliveryEnd,
+          ie =
             (m == null || (L = m.callerHandles) == null
               ? void 0
               : L.has("flush")) === !0,
-          ae = D(oe, $, re),
-          ie = ae.flushImmediately;
+          le = D(ie, $, ae),
+          se = le.flushImmediately;
         o("WAWebHandleMessageTcToken").queueSenderTcToken(
           t,
           i,
@@ -359,30 +368,35 @@ __d(
             ? E
             : o("WAWebMessageProcessorCache").messageProcessorCache,
         );
-        var le = R(
+        var ue = R(
             N,
             {
-              flushedByCaller: oe,
-              flushImmediately: ie,
-              isOfflineDeliveryEnd: re,
+              flushedByCaller: ie,
+              flushImmediately: se,
+              isOfflineDeliveryEnd: ae,
             },
             m == null ? void 0 : m.messageWriter,
           ),
-          se = le.msgWritePromise,
-          ue = le.uiNotified,
-          ce = le.written;
-        ((g = { written: ce }),
-          se.then(function () {
+          ce = ue.msgWritePromise,
+          de = ue.uiNotified,
+          me = ue.written;
+        ((g = { written: me }),
+          ce.then(function () {
             return o(
               "WAWebLimitSharingProtoUtils",
             ).applyLimitSharingHeldForStoredMsgs(N);
           }),
-          se.then(function () {
+          ce.then(function () {
             return o(
               "WAWebDisableAnsweredFormButton",
             ).disableFormsAnsweredOnOtherDevices(N);
-          }));
-        var de = Promise.resolve();
+          }),
+          me.then(function () {
+            return o(
+              "WAWebMuseSharedHistoryPrivacyNoticeTriggers",
+            ).insertMuseSharedHistoryPrivacyNotices(N);
+          }, r("WAWebNoop")));
+        var pe = Promise.resolve();
         try {
           if (
             (N.forEach(function (e) {
@@ -392,35 +406,35 @@ __d(
             }),
             o("WAWebBackendEventBus").BackendEventBus.isMainStreamReadyMd || s)
           ) {
-            var me;
+            var _e;
             if (
-              (w == null || w(),
-              (m == null || (me = m.callerHandles) == null
+              (F == null || F(),
+              (m == null || (_e = m.callerHandles) == null
                 ? void 0
-                : me.has("ui")) === !0)
+                : _e.has("ui")) === !0)
             )
               return {
-                uiUpdate: { kind: "renderable", params: ne },
-                written: ce,
+                uiUpdate: { kind: "renderable", params: oe },
+                written: me,
               };
-            ae.awaited &&
+            le.awaited &&
               (o("WAWebOfflineResumeCounters").maybeLogAwaitUnflushedMsgWrite(
-                !ie,
+                !se,
                 o("WAWebMessageQueueImpl").getMessageQueueImpl(),
               ),
-              await se);
-            var pe = o(
+              await ce);
+            var fe = o(
                 "WAWebMessagePostprocessRenderable",
-              ).postprocessRenderableMessages(ne),
-              _e = o(
+              ).postprocessRenderableMessages(oe),
+              ge = o(
                 "WAWebCoexV2MessageAckProjection",
-              ).reconcileCoexV2ReceiptAcksAfterMessagePersisted(N, se, pe, {
-                deferUntilMessagePersisted: ae.deferReceiptReconciliation,
+              ).reconcileCoexV2ReceiptAcksAfterMessagePersisted(N, ce, fe, {
+                deferUntilMessagePersisted: le.deferReceiptReconciliation,
               });
             return $ &&
               o("WAWebOfflineHandler").OfflineMessageHandler.getResumeType() ===
                 o("WAWebOfflineResumeTypes").ResumeType.NonBlocking
-              ? ((de = Promise.all([pe, _e]).catch(function (e) {
+              ? ((pe = Promise.all([fe, ge]).catch(function (e) {
                   o("WALogger")
                     .ERROR(
                       c ||
@@ -435,20 +449,20 @@ __d(
                     );
                 })),
                 g)
-              : (await Promise.all([pe, _e]), g);
+              : (await Promise.all([fe, ge]), g);
           }
           await o(
             "WAWebCoexV2MessageAckProjection",
-          ).reconcileCoexV2ReceiptAcksAfterMessagePersisted(N, se, null, {
-            deferUntilMessagePersisted: $ || oe,
+          ).reconcileCoexV2ReceiptAcksAfterMessagePersisted(N, ce, null, {
+            deferUntilMessagePersisted: $ || ie,
           });
         } finally {
-          de.then(function () {
-            return ue.resolve(void 0);
+          pe.then(function () {
+            return de.resolve(void 0);
           });
         }
       } catch (e) {
-        var fe;
+        var he;
         if (
           (o("WALogger")
             .ERROR(
@@ -464,9 +478,9 @@ __d(
             .tags("messaging")
             .sendLogs("handle_msg: error storing/processing single message"),
           g == null &&
-            (m == null || (fe = m.callerHandles) == null
+            (m == null || (he = m.callerHandles) == null
               ? void 0
-              : fe.has("errors")) === !0)
+              : he.has("errors")) === !0)
         )
           throw e;
       }

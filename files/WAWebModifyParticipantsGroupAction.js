@@ -36,6 +36,7 @@ __d(
     "WAWebWidFactory",
     "WAWebWidToJid",
     "WAWebWorkFeature",
+    "WDSToastImperativeHost",
     "countWhere",
     "cr:25113",
     "getErrorSafe",
@@ -529,9 +530,10 @@ __d(
       );
     }
     function $(e, t, n) {
-      var a,
-        i = o("WAWebGroupAgentRemoveNotFoundJob").getNotFoundGroupAgentWids(t);
-      if (i.length === 0)
+      var a = o("WAWebGroupAgentRemoveNotFoundJob").getNotFoundGroupAgentWids(
+        t,
+      );
+      if (a.length === 0)
         return new (o("WAWebActionToast.react").ActionType)(
           o("WAWebGroupStringsAction").formatRemoveResult(
             t,
@@ -541,12 +543,7 @@ __d(
           ),
         );
       o("WAWebGroupAgentRemoveNotFoundJob")
-        .removeDepartedGroupAgents(
-          e.id,
-          i,
-          ((a = e.groupMetadata) == null ? void 0 : a.isLidAddressingMode) ===
-            !0,
-        )
+        .removeDepartedGroupAgents(e.id, a)
         .catch(function (e) {
           o("WALogger")
             .WARN(
@@ -558,19 +555,19 @@ __d(
             .catching(r("getErrorSafe")(e))
             .sendLogs("group-agent-remove-404-sync-failed");
         });
-      var l = new Set(i.map(String)),
-        s = t.participants.filter(function (e) {
+      var i = new Set(a.map(String)),
+        l = t.participants.filter(function (e) {
           var t = e.userWid;
-          return !l.has(t.toString());
+          return !i.has(t.toString());
         });
-      return s.length === 0
+      return l.length === 0
         ? null
         : new (o("WAWebActionToast.react").ActionType)(
             o("WAWebGroupStringsAction").formatRemoveResult(
-              babelHelpers.extends({}, t, { participants: s }),
+              babelHelpers.extends({}, t, { participants: l }),
               n
                 .filter(function (e) {
-                  return !l.has(e.id.toString());
+                  return !i.has(e.id.toString());
                 })
                 .map(function (e) {
                   return e.contact;
@@ -836,9 +833,12 @@ __d(
                   s._plural(t.length),
                   s._param("userNames", l),
                 ]);
-        o("WAWebToastManager").ToastManager.open(
-          h.jsx(o("WAWebToast.react").Toast, { msg: u }),
-        );
+        o("WDSToastImperativeHost").showWDSToast({
+          testid: "toast-body",
+          align: "start",
+          type: "error",
+          message: u,
+        });
         return;
       }
       var c = (a = e.groupMetadata) == null ? void 0 : a.participants;

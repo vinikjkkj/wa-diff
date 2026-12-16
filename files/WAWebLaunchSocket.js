@@ -23,6 +23,7 @@ __d(
     "WAWebEventSamplingCache",
     "WAWebFtsClient",
     "WAWebHistorySyncProgress",
+    "WAWebIdentityCutoffCounters",
     "WAWebInboundMsgQueueLoader",
     "WAWebInitFromStorage",
     "WAWebInitializeCryptoLibrary",
@@ -35,6 +36,7 @@ __d(
     "WAWebMessageReceiveFlow",
     "WAWebMessageReceiveQpl",
     "WAWebModelStorage",
+    "WAWebODS",
     "WAWebOfflineResumeCounters",
     "WAWebOfflineResumeODS",
     "WAWebPageLoadLogging",
@@ -94,6 +96,11 @@ __d(
       ),
         o("WAWebOfflineResumeCounters").setOfflineResumeCounters(
           o("WAWebOfflineResumeODS").offlineResumeODSCounters,
+        ),
+        o("WAWebIdentityCutoffCounters").setIdentityCutoffCounter(
+          function (e, t) {
+            return r("WAWebODS").incr(e, t);
+          },
         ),
         o(
           "WAWebUserPrefsWorkerCompatibleMainThread",

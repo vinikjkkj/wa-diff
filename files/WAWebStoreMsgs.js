@@ -510,20 +510,20 @@ __d(
           var g = e,
             k = String(e.id),
             I = t[f];
-          if (I != null && x(e, I)) {
+          if (I != null && $(e, I)) {
             if (e.type === o("WAWebMsgType").MSG_TYPE.COMMENT) {
-              var $ = o("WAWebAddonProcessMsgsUtils").castToAddonMsgData(g);
+              var T = o("WAWebAddonProcessMsgsUtils").castToAddonMsgData(g);
               (o("WAWebAddonGatingUtils").isUnifiedInfraEnabled(e) &&
-                $ != null &&
-                y.push($),
+                T != null &&
+                y.push(T),
                 R.push(e));
-            } else r.push(T(e, g, I));
+            } else r.push(D(e, g, I));
             o("WAWebCommonMsgUtils").isPlaceholderMsg(I.type) &&
               !o("WAWebCommonMsgUtils").isPlaceholderMsg(e.type) &&
               v.set(k, g);
           } else if (
             I &&
-            !(o("WAWebCommonMsgUtils").isFutureproofMsg(I.type) && D(e))
+            !(o("WAWebCommonMsgUtils").isFutureproofMsg(I.type) && x(e))
           )
             (o("WAWebCurrentUser").isEmployee() &&
               o("WALogger").LOG(
@@ -667,7 +667,13 @@ __d(
         }
       );
     }
-    function T(e, t, n) {
+    function T(e) {
+      return (
+        o("WAWebCommonMsgUtils").isPlaceholderMsg(e.type) ||
+        o("WAWebCommonMsgUtils").isFutureproofMsg(e.type)
+      );
+    }
+    function D(e, t, n) {
       var r,
         a,
         i = o("WAWebDBMessageSerialization").dbRowFromMessage(t);
@@ -690,7 +696,7 @@ __d(
               "updateMsgModelHostedBizEncStateMismatchFlagToTrue",
               { msgId: e.id },
             )),
-        o("WAWebCommonMsgUtils").isPlaceholderMsg(n.type) &&
+        T(n) &&
           n.ack > ((a = i.ack) != null ? a : o("WAWebAck").ACK.CLOCK) &&
           (i.ack = n.ack));
       var l = o("WAWebDBStoreMessage").isPendingUnreadReceipt(t.id, t);
@@ -701,23 +707,24 @@ __d(
         pendingReadReceipt: l,
       });
     }
-    function D(e) {
+    function x(e) {
       return o("WAWebAddonGatingUtils").isUnifiedInfraEnabled(e)
         ? !0
         : !!o("WAWebDBAddOnProviders").getAddOnProviderForMsg(e);
     }
-    function x(e, t) {
+    function $(e, t) {
       return (
         (o("WAWebCommonMsgUtils").isPlaceholderMsg(t.type) &&
           !o("WAWebCommonMsgUtils").isPlaceholderMsg(e.type)) ||
         (o("WAWebCommonMsgUtils").isFutureproofMsg(t.type) &&
           !o("WAWebCommonMsgUtils").isFutureproofMsg(e.type) &&
-          !D(e)) ||
+          !x(e)) ||
         (o("WAWebCommonMsgUtils").isRichResponseMsg(t.type) &&
           o("WAWebCommonMsgUtils").isSomewhatParsedRichResponseMsg(e)) ||
         o("WAWebCommonMsgUtils").isPlaceholderSubtypeUpgrade(
           e.subtype,
           t.subtype,
+          t.type,
         )
       );
     }

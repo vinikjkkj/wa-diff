@@ -8,9 +8,9 @@ __d(
     "WAPromiseTimeout",
     "WAWeb-dexie",
     "WAWebDexieObservability",
-    "WAWebIndexedDBPurge",
+    "WAWebIdbDbNames",
     "WAWebRuntimeEnvironmentUtils",
-    "WAWebUA",
+    "WAWebSafariUserAgent",
     "WAWebWAWCCommon",
     "WAWebWebcDbOpenWamEvent",
     "err",
@@ -40,7 +40,7 @@ __d(
       v = null;
     function S() {
       var t = this;
-      ((this._dbName = o("WAWebIndexedDBPurge").WEB_IDB_DB_NAMES.wawc),
+      ((this._dbName = o("WAWebIdbDbNames").WEB_IDB_DB_NAMES.wawc),
         (this._db = new (r("WAWeb-dexie"))(this._dbName, {
           chromeTransactionDurability: "relaxed",
           addons: [],
@@ -151,7 +151,7 @@ __d(
                 ])),
               t,
             ),
-            e.openAttempt > 1 || o("WAWebUA").UA.isSafari)
+            e.openAttempt > 1 || o("WAWebSafariUserAgent").isSafariUserAgent())
           ) {
             ((e.opening = void 0), (e._dbState = C.ERROR));
             var n = new (o("WAWebWebcDbOpenWamEvent").WebcDbOpenWamEvent)({

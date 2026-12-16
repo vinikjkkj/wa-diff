@@ -50,8 +50,7 @@ __d(
     }
     function m(t, n) {
       return t.some(function (t) {
-        var r = t.id;
-        return !e(r) || u(r, n);
+        return !e(t) || u(t, n);
       });
     }
     ((l.isHistoryRestrictedWid = e),

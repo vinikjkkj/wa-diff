@@ -2,6 +2,7 @@ __d(
   "WAWebWamStorage",
   [
     "WALogger",
+    "WAWebBoolFunc",
     "WAWebWAWCStorage",
     "WAWebWamConstants",
     "WAWebWamUtils",
@@ -13,11 +14,9 @@ __d(
     var e, s, u, c, d, m, p, _, f, g, h, y;
     async function C(t, n, a) {
       var i = await r("WAWebWAWCStorage").idb();
-      return i.wam.add({ key: t, buffer: a, channel: n }, t).then(
-        function () {
-          return !0;
-        },
-        function (t) {
+      return i.wam
+        .add({ key: t, buffer: a, channel: n }, t)
+        .then(o("WAWebBoolFunc").returnTrue, function (t) {
           return (
             o("WALogger").LOG(
               e ||
@@ -35,8 +34,7 @@ __d(
             ),
             !1
           );
-        },
-      );
+        });
     }
     async function b(e, t, n) {
       var a = 0;

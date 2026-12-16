@@ -36,7 +36,7 @@ __d(
         u = o(
           "AdsClickToMessageSABRBudgetDefaultStoreUtils",
         ).getSabrBudgetAndConversionForExperiment(s).budget;
-      return r("isTruthy")(u) ? ((u = Number(u)), (u = m(u)), u) : null;
+      return r("isTruthy")(u) ? ((u = Number(u)), (u = p(u)), u) : null;
     }
     function s(t, n, a) {
       var i =
@@ -65,10 +65,10 @@ __d(
           r("AdsEditingCampaignEditorContext"),
         ),
         d = c.isCBOEnabled,
-        p = o(
+        m = o(
           "ClickToMessageCTMAdoptionFeatureGating",
         ).eligibleCTXAMSABRZOCombinedBudgetGuidance(d, n, a);
-      if (!p) return null;
+      if (!m) return null;
       var _ = o(
         "AdsClickToMessageSABRBudgetDefaultStoreUtils",
       ).getCTXSimilarAdvertiserBudgetRecommendationByDestination(t, n, a, l, s);
@@ -80,7 +80,7 @@ __d(
         )),
         r("isTruthy")(u))
       ) {
-        var f = m(u),
+        var f = p(u),
           g = r("adsCampaignConvertUSDBudgetToCurrency")(e.currency, f);
         return o(
           "SABRBudgetRoundDownMarketingAdoptionUtils",
@@ -102,15 +102,18 @@ __d(
         : o(
             "adsUEditorCampaignCTXBudgetDurationRecommendationSelectors",
           ).startDateSelector(r("AdsEditingCampaignEditorContext"));
-      if (r("isTruthy")(t)) {
-        var n = o(
+      return d(t);
+    }
+    function d(e) {
+      if (r("isTruthy")(e)) {
+        var t = o(
           "AdsMessagesCampaignBudgetPluginEndDateCommon",
-        ).getMessagesDefaultEndDate(t);
-        return Math.floor(r("adsCampaignGetCampaignDayCount")(t, n));
+        ).getMessagesDefaultEndDate(e);
+        return Math.floor(r("adsCampaignGetCampaignDayCount")(e, t));
       }
       return null;
     }
-    function d() {
+    function m() {
       var e = o(
           "adsUEditorCampaignCTXBudgetDurationRecommendationSelectors",
         ).shouldEnableCTXBudgetDurationDefaultQEParamsSelector(
@@ -136,7 +139,7 @@ __d(
         })
       );
     }
-    function m(e) {
+    function p(e) {
       var t = r("adsUEditorAccountSelector")(
           r("AdsEditingCampaignEditorContext"),
         ),
@@ -155,8 +158,9 @@ __d(
       (l.getSABRDailyBudgetDefaultRecommendationForClickToMessageAtCreationAdvertiserCurrency =
         u),
       (l.getDefaultCampaignLifetimeBudgetDuration = c),
-      (l.isCreatedFromDuplicationFlow = d),
-      (l.getBudgetNumberInUSDbyCurrencyMultiplier = m));
+      (l.getDefaultCampaignLifetimeBudgetDurationFromStartDate = d),
+      (l.isCreatedFromDuplicationFlow = m),
+      (l.getBudgetNumberInUSDbyCurrencyMultiplier = p));
   },
   98,
 );

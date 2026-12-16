@@ -57,15 +57,20 @@ __d(
     }
     function _() {
       return o("WAWebABProps").getABPropConfigValue(
-        "maiba_meta_ai_fab_nullstate_is_deprecated",
+        "biz_ai_agent_chat_voice_button_enabled",
       );
     }
     function f() {
       return o("WAWebABProps").getABPropConfigValue(
-        "smb_biz_ai_hub_chat_type_logging_enabled",
+        "maiba_meta_ai_fab_nullstate_is_deprecated",
       );
     }
     function g() {
+      return o("WAWebABProps").getABPropConfigValue(
+        "smb_biz_ai_hub_chat_type_logging_enabled",
+      );
+    }
+    function h() {
       return (
         o(
           "WAWebBizAiWebDataDownloadsGateModel",
@@ -73,113 +78,113 @@ __d(
         o("WAWebABProps").getABPropConfigValue("biz_ai_enable_download")
       );
     }
-    function h() {
+    function y() {
       return r("justknobx")._("5395");
     }
-    function y() {
+    function C() {
       return r("justknobx")._("2083");
     }
-    function C() {
+    function b() {
       return o("WAWebABProps").getABPropConfigValue("biz_ai_auto_save_enabled");
     }
-    function b() {
+    function v() {
       return o(
         "WAWebBizAiWebEditingCoachingGateModel",
       ).isBizAiWebEditingCoachingGateEnabled();
     }
-    function v() {
+    function S() {
       return r("justknobx")._("3531");
     }
-    function S() {
-      return !v() && R();
-    }
     function R() {
+      return !S() && L();
+    }
+    function L() {
       return o(
         "WAWebBizAiSettingsSyncDeviceCapabilityCommon",
       ).getPrimarySupportsBizAiSettingsSync();
     }
-    function L() {
+    function E() {
       return o("WAWebABProps").getABPropConfigValue(
         "biz_ai_priority_list_item_expire_days",
       );
     }
-    var E = 0,
-      k = 1,
-      I = 2;
-    function T() {
+    var k = 0,
+      I = 1,
+      T = 2;
+    function D() {
       return o("WAWebABProps").getABPropConfigValue(
         "biz_ai_agent_3p_store_links_enabled",
       );
     }
-    function D() {
-      return T() !== E;
-    }
     function x() {
+      return D() !== k;
+    }
+    function $() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "ai_maiba_wass_migration_sending",
         ) === !0
       );
     }
-    function $() {
+    function P() {
       return (
         o("WAWebABProps").getABPropConfigValue("biz_ai_web_gdrive_enabled") ===
         !0
       );
     }
-    function P() {
+    function N() {
       return r("justknobx")._("6984");
     }
-    function N() {
+    function M() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "biz_ai_web_integration_hub_enabled",
         ) === !0
       );
     }
-    function M() {
+    function w() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "biz_ai_web_appointments_enabled",
         ) === !0
       );
     }
-    function w() {
+    function A() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "biz_ai_web_checkout_enabled",
         ) === !0
       );
     }
-    function A() {
+    function F() {
       return (
-        w() &&
+        A() &&
         o("WAWebABProps").getABPropConfigValue(
           "biz_ai_web_checkout_partners_enabled",
         ) === !0
       );
     }
-    function F() {
+    function O() {
       return r("justknobx")._("8689");
     }
-    function O() {
+    function B() {
       return r("justknobx")._("8796");
     }
-    function B() {
+    function W() {
       return (
         o(
           "WAWebBizAiWebOnboardingDeviceCapabilityCommon",
-        ).getPrimarySupportsBizAiWebOnboarding() && W()
+        ).getPrimarySupportsBizAiWebOnboarding() && q()
       );
     }
-    function W() {
+    function q() {
       return (
         o("WAWebABProps").getABPropConfigValue(
           "biz_ai_web_onboarding_notification_dispatch_enabled",
         ) === !0
       );
     }
-    function q() {
+    function U() {
       return o("WAWebABProps").getABPropConfigValue(
         "wa_web_smb_meta_one_dialog_preload_enabled",
       );
@@ -191,34 +196,35 @@ __d(
       (l.isHandoffToSuggestionsEnabled = d),
       (l.isSmartComposerCoachingEnabled = m),
       (l.getBizAiHubMediaUploadCountLimit = p),
-      (l.isBizAIHubChatNavItemEnabled = _),
-      (l.isBizAiHubChatTypeLoggingEnabled = f),
-      (l.isBizAIDownloadEnabled = g),
-      (l.isBizAiWebAgentChatDisabled = h),
-      (l.isBizAIQEClientEnabled = y),
-      (l.isAiAgentAutoSaveEnabled = C),
-      (l.isAiAgentMessageEditingEnabled = b),
-      (l.isSmartComposerAiListsEmergencyDisabled = v),
-      (l.isAiListsWebUIEnabled = S),
-      (l.isHandoffRemovalTimingSyncEnabled = R),
-      (l.getHandoffListExpireDays = L),
-      (l.MULTI_WEBSITE_DISABLED = E),
-      (l.MULTI_WEBSITE_BRAZIL = k),
-      (l.MULTI_WEBSITE_LATAM = I),
-      (l.getMultiWebsiteMode = T),
-      (l.isMultiWebsiteEnabled = D),
-      (l.isMaibaWASSSendingEnabled = x),
-      (l.isGoogleDriveEnabled = $),
-      (l.isGoogleDriveReconnectDisabled = P),
-      (l.isIntegrationHubEnabled = N),
-      (l.isAppointmentsEnabled = M),
-      (l.isCheckoutEnabled = w),
-      (l.isCheckoutPartnersEnabled = A),
-      (l.isCheckoutSuggestionActionDisabled = F),
-      (l.isAutoSuggestionsModeSyncDisabled = O),
-      (l.isWebOnboardingSendToPhoneEnabled = B),
-      (l.isWebOnboardingNotificationDispatchEnabled = W),
-      (l.isMetaOneDialogPreloadEnabled = q));
+      (l.isAgentChatVoiceNotesEnabled = _),
+      (l.isBizAIHubChatNavItemEnabled = f),
+      (l.isBizAiHubChatTypeLoggingEnabled = g),
+      (l.isBizAIDownloadEnabled = h),
+      (l.isBizAiWebAgentChatDisabled = y),
+      (l.isBizAIQEClientEnabled = C),
+      (l.isAiAgentAutoSaveEnabled = b),
+      (l.isAiAgentMessageEditingEnabled = v),
+      (l.isSmartComposerAiListsEmergencyDisabled = S),
+      (l.isAiListsWebUIEnabled = R),
+      (l.isHandoffRemovalTimingSyncEnabled = L),
+      (l.getHandoffListExpireDays = E),
+      (l.MULTI_WEBSITE_DISABLED = k),
+      (l.MULTI_WEBSITE_BRAZIL = I),
+      (l.MULTI_WEBSITE_LATAM = T),
+      (l.getMultiWebsiteMode = D),
+      (l.isMultiWebsiteEnabled = x),
+      (l.isMaibaWASSSendingEnabled = $),
+      (l.isGoogleDriveEnabled = P),
+      (l.isGoogleDriveReconnectDisabled = N),
+      (l.isIntegrationHubEnabled = M),
+      (l.isAppointmentsEnabled = w),
+      (l.isCheckoutEnabled = A),
+      (l.isCheckoutPartnersEnabled = F),
+      (l.isCheckoutSuggestionActionDisabled = O),
+      (l.isAutoSuggestionsModeSyncDisabled = B),
+      (l.isWebOnboardingSendToPhoneEnabled = W),
+      (l.isWebOnboardingNotificationDispatchEnabled = q),
+      (l.isMetaOneDialogPreloadEnabled = U));
   },
   98,
 );

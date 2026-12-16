@@ -118,6 +118,7 @@ __d(
         ["sender-key-no-session", e.E2E_FAILURE_REASON.NO_SESSION_AVAILABLE],
         ["errLoadSenderKeySession", e.E2E_FAILURE_REASON.NO_SESSION_AVAILABLE],
         [u, e.E2E_FAILURE_REASON.NO_SESSION_AVAILABLE],
+        ["identity-mismatch", e.E2E_FAILURE_REASON.UNTRUSTED_IDENTITY],
       ]);
     function d(e) {
       return s.get(e);

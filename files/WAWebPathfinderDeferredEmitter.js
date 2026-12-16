@@ -99,7 +99,11 @@ __d(
         }
       }
       return function (e) {
-        var n = d != null ? d : y(t);
+        if (d != null) {
+          a(d, e);
+          return;
+        }
+        var n = y(t);
         if (n != null) {
           ((d = n), a(n, e));
           return;

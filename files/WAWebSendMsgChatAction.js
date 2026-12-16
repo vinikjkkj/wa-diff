@@ -10,7 +10,6 @@ __d(
     "WAWebBizAgentAction",
     "WAWebBizShowOrderEphemeralSystemAction",
     "WAWebBotFrontendLoggingUtils",
-    "WAWebBotLoggingUtils",
     "WAWebCoexV2RelayEligibility",
     "WAWebDBProcessMessage",
     "WAWebDBRevokeInviteV4",
@@ -23,19 +22,18 @@ __d(
     "WAWebMaybeGetBotModeSelection",
     "WAWebMessagePluginGenerateReportingTokenContent",
     "WAWebMessageSendPerfReporter",
-    "WAWebMessageSendReporter",
     "WAWebMessageSendService",
     "WAWebMessageStoreService",
     "WAWebMessagingGatingUtils",
     "WAWebMiscErrors",
     "WAWebMsgCollection",
-    "WAWebMsgInfoUtils",
     "WAWebMsgModel",
     "WAWebMsgType",
     "WAWebNoop",
     "WAWebOrchestratorNonPersistedJob",
     "WAWebPathfinderAccountToken",
     "WAWebPathfinderMessageSent",
+    "WAWebPrepareBotMetricsMetadata",
     "WAWebPrivacyMode_WORKER_INCOMPATIBLE",
     "WAWebQbmMessageReplyLogEventLazy",
     "WAWebRichTextFormatMessageSendLogger",
@@ -45,7 +43,7 @@ __d(
     "WAWebStateUtils",
     "WAWebThreadMsgUtils",
     "WAWebThreadWriteThroughAction",
-    "WAWebUserMessageSendReporterFrontendDeps",
+    "WAWebUserMessageSendReporter",
     "WAWebWamMsgUtils",
   ],
   function (t, n, r, o, a, i, l) {
@@ -114,9 +112,14 @@ __d(
                     ).maybeGetBotDynamicModeSelection(a, e)) != null
                 ? n
                 : void 0,
-            b = o("WAWebBotLoggingUtils").maybeGetBotMetricsMetadata(e),
-            v = babelHelpers.extends({}, e, {
-              messageSecret: (await p(a, e))
+            b = await Promise.all([
+              o("WAWebPrepareBotMetricsMetadata").prepareBotMetricsMetadata(e),
+              p(a, e),
+            ]),
+            v = b[0],
+            S = b[1],
+            R = babelHelpers.extends({}, e, {
+              messageSecret: S
                 ? self.crypto.getRandomValues(new Uint8Array(32))
                 : e.messageSecret,
               agentId: o("WAWebBizAgentAction").getAgentId(e),
@@ -131,58 +134,47 @@ __d(
               aiThreadInfo: h,
               botModeSelection: y,
               botModeOverride: C,
-              botMetricsMetadata: b,
+              botMetricsMetadata: v,
             });
-          _ && (v.privacyModeWhenSent = _);
-          var S = await o(
+          _ && (R.privacyModeWhenSent = _);
+          var L = await o(
               "WAWebSendMsgChatActionUtils",
-            ).maybeDisableEphemeralityForMsg(a, v),
-            R = S.msgData,
-            L = S.systemMsgs,
-            E = new (o("WAWebMsgModel").Msg)(R),
-            k = o("WAWebMsgCollection").MsgCollection.add(E)[0];
-          if (k) {
-            var I, T, D;
-            c = o(
-              "WAWebRichTextFormatMessageSendLogger",
-            ).maybeCreateRichTextFormatMessageSendCommit(k, a.id);
-            var x = !!((I = a.groupMetadata) != null && I.isLidAddressingMode),
-              $ = o("WAWebMsgInfoUtils").getGroupMessageSendReporterOptions(
-                a.id,
-                o("WAWebWamMsgUtils").msgIsLid(k, a.id, x),
-              );
+            ).maybeDisableEphemeralityForMsg(a, R),
+            E = L.msgData,
+            k = L.systemMsgs,
+            I = new (o("WAWebMsgModel").Msg)(E),
+            T = o("WAWebMsgCollection").MsgCollection.add(I)[0];
+          if (T) {
+            var D, x;
             if (
-              ((k.wamMessageSendReporter = new (o(
-                "WAWebMessageSendReporter",
-              ).MessageSendReporter)(
-                k,
-                babelHelpers.extends({}, $, {
-                  frontendDeps: o("WAWebUserMessageSendReporterFrontendDeps")
-                    .USER_MESSAGE_SEND_REPORTER_FRONTEND_DEPS,
-                }),
-              )),
-              (k.wamMessageSendPerfReporter = new (o(
+              ((c = o(
+                "WAWebRichTextFormatMessageSendLogger",
+              ).maybeCreateRichTextFormatMessageSendCommit(T, a.id)),
+              (T.wamMessageSendReporter = o(
+                "WAWebUserMessageSendReporter",
+              ).createUserMessageSendReporter({ chat: a, msg: T })),
+              (T.wamMessageSendPerfReporter = new (o(
                 "WAWebMessageSendPerfReporter",
               ).MessageSendPerfReporter)({
-                chatWid: k.to,
-                mediaType: o("WAWebWamMsgUtils").getWamMediaType(k),
-                messageType: o("WAWebWamMsgUtils").getWamMessageType(k),
+                chatWid: T.to,
+                mediaType: o("WAWebWamMsgUtils").getWamMediaType(T),
+                messageType: o("WAWebWamMsgUtils").getWamMessageType(T),
               })),
-              (m = await r("WAWebEmptyChatSystemMsg")(k, a)),
+              (m = await r("WAWebEmptyChatSystemMsg")(T, a)),
               !m)
             ) {
-              var P = o(
+              var $ = o(
                 "WAWebBizShowOrderEphemeralSystemAction",
-              ).getMaybeSystemMsgForOrderEphemeralExemption(k, a);
-              P && (m = [P]);
+              ).getMaybeSystemMsgForOrderEphemeralExemption(T, a);
+              $ && (m = [$]);
             }
-            L && (m = [].concat(m != null ? m : [], L));
-            var N = o("WAWebSendMsgChatActionUtils").maybeGetOpusSystemMsg(
+            k && (m = [].concat(m != null ? m : [], k));
+            var P = o("WAWebSendMsgChatActionUtils").maybeGetOpusSystemMsg(
               a,
               "opus-send-msg-fail",
             );
-            N && (m = [N].concat(m != null ? m : []));
-            var M = m ? [].concat(m, [R]) : [R];
+            P && (m = [P].concat(m != null ? m : []));
+            var N = m ? [].concat(m, [E]) : [E];
             return (
               o("WALogger").LOG(
                 s ||
@@ -194,36 +186,36 @@ __d(
                     " systemMsgs=",
                     "",
                   ])),
-                k.id.id,
+                T.id.id,
                 a.id.equals(e.id.remote),
                 a.id.toLogString(),
-                (T = e.id.remote) == null ? void 0 : T.toLogString(),
-                M.length - 1,
+                (D = e.id.remote) == null ? void 0 : D.toLogString(),
+                N.length - 1,
               ),
-              (D = k.wamMessageSendPerfReporter) == null || D.startSavedStage(),
+              (x = T.wamMessageSendPerfReporter) == null || x.startSavedStage(),
               (o("WAWebBackendRuntime").isWebDiBackendEnabled()
                 ? o("WAWebBackendRuntime").runtime(
                     o("WAWebMessageStoreService").MessageStoreService,
                   ).storeMessages
-                : o("WAWebDBProcessMessage").storeMessages)(M, a.id)
+                : o("WAWebDBProcessMessage").storeMessages)(N, a.id)
                 .then(function () {
                   var e;
                   if (
-                    ((e = k.wamMessageSendPerfReporter) == null ||
+                    ((e = T.wamMessageSendPerfReporter) == null ||
                       e.postSavedStage(),
                     o(
                       "WAWebPathfinderMessageSent",
-                    ).recordPathfinderMessageSentAfterCommit(k, l),
-                    o("WAWebThreadMsgUtils").isThreadMsg(R) &&
+                    ).recordPathfinderMessageSentAfterCommit(T, l),
+                    o("WAWebThreadMsgUtils").isThreadMsg(E) &&
                       o(
                         "WAWebDBThreadMetadataBulkHelper",
-                      ).persistNewMessagesThreadMetadataInBulk([R]),
-                    k.type === o("WAWebMsgType").MSG_TYPE.GROUPS_V4_INVITE)
+                      ).persistNewMessagesThreadMetadataInBulk([E]),
+                    T.type === o("WAWebMsgType").MSG_TYPE.GROUPS_V4_INVITE)
                   ) {
-                    var t = parseInt(String(k.inviteCodeExp), 10),
-                      n = k.from.isLid()
-                        ? o("WAWebLidMigrationUtils").toLid(k.to)
-                        : k.to;
+                    var t = parseInt(String(T.inviteCodeExp), 10),
+                      n = T.from.isLid()
+                        ? o("WAWebLidMigrationUtils").toLid(T.to)
+                        : T.to;
                     if (!n) {
                       var r =
                         "[group-invites] failed to get lid mapping when revoking existing duplicate group invite";
@@ -242,18 +234,18 @@ __d(
                     return o("WAWebDBRevokeInviteV4")
                       .revokeGroupInviteV4({
                         expiration: t,
-                        from: k.from.toString(),
-                        groupId: k.inviteGrp,
+                        from: T.from.toString(),
+                        groupId: T.inviteGrp,
                         to: n.toString(),
                       })
                       .then(function () {
                         return o(
                           "WAWebApiGroupInviteV4Store",
-                        ).persistGroupInviteV4Msg(k.id.toString(), {
-                          id: k.id.toString(),
-                          from: k.from.toString(),
+                        ).persistGroupInviteV4Msg(T.id.toString(), {
+                          id: T.id.toString(),
+                          from: T.from.toString(),
                           to: n.toString(),
-                          groupId: k.inviteGrp,
+                          groupId: T.inviteGrp,
                           expiration: t,
                           expired: o("WATimeUtils").unixTime() >= t,
                         });
@@ -261,13 +253,13 @@ __d(
                   }
                 })
                 .then(function () {
-                  return k.waitForPrep().then(function () {
-                    return m ? { msg: k, systemMsgs: m } : { msg: k };
+                  return T.waitForPrep().then(function () {
+                    return m ? { msg: T, systemMsgs: m } : { msg: T };
                   });
                 })
             );
           }
-          throw new (o("WAWebMiscErrors").ModelCreateError)("Msg", v);
+          throw new (o("WAWebMiscErrors").ModelCreateError)("Msg", R);
         }),
         m = _(
           a,

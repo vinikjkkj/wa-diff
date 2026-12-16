@@ -37,11 +37,27 @@ __d(
       g,
       h,
       y = 1300;
-    function C() {
+    function C(e) {
+      return e === !1
+        ? null
+        : e === !0
+          ? "intercepted"
+          : e === "same_chat"
+            ? "intercepted_same_chat"
+            : e === "different_chat"
+              ? "intercepted_different_chat"
+              : (function () {
+                  throw Error(
+                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                      e,
+                  );
+                })();
+    }
+    function b() {
       return window.matchMedia("(max-width: " + y + "px)").matches;
     }
-    var b = 400,
-      v = (function (t) {
+    var v = 400,
+      S = (function (t) {
         function n() {
           var e;
           return (
@@ -53,7 +69,7 @@ __d(
             (e.$CmdImpl$p_2 = null),
             o(
               "WAWebUiIdleEventBus",
-            ).UiIdleEventBus.setDeferUntilDocumentFlushed(S),
+            ).UiIdleEventBus.setDeferUntilDocumentFlushed(R),
             e
           );
         }
@@ -67,11 +83,12 @@ __d(
             this.$CmdImpl$p_2 === t && (this.$CmdImpl$p_2 = null);
           }),
           (a.$CmdImpl$p_3 = function (t) {
-            var e;
-            return (
-              ((e = this.$CmdImpl$p_2) == null ? void 0 : e.call(this, t)) ===
-              !0
-            );
+            var e,
+              n = (e = this.$CmdImpl$p_2) == null ? void 0 : e.call(this, t);
+            return n == null || n === !1 ? !1 : n;
+          }),
+          (a.$CmdImpl$p_4 = function (t) {
+            return this.$CmdImpl$p_3(t) !== !1;
           }),
           (a.muteAllReactions = function (t, n, r) {
             this.trigger("mute_all_reactions", t, n, r);
@@ -210,7 +227,7 @@ __d(
           }),
           (a.chatInfoDrawer = function (t, n) {
             var e = o("WAWebStateUtils").unproxy(t);
-            this.$CmdImpl$p_3({ type: "chat_info", chat: e }) ||
+            this.$CmdImpl$p_4({ type: "chat_info", chat: e }) ||
               this.trigger(
                 "chat_info_drawer",
                 e,
@@ -260,7 +277,7 @@ __d(
             this.trigger("pause_ptt_recording");
           }),
           (a.sendPttRecording = function () {
-            R.trigger("send_ptt_recording");
+            L.trigger("send_ptt_recording");
           }),
           (a.editGroupDescription = function () {
             this.trigger("edit_group_description");
@@ -295,7 +312,7 @@ __d(
                       c = s.validAttachments;
                     (i(u),
                       c.length !== 0 &&
-                        e.$CmdImpl$p_4(
+                        e.$CmdImpl$p_5(
                           babelHelpers.extends({}, t, {
                             attachments: c.map(function (e) {
                               return e;
@@ -307,10 +324,10 @@ __d(
                   return;
                 }
               }
-              this.$CmdImpl$p_4(t, n);
+              this.$CmdImpl$p_5(t, n);
             }
           }),
-          (a.$CmdImpl$p_4 = function (t, n) {
+          (a.$CmdImpl$p_5 = function (t, n) {
             var e = function (r) {
                 (r.length > 0 &&
                   o("WAWebComposeBoxActions").ComposeBoxActions.setTextContent(
@@ -322,7 +339,7 @@ __d(
                   t.onCancel == null || t.onCancel());
               },
               r = babelHelpers.extends({}, t, { chat: n, onCancel: e });
-            this.$CmdImpl$p_3({ type: "attach_media", args: r }) ||
+            this.$CmdImpl$p_4({ type: "attach_media", args: r }) ||
               this.trigger("attach_media_drawer", r);
           }),
           (a.attachProduct = function (t) {
@@ -338,7 +355,7 @@ __d(
               o = t.msg,
               a = t.shouldShowAllMedia,
               i = t.shouldShowNumberText;
-            this.$CmdImpl$p_3({ type: "media_viewer", opts: t }) ||
+            this.$CmdImpl$p_4({ type: "media_viewer", opts: t }) ||
               this.trigger("media_viewer_modal", {
                 msg: o,
                 getZoomNode: n,
@@ -456,22 +473,24 @@ __d(
               r,
             );
           }),
-          (a.$CmdImpl$p_5 = function (n) {
+          (a.$CmdImpl$p_6 = function (n) {
             var t = this,
               a = n.chat,
               i = n.chatEntryPoint,
               l = n.isSuperseded,
               u = n.msgContext,
-              c = n.threadId;
+              c = n.onBlocked,
+              d = n.threadId;
             return new Promise(function (n, r) {
               var s = {
                 chat: a,
                 msgContext: u,
                 chatEntryPoint: i,
                 isSuperseded: l,
-                threadId: c,
-                onCancel: function () {
-                  return r(new (o("WAAbortError").AbortError)());
+                threadId: d,
+                onCancel: function (t) {
+                  (t === "blocked" && (c == null || c()),
+                    r(new (o("WAAbortError").AbortError)()));
                 },
                 onComplete: async function (t) {
                   var e,
@@ -482,7 +501,7 @@ __d(
                       (e = r == null ? void 0 : r.existsDrawer()) != null
                         ? e
                         : !1;
-                  (a && C() && (r == null || r.closeDrawer()), n(t));
+                  (a && b() && (r == null || r.closeDrawer()), n(t));
                 },
               };
               t.trigger(
@@ -530,130 +549,139 @@ __d(
               r = t.chatEntryPoint,
               a = t.msgContext,
               i = t.noFocus,
-              l = t.onSuccess,
-              s = t.skipSurfaceInterceptor,
-              u = t.threadId,
-              c = o("WAWebStateUtils").unproxy(n);
+              l = t.onOutcome,
+              s = t.onSuccess,
+              u = t.skipSurfaceInterceptor,
+              c = t.threadId,
+              d = o("WAWebStateUtils").unproxy(n);
             if (!a)
               return this.openChatBottom({
-                chat: c,
+                chat: d,
                 chatEntryPoint: r,
-                skipSurfaceInterceptor: s,
+                skipSurfaceInterceptor: u,
               });
-            if (
-              s !== !0 &&
-              this.$CmdImpl$p_3({
-                type: "open_chat",
-                chat: c,
-                atMsg: !0,
-                msgContext: a,
-                threadId: u,
-              })
-            )
-              return Promise.resolve(!1);
-            o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!0);
-            var d = this.$CmdImpl$p_5({
-              chat: c,
-              msgContext: a,
-              chatEntryPoint: r,
-              threadId: u,
-            })
-              .then(async function (t) {
-                var n,
-                  r,
-                  o = a.enableAnimation != null ? a.enableAnimation : !0;
-                if (t)
-                  if (t.wasVisible)
-                    ((n = function () {
-                      return e.$CmdImpl$p_6({
-                        pos: "offset",
-                        offset: t.offset,
-                      });
+            var m =
+              u === !0
+                ? null
+                : C(
+                    this.$CmdImpl$p_3({
+                      type: "open_chat",
+                      chat: d,
+                      atMsg: !0,
+                      msgContext: a,
+                      threadId: c,
                     }),
-                      (r = function () {
-                        return e.$CmdImpl$p_6({
-                          pos: "center",
-                          animate: o,
-                          duration: b,
-                          easing: [0.7, 0, 0.3, 1],
-                        });
-                      }));
-                  else
-                    switch (
+                  );
+            if (m != null) return (l == null || l(m), Promise.resolve(!1));
+            o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!0);
+            var p = !1,
+              _ = this.$CmdImpl$p_6({
+                chat: d,
+                msgContext: a,
+                chatEntryPoint: r,
+                onBlocked: function () {
+                  p = !0;
+                },
+                threadId: c,
+              })
+                .then(async function (t) {
+                  var n,
+                    r,
+                    o = a.enableAnimation != null ? a.enableAnimation : !0;
+                  if (t)
+                    if (t.wasVisible)
                       ((n = function () {
-                        return e.$CmdImpl$p_6({
-                          pos: t.alignAt,
-                          scrollIfNeeded: !0,
+                        return e.$CmdImpl$p_7({
+                          pos: "offset",
+                          offset: t.offset,
                         });
                       }),
-                      t.alignAt)
-                    ) {
-                      case "top":
-                      case "bottom":
-                        r = function () {
-                          return e.$CmdImpl$p_6({
+                        (r = function () {
+                          return e.$CmdImpl$p_7({
                             pos: "center",
                             animate: o,
-                            duration: b,
-                            easing: [0.88, 0.64, 0.13, 0.99],
+                            duration: v,
+                            easing: [0.7, 0, 0.3, 1],
                           });
-                        };
-                        break;
-                      case "center":
-                      default:
-                        r = function () {
-                          return Promise.resolve();
-                        };
-                    }
-                else
-                  ((n = function () {
-                    return e.$CmdImpl$p_6({ pos: "center" });
+                        }));
+                    else
+                      switch (
+                        ((n = function () {
+                          return e.$CmdImpl$p_7({
+                            pos: t.alignAt,
+                            scrollIfNeeded: !0,
+                          });
+                        }),
+                        t.alignAt)
+                      ) {
+                        case "top":
+                        case "bottom":
+                          r = function () {
+                            return e.$CmdImpl$p_7({
+                              pos: "center",
+                              animate: o,
+                              duration: v,
+                              easing: [0.88, 0.64, 0.13, 0.99],
+                            });
+                          };
+                          break;
+                        case "center":
+                        default:
+                          r = function () {
+                            return Promise.resolve();
+                          };
+                      }
+                  else
+                    ((n = function () {
+                      return e.$CmdImpl$p_7({ pos: "center" });
+                    }),
+                      (r = function () {
+                        return Promise.resolve();
+                      }));
+                  return (await n(), r());
+                })
+                .then(function () {
+                  var t;
+                  if (
+                    (a == null || (t = a.msg) == null
+                      ? void 0
+                      : t.botPluginReferenceIndex) != null
+                  ) {
+                    var n,
+                      r =
+                        a == null || (n = a.msg) == null
+                          ? void 0
+                          : n.botResponseTargetId;
+                    r != null && e.botTogglePluginSearchDetailsToggle(r, !0);
+                  }
+                  (a == null ? void 0 : a.highlightMsg) === !0 &&
+                    e.flashFocusedMsg(a.highlightMentionMsg, i);
+                })
+                .then(function () {
+                  if (s) {
+                    var e = s.mediaMsgToOpenInMediaViewer,
+                      t = s.onScrollToQuotedCarouselCard;
+                    e &&
+                      o("WAPromiseDelays")
+                        .delayMs(500)
+                        .then(function () {
+                          (L.openMediaViewerForAlbumMedia(
+                            o("WAWebStateUtils").unproxy(e),
+                          ),
+                            t == null || t());
+                        });
+                  }
+                  return !0;
+                })
+                .then(function (t) {
+                  return (e.$CmdImpl$p_8(a), l == null || l("opened"), t);
+                })
+                .catch(
+                  o("WAAbortError").catchAbort(function () {
+                    return (l == null || l(p ? "blocked" : "aborted"), !1);
                   }),
-                    (r = function () {
-                      return Promise.resolve();
-                    }));
-                return (await n(), r());
-              })
-              .then(function () {
-                var t;
-                if (
-                  (a == null || (t = a.msg) == null
-                    ? void 0
-                    : t.botPluginReferenceIndex) != null
-                ) {
-                  var n,
-                    r =
-                      a == null || (n = a.msg) == null
-                        ? void 0
-                        : n.botResponseTargetId;
-                  r != null && e.botTogglePluginSearchDetailsToggle(r, !0);
-                }
-                (a == null ? void 0 : a.highlightMsg) === !0 &&
-                  e.flashFocusedMsg(a.highlightMentionMsg, i);
-              })
-              .then(function () {
-                if (l) {
-                  var e = l.mediaMsgToOpenInMediaViewer,
-                    t = l.onScrollToQuotedCarouselCard;
-                  e &&
-                    o("WAPromiseDelays")
-                      .delayMs(500)
-                      .then(function () {
-                        (R.openMediaViewerForAlbumMedia(
-                          o("WAWebStateUtils").unproxy(e),
-                        ),
-                          t == null || t());
-                      });
-                }
-                return !0;
-              })
-              .then(function (t) {
-                return (e.$CmdImpl$p_7(a), t);
-              })
-              .catch(
-                o("WAAbortError").catchAbort(o("WAWebBoolFunc").returnFalse),
-              );
-            return d.finally(function () {
+                );
+            return _.finally(function () {
               o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!1);
             });
           }),
@@ -667,7 +695,7 @@ __d(
               c = o("WAWebStateUtils").unproxy(n);
             if (
               l !== !0 &&
-              this.$CmdImpl$p_3({
+              this.$CmdImpl$p_4({
                 type: "open_chat",
                 chat: c,
                 atMsg: !1,
@@ -706,7 +734,7 @@ __d(
               m || c.unreadCount > 0)
             ) {
               o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!0);
-              var _ = this.$CmdImpl$p_5({
+              var _ = this.$CmdImpl$p_6({
                 chat: c,
                 msgContext: m,
                 chatEntryPoint: a,
@@ -714,7 +742,7 @@ __d(
                 threadId: s,
               })
                 .then(function () {
-                  return e.$CmdImpl$p_6({ pos: "top", offset: -120 });
+                  return e.$CmdImpl$p_7({ pos: "top", offset: -120 });
                 })
                 .then(o("WAWebBoolFunc").returnTrue)
                 .catch(
@@ -756,7 +784,7 @@ __d(
                   r,
                 ),
               i !== !0 &&
-                this.$CmdImpl$p_3({
+                this.$CmdImpl$p_4({
                   type: "open_chat",
                   chat: s,
                   atMsg: !1,
@@ -779,7 +807,7 @@ __d(
                   : (_ = s.msgs.last()),
                 (u = { collection: p, msg: _, isUnreadDivider: !1 }));
             }
-            var f = this.$CmdImpl$p_5({
+            var f = this.$CmdImpl$p_6({
               chat: s,
               msgContext: u,
               chatEntryPoint: r,
@@ -797,7 +825,7 @@ __d(
               o("WAWebUiIdleEventBus").UiIdleEventBus.setUiBusy(!1);
             });
           }),
-          (a.$CmdImpl$p_6 = function (t) {
+          (a.$CmdImpl$p_7 = function (t) {
             var e = this;
             return new Promise(function (n) {
               e.trigger("scroll_to_focused_msg", n, t);
@@ -1181,7 +1209,7 @@ __d(
           (a.typingIndicatorVisibilityChange = function (t) {
             this.trigger("typing_indicator_visibility_change", t);
           }),
-          (a.$CmdImpl$p_7 = function (t) {
+          (a.$CmdImpl$p_8 = function (t) {
             t.highlightTerms != null &&
               t.highlightTerms.length > 0 &&
               this.trigger("set_msg_highlight_terms", t.highlightTerms, t.key);
@@ -1189,7 +1217,7 @@ __d(
           n
         );
       })(r("WAWebEventEmitter"));
-    function S(e) {
+    function R(e) {
       var t,
         n = function () {
           if (!t) {
@@ -1221,12 +1249,12 @@ __d(
         n
       );
     }
-    var R = new v();
+    var L = new S();
     ((l.Revoke = o("WAWebCmd.flow").Revoke),
-      (l.isRightDrawerOverConversation = C),
-      (l.CmdImpl = v),
-      (l.deferUntilDocumentFlushed = S),
-      (l.Cmd = R));
+      (l.isRightDrawerOverConversation = b),
+      (l.CmdImpl = S),
+      (l.deferUntilDocumentFlushed = R),
+      (l.Cmd = L));
   },
   98,
 );

@@ -11,13 +11,16 @@ __d(
     "WAWebContactImportTypedError",
     "WAWebCustomerManagerCustomFieldLabels",
     "WAWebCustomerManagerCustomFieldTypes",
+    "WAWebCustomerManagerExportColumns",
     "WAWebCustomerManagerImportTargets",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
-      s = 3;
-    function u(e) {
+      s = 3,
+      u = 5,
+      c = 20;
+    function d(e) {
       var t = e.name.toLowerCase();
       return t.endsWith(".csv")
         ? o("WAWebContactImportFileTypeValidator").FileType.CSV
@@ -30,18 +33,18 @@ __d(
           ? o("WAWebContactImportFileTypeValidator").FileType.EXCEL
           : o("WAWebContactImportFileTypeValidator").FileType.CSV;
     }
-    function c(e) {
+    function m(e) {
       return o("WAWebCustomerManagerImportTargets").getImportTarget(e)
         .canonicalHeader;
     }
-    function d(e) {
+    function p(e) {
       return e === "fullName"
         ? ["firstName", "lastName"]
         : e === "firstName" || e === "lastName"
           ? ["fullName"]
           : [];
     }
-    function m() {
+    function _() {
       return {
         acquisitionSource: null,
         address: null,
@@ -56,72 +59,57 @@ __d(
         lastOrder: null,
       };
     }
-    function p(e, t) {
+    function f(e, t) {
       var n, r, a, i, l, s, u, c, d, m, p;
       t === void 0 && (t = []);
       var _ = {};
       for (var f of e)
         if (f.trim() !== "") {
-          for (var g of o("WAWebCustomerManagerImportTargets")
+          for (var h of o("WAWebCustomerManagerImportTargets")
             .MATCH_TARGET_ORDER)
             if (
-              _[g] == null &&
+              _[h] == null &&
               o("WAWebContactImportSmartColumnDetection").matchHeaderToAliases(
                 f,
-                o("WAWebCustomerManagerImportTargets").getImportTarget(g)
+                o("WAWebCustomerManagerImportTargets").getImportTarget(h)
                   .aliases,
               )
             ) {
-              _[g] = f;
+              _[h] = f;
               break;
             }
         }
-      var h = _.firstName != null || _.lastName != null,
-        y = new Set(
+      var y = _.firstName != null || _.lastName != null,
+        C = new Set(
           Object.keys(_)
             .filter(function (e) {
-              return !(h && e === "fullName");
+              return !(y && e === "fullName");
             })
             .map(function (e) {
               return _[e];
             }),
         ),
-        C = new Map(),
-        b = function () {
-          var t = new Set([
-              o("WAWebContactImportSmartColumnDetection").normalizeHeader(
-                v.name,
-              ),
-              o("WAWebContactImportSmartColumnDetection").normalizeHeader(
-                o(
-                  "WAWebCustomerManagerCustomFieldLabels",
-                ).getCustomFieldColumnLabel(v),
-              ),
-            ]),
-            n = o("WAWebCustomerManagerCustomFieldTypes").customFieldKey(v.id),
-            r = e.find(function (e) {
-              return (
-                e.trim() !== "" &&
-                !y.has(e) &&
-                !Array.from(C.values()).includes(e) &&
-                (e === n ||
-                  t.has(
-                    o("WAWebContactImportSmartColumnDetection").normalizeHeader(
-                      e,
-                    ),
-                  ))
-              );
-            });
-          r != null && C.set(v.id, r);
-        };
-      for (var v of t) b();
-      return babelHelpers.extends({}, C.size > 0 ? { customFields: C } : {}, {
+        b = new Map();
+      for (var v of t) {
+        var S = g(
+          e.filter(function (e) {
+            return (
+              e.trim() !== "" &&
+              !C.has(e) &&
+              !Array.from(b.values()).includes(e)
+            );
+          }),
+          v,
+        );
+        S != null && b.set(v.id, S);
+      }
+      return babelHelpers.extends({}, b.size > 0 ? { customFields: b } : {}, {
         acquisitionSource: (n = _.acquisitionSource) != null ? n : null,
         address: (r = _.address) != null ? r : null,
         birthday: (a = _.birthday) != null ? a : null,
         email: (i = _.email) != null ? i : null,
         firstName: (l = _.firstName) != null ? l : null,
-        fullName: h ? null : (s = _.fullName) != null ? s : null,
+        fullName: y ? null : (s = _.fullName) != null ? s : null,
         lastName: (u = _.lastName) != null ? u : null,
         leadStage: (c = _.leadStage) != null ? c : null,
         notes: (d = _.notes) != null ? d : null,
@@ -129,36 +117,72 @@ __d(
         lastOrder: (p = _.lastOrder) != null ? p : null,
       });
     }
-    function _(e) {
+    function g(e, t) {
+      var n,
+        r = new Set(
+          o("WAWebCustomerManagerExportColumns")
+            .getCustomFieldExportHeaders(t.name, t.currency)
+            .map(o("WAWebContactImportSmartColumnDetection").normalizeHeader),
+        ),
+        a = new Set(
+          [
+            t.name,
+            o(
+              "WAWebCustomerManagerCustomFieldLabels",
+            ).getCustomFieldColumnLabel(t),
+          ].map(o("WAWebContactImportSmartColumnDetection").normalizeHeader),
+        ),
+        i = o("WAWebCustomerManagerCustomFieldTypes").customFieldKey(t.id),
+        l = e.filter(function (e) {
+          return !o("WAWebCustomerManagerExportColumns").isBuiltInColumnHeader(
+            e,
+          );
+        });
+      return (n = l.find(function (e) {
+        return r.has(
+          o("WAWebContactImportSmartColumnDetection").normalizeHeader(e),
+        );
+      })) != null
+        ? n
+        : l.find(function (e) {
+            return (
+              e === i ||
+              a.has(
+                o("WAWebContactImportSmartColumnDetection").normalizeHeader(e),
+              )
+            );
+          });
+    }
+    function h(e) {
       return e.phone != null && e.phone.trim() !== "";
     }
-    function f(e) {
+    function y(e) {
       return e != null && String(e).trim() !== "";
     }
-    function g(e) {
+    function C(e) {
       return Array.isArray(e)
         ? e.map(function (e) {
             return e != null ? String(e) : "";
           })
         : null;
     }
-    function h(e, t) {
+    function b(e, t) {
       for (var n = [], r = t + 1; r < e.length && n.length < s; r++) {
-        var o = g(e[r]);
-        o != null && o.some(f) && n.push(o);
+        var o = C(e[r]);
+        o != null && o.some(y) && n.push(o);
       }
       return n;
     }
-    function y(e, t) {
+    function v(e, t) {
       for (var n = 0, r = t + 1; r < e.length; r++) {
-        var o = g(e[r]);
-        o != null && o.some(f) && (n += 1);
+        var o = C(e[r]);
+        o != null && o.some(y) && (n += 1);
       }
       return n;
     }
-    function C(e) {
+    function S(e) {
       for (var t = 0; t < e.length; t++) {
-        var n = g(e[t]);
+        var n = C(e[t]);
         if (
           n != null &&
           n.some(function (e) {
@@ -170,35 +194,103 @@ __d(
           return {
             headerIndex: t,
             headers: n,
-            rowCount: y(e, t),
-            sampleRows: h(e, t),
+            rowCount: v(e, t),
+            sampleRows: b(e, t),
           };
       }
-      for (var r = 0; r < e.length; r++) {
-        var a = g(e[r]);
-        if (a != null && a.some(f))
+      var r = R(e);
+      if (r != null)
+        return {
+          headerIndex: r.index,
+          headers: r.headers,
+          rowCount: v(e, r.index),
+          sampleRows: b(e, r.index),
+        };
+      for (var a = 0; a < e.length; a++) {
+        var i = C(e[a]);
+        if (i != null && i.some(y))
           return {
-            headerIndex: r,
-            headers: a,
-            rowCount: y(e, r),
-            sampleRows: h(e, r),
+            headerIndex: a,
+            headers: i,
+            rowCount: v(e, a),
+            sampleRows: b(e, a),
           };
       }
       return null;
     }
-    var b = 2;
-    function v(e, t, n) {
+    function R(e) {
+      for (
+        var t = o("WAWebCustomerManagerImportTargets").getImportTarget(
+            "phone",
+          ).aliases,
+          n = null,
+          r = 0;
+        r < Math.min(e.length, u) && !(n != null && r >= n.firstDataRow);
+        r++
+      ) {
+        var a = C(e[r]);
+        if (a != null) {
+          var i = a.flatMap(function (e, n) {
+              return o(
+                "WAWebContactImportSmartColumnDetection",
+              ).matchHeaderToAliases(e, t)
+                ? [n]
+                : [];
+            }),
+            l = i.length > 0 ? L(e, r, i) : null;
+          if (l != null) {
+            var s = {
+              firstDataRow: l,
+              headers: a,
+              index: r,
+              knownColumns: a.filter(P).length,
+            };
+            (n == null || s.knownColumns >= n.knownColumns) && (n = s);
+          }
+        }
+      }
+      return n;
+    }
+    function L(e, t, n) {
+      for (
+        var r = 0,
+          a = function () {
+            var t = C(e[l]);
+            if (t == null || !t.some(y)) return 0;
+            if (
+              ((r += 1),
+              n.some(function (e) {
+                return (
+                  e < t.length &&
+                  o(
+                    "WAWebContactImportSmartColumnDetection",
+                  ).looksLikePhoneValue(t[e])
+                );
+              }))
+            )
+              return { v: l };
+          },
+          i,
+          l = t + 1;
+        l < e.length && r < c;
+        l++
+      )
+        if (((i = a()), i !== 0 && i)) return i.v;
+      return null;
+    }
+    var E = 2;
+    function k(e, t, n) {
       for (var r = 0; r < e.length; r++) {
-        var o = g(e[r]);
+        var o = C(e[r]);
         if (o != null) {
-          var a = p(o);
+          var a = f(o);
           if (
-            o.length >= b &&
+            o.length >= E &&
             a.phone != null &&
-            (R(o) ||
+            (T(o) ||
               (t != null &&
                 n !== !0 &&
-                S({
+                I({
                   data: e,
                   delimiter: t,
                   headerIndex: r,
@@ -210,7 +302,7 @@ __d(
       }
       return null;
     }
-    function S(e) {
+    function I(e) {
       var t = e.data,
         n = e.delimiter,
         r = e.headerIndex,
@@ -224,8 +316,8 @@ __d(
         );
       });
     }
-    function R(e) {
-      var t = p(
+    function T(e) {
+      var t = f(
         e.flatMap(function (e) {
           return e.split(/[;\t]/);
         }),
@@ -236,9 +328,9 @@ __d(
         },
       );
     }
-    async function L(t) {
+    async function D(t) {
       try {
-        if (u(t) === o("WAWebContactImportFileTypeValidator").FileType.EXCEL) {
+        if (d(t) === o("WAWebContactImportFileTypeValidator").FileType.EXCEL) {
           var n = await t.arrayBuffer(),
             a = await r("JSResourceForInteraction")("xlsx")
               .__setRef("WAWebCustomerManagerImportMappingUtils")
@@ -247,7 +339,7 @@ __d(
             l = i.Sheets[i.SheetNames[0]],
             s = a.utils
               .sheet_to_json(
-                P(l, function (e) {
+                F(l, function (e) {
                   return a.SSF.format(0, e);
                 }),
                 { header: 1, raw: !1 },
@@ -257,20 +349,20 @@ __d(
                   return e != null ? String(e) : "";
                 });
               });
-          return C(s);
+          return S(s);
         }
-        var c = await t.text(),
-          d = await o("WAWebContactImportCSVParsingUtils").loadPapaParse(c),
+        var u = await t.text(),
+          c = await o("WAWebContactImportCSVParsingUtils").loadPapaParse(u),
           m = await o(
             "WAWebContactImportCSVValidation",
-          ).recoverUndetectableCSVDelimiter(c, d, v, { fullFileProbe: !0 }),
+          ).recoverUndetectableCSVDelimiter(u, c, k, { fullFileProbe: !0 }),
           p = m.result;
-        o("WAWebContactImportCSVValidation").validateCSVParseResult(c, p);
-        var _ = C(p.data);
+        o("WAWebContactImportCSVValidation").validateCSVParseResult(u, p);
+        var _ = S(p.data);
         return (
           _ != null &&
             o("WAWebContactImportCSVValidation").validateCSVColumnCounts(
-              c,
+              u,
               p,
               _.headerIndex,
               m.separator,
@@ -297,7 +389,7 @@ __d(
         );
       }
     }
-    function E(e, t) {
+    function x(e, t) {
       var n = e.customFields;
       if (n == null) return e;
       var r = new Set(
@@ -318,12 +410,12 @@ __d(
         i.size === n.size ? e : babelHelpers.extends({}, e, { customFields: i })
       );
     }
-    function k(e, t) {
+    function $(e, t) {
       var n,
         r = new Map();
       for (var a of o("WAWebCustomerManagerImportTargets").TARGET_ORDER) {
         var i = t[a];
-        i != null && i !== "" && r.set(i, c(a));
+        i != null && i !== "" && r.set(i, m(a));
       }
       return (
         (n = t.customFields) == null ||
@@ -343,7 +435,7 @@ __d(
                 : o(
                       "WAWebContactImportTemplateParsingUtils",
                     ).isParsedNameOrPhoneFieldName(e) ||
-                    I(e) ||
+                    P(e) ||
                     e.startsWith(
                       o("WAWebCustomerManagerCustomFieldTypes")
                         .CUSTOM_FIELD_KEY_PREFIX,
@@ -353,7 +445,7 @@ __d(
             })
       );
     }
-    function I(e) {
+    function P(e) {
       return o("WAWebCustomerManagerImportTargets").MATCH_TARGET_ORDER.some(
         function (t) {
           return o(
@@ -365,15 +457,15 @@ __d(
         },
       );
     }
-    function T(e) {
+    function N(e) {
       return /[\",\n\r]/.test(e) ? '"' + e.replace(/\"/g, '""') + '"' : e;
     }
-    async function D(e, t) {
+    async function M(e, t) {
       var n = await e.text(),
         r = await o("WAWebContactImportCSVParsingUtils").loadPapaParse(n),
         a = await o(
           "WAWebContactImportCSVValidation",
-        ).recoverUndetectableCSVDelimiter(n, r, v, { fullFileProbe: !0 }),
+        ).recoverUndetectableCSVDelimiter(n, r, k, { fullFileProbe: !0 }),
         i = a.result;
       o("WAWebContactImportCSVValidation").validateCSVParseResult(n, i);
       var l = i.data.map(function (e) {
@@ -381,7 +473,7 @@ __d(
             return e != null ? String(e) : "";
           });
         }),
-        s = C(l);
+        s = S(l);
       if (s == null) return e;
       (o("WAWebContactImportCSVValidation").validateCSVColumnCounts(
         n,
@@ -389,14 +481,14 @@ __d(
         s.headerIndex,
         a.separator,
       ),
-        (l[s.headerIndex] = [].concat(k(l[s.headerIndex], t))));
+        (l[s.headerIndex] = [].concat($(l[s.headerIndex], t))));
       var u = l.map(function (e) {
-        return e.map(T).join(",");
+        return e.map(N).join(",");
       }).join(`
 `);
       return new File([u], e.name, { type: "text/csv" });
     }
-    async function x(e, t) {
+    async function w(e, t) {
       var n = await e.arrayBuffer(),
         o = await r("JSResourceForInteraction")("xlsx")
           .__setRef("WAWebCustomerManagerImportMappingUtils")
@@ -408,7 +500,7 @@ __d(
         u = typeof s == "string" ? o.utils.decode_range(s).s : { c: 0, r: 0 },
         c = o.utils
           .sheet_to_json(
-            P(l, function (e) {
+            F(l, function (e) {
               return o.SSF.format(0, e);
             }),
             { header: 1, raw: !1 },
@@ -418,12 +510,12 @@ __d(
               return e != null ? String(e) : "";
             });
           }),
-        d = C(c);
+        d = S(c);
       if (d == null) return e;
-      ($(l, function (e) {
+      (A(l, function (e) {
         return o.SSF.format(0, e);
       }),
-        o.utils.sheet_add_aoa(l, [[].concat(k(c[d.headerIndex], t))], {
+        o.utils.sheet_add_aoa(l, [[].concat($(c[d.headerIndex], t))], {
           origin: { c: u.c, r: u.r + d.headerIndex },
         }));
       var m = o.write(a, { bookType: "xlsx", type: "array" });
@@ -433,7 +525,7 @@ __d(
           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       });
     }
-    function $(e, t) {
+    function A(e, t) {
       var n = Object.keys(e);
       for (var r of n) {
         var o = e[r];
@@ -446,7 +538,7 @@ __d(
           (e[r] = { t: "s", v: o.w, w: o.w });
       }
     }
-    function P(e, t) {
+    function F(e, t) {
       var n = babelHelpers.extends({}, e),
         r = Object.keys(e);
       for (var o of r) {
@@ -461,24 +553,24 @@ __d(
       }
       return n;
     }
-    async function N(e, t) {
-      return u(e) === o("WAWebContactImportFileTypeValidator").FileType.EXCEL
-        ? x(e, t)
-        : D(e, t);
+    async function O(e, t) {
+      return d(e) === o("WAWebContactImportFileTypeValidator").FileType.EXCEL
+        ? w(e, t)
+        : M(e, t);
     }
     ((l.TARGET_ORDER = o("WAWebCustomerManagerImportTargets").TARGET_ORDER),
-      (l.getCustomerManagerImportFileType = u),
-      (l.canonicalHeaderFor = c),
-      (l.conflictingNameTargets = d),
-      (l.emptyMapping = m),
-      (l.suggestImportMapping = p),
-      (l.isMappingComplete = _),
-      (l.findHeaderRowInMatrix = C),
-      (l.findCustomerManagerHeaderRowForDelimiterRecovery = v),
-      (l.extractImportHeaders = L),
-      (l.withUsableCustomFields = E),
-      (l.renameHeaderRow = k),
-      (l.applyMappingToFile = N));
+      (l.getCustomerManagerImportFileType = d),
+      (l.canonicalHeaderFor = m),
+      (l.conflictingNameTargets = p),
+      (l.emptyMapping = _),
+      (l.suggestImportMapping = f),
+      (l.isMappingComplete = h),
+      (l.findHeaderRowInMatrix = S),
+      (l.findCustomerManagerHeaderRowForDelimiterRecovery = k),
+      (l.extractImportHeaders = D),
+      (l.withUsableCustomFields = x),
+      (l.renameHeaderRow = $),
+      (l.applyMappingToFile = O));
   },
   98,
 );

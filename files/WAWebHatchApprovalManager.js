@@ -31,6 +31,9 @@ __d(
           (t.isDeciding = function (t) {
             return this.$4.has(t);
           }),
+          (t.getDecidingApproval = function (t) {
+            return this.$4.get(t);
+          }),
           (t.isDecisionTaken = function (t) {
             return this.$7.has(t);
           }),

@@ -242,7 +242,7 @@ __d(
           : babelHelpers.extends({}, e, { id: n }),
         a =
           (t = g[g.length - 1]) != null ? t : { surface: "background", id: -1 },
-        i = K();
+        i = X();
       return (g.push(o), x(a, i), n);
     }
     function C(e) {
@@ -268,7 +268,7 @@ __d(
         return;
       }
       var r = g[n],
-        a = K();
+        a = X();
       (g.splice(n, 1), x(r, a));
     }
     var v = [],
@@ -410,7 +410,7 @@ __d(
               (b.unifiedSessionId = C.unifiedSessionId));
           var L = B(
               t,
-              K(),
+              X(),
               (m = y.extras) == null ? void 0 : m.channelWid,
               C.unifiedSessionId,
             ),
@@ -558,14 +558,23 @@ __d(
         }
     }
     function z() {
-      var e = K();
+      var e = X();
       return e == null ? null : { name: W(e), surface: e.surface };
     }
     function j() {
-      var e = K();
+      var e = X();
       return e == null ? null : W(e);
     }
     function K() {
+      var e;
+      return (e = X()) == null ? void 0 : e.id;
+    }
+    function Q(e) {
+      return g.some(function (t) {
+        return t.id === e;
+      });
+    }
+    function X() {
       for (var e = g.length - 1; e >= 0; e--)
         if (g[e].surface !== "background") return g[e];
       return null;
@@ -580,7 +589,9 @@ __d(
       (l.addNavigationListener = V),
       (l.addNavigationEnqueueListener = H),
       (l.getTopVisibleSurfaceName = z),
-      (l.getTopVisibleSurfaceViewName = j));
+      (l.getTopVisibleSurfaceViewName = j),
+      (l.getTopVisibleSurfaceId = K),
+      (l.isVisibleSurface = Q));
   },
   98,
 );

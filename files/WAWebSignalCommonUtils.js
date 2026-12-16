@@ -5,9 +5,9 @@ __d(
     "WAJids",
     "WAWebApiContact",
     "WAWebSignalAddress",
+    "WAWebSignalRegistrationCrypto",
     "WAWebWidFactory",
     "err",
-    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     function e(e, t) {
@@ -80,23 +80,7 @@ __d(
     function g(t, n, r) {
       return t + "::" + e(n, r);
     }
-    var h = { name: "AES-CTR", length: 128, counter: new Uint8Array(16) };
-    function y(e) {
-      return self.crypto.subtle
-        .generateKey({ name: h.name, length: h.length }, !1, [
-          "encrypt",
-          "decrypt",
-        ])
-        .then(function (t) {
-          return self.crypto.subtle.encrypt(h, t, e).then(function (e) {
-            return { encKey: t, value: e };
-          });
-        });
-    }
-    function C(e) {
-      return self.crypto.subtle.decrypt(h, e.encKey, e.value);
-    }
-    function b(e) {
+    function h(e) {
       var t;
       if (
         e.isLid() ||
@@ -108,14 +92,14 @@ __d(
       var n = o("WAWebApiContact").getCurrentLid(
         o("WAWebWidFactory").asUserWidOrThrow(e),
       );
-      if (n == null) return r("justknobx")._("1538") ? null : e;
-      var a = (t = e.device) != null ? t : o("WAJids").DEFAULT_DEVICE_ID;
-      return a === o("WAJids").DEFAULT_DEVICE_ID
+      if (n == null) return null;
+      var r = (t = e.device) != null ? t : o("WAJids").DEFAULT_DEVICE_ID;
+      return r === o("WAJids").DEFAULT_DEVICE_ID
         ? n
         : o("WAWebWidFactory").createDeviceWidFromUserAndDevice(
             n.user,
             n.server,
-            a,
+            r,
           );
     }
     ((l.createSignalAddress = e),
@@ -126,9 +110,13 @@ __d(
       (l.getSignalLikeAddressName = _),
       (l.createSignalLikeAddress = f),
       (l.createSignalLikeSenderKeyName = g),
-      (l.encryptRegistrationMaterial = y),
-      (l.decryptRegistrationMaterial = C),
-      (l.resolveLidDeviceWid = b));
+      (l.decryptRegistrationMaterial = o(
+        "WAWebSignalRegistrationCrypto",
+      ).decryptRegistrationMaterial),
+      (l.encryptRegistrationMaterial = o(
+        "WAWebSignalRegistrationCrypto",
+      ).encryptRegistrationMaterial),
+      (l.resolveLidDeviceWid = h));
   },
   98,
 );

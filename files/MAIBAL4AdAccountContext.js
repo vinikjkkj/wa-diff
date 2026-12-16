@@ -23,87 +23,98 @@ __d(
     function f(e) {
       var t,
         n = e.children,
-        a = e.currentAdAccountID,
-        i = e.customAnalyticsBusinessID,
-        l = e.isUserLoggedInToAdAccount,
-        s = e.l4QueryFetchKey,
-        c = e.onAdAccountSelected,
-        f = e.shouldFallbackToRandomAccount,
-        g = f === void 0 ? !1 : f,
-        h = o("MAIBASurfaceContext").useMAIBASurfaceContext(),
-        y = h.autoLoggingTool,
-        C = o("MAIBASurfaceConfig").isMBSSurfaceTool(y),
-        b = y === "Facebook Ad Center",
-        v = y === "Business Support",
-        S = y === "WhatsApp Manager" || y === "WA Manager Marketing Campaign",
-        R = y === "DIRECT_SUPPORT",
-        L = y === "Monetization Manager",
-        E = d(r("BSHSharedAdAccountContext")),
-        k =
-          v && (t = E == null ? void 0 : E.currentAdAccountID) != null ? t : a,
-        I = v || i != null ? !1 : l,
-        T = o("useFetchAdAccounts").useInitialAdAccountSelection(
-          k,
+        a = e.currentAdAccountDetails,
+        i = e.currentAdAccountID,
+        l = e.customAnalyticsBusinessID,
+        s = e.isUserLoggedInToAdAccount,
+        c = e.l4QueryFetchKey,
+        f = e.onAdAccountSelected,
+        g = e.shouldFallbackToRandomAccount,
+        h = g === void 0 ? !1 : g,
+        y = o("MAIBASurfaceContext").useMAIBASurfaceContext(),
+        C = y.autoLoggingTool,
+        b = o("MAIBASurfaceConfig").isMBSSurfaceTool(C),
+        v = C === "Facebook Ad Center",
+        S = C === "Business Support",
+        R = C === "WhatsApp Manager" || C === "WA Manager Marketing Campaign",
+        L = C === "DIRECT_SUPPORT",
+        E = C === "Monetization Manager",
+        k = d(r("BSHSharedAdAccountContext")),
+        I =
+          S && (t = k == null ? void 0 : k.currentAdAccountID) != null ? t : i,
+        T = S || l != null ? !1 : s,
+        D = o("useFetchAdAccounts").useInitialAdAccountSelection(
           I,
-          g,
-          C,
+          T,
+          h,
           b,
-          s,
-          i,
+          v,
+          c,
+          l,
         ),
-        D = T.adAccount,
-        x = T.adAccountOptions,
-        $ = T.initialFetchedCount;
-      !I &&
-        $ === 0 &&
-        i == null &&
+        x = D.adAccount,
+        $ = D.adAccountOptions,
+        P = D.initialFetchedCount;
+      !T &&
+        P === 0 &&
+        l == null &&
         r("FBLogger")("MAIBA L4 Ad account context").warn(
           "No ad account found",
         );
-      var P = _(c);
+      var N = a == null ? void 0 : a.currency,
+        M = a == null ? void 0 : a.timezoneId,
+        w = N != null || M != null,
+        A = _(f);
       m(
         function () {
-          P.current = c;
+          A.current = f;
         },
-        [c],
+        [f],
       );
-      var N = o("useFetchAdAccounts").useCommitAccountPayload(),
-        M = E == null ? void 0 : E.onAdAccountSelected,
-        w = p(
+      var F = o("useFetchAdAccounts").useCommitAccountPayload(),
+        O = k == null ? void 0 : k.onAdAccountSelected,
+        B = p(
           function () {
-            var e =
-                !S &&
-                !R &&
-                !L &&
-                !r("isMAIBAUnifiedThreadsEnabled")() &&
-                x == null &&
-                (D == null ? void 0 : D.id) == null &&
-                !I &&
-                $ > 1,
+            var e,
               t =
-                !S &&
                 !R &&
                 !L &&
-                (b ||
-                  v ||
-                  x != null ||
-                  (!I && (D == null ? void 0 : D.id) != null)) &&
-                $ > 1;
+                !E &&
+                !r("isMAIBAUnifiedThreadsEnabled")() &&
+                $ == null &&
+                (x == null ? void 0 : x.id) == null &&
+                !T &&
+                P > 1,
+              n =
+                !R &&
+                !L &&
+                !E &&
+                (v ||
+                  S ||
+                  $ != null ||
+                  (!T && (x == null ? void 0 : x.id) != null)) &&
+                P > 1;
             return {
-              adAccountOptions: x,
+              adAccountOptions: $,
               onAdAccountSelected: function (n) {
-                (N(n), P.current(n.id, e), M == null || M(n.id));
+                (F(n), A.current(n.id, t), O == null || O(n.id));
               },
-              selectedAdAccount: D,
-              shouldShowL4AccountSelectorPage: e,
-              shouldShowL4AccountSwitcher: t,
+              selectedAdAccount:
+                w && x.id === i
+                  ? babelHelpers.extends({}, x, {
+                      currency: (e = x.currency) != null ? e : N,
+                      timezoneID: M,
+                    })
+                  : x,
+              shouldShowL4AccountSelectorPage: t,
+              shouldShowL4AccountSwitcher: n,
             };
           },
-          [D, x, N, I, $, v, R, b, L, S, M],
+          [x, $, F, i, T, N, M, w, P, S, L, v, E, R, O],
         );
       return u.jsx(
         o("useMAIBAL4AdAccountContext").MAIBAL4AdAccountContext.Provider,
-        { value: w, children: n },
+        { value: B, children: n },
       );
     }
     f.displayName = f.name + " [from " + i.id + "]";

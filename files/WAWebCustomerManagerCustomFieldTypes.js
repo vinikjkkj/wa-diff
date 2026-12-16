@@ -91,7 +91,7 @@ __d(
       var r = e.id;
       e: {
         if (e.type === "TEXT" || e.type === "NOTES")
-          return new TextEncoder().encode(n).length <= S(e.type)
+          return Array.from(n).length <= S(e.type)
             ? { custom_field_id: r, text_value: n }
             : null;
         if (e.type === "DATE")

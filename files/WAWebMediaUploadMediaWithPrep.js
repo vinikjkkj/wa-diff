@@ -15,7 +15,7 @@ __d(
     "WAWebMediaMmsV4Upload",
     "WAWebMediaPrepHelpers",
     "WAWebMediaUploadMmsThumbnail",
-    "WAWebMmsMediaTypes",
+    "WAWebMmsMsgMediaType",
     "WAWebMsgType",
     "WAWebNullFunc",
     "WAWebPairedMediaTypeUtils",
@@ -46,7 +46,7 @@ __d(
           )
           .sendLogs("media-fault: incorrect media object for created msg"),
         _ || s(0, 56330));
-      var h = o("WAWebMmsMediaTypes").getMsgMediaType(t),
+      var h = o("WAWebMmsMsgMediaType").getMsgMediaType(t),
         y,
         C = (i = n.canEnableFastForward) != null ? i : !0;
       C === !0 &&

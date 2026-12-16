@@ -66,7 +66,14 @@ __d(
           name: "prompt",
           storageKey: null,
         },
-        d = [{ kind: "Literal", name: "first", value: 100 }];
+        d = [{ kind: "Literal", name: "first", value: 100 }],
+        m = {
+          alias: null,
+          args: null,
+          kind: "ScalarField",
+          name: "block_type",
+          storageKey: null,
+        };
       return {
         fragment: {
           argumentDefinitions: e,
@@ -691,15 +698,7 @@ __d(
                                             u,
                                             {
                                               kind: "InlineFragment",
-                                              selections: [
-                                                {
-                                                  alias: null,
-                                                  args: null,
-                                                  kind: "ScalarField",
-                                                  name: "block_type",
-                                                  storageKey: null,
-                                                },
-                                              ],
+                                              selections: [m],
                                               type: "MAIBATextEntityDataInlineBlock",
                                               abstractKey: null,
                                             },
@@ -900,6 +899,33 @@ __d(
                                           ],
                                           storageKey:
                                             'data(supported:"4qlxbD")',
+                                        },
+                                        {
+                                          alias: "lwi_inline_block",
+                                          args: null,
+                                          concreteType: null,
+                                          kind: "LinkedField",
+                                          name: "data",
+                                          plural: !1,
+                                          selections: [
+                                            u,
+                                            {
+                                              kind: "InlineFragment",
+                                              selections: [
+                                                m,
+                                                {
+                                                  alias: null,
+                                                  args: null,
+                                                  kind: "ScalarField",
+                                                  name: "properties_json",
+                                                  storageKey: null,
+                                                },
+                                              ],
+                                              type: "MAIBATextEntityDataInlineBlock",
+                                              abstractKey: null,
+                                            },
+                                          ],
+                                          storageKey: null,
                                         },
                                       ],
                                       storageKey: null,

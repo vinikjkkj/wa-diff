@@ -38,9 +38,10 @@ __d(
         l = a ? { msg: e } : { msg: e, receiptInfo: i };
       return { written: r.addMessages([l], !1) };
     }
-    async function d(t, a) {
+    async function d(t, a, i) {
       if (
-        (t.offline == null &&
+        (i === void 0 && (i = !1),
+        t.offline == null &&
           o("WALogger")
             .LOG(
               e ||
@@ -54,20 +55,20 @@ __d(
         !t.isHsm && a.highlyStructuredMessage)
       )
         throw new (o("WAWebHandleMsgCommon").HsmMismatchError)();
-      var i = null;
+      var l = null;
       if (!(await o("WAWebHandleMsgValidate").isFromKnownDevice(t.author))) {
-        var l = o("WAWebWidFactory").asUserWidOrThrow(t.author);
+        var u = o("WAWebWidFactory").asUserWidOrThrow(t.author);
         throw (
           t.offline == null
             ? o("WAWebSyncDeviceAdvDeviceListJob").syncDeviceListJob(
-                [l],
+                [u],
                 null,
                 null,
               )
             : o(
                 "WAWebOfflineDeviceCache",
               ).OfflinePendingDeviceCache.addOfflinePendingDevice(
-                String(l),
+                String(u),
                 null,
               ),
           new (o("WAWebHandleMsgError").UnknownDeviceMessageError)(
@@ -77,21 +78,23 @@ __d(
           )
         );
       }
-      var u = a.messageContextInfo;
-      if (u) {
-        i = t.chat.isUser()
+      var c = a.messageContextInfo;
+      if (c) {
+        l = t.chat.isUser()
           ? await o("WAWebIcdcHandlerApi").handleHostedIcdcMetadataInline(
               t.chat,
               t.author,
-              u,
+              c,
             )
           : null;
-        var c =
+        var d =
           n("cr:402") == null
             ? void 0
-            : n("cr:402").monitorAeaMessageGossip(t, u);
-        if (c != null) {
-          var d = c.catch(function (e) {
+            : n("cr:402").monitorAeaMessageGossip(t, c, {
+                signalSaveFollows: i,
+              });
+        if (d != null) {
+          var m = d.catch(function (e) {
             o("WALogger")
               .WARN(
                 s ||
@@ -102,15 +105,15 @@ __d(
               .catching(r("getErrorSafe")(e))
               .sendLogs("aea-message-gossip-fail");
           });
-          t.offline != null && (await d);
+          t.offline != null && (await m);
         }
         o("WAWebIcdcHandlerApi").handleICDCData(
           t.author,
           t.chat.isUser() ? t.chat : null,
-          u,
+          c,
         );
       }
-      return i;
+      return l;
     }
     async function m(e) {
       var t = e.messageWriter,

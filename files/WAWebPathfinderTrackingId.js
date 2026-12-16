@@ -7,6 +7,7 @@ __d(
       CHAT_BAR_QUOTED_PREVIEW: "ChatBar_QuotedPreview",
       CHAT_COMPOSER_INPUT: "chat_composer_input",
       DISAPPEARING_MESSAGES_SETTING: "disappearing_messages_setting",
+      MESSAGE_BUBBLE_QUOTED_PREVIEW: "MessageBubble_QuotedPreview",
       MESSAGE_SEND_OUTGOING: "MessageSend_Outgoing",
       SHARE_BUTTON: "share_button",
       STATUS_REPLY_BUTTON: "status_reply_button",

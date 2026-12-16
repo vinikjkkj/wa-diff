@@ -93,7 +93,8 @@ __d(
     ((l.getServiceSummary = u),
       (l.getShortLengthText = c),
       (l.getLocationTypeText = d),
-      (l.getTimezoneLabel = m));
+      (l.getTimezoneLabel = m),
+      (l.getDayRunText = g));
   },
   226,
 );

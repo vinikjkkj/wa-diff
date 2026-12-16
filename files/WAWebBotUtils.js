@@ -2,6 +2,7 @@ __d(
   "WAWebBotUtils",
   [
     "WALogger",
+    "WAWebBotMaibaConstants",
     "WAWebBotTypes",
     "WAWebDebugHiddenBotChats",
     "WAWebMsgKey",
@@ -19,7 +20,9 @@ __d(
       m = s.createUserWidOrThrow("718584497008509@bot"),
       p = s.createUserWidOrThrow("1273596044787272@bot"),
       _ = s.createUserWidOrThrow("1807055946647697@bot"),
-      f = s.createUserWidOrThrow("1807055946647698@bot"),
+      f = s.createUserWidOrThrow(
+        o("WAWebBotMaibaConstants").MAIBA_AI_HUB_FBID_USER + "@bot",
+      ),
       g = s.createUserWidOrThrow("165332417282214@lid"),
       h = s.createUserWidOrThrow("2942131436135992@bot"),
       y = s.createUserWidOrThrow("867051314767696555@bot"),

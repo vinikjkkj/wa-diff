@@ -46,7 +46,7 @@ __d(
       _ = new (o(
         "WAWebVoipBackgroundSegmentationCadence",
       ).WAWebVoipBackgroundSegmentationCadence)(),
-      f = D(0),
+      f = x(0),
       g = 0,
       h = o("WAWebVoipBackgroundBlurStrength").getBlurLevelStrength(
         o("WAWebVoipBackgroundBlurLevel").DEFAULT_BACKGROUND_BLUR_LEVEL,
@@ -60,12 +60,12 @@ __d(
             "WAWebVoipVideoEffectsWorkerMessageTypes",
           ).parseMainToWorkerMessage(e.data);
           if (t == null) {
-            w(e.data);
+            A(e.data);
             return;
           }
           if (t.type === "init") C++;
           else if (t.type === "processFrame" && (m == null || C > 0)) {
-            M(t.id, t.frame, "video effects: not initialized");
+            w(t.id, t.frame, "video effects: not initialized");
             return;
           }
           y = y
@@ -73,29 +73,42 @@ __d(
               return v(t);
             })
             .catch(function (e) {
-              W("error", "video effects: " + t.type + " failed: " + String(e));
+              q("error", "video effects: " + t.type + " failed: " + String(e));
             });
         }
       }),
-        q({ type: "ready" }));
+        U({ type: "ready" }));
     }
     function v(e) {
       var t;
       switch (e.type) {
         case "init":
-          return R(e.assets);
+          return L(e.assets);
         case "processFrame":
-          return I(e.id, e.frame);
+          return T(e.id, e.frame);
         case "setEffect":
-          return (S(e.effect), Promise.resolve());
+          return (R(e.effect), Promise.resolve());
         case "setImageBlur":
           return (
             (t = m) == null || t.compositor.setImageBlur(e.strength),
             Promise.resolve()
           );
+        case "setModelSize":
+          return (S(e.shortSide), Promise.resolve());
       }
     }
     function S(e) {
+      var t = m;
+      if (!(t == null || t.shortSide <= e)) {
+        N(d.performance.now());
+        var n =
+          e < o("WAWebVoipBackgroundSegmentationSize").FULL_SHORT_SIDE &&
+          (t.boxInput || I(t.compositor));
+        ((m = babelHelpers.extends({}, t, { boxInput: n, shortSide: e })),
+          q("log", "video effects: stepped model size down to " + e + " px"));
+      }
+    }
+    function R(e) {
       if (e.kind === "blur") {
         var t;
         ((h = e.strength),
@@ -106,7 +119,7 @@ __d(
         var n,
           r = (n = m) == null ? void 0 : n.compositor;
         if (r == null) {
-          W(
+          q(
             "warn",
             "video effects: dropped a background image sent before init",
           );
@@ -122,16 +135,16 @@ __d(
         for (var o of e.tiles) o.close();
       }
     }
-    async function R(e) {
+    async function L(e) {
       try {
-        await L(e);
+        await E(e);
       } finally {
         C--;
       }
     }
-    async function L(t) {
+    async function E(t) {
       var n = d.performance.now();
-      A();
+      F();
       var a = {};
       try {
         if (!("OffscreenCanvas" in d) || !("VideoFrame" in d))
@@ -146,7 +159,7 @@ __d(
         ((a.canvas = i),
           (p = i),
           i.addEventListener("webglcontextlost", function () {
-            p === i && q({ type: "contextLost" });
+            p === i && U({ type: "contextLost" });
           }));
         var l = i.getContext("webgl2", e);
         if (l == null)
@@ -154,7 +167,7 @@ __d(
             unsupportedCause: "no_webgl2",
           });
         a.gl = l;
-        var _ = B(l);
+        var _ = W(l);
         if (s.test(_)) throw new c("software_gpu", _);
         var f = new (o(
           "WAWebVoipVideoEffectsCompositor",
@@ -163,7 +176,7 @@ __d(
         var g = await o(
           "WAWebVoipBackgroundSegmenter",
         ).WAWebVoipBackgroundSegmenter.create(t, function (e) {
-          return W("warn", "segmentation runtime: " + e);
+          return q("warn", "segmentation runtime: " + e);
         });
         a.segmenter = g;
         var y = o("WAWebVoipBackgroundSegmentationSize").pickSegmentationSize(
@@ -197,15 +210,16 @@ __d(
         ((m = {
           boxInput:
             S < o("WAWebVoipBackgroundSegmentationSize").FULL_SHORT_SIDE &&
-            k(f),
+            I(f),
           canvas: i,
           compositor: f,
           gl: l,
           segmenter: g,
           shortSide: S,
         }),
-          q({
+          U({
             type: "initDone",
+            canStepDown: !0,
             fullSizeMs: b,
             gpu: _,
             initMs: d.performance.now() - n,
@@ -213,10 +227,10 @@ __d(
             shortSide: S,
           }));
       } catch (e) {
-        (F(a),
-          q(
+        (O(a),
+          U(
             e instanceof c
-              ? E(e)
+              ? k(e)
               : {
                   type: "initFailed",
                   reason: "error",
@@ -225,7 +239,7 @@ __d(
           ));
       }
     }
-    function E(e) {
+    function k(e) {
       var t = e.detail,
         n = e.fullSizeMs,
         r = e.reason,
@@ -236,12 +250,12 @@ __d(
           ? { type: "initFailed", reason: r, detail: t, unsupportedCause: o }
           : { type: "initFailed", reason: r, detail: t };
     }
-    function k(e) {
+    function I(e) {
       try {
         return (e.prepareModelInputBox(), !0);
       } catch (e) {
         return (
-          W(
+          q(
             "warn",
             "video effects: the model's input is shrunk without a box: " +
               String(e),
@@ -250,7 +264,7 @@ __d(
         );
       }
     }
-    async function I(e, t) {
+    async function T(e, t) {
       var n = m,
         o = d.performance.now(),
         a = null;
@@ -266,9 +280,9 @@ __d(
         var p = t.displayWidth,
           f = t.displayHeight,
           g = _.startFrame(o);
-        g === "fresh" && (s.dropMask(), c.resetTracking(), $(o));
+        g === "fresh" && (s.dropMask(), c.resetTracking(), P(o));
         var h = g !== "reuse" || !s.hasMaskFor(p, f);
-        if ((s.setFrame(t), h && T(n, p, f), !s.hasMaskFor(p, f)))
+        if ((s.setFrame(t), h && D(n, p, f), !s.hasMaskFor(p, f)))
           throw r("err")("video effects: no person mask for this frame");
         s.render();
         var y = new VideoFrame(l, {
@@ -278,7 +292,7 @@ __d(
         a = y;
         var C = d.performance.now(),
           b = _.finishFrame(C, h);
-        (q(
+        (U(
           {
             type: "frameProcessed",
             id: e,
@@ -289,17 +303,17 @@ __d(
           [y],
         ),
           (a = null),
-          b != null && N(b),
-          x(C));
+          b != null && M(b),
+          $(C));
       } catch (t) {
         var v;
         ((v = a) == null || v.close(),
-          q({ type: "frameFailed", id: e, detail: String(t) }));
+          U({ type: "frameFailed", id: e, detail: String(t) }));
       } finally {
         t.close();
       }
     }
-    function T(e, t, n) {
+    function D(e, t, n) {
       var r = e.boxInput,
         a = e.compositor,
         i = e.segmenter,
@@ -329,7 +343,7 @@ __d(
         (g.maxModelMs = Math.max(g.maxModelMs, h)),
         (g.maskMs += d.performance.now() - _));
     }
-    function D(e) {
+    function x(e) {
       return {
         frames: 0,
         framing: null,
@@ -340,17 +354,17 @@ __d(
         sinceMs: e,
       };
     }
-    function x(e) {
+    function $(e) {
       var t = f,
         n = t.sinceMs;
       e - n >=
         o("WAWebVoipVideoEffectsFrameStats").getSummaryIntervalMs(n - g) &&
-        P(e);
-    }
-    function $(e) {
-      (P(e), (g = e));
+        N(e);
     }
     function P(e) {
+      (N(e), (g = e));
+    }
+    function N(e) {
       var t = f,
         n = t.frames,
         r = t.framing,
@@ -358,11 +372,11 @@ __d(
         a = t.maxModelMs,
         i = t.modelMs,
         l = t.readMs;
-      if (((f = D(e)), !(n === 0 || r == null))) {
+      if (((f = x(e)), !(n === 0 || r == null))) {
         var s = function (t) {
           return (t / n).toFixed(1);
         };
-        W(
+        q(
           "log",
           "video effects: segmented " +
             n +
@@ -386,7 +400,7 @@ __d(
         );
       }
     }
-    function N(e) {
+    function M(e) {
       var t = e.averageMs,
         n = e.budgetMs,
         r = e.reusedMs,
@@ -395,7 +409,7 @@ __d(
         i = function (t) {
           return t.toFixed(1);
         };
-      W(
+      q(
         "log",
         "video effects: segmenting " +
           (a === 1 ? "every frame" : "1 in " + a + " frames") +
@@ -410,14 +424,14 @@ __d(
           " ms budget",
       );
     }
-    function M(e, t, n) {
-      (t.close(), q({ type: "frameFailed", id: e, detail: n }));
+    function w(e, t, n) {
+      (t.close(), U({ type: "frameFailed", id: e, detail: n }));
     }
-    function w(e) {
+    function A(e) {
       (o("WAWebVoipVideoEffectsWorkerMessageTypes").closeDroppedMessage(e),
-        W("error", "video effects: dropped a malformed message"));
+        q("error", "video effects: dropped a malformed message"));
     }
-    function A() {
+    function F() {
       var e = m;
       if (
         ((m = null),
@@ -425,27 +439,27 @@ __d(
           "WAWebVoipBackgroundSegmentationCadence",
         ).WAWebVoipBackgroundSegmentationCadence)()),
         (g = d.performance.now()),
-        (f = D(g)),
+        (f = x(g)),
         e != null)
       ) {
         var t = e.canvas,
           n = e.compositor,
           r = e.gl,
           a = e.segmenter;
-        F({ canvas: t, compositor: n, gl: r, segmenter: a });
+        O({ canvas: t, compositor: n, gl: r, segmenter: a });
       }
     }
-    function F(e) {
+    function O(e) {
       (e.canvas != null && p === e.canvas && (p = null),
-        O("segmenter", function () {
+        B("segmenter", function () {
           var t;
           return (t = e.segmenter) == null ? void 0 : t.close();
         }),
-        O("compositor", function () {
+        B("compositor", function () {
           var t;
           return (t = e.compositor) == null ? void 0 : t.dispose();
         }),
-        O("context", function () {
+        B("context", function () {
           var t;
           return (t = e.gl) == null ||
             (t = t.getExtension("WEBGL_lose_context")) == null
@@ -453,22 +467,22 @@ __d(
             : t.loseContext();
         }));
     }
-    function O(e, t) {
+    function B(e, t) {
       try {
         t();
       } catch (t) {
-        W("warn", "video effects: releasing " + e + " failed: " + String(t));
+        q("warn", "video effects: releasing " + e + " failed: " + String(t));
       }
     }
-    function B(e) {
+    function W(e) {
       var t = e.getExtension("WEBGL_debug_renderer_info"),
         n = e.getParameter(t != null ? t.UNMASKED_RENDERER_WEBGL : e.RENDERER);
       return typeof n == "string" ? n : "unknown";
     }
-    function W(e, t) {
-      q({ type: "log", level: e, message: t });
-    }
     function q(e, t) {
+      U({ type: "log", level: e, message: t });
+    }
+    function U(e, t) {
       d.postMessage(e, t != null ? t : []);
     }
     l.default = b;

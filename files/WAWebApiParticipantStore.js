@@ -10,8 +10,11 @@ __d(
     "WAWebCurrentUser",
     "WAWebGroupConstants",
     "WAWebModelStorageUtils",
+    "WAWebPostSenderKeyExpiredMetric",
     "WAWebSchemaParticipant",
+    "WAWebSenderKeyRotationGating",
     "WAWebUserUtils",
+    "WAWebWamEnumExpiryReason",
     "WAWebWamGroupMetricCache",
     "WAWebWidFactory",
     "isStringNullOrEmpty",
@@ -38,21 +41,61 @@ __d(
     async function p(e) {
       var t = e.toString(),
         n = await o("WAWebSchemaParticipant").getParticipantTable().get(t);
-      return _(e, n);
+      return y(e, n);
     }
-    async function _(t, n) {
-      var r = [],
-        a = [];
-      if (!n) return { skDistribList: r, skList: a, rotateKey: !1 };
-      var i = n == null ? void 0 : n.participants,
-        l = n.rotateKey,
-        c = n.senderKey,
-        d = 0,
-        m = [],
-        p = new Set();
+    function _(e) {
+      var t = e.senderKey,
+        n = e.unackedSenderKeyHolders;
+      if (n == null) return !0;
+      for (var r of n) if (!h(t, r)) return !0;
+      return !1;
+    }
+    function f(e, t) {
+      var n = e.unackedSenderKeyHolders;
+      return n != null && h(n, t);
+    }
+    function g(e, t) {
+      var n = e.unackedSenderKeyHolders;
+      if (t.length === 0) return n;
       if (
-        (c.forEach(function (t, n) {
-          var i;
+        !(
+          !o(
+            "WAWebSenderKeyRotationGating",
+          ).isSenderKeyDistributionRecordEnabled() || n == null
+        )
+      ) {
+        var r = new Set(n);
+        return (
+          t.forEach(function (e) {
+            return r.add(e);
+          }),
+          r
+        );
+      }
+    }
+    function h(e, t) {
+      if (e.has(t)) return !0;
+      var n = o("WAWebWidFactory").createWid(t),
+        r = n.isUser()
+          ? o("WAWebApiContact").getAlternateDeviceWid(
+              o("WAWebWidFactory").createDeviceWidFromWidOrThrow(n),
+            )
+          : null;
+      return r != null && e.has(String(r));
+    }
+    async function y(t, n, r) {
+      var a = [],
+        i = [];
+      if (!n) return { skDistribList: a, skList: i, rotateKey: !1 };
+      var l = n == null ? void 0 : n.participants,
+        c = n.rotateKey,
+        d = n.senderKey,
+        m = 0,
+        p = [],
+        f = new Set();
+      if (
+        (d.forEach(function (t, n) {
+          var r;
           if (!n.includes("hosted")) {
             var l = o("WAWebWidFactory").createWid(n);
             try {
@@ -65,16 +108,16 @@ __d(
                   ])),
               );
             }
-            p = p.add(n);
+            f = f.add(n);
             var s = o("WAWebWidFactory").asUserWidOrThrow(l),
-              u = (i = c.get(s.toString())) != null ? i : !1;
+              u = (r = d.get(s.toString())) != null ? r : !1;
             t && u
-              ? a.push(l)
-              : (r.push(l),
-                l.isCompanion() && t && !u && (m.length < 3 && m.push(n), d++));
+              ? i.push(l)
+              : (a.push(l),
+                l.isCompanion() && t && !u && (p.length < 3 && p.push(n), m++));
           }
         }),
-        d > 0 &&
+        m > 0 &&
           o("WALogger").WARN(
             s ||
               (s = babelHelpers.taggedTemplateLiteralLoose([
@@ -82,15 +125,15 @@ __d(
                 " added, primary missing key => ",
                 "",
               ])),
-            d,
             m,
+            p,
           ),
         o("WAWebCurrentUser").isEmployee())
       ) {
-        var _ = i.filter(function (e) {
-          return !p.has(e);
+        var g = l.filter(function (e) {
+          return !f.has(e);
         });
-        _.length > 0 &&
+        g.length > 0 &&
           o("WALogger").LOG(
             u ||
               (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -98,19 +141,19 @@ __d(
                 ": ",
                 "",
               ])),
-            _.length,
-            _.join(),
+            g.length,
+            g.join(),
           );
       }
       return (
-        await C(t, c.size),
+        await x(t, d.size),
         o("WAWebWamGroupMetricCache").cacheGroupMetrics(n),
-        l
-          ? { skDistribList: [].concat(r, a), skList: [], rotateKey: l }
-          : { skDistribList: r, skList: a, rotateKey: l }
+        c || ((r == null ? void 0 : r.rotateOnStaleHolder) === !0 && _(n))
+          ? { skDistribList: [].concat(a, i), skList: [], rotateKey: !0 }
+          : { skDistribList: a, skList: i, rotateKey: c }
       );
     }
-    function f(e, t) {
+    function C(e, t) {
       var n = e.toString();
       return o("WAWebModelStorageUtils")
         .getStorage()
@@ -130,12 +173,12 @@ __d(
               );
               return;
             }
-            await r.createOrReplace(y(a, t, !0));
+            await r.createOrReplace(T(a, t, !0));
           },
           "markHasSenderKey",
         );
     }
-    function g(e, t) {
+    function b(e, t) {
       var n = e.toString();
       return o("WAWebModelStorageUtils")
         .getStorage()
@@ -155,12 +198,107 @@ __d(
               );
               return;
             }
-            await r.createOrReplace(y(a, t, !1));
+            await r.createOrReplace(T(a, t, !1));
           },
           "markForgetSenderKey",
         );
     }
-    function h(e) {
+    function v(e, t) {
+      var n = e.toString();
+      return o("WAWebModelStorageUtils")
+        .getStorage()
+        .lock(
+          ["participant"],
+          async function (e) {
+            var r = e[0],
+              o = await r.get(n);
+            if ((o == null ? void 0 : o.unackedSenderKeyHolders) != null) {
+              var a = new Set(o.unackedSenderKeyHolders);
+              (t.forEach(function (e) {
+                return a.add(String(e));
+              }),
+                a.size !== o.unackedSenderKeyHolders.size &&
+                  (await r.createOrReplace(
+                    babelHelpers.extends({}, o, { unackedSenderKeyHolders: a }),
+                  )));
+            }
+          },
+          "recordSenderKeyDistribution",
+        );
+    }
+    function S(e, t) {
+      return e == null || e.unackedSenderKeyHolders == null
+        ? !0
+        : t.some(function (t) {
+            var n = String(t);
+            return f(e, n) || e.senderKey.get(n) === !0;
+          });
+    }
+    async function R(e, t) {
+      var n = await o("WAWebSchemaParticipant")
+        .getParticipantTable()
+        .get(e.toString());
+      return (n == null ? void 0 : n.rotateKey) === !0
+        ? "pending"
+        : S(n, t)
+          ? "held"
+          : null;
+    }
+    function L(e, t, n) {
+      n === void 0 && (n = !1);
+      var r = e.toString();
+      return o("WAWebModelStorageUtils")
+        .getStorage()
+        .lock(
+          ["participant"],
+          async function (e) {
+            var a = e[0],
+              i = await a.get(r);
+            if (!(i == null || i.rotateKey || !S(i, t))) {
+              if (n) {
+                await a.createOrReplace(
+                  babelHelpers.extends({}, i, {
+                    unackedSenderKeyHolders: void 0,
+                  }),
+                );
+                return;
+              }
+              (await a.createOrReplace(
+                babelHelpers.extends({}, i, { rotateKey: !0 }),
+              ),
+                o("WAWebPostSenderKeyExpiredMetric").postSenderKeyExpiredMetric(
+                  {
+                    chatId: r,
+                    deviceCount: i.senderKey.size,
+                    expiryReason: o("WAWebWamEnumExpiryReason").EXPIRY_REASON
+                      .IDENTITY_CHANGE,
+                  },
+                ));
+            }
+          },
+          "rotateIfSenderKeyHolder",
+        );
+    }
+    function E(e) {
+      var t = e.toString();
+      return o("WAWebModelStorageUtils")
+        .getStorage()
+        .lock(
+          ["participant"],
+          async function (e) {
+            var n = e[0],
+              r = await n.get(t);
+            (r == null ? void 0 : r.unackedSenderKeyHolders) != null &&
+              (await n.createOrReplace(
+                babelHelpers.extends({}, r, {
+                  unackedSenderKeyHolders: void 0,
+                }),
+              ));
+          },
+          "forgetSenderKeyDistribution",
+        );
+    }
+    function k(e) {
       var t = e.toString();
       return o("WAWebModelStorageUtils")
         .getStorage()
@@ -182,17 +320,46 @@ __d(
           "consumeGroupRotateKey",
         );
     }
-    function y(e, t, n) {
+    function I(e) {
+      var t = e.toString();
+      return o("WAWebModelStorageUtils")
+        .getStorage()
+        .lock(
+          ["participant"],
+          async function (e) {
+            var n = e[0],
+              r = await n.get(t);
+            if (r) {
+              var o = new Map();
+              (r.senderKey.forEach(function (e, t) {
+                return o.set(t, !1);
+              }),
+                await n.createOrReplace(
+                  babelHelpers.extends({}, r, {
+                    senderKey: o,
+                    rotateKey: !1,
+                    unackedSenderKeyHolders: new Set(),
+                  }),
+                ));
+            }
+          },
+          "resetGroupSenderKeyRecords",
+        );
+    }
+    function T(e, t, n) {
       var r = new Map(e.senderKey),
         a = o("WAWebABProps").getABPropConfigValue(
           "web_sender_key_rotation_fix_enabled",
         ),
-        i = a && e.rotateKey;
+        i = a && e.rotateKey,
+        l = [];
       return (
         t.forEach(function (e) {
           if (!o("WAWebUserUtils").isMeDevice(e)) {
             var t = String(e);
-            r.has(t) ? r.set(t, n) : (!e.isLid() || (a && n)) && (i = !0);
+            r.has(t)
+              ? (r.set(t, n), l.push(t))
+              : (!e.isLid() || (a && n)) && (i = !0);
           }
         }),
         {
@@ -204,16 +371,35 @@ __d(
           superAdmins: e.superAdmins,
           rotateKey: i,
           deviceSyncComplete: e.deviceSyncComplete,
+          unackedSenderKeyHolders: n ? D(e, l) : g(e, l),
         }
       );
     }
-    function C(e, t) {
+    function D(e, t) {
+      var n = e.unackedSenderKeyHolders;
+      if (
+        n == null ||
+        t.length === 0 ||
+        !o(
+          "WAWebSenderKeyRotationGating",
+        ).isSenderKeyDistributionRecordEnabled()
+      )
+        return n;
+      var r = new Set(n);
+      return (
+        t.forEach(function (e) {
+          return r.delete(e);
+        }),
+        r
+      );
+    }
+    function x(e, t) {
       return o("WAWebBackendApi").frontendSendAndReceive(
         "updateCachedDeviceCount",
         { groupWid: e, deviceCount: t },
       );
     }
-    function b(e, t, n) {
+    function $(e, t, n) {
       if (n !== "add") return t;
       var a = new Set(
         t.map(function (e) {
@@ -233,7 +419,7 @@ __d(
       });
       return i;
     }
-    async function v(e, t) {
+    async function P(e, t) {
       var n = e.map(function (e) {
           return e.id.toString();
         }),
@@ -255,12 +441,12 @@ __d(
                       leaveReason: n,
                     };
                   })) || [],
-            s = b(i.participants, l, t);
+            s = $(i.participants, l, t);
           return babelHelpers.extends({}, e, { pastParticipants: s });
         });
       return a;
     }
-    function S() {
+    function N() {
       return o("WAWebModelStorageUtils")
         .getStorage()
         .lock(
@@ -293,15 +479,15 @@ __d(
           "pruneExpiredPastParticipants",
         );
     }
-    var R = new Map();
-    function L(e, t) {
-      R.set(e, t);
+    var M = new Map();
+    function w(e, t) {
+      M.set(e, t);
     }
-    function E(e) {
-      e != null ? R.delete(e) : R.clear();
+    function A(e) {
+      e != null ? M.delete(e) : M.clear();
     }
-    async function k(e) {
-      var t = R.get(e);
+    async function F(e) {
+      var t = M.get(e);
       if (t == null) {
         var n = await o("WAWebSchemaParticipant").getParticipantTable().get(e),
           r =
@@ -310,21 +496,29 @@ __d(
             n.admins.some(function (e) {
               return o("WAWebUserUtils").isSerializedWidMe(e);
             });
-        return (R.set(e, r), r);
+        return (M.set(e, r), r);
       }
       return t;
     }
     ((l.GroupUnSyncedError = m),
       (l.getGroupSenderKeyList = p),
-      (l.getGroupSenderKeyListFromParticipantRecord = _),
-      (l.markHasSenderKey = f),
-      (l.markForgetSenderKey = g),
-      (l.consumeGroupRotateKey = h),
-      (l.injectPastParticipantsFromDB = v),
-      (l.pruneExpiredPastParticipants = S),
-      (l.setAdminshipCache = L),
-      (l.clearAdminshipCache = E),
-      (l.isCurrentUserGroupAdmin = k));
+      (l.hasStaleSenderKeyHolder = _),
+      (l.isUnackedSenderKeyHolder = f),
+      (l.addUnackedSenderKeyHolders = g),
+      (l.getGroupSenderKeyListFromParticipantRecord = y),
+      (l.markHasSenderKey = C),
+      (l.markForgetSenderKey = b),
+      (l.recordSenderKeyDistribution = v),
+      (l.getSenderKeyRotationNeed = R),
+      (l.rotateIfSenderKeyHolder = L),
+      (l.forgetSenderKeyDistribution = E),
+      (l.consumeGroupRotateKey = k),
+      (l.resetGroupSenderKeyRecords = I),
+      (l.injectPastParticipantsFromDB = P),
+      (l.pruneExpiredPastParticipants = N),
+      (l.setAdminshipCache = w),
+      (l.clearAdminshipCache = A),
+      (l.isCurrentUserGroupAdmin = F));
   },
   98,
 );

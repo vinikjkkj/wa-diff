@@ -70,10 +70,10 @@ __d(
                         e.length,
                     );
                   })();
-      return t != null ? t : v(e) == null ? N(e) : null;
+      return t != null ? t : v(e) == null ? M(e) : null;
     }
     function v(e) {
-      var t = N(e);
+      var t = M(e);
       return t == null || t < g ? "too_short" : t > h ? "too_long" : null;
     }
     function S(e) {
@@ -87,7 +87,7 @@ __d(
     }
     function L(e) {
       return e.week.every(function (e) {
-        return w(e) && k(e) == null;
+        return A(e) && k(e) == null;
       });
     }
     function E(e) {
@@ -128,10 +128,10 @@ __d(
         : { isOpen: !0, sets: e.sets.length > 0 ? e.sets : [y] };
     }
     function D(e) {
-      return e.isOpen && e.sets.length < c && A(e) <= _;
+      return e.isOpen && e.sets.length < c && F(e) <= _;
     }
     function x(e) {
-      var t = Math.min(A(e) + 60, _),
+      var t = Math.min(F(e) + 60, _),
         n = Math.min(t + 60, f);
       return babelHelpers.extends({}, e, {
         sets: [].concat(e.sets, [{ startTimeInMin: t, endTimeInMin: n }]),
@@ -148,23 +148,13 @@ __d(
             locationTypes: [e.locationType],
             location: e.locationType === "IN_PERSON" ? e.address.trim() : null,
             customLocationText: null,
-            availability: e.week.flatMap(function (e, t) {
-              return e.isOpen
-                ? e.sets.map(function (e) {
-                    return {
-                      dayOfWeek: t + 1,
-                      startTimeInMin: e.startTimeInMin,
-                      endTimeInMin: e.endTimeInMin,
-                    };
-                  })
-                : [];
-            }),
+            availability: P(e.week),
             timezoneId: t,
             bookingFormFields: [
-              { label: F(), isEnabled: !0, key: "phone_number" },
-              { label: O(), isEnabled: e.askName, key: "name" },
-              { label: B(), isEnabled: e.askEmail, key: "email" },
-              { label: W(), isEnabled: e.askAddress, key: "address" },
+              { label: B(), isEnabled: !0, key: "phone_number" },
+              { label: W(), isEnabled: e.askName, key: "name" },
+              { label: q(), isEnabled: e.askEmail, key: "email" },
+              { label: U(), isEnabled: e.askAddress, key: "address" },
             ].concat(
               e.questions
                 .map(function (e) {
@@ -186,7 +176,20 @@ __d(
             maxAdvanceDays: e.maxAdvanceDays,
           };
     }
-    function P() {
+    function P(e) {
+      return e.flatMap(function (e, t) {
+        return e.isOpen
+          ? e.sets.map(function (e) {
+              return {
+                dayOfWeek: t + 1,
+                startTimeInMin: e.startTimeInMin,
+                endTimeInMin: e.endTimeInMin,
+              };
+            })
+          : [];
+      });
+    }
+    function N() {
       try {
         var e = Intl.DateTimeFormat().resolvedOptions().timeZone;
         return e == null || e === "" ? "UTC" : e;
@@ -194,16 +197,16 @@ __d(
         return "UTC";
       }
     }
-    function N(e) {
-      var t = M(e.customHours),
-        n = M(e.customMinutes);
+    function M(e) {
+      var t = w(e.customHours),
+        n = w(e.customMinutes);
       return t == null || n == null ? null : t * 60 + n;
     }
-    function M(e) {
+    function w(e) {
       var t = e.trim();
       return t === "" ? 0 : /^\d+$/.test(t) ? Number(t) : null;
     }
-    function w(e) {
+    function A(e) {
       return e.isOpen
         ? e.sets.length > 0 &&
             e.sets.length <= c &&
@@ -216,7 +219,7 @@ __d(
             })
         : !0;
     }
-    function A(e) {
+    function F(e) {
       var t, n;
       return (t =
         (n = e.sets[e.sets.length - 1]) == null ? void 0 : n.endTimeInMin) !=
@@ -224,16 +227,32 @@ __d(
         ? t
         : y.startTimeInMin;
     }
-    function F() {
-      return r("fbs")._(/*BTDS*/ "").toString();
-    }
-    function O() {
-      return r("fbs")._(/*BTDS*/ "").toString();
+    function O(e) {
+      return e === "phone_number"
+        ? B()
+        : e === "name"
+          ? W()
+          : e === "email"
+            ? q()
+            : e === "address"
+              ? U()
+              : (function () {
+                  throw Error(
+                    "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                      e,
+                  );
+                })();
     }
     function B() {
       return r("fbs")._(/*BTDS*/ "").toString();
     }
     function W() {
+      return r("fbs")._(/*BTDS*/ "").toString();
+    }
+    function q() {
+      return r("fbs")._(/*BTDS*/ "").toString();
+    }
+    function U() {
       return r("fbs")._(/*BTDS*/ "").toString();
     }
     ((l.SERVICE_COLORS = e),
@@ -258,7 +277,9 @@ __d(
       (l.canAddHoursSet = D),
       (l.addHoursSet = x),
       (l.toServiceDraft = $),
-      (l.getBrowserTimezoneId = P));
+      (l.toAvailability = P),
+      (l.getBrowserTimezoneId = N),
+      (l.getBuiltInFieldLabel = O));
   },
   226,
 );

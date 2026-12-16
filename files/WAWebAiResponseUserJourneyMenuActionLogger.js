@@ -15,22 +15,31 @@ __d(
         "WAWebAiResponseUserJourneyMenuActionLoggerImpl",
       ).__setRef("WAWebAiResponseUserJourneyMenuActionLogger");
     function u(e, t) {
-      m([t], function (n) {
+      p([t], function (n) {
         return n.logAiResponseMenuAction({ action: e, response: t });
       });
     }
     function c(e, t) {
-      m(t, function (t, n) {
+      p(t, function (t, n) {
         return t.logAiResponseMenuActions({ action: e, responses: n });
       });
     }
     function d(e, t) {
+      t.length !== 0 &&
+        p(e, function (e, n) {
+          return e.logAiResponseForwardSuccess({
+            destinationChatIds: t,
+            responses: n,
+          });
+        });
+    }
+    function m(e, t) {
       e !== o("WAWebSendReactionsTrayConstants").MORE_REACTIONS &&
-        m([t], function (n) {
+        p([t], function (n) {
           return n.logAiResponseReaction({ emoji: e, response: t });
         });
     }
-    function m(t, n) {
+    function p(t, n) {
       if (!o("WAWebBotBaseGating").isAiResponseLoggingKilled()) {
         var a = t.filter(o("WAWebMsgGetters").getIsMetaBotResponse);
         a.length !== 0 &&
@@ -54,7 +63,8 @@ __d(
     }
     ((l.logAiResponseMenuActionTap = u),
       (l.logAiResponseMenuActionTaps = c),
-      (l.logAiResponseReactionTap = d));
+      (l.logAiResponseForwardSuccess = d),
+      (l.logAiResponseReactionTap = m));
   },
   98,
 );

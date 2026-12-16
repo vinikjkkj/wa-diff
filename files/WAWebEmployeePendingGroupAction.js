@@ -506,7 +506,10 @@ __d(
               initialEphemeralDuration: o(
                 "WAWebEmployeePendingGroupDirectCreate",
               ).MEETING_GROUP_EPHEMERAL_DURATION,
-              initialParticipants: r,
+              initialParticipantIds: r.map(function (e) {
+                var t = e.id;
+                return t;
+              }),
               initialSubject: e,
               isSubFlow: !1,
               onCreateGroup: c,

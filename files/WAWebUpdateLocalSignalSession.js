@@ -1,34 +1,43 @@
 __d(
   "WAWebUpdateLocalSignalSession",
   [
+    "WAJids",
     "WALogger",
     "WAWebApiParticipantStore",
     "WAWebBroadcastSenderKeyManager",
     "WAWebChatCollection",
     "WAWebDeleteRetrySessions",
+    "WAWebIdentityChangeApiWorkerCompatible",
     "WAWebProcessRetryKeyBundle",
+    "WAWebSenderKeyRotationGating",
     "WAWebSessionScope",
     "WAWebSignal",
+    "WAWebSignalCommonUtils",
+    "WAWebSignalProtocolStore",
     "WAWebUserPrefsStatus",
     "WAWebUserUtils",
     "WAWebWidFactory",
     "err",
+    "getErrorSafe",
+    "isStringNullOrEmpty",
   ],
   function (t, n, r, o, a, i, l) {
     var e,
       s,
       u,
-      c = 2;
-    async function d(t, n, a) {
+      c,
+      d,
+      m = 2;
+    async function p(t, n, a) {
       var i = n.from,
         l = n.keyBundle,
-        u = n.offline,
+        c = n.offline,
         d = n.originalMsgId,
-        f = n.participant,
-        g = n.regId,
-        h = n.retryCount,
-        y = f || i,
-        C = a != null ? a : o("WAWebSessionScope").SessionScope.DEFAULT;
+        p = n.participant,
+        h = n.regId,
+        C = n.retryCount,
+        v = p || i,
+        S = a != null ? a : o("WAWebSessionScope").SessionScope.DEFAULT;
       if (
         (o("WALogger").LOG(
           e ||
@@ -38,97 +47,111 @@ __d(
               ", has keyBundle: ",
               "",
             ])),
-          h,
-          u.toString(),
+          C,
+          c.toString(),
           (!!l).toString(),
         ),
         t.isGroup())
       ) {
-        var b = o("WAWebChatCollection").ChatCollection.get(t);
-        b && y && o("WAWebApiParticipantStore").markForgetSenderKey(b.id, [y]);
+        var R = o("WAWebChatCollection").ChatCollection.get(t);
+        R && v && o("WAWebApiParticipantStore").markForgetSenderKey(R.id, [v]);
       }
       (t.isStatus() &&
-        y &&
-        (await o("WAWebUserPrefsStatus").markForgetStatusSenderKey([y])),
+        v &&
+        (await o("WAWebUserPrefsStatus").markForgetStatusSenderKey([v])),
         t.isBroadcastList() &&
-          y &&
+          v &&
           o("WAWebBroadcastSenderKeyManager").markForgetBroadcastSenderKey(
-            o("WAWebWidFactory").createDeviceWidFromWidOrThrow(y),
+            o("WAWebWidFactory").createDeviceWidFromWidOrThrow(v),
             t.toString(),
           ));
-      var v = o("WAWebWidFactory").asUserWidOrThrow(y),
-        S = await o("WAWebSignal").Session.getRemoteRegId(y, C);
-      if (o("WAWebUserUtils").isMeAccount(v) && S !== g)
+      var L = o("WAWebWidFactory").asUserWidOrThrow(v),
+        E = await o("WAWebSignal").Session.getRemoteRegId(v, S);
+      if (o("WAWebUserUtils").isMeAccount(L) && E !== h)
         throw r("err")(
           "updateLocalSignalSession: detect registration Id change remote: " +
-            g +
+            h +
             ", local: " +
-            String(S) +
+            String(E) +
             " for peer device",
         );
-      var R = t.isUser() && !o("WAWebUserUtils").isMeAccount(v),
-        L = m(y, h),
-        E = await p(y, d, C, L),
-        k = E.allowPendingPreKeyReuse,
-        I = E.sessionCleared,
-        T = await o("WAWebProcessRetryKeyBundle").processKeyBundle({
-          allowPendingPreKeyReuse: k,
-          allowPqPendingPreKeyReuse: h <= c,
-          is1on1: R,
+      var k = t.isUser() && !o("WAWebUserUtils").isMeAccount(L),
+        I = _(v, C),
+        T = await f(v, d, S, I),
+        D = T.allowPendingPreKeyReuse,
+        x = T.sessionCleared,
+        $ = await y(v, c && E !== h),
+        P = await o("WAWebProcessRetryKeyBundle").processKeyBundle({
+          allowPendingPreKeyReuse: D,
+          allowPqPendingPreKeyReuse: C <= m,
+          is1on1: k,
           keyBundle: l,
-          offline: u,
-          remoteRegId: g,
-          requester: y,
-          savedRegId: S,
-          sessionScope: C,
+          offline: c,
+          remoteRegId: h,
+          requester: v,
+          savedRegId: E,
+          sessionScope: S,
         });
       if (
-        (T ||
-          (S != null &&
-            S !== g &&
-            (o("WALogger").LOG(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
-                  "updateLocalSignalSession: delete session because reg does not match, saved: ",
-                  ", received: ",
-                  "",
-                ])),
-              S,
-              g,
-            ),
-            await o("WAWebDeleteRetrySessions").deleteRetrySessions(y, {
-              reason: "registration_mismatch",
-            }))),
-        h === c)
+        !P &&
+        (E != null &&
+          E !== h &&
+          (o("WALogger").LOG(
+            s ||
+              (s = babelHelpers.taggedTemplateLiteralLoose([
+                "updateLocalSignalSession: delete session because reg does not match, saved: ",
+                ", received: ",
+                "",
+              ])),
+            E,
+            h,
+          ),
+          await o("WAWebDeleteRetrySessions").deleteRetrySessions(v, {
+            reason: "registration_mismatch",
+          })),
+        $ != null)
       )
-        return o("WAWebSignal").Session.saveSessionBaseKey(y, d, C);
-      if (h > c)
-        return _({
-          keyProcessed: T,
+        try {
+          await b(v, $);
+        } catch (e) {
+          o("WALogger")
+            .ERROR(
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
+                  "updateLocalSignalSession: sender key holder update failed",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("sender-key-holder-update-failed");
+        }
+      if (C === m) return o("WAWebSignal").Session.saveSessionBaseKey(v, d, S);
+      if (C > m)
+        return g({
+          keyProcessed: P,
           originalMsgId: d,
-          requester: y,
-          reusePendingPreKey: L,
-          sessionCleared: I,
-          sessionScope: C,
+          requester: v,
+          reusePendingPreKey: I,
+          sessionCleared: x,
+          sessionScope: S,
         });
     }
-    function m(e, t) {
+    function _(e, t) {
       return (
-        t > c &&
+        t > m &&
         !e.isBot() &&
         !e.isFbidBot() &&
         !e.isHosted() &&
         o("WAWebProcessRetryKeyBundle").isReusePendingPreKeySessionOnRetryOn()
       );
     }
-    async function p(e, t, n, r) {
+    async function f(e, t, n, r) {
       if (!r) return { allowPendingPreKeyReuse: !0, sessionCleared: !1 };
-      var a = await f(e, t, n, !0);
+      var a = await h(e, t, n, !0);
       if (a) return { allowPendingPreKeyReuse: !1, sessionCleared: !0 };
       var i = await o("WAWebSignal").Session.hasSavedBaseKey(e, t, n);
       return { allowPendingPreKeyReuse: i, sessionCleared: !1 };
     }
-    async function _(e) {
+    async function g(e) {
       var t = e.keyProcessed,
         n = e.originalMsgId,
         r = e.requester,
@@ -142,16 +165,16 @@ __d(
           }));
         return;
       }
-      await f(r, n, l, !1);
+      await h(r, n, l, !1);
     }
-    async function f(e, t, n, r) {
+    async function h(e, t, n, r) {
       var a = await (r
         ? o("WAWebSignal").Session.hasSameBaseKey(e, t, n, { useLatest: !0 })
         : o("WAWebSignal").Session.hasSameBaseKey(e, t, n));
       return a
         ? (o("WALogger").LOG(
-            u ||
-              (u = babelHelpers.taggedTemplateLiteralLoose([
+            c ||
+              (c = babelHelpers.taggedTemplateLiteralLoose([
                 "updateLocalSignalSession: delete local session due to same base key",
               ])),
           ),
@@ -162,7 +185,53 @@ __d(
           !0)
         : !1;
     }
-    ((l.RETRY_VALIDATE_OLD_SESSION = c), (l.updateLocalSignalSession = d));
+    async function y(e, t) {
+      var n;
+      if (
+        !t ||
+        ((n = e.device) != null ? n : o("WAJids").DEFAULT_DEVICE_ID) !==
+          o("WAJids").DEFAULT_DEVICE_ID ||
+        o("WAWebProcessRetryKeyBundle").isKeepIdentityOnRetryResetOn() ||
+        !o(
+          "WAWebSenderKeyRotationGating",
+        ).isSenderKeyIdentityChangeRotationEnabled()
+      )
+        return null;
+      try {
+        var a = await C(e);
+        return r("isStringNullOrEmpty")(a) ? null : a;
+      } catch (e) {
+        return (
+          o("WALogger")
+            .ERROR(
+              d ||
+                (d = babelHelpers.taggedTemplateLiteralLoose([
+                  "updateLocalSignalSession: identity pre-read failed",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("sender-key-identity-preread-failed"),
+          null
+        );
+      }
+    }
+    function C(e) {
+      return o("WAWebSignalProtocolStore")
+        .getSignalProtocolStore()
+        .loadIdentityKey(
+          o("WAWebSignalCommonUtils").createSignalAddress(e).toString(),
+        );
+    }
+    async function b(e, t) {
+      (await C(e)) !== t &&
+        (await o(
+          "WAWebIdentityChangeApiWorkerCompatible",
+        ).clearDeviceRecordForIdentityChange({
+          wid: o("WAWebWidFactory").asUserWidOrThrow(e),
+          fromRetry: !0,
+        }));
+    }
+    ((l.RETRY_VALIDATE_OLD_SESSION = m), (l.updateLocalSignalSession = p));
   },
   98,
 );

@@ -14,6 +14,7 @@ __d(
     "WAWebCreateMediaBlobUrl",
     "WAWebFileUtils",
     "WAWebHDMediaUtils",
+    "WAWebHeifFileType",
     "WAWebMediaDataUtils",
     "WAWebMediaEditorData",
     "WAWebMediaFileErrors",
@@ -509,7 +510,10 @@ __d(
                     preview: n.preview,
                     duration: n.duration,
                   }));
-                var h = r("WAWebMediaOpaqueData").createFromData(u, u.type);
+                var h = r("WAWebMediaOpaqueData").createFromData(
+                  u,
+                  F(u, n.mimetype),
+                );
                 o("WALogger").LOG(
                   c ||
                     (c = babelHelpers.taggedTemplateLiteralLoose([
@@ -1111,6 +1115,13 @@ __d(
       };
     }
     var A = o("WAWebBaseModel").defineModel(I);
+    function F(e, t) {
+      return e.type === "" &&
+        t != null &&
+        o("WAWebHeifFileType").isSupportedHeifMimeType(t)
+        ? t
+        : e.type;
+    }
     ((l.MediaEditorAction = h),
       (l.MediaQuality = y),
       (l.nextAttachMediaId = v),

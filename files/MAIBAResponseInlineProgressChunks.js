@@ -466,6 +466,23 @@ __d(
       }
     }
     function F(e, t, n) {
+      var r, o, a;
+      if (
+        ((r = (o = e.entity_ranges) == null ? void 0 : o.length) != null
+          ? r
+          : 0) === 0
+      )
+        return [e];
+      var i = Array.from((a = e.text) != null ? a : ""),
+        l = E(e, i),
+        s = l ? T(e) : e,
+        u = k(s, i, t);
+      if (!l) return u;
+      var c = u.length > 0 ? u : [s];
+      for (var d of c) n.add(d);
+      return c;
+    }
+    function O(e, t, n) {
       n === void 0 && (n = !0);
       var r = [],
         o = [],
@@ -506,26 +523,16 @@ __d(
         },
         v = new WeakSet(),
         S = e.flatMap(function (e) {
-          var t, n, r;
-          if (
-            ((t = (n = e.entity_ranges) == null ? void 0 : n.length) != null
-              ? t
-              : 0) === 0
-          )
-            return [e];
-          var o = Array.from((r = e.text) != null ? r : ""),
-            a = E(e, o),
-            i = a ? T(e) : e,
-            l = k(i, o, function (e) {
+          return F(
+            e,
+            function (e) {
               return f(e) || g(e) != null;
-            });
-          if (!a) return l;
-          var s = l.length > 0 ? l : [i];
-          for (var u of s) v.add(u);
-          return s;
+            },
+            v,
+          );
         }),
-        x = M(S, g),
-        w = function () {
+        E = M(S, g),
+        k = function () {
           o.length !== 0 &&
             (r.push({
               blocks: o,
@@ -536,13 +543,13 @@ __d(
             }),
             (o = []));
         },
-        F = function () {
+        x = function () {
           var e;
           if (i.length !== 0) {
             var n = [].concat(i);
             i.length = 0;
             var o = (e = n[0]) == null ? void 0 : e.toolCallId,
-              a = o != null ? N(t, x, o, n) : n,
+              a = o != null ? N(t, E, o, n) : n,
               l = a[0];
             l != null &&
               r.push({
@@ -552,7 +559,7 @@ __d(
               });
           }
         },
-        O = function (t, n) {
+        w = function (t, n) {
           var e = function (t) {
               n === void 0
                 ? s != null &&
@@ -567,64 +574,64 @@ __d(
           var a = $(t);
           D(a) && (o.push(a), e(a));
         },
-        B = function () {
-          F();
+        O = function () {
+          x();
           for (var e of a) {
             var t = e.block,
               n = e.segmentKindOverride;
-            O(t, n);
+            w(t, n);
           }
           a = [];
         };
-      for (var W of S) {
-        v.has(W) && _();
-        var q = b(W),
-          U = P(q, g);
-        if (U != null) {
-          (_(), w(), i.push(U));
+      for (var B of S) {
+        v.has(B) && _();
+        var W = b(B),
+          q = P(W, g);
+        if (q != null) {
+          (_(), k(), i.push(q));
           continue;
         }
-        if (q.some(f)) {
-          var V,
-            H,
-            G = q.filter(f),
-            z =
-              (V = W.entity_ranges) == null
+        if (W.some(f)) {
+          var U,
+            V,
+            H = W.filter(f),
+            G =
+              (U = B.entity_ranges) == null
                 ? void 0
-                : V.find(function (e) {
+                : U.find(function (e) {
                     var t = e == null ? void 0 : e.entity;
                     return (
                       (t == null ? void 0 : t.__typename) ===
                         "XFBToolCallObject" && f(t)
                     );
                   }),
-            j =
-              q.length === 1 && L(z, Array.from((H = W.text) != null ? H : ""))
-                ? h(G[0])
+            z =
+              W.length === 1 && L(G, Array.from((V = B.text) != null ? V : ""))
+                ? h(H[0])
                 : null,
-            K = T(W);
-          (_((j == null ? void 0 : j.boundary) === "end" ? j : null),
-            R(K)
-              ? (B(), w(), O(K, null))
-              : D(K)
+            j = T(B);
+          (_((z == null ? void 0 : z.boundary) === "end" ? z : null),
+            R(j)
+              ? (O(), k(), w(j, null))
+              : D(j)
                 ? i.length > 0
-                  ? a.push({ block: K, segmentKindOverride: null })
-                  : O(K, null)
-                : (w(),
-                  (j == null ? void 0 : j.boundary) === "start" &&
-                    ((s = j.kind), (u = j.segmentID))));
+                  ? a.push({ block: j, segmentKindOverride: null })
+                  : w(j, null)
+                : (k(),
+                  (z == null ? void 0 : z.boundary) === "start" &&
+                    ((s = z.kind), (u = z.segmentID))));
           continue;
         }
-        if (i.length > 0 && !R(W)) {
-          q.length > 0 &&
-            (_(), a.push({ block: W, segmentKindOverride: null }));
+        if (i.length > 0 && !R(B)) {
+          W.length > 0 &&
+            (_(), a.push({ block: B, segmentKindOverride: null }));
           continue;
         }
-        var Q = s != null && q.length === 0 && a.length > 0;
-        (B(), Q && w(), q.length > 0 ? (_(), O(W, null)) : O(W));
+        var K = s != null && W.length === 0 && a.length > 0;
+        (O(), K && k(), W.length > 0 ? (_(), w(B, null)) : w(B));
       }
-      (B(), w());
-      var X = e.some(function (e) {
+      (O(), k());
+      var Q = e.some(function (e) {
         return b(e).some(function (e) {
           return !f(e);
         });
@@ -633,7 +640,7 @@ __d(
         !r.some(function (e) {
           return e.type === "progress";
         }) &&
-          (n || !X) &&
+          (n || !Q) &&
           t != null &&
           t.length > 0 &&
           r.unshift({
@@ -645,7 +652,7 @@ __d(
         r
       );
     }
-    l.default = F;
+    l.default = O;
   },
   98,
 );

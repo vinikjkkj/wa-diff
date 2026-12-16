@@ -46,7 +46,7 @@ __d(
     var e = ["msgProtobuf"],
       s = ["msgProtobuf"],
       u = ["msgProtobuf"],
-      c = ["decrypted", "reparsing"],
+      c = ["decrypted", "reparsing", "signalSaveFollows"],
       d = ["senderTcToken"],
       m,
       p,
@@ -553,14 +553,15 @@ __d(
       if (J && I != null) {
         var re = I.decrypted,
           oe = I.reparsing,
-          ae = babelHelpers.objectWithoutPropertiesLoose(I, c);
-        if (ae.msgMeta != null) {
-          var ie = ae.msgMeta,
-            le = ie.senderTcToken,
-            se = babelHelpers.objectWithoutPropertiesLoose(ie, d);
-          ae.msgMeta = se;
+          ae = I.signalSaveFollows,
+          ie = babelHelpers.objectWithoutPropertiesLoose(I, c);
+        if (ie.msgMeta != null) {
+          var le = ie.msgMeta,
+            se = le.senderTcToken,
+            ue = babelHelpers.objectWithoutPropertiesLoose(le, d);
+          ie.msgMeta = ue;
         }
-        ((x.futureproofParams = ae), (x.futureproofBuffer = re));
+        ((x.futureproofParams = ie), (x.futureproofBuffer = re));
       }
       if (
         (S.type === o("WAWebHandleMsgTypes").MESSAGE_TYPE.OTHER_STATUS &&
@@ -572,27 +573,27 @@ __d(
           (ne = x)),
         S.type === o("WAWebHandleMsgTypes").MESSAGE_TYPE.OTHER_BROADCAST)
       ) {
-        var ue;
+        var ce;
         x.broadcastId = S.chat;
-        var ce = o("WAWebWidFactory").asUserWidOrThrow(
-            (ue = S.preMatChat) != null ? ue : S.author,
+        var de = o("WAWebWidFactory").asUserWidOrThrow(
+            (ce = S.preMatChat) != null ? ce : S.author,
           ),
-          de = S.ephSetting,
-          me = x.ephemeralSharedSecret;
-        if (de != null && me != null) {
-          var pe = await o(
+          me = S.ephSetting,
+          pe = x.ephemeralSharedSecret;
+        if (me != null && pe != null) {
+          var _e = await o(
               "WAWebEphemeralDecodeBroadcastSetting",
             ).decodeBroadcastEphemeralSetting({
               broadcastJid: S.chat,
               recipient: o("WAWebUserUtils").getMeLidUserOrThrow(),
-              sender: ce,
-              ephSetting: de,
-              sharedSecret: me,
+              sender: de,
+              ephSetting: me,
+              sharedSecret: pe,
             }),
-            _e = pe.ephemeralDuration,
-            fe = pe.ephemeralSettingTimestamp;
-          ((x.ephemeralDuration = _e),
-            (x.ephemeralSettingTimestamp = fe),
+            fe = _e.ephemeralDuration,
+            ge = _e.ephemeralSettingTimestamp;
+          ((x.ephemeralDuration = fe),
+            (x.ephemeralSettingTimestamp = ge),
             o("WALogger")
               .LOG(
                 g ||
@@ -602,20 +603,20 @@ __d(
                     " ts=",
                     "",
                   ])),
-                ce.toString(),
-                _e,
+                de.toString(),
                 fe,
+                ge,
               )
               .tags("messaging"));
         }
       }
-      var ge = [],
-        he = x.type === o("WAWebMsgType").MSG_TYPE.UNKNOWN,
-        ye = Z || ee || te || (he && C === !0 && x.futureproofType == null);
+      var he = [],
+        ye = x.type === o("WAWebMsgType").MSG_TYPE.UNKNOWN,
+        Ce = Z || ee || te || (ye && C === !0 && x.futureproofType == null);
       return (
-        ye ||
+        Ce ||
           (S.type === o("WAWebHandleMsgTypes").MESSAGE_TYPE.PEER_BROADCAST
-            ? (ge = await q(x, S.bclParticipants))
+            ? (he = await q(x, S.bclParticipants))
             : ((x.subtype === "payment_transaction_request_cancelled" ||
                 x.subtype === "payment_action_request_declined") &&
                 x.paymentRequestMessageKey == null) ||
@@ -631,16 +632,16 @@ __d(
                 x.id.fromMe,
                 S.chat,
               )
-                ? (ge = await o(
+                ? (he = await o(
                     "WAWebMsgAGMProcessing",
                   ).generateAutomatedGreetingMsgs(x, S))
-                : (ge = [x]))),
+                : (he = [x]))),
         {
           senderKey: Q,
           rootSecretDistribute: X,
           groupRootKeyMsg: Y,
           storeMsg: ne,
-          renderableMsgs: ge,
+          renderableMsgs: he,
         }
       );
     }
@@ -720,14 +721,18 @@ __d(
                       o("WAWebHandleMsgTypes").PlaceholderType
                         .ACP_UNAVAILABLE_FANOUT
                     ? "acp_unavailable_fanout"
-                    : a === o("WAWebHandleMsgTypes").PlaceholderType.FANOUT
-                      ? "fanout"
-                      : (function () {
-                          throw Error(
-                            "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
-                              a,
-                          );
-                        })(),
+                    : a ===
+                        o("WAWebHandleMsgTypes").PlaceholderType
+                          .REPORTING_TOKEN_DROP
+                      ? "reporting_token_drop"
+                      : a === o("WAWebHandleMsgTypes").PlaceholderType.FANOUT
+                        ? "fanout"
+                        : (function () {
+                            throw Error(
+                              "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                                a,
+                            );
+                          })(),
         l = n.isReadByPeer === !0,
         s = n.isGroupStatus === !0 ? !0 : void 0,
         u = babelHelpers.extends({}, O(t), {

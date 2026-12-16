@@ -40,6 +40,11 @@ __d(
         },
         {
           type: "ciphertext",
+          subtype: "reporting_token_drop",
+          generateWebMessageInfo: null,
+        },
+        {
+          type: "ciphertext",
           subtype: "view_once_unavailable_fanout",
           generateWebMessageInfo: null,
         },
@@ -331,7 +336,7 @@ __d(
         {
           type: "sharable_event_invite",
           subtype: void 0,
-          generateWebMessageInfo: null,
+          generateWebMessageInfo: e,
         },
         {
           type: "status_notification",

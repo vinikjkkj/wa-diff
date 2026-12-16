@@ -53,10 +53,13 @@ __d(
             .NON_SEARCH;
     }
     function p(e, t) {
-      return e.id.remote.isGroup()
+      return _(e.id.remote, t);
+    }
+    function _(e, t) {
+      return e.isGroup()
         ? o("WAWebWamEnumAiResponseUserJourneyThreadType")
             .AI_RESPONSE_USER_JOURNEY_THREAD_TYPE.GROUP_CHAT
-        : t != null || o("WAWebBotUtils").isAnyMetaAiBot(e.id.remote)
+        : t != null || o("WAWebBotUtils").isAnyMetaAiBot(e)
           ? o("WAWebWamEnumAiResponseUserJourneyThreadType")
               .AI_RESPONSE_USER_JOURNEY_THREAD_TYPE.META_AI
           : o("WAWebWamEnumAiResponseUserJourneyThreadType")
@@ -68,7 +71,8 @@ __d(
       (l.getRespondingBotWid = c),
       (l.getBotResponseId = d),
       (l.getBotMessageResponseType = m),
-      (l.getAiResponseThreadType = p));
+      (l.getAiResponseThreadType = p),
+      (l.getAiResponseChatThreadType = _));
   },
   98,
 );

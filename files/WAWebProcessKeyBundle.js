@@ -72,15 +72,15 @@ __d(
         f = p.depletedPrekeyCount,
         y = p.primaryBundle;
       await h([].concat(y, _));
-      var S = new Set(),
-        R = await b(y, S),
+      var v = new Set(),
+        R = await b(y, v),
         L = function (n, u) {
           var t = n.aeaEvidence,
             d = babelHelpers.objectWithoutPropertiesLoose(n, e);
           return o("WAWebSignal")
             .Session.createSignalSession(d, r, i)
             .then(async function () {
-              (l++, (await v(u, a)) && (s = !0));
+              (l++, (await S(u, a)) && (s = !0));
             })
             .catch(function (e) {
               o("WALogger")
@@ -104,7 +104,7 @@ __d(
               (a == null ? void 0 : a.isMonitoredSend) === !0 &&
               o("WAWebUserUtils").isMeAccount(e.wid);
             if (
-              S.has(t) &&
+              v.has(t) &&
               a != null &&
               a.isMonitoredSend !== !1 &&
               !i &&
@@ -207,7 +207,16 @@ __d(
         }),
       );
     }
-    async function v(e, t) {
+    function v(e) {
+      var t;
+      return (t =
+        n("cr:510") == null
+          ? void 0
+          : n("cr:510").tryCommitInitialE2eeKeyResponse(e)) != null
+        ? t
+        : Promise.resolve("not_stored");
+    }
+    async function S(e, t) {
       if (e == null || n("cr:510") == null) return !1;
       try {
         return await n("cr:510").commitAeaKeyResponse(e, t);
@@ -228,7 +237,8 @@ __d(
     }
     ((l.processKeyBundles = y),
       (l.prepareAeaKeyResponses = b),
-      (l.commitAeaKeyResponse = v));
+      (l.tryCommitInitialE2eeKeyResponse = v),
+      (l.commitAeaKeyResponse = S));
   },
   98,
 );

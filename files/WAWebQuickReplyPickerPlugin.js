@@ -47,43 +47,45 @@ __d(
     function b(e) {
       var t = e.composerAnchorRef,
         n = e.editor,
-        a = e.onPickerClose,
-        i = e.onQuickReplySelect,
-        l = e.openedFromMenu,
-        u = n,
-        c = r("useWAWebSourceSnapshot")(
+        a = e.menuOpenCount,
+        i = e.onPickerClose,
+        l = e.onQuickReplySelect,
+        u = e.openedFromMenu,
+        c = n,
+        m = r("useWAWebSourceSnapshot")(
           o("WAWebQuickReplyCollection").QuickReplyCollection,
           ["add", "remove", "change:shortcut"],
           function (e) {
             return e.toArray();
           },
         ),
-        m = r("WDSIconIcEdit.react"),
-        b = o("useWAWebLexicalTypeAhead").useTypeAhead(u, h, {
+        b = r("WDSIconIcEdit.react"),
+        S = o("useWAWebLexicalTypeAhead").useTypeAhead(c, h, {
           boundary: !0,
           maxQueryLength: y,
+          omissionResetKey: a,
         }),
-        S = b.leadOffset,
-        I = b.omitQuery,
-        T = b.query,
-        D = b.replaceQuery,
-        x = f(),
-        $ = f(!1);
+        I = S.leadOffset,
+        T = S.omitQuery,
+        D = S.query,
+        x = S.replaceQuery,
+        $ = f(),
+        P = f(!1);
       p(function () {
         o(
           "WAWebQuickReplyCollection",
         ).QuickReplyCollection.addSmartDefaultsIfNeeded();
       }, []);
-      var P = T != null && l === !0,
-        N = f(T);
+      var N = D != null && u === !0,
+        M = f(D);
       p(
         function () {
-          var e = N.current != null;
-          ((N.current = T), e && T == null && (a == null || a()));
+          var e = M.current != null;
+          ((M.current = D), e && D == null && (i == null || i()));
         },
-        [T, a],
+        [D, i],
       );
-      var M = function (t, n) {
+      var w = function (t, n) {
           if (t.itemKey === "quick-replies-header")
             return d.jsxs(
               "div",
@@ -96,7 +98,7 @@ __d(
                     variant: "borderless",
                     type: "default",
                     size: "small",
-                    Icon: m,
+                    Icon: b,
                     onPress: function () {
                       o("WAWebDrawerManager").DrawerManager.openDrawerRight(
                         d.jsx(
@@ -123,55 +125,55 @@ __d(
             e.id.toString(),
           );
         },
-        w = function (t) {
+        A = function (t) {
           if (t.itemKey !== "quick-replies-header") {
             var e = t.quickReply;
             if (e) {
               switch (
-                (i == null || i(),
-                (x.current = e.message),
+                (l == null || l(),
+                ($.current = e.message),
                 o("WAWebQuickReplyGetters").getType(e))
               ) {
                 case o("WAWebQuickReplyEnum").QuickReplyTypes
                   .PROFILE_SMART_DEFAULT:
-                  (I(), E(e));
+                  (T(), E(e));
                   break;
                 case o("WAWebQuickReplyEnum").QuickReplyTypes
                   .ADDRESS_SMART_DEFAULT:
-                  (I(), L(e));
+                  (T(), L(e));
                   break;
                 case o("WAWebQuickReplyEnum").QuickReplyTypes
                   .HOURS_SMART_DEFAULT:
-                  (I(), R(e));
+                  (T(), R(e));
                   break;
                 case o("WAWebQuickReplyEnum").QuickReplyTypes
                   .PIX_KEY_SMART_DEFAULT:
-                  (I(), k(e, P));
+                  (T(), k(e, N));
                   break;
                 default:
-                  (D(e.message, { select: !0 }), e.useOnce());
+                  (x(e.message, { select: !0 }), e.useOnce());
               }
               (o("WAWebQuickReplyGetters").getType(e) ===
               o("WAWebQuickReplyEnum").QuickReplyTypes.PIX_KEY_SMART_DEFAULT
                 ? o("WAWebQuickRepliesPluginLogEvents").logPixSmartSelectEvent(
-                    P,
+                    N,
                   )
                 : e.isSmartDefault()
                   ? o(
                       "WAWebQuickRepliesPluginLogEvents",
-                    ).logSmartDefaultSelectEvent(P)
-                  : o("WAWebQuickRepliesPluginLogEvents").logSelectEvent(P),
-                ($.current = P));
+                    ).logSmartDefaultSelectEvent(N)
+                  : o("WAWebQuickRepliesPluginLogEvents").logSelectEvent(N),
+                (P.current = N));
             }
           }
         },
-        A = function () {
-          I();
+        F = function () {
+          T();
         },
-        F = _(
+        O = _(
           function () {
-            if (T == null) return null;
-            var e = v(T, P, c);
+            if (D == null) return null;
+            var e = v(D, N, m);
             if (e.length === 0) return null;
             var t = {
                 height: C,
@@ -186,41 +188,41 @@ __d(
                 return {
                   height: g,
                   itemKey: e.id,
-                  contentKey: T,
+                  contentKey: D,
                   index: t + 1,
                   quickReply: e,
-                  query: T,
+                  query: D,
                   selectable: !0,
                 };
               });
             return [t].concat(n);
           },
-          [T, P, c],
+          [D, N, m],
         ),
-        O = 600,
-        B = (F != null ? F : []).map(function (e) {
+        B = 600,
+        W = (O != null ? O : []).map(function (e) {
           var t;
           return {
             renderFn: function (n) {
-              return M(e, n);
+              return w(e, n);
             },
             onSelect: function () {
-              return w(e);
+              return A(e);
             },
-            width: O,
+            width: B,
             height: (t = e.height) != null ? t : g,
             skipKeyboardNav: e.itemKey === "quick-replies-header",
           };
         }),
-        W = B.findIndex(function (e) {
+        q = W.findIndex(function (e) {
           return e.skipKeyboardNav === !1;
         });
       return d.jsx(r("WAWebLexicalTypeAheadList.react"), {
-        leadOffset: S,
-        items: B,
-        onCancel: A,
-        startingIndex: W,
-        anchorElRef: P ? t : void 0,
+        leadOffset: I,
+        items: W,
+        onCancel: F,
+        startingIndex: q,
+        anchorElRef: N ? t : void 0,
       });
     }
     b.displayName = b.name + " [from " + i.id + "]";

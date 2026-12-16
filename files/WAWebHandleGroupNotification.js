@@ -318,16 +318,15 @@ __d(
           null)
         : { actionType: i, groupDatas: r };
     }
-    function x(e, t, n, r) {
-      var a = t.maybeAttrString("email_invite_id");
+    function x(e, t, n) {
+      var r = t.maybeAttrString("email_invite_id");
       return babelHelpers.extends(
         {
           actionType: o("WAWebGroupType").GROUP_ACTIONS.ADD,
           participants: b(e, t, n),
           reason: t.hasAttr("reason") ? L(t.attrString("reason")) : null,
-          isLidAddressingMode: r,
         },
-        a != null && a !== "" ? { emailInviteId: a } : null,
+        r != null && r !== "" ? { emailInviteId: r } : null,
       );
     }
     function $(e, t, n) {
@@ -574,7 +573,7 @@ __d(
                   o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG
                     .ADD
                 )
-                  return x(u, t, n, h);
+                  return x(u, t, n);
                 if (
                   n ===
                   o("WAWebHandleGroupNotificationConst").GROUP_NOTIFICATION_TAG
@@ -599,7 +598,6 @@ __d(
                     reason: t.hasAttr("reason")
                       ? E(t.attrString("reason"))
                       : null,
-                    isLidAddressingMode: h,
                   };
                 if (
                   n ===

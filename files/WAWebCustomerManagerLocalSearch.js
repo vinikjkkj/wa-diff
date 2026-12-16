@@ -10,6 +10,7 @@ __d(
     "WAWebCustomerManagerContactName",
     "WAWebCustomerManagerProfileQueryPlan",
     "WAWebCustomerManagerSearchValueMatcher",
+    "WAWebCustomerProfileAcquisitionSource",
     "WAWebCustomerProfileAcquisitionSourceNames",
     "WAWebFrontendContactGetters",
     "WAWebL10NAccentFold",
@@ -23,26 +24,34 @@ __d(
   function (t, n, r, o, a, i, l) {
     "use strict";
     var e;
-    function s(e, t, n, r) {
-      return c(t, !1)(e, n, r);
-    }
-    function u(e, t) {
-      return c(e, !0, t);
-    }
-    function c(e, t, n) {
+    function s(e, t) {
       if (!o("WAWebCustomerManagerProfileQueryPlan").isSearchQueryActive(e))
         return o("WAWebBoolFunc").returnTrue;
-      n == null || n.prepareForQuery();
-      var r = o("WAWebL10NAccentFold").accentFold(e.trim()),
+      var n = o("WAWebL10NAccentFold").accentFold(e.trim());
+      if (n === "") return o("WAWebBoolFunc").returnFalse;
+      t == null || t.prepareForQuery();
+      var r = u(n),
         a = o("WAWebPhoneNumberSearch").numberSearch(r) || null,
-        i = o(
-          "WAWebCustomerManagerSearchValueMatcher",
-        ).createCustomerDateMatcher(r, a, t);
-      return function (e, t, o) {
-        return d(e, r, a, t, o, i, n);
+        i = /^[0-9]+$/.test(r) ? r : n,
+        l =
+          t == null
+            ? o(
+                "WAWebCustomerManagerSearchValueMatcher",
+              ).createCustomerDateMatcher(i, a, !0)
+            : function (e) {
+                return t.matchesDates(e, i, a);
+              };
+      return function (e, r, o) {
+        return c(e, n, a, r, o, l, t);
       };
     }
-    function d(e, t, n, r, a, i, l) {
+    function u(e) {
+      return e.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (e) {
+        var t = e.charCodeAt(0);
+        return String(t - (t >= 1776 ? 1776 : 1632));
+      });
+    }
+    function c(e, t, n, r, a, i, l) {
       var s = o("WAWebCustomerManagerChatJid").toChatJidOrNull(
           String(e.chatJid),
         ),
@@ -52,16 +61,16 @@ __d(
             : o("WAWebCustomerContactResolver").resolveCustomerContact(
                 o("WAWebWidFactory").createWid(String(s)),
               );
-      return m(u, t, n)
+      return d(u, t, n)
         ? !0
         : l != null
           ? l.matchesText(e, r, t, n) ||
             l.matchesLabels(e, u, t, n) ||
-            p(a, t, n) ||
-            l.matchesDates(e, t, n)
-          : _(e, u, r, t, n) || p(a, t, n) || i(e);
+            m(a, t, n) ||
+            i(e)
+          : p(e, u, r, t, n) || m(a, t, n) || i(e);
     }
-    function m(e, t, n) {
+    function d(e, t, n) {
       if (e == null) return !1;
       if (e.searchMatchExact(t, n) != null) return !0;
       var r = o("WAWebFrontendContactGetters").getFormattedUserAndType(e),
@@ -80,7 +89,7 @@ __d(
         ) != null
       );
     }
-    function p(e, t, n) {
+    function m(e, t, n) {
       return (e != null ? e : []).some(function (e) {
         return o("WAWebCustomerManagerSearchValueMatcher").matchesSearchValue(
           e,
@@ -89,18 +98,18 @@ __d(
         );
       });
     }
-    function _(e, t, n, r, o) {
-      return C(e.email, r, o) ||
-        C(e.address, r, o) ||
-        C(e.lastOrderDescription, r, o) ||
-        C(n, r, o)
+    function p(e, t, n, r, o) {
+      return y(e.email, r, o) ||
+        y(e.address, r, o) ||
+        y(e.lastOrderDescription, r, o) ||
+        y(n, r, o)
         ? !0
-        : f(e.altPhoneNumbers, r, o) ||
-            g(e.acquisitionSource, r, o) ||
-            h(e.leadStage, r, o) ||
-            y(t, String(e.chatJid), r, o);
+        : _(e.altPhoneNumbers, r, o) ||
+            f(e.acquisitionSource, r, o) ||
+            g(e.leadStage, r, o) ||
+            h(t, String(e.chatJid), r, o);
     }
-    function f(e, t, n) {
+    function _(e, t, n) {
       if (e == null || e === "") return !1;
       var r;
       try {
@@ -114,7 +123,7 @@ __d(
       }
       return Array.isArray(r)
         ? r.some(function (e) {
-            return typeof e == "string" && C(e, t, n);
+            return typeof e == "string" && y(e, t, n);
           })
         : o("WAWebCustomerManagerSearchValueMatcher").matchesSearchValue(
             e,
@@ -122,23 +131,25 @@ __d(
             n,
           );
     }
-    function g(e, t, n) {
-      var r =
-        e == null
-          ? null
-          : o(
-              "WAWebCustomerProfileAcquisitionSourceNames",
-            ).getProfileAcquisitionSourceLabel(e);
-      return r != null && C(String(r), t, n);
+    function f(e, t, n) {
+      var r = o(
+        "WAWebCustomerProfileAcquisitionSourceNames",
+      ).getProfileAcquisitionSourceLabel(
+        e != null
+          ? e
+          : o("WAWebCustomerProfileAcquisitionSource")
+              .PROFILE_ACQUISITION_SOURCE_UNKNOWN,
+      );
+      return r != null && y(String(r), t, n);
     }
-    function h(e, t, n) {
+    function g(e, t, n) {
       var r = o("WAWebLeadStage").getLeadStageFromNumber(e);
       return (
         r != null &&
-        C(String(o("WAWebLeadStageNames").getLeadStageName(r)), t, n)
+        y(String(o("WAWebLeadStageNames").getLeadStageName(r)), t, n)
       );
     }
-    function y(e, t, n, r) {
+    function h(e, t, n, r) {
       var a,
         i = new Set(
           [].concat(
@@ -149,7 +160,7 @@ __d(
       for (var l of i) {
         var s;
         if (
-          C(
+          y(
             (s = o("WAWebLabelCollection").LabelCollection.get(l)) == null
               ? void 0
               : s.name,
@@ -161,14 +172,14 @@ __d(
       }
       return !1;
     }
-    function C(e, t, n) {
+    function y(e, t, n) {
       return (
         e != null &&
         e !== "" &&
         o("WAWebCustomerManagerSearchValueMatcher").matchesSearchValue(e, t, n)
       );
     }
-    function b(t) {
+    function C(t) {
       if (t == null) return null;
       var n = [];
       for (var r of t) {
@@ -194,7 +205,7 @@ __d(
       }
       return n;
     }
-    function v(e, t) {
+    function b(e, t) {
       var n = new Set();
       for (var r of t)
         for (var o of (a = e.get(r)) != null ? a : []) {
@@ -204,7 +215,7 @@ __d(
         }
       return n;
     }
-    function S(e) {
+    function v(e) {
       var t = new Map();
       for (var n of e) {
         var r = n[0],
@@ -216,11 +227,10 @@ __d(
       }
       return t;
     }
-    ((l.matchesCustomerSearchQuery = s),
-      (l.createCustomerSearchQueryMatcher = u),
-      (l.toCandidateLids = b),
-      (l.getLeadStageContactIds = v),
-      (l.getLeadStageByContactId = S));
+    ((l.createCustomerSearchQueryMatcher = s),
+      (l.toCandidateLids = C),
+      (l.getLeadStageContactIds = b),
+      (l.getLeadStageByContactId = v));
   },
   98,
 );

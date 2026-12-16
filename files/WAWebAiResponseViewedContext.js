@@ -25,39 +25,44 @@ __d(
     var e,
       s = 1e3,
       u = 60 * s,
-      c = { loadPrompt: g, getRawBotEntryPoint: b };
+      c = { loadPrompt: h, getRawBotEntryPoint: v };
     async function d(e, t, n) {
       var r;
-      if ((n === void 0 && (n = c), !m(e))) return null;
-      var a = o("WAWebAiResponseUserJourneyMsgUtils").getBotResponseId(e);
-      if (a == null) return null;
-      var i = n.getRawBotEntryPoint(e),
+      if ((n === void 0 && (n = c), !p(e) || !m(e))) return null;
+      var a = o("WAWebAiResponseUserJourneyMsgUtils").getBotResponseId(e),
+        i = n.getRawBotEntryPoint(e),
         l = await n.loadPrompt(e),
         s = o("WAWebMsgGetters").getSender(e);
       if (l == null || l.id.fromMe !== !0 || s == null) return null;
-      var u = h(l.t, t);
-      return u == null || !m(e)
+      var u = y(l.t, t);
+      return u == null || !p(e)
         ? null
         : {
-            botPromptType: y(l.type),
+            botPromptType: C(l.type),
             botResponseId: a,
-            botResponseType: _(e),
-            botType: p(e, s),
+            botResponseType: f(e),
+            botType: _(e, s),
             chatId: e.id.remote,
-            legacyThreadId: (r = C(e.threadIds)) != null ? r : C(l.threadIds),
+            legacyThreadId: (r = b(e.threadIds)) != null ? r : b(l.threadIds),
             msElapsedSincePrompt: u,
             rawBotEntryPoint: i,
-            rawPromptEntryPoint: v(l),
+            rawPromptEntryPoint: S(l),
           };
     }
     function m(e) {
+      return (
+        o("WAWebAiResponseUserJourneyMsgUtils").getBotResponseId(e) != null ||
+        o("WAWebMsgGetters").getIsHatchBotResponse(e)
+      );
+    }
+    function p(e) {
       if (e.id.fromMe || o("WAWebMsgGetters").getIsCoexV2Relay(e)) return !1;
       var t =
         o("WAWebMsgGetters").getIsMetaBotResponse(e) ||
         o("WAWebMsgGetters").getIsHatchBotResponse(e);
-      return t && f(e) && e.isForwarded !== !0;
+      return t && g(e) && e.isForwarded !== !0;
     }
-    function p(e, t) {
+    function _(e, t) {
       return o("WAWebBotUtils").isTeeBotWid(t)
         ? o("WAWebWamEnumBotType").BOT_TYPE.TEE_BOT
         : o("WAWebWamMsgUtils").getWamBotType({
@@ -68,12 +73,12 @@ __d(
             ).getFrontendWamBotProfile(t),
           });
     }
-    function _(e) {
+    function f(e) {
       return o("WAWebUnifiedResponseUtils").isImagineResponse(e.unifiedResponse)
         ? o("WAWebWamEnumBotResponseType").BOT_RESPONSE_TYPE.IMAGE
         : o("WAWebWamEnumBotResponseType").BOT_RESPONSE_TYPE.TEXT;
     }
-    function f(e) {
+    function g(e) {
       var t;
       return (
         ((t = e.aiThreadInfo) == null ? void 0 : t.aiThreadType) !==
@@ -82,7 +87,7 @@ __d(
         o("WAWebAiResponseUserJourneyMsgUtils").isFinalBotResponse(e)
       );
     }
-    async function g(t) {
+    async function h(t) {
       var n = o("WAWebBotUtils").getBotPromptMsgKey(t);
       if (n == null) return null;
       try {
@@ -128,12 +133,12 @@ __d(
         );
       }
     }
-    function h(e, t) {
+    function y(e, t) {
       if (e == null) return null;
       var n = t - e * s;
       return !Number.isFinite(n) || n < -u ? null : Math.max(0, n);
     }
-    function y(e) {
+    function C(e) {
       return e === o("WAWebMsgType").MSG_TYPE.IMAGE
         ? o("WAWebWamEnumBotPromptType").BOT_PROMPT_TYPE.IMAGE
         : e === o("WAWebMsgType").MSG_TYPE.AUDIO ||
@@ -145,7 +150,7 @@ __d(
               ? o("WAWebWamEnumBotPromptType").BOT_PROMPT_TYPE.COLLECTION
               : o("WAWebWamEnumBotPromptType").BOT_PROMPT_TYPE.TEXT;
     }
-    function C(e) {
+    function b(e) {
       var t;
       return (t =
         e == null
@@ -156,7 +161,7 @@ __d(
         ? t
         : null;
     }
-    function b(e) {
+    function v(e) {
       var t,
         n,
         r =
@@ -179,11 +184,6 @@ __d(
         return o("WAWebBotLoggingUtils").getBotOriginFromBotMetricsEntryPoint(
           i,
         );
-      if (
-        !o("WAWebBotUtils").isMetaAiBot(e.id.remote) &&
-        !o("WAWebBotUtils").isHatchBot(e.id.remote)
-      )
-        return null;
       var l = o(
         "WAWebBotJourneyLogger",
       ).BotJourneyLogger.getBotMetricsEntryPoint(e.id.remote);
@@ -191,7 +191,7 @@ __d(
         ? o("WAWebBotLoggingUtils").getBotOriginFromBotMetricsEntryPoint(l)
         : null;
     }
-    function v(e) {
+    function S(e) {
       var t,
         n =
           (t = e.botMetricsMetadata) == null ? void 0 : t.destinationEntryPoint;
@@ -199,7 +199,9 @@ __d(
         ? o("WAWebBotLoggingUtils").getBotOriginFromBotMetricsEntryPoint(n)
         : null;
     }
-    ((l.getAiResponseViewedContext = d), (l.isEligibleAiResponseViewed = m));
+    ((l.getAiResponseViewedContext = d),
+      (l.isAiResponseViewIdentifiable = m),
+      (l.isEligibleAiResponseViewed = p));
   },
   98,
 );

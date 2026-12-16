@@ -164,6 +164,7 @@ __d(
             o("WAWebCommonMsgUtils").isPlaceholderSubtypeUpgrade(
               t.subtype,
               u.subtype,
+              u.type,
             )
           ? { skipUI: s, update: !0 }
           : u.fromQuotedMsg

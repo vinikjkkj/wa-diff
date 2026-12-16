@@ -186,7 +186,9 @@ __d(
             )
             .verbose()
             .sendLogs("premium-subscriptions-fetch-error", { sampling: 0.01 }),
-          e.type === "error" || e.type === "graphql-error"
+          e.type === "error" ||
+          e.type === "graphql-error" ||
+          e.type === "auth-failure"
             ? new (o("WAWebBackendErrors").ServerStatusCodeError)(500)
             : r("err")("Failed to fetch subscriptions via GraphQL: " + e.type)
         );

@@ -11,7 +11,6 @@ __d(
     "WAWebBotBaseGating",
     "WAWebBotFrontendLoggingUtils",
     "WAWebBotGroupGatingUtils",
-    "WAWebBotLoggingUtils",
     "WAWebBotMessageSecret",
     "WAWebBotProfileCollection",
     "WAWebChatGetters",
@@ -42,6 +41,7 @@ __d(
     "WAWebOrchestratorNonPersistedJob",
     "WAWebPathfinderAccountToken",
     "WAWebPathfinderMessageSent",
+    "WAWebPrepareBotMetricsMetadata",
     "WAWebPresenceChatAction",
     "WAWebPrivacyMode_WORKER_INCOMPATIBLE",
     "WAWebQbmMessageReplyLogEventLazy",
@@ -346,7 +346,9 @@ __d(
           re != null && (q.botPersonaId = re);
         }
       }
-      var oe = o("WAWebBotLoggingUtils").maybeGetBotMetricsMetadata(q);
+      var oe = await o(
+        "WAWebPrepareBotMetricsMetadata",
+      ).prepareBotMetricsMetadata(q);
       q.botMetricsMetadata = oe;
       var ae = o("WAWebHatchCommandMetadataUtils").resolveHatchCommandMetadata(
         f,

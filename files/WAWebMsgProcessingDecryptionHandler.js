@@ -133,7 +133,7 @@ __d(
           (r.e2eType === o("WAWebBackendJobs.flow").CiphertextType.Skmsg
             ? (n.skMsgFailedEnc = { enc: r, error: a, errorType: t })
             : (n.pkOrMsgFailedEnc = { enc: r, error: a, errorType: t }),
-            w(e, { enc: r, error: a, errorType: t }),
+            A(e, { enc: r, error: a, errorType: t }),
             o("WAWebGroupSenderKeyMissingCounter").countIfGroupSenderKeyMissing(
               e.msgInfo,
               r.e2eType,
@@ -142,7 +142,7 @@ __d(
         },
         canDecryptNext: function (t) {
           var e;
-          r("gkx")("26258") || B();
+          r("gkx")("26258") || W();
           var o = (e = n.pkOrMsgFailedEnc) == null ? void 0 : e.errorType;
           return o != null && R.has(o)
             ? !1
@@ -190,7 +190,7 @@ __d(
           hasInactiveMsg: l,
           isOrphanAddon: s,
         };
-      (M(u, i), O(u, i, c));
+      (w(u, i), B(u, i, c), await $(u, d, c));
       var p = d.enc,
         _ = d.error,
         f = d.errorType,
@@ -297,16 +297,16 @@ __d(
                         ? {
                             result: o("WAWebHandleMsgTypes").E2EProcessResult
                               .PARSE_ERROR,
-                            nackReason: P(),
+                            nackReason: N(),
                           }
                         : f === S.BotMsgDecryptFailure
                           ? {
                               result: o("WAWebHandleMsgTypes").E2EProcessResult
                                 .PARSE_ERROR,
-                              nackReason: N(u),
+                              nackReason: M(u),
                             }
                           : f === S.ReportingTokenDrop
-                            ? $(_)
+                            ? P(_)
                             : f === S.Unknown
                               ? {
                                   result: o("WAWebHandleMsgTypes")
@@ -320,7 +320,24 @@ __d(
                                 })()
       );
     }
-    function $(e) {
+    async function $(e, t, n) {
+      var r = e.msgInfo,
+        a = e.msgMeta,
+        i = t.enc,
+        l = t.errorType;
+      l !== S.ReportingTokenDrop ||
+        i.hideFail ||
+        r.chat.isStatus() ||
+        a.isGroupStatus === !0 ||
+        (await n({
+          type: o("WAWebMsgType").MSG_TYPE.CIPHERTEXT,
+          msgMeta: a,
+          msgInfo: r,
+          placeholderType: o("WAWebHandleMsgTypes").PlaceholderType
+            .REPORTING_TOKEN_DROP,
+        }));
+    }
+    function P(e) {
       return e instanceof o("WAWebHandleMsgError").ReportingTokenDropError
         ? {
             result: o("WAWebHandleMsgTypes").E2EProcessResult.PARSE_ERROR,
@@ -342,17 +359,17 @@ __d(
           }
         : { result: o("WAWebHandleMsgTypes").E2EProcessResult.PARSE_ERROR };
     }
-    function P() {
+    function N() {
       return r("justknobx")._("1714")
         ? o("WAWebCreateNackFromStanza").NackReason.MissingMessageSecret
         : void 0;
     }
-    function N(e) {
+    function M(e) {
       return o("WAWebGroupAgentReceipts").isGroupAgentMsmsgDecryptNackEnabled(e)
         ? o("WAWebCreateNackFromStanza").NackReason.MissingMessageSecret
         : void 0;
     }
-    function M(e, t) {
+    function w(e, t) {
       var n = t.pkOrMsgFailedEnc,
         r = t.skMsgFailedEnc,
         a = e.msgBotInfo,
@@ -445,14 +462,14 @@ __d(
         }
       }
     }
-    function w(e, t) {
+    function A(e, t) {
       var n,
         a = e.msgInfo,
         i = t.enc,
         l = t.error,
         C = t.errorType;
       switch (
-        (A(e, t),
+        (F(e, t),
         o("WALogger")
           .WARN(
             s ||
@@ -646,7 +663,7 @@ __d(
         }
       }
     }
-    function A(e, t) {
+    function F(e, t) {
       if (t.errorType !== S.OrphanBotMsg) {
         var n = e.msgBotInfo,
           r = e.msgInfo,
@@ -657,11 +674,11 @@ __d(
           msgMeta: a,
           msgInfo: r,
           msgBotInfo: n,
-          e2eFailureReason: F(t),
+          e2eFailureReason: O(t),
         });
       }
     }
-    function F(e) {
+    function O(e) {
       var t,
         n = e.error,
         r = e.errorType;
@@ -679,7 +696,7 @@ __d(
               ? void 0
               : t.e2eFailureReason;
     }
-    function O(e, t, n) {
+    function B(e, t, n) {
       var a = t.pkOrMsgFailedEnc,
         i = t.skMsgFailedEnc,
         l = i != null ? i : a;
@@ -714,7 +731,7 @@ __d(
             case S.BotMsgMissingSecret: {
               var c;
               u =
-                (c = P()) != null
+                (c = N()) != null
                   ? c
                   : o("WAWebCreateNackFromStanza").NackReason.ParsingError;
               break;
@@ -722,7 +739,7 @@ __d(
             case S.BotMsgDecryptFailure: {
               var d;
               u =
-                (d = N(e)) != null
+                (d = M(e)) != null
                   ? d
                   : o("WAWebCreateNackFromStanza").NackReason.ParsingError;
               break;
@@ -756,7 +773,7 @@ __d(
         }
       }
     }
-    function B() {
+    function W() {
       if (!r("gkx")("26258")) {
         var e,
           t =

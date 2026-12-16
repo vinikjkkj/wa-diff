@@ -28,18 +28,18 @@ __d(
       var s = o(
           "WAWebBotJourneyLogger",
         ).BotJourneyLogger.getLastBotMetricsEntryPoint(l.id.remote),
-        p =
+        u =
           o("WAWebUserPrefsBot").getOrCreateMetaAiSessionId("response_journey"),
-        g = d(l, t),
-        h = await Promise.all([
-          g,
-          g.then(function (e) {
-            return m(l, e, t);
+        c = p(l, t),
+        f = await Promise.all([
+          c,
+          c.then(function (e) {
+            return _(l, e, t);
           }),
-          c(l.id.remote, a, t),
-          _(l, t),
+          m(l.id.remote, a, t),
+          g(l, t),
           i.length === 1
-            ? f({
+            ? y({
                 failure: "hash message key",
                 logReason: "ai-response-user-journey-message-key-hash-failed",
                 lookup: function () {
@@ -48,19 +48,19 @@ __d(
               })
             : Promise.resolve(null),
         ]),
-        y = h[0],
-        C = h[1],
-        b = h[2],
-        v = h[3],
-        S = h[4],
+        h = f[0],
+        C = f[1],
+        b = f[2],
+        v = f[3],
+        S = f[4],
         R =
-          y == null || (n = y.botMetricsMetadata) == null
+          h == null || (n = h.botMetricsMetadata) == null
             ? void 0
             : n.destinationEntryPoint,
         L = R != null ? R : s;
       return {
         actionType: r,
-        aiSessionId: p,
+        aiSessionId: u,
         botEntryPointOrigin:
           R != null
             ? o("WAWebBotLoggingUtils").getBotOriginFromBotMetricsEntryPoint(R)
@@ -77,10 +77,24 @@ __d(
           L != null
             ? o("WAWebBotLoggingUtils").getBotOriginFromBotMetricsEntryPoint(L)
             : null,
-        responses: i.map(u),
+        responses: i.map(d),
       };
     }
-    function u(e) {
+    async function u(e, t, n) {
+      return {
+        destinationGroupSize: await h(e, n),
+        destinationThreadType: c(e)
+          ? o("WAWebAiResponseUserJourneyMsgUtils").getAiResponseChatThreadType(
+              e,
+              t,
+            )
+          : null,
+      };
+    }
+    function c(e) {
+      return !e.isNewsletter() && !e.isStatus() && !e.isBroadcast();
+    }
+    function d(e) {
       return {
         botResponseId: o("WAWebAiResponseUserJourneyMsgUtils").getBotResponseId(
           e,
@@ -92,12 +106,12 @@ __d(
         ).getBotMessageResponseType(e),
       };
     }
-    async function c(e, t, n) {
+    async function m(e, t, n) {
       if (t == null)
         return o(
           "WAWebMetaAiConversationIdentity",
         ).getMetaAiConversationIdentity(null);
-      var r = await f({
+      var r = await y({
         failure: "resolve conversation identity",
         logReason: "ai-response-user-journey-conversation-identity-failed",
         lookup: function () {
@@ -108,16 +122,16 @@ __d(
         { chatType: t, conversationThreadId: r },
       );
     }
-    function d(e, t) {
-      return f({
+    function p(e, t) {
+      return y({
         failure: "hydrate prompt",
         logReason: "ai-response-user-journey-prompt-hydration-failed",
         lookup: function () {
-          return p(e, t);
+          return f(e, t);
         },
       });
     }
-    function m(e, t, n) {
+    function _(e, t, n) {
       var r,
         a =
           (r = o("WAWebThreadMsgUtils").getMsgAiThread(e)) != null
@@ -127,7 +141,7 @@ __d(
               : null;
       return a == null
         ? Promise.resolve(null)
-        : f({
+        : y({
             failure: "hash thread ID",
             logReason: "ai-response-user-journey-thread-hash-failed",
             lookup: function () {
@@ -135,7 +149,7 @@ __d(
             },
           });
     }
-    async function p(e, t) {
+    async function f(e, t) {
       var n = o("WAWebBotUtils").getBotPromptMsgKey(e);
       if (n == null) return null;
       var r = await t.getMessageByKey(n);
@@ -145,22 +159,24 @@ __d(
       var i = await t.getMessageByKey(a);
       return i;
     }
-    async function _(e, t) {
-      var n = e.id.remote;
-      if (!n.isGroup()) return null;
-      var a = o("WAWebWidFactory").asGroupWidOrThrow(n),
-        i = await f({
+    function g(e, t) {
+      return h(e.id.remote, t);
+    }
+    async function h(e, t) {
+      if (!e.isGroup()) return null;
+      var n = o("WAWebWidFactory").asGroupWidOrThrow(e),
+        a = await y({
           failure: "get group size",
           logReason: "ai-response-user-journey-group-size-failed",
           lookup: function () {
-            return t.getGroupParticipantCount(a);
+            return t.getGroupParticipantCount(n);
           },
         });
-      return i != null && i > 0
-        ? r("WAWebWamNumberToClientGroupSizeBucket")(i)
+      return a != null && a > 0
+        ? r("WAWebWamNumberToClientGroupSizeBucket")(a)
         : null;
     }
-    async function f(t) {
+    async function y(t) {
       var n = t.failure,
         a = t.logReason,
         i = t.lookup;
@@ -184,7 +200,8 @@ __d(
         );
       }
     }
-    l.buildAiResponseJourneyContext = s;
+    ((l.buildAiResponseJourneyContext = s),
+      (l.buildAiResponseJourneyDestination = u));
   },
   98,
 );

@@ -7,6 +7,7 @@ __d(
     "WAWebBackendApi",
     "WAWebCryptoCurve25519",
     "WAWebIdentityChangeApiWorkerCompatible",
+    "WAWebIdentityReplacementLog",
     "WAWebNoop",
     "WAWebProtocolStoreCommonApi",
     "WAWebSignalCommonUtils",
@@ -150,7 +151,67 @@ __d(
                     !1,
                   ));
               }
+              if (
+                o(
+                  "WAWebIdentityReplacementLog",
+                ).shouldRecordIdentityReplacement(t)
+              ) {
+                var s =
+                  r == null
+                    ? o("WAWebIdentityReplacementLog").phoneNumberAddressOfLid(
+                        t,
+                      )
+                    : null;
+                if (s != null) {
+                  var u = await this.loadIdentityKey(s);
+                  u != null &&
+                    u !== e &&
+                    (await o(
+                      "WAWebIdentityChangeApiWorkerCompatible",
+                    ).handleNewIdentity(
+                      o("WAWebWidFromSignalAddress").widFromSignalAddress(t),
+                      !1,
+                    ));
+                }
+                await this.$11(t, e, s);
+                return;
+              }
               await this.putIdentity(t, e);
+            }
+          }),
+          (n.$11 = async function (t, n, r) {
+            var e = this,
+              a = await this.$1.Mutex.identity.acquire();
+            try {
+              var i = await this.$8(t);
+              if (n != null && i === n) return;
+              var l = function () {
+                  return n == null ? e.$12(t) : e.$9(t, n);
+                },
+                s = i != null ? i : r != null ? await this.$8(r) : null;
+              if (s == null || s === n) {
+                l();
+                return;
+              }
+              var u = this.$1.IdentityStore.get(t);
+              await o("WAWebIdentityReplacementLog").recordIdentityReplacement(
+                t,
+                s,
+                function () {
+                  return (
+                    l(),
+                    function () {
+                      (e.$1.IdentityStore.set(
+                        t,
+                        u != null ? u : { deleted: !0 },
+                      ),
+                        e.$1.Dirty.identity.add(t));
+                    }
+                  );
+                },
+              );
+            } finally {
+              a.release();
             }
           }),
           (n.saveIdentity = async function (t, n) {
@@ -208,13 +269,33 @@ __d(
                   if (!(n == null || n.deleted !== void 0)) return n;
                 }));
           }),
-          (n.getAllIdentityRows = async function () {
+          (n.getAllIdentityRows = function () {
+            return o("WAWebSignalStoreApi").waSignalStore.getAllIdentityRows();
+          }),
+          (n.getPendingIdentityRows = function () {
+            var e = this,
+              t = new Map();
             return (
-              await this.flushBufferToDiskIfNotMemOnlyMode(),
-              o("WAWebSignalStoreApi").waSignalStore.getAllIdentityRows()
+              this.$1.Dirty.identity.forEach(function (n) {
+                var r = e.$1.IdentityStore.get(n);
+                r != null &&
+                  t.set(
+                    n,
+                    r.deleted
+                      ? null
+                      : {
+                          identifier: n,
+                          identityKey: r.identityKey,
+                          rowId: r.rowId,
+                          sentAddonRowId: r.sentAddonRowId,
+                          accountEncryptionState: r.accountEncryptionState,
+                        },
+                  );
+              }),
+              t
             );
           }),
-          (n.$11 = async function (t) {
+          (n.$13 = async function (t) {
             var e = this;
             if (t == null)
               throw r("err")(
@@ -253,12 +334,12 @@ __d(
           (n.bulkLoadIdentityKey = async function (t) {
             var e = await this.$1.Mutex.identity.acquire();
             try {
-              return await this.$11(t);
+              return await this.$13(t);
             } finally {
               e.release();
             }
           }),
-          (n.$12 = async function (n) {
+          (n.$14 = async function (n) {
             var t = this;
             if (n == null)
               throw r("err")(
@@ -282,7 +363,7 @@ __d(
                     var e = n.map(function (e) {
                         return e.identifier;
                       }),
-                      r = await t.$11(e),
+                      r = await t.$13(e),
                       a = n.filter(function (e, t) {
                         return !r[t];
                       });
@@ -314,12 +395,12 @@ __d(
           (n.bulkCreateIdentity = async function (t) {
             var e = await this.$1.Mutex.identity.acquire();
             try {
-              await this.$12(t);
+              await this.$14(t);
             } finally {
               e.release();
             }
           }),
-          (n.$13 = function (t) {
+          (n.$12 = function (t) {
             (this.$1.IdentityStore.set(t, { deleted: !0 }),
               this.$1.Dirty.identity.add(t));
           }),
@@ -328,14 +409,22 @@ __d(
               return Promise.reject(
                 r("err")("Tried to remove identity key for undefined/null key"),
               );
+            if (
+              o("WAWebIdentityReplacementLog").shouldRecordIdentityReplacement(
+                t,
+              )
+            ) {
+              await this.$11(t, null);
+              return;
+            }
             var e = await this.$1.Mutex.identity.acquire();
             try {
-              await this.$13(t);
+              await this.$12(t);
             } finally {
               e.release();
             }
           }),
-          (n.$14 = async function (t) {
+          (n.$15 = async function (t) {
             if (t != null) {
               if (!this.$1.PrekeyStore.has(t)) {
                 var e,
@@ -354,12 +443,12 @@ __d(
           (n.loadPreKey = async function (t) {
             var e = await this.$1.Mutex.preKey.acquire();
             try {
-              return await this.$14(t);
+              return await this.$15(t);
             } finally {
               e.release();
             }
           }),
-          (n.$15 = function (t) {
+          (n.$16 = function (t) {
             return t == null
               ? Promise.reject(
                   r("err")("Tried to remove pre key without keyId"),
@@ -371,7 +460,7 @@ __d(
           (n.removePreKey = async function (t) {
             var e = await this.$1.Mutex.preKey.acquire();
             try {
-              await this.$15(t);
+              await this.$16(t);
             } finally {
               e.release();
             }
@@ -394,7 +483,7 @@ __d(
               return this.$1.SignedPreKeyStore.get(t) || void 0;
             }
           }),
-          (n.$16 = async function (t) {
+          (n.$17 = async function (t) {
             var e;
             if (t != null) {
               if (!this.$1.SessionStore.has(t)) {
@@ -430,12 +519,12 @@ __d(
           (n.loadSession = async function (t) {
             var e = await this.$1.Mutex.session.acquire();
             try {
-              return await this.$16(t);
+              return await this.$17(t);
             } finally {
               e.release();
             }
           }),
-          (n.$17 = function (t, n) {
+          (n.$18 = function (t, n) {
             if (t == null)
               throw r("err")("Tried to put session without identifier");
             (this.$1.SessionStore.set(t, { session: n }),
@@ -444,12 +533,12 @@ __d(
           (n.storeSession = async function (t, n) {
             var e = await this.$1.Mutex.session.acquire();
             try {
-              this.$17(t, n);
+              this.$18(t, n);
             } finally {
               e.release();
             }
           }),
-          (n.$18 = function (t) {
+          (n.$19 = function (t) {
             if (t == null)
               throw r("err")("Tried to remove session without identifier");
             (this.$1.SessionStore.set(t, { deleted: !0 }),
@@ -458,12 +547,12 @@ __d(
           (n.removeSession = async function (t) {
             var e = await this.$1.Mutex.session.acquire();
             try {
-              this.$18(t);
+              this.$19(t);
             } finally {
               e.release();
             }
           }),
-          (n.$19 = async function (t) {
+          (n.$20 = async function (t) {
             var e = this,
               n = [];
             for (var r of t) this.$1.SessionStore.has(r) || n.push(r);
@@ -498,12 +587,12 @@ __d(
           (n.containSessions = async function (t) {
             var e = await this.$1.Mutex.session.acquire();
             try {
-              return await this.$19(t);
+              return await this.$20(t);
             } finally {
               e.release();
             }
           }),
-          (n.$20 = function (t, n) {
+          (n.$21 = function (t, n) {
             return t == null
               ? Promise.reject(
                   r("err")("Tried to put session without identifier"),
@@ -515,12 +604,12 @@ __d(
           (n.storeSenderKey = async function (t, n) {
             var e = await this.$1.Mutex.senderKey.acquire();
             try {
-              await this.$20(t, n);
+              await this.$21(t, n);
             } finally {
               e.release();
             }
           }),
-          (n.$21 = async function (t) {
+          (n.$22 = async function (t) {
             if (t != null) {
               if (!this.$1.SenderKeyStore.has(t)) {
                 var e = await o(
@@ -538,13 +627,13 @@ __d(
           (n.loadSenderKey = async function (t) {
             var e = await this.$1.Mutex.senderKey.acquire();
             try {
-              return await this.$21(t);
+              return await this.$22(t);
             } finally {
               e.release();
             }
           }),
           (n.removeOwnSenderKey = async function (t) {
-            ((this.$5 = !0), await this.$22());
+            ((this.$5 = !0), await this.$23());
             var e = await this.$1.Mutex.senderKey.acquire();
             try {
               (this.$3++,
@@ -558,14 +647,14 @@ __d(
               e.release();
             }
           }),
-          (n.$23 = function (t) {
+          (n.$24 = function (t) {
             return (this.$7.set(t, this.$3), t);
           }),
           (n.commitSnapshot = async function (t, n) {
             var e = this;
-            if ((n === void 0 && (n = r("WAWebNoop")), !this.$24())) {
+            if ((n === void 0 && (n = r("WAWebNoop")), !this.$25())) {
               n();
-              var o = this.$25(t, t.senderKeyUpdate);
+              var o = this.$26(t, t.senderKeyUpdate);
               this.$6.add(o);
               try {
                 await o;
@@ -579,7 +668,7 @@ __d(
               var i;
               n();
               var l = (i = this.$7.get(t)) != null ? i : 0;
-              await this.$25(
+              await this.$26(
                 t,
                 t.senderKeyUpdate.filter(function (t) {
                   var n,
@@ -591,7 +680,7 @@ __d(
               a.release();
             }
           }),
-          (n.$24 = function () {
+          (n.$25 = function () {
             return (
               !this.$5 &&
                 (o("WAWebABProps").getABPropConfigValue(
@@ -604,10 +693,10 @@ __d(
               this.$5
             );
           }),
-          (n.$22 = async function () {
+          (n.$23 = async function () {
             await Promise.allSettled(Array.from(this.$6));
           }),
-          (n.$25 = function (t, n) {
+          (n.$26 = function (t, n) {
             return o("WAWebSignalStorageUtils")
               .getStorage()
               .lock(
@@ -643,7 +732,7 @@ __d(
           }),
           (n.generateSnapshot = function () {
             if (this.$2 === y.Memory)
-              return this.$23(this.$1.generateCacheUpdate());
+              return this.$24(this.$1.generateCacheUpdate());
           }),
           (n.deleteAllCache = function () {
             (o("WALogger")
@@ -661,6 +750,100 @@ __d(
           (n.hasPendingPersistWrites = function () {
             return this.$2 === y.Persist && this.$1.hasDirty();
           }),
+          (n.hasPendingSessionOrSenderKeyWrites = function () {
+            return (
+              this.$1.Dirty.session.size > 0 || this.$1.Dirty.senderKey.size > 0
+            );
+          }),
+          (n.recordAccountStateWithoutSessionWrite = async function (
+            t,
+            n,
+            r,
+            a,
+            i,
+          ) {
+            var e = i.cacheIfNotStored,
+              l = await this.$1.Mutex.identity.acquire();
+            try {
+              await this.$8(t);
+              var s = this.$27(t, n, r, a);
+              if (s == null) return "stale";
+              if (this.$2 === y.Persist) {
+                var u = await o(
+                  "WAWebSignalStoreApi",
+                ).waSignalStore.writeAccountEncryptionState(t, n, r, a);
+                if (u === "conflict") return "conflict";
+                if (u === "stored") return (this.$28(t, n, a), "persisted");
+                if (
+                  !this.$1.Dirty.identity.has(t) ||
+                  this.$1.IdentityStore.get(t) !== s
+                )
+                  return u === "other_key" ? "conflict" : "not_stored";
+              }
+              return e
+                ? (this.$1.IdentityStore.set(
+                    t,
+                    babelHelpers.extends({}, s, { accountEncryptionState: a }),
+                  ),
+                  this.$1.Dirty.identity.add(t),
+                  "cached")
+                : "not_stored";
+            } finally {
+              l.release();
+            }
+          }),
+          (n.$27 = function (t, n, r, o) {
+            var e,
+              a = this.$1.IdentityStore.get(t);
+            if (a == null || a.deleted !== void 0 || a.identityKey !== n)
+              return null;
+            var i = (e = a.accountEncryptionState) != null ? e : null;
+            return i === (r != null ? r : null) || i === o ? a : null;
+          }),
+          (n.$28 = function (t, n, r) {
+            var e = this.$1.IdentityStore.get(t);
+            e == null ||
+              e.deleted !== void 0 ||
+              e.identityKey !== n ||
+              this.$1.IdentityStore.set(
+                t,
+                babelHelpers.extends({}, e, { accountEncryptionState: r }),
+              );
+          }),
+          (n.isPersistingIdentityMetadata = function () {
+            return this.$2 === y.Persist;
+          }),
+          (n.restoreRetainedIdentityMetadataInCache = async function (t, n, r) {
+            var e = await this.$1.Mutex.identity.acquire();
+            try {
+              var o = n.accountEncryptionState;
+              if (o == null || !this.isPersistingIdentityMetadata())
+                return null;
+              var a = this.$27(t, n.identityKey, null, o);
+              if (a == null || !r()) return null;
+              var i = n.rowId,
+                l = n.sentAddonRowId,
+                s = babelHelpers.extends({}, a, { accountEncryptionState: o });
+              if (i != null) {
+                var u;
+                s.rowId = Math.min((u = a.rowId) != null ? u : i, i);
+              }
+              if (l != null) {
+                var c;
+                s.sentAddonRowId = Math.min(
+                  (c = a.sentAddonRowId) != null ? c : l,
+                  l,
+                );
+              }
+              return (
+                this.$1.IdentityStore.set(t, s),
+                this.$1.Dirty.identity.add(t),
+                s
+              );
+            } finally {
+              e.release();
+            }
+          }),
           (n.flushBufferToDiskIfNotMemOnlyMode = async function (t) {
             if ((t === void 0 && (t = r("WAWebNoop")), this.$2 === y.Memory))
               return Promise.resolve();
@@ -676,7 +859,7 @@ __d(
             var i = self.performance.now(),
               l = await this.$1.generateCacheUpdateThrottled();
             try {
-              (t(), await this.$25(l, l.senderKeyUpdate), this.$1.clearDirty());
+              (t(), await this.$26(l, l.senderKeyUpdate), this.$1.clearDirty());
             } finally {
               a.forEach(function (e) {
                 return e.release();
@@ -695,7 +878,7 @@ __d(
               )
               .tags("unified-store");
           }),
-          (n.$26 = async function (t, n, r, a) {
+          (n.$29 = async function (t, n, r, a) {
             var e = this;
             (o("WALogger")
               .LOG(
@@ -705,7 +888,7 @@ __d(
                   ])),
               )
               .tags("unified-store"),
-              await this.$11(r));
+              await this.$13(r));
             var i = [];
             (r.forEach(function (r) {
               var o = e.$1.IdentityStore.get(r);
@@ -736,12 +919,12 @@ __d(
           (n.updateIdentityRangeAfterEncryption = async function (t, n, r, o) {
             var e = await this.$1.Mutex.identity.acquire();
             try {
-              await this.$26(t, n, r, o);
+              await this.$29(t, n, r, o);
             } finally {
               e.release();
             }
           }),
-          (n.$27 = function (t) {
+          (n.$30 = function (t) {
             if (t == null) return Promise.resolve();
             var e = this.$1.SessionStore.get(t);
             return (
@@ -755,14 +938,14 @@ __d(
                       ])),
                   )
                   .tags("unified-store"),
-                this.$18(t)),
+                this.$19(t)),
               Promise.resolve()
             );
           }),
           (n.maybeCleanUpUnconvertedSession = async function (t) {
             var e = await this.$1.Mutex.session.acquire();
             try {
-              return await this.$27(t);
+              return await this.$30(t);
             } finally {
               e.release();
             }

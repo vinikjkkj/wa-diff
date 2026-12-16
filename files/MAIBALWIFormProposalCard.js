@@ -36,6 +36,7 @@ __d(
       f = c.useState,
       g = c.useSyncExternalStore,
       h = new Set([
+        "ADVANTAGE_AUDIENCE_UNAVAILABLE",
         "CONTINUOUS_UNAVAILABLE",
         "CTA_UNAVAILABLE",
         "CUSTOM_DISABLED",
@@ -107,32 +108,43 @@ __d(
                 (n == null ? void 0 : n.field) === "cta"
               ? o("parseLWIFormProposal").toLWICTAUndoCommand(t, n.to)
               : e === "undo" &&
-                  ((t == null ? void 0 : t.field) === "audience_age" ||
-                    (t == null ? void 0 : t.field) === "audience_custom" ||
-                    (t == null ? void 0 : t.field) === "audience_gender" ||
-                    (t == null ? void 0 : t.field) === "audience_interests" ||
-                    (t == null ? void 0 : t.field) === "audience_location") &&
-                  ((n == null ? void 0 : n.field) === "audience_age" ||
-                    (n == null ? void 0 : n.field) === "audience_custom" ||
-                    (n == null ? void 0 : n.field) === "audience_gender" ||
-                    (n == null ? void 0 : n.field) === "audience_interests" ||
-                    (n == null ? void 0 : n.field) === "audience_location")
-                ? o("parseLWIFormProposal").toLWIAudienceUndoCommand(
+                  (t == null ? void 0 : t.field) ===
+                    "audience_advantage_plus" &&
+                  (n == null ? void 0 : n.field) === "audience_advantage_plus"
+                ? o("parseLWIFormProposal").toLWIAdvantageAudienceUndoCommand(
                     t,
                     n.to,
-                    (a = n.refs) == null ? void 0 : a.fromRefs,
-                    n.audienceSwitch != null &&
-                      n.audienceSwitch.kind !== "update",
                   )
                 : e === "undo" &&
-                    (t == null ? void 0 : t.field) === "duration_days" &&
-                    (n == null ? void 0 : n.field) === "duration_days"
-                  ? o("parseLWIFormProposal").toLWIDurationUndoCommand(t, n.to)
-                  : t == null
-                    ? null
-                    : babelHelpers.extends({}, t, {
-                        mode: r ? "direct" : "cta",
-                      });
+                    ((t == null ? void 0 : t.field) === "audience_age" ||
+                      (t == null ? void 0 : t.field) === "audience_custom" ||
+                      (t == null ? void 0 : t.field) === "audience_gender" ||
+                      (t == null ? void 0 : t.field) === "audience_interests" ||
+                      (t == null ? void 0 : t.field) === "audience_location") &&
+                    ((n == null ? void 0 : n.field) === "audience_age" ||
+                      (n == null ? void 0 : n.field) === "audience_custom" ||
+                      (n == null ? void 0 : n.field) === "audience_gender" ||
+                      (n == null ? void 0 : n.field) === "audience_interests" ||
+                      (n == null ? void 0 : n.field) === "audience_location")
+                  ? o("parseLWIFormProposal").toLWIAudienceUndoCommand(
+                      t,
+                      n.to,
+                      (a = n.refs) == null ? void 0 : a.fromRefs,
+                      n.audienceSwitch != null &&
+                        n.audienceSwitch.kind !== "update",
+                    )
+                  : e === "undo" &&
+                      (t == null ? void 0 : t.field) === "duration_days" &&
+                      (n == null ? void 0 : n.field) === "duration_days"
+                    ? o("parseLWIFormProposal").toLWIDurationUndoCommand(
+                        t,
+                        n.to,
+                      )
+                    : t == null
+                      ? null
+                      : babelHelpers.extends({}, t, {
+                          mode: r ? "direct" : "cta",
+                        });
     }
     function I(e, t) {
       var n = o("MAIBALWIFormProposalPress").getLWIFormProposalPressInFlight(e),
@@ -698,7 +710,11 @@ __d(
         [Fe, qe, U],
       );
       var Ue = !Ae && Ne && (de == null || R(de.receipt)) && !Pe,
-        Ve = Ne && $e != null && Pe !== "STALE_FORM",
+        Ve =
+          Ne &&
+          $e != null &&
+          Pe !== "STALE_FORM" &&
+          ($e.field !== "audience_advantage_plus" || $e.to === "on"),
         He = function (t) {
           Ie.current ||
             C == null ||

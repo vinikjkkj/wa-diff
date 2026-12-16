@@ -3,11 +3,13 @@ __d(
   [
     "fbt",
     "WALogger",
+    "WAWebEmojiText.react",
     "WAWebFormatParticipantNames",
     "WAWebPairList",
     "WAWebStringsWithMultiplePluralParts",
     "WAWebUserUtils",
     "WAWebWid",
+    "react",
   ],
   function (t, n, r, o, a, i, l, s) {
     var e,
@@ -23,18 +25,20 @@ __d(
       y,
       C,
       b,
-      v = function (t) {
+      v,
+      S = v || (v = o("react")),
+      R = function (t) {
         return t instanceof r("WAWebWid") && o("WAWebUserUtils").isMeAccount(t);
       };
-    function S(e) {
+    function L(e) {
       return !e;
     }
-    function R(e) {
+    function E(e) {
       var t = e.author,
         n = e.subject,
         r = e.subtype,
         o = e.templateParams;
-      return L({
+      return k({
         author: t,
         clickable: !1,
         subject: n,
@@ -42,52 +46,54 @@ __d(
         templateParams: o,
       });
     }
-    function L(t) {
-      var n = t.author,
-        r = t.clickable,
-        a = t.subject,
-        i = t.subtype,
-        l = t.templateParams,
-        s = n
+    function k(t) {
+      var n = t.asString,
+        r = t.author,
+        a = t.clickable,
+        i = t.subject,
+        l = t.subtype,
+        s = t.templateParams,
+        u = n != null ? n : !a,
+        c = r
           ? o("WAWebFormatParticipantNames").getFormattedName({
-              clickable: r,
-              jid: n,
-              subtype: i,
+              clickable: a,
+              jid: r,
+              subtype: l,
             })
           : null,
-        u = a
+        d = i
           ? o("WAWebFormatParticipantNames").getFormattedName({
-              clickable: r,
-              jid: a,
+              clickable: a,
+              jid: i,
             })
           : null;
-      switch (i) {
+      switch (l) {
         case "parent_group_link":
-          return M(l, r, n, s);
+          return A(s, a, r, c, u);
         case "sibling_group_link":
-          return w(l, r, n, s, i);
+          return F(s, a, r, c, l, u);
         case "sub_group_link":
           break;
         case "parent_group_unlink":
-          return N(l, r, n, s);
+          return w(s, a, r, c, u);
         case "integrity_parent_group_unlink":
-          return P(l, r);
+          return M(s, a, u);
         case "delete_parent_group_unlink":
         case "delete_parent_group":
-          return $(l, s, n, r);
+          return N(s, c, r, a, u);
         case "sibling_group_unlink":
-          return A(l, r, n, s);
+          return O(s, a, r, c, u);
         case "sub_group_unlink":
           break;
         case "community_create":
-          return F(l, r, n, s);
+          return B(s, a, r, c, u);
         case "linked_group_join":
-          return O(a, u);
+          return W(i, d);
         case "auto_add":
         case "default_sub_group_admin_add":
-          return B(l, r, s);
+          return q(s, a, c, u);
         case "invite_auto_add":
-          return W(l, r, a, u);
+          return U(s, a, i, d, u);
         default:
           o("WALogger").LOG(
             e ||
@@ -95,50 +101,50 @@ __d(
                 "wa:formatLinkNotification:unknown message subtype: ",
                 "",
               ])),
-            i,
+            l,
           );
           break;
       }
     }
-    function E(e) {
+    function I(e) {
       return s._(/*BTDS*/ "", [s._param("community_name", e)]);
     }
-    E.displayName = E.name + " [from " + i.id + "]";
-    function k() {
+    I.displayName = I.name + " [from " + i.id + "]";
+    function T() {
       return s._(/*BTDS*/ "");
     }
-    k.displayName = k.name + " [from " + i.id + "]";
-    function I(e, t) {
+    T.displayName = T.name + " [from " + i.id + "]";
+    function D(e, t) {
       return s._(/*BTDS*/ "", [
         s._param("author", e),
         s._param("community_name", t),
       ]);
     }
-    I.displayName = I.name + " [from " + i.id + "]";
-    function T(e) {
+    D.displayName = D.name + " [from " + i.id + "]";
+    function x(e) {
       return s._(/*BTDS*/ "", [s._param("author", e)]);
     }
-    T.displayName = T.name + " [from " + i.id + "]";
-    function D(e) {
+    x.displayName = x.name + " [from " + i.id + "]";
+    function $(e) {
       return s._(/*BTDS*/ "", [s._param("community_name", e)]);
     }
-    D.displayName = D.name + " [from " + i.id + "]";
-    function x() {
+    $.displayName = $.name + " [from " + i.id + "]";
+    function P() {
       return s._(/*BTDS*/ "");
     }
-    x.displayName = x.name + " [from " + i.id + "]";
-    function $(e, t, n, r) {
-      var a,
-        i = e[0];
+    P.displayName = P.name + " [from " + i.id + "]";
+    function N(e, t, n, r, a) {
+      var i,
+        l = e[0];
       return (
-        i != null &&
-          typeof i == "string" &&
-          !S(i) &&
-          (a = o(
+        l != null &&
+          typeof l == "string" &&
+          !L(l) &&
+          (i = o(
             "WAWebFormatParticipantNames",
-          ).getClickableDeactivatedCommunityName(i, r)),
-        a != null && t != null
-          ? v(n)
+          ).getClickableDeactivatedCommunityName(l, r)),
+        i != null && t != null
+          ? R(n)
             ? (o("WALogger").LOG(
                 u ||
                   (u = babelHelpers.taggedTemplateLiteralLoose([
@@ -150,7 +156,7 @@ __d(
                   "community",
                   o(
                     "WAWebFormatParticipantNames",
-                  ).getCommunityNameInQuotationMarks(a, !r),
+                  ).getCommunityNameInQuotationMarks(i, a),
                 ),
               ]))
             : (o("WALogger").LOG(
@@ -165,19 +171,19 @@ __d(
                   "community",
                   o(
                     "WAWebFormatParticipantNames",
-                  ).getCommunityNameInQuotationMarks(a, !r),
+                  ).getCommunityNameInQuotationMarks(i, a),
                 ),
               ]))
-          : v(n)
+          : R(n)
             ? s._(/*BTDS*/ "")
             : t != null
               ? s._(/*BTDS*/ "", [s._param("author", t)])
               : s._(/*BTDS*/ "")
       );
     }
-    $.displayName = $.name + " [from " + i.id + "]";
-    function P(e, t) {
-      var n = o(
+    N.displayName = N.name + " [from " + i.id + "]";
+    function M(e, t, n) {
+      var r = o(
         "WAWebFormatParticipantNames",
       ).getClickableIntegrityDeactivateCommunityName({
         asString: !0,
@@ -185,7 +191,7 @@ __d(
         communityName: e[1],
         jid: e[0],
       });
-      return n != null
+      return r != null
         ? (o("WALogger").LOG(
             d ||
               (d = babelHelpers.taggedTemplateLiteralLoose([
@@ -196,24 +202,25 @@ __d(
             s._param(
               "community",
               o("WAWebFormatParticipantNames").getCommunityNameInQuotationMarks(
+                r,
                 n,
-                !t,
               ),
             ),
           ]))
         : s._(/*BTDS*/ "");
     }
-    P.displayName = P.name + " [from " + i.id + "]";
-    function N(e, t, n, r) {
-      var a = babelHelpers.arrayLikeToArray(e).slice(0),
-        i = o(
+    M.displayName = M.name + " [from " + i.id + "]";
+    function w(e, t, n, r, a) {
+      var i = babelHelpers.arrayLikeToArray(e).slice(0),
+        l = o(
           "WAWebFormatParticipantNames",
         ).getFormattedCommunityNameWithAlternative({
-          jid: a[0],
-          asString: !t,
-          alternativeStringName: a[1],
+          jid: i[0],
+          asString: a,
+          clickable: t,
+          alternativeStringName: i[1],
         });
-      return i != null && v(n)
+      return l != null && R(n)
         ? (o("WALogger").LOG(
             m ||
               (m = babelHelpers.taggedTemplateLiteralLoose([
@@ -224,14 +231,14 @@ __d(
             s._param(
               "community",
               o("WAWebFormatParticipantNames").getCommunityNameInQuotationMarks(
-                i,
-                !t,
+                l,
+                a,
               ),
             ),
           ]))
-        : i == null && v(n)
+        : l == null && R(n)
           ? s._(/*BTDS*/ "")
-          : i != null && n != null
+          : l != null && n != null
             ? (o("WALogger").LOG(
                 p ||
                   (p = babelHelpers.taggedTemplateLiteralLoose([
@@ -244,10 +251,10 @@ __d(
                   "community",
                   o(
                     "WAWebFormatParticipantNames",
-                  ).getCommunityNameInQuotationMarks(i, !t),
+                  ).getCommunityNameInQuotationMarks(l, a),
                 ),
               ]))
-            : i != null && n == null
+            : l != null && n == null
               ? (o("WALogger").LOG(
                   _ ||
                     (_ = babelHelpers.taggedTemplateLiteralLoose([
@@ -259,23 +266,24 @@ __d(
                     "community",
                     o(
                       "WAWebFormatParticipantNames",
-                    ).getCommunityNameInQuotationMarks(i, !t),
+                    ).getCommunityNameInQuotationMarks(l, a),
                   ),
                 ]))
-              : i == null && n != null
+              : l == null && n != null
                 ? s._(/*BTDS*/ "", [s._param("author", r)])
                 : s._(/*BTDS*/ "");
     }
-    N.displayName = N.name + " [from " + i.id + "]";
-    function M(e, t, n, r) {
-      var a = o(
+    w.displayName = w.name + " [from " + i.id + "]";
+    function A(e, t, n, r, a) {
+      var i = o(
         "WAWebFormatParticipantNames",
       ).getFormattedCommunityNameWithAlternative({
         jid: e[0],
-        asString: !t,
+        asString: a,
+        clickable: t,
         alternativeStringName: e[1],
       });
-      return !S(a) && v(n)
+      return !L(i) && R(n)
         ? (o("WALogger").LOG(
             f ||
               (f = babelHelpers.taggedTemplateLiteralLoose([
@@ -286,14 +294,14 @@ __d(
             s._param(
               "community",
               o("WAWebFormatParticipantNames").getCommunityNameInQuotationMarks(
+                i,
                 a,
-                !t,
               ),
             ),
           ]))
-        : S(a) && v(n)
+        : L(i) && R(n)
           ? s._(/*BTDS*/ "")
-          : !S(a) && n != null
+          : !L(i) && n != null
             ? (o("WALogger").LOG(
                 g ||
                   (g = babelHelpers.taggedTemplateLiteralLoose([
@@ -306,10 +314,10 @@ __d(
                   "community",
                   o(
                     "WAWebFormatParticipantNames",
-                  ).getCommunityNameInQuotationMarks(a, !t),
+                  ).getCommunityNameInQuotationMarks(i, a),
                 ),
               ]))
-            : !S(a) && n == null
+            : !L(i) && n == null
               ? (o("WALogger").LOG(
                   h ||
                     (h = babelHelpers.taggedTemplateLiteralLoose([
@@ -321,23 +329,53 @@ __d(
                     "community",
                     o(
                       "WAWebFormatParticipantNames",
-                    ).getCommunityNameInQuotationMarks(a, !t),
+                    ).getCommunityNameInQuotationMarks(i, a),
                   ),
                 ]))
-              : S(a) && n != null
+              : L(i) && n != null
                 ? s._(/*BTDS*/ "", [s._param("author", r)])
                 : s._(/*BTDS*/ "");
     }
-    M.displayName = M.name + " [from " + i.id + "]";
-    function w(e, t, n, r, a) {
-      var i = babelHelpers.arrayLikeToArray(e).slice(0),
-        l = o("WAWebFormatParticipantNames").getFormattedGroupListForCommunity({
-          asString: !t,
-          groups: i,
+    A.displayName = A.name + " [from " + i.id + "]";
+    function F(e, t, n, r, a, i) {
+      var l = babelHelpers.arrayLikeToArray(e).slice(0),
+        u = o("WAWebFormatParticipantNames").getFormattedGroupListForCommunity({
+          asString: i,
+          clickable: t,
+          groups: l,
           subtype: a,
         }),
+        c = o("WAWebPairList").unFlattenPairList(l).length;
+      return n != null && !R(n)
+        ? u == null
+          ? s._(/*BTDS*/ "", [s._plural(c, "count"), s._param("author", r)])
+          : s._(/*BTDS*/ "", [
+              s._plural(c),
+              s._param("author", r),
+              s._param("groups", u),
+            ])
+        : u == null
+          ? s._(/*BTDS*/ "", [s._plural(c, "count")])
+          : i
+            ? o(
+                "WAWebStringsWithMultiplePluralParts",
+              ).getCommunityGroupsAddedString({ formattedNames: u }, c)
+            : o(
+                "WAWebStringsWithMultiplePluralParts",
+              ).getCommunityGroupsAddedStringComponent(
+                { formattedNames: u, count: c },
+                c,
+              );
+    }
+    function O(e, t, n, r, a) {
+      var i = babelHelpers.arrayLikeToArray(e).slice(0),
+        l = o("WAWebFormatParticipantNames").getFormattedGroupListForCommunity({
+          asString: a,
+          clickable: t,
+          groups: i,
+        }),
         u = o("WAWebPairList").unFlattenPairList(i).length;
-      return n != null && !v(n)
+      return n != null && !R(n)
         ? l == null
           ? s._(/*BTDS*/ "", [s._plural(u, "count"), s._param("author", r)])
           : s._(/*BTDS*/ "", [
@@ -347,81 +385,55 @@ __d(
             ])
         : l == null
           ? s._(/*BTDS*/ "", [s._plural(u, "count")])
-          : t
+          : a
             ? o(
                 "WAWebStringsWithMultiplePluralParts",
-              ).getCommunityGroupsAddedStringComponent(
-                { formattedNames: l, count: u },
-                u,
-              )
+              ).getCommunityGroupsRemovedString({ formattedNames: l }, u)
             : o(
-                "WAWebStringsWithMultiplePluralParts",
-              ).getCommunityGroupsAddedString({ formattedNames: l }, u);
-    }
-    function A(e, t, n, r) {
-      var a = babelHelpers.arrayLikeToArray(e).slice(0),
-        i = o("WAWebFormatParticipantNames").getFormattedGroupListForCommunity({
-          asString: !t,
-          groups: a,
-        }),
-        l = o("WAWebPairList").unFlattenPairList(a).length;
-      return n != null && !v(n)
-        ? i == null
-          ? s._(/*BTDS*/ "", [s._plural(l, "count"), s._param("author", r)])
-          : s._(/*BTDS*/ "", [
-              s._plural(l),
-              s._param("author", r),
-              s._param("groups", i),
-            ])
-        : i == null
-          ? s._(/*BTDS*/ "", [s._plural(l, "count")])
-          : t
-            ? o(
                 "WAWebStringsWithMultiplePluralParts",
               ).getCommunityGroupsRemovedStringComponent(
-                { formattedNames: i, count: l },
-                l,
-              )
-            : o(
-                "WAWebStringsWithMultiplePluralParts",
-              ).getCommunityGroupsRemovedString({ formattedNames: i }, l);
+                { formattedNames: l, count: u },
+                u,
+              );
     }
-    function F(e, t, n, r) {
-      var a = o(
+    function B(e, t, n, r, a) {
+      var i = o(
         "WAWebFormatParticipantNames",
       ).getFormattedCommunityNameWithAlternative({
         jid: e[0],
-        asString: !t,
+        asString: a,
+        clickable: t,
         alternativeStringName: e[1],
       });
-      return S(a)
+      return L(i)
         ? r != null
-          ? T(r)
-          : v(n)
-            ? k()
-            : x()
-        : v(n)
-          ? E(a)
+          ? x(r)
+          : R(n)
+            ? T()
+            : P()
+        : R(n)
+          ? I(i)
           : r != null
-            ? I(r, a)
-            : D(a);
+            ? D(r, i)
+            : $(i);
     }
-    function O(e, t) {
-      return v(e)
+    function W(e, t) {
+      return R(e)
         ? s._(/*BTDS*/ "")
         : s._(/*BTDS*/ "", [s._param("author", t)]);
     }
-    O.displayName = O.name + " [from " + i.id + "]";
-    function B(e, t, n) {
+    W.displayName = W.name + " [from " + i.id + "]";
+    function q(e, t, n, r) {
       if (e && e.length >= 2) {
-        var r = o(
+        var a = o(
           "WAWebFormatParticipantNames",
         ).getFormattedCommunityNameWithAlternative({
           jid: e[0],
-          asString: !t,
+          asString: r,
+          clickable: t,
           alternativeStringName: e[1],
         });
-        return S(r)
+        return L(a)
           ? s._(/*BTDS*/ "", [s._param("author", n)])
           : (o("WALogger").LOG(
               y ||
@@ -435,28 +447,34 @@ __d(
                 "community",
                 o(
                   "WAWebFormatParticipantNames",
-                ).getCommunityNameInQuotationMarks(r, !t),
+                ).getCommunityNameInQuotationMarks(a, r),
               ),
             ]));
       }
       return s._(/*BTDS*/ "", [s._param("author", n)]);
     }
-    B.displayName = B.name + " [from " + i.id + "]";
-    function W(e, t, n, r) {
-      var a,
-        i = !1;
+    q.displayName = q.name + " [from " + i.id + "]";
+    function U(e, t, n, r, a) {
+      var i,
+        l = !1;
       return (
         e &&
           e.length >= 3 &&
-          ((a = o("WAWebFormatParticipantNames").getFormattedNameIfExists(
+          ((i = o("WAWebFormatParticipantNames").getFormattedNameIfExists(
             e[0],
-            !t,
+            a,
+            void 0,
+            t,
           )),
-          a == null && (a = e[1]),
-          e[2] === "true" && (i = !0)),
-        i
-          ? v(n)
-            ? S(a)
+          i == null &&
+            (i =
+              a || L(e[1])
+                ? e[1]
+                : S.jsx(o("WAWebEmojiText.react").EmojiText, { text: e[1] })),
+          e[2] === "true" && (l = !0)),
+        l
+          ? R(n)
+            ? L(i)
               ? s._(/*BTDS*/ "")
               : (o("WALogger").LOG(
                   b ||
@@ -469,12 +487,12 @@ __d(
                     "group-name",
                     o(
                       "WAWebFormatParticipantNames",
-                    ).getCommunityNameInQuotationMarks(a, !t),
+                    ).getCommunityNameInQuotationMarks(i, a),
                   ),
                 ]))
             : s._(/*BTDS*/ "", [s._param("user_name", r)])
-          : v(n)
-            ? S(a)
+          : R(n)
+            ? L(i)
               ? s._(/*BTDS*/ "")
               : (o("WALogger").LOG(
                   C ||
@@ -487,15 +505,15 @@ __d(
                     "group-name",
                     o(
                       "WAWebFormatParticipantNames",
-                    ).getCommunityNameInQuotationMarks(a, !t),
+                    ).getCommunityNameInQuotationMarks(i, a),
                   ),
                 ]))
             : s._(/*BTDS*/ "", [s._param("user_name", r)])
       );
     }
-    ((W.displayName = W.name + " [from " + i.id + "]"),
-      (l.formatLinkNotifAsFbt = R),
-      (l.formatLinkNotification = L));
+    ((U.displayName = U.name + " [from " + i.id + "]"),
+      (l.formatLinkNotifAsFbt = E),
+      (l.formatLinkNotification = k));
   },
   226,
 );

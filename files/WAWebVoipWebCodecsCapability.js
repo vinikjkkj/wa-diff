@@ -14,6 +14,7 @@ __d(
     "WAWebVoipWebCodecsEncoderBrowserGating",
     "WAWebVoipWebCodecsEncoderODS",
     "WAWebVoipWebCodecsEncoderState",
+    "WAWebVoipWebCodecsUnreliableBrowsers",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
@@ -27,16 +28,17 @@ __d(
       p,
       _,
       f = { dec: null, encCamera: null, encScreenShare: null },
-      g = { camera: !1, probed: !1, screenShare: !1 };
-    async function h(t) {
+      g = { dec: !1, encCamera: !1, encScreenShare: !1 },
+      h = { camera: !1, probed: !1, screenShare: !1 };
+    async function y(t) {
       var n = o("WAWebVoipDynamicVideoCodecGate").initDynamicVideoCodecGate(t),
-        r = y(),
-        a = n ? b() : f,
+        r = C(),
+        a = n ? v() : f,
         i = !1,
-        l = g;
+        l = h;
       try {
-        var c = await S(a.dec, n);
-        ((i = c.decoder), (l = await I(c, a, n)));
+        var c = await L(a.dec, n);
+        ((i = c.decoder), (l = await D(c, a, n)));
       } catch (t) {
         o("WALogger").WARN(
           e ||
@@ -47,9 +49,9 @@ __d(
           t,
         );
       }
-      (await k(r),
+      (await T(r),
         n &&
-          (C(
+          (b(
             "webcodecs_capability_source",
             o("WAWebVoipQplHelpers")
               .voipInitQplAnnotateWebCodecsCapabilitySource,
@@ -57,7 +59,7 @@ __d(
           ),
           o(
             "WAWebVoipSoftwareVideoCodecPreference",
-          ).addSoftwareVideoCodecPipelines(v(a))));
+          ).addSoftwareVideoCodecPipelines(R(a))));
       var d = l.camera || l.screenShare;
       return (
         o("WALogger").LOG(
@@ -87,7 +89,7 @@ __d(
         }
       );
     }
-    function y() {
+    function C() {
       try {
         return o(
           "WAWebVoipVideoWebCodecsRenderer",
@@ -106,7 +108,7 @@ __d(
         );
       }
     }
-    function C(e, t, n) {
+    function b(e, t, n) {
       try {
         t(n);
       } catch (t) {
@@ -122,7 +124,15 @@ __d(
           .catching(r("getErrorSafe")(t));
       }
     }
-    function b() {
+    function v() {
+      var e = S();
+      return o(
+        "WAWebVoipWebCodecsUnreliableBrowsers",
+      ).isWebCodecsUnreliableForBrowser()
+        ? g
+        : e;
+    }
+    function S() {
       var e = {
         dec: o(
           "WAWebVoipWebCodecsCapabilityCache",
@@ -142,7 +152,7 @@ __d(
         e
       );
     }
-    function v(e) {
+    function R(e) {
       var t = e.dec,
         n = e.encCamera,
         r = e.encScreenShare,
@@ -154,8 +164,8 @@ __d(
         o
       );
     }
-    async function S(e, t) {
-      var n = t && e == null ? await R() : null,
+    async function L(e, t) {
+      var n = t && e == null ? await E() : null,
         r = e != null ? e : n;
       return (
         await o("WAWebVoipVideoRendererRegistry").videoRendererRegistry.init({
@@ -178,14 +188,16 @@ __d(
         }
       );
     }
-    async function R() {
+    async function E() {
       try {
         var e = await o(
             "WAWebVoipVideoWebCodecsRenderer",
-          ).WAWebVoipVideoWebCodecsRenderer.probeAvailability(!0),
+          ).WAWebVoipVideoWebCodecsRenderer.probeAvailability(!0, {
+            decodeStoredKeyFrame: !0,
+          }),
           t = e.finalResult,
           n = e.result;
-        return (n === "timeout" && L(t), E(n) ? n === "pass" : null);
+        return (n === "timeout" && k(t), I(n) ? n === "pass" : null);
       } catch (e) {
         return (
           o("WALogger")
@@ -200,7 +212,7 @@ __d(
         );
       }
     }
-    async function L(e) {
+    async function k(e) {
       var t = await e;
       (o("WALogger").LOG(
         p ||
@@ -216,16 +228,16 @@ __d(
             t === "pass",
           ));
     }
-    function E(e) {
+    function I(e) {
       return e !== "timeout" && e !== "threw";
     }
-    async function k(e) {
+    async function T(e) {
       if (e === !1) {
         var t = o(
           "WAWebVoipVideoWebCodecsRenderer",
         ).WAWebVoipVideoWebCodecsRenderer.getAvailabilityResult();
         t != null &&
-          C(
+          b(
             "webcodecs_decoder_probe_result",
             o("WAWebVoipQplHelpers").voipInitQplAnnotateWebCodecsDecoderProbe,
             await t.catch(function () {
@@ -234,14 +246,14 @@ __d(
           );
       }
     }
-    async function I(e, t, n) {
+    async function D(e, t, n) {
       var r,
         a,
         i,
         l,
         s = e.decoder,
         u = e.decoderWorks;
-      if (!T()) return g;
+      if (!x()) return h;
       n &&
         (o("WAWebVoipVideoCodecODS").logWebCodecsCapabilityCacheLookup(
           "enc_cam",
@@ -251,12 +263,12 @@ __d(
           "enc_ss",
           t.encScreenShare,
         ));
-      var c = D(t);
+      var c = $(t);
       if (c != null) return babelHelpers.extends({}, c, { probed: !1 });
       var d = u !== !1,
-        m = d ? await x(s, n) : null;
+        m = d ? await P(s, n) : null;
       return (
-        n && m != null && P(t, m),
+        n && m != null && M(t, m),
         {
           camera: (r = (a = t.encCamera) != null ? a : m) != null ? r : !1,
           probed: d,
@@ -265,7 +277,7 @@ __d(
         }
       );
     }
-    function T() {
+    function x() {
       return (
         !o(
           "WAWebVoipWebCodecsEncoderBrowserGating",
@@ -275,14 +287,14 @@ __d(
         ) === !0
       );
     }
-    function D(e) {
+    function $(e) {
       var t = e.encCamera,
         n = e.encScreenShare;
       return t !== !0 && n !== !0 && (t == null || n == null)
         ? null
         : { camera: t != null ? t : !0, screenShare: n != null ? n : !0 };
     }
-    async function x(e, t) {
+    async function P(e, t) {
       try {
         return !e &&
           !(await o(
@@ -297,7 +309,7 @@ __d(
                 "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
                   e,
               );
-            })(await $(t));
+            })(await N(t));
       } catch (e) {
         return (
           o("WALogger")
@@ -312,13 +324,13 @@ __d(
         );
       }
     }
-    async function $(e) {
+    async function N(e) {
       var t = await o("WAWebVoipWebCodecsEncoderState").checkEncoderSupport(
         o("WAWebVoipWebCodecsEncoderODS").logWebCodecsEncoderEncodeCheck,
         e,
       );
       return (
-        C(
+        b(
           "webcodecs_encoder_check_result",
           o("WAWebVoipQplHelpers").voipInitQplAnnotateWebCodecsEncoderCheck,
           t,
@@ -326,7 +338,7 @@ __d(
         t
       );
     }
-    function P(e, t) {
+    function M(e, t) {
       var n = e.encCamera,
         r = e.encScreenShare;
       (n == null &&
@@ -340,7 +352,7 @@ __d(
             t,
           ));
     }
-    function N(e) {
+    function w(e) {
       var t = e.decoder,
         n = e.dynamicVideoCodec,
         r = e.encoder;
@@ -354,8 +366,8 @@ __d(
         },
       };
     }
-    ((l.initWebCodecsVideoCapabilities = h),
-      (l.getWebCodecsABPropOverrides = N));
+    ((l.initWebCodecsVideoCapabilities = y),
+      (l.getWebCodecsABPropOverrides = w));
   },
   98,
 );

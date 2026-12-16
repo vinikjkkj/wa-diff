@@ -237,6 +237,7 @@ __d(
             a("botSessionTransparencyType"),
             a("botModeSelection"),
             a("botModeOverride"),
+            a("botMetricsMetadata"),
             a("newsletterAdminInviteInfo"),
             a("newsletterFollowerInviteInfo"),
             a("bizContentPlaceholderType"),

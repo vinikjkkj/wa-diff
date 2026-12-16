@@ -17,6 +17,7 @@ __d(
     "WAWebMessageDeliveryCounters",
     "WAWebMessageQueueImpl",
     "WAWebNoop",
+    "WAWebNullFunc",
     "WAWebOfflineResumeCounters",
     "WAWebOneQueueConnectionAbortGuard",
     "WAWebOneQueuePromiseScheduler",
@@ -111,15 +112,7 @@ __d(
       var t = e.dropOnDisconnect,
         n = babelHelpers.objectWithoutPropertiesLoose(e, d),
         r = he(n.isOffline, t === !0, n.connection);
-      return B(
-        n,
-        r,
-        r != null
-          ? function () {
-              return null;
-            }
-          : null,
-      );
+      return B(n, r, r != null ? o("WAWebNullFunc").returnNull : null);
     }
     function B(e, t, n) {
       var r,

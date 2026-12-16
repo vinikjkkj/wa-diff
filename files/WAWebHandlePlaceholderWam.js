@@ -195,7 +195,8 @@ __d(
     function h(e) {
       return !(
         e.subtype === "view_once_unavailable_fanout" ||
-        e.subtype === "acp_unavailable_fanout"
+        e.subtype === "acp_unavailable_fanout" ||
+        e.subtype === "reporting_token_drop"
       );
     }
     ((l.postPlaceholderActivityAddEvent = e),

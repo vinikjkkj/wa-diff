@@ -10,6 +10,7 @@ __d(
     "WAWebBotUtils",
     "WAWebFileUtils",
     "WAWebHatchGating",
+    "WAWebHeifToJpeg",
     "WAWebL10nFilesize",
     "WAWebMediaEditorEnumsThemes",
     "WAWebMediaFileErrors",
@@ -17,6 +18,8 @@ __d(
     "WAWebMediaGatingUtils",
     "WAWebMediaInputEvents",
     "WAWebMimeTypes",
+    "WAWebMsgType",
+    "WAWebNoop",
     "WAWebResolveSupportedMediaTypes",
     "WAWebServerPropConstants",
     "WAWebSingleSelection",
@@ -136,7 +139,7 @@ __d(
             var u = new (o("WAWebAttachMediaModel").AttachMedia)({
               id: t,
               caption: l,
-              file: this.$AttachMediaCollection$p_5(n),
+              file: this.$AttachMediaCollection$p_5(n, a, e.fileOrigin),
               quality: r,
               supportedTypes: a,
             });
@@ -205,9 +208,9 @@ __d(
           o("WAWebMediaInputEvents").emitMediaInputEvent({
             type: "attachments_processed",
             chat: r,
-            mediaTypes: d.map(p),
+            mediaTypes: d.map(f),
             origin: n,
-            tooLargeTypes: _(d),
+            tooLargeTypes: g(d),
           });
         }),
         (n.processAttachments = async function (t, n, r, o, a, i, l) {
@@ -215,12 +218,12 @@ __d(
         }),
         (n.$AttachMediaCollection$p_6 = async function (t, n, a, i, l, s, u) {
           var e = this,
-            c = this.getPreviewableMedias().length,
-            d = t.length + c > i ? Math.max(i - c, 0) : t.length,
-            m = t.length - d;
-          d === 0 ? m && this.trigger("max_upload_limit", m) : this.ignore(m);
-          var p = t.slice(0, d).map(function (t) {
-            var i = e.$AttachMediaCollection$p_5(t);
+            d = this.getPreviewableMedias().length,
+            m = t.length + d > i ? Math.max(i - d, 0) : t.length,
+            p = t.length - m;
+          m === 0 ? p && this.trigger("max_upload_limit", p) : this.ignore(p);
+          var _ = t.slice(0, m).map(function (t) {
+            var i = e.$AttachMediaCollection$p_5(t, a, n);
             (s != null &&
               (i = i.then(function (e) {
                 if (
@@ -253,59 +256,59 @@ __d(
               fileOrigin: n,
               supportedTypes: a,
             });
-            if (!(t instanceof Promise)) {
-              var c,
-                d,
+            if ((c(l, t, i), !(t instanceof Promise))) {
+              var d,
                 m,
                 p,
-                _ =
-                  (c = t.filename) != null
-                    ? c
-                    : (d = t.file) == null
-                      ? void 0
-                      : d.name,
+                _,
                 f =
-                  (m = t.mimetype) != null
-                    ? m
-                    : (p = t.file) == null
+                  (d = t.filename) != null
+                    ? d
+                    : (m = t.file) == null
                       ? void 0
-                      : p.type;
-              (_ != null || f != null) && l.set({ filename: _, mimetype: f });
+                      : m.name,
+                g =
+                  (p = t.mimetype) != null
+                    ? p
+                    : (_ = t.file) == null
+                      ? void 0
+                      : _.type;
+              (f != null || g != null) && l.set({ filename: f, mimetype: g });
             }
             return l;
           });
-          this.add(p);
-          var _ = this.$AttachMediaCollection$p_1;
-          _ != null &&
-            p.forEach(function (t) {
-              return e.$AttachMediaCollection$p_7(t, _);
+          this.add(_);
+          var f = this.$AttachMediaCollection$p_1;
+          f != null &&
+            _.forEach(function (t) {
+              return e.$AttachMediaCollection$p_7(t, f);
             });
-          var f = this.getActive();
+          var g = this.getActive();
           return (
             this.unsetActive(),
-            p.forEach(function (t) {
+            _.forEach(function (t) {
               e.listenTo(
                 t,
                 o("WAWebAttachMediaGetters").PREVIEWABLE_ROOT_EVENTS,
                 function () {
-                  e.$AttachMediaCollection$p_8(p, f);
+                  e.$AttachMediaCollection$p_8(_, g);
                 },
               );
             }),
             Promise.all(t).then(function () {
-              e.$AttachMediaCollection$p_8(p, f);
+              e.$AttachMediaCollection$p_8(_, g);
             }),
             await Promise.all(
-              p.map(function (e) {
+              _.map(function (e) {
                 return e.processPromise;
               }),
             ),
             l && l(),
-            p.forEach(function (t) {
+            _.forEach(function (t) {
               return e.$AttachMediaCollection$p_9(t, n);
             }),
-            this.$AttachMediaCollection$p_8(p, f),
-            p
+            this.$AttachMediaCollection$p_8(_, g),
+            _
           );
         }),
         (n.$AttachMediaCollection$p_8 = function (t, n) {
@@ -334,20 +337,21 @@ __d(
             this.mediaPickerStatsLogger.logAdd(t.id, e, n);
           }
         }),
-        (n.$AttachMediaCollection$p_5 = function (t) {
-          return Promise.resolve(t).then(function (e) {
+        (n.$AttachMediaCollection$p_5 = function (t, n, r) {
+          return Promise.resolve(t).then(async function (e) {
+            var t = await u(e, n, r);
             return (
-              (e.filename == null || e.filename === "") &&
-                (e.filename = e.file.name),
-              (e.mimetype == null || e.mimetype === "") &&
-                (e.mimetype = e.file.type),
-              e.type ||
-                (e.type = o("WAWebFileUtils").typeFromMimetype(e.file.type)),
-              !e.type &&
-                e.mimetype != null &&
-                e.mimetype !== "" &&
-                (e.type = o("WAWebFileUtils").typeFromMimetype(e.mimetype)),
-              e
+              (t.filename == null || t.filename === "") &&
+                (t.filename = t.file.name),
+              (t.mimetype == null || t.mimetype === "") &&
+                (t.mimetype = t.file.type),
+              t.type ||
+                (t.type = o("WAWebFileUtils").typeFromMimetype(t.file.type)),
+              !t.type &&
+                t.mimetype != null &&
+                t.mimetype !== "" &&
+                (t.type = o("WAWebFileUtils").typeFromMimetype(t.mimetype)),
+              t
             );
           });
         }),
@@ -362,8 +366,8 @@ __d(
             u = 0,
             c = 0,
             d = null,
+            m = 0,
             p = 0,
-            _ = 0,
             f = 0,
             g = 0,
             h = 0,
@@ -408,7 +412,7 @@ __d(
                       break;
                     case o("WAWebFileUtils").FILETYPE.DOCUMENT:
                       e.isVcardOverMmsDocument
-                        ? (p += e.documentPageCount)
+                        ? (m += e.documentPageCount)
                         : ((c += 1), (d = e.exception.uploadLimit));
                       break;
                   }
@@ -416,9 +420,9 @@ __d(
                   e.exception instanceof
                   o("WAWebMediaFileErrors").MediaFileEmpty
                 )
-                  switch (m(e)) {
+                  switch (_(e)) {
                     case o("WAWebFileUtils").FILETYPE.IMAGE:
-                      _ += 1;
+                      p += 1;
                       break;
                     case o("WAWebFileUtils").FILETYPE.VIDEO:
                       f += 1;
@@ -487,9 +491,9 @@ __d(
             );
           }
           if (
-            (p > 0 &&
-              e.push(s._(/*BTDS*/ "", [s._plural(p), s._param("maxSize", S)])),
-            _ > 0 && e.push(s._(/*BTDS*/ "", [s._plural(_, "number")])),
+            (m > 0 &&
+              e.push(s._(/*BTDS*/ "", [s._plural(m), s._param("maxSize", S)])),
+            p > 0 && e.push(s._(/*BTDS*/ "", [s._plural(p, "number")])),
             f > 0 &&
               e.push(s._(/*BTDS*/ "", [s._plural(f, "number"), s._plural(f)])),
             g > 0 &&
@@ -504,7 +508,7 @@ __d(
           ) {
             e = [];
             var k = i + l + u + c,
-              I = _ + f + g + h,
+              I = p + f + g + h,
               T = k + I + C;
             C === 0
               ? (k !== 0 &&
@@ -531,7 +535,7 @@ __d(
         }),
         (n.canSendMedia = function (t) {
           if (t.isWaitingToPrepare) return !1;
-          var e = d(t);
+          var e = p(t);
           return e != null &&
             o("WAWebMimeTypes").isPdfDocument(e) &&
             t.state !==
@@ -549,7 +553,7 @@ __d(
           });
         }),
         (n.isGettingPhotosReady = function () {
-          return this.getModelsArray().some(c);
+          return this.getModelsArray().some(m);
         }),
         (n.hasQualityForAll = function () {
           return this.$AttachMediaCollection$p_1 != null;
@@ -573,7 +577,7 @@ __d(
             }));
         }),
         (n.isStillToApplyQualityToAll = function (t, n) {
-          return t.hdEligible && t.quality !== n && u(t);
+          return t.hdEligible && t.quality !== n && d(t);
         }),
         (n.$AttachMediaCollection$p_7 = function (t, n) {
           var e,
@@ -592,7 +596,7 @@ __d(
             });
         }),
         (n.$AttachMediaCollection$p_11 = function (t, n) {
-          if (!(t.quality === n || !u(t))) {
+          if (!(t.quality === n || !d(t))) {
             var e = this.$AttachMediaCollection$p_2;
             (e != null && !e.qualities.has(t) && e.qualities.set(t, t.quality),
               t.updateQuality(n));
@@ -602,7 +606,34 @@ __d(
       );
     })(o("WAWebBaseCollection").BaseCollection);
     e.model = o("WAWebAttachMediaModel").AttachMedia;
-    function u(e) {
+    async function u(e, t, n) {
+      if (e.type === o("WAWebFileUtils").FILETYPE.DOCUMENT) return e;
+      var r = await o("WAWebHeifToJpeg").maybePrepareHeifAttachment({
+        file: e.file,
+        filename: e.filename,
+        fileOrigin: n,
+        preserveAlpha: e.stickerMaker === !0,
+        supportsDocument:
+          t == null || t.has(o("WAWebMsgType").MSG_TYPE.DOCUMENT),
+      });
+      return r == null
+        ? e
+        : babelHelpers.extends({}, e, {
+            file: r.file,
+            filename: r.file !== e.file ? r.file.name : e.filename,
+            mimetype: r.mimetype,
+            type: r.type,
+          });
+    }
+    function c(e, t, n) {
+      var o = Promise.all([t, n]).then(function (e) {
+        var t = e[0],
+          n = e[1];
+        return n.file === t.file ? n : t;
+      });
+      (o.catch(r("WAWebNoop")), e.preserveProvenanceSourceAttachment(o));
+    }
+    function d(e) {
       return (
         !e.mediaEditorData.hasEdits() ||
         o(
@@ -610,30 +641,30 @@ __d(
         ).isMediaEditorKeepEditsOnQualitySwitchEnabled()
       );
     }
-    function c(e) {
+    function m(e) {
       return (
         (e.isSwitchingQuality === !0 || e.isEditedExportStale === !0) &&
         r("justknobx")._("4491")
       );
     }
-    function d(e) {
+    function p(e) {
       if (e.mimetype != null && e.mimetype !== "") return e.mimetype;
       var t = e.file;
       return t instanceof File ? t.type : null;
     }
-    function m(e) {
+    function _(e) {
       var t = e.file;
       if (!(t instanceof Blob || t instanceof File))
         throw r("err")("expected file to be a Blob or File");
       return o("WAWebFileUtils").typeFromMimetype(t.type);
     }
-    function p(e) {
+    function f(e) {
       var t = e.exception;
       return t instanceof r("WAWebMediaFileTooLargeError")
         ? t.mediaType
         : e.type;
     }
-    function _(e) {
+    function g(e) {
       var t = [];
       for (var n of e) {
         var o = n.exception;

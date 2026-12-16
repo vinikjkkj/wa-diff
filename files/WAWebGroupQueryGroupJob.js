@@ -425,20 +425,15 @@ __d(
                   prevParticipantIds: Q == null ? void 0 : Q.participants,
                 });
               try {
-                var te,
-                  ne = await o(
-                    "WAWebGroupAgentRemovalSystemMsgs",
-                  ).genGroupAgentRemovalMsgsForMetadata({
-                    currentParticipants: q,
-                    groupWid: t,
-                    isLidAddressingMode:
-                      (te = u == null ? void 0 : u.isLidAddressingMode) != null
-                        ? te
-                        : T.isLidAddressingMode,
-                    previousParticipantIds: ee != null ? ee : [],
-                  });
+                var te = await o(
+                  "WAWebGroupAgentRemovalSystemMsgs",
+                ).genGroupAgentRemovalMsgsForMetadata({
+                  currentParticipants: q,
+                  groupWid: t,
+                  previousParticipantIds: ee != null ? ee : [],
+                });
                 await Promise.all(
-                  ne.map(function (e) {
+                  te.map(function (e) {
                     return o(
                       "WAWebHandleSingleMsgWorkerCompatible",
                     ).handleSingleMsg({

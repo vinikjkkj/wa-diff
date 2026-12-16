@@ -154,6 +154,29 @@ __d(
     }
     function L(e) {
       if (e == null || typeof e != "object") return null;
+      var t = e.text,
+        n = C(e.links, R);
+      if (typeof t != "string" || n == null) return null;
+      var r = { links: n, text: t },
+        o = E(r).filter(function (e) {
+          return e.url != null;
+        });
+      return o.length === n.length ? r : null;
+    }
+    function E(e) {
+      var t = [],
+        n = e.text;
+      for (var r of e.links) {
+        var o = n.indexOf(r.label);
+        o < 0 ||
+          (o > 0 && t.push({ text: n.slice(0, o), url: null }),
+          t.push({ text: r.label, url: r.url }),
+          (n = n.slice(o + r.label.length)));
+      }
+      return (n !== "" && t.push({ text: n, url: null }), t);
+    }
+    function k(e) {
+      if (e == null || typeof e != "object") return null;
       var t = e.key,
         n = e.kind,
         r = e.overflow_after,
@@ -180,7 +203,7 @@ __d(
             tone: h(e.tone),
           };
     }
-    function E(e) {
+    function I(e) {
       if (e == null || typeof e != "object") return null;
       var t = e.count,
         n = e.index,
@@ -193,13 +216,13 @@ __d(
         ? { count: t, index: n, label: r }
         : null;
     }
-    function k(e) {
+    function T(e) {
       if (e == null || typeof e != "object") return null;
       var t = e.decision,
         n = e.header,
         r = e.lifecycle,
         o = e.policy,
-        a = C(e.blocks, L);
+        a = C(e.blocks, k);
       if (
         a == null ||
         t == null ||
@@ -216,8 +239,10 @@ __d(
         l = n.action,
         s = r.phase,
         u = o.tier,
-        c = y(n.target);
+        c = y(n.target),
+        d = o.legal_lines == null ? [] : C(o.legal_lines, L);
       if (
+        d == null ||
         typeof i != "string" ||
         typeof l != "string" ||
         typeof s != "string" ||
@@ -225,14 +250,14 @@ __d(
         c == null
       )
         return null;
-      var d = e.recipe,
-        _ = typeof d == "string" && m.has(d) ? d : "REVIEW",
-        f = null;
-      return _ === "SEQUENCE" &&
-        ((f = C(e.steps, k)), f == null || f.length === 0)
+      var _ = e.recipe,
+        f = typeof _ == "string" && m.has(_) ? _ : "REVIEW",
+        g = null;
+      return f === "SEQUENCE" &&
+        ((g = C(e.steps, T)), g == null || g.length === 0)
         ? null
         : {
-            authority: p(_, e.authority) ? "commit" : "none",
+            authority: p(f, e.authority) ? "commit" : "none",
             blocks: a,
             decision: {
               chat_more: t.chat_more === !0,
@@ -244,13 +269,14 @@ __d(
             header: {
               action: l,
               subject: h(n.subject),
-              switcher: E(n.switcher),
+              switcher: I(n.switcher),
               target: c,
             },
             lifecycle: {
               applied_title: h(r.applied_title),
               applying_status: h(r.applying_status),
               applying_title: h(r.applying_title),
+              confirmation_link: R(r.confirmation_link),
               confirmation_text: h(r.confirmation_text),
               confirmation_title: h(r.confirmation_title),
               failed_title: h(r.failed_title),
@@ -263,13 +289,14 @@ __d(
               ack: h(o.ack),
               copy: h(o.copy),
               legal: o.legal === !0,
+              legal_lines: d,
               tier: u,
             },
-            recipe: _,
-            steps: f != null ? f : void 0,
+            recipe: f,
+            steps: g != null ? g : void 0,
           };
     }
-    function I(e) {
+    function D(e) {
       if (e == null) return null;
       var t;
       try {
@@ -285,7 +312,7 @@ __d(
         i = n.expires_at,
         l = n.state_revision,
         s = n.status,
-        u = k(t.card);
+        u = T(t.card);
       return typeof r != "string" ||
         typeof a != "string" ||
         typeof i != "number" ||
@@ -297,7 +324,7 @@ __d(
             action_id: r,
             approval_zone: h(o),
             card: u,
-            credential: T(t.credential),
+            credential: x(t.credential),
             digest: a,
             error: h(t.error),
             expires_at: i,
@@ -305,7 +332,7 @@ __d(
             status: s,
           };
     }
-    function T(e) {
+    function x(e) {
       if (e == null || typeof e != "object") return null;
       var t = e.kind,
         n = e.subject_id;
@@ -313,7 +340,7 @@ __d(
         ? null
         : { kind: t, subject_id: n };
     }
-    function D(e) {
+    function $(e) {
       if (e == null) return null;
       var t;
       try {
@@ -322,7 +349,7 @@ __d(
         return null;
       }
       if (t == null || typeof t != "object") return null;
-      var n = k(t.card);
+      var n = T(t.card);
       return (n == null ? void 0 : n.recipe) === "PREREQUISITE" ? n : null;
     }
     ((l.parseGovernedReviewHandle = e),
@@ -333,9 +360,10 @@ __d(
       (l.getMAIBAActionCardRecipe = _),
       (l.isMAIBAActionCardCommit = f),
       (l.getMAIBAActionCardPhase = g),
-      (l.parseActionCardSpec = k),
-      (l.parseGovernedActionJSON = I),
-      (l.parseGovernedPrerequisiteJSON = D));
+      (l.splitMAIBAActionCardLegalLine = E),
+      (l.parseActionCardSpec = T),
+      (l.parseGovernedActionJSON = D),
+      (l.parseGovernedPrerequisiteJSON = $));
   },
   98,
 );

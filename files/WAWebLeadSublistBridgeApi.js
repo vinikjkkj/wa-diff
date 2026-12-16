@@ -5,6 +5,7 @@ __d(
     "WALogger",
     "WAWebCustomerProfileChangeNotifier",
     "WAWebLeadSublistChangeNotifier",
+    "WAWebPendingLeadRemovals",
     "WAWebWidFactory",
     "WAWebWidToJid",
     "getErrorSafe",
@@ -28,7 +29,8 @@ __d(
           );
         },
         leadRemovedFromChat: function (n) {
-          var t = n.chatJid;
+          var t = n.chatJid,
+            a = o("WAWebPendingLeadRemovals").holdPendingLeadRemoval();
           return r("JSResourceForInteraction")("WAWebSyncLeadStageToProfile")
             .__setRef("WAWebLeadSublistBridgeApi")
             .load()
@@ -48,7 +50,8 @@ __d(
                 )
                 .catching(r("getErrorSafe")(t))
                 .sendLogs("lead-removed-clear-stage-load-failed");
-            });
+            })
+            .finally(a);
         },
         serverLeadStageApplied: function (t) {
           var e = t.profileChatJid;
@@ -71,7 +74,7 @@ __d(
             .load()
             .then(function (t) {
               var r = t.leadStageServerApplyResult;
-              return r(n, e);
+              return r(n, e, "notification");
             })
             .catch(function (e) {
               o("WALogger")

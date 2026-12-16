@@ -330,7 +330,7 @@ __d(
             ])),
           o("WAWebUserUtils").getMeDeviceLidOrThrow(),
         ),
-        o("WAWebAeaRollout").logAeaOfflineIdentityRefetchSplitExposure(),
+        o("WAWebAeaRollout").isAeaEnforcementEnabled(),
         n("cr:21431") == null || n("cr:21431").startLabyrinthShadowTriggers(),
         r("WAWebEnvironment").isWindows)
       ) {

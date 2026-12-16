@@ -6,6 +6,7 @@ __d(
     "WAWebAddonEncryptionError",
     "WAWebAddonInfraError",
     "WAWebDBProcessEditProtocolMsgs",
+    "WAWebHandleMsgError",
     "WAWebHandleMsgValidate",
     "WAWebLidMigrationUtils",
     "WAWebMessageEditDecryptedMsgDataConversion",
@@ -56,6 +57,8 @@ __d(
             return t.value;
           case "rejected": {
             var n = t.reason;
+            if (n instanceof o("WAWebHandleMsgError").ReportingTokenDropError)
+              return;
             if (
               n instanceof
                 o("WAWebMessageEditValidationError")
@@ -189,10 +192,9 @@ __d(
         });
       return (
         v != null && (S.messageSecret = new Uint8Array(v)),
-        await o("WAWebHandleMsgValidate").validateAndProcessReportingTokenInfo({
-          renderableMsgs: [S],
-          forceDualEncryptedValidation: !0,
-        }),
+        await o(
+          "WAWebHandleMsgValidate",
+        ).validateAndProcessAddonReportingTokenInfo(S),
         o("WAWebDBProcessEditProtocolMsgs").generateMessageEdit(t, b, {
           clientReceivedTsMillis: s,
         })

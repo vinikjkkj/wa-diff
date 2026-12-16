@@ -5,48 +5,59 @@ __d(
     "use strict";
     var e = 8,
       s = 1024;
-    function u(t) {
+    function u(e, t) {
+      return t && e.kind === "payment" && e.opensPaymentMethods;
+    }
+    function c(t) {
       var n,
         r = o("WAWebHatchJsonReaders").readObject(t, "max_total"),
-        a = p(r, "value");
+        a = _(r, "value");
       if (a === "") return null;
       var i =
         (n = o("WAWebHatchJsonReaders").readArray(t, "rows")) != null ? n : [];
       if (i.length > e) return null;
-      var l = c(i);
+      var l = d(i);
       return l == null || l.length === 0
         ? null
         : {
             rows: l,
             maxTotal: {
-              label: p(r, "label"),
-              caption: p(r, "caption"),
+              label: _(r, "label"),
+              caption: _(r, "caption"),
               value: a,
             },
-            twoLineRows: _(t, "two_line_rows"),
+            twoLineRows: f(t, "two_line_rows"),
           };
     }
-    function c(e) {
+    function d(e) {
       var t = [];
       for (var n of e)
         if (o("WAWebHatchJsonReaders").isObject(n)) {
-          var r = p(n, "text"),
-            a = p(n, "title"),
-            i = p(n, "subtitle");
+          var r = _(n, "text"),
+            a = _(n, "title"),
+            i = _(n, "subtitle");
           if (!(r === "" && a === "" && i === "")) {
-            if ([r, a, i].some(m)) return null;
+            if ([r, a, i].some(p)) return null;
             t.push({
-              kind: d(p(n, "kind")),
+              kind: m(_(n, "kind")),
               text: r,
               title: a,
               subtitle: i,
-              subtitleIcon: p(n, "subtitle_icon"),
+              subtitleIcon: o("WAWebHatchJsonReaders").readTrimmedString(
+                n,
+                "subtitle_icon",
+              ),
+              cardBrand: o("WAWebHatchJsonReaders").readTrimmedString(
+                n,
+                "card_brand",
+              ),
+              opensPaymentMethods: f(n, "opens_payment_methods"),
             });
           }
         }
       return t;
     }
-    function d(e) {
+    function m(e) {
       return e === "sign_in"
         ? "sign_in"
         : e === "payment"
@@ -55,17 +66,17 @@ __d(
             ? "expiry"
             : "unknown";
     }
-    function m(e) {
+    function p(e) {
       return Array.from(e).length > s;
     }
-    function p(e, t) {
+    function _(e, t) {
       return o("WAWebHatchJsonReaders").readTextOrNumber(e, t).trim();
     }
-    function _(e, t) {
+    function f(e, t) {
       var n = o("WAWebHatchJsonReaders").readField(e, t);
       return n === !0 || (typeof n == "string" && n.toLowerCase() === "true");
     }
-    l.decodeHatchPurchasePreapproval = u;
+    ((l.opensHatchPaymentMethods = u), (l.decodeHatchPurchasePreapproval = c));
   },
   98,
 );

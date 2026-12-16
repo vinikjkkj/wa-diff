@@ -9,8 +9,8 @@ __d(
     "WAWebCanvasUtils",
     "WAWebDecodeWebpToRgba",
     "WAWebDocumentUploadEnrichment",
-    "WAWebFileTypeFromBytes",
     "WAWebFileUtils",
+    "WAWebHeifFileType",
     "WAWebImageUtils",
     "WAWebMediaCleanFileName",
     "WAWebMediaConstants",
@@ -166,7 +166,13 @@ __d(
             s,
             a,
             o("WAWebImageUtils").BLOB | o("WAWebImageUtils").CANVAS,
-            { transparency: l, minDimension: i },
+            {
+              transparency: l,
+              minDimension: i,
+              skipJpegPassthrough: o(
+                "WAWebHeifFileType",
+              ).isSupportedHeifMimeType(e.type()),
+            },
           ),
           m = d.height,
           p = d.images,
@@ -587,7 +593,7 @@ __d(
             ? s
             : o("WAWebMimeTypes").MSCFB_MIME;
         }
-        var u = o("WAWebFileTypeFromBytes").fileTypeFromBytes(l);
+        var u = o("WAWebHeifFileType").sniffAttachmentFileType(l);
         if (u != null && u.mime) {
           var c = o("WAWebMimeTypes").isAllowedDocumentMimetype(u.mime, t, !0);
           if (!r("isStringNullOrEmpty")(c)) return c;

@@ -16,8 +16,8 @@ __d(
     "WAWebModalManager",
     "WAWebReachoutTimelockRestrictedModalLoadable",
     "WAWebReachoutTimelockUtils",
-    "WAWebToast.react",
-    "WAWebToastManager",
+    "WDSIconIcGroupAdd.react",
+    "WDSToastImperativeHost",
     "getErrorSafe",
     "react",
   ],
@@ -32,7 +32,7 @@ __d(
       f = "409",
       g = 0;
     async function h(e, t, n) {
-      var r;
+      var a;
       if (o("WAWebReachoutTimelockUtils").isUserReachoutTimelocked())
         return (
           o("WAWebModalManager").ModalManager.open(
@@ -45,32 +45,44 @@ __d(
           { errorCode: g, failedCount: e.length }
         );
       n();
-      var a = await y(e, t);
-      o("WAWebToastManager").ToastManager.open(
-        c.jsx(o("WAWebToast.react").Toast, {
-          action:
-            a.inviteResults.length > 0
-              ? {
-                  actionText: s._(/*BTDS*/ ""),
-                  onAction: function () {
-                    return b(a.inviteResults, 0);
-                  },
-                }
-              : null,
-          msg: S(a, t),
-        }),
+      var i = await y(e, t),
+        l = i.failedGroupCount + i.unavailableGroupCount,
+        u = S(i, t);
+      return (
+        l === 0 && i.inviteResults.length === 0
+          ? o("WDSToastImperativeHost").showWDSToast({
+              testid: "toast-body",
+              align: "start",
+              type: "default",
+              Icon: r("WDSIconIcGroupAdd.react"),
+              message: u,
+            })
+          : o("WDSToastImperativeHost").showWDSToast({
+              testid: "toast-body",
+              align: "start",
+              type: "error",
+              message: u,
+              action:
+                i.inviteResults.length > 0
+                  ? {
+                      label: s._(/*BTDS*/ ""),
+                      onPress: function () {
+                        return b(i.inviteResults, 0);
+                      },
+                    }
+                  : void 0,
+            }),
+        {
+          errorCode: i.isRateLimited
+            ? m
+            : (a = i.errorCode) != null
+              ? a
+              : l > 0
+                ? g
+                : null,
+          failedCount: l,
+        }
       );
-      var i = a.failedGroupCount + a.unavailableGroupCount;
-      return {
-        errorCode: a.isRateLimited
-          ? m
-          : (r = a.errorCode) != null
-            ? r
-            : i > 0
-              ? g
-              : null,
-        failedCount: i,
-      };
     }
     async function y(t, n) {
       var a = !1,

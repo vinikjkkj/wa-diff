@@ -32,6 +32,7 @@ __d(
     "AdsMixedValue",
     "AdsPlacementRawSpecUtils",
     "AdsPlacementUIUtils",
+    "AdsPromotedObjectOmnichannelInStoreUtils",
     "AdsReasonBindings",
     "AdsSelectionLevelSelectors",
     "AdsUEditorAdgroupDAACOVisibilitySelectors",
@@ -845,6 +846,10 @@ __d(
           r("adsUEditorInjectEditingCampaignContext")(
             r("adsUEditorCampaignTOSAgreementSelector"),
           ),
+          e.campaigns.some(
+            o("AdsPromotedObjectOmnichannelInStoreUtils")
+              .hasWebsiteAndInStoreDatasets,
+          ),
         ],
         function (
           t,
@@ -901,9 +906,10 @@ __d(
           ee,
           te,
           ne,
+          re,
         ) {
           var e,
-            re = r("gkx")("12406") && (V || U) ? !1 : d === !0;
+            oe = r("gkx")("12406") && (V || U) ? !1 : d === !0;
           return {
             canUseTargetFrequencyInAuction: i,
             hasBudgetFlex: a,
@@ -944,7 +950,7 @@ __d(
             adsCAAPActiveRegulationRegions: B,
             adsCAAPIsIndiaActiveRegulationRegion: W,
             isLeadAdsConversionValueExpressionEnabled: q,
-            isAutoPlacementEnabledOrInAutomationUnificationExp: re,
+            isAutoPlacementEnabledOrInAutomationUnificationExp: oe,
             hasWhatsAppMMOnlyCampaign: H,
             shouldRenderCampaignGoalPGDSection:
               G &&
@@ -960,6 +966,7 @@ __d(
             hasCapaL0Campaign: Y,
             hasVAROnlyClosedBetaCampaign: J,
             allCampaignsAreNew: te,
+            hasWebsiteAndInStoreCampaign: re,
             isStructuredLeadsEligible:
               ((e = ne.page.getValue()) == null
                 ? void 0

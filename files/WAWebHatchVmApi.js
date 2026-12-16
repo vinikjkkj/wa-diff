@@ -396,6 +396,24 @@ __d(
             },
           );
         }),
+        (r.walletPreference = function (t) {
+          return this.request(
+            "GET",
+            o("WAWebHatchVmTransport").JarvisPaths.WALLET_PREFERENCE(t),
+            { responseShape: "flat-or-envelope", service: "daemon" },
+          );
+        }),
+        (r.walletPreferenceSave = function (t) {
+          return this.request(
+            "POST",
+            o("WAWebHatchVmTransport").JarvisPaths.WALLET_PREFERENCE_SAVE,
+            {
+              body: b(t),
+              responseShape: "flat-or-envelope",
+              service: "daemon",
+            },
+          );
+        }),
         (r.connectorScopeLink = function (t, n) {
           var e = o(
             "WAWebHatchOAuthCallbackClient",

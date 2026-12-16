@@ -29,7 +29,7 @@ __d(
           chatId: n.id,
           groupMetadata: r,
           secondaryProp: u == null ? null : !0,
-          isTextStatusDisplayable: l.has(e.contact),
+          isTextStatusDisplayable: l.has(e.contact.id),
         }),
       };
     }

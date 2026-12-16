@@ -13,6 +13,7 @@ __d(
     var e = n("$InternalEnum")({
       META_AI: "meta_ai",
       MUSE: "muse",
+      MUSE_SHARED_HISTORY: "muse_shared_history",
       GROUP_MUSE: "group_muse",
       GENERIC: "generic",
       THIRD_PARTY: "third_party",
@@ -24,6 +25,10 @@ __d(
       );
     }
     function u(t, n) {
+      var r = o(
+        "WAWebGroupAgentPrivacyNoticeParams",
+      ).getMuseSharedHistoryPrivacyNoticeAgent(t);
+      if (r != null) return { agent: r, kind: e.MUSE_SHARED_HISTORY };
       if (
         o("WAWebGroupAgentPrivacyNoticeParams").isGroupAgentPrivacyNoticeParams(
           t,
@@ -42,22 +47,27 @@ __d(
         ).isGenericGroupAgentPrivacyNoticeParams(t)
       )
         return { agent: null, kind: e.GENERIC };
-      var r = o(
-        "WAWebGroupAgentPrivacyNoticeParams",
-      ).getThirdPartyGroupAgentPrivacyNoticeAgent(t);
-      if (r != null) return { agent: r, kind: e.THIRD_PARTY };
       var a = o(
         "WAWebGroupAgentPrivacyNoticeParams",
+      ).getThirdPartyGroupAgentPrivacyNoticeAgent(t);
+      if (a != null) return { agent: a, kind: e.THIRD_PARTY };
+      var i = o(
+        "WAWebGroupAgentPrivacyNoticeParams",
       ).getSyncedGroupAgentPrivacyNoticeAgent(t);
-      return a == null
+      return i == null
         ? { agent: null, kind: e.META_AI }
-        : { agent: a, kind: d(a, n) };
+        : { agent: i, kind: d(i, n) };
     }
     function c(e) {
-      var t;
-      return (t = o(
-        "WAWebGroupAgentPrivacyNoticeParams",
-      ).getThirdPartyGroupAgentPrivacyNoticeAgent(e)) != null
+      var t, n;
+      return (t =
+        (n = o(
+          "WAWebGroupAgentPrivacyNoticeParams",
+        ).getThirdPartyGroupAgentPrivacyNoticeAgent(e)) != null
+          ? n
+          : o(
+              "WAWebGroupAgentPrivacyNoticeParams",
+            ).getMuseSharedHistoryPrivacyNoticeAgent(e)) != null
         ? t
         : o(
             "WAWebGroupAgentPrivacyNoticeParams",

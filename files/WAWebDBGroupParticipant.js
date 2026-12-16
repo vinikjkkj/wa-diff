@@ -5,6 +5,7 @@ __d(
     "WABatcher",
     "WAJids",
     "WALogger",
+    "WAWebApiParticipantStore",
     "WAWebDBGroupParticipantHelpers",
     "WAWebDBParticipantTypes",
     "WAWebGroupUtils",
@@ -13,6 +14,7 @@ __d(
     "WAWebPhashUtils",
     "WAWebPnhCagUtils",
     "WAWebSchemaParticipant",
+    "WAWebSenderKeyRotationGating",
     "WAWebWamGroupMetricCache",
     "WAWebWidFactory",
     "err",
@@ -30,83 +32,109 @@ __d(
       _,
       f = 3e3;
     async function g(e) {
-      var t = e.groupInfos,
-        n = await o("WAWebSchemaParticipant")
-          .getParticipantTable()
-          .bulkGet(
-            t.map(function (e) {
-              return e.id.toString();
-            }),
-          ),
-        r = new Map();
-      n.forEach(function (e) {
-        return e && r.set(e.groupId, e.senderKey);
-      });
-      var a = t.map(function (e) {
-        return h(e, r.get(e.id.toString()));
-      });
-      return o("WAWebSchemaParticipant")
-        .getParticipantTable()
-        .bulkCreateOrReplace(a);
+      var t = e.groupInfos;
+      return o("WAWebModelStorageUtils")
+        .getStorage()
+        .lock(
+          ["participant"],
+          async function (e) {
+            var n = e[0],
+              r = o(
+                "WAWebSenderKeyRotationGating",
+              ).isSenderKeyStaleHolderRotationEnabled(),
+              a = await n.bulkGet(
+                t.map(function (e) {
+                  return e.id.toString();
+                }),
+              ),
+              i = new Map();
+            a.forEach(function (e) {
+              return e && i.set(e.groupId, e);
+            });
+            var l = t.map(function (e) {
+              return h(e, i.get(e.id.toString()), r);
+            });
+            return n.bulkCreateOrReplace(l);
+          },
+          "updateGroupParticipantTableWithoutDeviceSync",
+        );
     }
-    function h(e, t) {
-      var n,
-        r,
+    function h(e, t, n) {
+      var r,
         a,
-        i = [],
+        i,
         l = [],
-        s = e.id.toString(),
-        u = [];
-      (n = e.participants) == null ||
-        n.forEach(function (e) {
-          (e.isAdmin && i.push(e.id),
-            e.isSuperAdmin && l.push(e.id),
-            u.push(e.id));
+        s = [],
+        u = e.id.toString(),
+        c = t == null ? void 0 : t.senderKey,
+        d = [];
+      (r = e.participants) == null ||
+        r.forEach(function (e) {
+          (e.isAdmin && l.push(e.id),
+            e.isSuperAdmin && s.push(e.id),
+            d.push(e.id));
         });
-      var c = !!e.defaultSubgroup,
-        d = c
+      var m = !!e.defaultSubgroup,
+        p = m
           ? o("WAWebPnhCagUtils").augmentedCagGroupParticipantList(
-              o("WAWebGroupUtils").amIGroupAdmin(i),
+              o("WAWebGroupUtils").amIGroupAdmin(l),
               e.participants,
             )
-          : u,
-        m =
-          (r =
-            (a = e.pastParticipants) == null
+          : d,
+        _ =
+          (a =
+            (i = e.pastParticipants) == null
               ? void 0
-              : a.map(function (e) {
+              : i.map(function (e) {
                   var t = e.id,
                     n = e.leaveReason,
                     r = e.leaveTs;
                   return { jid: t.toString(), leaveTs: r, leaveReason: n };
                 })) != null
-            ? r
+            ? a
             : [],
-        p = new Map();
-      if (
-        (d.forEach(function (e) {
-          p.set(String(e), !1);
-        }),
-        t)
-      ) {
-        var _ = new Set(
-          d.map(function (e) {
+        f = new Map();
+      p.forEach(function (e) {
+        f.set(String(e), !1);
+      });
+      var g = !1;
+      if (c) {
+        var h = new Set(
+          p.map(function (e) {
             return o("WAWebWidFactory").asUserWidOrThrow(e).user;
           }),
         );
-        t.forEach(function (e, t) {
-          _.has(o("WAWebWidFactory").createWid(t).user) && p.set(t, e);
+        c.forEach(function (e, r) {
+          h.has(o("WAWebWidFactory").createWid(r).user)
+            ? f.set(r, e)
+            : n &&
+              t != null &&
+              (g =
+                g ||
+                e ||
+                o("WAWebApiParticipantStore").isUnackedSenderKeyHolder(t, r));
         });
       }
+      var y =
+          g ||
+          (n && (t == null ? void 0 : t.rotateKey) === !0) ||
+          (!m &&
+            (t == null ? void 0 : t.rotateKey) === !0 &&
+            o(
+              "WAWebSenderKeyRotationGating",
+            ).isSenderKeyIdentityChangeRotationEnabled()),
+        C = n && m && !o("WAWebGroupUtils").amIGroupAdmin(l);
       return {
-        groupId: s,
-        participants: u.map(String),
-        pastParticipants: m,
-        admins: i.map(String),
-        superAdmins: l.map(String),
-        senderKey: p,
-        rotateKey: !1,
+        groupId: u,
+        participants: d.map(String),
+        pastParticipants: _,
+        admins: l.map(String),
+        superAdmins: s.map(String),
+        senderKey: f,
+        rotateKey: y && !C,
         staleType: o("WAWebDBParticipantTypes").STALE_TYPES.DEVICE,
+        unackedSenderKeyHolders:
+          (y && C) || t == null ? void 0 : t.unackedSenderKeyHolders,
       };
     }
     function y(e) {
@@ -645,8 +673,18 @@ __d(
                     "missing participant record to migrate",
                   ),
                   c = Array.from(u.senderKey.entries()),
-                  m = o("WAWebGroupUtils").amIGroupAdmin(u.admins),
-                  p = {
+                  m = c.map(function (e) {
+                    var t = e[0];
+                    return T(t, s).toString();
+                  }),
+                  p = new Map(
+                    c.map(function (e, t) {
+                      var n = e[0];
+                      return [n, m[t]];
+                    }),
+                  ),
+                  _ = o("WAWebGroupUtils").amIGroupAdmin(u.admins),
+                  f = {
                     admins: u.admins.map(function (e) {
                       return r("nullthrows")(
                         s(o("WAWebWidFactory").createWid(e)),
@@ -654,7 +692,7 @@ __d(
                       ).toString();
                     }),
                     participants: u.participants.map(function (e) {
-                      if (!m && !t) {
+                      if (!_ && !t) {
                         var n = o("WAWebWidFactory").createUserWidOrThrow(e);
                         return r("nullthrows")(
                           o("WAWebLidMigrationUtils").toLid(n),
@@ -667,17 +705,28 @@ __d(
                       ).toString();
                     }),
                     senderKey: new Map(
-                      c.map(function (e) {
-                        var t = e[0],
-                          n = e[1];
-                        return [I(t, s).toString(), !1];
+                      m.map(function (e) {
+                        return [e, !1];
+                      }),
+                    ),
+                    unackedSenderKeyHolders: o(
+                      "WAWebApiParticipantStore",
+                    ).addUnackedSenderKeyHolders(
+                      babelHelpers.extends({}, u, {
+                        unackedSenderKeyHolders: I(
+                          u.unackedSenderKeyHolders,
+                          p,
+                        ),
+                      }),
+                      m.filter(function (e, t) {
+                        return c[t][1];
                       }),
                     ),
                   },
-                  _ = { isLidAddressingMode: t };
+                  g = { isLidAddressingMode: t };
                 (await Promise.all([
-                  i.merge(e.toString(), p),
-                  l.merge(e.toString(), _),
+                  i.merge(e.toString(), f),
+                  l.merge(e.toString(), g),
                 ]),
                   (n = E.Success));
               } catch (t) {
@@ -699,6 +748,17 @@ __d(
       );
     }
     function I(e, t) {
+      if (e == null) return e;
+      var n = new Set();
+      return (
+        e.forEach(function (e) {
+          var r;
+          return n.add((r = t.get(e)) != null ? r : e);
+        }),
+        n
+      );
+    }
+    function T(e, t) {
       var n,
         a = o("WAWebWidFactory").createDeviceWidOrThrow(e),
         i = t(o("WAWebWidFactory").asUserWidOrThrow(a));
@@ -724,7 +784,7 @@ __d(
         )
         .toString();
     }
-    function T(e) {
+    function D(e) {
       var t = e.group;
       return o("WAWebModelStorageUtils")
         .getStorage()
@@ -739,7 +799,7 @@ __d(
           "markGroupParticipantsStale",
         );
     }
-    function D(e) {
+    function x(e) {
       var t = e.groupIds;
       return o("WAWebModelStorageUtils")
         .getStorage()
@@ -760,7 +820,7 @@ __d(
           "bulkMarkGroupParticipantsStale",
         );
     }
-    function x(e) {
+    function $(e) {
       var t = e.group,
         n = e.newId,
         r = e.oldId,
@@ -787,7 +847,7 @@ __d(
           "modifyGroupParticipant",
         );
     }
-    async function $(e) {
+    async function P(e) {
       var t,
         n,
         r,
@@ -878,7 +938,7 @@ __d(
         deviceCount: s.senderKey.size,
       };
     }
-    async function P(e) {
+    async function N(e) {
       try {
         var t = await o("WAWebSchemaParticipant")
           .getParticipantTable()
@@ -912,11 +972,11 @@ __d(
       (l.updateDBParticipants = L),
       (l.AddressingModeMigrationResult = E),
       (l.migrateParticipantInfoAddressingMode = k),
-      (l.markGroupParticipantStale = T),
-      (l.bulkMarkGroupParticipantStale = D),
-      (l.modifyGroupParticipant = x),
-      (l.getGroupParticipant = $),
-      (l.computeGroupParticipantsHash = P));
+      (l.markGroupParticipantStale = D),
+      (l.bulkMarkGroupParticipantStale = x),
+      (l.modifyGroupParticipant = $),
+      (l.getGroupParticipant = P),
+      (l.computeGroupParticipantsHash = N));
   },
   98,
 );

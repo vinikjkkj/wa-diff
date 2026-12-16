@@ -40,8 +40,11 @@ __d(
           ? o("WAWebGroupAgentSecurityVariant").GroupAgentSecurityVariant
               .META_AI
           : n ===
-              o("WAWebGroupAgentPrivacyNoticeKind").GroupAgentPrivacyNoticeKind
-                .MUSE
+                o("WAWebGroupAgentPrivacyNoticeKind")
+                  .GroupAgentPrivacyNoticeKind.MUSE ||
+              n ===
+                o("WAWebGroupAgentPrivacyNoticeKind")
+                  .GroupAgentPrivacyNoticeKind.MUSE_SHARED_HISTORY
             ? o("WAWebBotGroupGatingUtils").isMuseGroupAgentRenderingEnabled()
               ? o("WAWebGroupAgentSecurityVariant").GroupAgentSecurityVariant
                   .MUSE

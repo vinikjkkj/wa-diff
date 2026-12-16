@@ -19,13 +19,12 @@ __d(
     "WAWebRichTextInputConst",
     "WAWebStopEvent",
     "WAWebTimeSpentLoggingNavigation",
-    "WAWebToast.react",
-    "WAWebToastManager",
     "WAWebURLUtils",
     "WAWebWidFactory",
     "WDSButtonGroup.react",
     "WDSDialog.react",
     "WDSDialogBridge",
+    "WDSToastImperativeHost",
     "react",
   ],
   function (t, n, r, o, a, i, l, s) {
@@ -128,9 +127,12 @@ __d(
             c.jsx(r("WAWebMessageEditFlow.react"), { msg: n }),
           ),
           o("WAWebStopEvent").stopEvent(t))
-        : o("WAWebToastManager").ToastManager.open(
-            c.jsx(o("WAWebToast.react").Toast, { msg: s._(/*BTDS*/ "") }),
-          );
+        : o("WDSToastImperativeHost").showWDSToast({
+            testid: "toast-body",
+            align: "start",
+            type: "error",
+            message: s._(/*BTDS*/ ""),
+          });
     }
     function g(e) {
       var t = e.chat,

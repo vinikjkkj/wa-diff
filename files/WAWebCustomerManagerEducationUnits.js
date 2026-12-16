@@ -28,7 +28,7 @@ __d(
           : p;
     }
     function f() {
-      return [g()].concat(h()).filter(Boolean);
+      return [g(), h()].concat(y()).filter(Boolean);
     }
     function g() {
       var t = o(
@@ -38,7 +38,7 @@ __d(
       var n = r("bx").getURL(r("bx")("111359"));
       return {
         body: r("fbs")._(/*BTDS*/ "").toString(),
-        ctaLabel: b(),
+        ctaLabel: v(),
         ctaUrl: e,
         durationSeconds: null,
         id: "cm_education_getting_started",
@@ -50,9 +50,28 @@ __d(
       };
     }
     function h() {
-      return y().map(C).filter(Boolean);
+      var t = o(
+        "WAWebCustomerManagerEducationVideos",
+      ).getCustomerManagerEducationVideoUrl("finding_customers");
+      if (t == null) return null;
+      var n = r("bx").getURL(r("bx")("111913"));
+      return {
+        body: r("fbs")._(/*BTDS*/ "").toString(),
+        ctaLabel: v(),
+        ctaUrl: e,
+        durationSeconds: null,
+        id: "cm_education_finding_customers",
+        mediaType: "video",
+        mediaUrl: t,
+        posterUrl: n,
+        thumbnailUrl: n,
+        title: r("fbs")._(/*BTDS*/ "").toString(),
+      };
     }
     function y() {
+      return C().map(b).filter(Boolean);
+    }
+    function C() {
       var e, t;
       return [
         {
@@ -71,12 +90,12 @@ __d(
         },
       ];
     }
-    function C(e) {
+    function b(e) {
       return e.url == null
         ? null
         : {
             body: e.body,
-            ctaLabel: b(),
+            ctaLabel: v(),
             ctaUrl: e.url,
             durationSeconds: null,
             id: e.id,
@@ -87,7 +106,7 @@ __d(
             title: e.title,
           };
     }
-    function b() {
+    function v() {
       return r("fbs")._(/*BTDS*/ "").toString();
     }
     ((l.IMPORTING_CONTACTS_UNIT_ID = c),

@@ -189,6 +189,8 @@ __d(
       HostedUnavailableFanout: "hosted_unavailable_fanout",
       ViewOnceUnavailableFanout: "view_once_unavailable_fanout",
       AcpUnavailableFanout: "acp_unavailable_fanout",
+      ReportingTokenDrop: "reporting_token_drop",
+      StatusReportingTokenDrop: "status_reporting_token_drop",
       BotOrphan: "bot_orphan",
       DisappearingMode: "disappearing_mode",
       DisappearingModeUpdate: "disappearing_mode_update",

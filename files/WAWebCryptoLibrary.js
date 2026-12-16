@@ -281,7 +281,7 @@ __d(
         );
       }
     }
-    function N(e, t, n, a) {
+    function N(e, t, n, a, i) {
       (a === void 0 && (a = !1),
         o("WALogger").LOG(
           g ||
@@ -293,20 +293,20 @@ __d(
           n != null ? n : "default",
           String(a),
         ));
-      var i = T(n),
-        l = i.handleNewSession,
-        s = i.loadSession,
-        u = a
+      var l = T(n),
+        s = l.handleNewSession,
+        u = l.loadSession,
+        c = a
           ? function (e, t, n, r, o) {
-              return l(e, t, n, r, o, !0);
+              return s(e, t, n, r, o, !0);
             }
-          : l;
+          : s;
       return D()
         .encryptContent(
-          { handleNewSession: u, loadSession: s },
+          { handleNewSession: c, loadSession: u },
           o("WAWebWidToJid").widToDeviceJid(e),
           t,
-          null,
+          i != null ? new Uint8Array(i) : null,
         )
         .then(function (e) {
           if (e.success) {
@@ -331,7 +331,9 @@ __d(
                 ])),
               e.error,
             ),
-            r("err")(e.error)
+            e.error === "identity-mismatch"
+              ? new (o("WAWebSignalCommonErrors").IdentityMismatchError)()
+              : r("err")(e.error)
           );
         });
     }

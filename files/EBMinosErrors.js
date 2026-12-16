@@ -24,6 +24,7 @@ __d(
         mandrake_mek_decrypt_failed: { retryable: !1, severity: "mustfix" },
         mandrake_mek_encrypt_failed: { retryable: !0, severity: "mustfix" },
         mek_encrypt_failed: { retryable: !0, severity: "mustfix" },
+        mek_key_conflict: { retryable: !1, severity: "mustfix" },
         message_decrypt_failed: { retryable: !1, severity: "mustfix" },
         message_encrypt_failed: { retryable: !0, severity: "mustfix" },
         message_keys_failed: { retryable: !0, severity: "mustfix" },

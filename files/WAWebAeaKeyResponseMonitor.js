@@ -10,15 +10,17 @@ __d(
     "WAWebAeaIdentityChangeNotice",
     "WAWebAeaKeyResponseRules",
     "WAWebAeaRollout",
+    "WAWebAeaSignalSaveOds",
     "WAWebAeaTelemetry",
     "WAWebAeaThreadStateStore",
     "WAWebLidMigrationUtils",
+    "WAWebSignalProtocolStore",
     "WAWebWidFactory",
     "getErrorSafe",
   ],
   function (t, n, r, o, a, i, l) {
-    var e, s, u, c, d, m, p;
-    async function _(t) {
+    var e, s, u, c, d, m, p, _, f;
+    async function g(t) {
       if (
         !o("WAWebAeaAccountCategory").isRegularUserOrAeaBot(t.wid) ||
         t.wid.isCompanion() ||
@@ -59,14 +61,18 @@ __d(
               "",
             ])),
           n.toLogString(),
-          b(t.aeaEvidence),
+          k(t.aeaEvidence),
           (u != null ? u : c).accountState,
           String(u != null),
           String(d.keyChanged),
-          v(d),
-          S(d),
+          I(d),
+          T(d),
         ),
         o("WAWebAeaTelemetry").reportAeaKeyResponseEvaluation(d),
+        o("WAWebAeaTelemetry").reportAeaKeyResponseTransitionRejected(
+          d,
+          (u != null ? u : c).accountState,
+        ),
         {
           user: n,
           identityKey: l,
@@ -77,14 +83,14 @@ __d(
         }
       );
     }
-    function f(e, t) {
+    function h(e, t) {
       return (
         (e == null ? void 0 : e.evaluation.decision.kind) === "reject" &&
-        (h(e.user, t) || e.isEnforced)
+        (C(e.user, t) || e.isEnforced)
       );
     }
-    async function g(e, t) {
-      if (h(o("WAWebWidFactory").asUserWidOrThrow(e), t)) return !0;
+    async function y(e, t) {
+      if (C(o("WAWebWidFactory").asUserWidOrThrow(e), t)) return !0;
       if (!o("WAWebAeaRollout").isAeaEnforcementEnabled()) return !1;
       try {
         return await o(
@@ -109,7 +115,7 @@ __d(
         );
       }
     }
-    function h(e, t) {
+    function C(e, t) {
       var n, r;
       if ((t == null ? void 0 : t.isBeforeEnforcedSendDecision) !== !0)
         return !1;
@@ -121,15 +127,15 @@ __d(
         )
       );
     }
-    async function y(e, t) {
+    async function b(e, t) {
       var n = e.baseline,
-        a = e.evaluation,
-        i = e.identityKey,
-        l = e.stored,
-        s = e.user,
-        p = a.decision,
-        _ = a.keyChanged;
-      if (p.kind !== "store")
+        r = e.evaluation,
+        a = e.identityKey,
+        i = e.stored,
+        l = e.user,
+        s = r.decision,
+        m = r.keyChanged;
+      if (s.kind !== "store")
         return (
           o("WALogger").LOG(
             u ||
@@ -139,20 +145,20 @@ __d(
                 " decision=",
                 "",
               ])),
-            s.toLogString(),
-            p.kind === "unchanged" ? "confirmed" : "rejected",
-            S(a),
+            l.toLogString(),
+            s.kind === "unchanged" ? "confirmed" : "rejected",
+            T(r),
           ),
-          n != null && (await C(s, i, n)),
+          n != null && (await E(l, a, n)),
           !0
         );
-      var f = await o("WAWebAeaAccountStateStore").compareAndSetAeaAccountState(
-        s,
-        i,
-        _ ? null : l.rawAccountState,
-        p.accountState,
+      var p = await o("WAWebAeaAccountStateStore").compareAndSetAeaAccountState(
+        l,
+        a,
+        m ? null : i.rawAccountState,
+        s.accountState,
       );
-      if (!f.applied)
+      if (!p.applied)
         return (
           o("WALogger").LOG(
             c ||
@@ -160,7 +166,7 @@ __d(
                 "[aea] key response apply account=",
                 " status=stale",
               ])),
-            s.toLogString(),
+            l.toLogString(),
           ),
           !1
         );
@@ -168,7 +174,7 @@ __d(
         (n != null &&
           (await o(
             "WAWebAeaIdentityChangeBaseline",
-          ).clearAeaIdentityChangeBaseline(s, i)),
+          ).clearAeaIdentityChangeBaseline(l, a)),
         o("WALogger").LOG(
           d ||
             (d = babelHelpers.taggedTemplateLiteralLoose([
@@ -178,60 +184,136 @@ __d(
               " next_state=",
               "",
             ])),
-          s.toLogString(),
-          f.changed ? "changed" : "unchanged",
-          l.accountState,
-          p.accountState,
+          l.toLogString(),
+          p.changed ? "changed" : "unchanged",
+          i.accountState,
+          s.accountState,
         ),
-        !f.changed)
+        !p.changed)
       )
         return !0;
       if ((t == null ? void 0 : t.isBeforeEnforcedSendDecision) !== !0) {
-        var g =
-          p.reason !==
+        var _ =
+          s.reason !==
           o("WAWebAeaKeyResponseRules").AeaStoreReason
             .BROKEN_ATTESTATION_FALLBACK;
         o("WAWebAeaThreadStateStore").updateAeaThreadStateInBackground(
-          s,
-          p.accountState,
+          l,
+          s.accountState,
           {
             shouldRestartCooldown:
-              g &&
-              p.accountState !== o("WAWebAeaAccountState").AeaAccountState.E2EE,
-            shouldRestartCooldownOnUpgrade: g,
+              _ &&
+              s.accountState !== o("WAWebAeaAccountState").AeaAccountState.E2EE,
+            shouldRestartCooldownOnUpgrade: _,
             isReceiveEnabled: !0,
           },
         );
       }
       return (
-        p.reason ===
+        s.reason ===
           o("WAWebAeaKeyResponseRules").AeaStoreReason.IMPLICIT_DOWNGRADE &&
           o("WAWebAeaTelemetry").reportAeaImplicitDowngrade(),
-        (p.reason ===
+        (s.reason ===
           o("WAWebAeaKeyResponseRules").AeaStoreReason.IMPLICIT_DOWNGRADE ||
-          p.reason ===
+          s.reason ===
             o("WAWebAeaKeyResponseRules").AeaStoreReason.FORCE_OVERRIDE) &&
           o("WAWebAeaIdentityChangeNotice").showAeaIdentityChangeNotice(
-            s,
+            l,
             e.isEnforced,
           ),
-        o("WAWebAeaAdvState")
-          .reportAeaAdvConflictForAccount(s)
-          .catch(function (e) {
-            o("WALogger")
-              .WARN(
-                m ||
-                  (m = babelHelpers.taggedTemplateLiteralLoose([
-                    "[aea] failed to compare key response with ADV state",
-                  ])),
-              )
-              .catching(r("getErrorSafe")(e))
-              .sendLogs("aea-key-response-adv-report-fail");
-          }),
+        R(l),
         !0
       );
     }
-    async function C(e, t, n) {
+    async function v(e) {
+      if (!o("WAWebAeaRollout").isAeaFieldOnlyReceiveSaveEnabled() || !S(e))
+        return "not_stored";
+      var t = e.identityKey,
+        n = e.user;
+      try {
+        if (
+          !(await o("WAWebAeaThreadStateStore").hasNoAeaThreadState(n)) ||
+          o("WAWebAeaIdentityChangeBaseline").readAeaIdentityChangeBaseline(
+            n,
+          ) != null
+        )
+          return "not_stored";
+        var a = await o("WAWebAeaSignalSaveOds").countAeaFieldOnlyWrite(
+          "key_response",
+          function () {
+            return o(
+              "WAWebAeaAccountStateStore",
+            ).persistFirstE2eeAeaAccountState(n, t);
+          },
+        );
+        return (
+          a !== "not_stored" &&
+            o("WALogger").LOG(
+              m ||
+                (m = babelHelpers.taggedTemplateLiteralLoose([
+                  "[aea] key response apply account=",
+                  " status=",
+                  " save=field_only",
+                ])),
+              n.toLogString(),
+              a,
+            ),
+          a === "persisted" && R(n),
+          a
+        );
+      } catch (e) {
+        return (
+          o("WALogger")
+            .WARN(
+              p ||
+                (p = babelHelpers.taggedTemplateLiteralLoose([
+                  "[aea] failed to save first key-response evidence independently",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("aea-first-key-response-save-fail"),
+          "not_stored"
+        );
+      }
+    }
+    function S(e) {
+      var t = e.baseline,
+        n = e.evaluation.decision,
+        r = e.stored,
+        a = e.user;
+      return (
+        a.isRegularUser() &&
+        t == null &&
+        r.rawAccountState == null &&
+        n.kind === "store" &&
+        n.reason === o("WAWebAeaKeyResponseRules").AeaStoreReason.VERIFIED &&
+        n.accountState === o("WAWebAeaAccountState").AeaAccountState.E2EE
+      );
+    }
+    function R(e) {
+      o("WAWebAeaAdvState")
+        .reportAeaAdvConflictForAccount(e)
+        .catch(function (e) {
+          o("WALogger")
+            .WARN(
+              _ ||
+                (_ = babelHelpers.taggedTemplateLiteralLoose([
+                  "[aea] failed to compare key response with ADV state",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("aea-key-response-adv-report-fail");
+        });
+    }
+    function L() {
+      return (
+        o("WAWebAeaSignalSaveOds").incrAeaFullSignalSaveOds("identity_lookup"),
+        o("WAWebSignalProtocolStore")
+          .getPersistSignalProtocolStore()
+          .flushBufferToDiskIfNotMemOnlyMode()
+      );
+    }
+    async function E(e, t, n) {
       var r = await o("WAWebAeaAccountStateStore").compareAndSetAeaAccountState(
           e,
           t,
@@ -244,8 +326,8 @@ __d(
           "WAWebAeaIdentityChangeBaseline",
         ).clearAeaIdentityChangeBaseline(e, t)),
         o("WALogger").LOG(
-          p ||
-            (p = babelHelpers.taggedTemplateLiteralLoose([
+          f ||
+            (f = babelHelpers.taggedTemplateLiteralLoose([
               "[aea] key response apply account=",
               " status=",
               " restored_state=",
@@ -256,7 +338,7 @@ __d(
           n.accountState,
         ));
     }
-    function b(e) {
+    function k(e) {
       if (e == null) return "absent";
       if (e.forceOverrideE2ee) return "force_override";
       var t = e.signedClaim;
@@ -266,7 +348,7 @@ __d(
           ? "empty"
           : "signed:" + String(t.claimedState);
     }
-    function v(e) {
+    function I(e) {
       var t = e.verification;
       return t == null
         ? "not_run"
@@ -274,7 +356,7 @@ __d(
           ? "verified:" + t.accountState
           : "failed:" + t.failure;
     }
-    function S(e) {
+    function T(e) {
       var t = e.decision;
       if (t.kind === "store") {
         var n = t.failure == null ? "" : ":" + t.failure;
@@ -282,10 +364,12 @@ __d(
       }
       return t.kind === "reject" ? "reject:" + t.failure : "unchanged";
     }
-    ((l.prepareAeaKeyResponse = _),
-      (l.shouldRejectAeaKeyResponse = f),
-      (l.isAeaEnforcedForUnevaluatedKeyResponse = g),
-      (l.commitAeaKeyResponse = y));
+    ((l.prepareAeaKeyResponse = g),
+      (l.shouldRejectAeaKeyResponse = h),
+      (l.isAeaEnforcedForUnevaluatedKeyResponse = y),
+      (l.commitAeaKeyResponse = b),
+      (l.tryCommitInitialE2eeKeyResponse = v),
+      (l.saveSignalStoreAfterIdentityLookup = L));
   },
   98,
 );

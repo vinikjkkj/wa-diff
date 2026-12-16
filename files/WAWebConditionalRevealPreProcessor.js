@@ -289,6 +289,7 @@ __d(
               (s == null ? void 0 : s.stanzaTs) != null
                 ? o("WATimeUtils").castToUnixTime(s.stanzaTs)
                 : null,
+            reportingValidationPolicy: s == null ? void 0 : s.validationPolicy,
             outerMessageSecret: l != null ? new Uint8Array(l) : null,
           }),
           o("WALogger").LOG(

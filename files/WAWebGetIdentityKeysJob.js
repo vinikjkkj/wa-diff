@@ -170,38 +170,45 @@ __d(
           })
         )
       ) {
-        await Promise.all(
-          e.map(async function (e) {
-            if (e != null)
-              try {
-                await t.commitAeaKeyResponse(e);
-              } catch (e) {
-                o("WALogger")
-                  .WARN(
-                    c ||
-                      (c = babelHelpers.taggedTemplateLiteralLoose([
-                        "[aea] failed to store identity response result",
-                      ])),
-                  )
-                  .catching(r("getErrorSafe")(e))
-                  .sendLogs("aea-get-identities-commit-fail");
-              }
-          }),
-        );
-        try {
-          await o("WAWebSignalProtocolStore")
-            .getPersistSignalProtocolStore()
-            .flushBufferToDiskIfNotMemOnlyMode();
-        } catch (e) {
-          o("WALogger")
-            .WARN(
-              d ||
-                (d = babelHelpers.taggedTemplateLiteralLoose([
-                  "[aea] failed to flush identity response results",
-                ])),
-            )
-            .catching(r("getErrorSafe")(e))
-            .sendLogs("aea-get-identities-flush-fail");
+        var a = e[0];
+        if (
+          !(
+            e.length === 1 &&
+            a != null &&
+            (await t.tryCommitInitialE2eeKeyResponse(a)) !== "not_stored"
+          )
+        ) {
+          await Promise.all(
+            e.map(async function (e) {
+              if (e != null)
+                try {
+                  await t.commitAeaKeyResponse(e);
+                } catch (e) {
+                  o("WALogger")
+                    .WARN(
+                      c ||
+                        (c = babelHelpers.taggedTemplateLiteralLoose([
+                          "[aea] failed to store identity response result",
+                        ])),
+                    )
+                    .catching(r("getErrorSafe")(e))
+                    .sendLogs("aea-get-identities-commit-fail");
+                }
+            }),
+          );
+          try {
+            await t.saveSignalStoreAfterIdentityLookup();
+          } catch (e) {
+            o("WALogger")
+              .WARN(
+                d ||
+                  (d = babelHelpers.taggedTemplateLiteralLoose([
+                    "[aea] failed to flush identity response results",
+                  ])),
+              )
+              .catching(r("getErrorSafe")(e))
+              .sendLogs("aea-get-identities-flush-fail");
+          }
         }
       }
     }

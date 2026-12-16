@@ -15,27 +15,21 @@ __d(
   function (t, n, r, o, a, i, l) {
     var e,
       s,
-      u = null;
-    function c(t, n, a) {
+      u,
+      c = null,
+      d = null;
+    function m(t, n, a) {
       try {
         if (!r("justknobx")._("1608")) return;
         var i = t.composeQuotedMsg;
         if (i != null && i.id.equals(n.id)) return;
         var l = o("WAWebPathfinderScreenName").getCurrentScreenName();
-        if (p(l)) return;
-        d()({
+        if (C(l)) return;
+        h()({
           customEventType: i != null ? 24 : 23,
           entryPoint: a,
-          quotedMessage: m(n),
-          capturedAt: {
-            timestampMs: Date.now(),
-            screenName: l,
-            unifiedSessionId: f(),
-            heldBackSurface: null,
-            accountToken: o(
-              "WAWebPathfinderAccountToken",
-            ).getPathfinderCaptureAccountToken(),
-          },
+          quotedMessage: y(n),
+          capturedAt: f(l),
         });
       } catch (t) {
         o("WALogger")
@@ -45,15 +39,86 @@ __d(
                 "[pathfinder] quoted message event not recorded (",
                 ")",
               ])),
-            _(t),
+            b(t),
           )
           .sendLogs("pathfinder-quoted-message-record-failed");
       }
     }
-    function d() {
+    function p(e) {
+      var t = e.isSameChat,
+        n = e.outcome,
+        r =
+          n === "aborted" || n === "intercepted"
+            ? null
+            : n === "blocked"
+              ? "failure_other"
+              : n === "intercepted_same_chat"
+                ? "success_same_chat"
+                : n === "intercepted_different_chat"
+                  ? "success_different_chat"
+                  : n === "opened" && t
+                    ? "success_same_chat"
+                    : n === "opened"
+                      ? "success_different_chat"
+                      : (function () {
+                          throw Error(
+                            "Match: No case succesfully matched. Make exhaustive or add a wildcard case using '_'. Argument: " +
+                              n,
+                          );
+                        })();
+      r != null && _(r);
+    }
+    function _(e) {
+      try {
+        if (!r("justknobx")._("1608")) return;
+        var t = o("WAWebPathfinderScreenName").getCurrentScreenName();
+        if (C(t)) return;
+        g()({ navigateResult: e, capturedAt: f(t) });
+      } catch (e) {
+        o("WALogger")
+          .WARN(
+            s ||
+              (s = babelHelpers.taggedTemplateLiteralLoose([
+                "[pathfinder] quoted message navigate result not recorded (",
+                ")",
+              ])),
+            b(e),
+          )
+          .sendLogs("pathfinder-quoted-message-navigate-record-failed");
+      }
+    }
+    function f(e) {
+      return {
+        timestampMs: Date.now(),
+        screenName: e,
+        unifiedSessionId: v(),
+        heldBackSurface: null,
+        accountToken: o(
+          "WAWebPathfinderAccountToken",
+        ).getPathfinderCaptureAccountToken(),
+      };
+    }
+    function g() {
       return (
-        u == null &&
-          (u = o(
+        d == null &&
+          (d = o(
+            "WAWebPathfinderDeferredEmitter",
+          ).createPathfinderDeferredEmitter(
+            r("JSResourceForInteraction")(
+              "WAWebPathfinderQuotedMessageEmitter",
+            ).__setRef("WAWebPathfinderQuotedMessage"),
+            function (e, t) {
+              e.emitPathfinderQuotedMessageNavigateResult(t);
+            },
+            "pathfinder-quoted-message-load-failed",
+          )),
+        d
+      );
+    }
+    function h() {
+      return (
+        c == null &&
+          (c = o(
             "WAWebPathfinderDeferredEmitter",
           ).createPathfinderDeferredEmitter(
             r("JSResourceForInteraction")(
@@ -64,10 +129,10 @@ __d(
             },
             "pathfinder-quoted-message-load-failed",
           )),
-        u
+        c
       );
     }
-    function m(e) {
+    function y(e) {
       var t, n;
       return {
         type: e.type,
@@ -81,7 +146,7 @@ __d(
         listType: (n = e.list) == null ? void 0 : n.listType,
       };
     }
-    function p(e) {
+    function C(e) {
       try {
         return (
           o("WAWebPathfinderHeldBackSurface").isHeldBackEvent({
@@ -93,26 +158,28 @@ __d(
         return (
           o("WALogger")
             .WARN(
-              s ||
-                (s = babelHelpers.taggedTemplateLiteralLoose([
+              u ||
+                (u = babelHelpers.taggedTemplateLiteralLoose([
                   "[pathfinder] held-back verdict unreadable (",
                   ")",
                 ])),
-              _(e),
+              b(e),
             )
             .sendLogs("pathfinder-quoted-message-held-back-unreadable"),
           !0
         );
       }
     }
-    function _(e) {
+    function b(e) {
       return e instanceof Error ? e.name : typeof e;
     }
-    function f() {
+    function v() {
       var e = o("WAWebUnifiedSession").UnifiedSessionManager.getSessionId();
       return e !== "" ? e : null;
     }
-    l.recordPathfinderQuotedMessageAdded = c;
+    ((l.recordPathfinderQuotedMessageAdded = m),
+      (l.recordPathfinderQuotedMessageOpenChatResult = p),
+      (l.recordPathfinderQuotedMessageNavigateResult = _));
   },
   98,
 );

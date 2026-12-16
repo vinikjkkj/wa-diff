@@ -3,6 +3,7 @@ __d(
   [
     "fbt",
     "WAWebBusinessCategoriesResultModel",
+    "WAWebBusinessCategorySelection",
     "WAWebBusinessProfileModel",
     "WAWebChatListSearch.react",
     "WAWebChipSelectorFooter.react",
@@ -90,26 +91,16 @@ __d(
           );
         },
         M = function (t) {
-          var e = d.find(function (e) {
-              return e.id === D;
-            }),
-            n = d;
-          (d.length > 0 &&
-            (t.not_a_biz === !0 && !e
-              ? ((n = []), $())
-              : t.not_a_biz !== !0 &&
-                e &&
-                ((n = d.filter(function (t) {
-                  return t.id !== e.id;
-                })),
-                $())),
-            P(t.id)
-              ? p(
-                  n.filter(function (e) {
-                    return e.id !== t.id;
-                  }),
-                )
-              : p([].concat(n, [t])));
+          var e = o("WAWebBusinessCategorySelection").toggleCategorySelection(
+              d,
+              t,
+              o(
+                "WAWebBusinessCategorySelection",
+              ).getLegacyCategorySelectionPolicy(D),
+            ),
+            n = e.hasConflict,
+            r = e.selections;
+          (n && $(), p(r));
         },
         w = function (t) {
           var e = d.filter(function (e) {

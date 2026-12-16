@@ -2,8 +2,11 @@ __d(
   "WAWebDecideHatchApproval",
   [
     "Promise",
+    "WACustomError",
     "WALogger",
+    "WAPromiseTimeout",
     "WAWebHatchApprovalManager",
+    "WAWebHatchDecisionHolds",
     "WAWebHatchDecisionKinds",
     "WAWebHatchFailedFieldCheck",
     "WAWebOpenHatchApprovalOutcomeToast",
@@ -25,16 +28,22 @@ __d(
       f,
       g,
       h,
-      y = 4e4;
-    function C(t, n, a, i, l) {
-      var d = n.alwaysScope,
-        m = n.kind,
-        p = o("WAWebHatchFailedFieldCheck")
+      y,
+      C,
+      b,
+      v,
+      S,
+      R = 4e4,
+      L = 15e3;
+    function E(t, n, a, i, l) {
+      var c = n.alwaysScope,
+        d = n.kind,
+        m = o("WAWebHatchFailedFieldCheck")
           .getHatchApprovalsAsShown()
           .find(function (e) {
             return e.approvalId === t;
           });
-      if (!b(p, n)) {
+      if (!T(m, n)) {
         (o("WALogger")
           .WARN(
             e ||
@@ -42,14 +51,14 @@ __d(
                 "hatch-approval: refused a decision not offered decision=",
                 "",
               ])),
-            m,
+            d,
           )
           .sendLogs("hatch-approval-decision-not-offered"),
-          L(i, "failed"));
+          P(i, "failed"));
         return;
       }
-      var _ = v(p, m, l);
-      if (_ == null) {
+      var p = D(m, d, l);
+      if (p == null) {
         (o("WALogger")
           .WARN(
             s ||
@@ -61,14 +70,14 @@ __d(
           o(
             "WAWebOpenHatchDecisionNotSentToast",
           ).openHatchMessageChangedToast(),
-          L(i, "failed"));
+          P(i, "failed"));
         return;
       }
-      var f = d === "" ? "none" : d,
-        g =
+      var _ = c === "" ? "none" : c,
+        f =
           a != null &&
           a !== "" &&
-          o("WAWebHatchDecisionKinds").isHatchAllowKind(m)
+          o("WAWebHatchDecisionKinds").isHatchAllowKind(d)
             ? a
             : null;
       (o("WALogger").LOG(
@@ -79,51 +88,140 @@ __d(
             " credential=",
             "",
           ])),
-        m,
-        f,
-        g != null ? "yes" : "no",
+        d,
+        _,
+        f != null ? "yes" : "no",
       ),
         r("WAWebHatchApprovalManager").beginDecision(t),
-        r("WAWebHatchApprovalManager").watchOutcome(t, E),
-        o("WAWebSendHatchMetadataRequest")
-          .sendHatchMetadataRequest(
-            babelHelpers.extends(
-              { method: "hitl.approval.decide", approvalId: t, decision: m },
-              d !== "" ? { alwaysScope: d } : null,
-              g != null ? { credentialId: g } : {},
-              _,
-            ),
-            y,
-          )
-          .then(function (e) {
-            if (e.outcome === "response" && e.response.status === "ok") {
-              (r("WAWebHatchApprovalManager").endDecision(t), L(i, "accepted"));
+        r("WAWebHatchApprovalManager").watchOutcome(t, N));
+      var g = function () {
+          return I(t, d, c, f, p, i);
+        },
+        h = o("WAWebHatchDecisionKinds").isHatchAllowKind(d)
+          ? o("WAWebHatchDecisionHolds").hatchDecisionHoldsSettled(t)
+          : null;
+      if (h == null) {
+        g();
+        return;
+      }
+      k(t, n, h, g, i);
+    }
+    function k(e, t, a, i, l) {
+      var s = !1,
+        u = function (a) {
+          if (!s) {
+            if (((s = !0), r("WAWebHatchApprovalManager").isSettled(e))) {
+              (o("WALogger")
+                .WARN(
+                  c ||
+                    (c = babelHelpers.taggedTemplateLiteralLoose([
+                      "hatch-approval: approval settled while its allow was held",
+                    ])),
+                )
+                .sendLogs("hatch-approval-decision-settled-while-held"),
+                M(e));
               return;
             }
-            r("WAWebHatchApprovalManager").isSettled(t)
-              ? I(e)
-              : (T(e), L(i, "failed"));
-            var n =
-              D(e) ===
-              o("WAWebSaveHatchApprovalMessage")
-                .HATCH_MESSAGE_REVISION_CONFLICT;
-            (n && R(), k(t, n));
-          })
-          .catch(function (e) {
-            (o("WALogger")
+            if (!T(r("WAWebHatchApprovalManager").getDecidingApproval(e), t)) {
+              (o("WALogger")
+                .WARN(
+                  d ||
+                    (d = babelHelpers.taggedTemplateLiteralLoose([
+                      "hatch-approval: a held allow is no longer offered",
+                    ])),
+                )
+                .sendLogs("hatch-approval-decision-withdrawn-while-held"),
+                P(l, "failed"),
+                M(e));
+              return;
+            }
+            a &&
+              o("WALogger")
+                .WARN(
+                  m ||
+                    (m = babelHelpers.taggedTemplateLiteralLoose([
+                      "hatch-approval: sending an allow its hold did not release",
+                    ])),
+                )
+                .sendLogs("hatch-approval-decision-hold-timeout");
+            try {
+              i();
+            } catch (t) {
+              (o("WALogger")
+                .ERROR(
+                  p ||
+                    (p = babelHelpers.taggedTemplateLiteralLoose([
+                      "hatch-approval: sending a held allow threw",
+                    ])),
+                )
+                .catching(r("getErrorSafe")(t))
+                .sendLogs("hatch-approval-decide-held-send-threw"),
+                P(l, "failed"),
+                M(e));
+            }
+          }
+        },
+        f = function () {
+          var t = o("WAWebHatchDecisionHolds").hatchDecisionHoldsSettled(e);
+          return t == null
+            ? (u(!1), (S || (S = n("Promise"))).resolve())
+            : t.then(f);
+        };
+      o("WAPromiseTimeout")
+        .promiseTimeout(a.then(f), L)
+        .catch(function (e) {
+          (e instanceof o("WACustomError").TimeoutError ||
+            o("WALogger")
               .ERROR(
-                c ||
-                  (c = babelHelpers.taggedTemplateLiteralLoose([
-                    "hatch-approval: decide dispatch threw",
+                _ ||
+                  (_ = babelHelpers.taggedTemplateLiteralLoose([
+                    "hatch-approval: waiting on a held allow threw",
                   ])),
               )
               .catching(r("getErrorSafe")(e))
-              .sendLogs("hatch-approval-decide-threw"),
-              r("WAWebHatchApprovalManager").isSettled(t) || L(i, "failed"),
-              k(t));
-          }));
+              .sendLogs("hatch-approval-decision-hold-threw"),
+            u(!0));
+        });
     }
-    function b(e, t) {
+    function I(e, t, n, a, i, l) {
+      o("WAWebSendHatchMetadataRequest")
+        .sendHatchMetadataRequest(
+          babelHelpers.extends(
+            { method: "hitl.approval.decide", approvalId: e, decision: t },
+            n !== "" ? { alwaysScope: n } : null,
+            a != null ? { credentialId: a } : {},
+            i,
+          ),
+          R,
+        )
+        .then(function (t) {
+          if (t.outcome === "response" && t.response.status === "ok") {
+            (r("WAWebHatchApprovalManager").endDecision(e), P(l, "accepted"));
+            return;
+          }
+          r("WAWebHatchApprovalManager").isSettled(e)
+            ? w(t)
+            : (A(t), P(l, "failed"));
+          var n =
+            F(t) ===
+            o("WAWebSaveHatchApprovalMessage").HATCH_MESSAGE_REVISION_CONFLICT;
+          (n && $(), M(e, n));
+        })
+        .catch(function (t) {
+          (o("WALogger")
+            .ERROR(
+              f ||
+                (f = babelHelpers.taggedTemplateLiteralLoose([
+                  "hatch-approval: decide dispatch threw",
+                ])),
+            )
+            .catching(r("getErrorSafe")(t))
+            .sendLogs("hatch-approval-decide-threw"),
+            r("WAWebHatchApprovalManager").isSettled(e) || P(l, "failed"),
+            M(e));
+        });
+    }
+    function T(e, t) {
       var n,
         r,
         o,
@@ -143,9 +241,9 @@ __d(
           return e.kind === i && e.alwaysScope === a;
         });
     }
-    function v(e, t, n) {
+    function D(e, t, n) {
       var r = n != null ? n : e;
-      if (!o("WAWebHatchDecisionKinds").isHatchAllowKind(t) || !(S(r) || S(e)))
+      if (!o("WAWebHatchDecisionKinds").isHatchAllowKind(t) || !(x(r) || x(e)))
         return {};
       var a = r == null ? void 0 : r.messageRevision,
         i = e == null ? void 0 : e.messageRevision;
@@ -153,15 +251,15 @@ __d(
         ? {}
         : a == null || a !== i
           ? null
-          : S(e)
+          : x(e)
             ? { expectedMessageRevision: a }
             : {};
     }
-    function S(e) {
+    function x(e) {
       return (e == null ? void 0 : e.editableMessageAvailable) === !0;
     }
-    function R() {
-      (h || (h = n("Promise")))
+    function $() {
+      (S || (S = n("Promise")))
         .resolve()
         .then(function () {
           return o("WAWebSendHatchMetadataRequest").sendHatchMetadataRequest({
@@ -174,14 +272,14 @@ __d(
             var t;
             o("WALogger")
               .WARN(
-                d ||
-                  (d = babelHelpers.taggedTemplateLiteralLoose([
+                g ||
+                  (g = babelHelpers.taggedTemplateLiteralLoose([
                     "hatch-approval: snapshot refresh failed outcome=",
                     " errorCode=",
                     "",
                   ])),
                 e.outcome,
-                (t = D(e)) != null ? t : "none",
+                (t = F(e)) != null ? t : "none",
               )
               .sendLogs("hatch-approval-snapshot-refresh-failed");
           }
@@ -189,8 +287,8 @@ __d(
         .catch(function (e) {
           o("WALogger")
             .WARN(
-              m ||
-                (m = babelHelpers.taggedTemplateLiteralLoose([
+              h ||
+                (h = babelHelpers.taggedTemplateLiteralLoose([
                   "hatch-approval: snapshot refresh failed",
                 ])),
             )
@@ -198,14 +296,14 @@ __d(
             .sendLogs("hatch-approval-snapshot-refresh-failed");
         });
     }
-    function L(e, t) {
+    function P(e, t) {
       try {
         e == null || e(t);
       } catch (e) {
         o("WALogger")
           .ERROR(
-            p ||
-              (p = babelHelpers.taggedTemplateLiteralLoose([
+            y ||
+              (y = babelHelpers.taggedTemplateLiteralLoose([
                 "hatch-approval: decide outcome report threw outcome=",
                 "",
               ])),
@@ -215,13 +313,13 @@ __d(
           .sendLogs("hatch-approval-outcome-report-threw");
       }
     }
-    function E(e) {
+    function N(e) {
       e != null &&
         o("WAWebOpenHatchApprovalOutcomeToast").openHatchApprovalOutcomeToast(
           e,
         );
     }
-    function k(e, t) {
+    function M(e, t) {
       if (
         (t === void 0 && (t = !1),
         r("WAWebHatchApprovalManager").restoreDecision(e))
@@ -241,28 +339,28 @@ __d(
           "WAWebOpenHatchApprovalOutcomeToast",
         ).openHatchApprovalAlreadyResolvedToast(n.outcomeLabel);
     }
-    function I(e) {
+    function w(e) {
       var t;
       o("WALogger")
         .WARN(
-          _ ||
-            (_ = babelHelpers.taggedTemplateLiteralLoose([
+          C ||
+            (C = babelHelpers.taggedTemplateLiteralLoose([
               "hatch-approval: decide failed after settle outcome=",
               " errorCode=",
               "",
             ])),
           e.outcome,
-          (t = D(e)) != null ? t : "none",
+          (t = F(e)) != null ? t : "none",
         )
         .sendLogs("hatch-approval-decide-after-settle");
     }
-    function T(e) {
+    function A(e) {
       var t;
       if (e.outcome === "send_failed") {
         o("WALogger")
           .ERROR(
-            f ||
-              (f = babelHelpers.taggedTemplateLiteralLoose([
+            b ||
+              (b = babelHelpers.taggedTemplateLiteralLoose([
                 "hatch-approval: decide never sent",
               ])),
           )
@@ -271,23 +369,23 @@ __d(
       }
       o("WALogger")
         .WARN(
-          g ||
-            (g = babelHelpers.taggedTemplateLiteralLoose([
+          v ||
+            (v = babelHelpers.taggedTemplateLiteralLoose([
               "hatch-approval: decide not taken outcome=",
               " errorCode=",
               "",
             ])),
           e.outcome,
-          (t = D(e)) != null ? t : "none",
+          (t = F(e)) != null ? t : "none",
         )
         .sendLogs("hatch-approval-decide-not-taken");
     }
-    function D(e) {
+    function F(e) {
       return e.outcome === "response" && e.response.status === "error"
         ? e.response.errorCode
         : null;
     }
-    l.decideHatchApproval = C;
+    l.decideHatchApproval = E;
   },
   98,
 );

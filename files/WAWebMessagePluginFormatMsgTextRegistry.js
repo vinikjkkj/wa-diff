@@ -86,6 +86,11 @@ __d(
         },
         {
           type: "ciphertext",
+          subtype: "reporting_token_drop",
+          formatMsgText: e,
+        },
+        {
+          type: "ciphertext",
           subtype: "view_once_unavailable_fanout",
           formatMsgText: e,
         },

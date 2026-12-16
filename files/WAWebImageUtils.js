@@ -311,33 +311,37 @@ __d(
         d = c === void 0 ? !1 : c,
         _ = u.minDimension,
         f = _ === void 0 ? 0 : _,
-        g = u.transparency,
+        g = u.skipJpegPassthrough,
         h = g === void 0 ? !1 : g,
-        y = new ArrayBuffer(0),
-        C,
-        b,
-        v;
+        y = u.transparency,
+        C = y === void 0 ? !1 : y,
+        b = new ArrayBuffer(0),
+        v,
+        S,
+        L;
       e instanceof HTMLCanvasElement
-        ? ((b = Promise.resolve(e)), (v = Promise.resolve(y)))
-        : ((C = window.URL.createObjectURL(e)),
-          (b = o("WAWebMediaLoad").loadImage(C)),
-          (v = o("WAWebFileUtils")
-            .blobToArrayBuffer(e)
-            .catch(function (e) {
-              return (
-                o("WALogger").WARN(
-                  m ||
-                    (m = babelHelpers.taggedTemplateLiteralLoose([
-                      "ImageUtils::rotateAndResize error: ",
-                      "",
-                    ])),
-                  String(e),
-                ),
-                y
-              );
-            })));
-      var S = o("WAPromiseProps")
-          .promiseProps({ buffer: v, image: b })
+        ? ((S = Promise.resolve(e)), (L = Promise.resolve(b)))
+        : ((v = window.URL.createObjectURL(e)),
+          (S = o("WAWebMediaLoad").loadImage(v)),
+          (L = h
+            ? Promise.resolve(b)
+            : o("WAWebFileUtils")
+                .blobToArrayBuffer(e)
+                .catch(function (e) {
+                  return (
+                    o("WALogger").WARN(
+                      m ||
+                        (m = babelHelpers.taggedTemplateLiteralLoose([
+                          "ImageUtils::rotateAndResize error: ",
+                          "",
+                        ])),
+                      String(e),
+                    ),
+                    b
+                  );
+                })));
+      var E = o("WAPromiseProps")
+          .promiseProps({ buffer: L, image: S })
           .then(function (e) {
             var a = e.buffer,
               i = e.image,
@@ -354,12 +358,12 @@ __d(
               m = {},
               _ = o("WAWebImageGeometry").boundHeightWidth(u, s, t),
               g,
-              y,
-              C = n & o("WAWebMediaCacheModel").ImageOutputTypes.BLOB;
-            if (a && C && s === _.width && u === _.height)
+              h,
+              y = n & o("WAWebMediaCacheModel").ImageOutputTypes.BLOB;
+            if (a && y && s === _.width && u === _.height)
               try {
                 var b = o("WAWebMediaJpeg").cleanJPEG(a);
-                ((m.blob = b), (C = !1), (g = s), (y = u));
+                ((m.blob = b), (y = !1), (g = s), (h = u));
               } catch (e) {
                 var v = r("getErrorSafe")(e);
                 o("WALogger").LOG(
@@ -371,44 +375,45 @@ __d(
                   v.message,
                 );
               }
-            if (C || n & ~o("WAWebMediaCacheModel").ImageOutputTypes.BLOB) {
+            if (y || n & ~o("WAWebMediaCacheModel").ImageOutputTypes.BLOB) {
               ((l.width = _.width),
                 (l.height = _.height),
-                h || o("WAWebCanvasUtils").fillBackgroundWithGray(l));
+                C || o("WAWebCanvasUtils").fillBackgroundWithGray(l));
               var S = r("nullthrows")(l.getContext("2d"));
               (S.drawImage(i, 0, 0, l.width, l.height),
                 d && (o("WAWebCanvasUtils").square(l), (m.blob = void 0)),
                 c < f && (o("WAWebCanvasUtils").scale(l, f), (m.blob = void 0)),
                 (g = l.width),
-                (y = l.height),
-                D(m, l, n, h));
+                (h = l.height),
+                D(m, l, n, C));
             }
             return o("WAPromiseProps")
               .promiseProps(m)
               .then(function (e) {
-                return { width: g, height: y, images: e };
+                return { width: g, height: h, images: e };
               });
           })
           .finally(function () {
-            C != null &&
-              o("WAWebABProps").getABPropConfigValue("web_memlab_fixes_5") &&
-              window.URL.revokeObjectURL(C);
+            v != null &&
+              (h ||
+                o("WAWebABProps").getABPropConfigValue("web_memlab_fixes_5")) &&
+              window.URL.revokeObjectURL(v);
           }),
-        L = await S;
+        k = await E;
       if (
         i != null &&
         o("WAWebPREGatingUtils").isPREMediaUploadCacheEnabled()
       ) {
-        var E = new (o("WAWebMediaCacheModel").ResizeRotateMediaCache)({
+        var I = new (o("WAWebMediaCacheModel").ResizeRotateMediaCache)({
           id: o("WAWebMediaCacheModel").ResizeRotateMediaCacheImpl.getStringKey(
             i,
           ),
           key: i,
-          value: L,
+          value: k,
         });
-        R.add(E);
+        R.add(I);
       }
-      return S;
+      return E;
     }
     async function E(e, t) {
       try {

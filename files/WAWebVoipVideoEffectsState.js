@@ -33,14 +33,15 @@ __d(
       C = null,
       b = null,
       v = !1,
-      S = new Set(),
-      R = new Set();
-    function L() {
+      S = !1,
+      R = new Set(),
+      L = new Set();
+    function E() {
       if (y == null) {
         var e = o("WAWebUserPrefsVoip").getBackgroundImagePreference();
-        y = j({
-          blur: G(),
-          color: z(e),
+        y = Q({
+          blur: j(),
+          color: K(e),
           image: e,
           requested: o("WAWebUserPrefsVoip").getVideoEffectsEnabled(),
           status: "off",
@@ -48,69 +49,70 @@ __d(
       }
       return y;
     }
-    function E() {
-      return L().requested;
+    function k() {
+      return E().requested;
     }
-    function k(e) {
-      q(e, e ? "turned_on" : "turned_off");
+    function I(e) {
+      U(e, e ? "turned_on" : "turned_off");
     }
-    function I() {
-      q(!0, "turned_back_on");
+    function T() {
+      U(!0, "turned_back_on");
     }
-    function T(e) {
-      Q(babelHelpers.extends({}, L(), { blur: e }));
+    function D(e) {
+      Y(babelHelpers.extends({}, E(), { blur: e }));
     }
-    function D() {
-      var e = L(),
+    function x() {
+      var e = E(),
         t = e.blur,
         n = e.color,
         r = e.image;
-      V(t, r, n);
+      H(t, r, n);
     }
-    function x(e) {
+    function $(e) {
       var t,
-        n = L(),
+        n = E(),
         r =
           (t = o("WAWebVoipColorBackground").getBackgroundColor(e)) != null
             ? t
             : n.color;
-      (V(n.blur, e, r),
-        U(n, !0, "turned_on"),
-        Q(babelHelpers.extends({}, n, { color: r, image: e, requested: !0 })));
-    }
-    function $() {
-      var e = L(),
-        t = j(babelHelpers.extends({}, e, { image: null, requested: !0 }));
-      (V(t.blur, null, t.color), U(e, !0, "turned_on"), Q(t));
+      (H(n.blur, e, r),
+        V(n, !0, "turned_on"),
+        Y(babelHelpers.extends({}, n, { color: r, image: e, requested: !0 })));
     }
     function P() {
-      var e = L();
-      (V(e.blur, null, e.color),
-        U(e, !1, "turned_off"),
-        Q(babelHelpers.extends({}, e, { image: null, requested: !1 })));
+      var e = E(),
+        t = Q(babelHelpers.extends({}, e, { image: null, requested: !0 }));
+      (H(t.blur, null, t.color), V(e, !0, "turned_on"), Y(t));
     }
     function N() {
-      var e = L(),
+      var e = E();
+      (H(e.blur, null, e.color),
+        V(e, !1, "turned_off"),
+        Y(babelHelpers.extends({}, e, { image: null, requested: !1 })));
+    }
+    function M() {
+      var e = E(),
         t = Math.max(
           e.blur,
           o("WAWebVoipBackgroundBlurStrength").DEFAULT_BLUR_STRENGTH,
         );
-      (V(t, null, e.color),
-        Q(babelHelpers.extends({}, e, { blur: t, image: null })));
+      (H(t, null, e.color),
+        Y(babelHelpers.extends({}, e, { blur: t, image: null })));
     }
-    function M(e) {
-      Q(babelHelpers.extends({}, L(), { status: e }));
+    function w(e) {
+      Y(babelHelpers.extends({}, E(), { status: e }));
     }
-    function w(t, n) {
+    function A(t, n) {
       var a = n === void 0 ? {} : n,
-        i = a.isRepeat,
-        l = i === void 0 ? !1 : i,
-        u = L();
-      if (u.requested) {
-        K();
-        var c =
+        i = a.detail,
+        l = a.isRepeat,
+        u = l === void 0 ? !1 : l,
+        c = E();
+      if (c.requested) {
+        X();
+        var d =
           f(t) &&
-          (l ||
+          (u ||
             (!v &&
               o("WAWebUserPrefsVoip").getVideoEffectsOnMsSinceKeptChoice() ==
                 null));
@@ -122,7 +124,7 @@ __d(
               "",
             ])),
           t,
-          c ? ", choice kept" : "",
+          d ? ", choice kept" : "",
         ),
           o("WAWebVoipVideoEffectsODS").logVideoEffects(
             t === "start_timeout"
@@ -143,13 +145,16 @@ __d(
                                 t,
                             );
                           })(),
-          ));
+          ),
+          i != null && o("WAWebVoipVideoEffectsODS").logVideoEffects(i));
         try {
-          c
-            ? l || o("WAWebUserPrefsVoip").setVideoEffectsOnMsSinceKeptChoice(0)
-            : o("WAWebUserPrefsVoip").setVideoEffectsEnabled(!1);
+          (d
+            ? u || o("WAWebUserPrefsVoip").setVideoEffectsOnMsSinceKeptChoice(0)
+            : o("WAWebUserPrefsVoip").setVideoEffectsEnabled(!1),
+            (S = !1));
         } catch (e) {
-          ((v = v || c),
+          ((v = v || d),
+            (S = !d),
             o("WALogger")
               .WARN(
                 s ||
@@ -159,49 +164,45 @@ __d(
               )
               .catching(r("getErrorSafe")(e)));
         }
-        ((C = { atMs: self.performance.now(), keptChoice: c, reason: t }),
-          Q(babelHelpers.extends({}, u, { requested: !1, status: "off" })),
-          R.forEach(function (e) {
-            return X(function () {
+        ((C = { atMs: self.performance.now(), keptChoice: d, reason: t }),
+          Y(babelHelpers.extends({}, c, { requested: !1, status: "off" })),
+          L.forEach(function (e) {
+            return J(function () {
               return e(t);
             });
           }));
       }
     }
-    function A() {
-      return o("WAWebUserPrefsVoip").getVideoEffectsEnabled() !== L().requested;
-    }
     function F() {
-      var e = L(),
-        t = o("WAWebUserPrefsVoip").getVideoEffectsEnabled();
-      t !== e.requested &&
-        (o("WALogger").LOG(
-          u ||
-            (u = babelHelpers.taggedTemplateLiteralLoose([
-              "voip: [effects] requested=",
-              ", as remembered",
-            ])),
-          String(t),
-        ),
-        o("WAWebVoipVideoEffectsODS").logVideoEffects("restored"),
-        (C = null),
-        Q(babelHelpers.extends({}, e, { requested: t })));
+      return (
+        !S && o("WAWebUserPrefsVoip").getVideoEffectsEnabled() !== E().requested
+      );
     }
     function O() {
+      if (!S) {
+        var e = E(),
+          t = o("WAWebUserPrefsVoip").getVideoEffectsEnabled();
+        t !== e.requested &&
+          (o("WALogger").LOG(
+            u ||
+              (u = babelHelpers.taggedTemplateLiteralLoose([
+                "voip: [effects] requested=",
+                ", as remembered",
+              ])),
+            String(t),
+          ),
+          o("WAWebVoipVideoEffectsODS").logVideoEffects("restored"),
+          (C = null),
+          Y(babelHelpers.extends({}, e, { requested: t })));
+      }
+    }
+    function B() {
       var e = C;
       return (
         (C = null),
         e == null || self.performance.now() - e.atMs > g
           ? null
           : { keptChoice: e.keptChoice, reason: e.reason }
-      );
-    }
-    function B(e) {
-      return (
-        S.add(e),
-        function () {
-          S.delete(e);
-        }
       );
     }
     function W(e) {
@@ -212,11 +213,19 @@ __d(
         }
       );
     }
-    function q(e, t) {
-      var n = L();
-      (U(n, e, t), Q(babelHelpers.extends({}, n, { requested: e })));
+    function q(e) {
+      return (
+        L.add(e),
+        function () {
+          L.delete(e);
+        }
+      );
     }
-    function U(e, t, n) {
+    function U(e, t) {
+      var n = E();
+      (V(n, e, t), Y(babelHelpers.extends({}, n, { requested: e })));
+    }
+    function V(e, t, n) {
       (o("WALogger").LOG(
         c ||
           (c = babelHelpers.taggedTemplateLiteralLoose([
@@ -227,9 +236,11 @@ __d(
       ),
         (C = null),
         t !== e.requested && o("WAWebVoipVideoEffectsODS").logVideoEffects(n),
-        o("WAWebUserPrefsVoip").setVideoEffectsEnabled(t));
+        (S = !z("the choice", function () {
+          return o("WAWebUserPrefsVoip").setVideoEffectsEnabled(t);
+        })));
     }
-    function V(e, t, n) {
+    function H(e, t, n) {
       (o("WALogger").LOG(
         d ||
           (d = babelHelpers.taggedTemplateLiteralLoose([
@@ -240,30 +251,44 @@ __d(
         e,
         t != null ? t : "none",
       ),
-        o("WAWebUserPrefsVoip").setBackgroundBlurStrengthPreference(e),
-        o("WAWebUserPrefsVoip").setBackgroundImagePreference(t),
-        H(n));
+        z("the blur strength", function () {
+          return o("WAWebUserPrefsVoip").setBackgroundBlurStrengthPreference(e);
+        }),
+        z("the background", function () {
+          return o("WAWebUserPrefsVoip").setBackgroundImagePreference(t);
+        }),
+        G(n));
     }
-    function H(e) {
-      try {
+    function G(e) {
+      z("the color", function () {
         var t,
           n =
             (t = o("WAWebUserPrefsVoip").getBackgroundColorPreference()) != null
               ? t
               : o("WAWebVoipColorBackground").DEFAULT_BACKGROUND_COLOR;
         n !== e && o("WAWebUserPrefsVoip").setBackgroundColorPreference(e);
-      } catch (e) {
-        o("WALogger")
-          .WARN(
-            m ||
-              (m = babelHelpers.taggedTemplateLiteralLoose([
-                "voip: [effects] could not store the color",
-              ])),
-          )
-          .catching(r("getErrorSafe")(e));
+      });
+    }
+    function z(e, t) {
+      try {
+        return (t(), !0);
+      } catch (t) {
+        return (
+          o("WALogger")
+            .WARN(
+              m ||
+                (m = babelHelpers.taggedTemplateLiteralLoose([
+                  "voip: [effects] could not store ",
+                  "",
+                ])),
+              e,
+            )
+            .catching(r("getErrorSafe")(t)),
+          !1
+        );
       }
     }
-    function G() {
+    function j() {
       var e, t;
       return (e = o("WAWebVoipBackgroundBlurStrength").parseBlurStrength(
         o("WAWebUserPrefsVoip").getBackgroundBlurStrengthPreference(),
@@ -277,7 +302,7 @@ __d(
               : o("WAWebVoipBackgroundBlurLevel").DEFAULT_BACKGROUND_BLUR_LEVEL,
           );
     }
-    function z(e) {
+    function K(e) {
       var t, n;
       return (t =
         (n =
@@ -291,14 +316,14 @@ __d(
         ? t
         : o("WAWebVoipColorBackground").DEFAULT_BACKGROUND_COLOR;
     }
-    function j(e) {
+    function Q(e) {
       return e.requested && e.image == null && e.blur === 0
         ? babelHelpers.extends({}, e, {
             blur: o("WAWebVoipBackgroundBlurStrength").DEFAULT_BLUR_STRENGTH,
           })
         : e;
     }
-    function K() {
+    function X() {
       var e = b;
       if (e != null) {
         b = null;
@@ -322,9 +347,9 @@ __d(
         }
       }
     }
-    function Q(e) {
-      var t = j(e),
-        n = L();
+    function Y(e) {
+      var t = Q(e),
+        n = E();
       (n.blur === t.blur &&
         n.color === t.color &&
         n.image === t.image &&
@@ -332,13 +357,13 @@ __d(
         n.status === t.status) ||
         (n.status !== "on" && t.status === "on"
           ? (b = self.performance.now())
-          : n.status === "on" && t.status !== "on" && K(),
+          : n.status === "on" && t.status !== "on" && X(),
         (y = t),
-        S.forEach(function (e) {
-          return X(e);
+        R.forEach(function (e) {
+          return J(e);
         }));
     }
-    function X(e) {
+    function J(e) {
       try {
         e();
       } catch (e) {
@@ -354,23 +379,23 @@ __d(
       }
     }
     ((l.isVideoEffectsStopTemporary = f),
-      (l.getVideoEffectsSnapshot = L),
-      (l.isVideoEffectsRequested = E),
-      (l.setVideoEffectsRequested = k),
-      (l.turnVideoEffectsBackOn = I),
-      (l.setBackgroundBlurStrength = T),
-      (l.rememberBackgroundBlurStrength = D),
-      (l.chooseBackgroundImage = x),
-      (l.chooseBackgroundBlur = $),
-      (l.chooseNoBackground = P),
-      (l.blurInsteadOfBackgroundImage = N),
-      (l.setVideoEffectsStatus = M),
-      (l.stopVideoEffects = w),
-      (l.hasVideoEffectsChoiceToRestore = A),
-      (l.restoreRememberedVideoEffectsChoice = F),
-      (l.takeUnseenVideoEffectsStop = O),
-      (l.subscribeToVideoEffects = B),
-      (l.subscribeToVideoEffectsStop = W));
+      (l.getVideoEffectsSnapshot = E),
+      (l.isVideoEffectsRequested = k),
+      (l.setVideoEffectsRequested = I),
+      (l.turnVideoEffectsBackOn = T),
+      (l.setBackgroundBlurStrength = D),
+      (l.rememberBackgroundBlurStrength = x),
+      (l.chooseBackgroundImage = $),
+      (l.chooseBackgroundBlur = P),
+      (l.chooseNoBackground = N),
+      (l.blurInsteadOfBackgroundImage = M),
+      (l.setVideoEffectsStatus = w),
+      (l.stopVideoEffects = A),
+      (l.hasVideoEffectsChoiceToRestore = F),
+      (l.restoreRememberedVideoEffectsChoice = O),
+      (l.takeUnseenVideoEffectsStop = B),
+      (l.subscribeToVideoEffects = W),
+      (l.subscribeToVideoEffectsStop = q));
   },
   98,
 );

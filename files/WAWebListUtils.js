@@ -120,7 +120,7 @@ __d(
         b(e == null ? void 0 : e.type) ||
         S(e == null ? void 0 : e.type) ||
         R(e) ||
-        K(e)
+        z(e)
       );
     }
     function E(e) {
@@ -164,11 +164,6 @@ __d(
                       : null;
     }
     function D(e) {
-      return e === o("WAWebSchemaLabel").ListType.MENTIONS_AND_REPLIES
-        ? s._(/*BTDS*/ "")
-        : null;
-    }
-    function x(e) {
       return e === o("WAWebSchemaLabel").ListType.UNREAD
         ? s._(/*BTDS*/ "")
         : e === o("WAWebSchemaLabel").ListType.GROUPS
@@ -187,7 +182,7 @@ __d(
                       ? s._(/*BTDS*/ "")
                       : null;
     }
-    function $(e, t) {
+    function x(e, t) {
       if (I(t)) {
         var n;
         return s._(/*BTDS*/ "", [
@@ -196,44 +191,37 @@ __d(
       }
       return e;
     }
-    function P(e) {
+    function $(e) {
       return e === "AI_HANDOFF"
         ? s._(/*BTDS*/ "").toString()
         : s._(/*BTDS*/ "").toString();
     }
-    function N() {
+    function P() {
       return o(
         "WAWebLabelCollection",
       ).LabelCollection.getServerAssignedLabelIdMap().size > 0
         ? p
         : m;
     }
-    function M() {
+    function N() {
       var e = o("WAWebLabelCollection").LabelCollection.countWhere(
         function (e) {
           return e.type === o("WAWebSchemaLabel").ListType.CUSTOM;
         },
       );
-      return e >= N();
+      return e >= P();
     }
-    function w() {
-      var e = N();
+    function M() {
+      var e = P();
       return s._(/*BTDS*/ "", [s._param("max_count", e)]);
     }
-    function A() {
+    function w() {
       return s._(/*BTDS*/ "");
     }
-    function F(e) {
+    function A(e) {
       return typeof e == "function" ? e() : e;
     }
-    function O(e, t) {
-      if (!t) {
-        var n = D(e.listType);
-        if (n != null) return n;
-      }
-      return F(e.getLabel);
-    }
-    function B(e, t) {
+    function F(e, t) {
       var n, r, a, i;
       return e.filter === o("WAWebChatSearchFilters").SearchFilters.UNREAD ||
         e.filter === o("WAWebChatSearchFilters").SearchFilters.GROUP ||
@@ -246,20 +234,20 @@ __d(
           ? n
           : 0
         : e.filter === o("WAWebChatSearchFilters").SearchFilters.NETWORK
-          ? (r = t.get(W((a = e.orgId) != null ? a : ""))) != null
+          ? (r = t.get(O((a = e.orgId) != null ? a : ""))) != null
             ? r
             : 0
           : (i = t.get(String(e.listId))) != null
             ? i
             : 0;
     }
-    function W(e) {
+    function O(e) {
       return "network:" + e;
     }
-    var q = { channelsPillCount: 0, unreadPillCount: 0 };
-    function U(e, t) {
+    var B = { channelsPillCount: 0, unreadPillCount: 0 };
+    function W(e, t) {
       var n;
-      (e === void 0 && (e = q), t === void 0 && (t = []));
+      (e === void 0 && (e = B), t === void 0 && (t = []));
       var r = o("WAWebLabelCollection").LabelCollection.toArray(),
         a = new Map(),
         i = 0,
@@ -274,7 +262,7 @@ __d(
           a.set(e.id, 0);
         }),
         t.forEach(function (e) {
-          a.set(W(e), 0);
+          a.set(O(e), 0);
         }),
         ((n =
           d == null
@@ -314,7 +302,7 @@ __d(
                   })
                 ) {
                   var n,
-                    r = W(t);
+                    r = O(t);
                   a.set(r, ((n = a.get(r)) != null ? n : 0) + 1);
                 }
               }),
@@ -339,7 +327,7 @@ __d(
         a
       );
     }
-    function V(e) {
+    function q(e) {
       if (e != null)
         switch (e) {
           case o("WAWebChatSearchFilters").SearchFilters.UNREAD:
@@ -358,7 +346,7 @@ __d(
             return null;
         }
     }
-    function H(e) {
+    function U(e) {
       var t;
       if (
         (e.label != null
@@ -382,27 +370,27 @@ __d(
       }
       return null;
     }
-    function G() {
+    function V() {
       return s._(/*BTDS*/ "");
     }
-    function z() {
+    function H() {
       return s._(/*BTDS*/ "");
     }
-    var j = "-1004";
-    function K(e) {
+    var G = "-1004";
+    function z(e) {
       return (
         e != null &&
-        (e.type === o("WAWebSchemaLabel").ListType.META_AI_THREAD || e.id === j)
+        (e.type === o("WAWebSchemaLabel").ListType.META_AI_THREAD || e.id === G)
       );
     }
-    function Q() {
+    function j() {
       return r("justknobx")._("7781");
     }
-    var X = r("JSResourceForInteraction")(
+    var K = r("JSResourceForInteraction")(
       "WAWebMetaAiListActionsImpl",
     ).__setRef("WAWebListUtils");
-    function Y() {
-      return X.load().catch(function () {
+    function Q() {
+      return K.load().catch(function () {
         return (
           o("WALogger")
             .WARN(
@@ -429,25 +417,23 @@ __d(
       (l.shouldShowListIcon = k),
       (l.isDisableablePresetList = I),
       (l.getPresetListLocalizedName = T),
-      (l.getPresetListShortName = D),
-      (l.getPresetListHelperText = x),
-      (l.getListDisplayName = $),
-      (l.getExpectedAiLabelName = P),
-      (l.isListFlowMaxListsCountReached = M),
-      (l.getReachMaxLabelCountTextForBizLabelDrawer = w),
-      (l.getReachMaxLabelCountText = A),
-      (l.resolvePillLabel = F),
-      (l.resolvePillLabelForState = O),
-      (l.getUnreadChatsCountForFilter = B),
-      (l.getListsUnreadChatCountMap = U),
-      (l.getListTypeFromFilter = V),
-      (l.getManageListInfo = H),
-      (l.getLeadStageListName = G),
-      (l.getLeadListManagerDisplayName = z),
-      (l.META_AI_LIST_ID = j),
-      (l.isDeviceLocalList = K),
-      (l.isMetaAiListEnabled = Q),
-      (l.loadMetaAiList = Y));
+      (l.getPresetListHelperText = D),
+      (l.getListDisplayName = x),
+      (l.getExpectedAiLabelName = $),
+      (l.isListFlowMaxListsCountReached = N),
+      (l.getReachMaxLabelCountTextForBizLabelDrawer = M),
+      (l.getReachMaxLabelCountText = w),
+      (l.resolvePillLabel = A),
+      (l.getUnreadChatsCountForFilter = F),
+      (l.getListsUnreadChatCountMap = W),
+      (l.getListTypeFromFilter = q),
+      (l.getManageListInfo = U),
+      (l.getLeadStageListName = V),
+      (l.getLeadListManagerDisplayName = H),
+      (l.META_AI_LIST_ID = G),
+      (l.isDeviceLocalList = z),
+      (l.isMetaAiListEnabled = j),
+      (l.loadMetaAiList = Q));
   },
   226,
 );

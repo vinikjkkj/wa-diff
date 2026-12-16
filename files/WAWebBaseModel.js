@@ -211,10 +211,10 @@ __d(
                   v = b.length > 0;
                 b.length;
               ) {
-                var S = b.shift(),
-                  R = S.key,
-                  L = S.oldValue;
-                if (!C[R]) {
+                var S = b.shift();
+                if (S !== void 0 && !C[S.key]) {
+                  var R = S.key,
+                    L = S.oldValue;
                   C[R] = !0;
                   var E = this._definition[R].evt;
                   if (this.isListening(E) || this.isListening("all")) {

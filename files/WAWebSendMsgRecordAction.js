@@ -519,6 +519,30 @@ __d(
           )
           .catch(
             o("WAFilteredCatch").filteredCatch(
+              o("WAWebHandleMsgError").KeyChangedRecipientsError,
+              function () {
+                var e;
+                return (
+                  (e = n.sendReporter) == null ||
+                    e.postFailure({
+                      result: o("WAWebWamEnumMessageSendResultType")
+                        .MESSAGE_SEND_RESULT_TYPE
+                        .ERROR_SEND_PRECONDITION_FAILED,
+                      isTerminal: !0,
+                      qplFailReason: "key_changed_recipients",
+                    }),
+                  (n.sendReporter = null),
+                  {
+                    messageSendResult: o("WAWebSendMsgResultAction")
+                      .SendMsgResult.ERROR_UNKNOWN,
+                    failureReason: "key_changed_recipients",
+                  }
+                );
+              },
+            ),
+          )
+          .catch(
+            o("WAFilteredCatch").filteredCatch(
               o("WAWebHandleMsgError").MessageSentAckError,
               function (e) {
                 var t;
@@ -683,7 +707,8 @@ __d(
           .tags("messaging");
         var l = { isSendFailure: !0 };
         throw (
-          t instanceof o("WAWebHandleMsgError").AeaSendBlockedError
+          t instanceof o("WAWebHandleMsgError").AeaSendBlockedError ||
+          t instanceof o("WAWebHandleMsgError").KeyChangedRecipientsError
             ? (l = babelHelpers.extends({}, l, {
                 ack: o("WAWebAck").ACK.FAILED,
               }))

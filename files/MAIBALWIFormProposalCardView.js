@@ -9,6 +9,7 @@ __d(
     "GeoHStack.react",
     "GeoText.react",
     "GeoVStack.react",
+    "MAIBALWIAdvantageAudienceFieldCopy",
     "MAIBALWIDurationFieldCopy",
     "MAIBALWIFieldCopy",
     "MAIBALWIFormProposalPressTimeline",
@@ -44,6 +45,10 @@ __d(
         o("MAIBALWIFormProposalResult").ctaFieldCopy,
       ),
       o("MAIBALWIFieldCopy").registerLWIFieldCopy(
+        "audience_advantage_plus",
+        o("MAIBALWIAdvantageAudienceFieldCopy").advantageAudienceFieldCopy,
+      ),
+      o("MAIBALWIFieldCopy").registerLWIFieldCopy(
         "audience_age",
         o("MAIBALWIFormProposalResult").audienceAgeFieldCopy,
       ),
@@ -74,17 +79,19 @@ __d(
             ? s._(/*BTDS*/ "")
             : e === "start_date"
               ? s._(/*BTDS*/ "")
-              : e === "audience_age"
+              : e === "audience_advantage_plus"
                 ? s._(/*BTDS*/ "")
-                : e === "audience_custom"
+                : e === "audience_age"
                   ? s._(/*BTDS*/ "")
-                  : e === "audience_gender"
+                  : e === "audience_custom"
                     ? s._(/*BTDS*/ "")
-                    : e === "audience_interests"
+                    : e === "audience_gender"
                       ? s._(/*BTDS*/ "")
-                      : e === "audience_location"
+                      : e === "audience_interests"
                         ? s._(/*BTDS*/ "")
-                        : s._(/*BTDS*/ "");
+                        : e === "audience_location"
+                          ? s._(/*BTDS*/ "")
+                          : s._(/*BTDS*/ "");
     }
     function p(e) {
       return (e == null ? void 0 : e.status) === "ok" &&

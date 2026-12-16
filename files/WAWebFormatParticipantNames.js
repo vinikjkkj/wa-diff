@@ -151,14 +151,17 @@ __d(
               })
             : r;
     }
-    function y(e, t) {
-      t === void 0 && (t = !1);
-      var n = o("WAWebContactCollection").ContactCollection.get(e.toString());
-      if (!n) return null;
-      if (t) return n.name;
-      var a = r("WAWebGroupMetadataCollection").get(e),
-        i = m(e);
-      return ((a != null && a.joinedSubgroups.length) || (i = _(n)), L(e, i));
+    function y(e, t, n) {
+      (t === void 0 && (t = !1), n === void 0 && (n = !t));
+      var a = o("WAWebContactCollection").ContactCollection.get(e.toString());
+      if (!a) return null;
+      if (t) return a.name;
+      var i = r("WAWebGroupMetadataCollection").get(e),
+        l = m(e);
+      return (
+        (i != null && i.joinedSubgroups.length) || (l = _(a)),
+        L(e, n ? l : null)
+      );
     }
     function C(e, t) {
       return t
@@ -172,38 +175,52 @@ __d(
       var t = e.alternativeStringName,
         n = e.asString,
         r = n === void 0 ? !1 : n,
-        a = e.jid,
-        i = y(a, r);
-      return i == null && t
-        ? g(t, !r)
-        : typeof i == "string" && !r
-          ? u.jsx(o("WAWebEmojiText.react").EmojiText, { text: i })
-          : i;
+        a = e.clickable,
+        i = a === void 0 ? !r : a,
+        l = e.jid,
+        s = y(l, r, i);
+      return s == null && t
+        ? g(t, i)
+        : typeof s == "string" && !r
+          ? u.jsx(o("WAWebEmojiText.react").EmojiText, { text: s })
+          : s;
     }
-    function v(e, t, n) {
+    function v(e, t, n, a) {
       if (
         (t === void 0 && (t = !1),
+        a === void 0 && (a = !t),
         o("WAWebContactCollection").ContactCollection.get(e.toString()) !=
           null && !t)
       )
-        return L(e, d(e, n));
-      var a = r("WAWebUnjoinedSubgroupMetadataCollection").get(e.toString());
-      return a != null && a.subject ? a.subject : null;
+        return L(e, a ? d(e, n) : null);
+      var i = r("WAWebUnjoinedSubgroupMetadataCollection").get(e.toString()),
+        l = i == null ? void 0 : i.subject;
+      return l != null && l !== ""
+        ? t
+          ? l
+          : u.jsx(o("WAWebEmojiText.react").EmojiText, { text: l })
+        : null;
     }
     function S(e) {
       var t = e.asString,
         n = t === void 0 ? !1 : t,
-        a = e.groups,
-        i = e.subtype,
-        l = o("WAWebPairList")
-          .unFlattenPairList(a)
+        a = e.clickable,
+        i = a === void 0 ? !n : a,
+        l = e.groups,
+        s = e.subtype,
+        c = o("WAWebPairList")
+          .unFlattenPairList(l)
           .map(function (e) {
             var t = e[0],
               r = e[1],
-              o = v(t, n, i);
-            return o !== "" && o != null ? o : r;
+              a = v(t, n, s, i);
+            return a !== "" && a != null
+              ? a
+              : n || r === ""
+                ? r
+                : u.jsx(o("WAWebEmojiText.react").EmojiText, { text: r });
           });
-      return r("WAWebL10NEnumeration.react")(l, n);
+      return r("WAWebL10NEnumeration.react")(c, n);
     }
     function R(e) {
       var t = e.clickable,

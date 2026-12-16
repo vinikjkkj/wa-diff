@@ -6,26 +6,24 @@ __d(
     "WAWebSelfLidReceiptUtils",
     "WAWebUserUtils",
     "cr:35113",
-    "justknobx",
   ],
   function (t, n, r, o, a, i, l) {
     function e(e) {
       var t = e.ackString,
-        a = e.from,
-        i = e.participant,
-        l = e.stanzaId,
-        s = i != null && i !== a ? i : null;
+        r = e.from,
+        a = e.participant,
+        i = e.stanzaId,
+        l = a != null && a !== r ? a : null;
       return (
-        s != null &&
-          !o("WAWebSelfLidReceiptUtils").isPnUserWid(a) &&
-          r("justknobx")._("1626") &&
-          (s = o("WAWebSelfLidReceiptUtils").resolveSelfLidDeviceWid(s)),
-        s != null && s !== i
+        l != null &&
+          !o("WAWebSelfLidReceiptUtils").isPnUserWid(r) &&
+          (l = o("WAWebSelfLidReceiptUtils").resolveSelfLidDeviceWid(l)),
+        l != null && l !== a
           ? n("cr:35113") == null ||
             n("cr:35113").incr("web.receipt_ack.self_participant.converted")
-          : s != null &&
-            o("WAWebUserUtils").isMePnUser(s) &&
-            (o("WAWebSelfLidReceiptUtils").isPnUserWid(a)
+          : l != null &&
+            o("WAWebUserUtils").isMePnUser(l) &&
+            (o("WAWebSelfLidReceiptUtils").isPnUserWid(r)
               ? n("cr:35113") == null ||
                 n("cr:35113").incr(
                   "web.receipt_ack.self_participant.skipped_pn_from",
@@ -35,13 +33,13 @@ __d(
                   "web.receipt_ack.self_participant.unconverted",
                 )),
         o("WAWap").wap("ack", {
-          to: o("WAWebCommsWapMd").JID(a),
-          id: o("WAWap").CUSTOM_STRING(l),
+          to: o("WAWebCommsWapMd").JID(r),
+          id: o("WAWap").CUSTOM_STRING(i),
           class: "receipt",
           type: o("WAWap").MAYBE_CUSTOM_STRING(t),
           participant:
-            s != null
-              ? o("WAWebCommsWapMd").DEVICE_JID(s)
+            l != null
+              ? o("WAWebCommsWapMd").DEVICE_JID(l)
               : o("WAWap").DROP_ATTR,
         })
       );

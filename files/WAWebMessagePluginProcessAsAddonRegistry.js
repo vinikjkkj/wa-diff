@@ -25,6 +25,7 @@ __d(
       { type: "ciphertext", processor: null },
       { type: "ciphertext", processor: null },
       { type: "ciphertext", processor: null },
+      { type: "ciphertext", processor: null },
       { type: "comment", processor: r("WAWebAddonCommentMsgProcessor") },
       { type: "debug_placeholder", processor: null },
       { type: "document", processor: null },

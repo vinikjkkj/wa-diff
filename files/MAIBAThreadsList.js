@@ -51,69 +51,70 @@ __d(
         E = L === void 0 ? !1 : L,
         k = t.onOpenNewThread,
         I = t.onRecommendationUnreadChange,
-        T = t.onSelectThread,
-        D = _(
+        T = t.onSelectRecommendation,
+        D = t.onSelectThread,
+        x = _(
           o("MAIBAHostConversationTimingContext")
             .MAIBAHostConversationTimingContext,
         ),
-        x = o("MAIBAL4AdAccountContext").useMAIBAL4AdAccountContext(),
-        $ = x.selectedAdAccount,
-        P = o(
+        $ = o("MAIBAL4AdAccountContext").useMAIBAL4AdAccountContext(),
+        P = $.selectedAdAccount,
+        N = o(
           "MAIBARecommendationInboxRefresh",
         ).useMAIBARecommendationInboxRefreshKey(),
-        N = g(function () {
+        M = g(function () {
           return Date.now();
         }),
-        M = N[0],
-        w = o("RelayHooks").useLazyLoadQuery(
+        w = M[0],
+        A = o("RelayHooks").useLazyLoadQuery(
           e !== void 0 ? e : (e = n("MAIBAThreadsList_Query.graphql")),
           {
             additionalEntryPoint: C,
             count: o("MAIBAThreadsInboxConstants").INBOX_FETCH_SIZE,
-            currentAdAccountID: $.id,
+            currentAdAccountID: P.id,
             entryPoint: b,
             includeAdditionalEntryPoint: C != null,
             includeRecommendations: S,
-            recommendationAdAccountID: $.id,
+            recommendationAdAccountID: P.id,
           },
-          S && P > 0
-            ? { fetchKey: P, fetchPolicy: "store-and-network" }
+          S && N > 0
+            ? { fetchKey: N, fetchPolicy: "store-and-network" }
             : { fetchPolicy: "store-or-network" },
         ),
-        A = o("RelayHooks").usePaginationFragment(
+        F = o("RelayHooks").usePaginationFragment(
           u !== void 0 ? u : (u = n("MAIBAThreadsListNew_fragment.graphql")),
-          w,
+          A,
         ),
-        F = A.data,
-        O = A.hasNext,
-        B = A.isLoadingNext,
-        W = A.loadNext,
-        q = A.refetch,
-        U = C != null,
-        V = o("RelayHooks").usePaginationFragment(
+        O = F.data,
+        B = F.hasNext,
+        W = F.isLoadingNext,
+        q = F.loadNext,
+        U = F.refetch,
+        V = C != null,
+        H = o("RelayHooks").usePaginationFragment(
           c !== void 0
             ? c
             : (c = n("MAIBAThreadsList_additionalEntryPointThreads.graphql")),
-          w.additionalEntryPointThreads,
+          A.additionalEntryPointThreads,
         ),
-        H = V.data,
-        G = V.hasNext,
-        z = V.isLoadingNext,
-        j = V.loadNext,
-        K = V.refetch,
-        Q = []
+        G = H.data,
+        z = H.hasNext,
+        j = H.isLoadingNext,
+        K = H.loadNext,
+        Q = H.refetch,
+        X = []
           .concat(
             (a =
-              F == null ||
-              (i = F.maiba_viewer) == null ||
+              O == null ||
+              (i = O.maiba_viewer) == null ||
               (i = i.maiba_thread_list) == null
                 ? void 0
                 : i.edges) != null
               ? a
               : [],
             (l =
-              H == null ||
-              (d = H.maiba_viewer) == null ||
+              G == null ||
+              (d = G.maiba_viewer) == null ||
               (d = d.additional_entry_point_thread_list) == null
                 ? void 0
                 : d.edges) != null
@@ -140,63 +141,63 @@ __d(
               }) === t
             );
           }),
-        X = o("MAIBARecommendationInbox").useMAIBARecommendationInboxData(w),
-        Y = S ? X : [],
-        J = Y.some(function (e) {
+        Y = o("MAIBARecommendationInbox").useMAIBARecommendationInboxData(A),
+        J = S ? Y : [],
+        Z = J.some(function (e) {
           return e.read_time == null;
         });
       f(
         function () {
-          I == null || I(J);
+          I == null || I(Z);
         },
-        [J, I],
+        [Z, I],
       );
-      var Z = o(
+      var ee = o(
           "MAIBAInFlightMessageHandler",
         ).useMAIBAInFlightConversationIds(),
-        ee = o("RelayHooks").useRelayEnvironment(),
-        te = $.id,
-        ne = Q.map(function (e) {
+        te = o("RelayHooks").useRelayEnvironment(),
+        ne = P.id,
+        re = X.map(function (e) {
           return e.external_conversation_id;
         }).join(" ");
       f(
         function () {
-          var e = ne === "" ? new Set() : new Set(ne.split(" "));
-          for (var t of Z)
+          var e = re === "" ? new Set() : new Set(re.split(" "));
+          for (var t of ee)
             e.has(t) ||
               o(
                 "MAIBAConversationStoreUpdaters",
-              ).ensureNewConversationInThreadListOnSend(ee, {
-                adAccountId: te,
+              ).ensureNewConversationInThreadListOnSend(te, {
+                adAccountId: ne,
                 conversationId: t,
               });
         },
-        [te, ee, Z, ne],
+        [ne, te, ee, re],
       );
-      var re = h(),
-        oe = re[0],
-        ae = re[1],
-        ie = function () {
-          oe ||
-            ae(function () {
-              (q(
+      var oe = h(),
+        ae = oe[0],
+        ie = oe[1],
+        le = function () {
+          ae ||
+            ie(function () {
+              (U(
                 { count: o("MAIBAThreadsInboxConstants").INBOX_FETCH_SIZE },
                 { fetchPolicy: "network-only" },
               ),
-                U &&
-                  K(
+                V &&
+                  Q(
                     { count: o("MAIBAThreadsInboxConstants").INBOX_FETCH_SIZE },
                     { fetchPolicy: "network-only" },
                   ));
             });
         },
-        le = O || (U && G),
-        se = B || (U && z),
-        ue = function (t) {
+        se = B || (V && z),
+        ue = W || (V && j),
+        ce = function (t) {
           var e = [];
           return (
-            O && !B && e.push(W(t)),
-            U && G && !z && e.push(j(t)),
+            B && !W && e.push(q(t)),
+            V && z && !j && e.push(K(t)),
             {
               dispose: function () {
                 e.forEach(function (e) {
@@ -206,38 +207,38 @@ __d(
             }
           );
         },
-        ce = function (t) {
-          return Q.filter(function (e) {
+        de = function (t) {
+          return X.filter(function (e) {
             return e.thread_status === t;
           });
         },
-        de = o("MAIBARecommendationInbox").withoutRecommendationThreads(
-          ce("ACTIVE"),
-          Y,
+        me = o("MAIBARecommendationInbox").withoutRecommendationThreads(
+          de("ACTIVE"),
+          J,
         ),
-        me = ce("PINNED"),
-        pe = ce("ARCHIVED"),
-        _e = []
+        pe = de("PINNED"),
+        _e = de("ARCHIVED"),
+        fe = []
           .concat(
-            de.map(y),
-            Y.map(function (e) {
+            me.map(y),
+            J.map(function (e) {
               return {
                 kind: "recommendation",
                 notification: e,
-                thread_ts: e.creation_time == null ? M : e.creation_time * 1e3,
+                thread_ts: e.creation_time == null ? w : e.creation_time * 1e3,
               };
             }),
           )
           .sort(function (e, t) {
             return t.thread_ts - e.thread_ts;
           }),
-        fe = o("MAIBAThreadsTimeframeUtils").groupThreadsByTimeframe(_e),
-        ge = fe.last30DaysThreads,
-        he = fe.monthThreads,
-        ye = fe.thisWeekThreads,
-        Ce = fe.todayThreads,
-        be = fe.yearThreads,
-        ve = function (t) {
+        ge = o("MAIBAThreadsTimeframeUtils").groupThreadsByTimeframe(fe),
+        he = ge.last30DaysThreads,
+        ye = ge.monthThreads,
+        Ce = ge.thisWeekThreads,
+        be = ge.todayThreads,
+        ve = ge.yearThreads,
+        Se = function (t) {
           return (
             (E ||
               t.is_handover_active === !0 ||
@@ -246,60 +247,60 @@ __d(
             t.is_unread === !0
           );
         },
-        Se = function (t) {
+        Re = function (t) {
           return t.some(function (e) {
             return e.kind === "recommendation"
               ? e.notification.read_time == null
-              : ve(e.thread);
+              : Se(e.thread);
           });
         },
-        Re = _e.length === 0 && me.length === 0,
-        Le = [
+        Le = fe.length === 0 && pe.length === 0,
+        Ee = [
           [
             {
               dataTestId: "maiba-pinned-threads-section",
-              hasUnread: me.some(ve),
-              items: me.map(y),
+              hasUnread: pe.some(Se),
+              items: pe.map(y),
               title: s._(/*BTDS*/ ""),
             },
           ],
           [
             {
               dataTestId: "maiba-today-threads-section",
-              hasUnread: Se(Ce),
-              items: Ce,
+              hasUnread: Re(be),
+              items: be,
               title: s._(/*BTDS*/ ""),
             },
             {
               dataTestId: "maiba-this-week-threads-section",
-              hasUnread: Se(ye),
-              items: ye,
+              hasUnread: Re(Ce),
+              items: Ce,
               title: s._(/*BTDS*/ ""),
             },
             {
               dataTestId: "maiba-last-30-days-threads-section",
-              hasUnread: Se(ge),
-              items: ge,
+              hasUnread: Re(he),
+              items: he,
               title: s._(/*BTDS*/ ""),
             },
           ].concat(
-            Array.from(he.entries()).map(function (e) {
+            Array.from(ye.entries()).map(function (e) {
               var t = e[0],
                 n = e[1];
               return {
                 dataTestId:
                   "maiba-" + String(t).toLowerCase() + "-threads-section",
-                hasUnread: Se(n),
+                hasUnread: Re(n),
                 items: n,
                 title: t,
               };
             }),
-            Array.from(be.entries()).map(function (e) {
+            Array.from(ve.entries()).map(function (e) {
               var t = e[0],
                 n = e[1];
               return {
                 dataTestId: "maiba-" + t + "-threads-section",
-                hasUnread: Se(n),
+                hasUnread: Re(n),
                 items: n,
                 title: String(t),
               };
@@ -308,23 +309,23 @@ __d(
           [
             {
               dataTestId: "maiba-archived-threads-section",
-              hasUnread: pe.some(ve),
-              items: pe.map(y),
+              hasUnread: _e.some(Se),
+              items: _e.map(y),
               title: s._(/*BTDS*/ ""),
             },
           ],
         ];
       return m.jsx(r("MAIBAThreadsBaseSectionList.react"), {
         "data-testid": void 0,
-        groupedSections: Le,
-        hasMore: le && !R,
-        header: Re
+        groupedSections: Ee,
+        hasMore: se && !R,
+        header: Le
           ? m.jsx(r("MAIBAThreadsListEmptyState.react"), {
-              isImageHidden: pe.length > 0,
+              isImageHidden: _e.length > 0,
             })
           : null,
-        isLoading: se,
-        isRefreshing: oe,
+        isLoading: ue,
+        isRefreshing: ae,
         keyExtractor: function (t, n) {
           var e, r;
           return t.kind === "recommendation"
@@ -337,8 +338,8 @@ __d(
                   : n)
             : "thread:" + t.thread.external_conversation_id;
         },
-        loadMore: U ? ue : W,
-        onRefresh: ie,
+        loadMore: V ? ce : q,
+        onRefresh: le,
         renderItem: function (t) {
           if (t.kind === "recommendation")
             return m.jsx(r("MAIBARecommendationThreadListItem.react"), {
@@ -346,19 +347,20 @@ __d(
               isActive: p === t.notification.conversation_id,
               notification: t.notification,
               onOpenNewThread: k,
+              onSelect: T,
             });
           var e = t.thread;
           return m.jsx(r("MAIBAThreadListItem.react"), {
             isActive: p === e.external_conversation_id,
-            isUnread: ve(e),
+            isUnread: Se(e),
             maibaThreadItem: e,
             onOpenNewThread: k,
             onSelect: function () {
               (p !== e.external_conversation_id &&
-                (D == null ||
-                  D.onSelected == null ||
-                  D.onSelected(e.external_conversation_id)),
-                T(e));
+                (x == null ||
+                  x.onSelected == null ||
+                  x.onSelected(e.external_conversation_id)),
+                D(e));
             },
           });
         },

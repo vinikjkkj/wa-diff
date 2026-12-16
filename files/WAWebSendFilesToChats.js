@@ -11,20 +11,15 @@ __d(
     "WAWebModalManager",
     "WAWebResolveSupportedMediaTypes",
     "WAWebSendMsgResultAction",
-    "WAWebToast.react",
-    "WAWebToastManager",
     "WAWebWamEnumMediaPickerOriginType",
     "WDSIconIcDescription.react",
     "WDSToastImperativeHost",
     "countWhere",
-    "react",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
-    var e,
-      u,
-      c = u || (u = o("react"));
-    async function d(t, n, a) {
+    var e;
+    async function u(t, n, a) {
       var i;
       if (
         (o("WAWebModalManager").ModalManager.close(),
@@ -45,7 +40,7 @@ __d(
               mimetype: n,
             };
           }),
-          d = t.map(async function (a) {
+          c = t.map(async function (a) {
             var i = new (r("WAWebAttachMediaCollection"))({
               chatParticipantCount: a.getParticipantCount(),
             });
@@ -135,40 +130,42 @@ __d(
             }
           });
         if (l) {
-          var m,
+          var d,
+            m,
             p,
-            _,
-            f = await Promise.all(d),
-            g = f.filter(function (e) {
+            _ = await Promise.all(c),
+            f = _.filter(function (e) {
               return !e;
             }).length,
+            g =
+              ((d = a == null ? void 0 : a.totalChats) != null ? d : t.length) -
+              f,
             h =
-              ((m = a == null ? void 0 : a.totalChats) != null ? m : t.length) -
-              g,
-            y =
-              (p = (_ = n[0]) == null ? void 0 : _.name) != null
-                ? p
+              (m = (p = n[0]) == null ? void 0 : p.name) != null
+                ? m
                 : s._(/*BTDS*/ "");
-          o("WAWebToastManager").ToastManager.open(
-            c.jsx(o("WAWebToast.react").Toast, {
-              msg: s._(/*BTDS*/ "", [
-                s._param("chat-count", h, [0]),
-                s._plural(h),
-                s._param("file-name", "'" + y + "'"),
-              ]),
-            }),
-          );
+          o("WDSToastImperativeHost").showWDSToast({
+            testid: "toast-body",
+            align: "start",
+            type: "default",
+            Icon: r("WDSIconIcDescription.react"),
+            message: s._(/*BTDS*/ "", [
+              s._param("chat-count", g, [0]),
+              s._plural(g),
+              s._param("file-name", "'" + h + "'"),
+            ]),
+          });
         }
         if (t.length === 1) {
-          var C = t[0];
+          var y = t[0];
           o("WAWebCmd").Cmd.openChatFromUnread({
-            chat: C,
+            chat: y,
             chatEntryPoint: o("WAWebChatEntryPoint").ChatEntryPoint.IntroPanel,
           });
         }
       }
     }
-    l.default = d;
+    l.default = u;
   },
   226,
 );

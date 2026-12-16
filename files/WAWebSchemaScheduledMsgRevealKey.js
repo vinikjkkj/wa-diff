@@ -39,6 +39,7 @@ __d(
             n("reportingTokenVersion"),
             n("reportingStanzaId"),
             n("reportingStanzaTs"),
+            n("reportingValidationPolicy"),
             n("outerMessageSecret"),
             n("isAssociationChild"),
           ],

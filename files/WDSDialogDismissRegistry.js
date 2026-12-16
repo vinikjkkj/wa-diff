@@ -32,18 +32,30 @@ __d(
             }
           );
         },
-        registerDialogDismissBlocker: function (t) {
+        registerDialogDismissBlocker: function (t, r) {
+          var e = { isBlocked: t, onBlockedDismiss: r };
           return (
-            n.add(t),
+            n.add(e),
             function () {
-              n.delete(t);
+              n.delete(e);
             }
           );
         },
         isDialogDismissBlocked: function () {
           return Array.from(n).some(function (e) {
-            return e();
+            return e.isBlocked();
           });
+        },
+        runBlockedDismiss: function () {
+          var e = Array.from(n).find(function (e) {
+            var t = e.isBlocked,
+              n = e.onBlockedDismiss;
+            return n != null && t();
+          });
+          return (
+            e == null || e.onBlockedDismiss == null || e.onBlockedDismiss(),
+            e != null
+          );
         },
         clearDialogDismissHandler: r,
         takeDialogDismissHandler: function () {
@@ -54,11 +66,12 @@ __d(
     }
     var p = m(),
       _ = s.createContext(p);
-    function f(e) {
-      var t = c(_);
+    function f(e, t) {
+      var n = c(_),
+        r = t == null ? void 0 : t.onBlockedDismiss;
       d(
         function () {
-          return t.registerDialogDismissBlocker(e);
+          return n.registerDialogDismissBlocker(e, r);
         },
         void 0,
       );

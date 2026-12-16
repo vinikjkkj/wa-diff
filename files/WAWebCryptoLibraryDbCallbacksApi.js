@@ -8,6 +8,7 @@ __d(
     "WASignalLocalStorageProtocol.pb",
     "WASignalOther",
     "WAWebApiContact",
+    "WAWebIdentityReplacementLog",
     "WAWebSchemaKyberLastResortKey",
     "WAWebSchemaKyberPrekey",
     "WAWebSessionScope",
@@ -18,21 +19,28 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e, s, u, c;
-    function d(e, t) {
+    function d(e, t, n, r) {
+      return o("WAWebIdentityReplacementLog").shouldRecordIdentityReplacement(e)
+        ? Promise.resolve(n()).then(function () {
+            return Promise.all([t(), r()]);
+          })
+        : Promise.all([t(), n(), r()]);
+    }
+    function m(e, t) {
       return t === o("WAWebSessionScope").SessionScope.PQ
         ? e.loadSessionPqScope
         : t === o("WAWebSessionScope").SessionScope.STATUS
           ? e.loadSessionStatusScope
           : e.loadSession;
     }
-    function m(e, t) {
+    function p(e, t) {
       return t === o("WAWebSessionScope").SessionScope.PQ
         ? e.handleNewSessionPqScope
         : t === o("WAWebSessionScope").SessionScope.STATUS
           ? e.handleNewSessionStatusScope
           : e.handleNewSession;
     }
-    function p() {
+    function _() {
       var t = async function (t) {
           var e = o("WAWebWidFactory").createDeviceWidOrThrow(t);
           o("WAWebApiContact").checkPnToLidMapping(
@@ -56,22 +64,35 @@ __d(
           );
           var s = o("WAWebSignalCommonUtils").createSignalAddress(e),
             u = o("WAWebSharedPrekeyBundleGating").isSharedPrekeyBundleAgent(e);
-          return Promise.all([
-            !l &&
-              !u &&
-              o("WAWebSignalProtocolStore")
-                .getSignalProtocolStore()
-                .storeSession(s, n),
-            r &&
-              !u &&
-              o("WAWebSignalProtocolStore")
-                .getSignalProtocolStore()
-                .saveIdentity(s, o("WAByteArray").uint8ArrayToBuffer(r)),
-            a != null &&
-              o("WAWebSignalProtocolStore")
-                .getSignalProtocolStore()
-                .removePreKey(a),
-          ]).then(function () {
+          return d(
+            s,
+            function () {
+              return (
+                !l &&
+                !u &&
+                o("WAWebSignalProtocolStore")
+                  .getSignalProtocolStore()
+                  .storeSession(s, n)
+              );
+            },
+            function () {
+              return (
+                r &&
+                !u &&
+                o("WAWebSignalProtocolStore")
+                  .getSignalProtocolStore()
+                  .saveIdentity(s, o("WAByteArray").uint8ArrayToBuffer(r))
+              );
+            },
+            function () {
+              return (
+                a != null &&
+                o("WAWebSignalProtocolStore")
+                  .getSignalProtocolStore()
+                  .removePreKey(a)
+              );
+            },
+          ).then(function () {
             return o("WAResultOrError").makeResult();
           });
         },
@@ -151,7 +172,7 @@ __d(
               o("WAWebSessionScope").SessionScope.STATUS,
             ),
             c = o("WAWebSignalCommonUtils").createSignalAddress(e),
-            d = o("WAWebSharedPrekeyBundleGating").isSharedPrekeyBundleAgent(e);
+            m = o("WAWebSharedPrekeyBundleGating").isSharedPrekeyBundleAgent(e);
           return (
             o("WALogger").LOG(
               s ||
@@ -159,27 +180,40 @@ __d(
                   "[status-session] handleNewSessionStatusScope",
                 ])),
             ),
-            Promise.all([
-              !l &&
-                !d &&
-                o("WAWebSignalProtocolStore")
-                  .getSignalProtocolStore()
-                  .storeSession(u, n),
-              r &&
-                !d &&
-                o("WAWebSignalProtocolStore")
-                  .getSignalProtocolStore()
-                  .saveIdentity(c, o("WAByteArray").uint8ArrayToBuffer(r)),
-              a != null &&
-                o("WAWebSignalProtocolStore")
-                  .getSignalProtocolStore()
-                  .removePreKey(a),
-            ]).then(function () {
+            d(
+              c,
+              function () {
+                return (
+                  !l &&
+                  !m &&
+                  o("WAWebSignalProtocolStore")
+                    .getSignalProtocolStore()
+                    .storeSession(u, n)
+                );
+              },
+              function () {
+                return (
+                  r &&
+                  !m &&
+                  o("WAWebSignalProtocolStore")
+                    .getSignalProtocolStore()
+                    .saveIdentity(c, o("WAByteArray").uint8ArrayToBuffer(r))
+                );
+              },
+              function () {
+                return (
+                  a != null &&
+                  o("WAWebSignalProtocolStore")
+                    .getSignalProtocolStore()
+                    .removePreKey(a)
+                );
+              },
+            ).then(function () {
               return o("WAResultOrError").makeResult();
             })
           );
         },
-        d = async function (t) {
+        m = async function (t) {
           var e = o("WAWebWidFactory").createDeviceWidOrThrow(t);
           o("WAWebApiContact").checkPnToLidMapping(
             [e],
@@ -201,7 +235,7 @@ __d(
             .loadSession(n);
           return r != null ? r : null;
         },
-        m = async function (t, n, r, a, i, l) {
+        p = async function (t, n, r, a, i, l) {
           l === void 0 && (l = !1);
           var e = o("WAWebWidFactory").createDeviceWidOrThrow(t);
           o("WAWebApiContact").checkPnToLidMapping(
@@ -214,7 +248,7 @@ __d(
               o("WAWebSessionScope").SessionScope.PQ,
             ),
             u = o("WAWebSignalCommonUtils").createSignalAddress(e),
-            d = o("WAWebSharedPrekeyBundleGating").isSharedPrekeyBundleAgent(e);
+            m = o("WAWebSharedPrekeyBundleGating").isSharedPrekeyBundleAgent(e);
           return (
             o("WALogger").LOG(
               c ||
@@ -222,22 +256,35 @@ __d(
                   "[pq-session] handleNewSessionPqScope",
                 ])),
             ),
-            Promise.all([
-              !l &&
-                !d &&
-                o("WAWebSignalProtocolStore")
-                  .getSignalProtocolStore()
-                  .storeSession(s, n),
-              r &&
-                !d &&
-                o("WAWebSignalProtocolStore")
-                  .getSignalProtocolStore()
-                  .saveIdentity(u, o("WAByteArray").uint8ArrayToBuffer(r)),
-              a != null &&
-                o("WAWebSignalProtocolStore")
-                  .getSignalProtocolStore()
-                  .removePreKey(a),
-            ]).then(function () {
+            d(
+              u,
+              function () {
+                return (
+                  !l &&
+                  !m &&
+                  o("WAWebSignalProtocolStore")
+                    .getSignalProtocolStore()
+                    .storeSession(s, n)
+                );
+              },
+              function () {
+                return (
+                  r &&
+                  !m &&
+                  o("WAWebSignalProtocolStore")
+                    .getSignalProtocolStore()
+                    .saveIdentity(u, o("WAByteArray").uint8ArrayToBuffer(r))
+                );
+              },
+              function () {
+                return (
+                  a != null &&
+                  o("WAWebSignalProtocolStore")
+                    .getSignalProtocolStore()
+                    .removePreKey(a)
+                );
+              },
+            ).then(function () {
               return o("WAResultOrError").makeResult();
             })
           );
@@ -249,8 +296,8 @@ __d(
         saveSenderKeySession: a,
         loadSessionStatusScope: i,
         handleNewSessionStatusScope: l,
-        loadSessionPqScope: d,
-        handleNewSessionPqScope: m,
+        loadSessionPqScope: m,
+        handleNewSessionPqScope: p,
         loadSignedPreKey: function (t) {
           return o("WAWebSignalProtocolStore")
             .getSignalProtocolStore()
@@ -333,9 +380,9 @@ __d(
         },
       };
     }
-    ((l.selectLoadSession = d),
-      (l.selectHandleNewSession = m),
-      (l.getCryptoDbCallbacks = p));
+    ((l.selectLoadSession = m),
+      (l.selectHandleNewSession = p),
+      (l.getCryptoDbCallbacks = _));
   },
   98,
 );

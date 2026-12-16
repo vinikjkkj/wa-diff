@@ -978,12 +978,21 @@ __d(
                 o("WAWebMediaFileErrors").MediaHashMismatch,
               ],
               function (e) {
+                var t, n, r;
                 ((i = e),
                   o("WAWebMediaDownloadPromiseCache").endDownloadQplWithError(
                     ne,
                     e,
                   ));
-                var t = B.progressiveStage;
+                var a = Math.max(
+                  (t =
+                    (n = de) == null || (n = n.scanLengths) == null
+                      ? void 0
+                      : n.length) != null
+                    ? t
+                    : 0,
+                  (r = B.progressiveStage) != null ? r : 0,
+                );
                 if (
                   (pe.abort(),
                   B.consolidate({
@@ -994,7 +1003,7 @@ __d(
                   B.delete("download_error"),
                   o(
                     "WAWebCryptoImageStreamer",
-                  ).deleteFromInMemoryMediaBlobCache(oe, t),
+                  ).deleteFromInMemoryMediaBlobCache(oe, a),
                   Z)
                 )
                   throw e;
@@ -1005,18 +1014,27 @@ __d(
             t.filteredCatch(
               [o("WAWebHttpErrors").MmsDownloadFilehashMismatchError],
               function (e) {
+                var t, n, r;
                 ((i = e),
                   o("WAWebMediaDownloadPromiseCache").endDownloadQplWithError(
                     ne,
                     e,
                   ));
-                var t = B.progressiveStage;
+                var a = Math.max(
+                  (t =
+                    (n = de) == null || (n = n.scanLengths) == null
+                      ? void 0
+                      : n.length) != null
+                    ? t
+                    : 0,
+                  (r = B.progressiveStage) != null ? r : 0,
+                );
                 (pe.abort(), B.hashMismatchRetryCount++);
-                var n = 10,
-                  r = B.hashMismatchRetryCount >= n;
+                var l = 10,
+                  s = B.hashMismatchRetryCount >= l;
                 if (
                   (B.consolidate({
-                    downloadStage: r
+                    downloadStage: s
                       ? o("WAWebMediaTypes").DownloadStage.ERROR_MISSING
                       : o("WAWebMediaTypes").DownloadStage.NEED_POKE,
                     progressiveStage: null,
@@ -1025,7 +1043,7 @@ __d(
                   B.delete("download_error"),
                   o(
                     "WAWebCryptoImageStreamer",
-                  ).deleteFromInMemoryMediaBlobCache(oe, t),
+                  ).deleteFromInMemoryMediaBlobCache(oe, a),
                   Z)
                 )
                   throw e;
@@ -1137,42 +1155,41 @@ __d(
     async function q(e) {
       var t = e.mediaObject,
         n = e.mediaType,
-        a = e.mimetype,
-        i = t.filehash;
+        a = t.filehash;
       if (
-        !r("isStringNullOrEmpty")(i) &&
+        !r("isStringNullOrEmpty")(a) &&
         t.downloadStage === o("WAWebMediaTypes").DownloadStage.INIT &&
         !(await H(t))
       ) {
-        var l = o("WAWebMediaInMemoryBlobCache").InMemoryMediaBlobCache.get(i),
-          s = new AbortController();
-        if (l) {
+        var i = o("WAWebMediaInMemoryBlobCache").InMemoryMediaBlobCache.get(a),
+          l = new AbortController();
+        if (i) {
           t.downloadStage === o("WAWebMediaTypes").DownloadStage.INIT &&
             t.consolidate({
               downloadStage: o("WAWebMediaTypes").DownloadStage.EXISTS,
             });
           return;
         }
-        var u = t.entries.getDownloadEntry(
+        var s = t.entries.getDownloadEntry(
           o(
             "WAWebMediaCryptoEligibilityUtils",
           ).isMediaCryptoExpectedForMediaType(n),
         );
-        if (!u) {
+        if (!s) {
           t.downloadStage === o("WAWebMediaTypes").DownloadStage.INIT &&
             t.consolidate({
               downloadStage: o("WAWebMediaTypes").DownloadStage.NEED_POKE,
             });
           return;
         }
-        if (!(u instanceof o("WAWebMediaEntry").UnencryptedMediaEntry)) {
-          var c = u.getEncfilehash();
+        if (!(s instanceof o("WAWebMediaEntry").UnencryptedMediaEntry)) {
+          var u = s.getEncfilehash();
           if (
-            r("isStringNullOrEmpty")(c) &&
-            r("isStringNullOrEmpty")(u.directPath) &&
-            r("isStringNullOrEmpty")(u.staticUrl)
+            r("isStringNullOrEmpty")(u) &&
+            r("isStringNullOrEmpty")(s.directPath) &&
+            r("isStringNullOrEmpty")(s.staticUrl)
           ) {
-            (u.markWhetherOnServer(!1),
+            (s.markWhetherOnServer(!1),
               t.downloadStage === o("WAWebMediaTypes").DownloadStage.INIT &&
                 t.consolidate({
                   downloadStage: o("WAWebMediaTypes").DownloadStage.NEED_POKE,
@@ -1180,12 +1197,12 @@ __d(
             return;
           }
           try {
-            (r("isStringNullOrEmpty")(u.staticUrl) &&
-              !r("isStringNullOrEmpty")(c) &&
+            (r("isStringNullOrEmpty")(s.staticUrl) &&
+              !r("isStringNullOrEmpty")(u) &&
               (await o("WAWebDownloadManager").downloadManager.checkExistence({
-                directPath: u.directPath,
-                encFilehash: c,
-                signal: s.signal,
+                directPath: s.directPath,
+                encFilehash: u,
+                signal: l.signal,
                 type: n,
               })),
               t.downloadStage === o("WAWebMediaTypes").DownloadStage.INIT &&
@@ -1197,7 +1214,7 @@ __d(
               t.consolidate({
                 downloadStage: o("WAWebMediaTypes").DownloadStage.NEED_POKE,
               });
-            var d = r("getErrorSafe")(e);
+            var c = r("getErrorSafe")(e);
             o("WALogger").LOG(
               E ||
                 (E = babelHelpers.taggedTemplateLiteralLoose([

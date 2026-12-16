@@ -792,15 +792,9 @@ __d(
                 );
                 return;
               }
-              return r.createOrReplace({
-                groupId: e.groupId,
-                senderKey: a,
-                participants: e.participants,
-                pastParticipants: e.pastParticipants,
-                admins: e.admins,
-                rotateKey: e.rotateKey,
-                deviceSyncComplete: e.deviceSyncComplete,
-              });
+              return r.createOrReplace(
+                babelHelpers.extends({}, e, { senderKey: a }),
+              );
             });
           },
           "debugRemoveDeviceFromGroup",
@@ -839,15 +833,9 @@ __d(
                 );
                 return;
               }
-              return n.createOrReplace({
-                groupId: e.groupId,
-                senderKey: e.senderKey,
-                participants: e.participants,
-                pastParticipants: e.pastParticipants,
-                admins: e.admins,
-                rotateKey: !0,
-                deviceSyncComplete: e.deviceSyncComplete,
-              });
+              return n.createOrReplace(
+                babelHelpers.extends({}, e, { rotateKey: !0 }),
+              );
             });
           },
           "debugRotateSelfSenderKey",

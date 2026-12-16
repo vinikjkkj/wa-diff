@@ -100,6 +100,10 @@ __d(
         fieldUpdates: o(
           "WAWebCustomerManagerCustomerProfileDecoders",
         ).toFieldUpdates(f),
+        hasLeadStageUpdate: g.includes("lead_stage"),
+        hasUnparsableLeadStage: o(
+          "WAWebCustomerManagerCustomerProfileDecoders",
+        ).isUnparsableLeadStage(m.lead_stage),
         lastOrderDescription: m.last_order,
         leadStage: o(
           "WAWebCustomerManagerCustomerProfileDecoders",

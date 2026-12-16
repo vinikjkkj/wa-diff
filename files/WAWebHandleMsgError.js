@@ -115,6 +115,17 @@ __d(
         return (babelHelpers.inheritsLoose(t, e), t);
       })(s.CustomError),
       g = (function (e) {
+        function t() {
+          var t;
+          return (
+            (t = e.call(this, "key-changed-recipients") || this),
+            (t.name = "KeyChangedRecipientsError"),
+            t
+          );
+        }
+        return (babelHelpers.inheritsLoose(t, e), t);
+      })(s.CustomError),
+      h = (function (e) {
         function t(t) {
           var n;
           return (
@@ -125,7 +136,7 @@ __d(
         }
         return (babelHelpers.inheritsLoose(t, e), t);
       })(s.CustomError),
-      h = n("$InternalEnum")({
+      y = n("$InternalEnum")({
         INVALID_POLL_UPDATE_STANZA: "poll_update_message_stanza_invalid",
         INVALID_REACTION_STANZA: "reaction_message_stanza_invalid",
         INVALID_PIN_IN_CHAT_STANZA: "pin_in_chat_message_stanza_invalid",
@@ -145,7 +156,7 @@ __d(
         INVALID_INSTANT_VIDEO_STANZA: "instant_video_message_stanza_invalid",
         INVALID_SCHEDULED_MESSAGE_STANZA: "scheduled_message_stanza_invalid",
       }),
-      y = (function (e) {
+      C = (function (e) {
         function t(t) {
           var n;
           return (
@@ -162,7 +173,7 @@ __d(
         }
         return (babelHelpers.inheritsLoose(t, e), t);
       })(m),
-      C = (function (e) {
+      b = (function (e) {
         function t(t) {
           var n;
           return (
@@ -179,8 +190,8 @@ __d(
         }
         return (babelHelpers.inheritsLoose(t, e), t);
       })(m),
-      b = n("$InternalEnum")({ Invalid: "invalid", Missing: "missing" }),
-      v = (function (e) {
+      v = n("$InternalEnum")({ Invalid: "invalid", Missing: "missing" }),
+      S = (function (e) {
         function t(t) {
           var n;
           return (
@@ -188,10 +199,10 @@ __d(
               e.call(
                 this,
                 t + " reporting token",
-                t === b.Invalid
+                t === v.Invalid
                   ? o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
                       .INVALID_REPORTING_TOKEN
-                  : t === b.Missing
+                  : t === v.Missing
                     ? o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
                         .MISSING_REPORTING_TOKEN
                     : (function () {
@@ -215,12 +226,13 @@ __d(
       (l.MessageSentAckErrorCode = p),
       (l.MessageSentAckError = _),
       (l.AeaSendBlockedError = f),
-      (l.BizNodeValidationError = g),
-      (l.MessageProtobufMismatchErrorCode = h),
-      (l.MessageProtobufMismatchError = y),
-      (l.MessageProtobufInvalidMessageTypes = C),
-      (l.ReportingTokenDropKind = b),
-      (l.ReportingTokenDropError = v));
+      (l.KeyChangedRecipientsError = g),
+      (l.BizNodeValidationError = h),
+      (l.MessageProtobufMismatchErrorCode = y),
+      (l.MessageProtobufMismatchError = C),
+      (l.MessageProtobufInvalidMessageTypes = b),
+      (l.ReportingTokenDropKind = v),
+      (l.ReportingTokenDropError = S));
   },
   98,
 );

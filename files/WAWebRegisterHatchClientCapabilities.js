@@ -108,6 +108,9 @@ __d(
         o("WAWebHatchFrontendGating").isHatchPeerPairingCardEnabled()
           ? ["pairing_launcher"]
           : [],
+        o("WAWebHatchFrontendGating").isHatchUpiPaymentCardEnabled()
+          ? ["payment_handoff.upi"]
+          : [],
       );
     }
     function g() {

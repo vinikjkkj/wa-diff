@@ -6,6 +6,7 @@ __d(
     "WAWebHatchJarvisWidgets",
     "WAWebHatchJsonReaders",
     "WAWebHatchScheduledTaskTime",
+    "WAWebMapUtils",
   ],
   function (t, n, r, o, a, i, l, s) {
     "use strict";
@@ -13,21 +14,25 @@ __d(
       u = 864e5,
       c = 23,
       d = 59,
-      m = /^(\d{4})-(\d{2})-(\d{2})$/,
-      p = { icon: "reminder", type: "icon" },
-      _ = { icon: "alarm", type: "icon" },
-      f = new Map([
-        ["calendar", C],
-        ["clock", v],
-        ["contacts", S],
-        ["reminder", b],
+      m = 90,
+      p = 180,
+      _ = /^(\d{4})-(\d{2})-(\d{2})$/,
+      f = { icon: "reminder", type: "icon" },
+      g = { icon: "alarm", type: "icon" },
+      h = { icon: "location", type: "icon" },
+      y = new Map([
+        ["calendar", S],
+        ["clock", L],
+        ["contacts", E],
+        ["geofence", k],
+        ["reminder", R],
       ]);
-    function g(t) {
+    function C(t) {
       var n,
         r,
         a = o("WAWebHatchJsonReaders").readField(t, "version");
-      if ((a != null && a !== e) || h(t)) return null;
-      var i = f.get(
+      if ((a != null && a !== e) || b(t)) return null;
+      var i = y.get(
           (n =
             (r = o("WAWebHatchJarvisWidgets").text(
               o("WAWebHatchJsonReaders").readString(t, "type"),
@@ -37,10 +42,10 @@ __d(
             ? n
             : "",
         ),
-        l = y(t);
+        l = v(t);
       return i != null && l != null ? i(l) : null;
     }
-    function h(e) {
+    function b(e) {
       var t = o("WAWebHatchJsonReaders").readField(e, "supported_clients");
       return (
         Array.isArray(t) &&
@@ -51,7 +56,7 @@ __d(
         })
       );
     }
-    function y(e) {
+    function v(e) {
       var t = o("WAWebHatchJsonReaders").readField(e, "data");
       if (typeof t != "string")
         return o("WAWebHatchJsonReaders").isObject(t) ? t : null;
@@ -62,34 +67,34 @@ __d(
         return null;
       }
     }
-    function C(e) {
+    function S(e) {
       return o("WAWebHatchJarvisWidgets").text(
         o("WAWebHatchJsonReaders").readString(e, "action"),
       ) == null
         ? null
-        : R(o("WAWebHatchJsonReaders").readObjects(e, "events").map(E), null);
+        : D(o("WAWebHatchJsonReaders").readObjects(e, "events").map($), null);
     }
-    function b(e) {
+    function R(e) {
       return o("WAWebHatchJarvisWidgets").text(
         o("WAWebHatchJsonReaders").readString(e, "action"),
       ) == null
         ? null
-        : R(
+        : D(
             o("WAWebHatchJsonReaders")
               .readObjects(e, "reminders")
               .map(function (e) {
-                return L(
+                return x(
                   o("WAWebHatchJarvisWidgets").text(
                     o("WAWebHatchJsonReaders").readString(e, "label"),
                   ),
-                  N(e),
-                  p,
+                  B(e),
+                  f,
                 );
               }),
             s._(/*BTDS*/ "").toString(),
           );
     }
-    function v(e) {
+    function L(e) {
       var t;
       return ((t = o("WAWebHatchJarvisWidgets").text(
         o("WAWebHatchJsonReaders").readString(e, "action"),
@@ -97,34 +102,34 @@ __d(
         ? void 0
         : t.toLowerCase()) !== "set"
         ? null
-        : R(
+        : D(
             o("WAWebHatchJsonReaders")
               .readObjects(e, "alarms")
               .map(function (e) {
-                return L(
-                  M(e),
+                return x(
+                  W(e),
                   o("WAWebHatchJarvisWidgets").text(
                     o("WAWebHatchJsonReaders").readString(e, "label"),
                   ),
-                  _,
+                  g,
                 );
               }),
             s._(/*BTDS*/ "").toString(),
           );
     }
-    function S(e) {
+    function E(e) {
       return o("WAWebHatchJarvisWidgets").text(
         o("WAWebHatchJsonReaders").readString(e, "action"),
       ) == null
         ? null
-        : R(
+        : D(
             o("WAWebHatchJsonReaders")
               .readObjects(e, "contacts")
               .map(function (e) {
                 var t = o("WAWebHatchJarvisWidgets").text(
                   o("WAWebHatchJsonReaders").readString(e, "name"),
                 );
-                return L(
+                return x(
                   t,
                   o("WAWebHatchJarvisWidgets").text(
                     o("WAWebHatchJsonReaders").readString(e, "number"),
@@ -135,15 +140,64 @@ __d(
             s._(/*BTDS*/ "").toString(),
           );
     }
-    function R(e, t) {
+    function k(e) {
+      var t = o("WAWebHatchJarvisWidgets").text(
+        o("WAWebHatchJsonReaders").readString(e, "label"),
+      );
+      return t == null
+        ? null
+        : D(
+            [
+              babelHelpers.extends(
+                {},
+                w(
+                  t,
+                  T(
+                    o("WAWebHatchJarvisWidgets").text(
+                      o("WAWebHatchJsonReaders").readString(e, "trigger"),
+                    ),
+                  ),
+                  o("WAWebHatchJarvisWidgets").text(
+                    o("WAWebHatchJsonReaders").readString(e, "address"),
+                  ),
+                  h,
+                ),
+                { action: I(e) },
+              ),
+            ],
+            s._(/*BTDS*/ "").toString(),
+          );
+    }
+    function I(e) {
+      var t = o("WAWebHatchJsonReaders").readNumber(e, "latitude"),
+        n = o("WAWebHatchJsonReaders").readNumber(e, "longitude");
+      return t != null && n != null && Math.abs(t) <= m && Math.abs(n) <= p
+        ? {
+            label: s._(/*BTDS*/ "").toString(),
+            url: o("WAWebMapUtils").getMapUrl({ lat: t, lng: n }),
+          }
+        : null;
+    }
+    function T(e) {
+      return (function (e) {
+        return e === "enter"
+          ? s._(/*BTDS*/ "").toString()
+          : e === "exit"
+            ? s._(/*BTDS*/ "").toString()
+            : e === "enter_or_exit"
+              ? s._(/*BTDS*/ "").toString()
+              : null;
+      })(e == null ? void 0 : e.toLowerCase());
+    }
+    function D(e, t) {
       var n = e.filter(Boolean);
       return n.length > 0 ? { rows: n, subtitle: null, title: t } : null;
     }
-    function L(e, t, n) {
+    function x(e, t, n) {
       var r = e != null ? e : t;
-      return r != null ? D(r, e != null ? t : null, null, n) : null;
+      return r != null ? w(r, e != null ? t : null, null, n) : null;
     }
-    function E(e) {
+    function $(e) {
       var t,
         n = o("WAWebHatchJarvisWidgets").text(
           o("WAWebHatchJsonReaders").readString(e, "title"),
@@ -151,8 +205,8 @@ __d(
         r = o("WAWebHatchJarvisWidgets").text(
           o("WAWebHatchJsonReaders").readString(e, "location"),
         ),
-        a = O(e, "start_time"),
-        i = (t = n != null ? n : r) != null ? t : a != null ? T() : null;
+        a = H(e, "start_time"),
+        i = (t = n != null ? n : r) != null ? t : a != null ? M() : null;
       return i == null
         ? null
         : {
@@ -163,24 +217,24 @@ __d(
             metaText: null,
             section:
               a != null
-                ? o("WAWebHatchScheduledTaskTime").formatDay(a, k(e, a))
+                ? o("WAWebHatchScheduledTaskTime").formatDay(a, P(e, a))
                 : null,
             title: i,
-            trailing: a != null ? x(e, a) : null,
+            trailing: a != null ? A(e, a) : null,
           };
     }
-    function k(e, t) {
+    function P(e, t) {
       return o("WAWebHatchJsonReaders").readBool(e, "all_day") === !0
-        ? I(t)
+        ? N(t)
         : void 0;
     }
-    function I(e) {
+    function N(e) {
       return e.getTime() % u === 0 ? "UTC" : void 0;
     }
-    function T() {
+    function M() {
       return s._(/*BTDS*/ "").toString();
     }
-    function D(e, t, n, r) {
+    function w(e, t, n, r) {
       return {
         body: t,
         flight: null,
@@ -191,56 +245,56 @@ __d(
         title: e,
       };
     }
-    function x(e, t) {
+    function A(e, t) {
       if (o("WAWebHatchJsonReaders").readBool(e, "all_day") === !0)
         return { primary: s._(/*BTDS*/ "").toString(), secondary: null };
-      var n = O(e, "end_time");
+      var n = H(e, "end_time");
       return {
         primary: o("WAWebHatchScheduledTaskTime").formatTime(t, void 0),
-        secondary: n != null && n > t ? $(t, n) : null,
+        secondary: n != null && n > t ? F(t, n) : null,
       };
     }
-    function $(e, t) {
-      return P(e, t)
+    function F(e, t) {
+      return O(e, t)
         ? o("WAWebHatchScheduledTaskTime").formatTime(t, void 0)
-        : B().format(t);
+        : G().format(t);
     }
-    function P(e, t) {
+    function O(e, t) {
       return e.toDateString() === t.toDateString();
     }
-    function N(e) {
+    function B(e) {
       var t,
         n,
-        r = O(e, "trigger_time_ms");
-      return (t = (n = w(e)) != null ? n : r != null ? B().format(r) : null) !=
+        r = H(e, "trigger_time_ms");
+      return (t = (n = q(e)) != null ? n : r != null ? G().format(r) : null) !=
         null
         ? t
-        : F(o("WAWebHatchJsonReaders").readString(e, "due_day"));
+        : V(o("WAWebHatchJsonReaders").readString(e, "due_day"));
     }
-    function M(e) {
-      var t = O(e, "trigger_time_ms"),
+    function W(e) {
+      var t = H(e, "trigger_time_ms"),
         n = o("WAWebHatchJarvisWidgets").text(
           o("WAWebHatchJsonReaders").readString(e, "timezone"),
         );
       return t != null && n != null
         ? o("WAWebHatchScheduledTaskTime").formatTime(t, void 0)
-        : w(e);
+        : q(e);
     }
-    function w(e) {
+    function q(e) {
       var t = o("WAWebHatchJsonReaders").readInteger(e, "hour"),
         n = o("WAWebHatchJsonReaders").readInteger(e, "minute");
-      return t != null && n != null && A(t, c) && A(n, d)
+      return t != null && n != null && U(t, c) && U(n, d)
         ? o("WAWebHatchScheduledTaskTime").formatTimeOfDay({
             hour: t,
             minute: n,
           })
         : null;
     }
-    function A(e, t) {
+    function U(e, t) {
       return e >= 0 && e <= t;
     }
-    function F(e) {
-      var t = m.exec(e != null ? e : "");
+    function V(e) {
+      var t = _.exec(e != null ? e : "");
       if (t == null) return null;
       var n = t.slice(1).map(Number),
         r = n[0],
@@ -251,12 +305,12 @@ __d(
         ? o("WAWebHatchScheduledTaskTime").formatDay(l, void 0)
         : null;
     }
-    function O(e, t) {
+    function H(e, t) {
       var n = o("WAWebHatchJsonReaders").readNumber(e, t),
         r = n != null && n > 0 ? new Date(n) : null;
       return r != null && Number.isFinite(r.getTime()) ? r : null;
     }
-    function B() {
+    function G() {
       return new Intl.DateTimeFormat(
         o("WAWebHatchScheduledTaskTime").getHatchDateLocale(),
         {
@@ -269,7 +323,7 @@ __d(
         },
       );
     }
-    l.hatchJarvisNodeCard = g;
+    l.hatchJarvisNodeCard = C;
   },
   226,
 );

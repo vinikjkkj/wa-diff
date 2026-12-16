@@ -144,17 +144,21 @@ __d(
         "lodging.cancellation.penalties.amount.amount",
         "lodging.cancellation.penalties.amount.currency",
       ]),
-      b = N(
-        [].concat(u, d),
-        C,
-        new Map(
-          [].concat(
-            Array.from(
-              o("WAWebHatchCheckoutLodgingDecoder").HATCH_LODGING_LIST_LIMITS,
+      b = babelHelpers.extends(
+        {},
+        N(
+          [].concat(u, d),
+          C,
+          new Map(
+            [].concat(
+              Array.from(
+                o("WAWebHatchCheckoutLodgingDecoder").HATCH_LODGING_LIST_LIMITS,
+              ),
+              [["items.variant_options", m]],
             ),
-            [["items.variant_options", m]],
           ),
         ),
+        { textOnlyTotals: new Set(["earlier_booking"]) },
       ),
       v = N(
         [].concat(c, d),
@@ -200,7 +204,7 @@ __d(
           : r === "objects" &&
               Array.isArray(e) &&
               I(t, e, n, function (e) {
-                return x(t, e);
+                return x(t, e, n);
               })
             ? e.filter(Boolean)
             : r === "scalars" &&
@@ -243,14 +247,21 @@ __d(
     function D(e) {
       return e != null && typeof e == "object" ? Object.keys(e) : [];
     }
-    function x(e, t) {
+    function x(e, t, n) {
       return t == null
         ? !0
         : o("WAWebHatchJsonReaders").isObject(t)
           ? e === "items"
             ? $(t, "name")
             : e === "totals"
-              ? $(t, "display_text") && $(t, "amount")
+              ? $(t, "display_text") &&
+                ($(t, "amount") ||
+                  n.textOnlyTotals.has(
+                    o("WAWebHatchJsonReaders")
+                      .readStringOrEmpty(t, "type")
+                      .trim()
+                      .toLowerCase(),
+                  ))
               : e === "legal_links"
                 ? $(t, "label") &&
                   r("WAWebURLUtils").isHttps(
@@ -298,6 +309,7 @@ __d(
         containers: r,
         unread: t,
         listLimits: n,
+        textOnlyTotals: new Set(),
       };
     }
     ((l.HATCH_HOTEL_CARD_KEY_PATHS = u),

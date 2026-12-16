@@ -5,6 +5,7 @@ __d(
     "WAWebPathfinderHeldBackSurface",
     "WAWebPathfinderLogger",
     "WAWebPathfinderScreenName",
+    "WAWebPathfinderTopSurface",
   ],
   function (t, n, r, o, a, i, l) {
     var e = 300,
@@ -17,16 +18,17 @@ __d(
       _ = null,
       f = 0,
       g = null,
-      h = null;
-    function y(e) {
+      h = null,
+      y = null;
+    function C(e) {
       e.key === "Tab" && (p = e.timeStamp);
     }
-    function C(e) {
+    function b(e) {
       d = e.timeStamp;
-      var t = k(e.target);
+      var t = I(e.target);
       m = t != null ? new WeakRef(t) : null;
     }
-    function b(t, n) {
+    function v(t, n) {
       var r,
         o =
           n - p <= e ||
@@ -35,49 +37,60 @@ __d(
             n - d <= e);
       return ((p = -1 / 0), (m = null), o);
     }
-    function v(e, t) {
-      (S(), (_ = e), (f = I()), (h = t), (g = window.setTimeout(S, s)));
+    function S(e, t, n) {
+      (R(),
+        (_ = e),
+        (f = T()),
+        (h = t),
+        (y = n),
+        (g = window.setTimeout(R, s)));
     }
-    function S() {
+    function R() {
       var e = _;
       if (e != null) {
-        E();
+        k();
         var t = o("WAWebPathfinderScreenName").getEditingScreenName();
         if (e.heldBackSurface == null) {
-          var n = T(t);
+          var n = D(t);
           ((e.heldBackSurface = n),
             n != null &&
               e.targetTrackingId != null &&
               (h == null || h(e.targetTrackingId, n)));
         }
-        ((e.screenName = t), o("WAWebPathfinderLogger").emitPathfinderEvent(e));
+        ((e.screenName = t),
+          y == null ||
+            y(
+              e,
+              o("WAWebPathfinderTopSurface").getTopSurfaceId(),
+              o("WAWebPathfinderLogger").emitPathfinderEvent(e),
+            ));
       }
     }
-    function R() {
-      (S(), (m = null), (p = -1 / 0));
-    }
     function L() {
-      var e,
-        t = (e = _) == null ? void 0 : e.targetTrackingId;
-      return (E(), t);
+      (R(), (m = null), (p = -1 / 0));
     }
     function E() {
+      var e,
+        t = (e = _) == null ? void 0 : e.targetTrackingId;
+      return (k(), t);
+    }
+    function k() {
       (window.clearTimeout(g != null ? g : void 0), (_ = null));
     }
-    function k(e) {
+    function I(e) {
       return e instanceof HTMLInputElement || e instanceof HTMLTextAreaElement
         ? e
         : e instanceof Element
           ? e.closest(c)
           : null;
     }
-    function I() {
+    function T() {
       return (
         o("WAWebPathfinderHeldBackSurface").getHeldBackEntryToken() +
         o("WAWebPathfinderHeldBackScreen").getHeldStepCount()
       );
     }
-    function T(e) {
+    function D(e) {
       var t, n, r, a;
       return (t =
         (n =
@@ -92,19 +105,19 @@ __d(
             : o("WAWebPathfinderHeldBackScreen").claimedLeavingVerdict(e)) !=
         null
           ? n
-          : I() !== f
+          : T() !== f
             ? u
             : null) != null
         ? t
         : o("WAWebPathfinderHeldBackSurface").captureHeldBackSurface();
     }
-    ((l.noteFocusKey = y),
-      (l.noteFocusPress = C),
-      (l.isUserFocus = b),
-      (l.deferEditingStart = v),
-      (l.flushPendingEditingStart = S),
-      (l.disposeEditingStartBinding = R),
-      (l.discardPendingEditingStart = L));
+    ((l.noteFocusKey = C),
+      (l.noteFocusPress = b),
+      (l.isUserFocus = v),
+      (l.deferEditingStart = S),
+      (l.flushPendingEditingStart = R),
+      (l.disposeEditingStartBinding = L),
+      (l.discardPendingEditingStart = E));
   },
   98,
 );

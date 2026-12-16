@@ -121,6 +121,8 @@ __d(
                     rcat: S,
                     msgBotInfo: y,
                     reportingTokenInfo: R,
+                    signalSaveFollows:
+                      (a == null ? void 0 : a.deferSignalFlush) !== !0,
                   },
                   e,
                 );

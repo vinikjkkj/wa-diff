@@ -6,6 +6,7 @@ __d(
     "WAWebMsgKey",
     "WAWebNoop",
     "WAWebOrderPreservingHex",
+    "WAWebQueuedSendGate",
     "WAWebSchemaFtsIndexingQueue",
     "WAWebSyncGatingUtils",
     "cr:375",
@@ -77,6 +78,12 @@ __d(
           "moveMessagesToEndOfChat",
         );
       return (
+        o("WAWebQueuedSendGate").recordClickRowIds(
+          n.flatMap(function (e) {
+            var t = e.row;
+            return t.rowId == null ? [] : [{ id: t.id, clickRowId: t.rowId }];
+          }),
+        ),
         y(n),
         n.map(function (e) {
           var t = e.row,

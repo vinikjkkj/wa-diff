@@ -6,6 +6,7 @@ __d(
     "WAWebChatComparator",
     "WAWebChatGetters",
     "WAWebChatMessageSearch",
+    "WAWebChatModel",
     "WAWebChatSearchFilters",
     "WAWebContactSearchGatingUtils",
     "WAWebNewsletterCollection",
@@ -39,76 +40,109 @@ __d(
           : t.kind == null || e.has(t.kind);
     }
     function m(e) {
+      return (e == null ? void 0 : e.kind) ===
+        o("WAWebChatSearchFilters").SearchFilters.CHANNELS &&
+        o("WAWebNewsletterGatingUtils").isChannelsFolderModeEnabled()
+        ? {
+            kind: o("WAWebChatSearchFilters").SearchFilters.CHANNELS,
+            label: null,
+          }
+        : null;
+    }
+    function p(e, t, n) {
+      var r = e.getSelected().filter(function (e) {
+        return e instanceof o("WAWebChatModel").Chat && e.id.isNewsletter();
+      });
+      (r.length > 0 && e.setVals(r, !1, !1),
+        t.kind === o("WAWebChatSearchFilters").SearchFilters.CHANNELS && n());
+    }
+    function _(e) {
+      return e.newsletterShowInAll === !0;
+    }
+    function f(e) {
       var t = e.activeChat,
-        n = e.includeArchived,
-        r = n === void 0 ? !1 : n,
-        a = e.matchesFilter,
-        i = e.newsletters,
-        l = e.searchText,
-        c = e.stickyIds,
-        d = function (n) {
-          return i.flatMap(function (e) {
-            var o = r ? s(e) : u(e);
-            if (!o) return [];
-            if (t === e || (c != null && c.has(e.id.toString())))
+        n = e.filterKind,
+        r = e.includeArchived,
+        a = r === void 0 ? !1 : r,
+        i = e.isFolderMode,
+        l = i === void 0 ? !1 : i,
+        c = e.matchesFilter,
+        d = e.newsletters,
+        m = e.searchText,
+        p = e.stickyIds,
+        f =
+          l &&
+          m === "" &&
+          n !== o("WAWebChatSearchFilters").SearchFilters.CHANNELS,
+        g = function (n) {
+          return d.flatMap(function (e) {
+            var r = a ? s(e) : u(e);
+            if (!r || (f && !_(e))) return [];
+            if (t === e || (p != null && p.has(e.id.toString())))
               return [{ chat: e }];
-            if (!a(e)) return [];
+            if (!c(e)) return [];
             if (n == null) return [{ chat: e }];
-            var i = n(e);
-            return i != null ? [{ chat: e, searchMatch: i }] : [];
+            var o = n(e);
+            return o != null ? [{ chat: e, searchMatch: o }] : [];
           });
         };
-      if (!l) return d(null);
-      var m = d(function (e) {
+      if (!m) return g(null);
+      var h = g(function (e) {
         var t;
         return (t = e.newsletterMetadata) == null
           ? void 0
-          : t.searchMatchExact(l);
+          : t.searchMatchExact(m);
       });
-      return m.length > 0 ||
+      return h.length > 0 ||
         !o("WAWebContactSearchGatingUtils").canTermsMeetFuzzySearchThreshold(
-          l.split(/\s+/).filter(Boolean),
+          m.split(/\s+/).filter(Boolean),
         )
-        ? m
-        : d(function (e) {
+        ? h
+        : g(function (e) {
             var t;
             return (t = e.newsletterMetadata) == null
               ? void 0
-              : t.searchMatchFuzzy(l);
+              : t.searchMatchFuzzy(m);
           });
     }
-    function p(e, t) {
+    function g(e, t) {
       return t.length === 0
         ? e
         : [].concat(e, t).sort(function (e, t) {
             return r("WAWebChatComparator")(e.chat, t.chat);
           });
     }
-    function _() {
-      return o("WAWebNewsletterGatingUtils").isChannelsInChatListEnabled()
-        ? r("WAWebNewsletterCollection").countWhere(function (e) {
-            return s(e) && e.showUnreadInTitle;
-          })
-        : 0;
+    function h() {
+      if (!o("WAWebNewsletterGatingUtils").isChannelsInChatListEnabled())
+        return 0;
+      var e = o("WAWebNewsletterGatingUtils").isChannelsFolderModeEnabled();
+      return r("WAWebNewsletterCollection").countWhere(function (t) {
+        return s(t) && t.showUnreadInTitle && (!e || _(t));
+      });
     }
-    function f() {
-      return o("WAWebChatCollection").ChatCollection.getUnreadCount() + _();
+    function y() {
+      return o("WAWebChatCollection").ChatCollection.getUnreadCount() + h();
     }
-    function g() {
+    function C() {
       var e = 0,
         t = 0;
-      return o("WAWebNewsletterGatingUtils").isChannelsInChatListEnabled()
-        ? (r("WAWebNewsletterCollection").forEach(function (n) {
-            u(n) &&
-              (o("WAWebChatMessageSearch").matchFilter(n, {
+      if (!o("WAWebNewsletterGatingUtils").isChannelsInChatListEnabled())
+        return { channelsPillCount: e, unreadPillCount: t };
+      var n = o("WAWebNewsletterGatingUtils").isChannelsFolderModeEnabled();
+      return (
+        r("WAWebNewsletterCollection").forEach(function (r) {
+          u(r) &&
+            ((!n || _(r)) &&
+              o("WAWebChatMessageSearch").matchFilter(r, {
                 kind: o("WAWebChatSearchFilters").SearchFilters.UNREAD,
-              }) && t++,
-              o("WAWebChatGetters").getHasUnread(n) && e++);
-          }),
-          { channelsPillCount: e, unreadPillCount: t })
-        : { channelsPillCount: e, unreadPillCount: t };
+              }) &&
+              t++,
+            o("WAWebChatGetters").getHasUnread(r) && e++);
+        }),
+        { channelsPillCount: e, unreadPillCount: t }
+      );
     }
-    function h(e) {
+    function b(e) {
       return e.map(function (e) {
         var t,
           n =
@@ -125,12 +159,14 @@ __d(
     ((l.isUnlockedSubscribedOrOwnedChannel = s),
       (l.isArchivedChatListChannel = c),
       (l.shouldIncludeChannelsForFilter = d),
-      (l.getChatListChannelResults = m),
-      (l.mergeChatListResults = p),
-      (l.getChannelsTitleUnreadCount = _),
-      (l.getTotalTitleUnreadCount = f),
-      (l.getChannelsFilterPillUnreadCounts = g),
-      (l.getNewsletterChatsWithLatestTimestamps = h));
+      (l.getChannelsMultiSelectPreservedFilter = m),
+      (l.handleChannelsFolderMultiSelectRollback = p),
+      (l.getChatListChannelResults = f),
+      (l.mergeChatListResults = g),
+      (l.getChannelsTitleUnreadCount = h),
+      (l.getTotalTitleUnreadCount = y),
+      (l.getChannelsFilterPillUnreadCounts = C),
+      (l.getNewsletterChatsWithLatestTimestamps = b));
   },
   98,
 );

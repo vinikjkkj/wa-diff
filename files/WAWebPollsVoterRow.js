@@ -24,6 +24,7 @@ __d(
     "WAWebPollVoteGetters",
     "WAWebPollsPollVoteModel",
     "WAWebTextSizeUtils",
+    "WDSFlex.stylex",
     "react",
     "stylex",
     "useWAWebContactFormattedUsernameOrPhoneByChat",
@@ -230,7 +231,7 @@ __d(
         ariaLabel: t,
         titlify: !0,
         ellipsify: !0,
-        xstyle: a,
+        xstyle: [a, o("WDSFlex.stylex").wdsFlex.flexGrow0],
       });
     }
     h.displayName = h.name + " [from " + i.id + "]";

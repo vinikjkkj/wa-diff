@@ -7,10 +7,7 @@ __d(
     "AdsAPIOptimizationGoals",
     "AdsDefaultIceBreakersDataUtils",
     "AdsGetDefaultIceBreakers",
-    "AdsMessengerVisualEditorCustomerActionType",
-    "AdsMessengerVisualEditorUtils",
     "AdsUEditorMessagingDestinationUtils",
-    "AdsUEditorUnifiedCreationUtils",
     "CTXChatBuilderFeatureGating",
     "ClickToMessageAdCaptionEligibilityUtils",
     "ClickToMessageCTDFeatureGating",
@@ -58,7 +55,7 @@ __d(
           t,
           r,
         ) ||
-        x(e, t)
+        D(e, t)
       );
     }
     function u(e, t, n, r) {
@@ -80,7 +77,7 @@ __d(
         ) ||
         o("WebToWhatsappUtils").shouldEnableWTWAAIGenPrefill(e, r, t, n) ||
         o("WebToMessengerUtils").shouldEnableWTMAIGenIcebreakers(e, r, t, n) ||
-        x(e, t)
+        D(e, t)
       );
     }
     function c(e, t, n) {
@@ -121,29 +118,13 @@ __d(
         o("AdsUEditorMessagingDestinationUtils").isMultiDestination(e)
       );
     }
-    function h(e, t, n, a, i) {
-      if (!o("AdsUEditorMessagingDestinationUtils").isCTM(t)) return !1;
-      var l = o("AdsMessengerVisualEditorUtils").parseWelcomeMessage(
-          a,
-          n,
-          t,
-          i,
-        ),
-        s = o(
-          "AdsUEditorUnifiedCreationUtils",
-        ).getSelectedCustomerActionBasedOnDestination(l, t);
-      if (s !== r("AdsMessengerVisualEditorCustomerActionType").ICE_BREAKERS)
-        return !1;
-      var u = e ? !1 : r("qex")._("315");
-      return u != null ? u : !1;
-    }
-    function y() {
+    function h() {
       return r("gkx")("5448");
     }
-    function C(e) {
+    function y(e) {
       return r("isFalsey")(e) ? !1 : r("gkx")("801");
     }
-    function b(e, t, n, o, a, i) {
+    function C(e, t, n, o, a, i) {
       return r("isFalsey")(e)
         ? !1
         : t === r("AdCampaignDestination").MESSENGER &&
@@ -153,7 +134,7 @@ __d(
             a === !0 &&
             i === r("AdsAPIBidStrategies").COST_CAP;
     }
-    function v(e, t, n) {
+    function b(e, t, n) {
       return (
         e === r("AdCampaignDestination").MESSENGER ||
         o("CTXChatBuilderFeatureGating").enableMessageTemplateForWTM(
@@ -164,30 +145,30 @@ __d(
         )
       );
     }
-    function S(e, t, n, r, a) {
+    function v(e, t, n, r, a) {
       return a !== void 0
-        ? R(e, a, n, r)
-        : v(e, n, r) &&
+        ? S(e, a, n, r)
+        : b(e, n, r) &&
             o("AdsGetDefaultIceBreakers").getInboxFAQs(t).length > 0;
     }
-    function R(e, t, n, r) {
+    function S(e, t, n, r) {
       return (
-        v(e, n, r) &&
+        b(e, n, r) &&
         o("AdsDefaultIceBreakersDataUtils").getInboxFAQsFromPage(t).length > 0
       );
     }
-    function L(e, t, n) {
+    function R(e, t, n) {
       return o(
         "ClickToMessageAdCaptionEligibilityUtils",
       ).isAdCaptionEligibleForAIGen(t)
         ? o(
             "AdsUEditorMessagingDestinationUtils",
           ).isMultiDestinationWithMessenger(e)
-          ? r("qex")._("4151") === !0
+          ? !0
           : e === r("AdCampaignDestination").MESSENGER && r("isTruthy")(n)
         : !1;
     }
-    function E(e, t, n) {
+    function L(e, t, n) {
       return (
         e === r("AdCampaignDestination").MESSENGER &&
         o(
@@ -196,7 +177,7 @@ __d(
         r("isTruthy")(n)
       );
     }
-    function k(e) {
+    function E(e) {
       switch (e) {
         case r("AdCampaignDestination").MESSENGER:
           return r("justknobx")._("8435");
@@ -211,31 +192,27 @@ __d(
           );
       }
     }
-    function I(e) {
+    function k(e) {
       return o(
         "AdsUEditorMessagingDestinationUtils",
       ).isGenAINudgeEligibleDestination(e)
         ? r("qex")._("794") === !0
         : !1;
     }
-    function T(e, t) {
-      if (
-        (t === void 0 && (t = !1),
-        !o(
+    function I(e) {
+      return (
+        o(
           "AdsUEditorMessagingDestinationUtils",
-        ).isMultiDestinationWithMessenger(e) ||
-          o("AdsUEditorMessagingDestinationUtils").isMessengerAndIGDirect(e))
-      )
-        return !1;
-      var n = t ? r("qex")._("1021") : r("qex")._("1299");
-      return n === !0;
+        ).isMultiDestinationWithMessenger(e) &&
+        !o("AdsUEditorMessagingDestinationUtils").isMessengerAndIGDirect(e)
+      );
     }
-    function D(e) {
+    function T(e) {
       e === void 0 && (e = !0);
       var t = e ? r("qex")._("3513") : r("qex")._("3102");
       return t === !0;
     }
-    function x(e, t) {
+    function D(e, t) {
       return (
         o("AdsUEditorMessagingDestinationUtils").isMultiDestination(e) &&
         o(
@@ -253,19 +230,18 @@ __d(
       (l.enableCTMNudge = _),
       (l.enableCTXWrongCTAExistingPostSettingFix = f),
       (l.enablePerformanceBoosterForDestination = g),
-      (l.enableMessageTemplateEditOnL1 = h),
-      (l.enableSetMessageTemplateInCreateAd = y),
-      (l.enableCostCapForPurchaseOptimization = C),
-      (l.isEligibleForCostCapPurchaseOptimization = b),
-      (l.isEligibleForLeveragingInboxFAQsInAM = S),
-      (l.isEligibleForLeveragingInboxFAQsInAMFromPage = R),
-      (l.shouldEnableCTMAIGenAutomatedResponses = L),
-      (l.shouldEnableCTMAIGenRegeneration = E),
-      (l.shouldShowGenAIWelcomeMessage = k),
-      (l.shouldEnableGenAINudge = I),
-      (l.shouldEnableAMMDNudgeExpansion = T),
-      (l.enableCtxRecommendedTemplatePFR = D),
-      (l.isEligibleForCTXMDAIGenIcebreakers = x));
+      (l.enableSetMessageTemplateInCreateAd = h),
+      (l.enableCostCapForPurchaseOptimization = y),
+      (l.isEligibleForCostCapPurchaseOptimization = C),
+      (l.isEligibleForLeveragingInboxFAQsInAM = v),
+      (l.isEligibleForLeveragingInboxFAQsInAMFromPage = S),
+      (l.shouldEnableCTMAIGenAutomatedResponses = R),
+      (l.shouldEnableCTMAIGenRegeneration = L),
+      (l.shouldShowGenAIWelcomeMessage = E),
+      (l.shouldEnableGenAINudge = k),
+      (l.shouldEnableAMMDNudgeExpansion = I),
+      (l.enableCtxRecommendedTemplatePFR = T),
+      (l.isEligibleForCTXMDAIGenIcebreakers = D));
   },
   98,
 );

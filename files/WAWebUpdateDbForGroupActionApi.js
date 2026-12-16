@@ -41,6 +41,7 @@ __d(
     "WAWebWidFactory",
     "getErrorSafe",
     "isStringNullOrEmpty",
+    "justknobx",
     "nullthrows",
   ],
   function (t, n, r, o, a, i, l) {
@@ -80,13 +81,13 @@ __d(
           .tags("groups"));
       var i = t.chatId,
         l = t.author,
-        I = t.pushname,
-        D = t.ts,
-        M = D === void 0 ? Date.now() / 1e3 : D;
-      l &&
-        !r("isStringNullOrEmpty")(I) &&
+        k = t.pushname,
+        I = t.ts,
+        D = I === void 0 ? Date.now() / 1e3 : I;
+      (l &&
+        !r("isStringNullOrEmpty")(k) &&
         o("WAWebHandlePushnameUpdate")
-          .updatePushname(l, I, a)
+          .updatePushname(l, k, a)
           .catch(function (e) {
             o("WALogger")
               .WARN(
@@ -96,41 +97,13 @@ __d(
                   ])),
               )
               .catching(r("getErrorSafe")(e));
-          });
-      var w = await o("WAWebDBGroupsGroupMetadata").getGroupMetadata(i),
-        A = (w == null ? void 0 : w.isParentGroup) === !0,
-        F = !!t.isLidAddressingMode,
-        O = F !== !!(w != null && w.isLidAddressingMode),
-        B = [];
-      switch (
-        (A &&
-          O &&
-          (B.push(
-            o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
-              i,
-              { isLidAddressingMode: F },
-              a,
-            ),
-          ),
-          B.push(
-            o("WAWebGroupParticipantsJob")
-              .migrateParentGroupToLIDOrFallbackToPNJob(i.toString(), F)
-              .catch(function () {
-                o("WALogger").ERROR(
-                  u ||
-                    (u = babelHelpers.taggedTemplateLiteralLoose([
-                      "[parent-group] migrate to LID/PN failed; isLID=",
-                      "",
-                    ])),
-                  F,
-                );
-              }),
-          )),
-        n.actionType)
-      ) {
+          }),
+        r("justknobx")._("3188") && x(i, a));
+      var w = [];
+      switch (n.actionType) {
         case o("WAWebGroupType").GROUP_ACTIONS.ADD:
           if (
-            (B.push(
+            (w.push(
               o("WAWebGroupParticipantsJob")
                 .addParticipantsJob({
                   group: i,
@@ -143,17 +116,17 @@ __d(
                     o("WAWebDBParticipantTypes").GroupUnSyncedError,
                     function () {
                       (o("WALogger").WARN(
-                        c ||
-                          (c = babelHelpers.taggedTemplateLiteralLoose([
+                        u ||
+                          (u = babelHelpers.taggedTemplateLiteralLoose([
                             "addParticipants: out-of-sync group notification",
                           ])),
                       ),
-                        P(i, a));
+                        N(i, a));
                     },
                   ),
                 ),
             ),
-            B.push(
+            w.push(
               o(
                 "WAWebGroupMembershipApprovalRequestsJob",
               ).removeMembershipApprovalRequestsJob(
@@ -164,12 +137,12 @@ __d(
                 a,
               ),
             ),
-            B.push(
+            w.push(
               o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(i, {
                 groupAdder: l == null ? void 0 : l.toString(),
               }),
             ),
-            B.push(
+            w.push(
               o(
                 "WAWebGroupHistoryParticipantJob",
               ).updateGroupHistoryParticipantMetadataOnJoin(i, n.participants),
@@ -179,12 +152,12 @@ __d(
                 "WAWebBotGroupGatingUtils",
               ).isTEEGroupBotParticipantAddEnabled())
           ) {
-            var W = o(
+            var A = o(
               "WAWebBotUtils",
             ).participantListIncludeOpenOrTeeGroupBotWid(n.participants);
             (o("WAWebBotGroupGatingUtils").isOpenGroupBotSendEnabled() &&
-              W.includeOpenMetabot &&
-              B.push(
+              A.includeOpenMetabot &&
+              w.push(
                 o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
                   i,
                   { isOpenBotGroup: !0 },
@@ -194,8 +167,8 @@ __d(
               o(
                 "WAWebBotGroupGatingUtils",
               ).isTEEGroupBotParticipantAddEnabled() &&
-                W.includeTeeMetabot &&
-                B.push(
+                A.includeTeeMetabot &&
+                w.push(
                   o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
                     i,
                     { isTeeBotGroup: !0 },
@@ -205,22 +178,22 @@ __d(
           }
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.REMOVE: {
-          var q = await o("WAWebDBGroupsGroupMetadata").getGroupMetadata(i);
-          if (q == null) break;
-          var U =
+          var F = await o("WAWebDBGroupsGroupMetadata").getGroupMetadata(i);
+          if (F == null) break;
+          var O =
               n.reason !==
                 o("WAWebGroupType").REMOVE_REASON.DEFAULT_SUBGROUP_DEMOTE &&
               n.participants.some(function (e) {
                 var t = e.id;
                 return o("WAWebUserUtils").isMeAccount(t);
               }) &&
-              (await o("WAWebDBCommunity").isLastJoinedSubgroup(q)),
-            V = function (r, i) {
+              (await o("WAWebDBCommunity").isLastJoinedSubgroup(F)),
+            B = function (r, i) {
               return o("WAWebGroupParticipantsJob")
                 .removeParticipantsJob(
                   r,
                   n.participants,
-                  M,
+                  D,
                   t.author,
                   n.reason,
                   i,
@@ -231,21 +204,21 @@ __d(
                     o("WAWebDBParticipantTypes").GroupUnSyncedError,
                     function () {
                       (o("WALogger").WARN(
-                        d ||
-                          (d = babelHelpers.taggedTemplateLiteralLoose([
+                        c ||
+                          (c = babelHelpers.taggedTemplateLiteralLoose([
                             "removeParticipants: out-of-sync group notification",
                           ])),
                       ),
-                        P(r, a));
+                        N(r, a));
                     },
                   ),
                 );
             };
           if (
-            (B.push(V(i, q)),
+            (w.push(B(i, F)),
             n.reason !==
               o("WAWebGroupType").REMOVE_REASON.DEFAULT_SUBGROUP_DEMOTE &&
-              B.push(
+              w.push(
                 o(
                   "WAWebRemoveStoredMuseAgentRequests",
                 ).removeStoredMuseAgentRequestsOfRemovedMembers(
@@ -262,23 +235,23 @@ __d(
               o("WAWebBotUtils").participantListIncludeOpenOrTeeGroupBotWid(
                 n.participants,
               ).includeOpenMetabot &&
-              B.push(
+              w.push(
                 o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
                   i,
                   { isOpenBotGroup: !1 },
                   a,
                 ),
               ),
-            B.push(
+            w.push(
               o(
                 "WAWebGroupHistoryParticipantJob",
               ).clearGroupHistoryParticipantStateOnRemove(i, n.participants),
             ),
-            q.defaultSubgroup === !0 && q.parentGroup != null)
+            F.defaultSubgroup === !0 && F.parentGroup != null)
           ) {
-            var H = o("WAWebWidFactory").createWid(q.parentGroup),
-              G = await o("WAWebDBGroupsGroupMetadata").getGroupMetadata(H);
-            G && B.push(V(H, G));
+            var W = o("WAWebWidFactory").createWid(F.parentGroup),
+              q = await o("WAWebDBGroupsGroupMetadata").getGroupMetadata(W);
+            q && w.push(B(W, q));
           }
           if (
             n.participants.find(function (e) {
@@ -286,43 +259,43 @@ __d(
               return o("WAWebUserUtils").isMeAccount(t);
             })
           ) {
-            var z = await o(
+            var U = await o(
               "WAWebUpdateDbForCommunityAction",
             ).databaseUpdatesForSelfRemovedFromGroup(
               i,
-              q == null ? void 0 : q.parentGroup,
-              U,
+              F == null ? void 0 : F.parentGroup,
+              O,
             );
-            B.push.apply(B, z);
+            w.push.apply(w, U);
           }
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.DEMOTE: {
-          var j = await o("WAWebDBGroupsGroupMetadata").getGroupMetadata(i);
-          if (j == null) break;
+          var V = await o("WAWebDBGroupsGroupMetadata").getGroupMetadata(i);
+          if (V == null) break;
           (n.participants.find(function (e) {
             var t = e.id;
             return o("WAWebUserUtils").isMeAccount(t);
           }) &&
             (o("WAWebApiParticipantStore").setAdminshipCache(i.toString(), !1),
-            B.push(
+            w.push(
               o(
                 "WAWebApiMembershipApprovalRequestStore",
               ).removeAllMembershipApprovalRequests(i),
             ),
-            B.push(
+            w.push(
               o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
                 i,
                 { membershipForm: null, membershipFormKeyId: null },
                 a,
               ),
             ),
-            await $(j, i)),
-            B.push(
+            await P(V, i)),
+            w.push(
               o("WAWebGroupParticipantsJob")
                 .demoteParticipantsJob({
                   group: i,
-                  groupMetadata: j,
+                  groupMetadata: V,
                   isOffline: a,
                   participants: n.participants,
                 })
@@ -331,12 +304,12 @@ __d(
                     o("WAWebDBParticipantTypes").GroupUnSyncedError,
                     function () {
                       (o("WALogger").WARN(
-                        m ||
-                          (m = babelHelpers.taggedTemplateLiteralLoose([
+                        d ||
+                          (d = babelHelpers.taggedTemplateLiteralLoose([
                             "removeParticipants: out-of-sync group notification",
                           ])),
                       ),
-                        P(i, a));
+                        N(i, a));
                     },
                   ),
                 ),
@@ -344,8 +317,8 @@ __d(
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.PROMOTE: {
-          var K = await o("WAWebDBGroupsGroupMetadata").getGroupMetadata(i);
-          if (K == null) break;
+          var H = await o("WAWebDBGroupsGroupMetadata").getGroupMetadata(i);
+          if (H == null) break;
           if (
             n.participants.find(function (e) {
               var t = e.id;
@@ -353,32 +326,32 @@ __d(
             })
           ) {
             if (
-              K != null &&
-              o("WAWebGroupMetadataGetters").getGroupType(K) ===
+              H != null &&
+              o("WAWebGroupMetadataGetters").getGroupType(H) ===
                 o("WAWebGroupType").GroupType.COMMUNITY
             ) {
-              var Q = o("WAWebNux").getCommunityAdminPromotionNuxKey(
-                K.id.toString(),
+              var G = o("WAWebNux").getCommunityAdminPromotionNuxKey(
+                H.id.toString(),
               );
-              N(Q);
+              M(G);
             }
             (o("WAWebApiParticipantStore").setAdminshipCache(i.toString(), !0),
-              await $(K, i));
+              await P(H, i));
           }
-          B.push(
+          w.push(
             o("WAWebGroupParticipantsJob")
-              .promoteParticipantsJob(i, n.participants, K, a)
+              .promoteParticipantsJob(i, n.participants, H, a)
               .catch(
                 o("WAFilteredCatch").filteredCatch(
                   o("WAWebDBParticipantTypes").GroupUnSyncedError,
                   function () {
                     (o("WALogger").WARN(
-                      p ||
-                        (p = babelHelpers.taggedTemplateLiteralLoose([
+                      m ||
+                        (m = babelHelpers.taggedTemplateLiteralLoose([
                           "removeParticipants: out-of-sync group notification",
                         ])),
                     ),
-                      P(i, a));
+                      N(i, a));
                   },
                 ),
               ),
@@ -387,25 +360,25 @@ __d(
         }
         case o("WAWebGroupType").GROUP_ACTIONS.LINKED_GROUP_PROMOTE: {
           if (!n.jid) break;
-          var X = n.jid,
-            Y = await o("WAWebApiParticipantStore").isCurrentUserGroupAdmin(
-              X.toString(),
+          var z = n.jid,
+            j = await o("WAWebApiParticipantStore").isCurrentUserGroupAdmin(
+              z.toString(),
             );
-          Y ||
-            B.push(
+          j ||
+            w.push(
               o("WAWebGroupParticipantsJob")
-                .promoteCommunityParticipantsJob(X, n.participants, a)
+                .promoteCommunityParticipantsJob(z, n.participants, a)
                 .catch(
                   o("WAFilteredCatch").filteredCatch(
                     o("WAWebDBParticipantTypes").GroupUnSyncedError,
                     function () {
                       (o("WALogger").WARN(
-                        _ ||
-                          (_ = babelHelpers.taggedTemplateLiteralLoose([
+                        p ||
+                          (p = babelHelpers.taggedTemplateLiteralLoose([
                             "linkedGroupPromote: out-of-sync group notification",
                           ])),
                       ),
-                        P(X, a));
+                        N(z, a));
                     },
                   ),
                 ),
@@ -414,15 +387,15 @@ __d(
         }
         case o("WAWebGroupType").GROUP_ACTIONS.LINKED_GROUP_DEMOTE: {
           if (!n.jid) break;
-          var J = n.jid,
-            Z = await o("WAWebApiParticipantStore").isCurrentUserGroupAdmin(
-              J.toString(),
+          var K = n.jid,
+            Q = await o("WAWebApiParticipantStore").isCurrentUserGroupAdmin(
+              K.toString(),
             );
-          Z ||
-            B.push(
+          Q ||
+            w.push(
               o("WAWebGroupParticipantsJob")
                 .demoteCommunityParticipantsJob({
-                  group: J,
+                  group: K,
                   isOffline: a,
                   participants: n.participants,
                 })
@@ -431,12 +404,12 @@ __d(
                     o("WAWebDBParticipantTypes").GroupUnSyncedError,
                     function () {
                       (o("WALogger").WARN(
-                        f ||
-                          (f = babelHelpers.taggedTemplateLiteralLoose([
+                        _ ||
+                          (_ = babelHelpers.taggedTemplateLiteralLoose([
                             "linkedGroupDemote: out-of-sync group notification",
                           ])),
                       ),
-                        P(J, a));
+                        N(K, a));
                     },
                   ),
                 ),
@@ -444,13 +417,13 @@ __d(
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.REVOKE_INVITE: {
-          var ee = o("WAWebUserPrefsMeUser").getMaybeMePnUser(),
-            te = o("WAWebUserUtils").getMeLidUserOrThrow().toString(),
-            ne = l == null ? void 0 : l.toString();
-          if (r("isStringNullOrEmpty")(ne) || l == null) {
+          var X = o("WAWebUserPrefsMeUser").getMaybeMePnUser(),
+            Y = o("WAWebUserUtils").getMeLidUserOrThrow().toString(),
+            J = l == null ? void 0 : l.toString();
+          if (r("isStringNullOrEmpty")(J) || l == null) {
             o("WALogger").WARN(
-              g ||
-                (g = babelHelpers.taggedTemplateLiteralLoose([
+              f ||
+                (f = babelHelpers.taggedTemplateLiteralLoose([
                   "Received revoke without an admin jid ",
                   "",
                 ])),
@@ -458,79 +431,79 @@ __d(
             );
             return;
           }
-          var re = o("WAWebUserUtils").isMeAccount(l),
-            oe = [];
-          if (re)
-            oe = n.participants.map(function (e) {
+          var Z = o("WAWebUserUtils").isMeAccount(l),
+            ee = [];
+          if (Z)
+            ee = n.participants.map(function (e) {
               return {
-                from: ne,
+                from: J,
                 to: e.id.toString(),
                 groupId: i.toString(),
                 expiration: e.expiration,
               };
             });
           else {
-            var ae,
-              ie,
-              le = n.participants.find(function (e) {
+            var te,
+              ne,
+              re = n.participants.find(function (e) {
                 return o("WAWebUserUtils").isMeAccount(e.id);
               });
-            if (!le) {
+            if (!re) {
               o("WALogger")
                 .ERROR(
-                  h ||
-                    (h = babelHelpers.taggedTemplateLiteralLoose([
+                  g ||
+                    (g = babelHelpers.taggedTemplateLiteralLoose([
                       "[group-invites] revoke from ",
                       ", user not in list",
                     ])),
-                  ne,
+                  J,
                 )
                 .sendLogs("bad-revoke");
               return;
             }
-            var se = o("WAWebWidFactory").asUserWidOrThrow(l),
-              ue =
-                (ae = o("WAWebLidMigrationUtils").toPn(se)) == null
+            var oe = o("WAWebWidFactory").asUserWidOrThrow(l),
+              ae =
+                (te = o("WAWebLidMigrationUtils").toPn(oe)) == null
                   ? void 0
-                  : ae.toString(),
-              ce =
-                (ie = o("WAWebLidMigrationUtils").toLid(se)) == null
+                  : te.toString(),
+              ie =
+                (ne = o("WAWebLidMigrationUtils").toLid(oe)) == null
                   ? void 0
-                  : ie.toString();
-            if (r("isStringNullOrEmpty")(ce)) {
+                  : ne.toString();
+            if (r("isStringNullOrEmpty")(ie)) {
               o("WALogger").LOG(
-                y ||
-                  (y = babelHelpers.taggedTemplateLiteralLoose([
+                h ||
+                  (h = babelHelpers.taggedTemplateLiteralLoose([
                     "[group-invites] revoke from other user",
                   ])),
               );
-              var de =
+              var le =
                 "[group-invites] failed to get lid mapping for *incoming* group invite *revoke*";
               o("WALogger")
                 .ERROR(
-                  C || (C = babelHelpers.taggedTemplateLiteralLoose(["", ""])),
-                  de,
+                  y || (y = babelHelpers.taggedTemplateLiteralLoose(["", ""])),
+                  le,
                 )
-                .sendLogs(de);
+                .sendLogs(le);
             }
-            ((oe = [
+            ((ee = [
               {
-                from: ce != null ? ce : "",
-                to: te,
+                from: ie != null ? ie : "",
+                to: Y,
                 groupId: i.toString(),
-                expiration: le.expiration,
+                expiration: re.expiration,
               },
             ]),
-              ee != null &&
-                oe.push({
-                  from: ue != null ? ue : "",
-                  to: ee.toString(),
+              X != null &&
+                ee.push({
+                  from: ae != null ? ae : "",
+                  to: X.toString(),
                   groupId: i.toString(),
-                  expiration: le.expiration,
+                  expiration: re.expiration,
                 }));
           }
           (await Promise.all(
-            oe.map(function (e) {
+            ee.map(function (e) {
               return o("WAWebDBRevokeInviteV4").revokeGroupInviteV4({
                 expiration: e.expiration,
                 from: e.from,
@@ -539,7 +512,7 @@ __d(
               });
             }),
           ),
-            re &&
+            Z &&
               o("WAWebBackendApi").frontendFireAndForget(
                 "msgCollectionTrigger",
                 { name: "group_invite_v4_revoked" },
@@ -549,8 +522,8 @@ __d(
         case o("WAWebGroupType").GROUP_ACTIONS.MODIFY:
           if (n.participants.length !== 1) {
             o("WALogger").WARN(
-              b ||
-                (b = babelHelpers.taggedTemplateLiteralLoose([
+              C ||
+                (C = babelHelpers.taggedTemplateLiteralLoose([
                   "_handleGroupActionMD: expected 1 participant, got ",
                   "",
                 ])),
@@ -558,7 +531,7 @@ __d(
             );
             break;
           }
-          B.push(
+          w.push(
             o("WAWebGroupDatabaseJob")
               .modifyGroupParticipantJob(
                 i,
@@ -570,19 +543,19 @@ __d(
                   o("WAWebDBParticipantTypes").GroupUnSyncedError,
                   function () {
                     (o("WALogger").WARN(
-                      v ||
-                        (v = babelHelpers.taggedTemplateLiteralLoose([
+                      b ||
+                        (b = babelHelpers.taggedTemplateLiteralLoose([
                           "modifyGroupParticipant: out-of-sync group notification",
                         ])),
                     ),
-                      P(i, a));
+                      N(i, a));
                   },
                 ),
               ),
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.SUBJECT:
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               { subject: n.subject },
@@ -591,7 +564,7 @@ __d(
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.DESC_ADD:
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               {
@@ -605,7 +578,7 @@ __d(
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.DESC_REMOVE:
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               {
@@ -619,7 +592,7 @@ __d(
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.RESTRICT:
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               { restrict: !!n.value },
@@ -628,25 +601,25 @@ __d(
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.SUSPEND: {
-          var me = !!n.value;
-          B.push(
+          var se = !!n.value;
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               babelHelpers.extends(
-                { suspended: me },
-                me ? { suspendAppealApprovedSeen: !1 } : null,
+                { suspended: se },
+                se ? { suspendAppealApprovedSeen: !1 } : null,
               ),
               a,
             ),
           );
-          var pe = await o(
+          var ue = await o(
             "WAWebUpdateDbForCommunityAction",
-          ).maybeUpdateCommunitySuspendedStatus(i, me, a);
-          B.push.apply(B, pe);
+          ).maybeUpdateCommunitySuspendedStatus(i, se, a);
+          w.push.apply(w, ue);
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.SUSPEND_APPEAL: {
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               {
@@ -659,7 +632,7 @@ __d(
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.ANNOUNCE:
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               { announce: !!n.value },
@@ -668,7 +641,7 @@ __d(
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.NO_FORWARD:
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               { noFrequentlyForwarded: !!n.value },
@@ -677,23 +650,23 @@ __d(
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.EPHEMERAL: {
-          var _e =
+          var ce =
               o("WAWebAfterReadUtils").isAfterReadEnabled() &&
               o("WAWebAfterReadUtils").isAfterReadDuration(n.duration),
-            fe = _e
+            de = ce
               ? o("WAWebAfterReadUtils").getAfterReadFallbackDuration()
               : n.duration,
-            ge = _e ? n.duration : null,
-            he = o("WAWebEphemeralityUtils").getDisappearingModeTrigger(
+            me = ce ? n.duration : null,
+            pe = o("WAWebEphemeralityUtils").getDisappearingModeTrigger(
               n.trigger,
             );
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               {
-                ephemeralDuration: fe,
-                afterReadDuration: ge,
-                disappearingModeTrigger: he != null ? he : void 0,
+                ephemeralDuration: de,
+                afterReadDuration: me,
+                disappearingModeTrigger: pe != null ? pe : void 0,
                 disappearingModeInitiatedByMe: n.initiatedByMe,
               },
               a,
@@ -710,19 +683,19 @@ __d(
             n.reason ===
             o("WAWebGroupType").DELETE_REASON.INTEGRITY_DELETE_PARENT
           ) {
-            var ye = await o(
+            var _e = await o(
               "WAWebUpdateDbForCommunityAction",
             ).databaseUpdatesForIntegrityDeactivateCommunity(i, a);
-            B.push.apply(B, ye);
+            w.push.apply(w, _e);
           } else if (
             n.reason === o("WAWebGroupType").DELETE_REASON.DELETE_PARENT
           ) {
-            var Ce = await o(
+            var fe = await o(
               "WAWebUpdateDbForCommunityAction",
             ).databaseUpdatesForDeactivateCommunity(i, a);
-            B.push.apply(B, Ce);
+            w.push.apply(w, fe);
           } else
-            B.push(
+            w.push(
               o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
                 i,
                 { terminated: !0 },
@@ -731,7 +704,7 @@ __d(
             );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.GROWTH_UNLOCKED:
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               { growthLockExpiration: void 0, growthLockType: void 0 },
@@ -741,7 +714,7 @@ __d(
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.GROWTH_LOCKED:
           n.type === "invite" &&
-            B.push(
+            w.push(
               o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
                 i,
                 { growthLockExpiration: n.expiration, growthLockType: n.type },
@@ -750,18 +723,18 @@ __d(
             );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.PARENT_GROUP_LINK: {
-          var be = n.groupDatas[0].id;
-          B.push(
+          var ge = n.groupDatas[0].id;
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
-              { parentGroup: be.toString() },
+              { parentGroup: ge.toString() },
               a,
             ),
           );
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.SUB_GROUP_LINK:
-          B.push(
+          w.push(
             o("WAWebDBCommunity").persistCommunityLink({
               action: o("WAWebDBCommunityTypes").CommunityLinkOperation
                 .SubGroupLink,
@@ -777,7 +750,7 @@ __d(
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.SIBLING_GROUP_LINK:
-          B.push(
+          w.push(
             o("WAWebDBCommunity").persistCommunityLink({
               action: o("WAWebDBCommunityTypes").CommunityLinkOperation
                 .SiblingGroupLink,
@@ -788,7 +761,7 @@ __d(
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.PARENT_GROUP_UNLINK:
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               { parentGroup: void 0 },
@@ -797,7 +770,7 @@ __d(
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.SUB_GROUP_UNLINK:
-          B.push(
+          w.push(
             o("WAWebDBCommunity").persistCommunityLink({
               action: o("WAWebDBCommunityTypes").CommunityLinkOperation
                 .SubGroupUnlink,
@@ -808,7 +781,7 @@ __d(
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.SIBLING_GROUP_UNLINK:
-          B.push(
+          w.push(
             o("WAWebDBCommunity").persistCommunityLink({
               action: o("WAWebDBCommunityTypes").CommunityLinkOperation
                 .SiblingGroupUnlink,
@@ -819,7 +792,7 @@ __d(
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.MEMBERSHIP_APPROVAL_MODE:
-          (B.push(
+          (w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               { membershipApprovalMode: n.value },
@@ -827,7 +800,7 @@ __d(
             ),
           ),
             n.value ||
-              B.push(
+              w.push(
                 o(
                   "WAWebApiMembershipApprovalRequestStore",
                 ).removeAllMembershipApprovalRequests(i),
@@ -836,7 +809,7 @@ __d(
         case o("WAWebGroupType").GROUP_ACTIONS.MEMBERSHIP_APPROVAL_REQUEST:
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.ALLOW_ADMIN_REPORTS:
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               babelHelpers.extends(
@@ -848,7 +821,7 @@ __d(
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.ADMIN_REPORT_RECEIVED:
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               { lastReportToAdminTimestamp: n.value },
@@ -858,7 +831,7 @@ __d(
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.CREATED_MEMBERSHIP_REQUESTS:
           {
-            B.push(
+            w.push(
               o(
                 "WAWebApiMembershipApprovalRequestStore",
               ).addMembershipApprovalRequests(
@@ -867,7 +840,7 @@ __d(
                   var t = e.wid;
                   return {
                     id: t,
-                    t: M,
+                    t: D,
                     addedBy: r("nullthrows")(l),
                     requestMethod: n.requestMethod,
                     parentGroupId: n.parentGroupId,
@@ -875,14 +848,14 @@ __d(
                 }),
               ),
             );
-            var ve = o("WAWebNux").getMembershipApprovalRequestsBannerNuxKey(
+            var he = o("WAWebNux").getMembershipApprovalRequestsBannerNuxKey(
               i.toString(),
             );
-            N(ve);
+            M(he);
           }
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.REVOKED_MEMBERSHIP_REQUESTS:
-          B.push(
+          w.push(
             o(
               "WAWebGroupMembershipApprovalRequestsJob",
             ).removeMembershipApprovalRequestsJob(i, n.requests, a),
@@ -890,7 +863,7 @@ __d(
           break;
         case o("WAWebGroupType").GROUP_ACTIONS
           .ALLOW_NON_ADMIN_SUB_GROUP_CREATION:
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               { allowNonAdminSubGroupCreation: !!n.value },
@@ -899,8 +872,8 @@ __d(
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.CREATED_SUBGROUP_SUGGESTION: {
-          var Se;
-          B.push(
+          var ye;
+          w.push(
             o("WAWebApiSubgroupSuggestionStore").addSubgroupSuggestions(i, [
               {
                 id: n.id,
@@ -909,20 +882,20 @@ __d(
                 desc: n.description,
                 owner: n.owner,
                 t: n.t,
-                isExistingGroup: (Se = n.isExistingGroup) != null ? Se : !1,
+                isExistingGroup: (ye = n.isExistingGroup) != null ? ye : !1,
                 participantCount: n.participantCount,
                 hiddenSubgroup: n.hiddenSubgroup,
               },
             ]),
           );
-          var Re = o("WAWebNux").getSubgroupSuggestionsBannerNuxKey(
+          var Ce = o("WAWebNux").getSubgroupSuggestionsBannerNuxKey(
             i.toString(),
           );
-          N(Re);
+          M(Ce);
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.REVOKED_SUB_GROUP_SUGGESTIONS:
-          B.push(
+          w.push(
             o("WAWebSubgroupSuggestionsJob").removeSubgroupSuggestionsJob(
               n.subgroupSuggestions.map(function (e) {
                 var t = e.id,
@@ -935,7 +908,7 @@ __d(
           break;
         case o("WAWebGroupType").GROUP_ACTIONS
           .SUBGROUP_SUGGESTIONS_CHANGE_NUMBER:
-          B.push(
+          w.push(
             o(
               "WAWebApiSubgroupSuggestionStore",
             ).updateOwnerInSubgroupSuggestions({
@@ -947,7 +920,7 @@ __d(
           );
           break;
         case o("WAWebGroupType").GROUP_ACTIONS.MEMBER_ADD_MODE: {
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               { memberAddMode: n.memberAddMode },
@@ -957,7 +930,7 @@ __d(
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.MEMBER_LINK_MODE: {
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               { memberLinkMode: n.value },
@@ -967,7 +940,7 @@ __d(
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.GENERAL_CHAT_AUTO_ADD_DISABLED: {
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               { generalChatAutoAddDisabled: !0 },
@@ -977,7 +950,7 @@ __d(
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.COMMUNITY_OWNER_UPDATE: {
-          B.push(
+          w.push(
             o("WAWebGroupParticipantsJob")
               .setGroupSuperAdminJob(i, n.newOwner)
               .catch(
@@ -985,12 +958,12 @@ __d(
                   o("WAWebDBParticipantTypes").GroupUnSyncedError,
                   function () {
                     (o("WALogger").WARN(
-                      S ||
-                        (S = babelHelpers.taggedTemplateLiteralLoose([
+                      v ||
+                        (v = babelHelpers.taggedTemplateLiteralLoose([
                           "communityOwnerUpdate: out-of-sync group notification",
                         ])),
                     ),
-                      P(i, a));
+                      N(i, a));
                   },
                 ),
               ),
@@ -998,7 +971,7 @@ __d(
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.HIDDEN_GROUP: {
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(i, {
               hiddenSubgroup: !!n.value,
             }),
@@ -1006,7 +979,7 @@ __d(
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.GROUP_SAFETY_CHECK: {
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(i, {
               groupSafetyCheck: !!n.value,
             }),
@@ -1014,7 +987,7 @@ __d(
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.GROUP_REACTION_SETTINGS: {
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               { groupReactionSettings: n.value },
@@ -1025,7 +998,7 @@ __d(
         }
         case o("WAWebGroupType").GROUP_ACTIONS
           .MEMBER_SHARE_GROUP_HISTORY_MODE: {
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               { memberShareGroupHistoryMode: n.value },
@@ -1035,7 +1008,7 @@ __d(
           break;
         }
         case o("WAWebGroupType").GROUP_ACTIONS.MEMBERSHIP_FORM: {
-          B.push(
+          w.push(
             o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
               i,
               n.membershipFormKeyId !== void 0
@@ -1052,8 +1025,8 @@ __d(
         default:
           o("WALogger")
             .ERROR(
-              R ||
-                (R = babelHelpers.taggedTemplateLiteralLoose([
+              S ||
+                (S = babelHelpers.taggedTemplateLiteralLoose([
                   "[handleGroupActionMD] unhandled action ",
                   "",
                 ])),
@@ -1064,16 +1037,16 @@ __d(
       }
       (o("WAWebUsernameGatingUtils").usernameDisplayedEnabled() &&
         t.hasIncompleteParticipantInformation === !0 &&
-        B.push(
+        w.push(
           o("WAWebDBGroupsGroupMetadata").persistGroupMetadata(
             i,
             { hasIncompleteParticipantInformation: !0 },
             a,
           ),
         ),
-        await Promise.all(B),
+        await Promise.all(w),
         n.actionType === o("WAWebGroupType").GROUP_ACTIONS.ADD &&
-          (x(i, n.participants)
+          ($(i, n.participants)
             .then(function (e) {
               return o(
                 "WAWebSyncGroupBotSupportFields",
@@ -1085,8 +1058,8 @@ __d(
             .catch(function (e) {
               o("WALogger")
                 .ERROR(
-                  L ||
-                    (L = babelHelpers.taggedTemplateLiteralLoose([
+                  R ||
+                    (R = babelHelpers.taggedTemplateLiteralLoose([
                       "updateDBForGroupAction: failed to refresh added agent profiles",
                     ])),
                 )
@@ -1113,8 +1086,8 @@ __d(
             .catch(function (e) {
               o("WALogger")
                 .ERROR(
-                  E ||
-                    (E = babelHelpers.taggedTemplateLiteralLoose([
+                  L ||
+                    (L = babelHelpers.taggedTemplateLiteralLoose([
                       "[GMF] membership form answers refetch failed to start",
                     ])),
                 )
@@ -1123,14 +1096,40 @@ __d(
             }),
         o("WALogger")
           .LOG(
-            k ||
-              (k = babelHelpers.taggedTemplateLiteralLoose([
+            E ||
+              (E = babelHelpers.taggedTemplateLiteralLoose([
                 "finished all storageTasks",
               ])),
           )
           .tags("groups"));
     }
-    async function x(e, t) {
+    function x(e, t) {
+      o("WAWebDBGroupsGroupMetadata")
+        .getGroupMetadata(e)
+        .then(function (n) {
+          if (
+            !(
+              (n == null ? void 0 : n.isParentGroup) !== !0 ||
+              n.isLidAddressingMode === !0
+            )
+          )
+            return t
+              ? o("WAWebGroupDatabaseJob").markGroupParticipantStaleJob(e)
+              : o("WAWebGroupQueryBridge").sendQueryGroup(e);
+        })
+        .catch(function (e) {
+          o("WALogger")
+            .ERROR(
+              k ||
+                (k = babelHelpers.taggedTemplateLiteralLoose([
+                  "[parent-group] stale community re-query failed",
+                ])),
+            )
+            .catching(r("getErrorSafe")(e))
+            .sendLogs("parent-group-stale-requery-failed");
+        });
+    }
+    async function $(e, t) {
       var n,
         r = t.map(function (e) {
           var t = e.id;
@@ -1149,7 +1148,7 @@ __d(
           });
       return [].concat(r, i);
     }
-    async function $(e, t) {
+    async function P(e, t) {
       if (e.isParentGroup === !0 && e.allowNonAdminSubGroupCreation !== !0) {
         var n = await o("WAWebDBCommunity").getJoinedSubgroups(t);
         n[0] &&
@@ -1158,7 +1157,7 @@ __d(
           ).queryAndUpdateSubgroupSuggestions(t, n[0]);
       }
     }
-    async function P(e, t) {
+    async function N(e, t) {
       try {
         t === !0
           ? await o("WAWebGroupDatabaseJob").markGroupParticipantStaleJob(e)
@@ -1174,10 +1173,10 @@ __d(
         );
       }
     }
-    function N(e) {
+    function M(e) {
       o("WAWebBackendApi").frontendFireAndForget("resetNux", { key: e });
     }
-    async function M(e, t) {
+    async function w(e, t) {
       var n = await o("WAWebDBGroupsGroupMetadata").getGroupMetadata(e);
       return (
         n != null &&
@@ -1188,7 +1187,7 @@ __d(
         Promise.resolve()
       );
     }
-    ((l.updateDBForGroupAction = D), (l.syncDisappearingModeTriggerToDB = M));
+    ((l.updateDBForGroupAction = D), (l.syncDisappearingModeTriggerToDB = w));
   },
   98,
 );

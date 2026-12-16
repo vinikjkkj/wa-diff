@@ -6,11 +6,13 @@ __d(
     "WAWebBackendJobsCommon",
     "WAWebE2eMessageSendWamEvent",
     "WAWebHandleMsgError",
+    "WAWebIdentityCutoffCounters",
     "WAWebMsgGetters",
     "WAWebPostE2eMessageSendMetric",
     "WAWebSendMsgCommonApi",
     "WAWebSharedPrekeyBundle",
     "WAWebSignal",
+    "WAWebSignalCommonErrors",
     "WAWebSignalE2eFailureReason",
     "WAWebSignalSessionApi",
     "WAWebUserUtils",
@@ -25,13 +27,14 @@ __d(
   ],
   function (t, n, r, o, a, i, l) {
     var e, s, u, c, d;
-    async function m(t, n, a, i, l, u, c, d) {
+    async function m(t, n, a, i, l, u, c, d, m) {
       (l === void 0 && (l = o("WAWebWamEnumEditType").EDIT_TYPE.NOT_EDITED),
         c === void 0 && (c = !1));
-      var m = t.isBot() ? o("WAWebWamBotProfile").getWamBotProfile(t) : null;
+      var f = t.isBot() ? o("WAWebWamBotProfile").getWamBotProfile(t) : null;
       try {
-        var f = await p({
+        var y = await p({
             omitSessionPersistence: c,
+            identityKey: m,
             plaintext: o("WAWebSendMsgCommonApi").encodeAndPad(a, {
               type: i == null ? void 0 : i.type,
               subtype: i == null ? void 0 : i.subtype,
@@ -39,26 +42,26 @@ __d(
             sessionScope: u,
             to: t,
           }),
-          y = f.ciphertext,
-          C = f.type,
-          b = h(y);
+          C = y.ciphertext,
+          b = y.type,
+          v = h(C);
         return (
-          _(m, function (e) {
+          _(f, function (e) {
             return o(
               "WAWebPostE2eMessageSendMetric",
             ).postSuccessDirectE2eMessageSendMetric({
               to: t,
               retryCount: n,
-              type: C,
+              type: b,
               msg: i,
               editType: l,
               sessionScope: u,
               coexV2SelfHosted: d,
-              isPq: b,
+              isPq: v,
               botProfile: e,
             });
           }),
-          { type: C, ciphertext: y }
+          { type: b, ciphertext: C }
         );
       } catch (a) {
         (o("WALogger")
@@ -89,15 +92,20 @@ __d(
                 )
                 .tags("messaging");
             }));
-        var v = g(a);
+        var S = a instanceof o("WAWebSignalCommonErrors").IdentityMismatchError;
+        S &&
+          o("WAWebIdentityCutoffCounters").incrIdentityCutoffCounter(
+            "web.e2e.identity_cutoff.pinned_identity_mismatch",
+          );
+        var R = g(a);
         if (
-          (_(m, function (e) {
+          (_(f, function (e) {
             return o(
               "WAWebPostE2eMessageSendMetric",
             ).postFailureDirectE2eMessageSendMetric(
               babelHelpers.extends(
                 { to: t, retryCount: n },
-                v ===
+                R ===
                   o("WAWebWamEnumE2eFailureReason").E2E_FAILURE_REASON
                     .NO_SESSION_AVAILABLE
                   ? { type: o("WAWebBackendJobs.flow").CiphertextType.Pkmsg }
@@ -108,12 +116,12 @@ __d(
                   sessionScope: u,
                   coexV2SelfHosted: d,
                   botProfile: e,
-                  e2eFailureReason: v,
+                  e2eFailureReason: R,
                 },
               ),
             );
           }),
-          a instanceof o("WAWebHandleMsgError").MessageValidationError)
+          a instanceof o("WAWebHandleMsgError").MessageValidationError || S)
         )
           throw a;
         return Promise.reject(
@@ -127,13 +135,14 @@ __d(
       }
     }
     async function p(e) {
-      var t = e.omitSessionPersistence,
-        n = e.plaintext,
-        a = e.sessionScope,
-        i = e.to;
-      if (!o("WAWebSharedPrekeyBundle").shouldEncryptWithSharedPrekeyBundle(i))
-        return o("WAWebSignal").Cipher.encryptSignalProto(i, n, a, t);
-      var l = await o("WAWebSharedPrekeyBundle")
+      var t = e.identityKey,
+        n = e.omitSessionPersistence,
+        a = e.plaintext,
+        i = e.sessionScope,
+        l = e.to;
+      if (!o("WAWebSharedPrekeyBundle").shouldEncryptWithSharedPrekeyBundle(l))
+        return o("WAWebSignal").Cipher.encryptSignalProto(l, a, i, n, t);
+      var s = await o("WAWebSharedPrekeyBundle")
           .getSharedPrekeyBundle(!1)
           .catch(function (e) {
             throw (
@@ -144,7 +153,7 @@ __d(
                       "encryptMsgProtobuf: no shared prekey bundle for ",
                       "",
                     ])),
-                  i.toString(),
+                  l.toString(),
                 )
                 .catching(r("getErrorSafe")(e))
                 .tags("messaging"),
@@ -153,11 +162,11 @@ __d(
               )
             );
           }),
-        s = l.keyInfo;
+        c = s.keyInfo;
       return o("WAWebSharedPrekeyBundle").encryptWithSharedPrekeyBundle({
-        keyInfo: s,
-        plaintext: n,
-        to: i,
+        keyInfo: c,
+        plaintext: a,
+        to: l,
       });
     }
     function _(e, t) {

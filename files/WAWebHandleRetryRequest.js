@@ -209,6 +209,7 @@ __d(
           (S = await o("WAWebProcessRetryKeyBundle").getMsgIfAuthorized({
             chat: r,
             identity: f,
+            isAlternateRequester: !0,
             isPq: h,
             originalMsgId: y,
             requester: R,
@@ -256,6 +257,7 @@ __d(
         (u && (D.recipient = u),
           i && (D.lidOrigin = i),
           t && (D.accountLid = t),
+          S.identityPin != null && (D.identityKey = S.identityPin),
           await o("WAWebSendRetryMsgJob").sendRetry(D));
       }
     }

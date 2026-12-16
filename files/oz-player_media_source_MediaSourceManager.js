@@ -293,9 +293,8 @@ __d(
                     'Failed to addSourceBuffer("' + t + '"): ' + String(e),
                   extra: {
                     originalError: e,
-                    code: r(
-                      "oz-player/utils/OzCustomErrorCode",
-                    ).SOURCE_BUFFER_MANAGER_ADD_SOURCE_BUFFER_ERROR.toString(),
+                    code: r("oz-player/utils/OzCustomErrorCode")
+                      .SOURCE_BUFFER_MANAGER_ADD_SOURCE_BUFFER_ERROR,
                   },
                 });
                 throw n;
@@ -312,9 +311,8 @@ __d(
                 (e.message || String(e)),
               extra: {
                 originalError: e,
-                code: r(
-                  "oz-player/utils/OzCustomErrorCode",
-                ).SOURCE_BUFFER_MANAGER_ADD_SOURCE_BUFFER_ERROR.toString(),
+                code: r("oz-player/utils/OzCustomErrorCode")
+                  .SOURCE_BUFFER_MANAGER_ADD_SOURCE_BUFFER_ERROR,
               },
             });
             throw n;
@@ -402,9 +400,8 @@ __d(
                     t +
                     '"): No handleVttCaptionsUpdated callback provided',
                   extra: {
-                    code: r(
-                      "oz-player/utils/OzCustomErrorCode",
-                    ).SOURCE_BUFFER_MANAGER_ADD_SOURCE_BUFFER_ERROR.toString(),
+                    code: r("oz-player/utils/OzCustomErrorCode")
+                      .SOURCE_BUFFER_MANAGER_ADD_SOURCE_BUFFER_ERROR,
                   },
                 });
             },
@@ -468,9 +465,8 @@ __d(
                     e.$2.readyState,
                   extra: babelHelpers.extends({}, a, {
                     originalError: n,
-                    code: r(
-                      "oz-player/utils/OzCustomErrorCode",
-                    ).SOURCE_BUFFER_MANAGER_CREATE_ERROR.toString(),
+                    code: r("oz-player/utils/OzCustomErrorCode")
+                      .SOURCE_BUFFER_MANAGER_CREATE_ERROR,
                   }),
                 });
               throw s;

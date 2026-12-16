@@ -191,14 +191,25 @@ __d(
       var t = e.filehash,
         n = e.progressiveStage,
         r = o("WAWebMediaStorage").getKnownMediaObject(t);
-      r == null ||
-        r.downloadStage !==
-          o("WAWebMediaTypes").DownloadStage.PROGRESSIVE_READY ||
-        r.progressiveStage !== n ||
-        r.consolidate({
-          downloadStage: o("WAWebMediaTypes").DownloadStage.INIT,
-          progressiveStage: null,
-        });
+      if (
+        !(
+          r == null ||
+          r.downloadStage === o("WAWebMediaTypes").DownloadStage.RESOLVED ||
+          r.progressiveStage !== n
+        )
+      ) {
+        if (
+          r.downloadStage ===
+          o("WAWebMediaTypes").DownloadStage.PROGRESSIVE_READY
+        ) {
+          r.consolidate({
+            downloadStage: o("WAWebMediaTypes").DownloadStage.INIT,
+            progressiveStage: null,
+          });
+          return;
+        }
+        r.consolidate({ progressiveStage: null });
+      }
     }
     ((l.InMemoryMediaBlobCacheImpl = d), (l.InMemoryMediaBlobCache = m));
   },

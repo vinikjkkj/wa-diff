@@ -308,6 +308,23 @@ __d(
           },
         ],
         [
+          "node_card_geofence",
+          function () {
+            return g(
+              "geofence",
+              {
+                address: "1 Hacker Way, Menlo Park, CA 94025",
+                label: "Office",
+                latitude: 37.4848,
+                longitude: -122.1484,
+                radius_meters: 150,
+                trigger: "enter",
+              },
+              "Location reminder set on Pixel.",
+            );
+          },
+        ],
+        [
           "node_card_messaging",
           function () {
             return g(

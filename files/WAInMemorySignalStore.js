@@ -1,6 +1,7 @@
 __d(
   "WAInMemorySignalStore",
   [
+    "MAWODSProxy",
     "WAArmadilloTransportEvent.pb",
     "WABuildMpsPayload",
     "WACryptoManager",
@@ -9,8 +10,10 @@ __d(
     "WAIdentityUtils",
     "WAJids",
     "WAMPSFlushable",
+    "WAOdsEnums",
     "WAProtocolQueue",
     "WAResultOrError",
+    "WASenderKeyRotationGating",
     "WASignalEntityStoreV2",
     "WASignalIdentityStore",
     "WATagsLogger",
@@ -34,8 +37,9 @@ __d(
       y,
       C,
       b,
-      v = o("WATagsLogger").TAGS(["CryptoManager", "InMemorySignalStore"]);
-    function S(t, n, r, a, i) {
+      v,
+      S = o("WATagsLogger").TAGS(["CryptoManager", "InMemorySignalStore"]);
+    function R(t, n, r, a, i) {
       var l = o("WAGlobals").getDependencies().generateExternalId();
       o("WAMPSFlushable").mpsFlushable.enqueue(
         o("WABuildMpsPayload").buildMpsDeviceChangeAdminMessage(
@@ -48,7 +52,7 @@ __d(
         ),
         function (t) {
           if (t != null) {
-            v.ERROR(
+            S.ERROR(
               e ||
                 (e = babelHelpers.taggedTemplateLiteralLoose([
                   "Failed to save device change admin message: ",
@@ -62,7 +66,7 @@ __d(
         "handle_device_change",
       );
     }
-    var R = (function () {
+    var L = (function () {
       function e(e, t) {
         var n = this,
           a;
@@ -149,18 +153,38 @@ __d(
                 r("gkx")("30607") &&
                 u !==
                   o("WAJids").extractUserJid(o("WAGlobals").getMyDeviceJid()),
-              d = c ? await n.$10(e, u) : null;
+              d =
+                a != null &&
+                (c ||
+                  o(
+                    "WASenderKeyRotationGating",
+                  ).isIdentityChangeRotationEnabled())
+                  ? await n.$10(e, u)
+                  : { failed: !1, identity: null },
+              m = d.failed,
+              p = d.identity;
             return (
               n.storeSession(e, t),
               a != null && n.storeIdentity(e, a),
               i != null && n.removeOneTimePreKey(i),
-              a != null &&
-                d != null &&
+              m &&
+                o(
+                  "WASenderKeyRotationGating",
+                ).isIdentityChangeRotationEnabled() &&
+                (n.$4.recordIdentityChange(e),
+                o("MAWODSProxy").odsBumpEntityKey({
+                  entity:
+                    o("WAOdsEnums").Entity.GROUP_SKS_IDENTITY_CHANGE_CUTOFF,
+                  key: "identity_load_failed",
+                })),
+              c &&
+                a != null &&
+                p != null &&
                 !o("WACryptoUtils").uint8ArraysEqual(
-                  o("WAIdentityUtils").removeKeyTypeIfNeeded(d),
+                  o("WAIdentityUtils").removeKeyTypeIfNeeded(p),
                   o("WAIdentityUtils").removeKeyTypeIfNeeded(a),
                 ) &&
-                (v.LOG(
+                (S.LOG(
                   s ||
                     (s = babelHelpers.taggedTemplateLiteralLoose([
                       "Identity changed via new session: ",
@@ -168,7 +192,7 @@ __d(
                     ])),
                   String(o("WAJids").extractDeviceId(e)),
                 ),
-                S(
+                R(
                   u,
                   o("WATimeUtils").unixTime(),
                   o("WAArmadilloTransportEvent.pb")
@@ -227,7 +251,21 @@ __d(
           this.$1.store(t, n);
         }),
         (t.storeIdentity = function (t, n) {
-          n && this.$4.store(t, n);
+          n &&
+            (o("WASenderKeyRotationGating").isIdentityChangeRotationEnabled() &&
+              this.$4.isKnownIdentityReplaced(t, n) &&
+              (this.$4.recordIdentityChange(t),
+              S.LOG(
+                u ||
+                  (u = babelHelpers.taggedTemplateLiteralLoose([
+                    "Recorded an identity key change",
+                  ])),
+              ),
+              o("MAWODSProxy").odsBumpEntityKey({
+                entity: o("WAOdsEnums").Entity.GROUP_SKS_IDENTITY_CHANGE_CUTOFF,
+                key: "identity_changed",
+              })),
+            this.$4.store(t, n));
         }),
         (t.removeOneTimePreKey = function (t) {
           this.$5.remove(t);
@@ -238,20 +276,21 @@ __d(
         (t.$10 = async function (t, n) {
           var e = this;
           try {
-            return await this.$4.load(t, async function () {
+            var r = await this.$4.load(t, async function () {
               return (await e.loadIdentities(n)).get(t);
             });
+            return { failed: !1, identity: r };
           } catch (e) {
             return (
-              v.ERROR(
-                u ||
-                  (u = babelHelpers.taggedTemplateLiteralLoose([
+              S.ERROR(
+                c ||
+                  (c = babelHelpers.taggedTemplateLiteralLoose([
                     "Failed to load stored identity for identity change check: ",
                     "",
                   ])),
                 e,
               ),
-              null
+              { failed: !0, identity: null }
             );
           }
         }),
@@ -265,9 +304,9 @@ __d(
                 i = t.jid,
                 l = t.lastSyncTs,
                 s = t.notificationTs;
-              v.DEV(
-                c ||
-                  (c = babelHelpers.taggedTemplateLiteralLoose([
+              S.DEV(
+                d ||
+                  (d = babelHelpers.taggedTemplateLiteralLoose([
                     "Update user devices: userJid: ",
                     "; new identities: ",
                     "; previous identities: ",
@@ -283,14 +322,14 @@ __d(
                 Array.from(n.keys()).join(","),
               );
               var u = new Set(n.keys()),
-                y = [],
+                c = [],
                 C = [];
               for (var b of r) {
-                var S = b.id,
+                var v = b.id,
                   R = b.identity,
                   L = b.model,
                   E = b.platform,
-                  k = o("WAJids").toDeviceJid(t.jid, S),
+                  k = o("WAJids").toDeviceJid(t.jid, v),
                   I = n.get(k);
                 if (o("WAGlobals").getMyDeviceJid() === k) {
                   var T = o("WACryptoUtils").uint8ArraysEqual(
@@ -300,9 +339,9 @@ __d(
                     o("WAIdentityUtils").removeKeyTypeIfNeeded(R),
                   );
                   T ||
-                    v.ERROR(
-                      d ||
-                        (d = babelHelpers.taggedTemplateLiteralLoose([
+                    S.ERROR(
+                      m ||
+                        (m = babelHelpers.taggedTemplateLiteralLoose([
                           "Receiving an identity for my device but it is different from original one",
                         ])),
                     );
@@ -321,18 +360,18 @@ __d(
                   });
                 else if (!o("WACryptoUtils").uint8ArraysEqual(I, R)) {
                   if (o("WAJids").extractUserJid(k) !== i) {
-                    v.ERROR(
-                      m ||
-                        (m = babelHelpers.taggedTemplateLiteralLoose([
+                    S.ERROR(
+                      p ||
+                        (p = babelHelpers.taggedTemplateLiteralLoose([
                           "Device notification of one user cannot remove session the other one",
                         ])),
                     );
                     continue;
                   }
-                  (y.push(k),
-                    v.DEV(
-                      p ||
-                        (p = babelHelpers.taggedTemplateLiteralLoose([
+                  (c.push(k),
+                    S.DEV(
+                      _ ||
+                        (_ = babelHelpers.taggedTemplateLiteralLoose([
                           "Removing session dur to identity mismatch: ",
                           "",
                         ])),
@@ -354,9 +393,9 @@ __d(
               var D = [];
               for (var x of u) {
                 if (o("WAJids").extractUserJid(x) !== i) {
-                  v.ERROR(
-                    _ ||
-                      (_ = babelHelpers.taggedTemplateLiteralLoose([
+                  S.ERROR(
+                    f ||
+                      (f = babelHelpers.taggedTemplateLiteralLoose([
                         "Device notification of one user cannot remove identity the other one ",
                       ])),
                   );
@@ -364,15 +403,15 @@ __d(
                 }
                 (D.push(x),
                   o("WAGlobals").getMyDeviceJid() === x &&
-                    v.ERROR(
-                      f ||
-                        (f = babelHelpers.taggedTemplateLiteralLoose([
+                    S.ERROR(
+                      g ||
+                        (g = babelHelpers.taggedTemplateLiteralLoose([
                           "Removing my device identity. This should not happen",
                         ])),
                     ),
-                  v.DEV(
-                    g ||
-                      (g = babelHelpers.taggedTemplateLiteralLoose([
+                  S.DEV(
+                    h ||
+                      (h = babelHelpers.taggedTemplateLiteralLoose([
                         "Removing old identity: ",
                         "",
                       ])),
@@ -389,9 +428,9 @@ __d(
               }
               return (
                 C.length > 0 &&
-                  v.LOG(
-                    h ||
-                      (h = babelHelpers.taggedTemplateLiteralLoose([
+                  S.LOG(
+                    y ||
+                      (y = babelHelpers.taggedTemplateLiteralLoose([
                         "Device changes for ",
                         ": ",
                         "",
@@ -414,7 +453,7 @@ __d(
                       return e.deleteIdentity(t);
                     }),
                     [
-                      D.concat(y).map(function (t) {
+                      D.concat(c).map(function (t) {
                         return e.$11(t);
                       }),
                     ],
@@ -450,7 +489,7 @@ __d(
                   default:
                     return;
                 }
-                S(
+                R(
                   e.jid,
                   (t = e.notificationTs) != null
                     ? t
@@ -468,25 +507,25 @@ __d(
             t = this.$12();
           return t == null
             ? Promise.resolve()
-            : (v.DEV(
-                y ||
-                  (y = babelHelpers.taggedTemplateLiteralLoose([
+            : (S.DEV(
+                C ||
+                  (C = babelHelpers.taggedTemplateLiteralLoose([
                     "Snapshot: ",
                     "",
                   ])),
                 t,
               ),
-              v.LOG(
-                C ||
-                  (C = babelHelpers.taggedTemplateLiteralLoose([
+              S.LOG(
+                b ||
+                  (b = babelHelpers.taggedTemplateLiteralLoose([
                     "Snapshot save: start",
                   ])),
               ),
               this.$8.bulkSaveSignalData(t).then(
                 function () {
-                  (v.LOG(
-                    b ||
-                      (b = babelHelpers.taggedTemplateLiteralLoose([
+                  (S.LOG(
+                    v ||
+                      (v = babelHelpers.taggedTemplateLiteralLoose([
                         "Snapshot save: end",
                       ])),
                   ),
@@ -609,7 +648,7 @@ __d(
         e
       );
     })();
-    l.InMemorySignalStoreImpl = R;
+    l.InMemorySignalStoreImpl = L;
   },
   98,
 );

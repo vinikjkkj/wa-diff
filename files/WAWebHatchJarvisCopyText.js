@@ -207,6 +207,15 @@ __d(
                 "WAWebHatchJarvisMarkdownText",
               ).getPlainTextFromJarvisMarkdown(h);
             }
+            if (
+              ((typeof n == "object" && n !== null) ||
+                typeof n == "function") &&
+              n.type === "payment_handoff" &&
+              "fallbackText" in n
+            ) {
+              var y = n.fallbackText;
+              return y;
+            }
             return "";
           })(e);
     }
